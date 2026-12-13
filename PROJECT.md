@@ -2,13 +2,13 @@
 
 **Repository:** [SamuelCicuitStudio/Digital-Audio-Mixer](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer)  
 **Owner:** Samuel Tshibangu  
-**Baseline** · 2026-12-13 / revision 0.4<br>
+**Baseline** · 2026-12-13 / revision 0.5<br>
 **Project phase:** 00 — Concept and requirements  
 **Status:** Architecture exploration. See [current progress](docs/progress/STATUS.md) for the latest evidence.
 
 ## 1. What we are building
 
-The goal is a compact twelve-input mixer that a sound engineer can use alone or link to identical modules for a larger show. The engineer can carry the lightweight box between venues, set it up freestanding or install it in a rack. The [product concept](docs/architecture/PRODUCT-CONCEPT.md) shows how the same mixer could serve both installations. The Behringer X AIR XR18 is a reference for the use case.
+The goal is a compact mixer with twelve individually assignable analog sockets that a sound engineer can use alone or link to identical modules for a larger show. The engineer can carry the lightweight box between venues, set it up freestanding or install it in a rack. The [product concept](docs/architecture/PRODUCT-CONCEPT.md) shows how the same mixer could serve both installations. The Behringer X AIR XR18 is a reference for the use case.
 
 The project covers original industrial design, mechanical assemblies, analog and digital electronics, audio processing, embedded firmware, computer audio integration, control software, manufacturing and final testing.
 
@@ -18,9 +18,9 @@ The mixer must work for live sound reinforcement (front of house, FOH / façade)
 
 The following requirements originate from the project discussions. Their numeric performance limits and implementation details remain to be specified. See [requirements](docs/REQUIREMENTS.md) for the canonical numbered requirements.
 
-- Twelve dedicated female XLR/TRS combo inputs per unit, with digital preamp control, independent 48 V phantom and software input meters.
-- Lightweight enclosure for freestanding and rack use. Use the [2U Hammond chassis](docs/decisions/ADR-008.md) for layout. The finished mass limit and mounting verification remain open.
-- Twelve balanced male XLR AUX outputs plus MAIN L and MAIN R per unit. Keep local timing deterministic.
+- Two rows of six Neutrik NCJ6FA-H combo sockets. Choose input or output independently in software for I/O 01–12. Each role accepts either an XLR or a 6.35 mm jack. Use a labelled custom XLR output lead on the numbered sockets. Start with six inputs and six sends. Every position must support mic gain, independent 48 V on microphone inputs and software metering.
+- Two additional dedicated male XLR outputs for MAIN L and MAIN R. A socket set as an input cannot simultaneously drive a send. Keep local timing deterministic.
+- Lightweight enclosure for freestanding and rack use. The [compact mechanical study](docs/decisions/ADR-008.md) uses a tray. Weight, mounting and thermal limits remain open.
 - One USB-C SuperSpeed **device** port per module for multichannel computer audio, with Windows ASIO support. Verify the proposed 96 × 96 mode separately. Use a distinct USB-A host for a physical controller.
 - One Gigabit CONTROL / LAN jack and a dual-band hotspot with two external antenna connectors for offline access.
 - Dedicated LINK A and LINK B ports connect up to six identical modules including the master. Distributed processors share one control view and one PC audio interface through the master. See the [six-module example](docs/architecture/LINKED-MIXERS.md). Ethernet audio to the PC remains a separate design goal.
@@ -39,19 +39,22 @@ The following requirements originate from the project discussions. Their numeric
 | Software | Computer audio integration, remote control and monitoring | A channel selected in the application corresponds to the labeled physical input and the correct audio stream. |
 | Production and verification | Parts list, fabrication files, assembly and programming instructions, and test records | Each tested unit can be traced to the exact mechanical, electrical and software revisions used to build it. |
 
-All analog inputs, AUX and Main outputs and the Main headphone jack face the front. USB, LAN, expansion, antennas and power face the rear. The [enclosure study](docs/architecture/PRODUCT-CONCEPT.md#freestanding-and-rack-use) uses the Hammond RMCS19038BK1 with removable rack ears. Verify loaded depth, cooling, panel stiffness and cable access on a physical sample. The [verification plan](docs/validation/TEST-PLAN.md) includes checks for carry weight, mechanical fit and the assembled mixer.
+All analog inputs, AUX and Main outputs and the Main headphone jack face the front. USB, LAN, expansion, antennas and power face the rear. The [enclosure study](docs/architecture/PRODUCT-CONCEPT.md#freestanding-and-rack-use) uses a 238 × 80 × 140 mm Takachi UCS concept with one module per 2U tray. Verify loaded depth, cooling, panel stiffness and cable access on a physical sample. The [verification plan](docs/validation/TEST-PLAN.md) includes checks for carry weight, mechanical fit and the assembled mixer.
 
 ## 3. Architectural concept
 
-Start with the [external connections](docs/architecture/PRODUCT-CONCEPT.md#at-the-event) and [power distribution](docs/architecture/PRODUCT-CONCEPT.md#where-the-power-goes). The existing functional diagram traces a six-active-input example. The [current panel](docs/architecture/visuals/02-front.svg) has twelve input sockets. This earlier diagram omits the new receiver and external controls.
+Start with the [external connections](docs/architecture/PRODUCT-CONCEPT.md#at-the-event) and [power distribution](docs/architecture/PRODUCT-CONCEPT.md#where-the-power-goes). The block diagram below shows the possible paths for each [assignable socket](docs/architecture/PRODUCT-CONCEPT.md#assign-a-socket). Only the selected path is active. The two fixed Main outputs stay available for every assignment.
 
 ```mermaid
 flowchart LR
-    X[Six XLR / TRS inputs] --> A[Protection / phantom / analog gain]
+    X[12 NCJ6FA-H sockets / XLR or TRS] -->|Input mode| A[Protection / mic phantom / analog gain]
     A --> ADC[Low-delay ADCs]
     ADC -->|Parallel TDM or I2S| F[FPGA real-time audio engine]
     F -->|Synchronous audio| DAC[Low-delay DACs / line drivers]
-    DAC --> OUT[Main LR / physical AUX / IEM]
+    DAC --> OUT[Dedicated Main L and Main R]
+    DAC -->|Output mode only| X
+    N -.->|Requested direction| R[Local direction and mute control]
+    R -.-> X
     F <-->|Independent capture / playback FIFOs| U[USB 3 device subsystem]
     U <-->|USB audio + host driver| PC[PC / DAW / ASIO]
     F <-->|Control and monitor audio| N[Network / application subsystem]
@@ -71,7 +74,7 @@ This is a proposed functional partition, not a finalized schematic. The physical
 
 ### Analog acquisition
 
-A microphone input requires balanced RF/ESD protection, controlled 48 V phantom injection where applicable, DC blocking and phantom-fault protection, a low-noise digitally adjustable preamplifier, appropriate ADC drive/filtering and an audio ADC. Analog gain is distinct from digital gain. The input circuit must accommodate microphone levels and investigate line-level attenuation/headroom. Balanced line drivers and low-delay DACs form the output path. See the [fixed-direction connector layout](docs/architecture/visuals/06-connectors.svg). Board partitioning remains open.
+A microphone input requires balanced RF/ESD protection, controlled 48 V phantom injection where applicable, DC blocking and phantom-fault protection, a low-noise digitally adjustable preamplifier, appropriate ADC drive/filtering and an audio ADC. Analog gain is distinct from digital gain. The input circuit must accommodate microphone levels and investigate line-level attenuation/headroom. Balanced line drivers and low-delay DACs form the output path. Apply mutually exclusive input and output control to both plug types. See the [connector layout](docs/architecture/visuals/06-connectors.svg) and [custom cable guide](docs/architecture/PRODUCT-CONCEPT.md#cables-for-the-ncj6fa-h). Board partitioning remains open.
 
 ### Real-time audio engine
 
@@ -102,7 +105,7 @@ The first priority is local analog-input-to-analog-output latency under full pro
 | Ethernet | Gigabit control LAN, separate from LINK A and LINK B |
 | Analog converter resolution | 24-bit or higher nominal; actual noise performance is critical |
 | Internal DSP precision | To be derived from numeric analysis (32–48-bit candidate plus wide accumulators) |
-| Physical I/O per module | Twelve mic/line inputs, twelve AUX outputs, a stereo main pair and a Main-only listening jack. Bus counts remain open. |
+| Physical I/O per module | 12 shared positions. Inputs + assignable line outputs = 12, plus dedicated Main L/R and a Main-only listening jack. Mix bus counts remain open. |
 
 Latency measurements must state sampling rate, active filters, signal level/frequency, measurement method, active processing and channel load. A low latency target must not be presented as a measured result. A remote headphone stream may have much higher and variable delay; quantify it separately.
 

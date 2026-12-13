@@ -2,7 +2,7 @@
 
 [Panel layout](PRODUCT-CONCEPT.md#rear-panel) · [Requirements](../REQUIREMENTS.md) · [Architecture](SYSTEM.md) · [Verification](../validation/TEST-PLAN.md)
 
-**Concept for review.** Each module is a complete mixer with twelve dedicated input sockets, twelve AUX outputs and a stereo main pair. Link at most six boxes including the master. The same hardware can run alone, coordinate the group as master or work as a linked processor. The engineer controls one channel list. The DAW selects one audio device.
+**Concept for review.** Each module is a complete mixer with twelve individually assignable analog positions and a separate stereo Main pair. Link at most six boxes including the master. The same hardware can run alone, coordinate the group as master or work as a linked processor. The engineer controls one channel list. The DAW selects one audio device.
 
 ![One USB connection from the master to the PC and five dedicated audio links between six identical modules.](visuals/16-stack.svg)
 
@@ -18,31 +18,35 @@ The master presents a single SuperSpeed USB device with Windows ASIO support as 
 
 ## Group channel map
 
-| Module | Physical inputs | Control and recording channels | Proposed role |
-| --- | --- | --- | --- |
-| 1 | IN 1–12 | 1–12 | Master and PC interface |
-| 2 | IN 1–12 | 13–24 | Linked processor |
-| 3 | IN 1–12 | 25–36 | Linked processor |
-| 4 | IN 1–12 | 37–48 | Linked processor |
-| 5 | IN 1–12 | 49–60 | Linked processor |
-| 6 | IN 1–12 | 61–72 | Linked processor |
+Give each physical position a stable group ID using `12 × (module position − 1) + socket number`. The ID stays with the socket. The software direction determines whether it supplies an input or accepts a send. Either an XLR or a jack can carry either role. The custom cable type never changes the ID. Dedicated mains have separate names such as M3 Main L.
 
-For consecutive assignments, use `global input = 12 × (module position − 1) + local input`. A vocal on module 3, input 5 becomes **channel 29**. The engineer should see the same source in preamp controls, a private cue assigned to the wireless receiver and the recording application. Test routing it to the master's main outputs without changing unrelated monitor sends.
+| Module | Local positions | Group IDs | Starting inputs | Starting outputs |
+| --- | --- | --- | --- | --- |
+| 1 | I/O 01–12 | 1–12 | 1–6 | 7–12 |
+| 2 | I/O 01–12 | 13–24 | 13–18 | 19–24 |
+| 3 | I/O 01–12 | 25–36 | 25–30 | 31–36 |
+| 4 | I/O 01–12 | 37–48 | 37–42 | 43–48 |
+| 5 | I/O 01–12 | 49–60 | 49–54 | 55–60 |
+| 6 | I/O 01–12 | 61–72 | 61–66 | 67–72 |
 
-Save module identities and channel assignments with the show. Keep the map fixed while recording. Confirm a replacement module before restoring gain, phantom or routing settings.
+For example, M3 I/O 05 has ID 29. Assign that position to input and it can supply the vocal to a recorder or a private cue. Switching it to output must remove the old input assignment, keep ID 29 and leave ID 30 undisturbed. A physical ID need not equal a DAW channel number. Propose stable capture and playback slots with silence in unused directions. Verify host compatibility and the endpoint budget separately.
+
+Save module identity, direction and patch with the show. Review role changes before applying them. Keep recording channel order fixed during a show. Confirm identity and recheck routing and phantom on replacement. A missing unit leaves reserved positions.
 
 ## Expansion totals
 
-| Units | Mic / line inputs | AUX outputs | Main connectors | Balanced XLR outputs | Inter-box cables |
+| Units | Assignable sockets | Inputs at 6/6 | Line outputs at 6/6 | Fixed Main connectors | Link cables |
 | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | 12 | 12 | 2 | 14 | 0 |
-| 2 | 24 | 24 | 4 | 28 | 1 |
-| 3 | 36 | 36 | 6 | 42 | 2 |
-| 4 | 48 | 48 | 8 | 56 | 3 |
-| 5 | 60 | 60 | 10 | 70 | 4 |
-| 6 | 72 | 72 | 12 | 84 | 5 |
+| 1 | 12 | 6 | 6 | 2 | 0 |
+| 2 | 24 | 12 | 12 | 4 | 1 |
+| 3 | 36 | 18 | 18 | 6 | 2 |
+| 4 | 48 | 24 | 24 | 8 | 3 |
+| 5 | 60 | 30 | 30 | 10 | 4 |
+| 6 | 72 | 36 | 36 | 12 | 5 |
 
-The [capacity drawing](visuals/25-scale.svg) shows physical connector counts. The extra front MAIN listening jack on every box mirrors Main L/R and adds no program channel. The [allocation examples](visuals/19-allocation.svg) illustrate active routes. Full duplex, bus counts and simultaneous recording still need verification. The phone and PC monitor mix stays on Main L/R. Only the dedicated receiver gets the app-selected cue.
+For **N** modules, choose **I** inputs and **12N − I** line outputs. The **2N** Main connectors stay available. The [capacity drawing](visuals/25-scale.svg) counts physical sockets. The number of independent mixes is still open. PHONES and phone or PC monitor playback follow Main L/R. Only the receiver gets a selectable cue.
+
+Each box can have its own [patch](PRODUCT-CONCEPT.md#assign-a-socket). For example, a 9/3 stage box and a 4/8 monitor box together give 13 inputs, 11 sends and four Main connectors. A six-box group can assign all 72 positions to input, leaving zero assignable sends. It cannot also provide 72 line sends.
 
 ## What must run inside each box
 
@@ -55,7 +59,14 @@ The [capacity drawing](visuals/25-scale.svg) shows physical connector counts. Th
 
 ### First bandwidth check
 
-At 96 kHz with four bytes per sample, each stream contributes 3.072 Mbit/s of payload. If every downstream input is sent to the master, the busiest expansion hop carries 60 inputs upstream, or 184.320 Mbit/s. Capturing all 72 inputs at the PC needs 221.184 Mbit/s. A proposed 96 × 96 USB mode needs 294.912 Mbit/s **per direction** before overhead. Add playback, shared mixes, private listening, timing, packet overhead and margin to the relevant links.
+At 96 kHz with four bytes per sample, one stream contributes 3.072 Mbit/s. For six boxes and an end master, five downstream modules share the busiest upstream hop.
+
+| Input distribution | Upstream channels | Upstream Mbit/s | PC capture channels | PC payload Mbit/s |
+| --- | ---: | ---: | ---: | ---: |
+| Six inputs on every box | 30 | 92.160 | 36 | 110.592 |
+| All twelve positions on each box set to input | 60 | 184.320 | 72 | 221.184 |
+
+These are raw active source payloads. A fixed transport slot map can consume bandwidth even for silent channels. Budget downstream sends, Main feeds, playback, private cues, timing and overhead separately. The proposed 96 × 96 USB mode would use 294.912 Mbit/s **per direction** before overhead. USB channel capacity does not change the physical I/O count.
 
 Measure local input to local output, linked input to remote output and PC capture separately. The [local latency objective](LATENCY-BUDGET.md) applies only to the local path.
 
@@ -63,7 +74,7 @@ Measure local input to local output, linked input to remote output and PC captur
 
 | Event | Proposed behavior during the show |
 | --- | --- |
-| A link fails | Mark all unreachable sources offline, silence their slots without a burst and preserve numbering. A break after module 2 in the illustrated chain leaves channels 1–24 reachable and 25–72 unavailable to the master. |
+| A link fails | Mark all unreachable sources offline, silence their slots without a burst and preserve numbering. A break after module 2 in the illustrated chain leaves positions 1–24 reachable and 25–72 unavailable to the master. |
 | A unit returns | Check identity, timing and saved routing before restoring affected channels with a controlled ramp. |
 | PC or phone disconnects | Recording or control can stop. Keep the configured live mix and inter-box timing running independently. |
 | Master loses power | The PC interface and master-dependent routes are lost. Local fallback policies remain open. The diagram assumes no automatic takeover or redundant return path. |

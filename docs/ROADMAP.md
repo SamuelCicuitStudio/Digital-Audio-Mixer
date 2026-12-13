@@ -21,8 +21,8 @@ Walk through the [example patch list](architecture/PRODUCT-CONCEPT.md#example-pa
 
 | Question for T02 | What to capture in the [requirements](REQUIREMENTS.md) |
 | --- | --- |
-| What plugs into the mixer? | Assign mic and line sources across twelve fixed-direction combo sockets per module and count required units |
-| How does the engineer carry and install it? | Unit and carry kit weight limits, 2U mounting and loaded depth, stability, cable approach, visibility, cooling and access in both setups |
+| What plugs into the mixer? | Record software direction and XLR or jack choice separately for each NCJ6FA-H. Count custom XLR output leads. Identify mic, line and send assignments separately from Main L/R. |
+| How does the engineer carry and install it? | Unit and carry kit weight limits, 2U tray retention and loaded depth, stability, cable approach, visibility, cooling and access in both setups |
 | How will it get power? | Available venue power, supply location, cable retention, simultaneous phantom demand, startup and behavior after power loss |
 | What does each musician hear? | Number of independent mono and stereo mixes, then the physical outputs needed for those mixes and the main speakers |
 | What must the engine process at once? | Active input channels, playback returns, mix buses and processing per channel |
@@ -35,13 +35,13 @@ This milestone is complete when one reviewed profile identifies the required min
 ## Priority feasibility tasks
 
 - T01 — Completed the [repository review](progress/SESSION-LOG.md#s001) against the published concept.
-- T02 — Review the [panel and connection drawings](architecture/PRODUCT-CONCEPT.md) before fixing the [first operating profile](#first-milestone). Separate required performance from expansion options.
+- T02 — Use the [patch planner](architecture/patch-planner.html) for the 6/6 starting map and a mixed-row show. Review the [changeover procedure](architecture/PRODUCT-CONCEPT.md#assign-a-socket) and verify one physical position in both directions on both plug types under V18 before duplicating it. Record the [first operating profile](#first-milestone).
 - T03 — Collect ADC and DAC filter and serial timing data from manufacturers. Calculate local latency across rates and modes.
 - T04 — Compare a dedicated SuperSpeed USB peripheral with a Linux USB gadget. Check driver compatibility, licensing and isochronous endpoint limits.
 - T05 — Derive FPGA operations per frame, data rates, deadlines, numeric precision, memory and pin needs under worst-case load.
 - T06 — Compare processors and Wi-Fi modules for access point support. Prototype independent monitor streaming and reconnection.
 - T07 — Complete the [power budget and supply comparison](research/POWER.md). Review clocks, reset behavior, failure handling and the physical separation of analog and digital circuits.
-- T08 — Check the [2U Hammond layout](decisions/ADR-008.md) against T02. Start with the [print sheets](architecture/visuals/mockup-a4.pdf), then measure the bracket opening and screw positions, test the rotated connectors, cable access and both covers, and review cooling and weight. Record V11 before releasing cutouts. Check receiver wear separately under V16.
+- T08 — Test the [compact UCS case](decisions/ADR-008.md) with the [print sheets](architecture/visuals/mockup-a4.pdf) and real connectors. Check panel grooves, tray retention, loaded depth, cooling and weight. Record V11 before releasing cutouts and V16 for receiver wear.
 - T09 — Identify tools, dependencies and redistribution terms for each subsystem. Plan the [source and build check](validation/TEST-PLAN.md) before selecting dependencies that could prevent a public build.
 - T10 — Prototype [two linked mixers](architecture/LINKED-MIXERS.md) with one control view and one recording device. Test the master USB path and control LAN separately. Verify clock alignment and link failure before progressing to three and six units. Study the Ethernet PC audio mode separately.
 

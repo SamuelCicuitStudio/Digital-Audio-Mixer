@@ -28,10 +28,17 @@ Phantom power supplies compatible microphones over their audio cables. The [DPA 
 | 2 | 20 mA | 0.96 W |
 | 4 | 40 mA | 1.92 W |
 | 6 | 60 mA | 2.88 W |
+| 12 | 120 mA | 5.76 W |
 
-`P48 rail load = powered input count × 48 V × 0.010 A`. The six-microphone example uses half the twelve input sockets. It does not cover the full physical panel. This is a planning case for the supply side, including the feed network. The microphone receives only part of that power. The converter itself also consumes power.
+`P48 rail load = powered input count × 48 V × 0.010 A`. With a 6/6 patch, at most six positions can power microphones. With all twelve positions assigned to microphone inputs, test the twelve-microphone case. Sends and Main L/R cannot supply phantom. These are rail-side planning figures including the feed network. The converter itself consumes additional power.
 
-For illustration, at **85% assumed** end-to-end efficiency from the 24 V inlet to the phantom rail, that last row would draw `2.88 W / 0.85 ≈ 3.39 W` or about `0.14 A` at the inlet. This covers only phantom power on one unit. With six microphones powered on each of six independent modules (36 of 72 sockets) the six 48 V rails together supply 17.28 W in this example. Actual efficiency, voltage tolerance, inrush and fault conditions remain to be checked.
+For illustration, at **85% assumed** efficiency from the 24 V inlet to the phantom rail, six powered microphones require about 3.39 W (0.14 A) at the inlet and twelve about 6.78 W (0.28 A). Six independently powered modules at those two settings draw an aggregate 17.28 W or 34.56 W from their 48 V rails respectively. Measure efficiency, voltage tolerance, inrush and faults. Include the line drivers in a separate output-heavy load case.
+
+## Connector voltage review
+
+[Neutrik specifies a rated voltage below 50 V for the NCJ6FA-H](https://www.neutrik.com/en/product/ncj6fa-h). The [Schoeps P48 reference, figure 1](https://schoeps.de/fileadmin/user_upload/user_upload/Downloads/Bedienungsanleitungen/Schoeps_Manual_V4_U_DE_1388740809.pdf#page=11) shows 48 V ± 4 V. A supply at the top of that range would reach 52 V. Check the actual maximum voltage across the connector, including no-load operation and transients, against the applicable rating with the manufacturer. Nominal 48 V alone cannot establish compatibility.
+
+Keep phantom off for TRS, XLR line inputs and both output formats. Verify isolation, discharge and tolerance of externally applied phantom on the custom XLR output lead under [V18](../validation/TEST-PLAN.md#v18-socket-direction).
 
 ## What sets the adapter rating
 

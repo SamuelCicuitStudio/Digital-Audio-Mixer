@@ -1,0 +1,420 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Patch planner · Digital Audio Mixer</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: #edf2f4;
+        color: #162734;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        margin: 0;
+      }
+      main {
+        max-width: 1060px;
+        padding: clamp(12px, 3vw, 32px);
+        margin: 1.6rem auto;
+      }
+      .eyebrow {
+        font-size: 0.78rem;
+        letter-spacing: 0.13em;
+        font-weight: 750;
+        color: #146176;
+      }
+      h1 {
+        letter-spacing: -0.035em;
+        font-size: clamp(1.75rem, 4vw, 2.6rem);
+        line-height: 1.15;
+        margin: 0.48em 0 0.3em;
+      }
+      p {
+        margin: 0.5rem 0;
+        color: #415565;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1em;
+        flex-wrap: wrap;
+      }
+      button {
+        cursor: pointer;
+        font: inherit;
+        font-weight: 650;
+        line-height: 1.2;
+        border-radius: 0.55em;
+        border: 1px solid #bfced6;
+        background: white;
+        color: inherit;
+        padding: 0.66em 0.85em;
+      }
+      button:hover {
+        border-color: #157085;
+      }
+      button:focus-visible {
+        outline: 3px solid #c67200;
+        outline-offset: 3px;
+      }
+      nav {
+        display: flex;
+        gap: 0.52em;
+        flex-wrap: wrap;
+        margin: 1.28rem 0;
+        font-size: 0.88rem;
+      }
+      output {
+        font-size: clamp(0.93rem, 2vw, 1.17rem);
+        font-weight: 700;
+        display: block;
+        margin: 1rem 0;
+        font-variant-numeric: tabular-nums;
+      }
+      .panel {
+        padding: clamp(12px, 2.1vw, 25px);
+        background: linear-gradient(155deg, #283640, #111c24);
+        border-radius: 15px;
+        color: white;
+        box-shadow: 0 7px 20px #132e411a;
+      }
+      #grid {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr)) minmax(0, 1.08fr);
+        gap: clamp(5px, 1.1vw, 13px);
+        font-size: clamp(10px, 1.5vw, 16px);
+      }
+      .slot {
+        display: grid;
+        grid-template-rows: 1fr auto;
+        gap: 0.34em;
+        min-width: 0;
+      }
+      .cable {
+        padding: 0.4em 0;
+        color: #e9f6ff;
+        background: #31485a;
+        border-color: #68889d;
+        min-height: 32px;
+        font-weight: 700;
+      }
+      .cable:hover {
+        background: #485f73;
+      }
+      .cable:focus-visible {
+        outline-color: #ffc260;
+      }
+      #leads {
+        font-size: 0.92rem;
+        color: #27556a;
+        line-height: 1.6;
+      }
+      .port,
+      .fixed {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.55em;
+        border: 1px solid #465866;
+        border-radius: 0.55em;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        padding: 0.87em 0.15em;
+        line-height: 1.2;
+        letter-spacing: 0.025em;
+      }
+      .port {
+        background: #0c463d;
+        color: #a0f3d7;
+        border-color: #368478;
+      }
+      .port[data-role='out'] {
+        background: #153c62;
+        color: #a7dcff;
+        border-color: #3977ab;
+      }
+      .port:hover {
+        border-color: #fff;
+        filter: brightness(1.17);
+      }
+      .port:focus-visible {
+        outline-color: #ffc260;
+        outline-offset: 1px;
+      }
+      .port span,
+      .fixed span {
+        color: #fff;
+      }
+      .socket {
+        display: block;
+        position: relative;
+        width: 60%;
+        max-width: 66px;
+        aspect-ratio: 1;
+        border: 2px solid #7d939e;
+        border-radius: 50%;
+        box-shadow: 0 0 0 2px #07181d;
+        background:
+          radial-gradient(circle at 25% 32%, #000 7%, transparent 8%),
+          radial-gradient(circle at 75% 32%, #000 7%, transparent 8%),
+          radial-gradient(circle at 50% 80%, #000 7%, transparent 8%),
+          radial-gradient(
+            circle,
+            #02080b 16%,
+            #ced6d9 17%,
+            #788992 21%,
+            #313d45 22%,
+            #141c24 61%,
+            #080e13 62%
+          );
+      }
+      .fixed {
+        background: #0d1620;
+        color: #65dff4;
+      }
+      .fixed .socket {
+        background:
+          radial-gradient(circle at 28% 35%, #f3ce8a 7%, transparent 9%),
+          radial-gradient(circle at 72% 35%, #f3ce8a 7%, transparent 9%),
+          radial-gradient(circle at 50% 76%, #f3ce8a 7%, transparent 9%), #111;
+      }
+      .notes {
+        margin: 1.4rem 0;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.9rem;
+      }
+      article {
+        background: #fff;
+        border-radius: 0.8rem;
+        padding: 1rem;
+      }
+      article p,
+      footer {
+        font-size: 0.9rem;
+      }
+      footer {
+        color: #445b6b;
+      }
+      @media (max-width: 650px) {
+        .notes {
+          grid-template-columns: 1fr;
+          gap: 0.45em;
+        }
+        .port,
+        .fixed {
+          letter-spacing: 0;
+        }
+        .panel {
+          padding: 10px;
+        }
+        main {
+          margin: 0 auto;
+        }
+        .socket {
+          border-width: 1px;
+        }
+        .long {
+          display: none;
+        }
+        nav {
+          font-size: 0.8rem;
+        }
+        article {
+          padding: 0.8rem;
+        }
+        article p {
+          margin-bottom: 0;
+        }
+      }
+      @media print {
+        .cable {
+          color: black;
+          background: white;
+          border-color: black;
+        }
+        .slot {
+          break-inside: avoid;
+        }
+        main {
+          margin: 0;
+        }
+        header button,
+        nav {
+          display: none;
+        }
+        body,
+        .panel {
+          background: white;
+        }
+        .port,
+        .fixed,
+        .port span,
+        .fixed span,
+        .port[data-role='out'] {
+          color: black;
+          border-color: black;
+          background: white;
+          break-inside: avoid;
+        }
+        .notes {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="eyebrow">DIGITAL AUDIO MIXER &nbsp; / &nbsp; ONE MODULE</div>
+        <button id="print">Print patch</button>
+      </header>
+      <h1>Plan your twelve sockets</h1>
+      <p>
+        Select a numbered socket to switch IN or OUT. Select its cable button to switch XLR or TRS. Every
+        NCJ6FA-H supports both choices in this plan. Main L/R stays fixed.
+      </p>
+      <nav aria-label="Starting patches">
+        <button data-map="IIIIIIOOOOOO">6 in / 6 out</button>
+        <button data-map="IOIOIOOIOIOI">Mixed rows</button>
+        <button data-map="IIIIIIIIIOOO">9 in / 3 out</button>
+        <button data-map="IIIIIIIIIIII">All inputs</button>
+        <button data-map="OOOOOOOOOOOO">All outputs</button>
+      </nav>
+      <output id="counts" aria-live="polite"></output>
+      <section class="panel" aria-label="Front panel audio sockets"><div id="grid"></div></section>
+      <output id="leads" aria-live="polite"></output>
+      <section class="notes">
+        <article>
+          <strong>IN &nbsp; · &nbsp; Input</strong>
+          <p>
+            Choose XLR or a balanced 6.35 mm TRS jack. Reserve 48 V for a compatible XLR microphone input.
+          </p>
+        </article>
+        <article>
+          <strong>OUT &nbsp; · &nbsp; Line output</strong>
+          <p>
+            Choose a balanced TRS lead or a labelled custom XLR lead with a male plug at the mixer. Check the
+            destination and keep phantom off.
+          </p>
+        </article>
+        <article>
+          <strong>MAIN &nbsp; · &nbsp; Fixed pair</strong>
+          <p>
+            The dedicated male Main XLRs take female cable ends. PHONES mirrors the mains. These connections
+            are outside the lead totals.
+          </p>
+        </article>
+      </section>
+      <footer>
+        Offline layout study. This page sends no commands to hardware. The connector scheme still needs bench
+        testing.
+      </footer>
+    </main>
+    <script>
+      const grid = document.getElementById('grid'),
+        counts = document.getElementById('counts');
+      const ports = [],
+        cables = [];
+      const leads = document.getElementById('leads');
+      function countLeads() {
+        const totals = { inXLR: 0, inTRS: 0, outXLR: 0, outTRS: 0 };
+        ports.forEach((p, i) => totals[p.dataset.role + cables[i].textContent]++);
+        leads.textContent =
+          'Input leads  ·  ' +
+          totals.inXLR +
+          ' XLR, ' +
+          totals.inTRS +
+          ' TRS     /     Output leads  ·  ' +
+          totals.outXLR +
+          ' custom XLR, ' +
+          totals.outTRS +
+          ' TRS';
+      }
+      for (let i = 0; i < 12; i++) {
+        const id = String(i + 1).padStart(2, '0');
+        const b = document.createElement('button');
+        b.className = 'port';
+        b.innerHTML =
+          '<span><span class="long">I/O </span>' +
+          id +
+          '</span><i class="socket" aria-hidden="true"></i><strong></strong>';
+        b.addEventListener('click', () => {
+          const map = ports.map((p) => (p.dataset.role === 'in' ? 'I' : 'O'));
+          map[i] = map[i] === 'I' ? 'O' : 'I';
+          paint(map.join(''));
+        });
+        ports.push(b);
+        const slot = document.createElement('div');
+        slot.className = 'slot';
+        const cable = document.createElement('button');
+        cable.className = 'cable';
+        cable.textContent = 'XLR';
+        function describeCable() {
+          cable.setAttribute(
+            'aria-label',
+            'I/O ' +
+              id +
+              ', ' +
+              cable.textContent +
+              ' lead. Switch to ' +
+              (cable.textContent === 'XLR' ? 'TRS' : 'XLR'),
+          );
+        }
+        describeCable();
+        cable.addEventListener('click', () => {
+          cable.textContent = cable.textContent === 'XLR' ? 'TRS' : 'XLR';
+          describeCable();
+          countLeads();
+        });
+        cables.push(cable);
+        slot.append(b, cable);
+        grid.append(slot);
+        if (i === 5 || i === 11) {
+          const fixed = document.createElement('div');
+          fixed.className = 'fixed';
+          fixed.innerHTML =
+            '<span>MAIN</span><i class="socket" aria-hidden="true"></i>' + (i === 5 ? 'L' : 'R');
+          grid.append(fixed);
+        }
+      }
+      function paint(map) {
+        if (!/^[IO]{12}$/.test(map)) throw new Error('Expected twelve socket directions');
+        ports.forEach((port, i) => {
+          const input = map[i] === 'I';
+          port.dataset.role = input ? 'in' : 'out';
+          port.querySelector('strong').textContent = input ? 'IN' : 'OUT';
+          port.setAttribute(
+            'aria-label',
+            'I/O ' +
+              String(i + 1).padStart(2, '0') +
+              (input ? ', input. Change to output' : ', output. Change to input'),
+          );
+        });
+        const n = map.split('I').length - 1;
+        counts.textContent =
+          n +
+          ' input' +
+          (n === 1 ? '' : 's') +
+          '  /  ' +
+          (12 - n) +
+          ' line output' +
+          (n === 11 ? '' : 's') +
+          '  +  Main L/R';
+        countLeads();
+      }
+      document
+        .querySelectorAll('[data-map]')
+        .forEach((b) => b.addEventListener('click', () => paint(b.dataset.map)));
+      document.getElementById('print').addEventListener('click', () => window.print());
+      paint(document.querySelector('[data-map]').dataset.map);
+    </script>
+  </body>
+</html>

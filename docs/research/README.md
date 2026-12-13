@@ -5,7 +5,7 @@ This index links to research as it begins. Candidate parts are leads to verify a
 | ID | Report / topic | Questions / leads | Status |
 |---|---|---|---|
 | R01 | Reference mixers | XR18, X32, M32, Allen & Heath SQ/CQ, Soundcraft Ui24R, Yamaha DM3; verified latency, features, service information, legal reference access | OPEN |
-| R02 | Analog input front end | THAT1580/5263/5171, TI PGA2500; phantom power protection, gain range, input noise, line headroom, RF immunity | OPEN |
+| R02 | [Assignable mic, line and send paths](../architecture/PRODUCT-CONCEPT.md#assign-a-socket) | Validate both roles on both plug types of the NCJ6FA-H, custom cables, [voltage rating](POWER.md#connector-voltage-review), phantom interlocks, muting and output drive. Compare THAT1580/5263/5171, TI PGA2500; phantom power protection, gain range, input noise, line headroom, RF immunity | OPEN |
 | R03 | ADC and DAC | AK5578EN, AK4458VN, TI PCM1840/PCM1865 and alternatives; official group delay by rate/filter, actual TDM modes, phase, noise, availability | OPEN |
 | R04 | FPGA engine | Artix-7, Kintex-7, Zynq and alternatives; DSP widths, synthesis, timing, BRAM, pin count, IP licensing | OPEN |
 | R05 | USB 3.0 and ASIO | CYUSB3014/FX3 and successors, RK3568-class gadget; XMOS USB2 as comparator; USB descriptors, endpoint bandwidth, clock feedback, Thesycon licensing, driver tests | OPEN — high risk |
@@ -13,7 +13,7 @@ This index links to research as it begins. Candidate parts are leads to verify a
 | R07 | Clock and synchronization | Audio oscillator, fanout, jitter, reset, framing, USB async feedback, independent network clock, optional ASRC/PTP | OPEN |
 | R08 | [Power, EMI and PCB](POWER.md) | Compare internal and external supplies. Complete the load budget, analog rails, sequencing, chassis and shielding, return paths, USB3 RF interaction and thermal review. | IN PROGRESS — phantom load estimate |
 | R09 | Remote audio and UI | Main-only phone and computer playback, app-assigned receiver cues, controller feedback, per-client state, headphone safety and authentication | OPEN |
-| R10 | [Industrial design and mechanical integration](../decisions/ADR-008.md) | Confirm the 61.77 mm bracket opening, terminal and fastener clearances, carry weight, board mounting, panel strength, cooling and service access in the 2U case. | IN PROGRESS — manufacturer drawings and nominal space allocation |
+| R10 | [Industrial design and mechanical integration](../decisions/ADR-008.md) | Check UCS grooves and joints, 2 mm nominal terminal gap, 50 mm centre depth, display, tray restraint, cooling, weight and service access. | IN PROGRESS — nominal rectangles only |
 | R11 | Complete product release | Identify editable formats, build tools, programming steps and third-party dependencies. Check redistribution rights and whether a reader can reproduce the build using public inputs. | OPEN |
 | R12 | [Linked mixer audio and control](../architecture/LINKED-MIXERS.md) | Compare signaling for the dedicated audio links, synchronization, hop delay, master USB aggregation and separate PC Ethernet audio options. Check host licensing, grouping, link capacity and loss recovery. | IN PROGRESS — example payload and reference checks |
 | R13 | [Receiver and rack ergonomics](../architecture/PRODUCT-CONCEPT.md#fit-check) | Check both row orientations with actual cable shells, latches, front cable bundles, rear plug clearance, clip retention and source readout. Compare range feedback with and without a display. | IN PROGRESS — drawings and mock-up sheets only |

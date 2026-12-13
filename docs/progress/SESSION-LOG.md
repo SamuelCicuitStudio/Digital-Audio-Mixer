@@ -133,3 +133,15 @@ Updated the [drawing](../architecture/visuals/26-chassis.svg), [coordinate list]
 Checked the projected rectangles, SVG views and PDF calibration. Physical fit, weight, heat and production approval remain open.
 
 **Next session** — Measure the opening and fasteners and test real connector pairs under [V11](../validation/TEST-PLAN.md#v11-mixer-fit).
+
+## S010
+
+**13 December 2026 — Twelve assignable sockets plus dedicated Main L/R**
+
+The owner clarified that six inputs and six outputs describe the starting assignment. Both rows take either direction on each numbered socket. The Main pair is additional. This replaces the [S009 full-width fixed banks](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/tree/5be0c62c548f56bb712f0605f6a0b3644966b07d59d5b6992a2a0507e57c1f69).
+
+Updated the [product guide](../architecture/PRODUCT-CONCEPT.md), [chassis study](../decisions/ADR-008.md), [linked totals](../architecture/LINKED-MIXERS.md#expansion-totals), power estimates, requirements, verification plan, [gallery and print sheets](../architecture/visuals/README.md). The proposed compact box uses 238 × 80 × 140 mm, with one module per 2U tray. The owner specified the NCJ6FA-H for all twelve positions. Either plug type carries either direction under software control. Custom XLR output leads have male plugs at the mixer. The [voltage review](../research/POWER.md#connector-voltage-review) remains open.
+
+The [offline planner](../architecture/patch-planner.html) was exercised across all 4,096 direction maps in a browser. The cable inventory also passed checks for both directions and both plug types at each of the twelve positions. These checks cover the planning interface only. No electrical, mechanical or real-time performance test has run.
+
+**Next session** — Test cable handling on the compact model under V11 and validate one physical role change under [V18](../validation/TEST-PLAN.md#v18-socket-direction).

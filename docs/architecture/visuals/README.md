@@ -1,22 +1,22 @@
 # Mixer and receiver gallery
 
-[Product guide](../PRODUCT-CONCEPT.md) · [Rack installation](23-rack.svg) · [Print mock-up](mockup-a4.pdf) · [Earlier drawings](../PRODUCT-CONCEPT.md#earlier-drawings) · [Session S009](../../progress/SESSION-LOG.md#s009)
+[Product guide](../PRODUCT-CONCEPT.md) · [Rack installation](23-rack.svg) · [Print mock-up](mockup-a4.pdf) · [Earlier drawings](../PRODUCT-CONCEPT.md#earlier-drawings) · [Session S010](../../progress/SESSION-LOG.md#s010)
 
-[![2U Hammond chassis layout and depth allocation](26-chassis.svg)](../../decisions/ADR-008.md)
+[![Compact mixer, twelve sockets with a separate Main pair](01-compact.png)](02-front.svg)
 
 ## Mixer
 
 | View | What to check |
 | --- | --- |
-| [Chassis dimensions](26-chassis.svg) · [Feature coordinates](panel-centres.csv) | 431.80 × 88.34 × 203.44 mm body, bracket clearance and internal depth zones |
-| [Front drawing](02-front.svg) | Twelve female combos, twelve male AUX, two male mains, status display and fixed MAIN headphone jack |
-| [Rear drawing](03-rear.svg) | USB, control, expansion, Wi-Fi, monitor transmitter window and power |
+| [Chassis dimensions](26-chassis.svg) · [Feature coordinates](panel-centres.csv) | 238 × 80 × 140 mm body, connector positions and depth allocation |
+| [Front drawing](02-front.svg) | Twelve NCJ6FA-H sockets in two rows of six, two fixed Main XLRs, summary display and PHONES |
+| [Rear render](03-compact-rear.png) · [Rear drawing](03-rear.svg) | USB, control, expansion, Wi-Fi, monitor transmitter window and power |
 | [Top](04-enclosure.svg) · [Both sides](05-side.svg) | Plain stock lid and unvented walls |
-| [Connector key](06-connectors.svg) · [Dimensions](07-dimensions.svg) | Plug spacing and labels |
-| [Rack ears and cable routing](23-rack.svg) | Removable ears, 2U chassis and no side cables |
+| [Connector key](06-connectors.svg) · [Dimensions](07-dimensions.svg) | [XLR or jack in either direction](../PRODUCT-CONCEPT.md#cables-for-the-ncj6fa-h), plug spacing and labels |
+| [Rack installation](23-rack.svg) | One compact module per 2U tray |
 | [Maximum stack](16-stack.svg) · [Physical totals](25-scale.svg) | Six modules including master, five jumpers and one USB device |
 | [End master](20-daisy.svg) · [Middle master](21-middle.svg) | Computer connection on two-, three- and six-box examples |
-| [Active channel examples](19-allocation.svg) · [Motorized surface](22-surface.svg) | App state and an external eight-fader surface |
+| [Patch planner](../patch-planner.html) · [Direction examples](19-allocation.svg) · [Motorized surface](22-surface.svg) | App state and an external eight-fader surface |
 
 ## Receiver and live use
 
@@ -35,15 +35,68 @@
 
 Run `node docs/architecture/visuals/build.mjs` from the project root. The [generator](build.mjs) uses Node.js built-ins to check the [chassis geometry](chassis.mjs) and write 24 self-contained SVGs and a [CSV of feature positions](panel-centres.csv). Edit dimensions and reservations in the geometry file, then update the captions and [decision record](../../decisions/ADR-008.md) together. It leaves photos, archives and the PDF unchanged.
 
-The [A4 mock-up](mockup-a4.pdf) has three landscape sheets. Export [left ends](print-panels.svg), [right ends](print-right.svg) and [sides and receivers](print-sides.svg) at 100% with zero page margins and no headers or footers. The PDF uses Chromium print output. Verify all three 50 mm bars. Cut sheet 2 along the crosses and overlay it on sheet 1 as described in the [fit procedure](../PRODUCT-CONCEPT.md#fit-check).
+The [A4 mock-up](mockup-a4.pdf) includes [both panels](print-panels.svg), [sides and receivers](print-sides.svg) and the [footprint](print-plan.svg). Export the three SVGs in that order using Chromium, A4 landscape, zero margins, no headers and 100% scale. Check each 50 mm bar before the [fit procedure](../PRODUCT-CONCEPT.md#fit-check).
 
 ## Earlier mixer renders
 
-The S008 [family](14-family.png), [front](01-hero.png), [rear](03-equipment.png) and [rack installation](23-installed.png) show the earlier styling. The case dimensions, rack ears and row orientation have since changed. Use the [Hammond layout](26-chassis.svg) for fit checks.
+The S008 [family](14-family.png), [front](01-hero.png), [rear](03-equipment.png) and [rack installation](23-installed.png) show the earlier styling. Those images show retired fixed banks. Use the [compact layout](26-chassis.svg) for current fit checks.
 
 ## Render prompts
 
-The eight published PNGs are AI-generated industrial design concepts made with built-in image generation. Use the vector drawings to read labels, measure approximate scale or count ports. The studio and venue scenes illustrate appearance. The [previous prompt record](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/8ea26e7421b3dd84af3e1fa4041f3dbdc69f1d93e445aa2c94c69550e10ba5ec/docs/architecture/visuals/README.md#render-prompts) covers the unchanged receiver, hand, belt and engineer images. The four S008 renders use built-in image generation and these prompts.
+The ten PNGs are AI-generated styling studies. Read coordinates and labels from the editable drawings. The [earlier prompt record](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/8ea26e7421b3dd84af3e1fa4041f3dbdc69f1d93e445aa2c94c69550e10ba5ec/docs/architecture/visuals/README.md#render-prompts) covers the unchanged receiver and venue images.
+
+<details>
+<summary>S010 compact mixer render</summary>
+
+The reference was the [front view](02-front.svg) rasterized at 1180 pixels wide.
+
+```text
+Make a photorealistic engineering product hero shot based EXACTLY on the dark physical mixer inside this attached dimensioned panel illustration.
+Preserve connector count, two-row 6+1 grid, individual labelling, status panel and scale positions exactly.
+Remove all surrounding poster text, diagrams and titles.
+Only the compact 238 mm wide, 80 mm high, 140 mm deep satin black powder-coated aluminium desktop mixer on a light warm grey seamless tabletop with a soft shadow, no rack ears or cables.
+Slightly elevated frontal studio photograph, level straight onto front panel with a glimpse of flat black top, softbox reflections.
+Landscape composition, the box fills most of the frame with a narrow clean margin, professional realistic machined edges and tiny screws.
+The front face is 3 times as wide as tall.
+Strictly two rows.
+Each row has exactly six BLACK FEMALE COMBO XLR sockets with three small circular receptacle holes around one large central metal-lined quarter-inch TRS jack in EVERY socket.
+Upper row latches above, bottom row latches below.
+Print these six labels across the top above the six combos in small crisp white lettering: "I/O 01" "I/O 02" "I/O 03" "I/O 04" "I/O 05" "I/O 06".
+Under bottom row: "I/O 07" "I/O 08" "I/O 09" "I/O 10" "I/O 11" "I/O 12".
+After the six identical combo columns, there is one additional separate seventh column, bounded by thin cyan lines, with only two male XLR sockets one over the other, each with three gold pins.
+Upper label "MAIN L", lower label "MAIN R".
+Far right strip as in reference: a tiny cyan display "M01" and "6 IN 6 OUT", five tiny shared round lights vertically, "USB" "LAN" "SYNC" "SYS" "SIG", one small headphone jack "PHONES".
+Total of 14 large connectors and one small phones jack.
+No logo, no knobs, no sliders, no individual LEDs, no surrounding text.
+```
+
+</details>
+
+<details>
+<summary>S010 compact rear render</summary>
+
+The reference was the [rear view](03-rear.svg) rasterized at 1100 pixels wide.
+
+```text
+Create a matching photorealistic industrial product photograph of the BACK panel of this compact digital mixer based on the supplied reference.
+Show only the dark black metal box with the exact port layout from the reference.
+Remove the surrounding poster, headings, footer, lines and background.
+A compact 238 mm wide, 80 mm high, 140 mm deep satin black fine powder coated aluminium enclosure on a light warm grey seamless studio tabletop with a soft shadow.
+Slightly elevated dead-on rear studio photograph, level straight onto rear with a small glimpse of flat black top, softbox reflections.
+Landscape framing with a narrow clean margin, professionally machined edges and photorealistic small panel details.
+Black rear panel is three times as wide as tall.
+Preserve the number, function, position and text of all connectors.
+On far left and far right at half height, two small gold threaded antenna fittings labelled "WI-FI 1" and "WI-FI 2".
+TOP ROW left to right exactly these five: small USB-C port with a narrow blue tongue labelled "PC 3.0", one horizontal USB-A port labelled "HOST", a rectangular RJ45 jack in thin green outline labelled "CONTROL" in green, then exactly TWO round rugged locking RJ45 sockets in black square flanges with fine cyan outlines, clearly labelled "LINK A" and "LINK B" in cyan.
+LOWER ROW: on the left a smooth horizontal black flush rectangular radio window with small cyan lettering "MON TX", in the middle one DC round inlet with gold centre pin labelled "DC IN", next right a small vertical black rocker switch with white I O symbols labelled "POWER".
+All text on the metal surface is small, precise, white unless specified.
+No analog audio connectors.
+No other ports, no attached antennas or cables, no rack ears, no logos, no text outside the device.
+```
+
+</details>
+
+### Archived S008 prompts
 
 <details>
 <summary>Front of the 2U mixer</summary>

@@ -2,39 +2,73 @@
 
 [Overview](../../README.md) · [All images and sources](visuals/README.md) · [Connections](#one-box-in-two-setups) · [Rack](#freestanding-and-rack-use) · [Receiver](#monitoring) · [Event example](#at-the-event) · [Linked mixers](LINKED-MIXERS.md)
 
-**External concept · S009.** Design the mixer around the **Hammond RMCS19038BK1**, a 19-inch 2U aluminium case. The [chassis decision](../decisions/ADR-008.md) compares heights and sets out the physical limits. The stock body dimensions come from Hammond. Port positions and receiver sizes are design targets.
+**External concept · S010.** A sound engineer can patch twelve analog sockets in any combination of inputs and outputs. Main L/R has its own pair of physical connectors. The starting layout uses six inputs, six line sends and both mains.
 
-| Product | Dimensions | Purpose |
+[![Compact tabletop mixer with twelve numbered I/O sockets and a dedicated Main column](visuals/01-compact.png)](visuals/02-front.svg)
+
+| Product | Working dimensions | Installation |
 | --- | --- | --- |
-| Mixer | 431.80 mm wide × 88.34 mm high × 203.44 mm deep | 2U, 482.60 mm across the removable ears |
-| Receiver, either face | 45 mm wide × 65 mm high × 18 mm deep including closed clip, below 80 g | Select a private feed in the app and listen on wired headphones |
+| Mixer | 238 mm wide × 80 mm high × 140 mm deep | Table or one per 19-inch 2U tray |
+| Receiver, either face | 45 mm wide × 65 mm high × 18 mm deep with closed clip | Wearable, under 80 g target |
 
-![Front elevations of both products at one scale](visuals/13-comparison.svg)
+[Compare at the same scale](visuals/13-comparison.svg) · [Full-size print sheets](visuals/mockup-a4.pdf) · [Case selection and coordinates](../decisions/ADR-008.md)
 
 ## One box in two setups
 
 ### Front panel
 
-![Full-width mixer with two rows of thirteen XLR connectors and the status strip at right](visuals/02-front.svg)
+![Upper row I/O 01–06, lower row I/O 07–12, separate Main L and R, summary screen and PHONES](visuals/02-front.svg)
 
-All **26 program connectors** now face the operator. The top row reads IN 1–6, AUX 1–6 and MAIN L. The bottom row reads IN 7–12, AUX 7–12 and MAIN R. Cyan dividers separate the banks. The additional front headphone jack always follows Main L/R.
+Read the numbers left to right. Each row holds six assignable sockets. The seventh column holds the two fixed male XLRs. A slim strip beside them carries the screen, five shared lamps and the Main headphone jack. This gives **14 program connections plus PHONES**.
 
-| Bank | Plug and purpose |
-| --- | --- |
-| IN 1–12 | Female combo sockets accept male XLR plugs or 6.35 mm TRS jacks. TS compatibility remains open. Gain and phantom settings live in the app. Phantom power applies to XLR contacts only. |
-| AUX 1–12 | Male three-pin XLR outputs take female cable ends for monitor amplifiers, in-ear systems and speaker zones. |
-| MAIN L and R | Two dedicated male XLR outputs in their own column feed the left and right PA channels. |
-| Status and MAIN jack | The small screen shows the module ID, link state and monitor transmitter status. Five shared lamps indicate USB, LAN, SYNC, SYS and SIG. The headphone jack plays the stereo mains even while a private receiver cue is active. |
+| Mark | Starting patch | What can change |
+| --- | --- | --- |
+| I/O 01–06 | Six mic or line inputs | Any individual position can become a line output. |
+| I/O 07–12 | Six balanced line outputs | Any individual position can become a mic or line input. |
+| MAIN L and R | Stereo PA feed | Always outputs. They consume zero positions from the twelve. |
+| PHONES | Main L/R only | The app-selected wireless cue never changes this jack. |
+| Screen and shared indicators | Module ID, input and output totals, USB, LAN, SYNC, SYS and SIG | Show channel levels, clipping, phantom state and the port map in software. No individual meter lamps on the panel. |
 
-The software shows levels, clipping and phantom state for each input. Disabling a route never changes a socket’s direction. The listen jack size and level control remain open.
+### Assign a socket
 
-[Front elevation](visuals/02-front.svg) · [Connector identification](visuals/06-connectors.svg) · [Software channel examples](visuals/19-allocation.svg)
+[Open the patch planner source](patch-planner.html) and download the HTML file from GitHub. Open it locally. Tap a numbered socket to change direction and its XLR/TRS button to choose a cable. The planner totals the leads for each role and prints a show patch. The planner simulates the choices. It has no connection to a mixer.
+
+![Direction examples with one IN or OUT per numbered position and the same Main L and R](visuals/19-allocation.svg)
+
+**Example.** A guest needs another microphone. Starting at 6/6, free I/O 09 from its send and assign it to input. The same box now has seven inputs and five sends, plus both mains. If I/O 02 is no longer needed as an input, set it to output for a new send. You are back to 6/6 with a different socket map. Every other position keeps its number.
+
+The operator chooses the direction of a physical socket separately from the signal routed to it. An output can take a monitor mix or another permitted line feed. The number of independent mixes still depends on the audio engine. Each socket has one role at a time, so inputs + assignable outputs = 12. A role can be muted or unused. All 4,096 binary assignments are in scope, including 12/0 with Main L/R available and 0/12 fed from playback or linked sources.
+
+### Cables for the NCJ6FA-H
+
+All twelve numbered positions use the same [Neutrik NCJ6FA-H](https://www.neutrik.com/en/product/ncj6fa-h). Each combines a female three-pin XLR receptacle and a 6.35 mm TRS jack. **Software selects IN or OUT for the whole socket.** The engineer chooses one plug. Changing the plug style does not set the direction or add another channel.
+
+| Software role | Mixer end of the cable | Other end | Phantom |
+| --- | --- | --- | --- |
+| IN · XLR | Male XLR into the numbered combo | Microphone or balanced source | Off by default. Enable only for a compatible XLR microphone. |
+| IN · jack | 6.35 mm TRS plug | Balanced line source | Off |
+| OUT · XLR | Male XLR into the numbered combo | Custom lead matched to a balanced line input | Off at both devices |
+| OUT · jack | 6.35 mm TRS plug | Balanced line destination | Off at both devices |
+| Fixed MAIN L or MAIN R | Female XLR cable end | PA line input | Off |
+
+**Custom XLR output example.** For a numbered combo feeding a female XLR line input, the lead needs a male XLR plug at each end. Mark both ends with the socket ID, destination and signal direction. For example, label one end “M1 I/O 09 OUT” and the other “Monitor amp LINE IN”. Keep these leads separate from microphone cables. Check the destination for external phantom or another active output before connecting. Never connect two driven outputs.
+
+The [connector drawing](visuals/06-connectors.svg) shows the four intended combinations. Balanced TRS is the working jack format. Unbalanced TS compatibility remains open. Neutrik specifies the physical receptacle. Software-controlled direction, contact selection, level handling, muting and protection depend on mixer hardware that still needs validation. Check [phantom voltage limits](../research/POWER.md#connector-voltage-review) before approving the design.
+
+### Changing direction
+
+1. In the proposed app, select a module and I/O number. Review the existing route, phantom state and any affected recorder, monitor or cue before choosing the new direction.
+2. Confirm the change. The mixer mutes that position, disables phantom and the previous path, and verifies the previous drive or phantom voltage has cleared. Incompatible routing stays disconnected.
+3. Follow the repatch prompt. Check the cable and the device at the other end. Neither plug type identifies whether the far end is a source or a destination.
+4. Confirm the new role and route. Verify the input level or send destination before unmuting. On a fault or interrupted change, leave that path muted and show the reason. Keep other routes running. Apply the same checks to show recall and linked modules.
+
+See [V18](../validation/TEST-PLAN.md#v18-socket-direction) for verification. The app workflow, switching circuitry, sensing method and timing remain proposals.
 
 ### Rear panel
 
 ![Rear equipment connections, antenna fittings, monitor window, power inlet and switch](visuals/03-rear.svg)
 
-Keep the equipment wiring in the rack. A change of microphone, monitor send or PA cable should require access only to the front. The [side walls](visuals/05-side.svg) have no plugs or vents. The [coordinate table](../decisions/ADR-008.md#rear-coordinates) reserves space for each rear connection.
+Keep the equipment wiring in the rack. A change of microphone, monitor send or PA cable should require access only to the front. The [side walls](visuals/05-side.svg) stay clear of cables. The [coordinate table](../decisions/ADR-008.md#rear-coordinates) reserves space for each rear connection.
 
 | Mark | Connect here |
 | --- | --- |
@@ -44,7 +78,7 @@ Keep the equipment wiring in the rack. A change of microphone, monitor send or P
 | LINK A and LINK B | Two dedicated cyan expansion ports. Connect B to the next module’s A. |
 | WI-FI 1 and 2 | Two antenna attachment points for the integrated dual-band hotspot |
 | DC IN and POWER | Independent supply inlet and switch on every module |
-| MON TX | Flush area above the rear USB ports for dedicated wireless monitoring, separate from hotspot control |
+| MON TX | Flush area below the rear USB ports for dedicated wireless monitoring, separate from hotspot control |
 
 ### Hotspot antenna
 
@@ -56,35 +90,20 @@ The concept uses a separate DC lead for each mixer. Route it along the rear of t
 
 ### Freestanding and rack use
 
-![Rack front and plan view with analog leads in front and equipment connections at the back](visuals/23-rack.svg)
+![Compact mixer secured on a 19-inch tray with open space on either side](visuals/23-rack.svg)
 
-Fit the supplied ears for a 19-inch rack and leave off the feet. The [Hammond mechanical drawing](https://www.hammfg.com/files/parts/pdf/RMCS19038BK1.pdf#page=1) gives a mounting slot spacing of 466.09 mm across and 44.45 mm vertically. The 88.34 mm body leaves 0.56 mm total within a 2U pitch. The [six-unit rack](visuals/16-stack.svg) uses 12U before cable support or cooling space.
+Use the [238 × 80 × 140 mm case study](../decisions/ADR-008.md) on a table or a secured rack tray. The two dedicated mains add a seventh column and 28 mm to the previous 210 mm sketch. Two boxes would require 476 mm of clear shelf width before fasteners or gaps. Plan **one box per 2U tray**. A six-box stack needs 12U nominally before additional ventilation or supports.
 
-For a table, remove the ears and use the supplied feet. Include hardware and feet when measuring the carry case. The [stock lid](visuals/04-enclosure.svg) is plain. Test stability with the full cable load before stacking units outside a rack.
-
-At a show, dress input cables toward the left and output cables toward the right. Support both bundles below the face so they do not pull on the connectors. Keep the display and headphone jack accessible. Include both front plug depth and rear cable bends when checking a flight case.
+Dress stage leads below the panel. Keep the microphone releases, screen and PHONES accessible. Measure rear cable bends, both antenna positions and the front and rear covers under load.
 
 ### Fit check
 
-![Approximate case dimensions and cable shells overlaid on the front sockets](visuals/07-dimensions.svg)
+![XLR shell overlay and nominal cable spacing on the compact enclosure](visuals/07-dimensions.svg)
 
-![Body coordinates, row clearances and usable depth zones](visuals/26-chassis.svg)
-
-The [space plan](../decisions/ADR-008.md#front-coordinates) uses two rows of 13 sockets. The four long case brackets leave only 61.77 mm of height behind the panels. Rotating the bottom row brings the terminals toward the centre. The layout leaves **1.085 mm nominally at each bracket** before tolerances. Check the [complete position list](visuals/panel-centres.csv) against an assembled chassis before designing cutouts.
-
-| Spacing study | Front inputs | Front outputs |
-| --- | ---: | ---: |
-| Horizontal centre spacing | 29 mm | 29 mm |
-| Row spacing | 34 mm | 34 mm |
-| Example cable shell diameter | [19 mm male](https://www.neutrik.com/media/8225/download/nc3mxx-2.pdf?v=1#page=1) | [19.2 mm female](https://www.neutrik.com/media/8223/download/nc3fxx-1.pdf?v=1#page=1) |
-| Clear gap between nearest shells | 10 mm across, 15 mm vertically | 9.8 mm across, 14.8 mm vertically |
-
-Allow 31 mm at each bank boundary. Keep the top and bottom labels upright. Check shell sizes against the actual plugs, including release tabs and strain-relief boots.
-
-1. Print the [three-page A4 mock-up](visuals/mockup-a4.pdf) at actual size in landscape orientation. Verify the 50 mm reference on each sheet. Trim the left margin of sheet 2 along the two crosses. Lay it on sheet 1, aligning both crosses. The front joins between AUX 1 and AUX 2. Sheet 3 contains the side walls and receiver faces.
-2. Verify 482.60 mm across the ears and 431.80 mm across the bare body. Use the paper faces on an 88.34 mm high, 203.44 mm deep model. Repeat on the assembled Hammond case with real bracket hardware and connector samples.
-3. Populate both rows and the Main headphone jack. Reach IN 3, IN 9, AUX 4 and AUX 10 with neighbouring cables in place. Release each in turn without disturbing its neighbours. Check the labels and screen from above and at rack height.
-4. Fit the rear cables and antennas. Reach the power switch and close both rack covers. Repeat with units above and below. Record the space needed beyond each panel and any interference in [V11](../validation/TEST-PLAN.md). The paper study cannot establish mechanical or thermal performance.
+1. Print the [A4 mock-up](visuals/mockup-a4.pdf) at actual size, landscape. Check each 50 mm bar. Page 1 contains the complete front and rear. Page 2 has both sides and the receiver views. Page 3 shows the footprint.
+2. Confirm the 238 mm face width and 80 mm height. Wrap the sheets around a 140 mm deep model. Compare the [coordinates](visuals/panel-centres.csv) with a real case, including its panel grooves and joints.
+3. Fit all twelve I/O leads, both mains and PHONES. Test all four XLR and TRS input and output combinations, including custom XLR sends and mixed rows. Release I/O 03 and 09 without removing neighbours. Test labels, plugs and screen visibility with the unit above and below eye level.
+4. Secure the box on its tray. Check neighbouring equipment, covers, both Wi-Fi antennas and every rear cable. Test stability separately on a table. Record results under [V11](../validation/TEST-PLAN.md#v11-mixer-fit).
 
 ## Monitoring
 
@@ -96,10 +115,10 @@ Allow 31 mm at each bank boundary. Keep the top and bottom labels upright. Check
 
 | Destination | What it plays | Who selects it |
 | --- | --- | --- |
-| Front MAIN jack | Main L/R only | Fixed |
+| Front PHONES jack | Main L/R only | Fixed |
 | Phone or PC monitor playback | Main L/R only | Fixed, even when the app is editing IN 04 |
 | Wireless receiver headphone output | An individual input, AUX, Main L/R or personal mix | The app assigns a feed to a particular receiver |
-| Musician’s physical AUX | Assigned stage mix through a suitable amp or in-ear system | Separate mix routing |
+| Line output assigned to a musician | Assigned stage mix through a suitable amp or in-ear system | Separate mix routing |
 
 Multitrack recording and DAW returns are separate from the fixed phone and PC listening feature. For the receiver, proposed input choices include pre/post EQ, pre/post compression, pre-fader listen (PFL) and after-fader listen (AFL). Review the available taps and number of independent cues before promising simultaneous use.
 
@@ -138,18 +157,18 @@ A and B are example range names. Regional availability, congestion indication, r
 
 | Connection | Example show |
 | --- | --- |
-| IN 1–3, 4, 5–6 | Three microphones, lead vocal, stereo keyboard |
-| AUX 1–2, 3–4, 5–6 | Two wired monitor amplifiers and a stereo in-ear system |
+| I/O 01–03, 04, 05–06 as inputs | Three microphones, lead vocal, stereo keyboard |
+| I/O 07–08, 09–10, 11–12 as outputs | Custom XLR leads to two stage monitors, TRS sends to stereo in-ears and two more sends to a stereo zone |
 | MAIN L/R | Left and right PA feeds |
 | HOST and PC 3.0 | External eight-fader controller and computer respectively |
 | Tablet and phone | Tablet mixes the show. Phone assigns Receiver 01 to the vocal. Its own monitor still plays Main L/R. |
 | Receiver 02 | Example personal mix for another listener, subject to independent feed capacity |
 
-[Operating examples](visuals/19-allocation.svg) use 6/6, 9/3, 12/0, 3/9 or 0/12 active inputs/AUX plus two mains. Simultaneous 12/12 plus mains is a full-duplex candidate requiring validation. The [group map](LINKED-MIXERS.md#group-channel-map) counts physical sockets separately.
+The [group map](LINKED-MIXERS.md#group-channel-map) keeps socket identities stable when directions change.
 
 ## Earlier drawings
 
-The [S008 renders](visuals/README.md#earlier-mixer-renders) show the styling before the Hammond chassis was chosen. Use the current vector views for the panel layout.
+The [S009 full-width layout](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/tree/5be0c62c548f56bb712f0605f6a0b3644966b07d59d5b6992a2a0507e57c1f69/docs/architecture/visuals) and [S008 renders](visuals/README.md#earlier-mixer-renders) show the retired fixed banks.
 
 The [split-panel mixer and open tray](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/tree/8ea26e7421b3dd84af3e1fa4041f3dbdc69f1d93e445aa2c94c69550e10ba5ec/docs/architecture/visuals) document the earlier twelve-input design. The [previous six-input gallery](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/tree/66e69529dad3189ee2db8dd3c07eeae50fec1ddee43d8fc97c77468338cc2e5a/docs/architecture/visuals) preserves the earlier panel layout. The [former exploded illustration](archive/06-input-exploded.svg) belongs to that version. The [16-input panel](archive/16-input/mixer-panels.svg), [event connections](archive/16-input/show-connections.svg), [two-box map](archive/16-input/linked-mixers.svg) and [earlier meter study](archive/hero-with-meters.png) remain available for comparison.
 

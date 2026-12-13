@@ -1,40 +1,38 @@
 # Digital Audio Mixer
 
-An open-source live mixer and a pocket wireless receiver for sound engineers. Patch the stage at the rack, walk the room with a phone and listen to a chosen microphone through the receiver. The audience keeps hearing the main mix.
+A compact open-source live mixer for sound engineers. **Choose the direction of each of twelve sockets, in any order.** Two separate Main L/R outputs keep feeding the PA regardless of that split.
 
-[![Front views of the 2U mixer and two wearable receivers at the same scale](docs/architecture/visuals/13-comparison.svg)](docs/architecture/PRODUCT-CONCEPT.md)
+[![Compact mixer with two rows of six assignable sockets, two separate Main XLRs, display and headphone jack](docs/architecture/visuals/01-compact.png)](docs/architecture/visuals/02-front.svg)
 
-**Product concept** · The images show design proposals. The project has no buildable hardware, released firmware or measured performance yet.
+**Product concept** · The render illustrates a proposed connector scheme. Hardware and firmware have yet to be built and tested.
 
 [Product guide](docs/architecture/PRODUCT-CONCEPT.md) · [All images](docs/architecture/visuals/README.md) · [Engineering handbook](docs/README.md) · [Roadmap](docs/ROADMAP.md) · [Status](docs/progress/STATUS.md) · [Development log](docs/progress/SESSION-LOG.md)
 
 ## Patch the stage from the front
 
-[![Front with twelve combo inputs, twelve AUX outputs, two Main outputs, status display and headphone jack](docs/architecture/visuals/02-front.svg)](docs/architecture/visuals/02-front.svg)
+Start with **6 inputs and 6 outputs, plus Main L/R**. The two rows give each socket a permanent number. Set I/O 02 to output and I/O 09 to input, for example, and you still have a 6/6 mix. Change only I/O 09 from the starting patch for 7 inputs and 5 outputs. Both rows support either direction.
 
-All 26 analog connections face the engineer. Plug microphones or 6.35 mm line leads into the twelve combo sockets on the left. The twelve male AUX outputs and Main L/R pair sit on the right, beside the status display and Main headphone jack. Channel meters live in software.
+**[Try the offline patch planner](docs/architecture/patch-planner.html)** · Download the HTML file from GitHub and open it in a browser. Select each direction and cable type, check the lead counts or print a patch sheet. It runs locally without hardware.
 
-[![Rear with USB, control LAN, expansion links, antennas and power](docs/architecture/visuals/03-rear.svg)](docs/architecture/visuals/03-rear.svg)
+[![Examples of different directions across the same twelve sockets, with separate fixed mains](docs/architecture/visuals/19-allocation.svg)](docs/architecture/PRODUCT-CONCEPT.md#assign-a-socket)
 
-Leave the computer, fader controller, network, expansion and power cables connected at the rear while changing stage cables at the front. The side walls stay clear of cables.
+Each numbered position uses a [Neutrik NCJ6FA-H](https://www.neutrik.com/en/product/ncj6fa-h). **Either XLR or 6.35 mm TRS can carry an input or an output.** Choose IN or OUT in software and use one plug at a time. An XLR send from a numbered socket needs a labelled custom lead with a male plug at the mixer. The two dedicated Main XLRs take standard female cable ends. See the [cable guide and changeover procedure](docs/architecture/PRODUCT-CONCEPT.md#cables-for-the-ncj6fa-h).
 
-## Chassis and rack space
+[![Rear panel with USB, LAN, expansion links, antennas and power](docs/architecture/visuals/03-compact-rear.png)](docs/architecture/PRODUCT-CONCEPT.md#rear-panel)
 
-Use the **Hammond RMCS19038BK1** for the first fit model. The 19-inch **2U** aluminium chassis measures **431.80 mm wide × 88.34 mm high × 203.44 mm deep**. With rack ears it spans 482.60 mm. Remove the ears for table use.
+## Chassis and expansion
 
-[![Front coordinates, clearances at the brackets and depth available for each section](docs/architecture/visuals/26-chassis.svg)](docs/decisions/ADR-008.md)
+The [compact layout](docs/decisions/ADR-008.md) measures **238 mm wide × 80 mm high × 140 mm deep**. The extra column holds both Main connectors. Plan for one module per 2U tray in a 19-inch rack. Case fit, cooling and mounting need physical tests.
 
-[Why 2U](docs/decisions/ADR-008.md#why-2u) · [Panel coordinates](docs/architecture/visuals/panel-centres.csv) · [Full-size A4 mock-up](docs/architecture/visuals/mockup-a4.pdf) · [Rack installation](docs/architecture/visuals/23-rack.svg)
+[Chassis drawing](docs/architecture/visuals/26-chassis.svg) · [Panel coordinates](docs/architecture/visuals/panel-centres.csv) · [Full-size A4 mock-up](docs/architecture/visuals/mockup-a4.pdf) · [Rack installation](docs/architecture/visuals/23-rack.svg)
 
-The drawing leaves just **1.085 mm** at each bracket before tolerances. Physical fit and cooling in the unvented enclosure still need testing.
-
-A group of **six identical mixers** occupies 12U before cooling and cable support. It provides 72 physical inputs, 72 AUX outputs and 12 Main outputs. One USB-C cable connects the group to a computer. Simultaneous capacity and the proposed 96 × 96 recording interface still need testing.
+Link up to six mixers for **72 assignable sockets plus six Main pairs**. With the starting patch on every unit that gives 36 inputs, 36 line outputs and 12 dedicated Main connectors. One USB-C connection from the master should present one device to the computer. Simultaneous performance and the proposed 96 × 96 USB mode still need verification.
 
 ## What the engineer hears
 
 | Listening point | Audio |
 | --- | --- |
-| Mixer MAIN headphone jack | Main L/R only |
+| Mixer PHONES jack | Main L/R only |
 | Phone or computer monitor playback | Main L/R only |
 | Wired headphones on the dedicated wireless receiver | The app selects an input, AUX, Main L/R or personal mix for that receiver. |
 

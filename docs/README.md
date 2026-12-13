@@ -4,7 +4,7 @@
 
 ## Read from the system down
 
-1. Start with the [mixer and receiver concept](architecture/PRODUCT-CONCEPT.md). Compare [listening destinations](architecture/PRODUCT-CONCEPT.md#monitoring), check the [chassis choice and space allocation](decisions/ADR-008.md), [patch an event](architecture/PRODUCT-CONCEPT.md#at-the-event) and follow the [power supply](architecture/PRODUCT-CONCEPT.md#where-the-power-goes).
+1. Start with the [mixer and receiver concept](architecture/PRODUCT-CONCEPT.md). Try the [offline patch planner](architecture/patch-planner.html), compare [listening destinations](architecture/PRODUCT-CONCEPT.md#monitoring), check the [chassis choice and space allocation](decisions/ADR-008.md), [patch an event](architecture/PRODUCT-CONCEPT.md#at-the-event) and follow the [power supply](architecture/PRODUCT-CONCEPT.md#where-the-power-goes).
 2. The [project charter](../PROJECT.md#from-design-to-a-finished-unit) connects the physical design, electronics, firmware and applications to the finished mixer. The [requirements](REQUIREMENTS.md) distinguish confirmed goals from proposals.
 3. Follow the [internal system diagram](../PROJECT.md#3-architectural-concept) into the [subsystem and interface descriptions](architecture/SYSTEM.md).
 4. The [latency budget](architecture/LATENCY-BUDGET.md) breaks down conversion, transport and processing. The [USB calculation](architecture/LATENCY-BUDGET.md#usb-payload-separate-path) covers a different signal path. The [power estimate](research/POWER.md) shows how microphone count affects the supply.
@@ -17,7 +17,7 @@ The links below open short registers. Follow the identifiers across a row to tra
 | Subsystem | Requirements | Research | Decisions | Tests |
 | --- | --- | --- | --- | --- |
 | Microphone inputs and analog gain | [REQ-AUD-001, 002](REQUIREMENTS.md) | [R02](research/README.md) | [ADR-002](decisions/README.md) | [V01](validation/TEST-PLAN.md) |
-| Routing, processing and monitor mixes | [REQ-AUD-003–005](REQUIREMENTS.md) | [R04](research/README.md) | [ADR-001, 003](decisions/README.md) | [V02](validation/TEST-PLAN.md) |
+| [Socket direction](architecture/PRODUCT-CONCEPT.md#assign-a-socket), routing and mixes | [REQ-AUD-003–006](REQUIREMENTS.md) | [R02, R04](research/README.md) | [ADR-001, 002, 003](decisions/README.md) | [V02, 18](validation/TEST-PLAN.md) |
 | Conversion, latency and fault isolation | [REQ-LAT-001–003](REQUIREMENTS.md) | [R03, R04, R07](research/README.md) | [ADR-001, 002](decisions/README.md) | [V03, V04](validation/TEST-PLAN.md) |
 | USB audio and Windows ASIO | [REQ-USB-001–004](REQUIREMENTS.md) | [R05](research/README.md) | [ADR-004](decisions/README.md) | [V05, V06](validation/TEST-PLAN.md) |
 | Ethernet, Wi-Fi and control | [REQ-NET-001–003](REQUIREMENTS.md) | [R06](research/README.md) | [ADR-005](decisions/README.md) | [V07](validation/TEST-PLAN.md) |
@@ -26,7 +26,7 @@ The links below open short registers. Follow the identifiers across a row to tra
 | [Wearable receiver and range selection](architecture/visuals/24-range.svg) | [REQ-MON-002–005](REQUIREMENTS.md) | [R13](research/README.md) | [ADR-011](decisions/README.md) | [V16](validation/TEST-PLAN.md) |
 | External faders and app control | [REQ-CTRL-001](REQUIREMENTS.md) | [R09](research/README.md) | [ADR-006](decisions/README.md) | [V17](validation/TEST-PLAN.md) |
 | Power, clocks and circuit boards | [REQ-HW-001–003](REQUIREMENTS.md) | [R07, R08](research/README.md) | [ADR-007](decisions/README.md) | [V09, V10](validation/TEST-PLAN.md) |
-| [2U chassis and panel layout](decisions/ADR-008.md) | [REQ-MECH-001–005](REQUIREMENTS.md) | [R08, R10](research/README.md) | [ADR-008](decisions/README.md) | [V11](validation/TEST-PLAN.md) |
+| [Compact chassis and rack tray](decisions/ADR-008.md) | [REQ-MECH-001–005](REQUIREMENTS.md) | [R08, R10](research/README.md) | [ADR-008](decisions/README.md) | [V11](validation/TEST-PLAN.md) |
 | Assembled mixer and software integration | [REQ-SYS-001](REQUIREMENTS.md) | [R10, R11](research/README.md) | [ADR-008, 009](decisions/README.md) | [V12](validation/TEST-PLAN.md) |
 | Editable sources and product releases | [REQ-SRC-001](REQUIREMENTS.md) | [R11](research/README.md) | [ADR-009](decisions/README.md) | [V13](validation/TEST-PLAN.md) |
 
@@ -69,6 +69,7 @@ Digital-Audio-Mixer/
 │   │   └── [topic folders]/           # Research reports, source indexes, comparisons
 │   ├── architecture/
 │   │   ├── PRODUCT-CONCEPT.md         # Mixer, receiver and event setup
+│   │   ├── patch-planner.html         # Offline twelve-socket layout tool
 │   │   ├── visuals/                   # Mixer, receiver, rack and print views
 │   │   ├── archive/                   # Earlier image versions
 │   │   ├── LINKED-MIXERS.md           # Combined control, timing and PC audio
@@ -76,7 +77,7 @@ Digital-Audio-Mixer/
 │   │   └── LATENCY-BUDGET.md          # Quantitative latency design and measurement model
 │   ├── decisions/
 │   │   ├── README.md                  # Decision register
-│   │   ├── ADR-008.md                 # 2U chassis choice and space allocation
+│   │   ├── ADR-008.md                 # Compact case and 2U tray study
 │   │   └── ADR-TEMPLATE.md            # Architecture decision template
 │   ├── validation/
 │   │   └── TEST-PLAN.md               # Requirement-linked verification plan
