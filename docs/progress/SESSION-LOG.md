@@ -35,3 +35,11 @@ Local Markdown checks reached all 14 documents from the overview and validated 1
 This update covers documentation only. No components, operating limits or architecture decisions were approved. No hardware, firmware or FPGA tests ran.
 
 **Next session** — Begin [T02](../ROADMAP.md#first-milestone) with the physical inputs and stage monitor mixes for a single live show.
+
+## S002
+
+**13 December 2026 — Documentation license**
+
+The owner chose [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) for the original documentation and diagrams. The published handbook at `95272bd` had no license file. This update adds the [full license](../../LICENSE) and [reuse guidance with an example credit](../../README.md#license). The handbook index and progress page link to that guidance.
+
+The license file matched the official Creative Commons plain text byte for byte. Hardware design files, FPGA source, firmware and software remain outside this grant. No engineering requirements changed or hardware tests ran. The next task remains [T02](../ROADMAP.md#first-milestone).

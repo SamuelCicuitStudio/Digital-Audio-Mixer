@@ -1,6 +1,6 @@
 # Engineering handbook
 
-[Mixer overview](../README.md) · [Current progress](progress/STATUS.md) · [Roadmap](ROADMAP.md) · [Development log](progress/SESSION-LOG.md)
+[Mixer overview](../README.md) · [Current progress](progress/STATUS.md) · [Roadmap](ROADMAP.md) · [Development log](progress/SESSION-LOG.md) · [License and reuse](../README.md#license)
 
 ## Read from the system down
 
@@ -47,6 +47,7 @@ Keep private correspondence, credentials, supplier quotes under restriction and 
 ```text
 Digital-Audio-Mixer/
 ├── README.md                          # Public overview and reading paths
+├── LICENSE                            # CC BY-NC-SA 4.0 for original documentation and diagrams
 ├── PROJECT.md                         # Product vision and scope
 ├── docs/
 │   ├── README.md                      # Handbook index and update procedure

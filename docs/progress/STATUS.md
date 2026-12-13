@@ -2,13 +2,13 @@
 
 [Mixer overview](../../README.md) · [Engineering handbook](../README.md) · [Roadmap](../ROADMAP.md) · [Development log](SESSION-LOG.md)
 
-**13 December 2026 · Concept and requirements · [Session S001](SESSION-LOG.md#s001)**
+**13 December 2026 · Concept and requirements · [Session S002](SESSION-LOG.md#s002)**
 
 The [first public revision](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/commit/b8323841e30d53ea0604445d361b1f3baf2e54362f83bbd6ec4f7b1b42eb9c7c) records the product concept in 13 Markdown files. It contains no schematics, FPGA logic, firmware, application code or bench measurements.
 
 ## What changed
 
-The [handbook index](../README.md#find-a-subsystem) now connects each subsystem to its requirements, open research questions, pending decisions and planned tests. The [roadmap](../ROADMAP.md#first-milestone) now describes the first operating profile to specify.
+The [license and reuse guide](../../README.md#license) explains how to share and adapt the project's documentation and diagrams and gives an example credit. The [handbook index](../README.md#find-a-subsystem) connects the engineering questions to the planned tests. The [first milestone](../ROADMAP.md#first-milestone) remains defining the operating requirements for a live show.
 
 ## What comes next
 
