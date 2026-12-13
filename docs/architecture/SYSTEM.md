@@ -1,4 +1,4 @@
-# System architecture — proposed v0.2
+# System architecture — proposed v0.3
 
 **Proposed architecture.** Start at the [panel and equipment drawings](PRODUCT-CONCEPT.md), then follow the [internal signal diagram](../../PROJECT.md#3-architectural-concept) and [power distribution](PRODUCT-CONCEPT.md#where-the-power-goes). The [requirements](../REQUIREMENTS.md) track acceptance criteria.
 
@@ -9,13 +9,14 @@
 | Audio engine | Sample-stream processing, routing, mixing, meters, independent monitor and USB taps | Parallel serial audio, register bus, FIFOs | Fixed frame deadlines; local path never waits for external services |
 | Analog outputs | Assigned line sends for wired band monitors and other destinations, separate Main L/R, DAC, reconstruction, balanced drivers and startup/shutdown mute | TDM/I2S | Low group delay, output levels, pop suppression |
 | USB subsystem | One USB-C device to the PC for USB3 audio in both directions and clock feedback | GPIF/parallel, PCIe or other validated link | ASIO support, sustained throughput, independent buffering |
-| Network/application | Wired Ethernet or Wi-Fi hotspot for control, metering, Main L/R playback and private cue selection, optional storage | SPI or MMIO for control; TDM or DMA for audio | Offline operation, permissions, reconnect, no live-path backpressure |
-| [Wireless monitor transmitter](visuals/22-radio.svg) | Send the selected audio directly to the engineer’s receive-only pack through the dedicated RF TX antenna | Audio from the mixer and cue assignment from the app | Maintain receiver audio when phone playback stops. Check coexistence with Wi-Fi. |
+| Network/application | Wired Ethernet or Wi-Fi hotspot for control, metering, Main L/R playback and optional cue control, optional storage | SPI or MMIO for control; TDM or DMA for audio | Offline operation, permissions, reconnect, no live-path backpressure |
+| [Empty slot on every motherboard](WIRELESS-MONITORING.md#motherboard-reservation) | Reserve space and power for one removable TX card | Stereo I²S from the FPGA plus clock, configuration and supervision | With no card, boot and operate the full standard mixer. Power off for card changes. |
+| [Optional FLEX Monitor](visuals/22-radio.svg) | Route one selected stereo feed to an engineer’s RX across up to six linked modules | FPGA matrix to the fitted card and dedicated antenna | Audio bypasses Linux, Bluetooth and phone playback. Preserve the wired paths through RF faults. |
 | [Linked mixers](LINKED-MIXERS.md) | Synchronized audio from multiple boxes, shared controls and one channel map for PC audio | Dedicated LINK A and LINK B, timing and audio forwarding, group USB endpoint on master | Isolate local mixing from stalled clients, bound inter-box delay and preserve channel identity on failure |
 | Supervisor | Optional separate watchdog, rail sequencing, phantom and fault handling | GPIO, SPI, I2C | Safe failure and recovery without resetting live core unnecessarily |
 | Clock/power | Common local audio reference, independent external clock crossings and power/reset domains | MCLK, BCLK, FS, reset, rails | No avoidable ASRC in local path, safe clock/reset ordering |
 
-The [previous exploded view](archive/06-input-exploded.svg) documents the retired six-input enclosure. See the [current external interfaces](PRODUCT-CONCEPT.md#rear-panel) and [listening destinations](PRODUCT-CONCEPT.md#monitoring). The mixer jack and phone or PC monitor play Main L/R only. Only the sound engineer uses the wireless receiver. The app selects its cue. Band mixes use wired AUX outputs and keep playing if the RF link fails. The [compact chassis plan](../decisions/ADR-008.md#depth-allocation) reserves 35 mm at the front, 50 mm in the centre and 45 mm at the rear. Detailed mounting and internal board layout remain open.
+The [previous exploded view](archive/06-input-exploded.svg) documents the retired six-input enclosure. See the [current external interfaces](PRODUCT-CONCEPT.md#rear-panel) and [listening destinations](PRODUCT-CONCEPT.md#monitoring). The mixer jack and phone or PC monitor play Main L/R only. Only the optional kit supplies a private cue for the sound engineer. The app or a compatible surface selects it. Band mixes use wired AUX outputs and keep playing if the RF link fails. The [compact chassis plan](../decisions/ADR-008.md#depth-allocation) reserves 35 mm at the front, 50 mm in the centre and 45 mm at the rear. Detailed mounting and internal board layout remain open.
 
 ## Direction control
 
@@ -41,4 +42,4 @@ Use one authoritative audio sample counter/frame ID for local processing. Stage 
 
 ## Interface contracts to create later
 
-`AUDIO-TDM.md`, `FPGA-REGISTER-MAP.md`, `USB-AUDIO.md`, `NETWORK-CONTROL.md`, `REMOTE-MONITOR.md`, `CLOCK-RESET-POWER.md`, `BOARD-INTERCONNECT.md`. Each should include version, owner, electrical/timing/protocol requirements, error behavior and associated tests. Create them when research is sufficient; do not fabricate register definitions now.
+`AUDIO-TDM.md`, `FPGA-REGISTER-MAP.md`, `USB-AUDIO.md`, `NETWORK-CONTROL.md`, [FLEX Monitor interface](WIRELESS-MONITORING.md#motherboard-reservation), `CLOCK-RESET-POWER.md`, `BOARD-INTERCONNECT.md`. Each should include version, owner, electrical/timing/protocol requirements, error behavior and associated tests. Create them when research is sufficient; do not fabricate register definitions now.

@@ -10,7 +10,7 @@
 
 1. Connect equipment at the rear and patch all analog audio at the front. Power each module separately. Designate module 1 as master and connect its USB-C port to the computer. Leave the other USB-C ports free. The computer is the USB host. The master acts as its audio device.
 2. Connect **LINK B** on module 1 to **LINK A** on module 2. Continue the same pattern through module 6. Five cables carry audio, synchronization and control. Leave the first LINK A and last LINK B free.
-3. Connect the engineer's laptop to the green **ETHERNET** control port for wired control, or join the master's hotspot on a phone or tablet. The proposed group uses one hotspot. The amber RF TX antenna carries the sound engineer’s private cue. The band uses wired AUX sends on the assigned modules. How the group selects an active monitor transmitter remains open. The dedicated links have their own connector markings and purpose. The cable drawing does not establish LAN compatibility.
+3. Connect the engineer's laptop to the green **ETHERNET** control port for wired control, or join the master's hotspot on a phone or tablet. The proposed group uses one hotspot. The band uses wired AUX sends on the assigned modules. Every standard mixer has an empty FLEX slot. The group works without a monitor card. The dedicated links have their own connector markings and purpose. The cable drawing does not establish LAN compatibility.
 
 Compare the [two- and six-module chains](visuals/20-daisy.svg) with a [middle master in three or six modules](visuals/21-middle.svg). The case stays the same. Automatic discovery and one group view are goals for verification.
 
@@ -44,7 +44,7 @@ Save module identity, direction and patch with the show. Review role changes bef
 | 5 | 60 | 30 | 30 | 10 | 4 |
 | 6 | 72 | 36 | 36 | 12 | 5 |
 
-For **N** modules, choose **I** inputs and **12N − I** line outputs. The **2N** Main connectors stay available. The [capacity drawing](visuals/25-scale.svg) counts physical sockets. The number of independent mixes is still open. PHONES and phone or PC monitor playback follow Main L/R. The engineer can audition a linked input or AUX on the wireless RX without changing the band’s wired feeds.
+For **N** modules, choose **I** inputs and **12N − I** line outputs. The **2N** Main connectors stay available. The [capacity drawing](visuals/25-scale.svg) counts physical sockets. The number of independent mixes is still open. PHONES and phone or PC monitor playback follow Main L/R. With the optional kit, the engineer can audition a linked source without changing the band’s wired feeds.
 
 Each box can have its own [patch](PRODUCT-CONCEPT.md#assign-a-socket). For example, a 9/3 stage box and a 4/8 monitor box together give 13 inputs, 11 sends and four Main connectors. A six-box group can assign all 72 positions to input, leaving zero assignable sends. It cannot also provide 72 line sends.
 
@@ -66,7 +66,7 @@ At 96 kHz with four bytes per sample, one stream contributes 3.072 Mbit/s. For s
 | Six inputs on every box | 30 | 92.160 | 36 | 110.592 |
 | All twelve positions on each box set to input | 60 | 184.320 | 72 | 221.184 |
 
-These are raw active source payloads. A fixed transport slot map can consume bandwidth even for silent channels. Budget downstream sends, Main feeds, playback, the engineer’s private cue, timing and overhead separately. The proposed 96 × 96 USB mode would use 294.912 Mbit/s **per direction** before overhead. USB channel capacity does not change the physical I/O count.
+These are raw active source payloads. A fixed transport slot map can consume bandwidth even for silent channels. Budget downstream sends, Main feeds, playback, any optional engineer cue routed over LINK, timing and overhead separately. The proposed 96 × 96 USB mode would use 294.912 Mbit/s **per direction** before overhead. USB channel capacity does not change the physical I/O count.
 
 Measure local input to local output, linked input to remote output and PC capture separately. The [local latency objective](LATENCY-BUDGET.md) applies only to the local path.
 
@@ -85,3 +85,9 @@ Checked 13 December 2026 for [R12](../research/README.md). These examples identi
 
 - The [Yamaha DME7 reference manual, “Daisy-chain connection”](https://manual.yamaha.com/pa/processor/dme7/en/04_about_dante_en.html) describes accumulating delay and the effect of a broken cable in one commercial implementation. Its limits apply to that implementation.
 - The [Audinate Dante Virtual Soundcard guide, version 4.5.x, “About Dante Virtual Soundcard”](https://dev.audinate.com/GA/dvs/userguide/webhelp/content/about_the_dante_virtual_soundcard.htm) illustrates how software exposes Ethernet audio to Windows ASIO applications. No dependency on that product is assumed. Compare open implementations and distribution terms before [ADR-010](../decisions/README.md).
+
+## Optional monitoring across the group
+
+[![Six modules with one active TX card on M3 serving one engineer](visuals/28-linked-cue.svg)](WIRELESS-MONITORING.md#from-the-stage-to-the-headphones)
+
+One active FLEX Monitor TX card in any supported module is sufficient. Select M6 input 04 on the app or a compatible surface. With the card in M3, the group matrix routes that source through M5 and M4 to M3. M1 can remain the USB master. The card receives only the selected stereo pair and sends it to the engineer’s RX. The PC interface and number of wired sends stay unchanged. Verify tap identity, timing, routing capacity and loss of the source or TX module under [V20](../validation/TEST-PLAN.md#flex-monitor-validation).

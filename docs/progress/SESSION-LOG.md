@@ -169,3 +169,17 @@ Updated [REQ-MON-002 and REQ-MON-006](../REQUIREMENTS.md), the [listening paths]
 [V08](../validation/TEST-PLAN.md) now checks that cue selection, receiver mute and RF loss leave the band’s wired AUX mixes and Main L/R unchanged. Hardware verification remains open.
 
 **Next session** — Count the wired mono and stereo mixes for a real show under [T02](../ROADMAP.md#first-milestone) and continue the planned V11 and V18 fit and changeover checks.
+
+## S013
+
+**14 December 2026 — Standard mixer first, FLEX Monitor as a future option**
+
+The owner separated the standard mixer from the engineer’s monitoring kit. The standard motherboard reserves an empty slot. Wi-Fi and Ethernet still provide control and Main L/R software playback. Wired AUX feeds serve the band. One optional FLEX Monitor TX in any supported unit can supply one stereo cue to FLEX Monitor RX across a group of up to six. This supersedes the built-in transmitter in [S012](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/tree/aecab58ffcd4318b874a612fd71960de5b7bba555504a5f0f8baf46c22917ff4).
+
+Removed the engineer event photo. Updated the [standard rear](../architecture/visuals/03-rear.svg), coordinates, [kit and insertion illustration](../architecture/visuals/27-flex.svg), receiver and use drawings, [six-mixer path](../architecture/visuals/28-linked-cue.svg) and [print sheets](../architecture/visuals/mockup-a4.pdf). The receiver now targets 40 × 50 × 18 mm. The mixer dimensions and front patch are unchanged.
+
+Revised the charter, requirements, handbook, architecture, linked operation, latency, power and chassis studies, research and decision registers, status and roadmap. Added the [kit and slot concept](../architecture/WIRELESS-MONITORING.md), [component evidence and provisional budgets](../research/WIRELESS-FEASIBILITY.md) and [separate checks for the base and optional releases](../validation/TEST-PLAN.md#v19-standard-mixer-with-empty-slot). No component, physical fit, RF protocol or performance figure has been validated. No production design was started.
+
+Rebuilt all 26 SVGs, checked the standard and kit antenna counts and single-card group drawing, and verified local links across 22 Markdown files. The exported RX outlines measured 40.02 × 50.02 mm and each 50 mm calibration bar measured 50.02 mm. Recalculated the two PCM payloads and illustrative free-space margins. These checks cover the documents and arithmetic only.
+
+**Next session** — Review the standard event patch and the physical and power reservations. Keep the empty-slot assessment independent of a working radio.

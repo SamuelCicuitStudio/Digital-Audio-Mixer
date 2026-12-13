@@ -46,7 +46,7 @@ export const lamps = ['USB', 'LAN', 'SYNC', 'SYS', 'SIG'].map((n, i) =>
 );
 export const monitor = feature('front', 'MAIN PHONES', 218, 64, 10, 10);
 // Viewed from the rear. The same centreline keeps all service leads easy to trace.
-// Antenna reservations cover the mounting hardware only. The whips move outside the case.
+// FLEX reserves access for the optional kit. The standard panel has a blank at this position.
 export const rearFeatures = [
   ['antenna', 16, 'WI-FI', 'HOTSPOT', 12, 12],
   ['usb', 43, 'USB-C', 'TO PC', 16, 10],
@@ -55,7 +55,7 @@ export const rearFeatures = [
   ['link', 138, 'LINK B', '', 27, 31],
   ['dc', 169, 'DC IN', '', 20, 20],
   ['rocker', 195, 'POWER', 'ON / OFF', 18, 26],
-  ['antenna', 222, 'RF TX', 'MONITOR', 12, 12],
+  ['blank', 222, 'FLEX', 'RESERVED', 12, 12],
 ].map(([shape, x, name, legend, w, h]) => ({
   ...feature('rear', name, x, body.height / 2, w, h),
   shape,
@@ -67,11 +67,11 @@ export function panelSchedule() {
   assert.equal(items.length, 29);
   assert.deepEqual(
     rearFeatures.map((p) => p.name),
-    ['WI-FI', 'USB-C', 'ETHERNET', 'LINK A', 'LINK B', 'DC IN', 'POWER', 'RF TX'],
+    ['WI-FI', 'USB-C', 'ETHERNET', 'LINK A', 'LINK B', 'DC IN', 'POWER', 'FLEX'],
   );
   assert.deepEqual(
     rearFeatures.filter((p) => p.shape === 'antenna').map((p) => p.legend),
-    ['HOTSPOT', 'MONITOR'],
+    ['HOTSPOT'],
   );
   assert.equal(new Set(items.map((p) => p.face + p.name)).size, items.length);
   close(

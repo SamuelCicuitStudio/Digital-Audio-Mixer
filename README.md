@@ -1,6 +1,6 @@
 # Digital Audio Mixer
 
-A compact open-source live mixer for sound engineers. **Choose the direction of each of twelve sockets, in any order.** Two separate Main L/R outputs keep feeding the PA regardless of that split.
+A compact open-source live mixer for sound engineers, designed for a table or a 2U rack tray. **Choose the direction of each of twelve sockets, in any order.** Two separate Main L/R outputs keep feeding the PA regardless of that split.
 
 [![Compact mixer with two rows of six assignable sockets, two separate Main XLRs, display and headphone jack](docs/architecture/visuals/01-compact.png)](docs/architecture/visuals/02-front.svg)
 
@@ -20,13 +20,13 @@ Each numbered position uses a [Neutrik NCJ6FA-H](https://www.neutrik.com/en/prod
 
 ## Rear connections
 
-[![Rear view with a purple Wi-Fi hotspot antenna, USB-C to PC, Ethernet, two mixer links, DC inlet, on/off switch and amber monitor antenna](docs/architecture/visuals/03-rear-antennas.png)](docs/architecture/PRODUCT-CONCEPT.md#rear-panel)
+[![Standard rear with Wi-Fi, USB-C to PC, Ethernet, two mixer links, DC, power and a covered FLEX position](docs/architecture/visuals/03-rear.svg)](docs/architecture/PRODUCT-CONCEPT.md#rear-panel)
 
-The **purple Wi-Fi antenna** connects the control app. The **amber RF TX antenna** sends the selected audio to the sound engineer’s receiver. Use **Ethernet** for wired control and **LINK A/B** to chain mixers.
+Connect the app through the **Wi-Fi hotspot** or **Ethernet**. Use **LINK A/B** to chain mixers. The standard mixer has one Wi-Fi antenna. The covered **FLEX** position reserves access for a future accessory.
 
 The mixer has one **USB-C device port** for recording and playback with a PC. Each mixer has its own DC inlet and on/off switch.
 
-[Labelled rear view](docs/architecture/visuals/03-rear.svg) · [How the two antennas work](docs/architecture/visuals/22-radio.svg)
+[Labelled rear view](docs/architecture/visuals/03-rear.svg) · [Standard mixer and optional kit](docs/architecture/visuals/27-flex.svg)
 
 ## Chassis and expansion
 
@@ -38,17 +38,15 @@ Link up to six mixers for **72 assignable sockets plus six Main pairs**. With th
 
 ## What the engineer hears
 
-**Only the sound engineer uses the wireless receiver (RX) in this revision.** The band gets wired AUX mixes through numbered outputs connected to stage monitors or wired in-ear amplifiers.
+**The standard mixer works on its own.** It includes FPGA mixing, USB audio, Wi-Fi and Ethernet. The dedicated wireless kit is a separate purchase in the product plan. Plug headphones into PHONES or listen to Main L/R through the phone or computer over the normal network. Feed the band with wired AUX outputs connected to stage monitors or in-ear amplifiers.
 
-| Listening point | Audio |
-| --- | --- |
-| Mixer PHONES jack | Main L/R only |
-| Phone or computer monitor playback | Main L/R only |
-| Engineer’s wireless receiver | The engineer selects an input, AUX, Main L/R or personal mix in the app. |
+**FLEX Monitor is a future optional kit for the sound engineer.** It adds a removable TX card, antenna and wearable stereo RX. The motherboard slot ships empty. The engineer could walk the venue listening to a lead vocal while the phone still plays Main L/R and the musicians keep their wired mixes.
 
-[![An engineer adjusts the phone app with headphones plugged into the belt receiver](docs/architecture/visuals/15-engineer.png)](docs/architecture/PRODUCT-CONCEPT.md#monitoring)
+[![Compare the standard mixer with the optional FLEX Monitor kit and see how the card would fit](docs/architecture/visuals/27-flex.svg)](docs/architecture/WIRELESS-MONITORING.md)
 
-The engineer can listen to the lead vocal on the receiver while the band keeps hearing its wired mixes. The mixer sends the cue directly to the receiver, which has local volume, mute and radio range controls. [See all three listening paths](docs/architecture/visuals/17-listening.svg).
+Select one source from the app or a compatible control surface. **One active TX card anywhere in a chain of up to six mixers sends one stereo cue.** The kit is independent of phone playback. Range, delay and battery life are unverified design goals.
+
+[Listening paths](docs/architecture/visuals/17-listening.svg) · [Six-mixer example](docs/architecture/visuals/28-linked-cue.svg) · [FLEX Monitor concept](docs/architecture/WIRELESS-MONITORING.md) · [Feasibility review](docs/research/WIRELESS-FEASIBILITY.md)
 
 | What would you like to know? | Start here |
 | --- | --- |

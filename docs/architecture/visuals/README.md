@@ -1,6 +1,6 @@
 # Mixer and receiver gallery
 
-[Product guide](../PRODUCT-CONCEPT.md) · [Rack installation](23-rack.svg) · [Print mock-up](mockup-a4.pdf) · [Earlier drawings](../PRODUCT-CONCEPT.md#earlier-drawings) · [Session S012](../../progress/SESSION-LOG.md#s012)
+[Product guide](../PRODUCT-CONCEPT.md) · [Rack installation](23-rack.svg) · [Print mock-up](mockup-a4.pdf) · [Earlier drawings](../PRODUCT-CONCEPT.md#earlier-drawings) · [Session S013](../../progress/SESSION-LOG.md#s013)
 
 [![Compact mixer, twelve sockets with a separate Main pair](01-compact.png)](02-front.svg)
 
@@ -10,8 +10,9 @@
 | --- | --- |
 | [Chassis dimensions](26-chassis.svg) · [Feature coordinates](panel-centres.csv) | 238 × 80 × 140 mm body, connector positions and depth allocation |
 | [Front drawing](02-front.svg) | Twelve NCJ6FA-H sockets in two rows of six, two fixed Main XLRs, summary display and PHONES |
-| [Rear render](03-rear-antennas.png) · [Rear drawing](03-rear.svg) | Hotspot antenna, USB-C to PC, Ethernet control, LINK A and B, DC input, power switch and monitor antenna |
-| [Radio paths](22-radio.svg) | The app controls the mixer over Wi-Fi or Ethernet. The RF transmitter sends the selected cue to the sound engineer. |
+| [Standard rear](03-rear.svg) | Hotspot antenna, USB-C to PC, Ethernet, LINK A and B, DC input, power switch and covered FLEX position |
+| [Standard and optional kit](27-flex.svg) | Empty slot, card appearance and insertion, antenna access and installed TX |
+| [Radio paths](22-radio.svg) · [One card across six mixers](28-linked-cue.svg) | The optional card sends a single stereo cue to the engineer. Phone monitoring stays on Main L/R. |
 | [Top](04-enclosure.svg) · [Both sides](05-side.svg) | Plain stock lid and unvented walls |
 | [Connector key](06-connectors.svg) · [Dimensions](07-dimensions.svg) | [XLR or jack in either direction](../PRODUCT-CONCEPT.md#cables-for-the-ncj6fa-h), plug spacing and labels |
 | [Rack installation](23-rack.svg) | One compact module per 2U tray |
@@ -19,34 +20,37 @@
 | [End master](20-daisy.svg) · [Middle master](21-middle.svg) | Computer connection on two-, three- and six-box examples |
 | [Patch planner](../patch-planner.html) · [Direction examples](19-allocation.svg) | Choose the direction and plug for each of the twelve sockets |
 
-## Receiver and live use
+## Optional FLEX Monitor and live use
+
+[![Empty motherboard slot and removable FLEX Monitor kit](27-flex.svg)](../WIRELESS-MONITORING.md)
 
 | View | What to check |
 | --- | --- |
-| [Receiver options](08-receiver-hero.png) · [Fronts](08-receivers.svg) | Two alternative designs for the engineer’s RX |
+| [FLEX Monitor RX fronts](08-receivers.svg) | Two alternative designs for the engineer’s RX |
 | [Back and edges](09-receiver-views.svg) · [Dimensions](10-receiver-dimensions.svg) | Clip, side wheel, power, headphone and charging ports |
-| [Hand](11-hand.png) · [Belt](12-belt.png) | Illustrative wearable scale |
 | [Common scale](13-comparison.svg) | Compare front elevations and appearance |
-| [Engineer at work](15-engineer.png) · [Listening paths](17-listening.svg) | The engineer’s wireless cue is independent of the band’s wired AUX mixes. Mixer jack, phone and PC carry Main L/R. |
+| [Listening paths](17-listening.svg) | The optional engineer cue is independent of the band’s wired AUX mixes. Mixer jack, phone and PC carry Main L/R. |
 | [Show setup](18-ecosystem.svg) · [Range selection](24-range.svg) | Route I/O 09–10 to a wired in-ear amplifier in the example patch. Match the radio range on the engineer’s receiver. |
 
 ![Fixed Main playback, the sound engineer’s wireless receiver and the live band’s wired AUX mix](17-listening.svg)
 
 ## Rebuild and print
 
-Run `node docs/architecture/visuals/build.mjs` from the project root. The [generator](build.mjs) uses Node.js built-ins to check the [chassis geometry](chassis.mjs) and write 24 self-contained SVGs and a [CSV of feature positions](panel-centres.csv). Edit dimensions and reservations in the geometry file, then update the captions and [decision record](../../decisions/ADR-008.md) together. It leaves photos, archives and the PDF unchanged.
+Run `node docs/architecture/visuals/build.mjs` from the project root. The [generator](build.mjs) uses Node.js built-ins to check the [chassis geometry](chassis.mjs) and write 26 self-contained SVGs and a [CSV of feature positions](panel-centres.csv). Edit dimensions and reservations in the geometry file, then update the captions and [decision record](../../decisions/ADR-008.md) together. It leaves photos, archives and the PDF unchanged.
 
-The [A4 mock-up](mockup-a4.pdf) includes [both panels](print-panels.svg), [sides and receivers](print-sides.svg) and the [footprint](print-plan.svg). The rear template shows the antenna mounts with the antennas removed. Export the three SVGs in that order using Chromium, A4 landscape, zero margins, no headers and 100% scale. Check each 50 mm bar before the [fit procedure](../PRODUCT-CONCEPT.md#fit-check).
+The [A4 mock-up](mockup-a4.pdf) includes [both panels](print-panels.svg), [sides and receivers](print-sides.svg) and the [footprint](print-plan.svg). The standard rear template shows the Wi-Fi mount and FLEX blank. Page two includes the optional 40 × 50 mm RX faces. Export the three SVGs in that order using Chromium, A4 landscape, zero margins, no headers and 100% scale. Check each 50 mm bar before the [fit procedure](../PRODUCT-CONCEPT.md#fit-check).
 
 ## Earlier mixer renders
 
-The [S010 rear render](../archive/03-compact-rear-s010.png) and [USB surface study](../archive/22-surface-s010.svg) show the previous USB host proposal. The [current rear](03-rear.svg) has one USB-C device port and separate antennas for the hotspot and monitor transmitter. The [S010 prompt record](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/4a9633548c256f44025395c8123304d19754831741dabb43047a1e0fdef8e3ec/docs/architecture/visuals/README.md#render-prompts) retains the earlier rear prompt.
+The [S011 twin-antenna render](03-rear-antennas.png) illustrates the appearance with the optional TX antenna installed. The [earlier receiver pair](08-receiver-hero.png), [hand](11-hand.png) and [belt](12-belt.png) predate the size and pairing changes. Use the [current RX dimensions](10-receiver-dimensions.svg) for fit checks.
+
+The [S010 rear render](../archive/03-compact-rear-s010.png) and [USB surface study](../archive/22-surface-s010.svg) show the previous USB host proposal. The [current rear](03-rear.svg) has one USB-C device port, Wi-Fi antenna and a cover for future antenna access. The [S010 prompt record](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/4a9633548c256f44025395c8123304d19754831741dabb43047a1e0fdef8e3ec/docs/architecture/visuals/README.md#render-prompts) retains the earlier rear prompt.
 
 The S008 [family](14-family.png), [front](01-hero.png), [rear](03-equipment.png) and [rack installation](23-installed.png) show the earlier styling. Those images show retired fixed banks. Use the [compact layout](26-chassis.svg) for current fit checks.
 
 ## Render prompts
 
-The ten PNGs are AI-generated styling studies. Read coordinates and labels from the editable drawings. The [earlier prompt record](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/8ea26e7421b3dd84af3e1fa4041f3dbdc69f1d93e445aa2c94c69550e10ba5ec/docs/architecture/visuals/README.md#render-prompts) covers the unchanged receiver and venue images.
+The nine PNGs are AI-generated styling studies. Read coordinates and labels from the editable drawings. The [earlier prompt record](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/8ea26e7421b3dd84af3e1fa4041f3dbdc69f1d93e445aa2c94c69550e10ba5ec/docs/architecture/visuals/README.md#render-prompts) covers the earlier receiver styling.
 
 <details>
 <summary>S010 compact mixer render</summary>
@@ -78,7 +82,7 @@ No logo, no knobs, no sliders, no individual LEDs, no surrounding text.
 <details>
 <summary>S011 rear render with antennas</summary>
 
-The reference was the [rear drawing](03-rear.svg), rasterized at 1140 pixels wide.
+The reference was the [S011 rear drawing](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/b5aae54081dcf27c62956165cb0f2fbabe8d8ccedc85991cc6afc2181df56d11/docs/architecture/visuals/03-rear.svg), rasterized at 1140 pixels wide.
 
 ```text
 Generate a photoreal industrial design product photograph of the BACK of the compact digital audio mixer in this attached drawing.

@@ -1,15 +1,16 @@
-# Compact mixer and wireless monitor
+# Compact mixer and optional FLEX Monitor
 
 [Overview](../../README.md) · [All images and sources](visuals/README.md) · [Connections](#one-box-in-two-setups) · [Rack](#freestanding-and-rack-use) · [Receiver](#monitoring) · [Event example](#at-the-event) · [Linked mixers](LINKED-MIXERS.md)
 
-**External concept · S012.** A sound engineer can patch twelve analog sockets in any combination of inputs and outputs. Main L/R has its own pair of physical connectors. The starting layout uses six inputs, six line sends and both mains.
+**External concept · S013.** A sound engineer can patch twelve analog sockets in any combination of inputs and outputs. Main L/R has its own pair of physical connectors. The starting layout uses six inputs, six line sends and both mains. The standard mixer has Wi-Fi and Ethernet, plus an empty slot for the [future FLEX Monitor kit](WIRELESS-MONITORING.md).
 
 [![Compact tabletop mixer with twelve numbered I/O sockets and a dedicated Main column](visuals/01-compact.png)](visuals/02-front.svg)
 
 | Product | Working dimensions | Installation |
 | --- | --- | --- |
 | Mixer | 238 mm wide × 80 mm high × 140 mm deep | Table or one per 19-inch 2U tray |
-| Receiver, either face | 45 mm wide × 65 mm high × 18 mm deep with closed clip | Wearable, under 80 g target |
+| Optional FLEX Monitor TX | About 35 × 25 mm before connector, retention and antenna space | Power-off installation only |
+| Optional FLEX Monitor RX | About 40 × 50 × 18 mm including closed clip | Wearable, under 80 g target |
 
 [Compare at the same scale](visuals/13-comparison.svg) · [Full-size print sheets](visuals/mockup-a4.pdf) · [Case selection and coordinates](../decisions/ADR-008.md)
 
@@ -26,7 +27,7 @@ Read the numbers left to right. Each row holds six assignable sockets. The seven
 | I/O 01–06 | Six mic or line inputs | Any individual position can become a line output. |
 | I/O 07–12 | Six balanced line outputs | Any individual position can become a mic or line input. |
 | MAIN L and R | Stereo PA feed | Always outputs. They consume zero positions from the twelve. |
-| PHONES | Main L/R only | The app-selected wireless cue never changes this jack. |
+| PHONES | Main L/R only | An optional engineer cue never changes this jack. |
 | Screen and shared indicators | Module ID, input and output totals, USB, LAN, SYNC, SYS and SIG | Show channel levels, clipping, phantom state and the port map in software. No individual meter lamps on the panel. |
 
 ### Assign a socket
@@ -66,9 +67,9 @@ See [V18](../validation/TEST-PLAN.md#v18-socket-direction) for verification. The
 
 ### Rear panel
 
-[![Compact mixer with the hotspot antenna at left and the wireless monitor antenna at right](visuals/03-rear-antennas.png)](visuals/03-rear.svg)
+![Standard rear with the hotspot antenna at left and covered FLEX position at right](visuals/03-rear.svg)
 
-Facing the back of the mixer, read the panel from left to right. Each antenna has a different job. The [dimensioned layout](../decisions/ADR-008.md#rear-coordinates) reserves space for eight features in one row.
+Facing the back of the mixer, read the panel from left to right. Only the Wi-Fi antenna is present as standard. The [dimensioned layout](../decisions/ADR-008.md#rear-coordinates) reserves space for eight features in one row.
 
 | Panel label | What connects here |
 | --- | --- |
@@ -79,23 +80,21 @@ Facing the back of the mixer, read the panel from left to right. Each antenna ha
 | LINK B | Connect to the next mixer’s LINK A. Leave B open on the last unit. |
 | DC IN | Connect the mixer’s own DC supply here. Voltage, current and plug details remain open. |
 | POWER · ON / OFF | Switch power to this mixer. Each linked unit has its own switch. |
-| RF TX · MONITOR | The amber antenna transmits the app-selected audio directly to the sound engineer’s receiver. |
+| FLEX · RESERVED | Covered on the standard mixer. With the future kit fitted, this position takes the external RF TX antenna. |
 
 A standalone mixer leaves both LINK sockets open. The [chain drawing](visuals/16-stack.svg) shows why a middle mixer uses both. The green network port stays available in either setup. The current mixer has no USB-A connector or USB host mode. Direct USB control surfaces are deferred.
 
 ### Hotspot antenna
 
-![The phone chooses a feed through Wi-Fi. The mixer sends audio to the receiver through the separate monitor antenna.](visuals/22-radio.svg)
+The purple antenna serves the standard hotspot. Control and Main L/R playback use the ordinary network. Ethernet provides a wired alternative. Both work with the slot empty.
 
-**Left, purple.** Join the hotspot to control the mixer locally. For a wired connection use Ethernet. The app can select a vocal for the receiver while phone or PC monitor playback remains on Main L/R.
+[![Standard mixer and a mixer with the removable FLEX Monitor transmitter](visuals/27-flex.svg)](WIRELESS-MONITORING.md)
 
-**Right, amber.** RF TX means radio transmitter. It sends the selected vocal to the belt receiver, which has its own internal antenna. The mixer supplies the audio. The phone sends the selection and can stop its own playback without interrupting the receiver.
-
-The coloured rings and text identify the two connections. Antenna dimensions, mounting hardware and monitor frequencies remain open. Check both installed antennas against neighbouring modules, cable looms and the rear cover. Verify coverage with both radios active and USB audio running.
+Only a module fitted with FLEX Monitor TX needs the second, amber antenna. It carries one stereo cue directly to the sound engineer. The antenna hardware and clearances remain open.
 
 ### Where the power goes
 
-The concept uses a separate DC lead for each mixer. Route it along the rear of the rack with strain relief and leave the switch reachable. The mixer must work without computer power. The [power study](../research/POWER.md) uses 24 V as an example. Inlet type, supply rating and mounting remain open. The receiver has its own rechargeable battery and a bottom USB-C charging port.
+The concept uses a separate DC lead for each mixer. Route it along the rear of the rack with strain relief and leave the switch reachable. The mixer must work without computer power. The [power study](../research/POWER.md) uses 24 V as an example. Inlet type, supply rating and mounting remain open. The optional receiver has its own rechargeable battery and a bottom USB-C charging port.
 
 ### Freestanding and rack use
 
@@ -103,7 +102,7 @@ The concept uses a separate DC lead for each mixer. Route it along the rear of t
 
 Use the [238 × 80 × 140 mm case study](../decisions/ADR-008.md) on a table or a secured rack tray. The two dedicated mains add a seventh column and 28 mm to the previous 210 mm sketch. Two boxes would require 476 mm of clear shelf width before fasteners or gaps. Plan **one box per 2U tray**. A six-box stack needs 12U nominally before additional ventilation or supports.
 
-Dress stage leads below the panel. Keep the microphone releases, screen and PHONES accessible. Measure rear cable bends, both antenna positions and the front and rear covers under load.
+Dress stage leads below the panel. Keep the microphone releases, screen and PHONES accessible. Measure rear cable bends, the standard Wi-Fi antenna and any installed kit antenna and the front and rear covers under load.
 
 ### Fit check
 
@@ -112,53 +111,31 @@ Dress stage leads below the panel. Keep the microphone releases, screen and PHON
 1. Print the [A4 mock-up](visuals/mockup-a4.pdf) at actual size, landscape. Check each 50 mm bar. Page 1 contains the complete front and rear. Page 2 has both sides and the receiver views. Page 3 shows the footprint.
 2. Confirm the 238 mm face width and 80 mm height. Wrap the sheets around a 140 mm deep model. Compare the [coordinates](visuals/panel-centres.csv) with a real case, including its panel grooves and joints.
 3. Fit all twelve I/O leads, both mains and PHONES. Test all four XLR and TRS input and output combinations, including custom XLR sends and mixed rows. Release I/O 03 and 09 without removing neighbours. Test labels, plugs and screen visibility with the unit above and below eye level.
-4. Secure the box on its tray. Check neighbouring equipment, covers, the Wi-Fi and monitor antennas and every rear cable. Test stability separately on a table. Record results under [V11](../validation/TEST-PLAN.md#v11-mixer-fit).
+4. Secure the box on its tray. Check neighbouring equipment, covers, the Wi-Fi antenna and every rear cable. Check clearance for a future monitor antenna with a mock-up. Test stability separately on a table. Record results under [V11](../validation/TEST-PLAN.md#v11-mixer-fit).
 
 ## Monitoring
 
-![Engineer controlling the mixer with a phone and listening through a wired headset connected to the receiver](visuals/15-engineer.png)
+**Standard mixer.** PHONES and ordinary phone or PC playback always follow Main L/R. The software listening feature uses the normal network. No dedicated TX card, receiver or monitor antenna is required.
 
-**The wireless receiver (RX) is for the sound engineer only in this revision.** The engineer can check the lead vocal or listen to a musician’s AUX mix without changing what the band or the audience hears.
+**Live band.** Route each AUX mix to numbered sockets set to OUT. A mono feed uses one line output and a stereo feed uses two. Connect powered monitors or a wired in-ear monitor (IEM) amplifier. Plug the musician’s earpieces into the amplifier.
 
-**The band monitors over cables.** Route each AUX mix to numbered sockets set to OUT. A mono feed uses one line output and a stereo feed uses two. Connect these to powered stage monitors or a wired in-ear monitor (IEM) amplifier. Plug the musician’s earpieces into the amplifier. The engineer’s cue uses no numbered output.
+**Optional engineer kit.** The engineer can audition a vocal on FLEX Monitor RX while the audience hears the house mix and the band keeps its wired feeds. The private cue consumes no numbered output. Multitrack capture and DAW returns remain separate.
 
-![Main L/R playback, the engineer’s wireless cue and the band’s wired AUX mix](visuals/17-listening.svg)
-
-| Destination | What it plays | Who selects it |
-| --- | --- | --- |
-| Front PHONES jack | Main L/R only | Fixed |
-| Phone or PC monitor playback | Main L/R only | Fixed, even when the app is editing IN 04 |
-| Engineer’s wireless RX | An individual input, AUX, Main L/R or personal mix | The engineer selects the cue in the app |
-| Band’s wired monitors | Assigned AUX mix through a powered monitor or wired IEM amplifier | The engineer routes the mix to physical outputs |
-
-Multitrack recording and DAW returns are separate from the fixed phone and PC listening feature. For the receiver, proposed input choices include pre/post EQ, pre/post compression, pre-fader listen (PFL) and after-fader listen (AFL). Verify that cue changes, receiver mute and RF loss leave all wired sends and Main L/R unchanged.
+![Main playback, optional engineer cue and wired band AUX feeds](visuals/17-listening.svg)
 
 ### Receiver controls
 
-![Screen-free and small-display receivers](visuals/08-receiver-hero.png)
+[![Alternative screen-free and display faces for FLEX Monitor RX](visuals/08-receivers.svg)](WIRELESS-MONITORING.md#two-optional-products)
 
-The two designs are alternative versions of the engineer’s receive-only pack. An integrated antenna leaves the top clear for a 3.5 mm stereo headphone plug. Roll the side wheel for volume, use the recessed power switch and press MUTE to silence only this pack. The two arrows select the **wireless frequency range**. The receiver has no mix browser.
-
-- **Screen-free** uses LINK and BAT lights. A proposed blink count identifies the selected range during setup. Check that users can read it in a dark room.
-- **Display version** shows the source assigned by the app. The arrows temporarily show the range instead. Returning to the source readout does not change the mix.
-
-[Front comparison](visuals/08-receivers.svg) · [Clip, controls and ports](visuals/09-receiver-views.svg) · [Receiver dimensions](visuals/10-receiver-dimensions.svg)
-
-| In hand | On a belt |
-| --- | --- |
-| ![Screen-free receiver resting in a palm](visuals/11-hand.png) | ![Receiver on a belt with the headphone cable pointing upward](visuals/12-belt.png) |
-
-Allow 15 mm for the body and 3 mm for a closed clip in the first mock-up. Test clip retention, seated comfort, cable snags and access to the wheel with one hand. Weight, battery life and range remain unverified.
+The engineer selects the source in the app or on a compatible surface. The receiver controls power, pairing, mute, volume and wireless range. A screen is optional. See [controls and clip](visuals/09-receiver-views.svg), [size targets](visuals/10-receiver-dimensions.svg) and the [full kit concept](WIRELESS-MONITORING.md).
 
 ### Selecting a cue and avoiding congestion
 
-![Phone selects IN 04, receiver selects example range B, then displays the same vocal cue](visuals/24-range.svg)
+![Select the vocal on the app and match the radio range on the optional receiver](visuals/24-range.svg)
 
-1. In the app, choose **Engineer RX → IN 04 → Vocal**. The phone sends the selection to the mixer. The mixer sends audio directly to the pack. The phone can stay in a pocket without playing or relaying the cue.
-2. If the venue is crowded, select a different supported range for the mixer’s monitor transmitter in the app. Use the pack’s arrows to match it. A receive-only pack cannot retune the mixer.
-3. Check LINK, confirm the same vocal cue and restore listening volume. A mismatch can interrupt listening. The proposed behaviour keeps the pack muted until the correct feed returns.
-
-A and B are example range names. Regional availability, congestion indication, recovery and receiver identification remain open. No frequency, radio protocol, distance or delay is specified.
+1. With the kit fitted, select **Engineer RX → IN 04 → Vocal**. The phone sends the selection. The TX card sends the audio directly to the receiver.
+2. To try another supported radio range, select it for the transmitter and use the receiver arrows to match. The range controls leave the audio source unchanged.
+3. Check LINK and confirm the vocal returns. Require automatic muting or fade on loss and reconnection to the intended feed. A and B illustrate possible labels. Region, usable ranges and feedback remain open.
 
 ## At the event
 
@@ -175,9 +152,9 @@ A and B are example range names. Regional availability, congestion indication, r
 | MAIN L/R | Left and right PA feeds |
 | USB-C · TO PC | Record and play back through the PC. Use the master’s device port in a group. |
 | ETHERNET and LINK A/B | Wired app control on Ethernet. For a second mixer, patch the first B to the second A. |
-| WI-FI and RF TX | Connect the tablet to the hotspot. Send the lead vocal from IN 04 to the engineer’s RX over the monitor radio. |
+| WI-FI | Connect the tablet to the hotspot for control. The phone can monitor Main L/R over the same network. |
 | DC IN and POWER | Connect a separate DC supply and switch on each module. |
-| Tablet and phone | Mix the show on the tablet. Select the engineer’s cue on the phone. Phone playback stays on Main L/R. |
+| Optional FLEX Monitor | With TX and its antenna fitted, select lead vocal IN 04 in the app. Only the engineer’s RX follows that selection. |
 
 The [group map](LINKED-MIXERS.md#group-channel-map) keeps socket identities stable when directions change.
 

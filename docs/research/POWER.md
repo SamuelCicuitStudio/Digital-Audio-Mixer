@@ -42,7 +42,7 @@ Keep phantom off for TRS, XLR line inputs and both output formats. Verify isolat
 
 ## What sets the adapter rating
 
-1. For the same show, inventory every [load group](../architecture/PRODUCT-CONCEPT.md#where-the-power-goes). Include the Gigabit control port, both expansion links, dual-band hotspot, separate RF monitor transmitter, USB-C device interface, summary display and Main headphone jack. Compare standalone, linked and master configurations. Record voltage, current under sustained load, startup and peak demand, efficiency and the source for each value. Keep unknowns open.
+1. For the same show, inventory every [load group](../architecture/PRODUCT-CONCEPT.md#where-the-power-goes). Include the Gigabit control port, both expansion links, dual-band hotspot, empty FLEX slot and its detection circuitry, USB-C device interface, summary display and Main headphone jack. Compare standalone, linked and master configurations. Record voltage, current under sustained load, startup and peak demand, efficiency and the source for each value. Keep unknowns open.
 2. Refer each load to the DC inlet once. For a branch, divide its load power by the combined efficiency of the conversion stages feeding it. Sum simultaneous demands without counting intermediate rails twice. Account for cable loss and the lowest allowed input voltage.
 3. Check peak duration, startup behavior, ambient temperature, derating and required margin against candidate supplies. Measure the total with audio, USB and Wi-Fi running together. Compare idle and full load for noise, temperature and output transients.
 4. In [V09 and V11](../validation/TEST-PLAN.md), repeat the checks freestanding and in a populated rack. Use the results for [ADR-007 and ADR-008](../decisions/README.md).
@@ -53,3 +53,7 @@ Keep phantom off for TRS, XLR line inputs and both output formats. Verify isolat
 | --- | --- |
 | DPA Microphones, Eddy Bøgh Brixen, [Know the basics about phantom power](https://www.dpamicrophones.com/mic-university/technology/know-the-basics-about-phantom-power/), section “How much current can you draw?”, undated web article | Manufacturer summary of current levels under IEC 61938:2018. Verify the applicable standard and supported simultaneous load during electrical design. |
 | MEAN WELL, [GST90A-SPEC, 3 April 2026, pp. 1–2](https://www.meanwell.com/Upload/PDF/GST90A/GST90A-SPEC.PDF#page=2), output table for GST90A24-P1M | An example of an enclosed 24 V adapter rated at 3.75 A (90 W). This confirms a supply class exists. Its rating, plug and suitability for the mixer remain unselected. |
+
+## Optional monitor power
+
+Size the standard supply with a documented reserve for the [future slot](../architecture/WIRELESS-MONITORING.md#motherboard-reservation). Record the empty-slot baseline first. Budget a **single** active TX in the linked system on the module hosting the card. Any module can host it. Check radio peaks, oscillator, regulators, startup, cooling and microphone noise separately from the RX battery. See the [component reference points and battery calculation](WIRELESS-FEASIBILITY.md#electrical-power-and-runtime). No rail rating is selected.

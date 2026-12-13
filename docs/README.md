@@ -4,11 +4,15 @@
 
 ## Read from the system down
 
-1. Start with the [mixer and receiver concept](architecture/PRODUCT-CONCEPT.md). Try the [offline patch planner](architecture/patch-planner.html), compare [listening destinations](architecture/PRODUCT-CONCEPT.md#monitoring), check the [chassis choice and space allocation](decisions/ADR-008.md), [patch an event](architecture/PRODUCT-CONCEPT.md#at-the-event) and follow the [power supply](architecture/PRODUCT-CONCEPT.md#where-the-power-goes).
+1. Start with the [standard mixer concept](architecture/PRODUCT-CONCEPT.md). Try the [offline patch planner](architecture/patch-planner.html), compare [listening destinations](architecture/PRODUCT-CONCEPT.md#monitoring), check the [chassis choice and space allocation](decisions/ADR-008.md), [patch an event](architecture/PRODUCT-CONCEPT.md#at-the-event) and follow the [power supply](architecture/PRODUCT-CONCEPT.md#where-the-power-goes).
 2. The [project charter](../PROJECT.md#from-design-to-a-finished-unit) connects the physical design, electronics, firmware and applications to the finished mixer. The [requirements](REQUIREMENTS.md) distinguish confirmed goals from proposals.
 3. Follow the [internal system diagram](../PROJECT.md#3-architectural-concept) into the [subsystem and interface descriptions](architecture/SYSTEM.md).
 4. The [latency budget](architecture/LATENCY-BUDGET.md) breaks down conversion, transport and processing. The [USB calculation](architecture/LATENCY-BUDGET.md#usb-payload-separate-path) covers a different signal path. The [power estimate](research/POWER.md) shows how microphone count affects the supply.
 5. Use the [research index](research/README.md) to find the question under investigation, the [decision register](decisions/README.md) to see whether a choice has been made, and the [test plan](validation/TEST-PLAN.md) to see how it will be checked.
+
+## Standard mixer and optional kit
+
+The [standard mixer](architecture/PRODUCT-CONCEPT.md) runs with the [motherboard slot empty](architecture/WIRELESS-MONITORING.md#motherboard-reservation). For the engineer’s future accessory, follow [FLEX Monitor](architecture/WIRELESS-MONITORING.md) → [one cue across six mixers](architecture/visuals/28-linked-cue.svg) → [component evidence and budgets](research/WIRELESS-FEASIBILITY.md) → [kit tests](validation/TEST-PLAN.md#flex-monitor-validation) → [release stages](ROADMAP.md#optional-flex-monitor).
 
 ## Find a subsystem
 
@@ -22,8 +26,9 @@ The links below open short registers. Follow the identifiers across a row to tra
 | USB audio and Windows ASIO | [REQ-USB-001–004](REQUIREMENTS.md) | [R05](research/README.md) | [ADR-004](decisions/README.md) | [V05, V06](validation/TEST-PLAN.md) |
 | Ethernet, Wi-Fi and control | [REQ-NET-001–003](REQUIREMENTS.md) | [R06](research/README.md) | [ADR-005](decisions/README.md) | [V07](validation/TEST-PLAN.md) |
 | [Chained mixers and one PC interface](architecture/LINKED-MIXERS.md) | [REQ-LINK-001–003](REQUIREMENTS.md) | [R05, R06, R07, R12](research/README.md) | [ADR-010](decisions/README.md) | [V14, V15](validation/TEST-PLAN.md) |
-| [Main monitoring, engineer’s cue and wired band mixes](architecture/visuals/17-listening.svg) | [REQ-MON-001–003, 006](REQUIREMENTS.md) | [R09](research/README.md) | [ADR-006](decisions/README.md) | [V08](validation/TEST-PLAN.md) |
-| [Engineer’s receiver and range selection](architecture/visuals/24-range.svg) | [REQ-MON-002–005](REQUIREMENTS.md) | [R13](research/README.md) | [ADR-011](decisions/README.md) | [V16](validation/TEST-PLAN.md) |
+| [Main playback and wired band mixes](architecture/visuals/17-listening.svg) | [REQ-MON-001, 006, 008](REQUIREMENTS.md) | [R09](research/README.md) | [ADR-006](decisions/README.md) | [V08](validation/TEST-PLAN.md) |
+| [Standard motherboard reservation](architecture/WIRELESS-MONITORING.md#motherboard-reservation) | [REQ-MON-007, 008](REQUIREMENTS.md) | [R10, R14](research/README.md) | [ADR-008, 012](decisions/README.md) | [V19](validation/TEST-PLAN.md) |
+| [Optional FLEX Monitor TX and RX](architecture/WIRELESS-MONITORING.md) | [REQ-MON-002–005, 007](REQUIREMENTS.md) | [R13, R14](research/README.md) | [ADR-006, 011, 012](decisions/README.md) | [V16, V20, V21](validation/TEST-PLAN.md) |
 | Direct USB control surfaces (deferred) | [REQ-CTRL-001](REQUIREMENTS.md) | [R09](research/README.md) | [ADR-006](decisions/README.md) | [V17](validation/TEST-PLAN.md) |
 | Power, clocks and circuit boards | [REQ-HW-001–003](REQUIREMENTS.md) | [R07, R08](research/README.md) | [ADR-007](decisions/README.md) | [V09, V10](validation/TEST-PLAN.md) |
 | [Compact chassis and rack tray](decisions/ADR-008.md) | [REQ-MECH-001–005](REQUIREMENTS.md) | [R08, R10](research/README.md) | [ADR-008](decisions/README.md) | [V11](validation/TEST-PLAN.md) |
@@ -66,9 +71,11 @@ Digital-Audio-Mixer/
 │   ├── research/
 │   │   ├── README.md                  # Research backlog and evidence rules
 │   │   ├── POWER.md                   # Supply comparison and phantom load estimate
+│   │   ├── WIRELESS-FEASIBILITY.md    # Optional kit evidence and budgets
 │   │   └── [topic folders]/           # Research reports, source indexes, comparisons
 │   ├── architecture/
 │   │   ├── PRODUCT-CONCEPT.md         # Mixer, receiver and event setup
+│   │   ├── WIRELESS-MONITORING.md     # Empty slot and future FLEX Monitor kit
 │   │   ├── patch-planner.html         # Offline twelve-socket layout tool
 │   │   ├── visuals/                   # Mixer, receiver, rack and print views
 │   │   ├── archive/                   # Earlier image versions
