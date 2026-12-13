@@ -1,0 +1,30 @@
+# Product requirements — baseline 0.1
+
+Confirmed means the feature was requested in the conversation; numeric targets are separately marked proposed. No item is verified in hardware.
+
+| ID | Status | Requirement / acceptance direction |
+|---|---|---|
+| REQ-AUD-001 | CONFIRMED | Accept balanced XLR microphone audio, digitize and process it. Confirm gain range, input impedance, max input, EIN, THD+N and channel count. |
+| REQ-AUD-002 | PROPOSED | Per-input switchable 48 V phantom, digitally controlled analog gain, line input and appropriate fault/hot-plug protection. Validate electrical and audio performance. |
+| REQ-AUD-003 | CONFIRMED | Physical main/FOH and auxiliary/IEM outputs with independent mixes. Verify routing and isolation. |
+| REQ-AUD-004 | PROPOSED | Channel EQ, gate, compression, limiter, pan, mute, fader, configurable routing, metering and independent taps. Define full-load processing profile. |
+| REQ-LAT-001 | CONFIRMED | Minimize local input-to-output latency; make deterministic timing a selection criterion. Numeric limit pending approval. |
+| REQ-LAT-002 | PROPOSED | Standard analog-to-analog path ≤250 µs at 96 kHz; stretch ≤150 µs. Test with full defined channel processing, no intentional delay; characterize across audio band. |
+| REQ-LAT-003 | PROPOSED | Local live path independent of USB/network/application CPU delays and failures; maintain sample alignment. Test disconnects, stalls and reboot. |
+| REQ-USB-001 | CONFIRMED | True SuperSpeed USB 3.0 device interface for PC audio, not just USB host capability. Confirm enumeration and sustained audio streaming. |
+| REQ-USB-002 | CONFIRMED | Windows ASIO support. Verify with chosen supported driver, target Windows versions and real DAWs. Resolve redistribution/licensing. |
+| REQ-USB-003 | PROPOSED | Bidirectional 32×32 audio at 96 kHz baseline; investigate 48/192 kHz and greater channel counts. Define fallback and rate negotiation. |
+| REQ-USB-004 | PROPOSED | Configurable USB send/return routing, direct hardware monitoring, overrun/underrun reporting, virtual soundcheck. |
+| REQ-NET-001 | CONFIRMED | Ethernet for remote access and live control. Verify wired operation with no internet. |
+| REQ-NET-002 | CONFIRMED | Built-in Wi-Fi hotspot for local access without external router or internet. Verify supported mobile/desktop clients. |
+| REQ-NET-003 | PROPOSED | Authenticated multi-client control, live meters, reconnect/state sync, recovery and secure update. Define permissions and client count. |
+| REQ-MON-001 | CONFIRMED | Select and hear a microphone/channel signal on a phone or PC while adjusting sound. Verify actual live stream, not only meter data. |
+| REQ-MON-002 | PROPOSED | Independent PFL/AFL, raw/post-EQ/dynamics, main and AUX monitor taps and separate listener mixes. No change to PA or physical AUX. |
+| REQ-MON-003 | PROPOSED | Measure remote end-to-end latency and jitter; define acceptable bounds per client. Use physical outputs for time-critical musician IEM. |
+| REQ-HW-001 | CONFIRMED | Original electronic hardware development; KiCad-native design sources. |
+| REQ-HW-002 | PROPOSED | Modular input/output boards, synchronized audio clock, power/reset isolation, watchdogs and safe output mute behavior. |
+| REQ-EXT-001 | PROPOSED | Optional recording storage, AES67, stage-box expansion, advanced FX, touchscreen. Not in baseline unless approved. |
+
+## Open acceptance parameters
+
+Physical channel count; mono/stereo AUX count; main outputs; headphone output; internal sample rates; USB formats and channel counts per rate; input/output levels; noise and distortion; phase response; crosstalk; latency measurement conditions; max number of remote clients; supported operating systems; thermal, EMC, safety, cost and reliability targets. Resolve these before production PCB design.

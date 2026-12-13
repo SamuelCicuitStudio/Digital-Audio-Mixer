@@ -1,0 +1,15 @@
+# Architecture decision register
+
+No detailed component or architecture choice is approved at this baseline. Product requirements are recorded separately. The following ADRs are reserved research topics, not completed ADRs.
+
+| Planned ADR | Topic | Status | Evidence dependency |
+|---|---|---|---|
+| ADR-001 | Local real-time audio partition and failure isolation | PROPOSED | R04, R07, latency budget |
+| ADR-002 | Sample rates, converters, filter modes, TDM/I2S topology | OPEN | R02, R03, R07 |
+| ADR-003 | FPGA family, numeric precision and resource scheduling | OPEN | R04, full workload |
+| ADR-004 | SuperSpeed USB device architecture and ASIO driver | OPEN | R05, driver/licensing/endpoint feasibility |
+| ADR-005 | Application CPU, network control and Wi-Fi AP | OPEN | R06 |
+| ADR-006 | Remote monitoring transport and isolation | OPEN | R09 |
+| ADR-007 | Power, clock/reset topology and module interconnect | OPEN | R07, R08 |
+
+When a decision is proposed, create a file from ADR-TEMPLATE.md. When approved, record approver/date and rationale; if replaced, point to the superseding ADR. Never retroactively claim that a candidate was approved.

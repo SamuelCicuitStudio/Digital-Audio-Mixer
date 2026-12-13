@@ -1,0 +1,31 @@
+# System architecture — proposed v0.1
+
+Status: concept, not approved. See the charter for the top-level diagram and requirements for acceptance criteria.
+
+| Block | Responsibility | Candidate interface | Critical constraint |
+|---|---|---|---|
+| Analog inputs | Balanced protection, phantom, low-noise programmable gain, ADC | Audio TDM/I2S, SPI/I2C control | Noise, headroom, group delay, fault protection |
+| Audio engine | Sample-stream processing, routing, mixing, meters, independent monitor and USB taps | Parallel serial audio, register bus, FIFOs | Fixed frame deadlines; local path never waits for external services |
+| Analog outputs | DAC, reconstruction, balanced drivers, startup/shutdown mute | TDM/I2S | Low group delay, output levels, pop suppression |
+| USB subsystem | USB3 peripheral, bidirectional audio and clock feedback | GPIF/parallel, PCIe or other validated link | ASIO support, sustained throughput, independent buffering |
+| Network/application | Ethernet, Wi-Fi AP, control, metering, monitor streaming, optional storage | SPI or MMIO for control; TDM or DMA for audio | Offline operation, permissions, reconnect, no live-path backpressure |
+| Supervisor | Optional separate watchdog, rail sequencing, phantom and fault handling | GPIO, SPI, I2C | Safe failure and recovery without resetting live core unnecessarily |
+| Clock/power | Common local audio reference, independent external clock crossings and power/reset domains | MCLK, BCLK, FS, reset, rails | No avoidable ASRC in local path, safe clock/reset ordering |
+
+## USB architecture alternatives
+
+A: FPGA + dedicated SuperSpeed bridge + network CPU. Independent USB service and potential predictable transfers; substantial custom firmware/driver validation and additional PCB complexity.
+
+B: FPGA + Linux SoC with SuperSpeed device controller. Fewer chips, reuse Linux gadget stack; verify actual peripheral mode, endpoints, channel limits, driver behavior and scheduling under combined USB/network load.
+
+C: Integrated SoC FPGA or another proven USB audio platform. Assess programmable logic capacity, USB controller capabilities and IP/driver ecosystem; no assumption of compatibility.
+
+A USB2-only solution is a comparison baseline, not compliant with the current USB3 direction unless owner explicitly revises the requirement.
+
+## Interface design rules (proposed)
+
+Use one authoritative audio sample counter/frame ID for local processing. Stage configuration and commit coherently at sample boundaries; smooth gain and filter changes where required. Define signed PCM representation, slot widths, channel mapping, clock ownership, timing, flow control, error flags and recovery for every interface. Capture FIFOs must discard or report overflow rather than block the live core; playback starvation must have a defined safe mute/ramp policy. Network audio and recording are separate from direct local processing. Never allow an external command to silently alter unrelated monitor buses.
+
+## Interface contracts to create later
+
+`AUDIO-TDM.md`, `FPGA-REGISTER-MAP.md`, `USB-AUDIO.md`, `NETWORK-CONTROL.md`, `REMOTE-MONITOR.md`, `CLOCK-RESET-POWER.md`, `BOARD-INTERCONNECT.md`. Each should include version, owner, electrical/timing/protocol requirements, error behavior and associated tests. Create them when research is sufficient; do not fabricate register definitions now.
