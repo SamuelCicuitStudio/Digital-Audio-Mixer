@@ -13,7 +13,7 @@
 | Supervisor | Optional separate watchdog, rail sequencing, phantom and fault handling | GPIO, SPI, I2C | Safe failure and recovery without resetting live core unnecessarily |
 | Clock/power | Common local audio reference, independent external clock crossings and power/reset domains | MCLK, BCLK, FS, reset, rails | No avoidable ASRC in local path, safe clock/reset ordering |
 
-The [exploded view](visuals/07-exploded.svg) illustrates option A below with embedded Linux. A separate Gigabit Ethernet jack carries control and monitoring traffic. The functional grouping shows the boundaries between preamps, conversion, processing, radio and power. Link signaling, board placement and part selection are open.
+The [previous exploded view](archive/06-input-exploded.svg) documents the retired six-input enclosure. See the [current external interfaces](PRODUCT-CONCEPT.md#side-interfaces) and [listening destinations](PRODUCT-CONCEPT.md#monitoring). The mixer jack and phone or PC monitor play Main L/R only. The app selects a private source solely for a dedicated receiver. Internal packaging for the compact enclosure remains open.
 
 ## USB architecture alternatives
 

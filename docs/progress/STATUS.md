@@ -1,36 +1,29 @@
 # Current progress
 
-[Mixer overview](../../README.md) · [Engineering handbook](../README.md) · [Roadmap](../ROADMAP.md) · [Development log](SESSION-LOG.md)
+[Mixer overview](../../README.md) · [Handbook](../README.md) · [Roadmap](../ROADMAP.md) · [Development log](SESSION-LOG.md)
 
-**13 December 2026 · Concept and requirements · [Session S006](SESSION-LOG.md#s006)**
+**13 December 2026 · Product concept · [S007](SESSION-LOG.md#s007)**
 
-The [first public revision](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/commit/b8323841e30d53ea0604445d361b1f3baf2e54362f83bbd6ec4f7b1b42eb9c7c) records the product concept in 13 Markdown files. It contains no schematics, FPGA logic, firmware, application code or bench measurements.
+[![Rack-mounted mixer concept](../architecture/visuals/23-installed.png)](../architecture/PRODUCT-CONCEPT.md)
 
 ## What changed
 
-The [eight-view guide](../architecture/PRODUCT-CONCEPT.md) replaces the 16-input example with one complete six-channel module. Each unit has six AUX outputs, stereo mains, two antenna connectors, one control LAN and two separate audio expansion ports. The control app shows input levels. The faceplate has only four status LEDs. The [six-unit chain](../architecture/LINKED-MIXERS.md) proposes 36 mic/line inputs through one master USB connection.
+The [product guide](../architecture/PRODUCT-CONCEPT.md) now pairs a compact rackable mixer with a receive-only wearable. Each mixer has twelve front combo inputs, twelve rear AUX outputs, a separate stereo Main pair, a small status display and side connections. Link up to six identical units including the master. See the [gallery](../architecture/visuals/README.md) and [change report](S007-REPORT.md).
 
-## What comes next
+The mixer jack and phone or PC monitor playback always carry Main L/R. The app selects what each receiver hears. The pack’s arrows choose the wireless range. Neither receiver version selects the audio source locally.
 
-Continue [T02](../ROADMAP.md#first-milestone) by walking a real event through the [example patch list](../architecture/PRODUCT-CONCEPT.md#example-patch-list). Check the front and rear drawings with real cables. Map the first two modules to channels 1–12. Decide which mixes and signals need to traverse the expansion link before extending to six. Review carrying weight, antenna clearance, rack access, supply placement and simultaneous phantom demand.
+## Next task
 
-## Engineering status
+Continue [T02](../ROADMAP.md#first-milestone) with one full-size external mock-up. Print the [A4 sheets](../architecture/visuals/mockup-a4.pdf), verify the 50 mm bars and run the [plug and rack checks](../architecture/PRODUCT-CONCEPT.md#fit-check). Record pass or interference for each operation, loaded depth and minimum tray height. Compare the two receiver faces for clip access and range feedback. Update the dimensions from that evidence before any enclosure freeze.
 
-| Area | State | Next evidence |
-|---|---|---|
-| [Project charter](../../PROJECT.md) | Concept published | Owner review of the scope |
-| [Product requirements](../REQUIREMENTS.md) | Initial baseline | Review processing load, mix capacity and limits |
-| Industrial and mechanical design | Lightweight freestanding and rack use confirmed | Carry kit weight limit, rack envelope and full-size panel mock-up with real cables |
-| Power supply | External DC example, internal supply still open | Load inventory, transients, thermal limits and comparison of the complete carry kits |
-| Analog front end | Candidate concepts | Official source comparison, noise/headroom/fault analysis |
-| Local latency | Proposed targets and example budget | Verified converter modes and full-load scheduling |
-| FPGA | Leading concept | Workload/resource/timing model |
-| USB3 / ASIO | Requirement confirmed; implementation OPEN | Device role, endpoint, driver/license and feasibility prototype |
-| Ethernet / Wi-Fi AP | Dual-band hotspot and two antenna connectors requested | Radio and antenna selection, clearance and coverage in a rack |
-| Linked mixers | Unified control and one PC audio interface required | LINK timing, group USB driver, Ethernet audio feasibility and disconnect tests |
-| Remote listening | Requirement confirmed; architecture OPEN | Tap routing, independent clients, transport and latency test |
-| [Verification](../validation/TEST-PLAN.md) | V01–V15 have not run | Agree on operating conditions and acceptance limits |
+## Evidence still needed
 
-## Risks and blockers
+| Area | Open question |
+| --- | --- |
+| Mechanical fit | Can a gloved hand release the centre plugs with the rack fully patched? Do the side cables clear the adjacent faces? |
+| Receiver | Can both versions indicate the range reliably? Check weight with battery and clip, comfort, coverage and recovery. |
+| Linked mixers | Test discovery, channel mapping, one PC interface, physical stability and failure behaviour. |
+| Active capacity | Validate the proposed simultaneous 12 inputs, 12 AUX and two mains, independent cues and 96 × 96 USB option separately. |
+| Engineering | Supply rating, internal fit, timing, drivers and implementation remain open. The [tests V01–V17](../validation/TEST-PLAN.md) have not run. |
 
-Group size limits, mix capacity, cost and the first release configuration remain open. Converter delay, FPGA timing, inter-box synchronization and Windows driver licensing could change the design. The first [research priorities](../research/README.md) are R03 (converter timing), R05 (USB audio and ASIO) and R12 (linked audio and control).
+No mechanical fit, mass, battery life, RF performance or latency result has been established.

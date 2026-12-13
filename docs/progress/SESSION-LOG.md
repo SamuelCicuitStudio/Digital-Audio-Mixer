@@ -97,3 +97,15 @@ The [product guide](../architecture/PRODUCT-CONCEPT.md) now covers one mixer, th
 Reviewed the render, regenerated the vector views and checked connector counts, expansion cables, channel ranges, load arithmetic, handbook links and archived originals. No CAD fit check, hardware test, USB enumeration or acoustic measurement has run.
 
 **Next session** — Review the panel with actual plugs and antenna clearance. Define the routing, latency and recovery requirements for the first two linked units.
+
+## S007
+
+**13 December 2026 — Compact mixer, rack placement and dedicated monitor receiver**
+
+Starting at `66e6952`, updated the [external concept](../architecture/PRODUCT-CONCEPT.md) for twelve female XLR/TRS inputs at the front, twelve male AUX outputs and a male Main L/R pair at the rear. Moved digital and power connections to the left. Added a small summary display, a fixed Main headphone jack and a shared signal light. Preserved software-only channel meters. The [stack](../architecture/visuals/16-stack.svg) stops at six including the master.
+
+The owner clarified that the mixer jack and phone or PC monitoring always play Main L/R. Only the [receive-only belt unit](../architecture/visuals/17-listening.svg) gets an app-selected feed. Its arrows select a wireless range. Both proposed faces retain physical mute, volume and power. No frequencies or protocols were selected.
+
+Published the [visual index](../architecture/visuals/README.md), [print sheets](../architecture/visuals/mockup-a4.pdf) and [file and review report](S007-REPORT.md). The previous visuals remain in Git. Moved the former exploded view unchanged to the archive. No internal design work or physical tests were part of this concept revision.
+
+**Next session** — Run the T02 panel, rack and receiver mock-up review described in [status](STATUS.md).

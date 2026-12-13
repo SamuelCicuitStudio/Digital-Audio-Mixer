@@ -30,35 +30,38 @@ const grad = (id, cols, x2 = 0, y2 = 1) =>
   `<linearGradient id="${id}" x2="${x2}" y2="${y2}">${cols.map((v, i) => `<stop offset="${i / (cols.length - 1)}" stop-color="${v}"/>`).join('')}</linearGradient>`;
 const paints = [
   grad('panel', ['#24282e', '#181b20', '#101317']),
-  grad('side', ['#444a51', '#1f2429', '#13171c', '#3e464d'], 1, 0),
+  grad('edge', ['#444a51', '#1f2429', '#13171c', '#3e464d'], 1, 0),
   grad('alloy', ['#60666e', '#ccd1d5', '#fff', '#888f92', '#3a3c40', '#e3edf3', '#6e7279'], 0.45, 1),
   grad('bezel', ['#4a525c', '#15181d', '#030508', '#292d32'], 0.6, 1),
   grad('darkmetal', ['#20242b', '#4d5660', '#262b31', '#0d0e11'], 1, 0.4),
   grad('inner', ['#07090d', '#0e1014', '#363a40'], 0.6, 1),
   grad('brass', ['#935d29', '#fff1b1', '#ad7841'], 1, 0.7),
-  grad('board', ['#145554', '#0f3034'], 1, 1),
   grad('top', ['#41474d', '#191d22'], 0.6, 1),
 ].join('\n');
 const bolt =
   dot(0, 0, 7, '#050609', '#434950') +
   dot(0, 0, 5.3, paint('darkmetal')) +
   path('M-3 0H3M0 -3V3', '#03070a', 2.2);
-const flange = (w, h) =>
-  rect(-w / 2, -h / 2, w, h, '#08090d', 10, 'stroke="#444a50" stroke-width="1.6"') +
-  rect(3 - w / 2, 3 - h / 2, w - 6, h - 6, paint('bezel'), 8) +
-  use('bolt', -37, -44) +
-  use('bolt', 37, 44);
+const flange = () =>
+  path(
+    'M-40 -49 H-2 Q48 -49 48 1 V40 Q48 50 37 50 H0 Q-49 50 -49 0 V-38 Q-49 -49 -40 -49Z',
+    '#656c71',
+    1.5,
+    paint('bezel'),
+  ) +
+  use('bolt', -39.6, -39.6) +
+  use('bolt', 39.6, 39.6);
 const rim =
   dot(0, 1, 48, '#050608') +
-  dot(0, 0, 44, paint('inner'), paint('alloy'), 6) +
+  dot(0, 0, 42, paint('inner'), paint('alloy'), 4) +
   dot(0, 0, 36, '#07090c', '#181b20', 4);
 const combo =
-  flange(108, 120) +
+  flange() +
   dot(0, 0, 47, paint('inner'), '#636970', 2) +
   dot(0, 0, 42, '#050608', '#111316', 4) +
   dot(0, 0, 36, paint('darkmetal'), '#585f64', 1.3) +
-  rect(-14, -52, 28, 16, paint('alloy'), 3) +
-  rect(-11, -49, 22, 7, '#545960', 1) +
+  rect(-14, -59, 28, 18, paint('alloy'), 3) +
+  rect(-11, -56, 22, 7, '#545960', 1) +
   [
     [-20, -12],
     [20, -12],
@@ -70,7 +73,7 @@ const combo =
   dot(0, 0, 12, '#020304', paint('alloy'), 3) +
   dot(1, 2, 8, '#000');
 const xlr =
-  flange(104, 124) +
+  flange() +
   rim +
   rect(-7, -38, 14, 4, '#aaafb1', 2) +
   [
@@ -80,75 +83,14 @@ const xlr =
   ]
     .map(
       ([x, y]) =>
-        dot(x, y, 8, '#010203', '#22262c', 2) +
-        dot(x - 1, y - 2, 5.8, paint('alloy')) +
-        dot(x - 2, y - 4, 4.2, paint('brass')) +
-        dot(x - 3, y - 5, 1.6, '#fff9da'),
+        dot(x, y + 5, 8, '#010203', '#22262c', 2) +
+        rect(x - 5.2, y - 6, 10.4, 12, paint('brass'), 2, 'data-part="pin"') +
+        dot(x, y - 6, 5.2, paint('alloy')) +
+        dot(x - 1, y - 7, 3.4, '#fff1bb'),
     )
     .join('');
-const base =
-  rect(0, 0, 1320, 432, '#090c10', 18) +
-  rect(22, 4, 1276, 424, paint('panel'), 9, 'stroke="#454a51" stroke-width="2"') +
-  [0, 1283]
-    .map(
-      (x) =>
-        rect(x, 0, 37, 432, paint('side'), 11) +
-        rect(x + 8, 10, 4, 412, paint('alloy'), 2) +
-        use('bolt', x + 21, 28) +
-        use('bolt', x + 21, 404),
-    )
-    .join('') +
-  path('M43 11H1276', '#50545a') +
-  path('M43 421H1276', '#07090c', 4);
-// Face center lines are shared by the panel drawings and the event cables.
-const frontX = [124, 280, 436, 596, 742, 888, 1034];
-const rowY = [149, 331];
-const split = (x) => path('M' + x + ' 29V402', '#3b434a', 2);
-const led = (x, y, c) =>
-  g(
-    x,
-    y,
-    dot(0, 0, 7, '#06080a', '#47494b', 1) + dot(0, 0, 5, c) + dot(-1.5, -1, 1.4, '#ffffff70'),
-    1,
-    'class="status-led"',
-  );
-const front =
-  use('base') +
-  split(518) +
-  split(960) +
-  split(1108) +
-  label(67, 44, 'MIC / LINE', 20, cyan, 'start', 700, 2) +
-  label(544, 44, 'AUX OUT', 20, cyan, 'start', 700, 2) +
-  label(1034, 44, 'MAIN', 20, cyan) +
-  label(1195, 44, 'STATUS', 19, cyan) +
-  path('M67 56H491M544 56H933M986 56H1082M1134 56H1254', '#36bae3', 3) +
-  repeat(2, (r) =>
-    repeat(7, (c) => {
-      const n = r * 3 + c + 1,
-        x = frontX[c],
-        y = rowY[r],
-        key = c < 3 ? 'IN ' + n : c < 6 ? 'AUX ' + (n - 3) : 'MAIN ' + ['L', 'R'][r];
-      return label(x, y - 66, key, 21) + use(c < 3 ? 'combo' : 'xlr', x, y, 1, `data-port="${key}"`);
-    }),
-  ) +
-  ['USB', 'LAN', 'SYNC', 'SYSTEM']
-    .map(
-      (s, i) =>
-        led(1144, 82 + i * 30, [green, green, cyan, green][i]) +
-        label(1162, 88 + i * 30, s, 17, white, 'start'),
-    )
-    .join('') +
-  label(1195, 218, 'PHONES', 18, cyan) +
-  path('M1154 299a49 49 0 1 1 82 0', '#8c959e', 3) +
-  dot(1195, 271, 41, paint('darkmetal'), '#07090c', 5) +
-  dot(1195, 271, 34, paint('bezel'), '#616970', 1) +
-  path('M1172 243l11 13', white, 4) +
-  dot(1195, 360, 25, paint('alloy'), '#05070a', 5) +
-  dot(1195, 360, 16, '#07090b', '#5b636e', 3) +
-  dot(1195, 360, 12, '#010203');
-const common = paints + def('bolt', bolt) + def('base', base) + def('combo', combo) + def('xlr', xlr);
 function render(file, w, h, title, description, content, defs = '') {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-labelledby="title desc">
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${file.startsWith('print-') ? '297mm' : w}" height="${file.startsWith('print-') ? '210mm' : h}" viewBox="0 0 ${w} ${h}" role="img" aria-labelledby="title desc">
 <title id="title">${title}</title><desc id="desc">${description}</desc>
 <defs>${defs}</defs>\n${content}\n</svg>\n`;
   writeFileSync(new URL(file + '.svg', import.meta.url), svg);
@@ -158,24 +100,20 @@ const page = (num, title, w = 1500) =>
   label(w - 60, 68, 'CONCEPT   /   ' + num, 18, sea, 'end', 700, 2) +
   path(`M60 101H${w - 60}`, '#c7d1d7', 2);
 const paper = (w, h) => rect(0, 0, w, h, bg);
-const feet = rect(72, 430, 104, 14, '#12161b', 5) + rect(1144, 430, 104, 14, '#12161b', 5);
-render(
-  '02-front',
-  1500,
-  712,
-  'Six-channel mixer · front',
-  'Six shared microphone and line inputs, six AUX outputs, two main outputs and one optional headphone socket.',
-  paper(1500, 712) +
-    page('02', 'Front panel') +
-    g(90, 152, feet + use('front')) +
-    label(90, 660, '6 × mic / line', 24, dark, 'start') +
-    label(608, 660, '6 × AUX', 24, dark, 'start') +
-    label(1048, 660, 'Main L / R', 24, dark, 'start') +
-    label(1390, 660, 'Local cue', 24, dark, 'end'),
-  common + def('front', front),
-);
-
-// Rear connectors are repeated as one group in the chain view.
+const led = (x, y, c) =>
+  g(
+    x,
+    y,
+    dot(0, 0, 7, '#06080a', '#47494b', 1) + dot(0, 0, 5, c) + dot(-1.5, -1, 1.4, '#ffffff70'),
+    1,
+    'class="status-led"',
+  );
+const two = (n) => String(n).padStart(2, '0');
+const ink = (x, y, txt, n = 23, c = dark, w = 700) => label(x, y, txt, n, c, 'start', w, 0);
+const note = (x, y, t, n = 22) => ink(x, y, t, n, muted, 400);
+const heading = (num, title, w, h) => paper(w, h) + page(num, title, w);
+const draw = (num, name, title, w, h, description, body, art = paints) =>
+  render(two(num) + '-' + name, w, h, title, description, heading(two(num), title, w, h) + body, art);
 const jack =
   rect(-32, -28, 64, 56, paint('alloy'), 4) +
   path('M-26 -22H26V12H12V21H-12V12H-26Z', '#222', 1, '#040608') +
@@ -206,129 +144,519 @@ const rocker =
   rect(-24, -42, 48, 84, paint('darkmetal'), 5) +
   path('M0 -31V-15', white, 3) +
   dot(0, 21, 8, 'none', white, 3);
-const rearX = [111, 262, 445, 632, 785, 948, 1080, 1212],
-  rearY = 221;
-const rearPorts = ['WI-FI 1', 'USB-C', 'CONTROL / LAN', 'LINK A', 'LINK B', 'DC IN', 'POWER', 'WI-FI 2'];
-const rear =
-  use('base') +
-  split(175) +
-  split(539) +
-  split(864) +
-  split(1148) +
-  label(355, 63, 'HOST', 19, cyan) +
-  label(703, 63, 'AUDIO EXPANSION', 19, cyan) +
-  label(1006, 63, 'SUPPLY', 19, cyan) +
-  path('M198 83H514M564 83H838M886 83H1126', '#36bae3', 3) +
-  repeat(
-    8,
-    (i) =>
-      label(rearX[i], 133, rearPorts[i], i === 2 ? 18 : 20) +
-      use(
-        ['aerial', 'usb', 'jack', 'link', 'link', 'dc', 'rocker', 'aerial'][i],
-        rearX[i],
-        rearY,
-        1,
-        'data-port="' + rearPorts[i] + '"',
-      ),
-  ) +
-  label(262, 337, 'USB 3.0', 17) +
-  label(445, 337, '1 GbE', 17) +
-  label(706, 337, 'DIGITAL AUDIO', 17, cyan) +
-  label(948, 337, '24 V', 17);
-const rearDefs =
-  paints +
-  def('bolt', bolt) +
-  def('base', base) +
-  def('usb', usb) +
-  def('jack', jack) +
-  def('link', link) +
-  def('aerial', antenna) +
-  def('dc', dc) +
-  def('rocker', rocker) +
-  def('rear', rear);
-render(
-  '03-rear',
-  1500,
-  712,
-  'Rear panel · control and expansion',
-  'Two Wi-Fi antenna jacks, one USB-C, one Gigabit control LAN, two locking links, DC input and power switch.',
-  paper(1500, 712) +
-    page('03', 'Rear panel') +
-    g(90, 152, feet + use('rear')) +
-    label(90, 659, 'Dual-band Wi-Fi', 23, dark, 'start') +
-    label(452, 659, 'USB audio + LAN', 23, dark) +
-    label(792, 659, 'LINK A / B', 23, sea) +
-    label(1400, 659, 'External DC supply proposed', 23, dark, 'end'),
-  rearDefs,
-);
-const vents = repeat(9, (i) =>
-  rect(208 + i * 38, 101, 16, 218, '#050709', 8, 'stroke="#5a5f65" stroke-width="2"'),
-);
-const sideWall =
-  rect(0, 0, 720, 432, paint('top'), 12) +
-  vents +
-  rect(0, 0, 28, 432, paint('side'), 8) +
-  rect(692, 0, 28, 432, paint('side'), 8);
-const topPlate =
-  rect(0, 0, 1320, 720, paint('top'), 13) +
-  rect(2, 2, 1316, 716, 'none', 13, 'stroke="#42464c" stroke-width="4"') +
-  repeat(2, (i) => rect(2 + i * 1284, 0, 32, 720, paint('side'), 9)) +
-  rect(16, 701, 1288, 18, paint('side'), 4);
-const ear =
-  rect(0, 0, 72, 432, paint('darkmetal'), 5) +
-  rect(62, 2, 8, 428, paint('alloy'), 3) +
-  [42, 215, 388].map((y) => rect(16, y - 14, 33, 28, bg, 12, 'stroke="#06080a" stroke-width="5"')).join('');
+const host =
+  rect(-31, -15, 62, 30, '#03050b', 2, 'stroke="url(#alloy)" stroke-width="4"') +
+  rect(-25, -11, 50, 10, '#aebfc7', 1) +
+  repeat(4, (i) => rect(-18 + i * 11, -9, 5, 6, paint('brass')));
 const dim = (x, y, w, s) =>
   path('M' + x + ' ' + (y - 9) + 'v18m0 -9h' + w + 'm0 -9v18', '#6b8794', 1.8) +
   label(x + w / 2, y - 12, s, 22, muted);
-render(
-  '04-enclosure',
+
+const rule = (y, w = 1500) => path('M60 ' + y + 'H' + (w - 60), '#c1d1d9');
+const arrow = (x, y, u, v, c = sea, both = false, sw = 4) => {
+  const end = (a, b, t) =>
+    '<g transform="translate(' +
+    a +
+    ' ' +
+    b +
+    ') rotate(' +
+    t +
+    ')">' +
+    path('M-12 -7L0 0L-12 7', c, sw) +
+    '</g>';
+  const t = (Math.atan2(v - y, u - x) * 180) / Math.PI;
+  return path('M' + x + ' ' + y + 'L' + u + ' ' + v, c, sw) + end(u, v, t) + (both ? end(x, y, t + 180) : '');
+};
+
+// All housing dimensions use four units per mm, including the receiver.
+// One set of connector centres drives the views, plug study and patch cords.
+const W = 240 * 4,
+  D = 145 * 4,
+  H = 84 * 4;
+const casework = (w, h) =>
+  rect(0, 0, w, h, '#0b0d10', 19) +
+  rect(4, 4, w - 8, h - 8, paint('panel'), 17) +
+  [5, w - 19]
+    .map((x) => rect(x, 9, 14, h - 18, paint('edge'), 7) + rect(x + 5, 11, 3, h - 22, paint('alloy'), 1))
+    .join('') +
+  [27, w - 27].map((x) => use('bolt', x, 20, 0.84) + use('bolt', x, h - 20, 0.84)).join('');
+const rowY = [94, 246],
+  frontX = [84, 216, 348, 480, 612, 744],
+  rearX = [84, 212, 340, 468, 596, 724, 876];
+const sockets = (xs, isInput) =>
+  rowY
+    .map((y, r) =>
+      xs
+        .map((x, c) => {
+          const t = c === 6 ? ['MAIN L', 'MAIN R'][r] : (isInput ? 'IN ' : 'AUX ') + (r * 6 + c + 1);
+          return (
+            use(isInput ? 'combo' : 'xlr', x, y, 1, 'data-port="' + t + '"') +
+            label(x, y + 72, t, 18, c === 6 ? cyan : white)
+          );
+        })
+        .join(''),
+    )
+    .join('');
+const status = ['USB', 'LAN', 'SYNC', 'SYS', 'SIG'];
+const summary =
+  rect(817, 26, 110, 78, '#030811', 7, 'stroke="#50555b" stroke-width="2" data-control="summary"') +
+  label(872, 53, 'M01', 23, cyan) +
+  label(872, 73, 'LINK OK', 14) +
+  label(872, 92, 'CUE TX', 13, green);
+const phones =
+  dot(871, 269, 21, paint('alloy')) +
+  dot(871, 269, 15, '#06080b') +
+  dot(871, 269, 8, '#010101', '#4b5057', 2) +
+  label(871, 312, 'MAIN', 15);
+const front =
+  casework(W, H) +
+  path('M805 30V307', cyan, 3) +
+  sockets(frontX, true) +
+  summary +
+  status
+    .map(
+      (s, i) =>
+        led(837, 127 + 25 * i, [green, green, cyan, green, green][i]) +
+        label(855, 132 + 25 * i, s, 14, white, 'start'),
+    )
+    .join('') +
+  g(0, 0, phones, 1, 'data-monitor="MAIN L/R"');
+const rear = casework(W, H) + path('M798 27V310', cyan, 3) + sockets(rearX, false);
+const sidePorts = [
+  ['usb', 116, 96, 'USB-C', 'PC 3.0'],
+  ['host', 215, 96, 'USB-A', 'HOST'],
+  ['jack', 326, 96, 'CONTROL / LAN', 'CONTROL'],
+  ['rocker', 440, 96, 'POWER', 'POWER'],
+  ['dc', 134, 240, 'DC IN', 'DC IN'],
+  ['link', 270, 240, 'LINK A', 'LINK A'],
+  ['link', 394, 240, 'LINK B', 'LINK B'],
+  ['antenna', 52, 168, 'WI-FI 1', 'WI-FI 1'],
+  ['antenna', 528, 168, 'WI-FI 2', 'WI-FI 2'],
+];
+const side =
+  casework(D, H) +
+  rect(270, 53, 112, 85, 'none', 6, 'stroke="#93eeca" stroke-width="3"') +
+  sidePorts
+    .map(
+      ([shape, x, y, name, title]) =>
+        use(shape, x, y, 1, 'data-port="' + name + '"') +
+        label(
+          x,
+          y === 168 ? 212 : y < 150 ? 37 : 318,
+          title,
+          y === 168 ? 13 : 16,
+          shape === 'link' ? cyan : shape === 'jack' ? green : white,
+        ),
+    )
+    .join('') +
+  path('M95 167H480', '#535861', 2);
+const vent =
+  casework(D, H) +
+  repeat(9, (i) => rect(81 + 31 * i, 65, 12, 206, '#050607', 6, 'stroke="#383c41" stroke-width="2"')) +
+  rect(411, 24, 102, 288, '#101216', 12) +
+  path('M435 237H488', cyan, 3) +
+  label(462, 260, 'MON TX', 15);
+const lid =
+  rect(0, 0, W, D, paint('top'), 18) +
+  [8, W - 14].map((x) => rect(x, 8, 6, D - 16, paint('alloy'), 2)).join('') +
+  [48, W - 48]
+    .map((x) =>
+      [40, D - 40]
+        .map((y) => rect(x - 24, y - 15, 48, 30, '#13161a', 10, 'stroke="#50565c" stroke-width="2"'))
+        .join(''),
+    )
+    .join('');
+const core = paints + def('bolt', bolt),
+  faces = core + def('combo', combo) + def('front', front),
+  backs = core + def('xlr', xlr) + def('rear', rear),
+  sides =
+    core +
+    def('usb', usb) +
+    def('host', host) +
+    def('jack', jack) +
+    def('dc', dc) +
+    def('link', link) +
+    def('rocker', rocker) +
+    def('antenna', antenna) +
+    def('side', side) +
+    def('vent', vent);
+const all = faces + backs.slice(core.length) + sides.slice(core.length);
+const caption = (y, a, b) => ink(62, y, a, 27) + note(62, y + 43, b);
+draw(
+  2,
+  'front',
+  'Mixer   /   Front',
   1500,
-  875,
-  'Enclosure study · top and right side',
-  'A closed top, feet, end guards and a vented side. A removable pair of rack brackets shown separately.',
-  paper(1500, 875) +
-    page('04', 'Enclosure and mounting') +
-    label(66, 168, 'TOP', 20, sea, 'start') +
-    label(905, 168, 'RIGHT SIDE', 20, sea, 'start') +
-    g(
-      65,
-      223,
-      topPlate +
-        rect(1160, 719, 67, 21, paint('darkmetal'), 3) +
-        [95, 1198].map((x) => rect(x, -18, 29, 19, paint('brass'), 2)).join(''),
-      0.58,
-    ) +
-    dim(65, 710, 765.6, '330 mm') +
-    g(
-      905,
-      222,
-      sideWall +
-        rect(55, 432, 99, 14, dark, 3) +
-        rect(566, 432, 99, 14, dark, 3) +
-        rect(-18, 242, 19, 60, paint('darkmetal'), 3),
-      0.62,
-    ) +
-    dim(905, 561, 446.4, '180 mm') +
-    label(1387, 359, '108', 20, muted) +
-    label(1387, 382, 'mm', 18, muted) +
-    g(905, 601, ear, 0.31) +
-    g(979, 601, ear, '-0.31 0.31') +
-    label(1013, 646, 'Optional rack brackets', 23, dark, 'start') +
-    label(1013, 682, 'Side vents stay clear when stacked.', 20, muted, 'start', 400) +
-    path('M62 770H1438', '#c7d1d7') +
-    label(
-      62,
-      828,
-      'Illustrative body dimensions only. Allow extra space for feet, plugs, antennas and cable bends.',
-      23,
-      muted,
-      'start',
-      400,
+  818,
+  'Twelve dedicated female XLR and quarter-inch jack combos. Right column with a small summary display, five shared indicators and a main-only headphone jack.',
+  use('front', 78, 159, 1.4) +
+    caption(
+      710,
+      '12 mic or line inputs     ·     33 mm horizontal pitch',
+      'M01 identifies the module. SIG shows shared activity. The MAIN headphone jack always follows Main L and R.',
     ),
-  paints,
+  faces,
+);
+draw(
+  3,
+  'rear',
+  'Mixer   /   Rear',
+  1500,
+  818,
+  'Viewed from behind. Twelve dedicated male AUX outputs and a separate pair of male main outputs.',
+  use('rear', 78, 159, 1.4) +
+    caption(
+      710,
+      '12 AUX outputs     +     Main L and R',
+      'Every output has three pins. The cyan divider separates the PA pair from the two banks of six monitor sends.',
+    ),
+  backs,
+);
+draw(
+  4,
+  'enclosure',
+  'Mixer   /   Top',
+  1500,
+  890,
+  'Proposed flat lid with four shallow locating recesses. The stack keeps the vertical sides free.',
+  g(164, 161, lid, 1.09) +
+    label(687, 140, 'REAR   /   OUTPUTS', 18, sea) +
+    label(687, 846, 'FRONT   /   INPUTS', 18, sea) +
+    '<g transform="translate(117 480) rotate(-90)">' +
+    label(0, 0, 'PORTS    ·    KEEP CLEAR', 18, sea) +
+    '</g>' +
+    '<g transform="translate(1256 480) rotate(90)">' +
+    label(0, 0, 'VENTS    ·    KEEP CLEAR', 18, sea) +
+    '</g>' +
+    [40, 540].map((y) => dot(164 + 48 * 1.09, 161 + y * 1.09, 35, 'none', cyan, 2)).join('') +
+    ink(1303, 342, 'Stacking', 21) +
+    ink(1303, 370, 'recesses', 21) +
+    note(1303, 431, 'Check grip', 18) +
+    note(1303, 457, 'and lateral', 18) +
+    note(1303, 483, 'movement.', 18),
+);
+draw(
+  5,
+  'side',
+  'Mixer   /   Left and right sides',
+  1500,
+  800,
+  'The left wall carries interfaces and power. Nine slots and a flush monitoring antenna area occupy the right wall.',
+  ink(63, 169, 'LEFT   /   CONNECTIONS', 22, sea) +
+    ink(787, 169, 'RIGHT   /   COOLING AND MONITORING', 22, sea) +
+    use('side', 61, 204, 1.13) +
+    use('vent', 781, 204, 1.13) +
+    label(709, 625, 'FRONT →', 18, muted, 'end') +
+    ink(782, 625, '← FRONT', 18, muted) +
+    caption(
+      702,
+      'The top and bottom remain clear for stacking',
+      'Leave room on both sides for plugs, Wi-Fi antennas, airflow and the dedicated monitor transmitter.',
+    ),
+  sides,
 );
 
+// Two faces share the same sleeve, controls, edge openings and clip.
+const shell = (w, h, r = 19) =>
+  rect(0, 0, w, h, paint('edge'), r) +
+  rect(2, 2, w - 4, h - 4, paint('panel'), r - 1, 'stroke="#737b82" stroke-width="1.6"');
+const wheel = (x, y, w) =>
+  rect(x, y, w, 66, '#080a0e', 6) +
+  rect(x + 1, y + 4, w - 2, 58, paint('edge'), 4) +
+  repeat(14, (i) => rect(x + 1, y + 6 + i * 4, w - 2, 1.5, i === 7 ? cyan : '#899096'));
+const receiver = (advanced) =>
+  shell(180, 260) +
+  rect(10, 10, 160, 240, '#171b21', 14, 'stroke="#30373e" stroke-width="1"') +
+  path('M26 27H154', cyan, 2) +
+  dot(33, 49, 4, cyan) +
+  label(43, 53, 'LINK', 11, white, 'start') +
+  label(132, 53, 'BAT', 11, white, 'end') +
+  dot(145, 49, 4, green) +
+  (advanced
+    ? rect(23, 70, 134, 70, '#04090f', 7, 'stroke="#343842" stroke-width="2"') +
+      label(90, 101, 'IN 04', 27, cyan) +
+      label(90, 124, 'VOCAL', 13)
+    : '') +
+  rect(23, 156, 57, 34, paint('darkmetal'), 9) +
+  rect(100, 156, 57, 34, paint('darkmetal'), 9) +
+  path('M46 173L56 166V180Z', white, 1.5, white) +
+  path('M134 173L124 166V180Z', white, 1.5, white) +
+  rect(23, 201, 134, 34, paint('darkmetal'), 9) +
+  label(90, 223, 'MUTE', 14) +
+  wheel(168, 64, 12);
+const clip =
+  shell(180, 260) +
+  rect(18, 19, 144, 18, '#0d1116', 8) +
+  rect(49, 49, 82, 173, '#050608', 13) +
+  rect(53, 43, 74, 176, paint('edge'), 12) +
+  rect(56, 47, 68, 166, paint('darkmetal'), 10) +
+  rect(61, 51, 58, 22, '#14181d', 5) +
+  path('M63 197H117', '#88919a', 2);
+const rxSide =
+  shell(60, 260, 13) +
+  wheel(12, 64, 36) +
+  rect(20, 172, 20, 39, paint('darkmetal'), 8, 'stroke="#697178" stroke-width="1.5"') +
+  path('M30 182v7M26 186a6 6 0 1 0 8 0', white, 1.6) +
+  path('M58 54h7q5 0 5 9v133l-5 17', '#646b73', 4);
+const rxTop =
+  shell(180, 60, 13) +
+  dot(47, 30, 15, paint('alloy')) +
+  dot(47, 30, 9, '#090c10') +
+  label(112, 34, '3.5 mm', 13);
+const rxBottom = shell(180, 60, 13) + use('usb', 90, 30, 0.82);
+const rx =
+  paints +
+  def('usb', usb) +
+  def('mini', receiver(false)) +
+  def('pro', receiver(true)) +
+  def('clip', clip) +
+  def('rxSide', rxSide) +
+  def('rxTop', rxTop) +
+  def('rxBottom', rxBottom);
+const combined = all + rx.slice((paints + def('usb', usb)).length);
+draw(
+  8,
+  'receivers',
+  'Receiver   /   Two display options',
+  1500,
+  1090,
+  'Screen-free receiver and OLED receiver. Both have link and battery indicators, range arrows, mute, a side wheel and power.',
+  use('mini', 106, 191, 2.55) +
+    use('pro', 855, 191, 2.55) +
+    ink(105, 928, 'Minimal   /   Screen-free', 31) +
+    note(105, 978, 'Choose the cue in the app. The arrows', 22) +
+    note(105, 1012, 'step through wireless ranges.', 22) +
+    ink(854, 928, 'Advanced   /   Optional OLED', 31) +
+    note(854, 978, 'Read the app’s source on the screen.', 22) +
+    note(854, 1012, 'Use the arrows to review the radio range.', 22),
+  rx,
+);
+
+const vertical = (x, y, w, t) =>
+  '<g transform="translate(' + x + ' ' + (y + w) + ') rotate(-90)">' + dim(0, 0, w, t) + '</g>';
+const detail = (x, y, t, a, b) => ink(x, y, t, 24, sea) + ink(x, y + 41, a, 24) + note(x, y + 78, b, 20);
+draw(
+  6,
+  'connectors',
+  'Connector guide',
+  1500,
+  1195,
+  'Front and rear XLR banks, side data, power and antenna connections with separate control and expansion.',
+  use('front', 62, 155, 0.8) +
+    detail(
+      890,
+      203,
+      'FRONT   /   IN 1–12',
+      'Female XLR or 6.35 mm jack',
+      'Use the app for level, gain and phantom state.',
+    ) +
+    note(890, 344, 'Display and lights show unit status. MAIN is a fixed cue.', 20) +
+    rule(466) +
+    use('rear', 62, 510, 0.8) +
+    detail(
+      890,
+      555,
+      'REAR   /   AUX 1–12',
+      'Male XLR to monitors or zones',
+      'Send MAIN L and R to the PA from the last column.',
+    ) +
+    note(890, 696, 'All 14 sockets on this face are outputs.', 20) +
+    rule(823) +
+    use('side', 62, 872, 0.8) +
+    detail(
+      580,
+      903,
+      'LEFT   /   UPPER ROW',
+      'USB-C 3.0   ·   USB-A host   ·   control LAN   ·   power',
+      'Computer audio, external faders, wired control and the power switch.',
+    ) +
+    detail(
+      580,
+      1040,
+      'LEFT   /   LOWER ROW',
+      'DC in   ·   LINK A   ·   LINK B',
+      'Wi-Fi antenna jacks flank the rows. Both cyan ports carry expansion.',
+    ),
+  all,
+);
+
+const plugOverlay = (xs, diameter) =>
+  rowY.map((y) => xs.map((x) => dot(x, y, 2 * diameter, '#008799bd', '#87f1fe', 2)).join('')).join('');
+draw(
+  7,
+  'dimensions',
+  'Mixer   /   Fit study',
+  1500,
+  1120,
+  'Approximate 240 by 145 by 84 mm housing. Transparent circles represent cable shell widths. Release access requires physical testing.',
+  dim(111, 182, W * 0.84, '240 mm') +
+    dim(945, 182, D * 0.84, '145 mm') +
+    vertical(90, 213, H * 0.84, '84 mm') +
+    use('front', 111, 213, 0.84) +
+    use('side', 945, 213, 0.84) +
+    label(516, 543, 'WIDTH   /   FRONT', 19, sea) +
+    label(1188, 543, 'DEPTH   /   LEFT', 19, sea) +
+    rule(587) +
+    g(66, 653, use('front') + plugOverlay(frontX, 19), 0.69) +
+    g(773, 653, use('rear') + plugOverlay(rearX, 19.2), 0.69) +
+    ink(68, 936, 'Inputs   /   33 mm centres', 26) +
+    ink(776, 936, 'Outputs   /   32 mm minimum centres', 26) +
+    note(68, 977, '19 mm shell leaves a 14 mm horizontal gap.', 21) +
+    note(776, 977, '19.2 mm shell leaves a 12.8 mm horizontal gap.', 21) +
+    note(
+      68,
+      1057,
+      'Both rows use 38 mm vertical pitch. Check boots, latches, fingers, corner access and bent cables on a full-size model.',
+    ),
+  all,
+);
+draw(
+  9,
+  'receiver-views',
+  'Receiver   /   Shared controls and clip',
+  1500,
+  970,
+  'Advanced front, rear clothing clip, right edge with volume and power, headphone outlet on top and charging below.',
+  use('pro', 70, 191, 1.85) +
+    use('clip', 497, 191, 1.85) +
+    use('rxSide', 918, 191, 1.85) +
+    use('rxTop', 1137, 235, 1.52) +
+    use('rxBottom', 1137, 497, 1.52) +
+    label(236, 728, 'FRONT', 21, sea) +
+    label(664, 728, 'REAR   /   CLIP', 21, sea) +
+    label(977, 728, 'RIGHT', 21, sea) +
+    label(1272, 207, 'TOP', 20, sea) +
+    label(1272, 369, 'Stereo headphones', 21, dark) +
+    label(1272, 472, 'BASE', 20, sea) +
+    label(1272, 631, 'USB-C charging', 21, dark) +
+    rule(775) +
+    caption(
+      845,
+      'Roll the wheel for volume. Press the lower side button for power.',
+      'Use the arrows for wireless range selection. MUTE silences only these headphones. The antenna stays inside.',
+    ),
+  rx,
+);
+draw(
+  10,
+  'receiver-dimensions',
+  'Receiver   /   Size targets',
+  1500,
+  905,
+  'Both concepts share a 45 mm wide by 65 mm tall body and target 18 mm including the closed clip. Weight target below 80 grams.',
+  use('pro', 140, 230, 2) +
+    dim(140, 202, 360, '45 mm') +
+    vertical(112, 230, 520, '65 mm') +
+    use('rxSide', 634, 230, 2) +
+    dim(634, 202, 144, '18 mm') +
+    dim(634, 815, 120, '15 mm') +
+    detail(878, 271, 'BODY   /   BOTH VERSIONS', '45 × 65 × 15 mm', 'Allow 3 mm more for the closed clip.') +
+    detail(
+      878,
+      445,
+      'WEIGHT TARGET',
+      'Below 80 g including clip',
+      'Include the rechargeable battery when weighing.',
+    ) +
+    detail(
+      878,
+      617,
+      'WEAR TEST',
+      'Check seated and standing use',
+      'Fit, mass and clamp travel remain unverified.',
+    ),
+  rx,
+);
+draw(
+  13,
+  'comparison',
+  'Product family   /   Same scale',
+  1500,
+  760,
+  'One front view and both receivers at identical drawing scale. Mixer 240 by 84, receivers 45 by 65 mm.',
+  dim(62, 192, 960, '240 mm') +
+    dim(1080, 192, 180, '45 mm') +
+    dim(1284, 192, 180, '45 mm') +
+    use('front', 62, 230) +
+    use('mini', 1080, 306) +
+    use('pro', 1284, 306) +
+    path('M50 568H1472', '#79838d', 2) +
+    label(542, 618, 'MIXER   /   84 mm HIGH', 21, sea) +
+    label(1270, 618, 'RECEIVERS   /   65 mm HIGH', 21, sea) +
+    note(
+      64,
+      702,
+      'Approximate body dimensions. Cables, antennas and mounting hardware extend beyond the mixer outline.',
+    ),
+  combined,
+);
+const modes = [
+  ['Standard mixer', 6, 6],
+  ['Recording', 9, 3],
+  ['Extended input', 12, 0],
+  ['Monitoring', 3, 9],
+  ['Output expansion', 0, 12],
+  ['Full-duplex candidate', 12, 12],
+];
+const inColor = '#146c52',
+  outColor = '#1f61a2',
+  off = '#d9e1e7';
+const modeCells = (x, y, total, n, color, main = false) =>
+  repeat(total, (i) =>
+    g(
+      x + i * 46,
+      y,
+      rect(0, 0, 41, 45, i < n ? color : off, 5) +
+        label(20.5, 30, main ? ['L', 'R'][i] : String(i + 1), 19, i < n ? white : '#536776') +
+        (i < n ? '' : path('M8 38L34 7', '#465966', 1.6)),
+      1,
+      'data-state="' + (i < n ? 'on' : 'off') + '"',
+    ),
+  );
+draw(
+  19,
+  'allocation',
+  'Software channel allocation',
+  1720,
+  1030,
+  'Six proposed channel maps. All inputs remain inputs and all outputs remain outputs. Mains stay active.',
+  ink(64, 168, 'Operating mode', 24) +
+    ink(415, 168, 'INPUTS   /   12', 23, inColor) +
+    ink(1029, 168, 'AUX   /   12', 23, outColor) +
+    ink(1583, 168, 'MAIN', 22, outColor) +
+    modes
+      .map(([name, n, m], i) =>
+        g(
+          0,
+          191 + 99 * i,
+          rect(48, 0, 1634, 88, white, 9) +
+            ink(68, 35, name, 24) +
+            ink(68, 68, n + ' in   /   ' + m + ' AUX   /   2 main', 20, muted, 400) +
+            modeCells(415, 22, 12, n, inColor) +
+            modeCells(1029, 22, 12, m, outColor) +
+            modeCells(1583, 22, 2, 2, outColor, true),
+          1,
+          'data-mode="' + i + '"',
+        ),
+      )
+      .join('') +
+    rect(48, 806, 1634, 95, dark, 10) +
+    label(77, 863, 'APP   /   IN 4', 22, white, 'start') +
+    [
+      [green, 'Signal present'],
+      [gold, 'Near limit'],
+      ['#ff6d7c', 'Clip'],
+      ['#ff6d7c', '48 V on'],
+      ['#becbd6', 'Slashed = disabled'],
+    ]
+      .map(([c, t], i) => dot(323 + i * 260, 854, 9, c) + label(346 + i * 260, 863, t, 21, white, 'start'))
+      .join('') +
+    note(
+      62,
+      969,
+      'Examples use consecutive slots. Full duplex needs engineering validation. Signal and phantom flags appear in software.',
+    ),
+);
 const ribbon = (d, c = '#0bafd7', w = 12) =>
   path(d, '#041324', w + 5) +
   path(d, c, w) +
@@ -343,7 +671,7 @@ const trackColors = ['#25c3dc', '#25c3dc', '#6ecfa7', '#6ecfa7', '#ecac58', '#ec
 const daw =
   rect(0, 0, 496, 304, '#09131f', 10, 'stroke="url(#alloy)" stroke-width="5"') +
   rect(12, 14, 472, 276, '#142637', 4) +
-  label(27, 41, 'LIVE  /  36 IN', 15, white, 'start') +
+  label(27, 41, 'LIVE  /  USB', 15, white, 'start') +
   label(459, 41, '01:03:12.00', 16, cyan, 'end') +
   dot(252, 36, 7, '#ff6f68') +
   path('M214 29L226 36L214 43Z', green, 1, green) +
@@ -371,103 +699,79 @@ const laptopBase =
   rect(192, 327, 112, 8, '#959fa6', 3) +
   rect(-44, 337, 584, 7, paint('darkmetal'), 3);
 const laptop = daw + laptopBase;
-// Derive all cable endpoints from the port centers, including the USB cable.
-const stackScale = 0.51,
-  stackX = 754,
-  stackY = 149,
-  pitch = 231;
-const port = (i, j) => [stackX + rearX[j] * stackScale, stackY + pitch * i + rearY * stackScale];
-const chain = repeat(6, (i) => {
-  const y = stackY + i * pitch;
-  return (
-    g(stackX, y, feet + use('rear'), stackScale, 'data-module="' + (i + 1) + '"') +
-    label(710, y + 94, String(i + 1).padStart(2, '0'), 31, i === 0 ? sea : dark, 'end') +
-    label(710, y + 126, i ? 'LINKED' : 'MASTER', 16, muted, 'end', 700, 1.3) +
-    label(710, y + 161, i * 6 + 1 + '–' + (i * 6 + 6), 21, sea, 'end')
+const topo = (count, master, y) => {
+  const step = 235,
+    beg = 750 - (step * (count - 1)) / 2;
+  return g(
+    0,
+    y,
+    repeat(count, (i) => {
+      const x = beg + i * step,
+        m = i === master - 1;
+      return g(
+        x,
+        0,
+        rect(-89, -70, 178, 140, m ? '#075974' : dark, 11) +
+          label(0, -31, 'M' + (i + 1), 26) +
+          label(0, 6, m ? 'MASTER' : 'LINKED', 19, m ? white : cyan) +
+          label(-68, 47, 'A', 17) +
+          label(68, 47, 'B', 17) +
+          (i < count - 1 ? arrow(90, 40, step - 90, 40, sea, true, 3) : '') +
+          (m ? arrow(0, -73, 0, -113, '#7550a0', true, 3) + label(0, -131, 'USB · PC', 21, '#7550a0') : ''),
+        1,
+        'data-node="' + (i + 1) + '" data-role="' + (m ? 'master' : 'linked') + '"',
+      );
+    }),
+    1,
+    'data-topology="' + count + '"',
   );
-});
-const cables = repeat(5, (i) => {
-  const [x, y] = port(i, 4),
-    [u, v] = port(i + 1, 3);
-  return (
-    '<g data-cable="B' +
-    (i + 1) +
-    '-A' +
-    (i + 2) +
-    '">' +
-    ribbon(
-      'M' +
-        x +
-        ' ' +
-        (y + 24) +
-        'C' +
-        x +
-        ' ' +
-        (y + 173) +
-        ' ' +
-        u +
-        ' ' +
-        (v - 173) +
-        ' ' +
-        u +
-        ' ' +
-        (v - 24),
-    ) +
-    use('plug', x, y) +
-    use('plug', u, v, '1 -1') +
-    '</g>'
-  );
-});
-const [usbX, usbY] = port(0, 1);
-const cableUSB =
-  ribbon(
-    'M533 389 C634 366 446 126 656 126 H794 Q' + usbX + ' 126 ' + usbX + ' 218 V' + usbY,
-    '#9568d9',
-    10,
-  ) +
-  rect(usbX - 11, usbY - 31, 22, 34, paint('darkmetal'), 5) +
-  rect(usbX - 10, usbY - 29, 20, 6, '#b38aff') +
-  rect(508, 374, 31, 21, '#21212e', 4);
-const info = (x, y, a, b, c) =>
-  label(x, y, a, 19, sea, 'start', 700, 1.1) +
-  label(x, y + 48, b, 31, dark, 'start', 700, -0.6) +
-  label(x, y + 88, c, 21, muted, 'start', 400);
-render(
-  '05-chain',
+};
+draw(
+  20,
+  'daisy',
+  'Daisy chain with the master at one end',
   1500,
-  1660,
-  'Six mixers into one DAW interface',
-  'Five blue jumpers connect LINK B to the following LINK A. A single USB cable runs from module one to a laptop. Power leads and antennas omitted.',
-  paper(1500, 1660) +
-    page('05', 'Six modules, one recording interface') +
-    chain +
-    cables +
-    cableUSB +
-    g(92, 190, laptop, 0.84) +
-    info(66, 568, '01    HOST', 'One USB 3.0 connection', 'Only the master connects to the DAW.') +
-    info(66, 760, '02    EXPANSION', 'Five digital audio links', 'LINK B feeds the next unit’s LINK A.') +
-    info(66, 952, '03    CAPTURE', '36 microphone inputs', 'Six consecutive channels per module.') +
-    info(66, 1144, '04    USB TARGET', 'Up to 64 × 64', 'Proposed recording and playback capacity.') +
-    info(
-      66,
-      1336,
-      '05    POWER',
-      'Six independent supplies',
-      'Power leads and antennas omitted for clarity.',
-    ) +
-    path('M60 1554H1440', '#becdd8') +
-    label(
+  1020,
+  'Two and six identical mixers with the USB master at the first position. Each link carries bidirectional synchronized audio and control.',
+  ink(62, 170, 'TWO MODULES', 21, sea) +
+    topo(2, 1, 310) +
+    rule(434) +
+    ink(62, 498, 'SIX MODULES   /   MAXIMUM', 21, sea) +
+    topo(6, 1, 653) +
+    ink(62, 818, 'Automatic discovery', 28) +
+    note(
       62,
-      1611,
-      'Channel ranges appear beside each module. The end ports stay free. No return cable connects module 6 to module 1.',
-      21,
-      muted,
-      'start',
-      400,
-    ),
-  rearDefs + def('plug', plug),
+      867,
+      'Identify neighbors on A and B, collect stable unit IDs and assign channel slots in the control app.',
+    ) +
+    note(
+      62,
+      910,
+      'Use one USB-C connection for the group. Leave the unused expansion ports at each end open.',
+    ) +
+    note(62, 952, 'The engineer should see one set of channel names on the phone, tablet and computer.'),
 );
-
+draw(
+  21,
+  'middle',
+  'Master in the middle',
+  1500,
+  1020,
+  'The same chain with the computer on unit two of three or unit three of six. Both links on the master forward audio.',
+  ink(62, 170, 'THREE MODULES', 21, sea) +
+    topo(3, 2, 310) +
+    rule(434) +
+    ink(62, 498, 'SIX MODULES   /   MAXIMUM', 21, sea) +
+    topo(6, 3, 653) +
+    ink(62, 818, 'One coordinator, two branches', 28) +
+    note(
+      62,
+      867,
+      'M3 receives from M2 on LINK A and M4 on LINK B. Keep the CONTROL port free for LAN access.',
+    ) +
+    note(62, 910, 'The longest route to M3 spans three links. An end-to-end route can still span five.') +
+    note(62, 952, 'The chain has no return cable. Test discovery with the computer in either position.'),
+);
 const faders = (n, h = 149) =>
   repeat(n, (i) => {
     const v = [0.7, 0.57, 0.6, 0.88, 0.63, 0.36, 0.39, 0.75][i];
@@ -495,12 +799,6 @@ const faders = (n, h = 149) =>
         label(26, h + 60, 'CUE', 11, white),
     );
   });
-const deskScreen =
-  rect(0, 0, 496, 304, '#070a10', 11, 'stroke="url(#alloy)" stroke-width="6"') +
-  label(25, 40, 'LIVE MIX', 19, cyan, 'start') +
-  label(470, 40, 'CH 04   /   VOX', 17, white, 'end') +
-  g(30, 60, faders(8)) +
-  laptopBase;
 const graph =
   rect(0, 0, 380, 110, '#102332', 4) +
   repeat(10, (i) => path('M' + i * 38 + ' 0v110', '#2c3d4b', 1)) +
@@ -530,12 +828,12 @@ const phone =
   label(24, 118, 'GAIN', 15, white, 'start') +
   label(191, 118, '+24 dB', 16, cyan, 'end') +
   label(24, 153, '48 V', 15, white, 'start') +
-  label(191, 153, 'ON', 16, gold, 'end') +
+  label(191, 153, 'ON', 16, '#ff7a84', 'end') +
   label(24, 188, 'COMP', 15, white, 'start') +
   label(191, 188, '3 : 1', 16, cyan, 'end') +
   g(25, 204, graph, 0.425) +
   rect(24, 268, 165, 40, '#0b7b95', 10) +
-  label(106, 294, 'CUE   /   ON', 17) +
+  label(106, 294, 'MAIN L + R', 17) +
   rect(26, 334, 161, 5, '#37455b', 2) +
   rect(26, 334, 79, 5, cyan, 2) +
   dot(105, 336, 8, white);
@@ -553,20 +851,13 @@ const cans =
     ),
   );
 const mic =
-  rect(-24, -66, 48, 147, paint('side'), 13) +
+  rect(-24, -66, 48, 147, paint('edge'), 13) +
   rect(-34, 56, 68, 79, paint('darkmetal'), 31, 'stroke="#161d25" stroke-width="3"') +
   repeat(9, (i) => path('M-27 ' + (69 + i * 6) + 'h54', '#969da4', 1.8)) +
   repeat(8, (i) => path('M' + (-24 + i * 7) + ' 67v52', '#7c848b', 1)) +
   rect(-36, 90, 72, 9, '#1b242e', 4) +
   rect(-25, 35, 50, 8, '#52616c') +
   rect(-17, -93, 34, 55, paint('darkmetal'), 4);
-const iem =
-  path('M16 0L1 -67', '#0f1924', 7) +
-  rect(0, 0, 302, 70, paint('panel'), 7) +
-  rect(22, 14, 126, 41, '#053b4b', 3) +
-  label(84, 41, 'IEM    TX', 17, cyan) +
-  dot(260, 35, 22, paint('darkmetal'), '#51606b', 2) +
-  repeat(3, (i) => dot(181 + i * 15, 32, 4, green));
 const pa =
   rect(0, 0, 128, 212, paint('panel'), 14) +
   rect(13, 15, 102, 59, '#07090b', 16) +
@@ -577,342 +868,503 @@ const pa =
   rect(58, 212, 12, 46, '#25272c');
 const wifi =
   path('M-34 -32Q0 -61 34 -32M-23 -20Q0 -40 23 -20M-12 -9Q0 -19 12 -9', sea, 5) + dot(0, 2, 4, sea);
-const mX = 270,
-  mY = 628,
-  mScale = 0.95;
-const liveWire = (row, col, toX, toY, color, side = 0) => {
-  const x = mX + frontX[col] * mScale,
-    y = mY + rowY[row] * mScale;
-  const bend = side ? 'Q' + x + ' ' + (y + 55) + ' ' + (x + side) + ' ' + (y + 55) + 'V1038' : '';
-  return (
-    ribbon(
-      'M' + x + ' ' + (y + 20) + bend + 'C' + (x + side) + ' 1110 ' + toX + ' 1068 ' + toX + ' ' + toY,
-      color,
-      12,
-    ) + use('plug', x, y, 1.45)
-  );
-};
-render(
-  '06-ecosystem',
-  1800,
-  1480,
-  'Control and listening during a show',
-  'Two microphones, two in-ear transmitters and a stereo PA. A wired laptop, tablet and phone share the mixer. Headphones connect to the phone.',
-  paper(1800, 1480) +
-    page('06', 'At the show', 1800) +
-    label(353, 157, 'LAPTOP   /   WIRED CONTROL', 19, sea) +
-    label(916, 157, 'TABLET   /   EQ + FADERS', 19, sea) +
-    label(1456, 157, 'PHONE   /   PRIVATE CUE', 19, sea) +
-    ribbon('M105 514V556Q105 585 141 585H722Q766 585 766 644', '#273e51', 9) +
-    g(102, 196, deskScreen) +
-    g(689, 196, tablet) +
-    g(1191, 175, phone) +
-    ribbon('M1296 551V571Q1296 590 1324 590H1527Q1556 590 1556 548V442', '#131d24', 7) +
-    g(1513, 239, cans) +
-    label(144, 571, 'Rear CONTROL / LAN', 18, muted, 'start') +
-    g(857, 617, wifi, 0.91) +
-    label(910, 617, 'Wi-Fi hotspot', 19, sea, 'start') +
-    g(mX, mY, feet + use('front'), mScale) +
-    liveWire(1, 0, 167, 1197, '#323d4a') +
-    liveWire(1, 1, 361, 1197, '#323d4a') +
-    g(167, 1286, mic) +
-    g(361, 1286, mic) +
-    liveWire(1, 3, 647, 1230, '#139ab5') +
-    liveWire(1, 4, 995, 1230, '#139ab5') +
-    g(551, 1227, iem) +
-    g(903, 1227, iem) +
-    liveWire(0, 6, 1374, 1132, '#ce8427', -70) +
-    liveWire(1, 6, 1594, 1132, '#ce8427') +
-    g(1310, 1132, pa) +
-    g(1530, 1132, pa) +
-    label(260, 1451, 'Vocal mics   /   IN 4 + 5', 22, dark) +
-    label(877, 1354, 'IEM transmitters   /   AUX 4 + 5', 23, dark) +
-    label(877, 1396, 'Each transmitter receives its own mono mix.', 20, muted, 'middle', 400) +
-    label(1486, 1451, 'Active PA   /   MAIN L + R', 22, dark),
-  common + def('plug', plug) + def('front', front),
-);
-
-// Cabinet depth recedes upward. The layers indicate functions only.
-const oblique = (x, y, content) =>
-  '<g transform="matrix(.76 .06 -.36 .33 ' + x + ' ' + y + ')">' + content + '</g>';
-const chip = (x, y, w, h, name = '') =>
-  g(
-    x,
-    y,
-    rect(-8, -8, w + 16, h + 16, '#141f29', 5) +
-      repeat(
-        Math.floor(w / 9),
-        (i) => rect(i * 9 + 1, -12, 4, 12, paint('alloy')) + rect(i * 9 + 1, h, 4, 12, paint('alloy')),
-      ) +
-      repeat(
-        Math.floor(h / 9),
-        (i) => rect(-12, i * 9 + 1, 12, 4, paint('alloy')) + rect(w, i * 9 + 1, 12, 4, paint('alloy')),
-      ) +
-      rect(0, 0, w, h, paint('bezel'), 4, 'stroke="#64717e" stroke-width="1.2"') +
-      dot(10, 10, 4, '#85909a') +
-      label(w / 2, h / 2 + 8, name, Math.min(w / 5, 25), '#c0cacf'),
-  );
-const cap = (x, y) =>
-  g(
-    x,
-    y,
-    dot(4, 8, 15, '#061e26') +
-      dot(0, 0, 14, '#090d12', '#96a6ac', 2) +
-      dot(0, 0, 10, paint('alloy')) +
-      path('M-7 0H7M0 -7V7', '#646a6e', 1.5),
-  );
-const parts = (x, y, n) =>
-  g(
-    x,
-    y,
-    repeat(
-      n,
-      (i) =>
-        rect(0, i * 15, 23, 9, paint('alloy'), 2) + rect(5, i * 15, 13, 9, i % 2 ? '#8e7056' : '#151d20', 1),
-    ),
-  );
-const pcb = (w, h, color = paint('board')) =>
-  rect(0, 14, w, h, '#072325', 9) +
-  rect(0, 0, w, h, color, 9, 'stroke="#9eb3ab" stroke-width="2"') +
-  [16, w - 16]
-    .map((x) => dot(x, 16, 7, '#0a1822', '#c8a870', 4) + dot(x, h - 16, 7, '#0a1822', '#c8a870', 4))
-    .join('');
-const badge = (x, y, n) => dot(x, y, 24, '#f5fcff', '#0986a1', 3) + label(x, y + 8, String(n), 23, sea);
-const digitals =
-  g(
-    19,
-    30,
-    pcb(262, 240, '#573f2a') +
-      repeat(3, (i) => cap(52 + i * 67, 48) + cap(52 + i * 67, 191) + chip(30 + i * 68, 92, 50, 52)),
-  ) +
-  g(
-    306,
-    30,
-    pcb(645, 240) +
-      repeat(
-        3,
-        (i) =>
-          rect(52 + 117 * i, 9, 84, 80, paint('alloy'), 5) +
-          chip(58 + 117 * i, 128, 71, 70) +
-          parts(138 + i * 117, 122, 6),
-      ) +
-      chip(465, 62, 115, 112, 'USB') +
-      parts(416, 70, 9),
-  ) +
-  g(
-    988,
-    30,
-    pcb(298, 240, '#343353') +
-      rect(64, 47, 172, 146, paint('alloy'), 5) +
-      rect(70, 55, 159, 131, '#89919a', 3) +
-      label(149, 126, 'RF', 31, '#27323d') +
-      dot(37, 57, 12, '#c9974b') +
-      dot(261, 57, 12, '#c9974b'),
-  ) +
-  g(
-    68,
-    307,
-    pcb(1176, 371) +
-      chip(94, 84, 170, 165, 'LINUX') +
-      parts(45, 61, 17) +
-      parts(287, 77, 15) +
-      repeat(3, (i) => chip(365, 55 + i * 105, 82, 58)) +
-      chip(574, 56, 237, 235, 'FPGA') +
-      parts(527, 48, 19) +
-      parts(838, 48, 19) +
-      repeat(5, (i) => cap(915 + i * 47, 49) + cap(915 + i * 47, 305)) +
-      rect(943, 135, 125, 85, paint('alloy'), 8) +
-      label(1006, 186, 'CLK', 26, dark) +
-      parts(1100, 109, 9),
-  );
-const analog =
-  g(
-    26,
-    392,
-    pcb(493, 291, '#144943') +
-      repeat(6, (i) =>
-        g(36 + 75 * i, 0, cap(22, 236) + cap(22, 185) + chip(0, 91, 44, 51) + parts(7, 21, 3)),
-      ),
-  ) +
-  g(
-    540,
-    392,
-    pcb(315, 291) +
-      chip(39, 90, 94, 110, 'ADC') +
-      chip(184, 90, 94, 110, 'DAC') +
-      repeat(5, (i) => cap(60 + i * 49, 40) + cap(60 + i * 49, 242)),
-  ) +
-  g(
-    875,
-    392,
-    pcb(425, 291, '#144943') +
-      repeat(8, (i) =>
-        g(
-          35 + 96 * (i % 4),
-          40 + 127 * Math.floor(i / 4),
-          chip(0, 0, 51, 50) + parts(63, 0, 4) + cap(24, 85),
-        ),
-      ),
-  );
-const plane = (y, art) => oblique(90, y, art);
-const loc = (y, x, v, n) => badge(90 + x * 0.76 - v * 0.36, y + x * 0.06 + 0.33 * v, n);
-const rails = [
-  [90, 380],
-  [349, 143],
-  [1352, 222],
-  [1093, 459],
-]
-  .map(([x, y]) => path('M' + x + ' ' + y + 'v938', '#a3b5c0', 1.7, 'none', 'stroke-dasharray="9 9"'))
-  .join('');
-const layerLabels = [
-  ['HOUSING', 'Folded metal lid', 'Protective rails and side vents'],
-  ['01   POWER', 'DC conversion', 'Regulation and sequencing'],
-  ['02   NETWORK', 'LAN and expansion', 'Control and two audio links'],
-  ['03   USB', 'Dedicated USB controller', 'SuperSpeed device interface'],
-  ['04   RADIO', 'Dual-band Wi-Fi', 'Two external antenna feeds'],
-  ['05   CONTROL', 'Embedded Linux', 'Remote control and metering'],
-  ['06   AUDIO', 'Real-time FPGA', 'Distributed mixing and DSP'],
-  ['07   TIMING', 'Low-jitter clock', 'Local and linked timing'],
-  ['08   INPUT', 'Six mic preamps', 'Individual 48 V switching'],
-  ['09   CONVERSION', 'Audio ADC and DAC', 'Six inputs and eight line outs'],
-  ['10   OUTPUT', 'Balanced line drivers', 'Six AUX and stereo mains'],
-];
-const legend = layerLabels
-  .map(([id, a, b], i) =>
+const button = (x, y, w, s, c = '#304354') =>
+  rect(x, y, w, 27, c, 4, 'stroke="#071520" stroke-width="1.5"') + label(x + w / 2, y + 19, s, 14);
+const surface =
+  rect(0, 0, 1010, 576, paint('darkmetal'), 24) +
+  rect(18, 12, 974, 550, paint('panel'), 16) +
+  repeat(8, (i) =>
     g(
-      1410,
-      158 + i * 123,
-      label(0, 0, id, 17, sea, 'start') +
-        label(0, 33, a, 25, dark, 'start') +
-        label(0, 63, b, 20, muted, 'start', 400),
+      39 + i * 102,
+      38,
+      rect(0, 0, 93, 490, '#141c26', 6) +
+        rect(8, 6, 77, 36, '#0c3c4c', 3) +
+        label(46, 30, i === 3 ? 'VOX 04' : 'CH ' + two(i + 1), 16, cyan) +
+        dot(46, 87, 30, paint('darkmetal'), '#060809', 4) +
+        path('M46 62v13', white, 3) +
+        button(9, 137, 74, 'MUTE', i === 6 ? '#af3646' : '#354351') +
+        button(9, 171, 74, 'SOLO', i === 3 ? '#995a08' : '#354351') +
+        button(9, 205, 74, 'SELECT', i === 3 ? '#057893' : '#354351') +
+        rect(50, 256, 9, 206, '#05090b', 4) +
+        repeat(20, (k) =>
+          rect(
+            15,
+            454 - k * 10,
+            14,
+            7,
+            k > 13 + (i % 6) ? '#2b3442' : k > 17 ? '#ef626d' : k > 13 ? gold : green,
+            2,
+          ),
+        ) +
+        repeat(10, (j) => path('M69 ' + (262 + j * 21) + 'h12', '#9da9b3', 1.6)) +
+        g(
+          54,
+          [327, 300, 388, 282, 330, 362, 419, 310][i],
+          rect(-19, -28, 38, 57, paint('alloy'), 6) + path('M-16 0H16', '#082333', 5),
+          1,
+          'data-fader="' + (i + 1) + '"',
+        ),
     ),
-  )
-  .join('');
-const lower =
-  plane(
-    1230,
-    rect(0, -720, 1320, 720, paint('top'), 10) +
-      repeat(3, (i) => path('M30 ' + (-140 - i * 200) + 'h1260', '#606972', 2)),
   ) +
-  '<g transform="matrix(.36 -.33 0 .76 1093.2 1309.2)">' +
-  sideWall +
-  '</g>' +
-  '<g transform="matrix(.76 .06 0 .76 90 1230)">' +
-  feet +
-  use('front') +
-  '</g>';
-const upper =
-  plane(390, rect(0, -720, 1320, 720, paint('top'), 13) + path('M14 -10h1290', '#656e74', 3)) +
-  path('M90 390l1003 79 259 -238v24l-259 238L90 414Z', '#414c56', 2, '#171c23') +
-  path('M1093 469v22', '#828d97', 2);
-render(
-  '07-exploded',
-  1850,
-  1760,
-  'Exploded functional layout',
-  'Conceptual separation of power, network, radio, digital processing, analog inputs and outputs. Component placement and board outlines are illustrative.',
-  paper(1850, 1760) +
-    page('07', 'Inside the module', 1850) +
-    rails +
-    lower +
-    plane(1136, g(0, -720, analog)) +
-    loc(1136, 238, -328, 8) +
-    loc(1136, 699, -328, 9) +
-    loc(1136, 1094, -328, 10) +
-    plane(805, g(0, -720, digitals)) +
-    loc(805, 150, -694, 1) +
-    loc(805, 490, -694, 2) +
-    loc(805, 825, -694, 3) +
-    loc(805, 1130, -694, 4) +
-    loc(805, 247, -48, 5) +
-    loc(805, 764, -48, 6) +
-    loc(805, 1085, -48, 7) +
-    upper +
-    legend +
-    label(1409, 1547, 'PANEL', 17, sea, 'start') +
-    label(1409, 1580, 'Metal chassis', 25, dark, 'start') +
-    label(1409, 1610, 'Front audio connector panel', 20, muted, 'start', 400) +
-    label(1410, 1689, 'Functional study only', 24, dark, 'start') +
-    label(1410, 1720, 'PCB layout remains open.', 20, muted, 'start', 400),
-  common + def('front', front),
+  label(919, 96, 'BANK', 19, cyan) +
+  button(869, 122, 98, 'PREVIOUS') +
+  button(869, 161, 98, 'NEXT') +
+  label(919, 289, '01 – 08', 20) +
+  rect(870, 320, 96, 40, '#0c3c4c', 5) +
+  label(918, 346, 'LINKED', 16, green);
+
+// This is the same stack seen from two sides. All five jumpers join B to the next A.
+const z = 0.56,
+  sy = 215,
+  sx = 744;
+const groupFaces = repeat(5, (i) => def('front' + (i + 2), front.replace('>M01<', '>M0' + (i + 2) + '<')));
+const faceId = (i) => (i ? 'front' + (i + 1) : 'front');
+const stack = repeat(6, (i) =>
+  g(
+    0,
+    sy + i * H * z,
+    ink(58, (H * z) / 2 + 8, 'M' + (i + 1), 23, i === 0 ? sea : dark) +
+      use(faceId(i), 126, 0, z) +
+      use('side', sx, 0, z),
+    1,
+    'data-module="' + (i + 1) + '"',
+  ),
+);
+const jumpers = repeat(5, (i) => {
+  const y = sy + (i * H + 240) * z,
+    xb = sx + 394 * z,
+    xa = sx + 270 * z;
+  return g(
+    0,
+    0,
+    ribbon(
+      'M' + xb + ' ' + y + 'c0 89 -' + (xb - xa) + ' 95 -' + (xb - xa) + ' ' + H * z,
+      i % 2 ? '#4aabff' : '#2bcad5',
+      7,
+    ) +
+      use('plug', xb, y, 0.59) +
+      use('plug', xa, y + H * z, 0.59),
+    1,
+    'data-cable="B' + (i + 1) + '-A' + (i + 2) + '"',
+  );
+});
+draw(
+  16,
+  'stack',
+  'Six modules   /   One stack, two views',
+  1580,
+  1485,
+  'Maximum of six identical mixers viewed from the front and the left. Five dedicated jumpers, with one master connection to the PC.',
+  ink(126, 167, 'FRONT   /   72 INPUT SOCKETS', 20, sea) +
+    ink(744, 167, 'LEFT   /   FIVE LINKS', 20, sea) +
+    stack +
+    jumpers +
+    g(1177, 212, laptop, 0.61) +
+    ribbon('M809 269h27V195Q836 183 848 183H1119Q1135 183 1135 199V401Q1135 416 1154 416', '#8e62ba', 7) +
+    detail(1130, 519, 'M1   /   MASTER', 'USB-C 3.0 to PC', 'One group in the DAW.') +
+    detail(1130, 702, 'LINK B → LINK A', 'Repeat down the stack', 'Leave A1 and B6 free.') +
+    detail(1130, 881, 'REAR   /   OUTPUTS', '72 AUX and 12 mains', 'Six stereo pairs for PA use.') +
+    detail(1130, 1065, 'INSTALLATION', '504 mm of bodies', 'Allow extra height for support.') +
+    note(1130, 1212, 'Secure each module. Leave both', 20) +
+    note(1130, 1245, 'sides open for access and cooling.', 20) +
+    note(
+      60,
+      1421,
+      'Only the expansion and USB cables are shown. Plan separate power for each unit. Check stand stability with the full cable load.',
+    ),
+  all + groupFaces + def('plug', plug),
 );
 
-const sizes = [1, 2, 3, 6];
-const scaleRows = sizes
-  .map((count, i) => {
-    const y = 225 + i * 225;
-    const n = count * 6;
-    return g(
-      0,
-      y,
-      rect(46, 0, 1408, 207, i === 3 ? '#112b3b' : '#ffffff', 14) +
-        label(96, 118, String(count), 56, i === 3 ? cyan : sea, 'start') +
-        repeat(count, (j) =>
-          use('front', 186 + (j % 2) * 215, 106 - Math.ceil(count / 2) * 33 + Math.floor(j / 2) * 66, 0.145),
-        ) +
-        [n, n, count * 2, count * 8]
-          .map((num, k) => label([704, 886, 1092, 1320][k], 123, String(num), 54, i === 3 ? white : dark))
-          .join('') +
-        label(
-          1092,
-          158,
-          count + (count === 1 ? ' pair' : ' pairs'),
-          21,
-          i === 3 ? cyan : muted,
-          'middle',
-          400,
-        ),
-    );
-  })
-  .join('');
-const scaleHead = ['Units', 'Mic / line', 'AUX', 'Main L / R', 'All XLR outs']
-  .map((s, i) => label([112, 704, 886, 1092, 1320][i], 184, s, 24, muted))
-  .join('');
-render(
-  '08-scale',
-  1500,
-  1320,
-  'Modular capacity',
-  'One, two, three and six modules give 6, 12, 18 and 36 inputs, the same number of auxiliary outputs, and 2, 4, 6 and 12 main output connectors respectively.',
-  paper(1500, 1320) +
-    page('08', 'Physical connections by system size') +
-    scaleHead +
-    scaleRows +
-    label(60, 1182, 'USB audio objective', 26, sea, 'start') +
-    label(60, 1227, 'One interface with up to 64 recording and 64 playback channels.', 27, dark, 'start') +
-    label(
-      60,
-      1272,
-      'Totals count physical connectors. Shared bus routing and simultaneous stream limits remain open.',
-      23,
-      muted,
-      'start',
-      400,
+const cuePhone =
+  shell(270, 488, 32) +
+  rect(9, 10, 252, 468, '#102130', 25) +
+  rect(99, 20, 72, 7, '#090b0e', 3) +
+  label(25, 69, 'Private cue', 25, white, 'start') +
+  label(25, 105, 'RECEIVER  01', 17, cyan, 'start') +
+  ['IN 04   Vocal', 'AUX 02   Band', 'Main L + R', 'Personal 1']
+    .map(
+      (t, i) =>
+        rect(22, 130 + i * 57, 227, 49, i ? '#203649' : '#026782', 10) +
+        label(36, 162 + i * 57, t, 19, white, 'start') +
+        (i ? '' : path('M212 156l6 6 13 -16', green, 3)),
+    )
+    .join('') +
+  label(25, 393, 'Pre-fader', 18, white, 'start') +
+  label(244, 393, 'PFL', 17, cyan, 'end') +
+  rect(23, 416, 222, 37, '#253945', 7) +
+  label(134, 441, 'Edit channel', 17);
+const headset = (x, y, k) => g(x, y, cans, k);
+const monitorPair = (x, y, kind) =>
+  g(
+    x,
+    y,
+    use(kind) +
+      headset(302, 24, 0.9) +
+      ribbon('M47 0v-21q0 -10 11 -10h173q16 0 16 16v190q0 18 18 18h57', dark, 5) +
+      rect(42, -16, 10, 17, paint('darkmetal'), 3),
+  );
+draw(
+  17,
+  'listening',
+  'Main monitoring and a private receiver cue',
+  1600,
+  1170,
+  'The mixer jack and direct playback on a phone or computer are fixed to Main L and R. In the other mode the phone controls the mixer while audio travels directly from the mixer to a receiver and wired headphones.',
+  ink(61, 170, '01    /    MAIN L + R ONLY     ·     MIXER JACK, PHONE OR COMPUTER', 23, sea) +
+    use('front', 65, 247, 0.48) +
+    arrow(557, 324, 785, 324, sea) +
+    label(670, 298, 'Main L + R', 20, sea) +
+    label(670, 367, 'Wi-Fi or LAN', 19, muted) +
+    g(825, 197, phone, 0.72) +
+    label(1014, 337, 'OR', 20, muted) +
+    g(1090, 246, laptop, 0.46) +
+    headset(1415, 255, 0.52) +
+    ribbon('M1337 399H1375v-24h47', dark, 4) +
+    headset(656, 383, 0.34) +
+    ribbon('M904 468v16H666v-39', dark, 4) +
+    headset(544, 391, 0.34) +
+    ribbon('M483 376h29v75h41', dark, 4) +
+    note(
+      63,
+      542,
+      'The front MAIN jack and the phone or PC monitor always play the stereo mains. Receiver selections leave all three unchanged.',
+    ) +
+    rule(590, 1600) +
+    ink(61, 657, '02    /    SELECTABLE AUDIO     ·     DEDICATED RECEIVER ONLY', 23, sea) +
+    g(73, 704, cuePhone, 0.68) +
+    arrow(278, 854, 456, 854, '#8655a3', true) +
+    label(367, 824, 'Select cue', 20, '#734085') +
+    label(367, 895, 'Control only', 18, muted) +
+    use('front', 488, 788, 0.42) +
+    arrow(916, 854, 1091, 854, sea) +
+    label(1000, 824, 'Audio', 20, sea) +
+    label(1000, 895, 'Wireless', 18, muted) +
+    g(1117, 757, monitorPair(0, 0, 'pro'), 0.81) +
+    note(
+      63,
+      1108,
+      'The mixer sends the selected source to the belt unit. Use the app to change feeds. The pack only receives audio.',
     ),
-  common + def('front', front),
+  combined,
 );
-assert.equal((front.match(/href="#combo"/g) || []).length, 6);
-assert.equal((front.match(/href="#xlr"/g) || []).length, 8);
-assert.equal((chain.match(/data-module=/g) || []).length, 6);
-assert.equal((cables.match(/data-cable=/g) || []).length, 5);
-assert.equal(new Set(rearPorts).size, 8);
-assert.equal((front.match(/class="status-led"/g) || []).length, 4);
-assert.deepEqual(
-  [...front.matchAll(/data-port="([^"]+)"/g)].map((m) => m[1]),
-  [
-    'IN 1',
-    'IN 2',
-    'IN 3',
-    'AUX 1',
-    'AUX 2',
-    'AUX 3',
-    'MAIN L',
-    'IN 4',
-    'IN 5',
-    'IN 6',
-    'AUX 4',
-    'AUX 5',
-    'AUX 6',
-    'MAIN R',
-  ],
+
+const keys =
+  rect(0, 0, 222, 103, paint('panel'), 7) +
+  repeat(14, (i) => rect(7 + i * 15, 37, 14, 59, '#f0f3f6', 1)) +
+  [1, 2, 4, 5, 6, 8, 9, 11, 12, 13].map((i) => rect(2 + i * 15, 36, 10, 35, '#05080f', 1)).join('') +
+  repeat(6, (i) => dot(17 + i * 14, 20, 5, paint('alloy'))) +
+  rect(160, 12, 47, 14, '#38cce2', 3);
+const earpieces =
+  path('M10 19C-34 -21 -12 -44 6 -44C48 -44 11 74 65 74S80 -44 122 -44C152 -44 150 -11 123 19', dark, 4) +
+  [12, 119].map((x) => dot(x, 14, 19, paint('darkmetal')) + dot(x, 14, 9, sea)).join('');
+const people = (x, y) =>
+  g(
+    x,
+    y,
+    dot(0, 0, 43, '#cfdfe6') +
+      dot(0, -6, 18, '#526876') +
+      path('M-31 29Q0 -6 31 29Q0 54 -31 29', 'none', 0, '#526876') +
+      dot(-17, -5, 5, sea) +
+      path('M-17 -8Q-29 -10 -22 16', dark, 3),
+  );
+const center = (x, y, s, c = dark, n = 22) => label(x, y, s, n, c);
+draw(
+  18,
+  'ecosystem',
+  'From stage to headphones',
+  1820,
+  1690,
+  'Standalone mixer with microphone and keyboard to stereo PA and a musician’s wired in-ears. Up to six linked mixers with USB computer, phone and tablet, faders, a control network and dedicated wireless receivers.',
+  ink(60, 166, '01   /   STANDALONE SHOW', 22, sea) +
+    g(105, 369, '<g transform="rotate(180)">' + mic + '</g>', 0.84) +
+    g(196, 289, keys, 0.77) +
+    center(226, 496, 'Mic and keys') +
+    arrow(389, 342, 537, 342) +
+    center(465, 318, 'IN', sea, 19) +
+    use('front', 567, 237, 0.63) +
+    center(868, 496, 'One mixer') +
+    arrow(1200, 287, 1410, 287) +
+    center(1303, 262, 'MAIN L + R', sea, 19) +
+    g(1450, 162, pa, 0.72) +
+    g(1588, 162, pa, 0.72) +
+    center(1732, 260, 'PA') +
+    arrow(1200, 438, 1400, 438) +
+    center(1298, 414, 'AUX 1', sea, 19) +
+    rect(1426, 406, 122, 65, dark, 9) +
+    center(1487, 447, 'IEM amp', white, 18) +
+    path('M1548 438H1625', dark, 4) +
+    g(1633, 436, earpieces, 0.48) +
+    people(1755, 439) +
+    center(1590, 524, 'Musician   /   wired in-ears', dark, 20) +
+    rule(568, 1820) +
+    ink(60, 629, '02   /   CONTROL AND RECORDING', 22, sea) +
+    g(80, 748, phone, 0.47) +
+    g(223, 738, tablet, 0.57) +
+    g(251, 695, wifi, 0.62) +
+    center(279, 991, 'Phone and tablet') +
+    arrow(495, 828, 617, 828, '#805398', true) +
+    center(555, 793, 'Wi-Fi', muted, 20) +
+    use('side', 687, 674, 0.86) +
+    center(936, 1003, 'Master   /   left panel') +
+    g(1349, 681, laptop, 0.69) +
+    ribbon('M787 757H742V665H1289Q1305 665 1305 680V908H1324', '#875dba', 6) +
+    center(1532, 970, 'USB 3.0   /   One DAW device') +
+    g(72, 1060, surface, 0.46) +
+    ribbon('M474 1062V1038H634Q652 1038 652 1020V790H872V757', '#368270', 6) +
+    center(305, 1364, 'USB-A   /   Motorized faders') +
+    ink(688, 1103, 'One mixer or a chain of up to six', 25) +
+    repeat(
+      6,
+      (i) =>
+        use(faceId(i), 690 + i * 175, 1147, 0.158) +
+        (i === 5 ? '' : path('M' + (842 + i * 175) + ' 1174h23', sea, 4)) +
+        center(766 + i * 175, 1239, 'M' + (i + 1), i ? muted : sea, 18),
+    ) +
+    note(689, 1306, 'Five B-to-A jumpers. Use the green CONTROL jack for a wired network.', 21) +
+    rule(1405, 1820) +
+    ink(60, 1461, '03   /   MONITORING', 21, sea) +
+    ink(60, 1535, 'Main L + R only', 25) +
+    note(60, 1576, 'Mixer jack, phone and PC.', 21) +
+    note(60, 1611, 'Choose private feeds for packs only.', 21) +
+    g(550, 1494, monitorPair(0, 0, 'pro'), 0.56) +
+    center(965, 1556, 'Engineer', dark, 21) +
+    center(965, 1590, 'Vocal cue', muted, 19) +
+    use('mini', 1180, 1494, 0.56) +
+    path('M1206 1494v-18h97q15 0 15 16v67h77', dark, 4) +
+    g(1400, 1550, earpieces, 0.61) +
+    people(1536, 1557) +
+    center(1665, 1541, 'Musician', dark, 21) +
+    center(1665, 1576, 'Personal mix', muted, 19) +
+    center(1665, 1609, 'Wireless', sea, 18),
+  combined + groupFaces,
+);
+draw(
+  22,
+  'surface',
+  'Motorized control surface',
+  1800,
+  1060,
+  'Eight motor faders and USB-A control with a compatible external surface. Motor feedback and software display the same changes.',
+  g(65, 176, surface, 0.96) +
+    use('side', 1142, 161, 0.98) +
+    ribbon('M937 178V139H1306V255H1353', sea, 7) +
+    rect(1343, 246, 20, 17, dark, 3) +
+    ink(1137, 561, 'USB-A host   /   control and feedback', 25, sea) +
+    note(1137, 607, 'A matching surface can also use CONTROL over LAN.') +
+    ink(1137, 678, 'One set of settings', 25, sea) +
+    note(1137, 721, 'Keep live audio independent of the controller.') +
+    rule(772, 1800) +
+    ['Surface', 'Mixer settings', 'Phone + PC']
+      .map((s, i) => rect(80 + i * 610, 811, 420, 79, dark, 8) + label(290 + i * 610, 860, s, 26))
+      .join('') +
+    arrow(517, 850, 670, 850, sea, true) +
+    arrow(1127, 850, 1280, 850, sea, true) +
+    note(
+      77,
+      950,
+      'Candidates include standard MIDI, MIDI Learn mappings, Mackie Control Universal, OSC and HUI if needed.',
+    ) +
+    note(
+      77,
+      998,
+      'Test moving faders, bank changes, displays and button feedback for each controller before claiming support.',
+    ),
+  sides,
+);
+
+// On landscape A4 these outlines leave enough margin to check the print scale.
+const fullSize = (file, title, content, art) =>
+  render(
+    file,
+    1188,
+    840,
+    title,
+    'A4 landscape. Print at actual size. Check the 50 mm reference. For mock-ups only.',
+    rect(0, 0, 1188, 840, white) +
+      ink(115, 61, title, 17) +
+      dim(865, 68, 200, '50 mm') +
+      content +
+      ink(
+        115,
+        797,
+        'A4 landscape   /   Actual size   /   Check the bar before use   /   Concept only',
+        15,
+        muted,
+      ),
+    art,
+  );
+fullSize(
+  'print-panels',
+  'Mixer   /   Front and rear',
+  use('front', 114, 83) + use('rear', 114, 435),
+  faces + backs.slice(core.length),
+);
+fullSize(
+  'print-sides',
+  'Mixer sides and receiver faces',
+  use('side', 114, 83) +
+    use('vent', 114, 435) +
+    use('mini', 735, 116) +
+    use('pro', 954, 116) +
+    use('clip', 735, 466) +
+    use('rxSide', 961, 466) +
+    ink(756, 421, 'FRONT', 15) +
+    ink(972, 421, 'FRONT', 15) +
+    ink(767, 754, 'BACK', 15) +
+    ink(970, 754, 'SIDE', 15),
+  sides + rx.slice((paints + def('usb', usb)).length),
+);
+
+assert.equal((front.match(/data-port=/g) || []).length, 12);
+assert.equal((rear.match(/data-port=/g) || []).length, 14);
+assert.equal((front.match(/class="status-led"/g) || []).length, 5);
+assert.equal(new Set(sidePorts.map((p) => p[3])).size, 9);
+assert.equal((stack.match(/data-module=/g) || []).length, 6);
+assert.equal((jumpers.match(/data-cable=/g) || []).length, 5);
+
+// A support tray spans the rack. The mixer body stays identical on a table.
+const gear =
+  rect(0, 0, 1930.4, 350, paint('panel'), 5) +
+  [0, 1840.4]
+    .map(
+      (x) =>
+        rect(x, 0, 90, 350, paint('darkmetal'), 4) +
+        [60, 290].map((y) => use('bolt', x + (x ? 56 : 34), y, 2.7)).join(''),
+    )
+    .join('') +
+  [105, 1470].map((x) => rect(x, 15, 355, 304, '#080c12', 15, 'stroke="#595d60" stroke-width="5"')).join('') +
+  rect(92, 336, 1746, 12, paint('edge'), 3) +
+  use('front', 485.2, 0);
+draw(
+  23,
+  'rack',
+  'Rack installation   /   Front and top',
+  1540,
+  1120,
+  'One 240 mm mixer on an open 19 inch tray. Side access bays leave space for cables and cooling. Two rack units are a fit target.',
+  dim(75, 186, 1930.4 * 0.72, '19 in   /   482.6 mm nominal') +
+    g(74, 232, rect(-11, -19, 1953, 391, '#090c10', 10) + gear, 0.72) +
+    center(280, 536, 'Left access bay', sea, 24) +
+    center(770, 536, 'Mixer   /   240 mm', sea, 24) +
+    center(1265, 536, 'Right air gap', sea, 24) +
+    rule(581, 1540) +
+    g(
+      78,
+      664,
+      rect(0, 0, 1840, 679, '#798795', 8) +
+        rect(12, 11, 1816, 639, dark, 5) +
+        g(440, 53, lid) +
+        [115, 202, 291, 382, 481, 565]
+          .map((y, i) =>
+            path('M440 ' + y + 'H' + (350 - i * 32) + 'q-36 0 -36 -36V-52', i % 2 ? '#6ba6c2' : cyan, 11),
+          )
+          .join('') +
+        repeat(5, (i) => arrow(1550, 135 + 93 * i, 1720, 135 + 93 * i, green, false, 9)) +
+        label(920, 354, '240 × 145 mm', 46, white) +
+        label(923, 730, 'FRONT', 40, sea),
+      0.45,
+    ) +
+    detail(
+      971,
+      680,
+      '2U TRAY   /   PROPOSED',
+      'One module per shelf',
+      'Check the 84 mm case, tray and tolerances.',
+    ) +
+    detail(
+      971,
+      858,
+      'SIDE CLEARANCE',
+      'Route cables along the left',
+      'Keep the right vents and MON TX area clear.',
+    ) +
+    note(
+      62,
+      1073,
+      'Support and retain the body independently. Check side plugs, antennas and rear XLR access in the actual rack.',
+    ),
+  faces,
+);
+
+const tuning = receiver(true).replace('>IN 04<', '>B<').replace('>VOCAL<', '>RANGE<');
+const arrowHint = (x, y, k) =>
+  g(x, y, rect(17, 150, 146, 46, 'none', 12, 'stroke="#50d9fc" stroke-width="3"'), k);
+draw(
+  24,
+  'range',
+  'Choose the feed and set the radio range',
+  1620,
+  1060,
+  'The phone sets input four for receiver one. Use the receiver arrows for a compatible regional range. The source stays on input four. The mixer headphone jack remains on the main mix.',
+  ink(68, 172, '01     /     APP', 22, sea) +
+    ink(577, 172, '02     /     RECEIVER', 22, sea) +
+    ink(1091, 172, '03     /     LISTEN', 22, sea) +
+    g(105, 212, cuePhone, 0.9) +
+    g(606, 220, tuning, 1.63) +
+    arrowHint(606, 220, 1.63) +
+    use('pro', 1136, 220, 1.63) +
+    arrow(402, 439, 538, 439, sea) +
+    arrow(943, 439, 1079, 439, sea) +
+    ink(69, 720, 'Select the source', 28) +
+    ink(578, 720, 'Match the range', 28) +
+    ink(1092, 720, 'Check the cue', 28) +
+    note(69, 768, 'Send IN 04 to Receiver 01.', 21) +
+    note(69, 803, 'Only the app chooses the mix.', 21) +
+    note(578, 768, 'Use the arrows for the same range', 21) +
+    note(578, 803, 'as the mixer’s monitor transmitter.', 21) +
+    note(1092, 768, 'When LINK returns, the screen shows', 21) +
+    note(1092, 803, 'the same vocal. Set volume locally.', 21) +
+    rect(62, 861, 1495, 130, dark, 13) +
+    label(95, 914, 'Mixer jack, phone and PC monitoring   /   Always Main L + R', 25, white, 'start') +
+    label(
+      95,
+      957,
+      'Range B is an example label. Available ranges depend on the region. A range change can interrupt headphone audio.',
+      21,
+      cyan,
+      'start',
+    ),
+  rx,
+);
+
+const capacity = repeat(6, (i) => {
+  const n = i + 1;
+  return g(
+    0,
+    211 + 98 * i,
+    rect(56, 0, 1388, 86, white, 9) +
+      center(149, 53, String(n), dark, 28) +
+      repeat(n, (k) => rect(209 + k * 39, 24, 34, 39, sea, 3)) +
+      [12 * n, 12 * n, 2 * n, 14 * n, n - 1]
+        .map((value, k) =>
+          center(
+            [556, 742, 951, 1160, 1350][k],
+            52,
+            String(value),
+            k === 0 ? inColor : k === 4 ? dark : outColor,
+            28,
+          ),
+        )
+        .join(''),
+    1,
+    'data-size="' + n + '"',
+  );
+});
+draw(
+  25,
+  'scale',
+  'One to six modules   /   Physical capacity',
+  1500,
+  984,
+  'Six complete mixers provide 72 input sockets and 84 XLR outputs. Every module also has a stereo Main listening jack.',
+  ['MODULES', 'INPUTS', 'AUX', 'MAIN L + R', 'ALL XLR OUT', 'LINKS']
+    .map((title, i) => center([153, 556, 742, 951, 1160, 1350][i], 172, title, muted, 20))
+    .join('') +
+    capacity +
+    ink(62, 860, 'The master counts as one of the six.', 26) +
+    note(
+      62,
+      908,
+      'The extra MAIN listening jack mirrors the stereo mains. Active channels and independent mixes remain unverified.',
+    ),
 );

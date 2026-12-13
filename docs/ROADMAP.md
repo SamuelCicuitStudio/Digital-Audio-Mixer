@@ -2,7 +2,7 @@
 
 [Mixer overview](../README.md) · [Engineering handbook](README.md) · [Current progress](progress/STATUS.md) · [Development log](progress/SESSION-LOG.md)
 
-Start with a walkthrough of the [six-channel mixer concept](architecture/PRODUCT-CONCEPT.md). Review the panels, external connections and power arrangement for a real event before agreeing on a minimum operating profile. A phase closes when the [status page](progress/STATUS.md) links to evidence for its exit criteria.
+Start with a walkthrough of the [compact mixer and receiver concept](architecture/PRODUCT-CONCEPT.md). Review the panels, external connections and power arrangement for a real event before agreeing on a minimum operating profile. A phase closes when the [status page](progress/STATUS.md) links to evidence for its exit criteria.
 
 | Phase | Work | Exit gate | State |
 |---|---|---|---|
@@ -21,14 +21,14 @@ Walk through the [example patch list](architecture/PRODUCT-CONCEPT.md#example-pa
 
 | Question for T02 | What to capture in the [requirements](REQUIREMENTS.md) |
 | --- | --- |
-| What plugs into the mixer? | Assign mic and line sources across six shared sockets per module and count required units |
+| What plugs into the mixer? | Assign mic and line sources across twelve fixed-direction combo sockets per module and count required units |
 | How does the engineer carry and install it? | Unit and carry kit weight limits, rack height and loaded depth, stability, cable approach, visibility, cooling and access in both setups |
 | How will it get power? | Available venue power, supply location, cable retention, simultaneous phantom demand, startup and behavior after power loss |
 | What does each musician hear? | Number of independent mono and stereo mixes, then the physical outputs needed for those mixes and the main speakers |
 | What must the engine process at once? | Active input channels, playback returns, mix buses and processing per channel |
 | What goes to and from the computer? | Separate capture and playback counts for each proposed sample rate and format |
 | What changes with linked mixers? | Combined input map, shared outputs, master USB path, independent control LAN, timing limits and link-loss behavior |
-| What can the engineer listen to? | Required signal selection points, simultaneous listeners and effects on the main and monitor mixes |
+| What can the engineer listen to? | Verify Main L/R only on the mixer jack and phone or PC. Record private feed choices, range controls and simultaneous receiver needs. |
 
 This milestone is complete when one reviewed profile identifies the required minimum in each row, separates optional expansion and links to the affected test IDs. Record unresolved limits explicitly. A candidate value remains a proposal until reviewed.
 
@@ -41,7 +41,7 @@ This milestone is complete when one reviewed profile identifies the required min
 - T05 — Derive FPGA operations per frame, data rates, deadlines, numeric precision, memory and pin needs under worst-case load.
 - T06 — Compare processors and Wi-Fi modules for access point support. Prototype independent monitor streaming and reconnection.
 - T07 — Complete the [power budget and supply comparison](research/POWER.md). Review clocks, reset behavior, failure handling and the physical separation of analog and digital circuits.
-- T08 — Compare panel and enclosure concepts against T02. Check the proposed connector layout with a full-size mock-up before fixing the board outlines.
+- T08 — Compare panel and enclosure concepts against T02. Use the [print sheets](architecture/visuals/mockup-a4.pdf) for plug access, tray clearance and receiver wear tests before fixing dimensions.
 - T09 — Identify tools, dependencies and redistribution terms for each subsystem. Plan the [source and build check](validation/TEST-PLAN.md) before selecting dependencies that could prevent a public build.
 - T10 — Prototype [two linked mixers](architecture/LINKED-MIXERS.md) with one control view and one recording device. Test the master USB path and control LAN separately. Verify clock alignment and link failure before progressing to three and six units. Study the Ethernet PC audio mode separately.
 

@@ -1,30 +1,43 @@
 # Digital Audio Mixer
 
-Digital Audio Mixer is an open-source project for live sound engineers. One compact module mixes six microphone or line inputs, drives six AUX outputs and supplies stereo mains. Link identical modules to work from one mixer screen and record through a single computer interface.
+An open-source live mixer and a pocket wireless receiver for sound engineers. Patch the stage at the rack, walk the room with a phone and listen to a chosen microphone through the receiver. The audience keeps hearing the main mix.
 
-**Current stage — concept and requirements.** The handbook and design proposals are available now. There are no buildable hardware files, firmware releases or measured results yet.
+[![Concept image of the mixer, screen-free receiver and receiver with a small display](docs/architecture/visuals/14-family.png)](docs/architecture/PRODUCT-CONCEPT.md)
 
-[Engineering handbook](docs/README.md) · [Current progress](docs/progress/STATUS.md) · [Roadmap](docs/ROADMAP.md) · [Development log](docs/progress/SESSION-LOG.md)
+**Product concept** · The images show design proposals. The project has no buildable hardware, released firmware or measured performance yet.
 
-## The six-channel module
+[Product guide](docs/architecture/PRODUCT-CONCEPT.md) · [All images](docs/architecture/visuals/README.md) · [Engineering handbook](docs/README.md) · [Roadmap](docs/ROADMAP.md) · [Status](docs/progress/STATUS.md) · [Development log](docs/progress/SESSION-LOG.md)
 
-[![Concept render of the six-input mixer, eight XLR outputs, four system indicators and optional headphones](docs/architecture/visuals/01-hero.png)](docs/architecture/PRODUCT-CONCEPT.md)
+## One mixer, two faces
 
-[Explore all eight views](docs/architecture/PRODUCT-CONCEPT.md) · [Front](docs/architecture/visuals/02-front.svg) · [Rear](docs/architecture/visuals/03-rear.svg) · [Six-module chain](docs/architecture/visuals/05-chain.svg) · [Inside the box](docs/architecture/visuals/07-exploded.svg)
+[![Front with twelve female combo inputs, summary display, shared indicators and a Main headphone jack](docs/architecture/visuals/01-hero.png)](docs/architecture/visuals/02-front.svg)
+[![Rear with twelve three-pin male AUX outputs and two dedicated Main outputs](docs/architecture/visuals/03-outputs.png)](docs/architecture/visuals/03-rear.svg)
 
-In the proposed six-module setup, 36 sources feed one recording interface. Five dedicated expansion cables link the boxes. One USB-C cable connects the master to the computer. The 64 × 64 USB target and local latency below 0.25 ms at 96 kHz still need verification.
+The front takes twelve XLR microphones or 6.35 mm line plugs. The rear has twelve balanced AUX outputs and a dedicated Main L/R pair. A small display identifies the module and shows link and transmitter status. Channel meters live in software.
 
-## Follow the signal
+[![Compact mixer centered on a rack tray with side access](docs/architecture/visuals/23-installed.png)](docs/architecture/PRODUCT-CONCEPT.md#freestanding-and-rack-use)
 
-In the proposed design, each microphone feeds a preamplifier and an audio converter. A local processing engine mixes those signals for the main speakers and the musicians’ in-ear monitors. An engineer can listen to a single microphone on a phone while everyone else keeps hearing their own mix. Separate paths handle USB recording and playback and remote control over Ethernet or Wi-Fi.
+One box can sit on a table or mount on a rack tray. Link up to **six identical mixers** for 72 physical inputs, 72 AUX outputs and 12 Main outputs. One USB-C cable connects the group to a computer. Simultaneous capacity and the proposed 96 × 96 recording interface still need testing.
+
+## What the engineer hears
+
+| Listening point | Audio |
+| --- | --- |
+| Mixer MAIN headphone jack | Main L/R only |
+| Phone or computer monitor playback | Main L/R only |
+| Wired headphones on the dedicated wireless receiver | The app selects an input, AUX, Main L/R or personal mix for that receiver. |
+
+[![An engineer adjusts the phone app with headphones plugged into the belt receiver](docs/architecture/visuals/15-engineer.png)](docs/architecture/PRODUCT-CONCEPT.md#monitoring)
+
+The receiver has local volume, mute and radio range controls. The phone chooses the source. Headphone audio travels directly from the mixer to the receiver.
 
 | What would you like to know? | Start here |
 | --- | --- |
 | How do the enclosure, boards, firmware and applications fit together? | [From design to a finished unit](PROJECT.md#from-design-to-a-finished-unit) |
 | How do the microphones, mixer, computer and phone connect? | [Connection drawing and example patch list](docs/architecture/PRODUCT-CONCEPT.md#at-the-event) |
 | How does the PC see a group of mixers? | [Expansion links and combined audio interface](docs/architecture/LINKED-MIXERS.md) |
-| Where does the hotspot antenna go in a rack? | [Antenna placement and coverage checks](docs/architecture/PRODUCT-CONCEPT.md#hotspot-antenna) |
-| How would the box get power? | [Power distribution](docs/architecture/PRODUCT-CONCEPT.md#where-the-power-goes) and [load estimate](docs/research/POWER.md) |
+| How do I check the fit before building anything? | [Printable A4 panels](docs/architecture/visuals/mockup-a4.pdf) and [fit checks](docs/architecture/PRODUCT-CONCEPT.md#fit-check) |
+| How would the box get power? | [Power connection](docs/architecture/PRODUCT-CONCEPT.md#where-the-power-goes) and [load estimate](docs/research/POWER.md) |
 | What happens inside the mixer? | [System diagram](PROJECT.md#3-architectural-concept) |
 | What happens to live audio if USB or Wi-Fi stalls? | [Audio engine and interface design](docs/architecture/SYSTEM.md) |
 | How much delay might a musician hear? | [Local latency estimate and measurement plan](docs/architecture/LATENCY-BUDGET.md) |

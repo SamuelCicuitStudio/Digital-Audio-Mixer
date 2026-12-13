@@ -2,29 +2,29 @@
 
 **Repository:** [SamuelCicuitStudio/Digital-Audio-Mixer](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer)  
 **Owner:** Samuel Tshibangu  
-**Baseline** · 2026-12-13 / revision 0.2<br>
+**Baseline** · 2026-12-13 / revision 0.3<br>
 **Project phase:** 00 — Concept and requirements  
 **Status:** Architecture exploration. See [current progress](docs/progress/STATUS.md) for the latest evidence.
 
 ## 1. What we are building
 
-The goal is a six-channel mixer that a sound engineer can use alone or link to identical modules for a larger show. The engineer can carry the lightweight box between venues, set it up freestanding or install it in a rack. The [product concept](docs/architecture/PRODUCT-CONCEPT.md) shows how the same mixer could serve both installations. The Behringer X AIR XR18 is a reference for the use case.
+The goal is a compact twelve-input mixer that a sound engineer can use alone or link to identical modules for a larger show. The engineer can carry the lightweight box between venues, set it up freestanding or install it in a rack. The [product concept](docs/architecture/PRODUCT-CONCEPT.md) shows how the same mixer could serve both installations. The Behringer X AIR XR18 is a reference for the use case.
 
 The project covers original industrial design, mechanical assemblies, analog and digital electronics, audio processing, embedded firmware, computer audio integration, control software, manufacturing and final testing.
 
-The mixer must work for live sound reinforcement (front of house, FOH / façade), physical auxiliary outputs for musicians' in-ear monitoring (IEM), multitrack computer recording and playback, and remote operation from a phone or computer. A distinctive feature is the ability for an engineer to select a microphone, channel processing stage or bus and hear that signal through the phone/PC headphones while adjusting the mixer, independently of the PA and musicians' mixes.
+The mixer must work for live sound reinforcement (front of house, FOH / façade), physical auxiliary outputs for musicians' in-ear monitoring (IEM), multitrack computer recording and playback, and remote operation from a phone or computer. The mixer headphone jack and phone or PC monitor always play Main L/R. Only the [dedicated receiver](docs/architecture/PRODUCT-CONCEPT.md#monitoring) plays a selectable private cue. The app chooses the feed and the pack controls local volume, mute and wireless range.
 
 ## 2. Confirmed direction
 
 The following requirements originate from the project discussions. Their numeric performance limits and implementation details remain to be specified. See [requirements](docs/REQUIREMENTS.md) for the canonical numbered requirements.
 
-- Six balanced XLR/TRS combo inputs per unit, with digital preamp control, independent 48 V phantom and software input meters.
+- Twelve dedicated female XLR/TRS combo inputs per unit, with digital preamp control, independent 48 V phantom and software input meters.
 - Lightweight enclosure for freestanding and rack use. The mass limit, rack height, mounting hardware and panel arrangement are open.
-- Six balanced male XLR AUX outputs plus MAIN L and MAIN R per unit. Keep local timing deterministic.
-- One USB-C SuperSpeed **device** port per module for multichannel computer audio, with Windows ASIO support. Verify the proposed 64 × 64 mode separately.
+- Twelve balanced male XLR AUX outputs plus MAIN L and MAIN R per unit. Keep local timing deterministic.
+- One USB-C SuperSpeed **device** port per module for multichannel computer audio, with Windows ASIO support. Verify the proposed 96 × 96 mode separately. Use a distinct USB-A host for a physical controller.
 - One Gigabit CONTROL / LAN jack and a dual-band hotspot with two external antenna connectors for offline access.
-- Dedicated LINK A and LINK B ports connect identical modules. Distributed processors share one control view and one PC audio interface through the master. See the [six-module example](docs/architecture/LINKED-MIXERS.md). Ethernet audio to the PC remains a separate design goal.
-- Live channel monitoring through phone/PC headphones, and access to channel status and processing controls.
+- Dedicated LINK A and LINK B ports connect up to six identical modules including the master. Distributed processors share one control view and one PC audio interface through the master. See the [six-module example](docs/architecture/LINKED-MIXERS.md). Ethernet audio to the PC remains a separate design goal.
+- A small status display, one shared signal light and in-app input meters. The dedicated wireless transmitter feeds wearable receivers directly.
 - FPGA-based real-time audio architecture is the leading approach to investigate. The exact division between FPGA, CPU, MCU and any dedicated USB controller is not locked.
 - KiCad is the hardware design environment.
 
@@ -43,7 +43,7 @@ The [enclosure study](docs/architecture/PRODUCT-CONCEPT.md#freestanding-and-rack
 
 ## 3. Architectural concept
 
-Start with the [external connections](docs/architecture/PRODUCT-CONCEPT.md#at-the-event) and [power distribution](docs/architecture/PRODUCT-CONCEPT.md#where-the-power-goes). The diagram below follows the signals inside the box.
+Start with the [external connections](docs/architecture/PRODUCT-CONCEPT.md#at-the-event) and [power distribution](docs/architecture/PRODUCT-CONCEPT.md#where-the-power-goes). The existing functional diagram traces a six-active-input example. The [current panel](docs/architecture/visuals/02-front.svg) has twelve input sockets. This earlier diagram omits the new receiver and external controls.
 
 ```mermaid
 flowchart LR
@@ -71,7 +71,7 @@ This is a proposed functional partition, not a finalized schematic. The physical
 
 ### Analog acquisition
 
-A microphone input requires balanced RF/ESD protection, controlled 48 V phantom injection where applicable, DC blocking and phantom-fault protection, a low-noise digitally adjustable preamplifier, appropriate ADC drive/filtering and an audio ADC. Analog gain is distinct from digital gain. The input circuit must accommodate microphone levels and investigate line-level attenuation/headroom. Balanced line drivers and low-delay DACs form the output path. The [functional layout](docs/architecture/PRODUCT-CONCEPT.md#inside-the-box) groups six preamps and eight line drivers. Board partitioning remains open.
+A microphone input requires balanced RF/ESD protection, controlled 48 V phantom injection where applicable, DC blocking and phantom-fault protection, a low-noise digitally adjustable preamplifier, appropriate ADC drive/filtering and an audio ADC. Analog gain is distinct from digital gain. The input circuit must accommodate microphone levels and investigate line-level attenuation/headroom. Balanced line drivers and low-delay DACs form the output path. See the [fixed-direction connector layout](docs/architecture/visuals/06-connectors.svg). Board partitioning remains open.
 
 ### Real-time audio engine
 
@@ -83,9 +83,9 @@ USB 3.0 means a SuperSpeed **peripheral** connection to the PC, not just a USB-C
 
 ### Ethernet, hotspot and remote listen
 
-Provide a local wired/wireless control plane with live metering, parameter editing and reconnect/state synchronization. A browser UI is a candidate. The built-in access point must support offline use and authentication. Each remote listening session should select a separate FPGA monitor tap or mix without altering main/AUX routing. A Linux application processor and WebRTC/Opus are candidate solutions. Use physical outputs for time-critical musician IEM. Validate the [hotspot antenna](docs/architecture/PRODUCT-CONCEPT.md#hotspot-antenna) in both installations.
+Provide a local wired/wireless control plane with live metering, parameter editing and reconnect/state synchronization. A browser UI is a candidate. The built-in access point must support offline use and authentication. Private cue selection applies to dedicated receivers only. Keep Main and AUX routing unchanged during selection. A Linux application processor and WebRTC/Opus are candidate solutions. Use physical outputs for time-critical musician IEM. Validate the [hotspot antenna](docs/architecture/PRODUCT-CONCEPT.md#hotspot-antenna) in both installations.
 
-Dedicated expansion links carry group audio, timing and control. The master presents one channel map over USB. A PC Ethernet audio option would require separate driver validation. The transport protocol, supported number of units, shared output routing and linked-path latency remain open. Compatibility with specific third-party networks such as AES67 is optional.
+Dedicated expansion links carry group audio, timing and control. The master presents one channel map over USB. A PC Ethernet audio option would require separate driver validation. The transport protocol, shared output routing and linked-path latency remain open. Compatibility with specific third-party networks such as AES67 is optional.
 
 ## 4. Performance philosophy
 
@@ -97,18 +97,18 @@ The first priority is local analog-input-to-analog-output latency under full pro
 | Stretch local latency | ≤ 150 µs, subject to converter and DSP validation |
 | FPGA + serial transport budget | ≤ 50 µs candidate |
 | Primary internal sample rate | 96 kHz primary target, optional 192 kHz under study |
-| USB channels | Up to 64 recording and 64 playback channels proposed |
+| USB channels | Up to 96 recording and 96 playback channels proposed |
 | USB physical link | 5 Gbit/s SuperSpeed required direction |
 | Ethernet | Gigabit control LAN, separate from LINK A and LINK B |
 | Analog converter resolution | 24-bit or higher nominal; actual noise performance is critical |
 | Internal DSP precision | To be derived from numeric analysis (32–48-bit candidate plus wide accumulators) |
-| Physical I/O per module | Six mic/line inputs, six AUX outputs and a stereo main pair. Bus counts remain open. |
+| Physical I/O per module | Twelve mic/line inputs, twelve AUX outputs, a stereo main pair and a Main-only listening jack. Bus counts remain open. |
 
 Latency measurements must state sampling rate, active filters, signal level/frequency, measurement method, active processing and channel load. A low latency target must not be presented as a measured result. A remote headphone stream may have much higher and variable delay; quantify it separately.
 
 ## 5. What is not yet decided
 
-- Supported group size, internal processing channels, cross-unit routing and mono/stereo bus counts.
+- Active capacity within the six-module limit, internal processing channels, cross-unit routing and mono/stereo bus counts.
 - FPGA family, size, arithmetic architecture and development toolchain.
 - ADC/DAC models, filter modes, gain circuit, analog power rails, clock topology.
 - Dedicated USB device IC versus processor-based USB gadget; driver supplier/licensing and operating-system compatibility.

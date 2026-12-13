@@ -35,11 +35,11 @@ Previous discussions identified AK5578 and AK4458 short-delay modes as possible 
 
 These are arithmetic results, not proof a specific converter supports every mode. Multiple parallel data lanes may be required. I2S and TDM can both operate sample by sample; serialization and frame alignment still contribute delay.
 
-Illustrative FPGA workload: 64 inputs × 6 biquads × 5 multiplications plus 64 × 32 dense mixing MACs = 3,968 multiplications/MACs per frame, or 380.928 million/s at 96 kHz, excluding dynamics, output EQ, FX, data movement and scheduling. At 200 MHz, about 2,083 core cycles/frame are available at 96 kHz. These are throughput estimates, not an FPGA DSP block count or timing guarantee.
+Illustrative FPGA workload (independent of the connector and USB counts): 64 inputs × 6 biquads × 5 multiplications plus 64 × 32 dense mixing MACs = 3,968 multiplications/MACs per frame, or 380.928 million/s at 96 kHz, excluding dynamics, output EQ, FX, data movement and scheduling. At 200 MHz, about 2,083 core cycles/frame are available at 96 kHz. These are throughput estimates, not an FPGA DSP block count or timing guarantee.
 
 ## USB payload (separate path)
 
-For N input and M output channels using W bytes/sample: `(N + M) × Fs × W` bytes/s aggregate. The proposed 64×64 mode at 96 kHz with 4-byte slots totals 49.152 MB/s (393.216 Mbit/s). At 192 kHz the same count would total 98.304 MB/s (786.432 Mbit/s). Optional 192 kHz operation may require fewer channels. Endpoint, packet overhead, clock feedback and driver scheduling must be verified separately. USB3 link speed does not imply low round-trip latency.
+For N input and M output channels using W bytes/sample: `(N + M) × Fs × W` bytes/s aggregate. The candidate 96×96 mode at 96 kHz with 4-byte slots totals 73.728 MB/s (589.824 Mbit/s). At 192 kHz the same count would total 147.456 MB/s (1,179.648 Mbit/s). Optional 192 kHz operation may require fewer channels. Endpoint, packet overhead, clock feedback and driver scheduling must be verified separately. USB3 link speed does not imply low round-trip latency.
 
 ## Measurement approach
 
