@@ -24,11 +24,11 @@ Walk through the [example patch list](architecture/PRODUCT-CONCEPT.md#example-pa
 | What plugs into the mixer? | Record software direction and XLR or jack choice separately for each NCJ6FA-H. Count custom XLR output leads. Identify mic, line and send assignments separately from Main L/R. |
 | How does the engineer carry and install it? | Unit and carry kit weight limits, 2U tray retention and loaded depth, stability, cable approach, visibility, cooling and access in both setups |
 | How will it get power? | Available venue power, supply location, cable retention, simultaneous phantom demand, startup and behavior after power loss |
-| What does each musician hear? | Number of independent mono and stereo mixes, then the physical outputs needed for those mixes and the main speakers |
+| What does each musician hear? | Count wired AUX mixes, stage monitors and in-ear amplifiers. Reserve one numbered output per mono mix and two per stereo mix. Main L/R has its own pair. |
 | What must the engine process at once? | Active input channels, playback returns, mix buses and processing per channel |
 | What goes to and from the computer? | Separate capture and playback counts for each proposed sample rate and format |
 | What changes with linked mixers? | Combined input map, shared outputs, master USB path, independent control LAN, timing limits and link-loss behavior |
-| What can the engineer listen to? | Verify Main L/R only on the mixer jack and phone or PC. Record private feed choices, range controls and simultaneous receiver needs. |
+| What can the engineer listen to? | Verify Main L/R only on the mixer jack and phone or PC. Check the app-selected cue and range controls on the engineer’s wireless RX while the band uses wired outputs. |
 
 This milestone is complete when one reviewed profile identifies the required minimum in each row, separates optional expansion and links to the affected test IDs. Record unresolved limits explicitly. A candidate value remains a proposal until reviewed.
 
@@ -39,7 +39,7 @@ This milestone is complete when one reviewed profile identifies the required min
 - T03 — Collect ADC and DAC filter and serial timing data from manufacturers. Calculate local latency across rates and modes.
 - T04 — Compare a dedicated SuperSpeed USB peripheral with a Linux USB gadget. Check driver compatibility, licensing and isochronous endpoint limits.
 - T05 — Derive FPGA operations per frame, data rates, deadlines, numeric precision, memory and pin needs under worst-case load.
-- T06 — Test [separate Wi-Fi and RF monitor antennas](architecture/visuals/22-radio.svg) on a table and in a rack. Verify wired Ethernet control, hotspot access and independent receiver audio while USB-C streams to the PC.
+- T06 — Test [separate Wi-Fi and RF monitor antennas](architecture/visuals/22-radio.svg) on a table and in a rack. Verify wired Ethernet control, hotspot access and the engineer’s wireless cue while USB-C streams to the PC. Check that the band’s wired mixes continue through RF loss.
 - T07 — Complete the [power budget and supply comparison](research/POWER.md). Review clocks, reset behavior, failure handling and the physical separation of analog and digital circuits.
 - T08 — Test the [compact UCS case](decisions/ADR-008.md) with the [print sheets](architecture/visuals/mockup-a4.pdf) and real connectors. Check panel grooves, tray retention, loaded depth, cooling and weight. Record V11 before releasing cutouts and V16 for receiver wear.
 - T09 — Identify tools, dependencies and redistribution terms for each subsystem. Plan the [source and build check](validation/TEST-PLAN.md) before selecting dependencies that could prevent a public build.

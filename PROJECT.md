@@ -2,7 +2,7 @@
 
 **Repository:** [SamuelCicuitStudio/Digital-Audio-Mixer](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer)  
 **Owner:** Samuel Tshibangu  
-**Baseline** · 2026-12-14 / revision 0.6<br>
+**Baseline** · 2026-12-14 / revision 0.7<br>
 **Project phase:** 00 — Concept and requirements  
 **Status:** Architecture exploration. See [current progress](docs/progress/STATUS.md) for the latest evidence.
 
@@ -12,7 +12,7 @@ The goal is a compact mixer with twelve individually assignable analog sockets t
 
 The project covers original industrial design, mechanical assemblies, analog and digital electronics, audio processing, embedded firmware, computer audio integration, control software, manufacturing and final testing.
 
-The mixer must work for live sound reinforcement (front of house, FOH / façade), physical auxiliary outputs for musicians' in-ear monitoring (IEM), multitrack computer recording and playback, and remote operation from a phone or computer. The mixer headphone jack and phone or PC monitor always play Main L/R. Only the [dedicated receiver](docs/architecture/PRODUCT-CONCEPT.md#monitoring) plays a selectable private cue. The app chooses the feed and the pack controls local volume, mute and wireless range.
+The mixer must work for live sound reinforcement (front of house, FOH / façade), wired auxiliary outputs for the band’s stage monitors and in-ear monitoring (IEM) amplifiers, multitrack computer recording and playback, and remote operation from a phone or computer. The mixer headphone jack and phone or PC monitor always play Main L/R. The [wireless receiver](docs/architecture/PRODUCT-CONCEPT.md#monitoring) is reserved for the sound engineer’s private cue in this revision. The app chooses the feed and the pack controls local volume, mute and wireless range.
 
 ## 2. Confirmed direction
 
@@ -22,9 +22,9 @@ The following requirements originate from the project discussions. Their numeric
 - Two additional dedicated male XLR outputs for MAIN L and MAIN R. A socket set as an input cannot simultaneously drive a send. Keep local timing deterministic.
 - Lightweight enclosure for freestanding and rack use. The [compact mechanical study](docs/decisions/ADR-008.md) uses a tray. Weight, mounting and thermal limits remain open.
 - One USB-C SuperSpeed **device** port per module for multichannel computer audio, with Windows ASIO support. Verify the proposed 96 × 96 mode separately. The PC takes the host role. Direct USB control surfaces are deferred.
-- One Gigabit Ethernet control jack and one external antenna for the dual-band hotspot. A separate RF TX antenna sends wireless monitor audio to the receive-only pack.
+- One Gigabit Ethernet control jack and one external antenna for the dual-band hotspot. A separate RF TX antenna sends wireless monitor audio to the engineer’s receive-only pack.
 - Dedicated LINK A and LINK B ports connect up to six identical modules including the master. Distributed processors share one control view and one PC audio interface through the master. See the [six-module example](docs/architecture/LINKED-MIXERS.md). Ethernet audio to the PC remains a separate design goal.
-- A small status display, one shared signal light and in-app input meters. The dedicated wireless transmitter feeds wearable receivers directly.
+- A small status display, one shared signal light and in-app input meters.
 - FPGA-based real-time audio architecture is the leading approach to investigate. The exact division between FPGA, CPU, MCU and any dedicated USB controller is not locked.
 - KiCad is the hardware design environment.
 
@@ -53,6 +53,7 @@ flowchart LR
     F -->|Synchronous audio| DAC[Low-delay DACs / line drivers]
     DAC --> OUT[Dedicated Main L and Main R]
     DAC -->|Output mode only| X
+    X -->|Wired AUX sends| BAND[Band stage monitors or wired IEM amplifiers]
     N -.->|Requested direction| R[Local direction and mute control]
     R -.-> X
     F <-->|Independent capture / playback FIFOs| U[USB 3 device subsystem]
@@ -65,7 +66,7 @@ flowchart LR
     N -.->|PC network audio under study| PC
     N <-->|Wi-Fi hotspot antenna| MOB[Phone / tablet / PC]
     F -->|App-selected cue| TX[Monitor transmitter]
-    TX -->|RF TX antenna| RX[Receive-only belt pack]
+    TX -->|RF TX antenna| RX[Sound engineer / receive-only belt pack]
     N -.->|Optional| S[Recording storage]
     CLK[Common audio clock] --> ADC
     CLK --> F
@@ -88,7 +89,7 @@ USB 3.0 means a SuperSpeed **peripheral** connection to the PC, not just a USB-C
 
 ### Ethernet, hotspot and remote listen
 
-Provide a local wired/wireless control plane with live metering, parameter editing and reconnect/state synchronization. A browser UI is a candidate. The built-in access point must support offline use and authentication. Private cue selection applies to dedicated receivers only. Keep Main and AUX routing unchanged during selection. A Linux application processor and WebRTC/Opus are candidate solutions. Use physical outputs for time-critical musician IEM. Validate [both antenna paths](docs/architecture/PRODUCT-CONCEPT.md#hotspot-antenna) in both installations.
+Provide a local wired/wireless control plane with live metering, parameter editing and reconnect/state synchronization. A browser UI is a candidate. The built-in access point must support offline use and authentication. Only the sound engineer uses the wireless cue. Keep Main and wired band AUX feeds running through cue changes and RF dropouts. A Linux application processor and WebRTC/Opus are candidate solutions. Validate [both antenna paths](docs/architecture/PRODUCT-CONCEPT.md#hotspot-antenna) in both installations.
 
 Dedicated expansion links carry group audio, timing and control. The master presents one channel map over USB. A PC Ethernet audio option would require separate driver validation. The transport protocol, shared output routing and linked-path latency remain open. Compatibility with specific third-party networks such as AES67 is optional.
 

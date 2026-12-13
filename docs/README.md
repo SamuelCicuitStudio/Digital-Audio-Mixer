@@ -22,8 +22,8 @@ The links below open short registers. Follow the identifiers across a row to tra
 | USB audio and Windows ASIO | [REQ-USB-001–004](REQUIREMENTS.md) | [R05](research/README.md) | [ADR-004](decisions/README.md) | [V05, V06](validation/TEST-PLAN.md) |
 | Ethernet, Wi-Fi and control | [REQ-NET-001–003](REQUIREMENTS.md) | [R06](research/README.md) | [ADR-005](decisions/README.md) | [V07](validation/TEST-PLAN.md) |
 | [Chained mixers and one PC interface](architecture/LINKED-MIXERS.md) | [REQ-LINK-001–003](REQUIREMENTS.md) | [R05, R06, R07, R12](research/README.md) | [ADR-010](decisions/README.md) | [V14, V15](validation/TEST-PLAN.md) |
-| Mixer jack, phone and computer listening | [REQ-MON-001–003](REQUIREMENTS.md) | [R09](research/README.md) | [ADR-006](decisions/README.md) | [V08](validation/TEST-PLAN.md) |
-| [Wearable receiver and range selection](architecture/visuals/24-range.svg) | [REQ-MON-002–005](REQUIREMENTS.md) | [R13](research/README.md) | [ADR-011](decisions/README.md) | [V16](validation/TEST-PLAN.md) |
+| [Main monitoring, engineer’s cue and wired band mixes](architecture/visuals/17-listening.svg) | [REQ-MON-001–003, 006](REQUIREMENTS.md) | [R09](research/README.md) | [ADR-006](decisions/README.md) | [V08](validation/TEST-PLAN.md) |
+| [Engineer’s receiver and range selection](architecture/visuals/24-range.svg) | [REQ-MON-002–005](REQUIREMENTS.md) | [R13](research/README.md) | [ADR-011](decisions/README.md) | [V16](validation/TEST-PLAN.md) |
 | Direct USB control surfaces (deferred) | [REQ-CTRL-001](REQUIREMENTS.md) | [R09](research/README.md) | [ADR-006](decisions/README.md) | [V17](validation/TEST-PLAN.md) |
 | Power, clocks and circuit boards | [REQ-HW-001–003](REQUIREMENTS.md) | [R07, R08](research/README.md) | [ADR-007](decisions/README.md) | [V09, V10](validation/TEST-PLAN.md) |
 | [Compact chassis and rack tray](decisions/ADR-008.md) | [REQ-MECH-001–005](REQUIREMENTS.md) | [R08, R10](research/README.md) | [ADR-008](decisions/README.md) | [V11](validation/TEST-PLAN.md) |

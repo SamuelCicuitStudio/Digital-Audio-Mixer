@@ -1,6 +1,6 @@
 # Mixer and receiver gallery
 
-[Product guide](../PRODUCT-CONCEPT.md) · [Rack installation](23-rack.svg) · [Print mock-up](mockup-a4.pdf) · [Earlier drawings](../PRODUCT-CONCEPT.md#earlier-drawings) · [Session S011](../../progress/SESSION-LOG.md#s011)
+[Product guide](../PRODUCT-CONCEPT.md) · [Rack installation](23-rack.svg) · [Print mock-up](mockup-a4.pdf) · [Earlier drawings](../PRODUCT-CONCEPT.md#earlier-drawings) · [Session S012](../../progress/SESSION-LOG.md#s012)
 
 [![Compact mixer, twelve sockets with a separate Main pair](01-compact.png)](02-front.svg)
 
@@ -11,7 +11,7 @@
 | [Chassis dimensions](26-chassis.svg) · [Feature coordinates](panel-centres.csv) | 238 × 80 × 140 mm body, connector positions and depth allocation |
 | [Front drawing](02-front.svg) | Twelve NCJ6FA-H sockets in two rows of six, two fixed Main XLRs, summary display and PHONES |
 | [Rear render](03-rear-antennas.png) · [Rear drawing](03-rear.svg) | Hotspot antenna, USB-C to PC, Ethernet control, LINK A and B, DC input, power switch and monitor antenna |
-| [Radio paths](22-radio.svg) | The app controls the mixer over Wi-Fi or Ethernet. The RF transmitter sends the selected mix to the receiver. |
+| [Radio paths](22-radio.svg) | The app controls the mixer over Wi-Fi or Ethernet. The RF transmitter sends the selected cue to the sound engineer. |
 | [Top](04-enclosure.svg) · [Both sides](05-side.svg) | Plain stock lid and unvented walls |
 | [Connector key](06-connectors.svg) · [Dimensions](07-dimensions.svg) | [XLR or jack in either direction](../PRODUCT-CONCEPT.md#cables-for-the-ncj6fa-h), plug spacing and labels |
 | [Rack installation](23-rack.svg) | One compact module per 2U tray |
@@ -23,14 +23,14 @@
 
 | View | What to check |
 | --- | --- |
-| [Receiver pair](08-receiver-hero.png) · [Fronts](08-receivers.svg) | Screen-free and small display versions |
+| [Receiver options](08-receiver-hero.png) · [Fronts](08-receivers.svg) | Two alternative designs for the engineer’s RX |
 | [Back and edges](09-receiver-views.svg) · [Dimensions](10-receiver-dimensions.svg) | Clip, side wheel, power, headphone and charging ports |
 | [Hand](11-hand.png) · [Belt](12-belt.png) | Illustrative wearable scale |
 | [Common scale](13-comparison.svg) | Compare front elevations and appearance |
-| [Engineer at work](15-engineer.png) · [Listening paths](17-listening.svg) | Mixer jack, phone and PC carry Main L/R. Only the receiver plays an app-selected cue. |
-| [Show setup](18-ecosystem.svg) · [Range selection](24-range.svg) | Choose a source in the app. Match the wireless range on the receiver. |
+| [Engineer at work](15-engineer.png) · [Listening paths](17-listening.svg) | The engineer’s wireless cue is independent of the band’s wired AUX mixes. Mixer jack, phone and PC carry Main L/R. |
+| [Show setup](18-ecosystem.svg) · [Range selection](24-range.svg) | Route I/O 09–10 to a wired in-ear amplifier in the example patch. Match the radio range on the engineer’s receiver. |
 
-![Wired and wireless listening choices](17-listening.svg)
+![Fixed Main playback, the sound engineer’s wireless receiver and the live band’s wired AUX mix](17-listening.svg)
 
 ## Rebuild and print
 

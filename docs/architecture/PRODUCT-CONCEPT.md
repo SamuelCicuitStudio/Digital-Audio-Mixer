@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) · [All images and sources](visuals/README.md) · [Connections](#one-box-in-two-setups) · [Rack](#freestanding-and-rack-use) · [Receiver](#monitoring) · [Event example](#at-the-event) · [Linked mixers](LINKED-MIXERS.md)
 
-**External concept · S011.** A sound engineer can patch twelve analog sockets in any combination of inputs and outputs. Main L/R has its own pair of physical connectors. The starting layout uses six inputs, six line sends and both mains.
+**External concept · S012.** A sound engineer can patch twelve analog sockets in any combination of inputs and outputs. Main L/R has its own pair of physical connectors. The starting layout uses six inputs, six line sends and both mains.
 
 [![Compact tabletop mixer with twelve numbered I/O sockets and a dedicated Main column](visuals/01-compact.png)](visuals/02-front.svg)
 
@@ -79,7 +79,7 @@ Facing the back of the mixer, read the panel from left to right. Each antenna ha
 | LINK B | Connect to the next mixer’s LINK A. Leave B open on the last unit. |
 | DC IN | Connect the mixer’s own DC supply here. Voltage, current and plug details remain open. |
 | POWER · ON / OFF | Switch power to this mixer. Each linked unit has its own switch. |
-| RF TX · MONITOR | The amber antenna transmits the app-selected audio directly to the wearable receiver. |
+| RF TX · MONITOR | The amber antenna transmits the app-selected audio directly to the sound engineer’s receiver. |
 
 A standalone mixer leaves both LINK sockets open. The [chain drawing](visuals/16-stack.svg) shows why a middle mixer uses both. The green network port stays available in either setup. The current mixer has no USB-A connector or USB host mode. Direct USB control surfaces are deferred.
 
@@ -118,24 +118,26 @@ Dress stage leads below the panel. Keep the microphone releases, screen and PHON
 
 ![Engineer controlling the mixer with a phone and listening through a wired headset connected to the receiver](visuals/15-engineer.png)
 
-**Only the dedicated receiver gets a selectable cue.** Changing the highlighted channel in the editor must never redirect the house mix, a musician’s AUX send or the sound in another listener’s headphones.
+**The wireless receiver (RX) is for the sound engineer only in this revision.** The engineer can check the lead vocal or listen to a musician’s AUX mix without changing what the band or the audience hears.
 
-![Fixed Main monitoring and the app-controlled receiver path](visuals/17-listening.svg)
+**The band monitors over cables.** Route each AUX mix to numbered sockets set to OUT. A mono feed uses one line output and a stereo feed uses two. Connect these to powered stage monitors or a wired in-ear monitor (IEM) amplifier. Plug the musician’s earpieces into the amplifier. The engineer’s cue uses no numbered output.
+
+![Main L/R playback, the engineer’s wireless cue and the band’s wired AUX mix](visuals/17-listening.svg)
 
 | Destination | What it plays | Who selects it |
 | --- | --- | --- |
 | Front PHONES jack | Main L/R only | Fixed |
 | Phone or PC monitor playback | Main L/R only | Fixed, even when the app is editing IN 04 |
-| Wireless receiver headphone output | An individual input, AUX, Main L/R or personal mix | The app assigns a feed to a particular receiver |
-| Line output assigned to a musician | Assigned stage mix through a suitable amp or in-ear system | Separate mix routing |
+| Engineer’s wireless RX | An individual input, AUX, Main L/R or personal mix | The engineer selects the cue in the app |
+| Band’s wired monitors | Assigned AUX mix through a powered monitor or wired IEM amplifier | The engineer routes the mix to physical outputs |
 
-Multitrack recording and DAW returns are separate from the fixed phone and PC listening feature. For the receiver, proposed input choices include pre/post EQ, pre/post compression, pre-fader listen (PFL) and after-fader listen (AFL). Review the available taps and number of independent cues before promising simultaneous use.
+Multitrack recording and DAW returns are separate from the fixed phone and PC listening feature. For the receiver, proposed input choices include pre/post EQ, pre/post compression, pre-fader listen (PFL) and after-fader listen (AFL). Verify that cue changes, receiver mute and RF loss leave all wired sends and Main L/R unchanged.
 
 ### Receiver controls
 
 ![Screen-free and small-display receivers](visuals/08-receiver-hero.png)
 
-Both variants are receive-only. An integrated antenna leaves the top clear for a 3.5 mm stereo headphone plug. Roll the side wheel for volume, use the recessed power switch and press MUTE to silence only this pack. The two arrows select the **wireless frequency range**. The receiver has no mix browser.
+The two designs are alternative versions of the engineer’s receive-only pack. An integrated antenna leaves the top clear for a 3.5 mm stereo headphone plug. Roll the side wheel for volume, use the recessed power switch and press MUTE to silence only this pack. The two arrows select the **wireless frequency range**. The receiver has no mix browser.
 
 - **Screen-free** uses LINK and BAT lights. A proposed blink count identifies the selected range during setup. Check that users can read it in a dark room.
 - **Display version** shows the source assigned by the app. The arrows temporarily show the range instead. Returning to the source readout does not change the mix.
@@ -152,29 +154,30 @@ Allow 15 mm for the body and 3 mm for a closed clip in the first mock-up. Test c
 
 ![Phone selects IN 04, receiver selects example range B, then displays the same vocal cue](visuals/24-range.svg)
 
-1. In the app, choose **Receiver 01 → IN 04 → Vocal**. The phone sends the selection to the mixer. The mixer sends audio directly to the pack. The phone can stay in a pocket without playing or relaying the cue.
-2. If the venue is crowded, select a different supported range for the mixer’s monitor transmitter in the app. Use the pack’s arrows to match it. A receive-only pack cannot retune the mixer. Coordinate other packs sharing the transmitter before changing it.
+1. In the app, choose **Engineer RX → IN 04 → Vocal**. The phone sends the selection to the mixer. The mixer sends audio directly to the pack. The phone can stay in a pocket without playing or relaying the cue.
+2. If the venue is crowded, select a different supported range for the mixer’s monitor transmitter in the app. Use the pack’s arrows to match it. A receive-only pack cannot retune the mixer.
 3. Check LINK, confirm the same vocal cue and restore listening volume. A mismatch can interrupt listening. The proposed behaviour keeps the pack muted until the correct feed returns.
 
-A and B are example range names. Regional availability, congestion indication, recovery, receiver identification and the number of simultaneous feeds remain open. No frequency, radio protocol, distance or delay is specified.
+A and B are example range names. Regional availability, congestion indication, recovery and receiver identification remain open. No frequency, radio protocol, distance or delay is specified.
 
 ## At the event
 
-![Standalone mixer, linked group, control clients, DAW, monitors and receivers](visuals/18-ecosystem.svg)
+![Standalone and linked mixers, wired band monitors and the engineer’s wireless receiver](visuals/18-ecosystem.svg)
 
 ### Example patch list
 
 | Connection | Example show |
 | --- | --- |
 | I/O 01–03, 04, 05–06 as inputs | Three microphones, lead vocal, stereo keyboard |
-| I/O 07–08, 09–10, 11–12 as outputs | Custom XLR leads to two stage monitors, TRS sends to stereo in-ears and two more sends to a stereo zone |
+| I/O 07–08 as outputs | Two mono AUX mixes on custom XLR leads to two powered stage monitors |
+| I/O 09–10 as outputs | Left and right of a stereo AUX mix on TRS cables to a wired IEM amplifier for a musician |
+| I/O 11–12 as outputs | Two line sends to a stereo zone |
 | MAIN L/R | Left and right PA feeds |
 | USB-C · TO PC | Record and play back through the PC. Use the master’s device port in a group. |
 | ETHERNET and LINK A/B | Wired app control on Ethernet. For a second mixer, patch the first B to the second A. |
-| WI-FI and RF TX | Connect the tablet to the hotspot. Send the vocal to Receiver 01 over the monitor radio. |
+| WI-FI and RF TX | Connect the tablet to the hotspot. Send the lead vocal from IN 04 to the engineer’s RX over the monitor radio. |
 | DC IN and POWER | Connect a separate DC supply and switch on each module. |
-| Tablet and phone | Tablet mixes the show. Phone assigns Receiver 01 to the vocal. Its own monitor still plays Main L/R. |
-| Receiver 02 | Example personal mix for another listener, subject to independent feed capacity |
+| Tablet and phone | Mix the show on the tablet. Select the engineer’s cue on the phone. Phone playback stays on Main L/R. |
 
 The [group map](LINKED-MIXERS.md#group-channel-map) keeps socket identities stable when directions change.
 

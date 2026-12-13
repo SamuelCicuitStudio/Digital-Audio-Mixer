@@ -317,7 +317,7 @@ draw(
     note(263, 262, 'Connect the phone or tablet.', 23) +
     path('M236 210H139', hotspotInk, 3) +
     label(1377, 217, 'MONITOR RF TX', 28, monitorInk, 'end') +
-    label(1377, 262, 'Send the selected audio to the belt receiver.', 23, muted, 'end', 400, 0) +
+    label(1377, 262, 'Send the cue to the engineer’s receiver.', 23, muted, 'end', 400, 0) +
     path('M1404 210H1501', monitorInk, 3) +
     ink(106, 968, 'USB-C   /   PC', 23, sea) +
     note(106, 1013, 'Mixer acts as the USB device.', 21) +
@@ -427,10 +427,10 @@ const combined = all + rx.slice((paints + def('usb', usb)).length);
 draw(
   8,
   'receivers',
-  'Receiver   /   Two display options',
+  'Engineer’s receiver   /   Two display options',
   1500,
   1090,
-  'Screen-free receiver and OLED receiver. Both have link and battery indicators, range arrows, mute, a side wheel and power.',
+  'Screen-free and OLED options for the sound engineer’s receiver. Both have link and battery indicators, range arrows, mute, a side wheel and power.',
   use('mini', 106, 191, 2.55) +
     use('pro', 855, 191, 2.55) +
     ink(105, 928, 'Minimal   /   Screen-free', 31) +
@@ -468,7 +468,7 @@ draw(
       989,
       'ANTENNA MOUNTS',
       'Wi-Fi on the left for the app',
-      'RF TX on the right for the belt pack.',
+      'RF TX for the engineer’s receiver.',
     ) +
     note(
       60,
@@ -592,7 +592,7 @@ draw(
     use('mini', 1157, 224 + (H - 260) * 1.08, 1.08) +
     use('pro', 1395, 224 + (H - 260) * 1.08, 1.08) +
     label(576, 620, 'MIXER   /   80 mm HIGH', 21, sea) +
-    label(1372, 620, 'PACKS   /   65 mm HIGH', 18, sea) +
+    label(1372, 620, 'RX OPTIONS   /   65 mm HIGH', 18, sea) +
     note(64, 687, 'Proposed dimensions. The two rows of six share twelve roles. The Main pair is separate.'),
   combined,
 );
@@ -939,7 +939,7 @@ const cuePhone =
   rect(9, 10, 252, 468, '#102130', 25) +
   rect(99, 20, 72, 7, '#090b0e', 3) +
   label(25, 69, 'Private cue', 25, white, 'start') +
-  label(25, 105, 'RECEIVER  01', 17, cyan, 'start') +
+  label(25, 105, 'ENGINEER RX', 17, cyan, 'start') +
   ['IN 04   Vocal', 'AUX 02   Band', 'Main L + R', 'Personal 1']
     .map(
       (t, i) =>
@@ -953,6 +953,44 @@ const cuePhone =
   rect(23, 416, 222, 37, '#253945', 7) +
   label(134, 441, 'Edit channel', 17);
 const headset = (x, y, k) => g(x, y, cans, k);
+// The same stereo AUX example appears in the listening and show diagrams.
+const wiredIEM = (x, y, scale) =>
+  g(
+    x,
+    y,
+    rect(0, -52, 212, 104, paint('panel'), 12) +
+      rect(9, -43, 194, 86, '#172d3d', 7) +
+      label(105, -7, 'IEM AMP', 25) +
+      dot(37, 19, 5, green) +
+      dot(58, 19, 5, green) +
+      dot(145, 16, 20, paint('darkmetal'), '#738695', 2) +
+      path('M145 3v8', white, 3) +
+      rect(210, -7, 21, 14, dark, 4) +
+      path('M230 0h9q13 0 13 13v48q0 25 25 25H347q16 0 16 -16v-14', dark, 5) +
+      path('M363 56Q334 53 319 6M363 56Q392 53 407 6', dark, 4) +
+      [312, 414]
+        .map((x) =>
+          g(
+            x,
+            0,
+            path('M0 7C-42 -29 -3 -62 19 -32Q31 -14 8 3', dark, 4) +
+              dot(0, 0, 20, paint('darkmetal')) +
+              dot(0, 0, 10, sea),
+          ),
+        )
+        .join('') +
+      g(
+        515,
+        0,
+        dot(0, 0, 43, '#cfdfe6') +
+          dot(0, -6, 18, '#526876') +
+          path('M-31 29Q0 -6 31 29Q0 54 -31 29', 'none', 0, '#526876') +
+          dot(-17, -5, 5, sea) +
+          path('M-17 -8Q-29 -10 -22 16', dark, 3),
+      ),
+    scale,
+    'data-monitor="wired-band"',
+  );
 const monitorPair = (x, y, kind) =>
   g(
     x,
@@ -965,10 +1003,10 @@ const monitorPair = (x, y, kind) =>
 draw(
   17,
   'listening',
-  'Main monitoring and a private receiver cue',
+  'Monitoring   /   Main, engineer and band',
   1600,
-  1170,
-  'The mixer jack and direct playback on a phone or computer are fixed to Main L and R. In the other mode the phone controls the mixer while audio travels directly from the mixer to a receiver and wired headphones.',
+  1600,
+  'The mixer jack, phone and computer monitor Main L/R. Only the sound engineer uses the wireless receiver. The band hears wired AUX mixes through physical outputs.',
   ink(61, 170, '01    /    MAIN L + R ONLY     ·     MIXER JACK, PHONE OR COMPUTER', 23, sea) +
     use('front', 65, 248, 0.47) +
     arrow(557, 324, 785, 324, sea) +
@@ -989,7 +1027,7 @@ draw(
       'The front PHONES jack and the phone or PC monitor always play the stereo mains. Receiver selections leave all three unchanged.',
     ) +
     rule(590, 1600) +
-    ink(61, 657, '02    /    SELECTABLE AUDIO     ·     DEDICATED RECEIVER ONLY', 23, sea) +
+    ink(61, 657, '02    /    SOUND ENGINEER ONLY     ·     WIRELESS RECEIVER', 23, sea) +
     g(73, 704, cuePhone, 0.68) +
     arrow(278, 854, 456, 854, '#8655a3', true) +
     label(367, 824, 'Select cue', 20, '#734085') +
@@ -1002,7 +1040,19 @@ draw(
     note(
       63,
       1108,
-      'The mixer sends the selected source to the belt unit. Use the app to change feeds. The pack only receives audio.',
+      'The engineer selects a cue in the app. The mixer sends it directly to the receiver. The band keeps hearing its wired mix.',
+    ) +
+    rule(1155, 1600) +
+    ink(61, 1221, '03    /    LIVE BAND     ·     WIRED AUX OUTPUTS', 23, sea) +
+    use('front', 65, 1304, 0.47) +
+    label(659, 1332, 'I/O 09 + 10', 21, sea) +
+    path('M535 1362H791M535 1396H791', sea, 5) +
+    label(659, 1453, 'Stereo AUX', 20, muted) +
+    wiredIEM(790, 1379, 1.18) +
+    note(
+      63,
+      1548,
+      'Example for one musician. Two line outputs feed a wired in-ear amplifier. The band’s mix continues if the radio link drops.',
     ),
   combined,
 );
@@ -1013,19 +1063,6 @@ const keys =
   [1, 2, 4, 5, 6, 8, 9, 11, 12, 13].map((i) => rect(2 + i * 15, 36, 10, 35, '#05080f', 1)).join('') +
   repeat(6, (i) => dot(17 + i * 14, 20, 5, paint('alloy'))) +
   rect(160, 12, 47, 14, '#38cce2', 3);
-const earpieces =
-  path('M10 19C-34 -21 -12 -44 6 -44C48 -44 11 74 65 74S80 -44 122 -44C152 -44 150 -11 123 19', dark, 4) +
-  [12, 119].map((x) => dot(x, 14, 19, paint('darkmetal')) + dot(x, 14, 9, sea)).join('');
-const people = (x, y) =>
-  g(
-    x,
-    y,
-    dot(0, 0, 43, '#cfdfe6') +
-      dot(0, -6, 18, '#526876') +
-      path('M-31 29Q0 -6 31 29Q0 54 -31 29', 'none', 0, '#526876') +
-      dot(-17, -5, 5, sea) +
-      path('M-17 -8Q-29 -10 -22 16', dark, 3),
-  );
 const center = (x, y, s, c = dark, n = 22) => label(x, y, s, n, c);
 draw(
   18,
@@ -1033,7 +1070,7 @@ draw(
   'From stage to headphones',
   1820,
   1690,
-  'Standalone mixer with microphone and keyboard to stereo PA and a musician’s wired in-ears. Up to six linked mixers with USB computer, phone and tablet, Ethernet control and dedicated wireless receivers.',
+  'Standalone mixer with microphone and keyboard to stereo PA and a musician’s wired in-ears. Up to six linked mixers with USB computer, phone and tablet, Ethernet control and a wireless receiver for the sound engineer only.',
   ink(60, 166, '01   /   STANDALONE SHOW', 22, sea) +
     g(105, 369, '<g transform="rotate(180)">' + mic + '</g>', 0.84) +
     g(196, 289, keys, 0.77) +
@@ -1047,14 +1084,10 @@ draw(
     g(1450, 162, pa, 0.72) +
     g(1588, 162, pa, 0.72) +
     center(1732, 260, 'PA') +
-    arrow(1200, 438, 1400, 438) +
-    center(1298, 414, 'AUX 1', sea, 19) +
-    rect(1426, 406, 122, 65, dark, 9) +
-    center(1487, 447, 'IEM amp', white, 18) +
-    path('M1548 438H1625', dark, 4) +
-    g(1633, 436, earpieces, 0.48) +
-    people(1755, 439) +
-    center(1590, 524, 'Musician   /   wired in-ears', dark, 20) +
+    path('M1200 426H1390M1200 448H1390', sea, 4) +
+    center(1296, 399, 'I/O 09 + 10', sea, 19) +
+    wiredIEM(1390, 437, 0.65) +
+    center(1573, 536, 'Musician   /   wired in-ears', dark, 20) +
     rule(568, 1820) +
     ink(60, 629, '02   /   CONTROL AND RECORDING', 22, sea) +
     g(80, 748, phone, 0.47) +
@@ -1079,8 +1112,8 @@ draw(
     ink(63, 1103, 'Two antennas', 25) +
     ink(63, 1155, 'WI-FI   /   Hotspot', 22, hotspotInk) +
     note(63, 1194, 'Connect the app to control the mixer.', 20) +
-    ink(63, 1268, 'RF TX   /   Wireless monitor', 22, monitorInk) +
-    note(63, 1306, 'Send a private cue to the receiver.', 20) +
+    ink(63, 1268, 'RF TX   /   Engineer’s receiver', 22, monitorInk) +
+    note(63, 1306, 'Send the engineer’s cue over the air.', 20) +
     ink(688, 1103, 'One mixer or a chain of up to six', 25) +
     repeat(
       6,
@@ -1094,23 +1127,22 @@ draw(
     ink(60, 1461, '03   /   MONITORING', 21, sea) +
     ink(60, 1535, 'Main L + R only', 25) +
     note(60, 1576, 'Mixer jack, phone and PC.', 21) +
-    note(60, 1611, 'Choose private feeds for packs only.', 21) +
-    g(550, 1494, monitorPair(0, 0, 'pro'), 0.56) +
-    center(965, 1556, 'Engineer', dark, 21) +
-    center(965, 1590, 'Vocal cue', muted, 19) +
-    use('mini', 1180, 1494, 0.56) +
-    path('M1206 1494v-18h97q15 0 15 16v67h77', dark, 4) +
-    g(1400, 1550, earpieces, 0.61) +
-    people(1536, 1557) +
-    center(1665, 1541, 'Musician', dark, 21) +
-    center(1665, 1576, 'Personal mix', muted, 19) +
-    center(1665, 1609, 'Wireless', sea, 18),
+    note(60, 1611, 'Unaffected by cue selection.', 21) +
+    g(500, 1494, monitorPair(0, 0, 'pro'), 0.56) +
+    center(945, 1541, 'Sound engineer', dark, 21) +
+    center(945, 1576, 'Private cue', muted, 19) +
+    center(945, 1609, 'Wireless RX', monitorInk, 18) +
+    path('M1130 1544H1175M1130 1562H1175', sea, 4) +
+    wiredIEM(1175, 1553, 0.64) +
+    center(1652, 1541, 'Live band', dark, 21) +
+    center(1652, 1576, 'AUX mix', muted, 19) +
+    center(1652, 1609, 'Wired', sea, 18),
   combined + groupFaces,
 );
 draw(
   22,
   'radio',
-  'Wireless control and monitor audio',
+  'Sound engineer   /   Wireless control and monitoring',
   1600,
   1030,
   'The engineer chooses a private feed on the phone over Wi-Fi or wired Ethernet. The mixer sends that signal to the receive-only belt pack via the separate monitor antenna.',
@@ -1125,7 +1157,7 @@ draw(
     arrow(1192, 502, 1280, 502, monitorInk, false, 4) +
     label(1236, 474, 'RF', 20, monitorInk) +
     ink(64, 721, 'App on phone or tablet', 25) +
-    note(64, 763, 'Choose IN 04 for Receiver 01.', 21) +
+    note(64, 763, 'Choose IN 04 for Engineer RX.', 21) +
     note(64, 800, 'The phone still hears Main L/R.', 21) +
     ink(578, 721, 'Two separate radios', 25) +
     note(578, 763, 'The hotspot receives the selection.', 21) +
@@ -1281,7 +1313,7 @@ draw(
   'Choose the feed and set the radio range',
   1620,
   1060,
-  'The phone sets input four for receiver one. Use the receiver arrows for a compatible regional range. The source stays on input four. The mixer headphone jack remains on the main mix.',
+  'The sound engineer selects input four for the wireless receiver. Use the receiver arrows for a compatible regional range. The source stays on input four. The mixer headphone jack remains on the main mix.',
   ink(68, 172, '01     /     APP', 22, sea) +
     ink(577, 172, '02     /     RECEIVER', 22, sea) +
     ink(1091, 172, '03     /     LISTEN', 22, sea) +
@@ -1294,7 +1326,7 @@ draw(
     ink(69, 720, 'Select the source', 28) +
     ink(578, 720, 'Match the range', 28) +
     ink(1092, 720, 'Check the cue', 28) +
-    note(69, 768, 'Send IN 04 to Receiver 01.', 21) +
+    note(69, 768, 'Send IN 04 to Engineer RX.', 21) +
     note(69, 803, 'Only the app chooses the mix.', 21) +
     note(578, 768, 'Use the arrows for the same range', 21) +
     note(578, 803, 'as the mixer’s monitor transmitter.', 21) +
@@ -1305,7 +1337,7 @@ draw(
     label(
       95,
       957,
-      'Range B is an example label. Available ranges depend on the region. A range change can interrupt headphone audio.',
+      'Range B is an example. Changing range can interrupt the engineer’s cue. The band’s wired AUX mixes continue.',
       21,
       cyan,
       'start',

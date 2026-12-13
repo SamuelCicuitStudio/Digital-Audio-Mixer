@@ -1,4 +1,4 @@
-# Product requirements — baseline 0.6
+# Product requirements — baseline 0.7
 
 CONFIRMED records the requested design, including the physical connector counts. Performance targets are PROPOSED. All verification remains outstanding. See the [product family and connection guide](architecture/PRODUCT-CONCEPT.md).
 
@@ -24,11 +24,12 @@ CONFIRMED records the requested design, including the physical connector counts.
 | REQ-LINK-001 | CONFIRMED | Each module works independently and has dedicated LINK A and LINK B digital audio expansion ports, visually distinct from ETHERNET / CONTROL. Chain up to six identical modules including the master under one master and one control view. Verify discovery, distributed processing, channel identity and targeted edits. |
 | REQ-LINK-002 | CONFIRMED | Present linked inputs to the PC as one multichannel audio interface. Verify the master USB path with a single cable. Retain wired PC audio over Ethernet as a separate goal pending protocol and driver work. See the [group design](architecture/LINKED-MIXERS.md). |
 | REQ-LINK-003 | PROPOSED | Synchronize units, align local and remote audio, preserve channel assignments during link faults and keep unaffected local inputs live. Set limits for drift, skew, delay and recovery before testing. |
-| REQ-MON-001 | CONFIRMED | The mixer’s MAIN headphone jack and phone or PC monitor playback must always carry Main L/R only. Editing a channel or changing a receiver cue must leave those destinations unchanged. |
-| REQ-MON-002 | CONFIRMED | The app alone assigns an input, AUX, Main L/R or personal mix to a dedicated wireless receiver. Each mixer has an integrated monitoring transmitter with its own external RF TX / MONITOR antenna. The receiver obtains its audio independently of phone playback. |
-| REQ-MON-003 | PROPOSED | Offer pre/post EQ, pre/post compression and PFL/AFL as app choices for the dedicated receiver. Evaluate listener isolation, loss, jitter and delay separately from the physical AUX outputs. |
+| REQ-MON-001 | CONFIRMED | The mixer’s PHONES jack and phone or PC monitor playback must always carry Main L/R only. Editing a channel or changing a receiver cue must leave those destinations unchanged. |
+| REQ-MON-002 | CONFIRMED | Reserve the wireless monitor receiver (RX) for the sound engineer in this revision. Only the app selects the engineer’s cue from an input, AUX, Main L/R or personal mix. Each mixer has an integrated monitoring transmitter with its own external RF TX / MONITOR antenna. The receiver obtains its audio independently of phone playback. |
+| REQ-MON-003 | PROPOSED | Offer pre/post EQ, pre/post compression and PFL/AFL as app choices for the engineer’s receiver. Evaluate cue isolation, loss, jitter and delay separately from the physical AUX outputs. |
 | REQ-MON-004 | CONFIRMED | Provide a receive-only wearable with a 3.5 mm stereo headphone jack, local volume, mute, power, range selection, link and battery indications, integrated antenna, rechargeable battery, USB-C charging and rear clip. No local source selection. |
 | REQ-MON-005 | PROPOSED | Compare screen-free and display versions at 45 × 65 × 18 mm including the closed clip, under 80 g. Match the mixer’s region-appropriate range using the arrows and retain the app selection after re-linking. Range options and feedback remain open. |
+| REQ-MON-006 | CONFIRMED | The live band uses wired monitoring only in this revision. Route each stage mix through assigned physical line outputs to wired monitor equipment. Verify that changing the engineer’s cue, muting the receiver or losing the RF link leaves the band’s AUX sends and Main L/R unchanged. |
 | REQ-HW-001 | CONFIRMED | Original electronic hardware development; KiCad-native design sources. |
 | REQ-HW-002 | PROPOSED | Modular input/output boards, synchronized audio clock, power/reset isolation, watchdogs and safe output mute behavior. |
 | REQ-HW-003 | PROPOSED | Run the live mixer from a dedicated supply with the computer disconnected. Verify startup, sustained simultaneous loads, input loss and recovery with the agreed phantom load. Supply location, voltage, rating and connector remain open. See the [power study](research/POWER.md). |

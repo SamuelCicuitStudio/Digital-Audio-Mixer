@@ -1,6 +1,6 @@
 # Local audio latency budget — working model
 
-**Preliminary objective.** Target below 0.25 ms at 96 kHz from a local microphone input to a physical AUX or main output. Measure linked paths, USB round trips and Wi-Fi listening separately.
+**Preliminary objective.** Target below 0.25 ms at 96 kHz from a local microphone input to a physical AUX or main output. For a musician’s wired in-ear feed, the local measurement ends at the AUX line output. Measure the external amplifier, linked paths, USB round trips, Wi-Fi Main playback and the engineer’s wireless RX path separately.
 
 For a fixed operating profile:
 

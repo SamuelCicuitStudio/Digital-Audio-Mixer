@@ -157,3 +157,15 @@ Replaced the [previous rear concept](../architecture/archive/03-compact-rear-s01
 The panel model checks 29 nominal reservations across both faces. The [chassis study](../decisions/ADR-008.md) reserves space for the two antenna mounts only. Antenna motion, rack clearance, USB performance and simultaneous radio operation still need physical testing.
 
 **Next session** — Check the populated rear panel and both antennas on the tray under [V11](../validation/TEST-PLAN.md#v11-mixer-fit). Continue the single-socket test under [V18](../validation/TEST-PLAN.md#v18-socket-direction).
+
+## S012
+
+**14 December 2026 — Wireless monitoring for the engineer and wired mixes for the band**
+
+The owner reserved the wireless receiver for the sound engineer in this revision. The band uses wired AUX sends. The front PHONES jack and phone or PC monitor playback remain on Main L/R. The two receiver designs are alternatives for the engineer.
+
+Updated [REQ-MON-002 and REQ-MON-006](../REQUIREMENTS.md), the [listening paths](../architecture/visuals/17-listening.svg), [show setup](../architecture/visuals/18-ecosystem.svg) and [example patch](../architecture/PRODUCT-CONCEPT.md#example-patch-list). The patch illustrates two powered monitors and a stereo wired in-ear amplifier. The physical panel and software-selectable directions are unchanged.
+
+[V08](../validation/TEST-PLAN.md) now checks that cue selection, receiver mute and RF loss leave the band’s wired AUX mixes and Main L/R unchanged. Hardware verification remains open.
+
+**Next session** — Count the wired mono and stereo mixes for a real show under [T02](../ROADMAP.md#first-milestone) and continue the planned V11 and V18 fit and changeover checks.

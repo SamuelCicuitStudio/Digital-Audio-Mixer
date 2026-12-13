@@ -22,7 +22,7 @@ Each numbered position uses a [Neutrik NCJ6FA-H](https://www.neutrik.com/en/prod
 
 [![Rear view with a purple Wi-Fi hotspot antenna, USB-C to PC, Ethernet, two mixer links, DC inlet, on/off switch and amber monitor antenna](docs/architecture/visuals/03-rear-antennas.png)](docs/architecture/PRODUCT-CONCEPT.md#rear-panel)
 
-The **purple Wi-Fi antenna** connects the control app. The **amber RF TX antenna** sends the selected audio to the wearable receiver. Use **Ethernet** for wired control and **LINK A/B** to chain mixers.
+The **purple Wi-Fi antenna** connects the control app. The **amber RF TX antenna** sends the selected audio to the sound engineer’s receiver. Use **Ethernet** for wired control and **LINK A/B** to chain mixers.
 
 The mixer has one **USB-C device port** for recording and playback with a PC. Each mixer has its own DC inlet and on/off switch.
 
@@ -38,15 +38,17 @@ Link up to six mixers for **72 assignable sockets plus six Main pairs**. With th
 
 ## What the engineer hears
 
+**Only the sound engineer uses the wireless receiver (RX) in this revision.** The band gets wired AUX mixes through numbered outputs connected to stage monitors or wired in-ear amplifiers.
+
 | Listening point | Audio |
 | --- | --- |
 | Mixer PHONES jack | Main L/R only |
 | Phone or computer monitor playback | Main L/R only |
-| Wired headphones on the dedicated wireless receiver | The app selects an input, AUX, Main L/R or personal mix for that receiver. |
+| Engineer’s wireless receiver | The engineer selects an input, AUX, Main L/R or personal mix in the app. |
 
 [![An engineer adjusts the phone app with headphones plugged into the belt receiver](docs/architecture/visuals/15-engineer.png)](docs/architecture/PRODUCT-CONCEPT.md#monitoring)
 
-The receiver has local volume, mute and radio range controls. The phone chooses the source. Headphone audio travels directly from the mixer to the receiver.
+The engineer can listen to the lead vocal on the receiver while the band keeps hearing its wired mixes. The mixer sends the cue directly to the receiver, which has local volume, mute and radio range controls. [See all three listening paths](docs/architecture/visuals/17-listening.svg).
 
 | What would you like to know? | Start here |
 | --- | --- |
