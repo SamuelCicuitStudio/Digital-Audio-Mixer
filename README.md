@@ -2,7 +2,7 @@
 
 An open-source live mixer and a pocket wireless receiver for sound engineers. Patch the stage at the rack, walk the room with a phone and listen to a chosen microphone through the receiver. The audience keeps hearing the main mix.
 
-[![Concept image of the mixer, screen-free receiver and receiver with a small display](docs/architecture/visuals/14-family.png)](docs/architecture/PRODUCT-CONCEPT.md)
+[![Front views of the 2U mixer and two wearable receivers at the same scale](docs/architecture/visuals/13-comparison.svg)](docs/architecture/PRODUCT-CONCEPT.md)
 
 **Product concept** · The images show design proposals. The project has no buildable hardware, released firmware or measured performance yet.
 
@@ -10,17 +10,25 @@ An open-source live mixer and a pocket wireless receiver for sound engineers. Pa
 
 ## Patch the stage from the front
 
-[![Front with twelve combo inputs, twelve AUX outputs, two Main outputs, status display and headphone jack](docs/architecture/visuals/01-hero.png)](docs/architecture/visuals/02-front.svg)
+[![Front with twelve combo inputs, twelve AUX outputs, two Main outputs, status display and headphone jack](docs/architecture/visuals/02-front.svg)](docs/architecture/visuals/02-front.svg)
 
 All 26 analog connections face the engineer. Plug microphones or 6.35 mm line leads into the twelve combo sockets on the left. The twelve male AUX outputs and Main L/R pair sit on the right, beside the status display and Main headphone jack. Channel meters live in software.
 
-[![Rear with USB, control LAN, expansion links, antennas and power](docs/architecture/visuals/03-equipment.png)](docs/architecture/visuals/03-rear.svg)
+[![Rear with USB, control LAN, expansion links, antennas and power](docs/architecture/visuals/03-rear.svg)](docs/architecture/visuals/03-rear.svg)
 
-Leave the computer, fader controller, network, expansion and power cables connected at the rear while changing stage cables at the front. Both sides are clear for ventilation.
+Leave the computer, fader controller, network, expansion and power cables connected at the rear while changing stage cables at the front. The side walls stay clear of cables.
 
-[![Full-width mixer bolted into a touring rack](docs/architecture/visuals/23-installed.png)](docs/architecture/PRODUCT-CONCEPT.md#freestanding-and-rack-use)
+## Chassis and rack space
 
-The proposed 19-inch 2U enclosure has removable ears for table use. Link up to **six identical mixers** for 72 physical inputs, 72 AUX outputs and 12 Main outputs. One USB-C cable connects the group to a computer. Simultaneous capacity and the proposed 96 × 96 recording interface still need testing.
+Use the **Hammond RMCS19038BK1** for the first fit model. The 19-inch **2U** aluminium chassis measures **431.80 mm wide × 88.34 mm high × 203.44 mm deep**. With rack ears it spans 482.60 mm. Remove the ears for table use.
+
+[![Front coordinates, clearances at the brackets and depth available for each section](docs/architecture/visuals/26-chassis.svg)](docs/decisions/ADR-008.md)
+
+[Why 2U](docs/decisions/ADR-008.md#why-2u) · [Panel coordinates](docs/architecture/visuals/panel-centres.csv) · [Full-size A4 mock-up](docs/architecture/visuals/mockup-a4.pdf) · [Rack installation](docs/architecture/visuals/23-rack.svg)
+
+The drawing leaves just **1.085 mm** at each bracket before tolerances. Physical fit and cooling in the unvented enclosure still need testing.
+
+A group of **six identical mixers** occupies 12U before cooling and cable support. It provides 72 physical inputs, 72 AUX outputs and 12 Main outputs. One USB-C cable connects the group to a computer. Simultaneous capacity and the proposed 96 × 96 recording interface still need testing.
 
 ## What the engineer hears
 

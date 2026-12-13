@@ -121,3 +121,15 @@ Updated the [product guide](../architecture/PRODUCT-CONCEPT.md), [renders and dr
 The 19-inch 2U mounting arrangement, 442 × 160 × 86 mm case and 30 mm spacing within each bank are proposals. No mechanical fit or performance test has run.
 
 **Next session** — Assemble the [three-page print study](../architecture/visuals/mockup-a4.pdf) and test release tabs, labels, cable bends and rack cover clearance at full occupancy under T02.
+
+## S009
+
+**13 December 2026 — 2U chassis and space allocation**
+
+The owner asked for a concrete chassis size and a plan for the space. [ADR-008](../decisions/ADR-008.md) uses the Hammond RMCS19038BK1 as the working fit model, with a 431.80 mm wide, 88.34 mm high, 203.44 mm deep body and removable rack ears. Its brackets leave 61.77 mm behind the panels. The previous 39 mm row pitch exceeded that opening with the reference socket bodies.
+
+Updated the [drawing](../architecture/visuals/26-chassis.svg), [coordinate list](../architecture/visuals/panel-centres.csv) and [mock-up sheets](../architecture/visuals/mockup-a4.pdf) for 29 mm spacing within banks and 34 mm between rows. The rotated lower row leaves 2 mm between nominal terminal fields and 1.085 mm at each bracket. The prior [S008 layout](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/tree/d1987d628975a26cd3727393f42e0ca7051ef008f311f076ac35384b091e6345/docs/architecture/visuals) remains in Git.
+
+Checked the projected rectangles, SVG views and PDF calibration. Physical fit, weight, heat and production approval remain open.
+
+**Next session** — Measure the opening and fasteners and test real connector pairs under [V11](../validation/TEST-PLAN.md#v11-mixer-fit).

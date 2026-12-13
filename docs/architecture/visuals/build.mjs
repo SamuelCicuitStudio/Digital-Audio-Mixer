@@ -3,6 +3,21 @@
 // Concept proportions in 4 drawing units per mm. Never use for fabrication.
 import { writeFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
+import {
+  body,
+  limits,
+  depthZones,
+  columns,
+  dividers,
+  rows,
+  analog,
+  screen,
+  lamps,
+  monitor,
+  rearFeatures,
+  tx,
+  panelSchedule,
+} from './chassis.mjs';
 const repeat = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('\n');
 const rect = (x, y, w, h, fill, r = 0, attr = '') =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" ${attr}/>`;
@@ -60,8 +75,8 @@ const combo =
   dot(0, 0, 47, paint('inner'), '#636970', 2) +
   dot(0, 0, 42, '#050608', '#111316', 4) +
   dot(0, 0, 36, paint('darkmetal'), '#585f64', 1.3) +
-  rect(-14, -59, 28, 18, paint('alloy'), 3) +
-  rect(-11, -56, 22, 7, '#545960', 1) +
+  rect(-14, -65, 28, 24, paint('alloy'), 3) +
+  rect(-11, -61, 22, 7, '#545960', 1) +
   [
     [-20, -12],
     [20, -12],
@@ -170,66 +185,70 @@ const arrow = (x, y, u, v, c = sea, both = false, sw = 4) => {
 
 // All housing dimensions use four units per mm, including the receiver.
 // One set of connector centres drives the views, plug study and patch cords.
-const W = 442 * 4,
-  D = 160 * 4,
-  H = 86 * 4,
-  ear = (482.6 * 4 - W) / 2;
+const mm = (n) => +(n * 4).toFixed(4);
+const W = mm(body.width),
+  D = mm(body.depth),
+  H = mm(body.height),
+  ear = mm((body.rack - body.width) / 2);
+writeFileSync(new URL('panel-centres.csv', import.meta.url), panelSchedule());
+// Only the outline and rack slot centres use manufacturer dimensions. Omit undimensioned screws.
 const casework = (w, h) =>
-  rect(0, 0, w, h, '#0b0d10', 19) +
-  rect(4, 4, w - 8, h - 8, paint('panel'), 17) +
-  [5, w - 19]
-    .map((x) => rect(x, 9, 14, h - 18, paint('edge'), 7) + rect(x + 5, 11, 3, h - 22, paint('alloy'), 1))
-    .join('') +
-  [27, w - 27].map((x) => use('bolt', x, 20, 0.84) + use('bolt', x, h - 20, 0.84)).join('');
-const rowY = [94, 250],
-  inputX = [76, 196, 316, 436, 556, 676],
-  outputX = [808, 928, 1048, 1168, 1288, 1408, 1540];
-const sockets = (xs, isInput) =>
-  rowY
-    .map((y, r) =>
-      xs
-        .map((x, c) => {
-          const t = c === 6 ? ['MAIN L', 'MAIN R'][r] : (isInput ? 'IN ' : 'AUX ') + (r * 6 + c + 1);
-          return (
-            use(isInput ? 'combo' : 'xlr', x, y, 1, 'data-port="' + t + '"') +
-            label(x, y + 72, t, 18, c === 6 ? cyan : white)
-          );
-        })
-        .join(''),
-    )
-    .join('');
-const status = ['USB', 'LAN', 'SYNC', 'SYS', 'SIG'];
+  rect(0, 0, w, h, '#0b0d10', 5) +
+  rect(3, 3, w - 6, h - 6, paint('panel'), 4) +
+  [1, w - 13].map((x) => rect(x, 1, 12, h - 2, paint('edge'), 2)).join('');
+const rowY = rows.map(mm),
+  inputX = columns.slice(0, 6).map(mm),
+  outputX = columns.slice(6).map(mm);
+const sockets = analog
+  .map(
+    ({ x, y, name, rotation }) =>
+      use(
+        name.startsWith('IN ') ? 'combo' : 'xlr',
+        mm(x),
+        mm(y),
+        rotation ? -1 : 1,
+        'data-port="' + name + '"',
+      ) + label(mm(x), mm(rotation ? 83.5 : 7.5), name, 18, name.startsWith('MAIN') ? cyan : white),
+  )
+  .join('');
 const summary =
-  rect(817, 26, 110, 78, '#030811', 7, 'stroke="#50555b" stroke-width="2" data-control="summary"') +
-  label(872, 53, 'M01', 23, cyan) +
-  label(872, 73, 'LINK OK', 14) +
-  label(872, 92, 'CUE TX', 13, green);
-const phones =
-  dot(871, 269, 21, paint('alloy')) +
-  dot(871, 269, 15, '#06080b') +
-  dot(871, 269, 8, '#010101', '#4b5057', 2) +
-  label(871, 312, 'MAIN', 15);
+  rect(
+    mm(screen.left),
+    mm(screen.top),
+    mm(screen.right - screen.left),
+    mm(screen.bottom - screen.top),
+    '#030811',
+    5,
+    'stroke="#50555b" stroke-width="2" data-control="summary"',
+  ) +
+  label(mm(screen.x), 86, 'M01', 20, cyan) +
+  label(mm(screen.x), 104, 'LINK OK', 13) +
+  label(mm(screen.x), 120, 'CUE TX', 12, green);
+const phones = g(
+  mm(monitor.x),
+  mm(monitor.y),
+  dot(0, 0, 20, paint('alloy')) +
+    dot(0, 0, 15, '#06080b') +
+    dot(0, 0, 8, '#010101', '#4b5057', 2) +
+    label(0, 42, 'MAIN', 15),
+  1,
+  'data-monitor="MAIN L/R"',
+);
 const front =
   casework(W, H) +
-  sockets(inputX, true) +
-  sockets(outputX, false) +
-  path('M742 21V323M1474 21V323M1606 21V323', cyan, 3) +
-  g(
-    801,
-    3,
-    summary +
-      status
-        .map(
-          (s, i) =>
-            led(837, 127 + 25 * i, [green, green, cyan, green, green][i]) +
-            label(855, 132 + 25 * i, s, 14, white, 'start'),
-        )
-        .join('') +
-      g(0, 0, phones, 1, 'data-monitor="MAIN L/R"'),
-  );
-// Nominal 466 × 76.2 mm mounting pattern. See the panel reference in PRODUCT-CONCEPT.md.
-const holeInset = (W + 2 * ear - 466 * 4) / 2,
-  mountY = [H / 2 - 76.2 * 2, H / 2 + 76.2 * 2];
+  sockets +
+  path(dividers.map((x) => 'M' + mm(x) + ' 21V332').join(''), cyan, 3) +
+  summary +
+  lamps
+    .map(
+      ({ x, y, name }, i) =>
+        led(mm(x), mm(y), [green, green, cyan, green, green][i]) +
+        label(mm(x) + 15, mm(y) + 5, name, 14, white, 'start'),
+    )
+    .join('') +
+  phones;
+const holeInset = mm((body.rack - body.slotsX) / 2),
+  mountY = [H / 2 - mm(body.slotsY) / 2, H / 2 + mm(body.slotsY) / 2];
 const ears = [-ear, W]
   .map((x, i) =>
     g(
@@ -252,23 +271,13 @@ const ears = [-ear, W]
     ),
   )
   .join('');
-const rearPorts = [
-  ['antenna', 96, 'WI-FI 1', 'WI-FI 1'],
-  ['usb', 316, 'USB-C', 'PC 3.0'],
-  ['host', 483, 'USB-A', 'HOST'],
-  ['jack', 682, 'CONTROL / LAN', 'CONTROL'],
-  ['link', 954, 'LINK A', 'LINK A'],
-  ['link', 1126, 'LINK B', 'LINK B'],
-  ['dc', 1358, 'DC IN', 'DC IN'],
-  ['rocker', 1495, 'POWER', 'POWER'],
-  ['antenna', 1667, 'WI-FI 2', 'WI-FI 2'],
-];
+const rearPorts = rearFeatures.map((p) => [p.shape, mm(p.x), p.name, p.title]);
 const rearX = Object.fromEntries(rearPorts.map(([, x, name]) => [name, x])),
-  rearY = 171;
+  rearY = mm(rearFeatures[0].y);
 const rear =
   casework(W, H) +
-  path('M216 61V287M817 61V287M1252 61V287M1585 61V287', '#464e57', 3) +
-  rect(624, 126, 116, 90, 'none', 7, 'stroke="#93eeca" stroke-width="3"') +
+  path('M216 61V287M790 61V287M1210 61V287M1540 61V287', '#464e57', 3) +
+  rect(rearX['CONTROL / LAN'] - 56.5, rearY - 44.5, 113, 89, 'none', 7, 'stroke="#93eeca" stroke-width="3"') +
   rearPorts
     .map(
       ([shape, x, name, title]) =>
@@ -276,25 +285,18 @@ const rear =
         label(x, 274, title, 21, shape === 'link' ? cyan : shape === 'jack' ? green : white),
     )
     .join('') +
-  rect(267, 38, 262, 54, '#080c10', 12) +
-  path('M288 65H326M470 65H508', cyan, 3) +
-  label(398, 72, 'MON TX', 20) +
-  label(682, 78, 'LAN', 20, green) +
-  label(1040, 78, 'EXPANSION', 20, cyan) +
-  label(1426, 78, 'POWER', 20);
-const vent =
-  casework(D, H) +
-  repeat(12, (i) => rect(137 + 32 * i, 65, 13, 214, '#040608', 6, 'stroke="#383c41" stroke-width="2"'));
+  rect(mm(tx.left), mm(tx.top), mm(tx.right - tx.left), mm(tx.bottom - tx.top), '#080c10', 10) +
+  path('M302 88H330M460 88H488', cyan, 3) +
+  label(mm(tx.x), 95, 'MON TX', 20, cyan) +
+  label(rearX['CONTROL / LAN'], 90, 'LAN', 20, green) +
+  label(1007.6, 90, 'EXPANSION', 20, cyan) +
+  label(1395.6, 90, 'POWER', 20);
+const wall = casework(D, H);
 const lid =
-  rect(0, 0, W, D, paint('top'), 18) +
-  [8, W - 14].map((x) => rect(x, 8, 6, D - 16, paint('alloy'), 2)).join('') +
-  [48, W - 48]
-    .map((x) =>
-      [40, D - 40]
-        .map((y) => rect(x - 24, y - 15, 48, 30, '#13161a', 10, 'stroke="#50565c" stroke-width="2"'))
-        .join(''),
-    )
-    .join('');
+  rect(0, 0, W, D, paint('top'), 5) +
+  [2, W - 14].map((x) => rect(x, 2, 12, D - 4, paint('edge'), 2)).join('') +
+  [mm(body.bracket / 2), D - mm(body.bracket / 2)].map((y) => rect(10, y, W - 20, 3, '#454a50')).join('');
+
 const core = paints + def('bolt', bolt),
   faces = core + def('combo', combo) + def('xlr', xlr) + def('front', front) + def('ears', ears),
   backs =
@@ -307,7 +309,7 @@ const core = paints + def('bolt', bolt),
     def('rocker', rocker) +
     def('antenna', antenna) +
     def('rear', rear),
-  sides = core + def('vent', vent);
+  sides = core + def('wall', wall);
 const all = faces + backs.slice(core.length) + sides.slice(core.length);
 const mounted = (x, y, k, id = 'front') => g(x + ear * k, y, use('ears') + use(id), k);
 const caption = (y, a, b) => ink(62, y, a, 27) + note(62, y + 43, b);
@@ -347,42 +349,36 @@ draw(
 draw(
   4,
   'enclosure',
-  'Mixer   /   Top',
+  'Hammond RMCS19038BK1   /   Top',
   1500,
-  836,
-  'Four shallow stacking pockets on a flat top. Front audio and rear equipment leads exit on opposite edges.',
-  g(143, 202, lid, 0.685) +
-    label(749, 163, 'REAR   /   USB, NETWORK, EXPANSION, ANTENNAS AND POWER', 21, sea) +
-    label(749, 695, 'FRONT   /   ALL ANALOG AUDIO', 21, sea) +
-    '<g transform="translate(104 427) rotate(-90)">' +
-    label(0, 0, 'VENTS', 17, sea) +
-    '</g>' +
-    '<g transform="translate(1390 427) rotate(90)">' +
-    label(0, 0, 'VENTS', 17, sea) +
-    '</g>' +
+  862,
+  'Unvented lid, with the front facing the viewer. Body dimensions exclude the removable flanges and connected equipment.',
+  g(267, 202, lid, 0.56) +
+    label(750, 162, 'REAR   /   EQUIPMENT CONNECTIONS', 21, sea) +
+    label(750, 711, 'FRONT   /   ALL ANALOG AUDIO', 21, sea) +
     note(
       62,
-      780,
-      '442 × 160 mm body. Leave space for plugs, cable bends and antenna movement beyond the outline.',
+      791,
+      '431.80 × 203.44 mm body. Add clearance for plugs, cable bends, fasteners and antenna movement.',
     ),
 );
 draw(
   5,
   'side',
-  'Mixer   /   Both side walls',
+  'Hammond RMCS19038BK1   /   Sides',
   1500,
   758,
-  'Matching side ventilation with no plugs protruding into the rack rails.',
+  'Unvented side profiles without the rack ears or feet. No side cables.',
   ink(63, 169, 'LEFT', 22, sea) +
     ink(787, 169, 'RIGHT', 22, sea) +
-    use('vent', 61, 204, 1.02) +
-    use('vent', 781, 204, 1.02) +
+    use('wall', 61, 204, 0.8) +
+    use('wall', 781, 204, 0.8) +
     label(709, 596, 'FRONT →', 18, muted, 'end') +
     ink(782, 596, '← FRONT', 18, muted) +
     caption(
       664,
       'Both sides stay clear of cables',
-      '160 mm proposed body depth. Verify airflow with the rack ears fitted and the adjacent units in place.',
+      '203.44 mm deep. The stock case is unvented. Test cooling in a populated rack.',
     ),
   sides,
 );
@@ -494,26 +490,28 @@ const plugOverlay = (xs, diameter) =>
 draw(
   7,
   'dimensions',
-  'Mixer   /   Fit study',
+  'Hammond RMCS19038BK1   /   Plug access',
   1840,
   1330,
-  '442 mm wide, 160 mm deep and 86 mm high before ears. Circles show the cable shells. All clearances are provisional.',
-  dim(142, 186, W * 0.88, '442 mm body') +
-    vertical(106, 220, H * 0.88, '86 mm') +
+  '431.80 mm wide, 203.44 mm deep and 88.34 mm high before ears. Circles show the cable shells. All clearances are provisional.',
+  dim(142, 186, W * 0.88, '431.80 mm body') +
+    vertical(106, 220, H * 0.88, '88.34 mm') +
     g(142, 220, use('front') + plugOverlay(inputX, 19) + plugOverlay(outputX, 19.2), 0.88) +
     ink(144, 588, '12 inputs   /   19 mm plug shells', 25) +
     ink(857, 588, '14 outputs   /   19.2 mm plug shells', 25) +
-    note(144, 633, '11 mm horizontal gap between shells.') +
-    note(857, 633, '10.8 mm horizontal gap between shells.') +
+    note(144, 633, '10 mm horizontal gap between shells.') +
+    note(857, 633, '9.8 mm horizontal gap between shells.') +
     rule(693, 1840) +
-    dim(125, 807, D, '160 mm depth') +
-    use('vent', 125, 839) +
+    dim(125, 807, D * 0.8, '203.44 mm depth') +
+    use('wall', 125, 839, 0.8) +
+    ink(125, 1192, '2U   /   88.90 mm rack allocation', 25, sea) +
+    note(125, 1235, 'The body leaves 0.56 mm in total.') +
     detail(
       886,
       795,
       'CENTRE SPACING',
-      '30 mm along each bank   ·   39 mm between rows',
-      'Leave 33 mm between banks and before the Main column.',
+      '29 mm along each bank   ·   34 mm between rows',
+      'Leave 31 mm between banks and before the Main column.',
     ) +
     detail(
       886,
@@ -595,19 +593,19 @@ draw(
   1650,
   680,
   'Mixer without ears and two receivers at the same scale. Widths 442 and 45 mm, heights 86 and 65 mm.',
-  dim(63, 194, W * 0.69, '442 mm without ears') +
+  dim(63, 194, W * 0.69, '431.80 mm without ears') +
     dim(1309, 194, 180 * 0.69, '45 mm') +
     dim(1453, 194, 180 * 0.69, '45 mm') +
     use('front', 63, 240, 0.69) +
     use('mini', 1309, 240 + (H - 260) * 0.69, 0.69) +
     use('pro', 1453, 240 + (H - 260) * 0.69, 0.69) +
     path('M56 480H1583', '#79838d', 2) +
-    label(665, 539, 'MIXER   /   86 mm HIGH', 21, sea) +
+    label(665, 539, 'MIXER   /   88.34 mm HIGH', 21, sea) +
     label(1441, 539, 'PACKS   /   65 mm HIGH', 18, sea) +
     note(
       64,
       620,
-      'Approximate dimensions. Rack ears, plugs, antennas and cable bends add to the installed size.',
+      'Receiver dimensions are targets. Rack ears, plugs, antennas and cable bends add to the installed size.',
     ),
   combined,
 );
@@ -938,7 +936,7 @@ const surface =
 const z = 0.43,
   sy = 192,
   sx = 1028,
-  rackStep = 88.9 * 4 * z;
+  rackStep = mm(2 * body.rackUnit) * z;
 const groupFaces = repeat(5, (i) => def('front' + (i + 2), front.replace('>M01<', '>M0' + (i + 2) + '<')));
 const faceId = (i) => (i ? 'front' + (i + 1) : 'front');
 const stack = repeat(6, (i) =>
@@ -1052,7 +1050,7 @@ draw(
     headset(656, 383, 0.34) +
     ribbon('M904 468v16H666v-39', dark, 4) +
     headset(544, 391, 0.34) +
-    ribbon('M505 352h16v99h32', dark, 4) +
+    ribbon('M495 350h26v101h32', dark, 4) +
     note(
       63,
       542,
@@ -1136,10 +1134,10 @@ draw(
     use('rear', 661, 769, 0.34) +
     center(960, 968, 'Master   /   rear panel') +
     g(1349, 681, laptop, 0.69) +
-    ribbon('M768 827H736V692H1289Q1305 692 1305 707V908H1324', '#875dba', 6) +
+    ribbon('M768 829H736V692H1289Q1305 692 1305 707V908H1324', '#875dba', 6) +
     center(1532, 970, 'USB 3.0   /   One DAW device') +
     g(72, 1060, surface, 0.46) +
-    ribbon('M474 1062V1016H625Q640 1016 640 1000V843H825V827', '#368270', 6) +
+    ribbon('M474 1062V1016H625Q640 1016 640 1000V843H823V829', '#368270', 6) +
     center(305, 1364, 'USB-A   /   Motorized faders') +
     ink(688, 1103, 'One mixer or a chain of up to six', 25) +
     repeat(
@@ -1176,8 +1174,8 @@ draw(
   'Eight motor faders and USB-A control with a compatible external surface. Motor feedback and software display the same changes.',
   g(65, 176, surface, 0.96) +
     use('rear', 1112, 242, 0.36) +
-    ribbon('M937 178V139H1321V304H1286', sea, 7) +
-    rect(1278, 299, 16, 10, dark, 3) +
+    ribbon('M937 178V139H1321V306H1283', sea, 7) +
+    rect(1275, 301, 16, 10, dark, 3) +
     ink(1137, 561, 'USB-A host   /   control and feedback', 25, sea) +
     note(1137, 607, 'A matching surface can also use CONTROL over LAN.') +
     ink(1137, 678, 'One set of settings', 25, sea) +
@@ -1202,7 +1200,7 @@ draw(
 );
 
 // Two A4 sheets share a strip of the same full-scale front and rear artwork.
-// Align the crosses at 217 mm on the body, between AUX 1 and AUX 2.
+// Align the crosses at 217.4 mm on the body, between AUX 1 and AUX 2.
 const fullSize = (file, title, content, art) =>
   render(
     file,
@@ -1224,7 +1222,7 @@ const fullSize = (file, title, content, art) =>
     art,
   );
 const tileWidth = 1044,
-  trimX = 217 * 4;
+  trimX = mm((columns[6] + columns[7]) / 2);
 function panelTile(right) {
   const origin = right ? W + ear - tileWidth : -ear;
   const cross = 72 + trimX - origin;
@@ -1250,7 +1248,7 @@ function panelTile(right) {
     right
       ? '2   /   Right ends    ·    Trim at crosses and overlay sheet 1'
       : '1   /   Left ends    ·    Align crosses with sheet 2',
-    window(79, use('ears') + use('front')) + window(434, use('rear')) + align(65) + align(792),
+    window(74, use('ears') + use('front')) + window(430, use('rear')) + align(62) + align(796),
     faces + backs.slice(core.length),
   );
 }
@@ -1259,16 +1257,12 @@ panelTile(true);
 fullSize(
   'print-sides',
   '3   /   Side walls and receiver faces',
-  use('vent', 72, 79) +
-    use('vent', 72, 434) +
-    use('mini', 735, 116) +
-    use('pro', 954, 116) +
-    use('clip', 735, 466) +
-    use('rxSide', 961, 466) +
-    ink(756, 421, 'FRONT', 15) +
-    ink(972, 421, 'FRONT', 15) +
-    ink(767, 754, 'BACK', 15) +
-    ink(970, 754, 'SIDE', 15),
+  use('wall', 72, 74) +
+    use('wall', 72, 430) +
+    use('mini', 922, 94) +
+    use('pro', 922, 460) +
+    ink(924, 398, 'MINIMAL', 15) +
+    ink(924, 757, 'ADVANCED', 15),
   sides + rx.slice(paints.length),
 );
 
@@ -1284,7 +1278,7 @@ assert.equal((jumpers.match(/data-cable=/g) || []).length, 5);
 const screws = [holeInset, W + 2 * ear - holeInset]
   .map((x) => mountY.map((y) => use('bolt', x, y, 2.35)).join(''))
   .join('');
-const gear = rect(-14, -6, 1958, 356, '#090c10', 8) + g(ear, 0, use('ears') + use('front')) + screws;
+const gear = rect(-14, -6, 1958, H + 12, '#090c10', 8) + g(ear, 0, use('ears') + use('front')) + screws;
 draw(
   23,
   'rack',
@@ -1310,12 +1304,18 @@ draw(
           .filter((q) => q[2] !== 'POWER')
           .map(([, x]) => path('M' + (ear + W - x) + ' 0v-103', muted, 14))
           .join('') +
-        label(960, 334, '442 × 160 mm', 46, white),
-      0.43,
+        label(965, 410, '431.80 × 203.44 mm', 46, white),
+      0.395,
     ) +
-    label(479, 647, 'REAR    /    EQUIPMENT LEADS', 19, sea) +
-    label(479, 1095, 'FRONT    /    STAGE AUDIO', 19, sea) +
-    detail(954, 689, '2U TARGET', '86 mm body height', 'Check rack rails and fixing clearances.') +
+    label(446, 647, 'REAR    /    EQUIPMENT LEADS', 19, sea) +
+    label(446, 1130, 'FRONT    /    STAGE AUDIO', 19, sea) +
+    detail(
+      954,
+      689,
+      '2U   /   RMCS19038BK1',
+      '88.34 mm body height',
+      'Check rack rails and fixing clearances.',
+    ) +
     detail(
       954,
       851,
@@ -1413,4 +1413,124 @@ draw(
       908,
       'The extra MAIN listening jack mirrors the stereo mains. Active channels and independent mixes remain unverified.',
     ),
+);
+
+// Packaging drawing. The rear terminal envelopes are asymmetric about the socket axes.
+const zoneColors = ['#146c59', '#205c94', '#714992', '#3a4e5a'];
+const reserve = (p, c) => rect(p.left, p.top, p.right - p.left, p.bottom - p.top, c, 1);
+const facePlan =
+  rect(0, 0, body.width, body.height, '#cbd5df', 1) +
+  rect(limits.left, limits.top, limits.right - limits.left, body.opening, '#f9fbfc') +
+  analog
+    .map((p, i) => {
+      const k = i % 13,
+        c = zoneColors[k < 6 ? 0 : k < 12 ? 1 : 2];
+      return (
+        reserve(p, c) +
+        dot(p.x, p.y, 9.65, 'none', '#ffffff85', 0.36) +
+        label(p.x, p.y + 1.7, k === 12 ? p.name.at(-1) : p.name.split(' ')[1], 5, white, 'middle', 700, 0)
+      );
+    })
+    .join('') +
+  reserve(screen, dark) +
+  lamps.map((p) => reserve(p, dark)).join('') +
+  dot(monitor.x, monitor.y, 5, dark) +
+  columns.map((x) => label(x, 8.8, x.toFixed(1), 4.9, dark, 'middle', 700, 0)).join('') +
+  label(screen.x, 26, '24 × 16', 4.3, white, 'middle', 700, 0) +
+  label(99.4, 84.5, 'INPUTS', 5.2, zoneColors[0]) +
+  label(275.4, 84.5, 'AUX', 5.2, zoneColors[1]) +
+  label(columns[12], 84.5, 'MAIN', 5.2, zoneColors[2]) +
+  label(410, 84.5, 'STATUS', 4.4, dark);
+const profileScale = 5.4;
+const section = g(
+  151,
+  737,
+  rect(0, 0, 70, body.height, '#d0d9e1', 1) +
+    rect(0, limits.top, 70, body.opening, white) +
+    [0, 13]
+      .map((i, k) => {
+        const p = analog[i],
+          end = k ? p.top : p.bottom;
+        return (
+          rect(8, p.top, 48, p.bottom - p.top, zoneColors[0], 1) +
+          rect(8, k ? end : end - 3.5, 48, 3.5, '#ffbd65') +
+          path('M4 ' + p.y + 'H65', '#8ca4b2', 0.28, 'none', 'stroke-dasharray="1.6 1.1"') +
+          label(32, p.y - 2.3, k ? 'LOWER  /  180°' : 'UPPER  /  0°', 3.3, white, 'middle', 700, 0)
+        );
+      })
+      .join('') +
+    label(35, 8.2, 'TOP BRACKET', 3.3, muted, 'middle', 700, 0) +
+    label(35, 83.1, 'BOTTOM BRACKET', 3.3, muted, 'middle', 700, 0),
+  profileScale,
+);
+const zBar = (x, y) => {
+  const scale = 3.32;
+  return (
+    dim(x, y - 28, body.insideDepth * scale, '198.92 inside depth') +
+    depthZones
+      .map((d, i) => {
+        const a = x + depthZones.slice(0, i).reduce((a, b) => a + b, 0) * scale,
+          w = d * scale;
+        return (
+          rect(a, y, w, 154, [zoneColors[0], dark, zoneColors[1]][i]) +
+          label(a + w / 2, y + 65, ['FRONT', 'CENTRE', 'REAR'][i], 19, white) +
+          label(a + w / 2, y + 104, Number(d.toFixed(2)).toString(), 26, white)
+        );
+      })
+      .join('') +
+    [0, body.insideDepth - body.bracket]
+      .map(
+        (t) =>
+          rect(x + t * scale, y, body.bracket * scale, 12, gold) +
+          rect(x + t * scale, y + 142, body.bracket * scale, 12, gold),
+      )
+      .join('') +
+    dim(
+      x + body.bracket * scale,
+      y + 60 + 154,
+      (body.insideDepth - 2 * body.bracket) * scale,
+      '164.00 between bracket lines',
+    )
+  );
+};
+draw(
+  26,
+  'chassis',
+  'Hammond RMCS19038BK1    /    19-inch, 2U',
+  1680,
+  1410,
+  'All dimensions in millimetres. Front axes in two rows and thirteen columns. The 59.60 mm stack fits between brackets by 1.085 mm per edge before tolerances. Depth zones are design reservations.',
+  ink(64, 160, 'FRONT    /    431.80 wide × 88.34 high', 26, sea) +
+    label(1615, 160, 'X from left body edge    ·    Y from top    ·    mm', 21, muted, 'end') +
+    g(135, 208, facePlan, 3.28) +
+    rows.map((y) => label(114, 208 + y * 3.28 + 7, y.toFixed(2), 19, muted, 'end')).join('') +
+    note(
+      136,
+      557,
+      '29 mm between adjacent centres    ·    31 mm between banks    ·    34 mm between rows    ·    Rack ears omitted',
+      22,
+    ) +
+    rule(613, 1680) +
+    ink(64, 677, 'VERTICAL CLEARANCE    /    Behind the face', 25, sea) +
+    section +
+    vertical(114, 737 + limits.top * profileScale, body.opening * profileScale, '61.77 opening') +
+    ink(563, 811, '1.085 mm', 25) +
+    note(563, 845, 'to upper bracket', 19) +
+    ink(563, 969, '2.00 mm', 25) +
+    note(563, 1003, 'between terminals', 19) +
+    ink(563, 1130, '1.085 mm', 25) +
+    note(563, 1164, 'to lower bracket', 19) +
+    ink(882, 677, 'DEPTH    /    203.44 outside', 25, sea) +
+    zBar(882, 828) +
+    note(882, 1129, 'Reserve 35 mm behind the front and 45 mm at the rear.', 21) +
+    note(882, 1168, 'Gold marks the brackets at the top and bottom edges.', 21) +
+    rule(1261, 1680) +
+    ink(
+      64,
+      1321,
+      'Layout limits only. Check actual brackets, fasteners, latches and terminals before cutting.',
+      24,
+    ) +
+    note(64, 1363, 'Hammond drawing RMCS19038, details A and D   /   Nominal dimensions   /   ADR-008', 20),
+  '',
 );

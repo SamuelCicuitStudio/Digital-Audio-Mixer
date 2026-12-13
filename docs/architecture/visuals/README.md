@@ -1,18 +1,19 @@
 # Mixer and receiver gallery
 
-[Product guide](../PRODUCT-CONCEPT.md) · [Rack installation](23-installed.png) · [Print mock-up](mockup-a4.pdf) · [Earlier drawings](../PRODUCT-CONCEPT.md#earlier-drawings) · [Session S008](../../progress/SESSION-LOG.md#s008)
+[Product guide](../PRODUCT-CONCEPT.md) · [Rack installation](23-rack.svg) · [Print mock-up](mockup-a4.pdf) · [Earlier drawings](../PRODUCT-CONCEPT.md#earlier-drawings) · [Session S009](../../progress/SESSION-LOG.md#s009)
 
-![Proposed compact mixer and both receiver versions](14-family.png)
+[![2U Hammond chassis layout and depth allocation](26-chassis.svg)](../../decisions/ADR-008.md)
 
 ## Mixer
 
 | View | What to check |
 | --- | --- |
-| [Front render](01-hero.png) · [Front drawing](02-front.svg) | Twelve female combos, twelve male AUX, two male mains, status display and fixed MAIN headphone jack |
-| [Rear render](03-equipment.png) · [Rear drawing](03-rear.svg) | USB, control, expansion, Wi-Fi, monitor transmitter window and power |
-| [Top](04-enclosure.svg) · [Both sides](05-side.svg) | Locating pockets and clear vented walls |
+| [Chassis dimensions](26-chassis.svg) · [Feature coordinates](panel-centres.csv) | 431.80 × 88.34 × 203.44 mm body, bracket clearance and internal depth zones |
+| [Front drawing](02-front.svg) | Twelve female combos, twelve male AUX, two male mains, status display and fixed MAIN headphone jack |
+| [Rear drawing](03-rear.svg) | USB, control, expansion, Wi-Fi, monitor transmitter window and power |
+| [Top](04-enclosure.svg) · [Both sides](05-side.svg) | Plain stock lid and unvented walls |
 | [Connector key](06-connectors.svg) · [Dimensions](07-dimensions.svg) | Plug spacing and labels |
-| [Rack render](23-installed.png) · [Rack ears and cable routing](23-rack.svg) | Removable ears, 2U target and no side cables |
+| [Rack ears and cable routing](23-rack.svg) | Removable ears, 2U chassis and no side cables |
 | [Maximum stack](16-stack.svg) · [Physical totals](25-scale.svg) | Six modules including master, five jumpers and one USB device |
 | [End master](20-daisy.svg) · [Middle master](21-middle.svg) | Computer connection on two-, three- and six-box examples |
 | [Active channel examples](19-allocation.svg) · [Motorized surface](22-surface.svg) | App state and an external eight-fader surface |
@@ -24,7 +25,7 @@
 | [Receiver pair](08-receiver-hero.png) · [Fronts](08-receivers.svg) | Screen-free and small display versions |
 | [Back and edges](09-receiver-views.svg) · [Dimensions](10-receiver-dimensions.svg) | Clip, side wheel, power, headphone and charging ports |
 | [Hand](11-hand.png) · [Belt](12-belt.png) | Illustrative wearable scale |
-| [Common scale](13-comparison.svg) · [Product family](14-family.png) | Compare front elevations and appearance |
+| [Common scale](13-comparison.svg) | Compare front elevations and appearance |
 | [Engineer at work](15-engineer.png) · [Listening paths](17-listening.svg) | Mixer jack, phone and PC carry Main L/R. Only the receiver plays an app-selected cue. |
 | [Show setup](18-ecosystem.svg) · [Range selection](24-range.svg) | Choose a source in the app. Match the wireless range on the receiver. |
 
@@ -32,13 +33,17 @@
 
 ## Rebuild and print
 
-Run `node docs/architecture/visuals/build.mjs` from the project root. The [generator](build.mjs) uses Node.js built-ins and emits 23 self-contained SVG files with native text and shapes. Edit shared definitions in the generator before rebuilding. It leaves photos, archives and the PDF unchanged.
+Run `node docs/architecture/visuals/build.mjs` from the project root. The [generator](build.mjs) uses Node.js built-ins to check the [chassis geometry](chassis.mjs) and write 24 self-contained SVGs and a [CSV of feature positions](panel-centres.csv). Edit dimensions and reservations in the geometry file, then update the captions and [decision record](../../decisions/ADR-008.md) together. It leaves photos, archives and the PDF unchanged.
 
 The [A4 mock-up](mockup-a4.pdf) has three landscape sheets. Export [left ends](print-panels.svg), [right ends](print-right.svg) and [sides and receivers](print-sides.svg) at 100% with zero page margins and no headers or footers. The PDF uses Chromium print output. Verify all three 50 mm bars. Cut sheet 2 along the crosses and overlay it on sheet 1 as described in the [fit procedure](../PRODUCT-CONCEPT.md#fit-check).
 
+## Earlier mixer renders
+
+The S008 [family](14-family.png), [front](01-hero.png), [rear](03-equipment.png) and [rack installation](23-installed.png) show the earlier styling. The case dimensions, rack ears and row orientation have since changed. Use the [Hammond layout](26-chassis.svg) for fit checks.
+
 ## Render prompts
 
-The eight published PNGs are AI-generated industrial design concepts made with built-in image generation. Use the vector drawings to read labels, measure approximate scale or count ports. The studio and venue scenes illustrate appearance. The [previous prompt record](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/8ea26e7421b3dd84af3e1fa4041f3dbdc69f1d93e445aa2c94c69550e10ba5ec/docs/architecture/visuals/README.md#render-prompts) covers the unchanged receiver, hand, belt and engineer images. The four new renders use built-in image generation and these prompts.
+The eight published PNGs are AI-generated industrial design concepts made with built-in image generation. Use the vector drawings to read labels, measure approximate scale or count ports. The studio and venue scenes illustrate appearance. The [previous prompt record](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/8ea26e7421b3dd84af3e1fa4041f3dbdc69f1d93e445aa2c94c69550e10ba5ec/docs/architecture/visuals/README.md#render-prompts) covers the unchanged receiver, hand, belt and engineer images. The four S008 renders use built-in image generation and these prompts.
 
 <details>
 <summary>Front of the 2U mixer</summary>

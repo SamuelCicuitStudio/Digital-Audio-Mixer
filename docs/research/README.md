@@ -13,10 +13,10 @@ This index links to research as it begins. Candidate parts are leads to verify a
 | R07 | Clock and synchronization | Audio oscillator, fanout, jitter, reset, framing, USB async feedback, independent network clock, optional ASRC/PTP | OPEN |
 | R08 | [Power, EMI and PCB](POWER.md) | Compare internal and external supplies. Complete the load budget, analog rails, sequencing, chassis and shielding, return paths, USB3 RF interaction and thermal review. | IN PROGRESS — phantom load estimate |
 | R09 | Remote audio and UI | Main-only phone and computer playback, app-assigned receiver cues, controller feedback, per-client state, headphone safety and authentication | OPEN |
-| R10 | Industrial design and mechanical integration | Check the [panel study](../architecture/PRODUCT-CONCEPT.md#one-box-in-two-setups) for carry weight, rack and freestanding use, cable access, board mounting, cooling, manufacturing processes and service access. | OPEN |
+| R10 | [Industrial design and mechanical integration](../decisions/ADR-008.md) | Confirm the 61.77 mm bracket opening, terminal and fastener clearances, carry weight, board mounting, panel strength, cooling and service access in the 2U case. | IN PROGRESS — manufacturer drawings and nominal space allocation |
 | R11 | Complete product release | Identify editable formats, build tools, programming steps and third-party dependencies. Check redistribution rights and whether a reader can reproduce the build using public inputs. | OPEN |
 | R12 | [Linked mixer audio and control](../architecture/LINKED-MIXERS.md) | Compare signaling for the dedicated audio links, synchronization, hop delay, master USB aggregation and separate PC Ethernet audio options. Check host licensing, grouping, link capacity and loss recovery. | IN PROGRESS — example payload and reference checks |
-| R13 | [Receiver and rack ergonomics](../architecture/PRODUCT-CONCEPT.md#fit-check) | Test actual cable shells and latches, front cable bundles, rear plug clearance, clip retention and source readout. Compare range feedback with and without a display. | IN PROGRESS — drawings and mock-up sheets only |
+| R13 | [Receiver and rack ergonomics](../architecture/PRODUCT-CONCEPT.md#fit-check) | Check both row orientations with actual cable shells, latches, front cable bundles, rear plug clearance, clip retention and source readout. Compare range feedback with and without a display. | IN PROGRESS — drawings and mock-up sheets only |
 
 ## Required structure for each research report
 

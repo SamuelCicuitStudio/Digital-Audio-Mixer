@@ -2,19 +2,21 @@
 
 [Mixer overview](../../README.md) · [Handbook](../README.md) · [Roadmap](../ROADMAP.md) · [Development log](SESSION-LOG.md)
 
-**13 December 2026 · Product concept · [S008](SESSION-LOG.md#s008)**
+**13 December 2026 · Product concept · [S009](SESSION-LOG.md#s009)**
 
-[![Rack-mounted mixer concept](../architecture/visuals/23-installed.png)](../architecture/PRODUCT-CONCEPT.md)
+[![Mixer body, bracket clearance and space for each section](../architecture/visuals/26-chassis.svg)](../decisions/ADR-008.md)
 
 ## What changed
 
-All twelve female combo inputs, twelve male AUX outputs and two male Main outputs now face the engineer, alongside the summary screen and Main headphone jack. The [rear panel](../architecture/visuals/03-rear.svg) carries both USB ports, control LAN, both digital links, antennas and power. Both sides remain free of plugs. See the [product guide](../architecture/PRODUCT-CONCEPT.md), [gallery](../architecture/visuals/README.md) and [previous design report](S007-REPORT.md).
+The [first mechanical study](../decisions/ADR-008.md) uses the **Hammond RMCS19038BK1**, a 19-inch 2U aluminium chassis. The [panel coordinates](../architecture/visuals/panel-centres.csv) put 26 audio connectors in two front rows, 34 mm apart. The lower row rotates 180° to put both terminal fields near the centre. Equipment connections remain at the rear.
+
+The 43 feature reservations fit the nominal panel openings in the drawing. The tightest XLR-to-bracket gap is **1.085 mm** before tolerances. The [product guide](../architecture/PRODUCT-CONCEPT.md) and [gallery](../architecture/visuals/README.md) distinguish the current drawings from earlier styling renders.
 
 The mixer jack and phone or PC monitor playback always carry Main L/R. The app selects what each receiver hears. The pack’s arrows choose the wireless range. Neither receiver version selects the audio source locally.
 
 ## Next task
 
-Continue [T02](../ROADMAP.md#first-milestone) by assembling the [three A4 sheets](../architecture/visuals/mockup-a4.pdf) at actual size. Align sheets 1 and 2 at both crosses. Test the proposed 442 × 160 × 86 mm case with removable ears in a 19-inch rack. Run the [fit checks](../architecture/PRODUCT-CONCEPT.md#fit-check) with all sockets occupied and record any obstruction, loaded depth and cover clearance before freezing the design.
+Continue [T02 and T08](../ROADMAP.md#priority-feasibility-tasks) with the [three A4 sheets](../architecture/visuals/mockup-a4.pdf). Measure the actual bracket openings and screw positions, then test connector samples in both orientations before preparing cutouts. Follow [V11](../validation/TEST-PLAN.md#v11-mixer-fit) for the loaded rack and carry checks.
 
 ## Evidence still needed
 

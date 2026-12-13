@@ -19,7 +19,7 @@ The mixer must work for live sound reinforcement (front of house, FOH / façade)
 The following requirements originate from the project discussions. Their numeric performance limits and implementation details remain to be specified. See [requirements](docs/REQUIREMENTS.md) for the canonical numbered requirements.
 
 - Twelve dedicated female XLR/TRS combo inputs per unit, with digital preamp control, independent 48 V phantom and software input meters.
-- Lightweight enclosure for freestanding and rack use. The mass limit, rack height, mounting hardware and panel arrangement are open.
+- Lightweight enclosure for freestanding and rack use. Use the [2U Hammond chassis](docs/decisions/ADR-008.md) for layout. The finished mass limit and mounting verification remain open.
 - Twelve balanced male XLR AUX outputs plus MAIN L and MAIN R per unit. Keep local timing deterministic.
 - One USB-C SuperSpeed **device** port per module for multichannel computer audio, with Windows ASIO support. Verify the proposed 96 × 96 mode separately. Use a distinct USB-A host for a physical controller.
 - One Gigabit CONTROL / LAN jack and a dual-band hotspot with two external antenna connectors for offline access.
@@ -39,7 +39,7 @@ The following requirements originate from the project discussions. Their numeric
 | Software | Computer audio integration, remote control and monitoring | A channel selected in the application corresponds to the labeled physical input and the correct audio stream. |
 | Production and verification | Parts list, fabrication files, assembly and programming instructions, and test records | Each tested unit can be traced to the exact mechanical, electrical and software revisions used to build it. |
 
-All analog inputs, AUX and Main outputs and the Main headphone jack face the front. USB, LAN, expansion, antennas and power face the rear. The [enclosure study](docs/architecture/PRODUCT-CONCEPT.md#freestanding-and-rack-use) proposes a shallow 2U metal case with removable rack ears. Dimensions, finish and mounting details still need a physical check. The [verification plan](docs/validation/TEST-PLAN.md) includes checks for carry weight, mechanical fit and the assembled mixer.
+All analog inputs, AUX and Main outputs and the Main headphone jack face the front. USB, LAN, expansion, antennas and power face the rear. The [enclosure study](docs/architecture/PRODUCT-CONCEPT.md#freestanding-and-rack-use) uses the Hammond RMCS19038BK1 with removable rack ears. Verify loaded depth, cooling, panel stiffness and cable access on a physical sample. The [verification plan](docs/validation/TEST-PLAN.md) includes checks for carry weight, mechanical fit and the assembled mixer.
 
 ## 3. Architectural concept
 
