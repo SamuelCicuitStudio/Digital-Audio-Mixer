@@ -4,7 +4,7 @@
 **Owner:** Samuel Tshibangu  
 **Baseline:** 2026-12-13 / revision 0.1  
 **Project phase:** 00 — Concept and requirements  
-**Status:** Architecture exploration; no hardware implementation or validation established in this handoff.
+**Status:** Architecture exploration. See [current progress](docs/progress/STATUS.md) for the latest evidence.
 
 ## 1. What we are building
 
@@ -92,7 +92,7 @@ Latency measurements must state sampling rate, active filters, signal level/freq
 - Audio performance limits, cost, enclosure, PCB stackup, thermal design, certifications and production volume.
 - Optional storage, AES67, stage-box expansion, touchscreen and advanced DSP effects.
 
-No part number mentioned in the earlier conversation is a selected BOM item. Candidate research is tracked in [research](docs/research/README.md).
+The [research index](docs/research/README.md) lists candidate components. Component selection remains open.
 
 ## 6. Development sequence
 
@@ -108,10 +108,8 @@ Detailed gates are in [ROADMAP](docs/ROADMAP.md). The order is deliberate: do no
 
 ## 7. Where documentation belongs
 
-This charter explains **why and what**. It must not become a dumping ground for every data sheet, test or session transcript. [Documentation guide](docs/README.md) defines each document's purpose, ownership, status vocabulary and update rules. [Current status](docs/progress/STATUS.md) is the entry point for every work session. [Session log](docs/progress/SESSION-LOG.md) records historical starting and stopping points. [Decision register](docs/decisions/README.md) records architecture choices and their reasons. The current repository has not been inspected; merge this starter pack with existing files instead of blindly replacing them.
+The [engineering handbook](docs/README.md) connects each part of the mixer to its requirements, research, design decisions and tests. The [decision register](docs/decisions/README.md) tracks the choices that still need evidence and review.
 
-## 8. Current stopping point
+## 8. Following development
 
-We have established the product concept and identified the main technical risks. We have not verified the repository contents, finalized the requirements, completed source research, selected parts, written RTL, designed PCBs or performed measurements as part of this handoff. Earlier conversation calculations and candidate parts are research leads, not evidence of implementation.
-
-**Next action:** begin the requirements and feasibility phase from [STATUS.md](docs/progress/STATUS.md), audit existing repo files, then establish traceable research records and the latency and USB architecture budgets.
+See [current progress](docs/progress/STATUS.md) for the next engineering question, the [roadmap](docs/ROADMAP.md) for phase completion criteria and the [development log](docs/progress/SESSION-LOG.md) for the history of changes.

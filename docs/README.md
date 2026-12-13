@@ -1,12 +1,55 @@
-# Documentation guide
+# Engineering handbook
 
-The documentation is organized by purpose rather than by conversation. There is one canonical location for each type of information. New work should update the relevant technical document, then append a short session record.
+[Mixer overview](../README.md) · [Current progress](progress/STATUS.md) · [Roadmap](ROADMAP.md) · [Development log](progress/SESSION-LOG.md)
+
+## Read from the system down
+
+1. The [project charter](../PROJECT.md) describes the goals for live sound, multitrack recording and remote listening. The [requirements](REQUIREMENTS.md) distinguish confirmed goals from proposals.
+2. Start at the [system diagram](../PROJECT.md#3-architectural-concept), then follow each connection in the [subsystem and interface descriptions](architecture/SYSTEM.md).
+3. The [latency budget](architecture/LATENCY-BUDGET.md) breaks down the time spent in conversion, transport and processing. The [USB calculation](architecture/LATENCY-BUDGET.md#usb-payload-separate-path) covers a different signal path.
+4. Use the [research index](research/README.md) to find the question under investigation, the [decision register](decisions/README.md) to see whether a choice has been made, and the [test plan](validation/TEST-PLAN.md) to see how it will be checked.
+
+## Find a subsystem
+
+The links below open short registers. Follow the identifiers across a row to trace a design question. A reserved decision number identifies an open topic. Test results will appear alongside the corresponding test IDs when measurements exist.
+
+| Subsystem | Requirements | Research | Planned decisions | Tests |
+| --- | --- | --- | --- | --- |
+| Microphone inputs and analog gain | [REQ-AUD-001, 002](REQUIREMENTS.md) | [R02](research/README.md) | [ADR-002](decisions/README.md) | [V01](validation/TEST-PLAN.md) |
+| Routing, processing and monitor mixes | [REQ-AUD-003, 004](REQUIREMENTS.md) | [R04](research/README.md) | [ADR-001, 003](decisions/README.md) | [V02](validation/TEST-PLAN.md) |
+| Conversion, latency and fault isolation | [REQ-LAT-001–003](REQUIREMENTS.md) | [R03, R04, R07](research/README.md) | [ADR-001, 002](decisions/README.md) | [V03, V04](validation/TEST-PLAN.md) |
+| USB audio and Windows ASIO | [REQ-USB-001–004](REQUIREMENTS.md) | [R05](research/README.md) | [ADR-004](decisions/README.md) | [V05, V06](validation/TEST-PLAN.md) |
+| Ethernet, Wi-Fi and control | [REQ-NET-001–003](REQUIREMENTS.md) | [R06](research/README.md) | [ADR-005](decisions/README.md) | [V07](validation/TEST-PLAN.md) |
+| Phone and computer listening | [REQ-MON-001–003](REQUIREMENTS.md) | [R09](research/README.md) | [ADR-006](decisions/README.md) | [V08](validation/TEST-PLAN.md) |
+| Power, clocks and circuit boards | [REQ-HW-001, 002](REQUIREMENTS.md) | [R07, R08](research/README.md) | [ADR-007](decisions/README.md) | [V09, V10](validation/TEST-PLAN.md) |
+
+### Has the mixer achieved 250 µs of latency?
+
+No measurement is available yet. [REQ-LAT-002](REQUIREMENTS.md) proposes a limit of 250 µs at 96 kHz from an analog input to a physical output. The [worked example](architecture/LATENCY-BUDGET.md#illustrative-budget-at-96-khz) adds up to 211.67 µs using assumed delays. [R03](research/README.md) calls for checking converter delays in specific operating modes. [V03](validation/TEST-PLAN.md) will measure the complete path under load. Listening on a phone has its own test, V08.
+
+## How the handbook grows
+
+Each subsystem chapter starts with the job it performs and the signals crossing its boundaries. It then links to the applicable requirements, calculations, alternatives, decision records, implementation files and verification evidence. Add a chapter when there is material to read. Until then, the table above leads to the open questions.
+
+Keep one version of each fact. For example, update the latency calculation in the budget and link to it from the converter chapter. Keep the dated history in the development log.
+
+## Publishing progress on GitHub
+
+The [repository home page](../README.md) introduces the product. This handbook provides the reading order. The [roadmap](ROADMAP.md) defines what completes each phase. The [status page](progress/STATUS.md) answers what changed and what comes next.
+
+For each meaningful update, revise the relevant technical page, check its links and evidence, then update the status page and append a dated [log entry](progress/SESSION-LOG.md). Publish these changes together so readers can follow a claim back to the revision that introduced it. Change the roadmap when a phase, dependency or completion criterion changes.
+
+Keep private correspondence, credentials, supplier quotes under restriction and unpublished design files out of the public history. Link to primary sources and cite the exact revision and page used.
+
+<details>
+<summary>Maintainer reference — file layout, terminology and update procedure</summary>
 
 ```text
 Digital-Audio-Mixer/
+├── README.md                          # Public overview and reading paths
 ├── PROJECT.md                         # Product vision and scope
 ├── docs/
-│   ├── README.md                      # This guide
+│   ├── README.md                      # Handbook index and update procedure
 │   ├── REQUIREMENTS.md                # Product requirements and measurable targets
 │   ├── ROADMAP.md                     # Phases, gates and dependencies
 │   ├── research/
@@ -32,24 +75,37 @@ Digital-Audio-Mixer/
 └── manufacturing/                   # Future fabrication/release packages
 ```
 
-The starter pack creates only the documents shown with filenames. Future implementation folders should be created when needed. Do not overwrite an existing README or reorganize existing files without reviewing them.
+The implementation directories above are planned. Create each when the first design files are ready.
 
-## Document lifecycle
+### Document lifecycle
 
-- **Requirements:** define externally observable behavior and acceptance conditions. Assign stable `REQ-*` IDs. Do not turn an unapproved idea into a requirement.
-- **Research:** keep evidence, alternatives, calculations, assumptions, datasheet revision/page/table references and unresolved questions. Use one report per topic with a source index. Only download material where permitted; avoid committing large copyrighted data sheets or restricted materials.
-- **Architecture:** describe how the current solution fits together, linking to requirements, research and decision records. Record versions and interface contracts. Do not silently change approved architecture.
-- **Decisions:** record each consequential choice in a numbered ADR, including rejected alternatives, rationale and consequences. Supersede rather than erase past decisions.
-- **Implementation:** keep design artifacts and module-specific README files next to the source. Do not store source code in status notes.
-- **Validation:** define tests before claiming success. Record test setup, firmware/RTL/PCB revision, conditions, raw results, pass/fail and limitations.
-- **Progress:** STATUS is the current snapshot; SESSION-LOG is append-only history. Git commits record exact file changes. Use links and commit hashes when available; never invent hashes.
+- Give **requirements** stable `REQ-*` IDs, observable behavior and acceptance conditions. Label proposals until approved.
+- Keep one **research report** per topic. Include a source index, document revisions, page and table references, alternatives, calculations, assumptions and unresolved questions. Respect download and redistribution restrictions.
+- Link the **architecture** to requirements, research, interface versions and decision records. Document changes to approved designs.
+- Use the [architecture decision template](decisions/ADR-TEMPLATE.md) to record significant choices, rejected alternatives, reasons and consequences. Keep earlier records and link their replacements.
+- Keep **implementation files** and module documentation together. Link to them from status notes.
+- Define **verification tests** before claiming success. Record setup, hardware and software revisions, conditions, raw results, pass or fail and limitations.
+- Record **progress** in the current snapshot and append to the historical log. Use verified Git revisions to identify changes.
 
-## Status terms
+### Status terms
 
-`CONFIRMED` = explicitly requested or approved product direction; `PROPOSED` = not yet approved; `OPEN` = question unresolved; `IN PROGRESS` = work actually underway; `BLOCKED` = named dependency prevents further progress; `VERIFIED` = supported by cited evidence or completed test as appropriate; `DONE` = acceptance criteria met with linked evidence; `SUPERSEDED` = replaced by a named decision. A part being discussed is not a selected part. A plan being written is not a completed implementation.
+| Term | Meaning |
+| --- | --- |
+| CONFIRMED | Explicitly requested or approved product direction |
+| PROPOSED | Awaiting approval |
+| OPEN | Question unresolved |
+| IN PROGRESS | Work underway |
+| BLOCKED | A named dependency prevents progress |
+| VERIFIED | Supported by cited evidence or a completed test, as appropriate |
+| DONE | Acceptance criteria met with linked evidence |
+| SUPERSEDED | Replaced by a named decision |
 
-## Work session protocol
+Only record a part as selected after a decision. A written plan establishes intent. Implementation and verification require their own evidence.
 
-At the start: read PROJECT, this guide, STATUS and relevant requirements/ADRs. Inspect git status and existing files. State the session objective, starting point and expected outputs. At the end: update the technical records and evidence, update STATUS, append a SESSION-LOG entry with exact changes and next step, and record tests (including unrun tests). Preserve user edits and avoid committing secrets or unpublished documents. Commit only according to the owner's workflow and permissions.
+### Work session protocol
 
-A new conversation should begin with STATUS.md rather than replaying the entire history. The session log is the audit trail; the technical documents are the durable knowledge base.
+1. Start with [current progress](progress/STATUS.md), the charter, this guide and the relevant requirements and decisions. Check Git status and existing files. Identify the starting point, objective and expected outputs.
+2. Update technical records and evidence, refresh the status page and append a [session entry](progress/SESSION-TEMPLATE.md) with the exact changes, tests run or outstanding and next action.
+3. Preserve existing edits, keep secrets and unpublished material out of commits and follow the owner's publication instructions.
+
+</details>

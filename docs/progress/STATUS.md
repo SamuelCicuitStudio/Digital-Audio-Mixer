@@ -1,39 +1,35 @@
-# Current project status — start here
+# Current progress
 
-**Updated:** 2026-12-13  
-**Current phase:** 00 → 01 (concept baseline to requirements/research)  
-**Latest session:** S000 — [Session log](SESSION-LOG.md)  
-**Hardware/RTL/software maturity:** unknown in local repo; no implementation or measurement established by this handoff.  
-**Git baseline:** not inspected; commit hash unknown.
+[Mixer overview](../../README.md) · [Engineering handbook](../README.md) · [Roadmap](../ROADMAP.md) · [Development log](SESSION-LOG.md)
 
-## Where we started
+**13 December 2026 · Concept and requirements · [Session S001](SESSION-LOG.md#s001)**
 
-The owner created the `Digital-Audio-Mixer` GitHub repository and defined an electronics project inspired by Behringer XR18. Discussion expanded the scope to FPGA streaming DSP, analog microphone circuitry, low-latency physical AUX/FOH, live phone/PC headphone monitoring, USB 3.0 with ASIO, Ethernet and a Wi-Fi hotspot.
+The [first public revision](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/commit/b8323841e30d53ea0604445d361b1f3baf2e54362f83bbd6ec4f7b1b42eb9c7c) records the product concept in 13 Markdown files. It contains no schematics, FPGA logic, firmware, application code or bench measurements.
 
-## Where we stopped
+## What changed
 
-The product direction and architecture options have been discussed. This documentation baseline captures those discussions. No component, complete latency budget, USB driver solution or processor partition is approved. There are no verified hardware tests in this handoff.
+The [handbook index](../README.md#find-a-subsystem) now connects each subsystem to its requirements, open research questions, pending decisions and planned tests. The [roadmap](../ROADMAP.md#first-milestone) now describes the first operating profile to specify.
+
+## What comes next
+
+Begin T02 by counting the microphone and line inputs needed for one show and the independent mixes required on stage. A stereo monitor mix uses two output channels. Counting mixes and physical outputs separately will make the hardware requirements clearer.
+
+The next step is to add processing channels, USB recording and playback counts, and remote listening to the same profile. The proposed 32×32 USB configuration does not determine how many physical inputs to build.
+
+## Engineering status
 
 | Area | State | Next evidence |
 |---|---|---|
-| Charter and docs | Drafted | Owner/repo review |
-| Product requirements | Initial baseline | Confirm I/O count, priorities and limits |
+| [Project charter](../../PROJECT.md) | Concept published | Owner review of the scope |
+| [Product requirements](../REQUIREMENTS.md) | Initial baseline | Confirm I/O count, priorities and limits |
 | Analog front end | Candidate concepts | Official source comparison, noise/headroom/fault analysis |
 | Local latency | Proposed targets and example budget | Verified converter modes and full-load scheduling |
 | FPGA | Leading concept | Workload/resource/timing model |
 | USB3 / ASIO | Requirement confirmed; implementation OPEN | Device role, endpoint, driver/license and feasibility prototype |
 | Ethernet / Wi-Fi AP | Requirement confirmed; architecture OPEN | Chipset/driver and topology checks |
 | Remote listening | Requirement confirmed; architecture OPEN | Tap routing, independent clients, transport and latency test |
-| KiCad / implementation / validation | Not established | Repo inspection then prototype gates |
-
-## Next session — S001
-
-1. Inspect local repo: git status, branches, README, file tree and existing work; do not overwrite user files.
-2. Merge the documentation baseline into the repo and update this status with actual findings.
-3. Resolve T02 requirements: physical microphone/line outputs and input counts, mono/stereo AUX count, internal channels, USB channel counts per sample rate, must-have vs optional features. Mark unconfirmed items proposed.
-4. Start R03 and R05 in parallel: low-delay converter/filter/TDM feasibility and true SuperSpeed USB/ASIO architecture. Collect primary-source evidence and document uncertainties.
-5. End with a concrete session log entry, changed files, evidence, actual test status and next action.
+| [Verification](../validation/TEST-PLAN.md) | V01–V10 have not run | Agree on operating conditions and acceptance limits |
 
 ## Risks and blockers
 
-Local repository content has not been inspected; actual files/progress may differ. Hardware and OS/driver support must be verified. Channel count, price target and release configuration are unspecified. Driver licensing, converter availability and FPGA timing are open technical risks. None has yet been shown to be an absolute blocker.
+Channel counts, cost and the first release configuration remain open. Converter delay, FPGA timing and Windows driver licensing could change the design. The first [research priorities](../research/README.md) are R03 (converter timing) and R05 (USB audio and ASIO).

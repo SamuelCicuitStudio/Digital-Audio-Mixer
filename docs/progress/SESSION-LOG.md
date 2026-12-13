@@ -21,3 +21,17 @@ Append one entry per substantial session. Never rewrite old entries to make prog
 **Next session:** S001; read STATUS.md, inspect actual repo, then begin requirement clarification and low-delay converter / USB feasibility research.
 
 **Commit:** Not available; no repository write performed.
+
+## S001
+
+**13 December 2026 — Repository review and public handbook plan**
+
+The [first commit](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/commit/b8323841e30d53ea0604445d361b1f3baf2e54362f83bbd6ec4f7b1b42eb9c7c) published the S000 concept after the handoff. The local and public `main` branches matched at `b832384` before this update. All 13 tracked files were Markdown. This completes the repository inspection in T01.
+
+The owner chose GitHub for public progress updates, with outside contributions deferred. The [repository overview](../../README.md) introduces the mixer. The [charter](../../PROJECT.md) points to the [handbook](../README.md) for navigation. The [roadmap](../ROADMAP.md) defines the first milestone, and [current progress](STATUS.md) records the outstanding engineering questions.
+
+Local Markdown checks reached all 14 documents from the overview and validated 100 internal links, including 10 section links. All 48 identifiers in the subsystem table matched their registers. The earlier session entry was preserved.
+
+This update covers documentation only. No components, operating limits or architecture decisions were approved. No hardware, firmware or FPGA tests ran.
+
+**Next session** — Begin [T02](../ROADMAP.md#first-milestone) with the physical inputs and stage monitor mixes for a single live show.
