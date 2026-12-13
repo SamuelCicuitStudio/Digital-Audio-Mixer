@@ -4,7 +4,7 @@
 
 ## Read from the system down
 
-1. The [project charter](../PROJECT.md) describes the goals for live sound, multitrack recording and remote listening. The [requirements](REQUIREMENTS.md) distinguish confirmed goals from proposals.
+1. The [project charter](../PROJECT.md#from-design-to-a-finished-unit) connects the physical design, electronics, firmware and applications to the finished mixer. The [requirements](REQUIREMENTS.md) distinguish confirmed goals from proposals.
 2. Start at the [system diagram](../PROJECT.md#3-architectural-concept), then follow each connection in the [subsystem and interface descriptions](architecture/SYSTEM.md).
 3. The [latency budget](architecture/LATENCY-BUDGET.md) breaks down the time spent in conversion, transport and processing. The [USB calculation](architecture/LATENCY-BUDGET.md#usb-payload-separate-path) covers a different signal path.
 4. Use the [research index](research/README.md) to find the question under investigation, the [decision register](decisions/README.md) to see whether a choice has been made, and the [test plan](validation/TEST-PLAN.md) to see how it will be checked.
@@ -22,6 +22,9 @@ The links below open short registers. Follow the identifiers across a row to tra
 | Ethernet, Wi-Fi and control | [REQ-NET-001–003](REQUIREMENTS.md) | [R06](research/README.md) | [ADR-005](decisions/README.md) | [V07](validation/TEST-PLAN.md) |
 | Phone and computer listening | [REQ-MON-001–003](REQUIREMENTS.md) | [R09](research/README.md) | [ADR-006](decisions/README.md) | [V08](validation/TEST-PLAN.md) |
 | Power, clocks and circuit boards | [REQ-HW-001, 002](REQUIREMENTS.md) | [R07, R08](research/README.md) | [ADR-007](decisions/README.md) | [V09, V10](validation/TEST-PLAN.md) |
+| Exterior shape, panel layout and enclosure | [REQ-MECH-001](REQUIREMENTS.md) | [R08, R10](research/README.md) | [ADR-008](decisions/README.md) | [V11](validation/TEST-PLAN.md) |
+| Assembled mixer and software integration | [REQ-SYS-001](REQUIREMENTS.md) | [R10, R11](research/README.md) | [ADR-008, 009](decisions/README.md) | [V12](validation/TEST-PLAN.md) |
+| Editable sources and product releases | [REQ-SRC-001](REQUIREMENTS.md) | [R11](research/README.md) | [ADR-009](decisions/README.md) | [V13](validation/TEST-PLAN.md) |
 
 ### Has the mixer achieved 250 µs of latency?
 
@@ -41,13 +44,16 @@ For each meaningful update, revise the relevant technical page, check its links 
 
 Keep private correspondence, credentials, supplier quotes under restriction and unpublished design files out of the public history. Link to primary sources and cite the exact revision and page used.
 
+For each product release, publish the editable originals alongside the outputs people can send to a fabricator or load onto a board. Identify the matching revisions, tools, third-party dependencies, license notices and verification results. Use the [license guide](../LICENSE) to match files to terms. Where a vendor component cannot be redistributed, document how to obtain it and flag any impact on the build.
+
 <details>
 <summary>Maintainer reference — file layout, terminology and update procedure</summary>
 
 ```text
 Digital-Audio-Mixer/
 ├── README.md                          # Public overview and reading paths
-├── LICENSE                            # CC BY-NC-SA 4.0 for original documentation and diagrams
+├── LICENSE                            # License guide by type of work
+├── LICENSES/                          # CERN-OHL-P 2.0, MIT and CC BY 4.0 texts
 ├── PROJECT.md                         # Product vision and scope
 ├── docs/
 │   ├── README.md                      # Handbook index and update procedure

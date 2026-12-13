@@ -8,7 +8,7 @@
 
 ## 1. What we are building
 
-Design an original professional digital audio mixer, inspired by the Behringer X AIR XR18, with expanded capabilities. This is an electronics engineering project: custom analog and digital circuitry, KiCad schematics and PCBs, FPGA logic, embedded firmware, computer audio drivers/integration and remote-control software. It is not merely a software mixer or a reproduction of a commercial schematic.
+The goal is a complete professional digital audio mixer, from the shape of the enclosure to the firmware running inside it. The Behringer X AIR XR18 is a reference for the use case. The project covers original industrial design, mechanical assemblies, analog and digital electronics, audio processing, embedded firmware, computer audio integration, control software, manufacturing and final testing.
 
 The mixer must work for live sound reinforcement (front of house, FOH / façade), physical auxiliary outputs for musicians' in-ear monitoring (IEM), multitrack computer recording and playback, and remote operation from a phone or computer. A distinctive feature is the ability for an engineer to select a microphone, channel processing stage or bus and hear that signal through the phone/PC headphones while adjusting the mixer, independently of the PA and musicians' mixes.
 
@@ -23,6 +23,19 @@ The following requirements originate from the project discussions. Their numeric
 - Live channel monitoring through phone/PC headphones, and access to channel status and processing controls.
 - FPGA-based real-time audio architecture is the leading approach to investigate. The exact division between FPGA, CPU, MCU and any dedicated USB controller is not locked.
 - KiCad is the hardware design environment.
+
+### From design to a finished unit
+
+| Area | Design work | How the pieces fit together |
+| --- | --- | --- |
+| Industrial design | Exterior form, proportions, panel layout, markings and finish | A musician or engineer can identify each connection and reach it with neighboring cables fitted. |
+| Mechanical design | Enclosure CAD, panel openings, mounting points, fasteners, tolerances and cooling | The boards, connectors and wiring fit the assembled enclosure and remain accessible for service. |
+| Electronics | Schematics, PCB layouts, power, clocks, converters and interconnects | Board outlines and connector locations agree with the mechanical drawings and the logical channel map. |
+| FPGA and firmware | Audio processing, board control, startup, updates and recovery | The correct programmable logic and firmware run on the intended board revision. The processing partition remains open. |
+| Software | Computer audio integration, remote control and monitoring | A channel selected in the application corresponds to the labeled physical input and the correct audio stream. |
+| Production and verification | Parts list, fabrication files, assembly and programming instructions, and test records | Each tested unit can be traced to the exact mechanical, electrical and software revisions used to build it. |
+
+These are design responsibilities. The exterior shape, dimensions, materials, mounting method and production process remain open. The [verification plan](docs/validation/TEST-PLAN.md) includes checks for mechanical fit and the assembled mixer.
 
 ## 3. Architectural concept
 
@@ -101,8 +114,8 @@ The [research index](docs/research/README.md) lists candidate components. Compon
 3. Select candidate hardware only after comparing data sheets, performance, resource budgets, availability, cost and licensing.
 4. Prototype analog input/output, FPGA processing, USB audio and network services independently.
 5. Integrate prototypes and stress-test concurrency, latency and failures.
-6. Design custom KiCad modules, build prototypes, measure performance and iterate.
-7. Validate complete system, manufacturing, enclosure and release readiness.
+6. Develop the enclosure and KiCad boards together. Check panel access, connector placement, assembly and thermal behavior on a physical prototype.
+7. Validate the complete mixer with the matching logic, firmware and software. Record the build revisions, production tests and service procedures.
 
 Detailed gates are in [ROADMAP](docs/ROADMAP.md). The order is deliberate: do not lock the main FPGA or PCB before the USB, converter and clocking feasibility questions are understood.
 

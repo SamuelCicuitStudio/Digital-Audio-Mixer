@@ -43,3 +43,13 @@ This update covers documentation only. No components, operating limits or archit
 The owner chose [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) for the original documentation and diagrams. The published handbook at `95272bd` had no license file. This update adds the [full license](../../LICENSE) and [reuse guidance with an example credit](../../README.md#license). The handbook index and progress page link to that guidance.
 
 The license file matched the official Creative Commons plain text byte for byte. Hardware design files, FPGA source, firmware and software remain outside this grant. No engineering requirements changed or hardware tests ran. The next task remains [T02](../ROADMAP.md#first-milestone).
+
+## S003
+
+**13 December 2026 — Complete product scope and permissive licenses**
+
+The owner confirmed that the project covers the entire finished mixer and requested open reuse. The [current license guide](../../LICENSE) supersedes the [S002 policy at revision 76c4692](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/76c4692be107c736e64fff03c3da927d7babd700c5bee42026ecc81359a1c142/README.md#license) for this revision. Original hardware and FPGA designs use CERN-OHL-P 2.0, original firmware and software use MIT, and the original handbook and illustrations use CC BY 4.0. Earlier grants remain valid for copies already received under those terms.
+
+The [charter](../../PROJECT.md#from-design-to-a-finished-unit), [requirements](../REQUIREMENTS.md), [roadmap](../ROADMAP.md) and [handbook](../README.md#find-a-subsystem) now cover mechanical design, integration and editable release sources. Research topics R10–R11 and decision records ADR-008–009 remain open. The [test plan](../validation/TEST-PLAN.md) adds V11–V13 for enclosure fit, operation of the assembled unit and rebuilding from published sources.
+
+The license texts matched the CERN and Creative Commons originals and the MIT template with the project's copyright notice. All 132 local links and 63 subsystem references passed validation. No physical design, fabrication files or code were released. No prototype tests ran. The next step is to define the live-show setup and installation constraints in T02.

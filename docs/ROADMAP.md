@@ -8,12 +8,12 @@ The concept is public. The next step is to agree on a minimum operating profile 
 |---|---|---|---|
 | 00 | Project origin and concept capture | Charter, initial requirements, status and research backlog recorded | Baseline published, owner review pending |
 | 01 | Requirements and reference research | Confirm priority features, performance targets and reference evidence; identify open constraints | NEXT |
-| 02 | Architecture and feasibility | Converter/latency budget, FPGA workload, USB/ASIO path and network architecture assessed; ADRs reviewed | OPEN |
+| 02 | Architecture and feasibility | Review enclosure and panel concepts alongside converter timing, FPGA workload, USB, networking and source availability | OPEN |
 | 03 | Independent subsystem prototypes | Analog, FPGA, USB and networking demonstrate defined critical functions with recorded measurements | OPEN |
 | 04 | Integrated engineering prototype | Simultaneous live mixing, USB and remote listen; clock/reset/fault isolation validated | OPEN |
-| 05 | Custom hardware design | Reviewed KiCad schematics, BOM, layout, SI/PI, thermal and manufacturing checks | OPEN |
-| 06 | Hardware bring-up and verification | Physical prototype passes agreed audio, latency, USB, network and safety tests | OPEN |
-| 07 | Product readiness | Enclosure, compliance, release documents, production testing, service/recovery workflow | OPEN |
+| 05 | Electronic and mechanical design | Review enclosure CAD, panels, board fit and cable access together with schematics, parts list, layout, signal and power integrity, cooling and manufacturability | OPEN |
+| 06 | Bring-up and verification | Assembled prototype passes mechanical fit, audio, latency, USB, network and safety tests with recorded firmware and software revisions | OPEN |
+| 07 | Product readiness | Verify compliance, production tests, service and recovery procedures, and a public release of matching editable sources, build instructions and notices | OPEN |
 
 ## First milestone
 
@@ -22,6 +22,7 @@ Start with a show in which the engineer mixes for the audience, provides indepen
 | Question for T02 | What to capture in the [requirements](REQUIREMENTS.md) |
 | --- | --- |
 | What plugs into the mixer? | Microphone and line input counts, including any shared connectors |
+| Where will the mixer sit during a show? | Mounting, available space, cable approach, label visibility, cooling and service access |
 | What does each musician hear? | Number of independent mono and stereo mixes, then the physical outputs needed for those mixes and the main speakers |
 | What must the engine process at once? | Active input channels, playback returns, mix buses and processing per channel |
 | What goes to and from the computer? | Separate capture and playback counts for each proposed sample rate and format |
@@ -38,6 +39,8 @@ This milestone is complete when one reviewed profile identifies the required min
 - T05 — Derive FPGA operations per frame, data rates, deadlines, numeric precision, memory and pin needs under worst-case load.
 - T06 — Compare processors and Wi-Fi modules for access point support. Prototype independent monitor streaming and reconnection.
 - T07 — Review clocks, power, reset behavior, failure handling and the physical separation of analog and digital circuits.
+- T08 — Compare panel and enclosure concepts against T02. Check the proposed connector layout with a full-size mock-up before fixing the board outlines.
+- T09 — Identify tools, dependencies and redistribution terms for each subsystem. Plan the [source and build check](validation/TEST-PLAN.md) before selecting dependencies that could prevent a public build.
 
 ## From requirements to prototypes
 

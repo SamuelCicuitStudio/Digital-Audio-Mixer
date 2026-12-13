@@ -13,6 +13,8 @@ The following topics are queued. Create a folder or report when research actuall
 | R07 | Clock and synchronization | Audio oscillator, fanout, jitter, reset, framing, USB async feedback, independent network clock, optional ASRC/PTP | OPEN |
 | R08 | Power, EMI and PCB | Low-noise analog rails, phantom 48 V, digital sequencing, chassis/shield, return paths, USB3 RF interaction, thermal and mechanical split | OPEN |
 | R09 | Remote audio and UI | Independent monitor bus, protocol, per-client state, latency, headphone safety, user authentication | OPEN |
+| R10 | Industrial design and mechanical integration | Compare exterior forms, panel arrangements, cable access, board mounting, cooling, manufacturing processes and service access for the intended installation. | OPEN |
+| R11 | Complete product release | Identify editable formats, build tools, programming steps and third-party dependencies. Check redistribution rights and whether a reader can reproduce the build using public inputs. | OPEN |
 
 ## Required structure for each research report
 
