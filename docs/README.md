@@ -24,7 +24,7 @@ The links below open short registers. Follow the identifiers across a row to tra
 | [Chained mixers and one PC interface](architecture/LINKED-MIXERS.md) | [REQ-LINK-001–003](REQUIREMENTS.md) | [R05, R06, R07, R12](research/README.md) | [ADR-010](decisions/README.md) | [V14, V15](validation/TEST-PLAN.md) |
 | Mixer jack, phone and computer listening | [REQ-MON-001–003](REQUIREMENTS.md) | [R09](research/README.md) | [ADR-006](decisions/README.md) | [V08](validation/TEST-PLAN.md) |
 | [Wearable receiver and range selection](architecture/visuals/24-range.svg) | [REQ-MON-002–005](REQUIREMENTS.md) | [R13](research/README.md) | [ADR-011](decisions/README.md) | [V16](validation/TEST-PLAN.md) |
-| External faders and app control | [REQ-CTRL-001](REQUIREMENTS.md) | [R09](research/README.md) | [ADR-006](decisions/README.md) | [V17](validation/TEST-PLAN.md) |
+| Direct USB control surfaces (deferred) | [REQ-CTRL-001](REQUIREMENTS.md) | [R09](research/README.md) | [ADR-006](decisions/README.md) | [V17](validation/TEST-PLAN.md) |
 | Power, clocks and circuit boards | [REQ-HW-001–003](REQUIREMENTS.md) | [R07, R08](research/README.md) | [ADR-007](decisions/README.md) | [V09, V10](validation/TEST-PLAN.md) |
 | [Compact chassis and rack tray](decisions/ADR-008.md) | [REQ-MECH-001–005](REQUIREMENTS.md) | [R08, R10](research/README.md) | [ADR-008](decisions/README.md) | [V11](validation/TEST-PLAN.md) |
 | Assembled mixer and software integration | [REQ-SYS-001](REQUIREMENTS.md) | [R10, R11](research/README.md) | [ADR-008, 009](decisions/README.md) | [V12](validation/TEST-PLAN.md) |
@@ -117,6 +117,7 @@ The implementation directories above are planned. Create each when the first des
 | BLOCKED | A named dependency prevents progress |
 | VERIFIED | Supported by cited evidence or a completed test, as appropriate |
 | DONE | Acceptance criteria met with linked evidence |
+| DEFERRED | Set aside for possible future review. No implementation or acceptance gate in this revision. |
 | SUPERSEDED | Replaced by a named decision |
 
 Only record a part as selected after a decision. A written plan establishes intent. Implementation and verification require their own evidence.

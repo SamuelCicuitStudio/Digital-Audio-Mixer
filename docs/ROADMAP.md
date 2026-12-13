@@ -39,7 +39,7 @@ This milestone is complete when one reviewed profile identifies the required min
 - T03 — Collect ADC and DAC filter and serial timing data from manufacturers. Calculate local latency across rates and modes.
 - T04 — Compare a dedicated SuperSpeed USB peripheral with a Linux USB gadget. Check driver compatibility, licensing and isochronous endpoint limits.
 - T05 — Derive FPGA operations per frame, data rates, deadlines, numeric precision, memory and pin needs under worst-case load.
-- T06 — Compare processors and Wi-Fi modules for access point support. Prototype independent monitor streaming and reconnection.
+- T06 — Test [separate Wi-Fi and RF monitor antennas](architecture/visuals/22-radio.svg) on a table and in a rack. Verify wired Ethernet control, hotspot access and independent receiver audio while USB-C streams to the PC.
 - T07 — Complete the [power budget and supply comparison](research/POWER.md). Review clocks, reset behavior, failure handling and the physical separation of analog and digital circuits.
 - T08 — Test the [compact UCS case](decisions/ADR-008.md) with the [print sheets](architecture/visuals/mockup-a4.pdf) and real connectors. Check panel grooves, tray retention, loaded depth, cooling and weight. Record V11 before releasing cutouts and V16 for receiver wear.
 - T09 — Identify tools, dependencies and redistribution terms for each subsystem. Plan the [source and build check](validation/TEST-PLAN.md) before selecting dependencies that could prevent a public build.

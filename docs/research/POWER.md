@@ -42,7 +42,7 @@ Keep phantom off for TRS, XLR line inputs and both output formats. Verify isolat
 
 ## What sets the adapter rating
 
-1. For the same show, inventory every [load group](../architecture/PRODUCT-CONCEPT.md#where-the-power-goes). Include the Gigabit control port, both expansion links, dual-band radio, dedicated monitor transmitter, USB host, summary display and Main headphone jack. Compare standalone, linked and master configurations. Record voltage, current under sustained load, startup and peak demand, efficiency and the source for each value. Keep unknowns open.
+1. For the same show, inventory every [load group](../architecture/PRODUCT-CONCEPT.md#where-the-power-goes). Include the Gigabit control port, both expansion links, dual-band hotspot, separate RF monitor transmitter, USB-C device interface, summary display and Main headphone jack. Compare standalone, linked and master configurations. Record voltage, current under sustained load, startup and peak demand, efficiency and the source for each value. Keep unknowns open.
 2. Refer each load to the DC inlet once. For a branch, divide its load power by the combined efficiency of the conversion stages feeding it. Sum simultaneous demands without counting intermediate rails twice. Account for cable loss and the lowest allowed input voltage.
 3. Check peak duration, startup behavior, ambient temperature, derating and required margin against candidate supplies. Measure the total with audio, USB and Wi-Fi running together. Compare idle and full load for noise, temperature and output transients.
 4. In [V09 and V11](../validation/TEST-PLAN.md), repeat the checks freestanding and in a populated rack. Use the results for [ADR-007 and ADR-008](../decisions/README.md).

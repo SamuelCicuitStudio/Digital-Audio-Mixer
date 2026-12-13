@@ -45,22 +45,34 @@ export const lamps = ['USB', 'LAN', 'SYNC', 'SYS', 'SIG'].map((n, i) =>
   feature('front', n, 210, 29 + i * 5.5, 4, 4),
 );
 export const monitor = feature('front', 'MAIN PHONES', 218, 64, 10, 10);
-export const tx = feature('rear', 'MON TX', 61, 57, 55, 10);
+// Viewed from the rear. The same centreline keeps all service leads easy to trace.
+// Antenna reservations cover the mounting hardware only. The whips move outside the case.
 export const rearFeatures = [
-  ['antenna', 16, 40, 'WI-FI 1', 'WI-FI 1', 12, 12],
-  ['usb', 44, 24, 'USB-C', 'PC 3.0', 16, 10],
-  ['host', 74, 24, 'USB-A', 'HOST', 20, 12],
-  ['jack', 112, 24, 'CONTROL / LAN', 'CONTROL', 29, 23],
-  ['link', 154, 24, 'LINK A', 'LINK A', 27, 31],
-  ['link', 192, 24, 'LINK B', 'LINK B', 27, 31],
-  ['antenna', 222, 40, 'WI-FI 2', 'WI-FI 2', 12, 12],
-  ['dc', 112, 57, 'DC IN', 'DC IN', 20, 20],
-  ['rocker', 154, 57, 'POWER', 'POWER', 18, 26],
-].map(([shape, x, y, name, title, w, h]) => ({ ...feature('rear', name, x, y, w, h), shape, title }));
-const items = [...analog, screen, ...lamps, monitor, ...rearFeatures, tx];
+  ['antenna', 16, 'WI-FI', 'HOTSPOT', 12, 12],
+  ['usb', 43, 'USB-C', 'TO PC', 16, 10],
+  ['jack', 72, 'ETHERNET', 'CONTROL', 29, 23],
+  ['link', 106, 'LINK A', '', 27, 31],
+  ['link', 138, 'LINK B', '', 27, 31],
+  ['dc', 169, 'DC IN', '', 20, 20],
+  ['rocker', 195, 'POWER', 'ON / OFF', 18, 26],
+  ['antenna', 222, 'RF TX', 'MONITOR', 12, 12],
+].map(([shape, x, name, legend, w, h]) => ({
+  ...feature('rear', name, x, body.height / 2, w, h),
+  shape,
+  legend,
+}));
+const items = [...analog, screen, ...lamps, monitor, ...rearFeatures];
 const close = (a, b) => assert.ok(Math.abs(a - b) < 1e-6, a + ' vs ' + b);
 export function panelSchedule() {
-  assert.equal(items.length, 31);
+  assert.equal(items.length, 29);
+  assert.deepEqual(
+    rearFeatures.map((p) => p.name),
+    ['WI-FI', 'USB-C', 'ETHERNET', 'LINK A', 'LINK B', 'DC IN', 'POWER', 'RF TX'],
+  );
+  assert.deepEqual(
+    rearFeatures.filter((p) => p.shape === 'antenna').map((p) => p.legend),
+    ['HOTSPOT', 'MONITOR'],
+  );
   assert.equal(new Set(items.map((p) => p.face + p.name)).size, items.length);
   close(
     depthZones.reduce((a, b) => a + b),

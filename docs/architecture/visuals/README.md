@@ -1,6 +1,6 @@
 # Mixer and receiver gallery
 
-[Product guide](../PRODUCT-CONCEPT.md) · [Rack installation](23-rack.svg) · [Print mock-up](mockup-a4.pdf) · [Earlier drawings](../PRODUCT-CONCEPT.md#earlier-drawings) · [Session S010](../../progress/SESSION-LOG.md#s010)
+[Product guide](../PRODUCT-CONCEPT.md) · [Rack installation](23-rack.svg) · [Print mock-up](mockup-a4.pdf) · [Earlier drawings](../PRODUCT-CONCEPT.md#earlier-drawings) · [Session S011](../../progress/SESSION-LOG.md#s011)
 
 [![Compact mixer, twelve sockets with a separate Main pair](01-compact.png)](02-front.svg)
 
@@ -10,13 +10,14 @@
 | --- | --- |
 | [Chassis dimensions](26-chassis.svg) · [Feature coordinates](panel-centres.csv) | 238 × 80 × 140 mm body, connector positions and depth allocation |
 | [Front drawing](02-front.svg) | Twelve NCJ6FA-H sockets in two rows of six, two fixed Main XLRs, summary display and PHONES |
-| [Rear render](03-compact-rear.png) · [Rear drawing](03-rear.svg) | USB, control, expansion, Wi-Fi, monitor transmitter window and power |
+| [Rear render](03-rear-antennas.png) · [Rear drawing](03-rear.svg) | Hotspot antenna, USB-C to PC, Ethernet control, LINK A and B, DC input, power switch and monitor antenna |
+| [Radio paths](22-radio.svg) | The app controls the mixer over Wi-Fi or Ethernet. The RF transmitter sends the selected mix to the receiver. |
 | [Top](04-enclosure.svg) · [Both sides](05-side.svg) | Plain stock lid and unvented walls |
 | [Connector key](06-connectors.svg) · [Dimensions](07-dimensions.svg) | [XLR or jack in either direction](../PRODUCT-CONCEPT.md#cables-for-the-ncj6fa-h), plug spacing and labels |
 | [Rack installation](23-rack.svg) | One compact module per 2U tray |
 | [Maximum stack](16-stack.svg) · [Physical totals](25-scale.svg) | Six modules including master, five jumpers and one USB device |
 | [End master](20-daisy.svg) · [Middle master](21-middle.svg) | Computer connection on two-, three- and six-box examples |
-| [Patch planner](../patch-planner.html) · [Direction examples](19-allocation.svg) · [Motorized surface](22-surface.svg) | App state and an external eight-fader surface |
+| [Patch planner](../patch-planner.html) · [Direction examples](19-allocation.svg) | Choose the direction and plug for each of the twelve sockets |
 
 ## Receiver and live use
 
@@ -35,9 +36,11 @@
 
 Run `node docs/architecture/visuals/build.mjs` from the project root. The [generator](build.mjs) uses Node.js built-ins to check the [chassis geometry](chassis.mjs) and write 24 self-contained SVGs and a [CSV of feature positions](panel-centres.csv). Edit dimensions and reservations in the geometry file, then update the captions and [decision record](../../decisions/ADR-008.md) together. It leaves photos, archives and the PDF unchanged.
 
-The [A4 mock-up](mockup-a4.pdf) includes [both panels](print-panels.svg), [sides and receivers](print-sides.svg) and the [footprint](print-plan.svg). Export the three SVGs in that order using Chromium, A4 landscape, zero margins, no headers and 100% scale. Check each 50 mm bar before the [fit procedure](../PRODUCT-CONCEPT.md#fit-check).
+The [A4 mock-up](mockup-a4.pdf) includes [both panels](print-panels.svg), [sides and receivers](print-sides.svg) and the [footprint](print-plan.svg). The rear template shows the antenna mounts with the antennas removed. Export the three SVGs in that order using Chromium, A4 landscape, zero margins, no headers and 100% scale. Check each 50 mm bar before the [fit procedure](../PRODUCT-CONCEPT.md#fit-check).
 
 ## Earlier mixer renders
+
+The [S010 rear render](../archive/03-compact-rear-s010.png) and [USB surface study](../archive/22-surface-s010.svg) show the previous USB host proposal. The [current rear](03-rear.svg) has one USB-C device port and separate antennas for the hotspot and monitor transmitter. The [S010 prompt record](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/4a9633548c256f44025395c8123304d19754831741dabb43047a1e0fdef8e3ec/docs/architecture/visuals/README.md#render-prompts) retains the earlier rear prompt.
 
 The S008 [family](14-family.png), [front](01-hero.png), [rear](03-equipment.png) and [rack installation](23-installed.png) show the earlier styling. Those images show retired fixed banks. Use the [compact layout](26-chassis.svg) for current fit checks.
 
@@ -73,25 +76,36 @@ No logo, no knobs, no sliders, no individual LEDs, no surrounding text.
 </details>
 
 <details>
-<summary>S010 compact rear render</summary>
+<summary>S011 rear render with antennas</summary>
 
-The reference was the [rear view](03-rear.svg) rasterized at 1100 pixels wide.
+The reference was the [rear drawing](03-rear.svg), rasterized at 1140 pixels wide.
 
 ```text
-Create a matching photorealistic industrial product photograph of the BACK panel of this compact digital mixer based on the supplied reference.
-Show only the dark black metal box with the exact port layout from the reference.
-Remove the surrounding poster, headings, footer, lines and background.
-A compact 238 mm wide, 80 mm high, 140 mm deep satin black fine powder coated aluminium enclosure on a light warm grey seamless studio tabletop with a soft shadow.
-Slightly elevated dead-on rear studio photograph, level straight onto rear with a small glimpse of flat black top, softbox reflections.
-Landscape framing with a narrow clean margin, professionally machined edges and photorealistic small panel details.
-Black rear panel is three times as wide as tall.
-Preserve the number, function, position and text of all connectors.
-On far left and far right at half height, two small gold threaded antenna fittings labelled "WI-FI 1" and "WI-FI 2".
-TOP ROW left to right exactly these five: small USB-C port with a narrow blue tongue labelled "PC 3.0", one horizontal USB-A port labelled "HOST", a rectangular RJ45 jack in thin green outline labelled "CONTROL" in green, then exactly TWO round rugged locking RJ45 sockets in black square flanges with fine cyan outlines, clearly labelled "LINK A" and "LINK B" in cyan.
-LOWER ROW: on the left a smooth horizontal black flush rectangular radio window with small cyan lettering "MON TX", in the middle one DC round inlet with gold centre pin labelled "DC IN", next right a small vertical black rocker switch with white I O symbols labelled "POWER".
-All text on the metal surface is small, precise, white unless specified.
-No analog audio connectors.
-No other ports, no attached antennas or cables, no rack ears, no logos, no text outside the device.
+Generate a photoreal industrial design product photograph of the BACK of the compact digital audio mixer in this attached drawing.
+Use the precise arrangement of the black device and its two mounted rod antennas as the design.
+Remove ALL surrounding infographic titles, captions, arrows, callouts, and lines.
+Only the product, clean light warm gray studio tabletop with a soft shadow.
+Matte black slightly textured powder-coated metal enclosure 238 mm wide by 80 mm high by 140 mm deep.
+The rear face is THREE times as wide as tall.
+Camera nearly head-on, centered and level, slightly elevated to show just a small sliver of the plain top.
+Landscape studio photograph, camera fills the frame with the entire product, narrow breathing room on all sides.
+Both antenna tips completely in frame.
+High-end pro sound hardware with large clear small print labels directly on the panel.
+Match the reference layout very precisely.
+Two mounted black articulated whip antennas angled slightly away from each other extending above the case.
+Each has a distinct collar color matching its lower port label.
+The antenna on the far LEFT has a lavender purple band and a purple ring around its connection with text "WI-FI" and "HOTSPOT" BELOW it.
+The antenna on far RIGHT has an amber orange band and ring with orange "RF TX" and "MONITOR" BELOW it.
+Between these antennas is ONE evenly spaced horizontal row of exactly SIX components.
+LEFT TO RIGHT between the two antennas: 1) exactly ONE small oval USB Type-C port with blue tongue, label "USB-C" above and "TO PC" below.
+2) exactly ONE standard rectangular RJ45 network socket with eight gold contacts and thin green outline, "ETHERNET" in green above, "CONTROL" below.
+3 and 4) Exactly TWO identical rugged metal locking network sockets with circular silver surrounds, rectangular RJ45 center opening each with eight gold contacts and black square flange with corner screws, fine cyan border, labelled "LINK A" and "LINK B" in cyan above, with a shared caption "MIXER CHAIN" in cyan underneath the pair.
+5) round DC barrel inlet labelled "DC IN" above.
+6) black I/O vertical rocker switch labelled "POWER" above, "ON / OFF" below.
+The two antennas at the ends and the six components between them are all on the same horizontal centre line.
+Preserve labels and color accents.
+Only the two visible antennas, no additional connectors or cables, absolutely no USB-A port, no audio connector, no window, no extra text.
+No logo.
 ```
 
 </details>

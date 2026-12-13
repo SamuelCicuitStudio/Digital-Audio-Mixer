@@ -8,8 +8,9 @@
 | Analog inputs | Balanced protection, phantom, low-noise programmable gain, ADC | Audio TDM/I2S, SPI/I2C control | Noise, headroom, group delay, fault protection |
 | Audio engine | Sample-stream processing, routing, mixing, meters, independent monitor and USB taps | Parallel serial audio, register bus, FIFOs | Fixed frame deadlines; local path never waits for external services |
 | Analog outputs | Assigned line sends plus separate Main L/R, DAC, reconstruction, balanced drivers and startup/shutdown mute | TDM/I2S | Low group delay, output levels, pop suppression |
-| USB subsystem | USB3 peripheral, bidirectional audio and clock feedback | GPIF/parallel, PCIe or other validated link | ASIO support, sustained throughput, independent buffering |
-| Network/application | Ethernet, Wi-Fi AP, control, metering, monitor streaming, optional storage | SPI or MMIO for control; TDM or DMA for audio | Offline operation, permissions, reconnect, no live-path backpressure |
+| USB subsystem | One USB-C device to the PC for USB3 audio in both directions and clock feedback | GPIF/parallel, PCIe or other validated link | ASIO support, sustained throughput, independent buffering |
+| Network/application | Wired Ethernet or Wi-Fi hotspot for control, metering, Main L/R playback and private cue selection, optional storage | SPI or MMIO for control; TDM or DMA for audio | Offline operation, permissions, reconnect, no live-path backpressure |
+| [Wireless monitor transmitter](visuals/22-radio.svg) | Send the selected audio directly to a receive-only pack through the dedicated RF TX antenna | Audio from the mixer and cue assignment from the app | Maintain receiver audio when phone playback stops. Check coexistence with Wi-Fi. |
 | [Linked mixers](LINKED-MIXERS.md) | Synchronized audio from multiple boxes, shared controls and one channel map for PC audio | Dedicated LINK A and LINK B, timing and audio forwarding, group USB endpoint on master | Isolate local mixing from stalled clients, bound inter-box delay and preserve channel identity on failure |
 | Supervisor | Optional separate watchdog, rail sequencing, phantom and fault handling | GPIO, SPI, I2C | Safe failure and recovery without resetting live core unnecessarily |
 | Clock/power | Common local audio reference, independent external clock crossings and power/reset domains | MCLK, BCLK, FS, reset, rails | No avoidable ASRC in local path, safe clock/reset ordering |
@@ -23,6 +24,8 @@ For each module and socket number, store the requested direction separately from
 A proposed local controller applies muted changes, checks phantom discharge and isolation, then acknowledges the new role to the app. An interrupted or conflicting request keeps the affected position muted until reconciled. An ordinary loss of remote control must leave the established live patch running. Verify the [changeover sequence](../validation/TEST-PLAN.md#v18-socket-direction) before permitting live changes. Simultaneous converter counts, routing resources, switching implementation and tolerances remain open.
 
 ## USB architecture alternatives
+
+All candidates must present one device port to a host computer. The current panel has no downstream USB connection. Test the mixer with the PC disconnected and the dedicated DC supply connected.
 
 A: FPGA + dedicated SuperSpeed bridge + network CPU. Independent USB service and potential predictable transfers; substantial custom firmware/driver validation and additional PCB complexity.
 

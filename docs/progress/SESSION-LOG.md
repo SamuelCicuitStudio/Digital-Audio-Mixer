@@ -145,3 +145,15 @@ Updated the [product guide](../architecture/PRODUCT-CONCEPT.md), [chassis study]
 The [offline planner](../architecture/patch-planner.html) was exercised across all 4,096 direction maps in a browser. The cable inventory also passed checks for both directions and both plug types at each of the twelve positions. These checks cover the planning interface only. No electrical, mechanical or real-time performance test has run.
 
 **Next session** — Test cable handling on the compact model under V11 and validate one physical role change under [V18](../validation/TEST-PLAN.md#v18-socket-direction).
+
+## S011
+
+**14 December 2026 — Separate hotspot and monitor antennas, USB-C to PC only**
+
+The owner clarified the [rear panel](../architecture/PRODUCT-CONCEPT.md#rear-panel). One Wi-Fi antenna serves the hotspot. A separate RF transmit antenna sends the app-selected audio to the receiver. The PC is the USB host. The mixer has one USB-C device port, Ethernet for control, two LINK ports for chaining, a DC inlet and an on/off switch. Direct USB peripherals and V17 are deferred.
+
+Replaced the [previous rear concept](../architecture/archive/03-compact-rear-s010.png) with a [new render](../architecture/visuals/03-rear-antennas.png), [labelled drawing](../architecture/visuals/03-rear.svg) and [radio paths](../architecture/visuals/22-radio.svg). Updated the handbook, power study, fit checks and [print sheets](../architecture/visuals/mockup-a4.pdf). The front patch remains unchanged.
+
+The panel model checks 29 nominal reservations across both faces. The [chassis study](../decisions/ADR-008.md) reserves space for the two antenna mounts only. Antenna motion, rack clearance, USB performance and simultaneous radio operation still need physical testing.
+
+**Next session** — Check the populated rear panel and both antennas on the tray under [V11](../validation/TEST-PLAN.md#v11-mixer-fit). Continue the single-socket test under [V18](../validation/TEST-PLAN.md#v18-socket-direction).

@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) · [All images and sources](visuals/README.md) · [Connections](#one-box-in-two-setups) · [Rack](#freestanding-and-rack-use) · [Receiver](#monitoring) · [Event example](#at-the-event) · [Linked mixers](LINKED-MIXERS.md)
 
-**External concept · S010.** A sound engineer can patch twelve analog sockets in any combination of inputs and outputs. Main L/R has its own pair of physical connectors. The starting layout uses six inputs, six line sends and both mains.
+**External concept · S011.** A sound engineer can patch twelve analog sockets in any combination of inputs and outputs. Main L/R has its own pair of physical connectors. The starting layout uses six inputs, six line sends and both mains.
 
 [![Compact tabletop mixer with twelve numbered I/O sockets and a dedicated Main column](visuals/01-compact.png)](visuals/02-front.svg)
 
@@ -66,23 +66,32 @@ See [V18](../validation/TEST-PLAN.md#v18-socket-direction) for verification. The
 
 ### Rear panel
 
-![Rear equipment connections, antenna fittings, monitor window, power inlet and switch](visuals/03-rear.svg)
+[![Compact mixer with the hotspot antenna at left and the wireless monitor antenna at right](visuals/03-rear-antennas.png)](visuals/03-rear.svg)
 
-Keep the equipment wiring in the rack. A change of microphone, monitor send or PA cable should require access only to the front. The [side walls](visuals/05-side.svg) stay clear of cables. The [coordinate table](../decisions/ADR-008.md#rear-coordinates) reserves space for each rear connection.
+Facing the back of the mixer, read the panel from left to right. Each antenna has a different job. The [dimensioned layout](../decisions/ADR-008.md#rear-coordinates) reserves space for eight features in one row.
 
-| Mark | Connect here |
+| Panel label | What connects here |
 | --- | --- |
-| PC 3.0 | USB-C device to the computer. Use the master for one group interface. |
-| HOST | USB-A for a compatible [motorized fader surface](visuals/22-surface.svg). The faders control the mixer and follow app changes. |
-| CONTROL | Green Gigabit Ethernet LAN jack for wired control and Main L/R monitor playback |
-| LINK A and LINK B | Two dedicated cyan expansion ports. Connect B to the next module’s A. |
-| WI-FI 1 and 2 | Two antenna attachment points for the integrated dual-band hotspot |
-| DC IN and POWER | Independent supply inlet and switch on every module |
-| MON TX | Flush area below the rear USB ports for dedicated wireless monitoring, separate from hotspot control |
+| WI-FI · HOTSPOT | The purple antenna serves the built-in dual-band Wi-Fi hotspot. Connect a phone, tablet or computer to control the mixer. |
+| USB-C · TO PC | The mixer is a USB 3.0 audio device. The PC is the host for recording and playback. In a chain, connect only the master to the PC. |
+| ETHERNET · CONTROL | The green Gigabit Ethernet port gives the app a wired control path and Main L/R monitoring. |
+| LINK A | Connect the previous mixer’s LINK B here. Leave A open on the first unit. |
+| LINK B | Connect to the next mixer’s LINK A. Leave B open on the last unit. |
+| DC IN | Connect the mixer’s own DC supply here. Voltage, current and plug details remain open. |
+| POWER · ON / OFF | Switch power to this mixer. Each linked unit has its own switch. |
+| RF TX · MONITOR | The amber antenna transmits the app-selected audio directly to the wearable receiver. |
+
+A standalone mixer leaves both LINK sockets open. The [chain drawing](visuals/16-stack.svg) shows why a middle mixer uses both. The green network port stays available in either setup. The current mixer has no USB-A connector or USB host mode. Direct USB control surfaces are deferred.
 
 ### Hotspot antenna
 
-The two Wi-Fi fittings sit at opposite ends of the rear panel. Check antenna movement with the rear rack cover, power leads and adjacent modules in place. Keep cable bundles clear of the MON TX window. Test coverage in the loaded rack before deciding whether to bring antennas outside the case.
+![The phone chooses a feed through Wi-Fi. The mixer sends audio to the receiver through the separate monitor antenna.](visuals/22-radio.svg)
+
+**Left, purple.** Join the hotspot to control the mixer locally. For a wired connection use Ethernet. The app can select a vocal for the receiver while phone or PC monitor playback remains on Main L/R.
+
+**Right, amber.** RF TX means radio transmitter. It sends the selected vocal to the belt receiver, which has its own internal antenna. The mixer supplies the audio. The phone sends the selection and can stop its own playback without interrupting the receiver.
+
+The coloured rings and text identify the two connections. Antenna dimensions, mounting hardware and monitor frequencies remain open. Check both installed antennas against neighbouring modules, cable looms and the rear cover. Verify coverage with both radios active and USB audio running.
 
 ### Where the power goes
 
@@ -103,7 +112,7 @@ Dress stage leads below the panel. Keep the microphone releases, screen and PHON
 1. Print the [A4 mock-up](visuals/mockup-a4.pdf) at actual size, landscape. Check each 50 mm bar. Page 1 contains the complete front and rear. Page 2 has both sides and the receiver views. Page 3 shows the footprint.
 2. Confirm the 238 mm face width and 80 mm height. Wrap the sheets around a 140 mm deep model. Compare the [coordinates](visuals/panel-centres.csv) with a real case, including its panel grooves and joints.
 3. Fit all twelve I/O leads, both mains and PHONES. Test all four XLR and TRS input and output combinations, including custom XLR sends and mixed rows. Release I/O 03 and 09 without removing neighbours. Test labels, plugs and screen visibility with the unit above and below eye level.
-4. Secure the box on its tray. Check neighbouring equipment, covers, both Wi-Fi antennas and every rear cable. Test stability separately on a table. Record results under [V11](../validation/TEST-PLAN.md#v11-mixer-fit).
+4. Secure the box on its tray. Check neighbouring equipment, covers, the Wi-Fi and monitor antennas and every rear cable. Test stability separately on a table. Record results under [V11](../validation/TEST-PLAN.md#v11-mixer-fit).
 
 ## Monitoring
 
@@ -160,7 +169,10 @@ A and B are example range names. Regional availability, congestion indication, r
 | I/O 01–03, 04, 05–06 as inputs | Three microphones, lead vocal, stereo keyboard |
 | I/O 07–08, 09–10, 11–12 as outputs | Custom XLR leads to two stage monitors, TRS sends to stereo in-ears and two more sends to a stereo zone |
 | MAIN L/R | Left and right PA feeds |
-| HOST and PC 3.0 | External eight-fader controller and computer respectively |
+| USB-C · TO PC | Record and play back through the PC. Use the master’s device port in a group. |
+| ETHERNET and LINK A/B | Wired app control on Ethernet. For a second mixer, patch the first B to the second A. |
+| WI-FI and RF TX | Connect the tablet to the hotspot. Send the vocal to Receiver 01 over the monitor radio. |
+| DC IN and POWER | Connect a separate DC supply and switch on each module. |
 | Tablet and phone | Tablet mixes the show. Phone assigns Receiver 01 to the vocal. Its own monitor still plays Main L/R. |
 | Receiver 02 | Example personal mix for another listener, subject to independent feed capacity |
 

@@ -18,7 +18,15 @@ Start with **6 inputs and 6 outputs, plus Main L/R**. The two rows give each soc
 
 Each numbered position uses a [Neutrik NCJ6FA-H](https://www.neutrik.com/en/product/ncj6fa-h). **Either XLR or 6.35 mm TRS can carry an input or an output.** Choose IN or OUT in software and use one plug at a time. An XLR send from a numbered socket needs a labelled custom lead with a male plug at the mixer. The two dedicated Main XLRs take standard female cable ends. See the [cable guide and changeover procedure](docs/architecture/PRODUCT-CONCEPT.md#cables-for-the-ncj6fa-h).
 
-[![Rear panel with USB, LAN, expansion links, antennas and power](docs/architecture/visuals/03-compact-rear.png)](docs/architecture/PRODUCT-CONCEPT.md#rear-panel)
+## Rear connections
+
+[![Rear view with a purple Wi-Fi hotspot antenna, USB-C to PC, Ethernet, two mixer links, DC inlet, on/off switch and amber monitor antenna](docs/architecture/visuals/03-rear-antennas.png)](docs/architecture/PRODUCT-CONCEPT.md#rear-panel)
+
+The **purple Wi-Fi antenna** connects the control app. The **amber RF TX antenna** sends the selected audio to the wearable receiver. Use **Ethernet** for wired control and **LINK A/B** to chain mixers.
+
+The mixer has one **USB-C device port** for recording and playback with a PC. Each mixer has its own DC inlet and on/off switch.
+
+[Labelled rear view](docs/architecture/visuals/03-rear.svg) · [How the two antennas work](docs/architecture/visuals/22-radio.svg)
 
 ## Chassis and expansion
 

@@ -8,8 +8,8 @@
 | ADR-002 | Assignable socket isolation, sample rates, converters, filters and TDM/I2S topology | OPEN | R02, R03, R07 |
 | ADR-003 | FPGA family, numeric precision and resource scheduling | OPEN | R04, full workload |
 | ADR-004 | SuperSpeed USB device architecture and ASIO driver | OPEN | R05, driver/licensing/endpoint feasibility |
-| ADR-005 | Application CPU, network control, Wi-Fi AP and antenna system | OPEN | R06, R10, coverage and mechanical clearance in both installations |
-| ADR-006 | Monitor routing, controller feedback and isolation | OPEN | R09 |
+| ADR-005 | Application CPU, network control, Wi-Fi AP, dedicated monitor antenna and radio coexistence | OPEN | R06, R10, coverage and mechanical clearance in both installations |
+| ADR-006 | Monitor routing and isolation. Direct USB control surfaces deferred | OPEN | R09 |
 | ADR-007 | Supply arrangement and rating, power distribution, clock/reset topology and module interconnect | OPEN | R07, [R08 load budget](../research/POWER.md), input loss and recovery criteria |
 | ADR-008 | [Compact Takachi UCS layout with twelve assignable sockets and separate mains](ADR-008.md) | PROPOSED | R02, R08, R10, R13, V11 and V18. Physical fit and owner review pending. |
 | ADR-009 | Compatible product revisions, assembly and reproducible release process | OPEN | R10, R11, integrated prototype results |

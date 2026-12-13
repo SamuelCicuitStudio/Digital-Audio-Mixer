@@ -2,7 +2,7 @@
 
 **Repository:** [SamuelCicuitStudio/Digital-Audio-Mixer](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer)  
 **Owner:** Samuel Tshibangu  
-**Baseline** · 2026-12-13 / revision 0.5<br>
+**Baseline** · 2026-12-14 / revision 0.6<br>
 **Project phase:** 00 — Concept and requirements  
 **Status:** Architecture exploration. See [current progress](docs/progress/STATUS.md) for the latest evidence.
 
@@ -21,8 +21,8 @@ The following requirements originate from the project discussions. Their numeric
 - Two rows of six Neutrik NCJ6FA-H combo sockets. Choose input or output independently in software for I/O 01–12. Each role accepts either an XLR or a 6.35 mm jack. Use a labelled custom XLR output lead on the numbered sockets. Start with six inputs and six sends. Every position must support mic gain, independent 48 V on microphone inputs and software metering.
 - Two additional dedicated male XLR outputs for MAIN L and MAIN R. A socket set as an input cannot simultaneously drive a send. Keep local timing deterministic.
 - Lightweight enclosure for freestanding and rack use. The [compact mechanical study](docs/decisions/ADR-008.md) uses a tray. Weight, mounting and thermal limits remain open.
-- One USB-C SuperSpeed **device** port per module for multichannel computer audio, with Windows ASIO support. Verify the proposed 96 × 96 mode separately. Use a distinct USB-A host for a physical controller.
-- One Gigabit CONTROL / LAN jack and a dual-band hotspot with two external antenna connectors for offline access.
+- One USB-C SuperSpeed **device** port per module for multichannel computer audio, with Windows ASIO support. Verify the proposed 96 × 96 mode separately. The PC takes the host role. Direct USB control surfaces are deferred.
+- One Gigabit Ethernet control jack and one external antenna for the dual-band hotspot. A separate RF TX antenna sends wireless monitor audio to the receive-only pack.
 - Dedicated LINK A and LINK B ports connect up to six identical modules including the master. Distributed processors share one control view and one PC audio interface through the master. See the [six-module example](docs/architecture/LINKED-MIXERS.md). Ethernet audio to the PC remains a separate design goal.
 - A small status display, one shared signal light and in-app input meters. The dedicated wireless transmitter feeds wearable receivers directly.
 - FPGA-based real-time audio architecture is the leading approach to investigate. The exact division between FPGA, CPU, MCU and any dedicated USB controller is not locked.
@@ -39,7 +39,7 @@ The following requirements originate from the project discussions. Their numeric
 | Software | Computer audio integration, remote control and monitoring | A channel selected in the application corresponds to the labeled physical input and the correct audio stream. |
 | Production and verification | Parts list, fabrication files, assembly and programming instructions, and test records | Each tested unit can be traced to the exact mechanical, electrical and software revisions used to build it. |
 
-All analog inputs, AUX and Main outputs and the Main headphone jack face the front. USB, LAN, expansion, antennas and power face the rear. The [enclosure study](docs/architecture/PRODUCT-CONCEPT.md#freestanding-and-rack-use) uses a 238 × 80 × 140 mm Takachi UCS concept with one module per 2U tray. Verify loaded depth, cooling, panel stiffness and cable access on a physical sample. The [verification plan](docs/validation/TEST-PLAN.md) includes checks for carry weight, mechanical fit and the assembled mixer.
+All analog inputs, AUX and Main outputs and the Main headphone jack face the front. The [rear panel](docs/architecture/PRODUCT-CONCEPT.md#rear-panel) carries the hotspot antenna, USB-C to PC, Ethernet, links A/B, DC input, power switch and monitor transmit antenna. The [enclosure study](docs/architecture/PRODUCT-CONCEPT.md#freestanding-and-rack-use) uses a 238 × 80 × 140 mm Takachi UCS concept with one module per 2U tray. Verify loaded depth, cooling, panel stiffness and cable access on a physical sample. The [verification plan](docs/validation/TEST-PLAN.md) includes checks for carry weight, mechanical fit and the assembled mixer.
 
 ## 3. Architectural concept
 
@@ -58,12 +58,14 @@ flowchart LR
     F <-->|Independent capture / playback FIFOs| U[USB 3 device subsystem]
     U <-->|USB audio + host driver| PC[PC / DAW / ASIO]
     F <-->|Control and monitor audio| N[Network / application subsystem]
-    N <-->|Ethernet control| LAN[Wired controller]
+    N <-->|Ethernet control| LAN[Wired control client]
     F <-->|Audio and timing| L[Wired audio and mixer link]
     N <-->|Group control| L
     L <-->|LINK B to LINK A| B[Additional mixer]
     N -.->|PC network audio under study| PC
-    N <-->|Wi-Fi AP| MOB[Phone / tablet / PC]
+    N <-->|Wi-Fi hotspot antenna| MOB[Phone / tablet / PC]
+    F -->|App-selected cue| TX[Monitor transmitter]
+    TX -->|RF TX antenna| RX[Receive-only belt pack]
     N -.->|Optional| S[Recording storage]
     CLK[Common audio clock] --> ADC
     CLK --> F
@@ -86,7 +88,7 @@ USB 3.0 means a SuperSpeed **peripheral** connection to the PC, not just a USB-C
 
 ### Ethernet, hotspot and remote listen
 
-Provide a local wired/wireless control plane with live metering, parameter editing and reconnect/state synchronization. A browser UI is a candidate. The built-in access point must support offline use and authentication. Private cue selection applies to dedicated receivers only. Keep Main and AUX routing unchanged during selection. A Linux application processor and WebRTC/Opus are candidate solutions. Use physical outputs for time-critical musician IEM. Validate the [hotspot antenna](docs/architecture/PRODUCT-CONCEPT.md#hotspot-antenna) in both installations.
+Provide a local wired/wireless control plane with live metering, parameter editing and reconnect/state synchronization. A browser UI is a candidate. The built-in access point must support offline use and authentication. Private cue selection applies to dedicated receivers only. Keep Main and AUX routing unchanged during selection. A Linux application processor and WebRTC/Opus are candidate solutions. Use physical outputs for time-critical musician IEM. Validate [both antenna paths](docs/architecture/PRODUCT-CONCEPT.md#hotspot-antenna) in both installations.
 
 Dedicated expansion links carry group audio, timing and control. The master presents one channel map over USB. A PC Ethernet audio option would require separate driver validation. The transport protocol, shared output routing and linked-path latency remain open. Compatibility with specific third-party networks such as AES67 is optional.
 

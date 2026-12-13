@@ -8,9 +8,9 @@
 
 ## How to connect the boxes
 
-1. Connect equipment at the rear and patch all analog audio at the front. Power each module separately. Designate module 1 as master and connect its USB-C port to the computer. Leave the other USB-C ports free. Each USB-A host is a separate control surface connection.
+1. Connect equipment at the rear and patch all analog audio at the front. Power each module separately. Designate module 1 as master and connect its USB-C port to the computer. Leave the other USB-C ports free. The computer is the USB host. The master acts as its audio device.
 2. Connect **LINK B** on module 1 to **LINK A** on module 2. Continue the same pattern through module 6. Five cables carry audio, synchronization and control. Leave the first LINK A and last LINK B free.
-3. Connect the engineer's laptop to the green **CONTROL** LAN port for wired control, or join the master's hotspot on a phone or tablet. The proposed group uses one hotspot. The dedicated links have their own connector markings and purpose. The cable drawing does not establish LAN compatibility.
+3. Connect the engineer's laptop to the green **ETHERNET** control port for wired control, or join the master's hotspot on a phone or tablet. The proposed group uses one hotspot. The amber RF TX antenna carries receiver audio separately. Coordination of the monitoring transmitters across modules remains open. The dedicated links have their own connector markings and purpose. The cable drawing does not establish LAN compatibility.
 
 Compare the [two- and six-module chains](visuals/20-daisy.svg) with a [middle master in three or six modules](visuals/21-middle.svg). The case stays the same. Automatic discovery and one group view are goals for verification.
 
@@ -55,7 +55,7 @@ Each box can have its own [patch](PRODUCT-CONCEPT.md#assign-a-socket). For examp
 | Transport | Distinct LINK A and LINK B interfaces exchange audio, timing and commands. The separate Gigabit RJ45 serves the control network. | Cable type, signaling, forwarding delay, error handling, power and heat. |
 | Timing | The master establishes group timing. Each unit aligns its samples and reports synchronization. | Measure skew, drift and time to regain lock from the first unit to the last. |
 | Distributed mixing | Local engines process their inputs and outputs. The group exchanges the signals needed for shared mixes, USB capture and remote listening. | Compare raw channels and partial mixes. Verify resources, DSP deadlines and the effect of alignment on local sound. |
-| Host | One active PC audio interface represents the group. | Verify stable naming, sample rates, simultaneous channel counts, driver terms and recovery. |
+| Computer | One active PC audio interface represents the group. | Verify stable naming, sample rates, simultaneous channel counts, driver terms and recovery. |
 
 ### First bandwidth check
 

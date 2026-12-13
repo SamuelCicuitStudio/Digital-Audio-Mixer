@@ -14,7 +14,6 @@ import {
   lamps,
   monitor,
   rearFeatures,
-  tx,
   panelSchedule,
 } from './chassis.mjs';
 const repeat = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('\n');
@@ -158,10 +157,6 @@ const rocker =
   rect(-24, -42, 48, 84, paint('darkmetal'), 5) +
   path('M0 -31V-15', white, 3) +
   dot(0, 21, 8, 'none', white, 3);
-const host =
-  rect(-31, -15, 62, 30, '#03050b', 2, 'stroke="url(#alloy)" stroke-width="4"') +
-  rect(-25, -11, 50, 10, '#aebfc7', 1) +
-  repeat(4, (i) => rect(-18 + i * 11, -9, 5, 6, paint('brass')));
 const dim = (x, y, w, s) =>
   path('M' + x + ' ' + (y - 9) + 'v18m0 -9h' + w + 'm0 -9v18', '#6b8794', 1.8) +
   label(x + w / 2, y - 12, s, 22, muted);
@@ -228,24 +223,54 @@ const front =
   phones;
 const rearX = Object.fromEntries(rearFeatures.map((p) => [p.name, mm(p.x)])),
   rearY = mm(rearFeatures.find((p) => p.name === 'LINK A').y);
+const violet = '#cfafff';
+const hotspotInk = '#6945a2',
+  monitorInk = '#915000';
 const rear =
   casework(W, H) +
-  rect(rearX['CONTROL / LAN'] - 56.5, rearY - 44.5, 113, 89, 'none', 7, 'stroke="#93eeca" stroke-width="3"') +
+  rect(rearX.ETHERNET - 56.5, rearY - 44.5, 113, 89, 'none', 7, 'stroke="#93eeca" stroke-width="3"') +
   rearFeatures
-    .map(
-      ({ shape, x, y, name, title }) =>
+    .map(({ shape, x, y, name, legend }) => {
+      const color =
+        shape === 'antenna'
+          ? name === 'WI-FI'
+            ? violet
+            : gold
+          : shape === 'link'
+            ? cyan
+            : shape === 'jack'
+              ? green
+              : white;
+      return (
+        (shape === 'antenna' ? dot(mm(x), mm(y), 32, 'none', color, 3) : '') +
         use(shape, mm(x), mm(y), 1, 'data-port="' + name + '"') +
-        label(
-          mm(x),
-          mm(y === 24 ? 7 : y === 40 ? 52 : 76),
-          title,
-          14,
-          shape === 'link' ? cyan : shape === 'jack' ? green : white,
-        ),
-    )
+        label(mm(x), shape === 'antenna' ? 233 : 65, name, 17, color) +
+        (legend ? label(mm(x), 263, legend, 14, shape === 'antenna' ? color : white) : '')
+      );
+    })
     .join('') +
-  rect(mm(tx.left), mm(tx.top), 220, 40, '#080c10', 10) +
-  label(mm(tx.x), mm(tx.y) + 7, 'MON TX', 19, cyan);
+  path('M393 245v12h29M554 257h30v-12', cyan, 2) +
+  label((rearX['LINK A'] + rearX['LINK B']) / 2, 263, 'MIXER CHAIN', 14, cyan);
+// Show removable antennas on the orientation views. The printable panel shows the mounting centres only.
+const whip = (name, angle, color) =>
+  g(
+    rearX[name],
+    rearY,
+    '<g transform="rotate(' +
+      angle +
+      ')">' +
+      rect(-14, -315, 28, 280, paint('edge'), 14, 'stroke="#0a1015" stroke-width="2"') +
+      rect(-19, -124, 38, 116, paint('darkmetal'), 8, 'stroke="#0a1015" stroke-width="2"') +
+      rect(-19, -103, 38, 10, color, 2) +
+      repeat(4, (i) => rect(-19, -66 + 9 * i, 38, 4, '#111821', 1)) +
+      dot(0, 0, 25, paint('darkmetal'), '#0c1117', 3) +
+      dot(0, 0, 18, paint('inner'), color, 2) +
+      dot(0, 0, 9, paint('edge')) +
+      '</g>',
+    1,
+    'data-whip="' + name + '"',
+  );
+const equipped = use('rear') + whip('WI-FI', -12, violet) + whip('RF TX', 12, gold);
 const wall = casework(D, H);
 const lid =
   rect(0, 0, W, D, paint('top'), 7) +
@@ -255,7 +280,6 @@ const core = paints + def('bolt', bolt),
   backs =
     core +
     def('usb', usb) +
-    def('host', host) +
     def('jack', jack) +
     def('dc', dc) +
     def('link', link) +
@@ -284,16 +308,26 @@ draw(
 draw(
   3,
   'rear',
-  'Rear   /   Equipment connections',
-  1500,
-  816,
-  'Dual Wi-Fi, USB, separate control LAN and two expansion ports, monitor window, DC and power.',
-  use('rear', 83.6, 159, 1.4) +
-    caption(
-      696,
-      'PC 3.0 for the computer   ·   HOST for faders   ·   CONTROL for LAN   ·   LINK A and B for expansion',
-      'Leave space for both antennas and cable bends. Keep the monitor transmitter window and power switch clear.',
-    ),
+  'Rear panel   /   One antenna for each job',
+  1640,
+  1130,
+  'Left, the Wi-Fi antenna connects the control app. USB-C to the PC, Ethernet control, LINK A and B, DC in and power. Right, the dedicated RF antenna sends the selected audio to the belt receiver.',
+  g(106, 407, equipped, 1.5) +
+    ink(263, 217, 'WI-FI HOTSPOT', 28, hotspotInk) +
+    note(263, 262, 'Connect the phone or tablet.', 23) +
+    path('M236 210H139', hotspotInk, 3) +
+    label(1377, 217, 'MONITOR RF TX', 28, monitorInk, 'end') +
+    label(1377, 262, 'Send the selected audio to the belt receiver.', 23, muted, 'end', 400, 0) +
+    path('M1404 210H1501', monitorInk, 3) +
+    ink(106, 968, 'USB-C   /   PC', 23, sea) +
+    note(106, 1013, 'Mixer acts as the USB device.', 21) +
+    ink(493, 968, 'ETHERNET', 23, sea) +
+    note(493, 1013, 'Wired app control.', 21) +
+    ink(800, 968, 'LINK A + B', 23, sea) +
+    note(800, 1013, 'Join adjacent mixers.', 21) +
+    ink(1190, 968, 'POWER', 23, sea) +
+    note(1190, 1013, 'DC inlet and on/off switch.', 21) +
+    note(106, 1082, 'Rear view. Antenna lengths and mounting angles are illustrative.', 19),
   backs,
 );
 draw(
@@ -427,9 +461,15 @@ draw(
     rule(610, 1730) +
     ink(62, 672, 'REAR    /    EQUIPMENT', 22, sea) +
     use('rear', 60, 709, 1.14) +
-    detail(1190, 729, 'USB', 'PC 3.0 to computer', 'HOST to a surface.') +
-    detail(1190, 859, 'NETWORK', 'Green for control', 'Cyan for expansion.') +
-    detail(1190, 989, 'POWER AND RADIO', 'One DC supply per box', 'Leave both antenna mounts clear.') +
+    detail(1190, 729, 'USB-C', 'Mixer to PC', 'The PC is the USB host.') +
+    detail(1190, 859, 'NETWORK', 'Ethernet for wired control', 'LINK A and B connect other mixers.') +
+    detail(
+      1190,
+      989,
+      'ANTENNA MOUNTS',
+      'Wi-Fi on the left for the app',
+      'RF TX on the right for the belt pack.',
+    ) +
     note(
       60,
       1137,
@@ -722,11 +762,7 @@ draw(
     ink(62, 498, 'SIX MODULES   /   MAXIMUM', 21, sea) +
     topo(6, 3, 653) +
     ink(62, 818, 'One coordinator, two branches', 28) +
-    note(
-      62,
-      867,
-      'M3 receives from M2 on LINK A and M4 on LINK B. Keep the CONTROL port free for LAN access.',
-    ) +
+    note(62, 867, 'M3 receives from M2 on LINK A and M4 on LINK B. Use ETHERNET for wired control.') +
     note(62, 910, 'The longest route to M3 spans three links. An end-to-end route can still span five.') +
     note(62, 952, 'The chain has no return cable. Test discovery with the computer in either position.'),
 );
@@ -826,51 +862,6 @@ const pa =
   rect(58, 212, 12, 46, '#25272c');
 const wifi =
   path('M-34 -32Q0 -61 34 -32M-23 -20Q0 -40 23 -20M-12 -9Q0 -19 12 -9', sea, 5) + dot(0, 2, 4, sea);
-const button = (x, y, w, s, c = '#304354') =>
-  rect(x, y, w, 27, c, 4, 'stroke="#071520" stroke-width="1.5"') + label(x + w / 2, y + 19, s, 14);
-const surface =
-  rect(0, 0, 1010, 576, paint('darkmetal'), 24) +
-  rect(18, 12, 974, 550, paint('panel'), 16) +
-  repeat(8, (i) =>
-    g(
-      39 + i * 102,
-      38,
-      rect(0, 0, 93, 490, '#141c26', 6) +
-        rect(8, 6, 77, 36, '#0c3c4c', 3) +
-        label(46, 30, i === 3 ? 'VOX 04' : 'CH ' + two(i + 1), 16, cyan) +
-        dot(46, 87, 30, paint('darkmetal'), '#060809', 4) +
-        path('M46 62v13', white, 3) +
-        button(9, 137, 74, 'MUTE', i === 6 ? '#af3646' : '#354351') +
-        button(9, 171, 74, 'SOLO', i === 3 ? '#995a08' : '#354351') +
-        button(9, 205, 74, 'SELECT', i === 3 ? '#057893' : '#354351') +
-        rect(50, 256, 9, 206, '#05090b', 4) +
-        repeat(20, (k) =>
-          rect(
-            15,
-            454 - k * 10,
-            14,
-            7,
-            k > 13 + (i % 6) ? '#2b3442' : k > 17 ? '#ef626d' : k > 13 ? gold : green,
-            2,
-          ),
-        ) +
-        repeat(10, (j) => path('M69 ' + (262 + j * 21) + 'h12', '#9da9b3', 1.6)) +
-        g(
-          54,
-          [327, 300, 388, 282, 330, 362, 419, 310][i],
-          rect(-19, -28, 38, 57, paint('alloy'), 6) + path('M-16 0H16', '#082333', 5),
-          1,
-          'data-fader="' + (i + 1) + '"',
-        ),
-    ),
-  ) +
-  label(919, 96, 'BANK', 19, cyan) +
-  button(869, 122, 98, 'PREVIOUS') +
-  button(869, 161, 98, 'NEXT') +
-  label(919, 289, '01 – 08', 20) +
-  rect(870, 320, 96, 40, '#0c3c4c', 5) +
-  label(918, 346, 'LINKED', 16, green);
-
 // The second view shows the same six modules from behind, with B joined to the next A.
 
 const z = 0.48,
@@ -926,7 +917,7 @@ draw(
         (sx + rearX['USB-C'] * z) +
         ' ' +
         (sy + rearY * z) +
-        'H985Q972 238 972 255V1512Q972 1531 991 1531H1327',
+        'V177H985Q972 177 972 193V1512Q972 1531 991 1531H1327',
       '#8e62ba',
       7,
     ) +
@@ -935,7 +926,7 @@ draw(
       1292,
       'INSTALLATION',
       'One per 2U tray   /   12U nominal',
-      'Allow extra rack space for cable support and cooling.',
+      'Whips omitted here. Check clearance on each tray.',
     ) +
     detail(112, 1448, 'REAR CABLES', 'LINK B → LINK A', 'Leave A1 and B6 free. Power each unit separately.') +
     ink(1022, 1327, 'M1   /   MASTER', 22, sea) +
@@ -1005,7 +996,7 @@ draw(
     label(367, 895, 'Control only', 18, muted) +
     use('front', 488, 788, 0.405) +
     arrow(916, 854, 1091, 854, sea) +
-    label(1000, 824, 'Audio', 20, sea) +
+    label(1000, 824, 'RF TX', 20, monitorInk) +
     label(1000, 895, 'Wireless', 18, muted) +
     g(1117, 757, monitorPair(0, 0, 'pro'), 0.81) +
     note(
@@ -1042,7 +1033,7 @@ draw(
   'From stage to headphones',
   1820,
   1690,
-  'Standalone mixer with microphone and keyboard to stereo PA and a musician’s wired in-ears. Up to six linked mixers with USB computer, phone and tablet, faders, a control network and dedicated wireless receivers.',
+  'Standalone mixer with microphone and keyboard to stereo PA and a musician’s wired in-ears. Up to six linked mixers with USB computer, phone and tablet, Ethernet control and dedicated wireless receivers.',
   ink(60, 166, '01   /   STANDALONE SHOW', 22, sea) +
     g(105, 369, '<g transform="rotate(180)">' + mic + '</g>', 0.84) +
     g(196, 289, keys, 0.77) +
@@ -1075,11 +1066,21 @@ draw(
     use('rear', 661, 724, 0.62) +
     center(960, 968, 'Master   /   rear panel') +
     g(1349, 681, laptop, 0.69) +
-    ribbon('M770 784H736V692H1289Q1305 692 1305 707V908H1324', '#875dba', 6) +
+    ribbon(
+      'M' +
+        (661 + rearX['USB-C'] * 0.62) +
+        ' ' +
+        (724 + rearY * 0.62) +
+        'V692H1289Q1305 692 1305 707V908H1324',
+      '#875dba',
+      6,
+    ) +
     center(1532, 970, 'USB 3.0   /   One DAW device') +
-    g(72, 1060, surface, 0.46) +
-    ribbon('M474 1062V1016H625Q640 1016 640 1000V832H845V784', '#368270', 6) +
-    center(305, 1364, 'USB-A   /   Motorized faders') +
+    ink(63, 1103, 'Two antennas', 25) +
+    ink(63, 1155, 'WI-FI   /   Hotspot', 22, hotspotInk) +
+    note(63, 1194, 'Connect the app to control the mixer.', 20) +
+    ink(63, 1268, 'RF TX   /   Wireless monitor', 22, monitorInk) +
+    note(63, 1306, 'Send a private cue to the receiver.', 20) +
     ink(688, 1103, 'One mixer or a chain of up to six', 25) +
     repeat(
       6,
@@ -1088,7 +1089,7 @@ draw(
         (i === 5 ? '' : path('M' + (842 + i * 175) + ' 1174h23', sea, 4)) +
         center(766 + i * 175, 1239, 'M' + (i + 1), i ? muted : sea, 18),
     ) +
-    note(689, 1306, 'Five B-to-A jumpers. Use the green CONTROL jack for a wired network.', 21) +
+    note(689, 1306, 'Five B-to-A jumpers. Use the green Ethernet jack for wired control.', 21) +
     rule(1405, 1820) +
     ink(60, 1461, '03   /   MONITORING', 21, sea) +
     ink(60, 1535, 'Main L + R only', 25) +
@@ -1108,36 +1109,39 @@ draw(
 );
 draw(
   22,
-  'surface',
-  'Motorized control surface',
-  1800,
-  1060,
-  'Eight motor faders and USB-A control with a compatible external surface. Motor feedback and software display the same changes.',
-  g(65, 176, surface, 0.96) +
-    use('rear', 1112, 219, 0.65) +
-    ribbon('M937 178V139H1354V281H1304', sea, 7) +
-    rect(1296, 276, 16, 10, dark, 3) +
-    ink(1137, 561, 'USB-A host   /   control and feedback', 25, sea) +
-    note(1137, 607, 'A matching surface can also use CONTROL over LAN.') +
-    ink(1137, 678, 'One set of settings', 25, sea) +
-    note(1137, 721, 'Keep live audio independent of the controller.') +
-    rule(772, 1800) +
-    ['Surface', 'Mixer settings', 'Phone + PC']
-      .map((s, i) => rect(80 + i * 610, 811, 420, 79, dark, 8) + label(290 + i * 610, 860, s, 26))
-      .join('') +
-    arrow(517, 850, 670, 850, sea, true) +
-    arrow(1127, 850, 1280, 850, sea, true) +
+  'radio',
+  'Wireless control and monitor audio',
+  1600,
+  1030,
+  'The engineer chooses a private feed on the phone over Wi-Fi or wired Ethernet. The mixer sends that signal to the receive-only belt pack via the separate monitor antenna.',
+  ink(70, 168, '01   /   CHOOSE THE FEED', 22, hotspotInk) +
+    ink(668, 168, '02   /   MIXER', 22, sea) +
+    ink(1197, 168, '03   /   LISTEN', 22, monitorInk) +
+    g(81, 246, cuePhone, 0.81) +
+    g(429, 379, equipped, 0.78) +
+    use('pro', 1298, 316, 1.16) +
+    arrow(316, 502, 409, 502, hotspotInk, true, 4) +
+    label(362, 474, 'Wi-Fi', 20, hotspotInk) +
+    arrow(1192, 502, 1280, 502, monitorInk, false, 4) +
+    label(1236, 474, 'RF', 20, monitorInk) +
+    ink(64, 721, 'App on phone or tablet', 25) +
+    note(64, 763, 'Choose IN 04 for Receiver 01.', 21) +
+    note(64, 800, 'The phone still hears Main L/R.', 21) +
+    ink(578, 721, 'Two separate radios', 25) +
+    note(578, 763, 'The hotspot receives the selection.', 21) +
+    note(578, 800, 'RF TX sends the audio to the pack.', 21) +
+    ink(1101, 721, 'Receive-only belt pack', 25) +
+    note(1101, 763, 'Match the transmitter range.', 21) +
+    note(1101, 800, 'Adjust volume or mute locally.', 21) +
+    rule(863, 1600) +
+    ink(64, 923, 'Wired control', 23, sea) +
     note(
-      77,
-      950,
-      'Candidates include standard MIDI, MIDI Learn mappings, Mackie Control Universal, OSC and HUI if needed.',
-    ) +
-    note(
-      77,
-      998,
-      'Test moving faders, bank changes, displays and button feedback for each controller before claiming support.',
+      64,
+      970,
+      'Use Ethernet for the same controls. USB-C connects to the computer for recording and playback.',
+      22,
     ),
-  backs,
+  combined,
 );
 
 const fullSize = (file, title, content, art) =>
@@ -1225,7 +1229,11 @@ assert.equal((front.match(/data-port=/g) || []).length, 14);
 assert.equal((front.match(/href="#combo"/g) || []).length, 12);
 assert.equal((front.match(/href="#xlr"/g) || []).length, 2);
 assert.equal((front.match(/class="status-led"/g) || []).length, 5);
-assert.equal(new Set(rearFeatures.map((p) => p.name)).size, 9);
+assert.equal((rear.match(/data-port=/g) || []).length, 8);
+assert.equal((rear.match(/href="#usb"/g) || []).length, 1);
+assert.equal((rear.match(/href="#antenna"/g) || []).length, 2);
+assert.equal((rear.match(/href="#link"/g) || []).length, 2);
+assert.equal((equipped.match(/data-whip=/g) || []).length, 2);
 assert.equal((stack.match(/data-module=/g) || []).length, 6);
 assert.equal((jumpers.match(/data-cable=/g) || []).length, 5);
 
