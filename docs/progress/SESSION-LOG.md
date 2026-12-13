@@ -77,3 +77,23 @@ The [requirements](../REQUIREMENTS.md) separate unified control, aggregated audi
 The three drawings were rendered for review. Documentation checks included links, register references, port counts, channel mapping and audio payload arithmetic. No hardware, driver or network tests ran. Antenna count, port layout, protocol, host software, linked latency, maximum chain length and shared output routing remain open.
 
 **Next session** — Walk through a real event with one box and then two. Identify which inputs, outputs and mixes must be shared before selecting the link protocol.
+
+## S006
+
+**13 December 2026 — Six-channel module and eight product views**
+
+Starting at `e5764e6`, the owner specified a standalone module with six combo inputs, six AUX outputs, stereo mains, a separate control LAN, two dedicated audio links and two antenna connectors. A follow-up removed the per-input LED meters. The [current front panel](../architecture/visuals/02-front.svg) keeps four status indicators. Channel levels and phantom state appear in software.
+
+The [product guide](../architecture/PRODUCT-CONCEPT.md) now covers one mixer, the live setup, the internal functions and an example of six linked modules. The [channel map](../architecture/LINKED-MIXERS.md) assigns 36 physical inputs to the group. The 64 × 64 USB objective, timing, power arrangement, dimensions and board layout remain provisional.
+
+### Files in this update
+
+- Revised `README.md`, `PROJECT.md`, `docs/README.md`, `docs/REQUIREMENTS.md` and `docs/ROADMAP.md`.
+- Revised `docs/architecture/PRODUCT-CONCEPT.md`, `LINKED-MIXERS.md`, `SYSTEM.md` and `LATENCY-BUDGET.md`.
+- Added `docs/architecture/visuals/01-hero.png`, `02-front.svg`, `03-rear.svg`, `04-enclosure.svg`, `05-chain.svg`, `06-ecosystem.svg`, `07-exploded.svg`, `08-scale.svg`, `README.md` and `build.mjs`.
+- Moved the original `mixer-panels.svg`, `linked-mixers.svg` and `show-connections.svg` into `docs/architecture/archive/16-input/`. Saved the intermediate render as `docs/architecture/archive/hero-with-meters.png`.
+- Revised `docs/research/POWER.md`, `docs/research/README.md`, `docs/decisions/README.md`, `docs/validation/TEST-PLAN.md`, `docs/progress/STATUS.md` and this log.
+
+Reviewed the render, regenerated the vector views and checked connector counts, expansion cables, channel ranges, load arithmetic, handbook links and archived originals. No CAD fit check, hardware test, USB enumeration or acoustic measurement has run.
+
+**Next session** — Review the panel with actual plugs and antenna clearance. Define the routing, latency and recovery requirements for the first two linked units.

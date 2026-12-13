@@ -4,7 +4,7 @@
 
 ## Read from the system down
 
-1. Start with the [portable mixer concept](architecture/PRODUCT-CONCEPT.md). See both panels, [patch an event](architecture/PRODUCT-CONCEPT.md#at-the-event) and follow the [power supply](architecture/PRODUCT-CONCEPT.md#where-the-power-goes).
+1. Start with the [eight-view six-channel mixer concept](architecture/PRODUCT-CONCEPT.md). See both panels, [patch an event](architecture/PRODUCT-CONCEPT.md#at-the-event) and follow the [power supply](architecture/PRODUCT-CONCEPT.md#where-the-power-goes).
 2. The [project charter](../PROJECT.md#from-design-to-a-finished-unit) connects the physical design, electronics, firmware and applications to the finished mixer. The [requirements](REQUIREMENTS.md) distinguish confirmed goals from proposals.
 3. Follow the [internal system diagram](../PROJECT.md#3-architectural-concept) into the [subsystem and interface descriptions](architecture/SYSTEM.md).
 4. The [latency budget](architecture/LATENCY-BUDGET.md) breaks down conversion, transport and processing. The [USB calculation](architecture/LATENCY-BUDGET.md#usb-payload-separate-path) covers a different signal path. The [power estimate](research/POWER.md) shows how microphone count affects the supply.
@@ -30,7 +30,7 @@ The links below open short registers. Follow the identifiers across a row to tra
 
 ### Has the mixer achieved 250 µs of latency?
 
-No measurement is available yet. [REQ-LAT-002](REQUIREMENTS.md) proposes a limit of 250 µs at 96 kHz from an analog input to a physical output. The [worked example](architecture/LATENCY-BUDGET.md#illustrative-budget-at-96-khz) adds up to 211.67 µs using assumed delays. [R03](research/README.md) calls for checking converter delays in specific operating modes. [V03](validation/TEST-PLAN.md) will measure the complete path under load. Listening on a phone has its own test, V08.
+No measurement is available yet. [REQ-LAT-002](REQUIREMENTS.md) targets a delay below 250 µs at 96 kHz from an analog input to a physical output. The [worked example](architecture/LATENCY-BUDGET.md#illustrative-budget-at-96-khz) adds up to 211.67 µs using assumed delays. [R03](research/README.md) calls for checking converter delays in specific operating modes. [V03](validation/TEST-PLAN.md) will measure the complete path under load. Listening on a phone has its own test, V08.
 
 ## How the handbook grows
 
@@ -67,10 +67,9 @@ Digital-Audio-Mixer/
 │   │   └── [topic folders]/           # Research reports, source indexes, comparisons
 │   ├── architecture/
 │   │   ├── PRODUCT-CONCEPT.md         # Engineer's view of the box, event and power
-│   │   ├── mixer-panels.svg           # Editable front and rear panel study
-│   │   ├── show-connections.svg       # External equipment and signal directions
+│   │   ├── visuals/                   # Eight views, editable source and render notes
+│   │   ├── archive/                   # Earlier image versions
 │   │   ├── LINKED-MIXERS.md           # Combined control, timing and PC audio
-│   │   ├── linked-mixers.svg          # Two-box connection and channel map
 │   │   ├── SYSTEM.md                  # Current proposed block architecture
 │   │   └── LATENCY-BUDGET.md          # Quantitative latency design and measurement model
 │   ├── decisions/

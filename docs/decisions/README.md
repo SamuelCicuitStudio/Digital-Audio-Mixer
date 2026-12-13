@@ -13,6 +13,6 @@ No detailed component or architecture choice is approved at this baseline. Produ
 | ADR-007 | Supply arrangement and rating, power distribution, clock/reset topology and module interconnect | OPEN | R07, [R08 load budget](../research/POWER.md), input loss and recovery criteria |
 | ADR-008 | Lightweight enclosure, rack attachment, panel layout, board mounting and fabrication method | OPEN | R08, R10, carry weight, [panel mock-up in both setups](../architecture/PRODUCT-CONCEPT.md#one-box-in-two-setups), physical I/O requirements |
 | ADR-009 | Compatible product revisions, assembly and reproducible release process | OPEN | R10, R11, integrated prototype results |
-| ADR-010 | Mixer chain, timing reference, Ethernet audio, combined PC interface and failure behavior | OPEN | R05, R06, R07, [R12](../architecture/LINKED-MIXERS.md), two-unit prototype |
+| ADR-010 | Dedicated expansion links, distributed processing, synchronization, combined USB and Ethernet PC audio paths, failure behavior | OPEN | R05, R06, R07, [R12](../architecture/LINKED-MIXERS.md), two-unit prototype |
 
 When a decision is proposed, create a file from ADR-TEMPLATE.md. When approved, record approver/date and rationale; if replaced, point to the superseding ADR. Never retroactively claim that a candidate was approved.

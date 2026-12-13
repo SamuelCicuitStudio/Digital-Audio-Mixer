@@ -15,7 +15,7 @@ This index links to research as it begins. Candidate parts are leads to verify a
 | R09 | Remote audio and UI | Independent monitor bus, protocol, per-client state, latency, headphone safety, user authentication | OPEN |
 | R10 | Industrial design and mechanical integration | Check the [panel study](../architecture/PRODUCT-CONCEPT.md#one-box-in-two-setups) for carry weight, rack and freestanding use, cable access, board mounting, cooling, manufacturing processes and service access. | OPEN |
 | R11 | Complete product release | Identify editable formats, build tools, programming steps and third-party dependencies. Check redistribution rights and whether a reader can reproduce the build using public inputs. | OPEN |
-| R12 | [Linked mixer audio and control](../architecture/LINKED-MIXERS.md) | Compare Ethernet audio protocols, clock alignment, topology, hop delay and PC driver options. Check host licensing, grouping, link capacity and loss recovery. | IN PROGRESS — example payload and reference checks |
+| R12 | [Linked mixer audio and control](../architecture/LINKED-MIXERS.md) | Compare signaling for the dedicated audio links, synchronization, hop delay, master USB aggregation and separate PC Ethernet audio options. Check host licensing, grouping, link capacity and loss recovery. | IN PROGRESS — example payload and reference checks |
 
 ## Required structure for each research report
 

@@ -1,107 +1,107 @@
-# Portable live mixer for the sound engineer
+# Six-channel digital mixer
 
-[Handbook](../README.md) · [Connections](#at-the-event) · [Antenna](#hotspot-antenna) · [Linked mixers](LINKED-MIXERS.md) · [Power](#where-the-power-goes)
+[Handbook](../README.md) · [Panels](#one-box-in-two-setups) · [Expansion](#six-modules-one-interface) · [Live show](#at-the-event) · [Electronics](#inside-the-box) · [Earlier drawings](#earlier-drawings)
 
-**Concept 01 · For discussion · 13 December 2026**
+**Concept 02 · 13 December 2026.** One lightweight module can mix a small event by itself. For a larger show the engineer can link identical units, keep one channel list and record through the master module. The drawings describe the intended product. No hardware, performance or interoperability tests have run.
 
-The sound engineer brings one lightweight mixer to an event, places it near the stage or installs it in a rack, and patches the whole show into it. The engineer can walk the room with a phone or mix from a computer. The box runs the live audio locally.
-
-**Confirmed direction.** A portable, rack-mountable mixer for an event, with main and independent stage outputs, multitrack USB audio, Ethernet, built-in Wi-Fi and private listening on a phone or PC. Link multiple boxes so the engineer controls one larger mixer and the recording PC sees one audio device, including over wired Ethernet.
-
-**Example for review.** The drawings use 16 shared inputs, six auxiliary outputs, a stereo main pair, local headphones and an external 24 V supply. The numbers, sockets, positions and supply are proposals. The [requirements](../REQUIREMENTS.md) track what has been agreed.
+![Three-quarter concept render of a matte black six-channel mixer. Six inputs, six AUX outputs and two mains sit beside four status lights and a local headphone control.](visuals/01-hero.png)
 
 ## One box in two setups
 
-![Example front panel with rack ears, 16 shared inputs, six AUX outputs, main L and R, a detachable Wi-Fi antenna and headphones. Rear view with feet, USB, two Ethernet ports, vents, DC input and switch.](mixer-panels.svg)
+### Front panel
 
-[Open the panel drawing at full size](mixer-panels.svg)
+![Straight front view with six combo inputs, eight male line outputs and optional headphones. Only the system status area has LEDs.](visuals/02-front.svg)
 
-| Setup | How the engineer uses it | What the mock-up must reveal |
-| --- | --- | --- |
-| Freestanding | Remove the rack ears, set the mixer on its feet and patch from the front. Carry it between venues with the accessories needed to run it. | Can one person grip it comfortably? Does a heavy cable bundle drag or tilt the box? Can the engineer read the labels and release a plug between two occupied sockets? |
-| In a rack | Fit the side brackets to the same chassis. Keep show patching at the front and route longer-term power, recording and network cables at the rear. | Will the feet clear adjacent equipment? Can the rack close with cables fitted? Can the engineer reach the switch, power inlet and network connection? Check cooling and Wi-Fi with the rack populated. |
+| Section | What the engineer connects or adjusts |
+| --- | --- |
+| IN 1–6 | Six balanced XLR/TRS combo sockets. Each accepts one mic or line source. Each preamp has digitally controlled analog gain and independent 48 V phantom switching on the microphone contacts. |
+| AUX 1–6 | Six balanced male XLR line outputs for musician monitors, in-ear monitor (IEM) transmitters and independent speaker feeds. |
+| MAIN L and MAIN R | Two additional balanced male XLR outputs for the audience PA. That gives eight XLR outputs per module. |
+| PHONES | Optional local headphone socket and a single level knob. Excluded from the eight line outputs. |
+| STATUS | Four indicators for USB, LAN, synchronization and system state. The app shows input levels, clipping and phantom status. The faceplate has no per-input LEDs. |
 
-Weigh the complete box and the full carry kit separately. The kit includes the power supply, required leads and mounting hardware, counting each piece once. Record the installed depth **with plugs and cable bends**. Set mass, depth and rack height targets after reviewing how the engineer transports and installs the mixer.
+### Rear panel
+
+![Two antenna connectors, one USB-C socket, one control LAN jack, two distinct locking expansion ports, proposed DC input and power switch.](visuals/03-rear.svg)
+
+| Panel label | Intended function |
+| --- | --- |
+| USB-C | One USB 3.0 SuperSpeed **device** port per module. The standalone or master unit connects to the recording PC. Windows ASIO support is a goal. Verify link speed independently of connector shape in [V05](../validation/TEST-PLAN.md). See [USB-IF guidance, p. 3](https://www.usb.org/sites/default/files/usb_type-c_language_product_and_packaging_guidelines_20230320.pdf#page=3). |
+| CONTROL / LAN | One Gigabit Ethernet RJ45 for wired control, meters and private listening. The separate goal of a PC network audio interface needs a protocol and driver study. |
+| LINK A and LINK B | Two dedicated digital audio expansion ports. The illustration uses locking surrounds with cyan rings to distinguish them from the plain LAN jack. Electrical interface, cable specification and protocol remain open. |
+| WI-FI 1 and WI-FI 2 | Two external antenna connectors for the built-in dual-band hotspot. Antennas are detached in the product views. |
+| DC IN and POWER | One power inlet and one switch per unit. The 24 V adapter is an option under study. |
+
+### Freestanding and rack use
+
+![Top and side concept with closed metal lid, feet, side ventilation, guards and optional mounting brackets.](visuals/04-enclosure.svg)
+
+Use a matte black powder-coated metal shell with protective sides, brushed aluminum edges, white labels and cyan section markings. Feet support the box on a table. Keep the lid clear for stacking and leave the side vents unobstructed. The same module can use optional rack brackets.
+
+**Drawing assumptions.** The body is drawn at 330 × 180 × 108 mm (width × depth × height). Input centers are 39 mm apart, output centers 36.5 mm apart and the row pitch is 45.5 mm. For scale, compare the front views on page 1 of the Neutrik [combo receptacle drawing](https://www.neutrik.com/media/8456/download/ncj6fi-s-0-1.pdf?v=1#page=1) and [male XLR drawing](https://www.neutrik.com/media/8414/download/nc3md-lx-2.pdf?v=1#page=1). These are reference envelopes only. No component, cutout, rack height or tolerance has been selected.
+
+For [V11](../validation/TEST-PLAN.md), measure the assembled box and full carry kit separately. Include leads, supply, antennas and brackets once each. Try releasing the center plug with its neighbors fitted. Check stability under cable pull, stacked cooling, bracket loads, lid clearance and installed depth including cable bends.
 
 ### Hotspot antenna
 
-The hotspot needs an antenna. The sketch puts a removable, hinged antenna on a recessed front mounting point so it can sit clear of the rack and rear cable bundle. Protect the mount in transit and check that the antenna can pivot without covering another unit's connectors. Include the antenna and any extension in the carry kit.
+The study reserves the rear corners for two removable antennas. Test them with the mixer freestanding and inside a populated rack. Compare direct mounting and remote placement clear of the metalwork. The [u-blox NINA-W1 integration manual, R17, §3.3](https://content.u-blox.com/sites/default/files/NINA-W1_SIM_UBX-17005730.pdf#page=30) illustrates enclosure constraints for specific radio modules. Select antennas and feed cables with the intended radio. Repeat [V07](../validation/TEST-PLAN.md) under USB and expansion traffic on both bands.
 
-Compare this with an antenna behind a radio-transparent panel or a remote antenna clear of the rack. The [u-blox NINA-W1 integration manual, R17, §3.3, p. 30](https://content.u-blox.com/sites/default/files/NINA-W1_SIM_UBX-17005730.pdf#page=30) illustrates how metal enclosures constrain antenna placement for specific modules. Choose antenna count, spacing, connector and cable with the radio and its permitted antenna configurations. One symbol reserves space in the sketch.
+## Six modules, one interface
 
-For [V07 and V11](../validation/TEST-PLAN.md), test control, meters and private listening while walking the venue with the box on its feet and in a populated rack. Repeat with USB audio streaming and both network ports active. Check front clearance with the rack lid fitted for transport.
+![Six instances of the same rear panel connected with five links and one USB cable from the master to a DAW.](visuals/05-chain.svg)
+
+Connect each unit's LINK B to the next unit's LINK A. The master coordinates the group and connects to the computer. Each processor contributes to the mix. The [group map and failure cases](LINKED-MIXERS.md) describe the proposed timing and routing. Start with two units before testing all six.
 
 ## At the event
 
-![Microphones and line sources feed the mixer. USB or wired Ethernet carries recording and playback. Main goes to the PA, AUX feeds stage equipment, and the engineer monitors locally or over the network. A separate adapter powers the mixer.](show-connections.svg)
-
-[Open the connection drawing at full size](show-connections.svg)
+![A laptop on the control LAN, a tablet and phone on the hotspot, headphones on the phone, two vocal mics, two IEM transmitters and an active PA pair.](visuals/06-ecosystem.svg)
 
 ### Example patch list
 
-| Panel label | What connects here | Use in one example show |
-| --- | --- | --- |
-| IN 1–4 | Vocal microphones on balanced XLR | Lead vocal on 1 and three backing vocals on 2–4 |
-| IN 5–12 | Microphones or direct injection (DI) boxes on XLR | Six drum mics on 5–10, bass DI on 11 and guitar mic on 12 |
-| IN 13–16 | Line sources on 6.35 mm TRS | Stereo keyboard on 13/14 and a stereo playback source on 15/16 |
-| MAIN L / R | Two balanced XLR line outputs | Left and right inputs of the PA processor, amplifiers or active speakers |
-| AUX 1–2 | Two balanced XLR line outputs | Two independent mono mixes feeding two active stage wedges |
-| AUX 3–6 | Four balanced XLR line outputs | Two stereo in-ear monitor (IEM) mixes, one transmitter on 3/4 and another on 5/6 |
-| PHONES | Stereo headphone socket and level knob | The engineer selects a channel in the control app and listens beside the box. This local listening option is proposed. |
-| USB AUDIO | One SuperSpeed device connection to a computer | Record the 16 inputs to separate tracks while returning a stereo pair for playback. Keep the returns out of their own recording feeds. |
-| NET 1 | RJ45 Ethernet from the PC or upstream mixer | On the lead box, carry control, metering, private listening and multitrack PC audio. On the next box, receive the link from the previous unit. |
-| NET 2 | RJ45 Ethernet to the next mixer's NET 1 | Exchange synchronized audio, timing and commands. Leave open on the last box. |
-| WI-FI | Built-in access point and proposed front antenna | Walk the room with a phone, adjust a channel and hear it in the phone's headphones without internet access |
-| DC IN / POWER | Retained low-voltage cable from the external adapter and a local power switch | Run the mixer with the USB computer disconnected |
+| Connection | Example use |
+| --- | --- |
+| IN 4 and IN 5 | Two vocal microphones. The remaining four inputs are free. |
+| AUX 4 and AUX 5 | Two independent mono feeds to IEM transmitters. Two stereo mixes could use the other four outputs. |
+| MAIN L and MAIN R | Left and right powered loudspeakers. The speakers and IEM transmitters have their own supplies. |
+| CONTROL / LAN | The laptop controls channels and shows meters from the wired connection. |
+| Hotspot | The tablet edits faders and parametric EQ. The engineer selects vocal 4 on the phone and listens through headphones connected to the phone. |
 
-Each proposed combo socket takes **one** mic or line source at a time. In this example, 12 XLR sources plus four line sources occupy all 16 sockets. Phantom power would be selectable on the microphone contacts only. A separate line input bank would change the panel and the input count.
+**Follow vocal 4.** Gain changes act at the preamp. Local processing feeds the main mix and monitor sends. The phone or computer can listen to a private copy while the engineer adjusts gain, EQ and compression. Selecting a cue leaves the PA and musician mixes unchanged. Deliberate processing edits still affect the selected channel.
 
-Four independent stage mixes consume six outputs here. Two mono mixes use one each and two stereo mixes use two each. With the main pair, that makes **eight balanced line outputs**. The stage equipment provides its own amplification. The engineer's headphones and network listening stream use separate paths.
+If the phone disconnects, local mixing should continue. USB loss should affect recording and playback returns while live microphones stay on the PA and monitors. Test those cases separately from losing a module.
 
-The USB example needs 16 capture channels and two playback channels. The [32×32 USB proposal](../REQUIREMENTS.md) remains open. USB transport capacity, analog sockets and internal processing channels are separate counts. The Type-C shape in the sketch is a candidate. Verify actual SuperSpeed operation in [V05](../validation/TEST-PLAN.md), consistent with the [USB-IF connector guidance, p. 3](https://www.usb.org/sites/default/files/usb_type-c_language_product_and_packaging_guidelines_20230320.pdf#page=3).
+## Inside the box
 
-### Follow the lead vocal
+![Exploded concept showing separate power, Ethernet and link, USB, Wi-Fi, Linux, FPGA, clock, analog gain, conversion and output areas.](visuals/07-exploded.svg)
 
-1. **Soundcheck.** IN 1 feeds the preamp, analog-to-digital converter and local mix engine. The engineer sets the audience level and four independent monitor sends. Each physical mix goes through its own output conversion and line driver.
-2. **During the show.** The engineer selects IN 1 on the phone. A private copy goes to the engineer's headphones. Selecting or clearing that cue leaves every main and AUX send untouched. A deliberate gain or EQ edit can still affect mixes using that channel.
-3. **Recording.** A separate copy reaches track 1 on the recording computer. USB playback enters the mixer on separately assigned returns.
-4. **If a connection drops.** Losing Wi-Fi should end the phone session while wired control remains available. Losing USB should silence the affected playback returns and interrupt recording. In either case, the live microphone should continue to the PA and monitors at the existing settings. [V04, V06 and V08](../validation/TEST-PLAN.md) will check this behavior.
+The diagram separates sensitive analog circuits from switching supplies, radio and high-speed digital electronics. It shows six controlled preamps and phantom circuits feeding the ADC, FPGA processing, DAC and eight balanced line drivers. An embedded Linux processor handles applications. A dedicated USB controller and low-jitter audio clock are shown for the architecture study. The [alternatives](SYSTEM.md) remain open. Component positions and board outlines are illustrative.
 
-## When the show needs more inputs
+### Where the power goes
 
-![Link mixer A to B with one Ethernet cable. The computer sees one group with inputs 1–16 from A and 17–32 from B.](linked-mixers.svg)
-
-In this example, plug a microphone into B input 1 and select channel 17 on the same screen as A's inputs. The [linked mixer design](LINKED-MIXERS.md) follows that microphone to A's speakers and the PC recorder. It covers the two ways to connect the PC, the required driver, timing and recovery if the link fails.
-
-## Where the power goes
-
-For the first mock-up, allow space for a **retained 24 V DC input** and an external, enclosed AC-to-DC adapter. This keeps the mains conversion outside the box and lets us compare supply options before fixing the enclosure. The engineer must also carry and secure the adapter. An internal supply with a single mains lead remains an option for frequent rack use.
+Each box has its own supply. The proposed external adapter moves mains conversion outside the enclosure and adds a separate item to carry. Compare it with an internal supply for rack use.
 
 ```text
-Venue AC
-  └─ External adapter                         outside the mixer
-       └─ 24 V DC candidate → inlet, protection and power control
-            ├─ Analog supplies → mic preamps, line drivers and headphone amp
-            ├─ Converter and clock supplies → ADCs, DACs and timing
-            ├─ Switchable 48 V phantom → enabled mic inputs only
-            ├─ Local digital supplies → mix engine and memory
-            ├─ Interface supplies → USB, both Ethernet ports, processor and Wi-Fi
-            └─ Supervision → rail checks, reset, indicators and output mute
+Venue AC → external adapter → proposed 24 V DC inlet and power control
+  ├─ Analog supplies → six preamps, eight line drivers and optional phones
+  ├─ Converter and clock supplies → ADC, DAC and timing
+  ├─ Switched 48 V phantom → enabled microphone inputs only
+  ├─ Local digital supplies → FPGA and memory
+  ├─ Communications → USB, control LAN, both links, Linux and Wi-Fi
+  └─ Supervision → rail checks, reset, four status lights and output mute
 ```
 
-These are groups of loads. The number of regulators and the voltages for each device remain open. Each linked mixer needs its own supply. USB and Ethernet carry data in this proposal. PA amplifiers, powered monitors and IEM transmitters have their own supplies.
+Keep outputs muted until rails, routing and clocks are valid. Mute on loss of valid audio power. A network service restart should leave local mixing running. The [power study](../research/POWER.md) estimates the phantom branch. Total watts, input rating, connector type and cooling remain open.
 
-Keep the outputs muted at startup until the rails, audio clock and routing are ready. Mute on loss of valid audio power. A network service restart should leave the live audio path running. A loss of input power stops the mixer. No backup supply is assumed.
+## How the system scales
 
-**How big is the adapter?** The [power estimate](../research/POWER.md) shows how the number of powered microphones changes the load. The other loads, startup demand, conversion losses and thermal limits still have to be established before specifying current or watts.
+![Connector totals for one, two, three and six modules. Six modules have 36 inputs, 36 AUX and 12 main outputs.](visuals/08-scale.svg)
 
-## Review before choosing parts
+The proposed **64 recording and 64 playback channels** describe USB transport capacity. Six modules supply 36 physical mic/line inputs. Additional USB routes could carry buses or other internal signals. The number of independent mixes and supported sample-rate combinations still need agreement.
 
-| First review | What to settle |
-| --- | --- |
-| Walk through an actual event | List the sources, powered microphones, independent mixes, recording tracks, playback returns and engineer listening needs that must work together. Mark any missing or unnecessary sockets. |
-| Add a second box | Check which inputs, outputs and mixes must cross the link. Decide how many boxes a show needs and what must keep working during a cable failure. |
-| Try both installations | Check carrying and rack fit with a full-size paper panel, real plugs and a representative bundle of cables. Decide whether USB, Ethernet or the power switch should move to the front. |
-| Compare power arrangements | Compare the complete carry weight and setup time with an external adapter versus an internal supply. Include cable retention, heat, service access and electrical safety review. |
+The primary design point is 96 kHz, with optional 192 kHz operation under study. The [local latency objective](LATENCY-BUDGET.md) is below 0.25 ms from analog input to physical AUX or main output. Measure linked paths, DAW round trips and remote listening separately. All figures are preliminary.
 
-Carry the reviewed answers into the [first operating profile](../ROADMAP.md#first-milestone). The [internal architecture](SYSTEM.md) and [decision register](../decisions/README.md) cover the engineering choices that follow.
+## Earlier drawings
+
+The earlier [16-input panel](archive/16-input/mixer-panels.svg), [event connections](archive/16-input/show-connections.svg) and [two-box map](archive/16-input/linked-mixers.svg) remain available for comparison. The [first six-channel render](archive/hero-with-meters.png) had input LEDs. The current design moves that information into software.
+
+The [illustration notes](visuals/README.md) include the editable drawing source and render prompts. Return to the [requirements](../REQUIREMENTS.md) or [next review](../ROADMAP.md#first-milestone).

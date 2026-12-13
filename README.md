@@ -1,16 +1,18 @@
 # Digital Audio Mixer
 
-Digital Audio Mixer is an open-source project to build a lightweight mixer for sound engineers running live events. The design calls for one box that works freestanding or in a rack. The engineer controls the audience and stage mixes from a phone or computer and records separate tracks over USB.
+Digital Audio Mixer is an open-source project for live sound engineers. One compact module mixes six microphone or line inputs, drives six AUX outputs and supplies stereo mains. Link identical modules to work from one mixer screen and record through a single computer interface.
 
 **Current stage — concept and requirements.** The handbook and design proposals are available now. There are no buildable hardware files, firmware releases or measured results yet.
 
 [Engineering handbook](docs/README.md) · [Current progress](docs/progress/STATUS.md) · [Roadmap](docs/ROADMAP.md) · [Development log](docs/progress/SESSION-LOG.md)
 
-## The mixer at an event
+## The six-channel module
 
-[![Example mixer front and rear panels in rack and freestanding configurations](docs/architecture/mixer-panels.svg)](docs/architecture/PRODUCT-CONCEPT.md)
+[![Concept render of the six-input mixer, eight XLR outputs, four system indicators and optional headphones](docs/architecture/visuals/01-hero.png)](docs/architecture/PRODUCT-CONCEPT.md)
 
-The [product concept](docs/architecture/PRODUCT-CONCEPT.md) follows one show from microphone to loudspeaker. The socket counts, layout and 24 V supply in the drawing are examples for review.
+[Explore all eight views](docs/architecture/PRODUCT-CONCEPT.md) · [Front](docs/architecture/visuals/02-front.svg) · [Rear](docs/architecture/visuals/03-rear.svg) · [Six-module chain](docs/architecture/visuals/05-chain.svg) · [Inside the box](docs/architecture/visuals/07-exploded.svg)
+
+In the proposed six-module setup, 36 sources feed one recording interface. Five dedicated expansion cables link the boxes. One USB-C cable connects the master to the computer. The 64 × 64 USB target and local latency below 0.25 ms at 96 kHz still need verification.
 
 ## Follow the signal
 
@@ -20,7 +22,7 @@ In the proposed design, each microphone feeds a preamplifier and an audio conver
 | --- | --- |
 | How do the enclosure, boards, firmware and applications fit together? | [From design to a finished unit](PROJECT.md#from-design-to-a-finished-unit) |
 | How do the microphones, mixer, computer and phone connect? | [Connection drawing and example patch list](docs/architecture/PRODUCT-CONCEPT.md#at-the-event) |
-| Can two boxes appear as one mixer on the PC? | [Proposed Ethernet chain and combined audio interface](docs/architecture/LINKED-MIXERS.md) |
+| How does the PC see a group of mixers? | [Expansion links and combined audio interface](docs/architecture/LINKED-MIXERS.md) |
 | Where does the hotspot antenna go in a rack? | [Antenna placement and coverage checks](docs/architecture/PRODUCT-CONCEPT.md#hotspot-antenna) |
 | How would the box get power? | [Power distribution](docs/architecture/PRODUCT-CONCEPT.md#where-the-power-goes) and [load estimate](docs/research/POWER.md) |
 | What happens inside the mixer? | [System diagram](PROJECT.md#3-architectural-concept) |

@@ -24,18 +24,18 @@ Phantom power supplies compatible microphones over their audio cables. The [DPA 
 | Powered microphone inputs | Current from the 48 V rail | Power drawn from that rail |
 | ---: | ---: | ---: |
 | 0 | 0 mA | 0 W |
+| 1 | 10 mA | 0.48 W |
+| 2 | 20 mA | 0.96 W |
 | 4 | 40 mA | 1.92 W |
-| 8 | 80 mA | 3.84 W |
-| 12 | 120 mA | 5.76 W |
-| 16 | 160 mA | 7.68 W |
+| 6 | 60 mA | 2.88 W |
 
-`P48 rail load = powered input count × 48 V × 0.010 A`. The 16-input case replaces the line sources in the [example patch](../architecture/PRODUCT-CONCEPT.md#example-patch-list) with powered microphones. This is a planning case for the supply side, including the feed network. The microphone receives only part of that power. The converter itself also consumes power.
+`P48 rail load = powered input count × 48 V × 0.010 A`. The six-input case assumes all six combo sockets have powered microphones connected. This is a planning case for the supply side, including the feed network. The microphone receives only part of that power. The converter itself also consumes power.
 
-For illustration, at **85% assumed** end-to-end efficiency from the 24 V inlet to the phantom rail, that last row would draw `7.68 W / 0.85 ≈ 9.04 W` or about `0.38 A` at the inlet. This accounts for the phantom branch alone. Actual efficiency, voltage tolerance, inrush and fault conditions remain to be checked.
+For illustration, at **85% assumed** end-to-end efficiency from the 24 V inlet to the phantom rail, that last row would draw `2.88 W / 0.85 ≈ 3.39 W` or about `0.14 A` at the inlet. This covers only phantom power on one unit. With all 36 inputs powered across six independent modules the six 48 V rails together supply 17.28 W in this example. Actual efficiency, voltage tolerance, inrush and fault conditions remain to be checked.
 
 ## What sets the adapter rating
 
-1. For the same show, inventory every [load group](../architecture/PRODUCT-CONCEPT.md#where-the-power-goes). Include the headphone amplifier if fitted. Record voltage, current under sustained load, startup and peak demand, efficiency and the source for each value. Keep unknowns open.
+1. For the same show, inventory every [load group](../architecture/PRODUCT-CONCEPT.md#where-the-power-goes). Include the Gigabit control port, both expansion links, dual-band radio and optional headphone amplifier. Compare standalone, linked and master configurations. Record voltage, current under sustained load, startup and peak demand, efficiency and the source for each value. Keep unknowns open.
 2. Refer each load to the DC inlet once. For a branch, divide its load power by the combined efficiency of the conversion stages feeding it. Sum simultaneous demands without counting intermediate rails twice. Account for cable loss and the lowest allowed input voltage.
 3. Check peak duration, startup behavior, ambient temperature, derating and required margin against candidate supplies. Measure the total with audio, USB and Wi-Fi running together. Compare idle and full load for noise, temperature and output transients.
 4. In [V09 and V11](../validation/TEST-PLAN.md), repeat the checks freestanding and in a populated rack. Use the results for [ADR-007 and ADR-008](../decisions/README.md).
