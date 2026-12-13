@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="840" viewBox="0 0 1280 840" role="img" aria-labelledby="title desc">
+  <title id="title">Portable live mixer, example front and rear panels</title>
+  <desc id="desc">Front view with detachable rack ears, sixteen shared mic or line sockets, six auxiliary line outputs, main left and right, status and engineer headphones. Rear view on feet with USB audio, Ethernet, cooling space, retained DC input and switch. All counts and connector choices are for discussion.</desc>
+  <defs>
+    <style>
+      text {font-family:Arial,Helvetica,sans-serif; fill:#142e3b}
+      .small {font-size:17px; font-weight:bold; letter-spacing:1.8px}
+      .note {font-size:21px; fill:#365569}
+      .label {font-size:16px; font-weight:bold; fill:#eaf3fa; letter-spacing:1px}
+      .num {font-size:19px; font-weight:bold; fill:#fff; text-anchor:middle}
+      .mic {fill:#67edd1} .aux {fill:#8ccfff} .main {fill:#ffca73}
+      .line {stroke:#486073; stroke-width:1.5}
+    </style>
+    <linearGradient id="face" x2="0" y2="1">
+      <stop stop-color="#233849"/><stop offset="1" stop-color="#132431"/>
+    </linearGradient>
+    <linearGradient id="metal" x2="0.3" y2="1">
+      <stop stop-color="#eef5f9"/><stop offset=".45" stop-color="#869eac"/><stop offset=".6" stop-color="#4e6474"/><stop offset="1" stop-color="#adbdc8"/>
+    </linearGradient>
+    <radialGradient id="knob" cx=".36" cy=".3" r=".66">
+      <stop stop-color="#586d7e"/><stop offset="1" stop-color="#203140"/>
+    </radialGradient>
+    <g id="screw">
+      <circle r="5" fill="#0b1821" stroke="#556b7e"/><path d="M-2.5 0h5M0-2.5v5" stroke="#8599a6"/>
+    </g>
+    <g id="ear">
+      <rect x="-26" width="52" height="258" rx="5" fill="#344957"/>
+      <path d="M-7 28h14M-7 230h14" stroke="#101e29" stroke-width="21" stroke-linecap="round"/>
+      <path d="M-7 28h14M-7 230h14" stroke="#edf3f7" stroke-width="15" stroke-linecap="round"/>
+    </g>
+    <g id="housing">
+      <rect x="94" y="4" width="1092" height="258" rx="10" fill="#0d1d29"/>
+      <rect x="94" width="1092" height="254" rx="9" fill="url(#face)" stroke="#0d1d29" stroke-width="2"/>
+      <path d="M103 3h1074" stroke="#536776" stroke-width="2"/>
+      <use xlink:href="#screw" x="108" y="14"/><use xlink:href="#screw" x="1172" y="14"/>
+      <use xlink:href="#screw" x="108" y="240"/><use xlink:href="#screw" x="1172" y="240"/>
+    </g>
+    <g id="combo">
+      <rect x="-31" y="-29" width="62" height="58" rx="10" fill="#101b23" stroke="#455768"/>
+      <circle r="28" fill="#0b131b" stroke="#748694" stroke-width="2"/>
+      <circle r="23" fill="#344757" stroke="#070f16" stroke-width="3"/>
+      <path d="M-6-27h12v8H-6z" fill="#96a8b6"/>
+      <g stroke="#627783" fill="#04090f">
+        <circle cx="-13" cy="-7" r="4.8"/><circle cx="13" cy="-7" r="4.8"/><circle cy="15" r="4.8"/>
+      </g>
+      <circle r="8" fill="#04090f" stroke="url(#metal)" stroke-width="3.5"/>
+    </g>
+    <g id="eight">
+      <use xlink:href="#combo"/><use xlink:href="#combo" x="80"/><use xlink:href="#combo" x="160"/><use xlink:href="#combo" x="240"/>
+      <use xlink:href="#combo" x="320"/><use xlink:href="#combo" x="400"/><use xlink:href="#combo" x="480"/><use xlink:href="#combo" x="560"/>
+    </g>
+    <g id="xlr">
+      <circle r="30" fill="#0a1822" stroke="#536a79" stroke-width="1.5"/>
+      <circle r="25" fill="#182630" stroke="url(#metal)" stroke-width="5"/>
+      <g fill="#ffe1a2" stroke="#0a1015" stroke-width="2">
+        <circle cx="-11" cy="-6" r="4.7"/><circle cx="11" cy="-6" r="4.7"/><circle cy="12" r="4.7"/>
+      </g>
+    </g>
+    <g id="output-row">
+      <use xlink:href="#xlr" x="803"/><use xlink:href="#xlr" x="881"/>
+      <use xlink:href="#xlr" x="959"/><use xlink:href="#xlr" x="1046"/>
+    </g>
+    <g id="vents" stroke="#081723" stroke-width="10" stroke-linecap="round">
+      <path d="M0 0v78m19-78v78m19-78v78m19-78v78m19-78v78m19-78v78m19-78v78m19-78v78m19-78v78m19-78v78"/>
+    </g>
+  </defs>
+  <rect width="1280" height="840" fill="#edf3f7"/>
+  <text x="42" y="47" font-size="32" font-weight="bold">Portable live mixer</text>
+  <text x="1238" y="45" class="small" text-anchor="end">PANEL STUDY   /   01</text>
+  <path d="M42 69H1238" stroke="#becdd6" stroke-width="2"/>
+  <text x="42" y="108" class="small">FRONT</text>
+  <text x="148" y="109" class="note">Rack setup with removable side brackets</text>
+  <g transform="translate(0 130)">
+    <use xlink:href="#ear" x="68"/><use xlink:href="#ear" x="1212"/>
+    <use xlink:href="#housing"/>
+    <path class="line" d="M757 14v224m246-224v224m86-224v224"/>
+    <path d="M120 38h622" stroke="#67edd1" stroke-width="3"/>
+    <path d="M773 38h214" stroke="#8ccfff" stroke-width="3"/>
+    <path d="M1014 38h65" stroke="#ffca73" stroke-width="3"/>
+    <text class="label mic" x="123" y="28">MIC / LINE INPUTS</text>
+    <text class="label aux" x="780" y="28">AUX OUT</text>
+    <text class="label main" x="1046" y="28" text-anchor="middle">MAIN</text>
+    <use xlink:href="#eight" x="150" y="102"/><use xlink:href="#eight" x="150" y="202"/>
+    <use xlink:href="#output-row" y="102"/><use xlink:href="#output-row" y="202"/>
+    <g class="num">
+      <text class="num" x="150 230 310 390 470 550 630 710" y="65" letter-spacing="0">12345678</text>
+      <text class="num" x="150" y="165">9</text><text class="num" x="230" y="165">10</text>
+      <text class="num" x="310" y="165">11</text><text class="num" x="390" y="165">12</text>
+      <text class="num" x="470" y="165">13</text><text class="num" x="550" y="165">14</text>
+      <text class="num" x="630" y="165">15</text><text class="num" x="710" y="165">16</text>
+      <text class="num aux" x="803 881 959" y="65">135</text><text class="num aux" x="803 881 959" y="165">246</text>
+      <text class="num main" x="1046" y="65">L</text><text class="num main" x="1046" y="165">R</text>
+    </g>
+    <g text-anchor="middle">
+      <circle cx="1136" cy="36" r="6" fill="#67edd1"/>
+      <text x="1136" y="62" class="label">READY</text>
+      <path d="M1121 88q15-14 30 0m-24 7q9-8 18 0" fill="none" stroke="#8ccfff" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="1136" cy="102" r="3" fill="#8ccfff"/>
+      <text x="1136" y="133" class="label">PHONES</text>
+      <circle cx="1136" cy="166" r="23" fill="url(#knob)" stroke="#091620" stroke-width="4"/>
+      <path d="M1122 179l9-9" stroke="#fff" stroke-width="3"/>
+      <circle cx="1136" cy="216" r="13" stroke="url(#metal)" stroke-width="6" fill="#060e14"/>
+    </g>
+  </g>
+  <text x="42" y="451" class="small">REAR</text>
+  <text x="148" y="452" class="note">Freestanding setup with feet and space for cable retention</text>
+  <g transform="translate(0 476)" text-anchor="middle">
+    <rect x="135" y="257" width="94" height="22" rx="5" fill="#263743"/>
+    <rect x="1051" y="257" width="94" height="22" rx="5" fill="#263743"/>
+    <use xlink:href="#housing"/>
+    <path class="line" d="M281 30v196m165-196v196m449-196v196m149-196v196"/>
+    <text class="label aux" x="196" y="58">USB AUDIO</text>
+    <rect x="151" y="107" width="90" height="37" rx="18.5" fill="#05121c" stroke="url(#metal)" stroke-width="5"/>
+    <rect x="166" y="121" width="60" height="9" rx="4.5" fill="#69b1db"/>
+    <text class="label" x="196" y="202">TO PC</text>
+    <text class="label aux" x="363" y="58">ETHERNET</text>
+    <rect x="321" y="90" width="84" height="72" rx="5" fill="url(#metal)"/>
+    <path d="M330 100h66v40h-16v11h-34v-11h-16z" fill="#0a151b"/>
+    <path d="M342 100v13m6-13v13m6-13v13m6-13v13m6-13v13m6-13v13m6-13v13m6-13v13" stroke="#f8ce82" stroke-width="3"/>
+    <rect x="326" y="148" width="14" height="9" fill="#67edd1"/><rect x="386" y="148" width="14" height="9" fill="#ffca73"/>
+    <text class="label" x="363" y="202">CONTROL</text>
+    <use xlink:href="#vents" x="484" y="85"/><use xlink:href="#vents" x="686" y="85"/>
+    <text class="label" x="670" y="202">KEEP CLEAR</text>
+    <text class="label main" x="970" y="58">DC IN</text>
+    <circle cx="970" cy="126" r="38" fill="#0c1820" stroke="url(#metal)" stroke-width="6"/>
+    <circle cx="970" cy="126" r="24" fill="#050d13" stroke="#536a79" stroke-width="4"/>
+    <path d="M960 91h20v10h-20z" fill="#8c9da9"/>
+    <text class="label" x="970" y="202">24 V</text>
+    <text class="label" x="1113" y="58">POWER</text>
+    <rect x="1080" y="81" width="66" height="90" rx="7" fill="#09131a" stroke="#506674" stroke-width="2"/>
+    <rect x="1088" y="89" width="50" height="74" rx="4" fill="#293e4e"/>
+    <path d="M1113 99v16" stroke="#fff" stroke-width="3"/>
+    <circle cx="1113" cy="143" r="8" fill="none" stroke="#fff" stroke-width="3"/>
+  </g>
+  <path d="M42 756H1238" stroke="#becdd6" stroke-width="2"/>
+  <text x="42" y="805" class="note">Example only. Port counts, positions, voltage and mounting dimensions remain open.</text>
+  <text x="1238" y="805" class="small" text-anchor="end">NOT TO SCALE</text>
+</svg>

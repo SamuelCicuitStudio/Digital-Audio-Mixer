@@ -8,7 +8,9 @@
 
 ## 1. What we are building
 
-The goal is a complete professional digital audio mixer, from the shape of the enclosure to the firmware running inside it. The Behringer X AIR XR18 is a reference for the use case. The project covers original industrial design, mechanical assemblies, analog and digital electronics, audio processing, embedded firmware, computer audio integration, control software, manufacturing and final testing.
+The goal is a complete professional digital audio mixer for a sound engineer running a live event. The engineer can carry the lightweight box between venues, set it up freestanding or install it in a rack. The [product concept](docs/architecture/PRODUCT-CONCEPT.md) shows how the same mixer could serve both installations. The Behringer X AIR XR18 is a reference for the use case.
+
+The project covers original industrial design, mechanical assemblies, analog and digital electronics, audio processing, embedded firmware, computer audio integration, control software, manufacturing and final testing.
 
 The mixer must work for live sound reinforcement (front of house, FOH / façade), physical auxiliary outputs for musicians' in-ear monitoring (IEM), multitrack computer recording and playback, and remote operation from a phone or computer. A distinctive feature is the ability for an engineer to select a microphone, channel processing stage or bus and hear that signal through the phone/PC headphones while adjusting the mixer, independently of the PA and musicians' mixes.
 
@@ -17,6 +19,7 @@ The mixer must work for live sound reinforcement (front of house, FOH / façade)
 The following requirements originate from the project discussions. Their numeric performance limits and implementation details remain to be specified. See [requirements](docs/REQUIREMENTS.md) for the canonical numbered requirements.
 
 - Custom electronics with balanced analog XLR microphone acquisition, amplification, conversion and digital audio processing.
+- Lightweight enclosure for freestanding and rack use. The mass limit, rack height, mounting hardware and panel arrangement are open.
 - Physical FOH/main and AUX/IEM outputs, with minimum practical, deterministic local signal latency.
 - A true USB 3.0 SuperSpeed **device** interface for multichannel computer audio, with Windows ASIO support; recording and playback capability to be specified.
 - Ethernet remote control and an integrated Wi-Fi hotspot for local operation without an external router or internet.
@@ -35,9 +38,11 @@ The following requirements originate from the project discussions. Their numeric
 | Software | Computer audio integration, remote control and monitoring | A channel selected in the application corresponds to the labeled physical input and the correct audio stream. |
 | Production and verification | Parts list, fabrication files, assembly and programming instructions, and test records | Each tested unit can be traced to the exact mechanical, electrical and software revisions used to build it. |
 
-These are design responsibilities. The exterior shape, dimensions, materials, mounting method and production process remain open. The [verification plan](docs/validation/TEST-PLAN.md) includes checks for mechanical fit and the assembled mixer.
+The exact shape, dimensions, materials, rack attachment and production process remain open. The [verification plan](docs/validation/TEST-PLAN.md) includes checks for carry weight, mechanical fit and the assembled mixer.
 
 ## 3. Architectural concept
+
+Start with the [external connections](docs/architecture/PRODUCT-CONCEPT.md#at-the-event) and [power distribution](docs/architecture/PRODUCT-CONCEPT.md#where-the-power-goes). The diagram below follows the signals inside the box.
 
 ```mermaid
 flowchart LR

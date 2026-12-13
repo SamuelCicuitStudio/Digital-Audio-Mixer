@@ -1,10 +1,16 @@
 # Digital Audio Mixer
 
-Digital Audio Mixer is an open-source project to design a complete mixer for live sound and multitrack recording. It starts with the enclosure shape and panel layout and extends through mechanical parts, electronics, FPGA logic, firmware, control software, assembly and testing.
+Digital Audio Mixer is an open-source project to build a lightweight mixer for sound engineers running live events. The design calls for one box that works freestanding or in a rack. The engineer controls the audience and stage mixes from a phone or computer and records separate tracks over USB.
 
 **Current stage — concept and requirements.** The handbook and design proposals are available now. There are no buildable hardware files, firmware releases or measured results yet.
 
 [Engineering handbook](docs/README.md) · [Current progress](docs/progress/STATUS.md) · [Roadmap](docs/ROADMAP.md) · [Development log](docs/progress/SESSION-LOG.md)
+
+## The mixer at an event
+
+[![Example mixer front and rear panels in rack and freestanding configurations](docs/architecture/mixer-panels.svg)](docs/architecture/PRODUCT-CONCEPT.md)
+
+The [product concept](docs/architecture/PRODUCT-CONCEPT.md) follows one show from microphone to loudspeaker. The socket counts, layout and 24 V supply in the drawing are examples for review.
 
 ## Follow the signal
 
@@ -13,7 +19,9 @@ In the proposed design, each microphone feeds a preamplifier and an audio conver
 | What would you like to know? | Start here |
 | --- | --- |
 | How do the enclosure, boards, firmware and applications fit together? | [From design to a finished unit](PROJECT.md#from-design-to-a-finished-unit) |
-| How do the microphones, mixer, computer and phone connect? | [System diagram](PROJECT.md#3-architectural-concept) |
+| How do the microphones, mixer, computer and phone connect? | [Connection drawing and example patch list](docs/architecture/PRODUCT-CONCEPT.md#at-the-event) |
+| How would the box get power? | [Power distribution](docs/architecture/PRODUCT-CONCEPT.md#where-the-power-goes) and [load estimate](docs/research/POWER.md) |
+| What happens inside the mixer? | [System diagram](PROJECT.md#3-architectural-concept) |
 | What happens to live audio if USB or Wi-Fi stalls? | [Audio engine and interface design](docs/architecture/SYSTEM.md) |
 | How much delay might a musician hear? | [Local latency estimate and measurement plan](docs/architecture/LATENCY-BUDGET.md) |
 | Which features are confirmed and which are proposals? | [Product requirements](docs/REQUIREMENTS.md) |

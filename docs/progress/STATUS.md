@@ -2,19 +2,17 @@
 
 [Mixer overview](../../README.md) · [Engineering handbook](../README.md) · [Roadmap](../ROADMAP.md) · [Development log](SESSION-LOG.md)
 
-**13 December 2026 · Concept and requirements · [Session S003](SESSION-LOG.md#s003)**
+**13 December 2026 · Concept and requirements · [Session S004](SESSION-LOG.md#s004)**
 
 The [first public revision](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/commit/b8323841e30d53ea0604445d361b1f3baf2e54362f83bbd6ec4f7b1b42eb9c7c) records the product concept in 13 Markdown files. It contains no schematics, FPGA logic, firmware, application code or bench measurements.
 
 ## What changed
 
-The [project charter](../../PROJECT.md#from-design-to-a-finished-unit) now follows the mixer from its exterior shape and panel layout through assembly, programming and testing. The [license guide](../../README.md#license) covers the original designs, FPGA logic, firmware, software and documentation. Commercial reuse is permitted. The repository currently contains documentation and license texts. Buildable design files and verified results are still ahead.
+The [product concept](../architecture/PRODUCT-CONCEPT.md) shows a lightweight box for a sound engineer running an event, usable freestanding or in a rack. It includes front and rear views, a connection drawing, an example patch list and a power distribution sketch. The [power study](../research/POWER.md) compares supply locations and estimates one load. No port count, panel arrangement, power rating or component has been approved.
 
 ## What comes next
 
-Begin [T02](../ROADMAP.md#first-milestone) by counting the microphone and line inputs and independent stage mixes for one show. Record where the mixer will sit and how cables will reach each panel. Count mixes and physical outputs separately because a stereo monitor mix uses two output channels.
-
-The next step is to add processing channels, USB recording and playback counts, and remote listening to the same profile. The proposed 32×32 USB configuration does not determine how many physical inputs to build.
+Continue [T02](../ROADMAP.md#first-milestone) by walking a real event through the [example patch list](../architecture/PRODUCT-CONCEPT.md#example-patch-list). Identify missing connections and unnecessary ones. Review carrying weight, rack access, supply placement and simultaneous phantom demand before setting limits for the first operating profile.
 
 ## Engineering status
 
@@ -22,7 +20,8 @@ The next step is to add processing channels, USB recording and playback counts, 
 |---|---|---|
 | [Project charter](../../PROJECT.md) | Concept published | Owner review of the scope |
 | [Product requirements](../REQUIREMENTS.md) | Initial baseline | Confirm I/O count, priorities and limits |
-| Industrial and mechanical design | In scope, shape and dimensions open | Installation constraints, panel mock-up and board fit review |
+| Industrial and mechanical design | Lightweight freestanding and rack use confirmed | Carry kit weight limit, rack envelope and full-size panel mock-up with real cables |
+| Power supply | External DC example, internal supply still open | Load inventory, transients, thermal limits and comparison of the complete carry kits |
 | Analog front end | Candidate concepts | Official source comparison, noise/headroom/fault analysis |
 | Local latency | Proposed targets and example budget | Verified converter modes and full-load scheduling |
 | FPGA | Leading concept | Workload/resource/timing model |

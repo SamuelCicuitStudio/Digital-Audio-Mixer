@@ -1,6 +1,6 @@
 # System architecture — proposed v0.1
 
-Status: concept, not approved. See the charter for the top-level diagram and requirements for acceptance criteria.
+**Proposed architecture.** Start at the [panel and equipment drawings](PRODUCT-CONCEPT.md), then follow the [internal signal diagram](../../PROJECT.md#3-architectural-concept) and [power distribution](PRODUCT-CONCEPT.md#where-the-power-goes). The [requirements](../REQUIREMENTS.md) track acceptance criteria.
 
 | Block | Responsibility | Candidate interface | Critical constraint |
 |---|---|---|---|

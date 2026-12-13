@@ -2,7 +2,7 @@
 
 [Mixer overview](../README.md) · [Engineering handbook](README.md) · [Current progress](progress/STATUS.md) · [Development log](progress/SESSION-LOG.md)
 
-The concept is public. The next step is to agree on a minimum operating profile for a live show. Research for phase 02 can begin while the requirements are taking shape. A phase closes when the [status page](progress/STATUS.md) links to evidence for its exit criteria.
+Start with a walkthrough of the [portable mixer concept](architecture/PRODUCT-CONCEPT.md). Review the panels, external connections and power arrangement for a real event before agreeing on a minimum operating profile. A phase closes when the [status page](progress/STATUS.md) links to evidence for its exit criteria.
 
 | Phase | Work | Exit gate | State |
 |---|---|---|---|
@@ -17,12 +17,13 @@ The concept is public. The next step is to agree on a minimum operating profile 
 
 ## First milestone
 
-Start with a show in which the engineer mixes for the audience, provides independent monitor mixes, listens to a selected channel remotely and records to a computer. Define which functions must operate simultaneously. Use the same scenario when estimating converter, processing and USB requirements.
+Walk through the [example patch list](architecture/PRODUCT-CONCEPT.md#example-patch-list) with a sound engineer's actual event in mind. Mark additions, changes and removals. Check freestanding and rack use. Keep example counts provisional until reviewed. Use the same simultaneous workload when estimating converter, power, processing and USB requirements.
 
 | Question for T02 | What to capture in the [requirements](REQUIREMENTS.md) |
 | --- | --- |
 | What plugs into the mixer? | Microphone and line input counts, including any shared connectors |
-| Where will the mixer sit during a show? | Mounting, available space, cable approach, label visibility, cooling and service access |
+| How does the engineer carry and install it? | Unit and carry kit weight limits, rack height and loaded depth, stability, cable approach, visibility, cooling and access in both setups |
+| How will it get power? | Available venue power, supply location, cable retention, simultaneous phantom demand, startup and behavior after power loss |
 | What does each musician hear? | Number of independent mono and stereo mixes, then the physical outputs needed for those mixes and the main speakers |
 | What must the engine process at once? | Active input channels, playback returns, mix buses and processing per channel |
 | What goes to and from the computer? | Separate capture and playback counts for each proposed sample rate and format |
@@ -33,12 +34,12 @@ This milestone is complete when one reviewed profile identifies the required min
 ## Priority feasibility tasks
 
 - T01 — Completed the [repository review](progress/SESSION-LOG.md#s001) against the published concept.
-- T02 — Define the [first operating profile](#first-milestone) and separate required performance from expansion options.
+- T02 — Review the [panel and connection drawings](architecture/PRODUCT-CONCEPT.md) before fixing the [first operating profile](#first-milestone). Separate required performance from expansion options.
 - T03 — Collect ADC and DAC filter and serial timing data from manufacturers. Calculate local latency across rates and modes.
 - T04 — Compare a dedicated SuperSpeed USB peripheral with a Linux USB gadget. Check driver compatibility, licensing and isochronous endpoint limits.
 - T05 — Derive FPGA operations per frame, data rates, deadlines, numeric precision, memory and pin needs under worst-case load.
 - T06 — Compare processors and Wi-Fi modules for access point support. Prototype independent monitor streaming and reconnection.
-- T07 — Review clocks, power, reset behavior, failure handling and the physical separation of analog and digital circuits.
+- T07 — Complete the [power budget and supply comparison](research/POWER.md). Review clocks, reset behavior, failure handling and the physical separation of analog and digital circuits.
 - T08 — Compare panel and enclosure concepts against T02. Check the proposed connector layout with a full-size mock-up before fixing the board outlines.
 - T09 — Identify tools, dependencies and redistribution terms for each subsystem. Plan the [source and build check](validation/TEST-PLAN.md) before selecting dependencies that could prevent a public build.
 

@@ -23,11 +23,13 @@ Confirmed means the feature was requested in the conversation; numeric targets a
 | REQ-MON-003 | PROPOSED | Measure remote end-to-end latency and jitter; define acceptable bounds per client. Use physical outputs for time-critical musician IEM. |
 | REQ-HW-001 | CONFIRMED | Original electronic hardware development; KiCad-native design sources. |
 | REQ-HW-002 | PROPOSED | Modular input/output boards, synchronized audio clock, power/reset isolation, watchdogs and safe output mute behavior. |
+| REQ-HW-003 | PROPOSED | Run the live mixer from a dedicated supply with the computer disconnected. Verify startup, sustained simultaneous loads, input loss and recovery with the agreed phantom load. Supply location, voltage, rating and connector remain open. See the [power study](research/POWER.md). |
 | REQ-MECH-001 | CONFIRMED | Design the exterior shape, panels, markings, enclosure and internal mounting as part of the mixer. Verify fit and connector access with the assembled boards and cables. Dimensions, materials and tolerances remain open. |
+| REQ-MECH-002 | CONFIRMED | Provide a lightweight box that a sound engineer can carry between events, use freestanding and install in a rack. Verify carry weight, stability, rack fit and access with cables attached in [both setups](architecture/PRODUCT-CONCEPT.md#one-box-in-two-setups). Weight limits and rack dimensions remain open. |
 | REQ-SYS-001 | CONFIRMED | Deliver a working mixer that integrates the enclosure, electronics, digital processing, firmware and applications. Verify the agreed live-show functions on the same assembled unit. |
 | REQ-SRC-001 | CONFIRMED | Release the project's original editable designs, firmware and software for reuse, including commercial builds. Identify the sources, licenses and build instructions that correspond to each product release. |
 | REQ-EXT-001 | PROPOSED | Optional recording storage, AES67, stage-box expansion, advanced FX, touchscreen. Not in baseline unless approved. |
 
 ## Open acceptance parameters
 
-Define physical channel counts, mono and stereo AUX mixes, main and headphone outputs, sample rates, USB formats, audio performance limits, latency measurement conditions, remote client counts and supported operating systems. Agree on the installation environment, enclosure dimensions, panel access, mounting, cooling, EMC, safety, cost and reliability targets before production PCB design.
+Define physical channel counts, mono and stereo AUX mixes, main and headphone outputs, sample rates, USB formats, audio performance limits, latency measurement conditions, remote client counts and supported operating systems. Agree on weight limits for the unit and carry kit, installed dimensions, panel access, rack mounting, input power, simultaneous phantom demand, cooling, EMC, safety, cost and reliability targets before production PCB design.

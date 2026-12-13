@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="758" viewBox="0 0 1280 758" role="img" aria-labelledby="title desc">
+  <title id="title">What connects to the live mixer at an event</title>
+  <desc id="desc">Microphones and line instruments feed the local mixer. It drives the PA and stage monitor equipment. A computer sends and records USB audio. The engineer listens at the mixer or on a phone or PC over Ethernet or Wi-Fi. A separate adapter powers the mixer.</desc>
+  <defs>
+    <style>
+      text {font-family:Arial,Helvetica,sans-serif; fill:#142e3b}
+      .head {font-size:25px; font-weight:bold}
+      .note {font-size:21px; fill:#365569}
+      .small {font-size:17px; font-weight:bold; letter-spacing:1.8px}
+      .port {font-size:21px; font-weight:bold; fill:#fff}
+      .detail {font-size:20px; fill:#caddE9}
+      .wire {fill:none; stroke-width:4; stroke-linejoin:round; stroke-linecap:round}
+      .icon {fill:none; stroke:#365569; stroke-width:3; stroke-linejoin:round; stroke-linecap:round}
+    </style>
+  </defs>
+  <rect width="1280" height="758" fill="#edf3f7"/>
+  <text x="42" y="47" class="head" style="font-size:32px">At the event</text>
+  <text x="1238" y="45" class="small" text-anchor="end">CONNECTIONS   /   01</text>
+  <path d="M42 69H1238" stroke="#becdd6" stroke-width="2"/>
+  <rect x="404" y="98" width="472" height="552" rx="16" fill="#142837"/>
+  <path d="M429 236H851M429 374H851M429 512H851" stroke="#486073" stroke-width="1.5"/>
+  <path d="M640 121v92m0 46v92m0 46v92m0 46v92" stroke="#486073" stroke-width="1.5"/>
+  <g text-anchor="middle">
+    <text x="522" y="161" class="port" style="fill:#67edd1">MIC IN</text>
+    <text x="522" y="194" class="detail">XLR</text>
+    <text x="522" y="299" class="port" style="fill:#67edd1">LINE IN</text>
+    <text x="522" y="332" class="detail">Shared jack</text>
+    <text x="522" y="437" class="port" style="fill:#d4bcff">USB AUDIO</text>
+    <text x="522" y="470" class="detail">Mixer as device</text>
+    <text x="522" y="575" class="port" style="fill:#ffca73">DC IN</text>
+    <text x="522" y="608" class="detail">24 V candidate</text>
+    <text x="758" y="161" class="port" style="fill:#ffca73">MAIN L / R</text>
+    <text x="758" y="194" class="detail">Stereo line out</text>
+    <text x="758" y="299" class="port" style="fill:#8ccfff">AUX OUT</text>
+    <text x="758" y="332" class="detail">Monitor mixes</text>
+    <text x="758" y="437" class="port">PHONES</text>
+    <text x="758" y="470" class="detail">Local cue</text>
+    <text x="758" y="575" class="port" style="fill:#d4bcff">LAN / WI-FI</text>
+    <text x="758" y="608" class="detail">Control and cue</text>
+  </g>
+  <g class="wire">
+    <path stroke="#087b6f" d="M313 167h82m-13-11 13 11-13 11M313 305h82m-13-11 13 11-13 11"/>
+    <path stroke="#7653b2" d="M313 443h82m-13-11 13 11-13 11m-56-22-13 11 13 11"/>
+    <path stroke="#af650e" d="M313 581h82m-13-11 13 11-13 11M885 167h82m-13-11 13 11-13 11"/>
+    <path stroke="#186fa7" d="M885 305h82m-13-11 13 11-13 11"/>
+    <path stroke="#365569" d="M885 443h82m-13-11 13 11-13 11"/>
+    <path stroke="#7653b2" d="M885 581h82m-13-11 13 11-13 11m-56-22-13 11 13 11"/>
+  </g>
+  <g class="icon">
+    <g transform="translate(48 112) rotate(34 20 21)">
+      <circle cx="20" cy="12" r="11"/><path d="M14 22l2 22h8l2-22M10 10h20"/>
+    </g>
+    <g transform="translate(43 249)">
+      <rect width="53" height="34" rx="3"/><path d="M11 18v15m10-15v15m11-15v15m10-15v15"/>
+      <path d="M11 1v16M21 1v16M42 1v16" stroke-width="6"/>
+    </g>
+    <g transform="translate(45 387)">
+      <rect width="46" height="31" rx="3"/><path d="M-4 37h54M8 16h6l3-7 6 14 5-14 3 7h7"/>
+    </g>
+    <g transform="translate(42 525)">
+      <rect x="7" width="42" height="32" rx="5"/><path d="M0 16h7m42 0h7M30 6l-8 11h11l-7 9"/>
+    </g>
+    <g transform="translate(991 108)">
+      <rect width="30" height="45" rx="3"/><circle cx="15" cy="29" r="9"/><circle cx="15" cy="10" r="3"/>
+      <path d="M39 14q7 7 0 14m7-20q13 13 0 26"/>
+    </g>
+    <g transform="translate(991 247)">
+      <path d="M0 40l8-30h23l21 30zM8 10l15 30M9 32l2-7M37 4q7-6 13 0m-19-7q13-12 25 0"/>
+    </g>
+    <g transform="translate(991 386)">
+      <path d="M0 29v-9a21 21 0 0 1 42 0v9"/>
+      <rect y="21" width="10" height="18" rx="3"/><rect x="32" y="21" width="10" height="18" rx="3"/>
+    </g>
+    <g transform="translate(991 521)">
+      <rect width="24" height="42" rx="4"/><path d="M9 36h6M33 11q12-11 24 0M38 17q7-6 14 0M44 23h2"/>
+    </g>
+  </g>
+  <text x="42" y="187" class="head">Mics and DI boxes</text>
+  <text x="42" y="218" class="note">Vocals, drums, bass</text>
+  <text x="42" y="325" class="head">Line sources</text>
+  <text x="42" y="356" class="note">Keys, stereo playback</text>
+  <text x="42" y="463" class="head">Recording PC</text>
+  <text x="42" y="494" class="note">Record and play back</text>
+  <text x="42" y="601" class="head">External adapter</text>
+  <text x="42" y="632" class="note">Venue AC to mixer DC</text>
+  <text x="991" y="187" class="head">Audience PA</text>
+  <text x="991" y="218" class="note">Active speakers or amp</text>
+  <text x="991" y="325" class="head">Stage monitors</text>
+  <text x="991" y="356" class="note">IEM systems or wedges</text>
+  <text x="991" y="463" class="head">Engineer at mixer</text>
+  <text x="991" y="494" class="note">Wired headphones</text>
+  <text x="991" y="601" class="head">Engineer in room</text>
+  <text x="991" y="632" class="note">Phone or PC with audio</text>
+  <path d="M42 683H1238" stroke="#becdd6" stroke-width="2"/>
+  <text x="42" y="727" class="note">Arrows show the direction at each port. Any input can feed several mixes at once.</text>
+  <text x="1238" y="727" class="small" text-anchor="end">DRAFT</text>
+</svg>

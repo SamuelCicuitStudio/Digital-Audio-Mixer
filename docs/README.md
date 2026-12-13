@@ -4,10 +4,11 @@
 
 ## Read from the system down
 
-1. The [project charter](../PROJECT.md#from-design-to-a-finished-unit) connects the physical design, electronics, firmware and applications to the finished mixer. The [requirements](REQUIREMENTS.md) distinguish confirmed goals from proposals.
-2. Start at the [system diagram](../PROJECT.md#3-architectural-concept), then follow each connection in the [subsystem and interface descriptions](architecture/SYSTEM.md).
-3. The [latency budget](architecture/LATENCY-BUDGET.md) breaks down the time spent in conversion, transport and processing. The [USB calculation](architecture/LATENCY-BUDGET.md#usb-payload-separate-path) covers a different signal path.
-4. Use the [research index](research/README.md) to find the question under investigation, the [decision register](decisions/README.md) to see whether a choice has been made, and the [test plan](validation/TEST-PLAN.md) to see how it will be checked.
+1. Start with the [portable mixer concept](architecture/PRODUCT-CONCEPT.md). See both panels, [patch an event](architecture/PRODUCT-CONCEPT.md#at-the-event) and follow the [power supply](architecture/PRODUCT-CONCEPT.md#where-the-power-goes).
+2. The [project charter](../PROJECT.md#from-design-to-a-finished-unit) connects the physical design, electronics, firmware and applications to the finished mixer. The [requirements](REQUIREMENTS.md) distinguish confirmed goals from proposals.
+3. Follow the [internal system diagram](../PROJECT.md#3-architectural-concept) into the [subsystem and interface descriptions](architecture/SYSTEM.md).
+4. The [latency budget](architecture/LATENCY-BUDGET.md) breaks down conversion, transport and processing. The [USB calculation](architecture/LATENCY-BUDGET.md#usb-payload-separate-path) covers a different signal path. The [power estimate](research/POWER.md) shows how microphone count affects the supply.
+5. Use the [research index](research/README.md) to find the question under investigation, the [decision register](decisions/README.md) to see whether a choice has been made, and the [test plan](validation/TEST-PLAN.md) to see how it will be checked.
 
 ## Find a subsystem
 
@@ -21,8 +22,8 @@ The links below open short registers. Follow the identifiers across a row to tra
 | USB audio and Windows ASIO | [REQ-USB-001–004](REQUIREMENTS.md) | [R05](research/README.md) | [ADR-004](decisions/README.md) | [V05, V06](validation/TEST-PLAN.md) |
 | Ethernet, Wi-Fi and control | [REQ-NET-001–003](REQUIREMENTS.md) | [R06](research/README.md) | [ADR-005](decisions/README.md) | [V07](validation/TEST-PLAN.md) |
 | Phone and computer listening | [REQ-MON-001–003](REQUIREMENTS.md) | [R09](research/README.md) | [ADR-006](decisions/README.md) | [V08](validation/TEST-PLAN.md) |
-| Power, clocks and circuit boards | [REQ-HW-001, 002](REQUIREMENTS.md) | [R07, R08](research/README.md) | [ADR-007](decisions/README.md) | [V09, V10](validation/TEST-PLAN.md) |
-| Exterior shape, panel layout and enclosure | [REQ-MECH-001](REQUIREMENTS.md) | [R08, R10](research/README.md) | [ADR-008](decisions/README.md) | [V11](validation/TEST-PLAN.md) |
+| Power, clocks and circuit boards | [REQ-HW-001–003](REQUIREMENTS.md) | [R07, R08](research/README.md) | [ADR-007](decisions/README.md) | [V09, V10](validation/TEST-PLAN.md) |
+| Portability, rack fit and panel layout | [REQ-MECH-001, 002](REQUIREMENTS.md) | [R08, R10](research/README.md) | [ADR-008](decisions/README.md) | [V11](validation/TEST-PLAN.md) |
 | Assembled mixer and software integration | [REQ-SYS-001](REQUIREMENTS.md) | [R10, R11](research/README.md) | [ADR-008, 009](decisions/README.md) | [V12](validation/TEST-PLAN.md) |
 | Editable sources and product releases | [REQ-SRC-001](REQUIREMENTS.md) | [R11](research/README.md) | [ADR-009](decisions/README.md) | [V13](validation/TEST-PLAN.md) |
 
@@ -61,8 +62,12 @@ Digital-Audio-Mixer/
 │   ├── ROADMAP.md                     # Phases, gates and dependencies
 │   ├── research/
 │   │   ├── README.md                  # Research backlog and evidence rules
+│   │   ├── POWER.md                   # Supply comparison and phantom load estimate
 │   │   └── [topic folders]/           # Research reports, source indexes, comparisons
 │   ├── architecture/
+│   │   ├── PRODUCT-CONCEPT.md         # Engineer's view of the box, event and power
+│   │   ├── mixer-panels.svg           # Editable front and rear panel study
+│   │   ├── show-connections.svg       # External equipment and signal directions
 │   │   ├── SYSTEM.md                  # Current proposed block architecture
 │   │   └── LATENCY-BUDGET.md          # Quantitative latency design and measurement model
 │   ├── decisions/

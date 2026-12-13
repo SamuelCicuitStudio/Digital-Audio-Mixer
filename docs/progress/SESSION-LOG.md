@@ -53,3 +53,15 @@ The owner confirmed that the project covers the entire finished mixer and reques
 The [charter](../../PROJECT.md#from-design-to-a-finished-unit), [requirements](../REQUIREMENTS.md), [roadmap](../ROADMAP.md) and [handbook](../README.md#find-a-subsystem) now cover mechanical design, integration and editable release sources. Research topics R10–R11 and decision records ADR-008–009 remain open. The [test plan](../validation/TEST-PLAN.md) adds V11–V13 for enclosure fit, operation of the assembled unit and rebuilding from published sources.
 
 The license texts matched the CERN and Creative Commons originals and the MIT template with the project's copyright notice. All 132 local links and 63 subsystem references passed validation. No physical design, fabrication files or code were released. No prototype tests ran. The next step is to define the live-show setup and installation constraints in T02.
+
+## S004
+
+**13 December 2026 — Portable event mixer, panel layout and power concept**
+
+Starting from `7018090`, the owner clarified that a sound engineer will carry a lightweight box between events and should also be able to use it in a rack. The [requirements](../REQUIREMENTS.md) record that direction in REQ-MECH-002. The proposed supply behavior is tracked separately in REQ-HW-003.
+
+The [product concept](../architecture/PRODUCT-CONCEPT.md) shows the two installations, an example event patch, the engineer's listening paths and power distribution. [R08](../research/POWER.md) compares external and internal supplies and estimates the phantom branch. The [roadmap](../ROADMAP.md#first-milestone) puts the concept review ahead of detailed selection. [V09 and V11](../validation/TEST-PLAN.md) cover power, carry weight and rack fit.
+
+The two drawings were rendered for review. Documentation checks covered links, subsystem references, port counts and phantom-load arithmetic. No physical mock-up or hardware tests ran. Port counts, the local headphone output, the external 24 V option and the panel layout remain illustrative. No architecture decision was approved.
+
+**Next session** — Walk one actual event through the [patch list](../architecture/PRODUCT-CONCEPT.md#example-patch-list) and identify changes before agreeing on the minimum operating profile.
