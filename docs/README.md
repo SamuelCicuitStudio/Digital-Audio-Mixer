@@ -26,7 +26,7 @@ The links below open short registers. Follow the identifiers across a row to tra
 | [Wearable receiver and range selection](architecture/visuals/24-range.svg) | [REQ-MON-002–005](REQUIREMENTS.md) | [R13](research/README.md) | [ADR-011](decisions/README.md) | [V16](validation/TEST-PLAN.md) |
 | External faders and app control | [REQ-CTRL-001](REQUIREMENTS.md) | [R09](research/README.md) | [ADR-006](decisions/README.md) | [V17](validation/TEST-PLAN.md) |
 | Power, clocks and circuit boards | [REQ-HW-001–003](REQUIREMENTS.md) | [R07, R08](research/README.md) | [ADR-007](decisions/README.md) | [V09, V10](validation/TEST-PLAN.md) |
-| Portability, rack fit and panel layout | [REQ-MECH-001–004](REQUIREMENTS.md) | [R08, R10](research/README.md) | [ADR-008](decisions/README.md) | [V11](validation/TEST-PLAN.md) |
+| Portability, rack fit and panel layout | [REQ-MECH-001–005](REQUIREMENTS.md) | [R08, R10](research/README.md) | [ADR-008](decisions/README.md) | [V11](validation/TEST-PLAN.md) |
 | Assembled mixer and software integration | [REQ-SYS-001](REQUIREMENTS.md) | [R10, R11](research/README.md) | [ADR-008, 009](decisions/README.md) | [V12](validation/TEST-PLAN.md) |
 | Editable sources and product releases | [REQ-SRC-001](REQUIREMENTS.md) | [R11](research/README.md) | [ADR-009](decisions/README.md) | [V13](validation/TEST-PLAN.md) |
 
@@ -81,7 +81,7 @@ Digital-Audio-Mixer/
 │   │   └── TEST-PLAN.md               # Requirement-linked verification plan
 │   └── progress/
 │       ├── STATUS.md                  # Current state and next action
-│       ├── S007-REPORT.md             # External concept review and file list
+│       ├── S007-REPORT.md             # Earlier split-panel concept review
 │       ├── SESSION-LOG.md             # Chronological start/stop history
 │       └── SESSION-TEMPLATE.md        # New session template
 ├── hardware/                         # Future KiCad modules and BOMs

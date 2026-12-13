@@ -8,16 +8,19 @@ An open-source live mixer and a pocket wireless receiver for sound engineers. Pa
 
 [Product guide](docs/architecture/PRODUCT-CONCEPT.md) · [All images](docs/architecture/visuals/README.md) · [Engineering handbook](docs/README.md) · [Roadmap](docs/ROADMAP.md) · [Status](docs/progress/STATUS.md) · [Development log](docs/progress/SESSION-LOG.md)
 
-## One mixer, two faces
+## Patch the stage from the front
 
-[![Front with twelve female combo inputs, summary display, shared indicators and a Main headphone jack](docs/architecture/visuals/01-hero.png)](docs/architecture/visuals/02-front.svg)
-[![Rear with twelve three-pin male AUX outputs and two dedicated Main outputs](docs/architecture/visuals/03-outputs.png)](docs/architecture/visuals/03-rear.svg)
+[![Front with twelve combo inputs, twelve AUX outputs, two Main outputs, status display and headphone jack](docs/architecture/visuals/01-hero.png)](docs/architecture/visuals/02-front.svg)
 
-The front takes twelve XLR microphones or 6.35 mm line plugs. The rear has twelve balanced AUX outputs and a dedicated Main L/R pair. A small display identifies the module and shows link and transmitter status. Channel meters live in software.
+All 26 analog connections face the engineer. Plug microphones or 6.35 mm line leads into the twelve combo sockets on the left. The twelve male AUX outputs and Main L/R pair sit on the right, beside the status display and Main headphone jack. Channel meters live in software.
 
-[![Compact mixer centered on a rack tray with side access](docs/architecture/visuals/23-installed.png)](docs/architecture/PRODUCT-CONCEPT.md#freestanding-and-rack-use)
+[![Rear with USB, control LAN, expansion links, antennas and power](docs/architecture/visuals/03-equipment.png)](docs/architecture/visuals/03-rear.svg)
 
-One box can sit on a table or mount on a rack tray. Link up to **six identical mixers** for 72 physical inputs, 72 AUX outputs and 12 Main outputs. One USB-C cable connects the group to a computer. Simultaneous capacity and the proposed 96 × 96 recording interface still need testing.
+Leave the computer, fader controller, network, expansion and power cables connected at the rear while changing stage cables at the front. Both sides are clear for ventilation.
+
+[![Full-width mixer bolted into a touring rack](docs/architecture/visuals/23-installed.png)](docs/architecture/PRODUCT-CONCEPT.md#freestanding-and-rack-use)
+
+The proposed 19-inch 2U enclosure has removable ears for table use. Link up to **six identical mixers** for 72 physical inputs, 72 AUX outputs and 12 Main outputs. One USB-C cable connects the group to a computer. Simultaneous capacity and the proposed 96 × 96 recording interface still need testing.
 
 ## What the engineer hears
 

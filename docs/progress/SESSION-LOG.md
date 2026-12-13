@@ -109,3 +109,15 @@ The owner clarified that the mixer jack and phone or PC monitoring always play M
 Published the [visual index](../architecture/visuals/README.md), [print sheets](../architecture/visuals/mockup-a4.pdf) and [file and review report](S007-REPORT.md). The previous visuals remain in Git. Moved the former exploded view unchanged to the archive. No internal design work or physical tests were part of this concept revision.
 
 **Next session** — Run the T02 panel, rack and receiver mock-up review described in [status](STATUS.md).
+
+## S008
+
+**13 December 2026 — All stage audio on the front**
+
+The owner chose a single front patch panel for the rack mixer. The [two rows of thirteen](../architecture/visuals/02-front.svg) put twelve combo inputs on the left, twelve AUX outputs beside them and the Main L/R pair next to the status display and headphone jack. The [rear](../architecture/visuals/03-rear.svg) carries USB, control, expansion, antennas and power. Both sides are available for ventilation.
+
+Updated the [product guide](../architecture/PRODUCT-CONCEPT.md), [renders and drawings](../architecture/visuals/README.md), example rack, six-module wiring, handbook, requirements and test plan. The [split-panel concept](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/tree/8ea26e7421b3dd84af3e1fa4041f3dbdc69f1d93e445aa2c94c69550e10ba5ec/docs/architecture/visuals) is preserved at `8ea26e7`. The wearable receiver and Main-only monitoring rules are unchanged.
+
+The 19-inch 2U mounting arrangement, 442 × 160 × 86 mm case and 30 mm spacing within each bank are proposals. No mechanical fit or performance test has run.
+
+**Next session** — Assemble the [three-page print study](../architecture/visuals/mockup-a4.pdf) and test release tabs, labels, cable bends and rack cover clearance at full occupancy under T02.

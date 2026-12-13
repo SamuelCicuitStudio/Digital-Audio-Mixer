@@ -16,7 +16,7 @@ This index links to research as it begins. Candidate parts are leads to verify a
 | R10 | Industrial design and mechanical integration | Check the [panel study](../architecture/PRODUCT-CONCEPT.md#one-box-in-two-setups) for carry weight, rack and freestanding use, cable access, board mounting, cooling, manufacturing processes and service access. | OPEN |
 | R11 | Complete product release | Identify editable formats, build tools, programming steps and third-party dependencies. Check redistribution rights and whether a reader can reproduce the build using public inputs. | OPEN |
 | R12 | [Linked mixer audio and control](../architecture/LINKED-MIXERS.md) | Compare signaling for the dedicated audio links, synchronization, hop delay, master USB aggregation and separate PC Ethernet audio options. Check host licensing, grouping, link capacity and loss recovery. | IN PROGRESS — example payload and reference checks |
-| R13 | [Receiver and rack ergonomics](../architecture/PRODUCT-CONCEPT.md#fit-check) | Test actual cable shells and latches, side clearance, clip retention and source readout. Compare range feedback with and without a display. | IN PROGRESS — drawings and mock-up sheets only |
+| R13 | [Receiver and rack ergonomics](../architecture/PRODUCT-CONCEPT.md#fit-check) | Test actual cable shells and latches, front cable bundles, rear plug clearance, clip retention and source readout. Compare range feedback with and without a display. | IN PROGRESS — drawings and mock-up sheets only |
 
 ## Required structure for each research report
 

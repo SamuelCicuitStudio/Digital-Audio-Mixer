@@ -1,6 +1,6 @@
 # Linked mixers as one sound board
 
-[Panel layout](PRODUCT-CONCEPT.md#side-interfaces) · [Requirements](../REQUIREMENTS.md) · [Architecture](SYSTEM.md) · [Verification](../validation/TEST-PLAN.md)
+[Panel layout](PRODUCT-CONCEPT.md#rear-panel) · [Requirements](../REQUIREMENTS.md) · [Architecture](SYSTEM.md) · [Verification](../validation/TEST-PLAN.md)
 
 **Concept for review.** Each module is a complete mixer with twelve dedicated input sockets, twelve AUX outputs and a stereo main pair. Link at most six boxes including the master. The same hardware can run alone, coordinate the group as master or work as a linked processor. The engineer controls one channel list. The DAW selects one audio device.
 
@@ -8,7 +8,7 @@
 
 ## How to connect the boxes
 
-1. Power each module separately. Designate module 1 as master and connect its USB-C port to the computer. Leave the other USB-C ports free. Each USB-A host is a separate control surface connection.
+1. Connect equipment at the rear and patch all analog audio at the front. Power each module separately. Designate module 1 as master and connect its USB-C port to the computer. Leave the other USB-C ports free. Each USB-A host is a separate control surface connection.
 2. Connect **LINK B** on module 1 to **LINK A** on module 2. Continue the same pattern through module 6. Five cables carry audio, synchronization and control. Leave the first LINK A and last LINK B free.
 3. Connect the engineer's laptop to the green **CONTROL** LAN port for wired control, or join the master's hotspot on a phone or tablet. The proposed group uses one hotspot. The dedicated links have their own connector markings and purpose. The cable drawing does not establish LAN compatibility.
 

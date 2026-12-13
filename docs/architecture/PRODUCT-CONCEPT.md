@@ -4,11 +4,11 @@
 
 ![One mixer with two wearable receiver options](visuals/14-family.png)
 
-**External concept · S007.** One engineer can patch the stage on a single module, link more boxes for a larger event and walk the venue while listening. The photographs are generated concept renders. The drawings describe the intended controls and connector positions. All sizes and weights are design targets.
+**External concept · S008.** One engineer can patch the stage on a single module, link more boxes for a larger event and walk the venue while listening. The photographs are generated concept renders. The drawings describe the intended controls and connector positions. All sizes and weights are design targets.
 
 | Product | Size target | Purpose |
 | --- | --- | --- |
-| Mixer | 240 mm wide × 145 mm deep × 84 mm high | Table, secured stack or one module on a 19-inch tray |
+| Mixer | 442 mm wide × 160 mm deep × 86 mm high | Table or 19-inch rack with removable ears, 2U target |
 | Receiver, either face | 45 mm wide × 65 mm high × 18 mm deep including closed clip, below 80 g | Select a private feed in the app and listen on wired headphones |
 
 ![Front elevations of both products at one scale](visuals/13-comparison.svg)
@@ -17,25 +17,26 @@
 
 ### Front panel
 
-![Front concept with twelve combo sockets and a narrow summary strip](visuals/01-hero.png)
+![Full-width mixer with two rows of thirteen XLR connectors and the status strip at right](visuals/01-hero.png)
 
-- Each of **IN 1–12** accepts a male XLR plug or a 6.35 mm jack. Balanced TRS is intended. TS compatibility remains open. The app sets gain and individual phantom power on the XLR contacts only.
-- **Display** shows a unit ID such as M01, expansion state such as LINK OK and dedicated monitor transmitter state such as CUE TX. These are example messages. USB, LAN, SYNC, SYS and one shared SIG lamp give an at-a-glance check. Read per-input levels, clipping and phantom state in the app.
-- **MAIN** is a separate stereo headphone jack for the house mix only. Its level setting and plug size still need a usability review. Changing the receiver cue leaves this jack on Main L/R.
+All **26 program connectors** now face the operator. The top row reads IN 1–6, AUX 1–6 and MAIN L. The bottom row reads IN 7–12, AUX 7–12 and MAIN R. Cyan dividers separate the banks. The additional front headphone jack always follows Main L/R.
 
-[Front elevation](visuals/02-front.svg) · [Software channel examples](visuals/19-allocation.svg)
+| Bank | Plug and purpose |
+| --- | --- |
+| IN 1–12 | Female combo sockets accept male XLR plugs or 6.35 mm TRS jacks. TS compatibility remains open. Gain and phantom settings live in the app. Phantom power applies to XLR contacts only. |
+| AUX 1–12 | Male three-pin XLR outputs take female cable ends for monitor amplifiers, in-ear systems and speaker zones. |
+| MAIN L and R | Two dedicated male XLR outputs in their own column feed the left and right PA channels. |
+| Status and MAIN jack | The small screen shows the module ID, link state and monitor transmitter status. Five shared lamps indicate USB, LAN, SYNC, SYS and SIG. The headphone jack plays the stereo mains even while a private receiver cue is active. |
+
+The software shows levels, clipping and phantom state for each input. Disabling a route never changes a socket’s direction. The listen jack size and level control remain open.
+
+[Front elevation](visuals/02-front.svg) · [Connector identification](visuals/06-connectors.svg) · [Software channel examples](visuals/19-allocation.svg)
 
 ### Rear panel
 
-![Rear view with three projecting pins per male output and a cyan divider before the main pair](visuals/03-outputs.png)
+![Rear equipment connections, antenna fittings, monitor window, power inlet and switch](visuals/03-equipment.png)
 
-The twelve AUX outputs take female cable ends for monitor amplifiers, in-ear systems or speaker zones. MAIN L and MAIN R feed the PA. The two main sockets form a separate column. There are **26 program connectors** per box, plus the front listen jack. Software can disable a route. No socket changes direction.
-
-[Rear elevation](visuals/03-rear.svg) · [Connector identification](visuals/06-connectors.svg)
-
-### Side interfaces
-
-![Two side elevations with computer, host, control, power, audio links, Wi-Fi antenna ports and the monitor transmitter window](visuals/05-side.svg)
+Keep the equipment wiring in the rack. A change of microphone, monitor send or PA cable should require access only to the front. The [rear elevation](visuals/03-rear.svg) shows every service connection. The [side walls](visuals/05-side.svg) carry vents only.
 
 | Mark | Connect here |
 | --- | --- |
@@ -45,47 +46,47 @@ The twelve AUX outputs take female cable ends for monitor amplifiers, in-ear sys
 | LINK A and LINK B | Two dedicated cyan expansion ports. Connect B to the next module’s A. |
 | WI-FI 1 and 2 | Two antenna attachment points for the integrated dual-band hotspot |
 | DC IN and POWER | Independent supply inlet and switch on every module |
-| MON TX | Flush area on the right for dedicated wireless monitoring, separate from hotspot control |
+| MON TX | Flush area above the rear USB ports for dedicated wireless monitoring, separate from hotspot control |
 
 ### Hotspot antenna
 
-Keep the Wi-Fi antenna attachments at the left edges between the two connector rows. Mock up both antenna sweeps with the USB and LINK cables inserted. A populated metal rack may require remote placement. Leave the right-side vents and monitor transmitter area exposed. Coverage and interference still need testing.
+The two Wi-Fi fittings sit at opposite ends of the rear panel. Check antenna movement with the rear rack cover, power leads and adjacent modules in place. Keep cable bundles clear of the MON TX window. Test coverage in the loaded rack before deciding whether to bring antennas outside the case.
 
 ### Where the power goes
 
-The concept uses a separate DC lead for each mixer. Route it out of the left bay with strain relief and leave the switch reachable. The mixer must work without computer power. The [power study](../research/POWER.md) uses 24 V as an example. Inlet type, supply rating and mounting remain open. The receiver has its own rechargeable battery and a bottom USB-C charging port.
+The concept uses a separate DC lead for each mixer. Route it along the rear of the rack with strain relief and leave the switch reachable. The mixer must work without computer power. The [power study](../research/POWER.md) uses 24 V as an example. Inlet type, supply rating and mounting remain open. The receiver has its own rechargeable battery and a bottom USB-C charging port.
 
 ### Freestanding and rack use
 
-![One module in a touring rack with an open access bay on each side](visuals/23-installed.png)
+![Mixer mounted directly to a touring rack by its ears](visuals/23-installed.png)
 
-The same matte black metal case sits on a desk or on a retained tray. For the rack study, centre **one mixer** between the rails. Leave a bay on the left for cable bends and fingers, and keep the right open for air and the monitor window. Leave rear access for all fourteen output plugs. The shelf needs positive retention for transport.
+The proposed 442 mm body spans most of the rack opening. Two removable ears bring the overall front width to 482.6 mm. The same module can sit on a table with the ears removed. The [lid study](visuals/04-enclosure.svg) retains four locating pockets.
 
-![Front and top rack layouts with cable routing to the left](visuals/23-rack.svg)
+![Rack front and plan view with analog leads in front and equipment connections at the back](visuals/23-rack.svg)
 
-A nominal 2U pitch allows 88.9 mm. An 84 mm body leaves just **4.9 mm** for tray material, feet, tolerances and clearance combined. Confirm this with the actual tray or reserve more height. Rack width and pitch references come from [Hammond’s chassis drawing](https://www.hammfg.com/files/parts/pdf/RMCS190113BK1.pdf#page=1) and [rack unit table](https://www.hammfg.com/dci/faq). The rack render illustrates access only.
+**One module targets 2U.** At 44.45 mm per rack unit, 2U allows 88.9 mm. An 86 mm case leaves 2.9 mm for vertical clearance and tolerances. The [six-unit rack](visuals/16-stack.svg) occupies 12U nominally, excluding cable supports and any extra ventilation space. The concept uses a 466 × 76.2 mm mounting pattern. Check the actual rails, screw access, loaded weight and any need for rear support before specifying the mounting hardware. References include [Hammond’s rack unit table](https://www.hammfg.com/dci/faq) and [Cliff’s 2U XLR panel drawing](https://www.cliffuk.co.uk/products/feedthrough/racks/Rack2U.pdf#page=1).
 
-The [lid study](visuals/04-enclosure.svg) places four shallow locating pockets away from plugs. A [six-box stack](visuals/16-stack.svg) has 504 mm of body height before supports. Use a retaining frame for the stack concept. The pockets alone cannot demonstrate stability under cable pull.
+At a show, dress input cables toward the left and output cables toward the right. Support both bundles below the face so they do not pull on the connectors. Keep the display and headphone jack accessible. Include both front plug depth and rear cable bends when checking a flight case.
 
 ### Fit check
 
-![Approximate case dimensions and nominal plug circles at every XLR position](visuals/07-dimensions.svg)
+![Approximate case dimensions and cable shells overlaid on the front sockets](visuals/07-dimensions.svg)
 
-The brief allowed roughly 250 × 150 × 85 mm. Splitting the banks lets the rear use seven columns. A single face with two rows of thirteen at 32 mm pitch would span **384 mm between outer centres** before edge margins. Moving the main pair to a side could shorten the rear, but would put PA plugs in the rack access bay. The split layout keeps the PA pair with the other outputs.
+The earlier 240 mm case split analog connections across two faces. Getting all thirteen positions in one row takes 366 mm between the outer centres alone. The wider, shallow enclosure prioritizes changing stage connections from one side.
 
-| Study | Front | Rear |
+| Spacing study | Front inputs | Front outputs |
 | --- | ---: | ---: |
-| Horizontal centre spacing | 33 mm | 32 mm, then 38 mm to Main |
-| Row spacing | 38 mm | 38 mm |
+| Horizontal centre spacing | 30 mm | 30 mm |
+| Row spacing | 39 mm | 39 mm |
 | Example cable shell diameter | [19 mm male](https://www.neutrik.com/media/8225/download/nc3mxx-2.pdf?v=1#page=1) | [19.2 mm female](https://www.neutrik.com/media/8223/download/nc3fxx-1.pdf?v=1#page=1) |
-| Clear gap between nearest shells | 14 mm across, 19 mm vertically | 12.8 mm across, 18.8 mm vertically |
+| Clear gap between nearest shells | 11 mm across, 20 mm vertically | 10.8 mm across, 19.8 mm vertically |
 
-The socket faces use roughly 25 mm envelopes from the [combo drawing](https://www.neutrik.com/media/8443/download/Drawing%20NCJ6FA-H.pdf?v=4#page=1) and [male XLR drawing](https://www.neutrik.com/media/8308/download/nc3mah-2.pdf?v=1#page=1). These drawings provide scale references only. A shell gap does not establish room for oversize boots, a finger on a release tab or the ends of perpendicular side connectors.
+Allow 33 mm centre spacing at the input-to-AUX and AUX-to-Main boundaries. The socket faces use roughly 25 mm envelopes from the [combo drawing](https://www.neutrik.com/media/8443/download/Drawing%20NCJ6FA-H.pdf?v=4#page=1) and [male XLR drawing](https://www.neutrik.com/media/8308/download/nc3mah-2.pdf?v=1#page=1). These drawings provide scale references only. A shell gap does not establish room for oversize boots, a finger on a release tab or a hand reaching through a cable bundle.
 
-1. Print the [two-page A4 mock-up](visuals/mockup-a4.pdf) at actual size in landscape orientation. Verify the 50 mm bar on each page. Mount the panels on a 240 × 145 × 84 mm dummy.
-2. Fit real plug samples in both rows. Try releasing a lower middle input and withdrawing AUX 11 with every neighbour populated. Read each legend from above and from the rack position.
-3. Check the two left corners for interference with side connector bodies. Insert both LINK cables, USB, LAN, DC and antenna samples. Reach the power switch, then check rear cable bends, lid clearance and airflow with a second unit in place.
-4. Record the tightest gaps and failed operations before shrinking the case. These sheets are visual aids only. They contain no machining or drilling data.
+1. Print the [three-page A4 mock-up](visuals/mockup-a4.pdf) at actual size in landscape orientation. Verify the 50 mm reference on each sheet. Trim the left margin of sheet 2 along the two crosses. Lay it on sheet 1, aligning both crosses. The front joins between AUX 1 and AUX 2. Sheet 3 contains the side walls and receiver faces.
+2. Check that the joined front measures 482.6 mm across the ears. Mount the faces on a 442 × 160 × 86 mm dummy. Use physical connector samples to test the latches. Paper alone cannot establish fit.
+3. Populate both rows. Unplug IN 9 and AUX 10 with the adjacent plugs in place. Check the top row labels, the headphone jack and the visibility of the screen from above and at rack height.
+4. Fit the rear cables and antenna samples, reach the power switch and check both rack covers. Repeat with a second unit above and below. Record clearance problems before freezing dimensions. The sheets are for handling studies only.
 
 ## Monitoring
 
@@ -150,6 +151,6 @@ A and B are example range names. Regional availability, congestion indication, r
 
 ## Earlier drawings
 
-The [previous six-input gallery](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/tree/66e69529dad3189ee2db8dd3c07eeae50fec1ddee43d8fc97c77468338cc2e5a/docs/architecture/visuals) preserves the earlier panel layout. The [former exploded illustration](archive/06-input-exploded.svg) belongs to that version. The [16-input panel](archive/16-input/mixer-panels.svg), [event connections](archive/16-input/show-connections.svg), [two-box map](archive/16-input/linked-mixers.svg) and [earlier meter study](archive/hero-with-meters.png) remain available for comparison.
+The [split-panel mixer and open tray](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/tree/8ea26e7421b3dd84af3e1fa4041f3dbdc69f1d93e445aa2c94c69550e10ba5ec/docs/architecture/visuals) document the earlier twelve-input design. The [previous six-input gallery](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/tree/66e69529dad3189ee2db8dd3c07eeae50fec1ddee43d8fc97c77468338cc2e5a/docs/architecture/visuals) preserves the earlier panel layout. The [former exploded illustration](archive/06-input-exploded.svg) belongs to that version. The [16-input panel](archive/16-input/mixer-panels.svg), [event connections](archive/16-input/show-connections.svg), [two-box map](archive/16-input/linked-mixers.svg) and [earlier meter study](archive/hero-with-meters.png) remain available for comparison.
 
 [Visual sources](visuals/README.md) · [Requirements](../REQUIREMENTS.md) · [Next review](../ROADMAP.md#first-milestone)

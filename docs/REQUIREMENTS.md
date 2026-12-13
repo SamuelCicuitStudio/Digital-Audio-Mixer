@@ -1,4 +1,4 @@
-# Product requirements — baseline 0.3
+# Product requirements — baseline 0.4
 
 CONFIRMED records the requested design, including the physical connector counts. Performance targets are PROPOSED. All verification remains outstanding. See the [product family and connection guide](architecture/PRODUCT-CONCEPT.md).
 
@@ -34,7 +34,8 @@ CONFIRMED records the requested design, including the physical connector counts.
 | REQ-MECH-001 | CONFIRMED | Design the stackable metal enclosure, guards, ventilation, panel marking and internal mounting together. Verify connector access with adjacent plugs fitted. Check the proposed finish and removable rack brackets on a mock-up. |
 | REQ-MECH-002 | CONFIRMED | Provide a lightweight box that a sound engineer can carry between events, use freestanding and install in a rack. Verify carry weight, stability, rack fit and access with cables attached in [both setups](architecture/PRODUCT-CONCEPT.md#one-box-in-two-setups). Weight limits and rack dimensions remain open. |
 | REQ-MECH-003 | CONFIRMED | Provide a small mixer summary display and shared status and signal indicators. Use software for per-input levels, clipping and phantom state. Fit no per-input level LEDs. |
-| REQ-MECH-004 | PROPOSED | Study a 240 × 145 × 84 mm body within the approximate 250 × 150 × 85 mm objective. Verify two rows of six inputs at front, fourteen rear outputs, side interfaces and access on an open 19-inch tray. |
+| REQ-MECH-004 | CONFIRMED | Place all twelve female combo inputs, twelve male AUX outputs, Main L/R outputs and the Main listen jack on the front. Keep USB, LAN, LINK A/B, antennas and power at the rear. Change any stage cable without opening the rear of the rack. |
+| REQ-MECH-005 | PROPOSED | Fit a 442 × 160 × 86 mm body with removable 19-inch ears in 2U. Check both rows of thirteen sockets, 30 mm pitch within banks, latch reach, display visibility, ventilation and transport clearances using the [full-size mock-up](architecture/PRODUCT-CONCEPT.md#fit-check). |
 | REQ-SYS-001 | CONFIRMED | Deliver a working mixer that integrates the enclosure, electronics, digital processing, firmware and applications. Verify the agreed live-show functions on the same assembled unit. |
 | REQ-SRC-001 | CONFIRMED | Release the project's original editable designs, firmware and software for reuse, including commercial builds. Identify the sources, licenses and build instructions that correspond to each product release. |
 | REQ-EXT-001 | PROPOSED | Recording storage, third-party AES67 interoperability, advanced effects and touchscreen. Linking complete modules is covered by REQ-LINK-001–003. |

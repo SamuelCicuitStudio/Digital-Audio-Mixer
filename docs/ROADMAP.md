@@ -41,7 +41,7 @@ This milestone is complete when one reviewed profile identifies the required min
 - T05 — Derive FPGA operations per frame, data rates, deadlines, numeric precision, memory and pin needs under worst-case load.
 - T06 — Compare processors and Wi-Fi modules for access point support. Prototype independent monitor streaming and reconnection.
 - T07 — Complete the [power budget and supply comparison](research/POWER.md). Review clocks, reset behavior, failure handling and the physical separation of analog and digital circuits.
-- T08 — Compare panel and enclosure concepts against T02. Use the [print sheets](architecture/visuals/mockup-a4.pdf) for plug access, tray clearance and receiver wear tests before fixing dimensions.
+- T08 — Compare panel and enclosure concepts against T02. Use the [print sheets](architecture/visuals/mockup-a4.pdf) for front plug access, rail and cover clearance and receiver wear tests before fixing dimensions.
 - T09 — Identify tools, dependencies and redistribution terms for each subsystem. Plan the [source and build check](validation/TEST-PLAN.md) before selecting dependencies that could prevent a public build.
 - T10 — Prototype [two linked mixers](architecture/LINKED-MIXERS.md) with one control view and one recording device. Test the master USB path and control LAN separately. Verify clock alignment and link failure before progressing to three and six units. Study the Ethernet PC audio mode separately.
 

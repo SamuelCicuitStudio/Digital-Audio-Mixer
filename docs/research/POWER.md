@@ -4,7 +4,7 @@
 
 **13 December 2026 · Preliminary estimate · REQ-AUD-002, REQ-HW-002, REQ-HW-003 and REQ-MECH-002**
 
-The [left panel](../architecture/visuals/05-side.svg) shows one DC inlet. This study assumes 24 V for comparison. The supply arrangement affects how much the engineer carries, what must fit behind the rack and where heat is dissipated. The power rating remains open.
+The [rear panel](../architecture/visuals/03-rear.svg) shows one DC inlet. This study assumes 24 V for comparison. The supply arrangement affects how much the engineer carries, what must fit behind the rack and where heat is dissipated. The power rating remains open.
 
 ## Two arrangements to compare
 

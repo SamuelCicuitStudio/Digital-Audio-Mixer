@@ -2,7 +2,7 @@
 
 **Repository:** [SamuelCicuitStudio/Digital-Audio-Mixer](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer)  
 **Owner:** Samuel Tshibangu  
-**Baseline** · 2026-12-13 / revision 0.3<br>
+**Baseline** · 2026-12-13 / revision 0.4<br>
 **Project phase:** 00 — Concept and requirements  
 **Status:** Architecture exploration. See [current progress](docs/progress/STATUS.md) for the latest evidence.
 
@@ -39,7 +39,7 @@ The following requirements originate from the project discussions. Their numeric
 | Software | Computer audio integration, remote control and monitoring | A channel selected in the application corresponds to the labeled physical input and the correct audio stream. |
 | Production and verification | Parts list, fabrication files, assembly and programming instructions, and test records | Each tested unit can be traced to the exact mechanical, electrical and software revisions used to build it. |
 
-The [enclosure study](docs/architecture/PRODUCT-CONCEPT.md#freestanding-and-rack-use) proposes a powder-coated metal shell. Final dimensions, materials and rack attachment remain open. The [verification plan](docs/validation/TEST-PLAN.md) includes checks for carry weight, mechanical fit and the assembled mixer.
+All analog inputs, AUX and Main outputs and the Main headphone jack face the front. USB, LAN, expansion, antennas and power face the rear. The [enclosure study](docs/architecture/PRODUCT-CONCEPT.md#freestanding-and-rack-use) proposes a shallow 2U metal case with removable rack ears. Dimensions, finish and mounting details still need a physical check. The [verification plan](docs/validation/TEST-PLAN.md) includes checks for carry weight, mechanical fit and the assembled mixer.
 
 ## 3. Architectural concept
 
