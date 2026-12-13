@@ -9,7 +9,7 @@ Start with a walkthrough of the [portable mixer concept](architecture/PRODUCT-CO
 | 00 | Project origin and concept capture | Charter, initial requirements, status and research backlog recorded | Baseline published, owner review pending |
 | 01 | Requirements and reference research | Confirm priority features, performance targets and reference evidence; identify open constraints | NEXT |
 | 02 | Architecture and feasibility | Review enclosure and panel concepts alongside converter timing, FPGA workload, USB, networking and source availability | OPEN |
-| 03 | Independent subsystem prototypes | Analog, FPGA, USB and networking demonstrate defined critical functions with recorded measurements | OPEN |
+| 03 | Independent subsystem prototypes | Analog, FPGA, USB and networking demonstrate defined critical functions, including a two-box chain with one PC interface | OPEN |
 | 04 | Integrated engineering prototype | Simultaneous live mixing, USB and remote listen; clock/reset/fault isolation validated | OPEN |
 | 05 | Electronic and mechanical design | Review enclosure CAD, panels, board fit and cable access together with schematics, parts list, layout, signal and power integrity, cooling and manufacturability | OPEN |
 | 06 | Bring-up and verification | Assembled prototype passes mechanical fit, audio, latency, USB, network and safety tests with recorded firmware and software revisions | OPEN |
@@ -27,6 +27,7 @@ Walk through the [example patch list](architecture/PRODUCT-CONCEPT.md#example-pa
 | What does each musician hear? | Number of independent mono and stereo mixes, then the physical outputs needed for those mixes and the main speakers |
 | What must the engine process at once? | Active input channels, playback returns, mix buses and processing per channel |
 | What goes to and from the computer? | Separate capture and playback counts for each proposed sample rate and format |
+| What changes with linked mixers? | Unit count, combined input map, remote output needs, PC connection, timing limits and behavior when one unit disappears |
 | What can the engineer listen to? | Required signal selection points, simultaneous listeners and effects on the main and monitor mixes |
 
 This milestone is complete when one reviewed profile identifies the required minimum in each row, separates optional expansion and links to the affected test IDs. Record unresolved limits explicitly. A candidate value remains a proposal until reviewed.
@@ -42,6 +43,7 @@ This milestone is complete when one reviewed profile identifies the required min
 - T07 — Complete the [power budget and supply comparison](research/POWER.md). Review clocks, reset behavior, failure handling and the physical separation of analog and digital circuits.
 - T08 — Compare panel and enclosure concepts against T02. Check the proposed connector layout with a full-size mock-up before fixing the board outlines.
 - T09 — Identify tools, dependencies and redistribution terms for each subsystem. Plan the [source and build check](validation/TEST-PLAN.md) before selecting dependencies that could prevent a public build.
+- T10 — Prototype [two linked mixers](architecture/LINKED-MIXERS.md) with one control view and one recording device. Test the wired Ethernet and USB host paths separately. Check clock alignment and deliberate link loss before increasing the chain length.
 
 ## From requirements to prototypes
 

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="758" viewBox="0 0 1280 758" role="img" aria-labelledby="title desc">
   <title id="title">What connects to the live mixer at an event</title>
-  <desc id="desc">Microphones and line instruments feed the local mixer. It drives the PA and stage monitor equipment. A computer sends and records USB audio. The engineer listens at the mixer or on a phone or PC over Ethernet or Wi-Fi. A separate adapter powers the mixer.</desc>
+  <desc id="desc">Microphones and line instruments feed the local mixer. It drives the PA and stage monitor equipment. A computer sends and records audio over USB or wired Ethernet. The engineer listens at the mixer or on a phone or PC over Ethernet or Wi-Fi. A separate adapter powers each mixer.</desc>
   <defs>
     <style>
       text {font-family:Arial,Helvetica,sans-serif; fill:#142e3b}
@@ -25,8 +25,8 @@
     <text x="522" y="194" class="detail">XLR</text>
     <text x="522" y="299" class="port" style="fill:#67edd1">LINE IN</text>
     <text x="522" y="332" class="detail">Shared jack</text>
-    <text x="522" y="437" class="port" style="fill:#d4bcff">USB AUDIO</text>
-    <text x="522" y="470" class="detail">Mixer as device</text>
+    <text x="522" y="437" class="port" style="fill:#d4bcff">USB or NET 1</text>
+    <text x="522" y="470" class="detail">Multitrack audio</text>
     <text x="522" y="575" class="port" style="fill:#ffca73">DC IN</text>
     <text x="522" y="608" class="detail">24 V candidate</text>
     <text x="758" y="161" class="port" style="fill:#ffca73">MAIN L / R</text>
@@ -35,7 +35,7 @@
     <text x="758" y="332" class="detail">Monitor mixes</text>
     <text x="758" y="437" class="port">PHONES</text>
     <text x="758" y="470" class="detail">Local cue</text>
-    <text x="758" y="575" class="port" style="fill:#d4bcff">LAN / WI-FI</text>
+    <text x="758" y="575" class="port" style="fill:#d4bcff">NET 1 / WI-FI</text>
     <text x="758" y="608" class="detail">Control and cue</text>
   </g>
   <g class="wire">
@@ -92,6 +92,6 @@
   <text x="991" y="601" class="head">Engineer in room</text>
   <text x="991" y="632" class="note">Phone or PC with audio</text>
   <path d="M42 683H1238" stroke="#becdd6" stroke-width="2"/>
-  <text x="42" y="727" class="note">Arrows show the direction at each port. Any input can feed several mixes at once.</text>
+  <text x="42" y="727" class="note">NET 1 can carry audio and control together. NET 2 links to an additional mixer.</text>
   <text x="1238" y="727" class="small" text-anchor="end">DRAFT</text>
 </svg>

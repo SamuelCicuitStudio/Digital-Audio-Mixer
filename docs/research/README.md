@@ -9,12 +9,13 @@ This index links to research as it begins. Candidate parts are leads to verify a
 | R03 | ADC and DAC | AK5578EN, AK4458VN, TI PCM1840/PCM1865 and alternatives; official group delay by rate/filter, actual TDM modes, phase, noise, availability | OPEN |
 | R04 | FPGA engine | Artix-7, Kintex-7, Zynq and alternatives; DSP widths, synthesis, timing, BRAM, pin count, IP licensing | OPEN |
 | R05 | USB 3.0 and ASIO | CYUSB3014/FX3 and successors, RK3568-class gadget; XMOS USB2 as comparator; USB descriptors, endpoint bandwidth, clock feedback, Thesycon licensing, driver tests | OPEN — high risk |
-| R06 | CPU and networking | RK3566/RK3568-class or SoC FPGA/MCU alternatives; USB role, Linux support, Ethernet, AP-mode Wi-Fi, WebRTC/Opus | OPEN |
+| R06 | CPU and networking | Compare processor options, peripheral USB, operating systems, Ethernet forwarding, hotspot support, [antenna placement](../architecture/PRODUCT-CONCEPT.md#hotspot-antenna) and monitor streaming. | OPEN |
 | R07 | Clock and synchronization | Audio oscillator, fanout, jitter, reset, framing, USB async feedback, independent network clock, optional ASRC/PTP | OPEN |
 | R08 | [Power, EMI and PCB](POWER.md) | Compare internal and external supplies. Complete the load budget, analog rails, sequencing, chassis and shielding, return paths, USB3 RF interaction and thermal review. | IN PROGRESS — phantom load estimate |
 | R09 | Remote audio and UI | Independent monitor bus, protocol, per-client state, latency, headphone safety, user authentication | OPEN |
 | R10 | Industrial design and mechanical integration | Check the [panel study](../architecture/PRODUCT-CONCEPT.md#one-box-in-two-setups) for carry weight, rack and freestanding use, cable access, board mounting, cooling, manufacturing processes and service access. | OPEN |
 | R11 | Complete product release | Identify editable formats, build tools, programming steps and third-party dependencies. Check redistribution rights and whether a reader can reproduce the build using public inputs. | OPEN |
+| R12 | [Linked mixer audio and control](../architecture/LINKED-MIXERS.md) | Compare Ethernet audio protocols, clock alignment, topology, hop delay and PC driver options. Check host licensing, grouping, link capacity and loss recovery. | IN PROGRESS — example payload and reference checks |
 
 ## Required structure for each research report
 

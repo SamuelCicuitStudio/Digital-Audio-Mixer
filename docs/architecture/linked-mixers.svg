@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="616" viewBox="0 0 1280 616" role="img" aria-labelledby="title desc">
+  <title id="title">Two mixers and one 32-input computer interface, proposed</title>
+  <desc id="desc">Choose wired Ethernet to NET 1 or USB audio on A. Connect A NET 2 to B NET 1 for audio, timing and control. Each box has its own power. In the app and recorder, inputs 1 through 16 come from A and 17 through 32 from B. A phone uses A's Wi-Fi hotspot.</desc>
+  <defs>
+    <style>
+      text {font-family:Arial,Helvetica,sans-serif; fill:#142e3b}
+      .title {font-size:30px; font-weight:bold}
+      .sub {font-size:21px; fill:#365569}
+      .small {font-size:17px; font-weight:bold; letter-spacing:1.4px}
+      .port {font-size:18px; font-weight:bold; fill:#fff}
+      .wire {fill:none; stroke:#365569; stroke-width:4; stroke-linecap:round; stroke-linejoin:round}
+      .a {fill:#67edd1} .b {fill:#8ccfff}
+    </style>
+    <g id="socket">
+      <circle r="13" stroke="#859aae" stroke-width="1.6" fill="#09141d"/>
+      <path d="M-5-3h.1M5-3h.1M0 5h.1" stroke="#acbbc3" stroke-width="4.5" stroke-linecap="round"/>
+    </g>
+    <g id="row">
+      <use xlink:href="#socket"/><use xlink:href="#socket" x="34"/><use xlink:href="#socket" x="68"/><use xlink:href="#socket" x="102"/>
+      <use xlink:href="#socket" x="136"/><use xlink:href="#socket" x="170"/><use xlink:href="#socket" x="204"/><use xlink:href="#socket" x="238"/>
+    </g>
+    <g id="box">
+      <rect width="308" height="210" rx="12" fill="#142837"/>
+      <use xlink:href="#row" x="35" y="78"/><use xlink:href="#row" x="35" y="114"/>
+      <path d="M18 148H290" stroke="#486073" stroke-width="2"/>
+    </g>
+    <g id="eight">
+      <rect width="26" height="28" rx="3"/><rect x="34" width="26" height="28" rx="3"/>
+      <rect x="68" width="26" height="28" rx="3"/><rect x="102" width="26" height="28" rx="3"/>
+      <rect x="136" width="26" height="28" rx="3"/><rect x="170" width="26" height="28" rx="3"/>
+      <rect x="204" width="26" height="28" rx="3"/><rect x="238" width="26" height="28" rx="3"/>
+    </g>
+  </defs>
+  <rect width="1280" height="616" fill="#edf3f7"/>
+  <text x="42" y="47" class="title">Two mixers, one recording interface</text>
+  <text x="1238" y="45" class="small" text-anchor="end">PROPOSED   /   16 + 16</text>
+  <path d="M42 69H1238" stroke="#becdd6" stroke-width="2"/>
+  <g text-anchor="middle">
+    <text x="198" y="116" class="sub">Engineer’s PC</text>
+    <text x="630" y="116" class="sub">A hosts the Wi-Fi hotspot</text>
+    <text x="1084" y="116" class="sub">B adds 16 sources</text>
+    <rect x="54" y="143" width="288" height="187" rx="10" fill="#284357"/>
+    <rect x="67" y="156" width="262" height="161" rx="5" fill="#fff"/>
+    <path d="M42 334h312l-10 15H52z" fill="#486073"/>
+    <text x="198" y="201" class="title" style="font-size:26px">One device</text>
+    <text x="198" y="235" class="sub">32 input channels</text>
+    <text x="198" y="285" class="small">APP + RECORDER</text>
+    <use xlink:href="#box" x="476" y="140"/>
+    <use xlink:href="#box" x="930" y="140"/>
+    <text x="630" y="179" class="title a" style="font-size:24px">A · Lead mixer</text>
+    <text x="1084" y="179" class="title b" style="font-size:24px">B · Linked mixer</text>
+    <text x="566" y="326" class="port">NET 1 or USB</text>
+    <text x="730" y="326" class="port">NET 2</text>
+    <text x="984" y="326" class="port">NET 1</text>
+    <text x="1142" y="326" class="port">NET 2 free</text>
+    <path class="wire" d="M352 311h114m-11-10 11 10-11 10m-92-20-11 10 11 10M794 311h126m-11-10 11 10-11 10m-104-20-11 10 11 10"/>
+    <text x="409" y="237" class="sub">Ethernet</text>
+    <text x="409" y="266" class="sub">or USB</text>
+    <text x="857" y="266" class="sub">Ethernet</text>
+    <text x="640" y="397" class="sub">The wired link between mixers carries audio, timing and control. Each mixer has its own supply.</text>
+  </g>
+  <rect x="42" y="439" width="1196" height="149" rx="12" fill="#142837"/>
+  <g class="a"><use xlink:href="#eight" x="77" y="503"/><use xlink:href="#eight" x="349" y="503"/></g>
+  <g class="b"><use xlink:href="#eight" x="667" y="503"/><use xlink:href="#eight" x="939" y="503"/></g>
+  <text x="77" y="482" class="port a">A · INPUTS 1–16</text>
+  <text x="667" y="482" class="port b">B · INPUTS 1–16</text>
+  <text x="77" y="565" class="port">01</text>
+  <text x="613" y="565" text-anchor="end" class="port">16</text>
+  <text x="667" y="565" class="port">17</text>
+  <text x="1203" y="565" text-anchor="end" class="port">32</text>
+  <text x="345" y="565" text-anchor="middle" class="port" style="font-size:17px">PC CHANNELS</text>
+  <text x="935" y="565" text-anchor="middle" class="port" style="font-size:17px">PC CHANNELS</text>
+</svg>

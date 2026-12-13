@@ -2,17 +2,17 @@
 
 [Mixer overview](../../README.md) · [Engineering handbook](../README.md) · [Roadmap](../ROADMAP.md) · [Development log](SESSION-LOG.md)
 
-**13 December 2026 · Concept and requirements · [Session S004](SESSION-LOG.md#s004)**
+**13 December 2026 · Concept and requirements · [Session S005](SESSION-LOG.md#s005)**
 
 The [first public revision](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/commit/b8323841e30d53ea0604445d361b1f3baf2e54362f83bbd6ec4f7b1b42eb9c7c) records the product concept in 13 Markdown files. It contains no schematics, FPGA logic, firmware, application code or bench measurements.
 
 ## What changed
 
-The [product concept](../architecture/PRODUCT-CONCEPT.md) shows a lightweight box for a sound engineer running an event, usable freestanding or in a rack. It includes front and rear views, a connection drawing, an example patch list and a power distribution sketch. The [power study](../research/POWER.md) compares supply locations and estimates one load. No port count, panel arrangement, power rating or component has been approved.
+The [panel study](../architecture/PRODUCT-CONCEPT.md) now shows a front Wi-Fi antenna and two rear Ethernet ports. The [linked mixer concept](../architecture/LINKED-MIXERS.md) shows how two boxes could share a control screen and give the recording PC one audio interface over wired Ethernet or USB. The layout, 16 + 16 example and lead unit arrangement are for review.
 
 ## What comes next
 
-Continue [T02](../ROADMAP.md#first-milestone) by walking a real event through the [example patch list](../architecture/PRODUCT-CONCEPT.md#example-patch-list). Identify missing connections and unnecessary ones. Review carrying weight, rack access, supply placement and simultaneous phantom demand before setting limits for the first operating profile.
+Continue [T02](../ROADMAP.md#first-milestone) by walking a real event through the [example patch list](../architecture/PRODUCT-CONCEPT.md#example-patch-list). Add a second mixer and identify which signals need to reach the PC, main speakers and monitors across the link. Review carrying weight, antenna clearance, rack access, supply placement and simultaneous phantom demand.
 
 ## Engineering status
 
@@ -26,10 +26,11 @@ Continue [T02](../ROADMAP.md#first-milestone) by walking a real event through th
 | Local latency | Proposed targets and example budget | Verified converter modes and full-load scheduling |
 | FPGA | Leading concept | Workload/resource/timing model |
 | USB3 / ASIO | Requirement confirmed; implementation OPEN | Device role, endpoint, driver/license and feasibility prototype |
-| Ethernet / Wi-Fi AP | Requirement confirmed; architecture OPEN | Chipset/driver and topology checks |
+| Ethernet / Wi-Fi AP | Hotspot required, external antenna proposed | Radio and antenna selection, clearance and coverage in a rack |
+| Linked mixers | Unified control and one PC audio interface required | Two-unit timing, Ethernet audio, driver feasibility and disconnect tests |
 | Remote listening | Requirement confirmed; architecture OPEN | Tap routing, independent clients, transport and latency test |
-| [Verification](../validation/TEST-PLAN.md) | V01–V13 have not run | Agree on operating conditions and acceptance limits |
+| [Verification](../validation/TEST-PLAN.md) | V01–V15 have not run | Agree on operating conditions and acceptance limits |
 
 ## Risks and blockers
 
-Channel counts, cost and the first release configuration remain open. Converter delay, FPGA timing and Windows driver licensing could change the design. The first [research priorities](../research/README.md) are R03 (converter timing) and R05 (USB audio and ASIO).
+Channel counts, cost and the first release configuration remain open. Converter delay, FPGA timing, inter-box synchronization and Windows driver licensing could change the design. The first [research priorities](../research/README.md) are R03 (converter timing), R05 (USB audio and ASIO) and R12 (linked audio and control).

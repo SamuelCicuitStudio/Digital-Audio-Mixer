@@ -8,10 +8,11 @@ No detailed component or architecture choice is approved at this baseline. Produ
 | ADR-002 | Sample rates, converters, filter modes, TDM/I2S topology | OPEN | R02, R03, R07 |
 | ADR-003 | FPGA family, numeric precision and resource scheduling | OPEN | R04, full workload |
 | ADR-004 | SuperSpeed USB device architecture and ASIO driver | OPEN | R05, driver/licensing/endpoint feasibility |
-| ADR-005 | Application CPU, network control and Wi-Fi AP | OPEN | R06 |
+| ADR-005 | Application CPU, network control, Wi-Fi AP and antenna system | OPEN | R06, R10, coverage and mechanical clearance in both installations |
 | ADR-006 | Remote monitoring transport and isolation | OPEN | R09 |
 | ADR-007 | Supply arrangement and rating, power distribution, clock/reset topology and module interconnect | OPEN | R07, [R08 load budget](../research/POWER.md), input loss and recovery criteria |
 | ADR-008 | Lightweight enclosure, rack attachment, panel layout, board mounting and fabrication method | OPEN | R08, R10, carry weight, [panel mock-up in both setups](../architecture/PRODUCT-CONCEPT.md#one-box-in-two-setups), physical I/O requirements |
 | ADR-009 | Compatible product revisions, assembly and reproducible release process | OPEN | R10, R11, integrated prototype results |
+| ADR-010 | Mixer chain, timing reference, Ethernet audio, combined PC interface and failure behavior | OPEN | R05, R06, R07, [R12](../architecture/LINKED-MIXERS.md), two-unit prototype |
 
 When a decision is proposed, create a file from ADR-TEMPLATE.md. When approved, record approver/date and rationale; if replaced, point to the superseding ADR. Never retroactively claim that a candidate was approved.

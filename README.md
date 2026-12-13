@@ -20,6 +20,8 @@ In the proposed design, each microphone feeds a preamplifier and an audio conver
 | --- | --- |
 | How do the enclosure, boards, firmware and applications fit together? | [From design to a finished unit](PROJECT.md#from-design-to-a-finished-unit) |
 | How do the microphones, mixer, computer and phone connect? | [Connection drawing and example patch list](docs/architecture/PRODUCT-CONCEPT.md#at-the-event) |
+| Can two boxes appear as one mixer on the PC? | [Proposed Ethernet chain and combined audio interface](docs/architecture/LINKED-MIXERS.md) |
+| Where does the hotspot antenna go in a rack? | [Antenna placement and coverage checks](docs/architecture/PRODUCT-CONCEPT.md#hotspot-antenna) |
 | How would the box get power? | [Power distribution](docs/architecture/PRODUCT-CONCEPT.md#where-the-power-goes) and [load estimate](docs/research/POWER.md) |
 | What happens inside the mixer? | [System diagram](PROJECT.md#3-architectural-concept) |
 | What happens to live audio if USB or Wi-Fi stalls? | [Audio engine and interface design](docs/architecture/SYSTEM.md) |

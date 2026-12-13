@@ -23,6 +23,7 @@ The following requirements originate from the project discussions. Their numeric
 - Physical FOH/main and AUX/IEM outputs, with minimum practical, deterministic local signal latency.
 - A true USB 3.0 SuperSpeed **device** interface for multichannel computer audio, with Windows ASIO support; recording and playback capability to be specified.
 - Ethernet remote control and an integrated Wi-Fi hotspot for local operation without an external router or internet.
+- Chain mixers for unified control and present their combined inputs to the PC as one audio interface, including via wired Ethernet. See the [two-box concept](docs/architecture/LINKED-MIXERS.md).
 - Live channel monitoring through phone/PC headphones, and access to channel status and processing controls.
 - FPGA-based real-time audio architecture is the leading approach to investigate. The exact division between FPGA, CPU, MCU and any dedicated USB controller is not locked.
 - KiCad is the hardware design environment.
@@ -54,7 +55,11 @@ flowchart LR
     F <-->|Independent capture / playback FIFOs| U[USB 3 device subsystem]
     U <-->|USB audio + host driver| PC[PC / DAW / ASIO]
     F <-->|Control and monitor audio| N[Network / application subsystem]
-    N <-->|Ethernet| LAN[Wired controller]
+    N <-->|Ethernet control| LAN[Wired controller]
+    F <-->|Audio and timing| L[Wired audio and mixer link]
+    N <-->|Group control| L
+    L <-->|Ethernet| B[Additional mixer]
+    L <-->|Ethernet audio option| PC
     N <-->|Wi-Fi AP| MOB[Phone / tablet / PC]
     N -.->|Optional| S[Recording storage]
     CLK[Common audio clock] --> ADC
@@ -78,7 +83,9 @@ USB 3.0 means a SuperSpeed **peripheral** connection to the PC, not just a USB-C
 
 ### Ethernet, hotspot and remote listen
 
-Provide a local wired/wireless control plane with live metering, parameter editing and reconnect/state synchronization. A browser UI is a candidate. The built-in access point must support offline use and authentication. Each remote listening session should select a separate FPGA monitor tap or mix without altering main/AUX routing. A Linux application processor and WebRTC/Opus are candidate solutions; native low-latency PCM monitoring can be investigated separately. Network monitoring is for engineering and is not a substitute for physical musician IEM. Professional network audio (e.g., AES67) is a possible extension, not a confirmed requirement.
+Provide a local wired/wireless control plane with live metering, parameter editing and reconnect/state synchronization. A browser UI is a candidate. The built-in access point must support offline use and authentication. Each remote listening session should select a separate FPGA monitor tap or mix without altering main/AUX routing. A Linux application processor and WebRTC/Opus are candidate solutions. Use physical outputs for time-critical musician IEM. Validate the [hotspot antenna](docs/architecture/PRODUCT-CONCEPT.md#hotspot-antenna) in both installations.
+
+The wired link carries the group's multichannel audio, timing and control. A lead mixer could present one channel map over USB or through a network audio driver. The transport protocol, supported number of units, shared output routing and linked-path latency remain open. Compatibility with specific third-party networks such as AES67 is optional.
 
 ## 4. Performance philosophy
 
@@ -108,7 +115,7 @@ Latency measurements must state sampling rate, active filters, signal level/freq
 - CPU/MCU choice, CPU–FPGA transport, network chipset and remote audio protocol.
 - Supported sample-rate/channel-count combinations, rate-switch behavior and USB descriptors.
 - Audio performance limits, cost, enclosure, PCB stackup, thermal design, certifications and production volume.
-- Optional storage, AES67, stage-box expansion, touchscreen and advanced DSP effects.
+- Optional storage, third-party network interoperability, dedicated expansion hardware, touchscreen and advanced DSP effects.
 
 The [research index](docs/research/README.md) lists candidate components. Component selection remains open.
 

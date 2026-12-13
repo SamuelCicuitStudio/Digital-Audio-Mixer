@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="840" viewBox="0 0 1280 840" role="img" aria-labelledby="title desc">
   <title id="title">Portable live mixer, example front and rear panels</title>
-  <desc id="desc">Front view with detachable rack ears, sixteen shared mic or line sockets, six auxiliary line outputs, main left and right, status and engineer headphones. Rear view on feet with USB audio, Ethernet, cooling space, retained DC input and switch. All counts and connector choices are for discussion.</desc>
+  <desc id="desc">Front view with detachable rack ears, sixteen shared mic or line sockets, six auxiliary line outputs, main left and right, a detachable Wi-Fi antenna, status and engineer headphones. Rear view on feet with USB audio, two Ethernet ports for the computer and chained mixers, cooling space, retained DC input and switch. All counts and connector choices are for discussion.</desc>
   <defs>
     <style>
       text {font-family:Arial,Helvetica,sans-serif; fill:#142e3b}
@@ -70,6 +70,8 @@
   <path d="M42 69H1238" stroke="#becdd6" stroke-width="2"/>
   <text x="42" y="108" class="small">FRONT</text>
   <text x="148" y="109" class="note">Rack setup with removable side brackets</text>
+  <text x="1051" y="109" class="note" text-anchor="end">Detachable Wi-Fi antenna</text>
+  <path d="M1065 102h49" stroke="#486073" stroke-width="2"/>
   <g transform="translate(0 130)">
     <use xlink:href="#ear" x="68"/><use xlink:href="#ear" x="1212"/>
     <use xlink:href="#housing"/>
@@ -92,10 +94,17 @@
       <text class="num main" x="1046" y="65">L</text><text class="num main" x="1046" y="165">R</text>
     </g>
     <g text-anchor="middle">
-      <circle cx="1136" cy="36" r="6" fill="#67edd1"/>
-      <text x="1136" y="62" class="label">READY</text>
-      <path d="M1121 88q15-14 30 0m-24 7q9-8 18 0" fill="none" stroke="#8ccfff" stroke-width="3.5" stroke-linecap="round"/>
-      <circle cx="1136" cy="102" r="3" fill="#8ccfff"/>
+      <g transform="translate(1136 33)">
+        <circle r="18" fill="#10212f" stroke="#435968" stroke-width="2"/>
+        <circle r="14" fill="#d2a85e"/>
+        <rect x="-10" y="-79" width="20" height="80" rx="8" fill="#0c1923" stroke="#486073" stroke-width="2"/>
+        <path d="M-5-70v47" stroke="#405362" stroke-width="3" stroke-linecap="round"/>
+        <rect x="-12" y="-17" width="24" height="22" rx="4" fill="#314755"/>
+        <circle r="10" fill="#152632" stroke="#6a7e8c" stroke-width="2"/>
+      </g>
+      <text x="1136" y="71" class="label">WI-FI</text>
+      <circle cx="1106" cy="95" r="5" fill="#67edd1"/>
+      <text x="1146" y="100" class="label" style="font-size:14px">READY</text>
       <text x="1136" y="133" class="label">PHONES</text>
       <circle cx="1136" cy="166" r="23" fill="url(#knob)" stroke="#091620" stroke-width="4"/>
       <path d="M1122 179l9-9" stroke="#fff" stroke-width="3"/>
@@ -103,24 +112,30 @@
     </g>
   </g>
   <text x="42" y="451" class="small">REAR</text>
-  <text x="148" y="452" class="note">Freestanding setup with feet and space for cable retention</text>
+  <text x="148" y="452" class="note">Freestanding setup with feet</text>
+  <text x="1238" y="452" text-anchor="end" class="note">Ethernet chain from NET 2 to the next box’s NET 1</text>
   <g transform="translate(0 476)" text-anchor="middle">
     <rect x="135" y="257" width="94" height="22" rx="5" fill="#263743"/>
     <rect x="1051" y="257" width="94" height="22" rx="5" fill="#263743"/>
     <use xlink:href="#housing"/>
-    <path class="line" d="M281 30v196m165-196v196m449-196v196m149-196v196"/>
+    <path class="line" d="M281 30v196m165-196v196m165-196v196m284-196v196m149-196v196"/>
     <text class="label aux" x="196" y="58">USB AUDIO</text>
     <rect x="151" y="107" width="90" height="37" rx="18.5" fill="#05121c" stroke="url(#metal)" stroke-width="5"/>
     <rect x="166" y="121" width="60" height="9" rx="4.5" fill="#69b1db"/>
     <text class="label" x="196" y="202">TO PC</text>
-    <text class="label aux" x="363" y="58">ETHERNET</text>
-    <rect x="321" y="90" width="84" height="72" rx="5" fill="url(#metal)"/>
-    <path d="M330 100h66v40h-16v11h-34v-11h-16z" fill="#0a151b"/>
-    <path d="M342 100v13m6-13v13m6-13v13m6-13v13m6-13v13m6-13v13m6-13v13m6-13v13" stroke="#f8ce82" stroke-width="3"/>
-    <rect x="326" y="148" width="14" height="9" fill="#67edd1"/><rect x="386" y="148" width="14" height="9" fill="#ffca73"/>
-    <text class="label" x="363" y="202">CONTROL</text>
-    <use xlink:href="#vents" x="484" y="85"/><use xlink:href="#vents" x="686" y="85"/>
-    <text class="label" x="670" y="202">KEEP CLEAR</text>
+    <text class="label aux" x="363" y="58">NET 1</text>
+    <g id="ethernet">
+      <rect x="321" y="90" width="84" height="72" rx="5" fill="url(#metal)"/>
+      <path d="M330 100h66v40h-16v11h-34v-11h-16z" fill="#0a151b"/>
+      <path d="M342 100v13m6-13v13m6-13v13m6-13v13m6-13v13m6-13v13m6-13v13m6-13v13" stroke="#f8ce82" stroke-width="3"/>
+      <rect x="326" y="148" width="14" height="9" fill="#67edd1"/><rect x="386" y="148" width="14" height="9" fill="#ffca73"/>
+    </g>
+    <text class="label" x="363" y="202">PC / UPSTREAM</text>
+    <text class="label mic" x="528" y="58">NET 2</text>
+    <use xlink:href="#ethernet" x="165"/>
+    <text class="label" x="528" y="202">NEXT MIXER</text>
+    <use xlink:href="#vents" x="667" y="85"/>
+    <text class="label" x="752" y="202">KEEP CLEAR</text>
     <text class="label main" x="970" y="58">DC IN</text>
     <circle cx="970" cy="126" r="38" fill="#0c1820" stroke="url(#metal)" stroke-width="6"/>
     <circle cx="970" cy="126" r="24" fill="#050d13" stroke="#536a79" stroke-width="4"/>

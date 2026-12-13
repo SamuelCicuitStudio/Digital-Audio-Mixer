@@ -21,6 +21,7 @@ The links below open short registers. Follow the identifiers across a row to tra
 | Conversion, latency and fault isolation | [REQ-LAT-001–003](REQUIREMENTS.md) | [R03, R04, R07](research/README.md) | [ADR-001, 002](decisions/README.md) | [V03, V04](validation/TEST-PLAN.md) |
 | USB audio and Windows ASIO | [REQ-USB-001–004](REQUIREMENTS.md) | [R05](research/README.md) | [ADR-004](decisions/README.md) | [V05, V06](validation/TEST-PLAN.md) |
 | Ethernet, Wi-Fi and control | [REQ-NET-001–003](REQUIREMENTS.md) | [R06](research/README.md) | [ADR-005](decisions/README.md) | [V07](validation/TEST-PLAN.md) |
+| [Chained mixers and one PC interface](architecture/LINKED-MIXERS.md) | [REQ-LINK-001–003](REQUIREMENTS.md) | [R05, R06, R07, R12](research/README.md) | [ADR-010](decisions/README.md) | [V14, V15](validation/TEST-PLAN.md) |
 | Phone and computer listening | [REQ-MON-001–003](REQUIREMENTS.md) | [R09](research/README.md) | [ADR-006](decisions/README.md) | [V08](validation/TEST-PLAN.md) |
 | Power, clocks and circuit boards | [REQ-HW-001–003](REQUIREMENTS.md) | [R07, R08](research/README.md) | [ADR-007](decisions/README.md) | [V09, V10](validation/TEST-PLAN.md) |
 | Portability, rack fit and panel layout | [REQ-MECH-001, 002](REQUIREMENTS.md) | [R08, R10](research/README.md) | [ADR-008](decisions/README.md) | [V11](validation/TEST-PLAN.md) |
@@ -68,6 +69,8 @@ Digital-Audio-Mixer/
 │   │   ├── PRODUCT-CONCEPT.md         # Engineer's view of the box, event and power
 │   │   ├── mixer-panels.svg           # Editable front and rear panel study
 │   │   ├── show-connections.svg       # External equipment and signal directions
+│   │   ├── LINKED-MIXERS.md           # Combined control, timing and PC audio
+│   │   ├── linked-mixers.svg          # Two-box connection and channel map
 │   │   ├── SYSTEM.md                  # Current proposed block architecture
 │   │   └── LATENCY-BUDGET.md          # Quantitative latency design and measurement model
 │   ├── decisions/

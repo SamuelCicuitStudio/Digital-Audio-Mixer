@@ -16,8 +16,11 @@ Confirmed means the feature was requested in the conversation; numeric targets a
 | REQ-USB-003 | PROPOSED | Bidirectional 32×32 audio at 96 kHz baseline; investigate 48/192 kHz and greater channel counts. Define fallback and rate negotiation. |
 | REQ-USB-004 | PROPOSED | Configurable USB send/return routing, direct hardware monitoring, overrun/underrun reporting, virtual soundcheck. |
 | REQ-NET-001 | CONFIRMED | Ethernet for remote access and live control. Verify wired operation with no internet. |
-| REQ-NET-002 | CONFIRMED | Built-in Wi-Fi hotspot for local access without external router or internet. Verify supported mobile/desktop clients. |
+| REQ-NET-002 | CONFIRMED | Built-in Wi-Fi hotspot for local access without external router or internet. Provide an antenna system and verify coverage with supported clients freestanding and in a rack. Antenna type, count and location remain open. |
 | REQ-NET-003 | PROPOSED | Authenticated multi-client control, live meters, reconnect/state sync, recovery and secure update. Define permissions and client count. |
+| REQ-LINK-001 | CONFIRMED | Chain mixer units over wired Ethernet. Discover and control their inputs from a single mixer view. Verify grouping, channel identity and correct targeting of controls. |
+| REQ-LINK-002 | CONFIRMED | Present the linked inputs as one multichannel PC audio device, including over wired Ethernet. Verify simultaneous distinct recordings from both units through one selected interface. The [two-box proposal](architecture/LINKED-MIXERS.md) also uses the lead unit's USB connection. |
+| REQ-LINK-003 | PROPOSED | Synchronize units, align local and remote audio, preserve channel assignments during link faults and keep unaffected local inputs live. Set limits for drift, skew, delay and recovery before testing. |
 | REQ-MON-001 | CONFIRMED | Select and hear a microphone/channel signal on a phone or PC while adjusting sound. Verify actual live stream, not only meter data. |
 | REQ-MON-002 | PROPOSED | Independent PFL/AFL, raw/post-EQ/dynamics, main and AUX monitor taps and separate listener mixes. No change to PA or physical AUX. |
 | REQ-MON-003 | PROPOSED | Measure remote end-to-end latency and jitter; define acceptable bounds per client. Use physical outputs for time-critical musician IEM. |
@@ -28,7 +31,7 @@ Confirmed means the feature was requested in the conversation; numeric targets a
 | REQ-MECH-002 | CONFIRMED | Provide a lightweight box that a sound engineer can carry between events, use freestanding and install in a rack. Verify carry weight, stability, rack fit and access with cables attached in [both setups](architecture/PRODUCT-CONCEPT.md#one-box-in-two-setups). Weight limits and rack dimensions remain open. |
 | REQ-SYS-001 | CONFIRMED | Deliver a working mixer that integrates the enclosure, electronics, digital processing, firmware and applications. Verify the agreed live-show functions on the same assembled unit. |
 | REQ-SRC-001 | CONFIRMED | Release the project's original editable designs, firmware and software for reuse, including commercial builds. Identify the sources, licenses and build instructions that correspond to each product release. |
-| REQ-EXT-001 | PROPOSED | Optional recording storage, AES67, stage-box expansion, advanced FX, touchscreen. Not in baseline unless approved. |
+| REQ-EXT-001 | PROPOSED | Optional recording storage, third-party AES67 interoperability, dedicated expansion hardware, advanced effects and touchscreen. Linking complete mixer units is covered by REQ-LINK-001–003. |
 
 ## Open acceptance parameters
 

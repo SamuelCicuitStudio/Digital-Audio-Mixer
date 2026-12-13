@@ -65,3 +65,15 @@ The [product concept](../architecture/PRODUCT-CONCEPT.md) shows the two installa
 The two drawings were rendered for review. Documentation checks covered links, subsystem references, port counts and phantom-load arithmetic. No physical mock-up or hardware tests ran. Port counts, the local headphone output, the external 24 V option and the panel layout remain illustrative. No architecture decision was approved.
 
 **Next session** — Walk one actual event through the [patch list](../architecture/PRODUCT-CONCEPT.md#example-patch-list) and identify changes before agreeing on the minimum operating profile.
+
+## S005
+
+**13 December 2026 — Hotspot antenna and linked mixer operation**
+
+After the first panel draft at `4220c99`, the owner requested chained control and a single PC audio device with more inputs, including a wired Ethernet connection. The [panel drawing](../architecture/PRODUCT-CONCEPT.md#one-box-in-two-setups) reserves space for a detachable antenna and two network ports. The [two-mixer drawing](../architecture/LINKED-MIXERS.md) shows an example combined channel map and traces input 17.
+
+The [requirements](../REQUIREMENTS.md) separate unified control, aggregated audio and the proposed behavior during faults. Research R12 and planned decision ADR-010 cover the transport and PC interface. The [verification plan](../validation/TEST-PLAN.md) adds antenna checks and V14–V15 for recording, synchronization and link loss.
+
+The three drawings were rendered for review. Documentation checks included links, register references, port counts, channel mapping and audio payload arithmetic. No hardware, driver or network tests ran. Antenna count, port layout, protocol, host software, linked latency, maximum chain length and shared output routing remain open.
+
+**Next session** — Walk through a real event with one box and then two. Identify which inputs, outputs and mixes must be shared before selecting the link protocol.

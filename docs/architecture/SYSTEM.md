@@ -9,6 +9,7 @@
 | Analog outputs | DAC, reconstruction, balanced drivers, startup/shutdown mute | TDM/I2S | Low group delay, output levels, pop suppression |
 | USB subsystem | USB3 peripheral, bidirectional audio and clock feedback | GPIF/parallel, PCIe or other validated link | ASIO support, sustained throughput, independent buffering |
 | Network/application | Ethernet, Wi-Fi AP, control, metering, monitor streaming, optional storage | SPI or MMIO for control; TDM or DMA for audio | Offline operation, permissions, reconnect, no live-path backpressure |
+| [Linked mixers](LINKED-MIXERS.md) | Synchronized audio from multiple boxes, shared controls and one channel map for PC audio | Two Ethernet ports, timing and audio forwarding, aggregate USB or network audio endpoint | Isolate local mixing from stalled clients, bound inter-box delay and preserve channel identity on failure |
 | Supervisor | Optional separate watchdog, rail sequencing, phantom and fault handling | GPIO, SPI, I2C | Safe failure and recovery without resetting live core unnecessarily |
 | Clock/power | Common local audio reference, independent external clock crossings and power/reset domains | MCLK, BCLK, FS, reset, rails | No avoidable ASRC in local path, safe clock/reset ordering |
 
