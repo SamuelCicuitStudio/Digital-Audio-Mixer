@@ -495,3 +495,9 @@ Reanalyzed the completed original placement and checked all 62,904 unique failin
 **14 December 2026 — LINK admission**
 
 The offline scene compiler now rejects records that miss the [audio or grant deadline](../../fpga/docs/BETTY-LINK-PROTOCOL.md#record-deadlines-and-cable-direction) even when the average bit rate fits. All 45 Python tests passed. The transport screen exercised 1,260 cases and enumerated 140 directed segment positions. No electrical interface or cable length has been approved.
+
+## S030G
+
+**14 December 2026 — Static EQ accuracy**
+
+Added an optional [control-side check](../../fpga/docs/FIXED-POINT-STRATEGY.md#checking-a-whole-eq-curve) of all frequencies for a specified one-to-eight-bell curve. Checked 6,174 individual settings at two tolerances, a mixed cascade and a repeated narrow cut. The latter exceeds both tolerances at all rates. All 48 Python regression tests passed. The check leaves the frozen RTL, eight available bands and existing sound settings intact.

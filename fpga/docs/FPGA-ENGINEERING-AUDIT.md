@@ -200,7 +200,7 @@ Confirmed limitation at [strip_eq.v L30](https://github.com/SamuelCicuitStudio/D
 - Verify quantized poles and response, bound the permitted profile and measure live edits.
 - Compare floating, fixed and HDL, check long tails, clipping and impulse behavior.
 - Effort M · Depends on EQ compiler.
-- Confirmed limitation · [Impulse and noise](../reports/audio_quality/README.md) quantify a representative chain. The narrow 192 kHz cut still exceeds 0.05 dB on the wider grid.
+- Confirmed limitation · [Impulse and noise](../reports/audio_quality/README.md) quantify a representative chain. The [continuous response check](FIXED-POINT-STRATEGY.md#checking-a-whole-eq-curve) flags eight individual 192 kHz cases at 0.05 dB. Repeated narrow cuts exceed that target at all three rates. The optional screen does not improve the coefficient precision.
 
 ### B15
 

@@ -1,0 +1,568 @@
+{
+  "power_ratio_limits": [
+    "20231589/20000000",
+    "10232929/10000000"
+  ],
+  "limits_db": [
+    0.04999998171126897,
+    0.09999960835240311
+  ],
+  "scope": "Static bell coefficient response from DC through Nyquist. Binary64 target rows treated as exact rational inputs. Excludes state rounding and transitions. Outside witnesses need not be worst points.",
+  "sha256": {
+    "audit/bell_bounds.py": "f8f25d02c8ec76caf05d7cce6cc7404bbb16352d975a66a1672a6a15c078127a",
+    "reference_models/eq_precision.py": "df01322826eeb818e5d4cc069b87fc8cdad9947e97a9077266a50e2836932272",
+    "reference_models/floating_point/mono.py": "97384ad4af6d3baaa5583ca7adf7f826952e4aca18cbb1bbddd74b02e7e5a290",
+    "reference_models/floating_point/strip.py": "d06d04cbd555889493b5e78f4e594f5f04cb147384bf7c6ba26005a5806f03d9",
+    "reference_models/floating_point/design.py": "f8025f67547065d508008f386c7d5f716458e7f42ae67f481a7614aee7dc8728"
+  },
+  "rates": [
+    {
+      "rate": 48000,
+      "rows": 2058,
+      "within": 2058,
+      "outside": 0,
+      "outside_but_33_probes_within": 0,
+      "max_single_nodes": 92,
+      "outside_rows": [],
+      "mixed_eight": {
+        "points": [
+          {
+            "hz": 30.0,
+            "db": -4,
+            "q": 2
+          },
+          {
+            "hz": 73.56860169547362,
+            "db": 2,
+            "q": 1
+          },
+          {
+            "hz": 180.41130518090827,
+            "db": 4,
+            "q": 0.8
+          },
+          {
+            "hz": 442.42024840715953,
+            "db": 3,
+            "q": 1.2
+          },
+          {
+            "hz": 1084.9413012359603,
+            "db": -3,
+            "q": 6
+          },
+          {
+            "hz": 2660.58714845324,
+            "db": 6,
+            "q": 2
+          },
+          {
+            "hz": 6524.522540021756,
+            "db": -5,
+            "q": 1
+          },
+          {
+            "hz": 16000.0,
+            "db": 1,
+            "q": 4
+          }
+        ],
+        "status": "within",
+        "sampled_db": 0.0016490791847501597,
+        "nodes": 70
+      },
+      "repeated_eight": {
+        "point": {
+          "hz": 23.095639693789167,
+          "db": -15,
+          "q": 12
+        },
+        "status": "outside",
+        "sampled_db": 0.12249289581930378,
+        "nodes": 23,
+        "x": "5/2097152",
+        "frequency_hz": 23.591827548534635,
+        "error_db": 0.11671106526523098
+      }
+    },
+    {
+      "rate": 96000,
+      "rows": 2058,
+      "within": 2058,
+      "outside": 0,
+      "outside_but_33_probes_within": 0,
+      "max_single_nodes": 102,
+      "outside_rows": [],
+      "mixed_eight": {
+        "points": [
+          {
+            "hz": 30.0,
+            "db": -4,
+            "q": 2
+          },
+          {
+            "hz": 73.56860169547362,
+            "db": 2,
+            "q": 1
+          },
+          {
+            "hz": 180.41130518090827,
+            "db": 4,
+            "q": 0.8
+          },
+          {
+            "hz": 442.42024840715953,
+            "db": 3,
+            "q": 1.2
+          },
+          {
+            "hz": 1084.9413012359603,
+            "db": -3,
+            "q": 6
+          },
+          {
+            "hz": 2660.58714845324,
+            "db": 6,
+            "q": 2
+          },
+          {
+            "hz": 6524.522540021756,
+            "db": -5,
+            "q": 1
+          },
+          {
+            "hz": 16000.0,
+            "db": 1,
+            "q": 4
+          }
+        ],
+        "status": "within",
+        "sampled_db": 0.0016644375101219043,
+        "nodes": 74
+      },
+      "repeated_eight": {
+        "point": {
+          "hz": 23.095639693789167,
+          "db": -15,
+          "q": 12
+        },
+        "status": "outside",
+        "sampled_db": 0.3528896736009677,
+        "nodes": 25,
+        "x": "5/8388608",
+        "frequency_hz": 23.5918205176155,
+        "error_db": 0.329851593450639
+      }
+    },
+    {
+      "rate": 192000,
+      "rows": 2058,
+      "within": 2050,
+      "outside": 8,
+      "outside_but_33_probes_within": 0,
+      "max_single_nodes": 108,
+      "outside_rows": [
+        {
+          "point": {
+            "hz": 23.095639693789167,
+            "db": -15,
+            "q": 6
+          },
+          "status": "outside",
+          "sampled_db": 0.07123692203764212,
+          "nodes": 27,
+          "x": "5/33554432",
+          "frequency_hz": 23.59181875988748,
+          "error_db": 0.06070095572004619
+        },
+        {
+          "point": {
+            "hz": 23.095639693789167,
+            "db": 15,
+            "q": 6
+          },
+          "status": "outside",
+          "sampled_db": 0.06392832099116447,
+          "nodes": 28,
+          "x": "9/67108864",
+          "frequency_hz": 22.38116437255581,
+          "error_db": 0.06384072700366057
+        },
+        {
+          "point": {
+            "hz": 23.095639693789167,
+            "db": -15,
+            "q": 12
+          },
+          "status": "outside",
+          "sampled_db": 0.13106278805871746,
+          "nodes": 27,
+          "x": "5/33554432",
+          "frequency_hz": 23.59181875988748,
+          "error_db": 0.12305026163363249
+        },
+        {
+          "point": {
+            "hz": 23.095639693789167,
+            "db": -9,
+            "q": 12
+          },
+          "status": "outside",
+          "sampled_db": 0.07700255422606239,
+          "nodes": 27,
+          "x": "5/33554432",
+          "frequency_hz": 23.59181875988748,
+          "error_db": 0.07414485809345935
+        },
+        {
+          "point": {
+            "hz": 23.095639693789167,
+            "db": 9,
+            "q": 12
+          },
+          "status": "outside",
+          "sampled_db": 0.07479833627815122,
+          "nodes": 28,
+          "x": "9/67108864",
+          "frequency_hz": 22.38116437255581,
+          "error_db": 0.06734490606765403
+        },
+        {
+          "point": {
+            "hz": 23.095639693789167,
+            "db": 15,
+            "q": 12
+          },
+          "status": "outside",
+          "sampled_db": 0.12386896271445128,
+          "nodes": 28,
+          "x": "9/67108864",
+          "frequency_hz": 22.38116437255581,
+          "error_db": 0.09993280520195688
+        },
+        {
+          "point": {
+            "hz": 30.798530521189843,
+            "db": -15,
+            "q": 12
+          },
+          "status": "outside",
+          "sampled_db": 0.06721708469619278,
+          "nodes": 23,
+          "x": "1/4194304",
+          "frequency_hz": 29.841553015527236,
+          "error_db": 0.05444656875209675
+        },
+        {
+          "point": {
+            "hz": 30.798530521189843,
+            "db": 15,
+            "q": 12
+          },
+          "status": "outside",
+          "sampled_db": 0.0767161251372197,
+          "nodes": 27,
+          "x": "9/33554432",
+          "frequency_hz": 31.651746904841712,
+          "error_db": 0.06396161906482306
+        }
+      ],
+      "mixed_eight": {
+        "points": [
+          {
+            "hz": 30.0,
+            "db": -4,
+            "q": 2
+          },
+          {
+            "hz": 73.56860169547362,
+            "db": 2,
+            "q": 1
+          },
+          {
+            "hz": 180.41130518090827,
+            "db": 4,
+            "q": 0.8
+          },
+          {
+            "hz": 442.42024840715953,
+            "db": 3,
+            "q": 1.2
+          },
+          {
+            "hz": 1084.9413012359603,
+            "db": -3,
+            "q": 6
+          },
+          {
+            "hz": 2660.58714845324,
+            "db": 6,
+            "q": 2
+          },
+          {
+            "hz": 6524.522540021756,
+            "db": -5,
+            "q": 1
+          },
+          {
+            "hz": 16000.0,
+            "db": 1,
+            "q": 4
+          }
+        ],
+        "status": "within",
+        "sampled_db": 0.0037534132309978833,
+        "nodes": 82
+      },
+      "repeated_eight": {
+        "point": {
+          "hz": 23.095639693789167,
+          "db": -15,
+          "q": 12
+        },
+        "status": "outside",
+        "sampled_db": 1.0523759665102992,
+        "nodes": 26,
+        "x": "3/16777216",
+        "frequency_hz": 25.843542743094133,
+        "error_db": 0.12694152017994922
+      }
+    }
+  ],
+  "wider": [
+    {
+      "rate": 48000,
+      "rows": 2058,
+      "within": 2058,
+      "outside": 0,
+      "outside_but_33_probes_within": 0,
+      "max_single_nodes": 90,
+      "outside_rows": [],
+      "mixed_eight": {
+        "points": [
+          {
+            "hz": 30.0,
+            "db": -4,
+            "q": 2
+          },
+          {
+            "hz": 73.56860169547362,
+            "db": 2,
+            "q": 1
+          },
+          {
+            "hz": 180.41130518090827,
+            "db": 4,
+            "q": 0.8
+          },
+          {
+            "hz": 442.42024840715953,
+            "db": 3,
+            "q": 1.2
+          },
+          {
+            "hz": 1084.9413012359603,
+            "db": -3,
+            "q": 6
+          },
+          {
+            "hz": 2660.58714845324,
+            "db": 6,
+            "q": 2
+          },
+          {
+            "hz": 6524.522540021756,
+            "db": -5,
+            "q": 1
+          },
+          {
+            "hz": 16000.0,
+            "db": 1,
+            "q": 4
+          }
+        ],
+        "status": "within",
+        "sampled_db": 0.0016490791847501597,
+        "nodes": 70
+      },
+      "repeated_eight": {
+        "point": {
+          "hz": 23.095639693789167,
+          "db": -15,
+          "q": 12
+        },
+        "status": "outside",
+        "sampled_db": 0.12249289581930378,
+        "nodes": 23,
+        "x": "5/2097152",
+        "frequency_hz": 23.591827548534635,
+        "error_db": 0.11671106526523098
+      }
+    },
+    {
+      "rate": 96000,
+      "rows": 2058,
+      "within": 2058,
+      "outside": 0,
+      "outside_but_33_probes_within": 0,
+      "max_single_nodes": 100,
+      "outside_rows": [],
+      "mixed_eight": {
+        "points": [
+          {
+            "hz": 30.0,
+            "db": -4,
+            "q": 2
+          },
+          {
+            "hz": 73.56860169547362,
+            "db": 2,
+            "q": 1
+          },
+          {
+            "hz": 180.41130518090827,
+            "db": 4,
+            "q": 0.8
+          },
+          {
+            "hz": 442.42024840715953,
+            "db": 3,
+            "q": 1.2
+          },
+          {
+            "hz": 1084.9413012359603,
+            "db": -3,
+            "q": 6
+          },
+          {
+            "hz": 2660.58714845324,
+            "db": 6,
+            "q": 2
+          },
+          {
+            "hz": 6524.522540021756,
+            "db": -5,
+            "q": 1
+          },
+          {
+            "hz": 16000.0,
+            "db": 1,
+            "q": 4
+          }
+        ],
+        "status": "within",
+        "sampled_db": 0.0016644375101219043,
+        "nodes": 74
+      },
+      "repeated_eight": {
+        "point": {
+          "hz": 23.095639693789167,
+          "db": -15,
+          "q": 12
+        },
+        "status": "outside",
+        "sampled_db": 0.3528896736009677,
+        "nodes": 25,
+        "x": "5/8388608",
+        "frequency_hz": 23.5918205176155,
+        "error_db": 0.329851593450639
+      }
+    },
+    {
+      "rate": 192000,
+      "rows": 2058,
+      "within": 2056,
+      "outside": 2,
+      "outside_but_33_probes_within": 0,
+      "max_single_nodes": 108,
+      "outside_rows": [
+        {
+          "point": {
+            "hz": 23.095639693789167,
+            "db": -15,
+            "q": 12
+          },
+          "status": "outside",
+          "sampled_db": 0.13106278805871746,
+          "nodes": 27,
+          "x": "5/33554432",
+          "frequency_hz": 23.59181875988748,
+          "error_db": 0.12305026163363249
+        },
+        {
+          "point": {
+            "hz": 23.095639693789167,
+            "db": 15,
+            "q": 12
+          },
+          "status": "outside",
+          "sampled_db": 0.12386896271445128,
+          "nodes": 31,
+          "x": "37/268435456",
+          "frequency_hz": 22.689884685725723,
+          "error_db": 0.12404633351353012
+        }
+      ],
+      "mixed_eight": {
+        "points": [
+          {
+            "hz": 30.0,
+            "db": -4,
+            "q": 2
+          },
+          {
+            "hz": 73.56860169547362,
+            "db": 2,
+            "q": 1
+          },
+          {
+            "hz": 180.41130518090827,
+            "db": 4,
+            "q": 0.8
+          },
+          {
+            "hz": 442.42024840715953,
+            "db": 3,
+            "q": 1.2
+          },
+          {
+            "hz": 1084.9413012359603,
+            "db": -3,
+            "q": 6
+          },
+          {
+            "hz": 2660.58714845324,
+            "db": 6,
+            "q": 2
+          },
+          {
+            "hz": 6524.522540021756,
+            "db": -5,
+            "q": 1
+          },
+          {
+            "hz": 16000.0,
+            "db": 1,
+            "q": 4
+          }
+        ],
+        "status": "within",
+        "sampled_db": 0.0037534132309978833,
+        "nodes": 82
+      },
+      "repeated_eight": {
+        "point": {
+          "hz": 23.095639693789167,
+          "db": -15,
+          "q": 12
+        },
+        "status": "outside",
+        "sampled_db": 1.0523759665102992,
+        "nodes": 26,
+        "x": "3/16777216",
+        "frequency_hz": 25.843542743094133,
+        "error_db": 0.12694152017994922
+      }
+    }
+  ]
+}

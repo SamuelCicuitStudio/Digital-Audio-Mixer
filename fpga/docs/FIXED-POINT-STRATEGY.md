@@ -48,3 +48,25 @@ The [additional grid](../reports/audio_quality/stability.json) tested nine shape
 [Yosys SAT](../reports/audit/round-sat.json) proved the [rounding and clipping primitive](../rtl/dsp/arithmetic/round_sat.v) equivalent to [a magnitude-based calculation](../audit/round_miter.v) on every binary input of the seven distinct integrated formats. The production circuit rounds a signed floor quotient using its positive remainder. The comparison expands the sign by a bit, takes the absolute value, rounds a positive integer, caps the magnitude separately for each sign and restores the sign. Both the final bits and the clipping flag must match. Substituting ties away from zero in the comparison produced a counterexample for each format. This check does not cover X states, scaled operands before rounding, downstream saturation, analog noise or mapping equivalence.
 
 From `fpga/` run `python3 audit/prove_round.py build/round-proof build/round.json` with Yosys on the path. [The driver](../audit/prove_round.py) extracts the parameter triples from the current top. It requires a proof and a failing negative control for every combination. Improvements to the proof do not change the released Verilog.
+
+## Checking a whole EQ curve
+
+[Continuous magnitude check](../reference_models/eq_precision.py) · [Measurement script](../audit/bell_bounds.py) · [Results, settings and failing frequencies](../reports/audio_quality/bell-bounds.json)
+
+Checking the error at each bell centre can miss a narrow peak on the slope. Checking one band at a time can also miss a large total error. The reference tool accepts the current rate and up to eight `Bell` settings. It compares the cascade of quantized coefficients against the corresponding binary64 design coefficients. The earlier 0.05 dB comparison target is the default. A second trial uses 0.10 dB. Both use conservative rational bounds on the ratio of squared magnitudes. Neither is a product specification.
+
+| Rate | Individual bells within 0.05 dB | Within 0.10 dB | Mixed eight within 0.05 dB | Eight identical low cuts, sampled peak error |
+| --- | ---: | ---: | --- | ---: |
+| 48 kHz | 2,058 / 2,058 | 2,058 / 2,058 | Yes | 0.12249 dB |
+| 96 kHz | 2,058 / 2,058 | 2,058 / 2,058 | Yes | 0.35289 dB |
+| 192 kHz | 2,050 / 2,058 | 2,056 / 2,058 | Yes | 1.05238 dB |
+
+The last column stacks eight **bell** cuts at 23.09564 Hz, −15 dB, Q 12. It is an extreme stress case. The sampled maxima use 8,193 frequencies from 20 Hz to 20 kHz. Exact sign tests find a violation at all three rates. The 33 probes per individual bell in the [old sweep](../reports/audio_quality/S027C-eq.json) caught the same violations at these two thresholds. Other shapes and parameter values can behave differently. The two individual errors above 0.10 dB were both at 192 kHz, 23.09564 Hz, Q 12 and ±15 dB.
+
+### How to reproduce the bound
+
+Set `x = sin²(πf/Fs)`. From DC through Nyquist, x fills [0,1]. For a real three-tap row (a, b, c) the squared magnitude is `(b + (a+c)(1−2x))² + 4(a−c)²x(1−x)`. Treating the supplied coefficient values as exact rationals, multiply these polynomials across the cascade. Use the stored signs for feedback and check stability first. Compare both cross-products against the allowed power ratio. After conversion to the Bernstein basis, nonnegative coefficients certify a nonnegative polynomial over that interval. A negative endpoint supplies a counterexample. Subdivide mixed intervals at the midpoint using integer de Casteljau steps. Stop as unresolved when the work limit is reached. The reader independently evaluates counterexamples with a tangent-domain target and a complex frequency response.
+
+Use `screen(rate, points)` before offering a precision guarantee for a static curve. Only `within` certifies that comparison. Show an offending frequency for `outside` and require further analysis for `unresolved`. Preserve the requested settings. This optional controller calculation does not change HDL parameters or block direct writes. It omits HPF, LPF, DC filtering, sample rounding, headroom and changes in state during motion. Keep the [live edit policy](MONO-INPUTS.md#live-edit-limits) and the measured PCM checks separate.
+
+Run `python3 audit/bell_bounds.py build/bell-bounds.json` and `python3 -m unittest discover -s tests/regression` from `fpga/` with NumPy installed.
