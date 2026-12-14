@@ -1,0 +1,105 @@
+{
+  "scope": "Supervisor reference only. Checks acknowledgement ordering, simulated failures and digital profile calculations. Assumes trusted confirmations. No PLL, driver, MCU, PHY or analog measurements.",
+  "profiles": {
+    "48000": {
+      "rate_hz": 48000,
+      "short_interval": 2604,
+      "tdm8_bclk_hz": 12288000,
+      "delay_25ms_samples": 1200,
+      "playout_lead_0_5ms": 24,
+      "usb_nominal_frames_per_microframe": 6,
+      "usb_nominal_local_12x24_bytes": 216,
+      "link_bps_each_way_before_coding": 132480000,
+      "network_bps_each_way_with_gap": 145152000,
+      "network_tx_bps_with_test_arp_and_gaps": 177408000,
+      "scene_sha256": "1106d7040f1331f0213cb650688f28dde35651f940b959ef5437f0e9431d44bd",
+      "attack_step": 341,
+      "release_step": 137,
+      "hold_samples": 144,
+      "gate_hold_samples": 480
+    },
+    "96000": {
+      "rate_hz": 96000,
+      "short_interval": 1302,
+      "tdm8_bclk_hz": 24576000,
+      "delay_25ms_samples": 2400,
+      "playout_lead_0_5ms": 48,
+      "usb_nominal_frames_per_microframe": 12,
+      "usb_nominal_local_12x24_bytes": 432,
+      "link_bps_each_way_before_coding": 264960000,
+      "network_bps_each_way_with_gap": 290304000,
+      "network_tx_bps_with_test_arp_and_gaps": 354816000,
+      "scene_sha256": "1eb5b33894244ebdc292e6b848ead22f2043c05d4e7d49309f96bfc015fd3599",
+      "attack_step": 171,
+      "release_step": 68,
+      "hold_samples": 288,
+      "gate_hold_samples": 960
+    },
+    "192000": {
+      "rate_hz": 192000,
+      "short_interval": 651,
+      "tdm8_bclk_hz": 49152000,
+      "delay_25ms_samples": 4800,
+      "playout_lead_0_5ms": 96,
+      "usb_nominal_frames_per_microframe": 24,
+      "usb_nominal_local_12x24_bytes": 864,
+      "link_bps_each_way_before_coding": 529920000,
+      "network_bps_each_way_with_gap": 580608000,
+      "network_tx_bps_with_test_arp_and_gaps": 709632000,
+      "scene_sha256": "36643527d25e1a849cf23cf081b4b3bf941a94c4ba74d7c06eb3f12364e208fd",
+      "attack_step": 85,
+      "release_step": 34,
+      "hold_samples": 576,
+      "gate_hold_samples": 1920
+    }
+  },
+  "sequences": [
+    [
+      48000,
+      96000
+    ],
+    [
+      48000,
+      192000
+    ],
+    [
+      96000,
+      48000
+    ],
+    [
+      96000,
+      192000
+    ],
+    [
+      192000,
+      48000
+    ],
+    [
+      192000,
+      96000
+    ]
+  ],
+  "members": [
+    1,
+    2,
+    3,
+    6
+  ],
+  "steps": [
+    "mute_and_drain",
+    "isolate_and_reset",
+    "reference_locked",
+    "rebuild_scene",
+    "prime_queues",
+    "fresh_lease",
+    "common_tick",
+    "fade_in_complete"
+  ],
+  "results": {
+    "released": 24,
+    "aborted": 192,
+    "withheld": 192,
+    "rejected": 5088,
+    "bad_groups": 5
+  }
+}

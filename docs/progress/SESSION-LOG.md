@@ -391,3 +391,7 @@ The [integrated NETWORK profile](../../fpga/docs/FPGA-INTERFACES.md#computer-aud
 ## S027J
 
 14 December 2026 · [Six-box integration](../../fpga/docs/FPGA-VALIDATION-REPORT.md#six-box-integrated-run) passed nine rate and gateway combinations. [Audio comparison](../../fpga/reports/audio_quality/README.md) covers 78 profiles and the difference between a sample ceiling and a reconstructed peak. The original placement job continues separately.
+
+## S027K
+
+14 December 2026 · [Clock review](../../fpga/docs/CLOCK-ARCHITECTURE.md#clock-crossing-inventory) checks four queues and 12 reset releases before mapping. The measured trim loop lost lock in some drift cases. A separate frequency pre-lock model sustained the 24 selected offsets. [Restart tests](../../fpga/reports/audit/restart.json) exercise six directed rate changes at four group sizes.

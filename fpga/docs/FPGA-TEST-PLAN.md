@@ -43,3 +43,18 @@ The historical [Phase 2](PHASE-2-RESULTS.md) fixture adds exact stereo frame com
 | Full integration, V02–04/V15/V23 | All required features together at each supported profile, rate and clock | Independent simulation, synthesis, routed timing, external constraints and measured analog latency records |
 
 Store reproducible seeds, expected and observed values, profile, tool release, source revision, constraints and pass/fail status with each result. Separate presynthesis estimates, post-route data and bench measurements. No manually inspected waveform closes a gate. No final pin assignments or programming files are required during this phase.
+
+## Failure containment
+
+| Disturbance | Required behavior and current evidence |
+| --- | --- |
+| Linux stops or reboots | Retain the last valid local scene. The [stalled mailbox test](../simulation/system/tb_network.v) exercises backpressure. A real process crash, secure reconnection and interrupted firmware update remain open |
+| Controller disappears during FLEX change | Keep affected ports muted. [Guard tests](../reports/audit/repairs.json) cover missing and stale replies. A hardware interlock must retain isolation independently |
+| USB disconnect, queue fault or cable loss | Flush the affected queue and invalidate its sources. [Bridge tests](PHASE-4-RESULTS.md) and [line tests](PHASE-5-RESULTS.md) cover serial errors and missing frames separately |
+| Missing Ethernet session | Withdraw the serving grant and prevent duplicate playback. See [gateway behavior](INTEGRATION-INTERFACE.md). Test physical carrier churn and partial host resets later |
+| Bad map, partial upload or early sample | Reject or suppress incomplete frames and count the event. [Repairs](../reports/audit/repairs.json) include every interrupted load position |
+| Clock, rate or epoch change | Mute affected outputs, reacquire, reload, prime and arm. [Restart and drift](CLOCK-ARCHITECTURE.md#restart-across-sample-rates) are event models |
+| Optional RAM missing | Keep direct local routes independent of initialization. Any future insert must time out to bounded silence or a scheduled bypass |
+| Cold boot, FPGA reset, shutdown, brownout or update | External mute, high impedance and phantom disabled must persist independently of unconfigured logic. Require verified rails, valid clocks, cleared queues, authorized gains and routes and a functioning safety controller before fade-in. Verify preconfiguration pins and recovery on hardware |
+
+The system bench resets before each rate. It covers digital startup from a known clock and valid control writes. It does not emulate power ramps or qualify the analog path.

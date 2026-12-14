@@ -2,11 +2,13 @@
 
 [Overview](../../README.md) · [Handbook](../README.md) · [Roadmap](../ROADMAP.md) · [Development log](SESSION-LOG.md)
 
-**14 December 2026 · [S027J](SESSION-LOG.md#s027j) · Six linked mixers and digital audio quality**
+**14 December 2026 · [S027K](SESSION-LOG.md#s027k) · Clock and restart review**
 
 [![BETTY with one Wi-Fi connection and fixed Main outputs](../../mechanical/fit-view.png)](../../mechanical/README.md)
 
 ## Current engineering milestone
+
+[Clock drift tests](../../fpga/docs/CLOCK-ARCHITECTURE.md#frequency-offset-experiment) identified loss of lock with slow updates. The linked system still needs a disciplined audio clock.
 
 [Six linked mixers](../../fpga/docs/FPGA-VALIDATION-REPORT.md#six-box-integrated-run) passed all nine rate and gateway scenarios. The [digital strip comparison](../../fpga/reports/audio_quality/README.md) includes a response plot and downloadable WAV.
 

@@ -112,7 +112,7 @@ Missing validation at [frame_fifo.v L19](https://github.com/SamuelCicuitStudio/D
 - Constrain and inspect implemented crossings with valid clock sources and external timing.
 - Post-route Gray skew, synchronizer placement, reset release, clock loss and soak checks.
 - Effort L · Depends on Clock plan, PCB.
-- Open at baseline.
+- Missing validation · [Pre-map synchronizer review](CLOCK-ARCHITECTURE.md#clock-crossing-inventory) checks the declared pairs and local reset chains. Post-map preservation, skew and asynchronous reset timing remain open.
 
 ### B06
 
@@ -123,7 +123,7 @@ Missing implementation at [link_sync.v L32](https://github.com/SamuelCicuitStudi
 - Model both offset signs and require an adjustable clock, holdover and resynchronization.
 - Measure rate, phase and slips after leader loss and across five hops.
 - Effort L · Depends on Oscillator, link time stamps.
-- Open at baseline.
+- Missing implementation · [Dual simulation](CLOCK-ARCHITECTURE.md#frequency-offset-experiment) shows loss of lock in 24/24 stale-feedback cases. A modeled pre-lock enables sustained operation in the same grid. Physical clock control and delay compensation remain external.
 
 ### B07
 
@@ -134,7 +134,7 @@ Confirmed limitation at [betty_system.v L89](https://github.com/SamuelCicuitStud
 - Guard active profiles, reject reserved fields and specify a muted reset and re-arm sequence.
 - Switch every rate pair, repeat or interrupt commands, verify owner and epoch isolation.
 - Effort M · Depends on Supervisor.
-- Confirmed limitation · The FPGA locks rate, group enable and addressing after startup. [Tests](../reports/audit/repairs.json) cover reserved rates and live rejections. Topology updates, controller reboot and a coordinated group restart still need supervision.
+- Confirmed limitation · [Cold restart model](CLOCK-ARCHITECTURE.md#restart-across-sample-rates) tests 24 complete and 192 interrupted changes. The integrated rate is locked while live. Actual PLL, USB, lease and multiword supervision still need implementation.
 
 ### B08
 

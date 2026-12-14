@@ -30,3 +30,37 @@ stateDiagram-v2
 Constrain synchronizer placement, Gray bus skew and clock relationships. Review every CDC exception in implementation. Digital simulation cannot prove metastability margins or converter jitter. Verify oscillator and distribution phase noise at ADC and DAC pins across power and temperature before selecting hardware. FPGA PLLs and MMCMs are candidates for internal clocks only pending those measurements.
 
 On clock failure, freeze affected imports for a bounded holdover with a local reference. Invalidate remote audio beyond the alignment bound, ramp affected paths down, re-elect if needed and flush stale samples. Refill and restart on a common future tick. Keep independent local routes alive wherever their clock remains valid. Measure safe holdover, residual skew, ppm correction, acquisition and restart times before freezing thresholds.
+
+## Clock crossing inventory
+
+The [structural check](../audit/clocks.py) follows the integrated hierarchy before technology mapping. It verifies both bridge clock connections, the common clear on all four FIFOs, 32 Gray pointer bits, six sticky status bits and twelve local reset releases. It checks attributes, direct data connections, target clock, reset, and single use of the first stage. See [results and source hashes](../reports/audit/clocks.json). The serial interfaces use the same bit clock for transmission and reception on each bridge.
+
+| Source and destination | Current behavior | Gate still open |
+| --- | --- | --- |
+| `clk` and sample tick | Tick is a synchronous enable. No fabric-generated sample clock | Prove the external reference, synchronizer and epoch alignment |
+| `adc_clk` and `usb_clk` to/from `clk` | Two 8 × 384-bit queues per bridge. A producer commits a complete frame before the Gray write pointer propagates. The reader sees a combinational head, consumes only on valid and returns its Gray read pointer | Bound data settling to the first possible read and pointer skew to less than the fastest source increment period including uncertainty. Verify no retiming, merging or shift-register substitution after MAP |
+| Serial event flags to `clk` | Hardware sets sticky levels, then two stages sample the levels. Multiplicity is lost | Count faults at the source for event rates. A flush can erase a pending flag |
+| Reset and detach | Core reset is synchronous at the boundary. The common FIFO clear asserts asynchronously and deasserts through two local edges per domain. A stalled serial side may remain in reset | Check minimum clear pulse, glitch-free role changes, synchronizer placement, recovery and removal with clocks stopped and restarting. Review XST 638 on reset-chain property merging |
+| Ethernet RX/TX, LINK A/B | Byte traffic and valids arrive on `clk` in these tests | Each real PHY needs captured clocks, elastic buffering, timestamp compensation and source/destination timing. No asynchronous pad may drive a synchronous byte port |
+| Control, heartbeat and attachment | Every control word, strobe and status read uses `clk` | Transfer complete held command blocks with request and acknowledgement. Synchronize external status. Reserve consistent snapshot reads for split counters |
+| Memory | No external memory clock in this top | Add a command and response crossing if the controller has a separate UI clock |
+
+The [period constraints](../constraints/ise/system.ucf) contain no timing exceptions. They do not constrain the crossings, board delays, or recovery at a future device pin. Final analysis needs a placed synchronizer report, skew and delay bounds against the selected clocks and a reset-domain review. A simulator cannot quantify metastability risk.
+
+## Frequency offset experiment
+
+Each of two simulators ran [72 cases](../reports/audit/clocks.json) of 65,536 sample ticks. A positive local frequency error advances the measured phase. One timestamp tick represents 8 ns. Both signs of 10, 50, 100 and 200 ppm were tried at each rate. There were two missing heartbeats in succession. The phase input is assumed to have already been corrected for path delay.
+
+| Controller model | Cases remaining in lock out of 24 |
+| --- | ---: |
+| Current RTL, one trim code per ppm, new phase every sample | 16 |
+| Same control with a new reading every 64 samples | 0 |
+| External reference model with frequency pre-lock and 64-sample phase updates | 24 |
+
+At +100 ppm and 48 kHz the first model lost lock at sample 41. A stale error keeps driving the integral correction until the next measurement. For the third case, two whole-tick timestamps spaced 4,096 samples apart estimate the initial rate. The model rebases phase while muted and corrects residual phase by 2 ppm per tick every 64 samples. The worst sampled phase was one tick and rounded accumulated displacement stayed at zero samples. Continuous open-loop drift at 100 ppm would move one frame every 10,000 samples. These are event simulations with an ideal actuator. The third model bypasses the trim output while retaining the RTL lock detector. It sets a test target for an external servo. The present hardware has no such actuator. Validate range, slew, jitter, path asymmetry, timestamp quantization and actual FIFO occupancy before accepting linked operation.
+
+## Restart across sample rates
+
+Treat a rate change as a muted restart of one epoch. First drain and isolate the converters, then reset the digital configuration, FIFOs, BP1 generation and grant. Wait for the new clock reference to lock. Regenerate all filter coefficients and time-based controls, translate delays from seconds, resize the scheduling lead, reconfigure the USB stream and reject any unsupported link budget. Load the approved scene, prime the queues, grant new membership and arm one common future sample. Permit a fade only after all members confirm. Terminate the transition muted on an incomplete or contradictory response. Returning to the old rate also requires a fresh epoch.
+
+The [supervisor example](../audit/restart.py) tests all six directed changes. It calculates 12.288 / 24.576 / 49.152 MHz TDM8 clocks, 24 / 48 / 96 samples for a 0.5 ms lead and 1,200 / 2,400 / 4,800 samples for a 25 ms effect. The [event report](../reports/audit/restart.json) has 24 successful sequences, 192 aborted sequences and 5,088 rejected out-of-order, stale or duplicate confirmations. It uses one representative filter profile. Real acknowledgement contents must bind the complete scene, route map, clock generation and membership. The supervisor, clock programming, fade and host restart are still to be integrated.

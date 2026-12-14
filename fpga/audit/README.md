@@ -42,3 +42,14 @@ python3 audit/analyze_numeric.py build/number1 build/quality
 ```
 
 Check the [nine scenarios](../reports/audit/full-line.json) against [the testbench](full_line.v). PC positions are zero-based. The independent Icarus check covers scenario 7 only. The [quality report](../reports/audio_quality/README.md) separates the fixed-point oracle from the response calculations. Clock edges in the fixtures register the configuration writes and launch serial data before the sampling edge. This avoids dependence on delta-cycle ordering between simulators.
+
+## Clock behavior and rate changes
+
+```sh
+bash audit/structure.sh build/rev_structure
+bash audit/drift.sh build/drift2
+python3 audit/clocks.py build/rev_structure build/drift2 build/clocks.json
+python3 audit/restart.py build/restart.json
+```
+
+The simulator comparison requires identical event traces. Unlock events in the first two models are findings. Only the third model requires sustained lock. A PASS sentinel means the experiment completed and its checks held. [Interpret the results](../docs/CLOCK-ARCHITECTURE.md#frequency-offset-experiment).
