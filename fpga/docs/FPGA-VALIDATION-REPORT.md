@@ -1,6 +1,10 @@
 # FPGA development status and validation
 
-**14 December 2026 · S025** · [Reproduce](../README.md) · [Test plan](FPGA-TEST-PLAN.md)
+**14 December 2026 · S026** · [Reproduce](../README.md) · [Test plan](FPGA-TEST-PLAN.md)
+
+## Phase 5 · S026
+
+[BETTY-Link and synchronization](PHASE-5-RESULTS.md). [Codec](../reports/implementation/S026.json), [chain](../reports/implementation/S026-chain.json) and [management](../reports/implementation/S026-lease.json) evidence covers 24,696 aligned slot checks, resets, skew, loss and epoch changes. Cable timing, electrical design and physical clock discipline remain unverified.
 
 ## Phase 4 · S025
 

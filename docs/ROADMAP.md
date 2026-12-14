@@ -4,7 +4,7 @@
 
 ## Current priority
 
-Use the [FPGA implementation roadmap](../fpga/docs/FPGA-DEVELOPMENT-ROADMAP.md) before final hardware selection. [Phase 4 · Serial audio and clock crossings](../fpga/docs/PHASE-4-RESULTS.md). Test BETTY-Link framing, multi-unit scheduling, clock recovery and topology faults.
+Use the [FPGA implementation roadmap](../fpga/docs/FPGA-DEVELOPMENT-ROADMAP.md) before final hardware selection. [Phase 5 · BETTY-Link and synchronization](../fpga/docs/PHASE-5-RESULTS.md). Check duplex Ethernet PCM and Linux management sharing against a Python UDP peer.
 
 ## First milestone
 

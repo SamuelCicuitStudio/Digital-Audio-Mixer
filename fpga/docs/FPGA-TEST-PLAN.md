@@ -26,6 +26,8 @@ Run the same generated file through both simulators. The [Phase 1 generator](../
 
 [Phase 4](PHASE-4-RESULTS.md) checks PCM alignment and padding with an independent wire model, dual-clock FIFO ordering and service interruptions at the external USB boundary.
 
+[Phase 5](PHASE-5-RESULTS.md) checks reference bytes against Python, both branches of the full chain, 201 four-stamp offsets, wrap, erasures, loss, re-election and controlled restart.
+
 ## Qualification matrix
 
 | Gate | Stress and fault injection | Required evidence |

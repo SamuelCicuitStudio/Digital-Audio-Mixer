@@ -2,15 +2,15 @@
 
 [Overview](../../README.md) · [Handbook](../README.md) · [Roadmap](../ROADMAP.md) · [Development log](SESSION-LOG.md)
 
-**14 December 2026 · [S025](SESSION-LOG.md#s025) · Serial audio and clock crossings**
+**14 December 2026 · [S026](SESSION-LOG.md#s026) · BETTY-Link and synchronization**
 
 [![BETTY with one Wi-Fi connection and fixed Main outputs](../../mechanical/fit-view.png)](../../mechanical/README.md)
 
 ## Current engineering milestone
 
-[Phase 4 · Serial audio and clock crossings](../../fpga/docs/PHASE-4-RESULTS.md). I²S, TDM4, TDM8 and USB-controller PCM passed framing, channel, queue, role and recovery simulations.
+[Phase 5 · BETTY-Link and synchronization](../../fpga/docs/PHASE-5-RESULTS.md). The 72-slot digital link passed 2-, 3- and 6-unit simulations at all 11 master positions. Cable and clock hardware remain open.
 
-Test BETTY-Link framing, multi-unit scheduling, clock recovery and topology faults. See the [FPGA phase gates](../../fpga/docs/FPGA-DEVELOPMENT-ROADMAP.md). Physical I/O timing and audio performance remain unverified.
+Check duplex Ethernet PCM and Linux management sharing against a Python UDP peer. See the [FPGA phase gates](../../fpga/docs/FPGA-DEVELOPMENT-ROADMAP.md). Physical I/O timing and audio performance remain unverified.
 
 ## Confirmed scope
 

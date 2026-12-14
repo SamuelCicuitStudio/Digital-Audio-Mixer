@@ -2,6 +2,8 @@
 
 [System](FPGA-ARCHITECTURE.md) · [Path budget](../../docs/architecture/LATENCY-BUDGET.md) · [Link](BETTY-LINK-PROTOCOL.md)
 
+The [Phase 5 timing experiment](PHASE-5-RESULTS.md) tests digital acquisition, holdover, timestamp arithmetic and loss. Independent clock hardware still needs qualification.
+
 ## Proposed timebase
 
 Select a local low-jitter audio reference in standalone mode. In a chain one elected master originates an epoch and a monotonically increasing sample counter. Compare a recovered reference against a disciplined local oscillator on each follower. Timestamp synchronization frames at ingress and egress in hardware. Estimate propagation and clock offset with periodic exchanges, bound asymmetry, filter frequency error and apply slow corrections. A FIFO absorbs phase uncertainty only. A persistent rate mismatch will exhaust it.

@@ -13,6 +13,7 @@ for arguments in (
     ["tests/vectors/strip.py"],
     ["tests/vectors/fabric.py"],
     ["tests/vectors/usb_peer.py"],
+    ["tests/vectors/link.py"],
     ["scripts/budget.py"],
     ["scripts/precision.py"],
 ):

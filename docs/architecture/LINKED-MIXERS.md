@@ -37,7 +37,7 @@ This is one direct 6/6 profile. A fixed-slot or custom virtual profile may alloc
 
 For U units and I FLEX inputs, physical FLEX outputs = 12U − I. Fixed Main outputs = 2U. At U = 6 there are 72 FLEX positions and 12 dedicated Main outputs. With 36 inputs that is 36 FLEX outputs and 12 fixed outputs, or 48 physical line outputs. There are still only 36 computer playback streams in the default profile.
 
-#The [BETTY-Link specification](../../fpga/docs/BETTY-LINK-PROTOCOL.md) separates the common audio record from the two physical candidates. Use CAT5e or CAT6 and the rear RJ45s for this study. Cable performance is unverified.
+The [BETTY-Link specification](../../fpga/docs/BETTY-LINK-PROTOCOL.md) separates the common audio record from the two physical candidates. Use CAT5e or CAT6 and the rear RJ45s for this study. Cable performance is unverified.
 
 ## First bandwidth check
 

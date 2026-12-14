@@ -1,5 +1,3 @@
 # Link records
 
-Planned work. Freeze byte order, slot validity, sequence wrap and CRC check vectors before writing the codec.
-
-[Design and verification](../../../docs/BETTY-LINK-PROTOCOL.md)
+[Byte codec](link_codec.v) · [Format, golden vector and test results](../../../docs/PHASE-5-RESULTS.md)

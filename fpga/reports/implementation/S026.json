@@ -1,0 +1,174 @@
+{
+  "result": "PASS link bytes=325 slots=72 golden=11 corrupt_or_stale=9 duplicate=1",
+  "vectors": {
+    "link.hex": "82073734225f3947138aecbf4ecc03aac5e637c689236229ff94592d516eb967"
+  },
+  "target": "xc7a200t-2-fbg484",
+  "simulation": [
+    "ISim",
+    "Icarus Verilog"
+  ],
+  "hardware_tested": false,
+  "study": {
+    "records": 11,
+    "check": "e61d147d",
+    "loads": {
+      "12": [
+        {
+          "rate": 48000,
+          "bytes": 78,
+          "ethernet_mbps": 44.544,
+          "raw_mbps": 29.952,
+          "raw_occupancy": [
+            0.060938,
+            0.04875,
+            0.039
+          ]
+        },
+        {
+          "rate": 96000,
+          "bytes": 78,
+          "ethernet_mbps": 89.088,
+          "raw_mbps": 59.904,
+          "raw_occupancy": [
+            0.121875,
+            0.0975,
+            0.078
+          ]
+        },
+        {
+          "rate": 192000,
+          "bytes": 78,
+          "ethernet_mbps": 178.176,
+          "raw_mbps": 119.808,
+          "raw_occupancy": [
+            0.24375,
+            0.195,
+            0.156
+          ]
+        }
+      ],
+      "60": [
+        {
+          "rate": 48000,
+          "bytes": 276,
+          "ethernet_mbps": 120.576,
+          "raw_mbps": 105.984,
+          "raw_occupancy": [
+            0.215625,
+            0.1725,
+            0.138
+          ]
+        },
+        {
+          "rate": 96000,
+          "bytes": 276,
+          "ethernet_mbps": 241.152,
+          "raw_mbps": 211.968,
+          "raw_occupancy": [
+            0.43125,
+            0.345,
+            0.276
+          ]
+        },
+        {
+          "rate": 192000,
+          "bytes": 276,
+          "ethernet_mbps": 482.304,
+          "raw_mbps": 423.936,
+          "raw_occupancy": [
+            0.8625,
+            0.69,
+            0.552
+          ]
+        }
+      ],
+      "72": [
+        {
+          "rate": 48000,
+          "bytes": 325,
+          "ethernet_mbps": 139.392,
+          "raw_mbps": 124.8,
+          "raw_occupancy": [
+            0.253906,
+            0.203125,
+            0.1625
+          ]
+        },
+        {
+          "rate": 96000,
+          "bytes": 325,
+          "ethernet_mbps": 278.784,
+          "raw_mbps": 249.6,
+          "raw_occupancy": [
+            0.507812,
+            0.40625,
+            0.325
+          ]
+        },
+        {
+          "rate": 192000,
+          "bytes": 325,
+          "ethernet_mbps": 557.568,
+          "raw_mbps": 499.2,
+          "raw_occupancy": [
+            1.015625,
+            0.8125,
+            0.65
+          ]
+        }
+      ],
+      "192": [
+        {
+          "rate": 48000,
+          "bytes": 820,
+          "ethernet_mbps": 329.472,
+          "raw_mbps": 314.88,
+          "raw_occupancy": [
+            0.640625,
+            0.5125,
+            0.41
+          ]
+        },
+        {
+          "rate": 96000,
+          "bytes": 820,
+          "ethernet_mbps": 658.944,
+          "raw_mbps": 629.76,
+          "raw_occupancy": [
+            1.28125,
+            1.025,
+            0.82
+          ]
+        },
+        {
+          "rate": 192000,
+          "bytes": 820,
+          "ethernet_mbps": 1317.888,
+          "raw_mbps": 1259.52,
+          "raw_occupancy": [
+            2.5625,
+            2.05,
+            1.64
+          ]
+        }
+      ]
+    },
+    "time_error_ticks": [
+      0.12485926626956889,
+      0.12485926641209932,
+      0.12485926794444868,
+      0.12485926780778378
+    ]
+  },
+  "source_sha256": {
+    "reference_models/link.py": "8c01412fbdbc92eb0cd936ef37210f3cbc5b875556cfcc9e1f938b6a7e8c70f0",
+    "rtl/betty_link/protocol/link_codec.v": "d3bc34ee676edc14f0b7e487406c122d3bc3299101285ea15a9d387971d0ce06",
+    "rtl/core/crc32_byte.v": "760d8f245c4d83fee7b94dd32269cc41d4869bb18370f3092e38a2eda06942b8",
+    "scripts/evidence.py": "781bc8823aefc28878be88733034cf55be030dbbd6b26ed8d8e964913f2c9ed5",
+    "scripts/verify.sh": "b7d356f0d37b794a840880443bde644918cab033ee04186be4a7ce31af092914",
+    "simulation/link.f": "d8cf5c1dd477e3bb6c78f20830acd2126cbc4289f7bea0f99ffd902613140009",
+    "simulation/unit/tb_link.v": "23cc3dd01e7deb8ce7486e67e84bbba2861d0b056af3b175615f13bb43b94f69",
+    "tests/vectors/link.py": "d1039544a6892d158a0ed86aba573591a7dd855222d1e8b33c3fd8d6bf15f74d"
+  }
+}

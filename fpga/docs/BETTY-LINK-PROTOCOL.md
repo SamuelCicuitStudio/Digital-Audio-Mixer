@@ -6,6 +6,8 @@
 
 LINK A and B use rear RJ45 connectors with CAT5e or CAT6 cables. Connect B to the next A. Both directions operate together. Support one to six identical units with a single master at any position. Keep these connections separate from computer NETWORK. Exclude SFP and SFP+. The electrical layer, framing and bit rates below remain experimental.
 
+[Phase 5 results](PHASE-5-RESULTS.md) specify the tested encoding, forwarding schedule and limits. Physical integration remains open.
+
 ## Proposed common record
 
 Use one logical record per sample per direction for initial models. Encode multibyte integers in network order. Separate this record from Ethernet headers, serial training, line coding and idle patterns. An adapter must deliver a complete validated record or an explicit erasure.

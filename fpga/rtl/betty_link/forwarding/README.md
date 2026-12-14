@@ -1,5 +1,3 @@
 # Forwarding
 
-Planned work. Model simultaneous extraction, insertion and forwarding with a failed CRC and a bounded per-hop delay.
-
-[Design and verification](../../../docs/BETTY-LINK-PROTOCOL.md)
+Instantiate [one path](link_path.v) in each direction. See [scheduling and erasure handling](../../../docs/PHASE-5-RESULTS.md).

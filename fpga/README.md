@@ -2,7 +2,7 @@
 
 **One XC7A200T-2FBG484I per unit** · [Architecture](docs/FPGA-ARCHITECTURE.md) · [Phase gates](docs/FPGA-DEVELOPMENT-ROADMAP.md) · [Validation and current status](docs/FPGA-VALIDATION-REPORT.md)
 
-**Phase 4 · [Serial audio and clock crossings](docs/PHASE-4-RESULTS.md)**. I²S, TDM4, TDM8 and USB-controller PCM passed framing, channel, queue, role and recovery simulations. Test BETTY-Link framing, multi-unit scheduling, clock recovery and topology faults.
+**Phase 5 · [BETTY-Link and synchronization](docs/PHASE-5-RESULTS.md)**. The 72-slot digital link passed 2-, 3- and 6-unit simulations at all 11 master positions. Cable and clock hardware remain open. Check duplex Ethernet PCM and Linux management sharing against a Python UDP peer.
 
 **Vivado is optional.** The two Vivado directories reserve space for a future port. Every command below works without it.
 

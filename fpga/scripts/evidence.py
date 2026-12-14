@@ -42,7 +42,13 @@ def evidence(name, isim, iverilog, routed=None, study=None):
     generator = ROOT / "tests" / "vectors" / (name + ".py")
     if generator.is_file():
         files.append(generator)
-    files.extend((ROOT / "reference_models").glob("**/*.py"))
+    references = ROOT / "reference_models"
+    if name in {"link", "lease", "chain"}:
+        files.append(references / "link.py")
+    elif name in {"network", "duplex"}:
+        files.extend([references / "ethernet.py", references / "pc_peer.py"])
+    else:
+        files.extend(references.glob("**/*.py"))
     data.update(
         {
             "target": PART,

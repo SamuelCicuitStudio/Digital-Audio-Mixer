@@ -297,3 +297,11 @@ Added a graph compiler, double-buffered routing table, scheduled 61-bit bus accu
 Added independent ADC and DAC models, serial audio framing, dual-clock queues, a role-gated USB peer and timestamped feedback. Corrected the TX slot load after a bit mismatch. ISim and Icarus checked 1,224 channel transactions, two clock drift trials and 19 USB peer ticks. The Python controller model quantified missed service and recovery. See the [Phase 4 results](../../fpga/docs/PHASE-4-RESULTS.md).
 
 **Next** — Test BETTY-Link framing, multi-unit scheduling, clock recovery and topology faults.
+
+## S026
+
+**14 December 2026 — BETTY-Link and synchronization**
+
+Built full-duplex audio framing, CRC, scheduled forwarding and alignment, topology discovery, map activation, wrap-safe timestamp arithmetic and lock supervision. ISim and Icarus tested eleven master placements. A six-box line takes five sample periods to align. The direct 491.52 Mbit/s candidate cannot carry 72 slots at 192 kHz. See the [Phase 5 results](../../fpga/docs/PHASE-5-RESULTS.md).
+
+**Next** — Check duplex Ethernet PCM and Linux management sharing against a Python UDP peer.
