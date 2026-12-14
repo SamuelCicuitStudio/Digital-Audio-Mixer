@@ -289,3 +289,11 @@ Added a seven-section filter sequencer, linked dynamics, optional automatic gain
 Added a graph compiler, double-buffered routing table, scheduled 61-bit bus accumulator and 16-frame crossfade. All 21 Python tests passed. Two simulators verified all FLEX masks, loss isolation, allocation rejection, frame wrap and concurrent configuration. The largest local mix consumed 128 clocks per pass. See the [Phase 3 results](../../fpga/docs/PHASE-3-RESULTS.md).
 
 **Next** — Verify serial audio, asynchronous FIFOs and the external USB controller interface.
+
+## S025
+
+**14 December 2026 — Serial audio and clock crossings**
+
+Added independent ADC and DAC models, serial audio framing, dual-clock queues, a role-gated USB peer and timestamped feedback. Corrected the TX slot load after a bit mismatch. ISim and Icarus checked 1,224 channel transactions, two clock drift trials and 19 USB peer ticks. The Python controller model quantified missed service and recovery. See the [Phase 4 results](../../fpga/docs/PHASE-4-RESULTS.md).
+
+**Next** — Test BETTY-Link framing, multi-unit scheduling, clock recovery and topology faults.

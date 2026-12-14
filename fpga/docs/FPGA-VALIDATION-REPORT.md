@@ -1,6 +1,10 @@
 # FPGA development status and validation
 
-**14 December 2026 · S024** · [Reproduce](../README.md) · [Test plan](FPGA-TEST-PLAN.md)
+**14 December 2026 · S025** · [Reproduce](../README.md) · [Test plan](FPGA-TEST-PLAN.md)
+
+## Phase 4 · S025
+
+[Serial audio and clock crossings](PHASE-4-RESULTS.md). [Serial](../reports/implementation/S025.json), [FIFO](../reports/implementation/S025-fifo.json) and [external USB peer](../reports/implementation/S025-usb.json) checks passed in both simulators. CDC placement, converter timing and USB operation on hardware remain untested.
 
 ## Phase 3 · S024
 

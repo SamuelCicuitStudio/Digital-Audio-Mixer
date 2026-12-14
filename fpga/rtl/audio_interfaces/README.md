@@ -1,5 +1,3 @@
 # Serial audio
 
-Planned work. Build vendor-neutral I²S and TDM endpoints. Compare framing and ordering with converter and USB peer models.
-
-[Design and verification](../../docs/FPGA-INTERFACES.md)
+[Framer](serial_audio.v) · [Buffered bridge and role policy](audio_bridge.v) · [Test results and timing assumptions](../../docs/PHASE-4-RESULTS.md)

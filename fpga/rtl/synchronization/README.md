@@ -1,5 +1,3 @@
 # Clock boundaries
 
-Planned work. Implement epoch alignment, holdover, phase checks, CDC primitives and controlled restart.
-
-[Design and verification](../../docs/CLOCK-ARCHITECTURE.md)
+[Frame FIFO and reset release](frame_fifo.v) · [CDC review](../../docs/PHASE-4-RESULTS.md) · [Group timing](../../docs/CLOCK-ARCHITECTURE.md)

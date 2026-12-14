@@ -4,7 +4,7 @@
 
 ## Current priority
 
-Use the [FPGA implementation roadmap](../fpga/docs/FPGA-DEVELOPMENT-ROADMAP.md) before final hardware selection. [Phase 3 · Programmable audio fabric](../fpga/docs/PHASE-3-RESULTS.md). Verify serial audio, asynchronous FIFOs and the external USB controller interface.
+Use the [FPGA implementation roadmap](../fpga/docs/FPGA-DEVELOPMENT-ROADMAP.md) before final hardware selection. [Phase 4 · Serial audio and clock crossings](../fpga/docs/PHASE-4-RESULTS.md). Test BETTY-Link framing, multi-unit scheduling, clock recovery and topology faults.
 
 ## First milestone
 

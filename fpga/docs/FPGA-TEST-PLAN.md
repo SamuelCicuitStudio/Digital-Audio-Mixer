@@ -24,6 +24,8 @@ Run the same generated file through both simulators. The [Phase 1 generator](../
 
 [Phase 3](PHASE-3-RESULTS.md) runs the vector and live-update benches against a graph model, including cycle counts and misuse of the configuration interface.
 
+[Phase 4](PHASE-4-RESULTS.md) checks PCM alignment and padding with an independent wire model, dual-clock FIFO ordering and service interruptions at the external USB boundary.
+
 ## Qualification matrix
 
 | Gate | Stress and fault injection | Required evidence |

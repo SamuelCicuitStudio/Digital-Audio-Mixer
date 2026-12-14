@@ -15,6 +15,8 @@ TDM means time-division multiplexing. It places several audio channels in succes
 
 ## Local audio and USB
 
+See [Phase 4](PHASE-4-RESULTS.md) for the implemented digital interfaces, test fixtures and CDC limits.
+
 Use generic I²S and TDM RX/TX with separate bit clock, frame marker and data lanes. Test framing offset, polarity, channel ordering, signed alignment, silence padding, short frames and clock loss with behavioral endpoints. Evaluate 24-bit samples in 32-bit slots. For twelve slots per direction, TDM4 requires three data lines and TDM8 requires two with four spare positions. Include the two Main DAC channels separately in physical converter sizing. Fourteen analog outputs would need four TDM4 lanes or two TDM8 lanes if carried on one synchronous interface.
 
 | Fs | TDM4 clock | TDM8 clock |

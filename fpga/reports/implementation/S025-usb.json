@@ -1,0 +1,149 @@
+{
+  "result": "PASS usb_peer ticks=19 loss=1 overflow=1 framing=1 roles=3 reconnect=1",
+  "vectors": {},
+  "target": "xc7a200t-2-fbg484",
+  "simulation": [
+    "ISim",
+    "Icarus Verilog"
+  ],
+  "hardware_tested": false,
+  "study": [
+    {
+      "rate": 48000,
+      "ppm": -100,
+      "interrupted": false,
+      "low": 24,
+      "high": 24,
+      "silent": 0,
+      "dropped": 0,
+      "refill_intervals": 1
+    },
+    {
+      "rate": 48000,
+      "ppm": -100,
+      "interrupted": true,
+      "low": 0,
+      "high": 48,
+      "silent": 54,
+      "dropped": 54,
+      "refill_intervals": 18
+    },
+    {
+      "rate": 48000,
+      "ppm": 100,
+      "interrupted": false,
+      "low": 24,
+      "high": 24,
+      "silent": 0,
+      "dropped": 0,
+      "refill_intervals": 1
+    },
+    {
+      "rate": 48000,
+      "ppm": 100,
+      "interrupted": true,
+      "low": 0,
+      "high": 48,
+      "silent": 54,
+      "dropped": 54,
+      "refill_intervals": 18
+    },
+    {
+      "rate": 96000,
+      "ppm": -100,
+      "interrupted": false,
+      "low": 48,
+      "high": 48,
+      "silent": 0,
+      "dropped": 0,
+      "refill_intervals": 1
+    },
+    {
+      "rate": 96000,
+      "ppm": -100,
+      "interrupted": true,
+      "low": 0,
+      "high": 96,
+      "silent": 108,
+      "dropped": 108,
+      "refill_intervals": 36
+    },
+    {
+      "rate": 96000,
+      "ppm": 100,
+      "interrupted": false,
+      "low": 48,
+      "high": 48,
+      "silent": 0,
+      "dropped": 0,
+      "refill_intervals": 1
+    },
+    {
+      "rate": 96000,
+      "ppm": 100,
+      "interrupted": true,
+      "low": 0,
+      "high": 96,
+      "silent": 108,
+      "dropped": 108,
+      "refill_intervals": 36
+    },
+    {
+      "rate": 192000,
+      "ppm": -100,
+      "interrupted": false,
+      "low": 96,
+      "high": 96,
+      "silent": 0,
+      "dropped": 0,
+      "refill_intervals": 1
+    },
+    {
+      "rate": 192000,
+      "ppm": -100,
+      "interrupted": true,
+      "low": 0,
+      "high": 192,
+      "silent": 216,
+      "dropped": 216,
+      "refill_intervals": 72
+    },
+    {
+      "rate": 192000,
+      "ppm": 100,
+      "interrupted": false,
+      "low": 96,
+      "high": 96,
+      "silent": 0,
+      "dropped": 0,
+      "refill_intervals": 1
+    },
+    {
+      "rate": 192000,
+      "ppm": 100,
+      "interrupted": true,
+      "low": 0,
+      "high": 192,
+      "silent": 216,
+      "dropped": 216,
+      "refill_intervals": 72
+    }
+  ],
+  "source_sha256": {
+    "reference_models/fixed_point/arithmetic.py": "f521b3c2d316211f743957b874155fd01d7aef36c64415f3dc0222d519d2dc03",
+    "reference_models/fixed_point/fabric.py": "f44f701ea730e3624da90409ff000da5a622be8cac634271a93a935759526f74",
+    "reference_models/fixed_point/filters.py": "addcba6b4b6633d47b85c51566b15addf4cfee7390caf0ed61a0b1e59c62153e",
+    "reference_models/fixed_point/strip.py": "510a770cdba34e00214e3462a888391887fb6105c748d45399886c049f14a7f4",
+    "reference_models/floating_point/design.py": "f8025f67547065d508008f386c7d5f716458e7f42ae67f481a7614aee7dc8728",
+    "reference_models/floating_point/signals.py": "28727a08a9d792809465dc928ef24badf9d58f541dd54ad7879e54eff4a86edf",
+    "reference_models/floating_point/strip.py": "b0d2b1883539ce65bbb6631eb2f7dd92ffa57a479bfbc81cb91b7c2ac576bdaa",
+    "rtl/audio_interfaces/audio_bridge.v": "0f34fdf36dbcc8edfb38a569c39915bdcf6585c94c53e9b542d5c73e31b68652",
+    "rtl/audio_interfaces/serial_audio.v": "5e2eb081207c2d403ce159cd5f3b10191b6744c7bee632d794769cf3eb5b295b",
+    "rtl/synchronization/frame_fifo.v": "e8c553434dbb4693409a5a5e27f0e463e95df79d3270953d35478dbb45e17dc5",
+    "scripts/evidence.py": "ec91d7961b18d347444930fab43613a62caeb3db93322d7fe3eef11d347367a1",
+    "scripts/verify.sh": "b7d356f0d37b794a840880443bde644918cab033ee04186be4a7ce31af092914",
+    "simulation/integration/tb_usb_peer.v": "0af32b0cc6151429541b4156b982ae97a36aa671c9cefb76aa027135f24ae667",
+    "simulation/usb_peer.f": "450d4807fcb11e3e7529aab6977a8938118f81603a056ad5290062a8c2c22aef",
+    "tests/vectors/usb_peer.py": "c6c78e1f691e997e7a931d1d760290bfceeff3d27f87563c78c6186d62bf2b34"
+  }
+}

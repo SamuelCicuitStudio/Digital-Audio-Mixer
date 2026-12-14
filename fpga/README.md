@@ -2,7 +2,7 @@
 
 **One XC7A200T-2FBG484I per unit** · [Architecture](docs/FPGA-ARCHITECTURE.md) · [Phase gates](docs/FPGA-DEVELOPMENT-ROADMAP.md) · [Validation and current status](docs/FPGA-VALIDATION-REPORT.md)
 
-**Phase 3 · [Programmable audio fabric](docs/PHASE-3-RESULTS.md)**. Both simulators checked every FLEX mask, 192-source mixing and a live configuration change. Verify serial audio, asynchronous FIFOs and the external USB controller interface.
+**Phase 4 · [Serial audio and clock crossings](docs/PHASE-4-RESULTS.md)**. I²S, TDM4, TDM8 and USB-controller PCM passed framing, channel, queue, role and recovery simulations. Test BETTY-Link framing, multi-unit scheduling, clock recovery and topology faults.
 
 **Vivado is optional.** The two Vivado directories reserve space for a future port. Every command below works without it.
 

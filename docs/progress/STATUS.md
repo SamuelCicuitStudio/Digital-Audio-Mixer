@@ -2,15 +2,15 @@
 
 [Overview](../../README.md) · [Handbook](../README.md) · [Roadmap](../ROADMAP.md) · [Development log](SESSION-LOG.md)
 
-**14 December 2026 · [S024](SESSION-LOG.md#s024) · Programmable audio fabric**
+**14 December 2026 · [S025](SESSION-LOG.md#s025) · Serial audio and clock crossings**
 
 [![BETTY with one Wi-Fi connection and fixed Main outputs](../../mechanical/fit-view.png)](../../mechanical/README.md)
 
 ## Current engineering milestone
 
-[Phase 3 · Programmable audio fabric](../../fpga/docs/PHASE-3-RESULTS.md). Both simulators checked every FLEX mask, 192-source mixing and a live configuration change.
+[Phase 4 · Serial audio and clock crossings](../../fpga/docs/PHASE-4-RESULTS.md). I²S, TDM4, TDM8 and USB-controller PCM passed framing, channel, queue, role and recovery simulations.
 
-Verify serial audio, asynchronous FIFOs and the external USB controller interface. See the [FPGA phase gates](../../fpga/docs/FPGA-DEVELOPMENT-ROADMAP.md). Physical I/O timing and audio performance remain unverified.
+Test BETTY-Link framing, multi-unit scheduling, clock recovery and topology faults. See the [FPGA phase gates](../../fpga/docs/FPGA-DEVELOPMENT-ROADMAP.md). Physical I/O timing and audio performance remain unverified.
 
 ## Confirmed scope
 
