@@ -4,7 +4,7 @@
 
 ## Current priority
 
-Use the [FPGA implementation roadmap](../fpga/docs/FPGA-DEVELOPMENT-ROADMAP.md) before final hardware selection. [Phase 6 · Computer Ethernet audio](../fpga/docs/PHASE-6-RESULTS.md). Integrate mandatory functions in one Artix-7 project and check actual timing, capacity and clock boundaries.
+Use the [FPGA implementation roadmap](../fpga/docs/FPGA-DEVELOPMENT-ROADMAP.md) before final hardware selection. [Phase 7 · Integrated mixer and timing review](../fpga/docs/PHASE-7-RESULTS.md). Keep hardware selection on hold until the revised implementation, clock crossings and external timing are verified.
 
 ## First milestone
 

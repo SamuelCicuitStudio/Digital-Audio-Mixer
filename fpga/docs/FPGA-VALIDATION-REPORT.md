@@ -1,6 +1,10 @@
 # FPGA development status and validation
 
-**14 December 2026 · S027** · [Reproduce](../README.md) · [Test plan](FPGA-TEST-PLAN.md)
+**14 December 2026 · S028** · [Reproduce](../README.md) · [Test plan](FPGA-TEST-PLAN.md)
+
+## Phase 7 · S028
+
+[Integrated mixer and timing review](PHASE-7-RESULTS.md). [Full regression](../reports/audit/regression-T.json), [six units](../reports/audit/full-line-T.json) and [independent cost comparison](../reports/audit/changes-T.json) cover the revised design. [The original route](../reports/audit/baseline-timing.json) failed timing. Qualification is open.
 
 ## Phase 6 · S027
 

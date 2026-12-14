@@ -118,3 +118,16 @@ The worst path has seven logic levels. Logic contributes 1.807 ns and interconne
 TRCE with `-u 10` adds 260 hold findings outside the PERIOD groups for a total of **63,164 errors**. The ten worst reported examples cross the converter FIFO Gray pointers to their first synchronizer stages. The worst runs from `converters/to_core/rgray_2` to `r1_2` with 0.179 ns data delay, 0.555 ns skew and 0.035 ns uncertainty, giving −0.411 ns in the reported analysis. The phase relationship of independent clocks is unknown. This does not establish a synchronous hold failure within either clock. It is also insufficient evidence to accept a real CDC. Review all crossings including bundled data, constrain maximum delay and skew according to the source update interval, verify synchronizer placement and reset recovery/removal, then inspect the new exceptions and their coverage. The [clock audit](CLOCK-ARCHITECTURE.md) defines the remaining tests.
 
 TRCE enumerates 150,582,653 core input paths, 885 core output paths, 896 / 4 converter and 950 / 4 peer input / output paths without external offsets. The separate unconstrained group contains 95,529 paths and a 19.168 ns maximum from PC session to USB enable. The wrapper exposes synchronization assumptions as ports. Supply real capture edges, generated clocks, duty cycles, source jitter and per-interface setup/hold budgets before evaluating the final top. ISE reported resolved constraint intersections. Review the TSI report with the actual clock relationships. [The current UCF](../constraints/ise/system.ucf) contains no multicycle or false-path exceptions. Neither a relaxed PERIOD nor a blanket exclusion of clock crossings proves timing.
+
+## Timing-focused revision
+
+[Matched Yosys comparison](../reports/audit/changes-T.json) between the [diagnostic and delayed-grant revision](../reports/audit/structure-Q.json) and the [timing-focused implementation](../reports/audit/structure-T.json). Both use the same Artix-7 mapping flow, no I/O pads or automatic clock buffers. The same 35 module types elaborate into 206 instances. The [revision notes](PHASE-7-RESULTS.md#revision-t-under-implementation) explain the conditions needed for equivalence.
+
+| Resource | Before | After | Change |
+| --- | ---: | ---: | ---: |
+| LUT primitives | 107,049 | 97,573 | −9,476 |
+| Flip-flops | 85,727 | 90,368 | +4,641 |
+| DSP48 | 264 | 264 | 0 |
+| RAMB36 / RAMB18 | 24 / 16 | 24 / 16 | 0 / 0 |
+
+Input processing saves 9,456 LUTs and uses 432 additional flip-flops. LINK adds 4,209 flip-flops to prepare the historical words. The two delay sweeps and full-system runs retain the same clock counts. The revised estimate still exceeds the preliminary 70% LUT review threshold by 3,353 LUTs. The hierarchical estimate cannot be subtracted from an ISE MAP count. A same-tool implementation comparison must also cover distributed RAM occupancy, routing, control sets, register duplication and timing.

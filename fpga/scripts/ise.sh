@@ -47,9 +47,17 @@ stage xst -ifn design.xst -ofn design.syr
 constraint=probe
 if [ "$1" = system ]; then constraint=system; fi
 stage ngdbuild -p "$part" -uc "../../constraints/ise/$constraint.ucf" design.ngc design.ngd
-stage map -p "$part" -w -ol high -o mapped.ncd design.ngd design.pcf
+map_options=()
+trace_options=()
+if [ "$1" = system ]; then
+    # Permit placement-driven replication on high-fanout control paths.
+    # Retain constraint-interaction diagnostics alongside the path report.
+    map_options=(-register_duplication on)
+    trace_options=(-tsi interactions.tsi)
+fi
+stage map -p "$part" -w -ol high "${map_options[@]}" -o mapped.ncd design.ngd design.pcf
 stage par -w -ol high mapped.ncd routed.ncd design.pcf
-stage trce -v 10 -u 10 routed.ncd design.pcf -o timing.twr
+stage trce -v 10 -u 10 "${trace_options[@]}" routed.ncd design.pcf -o timing.twr
 grep -iE 'TS_core_clk|Timing errors|Minimum period|Slack:|unconstrained paths|constraints were met' timing.twr | sed -n '1,12p'
 grep -iE 'Slice Register|Slice LUT|DSP48|bonded IOB' mapped.mrp | sed -n '1,8p'
 grep -qi 'TS_core_clk' timing.twr && grep -qi 'All constraints were met' timing.twr || {

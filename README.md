@@ -4,9 +4,9 @@
 
 **Samuel Circuit Studio · BTY-12 · FPGA development and mechanical concept**
 
-BETTY is a compact mixer for live sound engineers. Patch twelve flexible analog sockets on one unit or connect up to six units for **72 FLEX sockets**. The design puts real-time audio on one **Artix-7 XC7A200T-2FBG484I** per unit. Linux hosts the controls in a browser.
+BETTY is a compact mixer for live sound engineers. Patch twelve flexible analog sockets on one unit or connect up to six units for **72 FLEX sockets**. The design puts real-time audio on one **Artix-7 XC7A200T-2FBG484I** per unit. A separate Linux controller is planned for browser control.
 
-**Phase 6 · Computer Ethernet audio** · [See results](fpga/docs/PHASE-6-RESULTS.md) · [Features per input](fpga/docs/FEATURES.md) · [Try the eight-band EQ](docs/architecture/channel-eq.html) · [Hear the simulated mixer](fpga/docs/HEAR-THE-MIXER.md) · [Build the Verilog project](fpga/README.md) · [Read the FPGA specification](fpga/docs/FPGA-ARCHITECTURE.md) · [Check simulation and timing evidence](fpga/docs/FPGA-VALIDATION-REPORT.md)
+**Phase 7 · Integrated mixer and timing review** · [See results](fpga/docs/PHASE-7-RESULTS.md) · [Build the Verilog project](fpga/README.md) · [Read the FPGA specification](fpga/docs/FPGA-ARCHITECTURE.md) · [Check simulation and timing evidence](fpga/docs/FPGA-VALIDATION-REPORT.md)
 
 [![BETTY fit study showing the pressed lid, one Wi-Fi connection, NETWORK and two rows of FLEX sockets](mechanical/fit-view.png)](mechanical/README.md)
 

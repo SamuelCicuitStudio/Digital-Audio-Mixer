@@ -4,7 +4,7 @@
 
 **One XC7A200T-2FBG484I per unit** · [Architecture](docs/FPGA-ARCHITECTURE.md) · [Phase gates](docs/FPGA-DEVELOPMENT-ROADMAP.md) · [Validation and current status](docs/FPGA-VALIDATION-REPORT.md)
 
-**Phase 6 · [Computer Ethernet audio](docs/PHASE-6-RESULTS.md)**. Two HDL simulators verified 72-channel duplex traffic and management at three rates. A Python UDP peer ran on local loopback. Integrate mandatory functions in one Artix-7 project and check actual timing, capacity and clock boundaries.
+**Phase 7 · [Integrated mixer and timing review](docs/PHASE-7-RESULTS.md)**. The revised design passed all 34 Icarus benches and six-mixer simulations. The original integrated route missed 125 MHz by 3.517 ns. Keep hardware selection on hold until the revised implementation, clock crossings and external timing are verified.
 
 [See the controls and limits for each input](docs/FEATURES.md). [Listen to an actual Verilog routing simulation](docs/HEAR-THE-MIXER.md) and reproduce it on a PC.
 

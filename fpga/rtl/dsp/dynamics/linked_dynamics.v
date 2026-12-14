@@ -66,6 +66,8 @@ module linked_dynamics (
     reg [15:0] wait_gate;
     reg [16:0] automatic_gain;
     reg [40:0] measured;
+    reg [16:0] gain_up,gain_down;
+    reg adjust,below,above;
     reg [32:0] combined;
     wire [17:0] raising = automatic_gain + auto_step;
     wire [17:0] falling = {1'b0,auto_step} + 18'd8192;
@@ -127,15 +129,22 @@ module linked_dynamics (
                         else opened <= 0;
                     end
                 end
-                5: measured <= auto_source * automatic_gain;
+                // Prepare both bounded steps while the detector runs. No
+                // change in sample timing or in the gain used by phase 40.
+                5: begin
+                    measured <= auto_source * automatic_gain;
+                    adjust <= auto_source>noise;
+                    gain_up <= raising>max_gain ? max_gain : raising[16:0];
+                    gain_down <= automatic_gain<falling ? 17'd8192 : automatic_gain-auto_step;
+                end
+                7: begin
+                    below <= measured[40:15]<target;
+                    above <= measured[40:15]>target;
+                end
                 8: begin
                     if (!flags[3]) automatic_gain <= 32768;
-                    else if (auto_source>noise) begin
-                        if (measured[40:15]<target)
-                            automatic_gain <= raising>max_gain ? max_gain : raising[16:0];
-                        else if (measured[40:15]>target)
-                            automatic_gain <= automatic_gain<falling ? 17'd8192 : automatic_gain-auto_step;
-                    end
+                    else if (adjust && below) automatic_gain <= gain_up;
+                    else if (adjust && above) automatic_gain <= gain_down;
                 end
                 28: begin
                     index_a <= a==0 ? 0 : {ea,a[22:20]}+1'b1;

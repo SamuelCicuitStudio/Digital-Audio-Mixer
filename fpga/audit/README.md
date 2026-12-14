@@ -122,3 +122,22 @@ sha256sum $(find rtl simulation -type f | sort) >build/revQ.sources
 bash scripts/verify_all.sh iverilog >build/revQ.log 2>&1
 python3 audit/solo.py iverilog build/revQ.log build/revQ.sources build/regression-Q.json
 ```
+
+### Failed timing and coverage
+
+Keep the failed exit code of `bash scripts/ise.sh system`. For a fully routed study with a completed TRCE report, `python3 audit/timing.py build/system.XXXXXX build/timing.json` exports constraint and error details including sampled unconstrained holds. For the original design, use `a8a760f` for the implementation and the updated reader for analysis. The reader accepts a failed constraint for diagnosis. The passing evidence exporter still rejects it.
+
+### Capacity and the timing-focused revision
+
+The [failed-route budget](../reports/audit/baseline-limits.json) joins only matching pre-audit source, regression and MAP evidence. It cannot return a qualified result. The earlier [passing budget exporter](../scripts/system_budget.py) still requires a clean route. From `fpga/` run the following commands. Generate the Q structure report in a separate checkout at `abb5b5b` with `bash audit/structure.sh build/Q`. For the published comparison the archived Q file is already available.
+
+```bash
+python3 audit/limits.py reports/audit/baseline-map.json reports/audit/baseline-timing.json reports/implementation/S028-regression.json build/baseline-limits.json
+bash audit/prefetch.sh build/prefI iverilog
+bash audit/prefetch.sh build/prefT verilator
+bash audit/flight.sh build/flightT +audio=134 +grant=147
+bash audit/structure.sh build/T build/structure-T.json
+python3 audit/changes.py reports/audit/structure-Q.json build/structure-T.json build/prefI build/prefT build/flightT build/changes-T.json
+```
+
+Repeat the full Icarus suite and the six-device pair for each change. The T results are [regression](../reports/audit/regression-T.json) and [full line](../reports/audit/full-line-T.json). The [extra word checks](prefetch.v) use absolute sample numbers to avoid reimplementing the delay queue as their oracle.

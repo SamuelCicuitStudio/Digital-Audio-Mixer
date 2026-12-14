@@ -63,7 +63,9 @@ module system_group (
     wire [1727:0] east,west;
     wire east_ready,west_ready;
     wire [71:0] insert_mask=(owner && network_valid) ? output_mask : 0;
-    wire [2:0] reverse_rank=units-position-1'b1;
+    // The line map settles before the map lease and aligned start.
+    reg [2:0] reverse_rank;
+    always @(posedge clk) reverse_rank<=units-position-1'b1;
     link_path #(12,1) to_b(clk,clear,dispatch,epoch,tag,active,units,position,slot_id,
         local_valid,local_pcm,ingress[10] && !gateway_window,ingress[9],ingress[8],ingress[7:0],
         audio_tx[21],audio_tx[20],audio_tx[19],audio_tx[18:11],east_ready,east_valid,east,

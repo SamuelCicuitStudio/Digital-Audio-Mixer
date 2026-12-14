@@ -19,6 +19,6 @@ The FPGA programme precedes selection of the remaining electronics. Preserve a w
 
 ## Next work package
 
-See [Phase 6 · Computer Ethernet audio](PHASE-6-RESULTS.md) for the last tested scope. Integrate mandatory functions in one Artix-7 project and check actual timing, capacity and clock boundaries.
+See [Phase 7 · Integrated mixer and timing review](PHASE-7-RESULTS.md) for the last tested scope. Keep hardware selection on hold until the revised implementation, clock crossings and external timing are verified.
 
 Keep rates independent. A 96 kHz result cannot qualify 48 or 192 kHz, a six-unit graph or a physical audio path.

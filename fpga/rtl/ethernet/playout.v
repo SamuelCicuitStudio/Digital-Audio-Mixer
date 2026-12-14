@@ -33,7 +33,9 @@ module playout #(parameter N=12, AW=2)(
     assign playback=held ? payload : 0;
     // No reset on sample memory. Only the validity bitmap owns its contents.
     always @(posedge clk) begin
-        if(accepted && !rst) begin audio[dest]<=pcm; stamps[dest]<=tag; end
+        // Writes during reset are unobservable. The bitmap is synchronously
+        // cleared and every future set replaces both data and stamp.
+        if(accepted) begin audio[dest]<=pcm; stamps[dest]<=tag; end
         if(tick) payload<=audio[current];
     end
     always @(posedge clk) begin

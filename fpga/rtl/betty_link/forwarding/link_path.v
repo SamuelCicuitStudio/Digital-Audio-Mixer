@@ -36,7 +36,8 @@ module link_path #(parameter CHANNELS=12, HOST=0) (
     wire [63:0] tag=sample-rank;
     wire [2:0] lag=units-1'b1;
     wire [2:0] read_at=sample[2:0]-lag;
-    wire [25*C-1:0] delayed=rank==0 ? {local_present,local_pcm} : delay[tag[2:0]];
+    wire [25*C-1:0] past;
+    wire [25*C-1:0] delayed=rank==0 ? {local_present,local_pcm} : past;
     wire [N-1:0] combined;
     wire [24*N-1:0] combined_pcm;
     wire available=received && rank!=0;
@@ -45,10 +46,22 @@ module link_path #(parameter CHANNELS=12, HOST=0) (
     wire [25*N-1:0] returns;
     generate if(HOST) begin: injection
         reg [25*N-1:0] queue [0:7];
-        always @(posedge clk)
+        // In the integrated profile sample and rank are stable for two
+        // clocks before dispatch. Prefetch only historical entries. Rank
+        // zero must see the current local and host words on dispatch.
+        reg [2:0] index;
+        reg [25*N-1:0] previous_host;
+        reg [25*C-1:0] previous_local;
+        always @(posedge clk) begin
+            index<=tag[2:0];
+            previous_local<=delay[index];
+            previous_host<=queue[index];
             if(tick && !rst) queue[sample[2:0]]<={host_mask,host_pcm};
-        assign returns=rank==0 ? {host_mask,host_pcm} : queue[tag[2:0]];
+        end
+        assign past=previous_local;
+        assign returns=rank==0 ? {host_mask,host_pcm} : previous_host;
     end else begin: no_injection
+        assign past=delay[tag[2:0]];
         assign returns=0;
     end endgenerate
     genvar i;
@@ -67,10 +80,10 @@ module link_path #(parameter CHANNELS=12, HOST=0) (
     link_tx #(N) sender(clk,rst,launch,epoch,outgoing,generation,
         tx_present,tx_pcm,tx_valid,tx_first,tx_last,tx_data,overrun);
     always @(posedge clk) begin
-        if(tick && !rst) begin
-            delay[sample[2:0]]<={local_present,local_pcm};
-            history[tag[2:0]]<={combined,combined_pcm};
-        end
+        if(tick && !rst) delay[sample[2:0]]<={local_present,local_pcm};
+        // Use the registered outgoing record. A history entry is first
+        // eligible at a later sample. Same-sample delivery bypasses RAM.
+        if(launch && !rst) history[outgoing[2:0]]<={tx_present,tx_pcm};
         if(rst) begin
             launch<=0; received<=0; age<=0;
             aligned<=0; present<=0; pcm<=0;

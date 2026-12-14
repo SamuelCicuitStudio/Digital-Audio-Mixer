@@ -13,14 +13,16 @@ module strip_bank #(parameter MONO=0) (
     output wire write_row,
     output wire [4:0] row,
     output wire [159:0] coefficients,
-    output wire [415:0] settings,
+    output reg [415:0] settings,
     output wire write_gain,
     output wire [9:0] gain_address
 );
     localparam BASE=MONO ? 60 : 35;
     localparam TABLE=BASE+13;
     localparam WORDS=TABLE+512;
-    reg [415:0] parameters [0:1];
+    // Every accepted upload replaces all 13 words. Keep the active
+    // settings in flops so the coefficient bank select is off live arithmetic.
+    reg [415:0] staged;
     reg [9:0] expected;
     reg [3:0] section;
     reg [2:0] word_id;
@@ -51,11 +53,12 @@ module strip_bank #(parameter MONO=0) (
     assign write_row = store && addr!=0 && addr<BASE && word_id==4;
     assign write_gain = store && addr>=TABLE;
     assign gain_address = {~bank,addr[8:0]-(MONO ? 9'd73 : 9'd48)};
-    assign settings = parameters[bank];
 
     always @(posedge clk) begin
-        if (store && addr>=BASE && addr<TABLE)
-            parameters[~bank] <= {data,parameters[~bank][415:32]};
+        // A rejected write invalidates the whole upload. Only a complete,
+        // in-order upload can publish, and pending freezes its shadow.
+        if (wr && !pending && addr>=BASE && addr<TABLE)
+            staged <= {data,staged[415:32]};
         if (rst) begin
             configured <= 0;
             bank <= 0;
@@ -78,6 +81,7 @@ module strip_bank #(parameter MONO=0) (
                     if (!configured) begin
                         configured <= 1;
                         bank <= ~bank;
+                        settings <= staged;
                         clear_state <= 1;
                     end else if (MONO && addr==1) transition <= 3;
                     else transition <= 1;
@@ -101,6 +105,7 @@ module strip_bank #(parameter MONO=0) (
             // Apply only after a whole sample. The host must send small steps.
             if (transition==3 && finish) begin
                 bank <= ~bank;
+                settings <= staged;
                 transition <= 0;
             end
             // Fade down and up only on accepted audio. Do not touch active
@@ -108,6 +113,7 @@ module strip_bank #(parameter MONO=0) (
             if (transition==1 && accept) fade <= fade - 1'b1;
             if (transition==1 && finish && fade==0) begin
                 bank <= ~bank;
+                settings <= staged;
                 clear_state <= 1;
                 transition <= 2;
             end

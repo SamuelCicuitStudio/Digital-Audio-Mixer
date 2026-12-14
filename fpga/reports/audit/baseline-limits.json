@@ -1,0 +1,104 @@
+{
+  "target": "xc7a200t-2-fbg484",
+  "internal_only": true,
+  "qualified": false,
+  "timing_errors": 63164,
+  "scope": "Engineering screen on a failed route. The target clock is hypothetical. Capacity margins do not authorize hardware or real-time features. 70 percent is a review guideline, not a device limit.",
+  "footprint": {
+    "Slice LUTs": {
+      "used": 84404,
+      "available": 134600,
+      "percent": 62.707,
+      "remaining_to_70_percent": 9816
+    },
+    "Slice Registers": {
+      "used": 68738,
+      "available": 269200,
+      "percent": 25.534,
+      "remaining_to_70_percent": 119702
+    },
+    "DSP48E1s": {
+      "used": 238,
+      "available": 740,
+      "percent": 32.162,
+      "remaining_to_70_percent": 280
+    },
+    "RAMB36 equivalent": {
+      "used": 38.5,
+      "available": 365,
+      "percent": 10.548,
+      "remaining_to_70_percent": 216.5
+    },
+    "bonded IOBs": {
+      "used": 187,
+      "available": 285,
+      "percent": 65.614,
+      "remaining_to_70_percent": 12
+    },
+    "BUFG/BUFGCTRLs": {
+      "used": 4,
+      "available": 32,
+      "percent": 12.5,
+      "remaining_to_70_percent": 18
+    },
+    "MMCME2_ADVs": {
+      "used": 0,
+      "available": 10,
+      "percent": 0.0,
+      "remaining_to_70_percent": 7
+    },
+    "PLLE2_ADVs": {
+      "used": 0,
+      "available": 10,
+      "percent": 0.0,
+      "remaining_to_70_percent": 7
+    },
+    "occupied Slices": {
+      "used": 25272,
+      "available": 33650,
+      "percent": 75.103,
+      "remaining_to_70_percent": -1717
+    }
+  },
+  "rates": {
+    "48000": {
+      "short_interval": 2604,
+      "observed_peak": 616,
+      "deadline_margin": 1988,
+      "peak_utilization_at_target_percent": 23.656,
+      "minimum_processing_hz_no_reserve": 29568000,
+      "peak_at_target_us": 4.928,
+      "screened_margin_at_route_estimate": 1192,
+      "tdm8_hz": 12288000,
+      "qualified": false
+    },
+    "96000": {
+      "short_interval": 1302,
+      "observed_peak": 616,
+      "deadline_margin": 686,
+      "peak_utilization_at_target_percent": 47.312,
+      "minimum_processing_hz_no_reserve": 59136000,
+      "peak_at_target_us": 4.928,
+      "screened_margin_at_route_estimate": 288,
+      "tdm8_hz": 24576000,
+      "qualified": false
+    },
+    "192000": {
+      "short_interval": 651,
+      "observed_peak": 616,
+      "deadline_margin": 35,
+      "peak_utilization_at_target_percent": 94.624,
+      "minimum_processing_hz_no_reserve": 118272000,
+      "peak_at_target_us": 4.928,
+      "screened_margin_at_route_estimate": -164,
+      "tdm8_hz": 49152000,
+      "qualified": false
+    }
+  },
+  "inputs_sha256": {
+    "baseline-map.json": "c0bcfcc06732fc702cce67a8ef2eb985b1e6de4971dca2df9db8aff0a2f66824",
+    "baseline-timing.json": "1d75a15768ed59917069f8413bd7403a67ea6c4ccc491cf20dad249d63e02527",
+    "S028-regression.json": "f5b9f2a542136a1002649f21d42f7c7bd1d78f376c99f0236bfe396b92b954ff",
+    "limits.py": "cb7ca04b227d4659bea27c73e9c8a4a794c52599b7ec8c303222b5824f33cc3b"
+  }
+}
