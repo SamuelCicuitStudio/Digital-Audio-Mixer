@@ -1,0 +1,125 @@
+{
+  "before": {
+    "engine": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "rates": {
+      "192000": {
+        "first": 4,
+        "last": 328,
+        "crc_ok": 330,
+        "grant_first": 360,
+        "grant_last": 379,
+        "audio_delay": 22,
+        "grant_delay": 67,
+        "common_ns": 176
+      },
+      "96000": {
+        "first": 4,
+        "last": 328,
+        "crc_ok": 330,
+        "grant_first": 360,
+        "grant_last": 379,
+        "audio_delay": 22,
+        "grant_delay": 67,
+        "common_ns": 176
+      },
+      "48000": {
+        "first": 4,
+        "last": 328,
+        "crc_ok": 330,
+        "grant_first": 360,
+        "grant_last": 379,
+        "audio_delay": 22,
+        "grant_delay": 67,
+        "common_ns": 176
+      }
+    },
+    "sha256": {
+      "audit/flight.v": "84656e6b26df7a1d17cc0eeb9fee585218f8ebb9685089467a4f733762266932",
+      "rtl/synchronization/frame_fifo.v": "e8c553434dbb4693409a5a5e27f0e463e95df79d3270953d35478dbb45e17dc5",
+      "rtl/audio_interfaces/serial_audio.v": "5e2eb081207c2d403ce159cd5f3b10191b6744c7bee632d794769cf3eb5b295b",
+      "rtl/audio_interfaces/audio_bridge.v": "0f34fdf36dbcc8edfb38a569c39915bdcf6585c94c53e9b542d5c73e31b68652",
+      "rtl/core/crc32_byte.v": "760d8f245c4d83fee7b94dd32269cc41d4869bb18370f3092e38a2eda06942b8",
+      "rtl/betty_link/protocol/link_codec.v": "d3bc34ee676edc14f0b7e487406c122d3bc3299101285ea15a9d387971d0ce06",
+      "rtl/betty_link/forwarding/link_path.v": "9967252f0613f368fd784e7ce7fe115b5b49185a71f98a93aa338e5bd648d288",
+      "rtl/betty_link/management/line_map.v": "e57f8eed39e4b3c82671780c6c504927cefeca223f5090620118ca5f4ac3e3e2",
+      "rtl/synchronization/link_sync.v": "f106007a4f8fac5e56e92155c90f2875058c722495063952f80598a74a8aa9c1",
+      "rtl/betty_link/management/map_lease.v": "779f1e8bf00d1be119b68356d3f8b7c73ff5cc11f3434912d3944cf935b29ed6",
+      "rtl/synchronization/link_stamps.v": "f7586e492e541e739e9fdaa490cbcb67883f9e657750d8f8a8aca06b2f88c496",
+      "rtl/betty_link/management/gateway.v": "5ace7d6db2841ea4e9c14b6d03f0b8f37e39389023f38c5a7971a769c8ad998a",
+      "rtl/betty_link/management/system_group.v": "69eb26689180613c9b4682c5fb70c2d30dbed9483db7f0d368d778b9c1fc1174"
+    },
+    "log_sha256": "f215bc138072351d26213b8249bd028f3545440700a02ae28a59c779cd9c2660"
+  },
+  "after": {
+    "engine": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "rates": {
+      "192000": {
+        "first": 4,
+        "last": 328,
+        "crc_ok": 330,
+        "grant_first": 472,
+        "grant_last": 491,
+        "audio_delay": 134,
+        "grant_delay": 147,
+        "common_ns": 1072
+      },
+      "96000": {
+        "first": 4,
+        "last": 328,
+        "crc_ok": 330,
+        "grant_first": 472,
+        "grant_last": 491,
+        "audio_delay": 134,
+        "grant_delay": 147,
+        "common_ns": 1072
+      },
+      "48000": {
+        "first": 4,
+        "last": 328,
+        "crc_ok": 330,
+        "grant_first": 472,
+        "grant_last": 491,
+        "audio_delay": 134,
+        "grant_delay": 147,
+        "common_ns": 1072
+      }
+    },
+    "sha256": {
+      "audit/flight.v": "84656e6b26df7a1d17cc0eeb9fee585218f8ebb9685089467a4f733762266932",
+      "rtl/synchronization/frame_fifo.v": "e8c553434dbb4693409a5a5e27f0e463e95df79d3270953d35478dbb45e17dc5",
+      "rtl/audio_interfaces/serial_audio.v": "5e2eb081207c2d403ce159cd5f3b10191b6744c7bee632d794769cf3eb5b295b",
+      "rtl/audio_interfaces/audio_bridge.v": "4330f35d7cc60ff00e7f00a0ea48174355548de85cbfe9f878201d62bb7fbb44",
+      "rtl/core/crc32_byte.v": "760d8f245c4d83fee7b94dd32269cc41d4869bb18370f3092e38a2eda06942b8",
+      "rtl/betty_link/protocol/link_codec.v": "d3bc34ee676edc14f0b7e487406c122d3bc3299101285ea15a9d387971d0ce06",
+      "rtl/betty_link/forwarding/link_path.v": "9967252f0613f368fd784e7ce7fe115b5b49185a71f98a93aa338e5bd648d288",
+      "rtl/betty_link/management/line_map.v": "e57f8eed39e4b3c82671780c6c504927cefeca223f5090620118ca5f4ac3e3e2",
+      "rtl/synchronization/link_sync.v": "f106007a4f8fac5e56e92155c90f2875058c722495063952f80598a74a8aa9c1",
+      "rtl/betty_link/management/map_lease.v": "779f1e8bf00d1be119b68356d3f8b7c73ff5cc11f3434912d3944cf935b29ed6",
+      "rtl/synchronization/link_stamps.v": "f7586e492e541e739e9fdaa490cbcb67883f9e657750d8f8a8aca06b2f88c496",
+      "rtl/betty_link/management/gateway.v": "41ff9ab1d0ecda562136a9812c0f1fd3e0f69702ef64dff231bd775bb1e1f038",
+      "rtl/betty_link/management/system_group.v": "69eb26689180613c9b4682c5fb70c2d30dbed9483db7f0d368d778b9c1fc1174"
+    },
+    "log_sha256": "150beb4f75ddb3aaa1a4525e105d4ee0f951eed3fadfb61ceb7194747918862f"
+  },
+  "link_budget": {
+    "192000": {
+      "tick_min_clocks": 651,
+      "bytes_per_direction": 345,
+      "logical_bps": 529920000,
+      "ethernet_example_bps": 686592000
+    },
+    "96000": {
+      "tick_min_clocks": 1302,
+      "bytes_per_direction": 345,
+      "logical_bps": 264960000,
+      "ethernet_example_bps": 343296000
+    },
+    "48000": {
+      "tick_min_clocks": 2604,
+      "bytes_per_direction": 345,
+      "logical_bps": 132480000,
+      "ethernet_example_bps": 171648000
+    }
+  },
+  "method": "Two system_group instances. 0..176 inserted core cycles per direction, equal fixed delay. Last four of 15 samples per case check remote audio, masks and gateway. Envelopes are last passing delay values. No board or PHY. Ethernet example assumes two untagged layer-2 records including padding, preamble, FCS and IFG."
+}

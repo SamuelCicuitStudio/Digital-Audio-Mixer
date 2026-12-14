@@ -98,3 +98,13 @@ python3 audit/latency.py build/lanes build/impulse build/latency.json
 ```
 
 The extended run prints a unique directory containing its report. The [isolation test](lanes.v) checks all gains and routing results. The [impulse test](impulse.v) compares slot offsets on ideal serial controllers. [Delay interpretation](../../docs/architecture/LATENCY-BUDGET.md#serial-impulse-and-mixer-scheduling) separates observations from estimates.
+
+### LINK delay sweep
+
+From `fpga/`, use the same harness with the original and revised RTL. Put each result under a different path. For the published comparison the original checkout was `08768f2`. Copy only `audit/flight.sh` and `audit/flight.v` into that checkout before running the first command there. The middle command uses the revised checkout. Adjust paths to the first tree for the final command.
+
+```bash
+bash audit/flight.sh build/flight0 +audio=22 +grant=67
+bash audit/flight.sh build/flight1 +audio=134 +grant=147
+python3 audit/flight_report.py /path/to/original/fpga /path/to/original/fpga/build/flight0 build/flight1 build/flight.json
+```

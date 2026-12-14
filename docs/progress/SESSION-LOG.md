@@ -415,3 +415,7 @@ The [integrated NETWORK profile](../../fpga/docs/FPGA-INTERFACES.md#computer-aud
 ## S027P
 
 14 December 2026 · [Cumulative bridge counters](../../fpga/docs/INTEGRATION-INTERFACE.md#cumulative-audio-bridge-diagnostics) preserve fault history across handover and link loss. Seven Icarus tests and a structural synchronizer check passed for this change.
+
+## S027Q
+
+14 December 2026 · [LINK timing](../../fpga/docs/BETTY-LINK-PROTOCOL.md#measured-transport-window) now allows 134 clocks of additional fixed transport delay in both directions at all three rates. The original schedule allowed 22. Four related Icarus benches passed.

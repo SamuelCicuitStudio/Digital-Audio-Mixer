@@ -101,9 +101,12 @@ module gateway (
     wire [5:0] all_requests=seen_a | seen_b | request;
     wire [5:0] choice=all_requests & (~all_requests+6'd1);
     wire [5:0] received=grant_a | grant_b;
-    wire send=phase==360;
+    // Reserve propagation time for both records. At 192 kHz the
+    // shortest period is 651 clocks. The final 11 clocks stay idle.
+    localparam [9:0] OPEN=10'd464, ADVERTISE=10'd472, CLOSE=10'd640;
+    wire send=phase==ADVERTISE;
     wire bad_a,bad_b;
-    assign window=phase>=352 && phase<448;
+    assign window=phase>=OPEN && phase<CLOSE;
     // With no PC claim, local USB defaults to the clock leader.
     assign owner=!rst && (coordinator ?
         (selected==0 ? quiet==0 : eligible && selected==local_mask) :

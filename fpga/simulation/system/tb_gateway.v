@@ -38,7 +38,7 @@ module gateway_trial #(parameter U=6,LEADER=2)(output reg finished);
         begin
             tick=1; @(negedge clk); tick=0;
             number=number+1;
-            repeat(450) @(negedge clk);
+            repeat(650) @(negedge clk);
         end
     endtask
     task expect_port;

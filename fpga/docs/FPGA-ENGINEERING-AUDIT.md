@@ -300,3 +300,14 @@ Confirmed limitation at [the earlier bridge](https://github.com/SamuelCicuitStud
 - Compare to independent event counts, exercise register reads and check each event crossing structurally. Verify the real serial clock bounds and synchronizer implementation separately.
 - Effort S · Depends on clock rates and control readback.
 - Resolved · [Seven digital tests](../reports/audit/diagnostics.json) passed and [the new crossing review](CLOCK-ARCHITECTURE.md#cumulative-event-crossing) found all six event pairs. B05 still applies to physical timing.
+
+### B24
+
+**P1 · LINK framing · Adjacent windows restrict propagation time**
+
+Confirmed limitation in [gateway.v](../rtl/betty_link/management/gateway.v) at the phase comparison. The [original simultaneous audio and grant test](../reports/audit/flight.json) lost audio past 22 cycles of inserted delay. A valid delayed audio tail can be decoded in the control window, interrupting monitoring or routing.
+
+- Move the grant later while reserving time before the shortest tick. Budget the entire physical adapter path.
+- Sweep both directions at every rate, include six-box traffic and measure actual skew and delay over cables.
+- Effort M · Depends on physical adapters and common clock alignment.
+- Missing validation · [Measured window](BETTY-LINK-PROTOCOL.md#measured-transport-window) improved to 134 cycles in synchronous simulation. Variable and asymmetric physical delay remain open.

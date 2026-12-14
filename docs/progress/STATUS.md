@@ -2,11 +2,13 @@
 
 [Overview](../../README.md) · [Handbook](../README.md) · [Roadmap](../ROADMAP.md) · [Development log](SESSION-LOG.md)
 
-**14 December 2026 · [S027P](SESSION-LOG.md#s027p) · Persistent serial queue diagnostics**
+**14 December 2026 · [S027Q](SESSION-LOG.md#s027q) · LINK timing margin**
 
 [![BETTY with one Wi-Fi connection and fixed Main outputs](../../mechanical/fit-view.png)](../../mechanical/README.md)
 
 ## Current engineering milestone
+
+[Digital delay sweep](../../fpga/docs/BETTY-LINK-PROTOCOL.md#measured-transport-window) increased tolerance from 176 ns to 1.072 µs per direction under a common tick. Physical transport remains open.
 
 [Serial impulses](../architecture/LATENCY-BUDGET.md#serial-impulse-and-mixer-scheduling) measured three sample periods after slot correction. The [six-unit stress run](../../fpga/reports/audit/soak.json) passed 49,008 frame checks.
 

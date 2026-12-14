@@ -8,9 +8,9 @@ LINK A and B use rear RJ45 connectors with CAT5e or CAT6 cables. Connect B to th
 
 [Phase 5 results](PHASE-5-RESULTS.md) specify the tested encoding, forwarding schedule and limits. Physical integration remains open.
 
-## Proposed common record
+## Earlier sizing model
 
-Use one logical record per sample per direction for initial models. Encode multibyte integers in network order. Separate this record from Ethernet headers, serial training, line coding and idle patterns. An adapter must deliver a complete validated record or an explicit erasure.
+This model was used to estimate scale. The current RTL implements the [Phase 5 format](PHASE-5-RESULTS.md) with 72 slots in 325 bytes plus the separate grant below. Encode multibyte integers in network order. Separate this record from Ethernet headers, serial training, line coding and idle patterns. An adapter must deliver a complete validated record or an explicit erasure.
 
 | Field | Bytes | Interpretation |
 | --- | ---: | --- |
@@ -33,7 +33,7 @@ At 96 kHz, 60 slots take 276 bytes or 211.968 Mbit/s per direction. A 192-slot s
 
 ## Gateway grant
 
-Once per synchronized sample, send a fixed 20-byte message on each direction of the existing byte interface. Count clock zero as the tick. Reserve clocks 352 through 447 inclusive after the 325-byte audio record. Start the grant transmitter at clock 360. Only this interval is decoded by the grant receiver. This schedule assumes one byte per 125 MHz clock with bounded skew. A physical transport needs its own framing, latency and bandwidth checks.
+Once per synchronized sample, send a fixed 20-byte message on each direction of the existing byte interface. Count clock zero as the tick. The RTL reserves phases 464 through 639 inclusive after the 325-byte audio record. Trigger the grant transmitter at phase 472. Only this interval is decoded by the grant receiver. This schedule assumes one byte per 125 MHz clock with bounded skew. A physical transport needs its own framing, latency and bandwidth checks.
 
 | Byte offsets | Meaning, most significant byte first |
 | --- | --- |
@@ -56,3 +56,20 @@ At 96 kHz the two records consume 345 bytes per sample or 264.96 Mbit/s per dire
 | Source-synchronous differential | Evaluate Artix-7 SelectIO/LVDS serialization, clock/data pair allocation and external drivers or receivers | Model duplex pair budget, termination, common-mode range, alignment, skew and framing overhead at 491.52, 614.4 and 768 Mbit/s |
 
 Establish a test matrix for cable construction, reliable length, connectors, attenuation, inter-pair skew, jitter, voltage, temperature, alignment after reset and bit-error confidence over a recorded number of bits. Require an electrical review of line protection, ESD, EMI/EMC, isolation, ground offsets, hot plugging and accidental Ethernet or PoE connection before a direct-cable trial. No cable reach or signalling rate has been validated. Do not infer cable performance from FPGA pin timing.
+
+## Measured transport window
+
+[Two complete group controllers](../audit/flight.v) exchanged changing audio and a live gateway assignment over delayed ideal byte streams. The [sweep](../reports/audit/flight.json) checks 177 fixed delays from zero in each direction, 15 samples per delay at each of 48, 96 and 192 kHz. A result requires both remote words from the previous sample, the complete validity mask, equal buses and a unique correct gateway for the last four samples. Times below count the tick as cycle zero and observe signals after the active clock edge.
+
+| 125 MHz cycles | Earlier schedule | Revised schedule |
+| --- | ---: | ---: |
+| Audio first through last byte | 4–328 | 4–328 |
+| Zero-delay audio CRC accepted | 330 | 330 |
+| Grant first through last byte | 360–379 | 472–491 |
+| Contiguous passing delay for audio | 0–22 | 0–134 |
+| Contiguous passing delay for grant | 0–67 | 0–147 |
+| Joint additional delay at 8 ns per cycle | 176 ns | 1,072 ns |
+
+One hop still consumes one sample for aligned remote presentation. After five hops that is 104.17, 52.08 or 26.04 µs at the three rates, before local conversion and buffering. This calculation assumes an aligned tick at every unit. A whole-frame store-and-forward adapter that adds 325 byte clocks cannot meet this schedule. Budget the **sum** of adapter, framing, PHY, cable, elastic buffer, skew and receive-validation delays inside 134 clocks and leave jitter margin. Validate missing, malformed and late records with independently clocked adapters. [Group regression](../reports/audit/flight-regression.json) uses ideal transport.
+
+Each direction needs 132.48 / 264.96 / 529.92 Mbit/s for the two records. As a sizing example, add 38 bytes to the audio for Ethernet overhead and charge a full 84-byte minimum slot for the grant including gap. At 447 bytes per sample that takes 171.648 / 343.296 / 686.592 Mbit/s per direction. That leaves 313.408 Mbit/s of a nominal gigabit in the fastest case before discovery, synchronization and maintenance. Bytes per second alone cannot establish feasibility. Require bounded insertion windows, CRC erasure before use and a new sweep at the actual adapter boundary. No cable length follows from this simulation.

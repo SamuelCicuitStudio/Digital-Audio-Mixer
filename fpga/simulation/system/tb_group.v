@@ -81,7 +81,7 @@ module tb_group;
                     xa[455:432]!=={8'h66,n[15:0]-16'd1}) fail;
             end
             if(n==40 && (mask_a!==0 || mask_b!==0 || leader || follower)) fail;
-            repeat(459) @(negedge clk);
+            repeat(647) @(negedge clk);
         end
         $display("PASS group active=2 pcm_sources=3 host_injection=2 usb_handoff=1 clock_unchanged=1 timeout=1");
         $finish;
