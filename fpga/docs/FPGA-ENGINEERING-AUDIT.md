@@ -145,7 +145,7 @@ Confirmed limitation at [playout.v L17](https://github.com/SamuelCicuitStudio/Di
 - Separate host scheduling from device playout, test deeper admission and pacing.
 - Sweep queue depth, loss, reordering and positive and negative clock drift.
 - Effort L · Depends on Host peer, BRAM.
-- Open at baseline.
+- Missing validation · [The 256-frame integrated window](FPGA-INTERFACES.md#queue-sizing-and-pacing) passed the direct reorder and rollover test. A scheduled host model sweeps six ring sizes and six frequency offsets. A real network, paced driver, recovery fade and ASRC remain open.
 
 ### B09
 
@@ -156,7 +156,7 @@ Confirmed limitation at [mac_tx.v L20](https://github.com/SamuelCicuitStudio/Dig
 - Define admission, backpressure and a bounded transport, then stress management bursts.
 - Check both directions under full audio, long frames and blocked consumers.
 - Effort M · Depends on Linux bus, MAC.
-- Open at baseline.
+- Confirmed limitation · [Priority and mailbox test](../reports/audit/network.json) prevents a stuck 192 kHz TX mailbox by rejecting oversize bodies. Full-size management packets, authentication, update service and the Linux transport are still outside the design.
 
 ### B11
 
@@ -267,3 +267,14 @@ Future improvement at [frame_fifo.v L4](https://github.com/SamuelCicuitStudio/Di
 - Review inferred state, memory contracts and future library and timing requirements.
 - Effort M · Depends on IP review, technology libraries.
 - Open at baseline.
+
+### B21
+
+**P1 · Management · An admitted frame can never launch**
+
+Confirmed defect at the [original MAC guard](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/d91ee1e0cf19509130cb0cd19bb14df513cf90f728893e98f9ed470457fda3fc/fpga/rtl/ethernet/mac_tx.v#L31). A 256-byte body remained queued across twelve 192 kHz frames, blocking later messages. The 72-slot audio packet still began at index 160 each time. This issue is distinct from the larger missing Linux transport in B09.
+
+- Bound admitted management length by the guaranteed remaining time. Drop through the end of an excess frame, increment one counter and retain audio priority.
+- Re-run with a 256-byte first frame followed by eight minimum bodies at each rate and check exact launch, progress and counts.
+- Effort S · Depends on the BP1 packet cost and core frequency.
+- Resolved · [Priority test](../simulation/unit/tb_priority.v) delivered 36 audio and 26 management frames with one diagnosed rejection in [Icarus](../reports/audit/network.json). Fixed bounds require requalification for any new format or clock.

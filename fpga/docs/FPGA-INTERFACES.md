@@ -50,9 +50,62 @@ flowchart LR
 
 Define a single address owner for ARP and IPv4 configuration. For the first model Linux supplies addresses and neighbour state. The FPGA validates Ethernet, IP and UDP type, lengths, checksums and configured stream identity. Reject unexpected fragmentation, stale epochs, out-of-window counters and bad channel counts. Deliver management to Linux through bounded queues. Reserve capacity for discovery, ARP and control under peak audio load. Quantify blocking by an already transmitting management frame.
 
-Prototype a packet header containing version, stream, generation, sequence, starting sample, rate, channel count and frames per packet. Limit packet size by negotiated payload and latency. Track gaps, duplicates, reorder window, timestamp error, buffer fill and host drift per stream. Test capture and playback independently. Discard stale playback and ramp missing streams to silence. Do not retry expired audio.
+## Computer audio contract
 
-Phase 6 starts with a Python PC sender/receiver and deterministic PCM loopback on a test link. Compare exact channel patterns and counters under injected loss, corruption, jitter and ppm mismatch. Only then integrate FPGA UDP, pacing and management contention. The eventual BETTY Virtual Soundcard and Windows ASIO endpoint are separate PC software deliverables.
+The implemented BP1 test profile exchanges **one 72-slot PCM frame per UDP packet** on the serving member, even for a smaller line. Keep the profile stable across a FLEX change and send zero in unavailable capture slots. Neither the 72-slot format nor 180 addressable mixer sources means 72 independent inputs and 72 outputs. One physical FLEX connector can contribute one direction. The [peer](../reference_models/pc_peer.py) can construct other packet sizes for laboratory work. The top admits only the profile below.
+
+| Layer | Required behavior |
+| --- | --- |
+| Wire boundary | 125 MHz synchronous bytes, seven 55 bytes then D5, untagged Ethernet, FCS low byte first, at least 12 byte times of gap. RGMII, independent RX clock, MDIO and PHY initialization remain external. |
+| IP | IPv4 IHL 5, service byte zero, DF only, nonzero TTL, protocol 17, exact length, bound source and destination pair. |
+| UDP | Source and destination port 40112, 320 bytes including header, nonzero valid checksum. No fragmentation. |
+| Payload bytes 0–3 | ASCII BP, version 1, direction 1 capture or 2 playback. All multibyte fields big endian. |
+| Bytes 4–11 | Unsigned 32-bit session generation and low 32 bits of sample number. |
+| Bytes 12–23 | Unsigned 64-bit transport tick, rate code 0/1/2 for 48/96/192 kHz, channel count 72, two-byte frame count 1. |
+| Bytes 24–311 | Signed PCM24 left justified in 32 bits with a zero low byte. Index = 12 × stable block + socket − 1. Standalone capture uses block 0. In a line an output slot can contain the return image. Filter recordings using the agreed masks. |
+
+### Host lifecycle
+
+The following control exchange is a **required host and supervisor contract**. Ethernet audio data alone cannot grant a session or write FPGA control registers. Discovery and authentication are pending software.
+
+1. Discover a service or enter a manual address. Obtain a versioned description containing stable unit IDs, group epoch, logical blocks, masks, clock leader, active gateway, rate, layout, cursor and generation. Linux owns addresses, neighbor resolution, session authorization, expiry and the hardware register adapter. A MAC or IP match alone is insufficient authorization.
+2. Negotiate a single owner. Refuse incompatible rates, duplicate slots, graph conflicts and a second live lease. Load the fixed profile before the first tick and confirm stable group timing. Supply the synchronized session and carrier indications. Wait for gateway grant. Keep USB local to that box. The two endpoints may coexist. Select one playback path per destination.
+3. Discard startup captures until the generation, clock and aligned map agree. Capture tag T refers to the previous snapshot in standalone operation or T−U in a U-unit line. Schedule playback in **device ticks**. Establish a lead while the PC return routes remain muted. Arm them at a common future frame after the queue contains contiguous data. Initial empty ticks contribute to the loss counter. Send no more than 255 ticks ahead of the current cursor. Never retransmit expired samples.
+4. Track capture sequence gaps modulo 2³², compare full transport timestamps modulo 2⁶⁴ and pace playback using successive device counts. Record and play on a common device timeline. A callback driven by a separate hardware clock needs clock recovery or a qualified asynchronous resampler. Use a host capture ring independently of playback. The FPGA packetizer has one in-progress capture, an output frame register and no long recording FIFO.
+5. Missing playback renders zero for that tick. Count discontinuities and rebuild the lead under mute after sustained loss. A supervisor fade on recovery is still required. A profile change drains the stream, revokes the generation, mutes the return, re-locks and starts a fresh session. Loss of service clears the playback window. Local mixing must not wait for host buffers.
+
+| Proposed host indication | Source and action |
+| --- | --- |
+| BUSY / PROFILE | Session already held or mismatched rate/layout. Refuse start. |
+| STALE / LINK | Generation changed, clock or lease lost. Withdraw the stream and rediscover. |
+| XRUN | Missing tick or capture overrun. Insert silence, signal discontinuity and re-prime if persistent. |
+| INVALID / LATE / DUPLICATE | Bad frame or rejected tag. Discard, count, retain valid queued samples. |
+| CONTROL_FULL | Management traffic exceeded the safe service window. Back off, fragment at the application layer or stop streaming for maintenance. |
+
+Read local addresses 0005–000A for missing ticks, all rejections, malformed frames, dropped control, capture overruns and arrival time in core clocks. At 000B bits 8–0 hold peak occupancy and bits 17–9 current occupancy. 000E and 000F count late and duplicate ticks. Queue-specific counters reset on loss of service. Read and aggregate them before planned release. These are internal diagnostics. No ASIO, DAW, Windows service, rate converter or actual LAN deployment has been tested.
+
+### Queue sizing and pacing
+
+[Reorder and MAC results](../reports/audit/network.json) · [Host study](../reports/audit/host-model.json) · [Reproduce](../audit/network_study.py)
+
+The original four samples held 41.67 µs at 96 kHz. The standalone MAC fixture retains that depth. The integrated FPGA now holds 256 tags, 55,296 bytes of packed PCM plus 2,048 bytes of timestamps and 32 validity bytes, before memory granularity and control. A deeper window permits a later playback deadline without delaying the local path. The 65,536-tick HDL test compared all 4,718,592 channel words, reversed arrival order and exercised rollover, replacement, duplicates and expired data. This tests the queue directly.
+
+| Host frames | Ring per direction in KiB | Ring ms at 48 / 96 / 192 kHz | Late packets at 48 / 96 / 192 kHz |
+| ---: | ---: | --- | --- |
+| 32 | 9 | 0.667 / 0.333 / 0.167 | 220 / 688 / 2,650 |
+| 64 | 18 | 1.333 / 0.667 / 0.333 | 69 / 510 / 2,343 |
+| 128 | 36 | 2.667 / 1.333 / 0.667 | 0 / 162 / 1,742 |
+| 256 | 72 | 5.333 / 2.667 / 1.333 | 0 / 0 / 494 |
+| 512 | 144 | 10.667 / 5.333 / 2.667 | 0 / 0 / 0 |
+| 1,024 | 288 | 21.333 / 10.667 / 5.333 | 0 / 0 / 0 |
+
+A deterministic model launches half a ring ahead, capped at 192 samples. Each 32,768-packet trial injects ±40 µs scheduling variation and a 0.8 ms pause every 4,096 samples. It accounts for serialized transmission and assumes no further network jitter. Start host evaluation at 256 frames for 96 kHz. Size capture separately and monitor actual scheduling tails. Zero misses in this model cannot bound a PC. Six positive and negative clock errors per rate were accelerated over 86,400 one-second intervals using ideal counter feedback. At 96 kHz, +100 ppm would consume half a 512-frame buffer in 26.67 s. Pacing based on the prior second keeps the modeled count error within one second of drift. This tests an estimator with exact time references. Packet timestamps, host timer noise and interpolation quality need separate measurements. Localhost exchanged 4,096 datagrams per rate.
+
+### Shared management
+
+A frame at 72 slots costs 378 wire byte times including preamble, FCS and IFG. Each direction consumes 145.152, 290.304 or 580.608 Mbit/s. Linux exchanges one bounded frame through each internal byte mailbox. Allow time to finish an entire management transmission before launching it. The old 192 kHz path accepted 256-byte bodies that never fit after packet construction. A targeted test observed 12 audio packets, no control progress and a permanently occupied mailbox over twelve periods. The revised transmitter refuses bodies above 80 bytes at 192 kHz on the 72-slot profile, consumes through last and counts the event once. At 48 and 96 kHz the cap remains 256 bytes. A complete 80-byte body plus overhead occupies 104 byte times, 832 ns. The transmit arbiter waits for idle, gives ready audio precedence and guards the remaining slot. [The priority test](../simulation/unit/tb_priority.v) delivered 36 audio and 26 management frames with one deliberate refusal. Receive capacity remains one 256-byte body. Excess traffic is dropped, never interpreted as register writes.
+
+For one body per sample the Linux-side copy rate would reach 12.288 / 24.576 / 15.360 MB/s per direction. Treat those as interface planning loads. Ordinary web and update traffic includes much larger frames. A real adapter needs separate queues, a negotiated bound or dedicated scheduling windows and an actual transport. Restrict bulk update sessions to stopped streams until that path is verified. This mailbox cannot promise general HTTP, discovery storms or full-size firmware transfer during a show.
 
 ## Management and supervision
 

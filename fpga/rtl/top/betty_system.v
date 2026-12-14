@@ -54,7 +54,8 @@ module betty_system(
     wire [31:0] usb_count,usb_time;
     wire [3:0] pl,cl;
     wire [4:0] adc_errors,usb_errors;
-    wire [2:0] high;
+    wire [8:0] high,queue_level;
+    wire [31:0] late,duplicate;
     reg have_adc,have_usb,have_net;
     wire [11:0] local_valid=inputs & {12{have_adc}} & ~(changed & {12{level==0}});
     reg [1727:0] capture;
@@ -84,10 +85,11 @@ module betty_system(
     system_group group(clk,rst,tick,delay[2],join_group,heartbeat,now,tag,
         wr && addr[15:8]==2,addr[7:0],data,group_status,local_valid,raw,
         have_net && serve,playback,link_in,link_out,owner,active,aligned,network_up,host_session);
-    betty_network #(72) network(clk,rst,tick,now,slack,
+    betty_network #(72,8) network(clk,rst,tick,now,slack,
         device_mac,peer_mac,device_ip,peer_ip,net_epoch,{6'd0,rate},capture,playback,net_valid,
         rx_valid,rx_data,tx_valid,tx_data,write,last,mgmt_byte,writable,consume,
-        management,mgmt_last,mgmt_head,lost,rejected,high,bad,drops,overruns,arrival,serve);
+        management,mgmt_last,mgmt_head,lost,rejected,high,bad,drops,overruns,arrival,serve,
+        queue_level,late,duplicate);
     system_mixer mixer(clk,rst,tick,wr,addr,data,tag[31:0],bypass,inputs,raw,usb[287:0],
         aligned,playback,active,local_valid,have_usb && usb_enabled,have_net && serve,
         outputs,audio_ready,mix_status);
@@ -135,7 +137,9 @@ module betty_system(
             8: local_status<=drops;
             9: local_status<=overruns;
             10: local_status<=arrival;
-            11: local_status<={29'd0,high};
+            11: local_status<={14'd0,queue_level,high};
+            14: local_status<=late;
+            15: local_status<=duplicate;
             12: local_status<=transaction;
             13: local_status<=profile;
             default: local_status<=0;

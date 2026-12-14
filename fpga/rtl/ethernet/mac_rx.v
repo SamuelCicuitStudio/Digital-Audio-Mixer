@@ -20,7 +20,7 @@ module mac_rx #(parameter N=12) (
     localparam [15:0] IP_LEN=52+4*N;
     localparam [7:0] CHANNELS=N;
     localparam [15:0] PORT=40112;
-    reg [7:0] mailbox [0:255];
+    reg [7:0] control_ram [0:255];
     reg [8:0] length,rd;
     reg blocked,queued,running,invalid;
     reg [11:0] pos;
@@ -39,7 +39,7 @@ module mac_rx #(parameter N=12) (
     wire [11:0] offset=pos-12'd8;
     assign management=queued;
     assign last=queued && rd+1'b1==length;
-    assign head=mailbox[rd[7:0]];
+    assign head=control_ram[rd[7:0]];
     wire [527:0] header=frame[SIZE*8-1-:528];
     wire [63:0] sample=header[95:32];
     wire [N-1:0] padding;
@@ -59,7 +59,7 @@ module mac_rx #(parameter N=12) (
                 udp_check[15:0]+udp_check[17:16]==16'hffff;
     always @(posedge clk) begin
         if(valid && running && offset<256 && !blocked)
-            mailbox[offset[7:0]]<=data;
+            control_ram[offset[7:0]]<=data;
         if(rst) begin
             pos<=0; running<=0; queued<=0; length<=0; rd<=0;
             audio<=0; malformed<=0; refused<=0; check<=0;

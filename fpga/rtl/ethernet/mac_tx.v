@@ -8,6 +8,7 @@ module mac_tx #(parameter SIZE=114) (
     input wire [SIZE*8-1:0] audio,
     input wire [15:0] ticks_left,
     input wire write,last,
+    input wire [8:0] max_body,
     input wire [7:0] byte_in,
     output wire writable,take,
     output reg valid,
@@ -17,19 +18,19 @@ module mac_tx #(parameter SIZE=114) (
     localparam IDLE=0,PREAMBLE=1,BODY=2,FCS=3,GAP=4;
     reg [2:0] state;
     reg [10:0] index;
-    reg [7:0] mailbox [0:255];
+    reg [7:0] control_ram [0:255];
     reg [8:0] length;
     reg queued,is_audio,discard;
     reg [8*SIZE-1:0] frame;
     reg [31:0] crc;
-    wire [7:0] current=is_audio ? frame[8*SIZE-1-:8] : mailbox[index[7:0]];
+    wire [7:0] current=is_audio ? frame[8*SIZE-1-:8] : control_ram[index[7:0]];
     wire [31:0] next;
     crc32_byte update(crc,current,next);
     assign writable=!queued;
     assign take=state==IDLE && audio_ready;
     wire allow=queued && !reserved && ticks_left>length+16'd25;
     always @(posedge clk) begin
-        if(write && writable && !discard) mailbox[length[7:0]]<=byte_in;
+        if(write && writable && !discard) control_ram[length[7:0]]<=byte_in;
         if(rst) begin
             valid<=0; state<=IDLE; queued<=0; length<=0; fault<=0;
             discard<=0; index<=0;
@@ -37,7 +38,8 @@ module mac_tx #(parameter SIZE=114) (
             valid<=0;
             fault<=write && !writable;
             if(write && writable) begin
-                if(discard || (length==255 && !last) || (last && length<59)) begin
+                if(discard) discard<=!last;
+                else if((length+9'd1>=max_body && !last) || length>=max_body || (last && length<59)) begin
                     length<=0;
                     discard<=!last;
                     fault<=1;

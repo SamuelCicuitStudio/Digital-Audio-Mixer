@@ -1,0 +1,496 @@
+{
+  "model": "synthetic scheduled sender and exact device-count feedback, 72 channels per direction",
+  "limits": "No real network timing, OS callback, converter clock, SRC quality or hardware soak. One second ideal timestamps. Fixed device window of 256, host ring varied.",
+  "seed": 45943,
+  "rates": {
+    "48000": {
+      "drift": [
+        {
+          "ppm": -100,
+          "seconds": 86400,
+          "free_running_samples": -414720,
+          "seconds_to_half_512": 53.333,
+          "paced_error_min_max": [
+            -5,
+            0
+          ],
+          "last_counter": 4146785280
+        },
+        {
+          "ppm": -50,
+          "seconds": 86400,
+          "free_running_samples": -207360,
+          "seconds_to_half_512": 106.667,
+          "paced_error_min_max": [
+            -3,
+            0
+          ],
+          "last_counter": 4146992640
+        },
+        {
+          "ppm": -10,
+          "seconds": 86400,
+          "free_running_samples": -41472,
+          "seconds_to_half_512": 533.333,
+          "paced_error_min_max": [
+            -1,
+            0
+          ],
+          "last_counter": 4147158528
+        },
+        {
+          "ppm": 10,
+          "seconds": 86400,
+          "free_running_samples": 41472,
+          "seconds_to_half_512": 533.333,
+          "paced_error_min_max": [
+            0,
+            1
+          ],
+          "last_counter": 4147241472
+        },
+        {
+          "ppm": 50,
+          "seconds": 86400,
+          "free_running_samples": 207360,
+          "seconds_to_half_512": 106.667,
+          "paced_error_min_max": [
+            0,
+            3
+          ],
+          "last_counter": 4147407360
+        },
+        {
+          "ppm": 100,
+          "seconds": 86400,
+          "free_running_samples": 414720,
+          "seconds_to_half_512": 53.333,
+          "paced_error_min_max": [
+            0,
+            5
+          ],
+          "last_counter": 4147614720
+        }
+      ],
+      "jitter": [
+        {
+          "host_frames": 32,
+          "host_bytes_one_way": 9216,
+          "host_ms": 0.66667,
+          "transmit_lead_samples": 16,
+          "late": 220,
+          "outside_256": 0,
+          "simulated_frames": 32768
+        },
+        {
+          "host_frames": 64,
+          "host_bytes_one_way": 18432,
+          "host_ms": 1.33333,
+          "transmit_lead_samples": 32,
+          "late": 69,
+          "outside_256": 0,
+          "simulated_frames": 32768
+        },
+        {
+          "host_frames": 128,
+          "host_bytes_one_way": 36864,
+          "host_ms": 2.66667,
+          "transmit_lead_samples": 64,
+          "late": 0,
+          "outside_256": 0,
+          "simulated_frames": 32768
+        },
+        {
+          "host_frames": 256,
+          "host_bytes_one_way": 73728,
+          "host_ms": 5.33333,
+          "transmit_lead_samples": 128,
+          "late": 0,
+          "outside_256": 0,
+          "simulated_frames": 32768
+        },
+        {
+          "host_frames": 512,
+          "host_bytes_one_way": 147456,
+          "host_ms": 10.66667,
+          "transmit_lead_samples": 192,
+          "late": 0,
+          "outside_256": 0,
+          "simulated_frames": 32768
+        },
+        {
+          "host_frames": 1024,
+          "host_bytes_one_way": 294912,
+          "host_ms": 21.33333,
+          "transmit_lead_samples": 192,
+          "late": 0,
+          "outside_256": 0,
+          "simulated_frames": 32768
+        }
+      ],
+      "peer": {
+        "parsed_and_played": 768,
+        "localhost_datagrams": 4096
+      },
+      "link_bps": {
+        "0": 132480000,
+        "38": 161664000,
+        "60": 178560000
+      },
+      "link_segments_by_leader": {
+        "0": [
+          0,
+          5
+        ],
+        "1": [
+          1,
+          4
+        ],
+        "2": [
+          2,
+          3
+        ],
+        "3": [
+          3,
+          2
+        ],
+        "4": [
+          4,
+          1
+        ],
+        "5": [
+          5,
+          0
+        ]
+      },
+      "network_per_direction_bps": 145152000,
+      "management_body_limit": 256
+    },
+    "96000": {
+      "drift": [
+        {
+          "ppm": -100,
+          "seconds": 86400,
+          "free_running_samples": -829440,
+          "seconds_to_half_512": 26.667,
+          "paced_error_min_max": [
+            -10,
+            0
+          ],
+          "last_counter": 8293570560
+        },
+        {
+          "ppm": -50,
+          "seconds": 86400,
+          "free_running_samples": -414720,
+          "seconds_to_half_512": 53.333,
+          "paced_error_min_max": [
+            -5,
+            0
+          ],
+          "last_counter": 8293985280
+        },
+        {
+          "ppm": -10,
+          "seconds": 86400,
+          "free_running_samples": -82944,
+          "seconds_to_half_512": 266.667,
+          "paced_error_min_max": [
+            -1,
+            0
+          ],
+          "last_counter": 8294317056
+        },
+        {
+          "ppm": 10,
+          "seconds": 86400,
+          "free_running_samples": 82944,
+          "seconds_to_half_512": 266.667,
+          "paced_error_min_max": [
+            0,
+            1
+          ],
+          "last_counter": 8294482944
+        },
+        {
+          "ppm": 50,
+          "seconds": 86400,
+          "free_running_samples": 414720,
+          "seconds_to_half_512": 53.333,
+          "paced_error_min_max": [
+            0,
+            5
+          ],
+          "last_counter": 8294814720
+        },
+        {
+          "ppm": 100,
+          "seconds": 86400,
+          "free_running_samples": 829440,
+          "seconds_to_half_512": 26.667,
+          "paced_error_min_max": [
+            0,
+            10
+          ],
+          "last_counter": 8295229440
+        }
+      ],
+      "jitter": [
+        {
+          "host_frames": 32,
+          "host_bytes_one_way": 9216,
+          "host_ms": 0.33333,
+          "transmit_lead_samples": 16,
+          "late": 688,
+          "outside_256": 0,
+          "simulated_frames": 32768
+        },
+        {
+          "host_frames": 64,
+          "host_bytes_one_way": 18432,
+          "host_ms": 0.66667,
+          "transmit_lead_samples": 32,
+          "late": 510,
+          "outside_256": 0,
+          "simulated_frames": 32768
+        },
+        {
+          "host_frames": 128,
+          "host_bytes_one_way": 36864,
+          "host_ms": 1.33333,
+          "transmit_lead_samples": 64,
+          "late": 162,
+          "outside_256": 0,
+          "simulated_frames": 32768
+        },
+        {
+          "host_frames": 256,
+          "host_bytes_one_way": 73728,
+          "host_ms": 2.66667,
+          "transmit_lead_samples": 128,
+          "late": 0,
+          "outside_256": 0,
+          "simulated_frames": 32768
+        },
+        {
+          "host_frames": 512,
+          "host_bytes_one_way": 147456,
+          "host_ms": 5.33333,
+          "transmit_lead_samples": 192,
+          "late": 0,
+          "outside_256": 0,
+          "simulated_frames": 32768
+        },
+        {
+          "host_frames": 1024,
+          "host_bytes_one_way": 294912,
+          "host_ms": 10.66667,
+          "transmit_lead_samples": 192,
+          "late": 0,
+          "outside_256": 0,
+          "simulated_frames": 32768
+        }
+      ],
+      "peer": {
+        "parsed_and_played": 768,
+        "localhost_datagrams": 4096
+      },
+      "link_bps": {
+        "0": 264960000,
+        "38": 323328000,
+        "60": 357120000
+      },
+      "link_segments_by_leader": {
+        "0": [
+          0,
+          5
+        ],
+        "1": [
+          1,
+          4
+        ],
+        "2": [
+          2,
+          3
+        ],
+        "3": [
+          3,
+          2
+        ],
+        "4": [
+          4,
+          1
+        ],
+        "5": [
+          5,
+          0
+        ]
+      },
+      "network_per_direction_bps": 290304000,
+      "management_body_limit": 256
+    },
+    "192000": {
+      "drift": [
+        {
+          "ppm": -100,
+          "seconds": 86400,
+          "free_running_samples": -1658880,
+          "seconds_to_half_512": 13.333,
+          "paced_error_min_max": [
+            -20,
+            0
+          ],
+          "last_counter": 16587141120
+        },
+        {
+          "ppm": -50,
+          "seconds": 86400,
+          "free_running_samples": -829440,
+          "seconds_to_half_512": 26.667,
+          "paced_error_min_max": [
+            -10,
+            0
+          ],
+          "last_counter": 16587970560
+        },
+        {
+          "ppm": -10,
+          "seconds": 86400,
+          "free_running_samples": -165888,
+          "seconds_to_half_512": 133.333,
+          "paced_error_min_max": [
+            -2,
+            0
+          ],
+          "last_counter": 16588634112
+        },
+        {
+          "ppm": 10,
+          "seconds": 86400,
+          "free_running_samples": 165888,
+          "seconds_to_half_512": 133.333,
+          "paced_error_min_max": [
+            0,
+            2
+          ],
+          "last_counter": 16588965888
+        },
+        {
+          "ppm": 50,
+          "seconds": 86400,
+          "free_running_samples": 829440,
+          "seconds_to_half_512": 26.667,
+          "paced_error_min_max": [
+            0,
+            10
+          ],
+          "last_counter": 16589629440
+        },
+        {
+          "ppm": 100,
+          "seconds": 86400,
+          "free_running_samples": 1658880,
+          "seconds_to_half_512": 13.333,
+          "paced_error_min_max": [
+            0,
+            20
+          ],
+          "last_counter": 16590458880
+        }
+      ],
+      "jitter": [
+        {
+          "host_frames": 32,
+          "host_bytes_one_way": 9216,
+          "host_ms": 0.16667,
+          "transmit_lead_samples": 16,
+          "late": 2650,
+          "outside_256": 0,
+          "simulated_frames": 32768
+        },
+        {
+          "host_frames": 64,
+          "host_bytes_one_way": 18432,
+          "host_ms": 0.33333,
+          "transmit_lead_samples": 32,
+          "late": 2343,
+          "outside_256": 0,
+          "simulated_frames": 32768
+        },
+        {
+          "host_frames": 128,
+          "host_bytes_one_way": 36864,
+          "host_ms": 0.66667,
+          "transmit_lead_samples": 64,
+          "late": 1742,
+          "outside_256": 0,
+          "simulated_frames": 32768
+        },
+        {
+          "host_frames": 256,
+          "host_bytes_one_way": 73728,
+          "host_ms": 1.33333,
+          "transmit_lead_samples": 128,
+          "late": 494,
+          "outside_256": 0,
+          "simulated_frames": 32768
+        },
+        {
+          "host_frames": 512,
+          "host_bytes_one_way": 147456,
+          "host_ms": 2.66667,
+          "transmit_lead_samples": 192,
+          "late": 0,
+          "outside_256": 0,
+          "simulated_frames": 32768
+        },
+        {
+          "host_frames": 1024,
+          "host_bytes_one_way": 294912,
+          "host_ms": 5.33333,
+          "transmit_lead_samples": 192,
+          "late": 0,
+          "outside_256": 0,
+          "simulated_frames": 32768
+        }
+      ],
+      "peer": {
+        "parsed_and_played": 768,
+        "localhost_datagrams": 4096
+      },
+      "link_bps": {
+        "0": 529920000,
+        "38": 646656000,
+        "60": 714240000
+      },
+      "link_segments_by_leader": {
+        "0": [
+          0,
+          5
+        ],
+        "1": [
+          1,
+          4
+        ],
+        "2": [
+          2,
+          3
+        ],
+        "3": [
+          3,
+          2
+        ],
+        "4": [
+          4,
+          1
+        ],
+        "5": [
+          5,
+          0
+        ]
+      },
+      "network_per_direction_bps": 580608000,
+      "management_body_limit": 80
+    }
+  }
+}

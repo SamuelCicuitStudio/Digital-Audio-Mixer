@@ -20,7 +20,7 @@ module tb_network;
     betty_network dut(clk,rst,tick,cursor,slack,48'h020000000001,48'h020000000002,
         32'hc0000201,32'hc0000202,32'd7,8'd1,capture,playback,valid,rv,data,tv,out,
         write,last,byte_in,available,consume,management,mgmt_last,head,missing,
-        rejected,high,bad,dropped,overruns,arrival,serve);
+        rejected,high,bad,dropped,overruns,arrival,serve,,,);
     task fail;
         begin
             $display("FAIL network clk=%0d frame=%0d byte=%0d out=%h expected=%h cursor=%0d queue=%0d lost=%0d reject=%0d bad=%0d drops=%0d tag=%h",

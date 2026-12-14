@@ -1,0 +1,90 @@
+{
+  "engine": "iverilog",
+  "matched_cases": {
+    "duplex": {
+      "result": "PASS duplex rates=3 channels=72 rx=24 tx=24 management=24 launch_index=160",
+      "vectors": {
+        "duplex.hex": "78d571bafb0c2f60f29f67ae6b2ca5e6dbfd156d7deca8ba0eec2501423a5d3f"
+      }
+    },
+    "jitter": {
+      "result": "PASS jitter samples=65536 words=4718592 occupancy=256 reordered=256 late=2 duplicate=1 rollover=1",
+      "vectors": {}
+    },
+    "linked": {
+      "result": "PASS linked units=2 rates=3 checked=18 clock=A pc=B local_usb=B remote_return=1",
+      "vectors": {
+        "linked.cfg": "4679518a8ef36753024ffd24b59e9a5790c9a75029349ef76026b501199ee4a2",
+        "linked.net": "2aea8141b0ecdbdaa97e7b3aae75c948fd0ad39df008559270865c9c99812dbd"
+      }
+    },
+    "network": {
+      "result": "PASS network inactive_management=1 capture=8 playout=7 loss=1 invalid=4 refused=3 stalled=12 high=4 launch=41",
+      "vectors": {
+        "network.arp": "6fe3ea260cdca745d82afe6043bca2106c89d27c8dd51aef6d8afcb02169c5cf",
+        "network.rx": "a04fa82185c91bcba822865d59d36f6aed37c272c0429be65047b81b2f8ea1f5",
+        "network.tx": "1415ddf2894d02c34a861ed750a291a13637663fe5ac0b832fcbbbb13f9ce181"
+      }
+    },
+    "priority": {
+      "result": "PASS priority audio=36 management=26 oversize=1 launch=160",
+      "vectors": {}
+    },
+    "system": {
+      "result": "PASS system frames=60 mono=12 bands=8 usb_to_network=1 sources=180 peak=616 outputs=14",
+      "vectors": {
+        "system.arp": "cb49bf44a3c5f73a667143b247ba6e450ee16c4af81060828cd2c88c799a7be9",
+        "system.cfg": "4679518a8ef36753024ffd24b59e9a5790c9a75029349ef76026b501199ee4a2",
+        "system.dac": "6bbeb4fadc423cc33b246c21390f563d1e598119a8dff76849a2221e3dce675a",
+        "system.net": "2aea8141b0ecdbdaa97e7b3aae75c948fd0ad39df008559270865c9c99812dbd"
+      }
+    }
+  },
+  "physical_tested": false,
+  "routed": false,
+  "sha256": {
+    "rtl/audio_interfaces/audio_bridge.v": "0f34fdf36dbcc8edfb38a569c39915bdcf6585c94c53e9b542d5c73e31b68652",
+    "rtl/audio_interfaces/serial_audio.v": "5e2eb081207c2d403ce159cd5f3b10191b6744c7bee632d794769cf3eb5b295b",
+    "rtl/betty_link/forwarding/link_path.v": "9967252f0613f368fd784e7ce7fe115b5b49185a71f98a93aa338e5bd648d288",
+    "rtl/betty_link/management/gateway.v": "5ace7d6db2841ea4e9c14b6d03f0b8f37e39389023f38c5a7971a769c8ad998a",
+    "rtl/betty_link/management/line_map.v": "e57f8eed39e4b3c82671780c6c504927cefeca223f5090620118ca5f4ac3e3e2",
+    "rtl/betty_link/management/map_lease.v": "779f1e8bf00d1be119b68356d3f8b7c73ff5cc11f3434912d3944cf935b29ed6",
+    "rtl/betty_link/management/system_group.v": "69eb26689180613c9b4682c5fb70c2d30dbed9483db7f0d368d778b9c1fc1174",
+    "rtl/betty_link/protocol/link_codec.v": "d3bc34ee676edc14f0b7e487406c122d3bc3299101285ea15a9d387971d0ce06",
+    "rtl/core/crc32_byte.v": "760d8f245c4d83fee7b94dd32269cc41d4869bb18370f3092e38a2eda06942b8",
+    "rtl/dsp/analysis/meter_bank.v": "4a46144032bdcf847dc9518cda0f5f44754b5d8a328f999d29f3aab7383f862a",
+    "rtl/dsp/analysis/peak_rms.v": "586665a26d52b05d3fa9d5db0279079c7a7d189979c2c97835710deeb9d9a7ec",
+    "rtl/dsp/arithmetic/round_sat.v": "d99a8812e7662f06b90f71e6d1adf960be3e07fd71f0b747192753f0612a4e9a",
+    "rtl/dsp/dynamics/linked_dynamics.v": "2116b744a26f795c8315174b953b5ce45f91253099e48166d75bda7d65578f17",
+    "rtl/dsp/dynamics/strip_bank.v": "516e2761301df7268391e56626be03adc0f31ecb4b05c20a6ba4391394580a11",
+    "rtl/dsp/dynamics/strip_output.v": "8e0a1eb7d70275518c59dbb1be29502fbc3de73cd33d888f49d91700e82af7ae",
+    "rtl/dsp/filters/filter_dot.v": "d676ef64e3c31c711da84a8b1b03c6c0fa31225356708bebafcd9bc20707e5b4",
+    "rtl/dsp/filters/strip_eq.v": "72c85fbc9e9061b5256d0daa296667fd602dd73cdd38b06dd8410f535117e4f6",
+    "rtl/ethernet/mac_rx.v": "690ebcbc3aa6b7a06944bbac7c41f416b69b27d173d6101d259a1aba0266919e",
+    "rtl/ethernet/mac_tx.v": "c5738a6392cb7f98c3b70e529f6c10a2c4ba6b134bbb7702507854c0fbc04c3d",
+    "rtl/ethernet/pcm_packet.v": "844727694ec6cb0e6a4ed02f2f4cfe9f15f3b2c754a129845d82684e3159f5b3",
+    "rtl/ethernet/playout.v": "9ae61a5bedcc0b01a8f523a454057265349ae18d5efee62f8d797b54f3c36089",
+    "rtl/mixer/bus_mac.v": "9467b891ae9c860c91ae5b96ed56cb29699f18ea236fd4e2b522230581499e28",
+    "rtl/mixer/system_mixer.v": "1326d61818f7267c6e6ab61851f5a139a87edceed4bb0d461b5eb8a36d9a4aa5",
+    "rtl/routing/route_table.v": "e61ac1e8c5d11cbf2a0557a7d026ff90bc8c4b164755b07cb0376f264cfef3e2",
+    "rtl/synchronization/frame_fifo.v": "e8c553434dbb4693409a5a5e27f0e463e95df79d3270953d35478dbb45e17dc5",
+    "rtl/synchronization/link_stamps.v": "f7586e492e541e739e9fdaa490cbcb67883f9e657750d8f8a8aca06b2f88c496",
+    "rtl/synchronization/link_sync.v": "f106007a4f8fac5e56e92155c90f2875058c722495063952f80598a74a8aa9c1",
+    "rtl/top/betty_fabric.v": "6bea202a686b7503159d50e007fdc4e17b29928406f804db826dbecbf5caca21",
+    "rtl/top/betty_network.v": "7f6a013da3f9863648d58a2f97db2b0fcfbb266112cdc29b0bff28d859672f61",
+    "rtl/top/betty_strip.v": "9ba742e45226ff21894de7cbcdfb5e0282698ddf740f33da76ab56625f2c3a18",
+    "rtl/top/betty_system.v": "b91533ad4853eaf6aed70a6f1fa8eeb6e2f61e8cc1ea202d685203bb0f916bd4",
+    "simulation/duplex.f": "8ed4688c7e184d0e5279a5104096ed0a08b76d2f5cfb99c43c90b88f71dad7ce",
+    "simulation/jitter.f": "fc97c3bcbf294af238bdc815992b719aeff98af4030cf43bf88bed6d74da5c44",
+    "simulation/linked.f": "9c100b409dd3fbab3ed8c30a894126c412c2b1246a5e596a5574c22732bd8747",
+    "simulation/network.f": "7a9a2f203fef52823593360c43d2fd74d47e54d88b125837227e8d7d7215fe3a",
+    "simulation/priority.f": "ca1294b79981888c01a9b796e3756ccf862146a908558bc667c14138cf8c485d",
+    "simulation/system.f": "0fb3f8be00a696ecf247f032e75c339c9ed01f2fb0d8acf2b6790f301ca60c4b",
+    "simulation/system/tb_duplex.v": "a63960b828ddddd6ff6b34ada78c66aaf4828ac0d56692d1499c1e5de018958b",
+    "simulation/system/tb_linked.v": "94413476f8b99d2b5e4af97f12a7bc873cdf109ad2825e28a246f5e7ddb6468b",
+    "simulation/system/tb_network.v": "43ed01fff58b99bccf8f8b212c4ff4a99f84de28bd1f4b8c0afe43de7b4d384d",
+    "simulation/system/tb_system.v": "df513186e62baf756d6aa73b038809bdf6b9e23bd15cc7cb00e11a25b811e263",
+    "simulation/unit/tb_jitter.v": "5d2103e45d8bd3a35fe54af382c3ea7a38667c87947fe1a1d84a2995a244cf87",
+    "simulation/unit/tb_priority.v": "36b34d416d9a82b19a07781753f5a92455c18ef164e76efce0c1562c00cfc5fc"
+  }
+}

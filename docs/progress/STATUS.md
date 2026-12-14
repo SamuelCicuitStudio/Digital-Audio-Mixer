@@ -2,13 +2,13 @@
 
 [Overview](../../README.md) · [Handbook](../README.md) · [Roadmap](../ROADMAP.md) · [Development log](SESSION-LOG.md)
 
-**14 December 2026 · [S027H](SESSION-LOG.md#s027h) · Signal metering**
+**14 December 2026 · [S027I](SESSION-LOG.md#s027i) · PC playback and management**
 
 [![BETTY with one Wi-Fi connection and fixed Main outputs](../../mechanical/fit-view.png)](../../mechanical/README.md)
 
 ## Current engineering milestone
 
-[Engineering audit](../../fpga/docs/FPGA-ENGINEERING-AUDIT.md) · [Prioritized issues](../../fpga/docs/FPGA-CONCERNS-TRACKER.md). The fresh baseline passed 29 benches. [Eight targeted Icarus benches](../../fpga/reports/audit/repairs.json) now pass with the interrupted-load and route-map fixes. A digital guard coordinates direction changes with the future MCU. The [50-point meter](../../fpga/docs/INTEGRATION-INTERFACE.md#meter-readout) passed the integration checks. Physical behavior and revised timing remain open.
+[Engineering audit](../../fpga/docs/FPGA-ENGINEERING-AUDIT.md) · [Prioritized issues](../../fpga/docs/FPGA-CONCERNS-TRACKER.md). The fresh baseline passed 29 benches. [Eight targeted Icarus benches](../../fpga/reports/audit/repairs.json) now pass with the interrupted-load and route-map fixes. A digital guard coordinates direction changes with the future MCU. The [PC contract](../../fpga/docs/FPGA-INTERFACES.md#computer-audio-contract) documents the 256-sample playback window. The [50-point meter](../../fpga/docs/INTEGRATION-INTERFACE.md#meter-readout) passed the integration checks. Physical behavior and revised timing remain open.
 
 [Phase 6 · Computer Ethernet audio](../../fpga/docs/PHASE-6-RESULTS.md). Two HDL simulators verified 72-channel duplex traffic and management at three rates. A Python UDP peer ran on local loopback.
 

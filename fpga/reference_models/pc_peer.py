@@ -9,6 +9,7 @@ from dataclasses import dataclass
 HEADER = struct.Struct(">2sBBIIQBBH")
 RATES = (48000, 96000, 192000)
 MASK = 0xFFFFFFFF
+TIME_MASK = (1 << 64) - 1
 
 
 @dataclass(frozen=True)
@@ -82,6 +83,8 @@ def pattern(stream, seq, rate, channels):
 
 class Playout:
     def __init__(self, rate, channels, start, depth=4):
+        if not 1 <= depth <= 1024 or not 0 <= start <= TIME_MASK:
+            raise ValueError("Invalid playout window")
         self.queue = {}
         self.rate = rate
         self.channels = channels
@@ -102,7 +105,8 @@ class Playout:
             )
             != (2, 7, self.rate, self.channels, self.channels, key & MASK)
             or key in self.queue
-            or not self.cursor <= key < self.cursor + self.depth
+            or not 0 <= key <= TIME_MASK
+            or (key - self.cursor) & TIME_MASK >= self.depth
         ):
             self.refused += 1
             return False
@@ -112,7 +116,7 @@ class Playout:
 
     def play(self):
         pcm = self.queue.pop(self.cursor, None)
-        self.cursor += 1
+        self.cursor = (self.cursor + 1) & TIME_MASK
         if pcm is None:
             self.lost += 1
             return (0,) * self.channels

@@ -2,7 +2,7 @@
 `timescale 1ns/1ps
 // A fixed-width duplex profile. Reset when changing addressing, profile or
 // generation. sample is the next playout ID and advances after tick.
-module betty_network #(parameter N=12) (
+module betty_network #(parameter N=12, AW=2) (
     input wire clk,rst,tick,
     input wire [63:0] sample,
     input wire [15:0] ticks_left,
@@ -23,9 +23,11 @@ module betty_network #(parameter N=12) (
     output wire management,mgmt_last,
     output wire [7:0] mgmt_head,
     output wire [31:0] missing,rejected,
-    output wire [2:0] high,
+    output wire [AW:0] high,
     output reg [31:0] malformed,dropped,overruns,arrival,
-    input wire serve
+    input wire serve,
+    output wire [AW:0] level,
+    output wire [31:0] late,duplicate
 );
     localparam SIZE=66+4*N;
     wire take,ready,busy,overrun,fault,refused,audio,bad;
@@ -36,11 +38,15 @@ module betty_network #(parameter N=12) (
     reg prev;
     pcm_packet #(N) tx(clk,rst || !serve,tick && serve,device_mac,peer_mac,device_ip,peer_ip,generation,rate,
         sample,capture,take,frame,ready,busy,overrun);
-    mac_tx #(SIZE) send(clk,rst,ready && serve,busy || (tick && serve),frame,ticks_left,write,last,mgmt_byte,
+    // 72 words at 192 kHz leave about 113 cycles after the audio IFG.
+    // An 80-byte body plus overhead fits. Reject larger writes without
+    // holding the one-frame queue forever. Profiles are fixed at startup.
+    wire [8:0] max_body=rate==2 && N==72 ? 9'd80 : 9'd256;
+    mac_tx #(SIZE) send(clk,rst,ready && serve,busy || (tick && serve),frame,ticks_left,write,last,max_body,mgmt_byte,
         writable,take,tx_valid,tx_data,fault);
     mac_rx #(N) receive(clk,rst,rx_valid,rx_data,device_mac,peer_mac,device_ip,peer_ip,
         generation,rate,consume,management,mgmt_last,mgmt_head,audio,bad,refused,tag,pcm);
-    playout #(N) queue(clk,rst || !serve,tick,sample,audio && serve,tag,pcm,playback,valid,missing,rejected,high);
+    playout #(N,AW) queue(clk,rst || !serve,tick,sample,audio && serve,tag,pcm,playback,valid,missing,rejected,high,level,late,duplicate);
     always @(posedge clk) begin
         if(rst) begin
             prev<=0; clock_count<=0; malformed<=0; dropped<=0; overruns<=0;

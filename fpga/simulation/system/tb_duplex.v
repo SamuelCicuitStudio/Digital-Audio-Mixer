@@ -18,7 +18,7 @@ module tb_duplex;
     betty_network #(72) dut(clk,rst,tick,cursor,slack,48'h020000000001,48'h020000000002,
         32'hc0000201,32'hc0000202,32'd7,rate,capture,playback,valid,rv,data,tv,out,
         write,last,byte_in,available,1'b0,management,mgmt_last,head,missing,
-        rejected,high,bad,dropped,overruns,arrival,1'b1);
+        rejected,high,bad,dropped,overruns,arrival,1'b1,,,);
     task fail;
         begin
             $display("FAIL duplex rate=%0d n=%d t=%d a=%d b=%d data=%h valid=%b bad=%d lost=%d refused=%d",rate,n,t,a,b,out,valid,bad,missing,rejected);

@@ -379,3 +379,11 @@ Fixed interrupted source loads and invalid first-scene dimensions. Added busy an
 **14 December 2026 — Signal metering**
 
 Measured 250 clocks for a parallel observer scanning 50 taps. Eight targeted Icarus benches including the integrated and linked systems passed. The [readout protocol](../../fpga/docs/INTEGRATION-INTERFACE.md#meter-readout) distinguishes instantaneous gain from windowed peaks and mean square. The control model converts levels for display. Revised implementation timing and physical acquisition remain untested.
+
+## S027I
+
+**14 December 2026 — Timestamped PC queue and bounded management**
+
+The [integrated NETWORK profile](../../fpga/docs/FPGA-INTERFACES.md#computer-audio-contract) now accepts 256 device timestamps and exposes fill, peak, late and duplicate counts. Icarus checked 4,718,592 channel words through rollover. A stress test reproduced a stuck management sender at 192 kHz. Rejecting oversize bodies restored progress with audio launch unchanged. [Six Icarus checks](../../fpga/reports/audit/network.json) and 34 Python tests passed. [Host simulations](../../fpga/reports/audit/host-model.json) compare ring sizes and drift. Local UDP has no physical PHY or driver coverage.
+
+**Next** — Combine all six complete mixers and investigate the timing cost of the integrated changes.
