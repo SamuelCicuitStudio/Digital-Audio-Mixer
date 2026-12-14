@@ -581,3 +581,9 @@ The [second MAP](../../fpga/docs/FPGA-RESOURCE-BUDGET.md#map-comparison-of-the-t
 **14 December 2026 — Parallel output timing trial**
 
 The [Main observer](../../fpga/experiments/main_pair/README.md#parallel-timing-experiment) ran alongside the full-system test without changing its DAC signals. Icarus and Verilator agreed on 60 original frames, 57 stereo results, 54 delayed publications and three mute observations. The fixed-point replay passed. The study costs one additional sample tick. [B31](../../fpga/docs/FPGA-ENGINEERING-AUDIT.md#b31) tracks the separate group summation, transport and single-owner problem.
+
+## S030U
+
+**14 December 2026 — Linked input access and group sum study**
+
+[The linked preview](../../control-ui/README.md#try-a-linked-stage) fits whole strips beside the master and jumps to a named input across devices. The updated landscape tests passed. An isolated [group sum](../../fpga/experiments/main_pair/README.md#collecting-one-group-main) matched 1,008 rational stereo results in two simulators. The proposed packet layout preserved raw slots in a Python study. B31 stays open. The integrated hardware and running ISE job are unchanged.

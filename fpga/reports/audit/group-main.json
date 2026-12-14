@@ -1,0 +1,87 @@
+{
+  "scope": "Python record and rational model, isolated RTL sum only. No integrated, timing or physical validation.",
+  "group_sizes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "owner_positions": 21,
+  "profiles": [
+    "all positive",
+    "all negative",
+    "cancellation",
+    "ties",
+    "sparse",
+    "random"
+  ],
+  "record_bytes": 325,
+  "preserved_raw_slots": 72,
+  "bits_per_local_sum": 45,
+  "bits_per_group_sum": 48,
+  "max_abs_local": 13194139533312,
+  "max_abs_group": 79164837199872,
+  "fraction_bits": 38,
+  "separate_pcm24_clip_example": {
+    "partial_pcm_units": [
+      12000000,
+      -11999000
+    ],
+    "correct": 1000,
+    "clipped_first": -1
+  },
+  "sides_changed_by_premature_round_or_clip": 568,
+  "sides_compared": 2016,
+  "stereo_frames": 1008,
+  "directed_hops": 3360,
+  "slot_checks": 241920,
+  "rejected": [
+    "legacy receiver",
+    "legacy sender",
+    "corrupt owner byte",
+    "reserved bit with valid CRC",
+    "missing unit",
+    "wrong branch",
+    "malformed length",
+    "epoch",
+    "sample",
+    "map",
+    "PA",
+    "scene"
+  ],
+  "sha256": {
+    "experiments/main_pair/group.py": "07ab35fd6a4fc31a4dad22e990b540fbd1e5858be45b067b152ef0e9823b7512",
+    "reference_models/link.py": "8c01412fbdbc92eb0cd936ef37210f3cbc5b875556cfcc9e1f938b6a7e8c70f0",
+    "rtl/dsp/arithmetic/round_sat.v": "d99a8812e7662f06b90f71e6d1adf960be3e07fd71f0b747192753f0612a4e9a",
+    "experiments/main_pair/group_sum.v": "a239c6217566f8378432ecd78a15f1fe17d85587417a9b8517febe4c9521e239",
+    "experiments/main_pair/tb_group_sum.v": "452f2fe5ba9b62821bb6a8a809467a94df28490f8b80dcc704261e21dfb8abfd",
+    "experiments/main_pair/group.sh": "53905e0dff5c2c8c28f33064f5d11478954a6796e5c3345bd4d18e5d338c7713"
+  },
+  "isolated_rtl": {
+    "tools": [
+      "Icarus Verilog version 12.0 (stable) ()",
+      "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+      "Yosys 0.33 (git sha1 2584903a060)"
+    ],
+    "input_sha256": "f344910e60b7ed4363077334c166407a5b53a6389ce064aae8c342afdb025558",
+    "trace_sha256": "14780ac87d9849a4b58edc15475200f074007608c3f7d7d081d02d7e904da2c3",
+    "matched_pairs_per_simulator": 1008,
+    "cancellations_per_simulator": 9,
+    "clocks_from_start": 7,
+    "yosys_xc7_cells": {
+      "CARRY4": 53,
+      "FDRE": 153,
+      "INV": 5,
+      "LUT1": 2,
+      "LUT2": 216,
+      "LUT3": 7,
+      "LUT4": 8,
+      "LUT5": 21,
+      "LUT6": 74,
+      "MUXF7": 4,
+      "MUXF8": 2
+    }
+  }
+}

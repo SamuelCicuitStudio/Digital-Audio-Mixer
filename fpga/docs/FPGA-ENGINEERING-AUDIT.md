@@ -376,7 +376,7 @@ The [linked mixer requirement](../../docs/architecture/LINKED-MIXERS.md#one-cons
 - Compare aligned stereo contributions from each box with sending independently processed sources. Allocate headroom before summing, a common frame identifier and clock, a unique owner for final dynamics, and a transport budget for Main-only monitoring. Avoid mixing a source twice during reconfiguration.
 - Exercise asymmetric patches, equal socket numbers, 72 inputs, antiphase, silent boxes, clock loss, missing members, delayed packets, PA failover, PC movement and staggered commits. Require independent inhibition for output reassignment. Check gain and propagation delay against a reference for every output.
 - Effort L · Depends on LINK capacity, the [Main pair](../experiments/main_pair/README.md), scene coordination and routed timing.
-- Missing implementation · The browser verifies a common control model. The stereo experiment verifies arithmetic in isolation. Neither proves a complete group audio path.
+- Missing implementation · The browser verifies a common control model. The [group sum trial](../experiments/main_pair/README.md#collecting-one-group-main) fits a proposed packet layout in Python and verifies the final stereo addition in isolation. Neither proves a complete group audio path.
 
 ### B30
 

@@ -49,3 +49,26 @@ python3 experiments/main_pair/pipeline.py build/main-pair build/main-pair/parall
 ```
 
 This test uses a parallel observation destination. The original serial DAC still carries the original words. The experiment does not prove a modified converter path, recovery after mute, atomic reconfiguration, multi-box partial sums, combined resource use or timing closure. Real integration needs an output validity fence through reset, bypass and group epoch changes. Decide whether the AUX paths also need a matching delay before enabling any output stage.
+
+## Collecting one group Main
+
+[Results](../../reports/audit/group-main.json) · [Arithmetic and packet model](group.py) · [Isolated final adder](group_sum.v) · [Bench](tb_group_sum.v)
+
+A single engine would need 156 jobs to pan 72 sources to L/R and preserve twelve empty rows. The installed schedule holds 86. Instead, each box could make two partial sums **after local input processing and pan, before clipping or Main processing**. With 12 local sources and twelve empty rows that costs up to 36 jobs on each box. This estimate excludes other sends, returns, effects and fades. The existing bus output already rounds, so use a wide tap or an independent MAC. Two boxes contributing +12,000,000 and −11,999,000 PCM units should leave +1,000. Clipping each box to PCM24 first leaves −1.
+
+For one signed PCM24 word and one signed Q3.15 coefficient per side, a product has 38 fractional bits and magnitude at most 2⁴⁰. A signed 45-bit partial holds twelve such products. Signed 48-bit totals hold six partials. These bounds exclude additional sources, crossfade factors and extra gain. Keep the totals wide if the final stage needs headroom before limiting. The trial rounds once to PCM24 at its exit and reports saturation.
+
+The Python study assigns a test version of 2 to a copy of the 325-byte record. The 72 low padding bytes, in slot order, carry an owner byte, a two-byte scene number, six zero bits, six presence bits and twelve signed 45-bit sums ordered by unit and then L/R. Fields run most significant bit first. Recompute CRC over the changed body. Both codecs reject the other version. **This is a sizing experiment.** The actual [protocol](../../docs/BETTY-LINK-PROTOCOL.md) still requires zero padding. The model checks matching epoch, sample, map, scene, owner and branch positions. It walks both branches toward the chosen owner for a single logical sample at a time. No elapsed clocks, buffering, authority transfer or hardware forwarding were simulated by the packet model.
+
+One through six boxes and all 21 owner placements produced 1,008 stereo results. The model recovered every raw slot in 3,360 hop records, rejected twelve negative cases and matched a flattened rational sum on both sides. Early rounding or clipping changed 568 of 2,016 side results on these deliberately extreme vectors. This is a sensitivity test, not an expected field error rate.
+
+Icarus and Verilator checked the isolated adder against those same vectors. After start it consumes six ordered positions, then emits one valid pulse on cycle seven. Missing, extra or nonzero absent entries, invalid sizes, permission loss, overlapping start and reset caused nine cancellations. Upstream must check the order, bounds and tags and hold permission. Yosys mapped the adder alone to 328 LUTs, 153 flip-flops and 53 CARRY4s without DSP or block RAM. Verilator reports three signed width extensions in the existing rounder. The result excludes I/O, MAC, clocking, buffers, codecs and Main effects. No placement or timing result exists for the adder.
+
+Run from `fpga/` in a Linux environment with Python 3.10+, Icarus, Verilator and Yosys.
+
+```sh
+bash experiments/main_pair/group.sh
+cat build/group-main/group-main.json
+```
+
+Remaining work includes sample alignment across branches, simultaneous membership and scene changes, handling late records, preserving the stereo image during failover, a single final processor, PHONES distribution and a physically inhibited handoff between PA outputs. A working group mix still needs a full-system test.
