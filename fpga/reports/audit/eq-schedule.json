@@ -1,0 +1,238 @@
+{
+  "scope": "Temporary EQ sequencer and mixer schedule experiments. Mono checks wet PCM and dynamics. System uses unity DSP and the original two-scene route test. No ISE timing, physical clock or change to live RTL.",
+  "versions": [
+    "Icarus Verilog version 12.0 (stable) ()",
+    "Yosys 0.33 (git sha1 2584903a060)"
+  ],
+  "cases": [
+    {
+      "max_bells": 8,
+      "mono_active_bells": 8,
+      "wet_capture_phase": 230,
+      "strip_cycles": 199,
+      "steady_cycles": 432,
+      "peak_cycles": 616,
+      "margin_192k": 35,
+      "bench_records": [
+        "PASS mono channels=12 bands=8 active=8 rates=3 samples=3456 live_edits=12 isolated=1 clocks=199",
+        "SYSTEM rate=48000 slots=2604 peak=616 margin=1988",
+        "SYSTEM rate=96000 slots=1302 peak=616 margin=686",
+        "SYSTEM rate=192000 slots=651 peak=616 margin=35",
+        "PASS system frames=60 mono=12 bands=8 usb_to_network=1 sources=180 peak=616 outputs=14"
+      ],
+      "fixture": {
+        "mono.cfg": "5228511bfd93f280ddafa8e1ffe33e8f71090d7bdad12016214c4de9c32d7966",
+        "mono.gain": "ab9778b7b12de45b6d27acdea5a2184410e46b52dbfcf9f02755664270be4e94",
+        "mono.in": "f3ddeb9406fa6626e5232ebe0f03f666fd36d2caaa41af5f3636250adfea3be0",
+        "mono.out": "139adffab3f43cc86c11b897d93e08c3a5c1c9316b2593ebd45fb29161de5026",
+        "strip_eq.v": "72c85fbc9e9061b5256d0daa296667fd602dd73cdd38b06dd8410f535117e4f6",
+        "system.arp": "cb49bf44a3c5f73a667143b247ba6e450ee16c4af81060828cd2c88c799a7be9",
+        "system.cfg": "4679518a8ef36753024ffd24b59e9a5790c9a75029349ef76026b501199ee4a2",
+        "system.dac": "6bbeb4fadc423cc33b246c21390f563d1e598119a8dff76849a2221e3dce675a",
+        "system.net": "2aea8141b0ecdbdaa97e7b3aae75c948fd0ad39df008559270865c9c99812dbd",
+        "system_mixer.v": "1326d61818f7267c6e6ab61851f5a139a87edceed4bb0d461b5eb8a36d9a4aa5",
+        "tb_mono.v": "717b772de37c386c72ea9d30be29fc4a9d136ff3b518277222b6334b74af25dc",
+        "tb_system.v": "df513186e62baf756d6aa73b038809bdf6b9e23bd15cc7cb00e11a25b811e263"
+      }
+    },
+    {
+      "max_bells": 8,
+      "mono_active_bells": 8,
+      "wet_capture_phase": 206,
+      "strip_cycles": 199,
+      "steady_cycles": 408,
+      "peak_cycles": 592,
+      "margin_192k": 59,
+      "bench_records": [
+        "PASS mono channels=12 bands=8 active=8 rates=3 samples=3456 live_edits=12 isolated=1 clocks=199",
+        "SYSTEM rate=48000 slots=2604 peak=592 margin=2012",
+        "SYSTEM rate=96000 slots=1302 peak=592 margin=710",
+        "SYSTEM rate=192000 slots=651 peak=592 margin=59",
+        "PASS system frames=60 mono=12 bands=8 usb_to_network=1 sources=180 peak=592 outputs=14"
+      ],
+      "fixture": {
+        "mono.cfg": "5228511bfd93f280ddafa8e1ffe33e8f71090d7bdad12016214c4de9c32d7966",
+        "mono.gain": "ab9778b7b12de45b6d27acdea5a2184410e46b52dbfcf9f02755664270be4e94",
+        "mono.in": "f3ddeb9406fa6626e5232ebe0f03f666fd36d2caaa41af5f3636250adfea3be0",
+        "mono.out": "139adffab3f43cc86c11b897d93e08c3a5c1c9316b2593ebd45fb29161de5026",
+        "strip_eq.v": "72c85fbc9e9061b5256d0daa296667fd602dd73cdd38b06dd8410f535117e4f6",
+        "system.arp": "cb49bf44a3c5f73a667143b247ba6e450ee16c4af81060828cd2c88c799a7be9",
+        "system.cfg": "4679518a8ef36753024ffd24b59e9a5790c9a75029349ef76026b501199ee4a2",
+        "system.dac": "6bbeb4fadc423cc33b246c21390f563d1e598119a8dff76849a2221e3dce675a",
+        "system.net": "2aea8141b0ecdbdaa97e7b3aae75c948fd0ad39df008559270865c9c99812dbd",
+        "system_mixer.v": "d35aebced500450d22a940a8c23b7321f915f2e91191674138025c13bef518e8",
+        "tb_mono.v": "717b772de37c386c72ea9d30be29fc4a9d136ff3b518277222b6334b74af25dc",
+        "tb_system.v": "b48dcea5095b44ec5d9fb783fadd507189d32e98c8569309b0a700444c5421c8"
+      }
+    },
+    {
+      "max_bells": 8,
+      "mono_active_bells": 6,
+      "wet_capture_phase": 230,
+      "strip_cycles": 199,
+      "steady_cycles": 432,
+      "peak_cycles": 616,
+      "margin_192k": 35,
+      "bench_records": [
+        "PASS mono channels=12 bands=8 active=6 rates=3 samples=3456 live_edits=12 isolated=1 clocks=199",
+        "SYSTEM rate=48000 slots=2604 peak=616 margin=1988",
+        "SYSTEM rate=96000 slots=1302 peak=616 margin=686",
+        "SYSTEM rate=192000 slots=651 peak=616 margin=35",
+        "PASS system frames=60 mono=12 bands=8 usb_to_network=1 sources=180 peak=616 outputs=14"
+      ],
+      "fixture": {
+        "mono.cfg": "1775a9d31361d95357e1b3cfa8adfa5bd32014c2460bdd7a7cad1b7d04468385",
+        "mono.gain": "46865cfb61a85fe7bcd6ca1314b7ba5356c0dd4c5223621dfc58c09fe59b274a",
+        "mono.in": "f3ddeb9406fa6626e5232ebe0f03f666fd36d2caaa41af5f3636250adfea3be0",
+        "mono.out": "1d7b2448b94ae12e7f139c2003ca89120422de2b706c9f2fb2c5cbdb9663db7f",
+        "strip_eq.v": "72c85fbc9e9061b5256d0daa296667fd602dd73cdd38b06dd8410f535117e4f6",
+        "system.arp": "cb49bf44a3c5f73a667143b247ba6e450ee16c4af81060828cd2c88c799a7be9",
+        "system.cfg": "4679518a8ef36753024ffd24b59e9a5790c9a75029349ef76026b501199ee4a2",
+        "system.dac": "6bbeb4fadc423cc33b246c21390f563d1e598119a8dff76849a2221e3dce675a",
+        "system.net": "2aea8141b0ecdbdaa97e7b3aae75c948fd0ad39df008559270865c9c99812dbd",
+        "system_mixer.v": "1326d61818f7267c6e6ab61851f5a139a87edceed4bb0d461b5eb8a36d9a4aa5",
+        "tb_mono.v": "64b203eb45043b192370770d86b8a56feea30b33e5f76afd2b526c2ab922edf0",
+        "tb_system.v": "df513186e62baf756d6aa73b038809bdf6b9e23bd15cc7cb00e11a25b811e263"
+      }
+    },
+    {
+      "max_bells": 6,
+      "mono_active_bells": 6,
+      "wet_capture_phase": 230,
+      "strip_cycles": 175,
+      "steady_cycles": 432,
+      "peak_cycles": 616,
+      "margin_192k": 35,
+      "bench_records": [
+        "PASS mono channels=12 bands=6 active=6 rates=3 samples=3456 live_edits=12 isolated=1 clocks=175",
+        "SYSTEM rate=48000 slots=2604 peak=616 margin=1988",
+        "SYSTEM rate=96000 slots=1302 peak=616 margin=686",
+        "SYSTEM rate=192000 slots=651 peak=616 margin=35",
+        "PASS system frames=60 mono=12 bands=6 usb_to_network=1 sources=180 peak=616 outputs=14"
+      ],
+      "fixture": {
+        "mono.cfg": "1775a9d31361d95357e1b3cfa8adfa5bd32014c2460bdd7a7cad1b7d04468385",
+        "mono.gain": "46865cfb61a85fe7bcd6ca1314b7ba5356c0dd4c5223621dfc58c09fe59b274a",
+        "mono.in": "f3ddeb9406fa6626e5232ebe0f03f666fd36d2caaa41af5f3636250adfea3be0",
+        "mono.out": "1d7b2448b94ae12e7f139c2003ca89120422de2b706c9f2fb2c5cbdb9663db7f",
+        "strip_eq.v": "57a458a41ccf6aae2e819f6ae7b81cf535a9746eef9d5e0cba6ed75d3c4bdafa",
+        "system.arp": "cb49bf44a3c5f73a667143b247ba6e450ee16c4af81060828cd2c88c799a7be9",
+        "system.cfg": "4679518a8ef36753024ffd24b59e9a5790c9a75029349ef76026b501199ee4a2",
+        "system.dac": "6bbeb4fadc423cc33b246c21390f563d1e598119a8dff76849a2221e3dce675a",
+        "system.net": "2aea8141b0ecdbdaa97e7b3aae75c948fd0ad39df008559270865c9c99812dbd",
+        "system_mixer.v": "1326d61818f7267c6e6ab61851f5a139a87edceed4bb0d461b5eb8a36d9a4aa5",
+        "tb_mono.v": "fa88ec9e8394aac948601bc7ab53a54c4c4a44c1ce24746849a4d3129c510ccf",
+        "tb_system.v": "c56f1174b3ebc12b0abeac4a4150477b478d4c878de44dbad27240039b3aea97"
+      }
+    },
+    {
+      "max_bells": 6,
+      "mono_active_bells": 6,
+      "wet_capture_phase": 190,
+      "strip_cycles": 175,
+      "steady_cycles": 392,
+      "peak_cycles": 576,
+      "margin_192k": 75,
+      "bench_records": [
+        "PASS mono channels=12 bands=6 active=6 rates=3 samples=3456 live_edits=12 isolated=1 clocks=175",
+        "SYSTEM rate=48000 slots=2604 peak=576 margin=2028",
+        "SYSTEM rate=96000 slots=1302 peak=576 margin=726",
+        "SYSTEM rate=192000 slots=651 peak=576 margin=75",
+        "PASS system frames=60 mono=12 bands=6 usb_to_network=1 sources=180 peak=576 outputs=14"
+      ],
+      "fixture": {
+        "mono.cfg": "1775a9d31361d95357e1b3cfa8adfa5bd32014c2460bdd7a7cad1b7d04468385",
+        "mono.gain": "46865cfb61a85fe7bcd6ca1314b7ba5356c0dd4c5223621dfc58c09fe59b274a",
+        "mono.in": "f3ddeb9406fa6626e5232ebe0f03f666fd36d2caaa41af5f3636250adfea3be0",
+        "mono.out": "1d7b2448b94ae12e7f139c2003ca89120422de2b706c9f2fb2c5cbdb9663db7f",
+        "strip_eq.v": "57a458a41ccf6aae2e819f6ae7b81cf535a9746eef9d5e0cba6ed75d3c4bdafa",
+        "system.arp": "cb49bf44a3c5f73a667143b247ba6e450ee16c4af81060828cd2c88c799a7be9",
+        "system.cfg": "4679518a8ef36753024ffd24b59e9a5790c9a75029349ef76026b501199ee4a2",
+        "system.dac": "6bbeb4fadc423cc33b246c21390f563d1e598119a8dff76849a2221e3dce675a",
+        "system.net": "2aea8141b0ecdbdaa97e7b3aae75c948fd0ad39df008559270865c9c99812dbd",
+        "system_mixer.v": "dd74d1b35071bcacace7ad44d23ae816153984110733d97c473f8c87b81dad03",
+        "tb_mono.v": "fa88ec9e8394aac948601bc7ab53a54c4c4a44c1ce24746849a4d3129c510ccf",
+        "tb_system.v": "4197b6d311456cf4409f6d78f360aa1400d42f2893e67d075a1548e763f4cb3b"
+      }
+    }
+  ],
+  "isolated_mono_strip_eq_xc7": {
+    "8": {
+      "lut_primitives": 906,
+      "ff": 965,
+      "cells": {
+        "CARRY4": 72,
+        "DSP48E1": 4,
+        "FDRE": 965,
+        "INV": 11,
+        "LUT2": 260,
+        "LUT3": 108,
+        "LUT4": 10,
+        "LUT5": 38,
+        "LUT6": 490,
+        "MUXF7": 31,
+        "MUXF8": 15,
+        "RAM32M": 51
+      }
+    },
+    "6": {
+      "lut_primitives": 971,
+      "ff": 965,
+      "cells": {
+        "CARRY4": 72,
+        "DSP48E1": 4,
+        "FDRE": 965,
+        "INV": 11,
+        "LUT2": 262,
+        "LUT3": 172,
+        "LUT4": 5,
+        "LUT5": 42,
+        "LUT6": 490,
+        "MUXF7": 31,
+        "MUXF8": 15,
+        "RAM32M": 51
+      }
+    }
+  },
+  "sources": {
+    "rtl/dsp/arithmetic/round_sat.v": "d99a8812e7662f06b90f71e6d1adf960be3e07fd71f0b747192753f0612a4e9a",
+    "rtl/dsp/analysis/peak_rms.v": "586665a26d52b05d3fa9d5db0279079c7a7d189979c2c97835710deeb9d9a7ec",
+    "rtl/dsp/filters/filter_dot.v": "d676ef64e3c31c711da84a8b1b03c6c0fa31225356708bebafcd9bc20707e5b4",
+    "rtl/dsp/filters/strip_eq.v": "72c85fbc9e9061b5256d0daa296667fd602dd73cdd38b06dd8410f535117e4f6",
+    "rtl/dsp/dynamics/strip_bank.v": "de196aa851609fdb4a831a4b5beb981823a236cfc13c8efd42ba21a2eb28f420",
+    "rtl/dsp/dynamics/linked_dynamics.v": "b83c0ff4c02efbf4e0778db9576c7ed48ca5aa3cf76ed176463ab1935a8759ca",
+    "rtl/dsp/dynamics/strip_output.v": "8e0a1eb7d70275518c59dbb1be29502fbc3de73cd33d888f49d91700e82af7ae",
+    "rtl/top/betty_strip.v": "9ba742e45226ff21894de7cbcdfb5e0282698ddf740f33da76ab56625f2c3a18",
+    "rtl/mixer/bus_mac.v": "9467b891ae9c860c91ae5b96ed56cb29699f18ea236fd4e2b522230581499e28",
+    "rtl/routing/route_table.v": "e61ac1e8c5d11cbf2a0557a7d026ff90bc8c4b164755b07cb0376f264cfef3e2",
+    "rtl/top/betty_fabric.v": "6bea202a686b7503159d50e007fdc4e17b29928406f804db826dbecbf5caca21",
+    "rtl/synchronization/frame_fifo.v": "e8c553434dbb4693409a5a5e27f0e463e95df79d3270953d35478dbb45e17dc5",
+    "rtl/audio_interfaces/serial_audio.v": "5e2eb081207c2d403ce159cd5f3b10191b6744c7bee632d794769cf3eb5b295b",
+    "rtl/audio_interfaces/audio_bridge.v": "4330f35d7cc60ff00e7f00a0ea48174355548de85cbfe9f878201d62bb7fbb44",
+    "rtl/core/crc32_byte.v": "760d8f245c4d83fee7b94dd32269cc41d4869bb18370f3092e38a2eda06942b8",
+    "rtl/betty_link/protocol/link_codec.v": "d3bc34ee676edc14f0b7e487406c122d3bc3299101285ea15a9d387971d0ce06",
+    "rtl/betty_link/forwarding/link_path.v": "90e80820aa9084984407431d4be10283cdde5accf476fec79ff779074c715f0e",
+    "rtl/betty_link/management/line_map.v": "e57f8eed39e4b3c82671780c6c504927cefeca223f5090620118ca5f4ac3e3e2",
+    "rtl/synchronization/link_sync.v": "f106007a4f8fac5e56e92155c90f2875058c722495063952f80598a74a8aa9c1",
+    "rtl/betty_link/management/map_lease.v": "779f1e8bf00d1be119b68356d3f8b7c73ff5cc11f3434912d3944cf935b29ed6",
+    "rtl/synchronization/link_stamps.v": "f7586e492e541e739e9fdaa490cbcb67883f9e657750d8f8a8aca06b2f88c496",
+    "rtl/ethernet/pcm_packet.v": "844727694ec6cb0e6a4ed02f2f4cfe9f15f3b2c754a129845d82684e3159f5b3",
+    "rtl/ethernet/mac_tx.v": "c5738a6392cb7f98c3b70e529f6c10a2c4ba6b134bbb7702507854c0fbc04c3d",
+    "rtl/ethernet/mac_rx.v": "690ebcbc3aa6b7a06944bbac7c41f416b69b27d173d6101d259a1aba0266919e",
+    "rtl/ethernet/playout.v": "3b1dba891c02562ee376fc4e0d7e0cc8ccd9309d64c2457019ca83241e659e06",
+    "rtl/top/betty_network.v": "cf4df897da0024ea54b44f9cef868e730b2bef3222e309bd4dde45b52b4ae684",
+    "rtl/betty_link/management/gateway.v": "41ff9ab1d0ecda562136a9812c0f1fd3e0f69702ef64dff231bd775bb1e1f038",
+    "rtl/betty_link/management/system_group.v": "717fc7d77a5733f30e08f75268df17d33c90340467dc5a201f69274d0915b5e5",
+    "rtl/dsp/analysis/meter_bank.v": "4a46144032bdcf847dc9518cda0f5f44754b5d8a328f999d29f3aab7383f862a",
+    "rtl/mixer/system_mixer.v": "1326d61818f7267c6e6ab61851f5a139a87edceed4bb0d461b5eb8a36d9a4aa5",
+    "rtl/top/betty_system.v": "79cb484eb4529a3821ab43761c11f4bc4eb18a228919b8602574018d01717506",
+    "simulation/system/tb_mono.v": "c18e78ec161d5ab71d889f516fabfd284169073566fc0f54a350fc9f23602bbc",
+    "simulation/system/tb_system.v": "df513186e62baf756d6aa73b038809bdf6b9e23bd15cc7cb00e11a25b811e263",
+    "simulation/system.f": "0fb3f8be00a696ecf247f032e75c339c9ed01f2fb0d8acf2b6790f301ca60c4b",
+    "tests/vectors/mono.py": "a3b6f5ddcab1164562a6c5d0f12f3c804c5ff1052a3ca11689b9418738e7396d",
+    "audit/eq_fallback.py": "23cdb63426e05eb32a70e487c98693e84be67b543bdf5af8de80d6aae0d47180",
+    "reference_models/fixed_point/strip.py": "561ab4497e9357ad8071dd7d4f85bd59409a82b9a373abd0707ad6c1546cd6e7",
+    "reference_models/floating_point/strip.py": "d06d04cbd555889493b5e78f4e594f5f04cb147384bf7c6ba26005a5806f03d9",
+    "reference_models/floating_point/mono.py": "97384ad4af6d3baaa5583ca7adf7f826952e4aca18cbb1bbddd74b02e7e5a290"
+  }
+}

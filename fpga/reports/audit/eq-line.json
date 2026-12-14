@@ -1,0 +1,26 @@
+{
+  "scope": "Scratch eight-band mixer with wet capture at 206. Identical launch PCM, processed PCM, gains and DAC snapshots to the previous six-system fixture. Other cycles, status and physical timing are outside this comparison.",
+  "simulator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+  "reference": "reports/audit/line-dsp-T.json",
+  "reference_sha256": "3478222540fc66412db8128d9a35b45526e546d03eb54ca0d7017ac42e2358a6",
+  "schedule_report_sha256": "08965dbc96adda1f2c4c848dcde2be9c599372c3996b82e35b2fd167a5617c9f",
+  "candidate_mixer_sha256": "d35aebced500450d22a940a8c23b7321f915f2e91191674138025c13bef518e8",
+  "fixture_sha256": "2809fc0b87b1c296afd21e657cee0d08fbbcfe32d1b6fcf38de92ea2748f85b5",
+  "runner_sha256": "a1a224544f33b89a4d51b3e2de2cc0b3bb3a7a8b9a32a9b09c37127aa9173f2e",
+  "reader_sha256": "79eb6ba7249446c1b036d45dd5c81e8dfd19d5c3b4b898038e32ace3fa28aafb",
+  "same_trace_sha256": "9d70e7bab467f38846afc72df763c776f9f9e687575393744e0340f7461da7ec",
+  "same_unit_frames": 4104,
+  "same_pcm_and_gain_pairs": 49248,
+  "observations": [
+    "LINE rate=48000 pc=0 frames=76 checked=312 peak=592",
+    "LINE rate=48000 pc=2 frames=76 checked=312 peak=592",
+    "LINE rate=48000 pc=5 frames=76 checked=312 peak=592",
+    "LINE rate=96000 pc=0 frames=76 checked=312 peak=592",
+    "LINE rate=96000 pc=2 frames=76 checked=312 peak=592",
+    "LINE rate=96000 pc=5 frames=76 checked=312 peak=592",
+    "LINE rate=192000 pc=0 frames=76 checked=312 peak=592",
+    "LINE rate=192000 pc=2 frames=76 checked=312 peak=592",
+    "LINE rate=192000 pc=5 frames=76 checked=312 peak=592",
+    "PASS full_line rounds=9 checks=2808"
+  ]
+}

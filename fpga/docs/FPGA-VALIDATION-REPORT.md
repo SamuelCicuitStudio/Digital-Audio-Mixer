@@ -1,6 +1,6 @@
 # FPGA development status and validation
 
-**14 December 2026 · S030L** · [Reproduce](../README.md) · [Test plan](FPGA-TEST-PLAN.md)
+**14 December 2026 · S030O** · [Reproduce](../README.md) · [Test plan](FPGA-TEST-PLAN.md)
 
 ## Engineering dashboard
 
@@ -18,6 +18,7 @@
 | Original internal timing | 125 MHz core setup −3.517 ns, hold 0.000 ns, [setup TNS −79,451.159 ns](../reports/audit/baseline-endpoints.json). Converter and USB serial clock setup +2.419 / +4.594 ns, hold +0.038 / +0.020 ns. | [Routed PAR and TRCE](../reports/audit/baseline-timing.json). 62,904 failing core endpoints plus 260 unconstrained errors. External I/O timing unverified. |
 | [Maximum processing clock](CLOCK-ARCHITECTURE.md#how-fast-can-betty-run) | **TBD**. Original placement suggests 86.828 MHz from 11.517 ns. Even the 100 MHz screen fails on that path. | [100 / 125 / 150 MHz screen](../reports/audit/baseline-timing.json) · [Clock and occupancy](../reports/audit/baseline-limits.json). No Fmax sweep or hardware validation. |
 | Per-channel DSP | Twelve independent mono strips, eight parametric points per strip plus cuts. 199 core clocks per strip in parallel. | [Mono regression](../reports/audit/regression-T.json). The [older stereo timing](../reports/audit/legacy-timing.json) is historical only. |
+| Experimental schedule | At eight bands, earlier capture reduced the simulated peak from 616 to 592 clocks. All 4,104 linked snapshots matched. Removing two bands alone kept the 616-clock peak. | [Isolated synthesis and simulation](EQ-SCHEDULE-STUDY.md). No change to revision T, no routed result for the experiment. |
 | Fabric and deadlines | 180 source IDs, 14 destination rows, 86 weighted terms per pass. 432 clocks steady and 616 peak. At target clock the peak leaves 1,988 / 686 / 35 clocks. | [Steady traces](../reports/audit/latency-T.json) · [Stress traces](../reports/audit/full-line-T.json). The 192-ID fabric experiment is separate. |
 | Distinct DSP and longer streaming | 49,248 wet sample and gain checks, 9,360 processed send checks. A separate repeat at 192 kHz delivered 49,008 unit-frame checks, 256 route uploads and 255 strip reloads. | [Different presets](../reports/audit/line-dsp-T.json) · [8,192 frames](../reports/audit/soak-T.json). The latter represents 42.67 ms of audio. |
 | Local digital latency | Three sample periods after correcting serial slot offsets, 62.50 / 31.25 / 15.625 µs. | [Impulse data](../reports/audit/latency-T.json). [Analog path and host round trip](../../docs/architecture/LATENCY-BUDGET.md) remain unmeasured. |

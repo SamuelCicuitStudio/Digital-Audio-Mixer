@@ -24,6 +24,8 @@ The general-purpose fabric can represent more sources and buses than the issued 
 
 ## Rate and load
 
+A [separate six-versus-eight-band experiment](EQ-SCHEDULE-STUDY.md) recovered 24 clocks at the mixer by capturing results earlier with all eight bands. Its trace matched across six boxes. The table below remains the schedule of the actual implementation.
+
 The [system bench](../simulation/system/tb_system.v) compares every published DAC frame to a Python oracle and verifies the serial words available after pipeline fill. A 6/6 mask exercises input muting, six enabled output positions and two Main feeds. All twelve mono engines start each frame. A pair of 72-channel streams shares NETWORK with one minimum management frame per sample. This stress rate tests scheduling. A real supervisor need not generate that traffic. USB input, capture and the routed return play concurrently. There are 20 frames per rate. During the second frame a complete second route table is uploaded. The left Main changes polarity, and FLEX 7/8 switch from USB to NETWORK over 16 samples. The two streams use different data so summing or bypassing either one would fail.
 
 | Rate | Short interval at 125 MHz | Steady completion | Peak completion | Remaining clocks in transition | Peak share |

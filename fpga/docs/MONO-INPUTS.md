@@ -4,6 +4,8 @@
 
 **Current design** · One mono strip for each of the twelve FLEX positions. A position configured for output has no input signal. The largest input profile offers 96 independent bell sections per box. The fixed Main L/R buses and panning remain stereo. The former paired input strip is retained in the [Phase 2 experiments](PHASE-2-RESULTS.md).
 
+The [six-band comparison](EQ-SCHEDULE-STUDY.md) supports retaining all eight points. Six can remain a fallback for future scheduling pressure. No EQ slots have been removed.
+
 ## How the engineer edits a channel
 
 Download [channel-eq.html](../../docs/architecture/channel-eq.html) and open the saved file in a browser. All code and artwork are inside the file. The first channel opens with three example points. Select input 02 to start flat. Tap any empty area to add a point or use **Add band**. Drag horizontally for frequency and vertically for gain. A higher Q narrows the affected range. The dotted curve represents the selected band. The solid line combines all bands and the two cut filters. Use **Bypass** to compare against flat and **Undo** to reverse a change. The preview holds separate settings for all twelve inputs in memory until reload.

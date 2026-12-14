@@ -543,3 +543,9 @@ Published a [review snapshot](../../fpga/contracts/README.md) of the integrated 
 **14 December 2026 — Separate board UI and logical connections**
 
 Moved the [board UI](../../fpga/board-ui/README.md) into separate HTML, CSS, JavaScript and asset directories. Open `fpga/board-ui/html/index.html` with the rest of its folder intact. The generator leaves interface code untouched. A [Yosys connectivity check](../../fpga/reports/audit/port-map.json) accounted for every bit of all 36 ports. The signal table and CSV now identify the direct internal connection. Browser checks passed on the local files at five widths.
+
+## S030O
+
+**14 December 2026 — EQ scheduling comparison**
+
+Five [isolated variants](../../fpga/docs/EQ-SCHEDULE-STUDY.md) passed the mono and integrated Icarus tests. The six-band skip saved 24 clocks inside a strip and no clocks at the unchanged mixer deadline. Both versions used four DSP48E1 primitives in the isolated filter. Earlier capture with eight bands reduced the mixer peak from 616 to 592 clocks. At all three rates and three PC positions, the Verilator test retained the reference six-unit trace hash covering 4,104 snapshots. Keep eight bands. This study does not change RTL under implementation or establish clock closure.
