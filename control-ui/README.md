@@ -73,7 +73,7 @@ Older browser snapshots load the first master, input settings, local sends and c
 - `index.html` loads classic scripts and local styles. Future secondary documents go in [html](html/README.md).
 - `js/` holds state, gestures, console views, signal plots and browser storage. `css/` holds the layouts. `assets/` contains the brand, connector drawings, local fonts and previews. The runtime does not load the preview PNG files.
 - [Feature review](FEATURES.md) tracks implemented controls and remaining device work. [Controller hardware](../docs/decisions/ADR-005.md) is open.
-- The browser tests require Python, Playwright and Chromium on the development computer. Run from the repository root. Use `--previews` to refresh illustrations. The analyzer test uses an oscillator and a synthetic stream. The playback test also needs aiohttp. It starts and stops a temporary local receiver.
+- The browser tests require Python, Playwright and Chromium on the development computer. [Test dependencies](requirements-dev.txt) record the versions used here. They are optional for browser-only use. Run from the repository root. Use `--previews` to refresh illustrations. The analyzer test uses an oscillator and a synthetic stream. The playback test also needs aiohttp. It starts and stops a temporary local receiver.
 
 ```sh
 python control-ui/tests/check.py
