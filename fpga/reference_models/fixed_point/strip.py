@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Independent sample-level stereo reference for betty_strip."""
+"""Independent mono and legacy stereo reference for betty_strip."""
 
 from fixed_point.arithmetic import round_sat
 from fixed_point.filters import Biquad, Meter
@@ -17,8 +17,12 @@ def lookup(table, level):
 class Strip:
     def __init__(self, words):
         self.words = words
-        self.previous = [[0] * 7 for _ in range(2)]
-        self.sections = [[Biquad() for _ in range(7)] for _ in range(2)]
+        if len(words) not in (560, 585):
+            raise ValueError("Unexpected profile length")
+        self.base = len(words) - 525
+        self.n = self.base // 5
+        self.previous = [[0] * self.n for _ in range(2)]
+        self.sections = [[Biquad() for _ in range(self.n)] for _ in range(2)]
         self.level = Meter(32)
         self.rms = self.wait = self.count = 0
         self.open = False
@@ -39,10 +43,10 @@ class Strip:
             hold,
             trim,
             _,
-        ) = self.words[35:48]
+        ) = self.words[self.base : self.base + 13]
         if trim >= 131072:
             trim -= 262144
-        dry = [left, right]
+        dry = [left, 0 if self.n == 12 else right]
         wet = []
         band = []
         clip = False
@@ -52,12 +56,12 @@ class Strip:
             x = round_sat(sample * trim, 11, 32)[0]
             for i, section in enumerate(chain):
                 last = section.error
-                if i < 4:
+                if i < (10 if self.n == 12 else 4):
                     section.error = 2 * last - history[i]
                 x, c = section.apply(x, self.words[i * 5 : i * 5 + 5])
                 history[i] = 0 if c else last
                 clip |= bool(c)
-                if i == 5:
+                if i == self.n - 2:
                     wet.append(x)
             band.append(abs(x))
         peak = max(map(abs, wet))
@@ -83,7 +87,9 @@ class Strip:
         if read:
             self.rms = read[1]
         goal = (
-            lookup(self.words[48:304], level) * lookup(self.words[304:], side) // 32768
+            lookup(self.words[-512:-256], level)
+            * lookup(self.words[-256:], side)
+            // 32768
             if self.open
             else 0
         )

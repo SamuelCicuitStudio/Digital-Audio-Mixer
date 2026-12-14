@@ -27,7 +27,7 @@ module betty_system(
     input wire network_up,host_session
 );
     reg [11:0] inputs;
-    reg [5:0] bypass;
+    reg [11:0] bypass;
     reg [1:0] rate;
     reg join_group;
     reg [63:0] now,tag;
@@ -89,7 +89,7 @@ module betty_system(
             delay<={delay[4:0],tick};
             if(wr) case(addr)
                 0: begin
-                    inputs<=data[11:0]; bypass<=data[17:12]; rate<=data[19:18]; join_group<=data[20];
+                    inputs<=data[11:0]; rate<=data[19:18]; join_group<=data[20];
                 end
                 4: device_mac[31:0]<=data;
                 5: device_mac[47:32]<=data[15:0];
@@ -98,6 +98,7 @@ module betty_system(
                 8: device_ip<=data;
                 9: peer_ip<=data;
                 10: net_epoch<=data;
+                11: bypass<=data[11:0];
             endcase
             if(tick) begin
                 now<=now+1'b1; tag<=now;

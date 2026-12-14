@@ -9,7 +9,7 @@ One `tick` in the 125 MHz core domain announces the next frame. The external tim
 ```mermaid
 flowchart LR
   A[Two ADC TDM8 lanes] --> S[12 direction masks]
-  S --> D[Six stereo strips]
+  S --> D[Twelve independent mono strips]
   S --> B[Source load]
   S --> U[Local USB capture]
   S --> G[Two BETTY-Link directions]
@@ -29,12 +29,12 @@ flowchart LR
 | ---: | --- |
 | 0 | Enqueue prior completed DAC frame or zero. Dequeue ADC, USB and NETWORK playback. Capture local USB recording and queue NETWORK transmission from the prior capture bank. |
 | 1 | Retain availability for this transaction. |
-| 2 | Start all six independently configured linked pairs. |
+| 2 | Start the twelve [mono strips](MONO-INPUTS.md). |
 | 3 | Dispatch link records in both directions. |
 | 6 | Latch standalone ADC channels or group-aligned capture for the next NETWORK tick. |
 | 8 | Snapshot the frame sources. |
 | 9–188 | Walk IDs 0–179. Omit invalid entries. |
-| 225–226 | Receive the six strip outputs and sample completion flags. |
+| 201–202 | Receive results 199 clocks after acceptance and retain a separate completion flag per input. |
 | 230–242 | Load twelve processed returns including per-source validity. |
 | 244 | Trigger the fabric. Admit at most 184 clocks per pass. |
 | 431 or 615 | Final publication edge for the maximum test scene in steady operation or while rendering two graphs. |
@@ -52,7 +52,7 @@ The period always includes the leading tick in the reserved count. Each scene co
 | 108–179 | NETWORK playback | Master or standalone with valid packet |
 | 180–191 | Reserved | Absent in this build |
 
-The first fourteen bus rows are Main L, Main R, then FLEX 1–12. Gating occurs again at DAC assignment. DAC slots 0–11 are FLEX, slots 12 and 13 are Main, 14 and 15 are silent. The physical PHONES feed derives from Main. USB sends at most twelve local input slots plus four silent slots. The six adjacent pairs share detector gain within each pair. External sidechain inputs are grounded in this integration profile. The standalone strip test covers external key control.
+The first fourteen bus rows are Main L, Main R, then FLEX 1–12. Gating occurs again at DAC assignment. DAC slots 0–11 are FLEX, slots 12 and 13 are Main, 14 and 15 are silent. The physical PHONES feed derives from Main. USB sends at most twelve local input slots plus four silent slots. Each input owns an independent EQ, dynamics envelope and limiter. The controller can group edits in software. External sidechain inputs are grounded in this integration profile. The standalone strip test covers external key control.
 
 The fixed NETWORK profile carries 72 words per direction. In standalone mode only the first twelve capture slots can be nonzero. In a group the master publishes the aligned slot image. An assigned output slot may contain the master's playback return. The host must distinguish return slots from physical input recordings using the scene mask. Assign each logical slot to one unit and each network return to a physical output. Preserve the unit ID to slot mapping when reordering a chain. A sample number on the UDP header denotes the **transport tick**. The stored capture bank is one tick older, plus U−1 samples of alignment for a U-unit line. USB capture uses the previous input snapshot. Account for this fixed offset in later host compensation and analog tests.
 
@@ -62,13 +62,15 @@ One `wr` pulse writes 32-bit `data` at the 16-bit `addr`. Read by holding the ad
 
 | Address, hex | Write |
 | --- | --- |
-| 0000 | Bits 11–0 FLEX inputs, 17–12 bypass by pair, 19–18 rate code 0/1/2, bit 20 linked mode. Reset to six inputs, six outputs, 96 kHz standalone. |
-| 0001 | Pair select mask for subsequent strip bank writes. Default 0x3F. |
+| 0000 | Bits 11–0 FLEX inputs, 19–18 rate code 0/1/2, bit 20 linked mode. Reset to six inputs, six outputs, 96 kHz standalone. |
+| 0001 | Input select mask for subsequent strip writes and commits. Bits 11–0 default to 0xFFF. |
 | 0002 / 0003 | Target fabric sample low 32 bits and next 8-bit generation |
 | 0004–0007 | Device MAC low word then high half, peer MAC low word then high half |
 | 0008–000A | Device IPv4, peer IPv4, NETWORK generation |
-| 0400–062F | 560 ordered [strip words](PHASE-2-RESULTS.md) |
-| 0800 | Commit selected strips |
+| 000B | Per-input bypass in bits 11–0 |
+| 0400–0648 | 585 ordered [mono strip words](MONO-INPUTS.md#programming-one-strip) |
+| 0800 | Commit selected strips with a fade and history reset on replacement |
+| 0801 | Commit a small live step at sample completion, preserving histories |
 | 0900 / 0901 / 0902 | Begin route upload, write one [job](PHASE-3-RESULTS.md), commit digest |
 | 0200 | Preferred master ID in high half, local unique ID in low half |
 | 0201 | A and B neighbour counts in bits 2–0 and 6–4, logical slot block in 10–8 |
@@ -95,7 +97,7 @@ The FPGA transports both PCM streams independently. The example scene selects a 
 ## Readback
 
 - Page 00 offsets 0 and 1 read the local sample counter low and high. Offset 2 reports playback fill, capture fill, ADC flags, USB flags, USB enable and owner from bit 19 down to 0. Offsets 3–4 read USB count and last core timestamp. Offsets 5–11 give NETWORK loss, refusals, malformed packets, management drops, overruns, last arrival and high-water level.
-- Page 01 offset 0 packs generation, configured pairs, pending pairs, bank bits, one reserved bit and error, busy, pending route, configured route and complete flags. Offsets 1–3 count missed releases, clip events and partial buses. Offsets 4–6 hold last snapshot tag, Main L peak and RMS. Offsets 8–13 report applied gain for each pair. The meter groups 64 published samples, skipping unavailable frames. Read the tag before and after the values and retry if it changes.
+- Page 01 offset 0 packs generation, twelve configured inputs, seven reserved bits and error, busy, pending route, configured route and complete flags. Offsets 1–3 count missed releases, clip events and partial buses. Offsets 4–6 hold last snapshot tag, Main L peak and RMS. Offset 7 packs the pending mask at bits 23–12 and current banks at bits 11–0. Offsets 8–19 report applied gain for each input. The meter groups 64 published samples, skipping unavailable frames. Read the tag before and after the values and retry if it changes.
 - Page 02 offset 0 reports the elected ID, neighbour advertisement counts, group size and rank. Offset 1 reports the active generation, event and lock state. Offsets 2–7 return the A and B paths. Offsets 8–10 give lock losses, delay and signed phase, and signed reference trim. Offsets 11–14 count missing A/B and corrupt A/B records for the current link session. Offset 15 packs owner at bit 8, host session at 7, network carrier at 6 and one-hot grant at 5–0. Offset 16 counts invalid grant rounds in this session.
 
 Read split counters high–low–high and retry on rollover. Counters wrap. Fault indicators support diagnostics. Separate watchdogs, safe relay timing and external power supervision remain necessary.

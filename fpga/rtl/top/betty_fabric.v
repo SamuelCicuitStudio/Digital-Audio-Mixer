@@ -48,7 +48,9 @@ module betty_fabric #(parameter MAX_PASS=480) (
     wire final_row = emit && last_row && !old_pass;
     wire [7:0] write_id = emit ? {2'b11,dest} : source_id;
     wire [32:0] payload = emit ? {degraded,mixed} : {1'b0,source_value};
-    reg [33:0] prior;
+    // The address settles at least eight clocks before the next emit.
+    // Register the block RAM output separately ahead of the fade DSPs.
+    reg [33:0] prior,read_previous;
     reg signed [37:0] a,b;
     reg signed [38:0] total;
     reg [5:0] dest1,dest2;
@@ -63,7 +65,8 @@ module betty_fabric #(parameter MAX_PASS=480) (
         gain <= job[17:0];
         last <= job[26];
         if (emit && old_pass) previous[dest] <= {degraded,saturated,mixed};
-        prior <= previous[dest];
+        read_previous <= previous[dest];
+        prior <= read_previous;
         a <= mixed * $signed({1'b0,blend});
         b <= blend==16 ? 0 : $signed(prior[31:0]) * $signed({1'b0,5'd16-blend});
         total <= a+b;

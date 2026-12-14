@@ -2,6 +2,8 @@
 
 [ISE project](../projects/ise/strip.xise) · [Verilog](../rtl/top/betty_strip.v) · [Numerical and routed evidence](../reports/implementation/S023.json) · [Live switching](../reports/implementation/S023-live.json)
 
+**Historical test design.** The [integrated mixer](MONO-INPUTS.md) now has one independent EQ and detector per input. This paired design remains available for regression. Its channel controls and resource figures describe only the Phase 2 build.
+
 ## Audio transaction
 
 Accept a pair of signed PCM24 samples and an optional external key on `valid && ready`. For a mono input use a zero right channel. After 223 clocks, `out_valid` identifies the two results, `overload` and the applied processing gain (32768 is unity). This includes automatic gain and limiting. The meter precedes dry blending and the preset fade. There is no downstream ready. Reset cancels an unfinished result, clears valid history and requires a new configuration.

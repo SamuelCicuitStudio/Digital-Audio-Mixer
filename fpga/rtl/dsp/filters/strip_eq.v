@@ -1,17 +1,17 @@
 // SPDX-License-Identifier: CERN-OHL-P-2.0
 `timescale 1ns/1ps
-// Six serial sections, then a separate sidechain section on the EQ output.
-// Run left and right in sequence. A bank change clears all 14 history tags.
-module strip_eq (
+// MONO executes DC, high-pass, eight parametric sections, low-pass and
+// a separate de-esser detector. The Phase 2 fixture uses two shorter chains.
+module strip_eq #(parameter MONO=0) (
     input wire clk, rst, start, bank,
     input wire signed [31:0] in_l, in_r,
     input wire write_row,
-    input wire [3:0] row,
+    input wire [4:0] row,
     input wire [159:0] coefficients,
     output reg done, clip,
     output reg signed [31:0] out_l, out_r, key_l, key_r
 );
-    reg [159:0] coeff_mem [0:15];
+    reg [159:0] coeff_mem [0:31];
     reg [187:0] history [0:15];
     reg [15:0] present;
     reg [3:0] slot;
@@ -23,11 +23,11 @@ module strip_eq (
     wire signed [31:0] y;
     wire signed [29:0] remainder;
     wire [127:0] past = state[127:0]; // y2, y1, x2, x1
-    // Second-order error feedback for DC, HP, low shelf and peaking EQ.
-    // Use first-order feedback for the higher frequency sections.
+    // All draggable bands accept low frequencies, so use second-order
+    // feedback for each. The final low-pass and detector use one residue.
     wire signed [30:0] e1 = {state[157],state[157:128]};
     wire signed [30:0] e2 = {state[187],state[187:158]};
-    wire signed [30:0] correction = slot[2] ? e1 : (e1 <<< 1)-e2;
+    wire signed [30:0] correction = (MONO ? slot>=10 : slot[2]) ? e1 : (e1 <<< 1)-e2;
     dot_with_error #(5,1) core(clk,rst,issue,ready,{past,sample},coeff,
                                hit,y,overflow,correction,remainder);
     always @(posedge clk) begin
@@ -52,7 +52,7 @@ module strip_eq (
             end
             if (load) begin
                 state <= present[slot] ? history[slot] : 0;
-                coeff <= coeff_mem[{bank,slot[2:0]}];
+                coeff <= coeff_mem[{bank,MONO ? slot : {1'b0,slot[2:0]}}];
             end
             if (hit) begin
                 present[slot] <= 1;
@@ -60,7 +60,16 @@ module strip_eq (
                 load <= 1;
                 sample <= y;
                 slot <= slot+1'b1;
-                case(slot)
+                if (MONO) begin
+                    if (slot==10) out_l <= y;
+                    if (slot==11) begin
+                        key_l <= y;
+                        out_r <= 0;
+                        key_r <= 0;
+                        load <= 0;
+                        done <= 1;
+                    end
+                end else case(slot)
                     5: out_l <= y;
                     6: begin
                         key_l <= y;

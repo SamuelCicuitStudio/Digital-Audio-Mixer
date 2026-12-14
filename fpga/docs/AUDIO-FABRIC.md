@@ -27,7 +27,7 @@ An invalid or late source contributes zero, never stale RAM. Keep the other cont
 
 ## Mixer behaviours to verify
 
-- Support input and output faders, stereo-linked channels, independent mono pan and stereo balance laws. Test constant-power pan and centre gain. Apply DCA coefficients without adding a bus. Combine mute groups explicitly.
+- Support input and output faders, software grouping of controls, independent mono pan and stereo balance laws. Test constant-power pan and centre gain. Apply DCA coefficients without adding a bus. Combine mute groups explicitly.
 - Provide Main L/R, mono and stereo AUX, subgroups and matrices. Compile mix-minus by excluding selected returns. Preserve immutable unit and source IDs when order changes.
 - Allow raw and processed recording, pre/post-EQ, pre/post-fader and independent sidechain sends. Assign effects engines and returns by explicit budget.
 - Provide internal PFL, AFL, solo-in-place and configurable monitor buses. Audition these on an assigned wired output or recording tap. The physical PHONES jack follows Main L/R. Guard destructive solo-in-place separately from listen-only modes.

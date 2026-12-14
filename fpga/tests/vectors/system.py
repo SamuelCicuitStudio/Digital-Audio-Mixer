@@ -44,7 +44,7 @@ def generate():
 
     dump(
         "cfg",
-        preset()
+        preset(count=12)
         + first.words
         + [checksum(first.words)]
         + second.words

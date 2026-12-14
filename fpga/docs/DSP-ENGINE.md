@@ -2,7 +2,7 @@
 
 [Architecture](FPGA-ARCHITECTURE.md) · [Arithmetic](FIXED-POINT-STRATEGY.md) · [Fabric](AUDIO-FABRIC.md) · [Roadmap](FPGA-DEVELOPMENT-ROADMAP.md)
 
-The library processes streams identified by a schedule. The channel count comes from the admitted profile. The [verified foundations](PHASE-1-RESULTS.md) cover signed gain, ramp, bypass, rounding, saturation, 48/64-bit accumulation, FIR, biquad, peak and RMS. The [Phase 2 strip](PHASE-2-RESULTS.md) implements the filter and dynamics stages. The following channel graph is the integration plan.
+The library processes streams identified by a schedule. The channel count comes from the admitted profile. The [verified foundations](PHASE-1-RESULTS.md) cover signed gain, ramp, bypass, rounding, saturation, 48/64-bit accumulation, FIR, biquad, peak and RMS. The [mono strip](MONO-INPUTS.md) gives each input its own filters and dynamics. The earlier [paired strip](PHASE-2-RESULTS.md) remains a test fixture. The following channel graph is the integration plan.
 
 ```mermaid
 flowchart LR
@@ -32,7 +32,7 @@ flowchart LR
 
 1. Trim and polarity use a signed coefficient. Smooth gain changes on accepted samples. Bypass must align dry and wet paths and prevent discontinuities. The current switch preserves latency but has no crossfade.
 2. Build a DC blocker and cascaded second-order IIR sections for HPF, LPF, parametric peaks, low and high shelves, notch, band-pass and all-pass. Generate coefficients for each rate. Compare impulse, sweep, phase and pole radius against SciPy. Add a streaming FIR primitive with explicit delay and independent accumulator sizing.
-3. Offer peak and RMS detectors, external or internal sidechain, selectable stereo link, threshold, ratio, hard/soft knee, attack, hold, release and gain reduction meters. Define detector time in samples per rate. Verify a shared linked envelope preserves stereo balance. Use gate hysteresis, expander slopes, compression above threshold and a separate peak limiter. Mark any lookahead as added latency.
+3. Offer peak and RMS detectors, external or internal sidechain, threshold, ratio, hard/soft knee, attack, hold, release and gain reduction meters. Define detector time in samples per rate. Verify a peak on input 1 cannot change the gain of input 2. The UI may copy parameter values between channels. Use gate hysteresis, expander slopes, compression above threshold and a separate peak limiter. Mark any lookahead as added latency.
 4. Isolate a sibilance band for de-essing. Provide optional slow automatic gain and automatic level control with bounds, silence hold and explicit enable. AGC defaults off. Test music transients and speech separately.
 5. Provide peak, RMS, overload, gain reduction and validity meters. Snapshot with sample IDs on a decimated boundary. A slow reader may miss snapshots without blocking processing.
 

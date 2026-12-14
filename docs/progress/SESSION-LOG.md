@@ -329,3 +329,13 @@ Separated the timing leader and the PC gateway. Added a time slot for requests a
 ISim and Icarus passed the [gateway test](../../fpga/reports/implementation/S027B-gateway.json) at 2 + 3 + 6 connection positions, including a competing session, corruption and reconnection. Icarus also passed a full two-box digital path and a USB-to-NETWORK transition at three rates. These checks assume known neighbours, a valid clock and a PC session indication. The [operator guide](../architecture/LINKED-MIXERS.md) explains channel scope and loss behaviour.
 
 **Next** — Finish Phase 7 regression and check routed timing before judging combined capacity.
+
+## S027C
+
+**14 December 2026 — Independent mono inputs**
+
+Updated the integrated build to twelve mono strips. Each has eight movable parametric bells plus separate cut filters, DC rejection and a de-esser detector. Software can copy control settings. No adjacent channel controls the gain detector. Stereo Main and panning remain. The earlier Phase 2 pair remains a standalone comparison. Added a [browser sketch](../architecture/channel-eq.html) and tested twelve channel selections, adding, moving and removing points, the eight-band cap, bypass and undo at desktop and mobile widths.
+
+Icarus checked 3,456 input samples across three rates with twelve live changes. The [numerical results](../../fpga/docs/MONO-INPUTS.md#numerical-checks) flag a narrow bass filter at 192 kHz above the 0.05 dB target. This is a design study. The complete ISim comparison and ISE 14.7 timing run for this revision are still in progress.
+
+**Next** — Verify the integrated mono configuration and extract actual implementation limits.

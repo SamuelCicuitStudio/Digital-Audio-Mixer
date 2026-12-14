@@ -11,7 +11,7 @@ module tb_guard;
     wire [31:0] status;
     integer i;
     always #4 clk=~clk;
-    system_mixer mixer(clk,rst,tick,wr,addr,data,tag,6'd0,12'd1,
+    system_mixer mixer(clk,rst,tick,wr,addr,data,tag,12'd0,12'd1,
         {264'b0,adc},288'b0,1728'b0,1728'b0,72'b0,validity,1'b0,1'b0,
         dac,complete,status);
     task fail;

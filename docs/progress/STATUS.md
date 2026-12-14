@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) · [Handbook](../README.md) · [Roadmap](../ROADMAP.md) · [Development log](SESSION-LOG.md)
 
-**14 December 2026 · [S027B](SESSION-LOG.md#s027b) · PC connection handoff**
+**14 December 2026 · [S027C](SESSION-LOG.md#s027c) · Independent input EQ**
 
 [![BETTY with one Wi-Fi connection and fixed Main outputs](../../mechanical/fit-view.png)](../../mechanical/README.md)
 
@@ -14,8 +14,11 @@ The [integrated system](../../fpga/docs/INTEGRATION-INTERFACE.md) is under test.
 
 [Hear the mixer](../../fpga/docs/HEAR-THE-MIXER.md) in a 3.2-second stereo routing demo. Icarus rendered 153,600 sample pairs and an independent reference matched every one. This is an offline simulation.
 
+[Try the offline graph](../architecture/channel-eq.html) or read the [independent mono design](../../fpga/docs/MONO-INPUTS.md). Eight draggable EQ bands per input are under test. Current hardware capacity is unconfirmed.
+
 ## Confirmed scope
 
+- Each input has independent EQ and dynamics. Group edits belong to the controller. The target is eight bell bands plus two cut filters per input.
 - Twelve FLEX sockets and fixed MAIN L/R on every unit. The PHONES output carries Main L/R and the band uses wired AUX sends. One Wi-Fi antenna serves remote control only.
 - [USB-C](../decisions/ADR-004.md) uses USB 2.0 High-Speed for local audio and service. The proposed charging output remains. In a group with an active PC session, [only the box serving NETWORK offers local USB audio](../architecture/LINKED-MIXERS.md#when-both-cables-are-connected).
 - [NETWORK](../decisions/ADR-010.md) combines Gigabit computer audio, control, configuration and discovery. The planned BETTY Virtual Soundcard represents one to six units. The two rear LINK connectors carry intermodule sound and timing. Any unit can be master.

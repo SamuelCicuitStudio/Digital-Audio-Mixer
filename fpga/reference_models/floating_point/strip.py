@@ -163,14 +163,14 @@ class Controls:
         ]
 
 
-def preset(sections=None, controls=None, dynamics=None, deess=None):
+def preset(sections=None, controls=None, dynamics=None, deess=None, *, count=7):
     controls = controls or Controls()
     dynamics = dynamics or Curve()
     deess = deess or Curve()
     if sections is None:
-        sections = [[SCALE, 0, 0, 0, 0]] * 7
-    if len(sections) != 7:
-        raise ValueError("Seven sections required")
+        sections = [[SCALE, 0, 0, 0, 0]] * count
+    if count not in (7, 12) or len(sections) != count:
+        raise ValueError("Expected 7 legacy or 12 mono sections")
     for row in sections:
         if len(row) != 5 or min(row) < -(2**31) or max(row) >= 2**31:
             raise ValueError("Invalid coefficients")

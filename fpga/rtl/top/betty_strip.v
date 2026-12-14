@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: CERN-OHL-P-2.0
 `timescale 1ns/1ps
-// One linked pair, or one mono source with the spare input held at zero.
+// The integrated system uses MONO=1, one independent strip per input.
+// MONO=0 retains the original linked design for the Phase 2 regression.
 // A complete bank must be accepted before audio starts.
-module betty_strip (
+module betty_strip #(parameter MONO=0) (
     input wire clk, rst, valid, bypass,
     input wire signed [23:0] left, right, sidechain,
     input wire cfg_write, cfg_commit,
@@ -22,7 +23,7 @@ module betty_strip (
     wire accept = valid && ready;
     wire [415:0] settings;
     wire wr_eq, wr_gain;
-    wire [3:0] row;
+    wire [4:0] row;
     wire [159:0] coeff;
     wire [5:0] fade;
     wire [9:0] gain_addr;
@@ -41,15 +42,21 @@ module betty_strip (
     round_sat #(42,11,32) trim1(.value(trim_l),.result(trimmed_l));
     round_sat #(42,11,32) trim2(.value(trim_r),.result(trimmed_r));
 
-    strip_bank controls(clk,rst,cfg_write,cfg_commit,cfg_addr,cfg_data,accept,finish,
+    strip_bank #(MONO) controls(clk,rst,cfg_write,cfg_commit,cfg_addr,cfg_data,accept,finish,
                         fault,configured,bank,clear_state,pending,fade,
                         wr_eq,row,coeff,settings,wr_gain,gain_addr);
-    strip_eq eq(clk,flush,entry[2],bank,input_l,input_r,wr_eq,row,coeff,
+    strip_eq #(MONO) eq(clk,flush,entry[2],bank,input_l,input_r,wr_eq,row,coeff,
                 eq_done,eq_clip,l,r,kl,kr);
-    linked_dynamics dynamics(clk,flush,eq_done,bank,l,r,kl,kr,key,settings,
+    // No signal from another input reaches this mono detector.
+    linked_dynamics dynamics(clk,flush,eq_done,bank,l,MONO ? 32'd0 : r,kl,MONO ? 32'd0 : kr,key,settings,
                               wr_gain,gain_addr,cfg_data[15:0],dyn_done,gain);
     strip_output channel_l(clk,l,dry_l,gain,mix,fade,result_l,clip_l);
-    strip_output channel_r(clk,r,dry_r,gain,mix,fade,result_r,clip_r);
+    generate if (MONO) begin: independent
+        assign result_r=0;
+        assign clip_r=0;
+    end else begin: paired
+        strip_output channel_r(clk,r,dry_r,gain,mix,fade,result_r,clip_r);
+    end endgenerate
     always @(posedge clk) begin
         if (rst) begin
             busy <= 0;

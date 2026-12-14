@@ -2,7 +2,7 @@
 
 [Project index](../README.md) · [Decision](../../docs/decisions/ADR-003.md) · [Evidence](FPGA-VALIDATION-REPORT.md)
 
-**Confirmed partition.** Each BTY-12 uses one AMD/Xilinx XC7A200T-2FBG484I. It owns the real-time sample path, DSP, routing, clock coordination, intermodule timing, network audio and fault containment. Keep it running on the last validated configuration during a Linux or host outage. The [Phase 2 strip](PHASE-2-RESULTS.md) and three earlier test circuits have been synthesized and routed. See the [validation history](FPGA-VALIDATION-REPORT.md) for current integration coverage. The following blocks define the system to be developed.
+**Confirmed partition.** Each BTY-12 uses one AMD/Xilinx XC7A200T-2FBG484I. It owns the real-time sample path, DSP, routing, clock coordination, intermodule timing, network audio and fault containment. Keep it running on the last validated configuration during a Linux or host outage. The [current input path](MONO-INPUTS.md) uses twelve independent mono strips. Earlier [Phase 2 measurements](PHASE-2-RESULTS.md) cover a separate linked-pair prototype. See the [validation history](FPGA-VALIDATION-REPORT.md) for current integration coverage. The following blocks define the system to be developed.
 
 ```mermaid
 flowchart LR

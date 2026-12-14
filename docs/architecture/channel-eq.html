@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>BETTY · Input EQ</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        color-scheme: dark;
+        font:
+          15px/1.4 system-ui,
+          sans-serif;
+        color: #e9eef5;
+        background: #0c1015;
+        --mint: #65ebc9;
+        --line: #293440;
+        --muted: #a7b5c6;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        max-width: 1140px;
+        margin: auto;
+        padding: 22px 3% 30px;
+      }
+      header,
+      .row,
+      nav,
+      .buttons,
+      footer {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      header {
+        padding-bottom: 18px;
+        border-bottom: 1px solid var(--line);
+      }
+      header svg {
+        width: 35px;
+        height: 35px;
+      }
+      strong {
+        font-size: 18px;
+        letter-spacing: 0.13em;
+      }
+      small,
+      footer,
+      p {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      header small {
+        margin-left: auto;
+      }
+      .row {
+        margin: 18px 0 12px;
+      }
+      h1 {
+        font-size: clamp(22px, 3vw, 31px);
+        margin: 0 auto 0 0;
+        letter-spacing: -0.04em;
+      }
+      button,
+      select {
+        font: inherit;
+        color: inherit;
+        background: #1c2530;
+        border: 1px solid #384453;
+        border-radius: 7px;
+        padding: 8px 13px;
+        cursor: pointer;
+      }
+      button:hover,
+      select:hover {
+        background: #2d3c4b;
+      }
+      button:disabled {
+        opacity: 0.44;
+        cursor: default;
+      }
+      button[aria-pressed="true"] {
+        background: #123b39;
+        color: var(--mint);
+        border-color: #48c3a6;
+      }
+      button:focus-visible,
+      select:focus-visible,
+      input:focus-visible,
+      canvas:focus-visible {
+        outline: 2px solid var(--mint);
+        outline-offset: 3px;
+      }
+      nav {
+        gap: 5px;
+        margin: 16px 0;
+      }
+      nav button {
+        flex: 1;
+        font:
+          600 15px ui-monospace,
+          monospace;
+        padding: 10px 7px;
+      }
+      #used {
+        font-size: 13px;
+        color: var(--mint);
+        font-variant-numeric: tabular-nums;
+        margin-right: 8px;
+      }
+      section {
+        background: #121921;
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        overflow: hidden;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: clamp(310px, 42vh, 460px);
+        touch-action: none;
+        cursor: crosshair;
+      }
+      .buttons {
+        padding: 12px 16px;
+        border-top: 1px solid var(--line);
+        gap: 8px;
+      }
+      .buttons button {
+        font-variant-numeric: tabular-nums;
+        font-weight: 600;
+        min-width: 41px;
+      }
+      #hint {
+        margin-left: auto;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      #edit {
+        display: grid;
+        grid-template-columns: 1fr repeat(3, 1.45fr) auto;
+        gap: 20px;
+        align-items: center;
+        padding: 16px;
+        background: #18212b;
+        border-top: 1px solid var(--line);
+      }
+      #edit b {
+        font-size: 17px;
+      }
+      label {
+        font-size: 12px;
+        color: var(--muted);
+        display: block;
+      }
+      output {
+        float: right;
+        font: 600 14px monospace;
+        color: #e9eef5;
+      }
+      input {
+        width: 100%;
+        display: block;
+        margin: 10px 0 0;
+        accent-color: var(--mint);
+      }
+      #cuts {
+        display: grid;
+        grid-template-columns: auto 1fr auto 1fr;
+        gap: 18px;
+        align-items: center;
+        margin: 18px 2px;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        padding-top: 12px;
+        justify-content: space-between;
+      }
+      #hint[data-full="true"] {
+        color: #ffc876;
+      }
+      a {
+        color: var(--mint);
+      }
+      @media (max-width: 760px) {
+        main {
+          padding: 14px 12px;
+        }
+        nav {
+          display: grid;
+          grid-template-columns: repeat(6, 1fr);
+        }
+        #edit {
+          grid-template-columns: 1fr auto;
+          gap: 13px;
+        }
+        #edit label {
+          grid-column: 1/-1;
+        }
+        #remove {
+          grid-column: 2;
+          grid-row: 1;
+        }
+        #cuts {
+          grid-template-columns: auto 1fr;
+        }
+        #hint {
+          width: 100%;
+          margin: 0;
+        }
+        #used {
+          margin-right: auto;
+        }
+        header small {
+          font-size: 11px;
+        }
+        .buttons {
+          padding: 10px 12px;
+          gap: 6px;
+        }
+        .buttons button {
+          min-width: 33px;
+          padding: 9px 6px;
+        }
+        .row {
+          gap: 6px;
+        }
+        h1 {
+          width: 100%;
+        }
+        .row button,
+        select {
+          font-size: 13px;
+          padding: 7px 9px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="36mm"
+          height="36mm"
+          viewBox="0 0 180 180"
+        >
+          <title>Betty · Three faders</title>
+          <g fill="#e2dfda" aria-label="Betty">
+            <path
+              d="M21 3H116C144 3 164 22 164 48C164 64 157 76 144 85C162 92 175 107 175 128C175 156 153 177 122 177H3L11 155H121C139 155 152 143 152 127C152 110 139 97 121 97H115V76H117C131 76 142 64 142 49C142 35 131 24 116 24H13Z"
+            />
+            <rect x="28" y="57" width="6" height="34" rx="3" />
+            <rect x="28" y="111" width="6" height="28" rx="3" />
+            <rect fill="#55eed6" x="18" y="93" width="26" height="16" rx="3" />
+            <rect x="62" y="40" width="6" height="35" rx="3" />
+            <rect x="62" y="95" width="6" height="44" rx="3" />
+            <rect fill="#82caff" x="52" y="77" width="26" height="16" rx="3" />
+            <rect x="96" y="40" width="6" height="19" rx="3" />
+            <rect x="96" y="79" width="6" height="60" rx="3" />
+            <rect fill="#ffbf75" x="86" y="61" width="26" height="16" rx="3" />
+          </g></svg
+        ><strong>BETTY</strong><span> / &nbsp;Input EQ</span
+        ><small>CONTROL STUDY &nbsp;·&nbsp; OFFLINE</small>
+      </header>
+      <nav id="channels" aria-label="Mono input"></nav>
+      <div class="row">
+        <h1 id="title"></h1>
+        <span id="used"></span>
+        <select id="rate" aria-label="Sample rate">
+          <option value="48000">48 kHz</option>
+          <option value="96000" selected>96 kHz</option>
+          <option value="192000">192 kHz</option>
+        </select>
+        <button id="bypass">Bypass</button
+        ><button id="undo" disabled>Undo</button
+        ><button id="reset">Flat</button>
+      </div>
+      <section>
+        <canvas
+          id="curve"
+          tabindex="0"
+          aria-label="Frequency response. Tap to add a band or drag a point. Use Add band and the sliders for keyboard control."
+        ></canvas>
+        <div class="buttons" id="bands"></div>
+        <div id="edit">
+          <b id="selected"></b>
+          <label
+            >Frequency<output id="fo"></output
+            ><input id="freq" type="range" min="0" max="3000" step="1"
+          /></label>
+          <label
+            >Gain<output id="go"></output
+            ><input id="gain" type="range" min="-15" max="15" step=".1"
+          /></label>
+          <label
+            >Width · Q<output id="qo"></output
+            ><input id="q" type="range" min=".3" max="12" step=".05"
+          /></label>
+          <button id="remove">Remove</button>
+        </div>
+      </section>
+      <div id="cuts">
+        <button id="hp">Low cut</button
+        ><label
+          >High-pass<output id="ho"></output
+          ><input id="high" type="range" min="0" max="3000"
+        /></label>
+        <button id="lp">High cut</button
+        ><label
+          >Low-pass<output id="lo"></output
+          ><input id="low" type="range" min="0" max="3000"
+        /></label>
+      </div>
+      <footer>
+        <span
+          >Solid curve · combined EQ &nbsp; / &nbsp; Dotted curve · selected
+          band</span
+        ><span id="peak"></span>
+      </footer>
+      <p>
+        Tap the graph to add a point. Drag it for frequency and gain. Use the
+        wheel over a point or the Q slider for width. Higher Q narrows the band.
+        The two cut filters have separate controls. Each mono input keeps its
+        own settings until you close the page.
+      </p>
+      <p>
+        Example response only. This offline sketch does not play audio or send
+        commands to a mixer. It models ideal filters and omits DC rejection,
+        dynamics and converter response.
+      </p>
+    </main>
+    <script>
+      "use strict";
+      const $ = (id) => document.getElementById(id),
+        plot = $("curve"),
+        ctx = plot.getContext("2d");
+      const colors = [
+        "#68ebc7",
+        "#ffc06f",
+        "#81b8ff",
+        "#d39aff",
+        "#ff8c9b",
+        "#99df67",
+        "#79e3ff",
+        "#fd9b64",
+      ];
+      const label = (n) => String(n).padStart(2, "0"),
+        clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+      const toFreq = (x) => 20 * 10 ** (x * 3),
+        pos = (f) => Math.log10(f / 20) / 3;
+      const hz = (f) =>
+        f < 1000 ? Math.round(f) + " Hz" : (f / 1000).toFixed(2) + " kHz";
+      const db = (g) => (g > 0 ? "+" : "") + g.toFixed(1) + " dB";
+      const fresh = () => ({
+        bands: [],
+        pick: -1,
+        hp: false,
+        lp: false,
+        high: 65,
+        low: 18000,
+        bypass: false,
+      });
+      const channels = Array.from({ length: 12 }, fresh),
+        history = channels.map(() => []);
+      let index = 0,
+        s = channels[0],
+        drag = null,
+        geom;
+      s.bands = [
+        { id: 1, f: 155, g: 3.5, q: 0.8 },
+        { id: 2, f: 430, g: -5, q: 2 },
+        { id: 3, f: 3200, g: 3, q: 1.2 },
+      ];
+      s.pick = 1;
+      s.hp = true;
+      function save() {
+        let h = history[index];
+        h.push(JSON.stringify(s));
+        if (h.length > 60) h.shift();
+        $("undo").disabled = false;
+      }
+      function press(el, on) {
+        el.setAttribute("aria-pressed", String(on));
+      }
+      function button(text, fn, on) {
+        const b = document.createElement("button");
+        b.textContent = text;
+        b.onclick = fn;
+        if (on !== undefined) press(b, on);
+        return b;
+      }
+      channels.forEach((_, i) =>
+        $("channels").append(
+          button(
+            label(i + 1),
+            () => {
+              index = i;
+              s = channels[i];
+              drag = null;
+              render();
+            },
+            i === 0,
+          ),
+        ),
+      );
+      function add(f, g) {
+        if (s.bands.length >= 8) return;
+        save();
+        const id =
+          colors.findIndex((_, i) => !s.bands.some((b) => b.id === i + 1)) + 1;
+        s.pick = s.bands.length;
+        s.bands.push({
+          id,
+          f: clamp(f, 20, 20000),
+          g: clamp(g, -15, 15),
+          q: 1,
+        });
+        render();
+      }
+      function render() {
+        [...$("channels").children].forEach((b, i) => press(b, i === index));
+        $("title").textContent = "Input " + label(index + 1) + " · Mono";
+        const count = s.bands.length;
+        $("used").textContent = count + " / 8 bands used";
+        $("undo").disabled = !history[index].length;
+        press($("bypass"), s.bypass);
+        press($("hp"), s.hp);
+        press($("lp"), s.lp);
+        $("bands").replaceChildren();
+        s.bands.forEach((b, i) => {
+          const t = button(
+            b.id,
+            () => {
+              s.pick = i;
+              render();
+            },
+            i === s.pick,
+          );
+          t.style.color = colors[b.id - 1];
+          t.title = "Select band " + b.id;
+          $("bands").append(t);
+        });
+        const plus = button("+ Add band", () =>
+          add(
+            toFreq([0.55, 0.32, 0.76, 0.18, 0.88, 0.43, 0.66, 0.08][count]),
+            0,
+          ),
+        );
+        plus.disabled = count === 8;
+        $("bands").append(plus);
+        const hint = document.createElement("span");
+        hint.id = "hint";
+        hint.dataset.full = count === 8;
+        hint.textContent =
+          count === 8
+            ? "All eight bands in use. Move or remove a point."
+            : "Tap to add · Drag to adjust";
+        $("bands").append(hint);
+        sync();
+      }
+      function sync() {
+        const b = s.bands[s.pick];
+        $("selected").textContent = b ? "Band " + b.id : "No band";
+        $("selected").style.color = b ? colors[b.id - 1] : "#a7b5c6";
+        for (const id of ["freq", "gain", "q", "remove"]) $(id).disabled = !b;
+        $("freq").value = b ? pos(b.f) * 3000 : 1500;
+        $("gain").value = b ? b.g : 0;
+        $("q").value = b ? b.q : 1;
+        $("fo").value = b ? hz(b.f) : "—";
+        $("go").value = b ? db(b.g) : "—";
+        $("qo").value = b ? b.q.toFixed(2) : "—";
+        $("high").value = pos(s.high) * 3000;
+        $("low").value = pos(s.low) * 3000;
+        $("ho").value = hz(s.high);
+        $("lo").value = hz(s.low);
+        draw();
+      }
+      function draw() {
+        const w = plot.clientWidth,
+          h = plot.clientHeight,
+          d = devicePixelRatio || 1;
+        if (
+          plot.width !== Math.round(w * d) ||
+          plot.height !== Math.round(h * d)
+        ) {
+          plot.width = Math.round(w * d);
+          plot.height = Math.round(h * d);
+        }
+        ctx.setTransform(d, 0, 0, d, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+        const l = 43,
+          r = w - 21,
+          u = 23,
+          v = h - 36,
+          ww = r - l,
+          hh = v - u;
+        const X = (f) => l + pos(f) * ww,
+          Y = (g) => u + ((18 - g) * hh) / 36;
+        geom = { l, r, u, v, X, Y };
+        ctx.font = "11px ui-monospace,monospace";
+        ctx.textBaseline = "middle";
+        function line(x, y, a, b, color) {
+          ctx.beginPath();
+          ctx.moveTo(x, y);
+          ctx.lineTo(a, b);
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#91a4b7";
+        for (let g = -18; g <= 18; g += 6) {
+          line(l, Y(g), r, Y(g), g === 0 ? "#536777" : "#28333f");
+          ctx.fillText(g > 0 ? "+" + g : g, l - 9, Y(g));
+        }
+        ctx.textAlign = "center";
+        for (const f of [
+          20, 30, 40, 50, 60, 70, 80, 90, 100, 150, 200, 300, 400, 500, 600,
+          700, 800, 900, 1000, 1500, 2000, 3000, 4000, 5000, 6000, 7000, 8000,
+          9000, 10000, 15000, 20000,
+        ]) {
+          const major = (
+            w < 530
+              ? [20, 100, 500, 2000, 10000, 20000]
+              : [20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000]
+          ).includes(f);
+          line(X(f), u, X(f), v, major ? "#2b3845" : "#1b252f");
+          if (major) ctx.fillText(f < 1000 ? f : f / 1000 + "k", X(f), v + 19);
+        }
+        const warp = (f) => Math.tan((Math.PI * f) / Number($("rate").value));
+        const bells = s.bands.map((b) => ({
+          c: warp(b.f),
+          a: 10 ** (b.g / 40),
+          q: b.q,
+        }));
+        const hi = warp(s.high),
+          lo = warp(s.low);
+        let peak = -Infinity;
+        const total = [],
+          selected = [];
+        for (let i = 0; i <= Math.ceil(ww); i++) {
+          const f = warp(toFreq(i / ww));
+          let sum = 0;
+          if (s.hp) sum -= 10 * Math.log10(1 + (hi / f) ** 4);
+          if (s.lp) sum -= 10 * Math.log10(1 + (f / lo) ** 4);
+          bells.forEach(({ a, c, q }, j) => {
+            const t = f / c,
+              z = (1 - t * t) ** 2,
+              k = (t / q) ** 2;
+            const g = 10 * Math.log10((z + k * a * a) / (z + k / (a * a)));
+            if (j === s.pick) selected.push(Y(g));
+            sum += g;
+          });
+          peak = Math.max(peak, sum);
+          total.push(Y(s.bypass ? 0 : sum));
+        }
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(l, u, ww, hh);
+        ctx.clip();
+        function path(values, color, width) {
+          ctx.beginPath();
+          values.forEach((y, i) =>
+            i ? ctx.lineTo(l + i, y) : ctx.moveTo(l, y),
+          );
+          ctx.strokeStyle = color;
+          ctx.lineWidth = width;
+          ctx.stroke();
+        }
+        const current = s.bands[s.pick];
+        if (current) {
+          ctx.setLineDash([4, 5]);
+          path(selected, colors[current.id - 1], 1.35);
+          ctx.setLineDash([]);
+        }
+        path(total, s.bypass ? "#a7b5c6" : "#79eed3", 2.6);
+        ctx.lineTo(r, Y(0));
+        ctx.lineTo(l, Y(0));
+        ctx.closePath();
+        ctx.fillStyle = "#61dfbe18";
+        ctx.fill();
+        ctx.restore();
+        s.bands
+          .map((b, i) => [b, i])
+          .sort((a, b) => (a[1] === s.pick) - (b[1] === s.pick))
+          .forEach(([b, i]) => {
+            const x = X(b.f),
+              y = Y(b.g),
+              c = colors[b.id - 1];
+            if (i === s.pick) {
+              ctx.beginPath();
+              ctx.arc(x, y, 16, 0, Math.PI * 2);
+              ctx.lineWidth = 1.5;
+              ctx.strokeStyle = c;
+              ctx.stroke();
+            }
+            ctx.beginPath();
+            ctx.arc(x, y, 11, 0, Math.PI * 2);
+            ctx.fillStyle = c;
+            ctx.fill();
+            ctx.fillStyle = "#101922";
+            ctx.font = "bold 12px system-ui";
+            ctx.fillText(b.id, x, y);
+          });
+        $("peak").textContent = s.bypass
+          ? "Bypassed · flat response"
+          : "Peak response " + db(peak);
+      }
+      function pointer(e) {
+        const rect = plot.getBoundingClientRect(),
+          x = e.clientX - rect.left,
+          y = e.clientY - rect.top;
+        const { l, r, u, v, X, Y } = geom;
+        let hit = -1,
+          dist = 21;
+        s.bands.forEach((b, i) => {
+          const a = Math.hypot(X(b.f) - x, Y(b.g) - y);
+          if (a <= dist) {
+            dist = a;
+            hit = i;
+          }
+        });
+        return {
+          hit,
+          f: toFreq(clamp((x - l) / (r - l), 0, 1)),
+          g: clamp(18 - (36 * (y - u)) / (v - u), -15, 15),
+          inside: x >= l && x <= r && y >= u && y <= v,
+        };
+      }
+      plot.onpointerdown = (e) => {
+        if (drag !== null || e.button !== 0) return;
+        const p = pointer(e);
+        if (p.hit < 0) {
+          if (!p.inside || s.bands.length === 8) return;
+          add(p.f, p.g);
+        } else {
+          s.pick = p.hit;
+          save();
+          render();
+        }
+        drag = e.pointerId;
+        plot.setPointerCapture(drag);
+      };
+      plot.onpointermove = (e) => {
+        if (e.pointerId !== drag) return;
+        const p = pointer(e),
+          b = s.bands[s.pick];
+        if (b) {
+          b.f = p.f;
+          b.g = p.g;
+          sync();
+        }
+      };
+      plot.onlostpointercapture = () => (drag = null);
+      plot.onwheel = (e) => {
+        const i = pointer(e).hit;
+        if (i < 0) return;
+        e.preventDefault();
+        save();
+        s.pick = i;
+        const b = s.bands[i];
+        b.q = clamp(b.q * Math.exp(-e.deltaY * 0.002), 0.3, 12);
+        render();
+      };
+      for (const id of ["freq", "gain", "q", "high", "low"]) {
+        const el = $(id);
+        el.onpointerdown = save;
+        el.onkeydown = save;
+        el.oninput = () => {
+          const b = s.bands[s.pick],
+            val = Number(el.value);
+          if (id === "high") {
+            s.high = Math.min(toFreq(val / 3000), s.low / 1.01);
+            s.hp = true;
+            press($("hp"), true);
+          } else if (id === "low") {
+            s.low = Math.max(toFreq(val / 3000), s.high * 1.01);
+            s.lp = true;
+            press($("lp"), true);
+          } else if (b) {
+            if (id === "freq") b.f = toFreq(val / 3000);
+            else b[id === "q" ? "q" : "g"] = val;
+          }
+          sync();
+        };
+      }
+      for (const id of ["hp", "lp", "bypass"])
+        $(id).onclick = () => {
+          save();
+          s[id] = !s[id];
+          render();
+        };
+      $("remove").onclick = () => {
+        save();
+        s.bands.splice(s.pick, 1);
+        s.pick = Math.min(s.pick, s.bands.length - 1);
+        render();
+      };
+      $("reset").onclick = () => {
+        save();
+        s = channels[index] = fresh();
+        render();
+      };
+      $("undo").onclick = () => {
+        if (history[index].length) {
+          s = channels[index] = JSON.parse(history[index].pop());
+          render();
+        }
+      };
+      $("rate").onchange = draw;
+      new ResizeObserver(draw).observe(plot);
+      render();
+    </script>
+  </body>
+</html>

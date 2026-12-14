@@ -14,7 +14,7 @@ module tb_system;
     reg [7:0] din,mgmt;
     wire tv,available,waiting,ending,complete,enabled;
     wire [7:0] dout,read_data;
-    reg [31:0] cfg[0:733];
+    reg [31:0] cfg[0:758];
     reg [335:0] expected[0:19];
     reg [7:0] ethernet[0:21959],arp[0:71];
     integer rate,n,t,i,j,bit_index,frac,period,completed,worst,tx_count,tag,slot;
@@ -86,11 +86,11 @@ module tb_system;
             rst=1; tick=0; wr=0; rv=0; write=0; last=0; fs=0; bclk=0;
             repeat(5) @(negedge clk); rst=0;
             control(0,(rate<<18)+63);
-            for(i=0;i<560;i=i+1) control(1024+i,cfg[i]);
+            for(i=0;i<585;i=i+1) control(1024+i,cfg[i]);
             control(2048,0);
             control(2304,0);
-            for(i=0;i<86;i=i+1) control(2305,cfg[560+i]);
-            control(2306,cfg[646]);
+            for(i=0;i<86;i=i+1) control(2305,cfg[585+i]);
+            control(2306,cfg[671]);
             prime;
             frac=0; tx_count=0;
             period=125000000/(48000<<rate);
@@ -111,8 +111,8 @@ module tb_system;
                         if(t==0) begin addr=2; data=2; end
                         if(t==1) begin addr=3; data=2; end
                         if(t==2) begin addr=2304; data=0; end
-                        if(t>=3 && t<=88) begin addr=2305; data=cfg[647+t-3]; end
-                        if(t==89) begin addr=2306; data=cfg[733]; end
+                        if(t>=3 && t<=88) begin addr=2305; data=cfg[672+t-3]; end
+                        if(t==89) begin addr=2306; data=cfg[758]; end
                     end
                     frac=frac+512;
                     if(frac>=period) begin
@@ -127,7 +127,7 @@ module tb_system;
                     if(tv) tx_count=tx_count+1;
                     if(t==2 && (dut.local_valid!==63 || !dut.have_usb ||
                        dut.have_net!==(n!=0))) fail;
-                    if(t==227 && dut.mixer.live!==63) fail;
+                    if(t==227 && dut.mixer.live!==4095) fail;
                     if(complete && completed==0) begin
                         completed=t+1;
                         if(completed>worst) worst=completed;
@@ -145,7 +145,7 @@ module tb_system;
             if(dut.dac_word!==0 || enabled || !complete) fail;
             attached=1; mute=0;
         end
-        $display("PASS system frames=%0d stereo=6 usb_to_network=1 sources=180 peak=%0d outputs=14",frames,worst);
+        $display("PASS system frames=%0d mono=12 bands=8 usb_to_network=1 sources=180 peak=%0d outputs=14",frames,worst);
         $finish;
     end
 endmodule
