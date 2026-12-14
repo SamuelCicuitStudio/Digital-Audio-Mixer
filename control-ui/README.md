@@ -9,7 +9,7 @@ Open [index.html](index.html) from a local copy of this folder. Keep its subfold
 ## Mix a show
 
 1. **Patch** selects the twelve FLEX roles on the chosen Betty. Pick a layout or change one socket. Name the port here or tap the header in its channel editor. Direction changes mute the new path and clear affected sends.
-2. **Mixer** keeps a single Main L/R beside all linked inputs. Swipe across the channel headers, scroll with a wheel or tap the arrows to move along the row. Drag two faders together, tap a dB number for precise entry, or use the arrow keys for 0.5 dB changes. A focused fader also accepts Home for silence and 0 for unity. Tap a channel header for input setup, its graph for EQ, or G/C/L (Dyn on a phone) for dynamics. Tap **48 V** directly on a mic strip and confirm the unit and FLEX number. The channel stays muted after either change. Line inputs lock this control. The top left button returns to faders.
+2. **Mixer** keeps a single Main L/R beside all linked inputs. Swipe across the channel headers, scroll with a wheel or tap the arrows to move along the row. Tap the visible range between the arrows to jump to a named input in Mixer or AUX mixes. The other channels stay in the row. Drag two faders together, tap a dB number for precise entry, or use the arrow keys for 0.5 dB changes. A focused fader also accepts Home for silence and 0 for unity. Tap a channel header for input setup, its graph for EQ, or G/C/L (Dyn on a phone) for dynamics. Tap **48 V** directly on a mic strip and confirm the unit and FLEX number. The channel stays muted after either change. Line inputs lock this control. The top left button returns to faders.
 3. **Routing → AUX mixes** selects one wired monitor. Rename it for the performer. The faders now change only the selected send. Choose pre-fader for an independent stage mix. Post-fader follows channel level. Tap OFF to restore a send or start it at −15 dB. MUTE AUX affects only that output. Channel mute and solo in place affect Main and sends. PHONES follows Main L/R.
 4. **Scenes** stores the whole setup in browser storage. Recall starts globally muted, with phantom off and solos cleared. Review the patch before releasing mute. The editor folder button saves or loads EQ and dynamics separately. Full input presets also include digital trim and DC block. Faders, preamp gain, phantom, labels and routing stay with the channel. Private browsing and storage restrictions can limit persistence.
 
@@ -28,6 +28,8 @@ Read EQ gain on the left and spectral level on the right. Both share 20 Hz to 20
 ![One continuous input row and a single Main L/R](assets/previews/linked-mixer.png)
 
 In **System**, choose six units. Set the PC to Betty 02 and Main L/R to Betty 03. Return to Mixer. Swipe along the 36 inputs in the default 6-in / 6-out layout. Each label gives the box and physical socket. B2·01 is the first FLEX on Betty 02. The master stays on screen. The starting master output is Betty 01 and can be moved independently of the PC. **Patch** selects the box whose physical sockets you want to change.
+
+[See the landscape phone view on Betty 06](assets/previews/linked-phone.png). Tap the input range to reach a named channel without changing Main, the selected AUX or any fader.
 
 ![One wired monitor with inputs from several units](assets/previews/linked-aux.png)
 

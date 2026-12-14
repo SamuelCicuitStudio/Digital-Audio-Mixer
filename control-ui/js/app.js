@@ -471,6 +471,10 @@ document.addEventListener("change", (e) => {
     c = selected(),
     p = box().channels[ui.patch];
   switch (el.id) {
+    case "jumpInput":
+      if (v !== "") jumpInput(i);
+      el.value = "";
+      break;
     case "monitorUnit":
       chooseMonitor(i);
       break;
@@ -673,7 +677,11 @@ function resizePlots() {
   if ($("curve")) $("curve").innerHTML = curve(selected());
 }
 window.addEventListener("resize", () => {
-  document.querySelector(".strips")?.dispatchEvent(new Event("scroll"));
+  const row = document.querySelector(".strips");
+  if (row) {
+    fitStrips(row);
+    row.dispatchEvent(new Event("scroll"));
+  }
   if ($("body") && ui.tab === "Sends") refreshInspector();
   else resizePlots();
 });

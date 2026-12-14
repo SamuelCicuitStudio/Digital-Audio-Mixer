@@ -163,7 +163,12 @@ def run(browser, previews=False):
     pg.evaluate("document.querySelector('.strips').scrollLeft=0")
     tap("scrollRight")
     pg.wait_for_function("document.querySelector('.strips').scrollLeft>60")
-    pg.locator('[data-op=phantom][data-val="60"]').scroll_into_view_if_needed()
+    pg.select_option("#jumpInput", "60")
+    ok("""document.querySelector('.strips .located').dataset.lane==='60'
+        && document.querySelectorAll('.strips .strip').length===36
+        && document.querySelector('#f60').getBoundingClientRect().right < document.querySelector('.master').getBoundingClientRect().left""")
+    assert pg.evaluate("JSON.stringify(ins().map(c=>c.fader))") == before
+    snap("linked-phone")
     tap("phantom", 60)
     ok(
         "$('dialog').innerText.includes('Betty 06') && $('dialog').innerText.includes('FLEX 01')"
@@ -173,6 +178,7 @@ def run(browser, previews=False):
         "mixChannel(60).phantom && mixChannel(60).mute && !mixChannel(0).phantom && !mixChannel(0).mute"
     )
     assert pg.locator(".master").bounding_box() == fixed
+    ok("ins().filter(c=>c.phantom).map(c=>c.id).join(',')==='60'")
     pg.press("#f60", "0")
     ok("mixChannel(60).fader===0 && mixChannel(0).fader===-2.5")
     tap("mini", 60)
@@ -192,6 +198,11 @@ def run(browser, previews=False):
     pg.select_option("#monitorUnit", "31")
     ok(
         "ui.bus===31 && dest().box===2 && document.querySelectorAll('.strips .strip').length===36"
+    )
+    assert "B6·01 · MC" in pg.locator('#jumpInput option[value="60"]').inner_text()
+    pg.select_option("#jumpInput", "0")
+    ok(
+        "ui.bus===31 && state.mainUnit===2 && document.querySelector('.strips').scrollLeft<1"
     )
     tap("sendEnable", 0)
     tap("pre", 0)
@@ -327,6 +338,12 @@ def run(browser, previews=False):
             "go('Scenes')",
         ]:
             pg.evaluate("()=>{" + cmd + "}")
+            if cmd in ("go('Mixer')", "go('Routing')"):
+                ok("""(()=>{const row=document.querySelector('.strips');
+                const gap=parseFloat(getComputedStyle(row).columnGap);
+                const stride=row.firstElementChild.getBoundingClientRect().width+gap;
+                const n=Math.round((row.clientWidth+gap)/stride);
+                return n>=3 && Math.abs(n*stride-row.clientWidth-gap)<1})()""")
             failed = pg.evaluate(
                 """()=>[...document.querySelectorAll('#top,#workspace,.strips,.strip,.detail,.parameters,.plot-pane,.editor-top,.console,.desk-head,.monitorHead,.eq-title,.editor-top .tabs,.editor-actions,.patchEdit,.band-head')].filter(e=>e.scrollHeight>e.clientHeight+1||(!e.classList.contains("strips")&&e.scrollWidth>e.clientWidth+1)).map(e=>[e.className||e.id,e.scrollHeight-e.clientHeight,e.scrollWidth-e.clientWidth])"""
             )

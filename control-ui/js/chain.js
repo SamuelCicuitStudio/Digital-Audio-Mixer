@@ -116,12 +116,38 @@ function targetPicker() {
   return `<label class="unit-pick"><span>Patch</span><select id="targetUnit" aria-label="Patch unit">${opts(unitOptions(), ui.unit)}</select></label>`;
 }
 function stripNavigation() {
-  if (ins().length <= 6) return "";
-  return `<div class="stripNav">${tool("scrollLeft", "Earlier inputs", "prev", "", 16)}<output id="spanLabel" aria-label="Visible inputs"></output>${tool("scrollRight", "Later inputs", "next", "", 16)}</div>`;
+  const list = ins();
+  if (list.length <= 6) return "";
+  const targets = list.map((c) => [c.id, slotLabel(c) + " · " + c.name]);
+  return `<div class="stripNav">${tool("scrollLeft", "Earlier inputs", "prev", "", 16)}
+  <div class="stripJump" title="Jump to input"><output id="spanLabel" aria-label="Visible inputs"></output>${icon("down", 13)}
+  <select id="jumpInput" aria-label="Jump to input"><option value="" disabled selected>Jump to input</option>${opts(targets, "")}</select></div>
+  ${tool("scrollRight", "Later inputs", "next", "", 16)}</div>`;
+}
+function jumpInput(id) {
+  const lane = document.querySelector('.strips [data-lane="' + id + '"]');
+  if (!lane) return;
+  document.querySelector(".strips .located")?.classList.remove("located");
+  lane.classList.add("located");
+  lane.scrollIntoView({ inline: "start", block: "nearest" });
+  setTimeout(() => lane.classList.remove("located"), 1500);
+}
+// Fit a whole number of faders between the left margin and the pinned master.
+// The CSS flex basis is the minimum touch width for the current breakpoint.
+function fitStrips(row) {
+  if (row.childElementCount <= 6 || !row.clientWidth) return;
+  const gap = parseFloat(getComputedStyle(row).columnGap);
+  const basis = parseFloat(getComputedStyle(row.firstElementChild).flexBasis);
+  const columns = Math.max(1, Math.floor((row.clientWidth + gap) / (basis + gap)));
+  row.style.setProperty("--lane-width", (row.clientWidth + gap) / columns - gap + "px");
 }
 function scrollInputs(dir) {
   const row = document.querySelector(".strips");
-  if (row) row.scrollBy({ left: dir * Math.max(90, row.clientWidth * 0.87), behavior: "smooth" });
+  if (row)
+    row.scrollBy({
+      left: dir * (row.clientWidth + parseFloat(getComputedStyle(row).columnGap)),
+      behavior: "smooth",
+    });
 }
 function restoreStrips() {
   const row = document.querySelector(".strips");
@@ -135,7 +161,11 @@ function restoreStrips() {
     const first = visible.findIndex((r) => r.right > view.left + 7),
       last = visible.findLastIndex((r) => r.left < view.right - 7);
     $("spanLabel").textContent = first + 1 + "–" + (last + 1) + " / " + lanes.length;
+    document.querySelector('[data-op="scrollLeft"]').disabled = row.scrollLeft <= 1;
+    document.querySelector('[data-op="scrollRight"]').disabled =
+      row.scrollWidth - row.clientWidth - row.scrollLeft <= 1;
   }
+  fitStrips(row);
   row.scrollLeft = ui.scroll || 0;
   row.addEventListener("scroll", moved, { passive: true });
   row.addEventListener(
