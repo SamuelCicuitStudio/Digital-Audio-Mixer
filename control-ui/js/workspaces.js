@@ -4,7 +4,7 @@ const pageHead = (title, text, actions = "") =>
   `<div class="page-head"><div><h1>${title}</h1><p>${text}</p></div><div class="row">${actions}</div></div>`;
 function patch() {
   const c = box().channels[ui.patch];
-  return `<div class="page">${pageHead("FLEX patch", "Each socket can carry one input or one balanced line send.", `<select id="preset" aria-label="Patch preset"><option value="">Quick layout…</option>${[6, 8, 12, 0].map((i) => `<option value="${i}">${i} in / ${12 - i} out</option>`).join("")}</select>`)}
+  return `<div class="page">${pageHead("FLEX patch", "Each socket can carry one input or one balanced line send.", `<select id="preset" aria-label="Patch preset"><option value="">Quick layout…</option>${[8, 6, 12, 0].map((i) => `<option value="${i}">${i} in / ${12 - i} out</option>`).join("")}</select>`)}
  <div class="panel sockets">
  <div class="row"><strong>${unitName(ui.unit)}</strong><span class="count">${ins(box()).length} inputs</span><span class="count orange">${outs(box()).length} outputs</span><div class="spacer"></div><span class="muted">FLEX 01–12</span></div>
  <div class="ports">${box()
@@ -39,6 +39,8 @@ function applyPatch(changes) {
     "Apply patch",
     () => {
       commitBoundary(() => {
+        stopPlayback(false);
+        deck.output = "main";
         for (const [i, role] of ports) {
           const c = box().channels[i];
           Object.assign(c, {
@@ -184,16 +186,14 @@ function returnDialog(index = -1) {
     },
   );
 }
-function scenes() {
-  return `<div class="page scenes-page">${pageHead("Scenes", "Store mixer settings in this browser. Phantom power and solos are excluded.", '<button class="primary" data-op="save">' + icon("save", 16) + " Save scene</button>")}
- <div class="sceneList">${[["default", "Soundcheck", demo()], ...Object.entries(library).map(([id, s]) => [id, s.scene, s])].map(([id, n, s]) => `<div class="panel row">${icon("Scenes", 26)}<div class="name"><h2>${esc(n)}</h2><p>${s.count} × Betty · ${s.rate} kHz · ${ins(s.units[0]).length} inputs on Betty 01</p></div><div class="spacer"></div><button data-op="recall" data-val="${id}">Recall</button>${id === "default" ? "" : tool("deleteScene", "Delete scene", "trash", `data-val="${id}"`)}</div>`).join("")}</div>
- <p class="hint">Recall replaces the whole simulated setup, clears phantom and starts globally muted. Use Mute all to release the preview after review.</p></div>`;
-}
 function systemPage() {
   const count = state.count;
+  const profile = boundGroup() ? pcProfile() : null;
   return `<div class="page system-page ${ui.settingsTab === "Details" ? "show-info" : ""}">${pageHead(
     "System",
-    "Offline session · No mixer connected. Clock, transport and metering are simulated.",
+    boundGroup()
+      ? "Gateway profiles loaded · mixer and metering remain simulated."
+      : "Preview session · Clock, transport and metering are simulated.",
     choices(
       "settingsTab",
       [
@@ -205,7 +205,7 @@ function systemPage() {
   )}
  <div class="system-grid"><div class="panel"><h2>Audio clock</h2><p>Choose a sample rate for all linked units.</p>${choices(
    "rate",
-   [48, 96, 192].map((r) => [r, r + " kHz"]),
+   groupRates(boundGroup() ? fleet.group : null).map((r) => [r, r + " kHz"]),
    state.rate,
  )}
  <p>24-bit PCM · 32-bit TDM slots. Physical clock qualification is pending.</p></div>
@@ -219,8 +219,8 @@ function systemPage() {
    state.pc,
  )}</select></label>
  <p>Preview a PC connection on any unit. The timing leader stays on Betty 01. Changes clear computer returns. One Main mix feeds the selected pair. Processing remote inputs on Main is a preview.</p></div>
- <div class="panel"><h2>Computer audio</h2><div class="row between">NETWORK <button data-op="network" ${pressed(state.network)}>${state.network ? "On" : "Off"}</button></div><p>${state.network ? count * 12 + " capture + playback slots via " + unitName(state.pc) : "No network session"}</p>
- <div class="row between">USB audio <button data-op="usb" ${pressed(state.usb)} ${!state.network && count > 1 ? "disabled" : ""}>${state.usb ? "On" : "Off"}</button></div>
+ <div class="panel"><h2>Computer audio</h2><div class="row between">NETWORK <button data-op="network" ${pressed(state.network)} ${profile && !profile.network ? "disabled" : ""}>${state.network ? "On" : "Off"}</button></div><p>${state.network ? count * 12 + " capture + playback slots via " + unitName(state.pc) : "No network session"}</p>
+ <div class="row between">USB audio <button data-op="usb" ${pressed(state.usb)} ${(!state.network && count > 1) || (profile && !profile.usb) ? "disabled" : ""}>${state.usb ? "On" : "Off"}</button></div>
  <p>${state.usb ? "12 local slots on " + unitName(state.pc) : "No USB session"}. USB stays local to the serving mixer. PHONES always follows Main L/R.</p></div></div>
  <div class="panel details"><h2>Review scope</h2><p>Simulated meters and routing. Channel settings are editable. Hardware I/O, audio streaming, measured gain reduction, physical protection and synchronized recall still need integration.</p><p>Main L/R processing and EQ spectrum are previews. The optional mic is on this browser only. LINK currently carries raw sources. A single processed mix across all boxes needs additional FPGA work. Hardware spectrum transport, additional effects and virtual soundcard drivers are pending.</p></div></div>`;
 }

@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: MIT
 "use strict";
 // Only a Betty controller can report an authoritative roster. Do not probe IPs.
-const fleet = { boards: [], view: "", busy: false, note: "", source: "preview" };
+const fleet = { group: null, boards: [], view: "", busy: false, note: "", source: "preview" };
 const boardStream = "pcm16-stereo-48000-v1";
 function previewUnits() {
   return state.units.map((unit, i) => ({
     id: "preview-" + i,
     name: unitName(i),
     model: "BTY-12",
-    firmware: "Preview 0.3",
+    firmware: "Preview 0.4",
     preview: true,
     flex: unit.channels.length,
     eqBands: 8,
@@ -51,6 +51,13 @@ function validateRoster(data) {
       rates: Array.isArray(b.rates)
         ? b.rates.filter((n) => Number.isInteger(n) && n > 0 && n < 1000).slice(0, 8)
         : [],
+      destinations: Array.isArray(b.destinations)
+        ? b.destinations.filter(
+            (v) =>
+              typeof v === "string" &&
+              /^(main|left|right|[a-zA-Z0-9_-]+\.(0[1-9]|1[012]))$/.test(v),
+          )
+        : [],
       playback:
         b.playback === boardStream &&
         b.network === true &&
@@ -62,7 +69,12 @@ function validateRoster(data) {
   });
 }
 function streamBoards() {
-  return fleet.boards.filter((b) => b.playback === boardStream);
+  return fleet.boards.filter(
+    (b) =>
+      b.playback === boardStream &&
+      b.destinations.length &&
+      (!appBridge() || typeof appBridge().openStream === "function"),
+  );
 }
 function boardsPage() {
   const preview = fleet.source === "preview";
@@ -81,18 +93,18 @@ function boardsPage() {
       ]
     : [];
   return `<div class="device-page boards-view">
-   <div class="device-bar"><div><h1>Boards</h1><span class="edition">UI 0.3 · ${preview ? "Preview session" : list.length + " reported"}</span></div>
-   <button data-op="scanBoards" class="primary" ${fleet.busy ? "disabled" : ""}>${icon("Boards")}${fleet.busy ? "Scanning…" : "Scan boards"}</button></div>
+   <div class="device-bar"><div><h1>Boards</h1><span class="edition">UI 0.4 · ${preview ? "Preview session" : list.length + " reported"}</span></div>
+   <div class="row">${fleet.group ? `<button data-op="joinBoards">${boundGroup() ? "Scenes" : "Open chain"}</button>` : ""}<button data-op="scanBoards" class="primary" ${fleet.busy ? "disabled" : ""}>${icon("Boards")}${fleet.busy ? "Scanning…" : "Scan boards"}</button></div></div>
    <div class="fleet-grid">
    <div class="board-list" aria-label="Board profiles">${list.map((v) => `<button data-op="boardProfile" data-val="${esc(v.id)}" ${pressed(v === b)}>${icon("System", 20)}<span><b>${esc(v.name)}</b><small>${esc(v.model)} · ${tag(v)}</small></span>${icon("next", 16)}</button>`).join("") || "<p>No boards found</p>"}</div>
    ${
      b
        ? `<section class="board-detail">
     <div class="board-head"><div><h2>${esc(b.name)}</h2><p>${esc(b.model)} · ${esc(b.firmware)} · ${esc(b.id)}</p></div>
-      <span class="badge">${tag(b)}</span></div>
+      <span class="badge">${fleet.group?.master === b.id ? "Master · " : ""}${tag(b)}</span></div>
     <dl>${detail.map(([name, value]) => `<div><dt>${name}</dt><dd>${value}</dd></div>`).join("")}</dl>
     <div class="board-foot"><span>${b.rates.length ? b.rates.join(" / ") + " kHz" : "Rates unknown"}</span>
-    ${b.preview ? '<button data-op="goto" data-val="System">Edit preview</button>' : `<button data-op="chooseBoard" data-val="${esc(b.id)}" ${b.playback ? "" : "disabled"}>${icon("Player", 16)} Use in Player</button>`}</div>
+    ${b.preview ? '<button data-op="goto" data-val="System">Edit preview</button>' : `<button data-op="chooseBoard" data-val="${esc(b.id)}" ${streamBoards().includes(b) ? "" : "disabled"}>${icon("Player", 16)} Use in Player</button>`}</div>
     </section>`
        : '<section class="board-detail empty-fleet">Open the console from a Betty gateway, then scan again.</section>'
    }
@@ -102,7 +114,7 @@ function boardsPage() {
 }
 async function scanBoards() {
   if (fleet.busy) return;
-  if (location.protocol === "file:") {
+  if (location.protocol === "file:" && !appBridge()) {
     fleet.note =
       "Offline file · Showing preview profiles. Open the console from a Betty gateway for discovery.";
     render();
@@ -111,30 +123,43 @@ async function scanBoards() {
   fleet.busy = true;
   fleet.note = "Checking this gateway…";
   render();
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 3500);
   try {
-    const response = await fetch("/api/betty/boards", {
-      signal: controller.signal,
-      cache: "no-store",
-      redirect: "error",
-    });
-    if (!response.ok) throw Error();
-    fleet.boards = validateRoster(await response.json());
-    fleet.source = "gateway";
-    fleet.note =
-      "Gateway profiles · Only compatible receivers can accept Player audio. Mixer controls remain a preview.";
+    const roster = await gateway("discover");
+    const boards = validateRoster(roster);
+    const group = rosterGroup(roster.group, boards);
+    if (deck.target && !sameGroup(fleet.group, group)) selectPlayerTarget("");
+    fleet.boards = boards;
+    fleet.group = group;
+    fleet.source = appBridge() ? "app" : "gateway";
+    fleet.note = group
+      ? `Master · ${masterBoard().name} · ${group.members.length} linked · ${appBridge() ? "App" : "Gateway"} discovery`
+      : "Profiles received. No compatible linked session reported.";
+    masterLibrary = [];
+    if (state.roster)
+      for (const c of sockets())
+        if (c.phantom && !allowPhantom(c)) {
+          c.phantom = false;
+          c.mute = true;
+        }
+    if (group?.scenes) await refreshMasterScenes();
   } catch {
+    fleet.group = null;
+    masterLibrary = [];
     fleet.boards = [];
     fleet.source = "preview";
+    if (state.roster)
+      for (const c of sockets()) {
+        c.phantom = false;
+        c.mute = true;
+      }
     fleet.note = "No valid gateway response. Showing the preview session only.";
   } finally {
-    clearTimeout(timer);
     fleet.busy = false;
-    if (deck.target && !streamBoards().some((b) => b.id === deck.target)) {
+    if (deck.target && (!streamBoards().some((b) => b.id === deck.target) || !playerOutput())) {
       stopPlayback(false, "Receiver unavailable. Select another output.");
       deck.target = "";
+      deck.output = "main";
     }
-    if (ui.page === "Boards" || ui.page === "Player") render();
+    if (["Boards", "Player", "Scenes"].includes(ui.page)) render();
   }
 }

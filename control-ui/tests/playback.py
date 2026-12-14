@@ -3,13 +3,15 @@
 
 import asyncio
 import io
+import json
 import math
 import struct
 import sys
 import wave
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
-from aiohttp import web
+from aiohttp import ClientSession, web
 from playwright.async_api import async_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -116,7 +118,10 @@ async def exercise(browser, url, previews):
     await page.goto(url)
     await go("Boards")
     await click("scanBoards")
-    await page.wait_for_function("fleet.boards.length===2")
+    await page.wait_for_function("fleet.boards.length===2 && !fleet.busy")
+    assert await page.evaluate(
+        "state.count===1 && ins().length===8 && outs().length===4"
+    )
     await snap("boards")
     await page.click('[data-op=boardProfile][data-val="lab-b"]')
     assert await page.is_disabled("[data-op=chooseBoard]")
@@ -128,7 +133,7 @@ async def exercise(browser, url, previews):
     assert not (await stats())["active"]
     await page.click("dialog .primary")
     try:
-        await page.wait_for_function("deck.received>=6")
+        await page.wait_for_function("deck.received>=6 && !deck.audio.paused")
     except Exception:
         print(
             await stats(),
@@ -142,6 +147,7 @@ async def exercise(browser, url, previews):
     assert 1990 < report["left_peak"] < 2130 and 980 < report["right_peak"] < 1080, (
         report
     )
+    assert report["output"] == "main"
     print("Loopback received", report)
     await page.wait_for_function(
         "document.getElementById('playMeterL').style.width && deck.received>54"
@@ -162,6 +168,103 @@ async def exercise(browser, url, previews):
         "deck.audio.paused && !deck.socket && deck.message.includes('disconnected')"
     )
     assert await page.evaluate("deck.target==='lab-a'")
+    assert await page.locator("#playerOutput option").count() == 11
+    for output in ("left", "right", "lab-b.09"):
+        await page.select_option("#playerOutput", output)
+        await click("playTrack")
+        await page.click("dialog .primary")
+        await page.wait_for_function(
+            "deck.socket && !deck.audio.paused && deck.received>=9"
+        )
+        report = await stats()
+        print("Output", report)
+        assert report["output"] == output
+        left, right = report["left_peak"], report["right_peak"]
+        if output == "left":
+            assert left > 1900 and right == 0
+        elif output == "right":
+            assert right > 950 and left == 0
+        else:
+            assert left == right and left > 1000
+        await click("stopTrack")
+        await page.wait_for_function(
+            "async()=>!(await(await fetch('/test/stats')).json()).active"
+        )
+    await go("Boards")
+    await click("joinBoards")
+    await page.click("dialog .primary")
+    assert await page.evaluate(
+        "boundGroup()&&state.mute&&ins().length===16&&outs().length===8"
+    )
+    await go("System")
+    assert not await page.locator('[data-op=rate][data-val="192"]').count()
+    await page.select_option("#pc", "1")
+    await page.click("dialog .primary")
+    assert await page.is_disabled("[data-op=usb]")
+    assert await page.evaluate("!state.usb && state.network")
+    await go("Mixer")
+    assert await page.is_disabled('[data-op=phantom][data-val="12"]')
+    await page.click('[data-op=mini][data-val="12"]')
+    assert await page.locator(".pointbar button").count() == 6
+    await click("hide")
+    await go("Scenes")
+    await page.evaluate("""()=>{
+      const vocal=mixChannel(12);
+      vocal.name='Singer "A"';vocal.fader=-8;vocal.phantom=true;vocal.solo=true;
+      vocal.sends[20].level=-15;vocal.bands[1].gain=3;
+      mixChannel(20).auxName="Drummer";
+      state.main.level=-6;
+      state.mainUnit=1;
+      state.mute=false; render();
+    }""")
+    await click("save")
+    assert await page.input_value("#sceneStore") == "master"
+    await page.fill("#sceneName", "Friday stage")
+    await page.fill("#sceneNotes", "Hall B · 2 boxes")
+    await page.click("dialog .primary")
+    await page.wait_for_function("masterLibrary.length===1 && !savingScene")
+    await snap("master-scenes")
+    # An independent browser context has no local history or shared storage.
+    other = await browser.new_page(viewport={"width": 844, "height": 390})
+    other.set_default_timeout(8000)
+    await other.goto(url)
+    await other.click("nav [data-val=Boards]")
+    await other.click("[data-op=scanBoards]")
+    await other.wait_for_function("masterLibrary.length===1 && !fleet.busy")
+    await other.click("nav [data-val=Scenes]")
+    await other.click("[data-op=masterRecall]")
+    await other.click("dialog .primary")
+    assert await other.evaluate("""boundGroup() && state.mute && !mixChannel(12).phantom && !mixChannel(12).solo &&
+      mixChannel(12).name==='Singer "A"' && mixChannel(12).fader===-8 && mixChannel(12).bands[1].gain===3 &&
+      mixChannel(12).sends[20].level===-15 && mixChannel(20).auxName==='Drummer' &&
+      state.main.level===-6 && state.mainUnit===1 && state.notes.includes('Hall B') && !deck.url && !Object.keys(library).length""")
+    await other.evaluate("fleet.group.members.reverse()")
+    await other.click("[data-op=masterRecall]")
+    await other.wait_for_function(
+        "document.getElementById('toast').innerText.includes('incompatible')"
+    )
+    assert not await other.evaluate("document.querySelector('dialog').open")
+    roster = await (await page.request.get(url + "api/betty/boards")).json()
+    await other.add_init_script(
+        "const fakeRoster = "
+        + json.dumps(roster)
+        + """; window.BettyApp={request:async(method)=>method==="discover"?fakeRoster:{group:fakeRoster.group,scenes:[]}};"""
+    )
+    await other.goto((ROOT / "index.html").as_uri())
+    await other.wait_for_function(
+        "ui.page==='Boards' && fleet.source==='app' && !fleet.busy"
+    )
+    assert await other.evaluate(
+        "fleet.group.master==='lab-a' && !streamBoards().length"
+    )
+    await other.click("[data-op=scanBoards]")
+    await other.wait_for_function("fleet.source==='app' && !fleet.busy")
+    await other.close()
+    await page.goto(url)
+    await go("Boards")
+    await click("scanBoards")
+    await page.wait_for_function("fleet.source==='gateway' && !fleet.busy")
+    await click("chooseBoard")
     await page.route(
         "**/api/betty/boards", lambda r: r.fulfill(json={"version": 55, "boards": []})
     )
@@ -173,8 +276,8 @@ async def exercise(browser, url, previews):
     await page.close()
 
 
-async def main():
-    server = web.AppRunner(create_app())
+async def exercise_server(storage):
+    server = web.AppRunner(create_app(storage))
     await server.setup()
     site = web.TCPSite(server, "127.0.0.1", 0)
     await site.start()
@@ -191,9 +294,39 @@ async def main():
                 await browser.close()
     finally:
         await server.cleanup()
+    # Restart the gateway with the same master database. No browser is open.
+    reboot = web.AppRunner(create_app(storage))
+    await reboot.setup()
+    await web.TCPSite(reboot, "127.0.0.1", 0).start()
+    try:
+        async with ClientSession() as client:
+            endpoint = f"http://127.0.0.1:{reboot.addresses[0][1]}/api/betty/scenes"
+            async with client.get(endpoint) as response:
+                info = await response.json()
+                assert (
+                    len(info["scenes"]) == 1
+                    and info["scenes"][0]["scene"] == "Friday stage"
+                )
+                uid = info["scenes"][0]["id"]
+            async with client.get(endpoint + "/" + uid) as response:
+                snapshot = (await response.json())["scene"]
+                assert snapshot["notes"] == "Hall B · 2 boxes"
+                assert snapshot["units"][1]["channels"][8]["auxName"] == "Drummer"
+                assert snapshot["mute"] and all(
+                    not c["phantom"] and not c["solo"]
+                    for u in snapshot["units"]
+                    for c in u["channels"]
+                )
+    finally:
+        await reboot.cleanup()
     print(
-        "PASS mouse drag, linked fader, local audio, profiles, stream, mute, lost connection"
+        "PASS drag, local audio, 4 test outputs, mute, disconnect, app bridge, mixed profiles, master recall, wrong roster, database restart"
     )
+
+
+async def main():
+    with TemporaryDirectory() as tmp:
+        await exercise_server(Path(tmp) / "lab.sqlite3")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,73 @@
+/* SPDX-License-Identifier: MIT */
+.play-route label:nth-child(2) {
+  flex: 1.25;
+}
+.scene-card .name {
+  flex: 1;
+  min-width: 0;
+}
+.scene-card p,
+.scene-card h2 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.scene-notes {
+  color: #9edbcf;
+}
+.scene-source {
+  color: #aed7cd;
+  font: 12px var(--mono);
+  margin: 8px 0;
+}
+.scene-source button {
+  min-height: 30px;
+  padding: 5px 9px;
+}
+@media (max-width: 760px) {
+  .play-route {
+    gap: 7px;
+  }
+  .play-route label {
+    gap: 4px;
+    font-size: 10px;
+  }
+  .play-route select {
+    padding: 4px;
+    font-size: 11px;
+  }
+  .scene-card > svg {
+    display: none;
+  }
+  .scene-source {
+    font-size: 10px;
+  }
+  .boards-view .board-head .badge {
+    font-size: 9px;
+    padding: 3px 4px;
+  }
+}
+@media (orientation: portrait) and (max-width: 600px) {
+  .play-route {
+    flex-wrap: wrap;
+  }
+  .play-route label:first-child {
+    flex-basis: 100%;
+  }
+  .device-bar {
+    flex-wrap: wrap;
+  }
+}
+@media (orientation: landscape) and (max-height: 590px) {
+  .scenes-page .sceneList {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+  }
+  .scenes-page {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+  }
+}

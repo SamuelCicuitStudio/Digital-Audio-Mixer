@@ -2,27 +2,28 @@
 
 Open [index.html](index.html) from a local copy of this folder. Keep its subfolders alongside it. For a phone or tablet on a local network, serve the same folder as static files. The mixer, fonts and graphics work offline. No installation or build step is needed for the console.
 
-**Console 0.3** includes local file playback, a gateway roster and a stereo streaming test. The mixer is a design preview. Its strip meters and default spectrum are simulated. The Player meters measure decoded file audio. Only **Local mic** requests microphone access. No hardware controls, phantom switching or physical audio outputs have been commissioned.
+**Console 0.4** starts each BETTY with **eight inputs and four outputs**. Fixed Main L/R is separate. Select an output for a file test or save a labelled setup on the simulated group master. The mixer is a design preview. Its strip meters and default spectrum are simulated. The Player meters measure decoded file audio. Only **Local mic** requests microphone access. No hardware controls, phantom switching or physical audio outputs have been commissioned.
 
 [![Eight inputs with equal processor and phantom buttons beside the fixed Main pair](assets/previews/eight-inputs.png)](index.html)
 
-[Six-input view](assets/previews/mixer.png) · [Linked phone view](assets/previews/linked-phone.png) · [Player](#play-a-track) · [Boards](#find-boards)
+[Mixer](assets/previews/mixer.png) · [Linked phone view](assets/previews/linked-phone.png) · [Player](#play-a-track) · [Boards](#find-boards) · [Scenes](#save-a-linked-show)
 
 ## Mix a show
 
-1. **Patch** selects the twelve FLEX roles on the chosen Betty. Pick a layout or change one socket. Name the port here or tap the header in its channel editor. Direction changes mute the new path and clear affected sends.
+1. **Patch** selects the twelve FLEX roles on the chosen Betty. FLEX 01–08 start as inputs and 09–12 as AUX outputs. Pick a layout or change one socket. Name the port here or tap the header in its channel editor. Direction changes mute the new path and clear affected sends.
 2. **Mixer** keeps a single Main L/R beside all linked inputs. Strip width follows the eight-input layout on a wide display. Smaller screens show fewer full strips. Adding inputs extends the row without shrinking its controls. Swipe across the channel headers, drag the headers or meter area with a mouse, scroll with a wheel or tap the arrows to move along the row. Tap the visible range between the arrows to jump to a named input in Mixer or AUX mixes. The other channels stay in the row. Drag two faders together, tap a dB number for precise entry, or use the arrow keys for 0.5 dB changes. A focused fader also accepts Home for silence and 0 for unity. Tap a channel header for input setup, its graph for EQ, or Gate, Comp or Limit for the corresponding dynamics editor. On a compact phone these buttons read G, C and L. Opening an editor leaves the audio setting unchanged. Tap **48 V** directly on a mic strip and confirm the unit and FLEX number. The channel stays muted after either change. Line inputs lock this control. The top left button returns to faders.
 3. **Routing → AUX mixes** selects one wired monitor. Rename it for the performer. The faders now change only the selected send. Choose pre-fader for an independent stage mix. Post-fader follows channel level. Tap OFF to restore a send or start it at −15 dB. MUTE AUX affects only that output. Channel mute and solo in place affect Main and sends. PHONES follows Main L/R.
-4. **Scenes** stores the whole setup in browser storage. Recall starts globally muted, with phantom off and solos cleared. Review the patch before releasing mute. The editor folder button saves or loads EQ and dynamics separately. Full input presets also include digital trim and DC block. Faders, preamp gain, phantom, labels and routing stay with the channel. Private browsing and storage restrictions can limit persistence.
+4. **Scenes** stores a setup on this device or on a [compatible group master](#save-a-linked-show). Recall starts globally muted, with phantom off and solos cleared. Review the patch before releasing mute. The editor folder button saves or loads EQ and dynamics separately. Full input presets also include digital trim and DC block. Faders, preamp gain, phantom, labels and routing stay with the channel. Private browsing and storage restrictions can limit persistence.
 
 ## Play a track
 
 ![Player sending a test file to the simulator](assets/previews/player.png)
 
 1. Select **Player → Load audio** or drop a file on the page. Choose a format the browser can decode. **This device** uses the browser's audio output. The initial player level is −18 dB.
-2. Tap **Play**. Seek, pause, loop or stop. The track continues while you mix. The green dot in the navigation bar shows activity. Main level, Main mute and Mute all affect the player. The combined gain is capped at unity. The preview EQ, dynamics, pan and AUX sends do not process the track.
-3. Open **Main L/R → EQ** while playing and set the spectrum source to **Player**. This measures the file after playback gain in the browser. The stereo meters show separate channels. The graph uses a mono analysis signal, so antiphase content can cancel.
-4. Remove the file with the × button. A scene never stores the file, starts playback or authorizes a stream.
+2. Select **Receiver** and **Test output**. Choose Main L/R, only the left or right channel, or a specific AUX by board, socket and label. A side test silences the opposite side. An AUX test averages the left and right channels into one mono feed. Local audition plays through this device. A [gateway](#find-boards) lists only the targets it advertises.
+3. Tap **Play** locally or confirm **Stream** for the receiver. Changing the receiver or output stops playback. Seek, pause, loop or stop. The track continues while you mix. The green dot in the navigation bar shows activity. The selected mix level and mute apply when the bus is in this session. Mute all always applies. Combined gain is capped at unity. The preview EQ, dynamics, pan and AUX sends do not process the track.
+4. Open **Main L/R → EQ** while playing and set the spectrum source to **Player**. This measures the file after playback gain in the browser. The stereo meters show separate channels. The graph uses a mono analysis signal, so antiphase content can cancel.
+5. Remove the file with the × button. A scene never stores the file, starts playback or authorizes a stream.
 
 ## Find boards
 
@@ -30,7 +31,18 @@ Open [index.html](index.html) from a local copy of this folder. Keep its subfold
 
 **Boards → Scan boards** asks the gateway serving the page for its current roster. Compare unit identity, model, firmware, FLEX count, EQ bands, phantom, USB, NETWORK, rates and playback support. A local HTML file can only show the current preview units. They are marked **Preview**. An empty gateway response reports no devices. An unavailable or invalid gateway falls back to preview profiles and removes its stream targets.
 
+In an app that supplies the [discovery bridge](tools/README.md#phone-and-tablet-bridge), the console starts on Boards and scans automatically. Scan again after changing the chain. The native app and real controller discovery service are still to be built.
+
 Select a receiver with compatible playback and choose **Use in Player**. Check the output name, load a file and tap **Stream**. Confirm the receiver before transmission. The browser sends only stereo samples from that file. Local monitoring is off while streaming. Changing the destination stops the current transport. A connection error never reroutes to local speakers.
+
+## Save a linked show
+
+![Master library on a linked stage](assets/previews/master-scenes.png)
+
+1. Choose **Boards → Scan boards → Open chain → Open muted**. This opens a new 8/4 setup per unit. Check the master name and order. For a previously saved setup, go straight to Scenes after the scan.
+2. Name the channels and monitor outputs. Adjust the patch, processing, faders, sends, Main output and computer routes. Choose **Scenes → Save scene**, enter a name and notes, and choose **Master** or **This device**. Each save adds a dated snapshot. The default is Master when the open group supports it.
+3. On a second client, scan the same gateway, open **Scenes**, and choose **Recall → Recall muted**. Use **Refresh** to see saves from another client. Master recall checks the master ID, ordered board IDs, rate and processing limits. Replacing or reordering a unit requires review.
+4. Check the patch and levels before unmuting. Playback stops, solos clear and 48 V stays off. The test gateway stores settings in its own database. Local snapshots belong to that browser. There is no automatic recall on connection.
 
 ### Try two profiles on this computer
 
@@ -40,7 +52,7 @@ The optional [test gateway](tools/receiver.py) needs Python 3.11 and aiohttp. It
 python control-ui/tools/receiver.py
 ```
 
-Open [the local simulator](http://127.0.0.1:8787/). Scan Boards. **Stage left** accepts a stream. **Stage right** illustrates different firmware without file playback. The two example profiles describe test cases only. The simulator counts blocks and checks peaks, then discards the samples. Stop the server with Ctrl+C. See [gateway behavior](tools/README.md) for the test interface and the remaining work on a real controller.
+Open [the local simulator](http://127.0.0.1:8787/). Scan Boards. **Stage left** holds the scenes and accepts a stream. **Stage right** has six EQ bands, no phantom and no direct file receiver. Open the chain to see 16 inputs, eight AUX outputs and one Main pair. To check a remote monitor, select Stage left as receiver and **Stage right · 09** as the test output. The muted starting state must be released to see nonzero receiver levels. The two example profiles describe test cases only. The simulator counts blocks and checks peaks, then discards the samples. Stop the server with Ctrl+C. See [gateway behavior](tools/README.md) for the test interface and the remaining work on a real controller.
 
 ## See what the EQ is doing
 
@@ -56,7 +68,7 @@ Read EQ gain on the left and spectral level on the right. Both share 20 Hz to 20
 
 ![One continuous input row and a single Main L/R](assets/previews/linked-mixer.png)
 
-In **System**, choose six units. Set the PC to Betty 02 and Main L/R to Betty 03. Return to Mixer. Swipe along the 36 inputs in the default 6-in / 6-out layout. Each label gives the box and physical socket. B2·01 is the first FLEX on Betty 02. The master stays on screen. The starting master output is Betty 01 and can be moved independently of the PC. **Patch** selects the box whose physical sockets you want to change.
+In **System**, choose six units. Set the PC to Betty 02 and Main L/R to Betty 03. Return to Mixer. Swipe along the 48 inputs in the default 8-in / 4-out layout. These six units provide 24 assignable outputs. Routing all 48 inputs to Main exceeds the current FPGA route budget. Each label gives the box and physical socket. B2·01 is the first FLEX on Betty 02. The master stays on screen. The starting master output is Betty 01 and can be moved independently of the PC. **Patch** selects the box whose physical sockets you want to change.
 
 [See the landscape phone view on Betty 06](assets/previews/linked-phone.png). Tap the input range to reach a named channel without changing Main, the selected AUX or any fader.
 

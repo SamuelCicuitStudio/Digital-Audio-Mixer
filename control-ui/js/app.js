@@ -52,7 +52,7 @@ function header() {
 }
 function footer() {
   $("status").innerHTML =
-    `<div class="demo-dot"><i></i> DEMO<span class="version">· 0.3</span></div><span>${state.count === 1 ? "Betty 01" : state.count + " × Betty"} · Main B${num(state.mainUnit)}</span>
+    `<div class="demo-dot"><i></i> DEMO<span class="version">· 0.4</span></div><span>${state.count === 1 ? "Betty 01" : state.count + " × Betty"} · Main B${num(state.mainUnit)}</span>
  <span>${ins().length} IN / ${outs().length} OUT</span><span>${state.rate} kHz</span>
  <span class="status-pc">${state.network ? "NETWORK " + state.count * 12 + " ch" : "NETWORK off"} · USB ${activeUSB() ? "B" + num(state.pc) + " · 12 ch" : "off"}</span>
  <div class="spacer"></div><span class="offline">Mixer preview · Simulated meters</span>
@@ -118,11 +118,19 @@ function reconfigure(fn) {
     "Apply muted",
     () => {
       commitBoundary(() => {
+        const oldCount = state.count;
         fn();
+        if (state.count !== oldCount) delete state.roster;
+        stopPlayback(false);
+        deck.output = "main";
         state.mute = true;
         state.pc = clamp(state.pc, 0, state.count - 1);
         while (state.units.length < state.count) state.units.push(unit(state.units.length));
         state.units.length = state.count;
+        if (boundGroup()) {
+          if (!pcProfile()?.network) state.network = false;
+          if (!pcProfile()?.usb) state.usb = false;
+        }
         if (!state.network && state.count > 1) state.usb = false;
         prepareLinks();
         state.returns = [];
@@ -146,7 +154,7 @@ function groupsDialog() {
     "Control groups",
     state.groups
       .map(
-        (g, i) => `<div class="group-dialog"><b>${g.name}</b> · ${
+        (g, i) => `<div class="group-dialog"><b>${esc(g.name)}</b> · ${
           ins()
             .filter((c) => c.group === i + 1)
             .map((c) => esc(c.name))
@@ -166,37 +174,21 @@ function groupsDialog() {
       ),
   );
 }
-function saveScene() {
-  modal(
-    "Save scene",
-    `<label class="field">Scene name<input id="sceneName" type="text" maxlength="36" autocomplete="off" value="${esc(state.scene)}" required></label><p>Creates a new local snapshot. 48 V and solo states are excluded.</p>`,
-    "Save",
-    () => {
-      const name = $("sceneName").value.trim();
-      if (!name) return "Choose a name.";
-      state.scene = name;
-      const s = clone(state);
-      clearAllSolos(s);
-      s.units.forEach((u) =>
-        u.channels.forEach((c) => {
-          c.phantom = false;
-          c.solo = false;
-        }),
-      );
-      library[Date.now().toString(36)] = s;
-      notify(
-        saveLibrary() ? "Saved in this browser" : "Storage unavailable · Saved for this tab only",
-      );
-      render();
-    },
-  );
-}
 function act(b) {
   const { op, val, prop, to } = b.dataset,
     i = Number(val),
     c = selected(),
     t = mixChannel(i);
   switch (op) {
+    case "joinBoards":
+      joinBoards();
+      break;
+    case "masterRecall":
+      recallMaster(val);
+      break;
+    case "refreshScenes":
+      refreshMasterScenes();
+      break;
     case "scanBoards":
       scanBoards();
       break;
@@ -357,7 +349,7 @@ function act(b) {
       if (i < c.bands.length) {
         ui.point = i;
         refreshInspector();
-      } else if (i === c.bands.length && i < 8)
+      } else if (i === c.bands.length && i < eqCapacity(c))
         change(() => {
           ui.point = i;
           c.bands.push({
@@ -391,7 +383,7 @@ function act(b) {
       break;
     case "phantom": {
       const input = t ?? c;
-      if (input.source !== "Mic XLR" || input.role !== "input") return;
+      if (!allowPhantom(input)) return;
       modal(
         (input.phantom ? "Disable" : "Enable") + " 48 V?",
         `<p>${unitName(input.box)} · FLEX ${num(input.i)} · ${esc(input.name)} · Mic XLR</p><p>This preview will mute only this input. Check the microphone and cable before enabling phantom. Unmute separately.</p>`,
@@ -410,7 +402,8 @@ function act(b) {
       notify("Processing copied · Select another input to paste");
       break;
     case "paste":
-      if (ui.clipboard) change(() => Object.assign(c, clone(ui.clipboard)));
+      if (ui.clipboard && compatibleBands(c, ui.clipboard))
+        change(() => Object.assign(c, clone(ui.clipboard)));
       break;
     case "sendPre":
     case "sendRaw": {
@@ -464,17 +457,7 @@ function act(b) {
         "Recall scene?",
         "<p>Replace this session and start muted with 48 V off on every input.</p>",
         "Recall muted",
-        () =>
-          commitBoundary(() => {
-            state = val === "default" ? demo() : clone(library[val]);
-            prepareLinks();
-            clearAllSolos(state);
-            state.mute = true;
-            ui.unit = 0;
-            ui.scroll = 0;
-            ui.bus = -1;
-            focusInput(ins()[0]?.id ?? 0);
-          }),
+        () => restoreScene(val === "default" ? demo() : library[val]),
       );
       break;
     case "deleteScene":
@@ -510,6 +493,11 @@ document.addEventListener("change", (e) => {
       break;
     case "trackFile":
       if (el.files[0]) loadTrack(el.files[0]);
+      break;
+    case "playerOutput":
+      stopPlayback(false);
+      deck.output = v;
+      render();
       break;
     case "playerTarget":
       selectPlayerTarget(v);
@@ -741,7 +729,9 @@ window.addEventListener("resize", () => {
   else resizePlots();
 });
 state = demo();
+if (appBridge()) ui.page = "Boards";
 render();
+if (appBridge()) scanBoards();
 requestAnimationFrame(spectrumLoop);
 document.fonts.ready.then(resizePlots);
 requestAnimationFrame(animateMeters);

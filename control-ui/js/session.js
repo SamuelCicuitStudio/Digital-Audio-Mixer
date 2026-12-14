@@ -58,8 +58,8 @@ function strip(i) {
     i,
     color: colors[i],
     name: names[i],
-    auxName: i >= 6 ? "Aux " + (i - 5) : "Send " + num(i),
-    role: i < 6 ? "input" : "output",
+    auxName: i >= 8 ? "Aux " + (i - 7) : "Send " + num(i),
+    role: i < 8 ? "input" : "output",
     source: [1, 2, 3].includes(i) ? "Line TRS" : "Mic XLR",
     phantom: false,
     preamp: 24,
@@ -106,7 +106,7 @@ function strip(i) {
     speed: 35,
     cap: 6,
     sends: Array.from({ length: 12 }, (_, k) => ({
-      level: k === 6 && i < 3 ? -10 - i * 2 : -80,
+      level: k === 8 && i < 3 ? -10 - i * 2 : -80,
       pre: true,
       raw: false,
     })),
@@ -120,7 +120,7 @@ function unit(index = 0) {
       const c = strip(i);
       if (index > 0) {
         c.name = "Input " + num(index * 12 + i);
-        c.auxName = i >= 6 ? "Aux " + (index * 6 + i - 5) : "Send " + num(index * 12 + i);
+        c.auxName = i >= 8 ? "Aux " + (index * 4 + i - 7) : "Send " + num(index * 12 + i);
         c.sends.forEach((s) => (s.level = -80));
         c.fader = -10;
         c.pan = 0;
@@ -153,7 +153,7 @@ const ui = {
   scroll: 0,
   master: false,
   sendPage: 0,
-  monitor: 6,
+  monitor: 8,
   routeMode: "Sends",
   page: "Mixer",
   unit: 0,

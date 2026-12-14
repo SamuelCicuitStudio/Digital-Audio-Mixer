@@ -8,7 +8,7 @@ BETTY is a compact mixer for live sound engineers. Patch twelve flexible analog 
 
 [![BETTY landscape EQ editor with a blue demo spectrum under the filter curve](control-ui/assets/previews/phone-eq.png)](control-ui/README.md)
 
-**Try the mixer.** Download the repository and open [control-ui/index.html](control-ui/index.html) in a browser. Select an input, Main L/R or a wired AUX mix. [Play a file](control-ui/README.md#play-a-track) on this device or [try two receiver profiles](control-ui/README.md#try-two-profiles-on-this-computer) with the optional local gateway. The [feature review](control-ui/FEATURES.md) distinguishes the offline controls from the FPGA implementation.
+**Try the mixer.** Download the repository and open [control-ui/index.html](control-ui/index.html) in a browser. Each BETTY starts with eight FLEX inputs, four FLEX outputs and a separate Main L/R pair. [Test a selected output](control-ui/README.md#play-a-track) or [try two linked profiles](control-ui/README.md#try-two-profiles-on-this-computer) and [recall a named scene](control-ui/README.md#save-a-linked-show) with the optional local gateway. The [feature review](control-ui/FEATURES.md) distinguishes the offline controls from the FPGA implementation.
 
 **FPGA validation in progress.** Six simulated mixers have exchanged audio at 48, 96 and 192 kHz. The first complete FPGA route missed its timing target. Hardware selection is on hold.
 

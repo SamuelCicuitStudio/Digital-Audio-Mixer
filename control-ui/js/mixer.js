@@ -42,7 +42,7 @@ function setLevel(i, value) {
   el.setAttribute("aria-valuetext", db(v) + " dB");
   $("v" + i).textContent = db(v);
   if (c) updateBudget();
-  else if (ui.bus < 0) applyPlaybackMute();
+  else applyPlaybackMute();
 }
 function panText(c) {
   return c.pan === 0 ? "C" : (c.pan > 0 ? "R" : "L") + Math.abs(c.pan);
@@ -86,7 +86,7 @@ function lane(c) {
  ${master ? '<div class="main-label" title="Stereo · FX preview"><span>Stereo · FX preview</span><b>FX</b></div>' : `<label class="pan"><input type="range" data-pan="${i}" aria-label="${esc(name)} pan" min="-100" max="100" value="${c.pan}"><output>${panText(c)}</output></label>`}
  <div class="strip-tools">
  ${dyn}
- ${master ? "" : `<button class="phantom" data-op="phantom" data-val="${i}" ${pressed(c.phantom)} aria-label="48 V for ${unitName(c.box)} FLEX ${num(c.i)} ${esc(name)}" ${c.source === "Mic XLR" ? "" : 'disabled title="48 V disabled on line inputs"'}>48 V</button>`}
+ ${master ? "" : `<button class="phantom" data-op="phantom" data-val="${i}" ${pressed(c.phantom)} aria-label="48 V for ${unitName(c.box)} FLEX ${num(c.i)} ${esc(name)}" ${allowPhantom(c) ? "" : 'disabled title="48 V unavailable for this source or profile"'}>48 V</button>`}
  </div>
  ${sliderZone(i, name, fvalue(c), master)}
  ${master ? `<button class="masterSide" data-op="goto" aria-label="Routes" data-val="Routing">${icon("Routing", 16)} Routes</button>` : `<button class="solo" data-op="solo" data-val="${i}" ${pressed(c.solo)}>SOLO</button>`}

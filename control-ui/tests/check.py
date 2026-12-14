@@ -52,7 +52,7 @@ def test_console(browser, preview=False):
         )
 
     check(
-        "ins().length===6 && outs().length===6 && document.querySelectorAll('[data-fader]').length===7"
+        "ins().length===8 && outs().length===4 && document.querySelectorAll('[data-fader]').length===9"
     )
     shot("mixer")
     for w, h in (
@@ -153,39 +153,39 @@ def test_console(browser, preview=False):
         "selected().auto==='ALC' && selected().bands.length===7 && selected().group===0"
     )
     tab("Sends")
-    page.press("[data-send='6']", "ArrowRight")
-    op("sendPre", 6)
-    check("!selected().sends[6].pre")
+    page.press("[data-send='8']", "ArrowRight")
+    op("sendPre", 8)
+    check("!selected().sends[8].pre")
     op("hide")
-    page.select_option("#bus", "6")
-    check("ui.page==='Routing' && ui.bus===6")
-    op("monitor", 7)
-    original = page.evaluate("JSON.stringify(ins().map(c=>[c.fader,c.sends[6]]))")
+    page.select_option("#bus", "8")
+    check("ui.page==='Routing' && ui.bus===8")
+    op("monitor", 9)
+    original = page.evaluate("JSON.stringify(ins().map(c=>[c.fader,c.sends[8]]))")
     page.press("#f0", "ArrowUp")
     page.press("#f0", "0")
     op("pre", 0)
     op("auxTap", 0)
     op("sendEnable", 0)
     check(
-        "!ins()[0].sends[7].pre && ins()[0].sends[7].raw && ins()[0].sends[7].level===-80"
+        "!ins()[0].sends[9].pre && ins()[0].sends[9].raw && ins()[0].sends[9].level===-80"
     )
     op("sendEnable", 0)
-    check("ins()[0].sends[7].level===0")
+    check("ins()[0].sends[9].level===0")
     op("mute", -1)
-    check("dest().outMute && !state.main.outMute && !box().channels[6].outMute")
-    op("monitor", 6)
+    check("dest().outMute && !state.main.outMute && !box().channels[8].outMute")
+    op("monitor", 8)
     assert original == page.evaluate(
-        "JSON.stringify(ins().map(c=>[c.fader,c.sends[6]]))"
+        "JSON.stringify(ins().map(c=>[c.fader,c.sends[8]]))"
     )
     op("auxRename")
     page.fill("#newAuxName", "Drum mix")
     accept()
     check("dest().auxName==='Drum mix'")
     op("routeView", "Matrix")
-    page.click("[data-op=route][data-val='0'][data-to='7']")
+    page.click("[data-op=route][data-val='0'][data-to='9']")
     page.fill("#value", "-16")
     accept()
-    check("box().channels[0].sends[7].level===-16")
+    check("box().channels[0].sends[9].level===-16")
     op("routeView", "Returns")
     op("addReturn")
     accept()
@@ -200,7 +200,7 @@ def test_console(browser, preview=False):
     op("socket", 0)
     op("role", "output")
     accept()
-    check("ins().length===5 && box().channels[0].outMute")
+    check("ins().length===7 && box().channels[0].outMute")
     page.select_option("#preset", "12")
     accept()
     op("goto", "Mixer")

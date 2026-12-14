@@ -6,6 +6,7 @@ const deck = {
   url: "",
   name: "",
   target: "",
+  output: "main",
   level: -18,
   epoch: 0,
   busy: false,
@@ -22,11 +23,43 @@ const playTime = (t) =>
     ? Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0")
     : "0:00";
 const playerBoard = () => streamBoards().find((b) => b.id === deck.target);
+// Physical tests are separate from the monitor-send matrix. Local playback
+// auditions the selected route without commanding a physical output.
+function playerOutputs() {
+  const receiver = playerBoard();
+  const allowed = receiver ? new Set(receiver.destinations) : null;
+  const routes = [
+    { id: "main", label: "Main L/R" },
+    { id: "left", label: "Main L only" },
+    { id: "right", label: "Main R only" },
+  ];
+  const ids = receiver ? fleet.group?.members || [receiver.id] : state.units.map((_, i) => "b" + i);
+  ids.forEach((id, i) => {
+    const box = receiver ? fleet.boards.find((b) => b.id === id) : null;
+    for (let slot = 0; slot < 12; slot++) {
+      const c = !receiver || boundGroup() ? state.units[i]?.channels[slot] : null;
+      if (c && c.role !== "output") continue;
+      routes.push({
+        id: id + "." + num(slot),
+        label:
+          (box ? box.name : "B" + num(i)) + " · " + num(slot) + (c ? " · " + c.auxName : " · FLEX"),
+        aux: true,
+        channel: c,
+      });
+    }
+  });
+  return routes.filter((r) => !allowed || allowed.has(r.id));
+}
+const playerOutput = () => playerOutputs().find((r) => r.id === deck.output);
+function outputBus() {
+  const route = playerOutput();
+  return route?.aux ? route.channel || { level: 0, outMute: false } : state.main;
+}
 function playerPage() {
   const a = deck.audio;
   return `<div class="device-page player-view">
  <div class="device-bar">
- <div><h1>Player</h1><span class="edition">Stereo playback · UI 0.3</span></div>
+ <div><h1>Player</h1><span class="edition">Stereo playback · UI 0.4</span></div>
  <input id="trackFile" type="file" accept="audio/*,.wav,.mp3,.aac,.m4a,.flac,.ogg" hidden>
  <button data-op="loadTrack" class="primary">${icon("Scenes", 17)} Load audio</button></div>
  <section id="trackArea" class="deck-panel">
@@ -45,7 +78,11 @@ function playerPage() {
  </div>
  </section>
  <div class="play-route">
- <label>Output<select id="playerTarget" aria-label="Playback output">${opts([["", "This device"], ...streamBoards().map((b) => [b.id, b.name + (b.simulated ? " · Simulator" : "")])], deck.target)}</select></label>
+ <label>Receiver<select id="playerTarget" aria-label="Receiver">${opts([["", "This device"], ...streamBoards().map((b) => [b.id, b.name + (b.simulated ? " · Simulator" : "")])], deck.target)}</select></label>
+ <label>Test output<select id="playerOutput" aria-label="Test output">${opts(
+   playerOutputs().map((r) => [r.id, r.label]),
+   deck.output,
+ )}</select></label>
  <button data-op="goto" data-val="Boards">${icon("Boards", 17)} Boards</button>
  </div>
  <p class="device-note" id="playNote"></p>
@@ -58,14 +95,15 @@ function drawPlayer() {
   const a = deck.audio;
   const load = Number.isFinite(a.duration) && a.duration > 0;
   const route = playerBoard();
-  const quiet = state.mute || state.main.outMute || state.main.level <= -80;
+  const bus = outputBus();
+  const quiet = state.mute || bus.outMute || bus.level <= -80;
   $("elapsed").textContent = playTime(a.currentTime);
   $("length").textContent = playTime(a.duration);
   $("seekTrack").max = load ? a.duration : 1;
   $("seekTrack").value = a.currentTime || 0;
   $("seekTrack").disabled = !load;
   paintRange($("seekTrack"));
-  $("playButton").disabled = !deck.url || !!a.error || (deck.busy && !playing);
+  $("playButton").disabled = !playerOutput() || !deck.url || !!a.error || (deck.busy && !playing);
   const label = playing ? "Pause" : deck.busy ? "Opening…" : deck.target ? "Stream" : "Play";
   if ($("playButton").textContent.trim() !== label)
     $("playButton").innerHTML = icon(playing ? "pause" : "play", 19) + " " + label;
@@ -75,7 +113,7 @@ function drawPlayer() {
   $("playState").textContent =
     deck.message ||
     (quiet
-      ? "Main muted"
+      ? "Output muted"
       : playing
         ? route
           ? deck.received
@@ -95,14 +133,13 @@ function drawPlayer() {
     ? (route.simulated ? "Simulator · " : "") +
       route.name +
       " · 48 kHz stereo to the gateway. No local playback."
-    : "Local playback only. Scan Boards to choose a stream receiver. Main level and mutes apply.";
+    : "Local audition only · No board signal. Select a receiver from Boards to test streaming.";
 }
 function applyPlaybackMute() {
   if (!deck.gain) return;
-  const silent = state.mute || state.main.outMute || deck.level <= -60;
-  deck.gain.gain.value = silent
-    ? 0
-    : Math.min(1, amplitude(deck.level) * amplitude(state.main.level));
+  const bus = outputBus();
+  const silent = state.mute || bus.outMute || deck.level <= -60 || !playerOutput();
+  deck.gain.gain.value = silent ? 0 : Math.min(1, amplitude(deck.level) * amplitude(bus.level));
 }
 function stopPlayback(rewind = false, message = "") {
   deck.epoch++;
@@ -123,6 +160,7 @@ function stopPlayback(rewind = false, message = "") {
 function selectPlayerTarget(id) {
   stopPlayback();
   deck.target = id;
+  deck.output = playerOutputs()[0]?.id || "";
 }
 function loadTrack(file) {
   stopPlayback(true);
@@ -144,7 +182,11 @@ async function setupOutput() {
   if (!deck.context) {
     const ctx = new AudioContext({ sampleRate: 48000 });
     const gain = ctx.createGain();
-    ctx.createMediaElementSource(deck.audio).connect(gain);
+    const stereo = ctx.createGain();
+    stereo.channelCount = 2;
+    stereo.channelCountMode = "explicit";
+    ctx.createMediaElementSource(deck.audio).connect(stereo);
+    deck.source = stereo;
     deck.context = ctx;
     deck.gain = gain;
     deck.analyser = ctx.createAnalyser();
@@ -160,13 +202,38 @@ async function setupOutput() {
     });
   }
   await deck.context.resume();
+  const out = playerOutput();
+  if (!out) throw Error();
+  const ctx = deck.context;
+  deck.source.disconnect();
+  if (out.id === "main") deck.source.connect(deck.gain);
+  else {
+    const split = ctx.createChannelSplitter(2),
+      merge = ctx.createChannelMerger(2);
+    deck.source.connect(split);
+    if (out.aux) {
+      const mono = ctx.createGain();
+      mono.gain.value = 0.5;
+      split.connect(mono, 0);
+      split.connect(mono, 1);
+      mono.connect(merge, 0, 0);
+      mono.connect(merge, 0, 1);
+    } else {
+      const side = out.id === "left" ? 0 : 1;
+      split.connect(merge, side, side);
+    }
+    merge.connect(deck.gain);
+  }
   applyPlaybackMute();
 }
 function openReceiver(board, epoch) {
   return new Promise((resolve, reject) => {
     const url = new URL("/api/betty/stream/" + encodeURIComponent(board.id), location.href);
     url.protocol = url.protocol === "https:" ? "wss:" : "ws:";
-    const socket = (deck.socket = new WebSocket(url));
+    url.searchParams.set("output", deck.output);
+    const socket = (deck.socket = appBridge()
+      ? appBridge().openStream(board.id, deck.output)
+      : new WebSocket(url));
     let ready = false;
     const timer = setTimeout(() => {
       socket.close();
@@ -181,7 +248,7 @@ function openReceiver(board, epoch) {
     socket.onmessage = (event) => {
       if (epoch !== deck.epoch) return;
       if (!ready) {
-        if (event.data !== "READY " + boardStream) {
+        if (event.data !== "READY " + boardStream + " " + deck.output) {
           clearTimeout(timer);
           reject(Error());
           return;
@@ -273,7 +340,7 @@ function togglePlayback() {
   if (!board) return;
   modal(
     "Stream this file?",
-    `<p>Send stereo audio from ${esc(deck.name)} to ${esc(board.name)} (${esc(board.id)}) through this gateway. ${board.simulated ? "This simulator discards the samples." : "Check the destination level first."}</p>`,
+    `<p>Test <b>${esc(playerOutput().label)}</b> with ${esc(deck.name)} via ${esc(board.name)} (${esc(board.id)}) through this gateway. ${board.simulated ? "This simulator discards the samples." : "Check the destination level first."}</p>`,
     "Start stream",
     () => {
       startPlayback();

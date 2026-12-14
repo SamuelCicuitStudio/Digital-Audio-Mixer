@@ -95,6 +95,7 @@ function presetManager() {
     (b) =>
       (b.onclick = () => {
         const p = presets[b.dataset.load];
+        if (!compatibleBands(c, p.values)) return;
         d.close();
         change(() => {
           for (const k of scopes[p.mode]) c[k] = clone(p.values[k]);

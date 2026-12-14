@@ -114,9 +114,15 @@ function graph(c) {
 function equalizer(c) {
   const b = c.bands[ui.point];
   return `<section class="plot-pane">
- <div class="eq-title"><strong>Parametric EQ</strong><span class="muted small">${c.bands.length} / 8</span><div class="spacer"></div>${spectrumControls()}${tool("eqReset", "Reset equalizer", "reset")}${power("eq", "Equalizer", c.eq)}</div>
+ <div class="eq-title"><strong>Parametric EQ</strong><span class="muted small">${c.bands.length} / ${eqCapacity(c)}</span><div class="spacer"></div>${spectrumControls()}${tool("eqReset", "Reset equalizer", "reset")}${power("eq", "Equalizer", c.eq)}</div>
  <svg id="graph" role="application" aria-label="Frequency response. Drag a point or use the sliders." preserveAspectRatio="none"></svg>
- <div class="pointbar">${points.map((color, i) => `<button style="--point:${color}" data-op="point" data-val="${i}" ${pressed(i === ui.point && !!b)} class="${i < c.bands.length ? "has" : ""}" aria-label="${i < c.bands.length ? "Band " + (i + 1) : "Add band " + (i + 1)}" ${i > c.bands.length ? "disabled" : ""}>${i < c.bands.length ? i + 1 : i === c.bands.length ? "+" : "·"}</button>`).join("")}</div>
+ <div class="pointbar" style="grid-template-columns:repeat(${Math.max(1, eqCapacity(c))},1fr)">${points
+   .slice(0, eqCapacity(c))
+   .map(
+     (color, i) =>
+       `<button style="--point:${color}" data-op="point" data-val="${i}" ${pressed(i === ui.point && !!b)} class="${i < c.bands.length ? "has" : ""}" aria-label="${i < c.bands.length ? "Band " + (i + 1) : "Add band " + (i + 1)}" ${i > c.bands.length ? "disabled" : ""}>${i < c.bands.length ? i + 1 : i === c.bands.length ? "+" : "·"}</button>`,
+   )
+   .join("")}</div>
  </section>
  <section class="parameters">
  ${
@@ -145,8 +151,9 @@ function placeBand(e, start) {
     g = Math.round(clamp(18 - 36 * y, -15, 15) * 10) / 10;
   if (start) {
     const node = e.target.closest("[data-node]");
-    if (!node && (x < 0 || x > 1 || y < 0 || y > 1 || c.bands.length >= 8)) {
-      if (c.bands.length === 8) notify("All eight points are in use. Select a point to edit it.");
+    if (!node && (x < 0 || x > 1 || y < 0 || y > 1 || c.bands.length >= eqCapacity(c))) {
+      if (c.bands.length >= eqCapacity(c))
+        notify("All available points are in use. Select one to edit it.");
       return false;
     }
     remember();

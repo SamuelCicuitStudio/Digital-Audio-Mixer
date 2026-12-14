@@ -186,10 +186,10 @@ def run(browser, previews=False):
     tap("goto", "Mixer")
     ok("state.mainUnit===2 && state.pc===1 && activeUSB(1) && !activeUSB(2)")
     ok(
-        "ins().length===36 && document.querySelectorAll('.strips .strip').length===36 && document.querySelectorAll('.master').length===1"
+        "ins().length===48 && document.querySelectorAll('.strips .strip').length===48 && document.querySelectorAll('.master').length===1"
     )
     ok(
-        "!$('sourceUnit') && !$('targetUnit') && document.querySelectorAll('.strips [data-op=phantom]').length===36"
+        "!$('sourceUnit') && !$('targetUnit') && document.querySelectorAll('.strips [data-op=phantom]').length===48"
     )
     assert pg.is_disabled('[data-op=phantom][data-val="1"]')
     fixed = pg.locator(".master").bounding_box()
@@ -218,7 +218,7 @@ def run(browser, previews=False):
     pg.wait_for_function("document.querySelector('.strips').scrollLeft>60")
     pg.select_option("#jumpInput", "60")
     ok("""document.querySelector('.strips .located').dataset.lane==='60'
-        && document.querySelectorAll('.strips .strip').length===36
+        && document.querySelectorAll('.strips .strip').length===48
         && document.querySelector('#f60').getBoundingClientRect().right < document.querySelector('.master').getBoundingClientRect().left""")
     assert pg.evaluate("JSON.stringify(ins().map(c=>c.fader))") == before
     snap("linked-phone")
@@ -250,7 +250,7 @@ def run(browser, previews=False):
     pg.fill("#channelLabel", "MC")
     accept()
     tap("previous")
-    ok("selected().id===53")
+    ok("selected().id===55")
     tap("next")
     tap("hide")
     ok("document.querySelector('.strips').scrollLeft>0 && mixChannel(60).name==='MC'")
@@ -258,26 +258,26 @@ def run(browser, previews=False):
     ok("selected()===state.main && selected().bands[0].gain===.1")
     tap("hide")
     tap("goto", "Routing")
-    pg.select_option("#monitorUnit", "31")
+    pg.select_option("#monitorUnit", "33")
     ok(
-        "ui.bus===31 && dest().box===2 && document.querySelectorAll('.strips .strip').length===36"
+        "ui.bus===33 && dest().box===2 && document.querySelectorAll('.strips .strip').length===48"
     )
     assert "B6·01 · MC" in pg.locator('#jumpInput option[value="60"]').inner_text()
     pg.select_option("#jumpInput", "0")
     ok(
-        "ui.bus===31 && state.mainUnit===2 && document.querySelector('.strips').scrollLeft<1"
+        "ui.bus===33 && state.mainUnit===2 && document.querySelector('.strips').scrollLeft<1"
     )
     tap("sendEnable", 0)
     tap("pre", 0)
     ok(
-        "mixChannel(0).sends[31].raw && !mixChannel(0).sends[31].pre && mixChannel(0).sends[31].level===-15"
+        "mixChannel(0).sends[33].raw && !mixChannel(0).sends[33].pre && mixChannel(0).sends[33].level===-15"
     )
     assert pg.is_disabled('[data-op=auxTap][data-val="0"]')
     assert pg.is_enabled('[data-op=auxTap][data-val="24"]')
     tap("sendEnable", 24)
-    pg.select_option("#monitorUnit", "7")
-    ok("mixChannel(0).sends[7].level===-80 && mixChannel(24).sends[7].level===-80")
-    pg.select_option("#monitorUnit", "31")
+    pg.select_option("#monitorUnit", "9")
+    ok("mixChannel(0).sends[9].level===-80 && mixChannel(24).sends[9].level===-80")
+    pg.select_option("#monitorUnit", "33")
     tap("panic")
     snap("linked-aux")
     tap("routeView", "Returns")
@@ -288,7 +288,7 @@ def run(browser, previews=False):
     pg.select_option("#returnFrom", "NETWORK:0:1")
     accept()
     ok("$('dialog').open && $('issue').innerText.includes('output slot')")
-    pg.select_option("#returnFrom", "NETWORK:0:6")
+    pg.select_option("#returnFrom", "NETWORK:0:8")
     accept()
     ok("state.returns.length===1")
     tap("goto", "Scenes")
@@ -297,17 +297,17 @@ def run(browser, previews=False):
     accept()
     tap("goto", "Patch")
     pg.select_option("#targetUnit", "2")
-    tap("socket", 7)
+    tap("socket", 9)
     tap("role", "input")
     accept()
     ok(
-        "ins().length===37 && mixChannel(31).role==='input' && mixChannel(0).sends[31].level===-80"
+        "ins().length===49 && mixChannel(33).role==='input' && mixChannel(0).sends[33].level===-80"
     )
     tap("goto", "Scenes")
     pg.locator("[data-op=recall]").last.tap()
     accept()
     ok(
-        "mixChannel(0).sends[31].level===-15 && state.mute && state.main.threshold===-19 && !mixChannel(60).phantom && state.mainUnit===2"
+        "mixChannel(0).sends[33].level===-15 && state.mute && state.main.threshold===-19 && !mixChannel(60).phantom && state.mainUnit===2"
     )
     tap("goto", "System")
     pg.select_option("#units", "2")
@@ -328,7 +328,7 @@ def run(browser, previews=False):
         state.pc=pc;state.mainUnit=out;ui.bus=-1;
         const c=mixChannel(src*12);
         if(activeUSB(out)!==(pc===out)||dest()!==master||outputBox(-1)!==out)throw Error("ownership");
-        if(c!==state.units[src].channels[0]||crosses(c,out*12+6)!==(src!==out))throw Error("slot");
+        if(c!==state.units[src].channels[0]||crosses(c,out*12+8)!==(src!==out))throw Error("slot");
         cases++;
       }
     }
@@ -337,16 +337,19 @@ def run(browser, previews=False):
     assert count == 441
     ok("""(()=>{
       for(const c of ins())c.sends.forEach(s=>s.level=-80);
+      if(routeCount()!==108)return false;
+      // Also keep the former six-input stress case at the admission boundary.
+      for(const u of state.units)for(const c of u.channels)c.toMain=c.i<6;
       if(routeCount()!==84)return false;
-      ins().slice(0,3).forEach(c=>c.sends[66].level=-9);
+      ins().slice(0,3).forEach(c=>c.sends[68].level=-9);
       if(routeCount()!==86)return false;
-      ins()[3].sends[66].level=-9;
+      ins()[3].sends[68].level=-9;
       return routeCount()===87
     })()""")
-    pg.evaluate("()=>{state.mainUnit=0;state.pc=2;ui.scroll=0;go('Mixer')}")
+    pg.evaluate("()=>{for(const c of ins())c.toMain=true;state.mainUnit=0;state.pc=2;ui.scroll=0;go('Mixer')}")
     pg.set_viewport_size({"width": 1440, "height": 820})
     pg.wait_for_function(
-        "document.getElementById('spanLabel').textContent.includes('36')"
+        "document.getElementById('spanLabel').textContent.includes('48')"
     )
     snap("linked-mixer")
     pg.evaluate("()=>{sockets().forEach(c=>c.role='input');render()}")

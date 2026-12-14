@@ -38,8 +38,8 @@ function inputPane(c) {
    c.source,
  )}</select></div>
  <div class="two">${control("preamp", "Preamp gain", c.preamp, 0, 60, 1, "dB")}${control("trim", "Digital trim", c.trim, -48, 12, 0.5, "dB")}</div>
- <div class="row spread"><button class="phantom" data-op="phantom" ${pressed(c.phantom)} ${mic ? "" : "disabled"}>48 V</button>${switcher("polarity", "Ø Invert", c.polarity)}${switcher("dc", "DC block", c.dc)}</div>
- <p class="hint">${mic ? "Phantom is simulated. Changes mute this channel." : "48 V is locked off for line sources."} Preamp range is provisional.</p></div>
+ <div class="row spread"><button class="phantom" data-op="phantom" ${pressed(c.phantom)} ${allowPhantom(c) ? "" : "disabled"}>48 V</button>${switcher("polarity", "Ø Invert", c.polarity)}${switcher("dc", "DC block", c.dc)}</div>
+ <p class="hint">${allowPhantom(c) ? "Phantom is simulated. Changes mute this channel." : "48 V is unavailable for this source or profile."} Preamp range is provisional.</p></div>
  </section><section class="parameters input-options"><strong>Signal path</strong><div class="row spread">${switcher("bypass", "Strip bypass", c.bypass)}${switcher("toMain", "To Main L/R", c.toMain)}${switcher("raw", "Raw tap", c.raw)}</div>
  <label class="row between">Control group<select id="dca" aria-label="Control group">${opts(
    [

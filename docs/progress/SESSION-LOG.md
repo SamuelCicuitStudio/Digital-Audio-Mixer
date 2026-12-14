@@ -595,3 +595,11 @@ The [Main observer](../../fpga/experiments/main_pair/README.md#parallel-timing-e
 [Console 0.3](../../control-ui/README.md) preserves the eight-input control widths as inputs are added. Each strip has separate Gate, Comp, Limit and 48 V targets. On a phone the four keys share a row. Mouse dragging, touch scrolling and fader motion have independent tests. Chromium compared Mixer and AUX dimensions at seven screen sizes across eight input counts. The broader console checks include 22 landscape sizes.
 
 The [loopback receiver](../../control-ui/tools/README.md) advertises two illustrative profiles. Only one accepts the Player stream. The browser test measured left and right PCM16 peaks of 2,063 and 1,031 for a synthetic stereo WAV at −18 dB. The Main graph detected the 1 kHz component. The transport stops on disconnect. Tests caught a receiver length boundary that rejected full blocks and a race between socket close and queued audio. The console still needs a real gateway, validated device controls, clock adaptation and an admitted playback return before hardware use.
+
+## S030W
+
+**14 December 2026 — Output tests and shared show settings**
+
+[Console 0.4](../../control-ui/README.md) opens each new unit with eight FLEX inputs and four FLEX outputs beside a separate Main pair. The [Player](../../control-ui/README.md#play-a-track) can address stereo Main, either side or a named AUX. Loopback PCM peaks measured 2,063/0 on left, 0/1,031 on right and 1,340/1,340 for the mono test on the second unit’s FLEX 09. The simulator checked the target and discarded the audio.
+
+The [master scene test](../../control-ui/tests/playback.py) restored saved channel and AUX labels, EQ, sends, Main settings and notes in a second client. A restarted gateway retained the scene. Reversing the unit order prevented recall. Startup discovery used an injected app provider. The two simulated boards have different EQ, USB and phantom capabilities. This trial supplies the [app and gateway interface](../../control-ui/tools/README.md), with native discovery, physical audio delivery and coordinated device recall still open.
