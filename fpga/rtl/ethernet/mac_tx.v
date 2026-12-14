@@ -1,0 +1,81 @@
+// SPDX-License-Identifier: CERN-OHL-P-2.0
+`timescale 1ns/1ps
+// GMII-style one-byte port. The bounded management mailbox accepts complete
+// untagged Ethernet frames (60..256 bytes excluding preamble and FCS).
+module mac_tx #(parameter SIZE=114) (
+    input wire clk,rst,
+    input wire audio_ready,reserved,
+    input wire [SIZE*8-1:0] audio,
+    input wire [15:0] ticks_left,
+    input wire write,last,
+    input wire [7:0] byte_in,
+    output wire writable,take,
+    output reg valid,
+    output reg [7:0] data,
+    output reg fault
+);
+    localparam IDLE=0,PREAMBLE=1,BODY=2,FCS=3,GAP=4;
+    reg [2:0] state;
+    reg [10:0] index;
+    reg [7:0] mailbox [0:255];
+    reg [8:0] length;
+    reg queued,is_audio,discard;
+    reg [8*SIZE-1:0] frame;
+    reg [31:0] crc;
+    wire [7:0] current=is_audio ? frame[8*SIZE-1-:8] : mailbox[index[7:0]];
+    wire [31:0] next;
+    crc32_byte update(crc,current,next);
+    assign writable=!queued;
+    assign take=state==IDLE && audio_ready;
+    wire allow=queued && !reserved && ticks_left>length+16'd25;
+    always @(posedge clk) begin
+        if(write && writable && !discard) mailbox[length[7:0]]<=byte_in;
+        if(rst) begin
+            valid<=0; state<=IDLE; queued<=0; length<=0; fault<=0;
+            discard<=0; index<=0;
+        end else begin
+            valid<=0;
+            fault<=write && !writable;
+            if(write && writable) begin
+                if(discard || (length==255 && !last) || (last && length<59)) begin
+                    length<=0;
+                    discard<=!last;
+                    fault<=1;
+                end else begin
+                    length<=length+1'b1;
+                    if(last) queued<=1;
+                end
+            end
+            case(state)
+                IDLE: if(take || allow) begin
+                    is_audio<=take; frame<=audio; state<=PREAMBLE; index<=0;
+                end
+                PREAMBLE: begin
+                    valid<=1;
+                    data<=index==7 ? 8'hd5 : 8'h55;
+                    index<=index+1'b1;
+                    if(index==7) begin state<=BODY; index<=0; crc<=32'hffffffff; end
+                end
+                BODY: begin
+                    valid<=1; data<=current;
+                    crc<=next; frame<=frame<<8;
+                    index<=index+1'b1;
+                    if(index+1'b1==(is_audio ? SIZE : length)) begin
+                        state<=FCS; index<=0;
+                        if(!is_audio) begin queued<=0; length<=0; end
+                    end
+                end
+                FCS: begin
+                    valid<=1; data<=~crc[7:0]; crc<=crc>>8;
+                    index<=index+1'b1;
+                    if(index==3) begin state<=GAP; index<=0; end
+                end
+                GAP: begin
+                    index<=index+1'b1;
+                    if(index==11) state<=IDLE;
+                end
+                default: state<=IDLE;
+            endcase
+        end
+    end
+endmodule

@@ -19,6 +19,6 @@ The FPGA programme precedes selection of the remaining electronics. Preserve a w
 
 ## Next work package
 
-See [Phase 5 · BETTY-Link and synchronization](PHASE-5-RESULTS.md) for the last tested scope. Check duplex Ethernet PCM and Linux management sharing against a Python UDP peer.
+See [Phase 6 · Computer Ethernet audio](PHASE-6-RESULTS.md) for the last tested scope. Integrate mandatory functions in one Artix-7 project and check actual timing, capacity and clock boundaries.
 
 Keep rates independent. A 96 kHz result cannot qualify 48 or 192 kHz, a six-unit graph or a physical audio path.

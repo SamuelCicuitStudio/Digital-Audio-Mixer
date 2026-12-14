@@ -1,0 +1,27 @@
+{
+  "result": "PASS duplex rates=3 channels=72 rx=24 tx=24 management=24 launch_index=160",
+  "vectors": {
+    "duplex.hex": "78d571bafb0c2f60f29f67ae6b2ca5e6dbfd156d7deca8ba0eec2501423a5d3f"
+  },
+  "target": "xc7a200t-2-fbg484",
+  "simulation": [
+    "ISim",
+    "Icarus Verilog"
+  ],
+  "hardware_tested": false,
+  "source_sha256": {
+    "reference_models/ethernet.py": "71288575c3f28344846ffdd73ea5de818d76556e4d8f041f728952f600f66e50",
+    "reference_models/pc_peer.py": "84d3b2a0d5e058499e89c6713a49a55e9905d69e72697704c29484c46070b445",
+    "rtl/core/crc32_byte.v": "760d8f245c4d83fee7b94dd32269cc41d4869bb18370f3092e38a2eda06942b8",
+    "rtl/ethernet/mac_rx.v": "3228c1ce85f197a1556f045081c205f3799db6f34faa44cb98cc0e44403ee5b5",
+    "rtl/ethernet/mac_tx.v": "4e72b9f1121e61e7c8d86639e999391448f8851e0d6dc7077cf5880ae0cdac19",
+    "rtl/ethernet/pcm_packet.v": "844727694ec6cb0e6a4ed02f2f4cfe9f15f3b2c754a129845d82684e3159f5b3",
+    "rtl/ethernet/playout.v": "78e5b74a792a7707d8b8a35916ee5ea537b526f431cecdfd497038ff258d933d",
+    "rtl/top/betty_network.v": "9e2a5f9f416ece68dd52495c95a4716f264b8d6cfa886344a23c86212db79020",
+    "scripts/evidence.py": "781bc8823aefc28878be88733034cf55be030dbbd6b26ed8d8e964913f2c9ed5",
+    "scripts/verify.sh": "b7d356f0d37b794a840880443bde644918cab033ee04186be4a7ce31af092914",
+    "simulation/duplex.f": "8ed4688c7e184d0e5279a5104096ed0a08b76d2f5cfb99c43c90b88f71dad7ce",
+    "simulation/system/tb_duplex.v": "3c935c609c8bfb0f0087354e2e4d1a465364ba3a21f88a48135189f884fb9d0b",
+    "tests/vectors/duplex.py": "ed6e8c45c1ece71592088c2cc60fe59fa4aef23d90d891a42628e0f84ddcbebc"
+  }
+}

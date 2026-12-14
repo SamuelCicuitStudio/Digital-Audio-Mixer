@@ -2,7 +2,7 @@
 
 **One XC7A200T-2FBG484I per unit** · [Architecture](docs/FPGA-ARCHITECTURE.md) · [Phase gates](docs/FPGA-DEVELOPMENT-ROADMAP.md) · [Validation and current status](docs/FPGA-VALIDATION-REPORT.md)
 
-**Phase 5 · [BETTY-Link and synchronization](docs/PHASE-5-RESULTS.md)**. The 72-slot digital link passed 2-, 3- and 6-unit simulations at all 11 master positions. Cable and clock hardware remain open. Check duplex Ethernet PCM and Linux management sharing against a Python UDP peer.
+**Phase 6 · [Computer Ethernet audio](docs/PHASE-6-RESULTS.md)**. Two HDL simulators verified 72-channel duplex traffic and management at three rates. A Python UDP peer ran on local loopback. Integrate mandatory functions in one Artix-7 project and check actual timing, capacity and clock boundaries.
 
 **Vivado is optional.** The two Vivado directories reserve space for a future port. Every command below works without it.
 

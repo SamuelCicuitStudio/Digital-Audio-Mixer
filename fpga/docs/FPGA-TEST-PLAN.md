@@ -28,6 +28,8 @@ Run the same generated file through both simulators. The [Phase 1 generator](../
 
 [Phase 5](PHASE-5-RESULTS.md) checks reference bytes against Python, both branches of the full chain, 201 four-stamp offsets, wrap, erasures, loss, re-election and controlled restart.
 
+[Phase 6](PHASE-6-RESULTS.md) verifies frame bytes, sequence integrity, rate mismatch, bounded playout, malformed packets, concurrent Linux traffic and deterministic launch.
+
 ## Qualification matrix
 
 | Gate | Stress and fault injection | Required evidence |

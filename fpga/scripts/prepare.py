@@ -14,6 +14,8 @@ for arguments in (
     ["tests/vectors/fabric.py"],
     ["tests/vectors/usb_peer.py"],
     ["tests/vectors/link.py"],
+    ["tests/vectors/network.py"],
+    ["tests/vectors/duplex.py"],
     ["scripts/budget.py"],
     ["scripts/precision.py"],
 ):

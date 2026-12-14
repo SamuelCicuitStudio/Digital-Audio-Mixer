@@ -31,6 +31,8 @@ A standalone unit or the group's master exposes **only its local channels**. Dis
 
 ## Computer-facing NETWORK
 
+See the [Phase 6 results](PHASE-6-RESULTS.md) for the tested byte interface and closed laboratory profile.
+
 One external Gigabit Ethernet PHY serves computer audio and Linux management. Prototype the following FPGA path. Compare a hardware switch against integrated classification for management forwarding. Both options retain real-time audio and timing in FPGA logic.
 
 ```mermaid

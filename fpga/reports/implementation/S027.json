@@ -1,0 +1,76 @@
+{
+  "result": "PASS network capture=8 playout=7 loss=1 invalid=4 refused=3 stalled=12 high=4 launch=41",
+  "vectors": {
+    "network.arp": "6fe3ea260cdca745d82afe6043bca2106c89d27c8dd51aef6d8afcb02169c5cf",
+    "network.rx": "a04fa82185c91bcba822865d59d36f6aed37c272c0429be65047b81b2f8ea1f5",
+    "network.tx": "1415ddf2894d02c34a861ed750a291a13637663fe5ac0b832fcbbbb13f9ce181"
+  },
+  "target": "xc7a200t-2-fbg484",
+  "simulation": [
+    "ISim",
+    "Icarus Verilog"
+  ],
+  "hardware_tested": false,
+  "study": {
+    "datagrams": [
+      256,
+      256,
+      256
+    ],
+    "servo": [
+      {
+        "ppm": -100,
+        "rate": 48000,
+        "high": 2,
+        "missing": 0
+      },
+      {
+        "ppm": 100,
+        "rate": 48000,
+        "high": 3,
+        "missing": 0
+      },
+      {
+        "ppm": -100,
+        "rate": 96000,
+        "high": 2,
+        "missing": 0
+      },
+      {
+        "ppm": 100,
+        "rate": 96000,
+        "high": 3,
+        "missing": 0
+      },
+      {
+        "ppm": -100,
+        "rate": 192000,
+        "high": 2,
+        "missing": 0
+      },
+      {
+        "ppm": 100,
+        "rate": 192000,
+        "high": 3,
+        "missing": 0
+      }
+    ],
+    "length": 126,
+    "inputs": 14
+  },
+  "source_sha256": {
+    "reference_models/ethernet.py": "71288575c3f28344846ffdd73ea5de818d76556e4d8f041f728952f600f66e50",
+    "reference_models/pc_peer.py": "84d3b2a0d5e058499e89c6713a49a55e9905d69e72697704c29484c46070b445",
+    "rtl/core/crc32_byte.v": "760d8f245c4d83fee7b94dd32269cc41d4869bb18370f3092e38a2eda06942b8",
+    "rtl/ethernet/mac_rx.v": "3228c1ce85f197a1556f045081c205f3799db6f34faa44cb98cc0e44403ee5b5",
+    "rtl/ethernet/mac_tx.v": "4e72b9f1121e61e7c8d86639e999391448f8851e0d6dc7077cf5880ae0cdac19",
+    "rtl/ethernet/pcm_packet.v": "844727694ec6cb0e6a4ed02f2f4cfe9f15f3b2c754a129845d82684e3159f5b3",
+    "rtl/ethernet/playout.v": "78e5b74a792a7707d8b8a35916ee5ea537b526f431cecdfd497038ff258d933d",
+    "rtl/top/betty_network.v": "9e2a5f9f416ece68dd52495c95a4716f264b8d6cfa886344a23c86212db79020",
+    "scripts/evidence.py": "781bc8823aefc28878be88733034cf55be030dbbd6b26ed8d8e964913f2c9ed5",
+    "scripts/verify.sh": "b7d356f0d37b794a840880443bde644918cab033ee04186be4a7ce31af092914",
+    "simulation/network.f": "7a9a2f203fef52823593360c43d2fd74d47e54d88b125837227e8d7d7215fe3a",
+    "simulation/system/tb_network.v": "49e4196bc9fc7a50baade6795aba20afccc26939c96813425c3029978f01e83d",
+    "tests/vectors/network.py": "2e2e010f39537a52aece9302f371ace9d67900a1c40fa41021947bdca1143ee7"
+  }
+}

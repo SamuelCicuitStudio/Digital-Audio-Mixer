@@ -1,5 +1,3 @@
 # Computer Ethernet
 
-Planned work. Separate audio scheduling from Linux queues and verify timestamped duplex PCM against the Python peer.
-
-[Design and verification](../../docs/FPGA-INTERFACES.md)
+[Duplex MAC and packetizer](../top/betty_network.v) · [PC test peer](../../reference_models/pc_peer.py) · [Wire format, tests and limits](../../docs/PHASE-6-RESULTS.md)

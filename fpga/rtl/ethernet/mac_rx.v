@@ -1,0 +1,119 @@
+// SPDX-License-Identifier: CERN-OHL-P-2.0
+`timescale 1ns/1ps
+// One byte per cycle from an external full-duplex PHY adapter. The checked
+// payload becomes visible only after FCS, IPv4 and UDP validation.
+module mac_rx #(parameter N=12) (
+    input wire clk,rst,valid,
+    input wire [7:0] data,
+    input wire [47:0] device_mac,peer_mac,
+    input wire [31:0] device_ip,peer_ip,generation,
+    input wire [7:0] rate,
+    input wire consume,
+    output wire management,last,
+    output wire [7:0] head,
+    output reg audio,malformed,refused,
+    output reg [63:0] tag,
+    output reg [24*N-1:0] pcm
+);
+    localparam SIZE=66+4*N;
+    localparam [15:0] UDP_LEN=32+4*N;
+    localparam [15:0] IP_LEN=52+4*N;
+    localparam [7:0] CHANNELS=N;
+    localparam [15:0] PORT=40112;
+    reg [7:0] mailbox [0:255];
+    reg [8:0] length,rd;
+    reg blocked,queued,running,invalid;
+    reg [11:0] pos;
+    reg [7:0] high;
+    reg [15:0] kind,dest_port;
+    reg [7:0] protocol;
+    reg [31:0] crc;
+    reg [23:0] ip_sum,udp_sum;
+    reg [17:0] ip_check,udp_check;
+    reg [SIZE*8-1:0] frame;
+    reg [1:0] check;
+    reg layer_ok,for_audio;
+    wire [31:0] next;
+    crc32_byte update(crc,data,next);
+    wire [15:0] word_value={high,data};
+    wire [11:0] offset=pos-12'd8;
+    assign management=queued;
+    assign last=queued && rd+1'b1==length;
+    assign head=mailbox[rd[7:0]];
+    wire [527:0] header=frame[SIZE*8-1-:528];
+    wire [63:0] sample=header[95:32];
+    wire [N-1:0] padding;
+    wire [24*N-1:0] decoded;
+    genvar j;
+    generate for(j=0;j<N;j=j+1) begin: channel
+        assign padding[j]=|frame[32*(N-j)-32+:8];
+        assign decoded[24*j+:24]=frame[32*(N-j)-1-:24];
+    end endgenerate
+    // Strict laboratory profile: IPv4, no options, DF and UDP checksum required.
+    wire wrong=header[527:384]!={device_mac,peer_mac,16'h0800,16'h4500,IP_LEN} ||
+        header[367:352]!=16'h4000 || !header[351:344] || header[343:336]!=17 ||
+        header[319:208]!={peer_ip,device_ip,PORT,PORT,UDP_LEN} || !header[207:192] ||
+        header[191:96]!={32'h42500102,generation,sample[31:0]} ||
+        header[31:0]!={rate,CHANNELS,16'd1} || |padding;
+    wire sum_ok=ip_check[15:0]+ip_check[17:16]==16'hffff &&
+                udp_check[15:0]+udp_check[17:16]==16'hffff;
+    always @(posedge clk) begin
+        if(valid && running && offset<256 && !blocked)
+            mailbox[offset[7:0]]<=data;
+        if(rst) begin
+            pos<=0; running<=0; queued<=0; length<=0; rd<=0;
+            audio<=0; malformed<=0; refused<=0; check<=0;
+        end else begin
+            audio<=0; malformed<=0; refused<=0;
+            if(queued && consume) begin
+                rd<=rd+1'b1;
+                if(last) begin queued<=0; rd<=0; end
+            end
+            if(valid && !running) begin
+                pos<=1; running<=1; blocked<=queued;
+                invalid<=data!=8'h55;
+                crc<=32'hffffffff;
+                ip_sum<=0; udp_sum<=24'd17+UDP_LEN;
+            end else if(valid) begin
+                if(pos==4095) invalid<=1;
+                else pos<=pos+1'b1;
+                if(pos<8) begin
+                    if(data!=(pos==7 ? 8'hd5 : 8'h55)) invalid<=1;
+                end else begin
+                    crc<=next;
+                    if(offset<SIZE) frame<={frame[8*SIZE-9:0],data};
+                    if(offset==23) protocol<=data;
+                    if(!pos[0]) high<=data;
+                    else begin
+                        if(offset==13) kind<=word_value;
+                        if(offset==37) dest_port<=word_value;
+                        if(offset>=14 && offset<34) ip_sum<=ip_sum+word_value;
+                        if(offset>=26 && offset<SIZE) udp_sum<=udp_sum+word_value;
+                    end
+                end
+            end else if(running) begin
+                running<=0;
+                if(invalid || pos<72 || pos>1526 || crc!=32'hdebb20e3) malformed<=1;
+                else if(kind==16'h0800 && protocol==17 && dest_port==PORT) begin
+                    if(pos!=SIZE+12) malformed<=1;
+                    else begin
+                        check<=1;
+                        ip_check<=ip_sum[15:0]+ip_sum[23:16];
+                        udp_check<=udp_sum[15:0]+udp_sum[23:16];
+                    end
+                end else if(blocked || pos>268) refused<=1;
+                else begin length<=pos-12; queued<=1; rd<=0; end
+            end
+            if(check==1) begin
+                layer_ok<=!wrong;
+                for_audio<=sum_ok;
+                check<=2;
+            end else if(check==2) begin
+                check<=0;
+                if(layer_ok && for_audio) begin
+                    pcm<=decoded; tag<=sample; audio<=1;
+                end else malformed<=1;
+            end
+        end
+    end
+endmodule

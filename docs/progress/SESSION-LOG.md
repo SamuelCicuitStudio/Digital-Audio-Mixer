@@ -305,3 +305,11 @@ Added independent ADC and DAC models, serial audio framing, dual-clock queues, a
 Built full-duplex audio framing, CRC, scheduled forwarding and alignment, topology discovery, map activation, wrap-safe timestamp arithmetic and lock supervision. ISim and Icarus tested eleven master placements. A six-box line takes five sample periods to align. The direct 491.52 Mbit/s candidate cannot carry 72 slots at 192 kHz. See the [Phase 5 results](../../fpga/docs/PHASE-5-RESULTS.md).
 
 **Next** — Check duplex Ethernet PCM and Linux management sharing against a Python UDP peer.
+
+## S027
+
+**14 December 2026 — Computer Ethernet audio**
+
+Ran a Python PCM peer first, then verified FPGA Ethernet timing in cycles, CRC, IPv4 and UDP checksums, reorder and playout, management priority and overflow. ISim and Icarus matched the 12-channel fault and 72-channel duplex benches. These tests used a synchronous MAC interface and local sockets. See the [Phase 6 results](../../fpga/docs/PHASE-6-RESULTS.md).
+
+**Next** — Integrate mandatory functions in one Artix-7 project and check actual timing, capacity and clock boundaries.

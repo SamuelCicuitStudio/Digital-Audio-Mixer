@@ -1,6 +1,10 @@
 # FPGA development status and validation
 
-**14 December 2026 · S026** · [Reproduce](../README.md) · [Test plan](FPGA-TEST-PLAN.md)
+**14 December 2026 · S027** · [Reproduce](../README.md) · [Test plan](FPGA-TEST-PLAN.md)
+
+## Phase 6 · S027
+
+[Computer Ethernet audio](PHASE-6-RESULTS.md). [Loss and contention](../reports/implementation/S027.json) and [72-channel duplex](../reports/implementation/S027-duplex.json) passed in both simulators. The host ran 768 UDP loopback datagrams. Physical networking and the soundcard driver are open.
 
 ## Phase 5 · S026
 

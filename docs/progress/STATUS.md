@@ -2,15 +2,15 @@
 
 [Overview](../../README.md) · [Handbook](../README.md) · [Roadmap](../ROADMAP.md) · [Development log](SESSION-LOG.md)
 
-**14 December 2026 · [S026](SESSION-LOG.md#s026) · BETTY-Link and synchronization**
+**14 December 2026 · [S027](SESSION-LOG.md#s027) · Computer Ethernet audio**
 
 [![BETTY with one Wi-Fi connection and fixed Main outputs](../../mechanical/fit-view.png)](../../mechanical/README.md)
 
 ## Current engineering milestone
 
-[Phase 5 · BETTY-Link and synchronization](../../fpga/docs/PHASE-5-RESULTS.md). The 72-slot digital link passed 2-, 3- and 6-unit simulations at all 11 master positions. Cable and clock hardware remain open.
+[Phase 6 · Computer Ethernet audio](../../fpga/docs/PHASE-6-RESULTS.md). Two HDL simulators verified 72-channel duplex traffic and management at three rates. A Python UDP peer ran on local loopback.
 
-Check duplex Ethernet PCM and Linux management sharing against a Python UDP peer. See the [FPGA phase gates](../../fpga/docs/FPGA-DEVELOPMENT-ROADMAP.md). Physical I/O timing and audio performance remain unverified.
+Integrate mandatory functions in one Artix-7 project and check actual timing, capacity and clock boundaries. See the [FPGA phase gates](../../fpga/docs/FPGA-DEVELOPMENT-ROADMAP.md). Physical I/O timing and audio performance remain unverified.
 
 ## Confirmed scope
 

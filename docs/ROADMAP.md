@@ -4,7 +4,7 @@
 
 ## Current priority
 
-Use the [FPGA implementation roadmap](../fpga/docs/FPGA-DEVELOPMENT-ROADMAP.md) before final hardware selection. [Phase 5 · BETTY-Link and synchronization](../fpga/docs/PHASE-5-RESULTS.md). Check duplex Ethernet PCM and Linux management sharing against a Python UDP peer.
+Use the [FPGA implementation roadmap](../fpga/docs/FPGA-DEVELOPMENT-ROADMAP.md) before final hardware selection. [Phase 6 · Computer Ethernet audio](../fpga/docs/PHASE-6-RESULTS.md). Integrate mandatory functions in one Artix-7 project and check actual timing, capacity and clock boundaries.
 
 ## First milestone
 
