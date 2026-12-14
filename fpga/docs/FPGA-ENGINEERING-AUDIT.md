@@ -266,7 +266,7 @@ Future improvement at [frame_fifo.v L4](https://github.com/SamuelCicuitStudio/Di
 - Inventory licenses, perform generic synthesis and isolate technology wrappers.
 - Review inferred state, memory contracts and future library and timing requirements.
 - Effort M · Depends on IP review, technology libraries.
-- Open at baseline.
+- Future improvement · [Portability study](ASIC-MIGRATION-STRATEGY.md) measured six generic tops and reviewed the license boundary. Macro integration, timing, manufacturing tests and silicon IP rights are open.
 
 ### B21
 
@@ -333,3 +333,32 @@ The [prototype interface](../rtl/top/betty_system.v#L5) exposes internal control
 - Run package, memory, clock-region and switching checks with actual adapters. Test startup, interrupted updates, worst activity and thermal corners.
 - Effort L · Depends on B04, B05, B12, selected interface profiles and the board team.
 - Missing validation · [Phase 9](PHASE-9-RESULTS.md) tests reservations and five conflict cases. Real layout, peak current and system timing remain open.
+
+### B27
+
+**P2 · Fault recovery · Invalid control state recovery is unverified**
+
+The [FLEX sequencer](../rtl/top/betty_system.v#L180) has seven states in a three-bit register. The tick case deliberately holds the acknowledgement states, but it has no explicit containment for encoding 7. [Meter scan](../rtl/dsp/analysis/meter_bank.v#L48) also has spare encodings. A corrupted state could strand a transition or hide a partial observation. No legal transaction in the current tests has produced this event.
+
+- Verify off-sequence states and require inhibition and an explicit restart on an illegal FLEX state.
+- Check reachable states, force invalid encodings in an isolated test, repeat after optimization and verify supervisor timeout, independent mute and fresh generation before restart.
+- Effort M · Depends on B02 and a supervisor with authority independent of this logic.
+- Architectural risk · Existing tests cover legal commands and reordered confirmations. Illegal storage upset and netlist recovery have no demonstrated protection.
+
+## RTL quality on the timing revision
+
+[Source inventory and warning locations](../reports/audit/quality.json) · [Elaboration](../reports/audit/structure-T.json) · [Seven rounding proofs](../reports/audit/round-sat.json) · [Portability and licensing](ASIC-MIGRATION-STRATEGY.md)
+
+The reviewed timing revision has 40 RTL files, 45 module declarations and 35 module types instantiated under `betty_system`. The remaining ten are three probes, filter_dot, gain_ramp, history_guard, mix_mac, sample_gain, stream_biquad and stream_fir. These are retained for narrower tests or optional experiments. Do not count them as live features. The twelve repeated strips intentionally hold separate state. Constant right and external-key inputs on the instantiated mono variants allow unused stereo logic to be optimized away. Do not use the historical stereo regression to claim shared detectors on the current part.
+
+| Check | Finding and disposition |
+| --- | --- |
+| Synthesis discipline | [Structural checks](../audit/structure.sh) lower processes, optimize and require Yosys check to pass. No latch type, unresolved module or conflicting driver was reported in that elaboration. [The scanner](../audit/quality.py) records 55 edge-triggered blocks and one combinational block. The CRC loop and helper functions use blocking temporaries. Clocked state updates use nonblocking assignments. No BLKSEQ or BLKANDNBLK diagnostic appeared. Review races at the interfaces again if strobes move. |
+| Width growth | 74 WIDTHEXPAND warnings include unsized address and loop constants, packet sums, shifts and signed threshold comparisons. Rounding sign extension is covered exhaustively for all seven live formats. Retain signed casts and explicit range checks on gain products. The remaining extensions need reviewed bounds for any change in channel count, width or rate. A lint count alone cannot rule out a signedness error. |
+| Width loss | Six of ten WIDTHTRUNC sites use logical negation of a vector to mean zero. Two in [dynamics](../rtl/dsp/dynamics/linked_dynamics.v#L160) interpolate between 16-bit table values using an eight-bit fraction. The low 16 bits preserve the bounded integer result, including a negative delta. [MAC length](../rtl/ethernet/mac_rx.v#L95) subtracts 12 only for positions 72–268 on the accepted management path, giving 60–256 in nine bits. [Output indexing](../rtl/mixer/system_mixer.v#L136) uses a six-bit destination gated below 14. Preserve all guards. |
+| Ports and dead code | Nine PINMISSING are unused outputs, including two filter clip flags and five converter bridge observations. The one empty positional pin is the unused right output of the mono strip. 21 unused-signal, five declaration-name and one shadowed-name warnings remain. Prefer named connections and expose the missing clip diagnostics before promising complete metering. No global warning suppression belongs in the build. |
+| Reset and unknown state | Seven SYNCASYNCNET warnings are reset and clear nets. Follow the [CDC review](CLOCK-ARCHITECTURE.md). No initial block or readmem preload was detected. Coefficient RAM, history and statistics are deliberately not globally cleared. Require completed bank writes, fresh validity and first-window initialization. Test interrupted reset and arbitrary RAM contents. Two-state simulation cannot discharge this obligation. |
+| State control | Twelve case statements include address decoders, held configuration states and scheduled pipeline slots. The MAC transmitter has a default return. Sparse cycle cases in the strip use the phase counter. State upset recovery remains B27. Numeric phase, frame size, marker and slot constants are coupled to tests. Consolidate the encodings in a generated interface description with assertions before adding profiles. |
+| Cost and portability | Review [the routed critical paths](../reports/audit/baseline-timing.json) independently of the [ABC depth and load study](ASIC-MIGRATION-STRATEGY.md). The core clock failed at baseline. Keep inferred memory collision behaviour, falling-edge transmit timing, synchronizer attributes and reset semantics under simulation and post-map checks. No production netlist equivalence result exists. |
+
+The 128 warnings above are from Verilator 5.020 in 1364-2001 mode. Its reserved-word handling required substituting the identifier `mailbox` only in disposable lint copies. The Yosys, Icarus and ISE builds use the original names. See [reproduction commands](ASIC-MIGRATION-STRATEGY.md#experiment). The inventory records static Python imports and filename extensions in the FPGA tree. It does not audit the unrelated mechanical toolchain.

@@ -459,3 +459,9 @@ Kept optional effects separate from the mandatory path. Tested 19 models per rat
 Converted measured digital limits into converter, clock, transport and control comparisons. Checked the actual ISE package for capacity and reserved shared functions. Recorded optional DDR capacity, boot image space and datasheet current requirements. The provisional bank study excludes pin assignments, controller generation and release files. See the [Phase 9 results](../../fpga/docs/PHASE-9-RESULTS.md).
 
 **Next** — Keep the hardware decision on hold while verifying revised timing, physical crossings and the controller interfaces.
+
+## S030A
+
+**14 December 2026 — RTL quality, rounding proofs and ASIC portability**
+
+[Generic synthesis](../../fpga/docs/ASIC-MIGRATION-STRATEGY.md) repeated identically across six modules. Recorded 128 [lint warnings](../../fpga/reports/audit/quality.json) and reviewed guard conditions, inferred technology, IP and library boundaries. [Independent SAT comparisons](../../fpga/reports/audit/round-sat.json) proved the integer result and clip for every input of all seven rounding formats. Each deliberate error in the comparison failed. Corrected meter readout bandwidth to include all three register reads. These results cannot establish whole-mixer equivalence, foundry timing or ASIC licensing clearance.
