@@ -4,7 +4,7 @@
 
 ## Current priority
 
-Use the [FPGA implementation roadmap](../fpga/docs/FPGA-DEVELOPMENT-ROADMAP.md) before final hardware selection. [Phase 9 · Board requirements and package checks](../fpga/docs/PHASE-9-RESULTS.md). Keep the hardware decision on hold while verifying revised timing, physical crossings and the controller interfaces.
+Close the [digital acceptance gates](../fpga/docs/FPGA-DEVELOPMENT-ROADMAP.md#hardware-selection-gate) before final part selection. Start with control of FLEX directions and feedback, integrated timing and physical interface contracts. The [review index](../fpga/docs/FPGA-ENGINEERING-AUDIT.md#review-index) links the design, evidence and limits for each topic. Use the [Phase 9 package study](../fpga/docs/PHASE-9-RESULTS.md) to screen candidates.
 
 ## First milestone
 

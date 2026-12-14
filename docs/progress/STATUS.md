@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) · [Handbook](../README.md) · [Roadmap](../ROADMAP.md) · [Development log](SESSION-LOG.md)
 
-**14 December 2026 · [S030](SESSION-LOG.md#s030) · Board requirements and package checks**
+**14 December 2026 · [S030H](SESSION-LOG.md#s030h) · FPGA validation and hardware decision**
 
 [![BETTY with one Wi-Fi connection and fixed Main outputs](../../mechanical/fit-view.png)](../../mechanical/README.md)
 
@@ -10,11 +10,11 @@
 
 [Phase 9 · Board requirements and package checks](../../fpga/docs/PHASE-9-RESULTS.md). The board study reserves 112 user positions, or 168 with the optional memory example. Five invalid package assumptions were rejected. [Phase 7 timing](../../fpga/docs/PHASE-7-RESULTS.md) remains open.
 
-Keep the hardware decision on hold while verifying revised timing, physical crossings and the controller interfaces. See the [FPGA phase gates](../../fpga/docs/FPGA-DEVELOPMENT-ROADMAP.md). Physical I/O timing and audio performance remain unverified.
+**Hardware selection remains on hold.** The first full placement failed the internal clock target. The [dashboard](../../fpga/docs/FPGA-VALIDATION-REPORT.md#engineering-dashboard) separates digital simulations from implementation and physical evidence. Follow the [review index](../../fpga/docs/FPGA-ENGINEERING-AUDIT.md#review-index) for measured limits, the [priority list](../../fpga/docs/FPGA-CONCERNS-TRACKER.md) for open findings and the [decision gates](../../fpga/docs/FPGA-DEVELOPMENT-ROADMAP.md#hardware-selection-gate) for release requirements.
 
 ## Confirmed scope
 
-- Each input has independent EQ and dynamics. Group edits belong to the controller. The target is eight bell bands plus two cut filters per input.
+- Each input has independent EQ and dynamics. Group edits belong to the controller. Each simulated strip has eight bell bands plus two cut filters.
 - Twelve FLEX sockets and fixed MAIN L/R on every unit. The PHONES output carries Main L/R and the band uses wired AUX sends. One Wi-Fi antenna serves remote control only.
 - [USB-C](../decisions/ADR-004.md) uses USB 2.0 High-Speed for local audio and service. The proposed charging output remains. In a group with an active PC session, [only the box serving NETWORK offers local USB audio](../architecture/LINKED-MIXERS.md#when-both-cables-are-connected).
 - [NETWORK](../decisions/ADR-010.md) combines Gigabit computer audio, control, configuration and discovery. The planned BETTY Virtual Soundcard represents one to six units. The two rear LINK connectors carry intermodule sound and timing. Any unit can be master.

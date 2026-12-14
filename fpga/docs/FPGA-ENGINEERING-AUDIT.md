@@ -1,6 +1,6 @@
 # BETTY FPGA engineering audit
 
-[Priority list](FPGA-CONCERNS-TRACKER.md) · [Validation](FPGA-VALIDATION-REPORT.md) · [Implementation](../rtl/top/betty_system.v)
+[Review index](#review-index) · [Priority list](FPGA-CONCERNS-TRACKER.md) · [Validation](FPGA-VALIDATION-REPORT.md) · [Implementation](../rtl/top/betty_system.v)
 
 ## Baseline and method
 
@@ -305,7 +305,7 @@ Confirmed limitation at [the earlier bridge](https://github.com/SamuelCicuitStud
 
 **P1 · LINK framing · Adjacent windows restrict propagation time**
 
-Confirmed limitation in [gateway.v](../rtl/betty_link/management/gateway.v) at the phase comparison. The [original simultaneous audio and grant test](../reports/audit/flight.json) lost audio past 22 cycles of inserted delay. A valid delayed audio tail can be decoded in the control window, interrupting monitoring or routing.
+Confirmed limitation at the [gateway phase comparison](../rtl/betty_link/management/gateway.v#L106). The [original simultaneous audio and grant test](../reports/audit/flight.json) lost audio past 22 cycles of inserted delay. A valid delayed audio tail can be decoded in the control window, interrupting monitoring or routing.
 
 - Move the grant later while reserving time before the shortest tick. Budget the entire physical adapter path.
 - Sweep both directions at every rate, include six-box traffic and measure actual skew and delay over cables.
@@ -345,6 +345,17 @@ The [FLEX sequencer](../rtl/top/betty_system.v#L180) has seven states in a three
 - Effort M · Depends on B02 and a supervisor with authority independent of this logic.
 - Confirmed limitation · [Induction and fault injection](../reports/audit/flex-proof.json) exclude state 7 after a legal reset in the binary model. An injected 7 held full gain for all 65 observed ticks. The offline supervisor caught it. Actual inhibit response and post-map upset behavior remain untested.
 
+### B28
+
+**P1 · LINK admission · A record can arrive late even when the average rate fits**
+
+The [former compiler](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/2eeeb8eb830c9129f44cbc5a8ebb0dfb17774f01ef2fcf962ef0f75e1b1a8b79/fpga/reference_models/control.py#L133) accepted 614.4 Mbit/s raw at every sample rate. Audio takes 4,231.771 ns on that wire. The nominal record takes 2,600 ns and the [measured timing revision](../reports/audit/transport.json) permits only 1,072 ns extra. A late record can erase remote audio or invalidate the lease.
+
+- Check both receive windows and the average budget in the offline compiler.
+- [Compiler tests](../tests/regression/test_control.py) exercise a one-nanosecond step around each limiting record. Repeat [transport admission](../audit/transport.py) if lengths or clock phase change.
+- Effort S · Depends on B24 and the timing revision.
+- Resolved · Scope is the offline calculation. The on-device supervisor, physical adapter measurements and jitter margin remain open.
+
 ## RTL quality on the timing revision
 
 [Source inventory and warning locations](../reports/audit/quality.json) · [Elaboration](../reports/audit/structure-T.json) · [Seven rounding proofs](../reports/audit/round-sat.json) · [Portability and licensing](ASIC-MIGRATION-STRATEGY.md)
@@ -363,13 +374,87 @@ The reviewed timing revision has 40 RTL files, 45 module declarations and 35 mod
 
 The 128 warnings above are from Verilator 5.020 in 1364-2001 mode. Its reserved-word handling required substituting the identifier `mailbox` only in disposable lint copies. The Yosys, Icarus and ISE builds use the original names. See [reproduction commands](ASIC-MIGRATION-STRATEGY.md#experiment). The inventory records static Python imports and filename extensions in the FPGA tree. It does not audit the unrelated mechanical toolchain.
 
-### B28
+## Review index
 
-**P1 · LINK admission · A record can arrive late even when the average rate fits**
+This index links each engineering question to the evidence closest to it. The [implementation contracts](FPGA-ARCHITECTURE.md), [issue register](#issue-register) and [selection gate](FPGA-DEVELOPMENT-ROADMAP.md#hardware-selection-gate) have different purposes. A reviewed topic can still have an open implementation or validation requirement. Use the [dashboard](FPGA-VALIDATION-REPORT.md#engineering-dashboard) for the latest measured values.
 
-The [former compiler](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/2eeeb8eb830c9129f44cbc5a8ebb0dfb17774f01ef2fcf962ef0f75e1b1a8b79/fpga/reference_models/control.py#L133) accepted 614.4 Mbit/s raw at every sample rate. Audio takes 4,231.771 ns on that wire. The nominal record takes 2,600 ns and the [measured timing revision](../reports/audit/transport.json) permits only 1,072 ns extra. A late record can erase remote audio or invalidate the lease.
+### Design and audio
 
-- Check both receive windows and the average budget in the offline compiler.
-- [Compiler tests](../tests/regression/test_control.py) exercise a one-nanosecond step around each limiting record. Repeat [transport admission](../audit/transport.py) if lengths or clock phase change.
-- Effort S · Depends on B24 and the timing revision.
-- Resolved · Scope is the offline calculation. The on-device supervisor, physical adapter measurements and jitter margin remain open.
+| ID | Evidence | Finding and remaining boundary |
+| --- | --- | --- |
+| 01 | [Device scope](FPGA-RESOURCE-BUDGET.md#selected-silicon) | ISE 14.7, Verilog-2001 and the industrial Artix-7 study target. No production pinout or programming image. |
+| 02 | [Unmodified recheck](../reports/audit/baseline-recheck.json) | Preserve the original result and source identity before crediting a repair. |
+| 03 | [Current hierarchy](../reports/audit/structure-T.json) and [integration](PHASE-7-RESULTS.md) | 206 instances under the top. Ten RTL module types are outside it. Physical endpoint wrappers remain open. |
+| 04 | [Timing analysis](FPGA-RESOURCE-BUDGET.md) and [original endpoint totals](../reports/audit/baseline-endpoints.json) | Separate the old strip, integrated route, frequency screens and constraint coverage. B04 and B05 remain release gates. |
+| 05 | [Subsystem counts](FPGA-RESOURCE-BUDGET.md#independent-subsystem-costs) and [XST comparison](../reports/audit/xst-comparison.json) | The memory change trades RAM blocks for distributed logic. Compare implementation stages separately. |
+| 06 | [Control map](FEATURES.md) and [channel scope](MONO-INPUTS.md) | Twelve independent mono banks and eight adjustable bells plus cuts. Group edits in software. Several detector requests share one attenuation path within a strip. |
+| 07 | [Widths and growth](FIXED-POINT-STRATEGY.md) and [rounding proofs](../reports/audit/round-sat.json) | Seven binary formats checked. These proofs do not guarantee unclipped peaks on arbitrary summed routes. |
+| 08 | [Pole grid](../reports/audio_quality/stability.json), [cascade bounds](../reports/audio_quality/bell-bounds.json) and [edits](../reports/audio_quality/edits.json) | Reject unstable or unrepresentable coefficients. Static accuracy and retained filter energy need separate checks. B14 and B22. |
+| 09 | [Dynamics measurements](DSP-ENGINE.md#mono-dynamics-measurements) | Test detector interactions, gate, envelope and automatic controls at each rate. A sample limiter does not measure intersample peaks. |
+| 10 | [Digital audio measurements](../reports/audio_quality/README.md) and [repeat](../reports/audio_quality/numeric-T.json) | 405,441 integer comparisons plus independent floating and spectral tests. No converter, acoustic or analog noise claim. |
+| 11 | [Live workload](../reports/audit/line-dsp-T.json) | 616 clocks at the observed peak. The 35-cycle 192 kHz remainder depends on actual 125 MHz operation. |
+| 12 | [Matrix and job limits](AUDIO-FABRIC.md) | 180 source positions, 14 rows and 86 terms per pass. The larger standalone experiment cannot expand those limits. |
+| 13 | [Controller graph tests](../tests/regression/test_control.py) | Validate both transition graphs including declared host and remote returns. Undeclared acoustic or cable loops remain possible. |
+| 14 | [Interrupted loads](../reports/audit/repairs.json) and [live changes](MONO-INPUTS.md#live-edit-limits) | Scene authorization, coefficient motion and muted direction changes have different preconditions. Verify the supervisor separately. |
+
+### Transport and synchronization
+
+| ID | Evidence | Finding and remaining boundary |
+| --- | --- | --- |
+| 15 | [Record format](PHASE-5-RESULTS.md) and [membership policy](../reference_models/membership.py) | Versioning, CRC, sample position and leases are exercised. Discovery authority still resides outside the mixer. |
+| 16 | [Per-segment accounting](../reports/audit/transport.json) | Fixed slots in each direction. Reject excessive serialization delay even when average bandwidth fits. B28. |
+| 17 | [Flight sweep](../reports/audit/changes-T.json) and [alignment](PHASE-5-RESULTS.md#alignment-on-a-line) | Scheduled forwarding uses validated previous records. One sample per rank, five extra samples on the longest line. No unverified cut-through. |
+| 18 | [Differential and PHY comparison](BETTY-LINK-PROTOCOL.md#record-deadlines-and-cable-direction) | Receiver window, voltage and clock constraints narrow the trials. Reach, BER, protection, isolation and EMC are untested. |
+| 19 | [Topology cases](../tests/regression/test_membership.py) and [gateway checks](../reports/audit/regression-T.json) | Software checks the roster. Physical partitions need reliable absence reporting, clock recovery and renewed authority. |
+| 20 | [Byte interfaces](FPGA-INTERFACES.md) and [UDP experiment](../reports/audit/network.json) | RTL packet and MAC logic plus a host peer. No physical network clock, interoperable driver or authenticated service tested. |
+| 21 | [Receiver and queue tests](../reports/audit/regression-T.json) | 256-frame store. A capacity figure alone does not specify the playout target. |
+| 22 | [Pacing model](../reports/audit/host-model.json) | Offset and queue experiments guide rate feedback. Require real timestamp and callback traces. |
+| 23 | [Priority regression](../simulation/unit/tb_priority.v) | The 192 kHz path rejects an unsendable control body. A full Linux control channel still needs transport engineering. |
+| 24 | [Session and management contract](FPGA-INTERFACES.md#management-and-supervision) | Verify lengths, sequence, ownership and resource limits. CRC alone supplies no authorization. |
+| 25 | [Computer audio contract](FPGA-INTERFACES.md#computer-audio-contract) | BP1 represents 72 positions. Filter return slots before recording. Session negotiation and OS audio clients are pending. |
+| 26 | [USB bridge](../rtl/audio_interfaces/audio_bridge.v) | The attached peripheral controller owns USB transactions. Only the serving box exposes its local interface to the PC during a group session. |
+| 27 | [Endpoint budgets](../reports/audit/usb.json) | Keep twelve local slots per direction. Validate descriptors, feedback, rate limits and simultaneous traffic with actual devices. |
+| 28 | [Crossing inventory](CLOCK-ARCHITECTURE.md#clock-crossing-inventory) and [event tests](../reports/audit/diagnostic-clocks.json) | FIFO logic and count transfer tested. Placement, skew and reset release remain open. |
+| 29 | [Lock and offset work](CLOCK-ARCHITECTURE.md) | PC gateway and timing leader are separate roles. The physical adjustable reference remains a requirement. |
+| 30 | [Restart checks](../reports/audit/restart.json) | Mute, drain, reset, reload and reprime for a new rate. A running profile cannot be changed by an ordinary scene write. |
+
+### Storage, signal paths and supervision
+
+| ID | Evidence | Finding and remaining boundary |
+| --- | --- | --- |
+| 31 | [Storage estimates](MEMORY-ARCHITECTURE.md#history-capacity) | Current dry mixer requires zero external RAM. Optional history size and service are workload dependent. |
+| 32 | [Model and failures](../reports/audit/history.json) | Arbitration and stale responses are simulated. The history service remains outside the top. |
+| 33 | [Memory controller boundary](MEMORY-ARCHITECTURE.md#ise-memory-controller-boundary) and [catalog](../reports/audit/mig-catalog.json) | Candidate interface only. No trained DDR, fitted controller or board timing. |
+| 34 | [Meter snapshots](../reports/audit/meters.json) | 50 taps, 64-sample windows, 250 scan clocks. Polling can miss a snapshot. |
+| 35 | [Algorithm trials](PHASE-8-RESULTS.md) | Nineteen isolated studies at three rates and nine patch checks. Zero optional effects are in the running mixer. |
+| 36 | [Reference audio trials](../reports/audio_quality/S029.json) | Echo cancellation is sensitive to reference alignment. The offline examples cannot guarantee live separation or acoustic performance. |
+| 37 | [Spectrum and workload studies](DSP-ENGINE.md) | Analysis competes for samples, memory and processing time. No live analyzer output is qualified. |
+| 38 | [Latency ledger](../../docs/architecture/LATENCY-BUDGET.md) | Keep analog, serial, software and network contributions separate from the local digital measurement. |
+| 39 | [Impulse replay](../reports/audit/latency-T.json) | Correct serial slot phase before comparing channel delays. Test real converter lane skew and host compensation later. |
+| 40 | [Guard induction and injected states](../reports/audit/flex-proof.json) | Only one digital direction per socket. Real voltage, isolation, drain and external inhibit checks remain mandatory. B02 and B27. |
+| 41 | [Failure matrix](FPGA-TEST-PLAN.md#failure-containment) | Keep healthy local paths running when peripherals fail. Stalled models do not establish recovery from an actual Linux or controller crash. |
+| 42 | [Power-up and fallback](PHASE-9-RESULTS.md#boot-and-recovery) | Test cold and warm start, loss of power and rollback with independent mute. No preconfiguration behavior has been proven on hardware. |
+
+### Verification and delivery
+
+| ID | Evidence | Finding and remaining boundary |
+| --- | --- | --- |
+| 43 | [Oracle boundaries](FPGA-TEST-PLAN.md#functional-coverage-and-remaining-cases) | Floating, integer, simulator and proof results answer different questions. Agreement between two HDL simulators cannot detect a shared specification error. |
+| 44 | [Machine inventory](../reports/audit/dashboard.json) | 24 bounded functions and named benches. No claim of exhaustive coverage. |
+| 45 | [Sustained simulation](../reports/audit/soak-T.json) and [host stress](../reports/audit/host-model.json) | 8,192 full-system frames at 192 kHz represent about 42.7 ms. Accelerated event models cover different durations. No live-show endurance result. |
+| 46 | [Single-box regression](../reports/audit/regression-T.json) and [six-box DSP](../reports/audit/line-dsp-T.json) | Check local, linked and duplex paths automatically. Missing output processing and host features cannot be credited as passing tests. |
+| 47 | [Diagnostic tests](../reports/audit/diagnostics.json) and [registers](INTEGRATION-INTERFACE.md) | Count faults and detect missed work. Define polling and persistence across loss of service. |
+| 48 | [Source review](#rtl-quality-on-the-timing-revision) and [lint inventory](../reports/audit/quality.json) | Check elaboration, widths, inferred storage, resets and unused ports. Preserve warning evidence. |
+| 49 | [Dependency boundary](ASIC-MIGRATION-STRATEGY.md#source-and-licensing-boundary) | Keep vendor tools and generated core rights distinct from project RTL. Recheck distribution before adding any IP. |
+| 50 | [Technology boundaries](ASIC-MIGRATION-STRATEGY.md#separation-by-function) | Preserve portable arithmetic. Requalify memory macros, PLLs, pads, clocks, reset and test access for each process. |
+| 51 | [Programmable processing](ASIC-MIGRATION-STRATEGY.md#programmable-processing) | Use bounded tables and scheduling first. An instruction processor would need an execution bound and a verified isolation policy. |
+| 52 | [Generic mapping](../reports/audit/portability.json) | Selected modules mapped without a foundry library. Silicon area, speed, power and signoff remain unknown. |
+| 53 | [Component criteria](HARDWARE-REQUIREMENTS.md) | Use measured channel, traffic and latency budgets to compare candidates. Final selection is on hold. |
+| 54 | [Package screen](../reports/audit/board.json) | Aggregate placement feasibility and negative checks. No approved pin assignments or production constraints. |
+| 55 | [Detailed findings](#issue-register) | Each issue records its mechanism, evidence, next validation, dependencies, effort and disposition. |
+| 56 | [Prioritized matrix](FPGA-CONCERNS-TRACKER.md) | Match each priority and disposition to the same finding. A narrow fix leaves related system gates open. |
+| 57 | [Handbook entry](../README.md) | Use the topic pages for design choices and phase reports for historical measurements. |
+| 58 | [Measured dashboard](FPGA-VALIDATION-REPORT.md#engineering-dashboard) | Trace capabilities and limits to specific builds. Unknown hardware values stay unqualified. |
+| 59 | [Progress log](../../docs/progress/SESSION-LOG.md) and [reproduction guide](../audit/README.md) | Preserve intake, negative controls, repairs and retests as separate steps. |
+| 60 | [Eighteen decision gates](FPGA-DEVELOPMENT-ROADMAP.md#hardware-selection-gate) | Physical timing, supervision, adapters and host operation remain blocking conditions. |
+| 61 | [Next engineering work](FPGA-DEVELOPMENT-ROADMAP.md#next-work-package) | Protect the local signal path and preserve repeatable evidence through the next design change. |

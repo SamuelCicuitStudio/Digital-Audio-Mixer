@@ -1,6 +1,6 @@
 # BETTY FPGA development
 
-[Engineering audit](docs/FPGA-ENGINEERING-AUDIT.md) · [Concern tracker](docs/FPGA-CONCERNS-TRACKER.md) · [Reproduce checks](audit/README.md)
+[Review by topic](docs/FPGA-ENGINEERING-AUDIT.md#review-index) · [Hardware decision](docs/FPGA-DEVELOPMENT-ROADMAP.md#hardware-selection-gate) · [Concern tracker](docs/FPGA-CONCERNS-TRACKER.md) · [Reproduce checks](audit/README.md)
 
 **One XC7A200T-2FBG484I per unit** · [Architecture](docs/FPGA-ARCHITECTURE.md) · [Phase gates](docs/FPGA-DEVELOPMENT-ROADMAP.md) · [Validation and current status](docs/FPGA-VALIDATION-REPORT.md)
 

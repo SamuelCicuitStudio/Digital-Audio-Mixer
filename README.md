@@ -6,7 +6,9 @@
 
 BETTY is a compact mixer for live sound engineers. Patch twelve flexible analog sockets on one unit or connect up to six units for **72 FLEX sockets**. The design puts real-time audio on one **Artix-7 XC7A200T-2FBG484I** per unit. A separate Linux controller is planned for browser control.
 
-**Phase 9 · Board requirements and package checks** · [See results](fpga/docs/PHASE-9-RESULTS.md) · [Build the Verilog project](fpga/README.md) · [Read the FPGA specification](fpga/docs/FPGA-ARCHITECTURE.md) · [Check simulation and timing evidence](fpga/docs/FPGA-VALIDATION-REPORT.md)
+**FPGA validation in progress.** Six simulated mixers have exchanged audio at 48, 96 and 192 kHz. The first complete FPGA route missed its timing target. Hardware selection is on hold.
+
+[Measured results](fpga/docs/FPGA-VALIDATION-REPORT.md#engineering-dashboard) · [Engineering audit](fpga/docs/FPGA-ENGINEERING-AUDIT.md#review-index) · [Hardware criteria](fpga/docs/PHASE-9-RESULTS.md) · [Build the Verilog project](fpga/README.md) · [FPGA specification](fpga/docs/FPGA-ARCHITECTURE.md)
 
 [![BETTY fit study showing the pressed lid, one Wi-Fi connection, NETWORK and two rows of FLEX sockets](mechanical/fit-view.png)](mechanical/README.md)
 

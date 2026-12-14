@@ -501,3 +501,9 @@ The offline scene compiler now rejects records that miss the [audio or grant dea
 **14 December 2026 — Static EQ accuracy**
 
 Added an optional [control-side check](../../fpga/docs/FIXED-POINT-STRATEGY.md#checking-a-whole-eq-curve) of all frequencies for a specified one-to-eight-bell curve. Checked 6,174 individual settings at two tolerances, a mixed cascade and a repeated narrow cut. The latter exceeds both tolerances at all rates. All 48 Python regression tests passed. The check leaves the frozen RTL, eight available bands and existing sound settings intact.
+
+## S030H
+
+**14 December 2026 — Hardware decision and review index**
+
+The [61-topic index](../../fpga/docs/FPGA-ENGINEERING-AUDIT.md#review-index) connects each area to tests, decisions and open limits. The [18 decision gates](../../fpga/docs/FPGA-DEVELOPMENT-ROADMAP.md#hardware-selection-gate) keep final hardware selection on hold. The [review checker](../../fpga/audit/review.py) verified the cross-references and dispositions of 28 findings. Six were resolved in their specified scope. Three of the four critical findings still need independent supervision, validation or control of external paths.

@@ -145,3 +145,7 @@ Repeat the full Icarus suite and the six-device pair for each change. The T resu
 ### Directional bandwidth and deadline verification
 
 Reuse the timing revision `build/flightT` above. The exporter checks the measured delays, RTL hashes and log before evaluating both directions of every segment. Run `python3 audit/transport.py build/flightT build/transport.json` and `python3 -m unittest discover -s tests/regression` from `fpga/`. The [result](../reports/audit/transport.json) excludes unmeasured physical delays.
+
+### Review and hardware gate
+
+Run `python3 audit/review.py` from `fpga/`. It checks the [topic index](../docs/FPGA-ENGINEERING-AUDIT.md#review-index), [decision gates](../docs/FPGA-DEVELOPMENT-ROADMAP.md#hardware-selection-gate), local references and agreement between finding IDs, effort, severity and status in the register and tracker. It checks consistency only. Decisions about implementation or qualification require the linked tests and measurements.
