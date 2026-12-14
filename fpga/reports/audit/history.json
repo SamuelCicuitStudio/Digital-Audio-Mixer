@@ -1,0 +1,351 @@
+{
+  "scope": "Behavioral bursts. No DDR controller. Rates model a hypothetical x16 at 800 MT/s, 5% refresh, 75% or 25% useful transfer. FFT counts external streaming only. AEC is an illustrative uncached upper-cost case.",
+  "test": {
+    "calibration_refusals_before_reset": 128,
+    "malformed_or_duplicate_rejections": 7,
+    "injected_errors": [
+      "deadline",
+      "read"
+    ],
+    "frames": 1024,
+    "clocks_per_frame": 651,
+    "refresh_cycles_since_reset": 20520,
+    "busy_cycles_since_reset": 17968,
+    "response_hold_cycles": 1811,
+    "burst_limit_stalls": 1,
+    "frame_min_cycles": 353,
+    "frame_max_cycles": 464,
+    "per_client": {
+      "1": 4096,
+      "2": 4096,
+      "3": 4096,
+      "0": 4096
+    },
+    "write_bursts": 8192,
+    "words": 118784,
+    "read_bursts": 8192
+  },
+  "rates": {
+    "48000": {
+      "scenarios": {
+        "input_delay_12x1s": {
+          "bytes": 2304000,
+          "read_Bps": 2304000,
+          "write_Bps": 2304000
+        },
+        "output_delay_14x1s": {
+          "bytes": 2688000,
+          "read_Bps": 2688000,
+          "write_Bps": 2688000
+        },
+        "stereo_echo_2s": {
+          "bytes": 768000,
+          "read_Bps": 384000,
+          "write_Bps": 384000
+        },
+        "reverb_8x100ms": {
+          "bytes": 153600,
+          "read_Bps": 1536000,
+          "write_Bps": 1536000
+        },
+        "chorus_2x50ms": {
+          "bytes": 19200,
+          "read_Bps": 768000,
+          "write_Bps": 384000
+        },
+        "flange_2x10ms": {
+          "bytes": 3840,
+          "read_Bps": 768000,
+          "write_Bps": 384000
+        },
+        "fir_2x1024_cached": {
+          "bytes": 16384,
+          "read_Bps": 0,
+          "write_Bps": 0
+        },
+        "adaptive_2x128_cached": {
+          "bytes": 2048,
+          "read_Bps": 0,
+          "write_Bps": 0
+        },
+        "aec_1x250ms_reference_and_weights": {
+          "bytes": 96000,
+          "read_Bps": 4608000000,
+          "write_Bps": 2304192000
+        },
+        "history_12x5s": {
+          "bytes": 11520000,
+          "read_Bps": 0,
+          "write_Bps": 2304000
+        },
+        "loop_2x30s": {
+          "bytes": 11520000,
+          "read_Bps": 384000,
+          "write_Bps": 384000
+        },
+        "fft_2x4096_complex_ping_pong": {
+          "bytes": 131072,
+          "read_Bps": 384000,
+          "write_Bps": 384000
+        },
+        "network_72x10ms_duplex": {
+          "bytes": 276480,
+          "read_Bps": 27648000,
+          "write_Bps": 27648000
+        }
+      },
+      "combined": {
+        "mix_only": {
+          "bytes": 0,
+          "Bps": 0,
+          "smallest_MiB_with_20pct_free": 0,
+          "fraction_of_budget": {
+            "stream": 0.0,
+            "scattered": 0.0
+          }
+        },
+        "time_fx": {
+          "bytes": 5936640,
+          "Bps": 16128000,
+          "smallest_MiB_with_20pct_free": 64,
+          "fraction_of_budget": {
+            "stream": 0.014147,
+            "scattered": 0.042442
+          }
+        },
+        "time_fx_loop": {
+          "bytes": 17456640,
+          "Bps": 16896000,
+          "smallest_MiB_with_20pct_free": 64,
+          "fraction_of_budget": {
+            "stream": 0.014821,
+            "scattered": 0.044463
+          }
+        },
+        "time_fx_loop_history": {
+          "bytes": 28976640,
+          "Bps": 19200000,
+          "smallest_MiB_with_20pct_free": 64,
+          "fraction_of_budget": {
+            "stream": 0.016842,
+            "scattered": 0.050526
+          }
+        }
+      }
+    },
+    "96000": {
+      "scenarios": {
+        "input_delay_12x1s": {
+          "bytes": 4608000,
+          "read_Bps": 4608000,
+          "write_Bps": 4608000
+        },
+        "output_delay_14x1s": {
+          "bytes": 5376000,
+          "read_Bps": 5376000,
+          "write_Bps": 5376000
+        },
+        "stereo_echo_2s": {
+          "bytes": 1536000,
+          "read_Bps": 768000,
+          "write_Bps": 768000
+        },
+        "reverb_8x100ms": {
+          "bytes": 307200,
+          "read_Bps": 3072000,
+          "write_Bps": 3072000
+        },
+        "chorus_2x50ms": {
+          "bytes": 38400,
+          "read_Bps": 1536000,
+          "write_Bps": 768000
+        },
+        "flange_2x10ms": {
+          "bytes": 7680,
+          "read_Bps": 1536000,
+          "write_Bps": 768000
+        },
+        "fir_2x1024_cached": {
+          "bytes": 16384,
+          "read_Bps": 0,
+          "write_Bps": 0
+        },
+        "adaptive_2x128_cached": {
+          "bytes": 2048,
+          "read_Bps": 0,
+          "write_Bps": 0
+        },
+        "aec_1x250ms_reference_and_weights": {
+          "bytes": 192000,
+          "read_Bps": 18432000000,
+          "write_Bps": 9216384000
+        },
+        "history_12x5s": {
+          "bytes": 23040000,
+          "read_Bps": 0,
+          "write_Bps": 4608000
+        },
+        "loop_2x30s": {
+          "bytes": 23040000,
+          "read_Bps": 768000,
+          "write_Bps": 768000
+        },
+        "fft_2x4096_complex_ping_pong": {
+          "bytes": 131072,
+          "read_Bps": 768000,
+          "write_Bps": 768000
+        },
+        "network_72x10ms_duplex": {
+          "bytes": 552960,
+          "read_Bps": 55296000,
+          "write_Bps": 55296000
+        }
+      },
+      "combined": {
+        "mix_only": {
+          "bytes": 0,
+          "Bps": 0,
+          "smallest_MiB_with_20pct_free": 0,
+          "fraction_of_budget": {
+            "stream": 0.0,
+            "scattered": 0.0
+          }
+        },
+        "time_fx": {
+          "bytes": 11873280,
+          "Bps": 32256000,
+          "smallest_MiB_with_20pct_free": 64,
+          "fraction_of_budget": {
+            "stream": 0.028295,
+            "scattered": 0.084884
+          }
+        },
+        "time_fx_loop": {
+          "bytes": 34913280,
+          "Bps": 33792000,
+          "smallest_MiB_with_20pct_free": 64,
+          "fraction_of_budget": {
+            "stream": 0.029642,
+            "scattered": 0.088926
+          }
+        },
+        "time_fx_loop_history": {
+          "bytes": 57953280,
+          "Bps": 38400000,
+          "smallest_MiB_with_20pct_free": 128,
+          "fraction_of_budget": {
+            "stream": 0.033684,
+            "scattered": 0.101053
+          }
+        }
+      }
+    },
+    "192000": {
+      "scenarios": {
+        "input_delay_12x1s": {
+          "bytes": 9216000,
+          "read_Bps": 9216000,
+          "write_Bps": 9216000
+        },
+        "output_delay_14x1s": {
+          "bytes": 10752000,
+          "read_Bps": 10752000,
+          "write_Bps": 10752000
+        },
+        "stereo_echo_2s": {
+          "bytes": 3072000,
+          "read_Bps": 1536000,
+          "write_Bps": 1536000
+        },
+        "reverb_8x100ms": {
+          "bytes": 614400,
+          "read_Bps": 6144000,
+          "write_Bps": 6144000
+        },
+        "chorus_2x50ms": {
+          "bytes": 76800,
+          "read_Bps": 3072000,
+          "write_Bps": 1536000
+        },
+        "flange_2x10ms": {
+          "bytes": 15360,
+          "read_Bps": 3072000,
+          "write_Bps": 1536000
+        },
+        "fir_2x1024_cached": {
+          "bytes": 16384,
+          "read_Bps": 0,
+          "write_Bps": 0
+        },
+        "adaptive_2x128_cached": {
+          "bytes": 2048,
+          "read_Bps": 0,
+          "write_Bps": 0
+        },
+        "aec_1x250ms_reference_and_weights": {
+          "bytes": 384000,
+          "read_Bps": 73728000000,
+          "write_Bps": 36864768000
+        },
+        "history_12x5s": {
+          "bytes": 46080000,
+          "read_Bps": 0,
+          "write_Bps": 9216000
+        },
+        "loop_2x30s": {
+          "bytes": 46080000,
+          "read_Bps": 1536000,
+          "write_Bps": 1536000
+        },
+        "fft_2x4096_complex_ping_pong": {
+          "bytes": 131072,
+          "read_Bps": 1536000,
+          "write_Bps": 1536000
+        },
+        "network_72x10ms_duplex": {
+          "bytes": 1105920,
+          "read_Bps": 110592000,
+          "write_Bps": 110592000
+        }
+      },
+      "combined": {
+        "mix_only": {
+          "bytes": 0,
+          "Bps": 0,
+          "smallest_MiB_with_20pct_free": 0,
+          "fraction_of_budget": {
+            "stream": 0.0,
+            "scattered": 0.0
+          }
+        },
+        "time_fx": {
+          "bytes": 23746560,
+          "Bps": 64512000,
+          "smallest_MiB_with_20pct_free": 64,
+          "fraction_of_budget": {
+            "stream": 0.056589,
+            "scattered": 0.169768
+          }
+        },
+        "time_fx_loop": {
+          "bytes": 69826560,
+          "Bps": 67584000,
+          "smallest_MiB_with_20pct_free": 128,
+          "fraction_of_budget": {
+            "stream": 0.059284,
+            "scattered": 0.177853
+          }
+        },
+        "time_fx_loop_history": {
+          "bytes": 115906560,
+          "Bps": 76800000,
+          "smallest_MiB_with_20pct_free": 256,
+          "fraction_of_budget": {
+            "stream": 0.067368,
+            "scattered": 0.202105
+          }
+        }
+      }
+    }
+  }
+}

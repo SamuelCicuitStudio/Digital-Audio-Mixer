@@ -53,3 +53,11 @@ python3 audit/restart.py build/restart.json
 ```
 
 The simulator comparison requires identical event traces. Unlock events in the first two models are findings. Only the third model requires sustained lock. A PASS sentinel means the experiment completed and its checks held. [Interpret the results](../docs/CLOCK-ARCHITECTURE.md#frequency-offset-experiment).
+
+## Storage and package inventory
+
+Run `python3 audit/history_test.py build/history.json` from `fpga`. For the installed ISE 14.7 catalog, run the following on a machine with Python 3.10+ and read access to the indicated files. The exporter accepts either the data root or an isolated directory containing the four XML files named by the [inventory](../reports/audit/mig-catalog.json). It reports bank counts without assigning pins.
+
+```sh
+python3 audit/mig_inventory.py "$XILINX/coregen/ip/xilinx/other/com/xilinx/ip/mig_7series_v2_0/data" build/mig-catalog.json
+```

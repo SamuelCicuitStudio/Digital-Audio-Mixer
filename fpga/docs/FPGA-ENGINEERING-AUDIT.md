@@ -233,7 +233,7 @@ Missing validation at [history_guard.v L4](https://github.com/SamuelCicuitStudio
 - Model latency, capacity and contention before sizing a controller.
 - Inject failed initialization, stale replies, refresh, read errors and timeouts.
 - Effort M · Depends on Effects profiles, MIG.
-- Open at baseline.
+- Confirmed limitation · [Storage experiments](MEMORY-ARCHITECTURE.md#optional-storage-experiment) now cover concurrent tagged reads and writes, stalls and fallbacks. The model is separate from the integrated core. Exact MIG validation and physical calibration remain open.
 
 ### B18
 

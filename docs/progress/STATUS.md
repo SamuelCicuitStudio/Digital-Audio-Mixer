@@ -2,11 +2,13 @@
 
 [Overview](../../README.md) · [Handbook](../README.md) · [Roadmap](../ROADMAP.md) · [Development log](SESSION-LOG.md)
 
-**14 December 2026 · [S027K](SESSION-LOG.md#s027k) · Clock and restart review**
+**14 December 2026 · [S027L](SESSION-LOG.md#s027l) · Storage and package inventory**
 
 [![BETTY with one Wi-Fi connection and fixed Main outputs](../../mechanical/fit-view.png)](../../mechanical/README.md)
 
 ## Current engineering milestone
+
+[Memory sizing](../../fpga/docs/MEMORY-ARCHITECTURE.md#history-capacity) separates the live mix from optional history and loops.
 
 [Clock drift tests](../../fpga/docs/CLOCK-ARCHITECTURE.md#frequency-offset-experiment) identified loss of lock with slow updates. The linked system still needs a disciplined audio clock.
 

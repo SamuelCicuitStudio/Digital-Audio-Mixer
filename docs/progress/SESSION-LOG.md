@@ -395,3 +395,7 @@ The [integrated NETWORK profile](../../fpga/docs/FPGA-INTERFACES.md#computer-aud
 ## S027K
 
 14 December 2026 · [Clock review](../../fpga/docs/CLOCK-ARCHITECTURE.md#clock-crossing-inventory) checks four queues and 12 reset releases before mapping. The measured trim loop lost lock in some drift cases. A separate frequency pre-lock model sustained the 24 selected offsets. [Restart tests](../../fpga/reports/audit/restart.json) exercise six directed rate changes at four group sizes.
+
+## S027L
+
+14 December 2026 · [Optional storage](../../fpga/docs/MEMORY-ARCHITECTURE.md#optional-storage-experiment) covers 16,384 bursts and separates mandatory mixing from effects. [Package inventory](../../fpga/reports/audit/mig-catalog.json) confirms the six populated bank groups in the installed MIG catalog. No generated controller or component selection.

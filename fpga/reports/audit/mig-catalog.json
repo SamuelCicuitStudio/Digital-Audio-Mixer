@@ -1,0 +1,160 @@
+{
+  "library": "ISE 14.7 MIG 7 Series v2.0 Artix-7 FBG484",
+  "source_sha256": {
+    "xc7a200tfbg484_pkg.xml": "27134f8a804a0b872640aa6119501a659f8c54722b1d02514e42286ac6278ef2",
+    "xc7a200tfbg484_tlib.xml": "20ac8c2239dae1a0e9c2f729b335a9b5e585c856fde6ccf794de9deb77131c37",
+    "mt41j128m16xx-15e.xml": "0a7a5a59ef6c7cdfb91c86d6890793ae2d87f0093f26539c4733767af6c900c3",
+    "mt41k128m16xx-15e.xml": "3fb07fec5f449794d5e786170ff83d65ddc28eedf1bb162ec37bb086cec3fa5d"
+  },
+  "groups": [
+    [
+      "16",
+      "15",
+      "14",
+      "13"
+    ],
+    [
+      "35",
+      "34"
+    ]
+  ],
+  "banks": {
+    "16": {
+      "user": 50,
+      "pairs": 24,
+      "DQS_pairs": 4,
+      "MRCC_pairs": 2,
+      "SRCC_pairs": 2,
+      "VREF_pads": 2
+    },
+    "15": {
+      "user": 50,
+      "pairs": 24,
+      "DQS_pairs": 4,
+      "MRCC_pairs": 2,
+      "SRCC_pairs": 2,
+      "VREF_pads": 2
+    },
+    "14": {
+      "user": 50,
+      "pairs": 24,
+      "DQS_pairs": 4,
+      "MRCC_pairs": 2,
+      "SRCC_pairs": 2,
+      "VREF_pads": 2
+    },
+    "13": {
+      "user": 35,
+      "pairs": 17,
+      "DQS_pairs": 3,
+      "MRCC_pairs": 2,
+      "SRCC_pairs": 2,
+      "VREF_pads": 1
+    },
+    "35": {
+      "user": 50,
+      "pairs": 24,
+      "DQS_pairs": 4,
+      "MRCC_pairs": 2,
+      "SRCC_pairs": 2,
+      "VREF_pads": 2
+    },
+    "34": {
+      "user": 50,
+      "pairs": 24,
+      "DQS_pairs": 4,
+      "MRCC_pairs": 2,
+      "SRCC_pairs": 2,
+      "VREF_pads": 2
+    }
+  },
+  "totals": {
+    "user": 285,
+    "pairs": 137,
+    "DQS_pairs": 23,
+    "MRCC_pairs": 12,
+    "SRCC_pairs": 12,
+    "VREF_pads": 11
+  },
+  "examples": {
+    "1.5V": {
+      "catalog_widths_only": [
+        8,
+        16,
+        24,
+        32,
+        40,
+        48,
+        56,
+        64,
+        72,
+        80,
+        88,
+        96,
+        104,
+        112,
+        120,
+        128,
+        136,
+        144
+      ],
+      "signals": [
+        "ddr3_dq",
+        "ddr3_addr",
+        "ddr3_ba",
+        "ddr3_dqs_p",
+        "ddr3_dqs_n",
+        "ddr3_ck_p",
+        "ddr3_ck_n",
+        "ddr3_cke",
+        "ddr3_cs_n",
+        "ddr3_ras_n",
+        "ddr3_cas_n",
+        "ddr3_we_n",
+        "ddr3_odt",
+        "ddr3_reset_n",
+        "ddr3_dm"
+      ]
+    },
+    "1.35V": {
+      "catalog_widths_only": [
+        8,
+        16,
+        24,
+        32,
+        40,
+        48,
+        56,
+        64,
+        72,
+        80,
+        88,
+        96,
+        104,
+        112,
+        120,
+        128,
+        136,
+        144
+      ],
+      "signals": [
+        "ddr3_dq",
+        "ddr3_addr",
+        "ddr3_ba",
+        "ddr3_dqs_p",
+        "ddr3_dqs_n",
+        "ddr3_ck_p",
+        "ddr3_ck_n",
+        "ddr3_cke",
+        "ddr3_cs_n",
+        "ddr3_ras_n",
+        "ddr3_cas_n",
+        "ddr3_we_n",
+        "ddr3_odt",
+        "ddr3_reset_n",
+        "ddr3_dm"
+      ]
+    }
+  },
+  "scope": "Catalog entries only. Pair capabilities overlap. No generated core, validated pinout, timing model, memory choice or electrical qualification."
+}
