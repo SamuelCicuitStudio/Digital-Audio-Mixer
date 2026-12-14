@@ -6,7 +6,7 @@
 
 [![Betty logo with turquoise, blue and amber fader caps](Betty.png)](Betty.svg)
 
-The [editable logo](Betty.svg) keeps the B and the three rails silver. The left, centre and right caps use turquoise (#55EED6), blue (#82CAFF) and amber (#FFBF75). The panel drawings and 3D views use this same artwork.
+The [editable logo](Betty.svg) keeps the B and the three rails silver. The left, centre and right caps use turquoise (#55EED6), blue (#82CAFF) and amber (#FFBF75). The [GitHub banner](Betty-banner.png), panel drawings and 3D views use this same artwork.
 
 ![Betty front overlay with the cutouts left white](front.svg)
 

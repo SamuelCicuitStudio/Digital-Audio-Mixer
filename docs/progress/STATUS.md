@@ -2,7 +2,7 @@
 
 [Mixer overview](../../README.md) · [Handbook](../README.md) · [Roadmap](../ROADMAP.md) · [Development log](SESSION-LOG.md)
 
-**14 December 2026 · Product concept · [S017](SESSION-LOG.md#s017)**
+**14 December 2026 · Product concept · [S018](SESSION-LOG.md#s018)**
 
 [![Case model at the proposed dimensions](../../mechanical/fit-view.png)](../../mechanical/README.md)
 

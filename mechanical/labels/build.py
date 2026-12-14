@@ -293,6 +293,20 @@ def sheet(panels):
     )
 
 
+def write_banner(page):
+    """Use the faceplate artwork on a dark background in both GitHub themes."""
+    width, height = 1440, 384
+    scale = 21
+    page.set_viewport_size({"width": width, "height": height})
+    page.set_content(
+        f'<style>body{{margin:0;background:{BG}}}svg{{display:block}}</style>'
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}">'
+        + brand((width - 56.25 * scale) / 2, height / 2, scale)
+        + "</svg>"
+    )
+    page.screenshot(path=str(OUT / "Betty-banner.png"))
+
+
 def print_and_check(svg):
     import fitz
     import zxingcpp
@@ -316,6 +330,7 @@ def print_and_check(svg):
             + (OUT / "Betty.svg").read_text(encoding="utf8")
         )
         page.screenshot(path=str(OUT / "Betty.png"))
+        write_banner(page)
         browser.close()
     with fitz.open(target) as doc:
         assert len(doc) == 1

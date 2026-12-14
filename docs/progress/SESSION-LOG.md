@@ -223,3 +223,9 @@ The owner named the mixer **Betty** and specified **Samuel Circuit Studio**. The
 Changed the mixer PHONES connector to 6.35 mm stereo TRS. A Neutrik NRJ6HF on a vertical board fits the trial Ø11.2 opening. Moving the LEVEL assembly 0.60 mm forward cleared a pin intersection in both builds. Reimported the STEP files, matched the 57 opening references to the DXF and checked the two A4 scales, handbook QR and both viewer downloads.
 
 **Next check** — Print on paper first. Check the bottom label margin, latch clearance, full-size plugs, board solder clearance and knob access in [V11](../validation/TEST-PLAN.md#v11-mixer-fit). Leave serial, revision and final electrical information for the actual hardware.
+
+## S018
+
+**14 December 2026 — Betty on GitHub**
+
+Placed the [Betty banner](../../mechanical/labels/Betty-banner.png) at the top of the [repository README](../../README.md). It uses the faceplate emblem and lettering on a dark background. The [label generator](../../mechanical/labels/build.py) exports the banner alongside the panel artwork. The physical fit checks from [S017](#s017) remain open.

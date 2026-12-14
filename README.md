@@ -1,3 +1,5 @@
+[![Betty logo with three colored faders and the BETTY wordmark](mechanical/labels/Betty-banner.png)](mechanical/labels/README.md)
+
 # Betty · Digital Audio Mixer
 
 **Samuel Circuit Studio · BTY-12**
