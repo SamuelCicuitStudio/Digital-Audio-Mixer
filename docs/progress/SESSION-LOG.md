@@ -603,3 +603,11 @@ The [loopback receiver](../../control-ui/tools/README.md) advertises two illustr
 [Console 0.4](../../control-ui/README.md) opens each new unit with eight FLEX inputs and four FLEX outputs beside a separate Main pair. The [Player](../../control-ui/README.md#play-a-track) can address stereo Main, either side or a named AUX. Loopback PCM peaks measured 2,063/0 on left, 0/1,031 on right and 1,340/1,340 for the mono test on the second unit’s FLEX 09. The simulator checked the target and discarded the audio.
 
 The [master scene test](../../control-ui/tests/playback.py) restored saved channel and AUX labels, EQ, sends, Main settings and notes in a second client. A restarted gateway retained the scene. Reversing the unit order prevented recall. Startup discovery used an injected app provider. The two simulated boards have different EQ, USB and phantom capabilities. This trial supplies the [app and gateway interface](../../control-ui/tools/README.md), with native discovery, physical audio delivery and coordinated device recall still open.
+
+## S030X
+
+**14 December 2026 — Supervisor and USB controller shortlist**
+
+[ADR-005](../decisions/ADR-005.md) compares the STM32H7S3L8 and an ESP32-C5 radio against an integrated ESP32-S31 option. The [sizing tool](../../control-ui/tools/controller_budget.py) measured the current offline files and three example scene sizes. The STM32 slave transmit specification excludes the current 192 kHz TDM8 layout. Neither option has been tested on hardware. No GPIO, controller or pinout was committed for manufacture.
+
+The [startup test](../../fpga/audit/boot_profile.sh) exercised the same FLEX guard as the ongoing ISE run. Icarus and Verilator agreed on six pre-tick combinations for 8 inputs and 4 outputs and two late requests. The guard still resets to 6/6. A supervisor needs to write the requested profile before starting audio. No changes were made to the implementation sources.

@@ -89,11 +89,16 @@ The [group fixture](../simulation/system/tb_group.v) shows a complete transactio
 
 The low twelve bits of register 0000 form the direction mask. Bit zero is FLEX 01. A one admits the ADC sample and zeros that position’s DAC word. A zero suppresses the ADC slot and permits its assigned output. Main L/R remain separate. Preserve the sample rate and group fields when changing the mask. The [offline planner](../../docs/architecture/patch-planner.html) displays just the mask.
 
-| Example with no reset | Mask | Inputs | FLEX outputs |
+| Example | Mask | Inputs | FLEX outputs |
 | --- | --- | ---: | ---: |
-| Normal startup | 0x03F | 01–06 | 07–12 |
+| RTL reset and original test starting point | 0x03F | 01–06 | 07–12 |
+| Operator default written at boot | 0x0FF | 01–08 | 09–12 |
 | Set 09 to input | 0x13F | 01–06 and 09 | 07–08 and 10–12 |
 | Set 02 to output | 0x13D | 01 and 03–06 and 09 | 02 and 07–08 and 10–12 |
+
+**Supervisor startup.** The [operator default](../../control-ui/README.md#mix-a-show) is eight inputs and four FLEX outputs. Keep the external paths inhibited. After reset write 0000 with direction mask 0x0FF, selected rate and linked bit **before** the first tick. For example, standalone 96 kHz is 0x000400FF. Read 000D to verify the active mask and profile. An unconfigured FPGA still resets to 0x03F. If the first tick arrives early, keep the external inhibit and perform a controlled recovery. Never assume that a requested mask is already active.
+
+The [startup test](../audit/boot_profile.v) passed in Icarus and Verilator on 14 December 2026 for all three rate codes in both membership modes. A matching-profile write coinciding with the first tick ramped toward silence and waited at state 3 with the previous mask. A late change of mode and rate was rejected. Run `bash audit/boot_profile.sh` in `fpga/`. The bench drives the original guard directly. The SPI adapter, boot clock gating, analog readiness, phantom control and physical readback still need implementation. The two socket edits above use the original 0x03F starting point.
 
 **Runtime procedure.** The old direct-mask bench at [S028](../reports/implementation/S028-roles.json) records the original behavior. The [updated guard](../rtl/top/betty_system.v) reserves two acknowledgments for a trusted MCU adapter. This register bus is internal. Do not expose either acknowledgment to untrusted host traffic.
 

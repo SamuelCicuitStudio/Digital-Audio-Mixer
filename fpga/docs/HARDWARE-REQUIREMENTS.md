@@ -34,6 +34,8 @@ Use [clock and drift trials](CLOCK-ARCHITECTURE.md) to qualify a candidate. Char
 
 ## USB controller and supervision
 
+See the [controller comparison](../../docs/decisions/ADR-005.md#first-prototype-to-evaluate). The STM32H7S3 candidate reaches the 48 and 96 kHz TDM clock requirements on paper. Its slave transmit limit excludes the present 192 kHz TDM8 layout. The MCU, USB firmware and radio are unqualified.
+
 - Require USB 2.0 High-Speed **device** operation, UAC2 isochronous IN and OUT with asynchronous feedback, service isolation and stop/drain/restart. Support both computer choices simultaneously on the serving box. NETWORK is the group endpoint. USB carries local channels only. A secondary cannot expose group USB audio. Preserve independent Type-C PD source negotiation as a proposed charging option.
 - Budget two simultaneous TDM8 lanes each way with 16 hardware slots. Validate DMA through a 24.576 MB/s aggregate serial load and a separate 18.432 MB/s USB PCM load at the stress rate. Include copies, packing, descriptors, cache coherency, service and interrupt latency. For 12 channels in 32-bit containers, require peaks of 336 / 624 / 1,200 bytes per 125 µs in each direction. The last needs multiple transactions. Packed PCM24 peaks at 900 bytes there. [Packet arithmetic and limits](FPGA-INTERFACES.md#local-usb-admission).
 - Evaluate at least eight peak service intervals in each controller reservoir, 2,688 / 4,992 / 9,600 bytes of PCM per direction plus DMA buffers. This is a comparison size. [Twelve missed intervals caused losses](PHASE-4-RESULTS.md). The eight-frame FPGA queues and the MCU reservoirs use different units. Test realistic stalls, feedback accuracy, host sleep, detach, PD renegotiation and gateway changes on target hosts.
