@@ -108,3 +108,17 @@ bash audit/flight.sh build/flight0 +audio=22 +grant=67
 bash audit/flight.sh build/flight1 +audio=134 +grant=147
 python3 audit/flight_report.py /path/to/original/fpga /path/to/original/fpga/build/flight0 build/flight1 build/flight.json
 ```
+
+Use `python3 audit/usb.py build/usb.json` for the [High-Speed microframe budget](../docs/FPGA-INTERFACES.md#local-usb-admission). Compare it with the external queue experiment in [Phase 4](../docs/PHASE-4-RESULTS.md).
+
+Run `bash audit/receiver.sh` from `fpga/` to generate the 277 in-memory receiver cases and an Icarus result with input digests. No network access or physical hardware is involved. The [interpretation](../docs/FPGA-INTERFACES.md#control-isolation-and-receive-limits) lists the checks and open boundaries.
+
+### Complete single-simulator check
+
+Generate the [required vectors](../README.md) first. From the FPGA directory, the following records all RTL and bench files before the run. The exporter checks those same files again, reads both log sets and rejects a missing case. The [Q report](../reports/audit/regression-Q.json) used `abb5b5b` RTL. An independent rerun on the same revision supersedes the earlier six-device evidence for that schedule in [full-line-Q](../reports/audit/full-line-Q.json).
+
+```bash
+sha256sum $(find rtl simulation -type f | sort) >build/revQ.sources
+bash scripts/verify_all.sh iverilog >build/revQ.log 2>&1
+python3 audit/solo.py iverilog build/revQ.log build/revQ.sources build/regression-Q.json
+```

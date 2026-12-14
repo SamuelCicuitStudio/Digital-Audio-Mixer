@@ -29,6 +29,22 @@ An external controller owns USB 2.0 High-Speed device operation, UAC2 descriptor
 
 A standalone unit or the [current computer gateway](INTEGRATION-INTERFACE.md#pc-connection-handoff) exposes **only its local channels**. Disable USB audio on secondaries. Preserve the proposed PD charging output, subject to separate power and role validation. No USB host or protocol engine in FPGA. Neither USB MCU nor Linux processor is selected.
 
+### Local USB admission
+
+Keep twelve stable capture and playback positions per direction, slot 1 through 12 in physical order. Capture uses the local pre-strip FLEX samples and zeroes output positions. USB playback lanes are available as local sources for explicit routes. The fixed Main outputs do not create extra USB channels. The [top](../rtl/top/betty_system.v) pads the last four TDM slots. Keep the asynchronous USB peripheral outside the FPGA. An external audio clock defines TDM BCLK and frame sync, with two data lanes in and two out. The controller uses counts, timestamps and queue levels to produce explicit feedback for asynchronous playback. Resolve the clock source and verify CDC on both devices.
+
+Choose a constant logical layout across FLEX edits. Avoid interrupting a DAW by changing channel counts. Use alternate settings for idle versus streaming and for deliberately enabled transport formats. Stop, mute and drain before rate or gateway changes. Re-prime and check the new feedback before releasing playback. Expect host-side disruption during a handover. Ownership loss clears both FIFOs in the digital bridge. Device detachment, USB descriptors, recovery from suspended ports and actual re-enumeration belong to controller firmware and host testing.
+
+[Endpoint budget](../reports/audit/usb.json) uses 80,000 intervals at each of nine offsets from −200 to +200 ppm per rate. The [integer model](../audit/usb.py) counts complete sample frames with ideal rate tracking. All figures below apply to **one direction** and one service opportunity per 125 µs. The duplex payload for 32-bit containers reaches 147.456 Mbit/s before protocol costs.
+
+| Rate | Sample frames nominal / peak | 32-bit bytes nominal / peak | Packed 24-bit bytes nominal / peak | HS transactions at peak, 32 / 24 |
+| --- | ---: | ---: | ---: | ---: |
+| 48 kHz | 6 / 7 | 288 / 336 | 216 / 252 | 1 / 1 |
+| 96 kHz | 12 / 13 | 576 / 624 | 432 / 468 | 1 / 1 |
+| 192 kHz | 24 / 25 | 1,152 / 1,200 | 864 / 900 | 2 / 1 |
+
+The [High-Speed endpoint rules](https://learn.microsoft.com/en-us/windows-hardware/drivers/usbcon/transfer-data-to-isochronous-endpoints) permit additional transactions when configured. At the highest peak, ten 32-bit channels fit a single 1,024-byte transaction. Require high-bandwidth endpoint capability in both directions for twelve at this width. A packed transfer could preserve all twelve with a single transaction if both ends handle conversion correctly. Keep 192 kHz optional until controller DMA, duplex reservation, [explicit feedback on Windows](https://learn.microsoft.com/en-us/windows-hardware/drivers/audio/usb-2-0-audio-drivers), lost service, format alignment and hub contention pass. Refer to the [interrupted service experiment](../reports/implementation/S025-usb.json) for buffer loss. It assumes a separate controller reservoir. The FPGA queues alone cannot cover missed USB service intervals.
+
 ## Computer-facing NETWORK
 
 See the [Phase 6 results](PHASE-6-RESULTS.md) for the tested byte interface and closed laboratory profile.
@@ -110,3 +126,13 @@ For one body per sample the Linux-side copy rate would reach 12.288 / 24.576 / 1
 ## Management and supervision
 
 Propose versioned control mailboxes with command ID, generation, application sample, payload length, checksum and completion status. Stage, validate, commit or reject. Expose read-only active configuration, fault counters, last applied generation and meter snapshots. Linux cannot write active coefficients asynchronously. Bound all accesses and keep a supervisor mute independent of management responsiveness. Validate gain and phantom state, safe relay sequencing, rail faults and temperature before unmuting. Transport and processor choices remain open.
+
+### Control isolation and receive limits
+
+[The integrated top](../rtl/top/betty_system.v) takes configuration writes on its local synchronous bus. [The packet receiver](../rtl/ethernet/mac_rx.v) has no register-write port. PCM, a completed management message and the write bus have distinct consumers. An external adapter that turned a received packet directly into register writes would invalidate this boundary.
+
+The [receive test](../audit/receiver.v) sent 277 frames into the 72-channel module. [Icarus](../reports/audit/receiver.txt) accepted 129 audio frames and signalled 18 malformed and 129 refused records. One management frame remained available for readout. The first accepted packet is a reference, then 128 good audio frames alternate with 128 management frames while the consumer stalls. A separate oversized control record accounts for the other refusal. Tests include wrong version, kind, sequence, epoch, source, channel count, rate, frame count, first and last channel padding, fragmentation, truncation, FCS and length bounds. Several malformed BP headers carry recalculated checksums. Channel identity is positional and there is no network-supplied memory address. The earlier [network fixture](../simulation/system/tb_network.v) checks actual audio data, queue losses and recovery. This test checks classification and continued service.
+
+The receive queue holds one management body of at most 256 bytes. Read access uses an 8-bit RAM index, a separate length and an explicit consume signal. The receive counter saturates on excessive length and flags an invalid frame. BP playback is restricted to a configured peer, session, epoch and delivery window. Address checks and checksums detect mismatches and corruption. Authentication, replay-resistant control and session authorization remain missing. Keep this profile on a trusted test link.
+
+For deployment, terminate authenticated sessions in the Linux service. Permit monitor-only access by default. Enforce one authorized playback lease and reject stale generations. Define a typed command allowlist with exact payload size, rate limit, logical target, legal state, coefficient ranges and read/write permission. Reject unknown commands, aliases, out-of-range lengths, stale tokens and unsupported versions before issuing any bus transaction. Keep reset, clocks, firmware, FLEX acknowledgments, phantom power and physical mute under independent local authority. Queue bounded control work away from the audio deadline and count denials and overload. Verify permission revocation, interrupted updates, full queues, transport loss and restart with the actual service. An unavailable service must never imply permission to change a physical path.

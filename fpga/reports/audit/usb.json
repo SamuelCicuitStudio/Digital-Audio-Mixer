@@ -1,0 +1,260 @@
+{
+  "scope": "High-Speed payload model only. Twelve local channels each direction, one endpoint per direction at 125 us, 80,000 intervals per clock error. Assume ideal explicit feedback, no bus, controller or host tests.",
+  "profiles": [
+    {
+      "rate": 48000,
+      "tdm8_hz": 12288000,
+      "samples_per_microframe_histogram_by_ppm": {
+        "-200": {
+          "5": 96,
+          "6": 79904
+        },
+        "-100": {
+          "5": 48,
+          "6": 79952
+        },
+        "-50": {
+          "5": 24,
+          "6": 79976
+        },
+        "-10": {
+          "5": 5,
+          "6": 79995
+        },
+        "0": {
+          "6": 80000
+        },
+        "10": {
+          "6": 79996,
+          "7": 4
+        },
+        "50": {
+          "6": 79976,
+          "7": 24
+        },
+        "100": {
+          "6": 79952,
+          "7": 48
+        },
+        "200": {
+          "6": 79904,
+          "7": 96
+        }
+      },
+      "one_direction": [
+        {
+          "container_bytes": 4,
+          "bytes_per_frame": 48,
+          "nominal_bytes": 288,
+          "peak_bytes": 336,
+          "transactions_at_peak": 1,
+          "frames_per_1024_bytes": 21,
+          "duplex_payload_bps": 36864000,
+          "excess_intervals_per_run_at_one_transaction": {
+            "-200": 0,
+            "-100": 0,
+            "-50": 0,
+            "-10": 0,
+            "0": 0,
+            "10": 0,
+            "50": 0,
+            "100": 0,
+            "200": 0
+          },
+          "one_transaction_max_channels_at_peak": 36
+        },
+        {
+          "container_bytes": 3,
+          "bytes_per_frame": 36,
+          "nominal_bytes": 216,
+          "peak_bytes": 252,
+          "transactions_at_peak": 1,
+          "frames_per_1024_bytes": 28,
+          "duplex_payload_bps": 27648000,
+          "excess_intervals_per_run_at_one_transaction": {
+            "-200": 0,
+            "-100": 0,
+            "-50": 0,
+            "-10": 0,
+            "0": 0,
+            "10": 0,
+            "50": 0,
+            "100": 0,
+            "200": 0
+          },
+          "one_transaction_max_channels_at_peak": 48
+        }
+      ]
+    },
+    {
+      "rate": 96000,
+      "tdm8_hz": 24576000,
+      "samples_per_microframe_histogram_by_ppm": {
+        "-200": {
+          "11": 192,
+          "12": 79808
+        },
+        "-100": {
+          "11": 96,
+          "12": 79904
+        },
+        "-50": {
+          "11": 48,
+          "12": 79952
+        },
+        "-10": {
+          "11": 10,
+          "12": 79990
+        },
+        "0": {
+          "12": 80000
+        },
+        "10": {
+          "12": 79991,
+          "13": 9
+        },
+        "50": {
+          "12": 79952,
+          "13": 48
+        },
+        "100": {
+          "12": 79904,
+          "13": 96
+        },
+        "200": {
+          "12": 79808,
+          "13": 192
+        }
+      },
+      "one_direction": [
+        {
+          "container_bytes": 4,
+          "bytes_per_frame": 48,
+          "nominal_bytes": 576,
+          "peak_bytes": 624,
+          "transactions_at_peak": 1,
+          "frames_per_1024_bytes": 21,
+          "duplex_payload_bps": 73728000,
+          "excess_intervals_per_run_at_one_transaction": {
+            "-200": 0,
+            "-100": 0,
+            "-50": 0,
+            "-10": 0,
+            "0": 0,
+            "10": 0,
+            "50": 0,
+            "100": 0,
+            "200": 0
+          },
+          "one_transaction_max_channels_at_peak": 19
+        },
+        {
+          "container_bytes": 3,
+          "bytes_per_frame": 36,
+          "nominal_bytes": 432,
+          "peak_bytes": 468,
+          "transactions_at_peak": 1,
+          "frames_per_1024_bytes": 28,
+          "duplex_payload_bps": 55296000,
+          "excess_intervals_per_run_at_one_transaction": {
+            "-200": 0,
+            "-100": 0,
+            "-50": 0,
+            "-10": 0,
+            "0": 0,
+            "10": 0,
+            "50": 0,
+            "100": 0,
+            "200": 0
+          },
+          "one_transaction_max_channels_at_peak": 26
+        }
+      ]
+    },
+    {
+      "rate": 192000,
+      "tdm8_hz": 49152000,
+      "samples_per_microframe_histogram_by_ppm": {
+        "-200": {
+          "23": 384,
+          "24": 79616
+        },
+        "-100": {
+          "23": 192,
+          "24": 79808
+        },
+        "-50": {
+          "23": 96,
+          "24": 79904
+        },
+        "-10": {
+          "23": 20,
+          "24": 79980
+        },
+        "0": {
+          "24": 80000
+        },
+        "10": {
+          "24": 79981,
+          "25": 19
+        },
+        "50": {
+          "24": 79904,
+          "25": 96
+        },
+        "100": {
+          "24": 79808,
+          "25": 192
+        },
+        "200": {
+          "24": 79616,
+          "25": 384
+        }
+      },
+      "one_direction": [
+        {
+          "container_bytes": 4,
+          "bytes_per_frame": 48,
+          "nominal_bytes": 1152,
+          "peak_bytes": 1200,
+          "transactions_at_peak": 2,
+          "frames_per_1024_bytes": 21,
+          "duplex_payload_bps": 147456000,
+          "excess_intervals_per_run_at_one_transaction": {
+            "-200": 80000,
+            "-100": 80000,
+            "-50": 80000,
+            "-10": 80000,
+            "0": 80000,
+            "10": 80000,
+            "50": 80000,
+            "100": 80000,
+            "200": 80000
+          },
+          "one_transaction_max_channels_at_peak": 10
+        },
+        {
+          "container_bytes": 3,
+          "bytes_per_frame": 36,
+          "nominal_bytes": 864,
+          "peak_bytes": 900,
+          "transactions_at_peak": 1,
+          "frames_per_1024_bytes": 28,
+          "duplex_payload_bps": 110592000,
+          "excess_intervals_per_run_at_one_transaction": {
+            "-200": 0,
+            "-100": 0,
+            "-50": 0,
+            "-10": 0,
+            "0": 0,
+            "10": 0,
+            "50": 0,
+            "100": 0,
+            "200": 0
+          },
+          "one_transaction_max_channels_at_peak": 13
+        }
+      ]
+    }
+  ]
+}

@@ -2,11 +2,13 @@
 
 [Overview](../../README.md) · [Handbook](../README.md) · [Roadmap](../ROADMAP.md) · [Development log](SESSION-LOG.md)
 
-**14 December 2026 · [S027Q](SESSION-LOG.md#s027q) · LINK timing margin**
+**14 December 2026 · [S027S](SESSION-LOG.md#s027s) · USB and NETWORK limits**
 
 [![BETTY with one Wi-Fi connection and fixed Main outputs](../../mechanical/fit-view.png)](../../mechanical/README.md)
 
 ## Current engineering milestone
+
+[34 Icarus benches](../../fpga/reports/audit/regression-Q.json) passed after the LINK timing change. The [six-mixer system](../../fpga/reports/audit/full-line-Q.json) passed nine Verilator cases and an independent Icarus case at 192 kHz. See the [USB transport limits](../../fpga/docs/FPGA-INTERFACES.md#local-usb-admission).
 
 [Digital delay sweep](../../fpga/docs/BETTY-LINK-PROTOCOL.md#measured-transport-window) increased tolerance from 176 ns to 1.072 µs per direction under a common tick. Physical transport remains open.
 

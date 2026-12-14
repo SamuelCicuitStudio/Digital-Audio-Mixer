@@ -423,3 +423,7 @@ The [integrated NETWORK profile](../../fpga/docs/FPGA-INTERFACES.md#computer-aud
 ## S027R
 
 14 December 2026 · [Membership checks](../../fpga/docs/BETTY-LINK-PROTOCOL.md#admission-before-map-activation) enforce consistent topology and return assignments in a software reference model. Forty Python tests passed including every six-member order and each link partition. Deployment of the controller remains open.
+
+## S027S
+
+14 December 2026 · Repeated the [six-mixer run](../../fpga/reports/audit/full-line-Q.json) after the diagnostic counters and grant-window change. Both simulator checks passed. [All 34 Icarus benches](../../fpga/reports/audit/regression-Q.json) also passed on the same RTL. The [receive test](../../fpga/docs/FPGA-INTERFACES.md#control-isolation-and-receive-limits) exercises the 72-slot format and a full management queue. [USB payload sizes](../../fpga/docs/FPGA-INTERFACES.md#local-usb-admission) include small clock differences and packed samples.
