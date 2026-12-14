@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) · [Handbook](../README.md) · [Roadmap](../ROADMAP.md) · [Development log](SESSION-LOG.md)
 
-**14 December 2026 · [S027D](SESSION-LOG.md#s027d) · Integrated mono synthesis**
+**14 December 2026 · [S027E](SESSION-LOG.md#s027e) · Dynamic FLEX direction**
 
 [![BETTY with one Wi-Fi connection and fixed Main outputs](../../mechanical/fit-view.png)](../../mechanical/README.md)
 
@@ -10,7 +10,7 @@
 
 [Phase 6 · Computer Ethernet audio](../../fpga/docs/PHASE-6-RESULTS.md). Two HDL simulators verified 72-channel duplex traffic and management at three rates. A Python UDP peer ran on local loopback.
 
-The [integrated system](../../fpga/docs/INTEGRATION-INTERFACE.md) is under test. ISim and Icarus agree on [gateway arbitration](../../fpga/reports/implementation/S027B-gateway.json) at eleven PC connection positions. Phase 7 still requires the combined regression and implementation audit. See the [FPGA phase gates](../../fpga/docs/FPGA-DEVELOPMENT-ROADMAP.md). Physical I/O timing and audio performance remain unverified.
+ISim and Icarus agree on [29 digital testbenches](../../fpga/reports/implementation/S028-regression.json), including [changing FLEX direction without a reset](../../fpga/docs/INTEGRATION-INTERFACE.md#changing-flex-direction-while-powered). Phase 7 still requires placement, routing and timing review. See the [FPGA phase gates](../../fpga/docs/FPGA-DEVELOPMENT-ROADMAP.md). Physical I/O timing and audio performance remain unverified.
 
 [Hear the mixer](../../fpga/docs/HEAR-THE-MIXER.md) in a 3.2-second stereo routing demo. Icarus rendered 153,600 sample pairs and an independent reference matched every one. This is an offline simulation.
 

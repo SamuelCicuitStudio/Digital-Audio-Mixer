@@ -347,3 +347,13 @@ Icarus checked 3,456 input samples across three rates with twelve live changes. 
 Published an [operator-facing inventory](../../fpga/docs/FEATURES.md) separating controls per input, shared resources and external work. XST synthesized all twelve eight-band input strips in the complete system. The [estimate](../../fpga/docs/FPGA-RESOURCE-BUDGET.md#s027d--twelve-independent-input-strips) is 78.9% of LUTs and 32.2% of DSP slices. Preserve the eight-band profile while checking placement pressure. Compared the build manifest against the actual synthesis inputs.
 
 **Next** — Record mapping, routing, timing and both complete simulation runs for this revision.
+
+## S027E
+
+**14 December 2026 — Live FLEX map and full digital regression**
+
+Verified the full digital top changing 09 to input, 02 to output, then every FLEX bit both ways without a reset. Both HDL simulators passed 26 changes and 960 slot checks with Main preserved. The [planner](../architecture/patch-planner.html) displays the resulting input mask. A browser check walked 4,096 masks one bit at a time and retained the cable choices. Physical switching, phantom and queued-audio transitions remain [V18 work](../validation/TEST-PLAN.md#v18-socket-direction).
+
+Compared [all 29 benches](../../fpga/reports/implementation/S028-regression.json) in Icarus and ISim, including twelve mono strips and the two-box return path. The new direction bench ran as a separate additional test in each simulator. Translation completed without errors. The high-fanout reset/control global buffer warning requires review.
+
+**Next** — Check actual placement, routing and static timing in ISE.

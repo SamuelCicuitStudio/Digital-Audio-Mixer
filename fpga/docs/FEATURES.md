@@ -6,6 +6,8 @@
 
 A 6-in, 6-out scene uses six input paths. All twelve strips can process inputs in a 12-in scene, giving **96 parametric points**, with two additional cut filters per input. That leaves zero FLEX sends. The dedicated Main L/R outputs remain. These are digital design capabilities. See the [validation history](FPGA-VALIDATION-REPORT.md) for FPGA timing and physical test status.
 
+[Try the patch planner](../../docs/architecture/patch-planner.html). A running FPGA can change the [direction mask](INTEGRATION-INTERFACE.md#changing-flex-direction-while-powered) without reset. The analog changeover and external safety checks remain outstanding.
+
 ## Each input has its own controls
 
 | Function | Engineer controls | What the current FPGA does |
@@ -25,7 +27,7 @@ A 6-in, 6-out scene uses six input paths. All twelve strips can process inputs i
 
 **What is shared inside one channel?** Gate, expansion, compression and de-essing contribute to a common dynamics gain. The de-esser has a separate detector and curve. Attack, release and gain hold operate on the combined attenuation. The gate also has its own open/close hold. There is no dedicated compressor makeup-gain knob in this build. Use a downstream route gain when the intended level change belongs after compression.
 
-The [mono bench](../simulation/system/tb_mono.v) drives all twelve strips with different EQ and dynamics settings. It compares all twelve output values and gains on every frame against a [fixed-point reference](../reference_models/fixed_point/strip.py). It also changes just one channel during the run. The full test covers 3,456 channel samples over three rates. It does not exercise every possible combination of settings.
+The [mono bench](../simulation/system/tb_mono.v) drives all twelve strips with different EQ and dynamics settings. It compares all twelve output values and gains on every frame against a [fixed-point reference](../reference_models/fixed_point/strip.py). It also changes just one channel during the run. [ISim and Icarus agreed](../reports/implementation/S028-mono.json) on 3,456 channel samples over three rates and twelve live updates. Each mono transaction finished 199 clocks after acceptance. It does not exercise every possible combination of settings.
 
 ## Mixing functions and shared resources
 

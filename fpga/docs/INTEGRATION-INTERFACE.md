@@ -82,6 +82,20 @@ One `wr` pulse writes 32-bit `data` at the 16-bit `addr`. Read by holding the ad
 
 The [group fixture](../simulation/system/tb_group.v) shows a complete transaction. Wait for stable IDs, set an epoch, stage and activate a map, arm a common future sample, then continue heartbeat and timestamp service. Quiesce the group before remapping. A qualified map and lock enable gateway arbitration. Secondary USB and NETWORK audio remain disabled. There is no group discovery packet serializer in this build. A management adapter must supply decoded observations and transport the advertised paths and commands.
 
+## Changing FLEX direction while powered
+
+The low twelve bits of register 0000 form the direction mask. Bit zero is FLEX 01. A one admits the ADC sample and zeros that position’s DAC word. A zero suppresses the ADC slot and permits its assigned output. Main L/R remain separate. Preserve the sample rate and group fields when changing the mask. The [offline planner](../../docs/architecture/patch-planner.html) displays just the mask.
+
+| Example with no reset | Mask | Inputs | FLEX outputs |
+| --- | --- | ---: | ---: |
+| Normal startup | 0x03F | 01–06 | 07–12 |
+| Set 09 to input | 0x13F | 01–06 and 09 | 07–08 and 10–12 |
+| Set 02 to output | 0x13D | 01 and 03–06 and 09 | 02 and 07–08 and 10–12 |
+
+The [test](../simulation/system/tb_roles.v) uses the full system top, a known ADC pattern and a different USB playback word routed to every output. After publication at 96 kHz it changes one bit, checks the capture and DAC enqueue words one clock later, and checks them again during the running sequence. ISim and Icarus matched [26 changes and 960 slot checks](../reports/implementation/S028-roles.json), both directions at every position, fixed Main data and no reset. The [fabric test](PHASE-3-RESULTS.md) covers all 4,096 masks separately.
+
+**This is a direct digital register.** A write can affect a valid sample immediately. Data already in serial or host queues can outlive the change. The mask does not drive an analog relay, establish a quiet interval, verify isolation, refresh the group return masks, or change USB descriptors. A controller must coordinate the [V18 changeover](../../docs/validation/TEST-PLAN.md#v18-socket-direction), affected routes, queued audio and any group or host remap. A failure must leave the affected socket muted. The hardware behaviour remains untested.
+
 ## PC connection handoff
 
 The [gateway RTL](../rtl/betty_link/management/gateway.v) separates the timing leader from the computer-facing master. See [what the engineer sees](../../docs/architecture/LINKED-MIXERS.md#when-both-cables-are-connected).

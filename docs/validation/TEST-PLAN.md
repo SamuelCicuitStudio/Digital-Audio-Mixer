@@ -54,7 +54,7 @@ Use the [panel positions and space limits](../decisions/ADR-008.md) and the [pap
 
 ## V18 socket direction
 
-The [planner](../architecture/patch-planner.html) exercises the operator’s choices. Hardware tests require an instrumented fixture and agreed electrical limits.
+The [planner](../architecture/patch-planner.html) exercises the operator’s choices and shows the 12-bit input mask. The [running FPGA simulation](../../fpga/docs/INTEGRATION-INTERFACE.md#changing-flex-direction-while-powered) verifies the register and digital slot gates. Hardware tests require an instrumented fixture and agreed electrical limits.
 
 1. Independently vary the XLR or TRS selection while holding direction constant. Check cable totals and confirm the lead format stays selected when direction changes. Enumerate the 4,096 twelve-bit direction maps in control software. Verify one direction per number, the correct totals in the app, two unchanged Main outputs and independent assignments across rows. Confirm that a change to one position preserves all eleven others.
 2. Starting at 6/6, change I/O 09 to input for 7/5, then I/O 02 to output for a different 6/6. Check physical signal direction at both ends. Repeat on every NCJ6FA-H for XLR input, TRS input, custom-lead XLR output and TRS output. Test both directions on the same plug format and after changing formats. Record 48 individual position and role/plug cases. Check the same FLEX socket number on a second module for unintended changes.

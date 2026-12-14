@@ -1,0 +1,105 @@
+{
+  "result": "PASS mono channels=12 bands=8 rates=3 samples=3456 live_edits=12 isolated=1 clocks=199",
+  "vectors": {
+    "mono.cfg": "5228511bfd93f280ddafa8e1ffe33e8f71090d7bdad12016214c4de9c32d7966",
+    "mono.gain": "ab9778b7b12de45b6d27acdea5a2184410e46b52dbfcf9f02755664270be4e94",
+    "mono.in": "f3ddeb9406fa6626e5232ebe0f03f666fd36d2caaa41af5f3636250adfea3be0",
+    "mono.out": "139adffab3f43cc86c11b897d93e08c3a5c1c9316b2593ebd45fb29161de5026"
+  },
+  "target": "xc7a200t-2-fbg484",
+  "simulation": [
+    "ISim",
+    "Icarus Verilog"
+  ],
+  "hardware_tested": false,
+  "study": {
+    "seed": 45960,
+    "frequencies_hz": [
+      90,
+      170,
+      320,
+      650,
+      1300,
+      2800,
+      5600,
+      11000
+    ],
+    "profiles": [
+      {
+        "rate": 48000,
+        "peak_pole": 0.9986918587237597,
+        "impulse_worst_pcm_codes": 0.2604544997274807,
+        "response_db_at_centres": [
+          -4.66386,
+          -5.66754,
+          -6.64754,
+          -6.80437,
+          -3.76153,
+          -3.96722,
+          -4.79652,
+          -5.45342
+        ]
+      },
+      {
+        "rate": 96000,
+        "peak_pole": 0.9993457160890102,
+        "impulse_worst_pcm_codes": 0.14302530110671796,
+        "response_db_at_centres": [
+          -4.66401,
+          -5.66815,
+          -6.64961,
+          -6.80991,
+          -3.7811,
+          -4.03127,
+          -4.98491,
+          -5.94132
+        ]
+      },
+      {
+        "rate": 192000,
+        "peak_pole": 0.9996728040277958,
+        "impulse_worst_pcm_codes": 0.13797502029549857,
+        "response_db_at_centres": [
+          -4.66369,
+          -5.6682,
+          -6.65011,
+          -6.81131,
+          -3.78612,
+          -4.04822,
+          -5.04037,
+          -6.09318
+        ]
+      }
+    ]
+  },
+  "source_sha256": {
+    "reference_models/ethernet.py": "71288575c3f28344846ffdd73ea5de818d76556e4d8f041f728952f600f66e50",
+    "reference_models/fixed_point/arithmetic.py": "f521b3c2d316211f743957b874155fd01d7aef36c64415f3dc0222d519d2dc03",
+    "reference_models/fixed_point/fabric.py": "f44f701ea730e3624da90409ff000da5a622be8cac634271a93a935759526f74",
+    "reference_models/fixed_point/filters.py": "addcba6b4b6633d47b85c51566b15addf4cfee7390caf0ed61a0b1e59c62153e",
+    "reference_models/fixed_point/strip.py": "561ab4497e9357ad8071dd7d4f85bd59409a82b9a373abd0707ad6c1546cd6e7",
+    "reference_models/floating_point/design.py": "f8025f67547065d508008f386c7d5f716458e7f42ae67f481a7614aee7dc8728",
+    "reference_models/floating_point/mono.py": "97384ad4af6d3baaa5583ca7adf7f826952e4aca18cbb1bbddd74b02e7e5a290",
+    "reference_models/floating_point/signals.py": "28727a08a9d792809465dc928ef24badf9d58f541dd54ad7879e54eff4a86edf",
+    "reference_models/floating_point/strip.py": "d06d04cbd555889493b5e78f4e594f5f04cb147384bf7c6ba26005a5806f03d9",
+    "reference_models/link.py": "8c01412fbdbc92eb0cd936ef37210f3cbc5b875556cfcc9e1f938b6a7e8c70f0",
+    "reference_models/pc_peer.py": "84d3b2a0d5e058499e89c6713a49a55e9905d69e72697704c29484c46070b445",
+    "rtl/dsp/analysis/peak_rms.v": "586665a26d52b05d3fa9d5db0279079c7a7d189979c2c97835710deeb9d9a7ec",
+    "rtl/dsp/arithmetic/round_sat.v": "d99a8812e7662f06b90f71e6d1adf960be3e07fd71f0b747192753f0612a4e9a",
+    "rtl/dsp/dynamics/linked_dynamics.v": "852d2f80dd7d16158cba6649a147018dc4c97bc4c3d431cd830237c05b758b24",
+    "rtl/dsp/dynamics/strip_bank.v": "516e2761301df7268391e56626be03adc0f31ecb4b05c20a6ba4391394580a11",
+    "rtl/dsp/dynamics/strip_output.v": "8e0a1eb7d70275518c59dbb1be29502fbc3de73cd33d888f49d91700e82af7ae",
+    "rtl/dsp/filters/filter_dot.v": "d676ef64e3c31c711da84a8b1b03c6c0fa31225356708bebafcd9bc20707e5b4",
+    "rtl/dsp/filters/strip_eq.v": "72c85fbc9e9061b5256d0daa296667fd602dd73cdd38b06dd8410f535117e4f6",
+    "rtl/mixer/bus_mac.v": "9467b891ae9c860c91ae5b96ed56cb29699f18ea236fd4e2b522230581499e28",
+    "rtl/mixer/system_mixer.v": "0088bf4655c29c67a9bc8739de2b62c1c1d5e403067de35428631532ce2a938f",
+    "rtl/routing/route_table.v": "20a6fca762f79097726bd582887bf27cc53d08c695521e8a4a14ecad5b7f15c9",
+    "rtl/top/betty_fabric.v": "ca06e1a9b2ae9db586edd8eeca78caf93d1f9568c74a8ab9131612271755c863",
+    "rtl/top/betty_strip.v": "9e56ca2a6a31288b148474a82080e2084b53e611a5fec5aca4aaf735d6ad95d8",
+    "scripts/evidence.py": "9822fcb993447c993607cdea36514fd622e0364f18a02445e7d491b607f34704",
+    "scripts/verify.sh": "b7d356f0d37b794a840880443bde644918cab033ee04186be4a7ce31af092914",
+    "simulation/mono.f": "b565e35ab22d981e53c52b8eee5ff9a34b117ad8c6eb7914927dbb9d40658979",
+    "simulation/system/tb_mono.v": "c18e78ec161d5ab71d889f516fabfd284169073566fc0f54a350fc9f23602bbc",
+    "tests/vectors/mono.py": "a3b6f5ddcab1164562a6c5d0f12f3c804c5ff1052a3ca11689b9418738e7396d"
+  }
+}

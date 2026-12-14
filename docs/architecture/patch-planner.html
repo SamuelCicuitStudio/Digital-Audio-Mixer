@@ -314,8 +314,9 @@
         </article>
       </section>
       <footer>
-        Local FLEX map ? USB-C on the master carries its own channels only. Use NETWORK for the group. This
-        page sends no commands to hardware. The connector scheme still needs bench testing.
+        <strong id="role-mask"></strong> · FLEX 01 is the lowest bit. A set bit selects input.
+        USB audio stays local to the box serving the PC. NETWORK carries the group.
+        This planner sends no commands to hardware. Physical changeover still needs bench testing.
       </footer>
     </main>
     <script>
@@ -398,6 +399,9 @@
               (input ? ', input. Change to output' : ', output. Change to input'),
           );
         });
+        const mask = ports.reduce((value, port, i) => value | ((port.dataset.role === 'in' ? 1 : 0) << i), 0);
+        document.getElementById('role-mask').textContent =
+          'Input mask 0x' + mask.toString(16).padStart(3, '0').toUpperCase();
         const n = map.split('I').length - 1;
         counts.textContent =
           n +
