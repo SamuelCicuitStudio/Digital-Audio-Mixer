@@ -1,4 +1,4 @@
-# Product requirements · Baseline 1.0
+# Product requirements · Baseline 1.1
 
 **14 December 2026** · CONFIRMED records requested behaviour. PROPOSED covers implementation options and limits awaiting validation. DEFERRED stays outside the current scope. No hardware acceptance is implied. See [tests](validation/TEST-PLAN.md) and [the product guide](architecture/PRODUCT-CONCEPT.md).
 
@@ -7,14 +7,19 @@
 | REQ-AUD-001 | CONFIRMED | Provide exactly twelve Neutrik NCJ6FA-H sockets in two rows of six. Support input on either the XLR or 6.35 mm jack at every position. Verify gain, impedance, headroom, EIN and THD+N on every position. |
 | REQ-AUD-002 | CONFIRMED | Provide digitally controlled preamp gain and independent 48 V phantom on microphone inputs. Prevent phantom on line and output paths. Verify isolation and fault protection on each position. |
 | REQ-AUD-003 | CONFIRMED | Provide a balanced line send through either XLR or 6.35 mm TRS at every position set to output. Allow custom leads with a male XLR plug at the numbered mixer socket. The separate PHONES jack follows REQ-MON-001. |
-| REQ-AUD-004 | PROPOSED | Channel EQ, gate, compression, limiter, pan, mute, fader, configurable routing, metering and independent taps. Define full-load processing profile. |
+| REQ-AUD-004 | CONFIRMED SCOPE | Channel EQ, gate, compression, limiter, pan, mute, fader, configurable routing, metering and independent taps. Define full-load processing profile. |
 | REQ-AUD-005 | CONFIRMED | Let the operator set each of I/O 01–12 to input or output in software, independently of row, order or plug type. One plug and one direction per socket. Start at 6/6. Allow every distribution from 12/0 to 0/12. Forbid both directions on one position. Verify nonconsecutive changes and stable numbering. |
 | REQ-AUD-006 | PROPOSED | Use the [changeover procedure](architecture/PRODUCT-CONCEPT.md#cables-for-the-ncj6fa-h) to request a muted role change. Isolate the old path, clear phantom, check cable compatibility and confirm the new role before unmuting. Keep invalid or interrupted changes muted. Verify with V18. |
 | REQ-AUD-007 | CONFIRMED | Provide fixed male XLR outputs MAIN L and MAIN R in every configuration. They always carry their respective Main bus and stay outside the twelve FLEX positions. |
-| REQ-AUD-008 | CONFIRMED | Use 24-bit audio with 96 kHz primary. Plan 32-bit transport slots. Verify scaling, sign, clipping and alignment. Check 48 kHz and evaluate 192 kHz separately. |
+| REQ-AUD-008 | CONFIRMED | Use 24-bit audio with 96 kHz primary. Use 32-bit transport slots. Verify scaling, sign, clipping and alignment. Check 48 kHz and evaluate 192 kHz separately. |
 | REQ-LAT-001 | CONFIRMED | Use deterministic FPGA processing for autonomous local audio and routing. |
 | REQ-LAT-002 | CONFIRMED | Target ≤250 µs local analog input to local analog output at 96 kHz under the agreed processing load. Measure linked and computer paths separately. |
 | REQ-LAT-003 | CONFIRMED | Keep local audio independent of host, network and Linux stalls. Maintain sample alignment during disconnects and management reboots. |
+| REQ-LAT-004 | CONFIRMED TARGET | Investigate ≤300 µs remote analog-to-analog and a local stretch goal near 150 µs. Document forwarding, alignment, lookahead and intentional delay separately. |
+| REQ-FPGA-001 | CONFIRMED | One XC7A200T-2FBG484I per unit. All real-time DSP, mixing, timing, BETTY-Link and computer Ethernet audio reside in the FPGA. Exclude dedicated external DSPs. See [ADR-003](decisions/ADR-003.md). |
+| REQ-FPGA-002 | CONFIRMED | Linux manages control, updates, scenes and ordinary network traffic. Keep USB HS PHY and UAC2 in an external controller with bounded PCM and feedback exchange. |
+| REQ-FPGA-003 | PROPOSED | Evaluate 192 internal streams and a scheduled routing engine with atomic changes, mute on missing sources and feedback prevention. Size per-profile capacity separately from physical and host channel counts. |
+| REQ-FPGA-004 | CONFIRMED | Require reproducible self-checking Verilog and Python tests, implementation and timing evidence before selecting dependent hardware. See [V24](validation/TEST-PLAN.md#v24-unified-fpga). |
 | REQ-USB-001 | CONFIRMED | Provide one front USB-C High-Speed USB 2.0 peripheral for local multichannel recording, playback and service. No USB host port. |
 | REQ-USB-002 | CONFIRMED | Retain Windows ASIO support as a professional audio requirement. Target USB Audio Class 2.0 and native OS drivers for ordinary local use. Qualify ASIO, supported profiles and licensing separately from the network driver. |
 | REQ-USB-003 | PROPOSED | Check direct twelve-channel and universal 12 capture + 12 playback profiles at 48, 96 and 192 kHz. Exclude separate Main returns from these figures. |
@@ -27,7 +32,7 @@
 | REQ-NET-003 | PROPOSED | Authenticated multi-client control, live meters, reconnect/state sync, recovery and secure update. Define permissions and client count. |
 | REQ-NET-004 | CONFIRMED | Provide a BETTY Virtual Soundcard with configurable channel profiles for one to six units and one logical PC interface via NETWORK. |
 | REQ-NET-005 | PROPOSED | Prioritise audio and synchronisation over management. Compare internal switching with packet classification. Bound queue delay, loss, clock error and recovery under load. |
-| REQ-LINK-001 | CONFIRMED | Each unit has dedicated rear RJ45 LINK A and B for deterministic intermodule sound and timing. Chain up to six boxes B to A. Allow the master at any position. |
+| REQ-LINK-001 | CONFIRMED | Each unit has dedicated rear RJ45 LINK A and B with CAT5e/CAT6 cabling for deterministic intermodule sound and timing. Chain up to six boxes B to A. Allow the master at any position. |
 | REQ-LINK-002 | CONFIRMED | Discover devices, preserve identity and present one group control view and one network channel map through the master. Validate both branches with an interior master. |
 | REQ-LINK-003 | PROPOSED | Synchronize units, align local and remote audio, preserve channel assignments during link faults and keep unaffected local inputs live. Set limits for drift, skew, delay and recovery before testing. |
 | REQ-MON-001 | CONFIRMED | PHONES is a wired 6.35 mm stereo Main L/R jack. LEVEL affects this jack alone. Omit dedicated wireless monitoring hardware, receiver, antenna and expansion reservation. |
@@ -47,4 +52,4 @@
 
 ## Open acceptance limits
 
-Agree on simultaneous DSP workload and mixes, hardware variants, host and channel profiles, linked delay, clock accuracy, control client count, verified power rating, environmental limits, carry weight, rack clearance and production safety reviews. Identifiers for retired monitor features remain unused.
+Agree on simultaneous DSP workload and mixes, hardware variants, host and channel profiles, linked measurement conditions, clock accuracy, control client count, verified power rating, environmental limits, carry weight, rack clearance and production safety reviews. Identifiers for retired monitor features remain unused.

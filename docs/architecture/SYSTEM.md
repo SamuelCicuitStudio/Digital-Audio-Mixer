@@ -2,19 +2,19 @@
 
 [Product concept](PRODUCT-CONCEPT.md) · [Block diagram](../../PROJECT.md#3-architectural-concept) · [Requirements](../REQUIREMENTS.md) · [Timing budget](LATENCY-BUDGET.md)
 
-The FPGA owns the real-time audio path. A Linux processor provides discovery, configuration, scene management and the browser interface. The audio reference must remain stable when the web interface is busy or a computer disappears.
+Each unit uses [one XC7A200T-2FBG484I](../decisions/ADR-003.md) for the real-time path including DSP, clock coordination, BETTY-Link and network audio. The [FPGA specification](../../fpga/docs/FPGA-ARCHITECTURE.md) defines the processing and fault boundaries. A Linux processor provides discovery, configuration, scene management and the browser interface. The audio reference must remain stable when the web interface is busy or a computer disappears.
 
 ## Subsystem boundaries
 
 | Block | Inputs and outputs | Behaviour to prove |
 | --- | --- | --- |
 | FLEX analog front end | Twelve NCJ6FA-H sockets, digitally controlled gain, phantom, ADC and line output stages | One active direction and one plug per position. Mute and verify each change. Verify safe isolation with [custom cables](PRODUCT-CONCEPT.md#cables-for-the-ncj6fa-h). |
-| FPGA mixer | 24-bit samples, primary rate 96 kHz, proposed 32-bit transport slots | Fixed frame deadlines under the maximum agreed routing, processing, metering and I/O load. Target ≤250 µs local analog-to-analog. |
+| FPGA mixer | 24-bit samples, primary rate 96 kHz, 32-bit transport slots | Fixed frame deadlines under the maximum agreed routing, processing, metering and I/O load. Target ≤250 µs local analog-to-analog. |
 | Output stages | FLEX line sends, fixed MAIN L/R XLRs and 6.35 mm stereo PHONES | Wired AUX for the band. PHONES follows Main. LEVEL changes only local headphone gain. |
-| USB device | USB 2.0 HS controller, endpoint FIFOs, USB-C data and service | Direct and fixed-slot UAC2 modes for one unit. On a chain, enable only local audio at the master. Keep service traffic outside the live path. |
+| USB device | External USB 2.0 HS controller, synchronous PCM, endpoint FIFOs, USB-C data and service | Direct and fixed-slot UAC2 modes for one unit. On a chain, enable only local audio at the master. Keep service traffic outside the live path. |
 | USB power | Proposed TPS25751D, 5 V source path, CC and supervisor | Isolate charge failure and prevent reverse powering. Validate separately under [V22](../validation/TEST-PLAN.md#v22-usb-audio-and-charging). |
-| NETWORK | Shared Gigabit link, hardware queues and timing | Deliver audio and clock packets to the FPGA. Deliver management traffic to Linux. Verify priority and starvation limits. |
-| LINK A/B | Dedicated scheduled bidirectional audio and timing | Align samples from both sides of an interior master. Bound topology and control traffic. Preserve channel identity on failure. |
+| NETWORK | External Ethernet PHY, shared Gigabit link, FPGA audio queues and timing | Deliver audio and clock packets to the FPGA. Deliver management traffic to Linux. Verify priority and starvation limits. |
+| LINK A/B | Dedicated [BETTY-Link](../../fpga/docs/BETTY-LINK-PROTOCOL.md) bidirectional audio and timing | Align samples from both sides of an interior master. Bound topology and control traffic. Preserve channel identity on failure. |
 | Linux and Wi-Fi | Browser control, persistent settings, authorised service, meter snapshots | Wi-Fi serves management only. Preserve validated state through reconnect. Do not send audio to wireless clients. |
 | Supervisor and power | Independent per-unit switched AC, conversion, reset and mute domains | Keep local audio independent of CPU, USB and PC resets. Log rail and clock faults. Fail muted on an invalid audio state. |
 

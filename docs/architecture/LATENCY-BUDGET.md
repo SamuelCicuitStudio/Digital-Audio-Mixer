@@ -1,4 +1,6 @@
-# Local audio latency budget — working model
+# BETTY audio latency budget
+
+[FPGA architecture](../../fpga/docs/FPGA-ARCHITECTURE.md) · [Clock domains](../../fpga/docs/CLOCK-ARCHITECTURE.md) · [Resource model](../../fpga/docs/FPGA-RESOURCE-BUDGET.md)
 
 **Target** · ≤250 µs at 96 kHz from a local analog input to a local analog output. Measure the external wired monitor amplifier, intermodule LINK routes, USB round trips and network soundcard separately. Browser control is outside the audio path.
 
@@ -35,7 +37,21 @@ Previous discussions identified AK5578 and AK4458 short-delay modes as possible 
 
 These are arithmetic results, not proof a specific converter supports every mode. Multiple parallel data lanes may be required. I2S and TDM can both operate sample by sample; serialization and frame alignment still contribute delay.
 
-Illustrative FPGA workload (independent of the connector and USB counts): 64 inputs × 6 biquads × 5 multiplications plus 64 × 32 dense mixing MACs = 3,968 multiplications/MACs per frame, or 380.928 million/s at 96 kHz, excluding dynamics, output EQ, FX, data movement and scheduling. At 200 MHz, about 2,083 core cycles/frame are available at 96 kHz. These are throughput estimates, not an FPGA DSP block count or timing guarantee.
+Illustrative FPGA workload (independent of the connector and USB counts): 64 inputs × 6 biquads × 5 multiplications plus 64 × 32 dense mixing MACs = 3,968 multiplications/MACs per frame, or 380.928 million/s at 96 kHz, excluding dynamics, output EQ, FX, data movement and scheduling. The current [larger stress case](../../fpga/docs/FPGA-RESOURCE-BUDGET.md) compares 100, 125 and 150 MHz using the shortest nominal sample interval at each rate. These are throughput estimates, not an FPGA DSP block count or timing guarantee.
+
+## Local and remote sensitivity
+
+The [calculation script](../../fpga/scripts/budget.py) holds the converter allocations and 20 µs analog/margin fixed and varies four assumed serial and processing frame periods. Actual filter delays depend on converter mode.
+
+| Fs | Illustrative local path | Margin against 250 µs | Average extra time per hop if five hops must fit 300 µs |
+| --- | ---: | ---: | ---: |
+| 48 kHz | 253.333 µs | −3.333 µs | 9.333 µs |
+| 96 kHz | 211.667 µs | 38.333 µs | 17.667 µs |
+| 192 kHz | 190.833 µs | 59.167 µs | 21.833 µs |
+
+**Remote target ≤300 µs.** Start with source analog, ADC and receive timing. Add the actual source processing, per-hop serialization, PHY transmit and receive, cable propagation, forwarding, clock crossing and destination alignment. Finish with destination processing, TX, DAC and analog output. Charge any additional processing stages or common alignment buffer against the remaining total before dividing by hop count. Avoid double-counting work already in the local example. Measure direct, intermediate and five-hop paths in both directions. A 96 kHz five-hop route has only 88.333 µs of additional allowance in this model.
+
+The 150 µs local stretch goal cannot fit the present converter allocations plus overhead. Review filter modes and frame scheduling first. Bypass optional insertions on the fast path. Document FIR group delay, lookahead, block processing, intentional delays and wet/dry alignment per profile. [Routed arithmetic timing](../../fpga/docs/FPGA-VALIDATION-REPORT.md) covers internal logic only.
 
 ## USB payload (separate path)
 

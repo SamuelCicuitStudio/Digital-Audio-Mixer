@@ -2,9 +2,11 @@
 
 # BETTY · Modular digital audio system
 
-**Samuel Circuit Studio · BTY-12 · Product concept**
+**Samuel Circuit Studio · BTY-12 · FPGA development and mechanical concept**
 
-BETTY is a compact mixer for live sound engineers. Patch twelve flexible analog sockets on one unit or connect up to six units for **72 FLEX sockets**. An FPGA keeps the local mix running. Linux hosts the controls in a browser.
+BETTY is a compact mixer for live sound engineers. Patch twelve flexible analog sockets on one unit or connect up to six units for **72 FLEX sockets**. The design puts real-time audio on one **Artix-7 XC7A200T-2FBG484I** per unit. Linux hosts the controls in a browser.
+
+**Current work** · [Build the Verilog project](fpga/README.md) · [Read the FPGA specification](fpga/docs/FPGA-ARCHITECTURE.md) · [Check simulation and timing evidence](fpga/docs/FPGA-VALIDATION-REPORT.md)
 
 [![BETTY fit study showing the pressed lid, one Wi-Fi connection, NETWORK and two rows of FLEX sockets](mechanical/fit-view.png)](mechanical/README.md)
 
@@ -32,7 +34,7 @@ The **two fixed Main XLRs** stay available with all twelve FLEX sockets set to i
 
 ## Audio targets
 
-- **24-bit audio at 96 kHz** with a local analog-to-analog latency target of **≤250 µs**. The proposed transport uses 32-bit slots.
+- **24-bit audio at 96 kHz** with a local analog-to-analog latency target of **≤250 µs**. Use 32-bit transport slots. Assess a 150 µs local stretch goal and ≤300 µs remote path separately.
 - At 96 kHz the default six-unit patch carries **36 capture and 36 playback channels**, consuming **110.592 Mbit/s each way** before overhead. [Explore the channel map](docs/architecture/LINKED-MIXERS.md).
 - Target native USB Audio Class 2 drivers for local use. Evaluate Windows ASIO separately for USB and the network soundcard. [Read the driver plan](docs/decisions/ADR-004.md).
 

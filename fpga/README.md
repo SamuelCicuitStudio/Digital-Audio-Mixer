@@ -1,0 +1,57 @@
+# BETTY FPGA development
+
+**One XC7A200T-2FBG484I per unit** · [Architecture](docs/FPGA-ARCHITECTURE.md) · [Phase gates](docs/FPGA-DEVELOPMENT-ROADMAP.md) · [Validation and current status](docs/FPGA-VALIDATION-REPORT.md)
+
+The first release exercises the selected Artix-7 in Xilinx ISE 14.7. Two small targets have passed simulation and routed internal timing. The [product](../PROJECT.md) still needs its channel processing, routing, communications, board and physical measurements.
+
+**Vivado is optional.** The two Vivado directories reserve space for a future port. Every command below works without it.
+
+## Run without the GUI
+
+On the Python host, from the repository root, use Python 3.10+ with NumPy and SciPy. The tested versions are listed in the [report](docs/FPGA-VALIDATION-REPORT.md).
+
+```powershell
+python -m pip install -r fpga/requirements.txt
+python fpga/scripts/prepare.py
+```
+
+The preparation script runs Python tests, creates deterministic vectors and writes a budget sweep under `fpga/build/`. Share the **fpga directory** with the ISE Linux VM as `betty`. On the development machine it mounts at `/home/ise/betty`. Other installations may use `/media/sf_betty`. In the guest terminal, from that directory, run the regression.
+
+```bash
+cd /home/ise/betty
+bash scripts/regress.sh
+```
+
+This command loads the ISE environment, runs ISim, then runs XST, NGDBuild, MAP, PAR and TRCE for each target. Set `ISE_SETTINGS` if the installation path differs. A valid ISE installation and licence for the target are required. The FPGA build never calls BitGen. Native reports, tool state and vectors stay under ignored directories. Keep the entire tree together including hidden files.
+
+To inspect one step in a terminal with ISE tools initialized, use any of these commands.
+
+```bash
+source /opt/Xilinx/14.7/ISE_DS/settings64.sh
+bash scripts/sim.sh isim
+bash scripts/ise.sh probe
+bash scripts/ise.sh dsp
+```
+
+For an independent simulation on Linux with Icarus Verilog and vvp on PATH, run `bash scripts/sim.sh iverilog` from the same directory after vector preparation. It needs no vendor libraries. Look for the final PASS marker. Test logs include the failing row on a mismatch.
+
+Back on the host, use the specific `regression.XXXXXX` name printed by the guest, replacing XXXXXX with the actual suffix.
+
+```powershell
+python fpga/scripts/summarize.py fpga/build/regression.XXXXXX
+```
+
+The summary checks the target, top, complete routing and covered internal timing paths. An optional second file argument exports a portable JSON record with current source hashes. Export before editing sources. The [S021 result](reports/implementation/S021.json) is an example. Avoid publishing raw tool logs, machine paths, licence data and generated pin files.
+
+## Inspect the project
+
+Open [betty.xise](projects/ise/betty.xise) in ISE Project Navigator. The [counter](rtl/top/betty_probe.v) is the default top. [betty_dsp_probe](rtl/top/betty_dsp_probe.v) exercises the four arithmetic modules. The project lists the probe bench. The scripted simulation also builds the quantizer and arithmetic benches with generated vectors. To recreate project metadata in a clean tree without an existing XISE file, run `xtclsh create.tcl` from `projects/ise`.
+
+| Area | Start here |
+| --- | --- |
+| Part, workload and clocks | [Resource budget](docs/FPGA-RESOURCE-BUDGET.md) · [Clock architecture](docs/CLOCK-ARCHITECTURE.md) · [Latency budget](../docs/architecture/LATENCY-BUDGET.md) |
+| DSP and mixing | [Engine](docs/DSP-ENGINE.md) · [Fixed-point rules](docs/FIXED-POINT-STRATEGY.md) · [Audio fabric](docs/AUDIO-FABRIC.md) |
+| Communication and storage | [Interfaces](docs/FPGA-INTERFACES.md) · [BETTY-Link](docs/BETTY-LINK-PROTOCOL.md) · [Memory](docs/MEMORY-ARCHITECTURE.md) |
+| Verification | [Test plan](docs/FPGA-TEST-PLAN.md) · [Results](docs/FPGA-VALIDATION-REPORT.md) · [Hardware prerequisites](docs/HARDWARE-REQUIREMENTS.md) |
+
+Reusable RTL is Verilog-2001. Place vendor-specific wrappers under `rtl/platform/xilinx7`. Use UCF in the active flow. Vivado is optional. Follow the [repository licence guide](../LICENSE) for RTL, tooling and documentation.

@@ -251,3 +251,15 @@ Removed the wireless monitoring product, second antenna, cutout, slot and power 
 **Checks** — Reimported the blank case and both populated assemblies. Matched 42 analog references and 14 trial cuts. Existing analog and NETWORK connector contacts still require physical review. Verified the scale bars, handbook QR, single antenna and local viewer controls. The planner passed 1,638 network payload scenarios plus USB profile and mixed-patch checks.
 
 **Next checks** — Compare HS controllers and Ethernet traffic separation on evaluation hardware. Verify clocking, service isolation, local latency, network drivers and charging margin before claiming supported modes. See [V05, V14, V22 and V23](../validation/TEST-PLAN.md).
+
+## S021
+
+**14 December 2026 — One Artix-7 per unit and the first routed RTL**
+
+Started from 036f12c on main. [ADR-003](../decisions/ADR-003.md) selects XC7A200T-2FBG484I for audio processing, routing and real-time communication. Retired the multi-FPGA and dedicated DSP alternatives. Updated the charter, requirements, architecture, timing model, validation and roadmap. Preserved S020 port and monitoring decisions.
+
+Added the [FPGA workspace](../../fpga/README.md) with ISE project, Verilog, UCF, reference models, reproducible tests, budget sweep, specifications and evidence. Verified part resources against AMD documentation. The initial isolated environment had a licence mismatch at MAP. Repeated the regression successfully in the licensed ISE 14.7 environment.
+
+Four Python tests, full ISim and Icarus passed. Both targets completed XST, NGDBuild, MAP, PAR and TRCE at an 8 ns internal constraint. The [report](../../fpga/docs/FPGA-VALIDATION-REPORT.md) records paths, resources, slack, warnings and exclusions. No board timing, hardware measurements or complete mixer are claimed.
+
+**Next** — Continue phase 1 with a wider accumulator, FIR and biquad validation and metering. Defer remaining component choices pending the [hardware requirements](../../fpga/docs/HARDWARE-REQUIREMENTS.md).

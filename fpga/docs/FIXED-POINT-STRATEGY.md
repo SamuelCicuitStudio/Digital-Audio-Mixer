@@ -1,0 +1,32 @@
+# Sample formats and arithmetic
+
+[RTL](../rtl/dsp/arithmetic/) · [Integer model](../reference_models/fixed_point/arithmetic.py) · [Float model](../reference_models/floating_point/signals.py) · [Tests](FPGA-TEST-PLAN.md)
+
+Use two's complement. Qm.n counts the sign in m. A 32-bit transport slot describes framing. The proposed wire representation left-aligns a 24-bit PCM code and zeroes eight spare bits. Unpack once, then apply the numeric format for each stage. Confirm serial alignment with the converter and USB models before freezing it.
+
+| Boundary | Format and rule | State |
+| --- | --- | --- |
+| External PCM | Q1.23, codes −8,388,608 through +8,388,607 | Exercised as integers |
+| Signed gain | Q3.15, unity 32768, range −4 to 4 − 2⁻¹⁵ | Tested probe |
+| Product | Full 24 × 18 → 42 bits, Q4.38 | Tested probe |
+| Gain output | Divide product by 2¹⁵, round nearest ties to even, clamp to signed 24 bits | Tested probe |
+| MAC | 48 bits with 38 fractional bits, 49-bit sum for overflow detection, saturate each addition | Tested probe only |
+| Working sample | Q5.27, ±16 range, 4 integer guard bits above PCM. Shift a PCM code left 4 after widening. | Compare against Q1.31 |
+| Biquad | Begin Q3.29 coefficients × Q5.27 samples → 64-bit products, 67-bit five-term sum before rescaling | Proposed. Bound state growth independently. |
+| FIR | W sample bits + C coefficient bits + ceil(log₂ T) for T terms | Tighten from sum of absolute tap weights and measured crest factor |
+| Dynamics | 32-bit square → 64 bits. Add ceil(log₂ N) guards for an N-sample energy window before division. | Compare scaled accumulators and wider state |
+| Mixer | 32 × 18 → 50 bits. Allow 58 bits for a 192-way sum or test a 64-bit accumulator. | Proposed. Quantize once per destination. |
+
+For the probe, the largest product is 2⁴⁰ when both inputs are most negative. A 48-bit signed sum overflows on the 128th such product. A 192-way full-scale mix needs at least 49 bits for these operands. Overflow is intentionally exercised. Saturating each step can make a sum order dependent. Bound levels and accumulate wide before choosing a production bus.
+
+## Tested transaction contract
+
+`betty_dsp_probe` accepts one transaction on a rising edge with `valid=1`. Reset has priority, clears the ramp to mute, zeroes outputs and flushes pending products. The transaction uses the gain present **before** the edge. The same edge moves the ramp toward `target` by at most unsigned `step`. Zero holds, 262143 reaches any target. Invalid cycles pause the ramp. Advance once per sample per channel, with separate state for multiplexed channels.
+
+At the next rising edge, `out_valid` marks both the scaled 24-bit sample and the updated raw 48-bit MAC. A bubble holds both data registers, clears output validity and clears the per-result clip flags. `first` starts a new dot product with this term. `bypass` passes dry PCM at the same latency while the independent MAC still receives the gained product. Negating the most negative PCM code clips at positive full scale.
+
+## Precision gate
+
+The integer model divides by a power of two using a signed floor quotient and nonnegative residue. Increment above half, or on a half with an odd quotient. Compare against independent floating rounding and absolute-magnitude test vectors. Track signed bias, peak and RMS error, spectra, SNR, THD+N, clip counts and truncation versus convergent rounding for each reduction. Evaluate triangular dither at final output only, with reproducible independent channel seeds and a documented noise budget.
+
+For each quantized IIR check pole radius, swept gain, internal state maxima, coefficients near extreme Q and cutoff, interpolation stability, impulse decay, silence after excitation and limit cycles. Fixed-point values have no floating denormals. Test zero and ±1 LSB explicitly. Validate tiny signals in the float reference separately. No filter accuracy or audible quality has been established.

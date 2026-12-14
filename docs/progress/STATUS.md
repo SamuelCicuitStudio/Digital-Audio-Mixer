@@ -2,9 +2,15 @@
 
 [Overview](../../README.md) · [Handbook](../README.md) · [Roadmap](../ROADMAP.md) · [Development log](SESSION-LOG.md)
 
-**14 December 2026 · [S020](SESSION-LOG.md#s020) · Product concept**
+**14 December 2026 · [S021](SESSION-LOG.md#s021) · FPGA foundations**
 
 [![BETTY with one Wi-Fi connection and fixed Main outputs](../../mechanical/fit-view.png)](../../mechanical/README.md)
+
+## Current engineering milestone
+
+One [XC7A200T-2FBG484I](../decisions/ADR-003.md) per BETTY will handle real-time audio and communication. [The ISE workspace](../../fpga/README.md) now includes two routed tests. The signed gain, ramp, rounding, saturation and MAC circuit passed 10,618 simulated transactions and met the 125 MHz internal timing constraint with 0.706 ns slack. [Review evidence and limits](../../fpga/docs/FPGA-VALIDATION-REPORT.md).
+
+Next compare 48-bit and wider accumulation, implement FIR and biquad primitives, and verify metering. Complete the [FPGA phase gates](../../fpga/docs/FPGA-DEVELOPMENT-ROADMAP.md) before choosing the remaining components. The full mixer, physical I/O timing and audio performance remain unverified.
 
 ## Confirmed scope
 
@@ -19,7 +25,7 @@ The [detailed fit model](../../mechanical/PACKAGING.md) measures 278 × 83 × 17
 
 Both mixer assemblies and the blank case have passed CAD reimport. The [front schedule](../architecture/visuals/panel-centres.csv) and rear schedule together cover 22 positions. The known [analog and NETWORK panel contacts](../../mechanical/README.md#connector-checks) require physical review before machining. Check the lid forming process, the 0.50 mm PHONES carrier gap, handle strength and 2U tray clearance.
 
-## Next engineering checks
+## Hardware and integration questions after FPGA validation
 
 | Question | Evidence needed |
 | --- | --- |

@@ -2,7 +2,7 @@
 
 [Handbook](../README.md) · [Requirements](../REQUIREMENTS.md) · [Hardware fit](../../mechanical/README.md) · [Gallery](visuals/README.md)
 
-**Concept · BTY-12**. A sound engineer can run a show from one box with a browser, or connect up to six units for a shared stage patch. Every unit runs its own real-time audio on an FPGA. Linux hosts the interface and configuration.
+**Concept · BTY-12**. A sound engineer can run a show from one box with a browser, or connect up to six units for a shared stage patch. Each unit uses a single [Artix-7 XC7A200T](../decisions/ADR-003.md) for real-time sound and intermodule audio. Linux hosts the interface and configuration.
 
 ![Local USB, shared NETWORK, two LINK ports and Wi-Fi control](visuals/18-ecosystem.svg)
 

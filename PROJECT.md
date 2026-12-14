@@ -10,7 +10,7 @@ A live sound engineer should be able to carry one compact box, patch an event, c
 
 - Twelve FLEX sockets per box. Each position accepts one XLR or 6.35 mm TRS connection and has a software-selected direction. The starting split is 6 in and 6 out. Support 12/0 through 0/12.
 - Main L/R remains a stereo bus. PHONES and LEVEL monitor that bus locally. Band monitors use wired AUX sends. Two dedicated male XLRs always carry Main L/R.
-- The FPGA owns real-time processing, routing, metering and sample timing. Linux handles configuration, discovery and the browser. The local mixer must tolerate a host, browser or management failure.
+- One [XC7A200T-2FBG484I](docs/decisions/ADR-003.md) per module owns real-time DSP, routing, metering, sample timing, BETTY-Link and Ethernet audio. There is no external DSP. Linux handles configuration, discovery and the browser. The local mixer must tolerate a host, browser or management failure.
 - USB-C provides local High-Speed USB audio and service. NETWORK combines system audio and management. Two rear LINK sockets carry deterministic intermodule traffic. Wi-Fi carries control only.
 - Design for 24-bit audio at 96 kHz. Target ≤250 µs analog input to local analog output. Measure USB, network and remote routes separately.
 
@@ -30,12 +30,12 @@ A live sound engineer should be able to carry one compact box, patch an event, c
 ```mermaid
 flowchart LR
   IO["12 FLEX sockets"] -->|Input| A["Protected analog input and ADC"]
-  A --> F["FPGA mixer and sample clock"]
+  A --> F["XC7A200T audio engine and timing"]
   F --> D["DAC and line drivers"]
   D -->|Output| IO
   D --> O["Fixed MAIN L and MAIN R"]
   F --> H["Main L/R to PHONES and LEVEL"]
-  F <--> U["USB 2.0 HS device"]
+  F <--> U["External USB 2.0 HS UAC2 controller"]
   U <-->|Local only| P["USB host"]
   F <--> L["LINK A / B to adjacent units"]
   F <-->|Audio and timing| Q["Traffic classification"]
@@ -72,7 +72,7 @@ Select the USB 2.0 controller, Ethernet classification scheme, clock and transpo
 
 ## 6. Development sequence
 
-Follow the [roadmap](docs/ROADMAP.md). Prove the autonomous local path first, then one host connection, then two units, then the full six-unit system.
+The [FPGA programme](fpga/docs/FPGA-DEVELOPMENT-ROADMAP.md) comes first. Prove the arithmetic, channel strip, scheduled fabric, interfaces, linked modules and Ethernet path in simulation and implementation. Use the measured requirements to select the other components and resume the [product milestones](docs/ROADMAP.md).
 
 ## 7. Where documentation belongs
 

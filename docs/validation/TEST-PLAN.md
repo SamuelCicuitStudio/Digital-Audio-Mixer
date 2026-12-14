@@ -2,7 +2,7 @@
 
 [Product requirements](../REQUIREMENTS.md) · [Engineering decisions](../decisions/README.md) · [Progress](../progress/STATUS.md)
 
-**Status · Hardware tests not run.** A numerical example or a passing CAD check cannot qualify hardware. Retired test numbers are left unused.
+**Status · Hardware tests not run.** See the [FPGA regression](../../fpga/docs/FPGA-VALIDATION-REPORT.md) for the first logic and timing results. A numerical example or a passing CAD check cannot qualify hardware. Retired test numbers are left unused.
 
 | Test | Requirements | Acceptance evidence |
 | --- | --- | --- |
@@ -75,3 +75,12 @@ After power review, compare disabled, idle and full approved load under simultan
 3. Compete with meter subscriptions, scene edits, discovery, configuration reads, UI downloads and a permitted background transfer. Compare both [classification candidates](../decisions/ADR-010.md#packet-handling). Log queue occupancy, sequence gaps, jitter, clock offset, late packets, control response and dropouts. Verify update activation stays out of a live session.
 4. Exercise packet loss, clock changes, host restart and cable removal. Monitor stale playback muting, state restoration and uninterrupted unrelated local audio. Capture traffic on the Wi-Fi side to verify control-only operation.
 5. Qualify each OS, driver build and DAW at each supported channel profile. Set measured limits for latency, packet loss, control response and clock alignment before production approval.
+
+## V24 Unified FPGA
+
+Covers REQ-FPGA-001–004 and REQ-LAT-004. Run the [self-checking tests](../../fpga/docs/FPGA-TEST-PLAN.md) and collect the [validation evidence](../../fpga/docs/FPGA-VALIDATION-REPORT.md) for each milestone.
+
+1. Verify the target, testbench completion markers, nonzero clock path coverage and complete routing of both probes. Inspect every warning and unconstrained group.
+2. Compare fixed-point and floating-point results for each DSP stage. Qualify the admitted workload at each supported rate before enabling its graph.
+3. Exercise one to six devices with worst-case simultaneous local, link, computer and management traffic. Check the 250 µs local and 300 µs remote targets on synchronized analog captures. Track the 150 µs local stretch case separately.
+4. Keep simulation, implementation, external I/O qualification and bench evidence separate. Close V02–V04, V15 and V23 independently.

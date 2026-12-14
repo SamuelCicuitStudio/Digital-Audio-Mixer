@@ -1,0 +1,62 @@
+# BETTY DSP engine
+
+[Architecture](FPGA-ARCHITECTURE.md) · [Arithmetic](FIXED-POINT-STRATEGY.md) · [Fabric](AUDIO-FABRIC.md) · [Roadmap](FPGA-DEVELOPMENT-ROADMAP.md)
+
+The library processes streams identified by a schedule. The channel count comes from the admitted profile. Today the RTL covers signed gain, ramp, bypass, rounding, saturation and accumulation. The rest of this page specifies future work.
+
+```mermaid
+flowchart LR
+  R["Raw tap"] --> T["Trim, polarity and DC reject"]
+  T --> E["Pre-EQ tap and filter cascade"]
+  E --> P["Post-EQ and sidechain taps"]
+  P --> D["Gate, expander, compressor and limiter"]
+  D --> F["Pre-fader tap and PFL"]
+  F --> G["Fader, DCA, mute and pan"]
+  G --> H["Post-fader tap, AFL and sends"]
+  H --> B["Group, AUX, matrix and Main buses"]
+  B --> O["Output DSP, fader, protection and meter"]
+```
+
+## Allocation options
+
+| Model | Benefit | Limiting test |
+| --- | --- | --- |
+| Dedicated parallel strips | Simple timing and local state | Replicate the largest profile and count idle resources |
+| Time multiplexing | Reuse one engine across channels | Check address hazards and state reload latency |
+| Shared MAC bank | Flexible EQ, coefficient and bus work | Account for wide products, dependencies and BRAM ports |
+| Pipeline | One new independent job per occupied cycle | Include fill, drain and recursive dependencies |
+| Programmable schedule | Change graph without rebuilding | Prove bounded runtime and reject malformed jobs |
+| Hybrid, first candidate | Dedicated framing and clocks with scheduled DSP lanes | Compare deadlines and area against a parallel reference strip |
+
+## Processing contract
+
+1. Trim and polarity use a signed coefficient. Smooth gain changes on accepted samples. Bypass must align dry and wet paths and prevent discontinuities. The current switch preserves latency but has no crossfade.
+2. Build a DC blocker and cascaded second-order IIR sections for HPF, LPF, parametric peaks, low and high shelves, notch, band-pass and all-pass. Generate coefficients for each rate. Compare impulse, sweep, phase and pole radius against SciPy. Add a streaming FIR primitive with explicit delay and independent accumulator sizing.
+3. Offer peak and RMS detectors, external or internal sidechain, selectable stereo link, threshold, ratio, hard/soft knee, attack, hold, release and gain reduction meters. Define detector time in samples per rate. Verify a shared linked envelope preserves stereo balance. Use gate hysteresis, expander slopes, compression above threshold and a separate peak limiter. Mark any lookahead as added latency.
+4. Isolate a sibilance band for de-essing. Provide optional slow automatic gain and automatic level control with bounds, silence hold and explicit enable. AGC defaults off. Test music transients and speech separately.
+5. Provide peak, RMS, overload, gain reduction and validity meters. Snapshot with sample IDs on a decimated boundary. A slow reader may miss snapshots without blocking processing.
+
+## Shared advanced algorithms
+
+Admit each processor separately. Measure cycles and DSP slices, BRAM and external traffic, worst delay and quality at each rate. Include wet/dry alignment and switching costs in the allocation. N means samples, T taps, B bands, K active channels and P analysis bins.
+
+| Study | Work and storage driver | Additional latency and listening or numerical test |
+| --- | --- | --- |
+| Programmable I/O delay | Circular buffer of N words per channel | N/Fs. Check fractional alignment and retuning clicks. |
+| Intentional echo | Delayed feedback taps and history | Tap delay. Check decay time, stability and headroom. |
+| Reverb | Shared delay network, diffusion and damping | Early return and tail. Check decay, density and modulation noise. |
+| Chorus | Modulated interpolated reads | Modulated delay. Measure spurs and stereo image. |
+| Flanger | Short swept feedback buffer | Comb spacing, nulls and worst feedback stability. |
+| Multiband compression | B crossovers and B detectors | Crossover delay plus lookahead. Test recombination and pumping. |
+| Speaker crossover | Cascaded sections per band | Phase and group delay at acoustic sum. |
+| FIR correction | T products and T history samples per output | Symmetric FIR adds (T−1)/2 samples. Test ripple and correction error. |
+| Feedback suppression | Peak tracking and limited notch bank | Detection window. Measure false positives on sustained notes. |
+| Automatic mic mixing | K envelope states and normalized gains | Smoothing delay. Test transitions with simultaneous talkers. |
+| Adaptive denoising | Spectral estimator and overlap buffers | Analysis block delay. Measure artifacts and residual noise. |
+| Acoustic echo cancellation | Time-aligned loudspeaker reference, adaptive filter history and double-talk control | Measure convergence, echo return loss enhancement, near-end damage and reference delay. |
+| Speech enhancement | Spectral masks and synthesis overlap | Block latency, intelligibility and artifacts. |
+| FFT spectrum analysis | N log₂ N work and window history | Timestamp window centres and verify bin levels and leakage. |
+| Real-time spectrum display | P smoothed bins per refresh | Meter update lag and dropped snapshots. |
+| Real-time audio analyzer | Band integration and calibration state | Integration time and level accuracy against reference tones. |
+
+Acoustic cancellation estimates loudspeaker leakage into the microphone. Feedback suppression targets unstable resonances. Intentional echo adds a controlled delayed effect. Keep separate state, tests and user controls for all three.

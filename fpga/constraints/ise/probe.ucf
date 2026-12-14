@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: CERN-OHL-P-2.0
+# Internal clock test only. No board pins, electrical standards or I/O timing.
+NET "clk" TNM_NET = "core_clk";
+TIMESPEC "TS_core_clk" = PERIOD "core_clk" 8 ns HIGH 50%;

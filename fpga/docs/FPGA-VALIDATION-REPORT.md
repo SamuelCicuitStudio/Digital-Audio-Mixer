@@ -1,0 +1,46 @@
+# FPGA development status and validation
+
+**14 December 2026 · S021** · [Reproduce](../README.md) · [Machine-readable evidence](../reports/implementation/S021.json) · [Test plan](FPGA-TEST-PLAN.md)
+
+## Status by evidence
+
+| Category | Evidence or limit |
+| --- | --- |
+| Confirmed | [ADR-003](../../docs/decisions/ADR-003.md) selects one Artix-7 XC7A200T-2FBG484I per box. The existing fixed Main, local USB, proposed PD and wired monitoring decisions stand. |
+| Proposed | 192 internal stream IDs, hybrid scheduling, 32-bit working precision, 48/64-bit accumulators, clock architecture, packet formats, resource and delay allocations |
+| Implemented | Test counter, convergent rounding and saturation, signed gain, ramp, aligned digital bypass, raw saturating MAC and self-checking benches |
+| Simulated | All three benches passed ISim and Icarus at the tested parameters. Four Python tests passed. |
+| Synthesized and routed | Both listed tops completed XST, NGDBuild, MAP and PAR. No unrouted signals. |
+| Timing validated | TRCE met the 8 ns internal clock constraint for both tops. No external I/O or board timing qualification. |
+| Hardware tested | None. No final pin map, bitstream, measured audio, clock quality, cable length or thermal result. |
+| Open | Wider arithmetic, filters, metering, full strip and fabric, serial I/O, LINK, synchronization, network, USB exchange, hardware and supported workloads |
+
+## Environment and reproduction
+
+PartGen in ISE 14.7 P.20131013 lin64 reported XC7A200T with FBG484 and speed grade -2. Both XST and the routed design report identified `xc7a200t-2-fbg484`. The industrial suffix remains in the order code. See the [AMD source check](FPGA-RESOURCE-BUDGET.md).
+
+An isolated test copy could synthesize, but MAP rejected the different licensed host identity. The final run used the original licensed ISE VM, the full ISim simulator, and [regress.sh](../scripts/regress.sh). All three benches also passed in ISim Lite during setup. Independent simulation used Icarus Verilog 12.0 in Verilog-2001 mode. The Python host used Python 3.11.9, NumPy 2.4.4 and SciPy 1.17.1.
+
+| Check | Observed |
+| --- | --- |
+| Counter | 70,000 clock edges, reset, hold and wrap passed |
+| Quantization | All 4,096 reduced-width inputs passed. This is a rounding test. FLEX masks are still pending. |
+| Signed gain, ramp and MAC | 10,618 transactions, 8,321 independent float gain comparisons, 1,205 intentional gain clips and 44 intentional MAC clips. No mismatches. |
+| Python | Four regression tests passed. The budget script evaluated three clocks at three sample rates. |
+
+As a negative control, changing the expected MAC clip bit in a temporary vector copy made Icarus report the intended mismatch on row 2. The original vectors remained unchanged.
+
+## Routed internal timing
+
+The UCF specifies an 8 ns period (125 MHz) on `clk`. Both XST runs reported zero errors and zero warnings. The table uses mapped counts and routed TRCE timing.
+
+| Top | LUTs | Registers | DSP48E1 | IOBs | Paths under period | Minimum period | Setup slack | Timing errors |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| betty_probe | 16 | 16 | 0 | 19 | 136 | 1.963 ns | +6.037 ns | 0 |
+| betty_dsp_probe | 207 | 120 | 2 | 158 | 287,309 | 7.294 ns | +0.706 ns | 0 |
+
+Both use one BUFG and no BRAM, MMCM or PLL. The DSP critical path runs from the gain multiplier through quantization to output bit 4. The reported 7.294 ns exceeds a 150 MHz period of about 6.667 ns. Trial another pipeline stage and retest before considering that clock. No separate 100 or 150 MHz implementation was run.
+
+MAP produced 21 warnings for the counter and 160 for the DSP top. The tool reported its update subscription and the missing board LOC and IOSTANDARD constraints. External paths remain unconstrained. The 158 DSP test IOBs expose parallel internal values for this experiment. They do not define a product pin budget. No output of the automatic pin placer is approved for fabrication.
+
+**Phase 0 completed for these probes. Phase 1 is in progress.** Next compare accumulation widths, build a streaming FIR and biquad, measure stability and add peak/RMS metering. The [phase gates](FPGA-DEVELOPMENT-ROADMAP.md) keep later work separate.

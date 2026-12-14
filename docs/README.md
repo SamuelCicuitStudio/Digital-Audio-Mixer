@@ -2,6 +2,8 @@
 
 [Overview](../README.md) · [Product charter](../PROJECT.md) · [Current status](progress/STATUS.md) · [Roadmap](ROADMAP.md) · [Change history](progress/SESSION-LOG.md)
 
+**Current engineering phase** · [FPGA workspace](../fpga/README.md) · [System specification](../fpga/docs/FPGA-ARCHITECTURE.md) · [Validation report](../fpga/docs/FPGA-VALIDATION-REPORT.md)
+
 ## Read from the system down
 
 1. **Start with a show.** Review [operating modes and cabling](architecture/PRODUCT-CONCEPT.md), [current diagrams](architecture/visuals/README.md) and the [offline patch planner](architecture/patch-planner.html).
@@ -15,7 +17,7 @@
 | Subsystem | Requirements | Research and design | Tests |
 | --- | --- | --- | --- |
 | FLEX input and output changeover | AUD-001–008 | R02, R03 · [Patch rules](architecture/PRODUCT-CONCEPT.md#changing-direction) | V01, V02, V18 |
-| Local DSP and timing | LAT-001–003 | R04, R07 · [Timing budget](architecture/LATENCY-BUDGET.md) | V03, V04 |
+| Local DSP and timing | FPGA-001–004, LAT-001–004 | [ADR-003](decisions/ADR-003.md), R04, R07 · [Timing budget](architecture/LATENCY-BUDGET.md) | V02–V04, V24 |
 | Local USB 2.0 and PD | USB-001–006 | R05, R08 · [ADR-004](decisions/ADR-004.md) | V05, V06, V14, [V22](validation/TEST-PLAN.md#v22-usb-audio-and-charging) |
 | NETWORK and BETTY Virtual Soundcard | NET-001–005 | R06, R12 · [ADR-010](decisions/ADR-010.md) | V07, V14, [V23](validation/TEST-PLAN.md#v23-network-audio-and-control) |
 | Intermodule timing and group routes | LINK-001–003 | R07, R12 · [Chain design](architecture/LINKED-MIXERS.md) | V14, V15 |
@@ -83,7 +85,7 @@ Digital-Audio-Mixer/
 │       ├── SESSION-LOG.md             # Chronological start/stop history
 │       └── SESSION-TEMPLATE.md        # New session template
 ├── hardware/                         # Future KiCad modules and BOMs
-├── fpga/                             # Future RTL, simulation and constraints
+├── fpga/                             # Verilog, ISE project, models, tests, FPGA specifications and evidence
 ├── firmware/                         # Future USB/MCU firmware
 ├── software/                         # Future Linux services and control interface
 ├── mechanical/                       # Case STEP, DXF, viewer, generator and checks

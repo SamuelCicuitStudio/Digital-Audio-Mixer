@@ -2,7 +2,13 @@
 
 [Handbook](README.md) · [Requirements](REQUIREMENTS.md) · [Status](progress/STATUS.md) · [Tests](validation/TEST-PLAN.md)
 
+## Current priority
+
+Use the [FPGA implementation roadmap](../fpga/docs/FPGA-DEVELOPMENT-ROADMAP.md) before final hardware selection. The [first two designs](../fpga/docs/FPGA-VALIDATION-REPORT.md) completed the internal timing test on the selected XC7A200T. Finish DSP foundations, then establish the simultaneous channel and routing workload. Keep the remaining electronics provisional until FPGA evidence defines their requirements.
+
 ## First milestone
+
+Keep the following product walkthrough as a reference for the FPGA workload.
 
 Walk through a live event using the [example show](architecture/PRODUCT-CONCEPT.md#example-patch-list), [patch planner](architecture/patch-planner.html), [bandwidth planner](architecture/bandwidth.html) and [rack model](architecture/visuals/16-stack.svg). Check access with twelve occupied FLEX sockets, both fixed Main leads, headphones, one antenna and the computer attached. Agree on the simultaneous mix and recording workload.
 
@@ -11,7 +17,7 @@ Walk through a live event using the [example show](architecture/PRODUCT-CONCEPT.
 | Phase | Completion evidence | State |
 | --- | --- | --- |
 | 01 · Concept | Confirm port roles, rate, monitoring and operating modes. Resolve physical fit questions. | In progress |
-| 02 · Architecture | Compare USB controllers, network data paths, LINK transport, clocking, FPGA resources, converter latency and power. | In progress |
+| 02 · Architecture | Prove the unified FPGA engine, then extract requirements for USB, NETWORK, BETTY-Link, clocks, conversion and power. | In progress |
 | 03 · Independent prototypes | One protected FLEX channel, one measured FPGA route, a local USB loop and a network audio loop under control load. | Open |
 | 04 · Two units | One controller view and one network soundcard. Verify both master locations, USB isolation, timing, link failure and recovery. | Open |
 | 05 · Integrated unit | Full 12-socket board, fixed Main L/R, PHONES, Wi-Fi control, NETWORK, service, mechanical fit and safe power review. | Open |
@@ -24,7 +30,7 @@ Walk through a live event using the [example show](architecture/PRODUCT-CONCEPT.
 | --- | --- | --- |
 | T01 | Can each socket switch roles safely with the planned cable types? | R02, V01 and V18 |
 | T02 | Which converters and filters fit the 250 µs target at 96 kHz? | R03, V03 |
-| T03 | Which FPGA can meet sample deadlines under the agreed simultaneous workload? | R04, V02–04 |
+| T03 | Can the selected XC7A200T meet deadlines at each supported rate and load? | [R04](../fpga/docs/FPGA-RESOURCE-BUDGET.md), V02–04, V24 |
 | T04 | Which HS controller sustains UAC2 in both directions and supports service? | [ADR-004](decisions/ADR-004.md), V05/V06 |
 | T05 | How do clocks cross between local DSP, USB, NETWORK and LINK? | R07, V15 |
 | T06 | Can NETWORK carry audio, discovery and management together under load? | [ADR-010](decisions/ADR-010.md), V23 |

@@ -4,9 +4,9 @@
 
 | ADR | Topic | Status | Evidence dependency |
 |---|---|---|---|
-| ADR-001 | Local real-time audio partition and failure isolation | PROPOSED | R04, R07, latency budget |
+| ADR-001 | Local real-time audio partition and failure isolation | CONFIRMED SCOPE | [ADR-003](ADR-003.md), R04, R07, V04 |
 | ADR-002 | Assignable socket isolation, sample rates, converters, filters and TDM/I2S topology | OPEN | R02, R03, R07 |
-| ADR-003 | FPGA family, numeric precision and resource scheduling | OPEN | R04, full workload |
+| [ADR-003](ADR-003.md) | One XC7A200T per BETTY, no external DSP | CONFIRMED | R04. Numeric widths, scheduling and workload limits remain open. |
 | [ADR-004](ADR-004.md) | Local USB 2.0 HS audio, service and proposed PD charging | REVISED | R05, R08, V05/V06 and V22 |
 | ADR-005 | Linux, offline browser and control-only Wi-Fi | OPEN | R06, R09, V07 |
 | ADR-006 | Fixed Main L/R, wired PHONES and band AUX | CONFIRMED SCOPE | R09 and V08. Direct USB control surfaces remain deferred. |

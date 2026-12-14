@@ -1,0 +1,85 @@
+{
+  "target": "xc7a200t-2-fbg484",
+  "tool": "ISE 14.7",
+  "board_tested": false,
+  "simulation": [
+    "PASS probe cycles=70000",
+    "PASS round_sat cases=4096",
+    "PASS arithmetic rows=10618",
+    "PASS isim"
+  ],
+  "stimulus": {
+    "seed": 45943,
+    "transactions": 10618,
+    "float_checks": 8321,
+    "gain_clips": 1205,
+    "mac_clips": 44,
+    "sha256": "4a5258b36b53fa1bd76cec1e43deca5e58ad694c7f5c85433d556b7a89119692"
+  },
+  "betty_probe": {
+    "xst_errors": 0,
+    "xst_warnings": 0,
+    "map_warnings": 21,
+    "mapped": {
+      "Slice Registers": 16,
+      "Slice LUTs": 16,
+      "DSP48E1s": 0,
+      "bonded IOBs": 19,
+      "RAMB36E1/FIFO36E1s": 0,
+      "RAMB18E1/FIFO18E1s": 0,
+      "BUFG/BUFGCTRLs": 1,
+      "MMCME2_ADVs": 0,
+      "PLLE2_ADVs": 0
+    },
+    "clock_ns": 8,
+    "paths_checked": 136,
+    "timing_errors": 0,
+    "minimum_period_ns": 1.963,
+    "first_setup_slack_ns": 6.037,
+    "source": "sample_id_1",
+    "destination": "sample_id_13",
+    "external_io_constrained": false
+  },
+  "betty_dsp_probe": {
+    "xst_errors": 0,
+    "xst_warnings": 0,
+    "map_warnings": 160,
+    "mapped": {
+      "Slice Registers": 120,
+      "Slice LUTs": 207,
+      "DSP48E1s": 2,
+      "bonded IOBs": 158,
+      "RAMB36E1/FIFO36E1s": 0,
+      "RAMB18E1/FIFO18E1s": 0,
+      "BUFG/BUFGCTRLs": 1,
+      "MMCME2_ADVs": 0,
+      "PLLE2_ADVs": 0
+    },
+    "clock_ns": 8,
+    "paths_checked": 287309,
+    "timing_errors": 0,
+    "minimum_period_ns": 7.294,
+    "first_setup_slack_ns": 0.706,
+    "source": "scale/Mmult_sample[23]_gain[17]_MuLt_1_OUT",
+    "destination": "scale/out_sample_4",
+    "external_io_constrained": false
+  },
+  "source_sha256": {
+    "constraints/ise/probe.ucf": "bf1250f3f2a204cf8296dacae4a859e61162caf39da321060ab55991a893d54b",
+    "reference_models/fixed_point/arithmetic.py": "f521b3c2d316211f743957b874155fd01d7aef36c64415f3dc0222d519d2dc03",
+    "reference_models/floating_point/signals.py": "28727a08a9d792809465dc928ef24badf9d58f541dd54ad7879e54eff4a86edf",
+    "rtl/dsp/arithmetic/gain_ramp.v": "11a3a3cbcfe6693db969b2a2a97072f1f6da5b293067a6e40a96ca712d026d95",
+    "rtl/dsp/arithmetic/mix_mac.v": "8ca851b862024bf009031dbec458e4032105a9ebb8e5dc7079df74176783ae1d",
+    "rtl/dsp/arithmetic/round_sat.v": "d99a8812e7662f06b90f71e6d1adf960be3e07fd71f0b747192753f0612a4e9a",
+    "rtl/dsp/arithmetic/sample_gain.v": "5448373b5933926ea3da7391effed3cb444f95fd6d86d9abd935f39da7f5e170",
+    "rtl/top/betty_dsp_probe.v": "cc39a539a1fec8a126d96f47f76fe0c5f904cb4fbeaf597539f73c74e2bfd6cd",
+    "rtl/top/betty_probe.v": "9af3656e854c3380ff38634ba1b99eea56a123593162072b6889615557aba7b6",
+    "scripts/ise.sh": "16e29f6a81592fa8b8180141116df1883bb5ed5b1d66ff6d41c8161a27713660",
+    "scripts/regress.sh": "f369a00970d62e223e3dea07a7fec33b7f4ca71242af1b4174622b014e85972d",
+    "scripts/sim.sh": "4829db0dc0d5e93acacc1f7b4358697166095dc6248f2d0d144e2d439fa28f38",
+    "simulation/integration/tb_arithmetic.v": "74fb9684110481a65ce16fc7958ac00b95bfb73c5bb593783396a5a2a2923243",
+    "simulation/unit/tb_probe.v": "c36d0ff1cd854d3f6a7174f75f7702e993d522ad9cba69f24dbfc0e690ab0acf",
+    "simulation/unit/tb_round_sat.v": "b62ad1459ec4055d08d183c686bcc07fcf4aa52de908af5c7c0a4b19eeafe1e7",
+    "tests/vectors/generate.py": "71a5a467bc365353e0a1dad2a63a4a939a4486a7d00a714a38a5d22466571985"
+  }
+}
