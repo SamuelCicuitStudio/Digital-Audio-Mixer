@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) · [Handbook](../README.md) · [Roadmap](../ROADMAP.md) · [Development log](SESSION-LOG.md)
 
-**14 December 2026 · [S027O](SESSION-LOG.md#s027o) · Sustained streaming and measured digital latency**
+**14 December 2026 · [S027P](SESSION-LOG.md#s027p) · Persistent serial queue diagnostics**
 
 [![BETTY with one Wi-Fi connection and fixed Main outputs](../../mechanical/fit-view.png)](../../mechanical/README.md)
 

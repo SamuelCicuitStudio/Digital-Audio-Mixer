@@ -411,3 +411,7 @@ The [integrated NETWORK profile](../../fpga/docs/FPGA-INTERFACES.md#computer-aud
 ## S027O
 
 14 December 2026 · [Sustained traffic](../../fpga/reports/audit/soak.json) exercised six mixers over 8,192 sample frames. [Isolation and digital timing](../architecture/LATENCY-BUDGET.md#serial-impulse-and-mixer-scheduling) measured twelve distinct input presets per rate and three serial sample periods independent of bypass. These results apply to the guarded revision before cumulative FIFO counters.
+
+## S027P
+
+14 December 2026 · [Cumulative bridge counters](../../fpga/docs/INTEGRATION-INTERFACE.md#cumulative-audio-bridge-diagnostics) preserve fault history across handover and link loss. Seven Icarus tests and a structural synchronizer check passed for this change.

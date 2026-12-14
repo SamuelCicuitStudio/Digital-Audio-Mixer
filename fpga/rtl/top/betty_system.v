@@ -54,6 +54,7 @@ module betty_system(
     wire [31:0] usb_count,usb_time;
     wire [3:0] pl,cl;
     wire [4:0] adc_errors,usb_errors;
+    wire [159:0] adc_counts,usb_counts;
     wire [8:0] high,queue_level;
     wire [31:0] late,duplicate;
     reg have_adc,have_usb,have_net;
@@ -75,12 +76,12 @@ module betty_system(
     wire [383:0] dac_word=audio_ready && !mute ? {48'b0,outputs[335:288],drive} : 0;
     audio_bridge converters(.clk(clk),.rst(rst),.bclk(adc_clk),.fs(adc_fs),
         .attached(1'b1),.linked(1'b0),.master(1'b1),.sd_in(adc_in),.sd_out(dac_out),
-        .tick(tick),.tx_we(tick),.tx(dac_word),.rx(analog),.valid(adc_valid),.faults(adc_errors));
+        .tick(tick),.tx_we(tick),.tx(dac_word),.rx(analog),.valid(adc_valid),.faults(adc_errors),.counts(adc_counts));
     audio_bridge #(8,2,0,0,1,1) controller(.clk(clk),.rst(rst),.bclk(usb_clk),.fs(usb_fs),
         .attached(attached),.linked(join_group),.master(owner),.sd_in(usb_in),.sd_out(usb_out),
         .tick(tick),.tx_we(tick),.tx({96'd0,raw}),.rx(usb),.valid(usb_valid),.enabled(usb_enabled),
         .playback_level(pl),.capture_level(cl),.sample_count(usb_count),.last_frame_time(usb_time),
-        .faults(usb_errors));
+        .faults(usb_errors),.counts(usb_counts));
 
     system_group group(clk,rst,tick,delay[2],join_group,heartbeat,now,tag,
         wr && addr[15:8]==2,addr[7:0],data,group_status,local_valid,raw,
@@ -142,6 +143,16 @@ module betty_system(
             15: local_status<=duplicate;
             12: local_status<=transaction;
             13: local_status<=profile;
+            16: local_status<=adc_counts[31:0];
+            17: local_status<=adc_counts[63:32];
+            18: local_status<=adc_counts[95:64];
+            19: local_status<=adc_counts[127:96];
+            20: local_status<=adc_counts[159:128];
+            21: local_status<=usb_counts[31:0];
+            22: local_status<=usb_counts[63:32];
+            23: local_status<=usb_counts[95:64];
+            24: local_status<=usb_counts[127:96];
+            25: local_status<=usb_counts[159:128];
             default: local_status<=0;
         endcase
         case(page)

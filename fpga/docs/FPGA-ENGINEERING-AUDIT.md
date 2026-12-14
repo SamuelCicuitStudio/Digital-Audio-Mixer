@@ -289,3 +289,14 @@ Confirmed limitation at the [retained-state swap](../rtl/dsp/dynamics/strip_bank
 - Validate coefficient range, retained histories, peak levels and limiter activity on cascades with asynchronous control and program material.
 - Effort M · Depends on controller integration and listening tests.
 - Confirmed limitation · [Three-rate tests](MONO-INPUTS.md#live-edit-limits) show both mitigations in isolation. Direct low-level writes are still possible.
+
+### B23
+
+**P2 · Audio interface · Sticky flags hide repeated losses**
+
+Confirmed limitation at [the earlier bridge](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/08768f2392c09a7d31341a9cd2b179dc0ee58484b923d3c9f9a0299388938596/fpga/rtl/audio_interfaces/audio_bridge.v#L51). A single overflow and a prolonged burst produced the same flag. Disconnecting also erased the history. Service diagnostics could miss a recurring fault.
+
+- Keep saturating counts for individual queue transactions and malformed framing across detaches.
+- Compare to independent event counts, exercise register reads and check each event crossing structurally. Verify the real serial clock bounds and synchronizer implementation separately.
+- Effort S · Depends on clock rates and control readback.
+- Resolved · [Seven digital tests](../reports/audit/diagnostics.json) passed and [the new crossing review](CLOCK-ARCHITECTURE.md#cumulative-event-crossing) found all six event pairs. B05 still applies to physical timing.

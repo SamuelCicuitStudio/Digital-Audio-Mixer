@@ -80,6 +80,7 @@ def hierarchy(source):
             counts["releases"] += 1
         if kind == "audio_bridge":
             pair("events", "e1", "e2", "clk", "creset")
+            pair("change", "toggle1", "toggle2", "clk", "rst")
             for child, w, r in [("to_core", "bclk", "clk"), ("to_peer", "clk", "bclk")]:
                 q = mod["cells"][child]["connections"]
                 require(
@@ -103,7 +104,8 @@ def hierarchy(source):
         == {
             "bridges": 2,
             "fifo": 4,
-            "releases": 12,
+            "releases": 14,
+            "change": 6,
             "wgray": 16,
             "rgray": 16,
             "events": 6,

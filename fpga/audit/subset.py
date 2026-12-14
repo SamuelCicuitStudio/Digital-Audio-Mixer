@@ -38,6 +38,16 @@ def main():
         "physical_tested": False,
         "routed": False,
     }
+    diagnostics = [
+        line
+        for run in args.runs
+        for test in cases
+        if (run / (test + ".log")).exists()
+        for line in (run / (test + ".log")).read_text(errors="replace").splitlines()
+        if line.startswith("DIAG ")
+    ]
+    if diagnostics:
+        result["diagnostics"] = diagnostics
     args.output.write_text(
         json.dumps(result, indent=2, sort_keys=True) + "\n",
         encoding="ascii",

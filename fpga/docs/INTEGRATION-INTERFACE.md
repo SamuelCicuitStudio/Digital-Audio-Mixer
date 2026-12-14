@@ -144,3 +144,17 @@ The [meter bank](../rtl/dsp/analysis/meter_bank.v) samples 50 taps simultaneousl
 Read 0119 bit 0 for readiness and 0117 for the ending sample tag. For each point, read peak magnitude in the low 24 bits of 0300+i, then mean-square low 32 and high 16 bits at 0340+i and 0380+i. Recheck the tag and readiness after reading. Retry after a bank swap. 0118 counts interrupted scans. A full read takes 154 register reads without retries. At 96 kHz a new complete window is available every 667 µs with continuous valid audio. Read a subset, use burst access or latch a bus snapshot if a full transfer cannot finish within one window. A polling UI can skip short peaks between windows.
 
 Read the per-strip applied gain from 0108+i and the automatic gain from bits 16–0 of 03C0+i. Both use 15 fraction bits. Bits 17 and 18 of 03C0+i report gate closed and limiter active respectively. These are instantaneous, independent of the slower peak observations. There is no separate compressor-only reduction reading. The [reference client](../reference_models/meters.py) computes RMS and dBFS, retries torn reads and models a 750 ms peak hold and 20 dB/s decay at display cadence. Its reduction value includes automatic gain and limiting, before bypass. This is a control model with [tests](../tests/regression/test_meters.py). No Linux service or physical panel display is attached.
+
+## Cumulative audio bridge diagnostics
+
+Read the following word addresses on page 0. Each word is an independent unsigned 32-bit saturating counter. The order mirrors the five sticky fault bits from least significant to most significant. Global reset clears the counters. A role handover, queue flush or disconnect preserves the accumulated counts. Take an initial snapshot after settling because priming can legitimately attempt an empty read.
+
+| Converter | USB peer | Counted event |
+| --- | --- | --- |
+| `0x0010` | `0x0015` | Core requested an input sample when the receive queue was empty |
+| `0x0011` | `0x0016` | Core attempted to send into a full transmit queue |
+| `0x0012` | `0x0017` | Serial output needed a new frame while none was available |
+| `0x0013` | `0x0018` | Complete serial input frame arrived when the queue was full |
+| `0x0014` | `0x0019` | Serial framing error asserted on a bit clock |
+
+The [fault test](../reports/audit/diagnostics.json) observed 3 core underflows, 4 core overflows, 23 serial underflows, 3 serial overflows and 2 framing events while stressing the USB model. Independent event monitors checked every total and reset. The role test read all ten addresses. The counters count interface attempts, not unique missing music samples. Do not add a stall, a late packet, an empty playout and an empty bridge together as though they were independent losses.

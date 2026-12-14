@@ -1,0 +1,94 @@
+{
+  "diagnostics": [
+    "DIAG serial framing=2 overflow=3 underflow=23 core overflow=4 underflow=3"
+  ],
+  "engine": "iverilog",
+  "matched_cases": {
+    "group": {
+      "result": "PASS group active=2 pcm_sources=3 host_injection=2 usb_handoff=1 clock_unchanged=1 timeout=1",
+      "vectors": {}
+    },
+    "interrupted": {
+      "result": "PASS interrupted offsets=245 recovery=1 rows_rejected=13",
+      "vectors": {}
+    },
+    "linked": {
+      "result": "PASS linked units=2 rates=3 checked=18 clock=A pc=B local_usb=B remote_return=1",
+      "vectors": {
+        "linked.cfg": "4679518a8ef36753024ffd24b59e9a5790c9a75029349ef76026b501199ee4a2",
+        "linked.net": "2aea8141b0ecdbdaa97e7b3aae75c948fd0ad39df008559270865c9c99812dbd"
+      }
+    },
+    "roles": {
+      "result": "PASS roles counters=10 fs=96000 changes=2 slot_checks=1752 ramp=32 main_stable=1 reset_during_run=0",
+      "vectors": {}
+    },
+    "serial": {
+      "result": "PASS serial rates=3 formats=3 frames=108 channels=1224",
+      "vectors": {}
+    },
+    "system": {
+      "result": "PASS system frames=60 mono=12 bands=8 usb_to_network=1 sources=180 peak=616 outputs=14",
+      "vectors": {
+        "system.arp": "cb49bf44a3c5f73a667143b247ba6e450ee16c4af81060828cd2c88c799a7be9",
+        "system.cfg": "4679518a8ef36753024ffd24b59e9a5790c9a75029349ef76026b501199ee4a2",
+        "system.dac": "6bbeb4fadc423cc33b246c21390f563d1e598119a8dff76849a2221e3dce675a",
+        "system.net": "2aea8141b0ecdbdaa97e7b3aae75c948fd0ad39df008559270865c9c99812dbd"
+      }
+    },
+    "usb_peer": {
+      "result": "PASS usb_peer counts=5 ticks=19 loss=1 overflow=1 framing=1 roles=3 reconnect=1",
+      "vectors": {}
+    }
+  },
+  "physical_tested": false,
+  "routed": false,
+  "sha256": {
+    "rtl/audio_interfaces/audio_bridge.v": "4330f35d7cc60ff00e7f00a0ea48174355548de85cbfe9f878201d62bb7fbb44",
+    "rtl/audio_interfaces/serial_audio.v": "5e2eb081207c2d403ce159cd5f3b10191b6744c7bee632d794769cf3eb5b295b",
+    "rtl/betty_link/forwarding/link_path.v": "9967252f0613f368fd784e7ce7fe115b5b49185a71f98a93aa338e5bd648d288",
+    "rtl/betty_link/management/gateway.v": "5ace7d6db2841ea4e9c14b6d03f0b8f37e39389023f38c5a7971a769c8ad998a",
+    "rtl/betty_link/management/line_map.v": "e57f8eed39e4b3c82671780c6c504927cefeca223f5090620118ca5f4ac3e3e2",
+    "rtl/betty_link/management/map_lease.v": "779f1e8bf00d1be119b68356d3f8b7c73ff5cc11f3434912d3944cf935b29ed6",
+    "rtl/betty_link/management/system_group.v": "69eb26689180613c9b4682c5fb70c2d30dbed9483db7f0d368d778b9c1fc1174",
+    "rtl/betty_link/protocol/link_codec.v": "d3bc34ee676edc14f0b7e487406c122d3bc3299101285ea15a9d387971d0ce06",
+    "rtl/core/crc32_byte.v": "760d8f245c4d83fee7b94dd32269cc41d4869bb18370f3092e38a2eda06942b8",
+    "rtl/dsp/analysis/meter_bank.v": "4a46144032bdcf847dc9518cda0f5f44754b5d8a328f999d29f3aab7383f862a",
+    "rtl/dsp/analysis/peak_rms.v": "586665a26d52b05d3fa9d5db0279079c7a7d189979c2c97835710deeb9d9a7ec",
+    "rtl/dsp/arithmetic/round_sat.v": "d99a8812e7662f06b90f71e6d1adf960be3e07fd71f0b747192753f0612a4e9a",
+    "rtl/dsp/dynamics/linked_dynamics.v": "2116b744a26f795c8315174b953b5ce45f91253099e48166d75bda7d65578f17",
+    "rtl/dsp/dynamics/strip_bank.v": "516e2761301df7268391e56626be03adc0f31ecb4b05c20a6ba4391394580a11",
+    "rtl/dsp/dynamics/strip_output.v": "8e0a1eb7d70275518c59dbb1be29502fbc3de73cd33d888f49d91700e82af7ae",
+    "rtl/dsp/filters/filter_dot.v": "d676ef64e3c31c711da84a8b1b03c6c0fa31225356708bebafcd9bc20707e5b4",
+    "rtl/dsp/filters/strip_eq.v": "72c85fbc9e9061b5256d0daa296667fd602dd73cdd38b06dd8410f535117e4f6",
+    "rtl/ethernet/mac_rx.v": "690ebcbc3aa6b7a06944bbac7c41f416b69b27d173d6101d259a1aba0266919e",
+    "rtl/ethernet/mac_tx.v": "c5738a6392cb7f98c3b70e529f6c10a2c4ba6b134bbb7702507854c0fbc04c3d",
+    "rtl/ethernet/pcm_packet.v": "844727694ec6cb0e6a4ed02f2f4cfe9f15f3b2c754a129845d82684e3159f5b3",
+    "rtl/ethernet/playout.v": "9ae61a5bedcc0b01a8f523a454057265349ae18d5efee62f8d797b54f3c36089",
+    "rtl/mixer/bus_mac.v": "9467b891ae9c860c91ae5b96ed56cb29699f18ea236fd4e2b522230581499e28",
+    "rtl/mixer/system_mixer.v": "1326d61818f7267c6e6ab61851f5a139a87edceed4bb0d461b5eb8a36d9a4aa5",
+    "rtl/routing/route_table.v": "e61ac1e8c5d11cbf2a0557a7d026ff90bc8c4b164755b07cb0376f264cfef3e2",
+    "rtl/synchronization/frame_fifo.v": "e8c553434dbb4693409a5a5e27f0e463e95df79d3270953d35478dbb45e17dc5",
+    "rtl/synchronization/link_stamps.v": "f7586e492e541e739e9fdaa490cbcb67883f9e657750d8f8a8aca06b2f88c496",
+    "rtl/synchronization/link_sync.v": "f106007a4f8fac5e56e92155c90f2875058c722495063952f80598a74a8aa9c1",
+    "rtl/top/betty_fabric.v": "6bea202a686b7503159d50e007fdc4e17b29928406f804db826dbecbf5caca21",
+    "rtl/top/betty_network.v": "7f6a013da3f9863648d58a2f97db2b0fcfbb266112cdc29b0bff28d859672f61",
+    "rtl/top/betty_strip.v": "9ba742e45226ff21894de7cbcdfb5e0282698ddf740f33da76ab56625f2c3a18",
+    "rtl/top/betty_system.v": "79cb484eb4529a3821ab43761c11f4bc4eb18a228919b8602574018d01717506",
+    "simulation/group.f": "54ed496350fbdff65a6d0ed8791285a69aff0ad12cded693af49f3ae57c4cfb6",
+    "simulation/integration/tb_serial.v": "93c0c710b70cdd4e0e912e34a1900744aacabc69fbe307c6d31310f0ede4ab7a",
+    "simulation/integration/tb_usb_peer.v": "6b5ef45cd20da48f5ba9f746b73feada848fac4960fab25e6381d0a77275f27f",
+    "simulation/interrupted.f": "0f0191d75127b18fdd20bb7aa8d0685216a48755893eedb8ca908630e01e517a",
+    "simulation/linked.f": "9c100b409dd3fbab3ed8c30a894126c412c2b1246a5e596a5574c22732bd8747",
+    "simulation/models/serial_peer.v": "bee3fe25d08eedc473645c820e302785df6e73eb301be9cdbd4b2ec0397a3134",
+    "simulation/roles.f": "f39d6648c77da58d25f22aadb3cb131696502391978ddad9402cc8d819d7ac43",
+    "simulation/serial.f": "dff21069103f17abdcd463c0550aff4bd1b934ce34605534d2f4b52542e997bf",
+    "simulation/system.f": "0fb3f8be00a696ecf247f032e75c339c9ed01f2fb0d8acf2b6790f301ca60c4b",
+    "simulation/system/tb_group.v": "95b6a1456ba5f46387c6f5c716970c86128f638c49be04216d908c4c49a1e74e",
+    "simulation/system/tb_interrupted.v": "d209b1f027b8c7f2c07f4d3f1e5c026281e4a53ec90021f45207b2b81f6a566e",
+    "simulation/system/tb_linked.v": "94413476f8b99d2b5e4af97f12a7bc873cdf109ad2825e28a246f5e7ddb6468b",
+    "simulation/system/tb_roles.v": "efcde1186dd503974a4e67534aee4b109575507af80f8c7cb728818cbca8d309",
+    "simulation/system/tb_system.v": "df513186e62baf756d6aa73b038809bdf6b9e23bd15cc7cb00e11a25b811e263",
+    "simulation/usb_peer.f": "450d4807fcb11e3e7529aab6977a8938118f81603a056ad5290062a8c2c22aef"
+  }
+}

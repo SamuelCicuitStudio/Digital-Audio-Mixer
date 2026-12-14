@@ -13,7 +13,8 @@ module audio_bridge #(parameter SLOTS=8, LANES=2, I2S=0, INVERT=0, RX_DELAY=1, U
     output wire enabled,
     output wire [3:0] playback_level, capture_level,
     output reg [31:0] sample_count, last_frame_time,
-    output reg [4:0] faults
+    output reg [4:0] faults,
+    output wire [159:0] counts
 );
     localparam W=SLOTS*LANES*24;
     wire boundary,complete,framing,breset,creset;
@@ -47,6 +48,36 @@ module audio_bridge #(parameter SLOTS=8, LANES=2, I2S=0, INVERT=0, RX_DELAY=1, U
         full_in,empty_in,lost_in,starved_in,level_a,playback_level);
     frame_fifo #(W) to_peer(clk,bclk,clear,tx_we && enabled,boundary,tx,queued,
         full_out,empty_out,lost_out,starved_out,capture_level,level_b);
+
+    // One toggle per failed serial transaction. The core clocks at 125 MHz
+    // and each BCLK is <= 50 MHz. Independent event channels must never
+    // be treated as a single synchronous word. Only global reset clears them.
+    wire count_reset;
+    reset_release count_sync(bclk,rst,count_reset);
+    reg [2:0] change;
+    (* ASYNC_REG = "TRUE", SHREG_EXTRACT = "NO" *) reg [2:0] toggle1,toggle2;
+    reg [2:0] seen;
+    always @(posedge bclk or posedge count_reset)
+        if(count_reset) change<=0;
+        else if(!breset)
+            change<=change ^ {framing,complete && full_in,boundary && empty_out};
+    always @(posedge clk) begin
+        if(rst) begin
+            toggle1<=0; toggle2<=0; seen<=0;
+        end else begin
+            toggle1<=change; toggle2<=toggle1; seen<=toggle2;
+        end
+    end
+    wire [4:0] increment={toggle2 ^ seen,enabled && tx_we && full_out,
+                          enabled && tick && empty_in};
+    genvar c;
+    generate for(c=0;c<5;c=c+1) begin: cumulative
+        reg [31:0] total;
+        always @(posedge clk)
+            if(rst) total<=0;
+            else if(increment[c] && !(&total)) total<=total+1'b1;
+        assign counts[32*c+:32]=total;
+    end endgenerate
 
     // Synchronize sticky event levels. Local counters keep running even if
     // a disconnected peer stops BCLK entirely.

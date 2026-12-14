@@ -23,7 +23,7 @@ module serial_peer #(parameter RATE=96000,SLOTS=8,LANES=2,I2S=0,INVERT=0,OFFSET=
     always #4 clk=~clk;
     audio_bridge #(SLOTS,LANES,I2S,INVERT,OFFSET,0) dut(
         clk,rst,bclk,fs,1'b0,1'b1,1'b0,din,dout,tick,we,tx,
-        rx,valid,enabled,pl,cl,count,stamp,faults);
+        rx,valid,enabled,pl,cl,count,stamp,faults,);
     function [23:0] pattern;
         input integer frame,channel;
         begin

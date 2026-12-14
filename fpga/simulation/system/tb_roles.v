@@ -110,7 +110,16 @@ module tb_roles;
         addr=16'h0119; repeat(2) @(negedge clk); if(status!==1) fail;
         addr=16'h0118; repeat(2) @(negedge clk); if(status!==0) fail;
         if(changes!=2 || checks!=1752 || dut.profile[31:24]!==2) fail;
-        $display("PASS roles fs=96000 changes=2 slot_checks=1752 ramp=32 main_stable=1 reset_during_run=0");
+        for(i=0;i<10;i=i+1) begin
+            addr=16+i;
+            repeat(2) @(negedge clk);
+            if(^status===1'bx) fail;
+            if(i<5 && status!==dut.adc_counts[32*i+:32]) fail;
+            if(i>=5 && status!==dut.usb_counts[32*(i-5)+:32]) fail;
+            // Both inputs were empty on their first warm-up tick.
+            if((i==0 || i==5) && status==0) fail;
+        end
+        $display("PASS roles counters=10 fs=96000 changes=2 slot_checks=1752 ramp=32 main_stable=1 reset_during_run=0");
         $finish;
     end
 endmodule

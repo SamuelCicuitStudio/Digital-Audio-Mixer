@@ -10,11 +10,24 @@ module tb_usb_peer;
     wire [3:0] pl,cl;
     wire [31:0] count,stamp;
     wire [4:0] faults;
+    wire [159:0] counts;
+    integer lost_read=0,lost_write=0,no_return=0,no_space=0,malformed=0;
+    always @(posedge bclk)
+        if(!usb.breset) begin
+            if(usb.framing) malformed=malformed+1;
+            if(usb.complete && usb.full_in) no_space=no_space+1;
+            if(usb.boundary && usb.empty_out) no_return=no_return+1;
+        end
+    always @(posedge clk)
+        if(enabled) begin
+            if(tick && pl==0) lost_read=lost_read+1;
+            if(write && cl==8) lost_write=lost_write+1;
+        end
     integer ticks=0,i;
     reg [31:0] previous=0;
     always #4 clk=~clk;
     audio_bridge #(4,1,0,0,1,1) usb(clk,rst,bclk,fs,attach,linked,master,
-        din,dout,tick,write,capture,playback,valid,enabled,pl,cl,count,stamp,faults);
+        din,dout,tick,write,capture,playback,valid,enabled,pl,cl,count,stamp,faults,counts);
     task fail;
         begin
             $display("FAIL usb_peer tick=%d count=%d valid=%b rx=%h levels=%d,%d faults=%b",ticks,count,valid,playback,pl,cl,faults);
@@ -98,7 +111,17 @@ module tb_usb_peer;
         consume(0,0);
         attach=1;
         align; packet(24'h822113); consume(1,24'h822113);
-        $display("PASS usb_peer ticks=%0d loss=1 overflow=1 framing=1 roles=3 reconnect=1",ticks);
+        repeat(8) @(negedge clk);
+        if(counts!=={malformed,no_space,no_return,lost_write,lost_read} ||
+           malformed<1 || no_space<1 || no_return<1 || lost_write<1 || lost_read<1) begin
+            $display("counts %h expected %h",counts,{malformed,no_space,no_return,lost_write,lost_read});
+            fail;
+        end
+        $display("DIAG serial framing=%0d overflow=%0d underflow=%0d core overflow=%0d underflow=%0d",
+            malformed,no_space,no_return,lost_write,lost_read);
+        rst=1; repeat(4) @(negedge clk);
+        if(counts!==0) fail;
+        $display("PASS usb_peer counts=5 ticks=%0d loss=1 overflow=1 framing=1 roles=3 reconnect=1",ticks);
         $finish;
     end
 endmodule
