@@ -29,3 +29,23 @@ python3 experiments/main_pair/check.py build/main-pair build/main-pair/result.js
 ```
 
 Compare the result with the [saved JSON](../../reports/audit/main-pair.json). The pair is outside the system source list and has no physical output assignment.
+
+## Parallel timing experiment
+
+[Simulation fixture](tb_main_pipeline.v) · [Reference check](pipeline.py) · [Results](../../reports/audit/main-pipeline.json)
+
+Can the pair work on a finished stereo sum during the next mixer frame? The fixture observes the unchanged [full-system bench](../../simulation/system/tb_system.v). On a sample tick with a complete mix it accepts the previous Main pair. The processor produces a result after 199 clocks and a separate register captures it on clock 200. The next tick consumes this register only when the data is fresh, the mixer is complete and mute is clear. This costs one extra sample period relative to the original Main handoff. It adds about 20.83, 10.42 or 5.21 µs at 48, 96 or 192 kHz respectively. Analog conversion and other buffers are excluded.
+
+For each rate the original bench ran 20 frames with its 86-term routing transition, USB and Ethernet traffic and its own DAC checks. The observer accepted 19 completed sums, then showed 18 delayed outputs before the original bench stopped for mute. The first two tick observations were silent. The final observation during mute was zero. The two simulations agreed on every observed sample, gain, overload bit, frame order and summary. The integer model independently checked the two channels against the original expected DAC words. Each rate retained the 616-clock mixer peak.
+
+An initial run gave inconsistent summaries under Verilator when reading stimulus loop counters hierarchically. The revised fixture timestamps actual tick edges independently and checks host totals at mute. The runner uses `--public-flat-rw` to retain visibility of the host counters. The verifier requires matching positive frame counts, the intact original PASS signature, complete traces and reference words. It rejects a zero count.
+
+Reproduce after the isolated steps above with the following commands from `fpga/`.
+
+```sh
+python3 tests/vectors/system.py
+bash experiments/main_pair/pipeline.sh
+python3 experiments/main_pair/pipeline.py build/main-pair build/main-pair/parallel.json
+```
+
+This test uses a parallel observation destination. The original serial DAC still carries the original words. The experiment does not prove a modified converter path, recovery after mute, atomic reconfiguration, multi-box partial sums, combined resource use or timing closure. Real integration needs an output validity fence through reset, bypass and group epoch changes. Decide whether the AUX paths also need a matching delay before enabling any output stage.

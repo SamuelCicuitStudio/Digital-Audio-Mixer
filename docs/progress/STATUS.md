@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) · [Handbook](../README.md) · [Roadmap](../ROADMAP.md) · [Development log](SESSION-LOG.md)
 
-**14 December 2026 · [S030S](SESSION-LOG.md#s030s) · FPGA validation and hardware decision**
+**14 December 2026 · [S030T](SESSION-LOG.md#s030t) · FPGA validation and hardware decision**
 
 [![BETTY with one Wi-Fi connection and fixed Main outputs](../../mechanical/fit-view.png)](../../mechanical/README.md)
 
@@ -10,7 +10,7 @@
 
 [Revision T placement](../../fpga/docs/FPGA-RESOURCE-BUDGET.md#map-comparison-of-the-two-integrated-revisions) saves 5,220 LUTs but occupies 82 more slices. An [isolated meter observer](../../fpga/experiments/spectrum/README.md) reproduced 7,168 PCM samples in both simulators. The operator interface still needs a real telemetry service.
 
-[Linked units share one logical Main L/R](../architecture/LINKED-MIXERS.md#one-console-for-the-entire-line). The [isolated output pair](../../fpga/experiments/main_pair/README.md) completed 768 stereo frames at 199 clocks of processing latency in simulation. Integrated group summing and pipeline timing remain open.
+[Linked units share one logical Main L/R](../architecture/LINKED-MIXERS.md#one-console-for-the-entire-line). The [isolated output pair](../../fpga/experiments/main_pair/README.md) completed 768 stereo frames at 199 clocks of processing latency in simulation. A [parallel trial](../../fpga/experiments/main_pair/README.md#parallel-timing-experiment) passed with one extra sample of delay. Integrated group summing, DAC changes and routed timing remain open.
 
 [Try the operator console](../../control-ui/README.md). The offline prototype includes monitor sends across units, a spectrum overlay and a preview of stereo Main processing. [Check the implementation boundary](../../control-ui/FEATURES.md) before specifying firmware or hardware. The [controller platform](../decisions/ADR-005.md) remains open.
 

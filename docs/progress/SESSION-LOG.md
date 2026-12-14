@@ -575,3 +575,9 @@ The [second MAP](../../fpga/docs/FPGA-RESOURCE-BUDGET.md#map-comparison-of-the-t
 [The console](../../control-ui/README.md#try-a-linked-stage) now scrolls across every channel on a single row. One pinned Main L/R controls the group. A System setting assigns the physical pair independently of PC location. Each mic strip has its own guarded 48 V control. Chromium checked a horizontal swipe, multi-touch, 72 input positions, recall, 441 source/PA/PC assignments and 22 landscape sizes.
 
 [An isolated stereo output study](../../fpga/experiments/main_pair/README.md) produced matching words in Icarus and Verilator, including shared gain, independent eight-band filter histories and a bypass ramp. Its 199-clock latency exceeds the 35 clocks remaining in the 192 kHz peak schedule. Group summation, final placement and output alignment remain open. Neither the mono input design nor the running FPGA build was changed.
+
+## S030T
+
+**14 December 2026 — Parallel output timing trial**
+
+The [Main observer](../../fpga/experiments/main_pair/README.md#parallel-timing-experiment) ran alongside the full-system test without changing its DAC signals. Icarus and Verilator agreed on 60 original frames, 57 stereo results, 54 delayed publications and three mute observations. The fixed-point replay passed. The study costs one additional sample tick. [B31](../../fpga/docs/FPGA-ENGINEERING-AUDIT.md#b31) tracks the separate group summation, transport and single-owner problem.

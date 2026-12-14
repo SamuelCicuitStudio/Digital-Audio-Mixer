@@ -367,6 +367,17 @@ The [original admission code](https://github.com/SamuelCicuitStudio/Digital-Audi
 - Effort S · Depends on B10 and a current topology description.
 - Resolved · The [before and after cases](../reports/audit/standalone.json) check the offline calculation. A controller must still supply correct connections and apply the policy before writing a scene. Physical and undeclared feedback remain within B10 and B25.
 
+### B31
+
+**P1 · Group Main · The operator has one master but hardware still sums per unit**
+
+The [linked mixer requirement](../../docs/architecture/LINKED-MIXERS.md#one-console-for-the-entire-line) calls for one stereo master with independent input controls across units. The [mixer](../rtl/mixer/system_mixer.v#L74) schedules fourteen local rows in 184 clocks per pass. Each full stereo input needs up to two terms. Seventy-two panned inputs plus twelve silent rows would cost 156 terms against the limit of 86. LINK carries raw inputs and assigned playback slots. A receiver cannot infer another mixer's processed output from their raw sample and meter values.
+
+- Compare aligned stereo contributions from each box with sending independently processed sources. Allocate headroom before summing, a common frame identifier and clock, a unique owner for final dynamics, and a transport budget for Main-only monitoring. Avoid mixing a source twice during reconfiguration.
+- Exercise asymmetric patches, equal socket numbers, 72 inputs, antiphase, silent boxes, clock loss, missing members, delayed packets, PA failover, PC movement and staggered commits. Require independent inhibition for output reassignment. Check gain and propagation delay against a reference for every output.
+- Effort L · Depends on LINK capacity, the [Main pair](../experiments/main_pair/README.md), scene coordination and routed timing.
+- Missing implementation · The browser verifies a common control model. The stereo experiment verifies arithmetic in isolation. Neither proves a complete group audio path.
+
 ### B30
 
 **P1 · Scene activation · A shared target time cannot ensure that every unit commits**
