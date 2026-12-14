@@ -211,3 +211,20 @@ python3 -m unittest discover -s tests/regression
 ```
 
 The [reader](standalone.py) checks the test inputs, normal system completion, per-tick packet length and 366 audio frame bytes. The 72 bytes of interleaved management traffic contribute to the length. Their content is outside this comparison. The policy check separately declares one input and compares closed and open paths for standalone NETWORK, grouped NETWORK and standalone USB. See the [slot example](../docs/AUDIO-FABRIC.md#capture-paths-after-leaving-a-chain).
+
+### Partial scene delivery
+
+Start from `fpga/` with the current checkout, Python 3.11+, the vector dependencies, Verilator 5.020 with a C++ toolchain, and Icarus Verilog 12.0. Use two new folders. The four-state run exercises six mixer instances over 64 separate resets and can take much longer than the compiled simulation.
+
+```bash
+python3 scripts/prepare.py
+python3 -m unittest discover -s tests/regression
+bash audit/scene_commit.sh build/banks
+bash audit/scene_iverilog.sh build/banks build/banksiv
+python3 audit/scene_commit.py build/banks build/banks-summary.json
+python3 audit/scene_commit.py build/banksiv build/banksiv-summary.json
+python3 audit/scene_negative.py build/banks
+python3 audit/scene_negative.py build/banksiv
+```
+
+The [first run](scene_commit.sh) emits a command stream and records the RTL, fixture, configuration and controller source hashes. The [second](scene_iverilog.sh) checks that manifest before compilation and after comparing the 384 register snapshots byte for byte. The reader also requires one record for each unit in order, the expected generation, sample stamp, flags and no deadline misses. The [controller example](../reference_models/scene_session.py) requires an external inhibit on unconfirmed activation. See [what partial delivery did to the audio](../docs/AUDIO-FABRIC.md#coordinated-scene-changes).

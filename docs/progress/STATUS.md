@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) · [Handbook](../README.md) · [Roadmap](../ROADMAP.md) · [Development log](SESSION-LOG.md)
 
-**14 December 2026 · [S030O](SESSION-LOG.md#s030o) · FPGA validation and hardware decision**
+**14 December 2026 · [S030P](SESSION-LOG.md#s030p) · FPGA validation and hardware decision**
 
 [![BETTY with one Wi-Fi connection and fixed Main outputs](../../mechanical/fit-view.png)](../../mechanical/README.md)
 
@@ -11,6 +11,8 @@
 The [FPGA interface map](../../fpga/board-ui/README.md) links all 36 internal ports to function groups. The v0.1 review baseline covers 187 signal bits. Physical pin assignments remain open. The [schedule experiment](../../fpga/docs/EQ-SCHEDULE-STUDY.md) retained all eight bands and found 24 extra clocks in simulation by collecting the processed samples earlier.
 
 [Every leader and PC position](../../fpga/docs/FPGA-VALIDATION-REPORT.md#every-leader-and-pc-position) passed in 270 stable simulations. The [standalone capture fix](../../fpga/docs/AUDIO-FABRIC.md#capture-paths-after-leaving-a-chain) corrects an offline feedback check for saved LINK blocks. The [Phase 9 board study](../../fpga/docs/PHASE-9-RESULTS.md) is provisional. The board study reserves 112 user positions, or 168 with the optional memory example. Five invalid package assumptions were rejected. [Phase 7 timing](../../fpga/docs/PHASE-7-RESULTS.md) remains open.
+
+[Group scene testing](../../fpga/docs/AUDIO-FABRIC.md#coordinated-scene-changes) confirmed that a missed final command can split the group. The reference controller detects incomplete releases after the fade. Preventing audible disagreement needs independent inhibition.
 
 **Hardware selection remains on hold.** The first full placement failed the internal clock target. The [dashboard](../../fpga/docs/FPGA-VALIDATION-REPORT.md#engineering-dashboard) separates digital simulations from implementation and physical evidence. Follow the [review index](../../fpga/docs/FPGA-ENGINEERING-AUDIT.md#review-index) for measured limits, the [priority list](../../fpga/docs/FPGA-CONCERNS-TRACKER.md) for open findings and the [decision gates](../../fpga/docs/FPGA-DEVELOPMENT-ROADMAP.md#hardware-selection-gate) for release requirements.
 

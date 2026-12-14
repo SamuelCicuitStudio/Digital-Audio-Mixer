@@ -84,3 +84,32 @@ The stored block is independent of cable order. In a line only the serving unit 
 For example, place NETWORK playback 0 on Main L. Declare host monitoring from capture 0 to playback 0 and a cable from Main L to the first input. The loop closes when block 5 is used alone. The [earlier checker](FPGA-ENGINEERING-AUDIT.md#b29) missed that loop. Use `previous=active_scene` for a live change with stable topology. A topology change requires stopping the old session and admitting the new graph.
 
 [Regression evidence](../reports/audit/standalone.json) separates the six-input wire fixture from the twelve individual input checks in the software policy. No physical feedback was generated.
+
+## Coordinated scene changes
+
+**A complete local scene can still be the wrong scene for the group.** A mixer that misses the last command has no reason to leave its current bank. The other boxes can finish their fades, report no missed samples, and disagree with it indefinitely.
+
+Use the [reference sequencer](../reference_models/scene_session.py) for changes on a stable line. It models the controller decision point and produces actual register addresses and values. It assumes an exclusive writer, trusted ordered transport acknowledgements, a verified settled scene on each unit, a common generation, zero deadline misses and a monotonic 64-bit sample count for the session. Preserve the exact active scene separately. The eight-bit generation alone cannot reconstruct its contents. Renew the epoch after controller or FPGA reset, loss of authority, or changes to wiring, membership, direction, rate, gateway or return mapping.
+
+| Controller action | Required observations | Outcome |
+| --- | --- | --- |
+| Stage | Copy the requested rows. Check all boxes with the saved active scene and the same external connections. Verify target lead and a distance below 2³¹ ticks. | Provide peak warnings, target low word at 0002, generation at 0003, begin at 0900 and all jobs at 0901. A rejected graph produces no writes. |
+| Release | Match epoch, ticket, member and every ordered write from each adapter. Check remaining time again. | If any receipt is missing, duplicated, changed, stale or late, discard staging and restart from 0900. Only an approved full set permits 0902. |
+| Check | Wait through the target sample and the following 15 samples. Get a common post-mix snapshot for every unit. | At 0100 require the new generation, complete and configured, with no error, busy or pending flag. Require zero misses at 0101. Only then update the controller’s saved scene. |
+| Recover | Missing status, an inconsistent generation, restart, timeout or lost clock leaves the actual scene uncertain. | Inhibit affected paths independently, invalidate the session and re-establish a known scene. A previous scene can be restored as a new checked transaction after verified success. Blindly writing the old bank after a split can make the problem worse. |
+
+The epoch and ticket exist at the controller and adapters. No register in this experiment authenticates a receipt. The adapter must report delivery from its own observation and maintain order through cancellation. The controller must supply a measured lead time, stable snapshots and a separate watchdog. A stalled audio clock cannot advance its own timeout. Call `invalidate()` on timeout or loss of authority. Returning the offered writes to the model without independent confirmation is suitable only for a simulator assuming reliable staging.
+
+### Missing commit experiment
+
+[Actual register traffic](../audit/scene_commit.v) · [Verilator result](../reports/audit/scene-commit.json) · [Icarus result](../reports/audit/scene-commit-iverilog.json) · [Controller tests](../tests/regression/test_scene_session.py)
+
+Each of six `system_mixer` instances loads one preset into its twelve independent strips and receives the same maximum 86-term scene. The local ADC stimulus on each first input identifies the mixer. They begin at generation 1, sample 0xfffffffc. The controller requests opposite Main L polarity five samples later, across the 32-bit sample wrap. Each receives all 89 shadow writes. The test selectively drops the final commit and checks both Main values, the pending flag, generation and fault status over 22 frames at 651 clocks per frame. It checks the full sixteen-step fade on each recipient. This fixture excludes LINK/NETWORK traffic and physical I/O. The [separate complete-system test](FPGA-VALIDATION-REPORT.md#every-leader-and-pc-position) covers stable connected systems.
+
+| Delivery | Cases | Observed after the scheduled fade | Controller result |
+| --- | ---: | --- | --- |
+| None | 1 | All six remain at generation 1 | Inhibit |
+| Some | 62 | Generation 2 only at recipients | Inhibit |
+| All | 1 | All six at generation 2 | Settled |
+
+Both engines passed 8,448 mixer frame checks each. All 384 snapshots agreed byte for byte. The [negative control](../audit/scene_negative.py) rejected seven separate corruptions of each report, including missing and duplicate acknowledgements. The sequencer accepted only the complete release using 384 post-fade register snapshots. This provides **detection after the fact**. For changes that must never expose a partial split, require an independent means of keeping the affected paths muted until all units agree. No physical inhibition was tested.

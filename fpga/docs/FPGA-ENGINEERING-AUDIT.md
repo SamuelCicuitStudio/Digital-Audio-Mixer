@@ -321,7 +321,7 @@ Confirmed limitation in [static admission](https://github.com/SamuelCicuitStudio
 - Model distinct old and new row dependencies plus common output interpolation, and reject the combined cycle.
 - Verify independent static acceptance, rejection of the live pair, disconnection, legal host handoff and private earlier rows.
 - Effort M · Depends on the supervisor knowing actual wiring and the active preset.
-- Missing validation · The [three transition tests](AUDIO-FABRIC.md#check-the-fade-as-a-separate-graph) pass. Require the live controller to invoke this policy before writes, with B10 covering unknown external connections.
+- Missing validation · The [three transition tests](AUDIO-FABRIC.md#check-the-fade-as-a-separate-graph) pass. The [reference session](../reference_models/scene_session.py) always checks the old and new graphs before offering writes. Actual controller enforcement remains open, with B10 covering unknown external connections.
 
 ### B26
 
@@ -367,6 +367,17 @@ The [original admission code](https://github.com/SamuelCicuitStudio/Digital-Audi
 - Effort S · Depends on B10 and a current topology description.
 - Resolved · The [before and after cases](../reports/audit/standalone.json) check the offline calculation. A controller must still supply correct connections and apply the policy before writing a scene. Physical and undeclared feedback remain within B10 and B25.
 
+### B30
+
+**P1 · Scene activation · A shared target time cannot ensure that every unit commits**
+
+Each [route table](../rtl/routing/route_table.v#L68) can arm a local bank. At the [activation edge](../rtl/routing/route_table.v#L79), a mixer with a pending request switches. A peer that missed its commit has no request and continues the previous scene. In the [six-mixer simulation](../reports/audit/scene-commit.json), 62 nonempty proper subsets of the six command recipients produced mixed generations. All six old generations persisted in the all-lost case. No local deadline fault was necessary. Mismatched routing and polarity can continue after a fade.
+
+- Use a single authority. Validate all old and new paths simultaneously before issuing any stage write. Require every adapter to acknowledge the complete ordered upload before releasing any commits. If simultaneous switching is necessary, keep the affected paths inhibited independently through verification.
+- Exercise each delivery subset, stale approvals, frame and generation wrap, interrupted control, bad readback and recovery. Test a real supervisor and check the physical outputs before releasing inhibit.
+- Effort L · Depends on B02, B10, B25, a bounded command path and independent watchdogs.
+- Confirmed limitation · The [reference session](../reference_models/scene_session.py) detects every incomplete release in the [test](../audit/scene_commit.v). It cannot revoke a delivered commit or drive an independent mute. No atomic multi-box activation guarantee is available.
+
 ## RTL quality on the timing revision
 
 [Source inventory and warning locations](../reports/audit/quality.json) · [Elaboration](../reports/audit/structure-T.json) · [Seven rounding proofs](../reports/audit/round-sat.json) · [Portability and licensing](ASIC-MIGRATION-STRATEGY.md)
@@ -406,7 +417,7 @@ This index links each engineering question to the evidence closest to it. The [i
 | 11 | [Live workload](../reports/audit/line-dsp-T.json) | 616 clocks at the observed peak. The 35-cycle 192 kHz remainder depends on actual 125 MHz operation. |
 | 12 | [Matrix and job limits](AUDIO-FABRIC.md) | 180 source positions, 14 rows and 86 terms per pass. The larger standalone experiment cannot expand those limits. |
 | 13 | [Controller graph tests](../tests/regression/test_control.py) | Validate both transition graphs including declared host and remote returns. [Standalone slot checks](../reports/audit/standalone.json) cover B29. Undeclared acoustic or cable loops remain possible. |
-| 14 | [Interrupted loads](../reports/audit/repairs.json) and [live changes](MONO-INPUTS.md#live-edit-limits) | Scene authorization, coefficient motion and muted direction changes have different preconditions. Verify the supervisor separately. |
+| 14 | [Interrupted loads](../reports/audit/repairs.json) and [live changes](MONO-INPUTS.md#live-edit-limits) | [Partial commits](AUDIO-FABRIC.md#coordinated-scene-changes) can split a line. Scene authorization, coefficient motion and muted direction changes have different preconditions. Verify the supervisor separately. |
 
 ### Transport and synchronization
 
