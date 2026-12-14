@@ -513,3 +513,9 @@ The [61-topic index](../../fpga/docs/FPGA-ENGINEERING-AUDIT.md#review-index) con
 **14 December 2026 — Intermediate repair regression**
 
 ISim and Icarus matched across the [34 benches at checkpoint I](../../fpga/reports/implementation/S028I-regression.json), including the larger NETWORK queue and guarded FLEX transition. All 151 recorded source files were checked against 961d8b9. This is a separate checkpoint before the later bridge, scheduling and timing changes.
+
+## S030J
+
+**14 December 2026 — Timing revision regression**
+
+Icarus and ISim 14.7 agreed on [all 34 benches and 11 saved traces](../../fpga/reports/implementation/S028T-regression.json) for timing revision T. [Source checks](../../fpga/audit/README.md#timing-revision-t) matched 155 files to Git, including two earlier offline policy files. The separate Python regression exercises current policy. This comparison covers functional simulation only.

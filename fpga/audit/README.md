@@ -162,3 +162,25 @@ python3 scripts/full_report.py build/all-isim.log build/all-iverilog.log build/p
 ```
 
 Use an ISE 14.7 environment for the ISim step. If using separate hosts, keep the four run directories named in the logs under the same frozen checkout's `build/` directory when comparing. Transfer status files, individual log files and vector copies unchanged. Do not pool output from different RTL revisions. The report compares PASS records, saved traces and bench vector hashes. It contains no implementation timing or hardware measurements.
+
+### Timing revision T
+
+The [paired timing-revision report](../reports/implementation/S028T-regression.json) has 155 source entries. Its Verilog, file lists, scripts and vector builders match [8461e05](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/tree/8461e05/fpga). The frozen folder also includes the **offline** [scene checker](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/4201bbf/fpga/reference_models/control.py) and [its Python unit test](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/4201bbf/fpga/tests/regression/test_control.py) at 4201bbf, before the crossfade changes. These two files contribute to the archive identity. Neither file drives an HDL bench. Use the current checkout to test the current controller policy.
+
+From `fpga/` in a full Git clone, run the [identity checker](checkpoint.py). This compares raw blobs independent of worktree line endings. For T it also checks every Verilog file, file list, PASS record, bench vector hash and saved trace against the separately exported Icarus run.
+
+```bash
+python3 audit/checkpoint.py I reports/implementation/S028I-regression.json
+python3 audit/checkpoint.py T reports/implementation/S028T-regression.json
+```
+
+For an exact T rerun, create a new scratch directory from the repository root on Linux. This exports the recorded versions into a fresh tree and leaves the active checkout alone.
+
+```bash
+scratch=$(mktemp -d)
+git archive 8461e05 fpga | tar -x -C "$scratch"
+git archive 4201bbf fpga/reference_models/control.py fpga/tests/regression/test_control.py | tar -x -C "$scratch"
+cd "$scratch/fpga"
+```
+
+Use the paired simulator commands above in that scratch tree. Check the resulting `build/paired.json` using the current checkout's script from `fpga/`. An altered `betty_system.v` digest in a disposable report was rejected by this check.
