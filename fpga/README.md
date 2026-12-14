@@ -80,6 +80,21 @@ python fpga/scripts/evidence.py system fpga/build/isim.XXXXXX fpga/build/iverilo
 
 The terminal scripts do not open Project Navigator. One GUI instance is sufficient for inspection. Close an unresponsive instance before reopening. To rebuild the project metadata in a clean checkout without an existing system.xise file, use `xtclsh ../../scripts/project.tcl system` from projects/ise. The compilation list comes from [system.f](simulation/system.f).
 
+### Reusing implementation work
+
+| What changed | Earliest step to repeat |
+| --- | --- |
+| Report detail only | Run TRCE on the completed routed NCD and its matching PCF. |
+| Router effort or router retry, with the same placed design | Restart PAR in a separate directory using `mapped.ncd` and its matching `design.pcf`. Keep the source build intact. |
+| Placement settings | Repeat MAP, PAR and TRCE from the matching NGD and constraint inputs. |
+| Hardware constraints in the UCF | Repeat NGDBuild and subsequent steps. Check whether synthesis assumptions also changed. |
+| Verilog, part or synthesis settings | Start a clean implementation including XST. |
+| Operator scenes, channel names or faders within the existing register contract | No FPGA implementation run required. |
+
+Keep checksums and build inputs with each saved result. An active PAR process can create `routed.ncd` before it finishes routing. Confirm completion in `routed.par` and check the final timing report. An intermediate count in the log cannot resume an in-memory routing iteration.
+
+For a **new** system run on an ISE machine with multiple CPUs, try `bash scripts/ise_parallel.sh 4` after sourcing the same ISE environment. The [optional launcher](scripts/ise_parallel.sh) accepts 2, 3 or 4 online processors. It requests `-mt 2` for MAP and the requested count for PAR. See [ISE UG628, MAP and PAR options](https://docs.amd.com/api/khub/documents/OxIb6JgZldFkcqM0jPOm9A/content#page=119). It leaves the single-CPU command unchanged. Retain `parallel.txt` and `parallel.sha256` alongside the [source manifest](audit/README.md) for that run. Compare elapsed stage times, resources and final slack against the same input revision. Only command construction has been tested with stand-ins. No measured acceleration yet.
+
 ## Inspect the project
 
 The [Phase 1 project](projects/ise/foundations.xise) selects `betty_foundations` for implementation. Use `xtclsh create.tcl foundations` to regenerate it in an empty project directory under the same source tree. Simulate using the scripts to include all generated references.
