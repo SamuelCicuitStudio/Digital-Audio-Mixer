@@ -4,7 +4,7 @@
 
 ## Current priority
 
-Use the [FPGA implementation roadmap](../fpga/docs/FPGA-DEVELOPMENT-ROADMAP.md) before final hardware selection. [Phase 8 · Shared effects feasibility](../fpga/docs/PHASE-8-RESULTS.md). Extract board requirements while the mandatory FPGA timing gate stays open.
+Use the [FPGA implementation roadmap](../fpga/docs/FPGA-DEVELOPMENT-ROADMAP.md) before final hardware selection. [Phase 9 · Board requirements and package checks](../fpga/docs/PHASE-9-RESULTS.md). Keep the hardware decision on hold while verifying revised timing, physical crossings and the controller interfaces.
 
 ## First milestone
 

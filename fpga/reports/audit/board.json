@@ -1,0 +1,264 @@
+{
+  "scope": "Conditional board budget. No pin assignment, memory generator, adapter RTL, board timing or hardware qualification.",
+  "part": "XC7A200T-2FBG484I",
+  "catalog_package_sha256": "27134f8a804a0b872640aa6119501a659f8c54722b1d02514e42286ac6278ef2",
+  "banks": {
+    "16": {
+      "vcco": 1.8,
+      "uses": [
+        {
+          "label": "ADC data, BCLK, FS",
+          "pads": 4,
+          "clock_inputs": 1,
+          "differential_pairs": 0,
+          "strobes": 0
+        },
+        {
+          "label": "DAC data",
+          "pads": 2,
+          "clock_inputs": 0,
+          "differential_pairs": 0,
+          "strobes": 0
+        },
+        {
+          "label": "USB controller data, BCLK, FS",
+          "pads": 6,
+          "clock_inputs": 1,
+          "differential_pairs": 0,
+          "strobes": 0
+        },
+        {
+          "label": "MCU SPI, mute, permit",
+          "pads": 6,
+          "clock_inputs": 0,
+          "differential_pairs": 0,
+          "strobes": 0
+        },
+        {
+          "label": "core clock, tick, lock, sync, oscillator bus",
+          "pads": 6,
+          "clock_inputs": 1,
+          "differential_pairs": 0,
+          "strobes": 0
+        },
+        {
+          "label": "diagnostics",
+          "pads": 4,
+          "clock_inputs": 0,
+          "differential_pairs": 0,
+          "strobes": 0
+        },
+        {
+          "label": "expansion",
+          "pads": 8,
+          "clock_inputs": 0,
+          "differential_pairs": 0,
+          "strobes": 0
+        }
+      ],
+      "pads": 36,
+      "clock_inputs": 3,
+      "differential_pairs": 0,
+      "strobes": 0,
+      "available": 50,
+      "paired_clock_guards": 3,
+      "remaining": 11
+    },
+    "15": {
+      "vcco": 1.8,
+      "uses": [
+        {
+          "label": "NETWORK RGMII and control",
+          "pads": 16,
+          "clock_inputs": 1,
+          "differential_pairs": 0,
+          "strobes": 0
+        },
+        {
+          "label": "LINK A RGMII and control",
+          "pads": 16,
+          "clock_inputs": 1,
+          "differential_pairs": 0,
+          "strobes": 0
+        }
+      ],
+      "pads": 32,
+      "clock_inputs": 2,
+      "differential_pairs": 0,
+      "strobes": 0,
+      "available": 50,
+      "paired_clock_guards": 2,
+      "remaining": 16
+    },
+    "13": {
+      "vcco": 1.8,
+      "uses": [
+        {
+          "label": "LINK B RGMII and control",
+          "pads": 16,
+          "clock_inputs": 1,
+          "differential_pairs": 0,
+          "strobes": 0
+        },
+        {
+          "label": "Linux bidirectional byte and control",
+          "pads": 14,
+          "clock_inputs": 0,
+          "differential_pairs": 0,
+          "strobes": 0
+        }
+      ],
+      "pads": 30,
+      "clock_inputs": 1,
+      "differential_pairs": 0,
+      "strobes": 0,
+      "available": 35,
+      "paired_clock_guards": 1,
+      "remaining": 4
+    },
+    "14": {
+      "vcco": 1.8,
+      "uses": [
+        {
+          "label": "quad SPI data, select and PUDC_B",
+          "pads": 6,
+          "clock_inputs": 0,
+          "differential_pairs": 0,
+          "strobes": 0
+        },
+        {
+          "label": "debug",
+          "pads": 8,
+          "clock_inputs": 0,
+          "differential_pairs": 0,
+          "strobes": 0
+        }
+      ],
+      "pads": 14,
+      "clock_inputs": 0,
+      "differential_pairs": 0,
+      "strobes": 0,
+      "available": 50,
+      "paired_clock_guards": 0,
+      "remaining": 36
+    },
+    "35": {
+      "vcco": 1.5,
+      "uses": [
+        {
+          "label": "DDR DQ DM DQS",
+          "pads": 22,
+          "clock_inputs": 0,
+          "differential_pairs": 2,
+          "strobes": 2
+        },
+        {
+          "label": "VREF",
+          "pads": 2,
+          "clock_inputs": 0,
+          "differential_pairs": 0,
+          "strobes": 0
+        }
+      ],
+      "pads": 24,
+      "clock_inputs": 0,
+      "differential_pairs": 2,
+      "strobes": 2,
+      "available": 50,
+      "paired_clock_guards": 0,
+      "remaining": 26
+    },
+    "34": {
+      "vcco": 1.5,
+      "uses": [
+        {
+          "label": "DDR address, command, control, CK",
+          "pads": 26,
+          "clock_inputs": 0,
+          "differential_pairs": 1,
+          "strobes": 0
+        },
+        {
+          "label": "memory system and delay reference clocks",
+          "pads": 4,
+          "clock_inputs": 2,
+          "differential_pairs": 2,
+          "strobes": 0
+        },
+        {
+          "label": "VREF",
+          "pads": 2,
+          "clock_inputs": 0,
+          "differential_pairs": 0,
+          "strobes": 0
+        }
+      ],
+      "pads": 32,
+      "clock_inputs": 2,
+      "differential_pairs": 3,
+      "strobes": 0,
+      "available": 50,
+      "paired_clock_guards": 0,
+      "remaining": 18
+    }
+  },
+  "pads_without_memory": 112,
+  "pads_with_memory": 168,
+  "remaining_after_clock_pair_guards": 111,
+  "intentional_rejections": [
+    "pad overflow",
+    "clock pair overflow",
+    "configuration or peripheral rail",
+    "memory rail",
+    "strobe lanes"
+  ],
+  "rates": {
+    "48000": {
+      "tdm8_hz": 12288000,
+      "mclk_example_hz": 12288000,
+      "controller_tdm_bytes_per_second_one_way": 3072000,
+      "usb_pcm_bytes_per_second_one_way": 2304000,
+      "usb_peak_bytes": 336,
+      "controller_eight_peak_intervals_bytes_one_way": 2688,
+      "network_bps_one_way": 145152000,
+      "link_payload_bps_one_way": 132480000,
+      "link_with_packet_overhead_bps_one_way": 171648000,
+      "remaining_us_local": 187.5,
+      "remaining_us_remote": 133.333
+    },
+    "96000": {
+      "tdm8_hz": 24576000,
+      "mclk_example_hz": 24576000,
+      "controller_tdm_bytes_per_second_one_way": 6144000,
+      "usb_pcm_bytes_per_second_one_way": 4608000,
+      "usb_peak_bytes": 624,
+      "controller_eight_peak_intervals_bytes_one_way": 4992,
+      "network_bps_one_way": 290304000,
+      "link_payload_bps_one_way": 264960000,
+      "link_with_packet_overhead_bps_one_way": 343296000,
+      "remaining_us_local": 218.75,
+      "remaining_us_remote": 216.667
+    },
+    "192000": {
+      "tdm8_hz": 49152000,
+      "mclk_example_hz": 49152000,
+      "controller_tdm_bytes_per_second_one_way": 12288000,
+      "usb_pcm_bytes_per_second_one_way": 9216000,
+      "usb_peak_bytes": 1200,
+      "controller_eight_peak_intervals_bytes_one_way": 9600,
+      "network_bps_one_way": 580608000,
+      "link_payload_bps_one_way": 529920000,
+      "link_with_packet_overhead_bps_one_way": 686592000,
+      "remaining_us_local": 234.375,
+      "remaining_us_remote": 258.333
+    }
+  },
+  "configuration": {
+    "uncompressed_bits": 77845216,
+    "bytes_per_image": 9730652,
+    "two_images_bytes": 19461304,
+    "example_x4_at_25MHz_seconds": 0.77845216,
+    "generated": false
+  },
+  "jitter_only_120dB_at_20kHz_ps": 7.958
+}

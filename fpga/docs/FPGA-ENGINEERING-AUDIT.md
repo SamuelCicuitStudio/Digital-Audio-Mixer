@@ -178,7 +178,7 @@ Missing implementation at [betty_system.v L61](https://github.com/SamuelCicuitSt
 - Derive interfaces, buffer limits and device ownership before component selection.
 - Use physical traffic and USB traces, clock offsets and real DAWs for qualification.
 - Effort L · Depends on PHY, MCU, host.
-- Open at baseline.
+- Missing implementation · [Phase 9](HARDWARE-REQUIREMENTS.md) budgets DMA, controller reservoirs and clock domains. The physical adapters and host driver remain absent.
 
 ### B13
 
@@ -322,3 +322,14 @@ Confirmed limitation in [static admission](https://github.com/SamuelCicuitStudio
 - Verify independent static acceptance, rejection of the live pair, disconnection, legal host handoff and private earlier rows.
 - Effort M · Depends on the supervisor knowing actual wiring and the active preset.
 - Missing validation · The [three transition tests](AUDIO-FABRIC.md#check-the-fade-as-a-separate-graph) pass. Require the live controller to invoke this policy before writes, with B10 covering unknown external connections.
+
+### B26
+
+**P1 · Board fit · A count of pad sites cannot qualify the board**
+
+The [prototype interface](../rtl/top/betty_system.v#L5) exposes internal control and byte buses. Using auto-placed I/O as a board plan risks incompatible rails, unavailable byte lanes, lost recovery access or insufficient power during boot.
+
+- Validate interface adapters, shared banks, boot, rails and cooling before selection.
+- Run package, memory, clock-region and switching checks with actual adapters. Test startup, interrupted updates, worst activity and thermal corners.
+- Effort L · Depends on B04, B05, B12, selected interface profiles and the board team.
+- Missing validation · [Phase 9](PHASE-9-RESULTS.md) tests reservations and five conflict cases. Real layout, peak current and system timing remain open.

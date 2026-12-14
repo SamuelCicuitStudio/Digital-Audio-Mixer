@@ -1,6 +1,10 @@
 # FPGA development status and validation
 
-**14 December 2026 · S029** · [Reproduce](../README.md) · [Test plan](FPGA-TEST-PLAN.md)
+**14 December 2026 · S030** · [Reproduce](../README.md) · [Test plan](FPGA-TEST-PLAN.md)
+
+## Phase 9 · S030
+
+[Board requirements and package checks](PHASE-9-RESULTS.md). [Calculated I/O and interface budgets](../reports/audit/board.json) agree with the [ISE package inventory](../reports/audit/mig-catalog.json) at the capacity level. Board placement, power, physical timing and approval remain open.
 
 ## Phase 8 · S029
 

@@ -19,6 +19,6 @@ The FPGA programme precedes selection of the remaining electronics. Preserve a w
 
 ## Next work package
 
-See [Phase 8 · Shared effects feasibility](PHASE-8-RESULTS.md) for the last tested scope. Extract board requirements while the mandatory FPGA timing gate stays open.
+See [Phase 9 · Board requirements and package checks](PHASE-9-RESULTS.md) for the last tested scope. Keep the hardware decision on hold while verifying revised timing, physical crossings and the controller interfaces.
 
 Keep rates independent. A 96 kHz result cannot qualify 48 or 192 kHz, a six-unit graph or a physical audio path.

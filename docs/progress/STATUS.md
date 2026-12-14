@@ -2,15 +2,15 @@
 
 [Overview](../../README.md) · [Handbook](../README.md) · [Roadmap](../ROADMAP.md) · [Development log](SESSION-LOG.md)
 
-**14 December 2026 · [S029](SESSION-LOG.md#s029) · Shared effects feasibility**
+**14 December 2026 · [S030](SESSION-LOG.md#s030) · Board requirements and package checks**
 
 [![BETTY with one Wi-Fi connection and fixed Main outputs](../../mechanical/fit-view.png)](../../mechanical/README.md)
 
 ## Current engineering milestone
 
-[Phase 8 · Shared effects feasibility](../../fpga/docs/PHASE-8-RESULTS.md). Three rates, 57 reference trials and nine offline patch checks are recorded. Two simulators agreed on 264 arithmetic jobs. The live mixer still has zero optional effects.
+[Phase 9 · Board requirements and package checks](../../fpga/docs/PHASE-9-RESULTS.md). The board study reserves 112 user positions, or 168 with the optional memory example. Five invalid package assumptions were rejected. [Phase 7 timing](../../fpga/docs/PHASE-7-RESULTS.md) remains open.
 
-Extract board requirements while the mandatory FPGA timing gate stays open. See the [FPGA phase gates](../../fpga/docs/FPGA-DEVELOPMENT-ROADMAP.md). Physical I/O timing and audio performance remain unverified.
+Keep the hardware decision on hold while verifying revised timing, physical crossings and the controller interfaces. See the [FPGA phase gates](../../fpga/docs/FPGA-DEVELOPMENT-ROADMAP.md). Physical I/O timing and audio performance remain unverified.
 
 ## Confirmed scope
 

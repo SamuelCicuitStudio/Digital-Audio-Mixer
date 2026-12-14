@@ -34,6 +34,10 @@ The historical [Phase 2](PHASE-2-RESULTS.md) fixture adds exact stereo frame com
 
 [Phase 8](PHASE-8-RESULTS.md) uses impulse, sine, noise and adaptive trials at three rates, checks routing and dry fallback against an independent series, and replays signed integer jobs through the same dot RTL in two simulators. Reserve full effect timing and resource tests until there is an actual scheduler, routing and history service to test.
 
+## Package checks
+
+[Phase 9](PHASE-9-RESULTS.md) checks paired clock resources and DDR data lanes, reserves multifunction sites, detects five intentionally invalid changes and reproduces the inclusion or omission of memory. Only a subsequent board implementation can test all pin and timing rules.
+
 ## Qualification matrix
 
 | Gate | Stress and fault injection | Required evidence |

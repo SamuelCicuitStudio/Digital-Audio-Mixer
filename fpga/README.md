@@ -4,7 +4,7 @@
 
 **One XC7A200T-2FBG484I per unit** · [Architecture](docs/FPGA-ARCHITECTURE.md) · [Phase gates](docs/FPGA-DEVELOPMENT-ROADMAP.md) · [Validation and current status](docs/FPGA-VALIDATION-REPORT.md)
 
-**Phase 8 · [Shared effects feasibility](docs/PHASE-8-RESULTS.md)**. Three rates, 57 reference trials and nine offline patch checks are recorded. Two simulators agreed on 264 arithmetic jobs. The live mixer still has zero optional effects. Extract board requirements while the mandatory FPGA timing gate stays open.
+**Phase 9 · [Board requirements and package checks](docs/PHASE-9-RESULTS.md)**. The board study reserves 112 user positions, or 168 with the optional memory example. Five invalid package assumptions were rejected. [Phase 7 timing](docs/PHASE-7-RESULTS.md) remains open. Keep the hardware decision on hold while verifying revised timing, physical crossings and the controller interfaces.
 
 [See the controls and limits for each input](docs/FEATURES.md). [Listen to an actual Verilog routing simulation](docs/HEAR-THE-MIXER.md) and reproduce it on a PC.
 

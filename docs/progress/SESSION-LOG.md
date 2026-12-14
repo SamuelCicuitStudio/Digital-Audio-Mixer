@@ -451,3 +451,11 @@ The integrated reference missed the 8 ns core period. The revision changes LINK 
 Kept optional effects separate from the mandatory path. Tested 19 models per rate, dry fallback and insert/send patches, and a signed shared arithmetic engine in Icarus and ISim. An aligned echo cancellation example deteriorated with a single sample of reference error. Published the rejected combinations alongside the viable model budgets. No optional effect is qualified for the product. See the [Phase 8 results](../../fpga/docs/PHASE-8-RESULTS.md).
 
 **Next** — Extract board requirements while the mandatory FPGA timing gate stays open.
+
+## S030
+
+**14 December 2026 — Board requirements and package checks**
+
+Converted measured digital limits into converter, clock, transport and control comparisons. Checked the actual ISE package for capacity and reserved shared functions. Recorded optional DDR capacity, boot image space and datasheet current requirements. The provisional bank study excludes pin assignments, controller generation and release files. See the [Phase 9 results](../../fpga/docs/PHASE-9-RESULTS.md).
+
+**Next** — Keep the hardware decision on hold while verifying revised timing, physical crossings and the controller interfaces.
