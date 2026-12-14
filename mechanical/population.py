@@ -3,7 +3,9 @@
 All mounting shoulders are at Z=0 on the INNER face. Lengths in mm.
 """
 
+import json
 import os
+import subprocess
 from functools import lru_cache
 from pathlib import Path
 
@@ -29,6 +31,8 @@ BOARDS = {
     "USB": (203.5, 217.5, 6, 30, 20.82, 22.42),
     "RF": (203.5, 217.5, 6.5, 29, 67.52, 69.12),
 }
+# Volume above the main PCB for PD, protected VBUS supply and USB lane switch.
+USB_PD = (182, 218, 54, 80, 10.6, 22.6)
 FLEX = (94, 129, 55, 80, 16, 28)
 SUPPLY = (26, 78, 42, 129, 9.6, 39.1)
 ENTRY = (29.75, 74.25, 99, 135.25, 42, 72)
@@ -51,6 +55,22 @@ RELIEFS = {
         (221.3, 223.8, 16.2, 20.5),
     ],
 }
+
+
+@lru_cache(maxsize=1)
+def chassis():
+    """Read the same dimensions and placements used by the drawings."""
+    return json.loads(
+        subprocess.check_output(
+            [
+                "node",
+                "--input-type=module",
+                "-e",
+                "import * as geo from './chassis.mjs'; console.log(JSON.stringify(geo));",
+            ],
+            cwd=HERE.parent / "docs" / "architecture" / "visuals",
+        )
+    )
 
 
 def block(w, h, d, x=0, y=0, z=0, r=0):

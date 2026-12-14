@@ -5,6 +5,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import {
   body,
+  lidMark,
   limits,
   depthZones,
   columns,
@@ -298,8 +299,13 @@ const wall =
   rect(0, 0, D, mm(outerRadius), paint('edge')) +
   rect(0, H - mm(outerRadius), D, mm(outerRadius), paint('edge')) +
   path('M0 ' + H / 2 + 'H' + D, '#080b10', 2.4);
+const markArt = readFileSync(new URL('../../../mechanical/labels/Betty.svg', import.meta.url), 'utf8').match(
+  /<\/title>\s*([\s\S]*?)<\/svg>/,
+)[1];
+const markSize = mm(lidMark.size);
 const lid =
   rect(0, 0, W, D, paint('top')) +
+  g((W - markSize) / 2, (D - markSize) / 2, markArt, markSize / 180) +
   [0, W - mm(outerRadius)].map((x) => rect(x, 0, mm(outerRadius), D, paint('edge'))).join('');
 const core =
     paints +
@@ -336,7 +342,7 @@ draw(
     note(
       62,
       743,
-      'Use Ethernet or Wi-Fi for control and USB-C for the computer. The optional monitor antenna replaces the FLEX cap.',
+      'Ethernet or Wi-Fi for control. USB-C for audio and charging a compatible host. The optional antenna replaces the FLEX cap.',
     ),
   faces,
 );
@@ -366,7 +372,7 @@ draw(
   'Compact mixer   /   Top',
   1500,
   910,
-  'Takachi UCS study, 238 mm wide and 140 mm deep.',
+  'Takachi UCS study, 238 mm wide and 140 mm deep. A recessed silver Betty monogram with three coloured faders faces the front.',
   g(274, 189, lid) +
     vertical(229, 189, D, '140 mm') +
     dim(274, 829, W, '238 mm') +
@@ -375,7 +381,7 @@ draw(
     note(
       62,
       864,
-      'Bare case footprint. Allow additional space for latches, antennas, plugs and cable bends.',
+      `Betty   /   ${lidMark.size} mm artwork centred on the lid   ·   ${lidMark.depth} mm recess   ·   Forming trial pending.`,
     ),
 );
 draw(
@@ -1194,7 +1200,7 @@ draw(
     note(64, 1050, 'Listen through headphones plugged into the belt receiver.', 22) +
     ink(64, 1150, 'Other controls', 24, sea) +
     note(64, 1194, 'Choose the same cue over Ethernet or with a compatible surface.', 22) +
-    note(64, 1234, 'USB-C remains the audio device connection to the computer.', 22) +
+    note(64, 1234, 'USB-C carries audio and can charge a compatible host.', 22) +
     // Pictogram of the operator, with separate phone control and headphone lead.
     g(
       1185,
@@ -1705,7 +1711,7 @@ draw(
       '88.90 − 80 − 3 = 5.90',
       'Allow for the tray, retention and clearance.',
     ) +
-    note(1180, 759, 'All three views use the same scale.', 22) +
+    note(1180, 759, `Betty lid mark   ·   ${lidMark.depth} mm recess proposed.`, 22) +
     rule(862, 1930) +
     ink(124, 921, 'FRONT', 23, sea) +
     ink(1260, 921, 'RIGHT    /    FRONT AT LEFT', 23, sea) +

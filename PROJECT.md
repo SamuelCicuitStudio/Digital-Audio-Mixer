@@ -23,7 +23,7 @@ The following requirements originate from the project discussions. Their numeric
 - Two rows of six Neutrik NCJ6FA-H combo sockets. Choose input or output independently in software for I/O 01–12. Each role accepts either an XLR or a 6.35 mm jack. Use a labelled custom XLR output lead on the numbered sockets. Start with six inputs and six sends. Every position must support mic gain, independent 48 V on microphone inputs and software metering.
 - Two additional dedicated male XLR outputs for MAIN L and MAIN R. A socket set as an input cannot simultaneously drive a send. Keep local timing deterministic.
 - Lightweight enclosure for freestanding and rack use. The [compact mechanical study](docs/decisions/ADR-008.md) uses a tray. Weight, mounting and thermal limits remain open.
-- One USB-C SuperSpeed **device** port per module for multichannel computer audio, with Windows ASIO support. Verify the proposed 96 × 96 mode separately. The PC takes the host role. Direct USB control surfaces are deferred.
+- One USB-C SuperSpeed **device** port per module for multichannel computer audio, with Windows ASIO support. Verify the proposed 96 × 96 mode separately. The PC or compatible phone takes the host role. Add PD charging output on this same connector while the mixer runs on AC. Direct USB control surfaces are deferred.
 - One Gigabit Ethernet control jack and one external antenna for the dual-band hotspot. Reserve space for the removable TX card and antenna. The standard mixer ships without dedicated monitor RF hardware.
 - Dedicated LINK A and LINK B ports connect up to six identical modules including the master. Distributed processors share one control view and one PC audio interface through the master. See the [six-module example](docs/architecture/LINKED-MIXERS.md). Ethernet audio to the PC remains a separate design goal.
 - App status and metering, with a physical volume knob for the mixer’s 6.35 mm stereo TRS Main headphone jack.
@@ -41,7 +41,7 @@ The following requirements originate from the project discussions. Their numeric
 | Software | Computer audio integration, remote control and monitoring | A channel selected in the application corresponds to the labeled physical input and the correct audio stream. |
 | Production and verification | Parts list, fabrication files, assembly and programming instructions, and test records | Each tested unit can be traced to the exact mechanical, electrical and software revisions used to build it. |
 
-The front carries the twelve assignable sockets, Main L/R, PHONES, LEVEL, Ethernet, USB-C device port and both antenna positions. Cover FLEX until the optional transmitter is installed. The [rear panel](docs/architecture/PRODUCT-CONCEPT.md#rear-panel) holds LINK A/B and AC entry with a plastic rocker. Two removable metal handles bring overall width to 278 mm. The [enclosure study](docs/architecture/PRODUCT-CONCEPT.md#freestanding-and-rack-use) uses a 238 × 80 × 140 mm Takachi UCS concept with one module per 2U tray. Verify loaded depth, cooling, panel stiffness and cable access on a physical sample. The [verification plan](docs/validation/TEST-PLAN.md) includes checks for carry weight, mechanical fit and the assembled mixer.
+The [pressed Betty mark](mechanical/README.md#pressed-lid) faces the operator on the upper cover. The front carries the twelve assignable sockets, Main L/R, PHONES, LEVEL, Ethernet, USB-C device port and both antenna positions. Cover FLEX until the optional transmitter is installed. The [rear panel](docs/architecture/PRODUCT-CONCEPT.md#rear-panel) holds LINK A/B and AC entry with a plastic rocker. Two removable metal handles bring overall width to 278 mm. The [enclosure study](docs/architecture/PRODUCT-CONCEPT.md#freestanding-and-rack-use) uses a 238 × 80 × 140 mm Takachi UCS concept with one module per 2U tray. Verify loaded depth, cooling, panel stiffness and cable access on a physical sample. The [verification plan](docs/validation/TEST-PLAN.md) includes checks for carry weight, mechanical fit and the assembled mixer.
 
 ## 3. Architectural concept
 
@@ -59,7 +59,12 @@ flowchart LR
     N -.->|Requested direction| R[Local direction and mute control]
     R -.-> X
     F <-->|Independent capture / playback FIFOs| U[USB 3 device subsystem]
-    U <-->|USB audio + host driver| PC[PC / DAW / ASIO]
+    U <-->|USB audio| PORT[Front USB-C]
+    PORT <-->|Audio streams| PC[PC or phone host]
+    DC[Internal DC supply] --> REG[5 V converter]
+    REG --> PD[USB PD controller and source switch]
+    PD <-->|CC negotiation| PORT
+    PD -->|VBUS when authorised| PORT
     F <-->|Control and Main playback| N[Network / application subsystem]
     N <-->|Ethernet control| LAN[Wired control client]
     F <-->|Audio and timing| L[Wired audio and mixer link]
@@ -87,6 +92,8 @@ A microphone input requires balanced RF/ESD protection, controlled 48 V phantom 
 Investigate synchronous parallel TDM/I2S and a sample-streaming FPGA design for routing, mixing, faders, pan, mute, IIR EQ, causal gate/compression/limiting, meters and independent monitor taps. Keep algorithmic delay (long FIR, look-ahead, FFT effects) explicit and avoid forcing it into the fast path. Use appropriately wide arithmetic, saturation, coefficient smoothing and sample-aligned parameter commits. Resource estimates, RTL synthesis and measured performance will determine the FPGA.
 
 ### USB audio and ASIO
+
+[ADR-004](docs/decisions/ADR-004.md) proposes USB 3.0 audio with a separate USB PD controller. A compatible phone can stay in charge of the audio session and draw power from Betty. Start with class-compliant stereo for ordinary recording and playback. Validate the high-channel-count Windows path separately. The [charging study](docs/research/POWER.md#usb-charging-budget) starts at 5 V and 1.5 A pending measurements.
 
 USB 3.0 means a SuperSpeed **peripheral** connection to the PC, not just a USB-C connector or USB host controller. ASIO is a Windows host-driver API; SuperSpeed alone does not guarantee ASIO support or a low round-trip latency. Evaluate USB Audio Class compatibility, commercial driver licensing or a validated alternative, asynchronous audio clock feedback, bidirectional endpoints, FIFO/DMA behavior, and channel mapping. Compare a dedicated USB bridge against a Linux USB gadget implementation. Keep USB failures isolated from local mixing.
 

@@ -2,11 +2,13 @@
 
 [Mixer overview](../../README.md) · [Handbook](../README.md) · [Roadmap](../ROADMAP.md) · [Development log](SESSION-LOG.md)
 
-**14 December 2026 · Product concept · [S018](SESSION-LOG.md#s018)**
+**14 December 2026 · Product concept · [S019](SESSION-LOG.md#s019)**
 
 [![Case model at the proposed dimensions](../../mechanical/fit-view.png)](../../mechanical/README.md)
 
 ## Betty · BTY-12
+
+The [pressed logo](../../mechanical/lid-view.png) now follows the upper cover in both mixer models. Choose **Lid detail** to see the coloured faders. The 0.60 mm recess awaits a forming trial. In **PCB plan**, purple reserves 36 × 26 × 12 mm for [USB power delivery](../decisions/ADR-004.md) and lane switching. Charge output and simultaneous audio need [V22](../validation/TEST-PLAN.md#v22-usb-audio-and-charging) hardware tests.
 
 The [two labels](../../mechanical/labels/README.md) carry the name **Betty** and the rear credit **Samuel Circuit Studio**. [Print the A4 sticker sheet](../../mechanical/labels/Betty-labels-A4.pdf) or switch Labels on in the viewer. PHONES now uses a full-size 6.35 mm stereo jack on a vertical board. Check the 0.50 mm nominal gap from the jack to the LEVEL carrier and trial the power and identity fields on paper.
 
@@ -28,7 +30,7 @@ One removable FLEX Monitor TX in any supported unit can serve a [group of up to 
 
 ## Mixer layout
 
-The mixer connects to a computer as a **USB-C audio device**. USB host mode and the direct USB control surface are deferred. [LINK A and LINK B](../architecture/LINKED-MIXERS.md) connect adjacent mixers. Each mixer has its own rear switched AC inlet with a plastic rocker.
+The mixer connects to a PC or compatible phone as a **USB-C audio device**. The first proposed charging trial is 5 V at 1.5 A from the internal supply. USB host mode and the direct USB control surface are deferred. [LINK A and LINK B](../architecture/LINKED-MIXERS.md) connect adjacent mixers. Each mixer has its own rear switched AC inlet with a plastic rocker.
 
 The [front panel](../architecture/visuals/02-front.svg) keeps twelve assignable sockets plus fixed Main L/R. Start with six inputs and six sends, then choose either direction and either plug at each position in the [patch planner](../architecture/patch-planner.html). See the [custom lead list](../architecture/PRODUCT-CONCEPT.md#cables-for-the-ncj6fa-h).
 
@@ -45,6 +47,7 @@ Run [T02 and T08](../ROADMAP.md#priority-feasibility-tasks) with a real event pa
 | Socket changeover | Verify [voltage limits](../research/POWER.md#connector-voltage-review), all four XLR/TRS and direction combinations, and isolation during changes. Test [V18](../validation/TEST-PLAN.md#v18-socket-direction). |
 | Mechanical fit | Check body and plug clearance, knob reach, handle loads, side joints, access to both rows, antenna movement, tray restraint and covers under [V11](../validation/TEST-PLAN.md#v11-mixer-fit). |
 | AC power | Have a qualified designer review the [power bay](../research/POWER.md), safety, load budget, EMC and cooling before powered tests. |
+| USB audio and charging | Compare [native stereo and Windows ASIO](../decisions/ADR-004.md#audio-profiles-and-drivers). Test both attachment orders, charge refusal, port faults and simultaneous recording in [V22](../validation/TEST-PLAN.md#v22-usb-audio-and-charging). |
 | Standard release | Verify Wi-Fi, Ethernet and network Main playback without a TX card under [V07, V08 and V19](../validation/TEST-PLAN.md#v19-standard-mixer-with-empty-slot). |
 | Future kit | Evaluate latency, dropout recovery, cue isolation, battery life, clip fit, output protection and radio coexistence under [V16, V20 and V21](../validation/TEST-PLAN.md#flex-monitor-validation). |
 | Linked mixers | Test discovery, channel mapping, one PC interface, physical stability and failure behaviour. |

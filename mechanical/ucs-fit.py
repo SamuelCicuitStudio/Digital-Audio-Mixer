@@ -5,29 +5,17 @@ from __future__ import annotations
 
 import argparse
 import json
-import subprocess
 from collections import Counter
 from pathlib import Path
 
 import cadquery as cq
+import lid
 import population as parts_lib
 from population import block, post
 
 HERE = Path(__file__).resolve().parent
-VIEWS = HERE.parent / "docs" / "architecture" / "visuals"
 VENDOR = HERE / "vendor"
-# Load the same dimensions and placements used by the drawings.
-data = json.loads(
-    subprocess.check_output(
-        [
-            "node",
-            "--input-type=module",
-            "-e",
-            "import * as geo from './chassis.mjs'; console.log(JSON.stringify(geo));",
-        ],
-        cwd=VIEWS,
-    )
-)
+data = parts_lib.chassis()
 body = data["body"]
 antenna_axes = {p["name"]: p for p in data["frontFeatures"]}
 assert antenna_axes["FLEX"]["y"] == antenna_axes["WI-FI"]["y"]
@@ -140,6 +128,7 @@ def add_components(add, vendor):
     add("Volume_carrier", parts_lib.dial_carrier(), parts_lib.TEAL, "boards")
     for name, part, shade in parts_lib.boards():
         add(name, part, shade, "boards")
+    add("USB_PD_reserve", parts_lib.outline(parts_lib.USB_PD), "#8164b5", "boards")
     for name, part, shade in parts_lib.cooling(vendor):
         add(name, part, shade, "fan")
 
@@ -248,7 +237,12 @@ def build(vendor=False):
         slots = [
             t for t in parts_lib.vent_tools() if (t.Center().y > 40) == (key == "upper")
         ]
-        add(key, part.cut(*slots), EDGE, key)
+        part = part.cut(*slots)
+        if key == "upper":
+            part, colors = lid.press(part, body, data["lidMark"])
+            for i, (film, shade) in enumerate(colors):
+                add(f"Betty_fill_{i}", film, shade, key)
+        add(key, part, EDGE, key)
     front = panel(MOUNT)
     base.add(front, name="blank_front", color=cq.Color(0.12, 0.15, 0.18))
     rear = panel(-D + I)
@@ -379,6 +373,11 @@ def write_dxf():
         m.add_text(name, height=2.3, dxfattribs={"layer": "LABEL"}).set_placement(
             (x0 + 1, -165 + d1 - 5)
         )
+    x0, x1, d0, d1, *_ = parts_lib.USB_PD
+    frame(x0, -165 + d0, x1 - x0, d1 - d0, "BOARD_LIMIT")
+    m.add_text(
+        "USB PD reserve", height=2.3, dxfattribs={"layer": "LABEL"}
+    ).set_placement((x0 + 1, -165 + d1 - 5))
     for x in (-10, W + 10):
         frame(x - 10, 1, 20, 78, "HANDLES", 2)
         for y in (8, 72):
@@ -431,6 +430,7 @@ def preview(groups, target, detailed=False):
         ),
         "@DETAIL@": "Supplier assembly" if detailed else "Public study",
         "@CASE@": json.dumps(body),
+        "@DEPTH@": str(data["lidMark"]["depth"]),
         "@TX_OFFSET@": str(TX_OFFSET),
         "@INSET@": str(data["panelInset"]),
         "@ART@": json.dumps(

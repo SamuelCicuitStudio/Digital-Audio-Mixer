@@ -2,7 +2,7 @@
 
 [Product concept](../architecture/PRODUCT-CONCEPT.md#where-the-power-goes) · [Research index](README.md) · [Requirements](../REQUIREMENTS.md) · [Tests](../validation/TEST-PLAN.md)
 
-**14 December 2026 · Preliminary estimate · REQ-AUD-002, REQ-HW-002, REQ-HW-003 and REQ-MECH-002**
+**14 December 2026 · Preliminary estimate · REQ-AUD-002, REQ-HW-002, REQ-HW-003, REQ-USB-005 and REQ-MECH-002**
 
 The [rear panel](../architecture/visuals/03-rear.svg) has a switched IEC C14 inlet. Each mixer gets its own AC lead and internal supply. The computer and mixer links carry no operating-power responsibility. The 24 V figure below is an example **internal** rail. Input range, protection, output rails, continuous rating and peak demand remain open.
 
@@ -42,9 +42,23 @@ For illustration, at **85% assumed** efficiency from the internal 24 V rail to t
 
 Keep phantom off for TRS, XLR line inputs and both output formats. Verify isolation, discharge and tolerance of externally applied phantom on the custom XLR output lead under [V18](../validation/TEST-PLAN.md#v18-socket-direction).
 
+## USB charging budget
+
+The [front USB-C port](../decisions/ADR-004.md) has two independent jobs. The mixer exchanges audio with a host and may also supply a connected load. The host never has to run the mixer. Begin with charging disabled. Trial **5 V at 1.5 A** only after the rest of the system has a measured reserve. Leave higher voltage profiles disabled.
+
+| USB load | To the load | From the internal rail at 90% | Converter loss | Left from 45 W after USB and twelve P48 loads |
+| --- | ---: | ---: | ---: | ---: |
+| Output disabled | 0 W | 0 W | 0 W | 38.22 W |
+| First trial, 5 V × 1.5 A | 7.50 W | 8.33 W | 0.83 W | 29.89 W |
+| Comparison, 5 V × 3 A | 15.00 W | 16.67 W | 1.67 W | 21.55 W |
+
+These estimates use a hypothetical 45 W DC budget, 6.78 W for twelve phantom loads and an assumed 90% conversion efficiency. Divide port watts by 0.90 and subtract that draw and 6.78 W from 45 W. The remainder must cover the entire mixer, including control electronics, switch and cable losses, rail conversion, burst loads, optional TX reserve, temperature derating and design margin. Measure supply and connector temperature, idle draw and converter interference at the preamps. A 3 A switch rating alone cannot justify advertising 15 W.
+
+Set the advertised current from the worst supported simultaneous workload. If margins are inadequate, reduce the proposed profile before attachment or reconsider the supply. Avoid promising extra power during idle periods that may disappear during a show. Verify the response to a load change or port fault in [V22](../validation/TEST-PLAN.md#v22-usb-audio-and-charging).
+
 ## What sets the supply rating
 
-1. For the same show, inventory every [load group](../architecture/PRODUCT-CONCEPT.md#where-the-power-goes). Include the Gigabit control port, both expansion links, dual-band hotspot, empty FLEX slot and its detection circuitry, USB-C device interface, local level control, headphone amplifier and any fan. Compare standalone, linked and master configurations. Record voltage, current under sustained load, startup and peak demand, efficiency and the source for each value. Keep unknowns open.
+1. For the same show, inventory every [load group](../architecture/PRODUCT-CONCEPT.md#where-the-power-goes). Include the Gigabit control port, both expansion links, dual-band hotspot, empty FLEX slot and its detection circuitry, USB-C device interface, PD controller, charging converter and its external load, local level control, headphone amplifier and any fan. Compare standalone, linked and master configurations. Record voltage, current under sustained load, startup and peak demand, efficiency and the source for each value. Keep unknowns open.
 2. Refer each load to the internal supply output once. For a branch, divide its load power by the combined efficiency of the conversion stages feeding it. Sum simultaneous demands without counting intermediate rails twice. Estimate mains input and dissipation separately using the supply efficiency at each load.
 3. Check peak duration, startup behavior, ambient temperature, derating and required margin against candidate supplies. Measure the total with audio, USB and Wi-Fi running together. Compare idle and full load for noise, temperature and output transients.
 4. In [V09 and V11](../validation/TEST-PLAN.md), repeat the checks freestanding and in a populated rack. Use the results for [ADR-007 and ADR-008](../decisions/README.md).

@@ -14,7 +14,7 @@ Active hardware tests are NOT RUN. The standard mixer must pass V19. V16, V20 an
 | V08 | REQ-MON-001/006/008 | With no card, use the [example patch](../architecture/PRODUCT-CONCEPT.md#example-patch-list). Send distinct signals to Main L/R, IN 04 and the band’s wired sends on I/O 07–10. Verify left and right on the 6.35 mm stereo TRS PHONES output. Check PHONES and ordinary phone or PC monitoring reproduce only Main L/R. Turn LEVEL end to end. Measure both headphone channels, check balance and verify no change on the PA, wired sends, network playback or optional cue when fitted. Browse and edit channels, stop network playback and reconnect over Wi-Fi and Ethernet. Verify routing stays correct and wired mixes continue. |
 | V09 | REQ-HW-002/003 | Require qualified review of mains safety, protection and thermal limits before powered tests. Start with no computer connected. Verify clock drift, phase alignment, startup, reset, output mute, input loss and recovery. Log sustained and peak input demand, rail behavior, audio noise and temperature at idle and with simultaneous phantom, audio, USB and network loads. Repeat long runs freestanding and in a populated rack against the [power budget](../research/POWER.md). |
 | V10 | REQ-HW-001 | KiCad ERC/DRC, PCB stackup and review, manufacturing package; compliance and safety scope to be defined. |
-| V11 | REQ-MECH-001/002/003/004/005 | Follow the [2U fit test](#v11-mixer-fit) on the table and in a populated 19-inch rack. Record the measured minimum gaps, obstruction checks, loaded dimensions and carry weight. |
+| V11 | REQ-MECH-001/002/003/004/005/006 | Follow the [2U fit test](#v11-mixer-fit) on the table and in a populated 19-inch rack. Record the measured minimum gaps, obstruction checks, loaded dimensions and carry weight. |
 | V12 | REQ-SYS-001 | Record the enclosure, board, FPGA, firmware and application revisions. Run the [live-show profile](../ROADMAP.md#first-milestone) on that assembly. Trace a labeled input through the application, Main and wired band AUX outputs, USB capture and network Main L/R playback with the slot empty. Compare routing and timing against the agreed profile. |
 | V13 | REQ-SRC-001 | Starting from one public release, locate the editable CAD, KiCad, FPGA and software sources, parts list, build instructions and applicable notices. Rebuild the fabrication outputs and programmable images using the documented tools. Record any missing, inaccessible or incompatible dependency. |
 | V14 | REQ-LINK-001/002 | Feed distinct signals to one, two, three and six units in stages. Connect each LINK B to the next LINK A. Use one USB cable from the master. Verify discovery, targeted gain, shared control, continuity of wired band sends with every slot empty, one ASIO device and simultaneous recording of each [mapped input](../architecture/LINKED-MIXERS.md#group-channel-map). Check control LAN independently. Test PC Ethernet audio separately when a driver and protocol are available. |
@@ -25,6 +25,7 @@ Active hardware tests are NOT RUN. The standard mixer must pass V19. V16, V20 an
 | V19 | REQ-MON-007/008 | [Standard mixer with empty slot](#v19-standard-mixer-with-empty-slot). Check complete operation plus the physical and power reservations. |
 | V20 | REQ-MON-001/002/003/006/007 | **Future kit** · [One cue across the group](#flex-monitor-validation), source selection, link loss and isolation. |
 | V21 | REQ-MON-004/005/007 | **Future kit** · [Wireless performance](#flex-monitor-validation), clock stability, headphone protection, power, RF and compliance. |
+| V22 | REQ-USB-001/002/003/005/006, REQ-HW-003 | [Single-port USB audio and charging](#v22-usb-audio-and-charging). Verify power negotiation, simultaneous streams, fault isolation and compatibility. |
 
 Each result must record test ID, date, operator, hardware/firmware/RTL versions, instrument setup/calibration, configuration and load, expected limit, measured values, raw evidence path, result and anomalies. Use FAIL, PASS, BLOCKED or NOT RUN; do not mark an engineering gate passed on incomplete evidence.
 
@@ -34,6 +35,8 @@ Use the [panel positions and space limits](../decisions/ADR-008.md) and the [pap
 
 | Check | Record and acceptance condition |
 | --- | --- |
+| Pressed lid | Compare a [formed sample](../../mechanical/PACKAGING.md#cover-forming) with the 84 mm artwork, centred at X 119, D 70. Check 0.60 mm displacement on both faces, tool radii, fader gaps, film adhesion, flatness, slide fit and internal clearance. Confirm the mark faces the front. |
+| USB power | Confirm the [36 × 26 × 12 mm reservation](../../mechanical/PACKAGING.md#pcb-placement-limits) above Main, mounting posts, carrier, cable bends and access for both plug orientations. |
 | Chassis | Check 238 × 80 × 140 mm against the chosen UCS case. Record panel thickness, grooves, retainers, side plates and opening offsets. Verify available internal depth and cable exits. |
 | Labels | Print the [Betty overlays](../../mechanical/labels/Betty-labels-A4.pdf) at 100%. Check both scale bars, 232 × 74 mm trim, all openings, grip clearance and readability on the mounted box. Scan the handbook QR. Verify model and serial fields against the app, including in a stack. |
 | Front strip | Compare [candidate parts](../../mechanical/PACKAGING.md#panel-seating) to samples with both antenna positions occupied. Verify SMA nut access, hinge sweep, B-series fixing contact and latch travel. Seat a large USB-C boot and straight and angled 6.35 mm PHONES plugs in turn. Check the Ø11.2 opening, ring nut, terminal clearance and access to the knob with Main R patched. Check knob grip, pointer, shaft retention, carrier and side clearance. |
@@ -61,6 +64,20 @@ The [planner](../architecture/patch-planner.html) exercises the operator’s cho
 1. Inspect the [reservation](../architecture/WIRELESS-MONITORING.md#motherboard-reservation) in each module. Check the covered antenna position, slot clearance, retention and service path with a nonfunctional size model. Document power allowance, clock isolation, shielding and thermal margin separately. No working TX is needed.
 2. With all slots empty, cold boot one mixer, then linked groups through six units. Verify no card dependency, false presence, missing clocks or boot delay waiting for a card. The UI must show no active private radio cue. Confirm the standard configuration contains no dedicated monitor transmitter or antenna.
 3. Exercise analog mixing, wired AUX, Main L/R, PHONES, USB capture and playback, LINK, Wi-Fi and Ethernet simultaneously. Confirm network Main playback and control without a kit. Stop network clients and confirm local mixing continues.
+
+## V22 USB audio and charging
+
+**Planned.** Use [ADR-004](../decisions/ADR-004.md) and the [R08 power budget](../research/POWER.md#usb-charging-budget). Record each host model, OS, audio app, cable data rating, orientation, measured link speed, controller configuration, negotiated roles, VBUS trace, actual current and audio result. Record charge-only, audio-only and simultaneous operation separately.
+
+| Trial | Acceptance evidence |
+| --- | --- |
+| Ordinary PC | Enumerate with charging disabled and with a host that declines PD. Confirm no reverse power. Verify native stereo Main L/R capture, stereo return and default feedback prevention. Test USB 2.0 and SuperSpeed independently. |
+| Compatible phone | With the phone hosting, accept a power swap. Log the phone as data host and power sink. Measure current into the phone while recording and playing known signals. Check channel identity and reported errors across attach, role change and detach. Repeat on a SuperSpeed host to demonstrate simultaneous USB 3.0 audio and charging. |
+| Other partners | Refuse the power swap, reverse the initial attach order, deny a data swap, try a charge-only cable and connect a sink-only load. Verify audio-only or charge-only as appropriate. No USB host service on Betty. Report the actual mode in the app. |
+| Power and noise | After power review, compare disabled, idle and full approved load under simultaneous P48, Wi-Fi, LINK, USB streams and a populated TX slot. Measure rail margin, VBUS, connector temperature, preamp noise and artifacts. Repeat in a rack. Verify current limiting, no backfeed with AC absent and recovery from PD hard reset. |
+| Live show | Under V05/V06 load, exercise reconnects and controlled load changes. Log lost frames, clock excursions and ASIO errors. Require continuous local Main, AUX, PHONES and LINK audio during USB stalls and port faults while the mixer has power. Check normal controlled mute on loss of mixer power. |
+
+Publish only host, cable, current and channel combinations with recorded passing results. Confirm signing, licensing and distribution before listing an ASIO driver as supported.
 
 ## FLEX Monitor validation
 

@@ -28,7 +28,7 @@ The [four-page assembly mock-up](../../docs/architecture/visuals/mockup-a4.pdf) 
 | I/O 01–12 | Permanent numbers match the app. Each combo socket can change direction. |
 | MAIN L / MAIN R | Fixed outputs for the PA, grouped in the lighter column. |
 | WI-FI / FLEX RF | Control hotspot and optional engineer monitor antenna. Standard units cover FLEX RF. |
-| ETHERNET / USB-C PC | Wired control and computer audio device connection. |
+| ETHERNET / USB-C + PD | Ethernet controls the mixer. USB-C carries USB 3.0 audio and offers [charging for compatible loads](../../docs/decisions/ADR-004.md). Output rating awaits tests. |
 | PHONES / LEVEL | Full-size **6.35 mm stereo TRS** for Main L/R. The knob affects only this jack. The ticks provide a visual reference without claiming calibrated gain. |
 | LINK A / LINK B | Chain the previous unit’s B to the next unit’s A. Use front Ethernet for LAN access. |
 | Rear identification | Enter the actual hardware revision and serial number at assembly. Use the serial for the app and service record, independently of the mixer’s position in a chain. |
@@ -43,4 +43,4 @@ Replace the prototype notice only after review of the actual unit. Reserve that 
 
 [build.py](build.py) reads the panel schedule and DXF, generates two editable SVGs with separate artwork and cut groups, then prints and checks the PDF. Use Python with ezdxf, qrcode, Playwright, PyMuPDF, Pillow and zxing-cpp, plus Microsoft Edge. The PDF check measures both scale bars and trim rectangles and decodes the QR at 300 dpi.
 
-Run `python mechanical/labels/build.py` from the repository root with current CAD and CSV files. Run `node docs/architecture/visuals/build.mjs` to propagate the artwork to the illustrations. Rebuild the [3D viewers](../README.md#reproduce-the-study) to embed the labels and printable sheet. The viewer maps the ink onto the exterior surfaces, including during rotation. The mechanical STEP files contain the open panels and hardware. They exclude ink and adhesive thickness.
+Run `python mechanical/labels/build.py` from the repository root with current CAD and CSV files. Run `node docs/architecture/visuals/build.mjs` to propagate the artwork to the illustrations. Rebuild the [3D viewers](../README.md#reproduce-the-study) to embed the labels and printable sheet. The viewer maps the ink onto the exterior surfaces, including during rotation. The mechanical STEP files contain the open panels and hardware. They exclude panel ink and adhesive thickness. The [pressed lid](../README.md#pressed-lid) is part of the cover geometry.

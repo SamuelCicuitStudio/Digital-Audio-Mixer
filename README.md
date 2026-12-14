@@ -28,7 +28,7 @@ Each numbered position uses a [Neutrik NCJ6FA-H](https://www.neutrik.com/en/prod
 
 [![Rear view with LINK A and B and a switched IEC C14 inlet](mechanical/rear-view.png)](docs/architecture/PRODUCT-CONCEPT.md#rear-panel)
 
-Use the **front Ethernet port or Wi-Fi hotspot** for app control and Main L/R monitoring. The front **USB-C** port connects the mixer to a PC as an audio device. The covered **FLEX** position beside Wi-Fi takes a second antenna with the optional engineer kit. The app shows status and meters. **LEVEL** changes only the volume of the **6.35 mm stereo TRS headphone output**.
+Use the **front Ethernet port or Wi-Fi hotspot** for app control and Main L/R monitoring. The front **USB-C + PD** port is designed for USB 3.0 audio and charging a compatible phone over the same cable. Betty runs from its own AC supply. The covered **FLEX** position beside Wi-Fi takes a second antenna with the optional engineer kit. The app shows status and meters. **LEVEL** changes only the volume of the **6.35 mm stereo TRS headphone output**.
 
 The rear has **LINK A/B** for chaining mixers and a switched **IEC C14** inlet with a black plastic rocker. Each unit has its own AC lead and internal supply.
 
@@ -39,6 +39,8 @@ The rear has **LINK A/B** for chaining mixers and a switched **IEC C14** inlet w
 The [compact layout](docs/decisions/ADR-008.md) measures **238 mm wide × 80 mm high × 140 mm deep**. Two metal handles on removable side brackets bring the total width to **278 mm**. Plan for one module per 2U tray in a 19-inch rack. Case fit, cooling and mounting need physical tests.
 
 [![Dimensioned 3D study of the proposed mixer](mechanical/fit-view.png)](mechanical/README.md)
+
+Choose **Lid detail** in the viewer to inspect the [pressed Betty mark](mechanical/lid-view.png). Choose **PCB plan** to see the proposed USB power electronics in purple.
 
 [Download the offline 3D viewer](mechanical/mixer-3d.html) · [Enclosure STEP](mechanical/ucs-case-study.step) · [Mixer STEP](mechanical/mixer-fit.step) · [Three views at one scale](docs/architecture/visuals/29-envelope.svg)
 
@@ -70,6 +72,7 @@ Select one source from the app or a compatible control surface. **One active TX 
 | How do I check the fit before building anything? | [Printable A4 panels](docs/architecture/visuals/mockup-a4.pdf) and [fit checks](docs/architecture/PRODUCT-CONCEPT.md#fit-check) |
 | How would the box get power? | [Power connection](docs/architecture/PRODUCT-CONCEPT.md#where-the-power-goes) and [load estimate](docs/research/POWER.md) |
 | What happens inside the mixer? | [System diagram](PROJECT.md#3-architectural-concept) |
+| Can I charge a phone while recording, and do I need a driver? | [USB power, stereo sound card mode and Windows ASIO](docs/decisions/ADR-004.md) |
 | What happens to live audio if USB or Wi-Fi stalls? | [Audio engine and interface design](docs/architecture/SYSTEM.md) |
 | How much delay might a musician hear? | [Local latency estimate and measurement plan](docs/architecture/LATENCY-BUDGET.md) |
 | Which features are confirmed and which are proposals? | [Product requirements](docs/REQUIREMENTS.md) |

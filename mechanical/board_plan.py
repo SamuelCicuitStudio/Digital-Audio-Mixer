@@ -3,7 +3,17 @@
 
 from pathlib import Path
 
-from population import BOARDS, ENTRY, FAN_BOX, FAN_D, FAN_Y, FLEX, SUPPLY
+from population import (
+    BOARDS,
+    ENTRY,
+    FAN_BOX,
+    FAN_D,
+    FAN_Y,
+    FLEX,
+    SUPPLY,
+    USB_PD,
+    chassis,
+)
 
 HERE = Path(__file__).resolve().parent
 INK, MUTED, BLUE, TEAL, AMBER = "#112e3b", "#446073", "#216291", "#0b756e", "#a04e16"
@@ -13,7 +23,7 @@ def draw():
     out = [
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 1040" width="1560" height="1040" role="img" aria-labelledby="title desc">',
         '<title id="title">Mixer board clearances and left fan position in millimetres</title>',
-        '<desc id="desc">The main board lies below the rear boards. The audio rows have separate carriers. Air goes from the right intake towards the left fan.</desc>',
+        '<desc id="desc">The purple USB PD zone sits above the main board. The lowest part of the lid is under the pressed mark. The audio rows have separate carriers. Air goes from the right intake towards the left fan.</desc>',
         "<style>text{font-family:Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>",
     ]
 
@@ -65,6 +75,8 @@ def draw():
             label(a, b + 23, str(x), 15, MUTED, "middle")
     for d in (4, 136):
         line(*pt(3, d), *pt(235, d), INK, 5)
+    geo = chassis()
+    height = geo["body"]["height"] - geo["body"]["wall"]
     main = BOARDS["Main"]
     top(main, "#d6f0ed", TEAL)
     for key, title in [
@@ -92,15 +104,18 @@ def draw():
     top(FLEX, "#fff1d5", AMBER, 'stroke-dasharray="7 4"')
     label(*pt(111.5, 69), "FLEX", 18, AMBER, "middle")
     label(*pt(111.5, 62), "35 × 25", 16, AMBER, "middle")
+    top(USB_PD, "#e8e0f9", "#614190", 'stroke-dasharray="7 4"')
+    label(*pt(200, 69), "USB PD", 18, "#614190", "middle")
+    label(*pt(200, 62), "36 × 26", 16, "#614190", "middle")
     top(FAN_BOX, "#fae4d1", AMBER)
     label(*pt(12.3, 64), "FAN", 15, AMBER, "middle")
     label(*pt(158, 87), "MAIN    142 × 90 mm", 28, TEAL, "middle")
     line(*pt(203, 49), *pt(38, 49), TEAL, 4)
     for d in (46, 52):
         line(*pt(38, 49), *pt(44, d), TEAL, 4)
-    label(*pt(160, 52), "Air path above supply", 17, TEAL, "middle")
+    label(*pt(155, 52), "Air path above supply", 17, TEAL, "middle")
     label(*pt(39, 57), "Exhaust", 16, AMBER, "middle")
-    label(*pt(214, 49), "Intake", 16, TEAL, "middle")
+    label(*pt(214, 47), "Intake", 16, TEAL, "middle")
     label(
         75,
         851,
@@ -157,7 +172,7 @@ def draw():
             ("FLEX reservation", FLEX[4]),
             ("Data pins", 23.93),
             ("Data carrier", BOARDS["Network"][4]),
-            ("Upper cover", 77.5),
+            ("Under logo", height - geo["lidMark"]["depth"]),
         ]
     ):
         gap = y - main[-1]

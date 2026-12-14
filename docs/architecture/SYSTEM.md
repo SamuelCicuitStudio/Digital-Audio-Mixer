@@ -1,4 +1,4 @@
-# System architecture — proposed v0.3
+# System architecture — proposed v0.4
 
 **Proposed architecture.** Start at the [panel and equipment drawings](PRODUCT-CONCEPT.md), then follow the [internal signal diagram](../../PROJECT.md#3-architectural-concept) and [power distribution](PRODUCT-CONCEPT.md#where-the-power-goes). The [requirements](../REQUIREMENTS.md) track acceptance criteria.
 
@@ -8,7 +8,8 @@
 | Analog inputs | Balanced protection, phantom, low-noise programmable gain, ADC | Audio TDM/I2S, SPI/I2C control | Noise, headroom, group delay, fault protection |
 | Audio engine | Sample-stream processing, routing, mixing, meters, independent monitor and USB taps | Parallel serial audio, register bus, FIFOs | Fixed frame deadlines; local path never waits for external services |
 | Analog outputs | Assigned line sends for wired band monitors and other destinations, separate Main L/R, DAC, reconstruction, balanced drivers and startup/shutdown mute | TDM/I2S | Low group delay, output levels, pop suppression |
-| USB subsystem | One USB-C device to the PC for USB3 audio in both directions and clock feedback | GPIF/parallel, PCIe or other validated link | ASIO support, sustained throughput, independent buffering |
+| [USB audio](../decisions/ADR-004.md) | One USB-C peripheral for PC or phone audio, USB 3.0 duplex streams, stereo fallback and clock feedback | GPIF/parallel, PCIe or other validated link | ASIO support, sustained throughput, independent buffering |
+| [USB power delivery](../decisions/ADR-004.md#role-changes) | Charge a compatible host or load from a dedicated 5 V converter | TPS25751D candidate, CC1/CC2, I²C supervisor, orientation control for the HD3SS3212 switch | Block reverse power. Keep audio independent of charge approval and isolate VBUS faults from the live engine. |
 | Network/application | Wired Ethernet or Wi-Fi hotspot for control, metering, Main L/R playback and optional cue control, optional storage | SPI or MMIO for control; TDM or DMA for audio | Offline operation, permissions, reconnect, no live-path backpressure |
 | [Empty slot on every motherboard](WIRELESS-MONITORING.md#motherboard-reservation) | Reserve space and power for one removable TX card | Stereo I²S from the FPGA plus clock, configuration and supervision | With no card, boot and operate the full standard mixer. Power off for card changes. |
 | [Optional FLEX Monitor](visuals/22-radio.svg) | Route one selected stereo feed to an engineer’s RX across up to six linked modules | FPGA matrix to the fitted card and dedicated antenna | Audio bypasses Linux, Bluetooth and phone playback. Preserve the wired paths through RF faults. |
@@ -34,7 +35,7 @@ B: FPGA + Linux SoC with SuperSpeed device controller. Fewer chips, reuse Linux 
 
 C: Integrated SoC FPGA or another proven USB audio platform. Assess programmable logic capacity, USB controller capabilities and IP/driver ecosystem; no assumption of compatibility.
 
-A USB2-only solution is a comparison baseline, not compliant with the current USB3 direction unless owner explicitly revises the requirement.
+Keep the USB 3.0 peripheral path for the linked multichannel workload. Use USB 2.0 for compatible stereo hosts and cables. Test the [two audio profiles](../decisions/ADR-004.md#audio-profiles-and-drivers) independently.
 
 ## Interface design rules (proposed)
 

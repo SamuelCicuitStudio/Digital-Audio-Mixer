@@ -16,7 +16,7 @@
 
 Start with the [3D case and mixer study](../mechanical/README.md). Review [panel part numbers](../mechanical/PACKAGING.md#panel-selections), [board heights and spacing](../mechanical/board-plan.svg) and the [fan position](../mechanical/PACKAGING.md#fan-position-and-tests). Compare the [dimensioned views](architecture/visuals/29-envelope.svg), [socket contact check](architecture/visuals/30-panel-check.svg) and [four print sheets](architecture/visuals/mockup-a4.pdf) before the [physical fit test](validation/TEST-PLAN.md#v11-mixer-fit).
 
-Compare the [current front](../mechanical/front-view.png) and [rear](../mechanical/rear-view.png). The 238 mm body grows to 278 mm across the handles. See [AC power and clearance](research/POWER.md) before planning the main PCB.
+Compare the [current front](../mechanical/front-view.png), [rear](../mechanical/rear-view.png) and [pressed Betty lid](../mechanical/lid-view.png). The 238 mm body grows to 278 mm across the handles. See [AC power and clearance](research/POWER.md) before planning the main PCB.
 
 ## Standard mixer and optional kit
 
@@ -31,7 +31,7 @@ The links below open short registers. Follow the identifiers across a row to tra
 | Microphone inputs and analog gain | [REQ-AUD-001, 002](REQUIREMENTS.md) | [R02](research/README.md) | [ADR-002](decisions/README.md) | [V01](validation/TEST-PLAN.md) |
 | [Socket direction](architecture/PRODUCT-CONCEPT.md#assign-a-socket), routing and mixes | [REQ-AUD-003–006](REQUIREMENTS.md) | [R02, R04](research/README.md) | [ADR-001, 002, 003](decisions/README.md) | [V02, 18](validation/TEST-PLAN.md) |
 | Conversion, latency and fault isolation | [REQ-LAT-001–003](REQUIREMENTS.md) | [R03, R04, R07](research/README.md) | [ADR-001, 002](decisions/README.md) | [V03, V04](validation/TEST-PLAN.md) |
-| USB audio and Windows ASIO | [REQ-USB-001–004](REQUIREMENTS.md) | [R05](research/README.md) | [ADR-004](decisions/README.md) | [V05, V06](validation/TEST-PLAN.md) |
+| USB 3.0 audio, charging and Windows ASIO | [REQ-USB-001–006](REQUIREMENTS.md) | [R05](research/README.md) · [R08](research/POWER.md#usb-charging-budget) | [ADR-004](decisions/ADR-004.md) | [V05, V06](validation/TEST-PLAN.md) · [V22](validation/TEST-PLAN.md#v22-usb-audio-and-charging) |
 | Ethernet, Wi-Fi and control | [REQ-NET-001–003](REQUIREMENTS.md) | [R06](research/README.md) | [ADR-005](decisions/README.md) | [V07](validation/TEST-PLAN.md) |
 | [Chained mixers and one PC interface](architecture/LINKED-MIXERS.md) | [REQ-LINK-001–003](REQUIREMENTS.md) | [R05, R06, R07, R12](research/README.md) | [ADR-010](decisions/README.md) | [V14, V15](validation/TEST-PLAN.md) |
 | [Main playback and wired band mixes](architecture/visuals/17-listening.svg) | [REQ-MON-001, 006, 008](REQUIREMENTS.md) | [R09](research/README.md) | [ADR-006](decisions/README.md) | [V08](validation/TEST-PLAN.md) |
@@ -39,7 +39,7 @@ The links below open short registers. Follow the identifiers across a row to tra
 | [Optional FLEX Monitor TX and RX](architecture/WIRELESS-MONITORING.md) | [REQ-MON-002–005, 007](REQUIREMENTS.md) | [R13, R14](research/README.md) | [ADR-006, 011, 012](decisions/README.md) | [V16, V20, V21](validation/TEST-PLAN.md) |
 | Direct USB control surfaces (deferred) | [REQ-CTRL-001](REQUIREMENTS.md) | [R09](research/README.md) | [ADR-006](decisions/README.md) | [V17](validation/TEST-PLAN.md) |
 | Power, clocks and circuit boards | [REQ-HW-001–003](REQUIREMENTS.md) | [R07, R08](research/README.md) | [ADR-007](decisions/README.md) | [V09, V10](validation/TEST-PLAN.md) |
-| [Compact chassis and rack tray](decisions/ADR-008.md) | [REQ-MECH-001–005](REQUIREMENTS.md) | [R08, R10](research/README.md) | [ADR-008](decisions/README.md) | [V11](validation/TEST-PLAN.md) |
+| [Compact chassis and rack tray](decisions/ADR-008.md) | [REQ-MECH-001–006](REQUIREMENTS.md) | [R08, R10](research/README.md) | [ADR-008](decisions/README.md) | [V11](validation/TEST-PLAN.md) |
 | Assembled mixer and software integration | [REQ-SYS-001](REQUIREMENTS.md) | [R10, R11](research/README.md) | [ADR-008, 009](decisions/README.md) | [V12](validation/TEST-PLAN.md) |
 | Editable sources and product releases | [REQ-SRC-001](REQUIREMENTS.md) | [R11](research/README.md) | [ADR-009](decisions/README.md) | [V13](validation/TEST-PLAN.md) |
 

@@ -112,7 +112,7 @@ def front(axes):
             text(210.5, 4.35, "WI-FI", 1.98, INK, track=0.06),
             text(225.5, 4.35, "FLEX RF", 1.98, AMBER, track=0.03),
             text(217.5, 48, "ETHERNET", 2.52, AQUA, track=0.13),
-            text(210.5, 51.7, "USB-C  PC", 2.15, INK, track=0.03),
+            text(210.5, 51.7, "USB-C + PD", 2.1, INK, track=0.03),
             text(209.75, 60.15, "PHONES", 2.36, INK, track=0.07),
             text(225.5, 54.1, "LEVEL", 2.42, AQUA, track=0.07),
         ]

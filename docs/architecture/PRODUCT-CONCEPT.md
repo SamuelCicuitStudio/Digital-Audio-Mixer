@@ -76,7 +76,7 @@ The PHONES jack takes the same 6.35 mm plug diameter as the centre of each combo
 | WI-FI | The purple antenna serves the built-in dual-band Wi-Fi hotspot. Connect a phone, tablet or computer to control the mixer. |
 | FLEX | Covered on the standard mixer. With the future kit fitted, this position takes the external RF TX antenna. |
 | ETHERNET | The green Gigabit Ethernet port gives the app a wired control path and Main L/R monitoring. |
-| USB-C | The mixer is a USB 3.0 audio device. The PC is the host for recording and playback. In a chain, connect only the master to the PC. |
+| USB-C + PD | Connect a PC or compatible phone for recording and playback. Betty is the USB 3.0 audio peripheral and can supply charging power on the same cable. In a chain, connect the master for audio. |
 
 ### Rear panel
 
@@ -106,11 +106,17 @@ Only a module fitted with FLEX Monitor TX needs the second, amber antenna. It ca
 
 Each unit must run independently of the computer. The [power study](../research/POWER.md) reserves space for internal conversion. The 24 V rail and 45 W module are sizing examples. A qualified designer must verify the supply, protection, separation, chassis safety and thermal performance. The optional receiver has a separate rechargeable battery and a bottom USB-C charging port.
 
+### Recording while charging
+
+Connect a data-capable cable to **USB-C + PD**. A compatible phone acts as the audio host while drawing power from Betty. The proposed stereo sound card mode sends Main L/R to the recording app. Playback returns on its own muted mixer strip. If the phone declines charging, keep audio available when possible. A charging-only cable cannot carry audio.
+
+Use a SuperSpeed cable and host for the multichannel PC mode. See [USB profiles and drivers](../decisions/ADR-004.md) for the compatibility tests. The [power allowance](../research/POWER.md#usb-charging-budget) starts with a proposed 7.5 W trial. The app should show charging and audio connection separately.
+
 ### Freestanding and rack use
 
 ![Compact mixer secured on a 19-inch tray with open space on either side](visuals/23-rack.svg)
 
-Use the [238 × 80 × 140 mm body](../decisions/ADR-008.md) on a table or secure it on a rack tray. Allow 20 mm at each side and 35 mm forward for the [handle brackets and grips](../../mechanical/PACKAGING.md#handles-and-rack-clearance). The brackets need load testing. Plan **one box per 2U tray**. A six-box stack uses 12U nominally before additional ventilation or supports.
+The [pressed lid mark](../../mechanical/README.md#pressed-lid) reads upright from the front. Use the [238 × 80 × 140 mm body](../decisions/ADR-008.md) on a table or secure it on a rack tray. Allow 20 mm at each side and 35 mm forward for the [handle brackets and grips](../../mechanical/PACKAGING.md#handles-and-rack-clearance). The brackets need load testing. Plan **one box per 2U tray**. A six-box stack uses 12U nominally before additional ventilation or supports.
 
 The S feet raise the body to 83 mm. That leaves 5.9 mm within 2U for the shelf and gaps. Dress leads below the panel. Keep both rows, the Ethernet latch and PHONES LEVEL reachable. A vertical antenna could cross the panel above. Check folded clearance or a separate antenna mount and allow space for both rack covers.
 
@@ -160,7 +166,7 @@ The engineer selects the source in the app or on a compatible surface. The recei
 | I/O 09–10 as outputs | Left and right of a stereo AUX mix on TRS cables to a wired IEM amplifier for a musician |
 | I/O 11–12 as outputs | Two line sends to a stereo zone |
 | MAIN L/R | Left and right PA feeds |
-| USB-C · TO PC | Record and play back through the PC. Use the master’s device port in a group. |
+| USB-C + PD | Record through the master to a PC, or capture Main L/R on a compatible phone while charging it. |
 | ETHERNET and LINK A/B | Wired app control on Ethernet. For a second mixer, patch the first B to the second A. |
 | WI-FI | Connect the tablet to the hotspot for control. The phone can monitor Main L/R over the same network. |
 | AC IN | Allow one AC lead per mixer and access to each rear rocker. |

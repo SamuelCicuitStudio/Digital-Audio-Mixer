@@ -19,6 +19,8 @@ export const body = {
   grooveWidth: 2,
   grooveDepth: 1,
 };
+// Centred 180-unit artwork, displacement of both lid faces and illustrative colour film.
+export const lidMark = { size: 84, depth: 0.6, fill: 0.03 };
 export const outerRadius = body.innerRadius + body.wall;
 export const panelInset = body.grooveOffset + (body.grooveWidth - body.panel) / 2;
 export const analogFit = { halfWidth: 12.8, outer: 12.8, terminal: 16.1, bore: 22, fixing: 3.2, pitch: 19.8 };

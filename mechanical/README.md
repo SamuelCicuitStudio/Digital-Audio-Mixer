@@ -6,11 +6,19 @@
 
 [![CAD study of the mixer with metal handles and dimensions](fit-view.png)](mixer-3d.html)
 
+## Pressed lid
+
+[![Recessed silver Betty mark with teal, blue and amber faders](lid-view.png)](top-view.png)
+
+Choose **Top** for the [full lid](top-view.png) or **Lid detail** for the angled close-up. The letter and three faders are formed into the cover in both mixer STEP files. Toggle **Upper cover** to remove the mark with the metal. **Labels** controls only front and rear ink. The separate catalogue case stays blank.
+
+The [forming model](lid.py) follows [Betty.svg](labels/Betty.svg) in an 84 × 84 mm square centred at X 119, D 70 mm. The proposed displacement is 0.60 mm. A 0.03 mm colour film sits inside the recess. The reverse face projects 0.60 mm inside the case. The outer height stays 80 mm. See [forming limits](PACKAGING.md#cover-forming) before quoting tooling.
+
 ## Inspect the model
 
 Choose **Labels** to see or hide the artwork on both faces. Download the [two Betty stickers on A4](labels/Betty-labels-A4.pdf) here or from either offline viewer. [Fit and identification notes](labels/README.md) explain the serial, hardware revision and prototype power fields.
 
-Start with the [part numbers and placement limits](PACKAGING.md). Choose **Front** and select **FLEX socket** to compare the [standard panel](front-view.png) with the [two-socket version](kit-view.png). This option shows the second connector only. The STEP assembly keeps the standard cap. Choose **Inside**, **PCB plan** or **Fan** to remove the upper cover in the viewer. Toggle **Panels** to inspect seating. The [detailed build](#reproduce-the-study) substitutes supplier CAD for the front and rear Neutrik sockets, full-size stereo headphone jack, level control and fan.
+Start with the [part numbers and placement limits](PACKAGING.md). Choose **Front** and select **FLEX socket** to compare the [standard panel](front-view.png) with the [two-socket version](kit-view.png). This option shows the second connector only. The STEP assembly keeps the standard cap. Choose **Inside**, **PCB plan** or **Fan** to remove the upper cover in the viewer. In **PCB plan**, purple marks the [USB PD space](PACKAGING.md#pcb-placement-limits) above Main. Toggle **Panels** to inspect seating. The [detailed build](#reproduce-the-study) substitutes supplier CAD for the front and rear Neutrik sockets, full-size stereo headphone jack, level control and fan.
 
 [![Board and fan layout](board-plan.svg)](PACKAGING.md#pcb-placement-limits)
 

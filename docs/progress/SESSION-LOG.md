@@ -229,3 +229,13 @@ Changed the mixer PHONES connector to 6.35 mm stereo TRS. A Neutrik NRJ6HF on a 
 **14 December 2026 — Betty on GitHub**
 
 Placed the [Betty banner](../../mechanical/labels/Betty-banner.png) at the top of the [repository README](../../README.md). It uses the faceplate emblem and lettering on a dark background. The [label generator](../../mechanical/labels/build.py) exports the banner alongside the panel artwork. The physical fit checks from [S017](#s017) remain open.
+
+## S019
+
+**14 December 2026 — Formed Betty lid and shared USB-C port**
+
+Recessed the three-fader mark in the upper cover of both mixer assemblies. Added the Lid detail view and a purple power delivery reservation on Main. Reimported the blank case and both mixers. The logo probes confirmed 0.60 mm displacement on both metal faces. All 57 panel references matched the DXF. The known [panel contacts](../../mechanical/README.md#connector-checks) still need review.
+
+Updated the front USB-C + PD legend, label sheet and illustrations. Checked QR decoding, print scales, viewer controls and both local downloads. [ADR-004](../decisions/ADR-004.md) proposes the TPS25751D, SuperSpeed lane switching, class-compliant stereo and a separate Windows ASIO evaluation.
+
+**Next check** — Request a forming assessment, measure the [supply margin](../research/POWER.md#usb-charging-budget) and run [V22](../validation/TEST-PLAN.md#v22-usb-audio-and-charging) on evaluation hardware. PD charging, USB firmware and driver performance remain unverified.

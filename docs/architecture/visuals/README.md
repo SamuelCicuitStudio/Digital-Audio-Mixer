@@ -18,7 +18,7 @@
 | [Rear](03-rear.svg) | LINK A and B plus switched C14 AC entry |
 | [Standard and optional kit](27-flex.svg) | Empty slot, card appearance and insertion, antenna access and installed TX |
 | [Radio paths](22-radio.svg) · [One card across six mixers](28-linked-cue.svg) | The optional card sends a single stereo cue to the engineer. Phone monitoring stays on Main L/R. |
-| [Top](04-enclosure.svg) · [Both sides](05-side.svg) | Plain stock lid and unvented walls |
+| [Top](04-enclosure.svg) · [Both sides](05-side.svg) | [Recessed Betty mark](../../../mechanical/lid-view.png) and stock side profiles before vent cuts |
 | [Connector key](06-connectors.svg) · [Dimensions](07-dimensions.svg) | [XLR or jack in either direction](../PRODUCT-CONCEPT.md#cables-for-the-ncj6fa-h), plug spacing and labels |
 | [Rack installation](23-rack.svg) | One compact module per 2U tray |
 | [Maximum stack](16-stack.svg) · [Physical totals](25-scale.svg) | Six modules including master, five jumpers and one USB device |

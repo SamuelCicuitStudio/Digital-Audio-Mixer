@@ -44,6 +44,12 @@ Use the [panel schedule](../docs/architecture/visuals/panel-centres.csv) for ext
 - **Hold machining.** At nominal seating the B-series model intersects the panel near the fixings by up to 0.611 mm. The D-series sample clears in CAD. Compare the [front fixing contacts](README.md#connector-checks). Inspect the physical features, compression, screw heads and grounding hardware before changing holes. Keep the case blank and grooves provisional.
 - The rear C14 module sits at X 186, Y 23. The 44.5 × 30 flange surrounds a trial 42 × 27.5 opening. Check the drawing, wall thickness, retention, access to the rocker and room for the C13 cable end. Leave both LINK latches accessible.
 
+## Cover forming
+
+The [lid mark](lid-view.png) has a 0.60 mm nominal recess on the 2.5 mm top wall. In the CAD frame the unformed exterior is at Y 80.0 and the inner face at Y 77.5. Within the mark these move to Y 79.4 and Y 76.9. The thin colour fill ends at Y 79.43. The STEP uses square transitions to check space. A real pressing needs tool radii and material flow.
+
+Ask the enclosure supplier to assess forming on the actual extrusion before finishing. Trial the narrow 2.8 mm rails, roughly 0.93 mm gaps at the fader caps, springback, finish adhesion, panel grooves and lid flatness. Confirm assembly over connectors and harnesses with the cover on. Keep the blank catalogue STEP separate from the formed mixer.
+
 ## Handles and rack clearance
 
 Use two removable 20 mm side brackets so the bar centres sit 10 mm outside the body. Each bracket has two M4 mounting positions, 8 and 72 mm down from the top. The bracket extends to a depth of 32 mm along the side, stopping ahead of the vents. The brackets add 40 mm overall. The two grips alone add about 86 g before fasteners and brackets.
@@ -69,6 +75,8 @@ Use the front lower-left corner for X right and Y up. D runs back from the front
 | Wi-Fi | 14 × 22.5 | 203.5–217.5 | 6.5–29 | 67.52–69.12 |
 | LEVEL, vertical | 13.5 × 1.6 | 218.75–232.25 | 12.644–14.244 | 6.5–24.5 |
 
+The purple **USB PD** block reserves **36 × 26 × 12 mm** on Main, X 182–218, D 54–80, Y 10.6–22.6 mm. It touches the PCB top and clears the trial support at X 223, D 45. It represents a zone for the proposed [TPS25751D, protected 5 V supply and HD3SS3212](../docs/decisions/ADR-004.md#proposed-hardware). Keep the 14 × 24 mm USB-C carrier for the receptacle and local protection. Check the 24 mm depth gap between carrier and zone with a real interconnect. Route length, signal integrity, component fit and cooling remain open.
+
 The main PCB starts 2 mm behind the audio boards. Its right edge has 4.5 mm of nominal space. Its underside is 6.5 mm above the floor. Trial post centres are at X 91 and 223, D 45 and 125. The dial carrier approaches the nominal right boundary within 0.25 mm. Check groove intrusion, side joints, tolerances and retention in a real shell. Consolidate these boards only after confirming the relative heights.
 
 **AC packaging remains provisional.** The supply occupies X 26–78, D 42–129, Y 9.6–39.1. The inlet and termination reserve spans X 29.75–74.25, D 99–135.25, Y 42–72. The 2.9 mm vertical gap and 5 mm gap between PCB outlines are geometric results only. No electrical clearance, insulation system, service access or airflow has been approved. Have a qualified power designer review the entire assembly before any powered prototype. Revise the case or board layout if separation or cooling requires more space.
@@ -77,7 +85,7 @@ The [NRJ6HF drawing](https://www.neutrik.com/media/8566/download/st-nrj6hf.PDF?v
 
 Rotating the jack 90° places its pins toward the right wall. The vertical PHONES board stands 16.2 mm high. Its carrier openings are reliefs for a fit check. Moving the LEVEL assembly 0.60 mm toward the front cleared the middle pins. The supplier jack has 0.50 mm minimum clearance to the LEVEL board, 1.10 mm to the potentiometer and 0.75 mm of vertical space to the USB board. The control itself clears the sample panel by about 0.24 mm. Check solder, board bow, alignment and shaft movement on a sample before committing these dimensions.
 
-**Component height depends on position.** LINK pins at Y 23.93 leave 13.33 mm above the main PCB. With a proposed 3 mm allowance that leaves 10.33 mm under those pins. Reserve X 94–129, D 55–80, Y 16–28 for FLEX. Only 5.4 mm remains below it. Check the socket, removal path and route to the front antenna. The 66.9 mm to the upper cover is a geometric ceiling in unoccupied areas.
+**Component height depends on position.** LINK pins at Y 23.93 leave 13.33 mm above the main PCB. With a proposed 3 mm allowance that leaves 10.33 mm under those pins. Reserve X 94–129, D 55–80, Y 16–28 for FLEX. Only 5.4 mm remains below it. Check the socket, removal path and route to the front antenna. From the top of Main, the bare lid leaves 66.90 mm of height in unoccupied areas. Under the recessed Betty mark this decreases to **66.30 mm** before allowances.
 
 Check the two audio row boards as a pair. There is 5.70 mm between the opposing board faces, with a minimum **1.80 mm between bare pin tips**. Solder, insulation, connector tolerances and board bow must fit that gap. Check the small offsets between the nominal board planes and the supplier foot geometry. Use sample fixtures before assigning footprints or fixing the row pitch.
 

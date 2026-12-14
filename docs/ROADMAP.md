@@ -37,7 +37,7 @@ This milestone is complete when one reviewed profile identifies the required min
 - T01 — Completed the [repository review](progress/SESSION-LOG.md#s001) against the published concept.
 - T02 — Use the [patch planner](architecture/patch-planner.html) for the 6/6 starting map and a mixed-row show. Review the [changeover procedure](architecture/PRODUCT-CONCEPT.md#assign-a-socket) and verify one physical position in both directions on both plug types under V18 before duplicating it. Record the [first operating profile](#first-milestone).
 - T03 — Collect ADC and DAC filter and serial timing data from manufacturers. Calculate local latency across rates and modes.
-- T04 — Compare a dedicated SuperSpeed USB peripheral with a Linux USB gadget. Check driver compatibility, licensing and isochronous endpoint limits.
+- T04 — Compare a dedicated SuperSpeed USB peripheral with a Linux USB gadget. Check native stereo, ASIO licensing and isochronous endpoint limits. Evaluate the [single USB-C port](decisions/ADR-004.md) for simultaneous charging and audio. Verify [power margin](research/POWER.md#usb-charging-budget), both cable orientations and PD role refusal under [V22](validation/TEST-PLAN.md#v22-usb-audio-and-charging).
 - T05 — Derive FPGA operations per frame, data rates, deadlines, numeric precision, memory and pin needs under worst-case load.
 - T06 — Check wired Ethernet control, hotspot access and network Main L/R playback while USB-C streams to the PC. Run the [empty-slot tests](validation/TEST-PLAN.md#v19-standard-mixer-with-empty-slot) without the optional kit.
 - T07 — Complete the [power budget and supply comparison](research/POWER.md). Review clocks, reset behavior, failure handling and the physical separation of analog and digital circuits.

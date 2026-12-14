@@ -28,7 +28,8 @@ for filename in models:
             rows = list(csv.DictReader(src))
         expected = sum(int(r["solids"]) for r in rows)
         by_name = {r["name"]: r for r in rows}
-        for name, dims in population.BOARDS.items():
+        limits = dict(population.BOARDS, USB_PD_reserve=population.USB_PD)
+        for name, dims in limits.items():
             assert [
                 float(by_name[name][k])
                 for k in ("x_min", "x_max", "d_min", "d_max", "y_min", "y_max")
@@ -54,6 +55,33 @@ for filename in models:
     shape = cq.importers.importStep(str(filename)).val()
     assert len(shape.Solids()) == expected, (filename, len(shape.Solids()), expected)
     assert shape.isValid(), filename
+    # Probe through the letter and the three fader caps on the imported STEP.
+    # The catalogue study retains both original surfaces.
+    lid = next(
+        s for s in shape.Solids() if s.BoundingBox().xlen > 237 and s.Center().y > 40
+    )
+    mark = geo["data"]["lidMark"]
+    press_depth = 0 if is_case else mark["depth"]
+    for u, v in [(90, 12), (31, 101), (65, 85), (99, 69), (2, 2)]:
+        x = geo["W"] / 2 + (u - 90) * mark["size"] / 180
+        z = -geo["D"] / 2 + (v - 90) * mark["size"] / 180
+        floor = geo["H"] - (0 if u == 2 else press_depth)
+        inner = floor - geo["T"]
+        for y, inside in (
+            (floor + 0.01, False),
+            (floor - 0.01, True),
+            (inner + 0.01, True),
+            (inner - 0.01, False),
+        ):
+            assert lid.isInside((x, y, z)) == inside, (filename, x, y, z)
+    if not is_case:
+        fills = [r for r in rows if r["name"].startswith("Betty_fill_")]
+        assert len(fills) == 10
+        assert all(
+            r["group"] == "upper"
+            and abs(float(r["y_max"]) - (geo["H"] - press_depth + mark["fill"])) < 1e-5
+            for r in fills
+        )
     b = shape.BoundingBox()
     bounds = [
         round(getattr(b, n), 3)
