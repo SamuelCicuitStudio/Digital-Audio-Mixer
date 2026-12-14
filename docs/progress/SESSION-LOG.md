@@ -339,3 +339,11 @@ Updated the integrated build to twelve mono strips. Each has eight movable param
 Icarus checked 3,456 input samples across three rates with twelve live changes. The [numerical results](../../fpga/docs/MONO-INPUTS.md#numerical-checks) flag a narrow bass filter at 192 kHz above the 0.05 dB target. This is a design study. The complete ISim comparison and ISE 14.7 timing run for this revision are still in progress.
 
 **Next** — Verify the integrated mono configuration and extract actual implementation limits.
+
+## S027D
+
+**14 December 2026 — Channel feature inventory and first integrated mono synthesis**
+
+Published an [operator-facing inventory](../../fpga/docs/FEATURES.md) separating controls per input, shared resources and external work. XST synthesized all twelve eight-band input strips in the complete system. The [estimate](../../fpga/docs/FPGA-RESOURCE-BUDGET.md#s027d--twelve-independent-input-strips) is 78.9% of LUTs and 32.2% of DSP slices. Preserve the eight-band profile while checking placement pressure. Compared the build manifest against the actual synthesis inputs.
+
+**Next** — Record mapping, routing, timing and both complete simulation runs for this revision.

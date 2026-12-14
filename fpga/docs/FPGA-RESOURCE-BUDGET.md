@@ -37,3 +37,11 @@ Exercise 192 candidate source streams, six biquads each at five products per sec
 | 192 kHz | 150 MHz | 781 / 782 | 624 | 20 |
 
 At 125 MHz and 96 kHz, 15,625 ticks span 12 nominal audio frames. Eleven intervals have 1,302 cycles and one has 1,303. Use the short interval for admission and subtract further tolerance for asynchronous clocks. Re-evaluate at each rate. The script writes `build/budget.csv`. Validate inferred multiplier sharing, RAM conflicts and actual critical paths before committing to any simultaneous channel count.
+
+## S027D · Twelve independent input strips
+
+The [XST review](../reports/implementation/S027D-xst.json) covers `betty_system` including the [eight-band strips](FEATURES.md), mixer, group, network and serial audio. It reports 106,215 LUTs (78.9%), 68,737 flip-flops (25.5%), 238 DSP48E1s (32.2%), 39 block RAM/FIFO tiles and four global buffers. The 187 test ports include parallel control and byte interfaces. The LUT count exceeds the planning level by 11,995. Of those total LUTs, 18,555 implement storage. Investigate duplicated sample history and buffering before reducing the EQ count. The filter arithmetic already executes one section at a time.
+
+Pre-route timing was estimated at 6.470 ns on a dynamics path. Only the placed and routed report establishes actual internal slack. XST reported zero errors and 4,009 warnings. Most concern trimmed or unconnected nodes and constant inputs. Review truncation in gain interpolation, bounded counters, unused test signals and the KEEP conflict in reset release before board implementation. Check reset synchronizer placement on the final netlist.
+
+To reproduce this estimate after running the system target, use `python fpga/scripts/synthesis_review.py fpga/build/system.XXXXXX fpga/build/xst-summary.json` from the root. Match the source hashes to the synthesis inputs. This exporter checks the project list and reports all warning categories separately from routing.

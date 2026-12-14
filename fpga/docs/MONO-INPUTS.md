@@ -1,6 +1,6 @@
 # BETTY · Eight EQ points per input
 
-[Interactive EQ](../../docs/architecture/channel-eq.html) · [Signal path](INTEGRATION-INTERFACE.md) · [Controller example](../reference_models/floating_point/mono.py) · [Twelve-channel test](../simulation/system/tb_mono.v)
+[All input features](FEATURES.md) · [Interactive EQ](../../docs/architecture/channel-eq.html) · [Signal path](INTEGRATION-INTERFACE.md) · [Controller example](../reference_models/floating_point/mono.py) · [Twelve-channel test](../simulation/system/tb_mono.v)
 
 **Current design** · One mono strip for each of the twelve FLEX positions. A position configured for output has no input signal. The largest input profile offers 96 independent bell sections per box. The fixed Main L/R buses and panning remain stereo. The former paired input strip is retained in the [Phase 2 experiments](PHASE-2-RESULTS.md).
 

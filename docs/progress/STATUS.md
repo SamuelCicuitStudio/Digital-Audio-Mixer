@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) · [Handbook](../README.md) · [Roadmap](../ROADMAP.md) · [Development log](SESSION-LOG.md)
 
-**14 December 2026 · [S027C](SESSION-LOG.md#s027c) · Independent input EQ**
+**14 December 2026 · [S027D](SESSION-LOG.md#s027d) · Integrated mono synthesis**
 
 [![BETTY with one Wi-Fi connection and fixed Main outputs](../../mechanical/fit-view.png)](../../mechanical/README.md)
 
@@ -14,7 +14,7 @@ The [integrated system](../../fpga/docs/INTEGRATION-INTERFACE.md) is under test.
 
 [Hear the mixer](../../fpga/docs/HEAR-THE-MIXER.md) in a 3.2-second stereo routing demo. Icarus rendered 153,600 sample pairs and an independent reference matched every one. This is an offline simulation.
 
-[Try the offline graph](../architecture/channel-eq.html) or read the [independent mono design](../../fpga/docs/MONO-INPUTS.md). Eight draggable EQ bands per input are under test. Current hardware capacity is unconfirmed.
+[Try the offline graph](../architecture/channel-eq.html) or read the [independent mono design](../../fpga/docs/MONO-INPUTS.md). [XST estimates](../../fpga/reports/implementation/S027D-xst.json) for all twelve independent eight-band strips and the integrated system exceed the preliminary LUT guideline. Mapping and routed timing remain open. See [controls per input](../../fpga/docs/FEATURES.md).
 
 ## Confirmed scope
 
