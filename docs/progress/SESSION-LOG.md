@@ -443,3 +443,11 @@ The [integrated NETWORK profile](../../fpga/docs/FPGA-INTERFACES.md#computer-aud
 The integrated reference missed the 8 ns core period. The revision changes LINK history access, strip control storage, gain calculation scheduling and network memory writes. All 34 Icarus benches passed. Verilator and Icarus also checked the new history path and six-mixer case. Yosys maps 9,476 fewer LUTs and 4,641 more flip-flops. A fresh ISE route is required to assess timing. See the [Phase 7 results](../../fpga/docs/PHASE-7-RESULTS.md).
 
 **Next** — Keep hardware selection on hold until the revised implementation, clock crossings and external timing are verified.
+
+## S029
+
+**14 December 2026 — Shared effects feasibility**
+
+Kept optional effects separate from the mandatory path. Tested 19 models per rate, dry fallback and insert/send patches, and a signed shared arithmetic engine in Icarus and ISim. An aligned echo cancellation example deteriorated with a single sample of reference error. Published the rejected combinations alongside the viable model budgets. No optional effect is qualified for the product. See the [Phase 8 results](../../fpga/docs/PHASE-8-RESULTS.md).
+
+**Next** — Extract board requirements while the mandatory FPGA timing gate stays open.

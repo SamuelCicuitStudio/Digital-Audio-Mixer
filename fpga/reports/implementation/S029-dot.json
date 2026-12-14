@@ -1,0 +1,19 @@
+{
+  "scope": "Isolated signed dot engine, no scheduler, history RAM or effect chain. No I/O cells, placement or routing.",
+  "result": "PASS shared_dot jobs=264 clocks=19174 tail=3 reset_abort=1",
+  "rtl_and_vector_sources": {
+    "rtl/dsp/arithmetic/mix_mac.v": "8ca851b862024bf009031dbec458e4032105a9ebb8e5dc7079df74176783ae1d",
+    "rtl/dsp/arithmetic/round_sat.v": "d99a8812e7662f06b90f71e6d1adf960be3e07fd71f0b747192753f0612a4e9a",
+    "build/dot.hex": "e22921ef2b146fc2af52745273d474dd750dfe621c8be8cd9a5a9ad6376180fe",
+    "experiments/shared_dot/dot_vectors.py": "8e45a4b342d342a5c1c16fd9c3872a39c47fa0fb2fa2badd88a12cd3443eee1a",
+    "experiments/shared_dot/run.sh": "6b0d4aa28d345b4a0287e1202e54367356dc1794f16a43be1010154141f8baba",
+    "experiments/shared_dot/shared_dot.v": "a1d14234cf7a20495ab612bcfefb79a2b2e917767b53c5aa6f8c3efb20f366f0",
+    "experiments/shared_dot/tb_shared_dot.v": "aca5c6c6674fce07e9a78f8863ba60e00437e447c4eca6f51180611b146b9676"
+  },
+  "log_sha256": {
+    "Icarus": "9c71daf62e7da2100a10623bbed63d711d4ef82096fdcc19b5cead8e699297ad",
+    "ISim": "5f0dc6b4342190040d59c22c27e479658daa4a6813c6bc5521350cacae9127a9"
+  },
+  "xst": null,
+  "hardware_tested": false
+}

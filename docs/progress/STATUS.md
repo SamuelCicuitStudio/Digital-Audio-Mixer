@@ -2,17 +2,15 @@
 
 [Overview](../../README.md) · [Handbook](../README.md) · [Roadmap](../ROADMAP.md) · [Development log](SESSION-LOG.md)
 
-**14 December 2026 · [S028](SESSION-LOG.md#s028) · Integrated mixer and timing review**
+**14 December 2026 · [S029](SESSION-LOG.md#s029) · Shared effects feasibility**
 
 [![BETTY with one Wi-Fi connection and fixed Main outputs](../../mechanical/fit-view.png)](../../mechanical/README.md)
 
 ## Current engineering milestone
 
-[Phase 7 · Integrated mixer and timing review](../../fpga/docs/PHASE-7-RESULTS.md). The revised design passed all 34 Icarus benches and six-mixer simulations. The original integrated route missed 125 MHz by 3.517 ns.
+[Phase 8 · Shared effects feasibility](../../fpga/docs/PHASE-8-RESULTS.md). Three rates, 57 reference trials and nine offline patch checks are recorded. Two simulators agreed on 264 arithmetic jobs. The live mixer still has zero optional effects.
 
-Keep hardware selection on hold until the revised implementation, clock crossings and external timing are verified. See the [FPGA phase gates](../../fpga/docs/FPGA-DEVELOPMENT-ROADMAP.md). Physical I/O timing and audio performance remain unverified.
-
-[Engineering audit](../../fpga/docs/FPGA-ENGINEERING-AUDIT.md) · [Concern matrix](../../fpga/docs/FPGA-CONCERNS-TRACKER.md) · [Per-input features](../../fpga/docs/FEATURES.md) · [Hear the simulated mixer](../../fpga/docs/HEAR-THE-MIXER.md) · [Explore the EQ](../architecture/channel-eq.html)
+Extract board requirements while the mandatory FPGA timing gate stays open. See the [FPGA phase gates](../../fpga/docs/FPGA-DEVELOPMENT-ROADMAP.md). Physical I/O timing and audio performance remain unverified.
 
 ## Confirmed scope
 

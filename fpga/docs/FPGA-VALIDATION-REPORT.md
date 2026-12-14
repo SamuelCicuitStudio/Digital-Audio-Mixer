@@ -1,6 +1,10 @@
 # FPGA development status and validation
 
-**14 December 2026 · S028** · [Reproduce](../README.md) · [Test plan](FPGA-TEST-PLAN.md)
+**14 December 2026 · S029** · [Reproduce](../README.md) · [Test plan](FPGA-TEST-PLAN.md)
+
+## Phase 8 · S029
+
+[Shared effects feasibility](PHASE-8-RESULTS.md). [Three-rate experiments](../reports/audio_quality/S029.json) include an alignment failure in the echo canceller and explicit workload rejections. The [arithmetic trial](../reports/implementation/S029-dot.json) is isolated. Refer to [Phase 7](PHASE-7-RESULTS.md) for the live mixer.
 
 ## Phase 7 · S028
 

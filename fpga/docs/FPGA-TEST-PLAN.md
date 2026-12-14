@@ -30,6 +30,10 @@ The historical [Phase 2](PHASE-2-RESULTS.md) fixture adds exact stereo frame com
 
 [Phase 6](PHASE-6-RESULTS.md) verifies frame bytes, sequence integrity, rate mismatch, bounded playout, malformed packets, concurrent Linux traffic and deterministic launch.
 
+## Optional algorithms
+
+[Phase 8](PHASE-8-RESULTS.md) uses impulse, sine, noise and adaptive trials at three rates, checks routing and dry fallback against an independent series, and replays signed integer jobs through the same dot RTL in two simulators. Reserve full effect timing and resource tests until there is an actual scheduler, routing and history service to test.
+
 ## Qualification matrix
 
 | Gate | Stress and fault injection | Required evidence |

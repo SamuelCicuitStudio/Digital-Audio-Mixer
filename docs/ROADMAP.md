@@ -4,7 +4,7 @@
 
 ## Current priority
 
-Use the [FPGA implementation roadmap](../fpga/docs/FPGA-DEVELOPMENT-ROADMAP.md) before final hardware selection. [Phase 7 · Integrated mixer and timing review](../fpga/docs/PHASE-7-RESULTS.md). Keep hardware selection on hold until the revised implementation, clock crossings and external timing are verified.
+Use the [FPGA implementation roadmap](../fpga/docs/FPGA-DEVELOPMENT-ROADMAP.md) before final hardware selection. [Phase 8 · Shared effects feasibility](../fpga/docs/PHASE-8-RESULTS.md). Extract board requirements while the mandatory FPGA timing gate stays open.
 
 ## First milestone
 

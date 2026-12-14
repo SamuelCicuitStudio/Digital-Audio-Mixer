@@ -255,7 +255,7 @@ Future improvement at [system_mixer.v L50](https://github.com/SamuelCicuitStudio
 - Measure isolated effects and admit combinations against explicit limits.
 - Compare quality, bandwidth, delay and overcommit rejection for each rate.
 - Effort L · Depends on Mandatory gate.
-- Open at baseline.
+- Future improvement · [Phase 8](PHASE-8-RESULTS.md) exercised 57 reference trials, nine patch checks and a separate 264-job integer engine. Whole effects, routing ports and complete cost and timing are open.
 
 ### B20
 

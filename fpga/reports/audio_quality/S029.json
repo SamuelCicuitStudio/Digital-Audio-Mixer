@@ -1,0 +1,2992 @@
+{
+  "kind": "numerical reference and scheduling estimate",
+  "hardware_qualified": false,
+  "baseline_trce_errors": 63164,
+  "clock_assumption_hz": 125000000,
+  "isolation": "Independent shared engine, one issue per clock assumed. No integration or timing claim.",
+  "effects_integrated": false,
+  "seed": 45961,
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "budget_sha256": "a0cfc69c711b68b4cbb6ce71dd8805905828b944b829db21caeb343d1924ad4b",
+  "sha256": {
+    "scripts/advanced.py": "8319a3eb06e238661a748cc1176718a8916765622092eea0027028b9ec0ad25a",
+    "reference_models/optional/__init__.py": "5d0fbd733b21d90f207d83c3b32179da079541248136b277fb0567aadd47fea6",
+    "reference_models/optional/acoustic.py": "8d00e1f925824eae0c8d9b510c0f663edcf51ca15ef2b879a7a5290ffc05a2b2",
+    "reference_models/optional/common.py": "e4289dd0a59a745bf9298a1312594ec13ba0982f85a28d43885e2789f0d8e149",
+    "reference_models/optional/filters.py": "c17741074be74e066dd4abd6d38462d8737e2b9c48f3731ebab7bc5fab489e46",
+    "reference_models/optional/modulation.py": "aebc530df4e6a9b91dc800771e792f65987b8b1d29d5eff70484f766c55d2b6d",
+    "reference_models/optional/patch.py": "1ca590e34cd3a3aad37512456dd891044410b96ccba6caac69b85f91a5f2a7fa",
+    "reference_models/optional/schedule.py": "37fc95a5d423e2fa209b72a30b881d5fa20c5838b4e13039582647be7c871488",
+    "reference_models/optional/spectral.py": "966222ebff5d6ef5542e91b67e8547aac3058f47870ec61cc1716eaf17965118",
+    "reference_models/optional/time_effects.py": "10299b205199ecb571865421fd22dec9d5614aeb836c3894aec363f4e2079e32"
+  },
+  "rates": {
+    "48000": {
+      "trials": [
+        {
+          "name": "delay",
+          "rate_hz": 48000,
+          "latency_samples": 480.25,
+          "latency_ms": 10.005208,
+          "hop_samples": 1,
+          "real_products_per_job": 5,
+          "state_words": 507,
+          "read_write_words_per_job": 5,
+          "extra_control_slots_per_job": 0,
+          "products_per_second": 240000,
+          "history_bytes_per_second": 960000,
+          "metrics": {
+            "measured_delay_samples": 480.25,
+            "retune_max_delta": 0.065103143,
+            "abrupt_max_delta": 0.993841998
+          },
+          "checks": [
+            "tap_centroid",
+            "smoother"
+          ],
+          "model": {
+            "clock_slots_per_sample": 24,
+            "ramb36_equivalents": 1,
+            "extra_latency_samples": 1,
+            "model_total_ms": 10.026042,
+            "max_instances_one_server_estimate": 86
+          }
+        },
+        {
+          "name": "echo",
+          "rate_hz": 48000,
+          "latency_samples": 6000,
+          "latency_ms": 125.0,
+          "hop_samples": 1,
+          "real_products_per_job": 2,
+          "state_words": 6002,
+          "read_write_words_per_job": 2,
+          "extra_control_slots_per_job": 0,
+          "products_per_second": 96000,
+          "history_bytes_per_second": 384000,
+          "metrics": {
+            "tap_decay_db": -6.020599913,
+            "first_return": 6000.0,
+            "tap_count": 7.0
+          },
+          "checks": [
+            "delay",
+            "geometric"
+          ],
+          "model": {
+            "clock_slots_per_sample": 19,
+            "ramb36_equivalents": 6,
+            "extra_latency_samples": 1,
+            "model_total_ms": 125.020833,
+            "max_instances_one_server_estimate": 36
+          }
+        },
+        {
+          "name": "reverb",
+          "rate_hz": 48000,
+          "latency_samples": 917,
+          "latency_ms": 19.104167,
+          "hop_samples": 1,
+          "real_products_per_job": 10,
+          "state_words": 5398,
+          "read_write_words_per_job": 8,
+          "extra_control_slots_per_job": 0,
+          "products_per_second": 480000,
+          "history_bytes_per_second": 1536000,
+          "metrics": {
+            "estimated_rt60_s": 0.449460957,
+            "early_nonzero_percent": 8.216666667,
+            "tail_db": -99.192945753
+          },
+          "checks": [
+            "decays",
+            "first_reflection"
+          ],
+          "model": {
+            "clock_slots_per_sample": 30,
+            "ramb36_equivalents": 6,
+            "extra_latency_samples": 1,
+            "model_total_ms": 19.125,
+            "max_instances_one_server_estimate": 36
+          }
+        },
+        {
+          "name": "chorus",
+          "rate_hz": 48000,
+          "latency_samples": 768,
+          "latency_ms": 16.0,
+          "hop_samples": 1,
+          "real_products_per_job": 8,
+          "state_words": 778,
+          "read_write_words_per_job": 5,
+          "extra_control_slots_per_job": 0,
+          "products_per_second": 384000,
+          "history_bytes_per_second": 960000,
+          "metrics": {
+            "interpolation_snr_db": 56.272180917,
+            "difference_db": -5.282044243,
+            "min_wet_delay_ms": 12.0
+          },
+          "checks": [
+            "interpolation",
+            "different_sides"
+          ],
+          "model": {
+            "clock_slots_per_sample": 27,
+            "ramb36_equivalents": 1,
+            "extra_latency_samples": 1,
+            "model_total_ms": 16.020833,
+            "max_instances_one_server_estimate": 77
+          }
+        },
+        {
+          "name": "flanger",
+          "rate_hz": 48000,
+          "latency_samples": 144,
+          "latency_ms": 3.0,
+          "hop_samples": 1,
+          "real_products_per_job": 5,
+          "state_words": 149,
+          "read_write_words_per_job": 3,
+          "extra_control_slots_per_job": 0,
+          "products_per_second": 240000,
+          "history_bytes_per_second": 576000,
+          "metrics": {
+            "static_null_db": -288.863900927,
+            "comb_spacing_hz": 500.0,
+            "swept_peak": 0.90602203,
+            "tail_rms": 0.0
+          },
+          "checks": [
+            "comb",
+            "bounded_decay"
+          ],
+          "model": {
+            "clock_slots_per_sample": 23,
+            "ramb36_equivalents": 1,
+            "extra_latency_samples": 1,
+            "model_total_ms": 3.020833,
+            "max_instances_one_server_estimate": 90
+          }
+        },
+        {
+          "name": "crossover",
+          "rate_hz": 48000,
+          "latency_samples": 15,
+          "latency_ms": 0.3125,
+          "hop_samples": 1,
+          "real_products_per_job": 20,
+          "state_words": 36,
+          "read_write_words_per_job": 16,
+          "extra_control_slots_per_job": 0,
+          "products_per_second": 960000,
+          "history_bytes_per_second": 3072000,
+          "metrics": {
+            "sum_error_db": 0.0,
+            "max_group_delay_samples": 14.50775222,
+            "group_delay_1800_samples": 12.11597453
+          },
+          "checks": [
+            "flat_sum",
+            "causal"
+          ],
+          "model": {
+            "clock_slots_per_sample": 44,
+            "ramb36_equivalents": 1,
+            "extra_latency_samples": 1,
+            "model_total_ms": 0.333333,
+            "max_instances_one_server_estimate": 47
+          }
+        },
+        {
+          "name": "multiband",
+          "rate_hz": 48000,
+          "latency_samples": 15,
+          "latency_ms": 0.3125,
+          "hop_samples": 1,
+          "real_products_per_job": 30,
+          "state_words": 46,
+          "read_write_words_per_job": 20,
+          "extra_control_slots_per_job": 64,
+          "products_per_second": 1440000,
+          "history_bytes_per_second": 3840000,
+          "metrics": {
+            "low_gain_db": -10.860152428,
+            "high_gain_db": 0.0,
+            "time_to_6db_samples": 71.0,
+            "peak": 0.420745862
+          },
+          "checks": [
+            "isolated_low_band",
+            "bounded"
+          ],
+          "model": {
+            "clock_slots_per_sample": 120,
+            "ramb36_equivalents": 1,
+            "extra_latency_samples": 1,
+            "model_total_ms": 0.333333,
+            "max_instances_one_server_estimate": 17
+          }
+        },
+        {
+          "name": "fir_correction",
+          "rate_hz": 48000,
+          "latency_samples": 32,
+          "latency_ms": 0.666667,
+          "hop_samples": 1,
+          "real_products_per_job": 65,
+          "state_words": 130,
+          "read_write_words_per_job": 131,
+          "extra_control_slots_per_job": 0,
+          "products_per_second": 3120000,
+          "history_bytes_per_second": 25152000,
+          "metrics": {
+            "uncorrected_error_db": 5.192745165,
+            "max_corrected_error_db": 0.007858765,
+            "impulse_peak": 32.0
+          },
+          "checks": [
+            "response",
+            "linear_phase"
+          ],
+          "model": {
+            "clock_slots_per_sample": 147,
+            "ramb36_equivalents": 1,
+            "extra_latency_samples": 1,
+            "model_total_ms": 0.6875,
+            "max_instances_one_server_estimate": 14
+          }
+        },
+        {
+          "name": "feedback_suppression",
+          "rate_hz": 48000,
+          "latency_samples": 3840,
+          "latency_ms": 80.0,
+          "hop_samples": 480,
+          "real_products_per_job": 53472,
+          "state_words": 10252,
+          "read_write_words_per_job": 100224,
+          "extra_control_slots_per_job": 4096,
+          "products_per_second": 5347200,
+          "history_bytes_per_second": 40089600,
+          "metrics": {
+            "detected_hz": 1500.0,
+            "rejection_db": 68.970973219,
+            "false_alarms_of_3": 0.0
+          },
+          "checks": [
+            "correct_tone",
+            "rejection",
+            "controls"
+          ],
+          "model": {
+            "clock_slots_per_sample": 225,
+            "ramb36_equivalents": 21,
+            "extra_latency_samples": 480,
+            "model_total_ms": 90.0,
+            "max_instances_one_server_estimate": 9
+          }
+        },
+        {
+          "name": "automix",
+          "rate_hz": 48000,
+          "latency_samples": 0,
+          "latency_ms": 0.0,
+          "hop_samples": 1,
+          "real_products_per_job": 20,
+          "state_words": 16,
+          "read_write_words_per_job": 8,
+          "extra_control_slots_per_job": 32,
+          "products_per_second": 960000,
+          "history_bytes_per_second": 1536000,
+          "metrics": {
+            "handover_90_samples": 1253.0,
+            "sum_error": 0.0,
+            "shared_first": 0.499983786,
+            "shared_second": 0.50000427,
+            "quiet_gain_db": -104.505354293
+          },
+          "checks": [
+            "simultaneous",
+            "transfer",
+            "quiet"
+          ],
+          "model": {
+            "clock_slots_per_sample": 72,
+            "ramb36_equivalents": 1,
+            "extra_latency_samples": 1,
+            "model_total_ms": 0.020833,
+            "max_instances_one_server_estimate": 28
+          }
+        },
+        {
+          "name": "acoustic_cancellation",
+          "rate_hz": 48000,
+          "latency_samples": 0,
+          "latency_ms": 0.0,
+          "hop_samples": 1,
+          "real_products_per_job": 200,
+          "state_words": 288,
+          "read_write_words_per_job": 194,
+          "extra_control_slots_per_job": 40,
+          "products_per_second": 9600000,
+          "history_bytes_per_second": 37248000,
+          "metrics": {
+            "reference_delay_samples": 144.0,
+            "filter_taps": 64.0,
+            "erle_db": 75.747219133,
+            "fixed_one_sample_offset_erle_db": -2.987214511,
+            "fixed_100ppm_drift_erle_db": -3.904325669,
+            "fixed_nonlinear_erle_db": 12.313095988,
+            "recovered_erle_db": 75.646521334,
+            "time_to_30db_samples": 960.0,
+            "near_end_error_db": -45.471722309,
+            "double_talk_freeze_percent": 99.916666667
+          },
+          "checks": [
+            "convergence",
+            "sensitivity_visible",
+            "double_talk",
+            "recovery"
+          ],
+          "model": {
+            "clock_slots_per_sample": 353,
+            "ramb36_equivalents": 1,
+            "extra_latency_samples": 1,
+            "model_total_ms": 0.020833,
+            "max_instances_one_server_estimate": 5
+          }
+        },
+        {
+          "name": "denoise",
+          "rate_hz": 48000,
+          "latency_samples": 1024,
+          "latency_ms": 21.333333,
+          "hop_samples": 512,
+          "real_products_per_job": 48138,
+          "state_words": 7683,
+          "read_write_words_per_job": 93190,
+          "extra_control_slots_per_job": 12312,
+          "products_per_second": 4512938,
+          "history_bytes_per_second": 34946250,
+          "metrics": {
+            "noisy_snr_db": 10.563643289,
+            "processed_snr_db": 16.509227185,
+            "residual_dbfs": -36.888280727,
+            "training_frames": 8.0
+          },
+          "checks": [
+            "improved_snr",
+            "finite",
+            "bounded"
+          ],
+          "model": {
+            "clock_slots_per_sample": 210,
+            "ramb36_equivalents": 16,
+            "extra_latency_samples": 512,
+            "model_total_ms": 32.0,
+            "max_instances_one_server_estimate": 9
+          }
+        },
+        {
+          "name": "speech_enhancement",
+          "rate_hz": 48000,
+          "latency_samples": 1024,
+          "latency_ms": 21.333333,
+          "hop_samples": 512,
+          "real_products_per_job": 49164,
+          "state_words": 7683,
+          "read_write_words_per_job": 93190,
+          "extra_control_slots_per_job": 12312,
+          "products_per_second": 4609125,
+          "history_bytes_per_second": 34946250,
+          "metrics": {
+            "noisy_snr_db": 4.175858815,
+            "processed_snr_db": 17.328107444,
+            "residual_dbfs": -39.024209318,
+            "training_frames": 8.0
+          },
+          "checks": [
+            "improved_snr",
+            "finite",
+            "bounded"
+          ],
+          "model": {
+            "clock_slots_per_sample": 212,
+            "ramb36_equivalents": 16,
+            "extra_latency_samples": 512,
+            "model_total_ms": 32.0,
+            "max_instances_one_server_estimate": 9
+          }
+        },
+        {
+          "name": "fft",
+          "rate_hz": 48000,
+          "latency_samples": 1024,
+          "latency_ms": 21.333333,
+          "hop_samples": 256,
+          "real_products_per_job": 23043,
+          "state_words": 4096,
+          "read_write_words_per_job": 44032,
+          "extra_control_slots_per_job": 0,
+          "products_per_second": 4320563,
+          "history_bytes_per_second": 33024000,
+          "metrics": {
+            "peak_bin": 32.0,
+            "amplitude_dbfs": -6.020599913,
+            "outside_main_lobe_db": -296.246612357,
+            "centre_timestamp_samples": 512.0
+          },
+          "checks": [
+            "amplitude",
+            "index",
+            "leakage"
+          ],
+          "model": {
+            "clock_slots_per_sample": 177,
+            "ramb36_equivalents": 8,
+            "extra_latency_samples": 256,
+            "model_total_ms": 26.666667,
+            "max_instances_one_server_estimate": 11
+          }
+        },
+        {
+          "name": "spectrum_display",
+          "rate_hz": 48000,
+          "latency_samples": 4864,
+          "latency_ms": 101.333333,
+          "hop_samples": 256,
+          "real_products_per_job": 23556,
+          "state_words": 5122,
+          "read_write_words_per_job": 45571,
+          "extra_control_slots_per_job": 0,
+          "products_per_second": 4416750,
+          "history_bytes_per_second": 34178250,
+          "metrics": {
+            "updates": 23.0,
+            "replaced": 161.0,
+            "final_amplitude_dbfs": -6.020599913
+          },
+          "checks": [
+            "slow_reader",
+            "settled"
+          ],
+          "model": {
+            "clock_slots_per_sample": 182,
+            "ramb36_equivalents": 11,
+            "extra_latency_samples": 256,
+            "model_total_ms": 106.666667,
+            "max_instances_one_server_estimate": 11
+          }
+        },
+        {
+          "name": "audio_analyzer",
+          "rate_hz": 48000,
+          "latency_samples": 2816,
+          "latency_ms": 58.666667,
+          "hop_samples": 256,
+          "real_products_per_job": 23556,
+          "state_words": 4617,
+          "read_write_words_per_job": 45058,
+          "extra_control_slots_per_job": 0,
+          "products_per_second": 4416750,
+          "history_bytes_per_second": 33793500,
+          "metrics": {
+            "band_rms_dbfs": -9.03089987,
+            "error_db": 0.0,
+            "integration_hops": 8.0
+          },
+          "checks": [
+            "calibrated_tone"
+          ],
+          "model": {
+            "clock_slots_per_sample": 181,
+            "ramb36_equivalents": 10,
+            "extra_latency_samples": 256,
+            "model_total_ms": 64.0,
+            "max_instances_one_server_estimate": 11
+          }
+        },
+        {
+          "name": "phaser",
+          "rate_hz": 48000,
+          "latency_samples": 0,
+          "latency_ms": 0.0,
+          "hop_samples": 1,
+          "real_products_per_job": 6,
+          "state_words": 6,
+          "read_write_words_per_job": 5,
+          "extra_control_slots_per_job": 8,
+          "products_per_second": 288000,
+          "history_bytes_per_second": 960000,
+          "metrics": {
+            "static_950_hz_null_db": -181.292267703,
+            "peak": 0.261217357,
+            "maximum_pole_radius": 0.96779909
+          },
+          "checks": [
+            "static_null",
+            "swept_poles",
+            "bounded"
+          ],
+          "model": {
+            "clock_slots_per_sample": 33,
+            "ramb36_equivalents": 1,
+            "extra_latency_samples": 1,
+            "model_total_ms": 0.020833,
+            "max_instances_one_server_estimate": 63
+          }
+        },
+        {
+          "name": "stereo_width",
+          "rate_hz": 48000,
+          "latency_samples": 0,
+          "latency_ms": 0.0,
+          "hop_samples": 1,
+          "real_products_per_job": 1,
+          "state_words": 1,
+          "read_write_words_per_job": 1,
+          "extra_control_slots_per_job": 6,
+          "products_per_second": 48000,
+          "history_bytes_per_second": 192000,
+          "metrics": {
+            "mono_error": 0.0,
+            "side_change_db": 3.521825181,
+            "peak": 0.88
+          },
+          "checks": [
+            "fold_down",
+            "gain"
+          ],
+          "model": {
+            "clock_slots_per_sample": 24,
+            "ramb36_equivalents": 1,
+            "extra_latency_samples": 1,
+            "model_total_ms": 0.020833,
+            "max_instances_one_server_estimate": 86
+          }
+        },
+        {
+          "name": "calibration_source",
+          "rate_hz": 48000,
+          "latency_samples": 0,
+          "latency_ms": 0.0,
+          "hop_samples": 1,
+          "real_products_per_job": 1,
+          "state_words": 48000,
+          "read_write_words_per_job": 1,
+          "extra_control_slots_per_job": 2,
+          "products_per_second": 48000,
+          "history_bytes_per_second": 192000,
+          "metrics": {
+            "pink_octave_spread_db": 0.012342087,
+            "pink_crest_db": 13.939435978,
+            "tone_bin_hz": 997.0,
+            "tone_peak": 0.25
+          },
+          "checks": [
+            "octave_balance",
+            "tone_frequency",
+            "peak_limit"
+          ],
+          "model": {
+            "clock_slots_per_sample": 20,
+            "ramb36_equivalents": 47,
+            "extra_latency_samples": 1,
+            "model_total_ms": 0.020833,
+            "max_instances_one_server_estimate": 4
+          }
+        }
+      ],
+      "admission": {
+        "slots_available": 2083,
+        "ramb36_available": 216.5,
+        "dsp48_available": 280,
+        "core_lut_margin_to_guideline": 9816,
+        "groups": {
+          "delay": {
+            "instances": {
+              "delay": 1
+            },
+            "slots": 24,
+            "slots_remaining": 2059,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 1,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "echo": {
+            "instances": {
+              "echo": 1
+            },
+            "slots": 19,
+            "slots_remaining": 2064,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 6,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "reverb": {
+            "instances": {
+              "reverb": 1
+            },
+            "slots": 30,
+            "slots_remaining": 2053,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 6,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "chorus": {
+            "instances": {
+              "chorus": 1
+            },
+            "slots": 27,
+            "slots_remaining": 2056,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 1,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "flanger": {
+            "instances": {
+              "flanger": 1
+            },
+            "slots": 23,
+            "slots_remaining": 2060,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 1,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "crossover": {
+            "instances": {
+              "crossover": 1
+            },
+            "slots": 44,
+            "slots_remaining": 2039,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 1,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "multiband": {
+            "instances": {
+              "multiband": 1
+            },
+            "slots": 120,
+            "slots_remaining": 1963,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 1,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "fir_correction": {
+            "instances": {
+              "fir_correction": 1
+            },
+            "slots": 147,
+            "slots_remaining": 1936,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 1,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "feedback_suppression": {
+            "instances": {
+              "feedback_suppression": 1
+            },
+            "slots": 225,
+            "slots_remaining": 1858,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 21,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "automix": {
+            "instances": {
+              "automix": 1
+            },
+            "slots": 72,
+            "slots_remaining": 2011,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 1,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "acoustic_cancellation": {
+            "instances": {
+              "acoustic_cancellation": 1
+            },
+            "slots": 353,
+            "slots_remaining": 1730,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 1,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "denoise": {
+            "instances": {
+              "denoise": 1
+            },
+            "slots": 210,
+            "slots_remaining": 1873,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 16,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "speech_enhancement": {
+            "instances": {
+              "speech_enhancement": 1
+            },
+            "slots": 212,
+            "slots_remaining": 1871,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 16,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "fft": {
+            "instances": {
+              "fft": 1
+            },
+            "slots": 177,
+            "slots_remaining": 1906,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 8,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "spectrum_display": {
+            "instances": {
+              "spectrum_display": 1
+            },
+            "slots": 182,
+            "slots_remaining": 1901,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 11,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "audio_analyzer": {
+            "instances": {
+              "audio_analyzer": 1
+            },
+            "slots": 181,
+            "slots_remaining": 1902,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 10,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "phaser": {
+            "instances": {
+              "phaser": 1
+            },
+            "slots": 33,
+            "slots_remaining": 2050,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 1,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "stereo_width": {
+            "instances": {
+              "stereo_width": 1
+            },
+            "slots": 24,
+            "slots_remaining": 2059,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 1,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "calibration_source": {
+            "instances": {
+              "calibration_source": 1
+            },
+            "slots": 20,
+            "slots_remaining": 2063,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 47,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "live_fx": {
+            "instances": {
+              "delay": 1,
+              "echo": 1,
+              "reverb": 1,
+              "chorus": 1,
+              "flanger": 1,
+              "phaser": 1
+            },
+            "slots": 156,
+            "slots_remaining": 1927,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 16,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "stereo_speaker": {
+            "instances": {
+              "crossover": 2,
+              "fir_correction": 2,
+              "delay": 2
+            },
+            "slots": 430,
+            "slots_remaining": 1653,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 6,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "four_mic_panel": {
+            "instances": {
+              "automix": 1,
+              "feedback_suppression": 1,
+              "denoise": 1,
+              "speech_enhancement": 1
+            },
+            "slots": 719,
+            "slots_remaining": 1364,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 54,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "conference": {
+            "instances": {
+              "acoustic_cancellation": 1,
+              "denoise": 1,
+              "automix": 1
+            },
+            "slots": 635,
+            "slots_remaining": 1448,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 18,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "metering": {
+            "instances": {
+              "fft": 1,
+              "spectrum_display": 1,
+              "audio_analyzer": 1
+            },
+            "slots": 540,
+            "slots_remaining": 1543,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 29,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "twelve_filters": {
+            "instances": {
+              "fir_correction": 12
+            },
+            "slots": 1764,
+            "slots_remaining": 319,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 12,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "twelve_echo_cancellers": {
+            "instances": {
+              "acoustic_cancellation": 12
+            },
+            "slots": 4236,
+            "slots_remaining": -2153,
+            "min_parallel_servers": 3,
+            "min_dsp48": 12,
+            "ramb36": 12,
+            "model_fits": false,
+            "refusals": [
+              "single_server_overload"
+            ],
+            "qualified_for_hardware": false
+          },
+          "all_once": {
+            "instances": {
+              "delay": 1,
+              "echo": 1,
+              "reverb": 1,
+              "chorus": 1,
+              "flanger": 1,
+              "crossover": 1,
+              "multiband": 1,
+              "fir_correction": 1,
+              "feedback_suppression": 1,
+              "automix": 1,
+              "acoustic_cancellation": 1,
+              "denoise": 1,
+              "speech_enhancement": 1,
+              "fft": 1,
+              "spectrum_display": 1,
+              "audio_analyzer": 1,
+              "phaser": 1,
+              "stereo_width": 1,
+              "calibration_source": 1
+            },
+            "slots": 2123,
+            "slots_remaining": -40,
+            "min_parallel_servers": 2,
+            "min_dsp48": 8,
+            "ramb36": 151,
+            "model_fits": false,
+            "refusals": [
+              "single_server_overload"
+            ],
+            "qualified_for_hardware": false
+          }
+        }
+      },
+      "routing": {
+        "frames_per_case": 18004,
+        "dry_latency": 1,
+        "first_wet_sample": 6001,
+        "cases": [
+          "single_voice_insert",
+          "two_voice_send",
+          "late_return_dry_fallback"
+        ],
+        "scope": "Floating-point one-frame scheduler model. No RTL effect path."
+      }
+    },
+    "96000": {
+      "trials": [
+        {
+          "name": "delay",
+          "rate_hz": 96000,
+          "latency_samples": 960.25,
+          "latency_ms": 10.002604,
+          "hop_samples": 1,
+          "real_products_per_job": 5,
+          "state_words": 1011,
+          "read_write_words_per_job": 5,
+          "extra_control_slots_per_job": 0,
+          "products_per_second": 480000,
+          "history_bytes_per_second": 1920000,
+          "metrics": {
+            "measured_delay_samples": 960.25,
+            "retune_max_delta": 0.032607941,
+            "abrupt_max_delta": 0.998374244
+          },
+          "checks": [
+            "tap_centroid",
+            "smoother"
+          ],
+          "model": {
+            "clock_slots_per_sample": 24,
+            "ramb36_equivalents": 1,
+            "extra_latency_samples": 1,
+            "model_total_ms": 10.013021,
+            "max_instances_one_server_estimate": 43
+          }
+        },
+        {
+          "name": "echo",
+          "rate_hz": 96000,
+          "latency_samples": 12000,
+          "latency_ms": 125.0,
+          "hop_samples": 1,
+          "real_products_per_job": 2,
+          "state_words": 12002,
+          "read_write_words_per_job": 2,
+          "extra_control_slots_per_job": 0,
+          "products_per_second": 192000,
+          "history_bytes_per_second": 768000,
+          "metrics": {
+            "tap_decay_db": -6.020599913,
+            "first_return": 12000.0,
+            "tap_count": 7.0
+          },
+          "checks": [
+            "delay",
+            "geometric"
+          ],
+          "model": {
+            "clock_slots_per_sample": 19,
+            "ramb36_equivalents": 12,
+            "extra_latency_samples": 1,
+            "model_total_ms": 125.010417,
+            "max_instances_one_server_estimate": 18
+          }
+        },
+        {
+          "name": "reverb",
+          "rate_hz": 96000,
+          "latency_samples": 1834,
+          "latency_ms": 19.104167,
+          "hop_samples": 1,
+          "real_products_per_job": 10,
+          "state_words": 10784,
+          "read_write_words_per_job": 8,
+          "extra_control_slots_per_job": 0,
+          "products_per_second": 960000,
+          "history_bytes_per_second": 3072000,
+          "metrics": {
+            "estimated_rt60_s": 0.449543431,
+            "early_nonzero_percent": 4.154166667,
+            "tail_db": -99.178919517
+          },
+          "checks": [
+            "decays",
+            "first_reflection"
+          ],
+          "model": {
+            "clock_slots_per_sample": 30,
+            "ramb36_equivalents": 11,
+            "extra_latency_samples": 1,
+            "model_total_ms": 19.114583,
+            "max_instances_one_server_estimate": 19
+          }
+        },
+        {
+          "name": "chorus",
+          "rate_hz": 96000,
+          "latency_samples": 1536,
+          "latency_ms": 16.0,
+          "hop_samples": 1,
+          "real_products_per_job": 8,
+          "state_words": 1546,
+          "read_write_words_per_job": 5,
+          "extra_control_slots_per_job": 0,
+          "products_per_second": 768000,
+          "history_bytes_per_second": 1920000,
+          "metrics": {
+            "interpolation_snr_db": 68.360676198,
+            "difference_db": -5.274348467,
+            "min_wet_delay_ms": 12.0
+          },
+          "checks": [
+            "interpolation",
+            "different_sides"
+          ],
+          "model": {
+            "clock_slots_per_sample": 27,
+            "ramb36_equivalents": 2,
+            "extra_latency_samples": 1,
+            "model_total_ms": 16.010417,
+            "max_instances_one_server_estimate": 38
+          }
+        },
+        {
+          "name": "flanger",
+          "rate_hz": 96000,
+          "latency_samples": 288,
+          "latency_ms": 3.0,
+          "hop_samples": 1,
+          "real_products_per_job": 5,
+          "state_words": 293,
+          "read_write_words_per_job": 3,
+          "extra_control_slots_per_job": 0,
+          "products_per_second": 480000,
+          "history_bytes_per_second": 1152000,
+          "metrics": {
+            "static_null_db": -287.912219956,
+            "comb_spacing_hz": 500.0,
+            "swept_peak": 0.906135622,
+            "tail_rms": 0.0
+          },
+          "checks": [
+            "comb",
+            "bounded_decay"
+          ],
+          "model": {
+            "clock_slots_per_sample": 23,
+            "ramb36_equivalents": 1,
+            "extra_latency_samples": 1,
+            "model_total_ms": 3.010417,
+            "max_instances_one_server_estimate": 45
+          }
+        },
+        {
+          "name": "crossover",
+          "rate_hz": 96000,
+          "latency_samples": 29,
+          "latency_ms": 0.302083,
+          "hop_samples": 1,
+          "real_products_per_job": 20,
+          "state_words": 36,
+          "read_write_words_per_job": 16,
+          "extra_control_slots_per_job": 0,
+          "products_per_second": 1920000,
+          "history_bytes_per_second": 6144000,
+          "metrics": {
+            "sum_error_db": 0.0,
+            "max_group_delay_samples": 28.988948894,
+            "group_delay_1800_samples": 24.063988253
+          },
+          "checks": [
+            "flat_sum",
+            "causal"
+          ],
+          "model": {
+            "clock_slots_per_sample": 44,
+            "ramb36_equivalents": 1,
+            "extra_latency_samples": 1,
+            "model_total_ms": 0.3125,
+            "max_instances_one_server_estimate": 23
+          }
+        },
+        {
+          "name": "multiband",
+          "rate_hz": 96000,
+          "latency_samples": 29,
+          "latency_ms": 0.302083,
+          "hop_samples": 1,
+          "real_products_per_job": 30,
+          "state_words": 46,
+          "read_write_words_per_job": 20,
+          "extra_control_slots_per_job": 64,
+          "products_per_second": 2880000,
+          "history_bytes_per_second": 7680000,
+          "metrics": {
+            "low_gain_db": -10.860140156,
+            "high_gain_db": 0.0,
+            "time_to_6db_samples": 142.0,
+            "peak": 0.424117217
+          },
+          "checks": [
+            "isolated_low_band",
+            "bounded"
+          ],
+          "model": {
+            "clock_slots_per_sample": 120,
+            "ramb36_equivalents": 1,
+            "extra_latency_samples": 1,
+            "model_total_ms": 0.3125,
+            "max_instances_one_server_estimate": 8
+          }
+        },
+        {
+          "name": "fir_correction",
+          "rate_hz": 96000,
+          "latency_samples": 32,
+          "latency_ms": 0.333333,
+          "hop_samples": 1,
+          "real_products_per_job": 65,
+          "state_words": 130,
+          "read_write_words_per_job": 131,
+          "extra_control_slots_per_job": 0,
+          "products_per_second": 6240000,
+          "history_bytes_per_second": 50304000,
+          "metrics": {
+            "uncorrected_error_db": 5.192745165,
+            "max_corrected_error_db": 0.007858765,
+            "impulse_peak": 32.0
+          },
+          "checks": [
+            "response",
+            "linear_phase"
+          ],
+          "model": {
+            "clock_slots_per_sample": 147,
+            "ramb36_equivalents": 1,
+            "extra_latency_samples": 1,
+            "model_total_ms": 0.34375,
+            "max_instances_one_server_estimate": 7
+          }
+        },
+        {
+          "name": "feedback_suppression",
+          "rate_hz": 96000,
+          "latency_samples": 7680,
+          "latency_ms": 80.0,
+          "hop_samples": 960,
+          "real_products_per_job": 115136,
+          "state_words": 20492,
+          "read_write_words_per_job": 216832,
+          "extra_control_slots_per_job": 8192,
+          "products_per_second": 11513600,
+          "history_bytes_per_second": 86732800,
+          "metrics": {
+            "detected_hz": 1500.0,
+            "rejection_db": 69.117074448,
+            "false_alarms_of_3": 0.0
+          },
+          "checks": [
+            "correct_tone",
+            "rejection",
+            "controls"
+          ],
+          "model": {
+            "clock_slots_per_sample": 242,
+            "ramb36_equivalents": 41,
+            "extra_latency_samples": 960,
+            "model_total_ms": 90.0,
+            "max_instances_one_server_estimate": 4
+          }
+        },
+        {
+          "name": "automix",
+          "rate_hz": 96000,
+          "latency_samples": 0,
+          "latency_ms": 0.0,
+          "hop_samples": 1,
+          "real_products_per_job": 20,
+          "state_words": 16,
+          "read_write_words_per_job": 8,
+          "extra_control_slots_per_job": 32,
+          "products_per_second": 1920000,
+          "history_bytes_per_second": 3072000,
+          "metrics": {
+            "handover_90_samples": 2519.0,
+            "sum_error": 0.0,
+            "shared_first": 0.499894077,
+            "shared_second": 0.500093106,
+            "quiet_gain_db": -103.901062477
+          },
+          "checks": [
+            "simultaneous",
+            "transfer",
+            "quiet"
+          ],
+          "model": {
+            "clock_slots_per_sample": 72,
+            "ramb36_equivalents": 1,
+            "extra_latency_samples": 1,
+            "model_total_ms": 0.010417,
+            "max_instances_one_server_estimate": 14
+          }
+        },
+        {
+          "name": "acoustic_cancellation",
+          "rate_hz": 96000,
+          "latency_samples": 0,
+          "latency_ms": 0.0,
+          "hop_samples": 1,
+          "real_products_per_job": 392,
+          "state_words": 560,
+          "read_write_words_per_job": 386,
+          "extra_control_slots_per_job": 40,
+          "products_per_second": 37632000,
+          "history_bytes_per_second": 148224000,
+          "metrics": {
+            "reference_delay_samples": 288.0,
+            "filter_taps": 128.0,
+            "erle_db": 75.689774542,
+            "fixed_one_sample_offset_erle_db": -2.983468281,
+            "fixed_100ppm_drift_erle_db": -4.036420743,
+            "fixed_nonlinear_erle_db": 12.38074074,
+            "recovered_erle_db": 75.608442386,
+            "time_to_30db_samples": 2880.0,
+            "near_end_error_db": -48.542487026,
+            "double_talk_freeze_percent": 99.921875
+          },
+          "checks": [
+            "convergence",
+            "sensitivity_visible",
+            "double_talk",
+            "recovery"
+          ],
+          "model": {
+            "clock_slots_per_sample": 641,
+            "ramb36_equivalents": 1,
+            "extra_latency_samples": 1,
+            "model_total_ms": 0.010417,
+            "max_instances_one_server_estimate": 1
+          }
+        },
+        {
+          "name": "denoise",
+          "rate_hz": 96000,
+          "latency_samples": 2048,
+          "latency_ms": 21.333333,
+          "hop_samples": 1024,
+          "real_products_per_job": 104458,
+          "state_words": 15363,
+          "read_write_words_per_job": 202758,
+          "extra_control_slots_per_job": 24600,
+          "products_per_second": 9792938,
+          "history_bytes_per_second": 76034250,
+          "metrics": {
+            "noisy_snr_db": 10.52428323,
+            "processed_snr_db": 17.543407267,
+            "residual_dbfs": -37.395998977,
+            "training_frames": 8.0
+          },
+          "checks": [
+            "improved_snr",
+            "finite",
+            "bounded"
+          ],
+          "model": {
+            "clock_slots_per_sample": 226,
+            "ramb36_equivalents": 31,
+            "extra_latency_samples": 1024,
+            "model_total_ms": 32.0,
+            "max_instances_one_server_estimate": 4
+          }
+        },
+        {
+          "name": "speech_enhancement",
+          "rate_hz": 96000,
+          "latency_samples": 2048,
+          "latency_ms": 21.333333,
+          "hop_samples": 1024,
+          "real_products_per_job": 106508,
+          "state_words": 15363,
+          "read_write_words_per_job": 202758,
+          "extra_control_slots_per_job": 24600,
+          "products_per_second": 9985125,
+          "history_bytes_per_second": 76034250,
+          "metrics": {
+            "noisy_snr_db": 4.166877672,
+            "processed_snr_db": 19.087055299,
+            "residual_dbfs": -41.000346982,
+            "training_frames": 8.0
+          },
+          "checks": [
+            "improved_snr",
+            "finite",
+            "bounded"
+          ],
+          "model": {
+            "clock_slots_per_sample": 228,
+            "ramb36_equivalents": 31,
+            "extra_latency_samples": 1024,
+            "model_total_ms": 32.0,
+            "max_instances_one_server_estimate": 4
+          }
+        },
+        {
+          "name": "fft",
+          "rate_hz": 96000,
+          "latency_samples": 2048,
+          "latency_ms": 21.333333,
+          "hop_samples": 512,
+          "real_products_per_job": 50179,
+          "state_words": 8192,
+          "read_write_words_per_job": 96256,
+          "extra_control_slots_per_job": 0,
+          "products_per_second": 9408563,
+          "history_bytes_per_second": 72192000,
+          "metrics": {
+            "peak_bin": 32.0,
+            "amplitude_dbfs": -6.020599913,
+            "outside_main_lobe_db": -295.977992416,
+            "centre_timestamp_samples": 1024.0
+          },
+          "checks": [
+            "amplitude",
+            "index",
+            "leakage"
+          ],
+          "model": {
+            "clock_slots_per_sample": 193,
+            "ramb36_equivalents": 16,
+            "extra_latency_samples": 512,
+            "model_total_ms": 26.666667,
+            "max_instances_one_server_estimate": 5
+          }
+        },
+        {
+          "name": "spectrum_display",
+          "rate_hz": 96000,
+          "latency_samples": 9728,
+          "latency_ms": 101.333333,
+          "hop_samples": 512,
+          "real_products_per_job": 51204,
+          "state_words": 10242,
+          "read_write_words_per_job": 99331,
+          "extra_control_slots_per_job": 0,
+          "products_per_second": 9600750,
+          "history_bytes_per_second": 74498250,
+          "metrics": {
+            "updates": 23.0,
+            "replaced": 161.0,
+            "final_amplitude_dbfs": -6.020599913
+          },
+          "checks": [
+            "slow_reader",
+            "settled"
+          ],
+          "model": {
+            "clock_slots_per_sample": 198,
+            "ramb36_equivalents": 21,
+            "extra_latency_samples": 512,
+            "model_total_ms": 106.666667,
+            "max_instances_one_server_estimate": 5
+          }
+        },
+        {
+          "name": "audio_analyzer",
+          "rate_hz": 96000,
+          "latency_samples": 5632,
+          "latency_ms": 58.666667,
+          "hop_samples": 512,
+          "real_products_per_job": 51204,
+          "state_words": 9225,
+          "read_write_words_per_job": 98306,
+          "extra_control_slots_per_job": 0,
+          "products_per_second": 9600750,
+          "history_bytes_per_second": 73729500,
+          "metrics": {
+            "band_rms_dbfs": -9.03089987,
+            "error_db": 0.0,
+            "integration_hops": 8.0
+          },
+          "checks": [
+            "calibrated_tone"
+          ],
+          "model": {
+            "clock_slots_per_sample": 197,
+            "ramb36_equivalents": 19,
+            "extra_latency_samples": 512,
+            "model_total_ms": 64.0,
+            "max_instances_one_server_estimate": 5
+          }
+        },
+        {
+          "name": "phaser",
+          "rate_hz": 96000,
+          "latency_samples": 0,
+          "latency_ms": 0.0,
+          "hop_samples": 1,
+          "real_products_per_job": 6,
+          "state_words": 6,
+          "read_write_words_per_job": 5,
+          "extra_control_slots_per_job": 8,
+          "products_per_second": 576000,
+          "history_bytes_per_second": 1920000,
+          "metrics": {
+            "static_950_hz_null_db": -168.023483551,
+            "peak": 0.261153721,
+            "maximum_pole_radius": 0.983769957
+          },
+          "checks": [
+            "static_null",
+            "swept_poles",
+            "bounded"
+          ],
+          "model": {
+            "clock_slots_per_sample": 33,
+            "ramb36_equivalents": 1,
+            "extra_latency_samples": 1,
+            "model_total_ms": 0.010417,
+            "max_instances_one_server_estimate": 31
+          }
+        },
+        {
+          "name": "stereo_width",
+          "rate_hz": 96000,
+          "latency_samples": 0,
+          "latency_ms": 0.0,
+          "hop_samples": 1,
+          "real_products_per_job": 1,
+          "state_words": 1,
+          "read_write_words_per_job": 1,
+          "extra_control_slots_per_job": 6,
+          "products_per_second": 96000,
+          "history_bytes_per_second": 384000,
+          "metrics": {
+            "mono_error": 0.0,
+            "side_change_db": 3.521825181,
+            "peak": 0.88
+          },
+          "checks": [
+            "fold_down",
+            "gain"
+          ],
+          "model": {
+            "clock_slots_per_sample": 24,
+            "ramb36_equivalents": 1,
+            "extra_latency_samples": 1,
+            "model_total_ms": 0.010417,
+            "max_instances_one_server_estimate": 43
+          }
+        },
+        {
+          "name": "calibration_source",
+          "rate_hz": 96000,
+          "latency_samples": 0,
+          "latency_ms": 0.0,
+          "hop_samples": 1,
+          "real_products_per_job": 1,
+          "state_words": 96000,
+          "read_write_words_per_job": 1,
+          "extra_control_slots_per_job": 2,
+          "products_per_second": 96000,
+          "history_bytes_per_second": 384000,
+          "metrics": {
+            "pink_octave_spread_db": 0.01234224,
+            "pink_crest_db": 14.034436512,
+            "tone_bin_hz": 997.0,
+            "tone_peak": 0.25
+          },
+          "checks": [
+            "octave_balance",
+            "tone_frequency",
+            "peak_limit"
+          ],
+          "model": {
+            "clock_slots_per_sample": 20,
+            "ramb36_equivalents": 94,
+            "extra_latency_samples": 1,
+            "model_total_ms": 0.010417,
+            "max_instances_one_server_estimate": 2
+          }
+        }
+      ],
+      "admission": {
+        "slots_available": 1041,
+        "ramb36_available": 216.5,
+        "dsp48_available": 280,
+        "core_lut_margin_to_guideline": 9816,
+        "groups": {
+          "delay": {
+            "instances": {
+              "delay": 1
+            },
+            "slots": 24,
+            "slots_remaining": 1017,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 1,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "echo": {
+            "instances": {
+              "echo": 1
+            },
+            "slots": 19,
+            "slots_remaining": 1022,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 12,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "reverb": {
+            "instances": {
+              "reverb": 1
+            },
+            "slots": 30,
+            "slots_remaining": 1011,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 11,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "chorus": {
+            "instances": {
+              "chorus": 1
+            },
+            "slots": 27,
+            "slots_remaining": 1014,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 2,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "flanger": {
+            "instances": {
+              "flanger": 1
+            },
+            "slots": 23,
+            "slots_remaining": 1018,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 1,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "crossover": {
+            "instances": {
+              "crossover": 1
+            },
+            "slots": 44,
+            "slots_remaining": 997,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 1,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "multiband": {
+            "instances": {
+              "multiband": 1
+            },
+            "slots": 120,
+            "slots_remaining": 921,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 1,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "fir_correction": {
+            "instances": {
+              "fir_correction": 1
+            },
+            "slots": 147,
+            "slots_remaining": 894,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 1,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "feedback_suppression": {
+            "instances": {
+              "feedback_suppression": 1
+            },
+            "slots": 242,
+            "slots_remaining": 799,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 41,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "automix": {
+            "instances": {
+              "automix": 1
+            },
+            "slots": 72,
+            "slots_remaining": 969,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 1,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "acoustic_cancellation": {
+            "instances": {
+              "acoustic_cancellation": 1
+            },
+            "slots": 641,
+            "slots_remaining": 400,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 1,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "denoise": {
+            "instances": {
+              "denoise": 1
+            },
+            "slots": 226,
+            "slots_remaining": 815,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 31,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "speech_enhancement": {
+            "instances": {
+              "speech_enhancement": 1
+            },
+            "slots": 228,
+            "slots_remaining": 813,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 31,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "fft": {
+            "instances": {
+              "fft": 1
+            },
+            "slots": 193,
+            "slots_remaining": 848,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 16,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "spectrum_display": {
+            "instances": {
+              "spectrum_display": 1
+            },
+            "slots": 198,
+            "slots_remaining": 843,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 21,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "audio_analyzer": {
+            "instances": {
+              "audio_analyzer": 1
+            },
+            "slots": 197,
+            "slots_remaining": 844,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 19,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "phaser": {
+            "instances": {
+              "phaser": 1
+            },
+            "slots": 33,
+            "slots_remaining": 1008,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 1,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "stereo_width": {
+            "instances": {
+              "stereo_width": 1
+            },
+            "slots": 24,
+            "slots_remaining": 1017,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 1,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "calibration_source": {
+            "instances": {
+              "calibration_source": 1
+            },
+            "slots": 20,
+            "slots_remaining": 1021,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 94,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "live_fx": {
+            "instances": {
+              "delay": 1,
+              "echo": 1,
+              "reverb": 1,
+              "chorus": 1,
+              "flanger": 1,
+              "phaser": 1
+            },
+            "slots": 156,
+            "slots_remaining": 885,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 28,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "stereo_speaker": {
+            "instances": {
+              "crossover": 2,
+              "fir_correction": 2,
+              "delay": 2
+            },
+            "slots": 430,
+            "slots_remaining": 611,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 6,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "four_mic_panel": {
+            "instances": {
+              "automix": 1,
+              "feedback_suppression": 1,
+              "denoise": 1,
+              "speech_enhancement": 1
+            },
+            "slots": 768,
+            "slots_remaining": 273,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 104,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "conference": {
+            "instances": {
+              "acoustic_cancellation": 1,
+              "denoise": 1,
+              "automix": 1
+            },
+            "slots": 939,
+            "slots_remaining": 102,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 33,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "metering": {
+            "instances": {
+              "fft": 1,
+              "spectrum_display": 1,
+              "audio_analyzer": 1
+            },
+            "slots": 588,
+            "slots_remaining": 453,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 56,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "twelve_filters": {
+            "instances": {
+              "fir_correction": 12
+            },
+            "slots": 1764,
+            "slots_remaining": -723,
+            "min_parallel_servers": 2,
+            "min_dsp48": 8,
+            "ramb36": 12,
+            "model_fits": false,
+            "refusals": [
+              "single_server_overload"
+            ],
+            "qualified_for_hardware": false
+          },
+          "twelve_echo_cancellers": {
+            "instances": {
+              "acoustic_cancellation": 12
+            },
+            "slots": 7692,
+            "slots_remaining": -6651,
+            "min_parallel_servers": 8,
+            "min_dsp48": 32,
+            "ramb36": 12,
+            "model_fits": false,
+            "refusals": [
+              "single_server_overload"
+            ],
+            "qualified_for_hardware": false
+          },
+          "all_once": {
+            "instances": {
+              "delay": 1,
+              "echo": 1,
+              "reverb": 1,
+              "chorus": 1,
+              "flanger": 1,
+              "crossover": 1,
+              "multiband": 1,
+              "fir_correction": 1,
+              "feedback_suppression": 1,
+              "automix": 1,
+              "acoustic_cancellation": 1,
+              "denoise": 1,
+              "speech_enhancement": 1,
+              "fft": 1,
+              "spectrum_display": 1,
+              "audio_analyzer": 1,
+              "phaser": 1,
+              "stereo_width": 1,
+              "calibration_source": 1
+            },
+            "slots": 2508,
+            "slots_remaining": -1467,
+            "min_parallel_servers": 3,
+            "min_dsp48": 12,
+            "ramb36": 287,
+            "model_fits": false,
+            "refusals": [
+              "single_server_overload",
+              "memory_reserve"
+            ],
+            "qualified_for_hardware": false
+          }
+        }
+      },
+      "routing": {
+        "frames_per_case": 36004,
+        "dry_latency": 1,
+        "first_wet_sample": 12001,
+        "cases": [
+          "single_voice_insert",
+          "two_voice_send",
+          "late_return_dry_fallback"
+        ],
+        "scope": "Floating-point one-frame scheduler model. No RTL effect path."
+      }
+    },
+    "192000": {
+      "trials": [
+        {
+          "name": "delay",
+          "rate_hz": 192000,
+          "latency_samples": 1920.25,
+          "latency_ms": 10.001302,
+          "hop_samples": 1,
+          "real_products_per_job": 5,
+          "state_words": 2019,
+          "read_write_words_per_job": 5,
+          "extra_control_slots_per_job": 0,
+          "products_per_second": 960000,
+          "history_bytes_per_second": 3840000,
+          "metrics": {
+            "measured_delay_samples": 1920.25,
+            "retune_max_delta": 0.016311023,
+            "abrupt_max_delta": 0.999549238
+          },
+          "checks": [
+            "tap_centroid",
+            "smoother"
+          ],
+          "model": {
+            "clock_slots_per_sample": 24,
+            "ramb36_equivalents": 2,
+            "extra_latency_samples": 1,
+            "model_total_ms": 10.00651,
+            "max_instances_one_server_estimate": 21
+          }
+        },
+        {
+          "name": "echo",
+          "rate_hz": 192000,
+          "latency_samples": 24000,
+          "latency_ms": 125.0,
+          "hop_samples": 1,
+          "real_products_per_job": 2,
+          "state_words": 24002,
+          "read_write_words_per_job": 2,
+          "extra_control_slots_per_job": 0,
+          "products_per_second": 384000,
+          "history_bytes_per_second": 1536000,
+          "metrics": {
+            "tap_decay_db": -6.020599913,
+            "first_return": 24000.0,
+            "tap_count": 7.0
+          },
+          "checks": [
+            "delay",
+            "geometric"
+          ],
+          "model": {
+            "clock_slots_per_sample": 19,
+            "ramb36_equivalents": 24,
+            "extra_latency_samples": 1,
+            "model_total_ms": 125.005208,
+            "max_instances_one_server_estimate": 9
+          }
+        },
+        {
+          "name": "reverb",
+          "rate_hz": 192000,
+          "latency_samples": 3667,
+          "latency_ms": 19.098958,
+          "hop_samples": 1,
+          "real_products_per_job": 10,
+          "state_words": 21554,
+          "read_write_words_per_job": 8,
+          "extra_control_slots_per_job": 0,
+          "products_per_second": 1920000,
+          "history_bytes_per_second": 6144000,
+          "metrics": {
+            "estimated_rt60_s": 0.449586122,
+            "early_nonzero_percent": 2.0875,
+            "tail_db": -99.24331893
+          },
+          "checks": [
+            "decays",
+            "first_reflection"
+          ],
+          "model": {
+            "clock_slots_per_sample": 30,
+            "ramb36_equivalents": 22,
+            "extra_latency_samples": 1,
+            "model_total_ms": 19.104167,
+            "max_instances_one_server_estimate": 9
+          }
+        },
+        {
+          "name": "chorus",
+          "rate_hz": 192000,
+          "latency_samples": 3072,
+          "latency_ms": 16.0,
+          "hop_samples": 1,
+          "real_products_per_job": 8,
+          "state_words": 3082,
+          "read_write_words_per_job": 5,
+          "extra_control_slots_per_job": 0,
+          "products_per_second": 1536000,
+          "history_bytes_per_second": 3840000,
+          "metrics": {
+            "interpolation_snr_db": 80.326038153,
+            "difference_db": -5.272417558,
+            "min_wet_delay_ms": 12.0
+          },
+          "checks": [
+            "interpolation",
+            "different_sides"
+          ],
+          "model": {
+            "clock_slots_per_sample": 27,
+            "ramb36_equivalents": 4,
+            "extra_latency_samples": 1,
+            "model_total_ms": 16.005208,
+            "max_instances_one_server_estimate": 19
+          }
+        },
+        {
+          "name": "flanger",
+          "rate_hz": 192000,
+          "latency_samples": 576,
+          "latency_ms": 3.0,
+          "hop_samples": 1,
+          "real_products_per_job": 5,
+          "state_words": 581,
+          "read_write_words_per_job": 3,
+          "extra_control_slots_per_job": 0,
+          "products_per_second": 960000,
+          "history_bytes_per_second": 2304000,
+          "metrics": {
+            "static_null_db": -287.291550085,
+            "comb_spacing_hz": 500.0,
+            "swept_peak": 0.906251584,
+            "tail_rms": 0.0
+          },
+          "checks": [
+            "comb",
+            "bounded_decay"
+          ],
+          "model": {
+            "clock_slots_per_sample": 23,
+            "ramb36_equivalents": 1,
+            "extra_latency_samples": 1,
+            "model_total_ms": 3.005208,
+            "max_instances_one_server_estimate": 22
+          }
+        },
+        {
+          "name": "crossover",
+          "rate_hz": 192000,
+          "latency_samples": 58,
+          "latency_ms": 0.302083,
+          "hop_samples": 1,
+          "real_products_per_job": 20,
+          "state_words": 36,
+          "read_write_words_per_job": 16,
+          "extra_control_slots_per_job": 0,
+          "products_per_second": 3840000,
+          "history_bytes_per_second": 12288000,
+          "metrics": {
+            "sum_error_db": 0.0,
+            "max_group_delay_samples": 57.965457824,
+            "group_delay_1800_samples": 48.044505821
+          },
+          "checks": [
+            "flat_sum",
+            "causal"
+          ],
+          "model": {
+            "clock_slots_per_sample": 44,
+            "ramb36_equivalents": 1,
+            "extra_latency_samples": 1,
+            "model_total_ms": 0.307292,
+            "max_instances_one_server_estimate": 11
+          }
+        },
+        {
+          "name": "multiband",
+          "rate_hz": 192000,
+          "latency_samples": 58,
+          "latency_ms": 0.302083,
+          "hop_samples": 1,
+          "real_products_per_job": 30,
+          "state_words": 46,
+          "read_write_words_per_job": 20,
+          "extra_control_slots_per_job": 64,
+          "products_per_second": 5760000,
+          "history_bytes_per_second": 15360000,
+          "metrics": {
+            "low_gain_db": -10.860137071,
+            "high_gain_db": 0.0,
+            "time_to_6db_samples": 283.0,
+            "peak": 0.425795103
+          },
+          "checks": [
+            "isolated_low_band",
+            "bounded"
+          ],
+          "model": {
+            "clock_slots_per_sample": 120,
+            "ramb36_equivalents": 1,
+            "extra_latency_samples": 1,
+            "model_total_ms": 0.307292,
+            "max_instances_one_server_estimate": 4
+          }
+        },
+        {
+          "name": "fir_correction",
+          "rate_hz": 192000,
+          "latency_samples": 32,
+          "latency_ms": 0.166667,
+          "hop_samples": 1,
+          "real_products_per_job": 65,
+          "state_words": 130,
+          "read_write_words_per_job": 131,
+          "extra_control_slots_per_job": 0,
+          "products_per_second": 12480000,
+          "history_bytes_per_second": 100608000,
+          "metrics": {
+            "uncorrected_error_db": 5.192745165,
+            "max_corrected_error_db": 0.007858765,
+            "impulse_peak": 32.0
+          },
+          "checks": [
+            "response",
+            "linear_phase"
+          ],
+          "model": {
+            "clock_slots_per_sample": 147,
+            "ramb36_equivalents": 1,
+            "extra_latency_samples": 1,
+            "model_total_ms": 0.171875,
+            "max_instances_one_server_estimate": 3
+          }
+        },
+        {
+          "name": "feedback_suppression",
+          "rate_hz": 192000,
+          "latency_samples": 15360,
+          "latency_ms": 80.0,
+          "hop_samples": 1920,
+          "real_products_per_job": 246656,
+          "state_words": 40972,
+          "read_write_words_per_job": 466432,
+          "extra_control_slots_per_job": 16384,
+          "products_per_second": 24665600,
+          "history_bytes_per_second": 186572800,
+          "metrics": {
+            "detected_hz": 1500.0,
+            "rejection_db": 69.066821799,
+            "false_alarms_of_3": 0.0
+          },
+          "checks": [
+            "correct_tone",
+            "rejection",
+            "controls"
+          ],
+          "model": {
+            "clock_slots_per_sample": 259,
+            "ramb36_equivalents": 81,
+            "extra_latency_samples": 1920,
+            "model_total_ms": 90.0,
+            "max_instances_one_server_estimate": 2
+          }
+        },
+        {
+          "name": "automix",
+          "rate_hz": 192000,
+          "latency_samples": 0,
+          "latency_ms": 0.0,
+          "hop_samples": 1,
+          "real_products_per_job": 20,
+          "state_words": 16,
+          "read_write_words_per_job": 8,
+          "extra_control_slots_per_job": 32,
+          "products_per_second": 3840000,
+          "history_bytes_per_second": 6144000,
+          "metrics": {
+            "handover_90_samples": 5045.0,
+            "sum_error": 0.0,
+            "shared_first": 0.49997705,
+            "shared_second": 0.500010459,
+            "quiet_gain_db": -103.952207973
+          },
+          "checks": [
+            "simultaneous",
+            "transfer",
+            "quiet"
+          ],
+          "model": {
+            "clock_slots_per_sample": 72,
+            "ramb36_equivalents": 1,
+            "extra_latency_samples": 1,
+            "model_total_ms": 0.005208,
+            "max_instances_one_server_estimate": 7
+          }
+        },
+        {
+          "name": "acoustic_cancellation",
+          "rate_hz": 192000,
+          "latency_samples": 0,
+          "latency_ms": 0.0,
+          "hop_samples": 1,
+          "real_products_per_job": 776,
+          "state_words": 1104,
+          "read_write_words_per_job": 770,
+          "extra_control_slots_per_job": 40,
+          "products_per_second": 148992000,
+          "history_bytes_per_second": 591360000,
+          "metrics": {
+            "reference_delay_samples": 576.0,
+            "filter_taps": 256.0,
+            "erle_db": 75.739430406,
+            "fixed_one_sample_offset_erle_db": -2.994962315,
+            "fixed_100ppm_drift_erle_db": -3.966074993,
+            "fixed_nonlinear_erle_db": 12.261677471,
+            "recovered_erle_db": 75.675438812,
+            "time_to_30db_samples": 3840.0,
+            "near_end_error_db": -44.68765016,
+            "double_talk_freeze_percent": 99.9140625
+          },
+          "checks": [
+            "convergence",
+            "sensitivity_visible",
+            "double_talk",
+            "recovery"
+          ],
+          "model": {
+            "clock_slots_per_sample": 1217,
+            "ramb36_equivalents": 2,
+            "extra_latency_samples": 1,
+            "model_total_ms": 0.005208,
+            "max_instances_one_server_estimate": 0
+          }
+        },
+        {
+          "name": "denoise",
+          "rate_hz": 192000,
+          "latency_samples": 4096,
+          "latency_ms": 21.333333,
+          "hop_samples": 2048,
+          "real_products_per_job": 225290,
+          "state_words": 30723,
+          "read_write_words_per_job": 438278,
+          "extra_control_slots_per_job": 49176,
+          "products_per_second": 21120938,
+          "history_bytes_per_second": 164354250,
+          "metrics": {
+            "noisy_snr_db": 10.526823194,
+            "processed_snr_db": 18.199608838,
+            "residual_dbfs": -37.01600928,
+            "training_frames": 8.0
+          },
+          "checks": [
+            "improved_snr",
+            "finite",
+            "bounded"
+          ],
+          "model": {
+            "clock_slots_per_sample": 242,
+            "ramb36_equivalents": 61,
+            "extra_latency_samples": 2048,
+            "model_total_ms": 32.0,
+            "max_instances_one_server_estimate": 2
+          }
+        },
+        {
+          "name": "speech_enhancement",
+          "rate_hz": 192000,
+          "latency_samples": 4096,
+          "latency_ms": 21.333333,
+          "hop_samples": 2048,
+          "real_products_per_job": 229388,
+          "state_words": 30723,
+          "read_write_words_per_job": 438278,
+          "extra_control_slots_per_job": 49176,
+          "products_per_second": 21505125,
+          "history_bytes_per_second": 164354250,
+          "metrics": {
+            "noisy_snr_db": 4.190571918,
+            "processed_snr_db": 20.398294186,
+            "residual_dbfs": -41.316480615,
+            "training_frames": 8.0
+          },
+          "checks": [
+            "improved_snr",
+            "finite",
+            "bounded"
+          ],
+          "model": {
+            "clock_slots_per_sample": 244,
+            "ramb36_equivalents": 61,
+            "extra_latency_samples": 2048,
+            "model_total_ms": 32.0,
+            "max_instances_one_server_estimate": 2
+          }
+        },
+        {
+          "name": "fft",
+          "rate_hz": 192000,
+          "latency_samples": 4096,
+          "latency_ms": 21.333333,
+          "hop_samples": 1024,
+          "real_products_per_job": 108547,
+          "state_words": 16384,
+          "read_write_words_per_job": 208896,
+          "extra_control_slots_per_job": 0,
+          "products_per_second": 20352563,
+          "history_bytes_per_second": 156672000,
+          "metrics": {
+            "peak_bin": 32.0,
+            "amplitude_dbfs": -6.020599913,
+            "outside_main_lobe_db": -296.109244628,
+            "centre_timestamp_samples": 2048.0
+          },
+          "checks": [
+            "amplitude",
+            "index",
+            "leakage"
+          ],
+          "model": {
+            "clock_slots_per_sample": 209,
+            "ramb36_equivalents": 32,
+            "extra_latency_samples": 1024,
+            "model_total_ms": 26.666667,
+            "max_instances_one_server_estimate": 2
+          }
+        },
+        {
+          "name": "spectrum_display",
+          "rate_hz": 192000,
+          "latency_samples": 19456,
+          "latency_ms": 101.333333,
+          "hop_samples": 1024,
+          "real_products_per_job": 110596,
+          "state_words": 20482,
+          "read_write_words_per_job": 215043,
+          "extra_control_slots_per_job": 0,
+          "products_per_second": 20736750,
+          "history_bytes_per_second": 161282250,
+          "metrics": {
+            "updates": 23.0,
+            "replaced": 161.0,
+            "final_amplitude_dbfs": -6.020599913
+          },
+          "checks": [
+            "slow_reader",
+            "settled"
+          ],
+          "model": {
+            "clock_slots_per_sample": 214,
+            "ramb36_equivalents": 41,
+            "extra_latency_samples": 1024,
+            "model_total_ms": 106.666667,
+            "max_instances_one_server_estimate": 2
+          }
+        },
+        {
+          "name": "audio_analyzer",
+          "rate_hz": 192000,
+          "latency_samples": 11264,
+          "latency_ms": 58.666667,
+          "hop_samples": 1024,
+          "real_products_per_job": 110596,
+          "state_words": 18441,
+          "read_write_words_per_job": 212994,
+          "extra_control_slots_per_job": 0,
+          "products_per_second": 20736750,
+          "history_bytes_per_second": 159745500,
+          "metrics": {
+            "band_rms_dbfs": -9.03089987,
+            "error_db": 0.0,
+            "integration_hops": 8.0
+          },
+          "checks": [
+            "calibrated_tone"
+          ],
+          "model": {
+            "clock_slots_per_sample": 213,
+            "ramb36_equivalents": 37,
+            "extra_latency_samples": 1024,
+            "model_total_ms": 64.0,
+            "max_instances_one_server_estimate": 2
+          }
+        },
+        {
+          "name": "phaser",
+          "rate_hz": 192000,
+          "latency_samples": 0,
+          "latency_ms": 0.0,
+          "hop_samples": 1,
+          "real_products_per_job": 6,
+          "state_words": 6,
+          "read_write_words_per_job": 5,
+          "extra_control_slots_per_job": 8,
+          "products_per_second": 1152000,
+          "history_bytes_per_second": 3840000,
+          "metrics": {
+            "static_950_hz_null_db": -160.232047583,
+            "peak": 0.261137162,
+            "maximum_pole_radius": 0.991852054
+          },
+          "checks": [
+            "static_null",
+            "swept_poles",
+            "bounded"
+          ],
+          "model": {
+            "clock_slots_per_sample": 33,
+            "ramb36_equivalents": 1,
+            "extra_latency_samples": 1,
+            "model_total_ms": 0.005208,
+            "max_instances_one_server_estimate": 15
+          }
+        },
+        {
+          "name": "stereo_width",
+          "rate_hz": 192000,
+          "latency_samples": 0,
+          "latency_ms": 0.0,
+          "hop_samples": 1,
+          "real_products_per_job": 1,
+          "state_words": 1,
+          "read_write_words_per_job": 1,
+          "extra_control_slots_per_job": 6,
+          "products_per_second": 192000,
+          "history_bytes_per_second": 768000,
+          "metrics": {
+            "mono_error": 0.0,
+            "side_change_db": 3.521825181,
+            "peak": 0.88
+          },
+          "checks": [
+            "fold_down",
+            "gain"
+          ],
+          "model": {
+            "clock_slots_per_sample": 24,
+            "ramb36_equivalents": 1,
+            "extra_latency_samples": 1,
+            "model_total_ms": 0.005208,
+            "max_instances_one_server_estimate": 21
+          }
+        },
+        {
+          "name": "calibration_source",
+          "rate_hz": 192000,
+          "latency_samples": 0,
+          "latency_ms": 0.0,
+          "hop_samples": 1,
+          "real_products_per_job": 1,
+          "state_words": 192000,
+          "read_write_words_per_job": 1,
+          "extra_control_slots_per_job": 2,
+          "products_per_second": 192000,
+          "history_bytes_per_second": 768000,
+          "metrics": {
+            "pink_octave_spread_db": 0.012342293,
+            "pink_crest_db": 11.907546043,
+            "tone_bin_hz": 997.0,
+            "tone_peak": 0.25
+          },
+          "checks": [
+            "octave_balance",
+            "tone_frequency",
+            "peak_limit"
+          ],
+          "model": {
+            "clock_slots_per_sample": 20,
+            "ramb36_equivalents": 188,
+            "extra_latency_samples": 1,
+            "model_total_ms": 0.005208,
+            "max_instances_one_server_estimate": 1
+          }
+        }
+      ],
+      "admission": {
+        "slots_available": 520,
+        "ramb36_available": 216.5,
+        "dsp48_available": 280,
+        "core_lut_margin_to_guideline": 9816,
+        "groups": {
+          "delay": {
+            "instances": {
+              "delay": 1
+            },
+            "slots": 24,
+            "slots_remaining": 496,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 2,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "echo": {
+            "instances": {
+              "echo": 1
+            },
+            "slots": 19,
+            "slots_remaining": 501,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 24,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "reverb": {
+            "instances": {
+              "reverb": 1
+            },
+            "slots": 30,
+            "slots_remaining": 490,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 22,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "chorus": {
+            "instances": {
+              "chorus": 1
+            },
+            "slots": 27,
+            "slots_remaining": 493,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 4,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "flanger": {
+            "instances": {
+              "flanger": 1
+            },
+            "slots": 23,
+            "slots_remaining": 497,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 1,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "crossover": {
+            "instances": {
+              "crossover": 1
+            },
+            "slots": 44,
+            "slots_remaining": 476,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 1,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "multiband": {
+            "instances": {
+              "multiband": 1
+            },
+            "slots": 120,
+            "slots_remaining": 400,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 1,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "fir_correction": {
+            "instances": {
+              "fir_correction": 1
+            },
+            "slots": 147,
+            "slots_remaining": 373,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 1,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "feedback_suppression": {
+            "instances": {
+              "feedback_suppression": 1
+            },
+            "slots": 259,
+            "slots_remaining": 261,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 81,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "automix": {
+            "instances": {
+              "automix": 1
+            },
+            "slots": 72,
+            "slots_remaining": 448,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 1,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "acoustic_cancellation": {
+            "instances": {
+              "acoustic_cancellation": 1
+            },
+            "slots": 1217,
+            "slots_remaining": -697,
+            "min_parallel_servers": 3,
+            "min_dsp48": 12,
+            "ramb36": 2,
+            "model_fits": false,
+            "refusals": [
+              "single_server_overload"
+            ],
+            "qualified_for_hardware": false
+          },
+          "denoise": {
+            "instances": {
+              "denoise": 1
+            },
+            "slots": 242,
+            "slots_remaining": 278,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 61,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "speech_enhancement": {
+            "instances": {
+              "speech_enhancement": 1
+            },
+            "slots": 244,
+            "slots_remaining": 276,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 61,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "fft": {
+            "instances": {
+              "fft": 1
+            },
+            "slots": 209,
+            "slots_remaining": 311,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 32,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "spectrum_display": {
+            "instances": {
+              "spectrum_display": 1
+            },
+            "slots": 214,
+            "slots_remaining": 306,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 41,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "audio_analyzer": {
+            "instances": {
+              "audio_analyzer": 1
+            },
+            "slots": 213,
+            "slots_remaining": 307,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 37,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "phaser": {
+            "instances": {
+              "phaser": 1
+            },
+            "slots": 33,
+            "slots_remaining": 487,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 1,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "stereo_width": {
+            "instances": {
+              "stereo_width": 1
+            },
+            "slots": 24,
+            "slots_remaining": 496,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 1,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "calibration_source": {
+            "instances": {
+              "calibration_source": 1
+            },
+            "slots": 20,
+            "slots_remaining": 500,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 188,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "live_fx": {
+            "instances": {
+              "delay": 1,
+              "echo": 1,
+              "reverb": 1,
+              "chorus": 1,
+              "flanger": 1,
+              "phaser": 1
+            },
+            "slots": 156,
+            "slots_remaining": 364,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 54,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "stereo_speaker": {
+            "instances": {
+              "crossover": 2,
+              "fir_correction": 2,
+              "delay": 2
+            },
+            "slots": 430,
+            "slots_remaining": 90,
+            "min_parallel_servers": 1,
+            "min_dsp48": 4,
+            "ramb36": 8,
+            "model_fits": true,
+            "refusals": [],
+            "qualified_for_hardware": false
+          },
+          "four_mic_panel": {
+            "instances": {
+              "automix": 1,
+              "feedback_suppression": 1,
+              "denoise": 1,
+              "speech_enhancement": 1
+            },
+            "slots": 817,
+            "slots_remaining": -297,
+            "min_parallel_servers": 2,
+            "min_dsp48": 8,
+            "ramb36": 204,
+            "model_fits": false,
+            "refusals": [
+              "single_server_overload"
+            ],
+            "qualified_for_hardware": false
+          },
+          "conference": {
+            "instances": {
+              "acoustic_cancellation": 1,
+              "denoise": 1,
+              "automix": 1
+            },
+            "slots": 1531,
+            "slots_remaining": -1011,
+            "min_parallel_servers": 3,
+            "min_dsp48": 12,
+            "ramb36": 64,
+            "model_fits": false,
+            "refusals": [
+              "single_server_overload"
+            ],
+            "qualified_for_hardware": false
+          },
+          "metering": {
+            "instances": {
+              "fft": 1,
+              "spectrum_display": 1,
+              "audio_analyzer": 1
+            },
+            "slots": 636,
+            "slots_remaining": -116,
+            "min_parallel_servers": 2,
+            "min_dsp48": 8,
+            "ramb36": 110,
+            "model_fits": false,
+            "refusals": [
+              "single_server_overload"
+            ],
+            "qualified_for_hardware": false
+          },
+          "twelve_filters": {
+            "instances": {
+              "fir_correction": 12
+            },
+            "slots": 1764,
+            "slots_remaining": -1244,
+            "min_parallel_servers": 4,
+            "min_dsp48": 16,
+            "ramb36": 12,
+            "model_fits": false,
+            "refusals": [
+              "single_server_overload"
+            ],
+            "qualified_for_hardware": false
+          },
+          "twelve_echo_cancellers": {
+            "instances": {
+              "acoustic_cancellation": 12
+            },
+            "slots": 14604,
+            "slots_remaining": -14084,
+            "min_parallel_servers": 29,
+            "min_dsp48": 116,
+            "ramb36": 24,
+            "model_fits": false,
+            "refusals": [
+              "single_server_overload"
+            ],
+            "qualified_for_hardware": false
+          },
+          "all_once": {
+            "instances": {
+              "delay": 1,
+              "echo": 1,
+              "reverb": 1,
+              "chorus": 1,
+              "flanger": 1,
+              "crossover": 1,
+              "multiband": 1,
+              "fir_correction": 1,
+              "feedback_suppression": 1,
+              "automix": 1,
+              "acoustic_cancellation": 1,
+              "denoise": 1,
+              "speech_enhancement": 1,
+              "fft": 1,
+              "spectrum_display": 1,
+              "audio_analyzer": 1,
+              "phaser": 1,
+              "stereo_width": 1,
+              "calibration_source": 1
+            },
+            "slots": 3181,
+            "slots_remaining": -2661,
+            "min_parallel_servers": 7,
+            "min_dsp48": 28,
+            "ramb36": 562,
+            "model_fits": false,
+            "refusals": [
+              "single_server_overload",
+              "memory_reserve"
+            ],
+            "qualified_for_hardware": false
+          }
+        }
+      },
+      "routing": {
+        "frames_per_case": 72004,
+        "dry_latency": 1,
+        "first_wet_sample": 24001,
+        "cases": [
+          "single_voice_insert",
+          "two_voice_send",
+          "late_return_dry_fallback"
+        ],
+        "scope": "Floating-point one-frame scheduler model. No RTL effect path."
+      }
+    }
+  }
+}

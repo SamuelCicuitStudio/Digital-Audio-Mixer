@@ -4,7 +4,7 @@
 
 **One XC7A200T-2FBG484I per unit** · [Architecture](docs/FPGA-ARCHITECTURE.md) · [Phase gates](docs/FPGA-DEVELOPMENT-ROADMAP.md) · [Validation and current status](docs/FPGA-VALIDATION-REPORT.md)
 
-**Phase 7 · [Integrated mixer and timing review](docs/PHASE-7-RESULTS.md)**. The revised design passed all 34 Icarus benches and six-mixer simulations. The original integrated route missed 125 MHz by 3.517 ns. Keep hardware selection on hold until the revised implementation, clock crossings and external timing are verified.
+**Phase 8 · [Shared effects feasibility](docs/PHASE-8-RESULTS.md)**. Three rates, 57 reference trials and nine offline patch checks are recorded. Two simulators agreed on 264 arithmetic jobs. The live mixer still has zero optional effects. Extract board requirements while the mandatory FPGA timing gate stays open.
 
 [See the controls and limits for each input](docs/FEATURES.md). [Listen to an actual Verilog routing simulation](docs/HEAR-THE-MIXER.md) and reproduce it on a PC.
 
