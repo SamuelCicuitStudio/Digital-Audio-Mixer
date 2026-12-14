@@ -4,6 +4,24 @@
 
 The [Phase 5 timing experiment](PHASE-5-RESULTS.md) tests digital acquisition, holdover, timestamp arithmetic and loss. Independent clock hardware still needs qualification.
 
+## How fast can BETTY run?
+
+**125 MHz is the design target.** One cycle lasts 8 ns. A signal launched from a register must reach its next timed register before the capture edge, allowing for setup, skew and uncertainty. The slowest of these paths determines the minimum usable period for that domain. A different placement or schedule can change the result.
+
+- **Clock distribution.** [AMD DS181, table 32](https://docs.amd.com/api/khub/documents/iAkxxTOk96ANLJqYf2hgrQ/content#page=36) specifies a 628 MHz global BUFG clock tree limit for the 1.0 V −2 grade. Each memory, multiplier, wire and logic path has its own constraints.
+- **First full mixer route.** [ISE reported](../reports/audit/baseline-timing.json) an 11.517 ns minimum core period, equivalent to 86.828 MHz. The 125 MHz target missed by 3.517 ns. [Routing delay](FPGA-RESOURCE-BUDGET.md#where-the-original-route-missed-setup) dominated. This estimate does not establish operation at a lower clock. External delays and asynchronous crossings remain open.
+- **Revised design.** Use the [dashboard](FPGA-VALIDATION-REPORT.md#engineering-dashboard) for implementation status. The 6.470 ns [synthesis estimate](../reports/audit/synthesis-T.json) precedes actual routing. The older isolated strip also has a different timing path.
+
+The [paired simulation](../reports/implementation/S028T-regression.json) observed a 616-cycle peak for the full scene transition. The input strips execute in parallel. The count already includes all twelve.
+
+| Audio rate | Core floor for this workload alone | Shortest interval at 125 MHz | Spare core cycles | TDM8 bit clock |
+| --- | ---: | ---: | ---: | ---: |
+| 48 kHz | 29.568 MHz | 2,604 | 1,988 | 12.288 MHz |
+| 96 kHz | 59.136 MHz | 1,302 | 686 | 24.576 MHz |
+| 192 kHz | 118.272 MHz | 651 | 35 | 49.152 MHz |
+
+Multiply the peak cycle count by the sample rate to find the processing floor with zero reserve. For the margin use the shortest integer interval, `floor(125,000,000 / rate) − 616`. The core also serves synchronous network byte traffic. The [LINK receive deadlines](BETTY-LINK-PROTOCOL.md#record-deadlines-and-cable-direction) and [NETWORK arbitration](FPGA-INTERFACES.md#computer-audio-contract) assume 125 MHz. Even a slower audio profile cannot simply reduce this clock. Separate the domains and recheck crossings, window positions and queue service if the clock plan changes.
+
 ## Proposed timebase
 
 Select a local low-jitter audio reference in standalone mode. In a chain one elected master originates an epoch and a monotonically increasing sample counter. Compare a recovered reference against a disciplined local oscillator on each follower. Timestamp synchronization frames at ingress and egress in hardware. Estimate propagation and clock offset with periodic exchanges, bound asymmetry, filter frequency error and apply slow corrections. A FIFO absorbs phase uncertainty only. A persistent rate mismatch will exhaust it.
