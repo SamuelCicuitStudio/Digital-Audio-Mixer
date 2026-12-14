@@ -2,7 +2,7 @@
 `timescale 1ns/1ps
 // One direction. Rank counts upstream nodes. The two sides of a line run
 // simultaneously with complementary ranks. Reset on epoch or map change.
-module link_path #(parameter CHANNELS=12) (
+module link_path #(parameter CHANNELS=12, HOST=0) (
     input wire clk, rst, tick,
     input wire [31:0] epoch,
     input wire [63:0] sample,
@@ -17,7 +17,9 @@ module link_path #(parameter CHANNELS=12) (
     output reg aligned,
     output reg [6*CHANNELS-1:0] present,
     output reg [144*CHANNELS-1:0] pcm,
-    output reg [31:0] missing,errors
+    output reg [31:0] missing,errors,
+    input wire [6*CHANNELS-1:0] host_mask,
+    input wire [144*CHANNELS-1:0] host_pcm
 );
     localparam N=6*CHANNELS;
     localparam C=CHANNELS;
@@ -38,13 +40,26 @@ module link_path #(parameter CHANNELS=12) (
     wire [N-1:0] combined;
     wire [24*N-1:0] combined_pcm;
     wire available=received && rank!=0;
+    // Master injects computer returns only into slots reserved for DACs.
+    // Preserve sample alignment when the master lies inside the chain.
+    wire [25*N-1:0] returns;
+    generate if(HOST) begin: injection
+        reg [25*N-1:0] queue [0:7];
+        always @(posedge clk)
+            if(tick && !rst) queue[sample[2:0]]<={host_mask,host_pcm};
+        assign returns=rank==0 ? {host_mask,host_pcm} : queue[tag[2:0]];
+    end else begin: no_injection
+        assign returns=0;
+    end endgenerate
     genvar i;
     generate
         for(i=0;i<N;i=i+1) begin: slot
             wire own=slot_id==i/C;
-            assign combined[i]=age>=rank && (own ? delayed[24*C+i%C] : available && incoming[i]);
+            wire adc=own && delayed[24*C+i%C];
+            wire inject=returns[24*N+i];
+            assign combined[i]=age>=rank && (adc || inject || (available && incoming[i]));
             assign combined_pcm[24*i+:24]=combined[i] ?
-                (own ? delayed[24*(i%C)+:24] : in_pcm[24*i+:24]) : 0;
+                (adc ? delayed[24*(i%C)+:24] : inject ? returns[24*i+:24] : in_pcm[24*i+:24]) : 0;
         end
     endgenerate
     link_rx #(N) receiver(clk,rst,tick,epoch,tag+64'd1,generation,

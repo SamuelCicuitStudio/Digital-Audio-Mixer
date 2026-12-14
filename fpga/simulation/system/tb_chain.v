@@ -56,10 +56,10 @@ module line_trial #(parameter U=6, C=12)(output reg finished);
             link_sync lock(clk,rst,good[g],arm,tick,heartbeat,epoch,BASE,now,skew,run[g],hold[g],trim,losses);
             link_path #(C) east(clk,rst || !run[g],tick,epoch,now,16'd1,SIZE,INDEX,INDEX,present,pcm,
                 up && valid_b[A],first_b[A],last_b[A],inbound,valid_b[g],first_b[g],last_b[g],bb[g],
-                aligned_b[g],mb[g],xb[g],missed[g],errors[g]);
+                aligned_b[g],mb[g],xb[g],missed[g],errors[g],{N{1'b0}},{24*N{1'b0}});
             link_path #(C) west(clk,rst || !run[g],tick,epoch,now,16'd1,SIZE,REVERSE,INDEX,present,pcm,
                 down && valid_a[B],first_a[B],last_a[B],ba[B],valid_a[g],first_a[g],last_a[g],ba[g],
-                aligned_a[g],ma[g],xa[g],west_missed,west_errors);
+                aligned_a[g],ma[g],xa[g],west_missed,west_errors,{N{1'b0}},{24*N{1'b0}});
             assign mask[g]=ma[g]|mb[g];
             assign mix[g]=xa[g]|xb[g];
         end

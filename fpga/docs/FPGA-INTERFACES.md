@@ -27,7 +27,7 @@ Use generic I²S and TDM RX/TX with separate bit clock, frame marker and data la
 
 An external controller owns USB 2.0 High-Speed device operation, UAC2 descriptors, endpoint scheduling, isochronous transfers, clock feedback and service isolation. The FPGA exchanges synchronous PCM and exposes timestamped frame counts and FIFO levels. Compare separate playback/capture buffers with per-direction high and low watermarks. Test lost feedback and missed USB service intervals. Silence starved playback and report lost capture samples without interrupting the analog path.
 
-A standalone unit or the group's master exposes **only its local channels**. Disable USB audio on secondaries. Preserve the proposed PD charging output, subject to separate power and role validation. No USB host or protocol engine in FPGA. Neither USB MCU nor Linux processor is selected.
+A standalone unit or the [current computer gateway](INTEGRATION-INTERFACE.md#pc-connection-handoff) exposes **only its local channels**. Disable USB audio on secondaries. Preserve the proposed PD charging output, subject to separate power and role validation. No USB host or protocol engine in FPGA. Neither USB MCU nor Linux processor is selected.
 
 ## Computer-facing NETWORK
 

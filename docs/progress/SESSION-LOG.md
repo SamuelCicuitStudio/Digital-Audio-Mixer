@@ -319,3 +319,13 @@ Ran a Python PCM peer first, then verified FPGA Ethernet timing in cycles, CRC, 
 **14 December 2026 — Audible example of the mixer**
 
 [Rendered a 3.2-second stereo example](../../fpga/docs/HEAR-THE-MIXER.md) with the previously published Phase 3 fabric. Icarus switched four scenes while processing 153,600 input pairs. Each output matched an independent matrix calculation before 16-bit WAV export. The example demonstrates digital routing and summing. Phase 7 remains in progress.
+
+## S027B
+
+**14 December 2026 — Computer connection and local USB**
+
+Separated the timing leader and the PC gateway. Added a time slot for requests and grants, a group mailbox, full-system ISE project and [two-box simulation](../../fpga/simulation/system/tb_linked.v). Confirmed that only the gateway offers its local USB audio while a NETWORK session is live. The proposed PC chooser offers both paths on that unit. USB protocol and the virtual soundcard remain outside FPGA scope.
+
+ISim and Icarus passed the [gateway test](../../fpga/reports/implementation/S027B-gateway.json) at 2 + 3 + 6 connection positions, including a competing session, corruption and reconnection. Icarus also passed a full two-box digital path and a USB-to-NETWORK transition at three rates. These checks assume known neighbours, a valid clock and a PC session indication. The [operator guide](../architecture/LINKED-MIXERS.md) explains channel scope and loss behaviour.
+
+**Next** — Finish Phase 7 regression and check routed timing before judging combined capacity.

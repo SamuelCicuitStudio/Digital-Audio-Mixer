@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: CERN-OHL-P-2.0
 `timescale 1ns/1ps
-// Adjacent management windows carry a list of IDs nearest first. A port
-// with no heartbeat advertises zero neighbours. Propagate at most six hops.
+// Each port advertises ordered IDs nearest first. Forward on every poll.
+// On a changed advertisement, withdraw ready and inspect one ID per core
+// edge. This bounds the election path independently of the number of hops.
 module line_map (
     input wire clk,rst,poll,
     input wire [15:0] uid, preferred,
@@ -14,58 +15,65 @@ module line_map (
     output reg ready,changed,fault
 );
     wire [3:0] length={1'b0,count_a}+count_b+1'b1;
-    reg [15:0] ids [0:6];
-    reg [15:0] leader;
-    reg duplicate;
+    reg [95:0] old_a,old_b,left,right,seen;
+    reg [15:0] old_uid,preferred_id,leader;
+    reg [2:0] old_left,old_right,remaining_a,remaining_b;
     reg [1:0] stable;
-    reg [95:0] old_a,old_b;
-    reg [2:0] old_left,old_right;
-    reg [15:0] old_uid;
-    integer i,j;
-    always @* begin
-        for(i=0;i<6;i=i+1) begin
-            if(i<count_a) ids[i]=path_a[16*i+:16];
-            else ids[i]=path_b>>((i-count_a)*16);
-        end
-        ids[6]=uid;
-        leader=uid;
-        duplicate=!uid;
-        for(i=0;i<6;i=i+1) begin
-            if(i<length-1) begin
-                if(!ids[i] || ids[i]==uid) duplicate=1;
-                if(ids[i]==preferred || (leader!=preferred && ids[i]<leader)) leader=ids[i];
-                for(j=0;j<i;j=j+1)
-                    if(ids[i]==ids[j]) duplicate=1;
-            end
-        end
-    end
-    wire altered=path_a!=old_a || path_b!=old_b || uid!=old_uid ||
-                 count_a!=old_left || count_b!=old_right || elected!=leader;
+    reg scanning,initialized;
+    wire altered=!initialized || path_a!=old_a || path_b!=old_b ||
+                 uid!=old_uid || preferred!=preferred_id ||
+                 count_a!=old_left || count_b!=old_right;
+    wire [15:0] candidate=remaining_a!=0 ? left[15:0] : right[15:0];
+    wire [5:0] duplicate;
+    genvar i;
+    generate for(i=0;i<6;i=i+1) begin: check
+        assign duplicate[i]=candidate==seen[16*i+:16];
+    end endgenerate
     always @(posedge clk) begin
         if(rst) begin
             send_a<=0; send_b<=0; to_a<=0; to_b<=0;
             position<=0; units<=0; elected<=0;
             ready<=0; changed<=0; fault<=0; stable<=0;
-            old_a<=0; old_b<=0; old_left<=0; old_right<=0; old_uid<=0;
+            initialized<=0; scanning<=0;
         end else begin
-            changed<=0;
+            changed<=poll && altered;
             if(poll) begin
-                send_a<=count_b>=6 ? 7 : count_b+1'b1;
-                send_b<=count_a>=6 ? 7 : count_a+1'b1;
+                send_a<=count_b>=6 ? 3'd7 : count_b+1'b1;
+                send_b<=count_a>=6 ? 3'd7 : count_a+1'b1;
                 to_a<={path_b[79:0],uid};
                 to_b<={path_a[79:0],uid};
-                position<=count_a;
-                units<=length[2:0];
-                elected<=leader;
-                old_a<=path_a; old_b<=path_b; old_uid<=uid;
-                old_left<=count_a; old_right<=count_b;
-                changed<=altered;
-                fault<=duplicate || length>6;
-                if(duplicate || length>6 || altered) begin
-                    stable<=0; ready<=0;
-                end else if(stable==2) ready<=1;
-                else stable<=stable+1'b1;
+                if(stable!=3) stable<=stable+1'b1;
             end
+            if(poll && altered) begin
+                initialized<=1;
+                stable<=0; ready<=0;
+                position<=count_a; units<=length[2:0];
+                old_a<=path_a; old_b<=path_b;
+                old_left<=count_a; old_right<=count_b;
+                old_uid<=uid; preferred_id<=preferred;
+                remaining_a<=count_a; remaining_b<=count_b;
+                left<=path_a; right<=path_b;
+                seen<={80'd0,uid}; leader<=uid;
+                fault<=uid==0 || length>6;
+                scanning<=uid!=0 && length<=6;
+            end else if(scanning) begin
+                if(remaining_a==0 && remaining_b==0) begin
+                    elected<=leader;
+                    scanning<=0;
+                end else begin
+                    if(!candidate || |duplicate) fault<=1;
+                    if(candidate==preferred_id || (leader!=preferred_id && candidate<leader))
+                        leader<=candidate;
+                    seen<={seen[79:0],candidate};
+                    if(remaining_a!=0) begin
+                        left<=left>>16;
+                        remaining_a<=remaining_a-1'b1;
+                    end else begin
+                        right<=right>>16;
+                        remaining_b<=remaining_b-1'b1;
+                    end
+                end
+            end else if(initialized && !fault && stable==3) ready<=1;
         end
     end
 endmodule

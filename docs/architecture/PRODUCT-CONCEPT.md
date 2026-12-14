@@ -54,7 +54,7 @@ The PHONES jack takes the same 6.35 mm plug diameter as the centre of each combo
 | Mark | Purpose |
 | --- | --- |
 | WI-FI | One hotspot antenna for browser control, settings and meters. |
-| NETWORK | One Gigabit RJ45 for computer audio, control, configuration and discovery. Connect the group master here. |
+| NETWORK | One Gigabit RJ45 for computer audio, control, configuration and discovery. The PC may connect here on any member of a locked chain. |
 | USB-C + PD | One USB 2.0 High-Speed device for local audio and service. Charging remains a separate power proposal. |
 | PHONES and LEVEL | Local 6.35 mm stereo headphone output for Main L/R. The knob changes only this jack. |
 
@@ -103,8 +103,8 @@ Listen to Main L/R through the engineer’s wired PHONES output. Feed the band w
 | Standalone | No host needed | Wi-Fi or NETWORK |
 | Local audio interface | USB-C on this unit | Wi-Fi or NETWORK |
 | Single network interface | NETWORK | Same cable or Wi-Fi |
-| Linked system | BETTY Virtual Soundcard via the master’s NETWORK | Same cable or Wi-Fi |
-| USB on the master of a group | Master’s local channels only | Wi-Fi or NETWORK |
+| Linked system | BETTY Virtual Soundcard via NETWORK on the serving unit | Same cable or Wi-Fi |
+| USB on the NETWORK serving unit | That unit’s local channels only | Wi-Fi or NETWORK |
 
 Disable USB audio on every secondary while linked. The USB service policy during a live show is still open. See [USB profiles](../decisions/ADR-004.md) and [shared Ethernet](../decisions/ADR-010.md).
 

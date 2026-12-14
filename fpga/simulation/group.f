@@ -1,0 +1,13 @@
+rtl/synchronization/frame_fifo.v
+rtl/audio_interfaces/serial_audio.v
+rtl/audio_interfaces/audio_bridge.v
+rtl/core/crc32_byte.v
+rtl/betty_link/protocol/link_codec.v
+rtl/betty_link/forwarding/link_path.v
+rtl/betty_link/management/line_map.v
+rtl/synchronization/link_sync.v
+rtl/betty_link/management/map_lease.v
+rtl/synchronization/link_stamps.v
+rtl/betty_link/management/gateway.v
+rtl/betty_link/management/system_group.v
+simulation/system/tb_group.v

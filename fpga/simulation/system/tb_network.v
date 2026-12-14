@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: CERN-OHL-P-2.0
 `timescale 1ns/1ps
 module tb_network;
+    reg serve=1;
     reg clk=0,rst=1,tick=0,rv=0,write=0,last=0,consume=0;
     reg [63:0] cursor=0;
     reg [15:0] slack=0;
@@ -19,7 +20,7 @@ module tb_network;
     betty_network dut(clk,rst,tick,cursor,slack,48'h020000000001,48'h020000000002,
         32'hc0000201,32'hc0000202,32'd7,8'd1,capture,playback,valid,rv,data,tv,out,
         write,last,byte_in,available,consume,management,mgmt_last,head,missing,
-        rejected,high,bad,dropped,overruns,arrival);
+        rejected,high,bad,dropped,overruns,arrival,serve);
     task fail;
         begin
             $display("FAIL network clk=%0d frame=%0d byte=%0d out=%h expected=%h cursor=%0d queue=%0d lost=%0d reject=%0d bad=%0d drops=%0d tag=%h",
@@ -115,7 +116,23 @@ module tb_network;
         consume=0;
         repeat(80) @(negedge clk);
         if(management || !available || frames!=9) fail;
-        $display("PASS network capture=8 playout=7 loss=1 invalid=4 refused=3 stalled=12 high=4 launch=%0d",offset);
+        // Audio is idle here, but the supervisor still needs discovery.
+        serve=0; cursor=0;
+        @(negedge clk);
+        receive(0);
+        process_tick(0);
+        receive(-1);
+        if(!management || frames!=9 || high!=0) fail;
+        consume=1;
+        for(i=0;i<60;i=i+1) begin
+            if(head!==arp[i+8] || mgmt_last!==(i==59)) fail;
+            write=1; byte_in=arp[i+8]; last=i==59;
+            @(negedge clk);
+        end
+        consume=0; write=0; last=0;
+        repeat(220) @(negedge clk);
+        if(management || !available || frames!=10 || valid || missing) fail;
+        $display("PASS network inactive_management=1 capture=8 playout=7 loss=1 invalid=4 refused=3 stalled=12 high=4 launch=%0d",offset);
         $finish;
     end
 endmodule

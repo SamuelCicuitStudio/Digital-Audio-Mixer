@@ -16,6 +16,7 @@ for arguments in (
     ["tests/vectors/link.py"],
     ["tests/vectors/network.py"],
     ["tests/vectors/duplex.py"],
+    ["tests/vectors/system.py"],
     ["scripts/budget.py"],
     ["scripts/precision.py"],
 ):

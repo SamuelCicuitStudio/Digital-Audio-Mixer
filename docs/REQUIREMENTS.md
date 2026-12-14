@@ -23,7 +23,7 @@
 | REQ-USB-001 | CONFIRMED | Provide one front USB-C High-Speed USB 2.0 peripheral for local multichannel recording, playback and service. No USB host port. |
 | REQ-USB-002 | CONFIRMED | Retain Windows ASIO support as a professional audio requirement. Target USB Audio Class 2.0 and native OS drivers for ordinary local use. Qualify ASIO, supported profiles and licensing separately from the network driver. |
 | REQ-USB-003 | PROPOSED | Check direct twelve-channel and universal 12 capture + 12 playback profiles at 48, 96 and 192 kHz. Exclude separate Main returns from these figures. |
-| REQ-USB-004 | CONFIRMED | In a chain expose only the master’s own audio over its USB port. Disable USB audio on secondaries. Never redirect group channels to USB. |
+| REQ-USB-004 | CONFIRMED | While a PC session is active on NETWORK, only that box may serve USB audio, limited to its own channels. Both connections can be present on that box. Disable secondary USB audio. |
 | REQ-USB-005 | CONFIRMED | Keep a proposed PD charging output on the same socket subject to supply margin and role validation. Keep the AC-powered mixer independent of VBUS. |
 | REQ-USB-006 | PROPOSED | Offer a reduced stereo compatibility profile for tested hosts. Check capture, playback, recovery and service isolation. |
 | REQ-CTRL-001 | DEFERRED | Direct USB control surface support is outside this revision. Keep its former host port off the panel. Revisit only with a future interface decision. |
@@ -33,7 +33,7 @@
 | REQ-NET-004 | CONFIRMED | Provide a BETTY Virtual Soundcard with configurable channel profiles for one to six units and one logical PC interface via NETWORK. |
 | REQ-NET-005 | PROPOSED | Prioritise audio and synchronisation over management. Compare internal switching with packet classification. Bound queue delay, loss, clock error and recovery under load. |
 | REQ-LINK-001 | CONFIRMED | Each unit has dedicated rear RJ45 LINK A and B with CAT5e/CAT6 cabling for deterministic intermodule sound and timing. Chain up to six boxes B to A. Allow the master at any position. |
-| REQ-LINK-002 | CONFIRMED | Discover devices, preserve identity and present one group control view and one network channel map through the master. Validate both branches with an interior master. |
+| REQ-LINK-002 | CONFIRMED | Allow the computer to use NETWORK on any member of a locked chain. Select one serving box automatically. Keep the same clock leader, channel map and group identity when the PC moves. Validate both branches. |
 | REQ-LINK-003 | PROPOSED | Synchronize units, align local and remote audio, preserve channel assignments during link faults and keep unaffected local inputs live. Set limits for drift, skew, delay and recovery before testing. |
 | REQ-MON-001 | CONFIRMED | PHONES is a wired 6.35 mm stereo Main L/R jack. LEVEL affects this jack alone. Omit dedicated wireless monitoring hardware, receiver, antenna and expansion reservation. |
 | REQ-MON-006 | CONFIRMED | Drive band monitoring over wired AUX sends into suitable external amplification. |

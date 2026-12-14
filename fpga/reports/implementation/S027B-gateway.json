@@ -1,0 +1,28 @@
+{
+  "result": "PASS gateway positions=11 overlap=0 dual_pc=1 corrupt=1 reconnect=1",
+  "vectors": {},
+  "target": "xc7a200t-2-fbg484",
+  "simulation": [
+    "ISim",
+    "Icarus Verilog"
+  ],
+  "hardware_tested": false,
+  "source_sha256": {
+    "reference_models/ethernet.py": "71288575c3f28344846ffdd73ea5de818d76556e4d8f041f728952f600f66e50",
+    "reference_models/fixed_point/arithmetic.py": "f521b3c2d316211f743957b874155fd01d7aef36c64415f3dc0222d519d2dc03",
+    "reference_models/fixed_point/fabric.py": "f44f701ea730e3624da90409ff000da5a622be8cac634271a93a935759526f74",
+    "reference_models/fixed_point/filters.py": "addcba6b4b6633d47b85c51566b15addf4cfee7390caf0ed61a0b1e59c62153e",
+    "reference_models/fixed_point/strip.py": "510a770cdba34e00214e3462a888391887fb6105c748d45399886c049f14a7f4",
+    "reference_models/floating_point/design.py": "f8025f67547065d508008f386c7d5f716458e7f42ae67f481a7614aee7dc8728",
+    "reference_models/floating_point/signals.py": "28727a08a9d792809465dc928ef24badf9d58f541dd54ad7879e54eff4a86edf",
+    "reference_models/floating_point/strip.py": "b0d2b1883539ce65bbb6631eb2f7dd92ffa57a479bfbc81cb91b7c2ac576bdaa",
+    "reference_models/link.py": "8c01412fbdbc92eb0cd936ef37210f3cbc5b875556cfcc9e1f938b6a7e8c70f0",
+    "reference_models/pc_peer.py": "84d3b2a0d5e058499e89c6713a49a55e9905d69e72697704c29484c46070b445",
+    "rtl/betty_link/management/gateway.v": "5ace7d6db2841ea4e9c14b6d03f0b8f37e39389023f38c5a7971a769c8ad998a",
+    "rtl/core/crc32_byte.v": "760d8f245c4d83fee7b94dd32269cc41d4869bb18370f3092e38a2eda06942b8",
+    "scripts/evidence.py": "9822fcb993447c993607cdea36514fd622e0364f18a02445e7d491b607f34704",
+    "scripts/verify.sh": "b7d356f0d37b794a840880443bde644918cab033ee04186be4a7ce31af092914",
+    "simulation/gateway.f": "3e3fe096d8a04804843d751926cbab1035323ed900b4381716a815eb32f80c52",
+    "simulation/system/tb_gateway.v": "edab5633ce2914778c773302bab79e0cb0f934bf4a26a8346f2a775cb502be45"
+  }
+}

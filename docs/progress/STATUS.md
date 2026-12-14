@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) · [Handbook](../README.md) · [Roadmap](../ROADMAP.md) · [Development log](SESSION-LOG.md)
 
-**14 December 2026 · [S027](SESSION-LOG.md#s027) · Computer Ethernet audio**
+**14 December 2026 · [S027B](SESSION-LOG.md#s027b) · PC connection handoff**
 
 [![BETTY with one Wi-Fi connection and fixed Main outputs](../../mechanical/fit-view.png)](../../mechanical/README.md)
 
@@ -10,14 +10,14 @@
 
 [Phase 6 · Computer Ethernet audio](../../fpga/docs/PHASE-6-RESULTS.md). Two HDL simulators verified 72-channel duplex traffic and management at three rates. A Python UDP peer ran on local loopback.
 
-Integrate mandatory functions in one Artix-7 project and check actual timing, capacity and clock boundaries. See the [FPGA phase gates](../../fpga/docs/FPGA-DEVELOPMENT-ROADMAP.md). Physical I/O timing and audio performance remain unverified.
+The [integrated system](../../fpga/docs/INTEGRATION-INTERFACE.md) is under test. ISim and Icarus agree on [gateway arbitration](../../fpga/reports/implementation/S027B-gateway.json) at eleven PC connection positions. Phase 7 still requires the combined regression and implementation audit. See the [FPGA phase gates](../../fpga/docs/FPGA-DEVELOPMENT-ROADMAP.md). Physical I/O timing and audio performance remain unverified.
 
 [Hear the mixer](../../fpga/docs/HEAR-THE-MIXER.md) in a 3.2-second stereo routing demo. Icarus rendered 153,600 sample pairs and an independent reference matched every one. This is an offline simulation.
 
 ## Confirmed scope
 
 - Twelve FLEX sockets and fixed MAIN L/R on every unit. The PHONES output carries Main L/R and the band uses wired AUX sends. One Wi-Fi antenna serves remote control only.
-- [USB-C](../decisions/ADR-004.md) uses USB 2.0 High-Speed for local audio and service. The proposed charging output remains. In a group the master exposes only local audio over USB and secondary USB audio is disabled.
+- [USB-C](../decisions/ADR-004.md) uses USB 2.0 High-Speed for local audio and service. The proposed charging output remains. In a group with an active PC session, [only the box serving NETWORK offers local USB audio](../architecture/LINKED-MIXERS.md#when-both-cables-are-connected).
 - [NETWORK](../decisions/ADR-010.md) combines Gigabit computer audio, control, configuration and discovery. The planned BETTY Virtual Soundcard represents one to six units. The two rear LINK connectors carry intermodule sound and timing. Any unit can be master.
 - FPGA audio and Linux management. Design for 24-bit sound at 96 kHz and ≤250 µs on the local analog path. These performance targets have not been measured.
 

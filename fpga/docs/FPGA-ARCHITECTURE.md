@@ -38,7 +38,7 @@ flowchart LR
 | F04 | [Timing](CLOCK-ARCHITECTURE.md) | Maintain one epoch and sample timeline per group, handle missing references and realign safely. No stalled client may block the sample tick. |
 | F05 | [BETTY-Link](BETTY-LINK-PROTOCOL.md) | Receive, validate, insert and forward in both directions. Keep remote track identity after a break. Qualify two to six boxes including an interior master. |
 | F06 | [Network](FPGA-INTERFACES.md) | Schedule Ethernet PCM independently from Linux. Bound management latency and queue occupancy under simultaneous traffic. |
-| F07 | USB and supervision | Exchange local PCM and clock feedback with an external controller. Permit USB audio only on standalone or master. Isolate service, charge and supervisor faults. |
+| F07 | USB and supervision | Exchange local PCM and clock feedback with an external controller. Permit local USB audio on a standalone unit or the [PC gateway](INTEGRATION-INTERFACE.md#pc-connection-handoff). Isolate service, charge and supervisor faults. |
 | F08 | Diagnostics and control | Count deadline misses, clips, invalid samples, CRC faults, FIFO extremes, link transitions and last applied generation. Timestamp coherent meter snapshots. Retain audio during management reset. |
 | F09 | [Memory](MEMORY-ARCHITECTURE.md) | Keep critical state on chip. A stalled effects memory must never delay a fast route. Test each fault policy and report high-water marks. |
 

@@ -6,7 +6,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from summarize import BUILD, PART, results
+from summarize import BUILD, PART, field, results
 
 ROOT = BUILD.parent
 
@@ -32,6 +32,28 @@ def bench(run, name, engine):
     return {"result": passed[0], "vectors": vectors}
 
 
+def serial_clocks(routed):
+    """Require the independent TDM constraints to cover actual paths."""
+    report = (routed / "timing.twr").read_text(errors="replace")
+    summary = {}
+    for name in ("converter_clk", "peer_clk"):
+        header = "Timing constraint: TS_" + name + " ="
+        group = report.split(header, 1)[-1].split("Timing constraint:", 1)[0]
+        if header not in report or "20 ns HIGH 50%" not in group:
+            raise ValueError("Missing serial constraint " + name)
+        count = int(field(r"(\d+) paths analyzed", group))
+        errors = int(field(r"(\d+) timing errors detected", group))
+        if not count or errors:
+            raise ValueError("Unverified " + name)
+        summary[name] = {
+            "paths": count,
+            "period_ns": 20,
+            "minimum_period_ns": float(field(r"Minimum period is\s+([\d.]+)ns", group)),
+            "first_slack_ns": float(field(r"Slack:\s+([+\d.-]+)ns", group)),
+        }
+    return summary
+
+
 def evidence(name, isim, iverilog, routed=None, study=None):
     data = bench(isim, name, "isim")
     if data != bench(iverilog, name, "iverilog"):
@@ -39,7 +61,9 @@ def evidence(name, isim, iverilog, routed=None, study=None):
     manifest = ROOT / "simulation" / (name + ".f")
     files = [manifest, ROOT / "scripts" / "verify.sh", ROOT / "scripts" / "evidence.py"]
     files.extend(ROOT / line for line in manifest.read_text().splitlines() if line)
-    generator = ROOT / "tests" / "vectors" / (name + ".py")
+    generator = (
+        ROOT / "tests" / "vectors" / (("system" if name == "linked" else name) + ".py")
+    )
     if generator.is_file():
         files.append(generator)
     references = ROOT / "reference_models"
@@ -58,9 +82,13 @@ def evidence(name, isim, iverilog, routed=None, study=None):
     )
     if routed:
         data["implementation"] = results(routed, "betty_" + name)
+        constraint = "probe.ucf"
+        if name == "system":
+            constraint = "system.ucf"
+            data["implementation"]["serial_clocks"] = serial_clocks(routed)
         files.extend(
             [
-                ROOT / "constraints" / "ise" / "probe.ucf",
+                ROOT / "constraints" / "ise" / constraint,
                 ROOT / "scripts" / "ise.sh",
                 ROOT / "scripts" / "summarize.py",
             ]

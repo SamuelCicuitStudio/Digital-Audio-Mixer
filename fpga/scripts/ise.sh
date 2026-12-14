@@ -12,7 +12,11 @@ case "${1:-}" in
     strip) top=betty_strip
         files=(rtl/dsp/arithmetic/round_sat.v rtl/dsp/filters/filter_dot.v rtl/dsp/filters/strip_eq.v
                rtl/dsp/dynamics/*.v rtl/dsp/analysis/peak_rms.v rtl/top/betty_strip.v) ;;
-    *) echo "usage: bash scripts/ise.sh probe|dsp|foundations|strip" >&2; exit 2 ;;
+    system) top=betty_system; files=()
+        while read -r file; do
+            case "$file" in rtl/*) files+=("$file");; esac
+        done < simulation/system.f ;;
+    *) echo "usage: bash scripts/ise.sh probe|dsp|foundations|strip|system" >&2; exit 2 ;;
 esac
 part=xc7a200t-2-fbg484
 mkdir -p build
@@ -40,7 +44,9 @@ stage() {
     "$@" > "$tool.log" 2>&1 || { tail -n 40 "$tool.log"; exit 1; }
 }
 stage xst -ifn design.xst -ofn design.syr
-stage ngdbuild -p "$part" -uc ../../constraints/ise/probe.ucf design.ngc design.ngd
+constraint=probe
+if [ "$1" = system ]; then constraint=system; fi
+stage ngdbuild -p "$part" -uc "../../constraints/ise/$constraint.ucf" design.ngc design.ngd
 stage map -p "$part" -w -ol high -o mapped.ncd design.ngd design.pcf
 stage par -w -ol high mapped.ncd routed.ncd design.pcf
 stage trce -v 10 -u 10 routed.ncd design.pcf -o timing.twr

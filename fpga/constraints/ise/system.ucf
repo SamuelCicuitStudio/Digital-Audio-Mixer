@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: CERN-OHL-P-2.0
+# Three independent internal clock checks. No board-specific pin assignment.
+NET "clk" TNM_NET = "core_clk";
+TIMESPEC "TS_core_clk" = PERIOD "core_clk" 8 ns HIGH 50%;
+NET "adc_clk" TNM_NET = "converter_clk";
+TIMESPEC "TS_converter_clk" = PERIOD "converter_clk" 20 ns HIGH 50%;
+NET "usb_clk" TNM_NET = "peer_clk";
+TIMESPEC "TS_peer_clk" = PERIOD "peer_clk" 20 ns HIGH 50%;

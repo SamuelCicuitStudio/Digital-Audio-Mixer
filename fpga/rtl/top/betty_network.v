@@ -24,7 +24,8 @@ module betty_network #(parameter N=12) (
     output wire [7:0] mgmt_head,
     output wire [31:0] missing,rejected,
     output wire [2:0] high,
-    output reg [31:0] malformed,dropped,overruns,arrival
+    output reg [31:0] malformed,dropped,overruns,arrival,
+    input wire serve
 );
     localparam SIZE=66+4*N;
     wire take,ready,busy,overrun,fault,refused,audio,bad;
@@ -33,13 +34,13 @@ module betty_network #(parameter N=12) (
     wire [24*N-1:0] pcm;
     reg [31:0] clock_count,received_at;
     reg prev;
-    pcm_packet #(N) tx(clk,rst,tick,device_mac,peer_mac,device_ip,peer_ip,generation,rate,
+    pcm_packet #(N) tx(clk,rst || !serve,tick && serve,device_mac,peer_mac,device_ip,peer_ip,generation,rate,
         sample,capture,take,frame,ready,busy,overrun);
-    mac_tx #(SIZE) send(clk,rst,ready,busy || tick,frame,ticks_left,write,last,mgmt_byte,
+    mac_tx #(SIZE) send(clk,rst,ready && serve,busy || (tick && serve),frame,ticks_left,write,last,mgmt_byte,
         writable,take,tx_valid,tx_data,fault);
     mac_rx #(N) receive(clk,rst,rx_valid,rx_data,device_mac,peer_mac,device_ip,peer_ip,
         generation,rate,consume,management,mgmt_last,mgmt_head,audio,bad,refused,tag,pcm);
-    playout #(N) queue(clk,rst,tick,sample,audio,tag,pcm,playback,valid,missing,rejected,high);
+    playout #(N) queue(clk,rst || !serve,tick,sample,audio && serve,tag,pcm,playback,valid,missing,rejected,high);
     always @(posedge clk) begin
         if(rst) begin
             prev<=0; clock_count<=0; malformed<=0; dropped<=0; overruns<=0;

@@ -17,6 +17,10 @@ while {[gets $input line]>=0} {
     if {[string match "rtl/*" $line]} {xfile add ../../$line}
 }
 close $input
-xfile add ../../constraints/ise/probe.ucf
+if {$name eq "system"} {
+    xfile add ../../constraints/ise/system.ucf
+} else {
+    xfile add ../../constraints/ise/probe.ucf
+}
 project set top betty_$name
 project close

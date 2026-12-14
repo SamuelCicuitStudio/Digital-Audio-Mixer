@@ -2,13 +2,35 @@
 
 [Product guide](PRODUCT-CONCEPT.md) · [Network architecture](../decisions/ADR-010.md) · [Bandwidth planner](bandwidth.html) · [Tests](../validation/TEST-PLAN.md)
 
-**System target** · One to six identical BETTY units, one master anywhere in the line and one control view. Each unit keeps its own FPGA, analog front end, local Main buses and AC supply.
+**System target** · One to six identical BETTY units, one timing leader, one PC connection anywhere in the line and one control view. Each unit keeps its own FPGA, analog front end, local Main buses and AC supply.
 
 ## How to connect the boxes
 
 1. Connect rear LINK B to LINK A of the next box. For six units use five jumpers. Leave the ends open. Keep these ports off the general LAN.
-2. Select one master. Connect its front NETWORK port to the PC directly or through a suitable wired network. The same Gigabit path serves multichannel audio, discovery, configuration and control. Use the Wi-Fi hotspot for browser control only.
-3. Confirm unit IDs, channel labels, clock lock and routes. Select a BETTY Virtual Soundcard profile on the computer. The master’s USB-C port is a local interface. Secondary USB audio is disabled.
+2. Connect the front NETWORK port of **any** unit to the PC directly or through a suitable wired network. Establish a BETTY session. The serving box is the computer-facing master, also called the gateway. The same Gigabit path serves multichannel audio, discovery, configuration and control. Use the Wi-Fi hotspot for browser control only.
+3. Confirm unit IDs, channel labels, clock lock and routes. Select a BETTY Virtual Soundcard profile on the computer. Use USB-C on that same box for local audio. The timing leader can be a different box.
+
+## When both cables are connected
+
+Example with three units in their default 6-in, 6-out layout and the PC using NETWORK on M3. These are proposed names for the PC software.
+
+| Connection | What the engineer should see | Available channels |
+| --- | --- | --- |
+| NETWORK on M3 | BETTY Network · Full chain | 18 inputs and 18 returns in this direct profile |
+| USB-C on M3 as well | BETTY M3 USB · Local | M3’s six inputs and six returns |
+| USB-C on M1 instead | No active USB audio on M1 | M3 continues to serve NETWORK |
+
+Let the engineer choose the interface. Default to NETWORK for a new group session and keep a running choice until explicitly changed. Do not add the USB channels to the group count. The same microphone could be present on both devices. Use one playback source per destination by default. Change the return with a short transition. Never silently switch a running show to a different computer return after a disconnect.
+
+The standard USB device and the installed BETTY Virtual Soundcard have separate software paths. A DAW can limit its active devices. Windows provides [USB Audio 2.0 support](https://learn.microsoft.com/en-us/windows-hardware/drivers/audio/usb-2-0-audio-drivers). For example, [Steinberg’s built-in ASIO driver](https://helpcenter.steinberg.de/hc/en-us/articles/17863730844946-About-the-Steinberg-built-in-ASIO-Driver) limits device selection. BETTY’s network driver, USB firmware, device chooser and operating-system enumeration are future work.
+
+## How the serving box changes
+
+A stable line elects one timing leader. The FPGA model uses a shared preferred ID if present, otherwise the lowest valid ID. After synchronization and route activation, the leader grants PC service to a box with Ethernet carrier and a confirmed PC session. A bare switch connection cannot take over. The grant stays with the current box while its session is live. With no session, local USB defaults to the timing leader after a guard interval. USB cables alone never move the NETWORK role.
+
+Moving the PC from M3 to M1 releases M3’s grant and enables M1’s local USB audio when the new grant arrives. The local mixer continues. Computer audio can pause during the handoff. Re-establish the stream with the same channel map before unmuting. See the [FPGA handoff and its assumptions](../../fpga/docs/INTEGRATION-INTERFACE.md#pc-connection-handoff).
+
+## Connection examples
 
 ![End master with two and six modules](visuals/20-daisy.svg)
 
@@ -20,7 +42,7 @@ The six-box example with M3 as master has two neighbours. M1 traverses two links
 
 Use stable module IDs and local socket numbers. Store a show order separately. An input can keep its DAW track after a different unit becomes master. Outputs map to playback destinations. A muted or missing channel should stay silent until the operator confirms a remap.
 
-| Example at M3 master | Capture tracks | Playback returns | Local USB |
+| Example with PC at M3 | Capture tracks | Playback returns | Local USB |
 | --- | --- | --- | --- |
 | M1 | 01–06 | 01–06 | Disabled |
 | M2 | 07–12 | 07–12 | Disabled |
@@ -67,6 +89,7 @@ Define deterministic transfer slots, sample sequence and time reference. Bound p
 | Wi-Fi or browser loss | Keep mixing. Restore authoritative state on reconnect. |
 | LINK interruption or missing unit | Flag affected routes, silence invalid samples and hold track identities. Keep unaffected local paths. |
 | Duplicate master or sync loss | Inhibit unsafe group routes. Do not reassign control silently. Decide recovery policy after fault tests. |
-| Master change | Quiesce affected streams, rebuild discovery and clock lock, disable former master USB audio, verify channel identity and restart with explicit confirmation. |
+| PC moves | Retire the old grant and its USB audio. Keep clock lock and stable slot identities. Reconnect computer streams explicitly. |
+| Timing leader lost | Quiesce group streams, rebuild topology and lock, confirm channel identity and restart with a new epoch. |
 
 [Six-unit rack drawing](visuals/16-stack.svg) · [USB behaviour](../decisions/ADR-004.md) · [Verification plan](../validation/TEST-PLAN.md#v23-network-audio-and-control)

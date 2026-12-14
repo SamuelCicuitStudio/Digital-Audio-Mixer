@@ -1,0 +1,145 @@
+// SPDX-License-Identifier: CERN-OHL-P-2.0
+`timescale 1ns/1ps
+// Six linked stereo pairs run concurrently with the 180-entry source load.
+// Reserve the final part of each frame for a two-pass routing transition.
+module system_mixer (
+    input wire clk,rst,tick,wr,
+    input wire [15:0] addr,
+    input wire [31:0] data,frame,
+    input wire [5:0] bypass,
+    input wire [11:0] inputs,
+    input wire [287:0] adc,usb,
+    input wire [1727:0] linked,network,
+    input wire [71:0] link_valid,
+    input wire [11:0] local_valid,
+    input wire usb_valid,net_valid,
+    output wire [335:0] dac,
+    output reg complete,
+    output reg [31:0] status
+);
+    reg [5:0] select_pair,live,active;
+    reg [31:0] apply_at;
+    reg [7:0] generation;
+    reg [9:0] phase;
+    reg [31:0] misses,clips,partials;
+    reg error;
+    reg [335:0] outputs;
+    wire [5:0] ready,loaded,pending,fault,bank,done,clipped;
+    wire [287:0] wet;
+    wire [101:0] gain;
+    wire cfg=wr && addr[15:10]==6'd1;
+    wire swap=wr && addr==16'h0800;
+    wire launch=phase==2;
+    genvar i;
+    generate
+        for(i=0;i<6;i=i+1) begin: lanes
+            betty_strip strip(clk,rst,launch,bypass[i],adc[48*i+:24],adc[48*i+24+:24],24'd0,
+                cfg && select_pair[i],swap && select_pair[i],addr[9:0],data,
+                ready[i],loaded[i],pending[i],fault[i],bank[i],done[i],clipped[i],
+                wet[48*i+:24],wet[48*i+24+:24],gain[17*i+:17]);
+        end
+        for(i=0;i<12;i=i+1) begin: direction
+            assign dac[24*i+:24]=inputs[i] ? 0 : outputs[24*(i+2)+:24];
+        end
+    endgenerate
+    assign dac[335:288]=outputs[47:0];
+    reg [4319:0] sources;
+    reg [179:0] presence;
+    reg [287:0] processed;
+    reg [11:0] process_valid;
+    reg [7:0] src;
+    reg [11:0] wet_valid;
+    wire ordinary=phase>=9 && phase<=188;
+    wire insert=phase>=231 && phase<=242;
+    wire [23:0] sample=insert ? processed[23:0] : sources[23:0];
+    wire source_we=(ordinary && presence[0]) || (insert && process_valid[0]);
+    wire configured,waiting,refused,busy,last,valid,partial,clip;
+    wire [7:0] applied;
+    wire [5:0] dest;
+    wire signed [31:0] sum;
+    wire signed [23:0] value;
+    wire overflow;
+    // Q5.27 -> signed PCM24. Provide an extra sign bit for the quantizer.
+    round_sat #(33,4,24) pcm({sum[31],sum},value,overflow);
+    betty_fabric #(184) matrix(clk,rst,wr && addr==16'h0900,wr && addr==16'h0901,
+        wr && addr==16'h0902,data,apply_at,generation,source_we,src,
+        {{4{sample[23]}},sample,4'b0},phase==244,frame,
+        configured,waiting,refused,applied,busy,last,valid,dest,sum,partial,clip);
+    reg issued;
+    reg [13:0] written;
+    wire [13:0] updated=written | (14'b1<<dest);
+    wire meter_ready;
+    wire [15:0] meter_tag;
+    wire [23:0] peak,rms;
+    peak_rms meter(clk,rst,tick && complete,outputs[23:0],frame[15:0],
+                   meter_ready,meter_tag,peak,rms);
+    reg [15:0] snapshot;
+    reg [23:0] held_peak,held_rms;
+    always @(posedge clk) begin
+        if(phase==8) begin
+            sources<={network,linked,usb,288'd0,adc};
+            presence<={{72{net_valid}},link_valid,{12{usb_valid}},12'd0,local_valid};
+            src<=0;
+        end else if(ordinary) begin
+            sources<=sources>>24; presence<=presence>>1; src<=src+1'b1;
+        end
+        if(phase==230) begin
+            processed<=wet;
+            process_valid<=wet_valid;
+            src<=12;
+        end else if(insert) begin
+            processed<=processed>>24; process_valid<=process_valid>>1; src<=src+1'b1;
+        end
+        if(rst) begin
+            phase<=1023; select_pair<=63; apply_at<=0; generation<=1;
+            issued<=0; complete<=0; outputs<=0; written<=0; live<=0; active<=0;
+            error<=0; misses<=0; clips<=0; partials<=0;
+            snapshot<=0; held_peak<=0; held_rms<=0;
+        end else begin
+            if(phase!=1023) phase<=phase+1'b1;
+            if(wr && addr==1) select_pair<=data[5:0];
+            if(wr && addr==2) apply_at<=data;
+            if(wr && addr==3) generation<=data[7:0];
+            if(launch) active<=ready;
+            if(phase==226) live<=done & active;
+            if(|fault || refused) error<=1;
+            if((valid && (clip || overflow)) || |clipped) clips<=clips+1'b1;
+            if(valid && partial) partials<=partials+1'b1;
+            if(valid && dest<14 && issued) begin
+                outputs[24*dest+:24]<=value;
+                written<=updated;
+            end
+            if(last && issued) begin
+                complete<=&updated;
+                issued<=0;
+            end
+            if(phase==244) issued<=1;
+            if(tick) begin
+                // Silence on a deadline miss and never publish a partial set.
+                if(configured && !complete) misses<=misses+1'b1;
+                issued<=0; complete<=0; written<=0;
+                phase<=busy ? 1023 : 1;
+            end
+            if(meter_ready) begin
+                snapshot<=meter_tag; held_peak<=peak; held_rms<=rms;
+            end
+        end
+    end
+    integer k;
+    always @* begin
+        for(k=0;k<6;k=k+1) wet_valid[2*k+:2]=local_valid[2*k+:2] & {2{live[k]}};
+    end
+    always @(posedge clk) begin
+        case(addr[4:0])
+            0: status<={applied,loaded,pending,bank,1'b0,error,busy,waiting,configured,complete};
+            1: status<=misses;
+            2: status<=clips;
+            3: status<=partials;
+            4: status<={16'd0,snapshot};
+            5: status<={8'd0,held_peak};
+            6: status<={8'd0,held_rms};
+            8,9,10,11,12,13: status<={15'd0,gain[17*addr[2:0]+:17]};
+            default: status<=0;
+        endcase
+    end
+endmodule

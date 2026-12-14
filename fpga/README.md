@@ -57,6 +57,25 @@ python fpga/scripts/phase1_report.py fpga/build/isim.XXXXXX fpga/build/iverilog.
 
 Compare [S022 implementation](reports/implementation/S022.json) and [S022 numerical results](reports/audio_quality/S022.json) against the new report and `fpga/build/precision.json`. Use the same checkout throughout. Each file hash covers the contents at export. Different tool versions may change placement and numerical output.
 
+## Reproduce the integrated console
+
+The [BETTY system project](projects/ise/system.xise) targets `betty_system`. Its [control map](docs/INTEGRATION-INTERFACE.md) describes the clock domains, group startup and source selection. Use the preparation command above. In the ISE guest terminal, from the shared fpga directory, run the following commands. The shell redirection needs the build directory created by preparation.
+
+```bash
+source /opt/Xilinx/14.7/ISE_DS/settings64.sh
+bash scripts/verify_all.sh isim >build/all-isim.log
+bash scripts/ise.sh system
+```
+
+Run `bash scripts/verify_all.sh iverilog >build/all-iverilog.log` from the same fpga directory with Icarus Verilog on PATH. Check the final PASS marker in both logs. From the repository root use the **Verification** directories in those logs and the system output directory printed by ISE.
+
+```powershell
+python fpga/scripts/full_report.py fpga/build/all-isim.log fpga/build/all-iverilog.log fpga/build/all.json
+python fpga/scripts/evidence.py system fpga/build/isim.XXXXXX fpga/build/iverilog.XXXXXX fpga/build/system.json --study fpga/build/system_study.json --routed fpga/build/system.XXXXXX
+```
+
+The terminal scripts do not open Project Navigator. One GUI instance is sufficient for inspection. Close an unresponsive instance before reopening. To rebuild the project metadata in a clean checkout without an existing system.xise file, use `xtclsh ../../scripts/project.tcl system` from projects/ise. The compilation list comes from [system.f](simulation/system.f).
+
 ## Inspect the project
 
 The [Phase 1 project](projects/ise/foundations.xise) selects `betty_foundations` for implementation. Use `xtclsh create.tcl foundations` to regenerate it in an empty project directory under the same source tree. Simulate using the scripts to include all generated references.

@@ -16,9 +16,9 @@ BETTY is a compact mixer for live sound engineers. Patch twelve flexible analog 
 
 | Connection | Use |
 | --- | --- |
-| **USB-C** on the front | Local multichannel recording, playback and service over USB 2.0 High-Speed. In a group only the master offers USB audio, limited to its own channels. |
+| **USB-C** on the front | Local multichannel recording, playback and service over USB 2.0 High-Speed. In a group, only the box serving the PC offers local USB audio. [How both devices appear](docs/architecture/LINKED-MIXERS.md#when-both-cables-are-connected). |
 | **NETWORK** on the front | One Gigabit Ethernet cable for computer audio, control, configuration and discovery. The planned BETTY Virtual Soundcard presents the group to the DAW. |
-| **LINK A / B** on the rear | Synchronised audio and timing between adjacent units. Connect B to the next A. Select any unit as master. |
+| **LINK A / B** on the rear | Synchronised audio and timing between adjacent units. Connect B to the next A. Connect the PC to NETWORK on any member of a locked chain. |
 | **WI-FI** on the front | Browser control and meters from a phone, tablet or computer. No audio over Wi-Fi. |
 | **AC IN** on the rear | Independent switched supply on every unit. The prototype [power budget](docs/research/POWER.md) is open. |
 
