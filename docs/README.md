@@ -10,6 +10,10 @@
 4. The [latency budget](architecture/LATENCY-BUDGET.md) breaks down conversion, transport and processing. The [USB calculation](architecture/LATENCY-BUDGET.md#usb-payload-separate-path) covers a different signal path. The [power estimate](research/POWER.md) shows how microphone count affects the supply.
 5. Use the [research index](research/README.md) to find the question under investigation, the [decision register](decisions/README.md) to see whether a choice has been made, and the [test plan](validation/TEST-PLAN.md) to see how it will be checked.
 
+## Mechanical fit
+
+Start with the [3D case and mixer study](../mechanical/README.md). Compare the [dimensioned views](architecture/visuals/29-envelope.svg), [socket contact check](architecture/visuals/30-panel-check.svg) and [four print sheets](architecture/visuals/mockup-a4.pdf) before the [physical fit test](validation/TEST-PLAN.md#v11-mixer-fit).
+
 ## Standard mixer and optional kit
 
 The [standard mixer](architecture/PRODUCT-CONCEPT.md) runs with the [motherboard slot empty](architecture/WIRELESS-MONITORING.md#motherboard-reservation). For the engineer’s future accessory, follow [FLEX Monitor](architecture/WIRELESS-MONITORING.md) → [one cue across six mixers](architecture/visuals/28-linked-cue.svg) → [component evidence and budgets](research/WIRELESS-FEASIBILITY.md) → [kit tests](validation/TEST-PLAN.md#flex-monitor-validation) → [release stages](ROADMAP.md#optional-flex-monitor).
@@ -97,11 +101,11 @@ Digital-Audio-Mixer/
 ├── fpga/                             # Future RTL, simulation and constraints
 ├── firmware/                         # Future USB/MCU firmware
 ├── software/                         # Future Linux services and control interface
-├── mechanical/                       # Future enclosure / CAD
+├── mechanical/                       # Case STEP, DXF, viewer, generator and checks
 └── manufacturing/                   # Future fabrication/release packages
 ```
 
-The implementation directories above are planned. Create each when the first design files are ready.
+The mechanical folder contains fit studies. Create the remaining planned directories when the first design files are ready.
 
 ### Document lifecycle
 

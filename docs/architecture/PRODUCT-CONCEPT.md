@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) · [All images and sources](visuals/README.md) · [Connections](#one-box-in-two-setups) · [Rack](#freestanding-and-rack-use) · [Receiver](#monitoring) · [Event example](#at-the-event) · [Linked mixers](LINKED-MIXERS.md)
 
-**External concept · S013.** A sound engineer can patch twelve analog sockets in any combination of inputs and outputs. Main L/R has its own pair of physical connectors. The starting layout uses six inputs, six line sends and both mains. The standard mixer has Wi-Fi and Ethernet, plus an empty slot for the [future FLEX Monitor kit](WIRELESS-MONITORING.md).
+**External concept · S014.** A sound engineer can patch twelve analog sockets in any combination of inputs and outputs. Main L/R has its own pair of physical connectors. The starting layout uses six inputs, six line sends and both mains. The standard mixer has Wi-Fi and Ethernet, plus an empty slot for the [future FLEX Monitor kit](WIRELESS-MONITORING.md).
 
 [![Compact tabletop mixer with twelve numbered I/O sockets and a dedicated Main column](visuals/01-compact.png)](visuals/02-front.svg)
 
@@ -12,7 +12,7 @@
 | Optional FLEX Monitor TX | About 35 × 25 mm before connector, retention and antenna space | Power-off installation only |
 | Optional FLEX Monitor RX | About 40 × 50 × 18 mm including closed clip | Wearable, under 80 g target |
 
-[Compare at the same scale](visuals/13-comparison.svg) · [Full-size print sheets](visuals/mockup-a4.pdf) · [Case selection and coordinates](../decisions/ADR-008.md)
+[3D case and mixer models](../../mechanical/README.md) · [Three views at one scale](visuals/29-envelope.svg) · [Compare at the same scale](visuals/13-comparison.svg) · [Full-size print sheets](visuals/mockup-a4.pdf) · [Case selection and coordinates](../decisions/ADR-008.md)
 
 ## One box in two setups
 
@@ -102,14 +102,14 @@ The concept uses a separate DC lead for each mixer. Route it along the rear of t
 
 Use the [238 × 80 × 140 mm case study](../decisions/ADR-008.md) on a table or a secured rack tray. The two dedicated mains add a seventh column and 28 mm to the previous 210 mm sketch. Two boxes would require 476 mm of clear shelf width before fasteners or gaps. Plan **one box per 2U tray**. A six-box stack needs 12U nominally before additional ventilation or supports.
 
-Dress stage leads below the panel. Keep the microphone releases, screen and PHONES accessible. Measure rear cable bends, the standard Wi-Fi antenna and any installed kit antenna and the front and rear covers under load.
+The S feet raise the body to 83 mm. That leaves 5.9 mm within 2U before the shelf and gaps. The proposed front recess places the combo release about 3 mm beyond the bare case. Dress stage leads below the panel. Keep the microphone releases, screen and PHONES accessible. Measure rear cable bends, the standard Wi-Fi antenna and any installed kit antenna and the front and rear covers under load.
 
 ### Fit check
 
 ![XLR shell overlay and nominal cable spacing on the compact enclosure](visuals/07-dimensions.svg)
 
-1. Print the [A4 mock-up](visuals/mockup-a4.pdf) at actual size, landscape. Check each 50 mm bar. Page 1 contains the complete front and rear. Page 2 has both sides and the receiver views. Page 3 shows the footprint.
-2. Confirm the 238 mm face width and 80 mm height. Wrap the sheets around a 140 mm deep model. Compare the [coordinates](visuals/panel-centres.csv) with a real case, including its panel grooves and joints.
+1. Print the [A4 mock-up](visuals/mockup-a4.pdf) at actual size, landscape. Check each 50 mm bar. Page 1 contains the complete front and rear. Page 2 has both sides and the receiver views. Page 3 shows the footprint. Page 4 adds a [front reference pattern](visuals/print-reference.svg) with the 14 central openings and 28 fixings.
+2. Review the [sample-panel contact checks](../../mechanical/README.md#connector-checks) before cutting metal. Confirm the 238 mm face width and 80 mm height. Wrap the sheets around a 140 mm deep model. Compare the [coordinates](visuals/panel-centres.csv) with a real case, including its panel grooves and joints.
 3. Fit all twelve I/O leads, both mains and PHONES. Test all four XLR and TRS input and output combinations, including custom XLR sends and mixed rows. Release I/O 03 and 09 without removing neighbours. Test labels, plugs and screen visibility with the unit above and below eye level.
 4. Secure the box on its tray. Check neighbouring equipment, covers, the Wi-Fi antenna and every rear cable. Check clearance for a future monitor antenna with a mock-up. Test stability separately on a table. Record results under [V11](../validation/TEST-PLAN.md#v11-mixer-fit).
 

@@ -2,9 +2,15 @@
 
 [Mixer overview](../../README.md) · [Handbook](../README.md) · [Roadmap](../ROADMAP.md) · [Development log](SESSION-LOG.md)
 
-**14 December 2026 · Product concept · [S013](SESSION-LOG.md#s013)**
+**14 December 2026 · Product concept · [S014](SESSION-LOG.md#s014)**
 
-[![Standard mixer and optional FLEX Monitor kit](../architecture/visuals/27-flex.svg)](../architecture/WIRELESS-MONITORING.md)
+[![Case model at the proposed dimensions](../../mechanical/fit-view.png)](../../mechanical/README.md)
+
+## Current dimensional check
+
+The [3D study](../../mechanical/README.md) uses the published Takachi UCS sections. The configured manufacturer STEP download returned no data. The proposed 238 × 80 × 140 mm body stands 83 mm high with S feet, leaving 5.9 mm in 2U for the tray and gaps. Compare the [orthographic views](../architecture/visuals/29-envelope.svg) and [four print sheets](../architecture/visuals/mockup-a4.pdf).
+
+**Hold panel machining.** The two imported Neutrik models give a minimum opposing gap of 1.8 mm at the mains. [Three local contacts](../architecture/visuals/30-panel-check.svg) need investigation at the panel before the fixing pattern is approved.
 
 ## What ships first
 
@@ -24,7 +30,7 @@ The [compact case study](../decisions/ADR-008.md) uses a 238 × 80 × 140 mm bod
 
 ## Next task
 
-Run [T02 and T08](../ROADMAP.md#priority-feasibility-tasks) with a real event patch and the [A4 sheets](../architecture/visuals/mockup-a4.pdf). Check one socket in both directions, the loaded tray and [slot clearance](../validation/TEST-PLAN.md#v19-standard-mixer-with-empty-slot) before committing to hardware.
+Run [T02 and T08](../ROADMAP.md#priority-feasibility-tasks) with a real event patch and the [A4 sheets](../architecture/visuals/mockup-a4.pdf). Confirm the blank dimensions and test both socket types in a 1.5 mm panel sample. Check one socket in both directions, the loaded tray and [slot clearance](../validation/TEST-PLAN.md#v19-standard-mixer-with-empty-slot) before committing to hardware.
 
 ## Evidence still needed
 

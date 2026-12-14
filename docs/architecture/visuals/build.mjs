@@ -14,6 +14,9 @@ import {
   lamps,
   monitor,
   rearFeatures,
+  outerRadius,
+  analogFit,
+  panelInset,
   panelSchedule,
 } from './chassis.mjs';
 const repeat = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('\n');
@@ -55,26 +58,22 @@ const bolt =
   dot(0, 0, 7, '#050609', '#434950') +
   dot(0, 0, 5.3, paint('darkmetal')) +
   path('M-3 0H3M0 -3V3', '#03070a', 2.2);
+// Rear-mount bodies are hidden by the panel. The visible fixing diagonal is
+// mirrored from Neutrik's rear-face cutout view.
+const screwOffset = (4 * analogFit.pitch) / 2;
 const flange = () =>
-  path(
-    'M-40 -49 H-2 Q48 -49 48 1 V40 Q48 50 37 50 H0 Q-49 50 -49 0 V-38 Q-49 -49 -40 -49Z',
-    '#656c71',
-    1.5,
-    paint('bezel'),
-  ) +
-  use('bolt', -39.6, -39.6) +
-  use('bolt', 39.6, 39.6);
+  use('bolt', -screwOffset, -screwOffset, 1.48) + use('bolt', screwOffset, screwOffset, 1.48);
 const rim =
-  dot(0, 1, 48, '#050608') +
-  dot(0, 0, 42, paint('inner'), paint('alloy'), 4) +
-  dot(0, 0, 36, '#07090c', '#181b20', 4);
+  dot(0, 0, 44, '#06070a') +
+  dot(0, 0, 41, paint('inner'), paint('alloy'), 3.8) +
+  dot(0, 0, 34, '#07090c', '#181b20', 4);
 const combo =
   flange() +
-  dot(0, 0, 47, paint('inner'), '#636970', 2) +
-  dot(0, 0, 42, '#050608', '#111316', 4) +
-  dot(0, 0, 36, paint('darkmetal'), '#585f64', 1.3) +
-  rect(-14, -65, 28, 24, paint('alloy'), 3) +
-  rect(-11, -61, 22, 7, '#545960', 1) +
+  dot(0, 0, 44, '#050608', '#636970', 1) +
+  dot(0, 0, 41, paint('inner'), '#111316', 3) +
+  dot(0, 0, 34, paint('darkmetal'), '#585f64', 1.3) +
+  rect(-20, -65.65, 40, 25, paint('alloy'), 9) +
+  path('M-12 -54H12', '#545960', 3) +
   [
     [-20, -12],
     [20, -12],
@@ -161,6 +160,8 @@ const dim = (x, y, w, s) =>
   path('M' + x + ' ' + (y - 9) + 'v18m0 -9h' + w + 'm0 -9v18', '#6b8794', 1.8) +
   label(x + w / 2, y - 12, s, 22, muted);
 
+const vertical = (x, y, w, t) =>
+  '<g transform="translate(' + x + ' ' + (y + w) + ') rotate(-90)">' + dim(0, 0, w, t) + '</g>';
 const rule = (y, w = 1500) => path('M60 ' + y + 'H' + (w - 60), '#c1d1d9');
 const arrow = (x, y, u, v, c = sea, both = false, sw = 4) => {
   const end = (a, b, t) =>
@@ -184,13 +185,28 @@ const W = mm(body.width),
   H = mm(body.height),
   D = mm(body.depth);
 writeFileSync(new URL('panel-centres.csv', import.meta.url), panelSchedule());
-const casework = (w, h) => rect(0, 0, w, h, '#070c11', 12) + rect(3, 3, w - 6, h - 6, paint('panel'), 10);
+const casework = (w, h) => {
+  const t = mm(body.wall);
+  return (
+    rect(0, 0, w, h, paint('edge'), mm(outerRadius)) +
+    rect(
+      t,
+      t,
+      w - 2 * t,
+      h - 2 * t,
+      paint('panel'),
+      mm(body.innerRadius),
+      'stroke="#090b0e" stroke-width="1.2"',
+    ) +
+    path('M0 ' + h / 2 + 'h' + t + 'M' + (w - t) + ' ' + h / 2 + 'h' + t, '#080b10', 1.6)
+  );
+};
 const sockets = analog
   .map(({ x, y, name, rotation }) => {
     const flex = name.startsWith('I/O');
     return (
       use(flex ? 'combo' : 'xlr', mm(x), mm(y), rotation ? -1 : 1, 'data-port="' + name + '"') +
-      label(mm(x), mm(rotation ? 77 : 5.9), name, 14, flex ? white : cyan)
+      label(mm(x), mm(rotation ? 76.85 : 5.85), name, 13, flex ? white : cyan)
     );
   })
   .join('');
@@ -278,10 +294,14 @@ const whip = (name, angle, color) =>
 const rear = makeRear(false);
 const standard = use('rear') + whip('WI-FI', -12, violet);
 const equipped = makeRear(true) + whip('WI-FI', -12, violet) + whip('RF TX', 12, gold);
-const wall = casework(D, H);
+const wall =
+  rect(0, 0, D, H, paint('panel')) +
+  rect(0, 0, D, mm(outerRadius), paint('edge')) +
+  rect(0, H - mm(outerRadius), D, mm(outerRadius), paint('edge')) +
+  path('M0 ' + H / 2 + 'H' + D, '#080b10', 2.4);
 const lid =
-  rect(0, 0, W, D, paint('top'), 7) +
-  [2, W - 14].map((x) => rect(x, 2, 12, D - 4, paint('edge'), 2)).join('');
+  rect(0, 0, W, D, paint('top')) +
+  [0, W - mm(outerRadius)].map((x) => rect(x, 0, mm(outerRadius), D, paint('edge'))).join('');
 const core = paints + def('bolt', bolt),
   faces = core + def('combo', combo) + def('xlr', xlr) + def('front', front),
   backs =
@@ -346,12 +366,14 @@ draw(
   910,
   'Takachi UCS study, 238 mm wide and 140 mm deep.',
   g(274, 189, lid) +
+    vertical(229, 189, D, '140 mm') +
+    dim(274, 829, W, '238 mm') +
     label(750, 153, 'REAR   /   EQUIPMENT CONNECTIONS', 19, sea) +
-    label(750, 794, 'FRONT   /   ALL ANALOG AUDIO', 19, sea) +
+    label(750, 776, 'FRONT   /   ALL ANALOG AUDIO', 17, sea) +
     note(
       62,
       864,
-      '238 × 140 mm footprint. Include antenna swing, plugs and cable bends when checking a case.',
+      'Bare case footprint. Allow additional space for latches, antennas, plugs and cable bends.',
     ),
 );
 draw(
@@ -370,7 +392,7 @@ draw(
     caption(
       656,
       '140 mm deep   ·   80 mm high',
-      'Keep cables off the sides. Check cooling with the unit secured on a 19-inch rack tray.',
+      '83 mm with S feet. Joint and screw details need confirmation on the configured enclosure.',
     ),
   sides,
 );
@@ -453,8 +475,6 @@ draw(
   rx,
 );
 
-const vertical = (x, y, w, t) =>
-  '<g transform="translate(' + x + ' ' + (y + w) + ') rotate(-90)">' + dim(0, 0, w, t) + '</g>';
 const detail = (x, y, t, a, b) => ink(x, y, t, 24, sea) + ink(x, y + 41, a, 24) + note(x, y + 78, b, 20);
 
 draw(
@@ -507,7 +527,7 @@ draw(
       1.32,
     ) +
     dim(131, 799, D, '140 mm depth') +
-    use('wall', 131, 827, 0.98) +
+    use('wall', 131, 827, 1) +
     detail(
       799,
       763,
@@ -1241,9 +1261,10 @@ fullSize(
   all,
 );
 // Print pale outlines instead of solid black panels. Show depth allowances on the footprint.
-const paperOutline = (x, y, w, h) => rect(x, y, w, h, 'none', 5, 'stroke="#152a38" stroke-width="1.6"');
+const paperOutline = (x, y, w, h) => rect(x, y, w, h, 'none', 0, 'stroke="#152a38" stroke-width="1.6"');
 const paperSide = (y, side, frontOnRight) =>
   paperOutline(84, y, D, H) +
+  path('M84 ' + (y + H / 2) + 'h' + D, '#8797a5', 1) +
   label(84 + D / 2, y + H / 2 - 8, side, 21, dark) +
   label(84 + D / 2, y + H / 2 + 29, '140 × 80 mm', 19, muted) +
   label(84 + D / 2, y + H - 35, frontOnRight ? 'FRONT →' : '← FRONT', 16, sea);
@@ -1330,7 +1351,7 @@ draw(
       665,
       'HEIGHT',
       '80 mm body in a 2U pitch of 88.90 mm',
-      'Check tray thickness, supports and top clearance.',
+      'S feet add 3 mm. Just 5.90 mm remains for the tray and gaps.',
     ) +
     detail(70, 853, 'FRONT', 'Keep both rows clear', 'Support the cable bundles below the mixer.') +
     detail(
@@ -1428,7 +1449,7 @@ draw(
 
 const reserve = (p, c) => rect(p.left, p.top, p.right - p.left, p.bottom - p.top, c, 1);
 const facePlan =
-  rect(0, 0, body.width, body.height, '#cbd5df', 3) +
+  rect(0, 0, body.width, body.height, '#cbd5df', outerRadius) +
   rect(limits.left, limits.top, body.insideWidth, body.insideHeight, white) +
   analog
     .map(
@@ -1456,7 +1477,7 @@ const zPlan = depthZones
 draw(
   26,
   'chassis',
-  'Compact chassis   /   Takachi UCS, R3',
+  'Takachi UCS238-80-140BB3KS   /   Fit study',
   1600,
   1310,
   'Front coordinates in millimetres from the upper left. Columns at 28 mm pitch. Interior depth split between front, centre and rear.',
@@ -1468,7 +1489,7 @@ draw(
     note(
       134,
       751,
-      '28 mm across   ·   34 mm between rows   ·   2.4 mm between adjacent bodies   ·   2 mm between terminal fields',
+      '28 mm across   ·   34 mm between rows   ·   2.4 mm between adjacent bodies   ·   1.8 mm between terminal fields',
       21,
     ) +
     rule(799, 1600) +
@@ -1483,7 +1504,7 @@ draw(
       'Maximum nominal internal height is 75 mm.',
     ) +
     note(849, 1075, 'Check the side joints, panel grooves and cable exits.', 21) +
-    note(849, 1114, 'The coloured spaces are layout allowances.', 21) +
+    note(849, 1114, 'R3 inside. R5.5 outside assumes a uniform 2.5 mm wall.', 21) +
     rule(1190, 1600) +
     ink(66, 1252, 'Proposed fit only. Verify assembly and cooling before cutting panels.', 23),
   '',
@@ -1633,4 +1654,193 @@ draw(
       23,
     ) +
     note(64, 1230, 'Phone playback stays on Main L/R. The band’s AUX mixes stay on wired outputs.', 23),
+);
+
+// Shared engineering views. The daylight opening is an extrusion study, not the blank size.
+const footPair = (length) =>
+  [16, length - 16]
+    .map((pos) => g(mm(pos), H, path('M-21.6 0H21.6L20.4 12H-20.4Z', 'none', 0, '#111820')))
+    .join('');
+const frontProfile = use('front') + footPair(body.width);
+const sideProfile =
+  use('wall') +
+  footPair(body.depth) +
+  rows
+    .map((y, i) =>
+      rect(
+        -mm(7.713 - panelInset - body.panel),
+        mm(y + (i ? 11 : -16.413)),
+        mm(7.713 - panelInset - body.panel),
+        mm(5.413),
+        '#667988',
+        3,
+      ),
+    )
+    .join('');
+draw(
+  29,
+  'envelope',
+  'UCS238-80-140BB3KS   /   Orthographic fit study',
+  1930,
+  1470,
+  'Front, right and top at the same scale. R3 inner bend, nominal 2.5 mm wall, 238 by 80 by 140 mm bare body. Proposed S feet add 3 mm. No cables or antennas.',
+  ink(124, 163, 'TOP', 23, sea) +
+    g(123.6, 204, lid, 1.03) +
+    vertical(84, 204, D * 1.03, '140 mm') +
+    dim(123.6, 826, W * 1.03, '238 mm') +
+    ink(1180, 164, 'CASE REFERENCE    /    MILLIMETRES', 22, sea) +
+    detail(1180, 245, 'EXTRUSION', '2.5 wall   ·   R3 inside', 'R5.5 outside assumes constant thickness.') +
+    detail(1180, 403, 'PANEL', '1.5 sheet in a 2.0 groove', 'Shown centred, face 3.25 behind the rim.') +
+    detail(
+      1180,
+      561,
+      '2U RACK PITCH',
+      '88.90 − 80 − 3 = 5.90',
+      'Allow for the tray, retention and clearance.',
+    ) +
+    note(1180, 759, 'All three views use the same scale.', 22) +
+    rule(862, 1930) +
+    ink(124, 921, 'FRONT', 23, sea) +
+    ink(1260, 921, 'RIGHT    /    FRONT AT LEFT', 23, sea) +
+    g(123.6, 951, frontProfile, 1.03) +
+    vertical(88, 951, H * 1.03, '80 mm') +
+    g(1260, 951, sideProfile, 1.03) +
+    vertical(1209, 951, mm(83) * 1.03, '83 mm') +
+    dim(1260, 1346, D * 1.03, '140 mm') +
+    note(124, 1359, 'S feet shown at example positions. Recess and latch travel need a physical check.', 21) +
+    note(
+      124,
+      1420,
+      'Case envelope only. Allow extra depth for the latch, rear hardware, antennas, plugs and cable bends.',
+      23,
+    ),
+  all,
+);
+const referenceFace =
+  rect(0, 0, W, H, white, mm(outerRadius), 'stroke="#112433" stroke-width="1.4"') +
+  rect(
+    mm(body.wall),
+    mm(body.wall),
+    W - 2 * mm(body.wall),
+    H - 2 * mm(body.wall),
+    'none',
+    mm(body.innerRadius),
+    'stroke="#7a9aa9" stroke-width="1"',
+  ) +
+  analog
+    .map((p) =>
+      g(
+        mm(p.x),
+        mm(p.y),
+        dot(0, 0, mm(analogFit.bore / 2), 'none', sea, 1.5) +
+          [-1, 1]
+            .map((i) => dot(i * screwOffset, i * screwOffset, mm(analogFit.fixing / 2), 'none', dark, 1.3))
+            .join('') +
+          path('M-12 0h24M0 -12v24', muted, 0.8) +
+          label(0, 26, p.name, 11, dark),
+        1,
+        'data-pattern="' + p.name + '"',
+      ),
+    )
+    .join('') +
+  [screen, ...lamps, monitor]
+    .map((p) =>
+      rect(
+        mm(p.left),
+        mm(p.top),
+        mm(p.right - p.left),
+        mm(p.bottom - p.top),
+        'none',
+        2,
+        'stroke="#855314" stroke-dasharray="5 4" stroke-width="1.4"',
+      ),
+    )
+    .join('');
+fullSize(
+  'print-reference',
+  '4   /   Front reference    ·    Outside view',
+  g(118, 127, referenceFace) +
+    dim(118, 496, W, '238 mm case rim') +
+    vertical(86, 127, H, '80 mm') +
+    ink(85, 565, 'CONNECTOR PATTERN     /     mm', 18, sea) +
+    note(85, 604, '14 × Ø22 min   ·   28 × Ø3.2 min', 18) +
+    note(85, 638, 'Fixings span 19.8 in both X and Y.', 18) +
+    note(85, 672, 'Centres at ±9.9 on the shown diagonal.', 18) +
+    ink(614, 565, 'REFERENCE ONLY', 18, sea) +
+    note(614, 604, 'Rows at 23 and 57. Column pitch 28.', 18) +
+    note(614, 638, 'Dashed outlines reserve device space.', 18) +
+    note(614, 672, 'Outer outline is the case rim. Confirm blank size.', 18) +
+    ink(85, 739, 'STEP contacts near fixings. Check both socket types on a sample first.', 18, dark),
+  '',
+);
+
+const warningInk = '#af461c';
+const flagContact = (x, main) => {
+  const hits = main
+    ? [[8.12, 10.0]]
+    : [
+        [-8.68, 6.69],
+        [8.47, 9.15],
+      ];
+  const at = (x, y, body) => g(x * 16, y * 16, body);
+  return g(
+    x,
+    481,
+    rect(-237, -237, 474, 474, white, 14, 'stroke="#cbd9df" stroke-width="2"') +
+      dot(0, 0, 176, '#e2eef2', sea, 2.6) +
+      path('M-205 0H205M0 -205V205', '#9bb8c3', 1.7, 'none', 'stroke-dasharray="6 6"') +
+      [-1, 1]
+        .map((i) => at(i * 9.9, i * 9.9, dot(0, 0, 25.6, bg, dark, 2) + path('M-9 0H9M0 -9V9', dark, 1.5)))
+        .join('') +
+      label(0, -43, 'Ø22', 27, sea) +
+      label(0, 48, 'Socket axis', 19, muted) +
+      hits
+        .map(([x, y], i) =>
+          at(
+            x,
+            y,
+            dot(0, 0, 16, '#e367253e', warningInk, 1.6) +
+              dot(0, 0, 5, warningInk) +
+              label(x < 0 ? -26 : -25, y >= 9 ? -23 : 39, main ? 'C' : i ? 'B' : 'A', 21, warningInk),
+          ),
+        )
+        .join(''),
+    1,
+    'data-check="' + (main ? 'main' : 'combo') + '"',
+  );
+};
+draw(
+  30,
+  'panel-check',
+  'Panel check   /   Contact near the fixings',
+  1660,
+  1040,
+  'Approximate regions where the two connector solids intersect a 1.5 mm panel at the nominal mounting plane. Marks are enlarged and are not drilling instructions.',
+  ink(70, 171, 'UPPER ROW    /    OUTSIDE VIEW', 21, sea) +
+    ink(75, 220, 'NCJ6FA-H    ·    I/O 01–06', 25) +
+    ink(632, 220, 'NC3MAH    ·    MAIN L', 25) +
+    flagContact(308, false) +
+    flagContact(867, true) +
+    detail(1154, 268, 'OPENINGS', 'Ø22 centre   ·   Ø3.2 fixings', '19.8 mm pitch along each axis.') +
+    ink(1154, 429, 'MAXIMUM OVERLAP DEPTH', 21, warningInk) +
+    ink(1154, 477, 'A     0.026 mm', 24) +
+    ink(1154, 524, 'B     0.245 mm', 24) +
+    ink(1154, 571, 'C     0.507 mm', 24) +
+    note(1154, 632, 'STEP intersections at nominal seating.', 21) +
+    note(1154, 671, 'Markers enlarged for visibility.', 21) +
+    rule(777, 1660) +
+    ink(71, 839, 'Rotate the marked positions 180° for the lower row.', 24, sea) +
+    note(
+      71,
+      889,
+      'Check the actual seating face, mounting hardware and both rows on a 1.5 mm sample before releasing cutouts.',
+      22,
+    ) +
+    note(
+      71,
+      938,
+      'The figures show local overlap in the imported models. They do not specify a machining allowance.',
+      22,
+    ),
+  '',
 );

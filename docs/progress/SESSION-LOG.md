@@ -183,3 +183,15 @@ Revised the charter, requirements, handbook, architecture, linked operation, lat
 Rebuilt all 26 SVGs, checked the standard and kit antenna counts and single-card group drawing, and verified local links across 22 Markdown files. The exported RX outlines measured 40.02 × 50.02 mm and each 50 mm calibration bar measured 50.02 mm. Recalculated the two PCM payloads and illustrative free-space margins. These checks cover the documents and arithmetic only.
 
 **Next session** — Review the standard event patch and the physical and power reservations. Keep the empty-slot assessment independent of a working radio.
+
+## S014
+
+**14 December 2026 — Case dimensions, CAD and connector seating**
+
+Configured UCS238-80-140BB3KS as a black, unvented reference with R3 corners and S feet. Takachi’s configurators recognized the code but returned empty CAD responses. Added the [project STEP models, DXF and offline viewer](../../mechanical/README.md) using published dimensions and documented assumptions. Downloaded the NCJ6FA-H and NC3MAH supplier STEP files for a separate local assembly. Supplier files and that assembly remain outside the public release.
+
+Updated the [case record](../decisions/ADR-008.md), overview, handbook, product guide, gallery, research status and [fit test](../validation/TEST-PLAN.md#v11-mixer-fit). Revised the shared drawing geometry, panel coordinates and [four-page A4 mock-up](../architecture/visuals/mockup-a4.pdf). Added [three views at the same scale](../architecture/visuals/29-envelope.svg) and a [panel contact detail](../architecture/visuals/30-panel-check.svg).
+
+Reimported the STEP exports and checked their solids, bounds and DXF reference circles. The simplified model does not capture the small contacts seen with the supplier solids. Opposed model gaps are about 1.884 mm for the combo sockets and 1.800 mm for the mains. The 83 mm height with feet leaves 5.90 mm of a 2U pitch. These are model checks. No panel, tray or physical fit has been approved.
+
+**Next session** — Obtain the configured blank drawing and check both connector types on a 1.5 mm sample. Resolve the seating contacts, solder access, latch movement and tray allowance before releasing cutouts.

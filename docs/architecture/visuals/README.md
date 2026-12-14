@@ -1,6 +1,6 @@
 # Mixer and receiver gallery
 
-[Product guide](../PRODUCT-CONCEPT.md) · [Rack installation](23-rack.svg) · [Print mock-up](mockup-a4.pdf) · [Earlier drawings](../PRODUCT-CONCEPT.md#earlier-drawings) · [Session S013](../../progress/SESSION-LOG.md#s013)
+[Product guide](../PRODUCT-CONCEPT.md) · [Rack installation](23-rack.svg) · [Print mock-up](mockup-a4.pdf) · [Earlier drawings](../PRODUCT-CONCEPT.md#earlier-drawings) · [Session S014](../../progress/SESSION-LOG.md#s014)
 
 [![Compact mixer, twelve sockets with a separate Main pair](01-compact.png)](02-front.svg)
 
@@ -8,6 +8,8 @@
 
 | View | What to check |
 | --- | --- |
+| [3D model and viewer](../../../mechanical/README.md) · [Orthographic views](29-envelope.svg) | Body, removable covers, panel recess and example S feet |
+| [Reference pattern](print-reference.svg) · [Panel contact detail](30-panel-check.svg) | Confirm Neutrik seating and fixing clearances on a sample |
 | [Chassis dimensions](26-chassis.svg) · [Feature coordinates](panel-centres.csv) | 238 × 80 × 140 mm body, connector positions and depth allocation |
 | [Front drawing](02-front.svg) | Twelve NCJ6FA-H sockets in two rows of six, two fixed Main XLRs, summary display and PHONES |
 | [Standard rear](03-rear.svg) | Hotspot antenna, USB-C to PC, Ethernet, LINK A and B, DC input, power switch and covered FLEX position |
@@ -36,9 +38,9 @@
 
 ## Rebuild and print
 
-Run `node docs/architecture/visuals/build.mjs` from the project root. The [generator](build.mjs) uses Node.js built-ins to check the [chassis geometry](chassis.mjs) and write 26 self-contained SVGs and a [CSV of feature positions](panel-centres.csv). Edit dimensions and reservations in the geometry file, then update the captions and [decision record](../../decisions/ADR-008.md) together. It leaves photos, archives and the PDF unchanged.
+Run `node docs/architecture/visuals/build.mjs` from the project root. The [generator](build.mjs) uses Node.js built-ins to check the [chassis geometry](chassis.mjs) and write 29 self-contained SVGs and a [CSV of feature positions](panel-centres.csv). Edit dimensions and reservations in the geometry file, then update the captions and [decision record](../../decisions/ADR-008.md) together. It leaves photos, archives and the PDF unchanged.
 
-The [A4 mock-up](mockup-a4.pdf) includes [both panels](print-panels.svg), [sides and receivers](print-sides.svg) and the [footprint](print-plan.svg). The standard rear template shows the Wi-Fi mount and FLEX blank. Page two includes the optional 40 × 50 mm RX faces. Export the three SVGs in that order using Chromium, A4 landscape, zero margins, no headers and 100% scale. Check each 50 mm bar before the [fit procedure](../PRODUCT-CONCEPT.md#fit-check).
+The [A4 mock-up](mockup-a4.pdf) includes [both panels](print-panels.svg), [sides and receivers](print-sides.svg) the [footprint](print-plan.svg) and the [connector pattern](print-reference.svg). The standard rear template shows the Wi-Fi mount and FLEX blank. Page two includes the optional 40 × 50 mm RX faces. Export the four SVGs in that order using Chromium, A4 landscape, zero margins, no headers and 100% scale. Check each 50 mm bar before the [fit procedure](../PRODUCT-CONCEPT.md#fit-check).
 
 ## Earlier mixer renders
 

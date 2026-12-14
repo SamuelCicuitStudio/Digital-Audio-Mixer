@@ -32,6 +32,12 @@ The mixer has one **USB-C device port** for recording and playback with a PC. Ea
 
 The [compact layout](docs/decisions/ADR-008.md) measures **238 mm wide × 80 mm high × 140 mm deep**. The extra column holds both Main connectors. Plan for one module per 2U tray in a 19-inch rack. Case fit, cooling and mounting need physical tests.
 
+[![Dimensioned 3D study of the proposed mixer](mechanical/fit-view.png)](mechanical/README.md)
+
+[Download the offline 3D viewer](mechanical/mixer-3d.html) · [Enclosure STEP](mechanical/ucs-case-study.step) · [Mixer STEP](mechanical/mixer-fit.step) · [Three views at one scale](docs/architecture/visuals/29-envelope.svg)
+
+The case study uses Takachi catalogue dimensions. With the proposed 3 mm feet, the mixer stands **83 mm high**, leaving **5.9 mm** within 2U for the tray and clearance. Check the [panel contact points](mechanical/README.md#connector-checks) before machining.
+
 [Chassis drawing](docs/architecture/visuals/26-chassis.svg) · [Panel coordinates](docs/architecture/visuals/panel-centres.csv) · [Full-size A4 mock-up](docs/architecture/visuals/mockup-a4.pdf) · [Rack installation](docs/architecture/visuals/23-rack.svg)
 
 Link up to six mixers for **72 assignable sockets plus six Main pairs**. With the starting patch on every unit that gives 36 inputs, 36 line outputs and 12 dedicated Main connectors. One USB-C connection from the master should present one device to the computer. Simultaneous performance and the proposed 96 × 96 USB mode still need verification.

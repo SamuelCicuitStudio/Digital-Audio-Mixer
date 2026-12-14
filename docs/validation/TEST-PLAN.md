@@ -30,14 +30,14 @@ Each result must record test ID, date, operator, hardware/firmware/RTL versions,
 
 ## V11 mixer fit
 
-Use the [panel positions and space limits](../decisions/ADR-008.md) and the [paper procedure](../architecture/PRODUCT-CONCEPT.md#fit-check). Record a separate result for each step. The drawing checks cover nominal rectangles only.
+Use the [panel positions and space limits](../decisions/ADR-008.md) and the [paper procedure](../architecture/PRODUCT-CONCEPT.md#fit-check). Record a separate result for each step. The [CAD checks](../../mechanical/README.md#connector-checks) use nominal connector solids and an assumed panel position. Hardware acceptance is pending.
 
 | Check | Record and acceptance condition |
 | --- | --- |
 | Chassis | Check 238 × 80 × 140 mm against the chosen UCS case. Record panel thickness, grooves, retainers, side plates and opening offsets. Verify available internal depth and cable exits. |
-| Connector sample | Assemble both orientations. Measure the 2.4 mm nominal lateral gap and 2 mm terminal gap including solder, bends, insulation and fasteners. Check screen and lamp mounts. Require positive worst-case clearance and tool access. |
+| Connector sample | Assemble both orientations. Inspect [A, B and C](../architecture/visuals/30-panel-check.svg) on both connector types in a 1.5 mm sample at minimum reference openings. Record seating, contact marks, latch travel and grounding hardware before any alteration. Compare against 2.4 mm lateral and 1.8 mm minimum terminal allowances including solder, bends, insulation and fasteners. Check screen and lamp mounts. Require positive worst-case clearance and tool access. |
 | Fully patched front | Fit twelve I/O leads, both mains and PHONES. Release I/O 03, 09, 04 and 10 individually with neighbours attached. Repeat with XLR input and custom output leads, TRS input and output leads and mixed rows. Check labels, summary screen, latch travel, panel flex and cable support. |
-| Rack | Secure one box on a tray within 2U. Measure retention hardware, adjacent clearance, loaded depth and both covers. Fit Wi-Fi, DC, USB-C, Ethernet and both LINK leads with FLEX covered. Check antenna movement, switch access and LINK latch release with neighbouring units fitted. Require free access without strain or pinching. |
+| Rack | Secure one box on a tray within 2U. Measure tray thickness, adjacent clearance, loaded depth and both covers. Check the 5.9 mm remaining in 2U with S feet and 8.9 mm without. Fit Wi-Fi, DC, USB-C, Ethernet and both LINK leads with FLEX covered. Check antenna movement, switch access and LINK latch release with neighbouring units fitted. Require free access without strain or pinching. |
 | Carry and cooling | Weigh the assembled mixer and [complete kit](../architecture/PRODUCT-CONCEPT.md#one-box-in-two-setups) separately. Check stability on feet with cables fitted, safe one-person handling, stacking, board mounting and lid clearance. Link V09 temperature results for the unvented case on a table and in a rack. Keep acceptance open where limits are undecided. |
 
 ## V18 socket direction

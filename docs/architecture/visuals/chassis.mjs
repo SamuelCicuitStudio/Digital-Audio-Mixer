@@ -11,7 +11,17 @@ export const body = {
   insideWidth: 227,
   insideHeight: 75,
   insideDepth: 130,
+  wall: 2.5,
+  innerRadius: 3,
+  panel: 1.5,
+  foot: 3,
+  grooveOffset: 3,
+  grooveWidth: 2,
+  grooveDepth: 1,
 };
+export const outerRadius = body.innerRadius + body.wall;
+export const panelInset = body.grooveOffset + (body.grooveWidth - body.panel) / 2;
+export const analogFit = { halfWidth: 12.8, outer: 12.8, terminal: 16.1, bore: 22, fixing: 3.2, pitch: 19.8 };
 const marginX = (body.width - body.insideWidth) / 2,
   marginY = (body.height - body.insideHeight) / 2;
 export const limits = {
@@ -37,7 +47,18 @@ const feature = (face, name, x, y, w, h, rotation = 0, offset = 0) => ({
 export const analog = rows.flatMap((y, r) =>
   columns.map((x, c) => {
     const name = c === 6 ? ['MAIN L', 'MAIN R'][r] : 'I/O ' + String(6 * r + c + 1).padStart(2, '0');
-    return feature('front', name, x, y, 25.6, 28.8, r * 180, r ? -1.6 : 1.6);
+    // Rear-mounted body and pins only. The latch is outside the panel.
+    const { halfWidth, outer, terminal } = analogFit;
+    return feature(
+      'front',
+      name,
+      x,
+      y,
+      2 * halfWidth,
+      outer + terminal,
+      r * 180,
+      ((r ? -1 : 1) * (terminal - outer)) / 2,
+    );
   }),
 );
 export const screen = feature('front', 'DISPLAY', 218, 16, 24, 16);
@@ -79,10 +100,14 @@ export function panelSchedule() {
     body.insideDepth,
   );
   close(body.rackUnit * 2 - body.height, 8.9);
+  close(body.rackUnit * 2 - body.height - body.foot, 5.9);
+  close(body.depth - 2 * (panelInset + body.panel), 130.5);
+  close(body.height - 2 * body.wall, body.insideHeight);
+  close(rows[0] - 16.413 - body.wall, 4.087);
   close(analog[0].top - limits.top, 7.7);
   close(limits.bottom - analog[7].bottom, 7.7);
   for (let i = 0; i < 7; i++) {
-    close(analog[i + 7].top - analog[i].bottom, 2);
+    close(analog[i + 7].top - analog[i].bottom, 1.8);
     if (i) close(analog[i].left - analog[i - 1].right, 2.4);
   }
   for (const [i, a] of items.entries()) {

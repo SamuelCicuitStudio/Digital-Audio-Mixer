@@ -1,0 +1,173 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT. Geometry for this project is licensed under CERN-OHL-P-2.0. -->
+<html lang="en">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Digital Audio Mixer · Enclosure study</title>
+<style>
+*{box-sizing:border-box}
+body{background:#eef3f5;color:#112433;margin:0;font:15px system-ui,sans-serif}
+main{max-width:1480px;margin:auto;padding:clamp(14px,3vw,42px)}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+h1{font-size:clamp(23px,3vw,42px);letter-spacing:-.045em;margin:5px 0 0}
+small{font:600 12px ui-monospace,monospace;letter-spacing:1.5px;color:#056a7c}
+#readout{font-size:19px;font-weight:600;letter-spacing:.01em}
+nav{margin-top:20px;padding:13px 0;border-top:1px solid #bbced6}
+div.tools{display:flex;flex-wrap:wrap;gap:5px}
+button{color:#112433;border:1px solid #aac1ca;background:#f6fafc;border-radius:6px;padding:9px 13px;font:600 14px system-ui;cursor:pointer}
+button:hover{border-color:#047b90}
+button[aria-pressed=true]{background:#133344;color:white;border-color:#133344}
+button:focus-visible,canvas:focus-visible{outline:3px solid #0c9bba}
+label{font-weight:500;padding:6px;cursor:pointer}input{accent-color:#067894;vertical-align:-1px}
+section{height:clamp(330px,58vh,720px);border:1px solid #cad9df;background:radial-gradient(#fff,#e4ebef);position:relative;border-radius:12px;overflow:hidden}
+canvas{position:absolute;width:100%;height:100%;inset:0;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}#labels{pointer-events:none}
+footer{margin:12px 0;font-size:14px;color:#385465}
+p{color:#304b5a;line-height:1.5;margin:15px 0 0}
+#err{position:absolute;left:10%;top:38%;width:80%;color:#862a15}
+@media (max-width:700px){label,button{font-size:12px;padding:7px}section{height:370px}footer{font-size:12px}}
+</style>
+<main>
+<header><div><small>MECHANICAL STUDY  /  UCS238-80-140BB3KS</small>
+<h1>Digital Audio Mixer</h1></div><div id="readout">238 × 80 × 140 mm</div></header>
+<nav aria-label="Model views">
+<div class="tools" id="views"><button data-view="angle">3D</button><button data-view="front">Front</button><button data-view="right">Right</button><button data-view="top">Top</button><button data-view="rear">Rear</button></div>
+<div class="tools"><label><input id="dim" type="checkbox" checked> Dimensions</label><label><input id="cover" type="checkbox" checked> Upper cover</label><label><input id="feet" type="checkbox" checked> S feet</label><button id="reset">Reset</button></div>
+</nav>
+<section><canvas tabindex="0" id="model" aria-label="Rotatable enclosure. Drag or use arrow keys. Scroll or press plus or minus to zoom."></canvas><canvas id="labels" aria-hidden="true"></canvas><p id="err"></p></section>
+<footer><span>Drag to rotate · Scroll to zoom · Arrow keys rotate · + / − zoom</span><strong id="rack"></strong></footer>
+<p><strong>Project approximation.</strong> Dimensions refer to the bare enclosure. The case uses Takachi catalogue sections. Connector shapes are simplified. Rear pads and status indicators mark reserved space. No internal boards, fasteners, cables or antennas are shown.</p>
+</main>
+<script>
+"use strict";
+const get=id=>document.getElementById(id);
+const body=@CASE@, groups=@GROUPS@, sockets=@SOCKETS@;
+const W=body.width,H=body.height,D=body.depth;
+const canvas=get('model'), labels=get('labels'), ctx=labels.getContext('2d');
+const views={angle:[.49,.39],front:[0,0],right:[Math.PI/2,0],top:[0,Math.PI/2],rear:[Math.PI,0]};
+let [yaw,pitch]=views.angle, zoom=1, active='angle', parts=[];
+const dot=(p,q)=>p[0]*q[0]+p[1]*q[1]+p[2]*q[2];
+// Orthographic z-buffer. Works offline, including machines without a 3D driver.
+const surface=canvas.getContext("2d");
+let projected;
+function render(right,up,near,scale){
+ const width=canvas.width,height=canvas.height,frame=surface.createImageData(width,height);
+ const depth=new Float32Array(width*height);depth.fill(-10000);
+ const pixels=frame.data;
+ for(const p of parts){
+  if((p.group==='upper'&&!get('cover').checked)||(p.group==='feet'&&!get('feet').checked))continue;
+  const v=p.points,indices=p.indices, [cr,cg,cb]=p.color;
+  for(let i=0;i<v.length;i+=3){
+   const x=v[i],y=v[i+1],z=v[i+2];
+   projected[i]=width*.5+scale*(x*right[0]+z*right[2]);
+   projected[i+1]=height*.5-scale*(x*up[0]+y*up[1]+z*up[2]);
+   projected[i+2]=scale*(x*near[0]+y*near[1]+z*near[2]);
+  }
+  for(let i=0;i<indices.length;i+=3){
+   const a=3*indices[i],b=3*indices[i+1],c=3*indices[i+2], t=projected;
+   const x=t[a],y=t[a+1],z=t[a+2],ux=t[b]-x,uy=t[b+1]-y,uz=t[b+2]-z;
+   const vx=t[c]-x,vy=t[c+1]-y,vz=t[c+2]-z;
+   const area=ux*vy-uy*vx;
+   if(area>=-1e-6)continue;
+   const l=Math.max(0,Math.ceil(Math.min(x,t[b],t[c]))),r=Math.min(width-1,Math.floor(Math.max(x,t[b],t[c])));
+   const top=Math.max(0,Math.ceil(Math.min(y,t[b+1],t[c+1]))),bottom=Math.min(height-1,Math.floor(Math.max(y,t[b+1],t[c+1])));
+   if(l>r||top>bottom)continue;
+   const nx=uz*vy-uy*vz,ny=uz*vx-ux*vz,nz=-area;
+   const size=Math.hypot(nx,ny,nz);
+   const light=.49+.90*Math.max(0,(-.43*nx+.79*ny+.45*nz)/size);
+   const sheen=62*Math.pow(Math.max(0,(-.26*nx+.51*ny+.819*nz)/size),25)+12*(1-nz/size);
+   const red=cr*light+sheen,green=cg*light+sheen,blue=cb*light+sheen;
+   for(let j=top;j<=bottom;j++){
+    let s=(l-x)*vy-(j-y)*vx, q=(j-y)*ux-(l-x)*uy;
+    for(let k=l,idx=j*width+l;k<=r;k++,idx++,s+=vy,q-=uy){
+     if(s>0||q>0||s+q<area)continue;
+     const zz=z+(uz*s+vz*q)/area;
+     if(zz<=depth[idx])continue;
+     depth[idx]=zz;
+     const end=4*idx;
+     pixels[end]=red;pixels[end+1]=green;pixels[end+2]=blue;pixels[end+3]=255;
+    }
+   }
+  }
+ }
+ surface.putImageData(frame,0,0);
+}
+async function start(){
+ const raw=Uint8Array.from(atob('@MESH@'),c=>c.charCodeAt(0));
+ const stream=new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate'));
+ const d=new DataView(await new Response(stream).arrayBuffer());let pos=0;
+ projected=new Float32Array(3*Math.max(...groups.map(g=>g[2])));
+ for (const [group,color,n,count] of groups){
+  const points=new Float32Array(n*3),indices=new Uint32Array(count*3);
+  for(let i=0;i<n*3;i+=3){
+   points[i]=d.getInt16(pos,true)/100-W/2;
+   points[i+1]=d.getInt16(pos+2,true)/100-H/2;
+   points[i+2]=d.getInt16(pos+4,true)/100+D/2;pos+=6;
+  }
+  for(let i=0;i<count*3;i++){indices[i]=d.getUint32(pos,true);pos+=4}
+  parts.push({group,color:color.match(/[0-9a-f]{2}/ig).map(c=>parseInt(c,16)),points,indices});
+ }
+ new ResizeObserver(draw).observe(canvas);draw();
+}
+let dragging=false;
+function draw(){
+ const w=canvas.clientWidth,h=canvas.clientHeight, ratio=dragging?1:Math.max(1,Math.min(2,1750/w));
+ if(!w||!h||!parts.length)return;
+ for(const el of [canvas,labels]){el.width=w*ratio;el.height=h*ratio}
+ ctx.setTransform(ratio,0,0,ratio,0,0);
+ const a=Math.cos(yaw),b=Math.sin(yaw),c=Math.cos(pitch),d=Math.sin(pitch);
+ const right=[a,0,-b],up=[-b*d,c,-a*d],near=[b*c,d,a*c];
+ const extent=v=>dot(v.map(Math.abs),[W,H+8,D+10]);
+ const k=zoom*Math.min((w-(w<540?76:148))/extent(right),(h-108)/extent(up));
+ const pt=p=>[w/2+k*dot(right,p),h/2-k*dot(up,p)];
+ render(right,up,near,k*ratio);
+ function measure(start,end,value,offset){
+  const [x,y]=pt(start),[X,Y]=pt(end),len=Math.hypot(X-x,Y-y);
+  if(len<53)return;
+  ctx.save();ctx.translate(x,y);ctx.rotate(Math.atan2(Y-y,X-x));
+  ctx.strokeStyle='#32748b';ctx.fillStyle='#154c60';ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(0,Math.sign(offset)*5);ctx.lineTo(0,offset+Math.sign(offset)*5);
+  ctx.moveTo(len,Math.sign(offset)*5);ctx.lineTo(len,offset+Math.sign(offset)*5);
+  ctx.moveTo(0,offset);ctx.lineTo(len,offset);ctx.stroke();
+  ctx.translate(len/2,offset+Math.sign(offset)*12);
+  if(X<x-.001)ctx.rotate(Math.PI);
+  ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='600 '+(w<540?11:14)+'px system-ui';
+  ctx.fillText(value+' mm',0,0);ctx.restore();
+ }
+ if(get('dim').checked){
+  const x=W/2,y=H/2,z=D/2,side=a>=0?1:-1,hand=b>=0?1:-1,above=c>=0&&d>=0?1:-1;
+  const edge=hand*side;
+  measure([-x,-above*y,side*z],[x,-above*y,side*z],W,side*above*22);
+  measure([-edge*x,-y,side*z],[-edge*x,y,side*z],H,-hand*22);
+  measure([hand*x,-above*y,-z],[hand*x,-above*y,z],D,-hand*above*22);
+ }
+ if(active==='rear'&&k>2.35){
+  ctx.font='bold '+Math.min(14,k*2.6)+'px system-ui';ctx.textAlign='center';ctx.fillStyle='#e6f7ff';
+  const names=['WI-FI','USB-C','ETHERNET','LINK A','LINK B','DC IN','POWER','FLEX'];
+  @REAR@.forEach((p,i)=>ctx.fillText(names[i],...pt([W/2-p.x,20,-D/2])));
+ }
+ if(active==='front'&&k>2.35){
+  ctx.font='bold '+Math.min(15,k*2.6)+'px system-ui';ctx.textAlign='center';ctx.fillStyle='#e6f7ff';
+  for (const p of sockets)ctx.fillText(p.name,...pt([p.x-W/2,H/2-(p.rotation?76.7:5.8),D/2]));
+ }
+ const total=H+(get('feet').checked?body.foot:0);
+ get('rack').textContent=total+' mm high · '+(2*body.rackUnit-total).toFixed(1)+' mm left in 2U before tray';
+ document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===active));
+}
+function select(view){active=view;[yaw,pitch]=views[view];zoom=1;draw()}
+function rotate(x,y){active='';yaw+=x;pitch=Math.max(-Math.PI/2,Math.min(Math.PI/2,pitch+y));draw()}
+function magnify(z){zoom=Math.max(.55,Math.min(4,zoom*z));draw()}
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>select(b.dataset.view));
+document.querySelectorAll('input').forEach(x=>x.onchange=draw);
+get('reset').onclick=()=>{document.querySelectorAll('input').forEach(x=>x.checked=true);select('angle')};
+canvas.onpointerdown=e=>{dragging=true;canvas.setPointerCapture(e.pointerId)};
+canvas.onlostpointercapture=()=>{dragging=false;draw()};
+canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId))rotate(-e.movementX*.009,e.movementY*.009)};
+canvas.onwheel=e=>{e.preventDefault();magnify(Math.exp(-.001*e.deltaY))};
+canvas.onkeydown=e=>{
+ const offsets={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,.12],ArrowDown:[0,-.12]};
+ if(offsets[e.key])rotate(...offsets[e.key]);
+ else if(['-','+','='].includes(e.key))magnify(e.key==='-'?.85:1.15);else return;
+ e.preventDefault();
+};
+start().catch(error=>get('err').textContent='Cannot display 3D. '+error.message);
+</script></html>
