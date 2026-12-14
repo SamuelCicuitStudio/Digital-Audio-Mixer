@@ -167,7 +167,7 @@ Confirmed limitation at [system_group.v L43](https://github.com/SamuelCicuitStud
 - Reject conflicting claims and stale epochs, withdraw on unsafe topology.
 - Exercise duplicate IDs, slot conflict, mid-chain removal, reconnect and grants at every position.
 - Effort M · Depends on Discovery service, link adapter.
-- Open at baseline.
+- Confirmed limitation · [Controller tests](BETTY-LINK-PROTOCOL.md#admission-before-map-activation) reject split rosters and conflicting ownership. The live hardware still trusts its supervisor and discovery is external.
 
 ### B12
 

@@ -419,3 +419,7 @@ The [integrated NETWORK profile](../../fpga/docs/FPGA-INTERFACES.md#computer-aud
 ## S027Q
 
 14 December 2026 · [LINK timing](../../fpga/docs/BETTY-LINK-PROTOCOL.md#measured-transport-window) now allows 134 clocks of additional fixed transport delay in both directions at all three rates. The original schedule allowed 22. Four related Icarus benches passed.
+
+## S027R
+
+14 December 2026 · [Membership checks](../../fpga/docs/BETTY-LINK-PROTOCOL.md#admission-before-map-activation) enforce consistent topology and return assignments in a software reference model. Forty Python tests passed including every six-member order and each link partition. Deployment of the controller remains open.
