@@ -1,10 +1,10 @@
 # BETTY interface review
 
-[Interactive map](../docs/board-explorer.html) · [Contract v0.1](betty-system-v0.1.json) · [Register transactions](../docs/INTEGRATION-INTERFACE.md) · [Package study](../docs/PHASE-9-RESULTS.md)
+[Interactive map](../board-ui/html/index.html) · [Contract v0.1](betty-system-v0.1.json) · [Register transactions](../docs/INTEGRATION-INTERFACE.md) · [Package study](../docs/PHASE-9-RESULTS.md)
 
-[![BETTY FPGA bank allocation and feature inspector](../docs/board-explorer.png)](../docs/board-explorer.html)
+[![BETTY FPGA bank allocation and feature inspector](../board-ui/assets/previews/board-explorer.png)](../board-ui/html/index.html)
 
-Download the HTML file or open it from a local checkout. It runs offline without a server. The footer links open the public source documents. Choose **With DDR** to compare budgets, then select a bank and a feature. **RTL signals** searches the actual internal ports and exports the visible rows to CSV. **Freeze review** separates product requirements from provisional engineering decisions.
+Open the [board UI folder](../board-ui/README.md) from a local checkout. Keep its HTML, CSS, scripts and assets together. It runs offline without a server. The footer links open the public source documents. Choose **With DDR** to compare budgets, then select a bank and a feature. **RTL signals** searches the actual internal ports and exports the visible rows to CSV. **Freeze review** separates product requirements from provisional engineering decisions.
 
 ## What v0.1 fixes for comparison
 
@@ -41,4 +41,4 @@ python3 -m unittest discover -s tests/regression -p test_board_view.py
 python3 audit/board_view_test.py
 ```
 
-To regenerate after a reviewed change, run `python3 scripts/board_view.py`. The [generator](../scripts/board_view.py) reads the [template](../scripts/board-view.html.in), contract, package budget, timing and regression evidence and embeds the BETTY mark. Use `python3 audit/board_view_test.py docs/board-explorer.png` to refresh the browser preview.
+To regenerate after a reviewed change, run `python3 scripts/board_view.py`. The [generator](../scripts/board_view.py) validates the contract, package budget, Yosys port connections, timing and regression evidence. It writes the [data snapshot](../board-ui/js/generated/board-data.js) and copies the BETTY mark. The [UI guide](../board-ui/README.md) covers the page structure and preview refresh.

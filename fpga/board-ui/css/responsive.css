@@ -1,0 +1,162 @@
+/* SPDX-License-Identifier: MIT */
+@media (max-width: 1080px) {
+  .pair {
+    grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr);
+  }
+  .map {
+    padding: 21px 3%;
+  }
+  .bank {
+    padding: 12px 10px;
+  }
+  .bank .desc {
+    font-size: 12px;
+  }
+  .stat {
+    padding: 15px;
+  }
+  .review {
+    grid-template-columns: 1fr 1fr;
+  }
+  .review > article:last-child {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 920px) {
+  .pair {
+    grid-template-columns: 1fr;
+  }
+  .stat p {
+    font-size: 12px;
+  }
+  .map {
+    min-height: 364px;
+  }
+  .core b {
+    font-size: 18px;
+  }
+  .alloc {
+    grid-template-columns: 1fr 1fr;
+  }
+  .headline .switch {
+    margin: 0;
+  }
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .map .bank .desc {
+    font-size: 13px;
+  }
+}
+@media (max-width: 620px) {
+  .wrap {
+    width: 93%;
+  }
+  header .brand .small {
+    display: none;
+  }
+  main.wrap {
+    padding-top: 20px;
+  }
+  .tag {
+    font-size: 11px;
+  }
+  .headline p {
+    font-size: 13px;
+  }
+  .stat {
+    padding: 11px;
+  }
+  .num {
+    font-size: 21px;
+  }
+  .eyebrow {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+  .num span {
+    font-size: 14px;
+  }
+  .map {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 16px 12px;
+    min-height: 0;
+  }
+  .bank,
+  .core {
+    grid-column: auto !important;
+    grid-row: auto !important;
+  }
+  .core {
+    grid-column: 1/-1 !important;
+    grid-row: 1 !important;
+    flex-direction: row;
+    height: auto;
+    width: 90%;
+    gap: 10px;
+    padding: 9px;
+  }
+  .core img {
+    width: 26px;
+    height: 26px;
+    margin: 0;
+  }
+  .core .eyebrow,
+  .bank:after {
+    display: none;
+  }
+  .bank b {
+    font-size: 14px;
+  }
+  .bank .small {
+    font-size: 11px;
+  }
+  .bank {
+    height: 100%;
+    padding: 10px 8px;
+  }
+  .map .bank .desc {
+    font-size: 12px;
+  }
+  .track {
+    margin-top: auto;
+  }
+  .drawing > .row {
+    flex-wrap: wrap;
+    padding: 12px 15px;
+    gap: 4px;
+  }
+  .stats {
+    margin: 16px 0 10px;
+  }
+  nav {
+    gap: 14px;
+    justify-content: space-around;
+    font-size: 13px;
+  }
+  nav button {
+    padding: 9px 0;
+  }
+  .alloc,
+  .review {
+    grid-template-columns: 1fr;
+  }
+  .inset {
+    padding: 15px;
+  }
+  .tools input,
+  .tools select {
+    width: 100%;
+  }
+  .legend {
+    padding: 11px 13px;
+    gap: 10px;
+  }
+  .foot {
+    font-size: 12px;
+  }
+  .foot .actions {
+    gap: 12px;
+  }
+}

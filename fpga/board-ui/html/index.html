@@ -1,0 +1,192 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Betty · FPGA interface map</title>
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/banks.css" />
+    <link rel="stylesheet" href="../css/views.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+    <link rel="icon" href="../assets/brand/betty.svg" type="image/svg+xml" />
+    <script defer src="../js/generated/board-data.js"></script>
+    <script defer src="../js/shared.js"></script>
+    <script defer src="../js/banks.js"></script>
+    <script defer src="../js/signals.js"></script>
+    <script defer src="../js/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="brand">
+          <span id="logo"><img src="../assets/brand/betty.svg" alt="" /></span
+          >Betty
+          <span class="small"
+            >BTY-12 &nbsp; / &nbsp; Samuel Circuit Studio</span
+          >
+        </div>
+        <div class="tag">Pinout open · 0 assigned</div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="row headline">
+        <div>
+          <h1>FPGA interface map</h1>
+          <p id="subtitle"></p>
+        </div>
+        <div class="switch" aria-label="Memory profile" role="group">
+          <button id="base" aria-pressed="true">Mixer only</button
+          ><button id="ram" aria-pressed="false">With DDR</button>
+        </div>
+      </div>
+      <div class="stats" id="stats"></div>
+      <nav aria-label="Interface views">
+        <button data-tab="allocation" aria-pressed="true">Bank plan</button
+        ><button data-tab="ports" aria-pressed="false">RTL signals</button
+        ><button data-tab="freeze" aria-pressed="false">Freeze review</button>
+      </nav>
+      <section id="allocation">
+        <div class="pair">
+          <div class="panel drawing">
+            <div class="row">
+              <h2>Bank allocation</h2>
+              <span class="muted">Select a bank to inspect its signals</span>
+            </div>
+            <div id="map" class="map"></div>
+            <div class="legend">
+              <span><i></i>Reserved by feature</span
+              ><span><i class="held"></i>Held clock mate</span
+              ><span><i class="free"></i>Unreserved</span>
+            </div>
+          </div>
+          <aside id="detail" class="panel inset" aria-live="polite"></aside>
+        </div>
+        <p class="note">
+          Conceptual grouping only. Banks are arranged for readability. Each
+          count represents user I/O positions in the package study. Voltages are
+          assumptions. Dedicated power, JTAG and configuration pins are outside
+          this count.
+        </p>
+      </section>
+      <section id="ports" class="panel" hidden>
+        <div class="inset">
+          <div class="row tools">
+            <input
+              type="search"
+              id="query"
+              aria-label="Search signals"
+              placeholder="Find a port, clock or feature"
+            /><select id="group" aria-label="Feature"></select
+            ><select id="direction" aria-label="Direction">
+              <option value="">Both directions</option>
+              <option value="input">Inputs</option>
+              <option value="output">Outputs</option></select
+            ><button id="clear">Reset</button
+            ><button id="download">Export CSV ↓</button>
+          </div>
+          <p id="summary" aria-live="polite"></p>
+        </div>
+        <div class="tableBox">
+          <table>
+            <thead>
+              <tr>
+                <th>Verilog port</th>
+                <th>Direction</th>
+                <th>Bits</th>
+                <th>Clock domain</th>
+                <th>Feature</th>
+                <th>Board study</th>
+                <th>Pin</th>
+                <th>Direct RTL connection</th>
+              </tr>
+            </thead>
+            <tbody id="lines"></tbody>
+          </table>
+        </div>
+        <p class="inset">
+          Each row belongs to the internal <code>betty_system</code> module.
+          Board study numbers refer to the proposed external interface for a
+          whole feature. A bridge may combine, replace or generate signals.
+          Direct connections show named ports on immediate submodules or local
+          logic at the top. CSV exports the current selection.
+        </p>
+      </section>
+      <section id="freeze" hidden>
+        <div class="review">
+          <article class="panel inset">
+            <div class="eyebrow teal">01 / Product intent</div>
+            <h2>Keep as requirements</h2>
+            <h3>Analog audio</h3>
+            <p>
+              Twelve assignable mono FLEX positions. Main L and Main R remain
+              fixed. The 6.35 mm headphone jack follows Main with an independent
+              level knob.
+            </p>
+            <h3>Input DSP</h3>
+            <p>
+              Eight parametric bands plus high and low cuts. Each strip has
+              independent dynamics. Software can group controls.
+            </p>
+            <h3>PC access</h3>
+            <p>
+              Any eligible member can serve the group over NETWORK. USB stays
+              local to the serving unit in a chain. Both can operate together.
+            </p>
+          </article>
+          <article class="panel inset">
+            <div class="eyebrow">02 / Internal design</div>
+            <h2>Version for integration</h2>
+            <h3>Verilog contract v0.1</h3>
+            <p id="tested"></p>
+            <h3>Converter and USB framing</h3>
+            <p>
+              Two TDM8 data lanes per direction at each peer. Signed 24-bit PCM
+              in 32-bit slots, with separate converter and USB clock domains.
+            </p>
+            <h3>Control protocol</h3>
+            <p>
+              One 32-bit write per strobe with a 16-bit address. Allow two
+              rising edges for readback. Validate the shadow scene before commit
+              and check each unit after activation.
+            </p>
+            <button id="seeSignals">Inspect interface →</button>
+          </article>
+          <article class="panel inset">
+            <div class="eyebrow warn">03 / Physical implementation</div>
+            <h2>Keep open</h2>
+            <h3>Core timing</h3>
+            <p id="timing"></p>
+            <h3>Board adapters</h3>
+            <p>
+              Define the supervisor and Linux bridges, PHYs, converter clocks
+              and recovery. Prove that the independent mute still works when
+              communication stops.
+            </p>
+            <h3>Pinout and power</h3>
+            <p>
+              Agree peer voltages, memory need and clock resources. Check every
+              pad, crossing and external delay. Validate power, thermal limits
+              and startup before PCB release.
+            </p>
+          </article>
+        </div>
+        <p class="note">
+          Changes to the internal interface require a reviewed version and
+          matching regression evidence. No external pin assignment, production
+          constraints or bitstream accompany this view.
+        </p>
+      </section>
+      <footer class="foot">
+        <span
+          >BETTY &nbsp;/&nbsp; Interface review v0.1 &nbsp;·&nbsp; Offline
+          snapshot</span
+        >
+        <div class="actions" id="links"></div>
+      </footer>
+    </main>
+    <noscript>Enable JavaScript to inspect the FPGA interface data.</noscript>
+  </body>
+</html>

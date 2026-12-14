@@ -4,3 +4,12 @@
 *.ucf text eol=lf
 *.xise text eol=lf
 *.py text eol=lf
+
+# The audit compares these tracked files byte-for-byte across build hosts.
+*.f text eol=lf
+contracts/*.json text eol=lf
+board-ui/**/*.html text eol=lf
+board-ui/**/*.js text eol=lf
+board-ui/**/*.css text eol=lf
+board-ui/**/*.svg text eol=lf
+reports/audit/*.json text eol=lf

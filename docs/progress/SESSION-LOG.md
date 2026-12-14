@@ -537,3 +537,9 @@ The [offline compiler](../../fpga/docs/FPGA-ENGINEERING-AUDIT.md#b29) now distin
 **14 December 2026 — FPGA interface map**
 
 Published a [review snapshot](../../fpga/contracts/README.md) of the integrated RTL boundary. The checker identified 36 ports with 107 input and 80 output bits. It rejects drift in the port list, clocks, evidence and bank totals. Chromium exercised the offline viewer at five widths, all six banks, eleven groups and a filtered USB export. Both board profiles keep six additional clock mates free. The study assigns no physical pins and leaves the external adapters open.
+
+## S030N
+
+**14 December 2026 — Separate board UI and logical connections**
+
+Moved the [board UI](../../fpga/board-ui/README.md) into separate HTML, CSS, JavaScript and asset directories. Open `fpga/board-ui/html/index.html` with the rest of its folder intact. The generator leaves interface code untouched. A [Yosys connectivity check](../../fpga/reports/audit/port-map.json) accounted for every bit of all 36 ports. The signal table and CSV now identify the direct internal connection. Browser checks passed on the local files at five widths.

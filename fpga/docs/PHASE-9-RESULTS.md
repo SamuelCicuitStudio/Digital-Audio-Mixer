@@ -6,9 +6,9 @@
 
 ## Explore the interfaces
 
-[Open the interactive map and contract](../contracts/README.md) · [Download the standalone HTML](board-explorer.html)
+[Open the interactive map and contract](../contracts/README.md) · [Board UI folder](../board-ui/README.md)
 
-[![Six banks, their reservations and the audio interface inspector](board-explorer.png)](board-explorer.html)
+[![Six banks, their reservations and the audio interface inspector](../board-ui/assets/previews/board-explorer.png)](../board-ui/html/index.html)
 
 The map accounts for 107 input bits and 80 output bits in the Verilog top. Select **RTL signals** to inspect the direction, width and domain. The board budget groups signals by future adapter and includes reservations outside the core. The display does not imply a physical location for any port.
 

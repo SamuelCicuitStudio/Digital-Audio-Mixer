@@ -18,7 +18,7 @@ def exercise(page, preview):
     errors = []
     page.on("pageerror", lambda err: errors.append(str(err)))
     page.set_default_timeout(5000)
-    page.goto(Path("docs/board-explorer.html").resolve().as_uri())
+    page.goto(Path("board-ui/html/index.html").resolve().as_uri())
     page.wait_for_selector("#bank16")
     if preview:
         page.screenshot(path=preview, full_page=True)
@@ -55,6 +55,12 @@ def exercise(page, preview):
     )
     page.click("#clear")
     check(page.locator("#lines tr").count() == 36, "port coverage")
+    page.fill("#query", "converters.sd_in")
+    check(
+        page.locator("#lines tr").count() == 1
+        and "adc_in" in page.inner_text("#lines"),
+        "RTL connection",
+    )
     page.fill("#query", "usb")
     page.select_option("#direction", "output")
     check(page.locator("#lines tr").count() == 2, "USB outputs")
