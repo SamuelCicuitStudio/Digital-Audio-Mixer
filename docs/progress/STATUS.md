@@ -12,6 +12,8 @@
 
 Integrate mandatory functions in one Artix-7 project and check actual timing, capacity and clock boundaries. See the [FPGA phase gates](../../fpga/docs/FPGA-DEVELOPMENT-ROADMAP.md). Physical I/O timing and audio performance remain unverified.
 
+[Hear the mixer](../../fpga/docs/HEAR-THE-MIXER.md) in a 3.2-second stereo routing demo. Icarus rendered 153,600 sample pairs and an independent reference matched every one. This is an offline simulation.
+
 ## Confirmed scope
 
 - Twelve FLEX sockets and fixed MAIN L/R on every unit. The PHONES output carries Main L/R and the band uses wired AUX sends. One Wi-Fi antenna serves remote control only.

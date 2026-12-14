@@ -313,3 +313,9 @@ Built full-duplex audio framing, CRC, scheduled forwarding and alignment, topolo
 Ran a Python PCM peer first, then verified FPGA Ethernet timing in cycles, CRC, IPv4 and UDP checksums, reorder and playout, management priority and overflow. ISim and Icarus matched the 12-channel fault and 72-channel duplex benches. These tests used a synchronous MAC interface and local sockets. See the [Phase 6 results](../../fpga/docs/PHASE-6-RESULTS.md).
 
 **Next** — Integrate mandatory functions in one Artix-7 project and check actual timing, capacity and clock boundaries.
+
+## S027A
+
+**14 December 2026 — Audible example of the mixer**
+
+[Rendered a 3.2-second stereo example](../../fpga/docs/HEAR-THE-MIXER.md) with the previously published Phase 3 fabric. Icarus switched four scenes while processing 153,600 input pairs. Each output matched an independent matrix calculation before 16-bit WAV export. The example demonstrates digital routing and summing. Phase 7 remains in progress.

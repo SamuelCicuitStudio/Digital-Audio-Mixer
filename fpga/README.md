@@ -4,6 +4,8 @@
 
 **Phase 6 · [Computer Ethernet audio](docs/PHASE-6-RESULTS.md)**. Two HDL simulators verified 72-channel duplex traffic and management at three rates. A Python UDP peer ran on local loopback. Integrate mandatory functions in one Artix-7 project and check actual timing, capacity and clock boundaries.
 
+[Listen to an actual Verilog routing simulation](docs/HEAR-THE-MIXER.md) and reproduce it on a PC.
+
 **Vivado is optional.** The two Vivado directories reserve space for a future port. Every command below works without it.
 
 ## Run without the GUI
