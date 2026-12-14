@@ -2,11 +2,13 @@
 
 [Overview](../../README.md) · [Handbook](../README.md) · [Roadmap](../ROADMAP.md) · [Development log](SESSION-LOG.md)
 
-**14 December 2026 · [S027N](SESSION-LOG.md#s027n) · Live EQ transitions**
+**14 December 2026 · [S027O](SESSION-LOG.md#s027o) · Sustained streaming and measured digital latency**
 
 [![BETTY with one Wi-Fi connection and fixed Main outputs](../../mechanical/fit-view.png)](../../mechanical/README.md)
 
 ## Current engineering milestone
+
+[Serial impulses](../architecture/LATENCY-BUDGET.md#serial-impulse-and-mixer-scheduling) measured three sample periods after slot correction. The [six-unit stress run](../../fpga/reports/audit/soak.json) passed 49,008 frame checks.
 
 [EQ changes](../../fpga/docs/MONO-INPUTS.md#live-edit-limits) now have a tested control planner for small moves and preset replacement.
 

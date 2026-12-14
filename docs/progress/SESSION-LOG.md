@@ -407,3 +407,7 @@ The [integrated NETWORK profile](../../fpga/docs/FPGA-INTERFACES.md#computer-aud
 ## S027N
 
 14 December 2026 · [Verilog transition tests](../../fpga/docs/MONO-INPUTS.md#live-edit-limits) reproduced a large internal peak when switching EQ settings abruptly. Added a control planner for incremental steps and faded replacement. [Precision checks](../../fpga/docs/FIXED-POINT-STRATEGY.md#coherent-sums-and-stability) include accumulator bounds, pole locations and residual tails. All 37 Python regression tests passed.
+
+## S027O
+
+14 December 2026 · [Sustained traffic](../../fpga/reports/audit/soak.json) exercised six mixers over 8,192 sample frames. [Isolation and digital timing](../architecture/LATENCY-BUDGET.md#serial-impulse-and-mixer-scheduling) measured twelve distinct input presets per rate and three serial sample periods independent of bypass. These results apply to the guarded revision before cumulative FIFO counters.

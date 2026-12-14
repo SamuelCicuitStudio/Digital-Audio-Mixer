@@ -2,7 +2,7 @@
 
 [Architecture](FPGA-ARCHITECTURE.md) · [DSP](DSP-ENGINE.md) · [Group profiles](../../docs/architecture/LINKED-MIXERS.md)
 
-A **port** is a physical connector, a **stream** is a time-indexed source or intermediate value, a **bus** is an accumulation destination and a **host channel** is one entry in a published computer profile. Six units provide 72 selectable FLEX positions and twelve fixed Main outputs. The proposed 192 internal stream IDs are a sizing exercise. Two further assignable outputs are undecided and excluded from all baseline counts.
+A **port** is a physical connector, a **stream** is a time-indexed source or intermediate value, a **bus** is an accumulation destination and a **host channel** is one entry in a published computer profile. Six units provide 72 selectable FLEX positions and twelve fixed Main outputs. The proposed 192 internal stream IDs are a sizing exercise. The selected design keeps Main L and Main R dedicated on every box.
 
 ```mermaid
 flowchart LR
@@ -40,3 +40,19 @@ Call [compile_line](../reference_models/control.py) on the whole proposed graph 
 The compiler checks direct and indirect cycles through declared monitoring paths, including returns inside NETWORK capture. It propagates endpoint provenance through referenced rows so a destination cannot combine local USB with NETWORK playback. A dedicated delay tank may have one internal return with positive delay and absolute gain below unity. Its worst-case peak scales by 1/(1−|g|). No other feedback exemption exists. The bound sums absolute gains for unit-peak PCM sources. At 16 times full scale internal Q5.27 may saturate, so admission fails. Peaks over unity at the output are reported for gain staging. A bound overestimates cancellation. Review and attenuate before enabling a physical output.
 
 The [tests](../tests/regression/test_control.py) cover loop rejection, mix-minus, overload, single-destination ownership and per-link bandwidth. Linux must make admission mandatory for every scene, including both sides of a fade, and verify all members agree before arming. The FPGA only knows its own rows. An undocumented DAW or analog patch is outside the graph.
+
+## What is connected in the system profile
+
+| Signal | Address or destination | Limitation |
+| --- | --- | --- |
+| Twelve FLEX inputs | IDs 0–11 raw, 12–23 after the whole strip | An output disables both input taps for that socket |
+| USB | IDs 24–35 local playback, twelve raw capture positions | One serving unit in a group. No processed capture selector |
+| LINK | IDs 36–107 | A common 72-position image includes a delayed copy of local slots. Output returns consume positions |
+| NETWORK | IDs 108–179 | Up to 72 playback words on the serving unit. Capture carries raw or aligned slots, potentially including returns |
+| 180–191 | Reserved | The integrated scene validator rejects these IDs |
+| Row references | 192 plus an earlier row index | No self-reference, future bus or combinational feedback |
+| Outputs | Rows 0 and 1 Main L/R, 2–13 FLEX 1–12 | Every row needs a term even for silence. No extra dedicated subgroup, PFL, AFL or effect bus |
+
+A row may distribute a source to several destinations or mix many sources. Gain and polarity are signed coefficients. To create a post-fader send, the controller can use a legal prior row or compute the combined gain. A mix-minus row omits the excluded terms. Each choice consumes jobs. The measured configuration leaves 86 jobs across all fourteen rows. A row with 73 terms needs the other thirteen rows to use exactly one each. The generic 192-ID/64-row test belongs to the standalone fabric. Additional subgroup outputs, separate output processing, arbitrary effect insertion, PFL/AFL switching, post-EQ-only routing and processed host recording need further integration. PHONES stays on Main L/R. The post-EQ meter taps are observers.
+
+The [sustained workload](../reports/audit/soak.json) changed the active graph every 32 sample frames using seeded, opposite-signed weight pairs and alternating Main polarity. It exercised eight-bit route generation wrap, 256 route uploads after startup, 255 repeated unity-strip uploads, stereo Main and local USB alongside remote playback. During the 8,192-frame run, 49,008 unit-frame comparisons passed after warm-up. The [independent strip test](../reports/audit/latency.json) uses different settings on every input.

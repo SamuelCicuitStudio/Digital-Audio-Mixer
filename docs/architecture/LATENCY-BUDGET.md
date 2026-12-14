@@ -64,3 +64,27 @@ At 96 kHz with 32-bit slots, twelve active local channels use 36.864 Mbit/s in t
 ## Measurement approach
 
 Measure impulse/step or correlation-based delay with synchronized input/output capture and verify group delay across relevant frequencies. Measure bypass then full agreed DSP load, each output class and sample rate; repeat under USB capture/playback, network activity, CPU reboot and client reconnect. Record actual configuration, instrument uncertainty, latency distribution, worst case, dropouts, clipping, phase differences and intentional-delay exclusions. Link evidence in validation. Long linear-phase FIR and look-ahead algorithms have their own algorithmic delay; do not include them silently in the fast profile.
+
+## Serial impulse and mixer scheduling
+
+The [two simulator reports](../../fpga/reports/audit/latency.json) distinguish internal completion from the sample actually transmitted. [Icarus](../../fpga/audit/impulse.v) marked the same nonzero bit of an impulse at slot 0 of the first input lane and first USB playback lane. With 256 bit clocks per frame it arrived 896 bit clocks later at Main L, 928 at Main R, 960 at FLEX 7 and 992 at FLEX 8. USB capture took 768. These include offsets of 128, 160, 192, 224 and zero bit times respectively. Subtracting the slot offsets gives three complete sample periods in every case. Both bypass settings agree at each rate.
+
+| Rate | Raw Main L | Unity strip Main R | FLEX 7 processed | USB TDM capture | USB TDM to FLEX 8 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 48 kHz | 72.92 µs | 75.52 µs | 78.13 µs | 62.50 µs | 80.73 µs |
+| 96 kHz | 36.46 µs | 37.76 µs | 39.06 µs | 31.25 µs | 40.36 µs |
+| 192 kHz | 18.23 µs | 18.88 µs | 19.53 µs | 15.63 µs | 20.18 µs |
+
+The [parallel test](../../fpga/audit/lanes.v) completes a full 86-term pass at clock 432. The small impulse scene completes at 360. [Six units during a route fade](../../fpga/reports/audit/full-line.json) reach 616. At the assumed 125 MHz these take 3.456, 2.880 and 4.928 µs. A 199-clock strip calculation runs inside that window. The next tick takes the previous completed bank. Do not add computation time to the three-frame observation.
+
+| Rate | Local, slot-normalized | Additional six-unit alignment | Remote estimate | Remaining local / remote budgets |
+| --- | ---: | ---: | ---: | ---: |
+| 48 kHz | 62.50 µs | 104.17 µs | 166.67 µs | 187.50 / 133.33 µs |
+| 96 kHz | 31.25 µs | 52.08 µs | 83.33 µs | 218.75 / 216.67 µs |
+| 192 kHz | 15.63 µs | 26.04 µs | 41.67 µs | 234.38 / 258.33 µs |
+
+The last two columns derive from [the aligned line test](../../fpga/docs/PHASE-5-RESULTS.md#alignment-on-a-line) and targets of 250 µs local and 300 µs remote. The 150 µs local stretch leaves 118.75 µs at 96 kHz before analog circuitry, actual converter filters and any additional phase uncertainty. Wire timing across a physical LINK is unmeasured. A hop must fit its reserved receive window to avoid another sample of buffering.
+
+Use the aligned LINK copy for local inputs mixed coherently with remote copies. Keep direct paths for a low-latency local mix. Avoid summing both copies of the same source without aligning them. Equal scheduling does not remove [filter group delay](../../fpga/reports/audio_quality/README.md). Delay only the dry leg of an optional parallel effect by the plugin’s measured latency.
+
+NETWORK capture uses a previous sample bank, with the line delay when grouped. The 366-byte BP1 record takes 2.928 µs on a 1 Gb/s byte interface before the gap. Playout latency depends on the chosen timestamp lead. The [host model](../../fpga/docs/FPGA-INTERFACES.md#queue-sizing-and-pacing) is separate. USB figures above stop at the controller’s PCM boundary. Add the external controller, USB microframe scheduling, OS capture and playback queues, driver block sizes and any DAW or plugin lookahead when measuring a round trip. PC and DAW round trips, external converter delay and the end-to-end analog targets are **not tested**.

@@ -85,3 +85,16 @@ python3 -m unittest discover -s tests/regression
 ```
 
 Read [the update test](../docs/MONO-INPUTS.md#live-edit-limits) before interpreting the outcome. It deliberately exercises an uncontrolled state transfer. It requires that the limiter activate in the abrupt case and stay idle in the two controlled cases.
+
+## Full load and latency
+
+```sh
+python3 scripts/prepare.py
+bash audit/soak.sh
+python3 audit/lanes.py build/lanes
+bash audit/lanes.sh build/lanes
+bash audit/impulse.sh build/impulse
+python3 audit/latency.py build/lanes build/impulse build/latency.json
+```
+
+The extended run prints a unique directory containing its report. The [isolation test](lanes.v) checks all gains and routing results. The [impulse test](impulse.v) compares slot offsets on ideal serial controllers. [Delay interpretation](../../docs/architecture/LATENCY-BUDGET.md#serial-impulse-and-mixer-scheduling) separates observations from estimates.

@@ -1,0 +1,147 @@
+{
+  "scope": "Serial bit indices on synchronous ideal ports at fixed phase. Normalize by slot offset. Remote adds the separately verified 5-sample alignment. No converter, PHY, computer, filter group delay or physical measurement.",
+  "parallel": {
+    "sha256": {
+      "audit/lanes.v": "fd2169b0325eb6b1358c6247c4b9a4581735b7c8374b0ae1f21e7a437d4ec491",
+      "audit/lanes.py": "e87ab3174f7027f36b39b817b7914d96b8baf67cbd2c332b01212fdbc086e220",
+      "audit/numeric.py": "d69f0acb898773edfa53dc676b34d81eac8f91fb9e96d4c4336a1af6385311e8",
+      "rtl/dsp/arithmetic/round_sat.v": "d99a8812e7662f06b90f71e6d1adf960be3e07fd71f0b747192753f0612a4e9a",
+      "rtl/dsp/analysis/peak_rms.v": "586665a26d52b05d3fa9d5db0279079c7a7d189979c2c97835710deeb9d9a7ec",
+      "rtl/dsp/filters/filter_dot.v": "d676ef64e3c31c711da84a8b1b03c6c0fa31225356708bebafcd9bc20707e5b4",
+      "rtl/dsp/filters/strip_eq.v": "72c85fbc9e9061b5256d0daa296667fd602dd73cdd38b06dd8410f535117e4f6",
+      "rtl/dsp/dynamics/strip_bank.v": "516e2761301df7268391e56626be03adc0f31ecb4b05c20a6ba4391394580a11",
+      "rtl/dsp/dynamics/linked_dynamics.v": "2116b744a26f795c8315174b953b5ce45f91253099e48166d75bda7d65578f17",
+      "rtl/dsp/dynamics/strip_output.v": "8e0a1eb7d70275518c59dbb1be29502fbc3de73cd33d888f49d91700e82af7ae",
+      "rtl/top/betty_strip.v": "9ba742e45226ff21894de7cbcdfb5e0282698ddf740f33da76ab56625f2c3a18",
+      "rtl/mixer/bus_mac.v": "9467b891ae9c860c91ae5b96ed56cb29699f18ea236fd4e2b522230581499e28",
+      "rtl/routing/route_table.v": "e61ac1e8c5d11cbf2a0557a7d026ff90bc8c4b164755b07cb0376f264cfef3e2",
+      "rtl/top/betty_fabric.v": "6bea202a686b7503159d50e007fdc4e17b29928406f804db826dbecbf5caca21",
+      "rtl/synchronization/frame_fifo.v": "e8c553434dbb4693409a5a5e27f0e463e95df79d3270953d35478dbb45e17dc5",
+      "rtl/audio_interfaces/serial_audio.v": "5e2eb081207c2d403ce159cd5f3b10191b6744c7bee632d794769cf3eb5b295b",
+      "rtl/audio_interfaces/audio_bridge.v": "0f34fdf36dbcc8edfb38a569c39915bdcf6585c94c53e9b542d5c73e31b68652",
+      "rtl/core/crc32_byte.v": "760d8f245c4d83fee7b94dd32269cc41d4869bb18370f3092e38a2eda06942b8",
+      "rtl/betty_link/protocol/link_codec.v": "d3bc34ee676edc14f0b7e487406c122d3bc3299101285ea15a9d387971d0ce06",
+      "rtl/betty_link/forwarding/link_path.v": "9967252f0613f368fd784e7ce7fe115b5b49185a71f98a93aa338e5bd648d288",
+      "rtl/betty_link/management/line_map.v": "e57f8eed39e4b3c82671780c6c504927cefeca223f5090620118ca5f4ac3e3e2",
+      "rtl/synchronization/link_sync.v": "f106007a4f8fac5e56e92155c90f2875058c722495063952f80598a74a8aa9c1",
+      "rtl/betty_link/management/map_lease.v": "779f1e8bf00d1be119b68356d3f8b7c73ff5cc11f3434912d3944cf935b29ed6",
+      "rtl/synchronization/link_stamps.v": "f7586e492e541e739e9fdaa490cbcb67883f9e657750d8f8a8aca06b2f88c496",
+      "rtl/ethernet/pcm_packet.v": "844727694ec6cb0e6a4ed02f2f4cfe9f15f3b2c754a129845d82684e3159f5b3",
+      "rtl/ethernet/mac_tx.v": "c5738a6392cb7f98c3b70e529f6c10a2c4ba6b134bbb7702507854c0fbc04c3d",
+      "rtl/ethernet/mac_rx.v": "690ebcbc3aa6b7a06944bbac7c41f416b69b27d173d6101d259a1aba0266919e",
+      "rtl/ethernet/playout.v": "9ae61a5bedcc0b01a8f523a454057265349ae18d5efee62f8d797b54f3c36089",
+      "rtl/top/betty_network.v": "7f6a013da3f9863648d58a2f97db2b0fcfbb266112cdc29b0bff28d859672f61",
+      "rtl/betty_link/management/gateway.v": "5ace7d6db2841ea4e9c14b6d03f0b8f37e39389023f38c5a7971a769c8ad998a",
+      "rtl/betty_link/management/system_group.v": "69eb26689180613c9b4682c5fb70c2d30dbed9483db7f0d368d778b9c1fc1174",
+      "rtl/dsp/analysis/meter_bank.v": "4a46144032bdcf847dc9518cda0f5f44754b5d8a328f999d29f3aab7383f862a",
+      "rtl/mixer/system_mixer.v": "1326d61818f7267c6e6ab61851f5a139a87edceed4bb0d461b5eb8a36d9a4aa5",
+      "rtl/top/betty_system.v": "b91533ad4853eaf6aed70a6f1fa8eeb6e2f61e8cc1ea202d685203bb0f916bd4",
+      "samples.hex": "93863884839966b7775733cef56933ab5c0da46ed257d610c77ce0d54fb66c24",
+      "lanes.hex": "40777637965ef92ab69ec1a2014b5615192c2a609183f292989f962fb712e2db"
+    },
+    "traces": [
+      "LANES rate=48000 scenes=13 rows=14 terms=86 completed=432",
+      "LANES rate=96000 scenes=13 rows=14 terms=86 completed=432",
+      "LANES rate=192000 scenes=13 rows=14 terms=86 completed=432",
+      "PASS lanes checks=25344 silent=6336 profiles=36"
+    ],
+    "simulator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+  },
+  "impulse": {
+    "sha256": {
+      "rtl/dsp/arithmetic/round_sat.v": "d99a8812e7662f06b90f71e6d1adf960be3e07fd71f0b747192753f0612a4e9a",
+      "rtl/dsp/analysis/peak_rms.v": "586665a26d52b05d3fa9d5db0279079c7a7d189979c2c97835710deeb9d9a7ec",
+      "rtl/dsp/filters/filter_dot.v": "d676ef64e3c31c711da84a8b1b03c6c0fa31225356708bebafcd9bc20707e5b4",
+      "rtl/dsp/filters/strip_eq.v": "72c85fbc9e9061b5256d0daa296667fd602dd73cdd38b06dd8410f535117e4f6",
+      "rtl/dsp/dynamics/strip_bank.v": "516e2761301df7268391e56626be03adc0f31ecb4b05c20a6ba4391394580a11",
+      "rtl/dsp/dynamics/linked_dynamics.v": "2116b744a26f795c8315174b953b5ce45f91253099e48166d75bda7d65578f17",
+      "rtl/dsp/dynamics/strip_output.v": "8e0a1eb7d70275518c59dbb1be29502fbc3de73cd33d888f49d91700e82af7ae",
+      "rtl/top/betty_strip.v": "9ba742e45226ff21894de7cbcdfb5e0282698ddf740f33da76ab56625f2c3a18",
+      "rtl/mixer/bus_mac.v": "9467b891ae9c860c91ae5b96ed56cb29699f18ea236fd4e2b522230581499e28",
+      "rtl/routing/route_table.v": "e61ac1e8c5d11cbf2a0557a7d026ff90bc8c4b164755b07cb0376f264cfef3e2",
+      "rtl/top/betty_fabric.v": "6bea202a686b7503159d50e007fdc4e17b29928406f804db826dbecbf5caca21",
+      "rtl/synchronization/frame_fifo.v": "e8c553434dbb4693409a5a5e27f0e463e95df79d3270953d35478dbb45e17dc5",
+      "rtl/audio_interfaces/serial_audio.v": "5e2eb081207c2d403ce159cd5f3b10191b6744c7bee632d794769cf3eb5b295b",
+      "rtl/audio_interfaces/audio_bridge.v": "0f34fdf36dbcc8edfb38a569c39915bdcf6585c94c53e9b542d5c73e31b68652",
+      "rtl/core/crc32_byte.v": "760d8f245c4d83fee7b94dd32269cc41d4869bb18370f3092e38a2eda06942b8",
+      "rtl/betty_link/protocol/link_codec.v": "d3bc34ee676edc14f0b7e487406c122d3bc3299101285ea15a9d387971d0ce06",
+      "rtl/betty_link/forwarding/link_path.v": "9967252f0613f368fd784e7ce7fe115b5b49185a71f98a93aa338e5bd648d288",
+      "rtl/betty_link/management/line_map.v": "e57f8eed39e4b3c82671780c6c504927cefeca223f5090620118ca5f4ac3e3e2",
+      "rtl/synchronization/link_sync.v": "f106007a4f8fac5e56e92155c90f2875058c722495063952f80598a74a8aa9c1",
+      "rtl/betty_link/management/map_lease.v": "779f1e8bf00d1be119b68356d3f8b7c73ff5cc11f3434912d3944cf935b29ed6",
+      "rtl/synchronization/link_stamps.v": "f7586e492e541e739e9fdaa490cbcb67883f9e657750d8f8a8aca06b2f88c496",
+      "rtl/ethernet/pcm_packet.v": "844727694ec6cb0e6a4ed02f2f4cfe9f15f3b2c754a129845d82684e3159f5b3",
+      "rtl/ethernet/mac_tx.v": "c5738a6392cb7f98c3b70e529f6c10a2c4ba6b134bbb7702507854c0fbc04c3d",
+      "rtl/ethernet/mac_rx.v": "690ebcbc3aa6b7a06944bbac7c41f416b69b27d173d6101d259a1aba0266919e",
+      "rtl/ethernet/playout.v": "9ae61a5bedcc0b01a8f523a454057265349ae18d5efee62f8d797b54f3c36089",
+      "rtl/top/betty_network.v": "7f6a013da3f9863648d58a2f97db2b0fcfbb266112cdc29b0bff28d859672f61",
+      "rtl/betty_link/management/gateway.v": "5ace7d6db2841ea4e9c14b6d03f0b8f37e39389023f38c5a7971a769c8ad998a",
+      "rtl/betty_link/management/system_group.v": "69eb26689180613c9b4682c5fb70c2d30dbed9483db7f0d368d778b9c1fc1174",
+      "rtl/dsp/analysis/meter_bank.v": "4a46144032bdcf847dc9518cda0f5f44754b5d8a328f999d29f3aab7383f862a",
+      "rtl/mixer/system_mixer.v": "1326d61818f7267c6e6ab61851f5a139a87edceed4bb0d461b5eb8a36d9a4aa5",
+      "rtl/top/betty_system.v": "b91533ad4853eaf6aed70a6f1fa8eeb6e2f61e8cc1ea202d685203bb0f916bd4",
+      "audit/impulse.v": "f1ef734540209ba98bb68c3c83ad96680ded023bae3c6ed6d69e7d6e65d070c5",
+      "system.cfg": "4679518a8ef36753024ffd24b59e9a5790c9a75029349ef76026b501199ee4a2"
+    },
+    "traces": [
+      "IMPULSE rate=48000 bypass=0 received=37 complete=360 raw=896 wet=928 aux=960 record=768 play=992",
+      "IMPULSE rate=48000 bypass=1 received=37 complete=360 raw=896 wet=928 aux=960 record=768 play=992",
+      "IMPULSE rate=96000 bypass=0 received=37 complete=360 raw=896 wet=928 aux=960 record=768 play=992",
+      "IMPULSE rate=96000 bypass=1 received=37 complete=360 raw=896 wet=928 aux=960 record=768 play=992",
+      "IMPULSE rate=192000 bypass=0 received=37 complete=360 raw=896 wet=928 aux=960 record=768 play=992",
+      "IMPULSE rate=192000 bypass=1 received=37 complete=360 raw=896 wet=928 aux=960 record=768 play=992",
+      "PASS impulse cases=6"
+    ],
+    "simulator": "Icarus Verilog version 12.0 (stable) ()"
+  },
+  "rates": {
+    "48000": {
+      "period_us": 20.83333,
+      "observed_slots_us": {
+        "main_l_raw": 72.91667,
+        "main_r_wet": 75.52083,
+        "flex7_wet": 78.125,
+        "usb_capture_tdm_only": 62.5,
+        "usb_play_to_flex8": 80.72917
+      },
+      "normalized_local_us": 62.5,
+      "link_six_extra_us": 104.16667,
+      "estimated_remote_us": 166.66667,
+      "remaining_local_250us": 187.5,
+      "remaining_stretch_150us": 87.5,
+      "remaining_remote_300us": 133.33333
+    },
+    "96000": {
+      "period_us": 10.41667,
+      "observed_slots_us": {
+        "main_l_raw": 36.45833,
+        "main_r_wet": 37.76042,
+        "flex7_wet": 39.0625,
+        "usb_capture_tdm_only": 31.25,
+        "usb_play_to_flex8": 40.36458
+      },
+      "normalized_local_us": 31.25,
+      "link_six_extra_us": 52.08333,
+      "estimated_remote_us": 83.33333,
+      "remaining_local_250us": 218.75,
+      "remaining_stretch_150us": 118.75,
+      "remaining_remote_300us": 216.66667
+    },
+    "192000": {
+      "period_us": 5.20833,
+      "observed_slots_us": {
+        "main_l_raw": 18.22917,
+        "main_r_wet": 18.88021,
+        "flex7_wet": 19.53125,
+        "usb_capture_tdm_only": 15.625,
+        "usb_play_to_flex8": 20.18229
+      },
+      "normalized_local_us": 15.625,
+      "link_six_extra_us": 26.04167,
+      "estimated_remote_us": 41.66667,
+      "remaining_local_250us": 234.375,
+      "remaining_stretch_150us": 134.375,
+      "remaining_remote_300us": 258.33333
+    }
+  }
+}
