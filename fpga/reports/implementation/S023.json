@@ -1,0 +1,125 @@
+{
+  "result": "PASS strip frames=4167 profiles=6 clocks=223",
+  "vectors": {
+    "strip.hex": "35a0f6408736ce3003420026e4410d6dd3d1fb2a9acea5221b7bc82d5eb983e2",
+    "strip.json": "200ec57fb9258e4fd3b01b8af0e274fccae51e5cefacef7531f5399a76dcad02"
+  },
+  "target": "xc7a200t-2-fbg484",
+  "simulation": [
+    "ISim",
+    "Icarus Verilog"
+  ],
+  "hardware_tested": false,
+  "implementation": {
+    "xst_errors": 0,
+    "xst_warnings": 233,
+    "map_warnings": 194,
+    "mapped": {
+      "Slice Registers": 2178,
+      "Slice LUTs": 3120,
+      "DSP48E1s": 26,
+      "bonded IOBs": 192,
+      "RAMB36E1/FIFO36E1s": 2,
+      "RAMB18E1/FIFO18E1s": 2,
+      "BUFG/BUFGCTRLs": 1,
+      "MMCME2_ADVs": 0,
+      "PLLE2_ADVs": 0
+    },
+    "clock_ns": 8,
+    "hold_slack_ns": 0.01,
+    "paths_checked": 1655602,
+    "timing_errors": 0,
+    "minimum_period_ns": 7.901,
+    "first_setup_slack_ns": 0.099,
+    "source": "controls/group_105",
+    "destination": "controls/Mram_parameters392_Narrowed",
+    "external_io_constrained": false
+  },
+  "study": {
+    "impulses": [
+      {
+        "rate": 48000,
+        "stage_peak_q5_27": [
+          67064970,
+          66662691,
+          66769401,
+          65155270,
+          69941568,
+          39799242,
+          18565765
+        ],
+        "tail_peak_q5_27": 0,
+        "tail_peak_pcm24": 0,
+        "peak_error_codes": 0.2684822904857356,
+        "max_spectral_error_db": 0.0006995177776935998,
+        "max_phase_error_rad": 9.69490411058504e-05
+      },
+      {
+        "rate": 96000,
+        "stage_peak_q5_27": [
+          67086910,
+          66885402,
+          66938917,
+          66091468,
+          72454902,
+          32353760,
+          10904521
+        ],
+        "tail_peak_q5_27": 0,
+        "tail_peak_pcm24": 0,
+        "peak_error_codes": 0.12614460745541578,
+        "max_spectral_error_db": 0.0002229373784835148,
+        "max_phase_error_rad": 4.5764143112851245e-05
+      },
+      {
+        "rate": 192000,
+        "stage_peak_q5_27": [
+          67097885,
+          66997039,
+          67023836,
+          66589729,
+          73833818,
+          18851773,
+          5886642
+        ],
+        "tail_peak_q5_27": 0,
+        "tail_peak_pcm24": 0,
+        "peak_error_codes": 0.13515265987211933,
+        "max_spectral_error_db": 0.0001850788843895349,
+        "max_phase_error_rad": 2.494006019281979e-05
+      }
+    ],
+    "curve_error_db": [
+      0.03798829226761104,
+      0.023606203419787156
+    ],
+    "envelope": {
+      "max_gain_code_error": 9.89384244417488,
+      "max_stereo_roundoff_codes": 1
+    }
+  },
+  "source_sha256": {
+    "constraints/ise/probe.ucf": "bf1250f3f2a204cf8296dacae4a859e61162caf39da321060ab55991a893d54b",
+    "reference_models/fixed_point/arithmetic.py": "f521b3c2d316211f743957b874155fd01d7aef36c64415f3dc0222d519d2dc03",
+    "reference_models/fixed_point/filters.py": "addcba6b4b6633d47b85c51566b15addf4cfee7390caf0ed61a0b1e59c62153e",
+    "reference_models/fixed_point/strip.py": "510a770cdba34e00214e3462a888391887fb6105c748d45399886c049f14a7f4",
+    "reference_models/floating_point/design.py": "f8025f67547065d508008f386c7d5f716458e7f42ae67f481a7614aee7dc8728",
+    "reference_models/floating_point/signals.py": "28727a08a9d792809465dc928ef24badf9d58f541dd54ad7879e54eff4a86edf",
+    "reference_models/floating_point/strip.py": "b0d2b1883539ce65bbb6631eb2f7dd92ffa57a479bfbc81cb91b7c2ac576bdaa",
+    "rtl/dsp/analysis/peak_rms.v": "586665a26d52b05d3fa9d5db0279079c7a7d189979c2c97835710deeb9d9a7ec",
+    "rtl/dsp/arithmetic/round_sat.v": "d99a8812e7662f06b90f71e6d1adf960be3e07fd71f0b747192753f0612a4e9a",
+    "rtl/dsp/dynamics/linked_dynamics.v": "852d2f80dd7d16158cba6649a147018dc4c97bc4c3d431cd830237c05b758b24",
+    "rtl/dsp/dynamics/strip_bank.v": "f78d77ff3278c67d394c5e373677a9e678ad673a3d8494aa07aaf80196d38dc8",
+    "rtl/dsp/dynamics/strip_output.v": "8e0a1eb7d70275518c59dbb1be29502fbc3de73cd33d888f49d91700e82af7ae",
+    "rtl/dsp/filters/filter_dot.v": "d676ef64e3c31c711da84a8b1b03c6c0fa31225356708bebafcd9bc20707e5b4",
+    "rtl/dsp/filters/strip_eq.v": "95e1bd705a504df0a8816d3bf4f64ad3a0c46c2ed5a90ca148d4ca7c44dd0706",
+    "rtl/top/betty_strip.v": "84967c07246dcd868ef317e46c375408fbb3bfb4f6a211f2bb6717b34fd3d2f5",
+    "scripts/evidence.py": "ec91d7961b18d347444930fab43613a62caeb3db93322d7fe3eef11d347367a1",
+    "scripts/ise.sh": "996daafe730ce7e710f4625e91c36fcb0c25794ee2bc9f088cd6ce2c9c0ea265",
+    "scripts/summarize.py": "8b0be542b02c45cd2a96381303152ae4e3f8b6ff3ff51385fcb9814bdb55996d",
+    "scripts/verify.sh": "b7d356f0d37b794a840880443bde644918cab033ee04186be4a7ce31af092914",
+    "simulation/integration/tb_strip.v": "24b145eeff606cb26fab36a2267f60b272ca4cf9bd9c7a0bf312a7b78160b018",
+    "simulation/strip.f": "ef10bc00b34998efcf96cec2146535786ced8a65d850fdd2bcde31c3d7d2f724",
+    "tests/vectors/strip.py": "68b4b7df2d5b623ef90a7f4497f88792179334b86b2bd4342fa83698934fb8f2"
+  }
+}

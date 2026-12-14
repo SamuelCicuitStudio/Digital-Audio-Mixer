@@ -7,9 +7,26 @@ module filter_dot #(parameter N=5, SAVE_ERROR=0) (
     input wire clk, rst, valid,
     output wire ready,
     input wire [32*N-1:0] samples, coeffs,
+    output wire out_valid,
+    output wire signed [31:0] result,
+    output wire clipped
+);
+    wire signed [29:0] remainder;
+    dot_with_error #(N,SAVE_ERROR) engine(clk,rst,valid,ready,samples,coeffs,
+                                         out_valid,result,clipped,{remainder[29],remainder},remainder);
+endmodule
+
+// Externalizing the discarded fraction lets one engine serve several independent
+// sections. Capture the returned fraction with its matching output sample.
+module dot_with_error #(parameter N=5, SAVE_ERROR=1) (
+    input wire clk, rst, valid,
+    output wire ready,
+    input wire [32*N-1:0] samples, coeffs,
     output reg out_valid,
     output reg signed [31:0] result,
-    output reg clipped
+    output reg clipped,
+    input wire signed [30:0] initial_error,
+    output reg signed [29:0] residue
 );
     function integer bits_for;
         input integer count;
@@ -29,7 +46,7 @@ module filter_dot #(parameter N=5, SAVE_ERROR=0) (
     reg [3:0] last;
     reg [2:0] active;
     reg signed [AW-1:0] acc;
-    reg signed [29:0] residue;
+
     assign ready = !busy && !rst;
 
     // Signed 32x32 multiplication using four 17x17 or smaller partial products.
@@ -72,7 +89,7 @@ module filter_dot #(parameter N=5, SAVE_ERROR=0) (
                 xs <= samples;
                 ks <= coeffs;
                 busy <= 1;
-                acc <= SAVE_ERROR ? residue : 0;
+                acc <= SAVE_ERROR ? initial_error : 0;
             end else if (remaining != 0) begin
                 remaining <= remaining - 1'b1;
                 xs <= xs >> 32;

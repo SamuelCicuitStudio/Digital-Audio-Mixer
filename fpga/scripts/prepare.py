@@ -10,6 +10,7 @@ for arguments in (
     ["-m", "unittest", "discover", "-s", "tests/regression", "-v"],
     ["tests/vectors/generate.py"],
     ["tests/vectors/foundations.py"],
+    ["tests/vectors/strip.py"],
     ["scripts/budget.py"],
     ["scripts/precision.py"],
 ):

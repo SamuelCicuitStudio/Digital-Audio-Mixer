@@ -9,7 +9,10 @@ case "${1:-}" in
     dsp) top=betty_dsp_probe; files=(rtl/dsp/arithmetic/*.v rtl/top/betty_dsp_probe.v) ;;
     foundations) top=betty_foundations
         files=(rtl/dsp/arithmetic/*.v rtl/dsp/filters/*.v rtl/dsp/analysis/*.v rtl/top/betty_foundations.v) ;;
-    *) echo "usage: bash scripts/ise.sh probe|dsp|foundations" >&2; exit 2 ;;
+    strip) top=betty_strip
+        files=(rtl/dsp/arithmetic/round_sat.v rtl/dsp/filters/filter_dot.v rtl/dsp/filters/strip_eq.v
+               rtl/dsp/dynamics/*.v rtl/dsp/analysis/peak_rms.v rtl/top/betty_strip.v) ;;
+    *) echo "usage: bash scripts/ise.sh probe|dsp|foundations|strip" >&2; exit 2 ;;
 esac
 part=xc7a200t-2-fbg484
 mkdir -p build

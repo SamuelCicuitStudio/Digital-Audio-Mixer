@@ -2,7 +2,7 @@
 
 **One XC7A200T-2FBG484I per unit** · [Architecture](docs/FPGA-ARCHITECTURE.md) · [Phase gates](docs/FPGA-DEVELOPMENT-ROADMAP.md) · [Validation and current status](docs/FPGA-VALIDATION-REPORT.md)
 
-**Phase 1 completed.** Open [foundations.xise](projects/ise/foundations.xise) for the latest circuit. Nine benches passed ISim and Icarus. The [combined DSP lane](docs/PHASE-1-RESULTS.md) met its 125 MHz internal clock constraint in ISE 14.7. The [product](../PROJECT.md) still needs a complete channel strip, routing, communications, board and physical measurements.
+**Phase 2 · [Stereo channel strip](docs/PHASE-2-RESULTS.md)**. The stereo strip matched 4,167 frames in both simulators and met the 125 MHz internal constraint. Processing takes 223 clocks per accepted pair. Verify routing, mixing, atomic scene changes and sample deadlines across all FLEX direction masks.
 
 **Vivado is optional.** The two Vivado directories reserve space for a future port. Every command below works without it.
 

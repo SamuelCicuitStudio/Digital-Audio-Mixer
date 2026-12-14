@@ -2,6 +2,17 @@
 
 [Architecture](FPGA-ARCHITECTURE.md) · [Clock domains](CLOCK-ARCHITECTURE.md) · [USB decision](../../docs/decisions/ADR-004.md) · [NETWORK decision](../../docs/decisions/ADR-010.md)
 
+## Where each interface ends
+
+| Path | FPGA work in this programme | Outside the FPGA |
+| --- | --- | --- |
+| Converters | I²S or TDM sample alignment, clocks, channel routing and errors | ADC and DAC silicon and analog electronics |
+| USB-C | Send and receive **local** PCM over a board-level serial bus and report clock counts | USB PHY, USB 2.0 HS protocol, UAC2 endpoints, asynchronous feedback transmission and service run on an external controller. The separate proposed PD controller handles charging. |
+| NETWORK | Ethernet MAC, audio packet scheduling, classification, buffering, timestamps and delivery to the audio fabric | An external Ethernet PHY drives the cable. Linux handles ordinary management. The PC runs the test peer and eventually the BETTY Virtual Soundcard and ASIO software. |
+| LINK A/B | BETTY-Link framing, sample alignment, topology and forwarding between boxes | Cable transceivers and protection await electrical qualification. |
+
+TDM means time-division multiplexing. It places several audio channels in successive slots on a short internal serial connection. The engineer plugs a computer into USB-C or NETWORK. There is no external TDM connector. Only NETWORK offers computer access to the full group.
+
 ## Local audio and USB
 
 Use generic I²S and TDM RX/TX with separate bit clock, frame marker and data lanes. Test framing offset, polarity, channel ordering, signed alignment, silence padding, short frames and clock loss with behavioral endpoints. Evaluate 24-bit samples in 32-bit slots. For twelve slots per direction, TDM4 requires three data lines and TDM8 requires two with four spare positions. Include the two Main DAC channels separately in physical converter sizing. Fourteen analog outputs would need four TDM4 lanes or two TDM8 lanes if carried on one synchronous interface.

@@ -2,15 +2,15 @@
 
 [Overview](../../README.md) · [Handbook](../README.md) · [Roadmap](../ROADMAP.md) · [Development log](SESSION-LOG.md)
 
-**14 December 2026 · [S022](SESSION-LOG.md#s022) · DSP foundations verified**
+**14 December 2026 · [S023](SESSION-LOG.md#s023) · Stereo channel strip**
 
 [![BETTY with one Wi-Fi connection and fixed Main outputs](../../mechanical/fit-view.png)](../../mechanical/README.md)
 
 ## Current engineering milestone
 
-One [XC7A200T-2FBG484I](../decisions/ADR-003.md) per BETTY will handle real-time audio and communication. [The ISE workspace](../../fpga/README.md) now includes a routed gain, FIR, biquad and metering lane with a separate 64-bit accumulator. Nine self-checking benches passed in ISim and Icarus. The 25-clock lane met the 125 MHz internal constraint with 0.369 ns setup and 0.034 ns hold margin. [Review the results](../../fpga/docs/PHASE-1-RESULTS.md).
+[Phase 2 · Stereo channel strip](../../fpga/docs/PHASE-2-RESULTS.md). The stereo strip matched 4,167 frames in both simulators and met the 125 MHz internal constraint. Processing takes 223 clocks per accepted pair.
 
-Next build a configurable channel strip and recheck timing as filter sections and dynamics are combined. Complete the [FPGA phase gates](../../fpga/docs/FPGA-DEVELOPMENT-ROADMAP.md) before choosing the remaining components. The full mixer, physical I/O timing and audio performance remain unverified.
+Verify routing, mixing, atomic scene changes and sample deadlines across all FLEX direction masks. See the [FPGA phase gates](../../fpga/docs/FPGA-DEVELOPMENT-ROADMAP.md). Physical I/O timing and audio performance remain unverified.
 
 ## Confirmed scope
 

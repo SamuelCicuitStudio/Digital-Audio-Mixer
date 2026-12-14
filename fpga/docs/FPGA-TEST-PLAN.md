@@ -20,6 +20,8 @@
 
 Run the same generated file through both simulators. The [Phase 1 generator](../tests/vectors/foundations.py) starts at seed 0xB378. Seed 0xB377 drives white noise, frequency-shaped pink-like noise and random control changes. Additional stimuli cover zero, full scale, polarity, half ties, single-code steps, sine, impulse, step response, sweep, clipping of both signs, mid-flight reset and bypass. The vector manifest records counts and a SHA-256 digest. Preserve it with failures and minimize the first failing transaction. Self-checks compare unknowns with case inequality. Require a completion marker even if a simulator exits normally on failure.
 
+[Phase 2](PHASE-2-RESULTS.md) adds exact stereo frame comparison, invalid uploads, automatic gain freeze, live coefficient replacement, spectral error, tail and attack/hold/release checks. Run both benches using the linked commands.
+
 ## Qualification matrix
 
 | Gate | Stress and fault injection | Required evidence |

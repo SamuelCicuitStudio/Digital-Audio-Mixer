@@ -4,7 +4,7 @@
 
 ## Current priority
 
-Use the [FPGA implementation roadmap](../fpga/docs/FPGA-DEVELOPMENT-ROADMAP.md) before final hardware selection. The [DSP foundations](../fpga/docs/PHASE-1-RESULTS.md) passed the 125 MHz internal timing test on the selected XC7A200T. Verify one configurable channel strip next, then establish the simultaneous channel and routing workload. Keep the remaining electronics provisional until FPGA evidence defines their requirements.
+Use the [FPGA implementation roadmap](../fpga/docs/FPGA-DEVELOPMENT-ROADMAP.md) before final hardware selection. [Phase 2 · Stereo channel strip](../fpga/docs/PHASE-2-RESULTS.md). Verify routing, mixing, atomic scene changes and sample deadlines across all FLEX direction masks.
 
 ## First milestone
 

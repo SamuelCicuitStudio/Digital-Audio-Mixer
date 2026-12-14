@@ -2,7 +2,7 @@
 
 [Architecture](FPGA-ARCHITECTURE.md) · [Arithmetic](FIXED-POINT-STRATEGY.md) · [Fabric](AUDIO-FABRIC.md) · [Roadmap](FPGA-DEVELOPMENT-ROADMAP.md)
 
-The library processes streams identified by a schedule. The channel count comes from the admitted profile. The [verified foundations](PHASE-1-RESULTS.md) cover signed gain, ramp, bypass, rounding, saturation, 48/64-bit accumulation, FIR, biquad, peak and RMS. The following channel graph is the integration plan.
+The library processes streams identified by a schedule. The channel count comes from the admitted profile. The [verified foundations](PHASE-1-RESULTS.md) cover signed gain, ramp, bypass, rounding, saturation, 48/64-bit accumulation, FIR, biquad, peak and RMS. The [Phase 2 strip](PHASE-2-RESULTS.md) implements the filter and dynamics stages. The following channel graph is the integration plan.
 
 ```mermaid
 flowchart LR

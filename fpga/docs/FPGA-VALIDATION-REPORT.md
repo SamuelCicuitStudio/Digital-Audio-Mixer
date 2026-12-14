@@ -1,12 +1,16 @@
 # FPGA development status and validation
 
-**14 December 2026 · S022** · [Reproduce](../README.md) · [Latest evidence](../reports/implementation/S022.json) · [Test plan](FPGA-TEST-PLAN.md)
+**14 December 2026 · S023** · [Reproduce](../README.md) · [Test plan](FPGA-TEST-PLAN.md)
 
-## Phase 1 completed
+## Phase 2 · S023
 
-The [DSP foundations report](PHASE-1-RESULTS.md) covers the current combined test circuit, filter precision and implementation limits. Nine Python tests and nine Verilog benches passed. Both ISim and Icarus checked the same deterministic stimuli. A complete channel strip is the next gate.
+[Stereo channel strip](PHASE-2-RESULTS.md). ISim and Icarus matched 4,167 stereo transactions and 70 live frames. ISE routed the strip with 0.099 ns setup and 0.010 ns hold margin. [Implementation and numerical evidence](../reports/implementation/S023.json) · [Live switching](../reports/implementation/S023-live.json). No board or physical audio measurements.
 
-## Status by evidence
+## Phase 1 · S022
+
+The [DSP foundations report](PHASE-1-RESULTS.md) covers the combined test circuit, filter precision and implementation limits. Nine Python tests and nine Verilog benches passed. Both ISim and Icarus checked the same deterministic stimuli.
+
+## Phase 1 evidence at S022
 
 | Category | Evidence or limit |
 | --- | --- |

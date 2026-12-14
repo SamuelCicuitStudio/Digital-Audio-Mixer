@@ -273,3 +273,11 @@ Started on main at c06b3c6. Added the [Phase 1 ISE project](../../fpga/projects/
 All nine Python tests passed. ISim and Icarus agreed across nine benches including 3,857 completed lane samples and 84,000 decay samples. The combined lane completed XST, NGDBuild, MAP, PAR and TRCE on the XC7A200T. The [report](../../fpga/docs/PHASE-1-RESULTS.md) records internal timing, the FIR resource comparison, numerical checks, warnings and open physical tests.
 
 **Next** — Begin Phase 2 with cascaded filter sections and a single channel strip. Recheck the small hold margin under integration. Leave board I/O constraints and hardware performance open.
+
+## S023
+
+**14 December 2026 — Stereo channel strip**
+
+Added a seven-section filter sequencer, linked dynamics, optional automatic gain, protected configuration and aligned bypass. Revised error feedback after a low-frequency precision failure. Sixteen Python tests passed and eleven benches passed in ISim and Icarus. ISE routed one stereo pair with 26 DSP blocks, 3,120 LUTs and a 223-clock path. Check the narrow 0.010 ns hold margin again at integration. See the [Phase 2 results](../../fpga/docs/PHASE-2-RESULTS.md).
+
+**Next** — Verify routing, mixing, atomic scene changes and sample deadlines across all FLEX direction masks.
