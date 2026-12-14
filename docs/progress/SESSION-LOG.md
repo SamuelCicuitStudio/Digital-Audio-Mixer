@@ -626,3 +626,9 @@ The first revision T routing attempt stopped on request after 2 h 44 min. Its la
 ISE confirmed multithreaded routing. The VM clock fell behind the host, making the displayed elapsed times unsuitable for comparing speed. No timing result is inferred from intermediate counts.
 
 The [launcher](../../fpga/scripts/ise.sh) now records placement hashes and checks for complete routing before TRCE. The [exporter](../../fpga/scripts/summarize.py) previously accepted a truncated copy of a passing timing report. It now accepts the four completed reference runs and rejects all eight damaged copies. The [replay tests](../../fpga/audit/launcher_test.py) preserve the originals. All 59 Python regression tests passed and the revision T checkpoint matched 155 input digests. The running implementation uses unchanged RTL and constraints.
+
+## S030Z
+
+**14 December 2026 — Independent clock edges and queue order**
+
+The [FIFO induction checks](../../fpga/reports/audit/fifo-proof.json) passed for the full eight by 384-bit queue, including independent stalls, simultaneous edges, reset and preservation of every stored bit outside the accepted write. Two one-bit control runs reached a refused ninth write and a simultaneous read and write across pointer wrap. Icarus and Verilator also agreed on all counters in the existing [40,000-clock trials](../../fpga/simulation/unit/tb_fifo.v) at both drift signs. The [clock review](../../fpga/docs/CLOCK-ARCHITECTURE.md#queue-behavior-with-independent-clocks) keeps physical skew, reset recovery and metastability open. No design change or ISE restart was required.

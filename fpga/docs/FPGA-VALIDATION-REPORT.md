@@ -1,10 +1,10 @@
 # FPGA development status and validation
 
-**14 December 2026 · S030P** · [Reproduce](../README.md) · [Test plan](FPGA-TEST-PLAN.md)
+**14 December 2026 · S030Z** · [Reproduce](../README.md) · [Test plan](FPGA-TEST-PLAN.md)
 
 ## Engineering dashboard
 
-**Hardware selection is on hold.** The reference route failed its internal clock target. The revised design is verified at the simulation and XST levels. Specifications and capacity calculations are provisional. [Acceptance gates](FPGA-DEVELOPMENT-ROADMAP.md) · [Concern register](FPGA-ENGINEERING-AUDIT.md) · [Machine-readable coverage](../reports/audit/dashboard.json)
+**Hardware selection is on hold.** The reference route failed its internal clock target. The revised design passed simulation, XST and MAP. Its [routing retry](../audit/README.md#restart-after-map) reuses the verified placement. Specifications and capacity calculations are provisional. [Acceptance gates](FPGA-DEVELOPMENT-ROADMAP.md) · [Concern register](FPGA-ENGINEERING-AUDIT.md) · [Machine-readable coverage](../reports/audit/dashboard.json)
 
 | Measure | Observed result | Source and boundary |
 | --- | --- | --- |
@@ -12,6 +12,7 @@
 | Integrated structure | 31 RTL sources, 35 distinct module types, 206 instances. Ten other types are outside the top. | [Elaborated hierarchy](../reports/audit/structure-T.json). The [technology audit](ASIC-MIGRATION-STRATEGY.md) reviews dependencies. |
 | Test levels | 15 unit, 8 integration, 11 system benches. 34/34 passed in both Icarus and ISim 14.7 on the timing revision. All eleven saved traces agree. | [Paired results](../reports/implementation/S028T-regression.json) · [Earlier Icarus run](../reports/audit/regression-T.json) · [Source verification](../audit/README.md#timing-revision-t). Counts use the test directory of each matching bench. Compare the [original 29 benches](../reports/implementation/S028-regression.json) and [intermediate 34-bench dual run](../reports/implementation/S028I-regression.json) separately. |
 | Independent arithmetic | Seven live rounding formats proved for binary inputs. 78 mono profiles, 405,441 PCM samples in the repeated Verilator test. | [SAT](../reports/audit/round-sat.json) · [Digital audio](../reports/audio_quality/numeric-T.json). This excludes analog characteristics, timing and other unproved arithmetic. |
+| Serial frame queues | Induction on the eight-frame, 384-bit queue covers ordering, occupancy, backpressure and reset across independent clock edges. | [Solver results](../reports/audit/fifo-proof.json) · [Clock assumptions](CLOCK-ARCHITECTURE.md#queue-behavior-with-independent-clocks). Physical crossing timing remains open. |
 | Functional coverage | 3/3 scheduled rates. All 4,096 direction masks in the isolated fabric exercise. 26 directed live changes and 4,097 alternating transactions in separate tests. | [Fabric](PHASE-3-RESULTS.md) · [Guard](../reports/audit/regression-T.json) · [Wrap and fault](../reports/audit/flex-proof.json). No exhaustive multi-unit scene, state, statement or toggle percentage. |
 | Timing revision, synthesis | 96,564 LUTs, 75,523 registers, 252 DSP48E1, 107 RAMB36 and 29 RAMB18. 6.470 ns period estimate. | [XST](../reports/audit/synthesis-T.json) · [Inferred memories](../reports/audit/xst-comparison.json). No clock qualification from synthesis. |
 | Timing revision, placement | 79,184 LUTs, 75,687 registers, 25,354 occupied slices (75.346%), 252 DSP48E1 and 121.5 RAMB36 equivalents. | [ISE MAP](../reports/audit/map-T.json) · [Comparison](FPGA-RESOURCE-BUDGET.md#map-comparison-of-the-two-integrated-revisions). The placement saved 5,220 LUTs and occupied 82 additional slices. |

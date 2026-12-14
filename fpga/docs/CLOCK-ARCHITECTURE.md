@@ -83,6 +83,20 @@ Treat a rate change as a muted restart of one epoch. First drain and isolate the
 
 The [supervisor example](../audit/restart.py) tests all six directed changes. It calculates 12.288 / 24.576 / 49.152 MHz TDM8 clocks, 24 / 48 / 96 samples for a 0.5 ms lead and 1,200 / 2,400 / 4,800 samples for a 25 ms effect. The [event report](../reports/audit/restart.json) has 24 successful sequences, 192 aborted sequences and 5,088 rejected out-of-order, stale or duplicate confirmations. It uses one representative filter profile. Real acknowledgement contents must bind the complete scene, route map, clock generation and membership. The supervisor, clock programming, fade and host restart are still to be integrated.
 
+## Queue behavior with independent clocks
+
+An [inductive check](../reports/audit/fifo-proof.json) evaluates one [frame FIFO](../rtl/synchronization/frame_fifo.v) at its integrated depth of eight frames and width of 384 bits. The same RTL serves both directions on each serial bridge. Each step allows a write clock edge, a read clock edge, both or neither. Push, pop, data and common clear can change independently. A stopped clock can therefore remain stopped for any number of steps. The proof makes no promise of eventual delivery when a clock stops.
+
+The [checker](../audit/fifo_proof.v) starts with common clear and proves that the following conditions survive each step.
+
+- The binary write pointer minus the read pointer, modulo 16, stays between zero and eight. Each local occupancy estimate stays on the safe side of the actual count. A stale estimate can delay an operation.
+- A successful push changes only the selected word. A pop advances only from a nonempty queue. With no data available the visible word is zero. Otherwise it is the word at the current read pointer. An attempted write to a full queue or read from an empty queue sets the corresponding flag outside reset.
+- Clear discards pending data by resetting both pointers. Each side releases after two local edges. The solver holds reset for an edge coincident with deassertion. Storage can contain arbitrary values before the first accepted write.
+
+Two [reachability checks](../audit/README.md#clock-behavior-and-rate-changes) use one-bit payloads and the same pointer logic. They independently reach a refused ninth write and a simultaneous push and pop while the write pointer wraps from 15 to 0. These supplement the [drifting-clock simulation](../reports/implementation/S025-fifo.json).
+
+This is a binary model with ideal sampling of the previous state on simultaneous edges. Physical skew, reset recovery, metastability and frame settling remain open under [B05](FPGA-ENGINEERING-AUDIT.md#b05).
+
 ## Cumulative event crossing
 
 The [counter revision](../reports/audit/diagnostic-clocks.json) adds a local reset release to each bridge and six independent event toggles, for fourteen reset releases overall. A toggle changes on a serial event and remains until the next event. A pair of attributed core registers and an edge detector update a saturating counter. At 125 MHz with a serial clock no faster than 50 MHz, consecutive toggles have at least 2.5 nominal core clock periods between them. Requalify this assumption for any other clock or architecture. Counts across sources are asynchronous. They must never be interpreted as a simultaneous coherent multibit command. Lost core clock, metastability, reset release margins and placement remain physical concerns.

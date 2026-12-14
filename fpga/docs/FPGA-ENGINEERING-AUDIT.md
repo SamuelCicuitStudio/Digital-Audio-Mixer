@@ -112,7 +112,7 @@ Missing validation at [frame_fifo.v L19](https://github.com/SamuelCicuitStudio/D
 - Constrain and inspect implemented crossings with valid clock sources and external timing.
 - Post-route Gray skew, synchronizer placement, reset release, clock loss and soak checks.
 - Effort L · Depends on Clock plan, PCB.
-- Missing validation · [Timing coverage](FPGA-RESOURCE-BUDGET.md#unconstrained-coverage) found 260 unconstrained hold findings. The worst sampled paths terminate at FIFO pointer synchronizers. Real domain relationships, maximum delays, skew and reset release remain open.
+- Missing validation · [Timing coverage](FPGA-RESOURCE-BUDGET.md#unconstrained-coverage) found 260 unconstrained hold findings. The worst sampled paths terminate at FIFO pointer synchronizers. The [digital queue proof](CLOCK-ARCHITECTURE.md#queue-behavior-with-independent-clocks) covers ordering, occupancy, stalls and reset. Real domain relationships, maximum delays, skew and reset release remain open.
 
 ### B06
 

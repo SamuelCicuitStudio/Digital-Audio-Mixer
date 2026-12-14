@@ -50,9 +50,12 @@ bash audit/structure.sh build/rev_structure
 bash audit/drift.sh build/drift2
 python3 audit/clocks.py build/rev_structure build/drift2 build/clocks.json
 python3 audit/restart.py build/restart.json
+python3 audit/fifo_proof.py build/fifo_proof
 ```
 
 The simulator comparison requires identical event traces. Unlock events in the first two models are findings. Only the third model requires sustained lock. A PASS sentinel means the experiment completed and its checks held. [Interpret the results](../docs/CLOCK-ARCHITECTURE.md#frequency-offset-experiment).
+
+The [FIFO proof](fifo_proof.py) runs separately in Yosys. It exposes the original pointer, reset and memory signals after elaboration and applies `clk2fflogic`. The generated scripts and logs stay under the requested output folder. Compare `fifo.json` with the [recorded result](../reports/audit/fifo-proof.json). Expect two successful induction checks on the full 384-bit width and two deliberate counterexamples on a one-bit instance. The latter use `-falsify` and must reach the specified overflow and wrap states from reset. The runner checks the RTL hash against the integrated clock inventory.
 
 ## Storage and package inventory
 
