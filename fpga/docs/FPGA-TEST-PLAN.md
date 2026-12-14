@@ -66,3 +66,22 @@ Store reproducible seeds, expected and observed values, profile, tool release, s
 | Cold boot, FPGA reset, shutdown, brownout or update | External mute, high impedance and phantom disabled must persist independently of unconfigured logic. Require verified rails, valid clocks, cleared queues, authorized gains and routes and a functioning safety controller before fade-in. Verify preconfiguration pins and recovery on hardware |
 
 The system bench resets before each rate. It covers digital startup from a known clock and valid control writes. It does not emulate power ramps or qualify the analog path.
+
+## Functional coverage and remaining cases
+
+[Test index](../reports/audit/dashboard.json) · [Full workload with distinct filters](FPGA-VALIDATION-REPORT.md#six-boxes-with-distinct-dsp-parameters) · [Issue register](FPGA-ENGINEERING-AUDIT.md)
+
+| Dimension | Measured exercise | Still outside the evidence |
+| --- | --- | --- |
+| Masks, lanes and rates | [4,096 isolated masks](PHASE-3-RESULTS.md), [36 presets and six impulses](../reports/audit/latency-T.json), [42 active positions at three rates](../reports/audit/line-dsp-T.json) | Every mask during live LINK and host role changes. A real analog loopback. |
+| Filter controls | [Coefficient grid](../reports/audio_quality/stability.json), [live swaps](../reports/audio_quality/edits.json), [integer rounding](../reports/audit/round-sat.json) | All histories during arbitrary rapid moves, all requested shelf shapes, listening and analog performance. |
+| Route and transition | [Roles and interrupted loads](../reports/audit/regression-T.json) and [crossfade admission](AUDIO-FABRIC.md#check-the-fade-as-a-separate-graph) | A supervisor enforcing the graph across multiple boxes, missing declarations and acoustic paths. |
+| Traffic | [BP1 frames](../reports/audit/receiver.txt), [loopback](../reports/audit/network.json), [USB packet budget](../reports/audit/usb.json) | Actual OS driver, device descriptors, concurrent USB host scheduling, independent PHY clocks, full-size management transport and protected sessions. |
+| Topology | [2, 3 and 6 box role fixtures](../reports/audit/regression-T.json), [six full boxes](../reports/audit/full-line-T.json), [policy permutations](BETTY-LINK-PROTOCOL.md) | Integrated 4 and 5 boxes, all independent clocks, multi-fault reconnect and physical links. |
+| Clock and reset | [Asynchronous sweep](../reports/audit/diagnostic-clocks.json), [staged restart](../reports/audit/restart.json), [FLEX illegal state](../reports/audit/flex-proof.json) | Gate-level reset and RAM behaviour, measured metastability risk, stale grants after uncoordinated resets and unstable physical clocks. |
+| Duration | [8,192-frame six-box test](../reports/audit/soak-T.json), [65,536-sample playout exercise](../reports/audit/regression-T.json), [accelerated pacing](../reports/audit/host-model.json) | A full wall-clock show, complete recordings during extended reconnect and multiple real host stalls. The drift calculation does not run the whole FPGA for 24 hours. |
+| Optional work | [History faults](../reports/audit/history.json), [isolated shared arithmetic](../reports/implementation/S029-dot.json), [offline effects](PHASE-8-RESULTS.md) | No simultaneous live effects, external memory controller or wet/dry hardware fallback under live load. |
+
+Self-checking benches stop on data mismatches or missing completion, compare slot and packet identity, and verify deadline and queue counters. [The guard fixture](../simulation/system/tb_guard.v) exercises deadline faults. [FLEX induction](../audit/flex_proof.v) covers transition safety under binary inputs. The [source and lint inventory](../reports/audit/quality.json) complements these checks. Use model, RTL, synthesis, route and bench measurements as distinct layers. No code-coverage percentage or absence of faults outside these observations is asserted.
+
+The bit-accurate strip reference intentionally reproduces fixed-point order and can share a design mistake. The frequency-domain and floating references separately evaluate intended transfer functions and artifacts. Independent magnitude arithmetic covers the final rounding stage. Icarus and ISim compare simulator semantics. Verilator makes larger test populations practical but cannot replace four-state startup tests. A cocotb driver could reuse randomized controllers after physical adapters exist. Existing deterministic Verilog benches and Python trace readers cover the current interface without an additional execution dependency.

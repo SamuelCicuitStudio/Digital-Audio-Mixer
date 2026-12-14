@@ -1,0 +1,305 @@
+# SPDX-License-Identifier: MIT
+"""Bind the feature and verification index to the reviewed integrated RTL."""
+
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+
+# One entry per observable capability. A test of a block alone does not
+# qualify its use in an integrated mixer.
+FEATURES = [
+    (
+        "F01",
+        "Converter framing and slot selection",
+        "serial_audio",
+        "serial roles",
+        "No converter silicon",
+    ),
+    (
+        "F01",
+        "Asynchronous queue and flush",
+        "frame_fifo",
+        "fifo usb_peer",
+        "Physical pointer timing open",
+    ),
+    (
+        "F01",
+        "Assignable direction with staged acknowledgement",
+        "flex_guard",
+        "flex roles",
+        "Supervisor and analog switching absent",
+    ),
+    (
+        "F02",
+        "Independent trim, polarity and bypass",
+        "betty_strip",
+        "mono system",
+        "Digital samples only",
+    ),
+    (
+        "F02",
+        "Eight parametric sections plus cuts and key filter",
+        "strip_eq",
+        "mono",
+        "Abrupt parameter changes limited",
+    ),
+    (
+        "F02",
+        "Mono level detection and gain control",
+        "linked_dynamics",
+        "mono strip",
+        "Shared attenuation within one strip",
+    ),
+    (
+        "F02",
+        "Quantize and saturate",
+        "round_sat",
+        "round_sat arithmetic",
+        "Seven live widths covered by SAT",
+    ),
+    (
+        "F02",
+        "Coefficient staging and activation",
+        "strip_bank",
+        "mono strip_live",
+        "No whole-scene safety service",
+    ),
+    (
+        "F03",
+        "Source staging and stale-data suppression",
+        "betty_fabric",
+        "interrupted guard",
+        "External feedback graph needs admission",
+    ),
+    (
+        "F03",
+        "Two routing banks and fade",
+        "route_table",
+        "interrupted system",
+        "86 terms in one admitted pass",
+    ),
+    (
+        "F03",
+        "Weighted mono, pan and send sums",
+        "bus_mac",
+        "fabric system",
+        "Fourteen destination rows",
+    ),
+    (
+        "F03",
+        "Fixed Main and FLEX output selection",
+        "system_mixer",
+        "roles system",
+        "No dedicated output processing strips",
+    ),
+    (
+        "F04",
+        "Reference and sample alignment logic",
+        "link_sync",
+        "chain linked",
+        "No physical clock servo",
+    ),
+    (
+        "F04",
+        "Timestamp and epoch checking",
+        "link_stamps",
+        "lease group",
+        "Supervisor provides the epoch",
+    ),
+    (
+        "F05",
+        "Slot insertion and forwarding",
+        "link_path",
+        "link chain",
+        "Synchronous byte transport",
+    ),
+    (
+        "F05",
+        "Neighbor map and lease handling",
+        "map_lease",
+        "lease group",
+        "Logical slots require authority",
+    ),
+    (
+        "F05",
+        "NETWORK gateway claim and handoff",
+        "gateway",
+        "gateway linked",
+        "Session and carrier supplied",
+    ),
+    (
+        "F06",
+        "Packet validation and classification",
+        "mac_rx",
+        "network duplex",
+        "Trusted peer only",
+    ),
+    (
+        "F06",
+        "Capture packet assembly and launch",
+        "pcm_packet",
+        "duplex linked",
+        "No host driver",
+    ),
+    (
+        "F06",
+        "Timestamped playout and reordering",
+        "playout",
+        "jitter network",
+        "Bounded delay window",
+    ),
+    (
+        "F06",
+        "Bounded management and audio arbitration",
+        "mac_tx",
+        "priority network",
+        "Limited management frames",
+    ),
+    (
+        "F07",
+        "Local USB bridge and serving permission",
+        "audio_bridge",
+        "usb_peer linked",
+        "External UAC2 firmware missing",
+    ),
+    (
+        "F08",
+        "Peak, overload and mean square snapshots",
+        "meter_bank",
+        "meters system",
+        "50 taps with partial status",
+    ),
+    (
+        "F08",
+        "Core counters and status readback",
+        "betty_system",
+        "roles guard",
+        "Missing physical supervisor and UI",
+    ),
+]
+
+
+def digest(p):
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def generate(folder):
+    records = {}
+
+    def load(name):
+        p = folder / (name + ".json")
+        records[p.name] = digest(p)
+        return json.loads(p.read_bytes())
+
+    regression = load("regression-T")
+    hierarchy = load("structure-T")
+    line = load("full-line-T")
+    proof = load("round-sat")
+    active = hierarchy["elaborated_instances"]
+    main = Path("simulation/system.f")
+    files = {s for s in main.read_text().splitlines() if s.startswith("rtl/")}
+    for f in files:
+        actual = digest(Path(f))
+        if any(
+            result[f] != actual
+            for result in [
+                regression["sha256"],
+                hierarchy["files"],
+                proof["sources"],
+                line["sha256"],
+            ]
+        ):
+            raise ValueError(f)
+    if regression["sha256"][main.as_posix()] != digest(main):
+        raise ValueError("file list mismatch")
+    passed = {}
+    for row in regression["foundations"] + [
+        x["result"] for x in regression["other"].values()
+    ]:
+        match = re.fullmatch("PASS (\\w+) .*", row)
+        if not match or match[1] in passed:
+            raise ValueError(row)
+        passed[match[1]] = row
+    if len(passed) != regression["bench_count"]:
+        raise ValueError("bench count")
+    benches = {}
+    for test in sorted(passed):
+        (path,) = Path("simulation").glob("*/tb_" + test + ".v")
+        if regression["sha256"][path.as_posix()] != digest(path):
+            raise ValueError(path)
+        benches.setdefault(path.parent.name, {})[test] = passed[test]
+    evidence = []
+    for contract, feature, core, tests, limit in FEATURES:
+        if not active.get(core) or not set(tests.split()) <= passed.keys():
+            raise ValueError(feature)
+        source = hierarchy["source_by_module"][core]
+        if source not in files:
+            raise ValueError(source)
+        evidence.append(
+            {
+                "contract": contract,
+                "capability": feature,
+                "module": core,
+                "source": source,
+                "instances": active[core],
+                "related_tests": tests.split(),
+                "boundary": limit,
+            }
+        )
+    trials = []
+    for engine in ("verilator", "icarus"):
+        total = 0
+        cases = set()
+        for trace in line[engine]["traces"]:
+            m = re.fullmatch(
+                r"LINE rate=(\d+) pc=(\d+) frames=(\d+) checked=(\d+) peak=(\d+)", trace
+            )
+            if not m:
+                raise ValueError(trace)
+            fs, pc, frames, count, peak = map(int, m.groups())
+            if (fs, pc) in cases or count != 6 * (frames - 24) or peak != 616:
+                raise ValueError(trace)
+            trials.append(
+                {
+                    "engine": engine,
+                    "rate": fs,
+                    "gateway_zero_based": pc,
+                    "frames": frames,
+                    "checks": count,
+                    "peak_cycles": peak,
+                }
+            )
+            total += count
+            cases.add((fs, pc))
+        expected = (
+            {(fs, pc) for fs in (48000, 96000, 192000) for pc in (0, 2, 5)}
+            if engine == "verilator"
+            else {(192000, 2)}
+        )
+        if (
+            cases != expected
+            or line[engine]["result"]
+            != f"PASS full_line rounds={len(cases)} checks={total}"
+        ):
+            raise ValueError(engine)
+    return {
+        "scope": "Functional inventory of bounded digital behaviors in betty_system. Related passing benches may isolate blocks. No implication of complete feature, code, timing or physical coverage.",
+        "records_sha256": records,
+        "integrated_source_count": len(files),
+        "capabilities": len(evidence),
+        "features": evidence,
+        "bench_counts": {k: len(v) for k, v in benches.items()},
+        "tests": benches,
+        "six_box_checks": trials,
+        "qualified_hardware_profiles": 0,
+    }
+
+
+if __name__ == "__main__":
+    d = generate(Path("reports/audit"))
+    Path(sys.argv[1]).write_text(
+        json.dumps(d, indent=2) + "\n", encoding="utf8", newline="\n"
+    )
+    print(d["capabilities"], d["bench_counts"], len(d["six_box_checks"]))

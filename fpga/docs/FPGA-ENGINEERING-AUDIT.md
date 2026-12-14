@@ -189,7 +189,7 @@ Missing validation at [system_mixer.v L50](https://github.com/SamuelCicuitStudio
 - Add observability and a full-load system stress test including concurrent writes and faults.
 - Measure processing high-water mark and verify every emitted sample or diagnosed loss.
 - Effort L · Depends on Full top, independent oracle.
-- Missing validation · [Nine six-unit cases](FPGA-VALIDATION-REPORT.md#six-box-integrated-run) retained the 616-clock peak through a live scene with network and USB traffic. Combined clock drift, faults, maximum sustained load and placed timing remain open.
+- Missing validation · [Six-box results](../reports/audit/line-dsp-T.json) match all 49,248 strip results at 616 peak clocks across three rates and three gateway positions. The [sustained run](../reports/audit/soak-T.json) is separate. Physical timing, independent clocks and optional memory effects remain open.
 
 ### B14
 
@@ -244,7 +244,7 @@ Documentation inconsistency at [FPGA-VALIDATION-REPORT.md L3](https://github.com
 - Publish a source-indexed dashboard and separate evidence layers.
 - Reproduce the regression, cross-check manifests and review evidence against each claim.
 - Effort S · Depends on Revision hashes.
-- Open at baseline.
+- Resolved · The [dashboard](FPGA-VALIDATION-REPORT.md#engineering-dashboard) and [coverage matrix](FPGA-TEST-PLAN.md#functional-coverage-and-remaining-cases) now index the actual revisions and missing cases. This closes the documentation gap only.
 
 ### B19
 

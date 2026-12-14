@@ -1,0 +1,430 @@
+{
+  "scope": "Functional inventory of bounded digital behaviors in betty_system. Related passing benches may isolate blocks. No implication of complete feature, code, timing or physical coverage.",
+  "records_sha256": {
+    "regression-T.json": "0daf587c27c0566e32d66048417d0da7bcd36cce727b6dcb4b5c66e96abd181f",
+    "structure-T.json": "630ba0e6087b2acc66cdce3faecaaa5f4ad048cb01e9be5a89ebc15c70210cd7",
+    "full-line-T.json": "513618914bc0d696e522a84951e1424ecafc2b5a10350366ad020e3406d65ef5",
+    "round-sat.json": "47a8bab4e60fa3769c707ca45268a9b2f42b2b389ead765b3f7485de6bd79698"
+  },
+  "integrated_source_count": 31,
+  "capabilities": 24,
+  "features": [
+    {
+      "contract": "F01",
+      "capability": "Converter framing and slot selection",
+      "module": "serial_audio",
+      "source": "rtl/audio_interfaces/serial_audio.v",
+      "instances": 2,
+      "related_tests": [
+        "serial",
+        "roles"
+      ],
+      "boundary": "No converter silicon"
+    },
+    {
+      "contract": "F01",
+      "capability": "Asynchronous queue and flush",
+      "module": "frame_fifo",
+      "source": "rtl/synchronization/frame_fifo.v",
+      "instances": 4,
+      "related_tests": [
+        "fifo",
+        "usb_peer"
+      ],
+      "boundary": "Physical pointer timing open"
+    },
+    {
+      "contract": "F01",
+      "capability": "Assignable direction with staged acknowledgement",
+      "module": "flex_guard",
+      "source": "rtl/top/betty_system.v",
+      "instances": 1,
+      "related_tests": [
+        "flex",
+        "roles"
+      ],
+      "boundary": "Supervisor and analog switching absent"
+    },
+    {
+      "contract": "F02",
+      "capability": "Independent trim, polarity and bypass",
+      "module": "betty_strip",
+      "source": "rtl/top/betty_strip.v",
+      "instances": 12,
+      "related_tests": [
+        "mono",
+        "system"
+      ],
+      "boundary": "Digital samples only"
+    },
+    {
+      "contract": "F02",
+      "capability": "Eight parametric sections plus cuts and key filter",
+      "module": "strip_eq",
+      "source": "rtl/dsp/filters/strip_eq.v",
+      "instances": 12,
+      "related_tests": [
+        "mono"
+      ],
+      "boundary": "Abrupt parameter changes limited"
+    },
+    {
+      "contract": "F02",
+      "capability": "Mono level detection and gain control",
+      "module": "linked_dynamics",
+      "source": "rtl/dsp/dynamics/linked_dynamics.v",
+      "instances": 12,
+      "related_tests": [
+        "mono",
+        "strip"
+      ],
+      "boundary": "Shared attenuation within one strip"
+    },
+    {
+      "contract": "F02",
+      "capability": "Quantize and saturate",
+      "module": "round_sat",
+      "source": "rtl/dsp/arithmetic/round_sat.v",
+      "instances": 63,
+      "related_tests": [
+        "round_sat",
+        "arithmetic"
+      ],
+      "boundary": "Seven live widths covered by SAT"
+    },
+    {
+      "contract": "F02",
+      "capability": "Coefficient staging and activation",
+      "module": "strip_bank",
+      "source": "rtl/dsp/dynamics/strip_bank.v",
+      "instances": 12,
+      "related_tests": [
+        "mono",
+        "strip_live"
+      ],
+      "boundary": "No whole-scene safety service"
+    },
+    {
+      "contract": "F03",
+      "capability": "Source staging and stale-data suppression",
+      "module": "betty_fabric",
+      "source": "rtl/top/betty_fabric.v",
+      "instances": 1,
+      "related_tests": [
+        "interrupted",
+        "guard"
+      ],
+      "boundary": "External feedback graph needs admission"
+    },
+    {
+      "contract": "F03",
+      "capability": "Two routing banks and fade",
+      "module": "route_table",
+      "source": "rtl/routing/route_table.v",
+      "instances": 1,
+      "related_tests": [
+        "interrupted",
+        "system"
+      ],
+      "boundary": "86 terms in one admitted pass"
+    },
+    {
+      "contract": "F03",
+      "capability": "Weighted mono, pan and send sums",
+      "module": "bus_mac",
+      "source": "rtl/mixer/bus_mac.v",
+      "instances": 1,
+      "related_tests": [
+        "fabric",
+        "system"
+      ],
+      "boundary": "Fourteen destination rows"
+    },
+    {
+      "contract": "F03",
+      "capability": "Fixed Main and FLEX output selection",
+      "module": "system_mixer",
+      "source": "rtl/mixer/system_mixer.v",
+      "instances": 1,
+      "related_tests": [
+        "roles",
+        "system"
+      ],
+      "boundary": "No dedicated output processing strips"
+    },
+    {
+      "contract": "F04",
+      "capability": "Reference and sample alignment logic",
+      "module": "link_sync",
+      "source": "rtl/synchronization/link_sync.v",
+      "instances": 1,
+      "related_tests": [
+        "chain",
+        "linked"
+      ],
+      "boundary": "No physical clock servo"
+    },
+    {
+      "contract": "F04",
+      "capability": "Timestamp and epoch checking",
+      "module": "link_stamps",
+      "source": "rtl/synchronization/link_stamps.v",
+      "instances": 1,
+      "related_tests": [
+        "lease",
+        "group"
+      ],
+      "boundary": "Supervisor provides the epoch"
+    },
+    {
+      "contract": "F05",
+      "capability": "Slot insertion and forwarding",
+      "module": "link_path",
+      "source": "rtl/betty_link/forwarding/link_path.v",
+      "instances": 2,
+      "related_tests": [
+        "link",
+        "chain"
+      ],
+      "boundary": "Synchronous byte transport"
+    },
+    {
+      "contract": "F05",
+      "capability": "Neighbor map and lease handling",
+      "module": "map_lease",
+      "source": "rtl/betty_link/management/map_lease.v",
+      "instances": 1,
+      "related_tests": [
+        "lease",
+        "group"
+      ],
+      "boundary": "Logical slots require authority"
+    },
+    {
+      "contract": "F05",
+      "capability": "NETWORK gateway claim and handoff",
+      "module": "gateway",
+      "source": "rtl/betty_link/management/gateway.v",
+      "instances": 1,
+      "related_tests": [
+        "gateway",
+        "linked"
+      ],
+      "boundary": "Session and carrier supplied"
+    },
+    {
+      "contract": "F06",
+      "capability": "Packet validation and classification",
+      "module": "mac_rx",
+      "source": "rtl/ethernet/mac_rx.v",
+      "instances": 1,
+      "related_tests": [
+        "network",
+        "duplex"
+      ],
+      "boundary": "Trusted peer only"
+    },
+    {
+      "contract": "F06",
+      "capability": "Capture packet assembly and launch",
+      "module": "pcm_packet",
+      "source": "rtl/ethernet/pcm_packet.v",
+      "instances": 1,
+      "related_tests": [
+        "duplex",
+        "linked"
+      ],
+      "boundary": "No host driver"
+    },
+    {
+      "contract": "F06",
+      "capability": "Timestamped playout and reordering",
+      "module": "playout",
+      "source": "rtl/ethernet/playout.v",
+      "instances": 1,
+      "related_tests": [
+        "jitter",
+        "network"
+      ],
+      "boundary": "Bounded delay window"
+    },
+    {
+      "contract": "F06",
+      "capability": "Bounded management and audio arbitration",
+      "module": "mac_tx",
+      "source": "rtl/ethernet/mac_tx.v",
+      "instances": 1,
+      "related_tests": [
+        "priority",
+        "network"
+      ],
+      "boundary": "Limited management frames"
+    },
+    {
+      "contract": "F07",
+      "capability": "Local USB bridge and serving permission",
+      "module": "audio_bridge",
+      "source": "rtl/audio_interfaces/audio_bridge.v",
+      "instances": 2,
+      "related_tests": [
+        "usb_peer",
+        "linked"
+      ],
+      "boundary": "External UAC2 firmware missing"
+    },
+    {
+      "contract": "F08",
+      "capability": "Peak, overload and mean square snapshots",
+      "module": "meter_bank",
+      "source": "rtl/dsp/analysis/meter_bank.v",
+      "instances": 1,
+      "related_tests": [
+        "meters",
+        "system"
+      ],
+      "boundary": "50 taps with partial status"
+    },
+    {
+      "contract": "F08",
+      "capability": "Core counters and status readback",
+      "module": "betty_system",
+      "source": "rtl/top/betty_system.v",
+      "instances": 1,
+      "related_tests": [
+        "roles",
+        "guard"
+      ],
+      "boundary": "Missing physical supervisor and UI"
+    }
+  ],
+  "bench_counts": {
+    "integration": 8,
+    "system": 11,
+    "unit": 15
+  },
+  "tests": {
+    "integration": {
+      "arithmetic": "PASS arithmetic rows=10618",
+      "fabric": "PASS fabric frames=4130 buses=57792 rejections=6",
+      "fabric_live": "PASS fabric_live fanout=64 outputs=128 wrap=1 concurrent=1 reset=1",
+      "foundations": "PASS foundations samples=3857 snapshots=58 aborts=4 latency=25",
+      "serial": "PASS serial rates=3 formats=3 frames=108 channels=1224",
+      "strip": "PASS strip frames=4167 profiles=6 clocks=223",
+      "strip_live": "PASS strip_live frames=70 busy_commit=1 reset=1",
+      "usb_peer": "PASS usb_peer counts=5 ticks=19 loss=1 overflow=1 framing=1 roles=3 reconnect=1"
+    },
+    "system": {
+      "chain": "PASS chain masters=11 slots=72 directions=2 recovery=1",
+      "duplex": "PASS duplex rates=3 channels=72 rx=24 tx=24 management=24 launch_index=160",
+      "gateway": "PASS gateway positions=11 overlap=0 dual_pc=1 corrupt=1 reconnect=1",
+      "group": "PASS group active=2 pcm_sources=3 host_injection=2 usb_handoff=1 clock_unchanged=1 timeout=1",
+      "guard": "PASS guard misses=2 unavailable=14 recovery=1 snapshot=65 reset=1",
+      "interrupted": "PASS interrupted offsets=245 recovery=1 rows_rejected=13",
+      "linked": "PASS linked units=2 rates=3 checked=18 clock=A pc=B local_usb=B remote_return=1",
+      "mono": "PASS mono channels=12 bands=8 rates=3 samples=3456 live_edits=12 isolated=1 clocks=199",
+      "network": "PASS network inactive_management=1 capture=8 playout=7 loss=1 invalid=4 refused=3 stalled=12 high=4 launch=41",
+      "roles": "PASS roles counters=10 fs=96000 changes=2 slot_checks=1752 ramp=32 main_stable=1 reset_during_run=0",
+      "system": "PASS system frames=60 mono=12 bands=8 usb_to_network=1 sources=180 peak=616 outputs=14"
+    },
+    "unit": {
+      "decay": "PASS decay cases=3 samples=84000",
+      "fifo": "PASS fifo trials=2 clocks=40000 ppm=100 order=1 async_reset=1",
+      "filters": "PASS filters rows=1024",
+      "fir_limits": "PASS fir_limits taps=16 checks=53",
+      "flex": "PASS flex changes=26 steps=1664 rejects=133 stopped_tick=1 held=1",
+      "history": "PASS history blocked_frames=5 invalid=2 fallback=10 stale_after_reset=1",
+      "jitter": "PASS jitter samples=65536 words=4718592 occupancy=256 reordered=256 late=2 duplicate=1 rollover=1",
+      "lease": "PASS lease timestamps=201 wrap=1 stale=1 timeout=1 commit=1",
+      "link": "PASS link bytes=325 slots=72 golden=11 corrupt_or_stale=9 duplicate=1",
+      "mac_width": "PASS mac_width products=768 clips48=64",
+      "meter": "PASS meter snapshots=64",
+      "meters": "PASS meters taps=50 snapshots=3 samples=192 interrupted=1 readings=453 cycles=250",
+      "priority": "PASS priority audio=36 management=26 oversize=1 launch=160",
+      "probe": "PASS probe cycles=70000",
+      "round_sat": "PASS round_sat cases=4096"
+    }
+  },
+  "six_box_checks": [
+    {
+      "engine": "verilator",
+      "rate": 48000,
+      "gateway_zero_based": 0,
+      "frames": 76,
+      "checks": 312,
+      "peak_cycles": 616
+    },
+    {
+      "engine": "verilator",
+      "rate": 48000,
+      "gateway_zero_based": 2,
+      "frames": 76,
+      "checks": 312,
+      "peak_cycles": 616
+    },
+    {
+      "engine": "verilator",
+      "rate": 48000,
+      "gateway_zero_based": 5,
+      "frames": 76,
+      "checks": 312,
+      "peak_cycles": 616
+    },
+    {
+      "engine": "verilator",
+      "rate": 96000,
+      "gateway_zero_based": 0,
+      "frames": 76,
+      "checks": 312,
+      "peak_cycles": 616
+    },
+    {
+      "engine": "verilator",
+      "rate": 96000,
+      "gateway_zero_based": 2,
+      "frames": 76,
+      "checks": 312,
+      "peak_cycles": 616
+    },
+    {
+      "engine": "verilator",
+      "rate": 96000,
+      "gateway_zero_based": 5,
+      "frames": 76,
+      "checks": 312,
+      "peak_cycles": 616
+    },
+    {
+      "engine": "verilator",
+      "rate": 192000,
+      "gateway_zero_based": 0,
+      "frames": 76,
+      "checks": 312,
+      "peak_cycles": 616
+    },
+    {
+      "engine": "verilator",
+      "rate": 192000,
+      "gateway_zero_based": 2,
+      "frames": 76,
+      "checks": 312,
+      "peak_cycles": 616
+    },
+    {
+      "engine": "verilator",
+      "rate": 192000,
+      "gateway_zero_based": 5,
+      "frames": 76,
+      "checks": 312,
+      "peak_cycles": 616
+    },
+    {
+      "engine": "icarus",
+      "rate": 192000,
+      "gateway_zero_based": 2,
+      "frames": 76,
+      "checks": 312,
+      "peak_cycles": 616
+    }
+  ],
+  "qualified_hardware_profiles": 0
+}

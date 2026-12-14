@@ -1,6 +1,35 @@
 # FPGA development status and validation
 
-**14 December 2026 · S030** · [Reproduce](../README.md) · [Test plan](FPGA-TEST-PLAN.md)
+**14 December 2026 · S030D** · [Reproduce](../README.md) · [Test plan](FPGA-TEST-PLAN.md)
+
+## Engineering dashboard
+
+**Hardware selection is on hold.** The reference route failed its internal clock target. The revised design is verified at the simulation and XST levels. Specifications and capacity calculations are provisional. [Acceptance gates](FPGA-DEVELOPMENT-ROADMAP.md) · [Concern register](FPGA-ENGINEERING-AUDIT.md) · [Machine-readable coverage](../reports/audit/dashboard.json)
+
+| Measure | Observed result | Source and boundary |
+| --- | --- | --- |
+| Implemented digital behavior | 24 named capabilities across contracts F01–F08. F09 history service is outside the live mixer. | [Inventory and test names](../reports/audit/dashboard.json). Each capability has a module, related tests and an explicit limit. This is a count of functions at specified boundaries, with **zero qualified hardware profiles**. |
+| Integrated structure | 31 RTL sources, 35 distinct module types, 206 instances. Ten other types are outside the top. | [Elaborated hierarchy](../reports/audit/structure-T.json). The [technology audit](ASIC-MIGRATION-STRATEGY.md) reviews dependencies. |
+| Test levels | 15 unit, 8 integration, 11 system benches. 34/34 passed in Icarus on the timing revision. | [Results and hashes](../reports/audit/regression-T.json). Counts use the test directory of each matching bench. The [original 29-bench dual run](../reports/implementation/S028-regression.json) covers an earlier revision. |
+| Independent arithmetic | Seven live rounding formats proved for binary inputs. 78 mono profiles, 405,441 PCM samples in the repeated Verilator test. | [SAT](../reports/audit/round-sat.json) · [Digital audio](../reports/audio_quality/numeric-T.json). This excludes analog characteristics, timing and other unproved arithmetic. |
+| Functional coverage | 3/3 scheduled rates. All 4,096 direction masks in the isolated fabric exercise. 26 directed live changes and 4,097 alternating transactions in separate tests. | [Fabric](PHASE-3-RESULTS.md) · [Guard](../reports/audit/regression-T.json) · [Wrap and fault](../reports/audit/flex-proof.json). No exhaustive multi-unit scene, state, statement or toggle percentage. |
+| Timing revision, synthesis | 96,564 LUTs, 75,523 registers, 252 DSP48E1, 107 RAMB36 and 29 RAMB18. 6.470 ns period estimate. | [XST](../reports/audit/synthesis-T.json) · [Inferred memories](../reports/audit/xst-comparison.json). No clock qualification from synthesis. |
+| Original physical resource use | 84,404/134,600 LUTs (62.71%), 68,738/269,200 registers, 238/740 DSPs, 38.5/365 RAMB36 equivalents. Occupied slices 75.10%. | [ISE MAP](../reports/audit/baseline-map.json). Includes only the original prototype interfaces. Never compare this row directly to XST for a saving. |
+| Original internal timing | 125 MHz core setup −3.517 ns, hold 0.000 ns. Converter and USB serial clock setup +2.419 / +4.594 ns, hold +0.038 / +0.020 ns. | [Routed PAR and TRCE](../reports/audit/baseline-timing.json). 62,904 failing core endpoints plus 260 unconstrained errors. External I/O timing unverified. |
+| Maximum processing clock | **TBD**. Original placement suggests 86.828 MHz from 11.517 ns. Even the 100 MHz screen fails on that path. | [100 / 125 / 150 MHz screen](../reports/audit/baseline-timing.json) · [Clock and occupancy](../reports/audit/baseline-limits.json). No Fmax sweep or hardware validation. |
+| Per-channel DSP | Twelve independent mono strips, eight parametric points per strip plus cuts. 199 core clocks per strip in parallel. | [Mono regression](../reports/audit/regression-T.json). The [older stereo timing](../reports/audit/legacy-timing.json) is historical only. |
+| Fabric and deadlines | 180 source IDs, 14 destination rows, 86 weighted terms per pass. 432 clocks steady and 616 peak. At target clock the peak leaves 1,988 / 686 / 35 clocks. | [Steady traces](../reports/audit/latency-T.json) · [Stress traces](../reports/audit/full-line-T.json). The 192-ID fabric experiment is separate. |
+| Distinct DSP and longer streaming | 49,248 wet sample and gain checks, 9,360 processed send checks. A separate repeat at 192 kHz delivered 49,008 unit-frame checks, 256 route uploads and 255 strip reloads. | [Different presets](../reports/audit/line-dsp-T.json) · [8,192 frames](../reports/audit/soak-T.json). The latter represents 42.67 ms of audio. |
+| Local digital latency | Three sample periods after correcting serial slot offsets, 62.50 / 31.25 / 15.625 µs. | [Impulse data](../reports/audit/latency-T.json). [Analog path and host round trip](../../docs/architecture/LATENCY-BUDGET.md) remain unmeasured. |
+| LINK | One sample per forwarding step. Five extra aligned samples in a six-box line. 134 extra byte clocks tolerated at the synchronous test boundary. | [Protocol](BETTY-LINK-PROTOCOL.md) · [Delay sweep](../reports/audit/flight.json). Cable and PHY latency TBD. |
+| Maximum simulated line | Six integrated boxes. Three gateway positions per rate, nine Verilator cases, 2,808 checks. One 192 kHz Icarus repetition, 312 checks. | [Line results](../reports/audit/full-line-T.json). [Eleven gateway positions](../reports/audit/regression-T.json) cover sizes 2, 3 and 6 in the role fixture. |
+| Computer paths | NETWORK carries 72 capture and 72 playback slots in the maximum packet test. USB is local, 12 positions per direction on the serving box. | [Duplex and handoff](../reports/audit/regression-T.json) · [USB endpoints](../reports/audit/usb.json). No host soundcard driver or physical USB test. |
+| Playout | 256 frames × 72 slots × 24 bits = 55,296 data bytes. Nominal span 5.333 / 2.667 / 1.333 ms. | [65,536-sample replay](../reports/audit/regression-T.json) · [Host pacing model](../reports/audit/host-model.json). Capacity is distinct from configured delay. |
+| Metering | 50 taps, 64-sample windows, 250 scan clocks. | [Meter exercise](../reports/audit/meters.json). Snapshot polling can miss windows. |
+| External memory and optional DSP | Zero external memory for the current mixer. Largest history model 115,906,560 bytes, 76.8 MB/s. Zero integrated optional effects. | [History study](../reports/audit/history.json) · [Phase 8](PHASE-8-RESULTS.md). Controller and wet-path deadlines open. |
+| Remaining limits | Physical CDC constraints, sample discipline, output DSP, host drivers, analog interlocks, measured clocks, board and acoustics. | [Priorities](FPGA-CONCERNS-TRACKER.md) · [Hardware requirements](HARDWARE-REQUIREMENTS.md). |
+
+Speeds, periods and margins in three-value lists use 48, 96 and 192 kHz in that order. [The index builder](../audit/dashboard.py) verifies the 31 source digests against the hierarchy, SAT manifest, regression and line test. It requires matching test sources, unique passing names, all nine primary scenarios and the independent repeated case. Run `python3 audit/dashboard.py build/dashboard.json` from `fpga/` and compare with the [published inventory](../reports/audit/dashboard.json).
 
 ## Phase 9 · S030
 
@@ -89,10 +118,29 @@ MAP produced 21 warnings for the counter and 160 for the DSP top. The tool repor
 
 [Verilator and Icarus](../reports/audit/full-line.json) exercised six complete systems on ideal synchronous digital links. In each of nine scenarios the timing leader stayed at position 2. The PC was at 0, 2 or 5 at each of 48, 96 and 192 kHz. Each run used 76 frames with 52 checked on all six units. All 2,808 unit-frame checks passed. Icarus repeated the 312 checks at 192 kHz with the PC on 2.
 
-The [fixture](../audit/full_line.v) checks local and remote audio, USB ownership, selected capture bytes and network returns, both Main channels, the sixteen-sample polarity transition, meter completion, and diagnostics during management traffic and control writes. Each mixer executes twelve unity strips and an 86-term scene. The measured peak of 616 clocks leaves 1,988 / 686 / 35 clocks at the shortest respective periods if 125 MHz is achieved. The all-input endpoint has no local FLEX outputs. Distinct non-unity dynamics, physical clocks, long-duration impairments and external I/O timing require separate evidence. See [isolated audio measurements](../reports/audio_quality/README.md).
+The [fixture](../audit/full_line.v) checks local and remote audio, USB ownership, selected capture bytes and network returns, both Main channels, the sixteen-sample polarity transition, meter completion, and diagnostics during management traffic and control writes. Each mixer executes twelve unity strips and an 86-term scene. The measured peak of 616 clocks leaves 1,988 / 686 / 35 clocks at the shortest respective periods if 125 MHz is achieved. The all-input endpoint has no local FLEX outputs. [A later run](#six-boxes-with-distinct-dsp-parameters) exercised non-unity dynamics. Physical clocks, long-duration impairments and external I/O timing still require separate evidence. See [isolated audio measurements](../reports/audio_quality/README.md).
 
 ## Historical timing recheck
 
 Re-reading the [ISE reports for the original isolated strip](../reports/audit/legacy-timing.json) confirms +0.099 ns setup and +0.010 ns hold on an 8 ns core constraint, 1,655,602 constrained paths, zero reported errors and 7.901 ns minimum period. The leading path from `controls/group_105` to parameter RAM takes 7.798 ns with six logic levels, 2.108 ns logic and 5.690 ns routing. Clock skew is −0.068 ns and uncertainty is 0.035 ns. A write-enable net on this path has 76 loads. The two largest individual net delays in that path are 1.883 and 1.344 ns. This suggests localizing configuration checks and registering the memory write enable if this path recurs in the integrated route.
 
 TRCE also reports 12,659,168 unconstrained input paths, 74 output paths and 3,011 general unconstrained paths in this isolated harness. Those categories are reported independently. Its 126.566 MHz estimate cannot qualify the twelve mono strips, PHY endpoints, reset crossings or final I/O. See the [integrated MAP and independent comparison](FPGA-RESOURCE-BUDGET.md#integrated-placement-before-the-audit-repairs).
+
+## Six boxes with distinct DSP parameters
+
+[Verilator trace summary](../reports/audit/line-dsp-T.json) · [Fixture generator and independent trace reader](../audit/line_dsp.py) · [Configuration definitions](../audit/lanes.py)
+
+This repeat runs twelve different mono presets per rate in each box. The first five boxes have six inputs and six sends. The last has twelve inputs. Consequently 42 physical input positions carry stimulus and the other 30 strip positions receive zero. All 72 strips execute. Every rate uses the same three PC placements and 86-term routing load as the earlier line fixture, with processed sends, a route fade, a live parameter reload, simultaneous network traffic, local USB and meter updates. The 72 cancelling terms exercise arithmetic and memory traffic without summing 72 independent voices into one output.
+
+Across 9 × 76 × 6 × 12 strip executions the Python integer model matched every sample and gain. Of 49,248 comparisons, 27,972 inputs were nonzero and 47,340 gains differed from unity. All 20,520 inactive lane checks passed. The test checked 9,360 additional FLEX values from processed local channels after warm-up. The maximum high-water reading remained 616 cycles in every case. This measures a scheduled workload, with specific source patterns. It does not prove every possible routing graph or signal level. The oracle starts at the actual strip input. Independent [serial tests](PHASE-4-RESULTS.md) check transport integrity. Only selected bytes and routes are asserted on the full line.
+
+Rebuild from `fpga/` using Python with the numerical dependencies and Verilator 5.020 on Linux. The two Python steps may run in a different environment if all three commands use the same local build directory.
+
+```bash
+python3 scripts/prepare.py
+python3 audit/line_dsp.py build/lineDSP
+bash audit/line_dsp.sh build/lineDSP
+python3 audit/line_dsp.py build/lineDSP build/line-dsp.json
+```
+
+Both the simulator and trace reader must pass. Keep the raw Verilog output log, the launch samples and the exact configuration files together.
