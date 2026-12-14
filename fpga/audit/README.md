@@ -26,3 +26,19 @@ grep -q '^PASS interrupted ' build/race.log && ! grep -q FAIL build/race.log
 ```
 
 Expect the final check to fail on `a8a760f`. Verilog `$finish` alone does not set a nonzero process status. Inspect the test sentinel. See the [issue register](../docs/FPGA-ENGINEERING-AUDIT.md) for the observed failures.
+
+## Six mixers and the audio comparison
+
+Use a Linux shell, Python with NumPy, SciPy and Matplotlib, Icarus 12 and Verilator 5.020 with a C++ compiler. Replace the two example line directories with those printed by the scripts. Use the same revision for data generation and analysis.
+
+```sh
+python3 scripts/prepare.py
+bash audit/line.sh verilator
+bash audit/line.sh iverilog 7 8
+python3 audit/line_report.py build/line.VERILATOR build/line.ICARUS build/full-line.json
+python3 audit/numeric.py build/number1
+bash audit/numeric.sh build/number1
+python3 audit/analyze_numeric.py build/number1 build/quality
+```
+
+Check the [nine scenarios](../reports/audit/full-line.json) against [the testbench](full_line.v). PC positions are zero-based. The independent Icarus check covers scenario 7 only. The [quality report](../reports/audio_quality/README.md) separates the fixed-point oracle from the response calculations. Clock edges in the fixtures register the configuration writes and launch serial data before the sampling edge. This avoids dependence on delta-cycle ordering between simulators.

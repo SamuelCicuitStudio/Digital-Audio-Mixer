@@ -72,3 +72,9 @@ Both use one BUFG and no BRAM, MMCM or PLL. The DSP critical path runs from the 
 MAP produced 21 warnings for the counter and 160 for the DSP top. The tool reported its update subscription and the missing board LOC and IOSTANDARD constraints. External paths remain unconstrained. The 158 DSP test IOBs expose parallel internal values for this experiment. They do not define a product pin budget. No output of the automatic pin placer is approved for fabrication.
 
 **Phase 0 completed for these probes.** Phase 1 added the combined design. The [phase gates](FPGA-DEVELOPMENT-ROADMAP.md) keep later work separate.
+
+## Six-box integrated run
+
+[Verilator and Icarus](../reports/audit/full-line.json) exercised six complete systems on ideal synchronous digital links. In each of nine scenarios the timing leader stayed at position 2. The PC was at 0, 2 or 5 at each of 48, 96 and 192 kHz. Each run used 76 frames with 52 checked on all six units. All 2,808 unit-frame checks passed. Icarus repeated the 312 checks at 192 kHz with the PC on 2.
+
+The [fixture](../audit/full_line.v) checks local and remote audio, USB ownership, selected capture bytes and network returns, both Main channels, the sixteen-sample polarity transition, meter completion, and diagnostics during management traffic and control writes. Each mixer executes twelve unity strips and an 86-term scene. The measured peak of 616 clocks leaves 1,988 / 686 / 35 clocks at the shortest respective periods if 125 MHz is achieved. The all-input endpoint has no local FLEX outputs. Distinct non-unity dynamics, physical clocks, long-duration impairments and external I/O timing require separate evidence. See [isolated audio measurements](../reports/audio_quality/README.md).

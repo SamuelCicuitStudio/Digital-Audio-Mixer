@@ -60,3 +60,9 @@ Admit each processor separately. Measure cycles and DSP slices, BRAM and externa
 | Real-time audio analyzer | Band integration and calibration state | Integration time and level accuracy against reference tones. |
 
 Acoustic cancellation estimates loudspeaker leakage into the microphone. Feedback suppression targets unstable resonances. Intentional echo adds a controlled delayed effect. Keep separate state, tests and user controls for all three.
+
+## Mono dynamics measurements
+
+The [78 profiles](../reports/audio_quality/numeric.json) include separate hard and soft knee tests, two-tone and low-level signals, a combined preset, gate hysteresis, peak and RMS detection, AGC, ALC, limiting and de-essing. With the 1 ms hold and nominal 2/5 ms full-scale slew settings, closure took 2.000–2.021 ms and opening 5.000–5.021 ms after the respective thresholds and hold. These are linear changes in gain. A smaller gain change takes less time. At 96 kHz the rising level step reached the RMS attack target in 176 samples, including 32 before the first change. The peak detector responds immediately. The 400 Hz de-esser control showed zero attenuation in this fixture.
+
+The sample limiter held every measured sample to 4,194,304 codes. Fourfold interpolation reached 4,503,048 codes, approximately 0.62 dB above that ceiling. Keep true-peak protection out of the UI. The combined envelope, automatic mode selection and inactive external key remain constraints. No independent second dynamics envelope or program-dependent listening qualification is implied.

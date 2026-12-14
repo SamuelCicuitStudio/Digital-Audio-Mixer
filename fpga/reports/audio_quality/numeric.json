@@ -1,0 +1,711 @@
+{
+  "simulator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+  "result": "PASS numeric profiles=78 samples=405441 clocks=199",
+  "scope": "Digital mono strip in isolation. PCM codes. RMS relative to peak full scale. No analog or true-peak qualification.",
+  "fft": "4096 samples, rectangular coherent window, THD sums harmonics 2 to 10 below Nyquist, exclude DC. Null denotes no measurable error.",
+  "response_columns": [
+    "Hz",
+    "dB",
+    "phase_deg_unwrapped",
+    "group_delay_us"
+  ],
+  "input_sha256": "3adba0ece1f8a6c59eeccc456faa0e0c68cd65afbeef3323e3488e0ba258fe0f",
+  "output_sha256": "3b83f69fed5cc495111b886ecc390a9f4f50099adc62d1963b299a46a5457077",
+  "source_sha256": {
+    "audit/numeric.v": "d0ee1ff8e6612460802cfa7a092280f460ec074dc66d41776ea17acaddeae45f",
+    "rtl/dsp/arithmetic/round_sat.v": "d99a8812e7662f06b90f71e6d1adf960be3e07fd71f0b747192753f0612a4e9a",
+    "rtl/dsp/analysis/peak_rms.v": "586665a26d52b05d3fa9d5db0279079c7a7d189979c2c97835710deeb9d9a7ec",
+    "rtl/dsp/filters/filter_dot.v": "d676ef64e3c31c711da84a8b1b03c6c0fa31225356708bebafcd9bc20707e5b4",
+    "rtl/dsp/filters/strip_eq.v": "72c85fbc9e9061b5256d0daa296667fd602dd73cdd38b06dd8410f535117e4f6",
+    "rtl/dsp/dynamics/strip_bank.v": "516e2761301df7268391e56626be03adc0f31ecb4b05c20a6ba4391394580a11",
+    "rtl/dsp/dynamics/linked_dynamics.v": "2116b744a26f795c8315174b953b5ce45f91253099e48166d75bda7d65578f17",
+    "rtl/dsp/dynamics/strip_output.v": "8e0a1eb7d70275518c59dbb1be29502fbc3de73cd33d888f49d91700e82af7ae",
+    "rtl/top/betty_strip.v": "9ba742e45226ff21894de7cbcdfb5e0282698ddf740f33da76ab56625f2c3a18"
+  },
+  "rates": {
+    "48000": {
+      "independent_float_comparison": {
+        "flat-7--3": {
+          "max_codes": 0.49997,
+          "rms_codes": 0.286933,
+          "signal_to_error_db": 143.3079,
+          "error_dbfs": -149.3182
+        },
+        "flat-83--18": {
+          "max_codes": 0.5,
+          "rms_codes": 0.291965,
+          "signal_to_error_db": 128.15688,
+          "error_dbfs": -149.16718
+        },
+        "flat-317--72": {
+          "max_codes": 0.49965,
+          "rms_codes": 0.284316,
+          "signal_to_error_db": 74.38746,
+          "error_dbfs": -149.39776
+        },
+        "flat-479--110": {
+          "max_codes": 0.49999,
+          "rms_codes": 0.300498,
+          "signal_to_error_db": 35.90665,
+          "error_dbfs": -148.91695
+        },
+        "flat-809--6": {
+          "max_codes": 0.49951,
+          "rms_codes": 0.282876,
+          "signal_to_error_db": 140.43157,
+          "error_dbfs": -149.44187
+        },
+        "polarity": {
+          "max_codes": 0.7493,
+          "rms_codes": 0.382032,
+          "signal_to_error_db": 135.86271,
+          "error_dbfs": -146.83181
+        },
+        "eq-impulse": {
+          "max_codes": 0.80421,
+          "rms_codes": 0.171159,
+          "signal_to_error_db": 99.13826,
+          "error_dbfs": -153.80578
+        },
+        "eq-tone": {
+          "max_codes": 2.56413,
+          "rms_codes": 0.520174,
+          "signal_to_error_db": 125.85522,
+          "error_dbfs": -144.15082
+        },
+        "eq-two-tone": {
+          "max_codes": 1.2275,
+          "rms_codes": 0.312451,
+          "signal_to_error_db": 133.7497,
+          "error_dbfs": -148.57817
+        },
+        "eq-noise": {
+          "max_codes": 8.13961,
+          "rms_codes": 2.981244,
+          "signal_to_error_db": 103.0555,
+          "error_dbfs": -128.98585
+        },
+        "eq-voice": {
+          "max_codes": 9.14019,
+          "rms_codes": 3.237365,
+          "signal_to_error_db": 106.21636,
+          "error_dbfs": -128.26996
+        },
+        "eq-sweep": {
+          "max_codes": 25.2623,
+          "rms_codes": 5.870553,
+          "signal_to_error_db": 99.64811,
+          "error_dbfs": -123.10022
+        }
+      },
+      "spectral": {
+        "flat-7--3": {
+          "thd_2_to_10_in_band_dbc": -173.3877,
+          "thdn_dbc": -143.32908,
+          "fundamental_rms_dbfs": -6.0103,
+          "dc_codes": 0.0
+        },
+        "flat-83--18": {
+          "thd_2_to_10_in_band_dbc": -152.09383,
+          "thdn_dbc": -128.1611,
+          "fundamental_rms_dbfs": -21.0103,
+          "dc_codes": 0.0
+        },
+        "flat-317--72": {
+          "thd_2_to_10_in_band_dbc": -99.20869,
+          "thdn_dbc": -74.38751,
+          "fundamental_rms_dbfs": -75.01029,
+          "dc_codes": 0.0
+        },
+        "flat-479--110": {
+          "thd_2_to_10_in_band_dbc": -62.39492,
+          "thdn_dbc": -35.91332,
+          "fundamental_rms_dbfs": -113.01842,
+          "dc_codes": 0.0
+        },
+        "flat-809--6": {
+          "thd_2_to_10_in_band_dbc": null,
+          "thdn_dbc": -140.43366,
+          "fundamental_rms_dbfs": -9.0103,
+          "dc_codes": 0.0
+        },
+        "two-tone": {
+          "third_order_dbc": -168.63871
+        },
+        "eq-tone": {
+          "thd_2_to_10_in_band_dbc": -152.03272,
+          "thdn_dbc": -128.02154,
+          "fundamental_rms_dbfs": -18.30689,
+          "dc_codes": -0.006592
+        },
+        "eq-two-tone": {
+          "third_order_dbc": -151.80258
+        }
+      },
+      "silence_peak_codes": 0,
+      "dynamics": {
+        "knee_0_db": {
+          "fit_compression_ratio": 3.9999,
+          "fit_expansion_ratio": 2.0001,
+          "error_db_for_input_ge_minus60": 0.1397,
+          "gain_at_threshold_db": -0.038
+        },
+        "knee_6_db": {
+          "fit_compression_ratio": 3.9999,
+          "fit_expansion_ratio": 2.0001,
+          "error_db_for_input_ge_minus60": 0.0142,
+          "gain_at_threshold_db": -0.5634
+        },
+        "gate": {
+          "hold_samples": 48,
+          "close_ms": 2.02083,
+          "open_ms": 5.0
+        },
+        "peak": {
+          "first_attack_offset": 0,
+          "settled_attack_samples": 73,
+          "release_start_offset": 0,
+          "release_complete_samples": 180,
+          "max_reduction_db": 12.04014
+        },
+        "rms": {
+          "first_attack_offset": 32,
+          "settled_attack_samples": 105,
+          "release_start_offset": 32,
+          "release_complete_samples": 212,
+          "max_reduction_db": 12.04014
+        },
+        "agc": {
+          "min": 8192,
+          "max": 65536,
+          "quiet_last_gain": 8192,
+          "last_256_span": 0
+        },
+        "alc": {
+          "min": 8192,
+          "max": 65536,
+          "quiet_last_gain": 8192,
+          "last_256_span": 0
+        },
+        "limiting": {
+          "sample_peak": 4194304,
+          "active_samples": 2600,
+          "fourfold_reconstruction_peak": 4503048.034
+        },
+        "deess_400_db": 0.0,
+        "deess_6500_db": -13.34933,
+        "combined_min_max_gain": [
+          23039,
+          65536
+        ]
+      },
+      "response": {
+        "impulse_peak_index": 1,
+        "tail_peak_codes": 0,
+        "max_error_db_20_to_20000": 0.006603,
+        "samples": [
+          [
+            50,
+            -4.9152,
+            -234.4602,
+            4987.198
+          ],
+          [
+            100,
+            0.2659,
+            -312.1574,
+            2486.7802
+          ],
+          [
+            500,
+            0.2751,
+            -348.2899,
+            217.8127
+          ],
+          [
+            1000,
+            -2.8454,
+            -339.8516,
+            -203.1632
+          ],
+          [
+            5000,
+            3.088,
+            -373.165,
+            39.2304
+          ],
+          [
+            10000,
+            -3.8596,
+            -382.4746,
+            -91.107
+          ],
+          [
+            18000,
+            -2.4769,
+            -453.2541,
+            42.0408
+          ]
+        ]
+      },
+      "double_trim_peak_codes": 8388607,
+      "flat_minus110_nonzero_samples": 4046
+    },
+    "96000": {
+      "independent_float_comparison": {
+        "flat-7--3": {
+          "max_codes": 0.49997,
+          "rms_codes": 0.286933,
+          "signal_to_error_db": 143.3079,
+          "error_dbfs": -149.3182
+        },
+        "flat-83--18": {
+          "max_codes": 0.5,
+          "rms_codes": 0.291965,
+          "signal_to_error_db": 128.15688,
+          "error_dbfs": -149.16718
+        },
+        "flat-317--72": {
+          "max_codes": 0.49965,
+          "rms_codes": 0.284316,
+          "signal_to_error_db": 74.38746,
+          "error_dbfs": -149.39776
+        },
+        "flat-479--110": {
+          "max_codes": 0.49999,
+          "rms_codes": 0.300498,
+          "signal_to_error_db": 35.90665,
+          "error_dbfs": -148.91695
+        },
+        "flat-809--6": {
+          "max_codes": 0.49951,
+          "rms_codes": 0.282876,
+          "signal_to_error_db": 140.43157,
+          "error_dbfs": -149.44187
+        },
+        "polarity": {
+          "max_codes": 0.7493,
+          "rms_codes": 0.382032,
+          "signal_to_error_db": 135.86271,
+          "error_dbfs": -146.83181
+        },
+        "eq-impulse": {
+          "max_codes": 0.70065,
+          "rms_codes": 0.219102,
+          "signal_to_error_db": 94.21062,
+          "error_dbfs": -151.66086
+        },
+        "eq-tone": {
+          "max_codes": 2.33912,
+          "rms_codes": 0.638958,
+          "signal_to_error_db": 129.08894,
+          "error_dbfs": -142.36435
+        },
+        "eq-two-tone": {
+          "max_codes": 1.02953,
+          "rms_codes": 0.304695,
+          "signal_to_error_db": 134.54187,
+          "error_dbfs": -148.7965
+        },
+        "eq-noise": {
+          "max_codes": 12.92513,
+          "rms_codes": 3.650374,
+          "signal_to_error_db": 99.7234,
+          "error_dbfs": -127.22705
+        },
+        "eq-voice": {
+          "max_codes": 18.1512,
+          "rms_codes": 6.457562,
+          "signal_to_error_db": 99.92975,
+          "error_dbfs": -122.27243
+        },
+        "eq-sweep": {
+          "max_codes": 33.59203,
+          "rms_codes": 8.065009,
+          "signal_to_error_db": 96.87901,
+          "error_dbfs": -120.3417
+        }
+      },
+      "spectral": {
+        "flat-7--3": {
+          "thd_2_to_10_in_band_dbc": -173.3877,
+          "thdn_dbc": -143.32908,
+          "fundamental_rms_dbfs": -6.0103,
+          "dc_codes": 0.0
+        },
+        "flat-83--18": {
+          "thd_2_to_10_in_band_dbc": -152.09383,
+          "thdn_dbc": -128.1611,
+          "fundamental_rms_dbfs": -21.0103,
+          "dc_codes": 0.0
+        },
+        "flat-317--72": {
+          "thd_2_to_10_in_band_dbc": -99.20869,
+          "thdn_dbc": -74.38751,
+          "fundamental_rms_dbfs": -75.01029,
+          "dc_codes": 0.0
+        },
+        "flat-479--110": {
+          "thd_2_to_10_in_band_dbc": -62.39492,
+          "thdn_dbc": -35.91332,
+          "fundamental_rms_dbfs": -113.01842,
+          "dc_codes": 0.0
+        },
+        "flat-809--6": {
+          "thd_2_to_10_in_band_dbc": null,
+          "thdn_dbc": -140.43366,
+          "fundamental_rms_dbfs": -9.0103,
+          "dc_codes": 0.0
+        },
+        "two-tone": {
+          "third_order_dbc": -168.63871
+        },
+        "eq-tone": {
+          "thd_2_to_10_in_band_dbc": -156.40608,
+          "thdn_dbc": -131.0416,
+          "fundamental_rms_dbfs": -13.27147,
+          "dc_codes": -0.507324
+        },
+        "eq-two-tone": {
+          "third_order_dbc": -153.20214
+        }
+      },
+      "silence_peak_codes": 0,
+      "dynamics": {
+        "knee_0_db": {
+          "fit_compression_ratio": 3.9999,
+          "fit_expansion_ratio": 2.0001,
+          "error_db_for_input_ge_minus60": 0.1397,
+          "gain_at_threshold_db": -0.038
+        },
+        "knee_6_db": {
+          "fit_compression_ratio": 3.9999,
+          "fit_expansion_ratio": 2.0001,
+          "error_db_for_input_ge_minus60": 0.0142,
+          "gain_at_threshold_db": -0.5634
+        },
+        "gate": {
+          "hold_samples": 96,
+          "close_ms": 2.0,
+          "open_ms": 5.02083
+        },
+        "peak": {
+          "first_attack_offset": 0,
+          "settled_attack_samples": 144,
+          "release_start_offset": 0,
+          "release_complete_samples": 362,
+          "max_reduction_db": 12.04014
+        },
+        "rms": {
+          "first_attack_offset": 32,
+          "settled_attack_samples": 176,
+          "release_start_offset": 32,
+          "release_complete_samples": 394,
+          "max_reduction_db": 12.04014
+        },
+        "agc": {
+          "min": 8192,
+          "max": 65536,
+          "quiet_last_gain": 8192,
+          "last_256_span": 0
+        },
+        "alc": {
+          "min": 8192,
+          "max": 65536,
+          "quiet_last_gain": 8192,
+          "last_256_span": 0
+        },
+        "limiting": {
+          "sample_peak": 4194304,
+          "active_samples": 2600,
+          "fourfold_reconstruction_peak": 4503048.034
+        },
+        "deess_400_db": 0.0,
+        "deess_6500_db": -13.35131,
+        "combined_min_max_gain": [
+          25768,
+          65536
+        ]
+      },
+      "response": {
+        "impulse_peak_index": 1,
+        "tail_peak_codes": 0,
+        "max_error_db_20_to_20000": 0.012102,
+        "samples": [
+          [
+            50,
+            -4.9124,
+            -234.5519,
+            5012.3118
+          ],
+          [
+            100,
+            0.2652,
+            -312.323,
+            2487.291
+          ],
+          [
+            500,
+            0.2759,
+            -349.1072,
+            222.3259
+          ],
+          [
+            1000,
+            -2.8404,
+            -341.4855,
+            -198.4239
+          ],
+          [
+            5000,
+            3.1103,
+            -382.2087,
+            43.0446
+          ],
+          [
+            10000,
+            -3.8784,
+            -401.9819,
+            -72.7516
+          ],
+          [
+            18000,
+            -2.1288,
+            -452.0535,
+            18.0124
+          ]
+        ]
+      },
+      "double_trim_peak_codes": 8388607,
+      "flat_minus110_nonzero_samples": 4046
+    },
+    "192000": {
+      "independent_float_comparison": {
+        "flat-7--3": {
+          "max_codes": 0.49997,
+          "rms_codes": 0.286933,
+          "signal_to_error_db": 143.3079,
+          "error_dbfs": -149.3182
+        },
+        "flat-83--18": {
+          "max_codes": 0.5,
+          "rms_codes": 0.291965,
+          "signal_to_error_db": 128.15688,
+          "error_dbfs": -149.16718
+        },
+        "flat-317--72": {
+          "max_codes": 0.49965,
+          "rms_codes": 0.284316,
+          "signal_to_error_db": 74.38746,
+          "error_dbfs": -149.39776
+        },
+        "flat-479--110": {
+          "max_codes": 0.49999,
+          "rms_codes": 0.300498,
+          "signal_to_error_db": 35.90665,
+          "error_dbfs": -148.91695
+        },
+        "flat-809--6": {
+          "max_codes": 0.49951,
+          "rms_codes": 0.282876,
+          "signal_to_error_db": 140.43157,
+          "error_dbfs": -149.44187
+        },
+        "polarity": {
+          "max_codes": 0.7493,
+          "rms_codes": 0.382032,
+          "signal_to_error_db": 135.86271,
+          "error_dbfs": -146.83181
+        },
+        "eq-impulse": {
+          "max_codes": 0.79509,
+          "rms_codes": 0.30796,
+          "signal_to_error_db": 88.44253,
+          "error_dbfs": -148.70391
+        },
+        "eq-tone": {
+          "max_codes": 2.65491,
+          "rms_codes": 0.661342,
+          "signal_to_error_db": 129.27754,
+          "error_dbfs": -142.06528
+        },
+        "eq-two-tone": {
+          "max_codes": 1.23289,
+          "rms_codes": 0.36157,
+          "signal_to_error_db": 130.46371,
+          "error_dbfs": -147.30994
+        },
+        "eq-noise": {
+          "max_codes": 39.77829,
+          "rms_codes": 15.979034,
+          "signal_to_error_db": 84.92977,
+          "error_dbfs": -114.40279
+        },
+        "eq-voice": {
+          "max_codes": 39.29219,
+          "rms_codes": 14.621155,
+          "signal_to_error_db": 92.76487,
+          "error_dbfs": -115.17416
+        },
+        "eq-sweep": {
+          "max_codes": 90.82163,
+          "rms_codes": 31.070412,
+          "signal_to_error_db": 85.15622,
+          "error_dbfs": -108.62686
+        }
+      },
+      "spectral": {
+        "flat-7--3": {
+          "thd_2_to_10_in_band_dbc": -173.3877,
+          "thdn_dbc": -143.32908,
+          "fundamental_rms_dbfs": -6.0103,
+          "dc_codes": 0.0
+        },
+        "flat-83--18": {
+          "thd_2_to_10_in_band_dbc": -152.09383,
+          "thdn_dbc": -128.1611,
+          "fundamental_rms_dbfs": -21.0103,
+          "dc_codes": 0.0
+        },
+        "flat-317--72": {
+          "thd_2_to_10_in_band_dbc": -99.20869,
+          "thdn_dbc": -74.38751,
+          "fundamental_rms_dbfs": -75.01029,
+          "dc_codes": 0.0
+        },
+        "flat-479--110": {
+          "thd_2_to_10_in_band_dbc": -62.39492,
+          "thdn_dbc": -35.91332,
+          "fundamental_rms_dbfs": -113.01842,
+          "dc_codes": 0.0
+        },
+        "flat-809--6": {
+          "thd_2_to_10_in_band_dbc": null,
+          "thdn_dbc": -140.43366,
+          "fundamental_rms_dbfs": -9.0103,
+          "dc_codes": 0.0
+        },
+        "two-tone": {
+          "third_order_dbc": -168.63871
+        },
+        "eq-tone": {
+          "thd_2_to_10_in_band_dbc": -156.15803,
+          "thdn_dbc": -116.16508,
+          "fundamental_rms_dbfs": -12.78635,
+          "dc_codes": -6.171143
+        },
+        "eq-two-tone": {
+          "third_order_dbc": -151.73707
+        }
+      },
+      "silence_peak_codes": 0,
+      "dynamics": {
+        "knee_0_db": {
+          "fit_compression_ratio": 3.9999,
+          "fit_expansion_ratio": 2.0001,
+          "error_db_for_input_ge_minus60": 0.1397,
+          "gain_at_threshold_db": -0.038
+        },
+        "knee_6_db": {
+          "fit_compression_ratio": 3.9999,
+          "fit_expansion_ratio": 2.0001,
+          "error_db_for_input_ge_minus60": 0.0142,
+          "gain_at_threshold_db": -0.5634
+        },
+        "gate": {
+          "hold_samples": 192,
+          "close_ms": 2.01042,
+          "open_ms": 5.02083
+        },
+        "peak": {
+          "first_attack_offset": 0,
+          "settled_attack_samples": 290,
+          "release_start_offset": 0,
+          "release_complete_samples": 723,
+          "max_reduction_db": 12.04014
+        },
+        "rms": {
+          "first_attack_offset": 32,
+          "settled_attack_samples": 322,
+          "release_start_offset": 32,
+          "release_complete_samples": 755,
+          "max_reduction_db": 12.04014
+        },
+        "agc": {
+          "min": 8192,
+          "max": 65536,
+          "quiet_last_gain": 8192,
+          "last_256_span": 0
+        },
+        "alc": {
+          "min": 8192,
+          "max": 65536,
+          "quiet_last_gain": 8192,
+          "last_256_span": 0
+        },
+        "limiting": {
+          "sample_peak": 4194304,
+          "active_samples": 2600,
+          "fourfold_reconstruction_peak": 4503048.034
+        },
+        "deess_400_db": 0.0,
+        "deess_6500_db": -13.32588,
+        "combined_min_max_gain": [
+          26079,
+          65536
+        ]
+      },
+      "response": {
+        "impulse_peak_index": 2,
+        "tail_peak_codes": 0,
+        "max_error_db_20_to_20000": 0.041881,
+        "samples": [
+          [
+            50,
+            -4.9193,
+            -234.551,
+            4973.4215
+          ],
+          [
+            100,
+            0.2676,
+            -312.3524,
+            2498.759
+          ],
+          [
+            500,
+            0.2757,
+            -349.2923,
+            222.0737
+          ],
+          [
+            1000,
+            -2.8391,
+            -341.8541,
+            -197.5631
+          ],
+          [
+            5000,
+            3.1135,
+            -384.2482,
+            43.8597
+          ],
+          [
+            10000,
+            -3.9061,
+            -405.9748,
+            -68.8492
+          ],
+          [
+            18000,
+            -2.087,
+            -451.6559,
+            15.3377
+          ]
+        ]
+      },
+      "double_trim_peak_codes": 8388607,
+      "flat_minus110_nonzero_samples": 4046
+    }
+  }
+}

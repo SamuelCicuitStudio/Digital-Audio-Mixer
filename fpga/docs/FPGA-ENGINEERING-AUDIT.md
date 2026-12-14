@@ -189,7 +189,7 @@ Missing validation at [system_mixer.v L50](https://github.com/SamuelCicuitStudio
 - Add observability and a full-load system stress test including concurrent writes and faults.
 - Measure processing high-water mark and verify every emitted sample or diagnosed loss.
 - Effort L · Depends on Full top, independent oracle.
-- Open at baseline.
+- Missing validation · [Nine six-unit cases](FPGA-VALIDATION-REPORT.md#six-box-integrated-run) retained the 616-clock peak through a live scene with network and USB traffic. Combined clock drift, faults, maximum sustained load and placed timing remain open.
 
 ### B14
 
@@ -200,7 +200,7 @@ Confirmed limitation at [strip_eq.v L30](https://github.com/SamuelCicuitStudio/D
 - Verify quantized poles and response, bound the permitted profile and measure live edits.
 - Compare floating, fixed and HDL, check long tails, clipping and impulse behavior.
 - Effort M · Depends on EQ compiler.
-- Open at baseline.
+- Confirmed limitation · [Impulse and noise](../reports/audio_quality/README.md) quantify a representative chain. The narrow 192 kHz cut still exceeds 0.05 dB on the wider grid.
 
 ### B15
 
@@ -211,7 +211,7 @@ Confirmed limitation at [linked_dynamics.v L156](https://github.com/SamuelCicuit
 - Measure combined transfer and time constants, prohibit unavailable controls.
 - Sweep rate, level and attack, release and hold. Test silence, transients and bypass.
 - Effort M · Depends on Control model.
-- Open at baseline.
+- Confirmed limitation · [Dynamics tests](DSP-ENGINE.md#mono-dynamics-measurements) confirm detector timing and a reconstructed peak above the ceiling. Expose the shared timing explicitly.
 
 ### B16
 

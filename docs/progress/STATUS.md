@@ -2,11 +2,13 @@
 
 [Overview](../../README.md) · [Handbook](../README.md) · [Roadmap](../ROADMAP.md) · [Development log](SESSION-LOG.md)
 
-**14 December 2026 · [S027I](SESSION-LOG.md#s027i) · PC playback and management**
+**14 December 2026 · [S027J](SESSION-LOG.md#s027j) · Six linked mixers and digital audio quality**
 
 [![BETTY with one Wi-Fi connection and fixed Main outputs](../../mechanical/fit-view.png)](../../mechanical/README.md)
 
 ## Current engineering milestone
+
+[Six linked mixers](../../fpga/docs/FPGA-VALIDATION-REPORT.md#six-box-integrated-run) passed all nine rate and gateway scenarios. The [digital strip comparison](../../fpga/reports/audio_quality/README.md) includes a response plot and downloadable WAV.
 
 [Engineering audit](../../fpga/docs/FPGA-ENGINEERING-AUDIT.md) · [Prioritized issues](../../fpga/docs/FPGA-CONCERNS-TRACKER.md). The fresh baseline passed 29 benches. [Eight targeted Icarus benches](../../fpga/reports/audit/repairs.json) now pass with the interrupted-load and route-map fixes. A digital guard coordinates direction changes with the future MCU. The [PC contract](../../fpga/docs/FPGA-INTERFACES.md#computer-audio-contract) documents the 256-sample playback window. The [50-point meter](../../fpga/docs/INTEGRATION-INTERFACE.md#meter-readout) passed the integration checks. Physical behavior and revised timing remain open.
 
