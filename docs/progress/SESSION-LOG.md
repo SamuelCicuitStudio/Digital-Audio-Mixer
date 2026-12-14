@@ -567,3 +567,11 @@ Added the [operator console](../../control-ui/README.md) and [feature review](..
 **14 December 2026 — Revision T placement and spectrum capture**
 
 The [second MAP](../../fpga/docs/FPGA-RESOURCE-BUDGET.md#map-comparison-of-the-two-integrated-revisions) uses 79,184 LUTs and 25,354 occupied slices. This is placement evidence. Separately, [a selected meter tap](../../fpga/experiments/spectrum/README.md) passed Icarus and Verilator with matching 7,168-word captures, a deliberate late-reader test and a Python FFT check at all three rates. The observer remains outside the integrated RTL. No changes were made to the running job.
+
+## S030S
+
+**14 December 2026 — One linked mixer and stereo output study**
+
+[The console](../../control-ui/README.md#try-a-linked-stage) now scrolls across every channel on a single row. One pinned Main L/R controls the group. A System setting assigns the physical pair independently of PC location. Each mic strip has its own guarded 48 V control. Chromium checked a horizontal swipe, multi-touch, 72 input positions, recall, 441 source/PA/PC assignments and 22 landscape sizes.
+
+[An isolated stereo output study](../../fpga/experiments/main_pair/README.md) produced matching words in Icarus and Verilator, including shared gain, independent eight-band filter histories and a bypass ramp. Its 199-clock latency exceeds the 35 clocks remaining in the 192 kHz peak schedule. Group summation, final placement and output alignment remain open. Neither the mono input design nor the running FPGA build was changed.

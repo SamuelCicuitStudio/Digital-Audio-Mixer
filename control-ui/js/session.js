@@ -106,7 +106,7 @@ function strip(i) {
     speed: 35,
     cap: 6,
     sends: Array.from({ length: 12 }, (_, k) => ({
-      level: k === 6 && i < 4 ? -10 - i * 2 : -80,
+      level: k === 6 && i < 3 ? -10 - i * 2 : -80,
       pre: true,
       raw: false,
     })),
@@ -114,16 +114,19 @@ function strip(i) {
     outMute: false,
   };
 }
-function unit() {
+function unit(index = 0) {
   return {
-    channels: Array.from({ length: 12 }, (_, i) => strip(i)),
-    main: masterStrip(),
-    links: {},
-    groups: [
-      { name: "DCA 1", level: 0, mute: false },
-      { name: "DCA 2", level: 0, mute: false },
-    ],
-    returns: [],
+    channels: Array.from({ length: 12 }, (_, i) => {
+      const c = strip(i);
+      if (index > 0) {
+        c.name = "Input " + num(index * 12 + i);
+        c.auxName = i >= 6 ? "Aux " + (index * 6 + i - 5) : "Send " + num(index * 12 + i);
+        c.sends.forEach((s) => (s.level = -80));
+        c.fader = -10;
+        c.pan = 0;
+      }
+      return c;
+    }),
   };
 }
 function demo() {
@@ -136,11 +139,18 @@ function demo() {
     pc: 0,
     mute: false,
     scene: "Soundcheck",
+    main: masterStrip(),
+    mainUnit: 0,
+    returns: [],
+    groups: [
+      { name: "DCA 1", level: 0, mute: false },
+      { name: "DCA 2", level: 0, mute: false },
+    ],
   };
 }
 let state;
 const ui = {
-  source: 0,
+  scroll: 0,
   master: false,
   sendPage: 0,
   monitor: 6,
@@ -152,38 +162,40 @@ const ui = {
   tab: "EQ",
   point: 2,
   dyn: "Compressor",
-  bank: 0,
+  follow: null,
   patch: 0,
   inspect: false,
   paused: false,
   clipboard: null,
 };
-const box = () => state.units[ui.unit],
-  selected = () => (editingMaster() ? box().main : box().channels[ui.input]);
-const ins = (u = box()) => u.channels.filter((c) => c.role === "input"),
-  outs = (u = box()) => u.channels.filter((c) => c.role === "output");
-const dest = () => (ui.bus < 0 ? box().main : box().channels[ui.bus]);
-const busName = (id, u = box()) => (id < 0 ? "Main L/R" : u.channels[id].auxName);
+const box = () => state.units[ui.unit];
+const selected = () => (editingMaster() ? state.main : mixChannel(ui.input));
+const sockets = (u) => (u ? u.channels : state.units.flatMap((o) => o.channels));
+const ins = (u) => sockets(u).filter((c) => c.role === "input"),
+  outs = (u) => sockets(u).filter((c) => c.role === "output");
+const dest = () => (ui.bus < 0 ? state.main : mixChannel(ui.bus));
+const busName = (id) =>
+  id < 0
+    ? "Main L/R"
+    : (state.count > 1 ? slotLabel(mixChannel(id)) + " · " : "") + mixChannel(id).auxName;
 const unitName = (i) => "Betty " + num(i);
-const groupOf = (c) => (c.link === undefined ? box().groups[c.group - 1] : null);
-const activeUSB = () => state.usb && ui.unit === state.pc && (state.count === 1 || state.network);
+const groupOf = (c) => state.groups[c.group - 1];
+const activeUSB = (i = state.pc) =>
+  state.usb && i === state.pc && (state.count === 1 || state.network);
 function sync() {
   ui.unit = clamp(ui.unit, 0, state.count - 1);
-  ui.source = clamp(ui.source, 0, state.count - 1);
   if (!editingMaster() && selected()?.role !== "input") {
-    ui.input = ins()[0]?.i ?? 0;
+    ui.input = ins()[0]?.id ?? 0;
     ui.point = 0;
   }
   if (ui.bus >= 0 && dest()?.role !== "output") ui.bus = -1;
-  if (ins(state.units[ui.source]).length <= 6) ui.bank = 0;
-  ui.point = clamp(ui.point, 0, Math.max(0, selected().bands.length - 1));
+  ui.point = clamp(ui.point, 0, Math.max(0, (selected()?.bands.length || 1) - 1));
 }
-function focusInput(i, open = false) {
+function focusInput(id, open = false) {
   ui.master = false;
   ui.sendPage = 0;
-  if (i !== ui.input) ui.point = 0;
-  ui.input = i;
-  ui.bank = Math.max(0, Math.floor(ins().findIndex((c) => c.i === i) / 6));
+  if (id !== ui.input) ui.point = 0;
+  ui.input = id;
   ui.inspect = open;
 }
 const histories = [],
@@ -240,7 +252,10 @@ const tool = (op, label, svg, extra = "", size = 18) =>
   `<button class="icon" data-op="${op}" ${extra} title="${esc(label)}" aria-label="${esc(label)}">${icon(svg, size)}</button>`;
 const choices = (key, rows, value) =>
   `<div class="seg">${rows.map(([val, label]) => `<button data-op="${key}" data-val="${esc(val)}" ${pressed(String(val) === String(value))}>${esc(label)}</button>`).join("")}</div>`;
-const buses = () => [[-1, "Main L/R"], ...outs().map((c) => [c.i, c.auxName + " · " + num(c.i)])];
+const buses = () => [
+  [-1, "Main L/R"],
+  ...outs().map((c) => [c.id, busName(c.id) + (state.count === 1 ? " · " + num(c.i) : "")]),
+];
 const switcher = (prop, label, on, extra = "") =>
   `<button class="toggle" data-op="toggle" data-prop="${prop}" ${pressed(on)} ${extra}>${label}</button>`;
 const storeKey = "betty.preview.scenes.v1";

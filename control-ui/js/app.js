@@ -50,12 +50,9 @@ function header() {
 }
 function footer() {
   $("status").innerHTML =
-    `<div class="demo-dot"><i></i> DEMO</div><label class="row">${icon("System", 15)}<select id="unit" aria-label="Selected mixer">${opts(
-      state.units.slice(0, state.count).map((u, i) => [i, unitName(i)]),
-      ui.unit,
-    )}</select></label>
+    `<div class="demo-dot"><i></i> DEMO</div><span>${state.count === 1 ? "Betty 01" : state.count + " × Betty"} · Main B${num(state.mainUnit)}</span>
  <span>${ins().length} IN / ${outs().length} OUT</span><span>${state.rate} kHz</span>
- <span class="status-pc">${state.network ? "NETWORK " + state.count * 12 + " ch" : "NETWORK off"} · USB ${activeUSB() ? "12 ch" : "off"}</span>
+ <span class="status-pc">${state.network ? "NETWORK " + state.count * 12 + " ch" : "NETWORK off"} · USB ${activeUSB() ? "B" + num(state.pc) + " · 12 ch" : "off"}</span>
  <div class="spacer"></div><span class="offline">Offline preview · Simulated meters</span>
  ${tool("pause", ui.paused ? "Resume meters" : "Pause meters", ui.paused ? "play" : "pause", "", 14)}`;
 }
@@ -65,8 +62,9 @@ function render() {
   prepareLinks();
   sync();
   syncSpectrum();
-  const top = $("workspace").scrollTop,
-    scroll = $("strips")?.scrollLeft || document.querySelector(".strips")?.scrollLeft || 0;
+  const top = $("workspace").scrollTop;
+  const prior = document.querySelector(".strips");
+  if (prior) ui.scroll = prior.scrollLeft;
   const prev = $("body")?.scrollTop || 0;
   document.body.classList.toggle(
     "editing",
@@ -77,7 +75,7 @@ function render() {
   $("workspace").innerHTML = pages[ui.page]();
   $("workspace").scrollTop = top;
   if ($("body")) $("body").scrollTop = prev;
-  if (document.querySelector(".strips")) document.querySelector(".strips").scrollLeft = scroll;
+  restoreStrips();
   const activeBus = document.querySelector('.busList [aria-pressed="true"]');
   if (activeBus) activeBus.scrollIntoView({ block: "nearest", inline: "nearest" });
   paintRanges();
@@ -95,7 +93,7 @@ function go(page) {
   $("workspace").scrollTop = 0;
 }
 function openChannel(i, tab) {
-  ui.source = ui.unit;
+  ui.follow = i;
   ui.bus = -1;
   focusInput(i, true);
   ui.page = "Mixer";
@@ -105,8 +103,8 @@ function openChannel(i, tab) {
 }
 function moveInput(delta) {
   const channels = ins(),
-    pos = channels.findIndex((c) => c.i === ui.input);
-  openChannel(channels[(pos + delta + channels.length) % channels.length].i);
+    pos = channels.findIndex((c) => c.id === ui.input);
+  openChannel(channels[(pos + delta + channels.length) % channels.length].id);
 }
 
 function reconfigure(fn) {
@@ -119,20 +117,21 @@ function reconfigure(fn) {
         fn();
         state.mute = true;
         state.pc = clamp(state.pc, 0, state.count - 1);
-        while (state.units.length < state.count) state.units.push(unit());
+        while (state.units.length < state.count) state.units.push(unit(state.units.length));
         state.units.length = state.count;
         if (!state.network && state.count > 1) state.usb = false;
-        clearAllSolos(state);
+        prepareLinks();
+        state.returns = [];
         for (const u of state.units) {
-          u.returns = [];
           u.channels.forEach((c) => {
             c.phantom = false;
             c.solo = false;
           });
         }
-        ui.source = ui.unit = 0;
+        ui.unit = 0;
+        ui.scroll = 0;
         ui.bus = -1;
-        focusInput(ins()[0]?.i ?? 0);
+        focusInput(ins()[0]?.id ?? 0);
       });
     },
   );
@@ -141,8 +140,8 @@ function reconfigure(fn) {
 function groupsDialog() {
   modal(
     "Control groups",
-    box()
-      .groups.map(
+    state.groups
+      .map(
         (g, i) => `<div class="group-dialog"><b>${g.name}</b> · ${
           ins()
             .filter((c) => c.group === i + 1)
@@ -156,7 +155,7 @@ function groupsDialog() {
     "Apply groups",
     () =>
       change(() =>
-        box().groups.forEach((g, i) => {
+        state.groups.forEach((g, i) => {
           g.level = +$("group" + i).value;
           g.mute = $("gm" + i).checked;
         }),
@@ -212,11 +211,11 @@ function act(b) {
       ui.sendPage = i;
       refreshInspector();
       break;
-    case "localBank":
-      selectSource(ui.unit);
+    case "scrollLeft":
+      scrollInputs(-1);
       break;
-    case "rawRoute":
-      routeDialog(i, -1);
+    case "scrollRight":
+      scrollInputs(1);
       break;
     case "rename":
       renameChannel();
@@ -236,14 +235,14 @@ function act(b) {
       toggleSend(i);
       break;
     case "auxTap":
-      if (remote()) return;
+      if (crosses(t, ui.bus)) return;
       change(() => (t.sends[ui.bus].raw = !t.sends[ui.bus].raw));
       break;
     case "auxRename":
       auxNameDialog();
       break;
     case "allPre": {
-      const inputs = mixInputs(),
+      const inputs = ins(),
         pre = !inputs.every((ch) => ch.sends[ui.bus].pre);
       change(() => inputs.forEach((ch) => (ch.sends[ui.bus].pre = pre)));
       break;
@@ -260,11 +259,6 @@ function act(b) {
       break;
     case "redo":
       undo(true);
-      break;
-    case "bank":
-      ui.bank = i;
-      if (!remote()) focusInput(ins()[i * 6].i);
-      render();
       break;
     case "groups":
       groupsDialog();
@@ -307,7 +301,7 @@ function act(b) {
       if (t.solo) notify("Solo in place · Affects the simulated main mix and sends");
       break;
     case "clearSolo":
-      change(() => mixInputs().forEach((o) => (o.solo = false)));
+      change(() => ins().forEach((o) => (o.solo = false)));
       break;
     case "level":
       modal(
@@ -362,19 +356,21 @@ function act(b) {
     case "color":
       change(() => (c.color = val));
       break;
-    case "phantom":
-      if (c.source !== "Mic XLR" || c.role !== "input") return;
+    case "phantom": {
+      const input = t ?? c;
+      if (input.source !== "Mic XLR" || input.role !== "input") return;
       modal(
-        (c.phantom ? "Disable" : "Enable") + " 48 V?",
-        `<p>FLEX ${num(c.i)} · ${esc(c.name)} · Mic XLR</p><p>This changes the demo only. The channel will stay muted until you unmute it. Physical protection and readback are required on a real mixer.</p>`,
-        c.phantom ? "Mute and disable" : "Mute and enable",
+        (input.phantom ? "Disable" : "Enable") + " 48 V?",
+        `<p>${unitName(input.box)} · FLEX ${num(input.i)} · ${esc(input.name)} · Mic XLR</p><p>This preview will mute only this input. Check the microphone and cable before enabling phantom. Unmute separately.</p>`,
+        input.phantom ? "Mute and disable" : "Mute and enable",
         () =>
           commitBoundary(() => {
-            c.mute = true;
-            c.phantom = !c.phantom;
+            input.mute = true;
+            input.phantom = !input.phantom;
           }),
       );
       break;
+    }
     case "copy":
       ui.clipboard = clone(Object.fromEntries(copyKeys.map((k) => [k, c[k]])));
       refreshInspector();
@@ -386,10 +382,12 @@ function act(b) {
     case "sendPre":
     case "sendRaw": {
       const k = op === "sendPre" ? "pre" : "raw";
+      if (k === "raw" && crosses(c, i)) return;
       change(() => (c.sends[i][k] = !c.sends[i][k]));
       break;
     }
     case "patchThis":
+      ui.unit = c.box;
       ui.patch = c.i;
       go("Patch");
       break;
@@ -401,8 +399,9 @@ function act(b) {
       applyPatch([[ui.patch, val]]);
       break;
     case "openPort":
-      if (box().channels[ui.patch].role === "input") openChannel(ui.patch, "Input");
-      else chooseMonitor(ui.patch);
+      if (box().channels[ui.patch].role === "input")
+        openChannel(box().channels[ui.patch].id, "Input");
+      else chooseMonitor(box().channels[ui.patch].id);
       break;
     case "mixBus":
       if (i < 0) go("Mixer");
@@ -422,7 +421,7 @@ function act(b) {
       returnDialog(i);
       break;
     case "removeReturn":
-      change(() => box().returns.splice(i, 1));
+      change(() => state.returns.splice(i, 1));
       break;
     case "save":
       saveScene();
@@ -438,9 +437,10 @@ function act(b) {
             prepareLinks();
             clearAllSolos(state);
             state.mute = true;
-            ui.source = ui.unit = 0;
+            ui.unit = 0;
+            ui.scroll = 0;
             ui.bus = -1;
-            focusInput(ins()[0]?.i ?? 0);
+            focusInput(ins()[0]?.id ?? 0);
           }),
       );
       break;
@@ -477,13 +477,17 @@ document.addEventListener("change", (e) => {
     case "spectrumSource":
       changeSpectrum(v);
       break;
-    case "sourceUnit":
-      selectSource(i % 6, Math.floor(i / 6));
-      break;
     case "targetUnit":
-    case "focusUnit":
-    case "unit":
-      pickUnit(i);
+      ui.unit = i;
+      ui.patch = 0;
+      render();
+      break;
+    case "sendBank":
+      ui.sendPage = i;
+      refreshInspector();
+      break;
+    case "mainUnit":
+      reconfigure(() => (state.mainUnit = i));
       break;
     case "bus":
       if (i < 0) go("Mixer");
@@ -518,7 +522,7 @@ document.addEventListener("change", (e) => {
       el.value = c.source;
       modal(
         "Change source type?",
-        `<p>FLEX ${num(c.i)} will switch to ${esc(v)}, mute and clear 48 V.</p>`,
+        `<p>FLEX ${slotLabel(c)} will switch to ${esc(v)}, mute and clear 48 V.</p>`,
         "Apply muted",
         () =>
           commitBoundary(() => {
@@ -669,6 +673,7 @@ function resizePlots() {
   if ($("curve")) $("curve").innerHTML = curve(selected());
 }
 window.addEventListener("resize", () => {
+  document.querySelector(".strips")?.dispatchEvent(new Event("scroll"));
   if ($("body") && ui.tab === "Sends") refreshInspector();
   else resizePlots();
 });

@@ -215,14 +215,13 @@ function sends(c) {
   const start = Math.min(ui.sendPage, Math.max(0, Math.ceil(outs().length / size) - 1)) * size;
   return `<div class="row send-title"><strong>Bus sends</strong><div class="spacer"></div>${
     outs().length > size
-      ? choices(
-          "sendPage",
+      ? `<select id="sendBank" aria-label="Monitor range">${opts(
           Array.from({ length: Math.ceil(outs().length / size) }, (_, i) => [
             i,
             i * size + 1 + "–" + Math.min(outs().length, i * size + size),
           ]),
           start / size,
-        )
+        )}</select>`
       : ""
   }${switcher("toMain", "Main L/R", c.toMain)}</div>
  <p class="hint">Set each wired monitor mix independently. Pre-fader sends ignore the channel fader. Channel mute silences both taps.</p>
@@ -230,10 +229,10 @@ function sends(c) {
    outs()
      .slice(start, start + size)
      .map((o) => {
-       const s = c.sends[o.i];
-       return `<div class="send" style="--send:${o.color}"><div class="row"><b>${num(o.i)} · ${esc(o.auxName)}</b><div class="spacer"></div>
- <button data-op="sendPre" data-val="${o.i}" ${pressed(s.pre)}>${s.pre ? "Pre" : "Post"}</button><button data-op="sendRaw" data-val="${o.i}" ${pressed(s.raw)}>${s.raw ? "Raw" : "Strip"}</button></div>
- <label class="row"><input type="range" aria-label="Send to ${esc(o.auxName)}" min="-80" max="10" step=".5" value="${s.level}" data-send="${o.i}"><output>${db(s.level)} dB</output></label></div>`;
+       const s = c.sends[o.id];
+       return `<div class="send" style="--send:${o.color}"><div class="row"><b>${slotLabel(o)} · ${esc(o.auxName)}</b><div class="spacer"></div>
+ <button data-op="sendPre" data-val="${o.id}" ${pressed(s.pre)}>${s.pre ? "Pre" : "Post"}</button><button data-op="sendRaw" ${crosses(c, o.id) ? "disabled" : ""} data-val="${o.id}" ${pressed(s.raw)}>${s.raw ? "Raw" : "Strip"}</button></div>
+ <label class="row"><input type="range" aria-label="Send to ${esc(o.auxName)}" min="-80" max="10" step=".5" value="${s.level}" data-send="${o.id}"><output>${db(s.level)} dB</output></label></div>`;
      })
      .join("") || '<p class="hint">Set a FLEX port to output to add a wired monitor send.</p>'
  }
@@ -245,17 +244,17 @@ function inspector() {
  <button class="back" data-op="hide" aria-label="Back to mixer">${icon("Mixer", 20)} <span>Mixer</span></button>
  ${
    editingMaster()
-     ? `<div class="main-title"><b>B${num(ui.unit)} · Main L/R</b><small>Stereo FX preview</small></div>`
+     ? `<div class="main-title"><b>B${num(state.mainUnit)} · Main L/R</b><small>Stereo FX preview</small></div>`
      : `<div class="channel-head row">${tool("previous", "Previous input", "prev")}
- <button class="rename" data-op="rename" title="Rename channel"><span class="channel-number">${num(c.i)}</span><b>${esc(c.name)}</b>${icon("edit", 15)}</button>
+ <button class="rename" data-op="rename" title="Rename channel"><span class="channel-number">${slotLabel(c)}</span><b>${esc(c.name)}</b>${icon("edit", 15)}</button>
  ${tool("next", "Next input", "next")}</div>`
  }
  <div class="tabs">${(editingMaster() ? ["EQ", "Dynamics"] : ["Input", "EQ", "Dynamics", "Sends"]).map((t) => `<button data-op="tab" data-val="${t}" ${pressed(ui.tab === t)}>${t}</button>`).join("")}</div>
  <div class="editor-actions">${state.mute ? '<span class="editor-alert">ALL MUTED</span>' : ""}${tool("undo", "Undo", "undo", histories.length ? "" : "disabled")}${tool("redo", "Redo", "redo", future.length ? "" : "disabled")}
  <button data-op="presets" aria-label="Presets">${icon("Scenes", 17)}<span>Presets</span></button>
- <button class="mute" data-op="mute" data-val="${c.i}" ${pressed(editingMaster() ? c.outMute : c.mute)}>MUTE</button></div></header>
+ <button class="mute" data-op="mute" data-val="${c.id ?? -1}" ${pressed(editingMaster() ? c.outMute : c.mute)}>MUTE</button></div></header>
  <div class="detail view-${ui.tab}" id="body">${{ Input: inputPane, EQ: equalizer, Dynamics: dynamics, Sends: sends }[ui.tab](c)}</div>
- <div class="editor-footer"><span class="demo-dot">DEMO</span> ${unitName(ui.unit)} · ${editingMaster() ? "Main L/R · Shared settings · Proposed output processing" : `FLEX ${num(c.i)} · ${esc(c.source)} ${c.phantom ? "· 48 V" : ""}`}<div class="spacer"></div>${c.bypass ? "Bypassed" : ""}${state.mute ? "All muted" : ""} &nbsp; ${state.rate} kHz</div>`;
+ <div class="editor-footer"><span class="demo-dot">DEMO</span> ${unitName(editingMaster() ? state.mainUnit : c.box)} · ${editingMaster() ? "Main L/R · Shared settings · Proposed output processing" : `FLEX ${num(c.i)} · ${esc(c.source)} ${c.phantom ? "· 48 V" : ""}`}<div class="spacer"></div>${c.bypass ? "Bypassed" : ""}${state.mute ? "All muted" : ""} &nbsp; ${state.rate} kHz</div>`;
 }
 function refreshInspector() {
   const panel = $("inspector");

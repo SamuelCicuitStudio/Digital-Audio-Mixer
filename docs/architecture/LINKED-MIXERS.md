@@ -2,7 +2,15 @@
 
 [Product guide](PRODUCT-CONCEPT.md) · [Network architecture](../decisions/ADR-010.md) · [Bandwidth planner](bandwidth.html) · [Tests](../validation/TEST-PLAN.md)
 
-**System target** · One to six identical BETTY units, one timing leader, one PC connection anywhere in the line and one control view. Each unit keeps its own FPGA, analog front end, local Main buses and AC supply.
+**System target** · One to six identical BETTY units, one timing leader, one PC connection anywhere in the line and one control view. Each unit keeps its own FPGA, analog front end, physical XLR connectors and AC supply. The group presents **one logical Main L/R**.
+
+## One console for the entire line
+
+The [operator preview](../../control-ui/README.md#try-a-linked-stage) uses one sideways-scrolling strip row across all members. Every input has one fader, name, pan, independent EQ, dynamics and guarded phantom state. Unit and FLEX numbers identify the socket. The master and global mute stay accessible while the row moves. Monitor sends use the same ordering and one chosen AUX at a time.
+
+The current preview assigns one PA pair to Betty 01 by default. In System the engineer can select another unit. This is a proposed physical policy. The PC gateway and timing leader do not choose the PA output. Other fixed XLR pairs are reserved and silent in the preview. The other PHONES endpoints would need the same Main mix distributed to them. Never silently repurpose a pair as AUX. On removal of the PA unit require a muted review before resuming.
+
+**FPGA gap.** Current systems exchange raw slots and compute separate local output rows. A single mix with every input processed needs new transport or synchronized partial stereo sums. Prove equal sample alignment and headroom across contributions, apply Main dynamics once, preserve the individual AUX taps, and measure the extra LINK and schedule cost. The [resource screen](../../control-ui/FEATURES.md#admission-and-control) explains why 72 input positions alone cannot guarantee 72 simultaneous panned routes into a single existing bus engine.
 
 ## How to connect the boxes
 

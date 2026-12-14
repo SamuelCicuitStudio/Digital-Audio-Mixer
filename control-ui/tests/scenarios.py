@@ -68,15 +68,15 @@ def run(browser, previews=False):
         "editingMaster() && !document.querySelector('[data-op=phantom]') && !document.querySelector('[data-val=Input]')"
     )
     pg.press("[data-param=gain]", "ArrowUp")
-    ok("box().main.bands[0].gain===.1 && ins()[0].bands[0].gain===-3")
+    ok("state.main.bands[0].gain===.1 && ins()[0].bands[0].gain===-3")
     tap("tab", "Dynamics")
     tap("toggle")
-    ok("box().main.comp && ins()[0].comp")
+    ok("state.main.comp && ins()[0].comp")
     pg.press("[data-param=threshold]", "ArrowDown")
-    ok("box().main.threshold===-19 && ins()[0].threshold===-18")
+    ok("state.main.threshold===-19 && ins()[0].threshold===-18")
     snap("main-dynamics")
     tap("mute", -1)
-    ok("box().main.outMute && !outs()[0].outMute")
+    ok("state.main.outMute && !outs()[0].outMute")
     tap("hide")
     tap("mini", 0)
     pg.wait_for_function(
@@ -128,77 +128,133 @@ def run(browser, previews=False):
     accept()
     pg.select_option("#pc", "1")
     accept()
-    pg.select_option("#focusUnit", "2")
+    pg.select_option("#mainUnit", "2")
+    accept()
+    tap("goto", "Mixer")
+    ok("state.mainUnit===2 && state.pc===1 && activeUSB(1) && !activeUSB(2)")
+    ok(
+        "ins().length===36 && document.querySelectorAll('.strips .strip').length===36 && document.querySelectorAll('.master').length===1"
+    )
+    ok(
+        "!$('sourceUnit') && !$('targetUnit') && document.querySelectorAll('.strips [data-op=phantom]').length===36"
+    )
+    assert pg.is_disabled('[data-op=phantom][data-val="1"]')
+    fixed = pg.locator(".master").bounding_box()
+    # A sideways swipe across the strip headings must not move any fader.
+    before = pg.evaluate("JSON.stringify(ins().map(c=>c.fader))")
+    y = pg.locator(".strips .cap").first.bounding_box()["y"] + 9
+    for event, x in [
+        ("touchStart", 620),
+        ("touchMove", 575),
+        ("touchMove", 430),
+        ("touchMove", 280),
+        ("touchMove", 145),
+        ("touchEnd", 0),
+    ]:
+        cdp.send(
+            "Input.dispatchTouchEvent",
+            {"type": event, "touchPoints": [{"x": x, "y": y, "id": 5}] if x else []},
+        )
+        pg.wait_for_timeout(30)
+    pg.wait_for_function("document.querySelector('.strips').scrollLeft>30")
+    assert pg.evaluate("JSON.stringify(ins().map(c=>c.fader))") == before
+    assert pg.locator(".master").bounding_box() == fixed
+    pg.wait_for_timeout(400)
+    pg.evaluate("document.querySelector('.strips').scrollLeft=0")
+    tap("scrollRight")
+    pg.wait_for_function("document.querySelector('.strips').scrollLeft>60")
+    pg.locator('[data-op=phantom][data-val="60"]').scroll_into_view_if_needed()
+    tap("phantom", 60)
+    ok(
+        "$('dialog').innerText.includes('Betty 06') && $('dialog').innerText.includes('FLEX 01')"
+    )
+    accept()
+    ok(
+        "mixChannel(60).phantom && mixChannel(60).mute && !mixChannel(0).phantom && !mixChannel(0).mute"
+    )
+    assert pg.locator(".master").bounding_box() == fixed
+    pg.press("#f60", "0")
+    ok("mixChannel(60).fader===0 && mixChannel(0).fader===-2.5")
+    tap("mini", 60)
+    ok("selected().id===60 && selected().box===5")
+    tap("rename")
+    pg.fill("#channelLabel", "MC")
+    accept()
+    tap("previous")
+    ok("selected().id===53")
+    tap("next")
+    tap("hide")
+    ok("document.querySelector('.strips').scrollLeft>0 && mixChannel(60).name==='MC'")
+    tap("master", "EQ")
+    ok("selected()===state.main && selected().bands[0].gain===.1")
+    tap("hide")
     tap("goto", "Routing")
-    pg.select_option("#sourceUnit", "0")
-    tap("monitor", 7)
+    pg.select_option("#monitorUnit", "31")
+    ok(
+        "ui.bus===31 && dest().box===2 && document.querySelectorAll('.strips .strip').length===36"
+    )
     tap("sendEnable", 0)
     tap("pre", 0)
-    ok("ui.unit===2 && ui.source===0 && state.pc===1 && remote() && !activeUSB()")
     ok(
-        "mixChannel(0).sends[7].raw && !mixChannel(0).sends[7].pre && mixChannel(0).sends[7].level===-15"
+        "mixChannel(0).sends[31].raw && !mixChannel(0).sends[31].pre && mixChannel(0).sends[31].level===-15"
     )
     assert pg.is_disabled('[data-op=auxTap][data-val="0"]')
-    pg.select_option("#sourceUnit", "3")
-    ok("mixChannel(0).sends[7].level===-80 && ui.bus===7")
-    pg.select_option("#sourceUnit", "0")
-    ok("mixChannel(0).sends[7].level===-15")
-    tap("goto", "Mixer")
-    pg.press("#f0", "0")
-    ok(
-        "mixChannel(0).toMain && mixChannel(0).fader===0 && state.units[0].channels[0].fader===-2.5"
-    )
-    tap("goto", "Routing")
+    assert pg.is_enabled('[data-op=auxTap][data-val="24"]')
+    tap("sendEnable", 24)
+    pg.select_option("#monitorUnit", "7")
+    ok("mixChannel(0).sends[7].level===-80 && mixChannel(24).sends[7].level===-80")
+    pg.select_option("#monitorUnit", "31")
     tap("panic")
     snap("linked-aux")
-    pg.select_option("#targetUnit", "5")
-    pg.select_option("#sourceUnit", "0")
-    ok("mixChannel(0).sends[7].level===-80 && !mixChannel(0).toMain")
-    pg.select_option("#targetUnit", "2")
-    pg.select_option("#sourceUnit", "0")
-    tap("monitor", 7)
     tap("routeView", "Returns")
     tap("addReturn")
-    ok("![...$('returnFrom').options].some(o=>o.value.startsWith('USB'))")
-    ok("$('returnFrom').options.length===36")
-    pg.keyboard.press("Escape")
+    pg.select_option("#returnFrom", "USB:0:0")
+    accept()
+    ok("$('dialog').open && $('issue').innerText.includes('local')")
+    pg.select_option("#returnFrom", "NETWORK:0:1")
+    accept()
+    ok("$('dialog').open && $('issue').innerText.includes('output slot')")
+    pg.select_option("#returnFrom", "NETWORK:0:6")
+    accept()
+    ok("state.returns.length===1")
     tap("goto", "Scenes")
     tap("save")
     pg.fill("#sceneName", "Chain A")
     accept()
     tap("goto", "Patch")
-    pg.select_option("#targetUnit", "0")
-    tap("role", "output")
+    pg.select_option("#targetUnit", "2")
+    tap("socket", 7)
+    tap("role", "input")
     accept()
     ok(
-        "!state.units[2].links[0][0].toMain && state.units[2].links[0][0].sends[7].level===-80"
+        "ins().length===37 && mixChannel(31).role==='input' && mixChannel(0).sends[31].level===-80"
     )
     tap("goto", "Scenes")
     pg.locator("[data-op=recall]").last.tap()
     accept()
     ok(
-        "state.units[2].links[0][0].sends[7].level===-15 && state.mute && state.units[0].main.threshold===-19"
+        "mixChannel(0).sends[31].level===-15 && state.mute && state.main.threshold===-19 && !mixChannel(60).phantom && state.mainUnit===2"
     )
     tap("goto", "System")
     pg.select_option("#units", "2")
     accept()
     ok(
-        "state.units.length===2&&state.units.every(u=>Object.keys(u.links).every(j=>+j<2))"
+        "state.units.length===2&&sockets().every(c=>c.sends.length===24) && state.mainUnit<2"
     )
     tap("network")
     accept()
     ok("!state.usb && !activeUSB()")
-    # Every possible PC, destination and input bank for lines of one to six.
+    # Every ordered source, physical Main output and PC assignment.
     count = pg.evaluate("""()=>{
     let cases=0;
     for(let n=1;n<=6;n++){
-      state=demo();state.count=n;state.units=Array.from({length:n},unit);
-      for(let pc=0;pc<n;pc++)for(let dest=0;dest<n;dest++)for(let src=0;src<n;src++){
-        state.pc=pc;ui.unit=dest;ui.source=src;prepareLinks();
-        if(activeUSB()!==(pc===dest))throw Error("USB owner");
-        const c=mixChannel(0);
-        if((c===state.units[src].channels[0])!==(src===dest))throw Error("Aliased source");
-        if(src!==dest&&(!c.raw||c.link!==src))throw Error("Unqualified remote tap");
+      state=demo();state.count=n;state.units=Array.from({length:n},(_,i)=>unit(i));prepareLinks();
+      const master=state.main;
+      for(let pc=0;pc<n;pc++)for(let out=0;out<n;out++)for(let src=0;src<n;src++){
+        state.pc=pc;state.mainUnit=out;ui.bus=-1;
+        const c=mixChannel(src*12);
+        if(activeUSB(out)!==(pc===out)||dest()!==master||outputBox(-1)!==out)throw Error("ownership");
+        if(c!==state.units[src].channels[0]||crosses(c,out*12+6)!==(src!==out))throw Error("slot");
         cases++;
       }
     }
@@ -206,14 +262,28 @@ def run(browser, previews=False):
     }""")
     assert count == 441
     ok("""(()=>{
-      for(let j=0;j<6;j++){ui.source=j;prepareLinks();bankInputs().forEach(c=>{c.toMain=true;c.sends.forEach(s=>s.level=-80)})}
+      for(const c of ins())c.sends.forEach(s=>s.level=-80);
       if(routeCount()!==84)return false;
-      ins().slice(0,3).forEach(c=>c.sends[6].level=-9);
+      ins().slice(0,3).forEach(c=>c.sends[66].level=-9);
       if(routeCount()!==86)return false;
-      ins()[3].sends[6].level=-9;
+      ins()[3].sends[66].level=-9;
       return routeCount()===87
     })()""")
-    # Check real geometry, including ancestors that clip children without a scrollbar.
+    pg.evaluate("()=>{state.mainUnit=0;state.pc=2;ui.scroll=0;go('Mixer')}")
+    pg.set_viewport_size({"width": 1440, "height": 820})
+    pg.wait_for_function(
+        "document.getElementById('spanLabel').textContent.includes('36')"
+    )
+    snap("linked-mixer")
+    pg.evaluate("()=>{sockets().forEach(c=>c.role='input');render()}")
+    ok(
+        "ins().length===72 && document.querySelectorAll('.strips .strip').length===72 && document.querySelectorAll('.master').length===1 && $('budget').dataset.over==='true'"
+    )
+    pg.press("#f71", "0")
+    ok("mixChannel(71).fader===0 && mixChannel(11).fader!==0")
+    pg.evaluate(
+        "()=>{state.units=Array.from({length:6},(_,i)=>unit(i));prepareLinks();ui.scroll=0;go('Patch')}"
+    )
     sizes = [
         (1911, 851),
         (1530, 681),
@@ -239,15 +309,15 @@ def run(browser, previews=False):
         (853, 480),
     ]
     pg.evaluate(
-        """()=>{ui.unit=4;ui.source=3;state.mute=true;state.units[3].channels.forEach(c=>{c.role="input";c.name="Long testing 11111"});render();mixChannel(0).solo=true;box().channels[6].auxName="Long moniker xxxxx"}"""
+        """()=>{ui.unit=4;state.mute=true;state.units[3].channels.forEach(c=>{c.role="input";c.name="Long testing 11111"});render();mixChannel(0).solo=true;box().channels[6].auxName="Long moniker xxxxx"}"""
     )
     for w, h in sizes:
         pg.set_viewport_size({"width": w, "height": h})
         for cmd in [
-            "ui.source=3;go('Mixer')",
+            "go('Mixer')",
             "openMaster('EQ')",
             "ui.dyn='Auto level';openMaster('Dynamics')",
-            "ui.source=3;go('Routing')",
+            "go('Routing')",
             "go('Patch')",
             "openChannel(0,'Input')",
             "openChannel(0,'EQ')",
@@ -258,16 +328,16 @@ def run(browser, previews=False):
         ]:
             pg.evaluate("()=>{" + cmd + "}")
             failed = pg.evaluate(
-                """()=>[...document.querySelectorAll('#top,#workspace,.strips,.strip,.detail,.parameters,.plot-pane,.editor-top,.console,.desk-head,.monitorHead,.eq-title,.editor-top .tabs,.editor-actions,.patchEdit,.band-head')].filter(e=>e.scrollHeight>e.clientHeight+1||e.scrollWidth>e.clientWidth+1).map(e=>[e.className||e.id,e.scrollHeight-e.clientHeight,e.scrollWidth-e.clientWidth])"""
+                """()=>[...document.querySelectorAll('#top,#workspace,.strips,.strip,.detail,.parameters,.plot-pane,.editor-top,.console,.desk-head,.monitorHead,.eq-title,.editor-top .tabs,.editor-actions,.patchEdit,.band-head')].filter(e=>e.scrollHeight>e.clientHeight+1||(!e.classList.contains("strips")&&e.scrollWidth>e.clientWidth+1)).map(e=>[e.className||e.id,e.scrollHeight-e.clientHeight,e.scrollWidth-e.clientWidth])"""
             )
             assert not failed, (w, h, cmd, failed[:4])
             ok(
-                """[...document.querySelectorAll('.strip button,.strip [data-fader],.editor-top button,.parameters button')].filter(e=>e.getClientRects().length).every(e=>{const r=e.getBoundingClientRect();return r.bottom<=innerHeight && r.top>=0 && r.left>=0 && r.right<=innerWidth})"""
+                """[...document.querySelectorAll('.strip button,.strip [data-fader],.editor-top button,.parameters button')].filter(e=>e.getClientRects().length).every(e=>{const r=e.getBoundingClientRect();return r.bottom<=innerHeight && r.top>=0 && (e.closest(".strips") || (r.left>=0 && r.right<=innerWidth))})"""
             )
     assert not errors, errors
     ctx.close()
     print(
-        f"PASS two fingers, Main isolation, spectrum, 1 kHz, mic release/denial, remote patch, recall, {count} chain cases, budget and {len(sizes)} landscape sizes"
+        f"PASS swipe, two fingers, Main isolation, spectrum, 1 kHz, mic release/denial, remote patch, recall, {count} chain cases, budget and {len(sizes)} landscape sizes"
     )
 
 

@@ -35,6 +35,7 @@
 | REQ-LINK-001 | CONFIRMED | Each unit has dedicated rear RJ45 LINK A and B with CAT5e/CAT6 cabling for deterministic intermodule sound and timing. Chain up to six boxes B to A. Allow the master at any position. |
 | REQ-LINK-002 | CONFIRMED | Allow the computer to use NETWORK on any member of a locked chain. Select one serving box automatically. Keep the same clock leader, channel map and group identity when the PC moves. Validate both branches. |
 | REQ-LINK-003 | PROPOSED | Synchronize units, align local and remote audio, preserve channel assignments during link faults and keep unaffected local inputs live. Set limits for drift, skew, delay and recovery before testing. |
+| REQ-LINK-004 | CONFIRMED | Present a linked line as one mixer with a continuous horizontal input list, independent mic phantom controls and one logical Main L/R pair. Preserve each input identity when the PC gateway changes. |
 | REQ-MON-001 | CONFIRMED | PHONES is a wired 6.35 mm stereo Main L/R jack. LEVEL affects this jack alone. Omit dedicated wireless monitoring hardware, receiver, antenna and expansion reservation. |
 | REQ-MON-006 | CONFIRMED | Drive band monitoring over wired AUX sends into suitable external amplification. |
 | REQ-HW-001 | CONFIRMED | Original electronic hardware development; KiCad-native design sources. |

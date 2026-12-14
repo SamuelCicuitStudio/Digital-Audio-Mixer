@@ -11,7 +11,11 @@ const spectrum = {
   last: 0,
 };
 function observerKey() {
-  return ui.page === "Mixer" && ui.inspect && ui.tab === "EQ" ? ui.unit + "/" + selected().i : "";
+  return ui.page === "Mixer" && ui.inspect && ui.tab === "EQ"
+    ? editingMaster()
+      ? "main"
+      : String(selected().id)
+    : "";
 }
 function stopObserver() {
   ++spectrum.serial;

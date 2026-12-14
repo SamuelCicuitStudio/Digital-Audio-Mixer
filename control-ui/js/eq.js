@@ -134,7 +134,7 @@ function refreshEQ() {
     $("graph").innerHTML = graph(c);
     paintSpectrum(performance.now(), true);
   }
-  if ($("mini" + c.i)) $("mini" + c.i).innerHTML = tinyEQ(c);
+  if ($("mini" + (c.id ?? -1))) $("mini" + (c.id ?? -1)).innerHTML = tinyEQ(c);
 }
 function placeBand(e, start) {
   const rect = $("graph").getBoundingClientRect();

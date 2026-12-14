@@ -6,7 +6,7 @@ function patch() {
   const c = box().channels[ui.patch];
   return `<div class="page">${pageHead("FLEX patch", "Each socket can carry one input or one balanced line send.", `<select id="preset" aria-label="Patch preset"><option value="">Quick layout…</option>${[6, 8, 12, 0].map((i) => `<option value="${i}">${i} in / ${12 - i} out</option>`).join("")}</select>`)}
  <div class="panel sockets">
- <div class="row"><strong>${unitName(ui.unit)}</strong><span class="count">${ins().length} inputs</span><span class="count orange">${outs().length} outputs</span><div class="spacer"></div><span class="muted">FLEX 01–12</span></div>
+ <div class="row"><strong>${unitName(ui.unit)}</strong><span class="count">${ins(box()).length} inputs</span><span class="count orange">${outs(box()).length} outputs</span><div class="spacer"></div><span class="muted">FLEX 01–12</span></div>
  <div class="ports">${box()
    .channels.map(
      (
@@ -16,7 +16,7 @@ function patch() {
  <img width="64" height="64" alt="" src="./assets/icons/combo.svg"><b>${esc(p.role === "input" ? p.name : p.auxName)}</b></button>`,
    )
    .join("")}</div>
- <div class="fixed row"><img width="32" height="32" alt="" src="./assets/icons/main.svg">Main L <img width="32" height="32" alt="" src="./assets/icons/main.svg">Main R <span class="spacer"></span>${icon("phones")} PHONES · Main L/R <span class="muted">6.35 mm</span></div></div>
+ <div class="fixed row"><img width="32" height="32" alt="" src="./assets/icons/main.svg">Main L <img width="32" height="32" alt="" src="./assets/icons/main.svg">Main R <span class="spacer"></span><span class="paStatus">${state.count > 1 ? (state.mainUnit === ui.unit ? "Selected PA pair" : "PA output off") : ""}</span> ${icon("phones")} PHONES · Main L/R <span class="muted">6.35 mm</span></div></div>
  <div class="panel patchEdit"><div><h2>FLEX ${num(c.i)}</h2><p>${c.role === "input" ? esc(c.source) : "Balanced line out"} · XLR / 6.35 mm</p></div>
  ${choices(
    "role",
@@ -54,27 +54,15 @@ function applyPatch(changes) {
             s.level = -80;
             delete s.previous;
           });
-          box().channels.forEach((other) => {
-            other.sends[i].level = -80;
-            delete other.sends[i].previous;
-          });
-          box().returns = box().returns.filter((o) => o.to !== i);
-          for (const u of state.units) {
-            if (u.links[ui.unit]) u.links[ui.unit][i] = linkTap(ui.unit, i);
-            u.returns = u.returns.filter(
-              (o) =>
-                !(
-                  o.from === "NETWORK" &&
-                  o.slot === ui.unit * 12 + i &&
-                  u !== state.units[state.pc]
-                ),
-            );
-          }
-          for (const bank of Object.values(box().links))
-            for (const route of bank) route.sends[i] = { level: -80, pre: true, raw: true };
+          for (const other of sockets())
+            other.sends[c.id] = { level: -80, pre: true, raw: other.box !== c.box };
+          state.returns = state.returns.filter(
+            (r) =>
+              r.to !== c.id &&
+              !(r.from === "NETWORK" && r.slot === c.id && outputBox(r.to) !== state.pc),
+          );
         }
-        ui.source = ui.unit;
-        focusInput(ins()[0]?.i ?? 0);
+        focusInput(ins()[0]?.id ?? 0);
         ui.bus = -1;
       });
       notify("Patch changed · New paths muted");
@@ -89,17 +77,17 @@ function routing() {
  <div class="panel matrix"><table><thead><tr><th>Source ↓</th>${buses()
    .map(([id, n]) => `<th><button data-op="mixBus" data-val="${id}">${esc(n)}</button></th>`)
    .join("")}</tr></thead>
- <tbody>${bankInputs()
+ <tbody>${ins()
    .map(
      (
        c,
-     ) => `<tr><th><button data-op="${remote() ? "rawRoute" : "channel"}" data-val="${c.i}" style="color:${c.color}">${num(c.i)} · ${esc(c.name)}</button></th>
+     ) => `<tr><th><button data-op="channel" data-val="${c.id}" style="color:${c.color}">${slotLabel(c)} · ${esc(c.name)}</button></th>
  ${buses()
    .map(([id, name]) => {
      const main = id < 0,
        s = c.sends[id],
        on = main ? c.toMain : s.level > -80;
-     return `<td><button data-op="route" data-val="${c.i}" data-to="${id}" aria-label="${esc(c.name)} to ${esc(name)}" ${pressed(on)}>${on ? db(main ? c.fader : s.level) + "<small>" + (main ? (c.raw ? "Raw" : "Pan") : s.pre ? "Pre" : "Post") + "</small>" : "+"}</button></td>`;
+     return `<td><button data-op="route" data-val="${c.id}" data-to="${id}" aria-label="${esc(c.name)} to ${esc(name)}" ${pressed(on)}>${on ? db(main ? c.fader : s.level) + "<small>" + (main ? (c.raw ? "Raw" : "Pan") : s.pre ? "Pre" : "Post") + "</small>" : "+"}</button></td>`;
    })
    .join("")}</tr>`,
    )
@@ -108,13 +96,13 @@ function routing() {
       : `
  <div class="panel returns"><div class="row"><h2>Computer returns</h2><div class="spacer"></div><button class="primary" data-op="addReturn">${icon("plus", 16)} Add return</button></div>
  ${
-   box()
-     .returns.map(
+   state.returns
+     .map(
        (s, i) =>
          `<div class="row routeRow"><b>${s.from} ${num(s.slot)}</b>${icon("send", 15)}${esc(busName(s.to))}<div class="spacer"></div><button data-op="editReturn" data-val="${i}">${db(s.level)} dB</button>${tool("removeReturn", "Remove return", "trash", `data-val="${i}"`)}</div>`,
      )
      .join("") ||
-   "<p>Mix raw LINK inputs with the From selector. USB and direct NETWORK playback belong to the PC unit.</p>"
+   "<p>All linked inputs are on the same fader row. USB and direct NETWORK playback belong to the PC unit.</p>"
  }
  <p class="hint">Use one computer transport per destination. Remote NETWORK returns use output slots. The NETWORK serving unit captures aligned raw slots. USB capture is local to that unit.</p></div>`
   }
@@ -127,7 +115,7 @@ function routeDialog(i, to) {
   modal(
     esc(c.name) + " → " + esc(busName(to)),
     `<label class="field">Level in dB<input id="value" type="number" min="-80" max="10" step=".1" required value="${main ? c.fader : s.level <= -80 ? -10 : s.level}"></label>
- <label class="field">Tap<select id="tap" ${remote() ? "disabled" : ""}>${opts(
+ <label class="field">Tap<select id="tap" ${!main && crosses(c, to) ? "disabled" : ""}>${opts(
    [
      [0, "Processed"],
      [1, "Raw"],
@@ -154,20 +142,13 @@ function routeDialog(i, to) {
 }
 function returnDialog(index = -1) {
   const sources = [],
-    current = box().returns[index];
-  if (activeUSB()) for (let i = 0; i < 12; i++) sources.push(["USB:0:" + i, "USB " + num(i)]);
+    current = state.returns[index];
+  if (activeUSB())
+    for (let i = 0; i < 12; i++)
+      sources.push(["USB:0:" + i, "USB · B" + num(state.pc) + " " + num(i)]);
   if (state.network)
-    for (let i = 0; i < state.count * 12; i++) {
-      const owner = Math.floor(i / 12),
-        slot = i % 12;
-      if (ui.unit === state.pc || state.units[owner].channels[slot].role === "output")
-        sources.push([
-          "NETWORK:0:" + i,
-          "NETWORK " +
-            num(i) +
-            (ui.unit === state.pc ? "" : " · via B" + num(owner) + " OUT " + num(slot)),
-        ]);
-    }
+    for (let i = 0; i < state.count * 12; i++)
+      sources.push(["NETWORK:0:" + i, "NETWORK " + num(i)]);
   if (!sources.length)
     return notify("Select the PC unit or enable NETWORK with a free output slot.");
   const src = current ? [current.from, current.unit, current.slot].join(":") : "";
@@ -180,8 +161,14 @@ function returnDialog(index = -1) {
       const [from, j, s] = $("returnFrom").value.split(":"),
         to = +$("returnTo").value;
       const route = { from, unit: +j, slot: +s, to, level: +$("value").value };
+      if (outputBox(to) !== state.pc) {
+        if (from === "USB")
+          return "USB playback is local to " + unitName(state.pc) + ". Choose a local output.";
+        if (mixChannel(+s)?.role !== "output")
+          return "Remote NETWORK playback needs an output slot.";
+      }
       if (
-        box().returns.some(
+        state.returns.some(
           (r, k) =>
             k !== index &&
             r.to === to &&
@@ -191,8 +178,8 @@ function returnDialog(index = -1) {
       )
         return "Duplicate route or conflicting USB and NETWORK returns.";
       change(() => {
-        if (current) box().returns[index] = route;
-        else box().returns.push(route);
+        if (current) state.returns[index] = route;
+        else state.returns.push(route);
       });
     },
   );
@@ -223,7 +210,7 @@ function systemPage() {
  )}
  <p>24-bit PCM · 32-bit TDM slots. Physical clock qualification is pending.</p></div>
  <div class="panel details"><h2>Control access</h2><p>${icon("wifi", 15)} Wi-Fi hotspot or wired NETWORK</p><p>Control and meters only over Wi-Fi. A web controller can run on an MCU or a Linux host. Processor choice is open.</p></div>
- <div class="panel"><h2>Linked mixers</h2><label class="row between">Viewing outputs<select id="focusUnit">${opts(unitOptions(), ui.unit)}</select></label><label class="row between">Units<select id="units">${opts(
+ <div class="panel"><h2>Linked mixers</h2><label class="row between">Main L/R output<select id="mainUnit">${opts(unitOptions(), state.mainUnit)}</select></label><label class="row between">Units<select id="units">${opts(
    Array.from({ length: 6 }, (_, i) => [i + 1, i + 1 + " × Betty"]),
    count,
  )}</select></label>
@@ -231,9 +218,9 @@ function systemPage() {
    Array.from({ length: count }, (_, i) => [i, unitName(i)]),
    state.pc,
  )}</select></label>
- <p>Preview a PC connection on any unit. The timing leader stays on Betty 01. Changing topology clears computer returns. Use From to mix another unit’s raw inputs.</p></div>
+ <p>Preview a PC connection on any unit. The timing leader stays on Betty 01. Changes clear computer returns. One Main mix feeds the selected pair. Processing remote inputs on Main is a preview.</p></div>
  <div class="panel"><h2>Computer audio</h2><div class="row between">NETWORK <button data-op="network" ${pressed(state.network)}>${state.network ? "On" : "Off"}</button></div><p>${state.network ? count * 12 + " capture + playback slots via " + unitName(state.pc) : "No network session"}</p>
  <div class="row between">USB audio <button data-op="usb" ${pressed(state.usb)} ${!state.network && count > 1 ? "disabled" : ""}>${state.usb ? "On" : "Off"}</button></div>
  <p>${state.usb ? "12 local slots on " + unitName(state.pc) : "No USB session"}. USB stays local to the serving mixer. PHONES always follows Main L/R.</p></div></div>
- <div class="panel details"><h2>Review scope</h2><p>Simulated meters and routing. Channel settings are editable. Hardware I/O, audio streaming, measured gain reduction, physical protection and synchronized recall still need integration.</p><p>Main L/R processing and EQ spectrum are previews. The optional mic is on this browser only. Hardware spectrum transport, additional effects and virtual soundcard drivers are pending.</p></div></div>`;
+ <div class="panel details"><h2>Review scope</h2><p>Simulated meters and routing. Channel settings are editable. Hardware I/O, audio streaming, measured gain reduction, physical protection and synchronized recall still need integration.</p><p>Main L/R processing and EQ spectrum are previews. The optional mic is on this browser only. LINK currently carries raw sources. A single processed mix across all boxes needs additional FPGA work. Hardware spectrum transport, additional effects and virtual soundcard drivers are pending.</p></div></div>`;
 }

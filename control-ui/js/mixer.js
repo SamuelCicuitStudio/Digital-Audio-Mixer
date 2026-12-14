@@ -30,7 +30,6 @@ function setLevel(i, value) {
   if (!c) dest().level = v;
   else if (ui.bus < 0) {
     c.fader = v;
-    if (c.link !== undefined) c.toMain = v > -80;
   } else c.sends[ui.bus].level = v;
   const el = $("f" + i);
   const button = el.closest("article").querySelector(".sendEnable");
@@ -56,57 +55,46 @@ function sliderZone(i, name, level, master) {
 }
 function lane(c) {
   const master = !c,
-    i = c?.i ?? -1,
-    sel = !master && !remote() && ui.input === i;
-  const ch = c || box().main,
+    i = c?.id ?? -1,
+    sel = !master && ui.input === i;
+  const ch = c || state.main,
     name = ch.name,
-    accent = ch.color,
-    linked = c?.link !== undefined;
+    accent = ch.color;
   const tag = master
     ? state.count > 1
-      ? "B" + num(ui.unit) + " MASTER"
+      ? "MAIN · B" + num(state.mainUnit)
       : "MASTER"
-    : num(i) + (linked ? "" : c.phantom ? " · 48V" : c.group ? " · D" + c.group : "");
+    : slotLabel(c) + (c.group ? " · D" + c.group : "");
   const cap = master
     ? 'data-op="master" data-val="EQ"'
-    : linked
-      ? `data-op="rawRoute" data-val="${i}"`
-      : `data-op="select" data-val="${i}" ${pressed(sel)}`;
+    : `data-op="select" data-val="${i}" ${pressed(sel)}`;
   const eq = master ? 'data-op="master" data-val="EQ"' : `data-op="mini" data-val="${i}"`;
   const dyn = master ? 'data-op="master" data-val="Dynamics"' : `data-op="dynMini" data-val="${i}"`;
   return `<article class="strip ${master ? "master" : ""} ${sel ? "selected" : ""}" style="--accent:${accent}" data-lane="${i}">
  <button class="cap" ${cap}><span>${tag}</span><b>${esc(name)}</b></button>
- ${linked ? `<button class="minigraph rawLabel" ${cap}>Raw</button>` : `<button ${eq} title="${esc(name)} equalizer" aria-label="${esc(name)} equalizer" class="minigraph"><svg viewBox="0 0 96 30" preserveAspectRatio="none" id="mini${i}">${tinyEQ(ch)}</svg></button>`}
+ <button ${eq} title="${esc(name)} equalizer" aria-label="${esc(name)} equalizer" class="minigraph"><svg viewBox="0 0 96 30" preserveAspectRatio="none" id="mini${i}">${tinyEQ(ch)}</svg></button>
  ${master ? '<div class="main-label">Stereo · FX preview</div>' : `<label class="pan"><input type="range" data-pan="${i}" aria-label="${esc(name)} pan" min="-100" max="100" value="${c.pan}"><output>${panText(c)}</output></label>`}
- ${linked ? `<button class="dyn-mini" ${cap}>${c.toMain ? "ON" : "OFF"}</button>` : `<button class="dyn-mini" ${dyn} aria-label="${esc(name)} dynamics" title="Dynamics"><span class="${ch.gate ? "lit" : ""}">G</span><span class="${ch.comp ? "lit" : ""}">C</span><span class="${ch.limit ? "lit" : ""}">L</span></button>`}
+ <div class="strip-tools">
+ <button class="dyn-mini" ${dyn} aria-label="${esc(name)} dynamics" title="Dynamics"><span class="${ch.gate ? "lit" : ""}">G</span><span class="${ch.comp ? "lit" : ""}">C</span><span class="${ch.limit ? "lit" : ""}">L</span><b>Dyn</b></button>
+ ${master ? "" : `<button class="phantom" data-op="phantom" data-val="${i}" ${pressed(c.phantom)} aria-label="48 V for ${unitName(c.box)} FLEX ${num(c.i)} ${esc(name)}" ${c.source === "Mic XLR" ? "" : 'disabled title="48 V disabled on line inputs"'}>48 V</button>`}
+ </div>
  ${sliderZone(i, name, fvalue(c), master)}
  ${master ? `<button class="masterSide" data-op="goto" aria-label="Routes" data-val="Routing">${icon("Routing", 16)} Routes</button>` : `<button class="solo" data-op="solo" data-val="${i}" ${pressed(c.solo)}>SOLO</button>`}
  <button class="mute" data-op="mute" data-val="${i}" ${pressed(master ? dest().outMute : c.mute)}>MUTE</button></article>`;
 }
 function mixer() {
-  const list = bankInputs(),
-    shown = list.slice(ui.bank * 6, ui.bank * 6 + 6);
+  const list = ins(),
+    shown = list;
   if (ui.inspect && (ui.master || list.length))
     return `<aside id="inspector" style="--accent:${selected().color}">${inspector()}</aside>`;
   return `<div class="desk">
  <section class="console">
- <div class="desk-head row"><span class="shortDemo demo-dot">DEMO</span>${sourcePicker()}${state.count > 1 ? budgetLabel() : ""}<div class="input-title"><b>Inputs</b> <span class="count">${list.length}</span></div>
- ${
-   list.length > 6
-     ? choices(
-         "bank",
-         [
-           [0, "1–6"],
-           [1, "7–" + list.length],
-         ],
-         ui.bank,
-       )
-     : ""
- }
- <div class="spacer"></div>${mixInputs().some((c) => c.solo) ? '<button class="activeSolo" data-op="clearSolo">Clear solo</button>' : ""}
- <button data-op="groups" ${remote() ? "hidden" : ""} title="Group faders">${icon("grid", 15)} <span>DCAs</span></button>
+ <div class="desk-head row"><span class="shortDemo demo-dot">DEMO</span><div class="input-title"><b>Inputs</b> <span class="count">${list.length}</span></div>
+ ${stripNavigation()}${state.count > 1 ? budgetLabel() : ""}
+ <div class="spacer"></div>${ins().some((c) => c.solo) ? '<button class="activeSolo" data-op="clearSolo">Clear solo</button>' : ""}
+ <button data-op="groups"  title="Group faders">${icon("grid", 15)} <span>DCAs</span></button>
  <label class="bus ${ui.bus >= 0 ? "alt" : ""}"><span>${ui.bus < 0 ? "MIX" : "SEND"}</span><select aria-label="Fader mix" id="bus">${opts(buses(), ui.bus)}</select></label></div>
- <div class="channels"><div class="strips" style="--lanes:${Math.max(1, shown.length)}">${shown.map(lane).join("") || '<div class="zero">No inputs here. Choose a source or change the patch.<button data-op="goto" data-val="Patch">Open patch</button></div>'}</div>${lane(null)}</div>
+ <div class="channels"><div class="strips" style="--lanes:${Math.max(1, shown.length)}">${shown.map(lane).join("") || '<div class="zero">No inputs here. Change the patch to add an input.<button data-op="goto" data-val="Patch">Open patch</button></div>'}</div>${lane(null)}</div>
  </section>
  </div>`;
 }
@@ -124,10 +112,10 @@ function animateMeters(t) {
   animateMeters.prev = t;
   let l = 0,
     r = 0;
-  const inputs = mixInputs(),
+  const inputs = ins(),
     solo = inputs.some((c) => c.solo);
   for (const c of inputs) {
-    const i = c.i,
+    const i = c.id,
       g = groupOf(c),
       s = c.sends[ui.bus],
       f = fvalue(c);
@@ -135,9 +123,9 @@ function animateMeters(t) {
       Math.sin(t * 0.0038 + i * 4.3) +
       Math.sin(t * 0.0063 + i) * 1.4 +
       Math.sin(t * 0.015 + i * 0.8) * 0.65;
-    const src = c.link === undefined ? c : state.units[c.link].channels[i];
-    const raw = -15 + tone * 2.65 + (src.preamp - 24) * 0.24;
-    const strip = c.link === undefined ? transfer(c, raw + c.trim) : raw;
+
+    const raw = -15 + tone * 2.65 + (c.preamp - 24) * 0.24;
+    const strip = transfer(c, raw + c.trim);
     const pre = ui.bus >= 0 && s.pre;
     const tap = (ui.bus < 0 ? c.raw : s.raw) ? raw : strip;
     const muted = state.mute || c.mute || g?.mute || (solo && !c.solo) || (ui.bus < 0 && !c.toMain);
@@ -145,12 +133,12 @@ function animateMeters(t) {
     const level = muted
       ? 0
       : amplitude(tap) * amplitude(f) * post * (pre ? 1 : amplitude(g?.level ?? 0));
-    if ((c.link ?? ui.unit) === ui.source && $("meter" + i)) setMeter("meter" + i, level);
+    if ($("meter" + i)) setMeter("meter" + i, level);
     const angle = ((c.pan + 100) * Math.PI) / 400;
     l += level ** 2 * (ui.bus < 0 ? Math.cos(angle) ** 2 : 1);
     r += level ** 2 * Math.sin(angle) ** 2;
   }
-  for (const send of box().returns.filter((o) => o.to === ui.bus)) {
+  for (const send of state.returns.filter((o) => o.to === ui.bus)) {
     const level = state.mute ? 0 : amplitude(-18 + Math.cos(t * 0.01) * 4 + send.level);
     l += level ** 2;
     r += level ** 2;

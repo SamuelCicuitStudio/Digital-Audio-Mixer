@@ -1,0 +1,61 @@
+{
+  "scope": "Isolated two-sided output DSP candidate only. External scheduling, stereo routing, headroom, physical clocks and integration unverified.",
+  "sources": {
+    "rtl/dsp/arithmetic/round_sat.v": "d99a8812e7662f06b90f71e6d1adf960be3e07fd71f0b747192753f0612a4e9a",
+    "rtl/dsp/analysis/peak_rms.v": "586665a26d52b05d3fa9d5db0279079c7a7d189979c2c97835710deeb9d9a7ec",
+    "rtl/dsp/filters/filter_dot.v": "d676ef64e3c31c711da84a8b1b03c6c0fa31225356708bebafcd9bc20707e5b4",
+    "rtl/dsp/filters/strip_eq.v": "72c85fbc9e9061b5256d0daa296667fd602dd73cdd38b06dd8410f535117e4f6",
+    "rtl/dsp/dynamics/strip_bank.v": "de196aa851609fdb4a831a4b5beb981823a236cfc13c8efd42ba21a2eb28f420",
+    "rtl/dsp/dynamics/linked_dynamics.v": "b83c0ff4c02efbf4e0778db9576c7ed48ca5aa3cf76ed176463ab1935a8759ca",
+    "rtl/dsp/dynamics/strip_output.v": "8e0a1eb7d70275518c59dbb1be29502fbc3de73cd33d888f49d91700e82af7ae",
+    "experiments/main_pair/main_pair.v": "cbee25e429173dc66e95e0e875ca457cfaf233f1f770306292a4a5962dc2823a",
+    "experiments/main_pair/tb_main_pair.v": "60cfe2dd83ddcea367166e3d9e948482892682ed77d5b0092c34d5c648e44646",
+    "experiments/main_pair/run.sh": "be6de703536f326a96fafbb4322178288cae00648a7cb629f97efcd1f0bc6ea2",
+    "experiments/main_pair/check.py": "f1739c42157197d3b6de08558378641b1017d6350784ca46f3b0c907775ac7cd",
+    "tests/vectors/mono.py": "a3b6f5ddcab1164562a6c5d0f12f3c804c5ff1052a3ca11689b9418738e7396d",
+    "reference_models/fixed_point/strip.py": "561ab4497e9357ad8071dd7d4f85bd59409a82b9a373abd0707ad6c1546cd6e7"
+  },
+  "tools": [
+    "Icarus Verilog version 12.0 (stable) ()",
+    "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "Yosys 0.33 (git sha1 2584903a060)"
+  ],
+  "stereo_frames": 768,
+  "trace_sha256": "8ebee326c47ce01b5e2b24f25eb966f5da62a7550b34c3c19ca59e61144bc0df",
+  "clocks_after_accept": 199,
+  "serial_schedule_screen": [
+    {
+      "rate_hz": 48000,
+      "minimum_period_clocks": 2604,
+      "remaining_after_616_and_pair": 1789
+    },
+    {
+      "rate_hz": 96000,
+      "minimum_period_clocks": 1302,
+      "remaining_after_616_and_pair": 487
+    },
+    {
+      "rate_hz": 192000,
+      "minimum_period_clocks": 651,
+      "remaining_after_616_and_pair": -164
+    }
+  ],
+  "yosys_xc7_pair_only": {
+    "CARRY4": 448,
+    "DSP48E1": 30,
+    "FDRE": 3601,
+    "FDSE": 146,
+    "INV": 313,
+    "LUT1": 1,
+    "LUT2": 1147,
+    "LUT3": 561,
+    "LUT4": 41,
+    "LUT5": 205,
+    "LUT6": 1432,
+    "MUXF7": 33,
+    "MUXF8": 1,
+    "RAM32M": 102,
+    "RAMB18E1": 1,
+    "SRL16E": 22
+  }
+}

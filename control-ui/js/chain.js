@@ -1,20 +1,5 @@
 // SPDX-License-Identifier: MIT
 "use strict";
-// The destination owns the gain and pan of each raw LINK tap.
-// A remote strip must never borrow the source mixer's EQ or local fader.
-function linkTap(link, i) {
-  return {
-    link,
-    i,
-    fader: -80,
-    toMain: false,
-    pan: 0,
-    raw: true,
-    mute: false,
-    solo: false,
-    sends: Array.from({ length: 12 }, () => ({ level: -80, pre: true, raw: true })),
-  };
-}
 function masterStrip() {
   const c = strip(0);
   const dsp = [
@@ -74,102 +59,129 @@ function openMaster(tab) {
   ui.bus = -1;
   render();
 }
-const remote = () => ui.source !== ui.unit;
-const sourceUnit = () => state.units[ui.source];
-function bankInputs(u = box(), from = ui.source) {
-  if (state.units[from] === u) return ins(u);
-  return ins(state.units[from]).map((src) => {
-    const c = u.links[from][src.i];
-    c.name = src.name;
-    c.color = src.color;
-    return c;
-  });
-}
+// One strip per physical FLEX position. The PC grant and PA feed are independent.
+const mixChannel = (id) =>
+  Number.isInteger(id) && id >= 0 ? state.units[Math.floor(id / 12)]?.channels[id % 12] : undefined;
+const slotLabel = (c) => (state.count > 1 ? "B" + (c.box + 1) + "·" : "") + num(c.i);
+const outputBox = (to) => (to < 0 ? state.mainUnit : Math.floor(to / 12));
+const crosses = (c, to) => c.box !== outputBox(to);
+const unitOptions = () => state.units.map((u, i) => [i, unitName(i)]);
 function clearAllSolos(s) {
-  for (const u of s.units)
-    for (const bank of [u.channels, ...Object.values(u.links || {})])
-      for (const c of bank) c.solo = false;
+  for (const u of s.units) for (const c of u.channels) c.solo = false;
 }
 function prepareLinks() {
-  ui.source = clamp(ui.source, 0, state.count - 1);
-  ui.unit = clamp(ui.unit, 0, state.count - 1);
-  for (const [i, u] of state.units.entries()) {
-    u.links ??= {};
-    for (const n of Object.keys(u.links)) if (!state.units[n] || +n === i) delete u.links[n];
-    if (!u.main.bands) u.main = { ...masterStrip(), ...u.main };
+  // The first prototype stored a separate Main on every unit. Keep the
+  // first pair and local sends when opening that older preview format.
+  const legacy = !state.main;
+  if (legacy) {
+    const first = state.units[0];
+    state.main = { ...masterStrip(), ...first.main };
+    state.groups = first.groups;
+    state.mainUnit = 0;
+    state.returns = [];
+    for (const [j, u] of state.units.entries()) {
+      for (const r of u.returns || [])
+        if (r.from !== "LINK" && (r.to >= 0 || j === 0))
+          state.returns.push({ ...r, to: r.to < 0 ? -1 : j * 12 + r.to });
+    }
   }
-  if (remote())
-    box().links[ui.source] ??= Array.from({ length: 12 }, (_, i) => linkTap(ui.source, i));
-}
-function mixInputs(u = box()) {
-  return [...ins(u), ...Object.keys(u.links).flatMap((j) => bankInputs(u, +j))];
-}
-const mixChannel = (i) => (remote() ? box().links[ui.source][i] : box().channels[i]);
-function pickUnit(i) {
-  ui.source = ui.unit = i;
-  ui.bus = -1;
-  ui.inspect = false;
-  ui.master = false;
-  ui.monitor = outs()[0]?.i ?? -1;
-  focusInput(ins()[0]?.i ?? 0);
-  render();
-}
-function selectSource(i, bank = 0) {
-  ui.source = i;
-  ui.bank = bank;
-  render();
-  document.querySelector(".strips")?.scrollTo(0, 0);
-}
-const unitOptions = () => state.units.map((u, i) => [i, unitName(i)]);
-function targetPicker() {
-  if (state.count === 1) return "";
-  const focus = ui.page === "Patch" ? "Box" : "Out";
-  return `<label class="unit-pick"><span>${focus}</span><select id="targetUnit" aria-label="Destination mixer">${opts(
-    unitOptions().map(([i]) => [i, "B" + num(i)]),
-    ui.unit,
-  )}</select></label>`;
-}
-function sourcePicker() {
-  const banked = ui.page === "Routing" && ui.routeMode === "Sends";
-  if (state.count === 1 && (!banked || ins().length <= 6)) return "";
-  const items = state.units.flatMap((u, i) => {
-    const n = ins(u).length,
-      label = "B" + num(i) + (i === ui.unit ? "" : " · Raw");
-    return banked && n > 6
-      ? [
-          [i, label + " 1–6"],
-          [i + 6, label + " 7–" + n],
-        ]
-      : [[i, label + " · " + n + " in"]];
+  if (!state.units[state.mainUnit]) state.mainUnit = 0;
+  state.units.forEach((u, unit) => {
+    u.channels.forEach((c) => {
+      const initial = c.id === undefined;
+      c.box = unit;
+      c.id = 12 * unit + c.i;
+      if (initial || c.sends.length !== state.count * 12) {
+        const prev = c.sends;
+        c.sends = Array.from({ length: state.count * 12 }, (_, to) => {
+          const target = Math.floor(to / 12);
+          if (!initial && prev[to]) return prev[to];
+          if (initial && target === unit) return prev[to % 12];
+          const prior = legacy ? state.units[target].links?.[unit]?.[c.i]?.sends?.[to % 12] : null;
+          return prior || { level: -80, pre: true, raw: target !== unit };
+        });
+      }
+    });
   });
-  return `<label class="unit-pick source-pick"><span>From</span><select id="sourceUnit" aria-label="Source mixer">${opts(items, ui.source + (banked ? ui.bank * 6 : 0))}</select></label>`;
+  if (legacy)
+    for (const u of state.units) {
+      delete u.main;
+      delete u.links;
+      delete u.groups;
+      delete u.returns;
+    }
 }
-// Charge a single silence term only for an otherwise empty row.
-// A panned feed here reserves one coefficient in each of the stereo rows.
-function routeCount(u = box()) {
+function targetPicker() {
+  if (state.count === 1 || ui.page !== "Patch") return "";
+  return `<label class="unit-pick"><span>Patch</span><select id="targetUnit" aria-label="Patch unit">${opts(unitOptions(), ui.unit)}</select></label>`;
+}
+function stripNavigation() {
+  if (ins().length <= 6) return "";
+  return `<div class="stripNav">${tool("scrollLeft", "Earlier inputs", "prev", "", 16)}<output id="spanLabel" aria-label="Visible inputs"></output>${tool("scrollRight", "Later inputs", "next", "", 16)}</div>`;
+}
+function scrollInputs(dir) {
+  const row = document.querySelector(".strips");
+  if (row) row.scrollBy({ left: dir * Math.max(90, row.clientWidth * 0.87), behavior: "smooth" });
+}
+function restoreStrips() {
+  const row = document.querySelector(".strips");
+  if (!row) return;
+  const lanes = Array.from(row.querySelectorAll("[data-lane]"));
+  function moved() {
+    ui.scroll = row.scrollLeft;
+    if (!$("spanLabel")) return;
+    const view = row.getBoundingClientRect();
+    const visible = lanes.map((l) => l.getBoundingClientRect());
+    const first = visible.findIndex((r) => r.right > view.left + 7),
+      last = visible.findLastIndex((r) => r.left < view.right - 7);
+    $("spanLabel").textContent = first + 1 + "–" + (last + 1) + " / " + lanes.length;
+  }
+  row.scrollLeft = ui.scroll || 0;
+  row.addEventListener("scroll", moved, { passive: true });
+  row.addEventListener(
+    "wheel",
+    (e) => {
+      if (!e.deltaX && e.deltaY && row.scrollWidth > row.clientWidth && !e.ctrlKey) {
+        e.preventDefault();
+        row.scrollLeft += e.deltaY;
+      }
+    },
+    { passive: false },
+  );
+  if (ui.follow != null) {
+    row
+      .querySelector('[data-lane="' + ui.follow + '"]')
+      ?.scrollIntoView({ block: "nearest", inline: "nearest" });
+    ui.follow = null;
+  }
+  moved();
+}
+// The prototype can show a mix that exceeds the per-device hardware schedule.
+function routeCount(index = state.mainUnit) {
   const row = new Array(14).fill(0);
-  for (const c of mixInputs(u)) {
-    if (c.toMain) {
+  const outputs = outs(state.units[index]);
+  for (const c of ins()) {
+    if (c.toMain && index === state.mainUnit) {
       row[0]++;
       row[1]++;
     }
-    for (const out of outs(u)) if (c.sends[out.i].level > -80) row[out.i + 2]++;
+    for (const o of outputs) if (c.sends[o.id].level > -80) row[o.i + 2]++;
   }
-  for (const r of u.returns) {
+  for (const r of state.returns) {
+    if (outputBox(r.to) !== index) continue;
     if (r.to < 0) {
       row[0]++;
       row[1]++;
-    } else row[r.to + 2]++;
+    } else row[(r.to % 12) + 2]++;
   }
   return row.reduce((n, v) => n + Math.max(1, v), 0);
 }
 function budgetLabel() {
-  const used = routeCount();
-  return `<span class="budget" id="budget" title="Estimated mix terms on ${unitName(ui.unit)}" role="status" data-over="${used > 86}">${used > 86 ? "Over " : ""}${used}/86</span>`;
+  const jobs = state.units.map((_, i) => routeCount(i)),
+    used = Math.max(...jobs);
+  return `<span class="budget" id="budget" title="${jobs.map((n, i) => unitName(i) + " · " + n + "/86").join(" | ")}" role="status" data-over="${used > 86}">${used > 86 ? "Over " : ""}${used}/86</span>`;
 }
 function updateBudget() {
-  if (!$("budget")) return;
-  const used = routeCount();
-  $("budget").textContent = (used > 86 ? "Over " : "") + used + "/86";
-  $("budget").dataset.over = String(used > 86);
+  const el = $("budget");
+  if (el) el.outerHTML = budgetLabel();
 }

@@ -42,7 +42,7 @@ function writePresets() {
 function renameChannel() {
   const c = selected();
   modal(
-    "Rename FLEX " + num(c.i),
+    "Rename FLEX " + slotLabel(c),
     `<label class="field">Channel name<input id="channelLabel" type="text" maxlength="18" required value="${esc(c.name)}"></label>`,
     "Rename",
     () => {
