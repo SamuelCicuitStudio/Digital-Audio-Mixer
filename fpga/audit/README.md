@@ -141,3 +141,7 @@ python3 audit/changes.py reports/audit/structure-Q.json build/structure-T.json b
 ```
 
 Repeat the full Icarus suite and the six-device pair for each change. The T results are [regression](../reports/audit/regression-T.json) and [full line](../reports/audit/full-line-T.json). The [extra word checks](prefetch.v) use absolute sample numbers to avoid reimplementing the delay queue as their oracle.
+
+### Directional bandwidth and deadline verification
+
+Reuse the timing revision `build/flightT` above. The exporter checks the measured delays, RTL hashes and log before evaluating both directions of every segment. Run `python3 audit/transport.py build/flightT build/transport.json` and `python3 -m unittest discover -s tests/regression` from `fpga/`. The [result](../reports/audit/transport.json) excludes unmeasured physical delays.

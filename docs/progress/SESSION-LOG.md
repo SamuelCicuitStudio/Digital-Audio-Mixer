@@ -489,3 +489,9 @@ The [dashboard](../../fpga/docs/FPGA-VALIDATION-REPORT.md#engineering-dashboard)
 **14 December 2026 — Original route endpoint analysis**
 
 Reanalyzed the completed original placement and checked all 62,904 unique failing endpoint names and sites against the primary TRCE and PAR counts. [Setup TNS and destination groups](../../fpga/docs/FPGA-RESOURCE-BUDGET.md#where-the-original-route-missed-setup) derive from the verified XML. The 125 MHz core missed by −3.517 ns at worst and −79,451.159 ns in total. Three mode and membership signals started 45,142 worst endpoint paths. Prioritize control distribution alongside arithmetic in the revised review.
+
+## S030F
+
+**14 December 2026 — LINK admission**
+
+The offline scene compiler now rejects records that miss the [audio or grant deadline](../../fpga/docs/BETTY-LINK-PROTOCOL.md#record-deadlines-and-cable-direction) even when the average bit rate fits. All 45 Python tests passed. The transport screen exercised 1,260 cases and enumerated 140 directed segment positions. No electrical interface or cable length has been approved.

@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "reference_models"))
-from control import ROWS, Wire, compile_line, validate_paths
+from control import ROWS, Wire, compile_line, link_margins, validate_paths
 
 
 def empty():
@@ -68,14 +68,50 @@ class Admission(unittest.TestCase):
                 for rate in (48000, 96000, 192000):
                     masks = dict.fromkeys(range(n), 63)
                     scenes = {u: empty() for u in masks}
-                    compile_line(masks, pc, scenes, rate=rate, framing=38)
+                    compile_line(
+                        masks, pc, scenes, rate=rate, framing=38, grant_framing=64
+                    )
                     for raw in (491520000, 614400000, 768000000):
                         kw = {"rate": rate, "capacity": raw, "coding": 1.25}
                         if 345 * 10 * rate > raw:
                             with self.assertRaisesRegex(ValueError, "bandwidth"):
                                 compile_line(masks, pc, scenes, **kw)
                         else:
-                            compile_line(masks, pc, scenes, **kw)
+                            with self.assertRaisesRegex(ValueError, "audio deadline"):
+                                compile_line(masks, pc, scenes, **kw)
+
+    def test_fixed_receive_windows(self):
+        masks = {0: 63, 1: 63}
+        scenes = {u: empty() for u in masks}
+        for fs in (48000, 96000, 192000):
+            with self.assertRaisesRegex(ValueError, "audio deadline"):
+                compile_line(masks, 0, scenes, rate=fs, capacity=614400000)
+            compile_line(masks, 0, scenes, rate=fs, capacity=768000000, adapter_ns=286)
+            with self.assertRaisesRegex(ValueError, "audio deadline"):
+                compile_line(
+                    masks, 0, scenes, rate=fs, capacity=768000000, adapter_ns=287
+                )
+            ether = {
+                "framing": 38,
+                "grant_framing": 64,
+                "rate": fs,
+                "capacity": 1000000000,
+            }
+            self.assertEqual(link_margins(**ether), {"audio": 768, "grant": 664})
+            compile_line(masks, 0, scenes, adapter_ns=664, **ether)
+            with self.assertRaisesRegex(ValueError, "grant deadline"):
+                compile_line(masks, 0, scenes, adapter_ns=665, **ether)
+            compile_line({0: 63}, 0, {0: empty()}, rate=fs, capacity=1)
+
+    def test_bad_transport_fields(self):
+        for kwargs in (
+            {"adapter_ns": -1},
+            {"grant_framing": True},
+            {"adapter_ns": float("nan")},
+            {"coding": float("inf")},
+        ):
+            with self.assertRaisesRegex(ValueError, "profile"):
+                link_margins(96000, 1000000000, **kwargs)
 
 
 class Transitions(unittest.TestCase):

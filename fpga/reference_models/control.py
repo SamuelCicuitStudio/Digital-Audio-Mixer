@@ -86,6 +86,46 @@ def validate_paths(connections, *, roots=None, _blended=frozenset()):
     return complete
 
 
+# Flight sweep at 125 MHz with the grant sent at phase 472. Each record
+# must still be reconstructed as contiguous bytes at the receiver.
+WINDOWS = (("audio", 325, 134), ("grant", 20, 147))
+
+
+def link_margins(rate, capacity, coding=1, framing=0, grant_framing=None, adapter_ns=0):
+    """Return conservative residual ns by record, relative to the tested RTL.
+
+    The capacity is per segment per direction. Charge ALL gaps/padding in
+    framing, and worst additional per-direction latency and guard in adapter_ns.
+    A nonnegative balance is necessary but cannot qualify a physical link.
+    """
+    if grant_framing is None:
+        grant_framing = framing
+    if (
+        rate not in (48000, 96000, 192000)
+        or any(type(x) is not int or x < 0 for x in (framing, grant_framing))
+        or not isfinite(coding)
+        or coding < 1
+        or not isfinite(capacity)
+        or capacity <= 0
+        or not isfinite(adapter_ns)
+        or adapter_ns < 0
+    ):
+        raise ValueError("invalid profile")
+    bits = 8 * Fraction(str(coding)) / Fraction(str(capacity))
+    pads = (framing, grant_framing)
+    period_cost = sum(
+        (size + extra) * bits for (_, size, _), extra in zip(WINDOWS, pads, strict=True)
+    )
+    if period_cost * rate > 1:
+        raise ValueError("link bandwidth exceeded")
+    remaining = {}
+    for (name, size, clocks), extra in zip(WINDOWS, pads, strict=True):
+        slot_ns = (size + extra) * bits * 1_000_000_000
+        extra_ns = max(0, slot_ns - size * 8)
+        remaining[name] = 8 * clocks - extra_ns - Fraction(str(adapter_ns))
+    return remaining
+
+
 def compile_line(
     masks,
     gateway,
@@ -97,12 +137,16 @@ def compile_line(
     capacity=1_000_000_000,
     coding=1,
     framing=0,
+    grant_framing=None,
+    adapter_ns=0,
     previous=None,
 ):
     """Compile the 14-row integrated profile, plus declared external edges.
 
     Link costs are per direction, per segment. framing is extra bytes per
-    record (two records/tick). coding includes any physical encoding factor.
+    record (two records/tick). Override grant_framing for a padded grant.
+    coding includes any physical encoding factor. adapter_ns includes the
+    worst adapter, propagation, alignment, validation delay and guard.
     Supply the previous scene for a live fade, keeping physical topology,
     ownership, FLEX directions and all external connections fixed.
     """
@@ -120,18 +164,15 @@ def compile_line(
         for k, m in masks.items()
     ):
         raise ValueError("invalid logical block")
-    if (
-        rate not in (48000, 96000, 192000)
-        or type(framing) is not int
-        or framing < 0
-        or not isfinite(coding)
-        or coding < 1
-        or not isfinite(capacity)
-        or capacity <= 0
-    ):
+    if len(masks) > 1:
+        margins = link_margins(
+            rate, capacity, coding, framing, grant_framing, adapter_ns
+        )
+        for record, remaining in margins.items():
+            if remaining < 0:
+                raise ValueError("link " + record + " deadline exceeded")
+    elif rate not in (48000, 96000, 192000):
         raise ValueError("invalid profile")
-    if len(masks) > 1 and (325 + 20 + 2 * framing) * 8 * rate * coding > capacity:
-        raise ValueError("link bandwidth exceeded")
     ins = {12 * u + i for u, m in masks.items() for i in range(12) if m >> i & 1}
     outs = {12 * u + i for u, m in masks.items() for i in range(12) if not (m >> i & 1)}
     returns = tuple(returns)
@@ -160,6 +201,8 @@ def compile_line(
             capacity=capacity,
             coding=coding,
             framing=framing,
+            grant_framing=grant_framing,
+            adapter_ns=adapter_ns,
         )
     graphs = {}
     roots = {f"net/{i}": "network" for i in range(72)}

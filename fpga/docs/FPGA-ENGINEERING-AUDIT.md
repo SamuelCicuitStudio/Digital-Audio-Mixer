@@ -362,3 +362,14 @@ The reviewed timing revision has 40 RTL files, 45 module declarations and 35 mod
 | Cost and portability | Review [the routed critical paths](../reports/audit/baseline-timing.json) independently of the [ABC depth and load study](ASIC-MIGRATION-STRATEGY.md). The core clock failed at baseline. Keep inferred memory collision behaviour, falling-edge transmit timing, synchronizer attributes and reset semantics under simulation and post-map checks. No production netlist equivalence result exists. |
 
 The 128 warnings above are from Verilator 5.020 in 1364-2001 mode. Its reserved-word handling required substituting the identifier `mailbox` only in disposable lint copies. The Yosys, Icarus and ISE builds use the original names. See [reproduction commands](ASIC-MIGRATION-STRATEGY.md#experiment). The inventory records static Python imports and filename extensions in the FPGA tree. It does not audit the unrelated mechanical toolchain.
+
+### B28
+
+**P1 · LINK admission · A record can arrive late even when the average rate fits**
+
+The [former compiler](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/2eeeb8eb830c9129f44cbc5a8ebb0dfb17774f01ef2fcf962ef0f75e1b1a8b79/fpga/reference_models/control.py#L133) accepted 614.4 Mbit/s raw at every sample rate. Audio takes 4,231.771 ns on that wire. The nominal record takes 2,600 ns and the [measured timing revision](../reports/audit/transport.json) permits only 1,072 ns extra. A late record can erase remote audio or invalidate the lease.
+
+- Check both receive windows and the average budget in the offline compiler.
+- [Compiler tests](../tests/regression/test_control.py) exercise a one-nanosecond step around each limiting record. Repeat [transport admission](../audit/transport.py) if lengths or clock phase change.
+- Effort S · Depends on B24 and the timing revision.
+- Resolved · Scope is the offline calculation. The on-device supervisor, physical adapter measurements and jitter margin remain open.
