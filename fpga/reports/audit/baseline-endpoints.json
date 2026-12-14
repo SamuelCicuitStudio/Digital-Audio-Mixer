@@ -1,0 +1,3687 @@
+{
+  "scope": "TRCE -e 1 -n 120000 -nodatasheet. Sum one worst setup slack per distinct endpoint name and site and PERIOD at reported ps precision. No external or unconstrained paths included. Histogram lower bounds in ps.",
+  "uncompressed_twx_sha256": "e73f6ec7e3e1fe56074320752e7d97476d67ae88c534203cf9c0d2f9cc5c480e",
+  "timing_reference_sha256": "1d75a15768ed59917069f8413bd7403a67ea6c4ccc491cf20dad249d63e02527",
+  "periods": {
+    "TS_core_clk": {
+      "endpoints": 62904,
+      "tns_ns": -79451.159,
+      "wns_ns": -3.517,
+      "route_majority": 62903,
+      "worst": {
+        "source": "group/map/units_0",
+        "destination": "group/to_a/Mram_history30_RAMB_D1",
+        "logic_ns": 1.807,
+        "route_ns": 9.598,
+        "levels": 7
+      },
+      "paths_in_error": 7270112,
+      "destinations": {
+        "group/to_a": {
+          "endpoints": 14751,
+          "tns_ns": -16364.69,
+          "wns_ns": -3.517,
+          "route_majority": 14751,
+          "worst": {
+            "source": "group/map/units_0",
+            "destination": "group/to_a/Mram_history30_RAMB_D1",
+            "logic_ns": 1.807,
+            "route_ns": 9.598,
+            "levels": 7
+          }
+        },
+        "group/to_b": {
+          "endpoints": 12887,
+          "tns_ns": -14358.811,
+          "wns_ns": -3.451,
+          "route_majority": 12887,
+          "worst": {
+            "source": "join_group_1",
+            "destination": "group/to_b/Mram_history176_RAMC_D1",
+            "logic_ns": 1.426,
+            "route_ns": 9.819,
+            "levels": 8
+          }
+        },
+        "network/queue": {
+          "endpoints": 4223,
+          "tns_ns": -12010.492,
+          "wns_ns": -3.49,
+          "route_majority": 4223,
+          "worst": {
+            "source": "join_group_1",
+            "destination": "network/queue/Mram_audio58_RAMA",
+            "logic_ns": 1.916,
+            "route_ns": 9.35,
+            "levels": 5
+          }
+        },
+        "network/tx": {
+          "endpoints": 4577,
+          "tns_ns": -7735.467,
+          "wns_ns": -2.96,
+          "route_majority": 4577,
+          "worst": {
+            "source": "join_group_1",
+            "destination": "network/tx/scan_108",
+            "logic_ns": 1.177,
+            "route_ns": 9.792,
+            "levels": 6
+          }
+        },
+        "network/send": {
+          "endpoints": 2837,
+          "tns_ns": -6487.708,
+          "wns_ns": -2.794,
+          "route_majority": 2837,
+          "worst": {
+            "source": "join_group_1",
+            "destination": "network/send/frame_2823",
+            "logic_ns": 1.145,
+            "route_ns": 9.795,
+            "levels": 6
+          }
+        },
+        "network/receive": {
+          "endpoints": 2462,
+          "tns_ns": -2483.594,
+          "wns_ns": -2.758,
+          "route_majority": 2462,
+          "worst": {
+            "source": "network/receive/pos_6",
+            "destination": "network/receive/frame_2244",
+            "logic_ns": 1.006,
+            "route_ns": 9.519,
+            "levels": 3
+          }
+        },
+        "mixer/lanes[].strip/controls": {
+          "endpoints": 2015,
+          "tns_ns": -2347.263,
+          "wns_ns": -3.02,
+          "route_majority": 2015,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters412_Narrowed",
+            "logic_ns": 2.439,
+            "route_ns": 8.464,
+            "levels": 9
+          }
+        },
+        "group/to_b/receiver": {
+          "endpoints": 2660,
+          "tns_ns": -2010.634,
+          "wns_ns": -2.607,
+          "route_majority": 2660,
+          "worst": {
+            "source": "group/to_b/receiver/locked",
+            "destination": "group/to_b/receiver/locked",
+            "logic_ns": 1.155,
+            "route_ns": 9.417,
+            "levels": 6
+          }
+        },
+        "group/to_b/sender": {
+          "endpoints": 2159,
+          "tns_ns": -1504.458,
+          "wns_ns": -2.512,
+          "route_majority": 2159,
+          "worst": {
+            "source": "join_group_1",
+            "destination": "group/to_b/sender/shifter_1782",
+            "logic_ns": 0.998,
+            "route_ns": 9.46,
+            "levels": 3
+          }
+        },
+        "group/to_a/sender": {
+          "endpoints": 1967,
+          "tns_ns": -1370.578,
+          "wns_ns": -1.749,
+          "route_majority": 1967,
+          "worst": {
+            "source": "join_group_1",
+            "destination": "group/to_a/sender/shifter_1779",
+            "logic_ns": 1.03,
+            "route_ns": 8.575,
+            "levels": 3
+          }
+        },
+        "controller/to_peer": {
+          "endpoints": 619,
+          "tns_ns": -935.433,
+          "wns_ns": -2.851,
+          "route_majority": 619,
+          "worst": {
+            "source": "have_adc",
+            "destination": "controller/to_peer/Mram_storage28_RAMA_D1",
+            "logic_ns": 0.861,
+            "route_ns": 10.118,
+            "levels": 1
+          }
+        },
+        "mixer/lanes[].strip/dynamics/measure": {
+          "endpoints": 398,
+          "tns_ns": -606.344,
+          "wns_ns": -2.936,
+          "route_majority": 398,
+          "worst": {
+            "source": "mixer/lanes[6].strip/controls/clear_state",
+            "destination": "mixer/lanes[6].strip/dynamics/measure/radicand_15",
+            "logic_ns": 0.757,
+            "route_ns": 10.272,
+            "levels": 2
+          }
+        },
+        "mixer": {
+          "endpoints": 1737,
+          "tns_ns": -602.955,
+          "wns_ns": -2.317,
+          "route_majority": 1737,
+          "worst": {
+            "source": "inputs_4",
+            "destination": "mixer/sources_109",
+            "logic_ns": 0.698,
+            "route_ns": 9.498,
+            "levels": 2
+          }
+        },
+        "mixer/lanes[].strip/eq/core": {
+          "endpoints": 977,
+          "tns_ns": -561.788,
+          "wns_ns": -2.984,
+          "route_majority": 977,
+          "worst": {
+            "source": "mixer/lanes[8].strip/controls/clear_state",
+            "destination": "mixer/lanes[8].strip/eq/core/ks_36",
+            "logic_ns": 1.053,
+            "route_ns": 9.693,
+            "levels": 3
+          }
+        },
+        "mixer/lanes[].strip/dynamics": {
+          "endpoints": 515,
+          "tns_ns": -502.171,
+          "wns_ns": -3.494,
+          "route_majority": 514,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/bank",
+            "destination": "mixer/lanes[1].strip/dynamics/Mmult_auto_source[23]_automatic_gain[16]_MuLt_77_OUT",
+            "logic_ns": 2.144,
+            "route_ns": 9.294,
+            "levels": 5
+          }
+        },
+        "mixer/matrix": {
+          "endpoints": 614,
+          "tns_ns": -411.182,
+          "wns_ns": -2.415,
+          "route_majority": 614,
+          "worst": {
+            "source": "mixer/phase_1",
+            "destination": "mixer/matrix/dest_5",
+            "logic_ns": 1.31,
+            "route_ns": 8.967,
+            "levels": 5
+          }
+        },
+        "group/election/a": {
+          "endpoints": 334,
+          "tns_ns": -229.778,
+          "wns_ns": -1.305,
+          "route_majority": 334,
+          "worst": {
+            "source": "group/lease/active_7",
+            "destination": "group/election/a/rx_crc_4",
+            "logic_ns": 1.503,
+            "route_ns": 7.806,
+            "levels": 4
+          }
+        },
+        "group/sync": {
+          "endpoints": 154,
+          "tns_ns": -203.729,
+          "wns_ns": -1.884,
+          "route_majority": 154,
+          "worst": {
+            "source": "now_5",
+            "destination": "group/sync/lease_12",
+            "logic_ns": 2.221,
+            "route_ns": 7.601,
+            "levels": 11
+          }
+        },
+        "group/election/b": {
+          "endpoints": 310,
+          "tns_ns": -188.116,
+          "wns_ns": -1.159,
+          "route_majority": 310,
+          "worst": {
+            "source": "group/election/phase_9",
+            "destination": "group/election/b/rx_crc_23",
+            "logic_ns": 0.989,
+            "route_ns": 8.116,
+            "levels": 4
+          }
+        },
+        "mixer/lanes[].strip": {
+          "endpoints": 295,
+          "tns_ns": -148.96,
+          "wns_ns": -2.745,
+          "route_majority": 295,
+          "worst": {
+            "source": "converters/rx_286",
+            "destination": "mixer/lanes[11].strip/Mmult_left[23]_trim[17]_MuLt_9_OUT",
+            "logic_ns": 3.722,
+            "route_ns": 7.174,
+            "levels": 1
+          }
+        },
+        "group/to_a/receiver": {
+          "endpoints": 397,
+          "tns_ns": -148.554,
+          "wns_ns": -3.415,
+          "route_majority": 397,
+          "worst": {
+            "source": "group/to_a/receiver/verifying",
+            "destination": "group/to_a/receiver/locked",
+            "logic_ns": 1.26,
+            "route_ns": 10.075,
+            "levels": 7
+          }
+        },
+        "mixer/lanes[].strip/eq": {
+          "endpoints": 383,
+          "tns_ns": -143.168,
+          "wns_ns": -2.14,
+          "route_majority": 383,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/clear_state",
+            "destination": "mixer/lanes[0].strip/eq/Mram_coeff_mem3",
+            "logic_ns": 1.116,
+            "route_ns": 8.984,
+            "levels": 1
+          }
+        },
+        "group/lease": {
+          "endpoints": 86,
+          "tns_ns": -93.873,
+          "wns_ns": -1.457,
+          "route_majority": 86,
+          "worst": {
+            "source": "now_0",
+            "destination": "group/lease/target_32",
+            "logic_ns": 2.341,
+            "route_ns": 7.13,
+            "levels": 11
+          }
+        },
+        "mixer/lanes[].strip/channel_l": {
+          "endpoints": 101,
+          "tns_ns": -49.874,
+          "wns_ns": -2.564,
+          "route_majority": 101,
+          "worst": {
+            "source": "mixer/phase_8",
+            "destination": "mixer/lanes[2].strip/channel_l/Mmult_combined[31]_GND_46_o_MuLt_8_OUT",
+            "logic_ns": 1.434,
+            "route_ns": 9.157,
+            "levels": 5
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters151": {
+          "endpoints": 24,
+          "tns_ns": -37.739,
+          "wns_ns": -2.601,
+          "route_majority": 24,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters151/DP",
+            "logic_ns": 2.439,
+            "route_ns": 7.88,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters261": {
+          "endpoints": 22,
+          "tns_ns": -37.164,
+          "wns_ns": -2.934,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters261/DP",
+            "logic_ns": 2.658,
+            "route_ns": 8.306,
+            "levels": 9
+          }
+        },
+        "group/election": {
+          "endpoints": 48,
+          "tns_ns": -37.147,
+          "wns_ns": -1.862,
+          "route_majority": 48,
+          "worst": {
+            "source": "group/lease/active_7",
+            "destination": "group/election/selected_0",
+            "logic_ns": 1.614,
+            "route_ns": 8.187,
+            "levels": 3
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters269": {
+          "endpoints": 24,
+          "tns_ns": -37.122,
+          "wns_ns": -2.639,
+          "route_majority": 24,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters269/DP",
+            "logic_ns": 2.439,
+            "route_ns": 8.086,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters260": {
+          "endpoints": 22,
+          "tns_ns": -36.924,
+          "wns_ns": -2.934,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters260/DP",
+            "logic_ns": 2.658,
+            "route_ns": 8.306,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters259": {
+          "endpoints": 22,
+          "tns_ns": -36.924,
+          "wns_ns": -2.934,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters259/DP",
+            "logic_ns": 2.658,
+            "route_ns": 8.306,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters258": {
+          "endpoints": 22,
+          "tns_ns": -36.924,
+          "wns_ns": -2.934,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters258/DP",
+            "logic_ns": 2.658,
+            "route_ns": 8.306,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters234": {
+          "endpoints": 24,
+          "tns_ns": -36.789,
+          "wns_ns": -2.964,
+          "route_majority": 24,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters234/DP",
+            "logic_ns": 2.658,
+            "route_ns": 8.334,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters198": {
+          "endpoints": 22,
+          "tns_ns": -36.706,
+          "wns_ns": -2.944,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters198/DP",
+            "logic_ns": 2.658,
+            "route_ns": 8.17,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters166": {
+          "endpoints": 22,
+          "tns_ns": -36.616,
+          "wns_ns": -2.936,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters166/DP",
+            "logic_ns": 2.658,
+            "route_ns": 8.308,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters204": {
+          "endpoints": 22,
+          "tns_ns": -36.502,
+          "wns_ns": -3.156,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters204/DP",
+            "logic_ns": 2.439,
+            "route_ns": 8.569,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters203": {
+          "endpoints": 22,
+          "tns_ns": -36.502,
+          "wns_ns": -3.156,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters203/DP",
+            "logic_ns": 2.439,
+            "route_ns": 8.569,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters202": {
+          "endpoints": 22,
+          "tns_ns": -36.502,
+          "wns_ns": -3.156,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters202/DP",
+            "logic_ns": 2.439,
+            "route_ns": 8.569,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters161": {
+          "endpoints": 24,
+          "tns_ns": -36.459,
+          "wns_ns": -2.358,
+          "route_majority": 24,
+          "worst": {
+            "source": "mixer/lanes[2].strip/controls/group_119",
+            "destination": "mixer/lanes[2].strip/controls/Mram_parameters161/DP",
+            "logic_ns": 2.294,
+            "route_ns": 8.121,
+            "levels": 7
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters205": {
+          "endpoints": 22,
+          "tns_ns": -36.458,
+          "wns_ns": -3.156,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters205/DP",
+            "logic_ns": 2.439,
+            "route_ns": 8.569,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters148": {
+          "endpoints": 24,
+          "tns_ns": -36.391,
+          "wns_ns": -2.73,
+          "route_majority": 24,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters148/DP",
+            "logic_ns": 2.439,
+            "route_ns": 8.004,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters197": {
+          "endpoints": 22,
+          "tns_ns": -36.382,
+          "wns_ns": -2.944,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters197/DP",
+            "logic_ns": 2.658,
+            "route_ns": 8.17,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters196": {
+          "endpoints": 22,
+          "tns_ns": -36.382,
+          "wns_ns": -2.944,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters196/DP",
+            "logic_ns": 2.658,
+            "route_ns": 8.17,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters195": {
+          "endpoints": 22,
+          "tns_ns": -36.382,
+          "wns_ns": -2.944,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters195/DP",
+            "logic_ns": 2.658,
+            "route_ns": 8.17,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters169": {
+          "endpoints": 22,
+          "tns_ns": -36.264,
+          "wns_ns": -2.877,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters169/DP",
+            "logic_ns": 2.658,
+            "route_ns": 8.101,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters168": {
+          "endpoints": 22,
+          "tns_ns": -36.264,
+          "wns_ns": -2.877,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters168/DP",
+            "logic_ns": 2.658,
+            "route_ns": 8.101,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters167": {
+          "endpoints": 22,
+          "tns_ns": -36.264,
+          "wns_ns": -2.877,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters167/DP",
+            "logic_ns": 2.658,
+            "route_ns": 8.101,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters237": {
+          "endpoints": 22,
+          "tns_ns": -36.196,
+          "wns_ns": -2.964,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters237/DP",
+            "logic_ns": 2.658,
+            "route_ns": 8.334,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters147": {
+          "endpoints": 24,
+          "tns_ns": -36.182,
+          "wns_ns": -2.73,
+          "route_majority": 24,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters147/DP",
+            "logic_ns": 2.439,
+            "route_ns": 8.004,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters264": {
+          "endpoints": 22,
+          "tns_ns": -36.136,
+          "wns_ns": -2.75,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters264/DP",
+            "logic_ns": 2.439,
+            "route_ns": 8.196,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters263": {
+          "endpoints": 22,
+          "tns_ns": -36.136,
+          "wns_ns": -2.75,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters263/DP",
+            "logic_ns": 2.439,
+            "route_ns": 8.196,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters262": {
+          "endpoints": 22,
+          "tns_ns": -36.136,
+          "wns_ns": -2.75,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters262/DP",
+            "logic_ns": 2.439,
+            "route_ns": 8.196,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters165": {
+          "endpoints": 22,
+          "tns_ns": -35.936,
+          "wns_ns": -2.936,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters165/DP",
+            "logic_ns": 2.658,
+            "route_ns": 8.308,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters164": {
+          "endpoints": 22,
+          "tns_ns": -35.936,
+          "wns_ns": -2.936,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters164/DP",
+            "logic_ns": 2.658,
+            "route_ns": 8.308,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters163": {
+          "endpoints": 22,
+          "tns_ns": -35.936,
+          "wns_ns": -2.936,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters163/DP",
+            "logic_ns": 2.658,
+            "route_ns": 8.308,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters170": {
+          "endpoints": 22,
+          "tns_ns": -35.828,
+          "wns_ns": -2.877,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters170/DP",
+            "logic_ns": 2.658,
+            "route_ns": 8.101,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters236": {
+          "endpoints": 24,
+          "tns_ns": -35.703,
+          "wns_ns": -2.964,
+          "route_majority": 24,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters236/DP",
+            "logic_ns": 2.658,
+            "route_ns": 8.334,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters200": {
+          "endpoints": 22,
+          "tns_ns": -35.532,
+          "wns_ns": -3.109,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters200/DP",
+            "logic_ns": 2.439,
+            "route_ns": 8.522,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters2": {
+          "endpoints": 22,
+          "tns_ns": -35.532,
+          "wns_ns": -3.109,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters2/DP",
+            "logic_ns": 2.439,
+            "route_ns": 8.522,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters199": {
+          "endpoints": 22,
+          "tns_ns": -35.532,
+          "wns_ns": -3.109,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters199/DP",
+            "logic_ns": 2.439,
+            "route_ns": 8.522,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters201": {
+          "endpoints": 22,
+          "tns_ns": -35.492,
+          "wns_ns": -3.109,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters201/DP",
+            "logic_ns": 2.439,
+            "route_ns": 8.522,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters265": {
+          "endpoints": 22,
+          "tns_ns": -35.488,
+          "wns_ns": -2.75,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters265/DP",
+            "logic_ns": 2.439,
+            "route_ns": 8.196,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters235": {
+          "endpoints": 22,
+          "tns_ns": -35.484,
+          "wns_ns": -2.964,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters235/DP",
+            "logic_ns": 2.658,
+            "route_ns": 8.334,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters182": {
+          "endpoints": 22,
+          "tns_ns": -35.302,
+          "wns_ns": -2.733,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters182/DP",
+            "logic_ns": 2.439,
+            "route_ns": 8.152,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters181": {
+          "endpoints": 22,
+          "tns_ns": -35.252,
+          "wns_ns": -2.733,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters181/DP",
+            "logic_ns": 2.439,
+            "route_ns": 8.152,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters180": {
+          "endpoints": 22,
+          "tns_ns": -35.252,
+          "wns_ns": -2.733,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters180/DP",
+            "logic_ns": 2.439,
+            "route_ns": 8.152,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters179": {
+          "endpoints": 22,
+          "tns_ns": -35.252,
+          "wns_ns": -2.733,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters179/DP",
+            "logic_ns": 2.439,
+            "route_ns": 8.152,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters152": {
+          "endpoints": 24,
+          "tns_ns": -35.179,
+          "wns_ns": -2.601,
+          "route_majority": 24,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters152/DP",
+            "logic_ns": 2.439,
+            "route_ns": 7.88,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters291": {
+          "endpoints": 22,
+          "tns_ns": -35.142,
+          "wns_ns": -2.6,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters291/DP",
+            "logic_ns": 2.439,
+            "route_ns": 7.874,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters290": {
+          "endpoints": 22,
+          "tns_ns": -35.142,
+          "wns_ns": -2.6,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters290/DP",
+            "logic_ns": 2.439,
+            "route_ns": 7.874,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters289": {
+          "endpoints": 22,
+          "tns_ns": -35.142,
+          "wns_ns": -2.6,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters289/DP",
+            "logic_ns": 2.439,
+            "route_ns": 7.874,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters149": {
+          "endpoints": 24,
+          "tns_ns": -35.087,
+          "wns_ns": -2.73,
+          "route_majority": 24,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters149/DP",
+            "logic_ns": 2.439,
+            "route_ns": 8.004,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters292": {
+          "endpoints": 22,
+          "tns_ns": -34.994,
+          "wns_ns": -2.6,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters292/DP",
+            "logic_ns": 2.439,
+            "route_ns": 7.874,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters216": {
+          "endpoints": 22,
+          "tns_ns": -34.916,
+          "wns_ns": -2.672,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters216/DP",
+            "logic_ns": 2.439,
+            "route_ns": 8.095,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters215": {
+          "endpoints": 22,
+          "tns_ns": -34.916,
+          "wns_ns": -2.672,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters215/DP",
+            "logic_ns": 2.439,
+            "route_ns": 8.095,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters214": {
+          "endpoints": 22,
+          "tns_ns": -34.916,
+          "wns_ns": -2.672,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters214/DP",
+            "logic_ns": 2.439,
+            "route_ns": 8.095,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters162": {
+          "endpoints": 24,
+          "tns_ns": -34.704,
+          "wns_ns": -2.358,
+          "route_majority": 24,
+          "worst": {
+            "source": "mixer/lanes[2].strip/controls/group_119",
+            "destination": "mixer/lanes[2].strip/controls/Mram_parameters162/DP",
+            "logic_ns": 2.294,
+            "route_ns": 8.121,
+            "levels": 7
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters240": {
+          "endpoints": 22,
+          "tns_ns": -34.694,
+          "wns_ns": -2.692,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters240/DP",
+            "logic_ns": 2.658,
+            "route_ns": 8.064,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters239": {
+          "endpoints": 22,
+          "tns_ns": -34.694,
+          "wns_ns": -2.692,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters239/DP",
+            "logic_ns": 2.658,
+            "route_ns": 8.064,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters238": {
+          "endpoints": 22,
+          "tns_ns": -34.694,
+          "wns_ns": -2.692,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters238/DP",
+            "logic_ns": 2.658,
+            "route_ns": 8.064,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters51": {
+          "endpoints": 22,
+          "tns_ns": -34.634,
+          "wns_ns": -2.602,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters51/DP",
+            "logic_ns": 2.439,
+            "route_ns": 8.023,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters50": {
+          "endpoints": 22,
+          "tns_ns": -34.632,
+          "wns_ns": -2.602,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters50/SP",
+            "logic_ns": 2.439,
+            "route_ns": 8.023,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters5": {
+          "endpoints": 22,
+          "tns_ns": -34.632,
+          "wns_ns": -2.602,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters5/DP",
+            "logic_ns": 2.439,
+            "route_ns": 8.023,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters268": {
+          "endpoints": 24,
+          "tns_ns": -34.6,
+          "wns_ns": -2.639,
+          "route_majority": 24,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters268/DP",
+            "logic_ns": 2.439,
+            "route_ns": 8.086,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters213": {
+          "endpoints": 22,
+          "tns_ns": -34.572,
+          "wns_ns": -3.384,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters213/DP",
+            "logic_ns": 2.439,
+            "route_ns": 8.8,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters257": {
+          "endpoints": 22,
+          "tns_ns": -34.438,
+          "wns_ns": -2.692,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters257/DP",
+            "logic_ns": 2.658,
+            "route_ns": 8.064,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters208": {
+          "endpoints": 22,
+          "tns_ns": -34.256,
+          "wns_ns": -2.45,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters208/DP",
+            "logic_ns": 2.439,
+            "route_ns": 7.872,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters207": {
+          "endpoints": 22,
+          "tns_ns": -34.256,
+          "wns_ns": -2.45,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters207/DP",
+            "logic_ns": 2.439,
+            "route_ns": 7.872,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters206": {
+          "endpoints": 22,
+          "tns_ns": -34.256,
+          "wns_ns": -2.45,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters206/DP",
+            "logic_ns": 2.439,
+            "route_ns": 7.872,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters212": {
+          "endpoints": 22,
+          "tns_ns": -34.222,
+          "wns_ns": -3.384,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters212/DP",
+            "logic_ns": 2.439,
+            "route_ns": 8.8,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters211": {
+          "endpoints": 22,
+          "tns_ns": -34.222,
+          "wns_ns": -3.384,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters211/DP",
+            "logic_ns": 2.439,
+            "route_ns": 8.8,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters210": {
+          "endpoints": 22,
+          "tns_ns": -34.222,
+          "wns_ns": -3.384,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters210/DP",
+            "logic_ns": 2.439,
+            "route_ns": 8.8,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters209": {
+          "endpoints": 22,
+          "tns_ns": -34.178,
+          "wns_ns": -2.45,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters209/DP",
+            "logic_ns": 2.439,
+            "route_ns": 7.872,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters158": {
+          "endpoints": 24,
+          "tns_ns": -34.147,
+          "wns_ns": -2.458,
+          "route_majority": 24,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters158/DP",
+            "logic_ns": 2.439,
+            "route_ns": 7.734,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters225": {
+          "endpoints": 22,
+          "tns_ns": -34.14,
+          "wns_ns": -2.672,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters225/DP",
+            "logic_ns": 2.439,
+            "route_ns": 8.095,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters193": {
+          "endpoints": 22,
+          "tns_ns": -34.054,
+          "wns_ns": -2.865,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters193/DP",
+            "logic_ns": 2.439,
+            "route_ns": 8.281,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters184": {
+          "endpoints": 22,
+          "tns_ns": -34.054,
+          "wns_ns": -2.865,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters184/DP",
+            "logic_ns": 2.439,
+            "route_ns": 8.281,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters183": {
+          "endpoints": 22,
+          "tns_ns": -34.054,
+          "wns_ns": -2.865,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters183/DP",
+            "logic_ns": 2.439,
+            "route_ns": 8.281,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters266": {
+          "endpoints": 23,
+          "tns_ns": -34.025,
+          "wns_ns": -2.639,
+          "route_majority": 23,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters266/DP",
+            "logic_ns": 2.439,
+            "route_ns": 8.086,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters267": {
+          "endpoints": 22,
+          "tns_ns": -33.966,
+          "wns_ns": -2.639,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters267/DP",
+            "logic_ns": 2.439,
+            "route_ns": 8.086,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters153": {
+          "endpoints": 22,
+          "tns_ns": -33.892,
+          "wns_ns": -2.601,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters153/DP",
+            "logic_ns": 2.439,
+            "route_ns": 7.88,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters154": {
+          "endpoints": 22,
+          "tns_ns": -33.882,
+          "wns_ns": -2.601,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters154/DP",
+            "logic_ns": 2.439,
+            "route_ns": 7.88,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters150": {
+          "endpoints": 24,
+          "tns_ns": -33.798,
+          "wns_ns": -2.73,
+          "route_majority": 24,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters150/DP",
+            "logic_ns": 2.439,
+            "route_ns": 8.004,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters194": {
+          "endpoints": 22,
+          "tns_ns": -33.784,
+          "wns_ns": -2.865,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters194/DP",
+            "logic_ns": 2.439,
+            "route_ns": 8.281,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters295": {
+          "endpoints": 22,
+          "tns_ns": -33.634,
+          "wns_ns": -2.854,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters295/DP",
+            "logic_ns": 2.658,
+            "route_ns": 8.224,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters294": {
+          "endpoints": 22,
+          "tns_ns": -33.634,
+          "wns_ns": -2.854,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters294/DP",
+            "logic_ns": 2.658,
+            "route_ns": 8.224,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters293": {
+          "endpoints": 22,
+          "tns_ns": -33.634,
+          "wns_ns": -2.854,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters293/DP",
+            "logic_ns": 2.658,
+            "route_ns": 8.224,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters140": {
+          "endpoints": 24,
+          "tns_ns": -33.601,
+          "wns_ns": -2.182,
+          "route_majority": 24,
+          "worst": {
+            "source": "mixer/lanes[2].strip/controls/group_119",
+            "destination": "mixer/lanes[2].strip/controls/Mram_parameters140/DP",
+            "logic_ns": 2.294,
+            "route_ns": 8.02,
+            "levels": 7
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters157": {
+          "endpoints": 22,
+          "tns_ns": -33.542,
+          "wns_ns": -2.458,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters157/DP",
+            "logic_ns": 2.439,
+            "route_ns": 7.734,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters156": {
+          "endpoints": 22,
+          "tns_ns": -33.542,
+          "wns_ns": -2.458,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters156/DP",
+            "logic_ns": 2.439,
+            "route_ns": 7.734,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters155": {
+          "endpoints": 22,
+          "tns_ns": -33.542,
+          "wns_ns": -2.458,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters155/DP",
+            "logic_ns": 2.439,
+            "route_ns": 7.734,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters229": {
+          "endpoints": 22,
+          "tns_ns": -33.412,
+          "wns_ns": -2.559,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters229/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.931,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters86": {
+          "endpoints": 22,
+          "tns_ns": -33.342,
+          "wns_ns": -2.557,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters86/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.929,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters85": {
+          "endpoints": 22,
+          "tns_ns": -33.342,
+          "wns_ns": -2.557,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters85/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.929,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters84": {
+          "endpoints": 22,
+          "tns_ns": -33.342,
+          "wns_ns": -2.557,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters84/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.929,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters160": {
+          "endpoints": 22,
+          "tns_ns": -33.34,
+          "wns_ns": -2.358,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[2].strip/controls/group_119",
+            "destination": "mixer/lanes[2].strip/controls/Mram_parameters160/DP",
+            "logic_ns": 2.294,
+            "route_ns": 8.121,
+            "levels": 7
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters159": {
+          "endpoints": 22,
+          "tns_ns": -33.34,
+          "wns_ns": -2.358,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[2].strip/controls/group_119",
+            "destination": "mixer/lanes[2].strip/controls/Mram_parameters159/DP",
+            "logic_ns": 2.294,
+            "route_ns": 8.121,
+            "levels": 7
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters87": {
+          "endpoints": 22,
+          "tns_ns": -33.308,
+          "wns_ns": -2.557,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters87/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.929,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters228": {
+          "endpoints": 22,
+          "tns_ns": -33.224,
+          "wns_ns": -2.559,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters228/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.931,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters227": {
+          "endpoints": 22,
+          "tns_ns": -33.224,
+          "wns_ns": -2.559,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters227/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.931,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters226": {
+          "endpoints": 22,
+          "tns_ns": -33.224,
+          "wns_ns": -2.559,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters226/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.931,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters132": {
+          "endpoints": 24,
+          "tns_ns": -33.215,
+          "wns_ns": -2.182,
+          "route_majority": 24,
+          "worst": {
+            "source": "mixer/lanes[2].strip/controls/group_119",
+            "destination": "mixer/lanes[2].strip/controls/Mram_parameters132/DP",
+            "logic_ns": 2.294,
+            "route_ns": 8.018,
+            "levels": 7
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters303": {
+          "endpoints": 22,
+          "tns_ns": -33.188,
+          "wns_ns": -2.846,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters303/DP",
+            "logic_ns": 2.658,
+            "route_ns": 8.216,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters232": {
+          "endpoints": 22,
+          "tns_ns": -33.13,
+          "wns_ns": -2.781,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters232/DP",
+            "logic_ns": 2.658,
+            "route_ns": 8.153,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters231": {
+          "endpoints": 22,
+          "tns_ns": -33.13,
+          "wns_ns": -2.781,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters231/DP",
+            "logic_ns": 2.658,
+            "route_ns": 8.153,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters230": {
+          "endpoints": 22,
+          "tns_ns": -33.13,
+          "wns_ns": -2.781,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters230/DP",
+            "logic_ns": 2.658,
+            "route_ns": 8.153,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters55": {
+          "endpoints": 22,
+          "tns_ns": -33.038,
+          "wns_ns": -2.433,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters55/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.805,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters328": {
+          "endpoints": 20,
+          "tns_ns": -32.998,
+          "wns_ns": -2.503,
+          "route_majority": 20,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters328/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.872,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters54": {
+          "endpoints": 22,
+          "tns_ns": -32.998,
+          "wns_ns": -2.433,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters54/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.805,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters53": {
+          "endpoints": 22,
+          "tns_ns": -32.998,
+          "wns_ns": -2.433,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters53/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.805,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters52": {
+          "endpoints": 22,
+          "tns_ns": -32.998,
+          "wns_ns": -2.433,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters52/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.805,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters79": {
+          "endpoints": 22,
+          "tns_ns": -32.978,
+          "wns_ns": -2.851,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters79/DP",
+            "logic_ns": 2.658,
+            "route_ns": 8.074,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters296": {
+          "endpoints": 22,
+          "tns_ns": -32.974,
+          "wns_ns": -2.854,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters296/DP",
+            "logic_ns": 2.658,
+            "route_ns": 8.224,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters141": {
+          "endpoints": 24,
+          "tns_ns": -32.922,
+          "wns_ns": -2.182,
+          "route_majority": 24,
+          "worst": {
+            "source": "mixer/lanes[2].strip/controls/group_119",
+            "destination": "mixer/lanes[2].strip/controls/Mram_parameters141/DP",
+            "logic_ns": 2.294,
+            "route_ns": 8.02,
+            "levels": 7
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters173": {
+          "endpoints": 22,
+          "tns_ns": -32.858,
+          "wns_ns": -2.373,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[2].strip/controls/group_119",
+            "destination": "mixer/lanes[2].strip/controls/Mram_parameters173/DP",
+            "logic_ns": 2.294,
+            "route_ns": 8.137,
+            "levels": 7
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters172": {
+          "endpoints": 22,
+          "tns_ns": -32.858,
+          "wns_ns": -2.373,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[2].strip/controls/group_119",
+            "destination": "mixer/lanes[2].strip/controls/Mram_parameters172/DP",
+            "logic_ns": 2.294,
+            "route_ns": 8.137,
+            "levels": 7
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters171": {
+          "endpoints": 22,
+          "tns_ns": -32.858,
+          "wns_ns": -2.373,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[2].strip/controls/group_119",
+            "destination": "mixer/lanes[2].strip/controls/Mram_parameters171/DP",
+            "logic_ns": 2.294,
+            "route_ns": 8.137,
+            "levels": 7
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters142": {
+          "endpoints": 24,
+          "tns_ns": -32.858,
+          "wns_ns": -2.182,
+          "route_majority": 24,
+          "worst": {
+            "source": "mixer/lanes[2].strip/controls/group_119",
+            "destination": "mixer/lanes[2].strip/controls/Mram_parameters142/DP",
+            "logic_ns": 2.294,
+            "route_ns": 8.02,
+            "levels": 7
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters324": {
+          "endpoints": 22,
+          "tns_ns": -32.834,
+          "wns_ns": -2.442,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[8].strip/controls/group_103",
+            "destination": "mixer/lanes[8].strip/controls/Mram_parameters324/DP",
+            "logic_ns": 2.491,
+            "route_ns": 8.024,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters327": {
+          "endpoints": 20,
+          "tns_ns": -32.824,
+          "wns_ns": -2.503,
+          "route_majority": 20,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters327/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.872,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters326": {
+          "endpoints": 20,
+          "tns_ns": -32.824,
+          "wns_ns": -2.503,
+          "route_majority": 20,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters326/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.872,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters325": {
+          "endpoints": 20,
+          "tns_ns": -32.824,
+          "wns_ns": -2.503,
+          "route_majority": 20,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters325/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.872,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters302": {
+          "endpoints": 22,
+          "tns_ns": -32.822,
+          "wns_ns": -2.846,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters302/DP",
+            "logic_ns": 2.658,
+            "route_ns": 8.216,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters301": {
+          "endpoints": 22,
+          "tns_ns": -32.822,
+          "wns_ns": -2.846,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters301/DP",
+            "logic_ns": 2.658,
+            "route_ns": 8.216,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters300": {
+          "endpoints": 22,
+          "tns_ns": -32.822,
+          "wns_ns": -2.846,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters300/DP",
+            "logic_ns": 2.658,
+            "route_ns": 8.216,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters139": {
+          "endpoints": 24,
+          "tns_ns": -32.756,
+          "wns_ns": -2.182,
+          "route_majority": 24,
+          "worst": {
+            "source": "mixer/lanes[2].strip/controls/group_119",
+            "destination": "mixer/lanes[2].strip/controls/Mram_parameters139/DP",
+            "logic_ns": 2.294,
+            "route_ns": 8.02,
+            "levels": 7
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters233": {
+          "endpoints": 22,
+          "tns_ns": -32.748,
+          "wns_ns": -2.781,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters233/DP",
+            "logic_ns": 2.658,
+            "route_ns": 8.153,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters174": {
+          "endpoints": 22,
+          "tns_ns": -32.674,
+          "wns_ns": -2.373,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[2].strip/controls/group_119",
+            "destination": "mixer/lanes[2].strip/controls/Mram_parameters174/DP",
+            "logic_ns": 2.294,
+            "route_ns": 8.137,
+            "levels": 7
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters134": {
+          "endpoints": 24,
+          "tns_ns": -32.662,
+          "wns_ns": -2.182,
+          "route_majority": 24,
+          "worst": {
+            "source": "mixer/lanes[2].strip/controls/group_119",
+            "destination": "mixer/lanes[2].strip/controls/Mram_parameters134/DP",
+            "logic_ns": 2.294,
+            "route_ns": 8.018,
+            "levels": 7
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters357": {
+          "endpoints": 20,
+          "tns_ns": -32.584,
+          "wns_ns": -2.075,
+          "route_majority": 20,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters357/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.358,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters306": {
+          "endpoints": 20,
+          "tns_ns": -32.444,
+          "wns_ns": -2.841,
+          "route_majority": 20,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters306/DP",
+            "logic_ns": 2.658,
+            "route_ns": 8.21,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters305": {
+          "endpoints": 20,
+          "tns_ns": -32.444,
+          "wns_ns": -2.841,
+          "route_majority": 20,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters305/DP",
+            "logic_ns": 2.658,
+            "route_ns": 8.21,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters304": {
+          "endpoints": 20,
+          "tns_ns": -32.444,
+          "wns_ns": -2.841,
+          "route_majority": 20,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters304/DP",
+            "logic_ns": 2.658,
+            "route_ns": 8.21,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters78": {
+          "endpoints": 22,
+          "tns_ns": -32.412,
+          "wns_ns": -2.851,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters78/DP",
+            "logic_ns": 2.658,
+            "route_ns": 8.074,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters77": {
+          "endpoints": 22,
+          "tns_ns": -32.412,
+          "wns_ns": -2.851,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters77/DP",
+            "logic_ns": 2.658,
+            "route_ns": 8.074,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters76": {
+          "endpoints": 22,
+          "tns_ns": -32.412,
+          "wns_ns": -2.851,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters76/DP",
+            "logic_ns": 2.658,
+            "route_ns": 8.074,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters273": {
+          "endpoints": 20,
+          "tns_ns": -32.304,
+          "wns_ns": -2.572,
+          "route_majority": 20,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters273/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.944,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters133": {
+          "endpoints": 24,
+          "tns_ns": -32.262,
+          "wns_ns": -2.182,
+          "route_majority": 24,
+          "worst": {
+            "source": "mixer/lanes[2].strip/controls/group_119",
+            "destination": "mixer/lanes[2].strip/controls/Mram_parameters133/DP",
+            "logic_ns": 2.294,
+            "route_ns": 8.018,
+            "levels": 7
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters272": {
+          "endpoints": 20,
+          "tns_ns": -32.226,
+          "wns_ns": -2.572,
+          "route_majority": 20,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters272/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.944,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters271": {
+          "endpoints": 20,
+          "tns_ns": -32.226,
+          "wns_ns": -2.572,
+          "route_majority": 20,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters271/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.944,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters270": {
+          "endpoints": 20,
+          "tns_ns": -32.226,
+          "wns_ns": -2.572,
+          "route_majority": 20,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters270/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.944,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters45": {
+          "endpoints": 22,
+          "tns_ns": -32.192,
+          "wns_ns": -2.252,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters45/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.474,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters323": {
+          "endpoints": 22,
+          "tns_ns": -32.17,
+          "wns_ns": -2.442,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[8].strip/controls/group_103",
+            "destination": "mixer/lanes[8].strip/controls/Mram_parameters323/DP",
+            "logic_ns": 2.491,
+            "route_ns": 8.024,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters322": {
+          "endpoints": 22,
+          "tns_ns": -32.17,
+          "wns_ns": -2.442,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[8].strip/controls/group_103",
+            "destination": "mixer/lanes[8].strip/controls/Mram_parameters322/DP",
+            "logic_ns": 2.491,
+            "route_ns": 8.024,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters321": {
+          "endpoints": 22,
+          "tns_ns": -32.17,
+          "wns_ns": -2.442,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[8].strip/controls/group_103",
+            "destination": "mixer/lanes[8].strip/controls/Mram_parameters321/DP",
+            "logic_ns": 2.491,
+            "route_ns": 8.024,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters110": {
+          "endpoints": 22,
+          "tns_ns": -32.15,
+          "wns_ns": -1.922,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[3].strip/controls/group_103",
+            "destination": "mixer/lanes[3].strip/controls/Mram_parameters110/DP",
+            "logic_ns": 2.596,
+            "route_ns": 7.191,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters3": {
+          "endpoints": 22,
+          "tns_ns": -32.088,
+          "wns_ns": -2.172,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[2].strip/controls/group_119",
+            "destination": "mixer/lanes[2].strip/controls/Mram_parameters3/DP",
+            "logic_ns": 2.294,
+            "route_ns": 8.021,
+            "levels": 7
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters299": {
+          "endpoints": 22,
+          "tns_ns": -32.056,
+          "wns_ns": -2.172,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[2].strip/controls/group_119",
+            "destination": "mixer/lanes[2].strip/controls/Mram_parameters299/DP",
+            "logic_ns": 2.294,
+            "route_ns": 8.021,
+            "levels": 7
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters298": {
+          "endpoints": 22,
+          "tns_ns": -32.056,
+          "wns_ns": -2.172,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[2].strip/controls/group_119",
+            "destination": "mixer/lanes[2].strip/controls/Mram_parameters298/DP",
+            "logic_ns": 2.294,
+            "route_ns": 8.021,
+            "levels": 7
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters297": {
+          "endpoints": 22,
+          "tns_ns": -32.056,
+          "wns_ns": -2.172,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[2].strip/controls/group_119",
+            "destination": "mixer/lanes[2].strip/controls/Mram_parameters297/DP",
+            "logic_ns": 2.294,
+            "route_ns": 8.021,
+            "levels": 7
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters307": {
+          "endpoints": 20,
+          "tns_ns": -32.034,
+          "wns_ns": -2.841,
+          "route_majority": 20,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters307/DP",
+            "logic_ns": 2.658,
+            "route_ns": 8.21,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters131": {
+          "endpoints": 24,
+          "tns_ns": -32.023,
+          "wns_ns": -2.182,
+          "route_majority": 24,
+          "worst": {
+            "source": "mixer/lanes[2].strip/controls/group_119",
+            "destination": "mixer/lanes[2].strip/controls/Mram_parameters131/DP",
+            "logic_ns": 2.294,
+            "route_ns": 8.018,
+            "levels": 7
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters82": {
+          "endpoints": 23,
+          "tns_ns": -31.963,
+          "wns_ns": -2.27,
+          "route_majority": 23,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters82/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.64,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters44": {
+          "endpoints": 22,
+          "tns_ns": -31.952,
+          "wns_ns": -2.252,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters44/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.474,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters43": {
+          "endpoints": 22,
+          "tns_ns": -31.952,
+          "wns_ns": -2.252,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters43/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.474,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters42": {
+          "endpoints": 22,
+          "tns_ns": -31.952,
+          "wns_ns": -2.252,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters42/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.474,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters81": {
+          "endpoints": 23,
+          "tns_ns": -31.945,
+          "wns_ns": -2.27,
+          "route_majority": 23,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters81/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.64,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters129": {
+          "endpoints": 22,
+          "tns_ns": -31.944,
+          "wns_ns": -2.201,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters129/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.337,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters112": {
+          "endpoints": 22,
+          "tns_ns": -31.944,
+          "wns_ns": -2.201,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters112/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.337,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters111": {
+          "endpoints": 22,
+          "tns_ns": -31.944,
+          "wns_ns": -2.201,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters111/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.337,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters80": {
+          "endpoints": 22,
+          "tns_ns": -31.902,
+          "wns_ns": -2.27,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters80/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.64,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters178": {
+          "endpoints": 23,
+          "tns_ns": -31.754,
+          "wns_ns": -2.58,
+          "route_majority": 23,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters178/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.954,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters48": {
+          "endpoints": 22,
+          "tns_ns": -31.698,
+          "wns_ns": -2.367,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters48/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.59,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters47": {
+          "endpoints": 22,
+          "tns_ns": -31.698,
+          "wns_ns": -2.367,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters47/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.59,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters46": {
+          "endpoints": 22,
+          "tns_ns": -31.698,
+          "wns_ns": -2.367,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters46/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.59,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters143": {
+          "endpoints": 24,
+          "tns_ns": -31.525,
+          "wns_ns": -2.336,
+          "route_majority": 24,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters143/DP",
+            "logic_ns": 2.439,
+            "route_ns": 7.61,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters177": {
+          "endpoints": 22,
+          "tns_ns": -31.482,
+          "wns_ns": -2.58,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters177/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.954,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters176": {
+          "endpoints": 22,
+          "tns_ns": -31.482,
+          "wns_ns": -2.58,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters176/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.954,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters175": {
+          "endpoints": 22,
+          "tns_ns": -31.482,
+          "wns_ns": -2.58,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters175/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.954,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters83": {
+          "endpoints": 22,
+          "tns_ns": -31.468,
+          "wns_ns": -2.27,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters83/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.64,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters98": {
+          "endpoints": 20,
+          "tns_ns": -31.464,
+          "wns_ns": -2.298,
+          "route_majority": 20,
+          "worst": {
+            "source": "mixer/lanes[2].strip/controls/group_119",
+            "destination": "mixer/lanes[2].strip/controls/Mram_parameters98/DP",
+            "logic_ns": 2.294,
+            "route_ns": 8.134,
+            "levels": 7
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters97": {
+          "endpoints": 20,
+          "tns_ns": -31.464,
+          "wns_ns": -2.298,
+          "route_majority": 20,
+          "worst": {
+            "source": "mixer/lanes[2].strip/controls/group_119",
+            "destination": "mixer/lanes[2].strip/controls/Mram_parameters97/DP",
+            "logic_ns": 2.294,
+            "route_ns": 8.134,
+            "levels": 7
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters88": {
+          "endpoints": 20,
+          "tns_ns": -31.464,
+          "wns_ns": -2.298,
+          "route_majority": 20,
+          "worst": {
+            "source": "mixer/lanes[2].strip/controls/group_119",
+            "destination": "mixer/lanes[2].strip/controls/Mram_parameters88/DP",
+            "logic_ns": 2.294,
+            "route_ns": 8.134,
+            "levels": 7
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters49": {
+          "endpoints": 22,
+          "tns_ns": -31.24,
+          "wns_ns": -2.367,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters49/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.59,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters99": {
+          "endpoints": 20,
+          "tns_ns": -31.138,
+          "wns_ns": -2.298,
+          "route_majority": 20,
+          "worst": {
+            "source": "mixer/lanes[2].strip/controls/group_119",
+            "destination": "mixer/lanes[2].strip/controls/Mram_parameters99/DP",
+            "logic_ns": 2.294,
+            "route_ns": 8.134,
+            "levels": 7
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters109": {
+          "endpoints": 22,
+          "tns_ns": -31.092,
+          "wns_ns": -1.915,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters109/DP",
+            "logic_ns": 2.439,
+            "route_ns": 7.174,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters108": {
+          "endpoints": 22,
+          "tns_ns": -31.092,
+          "wns_ns": -1.915,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters108/DP",
+            "logic_ns": 2.439,
+            "route_ns": 7.174,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters107": {
+          "endpoints": 22,
+          "tns_ns": -31.092,
+          "wns_ns": -1.915,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters107/DP",
+            "logic_ns": 2.439,
+            "route_ns": 7.174,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters145": {
+          "endpoints": 22,
+          "tns_ns": -31.084,
+          "wns_ns": -2.336,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters145/DP",
+            "logic_ns": 2.439,
+            "route_ns": 7.61,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters144": {
+          "endpoints": 22,
+          "tns_ns": -31.084,
+          "wns_ns": -2.336,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters144/DP",
+            "logic_ns": 2.439,
+            "route_ns": 7.61,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters130": {
+          "endpoints": 22,
+          "tns_ns": -31.076,
+          "wns_ns": -2.201,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters130/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.337,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters364": {
+          "endpoints": 20,
+          "tns_ns": -31.048,
+          "wns_ns": -2.156,
+          "route_majority": 20,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters364/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.291,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters146": {
+          "endpoints": 22,
+          "tns_ns": -30.988,
+          "wns_ns": -2.336,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[1].strip/controls/group_100",
+            "destination": "mixer/lanes[1].strip/controls/Mram_parameters146/DP",
+            "logic_ns": 2.439,
+            "route_ns": 7.61,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters356": {
+          "endpoints": 20,
+          "tns_ns": -30.986,
+          "wns_ns": -2.075,
+          "route_majority": 20,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters356/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.358,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters355": {
+          "endpoints": 20,
+          "tns_ns": -30.986,
+          "wns_ns": -2.075,
+          "route_majority": 20,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters355/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.358,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters354": {
+          "endpoints": 20,
+          "tns_ns": -30.986,
+          "wns_ns": -2.075,
+          "route_majority": 20,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters354/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.358,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters36": {
+          "endpoints": 20,
+          "tns_ns": -30.778,
+          "wns_ns": -2.311,
+          "route_majority": 20,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters36/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.447,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters359": {
+          "endpoints": 20,
+          "tns_ns": -30.778,
+          "wns_ns": -2.311,
+          "route_majority": 20,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters359/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.447,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters358": {
+          "endpoints": 20,
+          "tns_ns": -30.778,
+          "wns_ns": -2.311,
+          "route_majority": 20,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters358/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.447,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters35": {
+          "endpoints": 20,
+          "tns_ns": -30.758,
+          "wns_ns": -2.382,
+          "route_majority": 20,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters35/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.751,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters34": {
+          "endpoints": 20,
+          "tns_ns": -30.758,
+          "wns_ns": -2.382,
+          "route_majority": 20,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters34/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.751,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters336": {
+          "endpoints": 20,
+          "tns_ns": -30.758,
+          "wns_ns": -2.382,
+          "route_majority": 20,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters336/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.751,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters370": {
+          "endpoints": 20,
+          "tns_ns": -30.724,
+          "wns_ns": -2.872,
+          "route_majority": 20,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters370/DP",
+            "logic_ns": 2.658,
+            "route_ns": 8.094,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters37": {
+          "endpoints": 20,
+          "tns_ns": -30.724,
+          "wns_ns": -2.872,
+          "route_majority": 20,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters37/DP",
+            "logic_ns": 2.658,
+            "route_ns": 8.094,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters369": {
+          "endpoints": 20,
+          "tns_ns": -30.724,
+          "wns_ns": -2.872,
+          "route_majority": 20,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters369/DP",
+            "logic_ns": 2.658,
+            "route_ns": 8.094,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters136": {
+          "endpoints": 22,
+          "tns_ns": -30.715,
+          "wns_ns": -2.3,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[2].strip/controls/group_119",
+            "destination": "mixer/lanes[2].strip/controls/Mram_parameters136/DP",
+            "logic_ns": 2.294,
+            "route_ns": 8.138,
+            "levels": 7
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters330": {
+          "endpoints": 20,
+          "tns_ns": -30.616,
+          "wns_ns": -2.177,
+          "route_majority": 20,
+          "worst": {
+            "source": "mixer/lanes[2].strip/controls/group_119",
+            "destination": "mixer/lanes[2].strip/controls/Mram_parameters330/DP",
+            "logic_ns": 2.294,
+            "route_ns": 8.026,
+            "levels": 7
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters33": {
+          "endpoints": 20,
+          "tns_ns": -30.616,
+          "wns_ns": -2.177,
+          "route_majority": 20,
+          "worst": {
+            "source": "mixer/lanes[2].strip/controls/group_119",
+            "destination": "mixer/lanes[2].strip/controls/Mram_parameters33/DP",
+            "logic_ns": 2.294,
+            "route_ns": 8.026,
+            "levels": 7
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters329": {
+          "endpoints": 20,
+          "tns_ns": -30.616,
+          "wns_ns": -2.177,
+          "route_majority": 20,
+          "worst": {
+            "source": "mixer/lanes[2].strip/controls/group_119",
+            "destination": "mixer/lanes[2].strip/controls/Mram_parameters329/DP",
+            "logic_ns": 2.294,
+            "route_ns": 8.026,
+            "levels": 7
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters363": {
+          "endpoints": 20,
+          "tns_ns": -30.414,
+          "wns_ns": -2.156,
+          "route_majority": 20,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters363/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.291,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters362": {
+          "endpoints": 20,
+          "tns_ns": -30.414,
+          "wns_ns": -2.156,
+          "route_majority": 20,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters362/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.291,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters361": {
+          "endpoints": 20,
+          "tns_ns": -30.414,
+          "wns_ns": -2.156,
+          "route_majority": 20,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters361/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.291,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters353": {
+          "endpoints": 20,
+          "tns_ns": -30.392,
+          "wns_ns": -2.382,
+          "route_majority": 20,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters353/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.751,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters41": {
+          "endpoints": 22,
+          "tns_ns": -30.302,
+          "wns_ns": -2.407,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[2].strip/controls/group_119",
+            "destination": "mixer/lanes[2].strip/controls/Mram_parameters41/DP",
+            "logic_ns": 2.294,
+            "route_ns": 8.242,
+            "levels": 7
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters40": {
+          "endpoints": 22,
+          "tns_ns": -30.074,
+          "wns_ns": -2.407,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[2].strip/controls/group_119",
+            "destination": "mixer/lanes[2].strip/controls/Mram_parameters40/DP",
+            "logic_ns": 2.294,
+            "route_ns": 8.242,
+            "levels": 7
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters4": {
+          "endpoints": 22,
+          "tns_ns": -30.074,
+          "wns_ns": -2.407,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[2].strip/controls/group_119",
+            "destination": "mixer/lanes[2].strip/controls/Mram_parameters4/DP",
+            "logic_ns": 2.294,
+            "route_ns": 8.242,
+            "levels": 7
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters39": {
+          "endpoints": 22,
+          "tns_ns": -30.074,
+          "wns_ns": -2.407,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[2].strip/controls/group_119",
+            "destination": "mixer/lanes[2].strip/controls/Mram_parameters39/DP",
+            "logic_ns": 2.294,
+            "route_ns": 8.242,
+            "levels": 7
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters360": {
+          "endpoints": 20,
+          "tns_ns": -30.072,
+          "wns_ns": -2.311,
+          "route_majority": 20,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters360/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.447,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters38": {
+          "endpoints": 20,
+          "tns_ns": -30.03,
+          "wns_ns": -2.872,
+          "route_majority": 20,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters38/DP",
+            "logic_ns": 2.658,
+            "route_ns": 8.094,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters138": {
+          "endpoints": 22,
+          "tns_ns": -30.027,
+          "wns_ns": -2.3,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[2].strip/controls/group_119",
+            "destination": "mixer/lanes[2].strip/controls/Mram_parameters138/DP",
+            "logic_ns": 2.294,
+            "route_ns": 8.138,
+            "levels": 7
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters137": {
+          "endpoints": 22,
+          "tns_ns": -30.009,
+          "wns_ns": -2.3,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[2].strip/controls/group_119",
+            "destination": "mixer/lanes[2].strip/controls/Mram_parameters137/DP",
+            "logic_ns": 2.294,
+            "route_ns": 8.138,
+            "levels": 7
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters367": {
+          "endpoints": 20,
+          "tns_ns": -29.916,
+          "wns_ns": -2.961,
+          "route_majority": 20,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters367/DP",
+            "logic_ns": 2.658,
+            "route_ns": 8.33,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters366": {
+          "endpoints": 20,
+          "tns_ns": -29.916,
+          "wns_ns": -2.961,
+          "route_majority": 20,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters366/DP",
+            "logic_ns": 2.658,
+            "route_ns": 8.33,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters365": {
+          "endpoints": 20,
+          "tns_ns": -29.916,
+          "wns_ns": -2.961,
+          "route_majority": 20,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters365/DP",
+            "logic_ns": 2.658,
+            "route_ns": 8.33,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters135": {
+          "endpoints": 22,
+          "tns_ns": -29.843,
+          "wns_ns": -2.3,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[2].strip/controls/group_119",
+            "destination": "mixer/lanes[2].strip/controls/Mram_parameters135/DP",
+            "logic_ns": 2.294,
+            "route_ns": 8.138,
+            "levels": 7
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters331": {
+          "endpoints": 20,
+          "tns_ns": -29.712,
+          "wns_ns": -2.177,
+          "route_majority": 20,
+          "worst": {
+            "source": "mixer/lanes[2].strip/controls/group_119",
+            "destination": "mixer/lanes[2].strip/controls/Mram_parameters331/DP",
+            "logic_ns": 2.294,
+            "route_ns": 8.026,
+            "levels": 7
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters368": {
+          "endpoints": 20,
+          "tns_ns": -29.698,
+          "wns_ns": -2.961,
+          "route_majority": 20,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters368/DP",
+            "logic_ns": 2.658,
+            "route_ns": 8.33,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters74": {
+          "endpoints": 22,
+          "tns_ns": -29.676,
+          "wns_ns": -2.293,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[2].strip/controls/group_119",
+            "destination": "mixer/lanes[2].strip/controls/Mram_parameters74/DP",
+            "logic_ns": 2.294,
+            "route_ns": 8.141,
+            "levels": 7
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters73": {
+          "endpoints": 22,
+          "tns_ns": -29.676,
+          "wns_ns": -2.293,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[2].strip/controls/group_119",
+            "destination": "mixer/lanes[2].strip/controls/Mram_parameters73/DP",
+            "logic_ns": 2.294,
+            "route_ns": 8.141,
+            "levels": 7
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters72": {
+          "endpoints": 22,
+          "tns_ns": -29.676,
+          "wns_ns": -2.293,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[2].strip/controls/group_119",
+            "destination": "mixer/lanes[2].strip/controls/Mram_parameters72/DP",
+            "logic_ns": 2.294,
+            "route_ns": 8.141,
+            "levels": 7
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters102": {
+          "endpoints": 22,
+          "tns_ns": -29.676,
+          "wns_ns": -1.996,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[2].strip/controls/group_119",
+            "destination": "mixer/lanes[2].strip/controls/Mram_parameters102/DP",
+            "logic_ns": 2.294,
+            "route_ns": 7.844,
+            "levels": 7
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters75": {
+          "endpoints": 22,
+          "tns_ns": -29.636,
+          "wns_ns": -2.293,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[2].strip/controls/group_119",
+            "destination": "mixer/lanes[2].strip/controls/Mram_parameters75/DP",
+            "logic_ns": 2.294,
+            "route_ns": 8.141,
+            "levels": 7
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters335": {
+          "endpoints": 20,
+          "tns_ns": -29.626,
+          "wns_ns": -2.39,
+          "route_majority": 20,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters335/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.76,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters101": {
+          "endpoints": 22,
+          "tns_ns": -29.598,
+          "wns_ns": -1.996,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[2].strip/controls/group_119",
+            "destination": "mixer/lanes[2].strip/controls/Mram_parameters101/DP",
+            "logic_ns": 2.294,
+            "route_ns": 7.844,
+            "levels": 7
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters100": {
+          "endpoints": 22,
+          "tns_ns": -29.598,
+          "wns_ns": -1.996,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[2].strip/controls/group_119",
+            "destination": "mixer/lanes[2].strip/controls/Mram_parameters100/DP",
+            "logic_ns": 2.294,
+            "route_ns": 7.844,
+            "levels": 7
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters1": {
+          "endpoints": 22,
+          "tns_ns": -29.598,
+          "wns_ns": -1.996,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[2].strip/controls/group_119",
+            "destination": "mixer/lanes[2].strip/controls/Mram_parameters1/DP",
+            "logic_ns": 2.294,
+            "route_ns": 7.844,
+            "levels": 7
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters71": {
+          "endpoints": 22,
+          "tns_ns": -29.542,
+          "wns_ns": -2.113,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[8].strip/controls/group_103",
+            "destination": "mixer/lanes[8].strip/controls/Mram_parameters71/DP",
+            "logic_ns": 2.491,
+            "route_ns": 7.691,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters66": {
+          "endpoints": 20,
+          "tns_ns": -29.504,
+          "wns_ns": -2.131,
+          "route_majority": 20,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters66/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.353,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters65": {
+          "endpoints": 20,
+          "tns_ns": -29.504,
+          "wns_ns": -2.131,
+          "route_majority": 20,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters65/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.353,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters56": {
+          "endpoints": 20,
+          "tns_ns": -29.504,
+          "wns_ns": -2.131,
+          "route_majority": 20,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters56/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.353,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters334": {
+          "endpoints": 20,
+          "tns_ns": -29.248,
+          "wns_ns": -2.39,
+          "route_majority": 20,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters334/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.76,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters333": {
+          "endpoints": 20,
+          "tns_ns": -29.248,
+          "wns_ns": -2.39,
+          "route_majority": 20,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters333/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.76,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters332": {
+          "endpoints": 20,
+          "tns_ns": -29.248,
+          "wns_ns": -2.39,
+          "route_majority": 20,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters332/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.76,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters105": {
+          "endpoints": 22,
+          "tns_ns": -29.124,
+          "wns_ns": -2.216,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[2].strip/controls/group_119",
+            "destination": "mixer/lanes[2].strip/controls/Mram_parameters105/DP",
+            "logic_ns": 2.294,
+            "route_ns": 8.051,
+            "levels": 7
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters104": {
+          "endpoints": 22,
+          "tns_ns": -29.124,
+          "wns_ns": -2.216,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[2].strip/controls/group_119",
+            "destination": "mixer/lanes[2].strip/controls/Mram_parameters104/DP",
+            "logic_ns": 2.294,
+            "route_ns": 8.051,
+            "levels": 7
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters103": {
+          "endpoints": 22,
+          "tns_ns": -29.124,
+          "wns_ns": -2.216,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[2].strip/controls/group_119",
+            "destination": "mixer/lanes[2].strip/controls/Mram_parameters103/DP",
+            "logic_ns": 2.294,
+            "route_ns": 8.051,
+            "levels": 7
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters70": {
+          "endpoints": 22,
+          "tns_ns": -29.098,
+          "wns_ns": -2.113,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[8].strip/controls/group_103",
+            "destination": "mixer/lanes[8].strip/controls/Mram_parameters70/DP",
+            "logic_ns": 2.491,
+            "route_ns": 7.691,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters69": {
+          "endpoints": 22,
+          "tns_ns": -29.098,
+          "wns_ns": -2.113,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[8].strip/controls/group_103",
+            "destination": "mixer/lanes[8].strip/controls/Mram_parameters69/DP",
+            "logic_ns": 2.491,
+            "route_ns": 7.691,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters68": {
+          "endpoints": 22,
+          "tns_ns": -29.098,
+          "wns_ns": -2.113,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[8].strip/controls/group_103",
+            "destination": "mixer/lanes[8].strip/controls/Mram_parameters68/DP",
+            "logic_ns": 2.491,
+            "route_ns": 7.691,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters106": {
+          "endpoints": 22,
+          "tns_ns": -29.064,
+          "wns_ns": -2.216,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[2].strip/controls/group_119",
+            "destination": "mixer/lanes[2].strip/controls/Mram_parameters106/DP",
+            "logic_ns": 2.294,
+            "route_ns": 8.051,
+            "levels": 7
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters67": {
+          "endpoints": 20,
+          "tns_ns": -29.018,
+          "wns_ns": -2.131,
+          "route_majority": 20,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters67/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.353,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters310": {
+          "endpoints": 22,
+          "tns_ns": -28.528,
+          "wns_ns": -2.193,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters310/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.475,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters309": {
+          "endpoints": 22,
+          "tns_ns": -28.528,
+          "wns_ns": -2.193,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters309/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.475,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters308": {
+          "endpoints": 22,
+          "tns_ns": -28.528,
+          "wns_ns": -2.193,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters308/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.475,
+            "levels": 9
+          }
+        },
+        "mixer/lanes[].strip/controls/Mram_parameters311": {
+          "endpoints": 22,
+          "tns_ns": -28.386,
+          "wns_ns": -2.193,
+          "route_majority": 22,
+          "worst": {
+            "source": "mixer/lanes[0].strip/controls/group_98",
+            "destination": "mixer/lanes[0].strip/controls/Mram_parameters311/DP",
+            "logic_ns": 2.658,
+            "route_ns": 7.475,
+            "levels": 9
+          }
+        },
+        "top": {
+          "endpoints": 76,
+          "tns_ns": -24.877,
+          "wns_ns": -1.262,
+          "route_majority": 76,
+          "worst": {
+            "source": "group/to_a/pcm_16",
+            "destination": "capture_16",
+            "logic_ns": 0.517,
+            "route_ns": 8.654,
+            "levels": 2
+          }
+        },
+        "controller": {
+          "endpoints": 29,
+          "tns_ns": -12.245,
+          "wns_ns": -2.443,
+          "route_majority": 29,
+          "worst": {
+            "source": "controller/to_core/rp_2",
+            "destination": "controller/rx_2",
+            "logic_ns": 0.733,
+            "route_ns": 9.554,
+            "levels": 2
+          }
+        },
+        "converters": {
+          "endpoints": 29,
+          "tns_ns": -10.399,
+          "wns_ns": -0.688,
+          "route_majority": 29,
+          "worst": {
+            "source": "converters/to_core/rp_2",
+            "destination": "converters/rx_95",
+            "logic_ns": 0.595,
+            "route_ns": 7.868,
+            "levels": 2
+          }
+        },
+        "mixer/matrix/table_mem": {
+          "endpoints": 14,
+          "tns_ns": -10.349,
+          "wns_ns": -0.961,
+          "route_majority": 14,
+          "worst": {
+            "source": "mixer/phase_1",
+            "destination": "mixer/matrix/table_mem/applied_4",
+            "logic_ns": 1.316,
+            "route_ns": 7.521,
+            "levels": 5
+          }
+        },
+        "network/queue/Mram_stamps114": {
+          "endpoints": 2,
+          "tns_ns": -6.702,
+          "wns_ns": -3.351,
+          "route_majority": 2,
+          "worst": {
+            "source": "group/lease/active_7",
+            "destination": "network/queue/Mram_stamps114/DP",
+            "logic_ns": 2.488,
+            "route_ns": 8.738,
+            "levels": 5
+          }
+        },
+        "network/queue/Mram_stamps113": {
+          "endpoints": 2,
+          "tns_ns": -6.702,
+          "wns_ns": -3.351,
+          "route_majority": 2,
+          "worst": {
+            "source": "group/lease/active_7",
+            "destination": "network/queue/Mram_stamps113/DP",
+            "logic_ns": 2.488,
+            "route_ns": 8.738,
+            "levels": 5
+          }
+        },
+        "network/queue/Mram_stamps112": {
+          "endpoints": 2,
+          "tns_ns": -6.702,
+          "wns_ns": -3.351,
+          "route_majority": 2,
+          "worst": {
+            "source": "group/lease/active_7",
+            "destination": "network/queue/Mram_stamps112/DP",
+            "logic_ns": 2.488,
+            "route_ns": 8.738,
+            "levels": 5
+          }
+        },
+        "network/queue/Mram_stamps111": {
+          "endpoints": 2,
+          "tns_ns": -6.702,
+          "wns_ns": -3.351,
+          "route_majority": 2,
+          "worst": {
+            "source": "group/lease/active_7",
+            "destination": "network/queue/Mram_stamps111/DP",
+            "logic_ns": 2.488,
+            "route_ns": 8.738,
+            "levels": 5
+          }
+        },
+        "controller/to_core": {
+          "endpoints": 7,
+          "tns_ns": -4.166,
+          "wns_ns": -0.954,
+          "route_majority": 7,
+          "worst": {
+            "source": "join_group_1",
+            "destination": "controller/to_core/empty",
+            "logic_ns": 1.223,
+            "route_ns": 7.59,
+            "levels": 7
+          }
+        },
+        "network": {
+          "endpoints": 24,
+          "tns_ns": -2.544,
+          "wns_ns": -0.26,
+          "route_majority": 24,
+          "worst": {
+            "source": "network/receive/refused",
+            "destination": "network/dropped_28",
+            "logic_ns": 0.674,
+            "route_ns": 7.521,
+            "levels": 1
+          }
+        },
+        "group": {
+          "endpoints": 3,
+          "tns_ns": -1.521,
+          "wns_ns": -0.701,
+          "route_majority": 3,
+          "worst": {
+            "source": "join_group_1",
+            "destination": "group/status_1",
+            "logic_ns": 1.216,
+            "route_ns": 7.417,
+            "levels": 5
+          }
+        },
+        "controller/csync": {
+          "endpoints": 2,
+          "tns_ns": -0.392,
+          "wns_ns": -0.196,
+          "route_majority": 2,
+          "worst": {
+            "source": "join_group_1",
+            "destination": "controller/csync/chain_0",
+            "logic_ns": 1.091,
+            "route_ns": 6.951,
+            "levels": 4
+          }
+        },
+        "controller/to_core/sr": {
+          "endpoints": 2,
+          "tns_ns": -0.388,
+          "wns_ns": -0.194,
+          "route_majority": 2,
+          "worst": {
+            "source": "join_group_1",
+            "destination": "controller/to_core/sr/chain_0",
+            "logic_ns": 1.091,
+            "route_ns": 6.965,
+            "levels": 4
+          }
+        },
+        "controller/to_peer/sw": {
+          "endpoints": 2,
+          "tns_ns": -0.15,
+          "wns_ns": -0.075,
+          "route_majority": 2,
+          "worst": {
+            "source": "join_group_1",
+            "destination": "controller/to_peer/sw/chain_0",
+            "logic_ns": 1.091,
+            "route_ns": 6.844,
+            "levels": 4
+          }
+        }
+      },
+      "source_counts": {
+        "join_group_1": 26781,
+        "group/lease/active_7": 13244,
+        "group/map/units_0": 5117,
+        "network/receive/pos_6": 2432,
+        "mixer/phase_8": 1768,
+        "tag_1": 1516,
+        "mixer/select_input_4": 788,
+        "mixer/lanes[3].strip/controls/group_103": 761,
+        "mixer/lanes[2].strip/controls/group_119": 760,
+        "mixer/lanes[6].strip/controls/group_107": 690,
+        "mixer/lanes[8].strip/controls/group_103": 681,
+        "mixer/lanes[0].strip/controls/group_98": 628,
+        "mixer/select_input_9": 627,
+        "mixer/lanes[1].strip/controls/group_100": 604,
+        "mixer/lanes[5].strip/controls/group_97": 604,
+        "mixer/lanes[7].strip/controls/group_117": 597,
+        "group/map/position_0": 562,
+        "mixer/lanes[11].strip/controls/group_103": 484,
+        "mixer/phase_1": 429,
+        "group/map/position_1": 377,
+        "mixer/lanes[6].strip/eq/issue": 263,
+        "mixer/lanes[1].strip/controls/bank": 259,
+        "have_adc": 204,
+        "mixer/lanes[4].strip/controls/clear_state": 168,
+        "mixer/lanes[5].strip/controls/clear_state": 162,
+        "group/election/phase_9": 160,
+        "now_5": 154,
+        "mixer/lanes[8].strip/controls/clear_state": 135,
+        "mixer/lanes[1].strip/controls/clear_state": 130,
+        "mixer/lanes[3].strip/eq/slot_0": 124
+      },
+      "slack_bins_ps": {
+        "-4000": 1,
+        "-3500": 2076,
+        "-3000": 4324,
+        "-2500": 8854,
+        "-2000": 9257,
+        "-1500": 10102,
+        "-1000": 12213,
+        "-500": 16077
+      }
+    },
+    "TS_converter_clk": {
+      "tns_ns": 0,
+      "endpoints": 0
+    },
+    "TS_peer_clk": {
+      "tns_ns": 0,
+      "endpoints": 0
+    }
+  }
+}

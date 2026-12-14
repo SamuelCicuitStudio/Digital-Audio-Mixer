@@ -152,3 +152,26 @@ The comparison includes the added meters, queue expansion, FLEX guard, diagnosti
 XST reported zero errors and 6,162 warnings. Of 4,896 unconnected sequential nodes, 2,124 match the wide settings vectors and 612 match staging vectors. Constant fields and unused sides of mono lanes permit trimming. The [numerical replay](../reports/audio_quality/numeric-T.json) exercised the modified parameter banks. Preserve the 41 width diagnostics and the reset chain KEEP conflict for further review. A source attribute cannot establish correct synchronizer placement or delay. The estimated longest path still starts at a dynamics target gain. The earlier physical critical path was different. Only the integrated implementation can decide whether the revised design is faster.
 
 Regenerate from the two completed XST directories using `python3 scripts/synthesis_review.py build/revised build/synthesis.json` and `python3 audit/xst_compare.py build/original build/revised build/comparison.json`. The second script checks warning populations and DSP counts against the published estimates before comparing memory shapes. Each implementation needs its own frozen source and project list.
+
+## Where the original route missed setup
+
+[Endpoint counts and worst paths](../reports/audit/baseline-endpoints.json) · [Primary timing report](../reports/audit/baseline-timing.json) · [Reader](../audit/endpoints.py)
+
+A second TRCE analysis on the original routed design exported one worst setup path per failing endpoint. The 125 MHz core has 7,270,112 failing paths and **62,904 distinct failing endpoints** among 421,076 analyzed. At the reported picosecond precision the sum of worst negative endpoint slacks is **−79,451.159 ns**. The two serial PERIOD groups have zero setup TNS. The sum excludes unconstrained paths. The primary report's TNS field remains null because its bounded text alone cannot establish this result.
+
+| Destination hierarchy | Failing endpoints | Setup TNS (ns) |
+| --- | ---: | ---: |
+| Group and LINK | 35,756 | −36,511.889 |
+| NETWORK | 14,131 | −28,746.613 |
+| Mixer | 12,251 | −13,204.607 |
+| USB bridge | 661 | −952.774 |
+| Top-level state | 76 | −24.877 |
+| Converter bridge | 29 | −10.399 |
+
+The reader checks the distinct destination name and site together because multiple logic functions can use the same site input. It matches the primary endpoint counts and worst slack before summing integer picoseconds. The result independently matches the magnitude of the original setup score in ps. Summing every failing path would count a shared destination multiple times. Do not add the separate hold score to setup TNS.
+
+For 62,903 of 62,904 worst paths, route delay exceeded logic delay. Three launch names dominate. `join_group_1` feeds the worst path at 26,781 failing endpoints, `group/lease/active_7` at 13,244 and `group/map/units_0` at 5,117. These are timing-path counts, not direct fanout. The worst LINK path takes 9.598 ns in routing and 1.807 ns in logic. NETWORK queue, transmitter and packet construction paths from group mode have 9.350, 9.792 and 9.795 ns routing on their respective worst examples. A faster multiplier alone cannot close this placement.
+
+Compare the revised build under the same clocks. If distribution remains dominant, register qualification once near each consumer, contain reset trees and stage high-width data validity. Validate simultaneous loss of authority, queue flush, LINK epoch, capture timing and grant handover before adding even one cycle to a control path. Retest with assertions and a fresh physical implementation. Keep emergency mute independent of any added delay. Static configuration does not justify a false path.
+
+With ISE 14.7 enabled, run `trce -e 1 -n 120000 -nodatasheet routed.ncd design.pcf -o failures.twr` in a scratch copy of the original route. Preserve the companion `failures.twx` XML. From `fpga/` run `python3 audit/endpoints.py build/original/failures.twx reports/audit/baseline-timing.json build/endpoints.json` using Python 3.11+. Gzip input is supported. The original XML was complete and independently hashed at source and after transfer. The optional process was stopped during subsequent formatting of the redundant text file to release the VM for the revised MAP. No results use that partial text. The primary implementation and its separate bounded TRCE report completed normally with timing errors.

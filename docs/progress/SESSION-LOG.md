@@ -483,3 +483,9 @@ Proved the [FLEX state invariant](../../fpga/docs/INTEGRATION-INTERFACE.md#flex-
 **14 December 2026 — Coverage index and six-box DSP workload**
 
 The [dashboard](../../fpga/docs/FPGA-VALIDATION-REPORT.md#engineering-dashboard) ties 24 bounded digital capabilities to integrated modules and related tests. It distinguishes the 34-bench regression from independent experiments and board requirements. The [six-box run](../../fpga/reports/audit/line-dsp-T.json) exercised 42 driven positions, 30 inactive strips, 12 distinct parameter sets at each rate, 86 terms and simultaneous host and routing activity. All 49,248 strip comparisons and 9,360 processed send checks matched. Physical timing, real controllers and analog operation remain open.
+
+## S030E
+
+**14 December 2026 — Original route endpoint analysis**
+
+Reanalyzed the completed original placement and checked all 62,904 unique failing endpoint names and sites against the primary TRCE and PAR counts. [Setup TNS and destination groups](../../fpga/docs/FPGA-RESOURCE-BUDGET.md#where-the-original-route-missed-setup) derive from the verified XML. The 125 MHz core missed by −3.517 ns at worst and −79,451.159 ns in total. Three mode and membership signals started 45,142 worst endpoint paths. Prioritize control distribution alongside arithmetic in the revised review.
