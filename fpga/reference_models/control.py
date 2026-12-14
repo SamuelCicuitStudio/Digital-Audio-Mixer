@@ -208,7 +208,10 @@ def compile_line(
     roots = {f"net/{i}": "network" for i in range(72)}
     roots.update({f"usb/{i}": "usb" for i in range(12)})
     for i in ins:
-        edges.append(Wire(f"adc/{i}", f"record/{i}"))
+        # Socket identities persist when a box leaves a line. BP1 standalone
+        # capture always puts the local twelve in wire block zero.
+        position = i if len(masks) > 1 else i % 12
+        edges.append(Wire(f"adc/{i}", f"record/{position}"))
         if i // 12 == gateway:
             edges.append(Wire(f"adc/{i}", f"capture/{i % 12}"))
     for i in returns:

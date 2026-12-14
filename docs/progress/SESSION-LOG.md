@@ -525,3 +525,9 @@ Icarus and ISim 14.7 agreed on [all 34 benches and 11 saved traces](../../fpga/r
 **14 December 2026 — Any eligible PC connection**
 
 Verified [270 full-system configurations](../../fpga/docs/FPGA-VALIDATION-REPORT.md#every-leader-and-pc-position) with all timing-leader and PC positions on lines of two through six at three rates. The 68,640 mixer frame checks passed. All 14,040 NETWORK capture packets matched including slot order, playback returns, unused channels and checksums. A deliberately swapped pair with valid checksums was rejected. These are stable sessions with ideal clocks.
+
+## S030L
+
+**14 December 2026 — Standalone NETWORK feedback**
+
+The [offline compiler](../../fpga/docs/FPGA-ENGINEERING-AUDIT.md#b29) now distinguishes a remembered LINK block from a standalone capture index. [Icarus captured 360 complete audio packets](../../fpga/reports/audit/standalone.json) from the system top. They matched for all six block settings. The older compiler accepted 360 of 432 closed NETWORK loops. The revised compiler rejected all 432 and admitted all 432 matching open cases. Linked NETWORK and standalone USB retained the expected results. All 50 Python tests passed. Repeating the 1,260 transport admission cases changed only the source digest. The frozen implementation RTL is unchanged.

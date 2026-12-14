@@ -356,6 +356,17 @@ The [former compiler](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/
 - Effort S · Depends on B24 and the timing revision.
 - Resolved · Scope is the offline calculation. The on-device supervisor, physical adapter measurements and jitter margin remain open.
 
+### B29
+
+**P0 · Feedback · Standalone recording was assigned to the remembered LINK block**
+
+The [original admission code](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/dff75cf38203e9e2e6dde041449f66a48211cd5b1a2ae775da2eb28f985dd9b5/fpga/reference_models/control.py#L211) used the logical socket number as the NETWORK capture position in every configuration. [The mixer](../rtl/top/betty_system.v#L123) puts standalone inputs in the first twelve words. A mixer retaining block 5 could monitor NETWORK capture 0 through Main L back into its own first input. The offline validator saw a connection from that input to capture 60, leaving the actual loop undetected.
+
+- Preserve socket identity and derive the wire index from the active topology. Recompile after a change between standalone and group operation.
+- Reproduce with all six saved blocks. Compare actual transmitted words, both scene modes, linked mapping, USB and an open cable control.
+- Effort S · Depends on B10 and a current topology description.
+- Resolved · The [before and after cases](../reports/audit/standalone.json) check the offline calculation. A controller must still supply correct connections and apply the policy before writing a scene. Physical and undeclared feedback remain within B10 and B25.
+
 ## RTL quality on the timing revision
 
 [Source inventory and warning locations](../reports/audit/quality.json) · [Elaboration](../reports/audit/structure-T.json) · [Seven rounding proofs](../reports/audit/round-sat.json) · [Portability and licensing](ASIC-MIGRATION-STRATEGY.md)
@@ -394,7 +405,7 @@ This index links each engineering question to the evidence closest to it. The [i
 | 10 | [Digital audio measurements](../reports/audio_quality/README.md) and [repeat](../reports/audio_quality/numeric-T.json) | 405,441 integer comparisons plus independent floating and spectral tests. No converter, acoustic or analog noise claim. |
 | 11 | [Live workload](../reports/audit/line-dsp-T.json) | 616 clocks at the observed peak. The 35-cycle 192 kHz remainder depends on actual 125 MHz operation. |
 | 12 | [Matrix and job limits](AUDIO-FABRIC.md) | 180 source positions, 14 rows and 86 terms per pass. The larger standalone experiment cannot expand those limits. |
-| 13 | [Controller graph tests](../tests/regression/test_control.py) | Validate both transition graphs including declared host and remote returns. Undeclared acoustic or cable loops remain possible. |
+| 13 | [Controller graph tests](../tests/regression/test_control.py) | Validate both transition graphs including declared host and remote returns. [Standalone slot checks](../reports/audit/standalone.json) cover B29. Undeclared acoustic or cable loops remain possible. |
 | 14 | [Interrupted loads](../reports/audit/repairs.json) and [live changes](MONO-INPUTS.md#live-edit-limits) | Scene authorization, coefficient motion and muted direction changes have different preconditions. Verify the supervisor separately. |
 
 ### Transport and synchronization

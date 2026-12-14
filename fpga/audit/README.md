@@ -197,3 +197,17 @@ python3 audit/roster.py build/roster build/roster-summary.json
 ```
 
 The [shell runner](roster.sh) builds a Verilog-2001 fixture derived from [the six-box bench](full_line.v). It checks all active sizes, preserves the wire and simulation logs, and runs the packet comparison. The final command independently rereads all five folders. Keep the generated fixture and stimuli alongside the logs. [Published counts and digests](../reports/audit/roster-T.json) use simulation inputs from timing revision T. Paths printed by Verilator at completion may change the log digests on another machine. The negative control modifies only a temporary copy.
+
+### Standalone capture and controller feedback
+
+From `fpga/` in a full clone, use Python 3.11 or later, Icarus Verilog and Bash. The earlier checker is verified against its known Git blob content before it is imported. The shell fixture adds a saved logical block and byte recording to the original integrated test without changing the RTL. Use a fresh output path.
+
+```bash
+python3 scripts/prepare.py
+git show dff75cf:fpga/reference_models/control.py > build/control-before-B29.py
+bash audit/standalone.sh build/standalone
+python3 audit/standalone.py build/standalone build/control-before-B29.py build/standalone.json
+python3 -m unittest discover -s tests/regression
+```
+
+The [reader](standalone.py) checks the test inputs, normal system completion, per-tick packet length and 366 audio frame bytes. The 72 bytes of interleaved management traffic contribute to the length. Their content is outside this comparison. The policy check separately declares one input and compares closed and open paths for standalone NETWORK, grouped NETWORK and standalone USB. See the [slot example](../docs/AUDIO-FABRIC.md#capture-paths-after-leaving-a-chain).

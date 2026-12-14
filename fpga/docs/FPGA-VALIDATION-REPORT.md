@@ -1,6 +1,6 @@
 # FPGA development status and validation
 
-**14 December 2026 · S030K** · [Reproduce](../README.md) · [Test plan](FPGA-TEST-PLAN.md)
+**14 December 2026 · S030L** · [Reproduce](../README.md) · [Test plan](FPGA-TEST-PLAN.md)
 
 ## Engineering dashboard
 
@@ -24,6 +24,7 @@
 | LINK | One sample per forwarding step. Five extra aligned samples in a six-box line. 134 extra byte clocks tolerated at the synchronous test boundary. | [Protocol](BETTY-LINK-PROTOCOL.md) · [Delay sweep](../reports/audit/flight.json). Cable and PHY latency TBD. |
 | Maximum simulated line | Six integrated boxes. Across sizes 2–6, all 90 ordered leader and PC pairs at each of three rates, 270 scenarios and 14,040 complete packet comparisons. | [Position matrix](#every-leader-and-pc-position). Separate [line results](../reports/audit/full-line-T.json) include one 192 kHz Icarus repetition with 312 checks. |
 | Computer paths | NETWORK carries 72 capture and 72 playback slots in the maximum packet test. USB is local, 12 positions per direction on the serving box. | [Duplex and handoff](../reports/audit/regression-T.json) · [USB endpoints](../reports/audit/usb.json). No host soundcard driver or physical USB test. |
+| Standalone monitoring | All 360 capture packets matched for six stored block IDs and three rates. The corrected offline policy rejected 432 standalone NETWORK loops and accepted 432 controls without a return cable. | [Wire and policy evidence](../reports/audit/standalone.json) · [Connection example](AUDIO-FABRIC.md#capture-paths-after-leaving-a-chain). The controller must still declare all paths. |
 | Playout | 256 frames × 72 slots × 24 bits = 55,296 data bytes. Nominal span 5.333 / 2.667 / 1.333 ms. | [65,536-sample replay](../reports/audit/regression-T.json) · [Host pacing model](../reports/audit/host-model.json). Capacity is distinct from configured delay. |
 | Metering | 50 taps, 64-sample windows, 250 scan clocks. | [Meter exercise](../reports/audit/meters.json). Snapshot polling can miss windows. |
 | External memory and optional DSP | Zero external memory for the current mixer. Largest history model 115,906,560 bytes, 76.8 MB/s. Zero integrated optional effects. | [History study](../reports/audit/history.json) · [Phase 8](PHASE-8-RESULTS.md). Controller and wet-path deadlines open. |

@@ -33,6 +33,46 @@ class Admission(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "conflicting"):
             compile_line(masks, 2, scenes, returns=[60])
 
+    def test_standalone_capture_uses_wire_positions(self):
+        for block in range(6):
+            for pin in range(12):
+                scene = empty()
+                scene["Main L"] = [(108 + pin, 1)]
+                port = 12 * block + pin
+                cable = Wire(f"out/{block}/Main L", f"adc/{port}")
+                monitor = Wire(f"record/{pin}", f"net/{pin}")
+                for prior in (None, {block: empty()}):
+                    with self.assertRaisesRegex(ValueError, "feedback"):
+                        compile_line(
+                            {block: 1 << pin},
+                            block,
+                            {block: scene},
+                            extra=[monitor, cable],
+                            previous=prior,
+                        )
+                    compile_line(
+                        {block: 1 << pin},
+                        block,
+                        {block: scene},
+                        extra=[monitor],
+                        previous=prior,
+                    )
+
+    def test_line_capture_keeps_persistent_blocks(self):
+        for block in range(1, 6):
+            masks = {block: 1, 0: 0}
+            scene = empty()
+            scene["Main L"] = [(108, 1)]
+            port = 12 * block
+            cable = Wire(f"out/{block}/Main L", f"adc/{port}")
+
+            scenes = {block: scene, 0: empty()}
+            compile_line(masks, block, scenes, extra=[Wire("record/0", "net/0"), cable])
+            with self.assertRaisesRegex(ValueError, "feedback"):
+                compile_line(
+                    masks, block, scenes, extra=[Wire(f"record/{port}", "net/0"), cable]
+                )
+
     def test_ownership_and_loop_propagation(self):
         scene = empty()
         scene["Main L"] = [(24, 1)]

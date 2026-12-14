@@ -68,3 +68,19 @@ The [validator](../reference_models/control.py) models the two passes independen
 ## Check the transport with each scene
 
 Run [admission](../reference_models/control.py) with the capacity **per direction**, coding multiplier, framing bytes per audio and grant record and worst adapter delay. It checks both [receive windows](BETTY-LINK-PROTOCOL.md#record-deadlines-and-cable-direction) even for a sparse mix because changing validity leaves the physical record length unchanged. Use the worst segment for a uniform worst-case profile or check each direction independently. Include the previous scene on a live fade. Standalone operation needs no LINK budget.
+
+## Capture paths after leaving a chain
+
+The [offline graph](../reference_models/control.py) uses zero-based IDs. Keep the local socket identity when changing topology. Rebuild the host connections and check the whole graph before enabling monitoring.
+
+| Node for the first input of a unit assigned block 5 | Alone | In a line, serving the PC |
+| --- | --- | --- |
+| Physical input | `adc/60` | `adc/60` |
+| NETWORK capture | `record/0` | `record/60` |
+| Local USB capture | `capture/0` | `capture/0` |
+
+The stored block is independent of cable order. In a line only the serving unit supplies local USB capture. For a standalone mixer the NETWORK packet reserves its first twelve words for local input slots. Inactive inputs send zeros. The remaining 60 words stay zero. A LINK return in a grouped capture image remains a separate possibility.
+
+For example, place NETWORK playback 0 on Main L. Declare host monitoring from capture 0 to playback 0 and a cable from Main L to the first input. The loop closes when block 5 is used alone. The [earlier checker](FPGA-ENGINEERING-AUDIT.md#b29) missed that loop. Use `previous=active_scene` for a live change with stable topology. A topology change requires stopping the old session and admitting the new graph.
+
+[Regression evidence](../reports/audit/standalone.json) separates the six-input wire fixture from the twelve individual input checks in the software policy. No physical feedback was generated.
