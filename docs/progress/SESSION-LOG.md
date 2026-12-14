@@ -427,3 +427,7 @@ The [integrated NETWORK profile](../../fpga/docs/FPGA-INTERFACES.md#computer-aud
 ## S027S
 
 14 December 2026 · Repeated the [six-mixer run](../../fpga/reports/audit/full-line-Q.json) after the diagnostic counters and grant-window change. Both simulator checks passed. [All 34 Icarus benches](../../fpga/reports/audit/regression-Q.json) also passed on the same RTL. The [receive test](../../fpga/docs/FPGA-INTERFACES.md#control-isolation-and-receive-limits) exercises the 72-slot format and a full management queue. [USB payload sizes](../../fpga/docs/FPGA-INTERFACES.md#local-usb-admission) include small clock differences and packed samples.
+
+## S027T
+
+14 December 2026 · [The integrated reference route](../../fpga/docs/FPGA-RESOURCE-BUDGET.md#integrated-timing-before-the-audit-repairs) completed with −3.517 ns worst core setup slack, 62,904 setup and 260 additional unconstrained hold findings. Hardware selection remains gated.

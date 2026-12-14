@@ -82,3 +82,39 @@ The [Yosys comparison](../reports/audit/structure-costs.json) groups direct cost
 | **Total** | **106,577** | **85,379** | **264** | **16** | **24** | **+4,381** |
 
 The 256-sample playback queue accounts for the new large RAMs. The FLEX guard itself costs 103 LUTs. Twelve ramp multiplies maintain concurrent channel changes, while the added observer scans 50 taps with two DSPs. Two `link_path` instances consume 15,150 LUTs and 7,488 mux primitives. Packet receive and transmit add 11,158 and 5,352 LUTs respectively. Measure the benefit of indexed word memories in place of wide selectors while retaining the forwarding deadline. Twelve `strip_bank` instances use 12,924 LUTs and 12,168 FFs for independent validation and parameter banks. Consider sharing upload validation before sharing live channel arithmetic. Avoid reducing the eight-band specification without measurements. Review Yosys warnings on RAM primitive data/parity port resizing before using a mapped netlist in equivalence tests.
+
+## Integrated timing before the audit repairs
+
+**Release blocked.** The [baseline route](../reports/audit/baseline-timing.json) is the same [source set and placement](../reports/audit/baseline-map.json) as the pre-audit integration at `a8a760f`. ISE 14.7 for `xc7a200t-2-fbg484` routed every signal and failed the timing check. Keep the nonzero return from [the implementation script](../scripts/ise.sh). The [legacy strip](../reports/audit/legacy-timing.json) passed with +0.099 ns setup and +0.010 ns hold under one 8 ns constraint. That measurement covers a different top and cannot qualify the integrated console.
+
+| Internal group | Required period | Paths / endpoints | Setup slack | Hold slack | Failing endpoints |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Core | 8 ns | 64,313,454 / 421,076 | −3.517 ns | 0.000 ns | 62,904 |
+| Converter BCLK | 20 ns | 10,103 / 4,316 | +2.419 ns | +0.038 ns | 0 |
+| USB peer BCLK | 20 ns | 10,103 / 4,316 | +4.594 ns | +0.020 ns | 0 |
+
+Setup and hold values come from PAR. TRCE reports minimum periods of 11.517, 15.162 and 12.409 ns respectively. A half-cycle constraint can make the minimum period and the period minus setup slack differ. The 6.470 ns XST estimate was optimistic. The 86.828 MHz reciprocal of the routed core period is a frequency estimate for this placement. No hardware frequency is qualified.
+
+| Candidate core | Period minus reported minimum | Clocks left after peak at 48 / 96 / 192 kHz |
+| --- | ---: | ---: |
+| 100 MHz | −1.517 ns | 1,467 / 425 / −96 |
+| 125 MHz | −3.517 ns | 1,988 / 686 / 35 |
+| 150 MHz | −4.8503 ns | 2,509 / 946 / 165 |
+
+The table screens one route and the [616-clock workload](../reports/audit/full-line.json). Only the middle frequency was actually constrained. 100 MHz cannot serve the schedule at 192 kHz, and would need a separate 125 MHz byte interface for gigabit operation. Retain 125 MHz as the engineering target. None of the candidates clears timing on this route.
+
+### Worst examples
+
+| Start to destination | Setup slack | Interpretation |
+| --- | ---: | --- |
+| Topology size to reverse LINK history | −3.517 ns | A change of size drives reverse rank, historical read selection, validity, PCM choice and a second memory. |
+| Strip 2 parameter bank to automatic gain multiplier | −3.494 ns | Active control selection, bounded step arithmetic and comparison reach the multiplier input. |
+| Group mode to network sample storage | −3.490 ns | Ownership through session qualification drives a large write-enable network. |
+
+The worst path has seven logic levels. Logic contributes 1.807 ns and interconnect 9.598 ns, including one 3.277 ns net. Skew is −0.077 ns with 0.035 ns uncertainty. The reported reverse rank bit fans out to 2,019 loads. On the queue path the service gate has 2,530 loads. Inspect placement and reduce broad enables before increasing frequency. Routing dominates these examples. There is no independent congestion map.
+
+### Unconstrained coverage
+
+TRCE with `-u 10` adds 260 hold findings outside the PERIOD groups for a total of **63,164 errors**. The ten worst reported examples cross the converter FIFO Gray pointers to their first synchronizer stages. The worst runs from `converters/to_core/rgray_2` to `r1_2` with 0.179 ns data delay, 0.555 ns skew and 0.035 ns uncertainty, giving −0.411 ns in the reported analysis. The phase relationship of independent clocks is unknown. This does not establish a synchronous hold failure within either clock. It is also insufficient evidence to accept a real CDC. Review all crossings including bundled data, constrain maximum delay and skew according to the source update interval, verify synchronizer placement and reset recovery/removal, then inspect the new exceptions and their coverage. The [clock audit](CLOCK-ARCHITECTURE.md) defines the remaining tests.
+
+TRCE enumerates 150,582,653 core input paths, 885 core output paths, 896 / 4 converter and 950 / 4 peer input / output paths without external offsets. The separate unconstrained group contains 95,529 paths and a 19.168 ns maximum from PC session to USB enable. The wrapper exposes synchronization assumptions as ports. Supply real capture edges, generated clocks, duty cycles, source jitter and per-interface setup/hold budgets before evaluating the final top. ISE reported resolved constraint intersections. Review the TSI report with the actual clock relationships. [The current UCF](../constraints/ise/system.ucf) contains no multicycle or false-path exceptions. Neither a relaxed PERIOD nor a blanket exclusion of clock crossings proves timing.

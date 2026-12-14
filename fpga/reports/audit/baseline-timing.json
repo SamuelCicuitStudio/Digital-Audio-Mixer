@@ -1,0 +1,1177 @@
+{
+  "top": "betty_system",
+  "periods": {
+    "TS_core_clk": {
+      "paths": 64313454,
+      "endpoints": 421076,
+      "failed_endpoints": 62904,
+      "errors": 62904,
+      "setup": {
+        "slack_ns": -3.517,
+        "par_errors": 62904,
+        "par_score": 79451159
+      },
+      "hold": {
+        "slack_ns": 0.0,
+        "par_errors": 0,
+        "par_score": 0
+      },
+      "constraint": "TS_core_clk = PERIOD TIMEGRP \"core_clk\" 8 ns HIGH 50%;",
+      "minimum_period_ns": 11.517,
+      "sampled_paths": [
+        {
+          "slack_ns": -3.517,
+          "source": "group/map/units_0 (FF)",
+          "destination": "group/to_a/Mram_history30_RAMB_D1 (RAM)",
+          "source_clock": "clk_BUFGP rising at 0.000ns",
+          "destination_clock": "clk_BUFGP rising at 8.000ns",
+          "requirement_ns": 8.0,
+          "data_path_delay_ns": 11.405,
+          "clock_path_skew_ns": -0.077,
+          "clock_uncertainty_ns": 0.035,
+          "levels": 7,
+          "logic_ns": 1.807,
+          "route_ns": 9.598,
+          "highest_fanout_on_path": [
+            2019,
+            0.479,
+            "group/reverse_rank<2>"
+          ],
+          "slowest_net_on_path": [
+            12,
+            3.277,
+            "group/to_a/_n1457<295>"
+          ]
+        },
+        {
+          "slack_ns": -3.494,
+          "source": "mixer/lanes[1].strip/controls/bank (FF)",
+          "destination": "mixer/lanes[1].strip/dynamics/Mmult_auto_source[23]_automatic_gain[16]_MuLt_77_OUT (DSP)",
+          "source_clock": "clk_BUFGP rising at 0.000ns",
+          "destination_clock": "clk_BUFGP rising at 8.000ns",
+          "requirement_ns": 8.0,
+          "data_path_delay_ns": 11.438,
+          "clock_path_skew_ns": -0.021,
+          "clock_uncertainty_ns": 0.035,
+          "levels": 5,
+          "logic_ns": 2.144,
+          "route_ns": 9.294,
+          "highest_fanout_on_path": [
+            127,
+            2.105,
+            "mixer/bank<1>"
+          ],
+          "slowest_net_on_path": [
+            127,
+            2.105,
+            "mixer/bank<1>"
+          ]
+        },
+        {
+          "slack_ns": -3.49,
+          "source": "join_group_1 (FF)",
+          "destination": "network/queue/Mram_audio58_RAMB (RAM)",
+          "source_clock": "clk_BUFGP rising at 0.000ns",
+          "destination_clock": "clk_BUFGP rising at 8.000ns",
+          "requirement_ns": 8.0,
+          "data_path_delay_ns": 11.266,
+          "clock_path_skew_ns": -0.189,
+          "clock_uncertainty_ns": 0.035,
+          "levels": 5,
+          "logic_ns": 1.916,
+          "route_ns": 9.35,
+          "highest_fanout_on_path": [
+            2530,
+            2.543,
+            "serve"
+          ],
+          "slowest_net_on_path": [
+            2530,
+            2.543,
+            "serve"
+          ]
+        },
+        {
+          "slack_ns": -3.49,
+          "source": "join_group_1 (FF)",
+          "destination": "network/queue/Mram_audio58_RAMD (RAM)",
+          "source_clock": "clk_BUFGP rising at 0.000ns",
+          "destination_clock": "clk_BUFGP rising at 8.000ns",
+          "requirement_ns": 8.0,
+          "data_path_delay_ns": 11.266,
+          "clock_path_skew_ns": -0.189,
+          "clock_uncertainty_ns": 0.035,
+          "levels": 5,
+          "logic_ns": 1.916,
+          "route_ns": 9.35,
+          "highest_fanout_on_path": [
+            2530,
+            2.543,
+            "serve"
+          ],
+          "slowest_net_on_path": [
+            2530,
+            2.543,
+            "serve"
+          ]
+        },
+        {
+          "slack_ns": -3.49,
+          "source": "join_group_1 (FF)",
+          "destination": "network/queue/Mram_audio58_RAMD_D1 (RAM)",
+          "source_clock": "clk_BUFGP rising at 0.000ns",
+          "destination_clock": "clk_BUFGP rising at 8.000ns",
+          "requirement_ns": 8.0,
+          "data_path_delay_ns": 11.266,
+          "clock_path_skew_ns": -0.189,
+          "clock_uncertainty_ns": 0.035,
+          "levels": 5,
+          "logic_ns": 1.916,
+          "route_ns": 9.35,
+          "highest_fanout_on_path": [
+            2530,
+            2.543,
+            "serve"
+          ],
+          "slowest_net_on_path": [
+            2530,
+            2.543,
+            "serve"
+          ]
+        },
+        {
+          "slack_ns": -3.49,
+          "source": "join_group_1 (FF)",
+          "destination": "network/queue/Mram_audio58_RAMC (RAM)",
+          "source_clock": "clk_BUFGP rising at 0.000ns",
+          "destination_clock": "clk_BUFGP rising at 8.000ns",
+          "requirement_ns": 8.0,
+          "data_path_delay_ns": 11.266,
+          "clock_path_skew_ns": -0.189,
+          "clock_uncertainty_ns": 0.035,
+          "levels": 5,
+          "logic_ns": 1.916,
+          "route_ns": 9.35,
+          "highest_fanout_on_path": [
+            2530,
+            2.543,
+            "serve"
+          ],
+          "slowest_net_on_path": [
+            2530,
+            2.543,
+            "serve"
+          ]
+        },
+        {
+          "slack_ns": -3.49,
+          "source": "join_group_1 (FF)",
+          "destination": "network/queue/Mram_audio58_RAMB_D1 (RAM)",
+          "source_clock": "clk_BUFGP rising at 0.000ns",
+          "destination_clock": "clk_BUFGP rising at 8.000ns",
+          "requirement_ns": 8.0,
+          "data_path_delay_ns": 11.266,
+          "clock_path_skew_ns": -0.189,
+          "clock_uncertainty_ns": 0.035,
+          "levels": 5,
+          "logic_ns": 1.916,
+          "route_ns": 9.35,
+          "highest_fanout_on_path": [
+            2530,
+            2.543,
+            "serve"
+          ],
+          "slowest_net_on_path": [
+            2530,
+            2.543,
+            "serve"
+          ]
+        },
+        {
+          "slack_ns": -3.49,
+          "source": "join_group_1 (FF)",
+          "destination": "network/queue/Mram_audio58_RAMA_D1 (RAM)",
+          "source_clock": "clk_BUFGP rising at 0.000ns",
+          "destination_clock": "clk_BUFGP rising at 8.000ns",
+          "requirement_ns": 8.0,
+          "data_path_delay_ns": 11.266,
+          "clock_path_skew_ns": -0.189,
+          "clock_uncertainty_ns": 0.035,
+          "levels": 5,
+          "logic_ns": 1.916,
+          "route_ns": 9.35,
+          "highest_fanout_on_path": [
+            2530,
+            2.543,
+            "serve"
+          ],
+          "slowest_net_on_path": [
+            2530,
+            2.543,
+            "serve"
+          ]
+        },
+        {
+          "slack_ns": -3.49,
+          "source": "join_group_1 (FF)",
+          "destination": "network/queue/Mram_audio58_RAMA (RAM)",
+          "source_clock": "clk_BUFGP rising at 0.000ns",
+          "destination_clock": "clk_BUFGP rising at 8.000ns",
+          "requirement_ns": 8.0,
+          "data_path_delay_ns": 11.266,
+          "clock_path_skew_ns": -0.189,
+          "clock_uncertainty_ns": 0.035,
+          "levels": 5,
+          "logic_ns": 1.916,
+          "route_ns": 9.35,
+          "highest_fanout_on_path": [
+            2530,
+            2.543,
+            "serve"
+          ],
+          "slowest_net_on_path": [
+            2530,
+            2.543,
+            "serve"
+          ]
+        },
+        {
+          "slack_ns": -3.49,
+          "source": "join_group_1 (FF)",
+          "destination": "network/queue/Mram_audio58_RAMC_D1 (RAM)",
+          "source_clock": "clk_BUFGP rising at 0.000ns",
+          "destination_clock": "clk_BUFGP rising at 8.000ns",
+          "requirement_ns": 8.0,
+          "data_path_delay_ns": 11.266,
+          "clock_path_skew_ns": -0.189,
+          "clock_uncertainty_ns": 0.035,
+          "levels": 5,
+          "logic_ns": 1.916,
+          "route_ns": 9.35,
+          "highest_fanout_on_path": [
+            2530,
+            2.543,
+            "serve"
+          ],
+          "slowest_net_on_path": [
+            2530,
+            2.543,
+            "serve"
+          ]
+        }
+      ]
+    },
+    "TS_converter_clk": {
+      "paths": 10103,
+      "endpoints": 4316,
+      "failed_endpoints": 0,
+      "errors": 0,
+      "setup": {
+        "slack_ns": 2.419,
+        "par_errors": 0,
+        "par_score": 0
+      },
+      "hold": {
+        "slack_ns": 0.038,
+        "par_errors": 0,
+        "par_score": 0
+      },
+      "constraint": "TS_converter_clk = PERIOD TIMEGRP \"converter_clk\" 20 ns HIGH",
+      "minimum_period_ns": 15.162,
+      "sampled_paths": [
+        {
+          "slack_ns": 2.419,
+          "source": "converters/bsync/chain_1 (FF)",
+          "destination": "converters/serial/sd_out_0 (FF)",
+          "source_clock": "adc_clk_BUFGP rising at 0.000ns",
+          "destination_clock": "adc_clk_BUFGP falling at 10.000ns",
+          "requirement_ns": 10.0,
+          "data_path_delay_ns": 7.368,
+          "clock_path_skew_ns": -0.178,
+          "clock_uncertainty_ns": 0.035,
+          "levels": 0,
+          "logic_ns": 0.798,
+          "route_ns": 6.57,
+          "highest_fanout_on_path": [
+            506,
+            6.57,
+            "converters/bsync/chain<1>"
+          ],
+          "slowest_net_on_path": [
+            506,
+            6.57,
+            "converters/bsync/chain<1>"
+          ]
+        },
+        {
+          "slack_ns": 2.419,
+          "source": "converters/bsync/chain_1 (FF)",
+          "destination": "converters/serial/sd_out_1 (FF)",
+          "source_clock": "adc_clk_BUFGP rising at 0.000ns",
+          "destination_clock": "adc_clk_BUFGP falling at 10.000ns",
+          "requirement_ns": 10.0,
+          "data_path_delay_ns": 7.368,
+          "clock_path_skew_ns": -0.178,
+          "clock_uncertainty_ns": 0.035,
+          "levels": 0,
+          "logic_ns": 0.798,
+          "route_ns": 6.57,
+          "highest_fanout_on_path": [
+            506,
+            6.57,
+            "converters/bsync/chain<1>"
+          ],
+          "slowest_net_on_path": [
+            506,
+            6.57,
+            "converters/bsync/chain<1>"
+          ]
+        },
+        {
+          "slack_ns": 6.252,
+          "source": "converters/serial/position_8 (FF)",
+          "destination": "converters/to_core/Mram_storage12_RAMA_D1 (RAM)",
+          "source_clock": "adc_clk_BUFGP rising at 0.000ns",
+          "destination_clock": "adc_clk_BUFGP rising at 20.000ns",
+          "requirement_ns": 20.0,
+          "data_path_delay_ns": 13.382,
+          "clock_path_skew_ns": -0.331,
+          "clock_uncertainty_ns": 0.035,
+          "levels": 3,
+          "logic_ns": 1.183,
+          "route_ns": 12.199,
+          "highest_fanout_on_path": [
+            48,
+            9.071,
+            "converters/to_core/wrst_full_AND_31_o"
+          ],
+          "slowest_net_on_path": [
+            48,
+            9.071,
+            "converters/to_core/wrst_full_AND_31_o"
+          ]
+        },
+        {
+          "slack_ns": 6.252,
+          "source": "converters/serial/position_8 (FF)",
+          "destination": "converters/to_core/Mram_storage12_RAMD (RAM)",
+          "source_clock": "adc_clk_BUFGP rising at 0.000ns",
+          "destination_clock": "adc_clk_BUFGP rising at 20.000ns",
+          "requirement_ns": 20.0,
+          "data_path_delay_ns": 13.382,
+          "clock_path_skew_ns": -0.331,
+          "clock_uncertainty_ns": 0.035,
+          "levels": 3,
+          "logic_ns": 1.183,
+          "route_ns": 12.199,
+          "highest_fanout_on_path": [
+            48,
+            9.071,
+            "converters/to_core/wrst_full_AND_31_o"
+          ],
+          "slowest_net_on_path": [
+            48,
+            9.071,
+            "converters/to_core/wrst_full_AND_31_o"
+          ]
+        },
+        {
+          "slack_ns": 6.252,
+          "source": "converters/serial/position_8 (FF)",
+          "destination": "converters/to_core/Mram_storage12_RAMA (RAM)",
+          "source_clock": "adc_clk_BUFGP rising at 0.000ns",
+          "destination_clock": "adc_clk_BUFGP rising at 20.000ns",
+          "requirement_ns": 20.0,
+          "data_path_delay_ns": 13.382,
+          "clock_path_skew_ns": -0.331,
+          "clock_uncertainty_ns": 0.035,
+          "levels": 3,
+          "logic_ns": 1.183,
+          "route_ns": 12.199,
+          "highest_fanout_on_path": [
+            48,
+            9.071,
+            "converters/to_core/wrst_full_AND_31_o"
+          ],
+          "slowest_net_on_path": [
+            48,
+            9.071,
+            "converters/to_core/wrst_full_AND_31_o"
+          ]
+        },
+        {
+          "slack_ns": 6.252,
+          "source": "converters/serial/position_8 (FF)",
+          "destination": "converters/to_core/Mram_storage12_RAMD_D1 (RAM)",
+          "source_clock": "adc_clk_BUFGP rising at 0.000ns",
+          "destination_clock": "adc_clk_BUFGP rising at 20.000ns",
+          "requirement_ns": 20.0,
+          "data_path_delay_ns": 13.382,
+          "clock_path_skew_ns": -0.331,
+          "clock_uncertainty_ns": 0.035,
+          "levels": 3,
+          "logic_ns": 1.183,
+          "route_ns": 12.199,
+          "highest_fanout_on_path": [
+            48,
+            9.071,
+            "converters/to_core/wrst_full_AND_31_o"
+          ],
+          "slowest_net_on_path": [
+            48,
+            9.071,
+            "converters/to_core/wrst_full_AND_31_o"
+          ]
+        },
+        {
+          "slack_ns": 6.252,
+          "source": "converters/serial/position_8 (FF)",
+          "destination": "converters/to_core/Mram_storage12_RAMB_D1 (RAM)",
+          "source_clock": "adc_clk_BUFGP rising at 0.000ns",
+          "destination_clock": "adc_clk_BUFGP rising at 20.000ns",
+          "requirement_ns": 20.0,
+          "data_path_delay_ns": 13.382,
+          "clock_path_skew_ns": -0.331,
+          "clock_uncertainty_ns": 0.035,
+          "levels": 3,
+          "logic_ns": 1.183,
+          "route_ns": 12.199,
+          "highest_fanout_on_path": [
+            48,
+            9.071,
+            "converters/to_core/wrst_full_AND_31_o"
+          ],
+          "slowest_net_on_path": [
+            48,
+            9.071,
+            "converters/to_core/wrst_full_AND_31_o"
+          ]
+        },
+        {
+          "slack_ns": 6.252,
+          "source": "converters/serial/position_8 (FF)",
+          "destination": "converters/to_core/Mram_storage12_RAMB (RAM)",
+          "source_clock": "adc_clk_BUFGP rising at 0.000ns",
+          "destination_clock": "adc_clk_BUFGP rising at 20.000ns",
+          "requirement_ns": 20.0,
+          "data_path_delay_ns": 13.382,
+          "clock_path_skew_ns": -0.331,
+          "clock_uncertainty_ns": 0.035,
+          "levels": 3,
+          "logic_ns": 1.183,
+          "route_ns": 12.199,
+          "highest_fanout_on_path": [
+            48,
+            9.071,
+            "converters/to_core/wrst_full_AND_31_o"
+          ],
+          "slowest_net_on_path": [
+            48,
+            9.071,
+            "converters/to_core/wrst_full_AND_31_o"
+          ]
+        },
+        {
+          "slack_ns": 6.252,
+          "source": "converters/serial/position_8 (FF)",
+          "destination": "converters/to_core/Mram_storage12_RAMC (RAM)",
+          "source_clock": "adc_clk_BUFGP rising at 0.000ns",
+          "destination_clock": "adc_clk_BUFGP rising at 20.000ns",
+          "requirement_ns": 20.0,
+          "data_path_delay_ns": 13.382,
+          "clock_path_skew_ns": -0.331,
+          "clock_uncertainty_ns": 0.035,
+          "levels": 3,
+          "logic_ns": 1.183,
+          "route_ns": 12.199,
+          "highest_fanout_on_path": [
+            48,
+            9.071,
+            "converters/to_core/wrst_full_AND_31_o"
+          ],
+          "slowest_net_on_path": [
+            48,
+            9.071,
+            "converters/to_core/wrst_full_AND_31_o"
+          ]
+        },
+        {
+          "slack_ns": 6.252,
+          "source": "converters/serial/position_8 (FF)",
+          "destination": "converters/to_core/Mram_storage12_RAMC_D1 (RAM)",
+          "source_clock": "adc_clk_BUFGP rising at 0.000ns",
+          "destination_clock": "adc_clk_BUFGP rising at 20.000ns",
+          "requirement_ns": 20.0,
+          "data_path_delay_ns": 13.382,
+          "clock_path_skew_ns": -0.331,
+          "clock_uncertainty_ns": 0.035,
+          "levels": 3,
+          "logic_ns": 1.183,
+          "route_ns": 12.199,
+          "highest_fanout_on_path": [
+            48,
+            9.071,
+            "converters/to_core/wrst_full_AND_31_o"
+          ],
+          "slowest_net_on_path": [
+            48,
+            9.071,
+            "converters/to_core/wrst_full_AND_31_o"
+          ]
+        }
+      ]
+    },
+    "TS_peer_clk": {
+      "paths": 10103,
+      "endpoints": 4316,
+      "failed_endpoints": 0,
+      "errors": 0,
+      "setup": {
+        "slack_ns": 4.594,
+        "par_errors": 0,
+        "par_score": 0
+      },
+      "hold": {
+        "slack_ns": 0.02,
+        "par_errors": 0,
+        "par_score": 0
+      },
+      "constraint": "TS_peer_clk = PERIOD TIMEGRP \"peer_clk\" 20 ns HIGH 50%;",
+      "minimum_period_ns": 12.409,
+      "sampled_paths": [
+        {
+          "slack_ns": 4.594,
+          "source": "controller/bsync/chain_1 (FF)",
+          "destination": "controller/serial/sd_out_0 (FF)",
+          "source_clock": "usb_clk_BUFGP rising at 0.000ns",
+          "destination_clock": "usb_clk_BUFGP falling at 10.000ns",
+          "requirement_ns": 10.0,
+          "data_path_delay_ns": 5.349,
+          "clock_path_skew_ns": -0.022,
+          "clock_uncertainty_ns": 0.035,
+          "levels": 0,
+          "logic_ns": 0.781,
+          "route_ns": 4.568,
+          "highest_fanout_on_path": [
+            506,
+            4.568,
+            "controller/bsync/chain<1>"
+          ],
+          "slowest_net_on_path": [
+            506,
+            4.568,
+            "controller/bsync/chain<1>"
+          ]
+        },
+        {
+          "slack_ns": 4.594,
+          "source": "controller/bsync/chain_1 (FF)",
+          "destination": "controller/serial/sd_out_1 (FF)",
+          "source_clock": "usb_clk_BUFGP rising at 0.000ns",
+          "destination_clock": "usb_clk_BUFGP falling at 10.000ns",
+          "requirement_ns": 10.0,
+          "data_path_delay_ns": 5.349,
+          "clock_path_skew_ns": -0.022,
+          "clock_uncertainty_ns": 0.035,
+          "levels": 0,
+          "logic_ns": 0.781,
+          "route_ns": 4.568,
+          "highest_fanout_on_path": [
+            506,
+            4.568,
+            "controller/bsync/chain<1>"
+          ],
+          "slowest_net_on_path": [
+            506,
+            4.568,
+            "controller/bsync/chain<1>"
+          ]
+        },
+        {
+          "slack_ns": 7.591,
+          "source": "controller/bsync/chain_1 (FF)",
+          "destination": "controller/to_core/Mram_storage13_RAMA_D1 (RAM)",
+          "source_clock": "usb_clk_BUFGP rising at 0.000ns",
+          "destination_clock": "usb_clk_BUFGP rising at 20.000ns",
+          "requirement_ns": 20.0,
+          "data_path_delay_ns": 12.36,
+          "clock_path_skew_ns": -0.014,
+          "clock_uncertainty_ns": 0.035,
+          "levels": 1,
+          "logic_ns": 0.973,
+          "route_ns": 11.387,
+          "highest_fanout_on_path": [
+            506,
+            3.833,
+            "controller/bsync/chain<1>"
+          ],
+          "slowest_net_on_path": [
+            48,
+            7.554,
+            "controller/to_core/wrst_full_AND_31_o"
+          ]
+        },
+        {
+          "slack_ns": 7.591,
+          "source": "controller/bsync/chain_1 (FF)",
+          "destination": "controller/to_core/Mram_storage13_RAMD (RAM)",
+          "source_clock": "usb_clk_BUFGP rising at 0.000ns",
+          "destination_clock": "usb_clk_BUFGP rising at 20.000ns",
+          "requirement_ns": 20.0,
+          "data_path_delay_ns": 12.36,
+          "clock_path_skew_ns": -0.014,
+          "clock_uncertainty_ns": 0.035,
+          "levels": 1,
+          "logic_ns": 0.973,
+          "route_ns": 11.387,
+          "highest_fanout_on_path": [
+            506,
+            3.833,
+            "controller/bsync/chain<1>"
+          ],
+          "slowest_net_on_path": [
+            48,
+            7.554,
+            "controller/to_core/wrst_full_AND_31_o"
+          ]
+        },
+        {
+          "slack_ns": 7.591,
+          "source": "controller/bsync/chain_1 (FF)",
+          "destination": "controller/to_core/Mram_storage13_RAMA (RAM)",
+          "source_clock": "usb_clk_BUFGP rising at 0.000ns",
+          "destination_clock": "usb_clk_BUFGP rising at 20.000ns",
+          "requirement_ns": 20.0,
+          "data_path_delay_ns": 12.36,
+          "clock_path_skew_ns": -0.014,
+          "clock_uncertainty_ns": 0.035,
+          "levels": 1,
+          "logic_ns": 0.973,
+          "route_ns": 11.387,
+          "highest_fanout_on_path": [
+            506,
+            3.833,
+            "controller/bsync/chain<1>"
+          ],
+          "slowest_net_on_path": [
+            48,
+            7.554,
+            "controller/to_core/wrst_full_AND_31_o"
+          ]
+        },
+        {
+          "slack_ns": 7.591,
+          "source": "controller/bsync/chain_1 (FF)",
+          "destination": "controller/to_core/Mram_storage13_RAMD_D1 (RAM)",
+          "source_clock": "usb_clk_BUFGP rising at 0.000ns",
+          "destination_clock": "usb_clk_BUFGP rising at 20.000ns",
+          "requirement_ns": 20.0,
+          "data_path_delay_ns": 12.36,
+          "clock_path_skew_ns": -0.014,
+          "clock_uncertainty_ns": 0.035,
+          "levels": 1,
+          "logic_ns": 0.973,
+          "route_ns": 11.387,
+          "highest_fanout_on_path": [
+            506,
+            3.833,
+            "controller/bsync/chain<1>"
+          ],
+          "slowest_net_on_path": [
+            48,
+            7.554,
+            "controller/to_core/wrst_full_AND_31_o"
+          ]
+        },
+        {
+          "slack_ns": 7.591,
+          "source": "controller/bsync/chain_1 (FF)",
+          "destination": "controller/to_core/Mram_storage13_RAMB_D1 (RAM)",
+          "source_clock": "usb_clk_BUFGP rising at 0.000ns",
+          "destination_clock": "usb_clk_BUFGP rising at 20.000ns",
+          "requirement_ns": 20.0,
+          "data_path_delay_ns": 12.36,
+          "clock_path_skew_ns": -0.014,
+          "clock_uncertainty_ns": 0.035,
+          "levels": 1,
+          "logic_ns": 0.973,
+          "route_ns": 11.387,
+          "highest_fanout_on_path": [
+            506,
+            3.833,
+            "controller/bsync/chain<1>"
+          ],
+          "slowest_net_on_path": [
+            48,
+            7.554,
+            "controller/to_core/wrst_full_AND_31_o"
+          ]
+        },
+        {
+          "slack_ns": 7.591,
+          "source": "controller/bsync/chain_1 (FF)",
+          "destination": "controller/to_core/Mram_storage13_RAMB (RAM)",
+          "source_clock": "usb_clk_BUFGP rising at 0.000ns",
+          "destination_clock": "usb_clk_BUFGP rising at 20.000ns",
+          "requirement_ns": 20.0,
+          "data_path_delay_ns": 12.36,
+          "clock_path_skew_ns": -0.014,
+          "clock_uncertainty_ns": 0.035,
+          "levels": 1,
+          "logic_ns": 0.973,
+          "route_ns": 11.387,
+          "highest_fanout_on_path": [
+            506,
+            3.833,
+            "controller/bsync/chain<1>"
+          ],
+          "slowest_net_on_path": [
+            48,
+            7.554,
+            "controller/to_core/wrst_full_AND_31_o"
+          ]
+        },
+        {
+          "slack_ns": 7.591,
+          "source": "controller/bsync/chain_1 (FF)",
+          "destination": "controller/to_core/Mram_storage13_RAMC (RAM)",
+          "source_clock": "usb_clk_BUFGP rising at 0.000ns",
+          "destination_clock": "usb_clk_BUFGP rising at 20.000ns",
+          "requirement_ns": 20.0,
+          "data_path_delay_ns": 12.36,
+          "clock_path_skew_ns": -0.014,
+          "clock_uncertainty_ns": 0.035,
+          "levels": 1,
+          "logic_ns": 0.973,
+          "route_ns": 11.387,
+          "highest_fanout_on_path": [
+            506,
+            3.833,
+            "controller/bsync/chain<1>"
+          ],
+          "slowest_net_on_path": [
+            48,
+            7.554,
+            "controller/to_core/wrst_full_AND_31_o"
+          ]
+        },
+        {
+          "slack_ns": 7.591,
+          "source": "controller/bsync/chain_1 (FF)",
+          "destination": "controller/to_core/Mram_storage13_RAMC_D1 (RAM)",
+          "source_clock": "usb_clk_BUFGP rising at 0.000ns",
+          "destination_clock": "usb_clk_BUFGP rising at 20.000ns",
+          "requirement_ns": 20.0,
+          "data_path_delay_ns": 12.36,
+          "clock_path_skew_ns": -0.014,
+          "clock_uncertainty_ns": 0.035,
+          "levels": 1,
+          "logic_ns": 0.973,
+          "route_ns": 11.387,
+          "highest_fanout_on_path": [
+            506,
+            3.833,
+            "controller/bsync/chain<1>"
+          ],
+          "slowest_net_on_path": [
+            48,
+            7.554,
+            "controller/to_core/wrst_full_AND_31_o"
+          ]
+        }
+      ]
+    }
+  },
+  "trce_errors": 63164,
+  "trce_setup_score": 79451159,
+  "trce_hold_score": 15297,
+  "internal_periods_met": false,
+  "tns_ns": null,
+  "external_timing_closed": false,
+  "unconstrained": [
+    {
+      "kind": "Unconstrained OFFSET IN BEFORE analysis for clock \"clk_BUFGP\"",
+      "paths": 150582653,
+      "endpoints": 139501,
+      "failed_endpoints": 0,
+      "errors": 0,
+      "example_from": "addr<3> (PAD)",
+      "example_to": "mixer/status_16 (FF)"
+    },
+    {
+      "kind": "Unconstrained OFFSET OUT AFTER analysis for clock \"clk_BUFGP\"",
+      "paths": 885,
+      "endpoints": 76,
+      "failed_endpoints": 0,
+      "errors": 0,
+      "example_from": "join_group_1 (FF)",
+      "example_to": "usb_enabled (PAD)"
+    },
+    {
+      "kind": "Unconstrained OFFSET IN BEFORE analysis for clock \"adc_clk_BUFGP\"",
+      "paths": 896,
+      "endpoints": 866,
+      "failed_endpoints": 0,
+      "errors": 0,
+      "example_from": "adc_fs (PAD)",
+      "example_to": "converters/to_core/Mram_storage12_RAMB_D1 (RAM)"
+    },
+    {
+      "kind": "Unconstrained OFFSET OUT AFTER analysis for clock \"adc_clk_BUFGP\"",
+      "paths": 4,
+      "endpoints": 2,
+      "failed_endpoints": 0,
+      "errors": 0,
+      "example_from": "converters/serial/sd_out_1 (FF)",
+      "example_to": "dac_out<1> (PAD)"
+    },
+    {
+      "kind": "Unconstrained OFFSET IN BEFORE analysis for clock \"usb_clk_BUFGP\"",
+      "paths": 950,
+      "endpoints": 866,
+      "failed_endpoints": 0,
+      "errors": 0,
+      "example_from": "host_session (PAD)",
+      "example_to": "controller/to_core/sw/chain_1 (FF)"
+    },
+    {
+      "kind": "Unconstrained OFFSET OUT AFTER analysis for clock \"usb_clk_BUFGP\"",
+      "paths": 4,
+      "endpoints": 2,
+      "failed_endpoints": 0,
+      "errors": 0,
+      "example_from": "controller/serial/sd_out_1 (FF)",
+      "example_to": "usb_out<1> (PAD)"
+    },
+    {
+      "kind": "Unconstrained path analysis",
+      "paths": 95529,
+      "endpoints": 94867,
+      "failed_endpoints": 260,
+      "errors": 260,
+      "setup_errors": 0,
+      "hold_errors": 260,
+      "sampled_hold": [
+        {
+          "slack_ns": -0.411,
+          "source": "converters/to_core/rgray_2 (FF)",
+          "destination": "converters/to_core/r1_2 (FF)",
+          "source_clock": "clk_BUFGP rising",
+          "destination_clock": "adc_clk_BUFGP rising",
+          "requirement_ns": 0.0,
+          "data_path_delay_ns": 0.179,
+          "clock_path_skew_ns": 0.555,
+          "clock_uncertainty_ns": 0.035,
+          "levels": 0,
+          "logic_ns": 0.071,
+          "route_ns": 0.108,
+          "highest_fanout_on_path": [
+            1,
+            0.108,
+            "converters/to_core/rgray<2>"
+          ],
+          "slowest_net_on_path": [
+            1,
+            0.108,
+            "converters/to_core/rgray<2>"
+          ]
+        },
+        {
+          "slack_ns": -0.409,
+          "source": "converters/to_core/rgray_3 (FF)",
+          "destination": "converters/to_core/r1_3 (FF)",
+          "source_clock": "clk_BUFGP rising",
+          "destination_clock": "adc_clk_BUFGP rising",
+          "requirement_ns": 0.0,
+          "data_path_delay_ns": 0.181,
+          "clock_path_skew_ns": 0.555,
+          "clock_uncertainty_ns": 0.035,
+          "levels": 0,
+          "logic_ns": 0.071,
+          "route_ns": 0.11,
+          "highest_fanout_on_path": [
+            1,
+            0.11,
+            "converters/to_core/rgray<3>"
+          ],
+          "slowest_net_on_path": [
+            1,
+            0.11,
+            "converters/to_core/rgray<3>"
+          ]
+        },
+        {
+          "slack_ns": -0.395,
+          "source": "converters/to_peer/wgray_3 (FF)",
+          "destination": "converters/to_peer/w1_3 (FF)",
+          "source_clock": "clk_BUFGP rising",
+          "destination_clock": "adc_clk_BUFGP rising",
+          "requirement_ns": 0.0,
+          "data_path_delay_ns": 0.193,
+          "clock_path_skew_ns": 0.553,
+          "clock_uncertainty_ns": 0.035,
+          "levels": 0,
+          "logic_ns": 0.094,
+          "route_ns": 0.099,
+          "highest_fanout_on_path": [
+            1,
+            0.099,
+            "converters/to_peer/wgray<3>"
+          ],
+          "slowest_net_on_path": [
+            1,
+            0.099,
+            "converters/to_peer/wgray<3>"
+          ]
+        },
+        {
+          "slack_ns": -0.357,
+          "source": "converters/to_core/wgray_0 (FF)",
+          "destination": "converters/to_core/w1_0 (FF)",
+          "source_clock": "adc_clk_BUFGP rising",
+          "destination_clock": "clk_BUFGP rising",
+          "requirement_ns": 0.0,
+          "data_path_delay_ns": 0.192,
+          "clock_path_skew_ns": 0.514,
+          "clock_uncertainty_ns": 0.035,
+          "levels": 0,
+          "logic_ns": 0.094,
+          "route_ns": 0.098,
+          "highest_fanout_on_path": [
+            1,
+            0.098,
+            "converters/to_core/wgray<0>"
+          ],
+          "slowest_net_on_path": [
+            1,
+            0.098,
+            "converters/to_core/wgray<0>"
+          ]
+        },
+        {
+          "slack_ns": -0.342,
+          "source": "converters/to_peer/wgray_2 (FF)",
+          "destination": "converters/to_peer/w1_2 (FF)",
+          "source_clock": "clk_BUFGP rising",
+          "destination_clock": "adc_clk_BUFGP rising",
+          "requirement_ns": 0.0,
+          "data_path_delay_ns": 0.246,
+          "clock_path_skew_ns": 0.553,
+          "clock_uncertainty_ns": 0.035,
+          "levels": 0,
+          "logic_ns": 0.094,
+          "route_ns": 0.152,
+          "highest_fanout_on_path": [
+            1,
+            0.152,
+            "converters/to_peer/wgray<2>"
+          ],
+          "slowest_net_on_path": [
+            1,
+            0.152,
+            "converters/to_peer/wgray<2>"
+          ]
+        },
+        {
+          "slack_ns": -0.332,
+          "source": "converters/to_peer/wgray_1 (FF)",
+          "destination": "converters/to_peer/w1_1 (FF)",
+          "source_clock": "clk_BUFGP rising",
+          "destination_clock": "adc_clk_BUFGP rising",
+          "requirement_ns": 0.0,
+          "data_path_delay_ns": 0.256,
+          "clock_path_skew_ns": 0.553,
+          "clock_uncertainty_ns": 0.035,
+          "levels": 0,
+          "logic_ns": 0.094,
+          "route_ns": 0.162,
+          "highest_fanout_on_path": [
+            1,
+            0.162,
+            "converters/to_peer/wgray<1>"
+          ],
+          "slowest_net_on_path": [
+            1,
+            0.162,
+            "converters/to_peer/wgray<1>"
+          ]
+        },
+        {
+          "slack_ns": -0.318,
+          "source": "converters/to_core/rgray_1 (FF)",
+          "destination": "converters/to_core/r1_1 (FF)",
+          "source_clock": "clk_BUFGP rising",
+          "destination_clock": "adc_clk_BUFGP rising",
+          "requirement_ns": 0.0,
+          "data_path_delay_ns": 0.271,
+          "clock_path_skew_ns": 0.554,
+          "clock_uncertainty_ns": 0.035,
+          "levels": 0,
+          "logic_ns": 0.071,
+          "route_ns": 0.2,
+          "highest_fanout_on_path": [
+            1,
+            0.2,
+            "converters/to_core/rgray<1>"
+          ],
+          "slowest_net_on_path": [
+            1,
+            0.2,
+            "converters/to_core/rgray<1>"
+          ]
+        },
+        {
+          "slack_ns": -0.312,
+          "source": "converters/to_peer/rgray_3 (FF)",
+          "destination": "converters/to_peer/r1_3 (FF)",
+          "source_clock": "adc_clk_BUFGP rising",
+          "destination_clock": "clk_BUFGP rising",
+          "requirement_ns": 0.0,
+          "data_path_delay_ns": 0.235,
+          "clock_path_skew_ns": 0.512,
+          "clock_uncertainty_ns": 0.035,
+          "levels": 0,
+          "logic_ns": 0.071,
+          "route_ns": 0.164,
+          "highest_fanout_on_path": [
+            1,
+            0.164,
+            "converters/to_peer/rgray<3>"
+          ],
+          "slowest_net_on_path": [
+            1,
+            0.164,
+            "converters/to_peer/rgray<3>"
+          ]
+        },
+        {
+          "slack_ns": -0.311,
+          "source": "converters/to_peer/rgray_2 (FF)",
+          "destination": "converters/to_peer/r1_2 (FF)",
+          "source_clock": "adc_clk_BUFGP rising",
+          "destination_clock": "clk_BUFGP rising",
+          "requirement_ns": 0.0,
+          "data_path_delay_ns": 0.236,
+          "clock_path_skew_ns": 0.512,
+          "clock_uncertainty_ns": 0.035,
+          "levels": 0,
+          "logic_ns": 0.071,
+          "route_ns": 0.165,
+          "highest_fanout_on_path": [
+            1,
+            0.165,
+            "converters/to_peer/rgray<2>"
+          ],
+          "slowest_net_on_path": [
+            1,
+            0.165,
+            "converters/to_peer/rgray<2>"
+          ]
+        },
+        {
+          "slack_ns": -0.302,
+          "source": "converters/to_core/wgray_1 (FF)",
+          "destination": "converters/to_core/w1_1 (FF)",
+          "source_clock": "adc_clk_BUFGP rising",
+          "destination_clock": "clk_BUFGP rising",
+          "requirement_ns": 0.0,
+          "data_path_delay_ns": 0.247,
+          "clock_path_skew_ns": 0.514,
+          "clock_uncertainty_ns": 0.035,
+          "levels": 0,
+          "logic_ns": 0.094,
+          "route_ns": 0.153,
+          "highest_fanout_on_path": [
+            1,
+            0.153,
+            "converters/to_core/wgray<1>"
+          ],
+          "slowest_net_on_path": [
+            1,
+            0.153,
+            "converters/to_core/wgray<1>"
+          ]
+        }
+      ],
+      "maximum_delay_ns": 19.168,
+      "example_from": "host_session (PAD)",
+      "example_to": "usb_enabled (PAD)"
+    }
+  ],
+  "map_counts_used_available": {
+    "Slice LUTs": [
+      84404,
+      134600
+    ],
+    "Slice Registers": [
+      68738,
+      269200
+    ],
+    "occupied Slices": [
+      25272,
+      33650
+    ],
+    "DSP48E1s": [
+      238,
+      740
+    ],
+    "RAMB36E1/FIFO36E1s": [
+      25,
+      365
+    ],
+    "RAMB18E1/FIFO18E1s": [
+      27,
+      730
+    ],
+    "bonded IOBs": [
+      187,
+      285
+    ],
+    "BUFG/BUFGCTRLs": [
+      4,
+      32
+    ],
+    "MMCME2_ADVs": [
+      0,
+      10
+    ],
+    "PLLE2_ADVs": [
+      0,
+      10
+    ]
+  },
+  "core_estimated_mhz_from_period": 86.828,
+  "frequency_screen_only": {
+    "100": {
+      "period_minus_reported_minimum_ns": -1.517,
+      "cycles_left_after_616_at_48_96_192k": [
+        1467,
+        425,
+        -96
+      ]
+    },
+    "125": {
+      "period_minus_reported_minimum_ns": -3.517,
+      "cycles_left_after_616_at_48_96_192k": [
+        1988,
+        686,
+        35
+      ]
+    },
+    "150": {
+      "period_minus_reported_minimum_ns": -4.8503,
+      "cycles_left_after_616_at_48_96_192k": [
+        2509,
+        946,
+        165
+      ]
+    }
+  },
+  "report_sha256": {
+    "design.syr": "f61229be762233bdde96ab160d071138b98467b6dc9d9a62ee1cb3ae78b11cca",
+    "mapped.mrp": "db49136645e6606a2e6692ede97f28ac75f74b22efaf74aa1341b825fa9f832f",
+    "routed.par": "7dc78921c4ba6cd95b030b952eb2e238bd137e7a5a925b4cdae85808e45b5144",
+    "timing.twr": "7731535cfe01d25141055ea60d79e5f3f5fe038ac7afae9a00e6acb5c16b8dc3"
+  },
+  "scope": "Actual internal constraints only. Hold from PAR table. TRCE -v 10 -u 10 gives examples. Use a separate full endpoint report to calculate TNS on failure. PAR score is reported separately. Frequency screen reuses the same route. Net triples are fanout, ns, name."
+}

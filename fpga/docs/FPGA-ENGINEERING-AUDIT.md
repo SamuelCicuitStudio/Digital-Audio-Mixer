@@ -101,7 +101,7 @@ Missing validation at [system.ucf L3](https://github.com/SamuelCicuitStudio/Digi
 - Analyze placed routing, worst setup and hold, CDC, load, reset and external delays.
 - Review TRCE and PAR at each implemented revision. Check schedule at 100, 125 and 150 MHz separately.
 - Effort L · Depends on ISE, board delays.
-- Open at baseline.
+- Confirmed limitation · [Integrated route](FPGA-RESOURCE-BUDGET.md#integrated-timing-before-the-audit-repairs) fails 125 MHz setup. The target remains unqualified.
 
 ### B05
 
@@ -112,7 +112,7 @@ Missing validation at [frame_fifo.v L19](https://github.com/SamuelCicuitStudio/D
 - Constrain and inspect implemented crossings with valid clock sources and external timing.
 - Post-route Gray skew, synchronizer placement, reset release, clock loss and soak checks.
 - Effort L · Depends on Clock plan, PCB.
-- Missing validation · [Pre-map synchronizer review](CLOCK-ARCHITECTURE.md#clock-crossing-inventory) checks the declared pairs and local reset chains. Post-map preservation, skew and asynchronous reset timing remain open.
+- Missing validation · [Timing coverage](FPGA-RESOURCE-BUDGET.md#unconstrained-coverage) found 260 unconstrained hold findings. The worst sampled paths terminate at FIFO pointer synchronizers. Real domain relationships, maximum delays, skew and reset release remain open.
 
 ### B06
 

@@ -75,10 +75,22 @@ def read(folder):
         header = block.splitlines()[0].strip()
         group = numbers(block)
         if "Unconstrained" in header:
+            extra = {}
+            if group["errors"]:
+                extra["setup_errors"] = match(r"(\d+) setup errors", block, int)
+                extra["hold_errors"] = match(r"(\d+) hold errors", block, int)
+                extra["sampled_hold"] = [
+                    {"slack_ns": float(item.split("ns", 1)[0]), **detail(item)}
+                    for item in re.split(r"\nSlack \(hold path\):\s+", block)[1:]
+                ]
+                extra["maximum_delay_ns"] = match(
+                    r"Maximum delay is\s+([\d.]+)ns", block, float
+                )
             open_groups.append(
                 {
                     "kind": " ".join(block.split("\n\n")[0].split()),
                     **group,
+                    **extra,
                     "example_from": match(r"Source:\s+([^\n]+)", block),
                     "example_to": match(r"Destination:\s+([^\n]+)", block),
                 }
@@ -146,6 +158,14 @@ def read(folder):
         "top": top,
         "periods": domains,
         "trce_errors": errors,
+        "trce_setup_score": match(r"Setup/Max:\s*(\d+)", trce, int),
+        "trce_hold_score": match(r"Hold:\s*(\d+)\)", trce, int),
+        "internal_periods_met": all(
+            v["failed_endpoints"] == 0
+            and v["setup"]["slack_ns"] >= 0
+            and v["hold"]["slack_ns"] >= 0
+            for v in domains.values()
+        ),
         "tns_ns": 0 if errors == 0 else None,
         "external_timing_closed": False,
         "unconstrained": open_groups,
@@ -168,7 +188,7 @@ def read(folder):
             f: hashlib.sha256((folder / f).read_bytes()).hexdigest()
             for f in ("design.syr", "mapped.mrp", "routed.par", "timing.twr")
         },
-        "scope": "Actual internal constraints only. Hold from PAR table. TRCE -v 10 -u 10 gives examples. TNS unavailable on failures. PAR score is reported separately. Frequency screen reuses the same route. Net triples are fanout, ns, name.",
+        "scope": "Actual internal constraints only. Hold from PAR table. TRCE -v 10 -u 10 gives examples. Use a separate full endpoint report to calculate TNS on failure. PAR score is reported separately. Frequency screen reuses the same route. Net triples are fanout, ns, name.",
     }
 
 
