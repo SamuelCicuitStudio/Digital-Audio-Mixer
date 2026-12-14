@@ -1,0 +1,131 @@
+{
+  "target": "xc7a200t-2-fbg484",
+  "tool": "ISE 14.7",
+  "board_tested": false,
+  "simulators": [
+    "ISim",
+    "Icarus Verilog"
+  ],
+  "benches": [
+    "PASS probe cycles=70000",
+    "PASS round_sat cases=4096",
+    "PASS arithmetic rows=10618",
+    "PASS mac_width products=768 clips48=64",
+    "PASS filters rows=1024",
+    "PASS fir_limits taps=16 checks=53",
+    "PASS meter snapshots=64",
+    "PASS foundations samples=3857 snapshots=58 aborts=4 latency=25",
+    "PASS decay cases=3 samples=84000"
+  ],
+  "vectors": {
+    "vectors.json": {
+      "seed": 45943,
+      "transactions": 10618,
+      "float_checks": 8321,
+      "gain_clips": 1205,
+      "mac_clips": 44,
+      "sha256": "4a5258b36b53fa1bd76cec1e43deca5e58ad694c7f5c85433d556b7a89119692"
+    },
+    "phase1.json": {
+      "seed": 45944,
+      "lane": {
+        "rows": 3933,
+        "sha256": "1c95583a152cc82c93854ff1fa7d74b550964fb6cf38d4da2ac04a0dee13a98c"
+      },
+      "filters": {
+        "rows": 1024,
+        "sha256": "dc25e25b92744781b266f51f4f0534bdae2e87373548f496bc2e6d8a8db28045"
+      },
+      "meter": {
+        "rows": 2048,
+        "sha256": "9d94479ede9d87cebe1eddc973f8f95f8f9c0505c8335f192b86148706c6ff1e"
+      },
+      "decay": {
+        "rows": 3,
+        "sha256": "c8a4f9933ef971667da133ec6d76c79da0a42c3a2e84d721f1776c14204e35af"
+      }
+    }
+  },
+  "betty_foundations": {
+    "xst_errors": 0,
+    "xst_warnings": 54,
+    "map_warnings": 216,
+    "mapped": {
+      "Slice Registers": 2285,
+      "Slice LUTs": 2397,
+      "DSP48E1s": 13,
+      "bonded IOBs": 214,
+      "RAMB36E1/FIFO36E1s": 0,
+      "RAMB18E1/FIFO18E1s": 0,
+      "BUFG/BUFGCTRLs": 1,
+      "MMCME2_ADVs": 0,
+      "PLLE2_ADVs": 0
+    },
+    "clock_ns": 8,
+    "hold_slack_ns": 0.034,
+    "paths_checked": 523553,
+    "timing_errors": 0,
+    "minimum_period_ns": 7.631,
+    "first_setup_slack_ns": 0.369,
+    "source": "iir/dot/acc_7",
+    "destination": "iir/dot/residue_12",
+    "external_io_constrained": false
+  },
+  "standalone_fir_xst_no_pads": {
+    "3": {
+      "Slice Registers": 399,
+      "Slice LUTs": 496,
+      "DSP48E1s": 4
+    },
+    "8": {
+      "Slice Registers": 882,
+      "Slice LUTs": 823,
+      "DSP48E1s": 4
+    },
+    "16": {
+      "Slice Registers": 1652,
+      "Slice LUTs": 1339,
+      "DSP48E1s": 4
+    }
+  },
+  "source_sha256": {
+    "constraints/ise/probe.ucf": "bf1250f3f2a204cf8296dacae4a859e61162caf39da321060ab55991a893d54b",
+    "reference_models/fixed_point/arithmetic.py": "f521b3c2d316211f743957b874155fd01d7aef36c64415f3dc0222d519d2dc03",
+    "reference_models/fixed_point/filters.py": "addcba6b4b6633d47b85c51566b15addf4cfee7390caf0ed61a0b1e59c62153e",
+    "reference_models/floating_point/design.py": "f8025f67547065d508008f386c7d5f716458e7f42ae67f481a7614aee7dc8728",
+    "reference_models/floating_point/signals.py": "28727a08a9d792809465dc928ef24badf9d58f541dd54ad7879e54eff4a86edf",
+    "rtl/dsp/analysis/peak_rms.v": "586665a26d52b05d3fa9d5db0279079c7a7d189979c2c97835710deeb9d9a7ec",
+    "rtl/dsp/arithmetic/gain_ramp.v": "11a3a3cbcfe6693db969b2a2a97072f1f6da5b293067a6e40a96ca712d026d95",
+    "rtl/dsp/arithmetic/mix_mac.v": "8ca851b862024bf009031dbec458e4032105a9ebb8e5dc7079df74176783ae1d",
+    "rtl/dsp/arithmetic/round_sat.v": "d99a8812e7662f06b90f71e6d1adf960be3e07fd71f0b747192753f0612a4e9a",
+    "rtl/dsp/arithmetic/sample_gain.v": "5448373b5933926ea3da7391effed3cb444f95fd6d86d9abd935f39da7f5e170",
+    "rtl/dsp/filters/filter_dot.v": "33dbf9125a173fae53400b74d57f56e4ab4d991e29d59d9d6f3da0e9b81d1ed6",
+    "rtl/dsp/filters/stream_biquad.v": "16731807f33ce0c0f69b52fa4e53a77785f352773fbca080911d21b1ed89716a",
+    "rtl/dsp/filters/stream_fir.v": "de17a5b41d5a33e454934b09f023c6067a7474d69a22077d43d67d6a4d4dc913",
+    "rtl/top/betty_dsp_probe.v": "cc39a539a1fec8a126d96f47f76fe0c5f904cb4fbeaf597539f73c74e2bfd6cd",
+    "rtl/top/betty_foundations.v": "d32c8024b68a3e0ad1c207f9803d3f505ddc381168039969f3a6df6f2a9d3f96",
+    "rtl/top/betty_probe.v": "9af3656e854c3380ff38634ba1b99eea56a123593162072b6889615557aba7b6",
+    "scripts/budget.py": "98a0bebbe42045ccf6a5c0187d64da630ef4268ff1772b2fde53811e5627e18d",
+    "scripts/fir_cost.sh": "5a44573ce06014ecffbe8f0a2249745b7535f863b154fdcadd0054d0f164b92c",
+    "scripts/ise.sh": "6ab82783a5a77247cb4eb9f33167b60e0ae124bf75573db2de9ffb6d5d6f3fe8",
+    "scripts/phase1_report.py": "59f41cd5a3a8105419c385e5c1384022d85d2752bc0a202edd7af7a74768a6d4",
+    "scripts/precision.py": "ffff5603a24561a58147b36f04250a06e41a28fa6dcc17712641bcdcbd0eebd4",
+    "scripts/prepare.py": "3d8e4e8ee65ae889bdb400d7576e244a68f7acb8d05b85ec1fe2652fe4e9a848",
+    "scripts/regress.sh": "fda5b0dddaedfe2f30a2e58bc60a962d7227200e994d1e5d81c5ce8d1dff0aa5",
+    "scripts/sim.sh": "7a08ff806674cdc8ec5aa66dd8d565f562dd639c72f7248ab3319e0ccb8c7d03",
+    "scripts/summarize.py": "8b0be542b02c45cd2a96381303152ae4e3f8b6ff3ff51385fcb9814bdb55996d",
+    "simulation/integration/tb_arithmetic.v": "74fb9684110481a65ce16fc7958ac00b95bfb73c5bb593783396a5a2a2923243",
+    "simulation/integration/tb_foundations.v": "9302775d62fad23f24bfcc9b0d3c54a4d220b1e7267db2067ea5e1ac7eb95001",
+    "simulation/unit/tb_decay.v": "17baea1b144df4c293fdbb775cee6335dc8c8c9f7b29504aebd6a0faa6f3138d",
+    "simulation/unit/tb_filters.v": "1ec1feb68c9b06c2790c6376bfce4b7ebbef31feec41b13e4952c4fc4ba66c2d",
+    "simulation/unit/tb_fir_limits.v": "7a7f151af4de94bc2b9cb3f8518bc7a8d98f82d0a57bc935ea12c8eb1bd67ee6",
+    "simulation/unit/tb_mac_width.v": "62a59f8ab632ffcd580ead52a98612dca08797c5f4a5d65975671162d9f80f41",
+    "simulation/unit/tb_meter.v": "8757ea38b29a627c97deb21cc5589487a92c9266aae16ccbe5e93637e0a1642a",
+    "simulation/unit/tb_probe.v": "c36d0ff1cd854d3f6a7174f75f7702e993d522ad9cba69f24dbfc0e690ab0acf",
+    "simulation/unit/tb_round_sat.v": "b62ad1459ec4055d08d183c686bcc07fcf4aa52de908af5c7c0a4b19eeafe1e7",
+    "tests/regression/test_arithmetic.py": "d905b47d1ab57bd553f6869b98756444ac34e16dfb0641de037ed1f0104144ac",
+    "tests/regression/test_filters.py": "92ae97741e6fcafca577cbbf0a00af7d8f168cb4bc21a2bf4eb809643134665d",
+    "tests/vectors/foundations.py": "9b05e42185aff4a3d666d8f68cff7b2b93d94e6dc49c4ac4137a016b20fa3d3e",
+    "tests/vectors/generate.py": "71a5a467bc365353e0a1dad2a63a4a939a4486a7d00a714a38a5d22466571985"
+  }
+}

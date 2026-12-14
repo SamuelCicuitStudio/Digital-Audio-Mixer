@@ -9,6 +9,8 @@ root = Path(__file__).resolve().parents[1]
 for arguments in (
     ["-m", "unittest", "discover", "-s", "tests/regression", "-v"],
     ["tests/vectors/generate.py"],
+    ["tests/vectors/foundations.py"],
     ["scripts/budget.py"],
+    ["scripts/precision.py"],
 ):
     subprocess.run([sys.executable, *arguments], cwd=root, check=True)

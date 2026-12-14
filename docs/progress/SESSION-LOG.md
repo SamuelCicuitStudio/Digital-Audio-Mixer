@@ -263,3 +263,13 @@ Added the [FPGA workspace](../../fpga/README.md) with ISE project, Verilog, UCF,
 Four Python tests, full ISim and Icarus passed. Both targets completed XST, NGDBuild, MAP, PAR and TRCE at an 8 ns internal constraint. The [report](../../fpga/docs/FPGA-VALIDATION-REPORT.md) records paths, resources, slack, warnings and exclusions. No board timing, hardware measurements or complete mixer are claimed.
 
 **Next** — Continue phase 1 with a wider accumulator, FIR and biquad validation and metering. Defer remaining component choices pending the [hardware requirements](../../fpga/docs/HARDWARE-REQUIREMENTS.md).
+
+## S022
+
+**14 December 2026 — DSP foundations and filter precision**
+
+Started on main at c06b3c6. Added the [Phase 1 ISE project](../../fpga/projects/ise/foundations.xise), wide MAC comparison, parameterized FIR, direct-form I biquad, timestamped peak and RMS meter, integer and SciPy models and deterministic regressions. The 64-bit sum retained cancellation after a 48-bit overload. Corrected DC gain in quantized Butterworth coefficients and carried the biquad rounding remainder to suppress the tested impulse tails.
+
+All nine Python tests passed. ISim and Icarus agreed across nine benches including 3,857 completed lane samples and 84,000 decay samples. The combined lane completed XST, NGDBuild, MAP, PAR and TRCE on the XC7A200T. The [report](../../fpga/docs/PHASE-1-RESULTS.md) records internal timing, the FIR resource comparison, numerical checks, warnings and open physical tests.
+
+**Next** — Begin Phase 2 with cascaded filter sections and a single channel strip. Recheck the small hold margin under integration. Leave board I/O constraints and hardware performance open.

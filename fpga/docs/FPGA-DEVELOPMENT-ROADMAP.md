@@ -19,9 +19,11 @@ The FPGA programme precedes selection of the remaining electronics. Preserve a w
 
 ## Next work package
 
-1. Compare a 64-bit MAC against the 48-bit stress case. Verify cancellation after overload and quantify ordering error. Define rounding and clipping only at controlled output boundaries.
-2. Build a parameterized direct FIR with an impulse identity, all-ones stress and bypass alignment. Test coefficient swaps and reset history. Count inferred DSP and BRAM versus taps.
-3. Implement one second-order IIR section. Quantize a coefficient sweep for all rates and reject unstable poles. Record impulse error and low-level decay before cascading.
-4. Add timestamped peak and RMS metering. Run the complete arithmetic regression, route the chain and report worst-case cycles before enabling dynamics.
+The [Phase 1 lane](PHASE-1-RESULTS.md) passed simulation and internal timing. Begin Phase 2 with one configurable channel strip.
+
+1. Cascade validated sections for DC blocking, high-pass, low-pass, shelves and peaking EQ. Compare state range, impulse response and phase against the floating reference.
+2. Add envelope detection, gain reduction, attack, hold and release. Check linked channels, bypass alignment, overdrive and silence before introducing optional automatic controls.
+3. Implement bounded coefficient and bypass transitions. Reject unstable or incomplete sets before activation. Check latency and meter timing with live changes.
+4. Synthesize and route the complete strip. Recheck setup and hold, quantify headroom at each stage and record the cycle budget before extending to multiple streams.
 
 Keep rates independent. A 96 kHz result cannot qualify 48 or 192 kHz, a six-unit graph or a physical audio path.

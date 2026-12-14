@@ -10,9 +10,15 @@
 | [Counter](../simulation/unit/tb_probe.v) | Independent expected counter | 70,000 edges including stall, wrap and reset match |
 | [Quantizer](../simulation/unit/tb_round_sat.v) | Absolute-value rounding at reduced width | Every 12-bit input matches signed 7-bit output and clip flag |
 | [Arithmetic integration](../simulation/integration/tb_arithmetic.v) | [Vector generator](../tests/vectors/generate.py), independent float and integer results | At every edge compare ramp, valid, output sample, both clips and raw accumulator including stalls and resets |
-| [Implementation](../scripts/ise.sh) | XST, translation, MAP, PAR and routed TRCE | Both tops target the selected part, route completely and meet the internal constraint with nonzero path coverage |
+| [Wide MAC](../simulation/unit/tb_mac_width.v) | Exact signed total and a separate 48-bit saturating sum | Compare all 768 products including both cancellation orders |
+| [Filter primitives](../simulation/unit/tb_filters.v) | Integer FIR and direct-form I biquad | Compare results, flags and valid edges for 1,024 independent stimuli while changing busy inputs |
+| [16-tap FIR](../simulation/unit/tb_fir_limits.v) | Directed impulse, all-ones, extreme products, bypass, reset and coefficient swaps | 53 checks including the positive 2⁶⁶ sum |
+| [Meter](../simulation/unit/tb_meter.v) | Integer square root, unsigned absolute peak and wrapping tag | 64 consecutive 32-sample windows, one input per clock, reset during root extraction |
+| [Combined lane](../simulation/integration/tb_foundations.v) | Independent transaction model | Verify internal FIR and IIR results, PCM, clipping, wide sum, snapshots, busy writes and four reset interruptions |
+| [Decay](../simulation/unit/tb_decay.v) | Three 20 Hz impulse tails | Require an active response followed by exact zero over the final 1,024 outputs per rate |
+| [Implementation](../scripts/ise.sh) | XST, translation, MAP, PAR and routed TRCE | All three tops target the selected part, route completely and meet the internal constraint with nonzero path coverage |
 
-Run the same generated file through both simulators. Seed 0xB377 drives white noise, frequency-shaped pink-like noise and random control changes. Additional stimuli cover zero, full scale, polarity, half ties, single-code steps, sine, impulse, step response, sweep, clipping of both signs, mid-flight reset and bypass. The vector manifest records counts and a SHA-256 digest. Preserve it with failures and minimize the first failing transaction. Self-checks compare unknowns with case inequality. Require a completion marker even if a simulator exits normally on failure.
+Run the same generated file through both simulators. The [Phase 1 generator](../tests/vectors/foundations.py) starts at seed 0xB378. Seed 0xB377 drives white noise, frequency-shaped pink-like noise and random control changes. Additional stimuli cover zero, full scale, polarity, half ties, single-code steps, sine, impulse, step response, sweep, clipping of both signs, mid-flight reset and bypass. The vector manifest records counts and a SHA-256 digest. Preserve it with failures and minimize the first failing transaction. Self-checks compare unknowns with case inequality. Require a completion marker even if a simulator exits normally on failure.
 
 ## Qualification matrix
 

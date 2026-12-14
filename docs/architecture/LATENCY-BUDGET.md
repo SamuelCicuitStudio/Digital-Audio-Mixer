@@ -53,6 +53,10 @@ The [calculation script](../../fpga/scripts/budget.py) holds the converter alloc
 
 The 150 µs local stretch goal cannot fit the present converter allocations plus overhead. Review filter modes and frame scheduling first. Bypass optional insertions on the fast path. Document FIR group delay, lookahead, block processing, intentional delays and wet/dry alignment per profile. [Routed arithmetic timing](../../fpga/docs/FPGA-VALIDATION-REPORT.md) covers internal logic only.
 
+## Phase 1 digital measurement
+
+The [combined DSP lane](../../fpga/docs/PHASE-1-RESULTS.md) took 25 clocks from input acceptance to valid PCM output in simulation. That is 0.200 µs at the routed 125 MHz constraint. It can accept a new sample after 26 clocks. The meter runs independently. Account separately for filter group delay, parallel channels, scheduling and clock crossings. The single-lane experiment does not replace the full FPGA allowance above.
+
 ## USB payload (separate path)
 
 At 96 kHz with 32-bit slots, twelve active local channels use 36.864 Mbit/s in total. A fixed 12 + 12 USB profile uses 73.728 Mbit/s. See the [USB endpoint budget](../decisions/ADR-004.md#payload-and-endpoint-budget) and [network calculations](LINKED-MIXERS.md#first-bandwidth-check). Buffering, scheduling and conversion contribute to host round trips.

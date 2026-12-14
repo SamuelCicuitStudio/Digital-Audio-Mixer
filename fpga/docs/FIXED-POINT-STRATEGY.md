@@ -10,10 +10,10 @@ Use two's complement. Qm.n counts the sign in m. A 32-bit transport slot describ
 | Signed gain | Q3.15, unity 32768, range −4 to 4 − 2⁻¹⁵ | Tested probe |
 | Product | Full 24 × 18 → 42 bits, Q4.38 | Tested probe |
 | Gain output | Divide product by 2¹⁵, round nearest ties to even, clamp to signed 24 bits | Tested probe |
-| MAC | 48 bits with 38 fractional bits, 49-bit sum for overflow detection, saturate each addition | Tested probe only |
-| Working sample | Q5.27, ±16 range, 4 integer guard bits above PCM. Shift a PCM code left 4 after widening. | Compare against Q1.31 |
-| Biquad | Begin Q3.29 coefficients × Q5.27 samples → 64-bit products, 67-bit five-term sum before rescaling | Proposed. Bound state growth independently. |
-| FIR | W sample bits + C coefficient bits + ceil(log₂ T) for T terms | Tighten from sum of absolute tap weights and measured crest factor |
+| MAC | 48 or 64 bits with 38 fractional bits, one overflow guard bit, saturate each addition | [Cancellation test](PHASE-1-RESULTS.md) |
+| Working sample | Q5.27, ±16 range, 4 integer guard bits above PCM. Shift a PCM code left 4 after widening. | Used by Phase 1 filters. Q1.31 comparison open |
+| Biquad | Begin Q3.29 coefficients × Q5.27 samples → 64-bit products, 67-bit five-term sum before rescaling | Tested one section. Bound state growth for cascades. |
+| FIR | W sample bits + C coefficient bits + ceil(log₂ T) for T terms | Tested T = 3, 8 and 16. Tighten from sum of absolute tap weights and crest factor |
 | Dynamics | 32-bit square → 64 bits. Add ceil(log₂ N) guards for an N-sample energy window before division. | Compare scaled accumulators and wider state |
 | Mixer | 32 × 18 → 50 bits. Allow 58 bits for a 192-way sum or test a 64-bit accumulator. | Proposed. Quantize once per destination. |
 
@@ -29,4 +29,4 @@ At the next rising edge, `out_valid` marks both the scaled 24-bit sample and the
 
 The integer model divides by a power of two using a signed floor quotient and nonnegative residue. Increment above half, or on a half with an odd quotient. Compare against independent floating rounding and absolute-magnitude test vectors. Track signed bias, peak and RMS error, spectra, SNR, THD+N, clip counts and truncation versus convergent rounding for each reduction. Evaluate triangular dither at final output only, with reproducible independent channel seeds and a documented noise budget.
 
-For each quantized IIR check pole radius, swept gain, internal state maxima, coefficients near extreme Q and cutoff, interpolation stability, impulse decay, silence after excitation and limit cycles. Fixed-point values have no floating denormals. Test zero and ±1 LSB explicitly. Validate tiny signals in the float reference separately. No filter accuracy or audible quality has been established.
+For each quantized IIR check pole radius, swept gain, internal state maxima, coefficients near extreme Q and cutoff, interpolation stability, impulse decay, silence after excitation and limit cycles. Fixed-point values have no floating denormals. Test zero and ±1 LSB explicitly. Validate tiny signals in the float reference separately. The [precision study](PHASE-1-RESULTS.md) reports error against SciPy and measured digital impulse tails for selected filters. Converter and listening tests remain open.

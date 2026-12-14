@@ -80,7 +80,7 @@ After power review, compare disabled, idle and full approved load under simultan
 
 Covers REQ-FPGA-001–004 and REQ-LAT-004. Run the [self-checking tests](../../fpga/docs/FPGA-TEST-PLAN.md) and collect the [validation evidence](../../fpga/docs/FPGA-VALIDATION-REPORT.md) for each milestone.
 
-1. Verify the target, testbench completion markers, nonzero clock path coverage and complete routing of both probes. Inspect every warning and unconstrained group.
+1. Verify the target, testbench completion markers, nonzero clock path coverage and complete routing of the probes and [Phase 1 DSP lane](../../fpga/docs/PHASE-1-RESULTS.md). Inspect every warning and unconstrained group.
 2. Compare fixed-point and floating-point results for each DSP stage. Qualify the admitted workload at each supported rate before enabling its graph.
 3. Exercise one to six devices with worst-case simultaneous local, link, computer and management traffic. Check the 250 µs local and 300 µs remote targets on synchronized analog captures. Track the 150 µs local stretch case separately.
 4. Keep simulation, implementation, external I/O qualification and bench evidence separate. Close V02–V04, V15 and V23 independently.

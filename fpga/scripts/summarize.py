@@ -58,10 +58,15 @@ def results(directory, top):
         "xst_warnings": int(field(r"Number of warnings\s*:\s*(\d+)", xst)),
         "map_warnings": int(field(r"Number of warnings:\s*(\d+)", mapped)),
         "mapped": {
-            key: int(field(r"Number of " + key + r":\s*(\d+)", mapped))
+            key: int(
+                field(r"Number of " + key + r":\s*([\d,]+)\s+out of", mapped).replace(
+                    ",", ""
+                )
+            )
             for key in resources
         },
         "clock_ns": 8,
+        "hold_slack_ns": float(field(r"\|\s*HOLD\s*\|\s*([+\d.-]+)ns", par)),
         "paths_checked": paths,
         "timing_errors": 0,
         "minimum_period_ns": float(field(r"Minimum period is\s+([\d.]+)ns", core)),
@@ -84,7 +89,8 @@ def summarize(log):
         "simulation": (sim / "status.txt").read_text().splitlines(),
         "stimulus": json.loads((sim / "vectors.json").read_text()),
     }
-    for top in ("betty_probe", "betty_dsp_probe"):
+    summary["phase1_vectors"] = json.loads((sim / "phase1.json").read_text())
+    for top in ("betty_probe", "betty_dsp_probe", "betty_foundations"):
         folder = field(r"ISE " + PART + " " + top + r" in .*/([\w.]+)", run)
         summary[top] = results(BUILD / folder, top)
     return summary
@@ -98,7 +104,9 @@ def export(summary, output):
         *BUILD.parent.glob("constraints/ise/*.ucf"),
         *BUILD.parent.glob("scripts/*.sh"),
         *BUILD.parent.glob("reference_models/**/*.py"),
-        BUILD.parent / "tests/vectors/generate.py",
+        *BUILD.parent.glob("tests/vectors/*.py"),
+        *BUILD.parent.glob("scripts/*.py"),
+        *BUILD.parent.glob("tests/regression/*.py"),
     ]
     summary["source_sha256"] = {
         item.relative_to(BUILD.parent).as_posix(): hashlib.sha256(

@@ -7,7 +7,9 @@ cd "$root"
 case "${1:-}" in
     probe) top=betty_probe; files=(rtl/top/betty_probe.v) ;;
     dsp) top=betty_dsp_probe; files=(rtl/dsp/arithmetic/*.v rtl/top/betty_dsp_probe.v) ;;
-    *) echo "usage: bash scripts/ise.sh probe|dsp" >&2; exit 2 ;;
+    foundations) top=betty_foundations
+        files=(rtl/dsp/arithmetic/*.v rtl/dsp/filters/*.v rtl/dsp/analysis/*.v rtl/top/betty_foundations.v) ;;
+    *) echo "usage: bash scripts/ise.sh probe|dsp|foundations" >&2; exit 2 ;;
 esac
 part=xc7a200t-2-fbg484
 mkdir -p build
@@ -39,8 +41,8 @@ stage ngdbuild -p "$part" -uc ../../constraints/ise/probe.ucf design.ngc design.
 stage map -p "$part" -w -ol high -o mapped.ncd design.ngd design.pcf
 stage par -w -ol high mapped.ncd routed.ncd design.pcf
 stage trce -v 10 -u 10 routed.ncd design.pcf -o timing.twr
-grep -iE 'TS_core_clk|Timing errors|Minimum period|Slack:|unconstrained paths|constraints were met' timing.twr | head -n 12
-grep -iE 'Slice Register|Slice LUT|DSP48|bonded IOB' mapped.mrp | head -n 8
+grep -iE 'TS_core_clk|Timing errors|Minimum period|Slack:|unconstrained paths|constraints were met' timing.twr | sed -n '1,12p'
+grep -iE 'Slice Register|Slice LUT|DSP48|bonded IOB' mapped.mrp | sed -n '1,8p'
 grep -qi 'TS_core_clk' timing.twr && grep -qi 'All constraints were met' timing.twr || {
     echo "Review clock constraints and timing.twr" >&2
     exit 1

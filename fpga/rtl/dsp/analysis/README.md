@@ -1,5 +1,5 @@
 # Meters and analysis
 
-Planned work. Start with per-stream peak, RMS and clip snapshots. A slow reader must leave the audio schedule unchanged.
+The [peak and RMS meter](peak_rms.v) returns timestamped snapshots independently of audio. See [window and latency limits](../../../docs/PHASE-1-RESULTS.md).
 
 [Design and verification](../../../docs/DSP-ENGINE.md)

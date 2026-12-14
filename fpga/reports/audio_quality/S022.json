@@ -1,0 +1,176 @@
+[
+  {
+    "rate_hz": 48000,
+    "sweep": {
+      "sections": 16,
+      "max_pole_radius": 0.999345715318,
+      "butterworth_before_dc_adjustment": 0.0002694616,
+      "butterworth_after_dc_adjustment": 3.67332e-05,
+      "worst_complex_error": 3.67332e-05,
+      "worst_case": [
+        "lowpass",
+        20
+      ]
+    },
+    "impulse": {
+      "fir": {
+        "max_abs_pcm_lsb": 0.0268748,
+        "rms_pcm_lsb": 0.0008395
+      },
+      "biquad": {
+        "max_abs_pcm_lsb": 0.0440176,
+        "rms_pcm_lsb": 0.0021688
+      }
+    },
+    "tone_chirp": {
+      "fir": {
+        "max_abs_pcm_lsb": 0.0358584,
+        "rms_pcm_lsb": 0.0182742
+      },
+      "biquad": {
+        "max_abs_pcm_lsb": 0.0611656,
+        "rms_pcm_lsb": 0.0211545
+      }
+    },
+    "tiny": {
+      "fir": {
+        "max_abs_pcm_lsb": 0.0262931,
+        "rms_pcm_lsb": 0.0160842
+      },
+      "biquad": {
+        "max_abs_pcm_lsb": 0.0399565,
+        "rms_pcm_lsb": 0.0209214
+      }
+    },
+    "silence": {
+      "20": {
+        "plain": 72544,
+        "fraction_saved": 0
+      },
+      "80": {
+        "plain": 4459,
+        "fraction_saved": 0
+      },
+      "4200": {
+        "plain": 0,
+        "fraction_saved": 0
+      }
+    }
+  },
+  {
+    "rate_hz": 96000,
+    "sweep": {
+      "sections": 16,
+      "max_pole_radius": 0.999672804516,
+      "butterworth_before_dc_adjustment": 0.0010817284,
+      "butterworth_after_dc_adjustment": 6.34471e-05,
+      "worst_complex_error": 6.34471e-05,
+      "worst_case": [
+        "lowpass",
+        20
+      ]
+    },
+    "impulse": {
+      "fir": {
+        "max_abs_pcm_lsb": 0.0268748,
+        "rms_pcm_lsb": 0.0008395
+      },
+      "biquad": {
+        "max_abs_pcm_lsb": 0.0600127,
+        "rms_pcm_lsb": 0.0042628
+      }
+    },
+    "tone_chirp": {
+      "fir": {
+        "max_abs_pcm_lsb": 0.0361871,
+        "rms_pcm_lsb": 0.0182137
+      },
+      "biquad": {
+        "max_abs_pcm_lsb": 0.074927,
+        "rms_pcm_lsb": 0.0251918
+      }
+    },
+    "tiny": {
+      "fir": {
+        "max_abs_pcm_lsb": 0.0262931,
+        "rms_pcm_lsb": 0.0160842
+      },
+      "biquad": {
+        "max_abs_pcm_lsb": 0.042256,
+        "rms_pcm_lsb": 0.0151531
+      }
+    },
+    "silence": {
+      "20": {
+        "plain": 291015,
+        "fraction_saved": 0
+      },
+      "80": {
+        "plain": 18036,
+        "fraction_saved": 0
+      },
+      "4200": {
+        "plain": 3,
+        "fraction_saved": 0
+      }
+    }
+  },
+  {
+    "rate_hz": 192000,
+    "sweep": {
+      "sections": 16,
+      "max_pole_radius": 0.99983638863,
+      "butterworth_before_dc_adjustment": 0.0043072034,
+      "butterworth_after_dc_adjustment": 0.0005139233,
+      "worst_complex_error": 0.0005139233,
+      "worst_case": [
+        "lowpass",
+        20
+      ]
+    },
+    "impulse": {
+      "fir": {
+        "max_abs_pcm_lsb": 0.0268748,
+        "rms_pcm_lsb": 0.0008395
+      },
+      "biquad": {
+        "max_abs_pcm_lsb": 0.1228993,
+        "rms_pcm_lsb": 0.0088003
+      }
+    },
+    "tone_chirp": {
+      "fir": {
+        "max_abs_pcm_lsb": 0.0356729,
+        "rms_pcm_lsb": 0.0182623
+      },
+      "biquad": {
+        "max_abs_pcm_lsb": 0.175803,
+        "rms_pcm_lsb": 0.0380857
+      }
+    },
+    "tiny": {
+      "fir": {
+        "max_abs_pcm_lsb": 0.0262931,
+        "rms_pcm_lsb": 0.0160842
+      },
+      "biquad": {
+        "max_abs_pcm_lsb": 0.0148443,
+        "rms_pcm_lsb": 0.0038036
+      }
+    },
+    "silence": {
+      "20": {
+        "plain": 1164952,
+        "fraction_saved": 0
+      },
+      "80": {
+        "plain": 72544,
+        "fraction_saved": 0
+      },
+      "4200": {
+        "plain": 20,
+        "fraction_saved": 0
+      }
+    }
+  }
+]

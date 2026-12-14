@@ -2,7 +2,7 @@
 
 **One XC7A200T-2FBG484I per unit** · [Architecture](docs/FPGA-ARCHITECTURE.md) · [Phase gates](docs/FPGA-DEVELOPMENT-ROADMAP.md) · [Validation and current status](docs/FPGA-VALIDATION-REPORT.md)
 
-The first release exercises the selected Artix-7 in Xilinx ISE 14.7. Two small targets have passed simulation and routed internal timing. The [product](../PROJECT.md) still needs its channel processing, routing, communications, board and physical measurements.
+**Phase 1 completed.** Open [foundations.xise](projects/ise/foundations.xise) for the latest circuit. Nine benches passed ISim and Icarus. The [combined DSP lane](docs/PHASE-1-RESULTS.md) met its 125 MHz internal clock constraint in ISE 14.7. The [product](../PROJECT.md) still needs a complete channel strip, routing, communications, board and physical measurements.
 
 **Vivado is optional.** The two Vivado directories reserve space for a future port. Every command below works without it.
 
@@ -22,7 +22,7 @@ cd /home/ise/betty
 bash scripts/regress.sh
 ```
 
-This command loads the ISE environment, runs ISim, then runs XST, NGDBuild, MAP, PAR and TRCE for each target. Set `ISE_SETTINGS` if the installation path differs. A valid ISE installation and licence for the target are required. The FPGA build never calls BitGen. Native reports, tool state and vectors stay under ignored directories. Keep the entire tree together including hidden files.
+This command loads the ISE environment, runs ISim, then runs XST, NGDBuild, MAP, PAR and TRCE for all three targets. Set `ISE_SETTINGS` if the installation path differs. A valid ISE installation and licence for the target are required. The FPGA build never calls BitGen. Native reports, tool state and vectors stay under ignored directories. Keep the entire tree together including hidden files.
 
 To inspect one step in a terminal with ISE tools initialized, use any of these commands.
 
@@ -31,6 +31,8 @@ source /opt/Xilinx/14.7/ISE_DS/settings64.sh
 bash scripts/sim.sh isim
 bash scripts/ise.sh probe
 bash scripts/ise.sh dsp
+bash scripts/ise.sh foundations
+bash scripts/fir_cost.sh
 ```
 
 For an independent simulation on Linux with Icarus Verilog and vvp on PATH, run `bash scripts/sim.sh iverilog` from the same directory after vector preparation. It needs no vendor libraries. Look for the final PASS marker. Test logs include the failing row on a mismatch.
@@ -43,9 +45,21 @@ python fpga/scripts/summarize.py fpga/build/regression.XXXXXX
 
 The summary checks the target, top, complete routing and covered internal timing paths. An optional second file argument exports a portable JSON record with current source hashes. Export before editing sources. The [S021 result](reports/implementation/S021.json) is an example. Avoid publishing raw tool logs, machine paths, licence data and generated pin files.
 
+### Reproduce the Phase 1 evidence
+
+Run the preparation step, both simulators and the foundations implementation above. Run the separate FIR synthesis sweep for the three tap counts. The shell scripts print their own build directories. Substitute their actual names in this command from the repository root. The generated report checks both simulators against the current vectors, then reads PAR, TRCE, MAP and XST reports.
+
+```powershell
+python fpga/scripts/phase1_report.py fpga/build/isim.XXXXXX fpga/build/iverilog.XXXXXX fpga/build/foundations.XXXXXX fpga/build/taps.XXXXXX fpga/build/results.json
+```
+
+Compare [S022 implementation](reports/implementation/S022.json) and [S022 numerical results](reports/audio_quality/S022.json) against the new report and `fpga/build/precision.json`. Use the same checkout throughout. Each file hash covers the contents at export. Different tool versions may change placement and numerical output.
+
 ## Inspect the project
 
-Open [betty.xise](projects/ise/betty.xise) in ISE Project Navigator. The [counter](rtl/top/betty_probe.v) is the default top. [betty_dsp_probe](rtl/top/betty_dsp_probe.v) exercises the four arithmetic modules. The project lists the probe bench. The scripted simulation also builds the quantizer and arithmetic benches with generated vectors. To recreate project metadata in a clean tree without an existing XISE file, run `xtclsh create.tcl` from `projects/ise`.
+The [Phase 1 project](projects/ise/foundations.xise) selects `betty_foundations` for implementation. Use `xtclsh create.tcl foundations` to regenerate it in an empty project directory under the same source tree. Simulate using the scripts to include all generated references.
+
+For the original Phase 0 exercise, open [betty.xise](projects/ise/betty.xise) in ISE Project Navigator. The [counter](rtl/top/betty_probe.v) is the default top. [betty_dsp_probe](rtl/top/betty_dsp_probe.v) exercises the four arithmetic modules. The project lists the probe bench. The scripted simulation also builds the quantizer and arithmetic benches with generated vectors. To recreate project metadata in a clean tree without an existing XISE file, run `xtclsh create.tcl` from `projects/ise`.
 
 | Area | Start here |
 | --- | --- |

@@ -1,21 +1,29 @@
 # FPGA development status and validation
 
-**14 December 2026 · S021** · [Reproduce](../README.md) · [Machine-readable evidence](../reports/implementation/S021.json) · [Test plan](FPGA-TEST-PLAN.md)
+**14 December 2026 · S022** · [Reproduce](../README.md) · [Latest evidence](../reports/implementation/S022.json) · [Test plan](FPGA-TEST-PLAN.md)
+
+## Phase 1 completed
+
+The [DSP foundations report](PHASE-1-RESULTS.md) covers the current combined test circuit, filter precision and implementation limits. Nine Python tests and nine Verilog benches passed. Both ISim and Icarus checked the same deterministic stimuli. A complete channel strip is the next gate.
 
 ## Status by evidence
 
 | Category | Evidence or limit |
 | --- | --- |
 | Confirmed | [ADR-003](../../docs/decisions/ADR-003.md) selects one Artix-7 XC7A200T-2FBG484I per box. The existing fixed Main, local USB, proposed PD and wired monitoring decisions stand. |
-| Proposed | 192 internal stream IDs, hybrid scheduling, 32-bit working precision, 48/64-bit accumulators, clock architecture, packet formats, resource and delay allocations |
-| Implemented | Test counter, convergent rounding and saturation, signed gain, ramp, aligned digital bypass, raw saturating MAC and self-checking benches |
-| Simulated | All three benches passed ISim and Icarus at the tested parameters. Four Python tests passed. |
-| Synthesized and routed | Both listed tops completed XST, NGDBuild, MAP and PAR. No unrouted signals. |
-| Timing validated | TRCE met the 8 ns internal clock constraint for both tops. No external I/O or board timing qualification. |
+| Proposed | 192 internal stream IDs, hybrid scheduling, production precision, clock architecture, packet formats, resource and delay allocations |
+| Implemented | Test counter, convergent rounding and saturation, signed gain, ramp, aligned digital bypass, 48/64-bit saturating MAC, FIR, biquad, tagged peak and RMS metering and self-checking benches |
+| Simulated | Nine benches passed in both simulators at the tested parameters. See the [precision study](../reports/audio_quality/S022.json). |
+| Synthesized and routed | All three tops completed XST, NGDBuild, MAP and PAR. No unrouted signals. |
+| Timing validated | TRCE met the 8 ns internal clock constraint for all three tops. No external I/O or board timing qualification. |
 | Hardware tested | None. No final pin map, bitstream, measured audio, clock quality, cable length or thermal result. |
-| Open | Wider arithmetic, filters, metering, full strip and fabric, serial I/O, LINK, synchronization, network, USB exchange, hardware and supported workloads |
+| Open | Production accumulator limits, cascades, dynamics, full strip and fabric, serial I/O, LINK, synchronization, network, USB exchange, hardware and supported workloads |
 
-## Environment and reproduction
+## Phase 0 evidence · S021
+
+[Original machine-readable summary](../reports/implementation/S021.json). The following results apply to the first two probes. See [S022](PHASE-1-RESULTS.md) for the new combined lane.
+
+### Environment and reproduction
 
 PartGen in ISE 14.7 P.20131013 lin64 reported XC7A200T with FBG484 and speed grade -2. Both XST and the routed design report identified `xc7a200t-2-fbg484`. The industrial suffix remains in the order code. See the [AMD source check](FPGA-RESOURCE-BUDGET.md).
 
@@ -30,7 +38,7 @@ An isolated test copy could synthesize, but MAP rejected the different licensed 
 
 As a negative control, changing the expected MAC clip bit in a temporary vector copy made Icarus report the intended mismatch on row 2. The original vectors remained unchanged.
 
-## Routed internal timing
+### Routed internal timing
 
 The UCF specifies an 8 ns period (125 MHz) on `clk`. Both XST runs reported zero errors and zero warnings. The table uses mapped counts and routed TRCE timing.
 
@@ -43,4 +51,4 @@ Both use one BUFG and no BRAM, MMCM or PLL. The DSP critical path runs from the 
 
 MAP produced 21 warnings for the counter and 160 for the DSP top. The tool reported its update subscription and the missing board LOC and IOSTANDARD constraints. External paths remain unconstrained. The 158 DSP test IOBs expose parallel internal values for this experiment. They do not define a product pin budget. No output of the automatic pin placer is approved for fabrication.
 
-**Phase 0 completed for these probes. Phase 1 is in progress.** Next compare accumulation widths, build a streaming FIR and biquad, measure stability and add peak/RMS metering. The [phase gates](FPGA-DEVELOPMENT-ROADMAP.md) keep later work separate.
+**Phase 0 completed for these probes.** Phase 1 added the combined design. The [phase gates](FPGA-DEVELOPMENT-ROADMAP.md) keep later work separate.

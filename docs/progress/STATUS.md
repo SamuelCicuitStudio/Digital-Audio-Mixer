@@ -2,15 +2,15 @@
 
 [Overview](../../README.md) · [Handbook](../README.md) · [Roadmap](../ROADMAP.md) · [Development log](SESSION-LOG.md)
 
-**14 December 2026 · [S021](SESSION-LOG.md#s021) · FPGA foundations**
+**14 December 2026 · [S022](SESSION-LOG.md#s022) · DSP foundations verified**
 
 [![BETTY with one Wi-Fi connection and fixed Main outputs](../../mechanical/fit-view.png)](../../mechanical/README.md)
 
 ## Current engineering milestone
 
-One [XC7A200T-2FBG484I](../decisions/ADR-003.md) per BETTY will handle real-time audio and communication. [The ISE workspace](../../fpga/README.md) now includes two routed tests. The signed gain, ramp, rounding, saturation and MAC circuit passed 10,618 simulated transactions and met the 125 MHz internal timing constraint with 0.706 ns slack. [Review evidence and limits](../../fpga/docs/FPGA-VALIDATION-REPORT.md).
+One [XC7A200T-2FBG484I](../decisions/ADR-003.md) per BETTY will handle real-time audio and communication. [The ISE workspace](../../fpga/README.md) now includes a routed gain, FIR, biquad and metering lane with a separate 64-bit accumulator. Nine self-checking benches passed in ISim and Icarus. The 25-clock lane met the 125 MHz internal constraint with 0.369 ns setup and 0.034 ns hold margin. [Review the results](../../fpga/docs/PHASE-1-RESULTS.md).
 
-Next compare 48-bit and wider accumulation, implement FIR and biquad primitives, and verify metering. Complete the [FPGA phase gates](../../fpga/docs/FPGA-DEVELOPMENT-ROADMAP.md) before choosing the remaining components. The full mixer, physical I/O timing and audio performance remain unverified.
+Next build a configurable channel strip and recheck timing as filter sections and dynamics are combined. Complete the [FPGA phase gates](../../fpga/docs/FPGA-DEVELOPMENT-ROADMAP.md) before choosing the remaining components. The full mixer, physical I/O timing and audio performance remain unverified.
 
 ## Confirmed scope
 

@@ -12,7 +12,7 @@ echo "Regression log $report"
 {
     status=0
     bash scripts/sim.sh isim || status=1
-    for design in probe dsp; do
+    for design in probe dsp foundations; do
         bash scripts/ise.sh "$design" || status=1
     done
     if [ "$status" = 0 ]; then echo 'PASS regression'; else echo 'FAIL regression'; fi
