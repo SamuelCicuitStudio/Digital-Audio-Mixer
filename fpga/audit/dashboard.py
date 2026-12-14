@@ -190,13 +190,18 @@ def generate(folder):
 
     def load(name):
         p = folder / (name + ".json")
-        records[p.name] = digest(p)
+        records[name + ".json"] = digest(p)
         return json.loads(p.read_bytes())
 
     regression = load("regression-T")
     hierarchy = load("structure-T")
     line = load("full-line-T")
     proof = load("round-sat")
+    paired = load("../implementation/S028T-regression")
+    roster = load("roster-T")
+    presets = load("line-dsp-T")
+    soak = load("soak-T")
+    xst = load("synthesis-T")
     active = hierarchy["elaborated_instances"]
     main = Path("simulation/system.f")
     files = {s for s in main.read_text().splitlines() if s.startswith("rtl/")}
@@ -209,11 +214,54 @@ def generate(folder):
                 hierarchy["files"],
                 proof["sources"],
                 line["sha256"],
+                paired["sha256"],
+                roster["files"],
+                presets["sha256"],
+                soak["sha256"],
+                xst["sources_sha256"],
             ]
         ):
             raise ValueError(f)
     if regression["sha256"][main.as_posix()] != digest(main):
         raise ValueError("file list mismatch")
+    if any(
+        regression[key] != paired[key]
+        for key in ("foundations", "bench_count", "other", "traces")
+    ) or paired["simulators"] != ["ISE 14.7 ISim", "Icarus Verilog"]:
+        raise ValueError("paired results changed")
+    if roster["rates"] != [48000, 96000, 192000] or [
+        r["units"] for r in roster["rows"]
+    ] != list(range(2, 7)):
+        raise ValueError("incomplete position sweep")
+    for row in roster["rows"]:
+        u = row["units"]
+        cases = 3 * u * u
+        if (
+            row["pairs_per_rate"],
+            row["cases"],
+            row["unit_frames"],
+            row["capture_frames"],
+            row["reversed_order"],
+            row["peak_cycles"],
+        ) != (u * u, cases, 52 * u * cases, 52 * cases, 3 * (u * u // 2), 616):
+            raise ValueError("inconsistent position counts")
+    totals = {
+        k: sum(row[k] for row in roster["rows"])
+        for k in ("cases", "unit_frames", "capture_frames", "reversed_order")
+    }
+    if totals != roster["totals"]:
+        raise ValueError("role total changed")
+    if (
+        presets["wet_and_gain_checks"] != 9 * 76 * 6 * 12
+        or presets["processed_flex_checks"] != 9 * 52 * 5 * 4
+    ):
+        raise ValueError("incomplete programmed strip run")
+    if (
+        soak["input_strip_jobs"] != soak["frames"] * soak["boxes"] * 12
+        or soak["frames"] != 8192
+        or soak["boxes"] != 6
+    ):
+        raise ValueError("short workload")
     passed = {}
     for row in regression["foundations"] + [
         x["result"] for x in regression["other"].values()
@@ -293,6 +341,35 @@ def generate(folder):
         "bench_counts": {k: len(v) for k, v in benches.items()},
         "tests": benches,
         "six_box_checks": trials,
+        "dual_simulators": paired["simulators"],
+        "paired_traces": len(paired["traces"]),
+        "stable_line_cases": {
+            **totals,
+            "words_checked": 72 * totals["capture_frames"],
+            "rate_hz": roster["rates"],
+        },
+        "preset_run": {
+            k: presets[k]
+            for k in (
+                "wet_and_gain_checks",
+                "inactive_lane_checks",
+                "processed_flex_checks",
+            )
+        },
+        "extended_run": {
+            k: soak[k]
+            for k in (
+                "frames",
+                "boxes",
+                "input_strip_jobs",
+                "route_uploads_after_boot",
+                "strip_uploads_after_boot",
+            )
+        },
+        "synthesis_only": {
+            "period_estimate_ns": xst["estimated_period_ns"],
+            "counts": xst["estimated_utilization"],
+        },
         "qualified_hardware_profiles": 0,
     }
 

@@ -4,7 +4,12 @@
     "regression-T.json": "0daf587c27c0566e32d66048417d0da7bcd36cce727b6dcb4b5c66e96abd181f",
     "structure-T.json": "630ba0e6087b2acc66cdce3faecaaa5f4ad048cb01e9be5a89ebc15c70210cd7",
     "full-line-T.json": "513618914bc0d696e522a84951e1424ecafc2b5a10350366ad020e3406d65ef5",
-    "round-sat.json": "47a8bab4e60fa3769c707ca45268a9b2f42b2b389ead765b3f7485de6bd79698"
+    "round-sat.json": "47a8bab4e60fa3769c707ca45268a9b2f42b2b389ead765b3f7485de6bd79698",
+    "../implementation/S028T-regression.json": "8b502a5ee592b5ac7b301d7a2c8f1edb1c8d830d75ace6d2beb46bb156e17554",
+    "roster-T.json": "de34cc4c8db8846fb1bf326e483df672dcdc2deea6c161e8a9daa1d73299fec2",
+    "line-dsp-T.json": "3478222540fc66412db8128d9a35b45526e546d03eb54ca0d7017ac42e2358a6",
+    "soak-T.json": "765651e3e2e100488b0bfd20fa664fe1958a0bd7edc9e6260311f4c4fb6e88cb",
+    "synthesis-T.json": "bafc147c5d3d7c71aab2f3f38706c9a4d0dd3be7e798aa41f39ef4e92c262939"
   },
   "integrated_source_count": 31,
   "capabilities": 24,
@@ -426,5 +431,47 @@
       "peak_cycles": 616
     }
   ],
+  "dual_simulators": [
+    "ISE 14.7 ISim",
+    "Icarus Verilog"
+  ],
+  "paired_traces": 11,
+  "stable_line_cases": {
+    "cases": 270,
+    "unit_frames": 68640,
+    "capture_frames": 14040,
+    "reversed_order": 132,
+    "words_checked": 1010880,
+    "rate_hz": [
+      48000,
+      96000,
+      192000
+    ]
+  },
+  "preset_run": {
+    "wet_and_gain_checks": 49248,
+    "inactive_lane_checks": 20520,
+    "processed_flex_checks": 9360
+  },
+  "extended_run": {
+    "frames": 8192,
+    "boxes": 6,
+    "input_strip_jobs": 589824,
+    "route_uploads_after_boot": 256,
+    "strip_uploads_after_boot": 255
+  },
+  "synthesis_only": {
+    "period_estimate_ns": 6.47,
+    "counts": {
+      "Number of Slice Registers": 75523,
+      "Number of Slice LUTs": 96564,
+      "Number used as Logic": 89562,
+      "Number used as Memory": 7002,
+      "Number of Block RAM/FIFO": 122,
+      "Number of bonded IOBs": 187,
+      "Number of DSP48E1s": 252,
+      "Number of BUFG/BUFGCTRLs": 4
+    }
+  },
   "qualified_hardware_profiles": 0
 }

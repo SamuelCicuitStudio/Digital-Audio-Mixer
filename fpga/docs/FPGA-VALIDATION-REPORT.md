@@ -29,7 +29,7 @@
 | External memory and optional DSP | Zero external memory for the current mixer. Largest history model 115,906,560 bytes, 76.8 MB/s. Zero integrated optional effects. | [History study](../reports/audit/history.json) · [Phase 8](PHASE-8-RESULTS.md). Controller and wet-path deadlines open. |
 | Remaining limits | Physical CDC constraints, sample discipline, output DSP, host drivers, analog interlocks, measured clocks, board and acoustics. | [Priorities](FPGA-CONCERNS-TRACKER.md) · [Hardware requirements](HARDWARE-REQUIREMENTS.md). |
 
-Speeds, periods and margins in three-value lists use 48, 96 and 192 kHz in that order. [The index builder](../audit/dashboard.py) verifies the 31 source digests against the hierarchy, SAT manifest, regression and line test. It requires matching test sources, unique passing names, all nine primary scenarios and the independent repeated case. Run `python3 audit/dashboard.py build/dashboard.json` from `fpga/` and compare with the [published inventory](../reports/audit/dashboard.json).
+Speeds, periods and margins in three-value lists use 48, 96 and 192 kHz in that order. [The index builder](../audit/dashboard.py) checks the 31 source digests against the hierarchy, proofs, both simulator reports, XST, six-box workloads and ordered role sweep. It checks scenario counts, paired traces and matching bench files. The [negative controls](../audit/dashboard_negative.py) deliberately alter six fields in temporary copies and require each inconsistency to be rejected. Run `python3 audit/dashboard.py build/dashboard.json` from `fpga/` and compare with the [published inventory](../reports/audit/dashboard.json).
 
 ## Phase 9 · S030
 
