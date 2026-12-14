@@ -587,3 +587,11 @@ The [Main observer](../../fpga/experiments/main_pair/README.md#parallel-timing-e
 **14 December 2026 — Linked input access and group sum study**
 
 [The linked preview](../../control-ui/README.md#try-a-linked-stage) fits whole strips beside the master and jumps to a named input across devices. The updated landscape tests passed. An isolated [group sum](../../fpga/experiments/main_pair/README.md#collecting-one-group-main) matched 1,008 rational stereo results in two simulators. The proposed packet layout preserved raw slots in a Python study. B31 stays open. The integrated hardware and running ISE job are unchanged.
+
+## S030V
+
+**14 December 2026 — Fixed strips, file playback and board profiles**
+
+[Console 0.3](../../control-ui/README.md) preserves the eight-input control widths as inputs are added. Each strip has separate Gate, Comp, Limit and 48 V targets. On a phone the four keys share a row. Mouse dragging, touch scrolling and fader motion have independent tests. Chromium compared Mixer and AUX dimensions at seven screen sizes across eight input counts. The broader console checks include 22 landscape sizes.
+
+The [loopback receiver](../../control-ui/tools/README.md) advertises two illustrative profiles. Only one accepts the Player stream. The browser test measured left and right PCM16 peaks of 2,063 and 1,031 for a synthetic stereo WAV at −18 dB. The Main graph detected the 1 kHz component. The transport stops on disconnect. Tests caught a receiver length boundary that rejected full blocks and a race between socket close and queued audio. The console still needs a real gateway, validated device controls, clock adaptation and an admitted playback return before hardware use.

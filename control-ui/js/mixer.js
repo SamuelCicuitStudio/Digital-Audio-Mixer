@@ -42,6 +42,7 @@ function setLevel(i, value) {
   el.setAttribute("aria-valuetext", db(v) + " dB");
   $("v" + i).textContent = db(v);
   if (c) updateBudget();
+  else if (ui.bus < 0) applyPlaybackMute();
 }
 function panText(c) {
   return c.pan === 0 ? "C" : (c.pan > 0 ? "R" : "L") + Math.abs(c.pan);
@@ -69,13 +70,22 @@ function lane(c) {
     ? 'data-op="master" data-val="EQ"'
     : `data-op="select" data-val="${i}" ${pressed(sel)}`;
   const eq = master ? 'data-op="master" data-val="EQ"' : `data-op="mini" data-val="${i}"`;
-  const dyn = master ? 'data-op="master" data-val="Dynamics"' : `data-op="dynMini" data-val="${i}"`;
+  const dyn = [
+    ["Gate", "Gate", "gate"],
+    ["Compressor", "Comp", "comp"],
+    ["Limiter", "Limit", "limit"],
+  ]
+    .map(
+      ([processor, label, key]) =>
+        `<button class="processor-key" data-op="dynMini" data-val="${i}" data-prop="${processor}" data-active="${!!ch[key]}" aria-label="${esc(name)} ${processor} · ${ch[key] ? "on" : "off"}" title="${processor}"><span>${label}</span><b>${label[0]}</b></button>`,
+    )
+    .join("");
   return `<article class="strip ${master ? "master" : ""} ${sel ? "selected" : ""}" style="--accent:${accent}" data-lane="${i}">
  <button class="cap" ${cap}><span>${tag}</span><b>${esc(name)}</b></button>
  <button ${eq} title="${esc(name)} equalizer" aria-label="${esc(name)} equalizer" class="minigraph"><svg viewBox="0 0 96 30" preserveAspectRatio="none" id="mini${i}">${tinyEQ(ch)}</svg></button>
- ${master ? '<div class="main-label">Stereo · FX preview</div>' : `<label class="pan"><input type="range" data-pan="${i}" aria-label="${esc(name)} pan" min="-100" max="100" value="${c.pan}"><output>${panText(c)}</output></label>`}
+ ${master ? '<div class="main-label" title="Stereo · FX preview"><span>Stereo · FX preview</span><b>FX</b></div>' : `<label class="pan"><input type="range" data-pan="${i}" aria-label="${esc(name)} pan" min="-100" max="100" value="${c.pan}"><output>${panText(c)}</output></label>`}
  <div class="strip-tools">
- <button class="dyn-mini" ${dyn} aria-label="${esc(name)} dynamics" title="Dynamics"><span class="${ch.gate ? "lit" : ""}">G</span><span class="${ch.comp ? "lit" : ""}">C</span><span class="${ch.limit ? "lit" : ""}">L</span><b>Dyn</b></button>
+ ${dyn}
  ${master ? "" : `<button class="phantom" data-op="phantom" data-val="${i}" ${pressed(c.phantom)} aria-label="48 V for ${unitName(c.box)} FLEX ${num(c.i)} ${esc(name)}" ${c.source === "Mic XLR" ? "" : 'disabled title="48 V disabled on line inputs"'}>48 V</button>`}
  </div>
  ${sliderZone(i, name, fvalue(c), master)}

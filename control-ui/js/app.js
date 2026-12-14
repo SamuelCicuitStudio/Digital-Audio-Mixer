@@ -4,7 +4,9 @@ const pages = {
   Mixer: mixer,
   Patch: patch,
   Routing: monitorMix,
+  Player: playerPage,
   Scenes: scenes,
+  Boards: boardsPage,
   System: systemPage,
 };
 let toastTimer;
@@ -50,10 +52,10 @@ function header() {
 }
 function footer() {
   $("status").innerHTML =
-    `<div class="demo-dot"><i></i> DEMO</div><span>${state.count === 1 ? "Betty 01" : state.count + " × Betty"} · Main B${num(state.mainUnit)}</span>
+    `<div class="demo-dot"><i></i> DEMO<span class="version">· 0.3</span></div><span>${state.count === 1 ? "Betty 01" : state.count + " × Betty"} · Main B${num(state.mainUnit)}</span>
  <span>${ins().length} IN / ${outs().length} OUT</span><span>${state.rate} kHz</span>
  <span class="status-pc">${state.network ? "NETWORK " + state.count * 12 + " ch" : "NETWORK off"} · USB ${activeUSB() ? "B" + num(state.pc) + " · 12 ch" : "off"}</span>
- <div class="spacer"></div><span class="offline">Offline preview · Simulated meters</span>
+ <div class="spacer"></div><span class="offline">Mixer preview · Simulated meters</span>
  ${tool("pause", ui.paused ? "Resume meters" : "Pause meters", ui.paused ? "play" : "pause", "", 14)}`;
 }
 function render() {
@@ -62,6 +64,7 @@ function render() {
   prepareLinks();
   sync();
   syncSpectrum();
+  applyPlaybackMute();
   const top = $("workspace").scrollTop;
   const prior = document.querySelector(".strips");
   if (prior) ui.scroll = prior.scrollLeft;
@@ -76,6 +79,7 @@ function render() {
   $("workspace").scrollTop = top;
   if ($("body")) $("body").scrollTop = prev;
   restoreStrips();
+  drawPlayer();
   const activeBus = document.querySelector('.busList [aria-pressed="true"]');
   if (activeBus) activeBus.scrollIntoView({ block: "nearest", inline: "nearest" });
   paintRanges();
@@ -193,6 +197,33 @@ function act(b) {
     c = selected(),
     t = mixChannel(i);
   switch (op) {
+    case "scanBoards":
+      scanBoards();
+      break;
+    case "boardProfile":
+      fleet.view = val;
+      render();
+      break;
+    case "chooseBoard":
+      selectPlayerTarget(val);
+      go("Player");
+      break;
+    case "loadTrack":
+      $("trackFile").click();
+      break;
+    case "playTrack":
+      togglePlayback();
+      break;
+    case "stopTrack":
+      stopPlayback(true);
+      break;
+    case "loopTrack":
+      deck.audio.loop = !deck.audio.loop;
+      drawPlayer();
+      break;
+    case "ejectTrack":
+      loadTrack(null);
+      break;
     case "goto":
       go(val);
       break;
@@ -273,7 +304,9 @@ function act(b) {
       openChannel(i, "EQ");
       break;
     case "dynMini":
-      openChannel(i, "Dynamics");
+      ui.dyn = prop;
+      if (i === -1) openMaster("Dynamics");
+      else openChannel(i, "Dynamics");
       break;
     case "tab":
       ui.tab = val;
@@ -475,6 +508,13 @@ document.addEventListener("change", (e) => {
       if (v !== "") jumpInput(i);
       el.value = "";
       break;
+    case "trackFile":
+      if (el.files[0]) loadTrack(el.files[0]);
+      break;
+    case "playerTarget":
+      selectPlayerTarget(v);
+      render();
+      break;
     case "monitorUnit":
       chooseMonitor(i);
       break;
@@ -561,6 +601,7 @@ document.addEventListener("pointerdown", (e) => {
   const el = e.target.closest("[data-fader], #graph, #curve, input[type=range]");
   if (!el) return;
   if (el.type === "range") {
+    if (el.closest(".player-view")) return;
     remember();
     return;
   }
@@ -603,6 +644,15 @@ document.addEventListener("input", (e) => {
   const el = e.target;
   if (el.type !== "range") return;
   paintRange(el);
+  if (el.id === "seekTrack" || el.id === "playerVolume") {
+    if (el.id === "seekTrack") deck.audio.currentTime = +el.value;
+    else {
+      deck.level = +el.value;
+      applyPlaybackMute();
+    }
+    drawPlayer();
+    return;
+  }
   const { param, pan, send, log } = el.dataset;
   if (pan !== undefined) {
     const c = mixChannel(+pan);
@@ -645,7 +695,12 @@ document.addEventListener("keydown", (e) => {
     undo(e.shiftKey);
     return;
   }
-  if (e.target.type === "range" && /Arrow|Home|End|Page/.test(e.key)) remember();
+  if (
+    e.target.type === "range" &&
+    !e.target.closest(".player-view") &&
+    /Arrow|Home|End|Page/.test(e.key)
+  )
+    remember();
   if (e.target.dataset?.fader !== undefined) {
     const i = +e.target.dataset.fader,
       v = fvalue(mixChannel(i));

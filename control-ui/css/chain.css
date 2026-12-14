@@ -1,26 +1,32 @@
 /* SPDX-License-Identifier: MIT */
 /* Only the input rack moves sideways. The bus fader never scrolls. */
+.strips.scrollable :is(.cap, .minigraph, .meter, .scale) {
+  cursor: grab;
+  user-select: none;
+}
+.strips.grabbing,
+.strips.grabbing * {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
 .strips {
   overscroll-behavior-inline: contain;
   scrollbar-width: thin;
   touch-action: pan-x;
   scroll-snap-type: x proximity;
 }
-.strips .strip {
-  flex: 1 0 clamp(122px, 9.1vw, 168px);
-  min-width: 0;
-}
-.strips:not(:has(> :nth-child(7))) .strip {
-  flex-basis: 90px;
+/* Width depends only on the viewport. Reserve up to eight complete strips. */
+.channels .strips > .strip {
+  flex: 0 0 clamp(122px, 9.1vw, 168px);
+  min-width: var(--lane-width, 0);
+  max-width: none;
 }
 .strip.master {
   max-width: 212px;
 }
 .linked .desk-head .input-title {
   display: flex;
-}
-.channels .strips:has(> :nth-child(7)) .strip {
-  min-width: var(--lane-width, 0);
 }
 .stripJump {
   position: relative;
@@ -52,8 +58,7 @@
   color: var(--accent);
   background: color-mix(in srgb, var(--accent) 18%, #111820);
 }
-.stripNav,
-.strip-tools {
+.stripNav {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -74,31 +79,43 @@
   color: #bcd1e4;
 }
 .strip-tools {
-  min-height: 32px;
-  justify-content: space-evenly;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 32px;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.strip-tools button {
+  font:
+    600 12px Inter,
+    sans-serif;
+  min-height: 0;
+  height: 100%;
+  border-radius: 6px;
+  padding: 0;
+  letter-spacing: 0;
+  color: #aebccc;
+  background: #202832;
+}
+.strip-tools .processor-key[data-active="true"] {
+  background: color-mix(in srgb, var(--accent) 13%, #171e26);
+  border-color: color-mix(in srgb, var(--accent) 42%, #17202a);
+  color: var(--accent);
+}
+.strip .main-label b,
+.strip-tools .processor-key b {
+  display: none;
 }
 .strip-tools .phantom {
-  font: 12px var(--mono);
-  font-weight: 600;
-  min-height: 30px;
-  padding: 3px 8px;
-  letter-spacing: 0;
-  white-space: nowrap;
+  color: var(--ink);
+}
+.master .strip-tools button:last-child {
+  grid-column: 1/-1;
 }
 .strip-tools .phantom[aria-pressed="true"] {
   border-color: #ff7379;
   background: #812f38;
   color: #fff;
-}
-.strip-tools .dyn-mini {
-  min-height: 31px;
-}
-.strip-tools .dyn-mini b {
-  display: none;
-}
-.strip-tools .dyn-mini span {
-  padding: 2px 3px;
-  min-width: 15px;
 }
 .strip .cap span {
   font-variant-numeric: tabular-nums;
@@ -127,28 +144,16 @@
   max-width: 140px;
 }
 @media (min-width: 751px) and (max-width: 1080px) {
-  .strips:not(:has(> :nth-child(7))) .strip {
-    flex-basis: 88px;
-  }
-  .strip-tools .dyn-mini span {
-    min-width: 11px;
-    font-size: 10px;
-  }
-  .strip-tools .phantom {
-    padding: 4px;
+  .strip-tools button {
     font-size: 11px;
-  }
-  .strip-tools {
-    gap: 2px;
   }
 }
 @media (max-width: 750px) {
-  .strips:not(:has(> :nth-child(7))) .strip,
-  .strips .strip {
+  .channels .strips > .strip {
     flex-basis: 105px;
   }
   .linked .desk-head .input-title,
-  .desk-head:has(.stripNav) .input-title {
+  .desk-head:has(.stripNav:not([hidden])) .input-title {
     display: none;
   }
   .stripNav output {
@@ -161,15 +166,7 @@
   .stripNav {
     gap: 2px;
   }
-  .strip-tools {
-    gap: 3px;
-  }
-  .strip-tools .phantom {
-    padding: 2px 4px;
-    font-size: 11px;
-  }
-  .strip-tools .dyn-mini span {
-    min-width: 11px;
+  .strip-tools button {
     font-size: 10px;
   }
   .linked .desk-head #bus {
@@ -177,44 +174,59 @@
   }
 }
 @media (orientation: landscape) and (max-height: 590px) {
-  .strips .strip,
-  .monitors .strips .strip {
-    flex: 1 0 clamp(97px, 13vw, 155px);
-    min-width: 0;
-  }
-  .strips:not(:has(> :nth-child(7))) .strip,
-  .monitors .strips:not(:has(> :nth-child(7))) .strip {
-    flex-basis: clamp(72px, 12vw, 108px);
+  .channels .strips > .strip {
+    flex-basis: 134px;
   }
   .strip .strip-tools {
-    grid-row: 2;
-    grid-column: 2;
-    gap: 2px;
-    min-height: 0;
+    grid-row: 3;
+    grid-column: 1/-1;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: 100%;
+    gap: 3px;
   }
-  .strip .strip-tools .dyn-mini,
-  .strip .strip-tools .phantom {
-    flex: 1;
-    min-width: 0;
-    min-height: 100%;
-    height: 100%;
-    font: 10px var(--mono);
-    padding: 0 2px;
+  .strip.master .strip-tools {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .strip.master .strip-tools button:last-child {
+    grid-column: auto;
+  }
+  .strip .strip-tools button {
+    font: 600 11px var(--mono);
     border-radius: 4px;
   }
-  .strip .strip-tools .dyn-mini b {
-    display: block;
-    color: #bbccdd;
+  .strip .strip-tools .phantom {
     font-size: 10px;
+    letter-spacing: -0.45px;
   }
-  .strip .strip-tools .dyn-mini span {
+  .strip .main-label b,
+  .strip-tools .processor-key b {
+    display: inline;
+  }
+  .strip .main-label span,
+  .strip-tools .processor-key span {
     display: none;
   }
-  .strip .strip-tools .dyn-mini {
-    background: #202833;
+  .strip .minigraph {
+    grid-column: 1;
+    grid-row: 2;
   }
-  .strip .strip-tools .dyn-mini:has(.lit) b {
-    color: var(--accent);
+  .strip .pan,
+  .strip .main-label {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: center;
+  }
+  .strip .main-label {
+    line-height: 11px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .strip .pan {
+    gap: 3px;
+  }
+  .strip .pan output {
+    min-width: 22px;
+    font-size: 10px;
   }
   .strip:not(.monitorLane):not(.master) {
     grid-template-columns: 32% 1fr;
@@ -227,10 +239,6 @@
   }
   .strip:not(.monitorLane):not(.master) .mute {
     justify-self: end;
-  }
-  .strip .strip-tools .phantom {
-    letter-spacing: -0.7px;
-    padding: 0;
   }
   .strip:not(.master) .cap span {
     font-size: 9px;
@@ -254,7 +262,7 @@
     display: none;
   }
   .linked .monitorHead .monitorCopy,
-  .desk-head:has(.stripNav) .input-title {
+  .desk-head:has(.stripNav:not([hidden])) .input-title {
     display: none;
   }
   .stripNav .icon {
@@ -295,18 +303,11 @@
   .monitorHead .stripNav {
     gap: 0;
   }
-  .strip .strip-tools .dyn-mini b,
-  .strip .strip-tools .phantom {
-    font-size: 9px;
-  }
   .linked .desk-head #bus {
     max-width: 112px;
   }
   .monitorHead .seg button {
     padding: 1px 4px;
-  }
-  .strip .strip-tools {
-    gap: 1px;
   }
   .strip:not(.monitorLane):not(.master) {
     grid-template-columns: 27% 1fr;

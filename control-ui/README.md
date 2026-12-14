@@ -2,16 +2,45 @@
 
 Open [index.html](index.html) from a local copy of this folder. Keep its subfolders alongside it. For a phone or tablet on a local network, serve the same folder as static files. The mixer, fonts and graphics work offline. No installation or build step is needed for the console.
 
-**This is an interactive design preview.** It does not operate a board, apply phantom power, play a mix or stream audio. The moving meters and default spectrum use demo data. Only **Local mic** requests real sound, for a local visualization.
+**Console 0.3** includes local file playback, a gateway roster and a stereo streaming test. The mixer is a design preview. Its strip meters and default spectrum are simulated. The Player meters measure decoded file audio. Only **Local mic** requests microphone access. No hardware controls, phantom switching or physical audio outputs have been commissioned.
 
-[![Mixer with six inputs and a fixed Main pair](assets/previews/mixer.png)](index.html)
+[![Eight inputs with equal processor and phantom buttons beside the fixed Main pair](assets/previews/eight-inputs.png)](index.html)
+
+[Six-input view](assets/previews/mixer.png) · [Linked phone view](assets/previews/linked-phone.png) · [Player](#play-a-track) · [Boards](#find-boards)
 
 ## Mix a show
 
 1. **Patch** selects the twelve FLEX roles on the chosen Betty. Pick a layout or change one socket. Name the port here or tap the header in its channel editor. Direction changes mute the new path and clear affected sends.
-2. **Mixer** keeps a single Main L/R beside all linked inputs. Swipe across the channel headers, scroll with a wheel or tap the arrows to move along the row. Tap the visible range between the arrows to jump to a named input in Mixer or AUX mixes. The other channels stay in the row. Drag two faders together, tap a dB number for precise entry, or use the arrow keys for 0.5 dB changes. A focused fader also accepts Home for silence and 0 for unity. Tap a channel header for input setup, its graph for EQ, or G/C/L (Dyn on a phone) for dynamics. Tap **48 V** directly on a mic strip and confirm the unit and FLEX number. The channel stays muted after either change. Line inputs lock this control. The top left button returns to faders.
+2. **Mixer** keeps a single Main L/R beside all linked inputs. Strip width follows the eight-input layout on a wide display. Smaller screens show fewer full strips. Adding inputs extends the row without shrinking its controls. Swipe across the channel headers, drag the headers or meter area with a mouse, scroll with a wheel or tap the arrows to move along the row. Tap the visible range between the arrows to jump to a named input in Mixer or AUX mixes. The other channels stay in the row. Drag two faders together, tap a dB number for precise entry, or use the arrow keys for 0.5 dB changes. A focused fader also accepts Home for silence and 0 for unity. Tap a channel header for input setup, its graph for EQ, or Gate, Comp or Limit for the corresponding dynamics editor. On a compact phone these buttons read G, C and L. Opening an editor leaves the audio setting unchanged. Tap **48 V** directly on a mic strip and confirm the unit and FLEX number. The channel stays muted after either change. Line inputs lock this control. The top left button returns to faders.
 3. **Routing → AUX mixes** selects one wired monitor. Rename it for the performer. The faders now change only the selected send. Choose pre-fader for an independent stage mix. Post-fader follows channel level. Tap OFF to restore a send or start it at −15 dB. MUTE AUX affects only that output. Channel mute and solo in place affect Main and sends. PHONES follows Main L/R.
 4. **Scenes** stores the whole setup in browser storage. Recall starts globally muted, with phantom off and solos cleared. Review the patch before releasing mute. The editor folder button saves or loads EQ and dynamics separately. Full input presets also include digital trim and DC block. Faders, preamp gain, phantom, labels and routing stay with the channel. Private browsing and storage restrictions can limit persistence.
+
+## Play a track
+
+![Player sending a test file to the simulator](assets/previews/player.png)
+
+1. Select **Player → Load audio** or drop a file on the page. Choose a format the browser can decode. **This device** uses the browser's audio output. The initial player level is −18 dB.
+2. Tap **Play**. Seek, pause, loop or stop. The track continues while you mix. The green dot in the navigation bar shows activity. Main level, Main mute and Mute all affect the player. The combined gain is capped at unity. The preview EQ, dynamics, pan and AUX sends do not process the track.
+3. Open **Main L/R → EQ** while playing and set the spectrum source to **Player**. This measures the file after playback gain in the browser. The stereo meters show separate channels. The graph uses a mono analysis signal, so antiphase content can cancel.
+4. Remove the file with the × button. A scene never stores the file, starts playback or authorizes a stream.
+
+## Find boards
+
+![Two different capability profiles returned by the test gateway](assets/previews/boards.png)
+
+**Boards → Scan boards** asks the gateway serving the page for its current roster. Compare unit identity, model, firmware, FLEX count, EQ bands, phantom, USB, NETWORK, rates and playback support. A local HTML file can only show the current preview units. They are marked **Preview**. An empty gateway response reports no devices. An unavailable or invalid gateway falls back to preview profiles and removes its stream targets.
+
+Select a receiver with compatible playback and choose **Use in Player**. Check the output name, load a file and tap **Stream**. Confirm the receiver before transmission. The browser sends only stereo samples from that file. Local monitoring is off while streaming. Changing the destination stops the current transport. A connection error never reroutes to local speakers.
+
+### Try two profiles on this computer
+
+The optional [test gateway](tools/receiver.py) needs Python 3.11 and aiohttp. It listens on loopback and serves this folder. From the repository root run the following command.
+
+```sh
+python control-ui/tools/receiver.py
+```
+
+Open [the local simulator](http://127.0.0.1:8787/). Scan Boards. **Stage left** accepts a stream. **Stage right** illustrates different firmware without file playback. The two example profiles describe test cases only. The simulator counts blocks and checks peaks, then discards the samples. Stop the server with Ctrl+C. See [gateway behavior](tools/README.md) for the test interface and the remaining work on a real controller.
 
 ## See what the EQ is doing
 
@@ -44,11 +73,12 @@ Older browser snapshots load the first master, input settings, local sends and c
 - `index.html` loads classic scripts and local styles. Future secondary documents go in [html](html/README.md).
 - `js/` holds state, gestures, console views, signal plots and browser storage. `css/` holds the layouts. `assets/` contains the brand, connector drawings, local fonts and previews. The runtime does not load the preview PNG files.
 - [Feature review](FEATURES.md) tracks implemented controls and remaining device work. [Controller hardware](../docs/decisions/ADR-005.md) is open.
-- The browser tests require Python, Playwright and Chromium on the development computer. Run from the repository root. Use `--previews` to refresh illustrations. The analyzer test uses an oscillator and a synthetic stream.
+- The browser tests require Python, Playwright and Chromium on the development computer. Run from the repository root. Use `--previews` to refresh illustrations. The analyzer test uses an oscillator and a synthetic stream. The playback test also needs aiohttp. It starts and stops a temporary local receiver.
 
 ```sh
 python control-ui/tests/check.py
 python control-ui/tests/scenarios.py
+python control-ui/tests/playback.py
 ```
 
 Project software follows [MIT](../LICENSES/MIT.txt). The bundled Inter Latin variable and IBM Plex Mono Latin medium subsets came from Fontsource. See the [Inter](assets/fonts/inter/LICENSE) and [IBM Plex Mono](assets/fonts/ibm-plex-mono/LICENSE) SIL Open Font License notices. Original artwork and documentation follow the [repository terms](../LICENSE).

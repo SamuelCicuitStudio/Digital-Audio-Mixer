@@ -38,6 +38,59 @@ def run(browser, previews=False):
             pg.wait_for_timeout(160)
             pg.screenshot(path=str(ROOT / "assets/previews" / (name + ".png")))
 
+    # Strip and button sizes must match the eight-input layout, including
+    # when more than one physical device contributes channels.
+    for w, h in (
+        (1911, 868),
+        (1528, 695),
+        (1440, 900),
+        (1024, 768),
+        (844, 390),
+        (568, 320),
+        (390, 844),
+    ):
+        pg.set_viewport_size({"width": w, "height": h})
+        for surface in ("Mixer", "Routing"):
+            result = pg.evaluate(
+                """surface=>{
+              const rows=[];
+              for(const n of [8,1,4,6,9,12,36,71]){
+                state=demo();
+                state.count=Math.ceil((n+(surface==="Routing"?1:0))/12);
+                state.units=Array.from({length:state.count},(_,i)=>unit(i));
+                sockets().forEach((c,i)=>c.role=i<n?"input":"output");
+                go(surface);
+                const row=document.querySelector(".strips");
+                const rect=k=>row.querySelector(k).getBoundingClientRect();
+                const keys=[".strip",".level",...(surface==="Mixer"?[".mute",".solo",".phantom"]:[".sendEnable",".sendTap button"])];
+                if(surface==="Mixer"){
+                   const ref=rect(".phantom");
+                   const buttons=row.querySelectorAll(".processor-key");
+                   if(buttons.length!==n*3) throw Error("Missing processors");
+                   for(const key of buttons){
+                     const r=key.getBoundingClientRect();
+                     if(Math.abs(r.width-ref.width)>.1||r.height!==ref.height)throw Error("Unequal processor controls");
+                   }
+                }
+                const master=document.querySelector(".master").getBoundingClientRect();
+                const dimensions=keys.flatMap(k=>[rect(k).width,...(k===".strip"?[]:[rect(k).height])]);
+                rows.push([master.x,master.width,...dimensions]);
+                if(n>8 && row.scrollWidth<=row.clientWidth)throw Error("Missing overflow");
+                if(n===8 && innerWidth>=1440 && row.scrollWidth>row.clientWidth)throw Error("Eight should fit");
+              }
+              return rows;
+            }""",
+                surface,
+            )
+            assert all(row == result[0] for row in result), (w, h, surface, result)
+    pg.set_viewport_size({"width": 1528, "height": 695})
+    pg.evaluate(
+        "()=>{state=demo();sockets().forEach((c,i)=>c.role=i<8?'input':'output');ui.scroll=0; go('Mixer')}"
+    )
+    snap("eight-inputs")
+    pg.set_viewport_size({"width": 844, "height": 390})
+    pg.reload()
+    pg.evaluate("document.fonts.ready")
     # Two simultaneous contacts, one undo gesture, no changes to other channels.
     cdp = ctx.new_cdp_session(pg)
     rects = [pg.locator(f"#f{i}").bounding_box() for i in range(2)]
@@ -169,6 +222,16 @@ def run(browser, previews=False):
         && document.querySelector('#f60').getBoundingClientRect().right < document.querySelector('.master').getBoundingClientRect().left""")
     assert pg.evaluate("JSON.stringify(ins().map(c=>c.fader))") == before
     snap("linked-phone")
+    snapshot = pg.evaluate("signature()")
+    for slot in (60, -1):
+        for title in ("Gate", "Limiter", "Compressor"):
+            pg.tap(f'[data-op=dynMini][data-val="{slot}"][data-prop="{title}"]')
+            ok(
+                f"ui.dyn==='{title}' && ui.tab==='Dynamics' && selected()==="
+                + ("state.main" if slot == -1 else "mixChannel(60)")
+            )
+            tap("hide")
+    assert pg.evaluate("signature()") == snapshot
     tap("phantom", 60)
     ok(
         "$('dialog').innerText.includes('Betty 06') && $('dialog').innerText.includes('FLEX 01')"
@@ -334,6 +397,8 @@ def run(browser, previews=False):
             "openChannel(0,'EQ')",
             "openChannel(0,'Dynamics')",
             "openChannel(0,'Sends')",
+            "go('Boards')",
+            "go('Player')",
             "go('System')",
             "go('Scenes')",
         ]:

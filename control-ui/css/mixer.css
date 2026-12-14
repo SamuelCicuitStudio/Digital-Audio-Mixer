@@ -207,33 +207,6 @@
 .main-label {
   letter-spacing: 1.8px;
 }
-.dyn-mini,
-.master-info {
-  border: 0;
-  background: none;
-  padding: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 4px;
-  height: 20px;
-  min-height: 20px;
-  font: 11px var(--mono);
-  color: #738091;
-}
-.dyn-mini span {
-  background: #252c35;
-  padding: 2px 4px;
-  border-radius: 4px;
-  min-width: 18px;
-}
-.dyn-mini .lit {
-  background: color-mix(in srgb, var(--accent) 13%, #141a21);
-  color: var(--accent);
-}
-.master-info {
-  color: var(--accent);
-}
 .slider-zone {
   flex: 1;
   position: relative;

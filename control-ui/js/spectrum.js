@@ -29,7 +29,7 @@ function stopObserver() {
     frozen: false,
     last: 0,
   });
-  if (spectrum.mode === "mic" || spectrum.mode === "waiting") spectrum.mode = "demo";
+  if (["mic", "waiting", "player"].includes(spectrum.mode)) spectrum.mode = "demo";
 }
 function syncSpectrum() {
   const key = observerKey();
@@ -49,6 +49,10 @@ document.addEventListener("visibilitychange", () => {
 async function changeSpectrum(mode) {
   stopObserver();
   spectrum.mode = mode;
+  if (mode === "player" && deck.analyser) {
+    spectrum.analyser = deck.analyser;
+    spectrum.bins = deck.bins;
+  }
   if (mode !== "mic") {
     refreshInspector();
     return;
@@ -92,6 +96,7 @@ function spectrumControls() {
     ["demo", "RTA · Demo"],
     ["mic", "Local mic"],
   ];
+  if (editingMaster() && deck.analyser && deck.url) list.push(["player", "Player"]);
   if (spectrum.mode === "waiting") list.push(["waiting", "Waiting…"]);
   return `<div class="rta-tools">
  <select id="spectrumSource" aria-label="Spectrum source" title="Local mic uses this device only. Leave EQ to stop.">${opts(list, spectrum.mode)}</select>
@@ -186,10 +191,10 @@ function paintSpectrum(t, force = false) {
   const frozen = spectrum.frozen || (spectrum.mode === "demo" && ui.paused);
   if (!force && (t - spectrum.last < 50 || frozen)) return;
   if (!frozen || !spectrum.frame) {
-    if (spectrum.mode === "mic") {
-      const { analyser, bins, audio } = spectrum;
+    if (spectrum.mode === "mic" || spectrum.mode === "player") {
+      const { analyser, bins } = spectrum;
       analyser.getFloatFrequencyData(bins);
-      spectrum.frame = readBins(bins, audio.sampleRate, analyser.fftSize);
+      spectrum.frame = readBins(bins, analyser.context.sampleRate, analyser.fftSize);
     } else spectrum.frame = demoSpectrum(t);
     spectrum.last = t;
   }
@@ -221,4 +226,5 @@ function paintSpectrum(t, force = false) {
 function spectrumLoop(t) {
   requestAnimationFrame(spectrumLoop);
   if (!document.hidden && $("rta")) paintSpectrum(t);
+  if (!document.hidden && $("playBars") && !deck.audio.paused) paintPlayer(t);
 }

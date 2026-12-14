@@ -117,7 +117,7 @@ function targetPicker() {
 }
 function stripNavigation() {
   const list = ins();
-  if (list.length <= 6) return "";
+  if (list.length < 2) return "";
   const targets = list.map((c) => [c.id, slotLabel(c) + " · " + c.name]);
   return `<div class="stripNav">${tool("scrollLeft", "Earlier inputs", "prev", "", 16)}
   <div class="stripJump" title="Jump to input"><output id="spanLabel" aria-label="Visible inputs"></output>${icon("down", 13)}
@@ -135,10 +135,14 @@ function jumpInput(id) {
 // Fit a whole number of faders between the left margin and the pinned master.
 // The CSS flex basis is the minimum touch width for the current breakpoint.
 function fitStrips(row) {
-  if (row.childElementCount <= 6 || !row.clientWidth) return;
+  if (!row.firstElementChild?.matches("[data-lane]") || !row.clientWidth) return;
   const gap = parseFloat(getComputedStyle(row).columnGap);
   const basis = parseFloat(getComputedStyle(row.firstElementChild).flexBasis);
-  const columns = Math.max(1, Math.floor((row.clientWidth + gap) / (basis + gap)));
+  const columns = clamp(Math.floor((row.clientWidth + gap) / (basis + gap)), 1, 8);
+  const overflow = row.childElementCount > columns;
+  row.classList.toggle("scrollable", overflow);
+  const nav = document.querySelector(".stripNav");
+  if (nav) nav.hidden = !overflow && row.childElementCount <= 6;
   row.style.setProperty("--lane-width", (row.clientWidth + gap) / columns - gap + "px");
 }
 function scrollInputs(dir) {
@@ -148,6 +152,54 @@ function scrollInputs(dir) {
       left: dir * (row.clientWidth + parseFloat(getComputedStyle(row).columnGap)),
       behavior: "smooth",
     });
+}
+// Keep native touch inertia. For a mouse, grab the strip headings or the
+// meter background without taking vertical drags away from the faders.
+function grabStrips(row) {
+  let grip;
+  row.addEventListener("pointerdown", (e) => {
+    if (
+      e.pointerType === "touch" ||
+      e.button !== 0 ||
+      row.scrollWidth <= row.clientWidth ||
+      e.target.closest("[data-fader],input,select,button:not(.cap):not(.minigraph)")
+    )
+      return;
+    grip = { id: e.pointerId, x: e.clientX, y: e.clientY, scroll: row.scrollLeft };
+  });
+  row.addEventListener("pointermove", (e) => {
+    if (grip?.id !== e.pointerId) return;
+    if (!(e.buttons & 1)) {
+      release(e);
+      return;
+    }
+    const dx = e.clientX - grip.x;
+    if (!grip.dragging) {
+      if (Math.abs(dx) < 5 || Math.abs(dx) < Math.abs(e.clientY - grip.y)) return;
+      grip.dragging = true;
+      row.setPointerCapture(e.pointerId);
+      row.classList.add("grabbing");
+    }
+    row.scrollLeft = grip.scroll - dx;
+  });
+  function release(e) {
+    if (grip?.id !== e.pointerId) return;
+    if (grip.dragging) {
+      row.classList.remove("grabbing");
+      const cancel = (ev) => {
+        ev.preventDefault();
+        ev.stopImmediatePropagation();
+      };
+      row.addEventListener("click", cancel, { capture: true, once: true });
+      setTimeout(() => row.removeEventListener("click", cancel, true), 0);
+    }
+    grip = null;
+  }
+  for (const event of ["pointerup", "pointercancel", "lostpointercapture"])
+    row.addEventListener(event, release);
+  row.addEventListener("pointerleave", (e) => {
+    if (!grip?.dragging) release(e);
+  });
 }
 function restoreStrips() {
   const row = document.querySelector(".strips");
@@ -166,6 +218,7 @@ function restoreStrips() {
       row.scrollWidth - row.clientWidth - row.scrollLeft <= 1;
   }
   fitStrips(row);
+  grabStrips(row);
   row.scrollLeft = ui.scroll || 0;
   row.addEventListener("scroll", moved, { passive: true });
   row.addEventListener(
