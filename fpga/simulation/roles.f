@@ -26,6 +26,7 @@ rtl/ethernet/playout.v
 rtl/top/betty_network.v
 rtl/betty_link/management/gateway.v
 rtl/betty_link/management/system_group.v
+rtl/dsp/analysis/meter_bank.v
 rtl/mixer/system_mixer.v
 rtl/top/betty_system.v
 simulation/system/tb_roles.v

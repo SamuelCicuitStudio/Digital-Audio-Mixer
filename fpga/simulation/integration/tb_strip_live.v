@@ -10,7 +10,7 @@ module tb_strip_live;
     wire [16:0] gain;
     integer i,t,j,scale,observed;
     betty_strip dut(clk,rst,valid,1'b0,24'sd4194304,-24'sd2097152,24'sd0,
-               wr,commit,addr,data,ready,configured,pending,fault,bank,strobe,clip,l,r,gain);
+               wr,commit,addr,data,ready,configured,pending,fault,bank,strobe,clip,l,r,gain,,);
     always #4 clk=~clk;
     function [31:0] word;
         input integer index;

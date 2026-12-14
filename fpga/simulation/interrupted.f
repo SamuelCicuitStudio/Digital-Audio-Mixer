@@ -9,5 +9,6 @@ rtl/top/betty_strip.v
 rtl/mixer/bus_mac.v
 rtl/routing/route_table.v
 rtl/top/betty_fabric.v
+rtl/dsp/analysis/meter_bank.v
 rtl/mixer/system_mixer.v
 simulation/system/tb_interrupted.v

@@ -58,6 +58,13 @@ module tb_guard;
         // Tag zero has magnitude 0x12346. Tags 1 and 2 did not publish.
         // The first 64 valid tags are therefore 0 and 3 through 65.
         if(mixer.held_peak!==24'h012346 || mixer.snapshot!==65 || mixer.misses!==2) fail;
+        if(!mixer.bank_ready || mixer.meter_published!==65 || mixer.meter_missed!=0) fail;
+        // Raw and Main L have the old largest negative sample. FLEX 1
+        // and the unconfigured processed path must read zero.
+        addr=16'h0300; @(negedge clk); if(status!==32'h12346) fail;
+        addr=16'h030c; @(negedge clk); if(status!==0) fail;
+        addr=16'h0324; @(negedge clk); if(status!==0) fail;
+        addr=16'h0330; @(negedge clk); if(status!==32'h12346) fail;
         begin_frame(70); repeat(300) @(negedge clk);
         rst=1; repeat(2) @(negedge clk); rst=0;
         repeat(400) @(negedge clk);

@@ -222,7 +222,7 @@ Missing implementation at [system_mixer.v L74](https://github.com/SamuelCicuitSt
 - Measure independent stages with decimated readout and add fault counters.
 - Compare known amplitudes, negative full scale, clipping and reset under load.
 - Effort M · Depends on Mixer readout, control budget.
-- Open at baseline.
+- Confirmed limitation · [Meter-bank tests](../reports/audit/meters.json) and the [readout](INTEGRATION-INTERFACE.md#meter-readout) now cover 50 points, applied gain and gate, automatic-gain and limiter status. The observer finishes in 250 clocks. Display polling may skip windows. No dedicated raw ADC overrange or compressor-only gain measurement.
 
 ### B17
 

@@ -15,7 +15,7 @@ module tb_strip;
     integer f,n,op,a,b,i,cycles,frames,swaps;
     always #4 clk=~clk;
     betty_strip dut(clk,rst,valid,bypass,l,r,k,wr,commit,addr,data,
-                    ready,configured,pending,fault,bank,strobe,clip,left,right,gain);
+                    ready,configured,pending,fault,bank,strobe,clip,left,right,gain,,);
 
     task control;
         input write,apply,fail;

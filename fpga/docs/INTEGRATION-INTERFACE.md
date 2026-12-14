@@ -22,7 +22,9 @@ flowchart LR
   B --> M[Scheduled mix and scene blend]
   M --> O[Complete frame latch]
   O --> T[12 gated DAC slots plus Main L/R]
-  O --> R[Main L meter]
+  O --> R[50 point meter bank]
+  S --> R
+  D --> R
 ```
 
 | Core edge relative to tick | Operation |
@@ -126,3 +128,19 @@ The FPGA transports both PCM streams independently. The example scene selects a 
 - Page 02 offset 0 reports the elected ID, neighbour advertisement counts, group size and rank. Offset 1 reports the active generation, event and lock state. Offsets 2–7 return the A and B paths. Offsets 8–10 give lock losses, delay and signed phase, and signed reference trim. Offsets 11–14 count missing A/B and corrupt A/B records for the current link session. Offset 15 packs owner at bit 8, host session at 7, network carrier at 6 and one-hot grant at 5–0. Offset 16 counts invalid grant rounds in this session.
 
 Read split counters high–low–high and retry on rollover. Counters wrap. Fault indicators support diagnostics. Separate watchdogs, safe relay timing and external power supervision remain necessary.
+
+## Meter readout
+
+The [meter bank](../rtl/dsp/analysis/meter_bank.v) samples 50 taps simultaneously on each tick that publishes a complete frame. A shared squarer spends five parallel observer clocks per tap. The main path can start its next job immediately. The bank accumulates 64 successful frames and swaps the published memory in one clock. An interrupted scan abandons that window, retains the prior completed bank and increments a counter. The [unit and integration tests](../reports/audit/meters.json) include full negative scale, a silent window, interrupted acquisition, the Main samples and a running channel handoff.
+
+| Index i | Sample | Meaning of bit 31 in peak |
+| --- | --- | --- |
+| 0–11 | Raw FLEX, gated by input assignment | Zero. An ADC converter clip flag is unavailable. |
+| 12–23 | Post-EQ in PCM display units, low four bits discarded | Outside PCM range before dynamics. The dynamics engine retains the wider value. |
+| 24–35 | Strip output including the bypass blend, before route gain | At least one reported strip overload. |
+| 36–47 | FLEX buses gated by role, before the transition ramp and hardware mute | A bus or PCM conversion clipped. |
+| 48–49 | Main L and Main R, before hardware mute | A bus or PCM conversion clipped. |
+
+Read 0119 bit 0 for readiness and 0117 for the ending sample tag. For each point, read peak magnitude in the low 24 bits of 0300+i, then mean-square low 32 and high 16 bits at 0340+i and 0380+i. Recheck the tag and readiness after reading. Retry after a bank swap. 0118 counts interrupted scans. A full read takes 154 register reads without retries. At 96 kHz a new complete window is available every 667 µs with continuous valid audio. Read a subset, use burst access or latch a bus snapshot if a full transfer cannot finish within one window. A polling UI can skip short peaks between windows.
+
+Read the per-strip applied gain from 0108+i and the automatic gain from bits 16–0 of 03C0+i. Both use 15 fraction bits. Bits 17 and 18 of 03C0+i report gate closed and limiter active respectively. These are instantaneous, independent of the slower peak observations. There is no separate compressor-only reduction reading. The [reference client](../reference_models/meters.py) computes RMS and dBFS, retries torn reads and models a 750 ms peak hold and 20 dB/s decay at display cadence. Its reduction value includes automatic gain and limiting, before bypass. This is a control model with [tests](../tests/regression/test_meters.py). No Linux service or physical panel display is attached.

@@ -141,7 +141,7 @@ module betty_system(
             default: local_status<=0;
         endcase
         case(page)
-            1: status<=mix_status;
+            1,3: status<=mix_status;
             2: status<=group_status;
             default: status<=local_status;
         endcase

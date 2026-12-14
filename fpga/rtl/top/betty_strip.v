@@ -12,7 +12,9 @@ module betty_strip #(parameter MONO=0) (
     output wire ready, configured, pending, fault, bank,
     output reg out_valid, overload,
     output reg signed [23:0] out_l, out_r,
-    output reg [16:0] applied_gain
+    output reg [16:0] applied_gain,
+    output wire signed [31:0] post_eq,
+    output wire [18:0] monitor
 );
     reg busy;
     reg [5:0] mix;
@@ -49,7 +51,8 @@ module betty_strip #(parameter MONO=0) (
                 eq_done,eq_clip,l,r,kl,kr);
     // No signal from another input reaches this mono detector.
     linked_dynamics dynamics(clk,flush,eq_done,bank,l,MONO ? 32'd0 : r,kl,MONO ? 32'd0 : kr,key,settings,
-                              wr_gain,gain_addr,cfg_data[15:0],dyn_done,gain);
+                              wr_gain,gain_addr,cfg_data[15:0],dyn_done,gain,monitor);
+    assign post_eq=l;
     strip_output channel_l(clk,l,dry_l,gain,mix,fade,result_l,clip_l);
     generate if (MONO) begin: independent
         assign result_r=0;

@@ -373,3 +373,9 @@ Verified the integrated implementation inputs and repeated all 29 existing Icaru
 Fixed interrupted source loads and invalid first-scene dimensions. Added busy and high-water diagnostics, a [staged FLEX transition](../../fpga/docs/INTEGRATION-INTERFACE.md#changing-flex-direction-while-powered) and [line-wide admission](../../fpga/docs/AUDIO-FABRIC.md#admission-for-the-integrated-mixer). The independent controller remains responsible for physical voltage and switching safety. Eight targeted Icarus benches and 32 Python tests passed. The revised 96 kHz system exercised two handoffs through 1,752 socket checks. The separate guard test exercised 26 changes. The ongoing ISE run uses the original, frozen RTL.
 
 **Next** — Verify clock and memory requirements, metering, simultaneous workload and timing on the revised system.
+
+## S027H
+
+**14 December 2026 — Signal metering**
+
+Measured 250 clocks for a parallel observer scanning 50 taps. Eight targeted Icarus benches including the integrated and linked systems passed. The [readout protocol](../../fpga/docs/INTEGRATION-INTERFACE.md#meter-readout) distinguishes instantaneous gain from windowed peaks and mean square. The control model converts levels for display. Revised implementation timing and physical acquisition remain untested.

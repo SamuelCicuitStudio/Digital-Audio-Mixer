@@ -106,6 +106,9 @@ module tb_roles;
                 end
             end
         end
+        addr=16'h0330; repeat(2) @(negedge clk); if(status!==32'h100000) fail;
+        addr=16'h0119; repeat(2) @(negedge clk); if(status!==1) fail;
+        addr=16'h0118; repeat(2) @(negedge clk); if(status!==0) fail;
         if(changes!=2 || checks!=1752 || dut.profile[31:24]!==2) fail;
         $display("PASS roles fs=96000 changes=2 slot_checks=1752 ramp=32 main_stable=1 reset_during_run=0");
         $finish;

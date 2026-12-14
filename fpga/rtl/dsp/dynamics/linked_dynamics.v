@@ -11,7 +11,8 @@ module linked_dynamics (
     input wire [9:0] write_address,
     input wire [15:0] write_data,
     output reg done,
-    output reg [16:0] gain
+    output reg [16:0] gain,
+    output reg [18:0] monitor
 );
     wire [4:0] flags = settings[4:0];
     wire [23:0] gate_open = settings[55:32];
@@ -78,6 +79,7 @@ module linked_dynamics (
             done <= 0;
             phase <= 0;
             gain <= 32768;
+            monitor <= 19'd32768;
             previous_rms <= 0;
             smooth <= 32768;
             release_wait <= 0;
@@ -163,7 +165,10 @@ module linked_dynamics (
                     else smooth <= goal-smooth>release_step ? smooth+release_step : goal;
                 end
                 40: combined <= smooth*automatic_gain;
-                41: gain <= rounded_gain>cap ? cap : rounded_gain;
+                41: begin
+                    gain <= rounded_gain>cap ? cap : rounded_gain;
+                    monitor <= {rounded_gain>cap,!opened,automatic_gain};
+                end
                 42: begin phase<=0; done<=1; end
             endcase
         end

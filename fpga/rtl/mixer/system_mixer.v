@@ -15,7 +15,7 @@ module system_mixer (
     input wire usb_valid,net_valid,
     output wire [335:0] dac,
     output reg complete,
-    output reg [31:0] status
+    output wire [31:0] status
 );
     reg [11:0] select_input,live,active;
     reg [31:0] apply_at;
@@ -27,6 +27,11 @@ module system_mixer (
     reg [335:0] outputs;
     wire [11:0] ready,loaded,pending,fault,bank,done,clipped;
     wire [287:0] wet;
+    wire [287:0] observed_eq,observed_wet;
+    wire [227:0] detail;
+    wire [11:0] eq_outside;
+    reg [11:0] strip_clips;
+    reg [13:0] output_clips;
     wire [203:0] gain;
     wire cfg=wr && addr[15:10]==6'd1;
     wire swap=wr && (addr==16'h0800 || addr==16'h0801);
@@ -34,10 +39,16 @@ module system_mixer (
     genvar i;
     generate
         for(i=0;i<12;i=i+1) begin: lanes
+            wire signed [31:0] tap;
+            wire use_tap=live[i] && local_valid[i];
+            assign eq_outside[i]=use_tap && tap[31:27]!={5{tap[27]}};
+            assign observed_eq[24*i+:24]=!use_tap ? 0 : eq_outside[i] ?
+                (tap[31] ? 24'h800000 : 24'h7fffff) : tap[27:4];
+            assign observed_wet[24*i+:24]=use_tap ? wet[24*i+:24] : 0;
             betty_strip #(1) strip(clk,rst,launch,bypass[i],adc[24*i+:24],24'd0,24'd0,
                 cfg && select_input[i],swap && select_input[i],addr[9:0],data,
                 ready[i],loaded[i],pending[i],fault[i],bank[i],done[i],clipped[i],
-                wet[24*i+:24],,gain[17*i+:17]);
+                wet[24*i+:24],,gain[17*i+:17],tap,detail[19*i+:19]);
         end
         for(i=0;i<12;i=i+1) begin: direction
             assign dac[24*i+:24]=inputs[i] ? 0 : outputs[24*(i+2)+:24];
@@ -74,6 +85,17 @@ module system_mixer (
     wire [23:0] peak,rms;
     peak_rms meter(clk,rst,tick && complete,outputs[23:0],frame[15:0],
                    meter_ready,meter_tag,peak,rms);
+    wire [31:0] meter_data,meter_published,meter_missed;
+    wire bank_ready;
+    // The captured DAC ordering is FLEX 1..12, Main L/R.
+    wire [13:0] physical_clips={output_clips[1:0],output_clips[13:2] & ~inputs};
+    meter_bank observer(clk,rst,tick && complete,frame,
+        {dac,observed_wet,observed_eq,adc},
+        {physical_clips,strip_clips & local_valid,eq_outside,12'd0},addr[7:0],
+        meter_data,meter_published,meter_missed,bank_ready);
+    reg meter_page;
+    reg [31:0] local_word;
+    assign status=meter_page ? meter_data : local_word;
     reg [15:0] snapshot;
     reg [23:0] held_peak,held_rms;
     always @(posedge clk) begin
@@ -94,6 +116,7 @@ module system_mixer (
         if(rst) begin
             phase<=1023; high_water<=0; overruns<=0; uncaptured<=0; select_input<=4095; apply_at<=0; generation<=1;
             issued<=0; complete<=0; outputs<=0; written<=0; live<=0; active<=0;
+            strip_clips<=0; output_clips<=0;
             error<=0; misses<=0; clips<=0; partials<=0;
             snapshot<=0; held_peak<=0; held_rms<=0;
         end else begin
@@ -105,12 +128,15 @@ module system_mixer (
                 active<=ready;
                 live<=0;
             end else if(phase>2 && phase<230) live<=live | (done & active);
+            if(launch) strip_clips<=0;
+            else strip_clips<=strip_clips | clipped;
             if(|fault || refused) error<=1;
             if((valid && (clip || overflow)) || |clipped) clips<=clips+1'b1;
             if(valid && partial) partials<=partials+1'b1;
             if(valid && dest<14 && issued) begin
                 outputs[24*dest+:24]<=value;
                 written<=updated;
+                output_clips[dest]<=clip || overflow;
             end
             if(last && issued) begin
                 if(phase<1023 && phase+1'b1>high_water) high_water<=phase+1'b1;
@@ -132,21 +158,27 @@ module system_mixer (
         end
     end
     always @(posedge clk) begin
+        meter_page<=addr[15:8]==3 && addr[7:6]!=3;
         case(addr[4:0])
-            0: status<={applied,loaded,7'd0,error,busy,waiting,configured,complete};
-            1: status<=misses;
-            2: status<=clips;
-            3: status<=partials;
-            4: status<={16'd0,snapshot};
-            5: status<={8'd0,held_peak};
-            6: status<={8'd0,held_rms};
-            7: status<={8'd0,pending,bank};
+            0: local_word<={applied,loaded,7'd0,error,busy,waiting,configured,complete};
+            1: local_word<=misses;
+            2: local_word<=clips;
+            3: local_word<=partials;
+            4: local_word<={16'd0,snapshot};
+            5: local_word<={8'd0,held_peak};
+            6: local_word<={8'd0,held_rms};
+            7: local_word<={8'd0,pending,bank};
             8,9,10,11,12,13,14,15,16,17,18,19:
-                status<={15'd0,gain[17*(addr[4:0]-8)+:17]};
-            20: status<={22'd0,high_water};
-            21: status<=overruns;
-            22: status<=uncaptured;
-            default: status<=0;
+                local_word<={15'd0,gain[17*(addr[4:0]-8)+:17]};
+            20: local_word<={22'd0,high_water};
+            21: local_word<=overruns;
+            22: local_word<=uncaptured;
+            23: local_word<=meter_published;
+            24: local_word<=meter_missed;
+            25: local_word<={31'd0,bank_ready};
+            default: local_word<=0;
         endcase
+        if(addr[15:4]==12'h03c && addr[3:0]<12)
+            local_word<={13'd0,detail[19*addr[3:0]+:19]};
     end
 endmodule
