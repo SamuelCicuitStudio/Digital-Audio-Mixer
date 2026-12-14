@@ -2,7 +2,7 @@
 
 [Product concept](PRODUCT-CONCEPT.md) · [Block diagram](../../PROJECT.md#3-architectural-concept) · [Requirements](../REQUIREMENTS.md) · [Timing budget](LATENCY-BUDGET.md)
 
-Each unit uses [one XC7A200T-2FBG484I](../decisions/ADR-003.md) for the real-time path including DSP, clock coordination, BETTY-Link and network audio. The [FPGA specification](../../fpga/docs/FPGA-ARCHITECTURE.md) defines the processing and fault boundaries. A Linux processor provides discovery, configuration, scene management and the browser interface. The audio reference must remain stable when the web interface is busy or a computer disappears.
+Each unit uses [one XC7A200T-2FBG484I](../decisions/ADR-003.md) for the real-time path including DSP, clock coordination, BETTY-Link and network audio. The [FPGA specification](../../fpga/docs/FPGA-ARCHITECTURE.md) defines the processing and fault boundaries. The control service provides discovery, configuration, scene management and the browser interface. The audio reference must remain stable when the web interface is busy or a computer disappears.
 
 ## Subsystem boundaries
 
@@ -13,14 +13,14 @@ Each unit uses [one XC7A200T-2FBG484I](../decisions/ADR-003.md) for the real-tim
 | Output stages | FLEX line sends, fixed MAIN L/R XLRs and 6.35 mm stereo PHONES | Wired AUX for the band. PHONES follows Main. LEVEL changes only local headphone gain. |
 | USB device | External USB 2.0 HS controller, synchronous PCM, endpoint FIFOs, USB-C data and service | Direct and fixed-slot UAC2 modes for one unit. In a chain, only the PC-facing unit offers local audio. Keep service traffic outside the live path. |
 | USB power | Proposed TPS25751D, 5 V source path, CC and supervisor | Isolate charge failure and prevent reverse powering. Validate separately under [V22](../validation/TEST-PLAN.md#v22-usb-audio-and-charging). |
-| NETWORK | External Ethernet PHY, shared Gigabit link, FPGA audio queues and timing | Deliver audio and clock packets to the FPGA. Deliver management traffic to Linux. Verify priority and starvation limits. |
+| NETWORK | External Ethernet PHY, shared Gigabit link, FPGA audio queues and timing | Deliver audio and clock packets to the FPGA. Deliver management traffic to the controller. Verify priority and starvation limits. |
 | LINK A/B | Dedicated [BETTY-Link](../../fpga/docs/BETTY-LINK-PROTOCOL.md) bidirectional audio and timing | Align samples from both sides of an interior master. Bound topology and control traffic. Preserve channel identity on failure. |
-| Linux and Wi-Fi | Browser control, persistent settings, authorised service, meter snapshots | Wi-Fi serves management only. Preserve validated state through reconnect. Do not send audio to wireless clients. |
+| Management and Wi-Fi | Browser control, persistent settings, authorised service, meter snapshots | Wi-Fi serves management only. Preserve validated state through reconnect. Do not send audio to wireless clients. |
 | Supervisor and power | Independent per-unit switched AC, conversion, reset and mute domains | Keep local audio independent of CPU, USB and PC resets. Log rail and clock faults. Fail muted on an invalid audio state. |
 
 ## Computer integration
 
-![FPGA and Linux traffic separation](visuals/28-network.svg)
+![FPGA and control traffic separation](visuals/28-network.svg)
 
 The local [USB class device](../decisions/ADR-004.md) and [BETTY Virtual Soundcard](../decisions/ADR-010.md) have distinct drivers, channel profiles and buffering. A host can control a session with the same Ethernet cable used for the soundcard. It can also control a local USB session over Wi-Fi. [Offer both paths on the serving box](LINKED-MIXERS.md#when-both-cables-are-connected). Select a single return per destination by default.
 

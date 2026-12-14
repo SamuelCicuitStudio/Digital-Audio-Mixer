@@ -54,7 +54,7 @@ The issued graph limit is 184 clocks per pass. Fourteen buses use 98 clocks of o
 | Ethernet and two LINK directions | Synchronous byte interfaces | Add PHY adapters, independent clock recovery, elastic buffering, timestamp offsets and external delays |
 | Optional memory | Isolated tagged transaction test only | Verify arbitration, refresh and burst deadlines if fitted |
 
-There are no timing exceptions hiding cross-domain paths here. Independent PERIOD checks do not bound asynchronous paths, clock jitter, board I/O, metastability or analog switch safety. The group assumes valid, consistently assigned block numbers, common epoch, decoded topology and PC session status. The Linux supervisor must implement those services. No real connector, computer driver, six-box acoustical test or bitstream was involved.
+There are no timing exceptions hiding cross-domain paths here. Independent PERIOD checks do not bound asynchronous paths, clock jitter, board I/O, metastability or analog switch safety. The group assumes valid, consistently assigned block numbers, common epoch, decoded topology and PC session status. The control supervisor must implement those services. No real connector, computer driver, six-box acoustical test or bitstream was involved.
 
 ## Revision T under implementation
 

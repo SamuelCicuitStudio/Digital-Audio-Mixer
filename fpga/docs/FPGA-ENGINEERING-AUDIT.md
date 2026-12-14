@@ -17,7 +17,7 @@ The [hierarchy and source digests](../reports/audit/baseline-structure.json) cov
 | Timing and metering | Integrated simulation, XST | Thirteen peak/RMS instances include twelve internal detectors. Only one outputs display statistics. |
 | Serial interfaces | Unit and integrated simulation, XST | Two serial ports and four dual-clock FIFOs. Converter attached and master inputs are fixed. USB uses local slots 0–11. Last four input slots are discarded on each port. |
 | Link | Unit and integrated simulation, XST | Two directional paths with two TX and two RX codecs. Eleven gateway positions across three line lengths. Two complete mixers share an ideal test clock. Neighbor advertisements are supplied by a fixture. |
-| PC network | Unit, integration and local UDP simulation, XST | One MAC pair, packet encoder and playback queue. The byte bus ends before RGMII. No independent receive clock, ARP responder, Linux transport or ASIO driver in this design. |
+| PC network | Unit, integration and local UDP simulation, XST | One MAC pair, packet encoder and playback queue. The byte bus ends before RGMII. No independent receive clock, ARP responder, management transport or ASIO driver in this design. |
 | External memory | Isolated test | The history guard is outside the system. No controller instantiated. |
 | Alternative DSP | Isolated studies | Probes, foundations, standalone sample gain, gain ramp, mix MAC, FIR, biquad and filter wrapper are outside this top. The mono pipeline instantiates the shared dot-product implementation directly. |
 | Physical supervision | Proposed | Power-up muting, voltage detection, watchdogs and converter clock control depend on independent board circuitry. |
@@ -151,12 +151,12 @@ Confirmed limitation at [playout.v L17](https://github.com/SamuelCicuitStudio/Di
 
 **P1 · Management · One management frame up to 256 bytes**
 
-Confirmed limitation at [mac_tx.v L20](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/a8a760f31d58fa4fc52d79d57e768100fdf1a9ef3ec54454872bae06faedf435/fpga/rtl/ethernet/mac_tx.v#L20). The MAC reserves audio time. Longer or concurrent management frames are discarded or refused. Linux handoff, neighbor resolution and update transport remain external.
+Confirmed limitation at [mac_tx.v L20](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/a8a760f31d58fa4fc52d79d57e768100fdf1a9ef3ec54454872bae06faedf435/fpga/rtl/ethernet/mac_tx.v#L20). The MAC reserves audio time. Longer or concurrent management frames are discarded or refused. Management handoff, neighbor resolution and update transport remain external.
 
 - Define admission, backpressure and a bounded transport, then stress management bursts.
 - Check both directions under full audio, long frames and blocked consumers.
-- Effort M · Depends on Linux bus, MAC.
-- Confirmed limitation · [Priority and mailbox test](../reports/audit/network.json) prevents a stuck 192 kHz TX mailbox by rejecting oversize bodies. Full-size management packets, authentication, update service and the Linux transport are still outside the design.
+- Effort M · Depends on management bus, MAC.
+- Confirmed limitation · [Priority and mailbox test](../reports/audit/network.json) prevents a stuck 192 kHz TX mailbox by rejecting oversize bodies. Full-size management packets, authentication, update service and the management transport are still outside the design.
 
 ### B11
 
@@ -272,7 +272,7 @@ Future improvement at [frame_fifo.v L4](https://github.com/SamuelCicuitStudio/Di
 
 **P1 · Management · An admitted frame can never launch**
 
-Confirmed defect at the [original MAC guard](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/d91ee1e0cf19509130cb0cd19bb14df513cf90f728893e98f9ed470457fda3fc/fpga/rtl/ethernet/mac_tx.v#L31). A 256-byte body remained queued across twelve 192 kHz frames, blocking later messages. The 72-slot audio packet still began at index 160 each time. This issue is distinct from the larger missing Linux transport in B09.
+Confirmed defect at the [original MAC guard](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/d91ee1e0cf19509130cb0cd19bb14df513cf90f728893e98f9ed470457fda3fc/fpga/rtl/ethernet/mac_tx.v#L31). A 256-byte body remained queued across twelve 192 kHz frames, blocking later messages. The 72-slot audio packet still began at index 160 each time. This issue is distinct from the larger missing management transport in B09.
 
 - Bound admitted management length by the guaranteed remaining time. Drop through the end of an excess frame, increment one counter and retain audio priority.
 - Re-run with a 256-byte first frame followed by eight minimum bodies at each rate and check exact launch, progress and counts.
@@ -431,7 +431,7 @@ This index links each engineering question to the evidence closest to it. The [i
 | 20 | [Byte interfaces](FPGA-INTERFACES.md) and [UDP experiment](../reports/audit/network.json) | RTL packet and MAC logic plus a host peer. No physical network clock, interoperable driver or authenticated service tested. |
 | 21 | [Receiver and queue tests](../reports/audit/regression-T.json) | 256-frame store. A capacity figure alone does not specify the playout target. |
 | 22 | [Pacing model](../reports/audit/host-model.json) | Offset and queue experiments guide rate feedback. Require real timestamp and callback traces. |
-| 23 | [Priority regression](../simulation/unit/tb_priority.v) | The 192 kHz path rejects an unsendable control body. A full Linux control channel still needs transport engineering. |
+| 23 | [Priority regression](../simulation/unit/tb_priority.v) | The 192 kHz path rejects an unsendable control body. A full management channel still needs transport engineering. |
 | 24 | [Session and management contract](FPGA-INTERFACES.md#management-and-supervision) | Verify lengths, sequence, ownership and resource limits. CRC alone supplies no authorization. |
 | 25 | [Computer audio contract](FPGA-INTERFACES.md#computer-audio-contract) | BP1 represents 72 positions. Filter return slots before recording. Session negotiation and OS audio clients are pending. |
 | 26 | [USB bridge](../rtl/audio_interfaces/audio_bridge.v) | The attached peripheral controller owns USB transactions. Only the serving box exposes its local interface to the PC during a group session. |
@@ -454,7 +454,7 @@ This index links each engineering question to the evidence closest to it. The [i
 | 38 | [Latency ledger](../../docs/architecture/LATENCY-BUDGET.md) | Keep analog, serial, software and network contributions separate from the local digital measurement. |
 | 39 | [Impulse replay](../reports/audit/latency-T.json) | Correct serial slot phase before comparing channel delays. Test real converter lane skew and host compensation later. |
 | 40 | [Guard induction and injected states](../reports/audit/flex-proof.json) | Only one digital direction per socket. Real voltage, isolation, drain and external inhibit checks remain mandatory. B02 and B27. |
-| 41 | [Failure matrix](FPGA-TEST-PLAN.md#failure-containment) | Keep healthy local paths running when peripherals fail. Stalled models do not establish recovery from an actual Linux or controller crash. |
+| 41 | [Failure matrix](FPGA-TEST-PLAN.md#failure-containment) | Keep healthy local paths running when peripherals fail. Stalled models do not establish recovery from an actual controller crash. |
 | 42 | [Power-up and fallback](PHASE-9-RESULTS.md#boot-and-recovery) | Test cold and warm start, loss of power and rollback with independent mute. No preconfiguration behavior has been proven on hardware. |
 
 ### Verification and delivery

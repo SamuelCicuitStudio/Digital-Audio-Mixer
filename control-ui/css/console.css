@@ -1,0 +1,774 @@
+/* SPDX-License-Identifier: MIT */
+#target:empty {
+  display: none;
+}
+.unit-pick,
+.main-title,
+.budget,
+.rta-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.main-title {
+  flex-direction: column;
+  gap: 0;
+  align-items: flex-start;
+  white-space: nowrap;
+  color: var(--green);
+}
+.main-title small {
+  font: 11px var(--mono);
+  color: var(--orange);
+}
+.main-label,
+.master .main-label {
+  font: 11px var(--mono);
+  letter-spacing: 0;
+  color: var(--orange);
+  text-align: center;
+}
+.unit-pick {
+  border: 1px solid #35434c;
+  padding: 0 7px;
+  border-radius: 7px;
+  background: #1b2630;
+  white-space: nowrap;
+}
+.unit-pick span {
+  font: 11px var(--mono);
+  color: #a2c8ff;
+  text-transform: uppercase;
+}
+.unit-pick select {
+  border: 0;
+  border-radius: 3px;
+  background: #1b2630;
+  padding: 4px 0;
+  font-size: 12px;
+}
+.budget {
+  font: 12px var(--mono);
+  white-space: nowrap;
+  color: var(--muted);
+}
+.budget[data-over="true"] {
+  color: var(--red);
+  font-weight: bold;
+}
+.rawLabel {
+  font: 12px var(--mono);
+}
+.linked .monitorCopy,
+.linked .input-title {
+  display: none;
+}
+.linked #top {
+  gap: clamp(10px, 2.5vw, 38px);
+}
+.rta-tools select,
+.rta-tools button {
+  font-size: 12px;
+  padding: 4px 8px;
+  min-height: 34px;
+}
+.rta-tools output {
+  color: #86dfff;
+  width: 76px;
+  font: 12px var(--mono);
+  text-align: center;
+  white-space: nowrap;
+}
+#graph #rta text {
+  fill: #73cdef;
+  font-size: 11px;
+}
+#workspace:has(> .desk) {
+  overflow: hidden;
+}
+.strip .slider-zone {
+  min-height: 0;
+}
+.strip .minigraph {
+  flex-shrink: 0;
+}
+.fader:before {
+  inset: -11px -4px;
+}
+.editor-top .back {
+  flex-shrink: 0;
+}
+#toast {
+  bottom: auto;
+  top: 60px;
+}
+@media (max-width: 1150px) {
+  .linked #tools .scene-btn {
+    display: none;
+  }
+  .linked .brand {
+    font-size: 0;
+    gap: 0;
+  }
+  .linked #top {
+    gap: 10px;
+  }
+  .strip .main-label {
+    font-size: 10px;
+    line-height: 1.1;
+  }
+  .monitorHead [data-op="auxRename"] span {
+    max-width: 90px;
+  }
+}
+@media (orientation: landscape) and (min-height: 591px) and (max-height: 850px) {
+  .desk {
+    padding: 8px 12px 10px;
+  }
+  .strip,
+  .strip.master {
+    gap: 5px;
+    padding-bottom: 7px;
+  }
+  .strip .cap {
+    min-height: 48px;
+  }
+  .strip .slider-zone {
+    margin: 22px 0;
+  }
+  .desk-head {
+    min-height: 44px;
+    padding-bottom: 8px;
+  }
+  .monitors .console {
+    gap: 7px;
+  }
+  .busList button {
+    min-height: 40px;
+  }
+  .page:has(.sockets) {
+    gap: 9px;
+    padding: 10px 0;
+  }
+  .page:has(.sockets) .panel {
+    padding: 10px 14px;
+  }
+  .sockets .ports {
+    margin: 8px 0;
+    gap: 7px;
+  }
+  .ports .socket {
+    padding: 5px;
+    gap: 2px;
+  }
+  .socket img {
+    width: clamp(42px, calc(40dvh - 191px), 94px);
+  }
+  .patchEdit .field {
+    flex: 1;
+    min-width: 95px;
+  }
+  .page:has(.sockets) .page-head p {
+    display: none;
+  }
+  .view-Input .parameters {
+    gap: 10px;
+  }
+  #body .parameters {
+    padding: 14px;
+    gap: 10px;
+  }
+  #body .knobs {
+    gap: 7px;
+  }
+  #body .knobs .param input {
+    height: 28px;
+  }
+  #body .parameters .cuts {
+    gap: 8px;
+    padding-top: 7px;
+  }
+  #body .parameters .hint {
+    display: none;
+  }
+  .view-Sends .send {
+    gap: 6px;
+    padding: 9px;
+  }
+}
+@media (orientation: landscape) and (max-height: 730px) {
+  .page:has(.sockets) > .hint,
+  .view-Sends > .hint {
+    display: none;
+  }
+  .knobs .param output {
+    font-size: 15px;
+  }
+  #body .parameters .cuts > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  #body .parameters .cuts .compact {
+    grid-template-columns: 54px 1fr;
+    flex: 1;
+    min-width: 0;
+  }
+  .parameters .cuts .row b {
+    white-space: nowrap;
+    font-size: 12px;
+  }
+  .view-Sends .send {
+    padding: 7px;
+    gap: 4px;
+  }
+  .send input[type="range"] {
+    height: 28px;
+  }
+}
+@media (orientation: landscape) and (max-height: 590px) {
+  .linked #top {
+    gap: 6px;
+  }
+  .linked .shortDemo,
+  .linked .input-title,
+  .linked .desk-head .bus span {
+    display: none;
+  }
+  .linked .monitorHead [data-op="auxRename"] span {
+    display: none;
+  }
+  .unit-pick {
+    padding: 0 5px;
+    gap: 3px;
+  }
+  .unit-pick select {
+    min-height: 28px;
+    font-size: 11px;
+    max-width: 120px;
+  }
+  .unit-pick span,
+  .budget {
+    font-size: 10px;
+  }
+  .strip .main-label {
+    font-size: 9px;
+  }
+  .strip .cap,
+  .strip .level {
+    white-space: nowrap;
+  }
+  .strip .cap span {
+    flex-shrink: 0;
+  }
+  .strip .slider-zone {
+    margin: 17px 0;
+  }
+  .strips .strip,
+  .monitors .strips .strip {
+    min-width: 70px;
+    flex-basis: 70px;
+  }
+  .knob {
+    height: 30px;
+  }
+  .sendTap button {
+    min-width: 0;
+  }
+  .desk-head .seg button {
+    min-height: 27px;
+  }
+  .master .main-label {
+    font-size: 9px;
+  }
+  .rta-tools output {
+    width: 58px;
+    font-size: 11px;
+  }
+  .plot-pane .eq-title strong {
+    font-size: 12px;
+  }
+  #body .parameters .cuts .compact {
+    grid-template-columns: 44px 1fr;
+    gap: 4px;
+  }
+  #body .parameters .cuts > div {
+    gap: 5px;
+  }
+  #body .parameters .cuts .row b {
+    font-size: 10px;
+  }
+  .parameters .cuts .compact input {
+    min-width: 22px;
+  }
+  .parameters .band-head button,
+  .eq-title .icon {
+    min-height: 29px;
+    height: 29px;
+    width: 29px;
+  }
+  #graph #rta text {
+    font-size: 9px;
+  }
+  .rta-tools,
+  .eq-title {
+    gap: 4px;
+  }
+  .rta-tools select,
+  .rta-tools button {
+    font-size: 11px;
+    padding: 3px 5px;
+    min-height: 29px;
+  }
+  .view-Input .input-primary > .field {
+    display: none;
+  }
+  .view-Input .palette button {
+    flex-shrink: 1;
+  }
+  .view-Input .row.spread button {
+    padding: 4px;
+  }
+  .view-Input .palette {
+    gap: 3px;
+  }
+  #body.view-Sends {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+  }
+  dialog form {
+    gap: 8px;
+    padding: 12px 16px;
+  }
+  #toast {
+    top: 39px;
+    padding: 7px 12px;
+    font-size: 11px;
+  }
+}
+@media (max-width: 980px) {
+  .linked #top nav button svg {
+    display: none;
+  }
+  .linked .brand {
+    display: none;
+  }
+  .eq-title > .small,
+  .rta-tools output {
+    display: none;
+  }
+  .linked .desk-head {
+    gap: 6px;
+  }
+}
+@media (max-width: 760px) {
+  .linked #top nav button {
+    padding: 0 4px;
+  }
+  .linked #tools [data-op="redo"] {
+    display: none;
+  }
+  .linked #top {
+    padding: 0 5px;
+  }
+  .linked .monitorHead .seg button {
+    font-size: 10px;
+    padding: 2px 4px;
+  }
+  .linked .monitorHead > button {
+    font-size: 11px;
+    padding: 3px;
+  }
+  .linked .monitorHead,
+  .linked .route-head {
+    gap: 4px;
+  }
+  .budget:not([data-over="true"]) {
+    display: none;
+  }
+  .unit-pick span {
+    font-size: 9px;
+  }
+  .unit-pick select {
+    font-size: 10px;
+  }
+  .linked .desk-head > button span {
+    display: none;
+  }
+  .linked .desk-head > button {
+    padding: 2px 5px;
+    font-size: 10px;
+  }
+  .eq-title strong {
+    display: none;
+  }
+  .eq-title .spacer {
+    display: none;
+  }
+  .rta-tools {
+    margin-right: auto;
+  }
+}
+@media (orientation: landscape) and (max-height: 365px) {
+  .strip .slider-zone {
+    margin: 13px 0;
+  }
+  .knob {
+    height: 25px;
+  }
+  .strip .level {
+    min-height: 20px;
+  }
+  .strip .cap b {
+    font-size: 10px;
+  }
+  .strip .cap span {
+    font-size: 9px;
+  }
+  .view-Input .parameters {
+    padding: 6px;
+  }
+  .view-Input .input-primary {
+    padding: 6px;
+  }
+  .view-Input .two {
+    gap: 7px;
+  }
+  .view-Input .param {
+    padding: 0;
+  }
+  .view-Input .param input {
+    height: 21px;
+  }
+  .view-Input .row button {
+    min-height: 27px;
+  }
+  .view-Input .block > .row select {
+    min-height: 26px;
+    padding: 3px 6px;
+  }
+  .view-Input .palette button {
+    width: 16px;
+    height: 16px;
+    min-height: 16px;
+  }
+  .view-Input .row button {
+    font-size: 10px;
+  }
+}
+@media (orientation: portrait) and (max-width: 750px) {
+  .linked .monitorHead,
+  .linked .desk-head,
+  .route-head {
+    flex-wrap: wrap;
+  }
+  .linked .desk-head .input-title,
+  .linked .unit-pick span {
+    display: none;
+  }
+  .rta-tools select,
+  .rta-tools button {
+    font-size: 11px;
+    padding: 3px;
+  }
+}
+
+.monitorRow {
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+}
+.monitorRow .busList {
+  flex: 1;
+}
+.monitorRow select {
+  max-width: 20%;
+  font-size: 12px;
+}
+#top nav {
+  min-width: 0;
+}
+.system-page:not(.show-info) .details,
+.system-page.show-info .system-grid .panel:not(.details) {
+  display: none;
+}
+.system-page .system-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.system-page.show-info .system-grid {
+  grid-template-columns: 1fr;
+}
+.system-grid select {
+  padding: 5px;
+}
+.scenes-page {
+  max-height: 100%;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.sceneList {
+  overflow: auto;
+}
+.rta-tools button[aria-pressed="true"] {
+  color: #6acaff;
+}
+.route-head {
+  margin: 8px auto;
+  gap: 8px;
+}
+.routingPage {
+  padding: 5px 0;
+  gap: 10px;
+}
+.routingPage .page-head {
+  display: none;
+}
+.routingPage .matrix {
+  max-height: calc(100dvh - 230px);
+  padding: 5px;
+}
+.routingPage .returns {
+  max-height: calc(100dvh - 185px);
+  overflow: auto;
+  padding-top: 0;
+}
+.returns > .row:first-child {
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  padding: 10px 0;
+  z-index: 1;
+}
+@media (orientation: landscape) and (max-height: 960px) {
+  .page:has(.sockets) {
+    gap: 9px;
+    padding: 10px 0;
+  }
+  .view-Dynamics .parameters {
+    gap: 10px;
+    padding: 14px;
+  }
+  .view-Dynamics .knobs {
+    gap: 7px;
+  }
+  .view-Dynamics .knobs .param input {
+    height: 30px;
+  }
+}
+@media (orientation: landscape) and (max-height: 700px) {
+  .system-grid {
+    gap: 8px;
+  }
+  .system-grid .panel {
+    padding: 12px;
+    gap: 8px;
+  }
+  .system-page .row {
+    gap: 5px;
+  }
+  .system-page .seg button {
+    font-size: 11px;
+    padding: 3px;
+  }
+  .system-page .panel p {
+    font-size: 12px;
+  }
+  .system-grid .row {
+    font-size: 12px;
+  }
+}
+@media (orientation: landscape) and (max-height: 590px) {
+  .system-page:not(.show-info) .system-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 6px;
+  }
+  .system-page .system-grid .panel:first-child {
+    grid-column: 1/-1;
+    flex-direction: row;
+    align-items: center;
+  }
+  .system-page .system-grid .panel:first-child p,
+  .system-page:not(.show-info) .system-grid p {
+    display: none;
+  }
+  .system-page .system-grid .panel {
+    padding: 7px 10px;
+    gap: 5px;
+  }
+  .system-page h2,
+  .system-page .panel p {
+    font-size: 12px;
+  }
+  .system-page .row select,
+  .system-page .row button,
+  .system-page .seg button {
+    min-height: 27px;
+    padding: 3px 8px;
+  }
+  .system-page .panel > .seg {
+    padding: 1px;
+    flex: 1;
+  }
+  .routingPage .matrix,
+  .routingPage .returns {
+    max-height: calc(100dvh - 109px);
+  }
+  .routingPage .hint,
+  .scenes-page > .hint {
+    display: none;
+  }
+  .routingPage {
+    padding: 0;
+  }
+  .route-head {
+    margin: 5px auto;
+  }
+  .monitorRow select {
+    font-size: 10px;
+    min-height: 28px;
+    padding: 2px;
+  }
+  .view-Dynamics .parameters {
+    gap: 6px;
+    padding: 7px 10px;
+  }
+  .view-Dynamics .knobs {
+    gap: 0;
+  }
+  .view-Dynamics .knobs .param input {
+    height: 22px;
+  }
+  .view-Dynamics .parameters > .hint {
+    display: none;
+  }
+  .view-Dynamics .parameters > b {
+    font-size: 11px;
+  }
+  .view-Input .palette button {
+    min-height: 0;
+    padding: 0;
+    height: auto;
+  }
+  .monitorHead .seg button {
+    font-size: 11px;
+    padding: 2px 6px;
+  }
+  .monitorLane.master .mute {
+    font-size: 10px;
+    letter-spacing: 0;
+    padding: 0;
+  }
+  .monitorLane .sendTap button {
+    padding: 1px;
+  }
+  .monitorLane .monitorInfo {
+    letter-spacing: 0;
+  }
+}
+@media (orientation: landscape) and (max-height: 430px) {
+  .view-Dynamics .knobs .param {
+    grid-template-columns: 64px 1fr 49px;
+    gap: 6px;
+    align-items: center;
+  }
+  .view-Dynamics .knobs .param span {
+    font-size: 11px;
+  }
+  .view-Dynamics .knobs .param output {
+    grid-row: 1;
+    grid-column: 3;
+    font-size: 11px;
+    text-align: right;
+  }
+  .view-Dynamics .knobs .param input {
+    grid-row: 1;
+    grid-column: 2;
+    height: clamp(24px, 8.6dvh, 36px);
+  }
+  .view-Dynamics .parameters {
+    gap: 4px;
+  }
+  .view-Dynamics .knobs .param {
+    min-height: 0;
+  }
+  .parameters > .hint {
+    display: none;
+  }
+}
+@media (orientation: landscape) and (max-width: 740px) {
+  .strip .solo,
+  .strip .masterSide,
+  .strip .mute {
+    font-size: 9px;
+    padding: 0;
+  }
+  .strip .masterSide {
+    font-size: 0;
+  }
+  .monitorHead .seg button {
+    font-size: 10px;
+    padding: 2px 4px;
+  }
+  .monitorHead > button {
+    padding: 4px;
+  }
+  .monitorHead .unit-pick select,
+  .source-pick select {
+    max-width: 90px;
+  }
+  .monitorHead .unit-pick {
+    padding: 0 3px;
+  }
+  .route-head .seg button {
+    font-size: 11px;
+    padding: 2px 5px;
+  }
+  .monitorHead .unit-pick span {
+    display: none;
+  }
+  .monitorHead .budget {
+    font-size: 9px;
+  }
+  .monitorLane.master .mute {
+    font-size: 9px;
+  }
+  .monitorLane .sendTap {
+    gap: 2px;
+  }
+}
+@media (orientation: portrait) and (max-width: 960px) {
+  .system-page .system-grid {
+    grid-template-columns: 1fr;
+  }
+  .linked .monitorHead {
+    flex-wrap: wrap;
+  }
+}
+
+.editor-alert {
+  color: var(--red);
+  font: 11px var(--mono);
+}
+@media (max-width: 1250px) {
+  .editor-alert {
+    position: absolute;
+    pointer-events: none;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    font-size: 0;
+    background: var(--red);
+  }
+  .editing.muted-all .editor-actions .mute {
+    border-color: var(--red);
+  }
+}
+@media (orientation: landscape) and (max-height: 590px) {
+  .linked #top {
+    border-bottom-color: #434952;
+  }
+  .monitorHead > button[data-op="allPre"] {
+    white-space: nowrap;
+  }
+}

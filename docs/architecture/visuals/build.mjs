@@ -894,7 +894,7 @@ draw(
   'Inside the master   /   One shared NETWORK port',
   1610,
   1020,
-  'One Gigabit link feeds a classifier. The FPGA handles timed packets. Linux serves control and configuration.',
+  'One Gigabit link feeds a classifier. The FPGA handles timed packets. Control and configuration use a separate queue.',
   g(76, 239, laptop, 0.66) +
     ink(78, 554, 'Computer', 27) +
     note(78, 596, 'BETTY Virtual Soundcard', 22) +
@@ -925,7 +925,7 @@ draw(
       1106,
       448,
       rect(0, 0, 445, 225, '#e3e3f6', 12) +
-        ink(28, 53, 'Linux', 29, '#6945a2') +
+        ink(28, 53, 'Controller', 29, '#6945a2') +
         ink(28, 103, 'Management', 23) +
         note(28, 149, 'Control, meters and discovery', 21) +
         note(28, 186, 'Configuration and updates', 21),

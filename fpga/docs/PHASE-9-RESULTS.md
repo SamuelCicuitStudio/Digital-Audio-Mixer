@@ -20,7 +20,7 @@ The map accounts for 107 input bits and 80 output bits in the Verilog top. Selec
 | --- | ---: | --- | ---: | ---: | ---: | ---: |
 | 16 | 1.8 V | ADC 4, DAC 2, USB 6, supervisor 6, timing 6, diagnostic 4, expansion 8 | 36 / 50 | 3 | 3 | 11 |
 | 15 | 1.8 V | NETWORK 16 and LINK A 16 | 32 / 50 | 2 | 2 | 16 |
-| 13 | 1.8 V | LINK B 16 and Linux 14 | 30 / 35 | 1 | 1 | 4 |
+| 13 | 1.8 V | LINK B 16 and management 14 | 30 / 35 | 1 | 1 | 4 |
 | 14 | 1.8 V | SPI configuration 6 and debug 8 | 14 / 50 | 0 | 0 | 36 |
 | 35 | 1.5 V | Optional x16 data 22 plus two VREF positions | 24 / 50 | 0 | 0 | 26 |
 | 34 | 1.5 V | Optional address and control 26, clocks 4, VREF 2 | 32 / 50 | 2 differential | 0 | 18 |
@@ -35,13 +35,13 @@ Five deliberate conflicts fail the check. Six more positions overflow bank 13. T
 | USB and MCU | Two data each way, BCLK and FS in. Four-wire FPGA-master SPI to a supervisor, independent mute and permit inputs. The physical inhibit must also act outside the FPGA. No USB D+/D−, CC pins or high-voltage switching in these banks. |
 | Timing and status | Core clock, tick, lock, sync and two-wire clock control. Only core clock uses a dedicated clock site in this group. Synchronize events or generate them internally. Four test observations for deadline, fault, ready and ownership. Eight expansion positions. |
 | NETWORK, LINK A, LINK B | Independently reserve four TX bits, TX control, forwarded TX clock, four RX bits, RX control, RX clock, MDC, MDIO, reset and interrupt per port. The LINK count assumes gigabit PHYs with a new framing adapter. |
-| Linux | One 8-bit bidirectional bus with six controls, e.g. forwarded clock, select, direction, valid, ready and interrupt. Include turnaround, timing, reset and CDC checks. This bus has no implemented bridge yet. |
+| Management | One 8-bit bidirectional bus with six controls, e.g. forwarded clock, select, direction, valid, ready and interrupt. Include turnaround, timing, reset and CDC checks. This bus has no implemented bridge yet. |
 | Configuration and debug | Four data positions, flash select and PUDC_B in bank 14. Reserve eight debug signals. Separately preserve dedicated JTAG TCK, TMS, TDI, TDO and configuration clock, mode, CFGBVS, PROGRAM_B, INIT_B and DONE functions. These dedicated functions are outside the 285. |
 | Optional DDR | 16 DQ, two DM, two DQS pairs. Example 14 address, three bank address, RAS/CAS/WE, CS, CKE, ODT, reset and one CK pair. Two further differential clock inputs for system and delay reference. Four reserved VREF positions across the banks. |
 
 The candidate uses LVCMOS18 for the low-voltage buses and SSTL15 with differential clocks and strobes for the optional example. Require compatible peer voltages. Reject direct 2.5 or 3.3 V interfaces on the modeled banks. A 1.35 V DDR3L variant requires a separate SSTL135 review of both banks, reference, termination, clocking and generator rules. The memory banks share a column separate from 16–13. A generic count cannot check DQ ordering, address groups, clock regions, IDELAY resources, legal reference placement or generated controller rules. Validate them in the [legacy generator](MEMORY-ARCHITECTURE.md), package drawing and device tools.
 
-Compare [UG475 package restrictions](https://docs.amd.com/api/khub/documents/kHyYQ6XzXnQwR2O~gaV~MQ/content) and [UG470 configuration voltage rules](https://docs.amd.com/api/khub/documents/FOs3lXmlcWxBhTIFxVKyGA/content#page=29). Keep bank 0, CFGBVS and the configuration-sharing banks compatible with the 1.8 V study throughout boot. Verify pulls, shared input behaviour, escape routing, decoupling and return paths. Model worst simultaneous transitions on the two PHYs in bank 15, the Linux turnaround alongside LINK B, and the DDR byte groups. Include trace impedance, drive and slew, package delay, crosstalk into clocks and analog references, and measured load in the I/O constraints. Require a new placed design with the adapters and constrained input/output delays.
+Compare [UG475 package restrictions](https://docs.amd.com/api/khub/documents/kHyYQ6XzXnQwR2O~gaV~MQ/content) and [UG470 configuration voltage rules](https://docs.amd.com/api/khub/documents/FOs3lXmlcWxBhTIFxVKyGA/content#page=29). Keep bank 0, CFGBVS and the configuration-sharing banks compatible with the 1.8 V study throughout boot. Verify pulls, shared input behaviour, escape routing, decoupling and return paths. Model worst simultaneous transitions on the two PHYs in bank 15, the bus turnaround alongside LINK B, and the DDR byte groups. Include trace impedance, drive and slew, package delay, crosstalk into clocks and analog references, and measured load in the I/O constraints. Require a new placed design with the adapters and constrained input/output delays.
 
 ## Boot and recovery
 

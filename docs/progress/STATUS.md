@@ -2,11 +2,13 @@
 
 [Overview](../../README.md) · [Handbook](../README.md) · [Roadmap](../ROADMAP.md) · [Development log](SESSION-LOG.md)
 
-**14 December 2026 · [S030P](SESSION-LOG.md#s030p) · FPGA validation and hardware decision**
+**14 December 2026 · [S030Q](SESSION-LOG.md#s030q) · FPGA validation and hardware decision**
 
 [![BETTY with one Wi-Fi connection and fixed Main outputs](../../mechanical/fit-view.png)](../../mechanical/README.md)
 
 ## Current engineering milestone
+
+[Try the operator console](../../control-ui/README.md). The offline prototype includes monitor sends across units, a spectrum overlay and a preview of stereo Main processing. [Check the implementation boundary](../../control-ui/FEATURES.md) before specifying firmware or hardware. The [controller platform](../decisions/ADR-005.md) remains open.
 
 The [FPGA interface map](../../fpga/board-ui/README.md) links all 36 internal ports to function groups. The v0.1 review baseline covers 187 signal bits. Physical pin assignments remain open. The [schedule experiment](../../fpga/docs/EQ-SCHEDULE-STUDY.md) retained all eight bands and found 24 extra clocks in simulation by collecting the processed samples earlier.
 
@@ -22,7 +24,7 @@ The [FPGA interface map](../../fpga/board-ui/README.md) links all 36 internal po
 - Twelve FLEX sockets and fixed MAIN L/R on every unit. The PHONES output carries Main L/R and the band uses wired AUX sends. One Wi-Fi antenna serves remote control only.
 - [USB-C](../decisions/ADR-004.md) uses USB 2.0 High-Speed for local audio and service. The proposed charging output remains. In a group with an active PC session, [only the box serving NETWORK offers local USB audio](../architecture/LINKED-MIXERS.md#when-both-cables-are-connected).
 - [NETWORK](../decisions/ADR-010.md) combines Gigabit computer audio, control, configuration and discovery. The planned BETTY Virtual Soundcard represents one to six units. The two rear LINK connectors carry intermodule sound and timing. Any unit can be master.
-- FPGA audio and Linux management. Design for 24-bit sound at 96 kHz and ≤250 µs on the local analog path. These performance targets have not been measured.
+- FPGA audio and platform-independent control. Design for 24-bit sound at 96 kHz and ≤250 µs on the local analog path. These performance targets have not been measured.
 
 ## Current dimensional check
 

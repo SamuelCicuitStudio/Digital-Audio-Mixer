@@ -1,0 +1,275 @@
+/* SPDX-License-Identifier: MIT */
+#inspector {
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.channel-head {
+  padding: 16px 17px;
+  gap: 8px;
+}
+.channel-number {
+  font: 18px var(--mono);
+  width: 44px;
+  height: 44px;
+  border-radius: 9px;
+  color: #0a1116;
+  background: var(--accent);
+  display: grid;
+  place-items: center;
+  margin-right: 4px;
+  flex: none;
+}
+.name {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.name b {
+  font-size: 18px;
+  letter-spacing: -0.45px;
+}
+.name small {
+  color: var(--muted);
+}
+.channel-head .icon {
+  background: #21262e;
+  border-color: #343c46;
+}
+#hide {
+  display: none;
+}
+.tabs {
+  border-bottom: 1px solid var(--edge);
+  display: flex;
+  padding: 0 12px;
+  gap: 8px;
+}
+.tabs button {
+  flex: 1;
+  background: none;
+  min-height: 41px;
+  border-radius: 0;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  padding: 8px 4px 11px;
+}
+.tabs button[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 18px 18px;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-color: #3a424c transparent;
+  scrollbar-width: thin;
+}
+.detail > * {
+  flex-shrink: 0;
+}
+.eq-title,
+.band-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.eq-title .small {
+  font-family: var(--mono);
+}
+.power {
+  border: 1px solid #38414c;
+  background: #262e38;
+}
+.pointbar {
+  display: flex;
+  gap: 6px;
+}
+.pointbar button {
+  flex: 1;
+  color: #778396;
+  background: #171c23;
+  border: 1px dashed #39434d;
+  font: 13px var(--mono);
+  padding: 5px 0;
+  min-height: 31px;
+}
+.pointbar button.has {
+  background: color-mix(in srgb, var(--point) 11%, #12181d);
+  border: 1px solid color-mix(in srgb, var(--point) 32%, #12181d);
+  color: var(--point);
+}
+.pointbar button.has[aria-pressed="true"] {
+  background: var(--point);
+  color: #0b1318;
+}
+.pointbar button:disabled {
+  opacity: 0.68;
+}
+#graph,
+#curve {
+  display: block;
+  width: 100%;
+  height: clamp(183px, 28vh, 365px);
+  border: 1px solid #2b353f;
+  background: #0c1117;
+  border-radius: 9px;
+  padding: 3px;
+  user-select: none;
+}
+#graph {
+  touch-action: none;
+  cursor: crosshair;
+}
+#graph [data-node] {
+  cursor: grab;
+}
+#graph text,
+#curve text {
+  font: 12px var(--mono);
+  fill: #92a1b3;
+}
+#graph .dotnum {
+  fill: #10151b;
+  font-weight: bold;
+}
+#curve {
+  height: clamp(150px, 20vh, 235px);
+}
+.two,
+.cuts,
+.triple,
+.effects {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.triple,
+.effects {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.param {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.param span {
+  font-size: 12px;
+  color: #a5afbb;
+}
+.param output,
+.send output {
+  font: 15px var(--mono);
+  white-space: nowrap;
+}
+.param input {
+  margin-top: 1px;
+}
+.cuts {
+  gap: 20px;
+  padding-top: 13px;
+  border-top: 1px solid var(--edge);
+}
+.cuts .row {
+  justify-content: space-between;
+}
+.cuts b {
+  font-size: 13px;
+}
+.cuts .power {
+  width: 29px;
+  height: 27px;
+  min-height: 27px;
+}
+.compact {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px;
+  align-items: center;
+  margin-top: 4px;
+}
+.compact span {
+  display: none;
+}
+.compact output {
+  font-size: 12px;
+}
+.palette {
+  justify-content: space-between;
+  gap: 5px;
+}
+.palette button {
+  width: 22px;
+  aspect-ratio: 1;
+  min-height: auto;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--swatch);
+  color: #121920;
+  border: 0;
+}
+.palette button[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 3px var(--swatch);
+}
+.block,
+.send {
+  border: 1px solid var(--edge);
+  background: #10151b;
+  padding: 14px;
+  display: grid;
+  gap: 15px;
+  border-radius: 9px;
+}
+.spread button {
+  padding: 7px 4px;
+  font-size: 12px;
+}
+.phantom[aria-pressed="true"] {
+  background: #5c2733;
+  color: #ffadad;
+  border-color: #c15a69;
+}
+.send {
+  gap: 8px;
+  padding: 10px 12px;
+}
+.send b {
+  color: var(--send);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.send button {
+  font-size: 12px;
+  min-height: 27px;
+  padding: 4px 10px;
+}
+.send output {
+  font-size: 13px;
+  min-width: 73px;
+  text-align: right;
+}
+.effects {
+  gap: 6px;
+}
+.effects button {
+  font-size: 12px;
+  padding: 6px;
+  gap: 5px;
+}
+.effects i {
+  color: #637280;
+  flex-shrink: 0;
+}
+.effects i.lit {
+  color: var(--accent);
+}

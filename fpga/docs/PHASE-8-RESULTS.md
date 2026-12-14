@@ -2,7 +2,7 @@
 
 [Algorithm contract](DSP-ENGINE.md) · [Numerical results](../reports/audio_quality/S029.json) · [Shared dot engine](../reports/implementation/S029-dot.json) · [Integration gate](PHASE-7-RESULTS.md)
 
-**Zero optional effects are enabled in the integrated mixer.** The current tests cover nineteen reference studies at each of three rates, nine offline patch checks and one isolated arithmetic engine. Every workload below is conditional on a future implementation. Phase 7 has a failed reference route. No optional feature can consume a mandatory mixer deadline or rely on Linux for the dry path.
+**Zero optional effects are enabled in the integrated mixer.** The current tests cover nineteen reference studies at each of three rates, nine offline patch checks and one isolated arithmetic engine. Every workload below is conditional on a future implementation. Phase 7 has a failed reference route. No optional feature can consume a mandatory mixer deadline or rely on the controller for the dry path.
 
 ## What to prototype first
 
@@ -89,7 +89,7 @@ Each entry gives modeled slots per sample and the result of the single-engine an
 
 At 96 kHz the linear, aligned case reached 30 dB rejection in 30 ms and measured 75.69 dB before double talk. A residual-energy guard froze updates for 99.92% of the near-end interval. The recovered value was 75.61 dB. With the learned coefficients held fixed, a one-sample error gave −2.98 dB, +100 ppm drift gave −4.04 dB, and nonlinear speaker response gave 12.38 dB. A negative result means cancellation increased the residual. Do not extrapolate the ideal result to a venue.
 
-Add a divergence watchdog, bounded coefficients, a backup filter, re-acquisition after path changes and residual suppression with near-end protection before integration. Evaluate a dedicated programmable DSP for adaptive convolution and a separate noncritical Linux path for slower spectral decisions. Keep live monitoring independent. Intentional echo repeats a signal, cancellation estimates a loudspeaker return, a feedback notch reduces a growing resonance, denoising masks spectral bins, AGC changes level and automixing distributes gain between microphones.
+Add a divergence watchdog, bounded coefficients, a backup filter, re-acquisition after path changes and residual suppression with near-end protection before integration. Evaluate a dedicated programmable DSP for adaptive convolution and a separate noncritical management path for slower spectral decisions. Keep live monitoring independent. Intentional echo repeats a signal, cancellation estimates a loudspeaker return, a feedback notch reduces a growing resonance, denoising masks spectral bins, AGC changes level and automixing distributes gain between microphones.
 
 ## Precision and reproduction
 

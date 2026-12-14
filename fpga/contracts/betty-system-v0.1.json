@@ -224,13 +224,13 @@
     },
     {
       "id": "host",
-      "label": "Linux bridge",
+      "label": "Control bridge",
       "type": "adapter",
       "study_banks": [
         "13"
       ],
       "clock": "clk",
-      "scope": "A synchronous 81-bit register interface and a 22-bit management interface expose control and non-audio traffic.",
+      "scope": "A synchronous 81-bit register interface and a 22-bit management interface expose control and non-audio traffic. The controller platform is open.",
       "review": "Specify arbitration, bridge framing, turnaround, backpressure, authentication and safe loss of control.",
       "ports": [
         {

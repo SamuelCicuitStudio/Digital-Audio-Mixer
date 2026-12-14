@@ -2,7 +2,7 @@
 
 [Handbook](../README.md) · [Requirements](../REQUIREMENTS.md) · [Hardware fit](../../mechanical/README.md) · [Gallery](visuals/README.md)
 
-**Concept · BTY-12**. A sound engineer can run a show from one box with a browser, or connect up to six units for a shared stage patch. Each unit uses a single [Artix-7 XC7A200T](../decisions/ADR-003.md) for real-time sound and intermodule audio. Linux hosts the interface and configuration.
+**Concept · BTY-12**. A sound engineer can run a show from one box with a browser, or connect up to six units for a shared stage patch. Each unit uses a single [Artix-7 XC7A200T](../decisions/ADR-003.md) for real-time sound and intermodule audio. The controller hosts the interface and configuration.
 
 ![Local USB, shared NETWORK, two LINK ports and Wi-Fi control](visuals/18-ecosystem.svg)
 
@@ -72,7 +72,7 @@ The single WI-FI connection serves mixer control. Test the hotspot on both inten
 
 ### Where the power goes
 
-Each mixer uses its own switched AC supply. Budget the analog stages, P48, converter rails, FPGA, Linux processor, clocking, three wired interfaces, Wi-Fi, local USB interface, PHONES, cooling and possible USB charge load together. The internal 24 V rail and 45 W supply are [sizing examples](../research/POWER.md).
+Each mixer uses its own switched AC supply. Budget the analog stages, P48, converter rails, FPGA, management controller, clocking, three wired interfaces, Wi-Fi, local USB interface, PHONES, cooling and possible USB charge load together. The internal 24 V rail and 45 W supply are [sizing examples](../research/POWER.md).
 
 ### Recording while charging
 

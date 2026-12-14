@@ -1,0 +1,483 @@
+/* SPDX-License-Identifier: MIT */
+@media (min-width: 1550px) {
+  .desk {
+    padding: 21px;
+    gap: 20px;
+  }
+  .strips {
+    gap: 10px;
+  }
+  .detail {
+    gap: 20px;
+    padding: 20px 24px;
+  }
+  .channel-head {
+    padding: 20px 24px;
+  }
+  .strip .cap b {
+    font-size: 16px;
+  }
+  .strip .cap {
+    min-height: 70px;
+  }
+  .scale span {
+    font-size: 11px;
+  }
+}
+@media (max-width: 1240px) {
+  #top {
+    gap: 20px;
+    padding: 0 12px;
+  }
+  nav {
+    gap: 2px;
+  }
+  nav button {
+    padding: 0 10px;
+  }
+  .scene-btn {
+    max-width: 138px;
+  }
+  .desk {
+    padding: 10px;
+    gap: 10px;
+  }
+  .channels {
+    gap: 8px;
+  }
+  .strips {
+    gap: 5px;
+  }
+  .strip {
+    flex-basis: 79px;
+  }
+  .strip.master {
+    min-width: 83px;
+  }
+  .detail {
+    padding: 14px;
+    gap: 12px;
+  }
+  .input-title b {
+    font-size: 17px;
+  }
+  .desk-head {
+    gap: 6px;
+  }
+  .level,
+  .masterSide {
+    font-size: 11px;
+  }
+  .masterSide {
+    gap: 3px;
+  }
+  .masterSide svg {
+    width: 13px;
+  }
+  .strip .pan output {
+    font-size: 10px;
+  }
+  .effects button {
+    font-size: 11px;
+  }
+}
+@media (max-height: 830px) {
+  .detail {
+    gap: 11px;
+    padding-top: 11px;
+  }
+  .channel-head {
+    padding: 11px 14px;
+  }
+  .tabs button {
+    min-height: 35px;
+    padding-bottom: 8px;
+  }
+  .channel-number {
+    height: 38px;
+    width: 38px;
+  }
+  .desk-head {
+    min-height: 44px;
+    padding-bottom: 9px;
+  }
+  .strip {
+    gap: 5px;
+  }
+  .strip .cap {
+    min-height: 51px;
+  }
+  .param {
+    gap: 1px;
+  }
+  .cuts {
+    padding-top: 7px;
+  }
+  .detail .hint {
+    font-size: 11px;
+  }
+  body {
+    grid-template-rows: 56px minmax(0, 1fr) 34px;
+  }
+}
+@media (max-width: 1050px) {
+  nav button {
+    font-size: 12px;
+    padding: 0 8px;
+  }
+  #tools .scene-btn {
+    display: none;
+  }
+  #status {
+    gap: 15px;
+  }
+  .panel {
+    padding: 15px;
+  }
+  .strips .strip {
+    flex-basis: 80px;
+  }
+  .input-title b {
+    font-size: 16px;
+  }
+  .brand {
+    font-size: 17px;
+  }
+  .brand img {
+    width: 27px;
+  }
+  .input-title .count {
+    display: none;
+  }
+  .desk-head > button span {
+    display: none;
+  }
+}
+@media (max-width: 960px) {
+  .detail {
+    padding: 16px 22px;
+  }
+  .input-title .count {
+    display: inline-block;
+  }
+  .input-title b {
+    font-size: 18px;
+  }
+  .desk-head > button span {
+    display: inline;
+  }
+  .strip .cap b {
+    font-size: 14px;
+  }
+  .brand {
+    font-size: 0;
+    gap: 0;
+  }
+  #top {
+    gap: 10px;
+  }
+  .panic {
+    padding: 7px;
+    margin-left: 5px;
+  }
+  .status-pc {
+    display: none;
+  }
+  #status {
+    padding: 0 12px;
+  }
+  .system-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 750px) {
+  body {
+    grid-template-rows: 94px minmax(0, 1fr) 34px;
+  }
+  #top {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: 47px 46px;
+    gap: 0;
+    padding: 0 10px;
+  }
+  .brand {
+    font-size: 16px;
+    gap: 7px;
+  }
+  .brand img {
+    width: 24px;
+    height: 25px;
+  }
+  nav {
+    grid-area: 2/1/3/3;
+    gap: 0;
+  }
+  nav button {
+    flex: 1;
+    flex-direction: column;
+    gap: 3px;
+    padding: 0 0 5px;
+    font-size: 10px;
+  }
+  nav button svg {
+    height: 16px;
+  }
+  .panic {
+    min-height: 31px;
+    font-size: 12px;
+  }
+  #tools .icon {
+    width: 27px;
+  }
+  .offline {
+    display: none;
+  }
+  .desk {
+    padding: 7px;
+  }
+  .desk-head {
+    min-height: 43px;
+    padding-bottom: 7px;
+  }
+  .desk-head > button span {
+    display: none;
+  }
+  .input-title b {
+    font-size: 15px;
+  }
+  .input-title .count {
+    display: none;
+  }
+  .desk-head > button {
+    padding: 5px;
+  }
+  .bus {
+    padding: 0 6px;
+    gap: 5px;
+    min-height: 34px;
+  }
+  .bus select {
+    max-width: 102px;
+    font-size: 12px;
+  }
+  .bus span {
+    font-size: 9px;
+  }
+  .desk-head .seg button {
+    padding: 0 6px;
+    font-size: 11px;
+  }
+  .strip .cap b {
+    font-size: 12px;
+  }
+  .strip .cap {
+    min-height: 49px;
+  }
+  .strips .strip {
+    flex-basis: max(82px, calc((100% - 10px) / 3));
+  }
+  .strip.master {
+    min-width: 83px;
+    flex-basis: 20%;
+  }
+  .strip {
+    gap: 5px;
+  }
+  .channels {
+    gap: 7px;
+  }
+  .minigraph,
+  .stereo {
+    height: 32px;
+  }
+  .detail {
+    padding: 13px;
+    gap: 12px;
+  }
+  .channel-head {
+    padding: 10px 14px;
+  }
+  .channel-head .icon {
+    width: 34px;
+  }
+  .tabs button {
+    min-height: 41px;
+  }
+  .pointbar button {
+    min-height: 35px;
+  }
+  .detail .hint {
+    font-size: 12px;
+  }
+  #status {
+    gap: 11px;
+    font-size: 10px;
+    padding: 0 9px;
+  }
+  #status select {
+    font-size: 11px;
+  }
+  #status label {
+    gap: 3px;
+  }
+  .page {
+    padding: 12px 0;
+    gap: 11px;
+  }
+  .page-head {
+    gap: 10px;
+  }
+  .page h1 {
+    font-size: 22px;
+  }
+  .page p {
+    font-size: 13px;
+  }
+  .ports {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin: 13px 0;
+  }
+  .socket span {
+    font-size: 10px;
+  }
+  .socket {
+    padding: 6px 2px;
+    gap: 2px;
+  }
+  .socket img {
+    width: 49px;
+  }
+  .sockets > .row:first-child .muted {
+    display: none;
+  }
+  .fixed {
+    gap: 7px;
+    font-size: 12px;
+  }
+  .fixed img {
+    width: 24px;
+  }
+  .fixed .spacer {
+    display: none;
+  }
+  .patchEdit .field {
+    flex-basis: 100%;
+  }
+  .panel {
+    padding: 12px;
+  }
+  .sceneList .panel {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .sceneList .name {
+    max-width: 73%;
+  }
+  .routeRow {
+    flex-wrap: wrap;
+  }
+  .system-grid {
+    gap: 10px;
+  }
+  .matrix {
+    padding: 2px;
+  }
+  th button {
+    padding: 4px;
+    max-width: 115px;
+    overflow: hidden;
+  }
+  tbody th button {
+    justify-content: flex-start;
+  }
+  .detail .two {
+    gap: 14px;
+  }
+  .palette button {
+    width: 20px;
+  }
+  .effects button {
+    font-size: 11px;
+    padding: 5px;
+  }
+  .field input,
+  .field select {
+    font-size: 16px;
+  }
+}
+@media (max-width: 460px) {
+  .desk-head:has(.seg) .input-title,
+  .desk-head:has(.activeSolo) .input-title {
+    display: none;
+  }
+  .desk-head:has(.seg) .bus span {
+    display: none;
+  }
+  .activeSolo {
+    font-size: 11px;
+  }
+  .strip.master {
+    min-width: 80px;
+  }
+  .bus select {
+    max-width: 92px;
+  }
+  .channel-head {
+    gap: 5px;
+  }
+  .name b {
+    font-size: 16px;
+  }
+  .tabs {
+    gap: 3px;
+    padding: 0 8px;
+  }
+  .tabs button {
+    font-size: 12px;
+  }
+  .param output {
+    font-size: 13px;
+  }
+  #status label svg {
+    display: none;
+  }
+  .detail .row.spread {
+    gap: 6px;
+  }
+  .detail .row.spread button {
+    font-size: 11px;
+  }
+}
+@media (max-width: 360px) {
+  #status {
+    gap: 6px;
+  }
+  .desk-head:has(.seg) button[data-op="groups"] {
+    display: none;
+  }
+  .cuts {
+    gap: 9px;
+  }
+  .palette {
+    gap: 2px;
+  }
+  .palette button {
+    width: 18px;
+  }
+  .effects button {
+    font-size: 10px;
+  }
+  .channel-head .icon {
+    width: 28px;
+  }
+  .seg button {
+    padding: 0 7px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .led:after {
+    transition: none;
+  }
+}

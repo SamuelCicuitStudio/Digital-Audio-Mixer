@@ -28,7 +28,7 @@ The historical [Phase 2](PHASE-2-RESULTS.md) fixture adds exact stereo frame com
 
 [Phase 5](PHASE-5-RESULTS.md) checks reference bytes against Python, both branches of the full chain, 201 four-stamp offsets, wrap, erasures, loss, re-election and controlled restart.
 
-[Phase 6](PHASE-6-RESULTS.md) verifies frame bytes, sequence integrity, rate mismatch, bounded playout, malformed packets, concurrent Linux traffic and deterministic launch.
+[Phase 6](PHASE-6-RESULTS.md) verifies frame bytes, sequence integrity, rate mismatch, bounded playout, malformed packets, concurrent management traffic and deterministic launch.
 
 ## Optional algorithms
 
@@ -46,7 +46,7 @@ The historical [Phase 2](PHASE-2-RESULTS.md) fixture adds exact stereo frame com
 | Fabric, F01–03 | 4,096 direction masks, invalid IDs, feedback cycles, dense and sparse routes, maximum sends, stale sources and interrupted scene commits | Sample-ID scoreboard, bounded job completion, correct mute and no partial updates |
 | Serial and CDC, F01/F04/F07 | Random phase and clock drift, framing slips, missing clocks, FIFO overflow and underflow, USB attach/detach and asynchronous reset | Per-domain assertions, CDC review, continuity on independent routes and measured recovery |
 | Link, F04–05 | Two, three and six nodes, every master location, wrap, broken cables, reconnection, master loss, skew, duplicate IDs, missing/corrupt frames and stale topology | Check identity, channel order, validity, counters, CRC, time alignment, hops, reset and relock by epoch |
-| NETWORK, F06 | Concurrent capture, playback, control floods on lab fixtures, drops, reorder, corruption, packet bursts, stalled Linux and drift | Queue high-water marks, timestamp and sample traces, deterministic scheduling and bounded management service |
+| NETWORK, F06 | Concurrent capture, playback, control floods on lab fixtures, drops, reorder, corruption, packet bursts, stalled controller and drift | Queue high-water marks, timestamp and sample traces, deterministic scheduling and bounded management service |
 | Supervisor, F07–09 | Reset each domain while streaming, force memory stalls, delayed commands and expired generations | Local continuity when clocks remain valid, no stale output, selective mute and diagnostic counters |
 | Full integration, V02–04/V15/V23 | All required features together at each supported profile, rate and clock | Independent simulation, synthesis, routed timing, external constraints and measured analog latency records |
 
@@ -56,7 +56,7 @@ Store reproducible seeds, expected and observed values, profile, tool release, s
 
 | Disturbance | Required behavior and current evidence |
 | --- | --- |
-| Linux stops or reboots | Retain the last valid local scene. The [stalled mailbox test](../simulation/system/tb_network.v) exercises backpressure. A real process crash, secure reconnection and interrupted firmware update remain open |
+| Controller stops or reboots | Retain the last valid local scene. The [stalled mailbox test](../simulation/system/tb_network.v) exercises backpressure. A real process crash, secure reconnection and interrupted firmware update remain open |
 | Controller disappears during FLEX change | Keep affected ports muted. [Guard tests](../reports/audit/repairs.json) cover missing and stale replies. A hardware interlock must retain isolation independently |
 | USB disconnect, queue fault or cable loss | Flush the affected queue and invalidate its sources. [Bridge tests](PHASE-4-RESULTS.md) and [line tests](PHASE-5-RESULTS.md) cover serial errors and missing frames separately |
 | Missing Ethernet session | Withdraw the serving grant and prevent duplicate playback. See [gateway behavior](INTEGRATION-INTERFACE.md). Test physical carrier churn and partial host resets later |

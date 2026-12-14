@@ -9,7 +9,7 @@
 | V01 | REQ-AUD-001/002/003/007/008 | Measure all twelve analog positions as inputs and outputs, both plug types, noise, gain, headroom, impedance, THD+N, crosstalk, P48, clipping, word alignment and fixed Main L/R at 96 kHz. |
 | V02 | REQ-AUD-004/005 | Load the full agreed DSP graph. Check gain, EQ, dynamics, pan, sends, mute, metering and peak arithmetic. Exercise all 4,096 direction masks in logic tests. |
 | V03 | REQ-LAT-001/002 | Measure local analog-to-analog impulse delay and frequency-dependent group delay under agreed maximum load at 96 kHz. Target ≤250 µs. Record bypass, DSP and linked results separately. |
-| V04 | REQ-LAT-003 | Stall USB and management, reset Linux, remove the LAN and disconnect clients. Require continuous local audio and correct clock alignment. |
+| V04 | REQ-LAT-003 | Stall USB and management, reset the controller, remove the LAN and disconnect clients. Require continuous local audio and correct clock alignment. |
 | V05 | REQ-USB-001/003/004/006 | Verify High-Speed enumeration, UAC2 descriptor sets, bidirectional streaming, feedback and host recovery. Measure direct and universal profiles at 48 and 96 kHz. Gate 192 kHz on endpoint and scheduling evidence. Confirm service separation. |
 | V06 | REQ-USB-002/006 | Test native drivers and real DAWs. Check stable channel order, buffer sizes, timestamps, reconnect and round-trip latency. Compare ASIO options and licensing separately from the network driver. |
 | V07 | REQ-NET-001/002/003, REQ-MECH-003 | Discover and edit the correct device via Ethernet and the offline hotspot. Verify app meters, clipping, role, sync and fault indication. Check concurrent clients, state recovery, authorisation and both intended Wi-Fi bands in a rack. |

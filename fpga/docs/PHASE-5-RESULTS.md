@@ -6,7 +6,7 @@
 
 The [Python codec](../reference_models/link.py) and [Verilog codec](../rtl/betty_link/protocol/link_codec.v) implement the [common record](BETTY-LINK-PROTOCOL.md). The first four bytes are 42 54 01 01 in hexadecimal. Sequence equals the low 32 bits of the 64-bit sample ID. Each slot holds signed PCM24 in the high bits followed by a zero byte. Muted slots are all zero. Send validity byte zero first and slot zero in its least significant bit. Use reflected CRC-32/ISO-HDLC with initial and final XOR 0xffffffff and send the resulting four bytes most significant first. The golden record ends in e6 1d 14 7d.
 
-The adapter presents one contiguous record with first and last flags. Open one receive window per sample. Discard malformed length, gaps in the byte stream, illegal padding, mismatched header, repeated valid records and CRC failures. Keep the slot decoder idle until the entire record has arrived. Wait until the last check before consuming any incoming sample. The outgoing scheduler emits one byte per core clock. No audio acknowledgements, retries or Linux intervention occur. No cut-through forwarding is enabled.
+The adapter presents one contiguous record with first and last flags. Open one receive window per sample. Discard malformed length, gaps in the byte stream, illegal padding, mismatched header, repeated valid records and CRC failures. Keep the slot decoder idle until the entire record has arrived. Wait until the last check before consuming any incoming sample. The outgoing scheduler emits one byte per core clock. No audio acknowledgements, retries or controller intervention occur. No cut-through forwarding is enabled.
 
 ## Alignment on a line
 

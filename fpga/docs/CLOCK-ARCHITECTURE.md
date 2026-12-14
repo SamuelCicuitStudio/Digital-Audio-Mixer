@@ -43,7 +43,7 @@ stateDiagram-v2
 | Converter clock ↔ processing | Dual-clock sample FIFO, sample counter tags, Gray pointer synchronizers, per-domain synchronous reset release | Sweep relative phase and ppm offset. Prove no duplication or reordering. |
 | LINK A/B ↔ core | Independent receive clocks, arrival timestamps and alignment buffers indexed by epoch and sample | Vary branch delays and verify simultaneous playback at every position. |
 | NETWORK / USB ↔ core | Separate queues with high/low thresholds, timestamp history and explicit rate feedback | Drift in both directions, unplug and saturate the host path while local recording continues. |
-| Linux ↔ core | Handshake for stable multi-bit commands, synchronized single-bit flags and snapshot mailboxes | Interrupt writes and reboot clients during commit. |
+| Controller ↔ core | Handshake for stable multi-bit commands, synchronized single-bit flags and snapshot mailboxes | Interrupt writes and reboot clients during commit. |
 
 Constrain synchronizer placement, Gray bus skew and clock relationships. Review every CDC exception in implementation. Digital simulation cannot prove metastability margins or converter jitter. Verify oscillator and distribution phase noise at ADC and DAC pins across power and temperature before selecting hardware. FPGA PLLs and MMCMs are candidates for internal clocks only pending those measurements.
 

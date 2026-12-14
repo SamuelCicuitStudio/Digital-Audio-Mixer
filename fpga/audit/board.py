@@ -37,7 +37,7 @@ def plan():
         ],
         "13": [
             group("LINK B RGMII and control", 16, 1),
-            group("Linux bidirectional byte and control", 14),
+            group("Management byte bus and control", 14),
         ],
         "14": [group("quad SPI data, select and PUDC_B", 6), group("debug", 8)],
         "35": [group("DDR DQ DM DQS", 22, pairs=2, dqs=2), group("VREF", 2)],

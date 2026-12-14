@@ -1,0 +1,836 @@
+/* SPDX-License-Identifier: MIT */
+.shortDemo {
+  display: none;
+}
+
+.console {
+  height: 100%;
+}
+.strip {
+  max-width: none;
+}
+.strip.master {
+  max-width: none;
+  flex-basis: 14%;
+}
+.editing {
+  display: block;
+}
+.editing #top,
+.editing #status {
+  display: none;
+}
+.editing #workspace {
+  height: 100%;
+  overflow: hidden;
+}
+.editing #inspector {
+  height: 100%;
+  display: flex;
+  background: #101419;
+  border: 0;
+  border-radius: 0;
+}
+.editor-top,
+.editor-actions,
+.editor-footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.editor-top {
+  padding: 9px 16px;
+  background: #171c23;
+  flex: none;
+  border-bottom: 1px solid var(--edge);
+}
+.editor-top .channel-head {
+  padding: 0;
+  gap: 4px;
+  min-width: 0;
+}
+.editor-top .tabs {
+  border: 0;
+  gap: 5px;
+  flex: 1;
+  max-width: 560px;
+  margin: auto;
+}
+.editor-top .tabs button {
+  padding: 9px 14px;
+  border: 0;
+  min-height: 42px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.editor-top .tabs button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--accent) 14%, #11161c);
+  color: var(--accent);
+}
+.editor-top button {
+  min-height: 40px;
+  min-width: 38px;
+}
+.editor-top .rename {
+  border: 0;
+  background: none;
+  padding: 0 6px;
+}
+.rename b {
+  max-width: clamp(90px, 14vw, 220px);
+  text-overflow: ellipsis;
+  overflow: hidden;
+  font-size: 16px;
+}
+.editor-top .channel-number {
+  width: 32px;
+  height: 32px;
+  font-size: 15px;
+}
+.editor-top .mute {
+  padding: 7px 14px;
+}
+.editor-footer {
+  flex: none;
+  border-top: 1px solid var(--edge);
+  padding: 9px 20px;
+  font: 12px var(--mono);
+  color: var(--muted);
+}
+#body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  gap: 15px;
+  padding: 16px;
+}
+#body.view-EQ,
+#body.view-Dynamics {
+  grid-template-columns: minmax(0, 1fr) clamp(310px, 30%, 495px);
+  grid-template-rows: minmax(0, 1fr);
+}
+.plot-pane,
+.parameters {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+  min-width: 0;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  background: var(--surface);
+  padding: 18px;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #424e5c transparent;
+}
+.plot-pane {
+  overflow: hidden;
+}
+.plot-pane > *,
+.parameters > * {
+  flex-shrink: 0;
+}
+.plot-pane #graph,
+.plot-pane #curve {
+  padding: 0;
+  height: 0;
+  min-height: 0;
+  flex: 1;
+  width: 100%;
+  touch-action: none;
+}
+.plot-pane #curve {
+  cursor: ew-resize;
+}
+.plot-pane #graph text,
+.plot-pane #curve text {
+  font-size: 13px;
+}
+.plot-pane #graph .dotnum {
+  font-size: 15px;
+}
+.legend-label {
+  font-size: 12px;
+  color: var(--muted);
+}
+.legend-label:before {
+  content: "";
+  display: inline-block;
+  width: 20px;
+  height: 2px;
+  background: var(--accent);
+  margin-right: 7px;
+  vertical-align: middle;
+}
+.pointbar button {
+  min-height: 45px;
+  font-size: 16px;
+}
+.plot-pane .effects {
+  display: flex;
+  flex-wrap: wrap;
+}
+.plot-pane .effects button {
+  flex: 1;
+  min-height: 41px;
+  padding: 5px 10px;
+  font-size: 13px;
+}
+.knobs {
+  display: grid;
+  gap: 14px;
+}
+.knobs .param {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 3px;
+}
+.knobs .param input {
+  grid-column: 1/-1;
+  height: 36px;
+}
+.knobs output {
+  font-size: 19px;
+  color: var(--accent);
+}
+.knobs .param span {
+  font-size: 14px;
+  color: #c6d1da;
+}
+.parameters .power,
+.plot-pane .power {
+  width: 40px;
+  height: 38px;
+}
+.parameters .cuts {
+  grid-template-columns: 1fr;
+  gap: 13px;
+}
+.parameters .cuts .compact {
+  grid-template-columns: 80px 1fr;
+  align-items: center;
+}
+.parameters .cuts output {
+  font-size: 15px;
+}
+.view-Input {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(100%, 1220px);
+  margin: auto;
+  align-content: center;
+}
+.view-Input .parameters {
+  gap: 22px;
+}
+.view-Sends {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: start;
+  max-width: 1600px;
+  width: 100%;
+  margin: auto;
+}
+.view-Sends > .send-title,
+.view-Sends > p,
+.view-Sends > .wide {
+  grid-column: 1/-1;
+}
+.view-Sends .send {
+  padding: 18px;
+  background: #191f27;
+  gap: 20px;
+}
+.send input[type="range"] {
+  height: 40px;
+}
+.presetShelf {
+  display: grid;
+  gap: 8px;
+}
+.saved {
+  padding: 8px 0;
+  border-top: 1px solid var(--edge);
+}
+.saved small {
+  color: var(--muted);
+}
+#savedList {
+  max-height: 225px;
+  overflow: auto;
+}
+
+@media (min-width: 1550px) {
+  .plot-pane,
+  .parameters {
+    padding: 26px;
+    gap: 24px;
+  }
+  .editor-top {
+    padding: 15px 24px;
+  }
+  .knobs {
+    gap: 23px;
+  }
+  .knobs .param span {
+    font-size: 16px;
+  }
+  .knobs output {
+    font-size: 22px;
+  }
+  .plot-pane #graph text,
+  .plot-pane #curve text {
+    font-size: 15px;
+  }
+  .editor-top .tabs button {
+    font-size: 16px;
+  }
+  .parameters .cuts {
+    gap: 20px;
+  }
+}
+@media (max-width: 1250px) {
+  .editor-top .tabs {
+    padding: 0;
+  }
+  .editor-top .tabs button {
+    font-size: 13px;
+    padding: 7px 10px;
+  }
+  .editor-top {
+    padding: 7px 10px;
+    gap: 7px;
+  }
+  .editor-actions {
+    gap: 6px;
+  }
+  .editor-top .icon {
+    min-width: 34px;
+  }
+  .editor-top .rename {
+    padding: 0 4px;
+  }
+  .rename b {
+    max-width: 112px;
+    font-size: 14px;
+  }
+  .editor-top .back span {
+    display: none;
+  }
+  .plot-pane,
+  .parameters {
+    padding: 14px;
+    gap: 12px;
+  }
+  .plot-pane .effects {
+    display: grid;
+  }
+  .plot-pane .effects button {
+    font-size: 12px;
+  }
+  .legend-label {
+    display: none;
+  }
+  .view-Sends {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .parameters .cuts .compact {
+    grid-template-columns: 64px 1fr;
+  }
+  .compact output {
+    font-size: 12px;
+  }
+  .editor-top .back {
+    padding: 6px;
+  }
+}
+@media (max-width: 1060px) {
+  .editor-actions [data-op="redo"] {
+    display: none;
+  }
+  .editor-head {
+    gap: 4px;
+  }
+  .editor-top .rename svg {
+    display: none;
+  }
+  .editor-top .channel-head .icon {
+    width: 31px;
+    min-width: 31px;
+  }
+  .editor-actions button[data-op="presets"] {
+    padding: 6px 9px;
+  }
+  .editor-top .tabs button {
+    padding: 7px;
+  }
+  .editor-top .mute {
+    font-size: 11px;
+    padding: 7px 9px;
+  }
+  #body {
+    gap: 9px;
+    padding: 10px;
+  }
+  #body.view-EQ,
+  #body.view-Dynamics {
+    grid-template-columns: minmax(0, 1fr) 30%;
+  }
+}
+@media (max-width: 940px) and (orientation: landscape) {
+  .editor-actions [data-op="undo"] {
+    display: none;
+  }
+  .editor-top .rename b {
+    max-width: 86px;
+  }
+  .editor-top .tabs {
+    gap: 1px;
+  }
+  .editor-top .tabs button {
+    font-size: 12px;
+    padding: 6px;
+  }
+  .editor-top .channel-head {
+    gap: 1px;
+  }
+  .editor-actions button[data-op="presets"] span {
+    display: none;
+  }
+  .editor-top .mute {
+    padding: 6px;
+  }
+  .editor-top button,
+  .editor-top .tabs button {
+    min-height: 36px;
+  }
+  .editor-top {
+    gap: 3px;
+    padding: 5px 7px;
+  }
+  .editor-top .channel-number {
+    margin-right: 0;
+    font-size: 12px;
+    width: 27px;
+    height: 28px;
+  }
+}
+@media (max-width: 740px) and (orientation: landscape) {
+  .editor-top .channel-head [data-op="previous"] {
+    display: none;
+  }
+  .editor-top .tabs button {
+    font-size: 11px;
+    padding: 4px;
+  }
+  .editor-top .rename b {
+    max-width: 62px;
+  }
+  .editor-top .mute {
+    padding: 3px;
+  }
+  .editor-actions {
+    gap: 2px;
+  }
+  .editor-top .rename {
+    gap: 3px;
+  }
+  .editor-top .channel-head [data-op="next"] {
+    width: 26px;
+    min-width: 26px;
+  }
+  .editor-top .back {
+    min-width: 32px;
+  }
+  .editor-top .tabs button {
+    min-width: 31px;
+  }
+  .editor-top .tabs {
+    gap: 0;
+  }
+  .editor-top .rename b {
+    font-size: 12px;
+  }
+  .editor-actions button[data-op="presets"] {
+    min-width: 31px;
+    padding: 4px;
+  }
+}
+@media (max-height: 730px) and (orientation: landscape) {
+  .editor-footer {
+    display: none;
+  }
+  .plot-pane,
+  .parameters {
+    gap: 9px;
+    padding: 12px;
+  }
+  .knobs {
+    gap: 6px;
+  }
+  .knobs .param {
+    gap: 0;
+  }
+  .knobs output {
+    font-size: 16px;
+  }
+  .knobs .param input {
+    height: 30px;
+  }
+  .parameters .cuts {
+    gap: 7px;
+  }
+  .parameters .power,
+  .plot-pane .power {
+    width: 36px;
+    min-height: 32px;
+    height: 32px;
+  }
+  .parameters .cuts .compact {
+    margin-top: 0;
+  }
+  .plot-pane .effects button {
+    min-height: 35px;
+  }
+}
+@media (max-height: 545px) and (orientation: landscape) {
+  #body {
+    padding: 5px 7px;
+    gap: 7px;
+  }
+  #body.view-EQ,
+  #body.view-Dynamics {
+    grid-template-columns: minmax(0, 1fr) clamp(222px, 30%, 310px);
+  }
+  .parameters,
+  .plot-pane {
+    padding: 7px 10px;
+    gap: 6px;
+    border-radius: 8px;
+  }
+  .plot-pane .eq-title,
+  .plot-pane > .row,
+  .parameters .band-head {
+    height: 30px;
+  }
+  .plot-pane .eq-title strong,
+  .plot-pane > .row strong,
+  .parameters .band-head strong {
+    font-size: 13px;
+  }
+  .plot-pane #graph text,
+  .plot-pane #curve text {
+    font-size: 10px;
+  }
+  .plot-pane #graph .dotnum {
+    font-size: 12px;
+  }
+  .plot-pane .effects {
+    gap: 4px;
+  }
+  .plot-pane .effects button,
+  .plot-pane .seg button {
+    font-size: 11px;
+    min-height: 29px;
+    padding: 3px;
+  }
+  .plot-pane .seg {
+    height: 31px;
+    padding: 1px;
+  }
+  .plot-pane .seg button {
+    padding: 0 8px;
+  }
+  .pointbar {
+    gap: 5px;
+  }
+  .pointbar button {
+    min-height: 34px;
+    font-size: 13px;
+  }
+  .knobs {
+    gap: 3px;
+  }
+  .knobs .param span {
+    font-size: 12px;
+  }
+  .knobs .param input {
+    height: 23px;
+  }
+  .knobs output {
+    font-size: 14px;
+  }
+  .parameters .hint,
+  .view-Sends > .hint {
+    display: none;
+  }
+  .parameters .cuts {
+    display: flex;
+    flex-direction: column;
+    padding-top: 4px;
+    gap: 4px;
+  }
+  .parameters .cuts > div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .parameters .cuts .row {
+    flex-direction: row-reverse;
+    gap: 5px;
+  }
+  .parameters .cuts .row b {
+    white-space: nowrap;
+    font-size: 11px;
+  }
+  .parameters .cuts .compact {
+    grid-template-columns: 47px 1fr;
+    gap: 6px;
+    flex: 1;
+    min-width: 0;
+  }
+  .parameters .cuts output {
+    font-size: 11px;
+  }
+  .parameters .cuts .power {
+    width: 30px;
+    height: 30px;
+    min-height: 30px;
+  }
+  .view-Dynamics .parameters b {
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .view-Dynamics .knobs {
+    gap: 0;
+  }
+  .view-Dynamics .knobs .param input {
+    height: 22px;
+  }
+  .view-Input .parameters {
+    gap: 10px;
+  }
+  .view-Input .block {
+    padding: 10px;
+    gap: 7px;
+  }
+  .input-primary .two {
+    gap: 9px;
+  }
+  .view-Input .palette button {
+    width: 20px;
+    height: 20px;
+    min-height: 20px;
+    padding: 0;
+  }
+  .view-Input .row strong {
+    font-size: 13px;
+  }
+  .view-Input .field {
+    display: grid;
+    align-items: center;
+    grid-template-columns: auto 1fr;
+  }
+  .view-Input .input-primary {
+    padding: 7px 11px;
+  }
+  .view-Input .block .row button,
+  .view-Input .row button {
+    min-height: 32px;
+    padding: 5px 7px;
+  }
+  .view-Input .spread button {
+    font-size: 11px;
+  }
+  .view-Input .row.spread {
+    gap: 4px;
+  }
+  .view-Input .param {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2px;
+    align-items: center;
+  }
+  .view-Input .param output {
+    text-align: right;
+    font-size: 11px;
+  }
+  .view-Input .param span {
+    font-size: 10px;
+  }
+  .view-Input .param input {
+    grid-column: 1/-1;
+  }
+  .view-Sends {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .view-Sends .send {
+    padding: 6px 10px;
+    gap: 4px;
+  }
+  .send input[type="range"] {
+    height: 26px;
+  }
+  .send b {
+    font-size: 12px;
+  }
+  .send .row {
+    gap: 4px;
+  }
+  .send .row button {
+    min-height: 29px;
+    font-size: 11px;
+    padding: 4px 6px;
+  }
+}
+@media (max-height: 375px) and (orientation: landscape) {
+  .view-Dynamics .knobs .param {
+    grid-template-columns: 64px 1fr 49px;
+    gap: 6px;
+    align-items: center;
+  }
+  .view-Dynamics .knobs .param span {
+    font-size: 11px;
+  }
+  .view-Dynamics .knobs .param output {
+    grid-row: 1;
+    grid-column: 3;
+    font-size: 11px;
+    text-align: right;
+  }
+  .view-Dynamics .knobs .param input {
+    grid-row: 1;
+    grid-column: 2;
+    height: 32px;
+  }
+  .view-Input .parameters {
+    gap: 5px;
+  }
+  .view-Input .block {
+    padding: 6px;
+    gap: 3px;
+  }
+  .view-Input .row button {
+    padding: 3px;
+  }
+}
+@media (orientation: portrait) and (max-width: 1050px) {
+  #body.view-EQ,
+  #body.view-Dynamics,
+  #body.view-Input {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    align-content: start;
+    overflow-y: auto;
+  }
+  .plot-pane {
+    height: clamp(325px, 46dvh, 620px);
+    flex: none;
+    overflow: visible;
+  }
+  .view-Dynamics .plot-pane {
+    height: clamp(345px, 49dvh, 620px);
+  }
+  .parameters {
+    overflow: visible;
+  }
+  .editor-top {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .editor-top .channel-head {
+    gap: 2px;
+  }
+  .editor-top .tabs {
+    order: 4;
+    flex-basis: 100%;
+    max-width: none;
+  }
+  .editor-top .tabs button {
+    min-height: 35px;
+  }
+  .editor-actions {
+    margin-left: auto;
+  }
+  .editor-actions [data-op="undo"],
+  .editor-actions [data-op="redo"] {
+    display: none;
+  }
+  .editor-footer {
+    display: none;
+  }
+  .view-Sends {
+    grid-template-columns: 1fr;
+  }
+  .view-Input .parameters {
+    gap: 14px;
+  }
+  .editor-top .rename b {
+    max-width: 110px;
+  }
+  .editor-top .channel-number {
+    width: 26px;
+    height: 30px;
+    font-size: 13px;
+    margin-right: 0;
+  }
+}
+@media (orientation: portrait) and (max-width: 540px) {
+  .editor-actions button[data-op="presets"] span {
+    display: none;
+  }
+  .editor-top .rename b {
+    max-width: 79px;
+  }
+  .editor-top .rename {
+    padding: 0 2px;
+  }
+  .editor-top button {
+    min-width: 30px;
+    min-height: 34px;
+  }
+  .editor-top .back {
+    padding: 5px;
+  }
+  .editor-top .channel-head .icon {
+    width: 28px;
+    min-width: 28px;
+  }
+  .editor-top {
+    padding: 7px;
+  }
+  .plot-pane #graph text,
+  .plot-pane #curve text {
+    font-size: 10px;
+  }
+  .plot-pane .pointbar button {
+    min-height: 37px;
+  }
+  .editor-top .channel-number {
+    display: none;
+  }
+  .editor-top .tabs {
+    gap: 2px;
+  }
+  .pointbar {
+    gap: 4px;
+  }
+  .plot-pane,
+  .parameters {
+    padding: 11px;
+  }
+  .parameters .cuts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .parameters .cuts .compact {
+    display: flex;
+    flex-direction: column;
+  }
+  .plot-pane .effects button {
+    font-size: 11px;
+  }
+  .editor-top .mute {
+    font-size: 11px;
+  }
+}

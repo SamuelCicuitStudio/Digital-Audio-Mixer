@@ -555,3 +555,9 @@ Five [isolated variants](../../fpga/docs/EQ-SCHEDULE-STUDY.md) passed the mono a
 **14 December 2026 — Group scene acknowledgements**
 
 Added [controller staging and readback](../../fpga/docs/AUDIO-FABRIC.md#coordinated-scene-changes) with tests for stale receipts, rollback, incomplete writes, generation wrap and interrupted activation. Verilator and Icarus each passed 8,448 mixer frame checks with identical readbacks. Of 64 possible sets of commit recipients, 62 produced different active generations across the group. Only full delivery was accepted. Seven corruptions of each report were rejected. The experiment excludes physical controllers and does not guarantee atomic activation.
+
+## S030Q
+
+**14 December 2026 — Offline console and control platform**
+
+Added the [operator console](../../control-ui/README.md) and [feature review](../../control-ui/FEATURES.md). The tests exercise a separate destination and source bank, a PC on a third unit, independent monitor sends, Main processing controls, multi-touch and a spectrum overlay. Chromium passed 22 landscape sizes and 441 ordered unit combinations. The analyzer test used a generated 1 kHz signal. The web preview controls no equipment. [ADR-005](../decisions/ADR-005.md) keeps controller hardware open. The FPGA board map retains its 36 port groups and 187 bits. No changes were made to the implementation sources in the running ISE job.

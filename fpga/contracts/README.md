@@ -19,7 +19,7 @@ This snapshot records the names, directions, widths and intended clock domains f
 | Diagnostics | 0 | 1 | Board budget reserves four observations. |
 | NETWORK | 11 | 9 | External adapter for a PHY plus session and link state |
 | LINK A and B | 22 | 22 | Two independent adapters, each with a tentative 16-position budget |
-| Linux and register control | 60 | 43 | One candidate 14-position bus must bridge 81 register bits and 22 management bits. |
+| Management and register control | 60 | 43 | One candidate 14-position bus must bridge 81 register bits and 22 management bits. |
 | **Total** | **107** | **80** | **Zero assigned package locations** |
 
 The 187 bits describe a prototype. Internal mixing, EQ, compression and routing use the shared control and sample paths. They consume no dedicated front-panel FPGA pins. The 112-position board study includes configuration, debug and expansion reservations that do not appear in that prototype. Adding optional memory raises the count to 168. Six further positions are held for clock mates in either profile. The remaining 167 or 111 positions have bank-specific restrictions. Bank 13 has only four unreserved positions in both examples.

@@ -10,7 +10,7 @@ A live sound engineer should be able to carry one compact box, patch an event, c
 
 - Twelve FLEX sockets per box. Each position accepts one XLR or 6.35 mm TRS connection and has a software-selected direction. The starting split is 6 in and 6 out. Support 12/0 through 0/12.
 - Main L/R remains a stereo bus. PHONES and LEVEL monitor that bus locally. Band monitors use wired AUX sends. Two dedicated male XLRs always carry Main L/R.
-- One [XC7A200T-2FBG484I](docs/decisions/ADR-003.md) per module owns real-time DSP, routing, metering, sample timing, BETTY-Link and Ethernet audio. There is no external DSP. Linux handles configuration, discovery and the browser. The local mixer must tolerate a host, browser or management failure.
+- One [XC7A200T-2FBG484I](docs/decisions/ADR-003.md) per module owns real-time DSP, routing, metering, sample timing, BETTY-Link and Ethernet audio. There is no external DSP. The controller handles configuration, discovery and the browser. The local mixer must tolerate a host, browser or management failure.
 - USB-C provides local High-Speed USB audio and service. NETWORK combines system audio and management. Two rear LINK sockets carry deterministic intermodule traffic. Wi-Fi carries control only.
 - Design for 24-bit audio at 96 kHz. Target ≤250 µs analog input to local analog output. Measure USB, network and remote routes separately.
 
@@ -21,7 +21,7 @@ A live sound engineer should be able to carry one compact box, patch an event, c
 | Industrial design and mechanical CAD | [Annotated drawings](docs/architecture/visuals/README.md), STEP, verified openings, tolerances, handle strength, cooling and rack fit |
 | Electronics | KiCad sources, BOM, rail budget, converter and clock measurements, protection, EMC and safety reviews |
 | FPGA and firmware | Versioned interfaces, repeatable builds, timing closure, routing and recovery tests |
-| Linux and browser | Offline discovery, permissions, safe configuration changes, meters, stored scenes and recovery |
+| Controller and browser | Offline discovery, permissions, safe configuration changes, meters, stored scenes and recovery |
 | Computer integration | USB descriptors, supported host matrix, BETTY Virtual Soundcard installers, driver licences and measured performance |
 | Product documentation | Patch guide, manufacturing and test records, revision labels, service instructions and licence notices |
 
@@ -41,7 +41,7 @@ flowchart LR
   F <-->|Audio and timing| Q["Traffic classification"]
   Q <--> N["NETWORK 1 Gb/s"]
   N <--> V["PC with BETTY Virtual Soundcard and browser"]
-  Q <-->|Management| C["Linux"]
+  Q <-->|Management| C["Controller"]
   C <-->|Validated commands and meters| F
   C <--> W["Wi-Fi browser control only"]
 ```
@@ -60,7 +60,7 @@ Budget converters, clock distribution, sample transport, DSP, mixing, buffering 
 
 ### Ethernet and control
 
-[ADR-010](docs/decisions/ADR-010.md) describes the shared network path. The master may sit at either end or in the middle of a chain. Keep real-time packets independent of Linux scheduling. The computer needs a network audio endpoint and stable channel profile. Wi-Fi endpoints expose control and meters only.
+[ADR-010](docs/decisions/ADR-010.md) describes the shared network path. The master may sit at either end or in the middle of a chain. Keep real-time packets independent of controller scheduling. The computer needs a network audio endpoint and stable channel profile. Wi-Fi endpoints expose control and meters only.
 
 ## 4. Performance philosophy
 

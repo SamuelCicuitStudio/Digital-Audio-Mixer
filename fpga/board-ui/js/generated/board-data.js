@@ -489,13 +489,13 @@ window.BettyData = {
       },
       {
         "id": "host",
-        "label": "Linux bridge",
+        "label": "Control bridge",
         "type": "adapter",
         "study_banks": [
           "13"
         ],
         "clock": "clk",
-        "scope": "A synchronous 81-bit register interface and a 22-bit management interface expose control and non-audio traffic.",
+        "scope": "A synchronous 81-bit register interface and a 22-bit management interface expose control and non-audio traffic. The controller platform is open.",
         "review": "Specify arbitration, bridge framing, turnaround, backpressure, authentication and safe loss of control.",
         "ports": [
           {
@@ -734,7 +734,7 @@ window.BettyData = {
             "strobes": 0
           },
           {
-            "label": "Linux bidirectional byte and control",
+            "label": "Management byte bus and control",
             "pads": 14,
             "clock_inputs": 0,
             "differential_pairs": 0,

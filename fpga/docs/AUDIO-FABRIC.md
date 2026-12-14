@@ -39,7 +39,7 @@ Call [compile_line](../reference_models/control.py) on the whole proposed graph 
 
 The compiler checks direct and indirect cycles through declared monitoring paths, including returns inside NETWORK capture. It propagates endpoint provenance through referenced rows so a destination cannot combine local USB with NETWORK playback. A dedicated delay tank may have one internal return with positive delay and absolute gain below unity. Its worst-case peak scales by 1/(1−|g|). No other feedback exemption exists. The bound sums absolute gains for unit-peak PCM sources. At 16 times full scale internal Q5.27 may saturate, so admission fails. Peaks over unity at the output are reported for gain staging. A bound overestimates cancellation. Review and attenuate before enabling a physical output.
 
-The [tests](../tests/regression/test_control.py) cover loop rejection, mix-minus, overload, single-destination ownership and per-link bandwidth. Linux must make admission mandatory for every scene, including both sides of a fade, and verify all members agree before arming. The FPGA only knows its own rows. An undocumented DAW or analog patch is outside the graph.
+The [tests](../tests/regression/test_control.py) cover loop rejection, mix-minus, overload, single-destination ownership and per-link bandwidth. The controller must make admission mandatory for every scene, including both sides of a fade, and verify all members agree before arming. The FPGA only knows its own rows. An undocumented DAW or analog patch is outside the graph.
 
 ## What is connected in the system profile
 

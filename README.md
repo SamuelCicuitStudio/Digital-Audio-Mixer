@@ -4,7 +4,11 @@
 
 **Samuel Circuit Studio · BTY-12 · FPGA development and mechanical concept**
 
-BETTY is a compact mixer for live sound engineers. Patch twelve flexible analog sockets on one unit or connect up to six units for **72 FLEX sockets**. The design puts real-time audio on one **Artix-7 XC7A200T-2FBG484I** per unit. A separate Linux controller is planned for browser control.
+BETTY is a compact mixer for live sound engineers. Patch twelve flexible analog sockets on one unit or connect up to six units for **72 FLEX sockets**. The design puts real-time audio on one **Artix-7 XC7A200T-2FBG484I** per unit. The [browser console](control-ui/README.md) runs offline for review. [Controller hardware remains open](docs/decisions/ADR-005.md).
+
+[![BETTY landscape EQ editor with a blue demo spectrum under the filter curve](control-ui/assets/previews/phone-eq.png)](control-ui/README.md)
+
+**Try the mixer.** Download the repository and open [control-ui/index.html](control-ui/index.html) in a browser. Select an input, Main L/R or a wired AUX mix. The [feature review](control-ui/FEATURES.md) distinguishes the offline controls from the FPGA implementation.
 
 **FPGA validation in progress.** Six simulated mixers have exchanged audio at 48, 96 and 192 kHz. The first complete FPGA route missed its timing target. Hardware selection is on hold.
 

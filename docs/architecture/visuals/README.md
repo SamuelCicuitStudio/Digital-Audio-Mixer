@@ -24,7 +24,7 @@
 | [Listening](17-listening.svg) · [FLEX allocation](19-allocation.svg) | Local Main and wired AUX, including all-input and all-output examples. |
 | [End master](20-daisy.svg) · [Interior master](21-middle.svg) | One computer connection through NETWORK in either position. |
 | [Scale](25-scale.svg) · [Bandwidth planner](../bandwidth.html) | Physical ports versus computer streams at selectable sample rates. |
-| [Network traffic](28-network.svg) | Candidate separation between FPGA audio and Linux management. |
+| [Network traffic](28-network.svg) | Candidate separation between FPGA audio and controller traffic. |
 
 ## Rebuild and print
 

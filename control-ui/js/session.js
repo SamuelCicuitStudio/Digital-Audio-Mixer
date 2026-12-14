@@ -1,0 +1,258 @@
+// SPDX-License-Identifier: MIT
+"use strict";
+const $ = (id) => document.getElementById(id),
+  clone = (x) => JSON.parse(JSON.stringify(x));
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x)),
+  num = (i) => String(i + 1).padStart(2, "0");
+const esc = (x) =>
+  String(x)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+const db = (x) => (x <= -80 ? "−∞" : (x > 0 ? "+" : "") + x.toFixed(1).replace("-", "−"));
+const hz = (x) => (x >= 1000 ? parseFloat((x / 1000).toFixed(2)) + "k" : Math.round(x) + "");
+const colors = [
+  "#47dfc4",
+  "#82b3ff",
+  "#bb9afa",
+  "#f8b665",
+  "#fc8679",
+  "#ff97cd",
+  "#6bdf97",
+  "#66d1f6",
+  "#e5cb70",
+  "#a6a3ff",
+  "#f1a37a",
+  "#91c6ae",
+];
+const names = [
+  "Lead vox",
+  "Guitar",
+  "Keys",
+  "Bass",
+  "Kick",
+  "Snare",
+  "Vox 2",
+  "Overhead",
+  "Acoustic",
+  "Tracks",
+  "Talkback",
+  "Spare",
+];
+const bands = (i = 0) =>
+  [
+    [95, -3, 1],
+    [320, -4.5, 1.65],
+    [2800, 4, 1.15],
+    [8900, 2, 1.4],
+  ].map(([freq, gain, q], id) => ({
+    freq: Math.round(freq * (1 + i * 0.05)),
+    gain: i ? Math.round(Math.sin(i * 2 + id) * 5) : gain,
+    q,
+    on: true,
+  }));
+function strip(i) {
+  return {
+    i,
+    color: colors[i],
+    name: names[i],
+    auxName: i >= 6 ? "Aux " + (i - 5) : "Send " + num(i),
+    role: i < 6 ? "input" : "output",
+    source: [1, 2, 3].includes(i) ? "Line TRS" : "Mic XLR",
+    phantom: false,
+    preamp: 24,
+    trim: 0,
+    polarity: false,
+    dc: true,
+    bypass: false,
+    eq: true,
+    hp: true,
+    lp: false,
+    low: i === 0 ? 75 : 40,
+    high: 16000,
+    bands: bands(i),
+    fader: [-2.5, -6, -4, -7, -3, -5][i] ?? -10,
+    pan: [0, -26, 30, 0, -8, 12][i] ?? 0,
+    mute: false,
+    solo: false,
+    group: 0,
+    toMain: true,
+    raw: false,
+    comp: true,
+    threshold: -18,
+    ratio: 3,
+    knee: 5,
+    detect: "RMS",
+    attack: 12,
+    release: 140,
+    hold: 10,
+    gate: false,
+    open: -42,
+    close: -52,
+    gateHold: 80,
+    expand: false,
+    expThreshold: -48,
+    expRatio: 2,
+    limit: true,
+    ceiling: -1,
+    ess: false,
+    essFreq: 6500,
+    essAmount: 4,
+    auto: "Off",
+    target: -20,
+    floor: -55,
+    speed: 35,
+    cap: 6,
+    sends: Array.from({ length: 12 }, (_, k) => ({
+      level: k === 6 && i < 4 ? -10 - i * 2 : -80,
+      pre: true,
+      raw: false,
+    })),
+    level: 0,
+    outMute: false,
+  };
+}
+function unit() {
+  return {
+    channels: Array.from({ length: 12 }, (_, i) => strip(i)),
+    main: masterStrip(),
+    links: {},
+    groups: [
+      { name: "DCA 1", level: 0, mute: false },
+      { name: "DCA 2", level: 0, mute: false },
+    ],
+    returns: [],
+  };
+}
+function demo() {
+  return {
+    units: [unit()],
+    count: 1,
+    rate: 96,
+    network: true,
+    usb: true,
+    pc: 0,
+    mute: false,
+    scene: "Soundcheck",
+  };
+}
+let state;
+const ui = {
+  source: 0,
+  master: false,
+  sendPage: 0,
+  monitor: 6,
+  routeMode: "Sends",
+  page: "Mixer",
+  unit: 0,
+  input: 0,
+  bus: -1,
+  tab: "EQ",
+  point: 2,
+  dyn: "Compressor",
+  bank: 0,
+  patch: 0,
+  inspect: false,
+  paused: false,
+  clipboard: null,
+};
+const box = () => state.units[ui.unit],
+  selected = () => (editingMaster() ? box().main : box().channels[ui.input]);
+const ins = (u = box()) => u.channels.filter((c) => c.role === "input"),
+  outs = (u = box()) => u.channels.filter((c) => c.role === "output");
+const dest = () => (ui.bus < 0 ? box().main : box().channels[ui.bus]);
+const busName = (id, u = box()) => (id < 0 ? "Main L/R" : u.channels[id].auxName);
+const unitName = (i) => "Betty " + num(i);
+const groupOf = (c) => (c.link === undefined ? box().groups[c.group - 1] : null);
+const activeUSB = () => state.usb && ui.unit === state.pc && (state.count === 1 || state.network);
+function sync() {
+  ui.unit = clamp(ui.unit, 0, state.count - 1);
+  ui.source = clamp(ui.source, 0, state.count - 1);
+  if (!editingMaster() && selected()?.role !== "input") {
+    ui.input = ins()[0]?.i ?? 0;
+    ui.point = 0;
+  }
+  if (ui.bus >= 0 && dest()?.role !== "output") ui.bus = -1;
+  if (ins(state.units[ui.source]).length <= 6) ui.bank = 0;
+  ui.point = clamp(ui.point, 0, Math.max(0, selected().bands.length - 1));
+}
+function focusInput(i, open = false) {
+  ui.master = false;
+  ui.sendPage = 0;
+  if (i !== ui.input) ui.point = 0;
+  ui.input = i;
+  ui.bank = Math.max(0, Math.floor(ins().findIndex((c) => c.i === i) / 6));
+  ui.inspect = open;
+}
+const histories = [],
+  future = [];
+const signature = () => JSON.stringify(state);
+function remember() {
+  const snap = signature();
+  if (histories.at(-1) !== snap) histories.push(snap);
+  if (histories.length > 50) histories.shift();
+  future.length = 0;
+}
+function change(fn) {
+  remember();
+  fn();
+  sync();
+  render();
+}
+function undo(reverse = false) {
+  const from = reverse ? future : histories,
+    to = reverse ? histories : future;
+  if (!from.length) return;
+  to.push(signature());
+  const next = JSON.parse(from.pop());
+  // History never energizes phantom or changes socket roles.
+  next.units.forEach((u, j) =>
+    u.channels.forEach((c, i) => {
+      c.phantom =
+        c.phantom &&
+        state.units[j]?.channels[i].phantom &&
+        c.source === "Mic XLR" &&
+        c.role === "input";
+    }),
+  );
+  state = next;
+  sync();
+  render();
+}
+function commitBoundary(fn) {
+  fn();
+  histories.length = 0;
+  future.length = 0;
+  sync();
+  render();
+}
+const opts = (rows, value) =>
+  rows
+    .map(
+      ([v, text]) =>
+        `<option value="${esc(v)}" ${String(value) === String(v) ? "selected" : ""}>${esc(text)}</option>`,
+    )
+    .join("");
+const pressed = (v) => `aria-pressed="${!!v}"`;
+const tool = (op, label, svg, extra = "", size = 18) =>
+  `<button class="icon" data-op="${op}" ${extra} title="${esc(label)}" aria-label="${esc(label)}">${icon(svg, size)}</button>`;
+const choices = (key, rows, value) =>
+  `<div class="seg">${rows.map(([val, label]) => `<button data-op="${key}" data-val="${esc(val)}" ${pressed(String(val) === String(value))}>${esc(label)}</button>`).join("")}</div>`;
+const buses = () => [[-1, "Main L/R"], ...outs().map((c) => [c.i, c.auxName + " · " + num(c.i)])];
+const switcher = (prop, label, on, extra = "") =>
+  `<button class="toggle" data-op="toggle" data-prop="${prop}" ${pressed(on)} ${extra}>${label}</button>`;
+const storeKey = "betty.preview.scenes.v1";
+let library = {};
+try {
+  library = JSON.parse(localStorage.getItem(storeKey) || "{}") || {};
+} catch {}
+function saveLibrary() {
+  try {
+    localStorage.setItem(storeKey, JSON.stringify(library));
+    return true;
+  } catch {
+    return false;
+  }
+}

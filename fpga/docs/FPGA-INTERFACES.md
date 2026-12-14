@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | Converters | I²S or TDM sample alignment, clocks, channel routing and errors | ADC and DAC silicon and analog electronics |
 | USB-C | Send and receive **local** PCM over a board-level serial bus and report clock counts | USB PHY, USB 2.0 HS protocol, UAC2 endpoints, asynchronous feedback transmission and service run on an external controller. The separate proposed PD controller handles charging. |
-| NETWORK | Ethernet MAC, audio packet scheduling, classification, buffering, timestamps and delivery to the audio fabric | An external Ethernet PHY drives the cable. Linux handles ordinary management. The PC runs the test peer and eventually the BETTY Virtual Soundcard and ASIO software. |
+| NETWORK | Ethernet MAC, audio packet scheduling, classification, buffering, timestamps and delivery to the audio fabric | An external Ethernet PHY drives the cable. The controller handles ordinary management. The PC runs the test peer and eventually the BETTY Virtual Soundcard and ASIO software. |
 | LINK A/B | BETTY-Link framing, sample alignment, topology and forwarding between boxes | Cable transceivers and protection await electrical qualification. |
 
 TDM means time-division multiplexing. It places several audio channels in successive slots on a short internal serial connection. The engineer plugs a computer into USB-C or NETWORK. There is no external TDM connector. Only NETWORK offers computer access to the full group.
@@ -27,7 +27,7 @@ Use generic I²S and TDM RX/TX with separate bit clock, frame marker and data la
 
 An external controller owns USB 2.0 High-Speed device operation, UAC2 descriptors, endpoint scheduling, isochronous transfers, clock feedback and service isolation. The FPGA exchanges synchronous PCM and exposes timestamped frame counts and FIFO levels. Compare separate playback/capture buffers with per-direction high and low watermarks. Test lost feedback and missed USB service intervals. Silence starved playback and report lost capture samples without interrupting the analog path.
 
-A standalone unit or the [current computer gateway](INTEGRATION-INTERFACE.md#pc-connection-handoff) exposes **only its local channels**. Disable USB audio on secondaries. Preserve the proposed PD charging output, subject to separate power and role validation. No USB host or protocol engine in FPGA. Neither USB MCU nor Linux processor is selected.
+A standalone unit or the [current computer gateway](INTEGRATION-INTERFACE.md#pc-connection-handoff) exposes **only its local channels**. Disable USB audio on secondaries. Preserve the proposed PD charging output, subject to separate power and role validation. No USB host or protocol engine in FPGA. Neither USB MCU nor management controller is selected.
 
 ### Local USB admission
 
@@ -49,7 +49,7 @@ The [High-Speed endpoint rules](https://learn.microsoft.com/en-us/windows-hardwa
 
 See the [Phase 6 results](PHASE-6-RESULTS.md) for the tested byte interface and closed laboratory profile.
 
-One external Gigabit Ethernet PHY serves computer audio and Linux management. Prototype the following FPGA path. Compare a hardware switch against integrated classification for management forwarding. Both options retain real-time audio and timing in FPGA logic.
+One external Gigabit Ethernet PHY serves computer audio and controller traffic. Prototype the following FPGA path. Compare a hardware switch against integrated classification for management forwarding. Both options retain real-time audio and timing in FPGA logic.
 
 ```mermaid
 flowchart LR
@@ -57,14 +57,14 @@ flowchart LR
   MAC --> C["Classify and validate"]
   C --> A["UDP PCM sequence and playout queues"]
   A --> FAB["Audio fabric"]
-  C --> L["Bounded queue to Linux"]
+  C --> L["Bounded queue to the controller"]
   L --> TX["Scheduled transmit queues"]
   FAB --> P["Packetize with sample timestamps"]
   P --> TX
   TX --> MAC
 ```
 
-Define a single address owner for ARP and IPv4 configuration. For the first model Linux supplies addresses and neighbour state. The FPGA validates Ethernet, IP and UDP type, lengths, checksums and configured stream identity. Reject unexpected fragmentation, stale epochs, out-of-window counters and bad channel counts. Deliver management to Linux through bounded queues. Reserve capacity for discovery, ARP and control under peak audio load. Quantify blocking by an already transmitting management frame.
+Define a single address owner for ARP and IPv4 configuration. For the first model the controller supplies addresses and neighbour state. The FPGA validates Ethernet, IP and UDP type, lengths, checksums and configured stream identity. Reject unexpected fragmentation, stale epochs, out-of-window counters and bad channel counts. Deliver management to the controller through bounded queues. Reserve capacity for discovery, ARP and control under peak audio load. Quantify blocking by an already transmitting management frame.
 
 ## Computer audio contract
 
@@ -84,7 +84,7 @@ The implemented BP1 test profile exchanges **one 72-slot PCM frame per UDP packe
 
 The following control exchange is a **required host and supervisor contract**. Ethernet audio data alone cannot grant a session or write FPGA control registers. Discovery and authentication are pending software.
 
-1. Discover a service or enter a manual address. Obtain a versioned description containing stable unit IDs, group epoch, logical blocks, masks, clock leader, active gateway, rate, layout, cursor and generation. Linux owns addresses, neighbor resolution, session authorization, expiry and the hardware register adapter. A MAC or IP match alone is insufficient authorization.
+1. Discover a service or enter a manual address. Obtain a versioned description containing stable unit IDs, group epoch, logical blocks, masks, clock leader, active gateway, rate, layout, cursor and generation. The controller owns addresses, neighbor resolution, session authorization, expiry and the hardware register adapter. A MAC or IP match alone is insufficient authorization.
 2. Negotiate a single owner. Refuse incompatible rates, duplicate slots, graph conflicts and a second live lease. Load the fixed profile before the first tick and confirm stable group timing. Supply the synchronized session and carrier indications. Wait for gateway grant. Keep USB local to that box. The two endpoints may coexist. Select one playback path per destination.
 3. Discard startup captures until the generation, clock and aligned map agree. Capture tag T refers to the previous snapshot in standalone operation or T−U in a U-unit line. Schedule playback in **device ticks**. Establish a lead while the PC return routes remain muted. Arm them at a common future frame after the queue contains contiguous data. Initial empty ticks contribute to the loss counter. Send no more than 255 ticks ahead of the current cursor. Never retransmit expired samples.
 4. Track capture sequence gaps modulo 2³², compare full transport timestamps modulo 2⁶⁴ and pace playback using successive device counts. Record and play on a common device timeline. A callback driven by a separate hardware clock needs clock recovery or a qualified asynchronous resampler. Use a host capture ring independently of playback. The FPGA packetizer has one in-progress capture, an output frame register and no long recording FIFO.
@@ -119,13 +119,13 @@ A deterministic model launches half a ring ahead, capped at 192 samples. Each 32
 
 ### Shared management
 
-A frame at 72 slots costs 378 wire byte times including preamble, FCS and IFG. Each direction consumes 145.152, 290.304 or 580.608 Mbit/s. Linux exchanges one bounded frame through each internal byte mailbox. Allow time to finish an entire management transmission before launching it. The old 192 kHz path accepted 256-byte bodies that never fit after packet construction. A targeted test observed 12 audio packets, no control progress and a permanently occupied mailbox over twelve periods. The revised transmitter refuses bodies above 80 bytes at 192 kHz on the 72-slot profile, consumes through last and counts the event once. At 48 and 96 kHz the cap remains 256 bytes. A complete 80-byte body plus overhead occupies 104 byte times, 832 ns. The transmit arbiter waits for idle, gives ready audio precedence and guards the remaining slot. [The priority test](../simulation/unit/tb_priority.v) delivered 36 audio and 26 management frames with one deliberate refusal. Receive capacity remains one 256-byte body. Excess traffic is dropped, never interpreted as register writes.
+A frame at 72 slots costs 378 wire byte times including preamble, FCS and IFG. Each direction consumes 145.152, 290.304 or 580.608 Mbit/s. The controller exchanges one bounded frame through each internal byte mailbox. Allow time to finish an entire management transmission before launching it. The old 192 kHz path accepted 256-byte bodies that never fit after packet construction. A targeted test observed 12 audio packets, no control progress and a permanently occupied mailbox over twelve periods. The revised transmitter refuses bodies above 80 bytes at 192 kHz on the 72-slot profile, consumes through last and counts the event once. At 48 and 96 kHz the cap remains 256 bytes. A complete 80-byte body plus overhead occupies 104 byte times, 832 ns. The transmit arbiter waits for idle, gives ready audio precedence and guards the remaining slot. [The priority test](../simulation/unit/tb_priority.v) delivered 36 audio and 26 management frames with one deliberate refusal. Receive capacity remains one 256-byte body. Excess traffic is dropped, never interpreted as register writes.
 
-For one body per sample the Linux-side copy rate would reach 12.288 / 24.576 / 15.360 MB/s per direction. Treat those as interface planning loads. Ordinary web and update traffic includes much larger frames. A real adapter needs separate queues, a negotiated bound or dedicated scheduling windows and an actual transport. Restrict bulk update sessions to stopped streams until that path is verified. This mailbox cannot promise general HTTP, discovery storms or full-size firmware transfer during a show.
+For one body per sample the controller-side copy rate would reach 12.288 / 24.576 / 15.360 MB/s per direction. Treat those as interface planning loads. Ordinary web and update traffic includes much larger frames. A real adapter needs separate queues, a negotiated bound or dedicated scheduling windows and an actual transport. Restrict bulk update sessions to stopped streams until that path is verified. This mailbox cannot promise general HTTP, discovery storms or full-size firmware transfer during a show.
 
 ## Management and supervision
 
-Propose versioned control mailboxes with command ID, generation, application sample, payload length, checksum and completion status. Stage, validate, commit or reject. Expose read-only active configuration, fault counters, last applied generation and meter snapshots. Linux cannot write active coefficients asynchronously. Bound all accesses and keep a supervisor mute independent of management responsiveness. Validate gain and phantom state, safe relay sequencing, rail faults and temperature before unmuting. Transport and processor choices remain open.
+Propose versioned control mailboxes with command ID, generation, application sample, payload length, checksum and completion status. Stage, validate, commit or reject. Expose read-only active configuration, fault counters, last applied generation and meter snapshots. The controller cannot write active coefficients asynchronously. Bound all accesses and keep a supervisor mute independent of management responsiveness. Validate gain and phantom state, safe relay sequencing, rail faults and temperature before unmuting. Transport and processor choices remain open.
 
 ### Control isolation and receive limits
 
@@ -135,4 +135,4 @@ The [receive test](../audit/receiver.v) sent 277 frames into the 72-channel modu
 
 The receive queue holds one management body of at most 256 bytes. Read access uses an 8-bit RAM index, a separate length and an explicit consume signal. The receive counter saturates on excessive length and flags an invalid frame. BP playback is restricted to a configured peer, session, epoch and delivery window. Address checks and checksums detect mismatches and corruption. Authentication, replay-resistant control and session authorization remain missing. Keep this profile on a trusted test link.
 
-For deployment, terminate authenticated sessions in the Linux service. Permit monitor-only access by default. Enforce one authorized playback lease and reject stale generations. Define a typed command allowlist with exact payload size, rate limit, logical target, legal state, coefficient ranges and read/write permission. Reject unknown commands, aliases, out-of-range lengths, stale tokens and unsupported versions before issuing any bus transaction. Keep reset, clocks, firmware, FLEX acknowledgments, phantom power and physical mute under independent local authority. Queue bounded control work away from the audio deadline and count denials and overload. Verify permission revocation, interrupted updates, full queues, transport loss and restart with the actual service. An unavailable service must never imply permission to change a physical path.
+For deployment, terminate authenticated sessions in the management service. Permit monitor-only access by default. Enforce one authorized playback lease and reject stale generations. Define a typed command allowlist with exact payload size, rate limit, logical target, legal state, coefficient ranges and read/write permission. Reject unknown commands, aliases, out-of-range lengths, stale tokens and unsupported versions before issuing any bus transaction. Keep reset, clocks, firmware, FLEX acknowledgments, phantom power and physical mute under independent local authority. Queue bounded control work away from the audio deadline and count denials and overload. Verify permission revocation, interrupted updates, full queues, transport loss and restart with the actual service. An unavailable service must never imply permission to change a physical path.

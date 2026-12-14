@@ -6,9 +6,9 @@
 
 ## Read from the system down
 
-1. **Start with a show.** Review [operating modes and cabling](architecture/PRODUCT-CONCEPT.md), [current diagrams](architecture/visuals/README.md) and the [offline patch planner](architecture/patch-planner.html).
+1. **Start with a show.** Review [operating modes and cabling](architecture/PRODUCT-CONCEPT.md), [current diagrams](architecture/visuals/README.md) and the [offline patch planner](architecture/patch-planner.html). Try [the operator console](../control-ui/README.md) and check [feature status](../control-ui/FEATURES.md).
 2. **Size the group.** Choose the [master and channel map](architecture/LINKED-MIXERS.md). Download the [bandwidth planner](architecture/bandwidth.html) to compare module counts, patches, rates and local USB profiles offline.
-3. **Follow the audio.** Trace the [FPGA and Linux boundary](architecture/SYSTEM.md), [latency budget](architecture/LATENCY-BUDGET.md) and [power estimates](research/POWER.md).
+3. **Follow the audio.** Trace the [FPGA and controller boundary](architecture/SYSTEM.md), [latency budget](architecture/LATENCY-BUDGET.md) and [power estimates](research/POWER.md).
 4. **Inspect the product.** Open the [assembly study](../mechanical/README.md), [component list and PCB layout](../mechanical/PACKAGING.md), [panel labels](../mechanical/labels/README.md) and [mechanical drawings](architecture/visuals/29-envelope.svg).
 5. **Check the evidence.** Link [requirements](REQUIREMENTS.md) to [research](research/README.md), [decisions](decisions/README.md) and [verification](validation/TEST-PLAN.md).
 
@@ -85,9 +85,10 @@ Digital-Audio-Mixer/
 │       ├── SESSION-LOG.md             # Chronological start/stop history
 │       └── SESSION-TEMPLATE.md        # New session template
 ├── hardware/                         # Future KiCad modules and BOMs
+├── control-ui/                       # Offline operator console, local assets and browser tests
 ├── fpga/                             # Verilog, ISE project, models, tests, FPGA specifications and evidence
 ├── firmware/                         # Future USB/MCU firmware
-├── software/                         # Future Linux services and control interface
+├── software/                         # Future management services and control interface
 ├── mechanical/                       # Case STEP, DXF, viewer, generator and checks
 └── manufacturing/                   # Future fabrication/release packages
 ```

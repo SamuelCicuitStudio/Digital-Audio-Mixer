@@ -11,7 +11,7 @@ const all = S.groups.flatMap((g) => g.ports.map((p) => ({ ...p, group: g })));
 const descriptions = {
   16: ["Audio & control", "#5ce4c0"],
   15: ["NETWORK · LINK A", "#87caff"],
-  13: ["LINK B · Linux", "#c5a1ff"],
+  13: ["LINK B · Control", "#c5a1ff"],
   14: ["Boot & debug", "#ffc174"],
   35: ["DDR data", "#85d7f7"],
   34: ["DDR control", "#85d7f7"],
