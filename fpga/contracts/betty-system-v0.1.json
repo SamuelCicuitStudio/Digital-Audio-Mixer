@@ -1,0 +1,368 @@
+{
+  "version": "0.1",
+  "state": "Review baseline for internal interfaces only",
+  "top": "betty_system",
+  "revision": "8461e05",
+  "physical_assignments": [],
+  "test_period_ns": {
+    "clk": 8,
+    "adc_clk": 20,
+    "usb_clk": 20
+  },
+  "groups": [
+    {
+      "id": "audio",
+      "label": "FLEX & Main",
+      "type": "bank",
+      "study_banks": [
+        "16"
+      ],
+      "clock": "adc_clk",
+      "scope": "Two TDM8 receive lanes and two transmit lanes share the converter bit clock and frame marker. The FPGA receives both signals.",
+      "review": "Confirm converter levels, lane order, frame edge, filter delay and output mute.",
+      "ports": [
+        {
+          "name": "adc_clk",
+          "direction": "input",
+          "bits": 1
+        },
+        {
+          "name": "adc_fs",
+          "direction": "input",
+          "bits": 1
+        },
+        {
+          "name": "adc_in",
+          "direction": "input",
+          "bits": 2
+        },
+        {
+          "name": "dac_out",
+          "direction": "output",
+          "bits": 2
+        }
+      ]
+    },
+    {
+      "id": "usb",
+      "label": "Local USB",
+      "type": "adapter",
+      "study_banks": [
+        "16"
+      ],
+      "clock": "usb_clk",
+      "scope": "An external controller exchanges local PCM with BETTY. Attachment and enable are internal controls. USB data pins and charging stay outside the FPGA.",
+      "review": "Validate the controller, feedback, independent clock crossing and USB power roles.",
+      "ports": [
+        {
+          "name": "usb_clk",
+          "direction": "input",
+          "bits": 1
+        },
+        {
+          "name": "usb_fs",
+          "direction": "input",
+          "bits": 1
+        },
+        {
+          "name": "usb_in",
+          "direction": "input",
+          "bits": 2
+        },
+        {
+          "name": "usb_out",
+          "direction": "output",
+          "bits": 2
+        },
+        {
+          "name": "attached",
+          "direction": "input",
+          "bits": 1
+        },
+        {
+          "name": "usb_enabled",
+          "direction": "output",
+          "bits": 1
+        }
+      ]
+    },
+    {
+      "id": "clock",
+      "label": "Timing",
+      "type": "adapter",
+      "study_banks": [
+        "16"
+      ],
+      "clock": "clk",
+      "scope": "The core consumes a synchronous tick and a LINK heartbeat. A board clock source must also discipline the converters.",
+      "review": "Define reset release, clock recovery, lock indication, holdover and reference control.",
+      "ports": [
+        {
+          "name": "clk",
+          "direction": "input",
+          "bits": 1
+        },
+        {
+          "name": "rst",
+          "direction": "input",
+          "bits": 1
+        },
+        {
+          "name": "tick",
+          "direction": "input",
+          "bits": 1
+        },
+        {
+          "name": "heartbeat",
+          "direction": "input",
+          "bits": 1
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "label": "Supervisor",
+      "type": "adapter",
+      "study_banks": [
+        "16"
+      ],
+      "clock": "clk",
+      "scope": "The mute input suppresses digital DAC data. The supervisor must own an independent physical inhibit.",
+      "review": "Define the SPI bridge, permission token, timeout and an independent analog interlock.",
+      "ports": [
+        {
+          "name": "mute",
+          "direction": "input",
+          "bits": 1
+        }
+      ]
+    },
+    {
+      "id": "diag",
+      "label": "Diagnostics",
+      "type": "adapter",
+      "study_banks": [
+        "16"
+      ],
+      "clock": "clk",
+      "scope": "Audio readiness is visible at the top. Meter and fault snapshots are available via registers.",
+      "review": "Choose diagnostic signals and prove monitoring remains useful through faults.",
+      "ports": [
+        {
+          "name": "audio_ready",
+          "direction": "output",
+          "bits": 1
+        }
+      ]
+    },
+    {
+      "id": "network",
+      "label": "NETWORK",
+      "type": "adapter",
+      "study_banks": [
+        "15"
+      ],
+      "clock": "clk",
+      "scope": "The byte stream carries full-chain audio on the unit serving the PC. A host session and a live connection are both required.",
+      "review": "Add the PHY adapter, clock crossings, control bus and external timing. Verify the PC stream and host driver.",
+      "ports": [
+        {
+          "name": "rx_valid",
+          "direction": "input",
+          "bits": 1
+        },
+        {
+          "name": "rx_data",
+          "direction": "input",
+          "bits": 8
+        },
+        {
+          "name": "tx_valid",
+          "direction": "output",
+          "bits": 1
+        },
+        {
+          "name": "tx_data",
+          "direction": "output",
+          "bits": 8
+        },
+        {
+          "name": "network_up",
+          "direction": "input",
+          "bits": 1
+        },
+        {
+          "name": "host_session",
+          "direction": "input",
+          "bits": 1
+        }
+      ]
+    },
+    {
+      "id": "link",
+      "label": "LINK A + B",
+      "type": "adapter",
+      "study_banks": [
+        "15",
+        "13"
+      ],
+      "clock": "clk",
+      "scope": "Each direction has eight data bits plus valid, first and last. Bits 10–0 serve A and 21–11 serve B on each bus.",
+      "review": "Choose a physical transport, prove framing and measure the two directions under simultaneous load.",
+      "ports": [
+        {
+          "name": "link_in",
+          "direction": "input",
+          "bits": 22
+        },
+        {
+          "name": "link_out",
+          "direction": "output",
+          "bits": 22
+        }
+      ]
+    },
+    {
+      "id": "host",
+      "label": "Linux bridge",
+      "type": "adapter",
+      "study_banks": [
+        "13"
+      ],
+      "clock": "clk",
+      "scope": "A synchronous 81-bit register interface and a 22-bit management interface expose control and non-audio traffic.",
+      "review": "Specify arbitration, bridge framing, turnaround, backpressure, authentication and safe loss of control.",
+      "ports": [
+        {
+          "name": "wr",
+          "direction": "input",
+          "bits": 1
+        },
+        {
+          "name": "addr",
+          "direction": "input",
+          "bits": 16
+        },
+        {
+          "name": "data",
+          "direction": "input",
+          "bits": 32
+        },
+        {
+          "name": "status",
+          "direction": "output",
+          "bits": 32
+        },
+        {
+          "name": "write",
+          "direction": "input",
+          "bits": 1
+        },
+        {
+          "name": "last",
+          "direction": "input",
+          "bits": 1
+        },
+        {
+          "name": "mgmt_byte",
+          "direction": "input",
+          "bits": 8
+        },
+        {
+          "name": "writable",
+          "direction": "output",
+          "bits": 1
+        },
+        {
+          "name": "consume",
+          "direction": "input",
+          "bits": 1
+        },
+        {
+          "name": "management",
+          "direction": "output",
+          "bits": 1
+        },
+        {
+          "name": "mgmt_last",
+          "direction": "output",
+          "bits": 1
+        },
+        {
+          "name": "mgmt_head",
+          "direction": "output",
+          "bits": 8
+        }
+      ]
+    },
+    {
+      "id": "boot",
+      "label": "Boot & debug",
+      "type": "reserve",
+      "study_banks": [
+        "14"
+      ],
+      "clock": null,
+      "scope": "The study reserves shared configuration and debug resources. Dedicated configuration and JTAG pins are separate.",
+      "review": "Check bank startup conditions, boot strategy, shared functions and debug access.",
+      "ports": []
+    },
+    {
+      "id": "ddr",
+      "label": "Optional memory",
+      "type": "reserve",
+      "study_banks": [
+        "35",
+        "34"
+      ],
+      "clock": null,
+      "scope": "The mixer has no external memory port. This example reserves x16 data, control, clocks and reference resources.",
+      "review": "Demonstrate an admitted workload that needs external RAM before selecting memory or a controller.",
+      "ports": []
+    },
+    {
+      "id": "spare",
+      "label": "Expansion",
+      "type": "reserve",
+      "study_banks": [
+        "16"
+      ],
+      "clock": null,
+      "scope": "Eight positions are reserved for expansion. There is no expansion interface in this build.",
+      "review": "Define the future function and electrical requirements before allocating any position.",
+      "ports": []
+    }
+  ],
+  "budget_owners": {
+    "13": [
+      "link",
+      "host"
+    ],
+    "14": [
+      "boot",
+      "boot"
+    ],
+    "15": [
+      "network",
+      "link"
+    ],
+    "16": [
+      "audio",
+      "audio",
+      "usb",
+      "safety",
+      "clock",
+      "diag",
+      "spare"
+    ],
+    "34": [
+      "ddr",
+      "ddr",
+      "ddr"
+    ],
+    "35": [
+      "ddr",
+      "ddr"
+    ]
+  }
+}

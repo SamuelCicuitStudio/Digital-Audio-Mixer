@@ -4,6 +4,14 @@
 
 **No board release.** The integrated design exposes a wide synchronous register bus, prototype LINK signals and separate management streams. Its [187 mapped IOBs](../reports/audit/baseline-map.json) do not represent a proposed PCB. Compare two physical profiles using the existing XC7A200T-2FBG484I. Reserve 112 user pads for the mixer including debug and expansion. The optional single-rank memory study raises the reservation to 168. Neither count is an implemented adapter. No production pin locations, package constraints or configuration image are provided.
 
+## Explore the interfaces
+
+[Open the interactive map and contract](../contracts/README.md) · [Download the standalone HTML](board-explorer.html)
+
+[![Six banks, their reservations and the audio interface inspector](board-explorer.png)](board-explorer.html)
+
+The map accounts for 107 input bits and 80 output bits in the Verilog top. Select **RTL signals** to inspect the direction, width and domain. The board budget groups signals by future adapter and includes reservations outside the core. The display does not imply a physical location for any port.
+
 ## Bank capacity
 
 [ISE MIG 7 Series v2.0](MEMORY-ARCHITECTURE.md#ise-memory-controller-boundary) reports 285 user positions across six HR banks. There are 137 differential pairs including 23 DQS pairs and 24 clock pairs. These capabilities overlap. The [checker](../audit/board.py) reads the actual functional names and verifies positive and negative mates for the special resources in this study. Single-ended input clocks also reserve the unused mate. It checks two full data lanes with DQS after removing reference positions, two MRCC pairs in the memory control bank and all six shared configuration functions. Results give necessary capacity bounds only.

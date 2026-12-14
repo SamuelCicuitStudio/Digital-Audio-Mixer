@@ -1,0 +1,44 @@
+# BETTY interface review
+
+[Interactive map](../docs/board-explorer.html) · [Contract v0.1](betty-system-v0.1.json) · [Register transactions](../docs/INTEGRATION-INTERFACE.md) · [Package study](../docs/PHASE-9-RESULTS.md)
+
+[![BETTY FPGA bank allocation and feature inspector](../docs/board-explorer.png)](../docs/board-explorer.html)
+
+Download the HTML file or open it from a local checkout. It runs offline without a server. The footer links open the public source documents. Choose **With DDR** to compare budgets, then select a bank and a feature. **RTL signals** searches the actual internal ports and exports the visible rows to CSV. **Freeze review** separates product requirements from provisional engineering decisions.
+
+## What v0.1 fixes for comparison
+
+This snapshot records the names, directions, widths and intended clock domains for [`betty_system`](../rtl/top/betty_system.v) on [revision T](../reports/implementation/S028T-regression.json). Compare a new bridge against this boundary. The three internal PERIOD constraints are test conditions. The [register map](../docs/INTEGRATION-INTERFACE.md) is the companion behavioral description. Only the port shape and internal clock declarations are checked mechanically. This is a review baseline. It does not approve an external bus, part list, register compatibility guarantee or production wiring.
+
+| Feature | Into core | Out of core | Proposed board interface |
+| --- | ---: | ---: | --- |
+| ADC and DAC | 4 | 2 | Two TDM8 lanes each way with common converter bit clock and frame sync |
+| USB | 5 | 3 | Six serial positions to a USB controller. Attachment and enable are internal sideband controls. |
+| Timing | 4 | 0 | Clock distribution, reset and recovery need implementation. |
+| Supervisor | 1 | 0 | Mute at the core. Board study adds SPI and an independent permit. |
+| Diagnostics | 0 | 1 | Board budget reserves four observations. |
+| NETWORK | 11 | 9 | External adapter for a PHY plus session and link state |
+| LINK A and B | 22 | 22 | Two independent adapters, each with a tentative 16-position budget |
+| Linux and register control | 60 | 43 | One candidate 14-position bus must bridge 81 register bits and 22 management bits. |
+| **Total** | **107** | **80** | **Zero assigned package locations** |
+
+The 187 bits describe a prototype. Internal mixing, EQ, compression and routing use the shared control and sample paths. They consume no dedicated front-panel FPGA pins. The 112-position board study includes configuration, debug and expansion reservations that do not appear in that prototype. Adding optional memory raises the count to 168. Six further positions are held for clock mates in either profile. The remaining 167 or 111 positions have bank-specific restrictions. Bank 13 has only four unreserved positions in both examples.
+
+## How to revise the contract
+
+1. Identify affected producers, consumers, clock crossings and transaction behavior. Review loss, reset and recovery. Keep the current version for comparison.
+2. Version any change to directions, width, meaning, sample order, timing guarantees or transaction sequencing. Update the adapter specification and both sides of the test. Point the generator and viewer links at the reviewed version.
+3. Repeat the paired regression on the new sources. Regenerate the map from the matching evidence. The checker rejects a different source digest, port shape, clock constraint or inconsistent bank total.
+4. Review [all hardware gates](../docs/FPGA-DEVELOPMENT-ROADMAP.md#hardware-selection-gate) separately. Require measured timing, board-specific electrical compatibility, recovery tests and independent mute behavior before a physical release.
+
+## Reproduce
+
+From `fpga/`, use Python 3.11 or newer. Only the optional browser test needs Playwright and its Chromium browser.
+
+```bash
+python3 scripts/board_view.py --check
+python3 -m unittest discover -s tests/regression -p test_board_view.py
+python3 audit/board_view_test.py
+```
+
+To regenerate after a reviewed change, run `python3 scripts/board_view.py`. The [generator](../scripts/board_view.py) reads the [template](../scripts/board-view.html.in), contract, package budget, timing and regression evidence and embeds the BETTY mark. Use `python3 audit/board_view_test.py docs/board-explorer.png` to refresh the browser preview.

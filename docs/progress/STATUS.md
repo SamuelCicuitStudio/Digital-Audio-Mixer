@@ -2,11 +2,13 @@
 
 [Overview](../../README.md) · [Handbook](../README.md) · [Roadmap](../ROADMAP.md) · [Development log](SESSION-LOG.md)
 
-**14 December 2026 · [S030L](SESSION-LOG.md#s030l) · FPGA validation and hardware decision**
+**14 December 2026 · [S030M](SESSION-LOG.md#s030m) · FPGA validation and hardware decision**
 
 [![BETTY with one Wi-Fi connection and fixed Main outputs](../../mechanical/fit-view.png)](../../mechanical/README.md)
 
 ## Current engineering milestone
+
+The [FPGA interface map](../../fpga/contracts/README.md) links all 36 internal ports to function groups. The v0.1 review baseline covers 187 signal bits. Physical pin assignments remain open.
 
 [Every leader and PC position](../../fpga/docs/FPGA-VALIDATION-REPORT.md#every-leader-and-pc-position) passed in 270 stable simulations. The [standalone capture fix](../../fpga/docs/AUDIO-FABRIC.md#capture-paths-after-leaving-a-chain) corrects an offline feedback check for saved LINK blocks. The [Phase 9 board study](../../fpga/docs/PHASE-9-RESULTS.md) is provisional. The board study reserves 112 user positions, or 168 with the optional memory example. Five invalid package assumptions were rejected. [Phase 7 timing](../../fpga/docs/PHASE-7-RESULTS.md) remains open.
 

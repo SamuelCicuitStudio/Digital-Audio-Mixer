@@ -6,6 +6,8 @@
 
 **Phase 9 · [Board requirements and package checks](docs/PHASE-9-RESULTS.md)**. The board study reserves 112 user positions, or 168 with the optional memory example. Five invalid package assumptions were rejected. [Phase 7 timing](docs/PHASE-7-RESULTS.md) remains open. Keep the hardware decision on hold while verifying revised timing, physical crossings and the controller interfaces.
 
+[Open the FPGA map and interface review](contracts/README.md). Inspect all 36 internal ports, compare the bank reservations with and without optional memory, and export signals to CSV. No physical pins have been assigned.
+
 [See the controls and limits for each input](docs/FEATURES.md). [Listen to an actual Verilog routing simulation](docs/HEAR-THE-MIXER.md) and reproduce it on a PC.
 
 **Vivado is optional.** The two Vivado directories reserve space for a future port. Every command below works without it.

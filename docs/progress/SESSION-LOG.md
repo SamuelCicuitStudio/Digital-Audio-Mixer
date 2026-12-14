@@ -531,3 +531,9 @@ Verified [270 full-system configurations](../../fpga/docs/FPGA-VALIDATION-REPORT
 **14 December 2026 — Standalone NETWORK feedback**
 
 The [offline compiler](../../fpga/docs/FPGA-ENGINEERING-AUDIT.md#b29) now distinguishes a remembered LINK block from a standalone capture index. [Icarus captured 360 complete audio packets](../../fpga/reports/audit/standalone.json) from the system top. They matched for all six block settings. The older compiler accepted 360 of 432 closed NETWORK loops. The revised compiler rejected all 432 and admitted all 432 matching open cases. Linked NETWORK and standalone USB retained the expected results. All 50 Python tests passed. Repeating the 1,260 transport admission cases changed only the source digest. The frozen implementation RTL is unchanged.
+
+## S030M
+
+**14 December 2026 — FPGA interface map**
+
+Published a [review snapshot](../../fpga/contracts/README.md) of the integrated RTL boundary. The checker identified 36 ports with 107 input and 80 output bits. It rejects drift in the port list, clocks, evidence and bank totals. Chromium exercised the offline viewer at five widths, all six banks, eleven groups and a filtered USB export. Both board profiles keep six additional clock mates free. The study assigns no physical pins and leaves the external adapters open.
