@@ -45,6 +45,8 @@ Compare [UG475 package restrictions](https://docs.amd.com/api/khub/documents/kHy
 
 ## Boot and recovery
 
+The [supervisor proposal](../../docs/decisions/ADR-005.md#remembering-a-setup-after-power-loss) keeps boot straps, FPGA configuration images and per-show scene data separate. A controller can load different socket masks through the existing pre-tick interface without generating a new FPGA image.
+
 [UG470 device table](https://docs.amd.com/api/khub/documents/FOs3lXmlcWxBhTIFxVKyGA/content#page=10) gives 77,845,216 configuration bits or 9,730,652 bytes for the uncompressed XC7A200T. **Actual file size is unavailable.** No bitstream was generated. Compare Master SPI ×4 with one protected recovery slot and one replaceable application. The two raw payloads need 19,461,304 bytes before erase alignment, version records, integrity data and headers. A 128 Mbit device cannot hold that layout. Screen 256 Mbit or larger and separately budget any CPU firmware. At a hypothetical sustained 25 MHz ×4 the data alone takes 0.77845 s per image. Measure initial clock, mode changes, configuration, validation and self-test time.
 
 Verify the [addressing rules above 128 Mbit](https://docs.amd.com/api/khub/documents/FOs3lXmlcWxBhTIFxVKyGA/content#page=52), compatible read commands, power-up mode, legacy tool support and consistent addressing across fallback images. Require authenticated versions, read-back verification and atomic activation by an authorized updater. Keep the working recovery slot protected. On invalid metadata, interrupted update, failed self-test, lost supervision or a boot loop keep outputs inhibited. Test rollback at every erase and commit boundary, independent recovery access and cold and warm restarts.
