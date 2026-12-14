@@ -23,7 +23,7 @@ At 125 MHz a 192 kHz frame has at least 651 clocks. The current peak consumes 61
 
 ## Spectrum proposal
 
-Use a read-only, selected observation point on the unit that owns the signal. A request must identify the unit, slot, tap, sample rate and epoch. Offer raw or post-EQ on an input, and a defined L or R tap on Main. The [existing meter interface](../fpga/docs/INTEGRATION-INTERFACE.md) publishes aggregate levels across 64 frames. A new observer must retain ordered samples or compute bins locally. Level history alone is insufficient.
+Use a read-only, selected observation point on the unit that owns the signal. A request must identify the unit, slot, tap, sample rate and epoch. Offer raw or post-EQ on an input, and a defined L or R tap on Main. The [existing meter interface](../fpga/docs/INTEGRATION-INTERFACE.md) publishes aggregate levels across 64 frames. A [separate FPGA experiment](../fpga/experiments/spectrum/README.md) recovered the ordered samples in simulation. The device still needs a buffered path to the analyzer or a local FFT. Level history alone is insufficient.
 
 Start with one observer. Transfer tagged samples to a bounded buffer. At 192 kHz, a single 32-bit word per sample is 768,000 bytes/s before framing. Measure the transport and processor load. Apply anti-alias filtering before any downsampling. Transform a window, reduce it to log-spaced bins and send only the display data over control Wi-Fi. For example, 192 two-byte levels at 20 updates/s cost 7,680 bytes/s before headers. Require a declared window, scaling, latency and drop counter. On missed samples discard the incomplete window. Never stop audio to catch up with the analyzer.
 

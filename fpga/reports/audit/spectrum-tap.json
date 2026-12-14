@@ -1,0 +1,64 @@
+{
+  "scope": "Isolated observer with real meter scan in simulation. FFT in Python. No export interface, CDC, placement, clock or hardware claim.",
+  "sources": {
+    "experiments/spectrum/selected_tap.v": "279764bd7280716d87a0566b636a05a9e766b4dfbb7076a7a10928c4389d65b0",
+    "experiments/spectrum/tb_selected_tap.v": "34738e0f3f71376e4f76f78beda562b04e0502023c88ea678e37266a3b2cb926",
+    "experiments/spectrum/run.sh": "ba02698ea185364ddea324f378bfd2ea590ff084bcc8e92ca40c25fd563b8808",
+    "experiments/spectrum/check.py": "3e4fd6f9fca37ea125cf2668d0c3cc524b7a7fd4319c34f3c5aa6e6edaae5333",
+    "rtl/dsp/analysis/meter_bank.v": "4a46144032bdcf847dc9518cda0f5f44754b5d8a328f999d29f3aab7383f862a"
+  },
+  "tools": [
+    "Icarus Verilog version 12.0 (stable) ()",
+    "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "Yosys 0.33 (git sha1 2584903a060)",
+    "NumPy 2.4.4"
+  ],
+  "simulators": {
+    "icarus": "PASS lanes=50 invalid=14 preempt=1 stalls=63 pcm=7168",
+    "verilator": "PASS lanes=50 invalid=14 preempt=1 stalls=63 pcm=7168"
+  },
+  "capture_sha256": "c925048008124bca60e50c7e5436bb6f55411c5109c1e07d4bbbfa130ad2a6d0",
+  "periodic_hann": [
+    {
+      "rate_hz": 48000,
+      "samples": 1024,
+      "spacing_clocks": 2604,
+      "bin_hz": 46.875,
+      "tone_dbfs": {
+        "1500": -6.0206,
+        "6000": -18.0618
+      }
+    },
+    {
+      "rate_hz": 96000,
+      "samples": 2048,
+      "spacing_clocks": 1302,
+      "bin_hz": 46.875,
+      "tone_dbfs": {
+        "1500": -6.0206,
+        "6000": -18.0618
+      }
+    },
+    {
+      "rate_hz": 192000,
+      "samples": 4096,
+      "spacing_clocks": 651,
+      "bin_hz": 46.875,
+      "tone_dbfs": {
+        "1500": -6.0206,
+        "6000": -18.0618
+      }
+    }
+  ],
+  "yosys_xc7_observer_only": {
+    "CARRY4": 8,
+    "FDRE": 159,
+    "INV": 1,
+    "LUT2": 8,
+    "LUT3": 25,
+    "LUT4": 5,
+    "LUT5": 2,
+    "LUT6": 9,
+    "MUXF7": 1
+  }
+}

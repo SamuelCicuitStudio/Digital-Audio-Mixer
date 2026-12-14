@@ -561,3 +561,9 @@ Added [controller staging and readback](../../fpga/docs/AUDIO-FABRIC.md#coordina
 **14 December 2026 — Offline console and control platform**
 
 Added the [operator console](../../control-ui/README.md) and [feature review](../../control-ui/FEATURES.md). The tests exercise a separate destination and source bank, a PC on a third unit, independent monitor sends, Main processing controls, multi-touch and a spectrum overlay. Chromium passed 22 landscape sizes and 441 ordered unit combinations. The analyzer test used a generated 1 kHz signal. The web preview controls no equipment. [ADR-005](../decisions/ADR-005.md) keeps controller hardware open. The FPGA board map retains its 36 port groups and 187 bits. No changes were made to the implementation sources in the running ISE job.
+
+## S030R
+
+**14 December 2026 — Revision T placement and spectrum capture**
+
+The [second MAP](../../fpga/docs/FPGA-RESOURCE-BUDGET.md#map-comparison-of-the-two-integrated-revisions) uses 79,184 LUTs and 25,354 occupied slices. This is placement evidence. Separately, [a selected meter tap](../../fpga/experiments/spectrum/README.md) passed Icarus and Verilator with matching 7,168-word captures, a deliberate late-reader test and a Python FFT check at all three rates. The observer remains outside the integrated RTL. No changes were made to the running job.

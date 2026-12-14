@@ -153,6 +153,27 @@ XST reported zero errors and 6,162 warnings. Of 4,896 unconnected sequential nod
 
 Regenerate from the two completed XST directories using `python3 scripts/synthesis_review.py build/revised build/synthesis.json` and `python3 audit/xst_compare.py build/original build/revised build/comparison.json`. The second script checks warning populations and DSP counts against the published estimates before comparing memory shapes. Each implementation needs its own frozen source and project list.
 
+## MAP comparison of the two integrated revisions
+
+[Original MAP](../reports/audit/baseline-map.json) · [Revision T MAP](../reports/audit/map-T.json) · [Report extraction](../audit/map_review.py)
+
+| ISE 14.7 MAP measure | Baseline | Revision T | Difference |
+| --- | ---: | ---: | ---: |
+| Slice LUTs | 84,404 | 79,184 | −5,220 |
+| Occupied slices | 25,272 | 25,354 | +82 |
+| Slice registers | 68,738 | 75,687 | +6,949 |
+| Inferred latches | 0 | 0 | 0 |
+| Unique control sets | 878 | 1,470 | +592 |
+| DSP48E1 | 238 | 252 | +14 |
+| 36 Kbit block RAM equivalents | 38.5 | 121.5 | +83 |
+| Bonded IOBs / global buffers | 187 / 4 | 187 / 4 | 0 / 0 |
+
+The revised placement uses 58.829% of the LUTs but occupies 75.346% of the slices. More registers and control sets accompany the LUT reduction. Occupancy increased by 0.244 percentage points before rounding. Budgeting new processing solely from spare LUTs would overstate the headroom. The two revisions also differ in placement options.
+
+The revised MAP includes 972 PhysDesignRules 367 diagnostics and 187 PhysDesignRules 2452 diagnostics. Review the unloaded destinations and incomplete I/O constraints before selecting hardware. Only the routed timing report can evaluate whether these changes meet the clocks. MAP does not qualify any rate.
+
+Recreate the JSON from a completed build with `python3 audit/map_review.py build/system-run build/source-manifest build/source-snapshot build/map-T.json` from `fpga/`. Supply the archived RTL, constraints and script versions used by ISE. The report records source hashes and the digest of the original MAP report.
+
 ## Where the original route missed setup
 
 [Endpoint counts and worst paths](../reports/audit/baseline-endpoints.json) · [Primary timing report](../reports/audit/baseline-timing.json) · [Reader](../audit/endpoints.py)

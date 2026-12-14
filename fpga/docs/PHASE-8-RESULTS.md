@@ -106,3 +106,7 @@ bash experiments/shared_dot/run.sh isim
 bash experiments/shared_dot/run.sh xst
 python3 experiments/shared_dot/report.py build/dot.IV build/dot.ISIM build/dot.json --xst build/dot.XST
 ```
+
+## Selected spectrum source
+
+The [selected-tap experiment](../experiments/spectrum/README.md) copies one of the 50 meter inputs without stalling the scan. Icarus and Verilator supplied identical PCM data. The external Python FFT recovered both injected tones at all three model rates. The [results](../reports/audit/spectrum-tap.json) exclude data transport, buffering across clocks, integrated timing and any on-chip FFT. The [operator console](../../control-ui/README.md) uses a separate browser analyzer.
