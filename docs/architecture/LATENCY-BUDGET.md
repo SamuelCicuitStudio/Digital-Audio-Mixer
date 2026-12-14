@@ -1,8 +1,8 @@
 # Local audio latency budget — working model
 
-**Preliminary objective.** Target below 0.25 ms at 96 kHz from a local microphone input to a physical AUX or main output. For a musician’s wired in-ear feed, the local measurement ends at the AUX line output. Measure the external amplifier, linked paths, USB round trips, Wi-Fi Main playback and the optional [FLEX Monitor path](../research/WIRELESS-FEASIBILITY.md#latency-and-clock-budget) separately.
+**Target** · ≤250 µs at 96 kHz from a local analog input to a local analog output. Measure the external wired monitor amplifier, intermodule LINK routes, USB round trips and network soundcard separately. Browser control is outside the audio path.
 
-For a fixed operating profile:
+For a fixed operating profile, RX and TX denote converter framing on the input and output sides of the FPGA.
 
 `L_total(f) = L_analog_in(f) + L_ADC(f) + L_RX + L_DSP(f) + L_TX + L_DAC(f) + L_analog_out(f)`
 
@@ -39,7 +39,7 @@ Illustrative FPGA workload (independent of the connector and USB counts): 64 inp
 
 ## USB payload (separate path)
 
-For N input and M output channels using W bytes/sample: `(N + M) × Fs × W` bytes/s aggregate. The candidate 96×96 mode at 96 kHz with 4-byte slots totals 73.728 MB/s (589.824 Mbit/s). At 192 kHz the same count would total 147.456 MB/s (1,179.648 Mbit/s). Optional 192 kHz operation may require fewer channels. Endpoint, packet overhead, clock feedback and driver scheduling must be verified separately. USB3 link speed does not imply low round-trip latency.
+At 96 kHz with 32-bit slots, twelve active local channels use 36.864 Mbit/s in total. A fixed 12 + 12 USB profile uses 73.728 Mbit/s. See the [USB endpoint budget](../decisions/ADR-004.md#payload-and-endpoint-budget) and [network calculations](LINKED-MIXERS.md#first-bandwidth-check). Buffering, scheduling and conversion contribute to host round trips.
 
 ## Measurement approach
 

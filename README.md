@@ -1,86 +1,56 @@
 [![Betty logo with three colored faders and the BETTY wordmark](mechanical/labels/Betty-banner.png)](mechanical/labels/README.md)
 
-# Betty · Digital Audio Mixer
+# BETTY · Modular digital audio system
 
-**Samuel Circuit Studio · BTY-12**
+**Samuel Circuit Studio · BTY-12 · Product concept**
 
-[Print front and rear stickers on A4](mechanical/labels/Betty-labels-A4.pdf) · [Label artwork and unit identification](mechanical/labels/README.md) · [Open the 3D study](mechanical/README.md)
+BETTY is a compact mixer for live sound engineers. Patch twelve flexible analog sockets on one unit or connect up to six units for **72 FLEX sockets**. An FPGA keeps the local mix running. Linux hosts the controls in a browser.
 
-Betty is a compact open-source live mixer for sound engineers, designed for a table or a 2U rack tray. **Choose the direction of each of twelve sockets, in any order.** Two separate Main L/R outputs keep feeding the PA regardless of that split.
+[![BETTY fit study showing the pressed lid, one Wi-Fi connection, NETWORK and two rows of FLEX sockets](mechanical/fit-view.png)](mechanical/README.md)
 
-[![Front CAD study showing both metal handles, twelve assignable sockets, fixed Main pair and front controls](mechanical/front-view.png)](docs/architecture/visuals/02-front.svg)
+[Handbook](docs/README.md) · [Product guide](docs/architecture/PRODUCT-CONCEPT.md) · [Drawings](docs/architecture/visuals/README.md) · [Roadmap](docs/ROADMAP.md) · [Progress](docs/progress/STATUS.md)
 
-**Product concept** · The render illustrates a proposed connector scheme. Hardware and firmware have yet to be built and tested.
+## Connect a show
 
-[Product guide](docs/architecture/PRODUCT-CONCEPT.md) · [All images](docs/architecture/visuals/README.md) · [Engineering handbook](docs/README.md) · [Roadmap](docs/ROADMAP.md) · [Status](docs/progress/STATUS.md) · [Development log](docs/progress/SESSION-LOG.md)
+| Connection | Use |
+| --- | --- |
+| **USB-C** on the front | Local multichannel recording, playback and service over USB 2.0 High-Speed. In a group only the master offers USB audio, limited to its own channels. |
+| **NETWORK** on the front | One Gigabit Ethernet cable for computer audio, control, configuration and discovery. The planned BETTY Virtual Soundcard presents the group to the DAW. |
+| **LINK A / B** on the rear | Synchronised audio and timing between adjacent units. Connect B to the next A. Select any unit as master. |
+| **WI-FI** on the front | Browser control and meters from a phone, tablet or computer. No audio over Wi-Fi. |
+| **AC IN** on the rear | Independent switched supply on every unit. The prototype [power budget](docs/research/POWER.md) is open. |
+
+[![Front panel with twelve FLEX sockets and fixed MAIN L and MAIN R](mechanical/front-view.png)](docs/architecture/visuals/02-front.svg)
 
 ## Patch the stage from the front
 
-Start with **6 inputs and 6 outputs, plus Main L/R**. The two rows give each socket a permanent number. Set I/O 02 to output and I/O 09 to input, for example, and you still have a 6/6 mix. Change only I/O 09 from the starting patch for 7 inputs and 5 outputs. Both rows support either direction.
+Every numbered socket accepts XLR or 6.35 mm TRS. Choose one direction per socket in software. Start with six inputs and six outputs or pick any other split. The engineer listens to Main L/R through the front PHONES jack. Send wired AUX mixes to the band.
 
-**[Try the offline patch planner](docs/architecture/patch-planner.html)** · Download the HTML file from GitHub and open it in a browser. Select each direction and cable type, check the lead counts or print a patch sheet. It runs locally without hardware.
+The **two fixed Main XLRs** stay available with all twelve FLEX sockets set to inputs. Six units have 72 FLEX positions and 12 dedicated Main outputs.
 
-[![Examples of different directions across the same twelve sockets, with separate fixed mains](docs/architecture/visuals/19-allocation.svg)](docs/architecture/PRODUCT-CONCEPT.md#assign-a-socket)
+[Plan a patch](docs/architecture/patch-planner.html) · [Calculate bandwidth](docs/architecture/bandwidth.html) · [Check cable types](docs/architecture/PRODUCT-CONCEPT.md#cables-for-the-ncj6fa-h)
 
-Each numbered position uses a [Neutrik NCJ6FA-H](https://www.neutrik.com/en/product/ncj6fa-h). **Either XLR or 6.35 mm TRS can carry an input or an output.** Choose IN or OUT in software and use one plug at a time. An XLR send from a numbered socket needs a labelled custom lead with a male plug at the mixer. The two dedicated Main XLRs take standard female cable ends. See the [cable guide and changeover procedure](docs/architecture/PRODUCT-CONCEPT.md#cables-for-the-ncj6fa-h).
+## Audio targets
 
-## Front controls and rear connections
+- **24-bit audio at 96 kHz** with a local analog-to-analog latency target of **≤250 µs**. The proposed transport uses 32-bit slots.
+- At 96 kHz the default six-unit patch carries **36 capture and 36 playback channels**, consuming **110.592 Mbit/s each way** before overhead. [Explore the channel map](docs/architecture/LINKED-MIXERS.md).
+- Target native USB Audio Class 2 drivers for local use. Evaluate Windows ASIO separately for USB and the network soundcard. [Read the driver plan](docs/decisions/ADR-004.md).
 
-[![Rear view with LINK A and B and a switched IEC C14 inlet](mechanical/rear-view.png)](docs/architecture/PRODUCT-CONCEPT.md#rear-panel)
-
-Use the **front Ethernet port or Wi-Fi hotspot** for app control and Main L/R monitoring. The front **USB-C + PD** port is designed for USB 3.0 audio and charging a compatible phone over the same cable. Betty runs from its own AC supply. The covered **FLEX** position beside Wi-Fi takes a second antenna with the optional engineer kit. The app shows status and meters. **LEVEL** changes only the volume of the **6.35 mm stereo TRS headphone output**.
-
-The rear has **LINK A/B** for chaining mixers and a switched **IEC C14** inlet with a black plastic rocker. Each unit has its own AC lead and internal supply.
-
-[Front with both antenna sockets](mechanical/kit-view.png) · [Labelled rear view](docs/architecture/visuals/03-rear.svg) · [Standard mixer and optional kit](docs/architecture/visuals/27-flex.svg)
+These are engineering targets. The controller, network protocol, PC software, charging output and end-to-end performance still need hardware validation.
 
 ## Chassis and expansion
 
-The [compact layout](docs/decisions/ADR-008.md) measures **238 mm wide × 80 mm high × 140 mm deep**. Two metal handles on removable side brackets bring the total width to **278 mm**. Plan for one module per 2U tray in a 19-inch rack. Case fit, cooling and mounting need physical tests.
+The body measures **238 × 80 × 140 mm** in the fit study. Feet and removable metal handles bring the detailed model to **278 × 83 × 177.35 mm** before plugs and antenna. Allow one box per 2U tray. [Inspect the board and fan layout](mechanical/PACKAGING.md).
 
-[![Dimensioned 3D study of the proposed mixer](mechanical/fit-view.png)](mechanical/README.md)
+[![Rear LINK A, LINK B and switched power inlet](mechanical/rear-view.png)](docs/architecture/visuals/03-rear.svg)
 
-Choose **Lid detail** in the viewer to inspect the [pressed Betty mark](mechanical/lid-view.png). Choose **PCB plan** to see the proposed USB power electronics in purple.
+Download the HTML files and open them locally for interactive use. Choose **Lid detail** to inspect the pressed logo or **PCB plan** for internal clearances.
 
-[Download the offline 3D viewer](mechanical/mixer-3d.html) · [Enclosure STEP](mechanical/ucs-case-study.step) · [Mixer STEP](mechanical/mixer-fit.step) · [Three views at one scale](docs/architecture/visuals/29-envelope.svg)
-
-The [panel part list and board plan](mechanical/PACKAGING.md) show the proposed 142 × 90 mm main PCB beside the proposed power supply and a trial 40 mm side fan. Use **Inside** or **PCB plan** in the viewer to inspect the layout.
-
-The case study uses Takachi catalogue dimensions. With the proposed 3 mm feet, the mixer stands **83 mm high**, leaving **5.9 mm** within 2U for the tray and clearance. Check the [panel contact points](mechanical/README.md#connector-checks) before machining.
-
-[Chassis drawing](docs/architecture/visuals/26-chassis.svg) · [Panel coordinates](docs/architecture/visuals/panel-centres.csv) · [Full-size A4 mock-up](docs/architecture/visuals/mockup-a4.pdf) · [Rack installation](docs/architecture/visuals/23-rack.svg)
-
-Link up to six mixers for **72 assignable sockets plus six Main pairs**. With the starting patch on every unit that gives 36 inputs, 36 line outputs and 12 dedicated Main connectors. One USB-C connection from the master should present one device to the computer. Simultaneous performance and the proposed 96 × 96 USB mode still need verification.
-
-## What the engineer hears
-
-**The standard mixer works on its own.** It includes FPGA mixing, USB audio, Wi-Fi and Ethernet. The dedicated wireless kit is a separate purchase in the product plan. Plug headphones into PHONES or listen to Main L/R through the phone or computer over the normal network. Feed the band with wired AUX outputs connected to stage monitors or in-ear amplifiers.
-
-**FLEX Monitor is a future optional kit for the sound engineer.** It adds a removable TX card, antenna and wearable stereo RX. The motherboard slot ships empty. The engineer could walk the venue listening to a lead vocal while the phone still plays Main L/R and the musicians keep their wired mixes.
-
-[![Compare the standard mixer with the optional FLEX Monitor kit and see how the card would fit](docs/architecture/visuals/27-flex.svg)](docs/architecture/WIRELESS-MONITORING.md)
-
-Select one source from the app or a compatible control surface. **One active TX card anywhere in a chain of up to six mixers sends one stereo cue.** The kit is independent of phone playback. Range, delay and battery life are unverified design goals.
-
-[Listening paths](docs/architecture/visuals/17-listening.svg) · [Six-mixer example](docs/architecture/visuals/28-linked-cue.svg) · [FLEX Monitor concept](docs/architecture/WIRELESS-MONITORING.md) · [Feasibility review](docs/research/WIRELESS-FEASIBILITY.md)
-
-| What would you like to know? | Start here |
-| --- | --- |
-| How do the enclosure, boards, firmware and applications fit together? | [From design to a finished unit](PROJECT.md#from-design-to-a-finished-unit) |
-| How do the microphones, mixer, computer and phone connect? | [Connection drawing and example patch list](docs/architecture/PRODUCT-CONCEPT.md#at-the-event) |
-| How does the PC see a group of mixers? | [Expansion links and combined audio interface](docs/architecture/LINKED-MIXERS.md) |
-| How do I check the fit before building anything? | [Printable A4 panels](docs/architecture/visuals/mockup-a4.pdf) and [fit checks](docs/architecture/PRODUCT-CONCEPT.md#fit-check) |
-| How would the box get power? | [Power connection](docs/architecture/PRODUCT-CONCEPT.md#where-the-power-goes) and [load estimate](docs/research/POWER.md) |
-| What happens inside the mixer? | [System diagram](PROJECT.md#3-architectural-concept) |
-| Can I charge a phone while recording, and do I need a driver? | [USB power, stereo sound card mode and Windows ASIO](docs/decisions/ADR-004.md) |
-| What happens to live audio if USB or Wi-Fi stalls? | [Audio engine and interface design](docs/architecture/SYSTEM.md) |
-| How much delay might a musician hear? | [Local latency estimate and measurement plan](docs/architecture/LATENCY-BUDGET.md) |
-| Which features are confirmed and which are proposals? | [Product requirements](docs/REQUIREMENTS.md) |
-| What will count as evidence that the design works? | [Verification plan](docs/validation/TEST-PLAN.md) |
+[Offline 3D viewer](mechanical/mixer-3d.html) · [Mixer STEP](mechanical/mixer-fit.step) · [Blank enclosure STEP](mechanical/ucs-case-study.step) · [Panel stickers](mechanical/labels/Betty-labels-A4.pdf) · [A4 fit sheets](docs/architecture/visuals/mockup-a4.pdf)
 
 ## Follow development
 
-The [status page](docs/progress/STATUS.md) summarizes the latest work and the next design question. The [development log](docs/progress/SESSION-LOG.md) records how the project has changed over time. The project is sharing progress publicly and is not seeking outside contributions at this stage.
+The project publishes [design decisions](docs/decisions/README.md), [engineering research](docs/research/README.md) and a [test plan](docs/validation/TEST-PLAN.md) for readers. Outside contributions are currently closed. Start with the [project charter](PROJECT.md) or [current requirements](docs/REQUIREMENTS.md).
 
 ## License
 

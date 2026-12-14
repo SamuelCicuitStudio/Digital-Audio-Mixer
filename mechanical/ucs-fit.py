@@ -17,9 +17,6 @@ HERE = Path(__file__).resolve().parent
 VENDOR = HERE / "vendor"
 data = parts_lib.chassis()
 body = data["body"]
-antenna_axes = {p["name"]: p for p in data["frontFeatures"]}
-assert antenna_axes["FLEX"]["y"] == antenna_axes["WI-FI"]["y"]
-TX_OFFSET = antenna_axes["FLEX"]["x"] - antenna_axes["WI-FI"]["x"]
 W, H, D = (body[k] for k in ("width", "height", "depth"))
 T, R, P = body["wall"], data["outerRadius"], body["panel"]
 I = data["panelInset"]
@@ -134,7 +131,7 @@ def add_components(add, vendor):
 
 
 def audit(groups, vendor):
-    """Check board, fan and optional card intersections in world coordinates."""
+    """Check board, fan and supply intersections in world coordinates."""
     import csv
 
     # Protect against tessellation-dependent bounding box expansion.
@@ -167,21 +164,8 @@ def audit(groups, vendor):
             ]
         )
         writer.writerows(records)
-    flex = parts_lib.FLEX
-    boxes.append(("reserve", "FLEX_reserve", parts_lib.outline(flex), flex))
-
     entry = parts_lib.ENTRY
     boxes.append(("reserve", "Inlet_service_volume", parts_lib.outline(entry), entry))
-
-    # Also check the optional TX connector against the other parts. The cap
-    # and socket are mutually exclusive. The same SMA is a fit surrogate.
-    for group, name, shape, coords in boxes[:]:
-        if name.startswith("WI_FI_"):
-            bounds = coords.copy()
-            bounds[:2] = [x + TX_OFFSET for x in bounds[:2]]
-            boxes.append(
-                (group, "FLEX_TX_" + name, shape.translate((TX_OFFSET, 0, 0)), bounds)
-            )
 
     def overlaps(a, b):
         return all(
@@ -207,11 +191,11 @@ def audit(groups, vendor):
                 vol = s.intersect(t).Volume()
                 if vol > 1e-5:
                     hits.append((n, m, round(vol, 5)))
-    print("Board, FLEX, fan, handle and power conflicts (mm^3)", hits, flush=True)
+    print("Board, fan, handle and power conflicts (mm^3)", hits, flush=True)
     assert not hits, hits
     # Check the actual accessory footprints at their own inner-face datums.
     for face, label, _, _, w, h, r in parts_lib.apertures(data):
-        if label.startswith(("LINK", "ETHERNET")):
+        if label.startswith(("LINK", "NETWORK")):
             continue  # Manufacturer seating tests live in check-fit.py.
         cut = block(w, h, 4, 0, 0, -1, r) if h else post(w, -1, 3)
         sample = block(40, 70, P).cut(cut)
@@ -431,7 +415,6 @@ def preview(groups, target, detailed=False):
         "@DETAIL@": "Supplier assembly" if detailed else "Public study",
         "@CASE@": json.dumps(body),
         "@DEPTH@": str(data["lidMark"]["depth"]),
-        "@TX_OFFSET@": str(TX_OFFSET),
         "@INSET@": str(data["panelInset"]),
         "@ART@": json.dumps(
             [

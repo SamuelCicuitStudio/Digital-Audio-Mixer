@@ -2,7 +2,7 @@
 
 [Print the two stickers on A4](Betty-labels-A4.pdf) · [Front artwork](front.svg) · [Rear artwork](rear.svg) · [3D viewer](../mixer-3d.html) · [Fit checks](../../docs/validation/TEST-PLAN.md#v11-mixer-fit)
 
-**Samuel Circuit Studio** is the maker credit. **Betty** names this twelve-port digital audio mixer. **BTY-12** is the proposed model reference. Every unit of this model can share that reference. Each built unit needs its own serial number.
+**Samuel Circuit Studio** is the maker credit. The front and rear identify **BETTY** as a modular digital audio system. The twelve FLEX ports sit alongside fixed MAIN L and MAIN R outputs. **BTY-12** is the proposed model reference. Every unit of this model can share that reference. Each built unit needs its own serial number.
 
 [![Betty logo with turquoise, blue and amber fader caps](Betty.png)](Betty.svg)
 
@@ -16,7 +16,7 @@ The [editable logo](Betty.svg) keeps the B and the three rails silver. The left,
 
 1. Print [Betty-labels-A4.pdf](Betty-labels-A4.pdf) on plain A4 paper in landscape at **100% / Actual size**. Disable page fitting, headers and footers. Measure the outside edges of both **50 mm** bars.
 2. Trim at the corner marks. Each graphic is **232 × 74 mm**, with 2.5 mm corner radii. Both are outside views. Keep the text upright and readable. The handles and case rim remain uncovered.
-3. Leave the two white write-in spaces and handbook code intact. The other white holes locate the openings and fasteners on a paper mock-up. Check the standard FLEX cap or optional RF socket in the same position.
+3. Leave the two white write-in spaces and handbook code intact. The other white holes locate the openings and fasteners on a paper mock-up. Check that only the WI-FI antenna position has a cutout above NETWORK.
 4. Centre the paper **3 mm from each edge** of the 238 × 80 mm body. This leaves 0.5 mm per side inside the estimated 233 × 75 mm opening. Check the actual lip, corners, tabs, screw heads, LEVEL pointer, headphone nut and cable boots before using adhesive.
 
 The [four-page assembly mock-up](../../docs/architecture/visuals/mockup-a4.pdf) shows the fitted hardware. Use this folder’s separate A4 sheet for the stickers. The paper follows the [trial DXF](../panel-study.dxf). Keep it off powered equipment. Check panel fit and contacts before approving artwork or metalwork.
@@ -27,8 +27,8 @@ The [four-page assembly mock-up](../../docs/architecture/visuals/mockup-a4.pdf) 
 | --- | --- |
 | I/O 01–12 | Permanent numbers match the app. Each combo socket can change direction. |
 | MAIN L / MAIN R | Fixed outputs for the PA, grouped in the lighter column. |
-| WI-FI / FLEX RF | Control hotspot and optional engineer monitor antenna. Standard units cover FLEX RF. |
-| ETHERNET / USB-C + PD | Ethernet controls the mixer. USB-C carries USB 3.0 audio and offers [charging for compatible loads](../../docs/decisions/ADR-004.md). Output rating awaits tests. |
+| WI-FI · CONTROL ONLY | One external antenna for the control hotspot. |
+| NETWORK / USB-C + PD | Gigabit Ethernet carries computer audio, control and discovery. USB-C carries local USB 2.0 audio and service and offers [charging for compatible loads](../../docs/decisions/ADR-004.md). Output rating awaits tests. |
 | PHONES / LEVEL | Full-size **6.35 mm stereo TRS** for Main L/R. The knob affects only this jack. The ticks provide a visual reference without claiming calibrated gain. |
 | LINK A / LINK B | Chain the previous unit’s B to the next unit’s A. Use front Ethernet for LAN access. |
 | Rear identification | Enter the actual hardware revision and serial number at assembly. Use the serial for the app and service record, independently of the mixer’s position in a chain. |

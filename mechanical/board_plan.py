@@ -9,7 +9,6 @@ from population import (
     FAN_BOX,
     FAN_D,
     FAN_Y,
-    FLEX,
     SUPPLY,
     USB_PD,
     chassis,
@@ -23,7 +22,7 @@ def draw():
     out = [
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 1040" width="1560" height="1040" role="img" aria-labelledby="title desc">',
         '<title id="title">Mixer board clearances and left fan position in millimetres</title>',
-        '<desc id="desc">The purple USB PD zone sits above the main board. The lowest part of the lid is under the pressed mark. The audio rows have separate carriers. Air goes from the right intake towards the left fan.</desc>',
+        '<desc id="desc">The purple USB zone sits above the main board. The lowest part of the lid is under the pressed mark. The audio rows have separate carriers. Air goes from the right intake towards the left fan.</desc>',
         "<style>text{font-family:Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>",
     ]
 
@@ -80,7 +79,7 @@ def draw():
     main = BOARDS["Main"]
     top(main, "#d6f0ed", TEAL)
     for key, title in [
-        ("Network", "LINK    62 × 33"),
+        ("LINK", "LINK    62 × 33"),
         ("Audio_upper", "AUDIO    2 × 196 × 32"),
     ]:
         b = BOARDS[key]
@@ -88,9 +87,9 @@ def draw():
         label(
             *pt((b[0] + b[1]) / 2, (b[2] + b[3]) / 2 - 1.5), title, 17, BLUE, "middle"
         )
-    top(BOARDS["Control"], "#cce1ef", BLUE)
-    label(*pt(217.5, 23), "FRONT", 16, BLUE, "middle")
-    label(*pt(217.5, 17), "I/O", 16, BLUE, "middle")
+    top(BOARDS["NETWORK"], "#cce1ef", BLUE)
+    label(*pt(217.5, 23), "NETWORK", 14, BLUE, "middle")
+    label(*pt(217.5, 17), "1 Gb/s", 15, BLUE, "middle")
     top(BOARDS["Power"], "#ffeadb", AMBER)
     top(SUPPLY, "#f6ceaf", AMBER)
     top(ENTRY, "#fff4ee", AMBER, 'stroke-dasharray="6 4"')
@@ -101,9 +100,6 @@ def draw():
     for x in (91, 223):
         for d in (45, 125):
             circle(*pt(x, d), 6, "white", TEAL)
-    top(FLEX, "#fff1d5", AMBER, 'stroke-dasharray="7 4"')
-    label(*pt(111.5, 69), "FLEX", 18, AMBER, "middle")
-    label(*pt(111.5, 62), "35 × 25", 16, AMBER, "middle")
     top(USB_PD, "#e8e0f9", "#614190", 'stroke-dasharray="7 4"')
     label(*pt(200, 69), "USB PD", 18, "#614190", "middle")
     label(*pt(200, 62), "36 × 26", 16, "#614190", "middle")
@@ -169,9 +165,8 @@ def draw():
     label(1090, 623, "Before cables, tolerance or service gaps", 17, MUTED)
     for i, (caption, y) in enumerate(
         [
-            ("FLEX reservation", FLEX[4]),
-            ("Data pins", 23.93),
-            ("Data carrier", BOARDS["Network"][4]),
+            ("LINK pins", 23.93),
+            ("LINK carrier", BOARDS["LINK"][4]),
             ("Under logo", height - geo["lidMark"]["depth"]),
         ]
     ):

@@ -11,7 +11,7 @@
 
 ## Review limits
 
-The 240 × 145 × 84 mm mixer, open 19-inch tray, 2U target, summary display text, receiver’s 15 mm body and 3 mm closed clip allowance are illustrative. The [fit study](../architecture/PRODUCT-CONCEPT.md#fit-check) uses example shell diameters. The [radio range view](../architecture/visuals/24-range.svg) uses placeholder letters. No component, frequency, circuit or PCB decision follows from these illustrations.
+The 240 × 145 × 84 mm mixer, open 19-inch tray, 2U target, summary display text, receiver’s 15 mm body and 3 mm closed clip allowance are illustrative. The [fit study](../architecture/PRODUCT-CONCEPT.md#fit-check) uses example shell diameters. The [radio range view](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/a13ad8b03f84b5924951018ca3ca7994eb8d73a2f1983ed96550fcaa36b7f217/docs/architecture/visuals/24-range.svg) uses placeholder letters. No component, frequency, circuit or PCB decision follows from these illustrations.
 
 Open issues include release-tab reach with thick boots, side and rear connector clearance, shelf retention, antenna access, receiver clip force, Main jack volume control, screen-free range feedback, regional range options and independent cue count. No hardware fit, mass, battery, timing, coverage or simultaneous routing result is available.
 

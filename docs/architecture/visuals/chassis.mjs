@@ -66,8 +66,7 @@ export const analog = rows.flatMap((y, r) =>
 // Controls fit in the strip beyond the Main pair. Dimensions refer to the body.
 export const frontFeatures = [
   ['antenna', 210.5, 10.5, 'WI-FI', 12, 12],
-  ['blank', 225.5, 10.5, 'FLEX', 12, 12],
-  ['jack', 217.5, 34, 'ETHERNET', 29, 34],
+  ['jack', 217.5, 34, 'NETWORK', 29, 34],
   ['usb', 210.5, 56, 'USB-C', 15.5, 9],
   ['phones', 209.75, 69.25, 'MAIN PHONES', 14.7, 15.2],
   ['level', 225.5, 64.5, 'PHONES LEVEL', 13, 17],
@@ -84,14 +83,14 @@ export const rearFeatures = [
 const items = [...analog, ...frontFeatures, ...rearFeatures];
 const close = (a, b) => assert.ok(Math.abs(a - b) < 1e-6, a + ' vs ' + b);
 export function panelSchedule() {
-  assert.equal(items.length, 23);
+  assert.equal(items.length, 22);
   assert.deepEqual(
     rearFeatures.map((p) => p.name),
     ['LINK A', 'LINK B', 'AC IN'],
   );
   assert.deepEqual(
     frontFeatures.map((p) => p.name),
-    ['WI-FI', 'FLEX', 'ETHERNET', 'USB-C', 'MAIN PHONES', 'PHONES LEVEL'],
+    ['WI-FI', 'NETWORK', 'USB-C', 'MAIN PHONES', 'PHONES LEVEL'],
   );
   assert.equal(new Set(items.map((p) => p.face + p.name)).size, items.length);
   close(

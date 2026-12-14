@@ -45,6 +45,10 @@ for filename in models:
             "power",
             "handles",
         } <= {r["group"] for r in rows}
+        for channel in ("MAIN_L_", "MAIN_R_"):
+            assert any(n.startswith(channel) for n in by_name)
+        assert sum(n == "WI_FI_132289" for n in by_name) == 1
+        assert not any(n.startswith("FLEX_") for n in by_name)
         assert sum("_NE8" in name for name in by_name) == 3
         assert "MAIN_PHONES_NRJ6HF" in by_name and "MAIN_PHONES_NRJ_NUT_MK" in by_name
         phones = by_name["MAIN_PHONES_NRJ6HF"]
@@ -104,7 +108,7 @@ for c, (x, y, d) in zip(holes, geo["panel_pattern"](), strict=True):
 print("42 DXF reference circles match the panel schedule", flush=True)
 
 trial = [c for c in doc.modelspace() if c.dxf.layer == "TRIAL_CUT"]
-assert len(trial) == 15
+assert len(trial) == 14
 assert any(
     t.dxftype() == "CIRCLE"
     and abs(t.dxf.center.x - 209.75) < 1e-6
@@ -134,7 +138,7 @@ for obj, (face, name, x, y, w, h, r) in zip(
                 strict=True,
             )
         )
-print("15 trial panel cuts match the component schedule", flush=True)
+print("14 trial panel cuts match the component schedule", flush=True)
 
 assert (
     len([c for c in doc.modelspace().query("CIRCLE") if c.dxf.layer == "HANDLES"]) == 4

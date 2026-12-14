@@ -1,0 +1,348 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="en">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BETTY · Audio bandwidth planner</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font:
+        16px/1.55 system-ui,
+        sans-serif;
+      margin: 0;
+      background: #eef3f6;
+      color: #122b3d;
+    }
+    main {
+      max-width: 1050px;
+      margin: auto;
+      padding: clamp(16px, 4vw, 42px);
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 750;
+      color: #126675;
+      letter-spacing: 0.1em;
+      font-size: 0.84rem;
+    }
+    h1,
+    h2 {
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+    }
+    h1 {
+      font-size: clamp(2rem, 6vw, 3.4rem);
+      margin: 24px 0 12px;
+    }
+    h2 {
+      font-size: 1.2rem;
+    }
+    p {
+      margin: 0.6em 0;
+    }
+    section {
+      margin: 20px 0;
+      background: white;
+      padding: clamp(16px, 3vw, 30px);
+      border-radius: 14px;
+      border: 1px solid #cedce4;
+    }
+    select,
+    button {
+      font: inherit;
+      color: inherit;
+      background: white;
+      border: 1px solid #99b4c6;
+      border-radius: 7px;
+      padding: 0.45em 0.75em;
+      cursor: pointer;
+    }
+    select {
+      display: block;
+      margin-top: 0.4em;
+      width: 100%;
+    }
+    button:hover {
+      background: #dcf7f5;
+    }
+    input {
+      accent-color: #067785;
+      vertical-align: middle;
+    }
+    label {
+      font-weight: 620;
+    }
+    .row,
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 176px), 1fr));
+      gap: 16px;
+    }
+    .cards article {
+      border-radius: 11px;
+      background: #102638;
+      color: #eaffff;
+      padding: 19px;
+    }
+    .cards h2 {
+      color: #69e0d3;
+      font-size: 1rem;
+      margin: 0 0 10px;
+    }
+    .cards strong {
+      font-size: 1.75rem;
+      display: block;
+      line-height: 1.3;
+      font-variant-numeric: tabular-nums;
+    }
+    small,
+    .help {
+      display: block;
+      font-size: 0.9rem;
+      color: #48627a;
+    }
+    .cards small {
+      color: #c3d9e8;
+    }
+    meter {
+      width: 100%;
+      height: 17px;
+      accent-color: #48d8cc;
+    }
+    #patches {
+      margin: 18px 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+      gap: 10px;
+    }
+    #patches label {
+      border: 1px solid #d1e0e8;
+      border-radius: 7px;
+      font-size: 0.88rem;
+      padding: 10px;
+    }
+    #patches .master {
+      background: #def4ef;
+      border-color: #007b79;
+    }
+    #patches small {
+      font-weight: 400;
+    }
+    #patches select {
+      padding: 0.4em;
+    }
+    #extra {
+      width: 18px;
+      height: 18px;
+      margin-right: 8px;
+    }
+    a {
+      color: #00697a;
+    }
+    #usb {
+      border-left: 5px solid #19799a;
+    }
+    #usb strong {
+      color: #035776;
+    }
+    section h2:first-child {
+      margin-top: 0;
+    }
+    footer {
+      color: #435d72;
+      font-size: 0.94rem;
+    }
+    @media print {
+      button {
+        display: none;
+      }
+      body {
+        background: white;
+      }
+      section {
+        break-inside: avoid;
+      }
+      .cards article {
+        color: #122b3d;
+        background: #f5f5f5;
+      }
+      .cards small,
+      .cards h2 {
+        color: #126675;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <span>BETTY &nbsp; / &nbsp; SYSTEM PLANNING</span><button id="reset" type="button">Reset</button>
+    </header>
+    <h1>Audio bandwidth</h1>
+    <p>
+      Plan one show with up to six mixers. Set the input count on each unit. The remaining FLEX sockets become
+      outputs.
+    </p>
+    <section>
+      <div class="row">
+        <label>Units<select id="units"></select></label>
+        <label>Master<select id="master"></select></label>
+        <label
+          >Sample rate<select id="rate">
+            <option>48</option>
+            <option selected>96</option>
+            <option>192</option></select
+          ><small>kHz · 192 is exploratory</small></label
+        >
+        <label
+          >Local USB profile<select id="profile">
+            <option value="direct">Direct patch</option>
+            <option value="fixed">12 in + 12 out</option>
+          </select></label
+        >
+      </div>
+      <div id="patches"></div>
+      <label><input id="extra" type="checkbox" />Include a stereo playback return to each Main bus</label>
+      <small
+        >MAIN L/R are always present. Select this only to budget two additional computer streams per unit. The
+        USB figures exclude them.</small
+      >
+    </section>
+    <div aria-live="polite">
+      <h2>NETWORK &nbsp; / &nbsp; BETTY Virtual Soundcard</h2>
+      <div class="cards">
+        <article>
+          <h2>Record to PC</h2>
+          <strong id="rec"></strong>
+          <div id="up"></div>
+          <meter aria-label="Record share of Gigabit" max="100" id="um"></meter><small id="upPct"></small>
+        </article>
+        <article>
+          <h2>Play from PC</h2>
+          <strong id="play"></strong>
+          <div id="down"></div>
+          <meter aria-label="Playback share of Gigabit" max="100" id="dm"></meter><small id="downPct"></small>
+        </article>
+        <article>
+          <h2>FLEX sockets</h2>
+          <strong id="total"></strong>
+          <div id="links"></div>
+          <small id="hops"></small>
+        </article>
+      </div>
+      <section id="usb">
+        <h2 id="usbtitle"></h2>
+        <strong id="local"></strong>
+        <p id="bytes"></p>
+        <div class="help" id="policy"></div>
+      </section>
+    </div>
+    <footer>
+      <p>
+        24-bit audio in 32-bit slots. Per direction, multiply channels by sample rate in Hz and 32 bits.
+        Gigabit Ethernet has a separate nominal 1,000 Mbit/s budget each way. USB figures sum both directions
+        and show average payload per 125 µs before overhead.
+      </p>
+      <p>
+        These calculations exclude headers, timing, service traffic, additional virtual channels and clock
+        margin. They do not establish sustainable load, latency or host compatibility. All changes stay in
+        this browser.
+      </p>
+    </footer>
+  </main>
+  <script>
+    const by = (id) => document.getElementById(id),
+      ins = Array(6).fill(6);
+    const count = () => +by('units').value;
+    function options(s, n, label, first = 1) {
+      s.replaceChildren();
+      for (let i = first; i <= n; i++) s.add(new Option(label(i), i));
+    }
+    function patch() {
+      const m = +by('master').value - 1;
+      by('patches').replaceChildren();
+      for (let i = 0; i < count(); i++) {
+        const card = document.createElement('label'),
+          sel = document.createElement('select'),
+          info = document.createElement('small');
+        if (i === m) card.className = 'master';
+        card.append('M' + (i + 1) + (i === m ? ' · Master' : ''), sel, info);
+        sel.setAttribute('aria-label', 'M' + (i + 1) + ' FLEX inputs');
+        options(sel, 12, (n) => n + ' in', 0);
+        sel.value = ins[i];
+        info.textContent = 12 - ins[i] + ' out';
+        sel.onchange = () => {
+          ins[i] = +sel.value;
+          info.textContent = 12 - ins[i] + ' out';
+          compute();
+        };
+        by('patches').append(card);
+      }
+      compute();
+    }
+    function compute() {
+      const n = count(),
+        m = +by('master').value,
+        f = +by('rate').value,
+        bits = (f * 32) / 1000;
+      const up = ins.slice(0, n).reduce((a, b) => a + b, 0),
+        down = n * (by('extra').checked ? 14 : 12) - up;
+      const text = (id, v) => (by(id).textContent = v);
+      for (const [id, ch, num, meter] of [
+        ['up', up, 'rec', 'um'],
+        ['down', down, 'play', 'dm'],
+      ]) {
+        const mb = ch * bits;
+        text(num, ch + (ch === 1 ? ' channel' : ' channels'));
+        text(id, mb.toFixed(2) + ' Mbit/s');
+        text(id + 'Pct', (mb / 10).toFixed(1) + '% of this direction');
+        by(meter).value = mb / 10;
+      }
+      text('total', 12 * n);
+      text('links', n === 1 ? 'Standalone' : n - 1 + ' LINK cable' + (n === 2 ? '' : 's'));
+      text('hops', 'Longest route to master · ' + Math.max(m - 1, n - m) + ' hops');
+      const full = by('profile').value === 'fixed',
+        a = full ? 12 : ins[m - 1],
+        b = full ? 12 : 12 - a;
+      text('usbtitle', 'USB-C  /  M' + m + ' local audio only');
+      text(
+        'local',
+        a + ' capture + ' + b + ' playback channels · ' + ((a + b) * bits).toFixed(3) + ' Mbit/s total',
+      );
+      text(
+        'bytes',
+        'Average per microframe · ' + (a * f) / 2 + ' bytes to PC, ' + (b * f) / 2 + ' bytes from PC.',
+      );
+      text(
+        'policy',
+        (n > 1 ? 'USB audio is disabled on secondary units. ' : '') +
+          (full
+            ? 'Unused virtual channels stay silent or unassigned. Each socket has one physical direction.'
+            : 'Only this unit’s FLEX patch contributes to USB.'),
+      );
+    }
+    function units() {
+      const m = +by('master').value || 1;
+      options(by('master'), count(), (i) => 'M' + i);
+      by('master').value = Math.min(count(), m);
+      patch();
+    }
+    function reset() {
+      ins.fill(6);
+      options(by('units'), 6, String);
+      by('units').value = 6;
+      by('rate').value = 96;
+      by('profile').value = 'direct';
+      by('extra').checked = false;
+      by('master').replaceChildren();
+      units();
+    }
+    by('units').onchange = units;
+    by('master').onchange = patch;
+    for (const i of ['rate', 'profile', 'extra']) by(i).onchange = compute;
+    by('reset').onclick = reset;
+    reset();
+  </script>
+</html>

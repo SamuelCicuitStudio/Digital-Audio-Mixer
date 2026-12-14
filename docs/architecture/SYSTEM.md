@@ -1,46 +1,36 @@
-# System architecture — proposed v0.4
+# System architecture · BETTY
 
-**Proposed architecture.** Start at the [panel and equipment drawings](PRODUCT-CONCEPT.md), then follow the [internal signal diagram](../../PROJECT.md#3-architectural-concept) and [power distribution](PRODUCT-CONCEPT.md#where-the-power-goes). The [requirements](../REQUIREMENTS.md) track acceptance criteria.
+[Product concept](PRODUCT-CONCEPT.md) · [Block diagram](../../PROJECT.md#3-architectural-concept) · [Requirements](../REQUIREMENTS.md) · [Timing budget](LATENCY-BUDGET.md)
 
-| Block | Responsibility | Candidate interface | Critical constraint |
-|---|---|---|---|
-| [Socket direction](PRODUCT-CONCEPT.md#assign-a-socket) | Twelve NCJ6FA-H sockets. Apply IN or OUT to either XLR or TRS. One active path per position. Mute and isolate before changing role. | App request with local confirmation of state | No simultaneous input and drive. Inhibit phantom on output. Preserve unrelated channels. |
-| Analog inputs | Balanced protection, phantom, low-noise programmable gain, ADC | Audio TDM/I2S, SPI/I2C control | Noise, headroom, group delay, fault protection |
-| Audio engine | Sample-stream processing, routing, mixing, meters, independent monitor and USB taps | Parallel serial audio, register bus, FIFOs | Fixed frame deadlines; local path never waits for external services |
-| Analog outputs | Assigned line sends for wired band monitors and other destinations, separate Main L/R, DAC, reconstruction, balanced drivers and startup/shutdown mute | TDM/I2S | Low group delay, output levels, pop suppression |
-| [USB audio](../decisions/ADR-004.md) | One USB-C peripheral for PC or phone audio, USB 3.0 duplex streams, stereo fallback and clock feedback | GPIF/parallel, PCIe or other validated link | ASIO support, sustained throughput, independent buffering |
-| [USB power delivery](../decisions/ADR-004.md#role-changes) | Charge a compatible host or load from a dedicated 5 V converter | TPS25751D candidate, CC1/CC2, I²C supervisor, orientation control for the HD3SS3212 switch | Block reverse power. Keep audio independent of charge approval and isolate VBUS faults from the live engine. |
-| Network/application | Wired Ethernet or Wi-Fi hotspot for control, metering, Main L/R playback and optional cue control, optional storage | SPI or MMIO for control; TDM or DMA for audio | Offline operation, permissions, reconnect, no live-path backpressure |
-| [Empty slot on every motherboard](WIRELESS-MONITORING.md#motherboard-reservation) | Reserve space and power for one removable TX card | Stereo I²S from the FPGA plus clock, configuration and supervision | With no card, boot and operate the full standard mixer. Power off for card changes. |
-| [Optional FLEX Monitor](visuals/22-radio.svg) | Route one selected stereo feed to an engineer’s RX across up to six linked modules | FPGA matrix to the fitted card and dedicated antenna | Audio bypasses Linux, Bluetooth and phone playback. Preserve the wired paths through RF faults. |
-| [Linked mixers](LINKED-MIXERS.md) | Synchronized audio from multiple boxes, shared controls and one channel map for PC audio | Dedicated LINK A and LINK B, timing and audio forwarding, group USB endpoint on master | Isolate local mixing from stalled clients, bound inter-box delay and preserve channel identity on failure |
-| Supervisor | Optional separate watchdog, rail sequencing, phantom and fault handling | GPIO, SPI, I2C | Safe failure and recovery without resetting live core unnecessarily |
-| Clock/power | Common local audio reference, independent external clock crossings and power/reset domains | MCLK, BCLK, FS, reset, rails | No avoidable ASRC in local path, safe clock/reset ordering |
+The FPGA owns the real-time audio path. A Linux processor provides discovery, configuration, scene management and the browser interface. The audio reference must remain stable when the web interface is busy or a computer disappears.
 
-The [previous exploded view](archive/06-input-exploded.svg) documents the retired six-input enclosure. See the [current external interfaces](PRODUCT-CONCEPT.md#front-panel) and [listening destinations](PRODUCT-CONCEPT.md#monitoring). The mixer jack and phone or PC monitor play Main L/R only. The front LEVEL control is local to the headphone amplifier. Only the optional kit supplies a private cue for the sound engineer. The app or a compatible surface selects it. Band mixes use wired AUX outputs and keep playing if the RF link fails. The [compact chassis plan](../decisions/ADR-008.md#depth-allocation) reserves 35 mm at the front, 50 mm in the centre and 45 mm at the rear. Detailed mounting and internal board layout remain open.
+## Subsystem boundaries
 
-## Direction control
+| Block | Inputs and outputs | Behaviour to prove |
+| --- | --- | --- |
+| FLEX analog front end | Twelve NCJ6FA-H sockets, digitally controlled gain, phantom, ADC and line output stages | One active direction and one plug per position. Mute and verify each change. Verify safe isolation with [custom cables](PRODUCT-CONCEPT.md#cables-for-the-ncj6fa-h). |
+| FPGA mixer | 24-bit samples, primary rate 96 kHz, proposed 32-bit transport slots | Fixed frame deadlines under the maximum agreed routing, processing, metering and I/O load. Target ≤250 µs local analog-to-analog. |
+| Output stages | FLEX line sends, fixed MAIN L/R XLRs and 6.35 mm stereo PHONES | Wired AUX for the band. PHONES follows Main. LEVEL changes only local headphone gain. |
+| USB device | USB 2.0 HS controller, endpoint FIFOs, USB-C data and service | Direct and fixed-slot UAC2 modes for one unit. On a chain, enable only local audio at the master. Keep service traffic outside the live path. |
+| USB power | Proposed TPS25751D, 5 V source path, CC and supervisor | Isolate charge failure and prevent reverse powering. Validate separately under [V22](../validation/TEST-PLAN.md#v22-usb-audio-and-charging). |
+| NETWORK | Shared Gigabit link, hardware queues and timing | Deliver audio and clock packets to the FPGA. Deliver management traffic to Linux. Verify priority and starvation limits. |
+| LINK A/B | Dedicated scheduled bidirectional audio and timing | Align samples from both sides of an interior master. Bound topology and control traffic. Preserve channel identity on failure. |
+| Linux and Wi-Fi | Browser control, persistent settings, authorised service, meter snapshots | Wi-Fi serves management only. Preserve validated state through reconnect. Do not send audio to wireless clients. |
+| Supervisor and power | Independent per-unit switched AC, conversion, reset and mute domains | Keep local audio independent of CPU, USB and PC resets. Log rail and clock faults. Fail muted on an invalid audio state. |
 
-For each module and socket number, store the requested direction separately from the actual active path. The starting patch uses six inputs and six sends. Both rows must support either role on either plug format. The cable inventory describes the intended patch. It cannot prove which device is connected. Protect the line driver against external phantom and conflicting sources. The two Main drivers and the PHONES mirror stay outside this assignment table.
+## Computer integration
 
-A proposed local controller applies muted changes, checks phantom discharge and isolation, then acknowledges the new role to the app. An interrupted or conflicting request keeps the affected position muted until reconciled. An ordinary loss of remote control must leave the established live patch running. Verify the [changeover sequence](../validation/TEST-PLAN.md#v18-socket-direction) before permitting live changes. Simultaneous converter counts, routing resources, switching implementation and tolerances remain open.
+![FPGA and Linux traffic separation](visuals/28-network.svg)
 
-## USB architecture alternatives
+The local [USB class device](../decisions/ADR-004.md) and [BETTY Virtual Soundcard](../decisions/ADR-010.md) have distinct drivers, channel profiles and buffering. A host can control a session with the same Ethernet cable used for the soundcard. It can also control a local USB session over Wi-Fi. Decide simultaneous playback arbitration before supporting concurrent audio hosts.
 
-All candidates must present one device port to a host computer. The current panel has no downstream USB connection. Test the mixer with the PC disconnected and the internal AC supply operating independently.
+## Clock and failure boundaries
 
-A: FPGA + dedicated SuperSpeed bridge + network CPU. Independent USB service and potential predictable transfers; substantial custom firmware/driver validation and additional PCB complexity.
+1. Preserve one authoritative audio sample counter per synchronised group. Specify oscillator, clock recovery and phase alignment before choosing a transport.
+2. Use bounded FIFOs at asynchronous boundaries. Define underrun, overrun, stale-sample and reconnect behaviour for each path. Never stall the FPGA waiting for a client.
+3. Apply validated commands at a known boundary. Report actual state to all clients. Leave an interrupted socket change muted. Reject commands that target an absent or inconsistent module.
+4. Measure each stage against the [latency budget](LATENCY-BUDGET.md) under simultaneous control, audio, service and charge activity.
 
-B: FPGA + Linux SoC with SuperSpeed device controller. Fewer chips, reuse Linux gadget stack; verify actual peripheral mode, endpoints, channel limits, driver behavior and scheduling under combined USB/network load.
+## Interfaces to define
 
-C: Integrated SoC FPGA or another proven USB audio platform. Assess programmable logic capacity, USB controller capabilities and IP/driver ecosystem; no assumption of compatibility.
-
-Keep the USB 3.0 peripheral path for the linked multichannel workload. Use USB 2.0 for compatible stereo hosts and cables. Test the [two audio profiles](../decisions/ADR-004.md#audio-profiles-and-drivers) independently.
-
-## Interface design rules (proposed)
-
-Use one authoritative audio sample counter/frame ID for local processing. Stage configuration and commit coherently at sample boundaries; smooth gain and filter changes where required. Define signed PCM representation, slot widths, channel mapping, clock ownership, timing, flow control, error flags and recovery for every interface. Capture FIFOs must discard or report overflow rather than block the live core; playback starvation must have a defined safe mute/ramp policy. Network audio and recording are separate from direct local processing. Never allow an external command to silently alter unrelated monitor buses.
-
-## Interface contracts to create later
-
-`AUDIO-TDM.md`, `FPGA-REGISTER-MAP.md`, `USB-AUDIO.md`, `NETWORK-CONTROL.md`, [FLEX Monitor interface](WIRELESS-MONITORING.md#motherboard-reservation), `CLOCK-RESET-POWER.md`, `BOARD-INTERCONNECT.md`. Each should include version, owner, electrical/timing/protocol requirements, error behavior and associated tests. Create them when research is sufficient; do not fabricate register definitions now.
+Document converter framing and TDM timing, FPGA registers and fixed-point formats, clock and reset domains, board interconnects, USB descriptors and feedback, network packet and time formats, LINK slots, discovery, scene migration and driver compatibility. Each specification needs version, owner, timing and failure rules, plus linked verification evidence.

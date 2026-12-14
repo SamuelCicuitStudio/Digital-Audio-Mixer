@@ -174,7 +174,7 @@ const arrow = (x, y, u, v, c = sea, both = false, sw = 4) => {
   return path('M' + x + ' ' + y + 'L' + u + ' ' + v, c, sw) + end(u, v, t) + (both ? end(x, y, t + 180) : '');
 };
 
-// All housing dimensions use four units per mm, including the receiver.
+// All housing dimensions use four units per mm, including the control strip.
 // One set of connector centres drives the views, plug study and patch cords.
 const mm = (n) => +(n * 4).toFixed(4);
 const W = mm(body.width),
@@ -217,9 +217,6 @@ const sockets = analog
     ),
   )
   .join('');
-const violet = '#cfafff',
-  hotspotInk = '#6945a2',
-  monitorInk = '#915000';
 const wings = (frontView) =>
   [-mm(grips.offset), W + mm(grips.offset)]
     .map((x) =>
@@ -238,16 +235,14 @@ const wings = (frontView) =>
       ),
     )
     .join('');
-const makeFront = (fitted) =>
+const front =
   casework(W, H) +
   overlay('front') +
   sockets +
   frontFeatures
     .map(({ shape, x, y, name }) => {
-      const tx = shape === 'blank' && fitted;
       const art = {
         antenna: use('antenna'),
-        blank: use(tx ? 'antenna' : 'blank', 0, 0, 1, tx ? 'data-kit="RF TX"' : ''),
         jack:
           use('bolt', -39.6, -39.6) +
           use('bolt', 39.6, 39.6) +
@@ -264,7 +259,7 @@ const makeFront = (fitted) =>
       return g(mm(x), mm(y), art[shape], 1, 'data-front="' + name + '"');
     })
     .join('');
-const front = makeFront(false);
+
 const rearX = Object.fromEntries(rearFeatures.map((p) => [p.name, mm(p.x)])),
   rearY = mm(rearFeatures.find((p) => p.name === 'LINK A').y);
 const rear =
@@ -273,27 +268,6 @@ const rear =
   rearFeatures
     .map(({ shape, x, y, name }) => use(shape, mm(x), mm(y), 1, 'data-port="' + name + '"'))
     .join('');
-// Removable antennas appear on the two radio comparison views.
-const whip = (name, angle, color) =>
-  g(
-    mm(name === 'RF TX' ? 225.5 : 210.5),
-    mm(10.5),
-    '<g transform="rotate(' +
-      angle +
-      ')">' +
-      rect(-14, -315, 28, 280, paint('edge'), 14, 'stroke="#0a1015" stroke-width="2"') +
-      rect(-19, -124, 38, 116, paint('darkmetal'), 8, 'stroke="#0a1015" stroke-width="2"') +
-      rect(-19, -103, 38, 10, color, 2) +
-      repeat(4, (i) => rect(-19, -66 + 9 * i, 38, 4, '#111821', 1)) +
-      dot(0, 0, 25, paint('darkmetal'), '#0c1117', 3) +
-      dot(0, 0, 18, paint('inner'), color, 2) +
-      dot(0, 0, 9, paint('edge')) +
-      '</g>',
-    1,
-    'data-whip="' + name + '"',
-  );
-const standard = use('front') + whip('WI-FI', -12, violet);
-const equipped = makeFront(true) + whip('WI-FI', -12, violet) + whip('RF TX', 12, gold);
 const wall =
   rect(0, 0, D, H, paint('panel')) +
   rect(0, 0, D, mm(outerRadius), paint('edge')) +
@@ -318,7 +292,6 @@ const core =
     common +
     def('usb', usb) +
     def('antenna', antenna) +
-    def('blank', dot(0, 0, 22, paint('edge'), '#68727b', 2) + path('M-10 0h20', '#48535d', 3)) +
     def('combo', combo) +
     def('xlr', xlr) +
     def('front', front),
@@ -332,17 +305,17 @@ draw(
   'Betty   /   Stage patch and control',
   1500,
   816,
-  'Twelve software-assignable combo sockets and two male Main outputs. Wi-Fi, covered FLEX antenna position, Ethernet, USB-C and PHONES with a local level knob.',
+  'Twelve FLEX sockets, two fixed Main XLRs, one Wi-Fi antenna, NETWORK, USB-C and PHONES with LEVEL.',
   g(155, 159, use('grips') + use('front'), 1.25) +
     caption(
       647,
       'I/O 01–12    /    Choose input or output for each XLR or TRS socket in the app',
-      'Main L and R stay outputs. LEVEL changes only the volume of Main L/R in the 6.35 mm stereo PHONES jack.',
+      'The dedicated XLRs always carry Main L/R. LEVEL changes only the 6.35 mm stereo PHONES jack.',
     ) +
     note(
       62,
       743,
-      'Ethernet or Wi-Fi for control. USB-C for audio and charging a compatible host. The optional antenna replaces the FLEX cap.',
+      'NETWORK carries system audio and control. USB-C serves local audio and service. Wi-Fi carries control only.',
     ),
   faces,
 );
@@ -362,7 +335,7 @@ draw(
     note(
       62,
       743,
-      'The computer, control network and both antenna positions are on the front. Allow clearance for the rear plugs and leads.',
+      'NETWORK, USB-C and the Wi-Fi antenna are on the front. Allow clearance for the rear plugs and leads.',
     ),
   backs,
 );
@@ -404,85 +377,6 @@ draw(
     ),
   sides,
 );
-// Two faces share the same sleeve, controls, edge openings and clip.
-const shell = (w, h, r = 19) =>
-  rect(0, 0, w, h, paint('edge'), r) +
-  rect(2, 2, w - 4, h - 4, paint('panel'), r - 1, 'stroke="#737b82" stroke-width="1.6"');
-const wheel = (x, y, w) =>
-  rect(x, y, w, 66, '#080a0e', 6) +
-  rect(x + 1, y + 4, w - 2, 58, paint('edge'), 4) +
-  repeat(14, (i) => rect(x + 1, y + 6 + i * 4, w - 2, 1.5, i === 7 ? cyan : '#899096'));
-// FLEX Monitor RX target at four drawing units per mm, 40 × 50 × 18 including clip.
-const receiver = (advanced) =>
-  shell(160, 200, 15) +
-  rect(8, 8, 144, 184, '#171b21', 11, 'stroke="#30373e" stroke-width="1"') +
-  path('M21 19H139', cyan, 2) +
-  dot(24, 35, 4, cyan) +
-  label(34, 39, 'LINK', 10, white, 'start') +
-  label(124, 39, 'BAT', 10, white, 'end') +
-  dot(134, 35, 4, green) +
-  (advanced
-    ? rect(19, 49, 122, 56, '#04090f', 7, 'stroke="#343842" stroke-width="2"') +
-      label(80, 76, 'IN 04', 24, cyan) +
-      label(80, 95, 'VOCAL', 12)
-    : label(80, 76, 'FLEX', 21) + label(80, 94, 'MONITOR RX', 10, cyan)) +
-  rect(18, 114, 53, 29, paint('darkmetal'), 7) +
-  rect(89, 114, 53, 29, paint('darkmetal'), 7) +
-  path('M39 128L50 122V134Z', white, 1.5, white) +
-  path('M121 128L110 122V134Z', white, 1.5, white) +
-  rect(18, 151, 75, 30, paint('darkmetal'), 7) +
-  label(56, 171, 'MUTE', 12) +
-  rect(100, 151, 42, 30, paint('darkmetal'), 7) +
-  label(121, 170, 'PAIR', 10) +
-  wheel(148, 52, 12);
-const clip =
-  shell(160, 200, 15) +
-  rect(20, 17, 120, 13, '#0d1116', 6) +
-  rect(43, 43, 74, 137, '#050608', 12) +
-  rect(47, 37, 66, 137, paint('edge'), 12) +
-  rect(50, 41, 60, 128, paint('darkmetal'), 10) +
-  rect(55, 46, 50, 19, '#14181d', 5) +
-  path('M57 154H103', '#88919a', 2);
-const rxSide =
-  shell(60, 200, 13) +
-  wheel(12, 52, 36) +
-  rect(20, 131, 20, 39, paint('darkmetal'), 8, 'stroke="#697178" stroke-width="1.5"') +
-  path('M30 141v7M26 145a6 6 0 1 0 8 0', white, 1.6) +
-  path('M58 46h7q5 0 5 9v94l-5 15', '#646b73', 4);
-const rxTop =
-  shell(160, 60, 13) +
-  dot(47, 30, 15, paint('alloy')) +
-  dot(47, 30, 9, '#090c10') +
-  label(105, 34, '3.5 mm', 13);
-const rxBottom = shell(160, 60, 13) + use('usb', 80, 30, 0.82);
-const rx =
-  paints +
-  def('usb', usb) +
-  def('mini', receiver(false)) +
-  def('pro', receiver(true)) +
-  def('clip', clip) +
-  def('rxSide', rxSide) +
-  def('rxTop', rxTop) +
-  def('rxBottom', rxBottom);
-const combined = all + rx.slice((paints + def('usb', usb)).length);
-draw(
-  8,
-  'receivers',
-  'FLEX Monitor RX   /   Two face options',
-  1500,
-  1090,
-  'Screen-free and OLED options for the sound engineer’s receiver. Both have link and battery indicators, range arrows, pairing, mute, a volume wheel and power.',
-  use('mini', 106, 191, 3.25) +
-    use('pro', 855, 191, 3.25) +
-    ink(105, 928, 'Minimal   /   Screen-free', 31) +
-    note(105, 978, 'Pair the pack with TX. The arrows', 22) +
-    note(105, 1012, 'step through wireless ranges.', 22) +
-    ink(854, 928, 'Advanced   /   Optional OLED', 31) +
-    note(854, 978, 'Read the app’s source on the screen.', 22) +
-    note(854, 1012, 'Use the arrows to review the radio range.', 22),
-  rx,
-);
-
 const detail = (x, y, t, a, b) => ink(x, y, t, 24, sea) + ink(x, y + 41, a, 24) + note(x, y + 78, b, 20);
 
 draw(
@@ -491,18 +385,18 @@ draw(
   'Which cable goes where?',
   1730,
   1180,
-  'Each NCJ6FA-H accepts XLR or TRS for the software-selected direction. The two male Main XLRs stay outputs. Rear services use separate ports.',
+  'Each NCJ6FA-H accepts XLR or TRS for the software-selected direction. The two male XLRs carry Main L/R. Rear services use separate ports.',
   ink(62, 154, 'FRONT    /    STAGE PATCH', 22, sea) +
     use('front', 60, 190, 1.14) +
     detail(1190, 212, 'INPUT', 'XLR or 6.35 mm TRS', '48 V only for a compatible XLR mic.') +
     detail(1190, 344, 'OUTPUT', 'Balanced XLR or TRS send', 'Custom XLR lead with a male mixer end.') +
-    detail(1190, 476, 'FIXED', 'Main L and R on male XLR', '6.35 mm stereo PHONES follows Main L/R.') +
+    detail(1190, 476, 'FIXED PAIR', 'Main L and R on male XLR', '6.35 mm stereo PHONES follows Main L/R.') +
     rule(610, 1730) +
     ink(62, 672, 'REAR    /    EQUIPMENT', 22, sea) +
     use('rear', 60, 709, 1.14) +
     detail(1190, 729, 'POWER', 'IEC C14 and plastic rocker', 'One mains lead per mixer.') +
-    detail(1190, 859, 'LINK A AND B', 'Mixer expansion only', 'Ethernet control is on the front.') +
-    detail(1190, 989, 'FRONT CONTROL', 'Wi-Fi, Ethernet and USB-C', 'FLEX is capped without the kit.') +
+    detail(1190, 859, 'LINK A AND B', 'Mixer expansion only', 'Use NETWORK for computer audio.') +
+    detail(1190, 989, 'FRONT CONTROL', 'Wi-Fi, NETWORK and USB-C', 'Wi-Fi carries control only.') +
     note(
       60,
       1137,
@@ -541,7 +435,7 @@ draw(
       799,
       896,
       'XLR SHELLS IN THIS STUDY',
-      '19 mm on I/O   ·   19.2 mm on mains',
+      '19 mm on I/O   ·   19.2 mm on Main L/R',
       '9 mm between adjacent combo plug shells.',
     ) +
     detail(
@@ -553,83 +447,6 @@ draw(
     ),
   all,
 );
-draw(
-  9,
-  'receiver-views',
-  'FLEX Monitor RX   /   Controls and clip',
-  1500,
-  970,
-  'Advanced front, rear clothing clip, right edge with volume and power, headphone outlet on top and charging below.',
-  use('pro', 56, 194, 2.25) +
-    use('clip', 484, 194, 2.25) +
-    use('rxSide', 910, 194, 2.25) +
-    use('rxTop', 1136, 235, 1.7) +
-    use('rxBottom', 1136, 497, 1.7) +
-    label(236, 728, 'FRONT', 21, sea) +
-    label(664, 728, 'REAR   /   CLIP', 21, sea) +
-    label(977, 728, 'RIGHT', 21, sea) +
-    label(1272, 207, 'TOP', 20, sea) +
-    label(1272, 369, 'Stereo headphones', 21, dark) +
-    label(1272, 472, 'BASE', 20, sea) +
-    label(1272, 631, 'USB-C charging', 21, dark) +
-    rule(775) +
-    caption(
-      845,
-      'Roll the wheel for volume. Press the lower side button for power.',
-      'PAIR links the receiver. The arrows select the radio range. MUTE silences only these headphones.',
-    ),
-  rx,
-);
-draw(
-  10,
-  'receiver-dimensions',
-  'FLEX Monitor RX   /   Size targets',
-  1500,
-  905,
-  'Both concepts share a 40 mm wide by 50 mm tall body and target 18 mm including the closed clip. Weight target below 80 grams.',
-  use('pro', 140, 230, 2.5) +
-    dim(140, 202, 400, '40 mm') +
-    vertical(112, 230, 500, '50 mm') +
-    use('rxSide', 634, 230, 2.5) +
-    dim(634, 202, 180, '18 mm') +
-    dim(634, 794, 150, '15 mm') +
-    detail(878, 271, 'BODY   /   BOTH VERSIONS', '40 × 50 × 15 mm', 'Allow 3 mm more for the closed clip.') +
-    detail(
-      878,
-      445,
-      'WEIGHT TARGET',
-      'Below 80 g including clip',
-      'Include the rechargeable battery when weighing.',
-    ) +
-    detail(
-      878,
-      617,
-      'WEAR TEST',
-      'Check seated and standing use',
-      'Fit, mass and clamp travel remain unverified.',
-    ),
-  rx,
-);
-
-draw(
-  13,
-  'comparison',
-  'Product family   /   Same scale',
-  1650,
-  728,
-  '238 mm compact mixer alongside two optional 40 mm FLEX Monitor RX concepts.',
-  dim(62, 192, W * 1.08, '238 mm') +
-    dim(1157, 192, 160 * 1.08, '40 mm') +
-    dim(1395, 192, 160 * 1.08, '40 mm') +
-    use('front', 62, 224, 1.08) +
-    use('mini', 1157, 224 + (H - 200) * 1.08, 1.08) +
-    use('pro', 1395, 224 + (H - 200) * 1.08, 1.08) +
-    label(576, 620, 'MIXER   /   80 mm HIGH', 21, sea) +
-    label(1372, 620, 'RX OPTIONS   /   50 mm HIGH', 18, sea) +
-    note(64, 687, 'Proposed dimensions. The two rows of six share twelve roles. The Main pair is separate.'),
-  combined,
-);
-
 // A mask encodes one independent direction per physical position. A set bit is an input.
 const modes = [
   ['Starting patch', 0x03f],
@@ -648,7 +465,7 @@ draw(
   'One direction per socket',
   1650,
   1032,
-  'Six examples for the same twelve sockets. Green IN, blue OUT. Two additional Main sockets are fixed outputs.',
+  'Six examples for the same twelve sockets. Green IN, blue OUT. The two Main XLRs are fixed outputs.',
   ink(63, 171, 'EXAMPLE', 20, sea) +
     ink(343, 171, 'UPPER ROW', 20, sea) +
     ink(842, 171, 'LOWER ROW', 20, sea) +
@@ -682,11 +499,7 @@ draw(
       })
       .join('') +
     ink(63, 911, 'Select any numbered socket in the app. The rows only tell you where to plug in.', 25) +
-    note(
-      63,
-      962,
-      'I/O 01–12 share a total of twelve roles. Main L/R always stays available. The headphone jack mirrors Main L/R.',
-    ),
+    note(63, 962, 'Main L/R remains available for all 4,096 FLEX maps. PHONES follows the Main bus.'),
 );
 const ribbon = (d, c = '#0bafd7', w = 12) =>
   path(d, '#041324', w + 5) +
@@ -702,7 +515,7 @@ const trackColors = ['#25c3dc', '#25c3dc', '#6ecfa7', '#6ecfa7', '#ecac58', '#ec
 const daw =
   rect(0, 0, 496, 304, '#09131f', 10, 'stroke="url(#alloy)" stroke-width="5"') +
   rect(12, 14, 472, 276, '#142637', 4) +
-  label(27, 41, 'LIVE  /  USB', 15, white, 'start') +
+  label(27, 41, 'BETTY  /  NETWORK', 15, white, 'start') +
   label(459, 41, '01:03:12.00', 16, cyan, 'end') +
   dot(252, 36, 7, '#ff6f68') +
   path('M214 29L226 36L214 43Z', green, 1, green) +
@@ -748,7 +561,7 @@ const topo = (count, master, y) => {
           label(-68, 47, 'A', 17) +
           label(68, 47, 'B', 17) +
           (i < count - 1 ? arrow(90, 40, step - 90, 40, sea, true, 3) : '') +
-          (m ? arrow(0, -73, 0, -113, '#7550a0', true, 3) + label(0, -131, 'USB · PC', 21, '#7550a0') : ''),
+          (m ? arrow(0, -73, 0, -113, '#7550a0', true, 3) + label(0, -131, 'NETWORK', 21, '#7550a0') : ''),
         1,
         'data-node="' + (i + 1) + '" data-role="' + (m ? 'master' : 'linked') + '"',
       );
@@ -763,7 +576,7 @@ draw(
   'Daisy chain with the master at one end',
   1500,
   1020,
-  'Two and six identical mixers with the USB master at the first position. Each link carries bidirectional synchronized audio and control.',
+  'Two and six identical mixers with the network master at the first position. Each link carries synchronised audio and timing.',
   ink(62, 170, 'TWO MODULES', 21, sea) +
     topo(2, 1, 310) +
     rule(434) +
@@ -778,7 +591,7 @@ draw(
     note(
       62,
       910,
-      'Use one USB-C connection for the group. Leave the unused expansion ports at each end open.',
+      'Connect the PC to NETWORK on the master. Leave the unused expansion ports at each end open.',
     ) +
     note(62, 952, 'The engineer should see one set of channel names on the phone, tablet and computer.'),
 );
@@ -795,7 +608,7 @@ draw(
     ink(62, 498, 'SIX MODULES   /   MAXIMUM', 21, sea) +
     topo(6, 3, 653) +
     ink(62, 818, 'One coordinator, two branches', 28) +
-    note(62, 867, 'M3 receives from M2 on LINK A and M4 on LINK B. Use ETHERNET for wired control.') +
+    note(62, 867, 'M3 receives from M2 on LINK A and M4 on LINK B. NETWORK carries PC audio and control.') +
     note(62, 910, 'The longest route to M3 spans three links. An end-to-end route can still span five.') +
     note(62, 952, 'The chain has no return cable. Test discovery with the computer in either position.'),
 );
@@ -845,25 +658,6 @@ const tablet =
   label(405, 40, '04', 18, cyan, 'end') +
   g(25, 56, graph) +
   g(40, 179, faders(6, 63), 1.08);
-const phone =
-  rect(0, 0, 213, 376, '#060b12', 28, 'stroke="url(#alloy)" stroke-width="6"') +
-  rect(10, 11, 193, 355, '#122336', 22) +
-  rect(78, 18, 55, 6, '#030508', 3) +
-  label(26, 60, '04   Vocal', 23, white, 'start') +
-  rect(25, 79, 162, 6, '#182f43', 2) +
-  rect(25, 79, 123, 6, green, 2) +
-  label(24, 118, 'GAIN', 15, white, 'start') +
-  label(191, 118, '+24 dB', 16, cyan, 'end') +
-  label(24, 153, '48 V', 15, white, 'start') +
-  label(191, 153, 'ON', 16, '#ff7a84', 'end') +
-  label(24, 188, 'COMP', 15, white, 'start') +
-  label(191, 188, '3 : 1', 16, cyan, 'end') +
-  g(25, 204, graph, 0.425) +
-  rect(24, 268, 165, 40, '#0b7b95', 10) +
-  label(106, 294, 'MAIN L + R', 17) +
-  rect(26, 334, 161, 5, '#37455b', 2) +
-  rect(26, 334, 79, 5, cyan, 2) +
-  dot(105, 336, 8, white);
 const cans =
   path('M16 150V111a105 105 0 0 1 210 0v39', '#1a1c21', 19) +
   path('M16 145V111a105 105 0 0 1 210 0v34', '#818e95', 5) +
@@ -877,14 +671,6 @@ const cans =
         rect(i ? -33 : 61, 6, 10, 111, '#16191e', 5),
     ),
   );
-const mic =
-  rect(-24, -66, 48, 147, paint('edge'), 13) +
-  rect(-34, 56, 68, 79, paint('darkmetal'), 31, 'stroke="#161d25" stroke-width="3"') +
-  repeat(9, (i) => path('M-27 ' + (69 + i * 6) + 'h54', '#969da4', 1.8)) +
-  repeat(8, (i) => path('M' + (-24 + i * 7) + ' 67v52', '#7c848b', 1)) +
-  rect(-36, 90, 72, 9, '#1b242e', 4) +
-  rect(-25, 35, 50, 8, '#52616c') +
-  rect(-17, -93, 34, 55, paint('darkmetal'), 4);
 const pa =
   rect(0, 0, 128, 212, paint('panel'), 14) +
   rect(13, 15, 102, 59, '#07090b', 16) +
@@ -940,17 +726,17 @@ draw(
   1910,
   1630,
   'Six 2U positions, front and rear. Five dedicated expansion cables join B to the next A. M1 connects to a single PC.',
-  ink(115, 155, 'FRONT   /   72 ASSIGNABLE SOCKETS AND 12 MAINS', 21, sea) +
+  ink(115, 155, 'FRONT   /   72 FLEX SOCKETS AND 12 MAIN OUTPUTS', 21, sea) +
     ink(1028, 155, 'REAR   /   FIVE LINKS AND SIX AC INLETS', 21, sea) +
     stack +
     jumpers +
     g(1359, 1272, laptop, 0.77) +
     ribbon(
       'M' +
-        (276 + mm(210.5) * z) +
+        (276 + mm(217.5) * z) +
         ' ' +
-        (sy + mm(56) * z) +
-        'H959Q972 299 972 312V1512Q972 1531 991 1531H1327',
+        (sy + mm(34) * z) +
+        'H959Q972 257 972 270V1512Q972 1531 991 1531H1327',
       '#8e62ba',
       7,
     ) +
@@ -963,274 +749,197 @@ draw(
     ) +
     detail(112, 1448, 'REAR CABLES', 'LINK B → LINK A', 'Leave A1 and B6 free. Power each unit separately.') +
     ink(1022, 1327, 'M1   /   MASTER', 22, sea) +
-    ink(1022, 1373, 'USB-C 3.0 to PC', 26) +
+    ink(1022, 1373, 'NETWORK to PC', 26) +
     note(1022, 1422, 'One group in the DAW.', 20),
   all + def('plug', plug),
 );
-const cuePhone =
-  shell(270, 488, 32) +
-  rect(9, 10, 252, 468, '#102130', 25) +
-  rect(99, 20, 72, 7, '#090b0e', 3) +
-  label(25, 69, 'Private cue', 25, white, 'start') +
-  label(25, 105, 'ENGINEER RX', 17, cyan, 'start') +
-  ['IN 04   Vocal', 'AUX 02   Band', 'Main L + R', 'Personal 1']
-    .map(
-      (t, i) =>
-        rect(22, 130 + i * 57, 227, 49, i ? '#203649' : '#026782', 10) +
-        label(36, 162 + i * 57, t, 19, white, 'start') +
-        (i ? '' : path('M212 156l6 6 13 -16', green, 3)),
-    )
-    .join('') +
-  label(25, 393, 'Pre-fader', 18, white, 'start') +
-  label(244, 393, 'PFL', 17, cyan, 'end') +
-  rect(23, 416, 222, 37, '#253945', 7) +
-  label(134, 441, 'Edit channel', 17);
-const headset = (x, y, k) => g(x, y, cans, k);
-// The same stereo AUX example appears in the listening and show diagrams.
-const wiredIEM = (x, y, scale) =>
-  g(
-    x,
-    y,
-    rect(0, -52, 212, 104, paint('panel'), 12) +
-      rect(9, -43, 194, 86, '#172d3d', 7) +
-      label(105, -7, 'IEM AMP', 25) +
-      dot(37, 19, 5, green) +
-      dot(58, 19, 5, green) +
-      dot(145, 16, 20, paint('darkmetal'), '#738695', 2) +
-      path('M145 3v8', white, 3) +
-      rect(210, -7, 21, 14, dark, 4) +
-      path('M230 0h9q13 0 13 13v48q0 25 25 25H347q16 0 16 -16v-14', dark, 5) +
-      path('M363 56Q334 53 319 6M363 56Q392 53 407 6', dark, 4) +
-      [312, 414]
-        .map((x) =>
-          g(
-            x,
-            0,
-            path('M0 7C-42 -29 -3 -62 19 -32Q31 -14 8 3', dark, 4) +
-              dot(0, 0, 20, paint('darkmetal')) +
-              dot(0, 0, 10, sea),
-          ),
-        )
-        .join('') +
-      g(
-        515,
-        0,
-        dot(0, 0, 43, '#cfdfe6') +
-          dot(0, -6, 18, '#526876') +
-          path('M-31 29Q0 -6 31 29Q0 54 -31 29', 'none', 0, '#526876') +
-          dot(-17, -5, 5, sea) +
-          path('M-17 -8Q-29 -10 -22 16', dark, 3),
-      ),
-    scale,
-    'data-monitor="wired-band"',
-  );
-const monitorPair = (x, y, kind) =>
-  g(
-    x,
-    y,
-    use(kind) +
-      headset(302, 24, 0.9) +
-      ribbon('M47 0v-21q0 -10 11 -10h173q16 0 16 16v190q0 18 18 18h57', dark, 5) +
-      rect(42, -16, 10, 17, paint('darkmetal'), 3),
-  );
-draw(
-  17,
-  'listening',
-  'Monitoring   /   Main, engineer and band',
-  1600,
-  1600,
-  'The mixer jack, phone and computer monitor Main L/R. The optional FLEX Monitor kit serves only the sound engineer. The band hears wired AUX mixes through physical outputs.',
-  ink(61, 170, '01    /    MAIN L + R ONLY     ·     MIXER JACK, PHONE OR COMPUTER', 23, sea) +
-    use('front', 65, 248, 0.47) +
-    arrow(557, 324, 785, 324, sea) +
-    label(670, 298, 'Main L + R', 20, sea) +
-    label(670, 367, 'Wi-Fi or LAN', 19, muted) +
-    g(825, 197, phone, 0.72) +
-    label(1014, 337, 'OR', 20, muted) +
-    g(1090, 246, laptop, 0.46) +
-    headset(1415, 255, 0.52) +
-    ribbon('M1337 399H1375v-24h47', dark, 4) +
-    headset(656, 383, 0.34) +
-    ribbon('M904 468v16H666v-39', dark, 4) +
-    headset(544, 391, 0.34) +
-    ribbon('M475 368h46v83h32', dark, 4) +
-    note(
-      63,
-      542,
-      'PHONES and phone or PC playback follow Main L/R. LEVEL adjusts only the local jack. The receiver has its own cue.',
-    ) +
-    rule(590, 1600) +
-    ink(61, 657, '02    /    OPTIONAL FLEX MONITOR     ·     ENGINEER ONLY', 23, sea) +
-    g(73, 704, cuePhone, 0.68) +
-    arrow(278, 854, 456, 854, '#8655a3', true) +
-    label(367, 824, 'Select cue', 20, '#734085') +
-    label(367, 895, 'Control only', 18, muted) +
-    use('front', 488, 788, 0.405) +
-    arrow(916, 854, 1091, 854, sea) +
-    label(1000, 824, 'RF TX', 20, monitorInk) +
-    label(1000, 895, 'Wireless', 18, muted) +
-    g(1117, 757, monitorPair(0, 0, 'pro'), 0.81) +
-    note(
-      63,
-      1108,
-      'With the kit installed, select one stereo cue in the app or on a compatible surface. The TX card sends it directly to FLEX Monitor RX.',
-    ) +
-    rule(1155, 1600) +
-    ink(61, 1221, '03    /    LIVE BAND     ·     WIRED AUX OUTPUTS', 23, sea) +
-    use('front', 65, 1304, 0.47) +
-    label(659, 1332, 'I/O 09 + 10', 21, sea) +
-    path('M535 1362H791M535 1396H791', sea, 5) +
-    label(659, 1453, 'Stereo AUX', 20, muted) +
-    wiredIEM(790, 1379, 1.18) +
-    note(
-      63,
-      1548,
-      'Example for one musician. Two line outputs feed a wired in-ear amplifier. The band’s mix continues if the radio link drops.',
-    ),
-  combined,
-);
-
-const keys =
-  rect(0, 0, 222, 103, paint('panel'), 7) +
-  repeat(14, (i) => rect(7 + i * 15, 37, 14, 59, '#f0f3f6', 1)) +
-  [1, 2, 4, 5, 6, 8, 9, 11, 12, 13].map((i) => rect(2 + i * 15, 36, 10, 35, '#05080f', 1)).join('') +
-  repeat(6, (i) => dot(17 + i * 14, 20, 5, paint('alloy'))) +
-  rect(160, 12, 47, 14, '#38cce2', 3);
-const center = (x, y, s, c = dark, n = 22) => label(x, y, s, n, c);
+// Operating modes, with the same front panel and label artwork as the fit study.
+const lanes = [
+  ['USB-C', 'One box', 'Recording, playback and service', 'USB 2.0 High-Speed  ·  UAC2 target', '#225eab'],
+  [
+    'NETWORK',
+    'Whole group',
+    'Computer audio, discovery and control',
+    'Gigabit Ethernet  ·  Virtual Soundcard',
+    sea,
+  ],
+  ['LINK A / B', 'Next box', 'Synchronous audio in both directions', 'Rear connectors  ·  B to A', '#93511e'],
+  ['WI-FI', 'Remote control', 'Mixer settings and meters in a browser', 'No audio stream', '#6945a2'],
+];
 draw(
   18,
   'ecosystem',
-  'From stage to headphones',
-  1820,
-  1690,
-  'Standalone mixer with microphone and keyboard to stereo PA and a musician’s wired in-ears. Up to six linked mixers with USB computer, phone and tablet, Ethernet control and an optional wireless receiver for the sound engineer only.',
-  ink(60, 166, '01   /   STANDALONE SHOW', 22, sea) +
-    g(105, 369, '<g transform="rotate(180)">' + mic + '</g>', 0.84) +
-    g(196, 289, keys, 0.77) +
-    center(226, 496, 'Mic and keys') +
-    arrow(389, 342, 537, 342) +
-    center(465, 318, 'IN', sea, 19) +
-    use('front', 567, 238, 0.63) +
-    center(868, 496, 'One mixer') +
-    arrow(1200, 287, 1410, 287) +
-    center(1303, 262, 'MAIN L + R', sea, 19) +
-    g(1450, 162, pa, 0.72) +
-    g(1588, 162, pa, 0.72) +
-    center(1732, 260, 'PA') +
-    path('M1200 426H1390M1200 448H1390', sea, 4) +
-    center(1296, 399, 'I/O 09 + 10', sea, 19) +
-    wiredIEM(1390, 437, 0.65) +
-    center(1573, 536, 'Musician   /   wired in-ears', dark, 20) +
-    rule(568, 1820) +
-    ink(60, 629, '02   /   CONTROL AND RECORDING', 22, sea) +
-    g(80, 748, phone, 0.47) +
-    g(223, 738, tablet, 0.57) +
-    g(251, 695, wifi, 0.62) +
-    center(279, 991, 'Phone and tablet') +
-    arrow(495, 828, 617, 828, '#805398', true) +
-    center(555, 793, 'Wi-Fi', muted, 20) +
-    use('front', 661, 724, 0.62) +
-    center(960, 968, 'Master   /   front panel') +
-    g(1349, 681, laptop, 0.69) +
-    ribbon(
-      'M' + (661 + mm(210.5) * 0.62) + ' ' + (724 + mm(56) * 0.62) + 'H1289Q1305 863 1305 879V908H1324',
-      '#875dba',
-      6,
-    ) +
-    center(1532, 970, 'USB 3.0   /   One DAW device') +
-    ink(63, 1103, 'Control and monitoring', 25) +
-    ink(63, 1155, 'WI-FI   /   Hotspot', 22, hotspotInk) +
-    note(63, 1194, 'Connect the app to control the mixer.', 20) +
-    ink(63, 1268, 'Optional FLEX Monitor TX', 22, monitorInk) +
-    note(63, 1306, 'Add a card and antenna for one stereo cue.', 20) +
-    ink(688, 1103, 'One mixer or a chain of up to six', 25) +
-    repeat(
-      6,
-      (i) =>
-        use('front', 690 + i * 175, 1147, 0.158) +
-        (i === 5 ? '' : path('M' + (842 + i * 175) + ' 1174h23', sea, 4)) +
-        center(766 + i * 175, 1239, 'M' + (i + 1), i ? muted : sea, 18),
-    ) +
-    note(689, 1306, 'Five B-to-A jumpers. Use the green Ethernet jack for wired control.', 21) +
-    rule(1405, 1820) +
-    ink(60, 1461, '03   /   MONITORING', 21, sea) +
-    ink(60, 1535, 'Main L + R only', 25) +
-    note(60, 1576, 'Mixer jack, phone and PC.', 21) +
-    note(60, 1611, 'Unaffected by cue selection.', 21) +
-    g(500, 1494, monitorPair(0, 0, 'pro'), 0.56) +
-    center(945, 1541, 'Sound engineer', dark, 21) +
-    center(945, 1576, 'Private cue', muted, 19) +
-    center(945, 1609, 'Optional RX', monitorInk, 18) +
-    path('M1130 1544H1175M1130 1562H1175', sea, 4) +
-    wiredIEM(1175, 1553, 0.64) +
-    center(1652, 1541, 'Live band', dark, 21) +
-    center(1652, 1576, 'AUX mix', muted, 19) +
-    center(1652, 1609, 'Wired', sea, 18),
-  combined,
+  'BETTY   /   Four ways to connect',
+  1600,
+  1120,
+  'USB-C serves one mixer. The master shares Gigabit Ethernet for computer audio and control. LINK carries inter-unit sound and timing. Wi-Fi serves control.',
+  g(118, 205, use('grips') + use('front'), 0.83) +
+    g(1090, 163, tablet, 0.83) +
+    g(1008, 336, wifi, 1.16) +
+    label(1266, 498, 'Browser control', 24, dark) +
+    lanes
+      .map(([port, scope, action, protocol, color], i) =>
+        g(
+          62,
+          565 + 128 * i,
+          rect(0, 0, 1476, 108, white, 10) +
+            rect(0, 0, 10, 108, color, 4) +
+            ink(38, 65, port, 27, color) +
+            ink(338, 65, scope, 26) +
+            ink(710, 45, action, 25) +
+            note(710, 82, protocol, 21),
+        ),
+      )
+      .join(''),
+  faces,
 );
 draw(
-  22,
-  'radio',
-  'Optional FLEX Monitor   /   One stereo cue',
-  1600,
-  1320,
-  'With the optional card fitted, the engineer selects a private feed on a phone. FLEX Monitor TX sends it to the belt receiver for listening on wired headphones.',
-  ink(70, 168, '01   /   CHOOSE THE FEED', 22, hotspotInk) +
-    ink(668, 168, '02   /   MIXER', 22, sea) +
-    ink(1197, 168, '03   /   LISTEN', 22, monitorInk) +
-    g(81, 246, cuePhone, 0.81) +
-    g(429, 379, equipped, 0.78) +
-    use('pro', 1298, 316, 1.45) +
-    arrow(316, 502, 409, 502, hotspotInk, true, 4) +
-    label(362, 474, 'Wi-Fi', 20, hotspotInk) +
-    arrow(1192, 502, 1280, 502, monitorInk, false, 4) +
-    label(1236, 474, 'RF', 20, monitorInk) +
-    ink(64, 721, 'App on phone or tablet', 25) +
-    note(64, 763, 'Choose IN 04 for Engineer RX.', 21) +
-    note(64, 800, 'The phone still hears Main L/R.', 21) +
-    ink(578, 721, 'With FLEX Monitor TX', 25) +
-    note(578, 763, 'The hotspot receives the selection.', 21) +
-    note(578, 800, 'RF TX sends the audio to the pack.', 21) +
-    ink(1101, 721, 'FLEX Monitor RX', 25) +
-    note(1101, 763, 'Match the transmitter range.', 21) +
-    note(1101, 800, 'Adjust volume or mute locally.', 21) +
-    rule(863, 1600) +
-    ink(64, 951, 'Engineer at the show', 28) +
-    note(64, 1004, 'Select the vocal on the phone. Its own playback stays on Main L/R.', 22) +
-    note(64, 1050, 'Listen through headphones plugged into the belt receiver.', 22) +
-    ink(64, 1150, 'Other controls', 24, sea) +
-    note(64, 1194, 'Choose the same cue over Ethernet or with a compatible surface.', 22) +
-    note(64, 1234, 'USB-C carries audio and can charge a compatible host.', 22) +
-    // Pictogram of the operator, with separate phone control and headphone lead.
-    g(
-      1185,
-      973,
-      dot(0, 103, 189, '#deeaef') +
-        path('M-116 271L-105 132Q-102 87 -40 74H39Q92 78 105 141L112 271Z', 'none', 0, '#314e64') +
-        rect(-25, 38, 52, 56, '#a37358', 12) +
-        dot(0, 7, 60, '#c89069') +
-        path('M-57 -2Q-72 -57 -8 -59Q52 -67 59 -6L27 -34Q-9 -12 -57 -2Z', 'none', 0, dark) +
-        path('M-68 12C-83 -103 83 -103 68 12', dark, 11) +
-        [-1, 1]
-          .map((s) => rect(s * 62 - 13, -12, 26, 53, dark, 10) + path('M' + s * 64 + ' 0v22', gold, 4))
-          .join('') +
-        path('M-88 125L-124 218L-168 169', '#314e64', 45) +
-        dot(-165, 165, 20, '#c89069') +
-        g(-222, 92, cuePhone, 0.25) +
-        path('M74 131L51 223L-122 168', '#243d52', 38) +
-        path('M-123 168L-158 147', '#c89069', 15) +
-        rect(-117, 252, 230, 23, dark, 7) +
-        path('M62 35Q127 106 93 202', dark, 8) +
-        path('M62 35Q127 106 93 202', gold, 3) +
-        use('mini', 70, 202, 0.48),
-    ) +
-    ink(1390, 992, 'Headphones', 19) +
-    path('M1371 986H1264', monitorInk, 2) +
-    ink(1390, 1232, 'Belt RX', 19) +
-    path('M1371 1226H1342', monitorInk, 2),
-  combined,
+  17,
+  'listening',
+  'Listening on stage   /   Wired audio',
+  1560,
+  970,
+  'The engineer uses PHONES for Main L/R. The band gets AUX mixes on wired sends. Wi-Fi allows control only.',
+  g(397, 184, use('grips') + use('front'), 0.8) +
+    g(118, 213, cans, 0.72) +
+    g(1297, 187, pa, 0.8) +
+    rule(514, 1560) +
+    [
+      [
+        66,
+        '01   /   ENGINEER',
+        'PHONES',
+        '6.35 mm stereo TRS',
+        'Main L/R on the local jack.',
+        'LEVEL changes this jack only.',
+      ],
+      [
+        568,
+        '02   /   BAND',
+        'AUX sends',
+        'FLEX sockets in OUT mode',
+        'Feed powered wedges or wired',
+        'in-ear amplifiers with line audio.',
+      ],
+      [
+        1060,
+        '03   /   PA',
+        'Main L/R',
+        'Dedicated male XLRs',
+        'The stereo PA feed stays',
+        'available in every patch.',
+      ],
+    ]
+      .map(([x, role, port, cable, a, b]) =>
+        g(
+          x,
+          600,
+          ink(0, 0, role, 21, sea) +
+            ink(0, 59, port, 34) +
+            note(0, 106, cable, 22) +
+            note(0, 163, a) +
+            note(0, 198, b),
+        ),
+      )
+      .join('') +
+    ink(66, 903, 'Phones and tablets control the mix over Wi-Fi. All stage listening stays wired.', 24, sea),
+  faces,
 );
-
+const profiles = [1, 2, 3, 4, 5, 6];
+draw(
+  25,
+  'scale',
+  'One to six units   /   Direct channel map',
+  1580,
+  1020,
+  'Six inputs and six outputs per unit at 96 kHz, 32-bit slots, excluding separate Main streams. Bandwidth is per direction.',
+  note(
+    64,
+    166,
+    'Starting patch   ·   Six inputs and six outputs on each unit   ·   96 kHz   ·   32-bit transport slots',
+    25,
+  ) +
+    ['Units', 'FLEX sockets', 'Record', 'Play back', 'Mbit/s each way']
+      .map((t, i) => ink([80, 294, 594, 846, 1125][i], 255, t, 23, sea))
+      .join('') +
+    profiles
+      .map((n) =>
+        g(
+          60,
+          290 + (n - 1) * 96,
+          rect(0, 0, 1460, 82, n === 6 ? dark : white, 8) +
+            [n, 12 * n, 6 * n, 6 * n, ((6 * n * 96 * 32) / 1000).toFixed(2)]
+              .map((v, i) => ink([20, 234, 534, 786, 1065][i], 52, String(v), 27, n === 6 ? white : dark))
+              .join('') +
+            rect(1210, 34, 35 * n, 14, n === 6 ? cyan : sea, 5),
+        ),
+      )
+      .join('') +
+    note(
+      64,
+      924,
+      'Fixed Main L/R sockets need no extra network channels when the mixer builds the Main mix.',
+      22,
+    ) +
+    note(
+      64,
+      967,
+      'Payload excludes protocol overhead. Recording and playback use separate full-duplex directions.',
+      22,
+    ),
+);
+draw(
+  28,
+  'network',
+  'Inside the master   /   One shared NETWORK port',
+  1610,
+  1020,
+  'One Gigabit link feeds a classifier. The FPGA handles timed packets. Linux serves control and configuration.',
+  g(76, 239, laptop, 0.66) +
+    ink(78, 554, 'Computer', 27) +
+    note(78, 596, 'BETTY Virtual Soundcard', 22) +
+    note(78, 632, 'Browser and discovery', 22) +
+    arrow(440, 375, 611, 375, sea, true, 5) +
+    label(525, 342, '1 Gb/s', 21, sea) +
+    g(
+      620,
+      245,
+      rect(0, 0, 335, 265, dark, 14) +
+        label(167, 68, 'NETWORK', 25, cyan) +
+        label(167, 124, 'Packet classifier', 25) +
+        label(167, 165, 'or internal switch', 23) +
+        label(167, 220, 'Candidate', 20, cyan),
+    ) +
+    arrow(962, 318, 1092, 252, sea, true, 5) +
+    arrow(962, 449, 1092, 542, '#6945a2', true, 5) +
+    g(
+      1106,
+      148,
+      rect(0, 0, 445, 225, '#d6ede9', 12) +
+        ink(28, 53, 'FPGA', 29, sea) +
+        ink(28, 103, 'Audio and timing', 23) +
+        note(28, 149, 'Bounded queues and buffers', 21) +
+        note(28, 186, 'Local DSP and LINK A / B', 21),
+    ) +
+    g(
+      1106,
+      448,
+      rect(0, 0, 445, 225, '#e3e3f6', 12) +
+        ink(28, 53, 'Linux', 29, '#6945a2') +
+        ink(28, 103, 'Management', 23) +
+        note(28, 149, 'Control, meters and discovery', 21) +
+        note(28, 186, 'Configuration and updates', 21),
+    ) +
+    rule(744, 1610) +
+    ink(69, 813, 'Wi-Fi reaches management only. USB-C reaches local channels only.', 26, sea) +
+    note(
+      69,
+      874,
+      'Test the worst traffic burst with the user interface busy. Verify clock stability and uninterrupted local mixing.',
+    ) +
+    note(69, 925, 'The Ethernet audio protocol, clock scheme and host drivers are still under review.'),
+  faces,
+);
 const fullSize = (file, title, content, art) =>
   render(
     file,
@@ -1268,18 +977,21 @@ const paperSide = (y, side, frontOnRight) =>
   label(84 + D / 2, y + H - 35, frontOnRight ? 'FRONT →' : '← FRONT', 16, sea);
 fullSize(
   'print-sides',
-  '2   /   Sides and optional FLEX Monitor RX',
+
+  '2   /   Side profiles and front connections',
   paperSide(95, 'LEFT', true) +
     paperSide(448, 'RIGHT', false) +
-    use('mini', 708, 115) +
-    use('pro', 920, 115) +
-    use('clip', 708, 481) +
-    use('rxSide', 963, 481) +
-    ink(708, 411, 'MINIMAL', 15) +
-    ink(920, 411, 'ADVANCED', 15) +
-    ink(708, 764, 'CLIP', 15) +
-    ink(963, 764, 'SIDE', 15),
-  sides + rx.slice(paints.length),
+    ink(722, 147, 'FRONT', 20, sea) +
+    note(722, 197, 'USB-C  /  Local audio and service', 17) +
+    note(722, 239, 'NETWORK  /  Audio and control', 17) +
+    note(722, 281, 'Wi-Fi  /  Control only', 17) +
+    note(722, 323, 'PHONES  /  Main L and R', 17) +
+    ink(722, 499, 'REAR', 20, sea) +
+    note(722, 549, 'LINK B to LINK A on the next unit', 17) +
+    note(722, 591, 'One AC inlet per mixer', 17) +
+    note(722, 687, 'Allow room for plugs, airflow', 17) +
+    note(722, 717, 'and the antenna.', 17),
+  sides,
 );
 fullSize(
   'print-plan',
@@ -1317,15 +1029,14 @@ assert.equal((front.match(/data-port=/g) || []).length, 14);
 assert.equal((front.match(/href="#combo"/g) || []).length, 12);
 assert.equal((front.match(/href="#xlr"/g) || []).length, 2);
 assert.equal((front.match(/class="status-led"/g) || []).length, 0);
-assert.equal((front.match(/data-front=/g) || []).length, 6);
+assert.equal((front.match(/data-front=/g) || []).length, 5);
 assert.equal((rear.match(/data-port=/g) || []).length, 3);
-for (const id of ['usb', 'antenna', 'blank']) {
+for (const id of ['usb', 'antenna']) {
   assert.ok(front.includes('href="#' + id + '"') && !rear.includes('href="#' + id + '"'));
 }
 assert.ok(rear.includes('href="#ac"'));
-assert.ok(equipped.includes('RF TX') && !equipped.includes('href="#blank"'));
+assert.equal((front.match(/data-front="WI-FI"/g) || []).length, 1);
 assert.equal((rear.match(/href="#link"/g) || []).length, 2);
-assert.equal((equipped.match(/data-whip=/g) || []).length, 2);
 assert.equal((stack.match(/data-module=/g) || []).length, 6);
 assert.equal((jumpers.match(/data-cable=/g) || []).length, 5);
 
@@ -1365,89 +1076,6 @@ draw(
     note(70, 1020, 'Concept tray. Verify retention, cooling, weight and access before a live installation.'),
   faces,
 );
-const tuning = receiver(true).replace('>IN 04<', '>B<').replace('>VOCAL<', '>RANGE<');
-const arrowHint = (x, y, k) =>
-  g(x, y, rect(13, 109, 134, 39, 'none', 12, 'stroke="#50d9fc" stroke-width="3"'), k);
-draw(
-  24,
-  'range',
-  'Optional FLEX Monitor   /   Source and radio range',
-  1620,
-  1060,
-  'The sound engineer selects input four for the optional wireless receiver. Use the receiver arrows for a compatible regional range. The source stays on input four. The mixer headphone jack remains on the main mix.',
-  ink(68, 172, '01     /     APP', 22, sea) +
-    ink(577, 172, '02     /     RECEIVER', 22, sea) +
-    ink(1091, 172, '03     /     LISTEN', 22, sea) +
-    g(105, 212, cuePhone, 0.9) +
-    g(606, 220, tuning, 2.04) +
-    arrowHint(606, 220, 2.04) +
-    use('pro', 1136, 220, 2.04) +
-    arrow(402, 439, 538, 439, sea) +
-    arrow(943, 439, 1079, 439, sea) +
-    ink(69, 720, 'Select the source', 28) +
-    ink(578, 720, 'Match the range', 28) +
-    ink(1092, 720, 'Check the cue', 28) +
-    note(69, 768, 'Send IN 04 to Engineer RX.', 21) +
-    note(69, 803, 'Or use a compatible control surface.', 21) +
-    note(578, 768, 'Use the arrows for the same range', 21) +
-    note(578, 803, 'as the mixer’s monitor transmitter.', 21) +
-    note(1092, 768, 'When LINK returns, the screen shows', 21) +
-    note(1092, 803, 'the same vocal. Set volume locally.', 21) +
-    rect(62, 861, 1495, 130, dark, 13) +
-    label(95, 914, 'Mixer jack, phone and PC monitoring   /   Always Main L + R', 25, white, 'start') +
-    label(
-      95,
-      957,
-      'Range B is an example. Changing range can interrupt the engineer’s cue. The band’s wired AUX mixes continue.',
-      21,
-      cyan,
-      'start',
-    ),
-  rx,
-);
-
-const capacity = repeat(6, (i) => {
-  const n = i + 1;
-  return g(
-    0,
-    211 + 98 * i,
-    rect(56, 0, 1388, 86, white, 9) +
-      center(149, 53, String(n), dark, 28) +
-      repeat(n, (k) => rect(209 + k * 39, 24, 34, 39, sea, 3)) +
-      [12 * n, 6 * n, 6 * n, 2 * n, n - 1]
-        .map((value, k) =>
-          center(
-            [556, 742, 951, 1160, 1350][k],
-            52,
-            String(value),
-            k === 0 ? inColor : k === 4 ? dark : outColor,
-            28,
-          ),
-        )
-        .join(''),
-    1,
-    'data-size="' + n + '"',
-  );
-});
-draw(
-  25,
-  'scale',
-  'One to six modules   /   Physical capacity',
-  1500,
-  984,
-  'Six complete mixers provide 72 assignable sockets and 12 fixed Main outputs. Every module also has a stereo Main listening jack.',
-  ['MODULES', 'I/O POOL', 'IN AT 6/6', 'OUT AT 6/6', 'MAIN XLR', 'LINKS']
-    .map((title, i) => center([153, 556, 742, 951, 1160, 1350][i], 172, title, muted, 20))
-    .join('') +
-    capacity +
-    ink(62, 860, 'Each module adds 12 assignable sockets and two fixed Main outputs.', 26) +
-    note(
-      62,
-      908,
-      'The middle columns show the starting patch. Changing one input to an output trades one for the other.',
-    ),
-);
-
 const reserve = (p, c) => rect(p.left, p.top, p.right - p.left, p.bottom - p.top, c, 1);
 const facePlan =
   rect(0, 0, body.width, body.height, '#cbd5df', outerRadius) +
@@ -1467,7 +1095,7 @@ const facePlan =
         label(
           p.x,
           p.y + 0.95,
-          { 'MAIN PHONES': 'JACK', 'PHONES LEVEL': 'VOL', ETHERNET: 'ETH' }[p.name] || p.name,
+          { 'MAIN PHONES': 'JACK', 'PHONES LEVEL': 'VOL', NETWORK: 'NET' }[p.name] || p.name,
           2.85,
           white,
           'middle',
@@ -1521,152 +1149,6 @@ draw(
     rule(1190, 1600) +
     ink(66, 1252, 'Proposed fit only. Verify assembly and cooling before cutting panels.', 23),
   '',
-);
-
-// Concept illustrations only. Card size excludes retention hardware and the antenna.
-const txCard =
-  rect(0, 0, 280, 200, '#123f43', 11, 'stroke="#0d2a31" stroke-width="3"') +
-  rect(12, 9, 255, 6, '#46b49e', 3) +
-  [20, 260].map((x) => dot(x, 33, 7, '#eef3f6', '#accdca', 3)).join('') +
-  rect(25, 51, 205, 105, paint('edge'), 8, 'stroke="#859a9f" stroke-width="2"') +
-  label(127, 93, 'FLEX', 28, white) +
-  label(127, 126, 'MONITOR TX', 17, gold) +
-  dot(254, 77, 14, paint('brass')) +
-  dot(254, 77, 6, dark) +
-  path('M39 190H97M117 190H242', gold, 13) +
-  rect(100, 178, 14, 23, bg, 1);
-const bay = (installed) =>
-  rect(0, 0, 360, 266, '#d8e5e9', 16, 'stroke="#9ab4c0" stroke-width="2"') +
-  rect(40, 26, 280, 200, 'none', 9, 'stroke="#718a96" stroke-dasharray="9 8" stroke-width="2"') +
-  (installed ? g(40, 26, txCard) : label(180, 126, 'EMPTY', 22, muted)) +
-  rect(52, 212, 256, 31, paint('edge'), 4) +
-  path('M78 226h58M158 226h126', installed ? gold : '#788b97', 6) +
-  rect(141, 212, 12, 17, '#c6d3dc', 1);
-draw(
-  27,
-  'flex',
-  'Standard mixer and optional FLEX Monitor kit',
-  1740,
-  1430,
-  'Both mixers have the same motherboard slot. The standard unit has a covered antenna position. The kit requires one keyed FLEX Monitor TX card. The kit adds an antenna and one wearable FLEX Monitor RX.',
-  ink(64, 170, '01    /    STANDARD MIXER', 24, sea) +
-    ink(902, 170, '02    /    WITH FLEX MONITOR', 24, monitorInk) +
-    g(135, 362, use('grips') + standard, 0.66, 'data-version="standard"') +
-    g(967, 362, use('grips') + equipped, 0.66, 'data-version="kit"') +
-    ink(65, 650, 'Wi-Fi and Ethernet included', 27) +
-    note(65, 694, 'Main L/R on PHONES and network playback. FLEX is covered.', 22) +
-    ink(903, 650, 'One private stereo cue for the engineer', 27) +
-    note(903, 694, 'Only the fitted module needs a second antenna.', 22) +
-    rule(756, 1740) +
-    ink(65, 827, 'INSIDE THE MIXER    /    OPTIONAL TRANSMITTER AND SLOT', 24, sea) +
-    g(65, 902, bay(false), 0.86, 'data-slot="empty"') +
-    g(559, 874, txCard, 0.88) +
-    arrow(684, 1062, 684, 1092, monitorInk) +
-    rect(565, 1102, 236, 25, paint('edge'), 5) +
-    path('M584 1114h51M666 1114h111', gold, 5) +
-    rect(647, 1102, 10, 15, '#c6d3dc', 1) +
-    g(943, 902, bay(true), 0.86, 'data-slot="installed"') +
-    use('mini', 1439, 880, 1.24) +
-    center(220, 1191, 'Empty slot', dark, 25) +
-    center(682, 1191, 'Align the keyed edge', dark, 25) +
-    center(1098, 1191, 'FLEX Monitor TX', dark, 25) +
-    center(1537, 1191, 'FLEX Monitor RX', dark, 25) +
-    center(220, 1231, 'Standard motherboard', muted, 19) +
-    center(682, 1231, '35 × 25 mm card target', muted, 19) +
-    center(1098, 1231, 'Fit the kit antenna', muted, 19) +
-    center(1537, 1231, '40 × 50 × 18 mm target', muted, 19) +
-    rule(1281, 1740) +
-    note(
-      65,
-      1347,
-      'Kit contents include the TX card, external antenna, stereo receiver, belt clip and USB-C charging cable.',
-      23,
-    ) +
-    note(
-      65,
-      1389,
-      'Illustrative slot and insertion direction. The connector, retention method and clearances remain open.',
-      20,
-    ),
-  combined,
-);
-const pathBlock = (x, y, a, b, c = dark) =>
-  rect(x, y, 310, 105, c, 12) + center(x + 155, y + 43, a, white, 22) + center(x + 155, y + 78, b, white, 18);
-const cueRow = (y, steps) =>
-  steps
-    .map(
-      ([a, b, c], i) =>
-        pathBlock(64 + 406 * i, y, a, b, c) +
-        (i < 3 ? arrow(389 + 406 * i, y + 52, 453 + 406 * i, y + 52) : ''),
-    )
-    .join('');
-draw(
-  28,
-  'linked-cue',
-  'Six mixers   /   One optional monitor transmitter',
-  1660,
-  1300,
-  'The engineer selects M6 input 04 from the app. The group routes it through the links to M3, the only unit with a TX card. The FPGA supplies one stereo stream. The RX recovers the clock, converts the digital cue and drives wired headphones.',
-  ink(
-    64,
-    164,
-    '01    /    EXAMPLE GROUP     ·     USB MASTER ON M1     ·     FLEX MONITOR TX ON M3',
-    22,
-    sea,
-  ) +
-    repeat(6, (i) =>
-      g(
-        64 + i * 264,
-        225,
-        rect(0, 0, 210, 122, i === 2 ? '#824a0a' : i === 5 ? sea : dark, 13) +
-          center(105, 49, 'M' + (i + 1), white, 28) +
-          center(
-            105,
-            91,
-            ['USB master', 'Empty slot', 'TX fitted', 'Empty slot', 'Empty slot', 'Vocal IN 04'][i],
-            white,
-            19,
-          ) +
-          (i === 5 ? '' : arrow(217, 60, 257, 60, sea, true, 3)),
-        1,
-        'data-slot="' + (i === 2 ? 'installed' : 'empty') + '"',
-      ),
-    ) +
-    path('M1489 359V400H708V365', monitorInk, 4) +
-    path('M698 376L708 364L718 376', monitorInk, 4) +
-    center(1084, 436, 'M6 → M5 → M4 → M3    /    selected audio over LINK', monitorInk, 19) +
-    note(64, 407, 'Control from the app or a compatible surface.', 21) +
-    rule(477, 1660) +
-    ink(64, 545, '02    /    PROPOSED AUDIO PATH     ·     FOLLOW THE VOCAL', 22, sea) +
-    cueRow(590, [
-      ['M6   /   IN 04', 'Mic input → ADC'],
-      ['FPGA at 96 kHz', 'Choose pre or post'],
-      ['Group matrix', 'Route cue to M3'],
-      ['M3   /   96 → 48 kHz', 'Stereo PCM over I²S', sea],
-    ]) +
-    path('M1437 695V747H221V785', sea, 3) +
-    path('M211 774L221 787L231 774', sea, 3) +
-    cueRow(795, [
-      ['FLEX Monitor TX', 'nRF54L15 candidate', '#824a0a'],
-      ['External antenna', 'Evaluate nRF21540'],
-      ['2.4 GHz link', 'One stereo feed'],
-      ['RX antenna', 'nRF54L15 candidate', sea],
-    ]) +
-    path('M1437 900V952H221V990', sea, 3) +
-    path('M211 979L221 992L231 979', sea, 3) +
-    cueRow(1000, [
-      ['Clock recovery', 'Jitter buffer'],
-      ['Stereo DAC', 'Evaluate TAD5212'],
-      ['Protected output', 'Limiter and mute'],
-      ['Headphones', '3.5 mm on RX', sea],
-    ]) +
-    note(
-      64,
-      1183,
-      'The TX card can sit in any supported unit. All six mixers work with every slot empty.',
-      23,
-    ) +
-    note(64, 1230, 'Phone playback stays on Main L/R. The band’s AUX mixes stay on wired outputs.', 23),
 );
 
 // Shared engineering views. The daylight opening is an extrusion study, not the blank size.
@@ -1724,7 +1206,7 @@ draw(
     note(
       124,
       1420,
-      'Case envelope only. Allow extra depth for the latch, rear hardware, antennas, plugs and cable bends.',
+      'Case envelope only. Allow extra depth for the latch, rear hardware, antenna, plugs and cable bends.',
       23,
     ),
   all,

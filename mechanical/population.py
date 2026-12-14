@@ -24,16 +24,15 @@ BOARDS = {
     "Main": (86, 228, 40, 130, 9, 10.6),
     "Audio_upper": (7.5, 203.5, 6, 38, 42.85, 44.45),
     "Audio_lower": (7.5, 203.5, 6, 38, 35.55, 37.15),
-    "Network": (86, 148, 99, 132, 25.85, 27.45),
+    "LINK": (86, 148, 99, 132, 25.85, 27.45),
     "Phones": (216.25, 217.85, 6, 32, 3.9, 20.1),
-    "Control": (203.5, 231.5, 6.6, 37, 31.85, 33.45),
+    "NETWORK": (203.5, 231.5, 6.6, 37, 31.85, 33.45),
     "Power": (23, 81, 40, 131, 8, 9.6),
     "USB": (203.5, 217.5, 6, 30, 20.82, 22.42),
-    "RF": (203.5, 217.5, 6.5, 29, 67.52, 69.12),
+    "WiFi": (203.5, 217.5, 6.5, 29, 67.52, 69.12),
 }
-# Volume above the main PCB for PD, protected VBUS supply and USB lane switch.
+# Volume above the main PCB for PD, protected VBUS supply and local USB 2.0 High-Speed interface.
 USB_PD = (182, 218, 54, 80, 10.6, 22.6)
-FLEX = (94, 129, 55, 80, 16, 28)
 SUPPLY = (26, 78, 42, 129, 9.6, 39.1)
 ENTRY = (29.75, 74.25, 99, 135.25, 42, 72)
 FAN_D, FAN_Y = 65, 48
@@ -44,12 +43,12 @@ FAN_BOX = (6.1, 18.5, 45, 85, 28, 68)
 RELIEFS = {
     "Audio": [(21.2 + 28 * i - 9, 21.2 + 28 * i + 9, 9.9, 29.25) for i in range(6)]
     + [(183, 195, 7.3, 24.25)],
-    "Network": [(x - 12, x + 0.1, 112, 114.5) for x in (100, 132)]
+    "LINK": [(x - 12, x + 0.1, 112, 114.5) for x in (100, 132)]
     + [(x - 6.3, x - 3.8, 119.5, 123.8) for x in (100, 132)]
     + [(x + 3.8, x + 6.3, 128.8, 132.2) for x in (100, 132)]
     + [(x - 13, x - 6, 126.4, 132.2) for x in (100, 132)],
     "USB": [(205.5, 215.5, 5, 6.3), (205.5, 215.5, 10.5, 13.3)],
-    "Control": [
+    "NETWORK": [
         (217.4, 229.5, 25.5, 28),
         (211.2, 213.7, 6, 10.3),
         (221.3, 223.8, 16.2, 20.5),
@@ -157,16 +156,15 @@ def apertures(data):
             "PHONES LEVEL": (7.2, 0, 0),
             "MAIN PHONES": (11.2, 0, 0),
             "WI-FI": (6.7, 0, 0),
-            "FLEX": (6.7, 0, 0),
             "USB-C": (10.2, 4.7, 1.4),
-            "ETHERNET": (22.2, 0, 0),
+            "NETWORK": (22.2, 0, 0),
             "LINK A": (24, 0, 0),
             "LINK B": (24, 0, 0),
             "AC IN": (42, 27.5, 3),
         }[name]
         yield face, name, x, y, *spec
-        if name in ("ETHERNET", "LINK A", "LINK B"):
-            dx, dy = (9.9, 9.9) if name == "ETHERNET" else (9.5, 12)
+        if name in ("NETWORK", "LINK A", "LINK B"):
+            dx, dy = (9.9, 9.9) if name == "NETWORK" else (9.5, 12)
             for sign in (-1, 1):
                 yield face, name + " fixing", x + sign * dx, y - sign * dy, 3.2, 0, 0
 
@@ -409,8 +407,6 @@ def population(name, vendor):
             GOLD,
         )
         yield "nut", nut(8, 1.5, 2.2, 6.45), GOLD
-    elif name == "FLEX":
-        yield "blank", post(10, 1.5, 2.7).fuse(post(6.4, -2.5, 1.5)), BLACK
     elif name == "MAIN PHONES":
         yield from headphones(vendor)
     elif name == "USB-C":
@@ -419,8 +415,8 @@ def population(name, vendor):
             rx(library("PC"), -90).translate((0, -1.58, -5.23 + 1.65)),
             METAL,
         )
-    elif name in ("ETHERNET", "LINK A", "LINK B"):
-        yield from network(name == "ETHERNET", vendor)
+    elif name in ("NETWORK", "LINK A", "LINK B"):
+        yield from network(name == "NETWORK", vendor)
     else:
         raise KeyError(name)
 

@@ -2,7 +2,7 @@
 
 [Handbook](../docs/README.md) · [Dimensioned views](../docs/architecture/visuals/29-envelope.svg) · [Panel contact detail](../docs/architecture/visuals/30-panel-check.svg) · [Print at 100%](../docs/architecture/visuals/mockup-a4.pdf) · [Decision record](../docs/decisions/ADR-008.md)
 
-**238 mm wide × 80 mm high × 140 mm deep** is the proposed bare enclosure. The S feet raise the height to **83 mm**. A 2U pitch leaves **5.9 mm total** for the tray and vertical clearance with those feet. Two removable brackets carry metal handles. The detailed model with handles and feet measures **278 × 83 × 177.35 mm** before antennas and cables.
+**238 mm wide × 80 mm high × 140 mm deep** is the proposed bare enclosure. The S feet raise the height to **83 mm**. A 2U pitch leaves **5.9 mm total** for the tray and vertical clearance with those feet. Two removable brackets carry metal handles. The detailed model with handles and feet measures **278 × 83 × 177.35 mm** before the antenna and cables.
 
 [![CAD study of the mixer with metal handles and dimensions](fit-view.png)](mixer-3d.html)
 
@@ -18,7 +18,7 @@ The [forming model](lid.py) follows [Betty.svg](labels/Betty.svg) in an 84 × 84
 
 Choose **Labels** to see or hide the artwork on both faces. Download the [two Betty stickers on A4](labels/Betty-labels-A4.pdf) here or from either offline viewer. [Fit and identification notes](labels/README.md) explain the serial, hardware revision and prototype power fields.
 
-Start with the [part numbers and placement limits](PACKAGING.md). Choose **Front** and select **FLEX socket** to compare the [standard panel](front-view.png) with the [two-socket version](kit-view.png). This option shows the second connector only. The STEP assembly keeps the standard cap. Choose **Inside**, **PCB plan** or **Fan** to remove the upper cover in the viewer. In **PCB plan**, purple marks the [USB PD space](PACKAGING.md#pcb-placement-limits) above Main. Toggle **Panels** to inspect seating. The [detailed build](#reproduce-the-study) substitutes supplier CAD for the front and rear Neutrik sockets, full-size stereo headphone jack, level control and fan.
+Start with the [part numbers and placement limits](PACKAGING.md). Choose **Front** for the [single Wi-Fi antenna position and NETWORK port](front-view.png). The two fixed Main XLRs remain separate from the twelve FLEX sockets. Choose **Inside**, **PCB plan** or **Fan** to remove the upper cover in the viewer. In **PCB plan**, purple marks the [USB PD space](PACKAGING.md#pcb-placement-limits) above Main. Toggle **Panels** to inspect seating. The [detailed build](#reproduce-the-study) substitutes supplier CAD for the front and rear Neutrik sockets, full-size stereo headphone jack, level control and fan.
 
 [![Board and fan layout](board-plan.svg)](PACKAGING.md#pcb-placement-limits)
 
@@ -27,9 +27,9 @@ Start with the [part numbers and placement limits](PACKAGING.md). Choose **Front
 | [Offline 3D viewer](mixer-3d.html) | Download the HTML and open it locally in a current browser. Drag to orbit, scroll to zoom and toggle the upper cover or feet. Toggle Handles to compare overall width with body width. |
 | [Enclosure STEP](ucs-case-study.step) | Two covers, two loose blank panels and four S feet. Use this first to test shelf and cover clearances. |
 | [Mixer STEP](mixer-fit.step) | Populated panels, trial vents, front handles, switched AC entry, fan, supply and ten board outlines. The separate case STEP retains plain covers. |
-| [Panel DXF](panel-study.dxf) | Exterior views at 1 drawing unit per mm. Front at X 0 and rear at X 273. The lower views show the boards and fan position. The 42 analog reference circles are separate from 15 trial cuts on TRIAL_CUT and four mounting circles on HANDLES. |
+| [Panel DXF](panel-study.dxf) | Exterior views at 1 drawing unit per mm. Front at X 0 and rear at X 273. The lower views show the boards and fan position. The 42 analog reference circles are separate from 14 trial cuts on TRIAL_CUT and four mounting circles on HANDLES. |
 | [Part bounds](part-bounds.csv) | X, depth and height limits by part in mm. The detailed build writes a second table beside its own STEP. |
-| [Connector coordinates](../docs/architecture/visuals/panel-centres.csv) | All 23 locations measured from each face’s upper left, with Y increasing downward. |
+| [Connector coordinates](../docs/architecture/visuals/panel-centres.csv) | All 22 locations measured from each face’s upper left, with Y increasing downward. |
 
 **Hold panel machining.** The detailed Neutrik solids show local panel contacts at the [analog sockets](#connector-checks) and the [Ethernet fixings](PACKAGING.md#panel-seating). Simplified geometry omits some of these features.
 
@@ -64,7 +64,7 @@ Use a conservative 25.6 × 28.9 rear body and terminal rectangle per position. T
 
 ## Reproduce the study
 
-[Component definitions](population.py) and the [board plan](board_plan.py) share the same datums. Both builds use two models from the [KiCad 10 3D library](https://gitlab.com/kicad/libraries/kicad-packages3D). Set `KICAD10_3DMODEL_DIR` to the 3dmodels directory outside the default Windows installation. See the two paths in population.py. The [KiCad library licence](https://www.kicad.org/libraries/license/) covers the original component files and includes a design exception.
+[Component definitions](population.py) and the [board plan](board_plan.py) share the same datums. The DXF, STEP assembly and bounds table use NETWORK for the front Gigabit carrier, LINK for the rear pair and WiFi for the single antenna feed. Both builds use two models from the [KiCad 10 3D library](https://gitlab.com/kicad/libraries/kicad-packages3D). Set `KICAD10_3DMODEL_DIR` to the 3dmodels directory outside the default Windows installation. See the two paths in population.py. The [KiCad library licence](https://www.kicad.org/libraries/license/) covers the original component files and includes a design exception.
 
 The public [generator](ucs-fit.py) reads [chassis.mjs](../docs/architecture/visuals/chassis.mjs). The [viewer template](viewer-template.html) embeds a tessellation of the same solids at export. The [checker](check-fit.py) reimports the STEP files and audits the DXF. The public viewer needs no server or package installation. For regeneration, use Node.js and Python 3.11 with CadQuery 2.8.0 and ezdxf 1.4.5.
 
@@ -91,4 +91,4 @@ python mechanical/ucs-fit.py --with-vendor
 python mechanical/check-fit.py --with-vendor
 ```
 
-The optional build updates `mechanical/vendor/mixer-with-neutrik.step`, `mixer-detailed.html` and `part-bounds.csv` in the same local folder. Supplier originals and detailed assemblies stay local. Both builds check board, FLEX, fan, handle and supply intersections and accessory seating. The STEP checker reports outstanding contacts separately. Complete [V11](../docs/validation/TEST-PLAN.md#v11-mixer-fit) before releasing panel drawings.
+The optional build updates `mechanical/vendor/mixer-with-neutrik.step`, `mixer-detailed.html` and `part-bounds.csv` in the same local folder. Supplier originals and detailed assemblies stay local. Both builds check board, fan, handle and supply intersections and accessory seating. The STEP checker reports outstanding contacts separately. Complete [V11](../docs/validation/TEST-PLAN.md#v11-mixer-fit) before releasing panel drawings.

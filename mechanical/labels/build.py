@@ -105,13 +105,14 @@ def front(axes):
         [
             brand(14.25, 40, 0.82),
             line(64, 37, 64, 43),
-            text(68, 40, "DIGITAL AUDIO MIXER", 3.25, INK, "start", 0.39),
-            line(115, 40, 130, 40, LINE, 0.32),
-            text(171, 40, "12 ASSIGNABLE I/O", 2.85, ICE, "end", 0.19),
+            text(68, 40, "MODULAR DIGITAL AUDIO SYSTEM", 2.85, INK, "start", 0.16),
+            line(127, 40, 139, 40, LINE, 0.32),
+            text(171, 40, "12 FLEX I/O", 2.85, ICE, "end", 0.19),
             text(189.2, 40, "MAIN OUT", 2.55, AQUA, track=0.17),
             text(210.5, 4.35, "WI-FI", 1.98, INK, track=0.06),
-            text(225.5, 4.35, "FLEX RF", 1.98, AMBER, track=0.03),
-            text(217.5, 48, "ETHERNET", 2.52, AQUA, track=0.13),
+            text(224, 9.35, "CONTROL", 2.0, ICE, track=0.08),
+            text(224, 12.55, "ONLY", 1.94, ICE, track=0.08),
+            text(217.5, 48, "NETWORK", 2.52, AQUA, track=0.13),
             text(210.5, 51.7, "USB-C + PD", 2.1, INK, track=0.03),
             text(209.75, 60.15, "PHONES", 2.36, INK, track=0.07),
             text(225.5, 54.1, "LEVEL", 2.42, AQUA, track=0.07),
@@ -143,7 +144,7 @@ def rear(axes):
         line(88, 3, 88, 77),
         line(156, 3, 156, 77),
         brand(10, 14.6, 1.245),
-        text(10, 26, "DIGITAL AUDIO MIXER", 3.6, INK, "start", 0.5),
+        text(10, 26, "MODULAR DIGITAL AUDIO SYSTEM", 3.4, INK, "start", 0.28),
         text(10, 33, STUDIO, 3.55, ICE, "start", 0.1, 500),
         line(10, 39, 81, 39),
         text(10, 46, "MODEL", 2.7, ICE, "start", 0.25),
@@ -199,7 +200,7 @@ def openings(dxf, face, axes):
             cuts.append(shape)
             centres.add((round(x, 3), round(y, 3)))
     assert set(axes.values()) <= centres
-    assert len(cuts) == (50 if face == "front" else 7)
+    assert len(cuts) == (49 if face == "front" else 7)
     return cuts
 
 
@@ -299,7 +300,7 @@ def write_banner(page):
     scale = 21
     page.set_viewport_size({"width": width, "height": height})
     page.set_content(
-        f'<style>body{{margin:0;background:{BG}}}svg{{display:block}}</style>'
+        f"<style>body{{margin:0;background:{BG}}}svg{{display:block}}</style>"
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}">'
         + brand((width - 56.25 * scale) / 2, height / 2, scale)
         + "</svg>"
@@ -345,7 +346,18 @@ def print_and_check(svg):
         )
         assert all(
             word in page.get_text()
-            for word in [STUDIO, MODEL, "PHONES", "LINK B", "AC IN"]
+            for word in [
+                STUDIO,
+                MODEL,
+                "MAIN L",
+                "MAIN R",
+                "PHONES",
+                "NETWORK",
+                "WI-FI",
+                "USB-C + PD",
+                "LINK B",
+                "AC IN",
+            ]
         )
         pix = page.get_pixmap(dpi=300)
         img = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
@@ -367,7 +379,7 @@ def main():
             for r in rows
             if r["face"] == face
         }
-        assert len(axes) == (20 if face == "front" else 3)
+        assert len(axes) == (19 if face == "front" else 3)
         cuts = openings(dxf, face, axes)
         panels[face] = make_face(face, axes, cuts)
     print_and_check(sheet(panels))

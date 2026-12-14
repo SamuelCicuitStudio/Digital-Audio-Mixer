@@ -1,51 +1,31 @@
-# Engineering handbook
+# BETTY engineering handbook
 
-[Mixer overview](../README.md) · [Current progress](progress/STATUS.md) · [Roadmap](ROADMAP.md) · [Development log](progress/SESSION-LOG.md) · [License and reuse](../README.md#license)
+[Overview](../README.md) · [Product charter](../PROJECT.md) · [Current status](progress/STATUS.md) · [Roadmap](ROADMAP.md) · [Change history](progress/SESSION-LOG.md)
 
 ## Read from the system down
 
-1. Start with the [standard mixer concept](architecture/PRODUCT-CONCEPT.md). Try the [offline patch planner](architecture/patch-planner.html), compare [listening destinations](architecture/PRODUCT-CONCEPT.md#monitoring), check the [chassis choice and space allocation](decisions/ADR-008.md), [patch an event](architecture/PRODUCT-CONCEPT.md#at-the-event) and follow the [power supply](architecture/PRODUCT-CONCEPT.md#where-the-power-goes).
-2. The [project charter](../PROJECT.md#from-design-to-a-finished-unit) connects the physical design, electronics, firmware and applications to the finished mixer. The [requirements](REQUIREMENTS.md) distinguish confirmed goals from proposals.
-3. Follow the [internal system diagram](../PROJECT.md#3-architectural-concept) into the [subsystem and interface descriptions](architecture/SYSTEM.md).
-4. The [latency budget](architecture/LATENCY-BUDGET.md) breaks down conversion, transport and processing. The [USB calculation](architecture/LATENCY-BUDGET.md#usb-payload-separate-path) covers a different signal path. The [power estimate](research/POWER.md) shows how microphone count affects the supply.
-5. Use the [research index](research/README.md) to find the question under investigation, the [decision register](decisions/README.md) to see whether a choice has been made, and the [test plan](validation/TEST-PLAN.md) to see how it will be checked.
-
-## Mechanical fit
-
-**Betty · Samuel Circuit Studio** · [Print both panel stickers](../mechanical/labels/Betty-labels-A4.pdf) or review the [model reference, serial number and rear markings](../mechanical/labels/README.md).
-
-Start with the [3D case and mixer study](../mechanical/README.md). Review [panel part numbers](../mechanical/PACKAGING.md#panel-selections), [board heights and spacing](../mechanical/board-plan.svg) and the [fan position](../mechanical/PACKAGING.md#fan-position-and-tests). Compare the [dimensioned views](architecture/visuals/29-envelope.svg), [socket contact check](architecture/visuals/30-panel-check.svg) and [four print sheets](architecture/visuals/mockup-a4.pdf) before the [physical fit test](validation/TEST-PLAN.md#v11-mixer-fit).
-
-Compare the [current front](../mechanical/front-view.png), [rear](../mechanical/rear-view.png) and [pressed Betty lid](../mechanical/lid-view.png). The 238 mm body grows to 278 mm across the handles. See [AC power and clearance](research/POWER.md) before planning the main PCB.
-
-## Standard mixer and optional kit
-
-The [standard mixer](architecture/PRODUCT-CONCEPT.md) runs with the [motherboard slot empty](architecture/WIRELESS-MONITORING.md#motherboard-reservation). For the engineer’s future accessory, follow [FLEX Monitor](architecture/WIRELESS-MONITORING.md) → [one cue across six mixers](architecture/visuals/28-linked-cue.svg) → [component evidence and budgets](research/WIRELESS-FEASIBILITY.md) → [kit tests](validation/TEST-PLAN.md#flex-monitor-validation) → [release stages](ROADMAP.md#optional-flex-monitor).
+1. **Start with a show.** Review [operating modes and cabling](architecture/PRODUCT-CONCEPT.md), [current diagrams](architecture/visuals/README.md) and the [offline patch planner](architecture/patch-planner.html).
+2. **Size the group.** Choose the [master and channel map](architecture/LINKED-MIXERS.md). Download the [bandwidth planner](architecture/bandwidth.html) to compare module counts, patches, rates and local USB profiles offline.
+3. **Follow the audio.** Trace the [FPGA and Linux boundary](architecture/SYSTEM.md), [latency budget](architecture/LATENCY-BUDGET.md) and [power estimates](research/POWER.md).
+4. **Inspect the product.** Open the [assembly study](../mechanical/README.md), [component list and PCB layout](../mechanical/PACKAGING.md), [panel labels](../mechanical/labels/README.md) and [mechanical drawings](architecture/visuals/29-envelope.svg).
+5. **Check the evidence.** Link [requirements](REQUIREMENTS.md) to [research](research/README.md), [decisions](decisions/README.md) and [verification](validation/TEST-PLAN.md).
 
 ## Find a subsystem
 
-The links below open short registers. Follow the identifiers across a row to trace a design question. A reserved decision number identifies an open topic. Test results will appear alongside the corresponding test IDs when measurements exist.
-
-| Subsystem | Requirements | Research | Decisions | Tests |
-| --- | --- | --- | --- | --- |
-| Microphone inputs and analog gain | [REQ-AUD-001, 002](REQUIREMENTS.md) | [R02](research/README.md) | [ADR-002](decisions/README.md) | [V01](validation/TEST-PLAN.md) |
-| [Socket direction](architecture/PRODUCT-CONCEPT.md#assign-a-socket), routing and mixes | [REQ-AUD-003–006](REQUIREMENTS.md) | [R02, R04](research/README.md) | [ADR-001, 002, 003](decisions/README.md) | [V02, 18](validation/TEST-PLAN.md) |
-| Conversion, latency and fault isolation | [REQ-LAT-001–003](REQUIREMENTS.md) | [R03, R04, R07](research/README.md) | [ADR-001, 002](decisions/README.md) | [V03, V04](validation/TEST-PLAN.md) |
-| USB 3.0 audio, charging and Windows ASIO | [REQ-USB-001–006](REQUIREMENTS.md) | [R05](research/README.md) · [R08](research/POWER.md#usb-charging-budget) | [ADR-004](decisions/ADR-004.md) | [V05, V06](validation/TEST-PLAN.md) · [V22](validation/TEST-PLAN.md#v22-usb-audio-and-charging) |
-| Ethernet, Wi-Fi and control | [REQ-NET-001–003](REQUIREMENTS.md) | [R06](research/README.md) | [ADR-005](decisions/README.md) | [V07](validation/TEST-PLAN.md) |
-| [Chained mixers and one PC interface](architecture/LINKED-MIXERS.md) | [REQ-LINK-001–003](REQUIREMENTS.md) | [R05, R06, R07, R12](research/README.md) | [ADR-010](decisions/README.md) | [V14, V15](validation/TEST-PLAN.md) |
-| [Main playback and wired band mixes](architecture/visuals/17-listening.svg) | [REQ-MON-001, 006, 008](REQUIREMENTS.md) | [R09](research/README.md) | [ADR-006](decisions/README.md) | [V08](validation/TEST-PLAN.md) |
-| [Standard motherboard reservation](architecture/WIRELESS-MONITORING.md#motherboard-reservation) | [REQ-MON-007, 008](REQUIREMENTS.md) | [R10, R14](research/README.md) | [ADR-008, 012](decisions/README.md) | [V19](validation/TEST-PLAN.md) |
-| [Optional FLEX Monitor TX and RX](architecture/WIRELESS-MONITORING.md) | [REQ-MON-002–005, 007](REQUIREMENTS.md) | [R13, R14](research/README.md) | [ADR-006, 011, 012](decisions/README.md) | [V16, V20, V21](validation/TEST-PLAN.md) |
-| Direct USB control surfaces (deferred) | [REQ-CTRL-001](REQUIREMENTS.md) | [R09](research/README.md) | [ADR-006](decisions/README.md) | [V17](validation/TEST-PLAN.md) |
-| Power, clocks and circuit boards | [REQ-HW-001–003](REQUIREMENTS.md) | [R07, R08](research/README.md) | [ADR-007](decisions/README.md) | [V09, V10](validation/TEST-PLAN.md) |
-| [Compact chassis and rack tray](decisions/ADR-008.md) | [REQ-MECH-001–006](REQUIREMENTS.md) | [R08, R10](research/README.md) | [ADR-008](decisions/README.md) | [V11](validation/TEST-PLAN.md) |
-| Assembled mixer and software integration | [REQ-SYS-001](REQUIREMENTS.md) | [R10, R11](research/README.md) | [ADR-008, 009](decisions/README.md) | [V12](validation/TEST-PLAN.md) |
-| Editable sources and product releases | [REQ-SRC-001](REQUIREMENTS.md) | [R11](research/README.md) | [ADR-009](decisions/README.md) | [V13](validation/TEST-PLAN.md) |
+| Subsystem | Requirements | Research and design | Tests |
+| --- | --- | --- | --- |
+| FLEX input and output changeover | AUD-001–008 | R02, R03 · [Patch rules](architecture/PRODUCT-CONCEPT.md#changing-direction) | V01, V02, V18 |
+| Local DSP and timing | LAT-001–003 | R04, R07 · [Timing budget](architecture/LATENCY-BUDGET.md) | V03, V04 |
+| Local USB 2.0 and PD | USB-001–006 | R05, R08 · [ADR-004](decisions/ADR-004.md) | V05, V06, V14, [V22](validation/TEST-PLAN.md#v22-usb-audio-and-charging) |
+| NETWORK and BETTY Virtual Soundcard | NET-001–005 | R06, R12 · [ADR-010](decisions/ADR-010.md) | V07, V14, [V23](validation/TEST-PLAN.md#v23-network-audio-and-control) |
+| Intermodule timing and group routes | LINK-001–003 | R07, R12 · [Chain design](architecture/LINKED-MIXERS.md) | V14, V15 |
+| Browser and wired monitoring | MON-001, MON-006, NET-002 | R09 · [Listening paths](architecture/PRODUCT-CONCEPT.md#monitoring) | V07, V08 |
+| Enclosure, panels and cooling | MECH-001–006 | R10 · [ADR-008](decisions/ADR-008.md) | [V11](validation/TEST-PLAN.md#v11-mixer-fit) |
+| Electronics, power and release | HW-001–003, SRC-001, SYS-001 | R08, R11 · [Power study](research/POWER.md) | V09, V10, V12, V13 |
 
 ### Has the mixer achieved 250 µs of latency?
 
-No measurement is available yet. [REQ-LAT-002](REQUIREMENTS.md) targets a delay below 250 µs at 96 kHz from an analog input to a physical output. The [worked example](architecture/LATENCY-BUDGET.md#illustrative-budget-at-96-khz) adds up to 211.67 µs using assumed delays. [R03](research/README.md) calls for checking converter delays in specific operating modes. [V03](validation/TEST-PLAN.md) will measure the complete path under load. Listening on a phone has its own test, V08.
+This is the target for the local analog path at 96 kHz. The team still needs impulse measurements under a documented load. Host and linked routes have separate budgets.
 
 ## How the handbook grows
 
@@ -79,19 +59,20 @@ Digital-Audio-Mixer/
 │   ├── research/
 │   │   ├── README.md                  # Research backlog and evidence rules
 │   │   ├── POWER.md                   # Supply comparison and phantom load estimate
-│   │   ├── WIRELESS-FEASIBILITY.md    # Optional kit evidence and budgets
 │   │   └── [topic folders]/           # Research reports, source indexes, comparisons
 │   ├── architecture/
-│   │   ├── PRODUCT-CONCEPT.md         # Mixer, receiver and event setup
-│   │   ├── WIRELESS-MONITORING.md     # Empty slot and future FLEX Monitor kit
+│   │   ├── PRODUCT-CONCEPT.md         # Mixer and event setup
+│   │   ├── bandwidth.html              # Local and network payload planner
 │   │   ├── patch-planner.html         # Offline twelve-socket layout tool
-│   │   ├── visuals/                   # Mixer, receiver, rack and print views
+│   │   ├── visuals/                   # Mixer, network, rack and print views
 │   │   ├── archive/                   # Earlier image versions
 │   │   ├── LINKED-MIXERS.md           # Combined control, timing and PC audio
 │   │   ├── SYSTEM.md                  # Current proposed block architecture
 │   │   └── LATENCY-BUDGET.md          # Quantitative latency design and measurement model
 │   ├── decisions/
 │   │   ├── README.md                  # Decision register
+│   │   ├── ADR-004.md                 # Local USB and charging
+│   │   ├── ADR-010.md                 # System Ethernet and audio links
 │   │   ├── ADR-008.md                 # Compact case and 2U tray study
 │   │   └── ADR-TEMPLATE.md            # Architecture decision template
 │   ├── validation/

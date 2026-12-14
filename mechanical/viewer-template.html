@@ -32,13 +32,13 @@ p{color:#304b5a;line-height:1.5;margin:15px 0 0}
 <h1>Betty · BTY-12</h1></div></div><div id="readout">238 × 80 × 140 mm body</div></header>
 <nav aria-label="Model views">
 <div class="tools" id="views"><button data-view="angle">3D</button><button data-view="front">Front</button><button data-view="right">Right</button><button data-view="top">Top</button><button data-view="lid">Lid detail</button><button data-view="rear">Rear</button><button data-view="inside">Inside</button><button data-view="plan">PCB plan</button><button data-view="air">Fan</button></div>
-<div class="tools"><label><input id="dim" type="checkbox" checked> Dimensions</label><label><input id="cover" type="checkbox" checked> Upper cover</label><label><input id="boards" type="checkbox" checked> PCBs</label><label><input id="fan" type="checkbox" checked> Fan</label><label><input id="plates" type="checkbox" checked> Panels</label><label><input id="decals" type="checkbox" checked> Labels</label><label><input id="handles" type="checkbox" checked> Handles</label><label><input id="power" type="checkbox" checked> Supply</label><label><input id="feet" type="checkbox" checked> S feet</label><button id="tx" aria-pressed="false">FLEX socket</button><button id="reset">Reset</button></div>
+<div class="tools"><label><input id="dim" type="checkbox" checked> Dimensions</label><label><input id="cover" type="checkbox" checked> Upper cover</label><label><input id="boards" type="checkbox" checked> PCBs</label><label><input id="fan" type="checkbox" checked> Fan</label><label><input id="plates" type="checkbox" checked> Panels</label><label><input id="decals" type="checkbox" checked> Labels</label><label><input id="handles" type="checkbox" checked> Handles</label><label><input id="power" type="checkbox" checked> Supply</label><label><input id="feet" type="checkbox" checked> S feet</label><button id="reset">Reset</button></div>
 </nav>
 <section><canvas tabindex="0" id="model" aria-label="Rotatable enclosure. Drag or use arrow keys. Scroll or press plus or minus to zoom."></canvas><canvas id="labels" aria-hidden="true"></canvas><p id="err"></p></section>
 <footer><span>Drag to rotate · Scroll to zoom · Arrow keys rotate · + / − zoom</span><strong id="rack"></strong></footer>
 <p><a id="printLabels" href="data:application/pdf;base64,@PRINT@" download="Betty-labels-A4.pdf">Download A4 panel labels</a> · Print at 100% for paper fitting. Check the 50 mm bars. The label layers add no thickness to the model.</p>
-<p><strong>Lid detail</strong> shows the Betty mark pressed @DEPTH@ mm into the upper cover. The coloured fill stays inside the recess. In <strong>PCB plan</strong>, purple reserves 36 × 26 × 12 mm for USB power delivery and lane switching. Component placement is pending.</p>
-<p><strong>Proposed layout · 142 × 90 mm main PCB.</strong> Side brackets add 40 mm to the width. The metal grips project 35 mm forward. The brown block reserves space for an internal supply. PHONES LEVEL adjusts only the local 6.35 mm stereo Main headphone jack. Select <b>FLEX socket</b> to replace the standard cap with a second SMA for a fit check. The TX feed, card and antennas are outside this study.</p>
+<p><strong>Lid detail</strong> shows the Betty mark pressed @DEPTH@ mm into the upper cover. The coloured fill stays inside the recess. In <strong>PCB plan</strong>, purple reserves 36 × 26 × 12 mm for USB power delivery and the local USB 2.0 interface. Component placement is pending.</p>
+<p><strong>Proposed layout · 142 × 90 mm main PCB.</strong> Side brackets add 40 mm to the width. The metal grips project 35 mm forward. NETWORK carries system audio and control. LINK A and LINK B connect adjacent mixers. The Wi-Fi antenna serves remote control only. The brown block reserves space for an internal supply. PHONES LEVEL adjusts only the local 6.35 mm stereo Main headphone jack.</p>
 <p><strong>Fit study only.</strong> @SCOPE@ The enclosure follows Takachi catalogue sections. Board outlines show pin clearance areas. Test seating, ventilation, noise and assembly before cutting either panel.</p>
 </main>
 <script>
@@ -91,10 +91,8 @@ function render(right,up,near,scale){
  const depth=new Float32Array(width*height);depth.fill(-10000);
  const pixels=frame.data;
  const offset=focusY(),topDown=near[1]>.999&&get('cover').checked;
- const kit=get('tx').getAttribute('aria-pressed')==='true';
  for(const p of parts){
-  if((p.variant && p.variant!==(kit?'kit':'standard'))||
-     (p.group==='upper'&&!get('cover').checked)||
+  if((p.group==='upper'&&!get('cover').checked)||
      (['front','rear'].includes(p.group)&&!get('plates').checked)||
      (['boards','feet','fan','power','handles'].includes(p.group)&&!get(p.group).checked))continue;
   const v=p.points,indices=p.indices, [cr,cg,cb]=p.color;
@@ -176,13 +174,7 @@ async function start(){
   }
   for(let i=0;i<count*3;i++){indices[i]=d.getUint32(pos,true);pos+=4}
   const part={group,fill:name.startsWith('Betty_fill_'),color:color.match(/[0-9a-f]{2}/ig).map(c=>parseInt(c,16)),points,indices};
-  if(name==='FLEX_blank')part.variant='standard';
   parts.push(part);
-  if(name.startsWith('WI_FI_')){
-   const shifted=points.slice();
-   for(let i=0;i<shifted.length;i+=3)shifted[i]+=@TX_OFFSET@;
-   parts.push({...part,points:shifted,variant:'kit'});
-  }
  }
  new ResizeObserver(draw).observe(canvas);draw();
 }
@@ -233,8 +225,7 @@ function draw(){
    const tw=ctx.measureText(msg).width+14;
    ctx.fillStyle=color;ctx.fillRect(u-tw/2,v-13,tw,21);ctx.fillStyle='white';ctx.fillText(msg,u,v+2);
   }
-  box(86,40,142,90,'#65f1dd');box(94,55,35,25,'#ffcb74');
-  if(k>1.35)tag(111,68,'FLEX','#945621');
+  box(86,40,142,90,'#65f1dd');
   box(182,54,36,26,'#e2ceff');
   if(k>1.35)tag(200,67,'USB PD','#583d81');
   tag(156,85,'142 × 90 mm','#08564d');
@@ -259,12 +250,7 @@ function rotate(x,y){if(active!=='lid')active='';yaw+=x;pitch=Math.max(-Math.PI/
 function magnify(z){zoom=Math.max(.55,Math.min(4,zoom*z));draw()}
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>select(b.dataset.view));
 document.querySelectorAll('input').forEach(x=>x.onchange=draw);
-get('tx').onclick=()=>{
- const tx=get('tx');
- tx.setAttribute('aria-pressed',tx.getAttribute('aria-pressed')!=='true');
- draw();
-};
-get('reset').onclick=()=>{get('tx').setAttribute('aria-pressed','false');document.querySelectorAll('input').forEach(x=>x.checked=true);select('angle')};
+get('reset').onclick=()=>{document.querySelectorAll('input').forEach(x=>x.checked=true);select('angle')};
 canvas.onpointerdown=e=>{dragging=true;canvas.setPointerCapture(e.pointerId)};
 canvas.onlostpointercapture=()=>{dragging=false;draw()};
 canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId))rotate(-e.movementX*.009,e.movementY*.009)};
