@@ -519,3 +519,9 @@ ISim and Icarus matched across the [34 benches at checkpoint I](../../fpga/repor
 **14 December 2026 — Timing revision regression**
 
 Icarus and ISim 14.7 agreed on [all 34 benches and 11 saved traces](../../fpga/reports/implementation/S028T-regression.json) for timing revision T. [Source checks](../../fpga/audit/README.md#timing-revision-t) matched 155 files to Git, including two earlier offline policy files. The separate Python regression exercises current policy. This comparison covers functional simulation only.
+
+## S030K
+
+**14 December 2026 — Any eligible PC connection**
+
+Verified [270 full-system configurations](../../fpga/docs/FPGA-VALIDATION-REPORT.md#every-leader-and-pc-position) with all timing-leader and PC positions on lines of two through six at three rates. The 68,640 mixer frame checks passed. All 14,040 NETWORK capture packets matched including slot order, playback returns, unused channels and checksums. A deliberately swapped pair with valid checksums was rejected. These are stable sessions with ideal clocks.

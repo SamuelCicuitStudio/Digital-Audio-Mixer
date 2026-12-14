@@ -184,3 +184,16 @@ cd "$scratch/fpga"
 ```
 
 Use the paired simulator commands above in that scratch tree. Check the resulting `build/paired.json` using the current checkout's script from `fpga/`. An altered `betty_system.v` digest in a disposable report was rejected by this check.
+
+### All timing leaders and PC positions
+
+Use a fresh folder with Verilator 5.020, a C++ toolchain and Python. From `fpga/` run the following steps.
+
+```bash
+python3 scripts/prepare.py
+bash audit/roster.sh build/roster
+python3 audit/roster_negative.py build/roster
+python3 audit/roster.py build/roster build/roster-summary.json
+```
+
+The [shell runner](roster.sh) builds a Verilog-2001 fixture derived from [the six-box bench](full_line.v). It checks all active sizes, preserves the wire and simulation logs, and runs the packet comparison. The final command independently rereads all five folders. Keep the generated fixture and stimuli alongside the logs. [Published counts and digests](../reports/audit/roster-T.json) use simulation inputs from timing revision T. Paths printed by Verilator at completion may change the log digests on another machine. The negative control modifies only a temporary copy.

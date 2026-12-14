@@ -189,7 +189,7 @@ Missing validation at [system_mixer.v L50](https://github.com/SamuelCicuitStudio
 - Add observability and a full-load system stress test including concurrent writes and faults.
 - Measure processing high-water mark and verify every emitted sample or diagnosed loss.
 - Effort L · Depends on Full top, independent oracle.
-- Missing validation · [Six-box results](../reports/audit/line-dsp-T.json) match all 49,248 strip results at 616 peak clocks across three rates and three gateway positions. The [sustained run](../reports/audit/soak-T.json) is separate. Physical timing, independent clocks and optional memory effects remain open.
+- Missing validation · [Six-box results](../reports/audit/line-dsp-T.json) match all 49,248 strip results at 616 peak clocks across three rates and three gateway positions. The [sustained run](../reports/audit/soak-T.json) and [all PC and leader positions](../reports/audit/roster-T.json) are separate. Physical timing, independent clocks and optional memory effects remain open.
 
 ### B14
 
@@ -405,7 +405,7 @@ This index links each engineering question to the evidence closest to it. The [i
 | 16 | [Per-segment accounting](../reports/audit/transport.json) | Fixed slots in each direction. Reject excessive serialization delay even when average bandwidth fits. B28. |
 | 17 | [Flight sweep](../reports/audit/changes-T.json) and [alignment](PHASE-5-RESULTS.md#alignment-on-a-line) | Scheduled forwarding uses validated previous records. One sample per rank, five extra samples on the longest line. No unverified cut-through. |
 | 18 | [Differential and PHY comparison](BETTY-LINK-PROTOCOL.md#record-deadlines-and-cable-direction) | Receiver window, voltage and clock constraints narrow the trials. Reach, BER, protection, isolation and EMC are untested. |
-| 19 | [Topology cases](../tests/regression/test_membership.py) and [gateway checks](../reports/audit/regression-T.json) | Software checks the roster. Physical partitions need reliable absence reporting, clock recovery and renewed authority. |
+| 19 | [Topology cases](../tests/regression/test_membership.py) and [all stable role pairs](../reports/audit/roster-T.json) | Software checks the roster. Physical partitions need reliable absence reporting, clock recovery and renewed authority. |
 | 20 | [Byte interfaces](FPGA-INTERFACES.md) and [UDP experiment](../reports/audit/network.json) | RTL packet and MAC logic plus a host peer. No physical network clock, interoperable driver or authenticated service tested. |
 | 21 | [Receiver and queue tests](../reports/audit/regression-T.json) | 256-frame store. A capacity figure alone does not specify the playout target. |
 | 22 | [Pacing model](../reports/audit/host-model.json) | Offset and queue experiments guide rate feedback. Require real timestamp and callback traces. |

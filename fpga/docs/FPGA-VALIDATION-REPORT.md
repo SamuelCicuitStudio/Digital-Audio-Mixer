@@ -1,6 +1,6 @@
 # FPGA development status and validation
 
-**14 December 2026 · S030D** · [Reproduce](../README.md) · [Test plan](FPGA-TEST-PLAN.md)
+**14 December 2026 · S030K** · [Reproduce](../README.md) · [Test plan](FPGA-TEST-PLAN.md)
 
 ## Engineering dashboard
 
@@ -22,7 +22,7 @@
 | Distinct DSP and longer streaming | 49,248 wet sample and gain checks, 9,360 processed send checks. A separate repeat at 192 kHz delivered 49,008 unit-frame checks, 256 route uploads and 255 strip reloads. | [Different presets](../reports/audit/line-dsp-T.json) · [8,192 frames](../reports/audit/soak-T.json). The latter represents 42.67 ms of audio. |
 | Local digital latency | Three sample periods after correcting serial slot offsets, 62.50 / 31.25 / 15.625 µs. | [Impulse data](../reports/audit/latency-T.json). [Analog path and host round trip](../../docs/architecture/LATENCY-BUDGET.md) remain unmeasured. |
 | LINK | One sample per forwarding step. Five extra aligned samples in a six-box line. 134 extra byte clocks tolerated at the synchronous test boundary. | [Protocol](BETTY-LINK-PROTOCOL.md) · [Delay sweep](../reports/audit/flight.json). Cable and PHY latency TBD. |
-| Maximum simulated line | Six integrated boxes. Three gateway positions per rate, nine Verilator cases, 2,808 checks. One 192 kHz Icarus repetition, 312 checks. | [Line results](../reports/audit/full-line-T.json). [Eleven gateway positions](../reports/audit/regression-T.json) cover sizes 2, 3 and 6 in the role fixture. |
+| Maximum simulated line | Six integrated boxes. Across sizes 2–6, all 90 ordered leader and PC pairs at each of three rates, 270 scenarios and 14,040 complete packet comparisons. | [Position matrix](#every-leader-and-pc-position). Separate [line results](../reports/audit/full-line-T.json) include one 192 kHz Icarus repetition with 312 checks. |
 | Computer paths | NETWORK carries 72 capture and 72 playback slots in the maximum packet test. USB is local, 12 positions per direction on the serving box. | [Duplex and handoff](../reports/audit/regression-T.json) · [USB endpoints](../reports/audit/usb.json). No host soundcard driver or physical USB test. |
 | Playout | 256 frames × 72 slots × 24 bits = 55,296 data bytes. Nominal span 5.333 / 2.667 / 1.333 ms. | [65,536-sample replay](../reports/audit/regression-T.json) · [Host pacing model](../reports/audit/host-model.json). Capacity is distinct from configured delay. |
 | Metering | 50 taps, 64-sample windows, 250 scan clocks. | [Meter exercise](../reports/audit/meters.json). Snapshot polling can miss windows. |
@@ -144,3 +144,24 @@ python3 audit/line_dsp.py build/lineDSP build/line-dsp.json
 ```
 
 Both the simulator and trace reader must pass. Keep the raw Verilog output log, the launch samples and the exact configuration files together.
+
+## Every leader and PC position
+
+[Position matrix and trace hashes](../reports/audit/roster-T.json) · [Test generator and packet comparison](../audit/roster.py) · [Negative control](../audit/roster_negative.py) · [Commands](../audit/README.md#all-timing-leaders-and-pc-positions)
+
+For a line of U boxes, fix the timing preference at one of U physical positions and connect the PC to one of U positions, including the same one. Repeat all U² pairs at 48, 96 and 192 kHz. The simulator resets and supplies an agreed roster before each case. When the two zero-based positions sum to an odd number, reverse the mapping between physical position and persistent logical block. This exercises 132 reversed cases. The inactive instances beyond the end of a shorter line remain in reset.
+
+| Boxes | Ordered pairs per rate | Cases | Mixer frame checks | Complete capture packets |
+| ---: | ---: | ---: | ---: | ---: |
+| 2 | 4 | 12 | 1,248 | 624 |
+| 3 | 9 | 27 | 4,212 | 1,404 |
+| 4 | 16 | 48 | 9,984 | 2,496 |
+| 5 | 25 | 75 | 19,500 | 3,900 |
+| 6 | 36 | 108 | 33,696 | 5,616 |
+| Total | 90 | 270 | 68,640 | 14,040 |
+
+Each case sends 76 frames. The last 52 check the timing identity, exactly one serving member, USB enable, packets, Main L/R, a 16-sample polarity transition and selected FLEX sends. The final logical box uses all twelve inputs. Each other box uses six inputs and six outputs. NETWORK fills all reserved return positions. The mixer selects a group return for FLEX 7 and local USB for FLEX 8 where available. The observed peak was 616 clocks in every case. Nonunity strip processing has a [separate experiment](#six-boxes-with-distinct-dsp-parameters).
+
+The Python checker generates an expected 366-byte wire image for each capture tick, from preamble through the frame check sequence. It compares all **1,010,880 channel words** including unused positions, individual input patterns and changing return words. A return in tick N must match playback sequence N−U. The negative control swaps input positions 0 and 60 in a copy of the first six-box packet and regenerates valid checksums. The reader rejects that frame at wire byte offset 74, the first PCM byte.
+
+This test uses Verilator, ideal synchronous links, one stable PC session per scenario and a registered control fixture. It cannot qualify cable detection, hot migration under load, independent clock recovery, all physical permutations, USB descriptors or OS enumeration. It checks the enabled box and selected USB audio at the FPGA boundary.
