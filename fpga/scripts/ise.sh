@@ -56,11 +56,22 @@ if [ "$1" = system ]; then
     trace_options=(-tsi interactions.tsi)
 fi
 stage map -p "$part" -w -ol high "${map_options[@]}" -o mapped.ncd design.ngd design.pcf
+sha256sum mapped.ncd design.pcf >map.sha256
 stage par -w -ol high mapped.ncd routed.ncd design.pcf
+# A stopped PAR can leave the initial copy of mapped.ncd and return zero.
+if [ ! -s routed.ncd ] || ! grep -Fq 'All signals are completely routed.' routed.par; then
+    echo "Routing incomplete. Retain the MAP files and do not analyze this NCD." >&2
+    exit 1
+fi
 stage trce -v 10 -u 10 "${trace_options[@]}" routed.ncd design.pcf -o timing.twr
+if ! grep -q '^Analysis completed' timing.twr; then
+    echo "Timing report incomplete" >&2
+    exit 1
+fi
 grep -iE 'TS_core_clk|Timing errors|Minimum period|Slack:|unconstrained paths|constraints were met' timing.twr | sed -n '1,12p'
 grep -iE 'Slice Register|Slice LUT|DSP48|bonded IOB' mapped.mrp | sed -n '1,8p'
-grep -qi 'TS_core_clk' timing.twr && grep -qi 'All constraints were met' timing.twr || {
+grep -qi 'TS_core_clk' timing.twr && grep -qi 'All constraints were met' timing.twr &&
+    grep -Eq '^Timing errors:[[:space:]]+0([[:space:]]|$)' timing.twr || {
     echo "Review clock constraints and timing.twr" >&2
     exit 1
 }

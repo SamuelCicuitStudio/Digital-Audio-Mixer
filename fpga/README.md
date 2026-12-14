@@ -91,7 +91,7 @@ The terminal scripts do not open Project Navigator. One GUI instance is sufficie
 | Verilog, part or synthesis settings | Start a clean implementation including XST. |
 | Operator scenes, channel names or faders within the existing register contract | No FPGA implementation run required. |
 
-Keep checksums and build inputs with each saved result. An active PAR process can create `routed.ncd` before it finishes routing. Confirm completion in `routed.par` and check the final timing report. An intermediate count in the log cannot resume an in-memory routing iteration.
+Keep checksums and build inputs with each saved result. The launcher records `map.sha256` before starting PAR. An active PAR process can create `routed.ncd` before it finishes routing. Confirm completion in `routed.par` and check the final timing report. An intermediate count in the log cannot resume an in-memory routing iteration. See [restart after MAP](audit/README.md#restart-after-map) for the four-CPU routing-only retry and launcher tests.
 
 For a **new** system run on an ISE machine with multiple CPUs, try `bash scripts/ise_parallel.sh 4` after sourcing the same ISE environment. The [optional launcher](scripts/ise_parallel.sh) accepts 2, 3 or 4 online processors. It requests `-mt 2` for MAP and the requested count for PAR. See [ISE UG628, MAP and PAR options](https://docs.amd.com/api/khub/documents/OxIb6JgZldFkcqM0jPOm9A/content#page=119). It leaves the single-CPU command unchanged. Retain `parallel.txt` and `parallel.sha256` alongside the [source manifest](audit/README.md) for that run. Compare elapsed stage times, resources and final slack against the same input revision. Only command construction has been tested with stand-ins. No measured acceleration yet.
 

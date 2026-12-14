@@ -32,8 +32,10 @@ def results(directory, top):
     if (
         "All signals are completely routed." not in par
         or "All constraints were met." not in timing
+        or not re.search(r"^Analysis completed\b", timing, re.MULTILINE)
+        or int(field(r"^Timing errors:\s+(\d+)\b", timing))
     ):
-        raise ValueError("Incomplete routing or failed constraints")
+        raise ValueError("Incomplete routing, incomplete timing or failed constraints")
     core = timing.split("Timing constraint: TS_core_clk =", 1)[-1].split(
         "Timing constraint:", 1
     )[0]

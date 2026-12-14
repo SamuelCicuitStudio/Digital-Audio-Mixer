@@ -611,3 +611,18 @@ The [master scene test](../../control-ui/tests/playback.py) restored saved chann
 [ADR-005](../decisions/ADR-005.md) compares the STM32H7S3L8 and an ESP32-C5 radio against an integrated ESP32-S31 option. The [sizing tool](../../control-ui/tools/controller_budget.py) measured the current offline files and three example scene sizes. The STM32 slave transmit specification excludes the current 192 kHz TDM8 layout. Neither option has been tested on hardware. No GPIO, controller or pinout was committed for manufacture.
 
 The [startup test](../../fpga/audit/boot_profile.sh) exercised the same FLEX guard as the ongoing ISE run. Icarus and Verilator agreed on six pre-tick combinations for 8 inputs and 4 outputs and two late requests. The guard still resets to 6/6. A supervisor needs to write the requested profile before starting audio. No changes were made to the implementation sources.
+
+## S030Y
+
+**14 December 2026 — Reusing placement after a routing interruption**
+
+The first revision T routing attempt stopped on request after 2 h 44 min. Its last update showed 12,559 connections left. PAR left a byte-for-byte copy of the placed design in the route file and returned success. We stopped the ensuing timing analysis and excluded that run. The [four-CPU retry](../../fpga/audit/README.md#restart-after-map) started from the original single-CPU placement. SHA-256 checks passed before and after the transfer for both files.
+
+| Input | SHA-256 |
+| --- | --- |
+| `mapped.ncd` | `6f5a98f7b981bd1f8f2a14d63c38979d2bb21adac01abdcaa74968bee0a76262` |
+| `design.pcf` | `7ac439456d0837e18d22050510fca9a20b308900df75ada202f7812f71d5be92` |
+
+ISE confirmed multithreaded routing. The VM clock fell behind the host, making the displayed elapsed times unsuitable for comparing speed. No timing result is inferred from intermediate counts.
+
+The [launcher](../../fpga/scripts/ise.sh) now records placement hashes and checks for complete routing before TRCE. The [exporter](../../fpga/scripts/summarize.py) previously accepted a truncated copy of a passing timing report. It now accepts the four completed reference runs and rejects all eight damaged copies. The [replay tests](../../fpga/audit/launcher_test.py) preserve the originals. All 59 Python regression tests passed and the revision T checkpoint matched 155 input digests. The running implementation uses unchanged RTL and constraints.
