@@ -28,14 +28,14 @@ p{color:#304b5a;line-height:1.5;margin:15px 0 0}
 </style>
 <main>
 <header><div><small>@DETAIL@  /  UCS238-80-140BB3KS</small>
-<h1>Digital Audio Mixer</h1></div><div id="readout">238 × 80 × 140 mm</div></header>
+<h1>Digital Audio Mixer</h1></div><div id="readout">238 × 80 × 140 mm body</div></header>
 <nav aria-label="Model views">
 <div class="tools" id="views"><button data-view="angle">3D</button><button data-view="front">Front</button><button data-view="right">Right</button><button data-view="top">Top</button><button data-view="rear">Rear</button><button data-view="inside">Inside</button><button data-view="plan">PCB plan</button><button data-view="air">Fan</button></div>
-<div class="tools"><label><input id="dim" type="checkbox" checked> Dimensions</label><label><input id="cover" type="checkbox" checked> Upper cover</label><label><input id="boards" type="checkbox" checked> PCBs</label><label><input id="fan" type="checkbox" checked> Fan</label><label><input id="plates" type="checkbox" checked> Panels</label><label><input id="feet" type="checkbox" checked> S feet</label><button id="reset">Reset</button></div>
+<div class="tools"><label><input id="dim" type="checkbox" checked> Dimensions</label><label><input id="cover" type="checkbox" checked> Upper cover</label><label><input id="boards" type="checkbox" checked> PCBs</label><label><input id="fan" type="checkbox" checked> Fan</label><label><input id="plates" type="checkbox" checked> Panels</label><label><input id="handles" type="checkbox" checked> Handles</label><label><input id="power" type="checkbox" checked> Supply</label><label><input id="feet" type="checkbox" checked> S feet</label><button id="tx" aria-pressed="false">FLEX socket</button><button id="reset">Reset</button></div>
 </nav>
 <section><canvas tabindex="0" id="model" aria-label="Rotatable enclosure. Drag or use arrow keys. Scroll or press plus or minus to zoom."></canvas><canvas id="labels" aria-hidden="true"></canvas><p id="err"></p></section>
 <footer><span>Drag to rotate · Scroll to zoom · Arrow keys rotate · + / − zoom</span><strong id="rack"></strong></footer>
-<p><strong>Proposed layout · 218 × 90 mm main PCB.</strong> The fan occupies the left side, 65 mm behind the front rim and 48 mm above the base. Choose PCB plan to see the card reservation and airflow direction. Hide Panels to check connector seating.</p>
+<p><strong>Proposed layout · 142 × 90 mm main PCB.</strong> Side brackets add 40 mm to the width. The metal grips project 35 mm forward. The brown block reserves space for an internal supply. PHONES LEVEL adjusts only the local Main headphone jack. Select <b>FLEX socket</b> to replace the standard cap with a second SMA for a fit check. The TX feed, card and antennas are outside this study.</p>
 <p><strong>Fit study only.</strong> @SCOPE@ The enclosure follows Takachi catalogue sections. Board outlines show pin clearance areas. Test seating, ventilation, noise and assembly before cutting either panel.</p>
 </main>
 <script>
@@ -54,10 +54,12 @@ function render(right,up,near,scale){
  const width=canvas.width,height=canvas.height,frame=surface.createImageData(width,height);
  const depth=new Float32Array(width*height);depth.fill(-10000);
  const pixels=frame.data;
+ const kit=get('tx').getAttribute('aria-pressed')==='true';
  for(const p of parts){
-  if((p.group==='upper'&&!get('cover').checked)||
+  if((p.variant && p.variant!==(kit?'kit':'standard'))||
+     (p.group==='upper'&&!get('cover').checked)||
      (['front','rear'].includes(p.group)&&!get('plates').checked)||
-     (['boards','feet','fan'].includes(p.group)&&!get(p.group).checked))continue;
+     (['boards','feet','fan','power','handles'].includes(p.group)&&!get(p.group).checked))continue;
   const v=p.points,indices=p.indices, [cr,cg,cb]=p.color;
   for(let i=0;i<v.length;i+=3){
    const x=v[i],y=v[i+1],z=v[i+2];
@@ -79,8 +81,8 @@ function render(right,up,near,scale){
    const wall=(p.group==='back_parts'&&near[2]<0)?-near[2]:(['sockets','controls'].includes(p.group)&&near[2]>0?near[2]:0);
    const recess=Math.max(0,D/2-4.75-Math.abs((v[a+2]+v[b+2]+v[c+2])/3));
    const localX=(v[a]+v[b]+v[c])/3+W/2,localY=(v[a+1]+v[b+1]+v[c+1])/3+H/2;
-   const port=p.group==='back_parts'&&[100,132,166].some(x=>Math.abs(localX-x)<6.4)&&Math.abs(localY-40)<6.4&&recess<18;
-   const phones=p.group==='controls'&&Math.hypot(localX-218,localY-16)<1.75;
+   const port=((p.group==='back_parts'&&[100,132].some(x=>Math.abs(localX-x)<6.4)&&Math.abs(localY-40)<6.4)||(p.group==='controls'&&Math.abs(localX-217.5)<6.4&&Math.abs(localY-46)<6.4))&&recess<18;
+   const phones=p.group==='controls'&&Math.hypot(localX-210.5,localY-10.5)<1.75;
    const light=(.49+.90*Math.max(0,(-.43*nx+.79*ny+.45*nz)/size))*
      (1-.93*wall*Math.min(1,recess/7))*(port||phones?1-.78*wall:1);
    const sheen=62*Math.pow(Math.max(0,(-.26*nx+.51*ny+.819*nz)/size),25)+12*(1-nz/size);
@@ -122,7 +124,7 @@ async function start(){
  const stream=new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate'));
  const d=new DataView(await new Response(stream).arrayBuffer());let pos=0;
  projected=new Float32Array(3*Math.max(...groups.map(g=>g[2])));
- for (const [group,color,n,count] of groups){
+ for (const [group,color,n,count,name] of groups){
   const points=new Float32Array(n*3),indices=new Uint32Array(count*3);
   for(let i=0;i<n*3;i+=3){
    points[i]=d.getInt16(pos,true)/100-W/2;
@@ -130,7 +132,14 @@ async function start(){
    points[i+2]=d.getInt16(pos+4,true)/100+D/2;pos+=6;
   }
   for(let i=0;i<count*3;i++){indices[i]=d.getUint32(pos,true);pos+=4}
-  parts.push({group,color:color.match(/[0-9a-f]{2}/ig).map(c=>parseInt(c,16)),points,indices});
+  const part={group,color:color.match(/[0-9a-f]{2}/ig).map(c=>parseInt(c,16)),points,indices};
+  if(name==='FLEX_blank')part.variant='standard';
+  parts.push(part);
+  if(name.startsWith('WI_FI_')){
+   const shifted=points.slice();
+   for(let i=0;i<shifted.length;i+=3)shifted[i]+=@TX_OFFSET@;
+   parts.push({...part,points:shifted,variant:'kit'});
+  }
  }
  new ResizeObserver(draw).observe(canvas);draw();
 }
@@ -142,7 +151,10 @@ function draw(){
  ctx.setTransform(ratio,0,0,ratio,0,0);
  const a=Math.cos(yaw),b=Math.sin(yaw),c=Math.cos(pitch),d=Math.sin(pitch);
  const right=[a,0,-b],up=[-b*d,c,-a*d],near=[b*c,d,a*c];
- const extent=v=>dot(v.map(Math.abs),[W,H+8,D+28]);
+ const handles=get('handles').checked;
+ const span=W+(handles?40:0);
+ get('readout').textContent=handles?'278 mm across handles · 238 mm body':'238 × 80 × 140 mm body';
+ const extent=v=>dot(v.map(Math.abs),[span,H+8,D+(handles?72:24)]);
  const k=zoom*Math.min((w-(w<540?98:148))/extent(right),(h-108)/extent(up));
  const pt=p=>[w/2+k*dot(right,p),h/2-k*dot(up,p)];
  render(right,up,near,k*ratio);
@@ -160,16 +172,15 @@ function draw(){
   ctx.fillText(value+' mm',0,0);ctx.restore();
  }
  if(get('dim').checked){
-  const x=W/2,y=H/2,z=D/2,side=a>=0?1:-1,hand=b>=0?1:-1,above=c>=0&&d>=0?1:-1;
+  const x=span/2,y=H/2,z=D/2,side=a>=0?1:-1,hand=b>=0?1:-1,above=c>=0&&d>=0?1:-1;
   const edge=hand*side;
-  measure([-x,-above*y,side*z],[x,-above*y,side*z],W,side*above*22);
+  measure([-x,-above*y,side*z],[x,-above*y,side*z],span,side*above*22);
   measure([-edge*x,-y,side*z],[-edge*x,y,side*z],H,-hand*22);
   measure([hand*x,-above*y,-z],[hand*x,-above*y,z],D,-hand*above*22);
  }
  if(get('plates').checked&&active==='rear'&&k>2.35){
   ctx.font='bold '+Math.min(14,k*2.6)+'px system-ui';ctx.textAlign='center';ctx.fillStyle='#e6f7ff';
-  const names=['WI-FI','USB-C','ETHERNET','LINK A','LINK B','DC IN','POWER','FLEX'];
-  @REAR@.forEach((p,i)=>ctx.fillText(names[i],...pt([W/2-p.x,20,-D/2])));
+  @REAR@.forEach(p=>ctx.fillText(p.name,...pt([W/2-p.x,p.name==='AC IN'?-6:20,-D/2])));
  }
  if(active==='plan'&&!get('cover').checked&&get('boards').checked){
   const at=(x,d)=>pt([x-W/2,0,D/2-d]);
@@ -183,23 +194,26 @@ function draw(){
    const tw=ctx.measureText(msg).width+14;
    ctx.fillStyle=color;ctx.fillRect(u-tw/2,v-13,tw,21);ctx.fillStyle='white';ctx.fillText(msg,u,v+2);
   }
-  box(10,40,218,90,'#65f1dd');box(10,96,35,25,'#ffcb74');
-  tag(28,108,'FLEX','#945621');tag(119,57,'218 × 90 mm','#08564d');
-  if(k>2.25){
-   tag(104,28,'2 × 196 × 32  ·  AUDIO');tag(132,105,'96 × 33  ·  DATA');
+  box(86,40,142,90,'#65f1dd');box(94,55,35,25,'#ffcb74');
+  if(k>1.35)tag(111,68,'FLEX','#945621');
+  tag(168,68,'142 × 90 mm','#08564d');
+  if(get('power').checked)tag(52,86,'AC / DC','#743b1a');
+  if(k>1.85){
+   tag(104,28,'2 × 196 × 32  ·  AUDIO');tag(118,105,'62 × 33  ·  LINK');
    if(get('fan').checked){
-    tag(25,68,'EXHAUST','#903d26');tag(210,68,'INLET','#0b637b');
-    tag(119,78,'←   AIRFLOW TARGET   ←','#0b637b');
+    tag(25,54,'EXHAUST','#903d26');tag(210,54,'INLET','#0b637b');
+    tag(148,48,'←   AIRFLOW TARGET   ←','#0b637b');
    }
   }
  }
  if(get('plates').checked&&active==='front'&&k>2.35){
   ctx.font='bold '+Math.min(15,k*2.6)+'px system-ui';ctx.textAlign='center';ctx.fillStyle='#e6f7ff';
   if(k>3.2){
-   ctx.fillStyle='#a6f8ff';ctx.fillText('M01',...pt([99,24,D/2]));
-   ctx.fillStyle='#e6f7ff';ctx.font='600 '+Math.min(13,k*2.45)+'px system-ui';
-   ctx.fillText('PHONES',...pt([99,-34,D/2]));
-   ['USB','LAN','SYNC','SYS','SIG'].forEach((name,i)=>ctx.fillText(name,...pt([101,9-i*5.5,D/2])));
+   ctx.font='600 '+Math.min(12,k*2.1)+'px system-ui';
+   for(const [x,y,t] of [[210.5,4.7,'WI-FI'],[225.5,4.7,get('tx').getAttribute('aria-pressed')==='true'?'RF TX':'FLEX'],[217.5,50,'ETHERNET'],[210.5,62,'USB-C'],[210.5,76,'PHONES'],[225.5,55,'LEVEL']]){
+     ctx.fillText(t,...pt([x-W/2,H/2-y,D/2]));
+   }
+   ctx.font='bold '+Math.min(15,k*2.6)+'px system-ui';
   }
   for (const p of sockets)ctx.fillText(p.name,...pt([p.x-W/2,H/2-(p.rotation?76.7:5.8),D/2]));
  }
@@ -215,7 +229,12 @@ function rotate(x,y){active='';yaw+=x;pitch=Math.max(-Math.PI/2,Math.min(Math.PI
 function magnify(z){zoom=Math.max(.55,Math.min(4,zoom*z));draw()}
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>select(b.dataset.view));
 document.querySelectorAll('input').forEach(x=>x.onchange=draw);
-get('reset').onclick=()=>{document.querySelectorAll('input').forEach(x=>x.checked=true);select('angle')};
+get('tx').onclick=()=>{
+ const tx=get('tx');
+ tx.setAttribute('aria-pressed',tx.getAttribute('aria-pressed')!=='true');
+ draw();
+};
+get('reset').onclick=()=>{get('tx').setAttribute('aria-pressed','false');document.querySelectorAll('input').forEach(x=>x.checked=true);select('angle')};
 canvas.onpointerdown=e=>{dragging=true;canvas.setPointerCapture(e.pointerId)};
 canvas.onlostpointercapture=()=>{dragging=false;draw()};
 canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId))rotate(-e.movementX*.009,e.movementY*.009)};

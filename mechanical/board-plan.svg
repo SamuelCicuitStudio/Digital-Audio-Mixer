@@ -3,7 +3,7 @@
 <desc id="desc">The main board lies below the rear boards. The audio rows have separate carriers. Air goes from the right intake towards the left fan.</desc>
 <style>text{font-family:Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
 <rect x="0" y="0" width="1560" height="1040" rx="0" fill="#f3f7f8" stroke="none" stroke-width="2" />
-<text x="50" y="55" font-size="18" fill="#0b756e" text-anchor="start" font-weight="600">DIGITAL AUDIO MIXER     /     MECHANICAL STUDY     /     15</text>
+<text x="50" y="55" font-size="18" fill="#0b756e" text-anchor="start" font-weight="600">DIGITAL AUDIO MIXER     /     MECHANICAL STUDY     /     16</text>
 <text x="50" y="115" font-size="48" fill="#112e3b" text-anchor="start" font-weight="600">Board space and side cooling</text>
 <text x="1505" y="106" font-size="24" fill="#446073" text-anchor="end" font-weight="600">238 × 80 × 140 mm   ·   proposal</text>
 <path d="M50 145L1510 145" stroke="#bed1d9" stroke-width="2"/>
@@ -72,35 +72,37 @@
 <path d="M995 790L995 230" stroke="#dce6ea" stroke-width="1"/>
 <path d="M87 774L1015 774" stroke="#112e3b" stroke-width="5"/>
 <path d="M87 246L1015 246" stroke="#112e3b" stroke-width="5"/>
-<rect x="115" y="270" width="872" height="360" rx="3" fill="#d6f0ed" stroke="#0b756e" stroke-width="2" />
-<rect x="415" y="262" width="384" height="132" rx="3" fill="#cce1ef" stroke="#216291" stroke-width="2" />
-<text x="607.0" y="334.0" font-size="17" fill="#216291" text-anchor="middle" font-weight="600">DATA    96 × 33</text>
+<rect x="419" y="270" width="568" height="360" rx="3" fill="#d6f0ed" stroke="#0b756e" stroke-width="2" />
+<rect x="419" y="262" width="248" height="132" rx="3" fill="#cce1ef" stroke="#216291" stroke-width="2" />
+<text x="543.0" y="334.0" font-size="17" fill="#216291" text-anchor="middle" font-weight="600">LINK    62 × 33</text>
 <rect x="105.0" y="638" width="784.0" height="128" rx="3" fill="#cce1ef" stroke="#216291" stroke-width="2" />
 <text x="497.0" y="708.0" font-size="17" fill="#216291" text-anchor="middle" font-weight="600">AUDIO    2 × 196 × 32</text>
-<rect x="311" y="254" width="80" height="116" rx="3" fill="#cce1ef" stroke="#216291" stroke-width="2" />
-<text x="351.0" y="318.0" font-size="17" fill="#216291" text-anchor="middle" font-weight="600">DC</text>
-<rect x="815" y="254" width="80" height="96" rx="3" fill="#cce1ef" stroke="#216291" stroke-width="2" />
-<text x="855.0" y="308.0" font-size="17" fill="#216291" text-anchor="middle" font-weight="600">USB</text>
-<rect x="935" y="256.0" width="56" height="98.0" rx="3" fill="#cce1ef" stroke="#216291" stroke-width="2" />
-<text x="963.0" y="311.0" font-size="17" fill="#216291" text-anchor="middle" font-weight="600">RF</text>
-<rect x="903" y="673.6" width="88" height="88.0" rx="3" fill="#cce1ef" stroke="#216291" stroke-width="2" />
-<text x="947.0" y="723.6" font-size="17" fill="#216291" text-anchor="middle" font-weight="600">PH</text>
-<circle cx="135" cy="610" r="6" fill="white" stroke="#0b756e" stroke-width="2"/>
-<circle cx="135" cy="290" r="6" fill="white" stroke="#0b756e" stroke-width="2"/>
+<rect x="889.0" y="642" width="112.0" height="121.6" rx="3" fill="#cce1ef" stroke="#216291" stroke-width="2" />
+<text x="945.0" y="698" font-size="16" fill="#216291" text-anchor="middle" font-weight="600">FRONT</text>
+<text x="945.0" y="722" font-size="16" fill="#216291" text-anchor="middle" font-weight="600">I/O</text>
+<rect x="167" y="266" width="232" height="364" rx="3" fill="#ffeadb" stroke="#a04e16" stroke-width="2" />
+<rect x="179" y="274" width="208" height="348" rx="3" fill="#f6ceaf" stroke="#a04e16" stroke-width="2" />
+<rect x="194.0" y="249.0" width="178.0" height="145.0" rx="3" fill="#fff4ee" stroke="#a04e16" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="283" y="322" font-size="17" fill="#a04e16" text-anchor="middle" font-weight="600">C14 + I/O</text>
+<text x="283" y="354" font-size="16" fill="#a04e16" text-anchor="middle" font-weight="600">above supply</text>
+<text x="283" y="438" font-size="20" fill="#a04e16" text-anchor="middle" font-weight="600">AC / DC</text>
+<text x="283" y="466" font-size="17" fill="#a04e16" text-anchor="middle" font-weight="600">52 × 87</text>
+<circle cx="439" cy="610" r="6" fill="white" stroke="#0b756e" stroke-width="2"/>
+<circle cx="439" cy="290" r="6" fill="white" stroke="#0b756e" stroke-width="2"/>
 <circle cx="967" cy="610" r="6" fill="white" stroke="#0b756e" stroke-width="2"/>
 <circle cx="967" cy="290" r="6" fill="white" stroke="#0b756e" stroke-width="2"/>
-<rect x="115" y="306" width="140" height="100" rx="3" fill="#fff1d5" stroke="#a04e16" stroke-width="2" stroke-dasharray="7 4"/>
-<text x="185.0" y="350" font-size="18" fill="#a04e16" text-anchor="middle" font-weight="600">FLEX</text>
-<text x="185.0" y="378" font-size="16" fill="#a04e16" text-anchor="middle" font-weight="600">35 × 25</text>
+<rect x="451" y="470" width="140" height="100" rx="3" fill="#fff1d5" stroke="#a04e16" stroke-width="2" stroke-dasharray="7 4"/>
+<text x="521.0" y="514" font-size="18" fill="#a04e16" text-anchor="middle" font-weight="600">FLEX</text>
+<text x="521.0" y="542" font-size="16" fill="#a04e16" text-anchor="middle" font-weight="600">35 × 25</text>
 <rect x="99.4" y="450" width="49.6" height="160" rx="3" fill="#fae4d1" stroke="#a04e16" stroke-width="2" />
 <text x="124.2" y="534" font-size="15" fill="#a04e16" text-anchor="middle" font-weight="600">FAN</text>
-<text x="551" y="450" font-size="28" fill="#0b756e" text-anchor="middle" font-weight="600">MAIN    218 × 90 mm</text>
-<path d="M883 530L227 530" stroke="#0b756e" stroke-width="4"/>
-<path d="M227 530L251 542" stroke="#0b756e" stroke-width="4"/>
-<path d="M227 530L251 518" stroke="#0b756e" stroke-width="4"/>
-<text x="551" y="514" font-size="17" fill="#0b756e" text-anchor="middle" font-weight="600">Airflow target above the board</text>
-<text x="203" y="574" font-size="16" fill="#a04e16" text-anchor="middle" font-weight="600">Exhaust</text>
-<text x="931" y="534" font-size="16" fill="#0b756e" text-anchor="middle" font-weight="600">Intake</text>
+<text x="707" y="442" font-size="28" fill="#0b756e" text-anchor="middle" font-weight="600">MAIN    142 × 90 mm</text>
+<path d="M887 594L227 594" stroke="#0b756e" stroke-width="4"/>
+<path d="M227 594L251 606" stroke="#0b756e" stroke-width="4"/>
+<path d="M227 594L251 582" stroke="#0b756e" stroke-width="4"/>
+<text x="715" y="582" font-size="17" fill="#0b756e" text-anchor="middle" font-weight="600">Air path above supply</text>
+<text x="231" y="562" font-size="16" fill="#a04e16" text-anchor="middle" font-weight="600">Exhaust</text>
+<text x="931" y="594" font-size="16" fill="#0b756e" text-anchor="middle" font-weight="600">Intake</text>
 <text x="75" y="851" font-size="19" fill="#446073" text-anchor="start" font-weight="600">Front rim    /    X increases rightward. Depth increases toward the rear.</text>
 <text x="75" y="900" font-size="21" fill="#112e3b" text-anchor="start" font-weight="600">The two audio carriers have 5.70 mm between facing board surfaces.</text>
 <text x="75" y="935" font-size="19" fill="#446073" text-anchor="start" font-weight="600">The connector tails reduce the smallest nominal gap to 1.80 mm before solder.</text>
@@ -141,17 +143,12 @@
 <rect x="1253" y="758" width="140" height="12" rx="4" fill="#dbe5e9" stroke="none" stroke-width="2" />
 <rect x="1253" y="758" width="31.865671641791053" height="12" rx="4" fill="#0b756e" stroke="none" stroke-width="2" />
 <text x="1502" y="771" font-size="17" fill="#446073" text-anchor="end" font-weight="600">15.25 mm</text>
-<text x="1090" y="822" font-size="18" fill="#112e3b" text-anchor="start" font-weight="600">Fan body</text>
+<text x="1090" y="822" font-size="18" fill="#112e3b" text-anchor="start" font-weight="600">Upper cover</text>
 <rect x="1253" y="809" width="140" height="12" rx="4" fill="#dbe5e9" stroke="none" stroke-width="2" />
-<rect x="1253" y="809" width="36.35820895522388" height="12" rx="4" fill="#0b756e" stroke="none" stroke-width="2" />
-<text x="1502" y="822" font-size="17" fill="#446073" text-anchor="end" font-weight="600">17.40 mm</text>
-<text x="1090" y="873" font-size="18" fill="#112e3b" text-anchor="start" font-weight="600">DC carrier</text>
-<rect x="1253" y="860" width="140" height="12" rx="4" fill="#dbe5e9" stroke="none" stroke-width="2" />
-<rect x="1253" y="860" width="47.64179104477611" height="12" rx="4" fill="#0b756e" stroke="none" stroke-width="2" />
-<text x="1502" y="873" font-size="17" fill="#446073" text-anchor="end" font-weight="600">22.80 mm</text>
-<text x="1090" y="924" font-size="18" fill="#112e3b" text-anchor="start" font-weight="600">Upper cover</text>
-<rect x="1253" y="911" width="140" height="12" rx="4" fill="#dbe5e9" stroke="none" stroke-width="2" />
-<rect x="1253" y="911" width="139.7910447761194" height="12" rx="4" fill="#0b756e" stroke="none" stroke-width="2" />
-<text x="1502" y="924" font-size="17" fill="#446073" text-anchor="end" font-weight="600">66.90 mm</text>
-<text x="1090" y="986" font-size="18" fill="#a04e16" text-anchor="start" font-weight="600">Keep the FLEX footprint clear.</text>
+<rect x="1253" y="809" width="139.7910447761194" height="12" rx="4" fill="#0b756e" stroke="none" stroke-width="2" />
+<text x="1502" y="822" font-size="17" fill="#446073" text-anchor="end" font-weight="600">66.90 mm</text>
+<text x="1090" y="875" font-size="17" fill="#a04e16" text-anchor="start" font-weight="600">POWER BAY   /   SEPARATE CARRIER</text>
+<text x="1090" y="909" font-size="18" fill="#112e3b" text-anchor="start" font-weight="600">2.9 mm nominal gap to the inlet zone.</text>
+<text x="1090" y="941" font-size="17" fill="#446073" text-anchor="start" font-weight="600">Electrical and thermal review pending.</text>
+<text x="1090" y="975" font-size="16" fill="#446073" text-anchor="start" font-weight="600">Front I/O groups several stacked boards.</text>
 </svg>

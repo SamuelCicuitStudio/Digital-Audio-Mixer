@@ -61,44 +61,43 @@ export const analog = rows.flatMap((y, r) =>
     );
   }),
 );
-export const screen = feature('front', 'DISPLAY', 218, 15, 24, 20, 0, 2);
-export const lamps = ['USB', 'LAN', 'SYNC', 'SYS', 'SIG'].map((n, i) =>
-  feature('front', n, 210, 30 + i * 5.5, 4, 4),
-);
-export const monitor = feature('front', 'MAIN PHONES', 218, 64, 14, 13);
-// Viewed from the rear. The same centreline keeps all service leads easy to trace.
-// FLEX reserves access for the optional kit. The standard panel has a blank at this position.
+// Controls fit in the strip beyond the Main pair. Dimensions refer to the body.
+export const frontFeatures = [
+  ['antenna', 210.5, 10.5, 'WI-FI', 12, 12],
+  ['blank', 225.5, 10.5, 'FLEX', 12, 12],
+  ['jack', 217.5, 34, 'ETHERNET', 29, 34],
+  ['usb', 210.5, 56, 'USB-C', 15.5, 9],
+  ['phones', 210.5, 69.5, 'MAIN PHONES', 14, 13],
+  ['level', 225.5, 64.5, 'PHONES LEVEL', 13, 17],
+].map(([shape, x, y, name, w, h]) => ({ ...feature('front', name, x, y, w, h), shape }));
+export const grips = { extension: 20, pitch: 64, reach: 35, diameter: 8, offset: 10 };
 export const rearFeatures = [
-  ['antenna', 16, 'WI-FI', 'HOTSPOT', 12, 12],
-  ['usb', 43, 'USB-C', 'TO PC', 16, 10],
-  ['jack', 72, 'ETHERNET', 'CONTROL', 29, 34],
-  ['link', 106, 'LINK A', '', 27, 34],
-  ['link', 138, 'LINK B', '', 27, 34],
-  ['dc', 169, 'DC IN', '', 20, 20],
-  ['toggle', 195, 'POWER', 'ON / OFF', 18, 26],
-  ['blank', 222, 'FLEX', 'RESERVED', 12, 12],
-].map(([shape, x, name, legend, w, h]) => ({
-  ...feature('rear', name, x, body.height / 2, w, h),
+  ['link', 106, 'LINK A', 27, 34],
+  ['link', 138, 'LINK B', 27, 34],
+  ['ac', 186, 'AC IN', 44.5, 30],
+].map(([shape, x, name, w, h]) => ({
+  ...feature('rear', name, x, shape === 'ac' ? 23 : body.height / 2, w, h),
   shape,
-  legend,
 }));
-const items = [...analog, screen, ...lamps, monitor, ...rearFeatures];
+const items = [...analog, ...frontFeatures, ...rearFeatures];
 const close = (a, b) => assert.ok(Math.abs(a - b) < 1e-6, a + ' vs ' + b);
 export function panelSchedule() {
-  assert.equal(items.length, 29);
+  assert.equal(items.length, 23);
   assert.deepEqual(
     rearFeatures.map((p) => p.name),
-    ['WI-FI', 'USB-C', 'ETHERNET', 'LINK A', 'LINK B', 'DC IN', 'POWER', 'FLEX'],
+    ['LINK A', 'LINK B', 'AC IN'],
   );
   assert.deepEqual(
-    rearFeatures.filter((p) => p.shape === 'antenna').map((p) => p.legend),
-    ['HOTSPOT'],
+    frontFeatures.map((p) => p.name),
+    ['WI-FI', 'FLEX', 'ETHERNET', 'USB-C', 'MAIN PHONES', 'PHONES LEVEL'],
   );
   assert.equal(new Set(items.map((p) => p.face + p.name)).size, items.length);
   close(
     depthZones.reduce((a, b) => a + b),
     body.insideDepth,
   );
+  close(body.width + grips.extension * 2, 278);
+  close((body.height - grips.pitch) / 2, 8);
   close(body.rackUnit * 2 - body.height, 8.9);
   close(body.rackUnit * 2 - body.height - body.foot, 5.9);
   close(body.depth - 2 * (panelInset + body.panel), 130.5);

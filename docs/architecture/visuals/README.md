@@ -1,8 +1,8 @@
 # Mixer and receiver gallery
 
-[Product guide](../PRODUCT-CONCEPT.md) · [Rack installation](23-rack.svg) · [Print mock-up](mockup-a4.pdf) · [Earlier drawings](../PRODUCT-CONCEPT.md#earlier-drawings) · [Session S015](../../progress/SESSION-LOG.md#s015)
+[Product guide](../PRODUCT-CONCEPT.md) · [Rack installation](23-rack.svg) · [Print mock-up](mockup-a4.pdf) · [Earlier drawings](../PRODUCT-CONCEPT.md#earlier-drawings) · [Session S016](../../progress/SESSION-LOG.md#s016)
 
-[![Compact mixer, twelve sockets with a separate Main pair](01-compact.png)](02-front.svg)
+[![Current front panel with two handles](../../../mechanical/front-view.png)](02-front.svg)
 
 ## Mixer
 
@@ -12,8 +12,8 @@
 | [3D model and viewer](../../../mechanical/README.md) · [Orthographic views](29-envelope.svg) | Body, removable covers, panel recess and example S feet |
 | [Reference pattern](print-reference.svg) · [Panel contact detail](30-panel-check.svg) | Confirm Neutrik seating and fixing clearances on a sample |
 | [Chassis dimensions](26-chassis.svg) · [Feature coordinates](panel-centres.csv) | 238 × 80 × 140 mm body, connector positions and depth allocation |
-| [Front drawing](02-front.svg) | Twelve NCJ6FA-H sockets in two rows of six, two fixed Main XLRs, summary display and PHONES |
-| [Standard rear](03-rear.svg) | Hotspot antenna, USB-C to PC, Ethernet, LINK A and B, DC input, power switch and covered FLEX position |
+| [Front drawing](02-front.svg) | Twelve NCJ6FA-H sockets in two rows of six, two fixed Main XLRs, antenna positions, Ethernet, USB-C, PHONES and LEVEL |
+| [Rear](03-rear.svg) | LINK A and B plus switched C14 AC entry |
 | [Standard and optional kit](27-flex.svg) | Empty slot, card appearance and insertion, antenna access and installed TX |
 | [Radio paths](22-radio.svg) · [One card across six mixers](28-linked-cue.svg) | The optional card sends a single stereo cue to the engineer. Phone monitoring stays on Main L/R. |
 | [Top](04-enclosure.svg) · [Both sides](05-side.svg) | Plain stock lid and unvented walls |
@@ -41,24 +41,26 @@
 
 Run `node docs/architecture/visuals/build.mjs` from the project root. The [generator](build.mjs) uses Node.js built-ins to check the [chassis geometry](chassis.mjs) and write 29 self-contained SVGs and a [CSV of feature positions](panel-centres.csv). Edit dimensions and reservations in the geometry file, then update the captions and [decision record](../../decisions/ADR-008.md) together. It leaves photos, archives and the PDF unchanged.
 
-The [A4 mock-up](mockup-a4.pdf) includes [both panels](print-panels.svg), [sides and receivers](print-sides.svg) the [footprint](print-plan.svg) and the [connector pattern](print-reference.svg). The standard rear template shows the Wi-Fi mount and FLEX blank. Page two includes the optional 40 × 50 mm RX faces. Export the four SVGs in that order using Chromium, A4 landscape, zero margins, no headers and 100% scale. Check each 50 mm bar before the [fit procedure](../PRODUCT-CONCEPT.md#fit-check).
+The [A4 mock-up](mockup-a4.pdf) includes [both panels](print-panels.svg), [sides and receivers](print-sides.svg) the [footprint](print-plan.svg) and the [connector pattern](print-reference.svg). The standard front template shows the Wi-Fi mount and FLEX blank. Page two includes the optional 40 × 50 mm RX faces. Export the four SVGs in that order using Chromium, A4 landscape, zero margins, no headers and 100% scale. Check each 50 mm bar before the [fit procedure](../PRODUCT-CONCEPT.md#fit-check).
 
 ## Earlier mixer renders
 
-The [S011 twin-antenna render](03-rear-antennas.png) illustrates the appearance with the optional TX antenna installed. The [earlier receiver pair](08-receiver-hero.png), [hand](11-hand.png) and [belt](12-belt.png) predate the size and pairing changes. Use the [current RX dimensions](10-receiver-dimensions.svg) for fit checks.
+The [earlier front render](01-compact.png) predates the handles and front control ports. The [S011 twin-antenna render](03-rear-antennas.png) illustrates the appearance with the optional TX antenna installed. The [earlier receiver pair](08-receiver-hero.png), [hand](11-hand.png) and [belt](12-belt.png) predate the size and pairing changes. Use the [current RX dimensions](10-receiver-dimensions.svg) for fit checks.
 
-The [S010 rear render](../archive/03-compact-rear-s010.png) and [USB surface study](../archive/22-surface-s010.svg) show the previous USB host proposal. The [current rear](03-rear.svg) has one USB-C device port, Wi-Fi antenna and a cover for future antenna access. The [S010 prompt record](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/4a9633548c256f44025395c8123304d19754831741dabb43047a1e0fdef8e3ec/docs/architecture/visuals/README.md#render-prompts) retains the earlier rear prompt.
+The [S010 rear render](../archive/03-compact-rear-s010.png) and [USB surface study](../archive/22-surface-s010.svg) show the previous USB host proposal. The [current front](02-front.svg) carries USB-C, Wi-Fi and the FLEX position. The [S010 prompt record](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/4a9633548c256f44025395c8123304d19754831741dabb43047a1e0fdef8e3ec/docs/architecture/visuals/README.md#render-prompts) retains the earlier rear prompt.
 
 The S008 [family](14-family.png), [front](01-hero.png), [rear](03-equipment.png) and [rack installation](23-installed.png) show the earlier styling. Those images show retired fixed banks. Use the [compact layout](26-chassis.svg) for current fit checks.
 
 ## Render prompts
+
+Archived references for the earlier renders only. Use the [current panel drawings](print-panels.svg) for future renders.
 
 The nine PNGs are AI-generated styling studies. Read coordinates and labels from the editable drawings. The [earlier prompt record](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/8ea26e7421b3dd84af3e1fa4041f3dbdc69f1d93e445aa2c94c69550e10ba5ec/docs/architecture/visuals/README.md#render-prompts) covers the earlier receiver styling.
 
 <details>
 <summary>S010 compact mixer render</summary>
 
-The reference was the [front view](02-front.svg) rasterized at 1180 pixels wide.
+The reference was the [earlier front view](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/0a2e7b8eb9a209930837f8469a24fa3b420f302aaab8f3de813a7056c9bcaeb6/docs/architecture/visuals/02-front.svg) rasterized at 1180 pixels wide.
 
 ```text
 Make a photorealistic engineering product hero shot based EXACTLY on the dark physical mixer inside this attached dimensioned panel illustration.

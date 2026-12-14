@@ -203,3 +203,13 @@ Reimported the STEP exports and checked their solids, bounds and DXF reference c
 Added the [mechanical parts list](../../mechanical/PACKAGING.md), [board plan](../../mechanical/board-plan.svg), trial panel openings, eight board outlines and a side fan option. The detailed local STEP and browser model use Neutrik front and rear sockets, a Crystalfontz display, four KiCad connector models and a Noctua fan. The toggle and indicators follow drawings. The public build includes the sources and reproduction instructions.
 
 The original PHONES position caused 1.0 mm shoulder contact. Moving the jack and carrier 1.10 mm inside cleared it. Checked board windows, fan bracket, accessory seating and reserved FLEX space. The opposing Main pin gap remains 1.8 mm. Review the front connector and control Ethernet fixing contacts in [V11](../validation/TEST-PLAN.md#v11-mixer-fit). The panel pattern, component choices, board sizes and cooling remain provisional.
+
+## S016
+
+**14 December 2026 — Front control strip, handles and switched AC**
+
+Kept the 238 × 80 × 140 mm body and all fourteen analog positions. Moved Ethernet, USB-C and both antenna positions to the [front](../architecture/visuals/02-front.svg). Removed the mixer display and LEDs. Added local PHONES level and a pair of metal handles on separate brackets. The [rear](../architecture/visuals/03-rear.svg) holds LINK A/B and a C14 inlet with a black plastic rocker.
+
+The [fit model](../../mechanical/PACKAGING.md) allows 278 mm across handles and 142 × 90 mm for the main PCB beside the internal supply. Reimported the public and detailed STEP assemblies, checked the DXF, exercised the two viewers and verified the print scale. Both viewers can swap the standard cap for an SMA fit check. The proposed socket bodies clear by 5.48 mm. The detailed build uses the Alps rotary control model. The inlet, supply, brackets, handles and knob cap use project geometry.
+
+**Next check** — Use the unpowered [V11 mock-up](../validation/TEST-PLAN.md#v11-mixer-fit) for plug and hand clearance, antenna movement, handle mounting and panel seating. Review mains safety, heat and board space before hardware release. Refresh the older photographic concepts after the physical layout review.

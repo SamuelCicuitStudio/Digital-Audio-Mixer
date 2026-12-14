@@ -55,7 +55,7 @@ The [kit concept](architecture/WIRELESS-MONITORING.md) has a separate release. O
 
 | Stage | Evidence needed before advancing |
 | --- | --- |
-| 1 · Reserve the interface | Document the motherboard slot, clearance, power headroom, RF separation and rear access. |
+| 1 · Reserve the interface | Document the motherboard slot, clearance, power headroom, RF separation and front antenna access. |
 | 2 · Complete the standard mixer | Verify full wired operation, USB, Wi-Fi, Ethernet, Main playback and linking with all slots empty. |
 | 3 · Evaluate two nRF54L15 development kits | Verify clocks, DMA, radio timings and continuous audio handling. |
 | 4 · Sustain stereo PCM | Compare 24-bit and dithered 16-bit at 48 kHz with overhead and recovery included. |

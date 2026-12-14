@@ -2,13 +2,14 @@
 
 [Overview](../../README.md) · [All images and sources](visuals/README.md) · [Connections](#one-box-in-two-setups) · [Rack](#freestanding-and-rack-use) · [Receiver](#monitoring) · [Event example](#at-the-event) · [Linked mixers](LINKED-MIXERS.md)
 
-**External concept · S015.** A sound engineer can patch twelve analog sockets in any combination of inputs and outputs. Main L/R has its own pair of physical connectors. The starting layout uses six inputs, six line sends and both mains. The standard mixer has Wi-Fi and Ethernet, plus an empty slot for the [future FLEX Monitor kit](WIRELESS-MONITORING.md).
+**External concept · S016.** A sound engineer can patch twelve analog sockets in any combination of inputs and outputs. Main L/R has its own pair of physical connectors. The starting layout uses six inputs, six line sends and both mains. The standard mixer has Wi-Fi and Ethernet, plus an empty slot for the [future FLEX Monitor kit](WIRELESS-MONITORING.md).
 
-[![Compact tabletop mixer with twelve numbered I/O sockets and a dedicated Main column](visuals/01-compact.png)](visuals/02-front.svg)
+[![Mixer with front handles, full analog patch and control strip](../../mechanical/front-view.png)](visuals/02-front.svg)
 
 | Product | Working dimensions | Installation |
 | --- | --- | --- |
-| Mixer | 238 mm wide × 80 mm high × 140 mm deep | Table or one per 19-inch 2U tray |
+| Mixer body | 238 mm wide × 80 mm high × 140 mm deep | Table or one per 19-inch 2U tray |
+| With handles and feet | 278 × 83 × 177.35 mm in the detailed model | Excludes antennas, plugs and cable bends |
 | Optional FLEX Monitor TX | About 35 × 25 mm before connector, retention and antenna space | Power-off installation only |
 | Optional FLEX Monitor RX | About 40 × 50 × 18 mm including closed clip | Wearable, under 80 g target |
 
@@ -16,21 +17,20 @@
 
 ## One box in two setups
 
-The [component selection and board plan](../../mechanical/PACKAGING.md) use a 64 × 48 OLED, five shared status lamps and a 3.5 mm stereo PHONES jack. The rear uses a maintained toggle and separate B-series control and D-series chain connectors. Treat these part numbers as mechanical candidates.
+The [component selection and board plan](../../mechanical/PACKAGING.md) keep the original shell. Two removable brackets place the metal handles outside the analog patch. The front carries everything an engineer normally connects during setup. Only the mixer chain and AC power stay at the rear.
 
 ### Front panel
 
-![Upper row I/O 01–06, lower row I/O 07–12, separate Main L and R, summary screen and PHONES](visuals/02-front.svg)
+![Two rows of six assignable sockets, fixed Main outputs, both antenna positions, Ethernet, USB-C, PHONES and LEVEL](visuals/02-front.svg)
 
-Read the numbers left to right. Each row holds six assignable sockets. The seventh column holds the two fixed male XLRs. A slim strip beside them carries the screen, five shared lamps and the Main headphone jack. This gives **14 program connections plus PHONES**.
+Read the numbers left to right. Each row holds six assignable sockets. The seventh column holds the two fixed male XLRs. The former display and indicator strip now holds the connections and headphone control. Find module ID, input and output totals, link and USB status, sync, meters, clipping and phantom state in the app.
 
 | Mark | Starting patch | What can change |
 | --- | --- | --- |
 | I/O 01–06 | Six mic or line inputs | Any individual position can become a line output. |
 | I/O 07–12 | Six balanced line outputs | Any individual position can become a mic or line input. |
 | MAIN L and R | Stereo PA feed | Always outputs. They consume zero positions from the twelve. |
-| PHONES | Main L/R only | An optional engineer cue never changes this jack. |
-| Screen and shared indicators | Module ID, input and output totals, USB, LAN, SYNC, SYS and SIG | Show channel levels, clipping, phantom state and the port map in software. No individual meter lamps on the panel. |
+| PHONES and LEVEL | 3.5 mm stereo, Main L/R only | Turn the knob to change local headphone volume. The source stays fixed. |
 
 ### Assign a socket
 
@@ -67,22 +67,26 @@ The [connector drawing](visuals/06-connectors.svg) shows the four intended combi
 
 See [V18](../validation/TEST-PLAN.md#v18-socket-direction) for verification. The app workflow, switching circuitry, sensing method and timing remain proposals.
 
-### Rear panel
-
-![Standard rear with the hotspot antenna at left and covered FLEX position at right](visuals/03-rear.svg)
-
-Facing the back of the mixer, read the panel from left to right. Only the Wi-Fi antenna is present as standard. The [dimensioned layout](../decisions/ADR-008.md#rear-coordinates) reserves space for eight features in one row.
+### Front control strip
 
 | Panel label | What connects here |
 | --- | --- |
-| WI-FI · HOTSPOT | The purple antenna serves the built-in dual-band Wi-Fi hotspot. Connect a phone, tablet or computer to control the mixer. |
-| USB-C · TO PC | The mixer is a USB 3.0 audio device. The PC is the host for recording and playback. In a chain, connect only the master to the PC. |
-| ETHERNET · CONTROL | The green Gigabit Ethernet port gives the app a wired control path and Main L/R monitoring. |
+| WI-FI | The purple antenna serves the built-in dual-band Wi-Fi hotspot. Connect a phone, tablet or computer to control the mixer. |
+| FLEX | Covered on the standard mixer. With the future kit fitted, this position takes the external RF TX antenna. |
+| ETHERNET | The green Gigabit Ethernet port gives the app a wired control path and Main L/R monitoring. |
+| USB-C | The mixer is a USB 3.0 audio device. The PC is the host for recording and playback. In a chain, connect only the master to the PC. |
+
+### Rear panel
+
+![Two LINK ports and switched AC inlet](visuals/03-rear.svg)
+
+The [rear layout](../decisions/ADR-008.md#rear-coordinates) groups the two blue chain ports beside the power module. The rocker is reachable with both links connected in the drawing. Check access with real plugs.
+
+| Panel label | What connects here |
+| --- | --- |
 | LINK A | Connect the previous mixer’s LINK B here. Leave A open on the first unit. |
 | LINK B | Connect to the next mixer’s LINK A. Leave B open on the last unit. |
-| DC IN | Connect the mixer’s own DC supply here. The fit model uses a PJ-063AH barrel jack. Final voltage, current and retention remain open. |
-| POWER · ON / OFF | Use the toggle to request power on or off for this mixer. Each linked unit has its own switch. |
-| FLEX · RESERVED | Covered on the standard mixer. With the future kit fitted, this position takes the external RF TX antenna. |
+| AC IN | Rear IEC C14 inlet and black plastic I/O rocker. Each mixer has its own mains lead and switch. |
 
 A standalone mixer leaves both LINK sockets open. The [chain drawing](visuals/16-stack.svg) shows why a middle mixer uses both. The green network port stays available in either setup. The current mixer has no USB-A connector or USB host mode. Direct USB control surfaces are deferred.
 
@@ -96,15 +100,15 @@ Only a module fitted with FLEX Monitor TX needs the second, amber antenna. It ca
 
 ### Where the power goes
 
-The concept uses a separate DC lead for each mixer. Route it along the rear of the rack with strain relief and leave the switch reachable. The mixer must work without computer power. The [power study](../research/POWER.md) uses 24 V as an example. Inlet type, supply rating and mounting remain open. The optional receiver has its own rechargeable battery and a bottom USB-C charging port.
+Each unit must run independently of the computer. The [power study](../research/POWER.md) reserves space for internal conversion. The 24 V rail and 45 W module are sizing examples. A qualified designer must verify the supply, protection, separation, chassis safety and thermal performance. The optional receiver has a separate rechargeable battery and a bottom USB-C charging port.
 
 ### Freestanding and rack use
 
 ![Compact mixer secured on a 19-inch tray with open space on either side](visuals/23-rack.svg)
 
-Use the [238 × 80 × 140 mm case study](../decisions/ADR-008.md) on a table or a secured rack tray. The two dedicated mains add a seventh column and 28 mm to the previous 210 mm sketch. Two boxes would require 476 mm of clear shelf width before fasteners or gaps. Plan **one box per 2U tray**. A six-box stack needs 12U nominally before additional ventilation or supports.
+Use the [238 × 80 × 140 mm body](../decisions/ADR-008.md) on a table or secure it on a rack tray. Allow 20 mm at each side and 35 mm forward for the [handle brackets and grips](../../mechanical/PACKAGING.md#handles-and-rack-clearance). The brackets need load testing. Plan **one box per 2U tray**. A six-box stack uses 12U nominally before additional ventilation or supports.
 
-The S feet raise the body to 83 mm. That leaves 5.9 mm within 2U before the shelf and gaps. The proposed front recess places the combo release about 3 mm beyond the bare case. Dress stage leads below the panel. Keep the microphone releases, screen and PHONES accessible. Measure rear cable bends, the standard Wi-Fi antenna and any installed kit antenna and the front and rear covers under load.
+The S feet raise the body to 83 mm. That leaves 5.9 mm within 2U for the shelf and gaps. Dress leads below the panel. Keep both rows, the Ethernet latch and PHONES LEVEL reachable. A vertical antenna could cross the panel above. Check folded clearance or a separate antenna mount and allow space for both rack covers.
 
 ### Fit check
 
@@ -112,12 +116,12 @@ The S feet raise the body to 83 mm. That leaves 5.9 mm within 2U before the shel
 
 1. Print the [A4 mock-up](visuals/mockup-a4.pdf) at actual size, landscape. Check each 50 mm bar. Page 1 contains the complete front and rear. Page 2 has both sides and the receiver views. Page 3 shows the footprint. Page 4 adds a [front reference pattern](visuals/print-reference.svg) with the 14 central openings and 28 fixings.
 2. Review the [sample-panel contact checks](../../mechanical/README.md#connector-checks) before cutting metal. Confirm the 238 mm face width and 80 mm height. Wrap the sheets around a 140 mm deep model. Compare the [coordinates](visuals/panel-centres.csv) with a real case, including its panel grooves and joints.
-3. Fit all twelve I/O leads, both mains and PHONES. Test all four XLR and TRS input and output combinations, including custom XLR sends and mixed rows. Release I/O 03 and 09 without removing neighbours. Test labels, plugs and screen visibility with the unit above and below eye level.
-4. Secure the box on its tray. Check neighbouring equipment, covers, the Wi-Fi antenna and every rear cable. Check clearance for a future monitor antenna with a mock-up. Test stability separately on a table. Record results under [V11](../validation/TEST-PLAN.md#v11-mixer-fit).
+3. Fit all twelve I/O leads, both mains and PHONES. Test all four XLR and TRS input and output combinations, including custom XLR sends and mixed rows. Release I/O 03 and 09 without removing neighbours. Fit Ethernet and USB-C together. Turn LEVEL through its full travel. Check labels and plug clearance with the unit above and below eye level.
+4. Secure the box on its tray. With the mock-up unpowered, check both handles, neighbouring equipment, covers, the front Wi-Fi antenna and every rear cable. Check clearance for a future monitor antenna with a mock-up. Test stability separately on a table. Record results under [V11](../validation/TEST-PLAN.md#v11-mixer-fit).
 
 ## Monitoring
 
-**Standard mixer.** PHONES and ordinary phone or PC playback always follow Main L/R. The software listening feature uses the normal network. No dedicated TX card, receiver or monitor antenna is required.
+**Standard mixer.** PHONES and ordinary phone or PC playback always follow Main L/R. LEVEL affects only the mixer jack. It leaves the PA, AUX sends, phone and PC playback and optional engineer cue unchanged. The software listening feature uses the normal network. No dedicated TX card, receiver or monitor antenna is required.
 
 **Live band.** Route each AUX mix to numbered sockets set to OUT. A mono feed uses one line output and a stereo feed uses two. Connect powered monitors or a wired in-ear monitor (IEM) amplifier. Plug the musician’s earpieces into the amplifier.
 
@@ -155,7 +159,7 @@ The engineer selects the source in the app or on a compatible surface. The recei
 | USB-C · TO PC | Record and play back through the PC. Use the master’s device port in a group. |
 | ETHERNET and LINK A/B | Wired app control on Ethernet. For a second mixer, patch the first B to the second A. |
 | WI-FI | Connect the tablet to the hotspot for control. The phone can monitor Main L/R over the same network. |
-| DC IN and POWER | Connect a separate DC supply and switch on each module. |
+| AC IN | Allow one AC lead per mixer and access to each rear rocker. |
 | Optional FLEX Monitor | With TX and its antenna fitted, select lead vocal IN 04 in the app. Only the engineer’s RX follows that selection. |
 
 The [group map](LINKED-MIXERS.md#group-channel-map) keeps socket identities stable when directions change.

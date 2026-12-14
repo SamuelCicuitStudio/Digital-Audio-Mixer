@@ -41,9 +41,12 @@ for filename in models:
             "fan",
             "back_parts",
             "sockets",
+            "power",
+            "handles",
         } <= {r["group"] for r in rows}
         assert sum("_NE8" in name for name in by_name) == 3
-        assert round(max(float(r["d_max"]) for r in rows), 3) == 154.399
+        depth = 142.35 if filename.parent.name == "vendor" else 142.256
+        assert round(max(float(r["d_max"]) for r in rows), 3) == depth
     shape = cq.importers.importStep(str(filename)).val()
     assert len(shape.Solids()) == expected, (filename, len(shape.Solids()), expected)
     assert shape.isValid(), filename
@@ -52,7 +55,7 @@ for filename in models:
         round(getattr(b, n), 3)
         for n in ("xmin", "xmax", "ymin", "ymax", "zmin", "zmax")
     ]
-    goal = [0, 238, -3, 80, -140, 0] if is_case else [0, 238, -3, 80, -154.399, 2.963]
+    goal = [0, 238, -3, 80, -140, 0] if is_case else [-20, 258, -3, 80, -depth, 35]
     assert bounds == goal, bounds
     print(filename.name, expected, "valid solids", bounds, flush=True)
 
@@ -69,7 +72,7 @@ for c, (x, y, d) in zip(holes, geo["panel_pattern"](), strict=True):
 print("42 DXF reference circles match the panel schedule", flush=True)
 
 trial = [c for c in doc.modelspace() if c.dxf.layer == "TRIAL_CUT"]
-assert len(trial) == 21
+assert len(trial) == 15
 for obj, (face, name, x, y, w, h, r) in zip(
     trial, population.apertures(geo["data"]), strict=True
 ):
@@ -92,8 +95,11 @@ for obj, (face, name, x, y, w, h, r) in zip(
                 strict=True,
             )
         )
-print("21 trial panel cuts match the component schedule", flush=True)
+print("15 trial panel cuts match the component schedule", flush=True)
 
+assert (
+    len([c for c in doc.modelspace().query("CIRCLE") if c.dxf.layer == "HANDLES"]) == 4
+)
 if vendor:
     a = geo["A"]
     plate = geo["block"](48, 48, geo["P"])

@@ -16,7 +16,7 @@
 | Supervisor | Optional separate watchdog, rail sequencing, phantom and fault handling | GPIO, SPI, I2C | Safe failure and recovery without resetting live core unnecessarily |
 | Clock/power | Common local audio reference, independent external clock crossings and power/reset domains | MCLK, BCLK, FS, reset, rails | No avoidable ASRC in local path, safe clock/reset ordering |
 
-The [previous exploded view](archive/06-input-exploded.svg) documents the retired six-input enclosure. See the [current external interfaces](PRODUCT-CONCEPT.md#rear-panel) and [listening destinations](PRODUCT-CONCEPT.md#monitoring). The mixer jack and phone or PC monitor play Main L/R only. Only the optional kit supplies a private cue for the sound engineer. The app or a compatible surface selects it. Band mixes use wired AUX outputs and keep playing if the RF link fails. The [compact chassis plan](../decisions/ADR-008.md#depth-allocation) reserves 35 mm at the front, 50 mm in the centre and 45 mm at the rear. Detailed mounting and internal board layout remain open.
+The [previous exploded view](archive/06-input-exploded.svg) documents the retired six-input enclosure. See the [current external interfaces](PRODUCT-CONCEPT.md#front-panel) and [listening destinations](PRODUCT-CONCEPT.md#monitoring). The mixer jack and phone or PC monitor play Main L/R only. The front LEVEL control is local to the headphone amplifier. Only the optional kit supplies a private cue for the sound engineer. The app or a compatible surface selects it. Band mixes use wired AUX outputs and keep playing if the RF link fails. The [compact chassis plan](../decisions/ADR-008.md#depth-allocation) reserves 35 mm at the front, 50 mm in the centre and 45 mm at the rear. Detailed mounting and internal board layout remain open.
 
 ## Direction control
 
@@ -26,7 +26,7 @@ A proposed local controller applies muted changes, checks phantom discharge and 
 
 ## USB architecture alternatives
 
-All candidates must present one device port to a host computer. The current panel has no downstream USB connection. Test the mixer with the PC disconnected and the dedicated DC supply connected.
+All candidates must present one device port to a host computer. The current panel has no downstream USB connection. Test the mixer with the PC disconnected and the internal AC supply operating independently.
 
 A: FPGA + dedicated SuperSpeed bridge + network CPU. Independent USB service and potential predictable transfers; substantial custom firmware/driver validation and additional PCB complexity.
 

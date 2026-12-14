@@ -2,7 +2,7 @@
 
 [Mixer overview](../../README.md) · [Handbook](../README.md) · [Roadmap](../ROADMAP.md) · [Development log](SESSION-LOG.md)
 
-**14 December 2026 · Product concept · [S015](SESSION-LOG.md#s015)**
+**14 December 2026 · Product concept · [S016](SESSION-LOG.md#s016)**
 
 [![Case model at the proposed dimensions](../../mechanical/fit-view.png)](../../mechanical/README.md)
 
@@ -10,13 +10,13 @@
 
 The [3D study](../../mechanical/README.md) uses the published Takachi UCS sections. The configured manufacturer STEP download returned no data. The proposed 238 × 80 × 140 mm body stands 83 mm high with S feet, leaving 5.9 mm in 2U for the tray and gaps. Compare the [orthographic views](../architecture/visuals/29-envelope.svg) and [four print sheets](../architecture/visuals/mockup-a4.pdf).
 
-The [populated model](../../mechanical/PACKAGING.md) fits a 218 × 90 mm main board below the rear carriers with 13.33 mm to the data pins. Two 196 × 32 mm audio carriers serve the opposing rows. The proposed left fan sits 65 mm behind the front rim and 48 mm above the base. The model checks board outlines, fan placement and the optional card space. Supports, actual footprints, cables, heat and noise still require tests.
+The [populated model](../../mechanical/PACKAGING.md) measures 278 × 83 × 177.35 mm with both handles and feet, before antennas and leads. A 142 × 90 mm main PCB fits beside a 58 × 91 mm power board. Check the supply under the rear inlet and the airflow to the left fan at D 65, Y 48. The LINK pins leave 13.33 mm above the main PCB. The two audio boards remain 196 × 32 mm.
 
-**Hold panel machining.** Allow for 1.8 mm between opposing bare Main pins. Inspect the [front audio contacts](../architecture/visuals/30-panel-check.svg) and [rear Ethernet fixings](../../mechanical/PACKAGING.md#panel-seating) on a sample.
+**Hold panel machining.** Allow for 1.8 mm between opposing bare Main pins. Inspect the [front audio contacts](../architecture/visuals/30-panel-check.svg) and [front Ethernet fixings](../../mechanical/PACKAGING.md#panel-seating) on a sample.
 
 ## What ships first
 
-The standard mixer works with its [expansion slot empty](../architecture/WIRELESS-MONITORING.md#motherboard-reservation). The [rear](../architecture/visuals/03-rear.svg) has a Wi-Fi antenna and a covered position for a future TX antenna. Use Ethernet or the hotspot for control and Main L/R playback. PHONES also carries Main L/R. The band uses [wired AUX mixes](../architecture/PRODUCT-CONCEPT.md#example-patch-list).
+The standard mixer works with its [expansion slot empty](../architecture/WIRELESS-MONITORING.md#motherboard-reservation). The [front](../architecture/visuals/02-front.svg) has a Wi-Fi antenna and a covered position for a future TX antenna. Use Ethernet or the hotspot for control and Main L/R playback. PHONES carries Main L/R with a local volume knob. The app shows all status and meters. The band uses [wired AUX mixes](../architecture/PRODUCT-CONCEPT.md#example-patch-list).
 
 ## Future option
 
@@ -24,11 +24,11 @@ One removable FLEX Monitor TX in any supported unit can serve a [group of up to 
 
 ## Mixer layout
 
-The mixer connects to a computer as a **USB-C audio device**. USB host mode and the direct USB control surface are deferred. [LINK A and LINK B](../architecture/LINKED-MIXERS.md) connect adjacent mixers. Each mixer has its own DC inlet and power switch.
+The mixer connects to a computer as a **USB-C audio device**. USB host mode and the direct USB control surface are deferred. [LINK A and LINK B](../architecture/LINKED-MIXERS.md) connect adjacent mixers. Each mixer has its own rear switched AC inlet with a plastic rocker.
 
 The [front panel](../architecture/visuals/02-front.svg) keeps twelve assignable sockets plus fixed Main L/R. Start with six inputs and six sends, then choose either direction and either plug at each position in the [patch planner](../architecture/patch-planner.html). See the [custom lead list](../architecture/PRODUCT-CONCEPT.md#cables-for-the-ncj6fa-h).
 
-The [compact case study](../decisions/ADR-008.md) uses a 238 × 80 × 140 mm body on a 2U tray. The [coordinate table](../architecture/visuals/panel-centres.csv) covers 21 front features and eight rear features, including the Wi-Fi mount and blank. Checks on these rectangles leave actual antenna, plug and rack clearances open.
+The [coordinate table](../architecture/visuals/panel-centres.csv) covers 20 front features and three rear features. Confirm finger clearance with real plugs and both antenna positions in use.
 
 ## Next task
 
@@ -39,7 +39,8 @@ Run [T02 and T08](../ROADMAP.md#priority-feasibility-tasks) with a real event pa
 | Area | Open question |
 | --- | --- |
 | Socket changeover | Verify [voltage limits](../research/POWER.md#connector-voltage-review), all four XLR/TRS and direction combinations, and isolation during changes. Test [V18](../validation/TEST-PLAN.md#v18-socket-direction). |
-| Mechanical fit | Check body and plug clearance, display, side joints, access to both rows, antenna movement, tray restraint and covers under [V11](../validation/TEST-PLAN.md#v11-mixer-fit). |
+| Mechanical fit | Check body and plug clearance, knob reach, handle loads, side joints, access to both rows, antenna movement, tray restraint and covers under [V11](../validation/TEST-PLAN.md#v11-mixer-fit). |
+| AC power | Have a qualified designer review the [power bay](../research/POWER.md), safety, load budget, EMC and cooling before powered tests. |
 | Standard release | Verify Wi-Fi, Ethernet and network Main playback without a TX card under [V07, V08 and V19](../validation/TEST-PLAN.md#v19-standard-mixer-with-empty-slot). |
 | Future kit | Evaluate latency, dropout recovery, cue isolation, battery life, clip fit, output protection and radio coexistence under [V16, V20 and V21](../validation/TEST-PLAN.md#flex-monitor-validation). |
 | Linked mixers | Test discovery, channel mapping, one PC interface, physical stability and failure behaviour. |

@@ -8,7 +8,7 @@
 
 ## How to connect the boxes
 
-1. Connect equipment at the rear and patch all analog audio at the front. Power each module separately. Designate module 1 as master and connect its USB-C port to the computer. Leave the other USB-C ports free. The computer is the USB host. The master acts as its audio device.
+1. Keep LINK and AC at the rear. Patch audio, Ethernet, antennas and USB-C at the front. Power each module separately. Designate module 1 as master and connect its USB-C port to the computer. Leave the other USB-C ports free. The computer is the USB host. The master acts as its audio device.
 2. Connect **LINK B** on module 1 to **LINK A** on module 2. Continue the same pattern through module 6. Five cables carry audio, synchronization and control. Leave the first LINK A and last LINK B free.
 3. Connect the engineer's laptop to the green **ETHERNET** control port for wired control, or join the master's hotspot on a phone or tablet. The proposed group uses one hotspot. The band uses wired AUX sends on the assigned modules. Every standard mixer has an empty FLEX slot. The group works without a monitor card. The dedicated links have their own connector markings and purpose. The cable drawing does not establish LAN compatibility.
 

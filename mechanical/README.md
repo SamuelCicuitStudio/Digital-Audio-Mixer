@@ -2,24 +2,24 @@
 
 [Handbook](../docs/README.md) · [Dimensioned views](../docs/architecture/visuals/29-envelope.svg) · [Panel contact detail](../docs/architecture/visuals/30-panel-check.svg) · [Print at 100%](../docs/architecture/visuals/mockup-a4.pdf) · [Decision record](../docs/decisions/ADR-008.md)
 
-**238 mm wide × 80 mm high × 140 mm deep** is the proposed bare enclosure. The S feet raise the height to **83 mm**. A 2U pitch leaves **5.9 mm total** for the tray and vertical clearance with those feet. The front release tabs, rear hardware, antennas, strain reliefs and cables need additional space.
+**238 mm wide × 80 mm high × 140 mm deep** is the proposed bare enclosure. The S feet raise the height to **83 mm**. A 2U pitch leaves **5.9 mm total** for the tray and vertical clearance with those feet. Two removable brackets carry metal handles. The detailed model with handles and feet measures **278 × 83 × 177.35 mm** before antennas and cables.
 
-[![CAD study of the mixer with overall body dimensions](fit-view.png)](mixer-3d.html)
+[![CAD study of the mixer with metal handles and dimensions](fit-view.png)](mixer-3d.html)
 
 ## Inspect the model
 
-Start with the [part numbers and placement limits](PACKAGING.md). Choose **Inside**, **PCB plan** or **Fan** to remove the upper cover in the viewer. Toggle **Panels** to inspect seating. The [detailed build](#reproduce-the-study) substitutes supplier CAD for the front and rear Neutrik sockets, display and fan.
+Start with the [part numbers and placement limits](PACKAGING.md). Choose **Front** and select **FLEX socket** to compare the [standard panel](front-view.png) with the [two-socket version](kit-view.png). This option shows the second connector only. The STEP assembly keeps the standard cap. Choose **Inside**, **PCB plan** or **Fan** to remove the upper cover in the viewer. Toggle **Panels** to inspect seating. The [detailed build](#reproduce-the-study) substitutes supplier CAD for the front and rear Neutrik sockets, level control and fan.
 
 [![Board and fan layout](board-plan.svg)](PACKAGING.md#pcb-placement-limits)
 
 | File | Purpose |
 | --- | --- |
-| [Offline 3D viewer](mixer-3d.html) | Download the HTML and open it locally in a current browser. Drag to orbit, scroll to zoom and toggle the upper cover or feet. The dimension lines follow the bare body. |
+| [Offline 3D viewer](mixer-3d.html) | Download the HTML and open it locally in a current browser. Drag to orbit, scroll to zoom and toggle the upper cover or feet. Toggle Handles to compare overall width with body width. |
 | [Enclosure STEP](ucs-case-study.step) | Two covers, two loose blank panels and four S feet. Use this first to test shelf and cover clearances. |
-| [Mixer STEP](mixer-fit.step) | Populated panels, trial vents, fan, bracket and eight board outlines. The separate case STEP retains plain covers. |
-| [Panel DXF](panel-study.dxf) | Exterior views at 1 drawing unit per mm. Front at X 0 and rear at X 273. The lower views show the boards and fan position. The 42 analog reference circles are separate from 21 other trial openings on TRIAL_CUT. |
+| [Mixer STEP](mixer-fit.step) | Populated panels, trial vents, front handles, switched AC entry, fan, supply and ten board outlines. The separate case STEP retains plain covers. |
+| [Panel DXF](panel-study.dxf) | Exterior views at 1 drawing unit per mm. Front at X 0 and rear at X 273. The lower views show the boards and fan position. The 42 analog reference circles are separate from 15 trial cuts on TRIAL_CUT and four mounting circles on HANDLES. |
 | [Part bounds](part-bounds.csv) | X, depth and height limits by part in mm. The detailed build writes a second table beside its own STEP. |
-| [Connector coordinates](../docs/architecture/visuals/panel-centres.csv) | All 29 locations measured from each face’s upper left, with Y increasing downward. |
+| [Connector coordinates](../docs/architecture/visuals/panel-centres.csv) | All 23 locations measured from each face’s upper left, with Y increasing downward. |
 
 **Hold panel machining.** The detailed Neutrik solids show local panel contacts at the [analog sockets](#connector-checks) and the [Ethernet fixings](PACKAGING.md#panel-seating). Simplified geometry omits some of these features.
 
@@ -54,7 +54,7 @@ Use a conservative 25.6 × 28.9 rear body and terminal rectangle per position. T
 
 ## Reproduce the study
 
-[Component definitions](population.py) and the [board plan](board_plan.py) share the same datums. Both builds use four models from the [KiCad 10 3D library](https://gitlab.com/kicad/libraries/kicad-packages3D). Set `KICAD10_3DMODEL_DIR` to the 3dmodels directory outside the default Windows installation. See the four paths in population.py. The [KiCad library licence](https://www.kicad.org/libraries/license/) covers the original component files and includes a design exception.
+[Component definitions](population.py) and the [board plan](board_plan.py) share the same datums. Both builds use three models from the [KiCad 10 3D library](https://gitlab.com/kicad/libraries/kicad-packages3D). Set `KICAD10_3DMODEL_DIR` to the 3dmodels directory outside the default Windows installation. See the three paths in population.py. The [KiCad library licence](https://www.kicad.org/libraries/license/) covers the original component files and includes a design exception.
 
 The public [generator](ucs-fit.py) reads [chassis.mjs](../docs/architecture/visuals/chassis.mjs). The [viewer template](viewer-template.html) embeds a tessellation of the same solids at export. The [checker](check-fit.py) reimports the STEP files and audits the DXF. The public viewer needs no server or package installation. For regeneration, use Node.js and Python 3.11 with CadQuery 2.8.0 and ezdxf 1.4.5.
 
@@ -72,7 +72,7 @@ For the detailed build, save these six files in `mechanical/vendor`. Keep the ve
 | [NC3MAH](https://www.neutrik.com/media/13337/download/nc3mah.stp?v=2) | `NC3MAH.stp` |
 | [B-series Ethernet](https://www.neutrik.com/media/16806/download/ne8fbh-m-gb.stp?v=2) | `NE8FBH-M-GB.stp` |
 | [D-series LINK](https://www.neutrik.com/media/16808/download/ne8fdh-m-gb.stp?v=1) | `NE8FDH-M-GB.stp` |
-| [Crystalfontz archive](https://www.crystalfontz.com/products/document/4156/CFAL6448A-066BW_STEP_Files.zip) | Extract `CFAL6448A-066BW_Straight_Tail.STEP` |
+| [Alps Alpine control archive](https://tech.alpsalpine.com/cms.media/product_3dcad_rk09k1130a5r_en_39c1a176ff.zip) | Extract `RK09K1130-20.STEP` |
 | [Noctua archive](https://cdn.noctua.at/media/46800471/NF-A4x10_Public-CAD.zip?download=true) | Extract `NF-A4x10_public-CAD.stp` |
 
 ```sh
@@ -80,4 +80,4 @@ python mechanical/ucs-fit.py --with-vendor
 python mechanical/check-fit.py --with-vendor
 ```
 
-The optional build updates `mechanical/vendor/mixer-with-neutrik.step`, `mixer-detailed.html` and `part-bounds.csv` in the same local folder. Supplier originals and detailed assemblies stay local. Both builds check board, FLEX and fan intersections and accessory seating. The STEP checker reports outstanding contacts separately. Complete [V11](../docs/validation/TEST-PLAN.md#v11-mixer-fit) before releasing panel drawings.
+The optional build updates `mechanical/vendor/mixer-with-neutrik.step`, `mixer-detailed.html` and `part-bounds.csv` in the same local folder. Supplier originals and detailed assemblies stay local. Both builds check board, FLEX, fan, handle and supply intersections and accessory seating. The STEP checker reports outstanding contacts separately. Complete [V11](../docs/validation/TEST-PLAN.md#v11-mixer-fit) before releasing panel drawings.

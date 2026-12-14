@@ -48,7 +48,7 @@ Reserve the **same empty slot on every module** during the standard design. Eval
 
 **Install or remove only with mixer power off.** At startup, detect and identify the card before enabling it. If absent or unsupported, keep the normal audio clocks, mute control, boot process, links, network control and USB independent. A failed card must not stall the FPGA. Validate the power margin and fault isolation before approving a motherboard.
 
-Allow approximately **35 × 25 mm** for the TX board alone. Reserve additional volume for the socket, retention, removal, shielding and antenna lead. Evaluate the rear reservation at [x 222, y 40 mm](../decisions/ADR-008.md#rear-coordinates) behind a blank cover. Keep RF and power noise away from preamps, phantom circuitry, clocks and USB 3.0. Check a loaded rack and antenna movement. The exact position, connector, pin count, pinout, voltage levels, power allocation, keep-outs and attachment remain open. No board fit is established.
+Allow approximately **35 × 25 mm** for the TX board alone. Reserve additional volume for the socket, retention, removal, shielding and antenna lead. Evaluate the front reservation at [X 225.5, Y 10.5 mm](../decisions/ADR-008.md#front-coordinates) behind the FLEX cap. The Wi-Fi mount sits 15 mm away. Check radio coexistence and both hinge sweeps. Keep RF and power noise away from preamps, phantom circuitry, clocks and USB 3.0. Check a loaded rack and antenna movement. The exact position, connector, pin count, pinout, voltage levels, power allocation, keep-outs and attachment remain open. No board fit is established.
 
 ## Two optional products
 

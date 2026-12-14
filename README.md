@@ -2,7 +2,7 @@
 
 A compact open-source live mixer for sound engineers, designed for a table or a 2U rack tray. **Choose the direction of each of twelve sockets, in any order.** Two separate Main L/R outputs keep feeding the PA regardless of that split.
 
-[![Compact mixer with two rows of six assignable sockets, two separate Main XLRs, display and headphone jack](docs/architecture/visuals/01-compact.png)](docs/architecture/visuals/02-front.svg)
+[![Front CAD study showing both metal handles, twelve assignable sockets, fixed Main pair and front controls](mechanical/front-view.png)](docs/architecture/visuals/02-front.svg)
 
 **Product concept** · The render illustrates a proposed connector scheme. Hardware and firmware have yet to be built and tested.
 
@@ -18,25 +18,25 @@ Start with **6 inputs and 6 outputs, plus Main L/R**. The two rows give each soc
 
 Each numbered position uses a [Neutrik NCJ6FA-H](https://www.neutrik.com/en/product/ncj6fa-h). **Either XLR or 6.35 mm TRS can carry an input or an output.** Choose IN or OUT in software and use one plug at a time. An XLR send from a numbered socket needs a labelled custom lead with a male plug at the mixer. The two dedicated Main XLRs take standard female cable ends. See the [cable guide and changeover procedure](docs/architecture/PRODUCT-CONCEPT.md#cables-for-the-ncj6fa-h).
 
-## Rear connections
+## Front controls and rear connections
 
-[![Standard rear with Wi-Fi, USB-C to PC, Ethernet, two mixer links, DC, power and a covered FLEX position](docs/architecture/visuals/03-rear.svg)](docs/architecture/PRODUCT-CONCEPT.md#rear-panel)
+[![Rear view with LINK A and B and a switched IEC C14 inlet](mechanical/rear-view.png)](docs/architecture/PRODUCT-CONCEPT.md#rear-panel)
 
-Connect the app through the **Wi-Fi hotspot** or **Ethernet**. Use **LINK A/B** to chain mixers. The standard mixer has one Wi-Fi antenna. The covered **FLEX** position reserves access for a future accessory.
+Use the **front Ethernet port or Wi-Fi hotspot** for app control and Main L/R monitoring. The front **USB-C** port connects the mixer to a PC as an audio device. The covered **FLEX** position beside Wi-Fi takes a second antenna with the optional engineer kit. The app shows status and meters. **LEVEL** changes only the 3.5 mm PHONES volume.
 
-The mixer has one **USB-C device port** for recording and playback with a PC. Each mixer has its own DC inlet and on/off switch.
+The rear has **LINK A/B** for chaining mixers and a switched **IEC C14** inlet with a black plastic rocker. Each unit has its own AC lead and internal supply.
 
-[Labelled rear view](docs/architecture/visuals/03-rear.svg) · [Standard mixer and optional kit](docs/architecture/visuals/27-flex.svg)
+[Front with both antenna sockets](mechanical/kit-view.png) · [Labelled rear view](docs/architecture/visuals/03-rear.svg) · [Standard mixer and optional kit](docs/architecture/visuals/27-flex.svg)
 
 ## Chassis and expansion
 
-The [compact layout](docs/decisions/ADR-008.md) measures **238 mm wide × 80 mm high × 140 mm deep**. The extra column holds both Main connectors. Plan for one module per 2U tray in a 19-inch rack. Case fit, cooling and mounting need physical tests.
+The [compact layout](docs/decisions/ADR-008.md) measures **238 mm wide × 80 mm high × 140 mm deep**. Two metal handles on removable side brackets bring the total width to **278 mm**. Plan for one module per 2U tray in a 19-inch rack. Case fit, cooling and mounting need physical tests.
 
 [![Dimensioned 3D study of the proposed mixer](mechanical/fit-view.png)](mechanical/README.md)
 
 [Download the offline 3D viewer](mechanical/mixer-3d.html) · [Enclosure STEP](mechanical/ucs-case-study.step) · [Mixer STEP](mechanical/mixer-fit.step) · [Three views at one scale](docs/architecture/visuals/29-envelope.svg)
 
-The [panel part list and board plan](mechanical/PACKAGING.md) show the proposed 218 × 90 mm main PCB beneath the rear carriers and a trial 40 mm side fan. Use **Inside** or **PCB plan** in the viewer to inspect the layout.
+The [panel part list and board plan](mechanical/PACKAGING.md) show the proposed 142 × 90 mm main PCB beside the proposed power supply and a trial 40 mm side fan. Use **Inside** or **PCB plan** in the viewer to inspect the layout.
 
 The case study uses Takachi catalogue dimensions. With the proposed 3 mm feet, the mixer stands **83 mm high**, leaving **5.9 mm** within 2U for the tray and clearance. Check the [panel contact points](mechanical/README.md#connector-checks) before machining.
 

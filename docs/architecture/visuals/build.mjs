@@ -10,9 +10,8 @@ import {
   columns,
   rows,
   analog,
-  screen,
-  lamps,
-  monitor,
+  frontFeatures,
+  grips,
   rearFeatures,
   outerRadius,
   analogFit,
@@ -112,14 +111,6 @@ const page = (num, title, w = 1500) =>
   label(w - 60, 68, 'CONCEPT   /   ' + num, 18, sea, 'end', 700, 2) +
   path(`M60 101H${w - 60}`, '#c7d1d7', 2);
 const paper = (w, h) => rect(0, 0, w, h, bg);
-const led = (x, y, c) =>
-  g(
-    x,
-    y,
-    dot(0, 0, 7, '#06080a', '#47494b', 1) + dot(0, 0, 5, c) + dot(-1.5, -1, 1.4, '#ffffff70'),
-    1,
-    'class="status-led"',
-  );
 const two = (n) => String(n).padStart(2, '0');
 const ink = (x, y, txt, n = 23, c = dark, w = 700) => label(x, y, txt, n, c, 'start', w, 0);
 const note = (x, y, t, n = 22) => ink(x, y, t, n, muted, 400);
@@ -146,16 +137,20 @@ const antenna =
 const usb =
   rect(-24, -11, 48, 22, '#05070a', 11, 'stroke="url(#alloy)" stroke-width="5"') +
   rect(-18, -2.8, 36, 5.6, '#48b8db', 2.8);
-const dc =
-  dot(0, 0, 36, '#070b0e', paint('alloy'), 5) +
-  dot(0, 0, 27, paint('darkmetal'), '#080d0e', 3) +
-  dot(0, 0, 18, '#030508', paint('alloy'), 3) +
-  dot(0, 0, 6, paint('brass'));
-const toggle =
-  dot(0, 0, 21, paint('darkmetal'), '#68727b', 2) +
-  path('M-18 -10L0 -21L18 -10V10L0 21L-18 10Z', '#485156', 2, paint('alloy')) +
-  dot(0, 0, 12.5, '#090d0f') + rect(-5.5, -17, 11, 23, paint('alloy'), 5) +
-  dot(0, -14, 5.5, '#d3dde2');
+const ac =
+  rect(-89, -60, 178, 120, '#06080a', 8, 'stroke="#4a5159" stroke-width="2"') +
+  rect(-82, -49, 59, 98, paint('bezel'), 6) +
+  rect(-77, -44, 49, 88, paint('panel'), 6) +
+  path('M-52 -31v17', white, 3) +
+  dot(-52, 21, 8, 'none', white, 3) +
+  path('M-13 36V-19L5 -36H60L78 -19V36Z', '#39434d', 3, '#050609') +
+  [
+    [4, 14],
+    [32, -14],
+    [60, 14],
+  ]
+    .map(([x, y]) => rect(x - 4, y - 8, 8, 16, paint('alloy'), 1))
+    .join('');
 const dim = (x, y, w, s) =>
   path('M' + x + ' ' + (y - 9) + 'v18m0 -9h' + w + 'm0 -9v18', '#6b8794', 1.8) +
   label(x + w / 2, y - 12, s, 22, muted);
@@ -210,77 +205,72 @@ const sockets = analog
     );
   })
   .join('');
-const summary =
-  rect(mm(screen.x) - 32, mm(screen.y) - 25, 64, 50, '#04101b', 6, 'data-control="summary"') +
-  label(mm(screen.x), 56, 'M01', 17, cyan) +
-  label(mm(screen.x), 73, '6/6', 12, green);
-const phones = g(
-  mm(monitor.x),
-  mm(monitor.y),
-  dot(0, 0, 20, paint('alloy')) +
-    dot(0, 0, 15, '#06080b') +
-    dot(0, 0, 8, '#010101', '#4b5057', 2) +
-    label(0, 49, 'PHONES', 13),
-  1,
-  'data-monitor="MAIN L/R"',
-);
-const front =
+const violet = '#cfafff',
+  hotspotInk = '#6945a2',
+  monitorInk = '#915000';
+const wings = (frontView) =>
+  [-mm(grips.offset), W + mm(grips.offset)]
+    .map((x) =>
+      g(
+        x,
+        0,
+        rect(-40, 4, 80, H - 8, paint('panel'), 9) +
+          [-1, 1]
+            .map((i) =>
+              frontView
+                ? dot(0, (H + i * mm(grips.pitch)) / 2, 24, paint('darkmetal'), '#05090b', 2)
+                : use('bolt', 0, (H + i * mm(grips.pitch)) / 2, 1.5),
+            )
+            .join('') +
+          (frontView ? rect(-16, 16, 32, 288, paint('grip'), 16, 'stroke="#424b50" stroke-width="1"') : ''),
+      ),
+    )
+    .join('');
+const makeFront = (fitted) =>
   casework(W, H) +
   sockets +
-  path('M700.8 18V302M815 18V302', cyan, 2) +
-  summary +
-  lamps
-    .map(
-      ({ x, y, name }, i) =>
-        led(mm(x), mm(y), [green, green, cyan, green, green][i]) +
-        label(mm(x) + 16, mm(y) + 5, name, 14, white, 'start'),
-    )
-    .join('') +
-  phones;
+  path('M700.8 18V302M813 18V302', cyan, 2) +
+  frontFeatures
+    .map(({ shape, x, y, name }) => {
+      const tx = shape === 'blank' && fitted;
+      const art = {
+        antenna: use('antenna') + label(0, -25, 'WI-FI', 11, violet),
+        blank: use(tx ? 'antenna' : 'blank') + label(0, -25, tx ? 'RF TX' : 'FLEX', 11, tx ? gold : white),
+        jack:
+          use('bolt', -39.6, -39.6) +
+          use('bolt', 39.6, 39.6) +
+          dot(0, 0, 43, paint('inner'), green, 3) +
+          use('jack', 0, 0, 0.85) +
+          rect(-15, -57, 30, 15, paint('alloy'), 4) +
+          label(0, 58, 'ETHERNET', 11, green),
+        usb: use('usb', 0, 0, 0.8) + label(0, 23, 'USB-C', 11),
+        phones: dot(0, 0, 13, paint('alloy')) + dot(0, 0, 8, '#000') + label(0, 26, 'PHONES', 10, cyan),
+        level:
+          dot(0, 0, 23, paint('darkmetal'), '#778490', 2) +
+          path('M-6 -9L-12 -18', white, 3) +
+          label(0, -33, 'LEVEL', 11, cyan),
+      };
+      return g(mm(x), mm(y), art[shape], 1, 'data-front="' + name + '"');
+    })
+    .join('');
+const front = makeFront(false);
 const rearX = Object.fromEntries(rearFeatures.map((p) => [p.name, mm(p.x)])),
   rearY = mm(rearFeatures.find((p) => p.name === 'LINK A').y);
-const violet = '#cfafff';
-const hotspotInk = '#6945a2',
-  monitorInk = '#915000';
-const makeRear = (fitted) =>
+const rear =
   casework(W, H) +
-  rect(rearX.ETHERNET - 56.5, rearY - 66, 113, 132, 'none', 7, 'stroke="#93eeca" stroke-width="3"') +
   rearFeatures
-    .map(({ shape, x, y, name, legend }) => {
-      if (shape === 'blank' && fitted) {
-        shape = 'antenna';
-        name = 'RF TX';
-        legend = 'MONITOR';
-      }
-      const color =
-        shape === 'antenna'
-          ? name === 'WI-FI'
-            ? violet
-            : gold
-          : shape === 'link'
-            ? cyan
-            : shape === 'jack'
-              ? green
-              : white;
-      return (
-        (shape === 'antenna' ? dot(mm(x), mm(y), 32, 'none', color, 3) : '') +
-        (shape === 'jack'
-          ? g(mm(x), mm(y), dot(0, 0, 44, paint('inner'), '#93eeca', 3) +
-              use('jack', 0, 0, 0.87) + use('bolt', -39.6, -39.6) + use('bolt', 39.6, 39.6) +
-              rect(-16, -55, 32, 11, paint('alloy'), 3), 1, 'data-port="' + name + '"')
-          : use(shape, mm(x), mm(y), shape === 'dc' ? 0.58 : 1, 'data-port="' + name + '"')) +
-        label(mm(x), shape === 'antenna' || shape === 'blank' ? 233 : 65, name, 17, color) +
-        (legend ? label(mm(x), 263, legend, 14, shape === 'antenna' ? color : white) : '')
-      );
-    })
+    .map(
+      ({ shape, x, y, name }) =>
+        use(shape, mm(x), mm(y), 1, 'data-port="' + name + '"') +
+        (shape === 'ac' ? label(mm(x), 188, 'AC IN   /   POWER', 16) : label(mm(x), 74, name, 17, cyan)),
+    )
     .join('') +
-  path('M393 245v12h29M554 257h30v-12', cyan, 2) +
-  label((rearX['LINK A'] + rearX['LINK B']) / 2, 263, 'MIXER CHAIN', 14, cyan);
-// Show removable antennas on the orientation views. The printable panel shows the mounting centres only.
+  label((rearX['LINK A'] + rearX['LINK B']) / 2, 260, 'MIXER CHAIN', 15, cyan);
+// Removable antennas appear on the two radio comparison views.
 const whip = (name, angle, color) =>
   g(
-    rearX[name === 'RF TX' ? 'FLEX' : name],
-    rearY,
+    mm(name === 'RF TX' ? 225.5 : 210.5),
+    mm(10.5),
     '<g transform="rotate(' +
       angle +
       ')">' +
@@ -295,9 +285,8 @@ const whip = (name, angle, color) =>
     1,
     'data-whip="' + name + '"',
   );
-const rear = makeRear(false);
-const standard = use('rear') + whip('WI-FI', -12, violet);
-const equipped = makeRear(true) + whip('WI-FI', -12, violet) + whip('RF TX', 12, gold);
+const standard = use('front') + whip('WI-FI', -12, violet);
+const equipped = makeFront(true) + whip('WI-FI', -12, violet) + whip('RF TX', 12, gold);
 const wall =
   rect(0, 0, D, H, paint('panel')) +
   rect(0, 0, D, mm(outerRadius), paint('edge')) +
@@ -306,60 +295,63 @@ const wall =
 const lid =
   rect(0, 0, W, D, paint('top')) +
   [0, W - mm(outerRadius)].map((x) => rect(x, 0, mm(outerRadius), D, paint('edge'))).join('');
-const core = paints + def('bolt', bolt),
-  faces = core + def('combo', combo) + def('xlr', xlr) + def('front', front),
-  backs =
-    core +
+const core =
+    paints +
+    def('bolt', bolt) +
+    grad('grip', ['#586167', '#fcffff', '#aaaeb1', '#616771', '#eaeef2'], 1, 0) +
+    def('grips', wings(true)) +
+    def('brackets', wings(false)),
+  common = core + def('jack', jack),
+  faces =
+    common +
     def('usb', usb) +
-    def('jack', jack) +
-    def('dc', dc) +
-    def('link', link) +
-    def('toggle', toggle) +
     def('antenna', antenna) +
-    def('blank', dot(0, 0, 23, paint('edge'), '#68727b', 2) + path('M-10 0h20', '#48535d', 3)) +
-    def('rear', rear),
+    def('blank', dot(0, 0, 22, paint('edge'), '#68727b', 2) + path('M-10 0h20', '#48535d', 3)) +
+    def('combo', combo) +
+    def('xlr', xlr) +
+    def('front', front),
+  backs = common + def('link', link) + def('ac', ac) + def('rear', rear),
   sides = core + def('wall', wall);
-const all = faces + backs.slice(core.length) + sides.slice(core.length);
+const all = faces + backs.slice(common.length) + sides.slice(core.length);
 const caption = (y, a, b) => ink(62, y, a, 27) + note(62, y + 43, b);
-
 draw(
   2,
   'front',
-  'Front   /   Twelve assignable sockets and Main L/R',
+  'Front   /   Stage patch and control',
   1500,
   816,
-  'Two rows of six NCJ6FA-H sockets. Either XLR or TRS can carry the selected direction. Main L and Main R are two separate male XLRs at right next to the display, shared lights and Main headphone jack.',
-  use('front', 83.6, 159, 1.4) +
+  'Twelve software-assignable combo sockets and two male Main outputs. Wi-Fi, covered FLEX antenna position, Ethernet, USB-C and PHONES with a local level knob.',
+  g(155, 159, use('grips') + use('front'), 1.25) +
     caption(
-      696,
-      'I/O 01–12    /    Set each socket to input or output in the app',
-      'The screen shows a 6 in, 6 out example. Main L and R stay outputs. PHONES always follows the mains.',
+      647,
+      'I/O 01–12    /    Choose input or output for each XLR or TRS socket in the app',
+      'Main L and R stay outputs. LEVEL changes only the volume of Main L/R in the 3.5 mm PHONES jack.',
+    ) +
+    note(
+      62,
+      743,
+      'Use Ethernet or Wi-Fi for control and USB-C for the computer. The optional monitor antenna replaces the FLEX cap.',
     ),
   faces,
 );
 draw(
   3,
   'rear',
-  'Standard mixer   /   Rear panel',
-  1640,
-  1130,
-  'Left, the Wi-Fi antenna connects the control app. USB-C to the PC, Ethernet control, LINK A and B, DC in and power. The blank on the right reserves antenna access for the optional FLEX Monitor TX.',
-  g(106, 407, standard, 1.5) +
-    ink(263, 217, 'WI-FI HOTSPOT', 28, hotspotInk) +
-    note(263, 262, 'Connect the phone or tablet.', 23) +
-    path('M236 210H139', hotspotInk, 3) +
-    label(1377, 217, 'FLEX   /   RESERVED', 28, monitorInk, 'end') +
-    label(1377, 262, 'Covered until the optional TX is fitted.', 23, muted, 'end', 400, 0) +
-    path('M1404 210H1438V594', monitorInk, 3) +
-    ink(106, 968, 'USB-C   /   PC', 23, sea) +
-    note(106, 1013, 'Mixer acts as the USB device.', 21) +
-    ink(493, 968, 'ETHERNET', 23, sea) +
-    note(493, 1013, 'Wired app control.', 21) +
-    ink(800, 968, 'LINK A + B', 23, sea) +
-    note(800, 1013, 'Join adjacent mixers.', 21) +
-    ink(1190, 968, 'POWER', 23, sea) +
-    note(1190, 1013, 'DC inlet and on/off switch.', 21) +
-    note(106, 1082, 'The motherboard slot ships empty. The standard mixer needs only its Wi-Fi antenna.', 19),
+  'Rear   /   Expansion and AC power',
+  1500,
+  816,
+  'Two dedicated LINK sockets and a switched IEC C14 inlet. Front handles project beyond both sides of the body.',
+  g(155, 159, use('brackets') + use('rear'), 1.25) +
+    caption(
+      647,
+      'LINK B → LINK A    /    Connect each mixer to the next',
+      'Power each unit separately through the switched C14 inlet. The black plastic rocker controls the local unit.',
+    ) +
+    note(
+      62,
+      743,
+      'The computer, control network and both antenna positions are on the front. Allow clearance for the rear plugs and leads.',
+    ),
   backs,
 );
 draw(
@@ -496,15 +488,9 @@ draw(
     rule(610, 1730) +
     ink(62, 672, 'REAR    /    EQUIPMENT', 22, sea) +
     use('rear', 60, 709, 1.14) +
-    detail(1190, 729, 'USB-C', 'Mixer to PC', 'The PC is the USB host.') +
-    detail(1190, 859, 'NETWORK', 'Ethernet for wired control', 'LINK A and B connect other mixers.') +
-    detail(
-      1190,
-      989,
-      'STANDARD REAR',
-      'Wi-Fi on the left for the app',
-      'FLEX stays covered without the kit.',
-    ) +
+    detail(1190, 729, 'POWER', 'IEC C14 and plastic rocker', 'One mains lead per mixer.') +
+    detail(1190, 859, 'LINK A AND B', 'Mixer expansion only', 'Ethernet control is on the front.') +
+    detail(1190, 989, 'FRONT CONTROL', 'Wi-Fi, Ethernet and USB-C', 'FLEX is capped without the kit.') +
     note(
       60,
       1137,
@@ -903,15 +889,15 @@ const z = 0.48,
   sy = 192,
   sx = 1028,
   rackStep = mm(body.rackUnit * 2) * z;
-const groupFaces = repeat(5, (i) => def('front' + (i + 2), front.replace('>M01<', '>M0' + (i + 2) + '<')));
-const faceId = (i) => (i ? 'front' + (i + 1) : 'front');
 const stack = repeat(6, (i) =>
   g(
     0,
     sy + i * rackStep,
     ink(48, (H * z) / 2 + 8, 'M' + (i + 1), 23, i === 0 ? sea : dark) +
       rect(112, 0, 785, H * z + 6, '#ced9e0', 4) +
-      use(faceId(i), 276, 0, z) +
+      use('grips', 276, 0, z) +
+      use('front', 276, 0, z) +
+      use('brackets', sx, 0, z) +
       use('rear', sx, 0, z),
     1,
     'data-module="' + (i + 1) + '"',
@@ -943,16 +929,16 @@ draw(
   1630,
   'Six 2U positions, front and rear. Five dedicated expansion cables join B to the next A. M1 connects to a single PC.',
   ink(115, 155, 'FRONT   /   72 ASSIGNABLE SOCKETS AND 12 MAINS', 21, sea) +
-    ink(1028, 155, 'REAR   /   FIVE LINKS AND ONE USB-C CABLE', 21, sea) +
+    ink(1028, 155, 'REAR   /   FIVE LINKS AND SIX AC INLETS', 21, sea) +
     stack +
     jumpers +
     g(1359, 1272, laptop, 0.77) +
     ribbon(
       'M' +
-        (sx + rearX['USB-C'] * z) +
+        (276 + mm(210.5) * z) +
         ' ' +
-        (sy + rearY * z) +
-        'V177H985Q972 177 972 193V1512Q972 1531 991 1531H1327',
+        (sy + mm(56) * z) +
+        'H959Q972 299 972 312V1512Q972 1531 991 1531H1327',
       '#8e62ba',
       7,
     ) +
@@ -967,7 +953,7 @@ draw(
     ink(1022, 1327, 'M1   /   MASTER', 22, sea) +
     ink(1022, 1373, 'USB-C 3.0 to PC', 26) +
     note(1022, 1422, 'One group in the DAW.', 20),
-  all + groupFaces + def('plug', plug),
+  all + def('plug', plug),
 );
 const cuePhone =
   shell(270, 488, 32) +
@@ -1059,7 +1045,7 @@ draw(
     note(
       63,
       542,
-      'The front PHONES jack and the phone or PC monitor always play the stereo mains. Receiver selections leave all three unchanged.',
+      'PHONES and phone or PC playback follow Main L/R. LEVEL adjusts only the local jack. The receiver has its own cue.',
     ) +
     rule(590, 1600) +
     ink(61, 657, '02    /    OPTIONAL FLEX MONITOR     ·     ENGINEER ONLY', 23, sea) +
@@ -1131,15 +1117,11 @@ draw(
     center(279, 991, 'Phone and tablet') +
     arrow(495, 828, 617, 828, '#805398', true) +
     center(555, 793, 'Wi-Fi', muted, 20) +
-    use('rear', 661, 724, 0.62) +
-    center(960, 968, 'Master   /   rear panel') +
+    use('front', 661, 724, 0.62) +
+    center(960, 968, 'Master   /   front panel') +
     g(1349, 681, laptop, 0.69) +
     ribbon(
-      'M' +
-        (661 + rearX['USB-C'] * 0.62) +
-        ' ' +
-        (724 + rearY * 0.62) +
-        'V692H1289Q1305 692 1305 707V908H1324',
+      'M' + (661 + mm(210.5) * 0.62) + ' ' + (724 + mm(56) * 0.62) + 'H1289Q1305 863 1305 879V908H1324',
       '#875dba',
       6,
     ) +
@@ -1153,7 +1135,7 @@ draw(
     repeat(
       6,
       (i) =>
-        use(faceId(i), 690 + i * 175, 1147, 0.158) +
+        use('front', 690 + i * 175, 1147, 0.158) +
         (i === 5 ? '' : path('M' + (842 + i * 175) + ' 1174h23', sea, 4)) +
         center(766 + i * 175, 1239, 'M' + (i + 1), i ? muted : sea, 18),
     ) +
@@ -1172,7 +1154,7 @@ draw(
     center(1652, 1541, 'Live band', dark, 21) +
     center(1652, 1576, 'AUX mix', muted, 19) +
     center(1652, 1609, 'Wired', sea, 18),
-  combined + groupFaces,
+  combined,
 );
 draw(
   22,
@@ -1260,8 +1242,8 @@ const fullSize = (file, title, content, art) =>
 
 fullSize(
   'print-panels',
-  '1   /   Front and rear    ·    238 × 80 mm',
-  use('front', 118, 95) + use('rear', 118, 448),
+  '1   /   Front and rear    ·    238 mm body   /   278 mm with handles',
+  use('grips', 118, 95) + use('front', 118, 95) + use('brackets', 118, 448) + use('rear', 118, 448),
   all,
 );
 // Print pale outlines instead of solid black panels. Show depth allowances on the footprint.
@@ -1322,11 +1304,13 @@ fullSize(
 assert.equal((front.match(/data-port=/g) || []).length, 14);
 assert.equal((front.match(/href="#combo"/g) || []).length, 12);
 assert.equal((front.match(/href="#xlr"/g) || []).length, 2);
-assert.equal((front.match(/class="status-led"/g) || []).length, 5);
-assert.equal((rear.match(/data-port=/g) || []).length, 8);
-assert.equal((rear.match(/href="#usb"/g) || []).length, 1);
-assert.equal((rear.match(/href="#antenna"/g) || []).length, 1);
-assert.ok(rear.includes('href="#blank"') && !rear.includes('RF TX'));
+assert.equal((front.match(/class="status-led"/g) || []).length, 0);
+assert.equal((front.match(/data-front=/g) || []).length, 6);
+assert.equal((rear.match(/data-port=/g) || []).length, 3);
+for (const id of ['usb', 'antenna', 'blank']) {
+  assert.ok(front.includes('href="#' + id + '"') && !rear.includes('href="#' + id + '"'));
+}
+assert.ok(rear.includes('href="#ac"'));
 assert.ok(equipped.includes('RF TX') && !equipped.includes('href="#blank"'));
 assert.equal((rear.match(/href="#link"/g) || []).length, 2);
 assert.equal((equipped.match(/data-whip=/g) || []).length, 2);
@@ -1337,6 +1321,7 @@ const tray =
   rect(0, 0, mm(body.rack), 355.6, '#455462', 4) +
   rect(66, 6, mm(body.rack) - 132, 336, '#152331', 4) +
   [33, mm(body.rack) - 33].map((x) => [85, 265].map((y) => use('bolt', x, y, 2.4)).join('')).join('') +
+  use('grips', (mm(body.rack) - W) / 2, 15) +
   use('front', (mm(body.rack) - W) / 2, 15);
 draw(
   23,
@@ -1349,7 +1334,7 @@ draw(
     g(74, 208, tray, 0.72) +
     dim(426, 526, W * 0.72, '238 mm body') +
     rule(589, 1540) +
-    detail(70, 665, 'WIDTH', 'Two bodies span 476 mm', 'The rails and tray sides need space too.') +
+    detail(70, 665, 'WIDTH', '278 mm across both handles', 'The rails and tray sides need space too.') +
     detail(
       788,
       665,
@@ -1357,13 +1342,13 @@ draw(
       '80 mm body in a 2U pitch of 88.90 mm',
       'S feet add 3 mm. Just 5.90 mm remains for the tray and gaps.',
     ) +
-    detail(70, 853, 'FRONT', 'Keep both rows clear', 'Support the cable bundles below the mixer.') +
+    detail(70, 853, 'FRONT', 'Keep both rows clear', 'Check antenna height and the front cover.') +
     detail(
       788,
       853,
       'REAR',
       'Leave room beyond the 140 mm body',
-      'Check the cover with Wi-Fi and any fitted TX antenna.',
+      'Allow for the AC lead and both LINK cables.',
     ) +
     note(70, 1020, 'Concept tray. Verify retention, cooling, weight and access before a live installation.'),
   faces,
@@ -1463,10 +1448,22 @@ const facePlan =
         label(p.x, p.y + 1.5, p.name.split(' ')[1], 4.5, white),
     )
     .join('') +
-  reserve(screen, dark) +
-  label(screen.x, screen.y + 1, '24 × 20', 3.8, white) +
-  lamps.map((p) => reserve(p, dark)).join('') +
-  reserve(monitor, dark);
+  frontFeatures
+    .map(
+      (p) =>
+        reserve(p, dark) +
+        label(
+          p.x,
+          p.y + 0.95,
+          { 'MAIN PHONES': 'JACK', 'PHONES LEVEL': 'VOL', ETHERNET: 'ETH' }[p.name] || p.name,
+          2.85,
+          white,
+          'middle',
+          700,
+          0,
+        ),
+    )
+    .join('');
 const zPlan = depthZones
   .map((d, i) => {
     const x = depthZones.slice(0, i).reduce((a, b) => a + b, 0) * 5.3,
@@ -1539,17 +1536,17 @@ draw(
   'Standard mixer and optional FLEX Monitor kit',
   1740,
   1430,
-  'Both mixers have the same motherboard slot. The standard unit has a covered antenna position. Power off to fit one keyed FLEX Monitor TX card. The kit adds an antenna and one wearable FLEX Monitor RX.',
+  'Both mixers have the same motherboard slot. The standard unit has a covered antenna position. The kit requires one keyed FLEX Monitor TX card. The kit adds an antenna and one wearable FLEX Monitor RX.',
   ink(64, 170, '01    /    STANDARD MIXER', 24, sea) +
     ink(902, 170, '02    /    WITH FLEX MONITOR', 24, monitorInk) +
-    g(66, 342, standard, 0.78, 'data-version="standard"') +
-    g(905, 342, equipped, 0.78, 'data-version="kit"') +
+    g(135, 362, use('grips') + standard, 0.66, 'data-version="standard"') +
+    g(967, 362, use('grips') + equipped, 0.66, 'data-version="kit"') +
     ink(65, 650, 'Wi-Fi and Ethernet included', 27) +
     note(65, 694, 'Main L/R on PHONES and network playback. FLEX is covered.', 22) +
     ink(903, 650, 'One private stereo cue for the engineer', 27) +
     note(903, 694, 'Only the fitted module needs a second antenna.', 22) +
     rule(756, 1740) +
-    ink(65, 827, 'INSIDE THE MIXER    /    POWER OFF TO INSTALL OR REMOVE', 24, sea) +
+    ink(65, 827, 'INSIDE THE MIXER    /    OPTIONAL TRANSMITTER AND SLOT', 24, sea) +
     g(65, 902, bay(false), 0.86, 'data-slot="empty"') +
     g(559, 874, txCard, 0.88) +
     arrow(684, 1062, 684, 1092, monitorInk) +
@@ -1747,7 +1744,7 @@ const referenceFace =
       ),
     )
     .join('') +
-  [screen, ...lamps, monitor]
+  frontFeatures
     .map((p) =>
       rect(
         mm(p.left),

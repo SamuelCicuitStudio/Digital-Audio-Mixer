@@ -2,11 +2,11 @@
 
 [Product concept](../architecture/PRODUCT-CONCEPT.md#where-the-power-goes) · [Research index](README.md) · [Requirements](../REQUIREMENTS.md) · [Tests](../validation/TEST-PLAN.md)
 
-**13 December 2026 · Preliminary estimate · REQ-AUD-002, REQ-HW-002, REQ-HW-003 and REQ-MECH-002**
+**14 December 2026 · Preliminary estimate · REQ-AUD-002, REQ-HW-002, REQ-HW-003 and REQ-MECH-002**
 
-The [rear panel](../architecture/visuals/03-rear.svg) shows one DC inlet. This study assumes 24 V for comparison. The supply arrangement affects how much the engineer carries, what must fit behind the rack and where heat is dissipated. The power rating remains open.
+The [rear panel](../architecture/visuals/03-rear.svg) has a switched IEC C14 inlet. Each mixer gets its own AC lead and internal supply. The computer and mixer links carry no operating-power responsibility. The 24 V figure below is an example **internal** rail. Input range, protection, output rails, continuous rating and peak demand remain open.
 
-## Two arrangements to compare
+## What changed with internal power
 
 | Criterion | External AC-to-DC adapter | Internal AC-to-DC supply |
 | --- | --- | --- |
@@ -15,7 +15,9 @@ The [rear panel](../architecture/visuals/03-rear.svg) shows one DC inlet. This s
 | Space and heat | Provide somewhere for the adapter to sit. Include internal DC conversion losses in the enclosure heat budget. | Allow room and cooling inside the chassis for both mains and DC conversion. |
 | Evidence needed | Check retention, voltage drop at the inlet, audio noise, thermal performance and suitability of the adapter for the intended markets. | Review the mains interface, protection, mechanical separation, thermal load and applicable safety requirements with a qualified designer. |
 
-For a first layout, use the external option. At equal input power, a 24 V feed carries half the current of a 12 V feed (`I = P / V`). Revisit that choice after comparing the actual conversion losses, inlet, cable and supply availability. Neither arrangement has been validated.
+The [packaging study](../../mechanical/PACKAGING.md#pcb-placement-limits) uses a 45 W module as a size reference. Allowing a 58 × 91 mm power board reduces the main board from 218 × 90 to 142 × 90 mm. The supply sits between the audio board and the inlet under part of the exhaust path. This makes airflow, weight, noise and access critical checks. The load budget will determine whether this supply class is sufficient.
+
+**Keep the physical fit mock-up unpowered.** Before any powered prototype, have a qualified designer assess protection, accessible metal and earthing, isolation, spacing, touch safety at vents and the removable cover, fault temperatures, service access and EMC. Review applicable requirements for each intended market, including [IEC 62368-1](https://webstore.iec.ch/en/publication/69308). Component approvals alone cannot establish enclosure or product safety. The optional TX installation needs a reviewed service method that keeps mains parts inaccessible.
 
 ## One load we can estimate
 
@@ -32,7 +34,7 @@ Phantom power supplies compatible microphones over their audio cables. The [DPA 
 
 `P48 rail load = powered input count × 48 V × 0.010 A`. With a 6/6 patch, at most six positions can power microphones. With all twelve positions assigned to microphone inputs, test the twelve-microphone case. Sends and Main L/R cannot supply phantom. These are rail-side planning figures including the feed network. The converter itself consumes additional power.
 
-For illustration, at **85% assumed** efficiency from the 24 V inlet to the phantom rail, six powered microphones require about 3.39 W (0.14 A) at the inlet and twelve about 6.78 W (0.28 A). Six independently powered modules at those two settings draw an aggregate 17.28 W or 34.56 W from their 48 V rails respectively. Measure efficiency, voltage tolerance, inrush and faults. Include the line drivers in a separate output-heavy load case.
+For illustration, at **85% assumed** efficiency from the internal 24 V rail to the phantom rail, six powered microphones require about 3.39 W (0.14 A) on that rail and twelve about 6.78 W (0.28 A). Six independently powered modules at those two settings draw an aggregate 17.28 W or 34.56 W from their 48 V rails respectively. Measure efficiency, voltage tolerance, inrush and faults. Include the line drivers in a separate output-heavy load case.
 
 ## Connector voltage review
 
@@ -40,10 +42,10 @@ For illustration, at **85% assumed** efficiency from the 24 V inlet to the phant
 
 Keep phantom off for TRS, XLR line inputs and both output formats. Verify isolation, discharge and tolerance of externally applied phantom on the custom XLR output lead under [V18](../validation/TEST-PLAN.md#v18-socket-direction).
 
-## What sets the adapter rating
+## What sets the supply rating
 
-1. For the same show, inventory every [load group](../architecture/PRODUCT-CONCEPT.md#where-the-power-goes). Include the Gigabit control port, both expansion links, dual-band hotspot, empty FLEX slot and its detection circuitry, USB-C device interface, summary display and Main headphone jack. Compare standalone, linked and master configurations. Record voltage, current under sustained load, startup and peak demand, efficiency and the source for each value. Keep unknowns open.
-2. Refer each load to the DC inlet once. For a branch, divide its load power by the combined efficiency of the conversion stages feeding it. Sum simultaneous demands without counting intermediate rails twice. Account for cable loss and the lowest allowed input voltage.
+1. For the same show, inventory every [load group](../architecture/PRODUCT-CONCEPT.md#where-the-power-goes). Include the Gigabit control port, both expansion links, dual-band hotspot, empty FLEX slot and its detection circuitry, USB-C device interface, local level control, headphone amplifier and any fan. Compare standalone, linked and master configurations. Record voltage, current under sustained load, startup and peak demand, efficiency and the source for each value. Keep unknowns open.
+2. Refer each load to the internal supply output once. For a branch, divide its load power by the combined efficiency of the conversion stages feeding it. Sum simultaneous demands without counting intermediate rails twice. Estimate mains input and dissipation separately using the supply efficiency at each load.
 3. Check peak duration, startup behavior, ambient temperature, derating and required margin against candidate supplies. Measure the total with audio, USB and Wi-Fi running together. Compare idle and full load for noise, temperature and output transients.
 4. In [V09 and V11](../validation/TEST-PLAN.md), repeat the checks freestanding and in a populated rack. Use the results for [ADR-007 and ADR-008](../decisions/README.md).
 
@@ -52,7 +54,8 @@ Keep phantom off for TRS, XLR line inputs and both output formats. Verify isolat
 | Source checked 13 December 2026 | Evidence and limits |
 | --- | --- |
 | DPA Microphones, Eddy Bøgh Brixen, [Know the basics about phantom power](https://www.dpamicrophones.com/mic-university/technology/know-the-basics-about-phantom-power/), section “How much current can you draw?”, undated web article | Manufacturer summary of current levels under IEC 61938:2018. Verify the applicable standard and supported simultaneous load during electrical design. |
-| MEAN WELL, [GST90A-SPEC, 3 April 2026, pp. 1–2](https://www.meanwell.com/Upload/PDF/GST90A/GST90A-SPEC.PDF#page=2), output table for GST90A24-P1M | An example of an enclosed 24 V adapter rated at 3.75 A (90 W). This confirms a supply class exists. Its rating, plug and suitability for the mixer remain unselected. |
+| [SCHURTER KEB2, pp. 2–3](https://www.schurter.com/en/datasheet/typ_KEB2.pdf#page=2) | Candidate 4302.2002 combines the inlet and unlit two-pole rocker in one rear opening. Confirm the exact variant on a sample. |
+| [MEAN WELL IRM-45 mechanical drawing](https://www.meanwell.com/Upload/PDF/IRM-45/IRM-45-SPEC.PDF#page=4) | IRM-45-24 is a size reference. Verify loading, derating and EMC with the intended mounting and enclosure. |
 
 ## Optional monitor power
 

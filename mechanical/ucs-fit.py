@@ -29,6 +29,9 @@ data = json.loads(
     )
 )
 body = data["body"]
+antenna_axes = {p["name"]: p for p in data["frontFeatures"]}
+assert antenna_axes["FLEX"]["y"] == antenna_axes["WI-FI"]["y"]
+TX_OFFSET = antenna_axes["FLEX"]["x"] - antenna_axes["WI-FI"]["x"]
 W, H, D = (body[k] for k in ("width", "height", "depth"))
 T, R, P = body["wall"], data["outerRadius"], body["panel"]
 I = data["panelInset"]
@@ -117,7 +120,7 @@ def vendor_model(stem):
 
 
 def add_components(add, vendor):
-    for p in [data["screen"], *data["lamps"], data["monitor"], *data["rearFeatures"]]:
+    for p in data["frontFeatures"] + data["rearFeatures"]:
         back = p["face"] == "rear"
         x = W - p["x"] if back else p["x"]
         z = -D - MOUNT if back else MOUNT
@@ -131,6 +134,10 @@ def add_components(add, vendor):
                 "back_parts" if back else "controls",
                 location=loc,
             )
+    for name, part, shade in parts_lib.handrails(W, H, data["grips"]):
+        add(name, part, shade, "handles")
+    add("IRM45_envelope", parts_lib.power_module(), "#a55932", "power")
+    add("Volume_carrier", parts_lib.dial_carrier(), parts_lib.TEAL, "boards")
     for name, part, shade in parts_lib.boards():
         add(name, part, shade, "boards")
     for name, part, shade in parts_lib.cooling(vendor):
@@ -174,6 +181,17 @@ def audit(groups, vendor):
     flex = parts_lib.FLEX
     boxes.append(("reserve", "FLEX_reserve", parts_lib.outline(flex), flex))
 
+    entry = parts_lib.ENTRY
+    boxes.append(("reserve", "Inlet_service_volume", parts_lib.outline(entry), entry))
+
+    # Also check the optional TX connector against the other parts. The cap
+    # and socket are mutually exclusive. The same SMA is a fit surrogate.
+    for group, name, shape, coords in boxes[:]:
+        if name.startswith("WI_FI_"):
+            bounds = coords.copy()
+            bounds[:2] = [x + TX_OFFSET for x in bounds[:2]]
+            boxes.append((group, "FLEX_TX_" + name, shape.translate((TX_OFFSET, 0, 0)), bounds))
+
     def overlaps(a, b):
         return all(
             min(a[i + 1], b[i + 1]) - max(a[i], b[i]) > 0.0001 for i in [0, 2, 4]
@@ -182,8 +200,14 @@ def audit(groups, vendor):
     hits = []
     for i, (g, n, s, a) in enumerate(boxes):
         for h, m, t, b in boxes[i + 1 :]:
-            if not {g, h}.intersection(("boards", "fan", "reserve")) or (
-                g == h == "fan" and "Fan_support" not in (n, m)
+            if m == "Inlet_service_volume" and n.startswith("AC_IN_"):
+                continue
+            if (
+                not (g == h == "controls" and n.split("_")[0] != m.split("_")[0])
+                and not {g, h}.intersection(
+                    ("boards", "fan", "reserve", "handles", "power")
+                )
+                or (g == h == "fan" and "Fan_support" not in (n, m))
             ):
                 continue
             if overlaps(a, b):
@@ -192,17 +216,13 @@ def audit(groups, vendor):
                 vol = s.intersect(t).Volume()
                 if vol > 1e-5:
                     hits.append((n, m, round(vol, 5)))
-    print("Board, FLEX and fan conflicts (mm^3)", hits, flush=True)
+    print("Board, FLEX, fan, handle and power conflicts (mm^3)", hits, flush=True)
     assert not hits, hits
     # Check the actual accessory footprints at their own inner-face datums.
     for face, label, _, _, w, h, r in parts_lib.apertures(data):
         if label.startswith(("LINK", "ETHERNET")):
             continue  # Manufacturer seating tests live in check-fit.py.
-        cut = (
-            block(w, h, 4, 0, -0.5 if label == "DC IN" else 0, -1, r)
-            if h
-            else post(w, -1, 3)
-        )
+        cut = block(w, h, 4, 0, 0, -1, r) if h else post(w, -1, 3)
         sample = block(40, 70, P).cut(cut)
         for key, item, _ in parts_lib.population(label, vendor):
             assert item.intersect(sample).Volume() < 1e-5, (label, key, "panel contact")
@@ -283,6 +303,8 @@ def write_dxf():
         ("TRIAL_CUT", 1),
         ("BOARD_LIMIT", 3),
         ("FAN", 5),
+        ("HANDLES", 4),
+        ("POWER", 6),
     ):
         doc.layers.add(layer, color=color)
 
@@ -322,9 +344,7 @@ def write_dxf():
             dxfattribs={"layer": "BORES_REF" if d == A["bore"] else "FIXINGS_REF"},
         )
     for p in data["analog"] + [
-        data["screen"],
-        *data["lamps"],
-        data["monitor"],
+        *data["frontFeatures"],
         *data["rearFeatures"],
     ]:
         offset = W + 35 if p["face"] == "rear" else 0
@@ -357,6 +377,14 @@ def write_dxf():
         m.add_text(name, height=2.3, dxfattribs={"layer": "LABEL"}).set_placement(
             (x0 + 1, -165 + d1 - 5)
         )
+    for x in (-10, W + 10):
+        frame(x - 10, 1, 20, 78, "HANDLES", 2)
+        for y in (8, 72):
+            m.add_circle((x, y), 2.25, dxfattribs={"layer": "HANDLES"})
+        frame(x - 10, -167, 20, 2, "HANDLES")
+        frame(x - 4, -200, 8, 35, "HANDLES")
+    for x0, x1, d0, d1, *_ in (parts_lib.SUPPLY, parts_lib.ENTRY):
+        frame(x0, d0 - 165, x1 - x0, d1 - d0, "POWER")
     frame(6.1, -120, 12.4, 40, "FAN")
     xx = W + 35 + D - parts_lib.FAN_D
     yy = -105 + parts_lib.FAN_Y
@@ -368,7 +396,7 @@ def write_dxf():
     for slot in parts_lib.vent_tools():
         if slot.Center().x < 10:
             frame(xx - 18, slot.Center().y - 106.5, 36, 3, "FAN", 1.49)
-    doc.set_modelspace_vport(height=320, center=(W + 17.5, -40))
+    doc.set_modelspace_vport(height=355, center=(W + 17.5, -55))
     doc.saveas(HERE / "panel-study.dxf")
 
 
@@ -382,7 +410,7 @@ def preview(groups, target, detailed=False):
     table = []
     for group, name, shape, shade in groups:
         vertices, triangles = shape.tessellate(0.1, 0.32)
-        table.append([group, shade, len(vertices), len(triangles)])
+        table.append([group, shade, len(vertices), len(triangles), name])
         for point in vertices:
             binary.extend(
                 struct.pack("<3h", *(round(v * 100) for v in point.toTuple()))
@@ -395,12 +423,13 @@ def preview(groups, target, detailed=False):
         "@GROUPS@": json.dumps(table, separators=(",", ":")),
         "@MESH@": packed,
         "@SCOPE@": (
-            "Supplier STEP geometry for audio, Ethernet, LINK, OLED and fan. Four KiCad connector models. Drawing-based LEDs and toggle."
+            "Supplier STEP geometry for audio, Ethernet, LINK, volume control and fan. Three KiCad connector models. Drawing-based handles, knob cap and AC entry. Internal supply envelope only."
             if detailed
-            else "Four KiCad connector models. The panel sockets, OLED, fan, LEDs and switch use simplified project geometry."
+            else "Three KiCad connector models and simplified project geometry. Internal supply envelope only."
         ),
         "@DETAIL@": "Supplier assembly" if detailed else "Public study",
         "@CASE@": json.dumps(body),
+        "@TX_OFFSET@": str(TX_OFFSET),
         "@REAR@": json.dumps(data["rearFeatures"]),
         "@SOCKETS@": json.dumps(data["analog"]),
     }
@@ -414,6 +443,6 @@ if __name__ == "__main__":
     parser.add_argument(
         "--with-vendor",
         action="store_true",
-        help="Build local assembly with Neutrik, Crystalfontz and Noctua solids",
+        help="Build local assembly with Neutrik, Alps Alpine and Noctua solids",
     )
     build(parser.parse_args().with_vendor)

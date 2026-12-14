@@ -24,7 +24,7 @@ The following requirements originate from the project discussions. Their numeric
 - One USB-C SuperSpeed **device** port per module for multichannel computer audio, with Windows ASIO support. Verify the proposed 96 × 96 mode separately. The PC takes the host role. Direct USB control surfaces are deferred.
 - One Gigabit Ethernet control jack and one external antenna for the dual-band hotspot. Reserve space for the removable TX card and antenna. The standard mixer ships without dedicated monitor RF hardware.
 - Dedicated LINK A and LINK B ports connect up to six identical modules including the master. Distributed processors share one control view and one PC audio interface through the master. See the [six-module example](docs/architecture/LINKED-MIXERS.md). Ethernet audio to the PC remains a separate design goal.
-- A small status display, one shared signal light and in-app input meters.
+- App status and metering, with a physical volume knob for the mixer’s 3.5 mm Main headphone jack.
 - The standard mixer uses an FPGA for real-time audio processing and routing. Device selection and the division of work with the CPU, MCU and USB controller remain open.
 - KiCad is the hardware design environment.
 
@@ -39,7 +39,7 @@ The following requirements originate from the project discussions. Their numeric
 | Software | Computer audio integration, remote control and monitoring | A channel selected in the application corresponds to the labeled physical input and the correct audio stream. |
 | Production and verification | Parts list, fabrication files, assembly and programming instructions, and test records | Each tested unit can be traced to the exact mechanical, electrical and software revisions used to build it. |
 
-All analog inputs, AUX and Main outputs and the Main headphone jack face the front. The [rear panel](docs/architecture/PRODUCT-CONCEPT.md#rear-panel) carries the hotspot antenna, USB-C to PC, Ethernet, links A/B, DC input, power switch and monitor transmit antenna. The [enclosure study](docs/architecture/PRODUCT-CONCEPT.md#freestanding-and-rack-use) uses a 238 × 80 × 140 mm Takachi UCS concept with one module per 2U tray. Verify loaded depth, cooling, panel stiffness and cable access on a physical sample. The [verification plan](docs/validation/TEST-PLAN.md) includes checks for carry weight, mechanical fit and the assembled mixer.
+The front carries the twelve assignable sockets, Main L/R, PHONES, LEVEL, Ethernet, USB-C device port and both antenna positions. Cover FLEX until the optional transmitter is installed. The [rear panel](docs/architecture/PRODUCT-CONCEPT.md#rear-panel) holds LINK A/B and AC entry with a plastic rocker. Two removable metal handles bring overall width to 278 mm. The [enclosure study](docs/architecture/PRODUCT-CONCEPT.md#freestanding-and-rack-use) uses a 238 × 80 × 140 mm Takachi UCS concept with one module per 2U tray. Verify loaded depth, cooling, panel stiffness and cable access on a physical sample. The [verification plan](docs/validation/TEST-PLAN.md) includes checks for carry weight, mechanical fit and the assembled mixer.
 
 ## 3. Architectural concept
 
@@ -122,7 +122,7 @@ Latency measurements must state sampling rate, active filters, signal level/freq
 - CPU/MCU choice, CPU–FPGA transport, network chipset and remote audio protocol.
 - Supported sample-rate/channel-count combinations, rate-switch behavior and USB descriptors.
 - Audio performance limits, cost, enclosure, PCB stackup, thermal design, certifications and production volume.
-- Optional storage, third-party network interoperability, dedicated expansion hardware, touchscreen and advanced DSP effects.
+- Optional storage, third-party network interoperability, dedicated expansion hardware, and advanced DSP effects.
 
 The [research index](docs/research/README.md) lists candidate components. Component selection remains open.
 

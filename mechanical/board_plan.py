@@ -3,7 +3,7 @@
 
 from pathlib import Path
 
-from population import BOARDS, FAN_BOX, FAN_D, FAN_Y, FLEX
+from population import BOARDS, ENTRY, FAN_BOX, FAN_D, FAN_Y, FLEX, SUPPLY
 
 HERE = Path(__file__).resolve().parent
 INK, MUTED, BLUE, TEAL, AMBER = "#112e3b", "#446073", "#216291", "#0b756e", "#a04e16"
@@ -37,7 +37,7 @@ def draw():
 
     rect(0, 0, 1560, 1040, "#f3f7f8")
     label(
-        50, 55, "DIGITAL AUDIO MIXER     /     MECHANICAL STUDY     /     15", 18, TEAL
+        50, 55, "DIGITAL AUDIO MIXER     /     MECHANICAL STUDY     /     16", 18, TEAL
     )
     label(50, 115, "Board space and side cooling", 48)
     label(1505, 106, "238 × 80 × 140 mm   ·   proposal", 24, MUTED, "end")
@@ -68,33 +68,39 @@ def draw():
     main = BOARDS["Main"]
     top(main, "#d6f0ed", TEAL)
     for key, title in [
-        ("Network", "DATA    96 × 33"),
+        ("Network", "LINK    62 × 33"),
         ("Audio_upper", "AUDIO    2 × 196 × 32"),
-        ("DC", "DC"),
-        ("USB", "USB"),
-        ("RF", "RF"),
-        ("Phones", "PH"),
     ]:
         b = BOARDS[key]
         top(b, "#cce1ef", BLUE)
         label(
             *pt((b[0] + b[1]) / 2, (b[2] + b[3]) / 2 - 1.5), title, 17, BLUE, "middle"
         )
-    for x in (15, 223):
+    top(BOARDS["Control"], "#cce1ef", BLUE)
+    label(*pt(217.5, 23), "FRONT", 16, BLUE, "middle")
+    label(*pt(217.5, 17), "I/O", 16, BLUE, "middle")
+    top(BOARDS["Power"], "#ffeadb", AMBER)
+    top(SUPPLY, "#f6ceaf", AMBER)
+    top(ENTRY, "#fff4ee", AMBER, 'stroke-dasharray="6 4"')
+    label(*pt(52, 117), "C14 + I/O", 17, AMBER, "middle")
+    label(*pt(52, 109), "above supply", 16, AMBER, "middle")
+    label(*pt(52, 88), "AC / DC", 20, AMBER, "middle")
+    label(*pt(52, 81), "52 × 87", 17, AMBER, "middle")
+    for x in (91, 223):
         for d in (45, 125):
             circle(*pt(x, d), 6, "white", TEAL)
     top(FLEX, "#fff1d5", AMBER, 'stroke-dasharray="7 4"')
-    label(*pt(27.5, 110), "FLEX", 18, AMBER, "middle")
-    label(*pt(27.5, 103), "35 × 25", 16, AMBER, "middle")
+    label(*pt(111.5, 69), "FLEX", 18, AMBER, "middle")
+    label(*pt(111.5, 62), "35 × 25", 16, AMBER, "middle")
     top(FAN_BOX, "#fae4d1", AMBER)
     label(*pt(12.3, 64), "FAN", 15, AMBER, "middle")
-    label(*pt(119, 85), "MAIN    218 × 90 mm", 28, TEAL, "middle")
-    line(*pt(202, 65), *pt(38, 65), TEAL, 4)
-    for d in (62, 68):
-        line(*pt(38, 65), *pt(44, d), TEAL, 4)
-    label(*pt(119, 69), "Airflow target above the board", 17, TEAL, "middle")
-    label(*pt(32, 54), "Exhaust", 16, AMBER, "middle")
-    label(*pt(214, 64), "Intake", 16, TEAL, "middle")
+    label(*pt(158, 87), "MAIN    142 × 90 mm", 28, TEAL, "middle")
+    line(*pt(203, 49), *pt(38, 49), TEAL, 4)
+    for d in (46, 52):
+        line(*pt(38, 49), *pt(44, d), TEAL, 4)
+    label(*pt(160, 52), "Air path above supply", 17, TEAL, "middle")
+    label(*pt(39, 57), "Exhaust", 16, AMBER, "middle")
+    label(*pt(214, 49), "Intake", 16, TEAL, "middle")
     label(
         75,
         851,
@@ -151,8 +157,6 @@ def draw():
             ("FLEX reservation", FLEX[4]),
             ("Data pins", 23.93),
             ("Data carrier", BOARDS["Network"][4]),
-            ("Fan body", FAN_BOX[4]),
-            ("DC carrier", BOARDS["DC"][4]),
             ("Upper cover", 77.5),
         ]
     ):
@@ -162,7 +166,10 @@ def draw():
         rect(1253, yy - 13, 140, 12, "#dbe5e9", "none", 4)
         rect(1253, yy - 13, 140 * gap / 67, 12, TEAL, "none", 4)
         label(1502, yy, f"{gap:.2f} mm", 17, MUTED, "end")
-    label(1090, 986, "Keep the FLEX footprint clear.", 18, AMBER)
+    label(1090, 875, "POWER BAY   /   SEPARATE CARRIER", 17, AMBER)
+    label(1090, 909, "2.9 mm nominal gap to the inlet zone.", 18, INK)
+    label(1090, 941, "Electrical and thermal review pending.", 17, MUTED)
+    label(1090, 975, "Front I/O groups several stacked boards.", 16, MUTED)
     out.append("</svg>")
     (HERE / "board-plan.svg").write_text(
         "\n".join(out) + "\n", encoding="utf8", newline="\n"
