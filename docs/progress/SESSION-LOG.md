@@ -507,3 +507,9 @@ Added an optional [control-side check](../../fpga/docs/FIXED-POINT-STRATEGY.md#c
 **14 December 2026 — Hardware decision and review index**
 
 The [61-topic index](../../fpga/docs/FPGA-ENGINEERING-AUDIT.md#review-index) connects each area to tests, decisions and open limits. The [18 decision gates](../../fpga/docs/FPGA-DEVELOPMENT-ROADMAP.md#hardware-selection-gate) keep final hardware selection on hold. The [review checker](../../fpga/audit/review.py) verified the cross-references and dispositions of 28 findings. Six were resolved in their specified scope. Three of the four critical findings still need independent supervision, validation or control of external paths.
+
+## S030I
+
+**14 December 2026 — Intermediate repair regression**
+
+ISim and Icarus matched across the [34 benches at checkpoint I](../../fpga/reports/implementation/S028I-regression.json), including the larger NETWORK queue and guarded FLEX transition. All 151 recorded source files were checked against 961d8b9. This is a separate checkpoint before the later bridge, scheduling and timing changes.

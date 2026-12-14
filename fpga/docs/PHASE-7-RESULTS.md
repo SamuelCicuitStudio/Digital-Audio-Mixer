@@ -15,6 +15,7 @@ A [two-box run](../simulation/system/tb_linked.v) instantiates two complete syst
 | Reference | Verified scope | Remaining work |
 | --- | --- | --- |
 | [Initial integration](../reports/implementation/S028-regression.json) | ISim and Icarus agree on 29 benches. XST, translation, MAP and routing completed. | [62,904 setup failures and 260 additional hold findings](../reports/audit/baseline-timing.json). |
+| [Repair checkpoint I](../reports/implementation/S028I-regression.json) | ISim 14.7 and Icarus agreed on all 34 benches including FLEX, meters, larger playout storage and the management deadline fix. All 151 source digests match [961d8b9](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/tree/961d8b9/fpga). | Predates persistent bridge counters, the phase-472 LINK grant and history prefetch. Simulation only. |
 | [After functional repairs](../reports/audit/regression-Q.json) | 34 Icarus benches, including interrupted frames, guarded FLEX changes, 256-deep network reordering and meter readback. | Full implementation and physical tests still required for these changes. |
 | [Extended run](../reports/audit/soak.json) | 8,192 simulated samples and 49,008 mixer checks on an earlier guarded revision. | The test duration at 192 kHz is about 43 ms. Sustained stage operation remains untested. |
 

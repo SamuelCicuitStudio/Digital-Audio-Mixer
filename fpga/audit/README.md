@@ -149,3 +149,16 @@ Reuse the timing revision `build/flightT` above. The exporter checks the measure
 ### Review and hardware gate
 
 Run `python3 audit/review.py` from `fpga/`. It checks the [topic index](../docs/FPGA-ENGINEERING-AUDIT.md#review-index), [decision gates](../docs/FPGA-DEVELOPMENT-ROADMAP.md#hardware-selection-gate), local references and agreement between finding IDs, effort, severity and status in the register and tracker. It checks consistency only. Decisions about implementation or qualification require the linked tests and measurements.
+
+### Comparing the independent simulator runs
+
+Use the exact checkout in [Phase 7](../docs/PHASE-7-RESULTS.md#scope-by-revision). For [checkpoint I](../reports/implementation/S028I-regression.json) use [961d8b9](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/tree/961d8b9/fpga). The [full report reader](../scripts/full_report.py) hashes all source files in its own checkout including tests, scripts and models. Later changes to any of these files can change the manifest without changing the design. Generate vectors once and present identical copies to both simulators.
+
+```bash
+python3 scripts/prepare.py
+bash scripts/verify_all.sh iverilog >build/all-iverilog.log
+bash scripts/verify_all.sh isim >build/all-isim.log
+python3 scripts/full_report.py build/all-isim.log build/all-iverilog.log build/paired.json
+```
+
+Use an ISE 14.7 environment for the ISim step. If using separate hosts, keep the four run directories named in the logs under the same frozen checkout's `build/` directory when comparing. Transfer status files, individual log files and vector copies unchanged. Do not pool output from different RTL revisions. The report compares PASS records, saved traces and bench vector hashes. It contains no implementation timing or hardware measurements.
