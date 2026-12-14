@@ -1,0 +1,27 @@
+{
+  "result": "PASS fabric_live fanout=64 outputs=128 wrap=1 concurrent=1 reset=1",
+  "vectors": {},
+  "target": "xc7a200t-2-fbg484",
+  "simulation": [
+    "ISim",
+    "Icarus Verilog"
+  ],
+  "hardware_tested": false,
+  "source_sha256": {
+    "reference_models/fixed_point/arithmetic.py": "f521b3c2d316211f743957b874155fd01d7aef36c64415f3dc0222d519d2dc03",
+    "reference_models/fixed_point/fabric.py": "f44f701ea730e3624da90409ff000da5a622be8cac634271a93a935759526f74",
+    "reference_models/fixed_point/filters.py": "addcba6b4b6633d47b85c51566b15addf4cfee7390caf0ed61a0b1e59c62153e",
+    "reference_models/fixed_point/strip.py": "510a770cdba34e00214e3462a888391887fb6105c748d45399886c049f14a7f4",
+    "reference_models/floating_point/design.py": "f8025f67547065d508008f386c7d5f716458e7f42ae67f481a7614aee7dc8728",
+    "reference_models/floating_point/signals.py": "28727a08a9d792809465dc928ef24badf9d58f541dd54ad7879e54eff4a86edf",
+    "reference_models/floating_point/strip.py": "b0d2b1883539ce65bbb6631eb2f7dd92ffa57a479bfbc81cb91b7c2ac576bdaa",
+    "rtl/dsp/arithmetic/round_sat.v": "d99a8812e7662f06b90f71e6d1adf960be3e07fd71f0b747192753f0612a4e9a",
+    "rtl/mixer/bus_mac.v": "9467b891ae9c860c91ae5b96ed56cb29699f18ea236fd4e2b522230581499e28",
+    "rtl/routing/route_table.v": "20a6fca762f79097726bd582887bf27cc53d08c695521e8a4a14ecad5b7f15c9",
+    "rtl/top/betty_fabric.v": "6d9c8f614d0b16d4f0514eada8118331d2884ee71dcd1a8d415d2bb45a2d3b16",
+    "scripts/evidence.py": "ec91d7961b18d347444930fab43613a62caeb3db93322d7fe3eef11d347367a1",
+    "scripts/verify.sh": "b7d356f0d37b794a840880443bde644918cab033ee04186be4a7ce31af092914",
+    "simulation/fabric_live.f": "b92a13e50e3223aaedbae59305d8b7aa644a54a019d5166d008b23eece53b477",
+    "simulation/integration/tb_fabric_live.v": "9dc2b212d2dbd25c997f9a57ef5265dd07ba44c6cf29a6398d2e788657aad60f"
+  }
+}

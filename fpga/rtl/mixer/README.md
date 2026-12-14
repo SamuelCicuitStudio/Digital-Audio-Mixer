@@ -1,5 +1,3 @@
 # Mixer
 
-Planned work. Implement bounded wide sums, faders, pan, DCA, sends, buses and listen taps after the arithmetic gate.
-
-[Design and verification](../../docs/AUDIO-FABRIC.md)
+[Bus MAC](bus_mac.v) accumulates scheduled terms at full precision. The [scene compiler](../../reference_models/fixed_point/fabric.py) builds coefficients and bus dependencies. See the [tests and limits](../../docs/PHASE-3-RESULTS.md).

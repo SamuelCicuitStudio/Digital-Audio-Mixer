@@ -22,6 +22,8 @@ Run the same generated file through both simulators. The [Phase 1 generator](../
 
 [Phase 2](PHASE-2-RESULTS.md) adds exact stereo frame comparison, invalid uploads, automatic gain freeze, live coefficient replacement, spectral error, tail and attack/hold/release checks. Run both benches using the linked commands.
 
+[Phase 3](PHASE-3-RESULTS.md) runs the vector and live-update benches against a graph model, including cycle counts and misuse of the configuration interface.
+
 ## Qualification matrix
 
 | Gate | Stress and fault injection | Required evidence |

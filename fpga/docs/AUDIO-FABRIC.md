@@ -15,6 +15,8 @@ flowchart LR
   C["Validated inactive route bank"] -->|Commit by epoch and sample| R
 ```
 
+The [Phase 3 implementation](PHASE-3-RESULTS.md) uses a single frame store with explicit presence bits, sorted jobs, 64 working buses and double-buffered schedules. The following requirements also cover later system integration.
+
 ## Proposed data layout
 
 Store a frame bank indexed by stream ID with sample, validity, epoch and frame generation. A compiled job contains source, destination, coefficient index, stage, first/last flags and optional tap or processor reference. Use contiguous jobs per destination and alternate frame banks. A repeated read duplicates a source. Several terms accumulate a mix. A single unity term copies a source. Allocate bandwidth for fan-out, dual reads and producer-to-consumer dependencies. Compare sparse lists with dense tables and port replication before considering a physical 192-way crossbar.

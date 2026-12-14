@@ -1,6 +1,10 @@
 # FPGA development status and validation
 
-**14 December 2026 · S023** · [Reproduce](../README.md) · [Test plan](FPGA-TEST-PLAN.md)
+**14 December 2026 · S024** · [Reproduce](../README.md) · [Test plan](FPGA-TEST-PLAN.md)
+
+## Phase 3 · S024
+
+[Programmable audio fabric](PHASE-3-RESULTS.md). [S024](../reports/implementation/S024.json) and [the live test](../reports/implementation/S024-live.json) cover 4,096 masks and 57,920 bus results in ISim and Icarus. This phase measures clock counts in simulation. The routing hardware still needs integrated timing validation.
 
 ## Phase 2 · S023
 

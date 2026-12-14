@@ -4,7 +4,7 @@
 
 ## Current priority
 
-Use the [FPGA implementation roadmap](../fpga/docs/FPGA-DEVELOPMENT-ROADMAP.md) before final hardware selection. [Phase 2 · Stereo channel strip](../fpga/docs/PHASE-2-RESULTS.md). Verify routing, mixing, atomic scene changes and sample deadlines across all FLEX direction masks.
+Use the [FPGA implementation roadmap](../fpga/docs/FPGA-DEVELOPMENT-ROADMAP.md) before final hardware selection. [Phase 3 · Programmable audio fabric](../fpga/docs/PHASE-3-RESULTS.md). Verify serial audio, asynchronous FIFOs and the external USB controller interface.
 
 ## First milestone
 

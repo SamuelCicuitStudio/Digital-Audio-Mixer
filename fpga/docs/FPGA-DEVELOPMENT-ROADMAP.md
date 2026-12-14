@@ -19,6 +19,6 @@ The FPGA programme precedes selection of the remaining electronics. Preserve a w
 
 ## Next work package
 
-See [Phase 2 · Stereo channel strip](PHASE-2-RESULTS.md) for the last tested scope. Verify routing, mixing, atomic scene changes and sample deadlines across all FLEX direction masks.
+See [Phase 3 · Programmable audio fabric](PHASE-3-RESULTS.md) for the last tested scope. Verify serial audio, asynchronous FIFOs and the external USB controller interface.
 
 Keep rates independent. A 96 kHz result cannot qualify 48 or 192 kHz, a six-unit graph or a physical audio path.

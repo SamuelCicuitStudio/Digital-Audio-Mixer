@@ -2,7 +2,7 @@
 
 **One XC7A200T-2FBG484I per unit** · [Architecture](docs/FPGA-ARCHITECTURE.md) · [Phase gates](docs/FPGA-DEVELOPMENT-ROADMAP.md) · [Validation and current status](docs/FPGA-VALIDATION-REPORT.md)
 
-**Phase 2 · [Stereo channel strip](docs/PHASE-2-RESULTS.md)**. The stereo strip matched 4,167 frames in both simulators and met the 125 MHz internal constraint. Processing takes 223 clocks per accepted pair. Verify routing, mixing, atomic scene changes and sample deadlines across all FLEX direction masks.
+**Phase 3 · [Programmable audio fabric](docs/PHASE-3-RESULTS.md)**. Both simulators checked every FLEX mask, 192-source mixing and a live configuration change. Verify serial audio, asynchronous FIFOs and the external USB controller interface.
 
 **Vivado is optional.** The two Vivado directories reserve space for a future port. Every command below works without it.
 

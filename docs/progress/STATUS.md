@@ -2,15 +2,15 @@
 
 [Overview](../../README.md) · [Handbook](../README.md) · [Roadmap](../ROADMAP.md) · [Development log](SESSION-LOG.md)
 
-**14 December 2026 · [S023](SESSION-LOG.md#s023) · Stereo channel strip**
+**14 December 2026 · [S024](SESSION-LOG.md#s024) · Programmable audio fabric**
 
 [![BETTY with one Wi-Fi connection and fixed Main outputs](../../mechanical/fit-view.png)](../../mechanical/README.md)
 
 ## Current engineering milestone
 
-[Phase 2 · Stereo channel strip](../../fpga/docs/PHASE-2-RESULTS.md). The stereo strip matched 4,167 frames in both simulators and met the 125 MHz internal constraint. Processing takes 223 clocks per accepted pair.
+[Phase 3 · Programmable audio fabric](../../fpga/docs/PHASE-3-RESULTS.md). Both simulators checked every FLEX mask, 192-source mixing and a live configuration change.
 
-Verify routing, mixing, atomic scene changes and sample deadlines across all FLEX direction masks. See the [FPGA phase gates](../../fpga/docs/FPGA-DEVELOPMENT-ROADMAP.md). Physical I/O timing and audio performance remain unverified.
+Verify serial audio, asynchronous FIFOs and the external USB controller interface. See the [FPGA phase gates](../../fpga/docs/FPGA-DEVELOPMENT-ROADMAP.md). Physical I/O timing and audio performance remain unverified.
 
 ## Confirmed scope
 

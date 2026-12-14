@@ -11,6 +11,7 @@ for arguments in (
     ["tests/vectors/generate.py"],
     ["tests/vectors/foundations.py"],
     ["tests/vectors/strip.py"],
+    ["tests/vectors/fabric.py"],
     ["scripts/budget.py"],
     ["scripts/precision.py"],
 ):

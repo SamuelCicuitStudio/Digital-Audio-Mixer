@@ -281,3 +281,11 @@ All nine Python tests passed. ISim and Icarus agreed across nine benches includi
 Added a seven-section filter sequencer, linked dynamics, optional automatic gain, protected configuration and aligned bypass. Revised error feedback after a low-frequency precision failure. Sixteen Python tests passed and eleven benches passed in ISim and Icarus. ISE routed one stereo pair with 26 DSP blocks, 3,120 LUTs and a 223-clock path. Check the narrow 0.010 ns hold margin again at integration. See the [Phase 2 results](../../fpga/docs/PHASE-2-RESULTS.md).
 
 **Next** — Verify routing, mixing, atomic scene changes and sample deadlines across all FLEX direction masks.
+
+## S024
+
+**14 December 2026 — Programmable audio fabric**
+
+Added a graph compiler, double-buffered routing table, scheduled 61-bit bus accumulator and 16-frame crossfade. All 21 Python tests passed. Two simulators verified all FLEX masks, loss isolation, allocation rejection, frame wrap and concurrent configuration. The largest local mix consumed 128 clocks per pass. See the [Phase 3 results](../../fpga/docs/PHASE-3-RESULTS.md).
+
+**Next** — Verify serial audio, asynchronous FIFOs and the external USB controller interface.
