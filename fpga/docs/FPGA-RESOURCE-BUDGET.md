@@ -131,3 +131,24 @@ TRCE enumerates 150,582,653 core input paths, 885 core output paths, 896 / 4 con
 | RAMB36 / RAMB18 | 24 / 16 | 24 / 16 | 0 / 0 |
 
 Input processing saves 9,456 LUTs and uses 432 additional flip-flops. LINK adds 4,209 flip-flops to prepare the historical words. The two delay sweeps and full-system runs retain the same clock counts. The revised estimate still exceeds the preliminary 70% LUT review threshold by 3,353 LUTs. The hierarchical estimate cannot be subtracted from an ISE MAP count. A same-tool implementation comparison must also cover distributed RAM occupancy, routing, control sets, register duplication and timing.
+
+## XST comparison of the two integrated revisions
+
+[Original estimate](../reports/implementation/S027D-xst.json) · [Revised estimate](../reports/audit/synthesis-T.json) · [Memory shapes and warnings](../reports/audit/xst-comparison.json)
+
+| XST count | Baseline | Timing revision | Difference |
+| --- | ---: | ---: | ---: |
+| Slice LUTs | 106,215 | 96,564 | −9,651 |
+| LUTs used as logic | 87,660 | 89,562 | +1,902 |
+| LUTs used as memory | 18,555 | 7,002 | −11,553 |
+| Slice registers | 68,737 | 75,523 | +6,786 |
+| DSP48E1 | 238 | 252 | +14 |
+| RAMB36E1 plus RAMB18E1 | 25 + 27 | 107 + 29 | +83 RAMB36 equivalents |
+| IOB / global buffers | 187 / 4 | 187 / 4 | 0 / 0 |
+| Pre-route period estimate | 6.470 ns | 6.470 ns | 0 ns |
+
+The comparison includes the added meters, queue expansion, FLEX guard, diagnostics and timing changes together. Reduced LUT memory explains the total decrease even though logic LUTs grew. XST placed the four-deep playout array in distributed RAM. The 256 × 1,728 replacement uses block memory. Two of the four 8 × 1,800 arrays and both 8 × 300 arrays also moved into block memory. These shallow, wide transfers waste physical capacity but avoid large distributed reads. Validate both placement and timing before changing the tradeoff. The revised estimate uses 121.5 of 365 RAMB36 equivalents. The optional effect study used the smaller baseline and must be recalculated for any real admission decision.
+
+XST reported zero errors and 6,162 warnings. Of 4,896 unconnected sequential nodes, 2,124 match the wide settings vectors and 612 match staging vectors. Constant fields and unused sides of mono lanes permit trimming. The [numerical replay](../reports/audio_quality/numeric-T.json) exercised the modified parameter banks. Preserve the 41 width diagnostics and the reset chain KEEP conflict for further review. A source attribute cannot establish correct synchronizer placement or delay. The estimated longest path still starts at a dynamics target gain. The earlier physical critical path was different. Only the integrated implementation can decide whether the revised design is faster.
+
+Regenerate from the two completed XST directories using `python3 scripts/synthesis_review.py build/revised build/synthesis.json` and `python3 audit/xst_compare.py build/original build/revised build/comparison.json`. The second script checks warning populations and DSP counts against the published estimates before comparing memory shapes. Each implementation needs its own frozen source and project list.

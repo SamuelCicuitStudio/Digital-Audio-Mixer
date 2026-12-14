@@ -471,3 +471,9 @@ Converted measured digital limits into converter, clock, transport and control c
 **14 December 2026 — FLEX state proof and repeat audio tests**
 
 Proved the [FLEX state invariant](../../fpga/docs/INTEGRATION-INTERFACE.md#flex-proof-and-controller-boundary) and demonstrated token reuse at change 4,097 plus loss of recovery on an injected illegal state. Replayed the actual register traces through an offline authority model including 12,506 rejection trials. A board still needs independent inhibit and supervision. Repeated the [audio](../../fpga/reports/audio_quality/numeric-T.json) and [latency](../../fpga/reports/audit/latency-T.json) tests on the timing revision. All 405,441 resulting samples and the slot-normalized latency matched the earlier profiles.
+
+## S030C
+
+**14 December 2026 — Integrated and isolated synthesis**
+
+[ISE XST](../../fpga/reports/audit/synthesis-T.json) completed the revised mixer. The net estimate fell by 9,651 LUTs with an increase of 6,786 registers, 14 DSP48E1 blocks and 83 RAMB36 equivalents. [Memory shapes and review](../../fpga/docs/FPGA-RESOURCE-BUDGET.md#xst-comparison-of-the-two-integrated-revisions) show how those resources changed. The [separate arithmetic engine](../../fpga/reports/implementation/S029-dot.json) used four DSP48s in XST. Neither synthesis period proves timing.

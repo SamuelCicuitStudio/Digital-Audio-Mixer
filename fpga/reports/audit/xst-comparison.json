@@ -1,0 +1,146 @@
+{
+  "scope": "XST before optimization by MAP. The T implementation also includes functional changes since the baseline.",
+  "baseline": {
+    "syr_sha256": "f61229be762233bdde96ab160d071138b98467b6dc9d9a62ee1cb3ae78b11cca",
+    "evidence": "S027D-xst.json",
+    "memory": {
+      "1024x16-bit dual-port block RAM": 12,
+      "16x188-bit single-port distributed RAM": 12,
+      "2048x27-bit dual-port block RAM": 1,
+      "256x33-bit dual-port block RAM": 1,
+      "256x8-bit dual-port distributed RAM": 2,
+      "2x416-bit dual-port distributed RAM": 12,
+      "32x160-bit dual-port block RAM": 12,
+      "4x1728-bit dual-port distributed RAM": 1,
+      "4x64-bit dual-port distributed RAM": 1,
+      "64x34-bit single-port block RAM": 1,
+      "8x1800-bit dual-port distributed RAM": 4,
+      "8x300-bit dual-port distributed RAM": 2,
+      "8x384-bit dual-port distributed RAM": 4
+    },
+    "primitives": {
+      "RAMB18E1": 27,
+      "RAMB36E1": 25,
+      "DSP48E1": 238
+    },
+    "unconnected_sequential": {
+      "controls/Mram_parameters#": 612,
+      "dynamics/measure/mag#_#": 576,
+      "input_r_#": 384,
+      "dynamics/measure/peak_#": 288,
+      "dynamics/measure/saved_peak_#": 288,
+      "dynamics/measure/maximum_#": 288,
+      "converters/rx_#": 96,
+      "controller/rx_#": 96,
+      "converters/timestamp_#": 32,
+      "converters/sample_count_#": 32,
+      "converters/last_frame_time_#": 32,
+      "converters/to_core/Mram_storage#": 16,
+      "controller/to_core/Mram_storage#": 16,
+      "Mmult_right[#]_trim[#]_MuLt_#_OUT": 12,
+      "Mmult_n#": 1,
+      "twice_phase_#": 1,
+      "twice_delay_#": 1,
+      "map/changed": 1
+    },
+    "warning_categories": {
+      "HDLCompiler:1016": 4,
+      "HDLCompiler:413": 16,
+      "HDLCompiler:1127": 6,
+      "Xst:647": 14,
+      "Xst:2404": 8,
+      "Xst:638": 1,
+      "Xst:1710": 321,
+      "Xst:1895": 867,
+      "Xst:2677": 2772
+    },
+    "estimated": {
+      "Number of Slice Registers": 68737,
+      "Number of Slice LUTs": 106215,
+      "Number used as Logic": 87660,
+      "Number used as Memory": 18555,
+      "Number of Block RAM/FIFO": 39,
+      "Number of bonded IOBs": 187,
+      "Number of DSP48E1s": 238,
+      "Number of BUFG/BUFGCTRLs": 4
+    }
+  },
+  "T": {
+    "syr_sha256": "1e39d6c28f41edec8910618dd4ed5ebf2a1043c9a80bf7463a76ad33b4f2f37f",
+    "evidence": "synthesis-T.json",
+    "memory": {
+      "1024x16-bit dual-port block RAM": 12,
+      "128x73-bit dual-port distributed RAM": 1,
+      "16x188-bit single-port distributed RAM": 12,
+      "2048x27-bit dual-port block RAM": 1,
+      "256x1728-bit dual-port block RAM": 1,
+      "256x33-bit dual-port block RAM": 1,
+      "256x64-bit dual-port distributed RAM": 1,
+      "256x8-bit dual-port distributed RAM": 2,
+      "32x160-bit dual-port block RAM": 12,
+      "64x34-bit single-port block RAM": 1,
+      "64x79-bit single-port distributed RAM": 1,
+      "8x1800-bit dual-port block RAM": 2,
+      "8x1800-bit dual-port distributed RAM": 2,
+      "8x300-bit dual-port block RAM": 2,
+      "8x384-bit dual-port distributed RAM": 4
+    },
+    "primitives": {
+      "RAMB18E1": 29,
+      "RAMB36E1": 107,
+      "DSP48E1": 252
+    },
+    "unconnected_sequential": {
+      "controls/settings_#": 2124,
+      "controls/staged_#": 612,
+      "dynamics/measure/mag#_#": 576,
+      "input_r_#": 384,
+      "dynamics/measure/peak_#": 288,
+      "dynamics/measure/saved_peak_#": 288,
+      "dynamics/measure/maximum_#": 288,
+      "converters/rx_#": 96,
+      "controller/rx_#": 96,
+      "converters/sample_count_#": 32,
+      "converters/timestamp_#": 32,
+      "converters/last_frame_time_#": 32,
+      "converters/to_core/Mram_storage#": 16,
+      "controller/to_core/Mram_storage#": 16,
+      "Mmult_right[#]_trim[#]_MuLt_#_OUT": 12,
+      "Mmult_n#": 1,
+      "twice_phase_#": 1,
+      "twice_delay_#": 1,
+      "group/map/changed": 1
+    },
+    "warning_categories": {
+      "HDLCompiler:1016": 4,
+      "HDLCompiler:413": 41,
+      "HDLCompiler:1127": 6,
+      "Xst:647": 14,
+      "Xst:2404": 8,
+      "Xst:638": 1,
+      "Xst:1710": 325,
+      "Xst:1895": 867,
+      "Xst:2677": 4896
+    },
+    "estimated": {
+      "Number of Slice Registers": 75523,
+      "Number of Slice LUTs": 96564,
+      "Number used as Logic": 89562,
+      "Number used as Memory": 7002,
+      "Number of Block RAM/FIFO": 122,
+      "Number of bonded IOBs": 187,
+      "Number of DSP48E1s": 252,
+      "Number of BUFG/BUFGCTRLs": 4
+    }
+  },
+  "estimated_difference": {
+    "Number of Slice Registers": 6786,
+    "Number of Slice LUTs": -9651,
+    "Number used as Logic": 1902,
+    "Number used as Memory": -11553,
+    "Number of Block RAM/FIFO": 83,
+    "Number of bonded IOBs": 0,
+    "Number of DSP48E1s": 14,
+    "Number of BUFG/BUFGCTRLs": 0
+  }
+}
