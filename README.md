@@ -1,6 +1,10 @@
-# Digital Audio Mixer
+# Betty · Digital Audio Mixer
 
-A compact open-source live mixer for sound engineers, designed for a table or a 2U rack tray. **Choose the direction of each of twelve sockets, in any order.** Two separate Main L/R outputs keep feeding the PA regardless of that split.
+**Samuel Circuit Studio · BTY-12**
+
+[Print front and rear stickers on A4](mechanical/labels/Betty-labels-A4.pdf) · [Label artwork and unit identification](mechanical/labels/README.md) · [Open the 3D study](mechanical/README.md)
+
+Betty is a compact open-source live mixer for sound engineers, designed for a table or a 2U rack tray. **Choose the direction of each of twelve sockets, in any order.** Two separate Main L/R outputs keep feeding the PA regardless of that split.
 
 [![Front CAD study showing both metal handles, twelve assignable sockets, fixed Main pair and front controls](mechanical/front-view.png)](docs/architecture/visuals/02-front.svg)
 
@@ -22,7 +26,7 @@ Each numbered position uses a [Neutrik NCJ6FA-H](https://www.neutrik.com/en/prod
 
 [![Rear view with LINK A and B and a switched IEC C14 inlet](mechanical/rear-view.png)](docs/architecture/PRODUCT-CONCEPT.md#rear-panel)
 
-Use the **front Ethernet port or Wi-Fi hotspot** for app control and Main L/R monitoring. The front **USB-C** port connects the mixer to a PC as an audio device. The covered **FLEX** position beside Wi-Fi takes a second antenna with the optional engineer kit. The app shows status and meters. **LEVEL** changes only the 3.5 mm PHONES volume.
+Use the **front Ethernet port or Wi-Fi hotspot** for app control and Main L/R monitoring. The front **USB-C** port connects the mixer to a PC as an audio device. The covered **FLEX** position beside Wi-Fi takes a second antenna with the optional engineer kit. The app shows status and meters. **LEVEL** changes only the volume of the **6.35 mm stereo TRS headphone output**.
 
 The rear has **LINK A/B** for chaining mixers and a switched **IEC C14** inlet with a black plastic rocker. Each unit has its own AC lead and internal supply.
 

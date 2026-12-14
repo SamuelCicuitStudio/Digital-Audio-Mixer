@@ -67,7 +67,7 @@ export const frontFeatures = [
   ['blank', 225.5, 10.5, 'FLEX', 12, 12],
   ['jack', 217.5, 34, 'ETHERNET', 29, 34],
   ['usb', 210.5, 56, 'USB-C', 15.5, 9],
-  ['phones', 210.5, 69.5, 'MAIN PHONES', 14, 13],
+  ['phones', 209.75, 69.25, 'MAIN PHONES', 14.7, 15.2],
   ['level', 225.5, 64.5, 'PHONES LEVEL', 13, 17],
 ].map(([shape, x, y, name, w, h]) => ({ ...feature('front', name, x, y, w, h), shape }));
 export const grips = { extension: 20, pitch: 64, reach: 35, diameter: 8, offset: 10 };

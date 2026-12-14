@@ -213,3 +213,13 @@ Kept the 238 × 80 × 140 mm body and all fourteen analog positions. Moved Ether
 The [fit model](../../mechanical/PACKAGING.md) allows 278 mm across handles and 142 × 90 mm for the main PCB beside the internal supply. Reimported the public and detailed STEP assemblies, checked the DXF, exercised the two viewers and verified the print scale. Both viewers can swap the standard cap for an SMA fit check. The proposed socket bodies clear by 5.48 mm. The detailed build uses the Alps rotary control model. The inlet, supply, brackets, handles and knob cap use project geometry.
 
 **Next check** — Use the unpowered [V11 mock-up](../validation/TEST-PLAN.md#v11-mixer-fit) for plug and hand clearance, antenna movement, handle mounting and panel seating. Review mains safety, heat and board space before hardware release. Refresh the older photographic concepts after the physical layout review.
+
+## S017
+
+**14 December 2026 — Betty, panel labels and full-size PHONES**
+
+The owner named the mixer **Betty** and specified **Samuel Circuit Studio**. The [silver B logo](../../mechanical/labels/Betty.svg) has three faders with turquoise, blue and amber caps. The [paper stickers](../../mechanical/labels/README.md) propose BTY-12 as the model reference. The rear includes writable revision and serial fields, a QR link to the handbook and a prototype notice pending AC review. Both viewers map the graphics to the panel surfaces, with the printable sheet embedded.
+
+Changed the mixer PHONES connector to 6.35 mm stereo TRS. A Neutrik NRJ6HF on a vertical board fits the trial Ø11.2 opening. Moving the LEVEL assembly 0.60 mm forward cleared a pin intersection in both builds. Reimported the STEP files, matched the 57 opening references to the DXF and checked the two A4 scales, handbook QR and both viewer downloads.
+
+**Next check** — Print on paper first. Check the bottom label margin, latch clearance, full-size plugs, board solder clearance and knob access in [V11](../validation/TEST-PLAN.md#v11-mixer-fit). Leave serial, revision and final electrical information for the actual hardware.

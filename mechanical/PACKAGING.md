@@ -2,7 +2,7 @@
 
 [Handbook](../docs/README.md) · [3D viewer and STEP sources](README.md) · [Panel axes](../docs/architecture/visuals/panel-centres.csv) · [Panel and board DXF](panel-study.dxf) · [Physical checks](../docs/validation/TEST-PLAN.md#v11-mixer-fit)
 
-**Fit study S016 · 14 December 2026.** The body stays **238 W × 80 H × 140 D mm**. The right-hand strip now holds six features. The front handles extend the width to **278 mm**. Internal AC power leaves a **142 × 90 mm** main PCB in this layout, 76 mm narrower than the external-supply version. These are proposed volumes for an unpowered mock-up.
+**Betty BTY-12 · Fit study S017 · 14 December 2026.** The body stays **238 W × 80 H × 140 D mm**. The right-hand strip now holds six features. The front handles extend the width to **278 mm**. Internal AC power leaves a **142 × 90 mm** main PCB in this layout, 76 mm narrower than the external-supply version. These are proposed volumes for an unpowered mock-up.
 
 [![Front view with handles, two antenna positions and local PHONES level](front-view.png)](mixer-3d.html)
 
@@ -22,7 +22,7 @@ The twelve I/O jacks are specified. All other part numbers below are mechanical 
 | Main L/R | 2 × [Neutrik NC3MAH](https://www.neutrik.com/en/product/nc3mah) | Supplier. Dedicated male XLR outputs. Both rows put their tails toward the centre. |
 | PHONES LEVEL | 1 × [Alps Alpine RK09K1130A5R](https://tech.alpsalpine.com/e/products/detail/RK09K1130A5R/) | Supplier. Use as a level command for the stereo headphone amplifier. The proposed Ø11.5 cap with a white pointer is project geometry. The sample model leaves 0.10 mm minimum clearance to the cap. Verify the shaft coupling, usable arc and retention. |
 | Front handles | 2 × [GN 425-NI-8-64-EP](https://www.elesa-ganter.com/siteassets/PDF/EN/GN%20425.pdf#page=2) | Drawing. Polished stainless steel, Ø8 bar, 64 mm centres, 35 mm reach. Add separate brackets. |
-| PHONES | 1 × [Same Sky SJ1-3523N](https://www.sameskydevices.com/product/resource/sj1-352xn.pdf#page=2) | Library. 3.5 mm stereo, 6 mm nose, 12 mm body width. Main L/R only. Use a small supported PCB and check plug shoulder clearance inside the recessed face. |
+| PHONES | 1 × [Neutrik NRJ6HF](https://www.neutrik.com/en/product/nrj6hf) with [NRJ-NUT-MK](https://www.neutrik.com/media/8610/download/nrj-nut-mk-2.pdf?v=1) | Supplier jack and drawing-based knurled ring. Full-size 6.35 mm stereo TRS, Main L/R only. The separate wearable RX retains its smaller jack. |
 | WI-FI | 1 × [Amphenol RF 132289](https://www.mouser.com/datasheet/2/18/1/amphs06501_1-2259276.pdf) | Library. SMA end-launch bulkhead jack on an RF board. Match the external dual-band antenna to **standard SMA**. Verify polarity, nut, board stack and cable or hinge swing. |
 | USB-C | 1 × [Amphenol 12401610E4#2A](https://www.amphenol-cs.com/product/12401610e42a.html) | Library. SuperSpeed-capable top-mount Type-C receptacle, 1.58 mm centre height. One PC device port. Verify insertion, board support and the high-speed channel to the controller. |
 | ETHERNET | 1 × [Neutrik NE8FBH-M-Gb](https://www.neutrik.com/en/product/ne8fbh-m-gb) | Supplier. B-series horizontal RJ45 with magnetics. Green ring for wired Gigabit control. |
@@ -39,7 +39,7 @@ The twelve I/O jacks are specified. All other part numbers below are mechanical 
 Use the [panel schedule](../docs/architecture/visuals/panel-centres.csv) for exterior axes measured down from the top. Use the [DXF](panel-study.dxf) for nominal **trial** openings. Include component depth from the panel’s inner face. A positive projection past the rim adds to overall transport depth.
 
 - The front strip starts beyond the Main bodies at X 202. The Wi-Fi SMA and capped FLEX position are 15 mm apart at Y 10.5. Front Ethernet sits below at X 217.5, Y 34. The closest nominal distances from the B-series solid to the SMA, blank and USB-C are 5.09, 4.85 and 6.30 mm respectively. These are distances between unconnected parts. Test actual antenna bases, hinge sweep, nut access and the release with a locking plug. Selecting **FLEX socket** in the viewer places a second copy of the Wi-Fi SMA at X 225.5. The bare connector bodies clear each other by 5.48 mm. The second nut clears the Ethernet solid by 5.15 mm. The kit needs a second RF feed and a coexistence test.
-- USB-C and PHONES share X 210.5 at Y 56 and 69.5. LEVEL sits 15 mm to their right at Y 64.5. Test a right-angle headphone plug, large USB boot and turning the knob beside the right handle. Verify full insertion, the pointer at both stops and that only the local Main headphone volume changes. The app shows all status and metering. There is no mixer display or LED array.
+- USB-C sits at X 210.5, Y 56. PHONES sits at X 209.75, Y 69.25. LEVEL sits at X 225.5, Y 64.5. The [Betty labels](labels/README.md) follow the exterior panel coordinates. Test a right-angle headphone plug, large USB boot and turning the knob beside the right handle. Verify full insertion, the pointer at both stops and that only the local Main headphone volume changes. The app shows all status and metering. There is no mixer display or LED array.
 - The [B-series drawing](https://www.neutrik.com/media/16786/download/20003659_-_NE8FBH-M-GB.pdf?v=2) gives a minimum Ø22 opening and 19.8 mm diagonal fixing offsets on each axis. Test Ø22.2. The [D-series drawing](https://www.neutrik.com/media/16785/download/20003790_-_NE8FDH-M-GB.pdf?v=1) gives a minimum Ø23.8 and a 19 × 24 fixing pattern. Test Ø24. Both use Ø3.2 trial fixings. In the supplier files, mounting planes are at local Z −2.70 and −2.55 respectively. The rear panel faces outward along negative world Z.
 - **Hold machining.** At nominal seating the B-series model intersects the panel near the fixings by up to 0.611 mm. The D-series sample clears in CAD. Compare the [front fixing contacts](README.md#connector-checks). Inspect the physical features, compression, screw heads and grounding hardware before changing holes. Keep the case blank and grooves provisional.
 - The rear C14 module sits at X 186, Y 23. The 44.5 × 30 flange surrounds a trial 42 × 27.5 opening. Check the drawing, wall thickness, retention, access to the rocker and room for the C13 cable end. Leave both LINK latches accessible.
@@ -62,18 +62,20 @@ Use the front lower-left corner for X right and Y up. D runs back from the front
 | Power | 58 × 91 | 23–81 | 40–131 | 8–9.6 |
 | Upper audio | 196 × 32 | 7.5–203.5 | 6–38 | 42.85–44.45 |
 | Lower audio | 196 × 32 | 7.5–203.5 | 6–38 | 35.55–37.15 |
-| PHONES | 14 × 22 | 203.5–217.5 | 7.1–29.1 | 6.4–8 |
+| PHONES, vertical | 1.6 × 26 | 216.25–217.85 | 6–32 | 3.9–20.1 |
 | Ethernet | 28 × 30.4 | 203.5–231.5 | 6.6–37 | 31.85–33.45 |
 | LINK A/B | 62 × 33 | 86–148 | 99–132 | 25.85–27.45 |
 | USB-C | 14 × 24 | 203.5–217.5 | 6–30 | 20.82–22.42 |
 | Wi-Fi | 14 × 22.5 | 203.5–217.5 | 6.5–29 | 67.52–69.12 |
-| LEVEL, vertical | 13.5 × 1.6 | 218.75–232.25 | 13.244–14.844 | 6.5–24.5 |
+| LEVEL, vertical | 13.5 × 1.6 | 218.75–232.25 | 12.644–14.244 | 6.5–24.5 |
 
 The main PCB starts 2 mm behind the audio boards. Its right edge has 4.5 mm of nominal space. Its underside is 6.5 mm above the floor. Trial post centres are at X 91 and 223, D 45 and 125. The dial carrier approaches the nominal right boundary within 0.25 mm. Check groove intrusion, side joints, tolerances and retention in a real shell. Consolidate these boards only after confirming the relative heights.
 
 **AC packaging remains provisional.** The supply occupies X 26–78, D 42–129, Y 9.6–39.1. The inlet and termination reserve spans X 29.75–74.25, D 99–135.25, Y 42–72. The 2.9 mm vertical gap and 5 mm gap between PCB outlines are geometric results only. No electrical clearance, insulation system, service access or airflow has been approved. Have a qualified power designer review the entire assembly before any powered prototype. Revise the case or board layout if separation or cooling requires more space.
 
-The KiCad PHONES jack shoulder originally entered the sheet by 1.0 mm. The revised carrier sits 1.10 mm farther inside, leaving a nominal 0.10 mm shoulder gap and 0.70 mm nose projection past the panel. Check the real jack against the drawing.
+The [NRJ6HF drawing](https://www.neutrik.com/media/8566/download/st-nrj6hf.PDF?v=4) specifies an **11.2 mm panel opening** for the threaded nose. The 6.35 mm dimension describes the plug. The 14.55 mm nut leaves about 0.48 mm to the bottom of the paper overlay. Check the trim and the nut against the actual case. The model omits nut threads and sticker thickness.
+
+Rotating the jack 90° places its pins toward the right wall. The vertical PHONES board stands 16.2 mm high. Its carrier openings are reliefs for a fit check. Moving the LEVEL assembly 0.60 mm toward the front cleared the middle pins. The supplier jack has 0.50 mm minimum clearance to the LEVEL board, 1.10 mm to the potentiometer and 0.75 mm of vertical space to the USB board. The control itself clears the sample panel by about 0.24 mm. Check solder, board bow, alignment and shaft movement on a sample before committing these dimensions.
 
 **Component height depends on position.** LINK pins at Y 23.93 leave 13.33 mm above the main PCB. With a proposed 3 mm allowance that leaves 10.33 mm under those pins. Reserve X 94–129, D 55–80, Y 16–28 for FLEX. Only 5.4 mm remains below it. Check the socket, removal path and route to the front antenna. The 66.9 mm to the upper cover is a geometric ceiling in unoccupied areas.
 

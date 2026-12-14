@@ -190,7 +190,9 @@ def audit(groups, vendor):
         if name.startswith("WI_FI_"):
             bounds = coords.copy()
             bounds[:2] = [x + TX_OFFSET for x in bounds[:2]]
-            boxes.append((group, "FLEX_TX_" + name, shape.translate((TX_OFFSET, 0, 0)), bounds))
+            boxes.append(
+                (group, "FLEX_TX_" + name, shape.translate((TX_OFFSET, 0, 0)), bounds)
+            )
 
     def overlaps(a, b):
         return all(
@@ -423,15 +425,30 @@ def preview(groups, target, detailed=False):
         "@GROUPS@": json.dumps(table, separators=(",", ":")),
         "@MESH@": packed,
         "@SCOPE@": (
-            "Supplier STEP geometry for audio, Ethernet, LINK, volume control and fan. Three KiCad connector models. Drawing-based handles, knob cap and AC entry. Internal supply envelope only."
+            "Supplier STEP geometry for audio, PHONES, Ethernet, LINK, volume control and fan. Two KiCad connector models. Drawing-based handles, knob cap and AC entry. Internal supply envelope only."
             if detailed
-            else "Three KiCad connector models and simplified project geometry. Internal supply envelope only."
+            else "Two KiCad connector models and simplified project geometry. Internal supply envelope only."
         ),
         "@DETAIL@": "Supplier assembly" if detailed else "Public study",
         "@CASE@": json.dumps(body),
         "@TX_OFFSET@": str(TX_OFFSET),
-        "@REAR@": json.dumps(data["rearFeatures"]),
-        "@SOCKETS@": json.dumps(data["analog"]),
+        "@INSET@": str(data["panelInset"]),
+        "@ART@": json.dumps(
+            [
+                (HERE / "labels" / (face + ".svg"))
+                .read_text(encoding="utf8")
+                .split('<g data-layer="cuts"', 1)[0]
+                .replace('width="232mm" height="74mm"', 'width="3712" height="1184"')
+                + "</svg>"
+                for face in ("front", "rear")
+            ]
+        ),
+        "@ICON@": base64.b64encode((HERE / "labels" / "Betty.svg").read_bytes()).decode(
+            "ascii"
+        ),
+        "@PRINT@": base64.b64encode(
+            (HERE / "labels" / "Betty-labels-A4.pdf").read_bytes()
+        ).decode("ascii"),
     }
     for key, val in values.items():
         template = template.replace(key, val)

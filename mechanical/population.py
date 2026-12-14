@@ -15,7 +15,6 @@ METAL, BLACK, GOLD, TEAL = "#b9c7d2", "#202933", "#d9a754", "#207565"
 KICAD = {
     "WIFI": "Connector_Coaxial.3dshapes/SMA_Amphenol_132289_EdgeMount.step",
     "PC": "Connector_USB.3dshapes/USB_C_Receptacle_Amphenol_12401610E4-2A.step",
-    "PHONES": "Connector_Audio.3dshapes/Jack_3.5mm_CUI_SJ1-3523N_Horizontal.step",
 }
 # Candidate outlines on the floor plan. X from left, D from front, Y above base.
 # Tuples contain X0, X1, D0, D1, Y0, Y1. Use the bounds to generate the DXF too.
@@ -24,7 +23,7 @@ BOARDS = {
     "Audio_upper": (7.5, 203.5, 6, 38, 42.85, 44.45),
     "Audio_lower": (7.5, 203.5, 6, 38, 35.55, 37.15),
     "Network": (86, 148, 99, 132, 25.85, 27.45),
-    "Phones": (203.5, 217.5, 7.1, 29.1, 6.4, 8),
+    "Phones": (216.25, 217.85, 6, 32, 3.9, 20.1),
     "Control": (203.5, 231.5, 6.6, 37, 31.85, 33.45),
     "Power": (23, 81, 40, 131, 8, 9.6),
     "USB": (203.5, 217.5, 6, 30, 20.82, 22.42),
@@ -45,7 +44,6 @@ RELIEFS = {
     + [(x - 6.3, x - 3.8, 119.5, 123.8) for x in (100, 132)]
     + [(x + 3.8, x + 6.3, 128.8, 132.2) for x in (100, 132)]
     + [(x - 13, x - 6, 126.4, 132.2) for x in (100, 132)],
-    "Phones": [(204.5, 216.5, 6.1, 10.2), (204.5, 216.5, 13.5, 15.6)],
     "USB": [(205.5, 215.5, 5, 6.3), (205.5, 215.5, 10.5, 13.3)],
     "Control": [
         (217.4, 229.5, 25.5, 28),
@@ -79,6 +77,15 @@ def boards():
         ]
         if tools:
             board = board.cut(*tools)
+        if name == "Phones":
+            # Vertical carrier beside the NRJ6HF. Space for each contact and
+            # locating post, with relief for the rectangular STEP pin corners.
+            for y in (10.75 - 4.2, 10.75 + 7.23):
+                for d, r in ((4.25, 0.8), (7.45, 1.02), (10.65, 0.8), (16.95, 0.8)):
+                    drill = cq.Solid.makeCylinder(
+                        r, 3, (215.75, y, -4.75 - d), (1, 0, 0)
+                    )
+                    board = board.cut(drill)
         if name == "Main":
             # Four example M3 supports, chosen outside the card footprint.
             for x in (91, 223):
@@ -97,10 +104,16 @@ def boards():
         yield name, board, "#15645b" if name == "Main" else TEAL
 
 
+# Keep the control and cap together while clearing the adjacent TRS terminals.
+DIAL_ADVANCE = 0.6
+
+
 def dial_carrier():
     # Edge-on board. The relief groups the clip and pin openings for review.
-    return block(13.5, 18, 1.6, 225.5, 15.5, -14.844).cut(
-        block(12, 14.8, 4, 225.5, 15, -16)
+    return (
+        block(13.5, 18, 1.6, 225.5, 15.5, -14.844)
+        .cut(block(12, 14.8, 4, 225.5, 15, -16))
+        .translate((0, 0, DIAL_ADVANCE))
     )
 
 
@@ -122,7 +135,7 @@ def apertures(data):
         face, name, x, y = p["face"], p["name"], p["x"], data["body"]["height"] - p["y"]
         spec = {
             "PHONES LEVEL": (7.2, 0, 0),
-            "MAIN PHONES": (6.4, 0, 0),
+            "MAIN PHONES": (11.2, 0, 0),
             "WI-FI": (6.7, 0, 0),
             "FLEX": (6.7, 0, 0),
             "USB-C": (10.2, 4.7, 1.4),
@@ -336,11 +349,39 @@ def network(control, vendor):
     yield "band", post(21.6, 2.71, 2.79).cut(post(19.9, 2.6, 3)), color
 
 
+def headphones(vendor):
+    # 1/4-inch stereo TRS. Rotate the terminals toward the right side wall.
+    if vendor:
+        yield "NRJ6HF", rz(read_step(VENDOR / "NRJ6HF.stp"), 90), BLACK
+    else:
+        housing = block(12.7, 15.75, 21.36, 0.15, 1.445, -21.36, 0.7)
+        barrel = post(10.95, -24.3, 8.9).fuse(housing).cut(post(6.35, -23, 10))
+        yield "NRJ6HF", barrel, BLACK
+        for row, y in enumerate((-4.2, 7.23)):
+            for i, d in enumerate((4.25, 10.65, 16.95)):
+                pin = block(3.25, 0.46, 1.35, 8.125, y, -d - 0.675)
+                yield f"pin_{row}_{i}", pin, METAL
+    # NRJ-NUT-MK outside the 1.5 mm panel. Threads omitted.
+    import math
+
+    points = [
+        (r * math.cos(i * math.pi / 44), r * math.sin(i * math.pi / 44))
+        for i in range(88)
+        for r in [7.275 if i % 2 else 6.9]
+    ]
+    ring = (
+        cq.Workplane("XY", origin=(0, 0, 1.5)).polyline(points).close().extrude(4).val()
+    )
+    ring = ring.cut(post(11, 1, 6), block(16, 1.8, 2, 0, 0, 4.4))
+    yield "NRJ_NUT_MK", ring, METAL
+
+
 def population(name, vendor):
     if name == "AC IN":
         yield from switched_inlet()
     elif name == "PHONES LEVEL":
-        yield from phones_level(vendor)
+        for key, shape, color in phones_level(vendor):
+            yield key, shape.translate((0, 0, DIAL_ADVANCE)), color
     elif name == "WI-FI":
         yield (
             "132289",
@@ -351,8 +392,7 @@ def population(name, vendor):
     elif name == "FLEX":
         yield "blank", post(10, 1.5, 2.7).fuse(post(6.4, -2.5, 1.5)), BLACK
     elif name == "MAIN PHONES":
-        # The library shoulder projects 1 mm past the housing. Keep 0.1 to the sheet.
-        yield "SJ1_3523N", rx(library("PHONES"), -90).translate((0, -2.5, -4.6)), METAL
+        yield from headphones(vendor)
     elif name == "USB-C":
         yield (
             "12401610E4_2A",

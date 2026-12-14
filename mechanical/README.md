@@ -1,4 +1,4 @@
-# Mixer case and connector fit study
+# Betty · Mixer case and connector fit study
 
 [Handbook](../docs/README.md) · [Dimensioned views](../docs/architecture/visuals/29-envelope.svg) · [Panel contact detail](../docs/architecture/visuals/30-panel-check.svg) · [Print at 100%](../docs/architecture/visuals/mockup-a4.pdf) · [Decision record](../docs/decisions/ADR-008.md)
 
@@ -8,7 +8,9 @@
 
 ## Inspect the model
 
-Start with the [part numbers and placement limits](PACKAGING.md). Choose **Front** and select **FLEX socket** to compare the [standard panel](front-view.png) with the [two-socket version](kit-view.png). This option shows the second connector only. The STEP assembly keeps the standard cap. Choose **Inside**, **PCB plan** or **Fan** to remove the upper cover in the viewer. Toggle **Panels** to inspect seating. The [detailed build](#reproduce-the-study) substitutes supplier CAD for the front and rear Neutrik sockets, level control and fan.
+Choose **Labels** to see or hide the artwork on both faces. Download the [two Betty stickers on A4](labels/Betty-labels-A4.pdf) here or from either offline viewer. [Fit and identification notes](labels/README.md) explain the serial, hardware revision and prototype power fields.
+
+Start with the [part numbers and placement limits](PACKAGING.md). Choose **Front** and select **FLEX socket** to compare the [standard panel](front-view.png) with the [two-socket version](kit-view.png). This option shows the second connector only. The STEP assembly keeps the standard cap. Choose **Inside**, **PCB plan** or **Fan** to remove the upper cover in the viewer. Toggle **Panels** to inspect seating. The [detailed build](#reproduce-the-study) substitutes supplier CAD for the front and rear Neutrik sockets, full-size stereo headphone jack, level control and fan.
 
 [![Board and fan layout](board-plan.svg)](PACKAGING.md#pcb-placement-limits)
 
@@ -54,7 +56,7 @@ Use a conservative 25.6 × 28.9 rear body and terminal rectangle per position. T
 
 ## Reproduce the study
 
-[Component definitions](population.py) and the [board plan](board_plan.py) share the same datums. Both builds use three models from the [KiCad 10 3D library](https://gitlab.com/kicad/libraries/kicad-packages3D). Set `KICAD10_3DMODEL_DIR` to the 3dmodels directory outside the default Windows installation. See the three paths in population.py. The [KiCad library licence](https://www.kicad.org/libraries/license/) covers the original component files and includes a design exception.
+[Component definitions](population.py) and the [board plan](board_plan.py) share the same datums. Both builds use two models from the [KiCad 10 3D library](https://gitlab.com/kicad/libraries/kicad-packages3D). Set `KICAD10_3DMODEL_DIR` to the 3dmodels directory outside the default Windows installation. See the two paths in population.py. The [KiCad library licence](https://www.kicad.org/libraries/license/) covers the original component files and includes a design exception.
 
 The public [generator](ucs-fit.py) reads [chassis.mjs](../docs/architecture/visuals/chassis.mjs). The [viewer template](viewer-template.html) embeds a tessellation of the same solids at export. The [checker](check-fit.py) reimports the STEP files and audits the DXF. The public viewer needs no server or package installation. For regeneration, use Node.js and Python 3.11 with CadQuery 2.8.0 and ezdxf 1.4.5.
 
@@ -64,12 +66,13 @@ python mechanical/ucs-fit.py
 python mechanical/check-fit.py
 ```
 
-For the detailed build, save these six files in `mechanical/vendor`. Keep the vendor notices. Run the second command pair after the public build.
+For a panel change, regenerate [the two overlays](labels/README.md#reproduce-the-artwork) after the DXF and CSV, then repeat the public build to embed the new graphics. For the detailed build, save these seven files in `mechanical/vendor`. Keep the vendor notices. Run the second command pair after the public build.
 
 | Source | Local filename |
 | --- | --- |
 | [NCJ6FA-H](https://www.neutrik.com/media/13292/download/3D%20Model%20NCJ6FA-H.stp?v=5) | `NCJ6FA-H.stp` |
 | [NC3MAH](https://www.neutrik.com/media/13337/download/nc3mah.stp?v=2) | `NC3MAH.stp` |
+| [NRJ6HF headphone jack](https://www.neutrik.com/media/16242/download/nrj6hf.stp?v=1) | `NRJ6HF.stp` |
 | [B-series Ethernet](https://www.neutrik.com/media/16806/download/ne8fbh-m-gb.stp?v=2) | `NE8FBH-M-GB.stp` |
 | [D-series LINK](https://www.neutrik.com/media/16808/download/ne8fdh-m-gb.stp?v=1) | `NE8FDH-M-GB.stp` |
 | [Alps Alpine control archive](https://tech.alpsalpine.com/cms.media/product_3dcad_rk09k1130a5r_en_39c1a176ff.zip) | Extract `RK09K1130-20.STEP` |

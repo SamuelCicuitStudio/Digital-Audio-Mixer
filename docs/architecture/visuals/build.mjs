@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Run with Node.js from any directory. Produces editable, self-contained SVG artwork.
 // Concept proportions in 4 drawing units per mm. Never use for fabrication.
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import {
   body,
@@ -196,14 +196,25 @@ const casework = (w, h) => {
     path('M0 ' + h / 2 + 'h' + t + 'M' + (w - t) + ' ' + h / 2 + 'h' + t, '#080b10', 1.6)
   );
 };
+// The same paper artwork is embedded in the CAD viewer and printed at 1:1.
+const overlay = (face) => {
+  const file = new URL('../../../mechanical/labels/' + face + '.svg', import.meta.url);
+  const artwork = readFileSync(file, 'utf8').match(
+    /<g data-layer="art">([\s\S]*?)<\/g>\s*<g data-layer="cuts"/,
+  );
+  assert.ok(artwork, 'Missing panel artwork in ' + face);
+  return g(0, 0, artwork[1].replaceAll('\r\n', '\n'), mm(1));
+};
 const sockets = analog
-  .map(({ x, y, name, rotation }) => {
-    const flex = name.startsWith('I/O');
-    return (
-      use(flex ? 'combo' : 'xlr', mm(x), mm(y), rotation ? -1 : 1, 'data-port="' + name + '"') +
-      label(mm(x), mm(rotation ? 76.85 : 5.85), name, 13, flex ? white : cyan)
-    );
-  })
+  .map(({ x, y, name, rotation }) =>
+    use(
+      name.startsWith('I/O') ? 'combo' : 'xlr',
+      mm(x),
+      mm(y),
+      rotation ? -1 : 1,
+      'data-port="' + name + '"',
+    ),
+  )
   .join('');
 const violet = '#cfafff',
   hotspotInk = '#6945a2',
@@ -228,27 +239,26 @@ const wings = (frontView) =>
     .join('');
 const makeFront = (fitted) =>
   casework(W, H) +
+  overlay('front') +
   sockets +
-  path('M700.8 18V302M813 18V302', cyan, 2) +
   frontFeatures
     .map(({ shape, x, y, name }) => {
       const tx = shape === 'blank' && fitted;
       const art = {
-        antenna: use('antenna') + label(0, -25, 'WI-FI', 11, violet),
-        blank: use(tx ? 'antenna' : 'blank') + label(0, -25, tx ? 'RF TX' : 'FLEX', 11, tx ? gold : white),
+        antenna: use('antenna'),
+        blank: use(tx ? 'antenna' : 'blank', 0, 0, 1, tx ? 'data-kit="RF TX"' : ''),
         jack:
           use('bolt', -39.6, -39.6) +
           use('bolt', 39.6, 39.6) +
           dot(0, 0, 43, paint('inner'), green, 3) +
           use('jack', 0, 0, 0.85) +
-          rect(-15, -57, 30, 15, paint('alloy'), 4) +
-          label(0, 58, 'ETHERNET', 11, green),
-        usb: use('usb', 0, 0, 0.8) + label(0, 23, 'USB-C', 11),
-        phones: dot(0, 0, 13, paint('alloy')) + dot(0, 0, 8, '#000') + label(0, 26, 'PHONES', 10, cyan),
-        level:
-          dot(0, 0, 23, paint('darkmetal'), '#778490', 2) +
-          path('M-6 -9L-12 -18', white, 3) +
-          label(0, -33, 'LEVEL', 11, cyan),
+          rect(-15, -57, 30, 15, paint('alloy'), 4),
+        usb: use('usb', 0, 0, 0.8),
+        phones:
+          dot(0, 0, mm(14.55 / 2), paint('alloy')) +
+          dot(0, 0, 21.8, paint('inner')) +
+          dot(0, 0, mm(6.35 / 2), '#020304', paint('alloy'), 2),
+        level: dot(0, 0, 23, paint('darkmetal'), '#778490', 2) + path('M-6 -9L-12 -18', white, 3),
       };
       return g(mm(x), mm(y), art[shape], 1, 'data-front="' + name + '"');
     })
@@ -258,14 +268,10 @@ const rearX = Object.fromEntries(rearFeatures.map((p) => [p.name, mm(p.x)])),
   rearY = mm(rearFeatures.find((p) => p.name === 'LINK A').y);
 const rear =
   casework(W, H) +
+  overlay('rear') +
   rearFeatures
-    .map(
-      ({ shape, x, y, name }) =>
-        use(shape, mm(x), mm(y), 1, 'data-port="' + name + '"') +
-        (shape === 'ac' ? label(mm(x), 188, 'AC IN   /   POWER', 16) : label(mm(x), 74, name, 17, cyan)),
-    )
-    .join('') +
-  label((rearX['LINK A'] + rearX['LINK B']) / 2, 260, 'MIXER CHAIN', 15, cyan);
+    .map(({ shape, x, y, name }) => use(shape, mm(x), mm(y), 1, 'data-port="' + name + '"'))
+    .join('');
 // Removable antennas appear on the two radio comparison views.
 const whip = (name, angle, color) =>
   g(
@@ -317,7 +323,7 @@ const caption = (y, a, b) => ink(62, y, a, 27) + note(62, y + 43, b);
 draw(
   2,
   'front',
-  'Front   /   Stage patch and control',
+  'Betty   /   Stage patch and control',
   1500,
   816,
   'Twelve software-assignable combo sockets and two male Main outputs. Wi-Fi, covered FLEX antenna position, Ethernet, USB-C and PHONES with a local level knob.',
@@ -325,7 +331,7 @@ draw(
     caption(
       647,
       'I/O 01–12    /    Choose input or output for each XLR or TRS socket in the app',
-      'Main L and R stay outputs. LEVEL changes only the volume of Main L/R in the 3.5 mm PHONES jack.',
+      'Main L and R stay outputs. LEVEL changes only the volume of Main L/R in the 6.35 mm stereo PHONES jack.',
     ) +
     note(
       62,
@@ -337,7 +343,7 @@ draw(
 draw(
   3,
   'rear',
-  'Rear   /   Expansion and AC power',
+  'Betty   /   Expansion and AC power',
   1500,
   816,
   'Two dedicated LINK sockets and a switched IEC C14 inlet. Front handles project beyond both sides of the body.',
@@ -484,7 +490,7 @@ draw(
     use('front', 60, 190, 1.14) +
     detail(1190, 212, 'INPUT', 'XLR or 6.35 mm TRS', '48 V only for a compatible XLR mic.') +
     detail(1190, 344, 'OUTPUT', 'Balanced XLR or TRS send', 'Custom XLR lead with a male mixer end.') +
-    detail(1190, 476, 'FIXED', 'Main L and R on male XLR', 'PHONES carries Main L/R only.') +
+    detail(1190, 476, 'FIXED', 'Main L and R on male XLR', '6.35 mm stereo PHONES follows Main L/R.') +
     rule(610, 1730) +
     ink(62, 672, 'REAR    /    EQUIPMENT', 22, sea) +
     use('rear', 60, 709, 1.14) +

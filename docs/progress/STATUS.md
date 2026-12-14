@@ -2,9 +2,13 @@
 
 [Mixer overview](../../README.md) · [Handbook](../README.md) · [Roadmap](../ROADMAP.md) · [Development log](SESSION-LOG.md)
 
-**14 December 2026 · Product concept · [S016](SESSION-LOG.md#s016)**
+**14 December 2026 · Product concept · [S017](SESSION-LOG.md#s017)**
 
 [![Case model at the proposed dimensions](../../mechanical/fit-view.png)](../../mechanical/README.md)
+
+## Betty · BTY-12
+
+The [two labels](../../mechanical/labels/README.md) carry the name **Betty** and the rear credit **Samuel Circuit Studio**. [Print the A4 sticker sheet](../../mechanical/labels/Betty-labels-A4.pdf) or switch Labels on in the viewer. PHONES now uses a full-size 6.35 mm stereo jack on a vertical board. Check the 0.50 mm nominal gap from the jack to the LEVEL carrier and trial the power and identity fields on paper.
 
 ## Current dimensional check
 

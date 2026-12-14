@@ -45,6 +45,10 @@ for filename in models:
             "handles",
         } <= {r["group"] for r in rows}
         assert sum("_NE8" in name for name in by_name) == 3
+        assert "MAIN_PHONES_NRJ6HF" in by_name and "MAIN_PHONES_NRJ_NUT_MK" in by_name
+        phones = by_name["MAIN_PHONES_NRJ6HF"]
+        assert float(phones["y_max"]) < population.BOARDS["USB"][4]
+        assert float(phones["x_min"]) >= geo["data"]["analog"][-1]["right"]
         depth = 142.35 if filename.parent.name == "vendor" else 142.256
         assert round(max(float(r["d_max"]) for r in rows), 3) == depth
     shape = cq.importers.importStep(str(filename)).val()
@@ -73,6 +77,13 @@ print("42 DXF reference circles match the panel schedule", flush=True)
 
 trial = [c for c in doc.modelspace() if c.dxf.layer == "TRIAL_CUT"]
 assert len(trial) == 15
+assert any(
+    t.dxftype() == "CIRCLE"
+    and abs(t.dxf.center.x - 209.75) < 1e-6
+    and abs(t.dxf.center.y - 10.75) < 1e-6
+    and abs(t.dxf.radius - 5.6) < 1e-6
+    for t in trial
+), "Missing full-size headphone aperture"
 for obj, (face, name, x, y, w, h, r) in zip(
     trial, population.apertures(geo["data"]), strict=True
 ):

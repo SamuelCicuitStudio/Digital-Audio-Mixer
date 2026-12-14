@@ -1,10 +1,12 @@
 # Mixer and receiver gallery
 
-[Product guide](../PRODUCT-CONCEPT.md) · [Rack installation](23-rack.svg) · [Print mock-up](mockup-a4.pdf) · [Earlier drawings](../PRODUCT-CONCEPT.md#earlier-drawings) · [Session S016](../../progress/SESSION-LOG.md#s016)
+[Product guide](../PRODUCT-CONCEPT.md) · [Rack installation](23-rack.svg) · [Print mock-up](mockup-a4.pdf) · [Earlier drawings](../PRODUCT-CONCEPT.md#earlier-drawings) · [Session S017](../../progress/SESSION-LOG.md#s017)
 
 [![Current front panel with two handles](../../../mechanical/front-view.png)](02-front.svg)
 
 ## Mixer
+
+**Betty · BTY-12** · [A4 panel stickers](../../../mechanical/labels/Betty-labels-A4.pdf) · [Editable front](../../../mechanical/labels/front.svg) · [Editable rear](../../../mechanical/labels/rear.svg). The mixer uses a full-size 6.35 mm stereo PHONES jack.
 
 | View | What to check |
 | --- | --- |

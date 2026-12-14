@@ -1,8 +1,8 @@
-# Compact mixer and optional FLEX Monitor
+# Betty digital mixer and optional FLEX Monitor
 
 [Overview](../../README.md) · [All images and sources](visuals/README.md) · [Connections](#one-box-in-two-setups) · [Rack](#freestanding-and-rack-use) · [Receiver](#monitoring) · [Event example](#at-the-event) · [Linked mixers](LINKED-MIXERS.md)
 
-**External concept · S016.** A sound engineer can patch twelve analog sockets in any combination of inputs and outputs. Main L/R has its own pair of physical connectors. The starting layout uses six inputs, six line sends and both mains. The standard mixer has Wi-Fi and Ethernet, plus an empty slot for the [future FLEX Monitor kit](WIRELESS-MONITORING.md).
+**Samuel Circuit Studio · BTY-12 · S017.** A sound engineer can patch twelve analog sockets in any combination of inputs and outputs. Main L/R has its own pair of physical connectors. The starting layout uses six inputs, six line sends and both mains. The standard mixer has Wi-Fi and Ethernet, plus an empty slot for the [future FLEX Monitor kit](WIRELESS-MONITORING.md).
 
 [![Mixer with front handles, full analog patch and control strip](../../mechanical/front-view.png)](visuals/02-front.svg)
 
@@ -30,7 +30,7 @@ Read the numbers left to right. Each row holds six assignable sockets. The seven
 | I/O 01–06 | Six mic or line inputs | Any individual position can become a line output. |
 | I/O 07–12 | Six balanced line outputs | Any individual position can become a mic or line input. |
 | MAIN L and R | Stereo PA feed | Always outputs. They consume zero positions from the twelve. |
-| PHONES and LEVEL | 3.5 mm stereo, Main L/R only | Turn the knob to change local headphone volume. The source stays fixed. |
+| PHONES and LEVEL | 6.35 mm stereo TRS, Main L/R only | Turn the knob to change local headphone volume. The source stays fixed. |
 
 ### Assign a socket
 
@@ -67,6 +67,8 @@ The [connector drawing](visuals/06-connectors.svg) shows the four intended combi
 
 See [V18](../validation/TEST-PLAN.md#v18-socket-direction) for verification. The app workflow, switching circuitry, sensing method and timing remain proposals.
 
+The PHONES jack takes the same 6.35 mm plug diameter as the centre of each combo socket. PHONES carries stereo headphones. A numbered TRS socket carries one balanced line channel in the direction selected in the app.
+
 ### Front control strip
 
 | Panel label | What connects here |
@@ -79,6 +81,8 @@ See [V18](../validation/TEST-PLAN.md#v18-socket-direction) for verification. The
 ### Rear panel
 
 ![Two LINK ports and switched AC inlet](visuals/03-rear.svg)
+
+The [paper labels](../../mechanical/labels/README.md) show Betty’s model reference, maker credit, serial number and hardware revision fields. The QR opens the engineering handbook. The power area carries a prototype notice pending review of the actual ratings.
 
 The [rear layout](../decisions/ADR-008.md#rear-coordinates) groups the two blue chain ports beside the power module. The rocker is reachable with both links connected in the drawing. Check access with real plugs.
 

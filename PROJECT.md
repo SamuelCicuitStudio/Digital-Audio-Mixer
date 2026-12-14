@@ -1,8 +1,10 @@
-# Digital Audio Mixer — Project Charter
+# Betty · Digital Audio Mixer — Project Charter
+
+**Samuel Circuit Studio · BTY-12** · [Panel labels and unit identification](mechanical/labels/README.md)
 
 **Repository:** [SamuelCicuitStudio/Digital-Audio-Mixer](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer)  
 **Owner:** Samuel Tshibangu  
-**Baseline** · 2026-12-14 / revision 0.8<br>
+**Baseline** · 2026-12-14 / revision 0.9<br>
 **Project phase:** 00 — Concept and requirements  
 **Status:** Architecture exploration. See [current progress](docs/progress/STATUS.md) for the latest evidence.
 
@@ -24,7 +26,7 @@ The following requirements originate from the project discussions. Their numeric
 - One USB-C SuperSpeed **device** port per module for multichannel computer audio, with Windows ASIO support. Verify the proposed 96 × 96 mode separately. The PC takes the host role. Direct USB control surfaces are deferred.
 - One Gigabit Ethernet control jack and one external antenna for the dual-band hotspot. Reserve space for the removable TX card and antenna. The standard mixer ships without dedicated monitor RF hardware.
 - Dedicated LINK A and LINK B ports connect up to six identical modules including the master. Distributed processors share one control view and one PC audio interface through the master. See the [six-module example](docs/architecture/LINKED-MIXERS.md). Ethernet audio to the PC remains a separate design goal.
-- App status and metering, with a physical volume knob for the mixer’s 3.5 mm Main headphone jack.
+- App status and metering, with a physical volume knob for the mixer’s 6.35 mm stereo TRS Main headphone jack.
 - The standard mixer uses an FPGA for real-time audio processing and routing. Device selection and the division of work with the CPU, MCU and USB controller remain open.
 - KiCad is the hardware design environment.
 
