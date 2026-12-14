@@ -1,0 +1,173 @@
+# SPDX-License-Identifier: MIT
+"""Generate the plan and the clearance table from the CAD board datums."""
+
+from pathlib import Path
+
+from population import BOARDS, FAN_BOX, FAN_D, FAN_Y, FLEX
+
+HERE = Path(__file__).resolve().parent
+INK, MUTED, BLUE, TEAL, AMBER = "#112e3b", "#446073", "#216291", "#0b756e", "#a04e16"
+
+
+def draw():
+    out = [
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 1040" width="1560" height="1040" role="img" aria-labelledby="title desc">',
+        '<title id="title">Mixer board clearances and left fan position in millimetres</title>',
+        '<desc id="desc">The main board lies below the rear boards. The audio rows have separate carriers. Air goes from the right intake towards the left fan.</desc>',
+        "<style>text{font-family:Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>",
+    ]
+
+    def rect(x, y, w, h, fill, stroke="none", r=0, attr=""):
+        out.append(
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{fill}" stroke="{stroke}" stroke-width="2" {attr}/>'
+        )
+
+    def label(x, y, s, size=20, color=INK, anchor="start", weight=600):
+        out.append(
+            f'<text x="{x}" y="{y}" font-size="{size}" fill="{color}" text-anchor="{anchor}" font-weight="{weight}">{s}</text>'
+        )
+
+    def line(x, y, a, b, c=INK, width=2):
+        out.append(f'<path d="M{x} {y}L{a} {b}" stroke="{c}" stroke-width="{width}"/>')
+
+    def circle(x, y, r, fill, stroke="none"):
+        out.append(
+            f'<circle cx="{x}" cy="{y}" r="{r}" fill="{fill}" stroke="{stroke}" stroke-width="2"/>'
+        )
+
+    rect(0, 0, 1560, 1040, "#f3f7f8")
+    label(
+        50, 55, "DIGITAL AUDIO MIXER     /     MECHANICAL STUDY     /     15", 18, TEAL
+    )
+    label(50, 115, "Board space and side cooling", 48)
+    label(1505, 106, "238 × 80 × 140 mm   ·   proposal", 24, MUTED, "end")
+    line(50, 145, 1510, 145, "#bed1d9")
+    label(75, 193, "TOP VIEW    /    Rear at top", 22)
+    label(1027, 193, "One division = 10 mm", 17, MUTED, "end")
+
+    # Four pixels per mm. D is positive into the chassis from the front.
+    def pt(x, d):
+        return (75 + 4 * x, 790 - 4 * d)
+
+    def top(b, fill, stroke, attr=""):
+        x0, x1, d0, d1 = b[:4]
+        rect(*pt(x0, d1), 4 * (x1 - x0), 4 * (d1 - d0), fill, stroke, 3, attr)
+
+    rect(75, 230, 952, 560, "#fcfeff", INK, 22)
+    for d in range(10, 140, 10):
+        x, y = pt(0, d)
+        line(x, y, 1027, y, "#dce6ea", 1)
+        label(x - 11, y + 5, str(d), 15, MUTED, "end")
+    for x in range(10, 238, 10):
+        a, b = pt(x, 0)
+        line(a, b, a, 230, "#dce6ea", 1)
+        if x % 20 == 0:
+            label(a, b + 23, str(x), 15, MUTED, "middle")
+    for d in (4, 136):
+        line(*pt(3, d), *pt(235, d), INK, 5)
+    main = BOARDS["Main"]
+    top(main, "#d6f0ed", TEAL)
+    for key, title in [
+        ("Network", "DATA    96 × 33"),
+        ("Audio_upper", "AUDIO    2 × 196 × 32"),
+        ("DC", "DC"),
+        ("USB", "USB"),
+        ("RF", "RF"),
+        ("Phones", "PH"),
+    ]:
+        b = BOARDS[key]
+        top(b, "#cce1ef", BLUE)
+        label(
+            *pt((b[0] + b[1]) / 2, (b[2] + b[3]) / 2 - 1.5), title, 17, BLUE, "middle"
+        )
+    for x in (15, 223):
+        for d in (45, 125):
+            circle(*pt(x, d), 6, "white", TEAL)
+    top(FLEX, "#fff1d5", AMBER, 'stroke-dasharray="7 4"')
+    label(*pt(27.5, 110), "FLEX", 18, AMBER, "middle")
+    label(*pt(27.5, 103), "35 × 25", 16, AMBER, "middle")
+    top(FAN_BOX, "#fae4d1", AMBER)
+    label(*pt(12.3, 64), "FAN", 15, AMBER, "middle")
+    label(*pt(119, 85), "MAIN    218 × 90 mm", 28, TEAL, "middle")
+    line(*pt(202, 65), *pt(38, 65), TEAL, 4)
+    for d in (62, 68):
+        line(*pt(38, 65), *pt(44, d), TEAL, 4)
+    label(*pt(119, 69), "Airflow target above the board", 17, TEAL, "middle")
+    label(*pt(32, 54), "Exhaust", 16, AMBER, "middle")
+    label(*pt(214, 64), "Intake", 16, TEAL, "middle")
+    label(
+        75,
+        851,
+        "Front rim    /    X increases rightward. Depth increases toward the rear.",
+        19,
+        MUTED,
+    )
+    label(
+        75,
+        900,
+        "The two audio carriers have 5.70 mm between facing board surfaces.",
+        21,
+    )
+    label(
+        75,
+        935,
+        "The connector tails reduce the smallest nominal gap to 1.80 mm before solder.",
+        19,
+        MUTED,
+    )
+    label(
+        75,
+        987,
+        "Sizing study only   ·   Check cables, supports, solder, rack airflow and tolerances.",
+        18,
+        AMBER,
+    )
+    label(1090, 193, "LEFT SIDE    /    Front at right", 21)
+
+    # 2.8 pixels per mm. Fan holes belong to the bracket, clear of the case seam.
+    def side(d, y):
+        return 1096 + 2.8 * (140 - d), 454 - 2.8 * y
+
+    rect(1096, 230, 392, 224, "#fff", INK, 10)
+    line(*side(0, 40), *side(140, 40), "#aabbc3")
+    for y in (30, 35, 45, 50, 55, 60, 65):
+        rect(*side(FAN_D + 18, y + 1.5), 100.8, 8.4, "#cad8df", "none", 4)
+    rect(*side(FAN_D + 20, FAN_Y + 20), 112, 112, "none", AMBER, 8)
+    for d in (-16, 16):
+        for y in (-16, 16):
+            circle(*side(FAN_D + d, FAN_Y + y), 5, "#fff", AMBER)
+    x, y = side(FAN_D, FAN_Y)
+    line(x, y, 1488, y, AMBER)
+    line(x, y, x, 454, AMBER)
+    circle(x, y, 4, AMBER)
+    label(1433, y - 10, f"{FAN_D} mm", 16, AMBER, "middle")
+    label(x + 10, 409, f"{FAN_Y} mm", 16, AMBER)
+    label(1090, 486, "40 mm frame   ·   32 mm fixing pitch", 18, MUTED)
+    label(1090, 522, "Use an internal bracket across the seam.", 17, MUTED)
+    label(1090, 590, "SPACE ABOVE MAIN PCB", 22)
+    label(1090, 623, "Before cables, tolerance or service gaps", 17, MUTED)
+    for i, (caption, y) in enumerate(
+        [
+            ("FLEX reservation", FLEX[4]),
+            ("Data pins", 23.93),
+            ("Data carrier", BOARDS["Network"][4]),
+            ("Fan body", FAN_BOX[4]),
+            ("DC carrier", BOARDS["DC"][4]),
+            ("Upper cover", 77.5),
+        ]
+    ):
+        gap = y - main[-1]
+        yy = 669 + 51 * i
+        label(1090, yy, caption, 18)
+        rect(1253, yy - 13, 140, 12, "#dbe5e9", "none", 4)
+        rect(1253, yy - 13, 140 * gap / 67, 12, TEAL, "none", 4)
+        label(1502, yy, f"{gap:.2f} mm", 17, MUTED, "end")
+    label(1090, 986, "Keep the FLEX footprint clear.", 18, AMBER)
+    out.append("</svg>")
+    (HERE / "board-plan.svg").write_text(
+        "\n".join(out) + "\n", encoding="utf8", newline="\n"
+    )
+
+
+if __name__ == "__main__":
+    draw()

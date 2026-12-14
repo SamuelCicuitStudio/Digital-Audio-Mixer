@@ -1,6 +1,6 @@
 # Mixer and receiver gallery
 
-[Product guide](../PRODUCT-CONCEPT.md) · [Rack installation](23-rack.svg) · [Print mock-up](mockup-a4.pdf) · [Earlier drawings](../PRODUCT-CONCEPT.md#earlier-drawings) · [Session S014](../../progress/SESSION-LOG.md#s014)
+[Product guide](../PRODUCT-CONCEPT.md) · [Rack installation](23-rack.svg) · [Print mock-up](mockup-a4.pdf) · [Earlier drawings](../PRODUCT-CONCEPT.md#earlier-drawings) · [Session S015](../../progress/SESSION-LOG.md#s015)
 
 [![Compact mixer, twelve sockets with a separate Main pair](01-compact.png)](02-front.svg)
 
@@ -8,6 +8,7 @@
 
 | View | What to check |
 | --- | --- |
+| [Board plan](../../../mechanical/board-plan.svg) · [Part list](../../../mechanical/PACKAGING.md) | Panel component models, PCB heights, left fan and vent allowances |
 | [3D model and viewer](../../../mechanical/README.md) · [Orthographic views](29-envelope.svg) | Body, removable covers, panel recess and example S feet |
 | [Reference pattern](print-reference.svg) · [Panel contact detail](30-panel-check.svg) | Confirm Neutrik seating and fixing clearances on a sample |
 | [Chassis dimensions](26-chassis.svg) · [Feature coordinates](panel-centres.csv) | 238 × 80 × 140 mm body, connector positions and depth allocation |

@@ -61,21 +61,21 @@ export const analog = rows.flatMap((y, r) =>
     );
   }),
 );
-export const screen = feature('front', 'DISPLAY', 218, 16, 24, 16);
+export const screen = feature('front', 'DISPLAY', 218, 15, 24, 20, 0, 2);
 export const lamps = ['USB', 'LAN', 'SYNC', 'SYS', 'SIG'].map((n, i) =>
-  feature('front', n, 210, 29 + i * 5.5, 4, 4),
+  feature('front', n, 210, 30 + i * 5.5, 4, 4),
 );
-export const monitor = feature('front', 'MAIN PHONES', 218, 64, 10, 10);
+export const monitor = feature('front', 'MAIN PHONES', 218, 64, 14, 13);
 // Viewed from the rear. The same centreline keeps all service leads easy to trace.
 // FLEX reserves access for the optional kit. The standard panel has a blank at this position.
 export const rearFeatures = [
   ['antenna', 16, 'WI-FI', 'HOTSPOT', 12, 12],
   ['usb', 43, 'USB-C', 'TO PC', 16, 10],
-  ['jack', 72, 'ETHERNET', 'CONTROL', 29, 23],
-  ['link', 106, 'LINK A', '', 27, 31],
-  ['link', 138, 'LINK B', '', 27, 31],
+  ['jack', 72, 'ETHERNET', 'CONTROL', 29, 34],
+  ['link', 106, 'LINK A', '', 27, 34],
+  ['link', 138, 'LINK B', '', 27, 34],
   ['dc', 169, 'DC IN', '', 20, 20],
-  ['rocker', 195, 'POWER', 'ON / OFF', 18, 26],
+  ['toggle', 195, 'POWER', 'ON / OFF', 18, 26],
   ['blank', 222, 'FLEX', 'RESERVED', 12, 12],
 ].map(([shape, x, name, legend, w, h]) => ({
   ...feature('rear', name, x, body.height / 2, w, h),

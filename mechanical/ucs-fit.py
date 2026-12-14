@@ -10,6 +10,8 @@ from collections import Counter
 from pathlib import Path
 
 import cadquery as cq
+import population as parts_lib
+from population import block, post
 
 HERE = Path(__file__).resolve().parent
 VIEWS = HERE.parent / "docs" / "architecture" / "visuals"
@@ -35,19 +37,6 @@ MOUNT = -I - P
 # X right, Y up, Z toward observer. The outside front rim is at Z=0.
 BLACK, EDGE, FACE = "#232b35", "#374550", "#1d252d"
 METAL, GOLD, CYAN, TEAL = "#acbac6", "#fbc46c", "#33c5ee", "#367e84"
-
-
-def block(w, h, d, x=0, y=0, z=0, r=0):
-    part = cq.Workplane("XY", origin=(x, y, z)).box(
-        w, h, d, centered=(True, True, False)
-    )
-    if r:
-        part = part.edges("|Z").fillet(r)
-    return part.val()
-
-
-def post(diameter, z0, z1, x=0, y=0):
-    return cq.Solid.makeCylinder(diameter / 2, z1 - z0, (x, y, z0))
 
 
 def panel_pattern():
@@ -93,7 +82,7 @@ def proxy(main):
         block(width, top + 12.5, depth, 0, (top - 12.5) / 2, -depth, 3),
         "#06090c",
     )
-    yield "tails", block(14, 3.6, depth - 6, 0, -14.3, -depth), METAL
+    yield "tails", block(10 if main else 14, 3.6, depth - 6, 0, -14.3, -depth), METAL
     reach = 2.7 if main else 5.7
     ring = post(21.8, 0, reach).cut(post(17 if main else 15, -1, reach + 1))
     yield "ring", ring, METAL if main else EDGE
@@ -127,43 +116,97 @@ def vendor_model(stem):
     return s
 
 
-def add_references(add):
-    # No exact mounting openings are implied for the rear or status strip.
-    for i, p in enumerate(data["rearFeatures"]):
-        x, y = W - p["x"], H - p["y"]
-        w, h = p["right"] - p["left"], p["bottom"] - p["top"]
-        color = {"antenna": "#a482dd", "link": CYAN, "jack": "#48c894"}.get(
-            p["shape"], METAL
+def add_components(add, vendor):
+    for p in [data["screen"], *data["lamps"], data["monitor"], *data["rearFeatures"]]:
+        back = p["face"] == "rear"
+        x = W - p["x"] if back else p["x"]
+        z = -D - MOUNT if back else MOUNT
+        name = p["name"].replace(" ", "_").replace("-", "_")
+        loc = cq.Location((x, H - p["y"], z), (0, 1, 0), 180 if back else 0)
+        for key, part, shade in parts_lib.population(p["name"], vendor):
+            add(
+                f"{name}_{key}",
+                part,
+                shade,
+                "back_parts" if back else "controls",
+                location=loc,
+            )
+    for name, part, shade in parts_lib.boards():
+        add(name, part, shade, "boards")
+    for name, part, shade in parts_lib.cooling(vendor):
+        add(name, part, shade, "fan")
+
+
+def audit(groups, vendor):
+    """Check board, fan and optional card intersections in world coordinates."""
+    import csv
+
+    # Protect against tessellation-dependent bounding box expansion.
+    records = []
+    boxes = []
+    for group, name, s, shade in groups:
+        assert s.Solids() and (
+            group in ("sockets", "back_parts", "fan") or s.isValid()
+        ), name
+        b = s.BoundingBox()
+        coords = [
+            round(v, 4) for v in (b.xmin, b.xmax, -b.zmax, -b.zmin, b.ymin, b.ymax)
+        ]
+        records.append([group, name, *coords, len(s.Solids())])
+        boxes.append((group, name, s, coords))
+    folder = VENDOR if vendor else HERE
+    with (folder / "part-bounds.csv").open("w", encoding="utf8", newline="") as out:
+        writer = csv.writer(out, lineterminator="\n")
+        writer.writerow(
+            [
+                "group",
+                "name",
+                "x_min",
+                "x_max",
+                "d_min",
+                "d_max",
+                "y_min",
+                "y_max",
+                "solids",
+            ]
         )
-        # Thin location pads on the rear face. Actual connector depths are unknown.
-        add(
-            f"rear_pad_{i + 1}",
-            block(w, h, 0.25, x, y, -D + I - 0.25, 1),
-            color,
-            "rear",
+        writer.writerows(records)
+    flex = parts_lib.FLEX
+    boxes.append(("reserve", "FLEX_reserve", parts_lib.outline(flex), flex))
+
+    def overlaps(a, b):
+        return all(
+            min(a[i + 1], b[i + 1]) - max(a[i], b[i]) > 0.0001 for i in [0, 2, 4]
         )
-    p = data["screen"]
-    add(
-        "display_pad",
-        block(
-            p["right"] - p["left"],
-            p["bottom"] - p["top"],
-            0.3,
-            p["x"],
-            H - p["y"],
-            -I,
-            1,
-        ),
-        TEAL,
-        "front",
-    )
-    for p in data["lamps"] + [data["monitor"]]:
-        add(
-            p["name"].replace(" ", "_"),
-            post(p["right"] - p["left"], -I, -I + 0.3, p["x"], H - p["y"]),
-            CYAN if p in data["lamps"] else METAL,
-            "front",
+
+    hits = []
+    for i, (g, n, s, a) in enumerate(boxes):
+        for h, m, t, b in boxes[i + 1 :]:
+            if not {g, h}.intersection(("boards", "fan", "reserve")) or (
+                g == h == "fan" and "Fan_support" not in (n, m)
+            ):
+                continue
+            if overlaps(a, b):
+                # Repeated instances of an identical connector have identical
+                # local clearances, except near the board edges. Check all of them.
+                vol = s.intersect(t).Volume()
+                if vol > 1e-5:
+                    hits.append((n, m, round(vol, 5)))
+    print("Board, FLEX and fan conflicts (mm^3)", hits, flush=True)
+    assert not hits, hits
+    # Check the actual accessory footprints at their own inner-face datums.
+    for face, label, _, _, w, h, r in parts_lib.apertures(data):
+        if label.startswith(("LINK", "ETHERNET")):
+            continue  # Manufacturer seating tests live in check-fit.py.
+        cut = (
+            block(w, h, 4, 0, -0.5 if label == "DC IN" else 0, -1, r)
+            if h
+            else post(w, -1, 3)
         )
+        sample = block(40, 70, P).cut(cut)
+        for key, item, _ in parts_lib.population(label, vendor):
+            assert item.intersect(sample).Volume() < 1e-5, (label, key, "panel contact")
+    print("Accessory and control seating checked", flush=True)
 
 
 def build(vendor=False):
@@ -179,10 +222,15 @@ def build(vendor=False):
             base.add(s, name=name, color=color)
 
     for key, part in covers():
-        add(key, part, EDGE, key, True)
+        base.add(part, name=key, color=cq.Color(0.12, 0.15, 0.18))
+        slots = [
+            t for t in parts_lib.vent_tools() if (t.Center().y > 40) == (key == "upper")
+        ]
+        add(key, part.cut(*slots), EDGE, key)
     front = panel(MOUNT)
     base.add(front, name="blank_front", color=cq.Color(0.12, 0.15, 0.18))
-    add("blank_rear", panel(-D + I), FACE, "rear", True)
+    rear = panel(-D + I)
+    base.add(rear, name="blank_rear", color=cq.Color(0.12, 0.15, 0.18))
     # Feet are adhesive. Their positions here are examples.
     for i, x in enumerate((16, W - 16)):
         for j, z in enumerate((-16, -D + 16)):
@@ -190,10 +238,11 @@ def build(vendor=False):
             add(f"foot_{i}_{j}", foot, BLACK, "feet", True)
     tools = [post(d, MOUNT - 1, 1, x, y) for x, y, d in panel_pattern()]
     assert len(tools) == 42
-    plate = front.cut(*tools)
+    plate, rear = parts_lib.cut_panels(data, front.cut(*tools), rear, MOUNT, -D + I)
+    add("rear_openings_reference", rear, FACE, "rear")
     assert plate.isValid() and len(plate.Solids()) == 1
     add("front_openings_reference", plate, FACE, "front")
-    add_references(add)
+    add_components(add, vendor)
     for main, stem in ((False, "NCJ6FA-H"), (True, "NC3MAH")):
         parts = [("solid", vendor_model(stem), BLACK)] if vendor else list(proxy(main))
         for p in data["analog"]:
@@ -203,12 +252,18 @@ def build(vendor=False):
             for key, s, shade in parts:
                 loc = cq.Location((p["x"], H - p["y"], MOUNT), (0, 0, 1), p["rotation"])
                 add(f"{ident}_{key}", s, shade, "sockets", location=loc)
+    audit(groups, vendor)
+    print("Writing assembly", flush=True)
     if vendor:
         model.export(str(VENDOR / "mixer-with-neutrik.step"))
+        preview(groups, VENDOR / "mixer-detailed.html", True)
     else:
         base.export(str(HERE / "ucs-case-study.step"))
         model.export(str(HERE / "mixer-fit.step"))
         write_dxf()
+        from board_plan import draw
+
+        draw()
         preview(groups, HERE / "mixer-3d.html")
     print("Parts by group", dict(Counter(entry[0] for entry in groups)), flush=True)
 
@@ -225,6 +280,9 @@ def write_dxf():
         ("FIXINGS_REF", 2),
         ("RESERVE", 8),
         ("LABEL", 6),
+        ("TRIAL_CUT", 1),
+        ("BOARD_LIMIT", 3),
+        ("FAN", 5),
     ):
         doc.layers.add(layer, color=color)
 
@@ -277,11 +335,44 @@ def write_dxf():
             p["bottom"] - p["top"],
             "RESERVE",
         )
-    doc.set_modelspace_vport(height=190, center=(W + 17.5, H / 2))
+    for face, name, x, y, w, h, r in parts_lib.apertures(data):
+        x += W + 35 if face == "rear" else 0
+        if h:
+            frame(x - w / 2, y - h / 2, w, h, "TRIAL_CUT", r)
+        else:
+            m.add_circle((x, y), w / 2, dxfattribs={"layer": "TRIAL_CUT"})
+    # Plan below front, side elevation below rear. D increases upward in plan.
+    for offset, title in [
+        (0, "TOP   /   PCB LIMITS   /   FRONT BELOW"),
+        (W + 35, "LEFT WALL   /   FAN AXIS   /   FRONT AT RIGHT"),
+    ]:
+        m.add_text(title, height=3, dxfattribs={"layer": "LABEL"}).set_placement(
+            (offset, -12)
+        )
+    frame(0, -165, W, D, "BODY")
+    for name, (x0, x1, d0, d1, *_) in parts_lib.BOARDS.items():
+        if name == "Audio_lower":
+            continue
+        frame(x0, -165 + d0, x1 - x0, d1 - d0, "BOARD_LIMIT")
+        m.add_text(name, height=2.3, dxfattribs={"layer": "LABEL"}).set_placement(
+            (x0 + 1, -165 + d1 - 5)
+        )
+    frame(6.1, -120, 12.4, 40, "FAN")
+    xx = W + 35 + D - parts_lib.FAN_D
+    yy = -105 + parts_lib.FAN_Y
+    frame(W + 35, -105, D, H, "BODY")
+    frame(xx - 20, yy - 20, 40, 40, "FAN")
+    for x in (-16, 16):
+        for y in (-16, 16):
+            m.add_point((xx + x, yy + y), dxfattribs={"layer": "FAN"})
+    for slot in parts_lib.vent_tools():
+        if slot.Center().x < 10:
+            frame(xx - 18, slot.Center().y - 106.5, 36, 3, "FAN", 1.49)
+    doc.set_modelspace_vport(height=320, center=(W + 17.5, -40))
     doc.saveas(HERE / "panel-study.dxf")
 
 
-def preview(groups, target):
+def preview(groups, target, detailed=False):
     # Store triangle positions at 0.01 mm resolution. The STEP retains exact curves.
     import base64
     import struct
@@ -290,7 +381,7 @@ def preview(groups, target):
     binary = bytearray()
     table = []
     for group, name, shape, shade in groups:
-        vertices, triangles = shape.tessellate(0.08, 0.18)
+        vertices, triangles = shape.tessellate(0.1, 0.32)
         table.append([group, shade, len(vertices), len(triangles)])
         for point in vertices:
             binary.extend(
@@ -303,13 +394,19 @@ def preview(groups, target):
     values = {
         "@GROUPS@": json.dumps(table, separators=(",", ":")),
         "@MESH@": packed,
+        "@SCOPE@": (
+            "Supplier STEP geometry for audio, Ethernet, LINK, OLED and fan. Four KiCad connector models. Drawing-based LEDs and toggle."
+            if detailed
+            else "Four KiCad connector models. The panel sockets, OLED, fan, LEDs and switch use simplified project geometry."
+        ),
+        "@DETAIL@": "Supplier assembly" if detailed else "Public study",
         "@CASE@": json.dumps(body),
         "@REAR@": json.dumps(data["rearFeatures"]),
         "@SOCKETS@": json.dumps(data["analog"]),
     }
     for key, val in values.items():
         template = template.replace(key, val)
-    target.write_text(template, encoding="utf8")
+    target.write_text(template, encoding="utf8", newline="\n")
 
 
 if __name__ == "__main__":
@@ -317,6 +414,6 @@ if __name__ == "__main__":
     parser.add_argument(
         "--with-vendor",
         action="store_true",
-        help="Build local assembly with downloaded Neutrik solids",
+        help="Build local assembly with Neutrik, Crystalfontz and Noctua solids",
     )
     build(parser.parse_args().with_vendor)

@@ -12,7 +12,7 @@
 
 ## Mechanical fit
 
-Start with the [3D case and mixer study](../mechanical/README.md). Compare the [dimensioned views](architecture/visuals/29-envelope.svg), [socket contact check](architecture/visuals/30-panel-check.svg) and [four print sheets](architecture/visuals/mockup-a4.pdf) before the [physical fit test](validation/TEST-PLAN.md#v11-mixer-fit).
+Start with the [3D case and mixer study](../mechanical/README.md). Review [panel part numbers](../mechanical/PACKAGING.md#panel-selections), [board heights and spacing](../mechanical/board-plan.svg) and the [fan position](../mechanical/PACKAGING.md#fan-position-and-tests). Compare the [dimensioned views](architecture/visuals/29-envelope.svg), [socket contact check](architecture/visuals/30-panel-check.svg) and [four print sheets](architecture/visuals/mockup-a4.pdf) before the [physical fit test](validation/TEST-PLAN.md#v11-mixer-fit).
 
 ## Standard mixer and optional kit
 

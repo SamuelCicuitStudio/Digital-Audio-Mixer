@@ -2,7 +2,7 @@
 
 [Mixer overview](../../README.md) · [Handbook](../README.md) · [Roadmap](../ROADMAP.md) · [Development log](SESSION-LOG.md)
 
-**14 December 2026 · Product concept · [S014](SESSION-LOG.md#s014)**
+**14 December 2026 · Product concept · [S015](SESSION-LOG.md#s015)**
 
 [![Case model at the proposed dimensions](../../mechanical/fit-view.png)](../../mechanical/README.md)
 
@@ -10,7 +10,9 @@
 
 The [3D study](../../mechanical/README.md) uses the published Takachi UCS sections. The configured manufacturer STEP download returned no data. The proposed 238 × 80 × 140 mm body stands 83 mm high with S feet, leaving 5.9 mm in 2U for the tray and gaps. Compare the [orthographic views](../architecture/visuals/29-envelope.svg) and [four print sheets](../architecture/visuals/mockup-a4.pdf).
 
-**Hold panel machining.** The two imported Neutrik models give a minimum opposing gap of 1.8 mm at the mains. [Three local contacts](../architecture/visuals/30-panel-check.svg) need investigation at the panel before the fixing pattern is approved.
+The [populated model](../../mechanical/PACKAGING.md) fits a 218 × 90 mm main board below the rear carriers with 13.33 mm to the data pins. Two 196 × 32 mm audio carriers serve the opposing rows. The proposed left fan sits 65 mm behind the front rim and 48 mm above the base. The model checks board outlines, fan placement and the optional card space. Supports, actual footprints, cables, heat and noise still require tests.
+
+**Hold panel machining.** Allow for 1.8 mm between opposing bare Main pins. Inspect the [front audio contacts](../architecture/visuals/30-panel-check.svg) and [rear Ethernet fixings](../../mechanical/PACKAGING.md#panel-seating) on a sample.
 
 ## What ships first
 

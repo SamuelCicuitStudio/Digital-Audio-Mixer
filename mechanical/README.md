@@ -8,15 +8,20 @@
 
 ## Inspect the model
 
+Start with the [part numbers and placement limits](PACKAGING.md). Choose **Inside**, **PCB plan** or **Fan** to remove the upper cover in the viewer. Toggle **Panels** to inspect seating. The [detailed build](#reproduce-the-study) substitutes supplier CAD for the front and rear Neutrik sockets, display and fan.
+
+[![Board and fan layout](board-plan.svg)](PACKAGING.md#pcb-placement-limits)
+
 | File | Purpose |
 | --- | --- |
 | [Offline 3D viewer](mixer-3d.html) | Download the HTML and open it locally in a current browser. Drag to orbit, scroll to zoom and toggle the upper cover or feet. The dimension lines follow the bare body. |
 | [Enclosure STEP](ucs-case-study.step) | Two covers, two loose blank panels and four S feet. Use this first to test shelf and cover clearances. |
-| [Mixer STEP](mixer-fit.step) | Same case with 14 simplified socket models and reference openings. Thin rear and status pads show reserved areas only. |
-| [Panel DXF](panel-study.dxf) | Exterior views at 1 drawing unit per mm. Front at X 0 and rear at X 273. Use separate layers for body, opening, reference holes, clearances and labels. |
+| [Mixer STEP](mixer-fit.step) | Populated panels, trial vents, fan, bracket and eight board outlines. The separate case STEP retains plain covers. |
+| [Panel DXF](panel-study.dxf) | Exterior views at 1 drawing unit per mm. Front at X 0 and rear at X 273. The lower views show the boards and fan position. The 42 analog reference circles are separate from 21 other trial openings on TRIAL_CUT. |
+| [Part bounds](part-bounds.csv) | X, depth and height limits by part in mm. The detailed build writes a second table beside its own STEP. |
 | [Connector coordinates](../docs/architecture/visuals/panel-centres.csv) | All 29 locations measured from each face’s upper left, with Y increasing downward. |
 
-**Hold panel machining.** The local assemblies using actual Neutrik STEP solids show small intersections at nominal seating. The project STEP uses simplified geometry that omits these details. [See the checks below](#connector-checks).
+**Hold panel machining.** The detailed Neutrik solids show local panel contacts at the [analog sockets](#connector-checks) and the [Ethernet fixings](PACKAGING.md#panel-seating). Simplified geometry omits some of these features.
 
 ## Enclosure evidence
 
@@ -49,6 +54,8 @@ Use a conservative 25.6 × 28.9 rear body and terminal rectangle per position. T
 
 ## Reproduce the study
 
+[Component definitions](population.py) and the [board plan](board_plan.py) share the same datums. Both builds use four models from the [KiCad 10 3D library](https://gitlab.com/kicad/libraries/kicad-packages3D). Set `KICAD10_3DMODEL_DIR` to the 3dmodels directory outside the default Windows installation. See the four paths in population.py. The [KiCad library licence](https://www.kicad.org/libraries/license/) covers the original component files and includes a design exception.
+
 The public [generator](ucs-fit.py) reads [chassis.mjs](../docs/architecture/visuals/chassis.mjs). The [viewer template](viewer-template.html) embeds a tessellation of the same solids at export. The [checker](check-fit.py) reimports the STEP files and audits the DXF. The public viewer needs no server or package installation. For regeneration, use Node.js and Python 3.11 with CadQuery 2.8.0 and ezdxf 1.4.5.
 
 ```sh
@@ -57,11 +64,20 @@ python mechanical/ucs-fit.py
 python mechanical/check-fit.py
 ```
 
-For the local high-detail assembly, save the two linked Neutrik files as `mechanical/vendor/NCJ6FA-H.stp` and `mechanical/vendor/NC3MAH.stp`. Run the following from the repository root.
+For the detailed build, save these six files in `mechanical/vendor`. Keep the vendor notices. Run the second command pair after the public build.
+
+| Source | Local filename |
+| --- | --- |
+| [NCJ6FA-H](https://www.neutrik.com/media/13292/download/3D%20Model%20NCJ6FA-H.stp?v=5) | `NCJ6FA-H.stp` |
+| [NC3MAH](https://www.neutrik.com/media/13337/download/nc3mah.stp?v=2) | `NC3MAH.stp` |
+| [B-series Ethernet](https://www.neutrik.com/media/16806/download/ne8fbh-m-gb.stp?v=2) | `NE8FBH-M-GB.stp` |
+| [D-series LINK](https://www.neutrik.com/media/16808/download/ne8fdh-m-gb.stp?v=1) | `NE8FDH-M-GB.stp` |
+| [Crystalfontz archive](https://www.crystalfontz.com/products/document/4156/CFAL6448A-066BW_STEP_Files.zip) | Extract `CFAL6448A-066BW_Straight_Tail.STEP` |
+| [Noctua archive](https://cdn.noctua.at/media/46800471/NF-A4x10_Public-CAD.zip?download=true) | Extract `NF-A4x10_public-CAD.stp` |
 
 ```sh
 python mechanical/ucs-fit.py --with-vendor
 python mechanical/check-fit.py --with-vendor
 ```
 
-The optional build writes `mechanical/vendor/mixer-with-neutrik.step`. Manufacturer originals and this combined assembly stay local. They are excluded from the public project sources. The check reports overlaps to investigate even if the file integrity checks pass. Complete [V11](../docs/validation/TEST-PLAN.md#v11-mixer-fit) before releasing panel drawings.
+The optional build updates `mechanical/vendor/mixer-with-neutrik.step`, `mixer-detailed.html` and `part-bounds.csv` in the same local folder. Supplier originals and detailed assemblies stay local. Both builds check board, FLEX and fan intersections and accessory seating. The STEP checker reports outstanding contacts separately. Complete [V11](../docs/validation/TEST-PLAN.md#v11-mixer-fit) before releasing panel drawings.

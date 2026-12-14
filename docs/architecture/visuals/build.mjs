@@ -151,11 +151,11 @@ const dc =
   dot(0, 0, 27, paint('darkmetal'), '#080d0e', 3) +
   dot(0, 0, 18, '#030508', paint('alloy'), 3) +
   dot(0, 0, 6, paint('brass'));
-const rocker =
-  rect(-32, -49, 64, 98, '#060709', 7, 'stroke="#485156" stroke-width="2"') +
-  rect(-24, -42, 48, 84, paint('darkmetal'), 5) +
-  path('M0 -31V-15', white, 3) +
-  dot(0, 21, 8, 'none', white, 3);
+const toggle =
+  dot(0, 0, 21, paint('darkmetal'), '#68727b', 2) +
+  path('M-18 -10L0 -21L18 -10V10L0 21L-18 10Z', '#485156', 2, paint('alloy')) +
+  dot(0, 0, 12.5, '#090d0f') + rect(-5.5, -17, 11, 23, paint('alloy'), 5) +
+  dot(0, -14, 5.5, '#d3dde2');
 const dim = (x, y, w, s) =>
   path('M' + x + ' ' + (y - 9) + 'v18m0 -9h' + w + 'm0 -9v18', '#6b8794', 1.8) +
   label(x + w / 2, y - 12, s, 22, muted);
@@ -211,9 +211,9 @@ const sockets = analog
   })
   .join('');
 const summary =
-  rect(mm(screen.left), mm(screen.top), 96, 64, '#04101b', 6, 'data-control="summary"') +
-  label(mm(screen.x), 59, 'M01', 21, cyan) +
-  label(mm(screen.x), 82, '6 IN  6 OUT', 13, green);
+  rect(mm(screen.x) - 32, mm(screen.y) - 25, 64, 50, '#04101b', 6, 'data-control="summary"') +
+  label(mm(screen.x), 56, 'M01', 17, cyan) +
+  label(mm(screen.x), 73, '6/6', 12, green);
 const phones = g(
   mm(monitor.x),
   mm(monitor.y),
@@ -244,7 +244,7 @@ const hotspotInk = '#6945a2',
   monitorInk = '#915000';
 const makeRear = (fitted) =>
   casework(W, H) +
-  rect(rearX.ETHERNET - 56.5, rearY - 44.5, 113, 89, 'none', 7, 'stroke="#93eeca" stroke-width="3"') +
+  rect(rearX.ETHERNET - 56.5, rearY - 66, 113, 132, 'none', 7, 'stroke="#93eeca" stroke-width="3"') +
   rearFeatures
     .map(({ shape, x, y, name, legend }) => {
       if (shape === 'blank' && fitted) {
@@ -264,7 +264,11 @@ const makeRear = (fitted) =>
               : white;
       return (
         (shape === 'antenna' ? dot(mm(x), mm(y), 32, 'none', color, 3) : '') +
-        use(shape, mm(x), mm(y), 1, 'data-port="' + name + '"') +
+        (shape === 'jack'
+          ? g(mm(x), mm(y), dot(0, 0, 44, paint('inner'), '#93eeca', 3) +
+              use('jack', 0, 0, 0.87) + use('bolt', -39.6, -39.6) + use('bolt', 39.6, 39.6) +
+              rect(-16, -55, 32, 11, paint('alloy'), 3), 1, 'data-port="' + name + '"')
+          : use(shape, mm(x), mm(y), shape === 'dc' ? 0.58 : 1, 'data-port="' + name + '"')) +
         label(mm(x), shape === 'antenna' || shape === 'blank' ? 233 : 65, name, 17, color) +
         (legend ? label(mm(x), 263, legend, 14, shape === 'antenna' ? color : white) : '')
       );
@@ -310,7 +314,7 @@ const core = paints + def('bolt', bolt),
     def('jack', jack) +
     def('dc', dc) +
     def('link', link) +
-    def('rocker', rocker) +
+    def('toggle', toggle) +
     def('antenna', antenna) +
     def('blank', dot(0, 0, 23, paint('edge'), '#68727b', 2) + path('M-10 0h20', '#48535d', 3)) +
     def('rear', rear),
@@ -1460,9 +1464,9 @@ const facePlan =
     )
     .join('') +
   reserve(screen, dark) +
-  label(screen.x, screen.y + 1, '24 × 16', 3.8, white) +
+  label(screen.x, screen.y + 1, '24 × 20', 3.8, white) +
   lamps.map((p) => reserve(p, dark)).join('') +
-  dot(monitor.x, monitor.y, 5, dark);
+  reserve(monitor, dark);
 const zPlan = depthZones
   .map((d, i) => {
     const x = depthZones.slice(0, i).reduce((a, b) => a + b, 0) * 5.3,

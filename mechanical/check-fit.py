@@ -2,11 +2,13 @@
 """Reimport the fit models. Optionally measure the two supplier models in local coordinates."""
 
 import argparse
+import csv
 import runpy
 from pathlib import Path
 
 import cadquery as cq
 import ezdxf
+import population
 
 here = Path(__file__).resolve().parent
 geo = runpy.run_path(str(here / "ucs-fit.py"))
@@ -14,28 +16,83 @@ args = argparse.ArgumentParser()
 args.add_argument("--with-vendor", action="store_true")
 vendor = args.parse_args().with_vendor
 
-for filename, expected, overhang in [
-    ("ucs-case-study.step", 8, 0),
-    ("mixer-fit.step", 107, 2.963),
-]:
-    shape = cq.importers.importStep(str(here / filename)).val()
-    assert len(shape.Solids()) == expected
-    assert all(s.isValid() for s in shape.Solids())
+models = [here / "ucs-case-study.step", here / "mixer-fit.step"]
+if vendor:
+    models.append(here / "vendor" / "mixer-with-neutrik.step")
+for filename in models:
+    is_case = filename == models[0]
+    if is_case:
+        expected = 8
+    else:
+        with (filename.parent / "part-bounds.csv").open(encoding="utf8") as src:
+            rows = list(csv.DictReader(src))
+        expected = sum(int(r["solids"]) for r in rows)
+        by_name = {r["name"]: r for r in rows}
+        for name, dims in population.BOARDS.items():
+            assert [
+                float(by_name[name][k])
+                for k in ("x_min", "x_max", "d_min", "d_max", "y_min", "y_max")
+            ] == list(dims), name
+        assert {
+            "rear",
+            "front",
+            "boards",
+            "controls",
+            "fan",
+            "back_parts",
+            "sockets",
+        } <= {r["group"] for r in rows}
+        assert sum("_NE8" in name for name in by_name) == 3
+        assert round(max(float(r["d_max"]) for r in rows), 3) == 154.399
+    shape = cq.importers.importStep(str(filename)).val()
+    assert len(shape.Solids()) == expected, (filename, len(shape.Solids()), expected)
+    assert shape.isValid(), filename
     b = shape.BoundingBox()
     bounds = [
         round(getattr(b, n), 3)
         for n in ("xmin", "xmax", "ymin", "ymax", "zmin", "zmax")
     ]
-    assert bounds == [0, 238, -3, 80, -140, overhang], bounds
-    print(filename, expected, "valid solids", bounds, flush=True)
+    goal = [0, 238, -3, 80, -140, 0] if is_case else [0, 238, -3, 80, -154.399, 2.963]
+    assert bounds == goal, bounds
+    print(filename.name, expected, "valid solids", bounds, flush=True)
 
 doc = ezdxf.readfile(here / "panel-study.dxf")
 assert doc.units == ezdxf.units.MM and not doc.audit().has_errors
-holes = list(doc.modelspace().query("CIRCLE"))
+holes = [
+    c
+    for c in doc.modelspace().query("CIRCLE")
+    if c.dxf.layer in ("BORES_REF", "FIXINGS_REF")
+]
 assert len(holes) == 42
 for c, (x, y, d) in zip(holes, geo["panel_pattern"](), strict=True):
     assert (c.dxf.center.x, c.dxf.center.y, 2 * c.dxf.radius) == (x, y, d)
 print("42 DXF reference circles match the panel schedule", flush=True)
+
+trial = [c for c in doc.modelspace() if c.dxf.layer == "TRIAL_CUT"]
+assert len(trial) == 21
+for obj, (face, name, x, y, w, h, r) in zip(
+    trial, population.apertures(geo["data"]), strict=True
+):
+    if face == "rear":
+        x += 273
+    if not h:
+        assert (obj.dxf.center.x, obj.dxf.center.y, 2 * obj.dxf.radius) == (x, y, w)
+    else:
+        pts = list(obj.get_points())
+        assert all(
+            abs(a - b) < 1e-5
+            for a, b in zip(
+                [
+                    min(u[0] for u in pts),
+                    max(u[0] for u in pts),
+                    min(u[1] for u in pts),
+                    max(u[1] for u in pts),
+                ],
+                [x - w / 2, x + w / 2, y - h / 2, y + h / 2],
+                strict=True,
+            )
+        )
+print("21 trial panel cuts match the component schedule", flush=True)
 
 if vendor:
     a = geo["A"]
@@ -60,3 +117,18 @@ if vendor:
         delta = geo["data"]["rows"][1] - geo["data"]["rows"][0]
         lower = s.rotate((0, 0, 0), (0, 0, 1), 180).translate((0, -delta, 0))
         print("Opposing solids, mm", round(s.distance(lower), 4), flush=True)
+
+    for stem, offset, hole, x, y in (
+        ("NE8FBH-M-GB", 2.7, 22.2, 9.9, 9.9),
+        ("NE8FDH-M-GB", 2.55, 24, 9.5, 12),
+    ):
+        s = population.read_step(here / "vendor" / (stem + ".stp")).translate(
+            (0, 0, offset)
+        )
+        sample = population.block(40, 40, 1.5).cut(population.post(hole, -1, 2))
+        for sign in (-1, 1):
+            sample = sample.cut(population.post(3.2, -1, 2, x * sign, -y * sign))
+        hits = sample.intersect(s)
+        print(stem, "panel contact volume", round(hits.Volume(), 5), "mm3", flush=True)
+        if stem == "NE8FDH-M-GB":
+            assert hits.Volume() < 1e-5

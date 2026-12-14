@@ -36,6 +36,8 @@ The [compact layout](docs/decisions/ADR-008.md) measures **238 mm wide × 80 mm 
 
 [Download the offline 3D viewer](mechanical/mixer-3d.html) · [Enclosure STEP](mechanical/ucs-case-study.step) · [Mixer STEP](mechanical/mixer-fit.step) · [Three views at one scale](docs/architecture/visuals/29-envelope.svg)
 
+The [panel part list and board plan](mechanical/PACKAGING.md) show the proposed 218 × 90 mm main PCB beneath the rear carriers and a trial 40 mm side fan. Use **Inside** or **PCB plan** in the viewer to inspect the layout.
+
 The case study uses Takachi catalogue dimensions. With the proposed 3 mm feet, the mixer stands **83 mm high**, leaving **5.9 mm** within 2U for the tray and clearance. Check the [panel contact points](mechanical/README.md#connector-checks) before machining.
 
 [Chassis drawing](docs/architecture/visuals/26-chassis.svg) · [Panel coordinates](docs/architecture/visuals/panel-centres.csv) · [Full-size A4 mock-up](docs/architecture/visuals/mockup-a4.pdf) · [Rack installation](docs/architecture/visuals/23-rack.svg)

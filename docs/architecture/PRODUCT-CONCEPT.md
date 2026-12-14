@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) · [All images and sources](visuals/README.md) · [Connections](#one-box-in-two-setups) · [Rack](#freestanding-and-rack-use) · [Receiver](#monitoring) · [Event example](#at-the-event) · [Linked mixers](LINKED-MIXERS.md)
 
-**External concept · S014.** A sound engineer can patch twelve analog sockets in any combination of inputs and outputs. Main L/R has its own pair of physical connectors. The starting layout uses six inputs, six line sends and both mains. The standard mixer has Wi-Fi and Ethernet, plus an empty slot for the [future FLEX Monitor kit](WIRELESS-MONITORING.md).
+**External concept · S015.** A sound engineer can patch twelve analog sockets in any combination of inputs and outputs. Main L/R has its own pair of physical connectors. The starting layout uses six inputs, six line sends and both mains. The standard mixer has Wi-Fi and Ethernet, plus an empty slot for the [future FLEX Monitor kit](WIRELESS-MONITORING.md).
 
 [![Compact tabletop mixer with twelve numbered I/O sockets and a dedicated Main column](visuals/01-compact.png)](visuals/02-front.svg)
 
@@ -15,6 +15,8 @@
 [3D case and mixer models](../../mechanical/README.md) · [Three views at one scale](visuals/29-envelope.svg) · [Compare at the same scale](visuals/13-comparison.svg) · [Full-size print sheets](visuals/mockup-a4.pdf) · [Case selection and coordinates](../decisions/ADR-008.md)
 
 ## One box in two setups
+
+The [component selection and board plan](../../mechanical/PACKAGING.md) use a 64 × 48 OLED, five shared status lamps and a 3.5 mm stereo PHONES jack. The rear uses a maintained toggle and separate B-series control and D-series chain connectors. Treat these part numbers as mechanical candidates.
 
 ### Front panel
 
@@ -78,8 +80,8 @@ Facing the back of the mixer, read the panel from left to right. Only the Wi-Fi 
 | ETHERNET · CONTROL | The green Gigabit Ethernet port gives the app a wired control path and Main L/R monitoring. |
 | LINK A | Connect the previous mixer’s LINK B here. Leave A open on the first unit. |
 | LINK B | Connect to the next mixer’s LINK A. Leave B open on the last unit. |
-| DC IN | Connect the mixer’s own DC supply here. Voltage, current and plug details remain open. |
-| POWER · ON / OFF | Switch power to this mixer. Each linked unit has its own switch. |
+| DC IN | Connect the mixer’s own DC supply here. The fit model uses a PJ-063AH barrel jack. Final voltage, current and retention remain open. |
+| POWER · ON / OFF | Use the toggle to request power on or off for this mixer. Each linked unit has its own switch. |
 | FLEX · RESERVED | Covered on the standard mixer. With the future kit fitted, this position takes the external RF TX antenna. |
 
 A standalone mixer leaves both LINK sockets open. The [chain drawing](visuals/16-stack.svg) shows why a middle mixer uses both. The green network port stays available in either setup. The current mixer has no USB-A connector or USB host mode. Direct USB control surfaces are deferred.

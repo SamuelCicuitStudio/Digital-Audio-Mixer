@@ -195,3 +195,11 @@ Updated the [case record](../decisions/ADR-008.md), overview, handbook, product 
 Reimported the STEP exports and checked their solids, bounds and DXF reference circles. The simplified model does not capture the small contacts seen with the supplier solids. Opposed model gaps are about 1.884 mm for the combo sockets and 1.800 mm for the mains. The 83 mm height with feet leaves 5.90 mm of a 2U pitch. These are model checks. No panel, tray or physical fit has been approved.
 
 **Next session** — Obtain the configured blank drawing and check both connector types on a 1.5 mm sample. Resolve the seating contacts, solder access, latch movement and tray allowance before releasing cutouts.
+
+## S015
+
+**14 December 2026 — Panel components and PCB fit**
+
+Added the [mechanical parts list](../../mechanical/PACKAGING.md), [board plan](../../mechanical/board-plan.svg), trial panel openings, eight board outlines and a side fan option. The detailed local STEP and browser model use Neutrik front and rear sockets, a Crystalfontz display, four KiCad connector models and a Noctua fan. The toggle and indicators follow drawings. The public build includes the sources and reproduction instructions.
+
+The original PHONES position caused 1.0 mm shoulder contact. Moving the jack and carrier 1.10 mm inside cleared it. Checked board windows, fan bracket, accessory seating and reserved FLEX space. The opposing Main pin gap remains 1.8 mm. Review the front connector and control Ethernet fixing contacts in [V11](../validation/TEST-PLAN.md#v11-mixer-fit). The panel pattern, component choices, board sizes and cooling remain provisional.
