@@ -336,14 +336,14 @@ The [prototype interface](../rtl/top/betty_system.v#L5) exposes internal control
 
 ### B27
 
-**P2 · Fault recovery · Invalid control state recovery is unverified**
+**P2 · Fault recovery · An injected invalid FLEX state holds full gain until reset**
 
-The [FLEX sequencer](../rtl/top/betty_system.v#L180) has seven states in a three-bit register. The tick case deliberately holds the acknowledgement states, but it has no explicit containment for encoding 7. [Meter scan](../rtl/dsp/analysis/meter_bank.v#L48) also has spare encodings. A corrupted state could strand a transition or hide a partial observation. No legal transaction in the current tests has produced this event.
+The [FLEX sequencer](../rtl/top/betty_system.v#L180) has seven states in a three-bit register. The tick case deliberately holds the acknowledgement states, but it has no explicit containment for encoding 7. [Meter scan](../rtl/dsp/analysis/meter_bank.v#L48) also has spare encodings. A corrupted state could strand a transition or hide a partial observation. Separate a storage fault from a reachable transition. See the proof below.
 
 - Verify off-sequence states and require inhibition and an explicit restart on an illegal FLEX state.
 - Check reachable states, force invalid encodings in an isolated test, repeat after optimization and verify supervisor timeout, independent mute and fresh generation before restart.
 - Effort M · Depends on B02 and a supervisor with authority independent of this logic.
-- Architectural risk · Existing tests cover legal commands and reordered confirmations. Illegal storage upset and netlist recovery have no demonstrated protection.
+- Confirmed limitation · [Induction and fault injection](../reports/audit/flex-proof.json) exclude state 7 after a legal reset in the binary model. An injected 7 held full gain for all 65 observed ticks. The offline supervisor caught it. Actual inhibit response and post-map upset behavior remain untested.
 
 ## RTL quality on the timing revision
 

@@ -21,3 +21,7 @@ Each of the 405,441 stimulus samples passed the fixed-point oracle. The followin
 ![Response, phase and group delay from a quarter-scale impulse](response.svg)
 
 The tone occupies bin 83 of a coherent 4,096-sample FFT. Its frequency changes with sample rate. Distortion and noise include digital quantization and residual filter transients. RMS dBFS uses the full-scale **peak** as reference. The WAV contains short synthetic noise, voiced harmonics, sweep and combined-processing examples at 48 kHz. Left carries the stimulus and right carries the measured output, each with 24 significant bits stored in signed 32-bit PCM. Compare channels separately. These are digital test signals without converter, cable or acoustic noise.
+
+## Timing revision replay
+
+The [revised RTL run](numeric-T.json) repeated the same 78 profiles and 405,441 input samples as [the earlier run](numeric.json). The source digests changed for `strip_bank.v` and `linked_dynamics.v`. Input hashes, output hashes, reported numeric metrics, the rendered response plot and the listening file all matched. This comparison covers the exercised sample values. No analog measurement or unrestricted equivalence follows.

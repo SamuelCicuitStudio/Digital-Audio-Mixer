@@ -465,3 +465,9 @@ Converted measured digital limits into converter, clock, transport and control c
 **14 December 2026 — RTL quality, rounding proofs and ASIC portability**
 
 [Generic synthesis](../../fpga/docs/ASIC-MIGRATION-STRATEGY.md) repeated identically across six modules. Recorded 128 [lint warnings](../../fpga/reports/audit/quality.json) and reviewed guard conditions, inferred technology, IP and library boundaries. [Independent SAT comparisons](../../fpga/reports/audit/round-sat.json) proved the integer result and clip for every input of all seven rounding formats. Each deliberate error in the comparison failed. Corrected meter readout bandwidth to include all three register reads. These results cannot establish whole-mixer equivalence, foundry timing or ASIC licensing clearance.
+
+## S030B
+
+**14 December 2026 — FLEX state proof and repeat audio tests**
+
+Proved the [FLEX state invariant](../../fpga/docs/INTEGRATION-INTERFACE.md#flex-proof-and-controller-boundary) and demonstrated token reuse at change 4,097 plus loss of recovery on an injected illegal state. Replayed the actual register traces through an offline authority model including 12,506 rejection trials. A board still needs independent inhibit and supervision. Repeated the [audio](../../fpga/reports/audio_quality/numeric-T.json) and [latency](../../fpga/reports/audit/latency-T.json) tests on the timing revision. All 405,441 resulting samples and the slot-normalized latency matched the earlier profiles.
