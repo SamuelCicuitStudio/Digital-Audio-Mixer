@@ -76,3 +76,37 @@ class Admission(unittest.TestCase):
                                 compile_line(masks, pc, scenes, **kw)
                         else:
                             compile_line(masks, pc, scenes, **kw)
+
+
+class Transitions(unittest.TestCase):
+    def test_loop_only_during_blend(self):
+        old, new = empty(), empty()
+        old["Main R"] = [(0, 1.5)]
+        new["Main L"] = [(1, 1.5)]
+        cables = [Wire("out/0/Main R", "adc/1", 2), Wire("out/0/Main L", "adc/0", 2)]
+        for scene in [old, new]:
+            compile_line({0: 3}, 0, {0: scene}, extra=cables)
+        with self.assertRaisesRegex(ValueError, "feedback"):
+            compile_line({0: 3}, 0, {0: new}, extra=cables, previous={0: old})
+        # With one cable removed the same blend has no loop.
+        compile_line({0: 3}, 0, {0: new}, extra=cables[:1], previous={0: old})
+
+    def test_blend_is_not_a_sum(self):
+        a, b = empty(), empty()
+        a["Main L"] = [(24, 1)]
+        b["Main L"] = [(108, 1)]
+        _, heads = compile_line({0: 1}, 0, {0: b}, previous={0: a})
+        self.assertEqual(heads, {})
+        b["Main L"].append((24, 0.25))
+        with self.assertRaisesRegex(ValueError, "choose one"):
+            compile_line({0: 1}, 0, {0: b}, previous={0: a})
+
+    def test_previous_bus_is_private_to_pass(self):
+        a, b = empty(), empty()
+        a["Main L"] = [(0, 1)]
+        b["Main L"] = [(1, 1)]
+        b["Main R"] = [("Main L", 1)]
+        # This return is legal because the old L cannot feed the new R.
+        compile_line(
+            {0: 3}, 0, {0: b}, previous={0: a}, extra=[Wire("out/0/Main R", "adc/0")]
+        )

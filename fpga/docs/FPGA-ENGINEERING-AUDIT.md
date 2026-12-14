@@ -311,3 +311,14 @@ Confirmed limitation in [gateway.v](../rtl/betty_link/management/gateway.v) at t
 - Sweep both directions at every rate, include six-box traffic and measure actual skew and delay over cables.
 - Effort M · Depends on physical adapters and common clock alignment.
 - Missing validation · [Measured window](BETTY-LINK-PROTOCOL.md#measured-transport-window) improved to 134 cycles in synchronous simulation. Variable and asymmetric physical delay remain open.
+
+### B25
+
+**P0 · Crossfade · Two individually valid presets can close an external loop**
+
+Confirmed limitation in [static admission](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/4201bbf/fpga/reference_models/control.py#L84). The original checker saw only one preset. Both halves of a declared feedback loop can conduct during a fade and drive the outputs into clipping. This is a demonstrated graph error. No acoustic or electrical experiment was performed.
+
+- Model distinct old and new row dependencies plus common output interpolation, and reject the combined cycle.
+- Verify independent static acceptance, rejection of the live pair, disconnection, legal host handoff and private earlier rows.
+- Effort M · Depends on the supervisor knowing actual wiring and the active preset.
+- Missing validation · The [three transition tests](AUDIO-FABRIC.md#check-the-fade-as-a-separate-graph) pass. Require the live controller to invoke this policy before writes, with B10 covering unknown external connections.

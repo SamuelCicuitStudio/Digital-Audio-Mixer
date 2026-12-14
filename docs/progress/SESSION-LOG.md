@@ -431,3 +431,7 @@ The [integrated NETWORK profile](../../fpga/docs/FPGA-INTERFACES.md#computer-aud
 ## S027T
 
 14 December 2026 · [The integrated reference route](../../fpga/docs/FPGA-RESOURCE-BUDGET.md#integrated-timing-before-the-audit-repairs) completed with −3.517 ns worst core setup slack, 62,904 setup and 260 additional unconstrained hold findings. Hardware selection remains gated.
+
+## S027U
+
+14 December 2026 · The [crossfade review](../../fpga/docs/AUDIO-FABRIC.md#check-the-fade-as-a-separate-graph) found a loop that exists only during interpolation. Added two-bank admission to the reference controller. All 43 Python tests passed including three transition cases.

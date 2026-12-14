@@ -24,7 +24,7 @@ class Wire:
     delay_samples: int = 0
 
 
-def validate_paths(connections, *, roots=None):
+def validate_paths(connections, *, roots=None, _blended=frozenset()):
     """Bound worst-case coherent peaks, and propagate endpoint ownership."""
     inbound = {}
     roots = {} if roots is None else roots
@@ -65,12 +65,17 @@ def validate_paths(connections, *, roots=None):
             origins.add(roots[node])
         for source, weight in inbound.get(node, []):
             magnitude, owners = walk(source)
-            level += weight * magnitude
+            # A physical output interpolates the two complete row results.
+            # Earlier rows used inside a pass are private to that bank.
+            if node in _blended:
+                level = max(level, weight * magnitude)
+            else:
+                level += weight * magnitude
             origins.update(owners)
         level /= 1 - feedback.get(node, 0)
         if level >= 16:
             raise ValueError("internal headroom exceeded")
-        if node.startswith("out/") and len(origins) > 1:
+        if node.startswith("out/") and node not in _blended and len(origins) > 1:
             raise ValueError("choose one computer playback path per output")
         visiting.remove(node)
         complete[node] = (level, origins)
@@ -92,11 +97,14 @@ def compile_line(
     capacity=1_000_000_000,
     coding=1,
     framing=0,
+    previous=None,
 ):
     """Compile the 14-row integrated profile, plus declared external edges.
 
     Link costs are per direction, per segment. framing is extra bytes per
     record (two records/tick). coding includes any physical encoding factor.
+    Supply the previous scene for a live fade, keeping physical topology,
+    ownership, FLEX directions and all external connections fixed.
     """
     if (
         not 1 <= len(masks) <= 6
@@ -132,6 +140,27 @@ def compile_line(
     if len(set(returns)) != len(returns) or not set(returns) <= outs:
         raise ValueError("conflicting return")
     edges = list(extra)
+    prior = None
+    blended = set()
+    if previous is not None:
+        if any(
+            w.destination.startswith("out/")
+            or w.source.startswith("@bank/")
+            or w.destination.startswith("@bank/")
+            for w in edges
+        ):
+            raise ValueError("external edge writes a reserved mixer node")
+        prior, _ = compile_line(
+            masks,
+            gateway,
+            previous,
+            returns=returns,
+            extra=edges,
+            rate=rate,
+            capacity=capacity,
+            coding=coding,
+            framing=framing,
+        )
     graphs = {}
     roots = {f"net/{i}": "network" for i in range(72)}
     roots.update({f"usb/{i}": "usb" for i in range(12)})
@@ -158,14 +187,29 @@ def compile_line(
         graph = compile_graph(ordered, available=sources, budget=184)
         if graph.names != ROWS:
             raise ValueError("forward bus dependency")
-        for j, row in enumerate(graph.rows):
-            sink = f"out/{u}/{ROWS[j]}"
-            sources[192 + j] = sink
-            for src, k in row:
-                if k:
-                    edges.append(Wire(sources[src], sink, k / UNITY))
+        banks = [graph] if prior is None else [prior[u], graph]
+        for b, plan in enumerate(banks):
+            for j, row in enumerate(plan.rows):
+                physical = f"out/{u}/{ROWS[j]}"
+                if prior is None:
+                    sink = physical
+                else:
+                    sink = f"@bank/{b}/{physical}"
+                    edges.append(Wire(sink, physical))
+                    blended.add(physical)
+                sources[192 + j] = sink
+                for src, k in row:
+                    if k:
+                        edges.append(Wire(sources[src], sink, k / UNITY))
         graphs[u] = graph
-    levels = validate_paths(edges, roots=roots)
+    levels = validate_paths(edges, roots=roots, _blended=blended)
+    if prior is not None:
+        # Playback handover is legal across a fade, never within one row.
+        # Check both passes so a blend cannot conceal simultaneous
+        # USB and NETWORK inside either preset.
+        for node, (_, sources_seen) in levels.items():
+            if node.startswith("@bank/") and len(sources_seen) > 1:
+                raise ValueError("choose one computer playback path per output")
     # Waveforms can exceed full-scale at the final conversion. Keep this
     # visible to the caller without banning legitimate mixes of many inputs.
     return graphs, {
