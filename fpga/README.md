@@ -1,5 +1,7 @@
 # BETTY FPGA development
 
+[Engineering audit](docs/FPGA-ENGINEERING-AUDIT.md) · [Concern tracker](docs/FPGA-CONCERNS-TRACKER.md) · [Reproduce checks](audit/README.md)
+
 **One XC7A200T-2FBG484I per unit** · [Architecture](docs/FPGA-ARCHITECTURE.md) · [Phase gates](docs/FPGA-DEVELOPMENT-ROADMAP.md) · [Validation and current status](docs/FPGA-VALIDATION-REPORT.md)
 
 **Phase 6 · [Computer Ethernet audio](docs/PHASE-6-RESULTS.md)**. Two HDL simulators verified 72-channel duplex traffic and management at three rates. A Python UDP peer ran on local loopback. Integrate mandatory functions in one Artix-7 project and check actual timing, capacity and clock boundaries.

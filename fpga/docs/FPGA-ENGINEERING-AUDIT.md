@@ -1,0 +1,269 @@
+# BETTY FPGA engineering audit
+
+[Priority list](FPGA-CONCERNS-TRACKER.md) · [Validation](FPGA-VALIDATION-REPORT.md) · [Implementation](../rtl/top/betty_system.v)
+
+## Baseline and method
+
+The review starts at [a8a760f](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/tree/a8a760f), after S027E and before closing Phase 7. The release gate remains open. Existing [dual-simulator evidence](../reports/implementation/S028-regression.json) includes the role test recorded separately on the same design. The [fresh Icarus run](../reports/audit/baseline-recheck.json) checks the unmodified checkout against those records. Every PASS line, vector digest and exported queue or timing trace must agree. The directed interruption test below was added after establishing the existing test set.
+
+## What reaches the chip study
+
+The [hierarchy and source digests](../reports/audit/baseline-structure.json) cover every Verilog module in the baseline RTL tree. The 30 source files in the implementation manifest match the ISE project. Yosys found 43 module types in the tree and elaborated 33 types with 202 instances including the top. Counts below come from that elaboration and the [regression](../reports/implementation/S028-regression.json). System XST completed on the common design. A leaf in the elaborated tree can still lose unused logic during synthesis. Physical testing and production approval are outstanding for **every** row.
+
+| Subsystem | Highest demonstrated scope at intake | Boundary or discrepancy |
+| --- | --- | --- |
+| Twelve mono strips | Unit and integrated simulation, XST | Each has a bank, twelve biquad jobs, one dynamics path and one output stage. The unused right leg and external key are tied low. No shared stereo detector. |
+| Fabric and Main | Unit and integrated simulation, XST | One MAC, fourteen published rows, two-pass fades. The isolated example scene with extra buses and taps exceeds the top-level map. |
+| Timing and metering | Integrated simulation, XST | Thirteen peak/RMS instances include twelve internal detectors. Only one outputs display statistics. |
+| Serial interfaces | Unit and integrated simulation, XST | Two serial ports and four dual-clock FIFOs. Converter attached and master inputs are fixed. USB uses local slots 0–11. Last four input slots are discarded on each port. |
+| Link | Unit and integrated simulation, XST | Two directional paths with two TX and two RX codecs. Eleven gateway positions across three line lengths. Two complete mixers share an ideal test clock. Neighbor advertisements are supplied by a fixture. |
+| PC network | Unit, integration and local UDP simulation, XST | One MAC pair, packet encoder and playback queue. The byte bus ends before RGMII. No independent receive clock, ARP responder, Linux transport or ASIO driver in this design. |
+| External memory | Isolated test | The history guard is outside the system. No controller instantiated. |
+| Alternative DSP | Isolated studies | Probes, foundations, standalone sample gain, gain ramp, mix MAC, FIR, biquad and filter wrapper are outside this top. The mono pipeline instantiates the shared dot-product implementation directly. |
+| Physical supervision | Proposed | Power-up muting, voltage detection, watchdogs and converter clock control depend on independent board circuitry. |
+
+### Independent structural checks
+
+Yosys 0.33 passed hierarchy and structural checks after deferring parameter elaboration. Verilator 5.020 reported 128 warnings. The [machine inventory](../reports/audit/baseline-structure.json) includes categories, grounded ports and omitted outputs. Six mixed reset warnings concern asynchronous assertion with synchronous local gating. The nine narrowing diagnostics include logical tests of vectors, bounded interpolation sums and the management length after its 256-byte limit. Inspect extensions at arithmetic boundaries against the signed model. An empty lint error list cannot establish metastability safety. No latch was reported in the interim ISE map.
+
+Independent Yosys xc7 mapping retains hierarchy. The following counts sum direct primitives across the indicated instances, excluding children. They help locate expensive logic. Yosys does not reproduce XST packing.
+
+| Block | Instances | LUT primitives | FF primitives | DSP48 | Principal cost |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Link forwarding | 2 | 15,150 | 7,468 | 0 | Wide history, injection and selection |
+| Link receive | 2 | 11,160 | 5,506 | 0 | Frame storage, validation and zero gating |
+| Strip control | 12 | 12,924 | 12,168 | 0 | Independent parameter banks and range checks |
+| Dynamics | 12 | 12,120 | 7,476 | 60 | Detector, table interpolation and ceiling |
+| Mixer control | 1 | 7,120 | 5,439 | 1 | Parallel-to-serial source walk and publication |
+| EQ dot product | 12 | 6,528 | 5,544 | 48 | Four partial products per lane |
+| Strip output | 12 | 216 | 804 | 72 | Gain and wet/dry blends |
+
+First optimize the wide LINK capture and duplicated control decode if final resource measurements warrant it. Reducing the band count would preserve most of those costs. The complete direct-cell breakdown, including LUT RAM, carry chains and block RAM, is in the [structure report](../reports/audit/baseline-structure.json).
+
+## Reproduced failures
+
+The [interruption test](../audit/tb_interrupted.v) sends a single nonzero source to both Mains and every FLEX row, then withdraws that source on an early tick. The original design failed 235 of 245 offsets. The first failure occurred after eight intervening cycles. Main returned hex 123456 with ready asserted. A separate reset and 13-row upload added one failure for a total of 236. The earlier guard test interrupted a busy mixer after launch, leaving a gap before launch. [Reproduction instructions](../audit/README.md).
+
+## Issue register
+
+P0 covers potential unsafe operation, feedback or audio corruption. P1 can prevent the required workload or reliability. P2 affects quality, diagnostics or maintenance. P3 identifies future improvements. Effort estimates refer to engineering work before board qualification. S means up to two engineering days, M means three to ten, L means more than ten. Link targets pin the original source lines.
+
+### B01
+
+**P0 · Frame loader · An interrupted load can replay missing audio**
+
+Confirmed defect at [betty_fabric.v L91](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/a8a760f31d58fa4fc52d79d57e768100fdf1a9ef3ec54454872bae06faedf435/fpga/rtl/top/betty_fabric.v#L91). Valid bits survive until normal end of pass. Clock 8 was the first stale Main sample in 245 replacement trials. The new input was absent.
+
+- Clear source validity and suppress coincident launches at each sample boundary.
+- Sweep all load edges, lose the ADC and check the first replacement frame.
+- Effort S · Depends on Fabric, scheduler.
+- Open at baseline.
+
+### B02
+
+**P0 · FLEX · Direction writes bypass any mute handshake**
+
+Architectural risk at [betty_system.v L90](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/a8a760f31d58fa4fc52d79d57e768100fdf1a9ef3ec54454872bae06faedf435/fpga/rtl/top/betty_system.v#L90). Writing control word zero changes digital masks at once. The old 26-change bench expects immediate enable. Queued samples, phantom discharge and physical isolation can outlast that write.
+
+- Use a muted boundary transaction with explicit independent controller approval. Keep analog switches fail-safe.
+- Exercise reject, delayed acknowledgment, clock loss and recovery. Measure actual voltage and mute externally before release.
+- Effort L · Depends on MCU, board interlocks.
+- Open at baseline.
+
+### B10
+
+**P0 · Feedback · Local ordering cannot see loops through a PC or another device**
+
+Architectural risk at [route_table.v L28](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/a8a760f31d58fa4fc52d79d57e768100fdf1a9ef3ec54454872bae06faedf435/fpga/rtl/routing/route_table.v#L28). Rows can only reference earlier buses. A controller could still send a recorded return back into its source and cause runaway gain.
+
+- Validate the complete graph, owners and returns before uploading. Isolate deliberate delay feedback.
+- Reject cross-unit, host and effects cycles, test valid mix-minus and bounded gain.
+- Effort M · Depends on Global map, session service.
+- Open at baseline.
+
+### B03
+
+**P1 · Routing · An incomplete scene can permanently silence the mixer**
+
+Confirmed defect at [route_table.v L31](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/a8a760f31d58fa4fc52d79d57e768100fdf1a9ef3ec54454872bae06faedf435/fpga/rtl/routing/route_table.v#L31). A 13-row first scene was accepted although the DAC publisher requires all 14 rows. Future uploads must preserve the first length. Reserved sources are also addressable.
+
+- Enforce integrated dimensions and valid source IDs before accepting the bank.
+- Reject incomplete and oversized uploads, preserve the active bank, retain generic fabric capacity.
+- Effort S · Depends on Scene compiler.
+- Open at baseline.
+
+### B04
+
+**P1 · Timing · Integrated clock closure and timing coverage**
+
+Missing validation at [system.ucf L3](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/a8a760f31d58fa4fc52d79d57e768100fdf1a9ef3ec54454872bae06faedf435/fpga/constraints/ise/system.ucf#L3). The 8 ns core and two 20 ns serial periods cover internal paths only. XST predicts 6.470 ns. Historical +0.099/+0.010 ns belongs to a different top.
+
+- Analyze placed routing, worst setup and hold, CDC, load, reset and external delays.
+- Review TRCE and PAR at each implemented revision. Check schedule at 100, 125 and 150 MHz separately.
+- Effort L · Depends on ISE, board delays.
+- Open at baseline.
+
+### B05
+
+**P1 · Domain crossings · Asynchronous queues lack physical skew bounds**
+
+Missing validation at [frame_fifo.v L19](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/a8a760f31d58fa4fc52d79d57e768100fdf1a9ef3ec54454872bae06faedf435/fpga/rtl/synchronization/frame_fifo.v#L19). Gray pointers use two-stage synchronizers. Storage data is read in the other domain. A behavioral pass cannot bound pointer or bundled-data delay, recovery or metastability.
+
+- Constrain and inspect implemented crossings with valid clock sources and external timing.
+- Post-route Gray skew, synchronizer placement, reset release, clock loss and soak checks.
+- Effort L · Depends on Clock plan, PCB.
+- Open at baseline.
+
+### B06
+
+**P1 · Link timing · Physical sample clock discipline is external**
+
+Missing implementation at [link_sync.v L32](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/a8a760f31d58fa4fc52d79d57e768100fdf1a9ef3ec54454872bae06faedf435/fpga/rtl/synchronization/link_sync.v#L32). A bounded trim command and heartbeat lease exist. A common tick drives linked fixtures. Independent converters would drift without feedback.
+
+- Model both offset signs and require an adjustable clock, holdover and resynchronization.
+- Measure rate, phase and slips after leader loss and across five hops.
+- Effort L · Depends on Oscillator, link time stamps.
+- Open at baseline.
+
+### B07
+
+**P1 · Configuration · Profile and role fields are direct writes**
+
+Confirmed limitation at [betty_system.v L89](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/a8a760f31d58fa4fc52d79d57e768100fdf1a9ef3ec54454872bae06faedf435/fpga/rtl/top/betty_system.v#L89). A multiword address, rate or epoch change can straddle live traffic. Code 3 is outside the supported rate set. The top accepts it.
+
+- Guard active profiles, reject reserved fields and specify a muted reset and re-arm sequence.
+- Switch every rate pair, repeat or interrupt commands, verify owner and epoch isolation.
+- Effort M · Depends on Supervisor.
+- Open at baseline.
+
+### B08
+
+**P1 · Endpoint · Playback reorders four device samples**
+
+Confirmed limitation at [playout.v L17](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/a8a760f31d58fa4fc52d79d57e768100fdf1a9ef3ec54454872bae06faedf435/fpga/rtl/ethernet/playout.v#L17). Only tags zero through three ahead of cursor are admissible. A PC cannot use that as a deep jitter buffer. Late packets cause zero output.
+
+- Separate host scheduling from device playout, test deeper admission and pacing.
+- Sweep queue depth, loss, reordering and positive and negative clock drift.
+- Effort L · Depends on Host peer, BRAM.
+- Open at baseline.
+
+### B09
+
+**P1 · Management · One management frame up to 256 bytes**
+
+Confirmed limitation at [mac_tx.v L20](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/a8a760f31d58fa4fc52d79d57e768100fdf1a9ef3ec54454872bae06faedf435/fpga/rtl/ethernet/mac_tx.v#L20). The MAC reserves audio time. Longer or concurrent management frames are discarded or refused. Linux handoff, neighbor resolution and update transport remain external.
+
+- Define admission, backpressure and a bounded transport, then stress management bursts.
+- Check both directions under full audio, long frames and blocked consumers.
+- Effort M · Depends on Linux bus, MAC.
+- Open at baseline.
+
+### B11
+
+**P1 · Link topology · Supervisor must authorize unique logical slots and leases**
+
+Confirmed limitation at [system_group.v L43](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/a8a760f31d58fa4fc52d79d57e768100fdf1a9ef3ec54454872bae06faedf435/fpga/rtl/betty_link/management/system_group.v#L43). Hardware checks neighbor IDs. Slot and output ownership are supplied independently. OR combining branches requires distinct or identical contributions.
+
+- Reject conflicting claims and stale epochs, withdraw on unsafe topology.
+- Exercise duplicate IDs, slot conflict, mid-chain removal, reconnect and grants at every position.
+- Effort M · Depends on Discovery service, link adapter.
+- Open at baseline.
+
+### B12
+
+**P1 · Computer I/O · Synchronous byte and serial interfaces end before the connectors**
+
+Missing implementation at [betty_system.v L61](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/a8a760f31d58fa4fc52d79d57e768100fdf1a9ef3ec54454872bae06faedf435/fpga/rtl/top/betty_system.v#L61). No RGMII, MDIO, PHY driver, UAC2 controller firmware or host soundcard driver is present. PC service is a synchronous input.
+
+- Derive interfaces, buffer limits and device ownership before component selection.
+- Use physical traffic and USB traces, clock offsets and real DAWs for qualification.
+- Effort L · Depends on PHY, MCU, host.
+- Open at baseline.
+
+### B13
+
+**P1 · Scheduling · Heaviest workloads have separate fixtures**
+
+Missing validation at [system_mixer.v L50](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/a8a760f31d58fa4fc52d79d57e768100fdf1a9ef3ec54454872bae06faedf435/fpga/rtl/mixer/system_mixer.v#L50). The 616-cycle peak combines two route passes with active serial and Ethernet. A separate fixture covers two linked systems. Combined worst-case margin is unknown.
+
+- Add observability and a full-load system stress test including concurrent writes and faults.
+- Measure processing high-water mark and verify every emitted sample or diagnosed loss.
+- Effort L · Depends on Full top, independent oracle.
+- Open at baseline.
+
+### B14
+
+**P2 · Precision · Low frequency high-Q error at 192 kHz**
+
+Confirmed limitation at [strip_eq.v L30](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/a8a760f31d58fa4fc52d79d57e768100fdf1a9ef3ec54454872bae06faedf435/fpga/rtl/dsp/filters/strip_eq.v#L30). A narrow 23.1 Hz cut produced 0.13107 dB worst grid error at the feasibility rate. A stable pole pair alone does not guarantee fidelity.
+
+- Verify quantized poles and response, bound the permitted profile and measure live edits.
+- Compare floating, fixed and HDL, check long tails, clipping and impulse behavior.
+- Effort M · Depends on EQ compiler.
+- Open at baseline.
+
+### B15
+
+**P2 · Dynamics · Several detectors share one attenuation envelope**
+
+Confirmed limitation at [linked_dynamics.v L156](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/a8a760f31d58fa4fc52d79d57e768100fdf1a9ef3ec54454872bae06faedf435/fpga/rtl/dsp/dynamics/linked_dynamics.v#L156). Gate, dual curves and de-esser share timing. RMS AGC and peak ALC select a mode. The key input is tied low. The ceiling only limits processed samples.
+
+- Measure combined transfer and time constants, prohibit unavailable controls.
+- Sweep rate, level and attack, release and hold. Test silence, transients and bypass.
+- Effort M · Depends on Control model.
+- Open at baseline.
+
+### B16
+
+**P2 · Metering · Only Main L has an integrated peak and RMS display**
+
+Missing implementation at [system_mixer.v L74](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/a8a760f31d58fa4fc52d79d57e768100fdf1a9ef3ec54454872bae06faedf435/fpga/rtl/mixer/system_mixer.v#L74). The strip exposes applied gain. There is no complete per-stage meter bank, and FIFO faults are sticky bits. Operators cannot localize overloads.
+
+- Measure independent stages with decimated readout and add fault counters.
+- Compare known amplitudes, negative full scale, clipping and reset under load.
+- Effort M · Depends on Mixer readout, control budget.
+- Open at baseline.
+
+### B17
+
+**P2 · Memory · Optional history guard is separate from the live datapath**
+
+Missing validation at [history_guard.v L4](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/a8a760f31d58fa4fc52d79d57e768100fdf1a9ef3ec54454872bae06faedf435/fpga/rtl/memory/history_guard.v#L4). A tagged fallback test exists. It does not include a DDR PHY, arbitration, refresh or concurrent bursts.
+
+- Model latency, capacity and contention before sizing a controller.
+- Inject failed initialization, stale replies, refresh, read errors and timeouts.
+- Effort M · Depends on Effects profiles, MIG.
+- Open at baseline.
+
+### B18
+
+**P2 · Coverage · Validation index stops at Phase 6**
+
+Documentation inconsistency at [FPGA-VALIDATION-REPORT.md L3](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/a8a760f31d58fa4fc52d79d57e768100fdf1a9ef3ec54454872bae06faedf435/fpga/docs/FPGA-VALIDATION-REPORT.md#L3). The repository also contains mono, group, role and full-system results. Counting the old stereo test as a production strip would misstate capability.
+
+- Publish a source-indexed dashboard and separate evidence layers.
+- Reproduce the regression, cross-check manifests and review evidence against each claim.
+- Effort S · Depends on Revision hashes.
+- Open at baseline.
+
+### B19
+
+**P3 · Effects · No optional insert engine at the integrated top**
+
+Future improvement at [system_mixer.v L50](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/a8a760f31d58fa4fc52d79d57e768100fdf1a9ef3ec54454872bae06faedf435/fpga/rtl/mixer/system_mixer.v#L50). Returning optional signals consumes stream IDs, routes, arithmetic and storage. Static capacity alone does not demonstrate real-time operation.
+
+- Measure isolated effects and admit combinations against explicit limits.
+- Compare quality, bandwidth, delay and overcommit rejection for each rate.
+- Effort L · Depends on Mandatory gate.
+- Open at baseline.
+
+### B20
+
+**P3 · Portability · Vendor and ASIC signoff boundaries need definition**
+
+Future improvement at [frame_fifo.v L4](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/a8a760f31d58fa4fc52d79d57e768100fdf1a9ef3ec54454872bae06faedf435/fpga/rtl/synchronization/frame_fifo.v#L4). Generic RTL contains FPGA placement hints and inferred memories. Device-fit results cannot predict standard-cell layout.
+
+- Inventory licenses, perform generic synthesis and isolate technology wrappers.
+- Review inferred state, memory contracts and future library and timing requirements.
+- Effort M · Depends on IP review, technology libraries.
+- Open at baseline.

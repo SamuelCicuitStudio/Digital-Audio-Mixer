@@ -2,11 +2,13 @@
 
 [Overview](../../README.md) · [Handbook](../README.md) · [Roadmap](../ROADMAP.md) · [Development log](SESSION-LOG.md)
 
-**14 December 2026 · [S027E](SESSION-LOG.md#s027e) · Dynamic FLEX direction**
+**14 December 2026 · [S027F](SESSION-LOG.md#s027f) · FPGA audit baseline**
 
 [![BETTY with one Wi-Fi connection and fixed Main outputs](../../mechanical/fit-view.png)](../../mechanical/README.md)
 
 ## Current engineering milestone
+
+[Engineering audit](../../fpga/docs/FPGA-ENGINEERING-AUDIT.md) · [Prioritized issues](../../fpga/docs/FPGA-CONCERNS-TRACKER.md). The fresh baseline passed 29 benches. An additional interrupted-load test exposed stale audio and acceptance of an incomplete route map.
 
 [Phase 6 · Computer Ethernet audio](../../fpga/docs/PHASE-6-RESULTS.md). Two HDL simulators verified 72-channel duplex traffic and management at three rates. A Python UDP peer ran on local loopback.
 

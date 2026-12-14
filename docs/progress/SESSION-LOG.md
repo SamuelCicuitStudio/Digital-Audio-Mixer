@@ -357,3 +357,11 @@ Verified the full digital top changing 09 to input, 02 to output, then every FLE
 Compared [all 29 benches](../../fpga/reports/implementation/S028-regression.json) in Icarus and ISim, including twelve mono strips and the two-box return path. The new direction bench ran as a separate additional test in each simulator. Translation completed without errors. The high-fanout reset/control global buffer warning requires review.
 
 **Next** — Check actual placement, routing and static timing in ISE.
+
+## S027F
+
+**14 December 2026 — FPGA audit baseline**
+
+Verified the integrated implementation inputs and repeated all 29 existing Icarus benches on a8a760f. The recorded dual-engine evidence matched, including 11 queue and timing traces. Added an [elaborated inventory](../../fpga/reports/audit/baseline-structure.json) and [prioritized audit](../../fpga/docs/FPGA-ENGINEERING-AUDIT.md). An additional test reproduced a stale source during interrupted loading and an invalid initial scene. The licensed ISE implementation continues on its original input set.
+
+**Next** — Recheck disappearing sources and FLEX transitions before running the revised integrated design.
