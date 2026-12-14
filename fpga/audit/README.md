@@ -73,3 +73,15 @@ python3 audit/costs.py reports/audit/baseline-structure.json reports/audit/guard
 ```
 
 The timing reader also accepts the original `betty_strip` implementation directory. It requires completed routing and a TRCE report. If PAR returned a timing error after completing all routes, run `trce -v 10 -u 10 routed.ncd design.pcf -o timing.twr` in that directory and retain the failure in the review. Never substitute a synthesis estimate for placed timing.
+
+## Equalizer range and updates
+
+```sh
+python3 audit/stability.py build/stability.json
+python3 audit/edits.py build/edits
+bash audit/edits.sh build/edits
+python3 audit/edits.py build/edits build/edits.json
+python3 -m unittest discover -s tests/regression
+```
+
+Read [the update test](../docs/MONO-INPUTS.md#live-edit-limits) before interpreting the outcome. It deliberately exercises an uncontrolled state transfer. It requires that the limiter activate in the abrupt case and stay idle in the two controlled cases.

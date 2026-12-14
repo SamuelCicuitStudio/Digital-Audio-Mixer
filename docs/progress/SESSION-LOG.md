@@ -403,3 +403,7 @@ The [integrated NETWORK profile](../../fpga/docs/FPGA-INTERFACES.md#computer-aud
 ## S027M
 
 14 December 2026 · [Final MAP counts for the original integration](../../fpga/docs/FPGA-RESOURCE-BUDGET.md#integrated-placement-before-the-audit-repairs) reveal 75.10% slice occupancy. A second Yosys synthesis measures changes after the FLEX UI guard, metering and network queue work. [Isolated timing recheck](../../fpga/docs/FPGA-VALIDATION-REPORT.md#historical-timing-recheck) keeps the old strip numbers separate.
+
+## S027N
+
+14 December 2026 · [Verilog transition tests](../../fpga/docs/MONO-INPUTS.md#live-edit-limits) reproduced a large internal peak when switching EQ settings abruptly. Added a control planner for incremental steps and faded replacement. [Precision checks](../../fpga/docs/FIXED-POINT-STRATEGY.md#coherent-sums-and-stability) include accumulator bounds, pole locations and residual tails. All 37 Python regression tests passed.

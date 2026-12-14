@@ -1,0 +1,97 @@
+{
+  "scope": "Verilator mono strip, logical sample events. One active bell, 17.49 kHz sine at 0.06 FS. Output rail counts include either PCM rail. Peak from post-EQ tap. No analog or listening result.",
+  "version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+  "sha256": {
+    "audit/edits.v": "ce532128db498fb8bdaca15c4c272fad0b439d0037f9c4d4d383434138f87488",
+    "audit/edits.py": "5b3596fdee5436e69ea3b5515c8c4f5555e99ddff16272b23bc496a9d8d4aa8a",
+    "rtl/dsp/arithmetic/round_sat.v": "d99a8812e7662f06b90f71e6d1adf960be3e07fd71f0b747192753f0612a4e9a",
+    "rtl/dsp/analysis/peak_rms.v": "586665a26d52b05d3fa9d5db0279079c7a7d189979c2c97835710deeb9d9a7ec",
+    "rtl/dsp/filters/filter_dot.v": "d676ef64e3c31c711da84a8b1b03c6c0fa31225356708bebafcd9bc20707e5b4",
+    "rtl/dsp/filters/strip_eq.v": "72c85fbc9e9061b5256d0daa296667fd602dd73cdd38b06dd8410f535117e4f6",
+    "rtl/dsp/dynamics/strip_bank.v": "516e2761301df7268391e56626be03adc0f31ecb4b05c20a6ba4391394580a11",
+    "rtl/dsp/dynamics/linked_dynamics.v": "2116b744a26f795c8315174b953b5ce45f91253099e48166d75bda7d65578f17",
+    "rtl/dsp/dynamics/strip_output.v": "8e0a1eb7d70275518c59dbb1be29502fbc3de73cd33d888f49d91700e82af7ae",
+    "rtl/top/betty_strip.v": "9ba742e45226ff21894de7cbcdfb5e0282698ddf740f33da76ab56625f2c3a18"
+  },
+  "vectors_sha256": "a4621a92979e738a5795a94a228f4490c9777d2140b766e496597827236f4fd3",
+  "rates": {
+    "48000": {
+      "unbounded_live": {
+        "commits": 1,
+        "peak_fs": 3.866362,
+        "output_rail_samples": 0,
+        "limited": 951,
+        "peak_pcm": 8388607,
+        "samples": 1444
+      },
+      "reset_with_fade": {
+        "commits": 1,
+        "peak_fs": 0.0866054,
+        "output_rail_samples": 0,
+        "limited": 0,
+        "peak_pcm": 635687,
+        "samples": 1444
+      },
+      "bounded_live": {
+        "commits": 230,
+        "peak_fs": 0.1281042,
+        "output_rail_samples": 0,
+        "limited": 0,
+        "peak_pcm": 1074616,
+        "samples": 2360
+      }
+    },
+    "96000": {
+      "unbounded_live": {
+        "commits": 1,
+        "peak_fs": 6.3463166,
+        "output_rail_samples": 0,
+        "limited": 1907,
+        "peak_pcm": 8388606,
+        "samples": 2884
+      },
+      "reset_with_fade": {
+        "commits": 1,
+        "peak_fs": 0.1559886,
+        "output_rail_samples": 0,
+        "limited": 0,
+        "peak_pcm": 1180355,
+        "samples": 2884
+      },
+      "bounded_live": {
+        "commits": 230,
+        "peak_fs": 0.1854857,
+        "output_rail_samples": 0,
+        "limited": 0,
+        "peak_pcm": 1555967,
+        "samples": 3800
+      }
+    },
+    "192000": {
+      "unbounded_live": {
+        "commits": 1,
+        "peak_fs": 14.9629258,
+        "output_rail_samples": 1,
+        "limited": 3831,
+        "peak_pcm": 8388607,
+        "samples": 5764
+      },
+      "reset_with_fade": {
+        "commits": 1,
+        "peak_fs": 0.1754661,
+        "output_rail_samples": 0,
+        "limited": 0,
+        "peak_pcm": 1283860,
+        "samples": 5764
+      },
+      "bounded_live": {
+        "commits": 230,
+        "peak_fs": 0.2261204,
+        "output_rail_samples": 0,
+        "limited": 0,
+        "peak_pcm": 1896835,
+        "samples": 6680
+      }
+    }
+  }
+}

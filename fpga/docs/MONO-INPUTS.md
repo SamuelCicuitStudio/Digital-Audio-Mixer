@@ -74,3 +74,17 @@ Run `python fpga/scripts/eq_sweep.py` and `python fpga/tests/vectors/mono.py` fr
 | 192 kHz | 0.13107 dB | 0.00408 dB | 0.138 |
 
 Figures are rounded up. The coefficient compiler corrects pole angle and numerator cancellation near DC. The remaining worst case at 192 kHz is a very narrow cut at 23.10 Hz with Q 12 and −15 dB gain, measured just off centre. It exceeds a 0.05 dB comparison target. Keep this optional corner under review. These figures describe the digital model and the listed sample points. They do not bound arbitrary cascades, update transients or analog performance.
+
+## Live edit limits
+
+A [Verilog comparison](../reports/audio_quality/edits.json) changes a single bell from 18 kHz, +15 dB and Q 12 to 24 Hz, −15 dB and Q 0.4. The signal is a 17.49 kHz sine at just 0.06 of full scale. Both endpoints pass the static pole test. Carrying the first filter's state directly into the second can cause severe overshoot.
+
+| Rate | Instant replacement, post-EQ peak / FS | Limited samples | Fade, clear and restore peak / FS | Incremental peak / FS |
+| --- | ---: | ---: | ---: | ---: |
+| 48 kHz | 3.8664 | 951 | 0.0866 | 0.1281 |
+| 96 kHz | 6.3463 | 1,907 | 0.1560 | 0.1855 |
+| 192 kHz | 14.9629 | 3,831 | 0.1755 | 0.2261 |
+
+These are **internal** peaks. The post-dynamics PCM output is limited. Neither controlled transition triggered the limiter in these nine runs. The [test](../audit/edits.v) advances by logical samples and includes configuration cycles between events. It does not demonstrate simultaneous writes across twelve independent automation streams.
+
+The [control planner](../reference_models/eq_update.py) defaults to `0x0800` with a 32-sample fade down, state clear and 32-sample restore. It permits `0x0801` for a drag of one existing point with unchanged rate and surrounding controls. It compiles the entire motion before returning any writes. This test takes 230 steps with a minimum of four samples between commits. Send at most one outstanding bank transaction. Wait for hardware acceptance and completion, then update the known state. On a lost acknowledgement or changed rate use a muted reload. Do not expose arbitrary direct live uploads. The test shows a failure mechanism and two bounded cases. Listening tests and worst-case cascaded edits remain open.

@@ -2,11 +2,13 @@
 
 [Overview](../../README.md) · [Handbook](../README.md) · [Roadmap](../ROADMAP.md) · [Development log](SESSION-LOG.md)
 
-**14 December 2026 · [S027M](SESSION-LOG.md#s027m) · Placement and subsystem resource review**
+**14 December 2026 · [S027N](SESSION-LOG.md#s027n) · Live EQ transitions**
 
 [![BETTY with one Wi-Fi connection and fixed Main outputs](../../mechanical/fit-view.png)](../../mechanical/README.md)
 
 ## Current engineering milestone
+
+[EQ changes](../../fpga/docs/MONO-INPUTS.md#live-edit-limits) now have a tested control planner for small moves and preset replacement.
 
 [ISE MAP](../../fpga/docs/FPGA-RESOURCE-BUDGET.md#integrated-placement-before-the-audit-repairs) occupied 75.10% of the slices in the baseline. The guarded revision also has an independent synthesis comparison.
 

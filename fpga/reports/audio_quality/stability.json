@@ -1,0 +1,400 @@
+{
+  "scope": "Integer filter model and static Jury checks. The additional shapes and near-Nyquist frequencies exercise the coefficient compiler beyond the eight-bell UI. Editing measurements are signal-dependent and include natural waveform motion.",
+  "coherent_bound": {
+    "12": {
+      "unity_peak": 12,
+      "max_gain_peak": 48,
+      "pcm_minimum_signed_bits_with_42_fraction": 49,
+      "internal_minimum_signed_bits_with_42_fraction": 53
+    },
+    "72": {
+      "unity_peak": 72,
+      "max_gain_peak": 288,
+      "pcm_minimum_signed_bits_with_42_fraction": 52,
+      "internal_minimum_signed_bits_with_42_fraction": 56
+    },
+    "73": {
+      "unity_peak": 73,
+      "max_gain_peak": 292,
+      "pcm_minimum_signed_bits_with_42_fraction": 52,
+      "internal_minimum_signed_bits_with_42_fraction": 56
+    },
+    "86": {
+      "unity_peak": 86,
+      "max_gain_peak": 344,
+      "pcm_minimum_signed_bits_with_42_fraction": 52,
+      "internal_minimum_signed_bits_with_42_fraction": 56
+    },
+    "180": {
+      "unity_peak": 180,
+      "max_gain_peak": 720,
+      "pcm_minimum_signed_bits_with_42_fraction": 53,
+      "internal_minimum_signed_bits_with_42_fraction": 57
+    },
+    "192": {
+      "unity_peak": 192,
+      "max_gain_peak": 768,
+      "pcm_minimum_signed_bits_with_42_fraction": 53,
+      "internal_minimum_signed_bits_with_42_fraction": 57
+    },
+    "1023": {
+      "unity_peak": 1023,
+      "max_gain_peak": 4092,
+      "pcm_minimum_signed_bits_with_42_fraction": 55,
+      "internal_minimum_signed_bits_with_42_fraction": 59
+    }
+  },
+  "rates": {
+    "48000": {
+      "grid": {
+        "dc": {
+          "accepted": 13,
+          "rejected_outside_q3_29": 0,
+          "max_radius": 0.9986918587238,
+          "nearest_jury_boundary_codes": 702303,
+          "largest_radius_at_hz_q_db": [
+            10,
+            0.70710678,
+            0
+          ]
+        },
+        "highpass": {
+          "accepted": 13,
+          "rejected_outside_q3_29": 0,
+          "max_radius": 0.9995558104227,
+          "nearest_jury_boundary_codes": 212,
+          "largest_radius_at_hz_q_db": [
+            23995.2,
+            0.70710678,
+            0
+          ]
+        },
+        "lowpass": {
+          "accepted": 13,
+          "rejected_outside_q3_29": 0,
+          "max_radius": 0.9995558104227,
+          "nearest_jury_boundary_codes": 212,
+          "largest_radius_at_hz_q_db": [
+            23995.2,
+            0.70710678,
+            0
+          ]
+        },
+        "peaking": {
+          "accepted": 325,
+          "rejected_outside_q3_29": 0,
+          "max_radius": 0.9999889600413,
+          "nearest_jury_boundary_codes": 211,
+          "largest_radius_at_hz_q_db": [
+            23995.2,
+            12,
+            15
+          ]
+        },
+        "lowshelf": {
+          "accepted": 281,
+          "rejected_outside_q3_29": 44,
+          "max_radius": 0.9999829994932,
+          "nearest_jury_boundary_codes": 89,
+          "largest_radius_at_hz_q_db": [
+            23995.2,
+            12,
+            -15
+          ]
+        },
+        "highshelf": {
+          "accepted": 261,
+          "rejected_outside_q3_29": 64,
+          "max_radius": 0.9999829994932,
+          "nearest_jury_boundary_codes": 89,
+          "largest_radius_at_hz_q_db": [
+            23995.2,
+            12,
+            15
+          ]
+        },
+        "notch": {
+          "accepted": 65,
+          "rejected_outside_q3_29": 0,
+          "max_radius": 0.9999738201797,
+          "nearest_jury_boundary_codes": 212,
+          "largest_radius_at_hz_q_db": [
+            23995.2,
+            12,
+            0
+          ]
+        },
+        "bandpass": {
+          "accepted": 65,
+          "rejected_outside_q3_29": 0,
+          "max_radius": 0.9999738201797,
+          "nearest_jury_boundary_codes": 212,
+          "largest_radius_at_hz_q_db": [
+            23995.2,
+            12,
+            0
+          ]
+        },
+        "allpass": {
+          "accepted": 65,
+          "rejected_outside_q3_29": 0,
+          "max_radius": 0.9999738201797,
+          "nearest_jury_boundary_codes": 212,
+          "largest_radius_at_hz_q_db": [
+            23995.2,
+            12,
+            0
+          ]
+        }
+      },
+      "abrupt": {
+        "commits": 1,
+        "peak_fs": 3.866358,
+        "largest_adjacent_change_fs": 0.1802132,
+        "internal_saturations": 0,
+        "last_1024_peak_q5_27_codes": 2096
+      },
+      "incremental": {
+        "commits": 230,
+        "peak_fs": 0.1281042,
+        "largest_adjacent_change_fs": 0.2238199,
+        "internal_saturations": 0,
+        "last_1024_peak_q5_27_codes": 0
+      }
+    },
+    "96000": {
+      "grid": {
+        "dc": {
+          "accepted": 13,
+          "rejected_outside_q3_29": 0,
+          "max_radius": 0.999345716089,
+          "nearest_jury_boundary_codes": 351266,
+          "largest_radius_at_hz_q_db": [
+            10,
+            0.70710678,
+            0
+          ]
+        },
+        "highpass": {
+          "accepted": 13,
+          "rejected_outside_q3_29": 0,
+          "max_radius": 0.9995558104227,
+          "nearest_jury_boundary_codes": 212,
+          "largest_radius_at_hz_q_db": [
+            47990.4,
+            0.70710678,
+            0
+          ]
+        },
+        "lowpass": {
+          "accepted": 13,
+          "rejected_outside_q3_29": 0,
+          "max_radius": 0.9995558104227,
+          "nearest_jury_boundary_codes": 212,
+          "largest_radius_at_hz_q_db": [
+            47990.4,
+            0.70710678,
+            0
+          ]
+        },
+        "peaking": {
+          "accepted": 325,
+          "rejected_outside_q3_29": 0,
+          "max_radius": 0.9999889600413,
+          "nearest_jury_boundary_codes": 211,
+          "largest_radius_at_hz_q_db": [
+            47990.4,
+            12,
+            15
+          ]
+        },
+        "lowshelf": {
+          "accepted": 296,
+          "rejected_outside_q3_29": 29,
+          "max_radius": 0.9999829994932,
+          "nearest_jury_boundary_codes": 89,
+          "largest_radius_at_hz_q_db": [
+            47990.4,
+            12,
+            -15
+          ]
+        },
+        "highshelf": {
+          "accepted": 255,
+          "rejected_outside_q3_29": 70,
+          "max_radius": 0.9999829994932,
+          "nearest_jury_boundary_codes": 89,
+          "largest_radius_at_hz_q_db": [
+            47990.4,
+            12,
+            15
+          ]
+        },
+        "notch": {
+          "accepted": 65,
+          "rejected_outside_q3_29": 0,
+          "max_radius": 0.9999738201797,
+          "nearest_jury_boundary_codes": 212,
+          "largest_radius_at_hz_q_db": [
+            47990.4,
+            12,
+            0
+          ]
+        },
+        "bandpass": {
+          "accepted": 65,
+          "rejected_outside_q3_29": 0,
+          "max_radius": 0.9999738201797,
+          "nearest_jury_boundary_codes": 212,
+          "largest_radius_at_hz_q_db": [
+            47990.4,
+            12,
+            0
+          ]
+        },
+        "allpass": {
+          "accepted": 65,
+          "rejected_outside_q3_29": 0,
+          "max_radius": 0.9999738201797,
+          "nearest_jury_boundary_codes": 212,
+          "largest_radius_at_hz_q_db": [
+            47990.4,
+            12,
+            0
+          ]
+        }
+      },
+      "abrupt": {
+        "commits": 1,
+        "peak_fs": 6.3463142,
+        "largest_adjacent_change_fs": 0.1275294,
+        "internal_saturations": 0,
+        "last_1024_peak_q5_27_codes": 2562
+      },
+      "incremental": {
+        "commits": 230,
+        "peak_fs": 0.1854857,
+        "largest_adjacent_change_fs": 0.1869911,
+        "internal_saturations": 0,
+        "last_1024_peak_q5_27_codes": 0
+      }
+    },
+    "192000": {
+      "grid": {
+        "dc": {
+          "accepted": 13,
+          "rejected_outside_q3_29": 0,
+          "max_radius": 0.9996728040278,
+          "nearest_jury_boundary_codes": 175662,
+          "largest_radius_at_hz_q_db": [
+            10,
+            0.70710678,
+            0
+          ]
+        },
+        "highpass": {
+          "accepted": 13,
+          "rejected_outside_q3_29": 0,
+          "max_radius": 0.9997686261863,
+          "nearest_jury_boundary_codes": 57,
+          "largest_radius_at_hz_q_db": [
+            10,
+            0.70710678,
+            0
+          ]
+        },
+        "lowpass": {
+          "accepted": 13,
+          "rejected_outside_q3_29": 0,
+          "max_radius": 0.9997686261863,
+          "nearest_jury_boundary_codes": 57,
+          "largest_radius_at_hz_q_db": [
+            10,
+            0.70710678,
+            0
+          ]
+        },
+        "peaking": {
+          "accepted": 325,
+          "rejected_outside_q3_29": 0,
+          "max_radius": 0.9999942499979,
+          "nearest_jury_boundary_codes": 57,
+          "largest_radius_at_hz_q_db": [
+            10,
+            12,
+            15
+          ]
+        },
+        "lowshelf": {
+          "accepted": 296,
+          "rejected_outside_q3_29": 29,
+          "max_radius": 0.9999911458771,
+          "nearest_jury_boundary_codes": 24,
+          "largest_radius_at_hz_q_db": [
+            10,
+            12,
+            15
+          ]
+        },
+        "highshelf": {
+          "accepted": 237,
+          "rejected_outside_q3_29": 88,
+          "max_radius": 0.9999911458771,
+          "nearest_jury_boundary_codes": 24,
+          "largest_radius_at_hz_q_db": [
+            10,
+            12,
+            -15
+          ]
+        },
+        "notch": {
+          "accepted": 65,
+          "rejected_outside_q3_29": 0,
+          "max_radius": 0.9999863644132,
+          "nearest_jury_boundary_codes": 57,
+          "largest_radius_at_hz_q_db": [
+            10,
+            12,
+            0
+          ]
+        },
+        "bandpass": {
+          "accepted": 65,
+          "rejected_outside_q3_29": 0,
+          "max_radius": 0.9999863644132,
+          "nearest_jury_boundary_codes": 57,
+          "largest_radius_at_hz_q_db": [
+            10,
+            12,
+            0
+          ]
+        },
+        "allpass": {
+          "accepted": 65,
+          "rejected_outside_q3_29": 0,
+          "max_radius": 0.9999863644132,
+          "nearest_jury_boundary_codes": 57,
+          "largest_radius_at_hz_q_db": [
+            10,
+            12,
+            0
+          ]
+        }
+      },
+      "abrupt": {
+        "commits": 1,
+        "peak_fs": 14.9629247,
+        "largest_adjacent_change_fs": 0.1079857,
+        "internal_saturations": 0,
+        "last_1024_peak_q5_27_codes": 5388
+      },
+      "incremental": {
+        "commits": 230,
+        "peak_fs": 0.2261204,
+        "largest_adjacent_change_fs": 0.1106466,
+        "internal_saturations": 0,
+        "last_1024_peak_q5_27_codes": 12
+      }
+    }
+  }
+}

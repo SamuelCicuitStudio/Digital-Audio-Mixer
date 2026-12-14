@@ -278,3 +278,14 @@ Confirmed defect at the [original MAC guard](https://github.com/SamuelCicuitStud
 - Re-run with a 256-byte first frame followed by eight minimum bodies at each rate and check exact launch, progress and counts.
 - Effort S · Depends on the BP1 packet cost and core frequency.
 - Resolved · [Priority test](../simulation/unit/tb_priority.v) delivered 36 audio and 26 management frames with one diagnosed rejection in [Icarus](../reports/audit/network.json). Fixed bounds require requalification for any new format or clock.
+
+### B22
+
+**P1 · Live EQ updates · Stable presets can create a large transient**
+
+Confirmed limitation at the [retained-state swap](../rtl/dsp/dynamics/strip_bank.v#L101). In [Verilator](../reports/audio_quality/edits.json), an immediate large coefficient jump drove a 0.06 FS signal to 14.96 FS internally at 192 kHz and engaged output limiting. The register checks validate the destination poles and cannot infer the previous filter energy.
+
+- Use the [control planner](../reference_models/eq_update.py) for small, serialized gestures. Clear state under fade for preset changes and recover a known active bank after a failed transaction.
+- Validate coefficient range, retained histories, peak levels and limiter activity on cascades with asynchronous control and program material.
+- Effort M · Depends on controller integration and listening tests.
+- Confirmed limitation · [Three-rate tests](MONO-INPUTS.md#live-edit-limits) show both mitigations in isolation. Direct low-level writes are still possible.
