@@ -399,3 +399,7 @@ The [integrated NETWORK profile](../../fpga/docs/FPGA-INTERFACES.md#computer-aud
 ## S027L
 
 14 December 2026 · [Optional storage](../../fpga/docs/MEMORY-ARCHITECTURE.md#optional-storage-experiment) covers 16,384 bursts and separates mandatory mixing from effects. [Package inventory](../../fpga/reports/audit/mig-catalog.json) confirms the six populated bank groups in the installed MIG catalog. No generated controller or component selection.
+
+## S027M
+
+14 December 2026 · [Final MAP counts for the original integration](../../fpga/docs/FPGA-RESOURCE-BUDGET.md#integrated-placement-before-the-audit-repairs) reveal 75.10% slice occupancy. A second Yosys synthesis measures changes after the FLEX UI guard, metering and network queue work. [Isolated timing recheck](../../fpga/docs/FPGA-VALIDATION-REPORT.md#historical-timing-recheck) keeps the old strip numbers separate.

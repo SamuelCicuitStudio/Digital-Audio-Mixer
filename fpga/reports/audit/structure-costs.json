@@ -1,0 +1,172 @@
+{
+  "baseline": {
+    "Input processing": {
+      "CARRY": 3096,
+      "DSP48": 204,
+      "FD": 33684,
+      "INV": 4452,
+      "LUT": 36276,
+      "instances": 72,
+      "MUX": 1344,
+      "RAMB18": 12,
+      "RAM": 612,
+      "SRL": 12
+    },
+    "Observers": {
+      "CARRY": 546,
+      "DSP48": 39,
+      "FD": 4890,
+      "INV": 429,
+      "LUT": 4798,
+      "SRL": 364,
+      "instances": 13
+    },
+    "LINK": {
+      "CARRY": 235,
+      "FD": 20892,
+      "LUT": 36256,
+      "MUX": 9213,
+      "instances": 14,
+      "INV": 170,
+      "RAM": 1300
+    },
+    "NETWORK": {
+      "CARRY": 191,
+      "FD": 14151,
+      "INV": 59,
+      "LUT": 8160,
+      "instances": 5,
+      "MUX": 362,
+      "RAM": 323,
+      "SRL": 16
+    },
+    "Serial bridges": {
+      "CARRY": 54,
+      "FD": 2908,
+      "INV": 9,
+      "LUT": 2485,
+      "instances": 20,
+      "MUX": 24,
+      "RAM": 256,
+      "SRL": 32
+    },
+    "Mix and control": {
+      "CARRY": 135,
+      "FD": 8273,
+      "INV": 51,
+      "LUT": 10534,
+      "MUX": 545,
+      "instances": 5,
+      "DSP48": 7,
+      "RAM": 34,
+      "RAMB18": 4,
+      "SRL": 7
+    },
+    "Shared definitions": {
+      "LUT": 3687,
+      "MUX": 66,
+      "instances": 73,
+      "CARRY": 822,
+      "INV": 89
+    },
+    "Total": {
+      "CARRY": 5079,
+      "DSP48": 250,
+      "FD": 84798,
+      "INV": 5259,
+      "LUT": 102196,
+      "instances": 202,
+      "MUX": 11554,
+      "RAMB18": 16,
+      "RAM": 2525,
+      "SRL": 431
+    }
+  },
+  "guarded": {
+    "Input processing": {
+      "CARRY": 3096,
+      "DSP48": 204,
+      "FD": 33912,
+      "INV": 4452,
+      "LUT": 36504,
+      "instances": 72,
+      "MUX": 1344,
+      "RAMB18": 12,
+      "RAM": 612,
+      "SRL": 12
+    },
+    "Observers": {
+      "CARRY": 580,
+      "DSP48": 41,
+      "FD": 6484,
+      "INV": 457,
+      "LUT": 6250,
+      "MUX": 1,
+      "RAM": 129,
+      "instances": 14,
+      "SRL": 364
+    },
+    "LINK": {
+      "CARRY": 235,
+      "FD": 20892,
+      "LUT": 36251,
+      "MUX": 9214,
+      "instances": 14,
+      "INV": 170,
+      "RAM": 1300
+    },
+    "NETWORK": {
+      "CARRY": 209,
+      "FD": 12755,
+      "INV": 63,
+      "LUT": 9172,
+      "MUX": 430,
+      "instances": 5,
+      "RAM": 112,
+      "SRL": 16,
+      "RAMB36": 24
+    },
+    "Serial bridges": {
+      "CARRY": 54,
+      "FD": 2908,
+      "INV": 9,
+      "LUT": 2485,
+      "instances": 20,
+      "MUX": 24,
+      "RAM": 256,
+      "SRL": 32
+    },
+    "Mix and control": {
+      "CARRY": 167,
+      "DSP48": 19,
+      "FD": 8428,
+      "INV": 62,
+      "LUT": 12228,
+      "MUX": 913,
+      "instances": 6,
+      "RAM": 34,
+      "RAMB18": 4,
+      "SRL": 7
+    },
+    "Shared definitions": {
+      "LUT": 3687,
+      "MUX": 66,
+      "instances": 73,
+      "CARRY": 822,
+      "INV": 89
+    },
+    "Total": {
+      "CARRY": 5163,
+      "DSP48": 264,
+      "FD": 85379,
+      "INV": 5302,
+      "LUT": 106577,
+      "instances": 204,
+      "MUX": 11992,
+      "RAMB18": 16,
+      "RAM": 2443,
+      "SRL": 431,
+      "RAMB36": 24
+    }
+  }
+}

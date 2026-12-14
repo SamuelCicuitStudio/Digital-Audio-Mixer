@@ -45,3 +45,40 @@ The [XST review](../reports/implementation/S027D-xst.json) covers `betty_system`
 Pre-route timing was estimated at 6.470 ns on a dynamics path. Only the placed and routed report establishes actual internal slack. XST reported zero errors and 4,009 warnings. Most concern trimmed or unconnected nodes and constant inputs. Review truncation in gain interpolation, bounded counters, unused test signals and the KEEP conflict in reset release before board implementation. Check reset synchronizer placement on the final netlist.
 
 To reproduce this estimate after running the system target, use `python fpga/scripts/synthesis_review.py fpga/build/system.XXXXXX fpga/build/xst-summary.json` from the root. Match the source hashes to the synthesis inputs. This exporter checks the project list and reports all warning categories separately from routing.
+
+## Integrated placement before the audit repairs
+
+The [completed ISE MAP](../reports/audit/baseline-map.json) is tied to the 32 inputs of the `a8a760f` implementation. It includes physical packing changes made after the initial mapping estimate. [AMD DS180 tables 4 and 5](https://docs.amd.com/api/khub/documents/2LByHkO~nSZXcei2D55fTg/content#page=3) and the installed part report agree on die and package capacities.
+
+| Resource | Used | Available | Used % |
+| --- | ---: | ---: | ---: |
+| LUTs | 84,404 | 134,600 | 62.71 |
+| Occupied slices | 25,272 | 33,650 | 75.10 |
+| Slice register sites | 68,738 | 269,200 | 25.53 |
+| Memory LUTs | 12,323 | 46,200 | 26.67 |
+| DSP48E1 | 238 | 740 | 32.16 |
+| BRAM, 36 Kb equivalent | 38.5 | 365 | 10.55 |
+| Global buffers | 4 | 32 | 12.50 |
+| MMCM / PLL | 0 / 0 | 10 / 10 | 0 |
+| Bonded I/O | 187 | 285 | 65.61 |
+
+Of the register sites, 68,737 are flip-flops and one is used for logic. There are zero inferred latches. The memory LUTs include 10,268 dual-port, 1,908 single-port and 147 shift-register sites. BRAM comprises 25 full blocks and 27 halves. No serializer or deserializer was used. There are 878 distinct control sets, 49,457 fully occupied LUT/FF pairs and 1,811 LUTs used exclusively for routing. Slice occupancy misses the 30% spare guideline by 1,717 slices. Planning by LUT count alone overstates the room for growth. No routing track utilization percentage is available.
+
+The MAP warning groups include 1,838 signals with unloaded destinations, including unused RAM outputs, and 187 I/O sites with incomplete constraints. NGDBuild 478 concerns a buffered LINK reset/control signal with no clock sinks. The fourth BUFG is a control distribution resource. Review physical reset fanout and clock buffer use before adding clock managers. Leave real I/O standards and locations open until the electrical interface is qualified.
+
+## Independent subsystem costs
+
+The [Yosys comparison](../reports/audit/structure-costs.json) groups direct costs from [the original top](../reports/audit/baseline-structure.json) and [the guarded top](../reports/audit/guarded-structure.json) through `961d8b9`. Both are hierarchical `synth_xilinx` runs with pads and global buffers omitted. Each row includes all instances of its assigned module types. Shared definitions are counted just once across the table. Different packing, pruning and inference rules explain why these figures must stay separate from ISE MAP.
+
+| Subsystem | LUT | FF | DSP | RAMB18 | RAMB36 | LUT change |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Input strips | 36,504 | 33,912 | 204 | 12 | 0 | +228 |
+| Meters and peak/RMS detectors | 6,250 | 6,484 | 41 | 0 | 0 | +1,452 |
+| LINK | 36,251 | 20,892 | 0 | 0 | 0 | −5 |
+| NETWORK | 9,172 | 12,755 | 0 | 0 | 24 | +1,012 |
+| Serial bridges | 2,485 | 2,908 | 0 | 0 | 0 | 0 |
+| Mixer and control | 12,228 | 8,428 | 19 | 4 | 0 | +1,694 |
+| CRC and rounding | 3,687 | 0 | 0 | 0 | 0 | 0 |
+| **Total** | **106,577** | **85,379** | **264** | **16** | **24** | **+4,381** |
+
+The 256-sample playback queue accounts for the new large RAMs. The FLEX guard itself costs 103 LUTs. Twelve ramp multiplies maintain concurrent channel changes, while the added observer scans 50 taps with two DSPs. Two `link_path` instances consume 15,150 LUTs and 7,488 mux primitives. Packet receive and transmit add 11,158 and 5,352 LUTs respectively. Measure the benefit of indexed word memories in place of wide selectors while retaining the forwarding deadline. Twelve `strip_bank` instances use 12,924 LUTs and 12,168 FFs for independent validation and parameter banks. Consider sharing upload validation before sharing live channel arithmetic. Avoid reducing the eight-band specification without measurements. Review Yosys warnings on RAM primitive data/parity port resizing before using a mapped netlist in equivalence tests.

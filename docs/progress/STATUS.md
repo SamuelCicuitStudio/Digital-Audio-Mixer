@@ -2,11 +2,13 @@
 
 [Overview](../../README.md) · [Handbook](../README.md) · [Roadmap](../ROADMAP.md) · [Development log](SESSION-LOG.md)
 
-**14 December 2026 · [S027L](SESSION-LOG.md#s027l) · Storage and package inventory**
+**14 December 2026 · [S027M](SESSION-LOG.md#s027m) · Placement and subsystem resource review**
 
 [![BETTY with one Wi-Fi connection and fixed Main outputs](../../mechanical/fit-view.png)](../../mechanical/README.md)
 
 ## Current engineering milestone
+
+[ISE MAP](../../fpga/docs/FPGA-RESOURCE-BUDGET.md#integrated-placement-before-the-audit-repairs) occupied 75.10% of the slices in the baseline. The guarded revision also has an independent synthesis comparison.
 
 [Memory sizing](../../fpga/docs/MEMORY-ARCHITECTURE.md#history-capacity) separates the live mix from optional history and loops.
 

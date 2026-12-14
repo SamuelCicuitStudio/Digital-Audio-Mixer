@@ -61,3 +61,15 @@ Run `python3 audit/history_test.py build/history.json` from `fpga`. For the inst
 ```sh
 python3 audit/mig_inventory.py "$XILINX/coregen/ip/xilinx/other/com/xilinx/ip/mig_7series_v2_0/data" build/mig-catalog.json
 ```
+
+## Placement, timing and area
+
+Run `bash scripts/ise.sh system` in the licensed ISE terminal from a frozen revision. Before launching, save `sha256sum $(grep '^rtl/' simulation/system.f) constraints/ise/system.ucf scripts/ise.sh > build/system.sources`. Replace the directory in these commands with the corresponding build. Use a separate output location for each revision.
+
+```sh
+python3 audit/map_review.py build/system.XXXXXX build/system.sources . build/map.json
+python3 audit/timing.py build/system.XXXXXX build/timing.json
+python3 audit/costs.py reports/audit/baseline-structure.json reports/audit/guarded-structure.json build/costs.json
+```
+
+The timing reader also accepts the original `betty_strip` implementation directory. It requires completed routing and a TRCE report. If PAR returned a timing error after completing all routes, run `trce -v 10 -u 10 routed.ncd design.pcf -o timing.twr` in that directory and retain the failure in the review. Never substitute a synthesis estimate for placed timing.

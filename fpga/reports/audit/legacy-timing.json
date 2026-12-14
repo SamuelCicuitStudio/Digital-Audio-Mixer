@@ -1,0 +1,361 @@
+{
+  "top": "betty_strip",
+  "periods": {
+    "TS_core_clk": {
+      "paths": 1655602,
+      "endpoints": 15457,
+      "failed_endpoints": 0,
+      "errors": 0,
+      "setup": {
+        "slack_ns": 0.099,
+        "par_errors": 0,
+        "par_score": 0
+      },
+      "hold": {
+        "slack_ns": 0.01,
+        "par_errors": 0,
+        "par_score": 0
+      },
+      "constraint": "TS_core_clk = PERIOD TIMEGRP \"core_clk\" 8 ns HIGH 50%;",
+      "minimum_period_ns": 7.901,
+      "sampled_paths": [
+        {
+          "slack_ns": 0.099,
+          "source": "controls/group_105 (FF)",
+          "destination": "controls/Mram_parameters392_Narrowed (RAM)",
+          "source_clock": "clk_BUFGP rising at 0.000ns",
+          "destination_clock": "clk_BUFGP rising at 8.000ns",
+          "requirement_ns": 8.0,
+          "data_path_delay_ns": 7.798,
+          "clock_path_skew_ns": -0.068,
+          "clock_uncertainty_ns": 0.035,
+          "levels": 6,
+          "logic_ns": 2.108,
+          "route_ns": 5.69,
+          "highest_fanout_on_path": [
+            76,
+            1.344,
+            "controls/store_addr[9]_AND_31_o"
+          ],
+          "slowest_net_on_path": [
+            10,
+            1.883,
+            "controls/bad"
+          ]
+        },
+        {
+          "slack_ns": 0.099,
+          "source": "controls/group_105 (FF)",
+          "destination": "controls/Mram_parameters282_Narrowed (RAM)",
+          "source_clock": "clk_BUFGP rising at 0.000ns",
+          "destination_clock": "clk_BUFGP rising at 8.000ns",
+          "requirement_ns": 8.0,
+          "data_path_delay_ns": 7.798,
+          "clock_path_skew_ns": -0.068,
+          "clock_uncertainty_ns": 0.035,
+          "levels": 6,
+          "logic_ns": 2.108,
+          "route_ns": 5.69,
+          "highest_fanout_on_path": [
+            76,
+            1.344,
+            "controls/store_addr[9]_AND_31_o"
+          ],
+          "slowest_net_on_path": [
+            10,
+            1.883,
+            "controls/bad"
+          ]
+        },
+        {
+          "slack_ns": 0.099,
+          "source": "controls/group_105 (FF)",
+          "destination": "controls/Mram_parameters316_Narrowed (RAM)",
+          "source_clock": "clk_BUFGP rising at 0.000ns",
+          "destination_clock": "clk_BUFGP rising at 8.000ns",
+          "requirement_ns": 8.0,
+          "data_path_delay_ns": 7.798,
+          "clock_path_skew_ns": -0.068,
+          "clock_uncertainty_ns": 0.035,
+          "levels": 6,
+          "logic_ns": 2.108,
+          "route_ns": 5.69,
+          "highest_fanout_on_path": [
+            76,
+            1.344,
+            "controls/store_addr[9]_AND_31_o"
+          ],
+          "slowest_net_on_path": [
+            10,
+            1.883,
+            "controls/bad"
+          ]
+        },
+        {
+          "slack_ns": 0.099,
+          "source": "controls/group_105 (FF)",
+          "destination": "controls/Mram_parameters339_Narrowed (RAM)",
+          "source_clock": "clk_BUFGP rising at 0.000ns",
+          "destination_clock": "clk_BUFGP rising at 8.000ns",
+          "requirement_ns": 8.0,
+          "data_path_delay_ns": 7.798,
+          "clock_path_skew_ns": -0.068,
+          "clock_uncertainty_ns": 0.035,
+          "levels": 6,
+          "logic_ns": 2.108,
+          "route_ns": 5.69,
+          "highest_fanout_on_path": [
+            76,
+            1.344,
+            "controls/store_addr[9]_AND_31_o"
+          ],
+          "slowest_net_on_path": [
+            10,
+            1.883,
+            "controls/bad"
+          ]
+        },
+        {
+          "slack_ns": 0.099,
+          "source": "controls/group_105 (FF)",
+          "destination": "controls/Mram_parameters274_Narrowed (RAM)",
+          "source_clock": "clk_BUFGP rising at 0.000ns",
+          "destination_clock": "clk_BUFGP rising at 8.000ns",
+          "requirement_ns": 8.0,
+          "data_path_delay_ns": 7.798,
+          "clock_path_skew_ns": -0.068,
+          "clock_uncertainty_ns": 0.035,
+          "levels": 6,
+          "logic_ns": 2.108,
+          "route_ns": 5.69,
+          "highest_fanout_on_path": [
+            76,
+            1.344,
+            "controls/store_addr[9]_AND_31_o"
+          ],
+          "slowest_net_on_path": [
+            10,
+            1.883,
+            "controls/bad"
+          ]
+        },
+        {
+          "slack_ns": 0.099,
+          "source": "controls/group_105 (FF)",
+          "destination": "controls/Mram_parameters378_Narrowed (RAM)",
+          "source_clock": "clk_BUFGP rising at 0.000ns",
+          "destination_clock": "clk_BUFGP rising at 8.000ns",
+          "requirement_ns": 8.0,
+          "data_path_delay_ns": 7.798,
+          "clock_path_skew_ns": -0.068,
+          "clock_uncertainty_ns": 0.035,
+          "levels": 6,
+          "logic_ns": 2.108,
+          "route_ns": 5.69,
+          "highest_fanout_on_path": [
+            76,
+            1.344,
+            "controls/store_addr[9]_AND_31_o"
+          ],
+          "slowest_net_on_path": [
+            10,
+            1.883,
+            "controls/bad"
+          ]
+        },
+        {
+          "slack_ns": 0.099,
+          "source": "controls/group_105 (FF)",
+          "destination": "controls/Mram_parameters386_Narrowed (RAM)",
+          "source_clock": "clk_BUFGP rising at 0.000ns",
+          "destination_clock": "clk_BUFGP rising at 8.000ns",
+          "requirement_ns": 8.0,
+          "data_path_delay_ns": 7.798,
+          "clock_path_skew_ns": -0.068,
+          "clock_uncertainty_ns": 0.035,
+          "levels": 6,
+          "logic_ns": 2.108,
+          "route_ns": 5.69,
+          "highest_fanout_on_path": [
+            76,
+            1.344,
+            "controls/store_addr[9]_AND_31_o"
+          ],
+          "slowest_net_on_path": [
+            10,
+            1.883,
+            "controls/bad"
+          ]
+        },
+        {
+          "slack_ns": 0.099,
+          "source": "controls/group_105 (FF)",
+          "destination": "controls/Mram_parameters351_Narrowed (RAM)",
+          "source_clock": "clk_BUFGP rising at 0.000ns",
+          "destination_clock": "clk_BUFGP rising at 8.000ns",
+          "requirement_ns": 8.0,
+          "data_path_delay_ns": 7.798,
+          "clock_path_skew_ns": -0.068,
+          "clock_uncertainty_ns": 0.035,
+          "levels": 6,
+          "logic_ns": 2.108,
+          "route_ns": 5.69,
+          "highest_fanout_on_path": [
+            76,
+            1.344,
+            "controls/store_addr[9]_AND_31_o"
+          ],
+          "slowest_net_on_path": [
+            10,
+            1.883,
+            "controls/bad"
+          ]
+        },
+        {
+          "slack_ns": 0.114,
+          "source": "controls/group_105 (FF)",
+          "destination": "controls/Mram_parameters282_Narrowed (RAM)",
+          "source_clock": "clk_BUFGP rising at 0.000ns",
+          "destination_clock": "clk_BUFGP rising at 8.000ns",
+          "requirement_ns": 8.0,
+          "data_path_delay_ns": 7.783,
+          "clock_path_skew_ns": -0.068,
+          "clock_uncertainty_ns": 0.035,
+          "levels": 6,
+          "logic_ns": 2.093,
+          "route_ns": 5.69,
+          "highest_fanout_on_path": [
+            76,
+            1.344,
+            "controls/store_addr[9]_AND_31_o"
+          ],
+          "slowest_net_on_path": [
+            10,
+            1.883,
+            "controls/bad"
+          ]
+        },
+        {
+          "slack_ns": 0.114,
+          "source": "controls/group_105 (FF)",
+          "destination": "controls/Mram_parameters274_Narrowed (RAM)",
+          "source_clock": "clk_BUFGP rising at 0.000ns",
+          "destination_clock": "clk_BUFGP rising at 8.000ns",
+          "requirement_ns": 8.0,
+          "data_path_delay_ns": 7.783,
+          "clock_path_skew_ns": -0.068,
+          "clock_uncertainty_ns": 0.035,
+          "levels": 6,
+          "logic_ns": 2.093,
+          "route_ns": 5.69,
+          "highest_fanout_on_path": [
+            76,
+            1.344,
+            "controls/store_addr[9]_AND_31_o"
+          ],
+          "slowest_net_on_path": [
+            10,
+            1.883,
+            "controls/bad"
+          ]
+        }
+      ]
+    }
+  },
+  "trce_errors": 0,
+  "tns_ns": 0,
+  "external_timing_closed": false,
+  "unconstrained": [
+    {
+      "kind": "Unconstrained OFFSET IN BEFORE analysis for clock \"clk_BUFGP\"",
+      "paths": 12659168,
+      "endpoints": 3924,
+      "failed_endpoints": 0,
+      "errors": 0,
+      "example_from": "cfg_data<1> (PAD)",
+      "example_to": "controls/Mram_parameters392_Narrowed (RAM)"
+    },
+    {
+      "kind": "Unconstrained OFFSET OUT AFTER analysis for clock \"clk_BUFGP\"",
+      "paths": 74,
+      "endpoints": 72,
+      "failed_endpoints": 0,
+      "errors": 0,
+      "example_from": "controls/bank (FF)",
+      "example_to": "bank (PAD)"
+    },
+    {
+      "kind": "Unconstrained path analysis",
+      "paths": 3011,
+      "endpoints": 3011,
+      "failed_endpoints": 0,
+      "errors": 0,
+      "example_from": "rst (PAD)",
+      "example_to": "ready (PAD)"
+    }
+  ],
+  "map_counts_used_available": {
+    "Slice LUTs": [
+      3120,
+      134600
+    ],
+    "Slice Registers": [
+      2178,
+      269200
+    ],
+    "occupied Slices": [
+      1032,
+      33650
+    ],
+    "DSP48E1s": [
+      26,
+      740
+    ],
+    "RAMB36E1/FIFO36E1s": [
+      2,
+      365
+    ],
+    "RAMB18E1/FIFO18E1s": [
+      2,
+      730
+    ],
+    "bonded IOBs": [
+      192,
+      285
+    ],
+    "BUFG/BUFGCTRLs": [
+      1,
+      32
+    ],
+    "MMCME2_ADVs": [
+      0,
+      10
+    ],
+    "PLLE2_ADVs": [
+      0,
+      10
+    ]
+  },
+  "core_estimated_mhz_from_period": 126.566,
+  "frequency_screen_only": {
+    "100": {
+      "period_minus_reported_minimum_ns": 2.099,
+      "cycles_left_after_616_at_48_96_192k": null
+    },
+    "125": {
+      "period_minus_reported_minimum_ns": 0.099,
+      "cycles_left_after_616_at_48_96_192k": null
+    },
+    "150": {
+      "period_minus_reported_minimum_ns": -1.2343,
+      "cycles_left_after_616_at_48_96_192k": null
+    }
+  },
+  "report_sha256": {
+    "design.syr": "1510d9ab81b654a66c5aba6c04cf7cb7b7ec196807b108e46e71145b3ffb57a2",
+    "mapped.mrp": "26a1c9cdb235dbece4b22ccad9e88ac18d99940d079d852a86867afbd4289753",
+    "routed.par": "b38578e1aa6e14d6567865085304069f4c652ed5737dced7c9e4e0f88642c7dc",
+    "timing.twr": "eaa4cc9f444fd2457728c2ab28a92c5b4d47731f11126964fb12576b114fe067"
+  },
+  "scope": "Actual internal constraints only. Hold from PAR table. TRCE -v 10 -u 10 gives examples. TNS unavailable on failures. PAR score is reported separately. Frequency screen reuses the same route. Net triples are fanout, ns, name."
+}
