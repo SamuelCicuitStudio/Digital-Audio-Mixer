@@ -1,6 +1,6 @@
 # Engineering audit checks
 
-Run from `fpga` on the revision under test. The baseline is `a8a760f`. To reproduce the baseline, use an isolated checkout of that revision with only this `audit` directory copied in. Keep distinct build directories for old and new designs. The system UCF covers internal periods only.
+Run from `fpga` on the revision under test. The baseline is `a8a760f`. To reproduce the baseline, use an isolated checkout of that revision with this `audit` directory and `simulation/system/tb_interrupted.v` copied in. Keep distinct build directories for old and new designs. The system UCF covers internal periods only.
 
 ```sh
 python3 scripts/prepare.py
@@ -15,7 +15,7 @@ The last command uses Verilator and Yosys. It compares the ISE and HDL manifests
 
 ```sh
 grep '^rtl/' simulation/system.f >build/dut.f
-iverilog -g2001 -Wall -s tb_interrupted -o build/race -f build/dut.f audit/tb_interrupted.v
+iverilog -g2001 -Wall -s tb_interrupted -o build/race -f build/dut.f simulation/system/tb_interrupted.v
 vvp build/race >build/race.log
 cat build/race.log
 grep -q '^PASS interrupted ' build/race.log && ! grep -q FAIL build/race.log

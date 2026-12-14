@@ -42,7 +42,7 @@ First optimize the wide LINK capture and duplicated control decode if final reso
 
 ## Reproduced failures
 
-The [interruption test](../audit/tb_interrupted.v) sends a single nonzero source to both Mains and every FLEX row, then withdraws that source on an early tick. The original design failed 235 of 245 offsets. The first failure occurred after eight intervening cycles. Main returned hex 123456 with ready asserted. A separate reset and 13-row upload added one failure for a total of 236. The earlier guard test interrupted a busy mixer after launch, leaving a gap before launch. [Reproduction instructions](../audit/README.md).
+The [interruption test](../simulation/system/tb_interrupted.v) sends a single nonzero source to both Mains and every FLEX row, then withdraws that source on an early tick. The original design failed 235 of 245 offsets. The first failure occurred after eight intervening cycles. Main returned hex 123456 with ready asserted. A separate reset and 13-row upload added one failure for a total of 236. The earlier guard test interrupted a busy mixer after launch, leaving a gap before launch. [Reproduction instructions](../audit/README.md).
 
 ## Issue register
 
@@ -57,7 +57,7 @@ Confirmed defect at [betty_fabric.v L91](https://github.com/SamuelCicuitStudio/D
 - Clear source validity and suppress coincident launches at each sample boundary.
 - Sweep all load edges, lose the ADC and check the first replacement frame.
 - Effort S · Depends on Fabric, scheduler.
-- Open at baseline.
+- Resolved · The [revised test](../reports/audit/repairs.json) passed all 245 offsets on Icarus. The sample boundary clears validity during loading and suppresses a simultaneous launch. A busy graph drains with publication inhibited.
 
 ### B02
 
@@ -68,7 +68,7 @@ Architectural risk at [betty_system.v L90](https://github.com/SamuelCicuitStudio
 - Use a muted boundary transaction with explicit independent controller approval. Keep analog switches fail-safe.
 - Exercise reject, delayed acknowledgment, clock loss and recovery. Measure actual voltage and mute externally before release.
 - Effort L · Depends on MCU, board interlocks.
-- Open at baseline.
+- Missing validation · The [guarded transaction](INTEGRATION-INTERFACE.md#changing-flex-direction-while-powered) now requires two acknowledgments and applies the new mask on a sample boundary. [Simulation](../reports/audit/repairs.json) covers ramps, stalls and invalid replies. Physical sense, switch control and a trusted adapter remain open.
 
 ### B10
 
@@ -79,7 +79,7 @@ Architectural risk at [route_table.v L28](https://github.com/SamuelCicuitStudio/
 - Validate the complete graph, owners and returns before uploading. Isolate deliberate delay feedback.
 - Reject cross-unit, host and effects cycles, test valid mix-minus and bounded gain.
 - Effort M · Depends on Global map, session service.
-- Open at baseline.
+- Architectural risk · The [offline compiler](../reference_models/control.py) now rejects declared external cycles, endpoint collisions and unsafe headroom. [Control cases](../tests/regression/test_control.py) cover USB, Ethernet, send/return and multi-box paths. Actual controller enforcement and undeclared signals remain open.
 
 ### B03
 
@@ -90,7 +90,7 @@ Confirmed defect at [route_table.v L31](https://github.com/SamuelCicuitStudio/Di
 - Enforce integrated dimensions and valid source IDs before accepting the bank.
 - Reject incomplete and oversized uploads, preserve the active bank, retain generic fabric capacity.
 - Effort S · Depends on Scene compiler.
-- Open at baseline.
+- Resolved · The integrated map now requires exactly fourteen closed rows at commit and rejects reserved source IDs. The [directed test](../reports/audit/repairs.json) rejects thirteen rows and the generic 64-row fixture still passes.
 
 ### B04
 
@@ -134,7 +134,7 @@ Confirmed limitation at [betty_system.v L89](https://github.com/SamuelCicuitStud
 - Guard active profiles, reject reserved fields and specify a muted reset and re-arm sequence.
 - Switch every rate pair, repeat or interrupt commands, verify owner and epoch isolation.
 - Effort M · Depends on Supervisor.
-- Open at baseline.
+- Confirmed limitation · The FPGA locks rate, group enable and addressing after startup. [Tests](../reports/audit/repairs.json) cover reserved rates and live rejections. Topology updates, controller reboot and a coordinated group restart still need supervision.
 
 ### B08
 

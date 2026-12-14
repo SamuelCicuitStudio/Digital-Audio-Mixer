@@ -1,0 +1,97 @@
+{
+  "engine": "iverilog",
+  "matched_cases": {
+    "fabric": {
+      "result": "PASS fabric frames=4130 buses=57792 rejections=6",
+      "vectors": {
+        "fabric.hex": "29e3ad1ba104d544d02ae4414958fdbaac87784b7952c6155c1d1a97106820d6"
+      }
+    },
+    "fabric_live": {
+      "result": "PASS fabric_live fanout=64 outputs=128 wrap=1 concurrent=1 reset=1",
+      "vectors": {}
+    },
+    "flex": {
+      "result": "PASS flex changes=26 steps=1664 rejects=133 stopped_tick=1 held=1",
+      "vectors": {}
+    },
+    "guard": {
+      "result": "PASS guard misses=2 unavailable=14 recovery=1 snapshot=65 reset=1",
+      "vectors": {}
+    },
+    "interrupted": {
+      "result": "PASS interrupted offsets=245 recovery=1 rows_rejected=13",
+      "vectors": {}
+    },
+    "linked": {
+      "result": "PASS linked units=2 rates=3 checked=18 clock=A pc=B local_usb=B remote_return=1",
+      "vectors": {
+        "linked.cfg": "4679518a8ef36753024ffd24b59e9a5790c9a75029349ef76026b501199ee4a2",
+        "linked.net": "2aea8141b0ecdbdaa97e7b3aae75c948fd0ad39df008559270865c9c99812dbd"
+      }
+    },
+    "roles": {
+      "result": "PASS roles fs=96000 changes=2 slot_checks=1752 ramp=32 main_stable=1 reset_during_run=0",
+      "vectors": {}
+    },
+    "system": {
+      "result": "PASS system frames=60 mono=12 bands=8 usb_to_network=1 sources=180 peak=616 outputs=14",
+      "vectors": {
+        "system.arp": "cb49bf44a3c5f73a667143b247ba6e450ee16c4af81060828cd2c88c799a7be9",
+        "system.cfg": "4679518a8ef36753024ffd24b59e9a5790c9a75029349ef76026b501199ee4a2",
+        "system.dac": "6bbeb4fadc423cc33b246c21390f563d1e598119a8dff76849a2221e3dce675a",
+        "system.net": "2aea8141b0ecdbdaa97e7b3aae75c948fd0ad39df008559270865c9c99812dbd"
+      }
+    }
+  },
+  "physical_tested": false,
+  "routed": false,
+  "sha256": {
+    "rtl/audio_interfaces/audio_bridge.v": "0f34fdf36dbcc8edfb38a569c39915bdcf6585c94c53e9b542d5c73e31b68652",
+    "rtl/audio_interfaces/serial_audio.v": "5e2eb081207c2d403ce159cd5f3b10191b6744c7bee632d794769cf3eb5b295b",
+    "rtl/betty_link/forwarding/link_path.v": "9967252f0613f368fd784e7ce7fe115b5b49185a71f98a93aa338e5bd648d288",
+    "rtl/betty_link/management/gateway.v": "5ace7d6db2841ea4e9c14b6d03f0b8f37e39389023f38c5a7971a769c8ad998a",
+    "rtl/betty_link/management/line_map.v": "e57f8eed39e4b3c82671780c6c504927cefeca223f5090620118ca5f4ac3e3e2",
+    "rtl/betty_link/management/map_lease.v": "779f1e8bf00d1be119b68356d3f8b7c73ff5cc11f3434912d3944cf935b29ed6",
+    "rtl/betty_link/management/system_group.v": "69eb26689180613c9b4682c5fb70c2d30dbed9483db7f0d368d778b9c1fc1174",
+    "rtl/betty_link/protocol/link_codec.v": "d3bc34ee676edc14f0b7e487406c122d3bc3299101285ea15a9d387971d0ce06",
+    "rtl/core/crc32_byte.v": "760d8f245c4d83fee7b94dd32269cc41d4869bb18370f3092e38a2eda06942b8",
+    "rtl/dsp/analysis/peak_rms.v": "586665a26d52b05d3fa9d5db0279079c7a7d189979c2c97835710deeb9d9a7ec",
+    "rtl/dsp/arithmetic/round_sat.v": "d99a8812e7662f06b90f71e6d1adf960be3e07fd71f0b747192753f0612a4e9a",
+    "rtl/dsp/dynamics/linked_dynamics.v": "852d2f80dd7d16158cba6649a147018dc4c97bc4c3d431cd830237c05b758b24",
+    "rtl/dsp/dynamics/strip_bank.v": "516e2761301df7268391e56626be03adc0f31ecb4b05c20a6ba4391394580a11",
+    "rtl/dsp/dynamics/strip_output.v": "8e0a1eb7d70275518c59dbb1be29502fbc3de73cd33d888f49d91700e82af7ae",
+    "rtl/dsp/filters/filter_dot.v": "d676ef64e3c31c711da84a8b1b03c6c0fa31225356708bebafcd9bc20707e5b4",
+    "rtl/dsp/filters/strip_eq.v": "72c85fbc9e9061b5256d0daa296667fd602dd73cdd38b06dd8410f535117e4f6",
+    "rtl/ethernet/mac_rx.v": "3228c1ce85f197a1556f045081c205f3799db6f34faa44cb98cc0e44403ee5b5",
+    "rtl/ethernet/mac_tx.v": "4e72b9f1121e61e7c8d86639e999391448f8851e0d6dc7077cf5880ae0cdac19",
+    "rtl/ethernet/pcm_packet.v": "844727694ec6cb0e6a4ed02f2f4cfe9f15f3b2c754a129845d82684e3159f5b3",
+    "rtl/ethernet/playout.v": "78e5b74a792a7707d8b8a35916ee5ea537b526f431cecdfd497038ff258d933d",
+    "rtl/mixer/bus_mac.v": "9467b891ae9c860c91ae5b96ed56cb29699f18ea236fd4e2b522230581499e28",
+    "rtl/mixer/system_mixer.v": "896683787cf466be79fd44ff5461ec10d7b27fb1d60bddea005e3c1aca42d115",
+    "rtl/routing/route_table.v": "e61ac1e8c5d11cbf2a0557a7d026ff90bc8c4b164755b07cb0376f264cfef3e2",
+    "rtl/synchronization/frame_fifo.v": "e8c553434dbb4693409a5a5e27f0e463e95df79d3270953d35478dbb45e17dc5",
+    "rtl/synchronization/link_stamps.v": "f7586e492e541e739e9fdaa490cbcb67883f9e657750d8f8a8aca06b2f88c496",
+    "rtl/synchronization/link_sync.v": "f106007a4f8fac5e56e92155c90f2875058c722495063952f80598a74a8aa9c1",
+    "rtl/top/betty_fabric.v": "6bea202a686b7503159d50e007fdc4e17b29928406f804db826dbecbf5caca21",
+    "rtl/top/betty_network.v": "3374429d72a3be5a73b72136d53e1910f1a24c0cccfbb5c2422f289626c58e34",
+    "rtl/top/betty_strip.v": "9e56ca2a6a31288b148474a82080e2084b53e611a5fec5aca4aaf735d6ad95d8",
+    "rtl/top/betty_system.v": "c06ffbcf9c83bc332d7e42174fd247d3022ec6ace80285908b1c6153144463a0",
+    "simulation/fabric.f": "d8a4ffa88182a723651dba86a0061c551d6b225b39d3e9557334117d505bb341",
+    "simulation/fabric_live.f": "b92a13e50e3223aaedbae59305d8b7aa644a54a019d5166d008b23eece53b477",
+    "simulation/flex.f": "5bf725422a1531d3377d89c53388ed6b6f9866224b4f572349942f237561bec3",
+    "simulation/guard.f": "cefbd126d26d80bf8a3f7933ffb3119a2743588dec5b3f16e98d05b44df5ad2e",
+    "simulation/integration/tb_fabric.v": "da82c03c0bc7fa6cb0a93d0b9705a49b08d14578647b02941b689850cebd35d8",
+    "simulation/integration/tb_fabric_live.v": "60ffb6990d373504d85c8c62336386e9ebb58b2b6be2ed1fc2ef6df80d8e1cf2",
+    "simulation/interrupted.f": "63c4f2abb91074ae228c7345a53ddaf55a31e20c8c1b4af3dad7dd96fbbde201",
+    "simulation/linked.f": "0b8b5e1031b0bf0576549d114f0645ff36278f97105a96c07954bc9f95140a04",
+    "simulation/roles.f": "2b7a6f647c8cb5d646aebfd65fd6a6cb031aeda645b9ff95447e9be45eda448d",
+    "simulation/system.f": "832baffd4c3685874c1af3dca1b63b54f5eb803b8b5dc4c003be3fc117357f56",
+    "simulation/system/tb_guard.v": "5fed1e5c11584cf8668f37b41d5e5ee39821ea5768870e0890571c004d714869",
+    "simulation/system/tb_interrupted.v": "d209b1f027b8c7f2c07f4d3f1e5c026281e4a53ec90021f45207b2b81f6a566e",
+    "simulation/system/tb_linked.v": "94413476f8b99d2b5e4af97f12a7bc873cdf109ad2825e28a246f5e7ddb6468b",
+    "simulation/system/tb_roles.v": "25e5a92fba4ac03d9954315f946c3ddf96ce77b0fb7cae7360ef3b14df50ed9e",
+    "simulation/system/tb_system.v": "df513186e62baf756d6aa73b038809bdf6b9e23bd15cc7cb00e11a25b811e263",
+    "simulation/unit/tb_flex.v": "26bc95fe6c9e536abdde275c613199877836d04e1b54071587c69b691ebb0d2b"
+  }
+}

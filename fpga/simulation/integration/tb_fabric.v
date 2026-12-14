@@ -13,7 +13,7 @@ module tb_fabric;
     always #4 clk=~clk;
     betty_fabric dut(clk,rst,open,wr,commit,data,apply_at,generation,
         we,source_id,source_value,start,frame,configured,pending,fault,applied,
-        busy,done,out_valid,dest,result,partial,clip);
+        busy,done,out_valid,dest,result,partial,clip,1'b0);
 
     task fail;
         begin

@@ -1,0 +1,78 @@
+# SPDX-License-Identifier: MIT
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "reference_models"))
+from control import ROWS, Wire, compile_line, validate_paths
+
+
+def empty():
+    return {name: [] for name in ROWS}
+
+
+class Admission(unittest.TestCase):
+    def test_remote_mix_minus_and_host_feedback(self):
+        masks = {5: 63, 2: 63}
+        a, b = empty(), empty()
+        a["Main L"] = [(36 + 24, 0.5), (0, 0.5)]
+        a["FLEX 7"] = [(36 + 66, 1)]
+        b["Main R"] = [(24, 1)]
+        scenes = {5: a, 2: b}
+        graphs, heads = compile_line(masks, 2, scenes, returns=[66])
+        self.assertEqual(graphs[5].names, ROWS)
+        self.assertEqual(heads, {})
+        for patch in [
+            [Wire("record/66", "net/66")],
+            [Wire("out/5/Main L", "adc/24")],
+            [Wire("capture/0", "usb/0"), Wire("out/2/Main R", "adc/24")],
+            [Wire("send", "return"), Wire("return", "send")],
+        ]:
+            with self.assertRaisesRegex(ValueError, "feedback"):
+                compile_line(masks, 2, scenes, returns=[66], extra=patch)
+        with self.assertRaisesRegex(ValueError, "conflicting"):
+            compile_line(masks, 2, scenes, returns=[60])
+
+    def test_ownership_and_loop_propagation(self):
+        scene = empty()
+        scene["Main L"] = [(24, 1)]
+        scene["Main R"] = [(108, 1)]
+        compile_line({0: 63}, 0, {0: scene})
+        scene["FLEX 7"] = [("Main L", 0.3), ("Main R", 0.3)]
+        with self.assertRaisesRegex(ValueError, "choose one"):
+            compile_line({0: 63}, 0, {0: scene})
+        with self.assertRaisesRegex(ValueError, "unavailable"):
+            compile_line({0: 63, 1: 63}, 1, {0: scene, 1: empty()})
+
+    def test_delayed_loop_and_headroom(self):
+        wire = Wire("send", "delay/echo", 0.25)
+        bounds = validate_paths([wire, Wire("delay/echo", "delay/echo", 0.5, 7)])
+        self.assertEqual(bounds["delay/echo"][0], 0.5)
+        for gain in (1, -1, 0.9999):
+            with self.assertRaises(ValueError):
+                validate_paths([wire, Wire("delay/echo", "delay/echo", gain, 1)])
+        scene = empty()
+        scene["Main L"] = [(0, 2), (1, -1)]
+        _, heads = compile_line({0: 63}, 0, {0: scene})
+        self.assertEqual(heads["out/0/Main L"], 3)
+        scene["Main L"] = [(0, 1)] * 16
+        with self.assertRaisesRegex(ValueError, "headroom"):
+            compile_line({0: 63}, 0, {0: scene})
+        scene["Main L"] = [(0, 0.001)] * 74
+        with self.assertRaisesRegex(ValueError, "Overbooked"):
+            compile_line({0: 63}, 0, {0: scene})
+
+    def test_admission(self):
+        for n in (2, 3, 6):
+            for pc in range(n):
+                for rate in (48000, 96000, 192000):
+                    masks = dict.fromkeys(range(n), 63)
+                    scenes = {u: empty() for u in masks}
+                    compile_line(masks, pc, scenes, rate=rate, framing=38)
+                    for raw in (491520000, 614400000, 768000000):
+                        kw = {"rate": rate, "capacity": raw, "coding": 1.25}
+                        if 345 * 10 * rate > raw:
+                            with self.assertRaisesRegex(ValueError, "bandwidth"):
+                                compile_line(masks, pc, scenes, **kw)
+                        else:
+                            compile_line(masks, pc, scenes, **kw)

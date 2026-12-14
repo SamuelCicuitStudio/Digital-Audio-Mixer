@@ -1,0 +1,13 @@
+rtl/dsp/arithmetic/round_sat.v
+rtl/dsp/analysis/peak_rms.v
+rtl/dsp/filters/filter_dot.v
+rtl/dsp/filters/strip_eq.v
+rtl/dsp/dynamics/strip_bank.v
+rtl/dsp/dynamics/linked_dynamics.v
+rtl/dsp/dynamics/strip_output.v
+rtl/top/betty_strip.v
+rtl/mixer/bus_mac.v
+rtl/routing/route_table.v
+rtl/top/betty_fabric.v
+rtl/mixer/system_mixer.v
+simulation/system/tb_interrupted.v

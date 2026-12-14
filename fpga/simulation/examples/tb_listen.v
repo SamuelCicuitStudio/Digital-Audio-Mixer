@@ -15,7 +15,7 @@ module tb_listen;
     always #4 clk=~clk;
     betty_fabric dut(clk,rst,open,wr,commit,data,sample,generation,
         we,src,value,start,sample,configured,pending,fault,applied,
-        busy,done,valid,dest,result,partial,clip);
+        busy,done,valid,dest,result,partial,clip,1'b0);
     task fail;
         begin $display("FAIL listen sample=%0d",sample); $finish; end
     endtask

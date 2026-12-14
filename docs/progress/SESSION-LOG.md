@@ -365,3 +365,11 @@ Compared [all 29 benches](../../fpga/reports/implementation/S028-regression.json
 Verified the integrated implementation inputs and repeated all 29 existing Icarus benches on a8a760f. The recorded dual-engine evidence matched, including 11 queue and timing traces. Added an [elaborated inventory](../../fpga/reports/audit/baseline-structure.json) and [prioritized audit](../../fpga/docs/FPGA-ENGINEERING-AUDIT.md). An additional test reproduced a stale source during interrupted loading and an invalid initial scene. The licensed ISE implementation continues on its original input set.
 
 **Next** — Recheck disappearing sources and FLEX transitions before running the revised integrated design.
+
+## S027G
+
+**14 December 2026 — Guarded mixer changes**
+
+Fixed interrupted source loads and invalid first-scene dimensions. Added busy and high-water diagnostics, a [staged FLEX transition](../../fpga/docs/INTEGRATION-INTERFACE.md#changing-flex-direction-while-powered) and [line-wide admission](../../fpga/docs/AUDIO-FABRIC.md#admission-for-the-integrated-mixer). The independent controller remains responsible for physical voltage and switching safety. Eight targeted Icarus benches and 32 Python tests passed. The revised 96 kHz system exercised two handoffs through 1,752 socket checks. The separate guard test exercised 26 changes. The ongoing ISE run uses the original, frozen RTL.
+
+**Next** — Verify clock and memory requirements, metering, simultaneous workload and timing on the revised system.

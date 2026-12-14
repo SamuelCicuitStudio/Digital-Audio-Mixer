@@ -11,7 +11,7 @@ module tb_roles;
     wire [1:0] dac,usb_tx;
     wire ready,enabled;
     integer i,n,phase,bit_time,divisor,slot,changes,checks;
-    reg [11:0] expected,next,old,up,down;
+    reg [11:0] expected,next,old;
     reg [23:0] expected_adc,expected_dac;
     always #4 clk=~clk;
     betty_system dut(.clk(clk),.rst(rst),.tick(tick),.mute(1'b0),
@@ -35,22 +35,29 @@ module tb_roles;
         end
     endtask
     task check;
+        input [11:0] direction;
+        input [11:0] ramp;
+        input integer gain;
         begin
-            if(dut.inputs!==expected || dut.local_valid!==expected || !ready ||
-                !enabled || dut.rate!==1 || dut.join_group!==0 || dut.mixer.error ||
+            expected=direction;
+            if(dut.inputs!==direction || dut.level!==gain || !ready || !enabled ||
+                dut.rate!==1 || dut.join_group!==0 || dut.mixer.error ||
                 dut.dac_word[335:288]!==48'h100000100000) fail;
             for(slot=0;slot<12;slot=slot+1) begin
-                expected_adc=expected[slot] ? 24'h200000 : 0;
-                expected_dac=expected[slot] ? 0 : 24'h100000;
+                expected_adc=direction[slot] ? (ramp[slot] ? gain*65536 : 24'h200000) : 0;
+                expected_dac=direction[slot] ? 0 : (ramp[slot] ? gain*32768 : 24'h100000);
                 if(dut.raw[slot*24+:24]!==expected_adc ||
-                    dut.dac_word[slot*24+:24]!==expected_dac) fail;
+                    dut.dac_word[slot*24+:24]!==expected_dac ||
+                    (dut.local_valid[slot] && dut.dac_word[slot*24+:24]!=0)) fail;
                 checks=checks+1;
             end
         end
     endtask
+    integer pos;
+    reg [23:0] token;
     initial begin
         repeat(4) @(negedge clk); rst=0;
-        expected=12'h03f; up=0; down=0; checks=0; changes=0;
+        expected=12'h03f; checks=0; changes=0;
         if(dut.inputs!==expected) fail;
         // Known USB playback is present on all fourteen routes. Only the
         // direction bit can inhibit an assigned output. Main always passes.
@@ -62,21 +69,21 @@ module tb_roles;
         end
         put(2306,digest);
         bit_time=8; divisor=0;
-        for(n=0;n<33;n=n+1) begin
-            next=expected;
-            if(n==5) next=12'h13f;       // 09 becomes input
-            if(n==6) next=12'h13d;       // 02 becomes output
-            if(n>=7 && n<19) next=expected ^ (1<<(n-7));
-            if(n>=19 && n<31) next=expected ^ (1<<(30-n));
+        for(n=0;n<151;n=n+1) begin
+            pos=(n-5)%73;
+            old=n<78 ? 12'h03f : 12'h13f;
+            next=n<78 ? 12'h13f : 12'h13d;
             for(phase=0;phase<1302;phase=phase+1) begin
                 tick=phase==0;
-                // Commit a single-bit change after publication. Check the
-                // direct mask one clock later and again on the next frame.
-                wr=phase==1200 && next!=expected;
-                if(wr) begin
-                    check;
-                    old=expected;
-                    addr=0; data=32'h40000 | next;
+                wr=0;
+                if(n>=5 && phase==1200) begin
+                    case(pos)
+                        0: begin wr=1; addr=0; data=32'h40000|next; end
+                        1: token=dut.transaction[23:0];
+                        33: begin wr=1; addr=12; data={8'ha2,token}; end
+                        34: begin wr=1; addr=12; data={8'h51,token}; end
+                        35: begin wr=1; addr=12; data={8'ha2,token}; end
+                    endcase
                 end
                 divisor=divisor+512;
                 if(divisor>=1302) begin
@@ -90,19 +97,17 @@ module tb_roles;
                     end else serial=0;
                 end
                 @(negedge clk);
-                if(wr) begin
-                    up=up|(next & ~old);
-                    down=down|(old & ~next);
-                    expected=next;
-                    changes=changes+1;
-                    check;
+                if(n>=5 && phase==1250) begin
+                    if(pos<32) check(old,old^next,32-pos);
+                    else if(pos<36) check(old,old^next,0);
+                    else if(pos<68) check(next,old^next,pos-36);
+                    else check(next,0,32);
+                    if(pos==36) changes=changes+1;
                 end
-                if(n>=5 && phase==1250) check;
             end
         end
-        if(changes!=26 || up!==12'hfff || down!==12'hfff || expected!==12'h13d ||
-            checks!=960) fail;
-        $display("PASS roles fs=96000 changes=26 slot_checks=960 both_directions=12 main_stable=1 reset_during_run=0");
+        if(changes!=2 || checks!=1752 || dut.profile[31:24]!==2) fail;
+        $display("PASS roles fs=96000 changes=2 slot_checks=1752 ramp=32 main_stable=1 reset_during_run=0");
         $finish;
     end
 endmodule

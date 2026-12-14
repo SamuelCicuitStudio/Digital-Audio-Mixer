@@ -58,7 +58,7 @@ The fixed NETWORK profile carries 72 words per direction. In standalone mode onl
 
 ## Commands
 
-One `wr` pulse writes 32-bit `data` at the 16-bit `addr`. Read by holding the address across two rising edges and sampling `status`. Apply profile, direction, slot and network fields only with the corresponding path quiesced and muted. Those registers are direct controls. The strip and routing banks implement shadow transactions separately. The supervisory controller owns physical direction sequencing and must validate any external control transport.
+One `wr` pulse writes 32-bit `data` at the 16-bit `addr`. Read by holding the address across two rising edges and sampling `status`. Load rate, group enable, MAC, IP and transport generation before the first tick. Later profile changes require a coordinated stop, reset and reload. Only the direction mask has a live transaction. Group setup registers still require a quiescent map. The strip and routing banks implement shadow transactions separately. The supervisory controller owns physical direction sequencing and must validate any external control transport.
 
 | Address, hex | Write |
 | --- | --- |
@@ -68,6 +68,7 @@ One `wr` pulse writes 32-bit `data` at the 16-bit `addr`. Read by holding the ad
 | 0004–0007 | Device MAC low word then high half, peer MAC low word then high half |
 | 0008–000A | Device IPv4, peer IPv4, NETWORK generation |
 | 000B | Per-input bypass in bits 11–0 |
+| 000C | Acknowledge a FLEX handoff with the current transaction token. See below. |
 | 0400–0648 | 585 ordered [mono strip words](MONO-INPUTS.md#programming-one-strip) |
 | 0800 | Commit selected strips with a fade and history reset on replacement |
 | 0801 | Commit a small live step at sample completion, preserving histories |
@@ -92,9 +93,19 @@ The low twelve bits of register 0000 form the direction mask. Bit zero is FLEX 0
 | Set 09 to input | 0x13F | 01–06 and 09 | 07–08 and 10–12 |
 | Set 02 to output | 0x13D | 01 and 03–06 and 09 | 02 and 07–08 and 10–12 |
 
-The [test](../simulation/system/tb_roles.v) uses the full system top, a known ADC pattern and a different USB playback word routed to every output. After publication at 96 kHz it changes one bit, checks the capture and DAC enqueue words one clock later, and checks them again during the running sequence. ISim and Icarus matched [26 changes and 960 slot checks](../reports/implementation/S028-roles.json), both directions at every position, fixed Main data and no reset. The [fabric test](PHASE-3-RESULTS.md) covers all 4,096 masks separately.
+**Runtime procedure.** The old direct-mask bench at [S028](../reports/implementation/S028-roles.json) records the original behavior. The [updated guard](../rtl/top/betty_system.v) reserves two acknowledgments for a trusted MCU adapter. This register bus is internal. Do not expose either acknowledgment to untrusted host traffic.
 
-**This is a direct digital register.** A write can affect a valid sample immediately. Data already in serial or host queues can outlive the change. The mask does not drive an analog relay, establish a quiet interval, verify isolation, refresh the group return masks, or change USB descriptors. A controller must coordinate the [V18 changeover](../../docs/validation/TEST-PLAN.md#v18-socket-direction), affected routes, queued audio and any group or host remap. A failure must leave the affected socket muted. The hardware behaviour remains untested.
+1. Write the new mask to 0000, preserving rate and link mode. Bits 31–21 and 17–12 must be zero. Reserved rate 3, overlapping requests and live profile changes are rejected. A write before the first tick sets the boot profile while external hardware must hold the connectors safe.
+2. Read 000C. Bits 26–24 report idle (0), fade down (1), zero enqueue (2), muted (3), isolated (4), pending apply (5) and fade up (6). Bits 23–12 contain a 12-bit transaction number. Bits 11–0 contain the target mask. Changes affect only the differing sockets. The FPGA ramps those samples toward zero over 32 ticks, then enqueues a muted frame. A stopped sample clock stalls the sequence.
+3. Wait for state 3. The controller must independently verify that old serial and analog audio has drained, assert hardware mute, disable phantom power, verify safe voltage, isolate the old circuit and verify isolation. Only then write **0x51** in the high byte of 000C with the current low 24 bits echoed. State 4 continues digital mute. A missing acknowledgment leaves the transaction waiting.
+4. Configure the new isolated path. Confirm its readiness and the agreed host, group and scene maps, then write **0xA2** with the same token. The active mask changes together on a sample edge. Release the external mute under independent supervision and check the 32-step return to unity. The counter wraps after 4,096 changes and restarts on reset. Drop pending controller messages on either event. Echo checking cannot authenticate a controller.
+5. Read 000D for the active mask in bits 11–0, level 0–32 in 19–14, profile in 22–20, started flag in 23 and rejection count modulo 256 in 31–24. The level uses 1/32 increments. Scaling discards five fractional bits. A running host cannot update MAC or IP words. The control service must flush any obsolete queued audio and rebuild route and LINK maps.
+
+The [unit test](../simulation/unit/tb_flex.v) checks 26 changes, 1,664 ramp steps, stopped ticks and 133 rejected commands. The [system test](../simulation/system/tb_roles.v) moves sockets 09 and 02, samples all 12 digital positions 1,752 times in total and holds both Mains constant. [Icarus evidence](../reports/audit/repairs.json). No physical switches, voltage measurements or discharge times are modeled. An MCU failure during startup, clock loss or brownout requires fail-safe board behavior. See [V18](../../docs/validation/TEST-PLAN.md#v18-socket-direction).
+
+### Recovery and scene limits
+
+The integrated route validator requires 14 complete rows and rejects reserved IDs 180–191. The generic fabric retains its wider profile. A new tick cancels an unfinished source load before stale words can be used. A pass already running keeps its sources through drain, and publication is cancelled. Read 0114 for peak cycles including tick, 0115 for ticks during a busy pass and 0116 for ticks interrupting source preparation after configuration. All reset with the mixer. Use [the line compiler](../reference_models/control.py) before uploading maps to the local validator.
 
 ## PC connection handoff
 

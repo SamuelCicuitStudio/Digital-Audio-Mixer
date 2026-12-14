@@ -2,7 +2,7 @@
 `timescale 1ns/1ps
 // One sparse mixer. Load the current frame while idle, then pulse start.
 // A missing write is zero. Reads of buses are restricted to earlier rows.
-module betty_fabric #(parameter MAX_PASS=480) (
+module betty_fabric #(parameter MAX_PASS=480, REQUIRED_ROWS=0, SOURCE_LIMIT=192) (
     input wire clk, rst, begin_cfg, write_cfg, commit,
     input wire [31:0] data, apply_at,
     input wire [7:0] generation,
@@ -16,7 +16,8 @@ module betty_fabric #(parameter MAX_PASS=480) (
     output reg busy, done, out_valid,
     output reg [5:0] destination,
     output reg signed [31:0] result,
-    output reg partial, clip
+    output reg partial, clip,
+    input wire load_boundary
 );
     reg [32:0] samples [0:255];
     reg [191:0] present;
@@ -36,7 +37,7 @@ module betty_fabric #(parameter MAX_PASS=480) (
     reg bad_frame;
     assign fault = bad_frame || bad_config;
     wire fetch = running && !draining && !(fetched && job[26]);
-    route_table #(MAX_PASS) table_mem(clk,rst,begin_cfg,write_cfg,commit,data,apply_at,
+    route_table #(MAX_PASS,REQUIRED_ROWS,SOURCE_LIMIT) table_mem(clk,rst,begin_cfg,write_cfg,commit,data,apply_at,
         generation,launch,frame,bank^old_pass,pc,job,rows,bank,configured,pending,
         bad_config,applied,blend,switch_now);
 
@@ -97,7 +98,10 @@ module betty_fabric #(parameter MAX_PASS=480) (
             out_valid <= output_pipe[1];
             done <= end_pipe[1];
             if (end_pipe[1]) busy <= 0;
-            if (store) present[source_id] <= 1;
+            // A premature tick can abort loading before any bus runs.
+            // Preserve the active pass if busy, including its second graph.
+            if (load_boundary && !busy) present <= 0;
+            else if (store) present[source_id] <= 1;
             fetched <= fetch;
             read_ok <= fetched;
             if (fetch) pc <= pc+1'b1;

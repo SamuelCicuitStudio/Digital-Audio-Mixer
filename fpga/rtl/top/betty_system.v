@@ -26,10 +26,16 @@ module betty_system(
     output wire audio_ready,usb_enabled,
     input wire network_up,host_session
 );
-    reg [11:0] inputs;
+    wire [11:0] inputs,changed;
+    wire [5:0] level;
+    wire started;
+    wire [31:0] transaction,profile;
+    wire [287:0] drive;
     reg [11:0] bypass;
-    reg [1:0] rate;
-    reg join_group;
+    wire [1:0] rate;
+    wire join_group;
+    flex_guard flex(clk,rst,tick,wr && addr==0,wr && addr==12,data,
+        inputs,rate,join_group,started,changed,level,transaction,profile);
     reg [63:0] now,tag;
     reg [15:0] slack;
     reg [47:0] device_mac,peer_mac;
@@ -50,15 +56,22 @@ module betty_system(
     wire [4:0] adc_errors,usb_errors;
     wire [2:0] high;
     reg have_adc,have_usb,have_net;
-    wire [11:0] local_valid=inputs & {12{have_adc}};
+    wire [11:0] local_valid=inputs & {12{have_adc}} & ~(changed & {12{level==0}});
     reg [1727:0] capture;
     genvar i;
     generate for(i=0;i<12;i=i+1) begin: local_source
-        assign raw[24*i+:24]=local_valid[i] ? analog[24*i+:24] : 0;
+        // Only one side of a socket is active. Register the scale before
+        // the strip launch or DAC tick. Unchanged channels bypass it.
+        wire signed [23:0] audio=inputs[i] ? analog[24*i+:24] : outputs[24*i+:24];
+        reg signed [30:0] ramped;
+        always @(posedge clk) ramped<=audio*$signed({1'b0,level});
+        wire [23:0] value=changed[i] ? (level==0 ? 24'd0 : ramped[28:5]) : audio;
+        assign raw[24*i+:24]=local_valid[i] ? value : 0;
+        assign drive[24*i+:24]=inputs[i] ? 0 : value;
     end endgenerate
     // Previous completed frame is enqueued at a fixed tick, independent of
     // the number of jobs in the current scene.
-    wire [383:0] dac_word=audio_ready && !mute ? {48'b0,outputs} : 0;
+    wire [383:0] dac_word=audio_ready && !mute ? {48'b0,outputs[335:288],drive} : 0;
     audio_bridge converters(.clk(clk),.rst(rst),.bclk(adc_clk),.fs(adc_fs),
         .attached(1'b1),.linked(1'b0),.master(1'b1),.sd_in(adc_in),.sd_out(dac_out),
         .tick(tick),.tx_we(tick),.tx(dac_word),.rx(analog),.valid(adc_valid),.faults(adc_errors));
@@ -80,17 +93,15 @@ module betty_system(
         outputs,audio_ready,mix_status);
     always @(posedge clk) begin
         if(rst) begin
-            inputs<=12'h03f; bypass<=0; rate<=1; join_group<=0;
+            bypass<=0;
             now<=0; tag<=0; slack<=0; delay<=0;
             have_adc<=0; have_usb<=0; have_net<=0; capture<=0;
             device_mac<=48'h020000000001; peer_mac<=48'h020000000002;
             device_ip<=32'hc0000201; peer_ip<=32'hc0000202; net_epoch<=7;
         end else begin
             delay<={delay[4:0],tick};
-            if(wr) case(addr)
-                0: begin
-                    inputs<=data[11:0]; rate<=data[19:18]; join_group<=data[20];
-                end
+            if(wr && addr==11) bypass<=data[11:0];
+            if(wr && !started && !tick) case(addr)
                 4: device_mac[31:0]<=data;
                 5: device_mac[47:32]<=data[15:0];
                 6: peer_mac[31:0]<=data;
@@ -98,7 +109,6 @@ module betty_system(
                 8: device_ip<=data;
                 9: peer_ip<=data;
                 10: net_epoch<=data;
-                11: bypass<=data[11:0];
             endcase
             if(tick) begin
                 now<=now+1'b1; tag<=now;
@@ -126,6 +136,8 @@ module betty_system(
             9: local_status<=overruns;
             10: local_status<=arrival;
             11: local_status<={29'd0,high};
+            12: local_status<=transaction;
+            13: local_status<=profile;
             default: local_status<=0;
         endcase
         case(page)
@@ -133,5 +145,76 @@ module betty_system(
             2: status<=group_status;
             default: status<=local_status;
         endcase
+    end
+endmodule
+
+
+// Direction changes are coordinated with a trusted, separate MCU. This
+// block has no way to sense analog voltages or operate physical switches.
+// The MCU must prove isolation and drain old serial data before confirming.
+module flex_guard(
+    input wire clk,rst,tick,request,confirm,
+    input wire [31:0] data,
+    output reg [11:0] inputs,
+    output reg [1:0] rate,
+    output reg linked,started,
+    output reg [11:0] changed,
+    output reg [5:0] level,
+    output wire [31:0] transaction,
+    output wire [31:0] summary
+);
+    localparam IDLE=0, DOWN=1, DRAIN=2, MUTED=3, ISOLATED=4, APPLY=5, UP=6;
+    reg [2:0] state;
+    reg [11:0] target,nonce;
+    reg [7:0] rejects;
+    wire legal=data[31:21]==0 && data[17:12]==0 && data[19:18]!=3;
+    wire cold=!started && !tick;
+    wire same_profile=data[20:18]=={linked,rate};
+    wire matches=data[23:0]=={nonce,target};
+    assign transaction={5'b0,state,nonce,target};
+    assign summary={rejects,started,linked,rate,level,2'b0,inputs};
+    always @(posedge clk) begin
+        if(rst) begin
+            inputs<=12'h03f; target<=12'h03f; changed<=0;
+            linked<=0; rate<=1; state<=IDLE; level<=32;
+            nonce<=0; rejects<=0; started<=0;
+        end else begin
+            if(tick) begin
+                started<=1;
+                case(state)
+                    DOWN: begin
+                        level<=level-1'b1;
+                        if(level==1) state<=DRAIN;
+                    end
+                    // One complete muted enqueue before the MCU can acknowledge.
+                    DRAIN: state<=MUTED;
+                    APPLY: begin
+                        inputs<=target;
+                        state<=UP;
+                    end
+                    UP: begin
+                        level<=level+1'b1;
+                        if(level==31) begin changed<=0; state<=IDLE; end
+                    end
+                endcase
+            end
+            if(request) begin
+                if(!legal || confirm || state!=IDLE || (!cold && !same_profile))
+                    rejects<=rejects+1'b1;
+                else if(cold) begin
+                    inputs<=data[11:0]; target<=data[11:0];
+                    linked<=data[20]; rate<=data[19:18];
+                end else if(inputs!=data[11:0]) begin
+                    nonce<=nonce+1'b1;
+                    target<=data[11:0];
+                    changed<=inputs ^ data[11:0];
+                    state<=DOWN;
+                end
+            end else if(confirm) begin
+                if(matches && state==MUTED && data[31:24]==8'h51) state<=ISOLATED;
+                else if(matches && state==ISOLATED && data[31:24]==8'ha2) state<=APPLY;
+                else rejects<=rejects+1'b1;
+            end
+        end
     end
 endmodule

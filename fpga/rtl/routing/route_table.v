@@ -2,7 +2,7 @@
 `timescale 1ns/1ps
 // Version 1 shadow table. A swap request is bound to the next generation
 // and an exact 32-bit frame within this epoch. Reset on epoch change.
-module route_table #(parameter MAX_PASS=480) (
+module route_table #(parameter MAX_PASS=480, REQUIRED_ROWS=0, SOURCE_LIMIT=192) (
     input wire clk, rst, begin_cfg, write_cfg, commit,
     input wire [31:0] data, apply_at,
     input wire [7:0] generation,
@@ -27,9 +27,11 @@ module route_table #(parameter MAX_PASS=480) (
     wire guarded = pending || blend!=16;
     assign switch_now = pending && late==0;
     wire invalid = data[31:27]!=0 || rows>=64 || count==1023 ||
+                   (data[25:18]>=SOURCE_LIMIT && data[25:18]<192) ||
                    {1'b0,data[25:18]} >= (9'd192+rows);
     wire bad_end = !uploading || !closed || count==0 || data!=digest ||
                    generation!=applied+8'd1 || cost>MAX_PASS ||
+                   (REQUIRED_ROWS!=0 && rows!=REQUIRED_ROWS) ||
                    (configured && rows!=buses);
     always @(posedge clk) begin
         job <= jobs[{read_bank,addr}];

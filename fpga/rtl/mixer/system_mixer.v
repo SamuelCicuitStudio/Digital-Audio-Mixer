@@ -20,7 +20,8 @@ module system_mixer (
     reg [11:0] select_input,live,active;
     reg [31:0] apply_at;
     reg [7:0] generation;
-    reg [9:0] phase;
+    reg [9:0] phase, high_water;
+    reg [31:0] overruns,uncaptured;
     reg [31:0] misses,clips,partials;
     reg error;
     reg [335:0] outputs;
@@ -61,10 +62,10 @@ module system_mixer (
     wire overflow;
     // Q5.27 -> signed PCM24. Provide an extra sign bit for the quantizer.
     round_sat #(33,4,24) pcm({sum[31],sum},value,overflow);
-    betty_fabric #(184) matrix(clk,rst,wr && addr==16'h0900,wr && addr==16'h0901,
+    betty_fabric #(184,14,180) matrix(clk,rst,wr && addr==16'h0900,wr && addr==16'h0901,
         wr && addr==16'h0902,data,apply_at,generation,source_we,src,
-        {{4{sample[23]}},sample,4'b0},phase==244,frame,
-        configured,waiting,refused,applied,busy,last,valid,dest,sum,partial,clip);
+        {{4{sample[23]}},sample,4'b0},phase==244 && !tick,frame,
+        configured,waiting,refused,applied,busy,last,valid,dest,sum,partial,clip,tick);
     reg issued;
     reg [13:0] written;
     wire [13:0] updated=written | (14'b1<<dest);
@@ -91,7 +92,7 @@ module system_mixer (
             processed<=processed>>24; process_valid<=process_valid>>1; src<=src+1'b1;
         end
         if(rst) begin
-            phase<=1023; select_input<=4095; apply_at<=0; generation<=1;
+            phase<=1023; high_water<=0; overruns<=0; uncaptured<=0; select_input<=4095; apply_at<=0; generation<=1;
             issued<=0; complete<=0; outputs<=0; written<=0; live<=0; active<=0;
             error<=0; misses<=0; clips<=0; partials<=0;
             snapshot<=0; held_peak<=0; held_rms<=0;
@@ -112,6 +113,7 @@ module system_mixer (
                 written<=updated;
             end
             if(last && issued) begin
+                if(phase<1023 && phase+1'b1>high_water) high_water<=phase+1'b1;
                 complete<=&updated;
                 issued<=0;
             end
@@ -119,6 +121,8 @@ module system_mixer (
             if(tick) begin
                 // Silence on a deadline miss and never publish a partial set.
                 if(configured && !complete) misses<=misses+1'b1;
+                if(busy) overruns<=overruns+1'b1;
+                if(configured && phase!=1023 && phase<=244) uncaptured<=uncaptured+1'b1;
                 issued<=0; complete<=0; written<=0;
                 phase<=busy ? 1023 : 1;
             end
@@ -139,6 +143,9 @@ module system_mixer (
             7: status<={8'd0,pending,bank};
             8,9,10,11,12,13,14,15,16,17,18,19:
                 status<={15'd0,gain[17*(addr[4:0]-8)+:17]};
+            20: status<={22'd0,high_water};
+            21: status<=overruns;
+            22: status<=uncaptured;
             default: status<=0;
         endcase
     end

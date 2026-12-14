@@ -32,3 +32,11 @@ An invalid or late source contributes zero, never stale RAM. Keep the other cont
 - Allow raw and processed recording, pre/post-EQ, pre/post-fader and independent sidechain sends. Assign effects engines and returns by explicit budget.
 - Provide internal PFL, AFL, solo-in-place and configurable monitor buses. Audition these on an assigned wired output or recording tap. The physical PHONES jack follows Main L/R. Guard destructive solo-in-place separately from listen-only modes.
 - Prove 6/6, arbitrary mixed directions, 12/0 and 0/12 with fixed Main present. Stress 192 IDs with dense and sparse graphs, unavailable sources, maximum fan-out, feedback attempts and mid-stream commits. Freeze only profiles that meet their resource and timing limits.
+
+## Admission for the integrated mixer
+
+Call [compile_line](../reference_models/control.py) on the whole proposed graph before writing any table. Give it a stable logical block per member, exactly one gateway, the twelve-bit direction masks, every bus in Main L, Main R, FLEX 1–12 order and all host or outboard connections. Use numeric IDs from [the system map](INTEGRATION-INTERFACE.md#sample-map). An admitted upstream source does not reserve a physical output. Each member has 184 cycles per pass, leaving 86 terms after row overhead.
+
+The compiler checks direct and indirect cycles through declared monitoring paths, including returns inside NETWORK capture. It propagates endpoint provenance through referenced rows so a destination cannot combine local USB with NETWORK playback. A dedicated delay tank may have one internal return with positive delay and absolute gain below unity. Its worst-case peak scales by 1/(1−|g|). No other feedback exemption exists. The bound sums absolute gains for unit-peak PCM sources. At 16 times full scale internal Q5.27 may saturate, so admission fails. Peaks over unity at the output are reported for gain staging. A bound overestimates cancellation. Review and attenuate before enabling a physical output.
+
+The [tests](../tests/regression/test_control.py) cover loop rejection, mix-minus, overload, single-destination ownership and per-link bandwidth. Linux must make admission mandatory for every scene, including both sides of a fade, and verify all members agree before arming. The FPGA only knows its own rows. An undocumented DAW or analog patch is outside the graph.
