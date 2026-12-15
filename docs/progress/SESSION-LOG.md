@@ -632,3 +632,11 @@ The [launcher](../../fpga/scripts/ise.sh) now records placement hashes and check
 **14 December 2026 — Independent clock edges and queue order**
 
 The [FIFO induction checks](../../fpga/reports/audit/fifo-proof.json) passed for the full eight by 384-bit queue, including independent stalls, simultaneous edges, reset and preservation of every stored bit outside the accepted write. Two one-bit control runs reached a refused ninth write and a simultaneous read and write across pointer wrap. Icarus and Verilator also agreed on all counters in the existing [40,000-clock trials](../../fpga/simulation/unit/tb_fifo.v) at both drift signs. The [clock review](../../fpga/docs/CLOCK-ARCHITECTURE.md#queue-behavior-with-independent-clocks) keeps physical skew, reset recovery and metastability open. No design change or ISE restart was required.
+
+## S031A
+
+**15 December 2026 — Single-CPU routing retry**
+
+The four-CPU experiment reached the fourth PAR phase with 215,505 connections outstanding. This was the last count before the requested stop, roughly four hours after launch by the host clock. The guest reported less than one elapsed hour. After the stop signal PAR aborted with exit code 134. Its output NCD still matched the [saved MAP digest](#s030y). The launcher rejected the incomplete route and skipped TRCE. Neither interrupted run qualifies a clock rate. The two runs used different guest clock settings and stopped at different points, so these observations cannot establish a general speedup.
+
+After a clean shutdown we restored one virtual CPU, the original KVM clock and 6 GiB of RAM. All twelve saved implementation files passed SHA-256 verification. A fresh [routing-only run](../../fpga/audit/README.md#restart-after-map) verified the copies of the NCD and PCF again before launching PAR. This preserves the [revision T placement](../../fpga/reports/audit/map-T.json), including all eight parametric bands on each input.

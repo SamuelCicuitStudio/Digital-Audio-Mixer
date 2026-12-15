@@ -81,25 +81,28 @@ The timing reader also accepts the original `betty_strip` implementation directo
 
 The timing revision used the [frozen launcher](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/8461e05/fpga/scripts/ise.sh). During an operator-requested stop, the first PAR process left a copy of the placed design called `routed.ncd`. It had the exact SHA-256 digest of `mapped.ncd`. The launcher proceeded to TRCE. We stopped that invocation and excluded the unfinished run. The current launcher saves digests before PAR and checks the routing completion line before invoking TRCE.
 
-For the four-CPU retry, retain the original single-CPU MAP result and constraints. A fresh run of `ise_parallel.sh` also changes MAP parallelism. To repeat the routing-only experiment use a new directory, the original verified `map.sha256` manifest and the two files below. Source the Linux ISE 14.7 settings first. Set `saved` to the absolute path of the preserved implementation directory.
+Both retries retain the original single-CPU MAP result and constraints. A fresh run of `ise_parallel.sh` also changes MAP parallelism. To repeat the single-CPU retry, source the Linux ISE 14.7 settings first and set `saved` to the absolute path of the preserved implementation directory. The steps below check the placement and constraints in both locations. They also preserve the reports needed for the timing review.
 
 ```bash
 (
     set -eo pipefail
+    (cd "${saved:?}" && sha256sum -c map.sha256)
     work=$(mktemp -d)
     echo "$work"
     cd "$work"
     cp "${saved:?}"/{mapped.ncd,design.pcf,map.sha256,design.syr,design.bld,mapped.mrp,map.log} .
     sha256sum -c map.sha256
-    par -mt 4 -w -ol high mapped.ncd routed.ncd design.pcf >par.log 2>&1
+    nice -n 6 par -w -ol high mapped.ncd routed.ncd design.pcf >par.log 2>&1
     test -s routed.ncd
     grep -Fq 'All signals are completely routed.' routed.par
-    trce -v 10 -u 10 -tsi interactions.tsi routed.ncd design.pcf -o timing.twr >trce.log 2>&1
+    nice -n 6 trce -v 10 -u 10 -tsi interactions.tsi routed.ncd design.pcf -o timing.twr >trce.log 2>&1
     grep -q '^Analysis completed' timing.twr
 )
 ```
 
-A completed analysis can contain negative slack. Use the timing reader above and retain failed constraints. For a historical MAP review pass the frozen source tree as the third argument of `map_review.py` so the launcher digest is also checked. Record the actual PAR flags and distinguish host elapsed time from the virtual machine clock.
+The [interrupted four-CPU experiment](../../docs/progress/SESSION-LOG.md#s031a) used `par -mt 4 -w -ol high mapped.ncd routed.ncd design.pcf` in a separate directory. Record the actual PAR flags and distinguish host elapsed time from the virtual machine clock.
+
+A completed analysis can contain negative slack. Use the timing reader above and retain failed constraints. For a historical MAP review pass the frozen source tree as the third argument of `map_review.py` so the launcher digest is also checked.
 
 Run `python3 audit/launcher_test.py -v` under Linux or WSL to exercise the single and multiple CPU launchers in an isolated temporary directory. Stub commands simulate interruption, empty NCD, truncated timing, inconsistent error counts and thread limits. These tests verify shell behavior only. Set `ISE_PASS_DIR` to a completed, passing probe, DSP, foundations or strip directory to include the exporter test. This checks the original reports, then corrupts temporary copies to verify rejection of a missing footer and a contradictory error total.
 
