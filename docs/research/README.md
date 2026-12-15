@@ -9,7 +9,7 @@ This index links to research as it begins. Candidate parts are leads to verify a
 | R03 | ADC and DAC | AK5578EN, AK4458VN, TI PCM1840/PCM1865 and alternatives; official group delay by rate/filter, actual TDM modes, phase, noise, availability | OPEN |
 | R04 | [XC7A200T resource study](../../fpga/docs/FPGA-RESOURCE-BUDGET.md) | [Device confirmed](../decisions/ADR-003.md). Measure precision, DSP and RAM cost, timing, clock resources, bank limits and IP compatibility. | [IN PROGRESS](../../fpga/docs/FPGA-VALIDATION-REPORT.md) |
 | R05 | [Local USB audio and service](../decisions/ADR-004.md) | Compare HS controller choices, asynchronous UAC2 feedback, high-bandwidth endpoints, DMA, OS compatibility, service and ASIO. | IN PROGRESS |
-| R06 | [Shared Gigabit Ethernet](../decisions/ADR-010.md) | Compare internal switch with FPGA classification. Check controller and browser traffic, queue priority, clocking, driver compatibility and discovery. | IN PROGRESS |
+| R06 | [Shared Gigabit Ethernet](../decisions/ADR-010.md) | Verify direct PHY timing and FPGA classification. Check controller and browser traffic, queue priority, clocking, driver compatibility and discovery. | IN PROGRESS |
 | R07 | [Clock and synchronization](../../fpga/docs/CLOCK-ARCHITECTURE.md) | Audio oscillator, jitter, reset, framing, USB feedback, Ethernet timing, LINK clock recovery, alignment and failure containment. | OPEN |
 | R08 | [Power, EMI and PCB](POWER.md) | Rate the supply and control noise under P48, USB PD, simultaneous audio, hotspot and packet load. | IN PROGRESS |
 | R09 | Browser control and wired listening | Multi-client state, permissions, hotspot coverage, control-only isolation, PHONES and band AUX verification. | OPEN |

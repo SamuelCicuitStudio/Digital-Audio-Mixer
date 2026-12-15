@@ -906,9 +906,9 @@ draw(
       245,
       rect(0, 0, 335, 265, dark, 14) +
         label(167, 68, 'NETWORK', 25, cyan) +
-        label(167, 124, 'Packet classifier', 25) +
-        label(167, 165, 'or internal switch', 23) +
-        label(167, 220, 'Candidate', 20, cyan),
+        label(167, 124, 'Gigabit PHY', 25) +
+        label(167, 165, 'to FPGA MAC', 23) +
+        label(167, 220, 'FPGA classifier', 20, cyan),
     ) +
     arrow(962, 318, 1092, 252, sea, true, 5) +
     arrow(962, 449, 1092, 542, '#6945a2', true, 5) +

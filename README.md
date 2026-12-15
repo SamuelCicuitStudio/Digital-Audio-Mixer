@@ -12,7 +12,7 @@ BETTY is a compact mixer for live sound engineers. Patch twelve flexible analog 
 
 **FPGA validation in progress.** Six simulated mixers have exchanged audio at 48, 96 and 192 kHz. The first complete FPGA route missed its timing target. Hardware selection is on hold.
 
-[Measured results](fpga/docs/FPGA-VALIDATION-REPORT.md#engineering-dashboard) · [Engineering audit](fpga/docs/FPGA-ENGINEERING-AUDIT.md#review-index) · [Interactive FPGA map](fpga/board-ui/README.md) · [Hardware criteria](fpga/docs/PHASE-9-RESULTS.md) · [Build the Verilog project](fpga/README.md) · [FPGA specification](fpga/docs/FPGA-ARCHITECTURE.md)
+[Measured results](fpga/docs/FPGA-VALIDATION-REPORT.md#engineering-dashboard) · [Engineering audit](fpga/docs/FPGA-ENGINEERING-AUDIT.md#review-index) · [NETWORK, LINK and USB diagram](fpga/docs/FPGA-INTERCONNECT.md) · [Interactive FPGA map](fpga/board-ui/README.md) · [Hardware criteria](fpga/docs/PHASE-9-RESULTS.md) · [Build the Verilog project](fpga/README.md) · [FPGA specification](fpga/docs/FPGA-ARCHITECTURE.md)
 
 [![BETTY fit study showing the pressed lid, one Wi-Fi connection, NETWORK and two rows of FLEX sockets](mechanical/fit-view.png)](mechanical/README.md)
 

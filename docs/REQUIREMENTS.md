@@ -20,7 +20,7 @@
 | REQ-FPGA-002 | CONFIRMED | The controller manages control, updates, scenes and ordinary network traffic. Keep USB HS PHY and UAC2 in an external controller with bounded PCM and feedback exchange. |
 | REQ-FPGA-003 | PROPOSED | Evaluate 192 internal streams and a scheduled routing engine with atomic changes, mute on missing sources and feedback prevention. Size per-profile capacity separately from physical and host channel counts. |
 | REQ-FPGA-004 | CONFIRMED | Require reproducible self-checking Verilog and Python tests, implementation and timing evidence before selecting dependent hardware. See [V24](validation/TEST-PLAN.md#v24-unified-fpga). |
-| REQ-USB-001 | CONFIRMED | Provide one front USB-C High-Speed USB 2.0 peripheral for local multichannel recording, playback and service. No USB host port. |
+| REQ-USB-001 | CONFIRMED | Provide one front USB-C High-Speed USB 2.0 peripheral for local multichannel recording, playback and service. Provide USB recovery even if the FPGA cannot start. No USB host port. |
 | REQ-USB-002 | CONFIRMED | Retain Windows ASIO support as a professional audio requirement. Target USB Audio Class 2.0 and native OS drivers for ordinary local use. Qualify ASIO, supported profiles and licensing separately from the network driver. |
 | REQ-USB-003 | PROPOSED | Check direct twelve-channel and universal 12 capture + 12 playback profiles at 48, 96 and 192 kHz. Exclude separate Main returns from these figures. |
 | REQ-USB-004 | CONFIRMED | While a PC session is active on NETWORK, only that box may serve USB audio, limited to its own channels. Both connections can be present on that box. Disable secondary USB audio. |
@@ -31,7 +31,7 @@
 | REQ-NET-002 | CONFIRMED | Keep one Wi-Fi control hotspot for phone, tablet and computer. Permit control and meter data only. Verify absence of audio over Wi-Fi. |
 | REQ-NET-003 | PROPOSED | Authenticated multi-client control, live meters, reconnect/state sync, recovery and secure update. Define permissions and client count. |
 | REQ-NET-004 | CONFIRMED | Provide a BETTY Virtual Soundcard with configurable channel profiles for one to six units and one logical PC interface via NETWORK. |
-| REQ-NET-005 | PROPOSED | Prioritise audio and synchronisation over management. Compare internal switching with packet classification. Bound queue delay, loss, clock error and recovery under load. |
+| REQ-NET-005 | CONFIRMED | Connect the front Gigabit PHY directly to the FPGA. Prioritise audio and synchronisation over management. Bound queue delay, loss, clock error and recovery under load. |
 | REQ-LINK-001 | CONFIRMED | Each unit has dedicated rear RJ45 LINK A and B with CAT5e/CAT6 cabling for deterministic intermodule sound and timing. Chain up to six boxes B to A. Allow the master at any position. |
 | REQ-LINK-002 | CONFIRMED | Allow the computer to use NETWORK on any member of a locked chain. Select one serving box automatically. Keep the same clock leader, channel map and group identity when the PC moves. Validate both branches. |
 | REQ-LINK-003 | PROPOSED | Synchronize units, align local and remote audio, preserve channel assignments during link faults and keep unaffected local inputs live. Set limits for drift, skew, delay and recovery before testing. |
