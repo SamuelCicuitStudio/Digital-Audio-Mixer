@@ -211,7 +211,7 @@ In revision T, [gateway.v L110](https://github.com/SamuelCicuitStudio/Digital-Au
 - Require valid reports from every configured branch before accepting an empty request set. Preserve the message format. A relay with missing evidence withholds its report toward the opposite end.
 - [Exercise every leader and PC position](../audit/idle_scan.v), no PC, lost messages, damaged CRCs and reconnect. Check serial audio with USB active on all boxes.
 - Effort S · Depends on B11, synchronized sample ticks, trusted neighbor counts and consistent relay behavior.
-- Resolved · Revision U passes the [cold-start matrix](../reports/audit/idle-scan-U.txt) and [combined stage](../reports/audit/main-stage-U.json) in simulation. No unintended USB word appeared. Scope excludes a PC joining an active show, stale samples downstream, mixed relay versions and physical mute. [U hierarchy](../reports/audit/structure-U.json) shows 123 LUTs and 79 flip-flops directly in the gateway, against 85 and 76 for [T](../reports/audit/structure-T.json) with the same Yosys flow. Timing is unverified for U.
+- Resolved · Revision U passes the [cold-start matrix](../reports/audit/idle-scan-U.txt), [270 complete-system startups](FPGA-VALIDATION-REPORT.md#every-leader-and-pc-position) and [combined stage](../reports/audit/main-stage-U.json) in simulation. No unintended USB word appeared. Scope excludes a PC joining an active show, stale samples downstream, mixed relay versions and physical mute. [U hierarchy](../reports/audit/structure-U.json) shows 123 LUTs and 79 flip-flops directly in the gateway, against 85 and 76 for [T](../reports/audit/structure-T.json) with the same Yosys flow. Timing is unverified for U.
 
 ### B34
 

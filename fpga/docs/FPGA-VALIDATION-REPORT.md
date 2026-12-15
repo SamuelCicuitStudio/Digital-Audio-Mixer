@@ -168,7 +168,7 @@ Both the simulator and trace reader must pass. Keep the raw Verilog output log, 
 
 ## Every leader and PC position
 
-[T position matrix and trace hashes](../reports/audit/roster-T.json) · [Original generator](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/fb7a34a/fpga/audit/roster.py) · [Original negative control](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/fb7a34a/fpga/audit/roster_negative.py) · [Commands](../audit/README.md#all-timing-leaders-and-pc-positions)
+[U ownership and packet results](../reports/audit/roster-U.json) · [T position matrix and trace hashes](../reports/audit/roster-T.json) · [Original generator](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/fb7a34a/fpga/audit/roster.py) · [Original negative control](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/fb7a34a/fpga/audit/roster_negative.py) · [Commands](../audit/README.md#all-timing-leaders-and-pc-positions)
 
 For a line of U boxes, fix the timing preference at one of U physical positions and connect the PC to one of U positions, including the same one. Repeat all U² pairs at 48, 96 and 192 kHz. The simulator resets and supplies an agreed roster before each case. When the two zero-based positions sum to an odd number, reverse the mapping between physical position and persistent logical block. This exercises 132 reversed cases. The inactive instances beyond the end of a shorter line remain in reset.
 
@@ -180,6 +180,12 @@ For a line of U boxes, fix the timing preference at one of U physical positions 
 | 5 | 25 | 75 | 19,500 | 3,900 |
 | 6 | 36 | 108 | 33,696 | 5,616 |
 | Total | 90 | 270 | 68,640 | 14,040 |
+
+**What changed on U.** The older check focused on the settled line. The new one also follows control from the first tick, with USB controllers attached to every box. Over 20,520 sample intervals, the simulation checked who served the PC and which USB bridge was enabled on every core clock. On 79,800 checks of FLEX 8, only the serving box could contribute a USB return. Its first expected return occurred two sample ticks after the grant when FLEX 8 was assigned as an output.
+
+The roster took effect in sample 5. All 60 cases with the PC at the timing leader acquired service in sample 6. In the other 210, the leader waited for both sides of the line and the grant traveled back to the PC. The latest grant arrived in sample 16. These sample numbers count from zero. They describe the scripted digital startup with a ready supervisor, excluding network and USB negotiation.
+
+The five capture files match the T hashes byte for byte across all 14,040 packets. The [negative test](../audit/roster_negative.py) separately rejected early ownership, early USB, an incomplete observation and a missing observation at each line length. Those 20 altered logs leave the PCM intact. A separate test alters the PCM and preserves the packet checksums.
 
 Each case sends 76 frames. The last 52 check the timing identity, exactly one serving member, USB enable, packets, Main L/R, a 16-sample polarity transition and selected FLEX sends. The final logical box uses all twelve inputs. Each other box uses six inputs and six outputs. NETWORK fills all reserved return positions. The mixer selects a group return for FLEX 7 and local USB for FLEX 8 where available. The observed peak was 616 clocks in every case. Nonunity strip processing has a [separate experiment](#six-boxes-with-distinct-dsp-parameters).
 
