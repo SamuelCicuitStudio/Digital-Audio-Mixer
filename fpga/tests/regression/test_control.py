@@ -73,6 +73,107 @@ class Admission(unittest.TestCase):
                     masks, block, scenes, extra=[Wire(f"record/{port}", "net/0"), cable]
                 )
 
+    def test_valid_external_addresses_only(self):
+        shape = {2: 1}
+        scene = {2: empty()}
+        for before in (None, scene):
+            for port in ["out/2/Main L", "out/2/Main R", "out/2/FLEX 12"]:
+                compile_line(
+                    shape,
+                    2,
+                    scene,
+                    previous=before,
+                    extra=[
+                        Wire(port, "fx/insert"),
+                        Wire("fx/insert", "delay/room"),
+                        Wire("delay/room", "delay/room", 0.25, 4),
+                        Wire("delay/room", "adc/24"),
+                        Wire("capture/11", "usb/11"),
+                        Wire("record/71", "net/71"),
+                    ],
+                )
+            for source in (
+                "out/2/Main l",
+                "out/2/FLEX 1",
+                "out/0/Main R",
+                "out/2/FLEX 02",
+                "record/72",
+                "capture/12",
+                "capture/01",
+                "adc/24",
+                "processed/24",
+                "net/2",
+                "usb/0",
+                "@bank/0/out/2/Main L",
+                "fx/",
+                "recrd/0",
+                "",
+                1,
+            ):
+                with (
+                    self.subTest(source=source),
+                    self.assertRaisesRegex(ValueError, "endpoint"),
+                ):
+                    compile_line(
+                        shape, 2, scene, previous=before, extra=[Wire(source, "adc/24")]
+                    )
+            for target in (
+                "out/2/Main R",
+                "capture/0",
+                "record/1",
+                "usb/12",
+                "net/72",
+                "adc/024",
+                "adc/25",
+                "adc/0",
+                "adc/24 ",
+                "processed/24",
+                "delay/room/2",
+                "@bank/1/out/2/Main R",
+                None,
+            ):
+                with (
+                    self.subTest(target=target),
+                    self.assertRaisesRegex(ValueError, "endpoint"),
+                ):
+                    compile_line(
+                        shape,
+                        2,
+                        scene,
+                        previous=before,
+                        extra=[Wire("capture/0", target)],
+                    )
+
+    def test_exact_ids_preserve_network_feedback(self):
+        masks = {0: 0, 5: 0}
+        scenes = {0: empty(), 5: empty()}
+        scenes[5]["FLEX 7"] = [(36 + 66, 1)]
+        cable = [Wire("record/66", "net/66")]
+        for previous in (None, scenes):
+            for bad in [66.0, "66", False, True, [], None]:
+                with (
+                    self.subTest(slot=bad),
+                    self.assertRaisesRegex(ValueError, "conflicting"),
+                ):
+                    compile_line(
+                        masks, 0, scenes, previous=previous, returns=[bad], extra=cable
+                    )
+            with self.assertRaisesRegex(ValueError, "feedback"):
+                compile_line(
+                    masks, 0, scenes, previous=previous, returns=[66], extra=cable
+                )
+            for bad in (False, 0.0):
+                with self.assertRaisesRegex(ValueError, "membership"):
+                    compile_line(masks, bad, scenes, previous=previous, returns=[66])
+                with self.assertRaisesRegex(ValueError, "membership"):
+                    compile_line(
+                        masks, 0, {bad: empty(), 5: empty()}, previous=previous
+                    )
+            with self.assertRaisesRegex(ValueError, "profile"):
+                compile_line(
+                    masks, 0, scenes, previous=previous, returns=[66], rate=96000.0
+                )
+
     def test_ownership_and_loop_propagation(self):
         scene = empty()
         scene["Main L"] = [(24, 1)]

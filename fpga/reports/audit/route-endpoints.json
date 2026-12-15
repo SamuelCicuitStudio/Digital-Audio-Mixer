@@ -1,0 +1,37 @@
+{
+  "scope": "Offline scene compiler only. Two linked boxes, 72 positions, static and live fade. No physical cable discovery.",
+  "baseline_control_sha256": "2da9a373b1e6e0095c8efc58725a4aa4fe3675205814d67ca9461642867816e4",
+  "inputs_sha256": {
+    "audit/route_endpoints.py": "988694f2c95e172fc0a9a45cd64352733a73deb0590bdd7ccf815a53397ea7df",
+    "reference_models/control.py": "b62232c4bba721a79464ba47facf7043f907f078d41da14bffaab3aeee48efc6",
+    "reference_models/fixed_point/fabric.py": "f44f701ea730e3624da90409ff000da5a622be8cac634271a93a935759526f74"
+  },
+  "before": {
+    "counts": {
+      "open_accepted": 144,
+      "host_loop_rejected": 144,
+      "socket_loop_rejected": 144,
+      "numeric_alias_accepted": 144,
+      "capture_alias_accepted": 144,
+      "playback_alias_accepted": 144,
+      "output_alias_accepted": 144,
+      "input_alias_accepted": 144,
+      "boolean_alias_accepted": 4
+    },
+    "valid_aux_words_sha256": "8da502a929830a50e782666213aec391a1f7d9faff8e9f9ee01f274935a99ea3"
+  },
+  "after": {
+    "counts": {
+      "open_accepted": 144,
+      "host_loop_rejected": 144,
+      "socket_loop_rejected": 144,
+      "numeric_alias_rejected": 144,
+      "capture_alias_rejected": 144,
+      "playback_alias_rejected": 144,
+      "output_alias_rejected": 144,
+      "input_alias_rejected": 144,
+      "boolean_alias_rejected": 4
+    },
+    "valid_aux_words_sha256": "8da502a929830a50e782666213aec391a1f7d9faff8e9f9ee01f274935a99ea3"
+  }
+}

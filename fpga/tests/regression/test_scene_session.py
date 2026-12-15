@@ -32,6 +32,28 @@ def done(ticket=1, frame=25, generation=2):
 
 
 class Staging(unittest.TestCase):
+    def test_daw_monitor_send_keeps_local_mix_and_rejects_feedback(self):
+        old = scenes()
+        old[0]["FLEX 9"] = [(12, 0.5)]
+        with self.assertRaisesRegex(ValueError, "endpoint"):
+            session(old, [Wire("out/0/FLEX 09", "adc/1")])
+        s = session(old, [Wire("out/0/FLEX 9", "adc/1"), Wire("capture/1", "usb/3")])
+        mixed = scenes()
+        mixed[0]["FLEX 9"] = [(12, 0.5), (27, 0.25)]
+        with self.assertRaisesRegex(ValueError, "feedback"):
+            s.stage(mixed, now=4, target=10)
+        self.assertEqual((s.state, s.generation), ("settled", 1))
+        # Switch to a separate DAW output. The existing strip is still sent.
+        mixed[0]["FLEX 9"][1] = (28, 0.25)
+        staged, warnings = s.stage(mixed, now=5, target=10)
+        self.assertEqual(warnings, {})
+        self.assertEqual([x.ticket for x in staged], [1, 1])
+        jobs = [word for addr, word in staged[0].writes if addr == 0x901]
+        self.assertEqual(
+            jobs[10:12], [(12 << 18) | 16384, (1 << 26) | (28 << 18) | 8192]
+        )
+        self.assertEqual(len(jobs), 15)
+
     def test_private_active_state_and_crossfade(self):
         old, new = scenes(), scenes()
         old[0]["Main R"] = [[0, 1.5]]

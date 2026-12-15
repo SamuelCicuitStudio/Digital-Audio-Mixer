@@ -126,6 +126,42 @@ def link_margins(rate, capacity, coding=1, framing=0, grant_framing=None, adapte
     return remaining
 
 
+def _check_external(wires, masks, inputs, outputs):
+    """Match each declared cable to the actual direction and spelling of its pins."""
+    # The PC sees fixed-width captures. Inactive lanes still have valid names.
+    sources = {f"capture/{i}" for i in range(12)}
+    sources.update(f"record/{i}" for i in range(72))
+    sources.update(f"out/{u}/{row}" for u in masks for row in ROWS[:2])
+    sources.update(f"out/{i // 12}/{ROWS[2 + i % 12]}" for i in outputs)
+    sinks = {f"adc/{i}" for i in inputs}
+    sinks.update(f"usb/{i}" for i in range(12))
+    sinks.update(f"net/{i}" for i in range(72))
+
+    def check(name, valid):
+        if type(name) is str and name and name == name.strip() and name.isprintable():
+            if name in valid:
+                return
+            # Simple names represent external equipment. Keep structured
+            # addresses closed so typos cannot create imaginary mixer pins.
+            prefix, slash, label = name.partition("/")
+            if not slash and not name.startswith("@"):
+                return
+            if (
+                prefix in ("delay", "fx")
+                and label.strip() == label
+                and label
+                and "/" not in label
+            ):
+                return
+        raise ValueError(f"invalid external endpoint {name!r}")
+
+    for wire in wires:
+        if type(wire) is not Wire:
+            raise ValueError("expected an external Wire")
+        check(wire.source, sources)
+        check(wire.destination, sinks)
+
+
 def compile_line(
     masks,
     gateway,
@@ -153,6 +189,8 @@ def compile_line(
     if (
         not 1 <= len(masks) <= 6
         or masks.keys() != scenes.keys()
+        or any(type(u) is not int for u in scenes)
+        or type(gateway) is not int
         or gateway not in masks
     ):
         raise ValueError("unknown gateway or incomplete membership")
@@ -164,6 +202,8 @@ def compile_line(
         for k, m in masks.items()
     ):
         raise ValueError("invalid logical block")
+    if type(rate) is not int:
+        raise ValueError("invalid profile")
     if len(masks) > 1:
         margins = link_margins(
             rate, capacity, coding, framing, grant_framing, adapter_ns
@@ -178,19 +218,17 @@ def compile_line(
     returns = tuple(returns)
     if len(masks) == 1 and returns:
         raise ValueError("no standalone LINK return")
-    if len(set(returns)) != len(returns) or not set(returns) <= outs:
+    if (
+        any(type(i) is not int for i in returns)
+        or len(set(returns)) != len(returns)
+        or not set(returns) <= outs
+    ):
         raise ValueError("conflicting return")
     edges = list(extra)
+    _check_external(edges, masks, ins, outs)
     prior = None
     blended = set()
     if previous is not None:
-        if any(
-            w.destination.startswith("out/")
-            or w.source.startswith("@bank/")
-            or w.destination.startswith("@bank/")
-            for w in edges
-        ):
-            raise ValueError("external edge writes a reserved mixer node")
         prior, _ = compile_line(
             masks,
             gateway,

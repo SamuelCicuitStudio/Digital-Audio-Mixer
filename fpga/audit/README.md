@@ -318,6 +318,20 @@ python3 -m unittest discover -s tests/regression
 
 The [reader](standalone.py) checks the test inputs, normal system completion, per-tick packet length and 366 audio frame bytes. The 72 bytes of interleaved management traffic contribute to the length. Their content is outside this comparison. The policy check separately declares one input and compares closed and open paths for standalone NETWORK, grouped NETWORK and standalone USB. See the [slot example](../docs/AUDIO-FABRIC.md#capture-paths-after-leaving-a-chain).
 
+### External route admission
+
+From `fpga/` with a full clone and Python 3.11+, export the old file in Bash to preserve the exact bytes. The [comparison](route_endpoints.py) checks its SHA-256 before importing it. It exercises both a static load and a fade for each position and verifies the exact processed-input and DAW weights in the AUX row.
+
+```bash
+mkdir -p build
+git show 42270d9:fpga/reference_models/control.py > build/control-before-B36.py
+python3 audit/route_endpoints.py build/control-before-B36.py build/route-endpoints.json
+cmp reports/audit/route-endpoints.json build/route-endpoints.json
+python3 -m unittest discover -s tests/regression
+```
+
+See the [address rules](../docs/AUDIO-FABRIC.md#declaring-external-connections) and [results](../reports/audit/route-endpoints.json). Older scene and transport reports keep the compiler digest from their own run. The [Verilator replay after B36](../reports/audit/scene-commit-B36.json) used the partial delivery procedure below. Its command stream, all 384 snapshots and all 64 supervisor decisions match the [earlier run](../reports/audit/scene-commit.json). The test exercises a separate six-mixer fixture with local signals. It does not simulate an external DAW.
+
 ### Partial scene delivery
 
 Start from `fpga/` with the current checkout, Python 3.11+, the vector dependencies, Verilator 5.020 with a C++ toolchain, and Icarus Verilog 12.0. Use two new folders. The four-state run exercises six mixer instances over 64 separate resets and can take much longer than the compiled simulation.

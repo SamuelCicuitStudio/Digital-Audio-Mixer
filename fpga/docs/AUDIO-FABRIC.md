@@ -57,6 +57,31 @@ A row may distribute a source to several destinations or mix many sources. Gain 
 
 The [sustained workload](../reports/audit/soak.json) changed the active graph every 32 sample frames using seeded, opposite-signed weight pairs and alternating Main polarity. It exercised eight-bit route generation wrap, 256 route uploads after startup, 255 repeated unity-strip uploads, stereo Main and local USB alongside remote playback. During the 8,192-frame run, 49,008 unit-frame comparisons passed after warm-up. The [independent strip test](../reports/audit/latency.json) uses different settings on every input.
 
+## Add a DAW return to a live monitor
+
+A DAW output is another source in the selected AUX row. Keep the existing physical output, input sends and master. For example, on the serving unit with the first eight sockets set to input, FLEX 9 can carry a processed vocal from input 1 plus a click from USB 05. Main L/R can omit the click. The [UI walkthrough](../../control-ui/README.md#add-daw-playback-to-a-wired-monitor) shows the controls. Its signal indicator is simulated.
+
+| Contribution to the FLEX 9 row | Mixer source ID | Example linear gain |
+| --- | --- | --- |
+| Existing processed vocal | 12 | 0.50 |
+| Extra USB 05 send | 28 | 0.25 |
+
+The [session test](../tests/regression/test_scene_session.py) checks both coefficients in the staged register writes. It first tries USB 04 with the output cabled back to input 2 and a DAW echo from USB capture 02 to playback 04. That route is rejected before any writes. USB 05 breaks the loop. The first accepted transaction still has ticket 1. The test supplies both connections explicitly. It cannot tell whether the host has monitored a recording track or a person has moved a cable.
+
+### Declaring external connections
+
+In `compile_line`, add one `Wire(source, destination)` to `extra` per external signal path. Hardware addresses use exact spelling. Numeric IDs start at zero, without padding. Printed FLEX labels start at one. For example, the loop above uses `Wire("out/0/FLEX 9", "adc/1")` and `Wire("capture/1", "usb/3")`. Rebuild admission after any change to the physical setup or DAW monitoring.
+
+| External connection | Allowed source | Allowed destination |
+| --- | --- | --- |
+| Analog | `out/<block>/Main L`, `out/<block>/Main R` or `out/<block>/FLEX 1` through `FLEX 12` on an output | `adc/<0…71>` on an active input |
+| PC | `capture/<0…11>` for local USB or `record/<0…71>` for NETWORK | `usb/<0…11>` or `net/<0…71>` |
+| External processing | A plain external name, `fx/<name>` or `delay/<name>` | The same naming rules |
+
+A fixed capture lane can be silent. Its address stays valid. The `returns` list contains integer NETWORK positions broadcast into available output slots in a chain. These can come back in the recording image, so a DAW echo from the same slot can close a loop without an analog cable. Internal processing and blend nodes are private. Use canonical device identities in the controller and keep editable display names separate. The checker cannot infer connections between two different external names.
+
+The [before and after sweep](../reports/audit/route-endpoints.json) varies the destination across all six logical blocks and twelve positions. Each trial uses two linked units. Static and live admissions produced identical words for all 144 valid mixes across both compiler versions. The revised compiler rejected 288 declared loops and all 724 malformed declarations. The latter include floats, booleans, case changes and padded numbers. [Repeat the experiment](../audit/README.md#external-route-admission).
+
 ## Check the fade as a separate graph
 
 Use `compile_line(..., previous=active_scene)` before a **live** commit. Supply the same roster, directions, gateway, return mask and external wiring for the whole transition. Stop and re-admit the system for topology or direction changes. With no previous scene, the compiler checks a static load only.

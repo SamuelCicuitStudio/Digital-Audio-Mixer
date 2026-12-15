@@ -92,6 +92,17 @@ Architectural risk at [route_table.v L28](https://github.com/SamuelCicuitStudio/
 - Effort M · Depends on Global map, session service.
 - Architectural risk · The [offline compiler](../reference_models/control.py) now rejects declared external cycles, endpoint collisions and unsafe headroom. [Control cases](../tests/regression/test_control.py) cover USB, Ethernet, send/return and multi-box paths. Actual controller enforcement and undeclared signals remain open.
 
+### B36
+
+**P0 · Feedback · A return ID could describe two different graph nodes**
+
+Confirmed defect in the [original controller model](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/42270d9/fpga/reference_models/control.py#L181-L218). Python accepted `66.0` in the set of available integer slots. Formatting that value generated `record/66.0`, so monitoring `record/66` back to `net/66` escaped cycle detection. A misspelled socket could similarly disconnect the model from the declared wiring.
+
+- Require integer slot IDs and validate the direction, spelling and range of every structured endpoint before building either scene graph.
+- [Compare both compilers](../audit/route_endpoints.py) on all 72 positions, including physical cables, DAW returns and live fades. [Check rejected staging](../tests/regression/test_scene_session.py) and verify that valid mixes retain both contributions.
+- Effort S · Depends on B10, B25 and accurate external path declarations.
+- Resolved · The [reference model comparison](../reports/audit/route-endpoints.json) rejected 724 malformed declarations formerly accepted, with the same words for all 144 valid cases. Undeclared wiring, ambiguous external equipment names and enforcement by real firmware remain open under B10.
+
 ### B03
 
 **P1 · Routing · An incomplete scene can permanently silence the mixer**
@@ -471,7 +482,7 @@ This index links each engineering question to the evidence closest to it. The [i
 | 10 | [Digital audio measurements](../reports/audio_quality/README.md) and [repeat](../reports/audio_quality/numeric-T.json) | 405,441 integer comparisons plus independent floating and spectral tests. No converter, acoustic or analog noise claim. |
 | 11 | [Live workload](../reports/audit/line-dsp-T.json) | 616 clocks at the observed peak. The 35-cycle 192 kHz remainder depends on actual 125 MHz operation. |
 | 12 | [Matrix and job limits](AUDIO-FABRIC.md) | 180 source positions, 14 rows and 86 terms per pass. The larger standalone experiment cannot expand those limits. |
-| 13 | [Controller graph tests](../tests/regression/test_control.py) | Validate both transition graphs including declared host and remote returns. [Standalone slot checks](../reports/audit/standalone.json) cover B29. Undeclared acoustic or cable loops remain possible. |
+| 13 | [Controller graph tests](../tests/regression/test_control.py) | Validate both transition graphs including declared host and remote returns. [Standalone slot checks](../reports/audit/standalone.json) cover B29. [External address checks](../reports/audit/route-endpoints.json) cover B36. Undeclared acoustic or cable loops remain possible. |
 | 14 | [Interrupted loads](../reports/audit/repairs.json) and [live changes](MONO-INPUTS.md#live-edit-limits) | [Partial commits](AUDIO-FABRIC.md#coordinated-scene-changes) can split a line. Scene authorization, coefficient motion and muted direction changes have different preconditions. Verify the supervisor separately. |
 
 ### Transport and synchronization
