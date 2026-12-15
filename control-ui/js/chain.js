@@ -117,8 +117,11 @@ function targetPicker() {
 }
 function stripNavigation() {
   const list = ins();
-  if (list.length < 2) return "";
   const targets = list.map((c) => [c.id, slotLabel(c) + " · " + c.name]);
+  if (ui.page === "Routing" && ui.routeMode === "Sends")
+    for (const { r, i } of currentReturns())
+      targets.push([returnId(i), returnTitle(r) + " · " + returnLabel(r)]);
+  if (targets.length < 2) return "";
   return `<div class="stripNav">${tool("scrollLeft", "Earlier inputs", "prev", "", 16)}
   <div class="stripJump" title="Jump to input"><output id="spanLabel" aria-label="Visible inputs"></output>${icon("down", 13)}
   <select id="jumpInput" aria-label="Jump to input"><option value="" disabled selected>Jump to input</option>${opts(targets, "")}</select></div>

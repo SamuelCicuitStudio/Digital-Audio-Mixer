@@ -95,18 +95,7 @@ function routing() {
    )
    .join("")}</tbody></table></div>
  <p class="hint">Counts include all input banks, returns and a silence term for each empty row. Over 86 is outside this build. The device must validate both scenes and any external feedback paths.</p>`
-      : `
- <div class="panel returns"><div class="row"><h2>Computer returns</h2><div class="spacer"></div><button class="primary" data-op="addReturn">${icon("plus", 16)} Add return</button></div>
- ${
-   state.returns
-     .map(
-       (s, i) =>
-         `<div class="row routeRow"><b>${s.from} ${num(s.slot)}</b>${icon("send", 15)}${esc(busName(s.to))}<div class="spacer"></div><button data-op="editReturn" data-val="${i}">${db(s.level)} dB</button>${tool("removeReturn", "Remove return", "trash", `data-val="${i}"`)}</div>`,
-     )
-     .join("") ||
-   "<p>All linked inputs are on the same fader row. USB and direct NETWORK playback belong to the PC unit.</p>"
- }
- <p class="hint">Use one computer transport per destination. Remote NETWORK returns use output slots. The NETWORK serving unit captures aligned raw slots. USB capture is local to that unit.</p></div>`
+      : returnWorkspace()
   }
  </div>`;
 }
@@ -138,50 +127,6 @@ function routeDialog(i, to) {
             pre: $("pre").checked,
             raw: !!+$("tap").value,
           });
-      });
-    },
-  );
-}
-function returnDialog(index = -1) {
-  const sources = [],
-    current = state.returns[index];
-  if (activeUSB())
-    for (let i = 0; i < 12; i++)
-      sources.push(["USB:0:" + i, "USB · B" + num(state.pc) + " " + num(i)]);
-  if (state.network)
-    for (let i = 0; i < state.count * 12; i++)
-      sources.push(["NETWORK:0:" + i, "NETWORK " + num(i)]);
-  if (!sources.length)
-    return notify("Select the PC unit or enable NETWORK with a free output slot.");
-  const src = current ? [current.from, current.unit, current.slot].join(":") : "";
-  modal(
-    index < 0 ? "Add return" : "Edit return",
-    `<label class="field">Source<select id="returnFrom">${opts(sources, src)}</select></label><label class="field">Destination<select id="returnTo">${opts(buses(), current?.to ?? -1)}</select></label>
- <label class="field">Level in dB<input type="number" id="value" min="-79" max="10" required step=".1" value="${current?.level ?? -12}"></label>`,
-    "Apply return",
-    () => {
-      const [from, j, s] = $("returnFrom").value.split(":"),
-        to = +$("returnTo").value;
-      const route = { from, unit: +j, slot: +s, to, level: +$("value").value };
-      if (outputBox(to) !== state.pc) {
-        if (from === "USB")
-          return "USB playback is local to " + unitName(state.pc) + ". Choose a local output.";
-        if (mixChannel(+s)?.role !== "output")
-          return "Remote NETWORK playback needs an output slot.";
-      }
-      if (
-        state.returns.some(
-          (r, k) =>
-            k !== index &&
-            r.to === to &&
-            ((r.from === from && r.unit === +j && r.slot === +s) ||
-              (r.from !== "LINK" && from !== "LINK" && r.from !== from)),
-        )
-      )
-        return "Duplicate route or conflicting USB and NETWORK returns.";
-      change(() => {
-        if (current) state.returns[index] = route;
-        else state.returns.push(route);
       });
     },
   );

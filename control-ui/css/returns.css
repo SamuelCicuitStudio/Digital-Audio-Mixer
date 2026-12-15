@@ -1,0 +1,212 @@
+/* SPDX-License-Identifier: MIT */
+.dawLane .monitorInfo,
+.dawTag,
+.addDaw {
+  color: #c6b0ff;
+  font: 12px var(--mono);
+  letter-spacing: 0.03em;
+}
+.addDaw {
+  background: #29243a;
+  border-color: #554969;
+  justify-content: center;
+  padding: 3px;
+}
+.dawLane .cap {
+  background: #302941;
+}
+.dawLane .cap span,
+.dawLane .monitorInfo {
+  color: #c6b0ff;
+}
+.dawBadge {
+  flex: none;
+  margin-left: auto;
+  padding: 2px 4px;
+  font: 10px var(--mono);
+  color: #ddd4fa;
+  border-radius: 4px;
+  background: #2c253e;
+}
+.dawBadge[data-on="true"] {
+  background: #bfabff;
+  color: #18132c;
+}
+.busList button[aria-pressed="true"] .dawBadge {
+  border: 1px solid #231e32;
+}
+.busList button:has(.dawBadge) {
+  min-width: 132px;
+}
+.dawGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+  gap: 12px;
+  align-items: start;
+}
+.emptyReturns {
+  grid-column: 1/-1;
+  display: grid;
+  justify-items: center;
+  padding: clamp(12px, 5vh, 50px) 12px;
+  gap: 8px;
+  border: 1px dashed #485365;
+  border-radius: 9px;
+  color: var(--muted);
+  text-align: center;
+}
+.emptyReturns b {
+  color: var(--ink);
+}
+.emptyReturns svg {
+  color: #c6b0ff;
+}
+.dawCard {
+  background: #10141a;
+  border: 1px solid #383c50;
+  border-radius: 10px;
+  min-width: 0;
+  overflow: hidden;
+}
+.dawCard .row {
+  background: #242034;
+  padding: 9px 12px;
+}
+.dawTag {
+  white-space: nowrap;
+}
+.dawCard strong,
+.dawTarget span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dawCard .row button {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.dawSend {
+  padding: 8px;
+  display: grid;
+  gap: 6px;
+  grid-template-columns: minmax(0, 1fr) 91px 54px 40px;
+  align-items: center;
+  border-top: 1px solid var(--edge);
+}
+.dawSend button {
+  min-height: 40px;
+  padding: 5px;
+}
+.dawTarget {
+  justify-content: flex-start;
+  background: none;
+  border-color: transparent;
+}
+.dawTarget svg {
+  flex: none;
+  color: var(--green);
+}
+.dawGain {
+  font: 13px var(--mono);
+}
+.returnFields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px;
+}
+.returnFields :is(label, select, input) {
+  min-width: 0;
+  width: 100%;
+}
+.returnFields :disabled {
+  opacity: 0.85;
+}
+.returnNote {
+  font-size: 13px;
+  color: var(--muted);
+}
+@media (max-height: 460px) {
+  .returnNote {
+    display: none;
+  }
+  .returnFields {
+    gap: 4px 8px;
+  }
+  .returnFields :is(input, select) {
+    min-height: 32px;
+    padding: 4px 7px;
+  }
+  dialog:has(.returnFields) form {
+    gap: 6px;
+    padding: 10px 16px;
+  }
+  .monitors .addDaw {
+    min-height: 26px;
+    font-size: 11px;
+  }
+}
+@media (max-width: 540px) {
+  .returnFields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dawSend {
+    grid-template-columns: minmax(0, 1fr) 70px 41px 31px;
+    gap: 3px;
+    padding: 5px;
+  }
+  .dawGain {
+    font-size: 11px;
+  }
+}
+
+.signalPreview,
+.signalPreview label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.signalPreview {
+  color: var(--muted);
+  margin: 10px 0;
+  font-size: 13px;
+}
+.signalPreview select {
+  min-height: 34px;
+  padding-block: 4px;
+}
+.signalPreview output {
+  font: 12px var(--mono);
+}
+.returns [data-present="true"],
+.dawLane [data-present="true"] {
+  color: var(--green);
+}
+.signalPreview output::before,
+.dawTag::before {
+  display: inline-block;
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-right: 7px;
+  background: #636e80;
+}
+.returns [data-present="true"]::before {
+  background: var(--green);
+}
+@media (max-height: 460px) {
+  .signalPreview {
+    margin: 4px 0 6px;
+  }
+  .dawSend {
+    padding: 4px 8px;
+  }
+  .dawCard .row {
+    padding: 4px 10px;
+  }
+  .dawCard .row button,
+  .dawSend button {
+    min-height: 32px;
+  }
+}

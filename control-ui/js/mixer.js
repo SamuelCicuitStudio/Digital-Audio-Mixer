@@ -27,7 +27,12 @@ const fvalue = (c) => (!c ? dest().level : ui.bus < 0 ? c.fader : c.sends[ui.bus
 function setLevel(i, value) {
   const c = mixChannel(i);
   const v = Math.round(clamp(value, -80, 10) * 10) / 10;
-  if (!c) dest().level = v;
+  if (i < -1) {
+    const send = returnAt(i);
+    if (v <= -80 && send.level > -80) send.previous = send.level;
+    send.level = v;
+    refreshBadge();
+  } else if (!c) dest().level = v;
   else if (ui.bus < 0) {
     c.fader = v;
   } else c.sends[ui.bus].level = v;
@@ -148,8 +153,12 @@ function animateMeters(t) {
     l += level ** 2 * (ui.bus < 0 ? Math.cos(angle) ** 2 : 1);
     r += level ** 2 * Math.sin(angle) ** 2;
   }
-  for (const send of state.returns.filter((o) => o.to === ui.bus)) {
-    const level = state.mute ? 0 : amplitude(-18 + Math.cos(t * 0.01) * 4 + send.level);
+  for (const { r: send, i } of currentReturns()) {
+    const level =
+      state.mute || !signalOn(send) || send.level <= -80
+        ? 0
+        : amplitude(-18 + Math.cos(t * 0.01) * 4 + send.level);
+    if ($("meter" + returnId(i))) setMeter("meter" + returnId(i), level);
     l += level ** 2;
     r += level ** 2;
   }

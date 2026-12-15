@@ -29,7 +29,7 @@ function monitorLane(c) {
   const silent = c && (c.mute || groupOf(c)?.mute);
   return `<article class="strip monitorLane ${master ? "master" : ""}" style="--accent:${colored}" data-lane="${i}">
  <div class="cap"><span>${master ? "AUX MASTER" : slotLabel(c) + (silent ? " · Muted" : "")}</span><b>${esc(name)}</b></div>
- ${master ? `<div class="monitorInfo">OUT ${slotLabel(aux)}</div>` : `<div class="sendTap"><button data-op="pre" data-val="${i}" ${pressed(s.pre)} title="Tap before or after channel fader">${s.pre ? "Pre" : "Post"}</button><button ${crosses(c, ui.bus) ? "disabled" : ""} data-op="auxTap" data-val="${i}" title="Use raw or processed channel">${s.raw ? "Raw" : "Strip"}</button></div>`}
+ ${master ? `<button class="monitorInfo addDaw" data-op="auxReturn" aria-label="Add DAW return to ${esc(name)}">${icon("plus", 14)} DAW</button>` : `<div class="sendTap"><button data-op="pre" data-val="${i}" ${pressed(s.pre)} title="Tap before or after channel fader">${s.pre ? "Pre" : "Post"}</button><button ${crosses(c, ui.bus) ? "disabled" : ""} data-op="auxTap" data-val="${i}" title="Use raw or processed channel">${s.raw ? "Raw" : "Strip"}</button></div>`}
  ${sliderZone(i, name, level, master)}
  ${master ? `<button class="mute" data-op="mute" data-val="-1" ${pressed(aux.outMute)}>MUTE AUX</button>` : `<button class="sendEnable" data-op="sendEnable" data-val="${i}" ${pressed(level > -80)}>${level > -80 ? "SEND ON" : "OFF"}</button>`}</article>`;
 }
@@ -49,9 +49,10 @@ function monitorMix() {
  <button data-op="auxRename" aria-label="Rename AUX">${icon("edit", 16)}<span>${esc(aux.auxName)}</span></button>
  <button data-op="allPre">${ins().every((c) => c.sends[ui.bus].pre) ? "All post" : "All pre"}</button></div>
  <div class="monitorRow"><div class="busList" role="group" aria-label="Wired monitor mix">
- ${outputs.map((o) => `<button data-op="monitor" data-val="${o.id}" ${pressed(ui.bus === o.id)} style="--out:${o.color}"><span>${slotLabel(o)}</span><b>${esc(o.auxName)}</b>${o.outMute ? icon("mute", 14) : ""}</button>`).join("")}</div>${outputs.length > 6 ? `<select id="monitorUnit" aria-label="Monitor output">${opts(buses().slice(1), ui.bus)}</select>` : ""}</div>
+ ${outputs.map((o) => `<button data-op="monitor" data-val="${o.id}" ${pressed(ui.bus === o.id)} style="--out:${o.color}"><span>${slotLabel(o)}</span><b>${esc(o.auxName)}</b>${returnBadge(o.id)}${o.outMute ? icon("mute", 14) : ""}</button>`).join("")}</div>${outputs.length > 6 ? `<select id="monitorUnit" aria-label="Monitor output">${opts(buses().slice(1), ui.bus)}</select>` : ""}</div>
  <div class="channels"><div class="strips">${
-   list.map(monitorLane).join("") || '<div class="zero">No inputs here. Use Patch or Returns.</div>'
+   list.map(monitorLane).join("") + currentReturns().map(returnLane).join("") ||
+   '<div class="zero">No inputs here. Use Patch or Returns.</div>'
  }</div>${monitorLane(null)}</div>
  </section></div>`;
 }

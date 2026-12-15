@@ -13,6 +13,7 @@ function restoreScene(source) {
   stopPlayback(true);
   deck.target = "";
   deck.output = "main";
+  ui.dawSignal = "";
   state = sceneCopy(source);
   prepareLinks();
   ui.unit = 0;
@@ -197,15 +198,13 @@ function readScene(s, group) {
       });
     });
   }
-  for (const r of clean.returns)
-    if (
-      !["USB", "NETWORK"].includes(r.from) ||
-      !Number.isInteger(r.slot) ||
-      r.slot < 0 ||
-      r.slot >= 12 * (r.from === "USB" ? 1 : s.count) ||
-      (r.to !== -1 && sockets(clean.units[Math.floor(r.to / 12)])[r.to % 12]?.role !== "output")
-    )
-      throw Error();
+  for (const [i, r] of clean.returns.entries()) {
+    if (returnProblem(clean, r, i)) throw Error();
+    const saved = s.returns[i];
+    if (typeof saved.name === "string") r.name = saved.name.slice(0, 18);
+    if (Number.isFinite(saved.previous) && saved.previous > -80 && saved.previous <= 10)
+      r.previous = saved.previous;
+  }
   return clean;
 }
 async function recallMaster(id) {

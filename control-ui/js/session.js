@@ -154,6 +154,7 @@ const ui = {
   master: false,
   sendPage: 0,
   monitor: 8,
+  dawSignal: "",
   routeMode: "Sends",
   page: "Mixer",
   unit: 0,

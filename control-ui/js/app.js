@@ -134,6 +134,7 @@ function reconfigure(fn) {
         if (!state.network && state.count > 1) state.usb = false;
         prepareLinks();
         state.returns = [];
+        ui.dawSignal = "";
         for (const u of state.units) {
           u.channels.forEach((c) => {
             c.phantom = false;
@@ -331,7 +332,7 @@ function act(b) {
     case "level":
       modal(
         "Fader level",
-        `<label class="field">Level in dB · −80 turns the route off<input type="number" min="-80" max="10" step=".1" required id="level" value="${fvalue(t)}"></label>`,
+        `<label class="field">Level in dB · −80 turns the route off<input type="number" min="-80" max="10" step=".1" required id="level" value="${faderLevel(i)}"></label>`,
         "Apply",
         () => change(() => setLevel(i, +$("level").value)),
       );
@@ -443,6 +444,22 @@ function act(b) {
     case "addReturn":
       returnDialog();
       break;
+    case "auxReturn":
+      returnDialog(-1, ui.bus);
+      break;
+    case "returnToggle":
+      toggleReturn(i);
+      break;
+    case "copyReturn":
+      returnDialog(-1, null, i);
+      break;
+    case "showReturn":
+      if (state.returns[i].to === -1) go("Mixer");
+      else {
+        ui.follow = returnId(i);
+        chooseMonitor(state.returns[i].to);
+      }
+      break;
     case "editReturn":
       returnDialog(i);
       break;
@@ -487,6 +504,10 @@ document.addEventListener("change", (e) => {
     c = selected(),
     p = box().channels[ui.patch];
   switch (el.id) {
+    case "dawSignal":
+      ui.dawSignal = v;
+      render();
+      break;
     case "jumpInput":
       if (v !== "") jumpInput(i);
       el.value = "";
@@ -607,7 +628,7 @@ document.addEventListener("pointerdown", (e) => {
     if (!faderDrags.size) remember();
     const rect = el.getBoundingClientRect();
     const offset = e.target.closest(".knob")
-      ? e.clientY - (rect.bottom - rect.height * interpolate(fvalue(mixChannel(i))))
+      ? e.clientY - (rect.bottom - rect.height * interpolate(faderLevel(i)))
       : 0;
     faderDrags.set(e.pointerId, { i, rect, offset });
     moveFader(e);
@@ -691,7 +712,7 @@ document.addEventListener("keydown", (e) => {
     remember();
   if (e.target.dataset?.fader !== undefined) {
     const i = +e.target.dataset.fader,
-      v = fvalue(mixChannel(i));
+      v = faderLevel(i);
     const keys = {
       ArrowUp: v + 0.5,
       ArrowRight: v + 0.5,

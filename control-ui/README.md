@@ -15,6 +15,28 @@ Open [index.html](index.html) from a local copy of this folder. Keep its subfold
 3. **Routing → AUX mixes** selects one wired monitor. Rename it for the performer. The faders now change only the selected send. Choose pre-fader for an independent stage mix. Post-fader follows channel level. Tap OFF to restore a send or start it at −15 dB. MUTE AUX affects only that output. Channel mute and solo in place affect Main and sends. PHONES follows Main L/R.
 4. **Scenes** stores a setup on this device or on a [compatible group master](#save-a-linked-show). Recall starts globally muted, with phantom off and solos cleared. Review the patch before releasing mute. The editor folder button saves or loads EQ and dynamics separately. Full input presets also include digital trim and DC block. Faders, preamp gain, phantom, labels and routing stay with the channel. Private browsing and storage restrictions can limit persistence.
 
+## Add DAW playback to a wired monitor
+
+Suppose the singer already has vocal and keys in AUX 1 on FLEX 09. The recording computer plays a backing track on USB output 03. **USB 03 names a source. FLEX 09 remains the singer's output.** Playing the track cannot take that socket away from the mix or put the backing track on Main L/R.
+
+![Singer's wired mix with the backing track on a separate purple fader](assets/previews/daw-aux.png)
+
+1. In **Routing → Returns**, set **Demo signal** to USB 03. The preview shows **Signal · Unassigned**. You can also prepare sends without any signal present.
+2. In **Routing → AUX mixes**, select the singer. Press **+ DAW** on the AUX master. Choose USB 03, name it *Backing* and keep the initial level at −80 dB (off). The destination is locked to the selected mix.
+3. Press **Add send**. The console scrolls to the purple return fader. Raise it to taste, for example −12 dB. The singer's microphone levels, AUX master, Main L/R and FLEX directions stay unchanged. The send switch recalls the last audible level. For a new send with no prior level it starts at −20 dB.
+4. In **Returns**, find *Backing* and press **+ Send**. Pick the drummer's AUX 2 and set −24 dB. Both sends share a name and source, with independent levels. Select a destination to jump to that mix. Tap a dB value to edit the send, or remove just that route.
+5. Switch **Demo signal** to **None**. The return goes quiet and keeps its settings. A stored send with a nonzero gain can play again when audio resumes. Switch it off if you want the next cue held back. Saved scenes keep the patch, labels and levels and recall muted. Simulated activity is temporary.
+
+![One computer output mixed into two separate monitor destinations](assets/previews/daw-returns.png)
+
+The DAW badge on an AUX shows a configured return. It brightens when a send is enabled. Check the separate signal indication, AUX mute and master level before assuming the musician can hear it. A click track can use the same arrangement with a send only to the drummer. Choose **Main L/R** explicitly in **Returns** for anything the audience should hear. Each numbered return is one mono slot.
+
+**Connections.** USB is local to the unit serving the PC. A remote NETWORK return uses a chain slot allocated to output, leaving the local AUX mix in charge of its physical connector. Duplicate sends and mixing USB and NETWORK playback on one destination are rejected. A digital slot can feed multiple mixes. If all FLEX sockets are inputs, there is no wired AUX destination until the patch changes.
+
+**Monitoring a virtual instrument or effect.** If the upstream rig already supplies line audio, patch one input for mono or two for stereo. Use those input strips directly. A recording from BETTY includes upstream effects. Save a separate clean track before the external processing if needed. Avoid returning the same live source twice. See the [monitoring and DAW latency guide](../docs/architecture/LATENCY-BUDGET.md#playing-live-through-daw-effects).
+
+**Preview boundary.** The simulator models one selected playback slot. It does not detect host applications or send mixer commands. A controller must report slot validity, metering, connection and loss separately from the saved patch. A signal meter cannot identify a track name. Missing audio should silence only that contribution. Local inputs still mix. The controller must validate the full graph before delivery and manage recovery when a session changes.
+
 ## Play a track
 
 ![Player sending a test file to the simulator](assets/previews/player.png)
@@ -90,6 +112,7 @@ Older browser snapshots load the first master, input settings, local sends and c
 ```sh
 python control-ui/tests/check.py
 python control-ui/tests/scenarios.py
+python control-ui/tests/returns.py
 python control-ui/tests/playback.py
 ```
 
