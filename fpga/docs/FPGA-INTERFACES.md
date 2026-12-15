@@ -29,6 +29,38 @@ An external controller owns USB 2.0 High-Speed device operation, UAC2 descriptor
 
 A standalone unit or the [current computer gateway](INTEGRATION-INTERFACE.md#pc-connection-handoff) exposes **only its local channels**. Disable USB audio on secondaries. Preserve the proposed PD charging output, subject to separate power and role validation. No USB host or protocol engine in FPGA. Neither USB MCU nor management controller is selected.
 
+### Recording dry tracks during a live mix
+
+For an eight-input show, arm eight mono tracks in the DAW. Listen through BETTY's outputs. Changes to the live mix leave the recorded inputs available for a different mix after the show.
+
+```mermaid
+flowchart LR
+    MIC[Microphone] --> PRE[Analog preamp and ADC]
+    PRE --> DRY[Valid input sample]
+    DRY --> USB[Local recording over USB]
+    DRY --> NET[NETWORK recording across the group]
+    DRY --> STRIP[Channel EQ and dynamics]
+    STRIP --> MAIN[Main L/R mix for the audience]
+    STRIP --> AUX[Independent AUX mixes]
+    DRY --> AUX
+    AUX --> WIRED[Wired stage monitors]
+```
+
+| Destination | Signal in a typical patch | What the engineer can change during the show |
+| --- | --- | --- |
+| DAW input tracks | Separate pre-strip samples | Choose and arm tracks. Output positions in the recording map carry silence. |
+| Main L/R | Processed channels summed for the audience | EQ, compression, pan, level and mix mute |
+| AUX 1 | Dry vocal for the singer | Send level independent of the Main fader |
+| AUX 2 | Processed vocal for another performer | Separate send level with the same local channel EQ and dynamics as Main |
+
+**Where dry starts.** The split occurs after analog gain, conversion and FLEX direction handling. An overloaded preamp or converter clips the recording too. A change of socket direction can fade and remove a source. A mix mute leaves the recorder running. Stop or disarm recording explicitly to omit a channel. Avoid routing a delayed DAW return of a live input back into its direct monitor mix.
+
+[The system top](../rtl/top/betty_system.v) feeds the controller and NETWORK from input samples. The [local routing matrix](../rtl/mixer/system_mixer.v) offers raw sources 0–11 and processed sources 12–23. Each output can use its own coefficient for either version. The processed source shares one strip per local input. Using a different AUX send level does not create a second EQ. Linked sources carry aligned input audio. There is no automatic extra recording of the stereo Main mix. In a chain, select NETWORK for all boxes or USB for the box serving the computer.
+
+[Two-simulator check](../reports/audit/live-recording-U.json) · [Reproduction](../audit/README.md#recording-during-monitor-mixing) · [DAW effects and round-trip delay](../../docs/architecture/LATENCY-BUDGET.md#playing-live-through-daw-effects)
+
+In revision U the test applies a 6 dB cut at 3.2 kHz and 4-to-1 compression at −28 dBFS. It routes the processed vocal at two levels to Main and at a third level to AUX 2. AUX 1 carries the dry vocal. AUX 3 and 4 add a dry vocal/guitar mix and isolated guitar. At 48 and 96 kHz each, the EQ changed the signal and the compressor reduced the gain on all 20 checked live frames. Four additional frames carried silent physical outputs at each rate. Both digital recording feeds matched all 384 expected input samples per path across the two rates, including during output mute. These checks stop at the USB controller's serial input and the Ethernet MAC output. They do not measure the trip through a computer.
+
 ### Local USB admission
 
 Keep twelve stable capture and playback positions per direction, slot 1 through 12 in physical order. Capture uses the local pre-strip FLEX samples and zeroes output positions. USB playback lanes are available as local sources for explicit routes. The fixed Main outputs do not create extra USB channels. The [top](../rtl/top/betty_system.v) pads the last four TDM slots. Keep the asynchronous USB peripheral outside the FPGA. An external audio clock defines TDM BCLK and frame sync, with two data lanes in and two out. The controller uses counts, timestamps and queue levels to produce explicit feedback for asynchronous playback. Resolve the clock source and verify CDC on both devices.

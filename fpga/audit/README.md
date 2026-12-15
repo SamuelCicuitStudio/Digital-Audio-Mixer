@@ -166,6 +166,18 @@ cmp build/usb-resume-rechecked.json reports/audit/usb-resume-U.json
 
 Both simulators run the same whole-box RTL. The script compares the raw traces before the decoder checks each wire and twelve deliberately damaged traces. The report includes tool versions, source hashes and trace digests. For an exact comparison use the recorded versions and inputs. Inspect each engine's `compile.log` for warnings, including unconnected status outputs and width conversions. See [how to interpret the reconnect frames](../docs/FPGA-INTERFACES.md#losing-usb-during-a-live-mix). This test ends at the TDM pins.
 
+### Recording during monitor mixing
+
+With Python 3, NumPy, Icarus and Verilator on Linux, run from `fpga/` with an unused output directory. Use the U RTL for the [published comparison](../reports/audit/live-recording-U.json). The source hashes are in the report. The one-box test creates its own settings.
+
+```sh
+bash audit/live_recording.sh build/show
+python3 audit/live_recording.py review build/show
+cmp build/show/report.json reports/audit/live-recording-U.json
+```
+
+The [testbench](live_recording.v) runs simultaneous USB capture, NETWORK transmission and six separate analog output slots. The [checker](live_recording.py) compares complete simulator traces, derives the processed signal with the fixed-point Python strip and rebuilds all 48 Ethernet frames, including checksums. It requires rejection of a wet sample on either recording path and a nonzero muted Main sample. See [recording during a show](../docs/FPGA-INTERFACES.md#recording-dry-tracks-during-a-live-mix) for the patch and exclusions.
+
 ### USB and NETWORK traffic
 
 Use `python3 audit/usb.py build/usb.json` for the [High-Speed microframe budget](../docs/FPGA-INTERFACES.md#local-usb-admission). Compare it with the external queue experiment in [Phase 4](../docs/PHASE-4-RESULTS.md).

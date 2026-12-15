@@ -90,3 +90,52 @@ Use the aligned LINK copy for local inputs mixed coherently with remote copies. 
 NETWORK capture uses a previous sample bank, with the line delay when grouped. The 366-byte BP1 record takes 2.928 µs on a 1 Gb/s byte interface before the gap. Playout latency depends on the chosen timestamp lead. The [host model](../../fpga/docs/FPGA-INTERFACES.md#queue-sizing-and-pacing) is separate. USB figures above stop at the controller’s PCM boundary. Add the external controller, USB microframe scheduling, OS capture and playback queues, driver block sizes and any DAW or plugin lookahead when measuring a round trip. PC and DAW round trips, external converter delay and the end-to-end analog targets are **not tested**.
 
 The [timing revision replay](../../fpga/reports/audit/latency-T.json) repeated all six impulse cases and 25,344 parallel output checks. The three-frame slot-normalized latency remains unchanged. See [Phase 7](../../fpga/docs/PHASE-7-RESULTS.md) for the distinction between modeled clock frequency and routed timing.
+
+## Playing live through DAW effects
+
+There are two paths to the stage monitor. A local AUX can play the input through BETTY's EQ and dynamics while the DAW records [separate dry tracks](../../fpga/docs/FPGA-INTERFACES.md#recording-dry-tracks-during-a-live-mix). A plug-in insert adds the entire trip through the computer to the sound that reaches the performer. The local 250 µs target does not describe this trip.
+
+```mermaid
+flowchart LR
+    IN[Mic and ADC] --> CH[BETTY channel]
+    CH --> AUX[Wired AUX output]
+    IN --> SEND[USB or NETWORK capture]
+    SEND --> PC[Host input buffer]
+    PC --> FX[DAW and plug-in]
+    FX --> OUT[Host output buffer]
+    OUT --> RET[Scheduled playback to BETTY]
+    RET --> AUX
+```
+
+| What the performer needs | Mix on BETTY | Return from the computer |
+| --- | --- | --- |
+| Voice with reverb or delay | Keep the voice in the local AUX. Set a separate return level for each AUX and Main. | Send only the effect at 100% wet. Transport latency adds to the onset delay. |
+| Amp simulation, tuning or a fully processed insert | Remove the direct copy from the destination that needs the insert. A separate monitor can keep the direct sound. | Route the processed sound once. Check delay with the actual plug-in and project. |
+| Parallel processing that must stay aligned | Measure the path difference and compensate the earlier leg where feasible. | Blending a delayed copy with its original can cause comb filtering. |
+
+A proposed return patch uses USB playback 11 and 12 for stereo reverb on one unit. These are digital playback slots. They do not consume two extra FLEX sockets. Select NETWORK returns instead for a group. Do not feed the return back into its own DAW send. Reserve a local fallback mix for loss of the computer. Automatic, level-matched recovery still needs implementation and testing.
+
+### Budget before the first bench test
+
+One input block and one output block of N samples each take `2000 × N / Fs` milliseconds in a simple two-buffer model. Actual driver buffering can differ. [Ableton's latency guide](https://help.ableton.com/hc/en-us/articles/360010545559-How-Latency-Works) covers driver, buffer and device delays. [Steinberg's monitoring guide](https://www.steinberg.help/r/cubase-artist/15.0/en/cubase_nuendo/topics/recording/recording_monitoring_via_cubase_t.html) describes how plug-in compensation can increase monitoring delay.
+
+| Samples per block | Both blocks at 48 kHz | Both blocks at 96 kHz | At 96 kHz with 5 ms of plug-in lookahead |
+| ---: | ---: | ---: | ---: |
+| 32 | 1.33 ms | 0.67 ms | 5.67 ms |
+| 64 | 2.67 ms | 1.33 ms | 6.33 ms |
+| 128 | 5.33 ms | 2.67 ms | 7.67 ms |
+| 256 | 10.67 ms | 5.33 ms | 10.33 ms |
+
+The table excludes converters, FPGA paths, transport scheduling and any additional driver, safety or compensation buffers. Do not add the table to a driver's complete round-trip figure. Identify overlapping queues first. A faster link cannot remove a plug-in's own lookahead.
+
+- **USB local.** Start with 96 kHz and 64 samples, then test 32 and 128 at both rates. The simulated 31.25 µs capture and 40.36 µs return to FLEX 8 at 96 kHz only describe the two serial paths on the FPGA. The external controller and host are absent. Size the controller for missed service intervals without keeping every available buffer full during normal operation.
+- **NETWORK group.** The [72-channel sender model](../../fpga/reports/audit/host-model.json) at 96 kHz gave 162 late packets in 32,768 with 64 samples of playout lead and zero in the same length trial with 128 samples of lead. The leads are 0.67 and 1.33 ms. The second case uses a 256-frame ring. Lead is distinct from ring capacity and from a DAW block. The injected 0.8 ms stalls and ±40 µs variation are [model inputs](../../fpga/docs/FPGA-INTERFACES.md#queue-sizing-and-pacing). A physical network, OS and DAW can behave differently.
+
+### Measure the delay a performer hears
+
+1. Split a known test signal between a reference recorder and a BETTY input. Record the reference and the line-level AUX output together on the same independent clock. Calibrate the channel skew first. Keep latency compensation in the recording software from moving the two waveforms.
+2. Measure the local route, then the DAW route with the local send off and no plug-ins loaded. Repeat with the intended live processing. For reverb, measure effect onset separately from a dry pass-through. Compare elapsed samples on the reference recorder and convert using its rate.
+3. Repeat under full simultaneous multitrack recording, playback and control traffic. Compare USB and direct Ethernet on one unit first. Repeat NETWORK across six units with the PC near and far from the monitored input and output. Keep sample rates, block sizes and plug-in settings comparable.
+4. Record the interface, host, driver, session load, channel count, block size, timestamps, queue levels, median, 99th percentile, maximum delay, late packets and audible gaps. Interrupt and restore service to verify the local mix survives. A stable block size under show load matters more than the smallest setting that starts.
+
+No physical DAW round-trip figures are available yet.
