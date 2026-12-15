@@ -2,7 +2,7 @@
 
 [Review by topic](docs/FPGA-ENGINEERING-AUDIT.md#review-index) · [Hardware decision](docs/FPGA-DEVELOPMENT-ROADMAP.md#hardware-selection-gate) · [Concern tracker](docs/FPGA-CONCERNS-TRACKER.md) · [Reproduce checks](audit/README.md)
 
-**One XC7A200T-2FBG484I per unit** · [Connections in the current FPGA](docs/FPGA-INTERCONNECT.md) · [Architecture](docs/FPGA-ARCHITECTURE.md) · [Phase gates](docs/FPGA-DEVELOPMENT-ROADMAP.md) · [Validation and current status](docs/FPGA-VALIDATION-REPORT.md)
+**One XC7A200T-2FBG484I per unit** · [System wiring and FPGA signals](docs/FPGA-INTERCONNECT.md) · [Architecture](docs/FPGA-ARCHITECTURE.md) · [Phase gates](docs/FPGA-DEVELOPMENT-ROADMAP.md) · [Validation and current status](docs/FPGA-VALIDATION-REPORT.md)
 
 **Phase 9 · [Board requirements and package checks](docs/PHASE-9-RESULTS.md)**. The board study reserves 112 user positions, or 168 with the optional memory example. Five invalid package assumptions were rejected. [Phase 7 timing](docs/PHASE-7-RESULTS.md) remains open. Keep the hardware decision on hold while verifying revised timing, physical crossings and the controller interfaces.
 

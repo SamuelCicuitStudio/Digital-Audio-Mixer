@@ -18,7 +18,7 @@ Read I/O 01–06 above 07–12. Each FLEX position takes one plug. The two male 
 
 ### Assign a socket
 
-[Try the offline patch planner](patch-planner.html). The 6/6 preset is only a starting point. A guest microphone can replace the send on I/O 09, giving seven inputs and five sends. Positions keep their numbers. Each FLEX socket has a single direction, giving 4,096 binary maps per unit. Plug type and signal route are separate choices.
+[Try the offline patch planner](patch-planner.html). The operator default is 8/4. The example below starts from a 6/6 preset. A guest microphone can replace the send on I/O 09, giving seven inputs and five sends. Positions keep their numbers. Each FLEX socket has a single direction, giving 4,096 binary maps per unit. Plug type and signal route are separate choices.
 
 ![Six patches using the same twelve sockets](visuals/19-allocation.svg)
 

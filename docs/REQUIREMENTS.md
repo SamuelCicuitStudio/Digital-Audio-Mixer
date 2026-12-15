@@ -1,6 +1,6 @@
 # Product requirements · Baseline 1.1
 
-**14 December 2026** · CONFIRMED records requested behaviour. PROPOSED covers implementation options and limits awaiting validation. DEFERRED stays outside the current scope. No hardware acceptance is implied. See [tests](validation/TEST-PLAN.md) and [the product guide](architecture/PRODUCT-CONCEPT.md).
+**15 December 2026** · CONFIRMED records requested behaviour. PROPOSED covers implementation options and limits awaiting validation. DEFERRED stays outside the current scope. No hardware acceptance is implied. See [tests](validation/TEST-PLAN.md) and [the product guide](architecture/PRODUCT-CONCEPT.md).
 
 | ID | Status | Requirement / acceptance direction |
 |---|---|---|
@@ -8,7 +8,7 @@
 | REQ-AUD-002 | CONFIRMED | Provide digitally controlled preamp gain and independent 48 V phantom on microphone inputs. Prevent phantom on line and output paths. Verify isolation and fault protection on each position. |
 | REQ-AUD-003 | CONFIRMED | Provide a balanced line send through either XLR or 6.35 mm TRS at every position set to output. Allow custom leads with a male XLR plug at the numbered mixer socket. The separate PHONES jack follows REQ-MON-001. |
 | REQ-AUD-004 | CONFIRMED SCOPE | Give every input independent EQ and dynamics, gate, limiter, pan, mute, fader, routing, metering and taps. Target eight movable parametric bands plus separate high-pass and low-pass. Software may group controls. Keep independent detector state in the FPGA. See [channel processing](../fpga/docs/MONO-INPUTS.md). |
-| REQ-AUD-005 | CONFIRMED | Let the operator set each of I/O 01–12 to input or output in software, independently of row, order or plug type. One plug and one direction per socket. Start at 6/6. Allow every distribution from 12/0 to 0/12. Forbid both directions on one position. Verify nonconsecutive changes and stable numbering. |
+| REQ-AUD-005 | CONFIRMED | Let the operator set each of I/O 01–12 to input or output in software, independently of row, order or plug type. One plug and one direction per socket. Use 8 inputs and 4 outputs as the operator default. The [current digital reset mask](../fpga/docs/INTEGRATION-INTERFACE.md#changing-flex-direction-while-powered) is 6/6 until the supervisor loads the profile. Allow every distribution from 12/0 to 0/12. Forbid both directions on one position. Verify nonconsecutive changes and stable numbering. |
 | REQ-AUD-006 | PROPOSED | Use the [changeover procedure](architecture/PRODUCT-CONCEPT.md#cables-for-the-ncj6fa-h) to request a muted role change. Isolate the old path, clear phantom, check cable compatibility and confirm the new role before unmuting. Keep invalid or interrupted changes muted. Verify with V18. |
 | REQ-AUD-007 | CONFIRMED | Provide fixed male XLR outputs MAIN L and MAIN R in every configuration. They always carry their respective Main bus and stay outside the twelve FLEX positions. |
 | REQ-AUD-008 | CONFIRMED | Use 24-bit audio with 96 kHz primary. Use 32-bit transport slots. Verify scaling, sign, clipping and alignment. Check 48 kHz and evaluate 192 kHz separately. |

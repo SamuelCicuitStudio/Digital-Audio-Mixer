@@ -4,6 +4,8 @@
 
 Each unit uses [one XC7A200T-2FBG484I](../decisions/ADR-003.md) for the real-time path including DSP, clock coordination, BETTY-Link and network audio. The [FPGA specification](../../fpga/docs/FPGA-ARCHITECTURE.md) defines the processing and fault boundaries. The control service provides discovery, configuration, scene management and the browser interface. The audio reference must remain stable when the web interface is busy or a computer disappears.
 
+[Trace the wiring from each block to its signals](../../fpga/docs/FPGA-INTERCONNECT.md). The guide separates existing Verilog from proposed board interfaces and lists the candidate PHY, USB and SDIO connections.
+
 ## Subsystem boundaries
 
 | Block | Inputs and outputs | Behaviour to prove |

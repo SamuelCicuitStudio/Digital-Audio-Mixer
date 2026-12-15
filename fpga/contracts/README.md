@@ -6,6 +6,12 @@
 
 Open the [board UI folder](../board-ui/README.md) from a local checkout. Keep its HTML, CSS, scripts and assets together. It runs offline without a server. The footer links open the public source documents. Choose **With DDR** to compare budgets, then select a bank and a feature. **RTL signals** searches the actual internal ports and exports the visible rows to CSV. **Freeze review** separates product requirements from provisional engineering decisions.
 
+## Proposed board signals
+
+The [system wiring guide](../docs/FPGA-INTERCONNECT.md) follows the analog and digital paths. The [CSV](board-signals.csv) itemises the FPGA bank reservations, including the optional memory example. The signal names are proposals. Dedicated configuration pins and analog circuits are documented separately in the guide.
+
+From `fpga/`, run `python3 audit/wiring.py` to expand bus widths and compare each group with the [board study](../reports/audit/board.json). Optionally pass `--cubemx /path/to/STM32CubeMX/db/mcu/STM32H7S3L8Hx.xml` to check the USB, SAI and SDMMC1 functions in the guide against a local CubeMX installation. The check covers alternate functions and collisions within that subset. No MCU project or production pin assignment is generated.
+
 ## What v0.1 fixes for comparison
 
 This snapshot records the names, directions, widths and intended clock domains for [`betty_system`](../rtl/top/betty_system.v) on [revision T](../reports/implementation/S028T-regression.json). Compare a new bridge against this boundary. The three internal PERIOD constraints are test conditions. The [register map](../docs/INTEGRATION-INTERFACE.md) is the companion behavioral description. Only the port shape and internal clock declarations are checked mechanically. This is a review baseline. It does not approve an external bus, part list, register compatibility guarantee or production wiring.
