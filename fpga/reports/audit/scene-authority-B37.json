@@ -1,0 +1,34 @@
+{
+  "scope": "Controller model only. A watchdog thread invalidates during iteration. No device transport or gate timing.",
+  "before": {
+    "test_bounded_batch": "fail",
+    "test_duplicate_member": "fail",
+    "test_interrupted_stream": "fail",
+    "test_membership_once": "fail",
+    "test_per_unit_strip_dependencies": "fail",
+    "test_receipts_use_integers": "fail",
+    "test_reject_alias_of_zero": "fail",
+    "test_reserved_status_bits": "fail",
+    "test_watchdog_wins": "fail"
+  },
+  "after": {
+    "test_bounded_batch": "pass",
+    "test_duplicate_member": "pass",
+    "test_interrupted_stream": "pass",
+    "test_membership_once": "pass",
+    "test_per_unit_strip_dependencies": "pass",
+    "test_receipts_use_integers": "pass",
+    "test_reject_alias_of_zero": "pass",
+    "test_reserved_status_bits": "pass",
+    "test_watchdog_wins": "pass"
+  },
+  "before_sha256": "97c7403df6b7d2708e6db569fa8a56d9b4be6afac6f0b6e295c389550a3a3644",
+  "sources": {
+    "reference_models/scene_session.py": "4a90a40761a9a1c3f6a1d37ab00685f89437d5674969b25daf1f13e66dedc097",
+    "reference_models/control.py": "b62232c4bba721a79464ba47facf7043f907f078d41da14bffaab3aeee48efc6",
+    "reference_models/fixed_point/fabric.py": "f44f701ea730e3624da90409ff000da5a622be8cac634271a93a935759526f74",
+    "tests/regression/test_scene_authority.py": "ae54d5eec1f6f563dd03bf744831ac43ffd40439efb2706aabd55396db12bb1f",
+    "audit/scene_ready.py": "a9f4e038ca7d586bca4bfb975530fd2c8d8a4b9cb028860b87edfab5a4286c43",
+    "audit/scene_authority.py": "7d532a686df66d3dd18dde2c7b5a0b5735ee51fca94184cdf510e7effd60fe50"
+  }
+}

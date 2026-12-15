@@ -92,6 +92,19 @@ Architectural risk at [route_table.v L28](https://github.com/SamuelCicuitStudio/
 - Effort M · Depends on Global map, session service.
 - Architectural risk · The [offline compiler](../reference_models/control.py) now rejects declared external cycles, endpoint collisions and unsafe headroom. [Control cases](../tests/regression/test_control.py) cover USB, Ethernet, send/return and multi-box paths. Actual controller enforcement and undeclared signals remain open.
 
+### B37
+
+**P0 · Scene supervisor · False confirmation could authorize the wrong routing graph**
+
+The [previous reference model](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/5fafad5/fpga/reference_models/scene_session.py#L81-L200) copied the direction masks, then read the original object a second time to obtain recipients. A consumed iterator produced an empty release and an empty readback could advance generation. Invalidation during receipt or report collection could be overwritten, and matching numeric aliases could pass receipt comparison. An interrupted read could leave the session released. A later edit could therefore be checked against a graph the mixers never applied.
+
+A separate [mixer test](../audit/scene_ready.v) found the expected generation, completed scheduling and zero misses on all twelve missing-strip cases. The [mixer status](../rtl/mixer/system_mixer.v#L163) also reported which strips had actually loaded. The old reader ignored those bits and accepted every silent Main L.
+
+- Keep one validated roster. Check exact integer writes, bound the receipt count and serialize the final state change with watchdog invalidation. Require all nonzero processed sources in the compiled graph to have loaded.
+- [Nine controller tests](../reports/audit/scene-authority-B37.json) failed against the old model and passed with the [updated controller](../reference_models/scene_session.py). [Both HDL simulators](../reports/audit/scene-ready-B37.json) agreed on 25 post-fade cases. See the [test procedure](../audit/README.md#scene-authority-and-strip-readiness).
+- Effort M · Depends on trustworthy device observations, an exclusive writer, bounded transport and B30.
+- Resolved for the reference model. The check detects missing configuration after delivery. It cannot prove preset identity, prevent exposure during the fade or withdraw an in-flight commit. A real controller must hold affected outputs inhibited until verified.
+
 ### B36
 
 **P0 · Feedback · A return ID could describe two different graph nodes**

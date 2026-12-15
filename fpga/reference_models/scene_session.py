@@ -6,7 +6,10 @@ and adapter acknowledgements. Nothing here touches hardware. An epoch denotes
 one uninterrupted controller boot, topology, wiring and stream assignment.
 """
 
+from collections.abc import Mapping
 from dataclasses import dataclass
+from itertools import islice
+from threading import Lock
 
 from control import compile_line
 from fixed_point.fabric import checksum
@@ -47,6 +50,45 @@ def _uint(value, maximum=MAX_TICK):
     return type(value) is int and 0 <= value <= maximum
 
 
+def _membership(masks):
+    """Snapshot a mapping or a one-use sequence of pairs exactly once."""
+    items = masks.items() if isinstance(masks, Mapping) else masks
+    result = {}
+    for unit, mask in items:
+        if not _uint(unit, 5) or unit in result or not _uint(mask, 4095):
+            raise ValueError("invalid or duplicate member")
+        result[unit] = mask
+    return result
+
+
+def _valid_receipt(item):
+    # Dataclass equality alone also accepts True, 1.0 and other aliases for 1.
+    return (
+        type(item) is Receipt
+        and _uint(item.unit, 5)
+        and _uint(item.epoch)
+        and type(item.ticket) is int
+        and type(item.writes) is tuple
+        and all(
+            type(pair) is tuple
+            and len(pair) == 2
+            and _uint(pair[0], 0xFFFF)
+            and _uint(pair[1], 0xFFFFFFFF)
+            for pair in item.writes
+        )
+    )
+
+
+def _required_strips(graph):
+    # Derive this from the quantized upload. A zero coefficient reads no source.
+    required = 0
+    for row in graph.rows:
+        for source, gain in row:
+            if gain and 12 <= source < 24:
+                required |= 1 << (source - 12)
+    return required
+
+
 class SceneSession:
     """Begin with an externally established, settled scene on every unit.
 
@@ -79,7 +121,7 @@ class SceneSession:
         ):
             raise ValueError("invalid session")
         self._line = {
-            "masks": dict(masks),
+            "masks": _membership(masks),
             "gateway": gateway,
             "rate": rate,
             "returns": tuple(returns),
@@ -96,7 +138,10 @@ class SceneSession:
         self._lead = commit_lead
         self._ticket = 0
         self._state = "settled"
-        self._units = tuple(sorted(masks))
+        self._units = tuple(sorted(self._line["masks"]))
+        # The caller serializes writers. Only watchdog invalidation may race
+        # them. Never hold this lock across a user iterator or transport call.
+        self._gate = Lock()
 
     @property
     def state(self):
@@ -108,14 +153,23 @@ class SceneSession:
 
     def invalidate(self):
         """An independent watchdog may invalidate a stalled or changed line."""
-        self._state = "inhibit"
+        with self._gate:
+            self._state = "inhibit"
+
+    def _batch(self, stream):
+        # One extra element is sufficient to reject over-delivery.
+        try:
+            return tuple(islice(stream, len(self._units) + 1))
+        except Exception as exc:
+            self.invalidate()
+            raise ValueError("interrupted scene exchange") from exc
 
     def _require(self, state):
         if self._state != state:
             raise ValueError("scene session is " + self._state)
 
     def _fail(self, message):
-        self._state = "inhibit"
+        self.invalidate()
         raise ValueError(message)
 
     def _observe(self, frame):
@@ -142,7 +196,9 @@ class SceneSession:
         self._ticket += 1
         self._stage = {}
         self._commits = {}
+        self._required = {}
         for u in self._units:
+            self._required[u] = _required_strips(plans[u])
             words = plans[u].words
             writes = (
                 (2, target & 0xFFFFFFFF),
@@ -154,35 +210,34 @@ class SceneSession:
             self._commits[u] = Receipt(
                 self._epoch, self._ticket, u, ((0x902, checksum(words)),)
             )
-        self._state = "staged"
-        return tuple(self._stage.values()), warnings
+        with self._gate:
+            self._require("settled")
+            self._state = "staged"
+            return tuple(self._stage.values()), warnings
 
     def discard(self):
         """Before release no bank switch is possible. A new 0900 restarts staging."""
-        self._require("staged")
-        self._state = "settled"
+        with self._gate:
+            self._require("staged")
+            self._state = "settled"
 
     def release(self, acknowledged, *, now):
         """Only issue commits after all shadow words arrived with time to spare."""
         self._require("staged")
         self._observe(now)
-        items = tuple(acknowledged)
+        items = self._batch(acknowledged)
         if (
             self._target - now < self._lead
             or len(items) != len(self._units)
-            or any(
-                type(x) is not Receipt
-                or not _uint(x.unit, 5)
-                or not _uint(x.epoch)
-                or type(x.ticket) is not int
-                for x in items
-            )
+            or not all(_valid_receipt(x) for x in items)
             or {x.unit: x for x in items} != self._stage
         ):
             self.discard()
             raise ValueError("discard incomplete, stale or late staging")
-        self._state = "released"
-        return tuple(self._commits.values())
+        with self._gate:
+            self._require("staged")
+            self._state = "released"
+            return tuple(self._commits.values())
 
     def finish(self, reports, *, now):
         """Accept only a common post-fade snapshot. Call on timeout with missing reports."""
@@ -192,7 +247,7 @@ class SceneSession:
             self._fail("ambiguous frame wrap")
         if now < self._target + 15:
             raise ValueError("fade not complete")
-        items = tuple(reports)
+        items = self._batch(reports)
         if (
             len(items) != len(self._units)
             or any(type(x) is not Report or not _uint(x.unit, 5) for x in items)
@@ -209,10 +264,14 @@ class SceneSession:
                 and x.frame == now
                 and _uint(x.status, 0xFFFFFFFF)
                 and (x.status >> 24) == self._next
-                and (x.status & 31) == 3
+                and (x.status & 0xFFF) == 3
+                and ((x.status >> 12) & self._required[x.unit])
+                == self._required[x.unit]
                 and _uint(x.misses, 0)
             ):
                 self._fail("unverified scene activation")
-        self._active = self._candidate
-        self._generation = self._next
-        self._state = "settled"
+        with self._gate:
+            self._require("released")
+            self._active = self._candidate
+            self._generation = self._next
+            self._state = "settled"

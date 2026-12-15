@@ -378,3 +378,20 @@ python3 audit/scene_negative.py build/banksiv
 ```
 
 The [first run](scene_commit.sh) emits a command stream and records the RTL, fixture, configuration and controller source hashes. The [second](scene_iverilog.sh) checks that manifest before compilation and after comparing the 384 register snapshots byte for byte. The reader also requires one record for each unit in order, the expected generation, sample stamp, flags and no deadline misses. The [controller example](../reference_models/scene_session.py) requires an external inhibit on unconfirmed activation. See [what partial delivery did to the audio](../docs/AUDIO-FABRIC.md#coordinated-scene-changes).
+
+### Scene authority and strip readiness
+
+The [controller comparison](../reports/audit/scene-authority-B37.json) exercises the same nine [regression tests](../tests/regression/test_scene_authority.py) with both versions of the supervisor. The [mixer test](../reports/audit/scene-ready-B37.json) uses exactly the same command words for both models and reads each simulated status after the fade. It also checks Main L, Main R and the partial count independently. See [what the status bits establish](../docs/AUDIO-FABRIC.md#verifying-a-processed-route).
+
+Run from `fpga/` with a full Git checkout including commit `5fafad5`, Python 3.10 or later, Icarus, Verilator and the usual build dependencies. The runner checks the digest of the previous controller before loading it. Choose a fresh output directory.
+
+```sh
+python3 scripts/prepare.py
+python3 -m unittest discover -s tests/regression
+bash audit/scene_ready.sh build/ready
+python3 audit/scene_ready.py build/ready build/rechecked.json
+cmp build/rechecked.json build/ready/report.json
+python3 audit/scene_authority.py build/ready build/authority.json
+```
+
+The [updated Verilator delivery run](../reports/audit/scene-commit-B37.json) used the partial delivery commands above. Its command and log digests and 64 supervisor decisions are unchanged from [B36](../reports/audit/scene-commit-B36.json). These six mixers use raw sources. They exercise release losses separately from the one-mixer preset test. The [DAW return sent to two AUX mixes](../reports/audit/daw-sends-B37.json) also matched the W trace at both tested rates. Only the controller digest changed from [W](../reports/audit/daw-sends-W.json).

@@ -149,6 +149,22 @@ Use the [reference sequencer](../reference_models/scene_session.py) for changes 
 
 The epoch and ticket exist at the controller and adapters. No register in this experiment authenticates a receipt. The adapter must report delivery from its own observation and maintain order through cancellation. The controller must supply a measured lead time, stable snapshots and a separate watchdog. A stalled audio clock cannot advance its own timeout. Call `invalidate()` on timeout or loss of authority. Returning the offered writes to the model without independent confirmation is suitable only for a simulator assuming reliable staging.
 
+### Verifying a processed route
+
+The adapter must stage complete presets for the strips used by the new scene and verify them before allowing audible output. A correct routing generation at `0100` only identifies the active bank. Check bits 23–12 against the nonzero processed inputs in each unit's compiled graph. Source 12 uses bit 12, through source 23 at bit 23. Raw sources do not require these bits. Additional loaded strips are allowed. Bits 11–5 are reserved and must read zero. The low five bits must read `00011`.
+
+In the [Icarus and Verilator experiment](../reports/audit/scene-ready-B37.json), Main L moved from a raw sample of 65,536 to an input processed at unity. The new route applied at frame 5. After the fade at frame 20 all cases had generation 2 and zero missed deadlines.
+
+| Upload | Cases | Main L at frame 20 | Controller decision |
+| --- | ---: | ---: | --- |
+| Only the required input strip | 12 | 65,536 | Accept |
+| All strips except the required one | 12 | 0 | Inhibit |
+| No strips, raw route only | 1 | 65,536 | Accept |
+
+The previous controller accepted all 25 cases. Loaded status cannot identify the preset contents, prove signal presence or certify the physical output. This test isolates the missing-upload failure.
+
+**Loss of authority** · The controller snapshots membership once. It requires an exact integer receipt for every member. An incomplete batch before release can be discarded. A transport exception, a watchdog trip or an uncertain post-release outcome invalidates the session. Each adapter must use a bounded wait, recheck the grant before transmitting and stop on cancellation. A transport iterator can still stall without a driver timeout. A watchdog can invalidate the model during that wait, but it cannot retract a physical write.
+
 ### Missing commit experiment
 
 [Actual register traffic](../audit/scene_commit.v) · [Verilator result](../reports/audit/scene-commit.json) · [Icarus result](../reports/audit/scene-commit-iverilog.json) · [Controller tests](../tests/regression/test_scene_session.py)

@@ -373,7 +373,7 @@ CHAPTERS = [
                 "usb",
             ),
             "Linked mixers and scenes": audit_files(
-                "full-line", "group-main", "roster", "scene-commit", "standalone"
+                "full-line", "group-main", "roster", "scene-", "standalone"
             ),
             "Monitoring and fault tests": audit_files(
                 "diagnostic", "flight", "idle-scan", "soak"
