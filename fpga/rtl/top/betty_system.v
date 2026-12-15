@@ -52,7 +52,7 @@ module betty_system(
     wire serve=owner && network_up && host_session;
     wire [31:0] rejected,lost,bad,drops,overruns,arrival;
     wire [31:0] usb_count,usb_time;
-    wire [3:0] pl,cl;
+    wire [3:0] pl,cl,adc_depth;
     wire [4:0] adc_errors,usb_errors;
     wire [159:0] adc_counts,usb_counts;
     wire [8:0] high,queue_level;
@@ -76,10 +76,42 @@ module betty_system(
     wire [383:0] dac_word=audio_ready && !mute ? {48'b0,outputs[335:288],drive} : 0;
     audio_bridge converters(.clk(clk),.rst(rst),.bclk(adc_clk),.fs(adc_fs),
         .attached(1'b1),.linked(1'b0),.master(1'b1),.sd_in(adc_in),.sd_out(dac_out),
-        .tick(tick),.tx_we(tick),.tx(dac_word),.rx(analog),.valid(adc_valid),.faults(adc_errors),.counts(adc_counts));
+        .tick(tick),.tx_we(tick),.tx(dac_word),.rx(analog),.valid(adc_valid),
+        .playback_level(adc_depth),.faults(adc_errors),.counts(adc_counts));
+    // Reopening the controller must not expose converter samples queued
+    // before the grant. Allow the input FIFO Gray pointer to synchronize,
+    // then skip its entire occupancy and the one serial frame in progress.
+    // Count completed converter reads, never elapsed ticks or USB clocks.
+    reg [2:0] settle;
+    reg [3:0] skip_adc;
+    reg capture_ready,cold;
+    always @(posedge clk) begin
+        if(rst) begin
+            // Global reset empties both bridges. Preserve the first frame
+            // only if permission is continuous from reset through startup.
+            cold<=1;
+            capture_ready<=1;
+            settle<=0;
+            skip_adc<=0;
+        end else if(!usb_enabled) begin
+            settle<=4;
+            skip_adc<=0;
+            if(!cold || !attached || (join_group && !owner)) capture_ready<=0;
+        end else begin
+            cold<=0;
+            if(settle!=0) begin
+                settle<=settle-1'b1;
+                if(settle==1) skip_adc<=adc_depth+1'b1;
+            end else if(adc_valid && !capture_ready) begin
+                if(skip_adc!=0) skip_adc<=skip_adc-1'b1;
+                else capture_ready<=1;
+            end
+        end
+    end
+    wire [287:0] recording=capture_ready ? raw : 288'd0;
     audio_bridge #(8,2,0,0,1,1) controller(.clk(clk),.rst(rst),.bclk(usb_clk),.fs(usb_fs),
         .attached(attached),.linked(join_group),.master(owner),.sd_in(usb_in),.sd_out(usb_out),
-        .tick(tick),.tx_we(tick),.tx({96'd0,raw}),.rx(usb),.valid(usb_valid),.enabled(usb_enabled),
+        .tick(tick),.tx_we(tick),.tx({96'd0,recording}),.rx(usb),.valid(usb_valid),.enabled(usb_enabled),
         .playback_level(pl),.capture_level(cl),.sample_count(usb_count),.last_frame_time(usb_time),
         .faults(usb_errors),.counts(usb_counts));
 

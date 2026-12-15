@@ -137,6 +137,8 @@ Scene A uses 60 route terms and scene B uses 54, including six silent rows. Both
 
 #### Losing USB during a live mix
 
+The following measurements describe revision U. See [the updated capture behavior](#recording-after-a-new-grant) for revision V.
+
 [One-box fixture](../audit/usb_resume.v) · [Independent PCM decoder](../audit/usb_resume.py) · [Measured results](../reports/audit/usb-resume-U.json) · [Reproduce](../audit/README.md#interrupting-live-usb-audio)
 
 One complete `betty_system` runs without LINK or NETWORK. The test drives microphones and controller playback with distinct signed samples. It reads the two recording lanes and both DAC lanes directly. Each converter word has 24 payload bits and eight padding bits. The low byte on each incoming data word deliberately contains a nonzero pattern. Every comparison covers the padding too.
@@ -156,16 +158,36 @@ Both patches run at 48 and 96 kHz. All active local inputs contribute to every m
 
 Numbers start at zero. On each of the 12 interruptions the local contribution remained present on every expected DAC word. The USB component dropped out and resumed. This sequence can cause a level step. The tests do not establish click-free transitions. At each restoration there was one empty serial transmit request while priming. Each announced detach led to one empty core read on return. Unannounced clock loss caused seven consecutive empty core reads on ticks 51–57. No ADC fault count increased in the checked intervals.
 
-**The first nonzero recording sample can predate reconnection.** For example, at tick 20 the converter is already eight serial edges into frame 20. The first complete recording frame after reconnect, frame 21, is silent. Frame 22 carries ADC frame 19. Frame 23 carries frame 20, which straddled the event. Frame 24 carries frame 21, the first ADC frame acquired wholly after the reconnect. The same offsets were observed after the other two interruptions.
+**On U, the first nonzero recording sample could predate reconnection.** For example, at tick 20 the converter is already eight serial edges into frame 20. The first complete recording frame after reconnect, frame 21, is silent. Frame 22 carries ADC frame 19. Frame 23 carries frame 20, which straddled the event. Frame 24 carries frame 21, the first ADC frame acquired wholly after the reconnect. The same offsets were observed after the other two interruptions.
 
 The offline controller model discards the incomplete fragment and withholds the next three complete frames. It then checks three consecutive fresh frames per interruption against the original tagged ADC inputs. This policy is **specific to the tested clock phase**. Before exposing real capture to a new host session, clear the controller queues, check stream authorization and require a full acquisition interval after the new boundary. Verify the actual clock phase, FIFO latency and driver behavior. [B34](FPGA-ENGINEERING-AUDIT.md#b34) remains open.
 
 The comparison covers 236 sample intervals, 120,832 DAC bits and 96,256 recording bits with active clocks per engine. Twelve altered traces had to fail the checker. USB data packets, MCU firmware, feedback, bus enumeration, physical clock skew, analog switching and audible artifacts remain outside the test.
 
 
+#### Recording after a new grant
+
+On a clean power-up the converter and controller FIFOs start empty together. When permission is continuous, the first valid frame is usable. A new recording session during an active mix is different. The converter may have finished several microphone frames while the controller was disconnected or a different BETTY held permission.
+
+**What changed in V.** The [FPGA](../rtl/top/betty_system.v#L80-L112) sends zero-valued recording slots while it checks for fresh audio. It leaves local mixing, playback, the converter clock and both bridges' write schedules running. The release decision uses completed converter reads. Elapsed time by itself cannot establish that recording is fresh.
+
+1. A loss of controller permission or an internal bridge flush disarms capture. A fresh grant starts a four-core-clock wait for the converter write pointer to synchronize.
+2. Read the converter FIFO occupancy in the core domain. For a depth of D, suppress the next D successful reads and the one converter frame that may have started before the grant. A failed read makes no progress.
+3. The next successful read, number D + 2, can supply the next recording enqueue. Another permission loss restarts qualification. This rule adds no delay to the steady stream.
+
+[The formal check](../reports/audit/capture-proof-V.json) extracts the qualifier from the top and compares it with a counter of successful reads. Reset and an inductive step cover all legal FIFO occupancies from zero through eight. With a full queue, the ninth read remains blocked and the tenth passes. A deliberate claim that the tenth cannot pass has a counterexample. This proof assumes old writes are visible at the occupancy observation and at most one serial frame straddles permission. Physical CDC timing, converter group delay and unreported host changes are outside the proof.
+
+**Which frames changed?** At the tested eight-bit phase, the old FPGA put ADC frame 19 on the pins in recording frame 22, even though permission returned at tick 20. Frame 23 came from ADC frame 20, which straddled the event. The updated FPGA sends silence in both frames. Frame 24 carries ADC frame 21 in both revisions. [The two-engine comparison](../reports/audit/capture-delta-V.json) isolates 168 suppressed channel samples across 12 interruptions. All other recording bits, all 120,832 DAC bits and the monitored status fields at all 236 intervals agree. See the [unfiltered V observations](../reports/audit/usb-resume-V.json).
+
+The [occupancy and phase test](../reports/audit/usb-fresh-V.json) attaches during every serial bit position at each depth. At offset 128 it also combines five tick offsets with pauses of zero to four ADC frames. Verilator ran 2,529 trials, of which 2,520 were distinct. The duplicate in each depth is the uninterrupted offset-128 case. Each trial required at least four consecutive fresh recordings. The first valid tag was one frame past the partial frame in 2,487 trials, two in 37 and three in five. Treat the difference as observed startup behavior across the FIFO, framing and guard together. A fixed host delay cannot cover arbitrary clock loss. The fixture uses a synthetic bit clock at one fifth the core frequency for this phase sweep.
+
+**Controller boundary.** The FPGA can only see the supplied attachment and ownership signals and its own local clock-loss indication. The controller must signal a session boundary, flush its endpoints and remove any incomplete fragment. It must also qualify fresh capture at the actual host. The [open controller check](FPGA-ENGINEERING-AUDIT.md#b34) includes real clock skew, rate changes, queued USB transfers and host driver buffers.
+
+**Moving the PC within a group.** In the [six-box handoff test](../reports/audit/usb-handoff-V.json) all six controllers stayed attached. The simulated Ethernet session moved twelve times across the two rates of 48 and 96 kHz. With a fixed timing leader, the first complete fresh serial frame arrived four sample periods after each observed grant in this fixture. The checker compared 1,548,288 recording bits over 504 sample periods and checked 2,520 local return selections. It rejected six damaged traces, including one with a previous owner still transmitting. No USB packets or host buffers were part of this run.
+
 #### Reproduction and limits
 
-Each case runs at 48 and 96 kHz with a common simulated bit clock and frame marker for both bridges. After startup, the test checks 32 consecutive frames per case, including both lanes, idle slots, padding and the three-frame offset for this clock phase. It checks for new queue and framing errors. The [U comparison log](../reports/audit/local-duplex-U.txt) records tool versions and source hashes. This covers local PCM through the FPGA. USB enumeration, host transfers, clock drift between components and sustained MCU throughput need separate tests.
+Each case runs at 48 and 96 kHz with a common simulated bit clock and frame marker for both bridges. After startup, the test checks 32 consecutive frames per case, including both lanes, idle slots, padding and the three-frame offset for this clock phase. It checks for new queue and framing errors. The [U log](../reports/audit/local-duplex-U.txt) and [V replay](../reports/audit/local-duplex-V.txt) record tool versions and source hashes. Both passed all ten cases. This covers local PCM through the FPGA. USB enumeration, host transfers, clock drift between components and sustained MCU throughput need separate tests.
 
 Two negative checks in disposable copies of the top confirmed sensitivity to channel order. With capture channel 12 forced to zero, Icarus failed at serial frame 10, zero-based slot 11. With playback channels 11 and 12 swapped at the mixer input, the first mismatch was mixer slot 10 at tick 10. See the [exact substitutions](../audit/README.md#checking-local-channel-order).
 

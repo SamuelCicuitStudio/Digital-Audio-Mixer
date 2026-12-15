@@ -114,7 +114,7 @@ def check_banks(board, spec):
 def render():
     spec = read(CONTRACT)
     board = read(BASE / "reports/audit/board.json")
-    tested = read(BASE / "reports/audit/regression-U.json")
+    tested = read(BASE / "reports/audit/regression-V.json")
     timing = read(BASE / "reports/audit/baseline-timing.json")
     count, bits = check_ports(TOP.read_text(), spec)
     check_clocks((BASE / "constraints/ise/system.ucf").read_text(), spec)
@@ -126,7 +126,7 @@ def render():
             != tested["sha256"][name]
         ):
             raise ValueError(f"Refresh evidence for {name}")
-    ports = read(BASE / "reports/audit/port-map-U.json")
+    ports = read(BASE / "reports/audit/port-map-V.json")
     if set(ports["ports"]) != {p["name"] for g in spec["groups"] for p in g["ports"]}:
         raise ValueError("Stale logical connections")
     for path, digest in ports["source_sha256"].items():

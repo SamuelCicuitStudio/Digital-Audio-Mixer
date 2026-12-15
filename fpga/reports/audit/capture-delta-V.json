@@ -1,0 +1,17 @@
+{
+  "scope": "Two identical single-box USB stimuli. Both engines agree within each revision.",
+  "before": "775541af519b49ddc156ed81a079636f82cf010626a7b5537ed2c0a73f528c8f",
+  "after": "f4536936e7bbeb8deaecf7f61e8c04d2a2dbcd0d973a3fed842a2654c651dc1f",
+  "changed_inputs": [
+    "audit/usb_resume.py",
+    "rtl/top/betty_system.v"
+  ],
+  "unchanged_dac_bits": 120832,
+  "unchanged_status_intervals": 236,
+  "capture_intervals_changed": 36,
+  "suppressed_frames_each_restart": [
+    2,
+    3
+  ],
+  "suppressed_channel_samples": 168
+}

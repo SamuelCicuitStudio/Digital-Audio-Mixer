@@ -1,0 +1,29 @@
+{
+  "scope": "Controller grant qualifier only. Legal ADC FIFO occupancy 0..8. Arbitrary read strobes and permissions. The proof assumes the four-cycle observation bounds old writes and at most one serial frame straddles a grant. Excludes the FIFO, clock crossings, endpoint queues and physical timing.",
+  "tool": "Yosys 0.33 (git sha1 2584903a060)",
+  "source": "3e2dfcab885a5656730b77e259ddc32fe518080d92b4eaf77e914fd71cfbaf0f",
+  "proof": "2f194424273a2c413191800800cdff7e08bb20a65bcf7874d4813f783a726219",
+  "runner": "26b20561542bb98a03538b2dd7bf27d62842a2a877ddb920f9ff5a1799bed44c",
+  "checks": {
+    "reset": {
+      "command": "read_verilog proof.v; prep -top check_capture; sat -seq 2 -prove-skip 1 -set-at 1 rst 1 -prove invariant 1 -verify",
+      "status": "SAT proof finished - no model found: SUCCESS!"
+    },
+    "step": {
+      "command": "read_verilog proof.v; prep -top check_capture; sat -seq 2 -prove-skip 1 -set-at 1 invariant 1 -prove invariant 1 -verify",
+      "status": "SAT proof finished - no model found: SUCCESS!"
+    },
+    "ninth_read_blocked": {
+      "command": "read_verilog proof.v; prep -top check_capture; sat -seq 16 -prove-skip 15 -set rst 0 -set-at 1 rst 1 -set attached 1 -set-at 2 attached 0 -set join_group 0 -set synced 1 -set depth 8 -set adc_valid 1 -prove full_wait 1 -verify",
+      "status": "SAT proof finished - no model found: SUCCESS!"
+    },
+    "tenth_read_passes": {
+      "command": "read_verilog proof.v; prep -top check_capture; sat -seq 17 -prove-skip 16 -set rst 0 -set-at 1 rst 1 -set attached 1 -set-at 2 attached 0 -set join_group 0 -set synced 1 -set depth 8 -set adc_valid 1 -prove full_release 1 -verify",
+      "status": "SAT proof finished - no model found: SUCCESS!"
+    },
+    "negative": {
+      "command": "read_verilog proof.v; prep -top check_capture; sat -seq 17 -prove-skip 16 -set rst 0 -set-at 1 rst 1 -set attached 1 -set-at 2 attached 0 -set join_group 0 -set synced 1 -set depth 8 -set adc_valid 1 -prove negative 1 -falsify",
+      "status": "SAT proof finished - model found: FAIL!"
+    }
+  }
+}

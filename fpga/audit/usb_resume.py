@@ -29,7 +29,7 @@ def output_word(inputs, frame, channel, record):
     """Reference patch on the external wires, with three frames of latency."""
     t = frame - 3
     if record:
-        if channel >= inputs or any(begin <= frame < end + 2 for begin, end in EVENTS):
+        if channel >= inputs or any(begin <= frame < end + 4 for begin, end in EVENTS):
             return 0
         return source(t, channel)
     if channel < inputs or channel >= 14:
@@ -94,9 +94,9 @@ def expected_state(tick):
 def recovery(records, inputs):
     """Reassemble complete capture frames from the two tick fragments.
 
-    The simulated reattachment cuts slot zero after eight bits. Withhold
-    audio until the input frame began entirely after the return of service.
-    This is a modeled controller action. Check the unmodified pins first.
+    The simulated reattachment cuts slot zero after eight bits. Check
+    that the FPGA itself transmits silence until the first fully new
+    input frame. The controller has no filter in this test.
     """
     windows = []
     for _, resume in EVENTS:
@@ -121,7 +121,7 @@ def recovery(records, inputs):
                 for k in range(68)
                 if samples == [source(k, i) if i < inputs else 0 for i in range(16)]
             ]
-            if frame == resume + 1:
+            if frame < resume + 4:
                 if any(samples):
                     raise ValueError("capture resumed before priming")
             elif matches != [frame - 3]:
@@ -130,14 +130,14 @@ def recovery(records, inputs):
                 if len(matches) != 1 or matches[0] <= resume:
                     raise ValueError("recording crosses activation")
                 published.append(matches[0])
-        if first != resume + 2 or published != [resume + 1, resume + 2, resume + 3]:
+        if first != resume + 4 or published != [resume + 1, resume + 2, resume + 3]:
             raise ValueError("capture qualification")
         windows.append(
             {
                 "resume_tick": resume,
                 "first_nonzero_capture_frame": first,
                 "first_capture_input_frame": first - 3,
-                "first_fully_new_capture_frame": resume + 4,
+                "silent_complete_frames": 3,
                 "verified_input_frames_after_guard": published,
             }
         )
@@ -222,7 +222,9 @@ def negative(trace):
     for tick, column, offset, label in (
         (18, 11, 55, "local_aux_during_loss"),
         (20, 10, 34, "premature_capture"),
-        (22, 10, 34, "first_capture"),
+        (22, 10, 34, "old_capture_window"),
+        (23, 10, 34, "straddling_capture_window"),
+        (24, 10, 34, "first_fresh_capture"),
         (24, 11, 55, "first_live_return"),
         (39, 11, 55, "early_return_after_clock_restart"),
         (51, 7, None, "missed_clock_diagnostic"),
@@ -315,7 +317,7 @@ def report(folder):
         engines[name] = version
     return {
         "scope": "One unmodified betty_system. Local PCM at the external controller and converter TDM pins. Ideal phase-locked clocks with pauses. No USB packets, host driver, analog I/O or physical timing.",
-        "capture_guard": "Model only. After the interrupted fragment, withhold three complete TDM frames. At this clock phase the fourth contains the first ADC frame that started entirely after reconnection. No actual MCU or OS gate.",
+        "capture_guard": "RTL suppresses capture until the synchronized converter backlog and the partial frame have passed. Check the unfiltered pins. At this clock phase the fourth complete frame after restart is the first fresh one.",
         "engines": engines,
         "events_per_case": [
             "Disconnected at tick 14, reconnect 20, serial clock running",

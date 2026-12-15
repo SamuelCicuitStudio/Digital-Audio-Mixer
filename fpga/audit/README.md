@@ -145,7 +145,7 @@ python3 audit/flight_report.py /path/to/original/fpga /path/to/original/fpga/bui
 
 ### Checking local channel order
 
-From `fpga/` after [vector preparation](../README.md#run-without-the-gui), run `bash audit/local_duplex.sh` with Icarus and Verilator. Both run the [same ten local audio cases](../docs/FPGA-INTERFACES.md#local-usb-admission). The script compares results, checks the source hashes and writes `evidence.txt` in the printed directory. Compare with the [published run](../reports/audit/local-duplex-U.txt).
+From `fpga/` after [vector preparation](../README.md#run-without-the-gui), run `bash audit/local_duplex.sh` with Icarus and Verilator. Both run the [same ten local audio cases](../docs/FPGA-INTERFACES.md#local-usb-admission). The script compares results, checks the source hashes and writes `evidence.txt` in the printed directory. Compare the [U result](../reports/audit/local-duplex-U.txt) with the [V result](../reports/audit/local-duplex-V.txt).
 
 To repeat the negative controls, replace only the `rtl/top/betty_system.v` entry of the generated `files.f` with a scratch copy. Repeat the Icarus compile and simulation from the script for each independent substitution. Leave the implementation files unchanged.
 
@@ -161,10 +161,26 @@ Run from `fpga/` after [vector preparation](../README.md#run-without-the-gui), w
 ```sh
 bash audit/usb_resume.sh build/usb-resume
 python3 audit/usb_resume.py build/usb-resume build/usb-resume-rechecked.json
-cmp build/usb-resume-rechecked.json reports/audit/usb-resume-U.json
+cmp build/usb-resume-rechecked.json reports/audit/usb-resume-V.json
 ```
 
-Both simulators run the same whole-box RTL. The script compares the raw traces before the decoder checks each wire and twelve deliberately damaged traces. The report includes tool versions, source hashes and trace digests. For an exact comparison use the recorded versions and inputs. Inspect each engine's `compile.log` for warnings, including unconnected status outputs and width conversions. See [how to interpret the reconnect frames](../docs/FPGA-INTERFACES.md#losing-usb-during-a-live-mix). This test ends at the TDM pins.
+Both simulators run the same whole-box RTL. The script compares the raw traces before the decoder checks each wire and fourteen deliberately damaged traces on V. The report includes tool versions, source hashes and trace digests. For an exact comparison use the recorded versions and inputs. Inspect each engine's `compile.log` for warnings, including unconnected status outputs and width conversions. See [how to interpret the reconnect frames](../docs/FPGA-INTERFACES.md#losing-usb-during-a-live-mix). This test ends at the TDM pins.
+
+### Rechecking the recording boundary
+
+Start from `fpga/` with the prerequisites and generated vectors above. Run the two-engine reconnect test above in the V checkout. Use a separate checkout of [9ed1daf](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/tree/9ed1daf/fpga) for the same command on U. Supply the old checkout's complete output folder as `USB_U`. Each `build/` output directory below must be new.
+
+```sh
+python3 audit/capture_delta.py "$USB_U" build/usb-resume build/capture-delta-V.json
+python3 audit/capture_proof.py build/proof-V build/capture-proof-V.json
+bash audit/usb_fresh.sh build/fresh-V
+python3 audit/usb_fresh.py build/fresh-V build/rechecked-fresh-V.json
+cmp build/rechecked-fresh-V.json reports/audit/usb-fresh-V.json
+bash audit/usb_handoff.sh build/handoff-V
+python3 audit/usb_handoff.py build/handoff-V build/usb-handoff-V.json
+```
+
+The proof uses Yosys SAT. [The phase test](usb_fresh.v) checks recording identity, order and padding on the actual TDM pins. The [reader](usb_fresh.py) derives the first live sample from the last complete sample and the length of the uninterrupted run. It compares all 62 common cases and rejects mutations of tag, run length, slot count or depth. As a negative control, compile this V testbench using the U RTL list and Icarus. The original design fails the first trial with a frame that was already underway at attachment. See [what each test covers](../docs/FPGA-INTERFACES.md#recording-after-a-new-grant).
 
 ### Recording during monitor mixing
 

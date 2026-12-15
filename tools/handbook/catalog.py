@@ -360,6 +360,7 @@ CHAPTERS = [
                 "spectrum-tap",
             ),
             "PC and transport": audit_files(
+                "capture-",
                 "daw-sends",
                 "host-model",
                 "live-recording",

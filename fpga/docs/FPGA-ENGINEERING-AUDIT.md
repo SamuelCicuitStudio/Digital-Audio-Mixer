@@ -217,12 +217,12 @@ In revision T, [gateway.v L110](https://github.com/SamuelCicuitStudio/Digital-Au
 
 **P1 · USB capture · Freshness across controller reconnection**
 
-The [capture bridge](../rtl/top/betty_system.v#L80-L84) accepts the latest completed raw input on the core tick. The converter runs through a controller disconnect. The first nonzero recording frame after reattachment can therefore contain samples from before the new session. With the tested phase, reattachment on tick 20 produced ADC frame 19 on recording frame 22. Frame 24 was the first to contain only samples acquired after the boundary.
+The [earlier design](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/9ed1daf/fpga/rtl/top/betty_system.v#L80-L84) fed the latest converter read directly to the USB bridge. The converter continued through disconnect. At the tested phase, [reconnecting at tick 20](../reports/audit/usb-resume-U.json) put ADC frame 19 into recording frame 22. The next recording frame carried a sample acquired across the boundary.
 
-- Flush the controller buffers at a session change. Gate capture on authorization and fresh ADC data. The [offline model](../audit/usb_resume.py) drops a fragment and three complete frames for this phase only.
-- Check the actual USB endpoint data with tagged input across clock phase, queue depth, reset, session handoff and rate changes. Require no old samples after release.
-- Effort M · Depends on controller firmware, a capture boundary shared with the converter and the final clock design.
-- Confirmed limitation · [Twelve simulated interruptions](../reports/audit/usb-resume-U.json) reproduced the early sample. The controller policy has only been evaluated offline.
+- Revision V withholds recording until converter backlog and the frame in progress have passed. The [formal check](../reports/audit/capture-proof-V.json) assumes the sampled FIFO depth includes all old writes and at most one additional serial frame is in progress.
+- Verify actual USB endpoint data after permission loss, clock drift, rate changes, short attachment pulses, host queue retention and reset. A controller session change must be visible to the FPGA. No previous-session audio may reach a new recording.
+- Effort M · Depends on controller firmware, converter and host timing.
+- Missing validation · [Pin simulations](FPGA-INTERFACES.md#recording-after-a-new-grant) include phase and FIFO depth sweeps and six-box handoffs. Actual endpoint and driver queues remain unverified.
 
 ### B12
 

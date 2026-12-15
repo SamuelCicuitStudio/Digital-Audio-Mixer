@@ -26,6 +26,7 @@ window.BettyData = {
         "network.rst"
       ],
       "local_cell_types": [
+        "$reduce_or",
         "$sdff",
         "$sdffe"
       ]
@@ -65,7 +66,9 @@ window.BettyData = {
       "named": [
         "controller.attached"
       ],
-      "local_cell_types": []
+      "local_cell_types": [
+        "$logic_not"
+      ]
     },
     "wr": {
       "named": [
