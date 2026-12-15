@@ -1,0 +1,87 @@
+{
+  "scope": "B31 candidate only. Synchronous byte links and synthetic post-strip samples. No ISE timing or physical ports.",
+  "line_sizes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "positions": 21,
+  "negative_runs": 35,
+  "each_direction": [
+    "checksum",
+    "drop",
+    "epoch",
+    "field",
+    "map",
+    "payload",
+    "time",
+    "v1",
+    "owner",
+    "scene",
+    "reserved",
+    "missing",
+    "extra",
+    "range",
+    "ghost"
+  ],
+  "other_faults": [
+    "duplicate start",
+    "missing wet",
+    "inhibit",
+    "profile",
+    "jump"
+  ],
+  "raw_frames_before_main": 1,
+  "dispatch_to_valid_cycles": 7,
+  "record_bytes": 325,
+  "per_simulator": {
+    "aligned_raw_slot_checks": 165600,
+    "pa_pairs": 397,
+    "silent_unit_frames": 1903,
+    "clipped_pairs": 113,
+    "wire_records": 4600,
+    "dispatches": 642,
+    "period_2604": 217,
+    "period_1302": 217,
+    "period_651": 208
+  },
+  "tools": [
+    "Icarus Verilog version 12.0 (stable) ()",
+    "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "Yosys 0.33 (git sha1 2584903a060)"
+  ],
+  "input_sha256": "109f27574fc7ba92ddc2f5adaa118d07f625f33240f9988c8b7df58f70bca937",
+  "trace_sha256": "6353876c679f28056031f24c3dc0511f1017fbf199f8bbe7412550073de0dcee",
+  "yosys_xc7_main_node_only": {
+    "CARRY4": 180,
+    "DSP48E1": 2,
+    "FDRE": 6184,
+    "INV": 171,
+    "LUT1": 199,
+    "LUT2": 527,
+    "LUT3": 1599,
+    "LUT4": 621,
+    "LUT5": 2362,
+    "LUT6": 1904,
+    "MUXF7": 380,
+    "MUXF8": 73,
+    "RAM32M": 199
+  },
+  "source_sha256": {
+    "rtl/core/crc32_byte.v": "760d8f245c4d83fee7b94dd32269cc41d4869bb18370f3092e38a2eda06942b8",
+    "rtl/dsp/arithmetic/round_sat.v": "d99a8812e7662f06b90f71e6d1adf960be3e07fd71f0b747192753f0612a4e9a",
+    "experiments/main_pair/group_sum.v": "a239c6217566f8378432ecd78a15f1fe17d85587417a9b8517febe4c9521e239",
+    "experiments/main_pair/main_stream.v": "3d3793b20342270902fcaf02281c1863a8cb8f57a2f3058cce91b9825b674ead",
+    "experiments/main_pair/main_node.v": "d0b67c06fd398ac32636abd0ca8b6d65ade1e4c9222d6a51aa9c5524346027c5",
+    "rtl/betty_link/protocol/link_codec.v": "d3bc34ee676edc14f0b7e487406c122d3bc3299101285ea15a9d387971d0ce06",
+    "rtl/betty_link/forwarding/link_path.v": "90e80820aa9084984407431d4be10283cdde5accf476fec79ff779074c715f0e",
+    "experiments/main_pair/tb_main_line.v": "047add8b84395bb078908b9f627b13c1392e3f45e8b4b9619acc22dd13554282",
+    "experiments/main_pair/group.py": "07ab35fd6a4fc31a4dad22e990b540fbd1e5858be45b067b152ef0e9823b7512",
+    "experiments/main_pair/main_line.py": "923d581017cea5372ee8f45db9fb72a7029ba9ade017af0725c98872216503c5",
+    "experiments/main_pair/main_line.sh": "0cc6f19bbada87e3e4d3f9acf6a5e2e80666eb9fe1ae5dd497889b1e3e96b2e1",
+    "reference_models/link.py": "8c01412fbdbc92eb0cd936ef37210f3cbc5b875556cfcc9e1f938b6a7e8c70f0"
+  }
+}

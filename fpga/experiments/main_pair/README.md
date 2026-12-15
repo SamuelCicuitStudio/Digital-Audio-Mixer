@@ -71,4 +71,22 @@ bash experiments/main_pair/group.sh
 cat build/group-main/group-main.json
 ```
 
-Remaining work includes sample alignment across branches, simultaneous membership and scene changes, handling late records, preserving the stereo image during failover, a single final processor, PHONES distribution and a physically inhibited handoff between PA outputs. A working group mix still needs a full-system test.
+## One to six boxes on two byte links
+
+[Source](main_node.v) · [Stream adapter](main_stream.v) · [Fixture](tb_main_line.v) · [Reference](main_line.py) · [Results](../../reports/audit/main-line.json)
+
+At dispatch `s`, each box has the raw audio for `s` and a finished stereo contribution for `s − 1`. A pair of signed multipliers walks the twelve wet inputs over twelve cycles. Disabled inputs contribute zero. Missing enabled data or a second start invalidates that contribution. The two directions keep eight-entry histories indexed by the frame number. A chain of `N` units delivers the contributions for `s − N` together. At the owner, the left branch supplies all positions up to and including the local box. The right branch supplies only the higher positions. The adder reports its result seven clocks after dispatch. The local box is counted once.
+
+Two ordinary `link_path` instances per unit carry the raw samples. The adapter changes the version byte and the 72 padding bytes on the way out. It reverses this operation on reception. It XORs the CRC of the byte differences, computed from zero without complement, into the trailer. This preserves a transmission error through translation. The existing receiver decides whether the record passed. The test observes that decision through a hierarchical probe. The candidate also checks owner, scene, reserved bits, branch membership and numeric bounds. A bad contribution prevents a complete Main sum. Correct raw audio can still pass when only Main metadata is invalid. Profile changes, loss of permission and skipped local dispatch numbers require a coordinated reset.
+
+The fixture synthesizes processed input values and drives both directions simultaneously. Icarus 12 and Verilator 5.020 each matched the reference on all 4,600 records, 165,600 aligned raw slots, 397 stereo pairs and 1,903 silent unit intervals. The stress cases clipped 113 pairs. The 642 dispatches include all 21 owner placements and 35 negative runs at periods of 2,604, 1,302 or 651 clocks. The negative runs cover corruption, dropped records, incompatible versions, altered tags, invalid membership, missing or repeated local work and loss of authorization.
+
+Run from `fpga/` and compare the JSON in the printed build directory with the saved results.
+
+```sh
+bash experiments/main_pair/main_line.sh
+```
+
+The script compares every byte from both simulators. On Verilator 5.020 without `--public-flat-rw`, the first raw mask was zero in this fixture with dynamically indexed stimulus. The dispatch count still passed. The script uses the option and requires exact trace equality. Investigate that simulator difference before relying on a different invocation.
+
+Yosys XC7 mapping of the contribution logic and adapters alone used 7,212 LUT1–6 primitives, 6,184 FDRE, 199 RAM32M and two DSP48E1s. This excludes the existing link paths, twelve input processors, final Main processor and board I/O. The links here share a clock, with no cable or PHY delay. The design still needs a consistent scene and membership protocol, live failover, PHONES distribution, physical output inhibition and new integrated timing evidence. Revision T continues to use version 1.
