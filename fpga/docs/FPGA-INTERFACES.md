@@ -61,6 +61,14 @@ flowchart LR
 
 In revision U the test applies a 6 dB cut at 3.2 kHz and 4-to-1 compression at −28 dBFS. It routes the processed vocal at two levels to Main and at a third level to AUX 2. AUX 1 carries the dry vocal. AUX 3 and 4 add a dry vocal/guitar mix and isolated guitar. At 48 and 96 kHz each, the EQ changed the signal and the compressor reduced the gain on all 20 checked live frames. Four additional frames carried silent physical outputs at each rate. Both digital recording feeds matched all 384 expected input samples per path across the two rates, including during output mute. These checks stop at the USB controller's serial input and the Ethernet MAC output. They do not measure the trip through a computer.
 
+#### Local monitors with no recording computer
+
+One common source is the line output of a musician's external processor or audio interface. Treat that signal as an ordinary local input. A mono signal uses one FLEX input. A stereo pair uses two. The recorded samples already include any upstream processing. Monitor through local AUX sends and avoid routing a duplicate copy from the recording PC. An upstream computer still contributes its own processing latency. If it stops producing the line signal, that source disappears.
+
+The [same fixture](../audit/live_recording.v) plays identical signed input sequences in three runs. In the second run both host interfaces are absent from reset. In the third, tick 12 drops USB attachment and the USB clock, network carrier and session, and heartbeat. Converter data and clock continue. The control port stays idle after setup. The four AUX outputs and Main L/R still match the continuously connected run, including the scheduled four-frame output mute and recovery. The check covers 24 complete DAC frames per case and rate, or 49,152 bits across both comparisons and both rates. This tests local assignments with no return in the mix. [Playback interruption](#losing-usb-during-a-live-mix) separately measures a mix that uses computer audio.
+
+See [DAW return controls](../../control-ui/README.md#add-daw-playback-to-a-wired-monitor) for adding a digital source to an existing monitor without changing its physical patch.
+
 ### Local USB admission
 
 Keep twelve stable capture and playback positions per direction, slot 1 through 12 in physical order. Capture uses the local pre-strip FLEX samples and zeroes output positions. USB playback lanes are available as local sources for explicit routes. The fixed Main outputs do not create extra USB channels. The [top](../rtl/top/betty_system.v) pads the last four TDM slots. Keep the asynchronous USB peripheral outside the FPGA. An external audio clock defines TDM BCLK and frame sync, with two data lanes in and two out. The controller uses counts, timestamps and queue levels to produce explicit feedback for asynchronous playback. Resolve the clock source and verify CDC on both devices.

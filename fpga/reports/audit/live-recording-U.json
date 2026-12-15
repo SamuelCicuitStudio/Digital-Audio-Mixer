@@ -1,5 +1,6 @@
 {
-  "scope": "One unlinked FPGA. Eight inputs. Main L and R use the processed vocal at unity and half gain. AUX 1 dry vocal, AUX 2 processed at quarter gain, AUX 3 half dry vocal plus half dry guitar, AUX 4 dry guitar.",
+  "scope": "One unlinked FPGA. Eight inputs. Main L and R use the processed vocal at unity and half gain. AUX 1 pre-strip vocal, AUX 2 processed at quarter gain, AUX 3 half vocal plus half line input, AUX 4 line input alone.",
+  "monitor_modes": "Recording throughout, both hosts absent from reset, then separate run with both hosts lost at tick 12. Host loss removes attachment, USB clock, carrier, session and heartbeat. Analog input samples and converter clock continue.",
   "processing": "3.2 kHz peaking EQ, -6 dB, Q 1.1. Compressor threshold -28 dBFS, ratio 4 to 1. Outputs inhibited at ticks 16 through 19.",
   "exclusions": "No USB host, Ethernet PHY, DAW, real converters, physical latency measurement or independent clock drift.",
   "rates_hz": {
@@ -11,6 +12,10 @@
       "main_left_differs_from_dry": 20,
       "raw_samples_checked_per_recording_path": 192,
       "network_frames": 24,
+      "no_host_dac_frames": 24,
+      "disconnect_dac_frames": 24,
+      "disconnect_tick": 12,
+      "dac_bits_matched_against_connected": 24576,
       "serial_bits_checked_per_path": 12288
     },
     "96000": {
@@ -21,6 +26,10 @@
       "main_left_differs_from_dry": 20,
       "raw_samples_checked_per_recording_path": 192,
       "network_frames": 24,
+      "no_host_dac_frames": 24,
+      "disconnect_dac_frames": 24,
+      "disconnect_tick": 12,
+      "dac_bits_matched_against_connected": 24576,
       "serial_bits_checked_per_path": 12288
     }
   },
@@ -31,12 +40,14 @@
   "rejected": [
     "processed USB sample",
     "processed NETWORK sample with valid checksums",
-    "nonzero muted Main L"
+    "nonzero muted Main L",
+    "single-bit change on each of four AUX and two Main outputs in both offline cases"
   ],
-  "trace_sha256": "eed29eb7467b41d8ed6cf6fd2c5aad0d6f9b45edb24fe8bf31020a61e922cb64",
+  "connected_trace_sha256": "eed29eb7467b41d8ed6cf6fd2c5aad0d6f9b45edb24fe8bf31020a61e922cb64",
+  "trace_sha256": "811cee231d0908194779f01af8abe617e8202a9a3c82deffbc0996efc000835b",
   "preset_sha256": "11d85c54748ff5898b00610c13cbfb9b42a29db07f55e499b8523c7bd371ac69",
   "inputs_sha256": {
-    "audit/live_recording.v": "ec07fb7f58e09baf9ab7718db25583427283332ddc8837f5e80bcf08549b4b3e",
+    "audit/live_recording.v": "1e0afc833254daf9b0e0edba3a29793775db1503a1e347e1a5426d74005ff70b",
     "simulation/system.f": "0fb3f8be00a696ecf247f032e75c339c9ed01f2fb0d8acf2b6790f301ca60c4b",
     "rtl/dsp/arithmetic/round_sat.v": "d99a8812e7662f06b90f71e6d1adf960be3e07fd71f0b747192753f0612a4e9a",
     "rtl/dsp/analysis/peak_rms.v": "586665a26d52b05d3fa9d5db0279079c7a7d189979c2c97835710deeb9d9a7ec",
@@ -69,8 +80,8 @@
     "rtl/dsp/analysis/meter_bank.v": "4a46144032bdcf847dc9518cda0f5f44754b5d8a328f999d29f3aab7383f862a",
     "rtl/mixer/system_mixer.v": "1326d61818f7267c6e6ab61851f5a139a87edceed4bb0d461b5eb8a36d9a4aa5",
     "rtl/top/betty_system.v": "79cb484eb4529a3821ab43761c11f4bc4eb18a228919b8602574018d01717506",
-    "audit/live_recording.py": "a61d2b95c4b59f1e122a1eb12ad5597768001a34ff3098a4a43bc901f6c92422",
-    "audit/live_recording.sh": "d12ee8c5bb73db3ddbeef566e3eda9a9309231fc62047af4f3967e92fd03df3c",
+    "audit/live_recording.py": "2524a28a9cbe6ce7e21099a89730a15710d28c933c6d9511efdc66bdb691048d",
+    "audit/live_recording.sh": "724049dccc52d6bfc8f6014f809c52dc9451ae817062412809ccdc4d3cdfe11a",
     "reference_models/fixed_point/arithmetic.py": "f521b3c2d316211f743957b874155fd01d7aef36c64415f3dc0222d519d2dc03",
     "reference_models/fixed_point/filters.py": "addcba6b4b6633d47b85c51566b15addf4cfee7390caf0ed61a0b1e59c62153e",
     "reference_models/fixed_point/strip.py": "561ab4497e9357ad8071dd7d4f85bd59409a82b9a373abd0707ad6c1546cd6e7",

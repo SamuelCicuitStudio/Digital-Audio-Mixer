@@ -176,7 +176,7 @@ python3 audit/live_recording.py review build/show
 cmp build/show/report.json reports/audit/live-recording-U.json
 ```
 
-The [testbench](live_recording.v) runs simultaneous USB capture, NETWORK transmission and six separate analog output slots. The [checker](live_recording.py) compares complete simulator traces, derives the processed signal with the fixed-point Python strip and rebuilds all 48 Ethernet frames, including checksums. It requires rejection of a wet sample on either recording path and a nonzero muted Main sample. See [recording during a show](../docs/FPGA-INTERFACES.md#recording-dry-tracks-during-a-live-mix) for the patch and exclusions.
+The [testbench](live_recording.v) runs simultaneous USB capture, NETWORK transmission and six separate analog output slots. The [checker](live_recording.py) compares complete simulator traces, derives the processed signal with the fixed-point Python strip and rebuilds all 48 Ethernet frames, including checksums. It requires rejection of a wet sample on either recording path and a nonzero muted Main sample. Two additional runs start without host service or drop both hosts on tick 12. Every DAC slot must agree with the connected run. Twelve negative checks flip a payload bit on each of the six active outputs in both scenarios. The connected trace digest also matches the [original recording experiment](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/46e375c/fpga/reports/audit/live-recording-U.json). See [recording during a show](../docs/FPGA-INTERFACES.md#recording-dry-tracks-during-a-live-mix) for the patch and exclusions.
 
 ### USB and NETWORK traffic
 

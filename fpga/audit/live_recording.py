@@ -53,7 +53,15 @@ def process(rate):
 
 def check(lines):
     records = {}
+    monitors = {}
     for line in lines:
+        if line.startswith("M "):
+            _, mode, index, number, host, output = line.split()
+            point = int(mode), int(index), int(number)
+            if point in monitors:
+                raise ValueError(("duplicate monitor", point))
+            monitors[point] = int(host), output
+            continue
         kind, index, number, *words = line.split()
         key = kind, int(index), int(number)
         if key in records:
@@ -90,6 +98,12 @@ def check(lines):
                 eq_changes += eq != raw[0] * 16
             if decode(outputs) != expected:
                 raise ValueError(("DAC", rate, n, decode(outputs), expected))
+            # Both offline cases must present exactly the connected DAC frame,
+            # including sign bits, inhibited outputs, unused slots and padding.
+            for mode in (1, 2):
+                online, frame = monitors.pop((mode, index, n))
+                if online != int(mode == 2 and n < 12) or frame != outputs:
+                    raise ValueError(("monitor", rate, n, mode))
             (packet,) = records.pop(("N", index, n))
             channels = tuple([dry(n - 2, c) for c in range(8)] + [0] * 64)
             frame = ethernet(Packet(1, 7, n, n, rate, 72, channels))
@@ -107,9 +121,13 @@ def check(lines):
             "main_left_differs_from_dry": different,
             "raw_samples_checked_per_recording_path": 8 * (active + muted),
             "network_frames": active + muted,
+            "no_host_dac_frames": active + muted,
+            "disconnect_dac_frames": active + muted,
+            "disconnect_tick": 12,
+            "dac_bits_matched_against_connected": 2 * 512 * (active + muted),
             "serial_bits_checked_per_path": 512 * (active + muted),
         }
-    if records:
+    if records or monitors:
         raise ValueError("unexpected records")
     return report
 
@@ -146,6 +164,25 @@ def damaged(lines):
         else:
             raise ValueError("accepted a corrupted " + expected + " sample")
 
+    # Independently change each active physical output immediately after
+    # service loss. A dropped local sample must not hide behind host status.
+    for mode in (1, 2):
+        i = next(i for i, row in enumerate(lines) if row.startswith(f"M {mode} 1 13 "))
+        for slot in range(8, 14):
+            copy = lines[:]
+            fields = copy[i].split()
+            data = bytearray.fromhex(fields[-1])
+            data[4 * slot + 2] ^= 1
+            fields[-1] = data.hex()
+            copy[i] = " ".join(fields)
+            try:
+                check(copy)
+            except ValueError as exc:
+                if exc.args[0] != ("monitor", 96000, 13, mode):
+                    raise
+            else:
+                raise ValueError(("changed local output accepted", mode, slot))
+
 
 def sha(name):
     return hashlib.sha256(Path(name).read_bytes()).hexdigest()
@@ -173,7 +210,7 @@ def review(folder):
         version = (root / "version").read_text().splitlines()[0]
         if (
             name not in version
-            or log.splitlines()[0] != "PASS live_recording rates=2 ticks=64"
+            or log.splitlines()[0] != "PASS live_recording rates=2 modes=3 ticks=192"
             or "FAIL" in log
         ):
             raise ValueError("incomplete " + name)
@@ -185,7 +222,8 @@ def review(folder):
     summary = check(rows)
     damaged(rows)
     return {
-        "scope": "One unlinked FPGA. Eight inputs. Main L and R use the processed vocal at unity and half gain. AUX 1 dry vocal, AUX 2 processed at quarter gain, AUX 3 half dry vocal plus half dry guitar, AUX 4 dry guitar.",
+        "scope": "One unlinked FPGA. Eight inputs. Main L and R use the processed vocal at unity and half gain. AUX 1 pre-strip vocal, AUX 2 processed at quarter gain, AUX 3 half vocal plus half line input, AUX 4 line input alone.",
+        "monitor_modes": "Recording throughout, both hosts absent from reset, then separate run with both hosts lost at tick 12. Host loss removes attachment, USB clock, carrier, session and heartbeat. Analog input samples and converter clock continue.",
         "processing": "3.2 kHz peaking EQ, -6 dB, Q 1.1. Compressor threshold -28 dBFS, ratio 4 to 1. Outputs inhibited at ticks 16 through 19.",
         "exclusions": "No USB host, Ethernet PHY, DAW, real converters, physical latency measurement or independent clock drift.",
         "rates_hz": summary,
@@ -194,7 +232,11 @@ def review(folder):
             "processed USB sample",
             "processed NETWORK sample with valid checksums",
             "nonzero muted Main L",
+            "single-bit change on each of four AUX and two Main outputs in both offline cases",
         ],
+        "connected_trace_sha256": hashlib.sha256(
+            ("".join(row + "\n" for row in rows if not row.startswith("M "))).encode()
+        ).hexdigest(),
         "trace_sha256": sha(trace),
         "preset_sha256": sha(folder / "voice.hex"),
         "inputs_sha256": {
