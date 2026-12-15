@@ -1,0 +1,92 @@
+{
+  "scope": "betty_network PCM72 with AW=8. Simulated RX bytes and service permission. No PHY, PC or physical timing.",
+  "baseline_commit": "06087d49f23e81b50af06e9ade1f926a68b6a16cba7b24b4fa02664507322a10",
+  "stimulus": {
+    "rate_codes_hz": [
+      48000,
+      96000,
+      192000
+    ],
+    "cut_positions": [
+      0,
+      370
+    ],
+    "queue_write_edge": 369,
+    "cases_per_rate": 743,
+    "modes": [
+      "continuous",
+      "single disabled edge",
+      "disabled through cut"
+    ],
+    "tick_spacing_clocks_for_all_codes": 651,
+    "vectors": {
+      "audio.hex": "07d0db6114b29e8883d4486ba7a83ec044f8934bf31dbcd045458dec48a23ca7",
+      "arp.hex": "9d47fab478a7cc6181f35c516e41aca53752cdcf7e431ff41cb03d280735cd60"
+    }
+  },
+  "W": {
+    "sources": {
+      "rtl/core/crc32_byte.v": "760d8f245c4d83fee7b94dd32269cc41d4869bb18370f3092e38a2eda06942b8",
+      "rtl/ethernet/pcm_packet.v": "844727694ec6cb0e6a4ed02f2f4cfe9f15f3b2c754a129845d82684e3159f5b3",
+      "rtl/ethernet/mac_tx.v": "c5738a6392cb7f98c3b70e529f6c10a2c4ba6b134bbb7702507854c0fbc04c3d",
+      "rtl/ethernet/mac_rx.v": "690ebcbc3aa6b7a06944bbac7c41f416b69b27d173d6101d259a1aba0266919e",
+      "rtl/ethernet/playout.v": "3b1dba891c02562ee376fc4e0d7e0cc8ccd9309d64c2457019ca83241e659e06",
+      "rtl/top/betty_network.v": "cf4df897da0024ea54b44f9cef868e730b2bef3222e309bd4dde45b52b4ae684",
+      "audit/network_grant.v": "3b16323ac3695e777c7824e89fc376e8fc0667ac24d390daff9e7c15a47cd71e"
+    },
+    "engines": {
+      "vl": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+    },
+    "uninterrupted_first_played": 3,
+    "interrupted_first_played": 2214,
+    "interrupted_first_silent": 12,
+    "post_write_flushes": 3,
+    "clean_followups": 2229,
+    "management_preserved": 2229,
+    "trace_sha256": "46323e0e534e7c52ebc05d64d556ce0533981d1fc287112ae9bdab0be52737b7",
+    "rejected_mutations": [
+      "missing",
+      "interrupted",
+      "wrong tag",
+      "timestamp",
+      "queue",
+      "no pass"
+    ]
+  },
+  "X": {
+    "sources": {
+      "rtl/core/crc32_byte.v": "760d8f245c4d83fee7b94dd32269cc41d4869bb18370f3092e38a2eda06942b8",
+      "rtl/ethernet/pcm_packet.v": "844727694ec6cb0e6a4ed02f2f4cfe9f15f3b2c754a129845d82684e3159f5b3",
+      "rtl/ethernet/mac_tx.v": "c5738a6392cb7f98c3b70e529f6c10a2c4ba6b134bbb7702507854c0fbc04c3d",
+      "rtl/ethernet/mac_rx.v": "7cf190394d3f93ea5853a01624fc4414cb8a54d4464a6793caddfdcaaa832835",
+      "rtl/ethernet/playout.v": "3b1dba891c02562ee376fc4e0d7e0cc8ccd9309d64c2457019ca83241e659e06",
+      "rtl/top/betty_network.v": "e9faa03bc9be33177acdbf19380976e26956d3b721b8b8e7d6585146e02ca841",
+      "audit/network_grant.v": "3b16323ac3695e777c7824e89fc376e8fc0667ac24d390daff9e7c15a47cd71e"
+    },
+    "engines": {
+      "vl": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+    },
+    "uninterrupted_first_played": 3,
+    "interrupted_first_played": 0,
+    "interrupted_first_silent": 2226,
+    "post_write_flushes": 3,
+    "clean_followups": 2229,
+    "management_preserved": 2229,
+    "trace_sha256": "f506cdd7209815041f341b5a6156dda0435a5f3b032fc1556474a3fba691e11a",
+    "rejected_mutations": [
+      "missing",
+      "interrupted",
+      "wrong tag",
+      "timestamp",
+      "queue",
+      "no pass"
+    ]
+  },
+  "verification_files": {
+    "audit/network_grant.py": "6ed2e2d0f8288ce6f2b3c4f6de2fbda0d3082778623ffea56671ff588b2e47b8",
+    "audit/network_grant.sh": "bbc56df53490c83ed249f590e320a178cfb72c2445e857b9b6920693a4aba5cf",
+    "reference_models/ethernet.py": "71288575c3f28344846ffdd73ea5de818d76556e4d8f041f728952f600f66e50",
+    "reference_models/pc_peer.py": "f6321c26ee0bf135604ecf1bd0f97feeb4263e27d462188574f56b39486fa274",
+    "simulation/duplex.f": "8ed4688c7e184d0e5279a5104096ed0a08b76d2f5cfb99c43c90b88f71dad7ce"
+  }
+}

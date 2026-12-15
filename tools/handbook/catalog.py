@@ -117,6 +117,7 @@ SIGNAL_PATHS = {
         "From Ethernet bytes to copper",
         "RGMII transmit and receive",
         "Receiving NETWORK traffic",
+        "NETWORK playback during a handoff",
         "Transmitting NETWORK traffic",
     ],
     "Linked mixers": [

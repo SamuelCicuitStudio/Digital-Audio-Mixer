@@ -45,7 +45,7 @@ module betty_network #(parameter N=12, AW=2) (
     mac_tx #(SIZE) send(clk,rst,ready && serve,busy || (tick && serve),frame,ticks_left,write,last,max_body,mgmt_byte,
         writable,take,tx_valid,tx_data,fault);
     mac_rx #(N) receive(clk,rst,rx_valid,rx_data,device_mac,peer_mac,device_ip,peer_ip,
-        generation,rate,consume,management,mgmt_last,mgmt_head,audio,bad,refused,tag,pcm);
+        generation,rate,consume,management,mgmt_last,mgmt_head,audio,bad,refused,tag,pcm,serve);
     // The queue holds validity in reset whenever this unit cannot serve.
     // Keep the ownership chain off the wide RAM's physical write enable.
     playout #(N,AW) queue(clk,rst || !serve,tick,sample,audio,tag,pcm,playback,valid,missing,rejected,high,level,late,duplicate);
@@ -57,7 +57,7 @@ module betty_network #(parameter N=12, AW=2) (
             clock_count<=clock_count+1'b1;
             prev<=rx_valid;
             if(rx_valid && !prev) received_at<=clock_count;
-            if(audio) arrival<=received_at;
+            if(audio && serve) arrival<=received_at;
             if(bad) malformed<=malformed+1'b1;
             if(refused || fault) dropped<=dropped+1'b1;
             if(overrun) overruns<=overruns+1'b1;

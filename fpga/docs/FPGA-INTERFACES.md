@@ -282,6 +282,38 @@ The following control exchange is a **required host and supervisor contract**. E
 
 Read local addresses 0005–000A for missing ticks, all rejections, malformed frames, dropped control, capture overruns and arrival time in core clocks. At 000B bits 8–0 hold peak occupancy and bits 17–9 current occupancy. 000E and 000F count late and duplicate ticks. Queue-specific counters reset on loss of service. Read and aggregate them before planned release. These are internal diagnostics. No ASIO, DAW, Windows service, rate converter or actual LAN deployment has been tested.
 
+### NETWORK playback during a handoff
+
+**Current RTL** · The serving mixer needs continuous permission while it receives an audio packet. Management has its own queue.
+
+```mermaid
+---
+config:
+  flowchart:
+    curve: step
+---
+flowchart TB
+    A["First byte"] --> B["Track permission<br/>through validation"]
+    B --> C["Interrupted<br/>Discard packet"]
+    B --> D["Still allowed<br/>Check tag and space"]
+    D --> E["Accepted sample<br/>Wait for its tick"]
+```
+
+The playback path requires a gateway grant, carrier and host session. The [receiver](../rtl/ethernet/mac_rx.v) remembers any loss of permission from the preamble through the checksum decision. The [network top](../rtl/top/betty_network.v) clears the playback queue while permission is absent, including on the write edge. An interrupted packet cannot advance the arrival timestamp. Revoking permission after a successful write clears pending playback and preserves the historical arrival timestamp.
+
+The [Verilator comparison](../reports/audit/network-grant-X.json) uses 72 distinct sample values per packet. Each trial starts with an unread discovery message and ends with another audio packet received under a continuous grant. At each rate code the test drops permission for a single edge or starts with permission off through that edge. It tries each of the 366 byte positions and five edges through validation, the queue write and the first edge after it.
+
+| Per revision, three rate codes combined | W | X |
+| --- | ---: | ---: |
+| Interrupted first packets reaching playback | 2,214 / 2,226 | 0 / 2,226 |
+| Uninterrupted first packets reaching playback | 3 / 3 | 3 / 3 |
+| Clean follow-up packets reaching playback | 2,229 / 2,229 | 2,229 / 2,229 |
+| Discovery messages read back intact | 2,229 / 2,229 | 2,229 / 2,229 |
+
+The [formal check](../reports/audit/network-grant-proof-X.json) covers the receiver through its acceptance pulse after reset. The queue and PCM values are checked in simulation. The test uses 651 core clocks between ticks for all three rate codes. It does not establish rate-specific physical timing.
+
+**A new owner still needs a fresh session generation.** The circuit sees sampled permission. It cannot recognize an owner change that leaves permission continuously high, or identify a delayed packet arriving entirely after a new grant with the same generation. The supervisor must withdraw permission, drain old traffic and change generation under the [startup rules](INTEGRATION-INTERFACE.md). The rule covers playback. It does not flush a PC recording buffer or recall samples already mixed into an output.
+
 ### Queue sizing and pacing
 
 [Reorder and MAC results](../reports/audit/network.json) · [Host study](../reports/audit/host-model.json) · [Reproduce](../audit/network_study.py)

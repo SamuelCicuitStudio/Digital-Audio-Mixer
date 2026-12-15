@@ -413,3 +413,18 @@ The [ring sweep](../reports/audit/scene-rings.json) uses one on/off send on each
 The [digital return test](../reports/audit/scene-loop-W.json) runs two W mixers for four wiring choices and four commit masks. Bit 0 means A (block 0) and bit 1 means B (block 5). A wiring bit enables that mixer's incoming return. A commit bit delivers its final write. Each mixer receives its shadow table before either commit. The bench issues one register write per cycle on a shared bus. A preliminary parallel stimulus gave inconsistent startup results between simulators and is excluded. No change to mixer RTL was needed for the shared bus test.
 
 The checker reconstructs the commands, checks each generation and counter through the bench and compares [the simulated audio](../docs/AUDIO-FABRIC.md#two-mixers-feeding-each-other) with an independent 24-bit recurrence. It rejects reordered or missing data, a changed sample and a changed clip counter. A closed return is forced only inside the testbench. This test uses neither physical outputs nor an actual controller.
+
+### NETWORK service interruptions on X
+
+From the FPGA directory in a full checkout, run the following with a new output directory for each command. The comparison uses Git to read the six W sources at `06087d4`. It compiles the same [bench](network_grant.v) against W and the working sources without changing the checkout. The default run also checks Icarus. Omit the last flag to exercise both engines.
+
+```bash
+bash audit/network_grant.sh build/grants --verilator-only
+python3 audit/network_grant_proof.py build/grant-proof build/grant-proof.json
+bash audit/receiver.sh
+bash scripts/verify.sh iverilog network duplex priority jitter
+```
+
+The [comparison](../reports/audit/network-grant-X.json) covers all three BP1 rate codes, two interruption patterns and a continuous grant. The independent packet generator supplies distinct samples. The bench checks every output word, a retained management message and queue status. The reader requires the exact position, outcome, high-water mark, loss count, drop count and arrival timestamp on both packets of every trial. It exercises six altered traces. [Read the boundary conditions](../docs/FPGA-INTERFACES.md#network-playback-during-a-handoff).
+
+The [proof](../reports/audit/network-grant-proof-X.json) instruments the PCM72 receiver with an observation port. A separate history of consecutive permitted bytes and three final checks tracks qualification. Yosys verifies the invariant after reset and through a single arbitrary next step. Replacing the qualification with unconditional acceptance breaks that step. This negative check tests the invariant. The actual W failure is reproduced separately by simulation. The [parser regression](../reports/audit/receiver-X.txt) holds permission high while testing malformed audio, queue contention and management traffic.

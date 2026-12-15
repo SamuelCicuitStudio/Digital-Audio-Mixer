@@ -1,0 +1,24 @@
+{
+  "scope": "Induction on PCM72 mac_rx. A valid audio event requires uninterrupted permission from first byte through parser acceptance. Assumes synchronous inputs and an initial reset. Queue handoff, physical clocks and packets transmitted entirely under a new permission are outside this proof.",
+  "tool": "Yosys 0.33 (git sha1 2584903a060)",
+  "sources": {
+    "rtl/ethernet/mac_rx.v": "7cf190394d3f93ea5853a01624fc4414cb8a54d4464a6793caddfdcaaa832835",
+    "rtl/core/crc32_byte.v": "760d8f245c4d83fee7b94dd32269cc41d4869bb18370f3092e38a2eda06942b8",
+    "audit/network_grant_proof.py": "0b41e08a279ff0dbd8f4f2a3d9a4f72c53f8a66e6857f20e537efb48d08965b5"
+  },
+  "instrumented": "4177e9ba3d88667ddd4c4456fe13b41c89007f2b533b00ac87f77ff90f845e43",
+  "checks": {
+    "reset": {
+      "command": "read_verilog crc.v dut.v; prep -top check_network_grant -flatten; sat -seq 2 -prove-skip 1 -set-at 1 rst 1 -prove invariant 1 -verify",
+      "solver": "SAT proof finished - no model found: SUCCESS!"
+    },
+    "step": {
+      "command": "read_verilog crc.v dut.v; prep -top check_network_grant -flatten; sat -seq 2 -prove-skip 1 -set-at 1 invariant 1 -prove invariant 1 -verify",
+      "solver": "SAT proof finished - no model found: SUCCESS!"
+    },
+    "without_gate": {
+      "command": "read_verilog crc.v mutant.v; prep -top check_network_grant -flatten; sat -seq 2 -prove-skip 1 -set-at 1 invariant 1 -prove invariant 1 -falsify",
+      "solver": "SAT proof finished - model found: FAIL!"
+    }
+  }
+}

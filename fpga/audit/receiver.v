@@ -12,7 +12,7 @@ module tb_receiver;
     always #4 clk=~clk;
     mac_rx #(72) dut(clk,rst,start,data,48'h020000000001,48'h020000000002,
         32'hc0000201,32'hc0000202,32'd7,8'd1,consume,queued,last,head,
-        audio,malformed,refused,tag,pcm);
+        audio,malformed,refused,tag,pcm,1'b1);
     task fail;
         begin
             $display("FAIL receiver frame=%0d index=%0d expected=%0d event=%0d",frames,idx,code,events);

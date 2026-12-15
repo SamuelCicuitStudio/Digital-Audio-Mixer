@@ -13,7 +13,8 @@ module mac_rx #(parameter N=12) (
     output wire [7:0] head,
     output reg audio,malformed,refused,
     output reg [63:0] tag,
-    output reg [24*N-1:0] pcm
+    output reg [24*N-1:0] pcm,
+    input wire permit_audio
 );
     localparam SIZE=66+4*N;
     localparam [15:0] UDP_LEN=32+4*N;
@@ -33,6 +34,19 @@ module mac_rx #(parameter N=12) (
     reg [SIZE*8-1:0] frame;
     reg [1:0] check;
     reg layer_ok,for_audio;
+    // A new lease cannot inherit an in-flight packet. Keep the permission
+    // for the frame under check separate from that of a subsequent frame.
+    // Management remains available even while audio is disabled.
+    reg frame_allowed,check_allowed;
+    always @(posedge clk) begin
+        if(rst || !permit_audio) begin
+            frame_allowed<=0;
+            check_allowed<=0;
+        end else begin
+            if(valid && !running) frame_allowed<=1;
+            if(!valid && running) check_allowed<=frame_allowed;
+        end
+    end
     wire [31:0] next;
     crc32_byte update(crc,data,next);
     wire [15:0] word_value={high,data};
@@ -111,7 +125,8 @@ module mac_rx #(parameter N=12) (
             end else if(check==2) begin
                 check<=0;
                 if(layer_ok && for_audio) begin
-                    pcm<=decoded; tag<=sample; audio<=1;
+                    pcm<=decoded; tag<=sample;
+                    audio<=check_allowed && permit_audio;
                 end else malformed<=1;
             end
         end

@@ -237,6 +237,17 @@ The [earlier design](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/b
 - Effort M · Depends on controller firmware, converter and host timing.
 - Missing validation · [Pin simulations](FPGA-INTERFACES.md#recording-after-a-new-grant) include phase and FIFO depth sweeps and six-box handoffs. Actual endpoint and driver queues remain unverified.
 
+### B38
+
+**P1 · NETWORK playback · A packet could cross a service interruption**
+
+On [W](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/06087d49f23e81b50af06e9ade1f926a68b6a16cba7b24b4fa02664507322a10/fpga/rtl/top/betty_network.v#L47-L51), an inactive session cleared the queue while the parser continued assembling audio. Reopening service before the queue write could admit that packet to the new session, including into a musician's monitor send. The [comparison](FPGA-INTERFACES.md#network-playback-during-a-handoff) reproduced this at every preamble, payload, FCS and validation position before the write.
+
+- Keep the [frame and validation permissions](../rtl/ethernet/mac_rx.v) separate. Continue accepting management while audio is withdrawn. Require service for arrival timestamp publication and retain the existing queue reset.
+- Check withdrawal and acquisition at every edge, clean recovery, management contents, playback data, status and the [acceptance invariant](../reports/audit/network-grant-proof-X.json). Repeat against physical session changes when a controller exists.
+- Effort S · Depends on sampled carrier, gateway grant and host session. The supervisor must also change generation for a different session.
+- Resolved · X rejects the interrupted frame at the synchronous receive boundary. An old packet delivered wholly within a later grant still requires generation control. Capture, physical timing and host queue behaviour are outside this result.
+
 ### B12
 
 **P1 · Computer I/O · Synchronous byte and serial interfaces end before the connectors**
@@ -511,7 +522,7 @@ This index links each engineering question to the evidence closest to it. The [i
 | 21 | [Receiver and queue tests](../reports/audit/regression-T.json) | 256-frame store. A capacity figure alone does not specify the playout target. |
 | 22 | [Pacing model](../reports/audit/host-model.json) | Offset and queue experiments guide rate feedback. Require real timestamp and callback traces. |
 | 23 | [Priority regression](../simulation/unit/tb_priority.v) | The 192 kHz path rejects an unsendable control body. A full management channel still needs transport engineering. |
-| 24 | [Session and management contract](FPGA-INTERFACES.md#management-and-supervision) | Verify lengths, sequence, ownership and resource limits. CRC alone supplies no authorization. |
+| 24 | [Session and management contract](FPGA-INTERFACES.md#management-and-supervision) and [receive permission](#b38) | Verify lengths, sequence, ownership and resource limits. CRC alone supplies no authorization. |
 | 25 | [Computer audio contract](FPGA-INTERFACES.md#computer-audio-contract) | BP1 represents 72 positions. Filter return slots before recording. Session negotiation and OS audio clients are pending. |
 | 26 | [USB bridge](../rtl/audio_interfaces/audio_bridge.v) and [twelve-channel simulation](FPGA-INTERFACES.md#local-usb-admission) | The attached peripheral controller owns USB transactions. Only the serving box exposes its local interface to the PC during a group session. |
 | 27 | [Endpoint budgets](../reports/audit/usb.json) | Keep twelve local slots per direction. Validate descriptors, feedback, rate limits and simultaneous traffic with actual devices. |
