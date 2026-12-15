@@ -350,7 +350,7 @@ CHAPTERS = [
             "Implementation": ["fpga/reports/implementation/*.json"],
             "Audio quality": ["fpga/reports/audio_quality/*.json"],
             "Baseline and timing": audit_files(
-                "baseline-", "legacy-timing", "latency", "route-endpoints"
+                "baseline-", "legacy-timing", "latency", "route-endpoints", "timing-T"
             ),
             "Board and clocks": audit_files(
                 "board", "port-map", "clocks", "fifo-proof", "mig-catalog", "restart"

@@ -9,7 +9,10 @@
     "roster-T.json": "de34cc4c8db8846fb1bf326e483df672dcdc2deea6c161e8a9daa1d73299fec2",
     "line-dsp-T.json": "3478222540fc66412db8128d9a35b45526e546d03eb54ca0d7017ac42e2358a6",
     "soak-T.json": "765651e3e2e100488b0bfd20fa664fe1958a0bd7edc9e6260311f4c4fb6e88cb",
-    "synthesis-T.json": "bafc147c5d3d7c71aab2f3f38706c9a4d0dd3be7e798aa41f39ef4e92c262939"
+    "synthesis-T.json": "bafc147c5d3d7c71aab2f3f38706c9a4d0dd3be7e798aa41f39ef4e92c262939",
+    "map-T.json": "f563a71941fe7a8910df54e40774ee4e2cffd38facbb94d4493f416ccf0444e6",
+    "timing-T.json": "a16576e9a15303aa57b78cc13183a370c7b8ec93549a1ed8f9ad090e136dfab2",
+    "route-endpoints-T.json": "ac7b7019a8c4e7160282cffda107760e41096f63f5ef8b1625d8b5aa787806c6"
   },
   "integrated_source_count": 31,
   "capabilities": 24,
@@ -472,6 +475,84 @@
       "Number of DSP48E1s": 252,
       "Number of BUFG/BUFGCTRLs": 4
     }
+  },
+  "routed_revision_T": {
+    "periods": {
+      "TS_core_clk": {
+        "constraint": "TS_core_clk = PERIOD TIMEGRP \"core_clk\" 8 ns HIGH 50%;",
+        "minimum_period_ns": 13.741,
+        "setup_slack_ns": -5.741,
+        "setup_tns_ns": -114311.628,
+        "setup_failures": 62299,
+        "hold_slack_ns": -0.214,
+        "hold_failures": 15
+      },
+      "TS_converter_clk": {
+        "constraint": "TS_converter_clk = PERIOD TIMEGRP \"converter_clk\" 20 ns HIGH",
+        "minimum_period_ns": 13.748,
+        "setup_slack_ns": 6.252,
+        "setup_tns_ns": 0,
+        "setup_failures": 0,
+        "hold_slack_ns": 0.004,
+        "hold_failures": 0
+      },
+      "TS_peer_clk": {
+        "constraint": "TS_peer_clk = PERIOD TIMEGRP \"peer_clk\" 20 ns HIGH 50%;",
+        "minimum_period_ns": 14.576,
+        "setup_slack_ns": 4.98,
+        "setup_tns_ns": 0,
+        "setup_failures": 0,
+        "hold_slack_ns": 0.01,
+        "hold_failures": 0
+      }
+    },
+    "additional_unconstrained_findings": 238,
+    "trce_errors": 62552,
+    "core_setup_estimate_mhz": 72.775,
+    "internal_periods_met": false,
+    "map_counts_used_available": {
+      "Slice LUTs": [
+        79184,
+        134600
+      ],
+      "Slice Registers": [
+        75687,
+        269200
+      ],
+      "occupied Slices": [
+        25354,
+        33650
+      ],
+      "DSP48E1s": [
+        252,
+        740
+      ],
+      "RAMB36E1/FIFO36E1s": [
+        107,
+        365
+      ],
+      "RAMB18E1/FIFO18E1s": [
+        29,
+        730
+      ],
+      "bonded IOBs": [
+        187,
+        285
+      ],
+      "BUFG/BUFGCTRLs": [
+        4,
+        32
+      ],
+      "MMCME2_ADVs": [
+        0,
+        10
+      ],
+      "PLLE2_ADVs": [
+        0,
+        10
+      ]
+    },
+    "external_timing_closed": false
   },
   "qualified_hardware_profiles": 0
 }

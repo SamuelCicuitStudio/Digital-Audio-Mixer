@@ -136,7 +136,7 @@ TRCE enumerates 150,582,653 core input paths, 885 core output paths, 896 / 4 con
 
 ## Timing-focused revision
 
-[Matched Yosys comparison](../reports/audit/changes-T.json) between the [diagnostic and delayed-grant revision](../reports/audit/structure-Q.json) and the [timing-focused implementation](../reports/audit/structure-T.json). Both use the same Artix-7 mapping flow, no I/O pads or automatic clock buffers. The same 35 module types elaborate into 206 instances. The [revision notes](PHASE-7-RESULTS.md#revision-t-under-implementation) explain the conditions needed for equivalence.
+[Matched Yosys comparison](../reports/audit/changes-T.json) between the [diagnostic and delayed-grant revision](../reports/audit/structure-Q.json) and the [timing-focused implementation](../reports/audit/structure-T.json). Both use the same Artix-7 mapping flow, no I/O pads or automatic clock buffers. The same 35 module types elaborate into 206 instances. The [revision notes](PHASE-7-RESULTS.md#revision-t-implementation) explain the conditions needed for equivalence.
 
 | Resource | Before | After | Change |
 | --- | ---: | ---: | ---: |
@@ -188,6 +188,26 @@ The revised placement uses 58.829% of the LUTs but occupies 75.346% of the slice
 The revised MAP includes 972 PhysDesignRules 367 diagnostics and 187 PhysDesignRules 2452 diagnostics. Review the unloaded destinations and incomplete I/O constraints before selecting hardware. Only the routed timing report can evaluate whether these changes meet the clocks. MAP does not qualify any rate.
 
 Recreate the JSON from a completed build with `python3 audit/map_review.py build/system-run build/source-manifest build/source-snapshot build/map-T.json` from `fpga/`. Supply the archived RTL, constraints and script versions used by ISE. The report records source hashes and the digest of the original MAP report.
+
+## Completed route on revision T
+
+ISE 14.7 routed every connection in 9 h 57 min 34 s on the original one-CPU VM. The completed run used the saved placement and constraints. Core timing failed. [Routed timing and source hashes](../reports/audit/timing-T.json) · [Run reproduction](../audit/README.md#restart-after-map).
+
+| Core timing at the 8 ns target | Original integrated route | Revision T |
+| --- | ---: | ---: |
+| Worst setup slack | −3.517 ns | −5.741 ns |
+| Total negative setup slack | −79,451.159 ns | −114,311.628 ns |
+| Failing setup endpoints | 62,904 | 62,299 |
+| Worst hold slack | 0.000 ns | −0.214 ns |
+| Failing hold endpoints | 0 | 15 |
+| Minimum reported core period | 11.517 ns | 13.741 ns |
+| Additional hold findings outside the stated PERIOD groups | 260 | 238 |
+
+The core's 13.741 ns minimum setup period corresponds to about 72.775 MHz for this placement. TRCE's overall 68.606 MHz figure comes from the 14.576 ns minimum on the USB serial clock group, which has a 20 ns constraint. The converter clock group also meets its 20 ns constraint. Hold failures and open I/O timing prevent qualification of an operating frequency. [Clock details](../reports/audit/timing-T.json).
+
+The endpoint scan finds more routing delay than logic delay on every reported failing core setup path. The worst path from the LINK map lease to the Ethernet frame register uses 11.972 ns of routing and 1.479 ns of logic. The map-change comparison alone drives 286 loads with 7.422 ns of net delay on that path. Packet construction and transmission together account for about 36% of total negative setup slack. High fan-out sample dispatch and LINK history control are the next large contributors. [All failing endpoints by destination](../reports/audit/route-endpoints-T.json).
+
+The next timing experiment can register stable map-change and service decisions nearer their consumers, then localize dispatch signals at the LINK history banks. Withdrawal must still clear queued playback and LINK validity before the next relevant launch. Recheck the 616-clock audio schedule, startup and lease recovery with every boundary change. Retain the 8 ns target for the next implementation comparison.
 
 ## Where the original route missed setup
 

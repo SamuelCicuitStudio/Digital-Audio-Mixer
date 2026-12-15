@@ -640,3 +640,11 @@ The [FIFO induction checks](../../fpga/reports/audit/fifo-proof.json) passed for
 The four-CPU experiment reached the fourth PAR phase with 215,505 connections outstanding. This was the last count before the requested stop, roughly four hours after launch by the host clock. The guest reported less than one elapsed hour. After the stop signal PAR aborted with exit code 134. Its output NCD still matched the [saved MAP digest](#s030y). The launcher rejected the incomplete route and skipped TRCE. Neither interrupted run qualifies a clock rate. The two runs used different guest clock settings and stopped at different points, so these observations cannot establish a general speedup.
 
 After a clean shutdown we restored one virtual CPU, the original KVM clock and 6 GiB of RAM. All twelve saved implementation files passed SHA-256 verification. A fresh [routing-only run](../../fpga/audit/README.md#restart-after-map) verified the copies of the NCD and PCF again before launching PAR. This preserves the [revision T placement](../../fpga/reports/audit/map-T.json), including all eight parametric bands on each input.
+
+## S031B
+
+**15 December 2026 — Completed routing on T**
+
+The single-CPU retry routed every connection in 9 h 57 min 34 s. The 8 ns core constraint failed with −5.741 ns setup slack and −0.214 ns hold slack. The endpoint report confirmed 62,299 setup failures and 15 hold failures in the core group. TRCE reported 238 additional hold findings beyond the three PERIOD groups. The converter and USB serial clock groups passed their 20 ns constraints. [Timing review](../../fpga/docs/FPGA-RESOURCE-BUDGET.md#completed-route-on-revision-t).
+
+The largest observed setup deficit starts at the LINK map lease and ends in the Ethernet send path. The audio workload still has a measured peak of 616 cycles in the six-unit test. The next implementation needs to reduce control fan-out while preserving handoffs and that deadline. The measured route covers T. Later revisions have separate simulation and generic synthesis evidence.

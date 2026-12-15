@@ -147,7 +147,7 @@ Missing validation at [system.ucf L3](https://github.com/SamuelCicuitStudio/Digi
 - Analyze placed routing, worst setup and hold, CDC, load, reset and external delays.
 - Review TRCE and PAR at each implemented revision. Check schedule at 100, 125 and 150 MHz separately.
 - Effort L · Depends on ISE, board delays.
-- Confirmed limitation · [Integrated route](FPGA-RESOURCE-BUDGET.md#integrated-timing-before-the-audit-repairs) fails 125 MHz setup. The target remains unqualified.
+- Confirmed limitation · [Revision T](FPGA-RESOURCE-BUDGET.md#completed-route-on-revision-t) routes every connection and fails 125 MHz setup and hold. The setup deficit is dominated by routing delay, led by map service and sample dispatch. External timing and CDC remain open.
 
 ### B05
 

@@ -301,7 +301,7 @@ flowchart TB
 
 The playback path requires a gateway grant, carrier and host session. The [receiver](../rtl/ethernet/mac_rx.v) remembers any loss of permission from the preamble through the checksum decision. The [network top](../rtl/top/betty_network.v) clears the playback queue while permission is absent, including on the write edge. An interrupted packet cannot advance the arrival timestamp. Revoking permission after a successful write clears pending playback and preserves the historical arrival timestamp.
 
-The [Verilator comparison](../reports/audit/network-grant-X.json) uses 72 distinct sample values per packet. Each trial starts with an unread discovery message and ends with another audio packet received under a continuous grant. At each rate code the test drops permission for a single edge or starts with permission off through that edge. It tries each of the 366 byte positions and five edges through validation, the queue write and the first edge after it.
+The [Icarus and Verilator comparison](../reports/audit/network-grant-X.json) uses 72 distinct sample values per packet. Each trial starts with an unread discovery message and ends with another audio packet received under a continuous grant. At each rate code the test drops permission for a single edge or starts with permission off through that edge. It tries each of the 366 byte positions and five edges through validation, the queue write and the first edge after it.
 
 | Per revision, three rate codes combined | W | X |
 | --- | ---: | ---: |

@@ -29,6 +29,8 @@ with TemporaryDirectory() as tmp:
         ("../implementation/S028T-regression.json", ["traces", 2], "missing"),
         ("line-dsp-T.json", ["processed_flex_checks"], 9359),
         ("soak-T.json", ["input_strip_jobs"], 0),
+        ("timing-T.json", ["report_sha256", "mapped.mrp"], "wrong map"),
+        ("route-endpoints-T.json", ["periods", "TS_core_clk", "endpoints"], 0),
     ]:
         data = json.loads((source / filename).read_bytes())
         item = data

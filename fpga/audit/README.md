@@ -394,7 +394,7 @@ cmp build/rechecked.json build/ready/report.json
 python3 audit/scene_authority.py build/ready build/authority.json
 ```
 
-The [updated Verilator delivery run](../reports/audit/scene-commit-B37.json) used the partial delivery commands above. Its command and log digests and 64 supervisor decisions are unchanged from [B36](../reports/audit/scene-commit-B36.json). These six mixers use raw sources. They exercise release losses separately from the one-mixer preset test. The [DAW return sent to two AUX mixes](../reports/audit/daw-sends-B37.json) also matched the W trace at both tested rates. Only the controller digest changed from [W](../reports/audit/daw-sends-W.json).
+The [Verilator delivery run](../reports/audit/scene-commit-B37.json) and [independent Icarus run](../reports/audit/scene-commit-iverilog-B37.json) used the partial delivery commands above and matched all 384 snapshots. Its command and log digests and 64 supervisor decisions are unchanged from [B36](../reports/audit/scene-commit-B36.json). These six mixers use raw sources. They exercise release losses separately from the one-mixer preset test. The [DAW return sent to two AUX mixes](../reports/audit/daw-sends-B37.json) also matched the W trace at both tested rates. Only the controller digest changed from [W](../reports/audit/daw-sends-W.json).
 
 ## Feedback during a live change
 
@@ -414,6 +414,25 @@ The [digital return test](../reports/audit/scene-loop-W.json) runs two W mixers 
 
 The checker reconstructs the commands, checks each generation and counter through the bench and compares [the simulated audio](../docs/AUDIO-FABRIC.md#two-mixers-feeding-each-other) with an independent 24-bit recurrence. It rejects reordered or missing data, a changed sample and a changed clip counter. A closed return is forced only inside the testbench. This test uses neither physical outputs nor an actual controller.
 
+### Completed timing review for T
+
+The single-CPU retry finished routing with the verified MAP and PCF. Keep the PAR, TWR and interaction report even when the target fails. Use the ISE settings in the original VM. Run the bounded report from the route directory, then export the complete failing endpoint XML using the same route and constraints.
+
+```bash
+trce -v 10 -u 10 -tsi interactions.tsi routed.ncd design.pcf -o timing.twr
+trce -e 1 -n 120000 -nodatasheet routed.ncd design.pcf -o failures.twr
+gzip -k failures.twx
+```
+
+From the FPGA directory, point the readers at the archived reports.
+
+```bash
+python3 audit/timing.py build/system.07par1 build/timing-T.json
+python3 audit/endpoints.py build/system.07par1/failures.twx.gz build/timing-T.json build/route-endpoints-T.json
+```
+
+The XML reader requires complete endpoint counts for each PERIOD and agreement on the setup and hold minima with the bounded report. It sums setup slack at the reported picosecond precision and records the 15 distinct core hold paths separately. The uncompressed XML digest is recorded in the endpoint report. Unconstrained paths come from the bounded TWR.
+
 ### Independent resource and connectivity checks on X
 
 Use the X sources with the matching evidence readers. Repeat the [complete simulation procedure](#usb-acquisition-on-u) through the single-engine report with X in the output filenames. Compare against [regression X](../reports/audit/regression-X.json). Run `python3 scripts/board_view.py --check` after updating the connectivity report. Generate the structural and generic-cell inventories before checking port connectivity and warnings. The reports depend on exact source hashes. See the [cost comparison](../docs/FPGA-RESOURCE-BUDGET.md#usb-flex-and-network-changes-after-t).
@@ -431,15 +450,15 @@ python3 audit/quality.py build/structure-X build/quality-X.json
 
 ### NETWORK service interruptions on X
 
-From the FPGA directory in a full checkout, run the following with a new output directory for each command. The comparison uses Git to read the six W sources at `06087d4`. It compiles the same [bench](network_grant.v) against W and the working sources without changing the checkout. The default run also checks Icarus. Omit the last flag to exercise both engines.
+From the FPGA directory in a full checkout, run the following with a new output directory for each command. The comparison uses Git to read the six W sources at `06087d4`. It compiles the same [bench](network_grant.v) against W and the working sources without changing the checkout. The comparison uses Icarus and Verilator by default. Use `--verilator-only` to reproduce just that engine.
 
 ```bash
-bash audit/network_grant.sh build/grants --verilator-only
+bash audit/network_grant.sh build/grants
 python3 audit/network_grant_proof.py build/grant-proof build/grant-proof.json
 bash audit/receiver.sh
 bash scripts/verify.sh iverilog network duplex priority jitter
 ```
 
-The [comparison](../reports/audit/network-grant-X.json) covers all three BP1 rate codes, two interruption patterns and a continuous grant. The independent packet generator supplies distinct samples. The bench checks every output word, a retained management message and queue status. The reader requires the exact position, outcome, high-water mark, loss count, drop count and arrival timestamp on both packets of every trial. It exercises six altered traces. [Read the boundary conditions](../docs/FPGA-INTERFACES.md#network-playback-during-a-handoff).
+The [comparison](../reports/audit/network-grant-X.json) matches both engines and covers all three BP1 rate codes, two interruption patterns and a continuous grant. The independent packet generator supplies distinct samples. The bench checks every output word, a retained management message and queue status. The reader requires the exact position, outcome, high-water mark, loss count, drop count and arrival timestamp on both packets of every trial. It exercises six altered traces. [Read the boundary conditions](../docs/FPGA-INTERFACES.md#network-playback-during-a-handoff).
 
 The [proof](../reports/audit/network-grant-proof-X.json) instruments the PCM72 receiver with an observation port. A separate history of consecutive permitted bytes and three final checks tracks qualification. Yosys verifies the invariant after reset and through a single arbitrary next step. Replacing the qualification with unconditional acceptance breaks that step. This negative check tests the invariant. The actual W failure is reproduced separately by simulation. The [parser regression](../reports/audit/receiver-X.txt) holds permission high while testing malformed audio, queue contention and management traffic.

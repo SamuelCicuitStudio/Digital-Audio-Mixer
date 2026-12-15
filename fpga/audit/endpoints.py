@@ -37,8 +37,15 @@ def read(path, timing):
     heads = {}
     endpoints = defaultdict(dict)
     name = banner = None
+    hold = defaultdict(dict)
+    hold_report = False
     with gzip.open(path, "rb") if path.suffix == ".gz" else path.open("rb") as stream:
-        for _, node in ET.iterparse(stream):
+        for action, node in ET.iterparse(stream, events=("start", "end")):
+            if action == "start":
+                if node.tag == "twRacePathRpt":
+                    banner = None
+                    hold_report = True
+                continue
             if node.tag == "twConstHead":
                 label = node.findtext("twConstName", "").split(" = ")[0]
                 name = label if label in timing["periods"] else None
@@ -55,7 +62,27 @@ def read(path, timing):
                             "twPathErrCnt",
                         ]
                     }
-            elif node.tag == "twPathRptBanner" and name:
+            elif node.tag == "twRacePath" and name and hold_report:
+                detail = node.find("twDetPath")
+                src, dst = node.findtext("twSrc"), node.findtext("twDest")
+                slack = round(float(node.findtext("twSlack")) * 1000)
+                loc = tuple(n.text for n in detail.iter("twSite"))
+                key = (src, dst, loc)
+                if slack >= 0 or not loc or key in hold[name]:
+                    raise ValueError(("invalid hold record", key, slack))
+                hold[name][key] = {
+                    "source": src,
+                    "destination": dst,
+                    "slack_ps": slack,
+                    "physical_path": loc,
+                }
+                node.clear()
+            elif node.tag == "twRacePathRpt":
+                hold_report = False
+                node.clear()
+            elif node.tag == "twPathRptBanner" and name and not hold_report:
+                if node.get("sType") == "PathClass":
+                    continue
                 if banner is not None or node.get("sType") != "EndPoint":
                     raise ValueError("expected per-endpoint groups")
                 m = re.search(r"\(([^()]+)\), [0-9]+ paths?", node.text)
@@ -88,17 +115,28 @@ def read(path, timing):
     result = {}
     for key, clock in timing["periods"].items():
         head = heads[key]
-        if head["twErrCntHold"] or clock["hold"]["par_errors"]:
-            raise ValueError("need separate min-delay report")
+        min_delay = list(hold[key].values())
+        if not len(min_delay) == head["twErrCntHold"] == clock["hold"]["par_errors"]:
+            raise ValueError(("incomplete hold records", key, len(min_delay), head))
+        if (
+            min_delay
+            and min(r["slack_ps"] for r in min_delay) / 1000
+            != clock["hold"]["slack_ns"]
+        ):
+            raise ValueError(("hold slack mismatch", key))
         rows = list(endpoints[key].values())
         if head["twEndPtCnt"] != clock["endpoints"] or not (
-            len(rows)
-            == head["twErrCntSetup"]
-            == head["twErrCntEndPt"]
-            == clock["failed_endpoints"]
-            == clock["setup"]["par_errors"]
+            len(rows) == head["twErrCntSetup"] == clock["setup"]["par_errors"]
         ):
             raise ValueError(("incomplete endpoint set", key, len(rows), head))
+        if (
+            not head["twErrCntEndPt"]
+            == clock["failed_endpoints"]
+            == len(rows) + len(min_delay)
+        ):
+            raise ValueError(("endpoint count mismatch", key))
+        if not rows and min_delay:
+            raise ValueError(("hold-only constraint requires separate review", key))
         if not rows:
             result[key] = {"tns_ns": 0, "endpoints": 0}
             continue
@@ -117,6 +155,8 @@ def read(path, timing):
         overall["slack_bins_ps"] = dict(
             sorted(Counter((r[0] // 500) * 500 for r in rows).items())
         )
+        if min_delay:
+            overall["hold_records"] = min_delay
         result[key] = overall
     return result
 

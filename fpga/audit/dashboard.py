@@ -202,6 +202,45 @@ def generate(folder, sources=Path(".")):
     presets = load("line-dsp-T")
     soak = load("soak-T")
     xst = load("synthesis-T")
+    map_report = load("map-T")
+    routed = load("timing-T")
+    endpoints = load("route-endpoints-T")
+    if (
+        routed["top"] != hierarchy["top"]
+        or routed["report_sha256"]["mapped.mrp"] != map_report["report_sha256"]
+        or endpoints["timing_reference_sha256"] != records["timing-T.json"]
+        or endpoints["periods"].keys() != routed["periods"].keys()
+    ):
+        raise ValueError("different routed implementation")
+    period_results = {}
+    for name, clock in routed["periods"].items():
+        errors = endpoints["periods"][name]
+        holds = errors.get("hold_records", [])
+        if (
+            errors["endpoints"] != clock["setup"]["par_errors"]
+            or len(holds) != clock["hold"]["par_errors"]
+            or errors["endpoints"] + len(holds) != clock["failed_endpoints"]
+            or (errors["endpoints"] and errors["wns_ns"] != clock["setup"]["slack_ns"])
+            or (
+                holds
+                and min(h["slack_ps"] for h in holds) / 1000
+                != clock["hold"]["slack_ns"]
+            )
+        ):
+            raise ValueError("inconsistent endpoint results for " + name)
+        period_results[name] = {
+            "constraint": clock["constraint"],
+            "minimum_period_ns": clock["minimum_period_ns"],
+            "setup_slack_ns": clock["setup"]["slack_ns"],
+            "setup_tns_ns": errors["tns_ns"],
+            "setup_failures": errors["endpoints"],
+            "hold_slack_ns": clock["hold"]["slack_ns"],
+            "hold_failures": len(holds),
+        }
+    extras = sum(group["errors"] for group in routed["unconstrained"])
+    all_failures = sum(clock["errors"] for clock in routed["periods"].values()) + extras
+    if all_failures != routed["trce_errors"]:
+        raise ValueError("inconsistent TRCE totals")
     active = hierarchy["elaborated_instances"]
     main = Path("simulation/system.f")
     files = {
@@ -221,6 +260,7 @@ def generate(folder, sources=Path(".")):
                 presets["sha256"],
                 soak["sha256"],
                 xst["sources_sha256"],
+                map_report["inputs"],
             ]
         ):
             raise ValueError(f)
@@ -371,6 +411,15 @@ def generate(folder, sources=Path(".")):
         "synthesis_only": {
             "period_estimate_ns": xst["estimated_period_ns"],
             "counts": xst["estimated_utilization"],
+        },
+        "routed_revision_T": {
+            "periods": period_results,
+            "additional_unconstrained_findings": extras,
+            "trce_errors": all_failures,
+            "core_setup_estimate_mhz": routed["core_estimated_mhz_from_period"],
+            "internal_periods_met": routed["internal_periods_met"],
+            "map_counts_used_available": routed["map_counts_used_available"],
+            "external_timing_closed": routed["external_timing_closed"],
         },
         "qualified_hardware_profiles": 0,
     }
