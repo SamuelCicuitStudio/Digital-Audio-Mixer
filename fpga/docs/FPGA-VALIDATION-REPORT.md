@@ -4,7 +4,7 @@
 
 ## Engineering dashboard
 
-**Hardware selection is on hold.** The reference route failed its internal clock target. Timing revision T passed simulation, XST and MAP. Revision U changes USB ownership in RTL. It has simulation and independent Yosys mapping results. ISE implementation remains pending for U. Its [routing retry](../audit/README.md#restart-after-map) reuses the verified placement. Specifications and capacity calculations are provisional. [Acceptance gates](FPGA-DEVELOPMENT-ROADMAP.md) · [Concern register](FPGA-ENGINEERING-AUDIT.md) · [Machine-readable coverage](../reports/audit/dashboard.json)
+**Hardware selection is on hold.** The reference route failed its internal clock target. Timing revision T passed simulation, XST and MAP. Revision U changes USB ownership in RTL. It has simulation and independent Yosys mapping results. ISE implementation remains pending for U. The [routing retry](../audit/README.md#restart-after-map) reuses the verified placement of T. Specifications and capacity calculations are provisional. [Acceptance gates](FPGA-DEVELOPMENT-ROADMAP.md) · [Concern register](FPGA-ENGINEERING-AUDIT.md) · [Machine-readable coverage](../reports/audit/dashboard.json)
 
 | Measure | Observed result | Source and boundary |
 | --- | --- | --- |
@@ -166,7 +166,7 @@ Both the simulator and trace reader must pass. Keep the raw Verilog output log, 
 
 ## Every leader and PC position
 
-[Position matrix and trace hashes](../reports/audit/roster-T.json) · [Test generator and packet comparison](../audit/roster.py) · [Negative control](../audit/roster_negative.py) · [Commands](../audit/README.md#all-timing-leaders-and-pc-positions)
+[T position matrix and trace hashes](../reports/audit/roster-T.json) · [Original generator](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/fb7a34a/fpga/audit/roster.py) · [Original negative control](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/fb7a34a/fpga/audit/roster_negative.py) · [Commands](../audit/README.md#all-timing-leaders-and-pc-positions)
 
 For a line of U boxes, fix the timing preference at one of U physical positions and connect the PC to one of U positions, including the same one. Repeat all U² pairs at 48, 96 and 192 kHz. The simulator resets and supplies an agreed roster before each case. When the two zero-based positions sum to an odd number, reverse the mapping between physical position and persistent logical block. This exercises 132 reversed cases. The inactive instances beyond the end of a shorter line remain in reset.
 

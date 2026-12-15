@@ -284,7 +284,11 @@ python3 audit/roster_negative.py build/roster
 python3 audit/roster.py build/roster build/roster-summary.json
 ```
 
-The [shell runner](roster.sh) builds a Verilog-2001 fixture derived from [the six-box bench](full_line.v). It checks all active sizes, preserves the wire and simulation logs, and runs the packet comparison. The final command independently rereads all five folders. Keep the generated fixture and stimuli alongside the logs. [Published counts and digests](../reports/audit/roster-T.json) use simulation inputs from timing revision T. Paths printed by Verilator at completion may change the log digests on another machine. The negative control modifies only a temporary copy.
+The [shell runner](roster.sh) builds a Verilog-2001 fixture derived from [the six-box bench](full_line.v). It checks all active sizes, preserves the wire and simulation logs, and runs the packet comparison. The final command independently rereads all five folders. Keep the generated fixture and stimuli alongside the logs. For the [original matrix](../reports/audit/roster-T.json), use [the original T matrix checkout](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/tree/fb7a34a/fpga). Raw log hashes in that report include the path printed by Verilator.
+
+The updated generator also observes grant and USB enable at every core cycle of the 76 sample intervals after configuration. With zero-based positions L for leader and P for PC on U units, expect both permissions first in sample 6 for P = L. Otherwise the expected sample is `6 + max(L, U - 1 - L) + abs(P - L)`. This fixture applies the roster at sample 5. One report travels each branch before a remote grant propagates back to the PC. The test checks the FLEX 8 mixer word once per sample on each box that has the socket assigned as an output. No other box may play that return. The recording controller pins have a [separate test](#interrupting-live-usb-audio).
+
+The updated reader hashes only the case, acquisition and success lines. The negative control compares settled packet hashes with T. For each size it edits a copy of the log to inject an early grant, early USB, one short run and one absent observation. It also requires rejection of a six-box packet whose checksums were recomputed after exchanging channels.
 
 ### Standalone capture and controller feedback
 
