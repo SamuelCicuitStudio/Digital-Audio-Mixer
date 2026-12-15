@@ -13,7 +13,7 @@
 | 3 · External ports | Which chips connect to each cable? | [Overview](#where-each-cable-goes) · [NETWORK](#front-network-electrical-connections) · [LINK A and B](#rear-link-connections) · [USB-C](#front-usb-c-electrical-connections) |
 | 3 · Control | How does a fader move reach the FPGA? | [Wi-Fi and SDIO](#controller-to-wi-fi-connection) · [STM32 to FPGA](#supervisor-and-fpga-control) |
 | 4 · Support | What happens on power-up, overheating or a failed update? | [Power, fan and boot](#power-cooling-and-recovery) |
-| 4 · Signal allocation | How many FPGA wires are used? Which resources are still available? | [Bank budget](#fpga-signal-budget) · [Detailed signal list](../contracts/board-signals.csv) · [Current Verilog ports](../contracts/README.md) |
+| 4 · Signal allocation | How many FPGA wires are used? Which resources are still available? | [Bank budget](#fpga-signal-budget) · [One or two FPGAs](#should-a-second-fpga-handle-communications) · [Detailed signal list](../contracts/board-signals.csv) · [Current Verilog ports](../contracts/README.md) |
 
 ## Prototype parts per BETTY
 
@@ -459,6 +459,36 @@ One converter bridge handles both ADC and DAC data. Capture branches off before 
 | Local USB audio | `usb_in[1:0]` takes playback from the controller. `usb_out[1:0]` sends capture to it. `usb_clk` and `usb_fs` are inputs. Two TDM8 lanes each way carry 12 local positions. Capture pads four spare slots with zero. No USB packets or D+/D− signals reach this [bridge](../rtl/audio_interfaces/audio_bridge.v). |
 | Converters | `adc_in[1:0]` and `dac_out[1:0]` share `adc_clk` and `adc_fs`. FLEX slots 1–12 are direction gated. DAC slots 13 and 14 carry fixed Main L/R. |
 | Controller | `wr`, `addr`, `data` and `status` access the [registers](INTEGRATION-INTERFACE.md). The separate management byte streams carry one short frame per direction. The [mailbox](PHASE-6-RESULTS.md#scheduling-and-management) accepts 60–256 byte bodies with an 80-byte transmit ceiling in the 72-slot, 192 kHz test. A physical MCU bus, web server and update service are outside this build. |
+
+### Should a second FPGA handle communications?
+
+**Keep one FPGA for the first prototype study.** Keep mixing, audio routing, NETWORK and the two LINK paths together. Test local USB 2.0 High Speed on the proposed STM32, which can also provide recovery when the mixer FPGA cannot boot. The [one-box tests](FPGA-INTERFACES.md#losing-usb-during-a-live-mix) reach the controller's TDM interface. USB Audio Class enumeration, sustained duplex streaming on a PC and recovery firmware still need a controller prototype. No USB 3.0 core is included in these figures.
+
+The [U synthesis estimate](../reports/audit/structure-U.json) shows where a split would help. A lookup table (LUT) is a unit of programmable logic. The percentages below are shares of the **estimated design**, measured by the same Yosys run throughout.
+
+| Work in the current FPGA | Estimated LUTs | Share |
+| --- | ---: | ---: |
+| LINK A and B, timing, group membership and gateway choice | 36,295 | 37.16% |
+| Front NETWORK | 9,156 | 9.37% |
+| Frame checksums across those paths | 490 | 0.50% |
+| Channel DSP, meters and audio routing | 45,487 | 46.57% |
+| Both TDM bridges combined, including ADC, DAC and local USB | 2,540 | 2.60% |
+| Top level and FLEX direction guard | 3,699 | 3.79% |
+| **Whole design** | **97,667** | **100%** |
+
+The three communications rows together account for **45,941 LUTs, 37,859 flip-flops and 24 RAMB36 blocks**. Most of that logic serves the chain. Moving local USB alone would leave it in place. A separate FPGA for all three Ethernet paths would still need the three copper PHYs, plus clocking, configuration, buffering and a new link to the mixer. Neither the physical RGMII adapters nor that new link is included. These estimates cannot establish part size or timing closure. From `fpga/`, reproduce the table with [the hierarchy check](../audit/partition.py) using `python3 audit/partition.py reports/audit/structure-U.json`. It counts each module type once across all instances. Shares are rounded.
+
+**What would cross between chips?** On the box connected to the PC, the [mixer](../rtl/mixer/system_mixer.v) can read two separate banks of 72 samples, one aligned across the group and one from PC playback. The [top level](../rtl/top/betty_system.v#L86-L97) also feeds the group with 12 local inputs. A straightforward split preserving these banks could require the following payload at 96 kHz with 32-bit slots.
+
+| Direction | Slots per sample period | Payload |
+| --- | ---: | ---: |
+| Mixer to communications FPGA, local inputs | 12 | 36.864 Mbit/s |
+| Communications FPGA to mixer, group audio | 72 | 221.184 Mbit/s |
+| Communications FPGA to mixer, PC playback | 72 | 221.184 Mbit/s |
+
+That gives **442.368 Mbit/s toward the mixer** when both banks are sent in full. At 48 kHz these figures halve. This assumes fixed slots and excludes headers, clock tolerance, control, validity masks and integrity checks. It is one possible internal interface, independent of the USB channel count. A different packing scheme or sending only selected sources would change the budget.
+
+**When to revisit the split.** First measure the failing paths after placement and routing with the actual I/O adapters. If the LINK and NETWORK logic still causes missed deadlines after optimization, benchmark a separate FPGA for all three ports. Test a complete audio frame crossing in both directions under maximum load, including lost clocks and restarting either chip. Keep the audio matrix on the mixer and require a measured latency and timing benefit before changing the board.
 
 ## Example with the PC on the middle box
 
