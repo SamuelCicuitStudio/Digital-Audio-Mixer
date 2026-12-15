@@ -4,6 +4,10 @@
 
 **Integration exercised in simulation. Implementation timing failed.** No hardware clock or shipping rate is approved. The first [resource and timing review](FPGA-RESOURCE-BUDGET.md#integrated-timing-before-the-audit-repairs) pairs the pre-audit design with its own 29-bench regression. The [screening budget](../reports/audit/baseline-limits.json) requires matching RTL digests. The revised queue, metering and direction guard change resource use and require another implementation.
 
+## Capture and fault replays on V and W
+
+[Revision V](FPGA-INTERFACES.md#recording-after-a-new-grant) suppresses old USB samples after a new grant. [Revision W](INTEGRATION-INTERFACE.md#if-a-flex-controller-state-is-corrupted) adds containment for an unused FLEX state. In the [six-mixer line test](../reports/audit/full-line-W.json) only the system top hash changed from [the V run](../reports/audit/full-line-V.json). The Verilator replay used PC indices 0, 2 and 5 at 48, 96 and 192 kHz. All nine cases completed 312 checks apiece with an observed peak of 616 cycles. Icarus repeated index 2 at 192 kHz. This fixture uses idealized shared clocks. It exercises ordinary operation with the guard present. The separate [injection tests](../reports/audit/flex-containment-W.json) exercise the fault itself.
+
 ## USB acquisition on revision U
 
 [U simulation](../audit/README.md#usb-acquisition-on-u) preserves the 34 bench results and eleven traces from T. The six-box [line test](../reports/audit/full-line-U.json) still peaks at 616 cycles across nine rate and PC combinations. The separate [stage test](../experiments/main_pair/README.md#usb-during-startup) verifies startup ownership with playback already active. A complete empty scan is required before fallback USB. No implementation or clock result for T applies to this change.
