@@ -86,6 +86,18 @@ Each member declares its twelve actual input directions. Build the return bitmap
 
 [Tests](../tests/regression/test_membership.py) cover 720 physical orders and 720 report arrival orders separately, all five split points, inconsistent assignments, stale sessions and restoration. They exercise the trusted software policy. The FPGA has no global roster authority, authenticated discovery or autonomous allocator. Its local monitor cannot distinguish two boxes given the same logical slot by a faulty supervisor. The delay parameters are admission bounds derived from the synchronous experiment. They do not establish that physical links with independent timing pass.
 
+### Renewing a map at the generation limit
+
+The controller assigns a nonzero 32-bit LINK epoch to a session. Within that epoch, map 1 follows the unconfigured state. Each successful change increments the 16-bit map number by one. Zero means that no map is active. This number is separate from the eight-bit mixer scene generation and the NETWORK packet generation.
+
+| Situation | Controller action | LINK result |
+| --- | --- | --- |
+| Epoch still zero | Establish the session before requesting a map | Reject stage and activate |
+| Map 65,535 active | Keep that map while preparing a coordinated session restart | Reject map zero and keep 65,535 active |
+| Fresh nonzero epoch agreed | Inhibit group paths, withdraw old grants and wait for the epoch change on every member. Recheck the roster, stage map 1, arm and verify the shared start. | Clear the former map. Reject stale commands. Admit the new map only after the normal checks. |
+
+Never roll the map number back to one under the old epoch. The [command replay](../reports/audit/map-limit-Y.json) reaches all 65,535 active numbers through the public lease inputs. The [lease](../rtl/betty_link/management/map_lease.v) validates the IDs it receives locally. The supervisor must agree epoch freshness and the actual slot assignments across the line.
+
 ## Record deadlines and cable direction
 
 The [timing revision sweep and admission cases](../reports/audit/transport.json) cover 140 directed segment positions across all gateway placements on lines of two through six. They measure T. The [U check](../reports/audit/transport-U.json) separates shared and independent delay above. The [compiler](../reference_models/control.py) was exercised 1,260 times across seven transports, three rates, three direction patterns and every line length and gateway. Counts in the segment table are calculated slot occupancy, separate from simulation.

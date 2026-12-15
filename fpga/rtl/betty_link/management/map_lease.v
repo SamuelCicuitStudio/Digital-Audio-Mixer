@@ -28,7 +28,10 @@ module map_lease (
         end else if(request) begin
             if(command_epoch!=epoch) reject<=1;
             else if(kind==6) ack<=1;
-            else if(apply_at<=now || requested!=active+16'd1) reject<=1;
+            // Zero means no session or no active map. At generation FFFF
+            // retain the current map until the supervisor renews the epoch.
+            else if(epoch==0 || requested==0 ||
+                    apply_at<=now || requested!=active+16'd1) reject<=1;
             else if(kind==4 && (!staged || match)) begin
                 target<=apply_at; staged<=1; ack<=1;
             end else if(kind==7 && match) begin

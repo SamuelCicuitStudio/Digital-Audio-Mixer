@@ -18,7 +18,7 @@ def read(path):
 def inspect(folder):
     spec = "contracts/betty-system-v0.1.json"
     design = read(spec)
-    evidence = read("reports/audit/structure-X.json")
+    evidence = read("reports/audit/structure-Y.json")
     rtl = {
         p
         for p in Path("simulation/system.f").read_text().splitlines()

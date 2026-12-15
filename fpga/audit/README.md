@@ -462,3 +462,14 @@ bash scripts/verify.sh iverilog network duplex priority jitter
 The [comparison](../reports/audit/network-grant-X.json) matches both engines and covers all three BP1 rate codes, two interruption patterns and a continuous grant. The independent packet generator supplies distinct samples. The bench checks every output word, a retained management message and queue status. The reader requires the exact position, outcome, high-water mark, loss count, drop count and arrival timestamp on both packets of every trial. It exercises six altered traces. [Read the boundary conditions](../docs/FPGA-INTERFACES.md#network-playback-during-a-handoff).
 
 The [proof](../reports/audit/network-grant-proof-X.json) instruments the PCM72 receiver with an observation port. A separate history of consecutive permitted bytes and three final checks tracks qualification. Yosys verifies the invariant after reset and through a single arbitrary next step. Replacing the qualification with unconditional acceptance breaks that step. This negative check tests the invariant. The actual W failure is reproduced separately by simulation. The [parser regression](../reports/audit/receiver-X.txt) holds permission high while testing malformed audio, queue contention and management traffic.
+
+### LINK map numbering on Y
+
+In the FPGA directory, use the unmodified Y sources and a checkout containing X. The [runner](map_limit.py) extracts the previous lease using Git and runs the same [command sequence](map_limit.v) on each implementation. Every legal number is reached from reset by staging, arming and applying a future change. The test never forces an internal generation. It then tries zero, checks status, renews the epoch, tests a stale command, installs the first generation and withdraws topology stability.
+
+```bash
+python3 audit/map_limit.py build/map-limit build/map-limit-Y.json
+bash scripts/verify.sh iverilog lease group linked
+```
+
+The [report](../reports/audit/map-limit-Y.json) also contains a Yosys induction check. A pending change cannot increment 65,535, a staged or active map requires a nonzero lease and an application event must leave a nonzero active number with no pending change. Both revisions pass the reset check. X fails the inductive step. The simulation establishes actual reachability of both failures. See [restart and numbering](../docs/BETTY-LINK-PROTOCOL.md#renewing-a-map-at-the-generation-limit).

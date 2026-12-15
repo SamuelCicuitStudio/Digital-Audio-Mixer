@@ -1,0 +1,50 @@
+{
+  "scope": "map_lease with independent commands. No physical line, session allocator, synchronized clocks or packet authentication.",
+  "baseline_commit": "51d20777b564158488f9199d179ec8e530ca2b3d94b6cb9aa349489bfc2db7ba",
+  "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "yosys": "Yosys 0.33 (git sha1 2584903a060)"
+  },
+  "hashes": {
+    "audit/map_limit.v": "f4ece56b894b001b63b2ab948b9417eec306a3198f98be4d8e0339695b8308bb",
+    "audit/map_limit.py": "70304b25585d009462ce61c5e013bc936d877ad2a3309f911a4e39b69161df2c"
+  },
+  "X": {
+    "map_sha256": "779f1e8bf00d1be119b68356d3f8b7c73ff5cc11f3434912d3944cf935b29ed6",
+    "observations": [
+      "BOUNDARY epoch=0 requested=1 acks=11 applied=1 active=1",
+      "BOUNDARY epoch=1 requested=0 acks=11 applied=1 active=0"
+    ],
+    "test": "PASS map_limit sequential=65535 stale=1 restored=1 withdrawn=1",
+    "instrumented": "f6400aae38257d21d8f3cdfcaddf8c81748c967e1ec2d369783b4ebf46c58bf3",
+    "induction": {
+      "reset": {
+        "command": "read_verilog proof.v; prep -top map_lease; sat -seq 2 -prove-skip 1 -set-at 1 rst 1 -prove invariant 1 -verify",
+        "result": "SAT proof finished - no model found: SUCCESS!"
+      },
+      "step": {
+        "command": "read_verilog proof.v; prep -top map_lease; sat -seq 2 -prove-skip 1 -set-at 1 invariant 1 -prove invariant 1 -falsify",
+        "result": "SAT proof finished - model found: FAIL!"
+      }
+    }
+  },
+  "Y": {
+    "map_sha256": "bea84f40c2e49eb6e8657bcc89638323f7f0e84c75d249620ae7eb72dea25964",
+    "observations": [
+      "BOUNDARY epoch=0 requested=1 acks=00 applied=0 active=0",
+      "BOUNDARY epoch=1 requested=0 acks=00 applied=0 active=65535"
+    ],
+    "test": "PASS map_limit sequential=65535 stale=1 restored=1 withdrawn=1",
+    "instrumented": "e7d0f265bf224159dda2561d7075031a19db162777c53a7d85362063c9644c3e",
+    "induction": {
+      "reset": {
+        "command": "read_verilog proof.v; prep -top map_lease; sat -seq 2 -prove-skip 1 -set-at 1 rst 1 -prove invariant 1 -verify",
+        "result": "SAT proof finished - no model found: SUCCESS!"
+      },
+      "step": {
+        "command": "read_verilog proof.v; prep -top map_lease; sat -seq 2 -prove-skip 1 -set-at 1 invariant 1 -prove invariant 1 -verify",
+        "result": "SAT proof finished - no model found: SUCCESS!"
+      }
+    }
+  }
+}

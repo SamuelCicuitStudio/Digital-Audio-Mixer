@@ -377,13 +377,13 @@ CHAPTERS = [
                 "usb",
             ),
             "Linked mixers and scenes": audit_files(
-                "full-line", "group-main", "roster", "scene-", "standalone"
+                "full-line", "group-main", "map-limit-", "roster", "scene-", "standalone"
             ),
             "Monitoring and fault tests": audit_files(
                 "diagnostic", "flight", "idle-scan", "soak"
             ),
             "Synthesis and resource use": audit_files(
-                "guarded-structure", "map-", "structure-", "synthesis-", "xst-"
+                "guarded-structure", "map-T", "structure-", "synthesis-", "xst-"
             ),
             "Regression and review": audit_files(
                 "changes-",

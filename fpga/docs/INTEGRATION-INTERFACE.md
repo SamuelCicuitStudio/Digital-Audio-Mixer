@@ -115,7 +115,7 @@ One `wr` pulse writes 32-bit `data` at the 16-bit `addr`. Read by holding the ad
 | 0213–0217 | Clear event flags, poll topology, arm lock, issue decoded map command in bits 2–0, submit timestamps |
 | 0218–021A | 72 host return bits, low word first. Apply only to assigned outputs. |
 
-The [group fixture](../simulation/system/tb_group.v) shows a complete transaction. Wait for stable IDs, set an epoch, stage and activate a map, arm a common future sample, then continue heartbeat and timestamp service. Quiesce the group before remapping. A qualified map and lock enable gateway arbitration. Secondary USB and NETWORK audio remain disabled. There is no group discovery packet serializer in this build. A management adapter must supply decoded observations and transport the advertised paths and commands.
+The [group fixture](../simulation/system/tb_group.v) shows a complete transaction. Wait for stable IDs, set an epoch, stage and activate a map, arm a common future sample, then continue heartbeat and timestamp service. Quiesce the group before remapping. [Map zero and epoch zero are reserved](BETTY-LINK-PROTOCOL.md#renewing-a-map-at-the-generation-limit). A qualified map and lock enable gateway arbitration. Secondary USB and NETWORK audio remain disabled. There is no group discovery packet serializer in this build. A management adapter must supply decoded observations and transport the advertised paths and commands.
 
 ## Changing FLEX direction while powered
 

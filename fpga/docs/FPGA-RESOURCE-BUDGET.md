@@ -12,10 +12,13 @@ The independent hierarchical xc7 runs below exclude pads and global clock buffer
 | [V · Fresh capture](../reports/audit/structure-V.json) | 97,979 | 90,380 | 264 | 16 | 24 |
 | [W · FLEX fault containment](../reports/audit/structure-W.json) | 97,902 | 90,380 | 264 | 16 | 24 |
 | [X · NETWORK permission](../reports/audit/structure-X.json) | 92,821 | 90,382 | 264 | 16 | 24 |
+| [Y · LINK map numbering](../reports/audit/structure-Y.json) | 92,824 | 90,382 | 264 | 16 | 24 |
 
 The V build used 312 more LUTs and nine more flip-flops than U. W used 77 fewer LUTs than V. Synthesis can change how surrounding logic is mapped, so the difference does not measure the isolated area of a guard.
 
 Between W and X only the NETWORK receiver and its parent changed in the integrated RTL. Their combined direct costs went from 547 to 563 LUTs and 4,973 to 4,975 flip-flops. The unchanged LINK receiver mapped to 6,042 LUTs across two instances, down from 11,158. This accounts for most of the difference in the total. The [separate generic-cell study](../reports/audit/portability-X.json) produced the same result as W for all six isolated blocks. Retain the higher resource estimate for planning until the ISE implementation is measured.
+
+Y adds three LUTs in the map lease. Its [logical port map](../reports/audit/port-map-Y.json) and six [generic synthesis blocks](../reports/audit/portability-Y.json) retain the same results. The [lint inventory](../reports/audit/quality-Y.json) records 127 warnings. These checks leave routed timing pending.
 
 ## Selected silicon
 

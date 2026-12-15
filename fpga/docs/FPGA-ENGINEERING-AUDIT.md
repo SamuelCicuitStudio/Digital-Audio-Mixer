@@ -248,6 +248,17 @@ On [W](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/06087d49f2
 - Effort S · Depends on sampled carrier, gateway grant and host session. The supervisor must also change generation for a different session.
 - Resolved · X rejects the interrupted frame at the synchronous receive boundary. An old packet delivered wholly within a later grant still requires generation control. Capture, physical timing and host queue behaviour are outside this result.
 
+### B39
+
+**P1 · LINK map · Generation rollover could acknowledge an inactive map**
+
+The [previous lease](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/51d2077/fpga/rtl/betty_link/management/map_lease.v#L17-L35) accepted a staged map before a session was assigned. After 65,535 orderly installations the next 16-bit number was zero. The lease acknowledged both commands and reported application. The [group controller](../rtl/betty_link/management/system_group.v#L43-L49) treats zero as inactive, so the line could lose service on an apparently successful change.
+
+- Reject zero epoch and generation on stage and activation. Preserve the previous map on rejection and require coordinated epoch renewal at the limit.
+- Repeat the [full sequence](../audit/map_limit.v), reject the old epoch after renewal, restart at map 1 and withdraw service on lost topology. Prove that application cannot publish zero after reset.
+- Effort S · Depends on stable roster, unique session allocation, clock alignment and controller coordination.
+- Resolved · [Y simulation and induction](../reports/audit/map-limit-Y.json) cover the local lease. Group restart and actual discovery authority still depend on [B11](#b11).
+
 ### B12
 
 **P1 · Computer I/O · Synchronous byte and serial interfaces end before the connectors**
