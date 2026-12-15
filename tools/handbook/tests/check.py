@@ -74,11 +74,17 @@ def check_paths(page):
             render();
             const img=$("pathImage");
             await img.decode();
+            await new Promise(resolve=>requestAnimationFrame(resolve));
             const r=img.getBoundingClientRect();
             const fontSize=16*r.width/img.naturalWidth;
             if (img.alt!==fig.name || !img.src.endsWith(diagrams[fig.key].data) ||
                 $("readPath").getAttribute("href")!==link(fig.path,fig.anchor))
                 issues.push([fig.name,"wrong source"]);
+            // Short phones may scroll if fitting would shrink type below 13px.
+            const minHeight=Math.ceil(img.naturalHeight*13/16)+1;
+            if ((innerHeight>=390 || r.top+minHeight<=innerHeight) &&
+                r.bottom>innerHeight+1)
+                issues.push([fig.name,innerHeight,"avoidable scrolling",r.bottom]);
             if (fontSize<13 || r.left<0 || r.right>innerWidth+1 ||
                 document.documentElement.scrollWidth>innerWidth+1 ||
                 r.width>img.parentElement.clientWidth+1)

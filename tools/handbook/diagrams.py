@@ -22,8 +22,8 @@ SETTINGS = {
         "htmlLabels": False,
         "curve": "step",
         "useMaxWidth": False,
-        "padding": 10,
-        "rankSpacing": 42,
+        "padding": 7,
+        "rankSpacing": 28,
         "nodeSpacing": 24,
     },
     "themeVariables": {

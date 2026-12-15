@@ -242,13 +242,13 @@ function architecture() {
   return `<div class="archTop"><h1>System architecture</h1>
   <a href="${link("docs/architecture/SYSTEM.md")}">System guide ${icon("arrow")}</a></div>
   <nav class="pathTabs" aria-label="Diagram groups">${tabs}</nav>
-  <div class="archPickers">
-    <select aria-label="Diagram group" id="choosePath">${options(paths, group, (g) => g.views[0])}</select>
-    <select aria-label="Diagram" id="chooseView">${options(group.views, view, (v) => v)}</select>
-  </div>
   <div class="archGrid">
     <nav class="pathList" aria-label="${esc(group.name)} diagrams">${links}</nav>
     <section class="pathPanel">
+      <div class="archPickers">
+        <select aria-label="Diagram group" id="choosePath">${options(paths, group, (g) => g.views[0])}</select>
+        <select aria-label="Diagram" id="chooseView">${options(group.views, view, (v) => v)}</select>
+      </div>
       <header><div><div class="kicker">${esc(view.scope)}</div>
       <h2>${esc(view.name)}</h2></div>
       <div class="pathPager">${page(-1, "Previous diagram", "back")}<small>${pos + 1} / ${figures.length}</small>${page(1, "Next diagram", "arrow")}
@@ -496,7 +496,14 @@ function render() {
         location.hash = e.target.value;
       };
     }
-    $("expandPath").onclick = () => enlarge($("pathImage"));
+    const drawing = $("pathImage");
+    // In landscape, fit to the available height until labels reach 13px.
+    const setMinimum = () => {
+      drawing.style.setProperty("--label-limit", Math.ceil(drawing.naturalHeight * 13 / 16) + 1 + "px");
+    };
+    drawing.onload = setMinimum;
+    if (drawing.complete) setMinimum();
+    $("expandPath").onclick = () => enlarge(drawing);
   } else if (current === "tools")
     main.innerHTML =
       heading(

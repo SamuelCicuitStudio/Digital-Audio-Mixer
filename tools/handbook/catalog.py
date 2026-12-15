@@ -129,6 +129,9 @@ SIGNAL_PATHS = {
         "Group and host sources",
         "Routing computer playback",
         "One Main pair with a fixed PA owner",
+        "Checking a live preset change",
+        "Two mixers feeding each other",
+        "Confirming a group change",
     ],
     "Control & power": [
         "Wi-Fi to FPGA controls",

@@ -389,7 +389,7 @@ Confirmed limitation in [static admission](https://github.com/SamuelCicuitStudio
 - Model distinct old and new row dependencies plus common output interpolation, and reject the combined cycle.
 - Verify independent static acceptance, rejection of the live pair, disconnection, legal host handoff and private earlier rows.
 - Effort M · Depends on the supervisor knowing actual wiring and the active preset.
-- Missing validation · The [three transition tests](AUDIO-FABRIC.md#check-the-fade-as-a-separate-graph) pass. The [reference session](../reference_models/scene_session.py) always checks the old and new graphs before offering writes. Actual controller enforcement remains open, with B10 covering unknown external connections.
+- Missing validation · The [three transition tests](AUDIO-FABRIC.md#check-the-fade-as-a-separate-graph) pass. The [reference session](../reference_models/scene_session.py) blocked all 846 risky changes in a [sweep of 5,213 pairs](AUDIO-FABRIC.md#checking-a-live-preset-change). Forcing a blocked change into [two simulated mixers](AUDIO-FABRIC.md#two-mixers-feeding-each-other) clipped five samples even with both commits delivered. Actual controller enforcement remains open, with B10 covering unknown external connections.
 
 ### B26
 

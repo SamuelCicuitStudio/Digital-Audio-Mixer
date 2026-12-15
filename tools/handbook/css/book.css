@@ -1862,7 +1862,8 @@ article .signalFigure img {
     display: grid;
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
     gap: 7px;
-    margin: 10px 0;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--rule);
   }
   .archPickers select {
     min-width: 0;
@@ -1871,7 +1872,8 @@ article .signalFigure img {
     background: var(--paper);
     border: 1px solid var(--rule);
     border-radius: 7px;
-    padding: 9px 5px;
+    padding: 9px 8px;
+    text-overflow: ellipsis;
     font: 14px var(--font);
   }
   .pathPanel header {
@@ -1896,6 +1898,9 @@ article .signalFigure img {
   }
 }
 @media (max-width: 580px) {
+  .archPickers {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .archLink {
     padding: 12px;
     gap: 10px;
@@ -1947,7 +1952,13 @@ article .signalFigure img {
   .pathPanel {
     display: grid;
     grid-template-columns: minmax(0, 43%) minmax(0, 57%);
-    grid-template-rows: auto 1fr auto;
+    grid-template-rows: auto auto 1fr auto;
+  }
+  .archPickers {
+    grid-column: 1;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 8px 12px;
+    gap: 6px;
   }
   .pathPanel header {
     align-items: start;
@@ -1960,7 +1971,8 @@ article .signalFigure img {
   }
   .pathDrawing {
     grid-column: 2;
-    grid-row: 1 / span 3;
+    grid-row: 1 / span 4;
+    align-content: start;
     border-top: 0;
     border-left: 1px solid var(--rule);
   }
@@ -1968,12 +1980,13 @@ article .signalFigure img {
     display: none;
   }
   .pathDrawing img {
-    max-height: max(410px, calc(100dvh - 128px));
+    max-height: max(var(--label-limit, 410px), calc(100dvh - 60px));
   }
   .pathDrawing {
     padding: 5px 2px;
   }
   .pathPanel header {
+    padding-top: 8px;
     gap: 6px;
   }
   .pathPanel p {

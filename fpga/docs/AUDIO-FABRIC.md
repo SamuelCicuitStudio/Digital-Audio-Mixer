@@ -114,6 +114,63 @@ The [regression](../tests/regression/test_control.py) starts with two valid scen
 
 The [validator](../reference_models/control.py) models the two passes independently up to their physical outputs. Each pass reads its own earlier rows. The final blend is a convex combination, so use the larger peak bound and follow **both** upstream graphs for cycles. A USB to NETWORK crossfade is permissible when each bank separately obeys the ownership rule. A single bank summing them to the same sink remains invalid under the current policy. Removing one return breaks the test loop. A prior-row dependency inside only one bank cannot feed from the other bank. All three cases are tested. This policy cannot observe undeclared cables or acoustic feedback and is not an onboard interlock.
 
+### Checking a live preset change
+
+**Controller model** · A return path can close during a fade even when each preset works on its own. Include the wiring in both checks.
+
+```mermaid
+---
+config:
+  flowchart:
+    curve: step
+---
+flowchart TB
+    A["Active preset"] --> C["Check both routes<br/>with the returns"]
+    B["New preset"] --> C
+    C --> D["Feedback risk<br/>Keep current mix"]
+    C --> E["Checks pass<br/>Stage new mix"]
+```
+
+The [ring test](../reports/audit/scene-rings.json) connects two to six virtual mixers in a circle. Each Main L can pass its return or leave a break in the circle. The reference controller accepted 119 static presets and rejected all five closed rings, even at half gain. It then checked every ordered pair of accepted presets.
+
+| Controller check | Result |
+| --- | ---: |
+| Live changes examined | 5,213 |
+| Admitted | 4,367 |
+| Blocked before any write | 846 |
+
+A separate calculation tried all 288,796 ways of delivering those changes, including delivery to everyone and to nobody. In 3,402 cases a partial delivery would leave the circle closed. Every one of those cases belonged to a blocked change. These counts cover a single binary send per mixer with known wiring. They do not estimate how frequently a real show will encounter feedback.
+
+### Two mixers feeding each other
+
+**Simulation** · Follow one sample through both returns. Each hop adds one frame. The last node is the same output as the first, two frames later.
+
+```mermaid
+---
+config:
+  flowchart:
+    curve: step
+---
+flowchart TB
+    A["A · Main L now"] --> B["B · Input 1"]
+    B --> C["B · Main L one frame later"]
+    C --> D["A · Input 1"]
+    D --> E["A · Main L two frames later"]
+```
+
+A and B are separate instances of the mixer in the [digital test](../audit/scene_loop.v). Each has a constant source on input 2. In the active preset, only A mixes in its return from input 1 at three times the sample value. In the requested preset, only B does. The drawing follows the return during the overlap. The test bypasses the reference controller's rejection for this case so we can measure the consequence.
+
+| Units receiving the final command with both returns connected | What happened over 36 frames |
+| --- | --- |
+| Neither | Both kept the old scene. No clipping. |
+| A only | Both return sends ended off. No clipping. The scenes still disagreed. |
+| B only | Both return sends remained on. A first clipped at frame 12. The two outputs clipped for 24 and 23 frames respectively. |
+| A and B | Both switched at frame 5. B still clipped on frames 15–19. The fade ended at frame 20 and the output pair settled at frame 21. |
+
+With either return removed, none of the twelve remaining cases clipped. [Icarus and Verilator](../reports/audit/scene-loop-W.json) each matched 576 pairs of samples and clip counters against an independent calculation. This models one digital sample of delay per return. It does not measure cable, converter or acoustic behaviour.
+
+**Check the transition before sending it.** Even perfect delivery can cause clipping before the controller gets its first settled snapshot. If the change is blocked, remove a return and verify that the path has actually opened before trying the next scene.
+
 ## Check the transport with each scene
 
 Run [admission](../reference_models/control.py) with the capacity **per direction**, coding multiplier, framing bytes per audio and grant record and worst adapter delay. It checks both [receive windows](BETTY-LINK-PROTOCOL.md#record-deadlines-and-cable-direction) even for a sparse mix because changing validity leaves the physical record length unchanged. Use the worst segment for a uniform worst-case profile or check each direction independently. Include the previous scene on a live fade. Standalone operation needs no LINK budget.
@@ -148,6 +205,23 @@ Use the [reference sequencer](../reference_models/scene_session.py) for changes 
 | Recover | Missing status, an inconsistent generation, restart, timeout or lost clock leaves the actual scene uncertain. | Inhibit affected paths independently, invalidate the session and re-establish a known scene. A previous scene can be restored as a new checked transaction after verified success. Blindly writing the old bank after a split can make the problem worse. |
 
 The epoch and ticket exist at the controller and adapters. No register in this experiment authenticates a receipt. The adapter must report delivery from its own observation and maintain order through cancellation. The controller must supply a measured lead time, stable snapshots and a separate watchdog. A stalled audio clock cannot advance its own timeout. Call `invalidate()` on timeout or loss of authority. Returning the offered writes to the model without independent confirmation is suitable only for a simulator assuming reliable staging.
+
+### Confirming a group change
+
+**Controller model** · Request a snapshot from each mixer after the fade. An uncertain result calls for an independent mute, which still needs hardware validation.
+
+```mermaid
+---
+config:
+  flowchart:
+    curve: step
+---
+flowchart TB
+    A["Release at a shared target"] --> B["Wait for the fade"]
+    B --> C["Check every mixer"]
+    C --> D["All verified<br/>Save the scene"]
+    C --> E["Missing or wrong<br/>Request mute"]
+```
 
 ### Verifying a processed route
 

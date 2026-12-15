@@ -395,3 +395,21 @@ python3 audit/scene_authority.py build/ready build/authority.json
 ```
 
 The [updated Verilator delivery run](../reports/audit/scene-commit-B37.json) used the partial delivery commands above. Its command and log digests and 64 supervisor decisions are unchanged from [B36](../reports/audit/scene-commit-B36.json). These six mixers use raw sources. They exercise release losses separately from the one-mixer preset test. The [DAW return sent to two AUX mixes](../reports/audit/daw-sends-B37.json) also matched the W trace at both tested rates. Only the controller digest changed from [W](../reports/audit/daw-sends-W.json).
+
+## Feedback during a live change
+
+Start in the FPGA directory. Use a fresh output directory for the two-mixer test. Python 3.10 or newer, Icarus and Verilator with timing support are required.
+
+```sh
+mkdir -p build
+python3 audit/scene_rings.py build/rings.json
+bash audit/scene_loop.sh build/loop
+python3 audit/scene_loop.py build/loop build/loop-rechecked.json
+cmp build/loop/report.json build/loop-rechecked.json
+```
+
+The [ring sweep](../reports/audit/scene-rings.json) uses one on/off send on each of two to six mixers. The independent check selects the old or new switch on each unit for every delivery subset. It compares each transition with the reference supervisor's decision. It does not simulate audio.
+
+The [digital return test](../reports/audit/scene-loop-W.json) runs two W mixers for four wiring choices and four commit masks. Bit 0 means A (block 0) and bit 1 means B (block 5). A wiring bit enables that mixer's incoming return. A commit bit delivers its final write. Each mixer receives its shadow table before either commit. The bench issues one register write per cycle on a shared bus. A preliminary parallel stimulus gave inconsistent startup results between simulators and is excluded. No change to mixer RTL was needed for the shared bus test.
+
+The checker reconstructs the commands, checks each generation and counter through the bench and compares [the simulated audio](../docs/AUDIO-FABRIC.md#two-mixers-feeding-each-other) with an independent 24-bit recurrence. It rejects reordered or missing data, a changed sample and a changed clip counter. A closed return is forced only inside the testbench. This test uses neither physical outputs nor an actual controller.

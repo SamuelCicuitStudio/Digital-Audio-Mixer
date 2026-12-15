@@ -1,0 +1,70 @@
+{
+  "scope": "Controller model only. One on/off send per unit into a declared ring, no HDL, simulated audio or external mute. Delivery counts are oracle enumerations.",
+  "sizes": [
+    {
+      "units": 2,
+      "static_scenes": 3,
+      "static_rejected": 1,
+      "pairs": 9,
+      "admitted": 7,
+      "blocked": 2,
+      "delivery_patterns": 36,
+      "closed_after_partial_delivery": 2
+    },
+    {
+      "units": 3,
+      "static_scenes": 7,
+      "static_rejected": 1,
+      "pairs": 49,
+      "admitted": 37,
+      "blocked": 12,
+      "delivery_patterns": 392,
+      "closed_after_partial_delivery": 18
+    },
+    {
+      "units": 4,
+      "static_scenes": 15,
+      "static_rejected": 1,
+      "pairs": 225,
+      "admitted": 175,
+      "blocked": 50,
+      "delivery_patterns": 3600,
+      "closed_after_partial_delivery": 110
+    },
+    {
+      "units": 5,
+      "static_scenes": 31,
+      "static_rejected": 1,
+      "pairs": 961,
+      "admitted": 781,
+      "blocked": 180,
+      "delivery_patterns": 30752,
+      "closed_after_partial_delivery": 570
+    },
+    {
+      "units": 6,
+      "static_scenes": 63,
+      "static_rejected": 1,
+      "pairs": 3969,
+      "admitted": 3367,
+      "blocked": 602,
+      "delivery_patterns": 254016,
+      "closed_after_partial_delivery": 2702
+    }
+  ],
+  "sources": {
+    "audit/scene_rings.py": "20ffd5e088db4bf4809eebc967450ea463c9fdea726781cbfcc2edf3ff070e7e",
+    "reference_models/control.py": "b62232c4bba721a79464ba47facf7043f907f078d41da14bffaab3aeee48efc6",
+    "reference_models/scene_session.py": "4a90a40761a9a1c3f6a1d37ab00685f89437d5674969b25daf1f13e66dedc097",
+    "reference_models/fixed_point/fabric.py": "f44f701ea730e3624da90409ff000da5a622be8cac634271a93a935759526f74"
+  },
+  "totals": {
+    "static_scenes": 119,
+    "static_rejected": 5,
+    "pairs": 5213,
+    "admitted": 4367,
+    "blocked": 846,
+    "delivery_patterns": 288796,
+    "closed_after_partial_delivery": 3402
+  }
+}
