@@ -191,6 +191,17 @@ In revision T, [gateway.v L110](https://github.com/SamuelCicuitStudio/Digital-Au
 - Effort S · Depends on B11, synchronized sample ticks, trusted neighbor counts and consistent relay behavior.
 - Resolved · Revision U passes the [cold-start matrix](../reports/audit/idle-scan-U.txt) and [combined stage](../reports/audit/main-stage-U.json) in simulation. No unintended USB word appeared. Scope excludes a PC joining an active show, stale samples downstream, mixed relay versions and physical mute. [U hierarchy](../reports/audit/structure-U.json) shows 123 LUTs and 79 flip-flops directly in the gateway, against 85 and 76 for [T](../reports/audit/structure-T.json) with the same Yosys flow. Timing is unverified for U.
 
+### B34
+
+**P1 · USB capture · Freshness across controller reconnection**
+
+The [capture bridge](../rtl/top/betty_system.v#L80-L84) accepts the latest completed raw input on the core tick. The converter runs through a controller disconnect. The first nonzero recording frame after reattachment can therefore contain samples from before the new session. With the tested phase, reattachment on tick 20 produced ADC frame 19 on recording frame 22. Frame 24 was the first to contain only samples acquired after the boundary.
+
+- Flush the controller buffers at a session change. Gate capture on authorization and fresh ADC data. The [offline model](../audit/usb_resume.py) drops a fragment and three complete frames for this phase only.
+- Check the actual USB endpoint data with tagged input across clock phase, queue depth, reset, session handoff and rate changes. Require no old samples after release.
+- Effort M · Depends on controller firmware, a capture boundary shared with the converter and the final clock design.
+- Confirmed limitation · [Twelve simulated interruptions](../reports/audit/usb-resume-U.json) reproduced the early sample. The controller policy has only been evaluated offline.
+
 ### B12
 
 **P1 · Computer I/O · Synchronous byte and serial interfaces end before the connectors**

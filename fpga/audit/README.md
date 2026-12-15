@@ -145,7 +145,7 @@ python3 audit/flight_report.py /path/to/original/fpga /path/to/original/fpga/bui
 
 ### Checking local channel order
 
-From `fpga/` after [vector preparation](../README.md#run-without-the-gui), run `bash audit/local_duplex.sh` with Icarus and Verilator. Both run the [same ten local audio cases](../docs/FPGA-INTERFACES.md#local-usb-admission). The script compares results, checks the source hashes and writes `evidence.txt` in the printed directory. Compare with the [published run](../reports/audit/local-duplex.txt).
+From `fpga/` after [vector preparation](../README.md#run-without-the-gui), run `bash audit/local_duplex.sh` with Icarus and Verilator. Both run the [same ten local audio cases](../docs/FPGA-INTERFACES.md#local-usb-admission). The script compares results, checks the source hashes and writes `evidence.txt` in the printed directory. Compare with the [published run](../reports/audit/local-duplex-U.txt).
 
 To repeat the negative controls, replace only the `rtl/top/betty_system.v` entry of the generated `files.f` with a scratch copy. Repeat the Icarus compile and simulation from the script for each independent substitution. Leave the implementation files unchanged.
 
@@ -153,6 +153,18 @@ To repeat the negative controls, replace only the `rtl/top/betty_system.v` entry
 | --- | --- | --- |
 | `tx({96'd0,raw})` | `tx({120'd0,raw[263:0]})` | Capture slot 11, frame 10 |
 | `bypass,inputs,raw,usb[287:0]` | `bypass,inputs,raw,{usb[263:240],usb[287:264],usb[239:0]}` | Mixer slot 10, tick 10 |
+
+### Interrupting live USB audio
+
+Run from `fpga/` after [vector preparation](../README.md#run-without-the-gui), with Icarus, Verilator, a C++ toolchain and Python 3.11 or newer. Use a new output directory for each simulation.
+
+```sh
+bash audit/usb_resume.sh build/usb-resume
+python3 audit/usb_resume.py build/usb-resume build/usb-resume-rechecked.json
+cmp build/usb-resume-rechecked.json reports/audit/usb-resume-U.json
+```
+
+Both simulators run the same whole-box RTL. The script compares the raw traces before the decoder checks each wire and twelve deliberately damaged traces. The report includes tool versions, source hashes and trace digests. For an exact comparison use the recorded versions and inputs. Inspect each engine's `compile.log` for warnings, including unconnected status outputs and width conversions. See [how to interpret the reconnect frames](../docs/FPGA-INTERFACES.md#losing-usb-during-a-live-mix). This test ends at the TDM pins.
 
 ### USB and NETWORK traffic
 

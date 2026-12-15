@@ -55,9 +55,37 @@ The [live setup](FPGA-INTERCONNECT.md#six-musicians-and-a-recording-computer) ke
 
 Scene A uses 60 route terms and scene B uses 54, including six silent rows. Both fit the [86-term admission limit](INTEGRATION-INTERFACE.md). The sends use raw inputs at fixed gains. No physical USB packets, live plug-ins, audio drivers, processed send presets or analog loads are simulated. Host loss does not model a power failure.
 
+#### Losing USB during a live mix
+
+[One-box fixture](../audit/usb_resume.v) · [Independent PCM decoder](../audit/usb_resume.py) · [Measured results](../reports/audit/usb-resume-U.json) · [Reproduce](../audit/README.md#interrupting-live-usb-audio)
+
+One complete `betty_system` runs without LINK or NETWORK. The test drives microphones and controller playback with distinct signed samples. It reads the two recording lanes and both DAC lanes directly. Each converter word has 24 payload bits and eight padding bits. The low byte on each incoming data word deliberately contains a nonzero pattern. Every comparison covers the padding too.
+
+| FLEX patch | Recording | Main L/R | AUX mixes |
+| --- | --- | --- | --- |
+| 6 in, 6 out | Inputs 1–6, then silence | Local microphones only | Six local mixes, each with its own USB return 1–6 |
+| 8 in, 4 out | Inputs 1–8, then silence | Local microphones plus USB returns 11 and 12 | Four local mixes with USB returns 1–4 |
+
+Both patches run at 48 and 96 kHz. All active local inputs contribute to every mix. Main weights the matching odd or even group at 2/16 and the other group at 1/16. Each AUX weights its featured microphone at 6/16, the others at 1/16 and its USB return at 2/16. The two Main returns in the 8/4 patch also use 2/16. The check uses raw, pre-strip sources with fixed gains. EQ response and processing under a maximum workload have separate tests.
+
+| Interruption in each run | First DAC frame without the USB contribution | First DAC frame with a fresh return | Recording and recovery |
+| --- | ---: | ---: | --- |
+| Disconnect at tick 14, reattach at 20, clock continues | 16 | 24 | Recording data falls to zero at detach, even partway through a word. |
+| Detach and stop the serial clock at 32, restore at 38 | 34 | 42 | Both lanes restart. No data transfers while the clock is stopped. |
+| Lose only the controller clock at 50, restore it at 56 | 53 | 60 | The last complete playback frame still plays. The bridge flushes on ticks 53 and 56. |
+
+Numbers start at zero. On each of the 12 interruptions the local contribution remained present on every expected DAC word. The USB component dropped out and resumed. This sequence can cause a level step. The tests do not establish click-free transitions. At each restoration there was one empty serial transmit request while priming. Each announced detach led to one empty core read on return. Unannounced clock loss caused seven consecutive empty core reads on ticks 51–57. No ADC fault count increased in the checked intervals.
+
+**The first nonzero recording sample can predate reconnection.** For example, at tick 20 the converter is already eight serial edges into frame 20. The first complete recording frame after reconnect, frame 21, is silent. Frame 22 carries ADC frame 19. Frame 23 carries frame 20, which straddled the event. Frame 24 carries frame 21, the first ADC frame acquired wholly after the reconnect. The same offsets were observed after the other two interruptions.
+
+The offline controller model discards the incomplete fragment and withholds the next three complete frames. It then checks three consecutive fresh frames per interruption against the original tagged ADC inputs. This policy is **specific to the tested clock phase**. Before exposing real capture to a new host session, clear the controller queues, check stream authorization and require a full acquisition interval after the new boundary. Verify the actual clock phase, FIFO latency and driver behavior. [B34](FPGA-ENGINEERING-AUDIT.md#b34) remains open.
+
+The comparison covers 236 sample intervals, 120,832 DAC bits and 96,256 recording bits with active clocks per engine. Twelve altered traces had to fail the checker. USB data packets, MCU firmware, feedback, bus enumeration, physical clock skew, analog switching and audible artifacts remain outside the test.
+
+
 #### Reproduction and limits
 
-Each case runs at 48 and 96 kHz with a common simulated bit clock and frame marker for both bridges. After startup, the test checks 32 consecutive frames per case, including both lanes, idle slots, padding and the three-frame offset for this clock phase. It checks for new queue and framing errors. The [comparison log](../reports/audit/local-duplex.txt) records tool versions and source hashes. This covers local PCM through the FPGA. USB enumeration, host transfers, clock drift between components and sustained MCU throughput need separate tests.
+Each case runs at 48 and 96 kHz with a common simulated bit clock and frame marker for both bridges. After startup, the test checks 32 consecutive frames per case, including both lanes, idle slots, padding and the three-frame offset for this clock phase. It checks for new queue and framing errors. The [U comparison log](../reports/audit/local-duplex-U.txt) records tool versions and source hashes. This covers local PCM through the FPGA. USB enumeration, host transfers, clock drift between components and sustained MCU throughput need separate tests.
 
 Two negative checks in disposable copies of the top confirmed sensitivity to channel order. With capture channel 12 forced to zero, Icarus failed at serial frame 10, zero-based slot 11. With playback channels 11 and 12 swapped at the mixer input, the first mismatch was mixer slot 10 at tick 10. See the [exact substitutions](../audit/README.md#checking-local-channel-order).
 
