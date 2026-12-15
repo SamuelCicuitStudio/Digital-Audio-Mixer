@@ -3,7 +3,8 @@
 // One-clock inductive step over the actual observable control interface.
 // No restriction on concurrent writes, sample pulses or acknowledgement data.
 module flex_proof(input wire clk,rst,tick,request,confirm,
-    input wire [31:0] data, output wire invariant,step,negative);
+    input wire [31:0] data, output wire invariant,step,negative,
+    output wire fault,contained,escaped);
     wire [11:0] active,changed;
     wire [1:0] rate;
     wire linked,started;
@@ -55,6 +56,12 @@ module flex_proof(input wire clk,rst,tick,request,confirm,
             level==old_level+tick_q);
     assign step=invariant && (reset_q ? start_safe :
         (edge_ok && same_transaction && (!live_q || locked)));
+    // Separate proof from an arbitrary illegal binary state. No constraints
+    // on the rest of the registers or on requests, confirmations or ticks.
+    assign fault=state==7 && !rst;
+    assign contained=state==7 && active==old_mask && txn[23:0]==old_id &&
+        {linked,rate}==profile && changed==4095 && level==0 && started;
+    assign escaped=state!=7;
     // False claim must have a witness: state 3 never accepts isolation.
     assign negative=!(prev==3 && state==4 && !reset_q);
 endmodule

@@ -15,6 +15,8 @@ run_proof() {
 run_proof base '-set-at 1 rst 1 -prove step 1 -verify'
 run_proof inductive '-set-at 1 invariant 1 -prove step 1 -verify'
 run_proof witness '-set-at 1 invariant 1 -prove negative 1 -falsify'
+run_proof containment '-set-at 1 fault 1 -prove contained 1 -verify'
+run_proof stuck '-set-at 1 fault 1 -prove escaped 1 -falsify'
 sha256sum -c --quiet "$out/inputs"
 sha256sum rtl/top/betty_system.v audit/flex_limits.v >"$out/limits.sources"
 iverilog -V > "$out/iv.version" 2>&1

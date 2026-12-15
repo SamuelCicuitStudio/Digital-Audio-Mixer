@@ -51,12 +51,12 @@ module tb_flex_limits;
         dut.state=7;
         data=32'h0004003f; request=1;advance;request=0;
         repeat(64)advance;
-        if(state!==7 || level!==32 || active!==12'h03e)fail;
+        if(state!==7 || level!==0 || changed!==4095 || active!==12'h03e)fail;
         $fdisplay(records,"%08x %08x",txn,summary);
         $fclose(records);
         rst=1;advance;
         if(state!==0 || started!==0 || active!==12'h03f)fail;
-        $display("PASS flex_limits transactions=4097 first_reused=4097 invalid_held_ticks=65 reset_recovered=1");
+        $display("PASS flex_limits transactions=4097 first_reused=4097 fault_muted_ticks=65 reset_recovered=1");
         $finish;
     end
 endmodule

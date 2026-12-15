@@ -2,6 +2,18 @@
 
 [Architecture](FPGA-ARCHITECTURE.md) · [Reproduce calculations](../scripts/budget.py) · [Measured tool results](FPGA-VALIDATION-REPORT.md)
 
+## USB and FLEX changes after T
+
+The independent hierarchical xc7 runs below exclude pads and global clock buffers. Each module entry already includes all its instances. Sum each entry once. Comparisons apply to the same Yosys flow. Placement, timing and the external interfaces remain separate gates.
+
+| Revision | LUT | Flip-flops | DSP48 | RAMB18 | RAMB36 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [U · USB ownership](../reports/audit/structure-U.json) | 97,667 | 90,371 | 264 | 16 | 24 |
+| [V · Fresh capture](../reports/audit/structure-V.json) | 97,979 | 90,380 | 264 | 16 | 24 |
+| [W · FLEX fault containment](../reports/audit/structure-W.json) | 97,902 | 90,380 | 264 | 16 | 24 |
+
+The V build used 312 more LUTs and nine more flip-flops than U. W used 77 fewer LUTs than V. Synthesis can change how surrounding logic is mapped, so the difference does not measure the isolated area of a guard.
+
 ## Selected silicon
 
 AMD [DS180, tables 4 and 5](https://docs.amd.com/api/khub/documents/2LByHkO~nSZXcei2D55fTg/content#page=3) lists the XC7A200T die resources and FBG484 package limits. The working part is **XC7A200T-2FBG484I**. [DS180 table 12 and ordering diagram](https://docs.amd.com/api/khub/documents/2LByHkO~nSZXcei2D55fTg/content#page=15) and [DS181](https://docs.amd.com/api/khub/documents/iAkxxTOk96ANLJqYf2hgrQ/content#page=3) identify the standard -2 industrial grade and its −40 to +100 °C junction range. ISE uses `xc7a200t-2-fbg484`. The I suffix belongs on the order code. No procurement, thermal or board sign-off follows from tool recognition.

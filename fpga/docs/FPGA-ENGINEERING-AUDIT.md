@@ -391,14 +391,14 @@ The [prototype interface](../rtl/top/betty_system.v#L5) exposes internal control
 
 ### B27
 
-**P2 · Fault recovery · An injected invalid FLEX state holds full gain until reset**
+**P2 · Fault recovery · Invalid FLEX encoding and queued audio**
 
-The [FLEX sequencer](../rtl/top/betty_system.v#L180) has seven states in a three-bit register. The tick case deliberately holds the acknowledgement states, but it has no explicit containment for encoding 7. [Meter scan](../rtl/dsp/analysis/meter_bank.v#L48) also has spare encodings. A corrupted state could strand a transition or hide a partial observation. Separate a storage fault from a reachable transition. See the proof below.
+The [earlier guard](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/2a7e5d3/fpga/rtl/top/betty_system.v#L207) used seven states. [Injection at idle](../reports/audit/flex-proof-U.json) left gain at 32 for 65 ticks in the unused eighth encoding. That state is unreachable after a legal reset in the proved binary transition model. Under corruption it could leave the previous route audible indefinitely.
 
-- Verify off-sequence states and require inhibition and an explicit restart on an illegal FLEX state.
-- Check reachable states, force invalid encodings in an isolated test, repeat after optimization and verify supervisor timeout, independent mute and fresh generation before restart.
-- Effort M · Depends on B02 and a supervisor with authority independent of this logic.
-- Confirmed limitation · [Induction and fault injection](../reports/audit/flex-proof.json) exclude state 7 after a legal reset in the binary model. An injected 7 held full gain for all 65 observed ticks. The offline supervisor caught it. Actual inhibit response and post-map upset behavior remain untested.
+- W [inhibits new local samples](../rtl/top/betty_system.v#L62-L79) and [latches a fault](../rtl/top/betty_system.v#L231-L238). Direction stays fixed. Reset is required. A frame already on the serial pins may still finish. The supervisor must inhibit independently and verify the hardware state before recovery.
+- [Proof](../reports/audit/flex-proof-W.json) and [RTL and independent xc7 injection](../reports/audit/flex-containment-W.json) cover encoding 7. Verify licensed mapping, token freshness, controller timeouts and physical mute with nonempty queues. Exercise upsets into valid states and the separate [meter scan](../rtl/dsp/analysis/meter_bank.v#L48).
+- Effort M · Depends on B02, converter timing and a supervisor independent of this logic.
+- Missing validation · [Test boundary](INTEGRATION-INTERFACE.md#if-a-flex-controller-state-is-corrupted). No board or placed fault test.
 
 ### B28
 
@@ -519,7 +519,7 @@ This index links each engineering question to the evidence closest to it. The [i
 | 37 | [Spectrum and workload studies](DSP-ENGINE.md) | Analysis competes for samples, memory and processing time. No live analyzer output is qualified. |
 | 38 | [Latency ledger](../../docs/architecture/LATENCY-BUDGET.md) | Keep analog, serial, software and network contributions separate from the local digital measurement. |
 | 39 | [Impulse replay](../reports/audit/latency-T.json) | Correct serial slot phase before comparing channel delays. Test real converter lane skew and host compensation later. |
-| 40 | [Guard induction and injected states](../reports/audit/flex-proof.json) | Only one digital direction per socket. Real voltage, isolation, drain and external inhibit checks remain mandatory. B02 and B27. |
+| 40 | [Guard induction and injected states](../reports/audit/flex-proof-W.json) | Only one digital direction per socket. Real voltage, isolation, drain and external inhibit checks remain mandatory. B02 and B27. |
 | 41 | [Failure matrix](FPGA-TEST-PLAN.md#failure-containment) | Keep healthy local paths running when peripherals fail. Stalled models do not establish recovery from an actual controller crash. |
 | 42 | [Power-up and fallback](PHASE-9-RESULTS.md#boot-and-recovery) | Test cold and warm start, loss of power and rollback with independent mute. No preconfiguration behavior has been proven on hardware. |
 

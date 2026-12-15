@@ -122,12 +122,15 @@ def collect(folder):
         if rows != [[hashes[f], f] for f in expected]:
             raise ValueError("source mismatch")
     proof = {}
-    for task in ("base", "inductive", "witness"):
+    for task, initial, prop, witness in (
+        ("base", "rst", "step", False),
+        ("inductive", "invariant", "step", False),
+        ("witness", "invariant", "negative", True),
+        ("containment", "fault", "contained", False),
+        ("stuck", "fault", "escaped", True),
+    ):
         text = (folder / (task + ".log")).read_text()
-        witness = task == "witness"
         result = "model found: FAIL!" if witness else "no model found: SUCCESS!"
-        initial = "rst" if task == "base" else "invariant"
-        prop = "negative" if witness else "step"
         if (
             text.count("SAT proof finished") != 1
             or "SAT proof finished - " + result not in text
@@ -148,7 +151,7 @@ def collect(folder):
             "clauses": int(m[2]),
         }
     trace = (folder / "limits.log").read_text().splitlines()
-    expected = "PASS flex_limits transactions=4097 first_reused=4097 invalid_held_ticks=65 reset_recovered=1"
+    expected = "PASS flex_limits transactions=4097 first_reused=4097 fault_muted_ticks=65 reset_recovered=1"
     if (
         not trace
         or trace[0] != expected
@@ -156,7 +159,7 @@ def collect(folder):
     ):
         raise ValueError(trace)
     return {
-        "scope": "Binary state after reset, no register upsets in proof. Token wrap and invalid-state deposit tested separately in simulation. No supervisor, analog or physical test.",
+        "scope": "Legal binary transitions from reset and separate containment from arbitrary state 7 with reset low. Token wrap and illegal state injection in simulation. No implemented supervisor, analog or physical test.",
         "sources": hashes,
         "formal": (folder / "version").read_text().strip(),
         "proof": proof,
@@ -175,7 +178,7 @@ def collect(folder):
         "observed": expected,
         "limitations": [
             "Low 24 bits repeat at transaction 4097 for an alternating mask.",
-            "Injected state 7 held at full ramp until reset.",
+            "Tested only the invalid state 7. A different legal encoding can evade this check.",
         ],
     }
 

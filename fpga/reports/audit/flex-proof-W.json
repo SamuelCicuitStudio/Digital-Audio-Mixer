@@ -1,0 +1,75 @@
+{
+  "scope": "Legal binary transitions from reset and separate containment from arbitrary state 7 with reset low. Token wrap and illegal state injection in simulation. No implemented supervisor, analog or physical test.",
+  "sources": {
+    "rtl/top/betty_system.v": "c54053f2a2790950f0c0f1a59d626d3be0f59d6473974bf4d54a59483425b2be",
+    "audit/flex_proof.v": "9897412f88db0364060c3f4c67933405eed175d6ab5856573028a91cbe720de0",
+    "audit/flex_proof.sh": "1a452c330f4f597180cd492fd437fdebac9dd3b42629fab6fe94f5e4d9e6d622",
+    "audit/flex_limits.v": "7266a5a64a74c4f0222f4cc4a9ae88db8dacb64b371fc2952629ec1d0997ec69"
+  },
+  "formal": "Yosys 0.33 (git sha1 2584903a060)",
+  "proof": {
+    "base": {
+      "assume_first": "rst",
+      "check_second": "step",
+      "verdict": "proved",
+      "variables": 10632,
+      "clauses": 29011
+    },
+    "inductive": {
+      "assume_first": "invariant",
+      "check_second": "step",
+      "verdict": "proved",
+      "variables": 10632,
+      "clauses": 29011
+    },
+    "witness": {
+      "assume_first": "invariant",
+      "check_second": "negative",
+      "verdict": "expected counterexample",
+      "variables": 10632,
+      "clauses": 29011
+    },
+    "containment": {
+      "assume_first": "fault",
+      "check_second": "contained",
+      "verdict": "proved",
+      "variables": 10632,
+      "clauses": 29011
+    },
+    "stuck": {
+      "assume_first": "fault",
+      "check_second": "escaped",
+      "verdict": "expected counterexample",
+      "variables": 10632,
+      "clauses": 29011
+    }
+  },
+  "offline_supervisor": {
+    "illegal_idle_detected": true,
+    "transactions": 4097,
+    "malformed_inputs_rejected": {
+      "setup": 32,
+      "idle": 28,
+      "request": 21,
+      "watch": 9,
+      "receipt": 228,
+      "read": 96
+    },
+    "rtl_readbacks": 12291,
+    "latched_faults_in_independent_trials": 12506,
+    "expected_token_collision_rejections": 3,
+    "model_only": true
+  },
+  "policy_sha256": "e4a66c96194130fb900553144debb3cb4c06279b46018f63b648575a094388da",
+  "checkers": {
+    "audit/flex_limits.py": "3036e7dd11a7dc2b69403f1c7085327dfcc8c968879729611cbb4fdeb56c9097",
+    "tests/regression/test_flex_policy.py": "b808f9bc25c7f2f6d2cb682408fccca00168d0b56c34bcb8dd65f9460d63427b"
+  },
+  "readback_sha256": "b78461b91f3c98c642645dee622b98e7aa92bdd875954cb63034fc55c36dd985",
+  "simulation": "Icarus Verilog version 12.0 (stable) ()",
+  "observed": "PASS flex_limits transactions=4097 first_reused=4097 fault_muted_ticks=65 reset_recovered=1",
+  "limitations": [
+    "Low 24 bits repeat at transaction 4097 for an alternating mask.",
+    "Tested only the invalid state 7. A different legal encoding can evade this check."
+  ]
+}

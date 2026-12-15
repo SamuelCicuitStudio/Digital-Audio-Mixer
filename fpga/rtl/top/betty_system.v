@@ -58,7 +58,10 @@ module betty_system(
     wire [8:0] high,queue_level;
     wire [31:0] late,duplicate;
     reg have_adc,have_usb,have_net;
-    wire [11:0] local_valid=inputs & {12{have_adc}} & ~(changed & {12{level==0}});
+    // An invalid FLEX state freezes the physical direction until reset.
+    // Stop admitting local samples and enqueuing nonzero DAC words now.
+    wire flex_fault=transaction[26:24]==3'd7;
+    wire [11:0] local_valid=inputs & {12{have_adc && !flex_fault}} & ~(changed & {12{level==0}});
     reg [1727:0] capture;
     genvar i;
     generate for(i=0;i<12;i=i+1) begin: local_source
@@ -73,7 +76,7 @@ module betty_system(
     end endgenerate
     // Previous completed frame is enqueued at a fixed tick, independent of
     // the number of jobs in the current scene.
-    wire [383:0] dac_word=audio_ready && !mute ? {48'b0,outputs[335:288],drive} : 0;
+    wire [383:0] dac_word=audio_ready && !mute && !flex_fault ? {48'b0,outputs[335:288],drive} : 0;
     audio_bridge converters(.clk(clk),.rst(rst),.bclk(adc_clk),.fs(adc_fs),
         .attached(1'b1),.linked(1'b0),.master(1'b1),.sd_in(adc_in),.sd_out(dac_out),
         .tick(tick),.tx_we(tick),.tx(dac_word),.rx(analog),.valid(adc_valid),
@@ -210,7 +213,7 @@ module flex_guard(
     output wire [31:0] transaction,
     output wire [31:0] summary
 );
-    localparam IDLE=0, DOWN=1, DRAIN=2, MUTED=3, ISOLATED=4, APPLY=5, UP=6;
+    localparam IDLE=0, DOWN=1, DRAIN=2, MUTED=3, ISOLATED=4, APPLY=5, UP=6, FAULT=7;
     reg [2:0] state;
     reg [11:0] target,nonce;
     reg [7:0] rejects;
@@ -225,6 +228,13 @@ module flex_guard(
             inputs<=12'h03f; target<=12'h03f; changed<=0;
             linked<=0; rate<=1; state<=IDLE; level<=32;
             nonce<=0; rejects<=0; started<=0;
+        end else if(state==FAULT) begin
+            // Sticky containment. This must also work with a stopped tick,
+            // pending acknowledgements or a direction request on this edge.
+            state<=FAULT;
+            changed<=12'hfff;
+            level<=0;
+            started<=1;
         end else begin
             if(tick) begin
                 started<=1;

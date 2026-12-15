@@ -204,7 +204,7 @@ The [fault test](../reports/audit/diagnostics.json) observed 3 core underflows, 
 
 Yosys checked a reset step from arbitrary state, then one arbitrary transition under the state invariant. Together the checks cover any number of binary steps from reset with arbitrary request, confirm, sample tick and data, including conflicting writes. The active mask cannot change during live operation except at a sample tick out of the pending state with changed lanes at zero level. Only a matching isolation write can enter the isolated state and a matching readiness write can authorize application. The profile stays fixed. State 7 is unreachable from reset under these assumptions. A deliberately false assertion that isolation can never be accepted produced a counterexample.
 
-The guarantee ends at the control registers. It does not include queued DAC samples, a valid controller identity, liveness, register corruption or real isolation. [Icarus](../audit/flex_limits.v) exercised 4,097 alternating changes. Both low-24-bit tokens and both replies from change 1 worked again on change 4,097. Separately, a deposited state 7 at idle retained the old active mask and level 32 for 65 ticks. Reset restored the default profile. Never rely on this FSM alone for protection.
+The guarantee ends at the control registers. It does not include queued DAC samples, a valid controller identity, liveness, register corruption or real isolation. [Icarus](../audit/flex_limits.v) exercised 4,097 alternating changes. Both low-24-bit tokens and both replies from change 1 worked again on change 4,097. In the earlier U test, a deposited state 7 at idle retained the old active mask and level 32 for 65 ticks. Revision W instead held level zero through all 65 ticks. Reset restored the default profile. Never rely on this FSM alone for protection.
 
 The [reference supervisor](../reference_models/flex_policy.py) requires a new boot identity even on FPGA-only reset and a distinct generation for each change. The supervisor must be the sole trusted writer. Keep queues local, discard undelivered acknowledgments on reset or token reuse, and bind isolation and readback to fresh local observations. Stage 6 of this policy waits for **completed idle** after ramp-up. It does not release on hardware state 6. Require stable transaction reads around the status word. Poll idle as well as active transactions. Use an independent monotonic watchdog throughout waits. A fault latches an inhibit request until supervised reinitialization. A lost or hung supervisor also requires a hardware interlock.
 
@@ -212,7 +212,28 @@ Before arming, require a valid boot ID, legal profile, active mask and nonce. Re
 
 [Negative tests](../tests/regression/test_flex_policy.py) checked 32 invalid initial configurations and 382 malformed runtime inputs, including watchdog samples and receipts. Each runtime rejection had to latch inhibition and refuse an otherwise valid retry. The replay uses the actual first three RTL readbacks from the alternating direction test. [B33](FPGA-ENGINEERING-AUDIT.md#b33) records the original failures.
 
-The offline replay checked 12,291 RTL status pairs and 12,506 separate rejection trials including repeated approvals, state and status mismatches, old sessions and late replies. It also detected the deposited illegal idle state. There is no MCU driver in this model. The result depends on fresh local observations and a real inhibit path outside the FPGA. Run `bash audit/flex_proof.sh build/flex-proof` in `fpga/` with Yosys, Icarus and Python 3.10+ installed. A counterexample on the named negative control is required for success.
+The offline replay checked 12,291 RTL status pairs and 12,506 separate rejection trials including repeated approvals, state and status mismatches, old sessions and late replies. It also detected the deposited illegal idle state. There is no MCU driver in this model. The result depends on fresh local observations and a real inhibit path outside the FPGA. Run `bash audit/flex_proof.sh build/flex-proof` in `fpga/` with Yosys, Icarus and Python 3.10+ installed. Both negative controls must produce counterexamples on W.
+
+### If a FLEX controller state is corrupted
+
+In the [earlier injection test](../reports/audit/flex-proof-U.json), forcing the guard into state 7 while idle left the previous direction and full level in place for 65 sample ticks. Ordinary operation cannot reach state 7 from a clean reset under the binary transition model. A separate test must start inside that state to check the response to corruption.
+
+Revision W treats state 7 as a fault. While the state is visible, the top stops admitting local samples and sends zero for new DAC writes, including fixed Main. At the next core clock the guard holds the direction, sets all change flags, sets the level to zero and ignores requests and approvals. This also works when sample ticks stop but the core clock continues. The guard stays in fault until reset. The external supervisor must hold physical mute through reset, verify switch and converter state, and re-establish a known configuration before use.
+
+| Check | What it established |
+| --- | --- |
+| [Guard proof](../reports/audit/flex-proof-W.json) | Yosys checked a legal reset, induction and containment from an arbitrary binary state with the state field forced to 7. Both deliberately false properties produced counterexamples. |
+| [Injected guard faults](../reports/audit/flex-containment-W.json) | RTL and a separate Yosys xc7 mapping each covered all seven prior states, both tick values and four command cases. Each ran 56 injections, 728 checks while held and 56 reset recoveries. |
+| [Converter pins](../audit/flex_fault_path.v) | The integrated RTL still shifted 12 set bits of an already started frame after the tick 9 fault. Frames 10–12 were silent for this phase and queue occupancy. The test rejected a variant that waited for the registered response. |
+
+The queued frame matters. A digital inhibit cannot recall audio already sent to the serializer. Other clock phases, occupied queues, upsets into another valid state, clock loss, multiple faults and actual voltage, relay or phantom-power behavior require separate checks. The xc7 result covers the guard in independent synthesis. The licensed ISE route is for an earlier revision.
+
+Run these checks from `fpga/` with Yosys 0.33, Icarus 12, Python and a fresh pair of output directories. Set `YOSYS_DATDIR` to the Yosys data directory if it is outside the normal search path.
+
+```sh
+bash audit/flex_proof.sh build/guard-W
+python3 audit/flex_containment.py build/containment-W
+```
 
 ### Group scene activation
 

@@ -352,7 +352,7 @@ CHAPTERS = [
             ),
             "Channels and mix buses": audit_files(
                 "eq-",
-                "flex-proof",
+                "flex-",
                 "line-dsp",
                 "main-",
                 "meters",
