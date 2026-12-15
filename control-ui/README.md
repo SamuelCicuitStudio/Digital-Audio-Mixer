@@ -33,6 +33,8 @@ The DAW badge on an AUX shows a configured return. It brightens when a send is e
 
 **Connections.** USB is local to the unit serving the PC. A remote NETWORK return uses a chain slot allocated to output, leaving the local AUX mix in charge of its physical connector. Duplicate sends and mixing USB and NETWORK playback on one destination are rejected. A digital slot can feed multiple mixes. If all FLEX sockets are inputs, there is no wired AUX destination until the patch changes.
 
+**What has been tested.** A [separate FPGA simulation](../fpga/docs/FPGA-INTERFACES.md#one-daw-return-in-two-monitor-mixes) uses USB 03 at the two levels above. Turning off the drummer’s send preserves the singer’s backing track, both local mixes, Main and dry recording. This preview still uses a demo signal and has no connection to a computer audio driver.
+
 **Monitoring a virtual instrument or effect.** If the upstream rig already supplies line audio, patch one input for mono or two for stereo. Use those input strips directly. A recording from BETTY includes upstream effects. Save a separate clean track before the external processing if needed. Avoid returning the same live source twice. See the [monitoring and DAW latency guide](../docs/architecture/LATENCY-BUDGET.md#playing-live-through-daw-effects).
 
 **Preview boundary.** The simulator models one selected playback slot. It does not detect host applications or send mixer commands. A controller must report slot validity, metering, connection and loss separately from the saved patch. A signal meter cannot identify a track name. Missing audio should silence only that contribution. Local inputs still mix. The controller must validate the full graph before delivery and manage recovery when a session changes.

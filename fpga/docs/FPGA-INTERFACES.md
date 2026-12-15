@@ -61,6 +61,21 @@ flowchart LR
 
 In revision U the test applies a 6 dB cut at 3.2 kHz and 4-to-1 compression at −28 dBFS. It routes the processed vocal at two levels to Main and at a third level to AUX 2. AUX 1 carries the dry vocal. AUX 3 and 4 add a dry vocal/guitar mix and isolated guitar. At 48 and 96 kHz each, the EQ changed the signal and the compressor reduced the gain on all 20 checked live frames. Four additional frames carried silent physical outputs at each rate. Both digital recording feeds matched all 384 expected input samples per path across the two rates, including during output mute. These checks stop at the USB controller's serial input and the Ethernet MAC output. They do not measure the trip through a computer.
 
+#### One DAW return in two monitor mixes
+
+A computer playback slot can feed several existing outputs. The [singer and drummer example](../../control-ui/README.md#add-daw-playback-to-a-wired-monitor) uses USB 03 as a mono backing track. [The controller](../audit/daw_sends.py) compiles the following 8-in, 4-out scene. The labels start at 1. The USB slot is zero-based index 2 and mixer source ID 26.
+
+| Destination | Local contribution | USB 03 |
+| --- | --- | --- |
+| FLEX 9 · singer | Half the processed vocal plus one eighth of input 2 | −12 dB |
+| FLEX 10 · drummer | One quarter each of dry inputs 1 and 2 | −24 dB, then off |
+| FLEX 11 and 12 | One dry input each | None |
+| Main L and R | Half the processed vocal on L and half of input 2 on R | None |
+
+While all eight inputs record dry, the test pauses only the backing track for two sample frames. Other USB slots carry distinct nonzero data. A separate scene change removes just the drummer's send. The tester writes the new bank at tick 6 and commits at tick 7 for activation at tick 12. The sixteen fade steps appear on the DAC at frames 14 through 29 for this clock alignment. The singer retains the backing track and the drummer retains both local inputs. The other two AUXes and Main remain independent of USB playback.
+
+The [two simulator traces](../reports/audit/daw-sends-U.json) agree at 48 and 96 kHz. The comparison checks every bit of USB capture and DAC data for 24 frames per rate, including unused slots and padding. It exercises the integrated RTL and the reference scene compiler. The web preview is separate. The test injects ideal TDM at the USB controller boundary. It cannot measure a computer round trip or validate a physical USB connection. [Replication instructions](../audit/README.md#one-daw-return-in-two-auxes).
+
 #### Local monitors with no recording computer
 
 One common source is the line output of a musician's external processor or audio interface. Treat that signal as an ordinary local input. A mono signal uses one FLEX input. A stereo pair uses two. The recorded samples already include any upstream processing. Monitor through local AUX sends and avoid routing a duplicate copy from the recording PC. An upstream computer still contributes its own processing latency. If it stops producing the line signal, that source disappears.
