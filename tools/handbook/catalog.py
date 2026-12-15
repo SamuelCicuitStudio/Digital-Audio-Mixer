@@ -128,6 +128,7 @@ SIGNAL_PATHS = {
         "Selecting the NETWORK capture",
         "Group and host sources",
         "Routing computer playback",
+        "One Main pair with a fixed PA owner",
     ],
     "Control & power": [
         "Wi-Fi to FPGA controls",
@@ -355,6 +356,7 @@ CHAPTERS = [
                 "flex-",
                 "line-dsp",
                 "main-",
+                "pa-system-",
                 "meters",
                 "round-sat",
                 "spectrum-tap",

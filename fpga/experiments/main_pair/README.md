@@ -134,3 +134,65 @@ python3 experiments/main_pair/stage.py build/pa-stage build/pa-stage/result.json
 ```
 
 Compare the generated JSON with [the U evidence](../../reports/audit/main-stage-U.json). The offline check repeats source generation and validates input and source hashes. The Verilator log records 79 width expansions, 18 truncations and 18 missing pins across the fixture and design. This is one simulation engine on the combined test. It supplies no combined area, routing or rated clock result.
+
+## One Main pair with a fixed PA owner
+
+**W experiment** · Each mixer contributes its processed inputs once. Only the unit assigned to the PA sends the final pair to its Main outputs. The PC can connect to a different unit.
+
+```mermaid
+---
+config:
+  flowchart:
+    curve: step
+---
+flowchart TB
+    A["Local mono strips<br/>and pan gains"] --> B["Local L/R sum"]
+    C["LINK<br/>Remote L/R sums"] --> D["Aligned group sum"]
+    B --> D
+    D --> E["PA owner<br/>Stereo processing"]
+    E --> F["Main L/R DAC slots"]
+```
+
+The [generator](pa_system.py) builds a disposable copy of revision W. It connects processed samples and LINK acceptance signals through internal Verilog ports. The external interface still has 36 ports. The [output selector](pa_wires.vh) keeps standalone Main and the local FLEX outputs. On a line, the selected pair replaces Main at the DAC queue. The original local mixer rows still run and feed the existing meters. Those meters cannot establish the level of the final group output. The standard ISE project still builds the original per-box Main path.
+
+### Loading a fixed PA configuration
+
+Use the existing 16-bit address and 32-bit data bus before the first sample tick. The [loader](pa_profile.v) accepts one ordered upload per reset. The values in this table apply only to the experiment.
+
+| Address | Data |
+| --- | --- |
+| `0x0A00` | Bits 31–16 hold a nonzero scene ID. Bits 15–9 are zero. Bits 8–6 hold this unit's position, 5–3 the unit count from two to six and 2–0 the PA owner's position. Positions start at zero. |
+| `0x0A01–0x0A0C` | Twelve left gains in input order. Store signed Q3.15 in the low 18 bits, with the high 14 bits clear. |
+| `0x0A0D–0x0A18` | Twelve right gains in the same format. |
+| `0x0C00–0x0E48` | 585 consecutive words for the stereo processor. The test copies one preset and gives the output its own state. |
+| `0x0A19` | Digest of the preceding 610 data words. Start at `0x42545901`, rotate the 32-bit accumulator left by five for each word, then XOR that word. |
+| `0x001A` read | Scene ID in bits 31–16, position, count and owner in 15–7. Bits 6 through 0 report permit, topology match, preset configured, stage fault, upload rejected, armed and upload started. |
+
+The [upload fixture](pa_upload.vh) checks the status at each position. Rejected or late uploads require reset. The digest only checks the local data sequence. It cannot establish a common physical owner or authorize a live handover.
+
+### Combined results and limits
+
+The [W evidence](../../reports/audit/pa-system-W.json) compares both full layouts with the [earlier stage traces](../../reports/audit/main-stage-U.json). Verilator repeated nine rate and PC combinations with 42 inputs and another nine with 72. Both layouts matched their reference sample and queue records. The checker rejected ten damaged traces. Icarus independently repeated the 42-input case at 192 kHz with PC index 0 and matched 456 strip records and 1,034 PA records. Each simulator also exercised 90 permitted and 28 denied loader cases.
+
+| Independent xc7 synthesis | [W](../../reports/audit/structure-W.json) | With fixed PA path | Added |
+| --- | ---: | ---: | ---: |
+| LUT | 97,902 | 108,965 | 11,063 |
+| Flip-flops | 90,380 | 101,414 | 11,034 |
+| DSP48 | 264 | 296 | 32 |
+| RAMB18 | 16 | 17 | 1 |
+| RAMB36 | 24 | 24 | 0 |
+
+Yosys checked the combined hierarchy for structural errors and latches. The Verilator fixture emitted 83 width expansion, 20 truncation and 16 missing-pin warnings. These counts need review before integration. This experiment has no placement, route or timing result. Coordinated scene changes, loss and rejoin, live PA handover, synchronized PHONES and group output meters remain open.
+
+### Reproduce the W experiment
+
+Prepare the normal [system vectors](../../README.md#run-without-the-gui). From `fpga/`, use a fresh directory and the stage dependencies above, plus Icarus 12 and Yosys 0.33.
+
+```sh
+python3 experiments/main_pair/pa_system.py build/pa
+bash experiments/main_pair/pa_run.sh build/pa
+bash experiments/main_pair/pa_iv.sh build/pa
+bash experiments/main_pair/pa_map.sh build/pa
+bash experiments/main_pair/pa_profile.sh build/pa
+python3 experiments/main_pair/pa_check.py build/pa build/pa/iv build/pa build/pa/result.json
+```
