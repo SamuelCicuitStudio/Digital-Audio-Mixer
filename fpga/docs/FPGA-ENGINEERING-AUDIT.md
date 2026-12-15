@@ -167,7 +167,7 @@ Confirmed limitation at [system_group.v L43](https://github.com/SamuelCicuitStud
 - Reject conflicting claims and stale epochs, withdraw on unsafe topology.
 - Exercise duplicate IDs, slot conflict, mid-chain removal, reconnect and grants at every position.
 - Effort M · Depends on Discovery service, link adapter.
-- Confirmed limitation · [Controller tests](BETTY-LINK-PROTOCOL.md#admission-before-map-activation) reject split rosters and conflicting ownership. The live hardware still trusts its supervisor and discovery is external.
+- Confirmed limitation · [Controller tests](BETTY-LINK-PROTOCOL.md#admission-before-map-activation) reject split rosters and conflicting ownership. The live hardware still trusts its supervisor and discovery is external. [Startup with active USB sources](../experiments/main_pair/README.md#usb-during-startup) exposed one or two idle-leader words before a remote PC grant. Keep host returns inhibited through acquisition and check for fresh data before release.
 
 ### B12
 
@@ -376,7 +376,7 @@ The [linked mixer requirement](../../docs/architecture/LINKED-MIXERS.md#one-cons
 - Compare aligned stereo contributions from each box with sending independently processed sources. Allocate headroom before summing, a common frame identifier and clock, a unique owner for final dynamics, and a transport budget for Main-only monitoring. Avoid mixing a source twice during reconfiguration.
 - Exercise asymmetric patches, equal socket numbers, 72 inputs, antiphase, silent boxes, clock loss, missing members, delayed packets, PA failover, PC movement and staggered commits. Require independent inhibition for output reassignment. Check gain and propagation delay against a reference for every output.
 - Effort L · Depends on LINK capacity, the [Main pair](../experiments/main_pair/README.md), scene coordination and routed timing.
-- Missing implementation · The [experimental two-way links](../experiments/main_pair/README.md#one-to-six-boxes-on-two-byte-links) deliver aligned partial sums for all 21 owner placements in simulation. The existing top still lacks group Main, coordinated scene and PA handoff, and PHONES distribution.
+- Missing implementation · The [experimental two-way links](../experiments/main_pair/README.md#one-to-six-boxes-on-two-byte-links) deliver aligned partial sums for all 21 owner placements in simulation. An [experimental six-box top](../experiments/main_pair/README.md#six-boxes-with-processed-audio-at-the-dac) also delivers a processed pair to the selected DAC with 42 or 72 live inputs under ideal clocks. The existing top still lacks group Main, coordinated scene and PA handoff, and PHONES distribution.
 
 ### B30
 

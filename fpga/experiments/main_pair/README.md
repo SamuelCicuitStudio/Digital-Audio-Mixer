@@ -1,6 +1,6 @@
 # Isolated Main L/R processor
 
-**Simulation candidate · 14 December 2026** · [Evidence](../../reports/audit/main-pair.json) · [Group policy](../../../docs/architecture/LINKED-MIXERS.md#one-console-for-the-entire-line)
+**Simulation candidate · 15 December 2026** · [Evidence](../../reports/audit/main-pair.json) · [Group policy](../../../docs/architecture/LINKED-MIXERS.md#one-console-for-the-entire-line)
 
 [This Verilog-2001 candidate](main_pair.v) accepts two signed 24-bit words representing the stereo sum. A 585-word configuration feeds two independent filter histories, each with DC block, high-pass, eight parametric sections, low-pass and a detector section. One linked gain computation drives both sides. Left and right therefore retain separate filter memories while gain reduction follows the louder side. This is a proposed **output** stage. The twelve independent mono input paths are unchanged.
 
@@ -90,3 +90,45 @@ bash experiments/main_pair/main_line.sh
 The script compares every byte from both simulators. On Verilator 5.020 without `--public-flat-rw`, the first raw mask was zero in this fixture with dynamically indexed stimulus. The dispatch count still passed. The script uses the option and requires exact trace equality. Investigate that simulator difference before relying on a different invocation.
 
 Yosys XC7 mapping of the contribution logic and adapters alone used 7,212 LUT1–6 primitives, 6,184 FDRE, 199 RAM32M and two DSP48E1s. This excludes the existing link paths, twelve input processors, final Main processor and board I/O. The links here share a clock, with no cable or PHY delay. The design still needs a consistent scene and membership protocol, live failover, PHONES distribution, physical output inhibition and new integrated timing evidence. Revision T continues to use version 1.
+
+## Six boxes with processed audio at the DAC
+
+[Stage](stage.v) · [Connections](stage_probe.vh) · [Generator](stage.py) · [Offline checker](stage_check.py) · [Results](../../reports/audit/main-stage.json)
+
+A disposable variant of the [full-line fixture](../../audit/full_line.v) exercises two layouts. One has five boxes with six inputs and six outputs each, plus a sixth box with twelve inputs. The other has 72 inputs and no FLEX outputs. Both retain dedicated Main L/R. Each layout runs nine 76-frame scenarios at 48, 96 and 192 kHz with the PC on box 1, 3 or 6. Box 3 leads the clock. The simulated PA owner varies across all six positions between resets and is always different from the PC gateway.
+
+The experiment connects both LINK directions through the candidate, bypasses the gateway window unchanged and substitutes the processed pair at the input to the DAC queue in a generated copy of the top. All fourteen original rows still run. Pan coefficients vary by position but stay fixed. The output pair starts with the first local strip's profile and uses independent state. Only the PA owner runs the final stereo processing. Other boxes send zero in both Main slots. The test uses internal observation points and common clocks. It does not change the ISE design.
+
+| Per layout | Mixed | All inputs |
+| --- | ---: | ---: |
+| Active input positions | 42 | 72 |
+| Input sample, processed sample and gain comparisons | 49,248 | 49,248 |
+| Original mixer rows checked, including startup | 57,456 | 57,456 |
+| Processed FLEX sends within those rows | 13,680 | 0 |
+| Stereo sums and processed pairs | 585 | 585 |
+| Pairs with gain reduction | 576 | 573 |
+| Serial DAC words decoded, including padding | 64,800 | 64,800 |
+| Complete NETWORK audio and management intervals of 438 bytes | 468 | 468 |
+| ADC and USB queue snapshots | 4,104 | 4,104 |
+
+Frame numbers start at zero. The line becomes active on frame 5. The owner accepts the first aligned sum on frame 11. In every active interval with a complete sum, the sum is visible at core cycle 10 and the stereo result at cycle 210. The original mixer still peaks at 616 in parallel. A strip sample launched at frame `s` reaches the serial Main frame at `s + 8`, starting at frame 13. This is 166.67 / 83.33 / 41.67 µs at the three rates, excluding converter delay, analog paths, PHY and cable. A same-frame local processed FLEX send takes two frames from strip launch to serial output here. The six-frame difference needs alignment if the feeds are combined acoustically. The last two processed frames in each run have no subsequent serial observation.
+
+The checker reconstructs the input stimulus, simulates all mono strips, sums all active sources with one rational rounding operation per side, models the stereo processor and decodes both DAC lanes on every unit. It checks USB and NETWORK returns, the original polarity transition and all transmitted Ethernet bytes after acquisition. The mixed layout deliberately returns playback slot 6 in the capture packet. A host must apply the return mask before admitting recorded tracks. Ten corrupted trace copies were rejected for the expected reasons. These test the checker. The separate two-way fixture above injects faults into RTL.
+
+### USB during startup
+
+With the test's USB sources already active on all units and mute released, the idle leader can drive FLEX 8 **before the remote PC grant arrives**. For the PC on box 1, box 3 produces one nonzero USB word on frame 7. For the PC on box 6, it produces two on frames 7 and 8. The serial output follows two frames later. The experiment sees nine such words across the three rates. With all FLEX sockets set to input, none reaches a FLEX output. This is a preloaded digital source, with no real USB enumeration. It illustrates why the supervisor should inhibit host returns through discovery, grant changes and queue priming. Verify the new graph, owner, and known fresh audio before enabling the return. The test does not implement that interlock.
+
+Every converter reports two empty reads at startup. On each USB activation there is one empty outgoing transfer and one empty core read. Cumulative counters survive USB ownership changes. No further increment occurred in the 52 steady frames of any run. There was no overload in this fixture. The earlier stress test exercises clipping. Live scene changes to the group sum, output handoff during playback, loss and rejoin, real clock recovery and PHONES synchronization remain open. The fixed-owner stage latches a fault after a missing result once running. It cannot revoke samples already queued in hardware.
+
+### Reproduce the stage test
+
+Generate the [ordinary system vectors](../../README.md) first. From `fpga/` with Python, NumPy, SciPy, Verilator 5.020, Bash and a C++ compiler, run the following in a fresh build directory.
+
+```sh
+python3 experiments/main_pair/stage.py build/pa-stage
+bash experiments/main_pair/stage.sh build/pa-stage
+python3 experiments/main_pair/stage.py build/pa-stage build/pa-stage/result.json
+```
+
+Compare the generated JSON with [the saved evidence](../../reports/audit/main-stage.json). The offline check repeats source generation and validates input and source hashes. The Verilator log records 79 width expansions, 18 truncations and 18 missing pins across the fixture and design. This is one simulation engine on the combined test. It supplies no combined area, routing or rated clock result.
