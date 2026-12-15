@@ -344,7 +344,7 @@ cmp reports/audit/route-endpoints.json build/route-endpoints.json
 python3 -m unittest discover -s tests/regression
 ```
 
-See the [address rules](../docs/AUDIO-FABRIC.md#declaring-external-connections) and [results](../reports/audit/route-endpoints.json). Older scene and transport reports keep the compiler digest from their own run. The [Verilator replay after B36](../reports/audit/scene-commit-B36.json) used the partial delivery procedure below. Its command stream, all 384 snapshots and all 64 supervisor decisions match the [earlier run](../reports/audit/scene-commit.json). The test exercises a separate six-mixer fixture with local signals. It does not simulate an external DAW.
+See the [address rules](../docs/AUDIO-FABRIC.md#declaring-external-connections) and [results](../reports/audit/route-endpoints.json). Older scene and transport reports keep the compiler digest from their own run. After B36, [Verilator](../reports/audit/scene-commit-B36.json) and [Icarus](../reports/audit/scene-commit-iverilog-B36.json) replayed the partial delivery procedure below. Both produced the same command stream, 384 matching register snapshots and the same 64 supervisor decisions as the [earlier run](../reports/audit/scene-commit.json). Only mask 63 delivered the commit to all six units. The reference supervisor requested inhibition for the other 63 masks. Both readers rejected all seven corrupted or incomplete log cases. The physical mute action remains untested. The test exercises a separate six-mixer fixture with local signals. It does not simulate an external DAW.
 
 ### Partial scene delivery
 
