@@ -2,6 +2,10 @@
 
 # BETTY · Modular digital audio system
 
+**[Open the engineering handbook](DOCUMENTATION.html)** · [Markdown index](docs/README.md) · [Roadmap](docs/ROADMAP.md) · [Current progress](docs/progress/STATUS.md)
+
+For the interactive edition, download the [repository ZIP](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/archive/refs/heads/main.zip), extract it and open `DOCUMENTATION.html` at the top level. Search the project, inspect wiring diagrams and launch the console, 3D enclosure and board explorer offline. GitHub displays the HTML source.
+
 **Samuel Circuit Studio · BTY-12 · FPGA development and mechanical concept**
 
 BETTY is a compact mixer for live sound engineers. Patch twelve flexible analog sockets on one unit or connect up to six units for **72 FLEX sockets**. The design puts real-time audio on one **Artix-7 XC7A200T-2FBG484I** per unit. The [browser console](control-ui/README.md) runs offline for review. [Controller hardware remains open](docs/decisions/ADR-005.md).

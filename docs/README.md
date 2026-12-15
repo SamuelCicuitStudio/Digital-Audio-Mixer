@@ -1,5 +1,9 @@
 # BETTY engineering handbook
 
+**[Interactive edition](../DOCUMENTATION.html)** · [How the handbook is built](../tools/handbook/README.md)
+
+Open `DOCUMENTATION.html` in a local checkout. Press **Ctrl K** or **/** to search across all chapters. Select a heading in the right column or use **On this page** on a small screen. Bookmarks and reading preferences stay in your browser.
+
 [Overview](../README.md) · [Product charter](../PROJECT.md) · [Current status](progress/STATUS.md) · [Roadmap](ROADMAP.md) · [Change history](progress/SESSION-LOG.md)
 
 **Current engineering phase** · [FPGA workspace](../fpga/README.md) · [System specification](../fpga/docs/FPGA-ARCHITECTURE.md) · [Validation report](../fpga/docs/FPGA-VALIDATION-REPORT.md)

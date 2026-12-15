@@ -1,0 +1,278 @@
+# SPDX-License-Identifier: MIT
+"""Chapter order, curated reading paths and interactive entry points."""
+
+# Each section is an ordered list of project-relative paths. A glob picks up
+# new files in an existing family. The generator rejects overlapping sections.
+APPS = {
+    "control-ui/index.html": (
+        "Mixer console",
+        "Set up channels, EQ and monitor sends.",
+        "sliders",
+    ),
+    "mechanical/mixer-3d.html": (
+        "3D enclosure",
+        "Inspect the chassis, panels and PCB space.",
+        "cube",
+    ),
+    "fpga/board-ui/html/index.html": (
+        "FPGA explorer",
+        "Follow logical ports and signal groups.",
+        "chip",
+    ),
+    "docs/architecture/patch-planner.html": (
+        "Patch planner",
+        "Allocate FLEX sockets and outputs.",
+        "patch",
+    ),
+    "docs/architecture/channel-eq.html": (
+        "Channel EQ",
+        "Explore the response of a filter bank.",
+        "wave",
+    ),
+    "docs/architecture/bandwidth.html": (
+        "Bandwidth calculator",
+        "Compare channel counts and sample rates.",
+        "chart",
+    ),
+}
+
+TITLES = {
+    "README.md": "Project overview",
+    "PROJECT.md": "Project charter",
+    "docs/README.md": "Reading guide",
+    "docs/architecture/PRODUCT-CONCEPT.md": "The mixer and its connections",
+    "docs/architecture/SYSTEM.md": "System architecture",
+    "docs/architecture/LINKED-MIXERS.md": "Linking multiple mixers",
+    "docs/architecture/visuals/README.md": "Drawing index",
+    "docs/architecture/visuals/mockup-a4.pdf": "Chassis mockup · A4",
+    "docs/architecture/visuals/panel-centres.csv": "Panel centres",
+    "docs/decisions/ADR-TEMPLATE.md": "Decision template",
+    "docs/progress/SESSION-TEMPLATE.md": "Session template",
+    "control-ui/README.md": "Operating the mixer",
+    "control-ui/FEATURES.md": "Console feature review",
+    "mechanical/README.md": "Enclosure and connector fit",
+    "mechanical/PACKAGING.md": "PCB limits, parts and cooling",
+    "mechanical/labels/README.md": "Artwork and panel labels",
+    "mechanical/labels/Betty-labels-A4.pdf": "Front and rear labels · A4",
+    "mechanical/part-bounds.csv": "Component dimensions",
+    "mechanical/mixer-fit.step": "Populated mixer assembly",
+    "mechanical/ucs-case-study.step": "Enclosure study",
+    "mechanical/panel-study.dxf": "Panel study",
+    "fpga/docs/FPGA-INTERCONNECT.md": "System wiring and signals",
+    "fpga/docs/FPGA-INTERFACES.md": "Audio and computer interfaces",
+    "fpga/docs/INTEGRATION-INTERFACE.md": "Control and register map",
+    "fpga/contracts/board-signals.csv": "Board signal inventory",
+    "fpga/contracts/betty-system-v0.1.json": "System interface contract",
+    "fpga/board-ui/README.md": "Board explorer guide",
+    "fpga/docs/FEATURES.md": "Input controls",
+    "fpga/docs/MONO-INPUTS.md": "Mono strips and eight-band EQ",
+    "fpga/docs/FPGA-VALIDATION-REPORT.md": "FPGA validation report",
+    "fpga/docs/FPGA-ENGINEERING-AUDIT.md": "Engineering audit",
+    "fpga/docs/FPGA-CONCERNS-TRACKER.md": "Concerns tracker",
+    "fpga/docs/FPGA-DEVELOPMENT-ROADMAP.md": "FPGA roadmap and exit tests",
+    "fpga/projects/vivado/README.md": "Vivado import study",
+    "fpga/reports/audio_quality/BETTY-routing.wav": "Routing demonstration",
+    "fpga/reports/audio_quality/digital-ab.wav": "Digital A/B comparison",
+    "tools/handbook/README.md": "Maintaining this handbook",
+    "LICENSE": "Project licensing",
+}
+
+CHAPTERS = [
+    (
+        "project",
+        "Product & planning",
+        "book",
+        "Start with the mixer, its design goals and the current roadmap.",
+        {
+            "Start here": [
+                "README.md",
+                "PROJECT.md",
+                "docs/README.md",
+                "docs/architecture/PRODUCT-CONCEPT.md",
+            ],
+            "Scope and progress": [
+                "docs/REQUIREMENTS.md",
+                "docs/progress/STATUS.md",
+                "docs/ROADMAP.md",
+                "docs/validation/TEST-PLAN.md",
+            ],
+        },
+    ),
+    (
+        "operate",
+        "Mixer & monitoring",
+        "sliders",
+        "Plan a show, assign sockets, set monitor levels and record the inputs.",
+        {
+            "Hands-on tools": [
+                "control-ui/index.html",
+                "docs/architecture/patch-planner.html",
+                "docs/architecture/channel-eq.html",
+            ],
+            "Controls and scenes": [
+                "control-ui/README.md",
+                "control-ui/FEATURES.md",
+                "fpga/docs/FEATURES.md",
+            ],
+            "Live sound and recording": [
+                "docs/architecture/LATENCY-BUDGET.md",
+                "fpga/docs/HEAR-THE-MIXER.md",
+                "fpga/reports/audio_quality/*.wav",
+            ],
+            "Console development": [
+                "control-ui/tools/README.md",
+                "control-ui/html/README.md",
+            ],
+        },
+    ),
+    (
+        "mechanical",
+        "Mechanical design",
+        "cube",
+        "Inspect enclosure fit, connector placement, panel drawings and print files.",
+        {
+            "Enclosure": [
+                "mechanical/mixer-3d.html",
+                "mechanical/README.md",
+                "mechanical/PACKAGING.md",
+                "mechanical/part-bounds.csv",
+                "mechanical/board-plan.svg",
+            ],
+            "Drawing and label guides": [
+                "docs/architecture/visuals/README.md",
+                "mechanical/labels/README.md",
+                "docs/architecture/visuals/panel-centres.csv",
+            ],
+            "Fabrication studies": [
+                "mechanical/*.step",
+                "mechanical/*.dxf",
+                "mechanical/labels/*.pdf",
+                "docs/architecture/visuals/*.pdf",
+            ],
+            "Views": [
+                "mechanical/*-view.png",
+                "mechanical/labels/front.svg",
+                "mechanical/labels/rear.svg",
+                "docs/architecture/visuals/*.svg",
+            ],
+        },
+    ),
+    (
+        "hardware",
+        "Hardware & wiring",
+        "plug",
+        "Trace a cable to a functional block, then inspect signals and ownership.",
+        {
+            "System map": [
+                "docs/architecture/SYSTEM.md",
+                "fpga/docs/FPGA-INTERCONNECT.md",
+                "fpga/docs/HARDWARE-REQUIREMENTS.md",
+                "docs/research/POWER.md",
+            ],
+            "Audio and network": [
+                "fpga/docs/FPGA-INTERFACES.md",
+                "docs/architecture/LINKED-MIXERS.md",
+                "docs/architecture/bandwidth.html",
+                "fpga/docs/BETTY-LINK-PROTOCOL.md",
+            ],
+            "Board interfaces": [
+                "fpga/board-ui/html/index.html",
+                "fpga/board-ui/README.md",
+                "fpga/docs/INTEGRATION-INTERFACE.md",
+                "fpga/contracts/README.md",
+                "fpga/contracts/*.csv",
+                "fpga/contracts/*.json",
+            ],
+        },
+    ),
+    (
+        "engine",
+        "FPGA & audio DSP",
+        "chip",
+        "Follow samples through the programmable logic, from clocks to the mix bus.",
+        {
+            "Architecture": [
+                "fpga/README.md",
+                "fpga/docs/FPGA-ARCHITECTURE.md",
+                "fpga/docs/CLOCK-ARCHITECTURE.md",
+                "fpga/docs/MEMORY-ARCHITECTURE.md",
+                "fpga/docs/FPGA-RESOURCE-BUDGET.md",
+            ],
+            "Signal processing": [
+                "fpga/docs/MONO-INPUTS.md",
+                "fpga/docs/DSP-ENGINE.md",
+                "fpga/docs/AUDIO-FABRIC.md",
+                "fpga/docs/FIXED-POINT-STRATEGY.md",
+                "fpga/docs/EQ-SCHEDULE-STUDY.md",
+            ],
+            "Separate experiments": [
+                "fpga/experiments/*/README.md",
+                "fpga/docs/ASIC-MIGRATION-STRATEGY.md",
+            ],
+            "RTL reference": ["fpga/rtl/**/README.md"],
+            "Build and simulation": [
+                "fpga/simulation/*/README.md",
+                "fpga/projects/vivado/README.md",
+                "fpga/constraints/vivado/README.md",
+            ],
+        },
+    ),
+    (
+        "validation",
+        "Verification & audit",
+        "check",
+        "Separate measured results, open concerns and the evidence needed for hardware.",
+        {
+            "Current review": [
+                "fpga/docs/FPGA-VALIDATION-REPORT.md",
+                "fpga/docs/FPGA-CONCERNS-TRACKER.md",
+                "fpga/docs/FPGA-ENGINEERING-AUDIT.md",
+                "fpga/docs/FPGA-DEVELOPMENT-ROADMAP.md",
+            ],
+            "Methods": [
+                "fpga/docs/FPGA-TEST-PLAN.md",
+                "fpga/audit/README.md",
+                "fpga/reports/*/README.md",
+            ],
+            "Phase results": ["fpga/docs/PHASE-*-RESULTS.md"],
+        },
+    ),
+    (
+        "records",
+        "Decisions & history",
+        "history",
+        "Read the rationale behind the design and trace changes by session.",
+        {
+            "Design decisions": [
+                "docs/decisions/README.md",
+                "docs/decisions/ADR-0*.md",
+            ],
+            "Research and project history": [
+                "docs/research/README.md",
+                "docs/progress/SESSION-LOG.md",
+                "docs/progress/S007-REPORT.md",
+            ],
+            "Authoring": [
+                "tools/handbook/README.md",
+                "docs/decisions/ADR-TEMPLATE.md",
+                "docs/progress/SESSION-TEMPLATE.md",
+            ],
+            "Licensing and dependencies": [
+                "LICENSE",
+                "LICENSES/*.txt",
+                "third_party/README.md",
+            ],
+        },
+    ),
+    (
+        "data",
+        "Evidence library",
+        "database",
+        "Inspect individual reports and compare revisions with their recorded inputs.",
+        {
+            "Implementation": ["fpga/reports/implementation/*.json"],
+            "Audio quality": ["fpga/reports/audio_quality/*.json"],
+            "Audit data": ["fpga/reports/audit/*.json", "fpga/reports/audit/*.txt"],
+        },
+    ),
+]
