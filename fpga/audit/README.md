@@ -186,6 +186,8 @@ python3 audit/solo.py iverilog build/revQ.log build/revQ.sources build/regressio
 
 Keep the failed exit code of `bash scripts/ise.sh system`. For a fully routed study with a completed TRCE report, `python3 audit/timing.py build/system.XXXXXX build/timing.json` exports constraint and error details including sampled unconstrained holds. For the original design, use `a8a760f` for the implementation and the updated reader for analysis. The reader accepts a failed constraint for diagnosis. The passing evidence exporter still rejects it.
 
+Check the [timing reader](timing.py) with `python3 -m unittest discover -s tests/regression -p test_timing_consistency.py`. The tests use small synthetic fragments and never touch the active routing directory. The reader compares the reported part, design, paired PAR rows, TRCE group counts and summary. Keep the original MAP and routing input hashes as separate provenance checks. Identical part names and clock targets alone cannot establish that two files came from the same run.
+
 ### Capacity and the timing-focused revision
 
 The [failed-route budget](../reports/audit/baseline-limits.json) joins only matching pre-audit source, regression and MAP evidence. It cannot return a qualified result. The earlier [passing budget exporter](../scripts/system_budget.py) still requires a clean route. From `fpga/` run the following commands. Generate the Q structure report in a separate checkout at `abb5b5b` with `bash audit/structure.sh build/Q`. For the published comparison the archived Q file is already available.

@@ -103,6 +103,17 @@ Confirmed defect at [route_table.v L31](https://github.com/SamuelCicuitStudio/Di
 - Effort S · Depends on Scene compiler.
 - Resolved · The integrated map now requires exactly fourteen closed rows at commit and rejects reserved source IDs. The [directed test](../reports/audit/repairs.json) rejects thirteen rows and the generic 64-row fixture still passes.
 
+### B35
+
+**P1 · Verification · A conflicting TRCE summary could report zero total negative slack**
+
+The [earlier reader](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/9ed1daf/fpga/audit/timing.py#L120-L174) accepted a synthetic zero-error summary pasted into a copy of the failed system report. The detailed groups still counted 62,904 core and 260 unconstrained errors. The reader returned zero total negative slack alongside a failed internal period flag. The stored historical reports were unchanged.
+
+- Compare the XST, MAP and PAR design names and the target part across all four reports. Match each PAR row pair to its TRCE period. Require one consistent summary and add the error counts across all reported groups.
+- Exercise a clean internal result, an unconstrained hold failure and conflicting or missing data. Recheck the original integrated failure and strip pass. Keep the external timing gate open.
+- Effort S · Depends on the ISE 14.7 text format. Same-part reports still require source and run provenance.
+- Resolved · [Regression cases](../tests/regression/test_timing_consistency.py) challenge the [reader](../audit/timing.py). The original integrated result reproduces [63,164 errors](../reports/audit/baseline-timing.json). An incomplete run cannot supply a timing result. Physical timing remains under B04.
+
 ### B04
 
 **P1 · Timing · Integrated clock closure and timing coverage**

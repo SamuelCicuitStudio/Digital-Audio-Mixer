@@ -53,6 +53,72 @@ def numbers(group):
     }
 
 
+def check_identity(mapped, par, trce, top):
+    if (
+        match(r"Mapping Report File for Design '([^']+)'", mapped) != top
+        or match(r"Target Device\s*:\s*(\S+)", mapped) != "xc7a200t"
+        or match(r"Target Package\s*:\s*(\S+)", mapped) != "fbg484"
+        or match(r"Target Speed\s*:\s*(\S+)", mapped) != "-2"
+    ):
+        raise ValueError("MAP design or part mismatch")
+    if not re.search(
+        rf'"{top}" is an NCD, version [\d.]+, device xc7a200t, package fbg484, speed -2\b',
+        par,
+    ) or not re.search(r"Number of error messages:\s*0\b", par):
+        raise ValueError("PAR design, part or completion status")
+    if not re.search(r"Device,package,speed:\s+xc7a200t,fbg484,[A-Z],-2\b", trce):
+        raise ValueError("TRCE part mismatch")
+
+
+def period_rows(par, name, block):
+    # ISE wraps the period specification across the SETUP and HOLD rows.
+    # Never allow a missing row to borrow the next constraint's slack.
+    rows = list(
+        re.finditer(
+            rf"^[* ]*({re.escape(name)} = [^|\n]+)\| SETUP[^\n]*\n([^|\n]+)\| HOLD[^\n]*$",
+            par,
+            re.MULTILINE,
+        )
+    )
+    if len(rows) != 1:
+        raise ValueError("missing or duplicate PAR constraint " + name)
+    period = "".join(rows[0].groups())
+    expected = block.partition(";")[0]
+    if ";" not in block or "".join(period.split()) != "".join(expected.split()):
+        raise ValueError("PAR and TRCE period mismatch for " + name)
+    return rows[0].group(0)
+
+
+def check_summary(trce, domains, open_groups):
+    counts = re.findall(
+        r"Timing errors:\s*(\d+)\s+Score:\s*(\d+)\s+\(Setup/Max:\s*(\d+),\s*Hold:\s*(\d+)\)",
+        trce,
+    )
+    if len(counts) != 1 or trce.count("Timing errors:") != 1:
+        raise ValueError("missing or duplicate TRCE summary")
+    errors, score, setup, hold = map(int, counts[0])
+    if (errors == 0) != ("All constraints were met." in trce):
+        raise ValueError("TRCE closure statement")
+    if score != setup + hold or (errors == 0 and score):
+        raise ValueError("TRCE timing score")
+    details = [*domains.values(), *open_groups]
+    if any(r["errors"] is None or r["failed_endpoints"] is None for r in details):
+        raise ValueError("missing TRCE group counts")
+    if errors != sum(r["errors"] for r in details):
+        raise ValueError("TRCE error total disagrees with constraint groups")
+    if any(r["failed_endpoints"] and not r["errors"] for r in details):
+        raise ValueError("failed endpoints in a clean TRCE group")
+    for name, row in domains.items():
+        if not row["errors"] and (
+            any(
+                row[k]["par_errors"] or row[k]["par_score"] or row[k]["slack_ns"] < 0
+                for k in ("setup", "hold")
+            )
+        ):
+            raise ValueError("TRCE clean period contradicts failing paths for " + name)
+    return errors
+
+
 def read(folder):
     def raw(name):
         return (folder / name).read_text(errors="replace")
@@ -70,6 +136,7 @@ def read(folder):
     top = match(r"Top Module Name\s+:\s+(\S+)", xst)
     if top not in ("betty_system", "betty_strip"):
         raise ValueError(top)
+    check_identity(mapped, par, trce, top)
     domains, open_groups = {}, []
     for block in trce.split("Timing constraint: ")[1:]:
         header = block.splitlines()[0].strip()
@@ -99,7 +166,9 @@ def read(folder):
         name = header.split()[0]
         if not name.startswith("TS_") or not group["paths"]:
             raise ValueError(header)
-        summary = par.split(name + " =", 1)[1]
+        if name in domains:
+            raise ValueError("duplicate TRCE constraint " + name)
+        summary = period_rows(par, name, block)
         table = re.findall(
             r"\|\s*(SETUP|HOLD)\s*\|\s*([-+\d.]+)ns\s*\|[^|]*\|\s*(\d+)\s*\|\s*(\d+)",
             summary,
@@ -128,9 +197,7 @@ def read(folder):
         else {"TS_core_clk"}
     ):
         raise ValueError("missing period group")
-    errors = match(r"Timing errors:\s*(\d+)", trce, int)
-    if errors is None or (errors == 0) != ("All constraints were met." in trce):
-        raise ValueError("TRCE summary")
+    errors = check_summary(trce, domains, open_groups)
     fields = [
         "Slice LUTs",
         "Slice Registers",
@@ -161,7 +228,8 @@ def read(folder):
         "trce_setup_score": match(r"Setup/Max:\s*(\d+)", trce, int),
         "trce_hold_score": match(r"Hold:\s*(\d+)\)", trce, int),
         "internal_periods_met": all(
-            v["failed_endpoints"] == 0
+            v["errors"] == 0
+            and v["failed_endpoints"] == 0
             and v["setup"]["slack_ns"] >= 0
             and v["hold"]["slack_ns"] >= 0
             for v in domains.values()
