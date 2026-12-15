@@ -414,6 +414,21 @@ The [digital return test](../reports/audit/scene-loop-W.json) runs two W mixers 
 
 The checker reconstructs the commands, checks each generation and counter through the bench and compares [the simulated audio](../docs/AUDIO-FABRIC.md#two-mixers-feeding-each-other) with an independent 24-bit recurrence. It rejects reordered or missing data, a changed sample and a changed clip counter. A closed return is forced only inside the testbench. This test uses neither physical outputs nor an actual controller.
 
+### Independent resource and connectivity checks on X
+
+Use the X sources with the matching evidence readers. Repeat the [complete simulation procedure](#usb-acquisition-on-u) through the single-engine report with X in the output filenames. Compare against [regression X](../reports/audit/regression-X.json). Run `python3 scripts/board_view.py --check` after updating the connectivity report. Generate the structural and generic-cell inventories before checking port connectivity and warnings. The reports depend on exact source hashes. See the [cost comparison](../docs/FPGA-RESOURCE-BUDGET.md#usb-flex-and-network-changes-after-t).
+
+```bash
+bash audit/structure.sh build/structure-X build/structure-X.json
+cmp build/structure-X.json reports/audit/structure-X.json
+bash audit/portable.sh build/portable-X
+python3 audit/portable.py build/portable-X build/portability-X.json
+cmp build/portability-X.json reports/audit/portability-X.json
+bash audit/port_map.sh build/ports-X
+python3 audit/port_map.py build/ports-X build/port-map-X.json
+python3 audit/quality.py build/structure-X build/quality-X.json
+```
+
 ### NETWORK service interruptions on X
 
 From the FPGA directory in a full checkout, run the following with a new output directory for each command. The comparison uses Git to read the six W sources at `06087d4`. It compiles the same [bench](network_grant.v) against W and the working sources without changing the checkout. The default run also checks Icarus. Omit the last flag to exercise both engines.

@@ -12,7 +12,7 @@ from pathlib import Path
 
 
 def inspect(folder):
-    data = json.loads(Path("reports/audit/structure-W.json").read_text())
+    data = json.loads(Path("reports/audit/structure-X.json").read_text())
     paths = sorted(Path("rtl").rglob("*.v"))
     if {p.as_posix() for p in paths} != set(data["source_by_module"].values()):
         raise ValueError("module inventory")
@@ -31,7 +31,7 @@ def inspect(folder):
     rtl_sha = {p.as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
     if (
         rtl_sha
-        != json.loads(Path("reports/audit/portability-W.json").read_text())["sha256"]
+        != json.loads(Path("reports/audit/portability-X.json").read_text())["sha256"]
     ):
         raise ValueError("new HDL requires regeneration")
     if any(
