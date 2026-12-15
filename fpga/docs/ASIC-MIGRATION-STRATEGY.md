@@ -1,8 +1,12 @@
 # ASIC portability and IP review
 
-[Measured modules](../reports/audit/portability.json) · [Source checks](../reports/audit/quality.json) · [Live hierarchy](../reports/audit/structure-T.json) · [Audit](FPGA-ENGINEERING-AUDIT.md)
+[Measured modules](../reports/audit/portability.json) · [Source checks](../reports/audit/quality.json) · [T hierarchy](../reports/audit/structure-T.json) · [Audit](FPGA-ENGINEERING-AUDIT.md)
 
 **Keep the FPGA implementation as the reference.** The six experiments below demonstrate generic elaboration and simple logic mapping. There is no process, die area, cell timing, power, yield or manufacturing estimate. An ASIC would need a separately qualified technology library and memory architecture.
+
+## Revision U
+
+The [U module check](../reports/audit/portability-U.json) reproduces the six isolated mapping results below after the USB startup change. The gateway is outside those six modules. Use the [U hierarchy](../reports/audit/structure-U.json) and [U source inventory](../reports/audit/quality-U.json) to review its logic. The original reports above remain tied to revision T.
 
 ## Experiment
 
@@ -24,8 +28,11 @@ Run from `fpga/` with Yosys 0.33 and ABC available. Use fresh output paths. The 
 ```bash
 bash audit/portable.sh build/portable
 python3 audit/portable.py build/portable build/portability.json
-bash audit/structure.sh build/structT
-python3 audit/quality.py build/structT build/quality.json
+cmp build/portability.json reports/audit/portability-U.json
+bash audit/structure.sh build/structU build/structure-U.json
+cmp build/structure-U.json reports/audit/structure-U.json
+python3 audit/quality.py build/structU build/quality.json
+cmp build/quality.json reports/audit/quality-U.json
 python3 audit/prove_round.py build/proof build/round.json
 ```
 

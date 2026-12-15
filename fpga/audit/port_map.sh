@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# Elaborate the timing-revision core for logical connectivity only.
+# Elaborate the current core for logical connectivity only.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 out=$1

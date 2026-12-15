@@ -44,7 +44,17 @@ def check(folder, root):
         ):
             raise ValueError("mismatched source " + name)
     log = (folder / "run.log").read_text()
-    if "FAIL" in log or "PASS flight rates=3 delays=177 frames=7965" not in log:
+    common = {}
+    for s in re.findall("^COMMON (.*)$", log, re.MULTILINE):
+        row = {k: int(v) for k, v in (p.split("=") for p in s.split())}
+        rate = row.pop("rate")
+        if rate in common or set(row) != {"audio_delay", "grant_delay", "held_crc"}:
+            raise ValueError(s)
+        common[rate] = row
+    end = "sweeps=2 frames=15930" if common else "frames=7965"
+    if "FAIL" in log or re.findall("^PASS .*", log, re.MULTILINE) != [
+        "PASS flight rates=3 delays=177 " + end
+    ]:
         raise ValueError("incomplete delay sweep")
     rows = {}
     for s in re.findall("^FLIGHT (.*)$", log, re.MULTILINE):
@@ -59,8 +69,18 @@ def check(folder, root):
             raise ValueError(s)
         row["common_ns"] = 8 * min(row["audio_delay"], row["grant_delay"])
         rows[rate] = row
-    if set(rows) != {48000, 96000, 192000}:
+    if set(rows) != {48000, 96000, 192000} or (common and common.keys() != rows.keys()):
         raise ValueError("rate coverage")
+    for rate, pair in common.items():
+        if (
+            pair["audio_delay"] != pair["grant_delay"]
+            or pair["audio_delay"] != rows[rate]["audio_delay"]
+            or pair["held_crc"] != rows[rate]["crc_ok"] + pair["audio_delay"]
+            or rows[rate]["grant_delay"] < pair["grant_delay"]
+        ):
+            raise ValueError("shared and independent delay sweeps disagree")
+        rows[rate]["held_audio_crc_cycle"] = pair.pop("held_crc")
+        rows[rate]["shared_delay"] = pair
     return {
         "engine": (folder / "version").read_text().strip(),
         "rates": rows,

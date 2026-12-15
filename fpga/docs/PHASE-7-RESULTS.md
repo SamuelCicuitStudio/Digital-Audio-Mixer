@@ -4,6 +4,10 @@
 
 **Integration exercised in simulation. Implementation timing failed.** No hardware clock or shipping rate is approved. The first [resource and timing review](FPGA-RESOURCE-BUDGET.md#integrated-timing-before-the-audit-repairs) pairs the pre-audit design with its own 29-bench regression. The [screening budget](../reports/audit/baseline-limits.json) requires matching RTL digests. The revised queue, metering and direction guard change resource use and require another implementation.
 
+## USB acquisition on revision U
+
+[U simulation](../audit/README.md#usb-acquisition-on-u) preserves the 34 bench results and eleven traces from T. The six-box [line test](../reports/audit/full-line-U.json) still peaks at 616 cycles across nine rate and PC combinations. The separate [stage test](../experiments/main_pair/README.md#usb-during-startup) verifies startup ownership with playback already active. A complete empty scan is required before fallback USB. No implementation or clock result for T applies to this change.
+
 ## What the engineer can test
 
 The simulator models one box with twelve independent mono strips and fourteen physical output positions. The first twelve positions follow the FLEX direction mask. The last two serve Main L/R. Each [input strip](MONO-INPUTS.md) has separate coefficients, eight parametric bands, cut filters and dynamics state. The mono bench checks independent settings, live updates and gain reduction. The integration stress test uses unity processing to expose sample and channel mistakes. The user interface must generate bounded steps for continuous movement. The hardware accepts a complete bank per live step.

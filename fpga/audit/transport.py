@@ -106,6 +106,8 @@ def main():
             491,
         ):
             raise ValueError("new schedule")
+        if "shared_delay" not in v:
+            raise ValueError("run audit/flight.sh with +split for both sweeps")
         if WINDOWS != (
             ("audio", 325, v["audio_delay"]),
             ("grant", 20, v["grant_delay"]),
@@ -122,6 +124,13 @@ def main():
     }
     report = {
         "scope": "Offline checks. Fixed 72-slot records, no additional traffic or adapter latency. No PHY tested.",
+        "method": (
+            "Two boxes. At each rate insert a shared delay of 0..176 cycles in each "
+            "direction. shared_delay gives the last passing delay per test. Repeat "
+            "with audio at its measured limit and grant delay swept independently. "
+            "grant_delay outside shared_delay applies only with on-time audio. "
+            "Each case lasts 15 ticks including four checked after settling."
+        ),
         "flight": measured,
         "inputs": {
             s: digest(Path(s))

@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MIT
 """Check that mismatched simulation, timing and coverage inputs are rejected."""
 
+import argparse
 import json
 from pathlib import Path
 from shutil import copyfile
@@ -8,6 +9,9 @@ from tempfile import TemporaryDirectory
 
 from dashboard import generate
 
+cli = argparse.ArgumentParser(description=__doc__)
+cli.add_argument("--sources", type=Path, default=Path("."))
+sources = cli.parse_args().sources
 source = Path("reports/audit")
 record = json.loads((source / "dashboard.json").read_bytes())
 with TemporaryDirectory() as tmp:
@@ -16,7 +20,7 @@ with TemporaryDirectory() as tmp:
     for f in record["records_sha256"]:
         (work / f).parent.mkdir(exist_ok=True)
         copyfile(source / f, work / f)
-    if record != generate(work):
+    if record != generate(work, sources):
         raise ValueError("inconsistent baseline")
     for filename, keys, value in [
         ("roster-T.json", ["rows", 4, "units"], 5),
@@ -33,7 +37,7 @@ with TemporaryDirectory() as tmp:
         item[keys[-1]] = value
         (work / filename).write_text(json.dumps(data))
         try:
-            generate(work)
+            generate(work, sources)
         except ValueError as e:
             print("Rejected", e)
         else:

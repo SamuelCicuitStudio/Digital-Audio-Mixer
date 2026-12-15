@@ -93,7 +93,7 @@ Yosys XC7 mapping of the contribution logic and adapters alone used 7,212 LUT1鈥
 
 ## Six boxes with processed audio at the DAC
 
-[Stage](stage.v) 路 [Connections](stage_probe.vh) 路 [Generator](stage.py) 路 [Offline checker](stage_check.py) 路 [Results](../../reports/audit/main-stage.json)
+[Stage](stage.v) 路 [Connections](stage_probe.vh) 路 [Generator](stage.py) 路 [Offline checker](stage_check.py) 路 [U results](../../reports/audit/main-stage-U.json)
 
 A disposable variant of the [full-line fixture](../../audit/full_line.v) exercises two layouts. One has five boxes with six inputs and six outputs each, plus a sixth box with twelve inputs. The other has 72 inputs and no FLEX outputs. Both retain dedicated Main L/R. Each layout runs nine 76-frame scenarios at 48, 96 and 192 kHz with the PC on box 1, 3 or 6. Box 3 leads the clock. The simulated PA owner varies across all six positions between resets and is always different from the PC gateway.
 
@@ -117,7 +117,9 @@ The checker reconstructs the input stimulus, simulates all mono strips, sums all
 
 ### USB during startup
 
-With the test's USB sources already active on all units and mute released, the idle leader can drive FLEX 8 **before the remote PC grant arrives**. For the PC on box 1, box 3 produces one nonzero USB word on frame 7. For the PC on box 6, it produces two on frames 7 and 8. The serial output follows two frames later. The experiment sees nine such words across the three rates. With all FLEX sockets set to input, none reaches a FLEX output. This is a preloaded digital source, with no real USB enumeration. It illustrates why the supervisor should inhibit host returns through discovery, grant changes and queue priming. Verify the new graph, owner, and known fresh audio before enabling the return. The test does not implement that interlock.
+The [T run](../../reports/audit/main-stage.json) started with active USB sources on all units and mute released. While a PC requested service from box 1, the idle timing leader on box 3 drove FLEX 8 on frame 7. With the PC on box 6, the leader drove frames 7 and 8. The serial output followed two frames later. That made nine unintended USB words across three rates. All-input layouts have no FLEX playback. The [original checker](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/7b3ffe8/fpga/experiments/main_pair/stage_check.py) records that behavior.
+
+The [U run](../../reports/audit/main-stage-U.json) used the same audio stimulus. The leader now waits for [complete reports](../../docs/BETTY-LINK-PROTOCOL.md#gateway-grant) before using fallback USB. Only the serving box activated USB. It received the grant on frame 11, 6 or 12 for PC positions 1, 3 or 6 respectively. The checker required **zero unintended words** on every mixed-layout FLEX 8 from reset and checked the serial stream. All eighteen runs passed. This fixture preloads samples and has no physical enumeration. Hold returns inhibited during live owner changes and queue priming until the supervisor verifies the graph, owner and fresh audio.
 
 Every converter reports two empty reads at startup. On each USB activation there is one empty outgoing transfer and one empty core read. Cumulative counters survive USB ownership changes. No further increment occurred in the 52 steady frames of any run. There was no overload in this fixture. The earlier stress test exercises clipping. Live scene changes to the group sum, output handoff during playback, loss and rejoin, real clock recovery and PHONES synchronization remain open. The fixed-owner stage latches a fault after a missing result once running. It cannot revoke samples already queued in hardware.
 
@@ -131,4 +133,4 @@ bash experiments/main_pair/stage.sh build/pa-stage
 python3 experiments/main_pair/stage.py build/pa-stage build/pa-stage/result.json
 ```
 
-Compare the generated JSON with [the saved evidence](../../reports/audit/main-stage.json). The offline check repeats source generation and validates input and source hashes. The Verilator log records 79 width expansions, 18 truncations and 18 missing pins across the fixture and design. This is one simulation engine on the combined test. It supplies no combined area, routing or rated clock result.
+Compare the generated JSON with [the U evidence](../../reports/audit/main-stage-U.json). The offline check repeats source generation and validates input and source hashes. The Verilator log records 79 width expansions, 18 truncations and 18 missing pins across the fixture and design. This is one simulation engine on the combined test. It supplies no combined area, routing or rated clock result.

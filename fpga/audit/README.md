@@ -133,6 +133,8 @@ The extended run prints a unique directory containing its report. The [isolation
 
 ### LINK delay sweep
 
+Use checkout `7b3ffe8` for the historical before/after commands below and for the timing revision T commands, including the original transport exporter. For current sources see [USB acquisition on U](#usb-acquisition-on-u).
+
 From `fpga/`, use the same harness with the original and revised RTL. Put each result under a different path. For the published comparison the original checkout was `08768f2`. Copy only `audit/flight.sh` and `audit/flight.v` into that checkout before running the first command there. The middle command uses the revised checkout. Adjust paths to the first tree for the final command.
 
 ```bash
@@ -190,6 +192,35 @@ Repeat the full Icarus suite and the six-device pair for each change. The T resu
 ### Directional bandwidth and deadline verification
 
 Reuse the timing revision `build/flightT` above. The exporter checks the measured delays, RTL hashes and log before evaluating both directions of every segment. Run `python3 audit/transport.py build/flightT build/transport.json` and `python3 -m unittest discover -s tests/regression` from `fpga/`. The [result](../reports/audit/transport.json) excludes unmeasured physical delays.
+
+### USB acquisition on U
+
+Start in `fpga/` in a checkout with revision `8461e05` in its history. Keep the original ISE work directory separate. Require the published [T inventory](../docs/FPGA-VALIDATION-REPORT.md#engineering-dashboard) to match its own archived sources.
+
+```bash
+set -eo pipefail
+python3 scripts/prepare.py
+sha256sum $(find rtl simulation -type f \( -name '*.v' -o -name '*.f' \)|sort) scripts/{verify_all,verify,sim}.sh build/vectors/* >build/run-U.sources
+bash scripts/verify_all.sh iverilog >build/run-U.log 2>&1 || { tail -10 build/run-U.log; exit 1; }
+sha256sum -c --quiet build/run-U.sources
+python3 audit/solo.py iverilog build/run-U.log build/run-U.sources build/regression-U.json --simulation-inputs
+bash audit/structure.sh build/structure-U build/structure-U.json
+cmp build/structure-U.json reports/audit/structure-U.json
+bash audit/idle_scan.sh | tee build/idle-U.log
+idle=$(head -1 build/idle-U.log | cut -d' ' -f4-)
+vvp "$idle/bench" >"$idle/full.log"
+grep -Fx 'PASS idle_scan claims=90 idle=20 faults=280 restores=560 frames=21140 slowest=10' "$idle/full.log"
+sha256sum -c --quiet "$idle/sources"
+bash audit/line.sh iverilog 7 8 | tee build/line-iv.log
+bash audit/line.sh verilator | tee build/line-vl.log
+python3 audit/line_report.py "$(head -1 build/line-vl.log | cut -d' ' -f4-)" "$(head -1 build/line-iv.log | cut -d' ' -f4-)" build/full-line-U.json
+bash audit/flight.sh build/flight-U +split +audio=134 +grant=147
+python3 audit/transport.py build/flight-U build/transport-U.json
+```
+
+[Ownership test](idle_scan.v) · [Result](../reports/audit/idle-scan-U.txt). The negative control substitutes T’s gateway. With all six units present, leader 3 and PC 6, T incorrectly enables leader USB on round zero. Verilator and the additional full Icarus run each checked 21,140 frames. U must pass 90 single-PC and 20 no-PC cases on lines of two through six boxes. Each leader and link also sees suppression or a corrupted CRC on the report traveling toward the leader, with a PC beyond the break or no PC. Each fault is applied at startup and again under load. Check one-hot ownership on every falling edge and bounded recovery after restoration. This bench assumes trusted topology and synchronized clocks. The line test exercises six full tops. Repeat the [separate stage trial](../experiments/main_pair/README.md#reproduce-the-stage-test) to check serial FLEX output from startup.
+
+The original equal-delay check failed its grant expectation on U. At 135 added cycles a late audio byte enters the grant window and invalidates the round even when a valid grant follows. The [two sweeps](../reports/audit/transport-U.json) measure a shared limit of **134 cycles** (1,072 ns at the proposed 125 MHz) and an independent grant limit of **147 cycles** with audio held at 134. Each value is tested in both directions at three rates on two ideal byte interfaces. The slower grant allowance requires audio to arrive on time. No physical link has been measured.
 
 ### Review and hardware gate
 

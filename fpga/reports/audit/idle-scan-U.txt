@@ -1,0 +1,10 @@
+Icarus Verilog version 12.0 (stable) ()
+Verilator 5.020 2024-01-01 rev (Debian 5.020-1)
+41ff9ab1d0ecda562136a9812c0f1fd3e0f69702ef64dff231bd775bb1e1f038  original.v
+760d8f245c4d83fee7b94dd32269cc41d4869bb18370f3092e38a2eda06942b8  rtl/core/crc32_byte.v
+04a7911c5e93a89fb085012f3ac035332090b41f16af358610a271348a27c83e  rtl/betty_link/management/gateway.v
+e1e5a8bb59c2fcd400bda24b794fc9478bc2d9c49c7ddd7f6f451c316698ab18  audit/idle_scan.v
+dae4cc64e05927f6a1d9482c064557fa3079894f0fe783fe7c3fcd6a4fe7a050  audit/idle_scan.sh
+Negative control on 8461e05: FAIL idle_scan reason=2 units=6 leader=2 pc=5 link=-1 damage=0 round=0 owner=000100
+Icarus: PASS idle_scan claims=6 idle=1 faults=20 restores=40 frames=1498 slowest=6
+Verilator: PASS idle_scan claims=90 idle=20 faults=280 restores=560 frames=21140 slowest=10

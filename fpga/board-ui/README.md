@@ -39,12 +39,12 @@ python3 scripts/board_view.py --check
 python3 audit/board_view_test.py board-ui/assets/previews/board-explorer.png
 ```
 
-To verify the [logical connections](../reports/audit/port-map.json) with Yosys 0.33, run the following commands using a fresh output folder.
+To verify the [logical connections](../reports/audit/port-map-U.json) with Yosys 0.33, compare the current [U hierarchy](../reports/audit/structure-U.json) and [regression](../reports/audit/regression-U.json), then run the following commands using a fresh output folder.
 
 ```bash
 bash audit/port_map.sh build/port-check
 python3 audit/port_map.py build/port-check build/port-check.json
-python3 -c "import json; assert json.load(open('build/port-check.json')) == json.load(open('reports/audit/port-map.json'))"
+python3 -c "import json; assert json.load(open('build/port-check.json')) == json.load(open('reports/audit/port-map-U.json'))"
 ```
 
-The reader checks port names, widths, directions and every connected bit against the v0.1 contract and timing-revision sources. The connection names stop at the first module boundary or local logic. They do not identify package balls. Follow the [change review](../contracts/README.md#how-to-revise-the-contract) before replacing the snapshot.
+The reader checks port names, widths, directions and every connected bit against the v0.1 contract and revision U sources. The connection names stop at the first module boundary or local logic. They do not identify package balls. Follow the [change review](../contracts/README.md#how-to-revise-the-contract) before replacing the snapshot.

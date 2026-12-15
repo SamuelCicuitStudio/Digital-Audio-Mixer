@@ -15,6 +15,11 @@ if __name__ == "__main__":
     parser.add_argument("log", type=Path)
     parser.add_argument("sources", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument(
+        "--simulation-inputs",
+        action="store_true",
+        help="Check all RTL, benches, file lists, three runner scripts and generated vectors instead of directory contents including Markdown.",
+    )
     args = parser.parse_args()
     recorded = {
         f: h
@@ -26,6 +31,22 @@ if __name__ == "__main__":
         for p in sorted((ROOT / name).rglob("*"))
         if p.is_file()
     }
+    if args.simulation_inputs:
+        actual = {
+            name: sha for name, sha in actual.items() if name.endswith((".v", ".f"))
+        }
+        vectors = sorted((ROOT / "build/vectors").glob("*"))
+        if not vectors:
+            raise ValueError("Missing generated inputs")
+        for p in [
+            *(
+                ROOT / "scripts" / name
+                for name in ("verify_all.sh", "verify.sh", "sim.sh")
+            ),
+            *vectors,
+        ]:
+            if p.is_file():
+                actual[p.relative_to(ROOT).as_posix()] = signature(p)
     if recorded != actual:
         raise ValueError("Source changed")
     result = collect(args.log, args.engine)

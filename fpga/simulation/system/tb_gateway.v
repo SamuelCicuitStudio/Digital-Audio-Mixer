@@ -20,7 +20,7 @@ module gateway_trial #(parameter U=6,LEADER=2)(output reg finished);
             wire [10:0] a=g==0 || (break_path && g==U-1) ? 0 : tx[PREV][21:11];
             wire [10:0] b=g==U-1 || (break_path && g==U-2) ? 0 : tx[NEXT][10:0];
             wire [10:0] rx_a=a ^ ((corrupt && g==U-1 && a[9]) ? 11'd1 : 11'd0);
-            gateway dut(clk,rst,tick,g==LEADER,carrier[g],session[g],SLOT,
+            gateway dut(clk,rst,tick,g==LEADER,carrier[g],session[g],g!=0,g!=U-1,SLOT,
                 32'd9,number,16'd1,{b,rx_a},tx[g],window[g],owner[g],selected[g],errors[g]);
         end
     endgenerate

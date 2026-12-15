@@ -20,9 +20,9 @@ $("tested").textContent =
   D.ports +
   " named ports across " +
   D.bits +
-  " bits. ISim and Icarus agreed on " +
+  " bits. Icarus passed " +
   D.benches +
-  " benches in revision T. This baseline describes logic at the FPGA core boundary.";
+  " benches in revision U. The map covers the FPGA core boundary. Hardware timing remains open.";
 $("timing").textContent =
   "The first routed core missed its 8 ns target by " +
   Math.abs(D.original_setup) +

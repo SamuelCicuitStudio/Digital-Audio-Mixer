@@ -92,6 +92,13 @@ def check_wires(lanes, n, unit, history, mains):
     return any(actual[12:14])
 
 
+def grant_tick(pc):
+    # Leader at position 2. The first tick after map acquisition is 6.
+    # A remote grant waits for request coverage to the two endpoints
+    # (max of 2 and 3 hops), then returns from the leader to that PC.
+    return 6 if pc == 2 else 6 + max(2, 3) + abs(pc - 2)
+
+
 def original_rows(unit, n, dense, pc, fs, wet):
     # The test's first 72 terms cancel pairwise. Two ordinary Main rows
     # remain observable even though only the new PA pair feeds the DAC.
@@ -102,13 +109,10 @@ def original_rows(unit, n, dense, pc, fs, wet):
     if not dense and unit < 5:
         # PC slot 6 follows one extra tick of endpoint startup and
         # traverses the five-tick alignment of a six-member line.
-        if n >= {0: 16, 2: 11, 5: 18}[pc]:
+        if n >= grant_tick(pc) + 6:
             rows[6] = pattern(2, n - 5, fs, 72).pcm[6]
-        # With every USB fixture attached the idle leader can send a
-        # sample before the PC claim arrives from the remote gateway.
-        if (unit == 2 and 7 <= n < {0: 8, 2: 76, 5: 9}[pc]) or (
-            unit == pc == 0 and n >= 12
-        ):
+        # Only the serving unit may deliver USB playback, including boot.
+        if unit == pc and n >= grant_tick(pc) + 2:
             rows[7] = 0x300000
         rows[8:12] = wet[2:6]
     return rows
@@ -210,15 +214,12 @@ def verify_file(folder, dense):
                 totals = int(stats, 16)
                 adc = totals & ((1 << 160) - 1)
                 usb = totals >> 160
-                # The line leader starts at position two, then yields to
-                # the PC. Startup flags clear on role loss. Totals persist.
-                start = {2: 5, 0: 10, 5: 12}.get(u) if u in {pc, 2} else None
-                capture = start is not None and n >= start
+                # No startup traffic on a different unit, including the
+                # leader while it waits for a remote request.
+                start = grant_tick(pc)
+                capture = u == pc and n >= start
                 playback = capture and n > start
-                flags_clear = u == 2 and pc != 2 and n >= (8 if pc == 0 else 9)
-                expected_errors = (
-                    1 if flags_clear else 1 | (int(capture) << 7) | (int(playback) << 5)
-                )
+                expected_errors = 1 | (int(capture) << 7) | (int(playback) << 5)
                 require(
                     errors == expected_errors
                     and adc == min(2, n + 1)
@@ -361,13 +362,14 @@ def evaluate(folder):
         "owner_positions_zero_based": [3, 5, 1, 4, 0, 2, 3, 5, 1],
         "frames_per_run": 76,
         "runs_per_layout": 9,
+        "startup_grant_frames": [grant_tick(pc) for pc in (0, 2, 5)],
         "peak_base_mixer_cycles": 616,
         "sum_valid_cycle": 10,
         "pair_valid_cycle": 210,
         "first_pair_frame": 11,
         "first_serial_main_frame": 13,
         "latency_from_strip_launch_frames": 8,
-        "startup": "Two initial empty ADC reads on every box. USB activation on leader and on distinct gateway has one empty serial transfer and one empty core read each. Counts retained across ownership changes.",
+        "startup": "Two initial empty ADC reads on every box. Only the serving gateway has a USB activation, with one empty serial transfer and one empty core read. Counts retained across ownership changes.",
         "layouts": runs,
         "rejected_trace_mutations": corruptions(folder),
         "verilator_warnings": dict(

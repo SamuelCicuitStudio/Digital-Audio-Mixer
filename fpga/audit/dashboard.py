@@ -1,10 +1,10 @@
 # SPDX-License-Identifier: MIT
 """Bind the feature and verification index to the reviewed integrated RTL."""
 
+import argparse
 import hashlib
 import json
 import re
-import sys
 from pathlib import Path
 
 # One entry per observable capability. A test of a block alone does not
@@ -185,7 +185,7 @@ def digest(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
-def generate(folder):
+def generate(folder, sources=Path(".")):
     records = {}
 
     def load(name):
@@ -204,9 +204,11 @@ def generate(folder):
     xst = load("synthesis-T")
     active = hierarchy["elaborated_instances"]
     main = Path("simulation/system.f")
-    files = {s for s in main.read_text().splitlines() if s.startswith("rtl/")}
+    files = {
+        s for s in (sources / main).read_text().splitlines() if s.startswith("rtl/")
+    }
     for f in files:
-        actual = digest(Path(f))
+        actual = digest(sources / f)
         if any(
             result[f] != actual
             for result in [
@@ -222,7 +224,7 @@ def generate(folder):
             ]
         ):
             raise ValueError(f)
-    if regression["sha256"][main.as_posix()] != digest(main):
+    if regression["sha256"][main.as_posix()] != digest(sources / main):
         raise ValueError("file list mismatch")
     if any(
         regression[key] != paired[key]
@@ -274,8 +276,8 @@ def generate(folder):
         raise ValueError("bench count")
     benches = {}
     for test in sorted(passed):
-        (path,) = Path("simulation").glob("*/tb_" + test + ".v")
-        if regression["sha256"][path.as_posix()] != digest(path):
+        (path,) = (sources / "simulation").glob("*/tb_" + test + ".v")
+        if regression["sha256"][path.relative_to(sources).as_posix()] != digest(path):
             raise ValueError(path)
         benches.setdefault(path.parent.name, {})[test] = passed[test]
     evidence = []
@@ -375,8 +377,17 @@ def generate(folder):
 
 
 if __name__ == "__main__":
-    d = generate(Path("reports/audit"))
-    Path(sys.argv[1]).write_text(
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("output", type=Path)
+    cli.add_argument(
+        "--sources",
+        type=Path,
+        default=Path("."),
+        help="FPGA source directory of the measured timing revision T",
+    )
+    opts = cli.parse_args()
+    d = generate(Path("reports/audit"), opts.sources)
+    opts.output.write_text(
         json.dumps(d, indent=2) + "\n", encoding="utf8", newline="\n"
     )
     print(d["capabilities"], d["bench_counts"], len(d["six_box_checks"]))

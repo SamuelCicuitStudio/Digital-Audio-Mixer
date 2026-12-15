@@ -57,7 +57,8 @@ module system_group (
                   phase,running,holdover,trim,losses);
     reg [15:0] previous;
     wire clear=rst || !active_link || previous!=active;
-    gateway election(clk,clear,tick,elected==uid,network_up,host_session,slot_id,
+    gateway election(clk,clear,tick,elected==uid,network_up,host_session,
+        count_a!=0,count_b!=0,slot_id,
         epoch,tag[31:0],active,ingress,control_tx,gateway_window,authorized,gateway_id,gateway_errors);
     wire [71:0] east_valid,west_valid;
     wire [1727:0] east,west;

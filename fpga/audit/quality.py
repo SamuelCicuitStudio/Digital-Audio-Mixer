@@ -12,7 +12,7 @@ from pathlib import Path
 
 
 def inspect(folder):
-    data = json.loads(Path("reports/audit/structure-T.json").read_text())
+    data = json.loads(Path("reports/audit/structure-U.json").read_text())
     paths = sorted(Path("rtl").rglob("*.v"))
     if {p.as_posix() for p in paths} != set(data["source_by_module"].values()):
         raise ValueError("module inventory")
@@ -31,9 +31,14 @@ def inspect(folder):
     rtl_sha = {p.as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
     if (
         rtl_sha
-        != json.loads(Path("reports/audit/portability.json").read_text())["sha256"]
+        != json.loads(Path("reports/audit/portability-U.json").read_text())["sha256"]
     ):
         raise ValueError("new HDL requires regeneration")
+    if any(
+        hashlib.sha256(Path(p).read_bytes()).hexdigest() != h
+        for p, h in data["files"].items()
+    ):
+        raise ValueError("structural evidence is for different RTL")
     net = json.loads((folder / "hier.json").read_bytes())["modules"]
     cells = Counter(c["type"] for m in net.values() for c in m["cells"].values())
     unexpected = [c for c in cells if not c.startswith("$") and c not in net]

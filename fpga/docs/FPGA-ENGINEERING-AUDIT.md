@@ -167,7 +167,18 @@ Confirmed limitation at [system_group.v L43](https://github.com/SamuelCicuitStud
 - Reject conflicting claims and stale epochs, withdraw on unsafe topology.
 - Exercise duplicate IDs, slot conflict, mid-chain removal, reconnect and grants at every position.
 - Effort M · Depends on Discovery service, link adapter.
-- Confirmed limitation · [Controller tests](BETTY-LINK-PROTOCOL.md#admission-before-map-activation) reject split rosters and conflicting ownership. The live hardware still trusts its supervisor and discovery is external. [Startup with active USB sources](../experiments/main_pair/README.md#usb-during-startup) exposed one or two idle-leader words before a remote PC grant. Keep host returns inhibited through acquisition and check for fresh data before release.
+- Confirmed limitation · [Controller tests](BETTY-LINK-PROTOCOL.md#admission-before-map-activation) reject split rosters and conflicting ownership. The live hardware still trusts its supervisor and discovery is external. [Startup with active USB sources](../experiments/main_pair/README.md#usb-during-startup) exposed one or two idle-leader words before a remote PC grant in T. [B32](#b32) addresses that cold start. Keep host returns inhibited through acquisition and check for fresh data before release.
+
+### B32
+
+**P1 · USB ownership · Timing leader can pass local audio before a remote PC request arrives**
+
+In revision T, [gateway.v L110](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/7b3ffe8/fpga/rtl/betty_link/management/gateway.v#L110-L113) used an empty grant to authorize idle USB immediately. The leader could therefore send another machine's audio to a live monitor. In the [six-unit stage](../experiments/main_pair/README.md#usb-during-startup), the PC had requested service from the start. Box 3 still drove nine unintended FLEX 8 words across three rates.
+
+- Require valid reports from every configured branch before accepting an empty request set. Preserve the message format. A relay with missing evidence withholds its report toward the opposite end.
+- [Exercise every leader and PC position](../audit/idle_scan.v), no PC, lost messages, damaged CRCs and reconnect. Check serial audio with USB active on all boxes.
+- Effort S · Depends on B11, synchronized sample ticks, trusted neighbor counts and consistent relay behavior.
+- Resolved · Revision U passes the [cold-start matrix](../reports/audit/idle-scan-U.txt) and [combined stage](../reports/audit/main-stage-U.json) in simulation. No unintended USB word appeared. Scope excludes a PC joining an active show, stale samples downstream, mixed relay versions and physical mute. [U hierarchy](../reports/audit/structure-U.json) shows 123 LUTs and 79 flip-flops directly in the gateway, against 85 and 76 for [T](../reports/audit/structure-T.json) with the same Yosys flow. Timing is unverified for U.
 
 ### B12
 

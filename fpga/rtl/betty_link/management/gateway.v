@@ -10,13 +10,15 @@ module gateway_advert (
     input wire [10:0] incoming,
     output wire [10:0] outgoing,
     output reg [5:0] seen,lease,
-    output reg invalid
+    output reg invalid,
+    output wire complete
 );
     reg [127:0] tx,rx;
     reg [31:0] tx_crc,rx_crc;
     reg [23:0] suffix;
     reg [4:0] pos,index;
     reg sending,receiving,check,accepted,crc_ok;
+    assign complete=accepted && !invalid;
     wire [7:0] value=pos<16 ? tx[127:120] : ~tx_crc[31:24];
     wire [31:0] next_tx,next_rx;
     wire [7:0] data=incoming[7:0];
@@ -80,6 +82,7 @@ endmodule
 // than any stale grant can travel on a six-box line.
 module gateway (
     input wire clk,rst,tick,coordinator,link_up,session,
+    input wire has_a,has_b,
     input wire [2:0] slot_id,
     input wire [31:0] epoch,frame,
     input wire [15:0] generation,
@@ -93,39 +96,53 @@ module gateway (
     reg [9:0] phase;
     reg [2:0] quiet;
     reg [5:0] to_a,to_b,forward_a,forward_b;
-    reg remote;
+    reg remote,allow_idle,report_a,report_b;
     wire [5:0] local_mask=6'b000001<<slot_id;
     wire eligible=link_up && session;
     wire [5:0] request=eligible ? local_mask : 0;
     wire [5:0] seen_a,seen_b,grant_a,grant_b;
-    wire [5:0] all_requests=seen_a | seen_b | request;
+    // Silence is not a negative response. A valid request bitmap covers
+    // the entire branch behind its transmitter. A terminus supplies the
+    // empty branch, relays withhold the next report after a lost round.
+    wire good_a,good_b;
+    wire complete_a=!has_a || good_a;
+    wire complete_b=!has_b || good_b;
+    wire [5:0] votes_a=has_a && good_a ? seen_a : 6'd0;
+    wire [5:0] votes_b=has_b && good_b ? seen_b : 6'd0;
+    wire [5:0] all_requests=votes_a | votes_b | request;
     wire [5:0] choice=all_requests & (~all_requests+6'd1);
-    wire [5:0] received=grant_a | grant_b;
+    wire [5:0] valid_a=has_a && good_a ? grant_a : 6'd0;
+    wire [5:0] valid_b=has_b && good_b ? grant_b : 6'd0;
+    wire [5:0] received=valid_a | valid_b;
     // Reserve propagation time for both records. At 192 kHz the
     // shortest period is 651 clocks. The final 11 clocks stay idle.
     localparam [9:0] OPEN=10'd464, ADVERTISE=10'd472, CLOSE=10'd640;
     wire send=phase==ADVERTISE;
     wire bad_a,bad_b;
     assign window=phase>=OPEN && phase<CLOSE;
-    // With no PC claim, local USB defaults to the clock leader.
+    // Idle leader USB needs a complete, empty scan. Live service still
+    // requires a grant and an eligible local session.
     assign owner=!rst && (coordinator ?
-        (selected==0 ? quiet==0 : eligible && selected==local_mask) :
+        (selected==0 ? allow_idle && quiet==0 && !eligible : eligible && selected==local_mask) :
         (remote && eligible));
-    gateway_advert a(clk,rst,tick,send,window,epoch,frame,generation,to_a,
-        coordinator ? selected : forward_a,ingress[10:0],outgoing[10:0],seen_a,grant_a,bad_a);
-    gateway_advert b(clk,rst,tick,send,window,epoch,frame,generation,to_b,
-        coordinator ? selected : forward_b,ingress[21:11],outgoing[21:11],seen_b,grant_b,bad_b);
+    gateway_advert a(clk,rst,tick,send && report_a,window,epoch,frame,generation,to_a,
+        coordinator ? selected : forward_a,ingress[10:0],outgoing[10:0],seen_a,grant_a,bad_a,good_a);
+    gateway_advert b(clk,rst,tick,send && report_b,window,epoch,frame,generation,to_b,
+        coordinator ? selected : forward_b,ingress[21:11],outgoing[21:11],seen_b,grant_b,bad_b,good_b);
     always @(posedge clk) begin
         if(rst) begin
             phase<=1023; selected<=0; quiet<=0;
             to_a<=0; to_b<=0; forward_a<=0; forward_b<=0;
-            errors<=0; remote<=0;
+            errors<=0; remote<=0; allow_idle<=0; report_a<=0; report_b<=0;
         end else if(tick) begin
             phase<=1;
-            to_a<=request | seen_b;
-            to_b<=request | seen_a;
-            forward_a<=grant_b;
-            forward_b<=grant_a;
+            report_a<=complete_b;
+            report_b<=complete_a;
+            allow_idle<=complete_a && complete_b && all_requests==0;
+            to_a<=request | votes_b;
+            to_b<=request | votes_a;
+            forward_a<=valid_b;
+            forward_b<=valid_a;
             remote<=received==local_mask && local_mask!=0;
             if(bad_a || bad_b) errors<=errors+1'b1;
             if(!coordinator) begin

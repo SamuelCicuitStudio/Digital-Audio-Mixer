@@ -33,7 +33,7 @@ At 96 kHz, 60 slots take 276 bytes or 211.968 Mbit/s per direction. A 192-slot s
 
 ## Gateway grant
 
-Once per synchronized sample, send a fixed 20-byte message on each direction of the existing byte interface. Count clock zero as the tick. The RTL reserves phases 464 through 639 inclusive after the 325-byte audio record. Trigger the grant transmitter at phase 472. Only this interval is decoded by the grant receiver. This schedule assumes one byte per 125 MHz clock with bounded skew. A physical transport needs its own framing, latency and bandwidth checks.
+Reserve one fixed 20-byte message per direction per synchronized sample on the existing byte interface. Count clock zero as the tick. The RTL reserves phases 464 through 639 inclusive after the 325-byte audio record. Trigger the grant transmitter at phase 472. Only this interval is decoded by the grant receiver. This schedule assumes one byte per 125 MHz clock with bounded skew. A physical transport needs its own framing, latency and bandwidth checks.
 
 | Byte offsets | Meaning, most significant byte first |
 | --- | --- |
@@ -44,7 +44,9 @@ Once per synchronized sample, send a fixed 20-byte message on each direction of 
 | 14–15 | Four reserved zero bits, six requests, six grant bits. Bit zero corresponds to logical block zero. |
 | 16–19 | Same CRC fold and complement as the audio codec over the first 16 bytes |
 
-Forward requests to the opposite port with the local bit added. Only the [timing leader originates a grant](INTEGRATION-INTERFACE.md#pc-connection-handoff). Its peers relay grants away from that leader. Require a current header, valid framing, matching CRC and at most one grant bit. A missing record clears received information at the next tick. This is fault detection within a trusted initialized line. A CRC cannot authenticate a malicious sender.
+In [revision U](FPGA-ENGINEERING-AUDIT.md#b32), each end starts reporting at the first tick after reset. To transmit toward A, add the local request to B’s valid request bitmap from the preceding round. If the active map declares zero neighbors on B, use an empty branch. If it declares neighbors and B has no valid message, withhold the entire message toward A this round, including any grant. Apply the mirror rule toward B. Missing evidence propagates one hop per sample. Silence cannot certify the absence of a PC. Keep the 20-byte reservation even when no message is sent.
+
+Use identical relay semantics on every unit. The wire format is unchanged. A supervisor must exclude older relays before enabling this mode because the packet cannot prove what those relays checked. Only the [timing leader originates a grant](INTEGRATION-INTERFACE.md#pc-connection-handoff). Its peers relay grants away from that leader. Require a current header, valid framing, matching CRC and at most one grant bit. A missing record clears received information at the next tick. This is fault detection within a trusted initialized line. A CRC cannot authenticate a malicious sender.
 
 At 96 kHz the two records consume 345 bytes per sample or 264.96 Mbit/s per direction before transport overhead. At 192 kHz the same records use 529.92 Mbit/s. The idle windows are part of the scheduling constraint.
 
@@ -61,7 +63,7 @@ Establish a test matrix for cable construction, reliable length, connectors, att
 
 [Two complete group controllers](../audit/flight.v) exchanged changing audio and a live gateway assignment over delayed ideal byte streams. The [sweep](../reports/audit/flight.json) checks 177 fixed delays from zero in each direction, 15 samples per delay at each of 48, 96 and 192 kHz. A result requires both remote words from the previous sample, the complete validity mask, equal buses and a unique correct gateway for the last four samples. Times below count the tick as cycle zero and observe signals after the active clock edge.
 
-| 125 MHz cycles | Earlier schedule | Revised schedule |
+| 125 MHz cycles | Earlier schedule | Revised schedule through T |
 | --- | ---: | ---: |
 | Audio first through last byte | 4–328 | 4–328 |
 | Zero-delay audio CRC accepted | 330 | 330 |
@@ -69,6 +71,8 @@ Establish a test matrix for cable construction, reliable length, connectors, att
 | Contiguous passing delay for audio | 0–22 | 0–134 |
 | Contiguous passing delay for grant | 0–67 | 0–147 |
 | Joint additional delay at 8 ns per cycle | 176 ns | 1,072 ns |
+
+On [revision U](../reports/audit/transport-U.json), the extra delay shared by both records must stay within **134 clocks**. Beyond that point a late audio byte can spoil the grant interval. If audio stays inside its own window, a separately delayed grant can still arrive up to 147 clocks late. The second sweep holds audio at 134 and varies just the grant in both directions. Count any PHY, framing and clock crossing delay against these limits.
 
 One hop still consumes one sample for aligned remote presentation. After five hops that is 104.17, 52.08 or 26.04 µs at the three rates, before local conversion and buffering. This calculation assumes an aligned tick at every unit. A whole-frame store-and-forward adapter that adds 325 byte clocks cannot meet this schedule. Budget the **sum** of adapter, framing, PHY, cable, elastic buffer, skew and receive-validation delays inside 134 clocks and leave jitter margin. Validate missing, malformed and late records with independently clocked adapters. [Group regression](../reports/audit/flight-regression.json) uses ideal transport.
 
@@ -84,7 +88,7 @@ Each member declares its twelve actual input directions. Build the return bitmap
 
 ## Record deadlines and cable direction
 
-The [timing revision sweep and admission cases](../reports/audit/transport.json) cover 140 directed segment positions across all gateway placements on lines of two through six. They repeat the 134 and 147 clock limits using the current group RTL. The [compiler](../reference_models/control.py) was exercised 1,260 times across seven transports, three rates, three direction patterns and every line length and gateway. Counts in the segment table are calculated slot occupancy, separate from simulation.
+The [timing revision sweep and admission cases](../reports/audit/transport.json) cover 140 directed segment positions across all gateway placements on lines of two through six. They measure T. The [U check](../reports/audit/transport-U.json) separates shared and independent delay above. The [compiler](../reference_models/control.py) was exercised 1,260 times across seven transports, three rates, three direction patterns and every line length and gateway. Counts in the segment table are calculated slot occupancy, separate from simulation.
 
 On each side of a cut, count the upstream inputs. If the gateway is upstream, add all the positions reserved for NETWORK returns. With six units each set to six inputs, a cut after unit two carries 12 inputs toward B and 24 toward A. If the PC is on unit one, those directions can carry 48 and 24 occupied slots including 36 returns. Move it to unit six and they carry 12 and 60. All-input and all-output masks bound the trial. Both directions always send all 72 fields, including padding for invalid positions. Main, monitoring and matrix rows consume no additional wire positions. Transporting another bus would require a slot or a new profile.
 
