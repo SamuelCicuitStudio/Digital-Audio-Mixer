@@ -473,3 +473,29 @@ bash scripts/verify.sh iverilog lease group linked
 ```
 
 The [report](../reports/audit/map-limit-Y.json) also contains a Yosys induction check. A pending change cannot increment 65,535, a staged or active map requires a nonzero lease and an application event must leave a nonzero active number with no pending change. Both revisions pass the reset check. X fails the inductive step. The simulation establishes actual reachability of both failures. See [restart and numbering](../docs/BETTY-LINK-PROTOCOL.md#renewing-a-map-at-the-generation-limit).
+
+## Architecture review on Y
+
+The [review](../docs/FPGA-ARCHITECTURE-REVIEW.md) compares two historical routes with a fresh simulation of `0175849`. Use a clean snapshot of that commit for the following functional checks. From its `fpga` folder, run the existing commands below. Use the two actual directories printed by `line.sh` in the final command.
+
+```sh
+python3 scripts/prepare.py
+bash scripts/verify_all.sh iverilog >build/y.log
+python3 audit/recheck.py reports/audit/regression-Y.json build/y.log build/recheck-Y.json
+bash audit/boot_profile.sh
+bash audit/drift.sh build/drift
+bash audit/line.sh verilator
+bash audit/line.sh iverilog 7 8
+python3 audit/line_report.py build/line.VERILATOR build/line.ICARUS build/full-line-Y.json
+```
+
+The [recheck](../reports/audit/regression-recheck-Y.json) matches all 131 named input hashes and compares result records, vector hashes and traces. The [line comparison](../reports/audit/full-line-Y.json) covers nine runs and an independent repeat of case 7. The two boot logs each reported 24,576 saved masks. `audit.clocks.trials(Path("build/drift"))` matched the `experiments` field in [clocks.json](../reports/audit/clocks.json) exactly. Only the drift fixture and its controller were rechecked against that report. This review does not refresh its pre-map synchronizer inventory.
+
+From the current `fpga` folder in a checkout with history, supply the original and T compressed endpoint exports, in that order. ISE build directories are local. Use Bash or a terminal that preserves plain UTF-8 for redirection.
+
+```sh
+python3 audit/architecture_review.py build/system.cg61mD/failures.twx.gz build/system.07par1/failures.twx.gz >build/review.json
+python3 -c 'import json, pathlib; read=lambda p: json.loads(pathlib.Path(p).read_bytes()); assert read("build/review.json")==read("reports/audit/route-endpoints-review.json")'
+```
+
+The [origin table](../reports/audit/route-endpoints-review.json) is reproducible from those specific raw exports. The script checks the archived inputs against Git, connects the MAP digest to each timing summary, verifies the endpoint export digest and compares worst slack, total slack and endpoint count. Each row contributes to one source group and one longest-wire group. Summing across both views duplicates the same failures. The compact published summaries support inspection without the large exports. No place-and-route command is involved.

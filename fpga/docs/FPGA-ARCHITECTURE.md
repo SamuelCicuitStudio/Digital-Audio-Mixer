@@ -1,6 +1,6 @@
 # Unified audio engine
 
-[Project index](../README.md) · [Decision](../../docs/decisions/ADR-003.md) · [Evidence](FPGA-VALIDATION-REPORT.md)
+[Project index](../README.md) / [Review before changing RTL](FPGA-ARCHITECTURE-REVIEW.md) · [Decision](../../docs/decisions/ADR-003.md) · [Evidence](FPGA-VALIDATION-REPORT.md)
 
 **Confirmed partition.** Each BTY-12 uses one AMD/Xilinx XC7A200T-2FBG484I. It owns the real-time sample path, DSP, routing, clock coordination, intermodule timing, network audio and fault containment. Keep it running on the last validated configuration during a controller or host outage. The [current input path](MONO-INPUTS.md) uses twelve independent mono strips. Earlier [Phase 2 measurements](PHASE-2-RESULTS.md) cover a separate linked-pair prototype. See the [validation history](FPGA-VALIDATION-REPORT.md) for current integration coverage. The diagrams show the intended partition. See [the current FPGA connections](FPGA-INTERCONNECT.md) for the missing physical adapters. [The integrated hierarchy](../reports/audit/structure-T.json) and [capability index](FPGA-VALIDATION-REPORT.md#engineering-dashboard) identify the tested subset.
 

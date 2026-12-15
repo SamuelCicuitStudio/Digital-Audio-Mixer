@@ -1,0 +1,325 @@
+{
+  "scope": "Historical core setup endpoints only. Origin and longest individual net are alternative groupings of the same paths. Never add across them. Ties use the first net. No prediction of recovered slack.",
+  "structure": {
+    "T": {
+      "commit": "8461e05",
+      "inputs_verified": 33,
+      "changed_since_previous": null,
+      "yosys_xc7": {
+        "LUT": 97573,
+        "FD": 90368,
+        "DSP48": 264,
+        "RAMB36": 24,
+        "RAMB18": 16
+      }
+    },
+    "U": {
+      "commit": "580d2b4",
+      "inputs_verified": 33,
+      "changed_since_previous": [
+        "rtl/betty_link/management/gateway.v",
+        "rtl/betty_link/management/system_group.v"
+      ],
+      "yosys_xc7": {
+        "LUT": 97667,
+        "FD": 90371,
+        "DSP48": 264,
+        "RAMB36": 24,
+        "RAMB18": 16
+      }
+    },
+    "V": {
+      "commit": "2a7e5d3",
+      "inputs_verified": 33,
+      "changed_since_previous": [
+        "rtl/top/betty_system.v"
+      ],
+      "yosys_xc7": {
+        "LUT": 97979,
+        "FD": 90380,
+        "DSP48": 264,
+        "RAMB36": 24,
+        "RAMB18": 16
+      }
+    },
+    "W": {
+      "commit": "5fafad5",
+      "inputs_verified": 33,
+      "changed_since_previous": [
+        "rtl/top/betty_system.v"
+      ],
+      "yosys_xc7": {
+        "LUT": 97902,
+        "FD": 90380,
+        "DSP48": 264,
+        "RAMB36": 24,
+        "RAMB18": 16
+      }
+    },
+    "X": {
+      "commit": "51d2077",
+      "inputs_verified": 33,
+      "changed_since_previous": [
+        "rtl/ethernet/mac_rx.v",
+        "rtl/top/betty_network.v"
+      ],
+      "yosys_xc7": {
+        "LUT": 92821,
+        "FD": 90382,
+        "DSP48": 264,
+        "RAMB36": 24,
+        "RAMB18": 16
+      }
+    },
+    "Y": {
+      "commit": "0175849",
+      "inputs_verified": 33,
+      "changed_since_previous": [
+        "rtl/betty_link/management/map_lease.v"
+      ],
+      "yosys_xc7": {
+        "LUT": 92824,
+        "FD": 90382,
+        "DSP48": 264,
+        "RAMB36": 24,
+        "RAMB18": 16
+      }
+    }
+  },
+  "baseline": {
+    "commit": "a8a760f",
+    "verified_map_inputs": 32,
+    "twx_sha256": "e73f6ec7e3e1fe56074320752e7d97476d67ae88c534203cf9c0d2f9cc5c480e",
+    "setup": {
+      "endpoints": 62904,
+      "tns_ns": -79451.159,
+      "tns_pct": 100.0,
+      "wns_ns": -3.517,
+      "worst_source": "group/map/units_0",
+      "worst_destination": "group/to_a/Mram_history30_RAMB_D1"
+    },
+    "origin": {
+      "delay_2": {
+        "endpoints": 32,
+        "tns_ns": -16.748,
+        "tns_pct": 0.021,
+        "wns_ns": -0.718,
+        "worst_source": "delay_2",
+        "worst_destination": "group/to_b/missing_28"
+      },
+      "group/lease/active": {
+        "endpoints": 13244,
+        "tns_ns": -18264.074,
+        "tns_pct": 22.988,
+        "wns_ns": -3.476,
+        "worst_source": "group/lease/active_7",
+        "worst_destination": "network/queue/Mram_audio198_RAMA"
+      },
+      "group/map/units_0": {
+        "endpoints": 5117,
+        "tns_ns": -5896.651,
+        "tns_pct": 7.422,
+        "wns_ns": -3.517,
+        "worst_source": "group/map/units_0",
+        "worst_destination": "group/to_a/Mram_history30_RAMB_D1"
+      },
+      "group/slot_id": {
+        "endpoints": 103,
+        "tns_ns": -50.448,
+        "tns_pct": 0.063,
+        "wns_ns": -2.141,
+        "worst_source": "group/slot_id_2",
+        "worst_destination": "group/to_b/Mram_history290_RAMA_D1"
+      },
+      "join_group_1": {
+        "endpoints": 26781,
+        "tns_ns": -37008.328,
+        "tns_pct": 46.58,
+        "wns_ns": -3.49,
+        "worst_source": "join_group_1",
+        "worst_destination": "network/queue/Mram_audio58_RAMA"
+      },
+      "other": {
+        "endpoints": 17627,
+        "tns_ns": -18214.91,
+        "tns_pct": 22.926,
+        "wns_ns": -3.494,
+        "worst_source": "mixer/lanes[1].strip/controls/bank",
+        "worst_destination": "mixer/lanes[1].strip/dynamics/Mmult_auto_source[23]_automatic_gain[16]_MuLt_77_OUT"
+      }
+    },
+    "longest_net": {
+      "group/owner_network_valid_AND_143_o": {
+        "endpoints": 13485,
+        "tns_ns": -21151.274,
+        "tns_pct": 26.622,
+        "wns_ns": -3.464,
+        "worst_source": "group/lease/active_7",
+        "worst_destination": "group/to_a/Mram_history85_RAMC"
+      },
+      "serve": {
+        "endpoints": 7064,
+        "tns_ns": -18447.486,
+        "tns_pct": 23.219,
+        "wns_ns": -3.49,
+        "worst_source": "join_group_1",
+        "worst_destination": "network/queue/Mram_audio58_RAMA"
+      },
+      "owner": {
+        "endpoints": 5159,
+        "tns_ns": -8687.941,
+        "tns_pct": 10.935,
+        "wns_ns": -2.96,
+        "worst_source": "join_group_1",
+        "worst_destination": "network/tx/scan_108"
+      },
+      "network/receive/_n1340_inv11": {
+        "endpoints": 2408,
+        "tns_ns": -2414.132,
+        "tns_pct": 3.039,
+        "wns_ns": -2.378,
+        "worst_source": "network/receive/pos_6",
+        "worst_destination": "network/receive/frame_2236"
+      },
+      "group/clear": {
+        "endpoints": 2961,
+        "tns_ns": -2222.22,
+        "tns_pct": 2.797,
+        "wns_ns": -1.862,
+        "worst_source": "group/lease/active_7",
+        "worst_destination": "group/election/selected_0"
+      },
+      "group/to_b/sender/_n0309_inv": {
+        "endpoints": 1979,
+        "tns_ns": -2055.41,
+        "tns_pct": 2.587,
+        "wns_ns": -2.512,
+        "worst_source": "join_group_1",
+        "worst_destination": "group/to_b/sender/shifter_1782"
+      }
+    },
+    "hold": {
+      "slack_ns": 0.0,
+      "par_errors": 0,
+      "par_score": 0
+    }
+  },
+  "T": {
+    "commit": "8461e05",
+    "verified_map_inputs": 33,
+    "twx_sha256": "48940991322eb4338d2cdb80dbbc53049dac6187bd1169bf08dbc58a3a95badf",
+    "setup": {
+      "endpoints": 62299,
+      "tns_ns": -114311.628,
+      "tns_pct": 100.0,
+      "wns_ns": -5.741,
+      "worst_source": "group/lease/active_11",
+      "worst_destination": "network/send/frame_2266"
+    },
+    "origin": {
+      "delay_2": {
+        "endpoints": 1635,
+        "tns_ns": -2914.659,
+        "tns_pct": 2.55,
+        "wns_ns": -5.728,
+        "worst_source": "delay_2",
+        "worst_destination": "tx_pcm_1407"
+      },
+      "group/lease/active": {
+        "endpoints": 15390,
+        "tns_ns": -53601.63,
+        "tns_pct": 46.891,
+        "wns_ns": -5.741,
+        "worst_source": "group/lease/active_11",
+        "worst_destination": "network/send/frame_2266"
+      },
+      "group/map/elected": {
+        "endpoints": 10620,
+        "tns_ns": -17242.372,
+        "tns_pct": 15.084,
+        "wns_ns": -4.407,
+        "worst_source": "group/map/elected_3",
+        "worst_destination": "group/to_a/pcm_167"
+      },
+      "group/map/units_0": {
+        "endpoints": 230,
+        "tns_ns": -192.859,
+        "tns_pct": 0.169,
+        "wns_ns": -2.903,
+        "worst_source": "group/map/units_0",
+        "worst_destination": "group/to_b/pcm_1587"
+      },
+      "group/slot_id": {
+        "endpoints": 10857,
+        "tns_ns": -13100.528,
+        "tns_pct": 11.46,
+        "wns_ns": -4.557,
+        "worst_source": "group/slot_id_1",
+        "worst_destination": "group/to_a/sender/crc_18"
+      },
+      "other": {
+        "endpoints": 23567,
+        "tns_ns": -27259.58,
+        "tns_pct": 23.847,
+        "wns_ns": -5.25,
+        "worst_source": "network/receive/pos_3",
+        "worst_destination": "network/receive/frame_344"
+      }
+    },
+    "longest_net": {
+      "group/previous[15]_active[15]_not_equal_7_o": {
+        "endpoints": 11331,
+        "tns_ns": -46330.924,
+        "tns_pct": 40.53,
+        "wns_ns": -5.741,
+        "worst_source": "group/lease/active_11",
+        "worst_destination": "network/send/frame_2266"
+      },
+      "group/elected[15]_uid[15]_equal_9_o": {
+        "endpoints": 8895,
+        "tns_ns": -13691.322,
+        "tns_pct": 11.977,
+        "wns_ns": -4.277,
+        "worst_source": "group/map/elected_3",
+        "worst_destination": "group/to_a/pcm_1550"
+      },
+      "group/active_link3": {
+        "endpoints": 3854,
+        "tns_ns": -7130.474,
+        "tns_pct": 6.238,
+        "wns_ns": -2.127,
+        "worst_source": "group/lease/active_3",
+        "worst_destination": "group/to_a/missing_28"
+      },
+      "group/active_link": {
+        "endpoints": 5083,
+        "tns_ns": -6451.432,
+        "tns_pct": 5.644,
+        "wns_ns": -4.557,
+        "worst_source": "group/slot_id_1",
+        "worst_destination": "group/to_a/sender/crc_18"
+      },
+      "delay<2>": {
+        "endpoints": 1603,
+        "tns_ns": -2900.963,
+        "tns_pct": 2.538,
+        "wns_ns": -5.728,
+        "worst_source": "delay_2",
+        "worst_destination": "tx_pcm_1407"
+      },
+      "mixer/_n1894_inv": {
+        "endpoints": 3044,
+        "tns_ns": -2811.942,
+        "tns_pct": 2.46,
+        "wns_ns": -3.51,
+        "worst_source": "mixer/phase_1",
+        "worst_destination": "mixer/presence_92"
+      }
+    },
+    "hold": {
+      "slack_ns": -0.214,
+      "par_errors": 15,
+      "par_score": 1184
+    }
+  }
+}

@@ -12,9 +12,13 @@
 
 [See the controls and limits for each input](docs/FEATURES.md). [Listen to an actual Verilog routing simulation](docs/HEAR-THE-MIXER.md) and reproduce it on a PC.
 
-**Vivado is optional.** The two Vivado directories reserve space for a future port. Every command below works without it.
+**Native Windows build** · [Vivado 2025.2 project and checkpoints](projects/vivado/README.md) · [Clock constraints](constraints/vivado/README.md). The integrated baseline uses the 31 Verilog sources from revision Y, 12 mono strips, eight EQ bands per input and the 125 MHz core target. Build outputs stay under `fpga/build/vivado/`.
 
-## Run without the GUI
+## Keep the ISE reference available
+
+The original ISE VM, project and UCF remain a separate fallback. The commands below describe that flow. Vivado runs independently of the guest.
+
+### Run without the GUI
 
 On the Python host, from the repository root, use Python 3.10+ with NumPy and SciPy. The tested versions are listed in the [report](docs/FPGA-VALIDATION-REPORT.md).
 
@@ -110,4 +114,4 @@ For the original Phase 0 exercise, open [betty.xise](projects/ise/betty.xise) in
 | Communication and storage | [Interfaces](docs/FPGA-INTERFACES.md) · [BETTY-Link](docs/BETTY-LINK-PROTOCOL.md) · [Memory](docs/MEMORY-ARCHITECTURE.md) |
 | Verification | [Test plan](docs/FPGA-TEST-PLAN.md) · [Results](docs/FPGA-VALIDATION-REPORT.md) · [Hardware prerequisites](docs/HARDWARE-REQUIREMENTS.md) |
 
-Reusable RTL is Verilog-2001. Place vendor-specific wrappers under `rtl/platform/xilinx7`. Use UCF in the active flow. Vivado is optional. Follow the [repository licence guide](../LICENSE) for RTL, tooling and documentation.
+Reusable RTL is Verilog-2001. Place vendor-specific wrappers under `rtl/platform/xilinx7`. Use XDC for Vivado and retain UCF for ISE. Follow the [repository licence guide](../LICENSE) for RTL, tooling and documentation.

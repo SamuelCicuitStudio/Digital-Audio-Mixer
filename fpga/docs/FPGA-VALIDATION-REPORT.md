@@ -4,6 +4,10 @@
 
 ## Engineering dashboard
 
+[Architecture review before new RTL](FPGA-ARCHITECTURE-REVIEW.md) links the two historical routes to their source revisions. The fresh [Y replay](../reports/audit/regression-recheck-Y.json) matched 34 benches and 11 traces. The [six-box repeat](../reports/audit/full-line-Y.json) matched X at three rates.
+
+**Windows migration complete.** The [Vivado flow](../projects/vivado/README.md) placed the unchanged Y design. Estimated core setup slack was −1.520 ns. Routing reported congestion and did not produce a completed route. Physical timing, external delays, pin assignment and board qualification remain open.
+
 **Hardware selection is on hold.** Revision T completed routing and failed its 125 MHz core constraint. Revision U changes USB ownership. Revision V holds back old recording samples after a grant. Revision W inhibits new audio on an invalid FLEX state. Revision X rejects NETWORK playback packets that span a permission change. Revision Y reserves zero for an inactive LINK map. U through Y have simulation and independent Yosys results. ISE implementation is pending for these revisions. The [routing retry](../audit/README.md#restart-after-map) reused the verified placement of T. Specifications and capacity calculations are provisional. [Acceptance gates](FPGA-DEVELOPMENT-ROADMAP.md) · [Concern register](FPGA-ENGINEERING-AUDIT.md) · [Machine-readable coverage](../reports/audit/dashboard.json)
 
 | Measure | Observed result | Source and boundary |

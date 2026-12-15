@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MIT
+# Run in fpga/ with yosys -s audit/rx_control_ram.ys
+# mac_rx writes only if running && !blocked && valid && offset < 256.
+# management = queued is the valid qualifier for head. Exclude the stronger
+# hazard running && !blocked && management using a reset base and induction.
+read_verilog rtl/core/crc32_byte.v rtl/ethernet/mac_rx.v
+hierarchy -top mac_rx -chparam N 72
+proc
+flatten
+memory_map
+opt_clean
+# Reset on the first edge establishes the invariant for the next cycle.
+sat -seq 2 -set-at 1 rst 1 -set-at 2 running 1 -set-at 2 blocked 0 -prove-skip 1 -prove management 0 -verify
+# Every valid predecessor has at least one of these three properties.
+sat -seq 2 -set-at 1 running 0 -set-at 2 running 1 -set-at 2 blocked 0 -prove-skip 1 -prove management 0 -verify
+sat -seq 2 -set-at 1 blocked 1 -set-at 2 running 1 -set-at 2 blocked 0 -prove-skip 1 -prove management 0 -verify
+sat -seq 2 -set-at 1 management 0 -set-at 2 running 1 -set-at 2 blocked 0 -prove-skip 1 -prove management 0 -verify
+# With arbitrary initial state, the solver must be able to find the hazard.
+sat -seq 2 -set-at 2 running 1 -set-at 2 blocked 0 -prove-skip 1 -prove management 0 -falsify -show running,blocked,management,rst,valid

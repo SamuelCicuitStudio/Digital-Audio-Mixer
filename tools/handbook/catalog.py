@@ -58,6 +58,9 @@ TITLES = {
     "mechanical/mixer-fit.step": "Populated mixer assembly",
     "mechanical/ucs-case-study.step": "Enclosure study",
     "mechanical/panel-study.dxf": "Panel study",
+    "fpga/docs/FPGA-ARCHITECTURE-REVIEW.md": "Review before changing RTL",
+    "fpga/docs/FPGA-CLOCK-MEMORY-REVIEW.md": "Clock and memory budgets",
+    "fpga/docs/FPGA-BOUNDARY-REVIEW.md": "Audio and control contracts",
     "fpga/docs/FPGA-INTERCONNECT.md": "System wiring and signals",
     "fpga/docs/FPGA-INTERFACES.md": "Audio and computer interfaces",
     "fpga/docs/INTEGRATION-INTERFACE.md": "Control and register map",
@@ -70,7 +73,7 @@ TITLES = {
     "fpga/docs/FPGA-ENGINEERING-AUDIT.md": "Engineering audit",
     "fpga/docs/FPGA-CONCERNS-TRACKER.md": "Concerns tracker",
     "fpga/docs/FPGA-DEVELOPMENT-ROADMAP.md": "FPGA roadmap and exit tests",
-    "fpga/projects/vivado/README.md": "Vivado import study",
+    "fpga/projects/vivado/README.md": "Vivado build and checkpoints",
     "fpga/reports/audio_quality/BETTY-routing.wav": "Routing demonstration",
     "fpga/reports/audio_quality/digital-ab.wav": "Digital A/B comparison",
     "tools/handbook/README.md": "Maintaining this handbook",
@@ -96,6 +99,7 @@ SIGNAL_PATHS = {
         "Live processing and AUX taps",
     ],
     "FPGA & DSP": [
+        "Clock ownership today",
         "Local mix and dry capture",
         "Eight EQ bands on one input",
         "Dynamics and channel sends",
@@ -119,6 +123,7 @@ SIGNAL_PATHS = {
         "Receiving NETWORK traffic",
         "NETWORK playback during a handoff",
         "Transmitting NETWORK traffic",
+        "Staged computer capture",
     ],
     "Linked mixers": [
         "The PC on BETTY 02",
@@ -133,11 +138,14 @@ SIGNAL_PATHS = {
         "Checking a live preset change",
         "Two mixers feeding each other",
         "Confirming a group change",
+        "From a LINK change to the Ethernet transmitter",
+        "Separating routing decisions from audio transfers",
     ],
     "Control & power": [
         "Wi-Fi to FPGA controls",
         "Applying a control change",
         "Supervisor commands and status",
+        "Restoring the operator's patch",
         "Supervision and inhibit",
         "FLEX switching and phantom power",
         "Headphone level control",
@@ -300,6 +308,11 @@ CHAPTERS = [
         "check",
         "Separate measured results, open concerns and the evidence needed for hardware.",
         {
+            "Architecture review": [
+                "fpga/docs/FPGA-ARCHITECTURE-REVIEW.md",
+                "fpga/docs/FPGA-CLOCK-MEMORY-REVIEW.md",
+                "fpga/docs/FPGA-BOUNDARY-REVIEW.md",
+            ],
             "Current review": [
                 "fpga/docs/FPGA-VALIDATION-REPORT.md",
                 "fpga/docs/FPGA-CONCERNS-TRACKER.md",
@@ -350,7 +363,7 @@ CHAPTERS = [
             "Implementation": ["fpga/reports/implementation/*.json"],
             "Audio quality": ["fpga/reports/audio_quality/*.json"],
             "Baseline and timing": audit_files(
-                "baseline-", "legacy-timing", "latency", "route-endpoints", "timing-T"
+                "baseline-", "legacy-timing", "latency", "route-endpoints", "timing-T", "vivado-"
             ),
             "Board and clocks": audit_files(
                 "board", "port-map", "clocks", "fifo-proof", "mig-catalog", "restart"
