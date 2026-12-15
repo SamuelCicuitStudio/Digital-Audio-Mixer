@@ -27,23 +27,56 @@ A live sound engineer should be able to carry one compact box, patch an event, c
 
 ## 3. Architectural concept
 
+### One BETTY on stage
+
+**Product concept** · A FLEX socket has one role at a time. The house mix always has a separate pair of outputs.
+
 ```mermaid
-flowchart LR
-  IO["12 FLEX sockets"] -->|Input| A["Protected analog input and ADC"]
-  A --> F["XC7A200T audio engine and timing"]
-  F --> D["DAC and line drivers"]
-  D -->|Output| IO
-  D --> O["Fixed MAIN L and MAIN R"]
-  F --> H["Main L/R to PHONES and LEVEL"]
-  F <--> U["External USB 2.0 HS UAC2 controller"]
-  U <-->|Local only| P["USB host"]
-  F <--> L["LINK A / B to adjacent units"]
-  F <-->|Audio and timing| Q["Traffic classification"]
-  Q <--> N["NETWORK 1 Gb/s"]
-  N <--> V["PC with BETTY Virtual Soundcard and browser"]
-  Q <-->|Management| C["Controller"]
-  C <-->|Validated commands and meters| F
-  C <--> W["Wi-Fi browser control only"]
+---
+config:
+  flowchart:
+    curve: step
+---
+flowchart TB
+    A["FLEX inputs<br/>Mic or line"] --> B["Input protection<br/>Preamp and ADC"]
+    B --> C["FPGA<br/>Mix and route"]
+    C --> D["DAC and line drivers"]
+    D --> E["FLEX outputs<br/>Wired AUX"]
+    D --> F["Main L/R<br/>PA and PHONES"]
+```
+
+### Three ways to connect
+
+**Product concept** · USB carries local audio on the serving unit. NETWORK carries group audio. Rear LINK ports join adjacent mixers.
+
+```mermaid
+---
+config:
+  flowchart:
+    curve: step
+---
+flowchart TB
+    A["Local USB host"] <--> B["USB 2.0 HS<br/>UAC2 controller"]
+    C["PC soundcard"] <--> D["Gigabit NETWORK<br/>Audio and timing"]
+    B <--> E["FPGA audio engine"]
+    D <--> E
+    E <--> F["LINK A and B<br/>Adjacent mixers"]
+```
+
+### Who controls the mixer
+
+**Product concept** · The controller checks changes before sending them to the FPGA. The return path carries meter readings and status.
+
+```mermaid
+---
+config:
+  flowchart:
+    curve: step
+---
+flowchart TB
+    A["PC browser<br/>Management"] <--> C["Control service<br/>Validate settings"]
+    B["Phone browser<br/>Wi-Fi hotspot"] <--> C
+    C <--> D["FPGA<br/>Settings and meters"]
 ```
 
 ### Analog acquisition

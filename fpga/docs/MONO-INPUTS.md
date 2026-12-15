@@ -23,20 +23,43 @@ The sketch computes an ideal frequency response. It does not communicate with ha
 
 ## What runs in the FPGA
 
+### Eight EQ bands on one input
+
+**Current RTL** · Each mono channel has its own filter state. Low cut and high cut are additional to the eight bell slots.
+
 ```mermaid
-flowchart LR
-  A[Mono ADC] --> T[Trim and polarity]
-  T --> D[DC block]
-  D --> H[Low cut]
-  H --> B[Eight bell slots]
-  B --> L[High cut]
-  L --> G[Independent dynamics]
-  L --> S[De-esser detector]
-  S --> G
-  G --> F[Mono fader and pan]
-  F --> M[Main L and R]
-  F --> X[AUX sends]
+---
+config:
+  flowchart:
+    curve: step
+---
+flowchart TB
+    A["Mono ADC sample"] --> B["Trim and polarity"]
+    B --> C["DC block and low cut"]
+    C --> D["Eight bell slots"]
+    D --> E["High cut"]
 ```
+
+### Dynamics and channel sends
+
+**Current RTL** · Each input has its own detector. The routing coefficients apply fader level, pan and individual AUX sends.
+
+```mermaid
+---
+config:
+  flowchart:
+    curve: step
+---
+flowchart TB
+    A["Post-filter sample"] --> B["Audio path"]
+    A --> C["De-esser detector"]
+    B --> D["Independent dynamics"]
+    C --> D
+    D --> E["Fader and pan<br/>Main L/R"]
+    D --> F["AUX send gains"]
+```
+
+### Independent channel state
 
 Each input has its own coefficients, delay states, de-esser detector, envelope, gain table, RMS window, limiter, gain readback and bypass. The parameterized strip runs with `MONO=1`. The second detector inputs are tied to zero and the second output datapath is removed. A transient on the neighbouring socket cannot control this channel's compressor. The historical paired mode is outside the system build. Panning and stereo sends use separate coefficients in the routing graph.
 

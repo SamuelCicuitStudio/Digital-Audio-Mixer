@@ -9,6 +9,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 VERSION = "mermaid@11.12.0"
+ROUTER = (HERE / "js/orthogonal.js").read_text(encoding="utf8")
 SETTINGS = {
     "startOnLoad": False,
     "theme": "base",
@@ -17,7 +18,14 @@ SETTINGS = {
     "deterministicIDSeed": "betty",
     "htmlLabels": False,
     "fontFamily": "Arial, sans-serif",
-    "flowchart": {"htmlLabels": False, "curve": "linear", "useMaxWidth": False},
+    "flowchart": {
+        "htmlLabels": False,
+        "curve": "step",
+        "useMaxWidth": False,
+        "padding": 10,
+        "rankSpacing": 42,
+        "nodeSpacing": 24,
+    },
     "themeVariables": {
         "background": "#ffffff",
         "primaryColor": "#e4f5f2",
@@ -33,7 +41,7 @@ SETTINGS = {
 
 def key(code):
     return hashlib.sha256(
-        (VERSION + json.dumps(SETTINGS, sort_keys=True) + code).encode()
+        (VERSION + ROUTER + json.dumps(SETTINGS, sort_keys=True) + code).encode()
     ).hexdigest()
 
 
@@ -81,6 +89,7 @@ def render(blocks, previous):
                 )
                 if "<svg" not in svg or "Syntax error in text" in svg:
                     raise ValueError(code)
+                svg = page.evaluate(ROUTER, svg)
                 data = base64.b64encode(svg.encode()).decode()
                 results[k] = {
                     "data": data,

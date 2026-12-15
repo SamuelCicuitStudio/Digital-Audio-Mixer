@@ -8,6 +8,10 @@ Open `DOCUMENTATION.html` in a local checkout. Press **Ctrl K** or **/** to sear
 
 **Current engineering phase** · [FPGA workspace](../fpga/README.md) · [System specification](../fpga/docs/FPGA-ARCHITECTURE.md) · [Validation report](../fpga/docs/FPGA-VALIDATION-REPORT.md)
 
+## Find a signal or connector
+
+Start with the [signal path index](architecture/SYSTEM.md#follow-a-signal). In the [offline Architecture view](../DOCUMENTATION.html#/architecture), choose a topic and a drawing. Select the drawing to enlarge it, or **Read section** for the detailed guide. Use **View in architecture** under a diagram to return to that same view.
+
 ## Read from the system down
 
 1. **Start with a show.** Review [operating modes and cabling](architecture/PRODUCT-CONCEPT.md), [current diagrams](architecture/visuals/README.md) and the [offline patch planner](architecture/patch-planner.html). Try [the operator console](../control-ui/README.md) and check [feature status](../control-ui/FEATURES.md).

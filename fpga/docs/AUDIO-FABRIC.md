@@ -4,15 +4,39 @@
 
 A **port** is a physical connector, a **stream** is a time-indexed source or intermediate value, a **bus** is an accumulation destination and a **host channel** is one entry in a published computer profile. Six units provide 72 selectable FLEX positions and twelve fixed Main outputs. The proposed 192 internal stream IDs are a sizing exercise. The selected design keeps Main L and Main R dedicated on every box.
 
+## Admitting a routing job
+
+**Design target** · A schedule selects the source and gain. A valid sample provides the audio value.
+
 ```mermaid
-flowchart LR
-  I["Local ADC, LINK, USB, NETWORK, test tone"] --> S["Sample bank and validity"]
-  S --> R["Scheduled reads with gain"]
-  R --> M["Wide bus accumulators"]
-  M --> D["Insert, bypass and return"]
-  D --> T["New taps and buses"]
-  T --> O["DAC, LINK, USB, NETWORK, monitor, effects"]
-  C["Validated inactive route bank"] -->|Commit by epoch and sample| R
+---
+config:
+  flowchart:
+    curve: step
+---
+flowchart TB
+    A["ADC, LINK, USB,<br/>NETWORK or tone"] --> B["Sample bank<br/>and validity"]
+    C["Inactive route bank"] --> D["Commit at epoch<br/>and sample"]
+    B --> E["Scheduled read and gain"]
+    D --> E
+    E --> F["Wide bus accumulator"]
+```
+
+## From sums to destinations
+
+**Design target** · These destinations describe the fabric design target. The integrated mixer has a smaller set of routes.
+
+```mermaid
+---
+config:
+  flowchart:
+    curve: step
+---
+flowchart TB
+    A["Wide bus sums"] --> B["Insert, bypass and return"]
+    B --> C["Taps and buses"]
+    C --> D["Local DAC, monitor<br/>and effects"]
+    C --> E["LINK, USB<br/>and NETWORK"]
 ```
 
 The [Phase 3 implementation](PHASE-3-RESULTS.md) uses a single frame store with explicit presence bits, sorted jobs, 64 working buses and double-buffered schedules. The following requirements also cover later system integration.

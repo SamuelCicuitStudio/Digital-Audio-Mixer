@@ -6,15 +6,23 @@
 
 Use the 64-bit accumulator for further mixing studies. Retain per-stage convergent rounding, saturation and overflow reporting. Preserve the biquad rounding remainder across accepted samples and qualify every coefficient set before loading it. The [test circuit](../rtl/top/betty_foundations.v) carries one independent stream. It establishes arithmetic behaviour, a sample schedule and a routed cost for a representative configuration.
 
+### Arithmetic test pipeline
+
+**Phase 1 study** · This earlier single-stream fixture also computes a parallel 64-bit dot product from the input. The output latency below belongs to this fixture.
+
 ```mermaid
-flowchart LR
-    X["PCM24, sample n"] --> G["Signed gain and ramp"]
-    X --> M["Parallel 64-bit dot product"]
-    G --> F["8-tap FIR, Q5.27"]
-    F --> B["Biquad with fraction saving"]
-    B --> P["Round, saturate and flag PCM24"]
-    P --> V["Peak and RMS window"]
-    P --> Y["Sample n, 25 clocks later"]
+---
+config:
+  flowchart:
+    curve: step
+---
+flowchart TB
+    A["PCM24 at sample n"] --> B["Signed gain and ramp"]
+    B --> C["8-tap FIR in Q5.27"]
+    C --> D["Biquad with fraction saving"]
+    D --> E["Round, saturate and flag"]
+    E --> F["Peak and RMS<br/>window"]
+    E --> G["PCM24 sample n<br/>25 clocks later"]
 ```
 
 ### Transaction contract

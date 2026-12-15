@@ -77,6 +77,78 @@ TITLES = {
     "LICENSE": "Project licensing",
 }
 
+# Each view is anchored to a heading in the original engineering guide.
+SIGNAL_PATHS = {
+    "System overview": [
+        "One BETTY on stage",
+        "Three ways to connect",
+        "Who controls the mixer",
+        "The real-time audio path",
+        "How hosts reach the sample banks",
+        "Controllers and audio interfaces",
+    ],
+    "Stage audio": [
+        "The analog signal chain",
+        "FLEX in input mode",
+        "FLEX in output mode",
+        "Main and headphones",
+        "Six independent stage mixes",
+        "Live processing and AUX taps",
+    ],
+    "FPGA & DSP": [
+        "Local mix and dry capture",
+        "Eight EQ bands on one input",
+        "Dynamics and channel sends",
+        "Source loading at each tick",
+        "Publishing an output frame",
+        "Admitting a routing job",
+        "From sums to destinations",
+        "Channel filters and dynamics",
+        "Faders and output processing",
+        "Arithmetic test pipeline",
+    ],
+    "PC audio": [
+        "Recording before EQ",
+        "Recording a six-piece band",
+        "Direct monitor path",
+        "Round trip through a plug-in",
+        "USB audio from connector to FPGA",
+        "Front NETWORK to FPGA",
+        "From Ethernet bytes to copper",
+        "RGMII transmit and receive",
+        "Receiving NETWORK traffic",
+        "Transmitting NETWORK traffic",
+    ],
+    "Linked mixers": [
+        "The PC on BETTY 02",
+        "Rear LINK A and LINK B",
+        "LINK and the sample clock",
+        "Acquiring a common clock",
+        "When the reference disappears",
+        "Selecting the NETWORK capture",
+        "Group and host sources",
+        "Routing computer playback",
+    ],
+    "Control & power": [
+        "Wi-Fi to FPGA controls",
+        "Applying a control change",
+        "Supervisor commands and status",
+        "Supervision and inhibit",
+        "FLEX switching and phantom power",
+        "Headphone level control",
+        "USB data and service",
+        "USB clock distribution",
+        "Charging and policy",
+        "USB-C power negotiation",
+    ],
+}
+
+
+# Group successive measurements of a subsystem together across revisions.
+def audit_files(*stems):
+    return [f"fpga/reports/audit/{stem}*" for stem in stems]
+
+
 CHAPTERS = [
     (
         "project",
@@ -272,7 +344,49 @@ CHAPTERS = [
         {
             "Implementation": ["fpga/reports/implementation/*.json"],
             "Audio quality": ["fpga/reports/audio_quality/*.json"],
-            "Audit data": ["fpga/reports/audit/*.json", "fpga/reports/audit/*.txt"],
+            "Baseline and timing": audit_files(
+                "baseline-", "legacy-timing", "latency", "route-endpoints"
+            ),
+            "Board and clocks": audit_files(
+                "board", "port-map", "clocks", "fifo-proof", "mig-catalog", "restart"
+            ),
+            "Channels and mix buses": audit_files(
+                "eq-",
+                "flex-proof",
+                "line-dsp",
+                "main-",
+                "meters",
+                "round-sat",
+                "spectrum-tap",
+            ),
+            "PC and transport": audit_files(
+                "daw-sends",
+                "host-model",
+                "live-recording",
+                "local-duplex",
+                "network",
+                "receiver",
+                "transport",
+                "usb",
+            ),
+            "Linked mixers and scenes": audit_files(
+                "full-line", "group-main", "roster", "scene-commit", "standalone"
+            ),
+            "Monitoring and fault tests": audit_files(
+                "diagnostic", "flight", "idle-scan", "soak"
+            ),
+            "Synthesis and resource use": audit_files(
+                "guarded-structure", "map-", "structure-", "synthesis-", "xst-"
+            ),
+            "Regression and review": audit_files(
+                "changes-",
+                "dashboard",
+                "history",
+                "portability",
+                "quality",
+                "regression-",
+                "repairs",
+            ),
         },
     ),
 ]

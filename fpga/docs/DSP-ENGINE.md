@@ -2,19 +2,40 @@
 
 [Architecture](FPGA-ARCHITECTURE.md) · [Arithmetic](FIXED-POINT-STRATEGY.md) · [Fabric](AUDIO-FABRIC.md) · [Roadmap](FPGA-DEVELOPMENT-ROADMAP.md)
 
-The library processes streams identified by a schedule. The channel count comes from the admitted profile. The [verified foundations](PHASE-1-RESULTS.md) cover signed gain, ramp, bypass, rounding, saturation, 48/64-bit accumulation, FIR, biquad, peak and RMS. The [mono strip](MONO-INPUTS.md) gives each input its own filters and dynamics. The earlier [paired strip](PHASE-2-RESULTS.md) remains a test fixture. The following channel graph is the integration plan.
+The library processes streams identified by a schedule. The channel count comes from the admitted profile. The [verified foundations](PHASE-1-RESULTS.md) cover signed gain, ramp, bypass, rounding, saturation, 48/64-bit accumulation, FIR, biquad, peak and RMS. The [mono strip](MONO-INPUTS.md) gives each input its own filters and dynamics. The earlier [paired strip](PHASE-2-RESULTS.md) remains a test fixture. The two diagrams below show the integration plan.
+
+## Channel filters and dynamics
+
+**Processing plan** · The two taps let an engineer compare the input before and after equalization.
 
 ```mermaid
-flowchart LR
-  R["Raw tap"] --> T["Trim, polarity and DC reject"]
-  T --> E["Pre-EQ tap and filter cascade"]
-  E --> P["Post-EQ and sidechain taps"]
-  P --> D["Gate, expander, compressor and limiter"]
-  D --> F["Pre-fader tap and PFL"]
-  F --> G["Fader, DCA, mute and pan"]
-  G --> H["Post-fader tap, AFL and sends"]
-  H --> B["Group, AUX, matrix and Main buses"]
-  B --> O["Output DSP, fader, protection and meter"]
+---
+config:
+  flowchart:
+    curve: step
+---
+flowchart TB
+    A["Raw tap"] --> B["Trim, polarity and DC rejection"]
+    B --> C["Pre-EQ tap and filter cascade"]
+    C --> D["Post-EQ and sidechain taps"]
+    D --> E["Gate, expander,<br/>compressor and limiter"]
+```
+
+## Faders and output processing
+
+**Processing plan** · The control software can group independent mono channels. The output chain below is the intended processing order.
+
+```mermaid
+---
+config:
+  flowchart:
+    curve: step
+---
+flowchart TB
+    A["Pre-fader tap and PFL"] --> B["Fader, DCA control,<br/>mute and pan"]
+    B --> C["Post-fader tap, AFL and sends"]
+    C --> D["Group, AUX, matrix and Main buses"]
+    D --> E["Output DSP, fader,<br/>protection and meter"]
 ```
 
 ## Allocation options

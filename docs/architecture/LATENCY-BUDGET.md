@@ -95,17 +95,40 @@ The [timing revision replay](../../fpga/reports/audit/latency-T.json) repeated a
 
 There are two paths to the stage monitor. A local AUX can play the input through BETTY's EQ and dynamics while the DAW records [separate dry tracks](../../fpga/docs/FPGA-INTERFACES.md#recording-dry-tracks-during-a-live-mix). A plug-in insert adds the entire trip through the computer to the sound that reaches the performer. The local 250 µs target does not describe this trip.
 
+### Direct monitor path
+
+**Monitor choice** · The musician hears BETTY’s local AUX while the computer records.
+
 ```mermaid
-flowchart LR
-    IN[Mic and ADC] --> CH[BETTY channel]
-    CH --> AUX[Wired AUX output]
-    IN --> SEND[USB or NETWORK capture]
-    SEND --> PC[Host input buffer]
-    PC --> FX[DAW and plug-in]
-    FX --> OUT[Host output buffer]
-    OUT --> RET[Scheduled playback to BETTY]
-    RET --> AUX
+---
+config:
+  flowchart:
+    curve: step
+---
+flowchart TB
+    A["Mic and ADC"] --> B["BETTY channel"]
+    B --> C["Wired AUX output"]
 ```
+
+### Round trip through a plug-in
+
+**Monitor choice** · Both host buffers and the plug-in contribute to delay. Admit the return only to the mixes that need it.
+
+```mermaid
+---
+config:
+  flowchart:
+    curve: step
+---
+flowchart TB
+    A["ADC capture<br/>USB or NETWORK"] --> B["Host input buffer"]
+    B --> C["DAW and plug-in"]
+    C --> D["Host output buffer"]
+    D --> E["Scheduled BETTY playback"]
+    E --> F["Assigned AUX output"]
+```
+
+### Choosing a monitor path
 
 | What the performer needs | Mix on BETTY | Return from the computer |
 | --- | --- | --- |

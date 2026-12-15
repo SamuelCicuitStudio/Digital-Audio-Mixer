@@ -8,7 +8,7 @@ function load(id) {
   tag.remove();
   return value;
 }
-const { chapters, apps } = load("catalog"),
+const { chapters, apps, topics } = load("catalog"),
   pages = load("pages"),
   diagrams = load("diagrams"),
   assets = load("assets");
@@ -61,7 +61,9 @@ const desk = window.matchMedia("(min-width: 961px)"),
   body = document.body;
 function get(k, fallback, session = false) {
   try {
-    return JSON.parse((session ? sessionStorage : localStorage).getItem("betty-book-" + k)) ?? fallback;
+    return (
+      JSON.parse((session ? sessionStorage : localStorage).getItem("betty-book-" + k)) ?? fallback
+    );
   } catch {
     return fallback;
   }
@@ -109,7 +111,7 @@ const link = (p = "", a = "") => "#/" + p + (a ? "#" + encodeURIComponent(a) : "
 const title = (p) =>
   pages[p]?.title ||
   chapters.find((c) => c.id === p)?.title ||
-  { tools: "Interactive tools", saved: "Bookmarks" }[p] ||
+  { tools: "Interactive tools", saved: "Bookmarks", architecture: "Architecture" }[p] ||
   "Overview";
 const badge = (p) =>
   ({ doc: "Guide", html: "Tool", wav: "Audio", json: "JSON", txt: "Text" })[pages[p].kind] ||
@@ -126,10 +128,28 @@ function nav() {
     prev = node.scrollTop;
   const active = chapterMap[current]?.id || current;
   const expanded = all("details[open]", node).map((e) => e.dataset.id);
+  const subsections = (chapter) =>
+    chapter.sections
+      .map(([name, list], i) => {
+        const links = list
+          .map(
+            (p) =>
+              `<a href="${link(p)}" ${p === current ? 'aria-current="page"' : ""}>${esc(title(p))}</a>`,
+          )
+          .join("");
+        if (chapter.paths.length < 15) return `<b>${esc(name)}</b>${links}`;
+        const id = chapter.id + "-" + i;
+        const open = list.includes(current) || expanded.includes(id);
+        return `<details class="subgroup" data-id="${id}" ${open ? "open" : ""}>
+      <summary>${icon("right")}<span>${esc(name)}</span><small>${list.length}</small></summary>
+      ${links}</details>`;
+      })
+      .join("");
   const navItem = (key, name, symbol, extra = "") =>
     `<a class="navLink" href="${link(key)}" ${key === current ? 'aria-current="page"' : ""}>${icon(symbol)}${name}${extra}</a>`;
   node.innerHTML =
     navItem("", "Overview", "home") +
+    navItem("architecture", "Architecture", "patch") +
     navItem("tools", "Interactive tools", "tools") +
     navItem("saved", "Bookmarks", "bookmark", `<small>${saved.size}</small>`) +
     '<div class="eyebrow">Chapters</div>' +
@@ -139,7 +159,7 @@ function nav() {
           c,
         ) => `<details class="navGroup" data-id="${c.id}" ${active === c.id || expanded.includes(c.id) ? "open" : ""}>
  <summary class="navLink ${active === c.id ? "selected" : ""}">${icon(c.icon)}${esc(c.title)}${icon("right")}</summary>
- <div class="branch"><a href="${link(c.id)}" ${c.id === current ? 'aria-current="page"' : ""}>Chapter overview</a>${c.sections.map(([name, list]) => `<b>${esc(name)}</b>${list.map((p) => `<a href="${link(p)}" ${p === current ? 'aria-current="page"' : ""}>${esc(title(p))}</a>`).join("")}`).join("")}</div></details>`,
+ <div class="branch"><a href="${link(c.id)}" ${c.id === current ? 'aria-current="page"' : ""}>Chapter overview</a>${subsections(c)}</div></details>`,
       )
       .join("");
   node.scrollTop = prev;
@@ -150,7 +170,9 @@ function nav() {
       selected.getBoundingClientRect().top < node.getBoundingClientRect().top)
   )
     node.scrollTop +=
-      selected.getBoundingClientRect().top - node.getBoundingClientRect().top - node.clientHeight / 3;
+      selected.getBoundingClientRect().top -
+      node.getBoundingClientRect().top -
+      node.clientHeight / 3;
 }
 function tools(list) {
   return (
@@ -178,6 +200,68 @@ const views = [
   ["Rear", "rear"],
   ["Inside", "top"],
 ];
+// The architecture browser links back to the same diagrams used in the guides.
+const byName = new Map();
+for (const [path, item] of Object.entries(pages))
+  for (const view of item.figures || []) byName.set(view.name, { ...view, path });
+const paths = Object.entries(topics).map(([name, headings]) => ({
+  name,
+  views: headings.map((h) => byName.get(h)),
+}));
+const figures = paths.flatMap((g) => g.views);
+function architecture() {
+  const view = figures.find((v) => v.anchor === currentAnchor) || figures[0];
+  const group = paths.find((g) => g.views.includes(view));
+  const route = (v) => link("architecture", v.anchor);
+  const pos = figures.indexOf(view);
+  const page = (delta, name, symbol) => {
+    const other = figures[pos + delta];
+    return other
+      ? `<a href="${route(other)}" aria-label="${name}" title="${esc(other.name)}">${icon(symbol)}</a>`
+      : `<span aria-hidden="true">${icon(symbol)}</span>`;
+  };
+  const tabs = paths
+    .map(
+      (g) =>
+        `<a href="${route(g.views[0])}" ${g === group ? 'aria-current="true"' : ""}>${esc(g.name)}</a>`,
+    )
+    .join("");
+  const links = group.views
+    .map(
+      (v, i) =>
+        `<a href="${route(v)}" ${v === view ? 'aria-current="page"' : ""}><span>${String(i + 1).padStart(2, "0")}</span>${esc(v.name)}</a>`,
+    )
+    .join("");
+  const options = (list, active, dest) =>
+    list
+      .map(
+        (v) =>
+          `<option value="${route(dest(v))}" ${v === active ? "selected" : ""}>${esc(v.name)}</option>`,
+      )
+      .join("");
+  return `<div class="archTop"><h1>System architecture</h1>
+  <a href="${link("docs/architecture/SYSTEM.md")}">System guide ${icon("arrow")}</a></div>
+  <nav class="pathTabs" aria-label="Diagram groups">${tabs}</nav>
+  <div class="archPickers">
+    <select aria-label="Diagram group" id="choosePath">${options(paths, group, (g) => g.views[0])}</select>
+    <select aria-label="Diagram" id="chooseView">${options(group.views, view, (v) => v)}</select>
+  </div>
+  <div class="archGrid">
+    <nav class="pathList" aria-label="${esc(group.name)} diagrams">${links}</nav>
+    <section class="pathPanel">
+      <header><div><div class="kicker">${esc(view.scope)}</div>
+      <h2>${esc(view.name)}</h2></div>
+      <div class="pathPager">${page(-1, "Previous diagram", "back")}<small>${pos + 1} / ${figures.length}</small>${page(1, "Next diagram", "arrow")}
+      <button id="expandPath" aria-label="Enlarge diagram" title="Enlarge diagram">${icon("expand")}</button></div></header>
+      <p>${esc(view.note)}</p>
+      <div class="pathDrawing"><img id="pathImage" role="button" tabindex="0" title="Enlarge diagram" alt="${esc(view.name)}"
+        src="data:image/svg+xml;base64,${diagrams[view.key].data}">
+
+      </div>
+      <footer><span>${esc(title(view.path))}</span><a id="readPath" href="${link(view.path, view.anchor)}">Read section ${icon("arrow")}</a></footer>
+    </section>
+  </div>`;
+}
 function overview() {
   return `<section class="hero">
  <div><div class="kicker"><span></span> BTY-12 &nbsp; / &nbsp; DIGITAL AUDIO MIXER</div>
@@ -188,6 +272,7 @@ function overview() {
  <div class="gallery"><button id="photo" aria-label="Enlarge enclosure view"><img id="case" alt="BETTY BTY-12 enclosure"><span>${icon("expand")}</span></button>
  <div class="segments">${views.map(([v], i) => `<button data-view="${i}">${v}</button>`).join("")}</div></div>
  </section>
+ <a href="#/architecture" class="archLink"><span class="symbol">${icon("patch")}</span><div><strong>Explore the architecture</strong><small>Follow a signal from its connector to the mix and back out.</small></div><span>${figures.length} diagrams ${icon("arrow")}</span></a>
  <div class="sectionHead"><h2>Interactive tools</h2><a href="#/tools">All tools ${icon("arrow")}</a></div>
  ${tools(apps.slice(0, 3))}
  <div class="sectionHead"><h2>Browse by chapter</h2><small>${order.filter((p) => pages[p].kind === "doc").length} documents · ${Object.keys(diagrams).length} diagrams</small></div>
@@ -267,8 +352,16 @@ function folds(p) {
     code.prepend(button);
   }
   for (const img of all("img", article)) {
-    if (img.dataset.diagram) img.src = "data:image/svg+xml;base64," + diagrams[img.dataset.diagram].data;
-    else if (assets[img.getAttribute("src")]) img.src = assets[img.getAttribute("src")];
+    if (img.dataset.diagram) {
+      img.src = "data:image/svg+xml;base64," + diagrams[img.dataset.diagram].data;
+      const frame = img.closest("figure");
+      frame.className = "signalFigure";
+      const open = document.createElement("button");
+      open.className = "viewLarger";
+      open.innerHTML = icon("expand") + " Enlarge";
+      open.onclick = () => enlarge(img);
+      frame.querySelector("figcaption").append(open);
+    } else if (assets[img.getAttribute("src")]) img.src = assets[img.getAttribute("src")];
     if (!img.closest("a")) {
       img.tabIndex = 0;
       img.setAttribute("role", "button");
@@ -325,7 +418,9 @@ function assetPage(p, item) {
     content = `<div class="fileCard">${icon("cube")}<div><strong>${esc(p.split("/").pop())}</strong><p>Open this file with a ${ext.toUpperCase()} viewer or CAD application.</p></div></div>`;
   return (
     `<div class="assetTop"><div><div class="kicker">${esc(chapterMap[p].title)} / ${badge(p)}</div><h1>${esc(item.title)}</h1></div>${tool ? '<button id="maximize" data-action="focus" title="Expand workspace" aria-label="Expand workspace">' + icon("expand") + "</button>" : ""}${tab}</div>` +
-    (tool ? "" : `<small class="filePath">${esc(p)} · ${(item.size / 1024).toFixed(1)} KB</small>`) +
+    (tool
+      ? ""
+      : `<small class="filePath">${esc(p)} · ${(item.size / 1024).toFixed(1)} KB</small>`) +
     content +
     pager(p)
   );
@@ -376,7 +471,8 @@ function render() {
   const main = $("main");
   main.className = entry?.kind === "doc" ? "reader" : entry ? "asset" : "";
   if (entry) {
-    main.innerHTML = entry.kind === "doc" ? documentPage(current, entry) : assetPage(current, entry);
+    main.innerHTML =
+      entry.kind === "doc" ? documentPage(current, entry) : assetPage(current, entry);
     if (entry.kind === "doc") folds(current);
     if ($("jump"))
       $("jump").onchange = (e) => {
@@ -387,9 +483,21 @@ function render() {
           else location.hash = link(current, id);
         }
       };
-    set("recent", [current, ...get("recent", []).filter((p) => p !== current && pages[p])].slice(0, 6));
+    set(
+      "recent",
+      [current, ...get("recent", []).filter((p) => p !== current && pages[p])].slice(0, 6),
+    );
   } else if (c) main.innerHTML = chapter(c);
-  else if (current === "tools")
+  else if (current === "architecture") {
+    main.className = "architecture";
+    main.innerHTML = architecture();
+    for (const id of ["choosePath", "chooseView"]) {
+      $(id).onchange = (e) => {
+        location.hash = e.target.value;
+      };
+    }
+    $("expandPath").onclick = () => enlarge($("pathImage"));
+  } else if (current === "tools")
     main.innerHTML =
       heading(
         "Workspace",
@@ -414,10 +522,15 @@ function render() {
         "Look for the topic in search or use the chapter list.",
       ) + homeLink("", "Return to overview");
   const state = currentStates.get(locationKey()) || get("position:" + locationKey(), null, true);
-  if (state?.open?.length === sections().length) sections().forEach((d, i) => (d.open = state.open[i]));
+  if (state?.open?.length === sections().length)
+    sections().forEach((d, i) => (d.open = state.open[i]));
   const target = currentAnchor && $("article")?.querySelector("#" + CSS.escape(currentAnchor));
   if (target) {
-    for (let parent = target.closest("details"); parent; parent = parent.parentElement.closest("details"))
+    for (
+      let parent = target.closest("details");
+      parent;
+      parent = parent.parentElement.closest("details")
+    )
       parent.open = true;
   }
   syncToggle();
@@ -465,7 +578,9 @@ function searchIndex() {
       label = normalize(title(p)),
       file = normalize(p),
       meta = normalize(sectionNames[p] + " " + chapterMap[p].title);
-    const blocks = item.body?.split(/(?=<h[2-6] id=")/) || [item.intro || item.raw?.toString() || ""];
+    const blocks = item.body?.split(/(?=<h[2-6] id=")/) || [
+      item.intro || item.raw?.toString() || "",
+    ];
     entries.push({
       p,
       label,
@@ -514,7 +629,11 @@ function find() {
       for (const block of blocks) {
         if (
           !terms.every(
-            (w) => block.content.includes(w) || label.includes(w) || file.includes(w) || meta.includes(w),
+            (w) =>
+              block.content.includes(w) ||
+              label.includes(w) ||
+              file.includes(w) ||
+              meta.includes(w),
           )
         )
           continue;
@@ -593,7 +712,8 @@ function scale(factor) {
   const cx = (box.scrollLeft + box.clientWidth / 2) / Math.max(1, box.scrollWidth),
     cy = (box.scrollTop + box.clientHeight / 2) / Math.max(1, box.scrollHeight);
   img.style.width =
-    Math.min(box.clientWidth, (box.clientHeight * img.naturalWidth) / (img.naturalHeight || 1)) * zoom +
+    Math.min(box.clientWidth, (box.clientHeight * img.naturalWidth) / (img.naturalHeight || 1)) *
+      zoom +
     "px";
   $("reset").textContent = zoom === 1 ? "Fit" : Math.round(100 * zoom) + "%";
   box.scrollLeft = cx * box.scrollWidth - box.clientWidth / 2;
@@ -698,7 +818,11 @@ document.addEventListener("keydown", (e) => {
     $("prefs").hidden = true;
     $("settings").setAttribute("aria-expanded", false);
   }
-  if ($("search").open && ["ArrowDown", "ArrowUp", "Enter"].includes(e.key) && e.target === $("query")) {
+  if (
+    $("search").open &&
+    ["ArrowDown", "ArrowUp", "Enter"].includes(e.key) &&
+    e.target === $("query")
+  ) {
     e.preventDefault();
     const hits = all("#results a");
     if (!hits.length) return;
@@ -758,7 +882,8 @@ document.addEventListener("click", (e) => {
   }
   if (button?.dataset.view) changeView(+button.dataset.view);
   if (button?.id === "photo") enlarge($("case"));
-  if (button?.classList.contains("copy")) copy(button.parentElement.querySelector("code").textContent);
+  if (button?.classList.contains("copy"))
+    copy(button.parentElement.querySelector("code").textContent);
   if (el.matches("img[role=button]")) enlarge(el);
   if (button?.id === "maximize") {
     const full = body.classList.toggle("focus");

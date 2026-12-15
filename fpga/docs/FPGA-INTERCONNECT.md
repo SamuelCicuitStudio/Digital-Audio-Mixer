@@ -39,29 +39,70 @@ These are the parts to draw and evaluate on the first prototype. The labels belo
 
 ## Whole mixer
 
+The three overview drawings use green for audio, blue for controllers and amber for the independent inhibit. The cable diagrams below use a separate key for implementation status.
+
+### The analog signal chain
+
+**Prototype proposal** · Each converter bank serves the same twelve assignable positions. The two Main outputs have dedicated DAC slots.
+
 ```mermaid
+---
+config:
+  flowchart:
+    curve: step
+---
 flowchart TB
-    sockets["12 FLEX sockets<br/>XLR or TRS"] <--> afe["Analog front end ×12<br/>Input or output"]
-    afe <-->|Analog audio| conv["2 × CS5308P ADC<br/>2 × CS4308P DAC"]
-    conv <-->|TDM| fpga["Artix-7 XC7A200T<br/>Mixer and routing"]
-    conv --> main["Main L/R and PHONES"]
-    lan["NETWORK · PC audio<br/>1 × DP83867IRRGZR"] <-->|RGMII| fpga
-    link["LINK A and B · Mixers<br/>2 × DP83867IRRGZR"] <-->|2 × RGMII| fpga
-    fpga <-->|Local TDM and control| stm["STM32H7S3L8H6<br/>Supervisor"]
-    stm <-->|USB 2.0 HS| usb["USB-C<br/>Local PC"]
-    stm <-->|SDIO| wifi["ESP32-C5-WROOM-1U<br/>Browser and app"]
-    stm <-->|Gain, relays and readback| afe
-    safety["Independent inhibit<br/>Power and faults"] --> afe
-    safety --> main
+    A["12 FLEX sockets<br/>XLR or TRS"] <--> B["Analog front end ×12<br/>One direction per socket"]
+    B <--> C["2 × CS5308P ADC<br/>2 × CS4308P DAC"]
+    C <--> D["TDM to FPGA<br/>Mixer and routing"]
+    C --> E["Main L/R<br/>and PHONES"]
+    classDef audio fill:#d6f7ec,stroke:#08765c,color:#073e32
+    class B,C,D,E audio
+```
+
+### Supervision and inhibit
+
+**Prototype proposal** · The STM32 requests changes. The independent inhibit can mute the output stages when power or control is unreliable.
+
+```mermaid
+---
+config:
+  flowchart:
+    curve: step
+---
+flowchart TB
+    A["STM32 supervisor<br/>Gain and relays"] <--> B["FLEX switching<br/>and readback"]
+    C["Inhibit<br/>Power and faults"] --> B
+    C --> D["Main and PHONES<br/>Output mute"]
     classDef audio fill:#d6f7ec,stroke:#08765c,color:#073e32
     classDef cpu fill:#e0eaff,stroke:#3453ab,color:#102759
     classDef guard fill:#fff1cf,stroke:#ad6604,color:#633807
-    class afe,conv,fpga,main audio
-    class stm,wifi cpu
-    class safety guard
+    class B,D audio
+    class A cpu
+    class C guard
 ```
 
-This first drawing groups **audio** in green, **controllers** in blue and the **independent inhibit** in amber. It shows the proposed system. The detailed interface diagrams below distinguish existing logic from parts still to build.
+### Controllers and audio interfaces
+
+**Prototype proposal** · Each NETWORK and LINK port has its own DP83867IRRGZR PHY. The STM32 handles USB and supervision. The ESP32 serves the web interface.
+
+```mermaid
+---
+config:
+  flowchart:
+    curve: step
+---
+flowchart TB
+    A["NETWORK<br/>One PHY"] <--> C["XC7A200T FPGA<br/>Three RGMII adapters"]
+    B["LINK A and B<br/>Two PHYs"] <--> C
+    C <-->|Local TDM and control| D["STM32H7S3L8H6"]
+    D <--> E["USB-C<br/>USB 2.0 HS device"]
+    D <--> F["SDIO to ESP32-C5<br/>Wi-Fi hotspot"]
+    classDef audio fill:#d6f7ec,stroke:#08765c,color:#073e32
+    classDef cpu fill:#e0eaff,stroke:#3453ab,color:#102759
+    class C audio
+    class D,F cpu
+```
 
 | Example | Signal path | Result |
 | --- | --- | --- |
@@ -76,23 +117,56 @@ This first drawing groups **audio** in green, **controllers** in blue and the **
 
 Repeat this cell for all twelve [NCJ6FA-H sockets](../../docs/architecture/PRODUCT-CONCEPT.md#cables-for-the-ncj6fa-h). Each socket accepts one plug in one direction. The operator default uses 01–08 as inputs and 09–12 as outputs. Any of the 4,096 direction masks is possible in the digital model. A physical role change also needs a safe analog switching circuit.
 
+### FLEX in input mode
+
+**Prototype proposal** · Select either the XLR or the 6.35 mm jack. Phantom power is available only on the compatible microphone path.
+
 ```mermaid
+---
+config:
+  flowchart:
+    curve: step
+---
 flowchart TB
-    x["XLR contacts"] <--> k["Contact selection and isolation<br/>Break before make"]
-    j["6.35 mm TRS contacts"] <--> k
-    k -->|Input only| inamp["Mic preamp or line receiver"]
-    inamp --> adc["ADC channel n"]
-    dac["DAC channel n"] --> outamp["Muted balanced line driver"]
-    outamp -->|Output only| k
-    p["Protected P48 switch<br/>Mic XLR only"] --> x
-    ctrl["Local drivers and interlocks"] --> p
-    ctrl --> k
-    ctrl --> outamp
-    stm["STM32"] <-->|Serial commands and readback| ctrl
-    stm -->|Gain command| inamp
+    A["XLR contacts<br/>Microphone or line"] --> C["Contact selection<br/>and isolation"]
+    B["6.35 mm TRS<br/>Line input"] --> C
+    C --> D["Mic preamp or line receiver"]
+    D --> E["ADC channel n"]
 ```
 
-The paths through the contact selector are mutually exclusive. The drawing represents functions. A relay implementation may need several poles and driver outputs per socket. Both balanced conductors must follow the selected path. The shield and chassis treatment needs its own review.
+### FLEX in output mode
+
+**Prototype proposal** · The output driver stays muted while the selector changes direction. The input circuit must be isolated.
+
+```mermaid
+---
+config:
+  flowchart:
+    curve: step
+---
+flowchart TB
+    A["DAC channel n"] --> B["Muted balanced line driver"]
+    B --> C["Break-before-make selector"]
+    C --> D["Selected XLR or TRS contacts"]
+```
+
+### FLEX switching and phantom power
+
+**Prototype proposal** · The supervisor also sets preamp gain. Driver readback lets it check the contact state before releasing mute.
+
+```mermaid
+---
+config:
+  flowchart:
+    curve: step
+---
+flowchart TB
+    A["STM32"] <-->|Commands and readback| B["Local drivers and interlocks"]
+    B --> C["Role selector<br/>and driver mute"]
+    B --> D["Protected P48 switch<br/>Mic XLR only"]
+```
+
+The paths through the contact selector are mutually exclusive. The drawings show the switching functions. A relay implementation may need several poles and driver outputs per socket. Both balanced conductors must follow the selected path. The shield and chassis treatment needs its own review.
 
 ### Front-end control signals
 
@@ -121,15 +195,39 @@ The paths through the contact selector are mutually exclusive. The drawing repre
 
 ## Main, AUX, PHONES and LEVEL
 
+### Main and headphones
+
+**Prototype proposal** · The LEVEL knob changes headphone volume. It leaves the fixed Main XLR level alone.
+
 ```mermaid
-flowchart LR
-    pair["DAC slots 13 and 14<br/>Main L/R"] --> split["Buffered stereo feed"]
-    split --> line["Balanced drivers<br/>Two fixed XLRs"]
-    split --> hp["Stereo headphone amp<br/>Ganged gain and mute"]
-    hp --> jack["PHONES<br/>6.35 mm TRS"]
-    pot["LEVEL knob<br/>10 kΩ pot"] -->|HP_LEVEL_ADC| stm["STM32 ADC<br/>Filter and ramp"]
-    stm -->|HP_GAIN| hp
+---
+config:
+  flowchart:
+    curve: step
+---
+flowchart TB
+    A["Main L/R<br/>DAC slots 13 and 14"] --> B["Buffered stereo feed"]
+    B --> C["Balanced drivers<br/>Two fixed XLRs"]
+    B --> D["Headphone amplifier<br/>Ganged gain and mute"]
+    D --> E["PHONES<br/>6.35 mm TRS"]
 ```
+
+### Headphone level control
+
+**Prototype proposal** · The controller filters the knob reading and ramps the gain of both headphone channels together.
+
+```mermaid
+---
+config:
+  flowchart:
+    curve: step
+---
+flowchart TB
+    A["LEVEL<br/>10 kΩ pot"] -->|HP_LEVEL_ADC| B["STM32 ADC<br/>Filter and ramp"]
+    B -->|HP_GAIN| C["Stereo headphone amplifier"]
+```
+
+### Output levels and signal names
 
 - **Main.** `MAIN_L+/−` and `MAIN_R+/−` are balanced analog outputs on the two fixed [NC3MAH sockets](../../mechanical/PACKAGING.md#panel-selections). Use a hardware `MAIN_MUTE` and a verified PA assignment. The group target is one Main L/R. Present RTL still computes a pair per box. Never assume all PA drivers should open when connecting a chain.
 - **PHONES.** Feed a dedicated stereo amplifier from buffered Main L/R. Its output uses tip for left, ring for right and sleeve for the headphone return. `HP_MUTE` defaults asserted. Check `HP_FAULT` if the amplifier provides it. This output never carries a separate AUX or solo mix.
@@ -140,18 +238,42 @@ flowchart LR
 
 Set FLEX 01–06 to inputs and FLEX 07–12 to six balanced line outputs. Assign a **separate mono AUX bus** to each output. Each musician can hear a different mix of all six inputs. Using two outputs per listener allows three stereo feeds instead. Main L/R has its own two XLRs. PHONES follows Main. The engineer changes levels from the control app. The FPGA carries the live samples.
 
+### Six independent stage mixes
+
+**Example patch** · This example assigns six inputs and six outputs. The fixed Main pair is additional.
+
 ```mermaid
+---
+config:
+  flowchart:
+    curve: step
+---
 flowchart TB
-    in1["FLEX 01–06<br/>Six sources"] --> adc["ADCs and FPGA<br/>Six local inputs"]
-    adc -->|Local sends| stage["AUX 1–6<br/>Six mixes"]
-    adc -->|House mix| pa["Main L/R<br/>PA and PHONES"]
-    adc -->|Raw copies| usb["STM32 USB audio<br/>Six raw tracks"]
-    usb --> pc["Recording PC<br/>Track monitoring off"]
-    pc -.->|Optional cues or effects| ret["USB playback<br/>Explicit return routes"]
-    ret -.-> stage
-    ret -.-> pa
-    stage --> out["FLEX 07–12<br/>Wedges or wired packs"]
+    A["FLEX 01–06<br/>Six sources"] --> B["ADC and FPGA<br/>Local mixing"]
+    B --> C["AUX 1–6<br/>Six mixes"]
+    B --> D["House mix<br/>Main L/R and PHONES"]
+    C --> E["FLEX 07–12<br/>Wired monitors"]
 ```
+
+### Recording a six-piece band
+
+**Example patch** · Turn off DAW track monitoring for the local mix. Add a cue or a wet effect only where the musician or the audience needs it.
+
+```mermaid
+---
+config:
+  flowchart:
+    curve: step
+---
+flowchart TB
+    A["Six pre-strip inputs"] --> B["STM32 USB audio<br/>Six raw tracks"]
+    B --> C["Recording PC"]
+    C -.-> D["Optional USB playback<br/>Assign each return"]
+    D -.-> E["Selected AUXes"]
+    D -.-> F["Optional Main L/R"]
+```
+
+### Soundcheck and recording setup
 
 **At soundcheck.** Select AUX 1 for the singer and raise the vocal and keys sends. Switch to AUX 2 for the drummer and raise the bass and click. Use independent pre-fader sends so a house fader move leaves those levels alone. Physical preamp changes still affect every copy. Use powered monitors or suitable headphone amplifiers on the line outputs. Keep click out of Main.
 
@@ -194,35 +316,82 @@ Converter capacity must cover **12 ADC channels and 14 DAC channels** across all
 
 ## Where each cable goes
 
-**The front NETWORK port has an Ethernet MAC in the FPGA. The two rear LINK ports have their own BETTY protocol.** All three use RJ45 sockets in the enclosure design. Only NETWORK is for a computer or LAN switch.
+**The front NETWORK port has an Ethernet MAC in the FPGA. The two rear LINK ports have their own BETTY protocol.** All three use RJ45 sockets in the enclosure design. Only NETWORK is for a computer or LAN switch. For local computer audio, follow the [USB-C path](#usb-audio-from-connector-to-fpga).
 
 The MAC builds and checks Ethernet frames. A PHY is the chip that sends and receives the electrical signals on the cable. The current FPGA stops at a byte interface. Connecting an Ethernet PHY still requires an FPGA adapter for the PHY signals and clocks.
 
 In the cable and controller diagrams, solid green boxes show logic in [revision T](../reports/implementation/S028T-regression.json). Dashed amber boxes mark missing interfaces. Grey boxes show equipment or connections outside the FPGA. Arrows show data flow, independent of physical pin count.
 
+### Front NETWORK to FPGA
+
+**Interface study** · The front jack serves the PC or a network switch. The adapter must cross the PHY clock boundary.
+
 ```mermaid
-flowchart LR
-    pc["Front NETWORK<br/>PC or switch"] <--> phy["U_NET · DP83867IRRGZR<br/>NE8FBH-M-Gb"]
-    phy <--> na["PHY interface<br/>and clock crossing"]
-    na <-->|Ethernet bytes| net["betty_network<br/>MAC and UDP audio"]
-    prev["Rear LINK A<br/>Previous box B"] <--> pa["U_LA · DP83867IRRGZR<br/>NE8FDH-M-Gb"]
-    pa <--> la["LINK A framing<br/>and RGMII"]
-    next["Rear LINK B<br/>Next box A"] <--> pb["U_LB · DP83867IRRGZR<br/>NE8FDH-M-Gb"]
-    pb <--> lb["LINK B framing<br/>and RGMII"]
-    la <-->|A records| grp["system_group<br/>BETTY-Link and grant"]
-    lb <-->|B records| grp
-    usb["Front USB-C<br/>PC"] <--> dev["STM32H7S3L8H6<br/>USB HS device"]
-    dev <-->|Local TDM| u["audio_bridge<br/>controller"]
-    sup["Same STM32<br/>Supervisor"] <--> bridge["Controller<br/>bus adapter"]
-    bridge <-->|Management| net
-    bridge <-->|Settings| reg["Registers<br/>and status"]
+---
+config:
+  flowchart:
+    curve: step
+---
+flowchart TB
+    A["Front NETWORK<br/>PC or switch"] <--> B["NE8FBH-M-Gb and U_NET<br/>DP83867IRRGZR"]
+    B <--> C["RGMII and clock crossing"]
+    C <-->|Ethernet bytes| D["betty_network<br/>MAC and UDP audio"]
     classDef core fill:#d6f7ec,stroke:#08765c,color:#073e32,stroke-width:2px
     classDef gap fill:#fff1cf,stroke:#ad6604,color:#633807,stroke-dasharray:5 3,stroke-width:2px
     classDef ext fill:#e8eef5,stroke:#68798e,color:#182636
-    class net,grp,u,reg core
-    class na,la,lb,bridge gap
-    class pc,phy,prev,next,pa,pb,usb,dev,sup ext
+    class D core
+    class C gap
+    class A,B ext
 ```
+
+### Rear LINK A and LINK B
+
+**Interface study** · The two rear NE8FDH-M-Gb jacks face adjacent BETTY units. Each needs its own PHY and framing adapter.
+
+```mermaid
+---
+config:
+  flowchart:
+    curve: step
+---
+flowchart TB
+    A["Previous box B<br/>to rear LINK A"] <--> C["U_LA<br/>DP83867IRRGZR"]
+    B["Next box A<br/>to rear LINK B"] <--> D["U_LB<br/>DP83867IRRGZR"]
+    C <--> E["A framing<br/>and RGMII"]
+    D <--> F["B framing<br/>and RGMII"]
+    E <--> G["system_group<br/>BETTY-Link and grant"]
+    F <--> G
+    classDef core fill:#d6f7ec,stroke:#08765c,color:#073e32,stroke-width:2px
+    classDef gap fill:#fff1cf,stroke:#ad6604,color:#633807,stroke-dasharray:5 3,stroke-width:2px
+    classDef ext fill:#e8eef5,stroke:#68798e,color:#182636
+    class G core
+    class E,F gap
+    class A,B,C,D ext
+```
+
+### Supervisor commands and status
+
+**Interface study** · The same STM32 handles the front USB peripheral. Its control traffic needs a bus adapter separate from the serial audio lines.
+
+```mermaid
+---
+config:
+  flowchart:
+    curve: step
+---
+flowchart TB
+    A["STM32 supervisor"] <--> B["Controller bus adapter"]
+    B <--> C["betty_network<br/>Management queue"]
+    B <--> D["FPGA registers<br/>Settings and status"]
+    classDef core fill:#d6f7ec,stroke:#08765c,color:#073e32,stroke-width:2px
+    classDef gap fill:#fff1cf,stroke:#ad6604,color:#633807,stroke-dasharray:5 3,stroke-width:2px
+    classDef ext fill:#e8eef5,stroke:#68798e,color:#182636
+    class C,D core
+    class B gap
+    class A ext
+```
+
+### Prototype interface responsibilities
 
 One STM32H7S3L8H6 handles both USB and supervision in this proposal. The FPGA only sees local audio, management bytes and register transactions. NETWORK audio goes straight to the FPGA without passing through the MCU. No Wi-Fi or web server is implemented here.
 
@@ -236,25 +405,48 @@ See the [twelve-channel simulation](FPGA-INTERFACES.md#local-usb-admission) for 
 
 **Prototype choice for NETWORK** · [TI DP83867IRRGZR](https://www.ti.com/lit/ds/symlink/dp83867ir.pdf#page=5), 48-pin RGZ VQFN. Use the existing FPGA Ethernet MAC. The PHY converts the short digital PCB bus to four bidirectional copper pairs. There is one MAC on this PHY. The STM32 can process management packets forwarded by the FPGA. Its own [10/100 Ethernet MAC](https://www.st.com/resource/en/datasheet/stm32h7s3l8.pdf#page=75) stays unused.
 
+### From Ethernet bytes to copper
+
+**Interface study** · NETWORK carries traffic in both directions. Four differential MDI pairs connect the PHY to the transformer jack.
+
 ```mermaid
+---
+config:
+  flowchart:
+    curve: step
+---
 flowchart TB
-    mac["FPGA · betty_network<br/>8-bit TX and RX streams"]
-    io["FPGA · RGMII adapter to build<br/>DDR pins and receive FIFO"]
-    phy["TI DP83867IRRGZR<br/>Gigabit copper PHY"]
-    jack["Neutrik NE8FBH-M-Gb<br/>Transformers inside the jack"]
-    pc["PC or Gigabit LAN switch"]
-    mac <-->|One byte per clock| io
-    io -->|TXD 0–3 · TX_CTRL · GTX_CLK| phy
-    phy -->|RXD 0–3 · RX_CTRL · RX_CLK| io
-    io <-->|MDC · MDIO · RESET_N · INT| phy
-    phy <-->|Four MDI pairs| jack
-    jack <-->|Front NETWORK cable| pc
+    A["betty_network<br/>8-bit TX and RX streams"] <-->|One byte per clock| B["RGMII adapter to build<br/>DDR pins and receive FIFO"]
+    B <--> C["TI DP83867IRRGZR<br/>Gigabit copper PHY"]
+    C <-->|Four MDI pairs| D["Neutrik NE8FBH-M-Gb<br/>Integrated transformers"]
+    D <--> E["PC or Gigabit switch"]
     classDef core fill:#d6f7ec,stroke:#08765c,color:#073e32,stroke-width:2px
     classDef gap fill:#fff1cf,stroke:#ad6604,color:#633807,stroke-dasharray:5 3,stroke-width:2px
     classDef ext fill:#e8eef5,stroke:#68798e,color:#182636
-    class mac core
-    class io gap
-    class phy,jack,pc ext
+    class A core
+    class B gap
+    class C,D,E ext
+```
+
+### RGMII transmit and receive
+
+**Interface study** · The two directions have separate clocks. The management signals MDC, MDIO, RESET_N and INT are listed with their directions below.
+
+```mermaid
+---
+config:
+  flowchart:
+    curve: step
+---
+flowchart TB
+    A["FPGA transmit pins"] --> B["TXD 0–3<br/>TX_CTRL<br/>GTX_CLK"]
+    B --> C["PHY transmit input"]
+    D["PHY receive output"] --> E["RXD 0–3<br/>RX_CTRL<br/>RX_CLK"]
+    E --> F["FPGA receive pins"]
+    classDef gap fill:#fff1cf,stroke:#ad6604,color:#633807,stroke-dasharray:5 3,stroke-width:2px
+    classDef ext fill:#e8eef5,stroke:#68798e,color:#182636
+    class A,F gap
+    class C,D ext
 ```
 
 ### The 16 FPGA connections to the front PHY
@@ -318,27 +510,64 @@ These figures are an estimate. [TI describes latency changes after a new link](h
 
 **Prototype choice for USB** · [STM32H7S3L8H6](https://www.st.com/en/microcontrollers-microprocessors/stm32h7s3l8.html), TFBGA225. Its [OTG_HS peripheral includes the 480 Mbit/s USB 2.0 PHY](https://www.st.com/resource/en/datasheet/stm32h7s3l8.pdf#page=74). Configure it as a device. The PC is the host. This saves an external USB PHY and ULPI bus. The planned STM32 firmware converts USB Audio Class 2.0 packets into timed audio samples and back.
 
+### USB audio from connector to FPGA
+
+**Interface study** · The STM32 handles USB packets. Two TDM8 lanes in each direction carry the twelve local slots between the controller and the FPGA.
+
 ```mermaid
+---
+config:
+  flowchart:
+    curve: step
+---
 flowchart TB
-    jack["USB-C receptacle<br/>Amphenol 12401610E4#2A"]
-    mcu["STM32H7S3L8H6 · 3.3 V I/O<br/>USB HS PHY, UAC2, DMA and SAI"]
-    pd["TPS25751DREFR<br/>Power negotiation and switching"]
-    shift["SN74AXC4T774<br/>3.3 V and 1.8 V"]
-    clock["Common audio clock source<br/>BCLK and FS to both chips"]
-    fpga["FPGA · audio_bridge<br/>Two TDM8 lanes each way"]
-    jack <-->|D+ and D−| mcu
-    jack <-->|CC1 · CC2 · VBUS| pd
-    pd <-->|Status and policy| mcu
-    mcu <-->|Two record and two play lines| shift
-    shift <-->|Four serial data lines| fpga
-    clock -->|3.3 V clocks| mcu
-    clock -->|1.8 V clocks| fpga
+    A["USB-C receptacle<br/>Amphenol 12401610E4#2A"] <-->|D+ and D−| B["STM32H7S3L8H6<br/>HS PHY, UAC2, DMA and SAI"]
+    B <-->|2 record + 2 playback lanes| C["SN74AXC4T774<br/>3.3 V ↔ 1.8 V"]
+    C <-->|Four serial data lines| D["FPGA audio_bridge<br/>Local PCM"]
     classDef core fill:#d6f7ec,stroke:#08765c,color:#073e32,stroke-width:2px
     classDef gap fill:#fff1cf,stroke:#ad6604,color:#633807,stroke-dasharray:5 3,stroke-width:2px
     classDef ext fill:#e8eef5,stroke:#68798e,color:#182636
-    class fpga core
-    class shift,clock gap
-    class jack,mcu,pd ext
+    class D core
+    class C gap
+    class A,B ext
+```
+
+### USB clock distribution
+
+**Interface study** · BCLK and FS share a common reference. Both ends must see the correct logic level.
+
+```mermaid
+---
+config:
+  flowchart:
+    curve: step
+---
+flowchart TB
+    A["Common audio clock source<br/>BCLK and FS"] --> B["3.3 V clocks<br/>STM32 SAI"]
+    A --> C["1.8 V clocks<br/>FPGA audio_bridge"]
+    classDef core fill:#d6f7ec,stroke:#08765c,color:#073e32,stroke-width:2px
+    classDef gap fill:#fff1cf,stroke:#ad6604,color:#633807,stroke-dasharray:5 3,stroke-width:2px
+    classDef ext fill:#e8eef5,stroke:#68798e,color:#182636
+    class C core
+    class A gap
+    class B ext
+```
+
+### USB-C power negotiation
+
+**Interface study** · Keep charging policy and voltage switching separate from USB audio data.
+
+```mermaid
+---
+config:
+  flowchart:
+    curve: step
+---
+flowchart TB
+    A["USB-C receptacle"] <-->|CC1, CC2 and VBUS| B["TPS25751DREFR<br/>Negotiation and switching"]
+    B <-->|Status and policy| C["STM32 supervisor"]
+    classDef ext fill:#e8eef5,stroke:#68798e,color:#182636
+    class A,B,C ext
 ```
 
 ### USB-C receptacle to STM32
@@ -378,18 +607,27 @@ These are **six FPGA pins and eight STM32 audio pins**. Each SAI B block takes i
 
 **Recommendation for the prototype** · Use **four-bit SDIO** between the STM32H7S3L8H6 and [ESP32-C5-WROOM-1U-N16R8](https://documentation.espressif.com/esp32-c5-wroom-1_wroom-1u_datasheet_en.pdf#page=4). The [STM32 SDMMC1 peripheral](https://www.st.com/resource/en/datasheet/stm32h7s3l8.pdf#page=72) is the host. The C5 is an SDIO device running its own hotspot, HTTP server and WebSockets. It serves BETTY's web files from its own flash. Only commands, acknowledgements, state, meter samples and requested data need to cross the bus. No Linux computer is required for this split.
 
+### Wi-Fi to FPGA controls
+
+**Interface study** · A phone or tablet can send settings and read meters. The audio clock remains independent of web traffic.
+
 ```mermaid
+---
+config:
+  flowchart:
+    curve: step
+---
 flowchart TB
-    phone["Phone or tablet<br/>Browser or app"] <-->|Wi-Fi| radio["ESP32-C5-WROOM-1U<br/>Hotspot and web server"]
-    radio <-->|4-bit SDIO| stm["STM32H7S3L8H6<br/>USB and control"]
-    stm <-->|Separate control bus| bus["FPGA bus<br/>adapter to build"]
-    bus <-->|Status and settings| dsp["FPGA<br/>Mixer and meters"]
+    A["Phone or tablet<br/>Browser or app"] <-->|Wi-Fi| B["ESP32-C5-WROOM-1U<br/>Hotspot and web server"]
+    B <-->|4-bit SDIO| C["STM32H7S3L8H6<br/>USB and control"]
+    C <--> D["Separate control bus<br/>FPGA adapter to build"]
+    D <--> E["FPGA mixer<br/>Settings and meters"]
     classDef core fill:#d6f7ec,stroke:#08765c,color:#073e32,stroke-width:2px
     classDef gap fill:#fff1cf,stroke:#ad6604,color:#633807,stroke-dasharray:5 3,stroke-width:2px
     classDef ext fill:#e8eef5,stroke:#68798e,color:#182636
-    class dsp core
-    class bus gap
-    class phone,radio,stm ext
+    class E core
+    class D gap
+    class A,B,C ext
 ```
 
 ### Six SDIO signals and one reset control
@@ -430,25 +668,65 @@ SDIO carries data in one direction at a time. Commands, turnarounds, software co
 
 ## How audio moves inside one BETTY
 
+### Local mix and dry capture
+
+**Current RTL** · The raw input branch precedes channel processing. On a linked line the serving box alone can use its local USB stream.
+
 ```mermaid
+---
+config:
+  flowchart:
+    curve: step
+---
 flowchart TB
-    adc["ADC data<br/>adc_in"] --> raw["FLEX inputs<br/>and mask"]
-    raw -->|Local inputs| mix["system_mixer<br/>Mono strips and routing"]
-    raw -->|Local capture| usb["USB audio bridge"]
-    usb -->|Local playback| mix
-    raw -->|Local contribution| grp["system_group<br/>LINK A and B"]
-    raw -->|Standalone| sel["Capture mux"]
-    grp -->|Aligned group| sel
-    sel --> net["betty_network<br/>NETWORK audio"]
-    net -->|Playback| mix
-    net -->|Reserved return slots| grp
-    grp -->|Aligned slots| mix
-    mix --> out["dac_out<br/>FLEX and Main L/R"]
+    A["ADC data<br/>adc_in"] --> B["FLEX input mask<br/>and valid samples"]
+    B --> C["system_mixer<br/>Strips and routing"]
+    B --> D["Local USB<br/>capture"]
+    C --> E["dac_out<br/>FLEX and Main L/R"]
     classDef core fill:#d6f7ec,stroke:#08765c,color:#073e32,stroke-width:2px
     classDef ext fill:#e8eef5,stroke:#68798e,color:#182636
-    class raw,mix,usb,grp,sel,net core
-    class adc,out ext
+    class B,C,D core
+    class A,E ext
 ```
+
+### Selecting the NETWORK capture
+
+**Current RTL** · A single box sends its valid local slots. In a group the serving FPGA collects the aligned samples from the line.
+
+```mermaid
+---
+config:
+  flowchart:
+    curve: step
+---
+flowchart TB
+    A["Standalone<br/>Local inputs"] --> B["Capture selector"]
+    C["Linked<br/>Aligned group slots"] --> B
+    B --> D["betty_network<br/>PC recording"]
+    classDef core fill:#d6f7ec,stroke:#08765c,color:#073e32,stroke-width:2px
+    class A,B,C,D core
+```
+
+### Routing computer playback
+
+**Current RTL** · NETWORK can play locally or fill reserved LINK slots. USB playback enters the same source bank only on the authorized unit. Each send still needs an explicit route.
+
+```mermaid
+---
+config:
+  flowchart:
+    curve: step
+---
+flowchart TB
+    A["NETWORK playback"] --> B["Direct local slots"]
+    A --> C["Reserved returns<br/>via system_group"]
+    B --> D["system_mixer<br/>Source bank"]
+    C --> D
+    classDef core fill:#d6f7ec,stroke:#08765c,color:#073e32,stroke-width:2px
+    class A,B,C,D core
+```
+
+### Interfaces at the FPGA boundary
 
 One converter bridge handles both ADC and DAC data. Capture branches off before channel processing. Changing a fader or EQ does not change those recorded samples. Each box currently computes its own Main L/R. A single processed Main bus for the whole chain remains [open](PHASE-7-RESULTS.md).
 
@@ -492,15 +770,23 @@ That gives **442.368 Mbit/s toward the mixer** when both banks are sent in full.
 
 ## Example with the PC on the middle box
 
+### The PC on BETTY 02
+
+**Example patch** · The timing leader and the box serving the PC may differ. The front port can serve the full chain from the middle.
+
 ```mermaid
+---
+config:
+  flowchart:
+    curve: step
+---
 flowchart TB
-    pc["Computer"]
-    pc <-->|NETWORK · group audio| b["BETTY 02<br/>Granted gateway"]
-    pc <-->|USB · local audio only| b
-    a["BETTY 01"] <-->|LINK B to A| b
-    b <-->|LINK B to A| c["BETTY 03"]
+    A["BETTY 01<br/>Rear LINK B"] <--> C["BETTY 02<br/>Granted gateway"]
+    B["BETTY 03<br/>Rear LINK A"] <--> C
+    C <--> D["NETWORK to PC<br/>Group audio"]
+    C <--> E["USB to same PC<br/>Local audio only"]
     classDef ext fill:#e8eef5,stroke:#68798e,color:#182636
-    class pc,a,b,c ext
+    class A,B,C,D,E ext
 ```
 
 With the group running, a valid PC session and the grant active, BETTY 02 collects aligned slots from both neighbours and itself. The integrated NETWORK frame has **72 positions** for up to six units of twelve. With all three boxes set to eight inputs and four outputs, the PC can receive **24 physical inputs over NETWORK**. Over USB it gets **only the eight local inputs on BETTY 02** within a fixed 12-position capture. The other four USB capture slots are silent. USB audio stays disabled on 01 and 03.

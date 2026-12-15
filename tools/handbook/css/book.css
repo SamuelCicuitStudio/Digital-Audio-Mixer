@@ -7,7 +7,8 @@
 }
 @font-face {
   font-family: Plex;
-  src: url("control-ui/assets/fonts/ibm-plex-mono/ibm-plex-mono-latin-500-normal.woff2") format("woff2");
+  src: url("control-ui/assets/fonts/ibm-plex-mono/ibm-plex-mono-latin-500-normal.woff2")
+    format("woff2");
   font-display: swap;
 }
 * {
@@ -224,7 +225,8 @@ kbd {
   margin-left: auto;
   width: 15px;
 }
-.navGroup[open] summary svg:last-child {
+.navGroup[open] > summary svg:last-child,
+.subgroup[open] > summary svg {
   transform: rotate(90deg);
 }
 .navLink small {
@@ -264,6 +266,30 @@ kbd {
   border-left: 1px solid #40515d;
   margin: 6px 0 15px 22px;
   padding-left: 9px;
+}
+.subgroup summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 1.4;
+  padding: 9px 5px;
+  color: #b8cfde;
+  border-radius: 5px;
+}
+.subgroup summary small {
+  margin-left: auto;
+  color: #9fb4c2;
+}
+.subgroup summary:hover {
+  background: #ffffff0c;
+}
+.subgroup summary svg {
+  width: 13px;
+  flex-shrink: 0;
+}
+.subgroup a {
+  padding-left: 17px;
 }
 .branch b {
   display: block;
@@ -1573,5 +1599,409 @@ mark {
 @media print {
   #jump {
     display: none !important;
+  }
+}
+
+/* Diagram browser and inline drawings share the same embedded SVG. */
+.archLink,
+.archTop,
+.pathTabs,
+.pathPanel header,
+.pathPanel footer,
+.pathPager,
+.signalFigure figcaption,
+.viewLarger,
+.archTop a,
+.archLink > span:last-child,
+.pathPanel footer a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.archLink,
+.pathPanel,
+.signalFigure {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+}
+.archLink {
+  padding: 14px 20px;
+  margin-top: 18px;
+  gap: 15px;
+}
+.archLink:hover {
+  border-color: var(--accent);
+}
+.archLink strong,
+.archLink small {
+  display: block;
+}
+.archLink strong {
+  color: var(--ink);
+  font-size: 17px;
+}
+.archLink small {
+  color: var(--dim);
+  font-size: 14px;
+}
+.archLink > span:last-child {
+  margin-left: auto;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.archTop,
+.pathPanel header,
+.pathPanel footer,
+.signalFigure figcaption {
+  justify-content: space-between;
+}
+.archTop h1 {
+  font-size: clamp(24px, 2.4vw, 34px);
+  letter-spacing: -0.045em;
+}
+.archTop a,
+.pathPanel footer a,
+.signalFigure figcaption a {
+  font-size: 14px;
+  font-weight: 600;
+}
+.architecture {
+  padding-top: clamp(15px, 2vh, 26px);
+}
+.pathTabs {
+  margin: 5px 0 12px;
+  border-bottom: 1px solid var(--rule);
+  gap: clamp(10px, 1.85vw, 32px);
+  flex-wrap: wrap;
+}
+.pathTabs a {
+  color: var(--dim);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 0;
+  margin-bottom: -1px;
+  border-bottom: 3px solid transparent;
+}
+.pathTabs a[aria-current],
+.pathTabs a:hover {
+  color: var(--accent);
+  border-color: currentColor;
+}
+.archGrid {
+  display: grid;
+  grid-template-columns: clamp(200px, 20vw, 272px) minmax(0, 1fr);
+  gap: clamp(12px, 2vw, 32px);
+}
+.pathList {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+}
+.pathList a {
+  display: flex;
+  gap: 11px;
+  align-items: baseline;
+  padding: 11px 12px;
+  color: var(--ink);
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.42;
+}
+.pathList a span {
+  color: var(--quiet);
+  font: 12px var(--mono);
+}
+.pathList a:hover {
+  background: var(--muted);
+}
+.pathList a[aria-current] {
+  background: var(--tile);
+  color: var(--accent);
+  font-weight: 650;
+}
+.pathList a[aria-current] span {
+  color: inherit;
+}
+.pathPanel {
+  overflow: hidden;
+  min-width: 0;
+  align-self: start;
+}
+.pathPanel header {
+  padding: 12px 23px 0;
+}
+.pathPanel .kicker {
+  margin: 0;
+  color: var(--accent);
+}
+.pathPanel h2 {
+  font-size: clamp(18px, 1.7vw, 23px);
+  letter-spacing: -0.03em;
+  margin: 5px 0 0;
+}
+.pathPanel p {
+  color: var(--dim);
+  margin: 6px 23px 12px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.pathPager {
+  white-space: nowrap;
+  color: var(--quiet);
+  font: 14px var(--mono);
+  flex: none;
+}
+.pathPager a,
+.pathPager span,
+#expandPath {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+}
+.pathPager span {
+  opacity: 0.36;
+}
+.pathPager a:hover,
+.viewLarger:hover {
+  background: var(--tile);
+}
+.pathDrawing {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 10px 12px;
+  min-height: 260px;
+  background: white;
+  border-top: 1px solid var(--rule);
+}
+.pathDrawing img {
+  max-width: 100%;
+  display: block;
+  cursor: zoom-in;
+  width: auto;
+  margin: auto;
+}
+#expandPath {
+  color: var(--accent);
+  background: var(--paper);
+}
+.pathPanel footer {
+  padding: 10px 23px;
+  border-top: 1px solid var(--rule);
+  font-size: 13px;
+  color: var(--dim);
+}
+.pathPanel footer a {
+  white-space: nowrap;
+}
+.archPickers {
+  display: none;
+}
+article .signalFigure {
+  overflow: hidden;
+  margin-inline: 0;
+  background: white;
+}
+article .signalFigure img {
+  border: none;
+  border-radius: 0;
+  padding: 10px 0;
+  max-height: none;
+}
+.signalFigure figcaption {
+  padding: 5px 14px;
+  border-top: 1px solid var(--rule);
+  background: var(--paper);
+}
+.viewLarger {
+  color: var(--accent);
+  padding: 9px 8px;
+  font: 600 14px var(--font);
+}
+.archLink svg,
+.signalFigure svg,
+.architecture svg {
+  width: 17px;
+  height: 17px;
+}
+@media (min-width: 796px) and (min-height: 541px) {
+  .pathDrawing img {
+    max-height: clamp(410px, calc(100dvh - 378px), 510px);
+  }
+}
+@media (max-width: 1120px) {
+  .pathTabs {
+    gap: 15px;
+  }
+  .pathTabs a {
+    font-size: 13px;
+  }
+  .architecture {
+    padding-inline: 20px;
+  }
+}
+@media (max-width: 795px), (max-height: 540px) {
+  .archTop h1 {
+    font-size: 22px;
+  }
+  .architecture {
+    padding: 14px 16px 30px;
+  }
+  .pathList,
+  .pathTabs {
+    display: none;
+  }
+  .archGrid {
+    display: block;
+  }
+  .archPickers {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 7px;
+    margin: 10px 0;
+  }
+  .archPickers select {
+    min-width: 0;
+    width: 100%;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 7px;
+    padding: 9px 5px;
+    font: 14px var(--font);
+  }
+  .pathPanel header {
+    padding: 14px 14px 0;
+  }
+  .pathPanel p {
+    margin: 9px 14px 14px;
+    font-size: 14px;
+  }
+  .pathPanel footer {
+    padding: 10px 14px;
+  }
+  .pathDrawing {
+    min-height: 180px;
+    padding: 12px 2px;
+  }
+  #expandPath {
+    display: none;
+  }
+  .pathPager {
+    gap: 5px;
+  }
+}
+@media (max-width: 580px) {
+  .archLink {
+    padding: 12px;
+    gap: 10px;
+  }
+  .archLink > span:last-child {
+    font-size: 0;
+    gap: 0;
+  }
+  .archLink .symbol {
+    display: none;
+  }
+  .archLink strong {
+    font-size: 16px;
+  }
+  .archLink small {
+    font-size: 13px;
+  }
+  .archTop a {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .archTop h1 {
+    font-size: 20px;
+  }
+  .pathPanel header {
+    align-items: start;
+  }
+  .pathPager small {
+    display: none;
+  }
+  .pathPanel footer span {
+    overflow-wrap: anywhere;
+  }
+  .signalFigure figcaption {
+    padding-inline: 8px;
+  }
+  .signalFigure figcaption a,
+  .viewLarger {
+    font-size: 12px;
+  }
+}
+@media (max-height: 540px) and (min-width: 620px) {
+  .archTop {
+    display: none;
+  }
+  .architecture {
+    padding: 0 12px 14px;
+  }
+  .pathPanel {
+    display: grid;
+    grid-template-columns: minmax(0, 43%) minmax(0, 57%);
+    grid-template-rows: auto 1fr auto;
+  }
+  .pathPanel header {
+    align-items: start;
+    flex-wrap: wrap;
+  }
+  .pathPanel p,
+  .pathPanel header,
+  .pathPanel footer {
+    grid-column: 1;
+  }
+  .pathDrawing {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    border-top: 0;
+    border-left: 1px solid var(--rule);
+  }
+  .pathPanel footer span {
+    display: none;
+  }
+  .pathDrawing img {
+    max-height: max(410px, calc(100dvh - 128px));
+  }
+  .pathDrawing {
+    padding: 5px 2px;
+  }
+  .pathPanel header {
+    gap: 6px;
+  }
+  .pathPanel p {
+    margin: 5px 14px 10px;
+  }
+  .pathPager {
+    width: 100%;
+  }
+  #expandPath {
+    display: grid;
+    position: static;
+    margin-left: auto;
+  }
+}
+@media print {
+  .pathTabs,
+  .archPickers,
+  .pathList,
+  .pathPager,
+  #expandPath,
+  .signalFigure figcaption {
+    display: none;
+  }
+  .archGrid {
+    display: block;
+  }
+  .pathPanel,
+  .pathDrawing {
+    break-inside: avoid;
   }
 }

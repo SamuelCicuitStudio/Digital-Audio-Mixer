@@ -7,6 +7,7 @@ from html import unescape
 from pathlib import Path
 from urllib.parse import unquote
 
+from geometry import verify
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -22,18 +23,81 @@ def inventory():
     )
     links = 0
     assert "docs/briefs/" not in source
+    views = {
+        fig["anchor"] for page in pages.values() for fig in page.get("figures", [])
+    }
     for p, entry in pages.items():
         assert (ROOT / p).is_file(), p
         body = entry.get("body", "")
         assert "&lt;details&gt;" not in body
         for target in re.findall('href="#/([^"]+)"', body):
             dest, _, anchor = unquote(unescape(target)).partition("#")
+            if dest == "architecture":
+                assert not anchor or anchor in views, (p, target)
+                links += 1
+                continue
             assert dest in pages, (p, target)
             if anchor:
                 assert f'id="{anchor}"' in pages[dest].get("body", ""), (p, target)
             links += 1
     print("Checked", len(pages), "indexed paths and", links, "cross-references")
     return pages
+
+
+def check_paths(page):
+    page.click(".archLink")
+    page.wait_for_selector("#pathImage")
+    count = page.evaluate("figures.length")
+    assert count == page.evaluate("Object.keys(diagrams).length")
+    assert page.locator(".pathTabs a").count() == 6
+    page.click('[aria-label="Next diagram"]')
+    page.wait_for_function("currentAnchor===figures[1].anchor")
+    page.click('[aria-label="Previous diagram"]')
+    page.wait_for_function("currentAnchor===figures[0].anchor")
+    page.locator(".pathTabs a").nth(3).click()
+    page.wait_for_function("currentAnchor===paths[3].views[0].anchor")
+    page.click("#expandPath")
+    page.wait_for_selector("#zoom[open]")
+    page.keyboard.press("Escape")
+    page.click("#readPath")
+    page.wait_for_function("current===paths[3].views[0].path")
+    page.locator(
+        f'figure a[href="#/architecture#{page.evaluate("currentAnchor")}"]'
+    ).click()
+    page.wait_for_selector("#pathImage")
+    for width, height in ((1366, 840), (1024, 768), (844, 390), (667, 320), (390, 844)):
+        page.set_viewport_size({"width": width, "height": height})
+        issues = page.evaluate("""async () => {
+          const issues=[];
+          for(const fig of figures){
+            history.replaceState(null,"",link("architecture",fig.anchor));
+            render();
+            const img=$("pathImage");
+            await img.decode();
+            const r=img.getBoundingClientRect();
+            const fontSize=16*r.width/img.naturalWidth;
+            if (img.alt!==fig.name || !img.src.endsWith(diagrams[fig.key].data) ||
+                $("readPath").getAttribute("href")!==link(fig.path,fig.anchor))
+                issues.push([fig.name,"wrong source"]);
+            if (fontSize<13 || r.left<0 || r.right>innerWidth+1 ||
+                document.documentElement.scrollWidth>innerWidth+1 ||
+                r.width>img.parentElement.clientWidth+1)
+                issues.push([fig.name,innerWidth,"bounds or font",fontSize]);
+          }
+          return issues;
+        }""")
+        assert not issues, issues
+    page.select_option("#choosePath", index=0)
+    page.wait_for_function("currentAnchor===figures[0].anchor")
+    page.select_option("#chooseView", index=1)
+    page.wait_for_function("currentAnchor===figures[1].anchor")
+    page.click("#pathImage")
+    page.wait_for_selector("#zoom[open]")
+    page.keyboard.press("Escape")
+    page.set_viewport_size({"width": 1366, "height": 840})
+    print(
+        f"PASS {count} diagrams in five layouts, two-way navigation, zoom and mobile selectors"
+    )
 
 
 def exercise(browser, entries):
@@ -64,6 +128,16 @@ def exercise(browser, entries):
     for i in range(4):
         page.click(f'[data-view="{i}"]')
         page.locator("#case").evaluate("el => el.decode()")
+    check_paths(page)
+    visit("data")
+    topic = page.locator('#nav .navGroup[data-id="data"] .subgroup').last
+    topic.locator("summary").click()
+    report = topic.locator("a").first
+    target = report.get_attribute("href")[2:]
+    report.click()
+    page.wait_for_function("dest => current===dest", arg=target)
+    assert report.is_visible() and report.get_attribute("aria-current") == "page"
+    visit("")
     page.click("#photo")
     page.click("#more")
     page.keyboard.press("Escape")
@@ -145,6 +219,11 @@ def exercise(browser, entries):
        let errors=[];
        for(const p of order.filter(p=>['doc','png','svg'].includes(pages[p].kind))){
          history.replaceState(null,"",link(p));render();
+         for(const fig of pages[p].figures||[]){
+           const img=document.querySelector(`article [data-diagram="${fig.key}"]`);
+           const dest=img?.closest("figure").querySelector("a").getAttribute("href");
+           if(dest!==link("architecture",fig.anchor))errors.push([p,fig.name,"missing return"]);
+         }
          for(const img of document.querySelectorAll("article img, .plate")){
            img.loading="eager";
            try{await img.decode()}catch{errors.push([p,"image",img.src.slice(0,70)])}
@@ -162,6 +241,7 @@ def exercise(browser, entries):
 
 
 if __name__ == "__main__":
+    verify(BOOK)
     with sync_playwright() as pw:
         instance = pw.chromium.launch()
         exercise(instance, inventory())

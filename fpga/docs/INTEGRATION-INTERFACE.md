@@ -6,26 +6,58 @@
 
 One `tick` in the 125 MHz core domain announces the next frame. The external timing adapter owns tick generation, phase control and its relationship to the two serial clocks. Reset establishes time zero. The top latches that frame ID and advances the 64-bit count. Supply clock-synchronous control words, heartbeat, status and Ethernet bytes to this internal boundary. Resynchronize an asynchronous host before using this bus. There is no physical CPU bus or final pin map here.
 
+### Source loading at each tick
+
+**Current RTL** · The same masked inputs also supply local USB recording and the two LINK directions. The mixer can read either raw or processed local sources.
+
 ```mermaid
-flowchart LR
-  A[Two ADC TDM8 lanes] --> S[12 direction masks]
-  S --> D[Twelve independent mono strips]
-  S --> B[Source load]
-  S --> U[Local USB capture]
-  S --> G[Two BETTY-Link directions]
-  G --> B
-  G --> N[Gateway NETWORK capture]
-  P[NETWORK playout] --> B
-  P --> G
-  V[Local USB playback] --> B
-  D --> B
-  B --> M[Scheduled mix and scene blend]
-  M --> O[Complete frame latch]
-  O --> T[12 gated DAC slots plus Main L/R]
-  O --> R[50 point meter bank]
-  S --> R
-  D --> R
+---
+config:
+  flowchart:
+    curve: step
+---
+flowchart TB
+    A["Two ADC TDM8 lanes"] --> B["12 direction masks"]
+    B --> C["Raw input slots"]
+    B --> D["12 independent<br/>mono strips"]
+    C --> E["Source load"]
+    D --> E
 ```
+
+### Group and host sources
+
+**Current RTL** · The gateway also captures the aligned LINK slots for NETWORK recording. NETWORK playback can enter the source bank directly or travel through reserved slots.
+
+```mermaid
+---
+config:
+  flowchart:
+    curve: step
+---
+flowchart TB
+    A["LINK inputs<br/>and returns"] --> C["Source load"]
+    B["Local USB and<br/>NETWORK playback"] --> C
+```
+
+### Publishing an output frame
+
+**Current RTL** · The 50-point meter bank observes raw, post-EQ and processed inputs plus the fourteen physical output positions.
+
+```mermaid
+---
+config:
+  flowchart:
+    curve: step
+---
+flowchart TB
+    A["Source load"] --> B["Scheduled mix<br/>and scene blend"]
+    B --> C["Complete frame latch"]
+    C --> D["12 DAC slots<br/>plus Main L/R"]
+    C --> E["50 meters"]
+    F["Input taps"] --> E
+```
+
+### Frame schedule in core cycles
 
 | Core edge relative to tick | Operation |
 | ---: | --- |

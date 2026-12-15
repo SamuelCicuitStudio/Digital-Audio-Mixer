@@ -26,17 +26,42 @@ Multiply the peak cycle count by the sample rate to find the processing floor wi
 
 Select a local low-jitter audio reference in standalone mode. In a chain one elected master originates an epoch and a monotonically increasing sample counter. Compare a recovered reference against a disciplined local oscillator on each follower. Timestamp synchronization frames at ingress and egress in hardware. Estimate propagation and clock offset with periodic exchanges, bound asymmetry, filter frequency error and apply slow corrections. A FIFO absorbs phase uncertainty only. A persistent rate mismatch will exhaust it.
 
+### Acquiring a common clock
+
+**Timing proposal** · The line stays muted until the reference is valid and every unit can start at the agreed sample.
+
 ```mermaid
-stateDiagram-v2
-  [*] --> Muted
-  Muted --> Acquire: good reference and valid master
-  Acquire --> Armed: frequency and phase within bounds
-  Armed --> Running: common future epoch and sample
-  Running --> Holdover: reference missing
-  Holdover --> Running: same epoch and bounded error
-  Holdover --> Muted: timeout or epoch change
-  Running --> Muted: invalid clock or master change
+---
+config:
+  flowchart:
+    curve: step
+---
+flowchart TB
+    A["Muted"] -->|Valid master and reference| B["Acquire"]
+    B -->|Frequency and phase in bounds| C["Armed"]
+    C -->|Common epoch and future sample| D["Running"]
 ```
+
+### When the reference disappears
+
+**Timing proposal** · An invalid clock or a change of master forces mute immediately. Only a bounded error within the same epoch permits resumption.
+
+```mermaid
+---
+config:
+  flowchart:
+    curve: step
+---
+flowchart TB
+    A["Running"] --> B["Reference missing"]
+    B --> C["Holdover"]
+    C --> D["Same epoch<br/>and bounded error"]
+    C --> E["Timeout or<br/>epoch change"]
+    D --> F["Resume running"]
+    E --> G["Return to mute"]
+```
+
+### Clock boundaries and tests
 
 | Boundary | Proposed mechanism | Test |
 | --- | --- | --- |

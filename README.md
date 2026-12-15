@@ -4,7 +4,7 @@
 
 **[Open the engineering handbook](DOCUMENTATION.html)** · [Markdown index](docs/README.md) · [Roadmap](docs/ROADMAP.md) · [Current progress](docs/progress/STATUS.md)
 
-For the interactive edition, download the [repository ZIP](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/archive/refs/heads/main.zip), extract it and open `DOCUMENTATION.html` at the top level. Search the project, inspect wiring diagrams and launch the console, 3D enclosure and board explorer offline. GitHub displays the HTML source.
+For the interactive edition, download the [repository ZIP](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/archive/refs/heads/main.zip), extract it and open `DOCUMENTATION.html` at the top level. Select **Architecture** to follow audio, control and clock paths. Choose **Read section** for the matching engineering notes. The console, 3D enclosure and board explorer also run offline. On GitHub, use the [signal path index](docs/architecture/SYSTEM.md#follow-a-signal) to read the diagrams directly.
 
 **Samuel Circuit Studio · BTY-12 · FPGA development and mechanical concept**
 

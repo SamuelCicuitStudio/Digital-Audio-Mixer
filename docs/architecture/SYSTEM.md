@@ -6,6 +6,21 @@ Each unit uses [one XC7A200T-2FBG484I](../decisions/ADR-003.md) for the real-tim
 
 [Trace the wiring from each block to its signals](../../fpga/docs/FPGA-INTERCONNECT.md). The guide separates existing Verilog from proposed board interfaces and lists the candidate PHY, USB and SDIO connections.
 
+## Follow a signal
+
+Open **Architecture** in the [offline handbook](../../DOCUMENTATION.html#/architecture) to step through one drawing at a time. **Read section** opens the engineering notes for that drawing. On GitHub, start in the first column and follow a row to the right.
+
+| Start with the system | Follow the path | Check the detail |
+| --- | --- | --- |
+| [One BETTY on stage](../../PROJECT.md#one-betty-on-stage) | [Controllers and audio interfaces](../../fpga/docs/FPGA-INTERCONNECT.md#controllers-and-audio-interfaces) | [What each interface implements](../../fpga/docs/FPGA-INTERFACES.md#where-each-interface-ends) |
+| [FLEX and the analog chain](../../fpga/docs/FPGA-INTERCONNECT.md#the-analog-signal-chain) | [Mic input](../../fpga/docs/FPGA-INTERCONNECT.md#flex-in-input-mode) or [AUX output](../../fpga/docs/FPGA-INTERCONNECT.md#flex-in-output-mode) | [Switching lines](../../fpga/docs/FPGA-INTERCONNECT.md#front-end-control-signals) and [direction changes](../../fpga/docs/INTEGRATION-INTERFACE.md#changing-flex-direction-while-powered) |
+| [FPGA audio engine](../../fpga/docs/FPGA-ARCHITECTURE.md#the-real-time-audio-path) | [Eight-band EQ](../../fpga/docs/MONO-INPUTS.md#eight-eq-bands-on-one-input) and [dynamics](../../fpga/docs/MONO-INPUTS.md#dynamics-and-channel-sends) | [Strip programming](../../fpga/docs/MONO-INPUTS.md#programming-one-strip) and [sample map](../../fpga/docs/INTEGRATION-INTERFACE.md#sample-map) |
+| [Recording a band](../../fpga/docs/FPGA-INTERCONNECT.md#recording-a-six-piece-band) | [Dry capture](../../fpga/docs/FPGA-INTERFACES.md#recording-before-eq) and [direct monitoring](LATENCY-BUDGET.md#direct-monitor-path) | [Local USB lines](../../fpga/docs/FPGA-INTERCONNECT.md#the-six-fpga-connections-for-usb-audio) and [NETWORK signals](../../fpga/docs/FPGA-INTERCONNECT.md#the-16-fpga-connections-to-the-front-phy) |
+| [PC on the middle unit](../../fpga/docs/FPGA-INTERCONNECT.md#the-pc-on-betty-02) | [Rear LINK ports](../../fpga/docs/FPGA-INTERCONNECT.md#rear-link-a-and-link-b) and [shared timing](../../fpga/docs/CLOCK-ARCHITECTURE.md#acquiring-a-common-clock) | [Connection handoff](../../fpga/docs/INTEGRATION-INTERFACE.md#pc-connection-handoff) and [clock crossings](../../fpga/docs/CLOCK-ARCHITECTURE.md#clock-crossing-inventory) |
+| [Mixer controls](../../PROJECT.md#who-controls-the-mixer) | [Wi-Fi commands](../../fpga/docs/FPGA-INTERCONNECT.md#wi-fi-to-fpga-controls) and [hardware supervision](../../fpga/docs/FPGA-INTERCONNECT.md#supervision-and-inhibit) | [SDIO signals](../../fpga/docs/FPGA-INTERCONNECT.md#six-sdio-signals-and-one-reset-control) and [power and recovery](../../fpga/docs/FPGA-INTERCONNECT.md#power-cooling-and-recovery) |
+
+**How to read the drawings** · Arrows show which way data or control travels. A double arrow represents traffic in both directions. Use the signal tables for wire counts. Each caption identifies whether the drawing describes the product, a proposal, an example, or an implementation. Check the [validation report](../../fpga/docs/FPGA-VALIDATION-REPORT.md) for the tests behind each claim.
+
 ## Subsystem boundaries
 
 | Block | Inputs and outputs | Behaviour to prove |

@@ -2,31 +2,76 @@
 
 [Project index](../README.md) · [Decision](../../docs/decisions/ADR-003.md) · [Evidence](FPGA-VALIDATION-REPORT.md)
 
-**Confirmed partition.** Each BTY-12 uses one AMD/Xilinx XC7A200T-2FBG484I. It owns the real-time sample path, DSP, routing, clock coordination, intermodule timing, network audio and fault containment. Keep it running on the last validated configuration during a controller or host outage. The [current input path](MONO-INPUTS.md) uses twelve independent mono strips. Earlier [Phase 2 measurements](PHASE-2-RESULTS.md) cover a separate linked-pair prototype. See the [validation history](FPGA-VALIDATION-REPORT.md) for current integration coverage. The diagram is the intended partition. See [the current FPGA connections](FPGA-INTERCONNECT.md) for the missing physical adapters. [The integrated hierarchy](../reports/audit/structure-T.json) and [capability index](FPGA-VALIDATION-REPORT.md#engineering-dashboard) identify the tested subset.
+**Confirmed partition.** Each BTY-12 uses one AMD/Xilinx XC7A200T-2FBG484I. It owns the real-time sample path, DSP, routing, clock coordination, intermodule timing, network audio and fault containment. Keep it running on the last validated configuration during a controller or host outage. The [current input path](MONO-INPUTS.md) uses twelve independent mono strips. Earlier [Phase 2 measurements](PHASE-2-RESULTS.md) cover a separate linked-pair prototype. See the [validation history](FPGA-VALIDATION-REPORT.md) for current integration coverage. The diagrams show the intended partition. See [the current FPGA connections](FPGA-INTERCONNECT.md) for the missing physical adapters. [The integrated hierarchy](../reports/audit/structure-T.json) and [capability index](FPGA-VALIDATION-REPORT.md#engineering-dashboard) identify the tested subset.
+
+## The real-time audio path
+
+**FPGA partition** · The converter lanes and serial interface carry the samples. Only Main L/R feeds the local headphone amplifier.
 
 ```mermaid
-flowchart LR
-  A["ADC lanes"] --> RX["Input framing"]
-  RX --> F["Tagged sample banks"]
-  L["LINK A and B"] <--> B["BETTY-Link forwarding"]
-  B <--> F
-  N["NETWORK PHY"] <--> P["PHY adapter pending"]
-  P <--> E["MAC and classification"]
-  E <-->|Timestamped audio| F
-  E <-->|Management queue| CPU["Management and Wi-Fi"]
-  CPU -->|Validated shadow tables| C["Commit on sample boundary"]
-  C --> D["Scheduled DSP and mixer"]
-  F <--> D
-  D --> M["Meters and faults"]
-  M --> CPU
-  D --> TX["DAC framing"]
-  TX --> O["FLEX sends and fixed Main L/R"]
-  O --> H["Main to PHONES with LEVEL"]
-  U["USB-C"] <--> MCU["External HS UAC2 controller"]
-  MCU <-->|Local serial PCM| F
-  T["Clock recovery and sample epoch"] --> B
-  T --> D
-  T --> F
+---
+config:
+  flowchart:
+    curve: step
+---
+flowchart TB
+    A["ADC lanes<br/>Input framing"] --> B["Tagged sample banks"]
+    B <--> C["Scheduled DSP and mixer"]
+    C --> D["DAC framing"]
+    D --> E["FLEX sends"]
+    D --> F["Fixed Main L/R<br/>PHONES with LEVEL"]
+```
+
+## LINK and the sample clock
+
+**FPGA partition** · Clock recovery and sample numbering coordinate the forwarding engine, the sample banks and the mixer.
+
+```mermaid
+---
+config:
+  flowchart:
+    curve: step
+---
+flowchart TB
+    A["LINK A and B"] <--> B["BETTY-Link forwarding"]
+    B <--> C["Tagged sample banks"]
+    C <--> D["Scheduled DSP and mixer"]
+```
+
+## How hosts reach the sample banks
+
+**FPGA partition** · The Ethernet adapter still needs implementation. The USB controller is external and carries local PCM only.
+
+```mermaid
+---
+config:
+  flowchart:
+    curve: step
+---
+flowchart TB
+    A["NETWORK PHY"] <--> B["PHY adapter pending"]
+    B <--> C["MAC and classification<br/>Timestamped audio"]
+    D["USB-C"] <--> E["External HS<br/>UAC2 controller"]
+    E <--> F["Local PCM"]
+    C <--> G["Tagged sample banks"]
+    F <--> G
+```
+
+## Applying a control change
+
+**FPGA partition** · The proposed controller handles network management and Wi-Fi. Meter and fault reports travel back independently.
+
+```mermaid
+---
+config:
+  flowchart:
+    curve: step
+---
+flowchart TB
+    A["Management queue<br/>and Wi-Fi"] --> B["Controller<br/>Validate shadow tables"]
+    B --> C["Sample-boundary commit"]
+    C --> D["DSP and mixer"]
+    D --> E["Meters and faults<br/>to controller"]
 ```
 
 ## Functional contracts

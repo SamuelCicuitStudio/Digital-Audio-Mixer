@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 HERE = ROOT / "tools/handbook"
 BOOK = ROOT / "DOCUMENTATION.html"
 sys.path.insert(0, str(HERE))
-from catalog import APPS, CHAPTERS, TITLES
+from catalog import APPS, CHAPTERS, SIGNAL_PATHS, TITLES
 from diagrams import cache, key, render
 
 
@@ -132,6 +132,7 @@ def markdown(path, pages, blocks):
     md = MarkdownIt("commonmark", {"html": False}).enable(["table", "strikethrough"])
     seen = {}
     labels = []
+    figures = []
     title = ""
     # Convert the handbook's native GitHub disclosure to a regular, printable section.
     source = re.sub(
@@ -156,9 +157,30 @@ def markdown(path, pages, blocks):
             code = t.content.strip()
             ident = key(code)
             blocks[ident] = code
-            alt = html.escape(labels[-1][1] if labels else title, quote=True)
+            if not labels or i < 2 or tokens[i - 2].type != "inline":
+                raise ValueError(
+                    f"Give the diagram in {path} its own heading and scope"
+                )
+            _, name, anchor = labels[-1]
+            scope, sep, note = short(tokens[i - 2]).partition(" · ")
+            if not sep or not scope or not note:
+                raise ValueError(f"Missing scope and caption for {name}")
+            figures.append(
+                {
+                    "name": name,
+                    "anchor": anchor,
+                    "scope": scope,
+                    "note": note,
+                    "key": ident,
+                }
+            )
+            alt = html.escape(name, quote=True)
             t.type = "html_block"
-            t.content = f'<figure><img alt="{alt}" data-diagram="{ident}"></figure>'
+            t.content = (
+                f'<figure><img alt="{alt}" data-diagram="{ident}">'
+                f'<figcaption><a href="#/architecture#{anchor}">View in architecture</a>'
+                "</figcaption></figure>"
+            )
         for c in t.children or []:
             if c.type == "link_open":
                 target = link(path, c.attrGet("href"), pages)
@@ -175,6 +197,7 @@ def markdown(path, pages, blocks):
         "kind": "doc",
         "body": body,
         "headings": labels,
+        "figures": figures,
     }
 
 
@@ -213,10 +236,31 @@ def serialize(value):
     )
 
 
+def signal_index(pages):
+    # A single source block serves the article and the diagram browser.
+    figures = {}
+    anchors = set()
+    for path, page in pages.items():
+        for view in page.get("figures", []):
+            if view["anchor"] in anchors or view["name"] in figures:
+                raise ValueError(f"Repeated diagram heading in {path}")
+            anchors.add(view["anchor"])
+            figures[view["name"]] = path, view["anchor"]
+    for group, names in SIGNAL_PATHS.items():
+        for name in names:
+            if name not in figures:
+                raise ValueError(f"Missing or repeated view {name} in {group}")
+            figures.pop(name)
+    if figures:
+        raise ValueError(f"Add to SIGNAL_PATHS in catalog.py: {list(figures)}")
+    return SIGNAL_PATHS
+
+
 def build(refresh=False):
     chapters, paths = catalog(tracked())
     blocks = {}
     pages = {path: page(path, paths, blocks) for path in sorted(paths)}
+    topics = signal_index(pages)
     diagrams = render(blocks, {} if refresh else cache(BOOK))
     assets = {}
     for filename in [
@@ -235,7 +279,9 @@ def build(refresh=False):
     parts = {
         "STYLE": read(HERE / "css/book.css"),
         "SCRIPT": read(HERE / "js/book.js"),
-        "CATALOG": serialize({"chapters": chapters, "apps": list(APPS)}),
+        "CATALOG": serialize(
+            {"chapters": chapters, "apps": list(APPS), "topics": topics}
+        ),
         "PAGES": "{\n"
         + ",\n".join(serialize(p) + ":" + serialize(d) for p, d in pages.items())
         + "\n}",

@@ -33,18 +33,43 @@ A standalone unit or the [current computer gateway](INTEGRATION-INTERFACE.md#pc-
 
 For an eight-input show, arm eight mono tracks in the DAW. Listen through BETTY's outputs. Changes to the live mix leave the recorded inputs available for a different mix after the show.
 
+#### Recording before EQ
+
+**Current RTL** · The recording tap takes the pre-strip signal. Adjusting the preamp still changes the sample being recorded.
+
 ```mermaid
-flowchart LR
-    MIC[Microphone] --> PRE[Analog preamp and ADC]
-    PRE --> DRY[Valid input sample]
-    DRY --> USB[Local recording over USB]
-    DRY --> NET[NETWORK recording across the group]
-    DRY --> STRIP[Channel EQ and dynamics]
-    STRIP --> MAIN[Main L/R mix for the audience]
-    STRIP --> AUX[Independent AUX mixes]
-    DRY --> AUX
-    AUX --> WIRED[Wired stage monitors]
+---
+config:
+  flowchart:
+    curve: step
+---
+flowchart TB
+    A["Microphone"] --> B["Analog preamp and ADC"]
+    B --> C["Valid input sample"]
+    C --> D["USB capture<br/>Local inputs"]
+    C --> E["NETWORK capture<br/>Group inputs"]
 ```
+
+#### Live processing and AUX taps
+
+**Current RTL** · Choose the raw or processed tap for the wired mix. The house mix can use the processed channel independently. The two branches show alternatives.
+
+```mermaid
+---
+config:
+  flowchart:
+    curve: step
+---
+flowchart TB
+    A["Valid input sample"] --> B["Raw AUX tap"]
+    A --> C["EQ and dynamics"]
+    B --> D["Raw send level"]
+    C --> E["Processed send"]
+    D --> F["Wired AUX mix"]
+    E --> F
+```
+
+#### Where the recorded and live signals go
 
 | Destination | Signal in a typical patch | What the engineer can change during the show |
 | --- | --- | --- |
@@ -162,18 +187,42 @@ See the [Phase 6 results](PHASE-6-RESULTS.md) for the tested byte interface and 
 
 One external Gigabit Ethernet PHY serves computer audio and controller traffic. Prototype the following FPGA path. Compare a hardware switch against integrated classification for management forwarding. Both options retain real-time audio and timing in FPGA logic.
 
+### Receiving NETWORK traffic
+
+**Digital interface** · The planned PHY adapter hands Ethernet bytes to the MAC. Audio and management have different queues.
+
 ```mermaid
-flowchart LR
-  PHY["Gigabit PHY"] <--> MAC["MAC and timestamps"]
-  MAC --> C["Classify and validate"]
-  C --> A["UDP PCM sequence and playout queues"]
-  A --> FAB["Audio fabric"]
-  C --> L["Bounded queue to the controller"]
-  L --> TX["Scheduled transmit queues"]
-  FAB --> P["Packetize with sample timestamps"]
-  P --> TX
-  TX --> MAC
+---
+config:
+  flowchart:
+    curve: step
+---
+flowchart TB
+    A["Gigabit PHY<br/>and adapter"] --> B["MAC and timestamps"]
+    B --> C["Classify and validate"]
+    C --> D["UDP PCM sequence<br/>and playout queues"]
+    C --> E["Bounded queue<br/>to controller"]
+    D --> F["Audio fabric"]
 ```
+
+### Transmitting NETWORK traffic
+
+**Digital interface** · The transmit scheduler must preserve the audio deadline when the controller has work pending.
+
+```mermaid
+---
+config:
+  flowchart:
+    curve: step
+---
+flowchart TB
+    A["Capture samples"] --> B["PCM packets<br/>with timestamps"]
+    B --> C["Scheduled transmit queues"]
+    D["Controller replies"] --> C
+    C --> E["MAC and PHY adapter"]
+```
+
+### Address ownership and timing
 
 Define a single address owner for ARP and IPv4 configuration. For the first model the controller supplies addresses and neighbour state. The FPGA validates Ethernet, IP and UDP type, lengths, checksums and configured stream identity. Reject unexpected fragmentation, stale epochs, out-of-window counters and bad channel counts. Deliver management to the controller through bounded queues. Reserve capacity for discovery, ARP and control under peak audio load. Quantify blocking by an already transmitting management frame.
 
