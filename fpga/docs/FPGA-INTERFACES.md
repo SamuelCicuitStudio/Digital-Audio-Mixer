@@ -33,6 +33,18 @@ A standalone unit or the [current computer gateway](INTEGRATION-INTERFACE.md#pc-
 
 Keep twelve stable capture and playback positions per direction, slot 1 through 12 in physical order. Capture uses the local pre-strip FLEX samples and zeroes output positions. USB playback lanes are available as local sources for explicit routes. The fixed Main outputs do not create extra USB channels. The [top](../rtl/top/betty_system.v) pads the last four TDM slots. Keep the asynchronous USB peripheral outside the FPGA. An external audio clock defines TDM BCLK and frame sync, with two data lanes in and two out. The controller uses counts, timestamps and queue levels to produce explicit feedback for asynchronous playback. Resolve the clock source and verify CDC on both devices.
 
+The [integrated duplex test](../audit/local_duplex.v) drives a different signed sample on every slot and frame in both directions. It runs the actual `betty_system` hierarchy, including the twelve USB playback routes, output gating and serial transmitters. The two Main rows are explicitly routed to USB 1 and 2 in this fixture.
+
+| FLEX configuration | Local recording slots 1–12 | USB playback checked inside the mixer | FLEX DAC data on simulated TDM lanes |
+| --- | --- | --- | --- |
+| 12 inputs | All 12 live | All 12 rows | All 12 silent |
+| 8 inputs, 4 outputs | 1–8 live, 9–12 silent | All 12 rows | 1–8 silent, 9–12 live |
+| 12 outputs | All 12 silent | All 12 rows | All 12 live |
+
+Each case runs at 48 and 96 kHz with a common simulated bit clock and frame marker for both bridges. After startup, the test checks 32 consecutive frames per case, including both lanes, idle slots, padding and the three-frame offset for this clock phase. It checks for new queue and framing errors. The [comparison log](../reports/audit/local-duplex.txt) records tool versions and source hashes. This covers local PCM through the FPGA. USB enumeration, host transfers, clock drift between components and sustained MCU throughput need separate tests.
+
+Two negative checks in disposable copies of the top confirmed sensitivity to channel order. With capture channel 12 forced to zero, Icarus failed at serial frame 10, zero-based slot 11. With playback channels 11 and 12 swapped at the mixer input, the first mismatch was mixer slot 10 at tick 10. See the [exact substitutions](../audit/README.md#checking-local-channel-order).
+
 Choose a constant logical layout across FLEX edits. Avoid interrupting a DAW by changing channel counts. Use alternate settings for idle versus streaming and for deliberately enabled transport formats. Stop, mute and drain before rate or gateway changes. Re-prime and check the new feedback before releasing playback. Expect host-side disruption during a handover. Ownership loss clears both FIFOs in the digital bridge. Device detachment, USB descriptors, recovery from suspended ports and actual re-enumeration belong to controller firmware and host testing.
 
 [Endpoint budget](../reports/audit/usb.json) uses 80,000 intervals at each of nine offsets from −200 to +200 ppm per rate. The [integer model](../audit/usb.py) counts complete sample frames with ideal rate tracking. All figures below apply to **one direction** and one service opportunity per 125 µs. The duplex payload for 32-bit containers reaches 147.456 Mbit/s before protocol costs.

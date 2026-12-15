@@ -141,6 +141,19 @@ bash audit/flight.sh build/flight1 +audio=134 +grant=147
 python3 audit/flight_report.py /path/to/original/fpga /path/to/original/fpga/build/flight0 build/flight1 build/flight.json
 ```
 
+### Checking local channel order
+
+From `fpga/` after [vector preparation](../README.md#run-without-the-gui), run `bash audit/local_duplex.sh` with Icarus and Verilator. Both run the [same six local audio cases](../docs/FPGA-INTERFACES.md#local-usb-admission). The script compares results, checks the source hashes and writes `evidence.txt` in the printed directory. Compare with the [published run](../reports/audit/local-duplex.txt).
+
+To repeat the negative controls, replace only the `rtl/top/betty_system.v` entry of the generated `files.f` with a scratch copy. Repeat the Icarus compile and simulation from the script for each independent substitution. Leave the implementation files unchanged.
+
+| Original expression | Substitute in scratch copy | Expected first failure |
+| --- | --- | --- |
+| `tx({96'd0,raw})` | `tx({120'd0,raw[263:0]})` | Capture slot 11, frame 10 |
+| `bypass,inputs,raw,usb[287:0]` | `bypass,inputs,raw,{usb[263:240],usb[287:264],usb[239:0]}` | Mixer slot 10, tick 10 |
+
+### USB and NETWORK traffic
+
 Use `python3 audit/usb.py build/usb.json` for the [High-Speed microframe budget](../docs/FPGA-INTERFACES.md#local-usb-admission). Compare it with the external queue experiment in [Phase 4](../docs/PHASE-4-RESULTS.md).
 
 Run `bash audit/receiver.sh` from `fpga/` to generate the 277 in-memory receiver cases and an Icarus result with input digests. No network access or physical hardware is involved. The [interpretation](../docs/FPGA-INTERFACES.md#control-isolation-and-receive-limits) lists the checks and open boundaries.

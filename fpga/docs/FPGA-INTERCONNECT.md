@@ -38,7 +38,7 @@ The USB controller and supervisor are roles. One MCU could perform both. The FPG
 
 **Do we need three Ethernet PHYs?** Only if the rear links also use Ethernet physical interfaces. The [LINK protocol](BETTY-LINK-PROTOCOL.md) leaves that choice open. The front MAC never forwards ordinary LAN frames to the rear sockets.
 
-The [gateway example](#example-with-the-pc-on-the-middle-box) shows both PC connections in a chain.
+See the [twelve-channel simulation](FPGA-INTERFACES.md#local-usb-admission) for the local recording and playback checks. The [gateway example](#example-with-the-pc-on-the-middle-box) shows both PC connections in a chain.
 
 ## How audio moves inside one BETTY
 

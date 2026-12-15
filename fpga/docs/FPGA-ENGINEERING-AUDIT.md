@@ -445,7 +445,7 @@ This index links each engineering question to the evidence closest to it. The [i
 | 23 | [Priority regression](../simulation/unit/tb_priority.v) | The 192 kHz path rejects an unsendable control body. A full management channel still needs transport engineering. |
 | 24 | [Session and management contract](FPGA-INTERFACES.md#management-and-supervision) | Verify lengths, sequence, ownership and resource limits. CRC alone supplies no authorization. |
 | 25 | [Computer audio contract](FPGA-INTERFACES.md#computer-audio-contract) | BP1 represents 72 positions. Filter return slots before recording. Session negotiation and OS audio clients are pending. |
-| 26 | [USB bridge](../rtl/audio_interfaces/audio_bridge.v) | The attached peripheral controller owns USB transactions. Only the serving box exposes its local interface to the PC during a group session. |
+| 26 | [USB bridge](../rtl/audio_interfaces/audio_bridge.v) and [twelve-channel simulation](FPGA-INTERFACES.md#local-usb-admission) | The attached peripheral controller owns USB transactions. Only the serving box exposes its local interface to the PC during a group session. |
 | 27 | [Endpoint budgets](../reports/audit/usb.json) | Keep twelve local slots per direction. Validate descriptors, feedback, rate limits and simultaneous traffic with actual devices. |
 | 28 | [Crossing inventory](CLOCK-ARCHITECTURE.md#clock-crossing-inventory) and [event tests](../reports/audit/diagnostic-clocks.json) | FIFO logic and count transfer tested. Placement, skew and reset release remain open. |
 | 29 | [Lock and offset work](CLOCK-ARCHITECTURE.md) | PC gateway and timing leader are separate roles. The physical adjustable reference remains a requirement. |
