@@ -143,7 +143,7 @@ python3 audit/flight_report.py /path/to/original/fpga /path/to/original/fpga/bui
 
 ### Checking local channel order
 
-From `fpga/` after [vector preparation](../README.md#run-without-the-gui), run `bash audit/local_duplex.sh` with Icarus and Verilator. Both run the [same six local audio cases](../docs/FPGA-INTERFACES.md#local-usb-admission). The script compares results, checks the source hashes and writes `evidence.txt` in the printed directory. Compare with the [published run](../reports/audit/local-duplex.txt).
+From `fpga/` after [vector preparation](../README.md#run-without-the-gui), run `bash audit/local_duplex.sh` with Icarus and Verilator. Both run the [same ten local audio cases](../docs/FPGA-INTERFACES.md#local-usb-admission). The script compares results, checks the source hashes and writes `evidence.txt` in the printed directory. Compare with the [published run](../reports/audit/local-duplex.txt).
 
 To repeat the negative controls, replace only the `rtl/top/betty_system.v` entry of the generated `files.f` with a scratch copy. Repeat the Icarus compile and simulation from the script for each independent substitution. Leave the implementation files unchanged.
 

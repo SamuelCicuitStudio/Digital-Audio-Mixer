@@ -4,6 +4,7 @@
 // Distinct tagged PCM samples on every wire, including unused receive slots.
 module tb_local_duplex;
     reg clk=0,rst=1,tick=0,wr=0,serial=0,fs=0;
+    reg attached=1;
     reg [15:0] addr;
     reg [31:0] data,job,digest;
     reg [1:0] adc=0,usb=0;
@@ -11,13 +12,13 @@ module tb_local_duplex;
     wire [1:0] dac,usb_tx;
     wire ready,enabled;
     integer i,n,t,p,rate,period,frac,residue,mode,frame,checks;
-    integer input_count,slot,bitno;
+    integer input_count,slot,bitno,k;
     reg [11:0] mask;
     reg [159:0] usb_start,adc_start;
     reg [23:0] expected,observed;
     always #4 clk=~clk;
     betty_system dut(.clk(clk),.rst(rst),.tick(tick),.mute(1'b0),
-        .heartbeat(1'b1),.attached(1'b1),.wr(wr),.addr(addr),.data(data),
+        .heartbeat(1'b1),.attached(attached),.wr(wr),.addr(addr),.data(data),
         .audio_ready(ready),.usb_enabled(enabled),
         .adc_clk(serial),.usb_clk(serial),.adc_fs(fs),.usb_fs(fs),
         .adc_in(adc),.usb_in(usb),.dac_out(dac),.usb_out(usb_tx),.link_in(22'd0),
@@ -48,6 +49,39 @@ module tb_local_duplex;
             addr=regno;data=value;wr=1;@(negedge clk);wr=0;
         end
     endtask
+    // Two local stage scenes. Six pre-fader inputs also go to the computer.
+    // One scene adds a different computer return to each AUX. The other
+    // keeps all eight analog outputs live when the USB session drops.
+    function [23:0] live_mix;
+        input integer seq,row;
+        integer ch,value,weight,total;
+        begin
+            total=0;
+            for(ch=0;ch<6;ch=ch+1)begin
+                value=$signed(sample(0,seq,ch));
+                if(row<2)weight=ch%2==row ? 3 : 1;
+                else weight=ch==row-8 ? 8 : 1;
+                total=total+weight*value;
+            end
+            if(mode==3 && row>=8)begin
+                value=$signed(sample(1,seq,row-8));
+                total=total+2*value;
+            end
+            // Gains are multiples of 1/16. Round to nearest, ties to even.
+            value=total>>>4;
+            if(total[3] && ((|total[2:0]) || value[0]))value=value+1;
+            live_mix=value[23:0];
+        end
+    endfunction
+    task route;
+        input integer src,coefficient;
+        input last;
+        begin
+            job=(last ? 32'h04000000 : 0)|(src<<18)|coefficient;
+            put(2305,job);
+            digest={digest[26:0],digest[31:27]}^job;
+        end
+    endtask
     task exchange;
         integer lane;
         reg [31:0] a,u;
@@ -63,10 +97,12 @@ module tb_local_duplex;
                 usb[lane]=u[bitno];
                 // Fixed three frame delay with the tick eight BCLKs past FS.
                 if(frame>=10 && frame<42)begin
-                    a=slot<input_count ? {sample(0,frame-3,slot),8'd0} : 0;
+                    a=attached && slot<input_count ? {sample(0,frame-3,slot),8'd0} : 0;
                     u=0;
                     if(slot>=input_count && slot<12)u={sample(1,frame-3,slot),8'd0};
                     if(slot>=12 && slot<14)u={sample(1,frame-3,slot-12),8'd0};
+                    if(mode>=3 && slot>=6 && slot<14)
+                        u={live_mix(frame-3,slot>=12 ? slot-12 : slot+2),8'd0};
                     expected=a[bitno];observed=usb_tx[lane];
                     if(observed!==expected)fail("capture pin");
                     expected=u[bitno];observed=dac[lane];
@@ -80,25 +116,33 @@ module tb_local_duplex;
     endtask
     initial begin
         $readmemh("system.cfg",cfg);
-        for(rate=0;rate<2;rate=rate+1)for(mode=0;mode<3;mode=mode+1)begin
-            input_count=mode==0 ? 12 : mode==1 ? 8 : 0;
+        for(rate=0;rate<2;rate=rate+1)for(mode=0;mode<5;mode=mode+1)begin
+            attached=1;
+            input_count=mode==0 ? 12 : mode==1 ? 8 : mode==2 ? 0 : 6;
             mask=(1<<input_count)-1;
             rst=1;tick=0;serial=0;fs=0;wr=0;adc=0;usb=0;
             repeat(6)@(negedge clk);rst=0;
             put(0,(rate<<18)|mask);
             for(i=0;i<585;i=i+1)put(1024+i,cfg[i]);
             put(2048,0);
-            // Route USB 1 and 2 to Main. Map USB 1..12 to the twelve FLEX
-            // rows. The DAC path must silence every row configured as input.
+            // Modes 0..2 route USB 1 and 2 to Main and 1..12 to FLEX.
+            // Modes 3..4 exercise Main plus six different stage mixes.
             put(2304,0);digest=32'h42545901;
             for(i=0;i<14;i=i+1)begin
-                job=32'h04008000|((24+(i<2 ? i : i-2))<<18);
-                put(2305,job);
-                digest={digest[26:0],digest[31:27]}^job;
+                if(mode<3)route(24+(i<2 ? i : i-2),32768,1);
+                else if(i>=2 && i<8)route(0,0,1);
+                else begin
+                    for(k=0;k<6;k=k+1)begin
+                        if(i<2)route(k,k%2==i ? 6144 : 2048,k==5);
+                        else route(k,k==i-8 ? 16384 : 2048,k==5 && mode==4);
+                    end
+                    if(i>=8 && mode==3)route(24+i-8,4096,1);
+                end
             end
             put(2306,digest);
             p=8;residue=0;frac=0;frame=0;checks=0;
             for(n=0;n<42;n=n+1)begin
+                if(mode==4 && n==26)attached=0;
                 residue=residue+125000000;
                 period=residue/(48000<<rate);
                 residue=residue%(48000<<rate);
@@ -116,11 +160,11 @@ module tb_local_duplex;
                 end
                 if(n==9)begin usb_start=dut.usb_counts;adc_start=dut.adc_counts;end
                 if(n>=10)begin
-                    if(enabled!==1 || ready!==1 || dut.mixer.error!==0 ||
+                    if(enabled!==attached || ready!==1 || dut.mixer.error!==0 ||
                        dut.mixer.misses!==0 || dut.inputs!==mask ||
-                       dut.have_usb!==1 || dut.have_adc!==1)fail("state");
+                       (attached && dut.have_usb!==1) || dut.have_adc!==1)fail("state");
                     if(dut.usb_counts!==usb_start || dut.adc_counts!==adc_start)fail("queue or framing");
-                    for(slot=0;slot<12;slot=slot+1)begin
+                    if(mode<3)for(slot=0;slot<12;slot=slot+1)begin
                         expected=sample(1,n-1,slot);
                         observed=dut.mixer.outputs[24*(slot+2)+:24];
                         if(observed!==expected)fail("USB to mixer");
@@ -128,10 +172,12 @@ module tb_local_duplex;
                 end
             end
             if(checks!=32*512)fail("wire coverage");
-            $display("DUPLEX rate=%0d FLEX_in=%0d playback_rows=12 frames=32 bits_per_output=%0d",
+            if(mode>=3)$display("STAGE rate=%0d FLEX_in=6 AUX=6 main=2 returns=%0d detach=%0d frames=32 bits_per_output=%0d",
+                     48000<<rate,mode==3 ? 6 : 0,mode==4 ? 1 : 0,checks);
+            else $display("DUPLEX rate=%0d FLEX_in=%0d playback_rows=12 frames=32 bits_per_output=%0d",
                      48000<<rate,input_count,checks);
         end
-        $display("PASS local_duplex cases=6");
+        $display("PASS local_duplex cases=10");
         $finish;
     end
 endmodule

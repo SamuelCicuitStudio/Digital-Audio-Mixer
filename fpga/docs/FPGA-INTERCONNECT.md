@@ -1,31 +1,55 @@
 # BETTY BTY-12 · System wiring and signal guide
 
+**[Prototype parts and quantities](#prototype-parts-per-betty) · [Three Ethernet connections](#where-each-cable-goes) · [FPGA wire list](../contracts/board-signals.csv)**
+
 **Start here.** A microphone, a laptop and a phone enter BETTY through different paths. The FPGA moves and mixes samples. The STM32 supervises the physical controls and handles local USB. The ESP32 serves the wireless interface. These are proposed board connections around the [current FPGA](../rtl/top/betty_system.v). No production pinout, PCB or firmware is implied.
 
 | Level | What you want to trace | Open the section |
 | --- | --- | --- |
 | 1 · System | Which block talks to which, and what travels between them? | [Whole mixer](#whole-mixer) · [Three boxes](#example-with-the-pc-on-the-middle-box) |
 | 2 · Analog audio | What is inside one assignable channel? Where do the relay, preamp and 48 V controls go? | [FLEX 01–12](#one-flex-socket) · [Changing direction](#turning-flex-09-from-an-output-into-a-microphone-input) |
-| 2 · Monitoring | Which signal does the physical knob change? | [Main, AUX, PHONES and LEVEL](#main-aux-phones-and-level) |
+| 2 · Monitoring | Which signal does the physical knob change? | [Main, AUX, PHONES and LEVEL](#main-aux-phones-and-level) · [Six live monitors](#six-musicians-and-a-recording-computer) |
 | 3 · Digital audio | How do the converter lanes, clocks and mixer fit together? | [Converters and clocks](#converter-wiring-and-clocks) · [Inside the FPGA](#how-audio-moves-inside-one-betty) |
 | 3 · External ports | Which chips connect to each cable? | [Overview](#where-each-cable-goes) · [NETWORK](#front-network-electrical-connections) · [LINK A and B](#rear-link-connections) · [USB-C](#front-usb-c-electrical-connections) |
 | 3 · Control | How does a fader move reach the FPGA? | [Wi-Fi and SDIO](#controller-to-wi-fi-connection) · [STM32 to FPGA](#supervisor-and-fpga-control) |
 | 4 · Support | What happens on power-up, overheating or a failed update? | [Power, fan and boot](#power-cooling-and-recovery) |
 | 4 · Signal allocation | How many FPGA wires are used? Which resources are still available? | [Bank budget](#fpga-signal-budget) · [Detailed signal list](../contracts/board-signals.csv) · [Current Verilog ports](../contracts/README.md) |
 
+## Prototype parts per BETTY
+
+**Use three [Texas Instruments DP83867IRRGZR](https://www.ti.com/product/DP83867IR/part-details/DP83867IRRGZR) Gigabit copper PHYs.** One serves the front computer port. The other two serve the neighbours on LINK A and LINK B independently. Each has its own 1.8 V RGMII connection to the FPGA. USB uses the PHY inside the STM32.
+
+These are the parts to draw and evaluate on the first prototype. The labels below identify each chip throughout this guide. Final footprints and production approval depend on the tests in [Hardware requirements](HARDWARE-REQUIREMENTS.md).
+
+| Block | Quantity and exact part | Where it connects |
+| --- | --- | --- |
+| Audio processing | 1 × AMD **XC7A200T-2FBG484I** | [FPGA target](PHASE-9-RESULTS.md) for the twelve strips, mix, routing, front MAC and both LINK paths |
+| Front NETWORK · U_NET | 1 × TI **DP83867IRRGZR** | [Bank 15 → front NE8FBH-M-Gb](#front-network-electrical-connections) → PC or Gigabit switch |
+| Rear LINK A · U_LA | 1 × TI **DP83867IRRGZR** | [Bank 15 → rear NE8FDH-M-Gb](#rear-link-connections) → previous BETTY's B |
+| Rear LINK B · U_LB | 1 × TI **DP83867IRRGZR** | [Bank 13 → rear NE8FDH-M-Gb](#rear-link-connections) → next BETTY's A |
+| Control, USB audio and recovery | 1 × ST **STM32H7S3L8H6** | [USB 2.0 High Speed device](#front-usb-c-electrical-connections), two SAI blocks, supervisory control and SDMMC1 |
+| USB power negotiation | 1 × TI [**TPS25751DREFR**](https://www.ti.com/product/TPS25751/part-details/TPS25751DREFR) | CC1, CC2 and protected VBUS path. The STM32 handles D+ and D− |
+| USB audio logic levels | 1 × TI [**SN74AXC4T774**](https://www.ti.com/lit/ds/symlink/sn74axc4t774.pdf) | [Four TDM data lines](#the-six-fpga-connections-for-usb-audio) between 3.3 V and 1.8 V. Separate clock fanout |
+| Hotspot and web server | 1 × Espressif [**ESP32-C5-WROOM-1U-N16R8**](https://documentation.espressif.com/esp32-c5-wroom-1_wroom-1u_datasheet_en.pdf#page=4) | [Four-bit SDIO](#controller-to-wi-fi-connection), 16 MB flash, 8 MB PSRAM and an external antenna |
+| FLEX input conversion | 2 × Cirrus Logic [**CS5308P-DN**](https://statics.cirrus.com/pubs/proDatasheet/CS5308P_Datasheet.pdf#page=93) | [Two eight-channel ADCs](#converter-wiring-and-clocks), twelve positions used |
+| FLEX and Main conversion | 2 × Cirrus Logic [**CS4308P-DN**](https://statics.cirrus.com/pubs/proDatasheet/CS4308P_DS1317A3.pdf#page=73) | [Two eight-channel DACs](#converter-wiring-and-clocks), fourteen positions used |
+| Headphone LEVEL | 1 × Alps Alpine **RK09K1130A5R** | [Knob → STM32 ADC](#main-aux-phones-and-level) → stereo headphone level |
+
+**Still open.** The mic preamp and gain range, isolation relays, P48 switching and sensing, line drivers, headphone amplifier, clock generator, configuration memory and power circuitry need separate electrical decisions. The ADCs alone provide neither microphone gain nor phantom power. See the [panel parts](../../mechanical/PACKAGING.md#panel-selections) and [per-socket signals](#front-end-control-signals).
+
 ## Whole mixer
 
 ```mermaid
 flowchart TB
     sockets["12 FLEX sockets<br/>XLR or TRS"] <--> afe["Analog front end ×12<br/>Input or output"]
-    afe <-->|Analog audio| conv["ADC and DAC banks"]
-    conv <-->|TDM| fpga["Artix-7 FPGA<br/>Mixer and routing"]
+    afe <-->|Analog audio| conv["2 × CS5308P ADC<br/>2 × CS4308P DAC"]
+    conv <-->|TDM| fpga["Artix-7 XC7A200T<br/>Mixer and routing"]
     conv --> main["Main L/R and PHONES"]
-    lan["NETWORK<br/>PC audio"] <-->|PHY| fpga
-    link["LINK A and B<br/>Other mixers"] <--> fpga
+    lan["NETWORK · PC audio<br/>1 × DP83867IRRGZR"] <-->|RGMII| fpga
+    link["LINK A and B · Mixers<br/>2 × DP83867IRRGZR"] <-->|2 × RGMII| fpga
     fpga <-->|Local TDM and control| stm["STM32H7S3L8H6<br/>Supervisor"]
     stm <-->|USB 2.0 HS| usb["USB-C<br/>Local PC"]
-    stm <-->|SDIO| wifi["ESP32-C5<br/>Browser and app"]
+    stm <-->|SDIO| wifi["ESP32-C5-WROOM-1U<br/>Browser and app"]
     stm <-->|Gain, relays and readback| afe
     safety["Independent inhibit<br/>Power and faults"] --> afe
     safety --> main
@@ -112,7 +136,49 @@ flowchart LR
 - **LEVEL.** The [Alps RK09K1130A5R](https://tech.alpsalpine.com/e/products/detail/RK09K1130A5R/) is a single 10 kΩ position control. Proposed connections are reference, analog return and filtered wiper to a spare STM32 ADC channel. Map position to a ramped stereo gain command. Bias an open wiper toward minimum, start muted and test the failure behaviour. This uses **zero FPGA pins**. Validate ADC settling, channel tracking and noise. The amplifier and gain interface remain open.
 - **AUX.** Route each monitor mix to a FLEX output. Its level belongs to that mix. No separate wireless monitor receiver, front LEDs or display are allocated.
 
+## Six musicians and a recording computer
+
+Set FLEX 01–06 to inputs and FLEX 07–12 to six balanced line outputs. Assign a **separate mono AUX bus** to each output. Each musician can hear a different mix of all six inputs. Using two outputs per listener allows three stereo feeds instead. Main L/R has its own two XLRs. PHONES follows Main. The engineer changes levels from the control app. The FPGA carries the live samples.
+
+```mermaid
+flowchart TB
+    in1["FLEX 01–06<br/>Six sources"] --> adc["ADCs and FPGA<br/>Six local inputs"]
+    adc -->|Local sends| stage["AUX 1–6<br/>Six mixes"]
+    adc -->|House mix| pa["Main L/R<br/>PA and PHONES"]
+    adc -->|Raw copies| usb["STM32 USB audio<br/>Six raw tracks"]
+    usb --> pc["Recording PC<br/>Track monitoring off"]
+    pc -.->|Optional cues or effects| ret["USB playback<br/>Explicit return routes"]
+    ret -.-> stage
+    ret -.-> pa
+    stage --> out["FLEX 07–12<br/>Wedges or wired packs"]
+```
+
+**At soundcheck.** Select AUX 1 for the singer and raise the vocal and keys sends. Switch to AUX 2 for the drummer and raise the bass and click. Use independent pre-fader sends so a house fader move leaves those levels alone. Physical preamp changes still affect every copy. Use powered monitors or suitable headphone amplifiers on the line outputs. Keep click out of Main.
+
+**For recording.** Keep the [twelve-position local USB layout](FPGA-INTERFACES.md#local-usb-admission). Record channels 1–6. Capture positions 7–12 carry zeros in this patch. These tracks contain the individual inputs, before EQ and AUX mixing. Six monitor outputs do not consume six USB returns or create six recorded AUX stems. A recording of Main or of each monitor feed would need different capture routing.
+
+**Stage test.** At 48 and 96 kHz the [FPGA test](FPGA-INTERFACES.md#six-inputs-and-six-aux-outputs) passed in [Icarus and Verilator](../reports/audit/local-duplex.txt). One scene mixed six USB returns with six local inputs. A second kept six local monitor feeds and Main L/R running through a simulated USB disconnect. A processed pre-fader preset needs its own coefficient and listening checks. The local analog target is [250 µs at 96 kHz](../../docs/architecture/LATENCY-BUDGET.md). Actual converter, USB and monitoring delays remain unmeasured.
+
+**For live software.** With local monitoring, turn off track monitoring in the DAW. For a PC reverb, return just the wet effect into selected buses. For a PC amp simulator replacing the dry sound, remove the parallel dry send where that processed signal is wanted. The PC path adds buffers, driver scheduling and plug-in delay. With one 64-sample block in each direction at 96 kHz, those two blocks alone account for 1.33 ms. Measure the actual round trip. Keep a local fallback scene and exclude playback from its own recording path.
+
+**Why USB 2.0 High Speed.** At 96 kHz with 24-bit audio in 32-bit containers, six recorded and six returned channels total 36.864 Mbit/s. The proposed stable 12 + 12 stream uses 73.728 Mbit/s before overhead, even with silent channels. The [packet model](FPGA-INTERFACES.md#local-usb-admission) peaks at 624 bytes per direction per 125 µs interval. Keep USB-C, [High Speed UAC2](../../docs/decisions/ADR-004.md) and the integrated STM32 PHY. Revisit SuperSpeed if the USB channel requirement grows or measurements establish a bus limit. SuperSpeed would require a different device interface and extra board routing.
+
+For comparison, [Allen & Heath SQ](https://support.allen-heath.com/hc/en-gb/articles/4402940155793-SQ-Understanding-SQ-USB-recording-and-playback) provides a 32 × 32 computer interface over USB 2.0. [Ableton's monitoring guide](https://help.ableton.com/hc/en-us/articles/360011924559-How-to-reduce-latency-while-monitoring) describes the parallel mixer and recording setup. [Focusrite explains](https://support.focusrite.com/hc/en-gb/articles/208095469-Why-are-Focusrite-interfaces-USB-2-0-not-USB-3-0) why extra USB bandwidth alone does not shorten the round trip on its interfaces.
+
 ## Converter wiring and clocks
+
+Use **U_ADC0 and U_ADC1 (CS5308P-DN)** for inputs and **U_DAC0 and U_DAC1 (CS4308P-DN)** for outputs. Give each converter its own data wire. Use 1.8 V digital I/O to match bank 16. Drive all four as clock followers from the same audio timing source.
+
+| Converter pin | FPGA data pin | Slots 0–3 | Slots 4–5 | Slots 6–7 |
+| --- | --- | --- | --- | --- |
+| U_ADC0 `ASP_DOUT1` | → `adc_in[0]` | FLEX 01–04 | FLEX 05–06 | FLEX 07–08 |
+| U_ADC1 `ASP_DOUT1` | → `adc_in[1]` | FLEX 09–12 | Ignore | Ignore |
+| U_DAC0 `ASP_DIN1` | ← `dac_out[0]` | FLEX 01–04 | FLEX 05–06 | FLEX 07–08 |
+| U_DAC1 `ASP_DIN1` | ← `dac_out[1]` | FLEX 09–12 | **Main L, Main R** | Send zeros |
+
+Use 8 slots × 32 bits. The [ADC format](https://statics.cirrus.com/pubs/proDatasheet/CS5308P_Datasheet.pdf#page=33) and [DAC format](https://statics.cirrus.com/pubs/proDatasheet/CS4308P_DS1317A3.pdf#page=29) place the first MSB on the second rising BCLK edge after frame sync rises. Check this against the [one-bit offset in the FPGA](../rtl/audio_interfaces/audio_bridge.v). The FPGA keeps the top 24 bits and pads outgoing words with eight zeros. Test low-level signals and truncation noise.
+
+**Rate limit for this choice.** BCLK is 12.288 MHz at 48 kHz and 24.576 MHz at 96 kHz. The latter is the specified maximum in secondary mode at 1.8 V for the [ADC](https://statics.cirrus.com/pubs/proDatasheet/CS5308P_Datasheet.pdf#page=13) and [DAC](https://statics.cirrus.com/pubs/proDatasheet/CS4308P_DS1317A3.pdf#page=13). Check tolerance, edge placement, duty cycle, loading and hold time. At 192 kHz this wiring needs 49.152 MHz. A two-lane 192 kHz simulation cannot qualify these parts in this mode. More lanes would need a new FPGA budget. Confirm control addressing for four devices, startup muting, analog full scale, filter delay and noise before freezing the converters.
 
 | Proposed connection | Direction | Function |
 | --- | --- | --- |
@@ -136,16 +202,18 @@ In the cable and controller diagrams, solid green boxes show logic in [revision 
 
 ```mermaid
 flowchart LR
-    pc["Front NETWORK<br/>PC or switch"] <--> phy["Ethernet PHY<br/>and magnetics"]
+    pc["Front NETWORK<br/>PC or switch"] <--> phy["U_NET · DP83867IRRGZR<br/>NE8FBH-M-Gb"]
     phy <--> na["PHY interface<br/>and clock crossing"]
     na <-->|Ethernet bytes| net["betty_network<br/>MAC and UDP audio"]
-    prev["Rear LINK A<br/>Previous box B"] <--> la["LINK A<br/>physical adapter"]
-    next["Rear LINK B<br/>Next box A"] <--> lb["LINK B<br/>physical adapter"]
+    prev["Rear LINK A<br/>Previous box B"] <--> pa["U_LA · DP83867IRRGZR<br/>NE8FDH-M-Gb"]
+    pa <--> la["LINK A framing<br/>and RGMII"]
+    next["Rear LINK B<br/>Next box A"] <--> pb["U_LB · DP83867IRRGZR<br/>NE8FDH-M-Gb"]
+    pb <--> lb["LINK B framing<br/>and RGMII"]
     la <-->|A records| grp["system_group<br/>BETTY-Link and grant"]
     lb <-->|B records| grp
-    usb["Front USB-C<br/>PC"] <--> dev["External USB<br/>device controller"]
+    usb["Front USB-C<br/>PC"] <--> dev["STM32H7S3L8H6<br/>USB HS device"]
     dev <-->|Local TDM| u["audio_bridge<br/>controller"]
-    sup["External<br/>supervisor"] <--> bridge["Controller<br/>bus adapter"]
+    sup["Same STM32<br/>Supervisor"] <--> bridge["Controller<br/>bus adapter"]
     bridge <-->|Management| net
     bridge <-->|Settings| reg["Registers<br/>and status"]
     classDef core fill:#d6f7ec,stroke:#08765c,color:#073e32,stroke-width:2px
@@ -153,14 +221,14 @@ flowchart LR
     classDef ext fill:#e8eef5,stroke:#68798e,color:#182636
     class net,grp,u,reg core
     class na,la,lb,bridge gap
-    class pc,phy,prev,next,usb,dev,sup ext
+    class pc,phy,prev,next,pa,pb,usb,dev,sup ext
 ```
 
-The USB controller and supervisor are roles. One MCU could perform both. The FPGA only sees local audio, management bytes and register transactions. NETWORK audio goes straight to the FPGA without passing through the MCU. No Wi-Fi or web server is implemented here.
+One STM32H7S3L8H6 handles both USB and supervision in this proposal. The FPGA only sees local audio, management bytes and register transactions. NETWORK audio goes straight to the FPGA without passing through the MCU. No Wi-Fi or web server is implemented here.
 
 **Can we wire a Gigabit PHY to this build today?** No. The [MAC receiver](../rtl/ethernet/mac_rx.v) and [transmitter](../rtl/ethernet/mac_tx.v) each move one byte per core clock. At the 125 MHz target that represents 1 Gbit/s in each direction. Both use the same internal clock in simulation. The top has no PHY receive clock, forwarded transmit clock, RGMII data pins, MDC or MDIO. The [16 positions per port](PHASE-9-RESULTS.md#bank-capacity) are a space reservation. No physical pins are assigned.
 
-**Do we need three Ethernet PHYs?** Only if the rear links also use Ethernet physical interfaces. The [LINK protocol](BETTY-LINK-PROTOCOL.md) leaves that choice open. The front MAC never forwards ordinary LAN frames to the rear sockets.
+**Why three Ethernet PHYs?** All three cables must work simultaneously. Each DP83867IRRGZR drives one cable. The rear adapters transport [BETTY-Link records](BETTY-LINK-PROTOCOL.md) independently. The front MAC never forwards ordinary LAN frames to the rear sockets.
 
 See the [twelve-channel simulation](FPGA-INTERFACES.md#local-usb-admission) for the local recording and playback checks. The [gateway example](#example-with-the-pc-on-the-middle-box) shows both PC connections in a chain.
 
@@ -219,14 +287,32 @@ Use **1.8 V single-ended RGMII** on the FPGA side. The [board study](PHASE-9-RES
 
 ## Rear LINK connections
 
-The two [NE8FDH-M-Gb](../../mechanical/PACKAGING.md#panel-selections) jacks connect adjacent boxes, B to A. The FPGA has one 22-bit input bus and one 22-bit output bus. Each carries two 11-bit interfaces. The [forwarding logic](../rtl/betty_link/management/system_group.v) separates grants from audio. These signals are internal.
+For the first prototype, use **two more DP83867IRRGZR PHYs** and two [NE8FDH-M-Gb](https://www.neutrik.com/en/product/ne8fdh-m-gb) jacks with integrated magnetics. Connect B to the next A. These are dedicated point-to-point BETTY ports. Plug a computer or switch into NETWORK only.
 
-| Connection | Proposed electrical path if using Gigabit PHYs | Purpose |
-| --- | --- | --- |
-| Rear A | FPGA bank 15 ↔ LINK A adapter ↔ dedicated PHY A ↔ jack A | Neighbour on the A side |
-| Rear B | FPGA bank 13 ↔ LINK B adapter ↔ dedicated PHY B ↔ jack B | Neighbour on the B side |
+| Path from this FPGA | Logic inside `system_group` | Board signals | Copper side |
+| --- | --- | --- | --- |
+| LINK A · bank 15 | `ingress[10:0]`, `egress[10:0]` | `LA_*` ↔ U_LA | Four pairs ↔ jack A ↔ previous B |
+| LINK B · bank 13 | `ingress[21:11]`, `egress[21:11]` | `LB_*` ↔ U_LB | Four pairs ↔ jack B ↔ next A |
 
-Each adapter would need its own 4+4 data lines, two controls, two clocks, MDC, MDIO, reset and interrupt. No external Ethernet switch sits between the boxes. **Rear LINK A and B remain separate.** Reusing this PHY family there would require two more PHYs and separate framing and clock adapters. The existing eleven-bit record buses cannot directly drive RGMII. Check both [LINK timing windows](BETTY-LINK-PROTOCOL.md#measured-transport-window) before making that choice. The NETWORK receive FIFO above is specific to the computer port.
+Each [11-bit interface](../rtl/betty_link/management/system_group.v) carries valid, first, last and eight data bits. A new adapter must wrap each record in a private Layer 2 frame, schedule transmission, check received framing and FCS, cross clock domains and supply a valid record or an erasure. The PHY handles the copper signalling. It cannot perform this conversion or elect the computer gateway.
+
+**Repeat the same physical circuit three times.** Apply the [RGZ pin table](#the-16-fpga-connections-to-the-front-phy) with the appropriate prefix. For example, pin 32 on U_NET drives `NET_RX_CLK`, pin 32 on U_LA drives `LA_RX_CLK`, and pin 32 on U_LB drives `LB_RX_CLK`. Keep all three recovered clocks separate. Provide each chip with an appropriate 25 MHz reference input, local bias, decoupling, straps and its own reset, interrupt, MDC and MDIO. A dedicated management bus per PHY allows repeating the strap address. Read back each ID, link mode and delay configuration individually. Confirm centre-tap compatibility on both Neutrik jack types before PCB release.
+
+**Count per box.** Three ports × (12 RGMII + 4 control) = **48 FPGA signals**. Bank 15 takes 32 and bank 13 takes 16 for these ports. The twelve copper pairs terminate at the PHYs. They consume no FPGA pins. See the [signal list](../contracts/board-signals.csv).
+
+### Can the rear PHYs meet the LINK deadline?
+
+The [ideal byte-stream test](BETTY-LINK-PROTOCOL.md#measured-transport-window) tolerated 134 additional 125 MHz clocks per hop for audio, or **1,072 ns**. Use the following estimate to decide what to measure first.
+
+| One direction across one cable | Time | Basis |
+| --- | ---: | --- |
+| Transmitting PHY · RGMII to copper | 88 ns | [TI nominal 1000BASE-T figure](https://www.ti.com/lit/ds/symlink/dp83867ir.pdf#page=14) |
+| Receiving PHY · copper to RGMII | 288 ns | Same table, nominal |
+| Remaining after both PHYs | 696 ns | 1,072 − 88 − 288 |
+| Example leading Ethernet bytes | 176 ns | 8 preamble/SFD + 14 untagged header bytes at 8 ns each, if sent after dispatch |
+| Remaining in this example | **520 ns** | Must also cover cable, skew, buffering, adapter logic, integrity checks, variation and margin |
+
+These figures are an estimate. [TI describes latency changes after a new link](https://www.ti.com/lit/ds/symlink/dp83867ir.pdf#page=26). A full 325-byte store-and-forward wait alone costs 2,600 ns. Test streaming reception with a final validity check before use. Confirm how to suppress an otherwise valid inner record on a bad outer FCS. Measure both directions through reconnects, phase changes and five hops, including the separate grant window. If the delay budget fails, revise the schedule or physical interface before releasing the design.
 
 ## Front USB-C electrical connections
 
@@ -236,8 +322,8 @@ Each adapter would need its own 4+4 data lines, two controls, two clocks, MDC, M
 flowchart TB
     jack["USB-C receptacle<br/>Amphenol 12401610E4#2A"]
     mcu["STM32H7S3L8H6 · 3.3 V I/O<br/>USB HS PHY, UAC2, DMA and SAI"]
-    pd["TPS25751D candidate<br/>Power negotiation and switching"]
-    shift["Fixed-direction level translation<br/>3.3 V and 1.8 V"]
+    pd["TPS25751DREFR<br/>Power negotiation and switching"]
+    shift["SN74AXC4T774<br/>3.3 V and 1.8 V"]
     clock["Common audio clock source<br/>BCLK and FS to both chips"]
     fpga["FPGA · audio_bridge<br/>Two TDM8 lanes each way"]
     jack <-->|D+ and D−| mcu
@@ -290,7 +376,7 @@ These are **six FPGA pins and eight STM32 audio pins**. Each SAI B block takes i
 
 ## Controller to Wi-Fi connection
 
-**Recommendation for the prototype** · Use **four-bit SDIO** between the STM32H7S3L8H6 and [ESP32-C5-WROOM-1U](https://documentation.espressif.com/esp32-c5-wroom-1_wroom-1u_datasheet_en.pdf#page=29). The [STM32 SDMMC1 peripheral](https://www.st.com/resource/en/datasheet/stm32h7s3l8.pdf#page=72) is the host. The C5 is an SDIO device running its own hotspot, HTTP server and WebSockets. It serves BETTY's web files from its own flash. Only commands, acknowledgements, state, meter samples and requested data need to cross the bus. No Linux computer is required for this split.
+**Recommendation for the prototype** · Use **four-bit SDIO** between the STM32H7S3L8H6 and [ESP32-C5-WROOM-1U-N16R8](https://documentation.espressif.com/esp32-c5-wroom-1_wroom-1u_datasheet_en.pdf#page=4). The [STM32 SDMMC1 peripheral](https://www.st.com/resource/en/datasheet/stm32h7s3l8.pdf#page=72) is the host. The C5 is an SDIO device running its own hotspot, HTTP server and WebSockets. It serves BETTY's web files from its own flash. Only commands, acknowledgements, state, meter samples and requested data need to cross the bus. No Linux computer is required for this split.
 
 ```mermaid
 flowchart TB

@@ -33,13 +33,29 @@ A standalone unit or the [current computer gateway](INTEGRATION-INTERFACE.md#pc-
 
 Keep twelve stable capture and playback positions per direction, slot 1 through 12 in physical order. Capture uses the local pre-strip FLEX samples and zeroes output positions. USB playback lanes are available as local sources for explicit routes. The fixed Main outputs do not create extra USB channels. The [top](../rtl/top/betty_system.v) pads the last four TDM slots. Keep the asynchronous USB peripheral outside the FPGA. An external audio clock defines TDM BCLK and frame sync, with two data lanes in and two out. The controller uses counts, timestamps and queue levels to produce explicit feedback for asynchronous playback. Resolve the clock source and verify CDC on both devices.
 
-The [integrated duplex test](../audit/local_duplex.v) drives a different signed sample on every slot and frame in both directions. It runs the actual `betty_system` hierarchy, including the twelve USB playback routes, output gating and serial transmitters. The two Main rows are explicitly routed to USB 1 and 2 in this fixture.
+The [integrated duplex test](../audit/local_duplex.v) drives a different signed sample on every slot and frame in both directions. It runs the actual `betty_system` hierarchy, including the twelve USB playback routes, output gating and serial transmitters. The first three patches route USB 1 and 2 to Main. The [two stage scenes](#six-inputs-and-six-aux-outputs) use local sources for Main.
 
 | FLEX configuration | Local recording slots 1–12 | USB playback checked inside the mixer | FLEX DAC data on simulated TDM lanes |
 | --- | --- | --- | --- |
 | 12 inputs | All 12 live | All 12 rows | All 12 silent |
 | 8 inputs, 4 outputs | 1–8 live, 9–12 silent | All 12 rows | 1–8 silent, 9–12 live |
 | 12 outputs | All 12 silent | All 12 rows | All 12 live |
+
+#### Six inputs and six AUX outputs
+
+The [live setup](FPGA-INTERCONNECT.md#six-musicians-and-a-recording-computer) keeps Main L/R, AUX 1–6 and multitrack recording separate. Two additional scenes exercise FLEX 01–06 as sources and 07–12 as destinations, with the same fixed twelve-slot USB interface.
+
+| Signal | Test patch | Independent check |
+| --- | --- | --- |
+| USB capture | Raw FLEX 01–06, then zeros | Compare both outgoing TDM lanes bit by bit while mixes run. |
+| Main L/R | Each side uses all six inputs. Weight odd channels 3/16 and even channels 1/16 on L. Reverse the weights on R. | Compare the two fixed DAC words with signed sums rounded to nearest even. |
+| Six AUX mixes | Each row weights its own input 8/16 and the other five inputs 1/16 each. | Compare each FLEX output separately. Check the input-assigned DAC positions stay zero. |
+| Scene A · six returns | Add USB playback n at 2/16 to AUX n for n = 1…6. | Each returned sample must reach only its assigned bus. |
+| Scene B · host loss | Leave all eight live outputs local. Drop the USB attachment signal at tick 26 while TDM clocks continue. | Require capture to go silent, the controller port to disable and every local DAC bit to continue matching the expected mix. |
+
+Scene A uses 60 route terms and scene B uses 54, including six silent rows. Both fit the [86-term admission limit](INTEGRATION-INTERFACE.md). The sends use raw inputs at fixed gains. No physical USB packets, live plug-ins, audio drivers, processed send presets or analog loads are simulated. Host loss does not model a power failure.
+
+#### Reproduction and limits
 
 Each case runs at 48 and 96 kHz with a common simulated bit clock and frame marker for both bridges. After startup, the test checks 32 consecutive frames per case, including both lanes, idle slots, padding and the three-frame offset for this clock phase. It checks for new queue and framing errors. The [comparison log](../reports/audit/local-duplex.txt) records tool versions and source hashes. This covers local PCM through the FPGA. USB enumeration, host transfers, clock drift between components and sustained MCU throughput need separate tests.
 

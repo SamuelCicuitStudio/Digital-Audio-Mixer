@@ -2,6 +2,8 @@
 
 [Phase 9 study](PHASE-9-RESULTS.md) · [Connector and board envelope](../../mechanical/PACKAGING.md) · [Product power](../../docs/research/POWER.md) · [Results](../reports/audit/board.json)
 
+See the [prototype parts per BETTY](FPGA-INTERCONNECT.md#prototype-parts-per-betty) for exact device numbers, quantities and interface assignments.
+
 **Hold final selection.** Retain one XC7A200T-2FBG484I per box. Recheck the provisional 142 × 90 mm PCB envelope after package escape, high-speed routes, isolation and airflow studies. Keep 48 and 96 kHz as separate design cases and 192 kHz as a conditional stress profile. No rate has passed full system timing. The [integrated top](../rtl/top/betty_system.v) still exposes internal buses. The [bank exercise](PHASE-9-RESULTS.md#bank-capacity) assumes additional board adapters.
 
 ## Converters
@@ -53,7 +55,7 @@ Compare gigabit full-duplex PHYs with a 1.8 V MAC option, independent receive cl
 
 Reserve a simultaneous full-duplex path for **each** rear RJ45. Evaluate CAT5e/CAT6 at 1, 10, 30, 50 and 100 m as test points, including patch joins and interference. Maximum supported length is unknown. Provision isolation and transient protection for the selected physical layer. Check misconnection to NETWORK. The [record and timing sweep](BETTY-LINK-PROTOCOL.md) gives 345 bytes per sample per direction and up to 134 extra byte clocks in one aligned simulation. That 1.072 µs margin includes every additional delay before the tested receive boundary. It is not a cable rating. The comparison in the rate table assumes two Ethernet slots totaling 447 bytes. Actual encapsulation and receive gating must be tested again.
 
-Compare a gigabit PHY on each port against a separately framed source-synchronous option. The former consumes the bank reservations below. The latter must fit duplex data and clock in four cable pairs and needs a new electrical, coding, skew and isolation budget. Reject an option that fits raw throughput but misses the grant, cannot recover timing or adds unbudgeted samples. Test five hops both ways, split, reconnect, CRC loss, restart and worst phase variation. Require zero undetected corruption, duplicate source owners and stale replay in the injected test set. Collect physical error counts, observation hours and confidence bounds before setting a field reliability claim.
+Evaluate the [two rear DP83867IRRGZR PHYs](FPGA-INTERCONNECT.md#rear-link-connections) first. Compare against a separately framed source-synchronous option if needed. The PHYs use the existing RGMII bank reservations. For the alternative, fit duplex data and clock in four cable pairs and draw up a new electrical, coding, skew and isolation budget. Reject an option that fits raw throughput but misses the grant, cannot recover timing or adds unbudgeted samples. Test five hops both ways, split, reconnect, CRC loss, restart and worst phase variation. Require zero undetected corruption, duplicate source owners and stale replay in the injected test set. Collect physical error counts, observation hours and confidence bounds before setting a field reliability claim.
 
 ## Optional history
 

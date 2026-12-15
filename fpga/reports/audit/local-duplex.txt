@@ -3,12 +3,16 @@ Verilator 5.020 2024-01-01 rev (Debian 5.020-1)
 DUPLEX rate=48000 FLEX_in=12 playback_rows=12 frames=32 bits_per_output=16384
 DUPLEX rate=48000 FLEX_in=8 playback_rows=12 frames=32 bits_per_output=16384
 DUPLEX rate=48000 FLEX_in=0 playback_rows=12 frames=32 bits_per_output=16384
+STAGE rate=48000 FLEX_in=6 AUX=6 main=2 returns=6 detach=0 frames=32 bits_per_output=16384
+STAGE rate=48000 FLEX_in=6 AUX=6 main=2 returns=0 detach=1 frames=32 bits_per_output=16384
 DUPLEX rate=96000 FLEX_in=12 playback_rows=12 frames=32 bits_per_output=16384
 DUPLEX rate=96000 FLEX_in=8 playback_rows=12 frames=32 bits_per_output=16384
 DUPLEX rate=96000 FLEX_in=0 playback_rows=12 frames=32 bits_per_output=16384
-PASS local_duplex cases=6
-a0989ac25a0f9b4ad4036a0f8b59ae46e65d1f918df3c64a41840762782d80c9  audit/local_duplex.v
-1ba52fc44e4110f037e2567a24765af0a7e29572a76e9229fb968f9946734598  audit/local_duplex.sh
+STAGE rate=96000 FLEX_in=6 AUX=6 main=2 returns=6 detach=0 frames=32 bits_per_output=16384
+STAGE rate=96000 FLEX_in=6 AUX=6 main=2 returns=0 detach=1 frames=32 bits_per_output=16384
+PASS local_duplex cases=10
+81cabd08208d8b0d427496b84dd270bc23c9f77ce39fc1f27b5a6a28d3414e80  audit/local_duplex.v
+79880bbb20afc82040f2322f7a330468e7d0ce87debad91129804493fb2b19ff  audit/local_duplex.sh
 0fb3f8be00a696ecf247f032e75c339c9ed01f2fb0d8acf2b6790f301ca60c4b  simulation/system.f
 4679518a8ef36753024ffd24b59e9a5790c9a75029349ef76026b501199ee4a2  build/vectors/system.cfg
 d99a8812e7662f06b90f71e6d1adf960be3e07fd71f0b747192753f0612a4e9a  rtl/dsp/arithmetic/round_sat.v

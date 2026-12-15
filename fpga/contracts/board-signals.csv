@@ -1,9 +1,9 @@
 Bank,VCCO_V,Budget group,Proposed signals,Pads,FPGA direction,Other end,Purpose / constraint
-16,1.8,"ADC data, BCLK, FS",ADC_SD0 ADC_SD1,2,In,Converter group,adc_in. FLEX 01 through 12 plus four unused slots
+16,1.8,"ADC data, BCLK, FS",ADC_SD0 ADC_SD1,2,In,U_ADC0 and U_ADC1 CS5308P-DN,adc_in. FLEX 01 through 12 plus four unused slots
 16,1.8,"ADC data, BCLK, FS",ADC_BCLK ADC_FS,2,In,Converter group,adc_clk and adc_fs from clock fanout
-16,1.8,DAC data,DAC_SD0 DAC_SD1,2,Out,DAC bank,dac_out. FLEX plus fixed Main L/R and two zeros
-16,1.8,"USB controller data, BCLK, FS",USB_REC0 USB_REC1,2,Out,USB audio group,usb_out to SAI1 via voltage translation
-16,1.8,"USB controller data, BCLK, FS",USB_PLAY0 USB_PLAY1,2,In,USB audio group,usb_in from SAI2 via voltage translation
+16,1.8,DAC data,DAC_SD0 DAC_SD1,2,Out,U_DAC0 and U_DAC1 CS4308P-DN,dac_out. FLEX plus fixed Main L/R and two zeros
+16,1.8,"USB controller data, BCLK, FS",USB_REC0 USB_REC1,2,Out,STM32H7S3L8H6 via SN74AXC4T774,usb_out to SAI1 via voltage translation
+16,1.8,"USB controller data, BCLK, FS",USB_PLAY0 USB_PLAY1,2,In,STM32H7S3L8H6 via SN74AXC4T774,usb_in from SAI2 via voltage translation
 16,1.8,"USB controller data, BCLK, FS",USB_BCLK USB_FS,2,In,USB audio group,usb_clk and usb_fs from a common clock source
 16,1.8,"MCU SPI, mute, permit",SUP_SCK SUP_CS_N SUP_MOSI,3,Out,Supervisor and independent inhibit,FPGA-master supervisor poll trial
 16,1.8,"MCU SPI, mute, permit",SUP_MISO,1,In,Supervisor and independent inhibit,Supervisor reply
@@ -13,21 +13,21 @@ Bank,VCCO_V,Budget group,Proposed signals,Pads,FPGA direction,Other end,Purpose 
 16,1.8,"core clock, tick, lock, sync, oscillator bus",CLK_SCL CLK_SDA,2,Bidirectional,Timing circuitry,Proposed generator register access
 16,1.8,diagnostics,DIAG_DEADLINE DIAG_FAULT DIAG_READY DIAG_OWNER,4,Out,Test headers,Observation points only
 16,1.8,expansion,EXP[7:0],8,Reserved,Future expansion,Keep inactive. No peripheral assigned
-15,1.8,NETWORK RGMII and control,NET_TX_D[3:0] NET_TX_CTRL NET_GTX_CLK,6,Out,Front PHY,DDR data with forwarded clock
-15,1.8,NETWORK RGMII and control,NET_RX_D[3:0] NET_RX_CTRL NET_RX_CLK,6,In,Front PHY,DDR data and recovered clock
-15,1.8,NETWORK RGMII and control,NET_MDC NET_RESET_N,2,Out,Front PHY,Register clock and reset
-15,1.8,NETWORK RGMII and control,NET_MDIO,1,Bidirectional,Front PHY,Turnaround and pull-up
-15,1.8,NETWORK RGMII and control,NET_INT_N,1,In,Front PHY,Interrupt after configuration. Keep high at reset
-15,1.8,LINK A RGMII and control,LA_TX_D[3:0] LA_TX_CTRL LA_GTX_CLK,6,Out,Rear A if RGMII,DDR data with forwarded clock
-15,1.8,LINK A RGMII and control,LA_RX_D[3:0] LA_RX_CTRL LA_RX_CLK,6,In,Rear A if RGMII,DDR data and recovered clock
-15,1.8,LINK A RGMII and control,LA_MDC LA_RESET_N,2,Out,Rear A if RGMII,Register clock and reset
-15,1.8,LINK A RGMII and control,LA_MDIO,1,Bidirectional,Rear A if RGMII,Turnaround and pull-up
-15,1.8,LINK A RGMII and control,LA_INT_N,1,In,Rear A if RGMII,Interrupt after configuration. Keep high at reset
-13,1.8,LINK B RGMII and control,LB_TX_D[3:0] LB_TX_CTRL LB_GTX_CLK,6,Out,Rear B if RGMII,DDR data with forwarded clock
-13,1.8,LINK B RGMII and control,LB_RX_D[3:0] LB_RX_CTRL LB_RX_CLK,6,In,Rear B if RGMII,DDR data and recovered clock
-13,1.8,LINK B RGMII and control,LB_MDC LB_RESET_N,2,Out,Rear B if RGMII,Register clock and reset
-13,1.8,LINK B RGMII and control,LB_MDIO,1,Bidirectional,Rear B if RGMII,Turnaround and pull-up
-13,1.8,LINK B RGMII and control,LB_INT_N,1,In,Rear B if RGMII,Interrupt after configuration. Keep high at reset
+15,1.8,NETWORK RGMII and control,NET_TX_D[3:0] NET_TX_CTRL NET_GTX_CLK,6,Out,U_NET DP83867IRRGZR,DDR data with forwarded clock
+15,1.8,NETWORK RGMII and control,NET_RX_D[3:0] NET_RX_CTRL NET_RX_CLK,6,In,U_NET DP83867IRRGZR,DDR data and recovered clock
+15,1.8,NETWORK RGMII and control,NET_MDC NET_RESET_N,2,Out,U_NET DP83867IRRGZR,Register clock and reset
+15,1.8,NETWORK RGMII and control,NET_MDIO,1,Bidirectional,U_NET DP83867IRRGZR,Turnaround and pull-up
+15,1.8,NETWORK RGMII and control,NET_INT_N,1,In,U_NET DP83867IRRGZR,Interrupt after configuration. Keep high at reset
+15,1.8,LINK A RGMII and control,LA_TX_D[3:0] LA_TX_CTRL LA_GTX_CLK,6,Out,U_LA DP83867IRRGZR,DDR data with forwarded clock
+15,1.8,LINK A RGMII and control,LA_RX_D[3:0] LA_RX_CTRL LA_RX_CLK,6,In,U_LA DP83867IRRGZR,DDR data and recovered clock
+15,1.8,LINK A RGMII and control,LA_MDC LA_RESET_N,2,Out,U_LA DP83867IRRGZR,Register clock and reset
+15,1.8,LINK A RGMII and control,LA_MDIO,1,Bidirectional,U_LA DP83867IRRGZR,Turnaround and pull-up
+15,1.8,LINK A RGMII and control,LA_INT_N,1,In,U_LA DP83867IRRGZR,Interrupt after configuration. Keep high at reset
+13,1.8,LINK B RGMII and control,LB_TX_D[3:0] LB_TX_CTRL LB_GTX_CLK,6,Out,U_LB DP83867IRRGZR,DDR data with forwarded clock
+13,1.8,LINK B RGMII and control,LB_RX_D[3:0] LB_RX_CTRL LB_RX_CLK,6,In,U_LB DP83867IRRGZR,DDR data and recovered clock
+13,1.8,LINK B RGMII and control,LB_MDC LB_RESET_N,2,Out,U_LB DP83867IRRGZR,Register clock and reset
+13,1.8,LINK B RGMII and control,LB_MDIO,1,Bidirectional,U_LB DP83867IRRGZR,Turnaround and pull-up
+13,1.8,LINK B RGMII and control,LB_INT_N,1,In,U_LB DP83867IRRGZR,Interrupt after configuration. Keep high at reset
 13,1.8,Management byte bus and control,MGMT_D[7:0],8,Bidirectional,Controller bridge,High impedance on reset or turnaround
 13,1.8,Management byte bus and control,MGMT_CLK MGMT_CS_N MGMT_DIR,3,Out,Controller bridge,Clocked bus proposal only
 13,1.8,Management byte bus and control,MGMT_VALID MGMT_READY,2,Bidirectional,Controller bridge,Producer drives valid. Consumer drives ready. Change roles only during turnaround

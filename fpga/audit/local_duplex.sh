@@ -21,9 +21,11 @@ cmp build/vectors/system.cfg "$out/system.cfg"
 for engine in iv vl; do
     log="$out/$engine.log"
     if grep -E 'FAIL|%Error|^ERROR:' "$log"; then exit 1; fi
-    grep -E '^(DUPLEX |PASS )' "$log" >"$out/$engine.rows"
-    grep -qx 'PASS local_duplex cases=6' "$log"
+    grep -E '^(DUPLEX |STAGE |PASS )' "$log" >"$out/$engine.rows"
+    grep -qx 'PASS local_duplex cases=10' "$log"
     for rate in 48000 96000; do
+        grep -qx "STAGE rate=$rate FLEX_in=6 AUX=6 main=2 returns=6 detach=0 frames=32 bits_per_output=16384" "$log"
+        grep -qx "STAGE rate=$rate FLEX_in=6 AUX=6 main=2 returns=0 detach=1 frames=32 bits_per_output=16384" "$log"
         for n in 12 8 0; do
             grep -qx "DUPLEX rate=$rate FLEX_in=$n playback_rows=12 frames=32 bits_per_output=16384" "$log"
         done
