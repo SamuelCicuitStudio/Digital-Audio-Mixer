@@ -18,6 +18,31 @@ class Approval:
     mapping_ready: bool
 
 
+def _uint(value, bits):
+    # Equality alone accepts True as 1 and whole-number floats as integers.
+    return type(value) is int and 0 <= value < 1 << bits
+
+
+def _valid_receipt(receipt):
+    return (
+        type(receipt) is Approval
+        and _uint(receipt.boot, 64)
+        and _uint(receipt.generation, 64)
+        and _uint(receipt.target, 12)
+        and _uint(receipt.stage, 3)
+        and all(
+            type(flag) is bool
+            for flag in (
+                receipt.inhibited,
+                receipt.old_path_drained,
+                receipt.isolated,
+                receipt.physical_readback_ok,
+                receipt.mapping_ready,
+            )
+        )
+    )
+
+
 class Interlock:
     """Begin only after inhibited startup and verified idle configuration.
 
@@ -28,10 +53,12 @@ class Interlock:
 
     def __init__(self, boot, profile, active, nonce):
         if not (
-            0 < boot < 2**64
+            _uint(boot, 64)
+            and boot != 0
+            and _uint(profile, 3)
             and profile in (0, 1, 2, 4, 5, 6)
-            and 0 <= active < 4096
-            and 0 <= nonce < 4096
+            and _uint(active, 12)
+            and _uint(nonce, 12)
         ):
             raise ValueError("initial status")
         self.boot = boot
@@ -55,18 +82,24 @@ class Interlock:
             raise ValueError("hold external mute and restart")
 
     def watch(self, now):
-        self.check(now >= self.last and (not self.stage or now < self.deadline))
+        self.check(
+            type(now) is int
+            and now >= self.last
+            and (not self.stage or now < self.deadline)
+        )
         self.last = now
+
+    def _readback(self, txn, status, txn_again):
+        self.check(all(_uint(word, 32) for word in (txn, status, txn_again)))
+        self.check(txn == txn_again)
 
     def idle_readback(self, txn, status, txn_again, now):
         """Poll even without a pending change. Inhibit on an unexpected state."""
         self.watch(now)
+        self._readback(txn, status, txn_again)
+        self.check(self.stage == 0 and txn == (self.nonce << 12) | self.active)
         self.check(
-            self.stage == 0 and txn == txn_again == (self.nonce << 12) | self.active
-        )
-        self.check(
-            0 <= status < 2**32
-            and status & 0xFFFFFF
+            status & 0xFFFFFF
             == (1 << 23) | (self.profile << 20) | (32 << 14) | self.active
         )
 
@@ -74,8 +107,9 @@ class Interlock:
         self.watch(now)
         self.check(
             not self.stage
+            and _uint(target, 12)
             and self.active != target
-            and 0 <= target < 4096
+            and type(deadline) is int
             and deadline > now
             and self.generation < 2**64 - 1
         )
@@ -93,7 +127,8 @@ class Interlock:
         """
         self.watch(now)
         stage = self.stage
-        self.check(stage in (3, 4, 6))
+        self._readback(txn, status, txn_again)
+        self.check(stage in (3, 4, 6) and _valid_receipt(receipt))
         self.check(
             (receipt.boot, receipt.generation, receipt.target, receipt.stage)
             == (self.boot, self.generation, self.target, stage)
@@ -109,10 +144,9 @@ class Interlock:
         state = 0 if stage == 6 else stage
         active = self.target if state == 0 else self.active
         level = 32 if state == 0 else 0
-        self.check(txn == txn_again == (state << 24) | token)
+        self.check(txn == (state << 24) | token)
         self.check(
-            0 <= status < 2**32
-            and status & 0xFFFFFF
+            status & 0xFFFFFF
             == (1 << 23) | (self.profile << 20) | (level << 14) | active
         )
         if stage == 6:

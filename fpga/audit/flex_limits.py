@@ -10,7 +10,9 @@ from dataclasses import replace
 from pathlib import Path
 
 sys.path.insert(0, str(Path("reference_models").resolve()))
+sys.path.insert(0, str(Path("tests/regression").resolve()))
 from flex_policy import Approval, Interlock
+from test_flex_policy import challenge
 
 
 def replay(folder):
@@ -98,6 +100,7 @@ def replay(folder):
     return {
         "illegal_idle_detected": True,
         "transactions": gate.generation,
+        "malformed_inputs_rejected": challenge(pairs[:3]),
         "rtl_readbacks": len(pairs),
         "latched_faults_in_independent_trials": rejected,
         "expected_token_collision_rejections": 3,
@@ -161,6 +164,10 @@ def collect(folder):
         "policy_sha256": hashlib.sha256(
             Path("reference_models/flex_policy.py").read_bytes()
         ).hexdigest(),
+        "checkers": {
+            f: hashlib.sha256(Path(f).read_bytes()).hexdigest()
+            for f in ("audit/flex_limits.py", "tests/regression/test_flex_policy.py")
+        },
         "readback_sha256": hashlib.sha256(
             (folder / "readback.txt").read_bytes()
         ).hexdigest(),

@@ -70,6 +70,17 @@ Architectural risk at [betty_system.v L90](https://github.com/SamuelCicuitStudio
 - Effort L · Depends on MCU, board interlocks.
 - Missing validation · The [guarded transaction](INTEGRATION-INTERFACE.md#changing-flex-direction-while-powered) now requires two acknowledgments and applies the new mask on a sample boundary. [Simulation](../reports/audit/repairs.json) covers ramps, stalls and invalid replies. Physical sense, switch control and a trusted adapter remain open.
 
+### B33
+
+**P0 · FLEX supervisor · Malformed local observations could authorize a change**
+
+The [original offline policy](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/blob/580d2b4/fpga/reference_models/flex_policy.py#L90-L111) treated nonempty strings as true. At the first isolation checkpoint, a receipt containing `inhibited="false"` produced the write word `0x5100103e`. A missing idle status also raised a type error without latching the inhibit request. A controller following that example could advance a direction change without evidence that the output was muted.
+
+- Require exact boolean observations, integer identity fields, two matching 32-bit transaction reads, a 32-bit status and finite integer watchdog times. Reject malformed startup data before arming.
+- [Change one field at a time](../tests/regression/test_flex_policy.py) across startup, idle, request and all approval stages. Attempt a valid retry after each runtime fault and require a persistent inhibit. Replay valid and stale records across token wrap.
+- Effort S · Depends on B02, a trusted local source and a monotonic watchdog.
+- Resolved · The [controller model replay](../reports/audit/flex-proof-U.json) rejects all 414 malformed examples. The 12,291 RTL snapshots and the previous 12,506 rejection trials still agree. This correction covers the reference policy. A real supervisor must default to mute before initialization and enforce independent readback. Physical switching remains open under B02.
+
 ### B10
 
 **P0 · Feedback · Local ordering cannot see loops through a PC or another device**

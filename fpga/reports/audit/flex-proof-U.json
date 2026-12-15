@@ -1,0 +1,61 @@
+{
+  "scope": "Binary state after reset, no register upsets in proof. Token wrap and invalid-state deposit tested separately in simulation. No supervisor, analog or physical test.",
+  "sources": {
+    "rtl/top/betty_system.v": "79cb484eb4529a3821ab43761c11f4bc4eb18a228919b8602574018d01717506",
+    "audit/flex_proof.v": "33f620315fe1f046b439c8ca2dc4a92d54c545080cde5971944611c97418b948",
+    "audit/flex_proof.sh": "35bb76c399cce7e44e0ff7aaeebdf289ec3aed903f663b1fcd6dbfaaea39bc10",
+    "audit/flex_limits.v": "b3a23769ffe8a53dea07d86f4ce76f39a4a1ffe6024c4a45e4009ae2e497ef2c"
+  },
+  "formal": "Yosys 0.33 (git sha1 2584903a060)",
+  "proof": {
+    "base": {
+      "assume_first": "rst",
+      "check_second": "step",
+      "verdict": "proved",
+      "variables": 9666,
+      "clauses": 26379
+    },
+    "inductive": {
+      "assume_first": "invariant",
+      "check_second": "step",
+      "verdict": "proved",
+      "variables": 9666,
+      "clauses": 26379
+    },
+    "witness": {
+      "assume_first": "invariant",
+      "check_second": "negative",
+      "verdict": "expected counterexample",
+      "variables": 9666,
+      "clauses": 26379
+    }
+  },
+  "offline_supervisor": {
+    "illegal_idle_detected": true,
+    "transactions": 4097,
+    "malformed_inputs_rejected": {
+      "setup": 32,
+      "idle": 28,
+      "request": 21,
+      "watch": 9,
+      "receipt": 228,
+      "read": 96
+    },
+    "rtl_readbacks": 12291,
+    "latched_faults_in_independent_trials": 12506,
+    "expected_token_collision_rejections": 3,
+    "model_only": true
+  },
+  "policy_sha256": "e4a66c96194130fb900553144debb3cb4c06279b46018f63b648575a094388da",
+  "checkers": {
+    "audit/flex_limits.py": "be975edd61e76178c35b9589f1039507d4538c39727ee1cc5a6f4577e24b1d43",
+    "tests/regression/test_flex_policy.py": "b808f9bc25c7f2f6d2cb682408fccca00168d0b56c34bcb8dd65f9460d63427b"
+  },
+  "readback_sha256": "2a503fdf57439ada66b5903aa4e942a736cbdfe98e9d0a66c5470f26b2819250",
+  "simulation": "Icarus Verilog version 12.0 (stable) ()",
+  "observed": "PASS flex_limits transactions=4097 first_reused=4097 invalid_held_ticks=65 reset_recovered=1",
+  "limitations": [
+    "Low 24 bits repeat at transaction 4097 for an alternating mask.",
+    "Injected state 7 held at full ramp until reset."
+  ]
+}
