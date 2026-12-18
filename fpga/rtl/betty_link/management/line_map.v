@@ -20,6 +20,9 @@ module line_map (
     reg [2:0] old_left,old_right,remaining_a,remaining_b;
     reg [1:0] stable;
     reg scanning,initialized;
+`ifdef BETTY_CONTROL_PROOF
+    always @* assert(!scanning || !ready);
+`endif
     wire altered=!initialized || path_a!=old_a || path_b!=old_b ||
                  uid!=old_uid || preferred!=preferred_id ||
                  count_a!=old_left || count_b!=old_right;

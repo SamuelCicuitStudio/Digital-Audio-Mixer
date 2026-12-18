@@ -1,0 +1,286 @@
+ball,bank,VCCO,function,net,FPGA,peer,role
+A1,35,1.8,IO_L1N_T0_AD4N_35,NC,-,-,hold
+A13,16,1.8,IO_L10P_T1_16,NC,-,-,hold
+A14,16,1.8,IO_L10N_T1_16,NC,-,-,hold
+A15,16,1.8,IO_L9P_T1_DQS_16,NC,-,-,hold
+A16,16,1.8,IO_L9N_T1_DQS_16,NC,-,-,hold
+A18,16,1.8,IO_L17P_T2_16,NC,-,-,hold
+A19,16,1.8,IO_L17N_T2_16,NC,-,-,hold
+A20,16,1.8,IO_L16N_T2_16,NC,-,-,hold
+A21,16,1.8,IO_L21N_T3_DQS_16,NC,-,-,hold
+AA1,34,1.8,IO_L7P_T1_34,NC,-,-,hold
+AA10,13,1.8,IO_L9P_T1_DQS_13,NC,-,-,hold
+AA11,13,1.8,IO_L9N_T1_DQS_13,NC,-,-,hold
+AA13,13,1.8,IO_L3P_T0_DQS_13,LB_TX_CTRL,out,U_LB.37,new PHY adapter
+AA14,13,1.8,IO_L5N_T0_13,LB_RX_D2,in,U_LB.35,new PHY adapter
+AA15,13,1.8,IO_L4P_T0_13,LB_RX_D0,in,U_LB.33,new PHY adapter
+AA16,13,1.8,IO_L1N_T0_13,LB_TX_D0,out,U_LB.28,new PHY adapter
+AA18,14,1.8,IO_L17P_T2_A14_D30_14,NC,-,-,hold
+AA19,14,1.8,IO_L15P_T2_DQS_RDWR_B_14,NC,-,-,hold
+AA20,14,1.8,IO_L8P_T1_D11_14,NC,-,-,hold
+AA21,14,1.8,IO_L8N_T1_D12_14,NC,-,-,hold
+AA3,34,1.8,IO_L9N_T1_DQS_34,NC,-,-,hold
+AA4,34,1.8,IO_L11N_T1_SRCC_34,NC,-,-,hold
+AA5,34,1.8,IO_L10P_T1_34,NC,-,-,hold
+AA6,34,1.8,IO_L18N_T2_34,NC,-,-,hold
+AA8,34,1.8,IO_L22P_T3_34,NC,-,-,hold
+AA9,13,1.8,IO_L8P_T1_13,LB_RESET_N,out,U_LB.43,new PHY adapter
+AB1,34,1.8,IO_L7N_T1_34,NC,-,-,hold
+AB10,13,1.8,IO_L8N_T1_13,LB_INT_N,in,U_LB.44,new PHY adapter
+AB11,13,1.8,IO_L7P_T1_13,LB_MDC,out,U_LB.16,new PHY adapter
+AB12,13,1.8,IO_L7N_T1_13,LB_MDIO,io,U_LB.17,new PHY adapter
+AB13,13,1.8,IO_L3N_T0_DQS_13,LB_GTX_CLK,out,U_LB.29,new PHY adapter
+AB15,13,1.8,IO_L4N_T0_13,LB_RX_D1,in,U_LB.34,new PHY adapter
+AB16,13,1.8,IO_L2P_T0_13,LB_TX_D2,out,U_LB.26,new PHY adapter
+AB17,13,1.8,IO_L2N_T0_13,LB_TX_D3,out,U_LB.25,new PHY adapter
+AB18,14,1.8,IO_L17N_T2_A13_D29_14,NC,-,-,hold
+AB2,34,1.8,IO_L8N_T1_34,NC,-,-,hold
+AB20,14,1.8,IO_L15N_T2_DQS_DOUT_CSO_B_14,NC,-,-,hold
+AB21,14,1.8,IO_L10P_T1_D14_14,NC,-,-,hold
+AB22,14,1.8,IO_L10N_T1_D15_14,NC,-,-,hold
+AB3,34,1.8,IO_L8P_T1_34,NC,-,-,hold
+AB5,34,1.8,IO_L10N_T1_34,NC,-,-,hold
+AB6,34,1.8,IO_L20N_T3_34,NC,-,-,hold
+AB7,34,1.8,IO_L20P_T3_34,NC,-,-,hold
+AB8,34,1.8,IO_L22N_T3_34,NC,-,-,hold
+B1,35,1.8,IO_L1P_T0_AD4P_35,NC,-,-,hold
+B13,16,1.8,IO_L8N_T1_16,NC,-,-,hold
+B15,16,1.8,IO_L7P_T1_16,RESET,in,inhibit/reset,rst
+B16,16,1.8,IO_L7N_T1_16,NC,-,-,hold
+B17,16,1.8,IO_L11P_T1_SRCC_16,USB_BCLK,in,timing tree,usb_clk
+B18,16,1.8,IO_L11N_T1_SRCC_16,NC,-,-,hold
+B2,35,1.8,IO_L2N_T0_AD12N_35,NC,-,-,hold
+B20,16,1.8,IO_L16P_T2_16,NC,-,-,hold
+B21,16,1.8,IO_L21P_T3_DQS_16,NC,-,-,hold
+B22,16,1.8,IO_L20N_T3_16,NC,-,-,hold
+C13,16,1.8,IO_L8P_T1_16,HW_MUTE,in,inhibit/reset,mute
+C14,16,1.8,IO_L3P_T0_DQS_16,DAC_SD1,out,U_DAC1.ASP_DIN1,dac_out[1]
+C15,16,1.8,IO_L3N_T0_DQS_16,USB_FS,in,timing tree,usb_fs
+C17,16,1.8,IO_L12N_T1_MRCC_16,NC,-,-,hold
+C18,16,1.8,IO_L13P_T2_MRCC_16,ADC_BCLK,in,timing tree,adc_clk
+C19,16,1.8,IO_L13N_T2_MRCC_16,NC,-,-,hold
+C2,35,1.8,IO_L2P_T0_AD12P_35,NC,-,-,hold
+C20,16,1.8,IO_L19N_T3_VREF_16,NC,-,-,hold
+C22,16,1.8,IO_L20P_T3_16,NC,-,-,hold
+D1,35,1.8,IO_L3N_T0_DQS_AD5N_35,NC,-,-,hold
+D14,16,1.8,IO_L6P_T0_16,NC,-,-,hold
+D15,16,1.8,IO_L6N_T0_VREF_16,NC,-,-,hold
+D16,16,1.8,IO_L5N_T0_16,USB_REC0,out,AXC A>B MCU E1,usb_out[0]
+D17,16,1.8,IO_L12P_T1_MRCC_16,CORE_CLK,in,timing tree,clk
+D19,16,1.8,IO_L14N_T2_SRCC_16,NC,-,-,hold
+D2,35,1.8,IO_L4N_T0_35,NC,-,-,hold
+D20,16,1.8,IO_L19P_T3_16,NC,-,-,hold
+D21,16,1.8,IO_L23N_T3_16,AUDIO_PERMIT,in,conditioned status,new control
+D22,16,1.8,IO_L22N_T3_16,NC,-,-,hold
+E1,35,1.8,IO_L3P_T0_DQS_AD5P_35,NC,-,-,hold
+E13,16,1.8,IO_L4P_T0_16,USB_PLAY0,in,AXC B>A MCU M12,usb_in[0]
+E14,16,1.8,IO_L4N_T0_16,USB_PLAY1,in,AXC B>A MCU M6,usb_in[1]
+E16,16,1.8,IO_L5P_T0_16,USB_REC1,out,AXC A>B MCU F5,usb_out[1]
+E17,16,1.8,IO_L2N_T0_16,ADC_SD1,in,U_ADC1.ASP_DOUT1,adc_in[1]
+E18,16,1.8,IO_L15N_T2_DQS_16,NC,-,-,hold
+E19,16,1.8,IO_L14P_T2_SRCC_16,NC,-,-,hold
+E2,35,1.8,IO_L4P_T0_35,NC,-,-,hold
+E21,16,1.8,IO_L23P_T3_16,CLOCK_LOCK,in,conditioned status,new control
+E22,16,1.8,IO_L22P_T3_16,NC,-,-,hold
+E3,35,1.8,IO_L6N_T0_VREF_35,NC,-,-,hold
+F1,35,1.8,IO_L5N_T0_AD13N_35,NC,-,-,hold
+F13,16,1.8,IO_L1P_T0_16,ADC_FS,in,timing tree,adc_fs
+F14,16,1.8,IO_L1N_T0_16,ADC_SD0,in,U_ADC0.ASP_DOUT1,adc_in[0]
+F15,16,1.8,IO_0_16,SYNC_IN,in,conditioned status,new control
+F16,16,1.8,IO_L2P_T0_16,DAC_SD0,out,U_DAC0.ASP_DIN1,dac_out[0]
+F18,16,1.8,IO_L15P_T2_DQS_16,NC,-,-,hold
+F19,16,1.8,IO_L18P_T2_16,NC,-,-,hold
+F20,16,1.8,IO_L18N_T2_16,NC,-,-,hold
+F21,16,1.8,IO_25_16,NC,-,-,hold
+F3,35,1.8,IO_L6P_T0_35,NC,-,-,hold
+F4,35,1.8,IO_0_35,NC,-,-,hold
+G1,35,1.8,IO_L5P_T0_AD13P_35,NC,-,-,hold
+G13,15,1.8,IO_L1N_T0_AD0N_15,NET_TX_D0,out,U_NET.28,new PHY adapter
+G15,15,1.8,IO_L2P_T0_AD8P_15,NET_TX_D2,out,U_NET.26,new PHY adapter
+G16,15,1.8,IO_L2N_T0_AD8N_15,NET_TX_D3,out,U_NET.25,new PHY adapter
+G17,15,1.8,IO_L4P_T0_15,NET_RX_D0,in,U_NET.33,new PHY adapter
+G18,15,1.8,IO_L4N_T0_15,NET_RX_D1,in,U_NET.34,new PHY adapter
+G2,35,1.8,IO_L8N_T1_AD14N_35,NC,-,-,hold
+G20,15,1.8,IO_L8N_T1_AD10N_15,NET_MDIO,io,U_NET.17,new PHY adapter
+G21,16,1.8,IO_L24P_T3_16,AFE_FAULT_N,in,conditioned status,new control
+G22,16,1.8,IO_L24N_T3_16,CORE_ALIVE,out,monitor,new control
+G3,35,1.8,IO_L11N_T1_SRCC_35,NC,-,-,hold
+G4,35,1.8,IO_L12N_T1_MRCC_35,NC,-,-,hold
+H13,15,1.8,IO_L1P_T0_AD0P_15,NET_TX_D1,out,U_NET.27,new PHY adapter
+H14,15,1.8,IO_L3N_T0_DQS_AD1N_15,NET_TX_CTRL,out,U_NET.37,new PHY adapter
+H15,15,1.8,IO_L5N_T0_AD9N_15,NET_RX_D2,in,U_NET.35,new PHY adapter
+H17,15,1.8,IO_L6P_T0_15,NET_RX_CTRL,in,U_NET.38,new PHY adapter
+H18,15,1.8,IO_L6N_T0_VREF_15,NC,-,-,hold
+H19,15,1.8,IO_L12N_T1_MRCC_15,NC,-,-,hold
+H2,35,1.8,IO_L8P_T1_AD14P_35,NC,-,-,hold
+H20,15,1.8,IO_L8P_T1_AD10P_15,NET_RESET_N,out,U_NET.43,new PHY adapter
+H22,15,1.8,IO_L7N_T1_AD2N_15,NET_MDC,out,U_NET.16,new PHY adapter
+H3,35,1.8,IO_L11P_T1_SRCC_35,NC,-,-,hold
+H4,35,1.8,IO_L12P_T1_MRCC_35,NC,-,-,hold
+H5,35,1.8,IO_L10N_T1_AD15N_35,NC,-,-,hold
+J1,35,1.8,IO_L7N_T1_AD6N_35,NC,-,-,hold
+J14,15,1.8,IO_L3P_T0_DQS_AD1P_15,NET_GTX_CLK,out,U_NET.29,new PHY adapter
+J15,15,1.8,IO_L5P_T0_AD9P_15,NET_RX_D3,in,U_NET.36,new PHY adapter
+J16,15,1.8,IO_0_15,NET_INT_N,in,U_NET.44,new PHY adapter
+J17,15,1.8,IO_L21N_T3_DQS_A18_15,NC,-,-,hold
+J19,15,1.8,IO_L12P_T1_MRCC_15,NET_RX_CLK,in,U_NET.32,new PHY adapter
+J2,35,1.8,IO_L9N_T1_DQS_AD7N_35,NC,-,-,hold
+J20,15,1.8,IO_L11P_T1_SRCC_15,NC,-,-,hold
+J21,15,1.8,IO_L11N_T1_SRCC_15,NC,-,-,hold
+J22,15,1.8,IO_L7P_T1_AD2P_15,LA_TX_D0,out,U_LA.28,new PHY adapter
+J4,35,1.8,IO_L13N_T2_MRCC_35,NC,-,-,hold
+J5,35,1.8,IO_L10P_T1_AD15P_35,NC,-,-,hold
+J6,35,1.8,IO_L17N_T2_35,NC,-,-,hold
+K1,35,1.8,IO_L7P_T1_AD6P_35,NC,-,-,hold
+K13,15,1.8,IO_L19P_T3_A22_15,LA_RESET_N,out,U_LA.43,new PHY adapter
+K14,15,1.8,IO_L19N_T3_A21_VREF_15,NC,-,-,hold
+K16,15,1.8,IO_L23N_T3_FWE_B_15,NC,-,-,hold
+K17,15,1.8,IO_L21P_T3_DQS_15,NC,-,-,hold
+K18,15,1.8,IO_L13P_T2_MRCC_15,LA_RX_CLK,in,U_LA.32,new PHY adapter
+K19,15,1.8,IO_L13N_T2_MRCC_15,NC,-,-,hold
+K2,35,1.8,IO_L9P_T1_DQS_AD7P_35,NC,-,-,hold
+K21,15,1.8,IO_L9P_T1_DQS_AD3P_15,LA_TX_D1,out,U_LA.27,new PHY adapter
+K22,15,1.8,IO_L9N_T1_DQS_AD3N_15,LA_TX_D2,out,U_LA.26,new PHY adapter
+K3,35,1.8,IO_L14N_T2_SRCC_35,NC,-,-,hold
+K4,35,1.8,IO_L13P_T2_MRCC_35,NC,-,-,hold
+K6,35,1.8,IO_L17P_T2_35,NC,-,-,hold
+L1,35,1.8,IO_L15N_T2_DQS_35,NC,-,-,hold
+L13,15,1.8,IO_L20N_T3_A19_15,LA_INT_N,in,U_LA.44,new PHY adapter
+L14,15,1.8,IO_L22P_T3_A17_15,NC,-,-,hold
+L15,15,1.8,IO_L22N_T3_A16_15,NC,-,-,hold
+L16,15,1.8,IO_L23P_T3_FOE_B_15,NC,-,-,hold
+L18,15,1.8,IO_L16N_T2_A27_15,LA_RX_D1,in,U_LA.34,new PHY adapter
+L19,15,1.8,IO_L14P_T2_SRCC_15,NC,-,-,hold
+L20,15,1.8,IO_L14N_T2_SRCC_15,NC,-,-,hold
+L21,15,1.8,IO_L10N_T1_AD11N_15,LA_TX_D3,out,U_LA.25,new PHY adapter
+L3,35,1.8,IO_L14P_T2_SRCC_35,NC,-,-,hold
+L4,35,1.8,IO_L18N_T2_35,NC,-,-,hold
+L5,35,1.8,IO_L18P_T2_35,NC,-,-,hold
+L6,35,1.8,IO_25_35,NC,-,-,hold
+M1,35,1.8,IO_L15P_T2_DQS_35,NC,-,-,hold
+M13,15,1.8,IO_L20P_T3_A20_15,NC,-,-,hold
+M15,15,1.8,IO_L24P_T3_RS1_15,NC,-,-,hold
+M16,15,1.8,IO_L24N_T3_RS0_15,NC,-,-,hold
+M17,15,1.8,IO_25_15,NC,-,-,hold
+M18,15,1.8,IO_L16P_T2_A28_15,LA_RX_D2,in,U_LA.35,new PHY adapter
+M2,35,1.8,IO_L16N_T2_35,NC,-,-,hold
+M20,15,1.8,IO_L18N_T2_A23_15,LA_MDC,out,U_LA.16,new PHY adapter
+M21,15,1.8,IO_L10P_T1_AD11P_15,LA_TX_CTRL,out,U_LA.37,new PHY adapter
+M22,15,1.8,IO_L15N_T2_DQS_ADV_B_15,LA_GTX_CLK,out,U_LA.29,new PHY adapter
+M3,35,1.8,IO_L16P_T2_35,NC,-,-,hold
+M5,35,1.8,IO_L23N_T3_35,POWER_GOOD,in,conditioned status,new control
+M6,35,1.8,IO_L23P_T3_35,BROWNOUT_N,in,conditioned status,new control
+N13,14,1.8,IO_L23P_T3_A03_D19_14,SUP_SCK,out,MCU via AXC,new control
+N14,14,1.8,IO_L23N_T3_A02_D18_14,SUP_CS_N,out,MCU via AXC,new control
+N15,14,1.8,IO_25_14,NC,-,-,hold
+N17,14,1.8,IO_L21P_T3_DQS_14,SUP_MOSI,out,MCU via AXC,new control
+N18,15,1.8,IO_L17P_T2_A26_15,LA_RX_D3,in,U_LA.36,new PHY adapter
+N19,15,1.8,IO_L17N_T2_A25_15,LA_RX_CTRL,in,U_LA.38,new PHY adapter
+N2,35,1.8,IO_L22N_T3_35,THERM_TRIP_N,in,conditioned status,new control
+N20,15,1.8,IO_L18P_T2_A24_15,LA_MDIO,io,U_LA.17,new PHY adapter
+N22,15,1.8,IO_L15P_T2_DQS_15,LA_RX_D0,in,U_LA.33,new PHY adapter
+N3,35,1.8,IO_L19N_T3_VREF_35,NC,-,-,hold
+N4,35,1.8,IO_L19P_T3_35,NC,-,-,hold
+N5,35,1.8,IO_L24N_T3_35,WATCHDOG_OK,in,conditioned status,new control
+P1,35,1.8,IO_L20N_T3_35,NC,-,-,hold
+P14,14,1.8,IO_L19P_T3_A10_D26_14,NC,-,-,hold
+P15,14,1.8,IO_L22P_T3_A05_D21_14,SUP_MISO,in,MCU via AXC,new control
+P16,14,1.8,IO_L24P_T3_A01_D17_14,SUP_IRQ_N,out,MCU via AXC,new control
+P17,14,1.8,IO_L21N_T3_DQS_A06_D22_14,HOST_ALIVE,in,MCU via AXC,new control
+P19,14,1.8,IO_L5P_T0_D06_14,NC,-,-,hold
+P2,35,1.8,IO_L22P_T3_35,NC,-,-,hold
+P20,14,1.8,IO_0_14,NC,-,-,hold
+P21,14,1.8,IO_L2P_T0_D02_14,CFG_DQ2,io,boot flash,configuration only
+P22,14,1.8,IO_L1P_T0_D00_MOSI_14,CFG_DQ0,io,boot flash,configuration only
+P4,35,1.8,IO_L21N_T3_DQS_35,NC,-,-,hold
+P5,35,1.8,IO_L21P_T3_DQS_35,NC,-,-,hold
+P6,35,1.8,IO_L24P_T3_35,CTRL_READY,in,MCU via AXC,new control
+R1,35,1.8,IO_L20P_T3_35,NC,-,-,hold
+R14,14,1.8,IO_L19N_T3_A09_D25_VREF_14,NC,-,-,hold
+R16,14,1.8,IO_L22N_T3_A04_D20_14,NC,-,-,hold
+R17,14,1.8,IO_L24N_T3_A00_D16_14,NC,-,-,hold
+R18,14,1.8,IO_L20P_T3_A08_D24_14,NC,-,-,hold
+R19,14,1.8,IO_L5N_T0_D07_14,NC,-,-,hold
+R2,34,1.8,IO_L3N_T0_DQS_34,NC,-,-,hold
+R21,14,1.8,IO_L2N_T0_D03_14,CFG_DQ3,io,boot flash,configuration only
+R22,14,1.8,IO_L1N_T0_D01_DIN_14,CFG_DQ1,io,boot flash,configuration only
+R3,34,1.8,IO_L3P_T0_DQS_34,NC,-,-,hold
+R4,34,1.8,IO_L13P_T2_MRCC_34,NC,-,-,hold
+R6,34,1.8,IO_L17P_T2_34,NC,-,-,hold
+T1,34,1.8,IO_L1P_T0_34,NC,-,-,hold
+T14,13,1.8,IO_L15P_T2_DQS_13,NC,-,-,hold
+T15,13,1.8,IO_L15N_T2_DQS_13,NC,-,-,hold
+T16,13,1.8,IO_L17P_T2_13,DIAG_DEADLINE,out,monitor,new control
+T18,14,1.8,IO_L20N_T3_A07_D23_14,NC,-,-,hold
+T19,14,1.8,IO_L6P_T0_FCS_B_14,CFG_CS_N,out,boot flash,configuration only
+T20,14,1.8,IO_L6N_T0_D08_VREF_14,NC,-,-,hold
+T21,14,1.8,IO_L4P_T0_D04_14,NC,-,-,hold
+T3,34,1.8,IO_0_34,NC,-,-,hold
+T4,34,1.8,IO_L13N_T2_MRCC_34,NC,-,-,hold
+T5,34,1.8,IO_L14P_T2_SRCC_34,NC,-,-,hold
+T6,34,1.8,IO_L17N_T2_34,NC,-,-,hold
+U1,34,1.8,IO_L1N_T0_34,NC,-,-,hold
+U15,13,1.8,IO_L14P_T2_SRCC_13,NC,-,-,hold
+U16,13,1.8,IO_L17N_T2_13,DIAG_FAULT,out,monitor,new control
+U17,14,1.8,IO_L18P_T2_A12_D28_14,NC,-,-,hold
+U18,14,1.8,IO_L18N_T2_A11_D27_14,NC,-,-,hold
+U2,34,1.8,IO_L2P_T0_34,NC,-,-,hold
+U20,14,1.8,IO_L11P_T1_SRCC_14,NC,-,-,hold
+U21,14,1.8,IO_L4N_T0_D05_14,NC,-,-,hold
+U22,14,1.8,IO_L3P_T0_DQS_PUDC_B_14,PUDC_B,in,strap,configuration only
+U3,34,1.8,IO_L6P_T0_34,NC,-,-,hold
+U5,34,1.8,IO_L14N_T2_SRCC_34,NC,-,-,hold
+U6,34,1.8,IO_L16P_T2_34,NC,-,-,hold
+U7,34,1.8,IO_25_34,NC,-,-,hold
+V10,13,1.8,IO_L10P_T1_13,NC,-,-,hold
+V13,13,1.8,IO_L13P_T2_MRCC_13,LB_RX_CLK,in,U_LB.32,new PHY adapter
+V14,13,1.8,IO_L13N_T2_MRCC_13,NC,-,-,hold
+V15,13,1.8,IO_L14N_T2_SRCC_13,NC,-,-,hold
+V17,14,1.8,IO_L16P_T2_CSI_B_14,NC,-,-,hold
+V18,14,1.8,IO_L14P_T2_SRCC_14,NC,-,-,hold
+V19,14,1.8,IO_L14N_T2_SRCC_14,NC,-,-,hold
+V2,34,1.8,IO_L2N_T0_34,NC,-,-,hold
+V20,14,1.8,IO_L11N_T1_SRCC_14,NC,-,-,hold
+V22,14,1.8,IO_L3N_T0_DQS_EMCCLK_14,NC,-,-,hold
+V3,34,1.8,IO_L6N_T0_VREF_34,NC,-,-,hold
+V4,34,1.8,IO_L12P_T1_MRCC_34,NC,-,-,hold
+V5,34,1.8,IO_L16N_T2_34,NC,-,-,hold
+V7,34,1.8,IO_L19P_T3_34,NC,-,-,hold
+V8,34,1.8,IO_L21N_T3_DQS_34,NC,-,-,hold
+V9,34,1.8,IO_L21P_T3_DQS_34,NC,-,-,hold
+W1,34,1.8,IO_L5P_T0_34,NC,-,-,hold
+W10,13,1.8,IO_L10N_T1_13,NC,-,-,hold
+W11,13,1.8,IO_L12P_T1_MRCC_13,NC,-,-,hold
+W12,13,1.8,IO_L12N_T1_MRCC_13,NC,-,-,hold
+W14,13,1.8,IO_L6P_T0_13,LB_RX_CTRL,in,U_LB.38,new PHY adapter
+W15,13,1.8,IO_L16P_T2_13,NC,-,-,hold
+W16,13,1.8,IO_L16N_T2_13,DIAG_READY,out,monitor,new control
+W17,14,1.8,IO_L16N_T2_A15_D31_14,NC,-,-,hold
+W19,14,1.8,IO_L12P_T1_MRCC_14,NC,-,-,hold
+W2,34,1.8,IO_L4P_T0_34,NC,-,-,hold
+W20,14,1.8,IO_L12N_T1_MRCC_14,NC,-,-,hold
+W21,14,1.8,IO_L7P_T1_D09_14,NC,-,-,hold
+W22,14,1.8,IO_L7N_T1_D10_14,NC,-,-,hold
+W4,34,1.8,IO_L12N_T1_MRCC_34,NC,-,-,hold
+W5,34,1.8,IO_L15N_T2_DQS_34,NC,-,-,hold
+W6,34,1.8,IO_L15P_T2_DQS_34,NC,-,-,hold
+W7,34,1.8,IO_L19N_T3_VREF_34,NC,-,-,hold
+W9,34,1.8,IO_L24P_T3_34,NC,-,-,hold
+Y1,34,1.8,IO_L5N_T0_34,NC,-,-,hold
+Y11,13,1.8,IO_L11P_T1_SRCC_13,NC,-,-,hold
+Y12,13,1.8,IO_L11N_T1_SRCC_13,NC,-,-,hold
+Y13,13,1.8,IO_L5P_T0_13,LB_RX_D3,in,U_LB.36,new PHY adapter
+Y14,13,1.8,IO_L6N_T0_VREF_13,NC,-,-,hold
+Y16,13,1.8,IO_L1P_T0_13,LB_TX_D1,out,U_LB.27,new PHY adapter
+Y17,13,1.8,IO_0_13,DIAG_OWNER,out,monitor,new control
+Y18,14,1.8,IO_L13P_T2_MRCC_14,NC,-,-,hold
+Y19,14,1.8,IO_L13N_T2_MRCC_14,NC,-,-,hold
+Y2,34,1.8,IO_L4N_T0_34,NC,-,-,hold
+Y21,14,1.8,IO_L9P_T1_DQS_14,NC,-,-,hold
+Y22,14,1.8,IO_L9N_T1_DQS_D13_14,NC,-,-,hold
+Y3,34,1.8,IO_L9P_T1_DQS_34,NC,-,-,hold
+Y4,34,1.8,IO_L11P_T1_SRCC_34,NC,-,-,hold
+Y6,34,1.8,IO_L18P_T2_34,NC,-,-,hold
+Y7,34,1.8,IO_L23N_T3_34,NC,-,-,hold
+Y8,34,1.8,IO_L23P_T3_34,NC,-,-,hold
+Y9,34,1.8,IO_L24N_T3_34,NC,-,-,hold

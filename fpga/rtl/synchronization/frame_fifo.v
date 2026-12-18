@@ -10,16 +10,24 @@ endmodule
 
 // Dual-clock, first-word-visible frame buffer. AW >= 2. Both domains must
 // receive the same flush. Only Gray pointers cross through synchronizers.
-module frame_fifo #(parameter WIDTH=32, AW=3) (
-    input wire wclk, rclk, clear, push, pop,
+module frame_fifo #(parameter WIDTH=32, AW=3, SHARED_RESET=0) (
+    input wire wclk, rclk,
+    input wire [SHARED_RESET:0] clear,
+    input wire push, pop,
     input wire [WIDTH-1:0] din,
     output wire [WIDTH-1:0] head,
     output reg full, empty, overflow, underflow,
     output wire [AW:0] used_w, used_r
 );
     wire wrst,rrst;
-    reset_release sw(wclk,clear,wrst);
-    reset_release sr(rclk,clear,rrst);
+    // A bridge releases each clock domain once for both queues and its
+    // serializer. Standalone users supply the original asynchronous clear.
+    generate if (SHARED_RESET) begin: shared
+        assign {wrst,rrst}=clear;
+    end else begin: local_reset
+        reset_release sw(wclk,clear,wrst);
+        reset_release sr(rclk,clear,rrst);
+    end endgenerate
     reg [WIDTH-1:0] storage [0:(1<<AW)-1];
     reg [AW:0] wp,rp,wgray,rgray;
     (* ASYNC_REG = "TRUE", SHREG_EXTRACT = "NO" *) reg [AW:0] w1,w2,r1,r2;

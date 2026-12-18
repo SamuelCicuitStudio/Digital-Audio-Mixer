@@ -2,7 +2,7 @@
 `timescale 1ns/1ps
 // One byte per cycle from an external full-duplex PHY adapter. The checked
 // payload becomes visible only after FCS, IPv4 and UDP validation.
-module mac_rx #(parameter N=12) (
+module mac_rx #(parameter N=12, STREAM=0) (
     input wire clk,rst,valid,
     input wire [7:0] data,
     input wire [47:0] device_mac,peer_mac,
@@ -13,7 +13,7 @@ module mac_rx #(parameter N=12) (
     output wire [7:0] head,
     output reg audio,malformed,refused,
     output reg [63:0] tag,
-    output reg [24*N-1:0] pcm,
+    output wire [(STREAM ? 40 : 24*N)-1:0] pcm,
     input wire permit_audio
 );
     localparam SIZE=66+4*N;
@@ -31,7 +31,8 @@ module mac_rx #(parameter N=12) (
     reg [31:0] crc;
     reg [23:0] ip_sum,udp_sum;
     reg [17:0] ip_check,udp_check;
-    reg [SIZE*8-1:0] frame;
+    localparam BYTES=STREAM ? 66 : SIZE;
+    reg [BYTES*8-1:0] frame;
     reg [1:0] check;
     reg layer_ok,for_audio;
     // A new lease cannot inherit an in-flight packet. Keep the permission
@@ -54,23 +55,51 @@ module mac_rx #(parameter N=12) (
     assign management=queued;
     assign last=queued && rd+1'b1==length;
     assign head=control_ram[rd[7:0]];
-    wire [527:0] header=frame[SIZE*8-1-:528];
+    wire [527:0] header=frame[BYTES*8-1-:528];
     wire [63:0] sample=header[95:32];
-    wire [N-1:0] padding;
-    wire [24*N-1:0] decoded;
-    genvar j;
-    generate for(j=0;j<N;j=j+1) begin: channel
-        assign padding[j]=|frame[32*(N-j)-32+:8];
-        assign decoded[24*j+:24]=frame[32*(N-j)-1-:24];
-    end endgenerate
+    wire bad_pad;
     // Strict laboratory profile: IPv4, no options, DF and UDP checksum required.
     wire wrong=header[527:384]!={device_mac,peer_mac,16'h0800,16'h4500,IP_LEN} ||
         header[367:352]!=16'h4000 || !header[351:344] || header[343:336]!=17 ||
         header[319:208]!={peer_ip,device_ip,PORT,PORT,UDP_LEN} || !header[207:192] ||
         header[191:96]!={32'h42500102,generation,sample[31:0]} ||
-        header[31:0]!={rate,CHANNELS,16'd1} || |padding;
+        header[31:0]!={rate,CHANNELS,16'd1} || bad_pad;
     wire sum_ok=ip_check[15:0]+ip_check[17:16]==16'hffff &&
                 udp_check[15:0]+udp_check[17:16]==16'hffff;
+    genvar j;
+    generate if(STREAM) begin: staging
+        // Only speculative writes reach the queue here. The audio pulse
+        // below commits the entire inactive bank after all checks pass.
+        reg [23:0] word_reg;
+        reg nonzero;
+        reg [39:0] item;
+        wire [11:0] payload_pos=offset-12'd66;
+        always @(posedge clk) begin
+            item<=0;
+            if(valid && !running) nonzero<=0;
+            if(valid && running && offset>=66 && offset<SIZE) begin
+                word_reg<={word_reg[15:0],data};
+                if(payload_pos[1:0]==3) begin
+                    nonzero<=nonzero || data!=0;
+                    item<={frame_allowed && permit_audio && !rst,
+                           sample[7:0],payload_pos[8:2],word_reg};
+                end
+            end
+        end
+        assign pcm=item;
+        assign bad_pad=nonzero;
+    end else begin: parallel_words
+        wire [N-1:0] padding;
+        reg [24*N-1:0] decoded;
+        for(j=0;j<N;j=j+1) begin: channel
+            assign padding[j]=|frame[32*(N-j)-32+:8];
+            always @(posedge clk)
+                if(!rst && check==2 && layer_ok && for_audio)
+                    decoded[24*j+:24]<=frame[32*(N-j)-1-:24];
+        end
+        assign pcm=decoded;
+        assign bad_pad=|padding;
+    end endgenerate
     always @(posedge clk) begin
         if(valid && running && offset<256 && !blocked)
             control_ram[offset[7:0]]<=data;
@@ -95,7 +124,7 @@ module mac_rx #(parameter N=12) (
                     if(data!=(pos==7 ? 8'hd5 : 8'h55)) invalid<=1;
                 end else begin
                     crc<=next;
-                    if(offset<SIZE) frame<={frame[8*SIZE-9:0],data};
+                    if(offset<BYTES) frame<={frame[8*BYTES-9:0],data};
                     if(offset==23) protocol<=data;
                     if(!pos[0]) high<=data;
                     else begin
@@ -125,7 +154,7 @@ module mac_rx #(parameter N=12) (
             end else if(check==2) begin
                 check<=0;
                 if(layer_ok && for_audio) begin
-                    pcm<=decoded; tag<=sample;
+                    tag<=sample;
                     audio<=check_allowed && permit_audio;
                 end else malformed<=1;
             end

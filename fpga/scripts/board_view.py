@@ -8,6 +8,7 @@ import re
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parents[1]
+REVISION = "AE"
 TOP = BASE / "rtl/top/betty_system.v"
 CONTRACT = BASE / "contracts/betty-system-v0.1.json"
 UI = BASE / "board-ui"
@@ -114,7 +115,7 @@ def check_banks(board, spec):
 def render():
     spec = read(CONTRACT)
     board = read(BASE / "reports/audit/board.json")
-    tested = read(BASE / "reports/audit/regression-Y.json")
+    tested = read(BASE / f"reports/audit/regression-{REVISION}.json")
     timing = read(BASE / "reports/audit/baseline-timing.json")
     count, bits = check_ports(TOP.read_text(), spec)
     check_clocks((BASE / "constraints/ise/system.ucf").read_text(), spec)
@@ -126,7 +127,7 @@ def render():
             != tested["sha256"][name]
         ):
             raise ValueError(f"Refresh evidence for {name}")
-    ports = read(BASE / "reports/audit/port-map-Y.json")
+    ports = read(BASE / f"reports/audit/port-map-{REVISION}.json")
     if set(ports["ports"]) != {p["name"] for g in spec["groups"] for p in g["ports"]}:
         raise ValueError("Stale logical connections")
     for path, digest in ports["source_sha256"].items():
@@ -139,6 +140,7 @@ def render():
         "ports": count,
         "bits": bits,
         "benches": tested["bench_count"],
+        "tested_revision": REVISION,
         "original_setup": timing["periods"]["TS_core_clk"]["setup"]["slack_ns"],
     }
     # A classic script keeps local file URLs usable without fetch or a server.

@@ -25,9 +25,13 @@ module audio_bridge #(parameter SLOTS=8, LANES=2, I2S=0, INVERT=0, RX_DELAY=1, U
     wire allow=!USB || (attached && (!linked || master));
     reg [1:0] missed;
     reg discard;
-    wire clear=rst || !allow || discard;
-    wire [LANES-1:0] serial_out;
-    assign sd_out=breset ? 0 : serial_out;
+    wire flush=rst || !allow || discard;
+    // Assert even when BCLK is stopped. Register release before the shared
+    // two-stage synchronizers so no decoder feeds a remote preset directly.
+    reg clear;
+    always @(posedge clk or posedge flush)
+        if(flush) clear<=1;
+        else clear<=0;
     // A stopped serial clock cannot empty a queue. Flush both ends on the
     // third consecutive miss, then allow the receiver to acquire again.
     always @(posedge clk) begin
@@ -42,11 +46,11 @@ module audio_bridge #(parameter SLOTS=8, LANES=2, I2S=0, INVERT=0, RX_DELAY=1, U
     reset_release bsync(bclk,clear,breset);
     reset_release csync(clk,clear,creset);
     assign enabled=!creset && allow;
-    serial_audio #(SLOTS,LANES,I2S,INVERT,RX_DELAY) serial(bclk,breset,fs,sd_in,serial_out,
+    serial_audio #(SLOTS,LANES,I2S,INVERT,RX_DELAY) serial(bclk,breset,fs,sd_in,sd_out,
         queued,captured,boundary,complete,framing);
-    frame_fifo #(W) to_core(bclk,clk,clear,complete,tick && enabled,captured,received,
+    frame_fifo #(W,3,1) to_core(bclk,clk,{breset,creset},complete,tick && enabled,captured,received,
         full_in,empty_in,lost_in,starved_in,level_a,playback_level);
-    frame_fifo #(W) to_peer(clk,bclk,clear,tx_we && enabled,boundary,tx,queued,
+    frame_fifo #(W,3,1) to_peer(clk,bclk,{creset,breset},tx_we && enabled,boundary,tx,queued,
         full_out,empty_out,lost_out,starved_out,capture_level,level_b);
 
     // One toggle per failed serial transaction. The core clocks at 125 MHz

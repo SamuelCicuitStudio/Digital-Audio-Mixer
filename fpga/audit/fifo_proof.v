@@ -17,7 +17,7 @@ module fifo_proof #(parameter WIDTH=1) (
         .overflow(overflow), .underflow(underflow), .used_w(used_w), .used_r(used_r),
         .wp(wp), .rp(rp), .wgray(wgray), .rgray(rgray),
         .w1(w1), .w2(w2), .r1(r1), .r2(r2),
-        .\sw.chain (sw), .\sr.chain (sr),
+        .\local_reset.sw.chain (sw), .\local_reset.sr.chain (sr),
         .\storage[0] (m0), .\storage[1] (m1), .\storage[2] (m2), .\storage[3] (m3),
         .\storage[4] (m4), .\storage[5] (m5), .\storage[6] (m6), .\storage[7] (m7)
     );

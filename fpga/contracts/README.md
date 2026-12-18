@@ -1,5 +1,7 @@
 # BETTY interface review
 
+For new schematics follow the [physical board handoff](../../docs/architecture/BOARD-HANDOFF.md). Its proposed 1.8 V assignments supersede the historical capacity study for drawings.
+
 [Interactive map](../board-ui/html/index.html) · [Contract v0.1](betty-system-v0.1.json) · [Register transactions](../docs/INTEGRATION-INTERFACE.md) · [Package study](../docs/PHASE-9-RESULTS.md)
 
 [![BETTY FPGA bank allocation and feature inspector](../board-ui/assets/previews/board-explorer.png)](../board-ui/html/index.html)
@@ -10,7 +12,7 @@ Open the [board UI folder](../board-ui/README.md) from a local checkout. Keep it
 
 The [system wiring guide](../docs/FPGA-INTERCONNECT.md) follows the analog and digital paths. The [CSV](board-signals.csv) itemises the FPGA bank reservations, including the optional memory example. The signal names are proposals. Dedicated configuration pins and analog circuits are documented separately in the guide.
 
-From `fpga/`, run `python3 audit/wiring.py` to expand bus widths and compare each group with the [board study](../reports/audit/board.json). Optionally pass `--cubemx /path/to/STM32CubeMX/db/mcu/STM32H7S3L8Hx.xml` to check the USB, SAI and SDMMC1 functions in the guide against a local CubeMX installation. The check covers alternate functions and collisions within that subset. No MCU project or production pin assignment is generated.
+From `fpga/`, run `python3 audit/wiring.py` to expand bus widths and compare each group with the [board study](../reports/audit/board.json). Optionally pass `--cubemx /path/to/STM32CubeMX/db/mcu/STM32H7S3L8Hx.xml` to check the USB, SAI and SDMMC1 functions in the guide and the 25 additions in [controller-pins.csv](controller-pins.csv) against a local CubeMX installation. The check covers alternate functions and collisions within that subset. No MCU project or production pin assignment is generated.
 
 ## What v0.1 fixes for comparison
 

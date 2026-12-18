@@ -1,0 +1,33 @@
+{
+  "name": "BettyJHP",
+  "revision": "A",
+  "intent": {
+    "devices": [
+      {
+        "reference": "J1",
+        "title": "Main JHP",
+        "profile": "ports.json#/JHP",
+        "connections": {
+          "1": "HP_L",
+          "2": "HP_RETURN",
+          "3": "HP_R"
+        },
+        "note": "Logical order only. No footprint assigned."
+      },
+      {
+        "reference": "J2",
+        "title": "Phones JHP",
+        "profile": "ports.json#/JHP",
+        "connections": {
+          "1": "HP_L",
+          "2": "HP_RETURN",
+          "3": "HP_R"
+        },
+        "note": "Logical order only. No footprint assigned."
+      }
+    ],
+    "components": [],
+    "power_nets": [],
+    "ground_nets": []
+  }
+}

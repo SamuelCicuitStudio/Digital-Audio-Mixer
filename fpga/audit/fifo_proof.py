@@ -18,7 +18,7 @@ def digests():
 
 
 def setup(width):
-    names = "wp rp wgray rgray w1 w2 r1 r2 sw.chain sr.chain storage*"
+    names = "wp rp wgray rgray w1 w2 r1 r2 local_reset.sw.chain local_reset.sr.chain storage*"
     ports = " ".join("frame_fifo/w:" + name for name in names.split())
     return f"""read_verilog {RTL}
 chparam -set WIDTH {width} frame_fifo
@@ -105,7 +105,7 @@ def execute(folder, name, width, cases):
 
 def run(folder):
     sources = digests()
-    integration = json.loads(Path("reports/audit/diagnostic-clocks.json").read_bytes())
+    integration = json.loads(Path("reports/audit/diagnostic-clocks-AE.json").read_bytes())
     if integration["sha256"][RTL] != sources[RTL]:
         raise ValueError("Recheck the integrated crossing inventory")
     folder.mkdir(exist_ok=True, parents=True)

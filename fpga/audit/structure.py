@@ -55,7 +55,7 @@ def read(directory, report):
             visit(child)
 
     visit("betty_system")
-    assert counts["betty_strip"] == 12 and counts["link_path"] == 2
+    assert counts["betty_strip"] == 12 and counts["link_stream"] == 2
     modules = {
         m: p.as_posix()
         for p in Path("rtl").rglob("*.v")

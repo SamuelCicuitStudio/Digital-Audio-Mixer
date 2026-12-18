@@ -1,0 +1,881 @@
+{
+  "constant_inputs": [
+    [
+      "rtl/dsp/dynamics/linked_dynamics.v:44",
+      "peak_rms",
+      "tag",
+      "0000000000000000"
+    ],
+    [
+      "rtl/mixer/system_mixer.v:49",
+      "betty_strip",
+      "right",
+      "000000000000000000000000"
+    ],
+    [
+      "rtl/mixer/system_mixer.v:49",
+      "betty_strip",
+      "sidechain",
+      "000000000000000000000000"
+    ],
+    [
+      "rtl/top/betty_strip.v:53",
+      "linked_dynamics",
+      "key_r",
+      "00000000000000000000000000000000"
+    ],
+    [
+      "rtl/top/betty_strip.v:53",
+      "linked_dynamics",
+      "r",
+      "00000000000000000000000000000000"
+    ],
+    [
+      "rtl/top/betty_system.v:95",
+      "audio_bridge",
+      "attached",
+      "1"
+    ],
+    [
+      "rtl/top/betty_system.v:95",
+      "audio_bridge",
+      "linked",
+      "0"
+    ],
+    [
+      "rtl/top/betty_system.v:95",
+      "audio_bridge",
+      "master",
+      "1"
+    ]
+  ],
+  "cost_scope": "Independent Yosys xc7, hierarchical, no pads or global clock buffers. Costs exclude children, sum all specializations and instances. No placement or timing.",
+  "edges": [
+    {
+      "child": "frame_fifo",
+      "parent": "audio_bridge",
+      "site": "rtl/audio_interfaces/audio_bridge.v:60",
+      "total": 2
+    },
+    {
+      "child": "frame_fifo",
+      "parent": "audio_bridge",
+      "site": "rtl/audio_interfaces/audio_bridge.v:62",
+      "total": 2
+    },
+    {
+      "child": "reset_release",
+      "parent": "audio_bridge",
+      "site": "rtl/audio_interfaces/audio_bridge.v:55",
+      "total": 2
+    },
+    {
+      "child": "reset_release",
+      "parent": "audio_bridge",
+      "site": "rtl/audio_interfaces/audio_bridge.v:56",
+      "total": 2
+    },
+    {
+      "child": "reset_release",
+      "parent": "audio_bridge",
+      "site": "rtl/audio_interfaces/audio_bridge.v:69",
+      "total": 2
+    },
+    {
+      "child": "serial_audio",
+      "parent": "audio_bridge",
+      "site": "rtl/audio_interfaces/audio_bridge.v:58",
+      "total": 2
+    },
+    {
+      "child": "bus_mac",
+      "parent": "betty_fabric",
+      "site": "rtl/top/betty_fabric.v:46",
+      "total": 1
+    },
+    {
+      "child": "round_sat",
+      "parent": "betty_fabric",
+      "site": "rtl/top/betty_fabric.v:61",
+      "total": 1
+    },
+    {
+      "child": "route_table",
+      "parent": "betty_fabric",
+      "site": "rtl/top/betty_fabric.v:40",
+      "total": 1
+    },
+    {
+      "child": "mac_rx",
+      "parent": "betty_network",
+      "site": "rtl/top/betty_network.v:77",
+      "total": 1
+    },
+    {
+      "child": "mac_tx",
+      "parent": "betty_network",
+      "site": "rtl/top/betty_network.v:74",
+      "total": 1
+    },
+    {
+      "child": "pcm_packet",
+      "parent": "betty_network",
+      "site": "rtl/top/betty_network.v:68",
+      "total": 1
+    },
+    {
+      "child": "playout",
+      "parent": "betty_network",
+      "site": "rtl/top/betty_network.v:81",
+      "total": 1
+    },
+    {
+      "child": "linked_dynamics",
+      "parent": "betty_strip",
+      "site": "rtl/top/betty_strip.v:53",
+      "total": 12
+    },
+    {
+      "child": "round_sat",
+      "parent": "betty_strip",
+      "site": "rtl/top/betty_strip.v:44",
+      "total": 12
+    },
+    {
+      "child": "round_sat",
+      "parent": "betty_strip",
+      "site": "rtl/top/betty_strip.v:45",
+      "total": 12
+    },
+    {
+      "child": "strip_bank",
+      "parent": "betty_strip",
+      "site": "rtl/top/betty_strip.v:47",
+      "total": 12
+    },
+    {
+      "child": "strip_eq",
+      "parent": "betty_strip",
+      "site": "rtl/top/betty_strip.v:50",
+      "total": 12
+    },
+    {
+      "child": "strip_output",
+      "parent": "betty_strip",
+      "site": "rtl/top/betty_strip.v:56",
+      "total": 12
+    },
+    {
+      "child": "audio_bridge",
+      "parent": "betty_system",
+      "site": "rtl/top/betty_system.v:130",
+      "total": 1
+    },
+    {
+      "child": "audio_bridge",
+      "parent": "betty_system",
+      "site": "rtl/top/betty_system.v:95",
+      "total": 1
+    },
+    {
+      "child": "betty_network",
+      "parent": "betty_system",
+      "site": "rtl/top/betty_system.v:139",
+      "total": 1
+    },
+    {
+      "child": "flex_guard",
+      "parent": "betty_system",
+      "site": "rtl/top/betty_system.v:37",
+      "total": 1
+    },
+    {
+      "child": "system_group",
+      "parent": "betty_system",
+      "site": "rtl/top/betty_system.v:136",
+      "total": 1
+    },
+    {
+      "child": "system_mixer",
+      "parent": "betty_system",
+      "site": "rtl/top/betty_system.v:144",
+      "total": 1
+    },
+    {
+      "child": "round_sat",
+      "parent": "bus_mac",
+      "site": "rtl/mixer/bus_mac.v:22",
+      "total": 1
+    },
+    {
+      "child": "round_sat",
+      "parent": "dot_with_error",
+      "site": "rtl/dsp/filters/filter_dot.v:63",
+      "total": 12
+    },
+    {
+      "child": "reset_release",
+      "parent": "frame_fifo",
+      "site": "rtl/synchronization/frame_fifo.v:21",
+      "total": 4
+    },
+    {
+      "child": "reset_release",
+      "parent": "frame_fifo",
+      "site": "rtl/synchronization/frame_fifo.v:22",
+      "total": 4
+    },
+    {
+      "child": "gateway_advert",
+      "parent": "gateway",
+      "site": "rtl/betty_link/management/gateway.v:138",
+      "total": 1
+    },
+    {
+      "child": "gateway_advert",
+      "parent": "gateway",
+      "site": "rtl/betty_link/management/gateway.v:140",
+      "total": 1
+    },
+    {
+      "child": "crc32_byte",
+      "parent": "gateway_advert",
+      "site": "rtl/betty_link/management/gateway.v:31",
+      "total": 2
+    },
+    {
+      "child": "crc32_byte",
+      "parent": "gateway_advert",
+      "site": "rtl/betty_link/management/gateway.v:32",
+      "total": 2
+    },
+    {
+      "child": "link_stream_rx",
+      "parent": "link_stream",
+      "site": "rtl/betty_link/forwarding/link_path.v:165",
+      "total": 2
+    },
+    {
+      "child": "link_tx",
+      "parent": "link_stream",
+      "site": "rtl/betty_link/forwarding/link_path.v:167",
+      "total": 2
+    },
+    {
+      "child": "crc32_byte",
+      "parent": "link_stream_rx",
+      "site": "rtl/betty_link/protocol/link_codec.v:116",
+      "total": 2
+    },
+    {
+      "child": "crc32_byte",
+      "parent": "link_tx",
+      "site": "rtl/betty_link/protocol/link_codec.v:36",
+      "total": 2
+    },
+    {
+      "child": "peak_rms",
+      "parent": "linked_dynamics",
+      "site": "rtl/dsp/dynamics/linked_dynamics.v:44",
+      "total": 12
+    },
+    {
+      "child": "crc32_byte",
+      "parent": "mac_rx",
+      "site": "rtl/ethernet/mac_rx.v:52",
+      "total": 1
+    },
+    {
+      "child": "crc32_byte",
+      "parent": "mac_tx",
+      "site": "rtl/ethernet/mac_tx.v:48",
+      "total": 1
+    },
+    {
+      "child": "dot_with_error",
+      "parent": "strip_eq",
+      "site": "rtl/dsp/filters/strip_eq.v:31",
+      "total": 12
+    },
+    {
+      "child": "round_sat",
+      "parent": "strip_output",
+      "site": "rtl/dsp/dynamics/strip_output.v:17",
+      "total": 12
+    },
+    {
+      "child": "round_sat",
+      "parent": "strip_output",
+      "site": "rtl/dsp/dynamics/strip_output.v:35",
+      "total": 12
+    },
+    {
+      "child": "gateway",
+      "parent": "system_group",
+      "site": "rtl/betty_link/management/system_group.v:78",
+      "total": 1
+    },
+    {
+      "child": "line_map",
+      "parent": "system_group",
+      "site": "rtl/betty_link/management/system_group.v:51",
+      "total": 1
+    },
+    {
+      "child": "link_stamps",
+      "parent": "system_group",
+      "site": "rtl/betty_link/management/system_group.v:55",
+      "total": 1
+    },
+    {
+      "child": "link_stream",
+      "parent": "system_group",
+      "site": "rtl/betty_link/management/system_group.v:102",
+      "total": 1
+    },
+    {
+      "child": "link_stream",
+      "parent": "system_group",
+      "site": "rtl/betty_link/management/system_group.v:98",
+      "total": 1
+    },
+    {
+      "child": "link_sync",
+      "parent": "system_group",
+      "site": "rtl/betty_link/management/system_group.v:56",
+      "total": 1
+    },
+    {
+      "child": "map_lease",
+      "parent": "system_group",
+      "site": "rtl/betty_link/management/system_group.v:53",
+      "total": 1
+    },
+    {
+      "child": "betty_fabric",
+      "parent": "system_mixer",
+      "site": "rtl/mixer/system_mixer.v:105",
+      "total": 1
+    },
+    {
+      "child": "betty_strip",
+      "parent": "system_mixer",
+      "site": "rtl/mixer/system_mixer.v:49",
+      "total": 12
+    },
+    {
+      "child": "meter_bank",
+      "parent": "system_mixer",
+      "site": "rtl/mixer/system_mixer.v:121",
+      "total": 1
+    },
+    {
+      "child": "peak_rms",
+      "parent": "system_mixer",
+      "site": "rtl/mixer/system_mixer.v:115",
+      "total": 1
+    },
+    {
+      "child": "round_sat",
+      "parent": "system_mixer",
+      "site": "rtl/mixer/system_mixer.v:104",
+      "total": 1
+    }
+  ],
+  "elaborated_instances": {
+    "audio_bridge": 2,
+    "betty_fabric": 1,
+    "betty_network": 1,
+    "betty_strip": 12,
+    "betty_system": 1,
+    "bus_mac": 1,
+    "crc32_byte": 10,
+    "dot_with_error": 12,
+    "flex_guard": 1,
+    "frame_fifo": 4,
+    "gateway": 1,
+    "gateway_advert": 2,
+    "line_map": 1,
+    "link_stamps": 1,
+    "link_stream": 2,
+    "link_stream_rx": 2,
+    "link_sync": 1,
+    "link_tx": 2,
+    "linked_dynamics": 12,
+    "mac_rx": 1,
+    "mac_tx": 1,
+    "map_lease": 1,
+    "meter_bank": 1,
+    "pcm_packet": 1,
+    "peak_rms": 13,
+    "playout": 1,
+    "reset_release": 14,
+    "round_sat": 63,
+    "route_table": 1,
+    "serial_audio": 2,
+    "strip_bank": 12,
+    "strip_eq": 12,
+    "strip_output": 12,
+    "system_group": 1,
+    "system_mixer": 1
+  },
+  "files": {
+    "projects/ise/system.xise": "599726ee60cbf62bc7da35a01c34de93815d68f230ac327352b45f7e013d3ad9",
+    "rtl/audio_interfaces/audio_bridge.v": "e7c63283cdb745e5714e0b50677a283900a28c9f5af894ddb4e40eb723ea1b25",
+    "rtl/audio_interfaces/serial_audio.v": "5e2eb081207c2d403ce159cd5f3b10191b6744c7bee632d794769cf3eb5b295b",
+    "rtl/betty_link/forwarding/link_path.v": "0a1a9414e511c509b3073831c97e21fb21945f2767c83c8ea5ce7336eaa26b20",
+    "rtl/betty_link/management/gateway.v": "07ca4d99bee827e18e574555a8794e90217d92d3f623672fa26bd7dce3bdd560",
+    "rtl/betty_link/management/line_map.v": "3b3c8801fe62c84199bc890478e716def6e20f7fcba09852109fccce0b7e24d0",
+    "rtl/betty_link/management/map_lease.v": "bea84f40c2e49eb6e8657bcc89638323f7f0e84c75d249620ae7eb72dea25964",
+    "rtl/betty_link/management/system_group.v": "564a97e02859d24d81ba50e3d944a624366b3b6e601b358f4c98657da6046dd7",
+    "rtl/betty_link/protocol/link_codec.v": "39b1344e272f381485acba16d1a72e947b365a679dce4f14ed67d48dcf2d0d84",
+    "rtl/core/crc32_byte.v": "760d8f245c4d83fee7b94dd32269cc41d4869bb18370f3092e38a2eda06942b8",
+    "rtl/dsp/analysis/meter_bank.v": "4a46144032bdcf847dc9518cda0f5f44754b5d8a328f999d29f3aab7383f862a",
+    "rtl/dsp/analysis/peak_rms.v": "586665a26d52b05d3fa9d5db0279079c7a7d189979c2c97835710deeb9d9a7ec",
+    "rtl/dsp/arithmetic/round_sat.v": "d99a8812e7662f06b90f71e6d1adf960be3e07fd71f0b747192753f0612a4e9a",
+    "rtl/dsp/dynamics/linked_dynamics.v": "b83c0ff4c02efbf4e0778db9576c7ed48ca5aa3cf76ed176463ab1935a8759ca",
+    "rtl/dsp/dynamics/strip_bank.v": "de196aa851609fdb4a831a4b5beb981823a236cfc13c8efd42ba21a2eb28f420",
+    "rtl/dsp/dynamics/strip_output.v": "8e0a1eb7d70275518c59dbb1be29502fbc3de73cd33d888f49d91700e82af7ae",
+    "rtl/dsp/filters/filter_dot.v": "d676ef64e3c31c711da84a8b1b03c6c0fa31225356708bebafcd9bc20707e5b4",
+    "rtl/dsp/filters/strip_eq.v": "72c85fbc9e9061b5256d0daa296667fd602dd73cdd38b06dd8410f535117e4f6",
+    "rtl/ethernet/mac_rx.v": "0a58454391522e4a23c600b5777a600aba49f40a9612ceebc6ca98791e0e7fc5",
+    "rtl/ethernet/mac_tx.v": "087c37ee6c42c71069bf44e7dd75852ecfc009809121f5b41cbfa9620db7132c",
+    "rtl/ethernet/pcm_packet.v": "6691d57dd0ebaa15198a403b00c820756763ac7b8f68f39e56acd6006407f997",
+    "rtl/ethernet/playout.v": "a0be135618521e11dbb7cdf6621a10476e4d3fd7667c5b0d42b3d690f5df3698",
+    "rtl/mixer/bus_mac.v": "9467b891ae9c860c91ae5b96ed56cb29699f18ea236fd4e2b522230581499e28",
+    "rtl/mixer/system_mixer.v": "441ca894a286aec3608dd756cfa2b70c0d1f020cae9eb015e49283c95827d460",
+    "rtl/routing/route_table.v": "e61ac1e8c5d11cbf2a0557a7d026ff90bc8c4b164755b07cb0376f264cfef3e2",
+    "rtl/synchronization/frame_fifo.v": "e8c553434dbb4693409a5a5e27f0e463e95df79d3270953d35478dbb45e17dc5",
+    "rtl/synchronization/link_stamps.v": "f7586e492e541e739e9fdaa490cbcb67883f9e657750d8f8a8aca06b2f88c496",
+    "rtl/synchronization/link_sync.v": "f106007a4f8fac5e56e92155c90f2875058c722495063952f80598a74a8aa9c1",
+    "rtl/top/betty_fabric.v": "6bea202a686b7503159d50e007fdc4e17b29928406f804db826dbecbf5caca21",
+    "rtl/top/betty_network.v": "0dc3d6ed1a2bc584afe025db87d41bf852c0478f6bba46360163bcc02e389075",
+    "rtl/top/betty_strip.v": "9ba742e45226ff21894de7cbcdfb5e0282698ddf740f33da76ab56625f2c3a18",
+    "rtl/top/betty_system.v": "b3dc34eadbd9737fd72b6bf170d0a6566fc6cb4931bc4f99751e3c494a9e42ee",
+    "simulation/system.f": "0fb3f8be00a696ecf247f032e75c339c9ed01f2fb0d8acf2b6790f301ca60c4b"
+  },
+  "lint_warnings": {
+    "DECLFILENAME": 6,
+    "PINMISSING": 8,
+    "PINNOCONNECT": 1,
+    "SYNCASYNCNET": 7,
+    "UNUSEDSIGNAL": 26,
+    "VARHIDDEN": 1,
+    "WIDTHEXPAND": 70,
+    "WIDTHTRUNC": 12
+  },
+  "manifest_matches_ise": true,
+  "omitted_ports": [
+    [
+      "rtl/dsp/dynamics/linked_dynamics.v:44",
+      "peak_rms",
+      "last_tag"
+    ],
+    [
+      "rtl/dsp/dynamics/linked_dynamics.v:44",
+      "peak_rms",
+      "peak"
+    ],
+    [
+      "rtl/mixer/system_mixer.v:49",
+      "betty_strip",
+      "out_r"
+    ],
+    [
+      "rtl/top/betty_strip.v:44",
+      "round_sat",
+      "clipped"
+    ],
+    [
+      "rtl/top/betty_strip.v:45",
+      "round_sat",
+      "clipped"
+    ],
+    [
+      "rtl/top/betty_system.v:95",
+      "audio_bridge",
+      "capture_level"
+    ],
+    [
+      "rtl/top/betty_system.v:95",
+      "audio_bridge",
+      "enabled"
+    ],
+    [
+      "rtl/top/betty_system.v:95",
+      "audio_bridge",
+      "last_frame_time"
+    ],
+    [
+      "rtl/top/betty_system.v:95",
+      "audio_bridge",
+      "sample_count"
+    ]
+  ],
+  "outside_top": [
+    "betty_dsp_probe",
+    "betty_foundations",
+    "betty_probe",
+    "filter_dot",
+    "gain_ramp",
+    "history_guard",
+    "link_path",
+    "link_rx",
+    "mix_mac",
+    "sample_gain",
+    "stream_biquad",
+    "stream_fir"
+  ],
+  "source_by_module": {
+    "audio_bridge": "rtl/audio_interfaces/audio_bridge.v",
+    "betty_dsp_probe": "rtl/top/betty_dsp_probe.v",
+    "betty_fabric": "rtl/top/betty_fabric.v",
+    "betty_foundations": "rtl/top/betty_foundations.v",
+    "betty_network": "rtl/top/betty_network.v",
+    "betty_probe": "rtl/top/betty_probe.v",
+    "betty_strip": "rtl/top/betty_strip.v",
+    "betty_system": "rtl/top/betty_system.v",
+    "bus_mac": "rtl/mixer/bus_mac.v",
+    "crc32_byte": "rtl/core/crc32_byte.v",
+    "dot_with_error": "rtl/dsp/filters/filter_dot.v",
+    "filter_dot": "rtl/dsp/filters/filter_dot.v",
+    "flex_guard": "rtl/top/betty_system.v",
+    "frame_fifo": "rtl/synchronization/frame_fifo.v",
+    "gain_ramp": "rtl/dsp/arithmetic/gain_ramp.v",
+    "gateway": "rtl/betty_link/management/gateway.v",
+    "gateway_advert": "rtl/betty_link/management/gateway.v",
+    "history_guard": "rtl/memory/history_guard.v",
+    "line_map": "rtl/betty_link/management/line_map.v",
+    "link_path": "rtl/betty_link/forwarding/link_path.v",
+    "link_rx": "rtl/betty_link/protocol/link_codec.v",
+    "link_stamps": "rtl/synchronization/link_stamps.v",
+    "link_stream": "rtl/betty_link/forwarding/link_path.v",
+    "link_stream_rx": "rtl/betty_link/protocol/link_codec.v",
+    "link_sync": "rtl/synchronization/link_sync.v",
+    "link_tx": "rtl/betty_link/protocol/link_codec.v",
+    "linked_dynamics": "rtl/dsp/dynamics/linked_dynamics.v",
+    "mac_rx": "rtl/ethernet/mac_rx.v",
+    "mac_tx": "rtl/ethernet/mac_tx.v",
+    "map_lease": "rtl/betty_link/management/map_lease.v",
+    "meter_bank": "rtl/dsp/analysis/meter_bank.v",
+    "mix_mac": "rtl/dsp/arithmetic/mix_mac.v",
+    "pcm_packet": "rtl/ethernet/pcm_packet.v",
+    "peak_rms": "rtl/dsp/analysis/peak_rms.v",
+    "playout": "rtl/ethernet/playout.v",
+    "reset_release": "rtl/synchronization/frame_fifo.v",
+    "round_sat": "rtl/dsp/arithmetic/round_sat.v",
+    "route_table": "rtl/routing/route_table.v",
+    "sample_gain": "rtl/dsp/arithmetic/sample_gain.v",
+    "serial_audio": "rtl/audio_interfaces/serial_audio.v",
+    "stream_biquad": "rtl/dsp/filters/stream_biquad.v",
+    "stream_fir": "rtl/dsp/filters/stream_fir.v",
+    "strip_bank": "rtl/dsp/dynamics/strip_bank.v",
+    "strip_eq": "rtl/dsp/filters/strip_eq.v",
+    "strip_output": "rtl/dsp/dynamics/strip_output.v",
+    "system_group": "rtl/betty_link/management/system_group.v",
+    "system_mixer": "rtl/mixer/system_mixer.v"
+  },
+  "tools": [
+    "Yosys 0.33 (git sha1 2584903a060)",
+    "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+  ],
+  "top": "betty_system",
+  "xc7_direct_cost_by_type": {
+    "audio_bridge": {
+      "CARRY": 112,
+      "FD": 1341,
+      "INV": 15,
+      "LUT": 96,
+      "MUX": 120,
+      "instances": 2
+    },
+    "betty_fabric": {
+      "CARRY": 27,
+      "DSP48": 4,
+      "FD": 385,
+      "INV": 15,
+      "LUT": 446,
+      "MUX": 61,
+      "RAM": 34,
+      "RAMB18": 1,
+      "SRL": 7,
+      "instances": 1
+    },
+    "betty_network": {
+      "CARRY": 38,
+      "FD": 203,
+      "INV": 17,
+      "LUT": 43,
+      "MUX": 12,
+      "RAMB18": 1,
+      "instances": 1
+    },
+    "betty_strip": {
+      "CARRY": 24,
+      "DSP48": 24,
+      "FD": 2076,
+      "INV": 780,
+      "LUT": 168,
+      "instances": 12
+    },
+    "betty_system": {
+      "CARRY": 23,
+      "DSP48": 12,
+      "FD": 730,
+      "INV": 22,
+      "LUT": 2236,
+      "MUX": 284,
+      "instances": 1
+    },
+    "bus_mac": {
+      "CARRY": 25,
+      "DSP48": 2,
+      "FD": 158,
+      "LUT": 164,
+      "instances": 1
+    },
+    "crc32_byte": {
+      "LUT": 490,
+      "MUX": 30,
+      "instances": 10
+    },
+    "dot_with_error": {
+      "CARRY": 360,
+      "DSP48": 48,
+      "FD": 5544,
+      "INV": 24,
+      "LUT": 6528,
+      "instances": 12
+    },
+    "flex_guard": {
+      "CARRY": 7,
+      "FD": 69,
+      "INV": 3,
+      "LUT": 120,
+      "MUX": 33,
+      "instances": 1
+    },
+    "frame_fifo": {
+      "CARRY": 16,
+      "FD": 136,
+      "LUT": 1664,
+      "MUX": 24,
+      "RAM": 256,
+      "instances": 4
+    },
+    "gateway": {
+      "CARRY": 14,
+      "FD": 80,
+      "INV": 4,
+      "LUT": 130,
+      "MUX": 18,
+      "instances": 1
+    },
+    "gateway_advert": {
+      "CARRY": 12,
+      "FD": 744,
+      "INV": 14,
+      "LUT": 992,
+      "MUX": 192,
+      "instances": 2
+    },
+    "line_map": {
+      "CARRY": 7,
+      "FD": 751,
+      "INV": 6,
+      "LUT": 737,
+      "MUX": 252,
+      "instances": 1
+    },
+    "link_stamps": {
+      "CARRY": 42,
+      "FD": 166,
+      "LUT": 163,
+      "instances": 1
+    },
+    "link_stream": {
+      "CARRY": 106,
+      "FD": 1832,
+      "INV": 136,
+      "LUT": 1946,
+      "MUX": 430,
+      "RAM": 148,
+      "RAMB36": 4,
+      "SRL": 48,
+      "instances": 2
+    },
+    "link_stream_rx": {
+      "CARRY": 12,
+      "FD": 896,
+      "INV": 18,
+      "LUT": 768,
+      "MUX": 62,
+      "RAMB18": 2,
+      "instances": 2
+    },
+    "link_sync": {
+      "CARRY": 29,
+      "FD": 145,
+      "INV": 7,
+      "LUT": 181,
+      "MUX": 29,
+      "instances": 1
+    },
+    "link_tx": {
+      "CARRY": 22,
+      "FD": 618,
+      "INV": 20,
+      "LUT": 776,
+      "MUX": 52,
+      "RAMB18": 2,
+      "instances": 2
+    },
+    "linked_dynamics": {
+      "CARRY": 1740,
+      "DSP48": 60,
+      "FD": 8148,
+      "INV": 2568,
+      "LUT": 12588,
+      "MUX": 684,
+      "RAMB18": 12,
+      "instances": 12
+    },
+    "mac_rx": {
+      "CARRY": 43,
+      "FD": 815,
+      "INV": 16,
+      "LUT": 604,
+      "MUX": 215,
+      "RAM": 12,
+      "SRL": 16,
+      "instances": 1
+    },
+    "mac_tx": {
+      "CARRY": 19,
+      "FD": 415,
+      "INV": 12,
+      "LUT": 541,
+      "MUX": 16,
+      "RAM": 12,
+      "RAMB18": 1,
+      "instances": 1
+    },
+    "map_lease": {
+      "CARRY": 16,
+      "FD": 117,
+      "INV": 1,
+      "LUT": 280,
+      "MUX": 103,
+      "instances": 1
+    },
+    "meter_bank": {
+      "CARRY": 34,
+      "DSP48": 2,
+      "FD": 1594,
+      "INV": 28,
+      "LUT": 1452,
+      "MUX": 1,
+      "RAM": 129,
+      "instances": 1
+    },
+    "pcm_packet": {
+      "CARRY": 54,
+      "FD": 334,
+      "INV": 23,
+      "LUT": 415,
+      "MUX": 25,
+      "instances": 1
+    },
+    "peak_rms": {
+      "CARRY": 546,
+      "DSP48": 39,
+      "FD": 4890,
+      "INV": 429,
+      "LUT": 4798,
+      "SRL": 364,
+      "instances": 13
+    },
+    "playout": {
+      "CARRY": 70,
+      "FD": 766,
+      "INV": 21,
+      "LUT": 2092,
+      "MUX": 381,
+      "RAM": 88,
+      "RAMB36": 48,
+      "instances": 1
+    },
+    "reset_release": {
+      "FD": 28,
+      "instances": 14
+    },
+    "round_sat": {
+      "CARRY": 822,
+      "INV": 89,
+      "LUT": 3197,
+      "MUX": 36,
+      "instances": 63
+    },
+    "route_table": {
+      "CARRY": 22,
+      "FD": 119,
+      "INV": 6,
+      "LUT": 267,
+      "MUX": 94,
+      "RAMB18": 3,
+      "instances": 1
+    },
+    "serial_audio": {
+      "CARRY": 6,
+      "FD": 1752,
+      "INV": 4,
+      "LUT": 780,
+      "SRL": 32,
+      "instances": 2
+    },
+    "strip_bank": {
+      "CARRY": 636,
+      "FD": 12156,
+      "INV": 960,
+      "LUT": 3276,
+      "MUX": 72,
+      "instances": 12
+    },
+    "strip_eq": {
+      "CARRY": 204,
+      "FD": 5616,
+      "INV": 60,
+      "LUT": 4320,
+      "MUX": 552,
+      "RAM": 612,
+      "instances": 12
+    },
+    "strip_output": {
+      "CARRY": 132,
+      "DSP48": 72,
+      "FD": 804,
+      "INV": 60,
+      "LUT": 216,
+      "MUX": 36,
+      "SRL": 12,
+      "instances": 12
+    },
+    "system_group": {
+      "CARRY": 1,
+      "FD": 697,
+      "LUT": 480,
+      "MUX": 5,
+      "instances": 1
+    },
+    "system_mixer": {
+      "CARRY": 66,
+      "DSP48": 1,
+      "FD": 2110,
+      "INV": 46,
+      "LUT": 4575,
+      "MUX": 462,
+      "SRL": 144,
+      "instances": 1
+    }
+  }
+}

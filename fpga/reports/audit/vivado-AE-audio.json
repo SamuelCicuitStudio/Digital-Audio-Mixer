@@ -1,0 +1,395 @@
+{
+  "scope": "AE peer route only. Ideal edges and assumed external budgets.",
+  "checkpoint_sha256": "106f8cd30b69687042bed8f736afa7e0caedf8d58416775d6223f802323292a6",
+  "script_sha256": "1e8782ed919ce83d8ddb7a637b69efce94305cbdd4b026918eb49acaa852c3e2",
+  "rates_kHz": {
+    "96": {
+      "period_ns": 40.69,
+      "timing": {
+        "overall": {
+          "setup": {
+            "worst_ns": 0.015,
+            "total_negative_ns": 0.0,
+            "failing": 0,
+            "endpoints": 134782
+          },
+          "hold": {
+            "worst_ns": 0.044,
+            "total_negative_ns": 0.0,
+            "failing": 0,
+            "endpoints": 134730
+          },
+          "pulse_width": {
+            "worst_ns": 2.87,
+            "total_negative_ns": 0.0,
+            "failing": 0,
+            "endpoints": 48793
+          }
+        },
+        "within_clock": {
+          "converter_clk": {
+            "setup": {
+              "worst_ns": 1.231,
+              "total_negative_ns": 0.0,
+              "failing": 0,
+              "endpoints": 2933
+            },
+            "hold": {
+              "worst_ns": 0.08,
+              "total_negative_ns": 0.0,
+              "failing": 0,
+              "endpoints": 2933
+            },
+            "pulse_width": {
+              "worst_ns": 19.215,
+              "total_negative_ns": 0.0,
+              "failing": 0,
+              "endpoints": 1126
+            }
+          },
+          "core_clk": {
+            "setup": {
+              "worst_ns": 0.015,
+              "total_negative_ns": 0.0,
+              "failing": 0,
+              "endpoints": 128805
+            },
+            "hold": {
+              "worst_ns": 0.044,
+              "total_negative_ns": 0.0,
+              "failing": 0,
+              "endpoints": 128805
+            },
+            "pulse_width": {
+              "worst_ns": 2.87,
+              "total_negative_ns": 0.0,
+              "failing": 0,
+              "endpoints": 46595
+            }
+          },
+          "peer_clk": {
+            "setup": {
+              "worst_ns": 1.0,
+              "total_negative_ns": 0.0,
+              "failing": 0,
+              "endpoints": 2829
+            },
+            "hold": {
+              "worst_ns": 0.074,
+              "total_negative_ns": 0.0,
+              "failing": 0,
+              "endpoints": 2829
+            },
+            "pulse_width": {
+              "worst_ns": 19.215,
+              "total_negative_ns": 0.0,
+              "failing": 0,
+              "endpoints": 1072
+            }
+          }
+        },
+        "between_clocks": {
+          "core_clk to converter_clk": {
+            "max_datapath": {
+              "worst_ns": 4.403,
+              "total_negative_ns": 0.0,
+              "failing": 0,
+              "endpoints": 348
+            }
+          },
+          "converter_clk to core_clk": {
+            "max_datapath": {
+              "worst_ns": 4.376,
+              "total_negative_ns": 0.0,
+              "failing": 0,
+              "endpoints": 302
+            }
+          },
+          "peer_clk to core_clk": {
+            "max_datapath": {
+              "worst_ns": 4.557,
+              "total_negative_ns": 0.0,
+              "failing": 0,
+              "endpoints": 302
+            }
+          },
+          "core_clk to peer_clk": {
+            "max_datapath": {
+              "worst_ns": 4.402,
+              "total_negative_ns": 0.0,
+              "failing": 0,
+              "endpoints": 300
+            }
+          }
+        },
+        "checks": {
+          "no_clock": 0,
+          "constant_clock": 0,
+          "pulse_width_clock": 0,
+          "unconstrained_internal_endpoints": 0,
+          "no_input_delay": 0,
+          "no_output_delay": 0,
+          "multiple_clock": 0,
+          "generated_clocks": 0,
+          "loops": 0,
+          "partial_input_delay": 0,
+          "partial_output_delay": 0,
+          "latch_loops": 0
+        }
+      },
+      "gray_skew_ns": [
+        0.81,
+        1.075,
+        0.689,
+        0.719,
+        0.622,
+        0.587,
+        0.932,
+        0.515
+      ],
+      "port_slack_ns": {
+        "adc_fs": {
+          "min": 20.926,
+          "max": 10.66
+        },
+        "adc_in[0]": {
+          "min": 16.628,
+          "max": 3.79
+        },
+        "adc_in[1]": {
+          "min": 16.429,
+          "max": 3.948
+        },
+        "dac_out[0]": {
+          "min": 17.243,
+          "max": 1.247
+        },
+        "dac_out[1]": {
+          "min": 17.26,
+          "max": 1.231
+        },
+        "usb_fs": {
+          "min": 20.542,
+          "max": 11.062
+        },
+        "usb_in[0]": {
+          "min": 22.879,
+          "max": 1.033
+        },
+        "usb_in[1]": {
+          "min": 22.492,
+          "max": 1.328
+        },
+        "usb_out[0]": {
+          "min": 21.74,
+          "max": 1.0
+        },
+        "usb_out[1]": {
+          "min": 21.738,
+          "max": 1.003
+        }
+      },
+      "sha256": {
+        "timing.rpt": "e33f5e494d1d5c367458d1e61a888d8eb079bb360e942e37862ecf335b559b3b",
+        "clocks.rpt": "1c77222b5f39765514e27b2aedd66671cf41660b92beb72aad1567eeb50a12b8",
+        "skew.rpt": "365cbca6ea3b341de9aa83f490f70515abed5ee8a79e92e71d9665fb5628d483",
+        "exceptions.rpt": "e86d6216a968759b5be35366c3361b5992779fb4a76e291f52128eedbe838d26",
+        "ports.tsv": "433c6245c3a1b9688cf84d7d9d893764378b83d7f3692d565f18f5c9d3f85683"
+      }
+    },
+    "48": {
+      "period_ns": 81.38,
+      "timing": {
+        "overall": {
+          "setup": {
+            "worst_ns": 0.015,
+            "total_negative_ns": 0.0,
+            "failing": 0,
+            "endpoints": 134782
+          },
+          "hold": {
+            "worst_ns": 0.044,
+            "total_negative_ns": 0.0,
+            "failing": 0,
+            "endpoints": 134730
+          },
+          "pulse_width": {
+            "worst_ns": 2.87,
+            "total_negative_ns": 0.0,
+            "failing": 0,
+            "endpoints": 48793
+          }
+        },
+        "within_clock": {
+          "converter_clk": {
+            "setup": {
+              "worst_ns": 21.576,
+              "total_negative_ns": 0.0,
+              "failing": 0,
+              "endpoints": 2933
+            },
+            "hold": {
+              "worst_ns": 0.08,
+              "total_negative_ns": 0.0,
+              "failing": 0,
+              "endpoints": 2933
+            },
+            "pulse_width": {
+              "worst_ns": 39.56,
+              "total_negative_ns": 0.0,
+              "failing": 0,
+              "endpoints": 1126
+            }
+          },
+          "core_clk": {
+            "setup": {
+              "worst_ns": 0.015,
+              "total_negative_ns": 0.0,
+              "failing": 0,
+              "endpoints": 128805
+            },
+            "hold": {
+              "worst_ns": 0.044,
+              "total_negative_ns": 0.0,
+              "failing": 0,
+              "endpoints": 128805
+            },
+            "pulse_width": {
+              "worst_ns": 2.87,
+              "total_negative_ns": 0.0,
+              "failing": 0,
+              "endpoints": 46595
+            }
+          },
+          "peer_clk": {
+            "setup": {
+              "worst_ns": 21.345,
+              "total_negative_ns": 0.0,
+              "failing": 0,
+              "endpoints": 2829
+            },
+            "hold": {
+              "worst_ns": 0.074,
+              "total_negative_ns": 0.0,
+              "failing": 0,
+              "endpoints": 2829
+            },
+            "pulse_width": {
+              "worst_ns": 39.56,
+              "total_negative_ns": 0.0,
+              "failing": 0,
+              "endpoints": 1072
+            }
+          }
+        },
+        "between_clocks": {
+          "core_clk to converter_clk": {
+            "max_datapath": {
+              "worst_ns": 4.403,
+              "total_negative_ns": 0.0,
+              "failing": 0,
+              "endpoints": 348
+            }
+          },
+          "converter_clk to core_clk": {
+            "max_datapath": {
+              "worst_ns": 4.376,
+              "total_negative_ns": 0.0,
+              "failing": 0,
+              "endpoints": 302
+            }
+          },
+          "peer_clk to core_clk": {
+            "max_datapath": {
+              "worst_ns": 4.557,
+              "total_negative_ns": 0.0,
+              "failing": 0,
+              "endpoints": 302
+            }
+          },
+          "core_clk to peer_clk": {
+            "max_datapath": {
+              "worst_ns": 4.402,
+              "total_negative_ns": 0.0,
+              "failing": 0,
+              "endpoints": 300
+            }
+          }
+        },
+        "checks": {
+          "no_clock": 0,
+          "constant_clock": 0,
+          "pulse_width_clock": 0,
+          "unconstrained_internal_endpoints": 0,
+          "no_input_delay": 0,
+          "no_output_delay": 0,
+          "multiple_clock": 0,
+          "generated_clocks": 0,
+          "loops": 0,
+          "partial_input_delay": 0,
+          "partial_output_delay": 0,
+          "latch_loops": 0
+        }
+      },
+      "gray_skew_ns": [
+        0.81,
+        1.075,
+        0.689,
+        0.719,
+        0.622,
+        0.587,
+        0.932,
+        0.515
+      ],
+      "port_slack_ns": {
+        "adc_fs": {
+          "min": 41.271,
+          "max": 31.005
+        },
+        "adc_in[0]": {
+          "min": 36.973,
+          "max": 24.135
+        },
+        "adc_in[1]": {
+          "min": 36.774,
+          "max": 24.293
+        },
+        "dac_out[0]": {
+          "min": 37.588,
+          "max": 21.592
+        },
+        "dac_out[1]": {
+          "min": 37.605,
+          "max": 21.576
+        },
+        "usb_fs": {
+          "min": 40.887,
+          "max": 31.407
+        },
+        "usb_in[0]": {
+          "min": 43.224,
+          "max": 21.378
+        },
+        "usb_in[1]": {
+          "min": 42.837,
+          "max": 21.673
+        },
+        "usb_out[0]": {
+          "min": 42.085,
+          "max": 21.345
+        },
+        "usb_out[1]": {
+          "min": 42.083,
+          "max": 21.348
+        }
+      },
+      "sha256": {
+        "timing.rpt": "ddb79e00b077aa431642de3082f590882a79921861c6f031721bd22461562781",
+        "clocks.rpt": "861256966cc2f54e9e4e557b071d55183504fd75a8aef54a662f3cdd97b4a43a",
+        "skew.rpt": "26165f4516e807b639605885bdd69b2742ad6bba69f3ed317d2cf509a1cbbd82",
+        "exceptions.rpt": "9c2386fb61b8404cab026e1de8f33e8644b9a106dfe337a9c6be05b1573577d9",
+        "ports.tsv": "c72fd5bbec8db9c741803852b1bfd47c95e8b25d4ece3a23d43f115e4aaba7b6"
+      }
+    }
+  }
+}

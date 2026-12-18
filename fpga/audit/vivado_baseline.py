@@ -30,11 +30,11 @@ def match(pattern, text):
     return found
 
 
-def check_sources(folder):
+def check_sources(folder, revision="AB"):
     manifest = json.loads((folder / "inputs.json").read_bytes())
-    reference = json.loads((ROOT / "reports/audit/regression-Y.json").read_bytes())[
-        "sha256"
-    ]
+    reference = json.loads(
+        (ROOT / f"reports/audit/regression-{revision}.json").read_bytes()
+    )["sha256"]
     source_list = "simulation/system.f"
     rtl = [
         s
@@ -42,13 +42,29 @@ def check_sources(folder):
         if s.startswith("rtl/")
     ]
     ucf, xdc = "constraints/ise/system.ucf", "constraints/vivado/system.xdc"
-    if len(set(rtl)) != 31 or set(manifest) != {*rtl, source_list, ucf, xdc}:
-        raise ValueError("Unexpected Y manifest")
+    profile = {
+        "constraints/vivado/" + name
+        for name in ("prototype.xdc", "prototype.csv", "interfaces.xdc", "crossings.xdc")
+    } if revision == "AC" else set()
+    if revision in ("AD", "AE"):
+        profile = {
+            "projects/vivado/betty_prototype.v",
+            "constraints/vivado/prototype.xdc",
+            "constraints/vivado/prototype.csv",
+            "constraints/vivado/registered.xdc",
+            "constraints/vivado/board_crossings.xdc",
+        }
+    if len(set(rtl)) != 31 or set(manifest) != {*rtl, source_list, ucf, xdc, *profile}:
+        raise ValueError("Unexpected integrated manifest")
     for name, sha in manifest.items():
-        if sha != digest(folder / "inputs" / name) or sha != digest(ROOT / name):
+        if sha != digest(folder / "inputs" / name):
             raise ValueError(f"Source mismatch: {name}")
-        if name not in (ucf, xdc) and sha != reference[name]:
-            raise ValueError(f"Not revision Y: {name}")
+        # Resume and audit frozen runs independently of later working RTL.
+        expected = digest(ROOT / name) if name in {ucf, xdc, *profile} else reference[name]
+        if revision == "AD" and name in profile:
+            expected = json.loads((ROOT / "reports/audit/vivado-AD.json").read_bytes())["inputs"][name]
+        if sha != expected:
+            raise ValueError(f"Not revision {revision}: {name}")
     return manifest
 
 
@@ -72,7 +88,7 @@ def clock_check(text):
     }
 
 
-def stage(folder, name):
+def stage(folder, name, revision="AB"):
     artifact = {
         "report": "timing.rpt",
         "project": "gui/betty.xpr",
@@ -82,22 +98,42 @@ def stage(folder, name):
     if sha != digest(folder / artifact):
         raise ValueError(f"Changed {artifact}")
     scripts = json.loads((folder / f"{name}.scripts.json").read_bytes())
+    action = name
+    alternate = {"place": "spread", "route": "explore"}.get(name)
+    if alternate and scripts and scripts[-1]["Hash"].lower() == digest(PROJECT / f"{alternate}.tcl"):
+        action = alternate
+    if revision == "AC":
+        action = {"opt": "pinned", "place": "spread", "route": "pinroute"}.get(name, name)
+    if revision in ("AD", "AE"):
+        action = {"project": "board_project", "synth": "board_synth", "opt": "board_opt",
+                  "place": "spread", "route": "pinroute"}.get(name, name)
+    sources = ["step", action]
+    if action == "pinroute":
+        sources.append("explore")
     if [row["Hash"].lower() for row in scripts] != [
-        digest(PROJECT / f"{s}.tcl") for s in ("step", name)
+        digest(PROJECT / f"{s}.tcl") for s in sources
     ]:
         raise ValueError(f"Changed Tcl for {name}")
     text = (folder / f"{name}.log").read_text(errors="replace")
     match(r"^.*Vivado v2025\.2 \(64-bit\)", text)
     match(r"SW Build 6299465\b", text)
     threads = match(
-        rf"^BETTY begin {name} part={PART} top=betty_system threads=([1-8])$", text
+        rf"^BETTY begin {action} part={PART} top=betty_system threads=([1-8])$", text
     )[1]
-    seconds = match(rf"^BETTY complete {name} seconds=(\d+)$", text)[1]
+    seconds = match(rf"^BETTY complete {action} seconds=(\d+)$", text)[1]
     data = {
         "threads": int(threads),
         "stage_seconds": int(seconds),
         "artifact_sha256": sha,
     }
+    if action != name:
+        data["strategy"] = action
+    if action == "spread":
+        t = match(
+            r"^phys_opt_design: Time \(s\): cpu = .*? ; elapsed = (\d+):(\d+):([\d.]+) \. Memory",
+            text,
+        )
+        data["physical_optimization_seconds"] = int(t[1]) * 3600 + int(t[2]) * 60 + float(t[3])
     if name in ("synth", "opt", "place", "route"):
         t = match(
             rf"^{name}_design: Time \(s\): cpu = .*? ; elapsed = (\d+):(\d+):([\d.]+) \. Memory",
@@ -113,9 +149,9 @@ def stage(folder, name):
     return data
 
 
-def resources(text):
+def resources(text, top="betty_system"):
     match(rf"^\| Device\s+: {PART}\s*$", text)
-    match(r"^\| Design\s+: betty_system\s*$", text)
+    match(rf"^\| Design\s+: {top}\s*$", text)
     result = {}
     for row in text.splitlines():
         fields = [s.strip() for s in row.split("|")]
@@ -155,8 +191,8 @@ def rx_proof(log):
     }
 
 
-def metrics(values):
-    if len(values) not in (8, 12):
+def metrics(values, datapath=False):
+    if len(values) not in ((4,) if datapath else (8, 12)):
         raise ValueError("Missing timing columns")
     result = {}
     for i, group in enumerate(("setup", "hold", "pulse_width")[: len(values) // 4]):
@@ -174,13 +210,18 @@ def metrics(values):
     return result
 
 
-def timing(text):
+def timing(text, bounded=False):
     """Keep inter-clock groups separate. One endpoint may occur in multiple groups."""
     summary = match(r"^ *WNS\(ns\) +TNS\(ns\).*\n.*\n([^\n]+)", text)
     intra = re.findall(r"^(\w+_clk) +(-?[\d.]+ +[^\n]+)", text, re.M)
     inter = re.findall(r"^(\w+_clk) +(\w+_clk) +(-?[\d.]+ +[^\n]+)", text, re.M)
     clocks = {k: metrics(row.split()) for k, row in intra}
-    pairs = {f"{src} to {dst}": metrics(row.split()) for src, dst, row in inter}
+    pairs = {}
+    for src, dst, row in inter:
+        result = metrics(row.split(), datapath=bounded)
+        if bounded:
+            result = {"max_datapath": result["setup"]}
+        pairs[f"{src} to {dst}"] = result
     if clocks.keys() != CLOCKS.keys() or len(intra) != 3 or len(pairs) != 4:
         raise ValueError("Expected three intra-clock groups and four pairs")
     checks = {
@@ -307,7 +348,7 @@ def routing(log, report):
     return result
 
 
-def summarize(folder, routed=False):
+def summarize(folder, routed=False, revision="AB"):
     def read(name):
         return (folder / name).read_text(errors="replace")
 
@@ -315,15 +356,15 @@ def summarize(folder, routed=False):
     report = {
         "tool": "Vivado 2025.2 build 6299465",
         "part": PART,
-        "top": "betty_system",
-        "inputs": check_sources(folder),
+        "top": "betty_prototype" if revision in ("AD", "AE") else "betty_system",
+        "inputs": check_sources(folder, revision),
         "clocks": clock_check(read("synth_clocks.rpt")),
-        "stages": {name: stage(folder, name) for name in stages},
+        "stages": {name: stage(folder, name, revision) for name in stages},
         "scope": "routed" if routed else "placement estimates only",
     }
     for prefix in ["place_", ""] if routed else ["place_"]:
-        sta = timing(read(prefix + "timing.rpt"))
-        data = {"timing": sta, "resources": resources(read(prefix + "utilization.rpt"))}
+        sta = timing(read(prefix + "timing.rpt"), revision in ("AC", "AD", "AE"))
+        data = {"timing": sta, "resources": resources(read(prefix + "utilization.rpt"), report["top"])}
         for kind, check in (
             [("max", "setup")] if prefix else [("max", "setup"), ("min", "hold")]
         ):
@@ -348,9 +389,11 @@ if __name__ == "__main__":
     parser.add_argument(
         "--routed", action="store_true", help="Require route and final reports as well"
     )
+    parser.add_argument("--revision", choices=("Y", "Z", "AA", "AB", "AC", "AD", "AE"), default="AE")
     args = parser.parse_args()
-    result = summarize(args.run, args.routed)
+    result = summarize(args.run, args.routed, args.revision)
     args.output.write_text(
         json.dumps(result, indent=2) + "\n", encoding="utf-8", newline="\n"
     )
-    print(result["scope"], result["placement"]["timing"]["overall"])
+    phase = "post_route" if args.routed else "placement"
+    print(result["scope"], result[phase]["timing"]["overall"])

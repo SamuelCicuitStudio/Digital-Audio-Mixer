@@ -1,5 +1,22 @@
 # Integrated mixer · Control and signal map
 
+## AC input hold and P48 status
+
+The [control plan](../../docs/architecture/CONTROL-PLAN.md) describes the proposed division of responsibility. Addresses `0A00` through `0A0B` correspond to FLEX 01 through 12. The [guard](../rtl/top/betty_system.v) controls digital source validity. Its feedback flags are assertions from a trusted supervisor. It cannot measure or energize a connector. There is no physical P48 enable output.
+
+Write opcode in bits 31–24, the current 16-bit socket token in 23–8 and flags in 7–0. Read the same address across two rising core edges. Read bits 31–16 return the token. Bits 7 down to 0 report started, input direction, blocked, confirmed, intent, two muted boundaries, current hold and requested hold. Bits 15–8 are zero. The parallel pin adapter may add transport cycles.
+
+| Op hex | Preconditions | Result |
+| --- | --- | --- |
+| 10 | Always accepted, even with an old token | Withdraw permission, request hold and advance token. Read the new token. Repeat when stable to recover from a blocked state. |
+| 11 | Current nonzero token, stable input, held over two sample boundaries and flags 1F | Record intent. Do not show physical confirmation. |
+| 12 | Current intent and flags 3F | Record verified feedback and refresh the lease. Contradictory feedback blocks the channel. |
+| 13 | Held and stable, with confirmed intent and 3F, or no intent and 14 | Release the digital hold on a sample tick. Never infer analog readiness from the token. |
+
+Flags 0–5 represent verified microphone mode, XLR, safe path, authorized compatible source, independent permission and measured presence respectively. Higher bits are reserved. The FPGA compares exact flag patterns. The supervisor must reject unknown sensor data, verify the physical mute and drain any old samples. It must issue OFF on recall or revocation, clear old commands on reset and enforce its own session identity. A saturated token prevents rearming until reset.
+
+At 125 MHz an intent requires renewal within 100 ms. A gap of 4,095 core cycles without a tick also invalidates an active request. The hold applies on the next sample boundary. A stopped core cannot execute this policy. Retain the independent inhibit. Run `bash audit/input_guard.sh` from the FPGA directory to check the guard and the integrated source mask.
+
 [System top](../rtl/top/betty_system.v) · [Mixer](../rtl/mixer/system_mixer.v) · [Group controller](../rtl/betty_link/management/system_group.v) · [Simulation](../simulation/system/tb_system.v)
 
 ## Timing ownership

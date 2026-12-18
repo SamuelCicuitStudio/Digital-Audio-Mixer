@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# Check grant, map reset, LINK guard window and injection qualification.
+# Prune outputs unrelated to the assertions before constructing the SAT cone.
+read_verilog -formal -DBETTY_CONTROL_PROOF rtl/betty_link/management/*.v rtl/core/crc32_byte.v rtl/synchronization/link_*.v rtl/betty_link/forwarding/link_path.v rtl/betty_link/protocol/link_codec.v
+hierarchy -check -top system_group -chparam STREAM 1
+proc
+flatten
+delete -output w:*
+opt_clean -purge
+select -assert-count 6 t:$assert
+check -assert
+# First edge is reset. The inductive step leaves every input unconstrained.
+sat -seq 2 -set-at 1 rst 1 -prove-skip 1 -prove-asserts -verify
+sat -seq 1 -tempinduct-inductonly -maxsteps 3 -prove-asserts -verify

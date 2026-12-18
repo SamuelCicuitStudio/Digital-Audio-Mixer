@@ -1,0 +1,763 @@
+{
+  "JCL": {
+    "part": "LogicalBoundary",
+    "footprint": "",
+    "pins": [
+      {
+        "number": 1,
+        "name": "DGND",
+        "type": "passive"
+      },
+      {
+        "number": 2,
+        "name": "AFE_SCK",
+        "type": "passive"
+      },
+      {
+        "number": 3,
+        "name": "DGND",
+        "type": "passive"
+      },
+      {
+        "number": 4,
+        "name": "AFE_MOSI",
+        "type": "passive"
+      },
+      {
+        "number": 5,
+        "name": "AFE_L_CS_N",
+        "type": "passive"
+      },
+      {
+        "number": 6,
+        "name": "AFE_L_MISO",
+        "type": "passive"
+      },
+      {
+        "number": 7,
+        "name": "DGND",
+        "type": "passive"
+      },
+      {
+        "number": 8,
+        "name": "AFE_DISABLE",
+        "type": "passive"
+      },
+      {
+        "number": 9,
+        "name": "MAIN_MUTE",
+        "type": "passive"
+      },
+      {
+        "number": 10,
+        "name": "AFE_L_FAULT_N",
+        "type": "passive"
+      },
+      {
+        "number": 11,
+        "name": "DGND",
+        "type": "passive"
+      }
+    ]
+  },
+  "JCR": {
+    "part": "LogicalBoundary",
+    "footprint": "",
+    "pins": [
+      {
+        "number": 1,
+        "name": "DGND",
+        "type": "passive"
+      },
+      {
+        "number": 2,
+        "name": "AFE_SCK",
+        "type": "passive"
+      },
+      {
+        "number": 3,
+        "name": "DGND",
+        "type": "passive"
+      },
+      {
+        "number": 4,
+        "name": "AFE_MOSI",
+        "type": "passive"
+      },
+      {
+        "number": 5,
+        "name": "AFE_R_CS_N",
+        "type": "passive"
+      },
+      {
+        "number": 6,
+        "name": "AFE_R_MISO",
+        "type": "passive"
+      },
+      {
+        "number": 7,
+        "name": "DGND",
+        "type": "passive"
+      },
+      {
+        "number": 8,
+        "name": "AFE_DISABLE",
+        "type": "passive"
+      },
+      {
+        "number": 9,
+        "name": "MAIN_MUTE",
+        "type": "passive"
+      },
+      {
+        "number": 10,
+        "name": "AFE_R_FAULT_N",
+        "type": "passive"
+      },
+      {
+        "number": 11,
+        "name": "DGND",
+        "type": "passive"
+      }
+    ]
+  },
+  "JHP": {
+    "part": "LogicalBoundary",
+    "footprint": "",
+    "pins": [
+      {
+        "number": 1,
+        "name": "HP_L",
+        "type": "passive"
+      },
+      {
+        "number": 2,
+        "name": "HP_RETURN",
+        "type": "passive"
+      },
+      {
+        "number": 3,
+        "name": "HP_R",
+        "type": "passive"
+      }
+    ]
+  },
+  "JL": {
+    "part": "LogicalBoundary",
+    "footprint": "",
+    "pins": [
+      {
+        "number": 1,
+        "name": "FLEX01_IN_P",
+        "type": "passive"
+      },
+      {
+        "number": 2,
+        "name": "FLEX01_IN_N",
+        "type": "passive"
+      },
+      {
+        "number": 3,
+        "name": "AGND",
+        "type": "passive"
+      },
+      {
+        "number": 4,
+        "name": "FLEX01_OUT_P",
+        "type": "passive"
+      },
+      {
+        "number": 5,
+        "name": "FLEX01_OUT_N",
+        "type": "passive"
+      },
+      {
+        "number": 6,
+        "name": "AGND",
+        "type": "passive"
+      },
+      {
+        "number": 7,
+        "name": "FLEX02_IN_P",
+        "type": "passive"
+      },
+      {
+        "number": 8,
+        "name": "FLEX02_IN_N",
+        "type": "passive"
+      },
+      {
+        "number": 9,
+        "name": "AGND",
+        "type": "passive"
+      },
+      {
+        "number": 10,
+        "name": "FLEX02_OUT_P",
+        "type": "passive"
+      },
+      {
+        "number": 11,
+        "name": "FLEX02_OUT_N",
+        "type": "passive"
+      },
+      {
+        "number": 12,
+        "name": "AGND",
+        "type": "passive"
+      },
+      {
+        "number": 13,
+        "name": "FLEX03_IN_P",
+        "type": "passive"
+      },
+      {
+        "number": 14,
+        "name": "FLEX03_IN_N",
+        "type": "passive"
+      },
+      {
+        "number": 15,
+        "name": "AGND",
+        "type": "passive"
+      },
+      {
+        "number": 16,
+        "name": "FLEX03_OUT_P",
+        "type": "passive"
+      },
+      {
+        "number": 17,
+        "name": "FLEX03_OUT_N",
+        "type": "passive"
+      },
+      {
+        "number": 18,
+        "name": "AGND",
+        "type": "passive"
+      },
+      {
+        "number": 19,
+        "name": "FLEX04_IN_P",
+        "type": "passive"
+      },
+      {
+        "number": 20,
+        "name": "FLEX04_IN_N",
+        "type": "passive"
+      },
+      {
+        "number": 21,
+        "name": "AGND",
+        "type": "passive"
+      },
+      {
+        "number": 22,
+        "name": "FLEX04_OUT_P",
+        "type": "passive"
+      },
+      {
+        "number": 23,
+        "name": "FLEX04_OUT_N",
+        "type": "passive"
+      },
+      {
+        "number": 24,
+        "name": "AGND",
+        "type": "passive"
+      },
+      {
+        "number": 25,
+        "name": "FLEX05_IN_P",
+        "type": "passive"
+      },
+      {
+        "number": 26,
+        "name": "FLEX05_IN_N",
+        "type": "passive"
+      },
+      {
+        "number": 27,
+        "name": "AGND",
+        "type": "passive"
+      },
+      {
+        "number": 28,
+        "name": "FLEX05_OUT_P",
+        "type": "passive"
+      },
+      {
+        "number": 29,
+        "name": "FLEX05_OUT_N",
+        "type": "passive"
+      },
+      {
+        "number": 30,
+        "name": "AGND",
+        "type": "passive"
+      },
+      {
+        "number": 31,
+        "name": "FLEX06_IN_P",
+        "type": "passive"
+      },
+      {
+        "number": 32,
+        "name": "FLEX06_IN_N",
+        "type": "passive"
+      },
+      {
+        "number": 33,
+        "name": "AGND",
+        "type": "passive"
+      },
+      {
+        "number": 34,
+        "name": "FLEX06_OUT_P",
+        "type": "passive"
+      },
+      {
+        "number": 35,
+        "name": "FLEX06_OUT_N",
+        "type": "passive"
+      },
+      {
+        "number": 36,
+        "name": "AGND",
+        "type": "passive"
+      },
+      {
+        "number": 37,
+        "name": "MAIN_L_P",
+        "type": "passive"
+      },
+      {
+        "number": 38,
+        "name": "MAIN_L_N",
+        "type": "passive"
+      },
+      {
+        "number": 39,
+        "name": "AGND",
+        "type": "passive"
+      }
+    ]
+  },
+  "JLEVEL": {
+    "part": "LogicalBoundary",
+    "footprint": "",
+    "pins": [
+      {
+        "number": 1,
+        "name": "LEVEL_LOW",
+        "type": "passive"
+      },
+      {
+        "number": 2,
+        "name": "LEVEL_WIPER",
+        "type": "passive"
+      },
+      {
+        "number": 3,
+        "name": "LEVEL_REF",
+        "type": "passive"
+      }
+    ]
+  },
+  "JR": {
+    "part": "LogicalBoundary",
+    "footprint": "",
+    "pins": [
+      {
+        "number": 1,
+        "name": "FLEX07_IN_P",
+        "type": "passive"
+      },
+      {
+        "number": 2,
+        "name": "FLEX07_IN_N",
+        "type": "passive"
+      },
+      {
+        "number": 3,
+        "name": "AGND",
+        "type": "passive"
+      },
+      {
+        "number": 4,
+        "name": "FLEX07_OUT_P",
+        "type": "passive"
+      },
+      {
+        "number": 5,
+        "name": "FLEX07_OUT_N",
+        "type": "passive"
+      },
+      {
+        "number": 6,
+        "name": "AGND",
+        "type": "passive"
+      },
+      {
+        "number": 7,
+        "name": "FLEX08_IN_P",
+        "type": "passive"
+      },
+      {
+        "number": 8,
+        "name": "FLEX08_IN_N",
+        "type": "passive"
+      },
+      {
+        "number": 9,
+        "name": "AGND",
+        "type": "passive"
+      },
+      {
+        "number": 10,
+        "name": "FLEX08_OUT_P",
+        "type": "passive"
+      },
+      {
+        "number": 11,
+        "name": "FLEX08_OUT_N",
+        "type": "passive"
+      },
+      {
+        "number": 12,
+        "name": "AGND",
+        "type": "passive"
+      },
+      {
+        "number": 13,
+        "name": "FLEX09_IN_P",
+        "type": "passive"
+      },
+      {
+        "number": 14,
+        "name": "FLEX09_IN_N",
+        "type": "passive"
+      },
+      {
+        "number": 15,
+        "name": "AGND",
+        "type": "passive"
+      },
+      {
+        "number": 16,
+        "name": "FLEX09_OUT_P",
+        "type": "passive"
+      },
+      {
+        "number": 17,
+        "name": "FLEX09_OUT_N",
+        "type": "passive"
+      },
+      {
+        "number": 18,
+        "name": "AGND",
+        "type": "passive"
+      },
+      {
+        "number": 19,
+        "name": "FLEX10_IN_P",
+        "type": "passive"
+      },
+      {
+        "number": 20,
+        "name": "FLEX10_IN_N",
+        "type": "passive"
+      },
+      {
+        "number": 21,
+        "name": "AGND",
+        "type": "passive"
+      },
+      {
+        "number": 22,
+        "name": "FLEX10_OUT_P",
+        "type": "passive"
+      },
+      {
+        "number": 23,
+        "name": "FLEX10_OUT_N",
+        "type": "passive"
+      },
+      {
+        "number": 24,
+        "name": "AGND",
+        "type": "passive"
+      },
+      {
+        "number": 25,
+        "name": "FLEX11_IN_P",
+        "type": "passive"
+      },
+      {
+        "number": 26,
+        "name": "FLEX11_IN_N",
+        "type": "passive"
+      },
+      {
+        "number": 27,
+        "name": "AGND",
+        "type": "passive"
+      },
+      {
+        "number": 28,
+        "name": "FLEX11_OUT_P",
+        "type": "passive"
+      },
+      {
+        "number": 29,
+        "name": "FLEX11_OUT_N",
+        "type": "passive"
+      },
+      {
+        "number": 30,
+        "name": "AGND",
+        "type": "passive"
+      },
+      {
+        "number": 31,
+        "name": "FLEX12_IN_P",
+        "type": "passive"
+      },
+      {
+        "number": 32,
+        "name": "FLEX12_IN_N",
+        "type": "passive"
+      },
+      {
+        "number": 33,
+        "name": "AGND",
+        "type": "passive"
+      },
+      {
+        "number": 34,
+        "name": "FLEX12_OUT_P",
+        "type": "passive"
+      },
+      {
+        "number": 35,
+        "name": "FLEX12_OUT_N",
+        "type": "passive"
+      },
+      {
+        "number": 36,
+        "name": "AGND",
+        "type": "passive"
+      },
+      {
+        "number": 37,
+        "name": "MAIN_R_P",
+        "type": "passive"
+      },
+      {
+        "number": 38,
+        "name": "MAIN_R_N",
+        "type": "passive"
+      },
+      {
+        "number": 39,
+        "name": "AGND",
+        "type": "passive"
+      }
+    ]
+  },
+  "JRF": {
+    "part": "LogicalBoundary",
+    "footprint": "",
+    "pins": [
+      {
+        "number": 1,
+        "name": "RF",
+        "type": "passive"
+      },
+      {
+        "number": 2,
+        "name": "RF_RETURN",
+        "type": "passive"
+      }
+    ]
+  },
+  "JUSB": {
+    "part": "LogicalBoundary",
+    "footprint": "",
+    "pins": [
+      {
+        "number": 1,
+        "name": "GND",
+        "type": "passive"
+      },
+      {
+        "number": 2,
+        "name": "USB_DM",
+        "type": "passive"
+      },
+      {
+        "number": 3,
+        "name": "USB_DP",
+        "type": "passive"
+      },
+      {
+        "number": 4,
+        "name": "GND",
+        "type": "passive"
+      },
+      {
+        "number": 5,
+        "name": "CC1",
+        "type": "passive"
+      },
+      {
+        "number": 6,
+        "name": "CC2",
+        "type": "passive"
+      },
+      {
+        "number": 7,
+        "name": "GND",
+        "type": "passive"
+      }
+    ]
+  },
+  "LA": {
+    "part": "LogicalBoundary",
+    "footprint": "",
+    "pins": [
+      {
+        "number": 1,
+        "name": "LA_MDI_A_P",
+        "type": "passive"
+      },
+      {
+        "number": 2,
+        "name": "LA_MDI_A_N",
+        "type": "passive"
+      },
+      {
+        "number": 3,
+        "name": "LA_MDI_B_P",
+        "type": "passive"
+      },
+      {
+        "number": 4,
+        "name": "LA_MDI_B_N",
+        "type": "passive"
+      },
+      {
+        "number": 5,
+        "name": "LA_MDI_C_P",
+        "type": "passive"
+      },
+      {
+        "number": 6,
+        "name": "LA_MDI_C_N",
+        "type": "passive"
+      },
+      {
+        "number": 7,
+        "name": "LA_MDI_D_P",
+        "type": "passive"
+      },
+      {
+        "number": 8,
+        "name": "LA_MDI_D_N",
+        "type": "passive"
+      }
+    ]
+  },
+  "LB": {
+    "part": "LogicalBoundary",
+    "footprint": "",
+    "pins": [
+      {
+        "number": 1,
+        "name": "LB_MDI_A_P",
+        "type": "passive"
+      },
+      {
+        "number": 2,
+        "name": "LB_MDI_A_N",
+        "type": "passive"
+      },
+      {
+        "number": 3,
+        "name": "LB_MDI_B_P",
+        "type": "passive"
+      },
+      {
+        "number": 4,
+        "name": "LB_MDI_B_N",
+        "type": "passive"
+      },
+      {
+        "number": 5,
+        "name": "LB_MDI_C_P",
+        "type": "passive"
+      },
+      {
+        "number": 6,
+        "name": "LB_MDI_C_N",
+        "type": "passive"
+      },
+      {
+        "number": 7,
+        "name": "LB_MDI_D_P",
+        "type": "passive"
+      },
+      {
+        "number": 8,
+        "name": "LB_MDI_D_N",
+        "type": "passive"
+      }
+    ]
+  },
+  "NET": {
+    "part": "LogicalBoundary",
+    "footprint": "",
+    "pins": [
+      {
+        "number": 1,
+        "name": "NET_MDI_A_P",
+        "type": "passive"
+      },
+      {
+        "number": 2,
+        "name": "NET_MDI_A_N",
+        "type": "passive"
+      },
+      {
+        "number": 3,
+        "name": "NET_MDI_B_P",
+        "type": "passive"
+      },
+      {
+        "number": 4,
+        "name": "NET_MDI_B_N",
+        "type": "passive"
+      },
+      {
+        "number": 5,
+        "name": "NET_MDI_C_P",
+        "type": "passive"
+      },
+      {
+        "number": 6,
+        "name": "NET_MDI_C_N",
+        "type": "passive"
+      },
+      {
+        "number": 7,
+        "name": "NET_MDI_D_P",
+        "type": "passive"
+      },
+      {
+        "number": 8,
+        "name": "NET_MDI_D_N",
+        "type": "passive"
+      }
+    ]
+  }
+}

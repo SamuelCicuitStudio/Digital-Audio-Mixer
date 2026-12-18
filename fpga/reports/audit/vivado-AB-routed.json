@@ -1,0 +1,540 @@
+{
+  "tool": "Vivado 2025.2 build 6299465",
+  "part": "xc7a200tfbg484-2",
+  "top": "betty_system",
+  "inputs": {
+    "rtl/dsp/arithmetic/round_sat.v": "d99a8812e7662f06b90f71e6d1adf960be3e07fd71f0b747192753f0612a4e9a",
+    "rtl/dsp/analysis/peak_rms.v": "586665a26d52b05d3fa9d5db0279079c7a7d189979c2c97835710deeb9d9a7ec",
+    "rtl/dsp/filters/filter_dot.v": "d676ef64e3c31c711da84a8b1b03c6c0fa31225356708bebafcd9bc20707e5b4",
+    "rtl/dsp/filters/strip_eq.v": "72c85fbc9e9061b5256d0daa296667fd602dd73cdd38b06dd8410f535117e4f6",
+    "rtl/dsp/dynamics/strip_bank.v": "de196aa851609fdb4a831a4b5beb981823a236cfc13c8efd42ba21a2eb28f420",
+    "rtl/dsp/dynamics/linked_dynamics.v": "b83c0ff4c02efbf4e0778db9576c7ed48ca5aa3cf76ed176463ab1935a8759ca",
+    "rtl/dsp/dynamics/strip_output.v": "8e0a1eb7d70275518c59dbb1be29502fbc3de73cd33d888f49d91700e82af7ae",
+    "rtl/top/betty_strip.v": "9ba742e45226ff21894de7cbcdfb5e0282698ddf740f33da76ab56625f2c3a18",
+    "rtl/mixer/bus_mac.v": "9467b891ae9c860c91ae5b96ed56cb29699f18ea236fd4e2b522230581499e28",
+    "rtl/routing/route_table.v": "e61ac1e8c5d11cbf2a0557a7d026ff90bc8c4b164755b07cb0376f264cfef3e2",
+    "rtl/top/betty_fabric.v": "6bea202a686b7503159d50e007fdc4e17b29928406f804db826dbecbf5caca21",
+    "rtl/synchronization/frame_fifo.v": "e8c553434dbb4693409a5a5e27f0e463e95df79d3270953d35478dbb45e17dc5",
+    "rtl/audio_interfaces/serial_audio.v": "5e2eb081207c2d403ce159cd5f3b10191b6744c7bee632d794769cf3eb5b295b",
+    "rtl/audio_interfaces/audio_bridge.v": "e7c63283cdb745e5714e0b50677a283900a28c9f5af894ddb4e40eb723ea1b25",
+    "rtl/core/crc32_byte.v": "760d8f245c4d83fee7b94dd32269cc41d4869bb18370f3092e38a2eda06942b8",
+    "rtl/betty_link/protocol/link_codec.v": "39b1344e272f381485acba16d1a72e947b365a679dce4f14ed67d48dcf2d0d84",
+    "rtl/betty_link/forwarding/link_path.v": "0a1a9414e511c509b3073831c97e21fb21945f2767c83c8ea5ce7336eaa26b20",
+    "rtl/betty_link/management/line_map.v": "3b3c8801fe62c84199bc890478e716def6e20f7fcba09852109fccce0b7e24d0",
+    "rtl/synchronization/link_sync.v": "f106007a4f8fac5e56e92155c90f2875058c722495063952f80598a74a8aa9c1",
+    "rtl/betty_link/management/map_lease.v": "bea84f40c2e49eb6e8657bcc89638323f7f0e84c75d249620ae7eb72dea25964",
+    "rtl/synchronization/link_stamps.v": "f7586e492e541e739e9fdaa490cbcb67883f9e657750d8f8a8aca06b2f88c496",
+    "rtl/ethernet/pcm_packet.v": "6691d57dd0ebaa15198a403b00c820756763ac7b8f68f39e56acd6006407f997",
+    "rtl/ethernet/mac_tx.v": "087c37ee6c42c71069bf44e7dd75852ecfc009809121f5b41cbfa9620db7132c",
+    "rtl/ethernet/mac_rx.v": "0a58454391522e4a23c600b5777a600aba49f40a9612ceebc6ca98791e0e7fc5",
+    "rtl/ethernet/playout.v": "a0be135618521e11dbb7cdf6621a10476e4d3fd7667c5b0d42b3d690f5df3698",
+    "rtl/top/betty_network.v": "0dc3d6ed1a2bc584afe025db87d41bf852c0478f6bba46360163bcc02e389075",
+    "rtl/betty_link/management/gateway.v": "07ca4d99bee827e18e574555a8794e90217d92d3f623672fa26bd7dce3bdd560",
+    "rtl/betty_link/management/system_group.v": "564a97e02859d24d81ba50e3d944a624366b3b6e601b358f4c98657da6046dd7",
+    "rtl/dsp/analysis/meter_bank.v": "4a46144032bdcf847dc9518cda0f5f44754b5d8a328f999d29f3aab7383f862a",
+    "rtl/mixer/system_mixer.v": "441ca894a286aec3608dd756cfa2b70c0d1f020cae9eb015e49283c95827d460",
+    "rtl/top/betty_system.v": "b3dc34eadbd9737fd72b6bf170d0a6566fc6cb4931bc4f99751e3c494a9e42ee",
+    "simulation/system.f": "0fb3f8be00a696ecf247f032e75c339c9ed01f2fb0d8acf2b6790f301ca60c4b",
+    "constraints/ise/system.ucf": "9ce9c0fd2f136999f00617da17836f09d1c9d29b0bea8ac6dd4ff7962230c427",
+    "constraints/vivado/system.xdc": "1a5f9d46b9eff4099d1dd17837aea02bd835f7df3650fa63dc1c25482fa4f40f"
+  },
+  "clocks": {
+    "converter_clk": {
+      "port": "adc_clk",
+      "period_ns": 20.0
+    },
+    "core_clk": {
+      "port": "clk",
+      "period_ns": 8.0
+    },
+    "peer_clk": {
+      "port": "usb_clk",
+      "period_ns": 20.0
+    }
+  },
+  "stages": {
+    "project": {
+      "threads": 4,
+      "stage_seconds": 9,
+      "artifact_sha256": "54881d2a6d66d46f55d0f177a0afff763f0c34bbbde2fdf723f26fc742a42e48"
+    },
+    "synth": {
+      "threads": 4,
+      "stage_seconds": 544,
+      "artifact_sha256": "ca4446c74fb6ac4a9b26c465b8cdad724b37f21e39ee4baa2dfec02bf8785a45",
+      "command_seconds": 511.0,
+      "warnings": 241,
+      "critical_warnings": 0,
+      "errors": 0
+    },
+    "opt": {
+      "threads": 4,
+      "stage_seconds": 128,
+      "artifact_sha256": "bf63aadcd467af03b0e38f3d7e062b2d417130d767e3e89ae3bae7dfb7e0e220",
+      "command_seconds": 73.0
+    },
+    "place": {
+      "threads": 4,
+      "stage_seconds": 1103,
+      "artifact_sha256": "4dd997551d942908e602404cec18ed0ea3a6b81dbcc90ca5cb9335afaeba6811",
+      "strategy": "spread",
+      "physical_optimization_seconds": 29.0,
+      "command_seconds": 981.0
+    },
+    "inspect": {
+      "threads": 4,
+      "stage_seconds": 91,
+      "artifact_sha256": "499e49f3bd3375afdc0779cf2edbf6c49c119a700bdde95c95400f9400908d1d"
+    },
+    "route": {
+      "threads": 4,
+      "stage_seconds": 750,
+      "artifact_sha256": "9bf923b12faa57c10146cffbd2053b950c7e4ad57890c782da75ae874d929758",
+      "strategy": "explore",
+      "command_seconds": 675.0
+    },
+    "report": {
+      "threads": 4,
+      "stage_seconds": 142,
+      "artifact_sha256": "b1b8d3fe1daf10e3a62f8c121df58c6c616530e75ef04c9538caf36062582de7"
+    }
+  },
+  "scope": "routed",
+  "placement": {
+    "timing": {
+      "overall": {
+        "setup": {
+          "worst_ns": 0.468,
+          "total_negative_ns": 0.0,
+          "failing": 0,
+          "endpoints": 123488
+        },
+        "hold": {
+          "worst_ns": -0.243,
+          "total_negative_ns": -23.992,
+          "failing": 475,
+          "endpoints": 123488
+        },
+        "pulse_width": {
+          "worst_ns": 2.87,
+          "total_negative_ns": 0.0,
+          "failing": 0,
+          "endpoints": 47484
+        }
+      },
+      "within_clock": {
+        "converter_clk": {
+          "setup": {
+            "worst_ns": 8.2,
+            "total_negative_ns": 0.0,
+            "failing": 0,
+            "endpoints": 2931
+          },
+          "hold": {
+            "worst_ns": -0.076,
+            "total_negative_ns": -0.084,
+            "failing": 2,
+            "endpoints": 2931
+          },
+          "pulse_width": {
+            "worst_ns": 8.87,
+            "total_negative_ns": 0.0,
+            "failing": 0,
+            "endpoints": 1130
+          }
+        },
+        "core_clk": {
+          "setup": {
+            "worst_ns": 0.468,
+            "total_negative_ns": 0.0,
+            "failing": 0,
+            "endpoints": 117510
+          },
+          "hold": {
+            "worst_ns": -0.227,
+            "total_negative_ns": -8.243,
+            "failing": 150,
+            "endpoints": 117510
+          },
+          "pulse_width": {
+            "worst_ns": 2.87,
+            "total_negative_ns": 0.0,
+            "failing": 0,
+            "endpoints": 45278
+          }
+        },
+        "peer_clk": {
+          "setup": {
+            "worst_ns": 8.706,
+            "total_negative_ns": 0.0,
+            "failing": 0,
+            "endpoints": 2827
+          },
+          "hold": {
+            "worst_ns": 0.056,
+            "total_negative_ns": 0.0,
+            "failing": 0,
+            "endpoints": 2827
+          },
+          "pulse_width": {
+            "worst_ns": 8.87,
+            "total_negative_ns": 0.0,
+            "failing": 0,
+            "endpoints": 1076
+          }
+        }
+      },
+      "between_clocks": {
+        "core_clk to converter_clk": {
+          "setup": {
+            "worst_ns": 1.193,
+            "total_negative_ns": 0.0,
+            "failing": 0,
+            "endpoints": 344
+          },
+          "hold": {
+            "worst_ns": -0.239,
+            "total_negative_ns": -5.995,
+            "failing": 152,
+            "endpoints": 344
+          }
+        },
+        "converter_clk to core_clk": {
+          "setup": {
+            "worst_ns": 1.238,
+            "total_negative_ns": 0.0,
+            "failing": 0,
+            "endpoints": 302
+          },
+          "hold": {
+            "worst_ns": -0.211,
+            "total_negative_ns": -0.66,
+            "failing": 8,
+            "endpoints": 302
+          }
+        },
+        "peer_clk to core_clk": {
+          "setup": {
+            "worst_ns": 1.435,
+            "total_negative_ns": 0.0,
+            "failing": 0,
+            "endpoints": 302
+          },
+          "hold": {
+            "worst_ns": -0.231,
+            "total_negative_ns": -3.497,
+            "failing": 60,
+            "endpoints": 302
+          }
+        },
+        "core_clk to peer_clk": {
+          "setup": {
+            "worst_ns": 1.11,
+            "total_negative_ns": 0.0,
+            "failing": 0,
+            "endpoints": 296
+          },
+          "hold": {
+            "worst_ns": -0.243,
+            "total_negative_ns": -5.512,
+            "failing": 103,
+            "endpoints": 296
+          }
+        }
+      },
+      "checks": {
+        "no_clock": 0,
+        "constant_clock": 0,
+        "pulse_width_clock": 0,
+        "unconstrained_internal_endpoints": 0,
+        "no_input_delay": 104,
+        "no_output_delay": 80,
+        "multiple_clock": 0,
+        "generated_clocks": 0,
+        "loops": 0,
+        "partial_input_delay": 0,
+        "partial_output_delay": 0,
+        "latch_loops": 0
+      }
+    },
+    "resources": {
+      "Slice LUTs": {
+        "used": 35887.0,
+        "available": 133800
+      },
+      "Slice Registers": {
+        "used": 42931.0,
+        "available": 267600
+      },
+      "Slice": {
+        "used": 15132.0,
+        "available": 33450
+      },
+      "Block RAM Tile": {
+        "used": 131.5,
+        "available": 365
+      },
+      "DSPs": {
+        "used": 251.0,
+        "available": 740
+      },
+      "Bonded IOB": {
+        "used": 187.0,
+        "available": 285
+      },
+      "BUFGCTRL": {
+        "used": 3.0,
+        "available": 32
+      }
+    },
+    "setup": {
+      "worst": {
+        "from": "mixer/matrix/result_reg[4]/C",
+        "to": "mixer/clips_reg[28]/CE",
+        "slack_ns": 0.468,
+        "data_ns": 7.043,
+        "logic_ns": 2.791,
+        "route_ns": 4.252
+      },
+      "unique_endpoints": 0,
+      "by_origin": {},
+      "by_pair": {}
+    }
+  },
+  "post_route": {
+    "timing": {
+      "overall": {
+        "setup": {
+          "worst_ns": 0.087,
+          "total_negative_ns": 0.0,
+          "failing": 0,
+          "endpoints": 123488
+        },
+        "hold": {
+          "worst_ns": 0.02,
+          "total_negative_ns": 0.0,
+          "failing": 0,
+          "endpoints": 123488
+        },
+        "pulse_width": {
+          "worst_ns": 2.87,
+          "total_negative_ns": 0.0,
+          "failing": 0,
+          "endpoints": 47484
+        }
+      },
+      "within_clock": {
+        "converter_clk": {
+          "setup": {
+            "worst_ns": 7.204,
+            "total_negative_ns": 0.0,
+            "failing": 0,
+            "endpoints": 2931
+          },
+          "hold": {
+            "worst_ns": 0.048,
+            "total_negative_ns": 0.0,
+            "failing": 0,
+            "endpoints": 2931
+          },
+          "pulse_width": {
+            "worst_ns": 8.87,
+            "total_negative_ns": 0.0,
+            "failing": 0,
+            "endpoints": 1130
+          }
+        },
+        "core_clk": {
+          "setup": {
+            "worst_ns": 0.087,
+            "total_negative_ns": 0.0,
+            "failing": 0,
+            "endpoints": 117510
+          },
+          "hold": {
+            "worst_ns": 0.032,
+            "total_negative_ns": 0.0,
+            "failing": 0,
+            "endpoints": 117510
+          },
+          "pulse_width": {
+            "worst_ns": 2.87,
+            "total_negative_ns": 0.0,
+            "failing": 0,
+            "endpoints": 45278
+          }
+        },
+        "peer_clk": {
+          "setup": {
+            "worst_ns": 8.768,
+            "total_negative_ns": 0.0,
+            "failing": 0,
+            "endpoints": 2827
+          },
+          "hold": {
+            "worst_ns": 0.048,
+            "total_negative_ns": 0.0,
+            "failing": 0,
+            "endpoints": 2827
+          },
+          "pulse_width": {
+            "worst_ns": 8.87,
+            "total_negative_ns": 0.0,
+            "failing": 0,
+            "endpoints": 1076
+          }
+        }
+      },
+      "between_clocks": {
+        "core_clk to converter_clk": {
+          "setup": {
+            "worst_ns": 1.153,
+            "total_negative_ns": 0.0,
+            "failing": 0,
+            "endpoints": 344
+          },
+          "hold": {
+            "worst_ns": 0.024,
+            "total_negative_ns": 0.0,
+            "failing": 0,
+            "endpoints": 344
+          }
+        },
+        "converter_clk to core_clk": {
+          "setup": {
+            "worst_ns": 0.849,
+            "total_negative_ns": 0.0,
+            "failing": 0,
+            "endpoints": 302
+          },
+          "hold": {
+            "worst_ns": 0.02,
+            "total_negative_ns": 0.0,
+            "failing": 0,
+            "endpoints": 302
+          }
+        },
+        "peer_clk to core_clk": {
+          "setup": {
+            "worst_ns": 1.309,
+            "total_negative_ns": 0.0,
+            "failing": 0,
+            "endpoints": 302
+          },
+          "hold": {
+            "worst_ns": 0.054,
+            "total_negative_ns": 0.0,
+            "failing": 0,
+            "endpoints": 302
+          }
+        },
+        "core_clk to peer_clk": {
+          "setup": {
+            "worst_ns": 1.091,
+            "total_negative_ns": 0.0,
+            "failing": 0,
+            "endpoints": 296
+          },
+          "hold": {
+            "worst_ns": 0.031,
+            "total_negative_ns": 0.0,
+            "failing": 0,
+            "endpoints": 296
+          }
+        }
+      },
+      "checks": {
+        "no_clock": 0,
+        "constant_clock": 0,
+        "pulse_width_clock": 0,
+        "unconstrained_internal_endpoints": 0,
+        "no_input_delay": 104,
+        "no_output_delay": 80,
+        "multiple_clock": 0,
+        "generated_clocks": 0,
+        "loops": 0,
+        "partial_input_delay": 0,
+        "partial_output_delay": 0,
+        "latch_loops": 0
+      }
+    },
+    "resources": {
+      "Slice LUTs": {
+        "used": 35887.0,
+        "available": 134600
+      },
+      "Slice Registers": {
+        "used": 42931.0,
+        "available": 269200
+      },
+      "Slice": {
+        "used": 15132.0,
+        "available": 33650
+      },
+      "Block RAM Tile": {
+        "used": 131.5,
+        "available": 365
+      },
+      "DSPs": {
+        "used": 251.0,
+        "available": 740
+      },
+      "Bonded IOB": {
+        "used": 187.0,
+        "available": 285
+      },
+      "BUFGCTRL": {
+        "used": 3.0,
+        "available": 32
+      }
+    },
+    "setup": {
+      "worst": {
+        "from": "tag_reg[1]/C",
+        "to": "group/streamed.to_b/local_delay_reg_0_7_84_89/RAMA/WADR1",
+        "slack_ns": 0.087,
+        "data_ns": 7.694,
+        "logic_ns": 0.379,
+        "route_ns": 7.315
+      },
+      "unique_endpoints": 0,
+      "by_origin": {},
+      "by_pair": {}
+    },
+    "hold": {
+      "worst": {
+        "from": "mixer/lanes[3].strip/dynamics/divisor_reg[28]/C",
+        "to": "mixer/lanes[3].strip/dynamics/divisor_reg[27]/D",
+        "slack_ns": 0.032,
+        "data_ns": 0.412,
+        "logic_ns": 0.183,
+        "route_ns": 0.229
+      },
+      "unique_endpoints": 0,
+      "by_origin": {},
+      "by_pair": {}
+    }
+  },
+  "routing": {
+    "initial_failed_nets": 79426,
+    "final_failed_nets": 0,
+    "final_unrouted_nets": 0,
+    "final_partially_routed_nets": 0,
+    "final_node_overlaps": 0,
+    "routable_nets": 79434,
+    "fully_routed_nets": 79434,
+    "nets_with_routing_errors": 0,
+    "congestion_warning": false,
+    "overlaps_during_reroute": [
+      5914,
+      855,
+      241,
+      67,
+      24,
+      10,
+      2,
+      1,
+      0
+    ]
+  }
+}

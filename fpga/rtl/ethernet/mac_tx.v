@@ -5,7 +5,10 @@
 module mac_tx #(parameter SIZE=114) (
     input wire clk,rst,
     input wire audio_ready,reserved,
-    input wire [SIZE*8-1:0] audio,
+    input wire [335:0] audio_header,
+    input wire word_valid,
+    input wire [7:0] word_address,
+    input wire [15:0] word_data,
     input wire [15:0] ticks_left,
     input wire write,last,
     input wire [8:0] max_body,
@@ -21,9 +24,26 @@ module mac_tx #(parameter SIZE=114) (
     reg [7:0] control_ram [0:255];
     reg [8:0] length;
     reg queued,is_audio,discard;
-    reg [8*SIZE-1:0] frame;
+    // One bank belongs to the frame on the wire. The checksum engine
+    // fills the other bank, even if service drops and restarts mid-frame.
+    // Only taking a complete audio packet swaps banks.
+    reg [15:0] payload [0:511];
+    reg write_bank;
+    reg [15:0] read_word;
+    reg [335:0] header;
+    localparam [10:0] PENULTIMATE=SIZE-2;
+    wire [10:0] remaining=PENULTIMATE-index;
+    wire [7:0] prefetch=remaining[8:1];
+    always @(posedge clk) begin
+        if(word_valid) payload[{write_bank,word_address}]<=word_data;
+        read_word<=payload[{~write_bank,prefetch}];
+        if(rst) write_bank<=0;
+        else if(take) write_bank<=~write_bank;
+    end
+    wire [7:0] audio_byte=index<42 ? header[335:328] :
+        (index[0] ? read_word[7:0] : read_word[15:8]);
     reg [31:0] crc;
-    wire [7:0] current=is_audio ? frame[8*SIZE-1-:8] : control_ram[index[7:0]];
+    wire [7:0] current=is_audio ? audio_byte : control_ram[index[7:0]];
     wire [31:0] next;
     crc32_byte update(crc,current,next);
     assign writable=!queued;
@@ -50,7 +70,7 @@ module mac_tx #(parameter SIZE=114) (
             end
             case(state)
                 IDLE: if(take || allow) begin
-                    is_audio<=take; frame<=audio; state<=PREAMBLE; index<=0;
+                    is_audio<=take; header<=audio_header; state<=PREAMBLE; index<=0;
                 end
                 PREAMBLE: begin
                     valid<=1;
@@ -60,7 +80,7 @@ module mac_tx #(parameter SIZE=114) (
                 end
                 BODY: begin
                     valid<=1; data<=current;
-                    crc<=next; frame<=frame<<8;
+                    crc<=next; header<=header<<8;
                     index<=index+1'b1;
                     if(index+1'b1==(is_audio ? SIZE : length)) begin
                         state<=FCS; index<=0;

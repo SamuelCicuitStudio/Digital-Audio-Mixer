@@ -22,7 +22,9 @@ $("tested").textContent =
   D.bits +
   " bits. Icarus passed " +
   D.benches +
-  " benches in revision U. The map covers the FPGA core boundary. Hardware timing remains open.";
+  " benches in revision " +
+  D.tested_revision +
+  ". The map covers the FPGA core boundary. Hardware timing remains open.";
 $("timing").textContent =
   "The first routed core missed its 8 ns target by " +
   Math.abs(D.original_setup) +

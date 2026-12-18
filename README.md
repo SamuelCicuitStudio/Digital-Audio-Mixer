@@ -2,6 +2,8 @@
 
 # BETTY · Modular digital audio system
 
+**[Start the board schematics](docs/architecture/BOARD-HANDOFF.md)** · **[FPGA build status and next steps](docs/progress/FPGA-NEXT.md)** · [Control architecture](docs/architecture/CONTROL-PLAN.md) · [Parallel prototype pins](fpga/constraints/vivado/prototype.csv)
+
 **[Open the engineering handbook](DOCUMENTATION.html)** · [Markdown index](docs/README.md) · [Roadmap](docs/ROADMAP.md) · [Current progress](docs/progress/STATUS.md)
 
 For the interactive edition, download the [repository ZIP](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/archive/refs/heads/main.zip), extract it and open `DOCUMENTATION.html` at the top level. Select **Architecture** to follow audio, control and clock paths. Choose **Read section** for the matching engineering notes. The console, 3D enclosure and board explorer also run offline. On GitHub, use the [signal path index](docs/architecture/SYSTEM.md#follow-a-signal) to read the diagrams directly.

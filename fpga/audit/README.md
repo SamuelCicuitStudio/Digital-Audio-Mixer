@@ -474,6 +474,62 @@ bash scripts/verify.sh iverilog lease group linked
 
 The [report](../reports/audit/map-limit-Y.json) also contains a Yosys induction check. A pending change cannot increment 65,535, a staged or active map requires a nonzero lease and an application event must leave a nonzero active number with no pending change. Both revisions pass the reset check. X fails the inductive step. The simulation establishes actual reachability of both failures. See [restart and numbering](../docs/BETTY-LINK-PROTOCOL.md#renewing-a-map-at-the-generation-limit).
 
+## Revision AE controls and parallel interface
+
+Read [the final phase result](../reports/audit/vivado-AE-peer.json) with [the CDC assessment](../constraints/vivado/README.md#clock-crossing-assessment). From `fpga/` run the following in sequence. The equivalence test needs the saved AD RTL. It checks the AD source hash before comparing the two strip configurations.
+
+```bash
+python3 audit/prototype.py build/vivado/aereg4/peer2500/io.rpt
+bash audit/input_guard.sh
+bash audit/strip_equivalence.sh build/vivado/adreg4/inputs
+python3 audit/fifo_proof.py build/fifo-ae
+grep '^rtl/' simulation/system.f >build/prototype.f
+iverilog -g2001 -s tb_prototype_bus -o build/prototype-test -f build/prototype.f projects/vivado/betty_prototype.v audit/prototype_bus.v
+vvp build/prototype-test
+python3 audit/peer.py build/vivado/aereg4/peer2500 build/checked.json
+```
+
+The input guard checked 12 sockets and 3,072 flag combinations. The integrated check injected a known converter frame inside the mixer to verify the FLEX 09 hold and role change. The wrapper compared 98 parallel inputs and 76 outputs over 2,500 cycles. These are digital simulations. The six-unit tests exercise the internal link model. The delayed parallel management handshake, cable and physical PHYs require separate integration.
+
+## Revision AB stream checks
+
+The integrated system streams 72 samples one word per clock through LINK, network storage and mixer alignment. The parallel interfaces remain available for comparison. The [regression](../reports/audit/regression-AB.json) and [six-board traces](../reports/audit/full-line-AB.json) match AA with 11 changed RTL digests. These tests sample behavior and do not prove equivalence for every input.
+
+From `fpga/`, run `bash audit/stream.sh` with Icarus, Verilator and Python. The LINK comparison checked 24,192 slots and 109,200 bytes over 336 frames. Queue tests checked 36,864 slots over 512 frames including full occupancy. The network test checked 371 interruption positions in two modes at three rates. All 2,226 interrupted packets stayed silent and all 2,229 clean follow-ups played. Run `yosys -s audit/ownership.ys` for the integrated grant checks. See the [timing report](../projects/vivado/README.md#revision-ab-routed-result).
+
+## LINK and Ethernet on AA
+
+AA stores three bytes per LINK sample and handles the fourth padding byte on the wire. Each accepted frame completely replaces the receive shift register. The gateway wrapper applies clear to the public grant. While clear is active the forwarding paths suppress writes and launch. The [six assertions](ownership.ys) check reset, grant, injection and control timing. Ethernet sends the UDP checksum scan into alternate RAM banks. Only taking a complete packet transfers bank ownership.
+
+The [34 benches](../reports/audit/regression-AA.json) and [six-board checks](../reports/audit/full-line-AA.json) match Z except for seven RTL digests. Repeat the commands below using AA output names and the AA evidence. With Z's frozen input directory available, run `bash audit/tx_overlap.sh build/vivado/z4/inputs` to compare both transmitters through overlapping traffic, aborted capture and service changes. This comparison matched 6,937 bytes at 12 channels and 8,072 at 72 channels. The test checks the reference hashes before compiling. See the [routed result](../projects/vivado/README.md#revision-aa-routed-result).
+
+## LINK controls on Z
+
+From `fpga/` with prepared vectors, use a new build subdirectory. The [proof](ownership.ys) checks the grant comparison while ready, the scan invariant, the active generation reset and the LINK window. Yosys 0.33 passed reset and induction at length one. These properties cover the changed decisions only.
+
+```bash
+set -euo pipefail
+out=$(mktemp -d build/check-Z.XXXXXX)
+yosys -Q -s audit/ownership.ys >"$out/ownership.log"
+sha256sum $(find rtl simulation -type f \( -name '*.v' -o -name '*.f' \) | sort) scripts/{verify_all,verify,sim}.sh build/vectors/* >"$out/sources"
+bash scripts/verify_all.sh iverilog >"$out/sim.log" 2>&1
+python3 audit/solo.py iverilog "$out/sim.log" "$out/sources" "$out/regression-Z.json" --simulation-inputs
+bash audit/line.sh verilator | tee "$out/v.log"
+bash audit/line.sh iverilog 7 8 | tee "$out/i.log"
+python3 audit/line_report.py "$(awk 'NR==1 {print $4}' "$out/v.log")" "$(awk 'NR==1 {print $4}' "$out/i.log")" "$out/full-line-Z.json"
+bash audit/structure.sh "$out/structure" "$out/structure-Z.json"
+bash audit/portable.sh "$out/portable"
+python3 audit/portable.py "$out/portable" "$out/portability-Z.json"
+bash audit/port_map.sh "$out/ports"
+python3 audit/port_map.py "$out/ports" "$out/port-map-Z.json"
+python3 audit/quality.py "$out/structure" "$out/quality-Z.json"
+for file in "$out"/*-Z.json; do cmp "$file" "reports/audit/${file##*/}"; done
+python3 scripts/board_view.py --check
+python3 -m unittest discover -s tests/regression
+```
+
+The [regression](../reports/audit/regression-Z.json) and [six-system results](../reports/audit/full-line-Z.json) match Y except for three management RTL hashes. The [port map](../reports/audit/port-map-Z.json) and [generic cell checks](../reports/audit/portability-Z.json) also match under that comparison. The [structural inventory](../reports/audit/structure-Z.json) retains 206 instances and the [lint audit](../reports/audit/quality-Z.json) records 127 warnings. See the [Vivado comparison](../projects/vivado/README.md#revision-z-placement) for physical estimates.
+
 ## Architecture review on Y
 
 The [review](../docs/FPGA-ARCHITECTURE-REVIEW.md) compares two historical routes with a fresh simulation of `0175849`. Use a clean snapshot of that commit for the following functional checks. From its `fpga` folder, run the existing commands below. Use the two actual directories printed by `line.sh` in the final command.

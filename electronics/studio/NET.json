@@ -1,0 +1,43 @@
+{
+  "name": "BettyNET",
+  "revision": "A",
+  "intent": {
+    "devices": [
+      {
+        "reference": "J1",
+        "title": "Main NET",
+        "profile": "ports.json#/NET",
+        "connections": {
+          "1": "NET_MDI_A_P",
+          "2": "NET_MDI_A_N",
+          "3": "NET_MDI_B_P",
+          "4": "NET_MDI_B_N",
+          "5": "NET_MDI_C_P",
+          "6": "NET_MDI_C_N",
+          "7": "NET_MDI_D_P",
+          "8": "NET_MDI_D_N"
+        },
+        "note": "Logical order only. No footprint assigned."
+      },
+      {
+        "reference": "J2",
+        "title": "NETWORK NET",
+        "profile": "ports.json#/NET",
+        "connections": {
+          "1": "NET_MDI_A_P",
+          "2": "NET_MDI_A_N",
+          "3": "NET_MDI_B_P",
+          "4": "NET_MDI_B_N",
+          "5": "NET_MDI_C_P",
+          "6": "NET_MDI_C_N",
+          "7": "NET_MDI_D_P",
+          "8": "NET_MDI_D_N"
+        },
+        "note": "Logical order only. No footprint assigned."
+      }
+    ],
+    "components": [],
+    "power_nets": [],
+    "ground_nets": []
+  }
+}

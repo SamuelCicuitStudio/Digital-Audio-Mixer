@@ -32,8 +32,11 @@ module strip_bank #(parameter MONO=0) (
     wire signed [33:0] neg_a1 = {{2{group[127]}},group[127:96]};
     wire signed [33:0] neg_a2 = {{2{data[31]}},data};
     wire signed [33:0] unity = 34'sd536870912;
-    wire signed [33:0] bound = unity-neg_a2;
-    wire legal_poles = neg_a2 > -unity && neg_a1 < bound && neg_a1 > -bound;
+    // Parallel widened sums avoid a second serial carry chain. The bounds
+    // stay strict on both sides, including the minimum signed coefficient.
+    wire signed [33:0] upper = neg_a2+neg_a1;
+    wire signed [33:0] lower = neg_a2-neg_a1;
+    wire legal_poles = neg_a2 > -unity && upper < unity && lower < unity;
     wire index_ok = addr==0 || (addr==expected && addr<WORDS);
     wire bad_params = (addr==BASE && data>31) ||
                       (addr==(BASE+1) && data>8388607) ||
@@ -51,7 +54,9 @@ module strip_bank #(parameter MONO=0) (
     assign coefficients = {data,group};
     assign row = {~bank,section};
     assign write_row = store && addr!=0 && addr<BASE && word_id==4;
-    assign write_gain = store && addr>=TABLE;
+    // This address range never contains coefficients or scalar settings.
+    assign write_gain = wr && !commit && !pending && !rst && index_ok &&
+                        addr>=TABLE && data<=32768;
     assign gain_address = {~bank,addr[8:0]-(MONO ? 9'd73 : 9'd48)};
 
     always @(posedge clk) begin

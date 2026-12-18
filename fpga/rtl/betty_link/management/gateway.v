@@ -80,7 +80,7 @@ endmodule
 // timing leader arbitrates, even when the PC moves to another unit.
 // Expire grants each round. Wait seven rounds after withdrawal, longer
 // than any stale grant can travel on a six-box line.
-module gateway (
+module gateway #(parameter EXTERNAL_CLEAR=0) (
     input wire clk,rst,tick,coordinator,link_up,session,
     input wire has_a,has_b,
     input wire [2:0] slot_id,
@@ -88,7 +88,7 @@ module gateway (
     input wire [15:0] generation,
     input wire [21:0] ingress,
     output wire [21:0] outgoing,
-    output wire window,
+    output reg window,
     output wire owner,
     output reg [5:0] selected,
     output reg [31:0] errors
@@ -119,10 +119,20 @@ module gateway (
     localparam [9:0] OPEN=10'd464, ADVERTISE=10'd472, CLOSE=10'd640;
     wire send=phase==ADVERTISE;
     wire bad_a,bad_b;
-    assign window=phase>=OPEN && phase<CLOSE;
+    // Decode next cycle's window in parallel with the phase counter.
+    // Both reset and the tick reload a phase outside the window.
+    always @(posedge clk) begin
+        if(rst || tick) window<=0;
+        else window<=(phase>=OPEN-1'b1 && phase<CLOSE-1'b1);
+    end
+`ifdef BETTY_CONTROL_PROOF
+    always @* assert(window==(phase>=OPEN && phase<CLOSE));
+`endif
     // Idle leader USB needs a complete, empty scan. Live service still
     // requires a grant and an eligible local session.
-    assign owner=!rst && (coordinator ?
+    // The system wrapper applies the same clear at the public owner port.
+    // Standalone users retain the reset-qualified output.
+    assign owner=(EXTERNAL_CLEAR || !rst) && (coordinator ?
         (selected==0 ? allow_idle && quiet==0 && !eligible : eligible && selected==local_mask) :
         (remote && eligible));
     gateway_advert a(clk,rst,tick,send && report_a,window,epoch,frame,generation,to_a,

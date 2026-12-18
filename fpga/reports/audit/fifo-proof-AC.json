@@ -1,0 +1,63 @@
+{
+  "scope": "Eight frames, binary state, ideal clock edges, common clear. No skew, metastability, physical reset or eventual service guarantee.",
+  "engine": "Yosys 0.33 (git sha1 2584903a060)",
+  "sha256": {
+    "rtl/synchronization/frame_fifo.v": "fdd28c0a8525a67d8b109e254a1de334343f7de5f43a0b6609a615d3141b4d8d",
+    "audit/fifo_proof.v": "b7e565c0661d6277d002c8a81599886226a47c4361efc72262b051ff8851f301",
+    "audit/fifo_proof.py": "5d6d2e5144ec0470c88e9cc6cca5ed7549fce4de9ac0f797d42ccf241c904350"
+  },
+  "induction": {
+    "clear": {
+      "width": 384,
+      "variables": 173817,
+      "clauses": 451413,
+      "verdict": "proved"
+    },
+    "step": {
+      "width": 384,
+      "variables": 374055,
+      "clauses": 988686,
+      "verdict": "proved"
+    }
+  },
+  "negative_controls": {
+    "overflow": {
+      "width": 1,
+      "variables": 103587,
+      "clauses": 278846,
+      "verdict": "counterexample as expected",
+      "last_step": 23,
+      "observed": {
+        "empty": 0,
+        "fill": 8,
+        "full": 1,
+        "no_full": 0,
+        "no_wrap": 1,
+        "overflow": 1,
+        "put": 0,
+        "rp": 0,
+        "take": 0,
+        "wp": 8
+      }
+    },
+    "wrap": {
+      "width": 1,
+      "variables": 166867,
+      "clauses": 449310,
+      "verdict": "counterexample as expected",
+      "last_step": 37,
+      "observed": {
+        "empty": 0,
+        "fill": 4,
+        "full": 0,
+        "no_full": 1,
+        "no_wrap": 0,
+        "overflow": 0,
+        "put": 1,
+        "rp": 12,
+        "take": 1,
+        "wp": 0
+      }
+    }
+  }
+}

@@ -62,6 +62,7 @@ def hierarchy(source):
             counts[src] += len(bits(one))
 
         if kind == "frame_fifo":
+            require(bits("clear") == bits("rrst") + bits("wrst"), "FIFO reset order")
             pair("wgray", "w1", "w2", "rclk", "rrst")
             pair("rgray", "r1", "r2", "wclk", "wrst")
             counts["fifo"] += 1
@@ -86,7 +87,8 @@ def hierarchy(source):
                 require(
                     q["wclk"] == bits(w)
                     and q["rclk"] == bits(r)
-                    and q["clear"] == bits("clear"),
+                    and q["clear"] == [bits("breset" if c == "bclk" else "creset")[0]
+                                       for c in (r, w)],
                     child,
                 )
             counts["bridges"] += 1
@@ -104,7 +106,7 @@ def hierarchy(source):
         == {
             "bridges": 2,
             "fifo": 4,
-            "releases": 14,
+            "releases": 6,
             "change": 6,
             "wgray": 16,
             "rgray": 16,

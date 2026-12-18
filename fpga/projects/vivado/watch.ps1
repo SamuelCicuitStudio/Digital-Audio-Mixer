@@ -2,7 +2,7 @@
 # Follow Vivado's actual log files. This observer has no handle to the build process.
 param(
     [ValidatePattern('^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$')]
-    [string]$Run = 'y4',
+    [string]$Run = 'aereg4',
     [switch]$Once
 )
 $ErrorActionPreference = 'Stop'

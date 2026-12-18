@@ -47,7 +47,8 @@ module betty_system(
     wire [335:0] outputs;
     wire [287:0] raw;
     wire [71:0] active;
-    wire [1727:0] playback,aligned;
+    wire [24:0] playback;
+    wire [23:0] aligned;
     wire adc_valid,usb_valid,net_valid,owner;
     wire serve=owner && network_up && host_session;
     wire [31:0] rejected,lost,bad,drops,overruns,arrival;
@@ -61,8 +62,26 @@ module betty_system(
     // An invalid FLEX state freezes the physical direction until reset.
     // Stop admitting local samples and enqueuing nonzero DAC words now.
     wire flex_fault=transaction[26:24]==3'd7;
-    wire [11:0] local_valid=inputs & {12{have_adc && !flex_fault}} & ~(changed & {12{level==0}});
-    reg [1727:0] capture;
+    wire [11:0] input_hold;
+    wire [31:0] guard_status;
+    input_guard guard(clk,rst,tick,started,inputs,changed,flex_fault,
+        wr && addr[15:4]==12'h0a0,addr[7:4]==0 ? addr[3:0] : 4'hf,data,input_hold,guard_status);
+    wire [11:0] local_valid=inputs & ~input_hold & {12{have_adc && !flex_fault}} & ~(changed & {12{level==0}});
+    reg [287:0] local_capture;
+    reg use_group,group_available;
+    reg [1:0] capture_start;
+    // Preserve the ownership and local-input snapshot at clock 6. The
+    // aligned group and local streams both start at clock 9.
+    wire [23:0] capture=use_group ? (group_available ? aligned : 24'd0) :
+        local_capture[23:0];
+    always @(posedge clk) begin
+        capture_start<={capture_start[0],delay[5]};
+        if(delay[5]) begin
+            use_group<=join_group && owner;
+            group_available<=|active;
+            local_capture<=raw;
+        end else if(!(|capture_start)) local_capture<=local_capture>>24;
+    end
     genvar i;
     generate for(i=0;i<12;i=i+1) begin: local_source
         // Only one side of a socket is active. Register the scale before
@@ -118,22 +137,22 @@ module betty_system(
         .playback_level(pl),.capture_level(cl),.sample_count(usb_count),.last_frame_time(usb_time),
         .faults(usb_errors),.counts(usb_counts));
 
-    system_group group(clk,rst,tick,delay[2],join_group,heartbeat,now,tag,
+    system_group #(1) group(clk,rst,tick,delay[2],join_group,heartbeat,now,tag,
         wr && addr[15:8]==2,addr[7:0],data,group_status,local_valid,raw,
-        have_net && serve,playback,link_in,link_out,owner,active,aligned,network_up,host_session);
-    betty_network #(72,8) network(clk,rst,tick,now,slack,
+        have_net && network_up && host_session,playback[23:0],link_in,link_out,owner,active,aligned,network_up,host_session);
+    betty_network #(72,8,1) network(clk,rst,tick,now,slack,
         device_mac,peer_mac,device_ip,peer_ip,net_epoch,{6'd0,rate},capture,playback,net_valid,
         rx_valid,rx_data,tx_valid,tx_data,write,last,mgmt_byte,writable,consume,
         management,mgmt_last,mgmt_head,lost,rejected,high,bad,drops,overruns,arrival,serve,
         queue_level,late,duplicate);
-    system_mixer mixer(clk,rst,tick,wr,addr,data,tag[31:0],bypass,inputs,raw,usb[287:0],
+    system_mixer #(1) mixer(clk,rst,tick,wr,addr,data,tag[31:0],bypass,inputs,raw,usb[287:0],
         aligned,playback,active,local_valid,have_usb && usb_enabled,have_net && serve,
         outputs,audio_ready,mix_status);
     always @(posedge clk) begin
         if(rst) begin
             bypass<=0;
             now<=0; tag<=0; slack<=0; delay<=0;
-            have_adc<=0; have_usb<=0; have_net<=0; capture<=0;
+            have_adc<=0; have_usb<=0; have_net<=0;
             device_mac<=48'h020000000001; peer_mac<=48'h020000000002;
             device_ip<=32'hc0000201; peer_ip<=32'hc0000202; net_epoch<=7;
         end else begin
@@ -155,7 +174,6 @@ module betty_system(
             if(delay[0]) begin
                 have_adc<=adc_valid; have_usb<=usb_valid; have_net<=net_valid;
             end
-            if(delay[5]) capture<=join_group && owner ? aligned : {1440'd0,raw};
         end
     end
     reg [31:0] local_status;
@@ -193,6 +211,7 @@ module betty_system(
         case(page)
             1,3: status<=mix_status;
             2: status<=group_status;
+            10: status<=guard_status;
             default: status<=local_status;
         endcase
     end
@@ -274,4 +293,77 @@ module flex_guard(
             end
         end
     end
+endmodule
+
+// Digital interlock only. Readback never drives a physical switch.
+// The supervisor verifies the analog path independently on every refresh.
+module input_guard #(parameter LEASE=12500000, TICK_LIMIT=4095) (
+    input wire clk,rst,tick,started,
+    input wire [11:0] inputs,changed,
+    input wire fault,write,
+    input wire [3:0] index,
+    input wire [31:0] command,
+    output reg [11:0] held,
+    output reg [31:0] status
+);
+    reg [11:0] hold_request,quiet,intent,confirmed,blocked;
+    reg [15:0] token[0:11];
+    reg [23:0] remaining[0:11];
+    reg [11:0] gap;
+    wire [7:0] op=command[31:24];
+    wire [7:0] flags=command[7:0];
+    wire stalled=gap==TICK_LIMIT;
+    always @(posedge clk) begin
+        if(rst || tick) gap<=0;
+        else if(!stalled) gap<=gap+1'b1;
+        if(rst) begin
+            held<=0; quiet<=0;
+        end else if(tick) begin
+            held<=hold_request;
+            quiet<=held & hold_request;
+        end
+        status<=0;
+        if(index<12) status<={token[index],8'b0,started,inputs[index],blocked[index],
+            confirmed[index],intent[index],quiet[index],held[index],hold_request[index]};
+    end
+    genvar i;
+    generate for(i=0;i<12;i=i+1) begin: socket
+        wire select=write && index==i;
+        wire current=command[23:8]==token[i];
+        wire stable=started && inputs[i] && !changed[i] && !fault && !stalled;
+        wire expire=intent[i] && remaining[i]==0;
+        always @(posedge clk) begin
+            if(rst) begin
+                token[i]<=0; remaining[i]<=0; hold_request[i]<=0;
+                intent[i]<=0; confirmed[i]<=0; blocked[i]<=0;
+            end else if((select && op==8'h10) || ((expire || !stable) &&
+                        (intent[i] || (hold_request[i] && !blocked[i])))) begin
+                // OFF and fault always win. Saturate to prevent token reuse.
+                if(!(&token[i])) token[i]<=token[i]+1'b1;
+                remaining[i]<=0; hold_request[i]<=1; intent[i]<=0;
+                confirmed[i]<=0; blocked[i]<=!stable || expire;
+            end else begin
+                if(remaining[i]!=0) remaining[i]<=remaining[i]-1'b1;
+                if(select && stable && current && !(&token[i]) && token[i]!=0) begin
+                    // 0x11 arms only an already muted, independently cleared
+                    // mic XLR input. 0x12 supplies continuing verification.
+                    if(op==8'h11 && flags==8'h1f && hold_request[i] && quiet[i] && held[i]
+                       && !blocked[i] && !intent[i]) begin
+                        remaining[i]<=LEASE-1; intent[i]<=1;
+                    end else if(op==8'h12 && intent[i]) begin
+                        if(flags==8'h3f) begin
+                            remaining[i]<=LEASE-1; confirmed[i]<=1;
+                        end else begin
+                            intent[i]<=0; confirmed[i]<=0; blocked[i]<=1;
+                            hold_request[i]<=1; token[i]<=token[i]+1'b1;
+                        end
+                    end else if(op==8'h13 && hold_request[i] && quiet[i] && !blocked[i]
+                        && ((intent[i] && confirmed[i] && flags==8'h3f) ||
+                            (!intent[i] && flags==8'h14))) begin
+                        hold_request[i]<=0;
+                    end
+                end
+            end
+        end
+    end endgenerate
 endmodule

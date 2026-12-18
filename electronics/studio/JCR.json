@@ -1,0 +1,51 @@
+{
+  "name": "BettyJCR",
+  "revision": "A",
+  "intent": {
+    "devices": [
+      {
+        "reference": "J1",
+        "title": "Main JCR",
+        "profile": "ports.json#/JCR",
+        "connections": {
+          "1": "DGND",
+          "2": "AFE_SCK",
+          "3": "DGND",
+          "4": "AFE_MOSI",
+          "5": "AFE_R_CS_N",
+          "6": "AFE_R_MISO",
+          "7": "DGND",
+          "8": "AFE_DISABLE",
+          "9": "MAIN_MUTE",
+          "10": "AFE_R_FAULT_N",
+          "11": "DGND"
+        },
+        "note": "Logical order only. No footprint assigned."
+      },
+      {
+        "reference": "J2",
+        "title": "Audio_lower JCR",
+        "profile": "ports.json#/JCR",
+        "connections": {
+          "1": "DGND",
+          "2": "AFE_SCK",
+          "3": "DGND",
+          "4": "AFE_MOSI",
+          "5": "AFE_R_CS_N",
+          "6": "AFE_R_MISO",
+          "7": "DGND",
+          "8": "AFE_DISABLE",
+          "9": "MAIN_MUTE",
+          "10": "AFE_R_FAULT_N",
+          "11": "DGND"
+        },
+        "note": "Logical order only. No footprint assigned."
+      }
+    ],
+    "components": [],
+    "power_nets": [],
+    "ground_nets": [
+      "DGND"
+    ]
+  }
+}

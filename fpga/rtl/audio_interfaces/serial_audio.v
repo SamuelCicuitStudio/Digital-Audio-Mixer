@@ -61,7 +61,9 @@ module serial_audio #(parameter SLOTS=8, LANES=2, I2S=0, INVERT=0, RX_DELAY=1) (
             end
         end
     end
-    always @(negedge bclk)
+    // A dedicated output register can clear immediately on a stalled
+    // clock without a combinational gate between the register and pin.
+    always @(negedge bclk or posedge reset)
         if(reset) sd_out<=0;
         else sd_out<=next_bit;
 endmodule

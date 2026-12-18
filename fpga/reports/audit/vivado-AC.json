@@ -1,0 +1,479 @@
+{
+  "tool": "Vivado 2025.2 build 6299465",
+  "part": "xc7a200tfbg484-2",
+  "top": "betty_system",
+  "inputs": {
+    "rtl/dsp/arithmetic/round_sat.v": "d99a8812e7662f06b90f71e6d1adf960be3e07fd71f0b747192753f0612a4e9a",
+    "rtl/dsp/analysis/peak_rms.v": "586665a26d52b05d3fa9d5db0279079c7a7d189979c2c97835710deeb9d9a7ec",
+    "rtl/dsp/filters/filter_dot.v": "d676ef64e3c31c711da84a8b1b03c6c0fa31225356708bebafcd9bc20707e5b4",
+    "rtl/dsp/filters/strip_eq.v": "72c85fbc9e9061b5256d0daa296667fd602dd73cdd38b06dd8410f535117e4f6",
+    "rtl/dsp/dynamics/strip_bank.v": "de196aa851609fdb4a831a4b5beb981823a236cfc13c8efd42ba21a2eb28f420",
+    "rtl/dsp/dynamics/linked_dynamics.v": "b83c0ff4c02efbf4e0778db9576c7ed48ca5aa3cf76ed176463ab1935a8759ca",
+    "rtl/dsp/dynamics/strip_output.v": "8e0a1eb7d70275518c59dbb1be29502fbc3de73cd33d888f49d91700e82af7ae",
+    "rtl/top/betty_strip.v": "9ba742e45226ff21894de7cbcdfb5e0282698ddf740f33da76ab56625f2c3a18",
+    "rtl/mixer/bus_mac.v": "9467b891ae9c860c91ae5b96ed56cb29699f18ea236fd4e2b522230581499e28",
+    "rtl/routing/route_table.v": "e61ac1e8c5d11cbf2a0557a7d026ff90bc8c4b164755b07cb0376f264cfef3e2",
+    "rtl/top/betty_fabric.v": "6bea202a686b7503159d50e007fdc4e17b29928406f804db826dbecbf5caca21",
+    "rtl/synchronization/frame_fifo.v": "fdd28c0a8525a67d8b109e254a1de334343f7de5f43a0b6609a615d3141b4d8d",
+    "rtl/audio_interfaces/serial_audio.v": "5e2eb081207c2d403ce159cd5f3b10191b6744c7bee632d794769cf3eb5b295b",
+    "rtl/audio_interfaces/audio_bridge.v": "46e423cef5fbddcc729a7cfa951452af62f0f5a5b250748181c0d2a67f48fc51",
+    "rtl/core/crc32_byte.v": "760d8f245c4d83fee7b94dd32269cc41d4869bb18370f3092e38a2eda06942b8",
+    "rtl/betty_link/protocol/link_codec.v": "39b1344e272f381485acba16d1a72e947b365a679dce4f14ed67d48dcf2d0d84",
+    "rtl/betty_link/forwarding/link_path.v": "0a1a9414e511c509b3073831c97e21fb21945f2767c83c8ea5ce7336eaa26b20",
+    "rtl/betty_link/management/line_map.v": "3b3c8801fe62c84199bc890478e716def6e20f7fcba09852109fccce0b7e24d0",
+    "rtl/synchronization/link_sync.v": "f106007a4f8fac5e56e92155c90f2875058c722495063952f80598a74a8aa9c1",
+    "rtl/betty_link/management/map_lease.v": "bea84f40c2e49eb6e8657bcc89638323f7f0e84c75d249620ae7eb72dea25964",
+    "rtl/synchronization/link_stamps.v": "f7586e492e541e739e9fdaa490cbcb67883f9e657750d8f8a8aca06b2f88c496",
+    "rtl/ethernet/pcm_packet.v": "6691d57dd0ebaa15198a403b00c820756763ac7b8f68f39e56acd6006407f997",
+    "rtl/ethernet/mac_tx.v": "087c37ee6c42c71069bf44e7dd75852ecfc009809121f5b41cbfa9620db7132c",
+    "rtl/ethernet/mac_rx.v": "0a58454391522e4a23c600b5777a600aba49f40a9612ceebc6ca98791e0e7fc5",
+    "rtl/ethernet/playout.v": "a0be135618521e11dbb7cdf6621a10476e4d3fd7667c5b0d42b3d690f5df3698",
+    "rtl/top/betty_network.v": "0dc3d6ed1a2bc584afe025db87d41bf852c0478f6bba46360163bcc02e389075",
+    "rtl/betty_link/management/gateway.v": "07ca4d99bee827e18e574555a8794e90217d92d3f623672fa26bd7dce3bdd560",
+    "rtl/betty_link/management/system_group.v": "564a97e02859d24d81ba50e3d944a624366b3b6e601b358f4c98657da6046dd7",
+    "rtl/dsp/analysis/meter_bank.v": "4a46144032bdcf847dc9518cda0f5f44754b5d8a328f999d29f3aab7383f862a",
+    "rtl/mixer/system_mixer.v": "441ca894a286aec3608dd756cfa2b70c0d1f020cae9eb015e49283c95827d460",
+    "rtl/top/betty_system.v": "d995ae21c29a38342bc5fcdfd3c994c82d8f20cd4e7c6c0a3032a8a8464121ee",
+    "simulation/system.f": "0fb3f8be00a696ecf247f032e75c339c9ed01f2fb0d8acf2b6790f301ca60c4b",
+    "constraints/ise/system.ucf": "9ce9c0fd2f136999f00617da17836f09d1c9d29b0bea8ac6dd4ff7962230c427",
+    "constraints/vivado/system.xdc": "1a5f9d46b9eff4099d1dd17837aea02bd835f7df3650fa63dc1c25482fa4f40f",
+    "constraints/vivado/prototype.xdc": "f79f95e80ffb22e52893080511c013d37fc6f256d98f19fb299ea3829fba6f0c",
+    "constraints/vivado/prototype.csv": "2fc5581c5aefafec5c437b7194c93a1a469c3ebd291b81c6b970a2b9453103ba",
+    "constraints/vivado/interfaces.xdc": "94d8b232b89436781aefdf234e2a397fd9d1b54c4b051e80a49dbea28b3715cd",
+    "constraints/vivado/crossings.xdc": "4dff5c7533b4184dcfeb6272cedbccba1d5459eedc391ce194a7c3ded2605162"
+  },
+  "clocks": {
+    "converter_clk": {
+      "port": "adc_clk",
+      "period_ns": 20.0
+    },
+    "core_clk": {
+      "port": "clk",
+      "period_ns": 8.0
+    },
+    "peer_clk": {
+      "port": "usb_clk",
+      "period_ns": 20.0
+    }
+  },
+  "stages": {
+    "project": {
+      "threads": 4,
+      "stage_seconds": 14,
+      "artifact_sha256": "3b055c7ed459842842b25d74594b4fb5d6ebbea45ab2bf8d5f6ca8bc1b6aee81"
+    },
+    "synth": {
+      "threads": 4,
+      "stage_seconds": 856,
+      "artifact_sha256": "ecf896aa3342741e9cbf45857ac4c1aaceb4af710a6117e386343eafd51df457",
+      "command_seconds": 797.0,
+      "warnings": 234,
+      "critical_warnings": 0,
+      "errors": 0
+    },
+    "opt": {
+      "threads": 4,
+      "stage_seconds": 247,
+      "artifact_sha256": "50ea53af2fe4b0a1b586027438f02e0400a320fda8e92a32d80c3d213db418ab",
+      "strategy": "pinned",
+      "command_seconds": 146.0
+    },
+    "place": {
+      "threads": 4,
+      "stage_seconds": 1564,
+      "artifact_sha256": "83385240dcada3c15b74fe6c8a5a2c217afb1c16a157b1a0c3860c38f0accc4c",
+      "strategy": "spread",
+      "physical_optimization_seconds": 439.0,
+      "command_seconds": 996.0
+    },
+    "inspect": {
+      "threads": 4,
+      "stage_seconds": 141,
+      "artifact_sha256": "c2092c68f6f4b4d8e427287d8f642e1d4e65851bc1e0cb4ab8a66779286aef02"
+    }
+  },
+  "scope": "placement estimates only",
+  "placement": {
+    "timing": {
+      "overall": {
+        "setup": {
+          "worst_ns": -5.637,
+          "total_negative_ns": -8565.38,
+          "failing": 10829,
+          "endpoints": 134035
+        },
+        "hold": {
+          "worst_ns": -0.261,
+          "total_negative_ns": -224.375,
+          "failing": 1942,
+          "endpoints": 133983
+        },
+        "pulse_width": {
+          "worst_ns": 2.87,
+          "total_negative_ns": 0.0,
+          "failing": 0,
+          "endpoints": 48073
+        }
+      },
+      "within_clock": {
+        "converter_clk": {
+          "setup": {
+            "worst_ns": -1.381,
+            "total_negative_ns": -2.709,
+            "failing": 2,
+            "endpoints": 2933
+          },
+          "hold": {
+            "worst_ns": -0.054,
+            "total_negative_ns": -0.054,
+            "failing": 1,
+            "endpoints": 2933
+          },
+          "pulse_width": {
+            "worst_ns": 8.87,
+            "total_negative_ns": 0.0,
+            "failing": 0,
+            "endpoints": 1126
+          }
+        },
+        "core_clk": {
+          "setup": {
+            "worst_ns": -5.637,
+            "total_negative_ns": -8560.107,
+            "failing": 10825,
+            "endpoints": 128063
+          },
+          "hold": {
+            "worst_ns": -0.261,
+            "total_negative_ns": -223.944,
+            "failing": 1930,
+            "endpoints": 128063
+          },
+          "pulse_width": {
+            "worst_ns": 2.87,
+            "total_negative_ns": 0.0,
+            "failing": 0,
+            "endpoints": 45875
+          }
+        },
+        "peer_clk": {
+          "setup": {
+            "worst_ns": -1.323,
+            "total_negative_ns": -2.563,
+            "failing": 2,
+            "endpoints": 2829
+          },
+          "hold": {
+            "worst_ns": -0.06,
+            "total_negative_ns": -0.376,
+            "failing": 11,
+            "endpoints": 2829
+          },
+          "pulse_width": {
+            "worst_ns": 8.87,
+            "total_negative_ns": 0.0,
+            "failing": 0,
+            "endpoints": 1072
+          }
+        }
+      },
+      "between_clocks": {
+        "core_clk to converter_clk": {
+          "max_datapath": {
+            "worst_ns": 0.551,
+            "total_negative_ns": 0.0,
+            "failing": 0,
+            "endpoints": 348
+          }
+        },
+        "converter_clk to core_clk": {
+          "max_datapath": {
+            "worst_ns": 4.55,
+            "total_negative_ns": 0.0,
+            "failing": 0,
+            "endpoints": 302
+          }
+        },
+        "peer_clk to core_clk": {
+          "max_datapath": {
+            "worst_ns": 4.84,
+            "total_negative_ns": 0.0,
+            "failing": 0,
+            "endpoints": 302
+          }
+        },
+        "core_clk to peer_clk": {
+          "max_datapath": {
+            "worst_ns": 1.271,
+            "total_negative_ns": 0.0,
+            "failing": 0,
+            "endpoints": 300
+          }
+        }
+      },
+      "checks": {
+        "no_clock": 0,
+        "constant_clock": 0,
+        "pulse_width_clock": 0,
+        "unconstrained_internal_endpoints": 0,
+        "no_input_delay": 0,
+        "no_output_delay": 0,
+        "multiple_clock": 0,
+        "generated_clocks": 0,
+        "loops": 0,
+        "partial_input_delay": 0,
+        "partial_output_delay": 0,
+        "latch_loops": 0
+      }
+    },
+    "resources": {
+      "Slice LUTs": {
+        "used": 37537.0,
+        "available": 133800
+      },
+      "Slice Registers": {
+        "used": 43520.0,
+        "available": 267600
+      },
+      "Slice": {
+        "used": 16826.0,
+        "available": 33450
+      },
+      "Block RAM Tile": {
+        "used": 131.5,
+        "available": 365
+      },
+      "DSPs": {
+        "used": 251.0,
+        "available": 740
+      },
+      "Bonded IOB": {
+        "used": 187.0,
+        "available": 285
+      },
+      "BUFGCTRL": {
+        "used": 3.0,
+        "available": 32
+      }
+    },
+    "setup": {
+      "worst": {
+        "from": "group/streamed.to_a/sender/serial_slots.words_reg/CLKARDCLK",
+        "to": "link_out[4]",
+        "slack_ns": -5.637,
+        "data_ns": 7.763,
+        "logic_ns": 4.796,
+        "route_ns": 2.967
+      },
+      "unique_endpoints": 10825,
+      "by_origin": {
+        "top": {
+          "count": 9756,
+          "total_ns": -7820.022
+        },
+        "flex": {
+          "count": 414,
+          "total_ns": -295.416
+        },
+        "mixer/lanes.strip": {
+          "count": 332,
+          "total_ns": -130.494
+        },
+        "mixer": {
+          "count": 194,
+          "total_ns": -73.023
+        },
+        "group/streamed.to_b": {
+          "count": 10,
+          "total_ns": -53.126
+        },
+        "mixer/matrix": {
+          "count": 48,
+          "total_ns": -50.308
+        },
+        "group/streamed.to_a": {
+          "count": 9,
+          "total_ns": -48.507
+        },
+        "network/receive": {
+          "count": 10,
+          "total_ns": -41.079
+        },
+        "network/send": {
+          "count": 10,
+          "total_ns": -23.393
+        },
+        "group/election": {
+          "count": 3,
+          "total_ns": -12.021
+        },
+        "guard": {
+          "count": 23,
+          "total_ns": -6.654
+        },
+        "group": {
+          "count": 6,
+          "total_ns": -2.457
+        },
+        "group/map": {
+          "count": 9,
+          "total_ns": -0.957
+        },
+        "group/lease": {
+          "count": 1,
+          "total_ns": -0.227
+        }
+      },
+      "by_pair": {
+        "top to mixer/lanes.strip": {
+          "count": 5977,
+          "total_ns": -5902.126
+        },
+        "top to guard": {
+          "count": 679,
+          "total_ns": -600.013
+        },
+        "top to controller/to_peer": {
+          "count": 384,
+          "total_ns": -279.784
+        },
+        "flex to mixer/lanes.strip": {
+          "count": 330,
+          "total_ns": -253.889
+        },
+        "top to network/send": {
+          "count": 387,
+          "total_ns": -193.77
+        },
+        "top to group/streamed.to_b": {
+          "count": 452,
+          "total_ns": -182.187
+        },
+        "top to group/map": {
+          "count": 527,
+          "total_ns": -148.554
+        },
+        "mixer/lanes.strip to mixer/lanes.strip": {
+          "count": 332,
+          "total_ns": -130.494
+        },
+        "top to group/streamed.to_a": {
+          "count": 372,
+          "total_ns": -121.797
+        },
+        "top to top": {
+          "count": 33,
+          "total_ns": -89.391
+        },
+        "top to group/lease": {
+          "count": 64,
+          "total_ns": -78.282
+        },
+        "top to group/election": {
+          "count": 218,
+          "total_ns": -72.183
+        },
+        "top to network/queue": {
+          "count": 460,
+          "total_ns": -64.991
+        },
+        "mixer to mixer/observer": {
+          "count": 184,
+          "total_ns": -61.956
+        },
+        "group/streamed.to_b to top": {
+          "count": 10,
+          "total_ns": -53.126
+        },
+        "top to group": {
+          "count": 83,
+          "total_ns": -52.917
+        },
+        "mixer/matrix to mixer": {
+          "count": 48,
+          "total_ns": -50.308
+        },
+        "group/streamed.to_a to top": {
+          "count": 9,
+          "total_ns": -48.507
+        },
+        "network/receive to top": {
+          "count": 10,
+          "total_ns": -41.079
+        },
+        "flex to mixer/observer": {
+          "count": 73,
+          "total_ns": -38.693
+        },
+        "network/send to top": {
+          "count": 10,
+          "total_ns": -23.393
+        },
+        "top to mixer/matrix": {
+          "count": 45,
+          "total_ns": -18.906
+        },
+        "group/election to top": {
+          "count": 3,
+          "total_ns": -12.021
+        },
+        "top to group/sync": {
+          "count": 37,
+          "total_ns": -7.608
+        },
+        "mixer to mixer": {
+          "count": 7,
+          "total_ns": -7.516
+        },
+        "top to network/tx": {
+          "count": 33,
+          "total_ns": -6.899
+        },
+        "guard to mixer/lanes.strip": {
+          "count": 23,
+          "total_ns": -6.654
+        },
+        "mixer to top": {
+          "count": 1,
+          "total_ns": -2.753
+        },
+        "group to group/election": {
+          "count": 6,
+          "total_ns": -2.457
+        },
+        "flex to group/streamed.to_b": {
+          "count": 6,
+          "total_ns": -1.774
+        },
+        "flex to group/streamed.to_a": {
+          "count": 5,
+          "total_ns": -1.06
+        },
+        "group/map to group/streamed.to_b": {
+          "count": 9,
+          "total_ns": -0.957
+        },
+        "mixer to mixer/lanes.strip": {
+          "count": 1,
+          "total_ns": -0.767
+        },
+        "top to group/stamps": {
+          "count": 1,
+          "total_ns": -0.57
+        },
+        "group/lease to top": {
+          "count": 1,
+          "total_ns": -0.227
+        },
+        "top to controller": {
+          "count": 4,
+          "total_ns": -0.044
+        },
+        "mixer to mixer/matrix": {
+          "count": 1,
+          "total_ns": -0.031
+        }
+      }
+    }
+  }
+}

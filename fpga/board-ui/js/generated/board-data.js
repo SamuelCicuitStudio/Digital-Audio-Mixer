@@ -7,11 +7,13 @@ window.BettyData = {
         "converters.clk",
         "flex.clk",
         "group.clk",
+        "guard.clk",
         "mixer.clk",
         "network.clk"
       ],
       "local_cell_types": [
         "$dff",
+        "$dffe",
         "$sdff",
         "$sdffe"
       ]
@@ -22,6 +24,7 @@ window.BettyData = {
         "converters.rst",
         "flex.rst",
         "group.rst",
+        "guard.rst",
         "mixer.rst",
         "network.rst"
       ],
@@ -39,6 +42,7 @@ window.BettyData = {
         "converters.tx_we",
         "flex.tick",
         "group.tick",
+        "guard.tick",
         "mixer.tick",
         "network.tick"
       ],
@@ -86,13 +90,15 @@ window.BettyData = {
       "local_cell_types": [
         "$dff",
         "$eq",
-        "$logic_not"
+        "$logic_not",
+        "$mux"
       ]
     },
     "data": {
       "named": [
         "flex.data",
         "group.data",
+        "guard.command",
         "mixer.data"
       ],
       "local_cell_types": [
@@ -901,5 +907,6 @@ window.BettyData = {
   "ports": 36,
   "bits": 187,
   "benches": 34,
+  "tested_revision": "AE",
   "original_setup": -3.517
 };

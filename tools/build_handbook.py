@@ -42,6 +42,7 @@ def tracked():
                 (
                     "docs/",
                     "mechanical/",
+                    "electronics/",
                     "fpga/",
                     "control-ui/",
                     "LICENSES/",

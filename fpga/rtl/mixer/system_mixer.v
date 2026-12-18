@@ -2,14 +2,15 @@
 `timescale 1ns/1ps
 // Twelve independent mono strips run concurrently with the 180-entry source load.
 // Reserve the final part of each frame for a two-pass routing transition.
-module system_mixer (
+module system_mixer #(parameter STREAM=0) (
     input wire clk,rst,tick,wr,
     input wire [15:0] addr,
     input wire [31:0] data,frame,
     input wire [11:0] bypass,
     input wire [11:0] inputs,
     input wire [287:0] adc,usb,
-    input wire [1727:0] linked,network,
+    input wire [(STREAM ? 24 : 1728)-1:0] linked,
+    input wire [(STREAM ? 25 : 1728)-1:0] network,
     input wire [71:0] link_valid,
     input wire [11:0] local_valid,
     input wire usb_valid,net_valid,
@@ -55,7 +56,7 @@ module system_mixer (
         end
     endgenerate
     assign dac[335:288]=outputs[47:0];
-    reg [4319:0] sources;
+    wire [23:0] ordinary_sample;
     reg [179:0] presence;
     reg [287:0] processed;
     reg [11:0] process_valid;
@@ -63,7 +64,35 @@ module system_mixer (
     wire [11:0] wet_valid=local_valid & live;
     wire ordinary=phase>=9 && phase<=188;
     wire insert=phase>=231 && phase<=242;
-    wire [23:0] sample=insert ? processed[23:0] : sources[23:0];
+    wire [23:0] sample=insert ? processed[23:0] : ordinary_sample;
+    generate if(STREAM) begin: sample_stream
+        // The first 36 source IDs are local. Delay the LINK words by
+        // exactly that many clocks to retain the existing matrix order.
+        reg [863:0] first_sources,link_delay;
+        // NETWORK words arrive at 4..75 and are consumed at 117..188.
+        reg [2711:0] network_delay;
+        reg load,network_held;
+        always @(posedge clk) begin
+            load<=!rst && !tick && phase==7;
+            link_delay<={linked,link_delay[863:24]};
+            network_delay<={network[23:0],network_delay[2711:24]};
+            if(load) begin
+                first_sources<={usb,288'd0,adc};
+                network_held<=network[24];
+            end else begin
+                first_sources<=first_sources>>24;
+            end
+        end
+        assign ordinary_sample=phase<45 ? first_sources[23:0] :
+            phase<117 ? link_delay[23:0] : network_held ? network_delay[23:0] : 24'd0;
+    end else begin: parallel_sources
+        reg [4319:0] sources;
+        always @(posedge clk) begin
+            if(phase==8) sources<={network,linked,usb,288'd0,adc};
+            else if(ordinary) sources<=sources>>24;
+        end
+        assign ordinary_sample=sources[23:0];
+    end endgenerate
     wire source_we=(ordinary && presence[0]) || (insert && process_valid[0]);
     wire configured,waiting,refused,busy,last,valid,partial,clip;
     wire [7:0] applied;
@@ -100,11 +129,10 @@ module system_mixer (
     reg [23:0] held_peak,held_rms;
     always @(posedge clk) begin
         if(phase==8) begin
-            sources<={network,linked,usb,288'd0,adc};
             presence<={{72{net_valid}},link_valid,{12{usb_valid}},12'd0,local_valid};
             src<=0;
         end else if(ordinary) begin
-            sources<=sources>>24; presence<=presence>>1; src<=src+1'b1;
+            presence<=presence>>1; src<=src+1'b1;
         end
         if(phase==230) begin
             processed<=wet;

@@ -1,0 +1,43 @@
+{
+  "name": "BettyJUSB",
+  "revision": "A",
+  "intent": {
+    "devices": [
+      {
+        "reference": "J1",
+        "title": "Main JUSB",
+        "profile": "ports.json#/JUSB",
+        "connections": {
+          "1": "GND",
+          "2": "USB_DM",
+          "3": "USB_DP",
+          "4": "GND",
+          "5": "CC1",
+          "6": "CC2",
+          "7": "GND"
+        },
+        "note": "Logical order only. No footprint assigned."
+      },
+      {
+        "reference": "J2",
+        "title": "USB JUSB",
+        "profile": "ports.json#/JUSB",
+        "connections": {
+          "1": "GND",
+          "2": "USB_DM",
+          "3": "USB_DP",
+          "4": "GND",
+          "5": "CC1",
+          "6": "CC2",
+          "7": "GND"
+        },
+        "note": "Logical order only. No footprint assigned."
+      }
+    ],
+    "components": [],
+    "power_nets": [],
+    "ground_nets": [
+      "GND"
+    ]
+  }
+}

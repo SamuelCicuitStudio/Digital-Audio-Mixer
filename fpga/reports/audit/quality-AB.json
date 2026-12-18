@@ -1,0 +1,958 @@
+{
+  "scope": "Lexical scan of all rtl/*.v recursively and Yosys hierarchy after proc/opt. Lint uses disposable mailbox renames. Python imports by AST in tracked fpga scripts, excluding local names. Excludes dynamic loading, indirect dependencies, provenance and patent analysis.",
+  "rtl_files": 40,
+  "rtl_modules": 47,
+  "spdx_CERN_OHL_P_2_0": 40,
+  "explicit_vendor_hits": [],
+  "initial_or_readmem": [],
+  "attributes": {
+    "ASYNC_REG = \"TRUE\", SHREG_EXTRACT = \"NO\"": 4
+  },
+  "case_statements": 12,
+  "always_events": {
+    "(negedge bclk)": 1,
+    "(posedge bclk or posedge breset)": 1,
+    "(posedge bclk or posedge count_reset)": 1,
+    "(posedge bclk)": 1,
+    "(posedge clk or posedge clear)": 1,
+    "(posedge clk or posedge flush)": 1,
+    "(posedge clk)": 65,
+    "(posedge rclk or posedge rrst)": 1,
+    "(posedge wclk or posedge wrst)": 1,
+    "(posedge wclk)": 1,
+    "*": 2,
+    "* assert(!ready || coordinator==(elected==uid)": 1,
+    "* assert(!scanning || !ready)": 1,
+    "* assert(clear==(rst || !active_link || previous!=active)": 1,
+    "* assert(window==(phase>=OPEN && phase<CLOSE)": 1
+  },
+  "elaborated_specializations": 43,
+  "unresolved_cell_types": [],
+  "latch_types": [],
+  "python_external_imports": [
+    "matplotlib",
+    "numpy",
+    "playwright",
+    "scipy"
+  ],
+  "tracked_vendor_or_release_extensions": [],
+  "warnings": [
+    [
+      "DECLFILENAME",
+      "rtl/dsp/filters/filter_dot.v",
+      21,
+      8,
+      "Filename 'filter_dot' does not match MODULE name: 'dot_with_error'"
+    ],
+    [
+      "PINMISSING",
+      "rtl/dsp/dynamics/linked_dynamics.v",
+      44,
+      19,
+      "Cell has missing pin: 'last_tag'"
+    ],
+    [
+      "PINMISSING",
+      "rtl/dsp/dynamics/linked_dynamics.v",
+      44,
+      19,
+      "Cell has missing pin: 'peak'"
+    ],
+    [
+      "PINMISSING",
+      "rtl/top/betty_strip.v",
+      44,
+      27,
+      "Cell has missing pin: 'clipped'"
+    ],
+    [
+      "PINMISSING",
+      "rtl/top/betty_strip.v",
+      45,
+      27,
+      "Cell has missing pin: 'clipped'"
+    ],
+    [
+      "DECLFILENAME",
+      "rtl/synchronization/frame_fifo.v",
+      3,
+      8,
+      "Filename 'frame_fifo' does not match MODULE name: 'reset_release'"
+    ],
+    [
+      "DECLFILENAME",
+      "rtl/betty_link/protocol/link_codec.v",
+      5,
+      8,
+      "Filename 'link_codec' does not match MODULE name: 'link_tx'"
+    ],
+    [
+      "DECLFILENAME",
+      "rtl/betty_link/forwarding/link_path.v",
+      115,
+      8,
+      "Filename 'link_path' does not match MODULE name: 'link_stream'"
+    ],
+    [
+      "DECLFILENAME",
+      "rtl/betty_link/management/gateway.v",
+      5,
+      8,
+      "Filename 'gateway' does not match MODULE name: 'gateway_advert'"
+    ],
+    [
+      "PINNOCONNECT",
+      "rtl/mixer/system_mixer.v",
+      52,
+      31,
+      "Cell pin is not connected: '__pinNumber20'"
+    ],
+    [
+      "PINMISSING",
+      "rtl/top/betty_system.v",
+      95,
+      18,
+      "Cell has missing pin: 'enabled'"
+    ],
+    [
+      "PINMISSING",
+      "rtl/top/betty_system.v",
+      95,
+      18,
+      "Cell has missing pin: 'capture_level'"
+    ],
+    [
+      "PINMISSING",
+      "rtl/top/betty_system.v",
+      95,
+      18,
+      "Cell has missing pin: 'sample_count'"
+    ],
+    [
+      "PINMISSING",
+      "rtl/top/betty_system.v",
+      95,
+      18,
+      "Cell has missing pin: 'last_frame_time'"
+    ],
+    [
+      "DECLFILENAME",
+      "rtl/top/betty_system.v",
+      219,
+      8,
+      "Filename 'betty_system' does not match MODULE name: 'flex_guard'"
+    ],
+    [
+      "VARHIDDEN",
+      "rtl/betty_link/management/map_lease.v",
+      15,
+      16,
+      "Declaration of signal hides declaration in upper scope: 'lease'"
+    ],
+    [
+      "WIDTHTRUNC",
+      "rtl/ethernet/mac_tx.v",
+      34,
+      23,
+      "Operator VAR 'PENULTIMATE' expects 11 bits on the Initial value, but Initial value's SUB generates 32 bits."
+    ],
+    [
+      "WIDTHTRUNC",
+      "rtl/betty_link/protocol/link_codec.v",
+      32,
+      22,
+      "Operator VAR 'PAD' expects 2 bits on the Initial value, but Initial value's MODDIVS generates 32 or 7 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/dsp/arithmetic/round_sat.v",
+      18,
+      56,
+      "Operator ADD expects 39 bits on the RHS, but RHS's SIGNED generates 2 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/dsp/arithmetic/round_sat.v",
+      19,
+      25,
+      "Operator GTS expects 39 bits on the RHS, but RHS's VARREF 'MAXIMUM' generates 32 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/dsp/arithmetic/round_sat.v",
+      20,
+      26,
+      "Operator LTS expects 39 bits on the RHS, but RHS's VARREF 'MINIMUM' generates 32 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/dsp/arithmetic/round_sat.v",
+      18,
+      56,
+      "Operator ADD expects 47 bits on the RHS, but RHS's SIGNED generates 2 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/dsp/arithmetic/round_sat.v",
+      19,
+      25,
+      "Operator GTS expects 47 bits on the RHS, but RHS's VARREF 'MAXIMUM' generates 32 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/dsp/arithmetic/round_sat.v",
+      20,
+      26,
+      "Operator LTS expects 47 bits on the RHS, but RHS's VARREF 'MINIMUM' generates 32 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/dsp/arithmetic/round_sat.v",
+      18,
+      56,
+      "Operator ADD expects 30 bits on the RHS, but RHS's SIGNED generates 2 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/dsp/arithmetic/round_sat.v",
+      19,
+      25,
+      "Operator GTS expects 30 bits on the RHS, but RHS's VARREF 'MAXIMUM' generates 24 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/dsp/arithmetic/round_sat.v",
+      20,
+      26,
+      "Operator LTS expects 30 bits on the RHS, but RHS's VARREF 'MINIMUM' generates 24 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/dsp/arithmetic/round_sat.v",
+      18,
+      56,
+      "Operator ADD expects 32 bits on the RHS, but RHS's SIGNED generates 2 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/dsp/arithmetic/round_sat.v",
+      19,
+      25,
+      "Operator GTS expects 32 bits on the RHS, but RHS's VARREF 'MAXIMUM' generates 24 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/dsp/arithmetic/round_sat.v",
+      20,
+      26,
+      "Operator LTS expects 32 bits on the RHS, but RHS's VARREF 'MINIMUM' generates 24 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/dsp/arithmetic/round_sat.v",
+      18,
+      56,
+      "Operator ADD expects 36 bits on the RHS, but RHS's SIGNED generates 2 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/dsp/arithmetic/round_sat.v",
+      19,
+      25,
+      "Operator GTS expects 36 bits on the RHS, but RHS's VARREF 'MAXIMUM' generates 32 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/dsp/arithmetic/round_sat.v",
+      20,
+      26,
+      "Operator LTS expects 36 bits on the RHS, but RHS's VARREF 'MINIMUM' generates 32 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/dsp/analysis/peak_rms.v",
+      23,
+      38,
+      "Operator ADD expects 53 bits on the RHS, but RHS's VARREF 'square' generates 48 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/dsp/analysis/peak_rms.v",
+      46,
+      27,
+      "Operator ADD expects 48 bits on the RHS, but RHS's REPLICATE generates 37 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/dsp/filters/filter_dot.v",
+      92,
+      35,
+      "Operator COND expects 67 bits on the Conditional True, but Conditional True's VARREF 'initial_error' generates 31 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/dsp/filters/filter_dot.v",
+      98,
+      39,
+      "Operator ADD expects 67 bits on the RHS, but RHS's VARREF 'product' generates 64 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/dsp/analysis/peak_rms.v",
+      23,
+      38,
+      "Operator ADD expects 54 bits on the RHS, but RHS's VARREF 'square' generates 48 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/routing/route_table.v",
+      31,
+      49,
+      "Operator ADD expects 9 bits on the RHS, but RHS's VARREF 'rows' generates 7 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/routing/route_table.v",
+      64,
+      33,
+      "Operator ADD expects 7 bits on the RHS, but RHS's SEL generates 1 bits."
+    ],
+    [
+      "WIDTHTRUNC",
+      "rtl/dsp/dynamics/strip_bank.v",
+      42,
+      43,
+      "Logical operator LOGNOT expects 1 bit on the LHS, but LHS's SEL generates 16 bits."
+    ],
+    [
+      "WIDTHTRUNC",
+      "rtl/dsp/dynamics/strip_bank.v",
+      42,
+      58,
+      "Logical operator LOGNOT expects 1 bit on the LHS, but LHS's SEL generates 16 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/mixer/bus_mac.v",
+      28,
+      26,
+      "Operator SHIFTL expects 50 bits on the LHS, but LHS's VARREF 'high' generates 35 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/mixer/bus_mac.v",
+      28,
+      34,
+      "Operator ADD expects 50 bits on the RHS, but RHS's VARREF 'low' generates 35 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/mixer/bus_mac.v",
+      40,
+      30,
+      "Operator COND expects 61 bits on the Conditional True, but Conditional True's VARREF 'product' generates 50 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/mixer/bus_mac.v",
+      40,
+      46,
+      "Operator ADD expects 61 bits on the RHS, but RHS's VARREF 'product' generates 50 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/dsp/dynamics/strip_output.v",
+      27,
+      24,
+      "Operator SHIFTL expects 50 bits on the LHS, but LHS's VARREF 'hi' generates 35 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/dsp/dynamics/strip_output.v",
+      27,
+      32,
+      "Operator ADD expects 50 bits on the RHS, but RHS's VARREF 'lo' generates 35 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/dsp/dynamics/linked_dynamics.v",
+      72,
+      42,
+      "Operator ADD expects 18 bits on the RHS, but RHS's VARREF 'auto_step' generates 16 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/dsp/dynamics/linked_dynamics.v",
+      117,
+      30,
+      "Operator ASSIGNDLY expects 48 bits on the Assign RHS, but Assign RHS's REPLICATE generates 42 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/dsp/dynamics/linked_dynamics.v",
+      137,
+      39,
+      "Operator GT expects 18 bits on the RHS, but RHS's VARREF 'max_gain' generates 17 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/dsp/dynamics/linked_dynamics.v",
+      138,
+      48,
+      "Operator LT expects 18 bits on the LHS, but LHS's VARREF 'automatic_gain' generates 17 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/dsp/dynamics/linked_dynamics.v",
+      141,
+      45,
+      "Operator LT expects 26 bits on the RHS, but RHS's VARREF 'target' generates 24 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/dsp/dynamics/linked_dynamics.v",
+      142,
+      45,
+      "Operator GT expects 26 bits on the RHS, but RHS's VARREF 'target' generates 24 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/dsp/dynamics/linked_dynamics.v",
+      160,
+      52,
+      "Operator SUB expects 26 bits on the LHS, but LHS's SIGNED generates 17 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/dsp/dynamics/linked_dynamics.v",
+      160,
+      52,
+      "Operator SUB expects 26 bits on the RHS, but RHS's SIGNED generates 17 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/dsp/dynamics/linked_dynamics.v",
+      161,
+      52,
+      "Operator SUB expects 26 bits on the LHS, but LHS's SIGNED generates 17 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/dsp/dynamics/linked_dynamics.v",
+      161,
+      52,
+      "Operator SUB expects 26 bits on the RHS, but RHS's SIGNED generates 17 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/dsp/dynamics/linked_dynamics.v",
+      164,
+      33,
+      "Operator ADD expects 26 bits on the LHS, but LHS's VARREF 'a0' generates 16 bits."
+    ],
+    [
+      "WIDTHTRUNC",
+      "rtl/dsp/dynamics/linked_dynamics.v",
+      164,
+      28,
+      "Operator ASSIGNDLY expects 16 bits on the Assign RHS, but Assign RHS's ADD generates 26 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/dsp/dynamics/linked_dynamics.v",
+      165,
+      33,
+      "Operator ADD expects 26 bits on the LHS, but LHS's VARREF 'b0' generates 16 bits."
+    ],
+    [
+      "WIDTHTRUNC",
+      "rtl/dsp/dynamics/linked_dynamics.v",
+      165,
+      28,
+      "Operator ASSIGNDLY expects 16 bits on the Assign RHS, but Assign RHS's ADD generates 26 bits."
+    ],
+    [
+      "WIDTHTRUNC",
+      "rtl/ethernet/mac_rx.v",
+      63,
+      38,
+      "Logical operator LOGNOT expects 1 bit on the LHS, but LHS's SEL generates 8 bits."
+    ],
+    [
+      "WIDTHTRUNC",
+      "rtl/ethernet/mac_rx.v",
+      64,
+      67,
+      "Logical operator LOGNOT expects 1 bit on the LHS, but LHS's SEL generates 16 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/ethernet/mac_rx.v",
+      67,
+      31,
+      "Operator ADD expects 16 bits on the RHS, but RHS's SEL generates 2 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/ethernet/mac_rx.v",
+      68,
+      32,
+      "Operator ADD expects 16 bits on the RHS, but RHS's SEL generates 2 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/ethernet/mac_rx.v",
+      119,
+      43,
+      "Operator ADD expects 24 bits on the RHS, but RHS's VARREF 'UDP_LEN' generates 16 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/ethernet/mac_rx.v",
+      133,
+      67,
+      "Operator ADD expects 24 bits on the RHS, but RHS's VARREF 'word_value' generates 16 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/ethernet/mac_rx.v",
+      134,
+      71,
+      "Operator ADD expects 24 bits on the RHS, but RHS's VARREF 'word_value' generates 16 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/ethernet/mac_rx.v",
+      144,
+      47,
+      "Operator ADD expects 18 bits on the LHS, but LHS's SEL generates 16 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/ethernet/mac_rx.v",
+      144,
+      47,
+      "Operator ADD expects 18 bits on the RHS, but RHS's SEL generates 8 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/ethernet/mac_rx.v",
+      145,
+      49,
+      "Operator ADD expects 18 bits on the LHS, but LHS's SEL generates 16 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/ethernet/mac_rx.v",
+      145,
+      49,
+      "Operator ADD expects 18 bits on the RHS, but RHS's SEL generates 8 bits."
+    ],
+    [
+      "WIDTHTRUNC",
+      "rtl/ethernet/mac_rx.v",
+      148,
+      34,
+      "Operator ASSIGNDLY expects 9 bits on the Assign RHS, but Assign RHS's SUB generates 32 or 12 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/ethernet/mac_tx.v",
+      51,
+      56,
+      "Operator ADD expects 16 bits on the LHS, but LHS's VARREF 'length' generates 9 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/ethernet/mac_tx.v",
+      85,
+      29,
+      "Operator ADD expects 32 bits on the LHS, but LHS's VARREF 'index' generates 11 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/ethernet/mac_tx.v",
+      85,
+      46,
+      "Operator COND expects 32 bits on the Conditional False, but Conditional False's VARREF 'length' generates 9 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/ethernet/pcm_packet.v",
+      34,
+      40,
+      "Operator ADD expects 16 bits on the RHS, but RHS's SEL generates 1 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/ethernet/pcm_packet.v",
+      54,
+      33,
+      "Operator ADD expects 24 bits on the LHS, but LHS's SEL generates 16 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/ethernet/pcm_packet.v",
+      54,
+      33,
+      "Operator ADD expects 24 bits on the RHS, but RHS's SEL generates 16 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/ethernet/pcm_packet.v",
+      54,
+      49,
+      "Operator ADD expects 24 bits on the RHS, but RHS's SEL generates 16 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/ethernet/pcm_packet.v",
+      54,
+      64,
+      "Operator ADD expects 24 bits on the RHS, but RHS's SEL generates 16 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/ethernet/pcm_packet.v",
+      64,
+      40,
+      "Operator ADD expects 24 bits on the RHS, but RHS's VARREF 'IP_LEN' generates 16 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/ethernet/pcm_packet.v",
+      64,
+      47,
+      "Operator ADD expects 24 bits on the RHS, but RHS's SEL generates 16 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/ethernet/pcm_packet.v",
+      65,
+      39,
+      "Operator ADD expects 24 bits on the RHS, but RHS's VARREF 'UDP_LEN' generates 16 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/ethernet/pcm_packet.v",
+      65,
+      47,
+      "Operator ADD expects 24 bits on the RHS, but RHS's VARREF 'UDP_LEN' generates 16 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/ethernet/pcm_packet.v",
+      65,
+      55,
+      "Operator ADD expects 24 bits on the RHS, but RHS's VARREF 'PORT' generates 16 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/ethernet/pcm_packet.v",
+      65,
+      60,
+      "Operator ADD expects 24 bits on the RHS, but RHS's VARREF 'PORT' generates 16 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/ethernet/pcm_packet.v",
+      68,
+      33,
+      "Operator ADD expects 24 bits on the RHS, but RHS's VARREF 'word_data' generates 16 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/ethernet/pcm_packet.v",
+      73,
+      38,
+      "Operator ADD expects 17 bits on the RHS, but RHS's SEL generates 8 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/ethernet/pcm_packet.v",
+      74,
+      40,
+      "Operator ADD expects 17 bits on the RHS, but RHS's SEL generates 8 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/ethernet/pcm_packet.v",
+      77,
+      42,
+      "Operator ADD expects 16 bits on the RHS, but RHS's SEL generates 1 bits."
+    ],
+    [
+      "WIDTHTRUNC",
+      "rtl/betty_link/management/gateway.v",
+      161,
+      20,
+      "Logical operator LOGNOT expects 1 bit on the LHS, but LHS's AND generates 6 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/synchronization/frame_fifo.v",
+      26,
+      26,
+      "Operator ADD expects 4 bits on the RHS, but RHS's LOGAND generates 1 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/synchronization/frame_fifo.v",
+      27,
+      26,
+      "Operator ADD expects 4 bits on the RHS, but RHS's LOGAND generates 1 bits."
+    ],
+    [
+      "WIDTHTRUNC",
+      "rtl/betty_link/management/line_map.v",
+      67,
+      24,
+      "Logical operator LOGNOT expects 1 bit on the LHS, but LHS's VARREF 'candidate' generates 16 bits."
+    ],
+    [
+      "WIDTHEXPAND",
+      "rtl/betty_link/forwarding/link_path.v",
+      143,
+      27,
+      "Operator SUB expects 64 bits on the RHS, but RHS's VARREF 'rank' generates 3 bits."
+    ],
+    [
+      "WIDTHTRUNC",
+      "rtl/mixer/system_mixer.v",
+      167,
+      29,
+      "Bit extraction of var[13:0] requires 4 bit index, not 6 bits."
+    ],
+    [
+      "UNUSEDSIGNAL",
+      "rtl/top/betty_system.v",
+      46,
+      18,
+      "Bits of signal are not used: 'analog'[383:288]"
+    ],
+    [
+      "UNUSEDSIGNAL",
+      "rtl/top/betty_system.v",
+      46,
+      25,
+      "Bits of signal are not used: 'usb'[383:288]"
+    ],
+    [
+      "UNUSEDSIGNAL",
+      "rtl/top/betty_system.v",
+      86,
+      27,
+      "Bits of signal are not used: 'ramped'[30:29,4:0]"
+    ],
+    [
+      "UNUSEDSIGNAL",
+      "rtl/audio_interfaces/audio_bridge.v",
+      24,
+      16,
+      "Signal is not used: 'level_a'"
+    ],
+    [
+      "UNUSEDSIGNAL",
+      "rtl/audio_interfaces/audio_bridge.v",
+      24,
+      24,
+      "Signal is not used: 'level_b'"
+    ],
+    [
+      "UNUSEDSIGNAL",
+      "rtl/betty_link/management/system_group.v",
+      34,
+      16,
+      "Signal is not used: 'changed'"
+    ],
+    [
+      "UNUSEDSIGNAL",
+      "rtl/top/betty_network.v",
+      50,
+      20,
+      "Bits of signal are not used: 'ahead'[0]"
+    ],
+    [
+      "UNUSEDSIGNAL",
+      "rtl/mixer/system_mixer.v",
+      43,
+      32,
+      "Bits of signal are not used: 'tap'[3:0]"
+    ],
+    [
+      "UNUSEDSIGNAL",
+      "rtl/audio_interfaces/serial_audio.v",
+      18,
+      38,
+      "Bits of signal are not used: 'captured'[487:480,455:448,423:416,391:384,359:352,327:320,295:288,263:256,231:224,199:192,167:160,135:128,103:96,71:64,39:32,7:0]"
+    ],
+    [
+      "UNUSEDSIGNAL",
+      "rtl/ethernet/mac_tx.v",
+      35,
+      17,
+      "Bits of signal are not used: 'remaining'[10:9,0]"
+    ],
+    [
+      "UNUSEDSIGNAL",
+      "rtl/ethernet/mac_rx.v",
+      58,
+      18,
+      "Bits of signal are not used: 'header'[383:368,335:320]"
+    ],
+    [
+      "UNUSEDSIGNAL",
+      "rtl/ethernet/mac_rx.v",
+      76,
+      21,
+      "Bits of signal are not used: 'payload_pos'[11:9]"
+    ],
+    [
+      "UNUSEDSIGNAL",
+      "rtl/ethernet/playout.v",
+      24,
+      17,
+      "Bits of signal are not used: 'delta'[7:0]"
+    ],
+    [
+      "UNUSEDSIGNAL",
+      "rtl/top/betty_strip.v",
+      21,
+      30,
+      "Signal is not used: 'dry_r'"
+    ],
+    [
+      "UNUSEDSIGNAL",
+      "rtl/dsp/dynamics/linked_dynamics.v",
+      9,
+      24,
+      "Bits of signal are not used: 'settings'[415:336,319:311,287:273,255:240,223:216,191:184,127:112,95:88,63:56,31:5]"
+    ],
+    [
+      "UNUSEDSIGNAL",
+      "rtl/dsp/dynamics/linked_dynamics.v",
+      35,
+      22,
+      "Bits of signal are not used: 'x'[3:0]"
+    ],
+    [
+      "UNUSEDSIGNAL",
+      "rtl/dsp/dynamics/linked_dynamics.v",
+      63,
+      16,
+      "Bits of signal are not used: 'attenuated'[31,14:0]"
+    ],
+    [
+      "UNUSEDSIGNAL",
+      "rtl/dsp/dynamics/linked_dynamics.v",
+      68,
+      16,
+      "Bits of signal are not used: 'measured'[14:0]"
+    ],
+    [
+      "UNUSEDSIGNAL",
+      "rtl/dsp/dynamics/linked_dynamics.v",
+      71,
+      16,
+      "Bits of signal are not used: 'combined'[32,14:0]"
+    ],
+    [
+      "UNUSEDSIGNAL",
+      "rtl/dsp/dynamics/strip_output.v",
+      22,
+      15,
+      "Bits of signal are not used: 'overload'[4]"
+    ],
+    [
+      "UNUSEDSIGNAL",
+      "rtl/betty_link/protocol/link_codec.v",
+      11,
+      27,
+      "Bits of signal are not used: 'pcm'[1727:24]"
+    ],
+    [
+      "UNUSEDSIGNAL",
+      "rtl/betty_link/protocol/link_codec.v",
+      48,
+      25,
+      "Bits of signal are not used: 'ahead'[10:9,1:0]"
+    ],
+    [
+      "UNUSEDSIGNAL",
+      "rtl/dsp/filters/strip_eq.v",
+      22,
+      25,
+      "Signal is not used: 'ready'"
+    ],
+    [
+      "UNUSEDSIGNAL",
+      "rtl/dsp/analysis/peak_rms.v",
+      33,
+      17,
+      "Bits of signal are not used: 'difference'[26:25]"
+    ],
+    [
+      "UNUSEDSIGNAL",
+      "rtl/dsp/filters/filter_dot.v",
+      57,
+      23,
+      "Bits of signal are not used: 'll'[33:32]"
+    ],
+    [
+      "UNUSEDSIGNAL",
+      "rtl/dsp/filters/filter_dot.v",
+      57,
+      35,
+      "Bits of signal are not used: 'hh'[33:32]"
+    ],
+    [
+      "SYNCASYNCNET",
+      "rtl/top/betty_system.v",
+      6,
+      20,
+      "Signal flopped as both synchronous and async: 'rst'"
+    ],
+    [
+      "SYNCASYNCNET",
+      "rtl/audio_interfaces/audio_bridge.v",
+      20,
+      36,
+      "Signal flopped as both synchronous and async: 'betty_system.converters.breset'"
+    ],
+    [
+      "SYNCASYNCNET",
+      "rtl/synchronization/frame_fifo.v",
+      20,
+      10,
+      "Signal flopped as both synchronous and async: 'betty_system.converters.to_core.wrst'"
+    ],
+    [
+      "SYNCASYNCNET",
+      "rtl/synchronization/frame_fifo.v",
+      20,
+      10,
+      "Signal flopped as both synchronous and async: 'betty_system.converters.to_peer.wrst'"
+    ],
+    [
+      "SYNCASYNCNET",
+      "rtl/audio_interfaces/audio_bridge.v",
+      20,
+      36,
+      "Signal flopped as both synchronous and async: 'betty_system.controller.breset'"
+    ],
+    [
+      "SYNCASYNCNET",
+      "rtl/synchronization/frame_fifo.v",
+      20,
+      10,
+      "Signal flopped as both synchronous and async: 'betty_system.controller.to_core.wrst'"
+    ],
+    [
+      "SYNCASYNCNET",
+      "rtl/synchronization/frame_fifo.v",
+      20,
+      10,
+      "Signal flopped as both synchronous and async: 'betty_system.controller.to_peer.wrst'"
+    ]
+  ]
+}

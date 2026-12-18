@@ -1,0 +1,459 @@
+{
+  "tool": "Vivado 2025.2 build 6299465",
+  "part": "xc7a200tfbg484-2",
+  "top": "betty_system",
+  "inputs": {
+    "rtl/dsp/arithmetic/round_sat.v": "d99a8812e7662f06b90f71e6d1adf960be3e07fd71f0b747192753f0612a4e9a",
+    "rtl/dsp/analysis/peak_rms.v": "586665a26d52b05d3fa9d5db0279079c7a7d189979c2c97835710deeb9d9a7ec",
+    "rtl/dsp/filters/filter_dot.v": "d676ef64e3c31c711da84a8b1b03c6c0fa31225356708bebafcd9bc20707e5b4",
+    "rtl/dsp/filters/strip_eq.v": "72c85fbc9e9061b5256d0daa296667fd602dd73cdd38b06dd8410f535117e4f6",
+    "rtl/dsp/dynamics/strip_bank.v": "de196aa851609fdb4a831a4b5beb981823a236cfc13c8efd42ba21a2eb28f420",
+    "rtl/dsp/dynamics/linked_dynamics.v": "b83c0ff4c02efbf4e0778db9576c7ed48ca5aa3cf76ed176463ab1935a8759ca",
+    "rtl/dsp/dynamics/strip_output.v": "8e0a1eb7d70275518c59dbb1be29502fbc3de73cd33d888f49d91700e82af7ae",
+    "rtl/top/betty_strip.v": "9ba742e45226ff21894de7cbcdfb5e0282698ddf740f33da76ab56625f2c3a18",
+    "rtl/mixer/bus_mac.v": "9467b891ae9c860c91ae5b96ed56cb29699f18ea236fd4e2b522230581499e28",
+    "rtl/routing/route_table.v": "e61ac1e8c5d11cbf2a0557a7d026ff90bc8c4b164755b07cb0376f264cfef3e2",
+    "rtl/top/betty_fabric.v": "6bea202a686b7503159d50e007fdc4e17b29928406f804db826dbecbf5caca21",
+    "rtl/synchronization/frame_fifo.v": "e8c553434dbb4693409a5a5e27f0e463e95df79d3270953d35478dbb45e17dc5",
+    "rtl/audio_interfaces/serial_audio.v": "5e2eb081207c2d403ce159cd5f3b10191b6744c7bee632d794769cf3eb5b295b",
+    "rtl/audio_interfaces/audio_bridge.v": "4330f35d7cc60ff00e7f00a0ea48174355548de85cbfe9f878201d62bb7fbb44",
+    "rtl/core/crc32_byte.v": "760d8f245c4d83fee7b94dd32269cc41d4869bb18370f3092e38a2eda06942b8",
+    "rtl/betty_link/protocol/link_codec.v": "d3bc34ee676edc14f0b7e487406c122d3bc3299101285ea15a9d387971d0ce06",
+    "rtl/betty_link/forwarding/link_path.v": "90e80820aa9084984407431d4be10283cdde5accf476fec79ff779074c715f0e",
+    "rtl/betty_link/management/line_map.v": "3b3c8801fe62c84199bc890478e716def6e20f7fcba09852109fccce0b7e24d0",
+    "rtl/synchronization/link_sync.v": "f106007a4f8fac5e56e92155c90f2875058c722495063952f80598a74a8aa9c1",
+    "rtl/betty_link/management/map_lease.v": "bea84f40c2e49eb6e8657bcc89638323f7f0e84c75d249620ae7eb72dea25964",
+    "rtl/synchronization/link_stamps.v": "f7586e492e541e739e9fdaa490cbcb67883f9e657750d8f8a8aca06b2f88c496",
+    "rtl/ethernet/pcm_packet.v": "844727694ec6cb0e6a4ed02f2f4cfe9f15f3b2c754a129845d82684e3159f5b3",
+    "rtl/ethernet/mac_tx.v": "c5738a6392cb7f98c3b70e529f6c10a2c4ba6b134bbb7702507854c0fbc04c3d",
+    "rtl/ethernet/mac_rx.v": "7cf190394d3f93ea5853a01624fc4414cb8a54d4464a6793caddfdcaaa832835",
+    "rtl/ethernet/playout.v": "3b1dba891c02562ee376fc4e0d7e0cc8ccd9309d64c2457019ca83241e659e06",
+    "rtl/top/betty_network.v": "e9faa03bc9be33177acdbf19380976e26956d3b721b8b8e7d6585146e02ca841",
+    "rtl/betty_link/management/gateway.v": "ef48f1eb2338d7f76cc9de1389ef6ab79b5dba7e865cfd5011c562a406117203",
+    "rtl/betty_link/management/system_group.v": "c1dc9d736f18193450cbb7de770b5da4cedb4bcdd9841e451eb22a573c8c446a",
+    "rtl/dsp/analysis/meter_bank.v": "4a46144032bdcf847dc9518cda0f5f44754b5d8a328f999d29f3aab7383f862a",
+    "rtl/mixer/system_mixer.v": "1326d61818f7267c6e6ab61851f5a139a87edceed4bb0d461b5eb8a36d9a4aa5",
+    "rtl/top/betty_system.v": "c54053f2a2790950f0c0f1a59d626d3be0f59d6473974bf4d54a59483425b2be",
+    "simulation/system.f": "0fb3f8be00a696ecf247f032e75c339c9ed01f2fb0d8acf2b6790f301ca60c4b",
+    "constraints/ise/system.ucf": "9ce9c0fd2f136999f00617da17836f09d1c9d29b0bea8ac6dd4ff7962230c427",
+    "constraints/vivado/system.xdc": "1a5f9d46b9eff4099d1dd17837aea02bd835f7df3650fa63dc1c25482fa4f40f"
+  },
+  "clocks": {
+    "converter_clk": {
+      "port": "adc_clk",
+      "period_ns": 20.0
+    },
+    "core_clk": {
+      "port": "clk",
+      "period_ns": 8.0
+    },
+    "peer_clk": {
+      "port": "usb_clk",
+      "period_ns": 20.0
+    }
+  },
+  "stages": {
+    "project": {
+      "threads": 4,
+      "stage_seconds": 18,
+      "artifact_sha256": "b3a29ac66e9b1f16aa9deaba877ad8c634b8c1d2807c22cd7eb40099c1e15bc8"
+    },
+    "synth": {
+      "threads": 4,
+      "stage_seconds": 550,
+      "artifact_sha256": "290c0efad7e2ced6d0a4fbd223ab645f4d2b9afd501aac9d93830fab590ad52c",
+      "command_seconds": 509.0,
+      "warnings": 233,
+      "critical_warnings": 0,
+      "errors": 0
+    },
+    "opt": {
+      "threads": 4,
+      "stage_seconds": 157,
+      "artifact_sha256": "556e314d9139efe57d53a76db2bb3bcf1d56dc1538e65ddf2a677b5a75909957",
+      "command_seconds": 89.0
+    },
+    "place": {
+      "threads": 4,
+      "stage_seconds": 1073,
+      "artifact_sha256": "eaa85dec00cec99c0ceea0078b93ac8407aa0805490364148ec312990767da81",
+      "command_seconds": 938.0
+    },
+    "inspect": {
+      "threads": 4,
+      "stage_seconds": 138,
+      "artifact_sha256": "284cfe58c70e55638dfd437d51febcdde411278914bfc5adcab3c0c571cd85a6"
+    }
+  },
+  "scope": "placement estimates only",
+  "placement": {
+    "timing": {
+      "overall": {
+        "setup": {
+          "worst_ns": -1.01,
+          "total_negative_ns": -2696.382,
+          "failing": 8409,
+          "endpoints": 221191
+        },
+        "hold": {
+          "worst_ns": -0.362,
+          "total_negative_ns": -33.156,
+          "failing": 525,
+          "endpoints": 221191
+        },
+        "pulse_width": {
+          "worst_ns": 2.87,
+          "total_negative_ns": 0.0,
+          "failing": 0,
+          "endpoints": 80943
+        }
+      },
+      "within_clock": {
+        "converter_clk": {
+          "setup": {
+            "worst_ns": 7.598,
+            "total_negative_ns": 0.0,
+            "failing": 0,
+            "endpoints": 2931
+          },
+          "hold": {
+            "worst_ns": -0.148,
+            "total_negative_ns": -0.757,
+            "failing": 16,
+            "endpoints": 2931
+          },
+          "pulse_width": {
+            "worst_ns": 8.87,
+            "total_negative_ns": 0.0,
+            "failing": 0,
+            "endpoints": 1130
+          }
+        },
+        "core_clk": {
+          "setup": {
+            "worst_ns": -1.01,
+            "total_negative_ns": -2691.057,
+            "failing": 8403,
+            "endpoints": 215215
+          },
+          "hold": {
+            "worst_ns": -0.204,
+            "total_negative_ns": -9.668,
+            "failing": 198,
+            "endpoints": 215215
+          },
+          "pulse_width": {
+            "worst_ns": 2.87,
+            "total_negative_ns": 0.0,
+            "failing": 0,
+            "endpoints": 78737
+          }
+        },
+        "peer_clk": {
+          "setup": {
+            "worst_ns": 7.085,
+            "total_negative_ns": 0.0,
+            "failing": 0,
+            "endpoints": 2827
+          },
+          "hold": {
+            "worst_ns": -0.054,
+            "total_negative_ns": -0.102,
+            "failing": 3,
+            "endpoints": 2827
+          },
+          "pulse_width": {
+            "worst_ns": 8.87,
+            "total_negative_ns": 0.0,
+            "failing": 0,
+            "endpoints": 1076
+          }
+        }
+      },
+      "between_clocks": {
+        "core_clk to converter_clk": {
+          "setup": {
+            "worst_ns": 1.319,
+            "total_negative_ns": 0.0,
+            "failing": 0,
+            "endpoints": 344
+          },
+          "hold": {
+            "worst_ns": -0.309,
+            "total_negative_ns": -8.374,
+            "failing": 147,
+            "endpoints": 344
+          }
+        },
+        "converter_clk to core_clk": {
+          "setup": {
+            "worst_ns": 1.296,
+            "total_negative_ns": 0.0,
+            "failing": 0,
+            "endpoints": 302
+          },
+          "hold": {
+            "worst_ns": -0.357,
+            "total_negative_ns": -4.363,
+            "failing": 22,
+            "endpoints": 302
+          }
+        },
+        "peer_clk to core_clk": {
+          "setup": {
+            "worst_ns": 1.508,
+            "total_negative_ns": 0.0,
+            "failing": 0,
+            "endpoints": 302
+          },
+          "hold": {
+            "worst_ns": -0.362,
+            "total_negative_ns": -4.608,
+            "failing": 54,
+            "endpoints": 302
+          }
+        },
+        "core_clk to peer_clk": {
+          "setup": {
+            "worst_ns": 1.404,
+            "total_negative_ns": 0.0,
+            "failing": 0,
+            "endpoints": 296
+          },
+          "hold": {
+            "worst_ns": -0.291,
+            "total_negative_ns": -5.283,
+            "failing": 85,
+            "endpoints": 296
+          }
+        }
+      },
+      "checks": {
+        "no_clock": 0,
+        "constant_clock": 0,
+        "pulse_width_clock": 0,
+        "unconstrained_internal_endpoints": 0,
+        "no_input_delay": 104,
+        "no_output_delay": 80,
+        "multiple_clock": 0,
+        "generated_clocks": 0,
+        "loops": 0,
+        "partial_input_delay": 0,
+        "partial_output_delay": 0,
+        "latch_loops": 0
+      }
+    },
+    "resources": {
+      "Slice LUTs": {
+        "used": 59221.0,
+        "available": 133800
+      },
+      "Slice Registers": {
+        "used": 72906.0,
+        "available": 267600
+      },
+      "Slice": {
+        "used": 23025.0,
+        "available": 33450
+      },
+      "Block RAM Tile": {
+        "used": 159.5,
+        "available": 365
+      },
+      "DSPs": {
+        "used": 251.0,
+        "available": 740
+      },
+      "Bonded IOB": {
+        "used": 187.0,
+        "available": 285
+      },
+      "BUFGCTRL": {
+        "used": 3.0,
+        "available": 32
+      }
+    },
+    "setup": {
+      "worst": {
+        "from": "group/sync/running_reg/C",
+        "to": "group/to_a/tx_pcm_reg[1296]/R",
+        "slack_ns": -1.01,
+        "data_ns": 8.675,
+        "logic_ns": 1.273,
+        "route_ns": 7.402
+      },
+      "unique_endpoints": 8403,
+      "by_origin": {
+        "group/sync": {
+          "count": 6804,
+          "total_ns": -2296.867
+        },
+        "mixer/lanes.strip": {
+          "count": 527,
+          "total_ns": -138.489
+        },
+        "network/receive": {
+          "count": 230,
+          "total_ns": -75.742
+        },
+        "mixer/matrix": {
+          "count": 202,
+          "total_ns": -62.323
+        },
+        "top": {
+          "count": 185,
+          "total_ns": -30.662
+        },
+        "group/to_b": {
+          "count": 235,
+          "total_ns": -30.022
+        },
+        "group/lease": {
+          "count": 110,
+          "total_ns": -26.033
+        },
+        "flex": {
+          "count": 39,
+          "total_ns": -13.713
+        },
+        "mixer": {
+          "count": 42,
+          "total_ns": -6.897
+        },
+        "group/map": {
+          "count": 14,
+          "total_ns": -3.373
+        },
+        "group/to_a": {
+          "count": 3,
+          "total_ns": -2.095
+        },
+        "network/queue": {
+          "count": 8,
+          "total_ns": -2.007
+        },
+        "group": {
+          "count": 3,
+          "total_ns": -0.142
+        },
+        "group/election": {
+          "count": 1,
+          "total_ns": -0.032
+        }
+      },
+      "by_pair": {
+        "group/sync to network/send": {
+          "count": 2851,
+          "total_ns": -797.989
+        },
+        "group/sync to group/to_b": {
+          "count": 2039,
+          "total_ns": -780.086
+        },
+        "group/sync to group/to_a": {
+          "count": 1914,
+          "total_ns": -718.792
+        },
+        "mixer/lanes.strip to mixer/lanes.strip": {
+          "count": 527,
+          "total_ns": -138.489
+        },
+        "network/receive to network/queue": {
+          "count": 140,
+          "total_ns": -65.429
+        },
+        "mixer/matrix to mixer": {
+          "count": 199,
+          "total_ns": -62.247
+        },
+        "group/to_b to group/to_b": {
+          "count": 235,
+          "total_ns": -30.022
+        },
+        "group/lease to group/election": {
+          "count": 110,
+          "total_ns": -26.033
+        },
+        "top to mixer/lanes.strip": {
+          "count": 102,
+          "total_ns": -18.522
+        },
+        "flex to mixer/lanes.strip": {
+          "count": 39,
+          "total_ns": -13.713
+        },
+        "network/receive to network/receive": {
+          "count": 90,
+          "total_ns": -10.313
+        },
+        "top to mixer/observer": {
+          "count": 25,
+          "total_ns": -7.141
+        },
+        "mixer to mixer/matrix": {
+          "count": 16,
+          "total_ns": -4.271
+        },
+        "top to network/queue": {
+          "count": 43,
+          "total_ns": -3.834
+        },
+        "group/map to group/to_b": {
+          "count": 10,
+          "total_ns": -2.23
+        },
+        "group/to_a to group/to_a": {
+          "count": 3,
+          "total_ns": -2.095
+        },
+        "mixer to mixer/lanes.strip": {
+          "count": 6,
+          "total_ns": -1.715
+        },
+        "network/queue to group/to_b": {
+          "count": 6,
+          "total_ns": -1.498
+        },
+        "group/map to group/to_a": {
+          "count": 4,
+          "total_ns": -1.143
+        },
+        "top to group/to_a": {
+          "count": 14,
+          "total_ns": -1.09
+        },
+        "mixer to mixer": {
+          "count": 20,
+          "total_ns": -0.911
+        },
+        "network/queue to group/to_a": {
+          "count": 2,
+          "total_ns": -0.509
+        },
+        "group to group/election": {
+          "count": 3,
+          "total_ns": -0.142
+        },
+        "mixer/matrix to mixer/matrix": {
+          "count": 3,
+          "total_ns": -0.076
+        },
+        "top to group/to_b": {
+          "count": 1,
+          "total_ns": -0.075
+        },
+        "group/election to group/to_a": {
+          "count": 1,
+          "total_ns": -0.032
+        }
+      }
+    }
+  },
+  "rx_control_ram": {
+    "tool": "Yosys 0.33 (git sha1 2584903a060)",
+    "reset": "pass",
+    "inductive_cases": 3,
+    "arbitrary_initial_state": "counterexample",
+    "script_sha256": "b7cabb613e7ef688b1e88651f5689da392e99abc337a4bd533c7bda44035134b"
+  }
+}

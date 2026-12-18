@@ -1,8 +1,16 @@
 # FPGA development status and validation
 
-**15 December 2026 · LINK map revision Y** · [Reproduce](../README.md) · [Test plan](FPGA-TEST-PLAN.md)
+**18 December 2026 · Revision AE** · [Reproduce](../README.md) · [Test plan](FPGA-TEST-PLAN.md)
 
 ## Engineering dashboard
+
+**Revision AE** · [Final phase evaluation](../reports/audit/vivado-AE-peer.json) · [Build status and next steps](../../docs/progress/FPGA-NEXT.md). All 187 pads are assigned in the prototype. Timing passed with a proposed 2.50 ± 0.10 ns parallel bus phase. The [remaining clock and reset reviews](../constraints/vivado/README.md#clock-crossing-assessment) are required before physical use.
+
+**Revision AB passed routing and timing.** The [routed result](../projects/vivado/README.md#revision-ab-routed-result) covers 79,434 nets with zero errors, +0.087 ns setup and +0.020 ns hold at 125/50/50 MHz. The [34 benches](../reports/audit/regression-AB.json) and [six-board simulations](../reports/audit/full-line-AB.json) match AA. Clock crossings, pin assignments, electrical standards and external delays remain open.
+
+**Revision AA routed successfully.** The [routed result](../projects/vivado/README.md#revision-aa-routed-result) has zero routing errors. Hold passed, but 33,176 setup and recovery checks failed. Worst setup slack is −2.430 ns. The [functional regression](../reports/audit/regression-AA.json) and [six-board runs](../reports/audit/full-line-AA.json) match Z. External timing and PCB assignments remain open.
+
+**Revision Z** matched Y across [34 benches](../reports/audit/regression-Z.json) and [nine six-board scenarios plus an independent repeat](../reports/audit/full-line-Z.json). The [placement comparison](../projects/vivado/README.md#revision-z-placement) shows 8,260 fewer failing core setup endpoints. Worst core hold slack deteriorated by 0.051 ns. The [routing attempt](../projects/vivado/README.md#revision-z-routing-failure) ended with 3,482 nets in conflict. Routed timing remains unknown.
 
 [Architecture review before new RTL](FPGA-ARCHITECTURE-REVIEW.md) links the two historical routes to their source revisions. The fresh [Y replay](../reports/audit/regression-recheck-Y.json) matched 34 benches and 11 traces. The [six-box repeat](../reports/audit/full-line-Y.json) matched X at three rates.
 

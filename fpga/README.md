@@ -12,7 +12,7 @@
 
 [See the controls and limits for each input](docs/FEATURES.md). [Listen to an actual Verilog routing simulation](docs/HEAR-THE-MIXER.md) and reproduce it on a PC.
 
-**Native Windows build** · [Vivado 2025.2 project and checkpoints](projects/vivado/README.md) · [Clock constraints](constraints/vivado/README.md). The integrated baseline uses the 31 Verilog sources from revision Y, 12 mono strips, eight EQ bands per input and the 125 MHz core target. Build outputs stay under `fpga/build/vivado/`.
+**Native Windows build** · [Vivado 2025.2 project and checkpoints](projects/vivado/README.md) · [Clock constraints](constraints/vivado/README.md). The AE parallel prototype wraps 31 mixer sources with registered I/O. It retains 12 mono strips, eight EQ bands per input and the 125 MHz core target. Build outputs stay under `fpga/build/vivado/`.
 
 ## Keep the ISE reference available
 

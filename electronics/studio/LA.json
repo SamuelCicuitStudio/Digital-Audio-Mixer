@@ -1,0 +1,43 @@
+{
+  "name": "BettyLA",
+  "revision": "A",
+  "intent": {
+    "devices": [
+      {
+        "reference": "J1",
+        "title": "Main LA",
+        "profile": "ports.json#/LA",
+        "connections": {
+          "1": "LA_MDI_A_P",
+          "2": "LA_MDI_A_N",
+          "3": "LA_MDI_B_P",
+          "4": "LA_MDI_B_N",
+          "5": "LA_MDI_C_P",
+          "6": "LA_MDI_C_N",
+          "7": "LA_MDI_D_P",
+          "8": "LA_MDI_D_N"
+        },
+        "note": "Logical order only. No footprint assigned."
+      },
+      {
+        "reference": "J2",
+        "title": "LINK LA",
+        "profile": "ports.json#/LA",
+        "connections": {
+          "1": "LA_MDI_A_P",
+          "2": "LA_MDI_A_N",
+          "3": "LA_MDI_B_P",
+          "4": "LA_MDI_B_N",
+          "5": "LA_MDI_C_P",
+          "6": "LA_MDI_C_N",
+          "7": "LA_MDI_D_P",
+          "8": "LA_MDI_D_N"
+        },
+        "note": "Logical order only. No footprint assigned."
+      }
+    ],
+    "components": [],
+    "power_nets": [],
+    "ground_nets": []
+  }
+}

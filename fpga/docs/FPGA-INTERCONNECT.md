@@ -395,7 +395,7 @@ flowchart TB
 
 One STM32H7S3L8H6 handles both USB and supervision in this proposal. The FPGA only sees local audio, management bytes and register transactions. NETWORK audio goes straight to the FPGA without passing through the MCU. No Wi-Fi or web server is implemented here.
 
-**Can we wire a Gigabit PHY to this build today?** No. The [MAC receiver](../rtl/ethernet/mac_rx.v) and [transmitter](../rtl/ethernet/mac_tx.v) each move one byte per core clock. At the 125 MHz target that represents 1 Gbit/s in each direction. Both use the same internal clock in simulation. The top has no PHY receive clock, forwarded transmit clock, RGMII data pins, MDC or MDIO. The [16 positions per port](PHASE-9-RESULTS.md#bank-capacity) are a space reservation. No physical pins are assigned.
+**Can we wire a Gigabit PHY to this build today?** No. The [MAC receiver](../rtl/ethernet/mac_rx.v) and [transmitter](../rtl/ethernet/mac_tx.v) each move one byte per core clock. At the 125 MHz target that represents 1 Gbit/s in each direction. Both use the same internal clock in simulation. The top has no PHY receive clock, forwarded transmit clock, RGMII data pins, MDC or MDIO. The [16 positions per port](PHASE-9-RESULTS.md#bank-capacity) are a space reservation. The [board proposal](../../docs/architecture/BOARD-HANDOFF.md) assigns candidate balls for the future adapters.
 
 **Why three Ethernet PHYs?** All three cables must work simultaneously. Each DP83867IRRGZR drives one cable. The rear adapters transport [BETTY-Link records](BETTY-LINK-PROTOCOL.md) independently. The front MAC never forwards ordinary LAN frames to the rear sockets.
 
@@ -664,7 +664,7 @@ SDIO carries data in one direction at a time. Commands, turnarounds, software co
 3. A C5 restart drops the wireless session. Preserve the live mix and USB stream, then resynchronise the page from STM32 state. A wired native client can reach the STM32 through the FPGA management path once implemented. A wired browser would need a proxy to the C5 web service or a second copy of the assets. That path remains open.
 4. Verify both bus directions under load, including reconnects, dropped interrupts and repeated radio resets. Measure throughput, command latency and USB underruns while recording and playing twelve channels. Avoid running audio through Wi-Fi.
 
-**Pin check completed.** The installed CubeMX device description `STM32H7S3L8Hx.xml` lists all 16 proposed STM32 signals on distinct balls (two USB, eight SAI, six SDIO). This checks the alternate functions only. Reserve EN, flash, debugging, the PD control link and the FPGA management interface before the full CubeMX and CMake build. Clock trees, DMA, memory, board timing and simultaneous operation still need validation.
+**Pin check completed.** The installed CubeMX device description `STM32H7S3L8Hx.xml` lists the original 16 STM32 signals on distinct balls (two USB, eight SAI, six SDIO). This checks the alternate functions only. The [additional 25 assignments](../contracts/controller-pins.csv) also passed the combined mux check. Reserve flash and debugging before the full CubeMX and CMake build. Clock trees, DMA, memory, board timing and simultaneous operation still need validation.
 
 ## How audio moves inside one BETTY
 

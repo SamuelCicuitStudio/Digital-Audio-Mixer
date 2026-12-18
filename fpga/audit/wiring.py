@@ -72,6 +72,11 @@ def check_controller(xml):
     )
     if {f for f, _, _ in routes} != required or len(routes) != len(required):
         raise ValueError(("Missing or repeated STM32 function", routes))
+    with (FPGA / "contracts/controller-pins.csv").open(encoding="utf8") as f:
+        extra = list(csv.DictReader(f))
+    if len({r["net"] for r in extra}) != 25:
+        raise ValueError("Controller proposal needs 25 distinct nets")
+    routes.extend((r["function"], r["gpio"], r["ball"]) for r in extra)
     if len({b for _, _, b in routes}) != len(routes):
         raise ValueError("STM32 ball conflict")
     device = ET.parse(xml).getroot()
@@ -82,7 +87,7 @@ def check_controller(xml):
     }
     if set(routes) - valid:
         raise ValueError(("Missing CubeMX pin function", set(routes) - valid))
-    print(f"PASS {len(routes)} distinct USB, SAI and SDIO balls in {xml.name}")
+    print(f"PASS {len(routes)} distinct USB, SAI, SDIO and control balls in {xml.name}")
 
 
 if __name__ == "__main__":

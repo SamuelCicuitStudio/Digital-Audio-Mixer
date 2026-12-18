@@ -1,0 +1,70 @@
+Revision Z | Vivado 2025.2 | xc7a200tfbg484-2 | betty_system
+Failed routing attempt. No valid routed timing.
+Placement SHA256
+eaa85dec00cec99c0ceea0078b93ac8407aa0805490364148ec312990767da81
+
+Selected route.log lines
+BETTY begin route part=xc7a200tfbg484-2 top=betty_system threads=4
+INFO: [Route 35-270] Using Router directive 'RuntimeOptimized'.
+WARNING: [Route 35-447] Congestion is preventing the router from routing all nets. The router will prioritize the successful completion of routing all nets over timing optimizations.
+ Number of Nodes with overlaps = 58768
+ Number of Nodes with overlaps = 25063
+ Number of Nodes with overlaps = 10663
+ Number of Nodes with overlaps = 4162
+  Global Vertical Routing Utilization    = 30.138 %
+  Global Horizontal Routing Utilization  = 34.1008 %
+North Dir 16x16 Area, Max Cong = 102.653%, Congestion bounded by tiles (Lower Left Tile -> Upper Right Tile):
+South Dir 16x16 Area, Max Cong = 97.3079%, Congestion bounded by tiles (Lower Left Tile -> Upper Right Tile):
+East Dir 32x32 Area, Max Cong = 92.4557%, Congestion bounded by tiles (Lower Left Tile -> Upper Right Tile):
+West Dir 16x16 Area, Max Cong = 94.9448%, Congestion bounded by tiles (Lower Left Tile -> Upper Right Tile):
+CRITICAL WARNING: [Route 35-162] 3482 signals failed to route due to routing congestion. Please run report_route_status to get a full summary of the design's routing.
+ERROR: [Route 35-2] Design is not legally routed. There are 3306 node overlaps.
+route_design: Time (s): cpu = 07:03:08 ; elapsed = 10:16:06 . Memory (MB): peak = 3733.992 ; gain = 1511.594
+
+failed_route_status.rpt
+
+Design Route Status
+                                               :      # nets :
+   ------------------------------------------- : ----------- :
+   # of logical nets.......................... :      185864 :
+       # of nets not needing routing.......... :       58425 :
+           # of internally routed nets........ :       56671 :
+           # of nets with no loads............ :        1754 :
+       # of routable nets..................... :      127439 :
+           # of fully routed nets............. :      123957 :
+       # of nets with routing errors.......... :        3482 :
+           # of nets with resource conflicts.. :        3482 :
+   ------------------------------------------- : ----------- :
+
+
+Nets with Routing Errors: (only the first 10 nets are listed)
+  GLOBAL_LOGIC0
+    Conflicting Routing Nodes:
+      INT_L_X30Y53/GFAN1
+      INT_L_X82Y54/GFAN0
+  capture[1007]
+    Conflicting Routing Nodes: INT_L_X76Y63/SR1BEG2
+  capture[1016]
+    Conflicting Routing Nodes:
+      INT_L_X84Y43/NN2BEG0
+      INT_L_X84Y45/NE2BEG0
+  capture[1024]
+    Conflicting Routing Nodes: INT_R_X85Y50/NN6BEG0
+  capture[1028]
+    Conflicting Routing Nodes: INT_R_X91Y57/NW6BEG2
+  capture[1032]
+    Conflicting Routing Nodes:
+      INT_R_X75Y66/NW6BEG0
+      INT_R_X91Y57/NW6BEG2
+  capture[1035]
+    Conflicting Routing Nodes: INT_L_X78Y51/NW6BEG1
+  capture[1045]
+    Conflicting Routing Nodes:
+      INT_L_X76Y68/WL1BEG_N3
+      INT_L_X86Y53/NN2BEG2
+  capture[1048]
+    Conflicting Routing Nodes: INT_L_X76Y58/SW2BEG3
+  capture[1053]
+    Conflicting Routing Nodes:
+      INT_L_X80Y55/WW2BEG1
+      INT_R_X75Y64/NE6BEG2

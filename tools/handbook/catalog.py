@@ -42,6 +42,15 @@ TITLES = {
     "docs/README.md": "Reading guide",
     "docs/architecture/PRODUCT-CONCEPT.md": "The mixer and its connections",
     "docs/architecture/SYSTEM.md": "System architecture",
+    "docs/progress/FPGA-NEXT.md": "FPGA build status and next steps",
+    "docs/architecture/BOARD-HANDOFF.md": "Start the BETTY board schematics",
+    "fpga/contracts/physical-pins.csv": "Physical FPGA pin proposal A",
+    "fpga/contracts/controller-pins.csv": "Controller and peripheral pins",
+    "electronics/boards.csv": "Ten board envelopes and axes",
+    "electronics/interfaces.csv": "Carrier signal positions",
+    "docs/architecture/CONTROL-PLAN.md": "Mixer controls and hardware responsibilities",
+    "fpga/constraints/vivado/prototype.csv": "Prototype pin assignments",
+    "fpga/constraints/vivado/reservations.csv": "Reserved pins and expansion",
     "docs/architecture/LINKED-MIXERS.md": "Linking multiple mixers",
     "docs/architecture/visuals/README.md": "Drawing index",
     "docs/architecture/visuals/mockup-a4.pdf": "Chassis mockup · A4",
@@ -171,6 +180,8 @@ CHAPTERS = [
         {
             "Start here": [
                 "README.md",
+                "docs/architecture/BOARD-HANDOFF.md",
+                "docs/progress/FPGA-NEXT.md",
                 "PROJECT.md",
                 "docs/README.md",
                 "docs/architecture/PRODUCT-CONCEPT.md",
@@ -221,6 +232,8 @@ CHAPTERS = [
                 "mechanical/README.md",
                 "mechanical/PACKAGING.md",
                 "mechanical/part-bounds.csv",
+                "electronics/boards.csv",
+                "electronics/interfaces.csv",
                 "mechanical/board-plan.svg",
             ],
             "Drawing and label guides": [
@@ -250,6 +263,7 @@ CHAPTERS = [
         {
             "System map": [
                 "docs/architecture/SYSTEM.md",
+                "docs/architecture/CONTROL-PLAN.md",
                 "fpga/docs/FPGA-INTERCONNECT.md",
                 "fpga/docs/HARDWARE-REQUIREMENTS.md",
                 "docs/research/POWER.md",
@@ -299,6 +313,7 @@ CHAPTERS = [
                 "fpga/simulation/*/README.md",
                 "fpga/projects/vivado/README.md",
                 "fpga/constraints/vivado/README.md",
+                "fpga/constraints/vivado/*.csv",
             ],
         },
     ),
