@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BETTY · Power and USB roles</title>
+<style>
+[hidden]{display:none!important}
+*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;background:#eef4f4;color:#15313f;margin:0}
+main{max-width:975px;margin:auto;padding:24px}h1{letter-spacing:-.04em;line-height:1.12;margin:5px 0 14px}
+small,b{font-weight:650}small{text-transform:uppercase;letter-spacing:.09em;color:#14675e}
+p{margin:.45em 0}section,.call{padding:18px;background:white;border-radius:12px;border:1px solid #d7e3e4}
+.call{border-left:4px solid #c07410;background:#fff8e9;margin:20px 0}h2{font-size:20px;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:minmax(280px,1fr) 1.25fr;gap:16px}
+label{display:block;margin-bottom:14px;font-size:14px;font-weight:600}select,input{font:inherit;color:inherit;background:#f5f9fa;border:1px solid #b7cbd2;padding:9px;border-radius:6px;display:block;width:100%;margin-top:4px}
+#result{background:#153744;color:#f7fafb}#result small,#flow{color:#85e3cf}#flow{font-size:19px;font-weight:600;line-height:1.4;margin:13px 0}#state{font-size:24px}
+#why{border-top:1px solid #45606b;padding-top:15px;margin-top:15px}
+a{color:#12655e}footer{font-size:14px;margin-top:18px}
+#rack{margin-top:16px}#rack ol{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 14px}
+#rack li{flex:1;min-width:84px;background:#e6f4ef;border-top:3px solid #168b7c;
+ padding:8px;border-radius:4px;font-size:13px;text-align:center}#rack li b{display:block}
+@media(max-width:690px){main{padding:15px}.grid{grid-template-columns:1fr}}
+#auxStudy{margin-top:16px}#auxStudy button{padding:10px 9px;border:1px solid #b8d1d2;border-radius:7px;background:white;color:inherit;cursor:pointer;font:inherit}
+#auxStudy button:disabled{background:#eff3f5;color:#63737b;cursor:default}
+#auxStudy button[aria-pressed=true]{background:#153744;color:white}
+#sockets{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:12px 0}
+#sockets span{display:block;font-size:12px}#sockets b{display:block;font-size:14px}
+#auxStrip{background:#edf6f3;border-radius:9px;padding:15px;display:grid;grid-template-columns:1fr 1.4fr 110px;gap:14px;align-items:center}
+#auxStrip label{margin:0}#auxStrip input{width:100%;accent-color:#14675e}#auxStrip output{float:right}
+#auxRoute{display:block;padding:12px 0;color:#11625a;font-weight:650}
+#auxStudy .studybar{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px}
+@media(max-width:690px){#sockets{grid-template-columns:repeat(3,1fr)}#auxStrip{grid-template-columns:1fr}}
+</style>
+<main>
+<small>BETTY / Engineering study</small><h1>What powers this mixer?</h1>
+<p>Choose a setup for one unit. For a linked group, repeat the check for each box.</p>
+<div class="call"><b>Current C1 hardware</b><p>Only the separate 24 V input reaches the MAIN converters. USB-C cannot start the mixer or charge a phone. USB audio is a firmware target. These examples describe a proposed revision. Keep the prototype unpowered.</p></div>
+<div class="grid">
+<section><h2>Proposed setup</h2>
+<label>Group role<select id="role"><option value="solo">One BETTY</option><option value="master">Linked · network owner</option><option value="member">Linked · secondary</option></select></label>
+<label>Internal supply on this unit<select id="ac"><option value="no">Off or unavailable</option><option value="yes">AC present and rails healthy</option></select></label>
+<label>Front USB-C socket<select id="port"><option value="pc">Computer for local audio</option><option value="charge">Phone · charge only</option><option value="phone">Phone · audio and charging</option><option value="none">Empty</option></select></label>
+<label id="pdrow">Actual power offered by PC<select id="pd"><option value="0">Unknown or no usable PD contract</option><option value="15">5 V × 3 A · 15 W</option><option value="27">9 V × 3 A · 27 W</option><option value="45">15 V × 3 A · 45 W</option><option value="60">20 V × 3 A · 60 W</option></select></label>
+<label id="swaprow" hidden>Phone hosts audio and accepts power swap<select id="swap"><option value="no">No or unknown</option><option value="yes">Yes</option></select></label>
+<label id="loadrow">Example peak demand at internal DC bus (W)<input id="load" type="number" min="1" max="300" step="0.1" value="35"></label>
+</section>
+<section id="result" aria-live="polite"><small>Proposed response</small><h2 id="state"></h2><p id="flow"></p><p id="audio"></p><p id="why"></p><p id="budget"></p></section>
+</div>
+<section id="rack"><h2>One rack feed for a linked group</h2>
+<p><a href="../../mechanical/board-fit.html#ac">Rear panel and local I/O rocker</a> · Choose one source only. A standard PC cord fits the lower IEC inlet for standalone use. The upper TRUE1 pair serves the rack from the top or bottom. Leave IEC empty in rack mode. Each mixer has its own supply.</p>
+<p><b>Local off can leave AC OUT live.</b> The rocker would control only this mixer in either mode. Keep the prototype unpowered pending source isolation, safety review and a chain rating.</p>
+<ol aria-label="Proposed top-fed example">
+<li><b>Top IN</b>One incoming feed</li><li><b>Top OUT → middle IN</b>Each box powers itself</li>
+<li><b>Middle OUT → bottom IN</b>Last OUT unused</li></ol>
+<p>Start at either end. Never feed both. The number of linked audio units does not establish the allowed power load. <a href="../research/POWER.md#can-several-mixers-share-one-ac-feed">Read the distribution study</a>.</p></section>
+<section id="auxStudy">
+<small>Interactive proposal / silent simulation</small>
+<div class="studybar"><h2>One headphone mix per FLEX output</h2>
+<label>Example patch<select id="patch"><option value="8">8 inputs / 4 sends</option><option value="6">6 inputs / 6 sends</option><option value="0">12 sends from USB or LINK</option></select></label></div>
+<p>Select an output, choose Headphones, then set the musician’s listening level. Each output keeps its own setting. Changing mode or patch starts muted. The front PHONES knob still controls stereo Main.</p>
+<div id="sockets" aria-label="FLEX positions"></div>
+<div id="auxStrip">
+<label><span id="socketTitle"></span><select id="use"><option value="line">Balanced line</option><option value="phones">Headphones · mono</option></select></label>
+<label>Phones trim <output id="trimText" for="trim"></output><input type="range" id="trim" min="-80" max="0" value="-60" step="1"></label>
+<button id="silence" type="button">Unmute</button>
+</div>
+<output id="auxRoute" aria-live="polite"></output>
+<p id="auxPower"></p>
+<p><b>Design study only.</b> A line output still requires an external amplifier for headphones. The proposed driver and protection circuits are absent from C1. The power example below the controls is independent of the USB calculator. <a href="CONTROL-PLAN.md#mono-headphones-on-flex">Review the circuit and operating limits</a>.</p>
+</section>
+<footer><p><b>Illustrative assumptions</b> · 35 W is an editable example. USB input conversion and phone output conversion each use 90% efficiency for this example. The internal supply example is 45 W DC. Demand must include startup, RAM, accessories, losses on downstream rails and design margin. Neither the load nor the supply rating has been validated.</p>
+<p>A cable or laptop charging rating cannot tell you how much the computer will supply. Read the negotiated output. LINK and NETWORK carry data only. One front receptacle supports one partner at a time.</p>
+<p><a href="../research/POWER.md">Power budget and circuits</a> · <a href="../decisions/ADR-004.md">USB roles</a> · <a href="../../mechanical/board-fit.html#front">Front panel</a></p></footer></main>
+<script>
+const el=id=>document.getElementById(id);
+function evaluate({role,ac,port,pd,load,swap}){
+ const linked=role!=="solo",member=role==="member",pc=port==="pc",charge=port==="charge";
+ const quiet="Keep the audio outputs muted and the source switch off.";
+ const local="Local audio only, once the host supports BETTY’s USB audio profile.";
+ const extra="The port cannot feed another device while it powers the mixer.";
+ const deny="The unit cannot join the group until its own AC supply is healthy. Other units receive no power through LINK.";
+ if(linked&&!ac)return ["AC required for this box","No group admission",quiet,deny,"A unit already running locally from USB stays local if a LINK cable is inserted."];
+ if(!ac&&!pc)return ["No power source","USB output disabled",quiet,"A phone cannot supply BETTY and receive charging power through that same port.",""];
+ if(ac&&port==="none")return ["Internal supply","AC → internal supply → BETTY",linked?"Ready for the group power check.":"Standalone operation without a computer.","VBUS output stays off.",""];
+ if(pc&&ac)return ["Internal supply takes priority","AC → internal supply → BETTY",member?"USB audio suppressed on this secondary.":local,"The computer remains data host. Sense its VBUS without drawing operating power or driving it back.",""];
+ if(!(load>=1&&load<=300))return ["Enter a load between 1 and 300 W","","","",""];
+ if(pc){
+  const usable=pd*.90,ok=pd===60&&usable>=load;
+  return [ok?"USB power candidate":"Use the internal supply",ok?"PC → USB-C → BETTY":"No qualified startup",ok?local:quiet,
+  ok?extra:"This study admits only the 20 V, 3 A example with adequate margin. Smaller profiles require separate qualification.",
+  pd?pd+" W offered × 90% = "+usable.toFixed(1)+" W available at the DC bus. Example margin "+(usable-load).toFixed(1)+" W.":"An unknown contract cannot authorize the main rails."];
+ }
+ if(member&&!charge)return ["Audio unavailable on secondary","Source disabled","Use the network owner for USB audio.","Select charge only for a power-only connection.",""];
+ const ok=load+7.5/.90<=45&&(charge||swap);
+ return [ok?"5 V charging candidate":"Charging disabled",ok?"Internal supply → 5 V → phone":"No 5 V export",
+ charge?"No USB audio or data session.":local,
+ !charge&&!swap?"The phone must remain the data host and agree to receive power. Keep any working audio session if the swap fails.":
+ ok?"After attachment and protection checks, offer up to 1.5 A. Actual draw depends on the phone.":"The example supply has insufficient spare output.",
+ "7.5 W to the phone requires 8.33 W from the DC bus. "+(45-load).toFixed(1)+" W available in this example."];
+}
+function refresh(){
+ const role=el("role").value,port=el("port").value,ac=el("ac").value==="yes";
+ const sink=role==="solo"&&!ac&&port==="pc",phone=ac&&port==="phone"&&role!=="member";
+ el("pdrow").hidden=!sink;el("swaprow").hidden=!phone;
+ el("loadrow").hidden=!(sink||phone||(ac&&port==="charge"));
+ const result=evaluate({role,port,ac,pd:+el("pd").value,load:+el("load").value,swap:el("swap").value==="yes"});
+ ["state","flow","audio","why","budget"].forEach((id,i)=>el(id).textContent=result[i]);
+}
+document.addEventListener("input",refresh);refresh();
+const names=n=>String(n+1).padStart(2,"0");
+let aux, selected;
+function resetPatch(){
+ selected=Number(el("patch").value);
+ aux=Array.from({length:12},(_,i)=>({input:i<selected,mode:"line",trim:-60,muted:true}));
+ el("sockets").replaceChildren(...aux.map((slot,i)=>{
+   const button=document.createElement("button");
+   button.disabled=slot.input;
+   button.onclick=()=>{selected=i;showAux()};
+   return button;
+ }));
+ showAux();
+}
+function showAux(){
+ const current=aux[selected], phones=current.mode==="phones";
+ aux.forEach((s,i)=>{
+   const b=el("sockets").children[i];
+   b.setAttribute("aria-pressed",String(i===selected));
+   const tag=s.input?"Input":s.mode==="line"?"Line":"Phones";
+   const level=s.input?"Locked":s.muted?"Muted":s.mode==="phones"?s.trim+" dB":"On";
+   b.innerHTML="<b>FLEX "+names(i)+"</b><span>"+tag+"</span><span>"+level+"</span>";
+ });
+ el("socketTitle").textContent="FLEX "+names(selected)+" / AUX "+(selected+1-Number(el("patch").value));
+ el("use").value=current.mode;
+ el("trim").disabled=!phones;
+ el("trim").value=current.trim;
+ el("trimText").textContent=phones?current.trim+" dB":"Bypassed";
+ el("silence").textContent=current.muted?"Unmute":"Mute";
+ el("auxRoute").textContent=(current.muted?"Muted · ":"")+"AUX → "+(phones?"level + limiter → headphone driver → tip and ring in phase":"balanced driver → one line signal");
+ const count=aux.filter(s=>s.mode==="phones").length;
+ el("auxPower").textContent=count+" of 12 headphone sockets allocated. At an illustrative 1 V RMS into 32 Ω per ear, these loads would receive "+(count*62.5).toFixed(1)+" mW combined at full test level. Amplifier losses are additional. This is not a listening recommendation.";
+}
+el("patch").onchange=resetPatch;
+el("use").onchange=()=>{const s=aux[selected];s.mode=el("use").value;s.muted=true;s.trim=-60;showAux()};
+el("trim").oninput=()=>{aux[selected].trim=Number(el("trim").value);showAux()};
+el("silence").onclick=()=>{aux[selected].muted=!aux[selected].muted;showAux()};
+resetPatch();
+</script></html>

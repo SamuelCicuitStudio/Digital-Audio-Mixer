@@ -162,7 +162,7 @@ function animateMeters(t) {
     l += level ** 2;
     r += level ** 2;
   }
-  let mul = dest().outMute ? 0 : amplitude(dest().level);
+  let mul = dest().outMute ? 0 : amplitude(dest().level) * phoneGain(dest());
   // One illustrative linked gain for both sides. This is a meter model only.
   if (ui.bus < 0 && Math.max(l, r) > 0) {
     const peak = 10 * Math.log10(Math.max(l, r));

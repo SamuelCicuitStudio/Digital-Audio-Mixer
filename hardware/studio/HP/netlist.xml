@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>D:\Freelancer\PersonalProject\Digital-Audio-Mixer\hardware\studio\HP\BETTY-HP.kicad_sch</source>
-    <date>2026-12-19T01:13:54</date>
+    <date>2026-12-19T03:28:34</date>
     <tool>Eeschema 10.0.8</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -59,22 +59,24 @@
       </units>
     </comp>
     <comp ref="J2">
-      <value>S3B-PH-K-S</value>
-      <footprint>Connector_JST:JST_PH_S3B-PH-K_1x03_P2.00mm_Horizontal</footprint>
+      <value>S3B-PH-SM4-TB</value>
+      <footprint>Connector_JST:JST_PH_S3B-PH-SM4-TB_1x03-1MP_P2.00mm_Horizontal</footprint>
       <datasheet>https://www.jst-mfg.com/product/pdf/eng/ePH.pdf</datasheet>
-      <description>Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <description>Generic connectable mounting pin connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
       <fields>
         <field name="Manufacturer">JST</field>
-        <field name="MPN">S3B-PH-K-S</field>
-        <field name="Footprint">Connector_JST:JST_PH_S3B-PH-K_1x03_P2.00mm_Horizontal</field>
+        <field name="MPN">S3B-PH-SM4-TB</field>
+        <field name="Footprint">Connector_JST:JST_PH_S3B-PH-SM4-TB_1x03-1MP_P2.00mm_Horizontal</field>
         <field name="Datasheet">https://www.jst-mfg.com/product/pdf/eng/ePH.pdf</field>
-        <field name="Description">Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+        <field name="Description">Generic connectable mounting pin connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
       </fields>
-      <libsource lib="Studio_Connector" part="Conn_01x03_943ed62d1b6b7dee" description="" />
+      <libsource lib="Studio_Connector" part="Conn_01x03_MountingPin_7d52b4265d58" description="Generic connectable mounting pin connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)" />
       <property name="Manufacturer" value="JST" />
-      <property name="MPN" value="S3B-PH-K-S" />
+      <property name="MPN" value="S3B-PH-SM4-TB" />
       <property name="Sheetname" value="BETTY-HP" />
       <property name="Sheetfile" value="BETTY-HP.kicad_sch" />
+      <property name="ki_keywords" value="connector" />
+      <property name="ki_fp_filters" value="Connector*:*_1x??-1MP*" />
       <sheetpath names="/" tstamps="/" />
       <tstamps>e47c2801-b04f-546e-ad38-f98ef05d25dc</tstamps>
       <units>
@@ -83,24 +85,30 @@
             <pin num="1" />
             <pin num="2" />
             <pin num="3" />
+            <pin num="MP" />
           </pins>
         </unit>
       </units>
     </comp>
   </components>
   <libparts>
-    <libpart lib="Studio_Connector" part="Conn_01x03_943ed62d1b6b7dee">
+    <libpart lib="Studio_Connector" part="Conn_01x03_MountingPin_7d52b4265d58">
+      <description>Generic connectable mounting pin connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <footprints>
+        <fp>Connector*:*_1x??-1MP*</fp>
+      </footprints>
       <fields>
         <field name="Reference">J</field>
-        <field name="Value">Conn_01x03</field>
+        <field name="Value">Conn_01x03_MountingPin</field>
         <field name="Footprint" />
         <field name="Datasheet" />
-        <field name="Description" />
+        <field name="Description">Generic connectable mounting pin connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
       </fields>
       <pins>
         <pin num="1" name="Pin_1" type="passive" />
         <pin num="2" name="Pin_2" type="passive" />
         <pin num="3" name="Pin_3" type="passive" />
+        <pin num="MP" name="MountPin" type="passive" />
       </pins>
     </libpart>
     <libpart lib="Studio_Connector" part="NRJ6HF_01c3bfda218a">
@@ -147,6 +155,9 @@
     </net>
     <net code="6" name="unconnected-(J1-PadTN)" class="Default">
       <node ref="J1" pin="TN" pintype="passive+no_connect" />
+    </net>
+    <net code="7" name="unconnected-(J2-MountPin-PadMP)" class="Default">
+      <node ref="J2" pin="MP" pinfunction="MountPin_MP" pintype="passive+no_connect" />
     </net>
   </nets>
 </export>

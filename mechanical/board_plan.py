@@ -4,13 +4,11 @@
 from pathlib import Path
 
 from population import (
-    BOARDS,
-    ENTRY,
+    ENTRY, TRAY, VENT_Y,
     FAN_BOX,
     FAN_D,
     FAN_Y,
     SUPPLY,
-    USB_PD,
     chassis,
 )
 
@@ -76,36 +74,42 @@ def draw():
         line(*pt(3, d), *pt(235, d), INK, 5)
     geo = chassis()
     height = geo["body"]["height"] - geo["body"]["wall"]
-    main = BOARDS["Main"]
-    top(main, "#d6f0ed", TEAL)
-    for key, title in [
-        ("LINK", "LINK    62 × 33"),
-        ("Audio_upper", "AUDIO    2 × 196 × 32"),
-    ]:
-        b = BOARDS[key]
-        top(b, "#cce1ef", BLUE)
-        label(
-            *pt((b[0] + b[1]) / 2, (b[2] + b[3]) / 2 - 1.5), title, 17, BLUE, "middle"
-        )
-    top(BOARDS["NETWORK"], "#cce1ef", BLUE)
-    label(*pt(217.5, 23), "NETWORK", 14, BLUE, "middle")
-    label(*pt(217.5, 17), "1 Gb/s", 15, BLUE, "middle")
-    top(BOARDS["Power"], "#ffeadb", AMBER)
+    boards = geo["blanks"]
+    main = boards["MAIN"]
+    x0,x1,d0,d1,*_ = main
+    outline = [(x0,d0),(x1,d0),(x1,d1)]
+    for left,right,d in reversed(geo["rearReliefs"]):
+        outline.extend([(right,d1),(right,d),(left,d)])
+        if left>x0:
+            outline.append((left,d1))
+    path = " ".join(f"{x},{y}" for x,y in (pt(*p) for p in outline))
+    out.append(f'<polygon points="{path}" fill="#d6f0ed" stroke="{TEAL}" stroke-width="3"/>')
+    label(*pt(158, 116), "LINK A + B on MAIN", 17, TEAL, "middle")
+    top(boards["TOP"], "#cce1ef", BLUE)
+    for name,depth in [("TOP",25), ("BOT",15)]:
+        x,X,d,D,*_ = boards[name]
+        label(*pt(105,depth), f"{name}    {X-x:g} × {D-d:g} mm", 18, BLUE, "middle")
+    top(boards["NET"], "#cce1ef", BLUE)
+    top(boards["USB"], "none", "#9454a8", 'stroke-dasharray="5 3"')
+    top(boards["HP"], "none", "#bd5a37")
+    label(*pt(224, 31), "NET", 14, BLUE, "middle")
+    label(*pt(224, 19), "USB", 14, "#753680", "middle")
+    label(*pt(210, 12), "HP", 14, "#974022", "middle")
+    top(TRAY, "#ffeadb", AMBER)
     top(SUPPLY, "#f6ceaf", AMBER)
     top(ENTRY, "#fff4ee", AMBER, 'stroke-dasharray="6 4"')
-    label(*pt(52, 117), "C14 + I/O", 17, AMBER, "middle")
-    label(*pt(52, 109), "above supply", 16, AMBER, "middle")
-    label(*pt(52, 88), "AC / DC", 20, AMBER, "middle")
-    label(*pt(52, 81), "52 × 87", 17, AMBER, "middle")
-    for x in (91, 223):
-        for d in (45, 125):
-            circle(*pt(x, d), 6, "white", TEAL)
-    top(USB_PD, "#e8e0f9", "#614190", 'stroke-dasharray="7 4"')
-    label(*pt(200, 69), "USB PD", 18, "#614190", "middle")
+    label(*pt(48, 119), "TRUE1 · IEC", 17, AMBER, "middle")
+    label(*pt(48, 110), "one feed only", 16, AMBER, "middle")
+    label(*pt(48, 79), "AC / DC", 20, AMBER, "middle")
+    label(*pt(48, 71), "76.2 × 50.8", 17, AMBER, "middle")
+    for x,d in geo["mainPosts"]:
+        circle(*pt(x, d), 6, "white", TEAL)
+    top(geo["serviceSpace"], "#e8e0f9", "#614190", 'stroke-dasharray="7 4"')
+    label(*pt(200, 69), "Service", 18, "#614190", "middle")
     label(*pt(200, 62), "36 × 26", 16, "#614190", "middle")
     top(FAN_BOX, "#fae4d1", AMBER)
     label(*pt(12.3, 64), "FAN", 15, AMBER, "middle")
-    label(*pt(158, 87), "MAIN    142 × 90 mm", 28, TEAL, "middle")
+    label(*pt(158, 87), "MAIN    142 × 92 mm", 28, TEAL, "middle")
     line(*pt(203, 49), *pt(38, 49), TEAL, 4)
     for d in (46, 52):
         line(*pt(38, 49), *pt(44, d), TEAL, 4)
@@ -147,7 +151,7 @@ def draw():
 
     rect(1096, 230, 392, 224, "#fff", INK, 10)
     line(*side(0, 40), *side(140, 40), "#aabbc3")
-    for y in (30, 35, 45, 50, 55, 60, 65):
+    for y in VENT_Y:
         rect(*side(FAN_D + 18, y + 1.5), 100.8, 8.4, "#cad8df", "none", 4)
     rect(*side(FAN_D + 20, FAN_Y + 20), 112, 112, "none", AMBER, 8)
     for d in (-16, 16):
@@ -165,8 +169,8 @@ def draw():
     label(1090, 623, "Before cables, tolerance or service gaps", 17, MUTED)
     for i, (caption, y) in enumerate(
         [
-            ("LINK pins", 23.93),
-            ("LINK carrier", BOARDS["LINK"][4]),
+            ("Service zone", geo["serviceSpace"][5]),
+            ("Under lid", height),
             ("Under logo", height - geo["lidMark"]["depth"]),
         ]
     ):
@@ -176,8 +180,8 @@ def draw():
         rect(1253, yy - 13, 140, 12, "#dbe5e9", "none", 4)
         rect(1253, yy - 13, 140 * gap / 67, 12, TEAL, "none", 4)
         label(1502, yy, f"{gap:.2f} mm", 17, MUTED, "end")
-    label(1090, 875, "POWER BAY   /   SEPARATE CARRIER", 17, AMBER)
-    label(1090, 909, "2.9 mm nominal gap to the inlet zone.", 18, INK)
+    label(1090, 875, "POWER BAY   /   SUPPLY TRAY", 17, AMBER)
+    label(1090, 909, "5 mm tray gap to rear reserve.", 18, INK)
     label(1090, 941, "Electrical and thermal review pending.", 17, MUTED)
     label(1090, 975, "Front I/O groups several stacked boards.", 16, MUTED)
     out.append("</svg>")

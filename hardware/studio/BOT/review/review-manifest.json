@@ -58,9 +58,11 @@
       },
       "onBoard": true,
       "footprintStatus": "not_checked",
-      "page": 11,
+      "page": 19,
       "pages": [
-        11
+        18,
+        19,
+        20
       ]
     },
     "J2": {
@@ -109,9 +111,11 @@
       },
       "onBoard": true,
       "footprintStatus": "not_checked",
-      "page": 12,
+      "page": 22,
       "pages": [
-        12
+        21,
+        22,
+        23
       ]
     },
     "J3": {
@@ -160,9 +164,11 @@
       },
       "onBoard": true,
       "footprintStatus": "not_checked",
-      "page": 13,
+      "page": 25,
       "pages": [
-        13
+        24,
+        25,
+        26
       ]
     },
     "J4": {
@@ -211,9 +217,11 @@
       },
       "onBoard": true,
       "footprintStatus": "not_checked",
-      "page": 6,
+      "page": 8,
       "pages": [
-        6
+        7,
+        8,
+        9
       ]
     },
     "J5": {
@@ -262,9 +270,11 @@
       },
       "onBoard": true,
       "footprintStatus": "not_checked",
-      "page": 7,
+      "page": 11,
       "pages": [
-        7
+        10,
+        11,
+        12
       ]
     },
     "J6": {
@@ -313,9 +323,11 @@
       },
       "onBoard": true,
       "footprintStatus": "not_checked",
-      "page": 8,
+      "page": 14,
       "pages": [
-        8
+        13,
+        14,
+        15
       ]
     },
     "J7": {
@@ -349,9 +361,9 @@
       },
       "onBoard": true,
       "footprintStatus": "not_checked",
-      "page": 5,
+      "page": 6,
       "pages": [
-        5
+        6
       ]
     },
     "J8": {
@@ -570,10 +582,10 @@
       },
       "onBoard": true,
       "footprintStatus": "not_checked",
-      "page": 10,
+      "page": 17,
       "pages": [
-        9,
-        10
+        16,
+        17
       ]
     }
   },
@@ -644,9 +656,9 @@
     {
       "sheet": "Section_01",
       "page": 2,
-      "title": "MAIN-R",
+      "title": "MAIN R / W02.37-40",
       "titles": [
-        "MAIN-R"
+        "MAIN R / W02.37-40"
       ],
       "blocks": [
         "J7"
@@ -659,16 +671,32 @@
         "MAIN_R_N",
         "MAIN_R_P"
       ],
-      "notes": [],
+      "notes": [
+        {
+          "kind": "design",
+          "text": "J7  /  Balanced right output.",
+          "references": [
+            "J7"
+          ],
+          "evidence": {
+            "ref": "J7",
+            "kind": "design",
+            "text": "Balanced right output.",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        }
+      ],
       "rect": [
-        116.84,
-        15.24,
+        38.1,
+        24.13,
         62.23,
-        50.8
+        60.96
       ],
       "pageSize": [
-        297,
-        210
+        210,
+        297
       ],
       "reason": "single block",
       "supportPairs": [],
@@ -681,9 +709,9 @@
     {
       "sheet": "Section_01",
       "page": 2,
-      "title": "F10",
+      "title": "FLEX 10 / W02.19-24",
       "titles": [
-        "F10"
+        "FLEX 10 / W02.19-24"
       ],
       "blocks": [
         "J4"
@@ -699,16 +727,47 @@
         "F10_XLR_P",
         "GND"
       ],
-      "notes": [],
+      "notes": [
+        {
+          "kind": "design",
+          "text": "J4  /  Sleeve to audio GND.",
+          "references": [
+            "J4"
+          ],
+          "evidence": {
+            "ref": "J4",
+            "kind": "design",
+            "text": "Sleeve to audio GND.",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        },
+        {
+          "kind": "design",
+          "text": "J4  /  XLR 1 and G to shell.",
+          "references": [
+            "J4"
+          ],
+          "evidence": {
+            "ref": "J4",
+            "kind": "design",
+            "text": "XLR 1 and G to shell.",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        }
+      ],
       "rect": [
-        44.45,
-        74.93,
+        106.68,
+        24.13,
         64.77,
-        87.63
+        102.87
       ],
       "pageSize": [
-        297,
-        210
+        210,
+        297
       ],
       "reason": "single block",
       "supportPairs": [],
@@ -721,9 +780,9 @@
     {
       "sheet": "Section_01",
       "page": 2,
-      "title": "F11",
+      "title": "FLEX 11 / W02.25-30",
       "titles": [
-        "F11"
+        "FLEX 11 / W02.25-30"
       ],
       "blocks": [
         "J5"
@@ -739,16 +798,47 @@
         "F11_XLR_P",
         "GND"
       ],
-      "notes": [],
+      "notes": [
+        {
+          "kind": "design",
+          "text": "J5  /  Sleeve to audio GND.",
+          "references": [
+            "J5"
+          ],
+          "evidence": {
+            "ref": "J5",
+            "kind": "design",
+            "text": "Sleeve to audio GND.",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        },
+        {
+          "kind": "design",
+          "text": "J5  /  XLR 1 and G to shell.",
+          "references": [
+            "J5"
+          ],
+          "evidence": {
+            "ref": "J5",
+            "kind": "design",
+            "text": "XLR 1 and G to shell.",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        }
+      ],
       "rect": [
-        115.57,
-        74.93,
+        36.83,
+        135.89,
         64.77,
-        87.63
+        102.87
       ],
       "pageSize": [
-        297,
-        210
+        210,
+        297
       ],
       "reason": "single block",
       "supportPairs": [],
@@ -761,9 +851,9 @@
     {
       "sheet": "Section_01",
       "page": 2,
-      "title": "F12",
+      "title": "FLEX 12 / W02.31-36",
       "titles": [
-        "F12"
+        "FLEX 12 / W02.31-36"
       ],
       "blocks": [
         "J6"
@@ -779,16 +869,47 @@
         "F12_XLR_P",
         "GND"
       ],
-      "notes": [],
+      "notes": [
+        {
+          "kind": "design",
+          "text": "J6  /  Sleeve to audio GND.",
+          "references": [
+            "J6"
+          ],
+          "evidence": {
+            "ref": "J6",
+            "kind": "design",
+            "text": "Sleeve to audio GND.",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        },
+        {
+          "kind": "design",
+          "text": "J6  /  XLR 1 and G to shell.",
+          "references": [
+            "J6"
+          ],
+          "evidence": {
+            "ref": "J6",
+            "kind": "design",
+            "text": "XLR 1 and G to shell.",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        }
+      ],
       "rect": [
-        186.69,
-        74.93,
+        107.95,
+        135.89,
         64.77,
-        87.63
+        102.87
       ],
       "pageSize": [
-        297,
-        210
+        210,
+        297
       ],
       "reason": "single block",
       "supportPairs": [],
@@ -801,9 +922,9 @@
     {
       "sheet": "J8",
       "page": 3,
-      "title": "W02 / 40 contacts",
+      "title": "W02 / MAIN J102",
       "titles": [
-        "W02 / 40 contacts"
+        "W02 / MAIN J102"
       ],
       "blocks": [
         "J8"
@@ -844,15 +965,29 @@
       "notes": [
         {
           "kind": "pcb",
-          "text": "J8  /  W02  Flip lock. Pre-fit the row end. Check actuator travel and tail side.  /  see C1 mechanical schedule",
+          "text": "J8  /  1 to J102.1. Mate below.",
           "references": [
             "J8"
           ],
           "evidence": {
-            "kind": "pcb",
             "ref": "J8",
-            "text": "W02  Flip lock. Pre-fit the row end. Check actuator travel and tail side.",
-            "source": "C1 mechanical schedule",
+            "kind": "pcb",
+            "text": "1 to J102.1. Mate below.",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        },
+        {
+          "kind": "design",
+          "text": "J8  /  Six groups of six plus MAIN R.",
+          "references": [
+            "J8"
+          ],
+          "evidence": {
+            "ref": "J8",
+            "kind": "design",
+            "text": "Six groups of six plus MAIN R.",
             "missing": [],
             "status": "specified"
           },
@@ -860,14 +995,14 @@
         }
       ],
       "rect": [
-        95.25,
-        34.29,
-        105.41,
-        330.2
+        36.83,
+        16.51,
+        135.89,
+        231.14
       ],
       "pageSize": [
-        297,
-        420
+        210,
+        297
       ],
       "reason": "single block",
       "supportPairs": [],
@@ -880,9 +1015,9 @@
     {
       "sheet": "Section_03",
       "page": 4,
-      "title": "F07",
+      "title": "FLEX 07 / W02.1-6",
       "titles": [
-        "F07"
+        "FLEX 07 / W02.1-6"
       ],
       "blocks": [
         "J1"
@@ -898,12 +1033,43 @@
         "F07_XLR_P",
         "GND"
       ],
-      "notes": [],
+      "notes": [
+        {
+          "kind": "design",
+          "text": "J1  /  Sleeve to audio GND.",
+          "references": [
+            "J1"
+          ],
+          "evidence": {
+            "ref": "J1",
+            "kind": "design",
+            "text": "Sleeve to audio GND.",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        },
+        {
+          "kind": "design",
+          "text": "J1  /  XLR 1 and G to shell.",
+          "references": [
+            "J1"
+          ],
+          "evidence": {
+            "ref": "J1",
+            "kind": "design",
+            "text": "XLR 1 and G to shell.",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        }
+      ],
       "rect": [
         44.45,
-        50.8,
+        43.18,
         64.77,
-        87.63
+        102.87
       ],
       "pageSize": [
         297,
@@ -920,9 +1086,9 @@
     {
       "sheet": "Section_03",
       "page": 4,
-      "title": "F08",
+      "title": "FLEX 08 / W02.7-12",
       "titles": [
-        "F08"
+        "FLEX 08 / W02.7-12"
       ],
       "blocks": [
         "J2"
@@ -938,12 +1104,43 @@
         "F08_XLR_P",
         "GND"
       ],
-      "notes": [],
+      "notes": [
+        {
+          "kind": "design",
+          "text": "J2  /  Sleeve to audio GND.",
+          "references": [
+            "J2"
+          ],
+          "evidence": {
+            "ref": "J2",
+            "kind": "design",
+            "text": "Sleeve to audio GND.",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        },
+        {
+          "kind": "design",
+          "text": "J2  /  XLR 1 and G to shell.",
+          "references": [
+            "J2"
+          ],
+          "evidence": {
+            "ref": "J2",
+            "kind": "design",
+            "text": "XLR 1 and G to shell.",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        }
+      ],
       "rect": [
         115.57,
-        50.8,
+        43.18,
         64.77,
-        87.63
+        102.87
       ],
       "pageSize": [
         297,
@@ -960,9 +1157,9 @@
     {
       "sheet": "Section_03",
       "page": 4,
-      "title": "F09",
+      "title": "FLEX 09 / W02.13-18",
       "titles": [
-        "F09"
+        "FLEX 09 / W02.13-18"
       ],
       "blocks": [
         "J3"
@@ -978,12 +1175,43 @@
         "F09_XLR_P",
         "GND"
       ],
-      "notes": [],
+      "notes": [
+        {
+          "kind": "design",
+          "text": "J3  /  Sleeve to audio GND.",
+          "references": [
+            "J3"
+          ],
+          "evidence": {
+            "ref": "J3",
+            "kind": "design",
+            "text": "Sleeve to audio GND.",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        },
+        {
+          "kind": "design",
+          "text": "J3  /  XLR 1 and G to shell.",
+          "references": [
+            "J3"
+          ],
+          "evidence": {
+            "ref": "J3",
+            "kind": "design",
+            "text": "XLR 1 and G to shell.",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        }
+      ],
       "rect": [
         186.69,
-        50.8,
+        43.18,
         64.77,
-        87.63
+        102.87
       ],
       "pageSize": [
         297,
@@ -1056,14 +1284,14 @@
   "sourcePDF": "../handoff/BETTY-BOT.pdf",
   "fingerprints": {
     "native": {
-      "BETTY-BOT.kicad_sch": "774f72a19c34459893c25ec3e461a49385f28c694b5a4e45258f11179ee223eb",
-      "Section_03.kicad_sch": "3c5918b892cb41960a90a1526efa9b7e4a1a65d12e34f5e1396690ffd1196844",
-      "J8.kicad_sch": "e0d68d180b4c5714c71d04abfd5005fa444035b1aa927971b4b7908492282a0d",
-      "Section_01.kicad_sch": "0be849f89a2e1f71964ee6105b89a6d0170134b4c06e93263c03f474129ef991",
+      "BETTY-BOT.kicad_sch": "f62c28293f9d08183be424babbc9917b677519cea25115d79388dff715e385e8",
+      "Section_03.kicad_sch": "0ec46d7a6aee083010d41ee0d2738d3f0f833ae9df31ecf73a09c754e2d342d9",
+      "J8.kicad_sch": "48fc6471f03ece7b46d992a2ccdc0bafb2acd68a7c8a3af0c126576b04836b6f",
+      "Section_01.kicad_sch": "212e85d119502b552dee52617ab1d946da68a520d809905634c61bc11affd188",
       "BETTY-BOT.kicad_pro": "86389cf9982e140ceae9baca0cbe131880500079d25dbd1a702ff40e4050f3c2"
     },
-    "pdf": "7e9ebb87b38b3bb5243b621bb249a5ff6077207ed21d8f0db749f61b04986272",
-    "netlist": "80fb9a06dea3831925ac96eeb753acc5e6bde1a0615f8f374df6e728e65801c5"
+    "pdf": "681bf18ea659a63fe049b8f4f08a656e3cb881272e85ca338f10f51ce0f4fbdf",
+    "netlist": "2ff66ab4e29ac22fd83e6db823b6a963673878fdffdada89cb653d30a1615997"
   },
   "sourceSheets": 4,
   "sheets": [
@@ -1096,21 +1324,21 @@
       "nativePdfPage": 2,
       "path": "/Section_01/",
       "file": "Section_01.kicad_sch",
-      "title": "MAIN-R / F10 / F11 / F12",
+      "title": "FLEX 10 / W02.19-24 + 3 more",
       "pageSize": [
-        297,
-        210
+        210,
+        297
       ],
       "pdfRotation": 0,
       "plotBoundsPt": [
         0.0,
         0.0,
-        841.89599609375,
-        595.2960205078125
+        595.2960205078125,
+        841.89599609375
       ],
       "mmToPt": [
-        2.8346666535143097,
-        2.834742954799107
+        2.834742954799107,
+        2.8346666535143097
       ]
     },
     {
@@ -1119,21 +1347,21 @@
       "nativePdfPage": 3,
       "path": "/J8/",
       "file": "J8.kicad_sch",
-      "title": "W02 / 40 contacts",
+      "title": "W02 / MAIN J102",
       "pageSize": [
-        297,
-        420
+        210,
+        297
       ],
       "pdfRotation": 0,
       "plotBoundsPt": [
         0.0,
         0.0,
-        841.89599609375,
-        1190.52001953125
+        595.2960205078125,
+        841.89599609375
       ],
       "mmToPt": [
-        2.8346666535143097,
-        2.8345714750744047
+        2.834742954799107,
+        2.8346666535143097
       ]
     },
     {
@@ -1142,7 +1370,7 @@
       "nativePdfPage": 4,
       "path": "/Section_03/",
       "file": "Section_03.kicad_sch",
-      "title": "F07 / F08 / F09",
+      "title": "FLEX 07 / W02.1-6 + 2 more",
       "pageSize": [
         297,
         210
@@ -1160,10 +1388,10 @@
       ]
     }
   ],
-  "totalPages": 14,
+  "totalPages": 27,
   "sections": {
-    "index": 1,
-    "view": 12,
+    "index": 2,
+    "view": 24,
     "references": 1
   },
   "views": [
@@ -1190,12 +1418,12 @@
       "continuedWires": 0,
       "coverage": "complete",
       "warnings": [],
-      "page": 2,
+      "page": 3,
       "number": 1,
       "assemblyNotes": [],
       "detailPages": [
-        3,
-        4
+        4,
+        5
       ],
       "sourceRectPt": [
         92.82309,
@@ -1243,10 +1471,10 @@
       "continuedWires": 14,
       "coverage": "complete",
       "warnings": [],
-      "page": 3,
+      "page": 4,
       "number": 2,
       "assemblyNotes": [],
-      "overviewPage": 2,
+      "overviewPage": 3,
       "sourceRectPt": [
         104.48581,
         133.28961,
@@ -1293,10 +1521,10 @@
       "continuedWires": 14,
       "coverage": "complete",
       "warnings": [],
-      "page": 4,
+      "page": 5,
       "number": 3,
       "assemblyNotes": [],
-      "overviewPage": 2,
+      "overviewPage": 3,
       "sourceRectPt": [
         290.32656,
         133.28961,
@@ -1325,11 +1553,11 @@
       "id": "frame-3d23a8931d0c24",
       "parentId": null,
       "kind": "detail",
-      "title": "MAIN-R",
+      "title": "MAIN R / W02.37-40",
       "sourceSheet": "Section_01",
       "sourcePage": 2,
       "geometryChecks": {
-        "protectedObjects": 23,
+        "protectedObjects": 27,
         "visibleSymbols": 1,
         "clippedObjects": 0,
         "sourceEdgeObjects": 0,
@@ -1356,11 +1584,11 @@
         "MAIN_R_N",
         "MAIN_R_P"
       ],
-      "labelSizePt": 15.12,
+      "labelSizePt": 12.6,
       "continuedWires": 0,
       "coverage": "complete",
       "warnings": [],
-      "page": 5,
+      "page": 6,
       "number": 4,
       "assemblyNotes": [],
       "pinMap": [
@@ -1390,7 +1618,7 @@
             "J8.39",
             "J8.9"
           ],
-          "peerPage": 11,
+          "peerPage": 19,
           "peerTerminal": "J1.1"
         },
         {
@@ -1400,7 +1628,7 @@
           "peers": [
             "J8.37"
           ],
-          "peerPage": 10,
+          "peerPage": 17,
           "peerTerminal": "J8.37"
         },
         {
@@ -1410,7 +1638,7 @@
           "peers": [
             "J8.38"
           ],
-          "peerPage": 10,
+          "peerPage": 17,
           "peerTerminal": "J8.38"
         },
         {
@@ -1439,27 +1667,27 @@
             "J8.39",
             "J8.9"
           ],
-          "peerPage": 11,
+          "peerPage": 19,
           "peerTerminal": "J1.1"
         }
       ],
       "sourceRectPt": [
-        328.89843,
-        40.8974,
-        509.90777,
-        189.5105
+        105.23881,
+        65.63569,
+        287.17466,
+        243.96661
       ],
       "drawingRectPt": [
-        179.98697,
+        241.69298,
         93.0,
-        940.01303,
+        878.30702,
         717.0
       ],
       "sourceRect": {
-        "x": 116.0272,
-        "y": 14.4272,
-        "width": 63.8556,
-        "height": 52.4256,
+        "x": 37.12464,
+        "y": 23.15464,
+        "width": 64.18072,
+        "height": 62.91072,
         "units": "mm"
       },
       "unverifiedFootprints": [
@@ -1472,12 +1700,12 @@
       "frameId": "frame-13907cecb2a7be",
       "id": "frame-13907cecb2a7be",
       "parentId": null,
-      "kind": "detail",
-      "title": "F10",
+      "kind": "overview",
+      "title": "FLEX 10 / W02.19-24",
       "sourceSheet": "Section_01",
       "sourcePage": 2,
       "geometryChecks": {
-        "protectedObjects": 38,
+        "protectedObjects": 44,
         "visibleSymbols": 2,
         "clippedObjects": 0,
         "sourceEdgeObjects": 0,
@@ -1516,30 +1744,171 @@
         "F10_XLR_P",
         "GND"
       ],
-      "labelSizePt": 8.83,
+      "labelSizePt": 7.55,
       "continuedWires": 0,
       "coverage": "complete",
       "warnings": [],
-      "page": 6,
+      "page": 7,
       "number": 5,
       "assemblyNotes": [],
+      "detailPages": [
+        8,
+        9
+      ],
       "sourceRectPt": [
-        123.06331,
-        209.46959,
-        312.53991,
-        463.75352
+        299.47268,
+        65.46288,
+        488.95438,
+        362.94029
       ],
       "drawingRectPt": [
-        327.51696,
+        361.26796,
         93.0,
-        792.48304,
+        758.73204,
         717.0
       ],
       "sourceRect": {
-        "x": 43.41368,
-        "y": 73.89368,
+        "x": 105.64368,
+        "y": 23.09368,
         "width": 66.84264,
-        "height": 89.70264,
+        "height": 104.94264,
+        "units": "mm"
+      },
+      "unverifiedFootprints": [
+        "J4"
+      ],
+      "unassignedFootprints": [],
+      "findings": []
+    },
+    {
+      "frameId": "frame-13907cecb2a7be",
+      "id": "frame-13907cecb2a7be-detail-1",
+      "parentId": "frame-13907cecb2a7be",
+      "kind": "subview",
+      "title": "FLEX 10 / W02.19-24   /   J4 unit 1",
+      "sourceSheet": "Section_01",
+      "sourcePage": 2,
+      "geometryChecks": {
+        "protectedObjects": 17,
+        "visibleSymbols": 1,
+        "clippedObjects": 0,
+        "sourceEdgeObjects": 0,
+        "toleranceMm": 0.01
+      },
+      "references": [
+        "J4"
+      ],
+      "contextReferences": [],
+      "units": [
+        {
+          "reference": "J4",
+          "unit": 1,
+          "pads": [
+            "1",
+            "2",
+            "3",
+            "G"
+          ]
+        }
+      ],
+      "nets": [
+        "/F10_XLR_N",
+        "/F10_XLR_P",
+        "CHASSIS"
+      ],
+      "labelSizePt": 18.92,
+      "continuedWires": 2,
+      "coverage": "complete",
+      "warnings": [],
+      "page": 8,
+      "number": 6,
+      "assemblyNotes": [],
+      "overviewPage": 7,
+      "sourceRectPt": [
+        299.75989,
+        93.6503,
+        397.43096,
+        212.35197
+      ],
+      "drawingRectPt": [
+        303.27763,
+        93.0,
+        816.72237,
+        717.0
+      ],
+      "sourceRect": {
+        "x": 105.745,
+        "y": 33.0375,
+        "width": 34.455,
+        "height": 41.875,
+        "units": "mm"
+      },
+      "unverifiedFootprints": [
+        "J4"
+      ],
+      "unassignedFootprints": [],
+      "findings": []
+    },
+    {
+      "frameId": "frame-13907cecb2a7be",
+      "id": "frame-13907cecb2a7be-detail-2",
+      "parentId": "frame-13907cecb2a7be",
+      "kind": "subview",
+      "title": "FLEX 10 / W02.19-24   /   J4 unit 2",
+      "sourceSheet": "Section_01",
+      "sourcePage": 2,
+      "geometryChecks": {
+        "protectedObjects": 9,
+        "visibleSymbols": 1,
+        "clippedObjects": 0,
+        "sourceEdgeObjects": 0,
+        "toleranceMm": 0.01
+      },
+      "references": [
+        "J4"
+      ],
+      "contextReferences": [],
+      "units": [
+        {
+          "reference": "J4",
+          "unit": 2,
+          "pads": [
+            "R",
+            "S",
+            "T"
+          ]
+        }
+      ],
+      "nets": [
+        "/F10_TRS_N",
+        "/F10_TRS_P",
+        "GND"
+      ],
+      "labelSizePt": 24.59,
+      "continuedWires": 3,
+      "coverage": "complete",
+      "warnings": [],
+      "page": 9,
+      "number": 7,
+      "assemblyNotes": [],
+      "overviewPage": 7,
+      "sourceRectPt": [
+        333.39412,
+        216.05121,
+        390.23072,
+        307.4196
+      ],
+      "drawingRectPt": [
+        365.91737,
+        93.0,
+        754.08263,
+        717.0
+      ],
+      "sourceRect": {
+        "x": 117.61,
+        "y": 76.2175,
+        "width": 20.05,
+        "height": 32.2325,
         "units": "mm"
       },
       "unverifiedFootprints": [
@@ -1552,12 +1921,12 @@
       "frameId": "frame-25481ab3a455ad",
       "id": "frame-25481ab3a455ad",
       "parentId": null,
-      "kind": "detail",
-      "title": "F11",
+      "kind": "overview",
+      "title": "FLEX 11 / W02.25-30",
       "sourceSheet": "Section_01",
       "sourcePage": 2,
       "geometryChecks": {
-        "protectedObjects": 38,
+        "protectedObjects": 44,
         "visibleSymbols": 2,
         "clippedObjects": 0,
         "sourceEdgeObjects": 0,
@@ -1596,30 +1965,171 @@
         "F11_XLR_P",
         "GND"
       ],
-      "labelSizePt": 8.83,
+      "labelSizePt": 7.55,
       "continuedWires": 0,
       "coverage": "complete",
       "warnings": [],
-      "page": 7,
-      "number": 6,
+      "page": 10,
+      "number": 8,
       "assemblyNotes": [],
+      "detailPages": [
+        11,
+        12
+      ],
       "sourceRectPt": [
-        324.6648,
-        209.46959,
-        514.14141,
-        463.75352
+        101.46588,
+        382.26523,
+        290.94759,
+        679.74263
       ],
       "drawingRectPt": [
-        327.51696,
+        361.26796,
         93.0,
-        792.48304,
+        758.73204,
         717.0
       ],
       "sourceRect": {
-        "x": 114.53368,
-        "y": 73.89368,
+        "x": 35.79368,
+        "y": 134.85368,
         "width": 66.84264,
-        "height": 89.70264,
+        "height": 104.94264,
+        "units": "mm"
+      },
+      "unverifiedFootprints": [
+        "J5"
+      ],
+      "unassignedFootprints": [],
+      "findings": []
+    },
+    {
+      "frameId": "frame-25481ab3a455ad",
+      "id": "frame-25481ab3a455ad-detail-1",
+      "parentId": "frame-25481ab3a455ad",
+      "kind": "subview",
+      "title": "FLEX 11 / W02.25-30   /   J5 unit 1",
+      "sourceSheet": "Section_01",
+      "sourcePage": 2,
+      "geometryChecks": {
+        "protectedObjects": 17,
+        "visibleSymbols": 1,
+        "clippedObjects": 0,
+        "sourceEdgeObjects": 0,
+        "toleranceMm": 0.01
+      },
+      "references": [
+        "J5"
+      ],
+      "contextReferences": [],
+      "units": [
+        {
+          "reference": "J5",
+          "unit": 1,
+          "pads": [
+            "1",
+            "2",
+            "3",
+            "G"
+          ]
+        }
+      ],
+      "nets": [
+        "/F11_XLR_N",
+        "/F11_XLR_P",
+        "CHASSIS"
+      ],
+      "labelSizePt": 18.92,
+      "continuedWires": 2,
+      "coverage": "complete",
+      "warnings": [],
+      "page": 11,
+      "number": 9,
+      "assemblyNotes": [],
+      "overviewPage": 10,
+      "sourceRectPt": [
+        101.7531,
+        410.45264,
+        199.42417,
+        529.15431
+      ],
+      "drawingRectPt": [
+        303.27763,
+        93.0,
+        816.72237,
+        717.0
+      ],
+      "sourceRect": {
+        "x": 35.895,
+        "y": 144.7975,
+        "width": 34.455,
+        "height": 41.875,
+        "units": "mm"
+      },
+      "unverifiedFootprints": [
+        "J5"
+      ],
+      "unassignedFootprints": [],
+      "findings": []
+    },
+    {
+      "frameId": "frame-25481ab3a455ad",
+      "id": "frame-25481ab3a455ad-detail-2",
+      "parentId": "frame-25481ab3a455ad",
+      "kind": "subview",
+      "title": "FLEX 11 / W02.25-30   /   J5 unit 2",
+      "sourceSheet": "Section_01",
+      "sourcePage": 2,
+      "geometryChecks": {
+        "protectedObjects": 9,
+        "visibleSymbols": 1,
+        "clippedObjects": 0,
+        "sourceEdgeObjects": 0,
+        "toleranceMm": 0.01
+      },
+      "references": [
+        "J5"
+      ],
+      "contextReferences": [],
+      "units": [
+        {
+          "reference": "J5",
+          "unit": 2,
+          "pads": [
+            "R",
+            "S",
+            "T"
+          ]
+        }
+      ],
+      "nets": [
+        "/F11_TRS_N",
+        "/F11_TRS_P",
+        "GND"
+      ],
+      "labelSizePt": 24.59,
+      "continuedWires": 3,
+      "coverage": "complete",
+      "warnings": [],
+      "page": 12,
+      "number": 10,
+      "assemblyNotes": [],
+      "overviewPage": 10,
+      "sourceRectPt": [
+        135.38732,
+        532.85355,
+        192.22392,
+        624.22194
+      ],
+      "drawingRectPt": [
+        365.91737,
+        93.0,
+        754.08263,
+        717.0
+      ],
+      "sourceRect": {
+        "x": 47.76,
+        "y": 187.9775,
+        "width": 20.05,
+        "height": 32.2325,
         "units": "mm"
       },
       "unverifiedFootprints": [
@@ -1632,12 +2142,12 @@
       "frameId": "frame-1b8b7f43b9683b",
       "id": "frame-1b8b7f43b9683b",
       "parentId": null,
-      "kind": "detail",
-      "title": "F12",
+      "kind": "overview",
+      "title": "FLEX 12 / W02.31-36",
       "sourceSheet": "Section_01",
       "sourcePage": 2,
       "geometryChecks": {
-        "protectedObjects": 38,
+        "protectedObjects": 44,
         "visibleSymbols": 2,
         "clippedObjects": 0,
         "sourceEdgeObjects": 0,
@@ -1676,30 +2186,171 @@
         "F12_XLR_P",
         "GND"
       ],
-      "labelSizePt": 8.83,
+      "labelSizePt": 7.55,
       "continuedWires": 0,
       "coverage": "complete",
       "warnings": [],
-      "page": 8,
-      "number": 7,
+      "page": 13,
+      "number": 11,
       "assemblyNotes": [],
+      "detailPages": [
+        14,
+        15
+      ],
       "sourceRectPt": [
-        526.2663,
-        209.46959,
-        715.7429,
-        463.75352
+        303.0728,
+        382.26523,
+        492.5545,
+        679.74263
       ],
       "drawingRectPt": [
-        327.51696,
+        361.26796,
         93.0,
-        792.48304,
+        758.73204,
         717.0
       ],
       "sourceRect": {
-        "x": 185.65368,
-        "y": 73.89368,
+        "x": 106.91368,
+        "y": 134.85368,
         "width": 66.84264,
-        "height": 89.70264,
+        "height": 104.94264,
+        "units": "mm"
+      },
+      "unverifiedFootprints": [
+        "J6"
+      ],
+      "unassignedFootprints": [],
+      "findings": []
+    },
+    {
+      "frameId": "frame-1b8b7f43b9683b",
+      "id": "frame-1b8b7f43b9683b-detail-1",
+      "parentId": "frame-1b8b7f43b9683b",
+      "kind": "subview",
+      "title": "FLEX 12 / W02.31-36   /   J6 unit 1",
+      "sourceSheet": "Section_01",
+      "sourcePage": 2,
+      "geometryChecks": {
+        "protectedObjects": 17,
+        "visibleSymbols": 1,
+        "clippedObjects": 0,
+        "sourceEdgeObjects": 0,
+        "toleranceMm": 0.01
+      },
+      "references": [
+        "J6"
+      ],
+      "contextReferences": [],
+      "units": [
+        {
+          "reference": "J6",
+          "unit": 1,
+          "pads": [
+            "1",
+            "2",
+            "3",
+            "G"
+          ]
+        }
+      ],
+      "nets": [
+        "/F12_XLR_N",
+        "/F12_XLR_P",
+        "CHASSIS"
+      ],
+      "labelSizePt": 18.92,
+      "continuedWires": 2,
+      "coverage": "complete",
+      "warnings": [],
+      "page": 14,
+      "number": 12,
+      "assemblyNotes": [],
+      "overviewPage": 13,
+      "sourceRectPt": [
+        303.36002,
+        410.45264,
+        401.03109,
+        529.15431
+      ],
+      "drawingRectPt": [
+        303.27763,
+        93.0,
+        816.72237,
+        717.0
+      ],
+      "sourceRect": {
+        "x": 107.015,
+        "y": 144.7975,
+        "width": 34.455,
+        "height": 41.875,
+        "units": "mm"
+      },
+      "unverifiedFootprints": [
+        "J6"
+      ],
+      "unassignedFootprints": [],
+      "findings": []
+    },
+    {
+      "frameId": "frame-1b8b7f43b9683b",
+      "id": "frame-1b8b7f43b9683b-detail-2",
+      "parentId": "frame-1b8b7f43b9683b",
+      "kind": "subview",
+      "title": "FLEX 12 / W02.31-36   /   J6 unit 2",
+      "sourceSheet": "Section_01",
+      "sourcePage": 2,
+      "geometryChecks": {
+        "protectedObjects": 9,
+        "visibleSymbols": 1,
+        "clippedObjects": 0,
+        "sourceEdgeObjects": 0,
+        "toleranceMm": 0.01
+      },
+      "references": [
+        "J6"
+      ],
+      "contextReferences": [],
+      "units": [
+        {
+          "reference": "J6",
+          "unit": 2,
+          "pads": [
+            "R",
+            "S",
+            "T"
+          ]
+        }
+      ],
+      "nets": [
+        "/F12_TRS_N",
+        "/F12_TRS_P",
+        "GND"
+      ],
+      "labelSizePt": 24.59,
+      "continuedWires": 3,
+      "coverage": "complete",
+      "warnings": [],
+      "page": 15,
+      "number": 13,
+      "assemblyNotes": [],
+      "overviewPage": 13,
+      "sourceRectPt": [
+        336.99424,
+        532.85355,
+        393.83084,
+        624.22194
+      ],
+      "drawingRectPt": [
+        365.91737,
+        93.0,
+        754.08263,
+        717.0
+      ],
+      "sourceRect": {
+        "x": 118.88,
+        "y": 187.9775,
+        "width": 20.05,
+        "height": 32.2325,
         "units": "mm"
       },
       "unverifiedFootprints": [
@@ -1713,7 +2364,7 @@
       "id": "frame-1bbe5ad1785e91",
       "parentId": null,
       "kind": "overview",
-      "title": "W02 / 40 contacts",
+      "title": "W02 / MAIN J102",
       "sourceSheet": "J8",
       "sourcePage": 3,
       "geometryChecks": {
@@ -1806,36 +2457,36 @@
         "MAIN_R_N",
         "MAIN_R_P"
       ],
-      "labelSizePt": 2.38,
+      "labelSizePt": 3.37,
       "continuedWires": 0,
       "coverage": "limited",
       "warnings": [],
       "limitedReferences": [
         "J8"
       ],
-      "page": 9,
-      "number": 8,
+      "page": 16,
+      "number": 14,
       "assemblyNotes": [],
       "detailPages": [
-        10
+        17
       ],
       "sourceRectPt": [
-        265.22116,
-        92.41678,
-        573.58505,
-        1037.95363
+        98.7341,
+        41.13101,
+        495.28629,
+        707.67453
       ],
       "drawingRectPt": [
-        458.24878,
+        374.37929,
         93.0,
-        661.75122,
+        745.62071,
         717.0
       ],
       "sourceRect": {
-        "x": 93.56344,
-        "y": 32.60344,
-        "width": 108.78312,
-        "height": 333.57312,
+        "x": 34.83,
+        "y": 14.51,
+        "width": 139.89,
+        "height": 235.14,
         "units": "mm"
       },
       "unverifiedFootprints": [
@@ -1849,7 +2500,7 @@
       "id": "frame-1bbe5ad1785e91-detail-1",
       "parentId": "frame-1bbe5ad1785e91",
       "kind": "subview",
-      "title": "W02 / 40 contacts   /   J8",
+      "title": "W02 / MAIN J102   /   J8",
       "sourceSheet": "J8",
       "sourcePage": 3,
       "geometryChecks": {
@@ -1942,33 +2593,33 @@
         "MAIN_R_N",
         "MAIN_R_P"
       ],
-      "labelSizePt": 3.81,
+      "labelSizePt": 5.08,
       "continuedWires": 40,
       "coverage": "limited",
       "warnings": [
-        "Estimated labels 3.81 pt, below 8 pt. Complete symbols retained."
+        "Estimated labels 5.08 pt, below 8 pt. Complete symbols retained."
       ],
-      "page": 10,
-      "number": 9,
+      "page": 17,
+      "number": 15,
       "assemblyNotes": [],
-      "overviewPage": 9,
+      "overviewPage": 16,
       "sourceRectPt": [
-        279.48396,
-        130.97846,
-        346.92068,
-        720.44886
+        113.8858,
+        80.58249,
+        181.32433,
+        522.47158
       ],
       "drawingRectPt": [
-        524.30651,
+        512.38438,
         93.0,
-        595.69349,
+        607.61562,
         717.0
       ],
       "sourceRect": {
-        "x": 98.595,
-        "y": 46.2075,
+        "x": 40.175,
+        "y": 28.4275,
         "width": 23.79,
-        "height": 207.9575,
+        "height": 155.8875,
         "units": "mm"
       },
       "unverifiedFootprints": [
@@ -1981,12 +2632,12 @@
       "frameId": "frame-4ab5ac17143fe8",
       "id": "frame-4ab5ac17143fe8",
       "parentId": null,
-      "kind": "detail",
-      "title": "F07",
+      "kind": "overview",
+      "title": "FLEX 07 / W02.1-6",
       "sourceSheet": "Section_03",
       "sourcePage": 4,
       "geometryChecks": {
-        "protectedObjects": 38,
+        "protectedObjects": 44,
         "visibleSymbols": 2,
         "clippedObjects": 0,
         "sourceEdgeObjects": 0,
@@ -2025,30 +2676,171 @@
         "F07_XLR_P",
         "GND"
       ],
-      "labelSizePt": 8.83,
+      "labelSizePt": 7.55,
       "continuedWires": 0,
       "coverage": "complete",
       "warnings": [],
-      "page": 11,
-      "number": 10,
+      "page": 18,
+      "number": 16,
       "assemblyNotes": [],
+      "detailPages": [
+        19,
+        20
+      ],
       "sourceRectPt": [
         123.06331,
-        141.06724,
+        119.4665,
         312.53991,
-        395.35117
+        416.95191
       ],
       "drawingRectPt": [
-        327.51696,
+        361.27866,
         93.0,
-        792.48304,
+        758.72134,
         717.0
       ],
       "sourceRect": {
         "x": 43.41368,
-        "y": 49.76368,
+        "y": 42.14368,
         "width": 66.84264,
-        "height": 89.70264,
+        "height": 104.94264,
+        "units": "mm"
+      },
+      "unverifiedFootprints": [
+        "J1"
+      ],
+      "unassignedFootprints": [],
+      "findings": []
+    },
+    {
+      "frameId": "frame-4ab5ac17143fe8",
+      "id": "frame-4ab5ac17143fe8-detail-1",
+      "parentId": "frame-4ab5ac17143fe8",
+      "kind": "subview",
+      "title": "FLEX 07 / W02.1-6   /   J1 unit 1",
+      "sourceSheet": "Section_03",
+      "sourcePage": 4,
+      "geometryChecks": {
+        "protectedObjects": 17,
+        "visibleSymbols": 1,
+        "clippedObjects": 0,
+        "sourceEdgeObjects": 0,
+        "toleranceMm": 0.01
+      },
+      "references": [
+        "J1"
+      ],
+      "contextReferences": [],
+      "units": [
+        {
+          "reference": "J1",
+          "unit": 1,
+          "pads": [
+            "1",
+            "2",
+            "3",
+            "G"
+          ]
+        }
+      ],
+      "nets": [
+        "/F07_XLR_N",
+        "/F07_XLR_P",
+        "CHASSIS"
+      ],
+      "labelSizePt": 18.92,
+      "continuedWires": 2,
+      "coverage": "complete",
+      "warnings": [],
+      "page": 19,
+      "number": 17,
+      "assemblyNotes": [],
+      "overviewPage": 18,
+      "sourceRectPt": [
+        123.35052,
+        147.65467,
+        221.01896,
+        266.35953
+      ],
+      "drawingRectPt": [
+        303.29145,
+        93.0,
+        816.70855,
+        717.0
+      ],
+      "sourceRect": {
+        "x": 43.515,
+        "y": 52.0875,
+        "width": 34.455,
+        "height": 41.875,
+        "units": "mm"
+      },
+      "unverifiedFootprints": [
+        "J1"
+      ],
+      "unassignedFootprints": [],
+      "findings": []
+    },
+    {
+      "frameId": "frame-4ab5ac17143fe8",
+      "id": "frame-4ab5ac17143fe8-detail-2",
+      "parentId": "frame-4ab5ac17143fe8",
+      "kind": "subview",
+      "title": "FLEX 07 / W02.1-6   /   J1 unit 2",
+      "sourceSheet": "Section_03",
+      "sourcePage": 4,
+      "geometryChecks": {
+        "protectedObjects": 9,
+        "visibleSymbols": 1,
+        "clippedObjects": 0,
+        "sourceEdgeObjects": 0,
+        "toleranceMm": 0.01
+      },
+      "references": [
+        "J1"
+      ],
+      "contextReferences": [],
+      "units": [
+        {
+          "reference": "J1",
+          "unit": 2,
+          "pads": [
+            "R",
+            "S",
+            "T"
+          ]
+        }
+      ],
+      "nets": [
+        "/F07_TRS_N",
+        "/F07_TRS_P",
+        "GND"
+      ],
+      "labelSizePt": 24.59,
+      "continuedWires": 3,
+      "coverage": "complete",
+      "warnings": [],
+      "page": 20,
+      "number": 18,
+      "assemblyNotes": [],
+      "overviewPage": 18,
+      "sourceRectPt": [
+        156.98384,
+        270.05887,
+        213.81891,
+        361.42973
+      ],
+      "drawingRectPt": [
+        365.92782,
+        93.0,
+        754.07218,
+        717.0
+      ],
+      "sourceRect": {
+        "x": 55.38,
+        "y": 95.2675,
+        "width": 20.05,
+        "height": 32.2325,
         "units": "mm"
       },
       "unverifiedFootprints": [
@@ -2061,12 +2853,12 @@
       "frameId": "frame-36da8361fc4d28",
       "id": "frame-36da8361fc4d28",
       "parentId": null,
-      "kind": "detail",
-      "title": "F08",
+      "kind": "overview",
+      "title": "FLEX 08 / W02.7-12",
       "sourceSheet": "Section_03",
       "sourcePage": 4,
       "geometryChecks": {
-        "protectedObjects": 38,
+        "protectedObjects": 44,
         "visibleSymbols": 2,
         "clippedObjects": 0,
         "sourceEdgeObjects": 0,
@@ -2105,30 +2897,171 @@
         "F08_XLR_P",
         "GND"
       ],
-      "labelSizePt": 8.83,
+      "labelSizePt": 7.55,
       "continuedWires": 0,
       "coverage": "complete",
       "warnings": [],
-      "page": 12,
-      "number": 11,
+      "page": 21,
+      "number": 19,
       "assemblyNotes": [],
+      "detailPages": [
+        22,
+        23
+      ],
       "sourceRectPt": [
         324.6648,
-        141.06724,
+        119.4665,
         514.14141,
-        395.35117
+        416.95191
       ],
       "drawingRectPt": [
-        327.51696,
+        361.27866,
         93.0,
-        792.48304,
+        758.72134,
         717.0
       ],
       "sourceRect": {
         "x": 114.53368,
-        "y": 49.76368,
+        "y": 42.14368,
         "width": 66.84264,
-        "height": 89.70264,
+        "height": 104.94264,
+        "units": "mm"
+      },
+      "unverifiedFootprints": [
+        "J2"
+      ],
+      "unassignedFootprints": [],
+      "findings": []
+    },
+    {
+      "frameId": "frame-36da8361fc4d28",
+      "id": "frame-36da8361fc4d28-detail-1",
+      "parentId": "frame-36da8361fc4d28",
+      "kind": "subview",
+      "title": "FLEX 08 / W02.7-12   /   J2 unit 1",
+      "sourceSheet": "Section_03",
+      "sourcePage": 4,
+      "geometryChecks": {
+        "protectedObjects": 17,
+        "visibleSymbols": 1,
+        "clippedObjects": 0,
+        "sourceEdgeObjects": 0,
+        "toleranceMm": 0.01
+      },
+      "references": [
+        "J2"
+      ],
+      "contextReferences": [],
+      "units": [
+        {
+          "reference": "J2",
+          "unit": 1,
+          "pads": [
+            "1",
+            "2",
+            "3",
+            "G"
+          ]
+        }
+      ],
+      "nets": [
+        "/F08_XLR_N",
+        "/F08_XLR_P",
+        "CHASSIS"
+      ],
+      "labelSizePt": 18.92,
+      "continuedWires": 2,
+      "coverage": "complete",
+      "warnings": [],
+      "page": 22,
+      "number": 20,
+      "assemblyNotes": [],
+      "overviewPage": 21,
+      "sourceRectPt": [
+        324.95201,
+        147.65467,
+        422.62045,
+        266.35953
+      ],
+      "drawingRectPt": [
+        303.29145,
+        93.0,
+        816.70855,
+        717.0
+      ],
+      "sourceRect": {
+        "x": 114.635,
+        "y": 52.0875,
+        "width": 34.455,
+        "height": 41.875,
+        "units": "mm"
+      },
+      "unverifiedFootprints": [
+        "J2"
+      ],
+      "unassignedFootprints": [],
+      "findings": []
+    },
+    {
+      "frameId": "frame-36da8361fc4d28",
+      "id": "frame-36da8361fc4d28-detail-2",
+      "parentId": "frame-36da8361fc4d28",
+      "kind": "subview",
+      "title": "FLEX 08 / W02.7-12   /   J2 unit 2",
+      "sourceSheet": "Section_03",
+      "sourcePage": 4,
+      "geometryChecks": {
+        "protectedObjects": 9,
+        "visibleSymbols": 1,
+        "clippedObjects": 0,
+        "sourceEdgeObjects": 0,
+        "toleranceMm": 0.01
+      },
+      "references": [
+        "J2"
+      ],
+      "contextReferences": [],
+      "units": [
+        {
+          "reference": "J2",
+          "unit": 2,
+          "pads": [
+            "R",
+            "S",
+            "T"
+          ]
+        }
+      ],
+      "nets": [
+        "/F08_TRS_N",
+        "/F08_TRS_P",
+        "GND"
+      ],
+      "labelSizePt": 24.59,
+      "continuedWires": 3,
+      "coverage": "complete",
+      "warnings": [],
+      "page": 23,
+      "number": 21,
+      "assemblyNotes": [],
+      "overviewPage": 21,
+      "sourceRectPt": [
+        358.58533,
+        270.05887,
+        415.4204,
+        361.42973
+      ],
+      "drawingRectPt": [
+        365.92782,
+        93.0,
+        754.07218,
+        717.0
+      ],
+      "sourceRect": {
+        "x": 126.5,
+        "y": 95.2675,
+        "width": 20.05,
+        "height": 32.2325,
         "units": "mm"
       },
       "unverifiedFootprints": [
@@ -2141,12 +3074,12 @@
       "frameId": "frame-ceaa3bb8fc57ee",
       "id": "frame-ceaa3bb8fc57ee",
       "parentId": null,
-      "kind": "detail",
-      "title": "F09",
+      "kind": "overview",
+      "title": "FLEX 09 / W02.13-18",
       "sourceSheet": "Section_03",
       "sourcePage": 4,
       "geometryChecks": {
-        "protectedObjects": 38,
+        "protectedObjects": 44,
         "visibleSymbols": 2,
         "clippedObjects": 0,
         "sourceEdgeObjects": 0,
@@ -2185,30 +3118,171 @@
         "F09_XLR_P",
         "GND"
       ],
-      "labelSizePt": 8.83,
+      "labelSizePt": 7.55,
       "continuedWires": 0,
       "coverage": "complete",
       "warnings": [],
-      "page": 13,
-      "number": 12,
+      "page": 24,
+      "number": 22,
       "assemblyNotes": [],
+      "detailPages": [
+        25,
+        26
+      ],
       "sourceRectPt": [
         526.2663,
-        141.06724,
+        119.4665,
         715.7429,
-        395.35117
+        416.95191
       ],
       "drawingRectPt": [
-        327.51696,
+        361.27866,
         93.0,
-        792.48304,
+        758.72134,
         717.0
       ],
       "sourceRect": {
         "x": 185.65368,
-        "y": 49.76368,
+        "y": 42.14368,
         "width": 66.84264,
-        "height": 89.70264,
+        "height": 104.94264,
+        "units": "mm"
+      },
+      "unverifiedFootprints": [
+        "J3"
+      ],
+      "unassignedFootprints": [],
+      "findings": []
+    },
+    {
+      "frameId": "frame-ceaa3bb8fc57ee",
+      "id": "frame-ceaa3bb8fc57ee-detail-1",
+      "parentId": "frame-ceaa3bb8fc57ee",
+      "kind": "subview",
+      "title": "FLEX 09 / W02.13-18   /   J3 unit 1",
+      "sourceSheet": "Section_03",
+      "sourcePage": 4,
+      "geometryChecks": {
+        "protectedObjects": 17,
+        "visibleSymbols": 1,
+        "clippedObjects": 0,
+        "sourceEdgeObjects": 0,
+        "toleranceMm": 0.01
+      },
+      "references": [
+        "J3"
+      ],
+      "contextReferences": [],
+      "units": [
+        {
+          "reference": "J3",
+          "unit": 1,
+          "pads": [
+            "1",
+            "2",
+            "3",
+            "G"
+          ]
+        }
+      ],
+      "nets": [
+        "/F09_XLR_N",
+        "/F09_XLR_P",
+        "CHASSIS"
+      ],
+      "labelSizePt": 18.92,
+      "continuedWires": 2,
+      "coverage": "complete",
+      "warnings": [],
+      "page": 25,
+      "number": 23,
+      "assemblyNotes": [],
+      "overviewPage": 24,
+      "sourceRectPt": [
+        526.5535,
+        147.65467,
+        624.22194,
+        266.35953
+      ],
+      "drawingRectPt": [
+        303.29145,
+        93.0,
+        816.70855,
+        717.0
+      ],
+      "sourceRect": {
+        "x": 185.755,
+        "y": 52.0875,
+        "width": 34.455,
+        "height": 41.875,
+        "units": "mm"
+      },
+      "unverifiedFootprints": [
+        "J3"
+      ],
+      "unassignedFootprints": [],
+      "findings": []
+    },
+    {
+      "frameId": "frame-ceaa3bb8fc57ee",
+      "id": "frame-ceaa3bb8fc57ee-detail-2",
+      "parentId": "frame-ceaa3bb8fc57ee",
+      "kind": "subview",
+      "title": "FLEX 09 / W02.13-18   /   J3 unit 2",
+      "sourceSheet": "Section_03",
+      "sourcePage": 4,
+      "geometryChecks": {
+        "protectedObjects": 9,
+        "visibleSymbols": 1,
+        "clippedObjects": 0,
+        "sourceEdgeObjects": 0,
+        "toleranceMm": 0.01
+      },
+      "references": [
+        "J3"
+      ],
+      "contextReferences": [],
+      "units": [
+        {
+          "reference": "J3",
+          "unit": 2,
+          "pads": [
+            "R",
+            "S",
+            "T"
+          ]
+        }
+      ],
+      "nets": [
+        "/F09_TRS_N",
+        "/F09_TRS_P",
+        "GND"
+      ],
+      "labelSizePt": 24.59,
+      "continuedWires": 3,
+      "coverage": "complete",
+      "warnings": [],
+      "page": 26,
+      "number": 24,
+      "assemblyNotes": [],
+      "overviewPage": 24,
+      "sourceRectPt": [
+        560.18682,
+        270.05887,
+        617.02189,
+        361.42973
+      ],
+      "drawingRectPt": [
+        365.92782,
+        93.0,
+        754.07218,
+        717.0
+      ],
+      "sourceRect": {
+        "x": 197.62,
+        "y": 95.2675,
+        "width": 20.05,
+        "height": 32.2325,
         "units": "mm"
       },
       "unverifiedFootprints": [

@@ -4,7 +4,7 @@ const pageHead = (title, text, actions = "") =>
   `<div class="page-head"><div><h1>${title}</h1><p>${text}</p></div><div class="row">${actions}</div></div>`;
 function patch() {
   const c = box().channels[ui.patch];
-  return `<div class="page">${pageHead("FLEX patch", "Each socket can carry one input or one balanced line send.", `<select id="preset" aria-label="Patch preset"><option value="">Quick layout…</option>${[8, 6, 12, 0].map((i) => `<option value="${i}">${i} in / ${12 - i} out</option>`).join("")}</select>`)}
+  return `<div class="page">${pageHead("FLEX patch", "Choose an input or an AUX send. Headphone mode is a local preview.", `<select id="preset" aria-label="Patch preset"><option value="">Quick layout…</option>${[8, 6, 12, 0].map((i) => `<option value="${i}">${i} in / ${12 - i} out</option>`).join("")}</select>`)}
  <div class="panel sockets">
  <div class="row"><strong>${unitName(ui.unit)}</strong><span class="count">${ins(box()).length} inputs</span><span class="count orange">${outs(box()).length} outputs</span><div class="spacer"></div><span class="muted">FLEX 01–12</span></div>
  <div class="ports">${box()
@@ -12,12 +12,12 @@ function patch() {
      (
        p,
      ) => `<button class="socket ${p.role}" data-op="socket" data-val="${p.i}" ${pressed(ui.patch === p.i)}>
- <span>${num(p.i)} · ${p.role === "input" ? "IN" : "OUT"}${p.phantom ? " · 48V" : ""}</span>
+ <span>${num(p.i)} · ${p.role === "input" ? "IN" : phoneMix(p) ? "PHONES" : "OUT"}${p.phantom ? " · 48V" : ""}</span>
  <img width="64" height="64" alt="" src="./assets/icons/combo.svg"><b>${esc(p.role === "input" ? p.name : p.auxName)}</b></button>`,
    )
    .join("")}</div>
  <div class="fixed row"><img width="32" height="32" alt="" src="./assets/icons/main.svg">Main L <img width="32" height="32" alt="" src="./assets/icons/main.svg">Main R <span class="spacer"></span><span class="paStatus">${state.count > 1 ? (state.mainUnit === ui.unit ? "Selected PA pair" : "PA output off") : ""}</span> ${icon("phones")} PHONES · Main L/R <span class="muted">6.35 mm</span></div></div>
- <div class="panel patchEdit"><div><h2>FLEX ${num(c.i)}</h2><p>${c.role === "input" ? esc(c.source) : "Balanced line out"} · XLR / 6.35 mm</p></div>
+ <div class="panel patchEdit"><div><h2>FLEX ${num(c.i)}</h2><p>${c.role === "input" ? esc(c.source) : phoneMix(c) ? "Mono headphones · TRS preview" : "Balanced line · XLR / TRS"}</p></div>
  ${choices(
    "role",
    [
@@ -27,6 +27,7 @@ function patch() {
    c.role,
  )}
  <label class="field">Label<input maxlength="18" id="portName" value="${esc(c.role === "input" ? c.name : c.auxName)}"></label>
+ ${c.role === "output" ? auxModeButton(c) : ""}
  <button class="primary" data-op="openPort">${c.role === "input" ? "Input controls" : "Mix sends"} ${icon("next", 14)}</button></div>
  <p class="hint">Changing direction clears phantom, disconnects affected routes and mutes the new path. This preview has no electrical control.</p></div>`;
 }
@@ -43,6 +44,7 @@ function applyPatch(changes) {
         deck.output = "main";
         for (const [i, role] of ports) {
           const c = box().channels[i];
+          phoneMixes.delete(c.id);
           Object.assign(c, {
             role,
             phantom: false,
@@ -167,5 +169,8 @@ function systemPage() {
  <div class="panel"><h2>Computer audio</h2><div class="row between">NETWORK <button data-op="network" ${pressed(state.network)} ${profile && !profile.network ? "disabled" : ""}>${state.network ? "On" : "Off"}</button></div><p>${state.network ? count * 12 + " capture + playback slots via " + unitName(state.pc) : "No network session"}</p>
  <div class="row between">USB audio <button data-op="usb" ${pressed(state.usb)} ${(!state.network && count > 1) || (profile && !profile.usb) ? "disabled" : ""}>${state.usb ? "On" : "Off"}</button></div>
  <p>${state.usb ? "12 local slots on " + unitName(state.pc) : "No USB session"}. USB stays local to the serving mixer. PHONES always follows Main L/R.</p></div></div>
+ <div class="panel details"><h2>Power · design preview</h2>
+ <p><b>One feed per mixer.</b> On a desk, use the lower IEC inlet. In a rack, the upper TRUE1 IN and OUT would carry power from either end. Leave IEC empty. The rocker controls this mixer only. OUT can stay live.</p>
+ <p>USB audio is separate from power. PC-powered operation and phone charging are unavailable on C1. Linked mixers each need local AC. Keep the prototype unpowered.</p></div>
  <div class="panel details"><h2>Review scope</h2><p>Simulated meters and routing. Channel settings are editable. Hardware I/O, audio streaming, measured gain reduction, physical protection and synchronized recall still need integration.</p><p>Main L/R processing and EQ spectrum are previews. The optional mic is on this browser only. LINK currently carries raw sources. A single processed mix across all boxes needs additional FPGA work. Hardware spectrum transport, additional effects and virtual soundcard drivers are pending.</p></div></div>`;
 }

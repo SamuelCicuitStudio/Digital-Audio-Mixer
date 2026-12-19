@@ -1,0 +1,12 @@
+(footprint "MountingHole_3.3mm_M3"
+  (version 20241229)
+  (generator "TraceForge")
+  (layer "F.Cu")
+  (descr "C1 NPTH, maximum envelope 6.6 mm")
+  (attr exclude_from_pos_files exclude_from_bom board_only)
+  (property "Reference" "REF**" (at 0 -4.3 0) (layer "F.SilkS")  (effects (font (size 0.9 0.9) (thickness 0.14))))
+  (property "Value" "MountingHole_3.3mm_M3" (at 0 4.3 0) (layer "F.Fab") (hide yes) (effects (font (size 0.9 0.9) (thickness 0.14))))
+  (fp_rect (start -1.65 -1.65) (end 1.65 1.65) (stroke (width 0.1) (type default)) (fill none) (layer "F.Fab"))
+  (fp_rect (start -3.3 -3.3) (end 3.3 3.3) (stroke (width 0.05) (type default)) (fill none) (layer "F.CrtYd"))
+  (pad "" np_thru_hole circle (at 0 0) (size 3.3 3.3) (drill 3.3) (layers "*.Cu" "*.Mask"))
+)

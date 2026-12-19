@@ -50,12 +50,12 @@
         "manifest": "review-manifest.json",
         "report": "publication-report.json",
         "sourcePDF": "../handoff/BETTY-TOP.pdf",
-        "pages": 14,
-        "views": 12,
+        "pages": 27,
+        "views": 24,
         "components": 8,
         "warnings": 1,
-        "links": 77,
-        "seconds": 1.575
+        "links": 159,
+        "seconds": 2.039
       },
       "unconfirmedCapacitors": 0
     },
@@ -106,12 +106,12 @@
         "manifest": "review-manifest.json",
         "report": "publication-report.json",
         "sourcePDF": "../handoff/BETTY-BOT.pdf",
-        "pages": 14,
-        "views": 12,
+        "pages": 27,
+        "views": 24,
         "components": 8,
         "warnings": 1,
-        "links": 77,
-        "seconds": 1.369
+        "links": 159,
+        "seconds": 1.727
       },
       "unconfirmedCapacitors": 0
     },
@@ -139,9 +139,9 @@
         ],
         "report": "erc.json"
       },
-      "sourcePinsChecked": 9,
+      "sourcePinsChecked": 10,
       "missingPartFacts": 0,
-      "electricalSHA256": "74c09abfa4e1e08f9eb4801b742d7be597e466d161c10e684c9775ab2443c8b2",
+      "electricalSHA256": "1349906b11f4832e252a5dd0f6c4a2963fe6207f799788d8de1197d217283ad3",
       "publication": {
         "status": "verified",
         "engineeringStatus": "pending",
@@ -155,8 +155,8 @@
         "views": 2,
         "components": 2,
         "warnings": 0,
-        "links": 19,
-        "seconds": 0.41
+        "links": 22,
+        "seconds": 0.673
       },
       "unconfirmedCapacitors": 0
     },
@@ -186,7 +186,7 @@
       },
       "sourcePinsChecked": 43,
       "missingPartFacts": 0,
-      "electricalSHA256": "c6d9a400d41beaf227a95f81f4f3c31ddf46c5ea70ddad1fe0186171ca096371",
+      "electricalSHA256": "a3dab62bac8a59d7a03aee316aac555eb558c3bc06f46e0fd38d36047a30dca6",
       "publication": {
         "status": "warning",
         "engineeringStatus": "pending",
@@ -201,32 +201,21 @@
         "components": 4,
         "warnings": 1,
         "links": 55,
-        "seconds": 0.729
+        "seconds": 0.747
       },
       "unconfirmedCapacitors": 0
     },
     "NET": {
       "project": "BETTY-NET.kicad_pro",
       "components": 2,
-      "pages": 3,
+      "pages": 1,
       "structure": {
         "status": "pass",
-        "overviews": 1,
-        "overview": {
-          "file": "BETTY-NET.kicad_sch",
-          "depth": 0,
-          "pins": 18,
-          "visiblePins": 18,
-          "noConnects": 0,
-          "illustratedPins": 0,
-          "linkedCards": 2,
-          "children": 2,
-          "busSegments": 1,
-          "wireSegments": 18
-        },
+        "overviews": 0,
+        "overview": null,
         "issues": {}
       },
-      "status": "review",
+      "status": "verified",
       "drawing": "verified",
       "erc": {
         "errors": 0,
@@ -241,8 +230,8 @@
         "report": "erc.json"
       },
       "sourcePinsChecked": 18,
-      "missingPartFacts": 1,
-      "electricalSHA256": "b030e51e6fdfd1824df07eefa92c5fa0e699121cee63d92b3938b15d2b508ede",
+      "missingPartFacts": 0,
+      "electricalSHA256": "30a541c63e60b567687f0fd91bcf91d530869e6dec00af53c5db5122a909d8b8",
       "publication": {
         "status": "verified",
         "engineeringStatus": "pending",
@@ -252,37 +241,36 @@
         "manifest": "review-manifest.json",
         "report": "publication-report.json",
         "sourcePDF": "../handoff/BETTY-NET.pdf",
-        "pages": 5,
-        "views": 3,
+        "pages": 4,
+        "views": 2,
         "components": 2,
         "warnings": 0,
-        "links": 39,
-        "seconds": 0.466
+        "links": 34,
+        "seconds": 0.408
       },
       "unconfirmedCapacitors": 0
     },
     "MAIN": {
       "project": "BETTY-MAIN.kicad_pro",
-      "components": 1003,
-      "pages": 52,
+      "components": 1168,
+      "pages": 71,
       "structure": {
         "status": "review",
         "overviews": 7,
         "overview": {
           "file": "BETTY-MAIN.kicad_sch",
           "depth": 0,
-          "pins": 180,
-          "visiblePins": 180,
+          "pins": 206,
+          "visiblePins": 206,
           "noConnects": 0,
           "illustratedPins": 0,
           "linkedCards": 6,
           "children": 6,
-          "busSegments": 1,
-          "wireSegments": 180
+          "busSegments": 3,
+          "wireSegments": 206
         },
         "issues": {
-          "missing_design_note": 1,
-          "isolated_card": 6
+          "flat_catalog": 2
         }
       },
       "status": "review",
@@ -300,8 +288,8 @@
         "report": "erc.json"
       },
       "sourcePinsChecked": null,
-      "missingPartFacts": 47,
-      "electricalSHA256": "5055aff276e4165d81c8047acf8e39b2380eb2bea88bfe4046379d8b14c59d00",
+      "missingPartFacts": 10,
+      "electricalSHA256": "d7302d0b7fde28ee442a9d8607167070bc45756343d4ba577931a0837ac933b3",
       "publication": {
         "status": "warning",
         "engineeringStatus": "warning",
@@ -311,12 +299,12 @@
         "manifest": "review-manifest.json",
         "report": "publication-report.json",
         "sourcePDF": "../handoff/BETTY-MAIN.pdf",
-        "pages": 411,
-        "views": 369,
-        "components": 1003,
-        "warnings": 107,
-        "links": 3326,
-        "seconds": 67.845
+        "pages": 421,
+        "views": 375,
+        "components": 1168,
+        "warnings": 95,
+        "links": 3611,
+        "seconds": 82.852
       },
       "unconfirmedCapacitors": 0
     }

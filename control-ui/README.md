@@ -8,6 +8,19 @@ Open [index.html](index.html) from a local copy of this folder. Keep its subfold
 
 [Mixer](assets/previews/mixer.png) · [Linked phone view](assets/previews/linked-phone.png) · [Player](#play-a-track) · [Boards](#find-boards) · [Scenes](#save-a-linked-show)
 
+## Preview a headphone mix
+
+1. Open **Routing → AUX mixes**, select FLEX 09 and tap **Line**. Alternatively, select an output in **Patch** and open its mode button.
+2. Choose **Headphones · mono in both ears**. Apply the preview. The output starts muted at −60 dB. Reopen **Phones** to set its listening trim and ceiling, then unmute that AUX separately. Raising the ceiling mutes the AUX.
+3. Select another send. Each physical socket keeps its own level across AUX selections. The AUX master still controls the mix. The front PHONES jack still follows stereo Main. **Patch → 0 in / 12 out** gives twelve mono sends and leaves no local FLEX inputs.
+4. For a local file check, select that output in Player. It sums left and right equally and feeds the same mono signal to both browser channels. Its listening trim uses the [FPGA study](../fpga/experiments/aux_phones/README.md) gain format. The browser does not model analog power, acoustic level, the hardware ramp or the digital clipper.
+
+[![FLEX 09 listening controls](assets/previews/aux-headphones.png)](index.html)
+
+**Preview only.** C1 requires an external amp on FLEX. The app never sends headphone mode, trim, ceiling or a phantom command to the hardware. Recall, group reconfiguration and choosing a gateway receiver clear headphone settings. Reassigning a socket clears its own settings. The preview is unavailable in a gateway group or with a receiver selected.
+
+The [power study](../docs/research/POWER.md#local-power-and-service) explains the two rear inlets and local rocker. The System USB control represents audio only. It cannot select mains, power BETTY over USB or charge a phone.
+
 ## Mix a show
 
 1. **Patch** selects the twelve FLEX roles on the chosen Betty. FLEX 01–08 start as inputs and 09–12 as AUX outputs. Pick a layout or change one socket. Name the port here or tap the header in its channel editor. Direction changes mute the new path and clear affected sends.

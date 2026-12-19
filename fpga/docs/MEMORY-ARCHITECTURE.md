@@ -2,6 +2,24 @@
 
 [Resource limits](FPGA-RESOURCE-BUDGET.md) · [Fabric](AUDIO-FABRIC.md) · [Hardware gates](HARDWARE-REQUIREMENTS.md)
 
+## C1 external memory on MAIN
+
+U6 is the [Infineon S27KS0642GABHI020](https://www.infineon.com/part/S27KS0642GABHI020), a 64 Mbit, 8 MiB volatile HyperRAM. The [Fabric sheet](../../hardware/studio/MAIN/Fabric_Detail.kicad_sch) connects it directly to U1 in bank 34. The physical pin map allocates 101 of 285 user positions, leaving 184 held including E22. The [board contract](../contracts/physical-pins.csv) is separate from the earlier 187-port FPGA implementation study. No released bitstream uses U6. The dry mixer stays in on-chip memory.
+
+| Function | FPGA balls in bit order | U6 balls in bit order | Proposed direction at U1 |
+| --- | --- | --- | --- |
+| RAM_DQ0…7 | T1, U1, U2, V2, W1, Y1, W2, Y2 | D3, D2, C4, D4, D5, E3, E2, E1 | Bidirectional DDR |
+| RAM_RWDS | R3, T0 DQS_P | C3 | Read strobe, latency indication and write mask |
+| RAM_CK | T3 | B2 | Forwarded clock |
+| RAM_CS_N | U3 | A3 | Active-low transaction select |
+| RAM_RESET_N | AA1 | A4 | Active-low reset |
+
+Use 1.8 V on VCC, both VCCQ balls and bank 34. C589, C590 and C591 are 100 nF proposals for B4, D1 and E4. C592 adds 1 µF at B4. With single-ended CK, B1 (CK#) is tied to VSSQ. Leave A2, A5, B5, C2 and C5 open. See [Infineon pin definitions, note 2 and figure 34](https://www.mouser.com/datasheet/2/196/CYPR_S_A0011114918_1-3004828.pdf#page=44). R287/R288 pull CS# and RESET# high, and R289 pulls CK low. Check the FPGA configuration pulls and post-configuration unused-pin policy before fitting U6. The inactive state must keep CS# high, CK low and DQ/RWDS released. Leave U6 unpopulated in a prototype that cannot guarantee these conditions.
+
+**Capacity example.** With 32-bit samples at 48 kHz, the raw maximum is 21.85 s for stereo or 3.64 s for 12 channels. Buffers, metadata and headroom reduce those times. Reserve the space for optional delays, effect history, capture windows or diagnostics. Contents disappear on power loss. The 64–256 MiB workloads later in this document remain sizing studies.
+
+**Controller work remaining.** Create a dedicated source-synchronous HyperBus interface. Check the proposed clock and strobe resources, I/O standard, bank and return placement before routing. Select an achievable clock from board flight times and I/O timing. The part speed grade is not a sign-off frequency. Constrain forwarded CK, bidirectional DQ and RWDS separately, including read capture centring, write setup/hold and output enable turnaround. Cross into the audio domain using bounded request and completion FIFOs. Verify reset, identification, latency changes, refresh, burst limits, masks, address walking and timeout recovery before enabling optional clients. No external stall may delay the dry path.
+
 ## First sizing exercise
 
 Size BRAM by depth, ports and clock domains after calculating raw bytes. These examples use one 32-bit word per sample and provide lower bounds.

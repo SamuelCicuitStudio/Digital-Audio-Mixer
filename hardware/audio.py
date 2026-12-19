@@ -71,7 +71,7 @@ def audio(b, ic, ti, section, s, channels=12):
         sel = [f + x for x in ("X", "T", "RX", "TX")]
         request = [n + "_REQ" for n in sel]
         faults = row + "FAULT_N"
-        switches(mux, f[:3] + " contacts", f + "XLR", f + "TRS", f + "A", f + "A", *sel[:2], faults)
+        switches(mux, f[:3] + " contacts", f + "ISO", f + "TRS", f + "A", f + "A", *sel[:2], faults)
         switches(mode, f[:3] + " direction", f + "A", f + "A", f + "MIC", f + "DRIVE", *sel[2:], faults)
         oe = "AFE_DISABLE"
         ic(

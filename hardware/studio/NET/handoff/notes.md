@@ -1,9 +1,13 @@
 # Schematic notes
 
-## W05 / 9 contacts  /  Sheet 2
+## NETWORK / etherCON  /  Sheet 1
 
-**PCB**  J2  /  W05  Lift vertically before sliding out the front assembly.  /  see C1 mechanical schedule
+**PCB**  J1  /  Check flange bond.
 
-## NETWORK  /  Sheet 3
+J1  /  Pin SH represents G.
 
-**PCB**  J1  /  Check G contact and flange. No assumed chassis bond.  /  see C1 mechanical schedule
+## W05 / MAIN J105  /  Sheet 1
+
+**PCB**  J2  /  Preserve all four pairs.
+
+J2  /  1-2, 3-6, 4-5, 7-8.

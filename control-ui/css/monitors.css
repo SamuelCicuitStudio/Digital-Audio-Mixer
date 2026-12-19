@@ -1,4 +1,47 @@
 /* SPDX-License-Identifier: MIT */
+.monitorRow .auxMode {
+  min-width: 64px;
+  flex-direction: column;
+  gap: 2px;
+  padding: 3px 7px;
+  font: 12px var(--mono);
+}
+.auxMode[aria-pressed="true"] {
+  border-color: var(--aux, #6ae2cd);
+  color: var(--aux, #6ae2cd);
+}
+.auxSetup {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+.auxSetup .field {
+  display: block;
+  margin-bottom: 6px;
+}
+.auxSetup .field :is(select, input) {
+  display: block;
+  margin-top: 6px;
+  width: 100%;
+}
+.auxSetup output {
+  float: right;
+  font: 13px var(--mono);
+  color: #6ae2cd;
+}
+.auxSetup p {
+  margin: 0;
+}
+.auxSetup input:disabled {
+  opacity: 0.55;
+}
+@media (max-width: 660px) {
+  .monitorRow .auxMode {
+    max-width: 68px;
+    font-size: 10px;
+    white-space: normal;
+  }
+}
 .monitors .console {
   gap: 12px;
 }

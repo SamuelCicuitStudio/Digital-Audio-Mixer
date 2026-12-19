@@ -1,0 +1,667 @@
+# SPDX-License-Identifier: MIT
+"""BETTY detail sheets constructed with TraceForge Studio's functional renderer."""
+from collections import defaultdict
+from pathlib import Path
+import hashlib
+
+
+BASE = Path(__file__).resolve().parent
+PAGES = {"Control_1":"U2", "Control_2":"U5", "Inhibit_1":"U70", "Headphones_2":"U242"}
+PAGES["Phantom"] = "U81"
+PAGES.update({f"Feed{i:02}":f"U{106+10*i}" for i in range(1,13)})
+
+
+def organize(tree):
+    # The original inventory remains the electrical contract. Repartition
+    # the explicit Studio block graph only, preserving all off-page endpoints.
+    index = {b["id"]: b for b in tree["blocks"]}
+    for page in tree["sheets"]:
+        owner = PAGES.get(page["id"])
+        if not owner:
+            continue
+        block = index[owner]
+        members = [b for b in page["blocks"] if b != owner]
+        target = block["model"]
+        block.update(renderer="circuit",title=page["title"])
+        for name in members:
+            other = index[name]["model"]
+            target["devices"].extend(other.get("devices", ()))
+            target["components"].extend(other.get("components", ()))
+            for key in ("power_nets","ground_nets","signal_nets"):
+                target[key] = sorted(set(target[key]) | set(other[key]))
+        for net,ends in list(tree["links"].items()):
+            for member in members:
+                if member in ends:
+                    role = ends.pop(member)
+                    assert ends.setdefault(owner,role) == role
+            if set(ends)=={owner}:
+                del tree["links"][net]
+        tree["blocks"] = [b for b in tree["blocks"] if b["id"] not in members]
+        for group in tree["policy"]["domains"].values():
+            group[:] = [b for b in group if b not in members]
+        page["blocks"] = [owner]
+    for note in tree["annotations"]:
+        if note.get("ref")=="U72":
+            note["text"]="Review rail sequencing, watchdog latch and mute timing before release."
+
+
+class Circuit:
+    def __init__(self, model, work):
+        from studio import functional
+        self.model, self.work = model, work
+        self.project, self.b, self.missing = functional.begin(model,work)
+        self.pins = self.project.pins
+        self.parts = {p["ref"]:p for p in model["components"]}
+        self.units = defaultdict(list)
+
+    def wire(self,*points):
+        for a,b in zip(points,points[1:]):
+            if a!=b:
+                self.b.wire(*a,*b)
+
+    def dot(self,x,y):
+        from studio import connections
+        from studio.folio import mm
+        connections.tap(self.b.items,(mm(x),mm(y)),self.project.name)
+
+    def port(self,x,y,net,side,span=13):
+        self.b.wire(x,y,x+span*side,y)
+        self.b.label(x+span*side,y,net,-side)
+
+    def unit(self,ref,x,y,half,height,caption=None):
+        from studio.folio import pt
+        shapes, pads = [], []
+        shapes.append(f"(rectangle(start {pt(-half,0)})(end {pt(half,-height)})(stroke(width 0.254)(type default))(fill(type background)))")
+        self.units[ref].append((x,y,half,height,shapes,pads))
+        if caption:
+            self.b.note(x-half,y-8,caption,1.45)
+
+        def edge(numbers,side,row):
+            ns = str(numbers).split() if not isinstance(numbers,list) else numbers
+            ns = list(map(str,ns))
+            net, = {self.pins[ref][n][1] for n in ns}
+            pads.extend(ns)
+            start = self.b.edge(ref,(ns,net,None,None,None),side,x+side*(half+4),row,shapes,
+                                center=x,mid=y,length=4)
+            if net:
+                for i in range(1,len(ns)-1):
+                    self.dot(start,row+i*3)
+            return start,net
+        return edge
+
+    def vertical(self,ref,net,x,y,d=1,side=1,run=4):
+        self.b.wire(x,y,x,y+d*run)
+        rail,u,v = self.b.two(ref,net,x,y+d*run,0,d,text_side=side)
+        self.b.wire(u,v,u,v+2*d)
+        self.b.power(u,v+2*d,rail)
+
+    def rail(self,x,y,net,side):
+        d = 1 if net in self.project.ground else -1
+        t = x+side*5
+        self.wire((x,y),(t,y),(t,y+d*2))
+        self.b.power(t,y+d*2,net)
+        return t
+
+    def decouple(self,x,y,net,side,caps,pitch=10):
+        t = self.rail(x,y,net,side)
+        for cap in caps:
+            self.dot(t,y)
+            self.b.wire(t,y,t+side*pitch,y)
+            t += side*pitch
+            self.vertical(cap,net,t,y,side=side)
+            target = self.parts[cap]["fields"].get("Bypass target") or self.parts[cap]["fields"].get("Reference target")
+            if target:
+                self.b.note(t-2,y-1,target)
+
+    def header(self,ref,x,y,right=True,fy=-14):
+        from studio import connectors
+        from studio.native import node
+        from sexpdata import Symbol
+        device, = [d for d in self.model["devices"] if d["reference"]==ref]
+        library=connectors.definition(device["symbol"])
+        geometry, = connectors.contacts(library,device).values()
+        ident="Studio_Connector:"+device["symbol"].split(":")[1]
+        self.project.rename(library,ident)
+        self.project.lib[ident]=library
+        self.b.stamp(ref,ident,x,y,list(self.pins[ref]),fy=fy)
+        if right:
+            self.b.items[-1].insert(3,node("mirror",Symbol("y")))
+        return {int(n):(x-u if right else x+u,y+v) for (u,v,_),(n,) in geometry.items()}
+
+    def finish(self):
+        from studio import functional
+        for ref,units in self.units.items():
+            ident = "Studio_BETTY:"+self.project.parts[ref]["Value"]+"_"+ref
+            for n,(_,_,_,_,shapes,_) in enumerate(units,1):
+                self.project.unit(ident,ref,n,"".join(shapes))
+            for n,(x,y,half,height,_,pads) in enumerate(units,1):
+                self.b.stamp(ref,ident,x,y,pads,unit=n,fy=-10 if ref=="U243" and n<3 else -5)
+                self.b.limit(x-half,y,2*half,height)
+        return functional.finish(self.model,self.work,self.b,self.missing)
+
+
+def supervisor(c):
+    from studio.reading import natural
+    names, nets, targets = defaultdict(list),defaultdict(list),defaultdict(list)
+    for ball,(name,net) in c.pins["U2"].items():
+        names[name].append(ball)
+        nets[net].append(ball)
+    for ref,part in c.parts.items():
+        pin = part["fields"].get("Bypass target") or part["fields"].get("Reference target")
+        if pin:
+            targets[pin.split(".")[1]].append(ref)
+    # Keep the ports on the outside. The supply units occupy the space
+    # between them, leaving a dedicated row for each group of BGA balls.
+    def io(x,y,side,title,signals):
+        groups = [nets[net] for net in signals.split()]
+        assert all(groups)
+        depth = sum(4+3*(len(g)-1) for g in groups)
+        edge = c.unit("U2",x,y,7,depth+1,title)
+        row = y+4
+        for balls in groups:
+            start,net = edge(balls,side,row)
+            c.port(start,row,net,side,12)
+            row += 4+3*(len(balls)-1)
+    io(0,10,-1,"Analog control","AFE_SCK AFE_MOSI AFE_MISO AFE_L_CS_N AFE_R_CS_N AFE_L_FAULT_N AFE_R_FAULT_N")
+    io(0,52,-1,"Converter SPI","MCU_CODEC_SCK MCU_CODEC_MOSI MCU_CODEC_MISO MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_DAC0_CS_N MCU_DAC1_CS_N")
+    io(0,94,-1,"USB and SAI","USB_DP USB_DM MCU_USB_BCLK MCU_USB_FS MCU_USB_REC0 MCU_USB_REC1 MCU_USB_PLAY0 MCU_USB_PLAY1")
+    io(112,10,1,"Supervisor","MCU_SUP_SCK MCU_SUP_MOSI MCU_SUP_MISO MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_CTRL_READY MCU_HOST_ALIVE MCU_WDI")
+    io(112,56,1,"SDIO and RF","SD_CK SD_CMD SD_D0 SD_D1 SD_D2 SD_D3 RADIO_EN")
+    io(112,98,1,"USB PD and debug","PD_SCL PD_SDA LEVEL_ADC SWCLK SWDIO MCU_NRST")
+    edge = c.unit("U2",26,10,7,124,"Core and peripheral supplies")
+    for i,balls in enumerate([names["VDD"][:5], names["VDD"][5:],names["VDDLDO"],
+                              names["VDDXSPI1"]+names["VDDXSPI2"],
+                              names["VDD50USB"]+names["VDD33USB"],
+                              names["VDDSMPS"]+names["VBAT"]]):
+        y = 15+21*i
+        start,net = edge(balls,1,y)
+        parts = [p for n in balls for p in targets[n]]
+        c.decouple(start,y,net,1,parts,9)
+    c.b.note(64,125,"Ball tags mark proposed bypass sites.")
+    c.b.note(64,129,"Review SMPS straps and return paths.")
+    analog = c.unit("U2",117,150,7,18,"Analog reference")
+    start,net = analog("J6 K5",-1,154)
+    c.decouple(start,154,net,-1,["C551","C553","C554","C555","C552"],9)
+    regulator = c.unit("U2",-10,150,7,19,"Internal regulator")
+    start,net = regulator("L7 K11 F11 E6 D8",1,154)
+    assert net == "VCAP"
+    c.b.label(start+2,154,net,1)
+    for x,ref in [(16,"C472"),(26,"C473"),(36,"C474")]:
+        c.b.wire(start,154,x,154)
+        c.vertical(ref,net,x,154)
+        if x!=36:
+            c.dot(x,154)
+        start=x
+    c.b.note(1,173,"Shared VCAP bank. Confirm the DVDD connection and capacitor count.")
+    grounded = sorted(nets["GND"],key=lambda n:(c.pins["U2"][n][0]!="VSS",natural(n)))
+    assert len(grounded)==40
+    edge = c.unit("U2",55,184,10,63,"Return and boot")
+    for side,group in [(-1,grounded[:20]),(1,grounded[20:])]:
+        start,net=edge(group,side,187)
+        c.rail(start,187,net,side)
+    unused = sorted(nets[None],key=natural)
+    assert len(unused)==109
+    for i,balls in enumerate([unused[:55],unused[55:]]):
+        edge=c.unit("U2",i*110,184,14,63,"Unused / "+balls[0]+" to "+balls[-1])
+        for j,n in enumerate(balls):
+            edge(n,-1 if j<28 else 1,187+(j%28)*2+(j%28)//6)
+
+
+def policy(c):
+    b=c.b
+    # The first two data contacts exit above the controller. Fan CC1 and
+    # CC2 down in contact order and put both shunts at the receiving pins.
+    pins=c.header("J108",-52,15)
+    assert pins[1]==(-48,7) and pins[10]==(-48,25)
+    c.wire(pins[1],(-32,7),(-32,-2),(-26,-2),(-26,0))
+    b.power(-26,0,"GND")
+    # Preserve the designer's direct horizontal D-/D+ exits.
+    for pad in (2,3):
+        x,y=pins[pad]
+        c.port(x,y,c.pins["J108"][str(pad)][1],1,span=31)
+    c.wire(pins[4],(-25,13),(-25,16))
+    b.power(-25,16,"GND")
+    b.note(-69,-4,"W08 / USB-C")
+    b.note(-15,2,"D pair to U2")
+    for pad,x,y in [(7,-39,21),(10,-45,33)]:
+        c.wire(pins[pad],(x,pins[pad][1]),(x,y))
+        b.power(x,y,c.pins["J108"][str(pad)][1])
+    for pad in [8,9]:
+        c.wire(pins[pad],(-43,pins[pad][1]))
+    c.wire((-43,21),(-43,23),(-43,34),(-37,34),(-37,33))
+    c.dot(-43,23)
+    b.power(-37,33,"VBUS")
+    e=c.unit("U5",0,24,11,108)
+    for n,row,cap,tap in [(28,38,"C381",-29),(29,56,"C382",-33)]:
+        x,net=e(n,-1,row)
+        start=pins[n-23]
+        c.wire(start,(tap,start[1]),(tap,row),(x,row))
+        b.label(x-6,row,net,1)
+        # Bend continues directly into the shunt.
+        c.vertical(cap,net,tap,row,side=1 if n==28 else -1)
+    for pins_,row in [("23 24 25",73),("38",88)]:
+        x,net=e(pins_,-1,row)
+        if pins_=="38":
+            c.decouple(x,row,net,-1,["C383"])
+            b.note(-61,row+4,"VIN33 bypass")
+        else:
+            c.rail(x,row,net,-1)
+            b.note(-56,row,"Cable VBUS / input")
+    for pins_,row in [("20 21 22",106),("34 35",117),("15 30 40",124)]:
+        x,net=e(pins_,-1,row)
+        c.port(x,row,net,-1,15)
+    for pins_,row,ref in [("1",51,"C586"),("4",68,"C587"),("32 33",85,"C588"),
+                          ("2",102,"R285"),("3",119,"R286")]:
+        x,net=e(pins_,1,row)
+        b.wire(x,row,31,row)
+        b.label(x+2,row,net,1)
+        c.vertical(ref,net,31,row)
+    for n,y,ref in [(9,28,"R258"),(8,46,"R257")]:
+        x,net=e(n,1,y)
+        t=27
+        b.wire(x,y,t,y)
+        c.dot(t,y)
+        c.vertical(ref,net,t,y,-1)
+        c.port(t,y,net,1,11)
+    # A separate small unit keeps grounded GPIOs and the IRQ_C strap
+    # explicit, without a wall of ground wires through the control pins.
+    e2=c.unit("U5",-55,104,9,29,"Straps and returns")
+    for side,numbers in [(-1,"5 6 7 10 13 16 17 19"),(1,"11 12 14 26 27 31 36 37 39")]:
+        x,net=e2(numbers,side,107)
+        c.rail(x,107,net,side)
+    x,net=e2(18,-1,131)
+    c.port(x,131,net,-1,11)
+    c.vertical("R256",net,x-11,131,-1,side=-1)
+    b.note(-57,141,"PPHV and PP5V are local only.")
+    b.note(-57,145,"Verify GPIO ties before release.")
+
+
+def interlock(c):
+    from studio import connectors
+    b=c.b
+    devices={d["reference"]:d for d in c.model["devices"]}
+    gates={}
+    for ref,device in devices.items():
+        # Match the complete SO/TSSOP contact map before using the KiCad
+        # ANSI gate art. The ordered LVC parts and their ratings stay intact.
+        symbol = connectors.definition("74xx:74LS04" if ref=="U73" else "74xx:74LS08")
+        symbol[:] = [s for s in symbol if not (isinstance(s,list) and str(s[0])=="symbol" and s[1].endswith("_2"))]
+        ident="Studio_Logic:"+device["part"]
+        geometry=connectors.contacts(symbol,device)
+        c.project.rename(symbol,ident)
+        c.project.lib[ident]=symbol
+        gates[ref]=(ident,geometry)
+    def stamp(num,unit,x,y,power=False):
+        ref="U"+str(num)
+        lib,shapes=gates[ref]
+        pads = [n for ns in shapes[unit].values() for n in ns]
+        b.stamp(ref,lib,x,y,pads,unit=unit,fx=4 if power else 0,
+                fy=4 if power else -9,align="left" if power else "")
+        return {int(ns[0]):(x+a,y+v) for (a,v,_),ns in shapes[unit].items()}
+    def label(x,y,net):
+        b.label(x,y,net,1)
+    def run(points,net):
+        c.wire(*points)
+        label(points[0][0]+1,points[0][1],net)
+    # Independent rail comparators. Each pull-up is a real tee, located
+    # immediately before the gate input instead of consuming a whole column.
+    for i,y in enumerate([50,84,16]):
+        pins=stamp(70,i+1,0,y)
+        for j,res in enumerate([["R275","R276"],["R277","R280"],["R278","R279"]][i]):
+            net=c.parts[res]["between"][0]
+            start = pins[[1,4,9][i]+j]
+            target = y-2 if j==0 else y+15
+            c.wire(start,(-13,start[1]),(-13,target),(-24,target))
+            c.vertical(res,net,-24,target,-1)
+            c.dot(-24,target)
+            c.port(-24,target,net,-1,16)
+    stamp(70,4,32,67)
+    run([(6,50),(19,50),(19,65),(26,65)],"RAIL_A")
+    run([(6,84),(19,84),(19,69),(26,69)],"RAIL_B")
+    stamp(71,1,65,54)
+    run([(38,67),(51,67),(51,56),(59,56)],"RAIL_D")
+    # U71.1 takes C and U71.2 takes D. Keep their order by placing C
+    # above the combining gate in the drawing.
+    run([(6,16),(48,16),(48,52),(59,52)],"RAIL_C")
+    c.port(71,54,"POWER_GOOD",1,20)
+    b.note(22,5,"Rail qualification")
+    b.note(22,10,"All six inputs must be valid.")
+    # Local power units stay with their corresponding logic.
+    for i,(x,y) in enumerate([(-12,124),(24,124),(60,124),(96,124)]):
+        pins=stamp(70+i,7 if i==3 else 5,x,y,True)
+        assert pins[7]==(x,y+10) and pins[14]==(x,y-10)
+        c.wire(pins[14],(x,y-14),(x+15,y-14))
+        b.power(x,y-14,"1V8")
+        c.vertical("C"+str(347+i),"1V8",x+15,y-14)
+        b.note(x+11,y-15,"U"+str(70+i)+".14")
+        b.wire(x,y+10,x,y+12)
+        b.power(x,y+12,"GND")
+
+    # Second lane starts from the exported POWER_GOOD, with no long
+    # return wires. The two fault inputs share a physical AND stage.
+    stamp(71,2,0,156)
+    c.port(-6,154,"POWER_GOOD",-1,18)
+    c.port(-6,158,"WATCHDOG_OK",-1,18)
+    c.port(6,156,"BROWNOUT_N",1,20)
+    stamp(71,3,0,203)
+    c.port(-6,201,"FAULT_L_N",-1)
+    c.port(-6,205,"FAULT_R_N",-1)
+    stamp(71,4,36,201)
+    c.wire((30,199),(15,199),(15,190))
+    c.port(15,190,"THERM_TRIP_N",-1,24)
+    c.wire((6,203),(20,203),(30,203))
+    c.dot(20,203)
+    b.wire(20,203,20,213)
+    c.port(20,213,"AFE_FAULT_N",-1,26)
+    stamp(72,1,0,178)
+    c.port(-6,176,"BROWNOUT_N",-1,16)
+    c.port(-6,180,"CLOCK_LOCK",-1,16)
+    # High fan-out node also drives the active-low codec reset and the
+    # inverter. The two branches feed U72.12 and .13 from the same net.
+    c.wire((6,178),(34,178),(56,178),(56,185),(63,185))
+    c.dot(34,178)
+    c.wire((34,178),(34,167),(34,151),(48,151))
+    c.dot(34,167)
+    c.wire((34,167),(57,167))
+    c.wire((48,151),(57,151))
+    c.wire((48,151),(48,155))
+    c.dot(48,151)
+    c.wire((48,155),(57,155))
+    label(9,178,"SYSTEM_OK")
+    stamp(73,1,63,167)
+    c.port(69,167,"RESET",1)
+    stamp(72,4,63,153)
+    c.port(69,153,"CODEC_RST_N",1,16)
+    stamp(72,2,69,187)
+    run([(42,201),(57,201),(57,189),(63,189)],"FRONT_OK")
+    stamp(72,3,65,219)
+    run([(75,187),(88,187),(88,206),(51,206),(51,217),(59,217)],"PATH_OK")
+    c.port(59,221,"CTRL_READY",-1,16)
+    c.wire((71,219),(83,219),(94,219))
+    c.dot(83,219)
+    b.wire(83,219,83,229)
+    c.port(83,229,"AUDIO_PERMIT",1,18)
+    stamp(73,2,100,219)
+    c.port(106,219,"HW_MUTE",1,12)
+    for i in range(4):
+        y=[13,34,72,92][i]
+        pins=stamp(73,3+i,103,y)
+        c.rail(97,y,"GND",-1)
+        b.nc(109,y)
+    b.note(82,100,"Unused inverters / inputs low")
+    b.note(28,95,"POWER_GOOD also reports to U1.")
+    b.note(-23,236,"CLOCK_LOCK and the watchdog qualify SYSTEM_OK. Confirm reset polarity.")
+
+
+def phones(c):
+    from studio.folio import line, pin
+    b=c.b
+    e=c.unit("U242",0,4,8,53,"Balanced mute")
+    for side,n,cap in [(-1,11,"C341"),(1,2,"C342")]:
+        x,net=e(n,side,8)
+        c.decouple(x,8,net,side,[cap])
+    for i,(a,d) in enumerate([(1,16),(12,13),(9,8),(4,5)]):
+        y=26+4*i
+        for n,side in [(a,-1),(d,1)]:
+            x,net=e(n,side,y)
+            c.port(x,y,net,side,17)
+    x,net=e("15 14 7 6",-1,43)
+    c.port(x,43,net,-1,17)
+    x,net=e(10,1,53)
+    b.wire(x,53,24,53)
+    c.dot(24,53)
+    c.vertical("R217",net,24,53,-1)
+    c.port(24,53,net,1,17)
+    x,net=e("3 17",1,43)
+    c.rail(x,43,net,1)
+
+    # Two feedback paths in the same orientation, with shunt and series
+    # ratings kept together. Use a third unit for the exposed pad and rails.
+    for i,(y,neg,pos,out) in enumerate([(93,10,1,9),(135,6,5,7)]):
+        x=6
+        shapes=[line((-4,-6),(-4,6),(5,0),(-4,-6),fill="background"),
+                pin(str(neg),"-",-7,-2,0), pin(str(pos),"+",-7,2,0),
+                pin(str(out),"~",8,0,180)]
+        c.units["U243"].append((x,y,7,7,shapes,list(map(str,[neg,pos,out]))))
+        rr=lambda n:"R"+str(218+4*i+n)
+        for n,v,j in [(2,y-2,neg),(0,y+11,pos)]:
+            net=c.parts[rr(n)]["between"][0]
+            c.port(-29,v,net,-1,15)
+            hp,u,_=b.two(rr(n),net,-29,v,1,0)
+            b.wire(u,v,-15,v)
+            c.dot(-15,v)
+            b.label(-14,v,hp,1)
+        b.wire(-15,y-2,-1,y-2)
+        c.wire((-15,y+11),(-4,y+11),(-4,y+2),(-1,y+2))
+        c.vertical(rr(1),c.pins["U243"][str(pos)][1],-15,y+11)
+        c.wire((-15,y-2),(-15,y-16),(3,y-16))
+        hp,u,_=b.two(rr(3),c.pins["U243"][str(neg)][1],3,y-16,1,0)
+        c.wire((u,y-16),(20,y-16),(20,y))
+        b.wire(14,y,20,y)
+        c.dot(20,y)
+        b.label(21,y,hp,1)
+        c.wire((20,y),(42,y),(42,112+i*4),(50,112+i*4))
+    j=c.header("J103",54,114,right=False,fy=-9)
+    assert j[2]==(50,114)
+    c.project.visible["R226"].extend(["Current","Resistance limit"])
+    b.wire(50,114,31,114)
+    b.label(32,114,"HP_RETURN",1)
+    c.vertical("R226","HP_RETURN",31,114,run=8)
+    e=c.unit("U243",76,4,7,46,"Phones / supply")
+    for side,n,cap,y in [(-1,2,"C343",8),(-1,"4 11","C344",28)]:
+        x,net=e(n,side,y)
+        c.decouple(x,y,net,side,[cap])
+    x,net=e(8,-1,46)
+    c.port(x,46,net,-1,14)
+    x,net=e(3,1,37)
+    c.rail(x,37,net,1)
+    b.note(36,65,"J103 to HP board")
+    b.note(36,69,"Pin 2 returns via R226.")
+    b.note(36,73,"Verify mute timing with U242.")
+
+
+def radio_frames(record,reviewed):
+    """Measure the designer's three rectangles. U3 spans the two radio units."""
+    from studio import native
+    from operator import itemgetter
+    frames={}
+    for rect in native.children(reviewed,"rectangle"):
+        x,y=native.get(rect,"start")[1:]
+        u,v=native.get(rect,"end")[1:]
+        frames[(x,y)]=(x,y,u,v)
+    bt,enable,interface=sorted(frames.values(),key=itemgetter(1))
+    assert enable[3] < interface[1] and enable[2] < bt[0]
+    result={}
+    for name,boxes in (("U3",[bt,interface]), ("Group_C384",[enable])):
+        x,y=min(t[0] for t in boxes),min(t[1] for t in boxes)
+        result[name]=[x,y,round(max(t[2] for t in boxes)-x,4),round(max(t[3] for t in boxes)-y,4)]
+        record["positions"][name]=[x,y]
+    return result
+
+
+def install():
+    from studio import project, paired, connectors
+    stock, render, signature = paired.recognize, paired.render, connectors.signature
+    connect = project.connect_ports
+    def reviewed_ports(doc,ports,ink,key):
+        # J108.2 and .3 are already in pin order. Give each its own direct
+        # Studio exit so the four-grid fan-out does not bend the reviewed pair.
+        pair = ("USB_DM","USB_DP")
+        if key!="U5" or not all(n in ports for n in pair):
+            return connect(doc,ports,ink,key)
+        changes = []
+        for net in pair:
+            changes.extend(connect(doc,{net:ports[net]},ink,key))
+        others = {n:shape for n,shape in ports.items() if n not in pair}
+        return changes+connect(doc,others,ink,key)
+    project.connect_ports = reviewed_ports
+    def recognize(model):
+        devs=model.get("devices",[])
+        if devs and devs[0]["reference"] in DRAW and len(devs[0]["pins"])>12:
+            return "betty-detail"
+        return stock(model)
+    def draw(model,work,found):
+        if found != "betty-detail":
+            return render(model,work,found)
+        c=Circuit(model,work)
+        DRAW[model["devices"][0]["reference"]](c)
+        return c.finish()
+    def version(dev):
+        base=signature(dev)
+        if dev["reference"] in DRAW:
+            return (base or "")+hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+        return base
+    paired.recognize, paired.render, connectors.signature = recognize,draw,version
+    # Keep the designer's native radio-page edits. Studio exports and audits
+    # the actual revised hierarchy and checks the XML against the source.
+    assemble=project.assemble
+    def assemble_review(spec,pages,blocks,out):
+        result=assemble(spec,pages,blocks,out)
+        if spec["name"]=="BETTY-MAIN":
+            from studio import native
+            sheet=out/"Control_4.kicad_sch"
+            saved=BASE/"source/radio/Control_4.kicad_sch"
+            generated,reviewed=native.read(sheet),native.read(saved)
+            assert native.get(generated,"uuid")[1]==native.get(reviewed,"uuid")[1]
+            # The KiCad editor rewrites default attributes in cached library
+            # symbols. Keep the reviewed geometry and reuse Studio's canonical
+            # definitions to prevent different versions of the same library.
+            lib=native.get(reviewed,"lib_symbols")
+            catalog={s[1]:s for s in native.children(native.get(generated,"lib_symbols"),"symbol")}
+            for row in native.children(lib,"symbol"):
+                if row[1].startswith("DroneLink_Discrete:"):
+                    row[:]=catalog[row[1]]
+            record,=[r for r in result[2] if r["id"]=="Control_4"]
+            record["paper"]=native.get(reviewed,"paper")[1]
+            record["portrait"]=True
+            for name,rect in radio_frames(record,reviewed).items():
+                blocks[name].report["frameRect"]=rect
+            native.write(sheet,reviewed)
+        return result
+    project.assemble=assemble_review
+
+
+def mic_feed(c):
+    b = c.b
+    gate, relay = (d["reference"] for d in c.model["devices"])
+    i = (int(gate[1:])-106)//10
+    r = lambda k: "R"+str(296+7*(i-1)+k)
+    cap = lambda k: "C"+str(597+3*(i-1)+k)
+    e = c.unit(gate,0,12,9,57,"Receive interlock")
+    x,n = e(16,-1,16)
+    c.decouple(x,16,n,-1,[cap(0)])
+    for p,y in [(1,32),(2,36),(3,40),(4,44),(5,48),(6,53)]:
+        x,n = e(p,-1,y)
+        c.port(x,y,n,-1,22)
+    c.dot(x-9,y)
+    c.vertical(r(0),n,x-9,y,side=-1)
+    x,n = e(8,-1,66)
+    c.rail(x,66,n,-1)
+    for j,p in enumerate([7,9,10,11,13,14,15]):
+        e(p,1,15+3*j)
+    x,n = e(12,1,45)
+    out = c.unit(relay,43,31,7,19,"Optical switch")
+    u,v = out(2,-1,45)
+    assert n==v
+    b.wire(x,45,u,45)
+    b.label(x+2,45,n,1)
+    x,n = out(1,-1,35)
+    b.wire(x,35,x-5,35)
+    b.label(x-5,35,n,-1)
+    c.vertical(r(1),n,x-5,35,-1,side=-1,run=6)
+    x,n = out(4,1,35)
+    c.rail(x,35,n,1)
+    x,n = out(3,1,45)
+    b.wire(x,45,85,45)
+    b.label(x+1,45,n,1)
+    c.dot(71,45)
+    c.vertical(r(2),n,71,45,side=-1)
+    c.dot(85,45)
+    for leg,sign in enumerate((-1,1)):
+        y = 45+sign*48
+        b.wire(85,45,85,45+sign*17)
+        raw,u,v = b.two(r(3+2*leg),n,85,45+sign*17,0,sign)
+        b.wire(u,v,u,y)
+        c.dot(u,y)
+        c.port(u,y,raw,-1,32)
+        b.wire(u,y,103,y)
+        low,u,v = b.two(cap(1+leg),raw,103,y,1,0)
+        b.wire(u,y,119,y)
+        c.dot(119,y)
+        c.port(119,y,low,1,17)
+        c.vertical(r(4+2*leg),low,119,y)
+    b.note(67,-19,"XLR pins 2 / 3",1.45)
+    b.note(103,-19,"To protected selector",1.45)
+    b.note(-25,78,"Default off. Clear the request before changing mode.")
+    b.note(-25,82,"Confirm discharge at the socket. The bleed is passive.")
+
+
+def mic_supply(c):
+    b = c.b
+    dc = c.unit("U80",-18,9,9,38,"24 V input")
+    reg = c.unit("U81",42,9,9,38,"P48 supply")
+    x,n = dc(1,-1,14)
+    c.decouple(x,14,n,-1,["C593"])
+    x,n = dc(2,-1,37)
+    c.rail(x,37,n,-1)
+    dc(6,-1,42)
+    dc(4,1,28)
+    x,n = dc(5,1,38)
+    c.rail(x,38,n,1)
+    x,n = dc(3,1,14)
+    u,v = reg("13 14 11",-1,14)
+    assert n==v
+    b.wire(x,14,u,14)
+    b.label(x+2,14,n,1)
+    c.dot(9,14)
+    c.vertical("C594",n,9,14)
+    for p,y in [(2,26),(7,29),(10,32),(12,35),(15,38)]:
+        reg(p,-1,y)
+    x,n = reg("3 4",1,14)
+    c.wire((x,14),(68,14),(85,14),(85,11))
+    b.power(85,11,n)
+    c.dot(68,14)
+    b.wire(68,14,68,18)
+    fb,u,v = b.two("R290",n,68,18,0,1)
+    b.wire(u,v,68,28)
+    x,n = reg(5,1,28)
+    assert n==fb
+    b.wire(x,28,68,28)
+    b.label(x+1,28,n,1)
+    c.dot(68,28)
+    c.vertical("R291",fb,68,28)
+    c.dot(85,14)
+    c.vertical("C595","P48",85,14)
+    x,n = reg("1 6 8 9 16 17",1,31)
+    c.rail(x,31,n,1)
+    b.note(-52,55,"Isolated secondary. P48 returns through XLR 1 to CHASSIS.")
+    b.note(-52,59,"No link between the converter midpoint and audio ground.")
+    bank = c.unit("U82",49,77,11,62,"Channel requests")
+    x,n = bank(24,-1,81)
+    c.decouple(x,81,n,-1,["C596"])
+    for pin,y in [(22,98),(23,102)]:
+        x,n = bank(pin,-1,y)
+        c.port(x,y,n,-1)
+    bank(1,-1,106)
+    x,n = bank("2 3 21 12",-1,110)
+    c.rail(x,110,n,-1)
+    for i,p in enumerate([*range(4,12),*range(13,17)]):
+        y = 81+i*4
+        x,n = bank(p,1,y)
+        c.port(x,y,n,1,17)
+    for i in range(4):
+        x,n = bank(17+i,-1,124+4*i)
+        b.label(x-1,124+4*i,n,-1)
+        b.wire(x,124+4*i,-14+12*i,124+4*i)
+        c.vertical("R"+str(292+i),n,-14+12*i,124+4*i,run=16-4*i)
+    b.note(-48,86,"U82 at 0x20",1.45)
+    b.note(-48,92,"Ports start as inputs.")
+    b.note(-48,96,"Write zeros before")
+    b.note(-48,100,"enabling outputs.")
+    b.note(-48,110,"P00-P07 / FLEX 01-08")
+    b.note(-48,114,"P10-P13 / FLEX 09-12")
+    b.note(-48,118,"P14-P17 / spare")
+
+
+DRAW={"U2":supervisor,"U5":policy,"U70":interlock,"U242":phones,"U81":mic_supply}
+DRAW.update({f"U{106+10*i}":mic_feed for i in range(1,13)})

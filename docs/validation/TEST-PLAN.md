@@ -14,7 +14,7 @@
 | V06 | REQ-USB-002/006 | Test native drivers and real DAWs. Check stable channel order, buffer sizes, timestamps, reconnect and round-trip latency. Compare ASIO options and licensing separately from the network driver. |
 | V07 | REQ-NET-001/002/003, REQ-MECH-003 | Discover and edit the correct device via Ethernet and the offline hotspot. Verify app meters, clipping, role, sync and fault indication. Check concurrent clients, state recovery, authorisation and both intended Wi-Fi bands in a rack. |
 | V08 | REQ-MON-001/006, REQ-NET-002 | PHONES always follows Main L/R. LEVEL never changes PA, AUX or recorded feeds. Test wired band mixes. Verify Wi-Fi exposes no audio stream, including under active computer capture. |
-| V09 | REQ-HW-002/003 | Review [power and thermal margins](../research/POWER.md), isolation, sequencing, mute and restart. Measure noise, rails and temperatures during simultaneous worst-case operation after safety review. |
+| V09 | REQ-HW-002/003 | Require a qualified electrical safety review of the [mains inlet and parallel operation](../research/POWER.md#when-another-betty-is-already-powered), including protective earth continuity, insulation, touch current, fault protection and absence of backfeed with another unit or USB powered. Keep C1 unpowered. Review [power and thermal margins](../research/POWER.md), sequencing, mute, noise and restart before planning powered qualification. |
 | V10 | REQ-HW-001, REQ-SRC-001 | Rebuild editable CAD, KiCad, logic, firmware and software from the release tag. Record versions, dependencies, licences and reproducibility. |
 | V11 | REQ-MECH-001/002/003/004/005/006 | [Mechanical fit](#v11-mixer-fit) on a table and rack tray. |
 | V12 | REQ-SYS-001 | Reproduce all five [operating modes](../architecture/PRODUCT-CONCEPT.md#at-the-event). Verify all local wired routes before connecting any PC. |
@@ -42,14 +42,14 @@ Use the [panel positions and space limits](../decisions/ADR-008.md) and the [pap
 | USB power | Confirm the [36 × 26 × 12 mm reservation](../../mechanical/PACKAGING.md#pcb-placement-limits) above Main, mounting posts, carrier, cable bends and access for both plug orientations. |
 | Chassis | Check 238 × 80 × 140 mm against the chosen UCS case. Record panel thickness, grooves, retainers, side plates and opening offsets. Verify available internal depth and cable exits. |
 | Labels | Print the [Betty overlays](../../mechanical/labels/Betty-labels-A4.pdf) at 100%. Check both scale bars, 232 × 74 mm trim, all openings, grip clearance and readability on the mounted box. Scan the handbook QR. Verify model and serial fields against the app, including in a stack. |
-| Front strip | Check the single Wi-Fi SMA, antenna hinge and nut access, NETWORK latch, USB-C boots, PHONES nut and LEVEL pointer. Check the 0.50 mm nominal jack-to-carrier gap and 0.25 mm nominal side margin. |
-| Rear | Check LINK A/B seating, wrong-port insertion and release with a C13 cable fitted. Use an unpowered mock-up to check the C14 flange, retention and full plastic rocker travel. |
+| Front strip | Check the single Wi-Fi SMA, antenna hinge and nut access, NETWORK latch, USB-C boots, PHONES nut and LEVEL pointer. Test both plugs together at the 0.68 mm reserve overlap and check W04 against the bracket at 0.15 mm nominal clearance. |
+| Rear | Keep the mock-up unpowered. Fit the four NAC3PX-TOP screws, both TRUE1 ends and both LINK leads. Check operation of the rocker beneath them with gloved fingers. Separately fit a straight and angled IEC C13 plug, measure latch clearance, snap retention, insulation barriers and terminal access. Confirm that the actual selector, open-frame supply supports and harness fit. Require independent safety review before any mains test. |
 | Handles | Confirm 278 mm overall width, grip clearance, removal and cover access. Review bracket strength, reinforcement and attachment before any load test. Check pull, twist and fatigue before approving carrying. |
-| PCB fit | Fit the main board, two audio carriers, NETWORK and LINK carriers, USB interface, single Wi-Fi feed and power bay. Check solder and connectors in the [board plan](../../mechanical/board-plan.svg). Verify there is no unused radio cut, slot or reserved volume. |
+| PCB fit | Fit MAIN with both LINK ports, TOP, BOT, NET, USB with LEVEL, HP, the chassis coax and the supply tray. Check solder and connectors in the [board plan](../../mechanical/board-plan.svg). Verify there is no unused radio cut, slot or reserved volume. |
 | Side cooling | Run [passive and fan tests](../../mechanical/PACKAGING.md#fan-position-and-tests) in an occupied tray. Verify side plates, guards, blocked airflow, fan stall, temperatures and fan pickup in mic and headphone paths before adopting vents. |
 | Connector sample | Assemble both orientations. Inspect [A, B and C](../architecture/visuals/30-panel-check.svg) on both connector types in a 1.5 mm sample at minimum reference openings. Record seating, contact marks, latch travel and grounding hardware before any alteration. Compare against 2.4 mm lateral and 1.8 mm minimum terminal allowances including solder, bends, insulation and fasteners. Require positive worst-case clearance and tool access. |
 | Fully patched front | Fit twelve I/O leads, both mains and PHONES. Release I/O 03, 09, 04 and 10 individually with neighbours attached. Repeat with XLR input and custom output leads, TRS input and output leads and mixed rows. Check labels, local volume access, latch travel, panel flex and cable support. |
-| Rack | Fit one box on a 2U tray, with all leads, antenna and both rack lids. Measure the 5.90 mm total vertical allowance with feet, 8.90 mm without. Test release of both link plugs, rocker access and airflow. |
+| Rack | Fit one box on a 2U tray, with all leads, antenna and both rack lids. Measure the 5.90 mm total vertical allowance with feet, 8.90 mm without. Test release of both LINK plugs, access to IN and OUT and airflow. Resolve the separate rocker requirement. |
 | Carry and cooling | Weigh the mixer with handles and leads. Test grip and stability. Compare passive cooling with the fan under sustained rack load. |
 
 ## V18 socket direction
@@ -63,6 +63,13 @@ The [planner](../architecture/patch-planner.html) exercises the operator’s cho
 5. Check stable group IDs, DAW ordering and inactive capture or playback slots. Verify manual reassignment never redirects a wired AUX mix to an unintended source. Record evidence separately for the planner, control software and physical signal paths.
 
 ## V22 USB audio and charging
+
+For REQ-USB-007/008, record actual source capabilities, negotiated profile, input current, inrush, peak rail demand, margin and mute timing. The [mode explorer](../architecture/power-modes.html) illustrates the target. Start hardware trials only after circuit and protection review.
+
+- With one unit and no AC, verify cold start from an approved PC, USB enumeration, local playback and capture. Exercise weak ports, charge-only cables, contract loss and cable removal. No main rail enable on insufficient power.
+- With both sources, confirm AC priority, source isolation, controlled mute on transfer and no charge output into the computer.
+- For two through six units, deny entry to each unit missing AC. Drop the affected member on AC loss. Observe the other units and verify USB local audio ownership.
+- With a phone only, prove explicit charge mode, correct negotiated current, no enumeration, fault shutdown and no output without AC. Then test an audio host that accepts and one that rejects a power swap.
 
 Record host, OS, firmware, cable, orientation, charger policy, negotiated power and roles, actual current, attach order and audio state. Test a compatible High-Speed audio host while it receives charging power. Compare with ordinary PC data, declined role change, a sink-only load, a charge-only cable, both orientations, PD reset and loss of mixer power.
 

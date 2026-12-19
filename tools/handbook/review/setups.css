@@ -1,0 +1,59 @@
+aside nav a{height:37.5px;margin-bottom:3px;font-size:14px;gap:9px}
+aside .railhead{padding-top:14px}
+header .switch{margin-left:auto;gap:4px;font:14px var(--font);display:flex;align-items:center;padding:3px;background:var(--muted);border-radius:8px}
+.switch a,.switch b{padding:4px 12px;font-size:13.5px;border-radius:6px;font-weight:630}
+.switch b{background:var(--nav);color:var(--mint)}
+header .count{margin-left:8px}
+.sheet[lang="fr"] .title p{font-size:16.7px}
+.sheet[lang="fr"] .note p{font-size:15.9px}
+.sheet[lang="fr"] .hero p{font-size:17px}
+.sheet[lang="fr"] .pitch .links{gap:10px}
+.sheet[lang="fr"] .notes{gap:17px 22px}
+.sheet[lang="fr"] .notes p,.sheet[lang="fr"] .mixerkey p{font-size:15.45px}
+.sheet[lang="fr"] .mixerkey h3{font-size:17.5px}
+.sheet[lang="fr"] .prompt p{font-size:15.9px}
+.sheet[lang="fr"] .measure{font-size:13.2px}
+.sheet[lang="fr"] .title h1{font-size:38px}
+.sheet[lang="fr"] .signal b{margin-left:2px}
+.sheet[lang="fr"] .featurelinks a p{font-size:15.7px}
+.sheet[lang="fr"] .steps{gap:13px}
+.sheet[lang="fr"] .copy p{font-size:16.45px}
+.sheet[lang="fr"] .signal{font-size:15px}
+.setup,.stagecard{background:#edf3f5;border:1px solid #d9e4e9;border-radius:16px;padding:19px 26px}
+.sides{display:flex;align-items:center;justify-content:center;padding:0 0 10px}
+.laptop,.miniPC{background:var(--nav);border-radius:12px 12px 3px 3px;padding:10px;position:relative;flex:none;width:329px}
+.laptop:after,.miniPC:after{content:"";width:100%;background:#687887;position:absolute;bottom:-10px;height:10px;border-radius:2px 2px 9px 9px;left:0}
+.laptop img,.miniPC img{width:100%;display:block;border-radius:4px}
+.rig{width:355px}
+.usbwire{position:relative;display:flex;flex-direction:column;align-items:center;width:167px;gap:18px;font-size:14px}
+.usbwire:before{content:"";height:4px;background:var(--accent);width:100%;position:absolute;top:calc(50% - 2px)}
+.usbwire b,.paths b{color:var(--accent);font:15.5px var(--mono)}
+.paths>div{display:grid;grid-template-columns:1fr .65fr 1fr;background:white;text-align:center;margin-top:7px;padding:11px;border-radius:9px;align-items:center;font-size:16.5px}
+.modes{display:grid;gap:14px}
+.modes>div,.rackDemo{display:grid;grid-template-columns:350px 1fr;background:white;align-items:center;gap:23px;border:1px solid var(--rule);border-radius:13px;padding:16px 18px}
+.modes figure{display:flex;gap:9px;align-items:center;justify-content:center;height:115px;background:#edf3f5;border-radius:8px}
+.modes figure>img{width:128px}
+.miniPC{width:116px;padding:5px;border-radius:6px}
+.miniPC:after{height:6px;bottom:-5px}
+.modes span,.modes em{text-align:center;font:14px var(--mono);color:var(--accent)}
+.modes em{position:absolute;bottom:5px;right:45px;font-size:12px}
+.modes h2{font-size:21px;margin-bottom:7px}
+.modes p{font-size:16px;line-height:1.42}
+.phone{width:52px;height:92px;border:5px solid var(--nav);border-radius:10px;background:var(--tile);position:relative;display:flex;align-items:end;justify-content:center;margin:0 31px}
+.phone div{background:var(--accent);color:white;width:100%;text-align:center;font:14px/64px var(--mono);border-radius:2px 2px 5px 5px}
+.rackDemo{grid-template-columns:348px 1fr;padding:17px 22px;gap:31px}
+.tower>div{padding:5px 8px;background:var(--nav);border:5px solid #596979;border-radius:7px;display:flex;flex-direction:column}
+.tower img{height:120px;object-fit:contain;background:#dce4e8;border-bottom:3px solid #172633}
+.tower span{display:block;text-align:center;color:var(--dim);font-size:14px;margin-top:9px}
+.tower>div{position:relative}
+.rackCables{position:absolute;inset:5px 8px;width:322px;height:360px}
+.racksteps{display:grid;gap:23px}
+.racksteps h3{font-size:18px}
+.racksteps .note p{font-size:15.9px}
+.rackresult{padding:14px 24px}
+.stagegrid{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+.stagegrid div{color:white;background:var(--accent);padding:9px;text-align:center;border-radius:8px;font-weight:600;font-size:15px}
+.stagegrid b{display:block;font:15px/1.55 var(--mono);color:var(--mint)}
+.stagegrid .out{background:var(--nav)}
+.stageKey{display:flex;justify-content:space-evenly;margin-top:16px;color:var(--accent);font-size:15px;font-weight:630}
+.stageKey span+span{color:var(--nav)}

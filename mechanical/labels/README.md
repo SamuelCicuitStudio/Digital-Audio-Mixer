@@ -1,6 +1,6 @@
 # Betty · BTY-12 panel labels
 
-[Print the two stickers on A4](Betty-labels-A4.pdf) · [Front artwork](front.svg) · [Rear artwork](rear.svg) · [3D viewer](../mixer-3d.html) · [Fit checks](../../docs/validation/TEST-PLAN.md#v11-mixer-fit)
+[Print the two stickers on A4](Betty-labels-A4.pdf) · [Front artwork](front.svg) · [Rear artwork](rear.svg) · [3D viewer](../board-fit.html#front) · [Fit checks](../../docs/validation/TEST-PLAN.md#v11-mixer-fit)
 
 **Samuel Circuit Studio** is the maker credit. The front and rear identify **BETTY** as a modular digital audio system. The twelve FLEX ports sit alongside fixed MAIN L and MAIN R outputs. **BTY-12** is the proposed model reference. Every unit of this model can share that reference. Each built unit needs its own serial number.
 
@@ -28,12 +28,13 @@ The [four-page assembly mock-up](../../docs/architecture/visuals/mockup-a4.pdf) 
 | I/O 01–12 | Permanent numbers match the app. Each combo socket can change direction. |
 | MAIN L / MAIN R | Fixed outputs for the PA, grouped in the lighter column. |
 | WI-FI · CONTROL ONLY | One external antenna for the control hotspot. |
-| NETWORK / USB-C + PD | Gigabit Ethernet carries computer audio, control and discovery. USB-C carries local USB 2.0 audio and service and offers [charging for compatible loads](../../docs/decisions/ADR-004.md). Output rating awaits tests. |
+| NETWORK / USB-C | Gigabit Ethernet carries computer audio, control and discovery. USB-C carries local USB 2.0 audio and service as a design target. [USB power roles](../../docs/decisions/ADR-004.md) remain open. |
 | PHONES / LEVEL | Full-size **6.35 mm stereo TRS** for Main L/R. The knob affects only this jack. The ticks provide a visual reference without claiming calibrated gain. |
 | LINK A / LINK B | Chain the previous unit’s B to the next unit’s A. Use front Ethernet for LAN access. |
 | Rear identification | Enter the actual hardware revision and serial number at assembly. Use the serial for the app and service record, independently of the mixer’s position in a chain. |
 | Handbook | The QR opens the [project documentation](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/tree/main/docs). It contains no credentials or device-specific data. |
-| AC IN / POWER | Identifies the inlet and rocker. The amber area states that this is an unpowered prototype. |
+| AC IN / AC OUT | Upper TRUE1 TOP pair. The rack outlet may remain live with local power off. |
+| IEC IN / LOCAL I/O | Lower computer-cord inlet and proposed rocker for this mixer in both modes. Use only one source. Keep the mock-up unpowered. |
 
 ## Before a production label
 
@@ -43,4 +44,4 @@ Replace the prototype notice only after review of the actual unit. Reserve that 
 
 [build.py](build.py) reads the panel schedule and DXF, generates two editable SVGs with separate artwork and cut groups, then prints and checks the PDF. Use Python with ezdxf, qrcode, Playwright, PyMuPDF, Pillow and zxing-cpp, plus Microsoft Edge. The PDF check measures both scale bars and trim rectangles and decodes the QR at 300 dpi.
 
-Run `python mechanical/labels/build.py` from the repository root with current CAD and CSV files. Run `node docs/architecture/visuals/build.mjs` to propagate the artwork to the illustrations. Rebuild the [3D viewers](../README.md#reproduce-the-study) to embed the labels and printable sheet. The viewer maps the ink onto the exterior surfaces, including during rotation. The mechanical STEP files contain the open panels and hardware. They exclude panel ink and adhesive thickness. The [pressed lid](../README.md#pressed-lid) is part of the cover geometry.
+Run `python -B mechanical/board_fit.py` from the project root to update the artwork, drawings and [3D assembly](../README.md#reproduce-the-study). The viewer maps the ink onto the exterior surfaces, including during rotation. The mechanical STEP files contain the open panels and hardware. They exclude panel ink and adhesive thickness. The [pressed lid](../README.md#pressed-lid) is part of the cover geometry.

@@ -13,6 +13,7 @@ import {
   analog,
   frontFeatures,
   grips,
+  acEntry, iecEntry,
   rearFeatures,
   outerRadius,
   analogFit,
@@ -138,20 +139,23 @@ const antenna =
 const usb =
   rect(-24, -11, 48, 22, '#05070a', 11, 'stroke="url(#alloy)" stroke-width="5"') +
   rect(-18, -2.8, 36, 5.6, '#48b8db', 2.8);
+const [fw,fh,,fr] = acEntry.flange;
 const ac =
-  rect(-89, -60, 178, 120, '#06080a', 8, 'stroke="#4a5159" stroke-width="2"') +
-  rect(-82, -49, 59, 98, paint('bezel'), 6) +
-  rect(-77, -44, 49, 88, paint('panel'), 6) +
-  path('M-52 -31v17', white, 3) +
-  dot(-52, 21, 8, 'none', white, 3) +
-  path('M-13 36V-19L5 -36H60L78 -19V36Z', '#39434d', 3, '#050609') +
-  [
-    [4, 14],
-    [32, -14],
-    [60, 14],
-  ]
-    .map(([x, y]) => rect(x - 4, y - 8, 8, 16, paint('alloy'), 1))
-    .join('');
+  rect(-fw*2,-fh*2,fw*4,fh*4,'#161c24',fr*4,'stroke="#4a5159" stroke-width="2"') +
+  [-1,1].map(s=>[-1,1].map(t=>dot(100*s,48.8*t,7,'#10141b','#89929a',2)).join('')).join('') +
+  acEntry.sockets.map(([x,d],i)=>g(x*4,0,
+    dot(0,0,d*2,'#303943','#697580',2) + dot(0,0,d*2-8,'#080b11') +
+    rect(-8,-d*2+4,16,12,'#080b11') + dot(0,0,d*2-17,'#141a20','#626b74',4) +
+    dot(0,0,i?9:6,i?'#06090c':'#bec5ce','#7a848d',2))).join('');
+const [ax,ay,aw,ah] = iecEntry.rocker;
+const [iw,ih,,ir] = iecEntry.flange;
+const iec =
+  rect(-iw*2,-ih*2,iw*4,ih*4,'#161c24',ir*4,'stroke="#4a5159" stroke-width="2"') +
+  rect(-76,-49,82,98,'#06080a',5) +
+  rect((ax-aw/2)*4,(ay-ah/2)*4,aw*4,ah*4,paint('bezel'),6) +
+  path('M-58 0h13',white,3) + dot(-17,0,6,'none',white,2.5) +
+  path('M'+iecEntry.socket.map(([x,y])=>[x*4,-y*4].join(' ')).join('L')+'Z','#39434d',3,'#050609') +
+  iecEntry.blades.map(([x,y])=>rect(4*x-8,-4*y-4,16,8,paint('alloy'),1)).join('');
 const dim = (x, y, w, s) =>
   path('M' + x + ' ' + (y - 9) + 'v18m0 -9h' + w + 'm0 -9v18', '#6b8794', 1.8) +
   label(x + w / 2, y - 12, s, 22, muted);
@@ -295,7 +299,7 @@ const core =
     def('combo', combo) +
     def('xlr', xlr) +
     def('front', front),
-  backs = common + def('link', link) + def('ac', ac) + def('rear', rear),
+  backs = common + def('link', link) + def('ac', ac) + def('iec', iec) + def('rear', rear),
   sides = core + def('wall', wall);
 const all = faces + backs.slice(common.length) + sides.slice(core.length);
 const caption = (y, a, b) => ink(62, y, a, 27) + note(62, y + 43, b);
@@ -325,12 +329,12 @@ draw(
   'Betty   /   Expansion and AC power',
   1500,
   816,
-  'Two dedicated LINK sockets and a switched IEC C14 inlet. Front handles project beyond both sides of the body.',
+  'Two LINK sockets, an IEC inlet with a rocker and a TRUE1 TOP inlet and outlet. Front handles project beyond both sides of the body.',
   g(155, 159, use('brackets') + use('rear'), 1.25) +
     caption(
       647,
       'LINK B → LINK A    /    Connect each mixer to the next',
-      'Power each unit separately through the switched C14 inlet. The black plastic rocker controls the local unit.',
+      'IEC for standalone use. TRUE1 IN and OUT for racks. One source only. Keep the prototype unpowered.',
     ) +
     note(
       62,
@@ -394,7 +398,7 @@ draw(
     rule(610, 1730) +
     ink(62, 672, 'REAR    /    EQUIPMENT', 22, sea) +
     use('rear', 60, 709, 1.14) +
-    detail(1190, 729, 'POWER', 'IEC C14 and plastic rocker', 'One mains lead per mixer.') +
+    detail(1190, 729, 'POWER', 'IEC or TRUE1 TOP', 'One source at a time.') +
     detail(1190, 859, 'LINK A AND B', 'Mixer expansion only', 'Use NETWORK for computer audio.') +
     detail(1190, 989, 'FRONT CONTROL', 'Wi-Fi, NETWORK and USB-C', 'Wi-Fi carries control only.') +
     note(
@@ -727,9 +731,15 @@ draw(
   1630,
   'Six 2U positions, front and rear. Five dedicated expansion cables join B to the next A. M1 connects to a single PC.',
   ink(115, 155, 'FRONT   /   72 FLEX SOCKETS AND 12 MAIN OUTPUTS', 21, sea) +
-    ink(1028, 155, 'REAR   /   FIVE LINKS AND SIX AC INLETS', 21, sea) +
+    ink(1028, 155, 'REAR   /   AUDIO AND POWER PATHS', 21, sea) +
     stack +
     jumpers +
+    repeat(5, (i) => {
+      const y = sy+i*rackStep+mm(22)*z;
+      const a = sx+mm(202.8)*z, b = sx+mm(174.8)*z;
+      return ribbon('M'+a+' '+y+'c0 79 -'+(a-b)+' 79 -'+(a-b)+' '+rackStep,'#f5ab44',7) +
+        dot(a,y,7,'#f5ab44')+dot(b,y+rackStep,7,'#f5ab44');
+    }) +
     g(1359, 1272, laptop, 0.77) +
     ribbon(
       'M' +
@@ -747,7 +757,7 @@ draw(
       'One per 2U tray   /   12U nominal',
       'Standard units shown with Wi-Fi whips removed.',
     ) +
-    detail(112, 1448, 'REAR CABLES', 'LINK B → LINK A', 'Leave A1 and B6 free. Power each unit separately.') +
+    detail(112, 1448, 'REAR CABLES', 'LINK B → LINK A', 'Teal / audio. Amber / proposed AC through. Rating pending.') +
     ink(1022, 1327, 'M1   /   MASTER', 22, sea) +
     ink(1022, 1373, 'NETWORK to PC', 26) +
     note(1022, 1422, 'One group in the DAW.', 20),
@@ -988,7 +998,7 @@ fullSize(
     note(722, 323, 'PHONES  /  Main L and R', 17) +
     ink(722, 499, 'REAR', 20, sea) +
     note(722, 549, 'LINK B to LINK A on the next unit', 17) +
-    note(722, 591, 'One AC inlet per mixer', 17) +
+    note(722, 591, 'AC OUT to next IN', 17) +
     note(722, 687, 'Allow room for plugs, airflow', 17) +
     note(722, 717, 'and the antenna.', 17),
   sides,
@@ -1030,7 +1040,8 @@ assert.equal((front.match(/href="#combo"/g) || []).length, 12);
 assert.equal((front.match(/href="#xlr"/g) || []).length, 2);
 assert.equal((front.match(/class="status-led"/g) || []).length, 0);
 assert.equal((front.match(/data-front=/g) || []).length, 5);
-assert.equal((rear.match(/data-port=/g) || []).length, 3);
+assert.equal((rear.match(/data-port=/g) || []).length, 4);
+assert.ok(rear.includes('href="#iec"'));
 for (const id of ['usb', 'antenna']) {
   assert.ok(front.includes('href="#' + id + '"') && !rear.includes('href="#' + id + '"'));
 }

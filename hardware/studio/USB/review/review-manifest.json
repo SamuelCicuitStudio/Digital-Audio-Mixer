@@ -259,7 +259,7 @@
     },
     "RV1": {
       "value": "PTV09A-7020F-B103",
-      "footprint": "Potentiometer_THT:Potentiometer_Bourns_PTV09A-2_Single_Horizontal",
+      "footprint": "BETTY:PTV09A-7",
       "frames": [
         "frame-5e74b11443c0be"
       ],
@@ -321,9 +321,9 @@
     {
       "sheet": "BETTY-USB",
       "page": 1,
-      "title": "10k linear / LEVEL",
+      "title": "LEVEL / 10k linear",
       "titles": [
-        "10k linear / LEVEL"
+        "LEVEL / 10k linear"
       ],
       "blocks": [
         "RV1"
@@ -339,15 +339,29 @@
       "notes": [
         {
           "kind": "pcb",
-          "text": "RV1  /  Underside. Confirm shaft, clockwise travel and supporting bracket.  /  see C1 mechanical schedule",
+          "text": "RV1  /  Mount under board.",
           "references": [
             "RV1"
           ],
           "evidence": {
-            "kind": "pcb",
             "ref": "RV1",
-            "text": "Underside. Confirm shaft, clockwise travel and supporting bracket.",
-            "source": "C1 mechanical schedule",
+            "kind": "pcb",
+            "text": "Mount under board.",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        },
+        {
+          "kind": "design",
+          "text": "RV1  /  Wiper feeds MAIN ADC.",
+          "references": [
+            "RV1"
+          ],
+          "evidence": {
+            "ref": "RV1",
+            "kind": "design",
+            "text": "Wiper feeds MAIN ADC.",
             "missing": [],
             "status": "specified"
           },
@@ -356,9 +370,9 @@
       ],
       "rect": [
         16.51,
-        17.78,
+        20.32,
         67.31,
-        68.58
+        63.5
       ],
       "pageSize": [
         297,
@@ -375,9 +389,9 @@
     {
       "sheet": "BETTY-USB",
       "page": 1,
-      "title": "W04 / 3 contacts",
+      "title": "W04 / MAIN J104",
       "titles": [
-        "W04 / 3 contacts"
+        "W04 / MAIN J104"
       ],
       "blocks": [
         "J3"
@@ -392,27 +406,26 @@
       ],
       "notes": [
         {
-          "kind": "pcb",
-          "text": "J3  /  W04  Underside. Dress against the right wall.  /  see C1 mechanical schedule",
+          "kind": "design",
+          "text": "J3  /  Pin 1 is LEVEL_LOW.",
           "references": [
             "J3"
           ],
           "evidence": {
-            "kind": "pcb",
             "ref": "J3",
-            "text": "W04  Underside. Dress against the right wall.",
-            "source": "C1 mechanical schedule",
+            "kind": "design",
+            "text": "Pin 1 is LEVEL_LOW.",
             "missing": [],
             "status": "specified"
           },
-          "printed": false
+          "printed": true
         }
       ],
       "rect": [
         96.52,
-        17.78,
+        20.32,
         40.64,
-        52.07
+        57.15
       ],
       "pageSize": [
         297,
@@ -429,9 +442,9 @@
     {
       "sheet": "BETTY-USB",
       "page": 1,
-      "title": "USB 2.0 device",
+      "title": "USB-C / USB 2.0",
       "titles": [
-        "USB 2.0 device"
+        "USB-C / USB 2.0"
       ],
       "blocks": [
         "J1"
@@ -451,15 +464,29 @@
       "notes": [
         {
           "kind": "pcb",
-          "text": "J1  /  Socket axis Y 25.18 mm. Confirm panel cut and shell anchors.  /  see C1 mechanical schedule",
+          "text": "J1  /  Shell to chassis.",
           "references": [
             "J1"
           ],
           "evidence": {
-            "kind": "pcb",
             "ref": "J1",
-            "text": "Socket axis Y 25.18 mm. Confirm panel cut and shell anchors.",
-            "source": "C1 mechanical schedule",
+            "kind": "pcb",
+            "text": "Shell to chassis.",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        },
+        {
+          "kind": "design",
+          "text": "J1  /  USB 2.0 data only.",
+          "references": [
+            "J1"
+          ],
+          "evidence": {
+            "ref": "J1",
+            "kind": "design",
+            "text": "USB 2.0 data only.",
             "missing": [],
             "status": "specified"
           },
@@ -468,9 +495,9 @@
       ],
       "rect": [
         149.86,
-        17.78,
+        20.32,
         67.31,
-        140.97
+        135.89
       ],
       "pageSize": [
         297,
@@ -487,9 +514,9 @@
     {
       "sheet": "BETTY-USB",
       "page": 1,
-      "title": "W08 / 10 contacts",
+      "title": "W08 / MAIN J108",
       "titles": [
-        "W08 / 10 contacts"
+        "W08 / MAIN J108"
       ],
       "blocks": [
         "J2"
@@ -509,26 +536,40 @@
       "notes": [
         {
           "kind": "pcb",
-          "text": "J2  /  W08  Side entry. Guide the tail below MAIN.  /  see C1 mechanical schedule",
+          "text": "J2  /  Keep D+ and D- paired.",
           "references": [
             "J2"
           ],
           "evidence": {
-            "kind": "pcb",
             "ref": "J2",
-            "text": "W08  Side entry. Guide the tail below MAIN.",
-            "source": "C1 mechanical schedule",
+            "kind": "pcb",
+            "text": "Keep D+ and D- paired.",
             "missing": [],
             "status": "specified"
           },
-          "printed": false
+          "printed": true
+        },
+        {
+          "kind": "design",
+          "text": "J2  /  CC1 and CC2 to MAIN.",
+          "references": [
+            "J2"
+          ],
+          "evidence": {
+            "ref": "J2",
+            "kind": "design",
+            "text": "CC1 and CC2 to MAIN.",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
         }
       ],
       "rect": [
         229.87,
-        17.78,
+        20.32,
         48.26,
-        116.84
+        132.08
       ],
       "pageSize": [
         297,
@@ -601,11 +642,11 @@
   "sourcePDF": "../handoff/BETTY-USB.pdf",
   "fingerprints": {
     "native": {
-      "BETTY-USB.kicad_sch": "fc35e84565ff5a05c40378d41aa4d15f8bbeda4c03e1cad1b0e0a03fc8caacec",
+      "BETTY-USB.kicad_sch": "0595f981adf9801ef9d0b3e7b34ced81673f7ac50721b553f0ae18e5fca7fd52",
       "BETTY-USB.kicad_pro": "7468754e5016e3d0212dcac71bf49707ca0bcc18c452d6d14531d72cb12ef1d4"
     },
-    "pdf": "103671c3d74c2096d51f6d699237c95005593f5a0076acc29ea9ce23a2d5f89d",
-    "netlist": "ee4b7e1fbfc3f00a87bf3f316482fc38863e6d8046b31189990e69a9f8bd2ebc"
+    "pdf": "498bd20cacc3e0290af89cc9a916d6591ca77fdcb7622fe698c4eaee83f86016",
+    "netlist": "fe21261bb89bd6d59c75344eec10fd8f59617ea2564bf58d516b87390fd212f0"
   },
   "sourceSheets": 1,
   "sheets": [
@@ -645,11 +686,11 @@
       "id": "frame-5e74b11443c0be",
       "parentId": null,
       "kind": "detail",
-      "title": "10k linear / LEVEL",
+      "title": "LEVEL / 10k linear",
       "sourceSheet": "BETTY-USB",
       "sourcePage": 1,
       "geometryChecks": {
-        "protectedObjects": 31,
+        "protectedObjects": 29,
         "visibleSymbols": 1,
         "clippedObjects": 0,
         "sourceEdgeObjects": 0,
@@ -676,7 +717,7 @@
         "LEVEL_REF",
         "LEVEL_WIPER"
       ],
-      "labelSizePt": 11.2,
+      "labelSizePt": 12.09,
       "continuedWires": 3,
       "coverage": "complete",
       "warnings": [],
@@ -724,22 +765,22 @@
         }
       ],
       "sourceRectPt": [
-        43.74752,
-        47.34882,
-        240.65458,
-        247.86131
+        43.92033,
+        54.72188,
+        240.48178,
+        240.48825
       ],
       "drawingRectPt": [
-        253.61009,
+        229.86935,
         93.0,
-        866.38991,
+        890.13065,
         717.0
       ],
       "sourceRect": {
-        "x": 15.43304,
-        "y": 16.70304,
-        "width": 69.46392,
-        "height": 70.73392,
+        "x": 15.494,
+        "y": 19.304,
+        "width": 69.342,
+        "height": 65.532,
         "units": "mm"
       },
       "unverifiedFootprints": [
@@ -753,11 +794,11 @@
       "id": "frame-6d4aab2ff5965e",
       "parentId": null,
       "kind": "detail",
-      "title": "W04 / 3 contacts",
+      "title": "W04 / MAIN J104",
       "sourceSheet": "BETTY-USB",
       "sourcePage": 1,
       "geometryChecks": {
-        "protectedObjects": 15,
+        "protectedObjects": 17,
         "visibleSymbols": 1,
         "clippedObjects": 0,
         "sourceEdgeObjects": 0,
@@ -783,7 +824,7 @@
         "LEVEL_REF",
         "LEVEL_WIPER"
       ],
-      "labelSizePt": 14.77,
+      "labelSizePt": 13.49,
       "continuedWires": 3,
       "coverage": "complete",
       "warnings": [],
@@ -824,22 +865,22 @@
       ],
       "sourceRectPt": [
         271.33429,
-        48.13394,
+        55.33418,
         391.07061,
-        200.27459
+        221.87533
       ],
       "drawingRectPt": [
-        314.45267,
+        335.68468,
         93.0,
-        805.54733,
+        784.31532,
         717.0
       ],
       "pinMapPrinted": true,
       "sourceRect": {
         "x": 95.72,
-        "y": 16.98,
+        "y": 19.52,
         "width": 42.24,
-        "height": 53.67,
+        "height": 58.75,
         "units": "mm"
       },
       "unverifiedFootprints": [
@@ -853,11 +894,11 @@
       "id": "frame-9e3eba558b3b26",
       "parentId": null,
       "kind": "overview",
-      "title": "USB 2.0 device",
+      "title": "USB-C / USB 2.0",
       "sourceSheet": "BETTY-USB",
       "sourcePage": 1,
       "geometryChecks": {
-        "protectedObjects": 80,
+        "protectedObjects": 78,
         "visibleSymbols": 1,
         "clippedObjects": 0,
         "sourceEdgeObjects": 0,
@@ -909,7 +950,7 @@
         "USB_DP",
         "VBUS"
       ],
-      "labelSizePt": 5.54,
+      "labelSizePt": 5.74,
       "continuedWires": 4,
       "coverage": "limited",
       "warnings": [],
@@ -924,21 +965,21 @@
       ],
       "sourceRectPt": [
         421.75032,
-        47.34882,
+        54.54907,
         618.65738,
-        453.06835
+        445.8681
       ],
       "drawingRectPt": [
-        408.57765,
+        403.00533,
         93.0,
-        711.42235,
+        716.99467,
         717.0
       ],
       "sourceRect": {
         "x": 148.78304,
-        "y": 16.70304,
+        "y": 19.24304,
         "width": 69.46392,
-        "height": 143.12392,
+        "height": 138.04392,
         "units": "mm"
       },
       "unverifiedFootprints": [
@@ -952,7 +993,7 @@
       "id": "frame-9e3eba558b3b26-detail-1",
       "parentId": "frame-9e3eba558b3b26",
       "kind": "subview",
-      "title": "USB 2.0 device   /   J1",
+      "title": "USB-C / USB 2.0   /   J1",
       "sourceSheet": "BETTY-USB",
       "sourcePage": 1,
       "geometryChecks": {
@@ -1020,9 +1061,9 @@
       "overviewPage": 4,
       "sourceRectPt": [
         430.68508,
-        84.18478,
+        91.38503,
         515.27153,
-        383.83128
+        391.03153
       ],
       "drawingRectPt": [
         471.92631,
@@ -1032,7 +1073,7 @@
       ],
       "sourceRect": {
         "x": 151.935,
-        "y": 29.6975,
+        "y": 32.2375,
         "width": 29.84,
         "height": 105.705,
         "units": "mm"
@@ -1048,11 +1089,11 @@
       "id": "frame-6371165f449509",
       "parentId": null,
       "kind": "overview",
-      "title": "W08 / 10 contacts",
+      "title": "W08 / MAIN J108",
       "sourceSheet": "BETTY-USB",
       "sourcePage": 1,
       "geometryChecks": {
-        "protectedObjects": 35,
+        "protectedObjects": 41,
         "visibleSymbols": 1,
         "clippedObjects": 0,
         "sourceEdgeObjects": 0,
@@ -1090,7 +1131,7 @@
         "USB_DP",
         "VBUS"
       ],
-      "labelSizePt": 6.69,
+      "labelSizePt": 5.93,
       "continuedWires": 4,
       "coverage": "complete",
       "warnings": [],
@@ -1237,22 +1278,22 @@
       ],
       "sourceRectPt": [
         649.33709,
-        48.13394,
+        55.33418,
         790.67357,
-        383.88089
+        434.28262
       ],
       "drawingRectPt": [
-        428.66007,
+        443.63329,
         93.0,
-        691.33993,
+        676.36671,
         717.0
       ],
       "pinMapPrinted": true,
       "sourceRect": {
         "x": 229.07,
-        "y": 16.98,
+        "y": 19.52,
         "width": 49.86,
-        "height": 118.44,
+        "height": 133.68,
         "units": "mm"
       },
       "unverifiedFootprints": [
@@ -1266,7 +1307,7 @@
       "id": "frame-6371165f449509-detail-1",
       "parentId": "frame-6371165f449509",
       "kind": "subview",
-      "title": "W08 / 10 contacts   /   J2",
+      "title": "W08 / MAIN J108   /   J2",
       "sourceSheet": "BETTY-USB",
       "sourcePage": 1,
       "geometryChecks": {
@@ -1453,9 +1494,9 @@
       ],
       "sourceRectPt": [
         718.68721,
-        116.58589,
+        123.78614,
         778.92388,
-        292.07774
+        299.27799
       ],
       "drawingRectPt": [
         452.90762,
@@ -1466,7 +1507,7 @@
       "pinMapPrinted": true,
       "sourceRect": {
         "x": 253.535,
-        "y": 41.1275,
+        "y": 43.6675,
         "width": 21.25,
         "height": 61.9075,
         "units": "mm"

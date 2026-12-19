@@ -113,7 +113,7 @@ def front(axes):
             text(224, 9.35, "CONTROL", 2.0, ICE, track=0.08),
             text(224, 12.55, "ONLY", 1.94, ICE, track=0.08),
             text(217.5, 48, "NETWORK", 2.52, AQUA, track=0.13),
-            text(210.5, 51.7, "USB-C + PD", 2.1, INK, track=0.03),
+            text(axes["USB-C"][0], axes["USB-C"][1] - 3.88, "USB-C", 1.98, INK, track=0.03),
             text(209.75, 60.15, "PHONES", 2.36, INK, track=0.07),
             text(225.5, 54.1, "LEVEL", 2.42, AQUA, track=0.07),
         ]
@@ -152,7 +152,9 @@ def rear(axes):
         text(53, 46, "HW REV", 2.6, ICE, "start", 0.15),
         rect(68, 42.7, 13, 6.6, INK, 0.6),
         text(10, 55.2, "SERIAL NO.", 2.7, ICE, "start", 0.18),
-        rect(10, 59, 71, 11, INK, 0.8),
+        rect(10, 58, 46, 10, INK, 0.8),
+        qr(61, 53, 20),
+        text(10, 73, "UNPOWERED PROTOTYPE", 2.55, AMBER, "start", .05),
         text(122, 10.5, "MIXER CHAIN", 3.1, INK, track=0.53),
     ]
     for name in ["LINK A", "LINK B"]:
@@ -162,14 +164,17 @@ def rear(axes):
         [
             text(122, 62.5, "LINK B  →  LINK A", 3.2, INK, track=0.15),
             text(122, 69, "MIXERS ONLY   /   NO LAN OR PoE", 2.32, BLUE, track=0.1),
-            text(186, 43.1, "AC IN   /   POWER", 3.25, INK, track=0.16),
-            qr(211.5, 10, 20),
-            text(221.5, 34, "HANDBOOK", 2.18, ICE, track=0.09),
-            line(163, 49, 229, 49),
-            rect(163, 54, 1, 15, AMBER),
-            text(168, 56.5, "UNPOWERED PROTOTYPE", 3.04, AMBER, "start", 0.19),
-            text(168, 63, "AC rating pending", 3.05, INK, "start", 0.04, 500),
-            text(168, 68, "Do not connect to mains", 3.05, INK, "start", 0.04, 500),
+            text(174.8, 42.35, "AC IN", 2.85, INK, track=0.16),
+            text(202.8, 42.35, "AC OUT", 2.85, AMBER, track=0.16),
+            text(225.8, 16, "RACK", 2.4, INK),
+            text(225.8, 21, "OUT", 2.45, AMBER),
+            text(225.8, 25, "LIVE", 2.45, AMBER),
+            line(209, 58, 231, 58),
+            text(220, 50, "IEC IN", 3.6, INK, track=0.1),
+            text(220, 54.5, "LOCAL  I / O", 2.45, ICE),
+            text(220, 63, "ONE FEED", 2.75, AMBER, track=.05),
+            text(220, 68, "ONLY", 3.2, AMBER, track=.15),
+            text(220, 73, "NO MAINS", 2.5, ICE),
         ]
     )
     return out
@@ -200,7 +205,7 @@ def openings(dxf, face, axes):
             cuts.append(shape)
             centres.add((round(x, 3), round(y, 3)))
     assert set(axes.values()) <= centres
-    assert len(cuts) == (49 if face == "front" else 7)
+    assert len(cuts) == (49 if face == "front" else 12)
     return cuts
 
 
@@ -354,9 +359,9 @@ def print_and_check(svg):
                 "PHONES",
                 "NETWORK",
                 "WI-FI",
-                "USB-C + PD",
+                "USB-C",
                 "LINK B",
-                "AC IN",
+                "AC IN", "AC OUT", "IEC IN",
             ]
         )
         pix = page.get_pixmap(dpi=300)
@@ -379,7 +384,7 @@ def main():
             for r in rows
             if r["face"] == face
         }
-        assert len(axes) == (19 if face == "front" else 3)
+        assert len(axes) == (19 if face == "front" else 4)
         cuts = openings(dxf, face, axes)
         panels[face] = make_face(face, axes, cuts)
     print_and_check(sheet(panels))

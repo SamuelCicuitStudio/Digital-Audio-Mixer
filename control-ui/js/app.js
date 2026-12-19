@@ -118,6 +118,7 @@ function reconfigure(fn) {
     "Apply muted",
     () => {
       commitBoundary(() => {
+        resetPhones();
         const oldCount = state.count;
         fn();
         if (state.count !== oldCount) delete state.roster;
@@ -262,6 +263,9 @@ function act(b) {
       if (crosses(t, ui.bus)) return;
       change(() => (t.sends[ui.bus].raw = !t.sends[ui.bus].raw));
       break;
+    case "auxMode":
+      auxModeDialog(t);
+      break;
     case "auxRename":
       auxNameDialog();
       break;
@@ -387,7 +391,7 @@ function act(b) {
       if (!allowPhantom(input)) return;
       modal(
         (input.phantom ? "Disable" : "Enable") + " 48 V?",
-        `<p>${unitName(input.box)} · FLEX ${num(input.i)} · ${esc(input.name)} · Mic XLR</p><p>This preview will mute only this input. Check the microphone and cable before enabling phantom. Unmute separately.</p>`,
+        `<p>${unitName(input.box)} · FLEX ${num(input.i)} · ${esc(input.name)} · Mic XLR</p><p>Simulated P48 request only. This mutes the input. The hardware has no verified discharge feedback. Keep physical phantom off. Unmute separately.</p>`,
         input.phantom ? "Mute and disable" : "Mute and enable",
         () =>
           commitBoundary(() => {
@@ -610,7 +614,7 @@ document.addEventListener("pointerdown", (e) => {
   const el = e.target.closest("[data-fader], #graph, #curve, input[type=range]");
   if (!el) return;
   if (el.type === "range") {
-    if (el.closest(".player-view")) return;
+    if (el.closest(".player-view, .auxSetup")) return;
     remember();
     return;
   }

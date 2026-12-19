@@ -4,8 +4,8 @@
   "root": "BETTY-HP.kicad_sch",
   "project": "BETTY-HP.kicad_pro",
   "components": 2,
-  "terminals": 9,
-  "sourcePinsChecked": 9,
+  "terminals": 10,
+  "sourcePinsChecked": 10,
   "pages": 1,
   "organization": "flat",
   "structure": {
@@ -14,7 +14,7 @@
     "overview": null,
     "issues": {}
   },
-  "pageDecision": "One A4 sheet holds 2 parts. With an A3 limit, a 1.27 mm label is about 6.53 px at the smallest whole-page view on a 1920 x 1080 display. The selected drawing has 0 label fallbacks, 0 print conflicts and 2 wire crossings.",
+  "pageDecision": "One A4 sheet holds 2 parts. With an A4 limit, a 1.27 mm label is about 6.53 px at the smallest whole-page view on a 1920 x 1080 display. The selected drawing has 0 label fallbacks, 0 print conflicts and 2 wire crossings.",
   "visibility": {
     "paper": [
       "A4"
@@ -39,8 +39,8 @@
     "views": 2,
     "components": 2,
     "warnings": 0,
-    "links": 19,
-    "seconds": 0.41
+    "links": 22,
+    "seconds": 0.673
   },
   "cache": {
     "reused": 2,
@@ -55,7 +55,7 @@
         "netlist": 1,
         "svg": 1
       },
-      "seconds": 0.8796,
+      "seconds": 0.9859,
       "fallbacks": []
     },
     "handoff": {
@@ -65,7 +65,7 @@
         "pdf": 1,
         "erc": 1
       },
-      "seconds": 6.1007,
+      "seconds": 8.4244,
       "fallbacks": []
     }
   },
@@ -80,7 +80,7 @@
   "bypassReview": [],
   "reading": {
     "frames": 2,
-    "wireSegments": 29,
+    "wireSegments": 31,
     "wireCrossings": 2,
     "busEntries": 0,
     "maxJunctionDegree": 2,
@@ -88,7 +88,8 @@
     "localNetworksDetached": 0,
     "sharedFrames": 0,
     "notes": {
-      "pcb": 2
+      "design": 3,
+      "pcb": 1
     },
     "directLinks": 3,
     "labelLinks": 0,
@@ -114,11 +115,11 @@
   "missingPartFacts": 0,
   "review": "index.html",
   "handoff": "handoff/review.json",
-  "sourceSHA256": "82021fbe3dcf6a1d8861f6423fdb336d84e779ff79cd754696de5624a174d5db",
-  "electricalSHA256": "74c09abfa4e1e08f9eb4801b742d7be597e466d161c10e684c9775ab2443c8b2",
+  "sourceSHA256": "1d585d62d8fc9e1f8bcd411b440ad15fe6fb4fb95afbe540cb8f56173b3a9da8",
+  "electricalSHA256": "1349906b11f4832e252a5dd0f6c4a2963fe6207f799788d8de1197d217283ad3",
   "changes": [],
   "seconds": {
-    "drawing": 1.21,
-    "package": 6.66
+    "drawing": 1.33,
+    "package": 9.25
   }
 }

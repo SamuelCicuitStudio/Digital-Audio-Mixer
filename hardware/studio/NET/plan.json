@@ -4,22 +4,136 @@
   "title": "NETWORK outlet",
   "annotations": [
     {
-      "kind": "pcb",
       "ref": "J1",
-      "text": "Check G contact and flange. No assumed chassis bond.",
-      "source": "C1 mechanical schedule"
+      "kind": "design",
+      "text": "Pin SH represents G."
     },
     {
+      "ref": "J1",
       "kind": "pcb",
+      "text": "Check flange bond."
+    },
+    {
       "ref": "J2",
-      "text": "W05  Lift vertically before sliding out the front assembly.",
-      "source": "C1 mechanical schedule"
+      "kind": "design",
+      "text": "1-2, 3-6, 4-5, 7-8."
+    },
+    {
+      "ref": "J2",
+      "kind": "pcb",
+      "text": "Preserve all four pairs."
     }
   ],
+  "policy": {
+    "maxPaper": "A4",
+    "sheets": "single"
+  },
   "blocks": [
     {
+      "id": "J1",
+      "title": "NETWORK / etherCON",
+      "renderer": "device",
+      "model": {
+        "devices": [
+          {
+            "reference": "J1",
+            "part": "NE8FBH-M-Gb",
+            "pins": [
+              {
+                "number": "1",
+                "name": "1",
+                "net": "NET_LINE_AP",
+                "type": "passive",
+                "side": "right"
+              },
+              {
+                "number": "2",
+                "name": "2",
+                "net": "NET_LINE_AN",
+                "type": "passive",
+                "side": "right"
+              },
+              {
+                "number": "3",
+                "name": "3",
+                "net": "NET_LINE_BP",
+                "type": "passive",
+                "side": "right"
+              },
+              {
+                "number": "4",
+                "name": "4",
+                "net": "NET_LINE_CP",
+                "type": "passive",
+                "side": "right"
+              },
+              {
+                "number": "5",
+                "name": "5",
+                "net": "NET_LINE_CN",
+                "type": "passive",
+                "side": "right"
+              },
+              {
+                "number": "6",
+                "name": "6",
+                "net": "NET_LINE_BN",
+                "type": "passive",
+                "side": "right"
+              },
+              {
+                "number": "7",
+                "name": "7",
+                "net": "NET_LINE_DP",
+                "type": "passive",
+                "side": "right"
+              },
+              {
+                "number": "8",
+                "name": "8",
+                "net": "NET_LINE_DN",
+                "type": "passive",
+                "side": "right"
+              },
+              {
+                "number": "SH",
+                "name": "SH",
+                "net": "NET_G",
+                "type": "passive",
+                "side": "right"
+              }
+            ],
+            "symbol": "Connector:RJ45_Shielded",
+            "footprint": "BETTY:NE8FBH-M-Gb",
+            "ic_fields": {
+              "Description": "RJ connector, 8P8C (8 positions 8 connected), Shielded",
+              "Manufacturer": "Neutrik",
+              "MPN": "NE8FBH-M-Gb",
+              "Datasheet": "https://www.neutrik.com/en/product/ne8fbh-m-gb",
+              "Pad review": "SH maps to contact G. Bonding remains open."
+            }
+          }
+        ],
+        "components": [],
+        "layout": {},
+        "power_nets": [],
+        "ground_nets": [],
+        "signal_nets": [
+          "NET_G",
+          "NET_LINE_AN",
+          "NET_LINE_AP",
+          "NET_LINE_BN",
+          "NET_LINE_BP",
+          "NET_LINE_CN",
+          "NET_LINE_CP",
+          "NET_LINE_DN",
+          "NET_LINE_DP"
+        ]
+      }
+    },
+    {
       "id": "J2",
-      "title": "W05 / 9 contacts",
+      "title": "W05 / MAIN J105",
       "renderer": "device",
       "model": {
         "devices": [
@@ -32,63 +146,63 @@
                 "name": "Pin_1",
                 "net": "NET_LINE_AP",
                 "type": "passive",
-                "side": "Right"
+                "side": "Left"
               },
               {
                 "number": "2",
                 "name": "Pin_2",
                 "net": "NET_LINE_AN",
                 "type": "passive",
-                "side": "Right"
+                "side": "Left"
               },
               {
                 "number": "3",
                 "name": "Pin_3",
                 "net": "NET_LINE_BP",
                 "type": "passive",
-                "side": "Right"
+                "side": "Left"
               },
               {
                 "number": "4",
                 "name": "Pin_4",
                 "net": "NET_LINE_CP",
                 "type": "passive",
-                "side": "Right"
+                "side": "Left"
               },
               {
                 "number": "5",
                 "name": "Pin_5",
                 "net": "NET_LINE_CN",
                 "type": "passive",
-                "side": "Right"
+                "side": "Left"
               },
               {
                 "number": "6",
                 "name": "Pin_6",
                 "net": "NET_LINE_BN",
                 "type": "passive",
-                "side": "Right"
+                "side": "Left"
               },
               {
                 "number": "7",
                 "name": "Pin_7",
                 "net": "NET_LINE_DP",
                 "type": "passive",
-                "side": "Right"
+                "side": "Left"
               },
               {
                 "number": "8",
                 "name": "Pin_8",
                 "net": "NET_LINE_DN",
                 "type": "passive",
-                "side": "Right"
+                "side": "Left"
               },
               {
                 "number": "9",
                 "name": "Pin_9",
                 "net": "NET_G",
                 "type": "passive",
-                "side": "Right"
+                "side": "Left"
               }
             ],
             "symbol": "Connector_Generic:Conn_01x09",
@@ -117,161 +231,53 @@
           "NET_LINE_DP"
         ]
       }
-    },
-    {
-      "id": "J1",
-      "title": "NETWORK",
-      "renderer": "device",
-      "model": {
-        "devices": [
-          {
-            "reference": "J1",
-            "part": "NE8FBH-M-Gb",
-            "pins": [
-              {
-                "number": "1",
-                "name": "1",
-                "net": "NET_LINE_AP",
-                "type": "passive",
-                "side": "left"
-              },
-              {
-                "number": "2",
-                "name": "2",
-                "net": "NET_LINE_AN",
-                "type": "passive",
-                "side": "left"
-              },
-              {
-                "number": "3",
-                "name": "3",
-                "net": "NET_LINE_BP",
-                "type": "passive",
-                "side": "left"
-              },
-              {
-                "number": "4",
-                "name": "4",
-                "net": "NET_LINE_CP",
-                "type": "passive",
-                "side": "left"
-              },
-              {
-                "number": "5",
-                "name": "5",
-                "net": "NET_LINE_CN",
-                "type": "passive",
-                "side": "left"
-              },
-              {
-                "number": "6",
-                "name": "6",
-                "net": "NET_LINE_BN",
-                "type": "passive",
-                "side": "left"
-              },
-              {
-                "number": "7",
-                "name": "7",
-                "net": "NET_LINE_DP",
-                "type": "passive",
-                "side": "left"
-              },
-              {
-                "number": "8",
-                "name": "8",
-                "net": "NET_LINE_DN",
-                "type": "passive",
-                "side": "left"
-              },
-              {
-                "number": "SH",
-                "name": "SH",
-                "net": "NET_G",
-                "type": "passive",
-                "side": "left"
-              }
-            ],
-            "symbol": "Connector:RJ45_Shielded",
-            "ic_fields": {
-              "Description": "RJ connector, 8P8C (8 positions 8 connected), Shielded",
-              "Manufacturer": "Neutrik",
-              "MPN": "NE8FBH-M-Gb",
-              "Datasheet": "https://www.neutrik.com/en/product/ne8fbh-m-gb",
-              "Pad review": "Library SH represents contact G. Confirm drawing before footprint."
-            }
-          }
-        ],
-        "components": [],
-        "layout": {},
-        "power_nets": [],
-        "ground_nets": [],
-        "signal_nets": [
-          "NET_G",
-          "NET_LINE_AN",
-          "NET_LINE_AP",
-          "NET_LINE_BN",
-          "NET_LINE_BP",
-          "NET_LINE_CN",
-          "NET_LINE_CP",
-          "NET_LINE_DN",
-          "NET_LINE_DP"
-        ]
-      }
     }
   ],
   "links": {
     "NET_G": {
-      "J2": "passive",
-      "J1": "passive"
+      "J1": "passive",
+      "J2": "passive"
     },
     "NET_LINE_AN": {
-      "J2": "passive",
-      "J1": "passive"
+      "J1": "passive",
+      "J2": "passive"
     },
     "NET_LINE_AP": {
-      "J2": "passive",
-      "J1": "passive"
+      "J1": "passive",
+      "J2": "passive"
     },
     "NET_LINE_BN": {
-      "J2": "passive",
-      "J1": "passive"
+      "J1": "passive",
+      "J2": "passive"
     },
     "NET_LINE_BP": {
-      "J2": "passive",
-      "J1": "passive"
+      "J1": "passive",
+      "J2": "passive"
     },
     "NET_LINE_CN": {
-      "J2": "passive",
-      "J1": "passive"
+      "J1": "passive",
+      "J2": "passive"
     },
     "NET_LINE_CP": {
-      "J2": "passive",
-      "J1": "passive"
+      "J1": "passive",
+      "J2": "passive"
     },
     "NET_LINE_DN": {
-      "J2": "passive",
-      "J1": "passive"
+      "J1": "passive",
+      "J2": "passive"
     },
     "NET_LINE_DP": {
-      "J2": "passive",
-      "J1": "passive"
+      "J1": "passive",
+      "J2": "passive"
     }
   },
-  "policy": {},
   "sheets": [
     {
-      "id": "J2",
-      "title": "W05 / 9 contacts",
+      "id": "Section_01",
+      "title": "NETWORK / etherCON / W05 / MAIN J105",
       "blocks": [
+        "J1",
         "J2"
-      ]
-    },
-    {
-      "id": "J1",
-      "title": "NETWORK",
-      "blocks": [
-        "J1"
       ]
     }
   ]

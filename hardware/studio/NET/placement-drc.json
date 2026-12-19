@@ -1,0 +1,243 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-19T06:48:50",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [],
+    "source": "BETTY-NET.kicad_pcb",
+    "unconnected_items": [
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 1 [/NET_LINE_AP] of J2",
+                    "pos": {
+                        "x": 142.5,
+                        "y": 84.0
+                    },
+                    "uuid": "44a00f05-8a39-4d2f-87ae-88cbd34e6721"
+                },
+                {
+                    "description": "PTH pad 1 [/NET_LINE_AP] of J1",
+                    "pos": {
+                        "x": 150.72,
+                        "y": 90.14
+                    },
+                    "uuid": "e22cc218-374a-4c07-a4cd-aa348d99e2cb"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 2 [/NET_LINE_AN] of J2",
+                    "pos": {
+                        "x": 144.0,
+                        "y": 84.0
+                    },
+                    "uuid": "7b17ae61-9dd5-4d18-a61e-ab5a3e73c18d"
+                },
+                {
+                    "description": "PTH pad 2 [/NET_LINE_AN] of J1",
+                    "pos": {
+                        "x": 151.99,
+                        "y": 90.14
+                    },
+                    "uuid": "6f1a98c2-3a34-4b0f-af2c-6f36bce9ec4f"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 3 [/NET_LINE_BP] of J2",
+                    "pos": {
+                        "x": 145.5,
+                        "y": 84.0
+                    },
+                    "uuid": "0c8f2d48-596a-463e-ba6d-442ef56c5f0c"
+                },
+                {
+                    "description": "PTH pad 3 [/NET_LINE_BP] of J1",
+                    "pos": {
+                        "x": 153.26,
+                        "y": 90.14
+                    },
+                    "uuid": "6c0ca2ac-97af-426a-a115-395cba1ca893"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 4 [/NET_LINE_CP] of J2",
+                    "pos": {
+                        "x": 147.0,
+                        "y": 84.0
+                    },
+                    "uuid": "e49e1913-fe30-48a0-b698-6f3009ecdd85"
+                },
+                {
+                    "description": "PTH pad 4 [/NET_LINE_CP] of J1",
+                    "pos": {
+                        "x": 158.34,
+                        "y": 90.14
+                    },
+                    "uuid": "431a3b4c-04d7-4133-9a3e-dcae1e009202"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 5 [/NET_LINE_CN] of J2",
+                    "pos": {
+                        "x": 148.5,
+                        "y": 84.0
+                    },
+                    "uuid": "dd25b2af-5165-419f-b00d-c74b294f0096"
+                },
+                {
+                    "description": "PTH pad 5 [/NET_LINE_CN] of J1",
+                    "pos": {
+                        "x": 159.61,
+                        "y": 90.14
+                    },
+                    "uuid": "98af481c-8ce5-418f-963d-116b2586b989"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 6 [/NET_LINE_BN] of J2",
+                    "pos": {
+                        "x": 150.0,
+                        "y": 84.0
+                    },
+                    "uuid": "acbd04fb-2a72-43d7-870e-54ada5817b50"
+                },
+                {
+                    "description": "PTH pad 6 [/NET_LINE_BN] of J1",
+                    "pos": {
+                        "x": 154.53,
+                        "y": 90.14
+                    },
+                    "uuid": "fb6bf8f3-7efe-4d0b-be0a-ca14c35bf917"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 7 [/NET_LINE_DP] of J2",
+                    "pos": {
+                        "x": 151.5,
+                        "y": 84.0
+                    },
+                    "uuid": "0001ad0e-6df0-4835-9814-866de6a3fa25"
+                },
+                {
+                    "description": "PTH pad 7 [/NET_LINE_DP] of J1",
+                    "pos": {
+                        "x": 155.8,
+                        "y": 90.14
+                    },
+                    "uuid": "a2b7e8f2-1096-49f8-a58f-ddc87a671350"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 8 [/NET_LINE_DN] of J2",
+                    "pos": {
+                        "x": 153.0,
+                        "y": 84.0
+                    },
+                    "uuid": "5b2b3eeb-9556-49d9-ad11-c61f3cc97255"
+                },
+                {
+                    "description": "PTH pad 8 [/NET_LINE_DN] of J1",
+                    "pos": {
+                        "x": 157.07,
+                        "y": 90.14
+                    },
+                    "uuid": "bcd9631a-b1d6-4b11-a05c-e6300d5ae0f7"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad SH [/NET_G] of J1",
+                    "pos": {
+                        "x": 149.45,
+                        "y": 90.14
+                    },
+                    "uuid": "5ac22eb7-43a7-4c65-9737-1f917549646b"
+                },
+                {
+                    "description": "PTH pad 9 [/NET_G] of J2",
+                    "pos": {
+                        "x": 154.5,
+                        "y": 84.0
+                    },
+                    "uuid": "b9017ab6-546c-46bc-8faa-dbe7ece27bdd"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        }
+    ],
+    "violations": []
+}

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BETTY · Board fit in 3D</title>
+<title>BETTY · Enclosure and board fit</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#1b3442;background:#f1f5f6;font:14px/1.45 system-ui,sans-serif}
 button,input,label{cursor:pointer}button,select{font:inherit;color:inherit;border-radius:7px;border:1px solid #ccdadf;background:white;padding:7px 10px}
@@ -27,19 +27,38 @@ i{display:block;flex:none;width:9px;height:16px;border-radius:3px}.size{font-siz
 #home{background:#e4f3ef;color:#12625f;border:0;justify-content:center;margin:0 0 15px}
 #pick{max-width:100%;min-width:110px;font-weight:600;color:#145956}
 #hint{font-size:11px;margin-left:auto}#detail{font-variant-numeric:tabular-nums}
-@media(max-width:780px){header{padding:9px 11px;font-size:12px}main{display:block;height:auto}section{height:62dvh;min-height:410px}aside{border:0;border-top:1px solid #d1dee2}nav,footer{padding:7px;font-size:12px;gap:4px}button,select{padding:6px}#hint{display:none}header small{font-size:10px}#read{font-size:11px}}
+@media(max-width:780px){header{padding:9px 11px;font-size:12px}main{display:block;height:auto}section{height:73dvh;min-height:525px}aside{border:0;border-top:1px solid #d1dee2}nav,footer{padding:7px;font-size:12px;gap:4px}button,select{padding:6px}#hint{display:none}header small{font-size:10px}#read{font-size:11px}}
+#files{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+#files a{color:#08675e;background:#e6f5f1;padding:7px 10px;border-radius:6px;font-weight:600;font-size:13px}
+#files a:focus-visible{outline:2px solid #08675e}
+details{margin:4px 0;border:1px solid #dae5e8;padding:7px;border-radius:7px;background:#f7fafb}
+summary{cursor:pointer;font-size:13px;color:#1b5660;font-weight:600}
+#layers{display:flex;flex-wrap:wrap;gap:3px 10px;padding-top:7px;font-size:12px}
+#read{max-width:calc(100% - 22px);padding:3px 7px;border-radius:5px;background:#f3f8f9da}
+@media(max-width:480px){header small{display:none}nav{gap:4px}#pick{max-width:51%}#scene{min-height:218px}}
 </style>
-<header><strong>BETTY</strong>Board fit in 3D <small>C1 &nbsp; / &nbsp; Mechanical proposal</small></header>
+<header><strong>BETTY</strong>Enclosure and board fit <small>C1 &nbsp; / &nbsp; Mechanical proposal</small></header>
 <main>
 <section>
 <nav><select id="pick" aria-label="Isolate a board"></select>
-<button data-mode="inside">Inside</button><button data-mode="spread">Exploded</button><button data-mode="top">Plan</button><button data-mode="front">Front</button><button data-mode="rear">Rear</button><button data-mode="below">Below</button><button data-mode="right">Side</button>
+<button data-mode="angle">Enclosure</button><button data-mode="inside">Inside</button><button data-mode="spread">Exploded</button><button data-mode="top">PCB plan</button><button data-mode="front">Front</button><button data-mode="rear">Rear</button><button data-mode="ac">Rear AC</button><button data-mode="bay">Inside power bay</button><button data-mode="lid">Lid</button><button data-mode="air">Fan</button><button data-mode="below">Below</button><button data-mode="right">Side</button>
 </nav>
 <div id="scene"><canvas id="mesh" aria-label="3D board assembly. Drag to rotate, click a board or use the selector." tabindex="0"></canvas><canvas id="overlay"></canvas>
 <div id="read">Loading the model…</div><div id="scale"><button id="minus" aria-label="Zoom out">−</button><button id="reset">Fit</button><button id="plus" aria-label="Zoom in">+</button></div></div>
-<footer><label><input type="checkbox" id="case">Case</label><label><input type="checkbox" id="plates">Panels</label><label><input type="checkbox" id="cables" checked>Leads</label><label><input type="checkbox" id="tags" checked>Labels</label><label><input type="checkbox" id="mount">Fixings</label><span id="hint">Drag to orbit · Shift-drag to pan · Scroll to zoom</span></footer>
+<footer><label><input type="checkbox" id="case">Shell</label><label><input type="checkbox" id="cover">Lid</label><label><input type="checkbox" id="plates">Panels</label><label><input type="checkbox" id="decals" checked>Artwork</label><label><input type="checkbox" id="cables" checked>Leads</label><label><input type="checkbox" id="tags" checked>Callouts</label><label><input type="checkbox" id="dims">Dimensions</label><label><input type="checkbox" id="mount">Fixings</label><span id="hint">Drag to orbit · Shift-drag to pan · Scroll to zoom</span></footer>
 </section>
-<aside><div id="detail"></div></aside>
+<aside>
+<details id="options"><summary>Assembly layers</summary><div id="layers">
+<label><input type="checkbox" checked id="pcbs">Boards</label>
+<label><input type="checkbox" checked id="packages">MAIN parts</label>
+<label><input type="checkbox" checked id="handles">Handles</label>
+<label><input type="checkbox" checked id="feet">Feet</label>
+<label><input type="checkbox" checked id="fan">Fan</label>
+<label><input type="checkbox" checked id="supply">Power bay</label>
+<label><input type="checkbox" checked id="spaces">Service space</label>
+</div></details>
+<div id="files"><a id="printLabels" href="data:application/pdf;base64,@PRINT@" download="Betty-labels-A4.pdf">A4 panel artwork ↓</a></div>
+<div id="detail"></div></aside>
 </main>
 <script>
 const model=@DATA@;
@@ -56,16 +75,61 @@ const fmt=a=>a.join(" · "),size=b=>boards[b].size.slice(0,2).join(" × ");
 const check=id=>$(id).checked;
 const moves={TOP:[0,0,56],BOT:[0,0,-38],NET:[31,0,51],USB:[31,0,0],HP:[31,0,-30],BAY:[-22,0,0],MAIN:[0,30,0],CASE:[31,0,70]};
 function offset(b){return mode==="spread"?moves[b]||[0,0,0]:[0,0,0]}
+const exterior=name=>["angle","lid","front","rear","ac"].includes(name);
+const inlet=ports.find(p=>p.key==="AC-IO"),iec=ports.find(p=>p.key==="IEC-IN");
 function shown(p){
  const {b,k,type}=p;
  if(type==="lead")return check("cables")&&mode!=="spread"&&related(cables.find(a=>a.key===k))&&(!selected.startsWith("W")||k===selected);
- if(type==="cover")return false;
+ if(type==="cover")return check("cover");
+ if(type==="handle")return check("case")&&check("handles");
+ if(type==="foot")return check("case")&&check("feet");
+ if(type==="board"&&!check("pcbs"))return false;
+ if(type==="package"&&!check("packages"))return false;
+ if(type==="reserve"&&!check("spaces"))return false;
+ if(type==="fan")return check("fan")&&active(b);
+ if(b==="BAY"&&!check("supply"))return false;
  if(type==="shell")return check("case");
  if(type==="panel")return check("plates");
  if(k==="RF")return focus==="ALL"||focus==="STRIP";
  return active(b);
 }
+// Sample each print on the exterior panel only. The identity and depth
+// buffers protect recesses, cutouts, flanges, plugs and the case lip.
+const skins=[],art=@ART@;
+async function skin(svg){
+ const img=new Image();
+ img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+ await img.decode();
+ const surface=document.createElement("canvas");
+ surface.width=img.naturalWidth;surface.height=img.naturalHeight;
+ const c=surface.getContext("2d");
+ c.drawImage(img,0,0);
+ skins.push(c.getImageData(0,0,surface.width,surface.height));
+}
+function printPanel(frame,depth,sc,sx,sy,ca,sa,ct,st){
+ if(!check("plates")||!check("decals")||Math.abs(ca*ct)<.03)return;
+ const front=ca*ct>0, img=skins[front?0:1], side=front?"front":"rear";
+ const {width:w,height:h,data:pixels}=frame,body=model.body;
+ const [dx,dd,dy]=offset("CASE"),plane=(front?-model.inset:model.inset-body.depth)-dd;
+ const id=parts.find(p=>p.type==="panel"&&p.k===side).i;
+ const xscale=img.width/(body.width-6),yscale=img.height/(body.height-6);
+ for(let row=0;row<h;row++){
+  const q=(row-sy)/sc;
+  for(let col=0,i=row*w;col<w;col++,i++){
+   if(hit[i]!==id)continue;
+   const u=(col-sx)/sc,f=q*st+depth[i]/sc*ct;
+   if(Math.abs(f*ca-u*sa-plane)>.025)continue;
+   const x=u*ca+f*sa-dx,y=depth[i]/sc*st-q*ct-dy;
+   const a=Math.floor(((front?x:body.width-x)-3)*xscale),b=Math.floor((body.height-y-3)*yscale);
+   if(a<0||a>=img.width||b<0||b>=img.height)continue;
+   const j=(b*img.width+a)*4;
+   if(img.data[j+3]<128)continue;
+   for(let k=0;k<3;k++)pixels[i*4+k]=img.data[j+k];
+  }
+ }
+}
 async function load(){
+ for(const svg of art)await skin(svg);
  const bin=Uint8Array.from(atob("@MESH@"),c=>c.charCodeAt(0));
  const view=new DataView(await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream("deflate"))).arrayBuffer());
  let j=0;
@@ -77,7 +141,12 @@ async function load(){
  }
  if(j!==view.byteLength)throw Error("Unexpected mesh data");
  new ResizeObserver(draw).observe(can);
- choose(location.hash.slice(1) in choices?location.hash.slice(1):"ALL");
+ function route(){
+  const key=location.hash.slice(1);
+  choose(Object.hasOwn(choices,key)?key:"ALL");
+  if([...document.querySelectorAll("[data-mode]")].some(b=>b.dataset.mode===key))camera(key);
+ }
+ route();window.addEventListener("hashchange",route);
 }
 function draw(){if(!queued){queued=true;requestAnimationFrame(paint)}}
 function paint(){
@@ -96,12 +165,23 @@ function paint(){
   for(let i=0;i<v.length;i+=3){
    const x=v[i]+a,y=v[i+1]+c,z=v[i+2]-d,u=x*ca-z*sa,f=x*sa+z*ca,q=f*st-y*ct;
    t[i]=u;t[i+1]=q;t[i+2]=f*ct+y*st;
-   if(focus!=="ALL"&&["panel","shell","lead"].includes(type))continue;
+   if(focus!=="ALL"&&["panel","shell","lead","cover","handle","foot"].includes(type))continue;
    l=Math.min(l,u);r=Math.max(r,u);top=Math.min(top,q);bot=Math.max(bot,q);
   }
  }
- const sc=zoom*Math.min((w-Math.min(130*ratio,w*.17))/(r-l),(h-Math.min(144*ratio,h*.36))/(bot-top));
- const sx=w/2-(l+r)*sc/2+pan[0]*ratio,sy=h/2-(top+bot)*sc/2+pan[1]*ratio;
+ const border=exterior(mode)?100:130;
+ if(mode==="bay"){
+  const u=56*ca+94*sa,q=(56*sa-94*ca)*st-40*ct;
+  l=u-83;r=u+83;top=q-63;bot=q+63;
+ }
+ if(mode==="ac"){
+  const u=inlet.X*ca+inlet.D*sa,q=(inlet.X*sa-inlet.D*ca)*st-inlet.Y*ct;
+  l=u-40;r=u+47;top=q-23;bot=q+58;
+ }
+ const sc=zoom*(mode==="lid"?Math.min(w,h)/125:Math.min((w-Math.min(border*ratio,w*.17))/(r-l),(h-Math.min(144*ratio,h*.36))/(bot-top)));
+ const cx=model.body.width/2,cz=-model.body.depth/2;
+ const sx=w/2-(mode==="lid"?cx*ca-cz*sa:(l+r)/2)*sc+pan[0]*ratio;
+ const sy=h/2-(mode==="lid"?(cx*sa+cz*ca)*st-model.body.height*ct:(top+bot)/2)*sc+pan[1]*ratio;
  project=(point,b)=>{
   const off=offset(b),x=point[0]+off[0],y=point[2]+off[2],z=-point[1]-off[1];
   return [(sx+(x*ca-z*sa)*sc)/ratio,(sy+((x*sa+z*ca)*st-y*ct)*sc)/ratio];
@@ -132,6 +212,7 @@ function paint(){
    }
   }
  }
+ printPanel(frame,depth,sc,sx,sy,ca,sa,ct,st);
  if(!drag){
   const step=Math.max(2,Math.min(14,Math.round(sc*1.25))),up=w*step;
   const sample=[step,-step,up,-up,up+step,up-step,-up+step,-up-step];
@@ -194,12 +275,21 @@ function annotations(scale){
  if(boards[focus]&&!drag&&((focus==="HP"&&mode==="right"&&heading===Math.PI/2&&tilt===0)||(focus!=="HP"&&mode==="top"&&heading===0&&tilt===Math.PI/2)))measure(focus);
  if(check("tags")&&!drag){
   if(selected){
+   if(model.packages[selected])label("MAIN",selected,model.packages[selected].origin,"#8f4a04");
    for(const r of ports.filter(r=>r.key===selected&&active(r.board)))label(r.board,r.board+" · "+r.key,[r.X,r.D,r.Y],"#8f4a04");
    if(selected==="W10"&&focus==="ALL")label("CASE","RF",[210.5,4.75,69.5]);
+  }else if(mode==="bay"){
+   if(check("supply")){
+    label("BAY","TRUE1 IN / OUT",[48,143,59],"#1b536d","AC-IO");
+    label("BAY","IEC + I/O",[55,138,20],"#1b536d","IEC-IN");
+    label("BAY","24 V supply",[76,58,32.5],"#8b4418");
+    if(check("spaces"))label("BAY","Selector space",[47,80,62],"#80451f");
+   }
+   if(check("fan"))label("BAY","Fan",[12,66,75]);
   }else if(focus==="ALL"&&!["rear","front"].includes(mode)){
    const positions={MAIN:[160,105,27.45],TOP:[56,33,44.45],BOT:[74,7,35.55],NET:[209,34,33],USB:[230,15,22],HP:[210,5,10]};
    for(const b of keys)label(b,b,positions[b],boards[b].color);
-   label("BAY","Supply space",[54,76,39]);
+   if(check("supply"))label("BAY","24 V supply",[54,58,32.5]);
   }else{
    for(const r of ports.filter(r=>(active(r.board)||focus==="STRIP"&&r.key==="RF")&&(focus!=="ALL"||(r.datum==="panel axis"&&r.faces===(mode==="rear"?"+D":"-D"))))){
     const face=r.faces==="-Y"||r.key==="W02"&&r.board==="BOT"?"lower":r.faces==="+Y"?"upper":"";
@@ -207,6 +297,22 @@ function annotations(scale){
     label(r.board,txt,[r.X,r.D,r.Y],boards[r.board]?.color,r.key);
    }
   }
+ }
+ if(check("dims")&&focus==="ALL"&&mode!=="spread"&&mode!=="lid"&&!drag){
+  const {width:W,height:H,depth:D}=model.body;
+  const dim=(a,b,text,margin)=>{
+   const [x,y]=project(a,"CASE"),[u,v]=project(b,"CASE"),len=Math.hypot(u-x,v-y);
+   if(len<68)return;
+   const dx=(u-x)/len,dy=(v-y)/len;
+   ctx.save();ctx.translate(x,y);ctx.rotate(Math.atan2(dy,dx));ctx.strokeStyle=ctx.fillStyle="#1a5c6c";ctx.lineWidth=1;
+   ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,margin);ctx.lineTo(len,margin);ctx.lineTo(len,0);ctx.stroke();
+   ctx.translate(len/2,margin);if(dx<0)ctx.rotate(Math.PI);
+   ctx.fillStyle="#eef6f7";ctx.fillRect(-28,-8,56,16);ctx.fillStyle="#154659";ctx.textAlign="center";ctx.fillText(text+" mm",0,4);ctx.restore();
+  };
+  const back=Math.cos(heading)<0,d=back?D:0,x=back?0:W;
+  dim([0,d,0],[W,d,0],W,back?-22:22);
+  dim([x,d,0],[x,d,H],H,(check("case")&&check("handles")?20*scale:0)+19);
+  if(Math.abs(Math.sin(heading))>.3||mode==="top")dim([x,0,H],[x,D,H],D,back?18:-18);
  }
  if(check("mount")){
   for(const [b,k,x,d,y,diam] of mounts){
@@ -236,12 +342,40 @@ function info(){
   out+='<small>'+focus+' &nbsp; / &nbsp; '+b.axes.split(" ").join(" × ")+'</small><h1>'+b.title+'</h1><div class="size">'+b.size.join(" × ")+' mm</div><small>Origin X · D · Y &nbsp; '+fmt([b.bounds[0],b.bounds[2],b.bounds[4]])+'</small><p>'+b.note+'</p><button data-measure="yes">Show board dimensions</button>';
  }else{
   out+=focus==="ALL"?'<h1>Six boards in one case</h1><div class="size">238 × 140 × 80 mm</div><small>Width × depth × height</small><p>Pick a board to isolate it. Open a cable to see both ends.</p>':'<h1>Front cluster</h1><p>NET sits above USB and LEVEL. PHONES turns sideways below them. The antenna anchors to the panel.</p>';
+  if(focus==="ALL"&&exterior(mode)&&mode!=="ac"){
+   out+='<p>Open <b>Inside</b> for the harnesses or turn off the lid here. All views share the six board locations.</p>';
+   out+='<div class="note">Body with handles · 278 mm wide<br>Height with feet · 83 mm<br>Lid relief · '+model.lid.depth+' mm<br>Print the overlays at 100% and verify both 50 mm scales.</div>';
+  }
+  if(mode==="ac"){
+   out='<small>Two options · one source only</small><h1>IEC or rack power</h1><div class="size">Power bay · unpowered study</div>';
+   out+='<p><b>Top · '+inlet.part+'</b><br>Rack feed on the left. OUT serves the next IN. The local rocker must leave downstream mixers independent.</p>';
+   out+='<p><b>Bottom · '+iec.part+'</b><br>A standard C13 cord mates with the C14 inlet. The rocker is intended to control this mixer in either mode.</p>';
+   out+='<div class="note">Centres from rear left / top<br>TRUE1 · 190 / 22 mm · 61 × 35.4 mm<br>IEC · 183 / 60 mm · 44.5 × 30 mm<br>Crosswise 24 V supply · 76.2 × 50.8 × 24 mm</div>';
+   out+='<div class="warn">Never connect both sources. Keep unpowered. Input interlock, switch configuration, isolation and chain rating require review. OUT may be live with the rocker off.</div>';
+  }
+  if(mode==="bay"){
+   out='<small>Inside the rear panel</small><h1>One local supply</h1><div class="size">76.2 × 50.8 × 24 mm</div>';
+   out+='<p>Turning the 24 V module across the case frees 36.2 mm of depth for the two inlets. The fan sits above the supply edge.</p>';
+   out+='<div class="note"><b>Selector space</b> · 43 × 25 × 23 mm<br>Switch off <b>Service space</b> below the model to see the module and connector tails.</div>';
+   out+='<p>The upper pair is for the rack. The lower inlet takes a PC cord. The lower rocker controls only this mixer. Choose one source.</p>';
+   out+='<div class="warn">Keep unpowered. The brown clearance volumes reserve space for terminals and source isolation. Final switchgear, supports and wiring are still open.</div>';
+  }
+  if(["ALL","STRIP"].includes(focus)&&!["ac","bay"].includes(mode))out+='<div class="warn"><b>Test both plugs together</b><br>USB-C is '+(model.body.height-ports.find(p=>p.key==="USB-C").Y).toFixed(2)+' mm from the top. The plug allowance overlaps the NETWORK reserve by '+model.usbReserveOverlap+' mm. Check boot and latch access.</div>';
   for(const k of keys.filter(active))out+=button(k,k,size(k)+" mm",boards[k].color);
   if(focus==="ALL")out+=button("STRIP","Front cluster","Inspect stack","#62758a");
+ }
+ if(focus==="MAIN"){
+  out+='<h2>Placed parts</h2><p>These envelopes follow the current KiCad placement. Click a part on either face to inspect it.</p>';
+  for(const [ref,desc] of [["U1","FPGA"],["U2","STM32"],["U6","8 MiB HyperRAM"]])out+=button(ref,ref,desc,"#35485c","key");
  }
  if(selected){
   const r=cables.find(r=>r.key===selected);
   out+='<div class="note"><b>'+selected+'</b>';
+  const pkg=model.packages[selected];
+  if(pkg){
+   const span=document.createElement("span");span.textContent=pkg.part;
+   out+=' · '+span.innerHTML+'<p>MAIN · '+(pkg.face==="F"?"front":"back")+' · '+pkg.height+' mm high</p><small>Footprint origin X / D / Y<br>'+fmt(pkg.origin)+' mm</small>';
+  }
   if(r)out+=" · "+r.ends.join(" ↔ ")+"<p>"+r.section+" mm envelope · "+r.length+" mm path</p><small>Guide only. Allow for mating depth, strain relief and service slack.</small>";
   for(const p of ports.filter(p=>p.key===selected||(selected==="W10"&&p.key==="RF")))out+='<p><b>'+p.board+' · '+p.part+'</b><br>'+p.datum+' · '+p.faces+'<br>X '+p.X+' &nbsp; D '+p.D+' &nbsp; Y '+p.Y+(p.u!==""?'<br>Local '+fmt([p.u,p.v,p.normal]):"")+(p.datum==="panel axis"?'<br>Outside from left / top&nbsp; '+(p.faces==="+D"?(238-p.X).toFixed(2):p.X)+' / '+(80-p.Y).toFixed(2):"")+'</p><small>'+p.retention+'</small>';
   const contact=/^F\d\d$/.test(selected)?0.245:/^MAIN-[LR]$/.test(selected)?0.507:selected==="NETWORK"?0.611:0;
@@ -260,15 +394,27 @@ function info(){
  }
  out+='<div class="note">All dimensions in mm. X goes right from the front left, D toward the back and Y up from the base. Local origins use the minimum corner. Rear X stays in the front frame.</div><div class="warn">Fit study. Connector bodies and cable paths are envelopes. Supplier models show panel contact at the audio rows and NETWORK. Check seats and mating access before tooling.</div>';
  $("detail").innerHTML=out;
- $("read").textContent=mode==="spread"?"Exploded · offsets for clarity · leads hidden":selected?selected+" · highlighted":focus==="ALL"?"Assembly · lid removed":b?focus+" · "+size(focus)+" mm":"Front cluster · assembled";
+ $("read").textContent=mode==="spread"?"Exploded · offsets for clarity · leads hidden":selected?selected+" · highlighted":mode==="bay"?"Power bay · rear cutaway":mode==="ac"?"IEC · rocker · TRUE1 IN / OUT":focus==="ALL"?(check("cover")?"Enclosure · "+(check("decals")&&check("plates")?"artwork on":"lid fitted"):"Assembly · lid removed"):b?focus+" · "+size(focus)+" mm":"Front cluster · assembled";
 }
 function camera(name){
- mode=name;zoom=1;pan=[0,0];
- [heading,tilt]=({inside:[-.34,.98],spread:[-.39,.48],top:[0,Math.PI/2],below:[0,-Math.PI/2],front:[0,0],rear:[Math.PI,0],right:[Math.PI/2,0]})[name];
+ if((["angle","lid","air","ac","bay"].includes(name))&&focus!=="ALL"){
+  focus="ALL";$("pick").value=focus;
+ }
+ selected="";mode=name;zoom=1;pan=[0,0];
+ [heading,tilt]=({angle:[.48,.37],lid:[.24,.99],air:[-1.11,.68],inside:[-.34,.98],spread:[-.39,.48],top:[0,Math.PI/2],below:[0,-Math.PI/2],front:[0,0],rear:[Math.PI,0],ac:[Math.PI-.12,.08],bay:[Math.PI-.94,.59],right:[Math.PI/2,0]})[name];
  if(name==="inside"&&focus==="STRIP"){heading=.66;tilt=.30}
  if(name==="inside"&&focus==="HP"){heading=1.07;tilt=.35}
- $("plates").checked=focus==="ALL"&&["front","rear"].includes(name);
- $("case").checked=false;
+ const closed=exterior(name)&&focus==="ALL";
+ $("plates").checked=closed;
+ $("case").checked=closed;
+ $("cover").checked=closed;
+ $("tags").checked=!closed;
+ $("dims").checked=closed&&name!=="lid"&&name!=="ac";
+ $("cables").checked=focus==="ALL"&&name!=="spread"&&name!=="air";
+ $("mount").checked=false;
+ for(const id of ["pcbs","packages","decals","fan","handles","supply","feet","spaces"])$(id).checked=true;
+ if(name==="air"){$("supply").checked=false;$("spaces").checked=false}
+ $("detail").parentNode.scrollTop=0;
  for(const el of document.querySelectorAll("[data-mode]"))el.setAttribute("aria-pressed",el.dataset.mode===name);
  info();draw();
 }
@@ -279,9 +425,14 @@ function choose(k){
 }
 function mark(key){
  if(selected===key)selected="";else selected=key;
+ if(model.packages[selected]){
+  $("packages").checked=true;
+  const bottom=model.packages[selected].face==="B";
+  if(bottom!==(tilt<0)){const ref=selected;camera(bottom?"below":"top");selected=ref;}
+ }
  if(selected.startsWith("W")){
   $("cables").checked=true;
-  if(mode==="spread")camera("inside");
+  if(mode==="spread"||check("cover")){const pick=selected;camera("inside");selected=pick;}
  }
  info();draw();
  const side=$("detail").parentNode;side.scrollTop= Math.max(0,($("detail").querySelector(".note")?.offsetTop||0)-side.offsetTop-20);
@@ -289,7 +440,13 @@ function mark(key){
 $("pick").onchange=e=>choose(e.target.value);
 $("detail").onclick=e=>{const b=e.target.closest("button");if(b?.dataset.measure){selected="";$("cables").checked=false;camera(focus==="HP"?"right":"top")}else if(b)b.dataset.pick?choose(b.dataset.pick):mark(b.dataset.key)};
 for(const el of document.querySelectorAll("[data-mode]"))el.onclick=()=>camera(el.dataset.mode);
-for(const el of document.querySelectorAll("input"))el.onchange=()=>{info();draw()};
+for(const el of document.querySelectorAll("input"))el.onchange=()=>{
+ if(el.id==="decals"&&el.checked)$("plates").checked=true;
+ if(el.id==="cover"&&el.checked&&!check("case"))$("case").checked=true;
+ if(el.id==="case"&&!el.checked)$("cover").checked=false;
+ if(el.id==="pcbs"&&!el.checked&&focus!=="ALL"){$("pcbs").checked=true;return}
+ info();draw()
+};
 function scaleBy(a){zoom=Math.max(.35,Math.min(8,zoom*a));draw()}
 $("plus").onclick=()=>scaleBy(1.25);$("minus").onclick=()=>scaleBy(.8);
 $("reset").onclick=()=>{zoom=1;pan=[0,0];draw()};
@@ -315,7 +472,8 @@ can.onpointerup=e=>{
   }
   const p=parts[hit[Math.floor(e.offsetX*ratio)+can.width*Math.floor(e.offsetY*ratio)]-1];
   if(p){
-   if(p.type==="lead"||p.k==="RF")mark(p.k);
+   if(p.type==="package"){if(focus!=="MAIN")choose("MAIN");mark(p.k)}
+   else if(p.type==="lead"||p.k==="RF")mark(p.k);
    else if(boards[p.b]&&focus!==p.b)choose(p.b);
    else if(ports.some(r=>p.k===r.key))mark(p.k);
   }

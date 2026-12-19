@@ -4,23 +4,31 @@
   "title": "Headphone outlet",
   "annotations": [
     {
-      "kind": "pcb",
       "ref": "J1",
-      "text": "Fit NRJ-NUT-MK. Rotate 90 degrees toward the right wall.",
-      "source": "C1 mechanical schedule"
+      "kind": "design",
+      "text": "Tip L, ring R, sleeve return."
     },
     {
-      "kind": "pcb",
+      "ref": "J1",
+      "kind": "design",
+      "text": "Leave switches open."
+    },
+    {
       "ref": "J2",
-      "text": "W03  Right face. Rear entry with front ring loose.",
-      "source": "C1 mechanical schedule"
+      "kind": "design",
+      "text": "Pin 2 returns to MAIN."
+    },
+    {
+      "ref": "J2",
+      "kind": "pcb",
+      "text": "Mate before fitting nut."
     }
   ],
   "intent": {
     "devices": [
       {
         "reference": "J1",
-        "title": "PHONES",
+        "title": "PHONES / stereo TRS",
         "part": "NRJ6HF",
         "fields": {
           "Datasheet": "https://www.neutrik.com/en/product/nrj6hf",
@@ -71,14 +79,14 @@
       },
       {
         "reference": "J2",
-        "title": "W03 / 3 contacts",
-        "part": "S3B-PH-K-S",
+        "title": "W03 / MAIN J103",
+        "part": "S3B-PH-SM4-TB",
         "fields": {
-          "Description": "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)",
+          "Description": "Generic connectable mounting pin connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)",
           "Manufacturer": "JST",
-          "MPN": "S3B-PH-K-S",
+          "MPN": "S3B-PH-SM4-TB",
           "Datasheet": "https://www.jst-mfg.com/product/pdf/eng/ePH.pdf",
-          "Footprint": "Connector_JST:JST_PH_S3B-PH-K_1x03_P2.00mm_Horizontal"
+          "Footprint": "Connector_JST:JST_PH_S3B-PH-SM4-TB_1x03-1MP_P2.00mm_Horizontal"
         },
         "pins": [
           [
@@ -98,13 +106,22 @@
             "Pin_3",
             "HP_R",
             "passive"
+          ],
+          [
+            "MP",
+            "MountPin",
+            null,
+            "passive"
           ]
         ],
-        "symbol": "Connector_Generic:Conn_01x03"
+        "symbol": "Connector_Generic_MountingPin:Conn_01x03_MountingPin"
       }
     ],
     "components": [],
     "power_nets": [],
     "ground_nets": []
+  },
+  "policy": {
+    "maxPaper": "A4"
   }
 }

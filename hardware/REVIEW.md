@@ -1,21 +1,44 @@
 # C1 electrical review register
 
-**Hold for engineering review.** C1 uses the six board seats in [the fit study](../mechanical/BOARD-FIT.md). Material here is a set of circuit proposals. No PCB placement, stackup, routing, charger approval, hardware measurements or safety qualification accompanies these drawings.
+**Hold for engineering review.** C1 uses the six board seats in [the fit study](../mechanical/BOARD-FIT.md). Use the [six PCB studies](PCB.md) to review fit and stackups. Routing, protection, hardware measurements and qualification remain open.
 
 ## Results of the C1 export
 
-The [gallery](studio/index.html) contains 65 KiCad sheets across six projects. The [source comparison](audit.py) matched 4,886 physical pins, the manufacturer, order code and datasheet fields on 1,027 parts, and both ends of 105 [cable connections](studio/harness.csv). Rebuilding the eight JSON inputs reproduced the published inputs. Studio found no shape mismatches in the 11 headers covered by its connector check.
+The [gallery](studio/index.html) contains 82 KiCad sheets across six projects. The [source comparison](audit.py) matched 5,472 physical pins, the manufacturer, order code and datasheet fields on 1,192 parts, and both ends of 105 [cable connections](studio/harness.csv). The memory revision uses twelve previously open U1 pins and adds U6, R287–R289 and C589–C592. Earlier changes cover the W01 contact order at J101 and the unconnected mounting pad on HP J2. HP J2 uses the surface-mount S3B-PH-SM4-TB.
 
 * **KiCad electrical checks** returned zero errors and three warnings. The [MAIN report](studio/MAIN/handoff/erc.json) identifies isolated labels `NET_G`, `LA_G` and `LB_G`. Keep these contacts distinct until their function and chassis connection are confirmed for each jack.
-* **Drawing review** remains open for MAIN and NET. The [MAIN report](studio/MAIN/report.json) lists 157 nets drawn only with labels, including 150 across the twelve FLEX sheets. It also flags 182 detached support components and 102 split signal paths. These are overlapping drawing checks. Start with the input filters and output feedback on FLEX 01, then compare the other channels. The six DC regulator sheets use global power nets and appear disconnected in the overview. U30 on Capture0 needs a design note. Review the 100 missing rating warnings before accepting part choices.
-* **Reading the drawings** works best in the gallery at full zoom. Studio reports zero printed conflicts, but flags small type in the MAIN, TOP, BOT and USB review PDFs. For MAIN, use the [detail views](studio/MAIN/review/detail-views.pdf) alongside the [native sheet set](studio/MAIN/handoff/BETTY-MAIN.pdf).
+* **Drawing review** stays open on MAIN. The [Studio report](studio/MAIN/report.json) records zero wire crossings, printed conflicts or detached support components. Relative to the [saved review](traceforge-feedback/baseline.json), label-only nets fell from 56 to 25 and split paths from 52 to 36. Studio also marks 93 places without a clear facing route. These checks overlap. The two audio overviews have 21 and 23 children.
+* **Component data** passed the visible-field comparison for all 1,011 MAIN passives. The previous report contained 352 hidden-rating warnings and 100 source warnings covering 286 resistors. The [MAIN BOM](studio/MAIN/handoff/bom.csv) still needs the 10 missing land patterns listed below.
+* **Reading the drawings** works best with the searchable gallery. TraceForge flags 95 enlarged views with estimated text below 8 pt. Zoom in before reading the pin details. For MAIN use the [detail views](studio/MAIN/review/detail-views.pdf) alongside the [native sheets](studio/MAIN/handoff/BETTY-MAIN.pdf). For NET the [single A4 drawing](studio/NET/handoff/BETTY-NET.pdf) shows all nine contacts directly. HP has two wire crossings and USB has four. The remaining boards have none. All six exports passed the printed-conflict check.
 
-## Before layout
+## MAIN drawing review
+
+Studio found wired paths for all 339 bypass checks. It flags 88 long bypass connections on the drawings and twelve microphone pairs that use labels across rows. Review those warnings in the [native report](studio/MAIN/report.json). Schematic wire length and PCB loop length are separate measurements. The [four U6 underside checks](studio/3dmodels/hyperram.csv) range from 0.075 to 2.967 mm projected distance. The largest is C592, the shared local bulk capacitor. These figures exclude vias and actual routing.
+
+Use the [designer's TraceForge review](traceforge-feedback/README.md) and [saved C1 examples](traceforge-feedback/examples.pdf) for the earlier drawings. Compare the same sheet IDs in the [live MAIN gallery](studio/MAIN/index.html). The measurements in the review packet are a historical baseline.
+
+MAIN uses 15 A4, 52 A3 and four A2 sheets. The converter pairs and all three PHYs now fit A4 portrait. The root, Supervisor and FLEX control and filter pages use A3. The two audio maps, digital fabric map and FPGA use A2. On U1, read the three Ethernet interfaces down the left edge and the audio, control, boot and monitoring interfaces down the right. Supply units and their decoupling occupy the center. The bottom row accounts for unused balls. U6 adds [8 MiB of memory](../fpga/docs/MEMORY-ARCHITECTURE.md#c1-external-memory-on-main) on twelve previously unassigned bank 34 pins. Review the boot states of R287–R289, all four U6 capacitors and the future HyperBus timing before population.
+
+| Sheet | Label-only nets | What to follow |
+| --- | ---: | --- |
+| Flex01–12 | 24 | Each microphone pair crosses rows from direction switch to PGA on matched MIC_P and MIC_N labels. Follow the four short command wires from the PGA to the veto gate. |
+| Filter01–12 | 0 | Check both feedback loops and the separate local supply unit next to each dual amplifier. |
+| Network_Detail, Link_A_Detail, Link_B_Detail | 0 | Trace connector pairs to their PHY and the local clock to XI. Confirm the contact order, magnetic circuit and G connection before routing. |
+| Capture0, Capture1, Playback0, Playback1 | 0 | Follow each LDO, bias and supply connection directly from the converter. The two ADC reference branches have separate 1 Ω feeds. |
+| Headphones_1 | 1 | Follow DAC1_MID. On Control_2 the LDO and option nodes now connect at U5. |
+
+All 139 entries in the [bypass register](source/bypass.csv) are wired on their owner drawings. U2 has 27 tagged bypass capacitors plus C472–C474 on the common VCAP net. Review the [four revised drawings](traceforge-feedback/supervisor-comparisons.pdf) and the [PCB model checks](studio/3dmodels/README.md). The proposed ball assignments and short physical paths still require a package escape and power review.
+
+### Resistor ratings
+
+The [Yageo RC series characteristics table, RC0603 column](https://s3.amazonaws.com/snapeda/datasheet/RC0603FR-07270RL_Yageo.pdf#page=5) gives the 0.1 W rating and 75 V maximum working voltage. The operating limit also depends on resistance and derating. Check the lower of the voltage ceiling and the limit set by dissipated power at the actual temperature. For R226–R228, the [RC0603JR-070RL order-code sheet](https://yageogroup.com/component-documentation/download/specsheet/RC0603JR-070RL) retains catalogue tolerance, power and voltage. Use the jumper criteria of less than 50 mΩ and 1 A rated current when reviewing these links. Never apply the package voltage ceiling across a closed jumper. This records the part specifications only. Circuit stress and return-current paths remain open.
+
+## Before completing layout
 
 | Priority | Area | What still needs a decision |
 | --- | --- | --- |
 | 1 | Supply and inhibit | Confirm the isolated DC source, connector ratings, reverse protection, input protection, thermal limits and inrush. Check analog **and** digital rails in the permission chain. Check power-up defaults, watchdog and brownout failures before connecting loads. |
-| 1 | Analog switching | Prove break-before-make on both switches. PGA outputs can request conflicting paths. Check unpowered behavior, fault thresholds, clamping, contact discharge and line switching under load. No P48 circuit or phantom contact is allocated. |
+| 1 | Analog switching | Prove break-before-make on both switches. PGA outputs can request conflicting paths. Check unpowered behavior, fault thresholds, clamping, contact discharge and line switching under load. P48 is proposed on XLR 2 and 3 only. Require independent discharge and overvoltage protection, verified limits for the full cable path, reset handling and [microphone supply tests](../docs/research/POWER.md#microphone-supply-in-main). |
 | 1 | Monitor | U242 and U243 currently share a permission signal. Independent hard speaker mute, turn-on transients, headphone output protection and the complete level-control path require review. Verify the line-fault response. |
 | 1 | USB | CC control and VBUS terminate at the PD controller. The charging source and system sink are isolated from the system rails in this study. Resolve startup configuration, sensing, transient protection, allowable cable current and return paths before attaching a host. |
 | 2 | Capacity | The MAIN envelope must accommodate twelve analog paths, both rear connectors, the radio, DC modules and local energy storage. The C1 enclosure checks connector seats. It has no evidence that all parts fit. Check both faces, heat, service access and component heights, particularly U61 and the 68 µF capacitors. |
@@ -32,34 +55,40 @@ KiCad tests power per PCB. It cannot infer the source on the other side of a cab
 | Reference | Proposed physical path |
 | --- | --- |
 | DC input and return | MAIN J109.1 and J109.2 from the isolated DC assembly. Return enters the rows through J8.6 and the USB board through J2.1. |
-| Chassis | TOP J1.G is the proposed shell bond. W01 carries this reference to MAIN J101.3, which distributes it to BOT J8.3 and USB J2.10. Confirm the actual panel bond, mounting hardware and EMC return paths. |
-| VBUS | The external host sources USB J1.A4. W08 continues to MAIN J108.8. This assumption covers device operation only. |
+| Chassis | TOP J1.G is the proposed shell bond. W01 carries this reference to MAIN J101.38, which distributes it to BOT J8.3 and USB J2.10. Confirm the actual panel bond, mounting hardware and EMC return paths. |
+| VBUS | The external host sources USB J1.A4. W08 continues to MAIN J108.8 and .9. U5 has no power path to the operating bus or regulated output for a phone. See [USB modes and limits](../docs/research/POWER.md#what-is-wired-today). |
 | Local rails | U60.8, U61.3, U61.5 and U62–U67.12 identify the proposed regulator outputs. Check peak and continuous current, sequencing and thermal capacity independently of ERC. |
 | Preamp digital supplies | Each VD− pin receives AVN5 through its own 10 Ω filter resistor. TraceForge places one power flag on the filtered side per channel. Confirm the drop and return current. |
 
 ## Missing land patterns
 
-The 48 instances below need package drawings and checked footprints. Other assignments remain candidates even where their pad lists agree. To repeat the comparison against a local KiCad 10 library, run `python -B hardware/audit.py --footprints "C:/Program Files/KiCad/10.0/share/kicad/footprints"`.
+The 10 instances below need package drawings and checked footprints. Other assignments remain candidates even where their pad lists agree. To repeat the comparison against a local KiCad 10 library, run `python -B hardware/audit.py --footprints "C:/Program Files/KiCad/10.0/share/kicad/footprints"`.
 
 | Manufacturer part number | Count | Role |
 | --- | ---: | --- |
-| TMUX7412FRRPR | 25 | FLEX contacts, direction and MAIN mute |
 | TPSM82866AA0HRDMR | 6 | Low voltage rails |
-| 6SVP470M | 4 | ADC reference filters |
-| CS5308P-DN | 2 | ADC |
-| CS4308P-DN | 2 | DAC |
-| NE8FDH-M-Gb | 2 | Rear LINK |
-| NE8FBH-M-Gb | 1 | Front NETWORK |
-| ESP32-C5-WROOM-1U-N16R8 | 1 | Radio module |
-| LMK03328RHSR | 1 | Clock generator |
 | OPA1622IDRCR | 1 | Headphone amplifier |
 | TPS25751DREFR | 1 | USB power controller |
 | TPSM63606RDLR | 1 | 5 V rail |
 | TEN 15-2421 | 1 | Analog rails |
 
+### EasyEDA and package review
+
+The TraceForge CAD downloader staged the following [six EasyEDA footprint candidates](studio/3dmodels/easyeda.json) outside the active libraries. The record includes the LCSC ID, returned identity, pad numbers, import digest and outcome. The separate STEP downloader could not complete the model transfers. Do not treat a successful footprint download as a matching 3D part.
+
+| Candidate | Decision |
+| --- | --- |
+| 6SVP470M · C128503 | The [Panasonic listing](https://util01.industrial.panasonic.com/ww/utilities/ds/chr-vw/6SVP470M) identifies the 8 × 11.9 mm package. C436, C441, C463 and C468 now use the matching KiCad can footprint. Check positive pad 1 and paste dimensions. The EasyEDA import faces the opposite way. |
+| OPA1622IDRCR · C2876559 | All 11 contacts are present. Check the imported thermal polygon and paste windows against the [TI DRC drawing](https://www.ti.com/lit/ds/symlink/opa1622.pdf). The exposed pad connects to V−. |
+| TPS25751DREFR · C30169739 | The imported footprint merges contact areas. IDs 20, 22, 23, 25, 33 and 35 are absent. Require a reviewed mapping to the 40-contact [TI controller](https://www.ti.com/lit/ds/symlink/tps25751.pdf) before adoption. |
+| TPSM63606RDLR · C5219325 | The module has 20 SMD lands but the footprint declares through-hole and names a 16-contact QFN. Check the [TI RDL drawing](https://www.ti.com/lit/ds/symlink/tpsm63606.pdf) and ground lands before adoption. |
+| LMK03328RHSR · C544831 and TMUX7412FRRPR · C2982617 | Keep the existing 49- and 17-contact project footprints. The candidate origins, pin-one orientation or thermal-pad dimensions differ. |
+
+The C22808551 request for U2 returned no component. C5219321 returned TPSM82864AA0SRDJR, a different part from the ordered TPSM82866AA0HRDMR. Both were excluded. All pending references are listed in [unplaced.csv](studio/3dmodels/unplaced.csv).
+
 ## Source decisions
 
-* [FPGA package proposal](../fpga/contracts/physical-pins.csv) and [STM32 assignments](../fpga/contracts/controller-pins.csv) govern processor pads. Keep E22 reserved and I/O at 1.8 V. Do not add external RAM. The old capacity estimate includes mutually exclusive options. No connection to a 3.3 V digital output should bypass domain translation. N7 is a proposed watchdog service GPIO. Check boot straps, the H7 supply configuration, program space, SWD access and the unused Artix transceivers.
+* [FPGA package proposal](../fpga/contracts/physical-pins.csv) and [STM32 assignments](../fpga/contracts/controller-pins.csv) govern processor pads. Keep E22 reserved and I/O at 1.8 V. Bank 34 includes the twelve U6 connections. Leave the dry audio path independent of external memory. No connection to a 3.3 V digital output should bypass domain translation. N7 is a proposed watchdog service GPIO. Check boot straps, the H7 supply configuration, program space, SWD access and the unused Artix transceivers.
 * [System interconnect](../fpga/docs/FPGA-INTERCONNECT.md) supplies digital interfaces and converter slot order. [CS5308P](https://statics.cirrus.com/pubs/proDatasheet/CS5308P_Datasheet.pdf) and [CS4308P](https://statics.cirrus.com/pubs/proDatasheet/CS4308P_DS1317A3.pdf) tables 1-1 and figures 2-1 are the references for converter connections. Validate reference loads, buffer headroom, common mode, DC bias and the two inactive DAC channels.
 * [PGA2500](https://www.ti.com/lit/ds/symlink/pga2500.pdf), [TMUX7412F](https://www.ti.com/lit/ds/symlink/tmux7412f.pdf) and [OPA1622](https://www.ti.com/lit/ds/symlink/opa1622.pdf) define the analog packages. The row control proposal daisy-chains six preamps per side. Only one return buffer may be enabled at a time. The four PGA commands require a separate veto. The [control policy](../docs/architecture/CONTROL-PLAN.md) remains a requirement for fault testing.
 * [LMK03328](https://www.ti.com/lit/ds/symlink/lmk03328.pdf), [SN74LV163A](https://www.ti.com/lit/ds/symlink/sn74lv163a.pdf) and [SN74AXC4T774](https://www.ti.com/lit/ds/symlink/sn74axc4t774.pdf) are the clock and translation proposals. Two synchronous four-bit counters provide the divide-by-256 frame event. The 33 nF and 3.3 nF loop capacitors assume fractional PLL1 and integer PLL2.

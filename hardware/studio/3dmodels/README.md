@@ -1,0 +1,64 @@
+# BETTY C1 · STEP models and placement review
+
+Open a board from its KiCad project, then use **View → 3D Viewer**. Keep the six project directories together with this shared `3dmodels` directory. Each electrical footprint links one STEP through `${KIPRJMOD}/../3dmodels/`. Local project copies keep the models available offline.
+
+[Placement register](placements.csv) · [STM32 pad distances](stm32.csv) · [HyperRAM pad distances](hyperram.csv) · [Schematic parts awaiting placement](unplaced.csv) · [Model names, sources and SHA-256](index.json) · [Board guide](../../PCB.md)
+
+## What is populated
+
+| PCB | Electrical parts with models | Mechanical holes | Inspection focus |
+| --- | ---: | ---: | --- |
+| MAIN | 83 of 1,168 | 4 | Rear flanges, service area, radio socket, underside power components |
+| TOP | 8 of 8 | 0 | Six combination jacks, left main output and FFC on the front |
+| BOT | 8 of 8 | 0 | Opposing jack row and FFC on the back |
+| HP | 2 of 2 | 0 | Horizontal jack on the back, PH cable on the front |
+| USB | 4 of 4 | 2 | USB-C opening, underside shaft, cables and stud clearances |
+| NET | 2 of 2 | 0 | Panel connector, locator posts and nine-contact harness |
+
+The 107 placements use 34 distinct STEP files. Six mounting holes are empty laminate features. The remaining 1,085 MAIN references have no board location. Their register distinguishes parts awaiting footprints from parts awaiting placement. External leads, plugs, nuts and fasteners are outside these component models.
+
+## Findings from the saved boards
+
+The [interactive board review](../models.html) includes eight KiCad renders, an underside map for U2 and a searchable register. All 107 instances resolved to visible STEP models. They comprise 18 transformed vendor parts, 71 KiCad package models and 18 simplified envelopes. The geometric check covered 2,130 numbered lands, including duplicated pad numbers. It found no component pair on an individual PCB with more than 0.001 mm³ of intersecting material. This result only covers the solids currently placed.
+
+**Keep J7 on TOP and BOT open for fit review.** At the inspection plane the NC3MAH STEP terminal at pin 3 spans 1.6 mm. The [Neutrik drill drawing](../../../mechanical/vendor/NC3MAH.pdf) calls for 1.2 mm on the centre contact, as does the KiCad pattern. The other two XLR signal contacts use 1.6 mm holes. Both boards retain the recommended drill. Check the actual tail profile, insertion compliance, finished hole tolerance and supplier revision before fabrication. The model is registered to the panel and other contacts. Moving the connector cannot resolve a diameter discrepancy.
+
+Under U6, the [four supply checks](hyperram.csv) pair C589–C592 with B4, D1, E4 and B4. C592 shares B4 as local bulk capacitance. Check actual copper loops separately.
+
+Under U2, all 30 supply pads point towards their proposed balls. The projected distances run from 0.410 to 5.528 mm with a mean of 2.584 mm. Review C548 and C553 first. These larger capacitors occupy outer sites. The group references sit on B.Fab to keep the silkscreen clear. Manufacturer, MPN and datasheet remain in the selectable footprint properties.
+
+
+## How to read the evidence
+
+* **Neutrik** uses the five original STEP files under `mechanical/vendor`. The project copies contain their solids, rigidly transformed into each footprint frame. The flange or jack axis uses the enclosure datum. KiCad applies the instance rotation and board side once. Drafting curves outside the solids are omitted. Check the [panel datums](../../../mechanical/board-connectors.csv).
+* **KiCad** uses unmodified KiCad 10 STEP files. Retain the original headers, authorship and license notices in each file. The generic 484-ball model matches the 23 mm square, 22 × 22 grid at 1 mm pitch of the FPGA footprint. These package representations do not establish exact order-code heights.
+* **Envelope** marks a simplified model built from package dimensions and pad coordinates. These models show terminal positions, major dimensions and mating direction. They omit details such as molded keys, latches, internal structure and exact manufacturing tolerances. Replace with supplier CAD before relying on these surfaces for interference, panel cutouts or enclosure release.
+
+| Simplified models | Reference for final verification |
+| --- | --- |
+| B3B-ZR, B9B-ZR, B10B-ZR, S10B-ZR-SM4A-TF, S3B-PH-SM4-TB and B2P-VH | JST [ZH](https://www.jst-mfg.com/product/pdf/eng/eZH.pdf), [PH](https://www.jst-mfg.com/product/pdf/eng/ePH.pdf) and [VH](https://www.jst-mfg.com/product/pdf/eng/eVH.pdf). Review header variant, plug insertion and latch travel. |
+| S27KS0642GABHI020 | [Infineon 64 Mbit HyperRAM](https://www.infineon.com/part/S27KS0642GABHI020). Confirm the 24-ball pattern, orientation and height with supplier CAD. |
+| STM32H7S3L8H6 | [ST DS14359, TFBGA225](https://www.st.com/resource/en/datasheet/stm32h7s3l8.pdf). The model has 225 ball sites and an A1 marking. |
+| ESP32-C5-WROOM-1U-N16R8 | [Espressif module and land drawings](https://documentation.espressif.com/esp32-c5-wroom-1_wroom-1u_datasheet_en.pdf). Check the external antenna connection and cable bend. |
+| LMK03328RHSR and TMUX7412FRRPR | TI [LMK03328](https://www.ti.com/lit/ds/symlink/lmk03328.pdf) and [TMUX7412F](https://www.ti.com/lit/ds/symlink/tmux7412f.pdf). Keep their exposed lands distinct. |
+| CS5308P-DN and CS4308P-DN | Cirrus [ADC](https://statics.cirrus.com/pubs/proDatasheet/CS5308P_Datasheet.pdf) and [DAC](https://statics.cirrus.com/pubs/proDatasheet/CS4308P_DS1317A3.pdf). Both use 0.4 mm pitch. Their exposed pads differ. |
+| PTV09A-7020F-B103 | [Bourns side mount, page 3](../../../mechanical/vendor/ptv09.pdf). Check shaft option, stop rotation and clip slots against a sample. |
+
+## What the geometry checks mean
+
+The last placement export carries four footprint-relative extents in millimetres. The left, right, top and bottom values already include the side and rotation. The [case viewer](../../../mechanical/board-fit.html) places those envelopes on MAIN using the board origin and face. It shows connector mating volumes separately. The [native renders](../models.html) show more detail on each PCB.
+
+The [model checker](../../check_models.py) opens each native PCB, matches the reference, face, STEP path and digest, then imports the solids. It compares numbered pads to nearby model sections at 0.04 mm above the seating plane for SMT (0.01 mm for the thin 0603 and RGZ contacts) and 0.75 mm below it for through-hole contacts. The offset column compares the pad centre to the nearest section bounding-box centre. SMT feet may legitimately be shorter than their lands. Contact numbers, plating, annular rings and solder coverage require independent review. Potential overlaps of component bounding boxes on the same PCB trigger solid intersections, including opposite faces. The checker does not test the enclosure, inserted plugs, board-to-board collisions or assembly tolerances.
+
+The [STM32 table](stm32.csv) measures straight-line XY distance from pad 1 to a proposed U2 ball. The 27 bypass assignments come from the [bypass schedule](../../source/bypass.csv). Three additional VCAP references use representative balls on the shared rail. All 30 capacitors sit on B.Cu and are movable. Distance excludes via depth and copper path. Review fan-out, return paths and the device supply configuration before routing.
+
+## Repeating the checks
+
+Run the standard [rebuild](../../README.md#rebuild-and-inspect) to a fresh directory. The PCB check verifies one visible model per placed component and checks its digest. For the geometric checks use a separate Python environment with CadQuery and sexpdata. Run the following commands sequentially from the repository root.
+
+```powershell
+python -B hardware/check_models.py hardware/studio fpga/build/step-check
+python -B hardware/build_models.py fpga/build/step-candidates
+```
+
+The second command is optional. It recreates the candidate library in a new folder. STEP timestamps can change the file digest. Review changed geometry before promoting a replacement.

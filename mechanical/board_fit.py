@@ -8,11 +8,13 @@ import json
 import math
 import runpy
 import struct
+import subprocess
 import sys
 import zlib
 from pathlib import Path
 
 import cadquery as cq
+import lid
 import population as lib
 from population import block, outline, post
 
@@ -31,14 +33,7 @@ colors = {
     "USB": "#9454a8",
     "HP": "#bd5a37",
 }
-blanks = {
-    "MAIN": (86, 228, 40, 132, 25.85, 27.45),
-    "TOP": (7.5, 202.5, 6, 38, 42.85, 44.45),
-    "BOT": (7.5, 202.5, 6, 38, 35.55, 37.15),
-    "NET": (203.5, 231.5, 6.6, 37, 31.85, 33.45),
-    "USB": (203.5, 231.5, 6, 28, 22, 23.60),
-    "HP": (216.25, 217.85, 6, 36, 3.9, 20.1),
-}
+blanks = data["blanks"]
 roles = {
     "MAIN": (
         "Engine + rear links",
@@ -58,7 +53,7 @@ roles = {
     ),
     "USB": (
         "USB + level",
-        "Receptacle above, side-mount level control below. Two studs on a removable side bracket carry plug and knob loads. The opening moves up 1.18 mm.",
+        "Receptacle above, side-mount level control below. Two studs on a removable side bracket carry plug and knob loads. The opening is 54.82 mm below the top rim.",
     ),
     "HP": (
         "Headphones",
@@ -66,11 +61,8 @@ roles = {
     ),
 }
 geos, records, routes, anchors = [], [], [], []
-mounts = [(91, 45), (224.5, 52), (91, 98), (223, 125)]
-studs = [(206.5, 17.5), (228.5, 26.5)]
-for item in data["frontFeatures"]:
-    if item["name"] == "USB-C":
-        item["y"] = round(80 - (blanks["USB"][5] + 1.58), 2)
+packages = {}
+mounts, studs = data["mainPosts"], data["usbStuds"]
 
 
 def add(board, key, shape, shade, kind="part"):
@@ -121,7 +113,13 @@ def xyz(p):
 
 
 def make_case():
-    # Both panels and all connector locations use the same face transforms as S020.
+    # Both finishes and all board views use this one assembly.
+    body = data["body"]
+    w,h,d = (body[k] for k in ("width","height","depth"))
+    for x in (16,w-16):
+        for z in (-16,-d+16):
+            foot = cq.Solid.makeCone(5.4, 5.1, body["foot"], (x,0,z), (0,-1,0))
+            add("CASE","foot",foot,ink,"foot")
     for name, s in u["covers"]():
         if name == "lower":
             s = s.cut(
@@ -133,10 +131,15 @@ def make_case():
         vents = [
             a for a in lib.vent_tools() if (a.Center().y > 40) == (name == "upper")
         ]
+        s = s.cut(*vents)
+        if name == "upper":
+            s, films = lid.press(s, body, data["lidMark"])
+            for i,(film,color) in enumerate(films):
+                add("CASE",f"Betty_fill_{i}",film,color,"cover")
         add(
             "CASE",
             name,
-            s.cut(*vents),
+            s,
             "#58687a",
             "cover" if name == "upper" else "shell",
         )
@@ -147,16 +150,20 @@ def make_case():
     add("CASE", "front", front, ink, "panel")
     add("CASE", "rear", rear, ink, "panel")
     for key, s, c in lib.handrails(238, 80, data["grips"]):
-        add("CASE", key, s, c, "shell")
+        add("CASE", key, s, c, "handle")
     for key, s, c in lib.cooling(False):
-        add("BAY", key, s, c, "bay")
+        add("BAY", key, s, c, "fan")
     add("BAY", "supply", lib.power_module(), "#c8783b", "bay")
-    add("BAY", "tray", outline((23, 81, 40, 131, 8, 9.6)), "#965827", "bay")
-    add("BAY", "entry space", outline(lib.ENTRY), "#835236", "reserve")
+    add("BAY", "tray", outline(lib.TRAY), "#965827", "bay")
+    add("BAY", "selector", outline(lib.SELECTOR), "#a66238", "reserve")
+    # Leave the inlet cavity empty in the exterior view. Show just the
+    # remaining service volume behind the contacts as an opaque reserve.
+    x0,x1,d0,d1,y0,y1 = lib.ENTRY
+    add("BAY", "entry space", outline((x0,x1,d0,d1-28.3,y0,y1)), "#835236", "reserve")
     add(
         "MAIN",
         "service space",
-        outline((182, 218, 54, 80, 27.45, 39.45)),
+        outline(data["serviceSpace"]),
         "#768696",
         "reserve",
     )
@@ -205,7 +212,8 @@ def panels():
         "PHONES LEVEL": ("USB", "PTV09A-7020F-B103"),
         "USB-C": ("USB", "12401610E4#2A"),
         "WI-FI": ("CASE", "SMA bulkhead"),
-        "AC IN": ("BAY", "KEB2 4302.2002 envelope"),
+        "IEC IN": ("BAY", data["iecEntry"]["part"]),
+        "AC IO": ("BAY", data["acEntry"]["part"]),
     }
     for a in data["frontFeatures"] + data["rearFeatures"]:
         n = a["name"]
@@ -231,7 +239,7 @@ def panels():
             ]
             note = "Sleeve through panel. Clips to underside. Stud bracket carries torque. Confirm shaft and order code."
         elif key == "USB-C":
-            shell = block(9.2, 3.4, 10.50, 0, 0.12, -8.85, 1.45)
+            shell = block(9.2, 3.4, 10.50, 0, 0.12, -10.62, 1.45)
             bodies = [
                 ("shell", shell.cut(block(8.6, 2.8, 8, 0, 0.12, -6, 1.30)), metal),
                 ("tongue", block(6, 0.7, 6.5, 0, 0.12, -6.5), ink),
@@ -248,7 +256,14 @@ def panels():
             )
         else:
             bodies = lib.population(n, vendor)
-            note = "Trial snap-in envelope. Keep the entire rear service volume free."
+            note = "TRUE1 TOP IN left, OUT right. Single upstream supply. Four panel screws. Keep unpowered."
+            if key == "IEC-IN":
+                note = "Standalone C14 and local rocker. KEB2 family fit only. Require isolated input selection."
+            if key == "AC-IO":
+                sx,sy,hole = data["acEntry"]["fixings"]
+                for i in (-1,1):
+                    for j in (-1,1):
+                        support(b,key,(x+i*sx/2,d,y+j*sy/2),hole,"panel")
             if key == "PHONES":
                 note = "NRJ-NUT-MK ring. Rotate 90 deg so the pins point right."
             elif b in ("NET", "MAIN"):
@@ -280,10 +295,10 @@ def boards():
                 for d, r in ((9, 0.8), (12.2, 1.02), (15.4, 0.8), (21.7, 0.8)):
                     tools.append(cq.Solid.makeCylinder(r, 4, (215, y, -d), (1, 0, 0)))
         if name == "MAIN":
-            # Keep the lower flange screws out of board material. The rear
-            # windows already include these two 7 x 5.6 mm edge rebates.
-            for x in (90.5, 122.5):
-                assert (x - 3.5, x + 3.5, 126.4, 132.2) in lib.RELIEFS["LINK"]
+            # Local steps keep both rear locating pins on laminate and
+            # clear the flange fasteners. Datums match hardware/pcb.py.
+            for x0, x1, d0 in data["rearReliefs"]:
+                tools.append(outline((x0 - (x0 == ext[0]), x1, d0, 135, 25, 28)))
             for j, (x, d) in enumerate(mounts, 1):
                 tools.append(cylinder(x, d, 25, 29, 3.3))
                 support(name, "P" + str(j), (x, d, 25.85), 3.3, "floor post")
@@ -304,7 +319,7 @@ def boards():
                 add(
                     name,
                     "S" + str(i),
-                    cylinder(x, d, 22, 25.6, 2).fuse(cylinder(x, d, 23.60, 25.2, 4.6)),
+                    cylinder(x, d, 22, 25.6, 2).fuse(cylinder(x, d, 23.60, 25.2, 3.6)),
                     gold,
                     "mount",
                 )
@@ -315,12 +330,42 @@ def boards():
                     cq.Solid.makeCylinder(1.6, 3, (234, 15, -d), (1, 0, 0))
                 )
             for x, d in studs:
-                plate = plate.fuse(outline((x - 2.5, 234.5, d - 2, d + 2, 21, 22)))
+                plate = plate.fuse(outline((x - 2.5, 234.5, d - 1.8, d + 1.8, 21, 22)))
             add(name, "saddle", plate, "#ba914c", "mount")
         if tools:
             s = s.cut(*tools)
         assert s.isValid() and len(s.Solids()) == 1
         add(name, name, s, colors[name], "board")
+
+
+def main_packages(studio=HERE.parent / "hardware" / "studio"):
+    """Use the saved PCB origins and the oriented STEP extents on both faces."""
+    with (studio / "3dmodels/placements.csv").open(encoding="utf8") as stream:
+        measured = {r["ref"]:r for r in csv.DictReader(stream) if r["board"]=="MAIN"}
+    with (studio / "MAIN/locations.csv").open(encoding="utf8") as stream:
+        positions = {r["reference"]:r for r in csv.DictReader(stream)
+                     if not r["reference"].startswith("H")}
+    assert measured.keys()==positions.keys(), "Refresh hardware/check_models.py output"
+    x0,x1,d0,d1,y0,y1 = blanks["MAIN"]
+    for ref, row in positions.items():
+        p = measured[ref]
+        assert all(row[k]==p[k] for k in ("part","face","x_mm","y_mm")), ref
+        assert float(row["angle_deg"])==float(p["rotation_deg"]), ref
+        # The fixed connections already have mating geometry in this assembly.
+        if row["constraint"]!="study":
+            continue
+        x, d = x0+float(p["x_mm"]), d1-float(p["y_mm"])
+        h = float(p["height_mm"])
+        front = p["face"]=="F"
+        left,right = x+float(p["left_mm"]),x+float(p["right_mm"])
+        near,far = d-float(p["bottom_mm"]),d-float(p["top_mm"])
+        assert x0 <= left < right <= x1 and d0 <= near < far <= d1, ref
+        # Body envelope from its seating face. Header tails and solder are excluded.
+        lo,hi = (y1,y1+h) if front else (y0-h,y0)
+        shade = {"J":"#b58139","C":"#c39764","R":"#536372"}.get(ref[0],"#252f39")
+        add("MAIN",ref,outline((left,right,near,far,lo,hi)),shade,"package")
+        packages[ref] = dict(part=p["part"],face=p["face"],height=h,
+                             origin=[round(x,3),round(d,3),y1 if front else y0])
 
 
 def connector(b, key, part, box, side, desc):
@@ -406,8 +451,8 @@ def wiring():
     p = connector(
         "HP",
         "W03",
-        "JST S3B-PH-K-S",
-        (217.85, 222.85, 28, 36, 7.5, 16.5),
+        "JST S3B-PH-SM4-TB",
+        (217.85, 222.85, 27.6, 35.2, 7.05, 16.95),
         "+D",
         "Right face. Rear entry with front ring loose.",
     )
@@ -478,7 +523,7 @@ def wiring():
         "MAIN",
         "W05",
         "JST B9B-ZR",
-        (202, 218, 90, 94, 27.45, 33.35),
+        (204, 220, 90, 94, 27.45, 33.35),
         "+Y",
         "Upper face. Rise over the service volume.",
     )
@@ -491,8 +536,8 @@ def wiring():
             (217, 35, 49),
             (216, 41, 52),
             (211, 76, 52),
-            (210, 85, 49),
-            (210, 91, 43),
+            (212, 85, 49),
+            (212, 91, 43),
             q,
         ],
         5,
@@ -502,7 +547,7 @@ def wiring():
         "USB",
         "W08",
         "JST S10B-ZR-SM4A-TF",
-        (203.75, 223.25, 20.5, 28, 23.6, 28.6),
+        (204.5, 222.5, 21.6, 27.6, 23.6, 28.6),
         "+D",
         "Side entry. Guide the tail below MAIN.",
     )
@@ -544,7 +589,7 @@ def wiring():
         "BAY",
         "W09",
         "DC cable boundary",
-        (81, 73.5, 32),
+        (83.2, 73.5, 32),
         "+X",
         "Space claim only. No supply board or terminal defined.",
         "bay boundary",
@@ -553,7 +598,7 @@ def wiring():
         "W09",
         ["BAY", "MAIN"],
         [
-            (81, 73.5, 32),
+            (83.2, 73.5, 32),
             (85, 73.5, 40),
             (89, 73.5, 46),
             (95, 73.5, 47),
@@ -608,7 +653,7 @@ def audit():
             ):
                 continue
             if {k, g} == {"panel", "part"} or {k, g} == {"panel", "bay"}:
-                continue  # Record panel seating separately. S020 analog contacts persist.
+                continue  # Record panel seating separately.
             n += 1
             b = boxes[j]
             if any(min(a[r + 1], b[r + 1]) - max(a[r], b[r]) < 1e-5 for r in (0, 2, 4)):
@@ -679,6 +724,14 @@ def distances():
         ("MAIN/W08", "MAIN/P2"),
         ("MAIN/MAIN", "BAY/tray"),
         ("BAY/supply", "BAY/entry space"),
+        ("BAY/supply", "BAY/AC-IO"),
+        ("BAY/supply", "BAY/IEC-IN"),
+        ("BAY/AC-IO", "BAY/IEC-IN"),
+        ("BAY/supply", "BAY/selector"),
+        ("BAY/supply", "BAY/Fan_support"),
+        ("BAY/tray", "BAY/entry space"),
+        ("MAIN/LINK-B", "BAY/IEC-IN"),
+        ("MAIN/LINK-B", "BAY/AC-IO"),
     ]:
         gap = round(item(a).distance(item(b)), 3)
         rows.append([a, b, gap])
@@ -703,6 +756,8 @@ def seating():
         "USB-C",
         "LEVEL",
         "LINK-A",
+        "AC-IO",
+        "IEC-IN",
         "RF",
     ):
         r = next(a for a in records if a["key"] == key)
@@ -712,9 +767,11 @@ def seating():
         plate = next(s for b, k, s, c, t in geos if k == face and t == "panel")
         hits = []
         for b, k, s, c, t in geos:
-            if k == key and t == "part":
+            if k == key and t in ("part","bay"):
                 hits.extend(plate.intersect(s).Solids())
         total = sum(x.Volume() for x in hits)
+        if key in ("AC-IO","IEC-IN"):
+            assert total < 1e-5, "AC coupler interferes with rear cutout"
         depth = max(
             [0] + [(bounds(x)[3] - d if back else d - bounds(x)[2]) for x in hits]
         )
@@ -723,8 +780,36 @@ def seating():
     print("Panel contacts", [r for r in rows if r[2] > 0], flush=True)
 
 
+def panel_assets():
+    """Synchronize the drawing, print artwork and public case reference."""
+    from board_plan import draw
+    from labels import build
+    views = HERE.parent / "docs/architecture/visuals"
+    subprocess.run(["node","--input-type=module","-e",
+                    "import {panelSchedule} from './chassis.mjs'; import {writeFileSync} from 'node:fs'; "
+                    "writeFileSync('panel-centres.csv',panelSchedule());"],cwd=views,check=True)
+    u["write_dxf"]()
+    draw()
+    build.main()
+    subprocess.run(["node","build.mjs"],cwd=views,check=True)
+    base = cq.Assembly(name="BETTY_case_blank")
+    for name, solid in u["covers"]():
+        base.add(solid, name=name)
+    for name, z in [("front",u["MOUNT"]), ("rear",-u["D"]+u["I"])]:
+        base.add(u["panel"](z),name=name)
+    for i,(_,_,solid,_,kind) in enumerate(geos):
+        if kind == "foot":
+            base.add(solid,name=f"foot_{i}")
+    base.export(str(HERE / "ucs-case-study.step"))
+
+
 def export(check):
     model = cq.Assembly(name="BETTY_C1")
+    # Capture exact CAD bounding boxes before tessellation adds mesh tolerances.
+    table("part-bounds", ["group","name","x_min","x_max","d_min","d_max","y_min","y_max","solids"],
+          [[kind, key if kind=="board" else f"{owner}_{key}_{i}",
+            *(round(x,4) for x in bounds(s)),len(s.Solids())]
+           for i,(owner,key,s,_,kind) in enumerate(geos)])
     binary = bytearray()
     meshes = []
     for i, (b, key, s, c, kind) in enumerate(geos):
@@ -795,18 +880,32 @@ def export(check):
         ],
     )
     payload = {
+        "body": data["body"],
+        "inset": data["panelInset"],
+        "lid": data["lidMark"],
+        "acEntry": data["acEntry"],
+        "iecEntry": data["iecEntry"],
         "boards": meta,
+        "packages": packages,
         "ports": records,
         "mounts": anchors,
         "cables": routes,
         "checks": check,
+        "usbReserveOverlap": round(next(p["bottom"] for p in data["frontFeatures"] if p["name"]=="NETWORK")
+                                - next(p["top"] for p in data["frontFeatures"] if p["name"]=="USB-C"),2),
         "meshes": meshes,
     }
     out = (HERE / "board-view.in").read_text(encoding="utf8")
     out = out.replace("@DATA@", json.dumps(payload, separators=(",", ":"))).replace(
         "@MESH@", base64.b64encode(zlib.compress(binary, 9)).decode()
     )
-    (folder / "board-fit.html").write_text(out, encoding="utf8")
+    assets = HERE / "labels"
+    art = [(assets / (face+".svg")).read_text(encoding="utf8").split('<g data-layer="cuts"',1)[0]
+           .replace('width="232mm" height="74mm"', 'width="3712" height="1184"') + "</svg>"
+           for face in ("front","rear")]
+    out = out.replace("@ART@",json.dumps(art)).replace("@PRINT@",
+        base64.b64encode((assets / "Betty-labels-A4.pdf").read_bytes()).decode("ascii"))
+    (folder / "board-fit.html").write_text(out, encoding="utf8",newline="\n")
     print(
         len(geos),
         "objects",
@@ -824,8 +923,11 @@ if __name__ == "__main__":
     panels()
     boards()
     wiring()
+    main_packages()
     checks = audit()
     seating()
     distances()
     if "--check" not in sys.argv:
+        if not vendor:
+            panel_assets()
         export(checks)

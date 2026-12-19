@@ -39,8 +39,14 @@ def tracked():
         and (
             p in {"README.md", "PROJECT.md", "LICENSE", "third_party/README.md"}
             or p in {
+                "DOCUMENTATION-FR-EN.pdf",
                 "hardware/README.md",
+                "hardware/PCB.md",
+                "hardware/studio/3dmodels/README.md",
+                "hardware/studio/placement.html",
+                "hardware/studio/models.html",
                 "hardware/REVIEW.md",
+                "hardware/traceforge-feedback/README.md",
                 "hardware/studio/index.html",
                 "hardware/studio/harness.csv",
             }
@@ -89,7 +95,9 @@ def catalog(files):
         and p.endswith((".json", ".txt"))
     }
     required.difference_update(
-        {"mechanical/viewer-template.html", "tools/handbook/shell.html"}
+        # Print templates are fragments with unresolved translation keys.
+        {"tools/handbook/shell.html", "tools/handbook/review/pages.html",
+         "tools/handbook/review/setups.html"}
     )
     if required - used:
         raise ValueError(

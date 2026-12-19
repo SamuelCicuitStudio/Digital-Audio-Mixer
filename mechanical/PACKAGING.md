@@ -1,37 +1,42 @@
 # Panel parts, board limits and cooling
 
-**[C1 board fit in 3D](board-fit.html)** and the [new placement guide](BOARD-FIT.md) supersede the internal board positions below. The S020 dimensions remain the starting point for the outer shell. C1 moves the USB opening, replaces the separate level board, raises MAIN and puts the antenna directly on the panel. Keep the S020 artwork and DXF for comparison only.
+[Open the C1 assembly](board-fit.html#angle) · [Inspect board positions and cable runs](BOARD-FIT.md)
 
 [Handbook](../docs/README.md) · [3D viewer and STEP sources](README.md) · [Panel axes](../docs/architecture/visuals/panel-centres.csv) · [Panel and board DXF](panel-study.dxf) · [Physical checks](../docs/validation/TEST-PLAN.md#v11-mixer-fit)
 
-**Betty BTY-12 · Fit study S020 · 14 December 2026.** The body stays **238 W × 80 H × 140 D mm**. The right-hand strip holds five features. The front handles extend the width to **278 mm**. Internal AC power leaves a **142 × 90 mm** main PCB in this layout, 76 mm narrower than the external-supply version. These are proposed volumes for an unpowered mock-up.
+**Betty BTY-12 · C1 fit study.** The 238 × 80 × 140 mm case contains six boards and a separate power bay. Both LINK sockets sit on MAIN. The handles extend the width to 278 mm. This is an unpowered mock-up.
 
-[![Front view with handles, one Wi-Fi connection and local PHONES level](front-view.png)](mixer-3d.html)
+[![Front view with handles, one Wi-Fi connection and local PHONES level](front-view.png)](board-fit.html#front)
 
 [Check the port roles](../docs/architecture/PRODUCT-CONCEPT.md#front-control-strip) · [Inspect the handle brackets](#handles-and-rack-clearance)
 
-![Two mixer links and switched AC inlet](rear-view.png)
+![Two mixer links, rack AC IN and OUT, standard IEC and local rocker](rear-view.png)
 
-![Board space beside the power bay with the LINK carrier above the main PCB](board-plan.svg)
+[![TRUE1 TOP IN on the left and OUT on the right above the IEC inlet and rocker](ac-view.png)](board-fit.html#ac)
+
+[Rotate the coupler in 3D](board-fit.html#ac) · [Read the AC model comparison and safety review](../docs/research/POWER.md#local-power-and-service)
+
+![Board space beside the power bay with LINK on MAIN](board-plan.svg)
 
 ## Panel selections
 
-The twelve I/O jacks are specified. All other part numbers below are mechanical candidates. Rows marked **supplier** use the manufacturer's solids in the detailed local assembly. **Library** uses a part-specific KiCad 10 model in both assemblies. **Drawing** means project geometry based on a manufacturer's dimensions. Recheck mating parts, electrical limits and procurement before adopting the BOM.
+The twelve I/O jacks are specified. All other part numbers below are mechanical candidates. Rows marked **supplier** use the manufacturer's solids in the detailed local assembly. **Drawing** means project geometry based on a manufacturer's dimensions. Recheck mating parts, electrical limits and procurement before adopting the BOM.
 
 | Location | Quantity and reference | Model and reasons for the choice |
 | --- | --- | --- |
 | I/O 01–12 | 12 × [Neutrik NCJ6FA-H](https://www.neutrik.com/en/product/ncj6fa-h) | Supplier. Horizontal combo receptacles, bottom row inverted. Keep the existing [voltage review](../docs/research/POWER.md#connector-voltage-review) open. |
 | Main L/R | 2 × [Neutrik NC3MAH](https://www.neutrik.com/en/product/nc3mah) | Supplier. Dedicated male XLR outputs. Both rows put their tails toward the centre. |
-| PHONES LEVEL | 1 × [Alps Alpine RK09K1130A5R](https://tech.alpsalpine.com/e/products/detail/RK09K1130A5R/) | Supplier. Use as a level command for the stereo headphone amplifier. The proposed Ø11.5 cap with a white pointer is project geometry. The sample model leaves 0.10 mm minimum clearance to the cap. Verify the shaft coupling, usable arc and retention. |
+| PHONES LEVEL | 1 × [Bourns PTV09A-7020F-B103](https://www.bourns.com/data/global/pdfs/ptv09.pdf#page=3) | Side mount on the underside of USB. Check cap travel, shaft length and retention by the two-stud bracket. |
 | Front handles | 2 × [GN 425-NI-8-64-EP](https://www.elesa-ganter.com/siteassets/PDF/EN/GN%20425.pdf#page=2) | Drawing. Polished stainless steel, Ø8 bar, 64 mm centres, 35 mm reach. Add separate brackets. |
 | PHONES | 1 × [Neutrik NRJ6HF](https://www.neutrik.com/en/product/nrj6hf) with [NRJ-NUT-MK](https://www.neutrik.com/media/8610/download/nrj-nut-mk-2.pdf?v=1) | Supplier jack and drawing-based knurled ring. Full-size 6.35 mm stereo TRS, Main L/R only. |
-| WI-FI | 1 × [Amphenol RF 132289](https://www.mouser.com/datasheet/2/18/1/amphs06501_1-2259276.pdf) | Library. SMA end-launch bulkhead jack on the Wi-Fi carrier. Match the external dual-band antenna to **standard SMA**. Verify polarity, nut, board stack and cable or hinge swing. |
-| USB-C | 1 × [Amphenol 12401610E4#2A](https://www.amphenol-cs.com/product/12401610e42a.html) | Library. Top-mount Type-C receptacle for USB 2.0 High-Speed and PD, 1.58 mm centre height. Local audio and service only. Verify insertion, board support and the high-speed channel to the controller. |
+| WI-FI | 1 × panel SMA bulkhead and W10 | Confirm polarity and cable end at the radio module. The panel takes the antenna load. |
+| USB-C | 1 × [Amphenol 12401610E4#2A](https://www.amphenol-cs.com/product/12401610e42a.html) | Drawing. Top-mount Type-C receptacle for USB 2.0 High-Speed and PD, 1.58 mm centre height. Local audio and service only. Verify insertion, board support and the high-speed channel to the controller. |
 | NETWORK | 1 × [Neutrik NE8FBH-M-Gb](https://www.neutrik.com/en/product/ne8fbh-m-gb) | Supplier. B-series horizontal RJ45 with magnetics. Green ring for shared Gigabit computer audio, discovery, configuration and control. |
 | LINK A/B | 2 × [Neutrik NE8FDH-M-Gb](https://www.neutrik.com/en/product/ne8fdh-m-gb) | Supplier. D-series horizontal locking RJ45 with magnetics. Blue rings identify the two mixer links. Their 32 mm spacing leaves 6 mm between 26 mm flanges. |
-| AC IN and POWER | 1 × [SCHURTER KEB2 4302.2002](https://www.schurter.com/en/datasheet/typ_KEB2.pdf#page=2) | Drawing. Rear IEC C14 inlet with a black, unlit, two-pole plastic rocker. The model represents the flange, switch travel in one position and space behind the panel. Check the panel thickness variant and actual latch features. |
-| Supply space | 1 × [MEAN WELL IRM-45-24](https://www.meanwell.com/Upload/PDF/IRM-45/IRM-45-SPEC.PDF#page=4) | Drawing. A 52 × 87 × 29.5 mm block tests the space needed by a 45 W class module. See the [power study](../docs/research/POWER.md) before choosing a rating. |
-| Left exhaust candidate | 1 × [Noctua NF-A4x10 PWM](https://www.noctua.at/en/products/nf-a4x10-pwm/downloads) | Supplier. 40 mm square frame and 32 mm fixing pitch. The supplied CAD includes pads. Check fan supply, startup, control and the noise floor before choosing active cooling. |
+| AC IN / OUT | 1 × [Neutrik NAC3PX-TOP](https://www.neutrik.com/en/product/nac3px-top) | [Drawing](https://www.neutrik.com/media/12881/download/st-nac3px-top.PDF?v=1) and [supplier STEP](https://www.neutrik.com/media/12886/download/NAC3PX-TOP.stp?v=2). Place the latter in vendor/NAC3PX-TOP.stp for the detailed build. The public model simplifies contacts and keyways. |
+| IEC and rocker | 1 × [SCHURTER KEB2](https://www.schurter.com/en/datasheet/typ_KEB2.pdf#page=1) | Request the unwired snap-in option. The standard factory-wired module does not implement shared local switching. Verify latch thickness, order code and rear terminal envelope. |
+| Supply space | 1 × [MEAN WELL RPS-65-24](https://www.meanwell.com/Upload/PDF/RPS-65/RPS-65-SPEC.PDF#page=2) | 76.2 × 50.8 × 24 mm open-frame drawing envelope, long side across the case. [Load, insulation, cooling and EMC](../docs/research/POWER.md) remain open. |
+| Left exhaust candidate | 1 × [Noctua NF-A4x10 PWM](https://www.noctua.at/en/products/nf-a4x10-pwm/downloads) | Drawing. 40 mm square frame and 32 mm fixing pitch. Check fan supply, startup, control and the noise floor before choosing active cooling. |
 
 **The RJ45s can accept similar plugs.** The colours and B/D housings help identification. They cannot prevent mispatching. The LINK parts assume a transformer-coupled physical interface. Check that assumption against [link timing, throughput, grounding and mispatch tests](../docs/architecture/LINKED-MIXERS.md) before committing the board. The connectors alone do not provide a chain protocol or PC aggregation.
 
@@ -39,11 +44,13 @@ The twelve I/O jacks are specified. All other part numbers below are mechanical 
 
 Use the [panel schedule](../docs/architecture/visuals/panel-centres.csv) for exterior axes measured down from the top. Use the [DXF](panel-study.dxf) for nominal **trial** openings. Include component depth from the panel’s inner face. A positive projection past the rim adds to overall transport depth.
 
-- The front strip starts beyond the Main bodies at X 202. One WI-FI SMA sits at X 210.5, Y 10.5. NETWORK is centred at X 217.5, Y 34. Nominal distances from the B-series solid to the SMA and USB-C are 5.09 and 6.30 mm. Test antenna base, hinge sweep, nut access and release with a locking plug. There is no second SMA hole or cap.
-- USB-C sits at X 210.5, Y 56. PHONES sits at X 209.75, Y 69.25. LEVEL sits at X 225.5, Y 64.5. The [Betty labels](labels/README.md) follow the exterior panel coordinates. Test a right-angle headphone plug, large USB boot and turning the knob beside the right handle. Verify full insertion, the pointer at both stops and that only the local Main headphone volume changes. The app shows all status and metering. There is no mixer display or LED array.
+- The front strip starts beyond the Main bodies at X 202. One WI-FI SMA sits at X 210.5, Y 10.5. NETWORK is centred at X 217.5, Y 34. The external boot and jack allowances overlap by 0.68 mm. Test antenna base, hinge sweep, nut access and release with a locking plug. There is no second SMA hole or cap.
+- USB-C sits at X 210.5, Y 54.82 from the top. PHONES sits at X 209.75, Y 69.25. LEVEL sits at X 225.5, Y 64.5. The [Betty labels](labels/README.md) follow the exterior panel coordinates. Test a right-angle headphone plug, large USB boot and turning the knob beside the right handle. Verify full insertion, the pointer at both stops and that only the local Main headphone volume changes. The app shows all status and metering. There is no mixer display or LED array.
 - The [B-series drawing](https://www.neutrik.com/media/16786/download/20003659_-_NE8FBH-M-GB.pdf?v=2) gives a minimum Ø22 opening and 19.8 mm diagonal fixing offsets on each axis. Test Ø22.2. The [D-series drawing](https://www.neutrik.com/media/16785/download/20003790_-_NE8FDH-M-GB.pdf?v=1) gives a minimum Ø23.8 and a 19 × 24 fixing pattern. Test Ø24. Both use Ø3.2 trial fixings. In the supplier files, mounting planes are at local Z −2.70 and −2.55 respectively. The rear panel faces outward along negative world Z.
 - **Hold machining.** At nominal seating the B-series model intersects the panel near the fixings by up to 0.611 mm. The D-series sample clears in CAD. Compare the [front fixing contacts](README.md#connector-checks). Inspect the physical features, compression, screw heads and grounding hardware before changing holes. Keep the case blank and grooves provisional.
-- The rear C14 module sits at X 186, Y 23. The 44.5 × 30 flange surrounds a trial 42 × 27.5 opening. Check the drawing, wall thickness, retention, access to the rocker and room for the C13 cable end. Leave both LINK latches accessible.
+- Rear AC IO centre at X 190, Y 22 from the outside upper left. IN at 174.8 and OUT at 202.8. The 61 × 35.4 mm flange covers a 54.4 × 28.7 mm stadium cutout with R14.35 ends. Four Ø3.2 mm fixing holes span 50 × 24.4 mm. Verify tool access and both mating plugs beside LINK B.
+- Lower IEC with rocker at X 183, Y 60. The 44.5 × 30 flange spans X 160.75–205.25, Y 45–75. Trial opening 42.1 × 27.6, R2.9. Leave 5.3 mm between faceplates. Test finger clearance to the rocker with both TRUE1 cables locked. Test angled and straight IEC plugs separately. These are unmated envelopes.
+- Keep this mock-up unpowered. [Select one source](../docs/research/POWER.md#local-power-and-service). The lower rocker is intended to control the local mixer under either source. AC OUT may remain live in rack mode. Never connect both sources.
 
 ## Cover forming
 
@@ -57,43 +64,47 @@ Use two removable 20 mm side brackets so the bar centres sit 10 mm outside the b
 
 The proposed load path runs through reinforced side attachments into the lower shell. The CAD shows bracket space and handle mounting points. Shell fixings, reinforcement, load rating and transport tests remain open. Check finger space, bending, pull-out, fatigue, cover removal and lateral stability before using them to carry a mixer. The tray must retain the box independently.
 
-The detailed assembly spans **278 × 83 × 177.35 mm** with feet, including 35 mm in front and 2.35 mm beyond the back. The simplified rear extends 2.26 mm. Allow extra space for plugs, antenna sweep, cable bends and both rack lids. An upright antenna may extend into the unit above. Check a folded or remote mounting option for a full rack.
+The public assembly spans **278 × 83 × 181.96 mm** including the feet, 35 mm in front and 6.96 mm beyond the back. Allow extra space for plugs, antenna sweep, cable bends and both rack lids. An upright antenna may extend into the unit above. Check a folded or remote mounting option for a full rack.
+
+See the [AC distribution study](../docs/research/POWER.md#can-several-mixers-share-one-ac-feed) for the proposed single feed from either end of a rack. The prototype must stay unpowered.
 
 ## PCB placement limits
 
-Use the front lower-left corner for X right and Y up. D runs back from the front rim and equals −Z in STEP. These values are outer limits for a first packaging pass with 1.6 mm boards. The [part bounds](part-bounds.csv) use the same frame. The [generator](population.py) places the boards. Carrier windows group pins for collision testing. Replace those windows with the actual connector footprints and support tabs in ECAD.
+The [C1 schedule](board-sizes.csv) uses X right, D back and Y up. See the [board guide](BOARD-FIT.md) for heights, mounting holes, cable routes and assembly order. [PCB plan](board-fit.html#top) uses the same six solids as the artwork view.
 
-| Board | Width × depth | X interval | D interval | Y interval |
-| --- | ---: | ---: | ---: | ---: |
-| Main | 142 × 90 | 86–228 | 40–130 | 9–10.6 |
-| Power | 58 × 91 | 23–81 | 40–131 | 8–9.6 |
-| Upper audio | 196 × 32 | 7.5–203.5 | 6–38 | 42.85–44.45 |
-| Lower audio | 196 × 32 | 7.5–203.5 | 6–38 | 35.55–37.15 |
-| PHONES, vertical | 1.6 × 26 | 216.25–217.85 | 6–32 | 3.9–20.1 |
-| NETWORK | 28 × 30.4 | 203.5–231.5 | 6.6–37 | 31.85–33.45 |
-| LINK A/B | 62 × 33 | 86–148 | 99–132 | 25.85–27.45 |
-| USB-C | 14 × 24 | 203.5–217.5 | 6–30 | 20.82–22.42 |
-| Wi-Fi | 14 × 22.5 | 203.5–217.5 | 6.5–29 | 67.52–69.12 |
-| LEVEL, vertical | 13.5 × 1.6 | 218.75–232.25 | 12.644–14.244 | 6.5–24.5 |
+| PCB | Size in mm | Location |
+| --- | --- | --- |
+| MAIN | 142 × 92 | Rear shelf, Y 25.85–27.45, stepped edge at the LINK brackets |
+| TOP and BOT | 195 × 32 each | Facing rows, 5.70 mm between the boards |
+| NET | 28 × 30.4 | Front top shelf with the NETWORK jack |
+| USB | 28.85 × 22 | USB-C above and LEVEL below |
+| HP | 30 × 16.2 | Vertical strip with jack pins toward the right wall |
 
-The purple **USB PD** block reserves **36 × 26 × 12 mm** on Main, X 182–218, D 54–80, Y 10.6–22.6 mm. It touches the PCB top and clears the trial support at X 223, D 45. It represents a zone for the proposed [TPS25751D, protected 5 V supply and local USB 2.0 interface](../docs/decisions/ADR-004.md#proposed-hardware). Keep the 14 × 24 mm USB-C carrier for the receptacle and local protection. Check the 24 mm depth gap between carrier and zone with a real interconnect. Route length, signal integrity, component fit and cooling remain open.
+The 36 × 26 × 12 mm service space on MAIN spans X 182–218, D 54–80 and Y 27.45–39.45. Check cable bends and component clearance. The formed lid leaves 49.45 mm above the bare top of MAIN under the logo. The [clearance table](board-gaps.csv) checks individual parts and leads. The 0.15 mm between W04 and the bracket needs a physical fitting trial.
 
-The main PCB starts 2 mm behind the audio boards. Its right edge has 4.5 mm of nominal space. Its underside is 6.5 mm above the floor. Trial post centres are at X 91 and 223, D 45 and 125. The dial carrier approaches the nominal right boundary within 0.25 mm. Check groove intrusion, side joints, tolerances and retention in a real shell. Consolidate these boards only after confirming the relative heights.
+[![Power bay cutaway showing the two inlets, local supply and selector space](bay-view.png)](board-fit.html#bay)
 
-**AC packaging remains provisional.** The supply occupies X 26–78, D 42–129, Y 9.6–39.1. The inlet and termination reserve spans X 29.75–74.25, D 99–135.25, Y 42–72. The 2.9 mm vertical gap and 5 mm gap between PCB outlines are geometric results only. No electrical clearance, insulation system, service access or airflow has been approved. Have a qualified power designer review the entire assembly before any powered prototype. Revise the case or board layout if separation or cooling requires more space.
+**Power bay dimensions in mm** · Inside coordinates use X from the front left, D from the front, Y from the base.
+
+| Item | X | D | Y | Review |
+| --- | --- | --- | --- | --- |
+| Tray | 5–83.2 | 40–94 | 6–7.5 | 78.2 × 54 blank. Allow for supports and bonding. |
+| 24 V module | 6–82.2 | 42–92.8 | 8.5–32.5 | Depth falls from 87 to 50.8 mm. Open frame needs a protected mount. |
+| Source selector space | 26–69 | 67–92 | 39–62 | 43 × 25 × 23 placeholder above supply. Check actual part, heat and insulation. |
+| Entry and termination space | 17.5–78.5 | 99–135.25 | 5–75.7 | Behind both connectors. Verify boots, conductor bends, latches and service access. |
+
+**Fit only.** The module saves 36.2 mm of depth and about 30% of bounding volume. The tray uses about 20% less plan area. The module has 6.2 mm to the termination reserve, 6.5 mm to the selector space and 2.69 mm to the fan support. These geometry checks do not establish safe electrical separation. A qualified power designer must validate touch protection, isolation, mounting, bonding, airflow and cable space. Enlarge the bay if needed. Only isolated DC reaches MAIN via W09.
 
 The [NRJ6HF drawing](https://www.neutrik.com/media/8566/download/st-nrj6hf.PDF?v=4) specifies an **11.2 mm panel opening** for the threaded nose. The 6.35 mm dimension describes the plug. The 14.55 mm nut leaves about 0.48 mm to the bottom of the paper overlay. Check the trim and the nut against the actual case. The model omits nut threads and sticker thickness.
 
-Rotating the jack 90° places its pins toward the right wall. The vertical PHONES board stands 16.2 mm high. Its carrier openings are reliefs for a fit check. Moving the LEVEL assembly 0.60 mm toward the front cleared the middle pins. The supplier jack has 0.50 mm minimum clearance to the LEVEL board, 1.10 mm to the potentiometer and 0.75 mm of vertical space to the USB board. The control itself clears the sample panel by about 0.24 mm. Check solder, board bow, alignment and shaft movement on a sample before committing these dimensions.
-
-**Component height depends on position.** LINK pins at Y 23.93 leave 13.33 mm above the main PCB. With a proposed 3 mm allowance that leaves 10.33 mm under those pins. The previous 35 × 25 mm accessory area is available for layout review. No expansion connector, card or keep-out is required. From the top of Main, the bare lid leaves 66.90 mm of height in unoccupied areas. Under the recessed Betty mark this decreases to **66.30 mm** before allowances.
+The headphone jack rotates 90° with pins to the right. Check solder and the nut against the USB saddle, LEVEL sleeve and neighbouring panel hardware. Recheck both W03 and W04 with strain relief fitted.
 
 Check the two audio row boards as a pair. There is 5.70 mm between the opposing board faces, with a minimum **1.80 mm between bare pin tips**. Solder, insulation, connector tolerances and board bow must fit that gap. Check the small offsets between the nominal board planes and the supplier foot geometry. Use sample fixtures before assigning footprints or fixing the row pitch.
 
 ## Fan position and tests
 
-Face the front. The trial airflow runs **right to left**, with exhaust on the left wall at D 65 and Y 48. The fan body covers D 45–85 and Y 28–68. The supplier CAD extends from X 6.117 to 18.50 including the projecting features. An internal bracket holds the fan on the lower half so the upper cover can lift away. Its four fixing axes are D 49 and 81 crossed with Y 32 and 64. Do not drill the case at those coordinates.
+Face the front. The trial airflow runs **right to left**, exhausting at D 65, Y 55. The fan frame covers D 45–85 and Y 35–75. Its upper bracket clears the crosswise supply. Verify lid retention, detachable lead and removal access. The four bracket axes are D 49 and 81 crossed with Y 39 and 71. Do not drill the case at those coordinates.
 
-The stock case in the enclosure STEP has plain covers. The mixer model proposes seven 36 × 3 rounded slots in each wall at Y 30, 35, 45, 50, 55, 60 and 65. They leave the Y 40 split untouched. Confirm the bracket attachment, corner clearance, guards, cable route, side joint plates and rack obstructions. The supplied rotor is for packaging. It cannot predict airflow.
+The stock case in the enclosure STEP has plain covers. The mixer model proposes seven 36 × 3 rounded slots in each wall at Y 35, 45, 50, 55, 60, 65 and 70. They leave the Y 40 split untouched. Confirm the bracket attachment, corner clearance, guards, cable route, side joint plates and rack obstructions. The supplied rotor is for packaging. It cannot predict airflow.
 
-The supply now partially blocks the exhaust path. Check airflow over the module and access through the vents. Test passive cooling first. Measure temperatures in a loaded 2U tray, with and without the optional card, at the expected ambient limits. Repeat with the fan, blocked side access and fan failure. Measure microphone noise with gain high, fan speed changes and monitoring active. Record the thermal and acoustic data under [V11](../docs/validation/TEST-PLAN.md#v11-mixer-fit) before adopting a vent or fan.
+Check the exhaust path past the selector space and over the supply. Check airflow over the module and access through the vents. Test passive cooling first. Measure temperatures in a loaded 2U tray, with and without the optional card, at the expected ambient limits. Repeat with the fan, blocked side access and fan failure. Measure microphone noise with gain high, fan speed changes and monitoring active. Record the thermal and acoustic data under [V11](../docs/validation/TEST-PLAN.md#v11-mixer-fit) before adopting a vent or fan.

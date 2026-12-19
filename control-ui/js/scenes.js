@@ -6,7 +6,10 @@ function sceneCopy(source) {
   const s = clone(source);
   s.mute = true;
   clearAllSolos(s);
-  for (const unit of s.units) for (const c of unit.channels) c.phantom = false;
+  for (const unit of s.units) for (const c of unit.channels) {
+    c.phantom = false;
+    if (source === state && phoneMix(c)) c.outMute = true;
+  }
   return s;
 }
 function restoreScene(source) {
@@ -15,6 +18,7 @@ function restoreScene(source) {
   deck.output = "main";
   ui.dawSignal = "";
   state = sceneCopy(source);
+  resetPhones();
   prepareLinks();
   ui.unit = 0;
   ui.scroll = 0;
@@ -33,7 +37,7 @@ function saveScene() {
     `<label class="field">Scene name<input id="sceneName" type="text" maxlength="36" autocomplete="off" value="${esc(state.scene)}" required></label>
  <label class="field">Notes<input id="sceneNotes" type="text" maxlength="128" value="${esc(state.notes || "")}" placeholder="Venue, date or stage layout"></label>
  <label class="field">Store on<select id="sceneStore">${canSave ? `<option value="master">Master · ${esc(masterBoard().name)}</option>` : ""}<option value="local">This device</option></select></label>
- <p>Includes input and AUX labels, patch, sends and processing. Excludes 48 V, solos and the player.</p>`,
+ <p>Includes input and AUX labels, patch, sends and processing. Excludes 48 V, headphone mode, listening trim, solos and the player.</p>`,
     "Save",
     () => {
       const name = $("sceneName").value.trim();

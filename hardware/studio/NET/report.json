@@ -3,111 +3,80 @@
   "components": 2,
   "terminals": 18,
   "nativeConnectivity": "pass",
-  "signalMap": {
-    "file": "interfaces.svg",
-    "maps": 1,
-    "membersChecked": 18
-  },
   "structure": {
     "root": "BETTY-NET.kicad_sch",
-    "files": 3,
+    "files": 1,
     "papers": {
-      "A4": 3
+      "A4": 1
     },
     "status": "pass",
-    "overview": {
-      "file": "BETTY-NET.kicad_sch",
-      "depth": 0,
-      "pins": 18,
-      "visiblePins": 18,
-      "noConnects": 0,
-      "illustratedPins": 0,
-      "linkedCards": 2,
-      "children": 2,
-      "busSegments": 1,
-      "wireSegments": 18
-    },
-    "overviews": 1,
+    "overview": null,
+    "overviews": 0,
     "globalLabels": 0,
-    "hierarchicalLabels": 18,
+    "hierarchicalLabels": 0,
     "powerFlags": 0,
     "issues": {},
     "actions": [],
-    "tree": [
-      {
-        "file": "BETTY-NET.kicad_sch",
-        "depth": 0,
-        "pins": 18,
-        "visiblePins": 18,
-        "noConnects": 0,
-        "illustratedPins": 0,
-        "linkedCards": 2,
-        "children": 2,
-        "busSegments": 1,
-        "wireSegments": 18
-      }
-    ]
+    "tree": []
   },
   "interfacePolicy": {
     "globals": [],
-    "maxPaper": "A3"
+    "maxPaper": "A4"
   },
   "status": "verified",
   "sheets": [
     {
       "id": "BETTY-NET",
+      "title": "NETWORK outlet",
       "paper": "A4",
       "portrait": false,
-      "title": "NETWORK outlet",
-      "directLinks": [],
-      "buses": [
-        {
-          "name": "{NET_G NET_LINE_AN NET_LINE_AP NET_LINE_BN NET_LINE_BP NET_LINE_CN NET_LINE_CP NET_LINE_DN NET_LINE_DP}",
-          "members": [
-            "NET_G",
-            "NET_LINE_AN",
-            "NET_LINE_AP",
-            "NET_LINE_BN",
-            "NET_LINE_BP",
-            "NET_LINE_CN",
-            "NET_LINE_CP",
-            "NET_LINE_DN",
-            "NET_LINE_DP"
-          ],
-          "label": "{NET}",
-          "entries": 18,
-          "blocks": [
-            "J2",
-            "J1"
-          ]
-        }
+      "banner": true,
+      "positions": {
+        "J1": [
+          93.98,
+          57.15
+        ],
+        "J2": [
+          161.29,
+          57.15
+        ]
+      },
+      "functionalGroups": [],
+      "signalGuide": {
+        "printed": false,
+        "rows": []
+      },
+      "sharedFrames": [],
+      "alternatives": 6,
+      "score": [
+        0,
+        0,
+        -9,
+        0,
+        605.79,
+        0,
+        0.5979,
+        8226,
+        0
+      ],
+      "directLinks": [
+        "NET_G",
+        "NET_LINE_AN",
+        "NET_LINE_AP",
+        "NET_LINE_BN",
+        "NET_LINE_BP",
+        "NET_LINE_CN",
+        "NET_LINE_CP",
+        "NET_LINE_DN",
+        "NET_LINE_DP"
       ],
       "labelLinks": [],
-      "alternatives": 3,
-      "childLinks": [
-        {
-          "sheet": "J2",
-          "box": [
-            80.01,
-            64.77,
-            43.18,
-            55.88
-          ]
-        },
-        {
-          "sheet": "J1",
-          "box": [
-            171.45,
-            64.77,
-            43.18,
-            55.88
-          ]
-        }
-      ],
+      "partialLinks": {},
+      "buses": [],
       "metrics": {
-        "wires": 18,
-        "buses": 1,
-        "busEntries": 18,
+        "wires": 45,
+        "buses": 0,
+        "busEntries": 0,
         "junctions": 0,
         "wireTees": 0,
         "pinTees": 0,
@@ -116,32 +85,32 @@
         "busTees": 0,
         "fourWay": 0,
         "unsplit": 0,
-        "symbols": 0,
+        "symbols": 2,
         "powerSymbols": 0,
         "powerFlags": 0,
         "grounds": 0,
         "capacitors": 0,
         "verticalCapacitors": 0,
-        "localLabels": 19,
+        "localLabels": 9,
         "globalLabels": 0,
         "hierarchicalLabels": 0,
         "labelOnlyNets": 0,
         "splitSignalPaths": 0,
-        "labels": 19,
-        "sheets": 2,
-        "sheetPins": 18,
-        "rectangles": 0,
-        "notes": 5,
-        "drawnWireMm": 411.48,
+        "labels": 9,
+        "sheets": 0,
+        "sheetPins": 0,
+        "rectangles": 2,
+        "notes": 12,
+        "drawnWireMm": 617.22,
         "wireCrossings": 0,
-        "namedBusBranches": 18,
-        "wiredPinGroups": 0
+        "namedBusBranches": 0,
+        "wiredPinGroups": 9
       },
       "inkReview": {
         "svg": "BETTY-NET.svg",
         "status": "clear",
-        "texts": 74,
-        "wireSegments": 36,
+        "texts": 71,
+        "wireSegments": 45,
         "warnings": [],
         "coverage": {
           "complete": true,
@@ -150,217 +119,111 @@
         }
       },
       "plot": "svg/BETTY-NET.svg"
-    },
-    {
-      "id": "J2",
-      "title": "W05 / 9 contacts",
-      "paper": "A4",
-      "portrait": false,
-      "banner": true,
-      "positions": {
-        "J2": [
-          115.57,
-          49.53
-        ]
-      },
-      "functionalGroups": [],
-      "signalGuide": {
-        "printed": true,
-        "rows": [
-          {
-            "role": "SHARED",
-            "pages": [
-              3
-            ],
-            "nets": [
-              "NET_G",
-              "NET_LINE_AN",
-              "NET_LINE_AP",
-              "NET_LINE_BN",
-              "NET_LINE_BP",
-              "NET_LINE_CN",
-              "NET_LINE_CP",
-              "NET_LINE_DN",
-              "NET_LINE_DP"
-            ],
-            "line": "SHARED  p. 3  J1     NET_G, NET_LINE_AN, NET_LINE_AP, NET_LINE_BN, NET_LINE_BP, NET_LINE_CN, NET_LINE_CP, NET_LINE_DN, NET_LINE_DP"
-          }
-        ]
-      },
-      "sharedFrames": [],
-      "alternatives": 2,
-      "score": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0.7175,
-        5806,
-        0
-      ],
-      "directLinks": [],
-      "labelLinks": [],
-      "partialLinks": {},
-      "buses": [],
-      "metrics": {
-        "wires": 43,
-        "buses": 0,
-        "busEntries": 0,
-        "junctions": 0,
-        "wireTees": 0,
-        "pinTees": 0,
-        "maxDegree": 2,
-        "noConnects": 0,
-        "busTees": 0,
-        "fourWay": 0,
-        "unsplit": 0,
-        "symbols": 1,
-        "powerSymbols": 0,
-        "powerFlags": 0,
-        "grounds": 0,
-        "capacitors": 0,
-        "verticalCapacitors": 0,
-        "localLabels": 0,
-        "globalLabels": 0,
-        "hierarchicalLabels": 9,
-        "labelOnlyNets": 0,
-        "splitSignalPaths": 0,
-        "labels": 9,
-        "sheets": 0,
-        "sheetPins": 0,
-        "rectangles": 1,
-        "notes": 8,
-        "drawnWireMm": 361.95,
-        "wireCrossings": 0,
-        "namedBusBranches": 0,
-        "wiredPinGroups": 0
-      },
-      "inkReview": {
-        "svg": "BETTY-NET-J2.svg",
-        "status": "clear",
-        "texts": 56,
-        "wireSegments": 43,
-        "warnings": [],
-        "coverage": {
-          "complete": true,
-          "skipped": {},
-          "overplots": 0
-        }
-      },
-      "plot": "svg/BETTY-NET-J2.svg"
-    },
-    {
-      "id": "J1",
-      "title": "NETWORK",
-      "paper": "A4",
-      "portrait": false,
-      "banner": true,
-      "positions": {
-        "J1": [
-          106.68,
-          49.53
-        ]
-      },
-      "functionalGroups": [],
-      "signalGuide": {
-        "printed": true,
-        "rows": [
-          {
-            "role": "SHARED",
-            "pages": [
-              2
-            ],
-            "nets": [
-              "NET_G",
-              "NET_LINE_AN",
-              "NET_LINE_AP",
-              "NET_LINE_BN",
-              "NET_LINE_BP",
-              "NET_LINE_CN",
-              "NET_LINE_CP",
-              "NET_LINE_DN",
-              "NET_LINE_DP"
-            ],
-            "line": "SHARED  p. 2  J2     NET_G, NET_LINE_AN, NET_LINE_AP, NET_LINE_BN, NET_LINE_BP, NET_LINE_CN, NET_LINE_CP, NET_LINE_DN, NET_LINE_DP"
-          }
-        ]
-      },
-      "sharedFrames": [],
-      "alternatives": 2,
-      "score": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0.7075,
-        7444,
-        0
-      ],
-      "directLinks": [],
-      "labelLinks": [],
-      "partialLinks": {},
-      "buses": [],
-      "metrics": {
-        "wires": 41,
-        "buses": 0,
-        "busEntries": 0,
-        "junctions": 0,
-        "wireTees": 0,
-        "pinTees": 0,
-        "maxDegree": 2,
-        "noConnects": 0,
-        "busTees": 0,
-        "fourWay": 0,
-        "unsplit": 0,
-        "symbols": 1,
-        "powerSymbols": 0,
-        "powerFlags": 0,
-        "grounds": 0,
-        "capacitors": 0,
-        "verticalCapacitors": 0,
-        "localLabels": 0,
-        "globalLabels": 0,
-        "hierarchicalLabels": 9,
-        "labelOnlyNets": 0,
-        "splitSignalPaths": 0,
-        "labels": 9,
-        "sheets": 0,
-        "sheetPins": 0,
-        "rectangles": 1,
-        "notes": 7,
-        "drawnWireMm": 330.2,
-        "wireCrossings": 0,
-        "namedBusBranches": 0,
-        "wiredPinGroups": 0
-      },
-      "inkReview": {
-        "svg": "BETTY-NET-J1.svg",
-        "status": "clear",
-        "texts": 55,
-        "wireSegments": 41,
-        "warnings": [],
-        "coverage": {
-          "complete": true,
-          "skipped": {},
-          "overplots": 0
-        }
-      },
-      "plot": "svg/BETTY-NET-J1.svg"
     }
   ],
   "warnings": [],
   "bypassReview": [],
   "blocks": [
     {
+      "id": "J1",
+      "renderer": "device",
+      "box": [
+        44.45,
+        72.39
+      ],
+      "missingRatings": {},
+      "references": [
+        "J1"
+      ],
+      "partFacts": {
+        "J1": [
+          "NE8FBH-M-Gb",
+          "BETTY:NE8FBH-M-Gb"
+        ]
+      },
+      "sourceComponents": 1,
+      "sourceTerminals": 9,
+      "bendExits": [],
+      "routedPorts": [],
+      "labelRepairs": [],
+      "reading": {
+        "notes": [
+          {
+            "kind": "pcb",
+            "text": "J1  /  Check flange bond.",
+            "references": [
+              "J1"
+            ],
+            "evidence": {
+              "ref": "J1",
+              "kind": "pcb",
+              "text": "Check flange bond.",
+              "missing": [],
+              "status": "specified"
+            },
+            "printed": true
+          },
+          {
+            "kind": "design",
+            "text": "J1  /  Pin SH represents G.",
+            "references": [
+              "J1"
+            ],
+            "evidence": {
+              "ref": "J1",
+              "kind": "design",
+              "text": "Pin SH represents G.",
+              "missing": [],
+              "status": "specified"
+            },
+            "printed": true
+          }
+        ],
+        "review": [],
+        "design": "",
+        "lines": [
+          "J1",
+          "  - PCB   Check",
+          "    flange bond.",
+          "  - Pin SH represents G."
+        ]
+      },
+      "symbol": {
+        "family": "Connector:BETTY_NE8FBH",
+        "units": [
+          {
+            "groups": [
+              "Connector:BETTY_NE8FBH"
+            ],
+            "unit": 1,
+            "mirrored": false,
+            "left": [],
+            "right": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "SH"
+            ],
+            "power": [],
+            "ground": []
+          }
+        ],
+        "mirrored": false
+      },
+      "localCandidates": 1,
+      "sourceIssues": []
+    },
+    {
       "id": "J2",
       "renderer": "device",
       "box": [
-        63.5,
-        91.44
+        40.64,
+        76.2
       ],
       "missingRatings": {},
       "references": [
@@ -375,31 +238,35 @@
       "sourceComponents": 1,
       "sourceTerminals": 9,
       "bendExits": [],
-      "routedPorts": [
-        "NET_LINE_AP",
-        "NET_LINE_AN",
-        "NET_LINE_BP",
-        "NET_LINE_CP",
-        "NET_LINE_CN",
-        "NET_LINE_BN",
-        "NET_LINE_DP",
-        "NET_LINE_DN",
-        "NET_G"
-      ],
+      "routedPorts": [],
       "labelRepairs": [],
       "reading": {
         "notes": [
           {
             "kind": "pcb",
-            "text": "J2  /  W05  Lift vertically before sliding out the front assembly.  /  see C1 mechanical schedule",
+            "text": "J2  /  Preserve all four pairs.",
             "references": [
               "J2"
             ],
             "evidence": {
-              "kind": "pcb",
               "ref": "J2",
-              "text": "W05  Lift vertically before sliding out the front assembly.",
-              "source": "C1 mechanical schedule",
+              "kind": "pcb",
+              "text": "Preserve all four pairs.",
+              "missing": [],
+              "status": "specified"
+            },
+            "printed": true
+          },
+          {
+            "kind": "design",
+            "text": "J2  /  1-2, 3-6, 4-5, 7-8.",
+            "references": [
+              "J2"
+            ],
+            "evidence": {
+              "ref": "J2",
+              "kind": "design",
+              "text": "1-2, 3-6, 4-5, 7-8.",
               "missing": [],
               "status": "specified"
             },
@@ -410,22 +277,22 @@
         "design": "",
         "lines": [
           "J2",
-          "  - PCB   W05  Lift vertically before",
-          "    sliding out the front assembly.",
-          "    [C1 mechanical schedule]"
+          "  - PCB   Preserve",
+          "    all four pairs.",
+          "  - 1-2, 3-6,",
+          "    4-5, 7-8."
         ]
       },
       "symbol": {
         "family": "Connector_Generic:Conn_01x09",
-        "mirrored": true,
+        "mirrored": false,
         "coupledContacts": [],
         "units": [
           {
             "groups": [
               "Conn_01x09"
             ],
-            "left": [],
-            "right": [
+            "left": [
               "1",
               "2",
               "3",
@@ -436,6 +303,7 @@
               "8",
               "9"
             ],
+            "right": [],
             "power": [],
             "ground": []
           }
@@ -443,111 +311,21 @@
       },
       "localCandidates": 1,
       "sourceIssues": []
-    },
-    {
-      "id": "J1",
-      "renderer": "device",
-      "box": [
-        82.55,
-        90.17
-      ],
-      "missingRatings": {},
-      "references": [
-        "J1"
-      ],
-      "partFacts": {
-        "J1": [
-          "NE8FBH-M-Gb",
-          ""
-        ]
-      },
-      "sourceComponents": 1,
-      "sourceTerminals": 9,
-      "bendExits": [],
-      "routedPorts": [
-        "NET_G",
-        "NET_LINE_DN",
-        "NET_LINE_DP",
-        "NET_LINE_BN",
-        "NET_LINE_CN",
-        "NET_LINE_CP",
-        "NET_LINE_BP",
-        "NET_LINE_AN",
-        "NET_LINE_AP"
-      ],
-      "labelRepairs": [],
-      "reading": {
-        "notes": [
-          {
-            "kind": "pcb",
-            "text": "J1  /  Check G contact and flange. No assumed chassis bond.  /  see C1 mechanical schedule",
-            "references": [
-              "J1"
-            ],
-            "evidence": {
-              "kind": "pcb",
-              "ref": "J1",
-              "text": "Check G contact and flange. No assumed chassis bond.",
-              "source": "C1 mechanical schedule",
-              "missing": [],
-              "status": "specified"
-            },
-            "printed": true
-          }
-        ],
-        "review": [],
-        "design": "",
-        "lines": [
-          "J1",
-          "  - PCB   Check G contact and flange. No assumed",
-          "    chassis bond.   [C1 mechanical schedule]"
-        ]
-      },
-      "symbol": {
-        "family": "Connector:RJ45_Shielded",
-        "units": [
-          {
-            "groups": [
-              "Connector:RJ45_Shielded"
-            ],
-            "unit": 1,
-            "mirrored": true,
-            "left": [
-              "1",
-              "2",
-              "3",
-              "4",
-              "5",
-              "6",
-              "7",
-              "8"
-            ],
-            "right": [],
-            "power": [],
-            "ground": [
-              "SH"
-            ]
-          }
-        ],
-        "mirrored": true
-      },
-      "localCandidates": 1,
-      "sourceIssues": []
     }
   ],
   "frames": [
     {
-      "sheet": "J2",
-      "page": 2,
-      "title": "W05 / 9 contacts",
+      "sheet": "BETTY-NET",
+      "page": 1,
+      "title": "NETWORK / etherCON",
       "titles": [
-        "W05 / 9 contacts"
+        "NETWORK / etherCON"
       ],
       "blocks": [
-        "J2"
+        "J1"
       ],
       "references": [
-        "J2"
+        "J1"
       ],
       "nets": [
         "NET_G",
@@ -563,15 +341,29 @@
       "notes": [
         {
           "kind": "pcb",
-          "text": "J2  /  W05  Lift vertically before sliding out the front assembly.  /  see C1 mechanical schedule",
+          "text": "J1  /  Check flange bond.",
           "references": [
-            "J2"
+            "J1"
           ],
           "evidence": {
+            "ref": "J1",
             "kind": "pcb",
-            "ref": "J2",
-            "text": "W05  Lift vertically before sliding out the front assembly.",
-            "source": "C1 mechanical schedule",
+            "text": "Check flange bond.",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        },
+        {
+          "kind": "design",
+          "text": "J1  /  Pin SH represents G.",
+          "references": [
+            "J1"
+          ],
+          "evidence": {
+            "ref": "J1",
+            "kind": "design",
+            "text": "Pin SH represents G.",
             "missing": [],
             "status": "specified"
           },
@@ -579,10 +371,10 @@
         }
       ],
       "rect": [
-        115.57,
-        49.53,
-        63.5,
-        91.44
+        93.98,
+        57.15,
+        44.45,
+        72.39
       ],
       "pageSize": [
         297,
@@ -591,17 +383,17 @@
       "reason": "single block"
     },
     {
-      "sheet": "J1",
-      "page": 3,
-      "title": "NETWORK",
+      "sheet": "BETTY-NET",
+      "page": 1,
+      "title": "W05 / MAIN J105",
       "titles": [
-        "NETWORK"
+        "W05 / MAIN J105"
       ],
       "blocks": [
-        "J1"
+        "J2"
       ],
       "references": [
-        "J1"
+        "J2"
       ],
       "nets": [
         "NET_G",
@@ -617,15 +409,29 @@
       "notes": [
         {
           "kind": "pcb",
-          "text": "J1  /  Check G contact and flange. No assumed chassis bond.  /  see C1 mechanical schedule",
+          "text": "J2  /  Preserve all four pairs.",
           "references": [
-            "J1"
+            "J2"
           ],
           "evidence": {
+            "ref": "J2",
             "kind": "pcb",
-            "ref": "J1",
-            "text": "Check G contact and flange. No assumed chassis bond.",
-            "source": "C1 mechanical schedule",
+            "text": "Preserve all four pairs.",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        },
+        {
+          "kind": "design",
+          "text": "J2  /  1-2, 3-6, 4-5, 7-8.",
+          "references": [
+            "J2"
+          ],
+          "evidence": {
+            "ref": "J2",
+            "kind": "design",
+            "text": "1-2, 3-6, 4-5, 7-8.",
             "missing": [],
             "status": "specified"
           },
@@ -633,10 +439,10 @@
         }
       ],
       "rect": [
-        106.68,
-        49.53,
-        82.55,
-        90.17
+        161.29,
+        57.15,
+        40.64,
+        76.2
       ],
       "pageSize": [
         297,
@@ -648,31 +454,12 @@
   "readability": {
     "circuitPages": [
       {
-        "sheet": "J2",
+        "sheet": "BETTY-NET",
         "paper": "A4",
-        "parts": 1,
-        "pins": 9,
-        "frames": 1,
-        "frameFill": 0.173,
-        "portrait": false,
-        "reviewFit": {
-          "viewportPx": [
-            1920,
-            1080
-          ],
-          "nominalLabelPx": 6.53,
-          "targetLabelPx": 6,
-          "meetsTarget": true,
-          "zoomForTarget": 1
-        }
-      },
-      {
-        "sheet": "J1",
-        "paper": "A4",
-        "parts": 1,
-        "pins": 9,
-        "frames": 1,
-        "frameFill": 0.221,
+        "parts": 2,
+        "pins": 18,
+        "frames": 2,
+        "frameFill": 0.188,
         "portrait": false,
         "reviewFit": {
           "viewportPx": [
@@ -686,7 +473,7 @@
         }
       }
     ],
-    "paperLimit": "A3",
+    "paperLimit": "A4",
     "wholePageView": {
       "viewportPx": [
         1920,
@@ -700,17 +487,7 @@
     "physicalParts": 2,
     "physicalPins": 18,
     "signalCount": 9,
-    "sheetSignals": [
-      "NET_G",
-      "NET_LINE_AN",
-      "NET_LINE_AP",
-      "NET_LINE_BN",
-      "NET_LINE_BP",
-      "NET_LINE_CN",
-      "NET_LINE_CP",
-      "NET_LINE_DN",
-      "NET_LINE_DP"
-    ],
+    "sheetSignals": [],
     "fallbackSignals": [],
     "partialSignals": [],
     "isolatedSignals": [],
@@ -721,19 +498,19 @@
     "preferredPairs": 0,
     "splitPairs": [],
     "wireCrossings": 0,
-    "drawnWireMm": 1103.63,
+    "drawnWireMm": 617.22,
     "printedConflicts": 0
   },
   "planning": {
-    "rationale": "An overview and 2 circuit sheets hold 2 parts. With an A3 limit, a 1.27 mm label is about 6.53 px at the smallest whole-page view on a 1920 x 1080 display. The best single sheet had 5 label fallbacks and 0 print conflicts. 9 signals cross sheet boundaries. The selected drawing has 0 label fallbacks, 0 print conflicts and 0 wire crossings.",
-    "selected": "2 sections",
+    "rationale": "One A4 sheet holds 2 parts. With an A4 limit, a 1.27 mm label is about 6.53 px at the smallest whole-page view on a 1920 x 1080 display. The requested sheet structure takes priority. The compact drawing passed layout and connectivity checks, so the search stopped early. The selected drawing has 0 label fallbacks, 0 print conflicts and 0 wire crossings.",
+    "selected": "flat",
     "alternatives": [
       {
         "choice": "flat",
         "groups": [
           [
-            "J2",
-            "J1"
+            "J1",
+            "J2"
           ]
         ],
         "proposal": 0,
@@ -745,7 +522,7 @@
               "parts": 2,
               "pins": 18,
               "frames": 2,
-              "frameFill": 0.212,
+              "frameFill": 0.188,
               "portrait": false,
               "reviewFit": {
                 "viewportPx": [
@@ -759,7 +536,7 @@
               }
             }
           ],
-          "paperLimit": "A3",
+          "paperLimit": "A4",
           "wholePageView": {
             "viewportPx": [
               1920,
@@ -774,13 +551,7 @@
           "physicalPins": 18,
           "signalCount": 9,
           "sheetSignals": [],
-          "fallbackSignals": [
-            "NET_LINE_BN",
-            "NET_LINE_CN",
-            "NET_LINE_CP",
-            "NET_LINE_DN",
-            "NET_LINE_DP"
-          ],
+          "fallbackSignals": [],
           "partialSignals": [],
           "isolatedSignals": [],
           "detachedSupport": [],
@@ -789,8 +560,8 @@
           "untracedMemory": [],
           "preferredPairs": 0,
           "splitPairs": [],
-          "wireCrossings": 3,
-          "drawnWireMm": 914.4,
+          "wireCrossings": 0,
+          "drawnWireMm": 617.22,
           "printedConflicts": 0
         },
         "costs": {
@@ -804,122 +575,6 @@
           "smallSplit": 0,
           "additionalPages": 0,
           "hierarchicalSignals": 0.0,
-          "incompleteWiring": 38,
-          "namedFallbacks": 14.44,
-          "isolatedSignals": 0.0,
-          "paperSize": 0,
-          "splitGroups": 0.0,
-          "wireCrossings": 16,
-          "largeUnits": 0.0,
-          "extraUnits": 0.0,
-          "blockArea": 0.29
-        },
-        "total": 68.73,
-        "pages": [
-          "A4"
-        ]
-      },
-      {
-        "choice": "2 sections",
-        "groups": [
-          [
-            "J2"
-          ],
-          [
-            "J1"
-          ]
-        ],
-        "proposal": 1,
-        "readability": {
-          "circuitPages": [
-            {
-              "sheet": "J2",
-              "paper": "A4",
-              "parts": 1,
-              "pins": 9,
-              "frames": 1,
-              "frameFill": 0.173,
-              "portrait": false,
-              "reviewFit": {
-                "viewportPx": [
-                  1920,
-                  1080
-                ],
-                "nominalLabelPx": 6.53,
-                "targetLabelPx": 6,
-                "meetsTarget": true,
-                "zoomForTarget": 1
-              }
-            },
-            {
-              "sheet": "J1",
-              "paper": "A4",
-              "parts": 1,
-              "pins": 9,
-              "frames": 1,
-              "frameFill": 0.221,
-              "portrait": false,
-              "reviewFit": {
-                "viewportPx": [
-                  1920,
-                  1080
-                ],
-                "nominalLabelPx": 6.53,
-                "targetLabelPx": 6,
-                "meetsTarget": true,
-                "zoomForTarget": 1
-              }
-            }
-          ],
-          "paperLimit": "A3",
-          "wholePageView": {
-            "viewportPx": [
-              1920,
-              1080
-            ],
-            "nominalLabelPx": 6.53,
-            "targetLabelPx": 6,
-            "meetsTarget": true,
-            "zoomForTarget": 1
-          },
-          "physicalParts": 2,
-          "physicalPins": 18,
-          "signalCount": 9,
-          "sheetSignals": [
-            "NET_G",
-            "NET_LINE_AN",
-            "NET_LINE_AP",
-            "NET_LINE_BN",
-            "NET_LINE_BP",
-            "NET_LINE_CN",
-            "NET_LINE_CP",
-            "NET_LINE_DN",
-            "NET_LINE_DP"
-          ],
-          "fallbackSignals": [],
-          "partialSignals": [],
-          "isolatedSignals": [],
-          "detachedSupport": [],
-          "splitInputFilters": [],
-          "guideOnlyInViewer": [],
-          "untracedMemory": [],
-          "preferredPairs": 0,
-          "splitPairs": [],
-          "wireCrossings": 0,
-          "drawnWireMm": 1103.63,
-          "printedConflicts": 0
-        },
-        "costs": {
-          "printedOverlaps": 0,
-          "screenFit": 0,
-          "detachedSupport": 0,
-          "splitInputFilters": 0,
-          "guideOnlyInViewer": 0,
-          "untracedMemory": 0,
-          "sparseSheets": 13.0,
-          "smallSplit": 18,
-          "additionalPages": 12,
-          "hierarchicalSignals": 12.0,
           "incompleteWiring": 0,
           "namedFallbacks": 0.0,
           "isolatedSignals": 0.0,
@@ -928,24 +583,21 @@
           "wireCrossings": 0,
           "largeUnits": 0.0,
           "extraUnits": 0.0,
-          "blockArea": 0.55
+          "blockArea": 0.26
         },
-        "total": 55.55,
+        "total": 0.26,
         "pages": [
-          "A4",
-          "A4",
           "A4"
         ],
+        "stopReason": "Single compact sheet passed all drawing and connectivity checks",
         "plots": [
-          "svg/BETTY-NET-J1.svg",
-          "svg/BETTY-NET-J2.svg",
           "svg/BETTY-NET.svg"
         ]
       }
     ],
     "pruned": [],
     "continuedGroups": [],
-    "proposed": 2
+    "proposed": 1
   },
   "placement": {
     "scope": "Schematic grouping suggestions. Placement coordinates, copper and physical clearances remain open.",
@@ -953,7 +605,7 @@
     "groups": [
       {
         "id": "493d650d8d15",
-        "name": "NETWORK",
+        "name": "NETWORK / etherCON",
         "blocks": [
           "J1"
         ],
@@ -964,7 +616,7 @@
           "J1"
         ],
         "circuitSheets": [
-          "J1"
+          "BETTY-NET"
         ],
         "interfaces": {
           "NET_G": [
@@ -998,15 +650,14 @@
         "pcbNotes": [
           {
             "kind": "pcb",
-            "text": "J1  /  Check G contact and flange. No assumed chassis bond.  /  see C1 mechanical schedule",
+            "text": "J1  /  Check flange bond.",
             "references": [
               "J1"
             ],
             "evidence": {
-              "kind": "pcb",
               "ref": "J1",
-              "text": "Check G contact and flange. No assumed chassis bond.",
-              "source": "C1 mechanical schedule",
+              "kind": "pcb",
+              "text": "Check flange bond.",
               "missing": [],
               "status": "specified"
             },
@@ -1018,7 +669,7 @@
       },
       {
         "id": "454763061e4b",
-        "name": "W05 / 9 contacts",
+        "name": "W05 / MAIN J105",
         "blocks": [
           "J2"
         ],
@@ -1029,7 +680,7 @@
           "J2"
         ],
         "circuitSheets": [
-          "J2"
+          "BETTY-NET"
         ],
         "interfaces": {
           "NET_G": [
@@ -1063,15 +714,14 @@
         "pcbNotes": [
           {
             "kind": "pcb",
-            "text": "J2  /  W05  Lift vertically before sliding out the front assembly.  /  see C1 mechanical schedule",
+            "text": "J2  /  Preserve all four pairs.",
             "references": [
               "J2"
             ],
             "evidence": {
-              "kind": "pcb",
               "ref": "J2",
-              "text": "W05  Lift vertically before sliding out the front assembly.",
-              "source": "C1 mechanical schedule",
+              "kind": "pcb",
+              "text": "Preserve all four pairs.",
               "missing": [],
               "status": "specified"
             },
@@ -1089,12 +739,12 @@
     "moduleUnits": [],
     "parallelInterfaces": [],
     "matchingInventories": [],
-    "pageDecision": "An overview and 2 circuit sheets hold 2 parts. With an A3 limit, a 1.27 mm label is about 6.53 px at the smallest whole-page view on a 1920 x 1080 display. The best single sheet had 5 label fallbacks and 0 print conflicts. 9 signals cross sheet boundaries. The selected drawing has 0 label fallbacks, 0 print conflicts and 0 wire crossings."
+    "pageDecision": "One A4 sheet holds 2 parts. With an A4 limit, a 1.27 mm label is about 6.53 px at the smallest whole-page view on a 1920 x 1080 display. The requested sheet structure takes priority. The compact drawing passed layout and connectivity checks, so the search stopped early. The selected drawing has 0 label fallbacks, 0 print conflicts and 0 wire crossings."
   },
   "cache": {
-    "reused": 4,
+    "reused": 0,
     "withinBuild": 0,
-    "stored": 0,
+    "stored": 2,
     "invalid": 0
   },
   "signalPaths": [
@@ -1107,59 +757,16 @@
       "groups": [
         {
           "page": 1,
-          "slot": 0,
-          "pins": [],
-          "segments": 1,
-          "bus": [
-            "{NET_G NET_LINE_AN NET_LINE_AP NET_LINE_BN NET_LINE_BP NET_LINE_CN NET_LINE_CP NET_LINE_DN NET_LINE_DP}"
-          ],
-          "sheets": [
-            [
-              "J2",
-              "NET_G"
-            ]
-          ]
-        },
-        {
-          "page": 1,
-          "slot": 9,
-          "pins": [],
-          "segments": 1,
-          "bus": [
-            "{NET_G NET_LINE_AN NET_LINE_AP NET_LINE_BN NET_LINE_BP NET_LINE_CN NET_LINE_CP NET_LINE_DN NET_LINE_DP}"
-          ],
-          "sheets": [
-            [
-              "J1",
-              "NET_G"
-            ]
-          ]
-        },
-        {
-          "page": 2,
           "slot": 8,
           "pins": [
+            "J1.SH",
             "J2.9"
           ],
-          "segments": 5,
-          "ports": [
-            "NET_G"
-          ]
-        },
-        {
-          "page": 3,
-          "slot": 0,
-          "pins": [
-            "J1.SH"
-          ],
-          "segments": 3,
-          "ports": [
-            "NET_G"
-          ]
+          "segments": 5
         }
       ],
       "unlocated": [],
-      "path": "bus entries"
+      "path": "continuous wire"
     },
     {
       "net": "/NET_LINE_AN",
@@ -1171,58 +778,15 @@
         {
           "page": 1,
           "slot": 1,
-          "pins": [],
-          "segments": 1,
-          "bus": [
-            "{NET_G NET_LINE_AN NET_LINE_AP NET_LINE_BN NET_LINE_BP NET_LINE_CN NET_LINE_CP NET_LINE_DN NET_LINE_DP}"
-          ],
-          "sheets": [
-            [
-              "J2",
-              "NET_LINE_AN"
-            ]
-          ]
-        },
-        {
-          "page": 1,
-          "slot": 10,
-          "pins": [],
-          "segments": 1,
-          "bus": [
-            "{NET_G NET_LINE_AN NET_LINE_AP NET_LINE_BN NET_LINE_BP NET_LINE_CN NET_LINE_CP NET_LINE_DN NET_LINE_DP}"
-          ],
-          "sheets": [
-            [
-              "J1",
-              "NET_LINE_AN"
-            ]
-          ]
-        },
-        {
-          "page": 2,
-          "slot": 1,
           "pins": [
+            "J1.2",
             "J2.2"
           ],
-          "segments": 5,
-          "ports": [
-            "NET_LINE_AN"
-          ]
-        },
-        {
-          "page": 3,
-          "slot": 7,
-          "pins": [
-            "J1.2"
-          ],
-          "segments": 5,
-          "ports": [
-            "NET_LINE_AN"
-          ]
+          "segments": 5
         }
       ],
       "unlocated": [],
-      "path": "bus entries"
+      "path": "continuous wire"
     },
     {
       "net": "/NET_LINE_AP",
@@ -1233,59 +797,16 @@
       "groups": [
         {
           "page": 1,
-          "slot": 2,
-          "pins": [],
-          "segments": 1,
-          "bus": [
-            "{NET_G NET_LINE_AN NET_LINE_AP NET_LINE_BN NET_LINE_BP NET_LINE_CN NET_LINE_CP NET_LINE_DN NET_LINE_DP}"
-          ],
-          "sheets": [
-            [
-              "J2",
-              "NET_LINE_AP"
-            ]
-          ]
-        },
-        {
-          "page": 1,
-          "slot": 11,
-          "pins": [],
-          "segments": 1,
-          "bus": [
-            "{NET_G NET_LINE_AN NET_LINE_AP NET_LINE_BN NET_LINE_BP NET_LINE_CN NET_LINE_CP NET_LINE_DN NET_LINE_DP}"
-          ],
-          "sheets": [
-            [
-              "J1",
-              "NET_LINE_AP"
-            ]
-          ]
-        },
-        {
-          "page": 2,
           "slot": 0,
           "pins": [
+            "J1.1",
             "J2.1"
           ],
-          "segments": 5,
-          "ports": [
-            "NET_LINE_AP"
-          ]
-        },
-        {
-          "page": 3,
-          "slot": 8,
-          "pins": [
-            "J1.1"
-          ],
-          "segments": 5,
-          "ports": [
-            "NET_LINE_AP"
-          ]
+          "segments": 5
         }
       ],
       "unlocated": [],
-      "path": "bus entries"
+      "path": "continuous wire"
     },
     {
       "net": "/NET_LINE_BN",
@@ -1296,59 +817,16 @@
       "groups": [
         {
           "page": 1,
-          "slot": 3,
-          "pins": [],
-          "segments": 1,
-          "bus": [
-            "{NET_G NET_LINE_AN NET_LINE_AP NET_LINE_BN NET_LINE_BP NET_LINE_CN NET_LINE_CP NET_LINE_DN NET_LINE_DP}"
-          ],
-          "sheets": [
-            [
-              "J2",
-              "NET_LINE_BN"
-            ]
-          ]
-        },
-        {
-          "page": 1,
-          "slot": 12,
-          "pins": [],
-          "segments": 1,
-          "bus": [
-            "{NET_G NET_LINE_AN NET_LINE_AP NET_LINE_BN NET_LINE_BP NET_LINE_CN NET_LINE_CP NET_LINE_DN NET_LINE_DP}"
-          ],
-          "sheets": [
-            [
-              "J1",
-              "NET_LINE_BN"
-            ]
-          ]
-        },
-        {
-          "page": 2,
           "slot": 5,
           "pins": [
+            "J1.6",
             "J2.6"
           ],
-          "segments": 5,
-          "ports": [
-            "NET_LINE_BN"
-          ]
-        },
-        {
-          "page": 3,
-          "slot": 3,
-          "pins": [
-            "J1.6"
-          ],
-          "segments": 5,
-          "ports": [
-            "NET_LINE_BN"
-          ]
+          "segments": 5
         }
       ],
       "unlocated": [],
-      "path": "bus entries"
+      "path": "continuous wire"
     },
     {
       "net": "/NET_LINE_BP",
@@ -1359,59 +837,16 @@
       "groups": [
         {
           "page": 1,
-          "slot": 4,
-          "pins": [],
-          "segments": 1,
-          "bus": [
-            "{NET_G NET_LINE_AN NET_LINE_AP NET_LINE_BN NET_LINE_BP NET_LINE_CN NET_LINE_CP NET_LINE_DN NET_LINE_DP}"
-          ],
-          "sheets": [
-            [
-              "J2",
-              "NET_LINE_BP"
-            ]
-          ]
-        },
-        {
-          "page": 1,
-          "slot": 13,
-          "pins": [],
-          "segments": 1,
-          "bus": [
-            "{NET_G NET_LINE_AN NET_LINE_AP NET_LINE_BN NET_LINE_BP NET_LINE_CN NET_LINE_CP NET_LINE_DN NET_LINE_DP}"
-          ],
-          "sheets": [
-            [
-              "J1",
-              "NET_LINE_BP"
-            ]
-          ]
-        },
-        {
-          "page": 2,
           "slot": 2,
           "pins": [
+            "J1.3",
             "J2.3"
           ],
-          "segments": 5,
-          "ports": [
-            "NET_LINE_BP"
-          ]
-        },
-        {
-          "page": 3,
-          "slot": 6,
-          "pins": [
-            "J1.3"
-          ],
-          "segments": 5,
-          "ports": [
-            "NET_LINE_BP"
-          ]
+          "segments": 5
         }
       ],
       "unlocated": [],
-      "path": "bus entries"
+      "path": "continuous wire"
     },
     {
       "net": "/NET_LINE_CN",
@@ -1422,59 +857,16 @@
       "groups": [
         {
           "page": 1,
-          "slot": 5,
-          "pins": [],
-          "segments": 1,
-          "bus": [
-            "{NET_G NET_LINE_AN NET_LINE_AP NET_LINE_BN NET_LINE_BP NET_LINE_CN NET_LINE_CP NET_LINE_DN NET_LINE_DP}"
-          ],
-          "sheets": [
-            [
-              "J2",
-              "NET_LINE_CN"
-            ]
-          ]
-        },
-        {
-          "page": 1,
-          "slot": 14,
-          "pins": [],
-          "segments": 1,
-          "bus": [
-            "{NET_G NET_LINE_AN NET_LINE_AP NET_LINE_BN NET_LINE_BP NET_LINE_CN NET_LINE_CP NET_LINE_DN NET_LINE_DP}"
-          ],
-          "sheets": [
-            [
-              "J1",
-              "NET_LINE_CN"
-            ]
-          ]
-        },
-        {
-          "page": 2,
           "slot": 4,
           "pins": [
+            "J1.5",
             "J2.5"
           ],
-          "segments": 3,
-          "ports": [
-            "NET_LINE_CN"
-          ]
-        },
-        {
-          "page": 3,
-          "slot": 4,
-          "pins": [
-            "J1.5"
-          ],
-          "segments": 5,
-          "ports": [
-            "NET_LINE_CN"
-          ]
+          "segments": 5
         }
       ],
       "unlocated": [],
-      "path": "bus entries"
+      "path": "continuous wire"
     },
     {
       "net": "/NET_LINE_CP",
@@ -1485,59 +877,16 @@
       "groups": [
         {
           "page": 1,
-          "slot": 6,
-          "pins": [],
-          "segments": 1,
-          "bus": [
-            "{NET_G NET_LINE_AN NET_LINE_AP NET_LINE_BN NET_LINE_BP NET_LINE_CN NET_LINE_CP NET_LINE_DN NET_LINE_DP}"
-          ],
-          "sheets": [
-            [
-              "J2",
-              "NET_LINE_CP"
-            ]
-          ]
-        },
-        {
-          "page": 1,
-          "slot": 15,
-          "pins": [],
-          "segments": 1,
-          "bus": [
-            "{NET_G NET_LINE_AN NET_LINE_AP NET_LINE_BN NET_LINE_BP NET_LINE_CN NET_LINE_CP NET_LINE_DN NET_LINE_DP}"
-          ],
-          "sheets": [
-            [
-              "J1",
-              "NET_LINE_CP"
-            ]
-          ]
-        },
-        {
-          "page": 2,
           "slot": 3,
           "pins": [
+            "J1.4",
             "J2.4"
           ],
-          "segments": 5,
-          "ports": [
-            "NET_LINE_CP"
-          ]
-        },
-        {
-          "page": 3,
-          "slot": 5,
-          "pins": [
-            "J1.4"
-          ],
-          "segments": 3,
-          "ports": [
-            "NET_LINE_CP"
-          ]
+          "segments": 5
         }
       ],
       "unlocated": [],
-      "path": "bus entries"
+      "path": "continuous wire"
     },
     {
       "net": "/NET_LINE_DN",
@@ -1549,58 +898,15 @@
         {
           "page": 1,
           "slot": 7,
-          "pins": [],
-          "segments": 1,
-          "bus": [
-            "{NET_G NET_LINE_AN NET_LINE_AP NET_LINE_BN NET_LINE_BP NET_LINE_CN NET_LINE_CP NET_LINE_DN NET_LINE_DP}"
-          ],
-          "sheets": [
-            [
-              "J2",
-              "NET_LINE_DN"
-            ]
-          ]
-        },
-        {
-          "page": 1,
-          "slot": 16,
-          "pins": [],
-          "segments": 1,
-          "bus": [
-            "{NET_G NET_LINE_AN NET_LINE_AP NET_LINE_BN NET_LINE_BP NET_LINE_CN NET_LINE_CP NET_LINE_DN NET_LINE_DP}"
-          ],
-          "sheets": [
-            [
-              "J1",
-              "NET_LINE_DN"
-            ]
-          ]
-        },
-        {
-          "page": 2,
-          "slot": 7,
           "pins": [
+            "J1.8",
             "J2.8"
           ],
-          "segments": 5,
-          "ports": [
-            "NET_LINE_DN"
-          ]
-        },
-        {
-          "page": 3,
-          "slot": 1,
-          "pins": [
-            "J1.8"
-          ],
-          "segments": 5,
-          "ports": [
-            "NET_LINE_DN"
-          ]
+          "segments": 5
         }
       ],
       "unlocated": [],
-      "path": "bus entries"
+      "path": "continuous wire"
     },
     {
       "net": "/NET_LINE_DP",
@@ -1611,59 +917,16 @@
       "groups": [
         {
           "page": 1,
-          "slot": 8,
-          "pins": [],
-          "segments": 1,
-          "bus": [
-            "{NET_G NET_LINE_AN NET_LINE_AP NET_LINE_BN NET_LINE_BP NET_LINE_CN NET_LINE_CP NET_LINE_DN NET_LINE_DP}"
-          ],
-          "sheets": [
-            [
-              "J2",
-              "NET_LINE_DP"
-            ]
-          ]
-        },
-        {
-          "page": 1,
-          "slot": 17,
-          "pins": [],
-          "segments": 1,
-          "bus": [
-            "{NET_G NET_LINE_AN NET_LINE_AP NET_LINE_BN NET_LINE_BP NET_LINE_CN NET_LINE_CP NET_LINE_DN NET_LINE_DP}"
-          ],
-          "sheets": [
-            [
-              "J1",
-              "NET_LINE_DP"
-            ]
-          ]
-        },
-        {
-          "page": 2,
           "slot": 6,
           "pins": [
+            "J1.7",
             "J2.7"
           ],
-          "segments": 5,
-          "ports": [
-            "NET_LINE_DP"
-          ]
-        },
-        {
-          "page": 3,
-          "slot": 2,
-          "pins": [
-            "J1.7"
-          ],
-          "segments": 5,
-          "ports": [
-            "NET_LINE_DP"
-          ]
+          "segments": 5
         }
       ],
       "unlocated": [],
-      "path": "bus entries"
+      "path": "continuous wire"
     }
   ],
   "libraries": {
@@ -1673,7 +936,7 @@
     "conflictingLibraries": [],
     "headers": [
       {
-        "sheet": "J2.kicad_sch",
+        "sheet": "BETTY-NET.kicad_sch",
         "reference": "J2",
         "library": "Studio_Connector:Conn_01x09_973781ac45639220",
         "family": "Connector_Generic:Conn_01x09",
@@ -1684,23 +947,19 @@
     ]
   },
   "nativeRuns": {
-    "starts": 2,
+    "starts": 3,
     "jobs": {
-      "netlist": 2,
-      "svg": 2
+      "netlist": 3,
+      "svg": 3
     },
-    "seconds": 1.9167,
+    "seconds": 3.8409,
     "fallbacks": []
   },
   "drawingSHA256": {
-    "BETTY-NET.kicad_sch": "ff64131708142f77cdb8a9e1eae3922741178a0dc9a2a88ec1ffd1adf26ebd5f",
-    "J1.kicad_sch": "e1c94279529b5461a574ad541d710a68a1bcd88085a7742635091204f678e153",
-    "J2.kicad_sch": "33248aec40150942453e1382f37819126cbef79ec8323282cff7fe7235de1bde",
-    "BETTY-NET.kicad_pro": "b3a2caee123664cec6b3fc042fa9c3728752df91cf68611016305e0944e6a3b1"
+    "BETTY-NET.kicad_sch": "bb662bb46cf1259974eb7025b7ceb185a62cec5ec78ba3ff9943e88423ec06c8",
+    "BETTY-NET.kicad_pro": "c359e794ee025bd3997389f41498dd1760a72693a6fb8cb5e66ba4b95fbbbbbb"
   },
   "plots": [
-    "svg/BETTY-NET-J1.svg",
-    "svg/BETTY-NET-J2.svg",
     "svg/BETTY-NET.svg"
   ]
 }

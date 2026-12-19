@@ -1,0 +1,76 @@
+<section data-nav="[[PC en USB-C|PC over USB-C]]" data-icon="plug" data-title="[[Un ordinateur, une BETTY|One computer, one BETTY]]">
+  <div class="title"><div class="eyebrow">[[RÉPÉTITION  /  SCÉNARIO PRÉVU|REHEARSAL  /  PROPOSED SETUP]]</div>
+    <h1>[[Un ordinateur, une BETTY|One computer, one BETTY]]</h1>
+    <p>[[L’idée est de répéter et d’enregistrer sans interface audio séparée. Voici le trajet d’une voix et d’une bande-son.|Rehearse and record without carrying a separate audio interface. Follow the vocal and the backing track.]]</p>
+  </div>
+  <div class="setup">
+   <div class="sides"><div class="laptop"><img src="@ui/eight-inputs.png" alt="[[Console sur un PC|Console on a PC]]"></div>
+    <div class="usbwire"><b>USB-C</b><span>[[Audio aller-retour|Two-way audio]]</span></div>
+    <img class="rig" src="hero.png" alt="BETTY">
+   </div>
+   <div class="paths"><div><strong>[[Piste 1 du logiciel|Track 1 in your DAW]]</strong><b>← &nbsp; USB 01 &nbsp; ←</b>[[Micro voix sur FLEX 01|Vocal mic on FLEX 01]]</div>
+    <div><strong>[[Bande-son du PC|Computer backing track]]</strong><b>→ &nbsp; USB 03 &nbsp; →</b>[[Retour sur FLEX 09|Monitor on FLEX 09]]</div></div>
+  </div>
+  <div class="three mixerkey">
+    <div class="note"><b>1</b><div><h3>[[Brancher|Connect]]</h3><p>[[Prévoyez un câble USB-C qui transporte les données. Un câble de charge seul ne véhicule pas le son.|Use a USB-C cable that supports data. A charge-only cable cannot carry the audio session.]]</p></div></div>
+    <div class="note"><b>2</b><div><h3>[[Enregistrer|Record]]</h3><p>[[Dans le logiciel audio, sélectionnez BETTY puis affectez l’entrée USB 01 à la piste de chant.|In the recording app, select BETTY as the audio device and arm the vocal track from USB 01.]]</p></div></div>
+    <div class="note"><b>3</b><div><h3>[[Écouter|Listen]]</h3><p>[[Affectez le retour USB 03 à l’AUX du chant. Ajoutez-le aussi à Main pour l’entendre au casque.|Send USB 03 to the singer’s AUX. Add it to Main if you also want to hear it in the headphones.]]</p></div></div>
+  </div>
+  <div class="prompt">@panel<p><strong>[[Aujourd’hui|Today]]</strong> &nbsp; [[La démo permet de préparer les routages. Le PC ne peut pas encore enregistrer le son de BETTY par USB.|You can rehearse the routing in the browser demo. Recording and playback over BETTY’s USB port are still in development.]]</p></div>
+</section>
+
+<section data-nav="[[USB et recharge|USB & charging]]" data-icon="tools" data-title="[[Que permet le port USB-C ?|What can the USB-C port do?]]">
+  <div class="title"><div class="eyebrow">[[ALIMENTATION  /  OPTIONS À VALIDER|POWER  /  PLANNED OPTIONS]]</div><h1>[[Que permet le port USB-C ?|What can the USB-C port do?]]</h1>
+  <p>[[Une seule prise, un seul appareil connecté. Ces trois usages restent à valider sur le matériel.|One socket takes one connected device. These three uses still need hardware testing.]]</p></div>
+  <div class="modes">
+    <div><figure><div class="miniPC"><img src="@ui/daw-returns.png" alt="DAW"></div><span>USB-C<br>→</span><img src="stage.png" alt="BETTY"></figure>
+    <div><h2>[[Le PC fournit le son et le courant|PC supplies audio and power]]</h2><p>[[Avec un PC capable de fournir assez de puissance par USB Power Delivery, une BETTY seule pourrait fonctionner sans secteur. La puissance du chargeur du PC ne dit pas ce que son port peut fournir.|A PC that can supply enough USB Power Delivery output could run one BETTY without AC. The laptop charger’s rating doesn’t tell you how much power the USB port can supply.]]</p></div></div>
+    <div><figure><div class="miniPC"><img src="@ui/phone-eq.png" alt="EQ"></div><span>USB-C<br>↔</span><img src="stage.png" alt="BETTY"><em>+ AC</em></figure>
+    <div><h2>[[Sur secteur, le PC gère l’audio|AC powers BETTY, USB carries audio]]</h2><p>[[En solo, un cordon secteur de PC (C13) irait sur la prise IEC du bas, à côté de l’interrupteur. Les prises du haut restent libres. L’USB garde la lecture et l’enregistrement.|For one mixer, a standard PC power cord (C13) would fit the lower IEC inlet beside the rocker. Both top sockets stay empty. USB still handles playback and recording.]]</p></div></div>
+    <div><figure><div class="phone"><div>87%</div></div><span>USB-C<br>←</span><img src="stage.png" alt="BETTY"><em>+ AC</em></figure>
+    <div><h2>[[Recharger un téléphone sans PC|Charge a phone without a computer]]</h2><p>[[Sur secteur, le mode recharge seule viserait 5 V et jusqu’à 1,5 A. Pas de session audio ni de recharge rapide garantie. Il faudrait débrancher le PC pour utiliser cette prise.|On AC, charge-only mode would aim for 5 V at up to 1.5 A. No audio session or guaranteed fast charging. The phone would take the same socket as the computer.]]</p></div></div>
+  </div>
+  <div class="prompt">@plug<p><strong>[[Limite actuelle|Current limit]]</strong> &nbsp; [[Le prototype ne peut ni démarrer sur USB ni recharger un téléphone. En groupe, chaque appareil doit recevoir le secteur.|The current hardware cannot start on USB power or charge a phone. Every mixer in a linked rack needs AC.]]</p></div>
+</section>
+
+<section data-nav="[[En rack|Rack setup]]" data-icon="database" data-title="[[Une arrivée secteur pour le rack|One AC feed for the rack]]">
+  <div class="title"><div class="eyebrow">[[EN RACK  /  PRINCIPE ENVISAGÉ|RACK  /  PROPOSED OPERATION]]</div><h1>[[Une arrivée secteur pour le rack|One AC feed for the rack]]</h1>
+    <p>[[Trois BETTY, un ordinateur et une seule arrivée secteur. Chaque liaison a un rôle distinct.|Three mixers, one computer and one incoming mains lead. Each connection has its own job.]]</p></div>
+  <div class="rackDemo">
+    <div class="tower"><div><img src="rear.png" alt="BETTY 01"><img src="rear.png" alt="BETTY 02"><img src="rear.png" alt="BETTY 03">
+      <svg class="rackCables" viewBox="0 0 322 360" fill="none" stroke-width="4" stroke-linecap="round" aria-hidden="true">
+        <path stroke="#097bb3" d="M180 57 C180 126 148 114 148 177 M180 177 C180 246 148 234 148 297"/>
+        <path stroke="#cb651d" d="M217 38 Q217 7 272 7 H315 M247 38 C247 102 217 94 217 158 M247 158 C247 222 217 214 217 278"/>
+        <g fill="#097bb3"><circle cx="180" cy="57" r="5"/><circle cx="148" cy="177" r="5"/><circle cx="180" cy="177" r="5"/><circle cx="148" cy="297" r="5"/></g>
+        <g fill="#cb651d"><circle cx="217" cy="38" r="5"/><circle cx="247" cy="38" r="5"/><circle cx="217" cy="158" r="5"/><circle cx="247" cy="158" r="5"/><circle cx="217" cy="278" r="5"/></g>
+      </svg></div>
+     <span><b style="color:#097bb3">LINK B → A</b> &nbsp; / &nbsp; <b style="color:#b05017">AC OUT → IN</b></span></div>
+    <div class="racksteps">
+     <div class="note"><b>1</b><div><h3>[[Secteur  /  AC IN et OUT|Power  /  AC IN and OUT]]</h3><p>[[En haut ou en bas du rack, une seule arrivée sur AC IN. Les cordons TRUE1 relieraient AC OUT à l’entrée suivante. Laissez toutes les prises IEC du bas libres.|One feed could enter AC IN at either end of the rack. TRUE1 cords would connect each AC OUT to the next AC IN. Leave every lower IEC inlet empty.]]</p></div></div>
+     <div class="note"><b>2</b><div><h3>[[Audio entre boîtiers  /  LINK|Audio between units  /  LINK]]</h3><p>[[Les prises LINK arrière transporteraient le son et la synchronisation. Aucun boîtier ne peut être alimenté par le câble LINK.|The rear LINK ports would carry audio and timing. LINK cables cannot power the next unit.]]</p></div></div>
+     <div class="note"><b>3</b><div><h3>[[Enregistrement  /  NETWORK|Recording  /  NETWORK]]</h3><p>[[Un seul port NETWORK en façade relierait le groupe au PC. Le port USB-C de cette unité resterait limité à son audio local.|One front NETWORK connection would give the PC access to the whole group. USB-C on that unit would still cover local channels only.]]</p></div></div>
+    </div>
+  </div>
+  <div class="signal rackresult"><span>[[Patch de départ|Default patch]]</span>@arrow<span><b>24</b> [[entrées|inputs]]</span><span><b>12</b> [[départs|sends]]</span><span>[[Façade|PA]] <b>1 × L/R</b></span></div>
+  <div class="prompt">@plug <p><strong>[[Étude de concept|Concept only]]</strong> &nbsp; [[Une seule source. L’interrupteur coupe la BETTY locale. AC OUT peut rester sous tension. Sécurité et nombre maximal à valider. Ne pas mettre le prototype sous tension.|One source only. The rocker controls this mixer. AC OUT can stay live. Safety and chain length need approval. Keep the prototype unpowered.]]</p></div>
+</section>
+
+<section data-nav="[[Plan de scène|Stage plan]]" data-icon="book" data-title="[[Une balance avec le groupe|One band, one soundcheck]]">
+  <div class="title"><div class="eyebrow">[[FICHE DE SCÈNE  /  EXEMPLE|STAGE SHEET  /  EXAMPLE]]</div><h1>[[Une balance avec le groupe|One band, one soundcheck]]</h1>
+   <p>[[Huit sources, quatre retours et une façade stéréo sur un seul boîtier. Chaque numéro correspond à une prise.|Eight sources, four monitor sends and a stereo PA from one box. Each number is a physical socket.]]</p></div>
+  <div class="stagecard">
+   <div class="stagegrid">
+    <div><b>01</b>[[Chant|Lead vox]]</div><div><b>02</b>[[Guitare|Guitar]]</div><div><b>03</b>[[Clavier|Keys]]</div><div><b>04</b>[[Basse|Bass]]</div><div><b>05</b>[[Grosse caisse|Kick]]</div><div><b>06</b>[[Caisse claire|Snare]]</div>
+    <div><b>07</b>[[Chœurs|Vox 2]]</div><div><b>08</b>Overhead</div><div class="out"><b>09</b>[[Chant|Singer]]</div><div class="out"><b>10</b>[[Batterie|Drums]]</div><div class="out"><b>11</b>[[Clavier|Keys]]</div><div class="out"><b>12</b>[[Guitare|Guitar]]</div>
+   </div>
+   <div class="stageKey"><span>01–08 &nbsp; [[Entrées|Inputs]]</span><span>09–12 &nbsp; [[Départs AUX|AUX sends]]</span><span>[[Sorties fixes|Fixed pair]] &nbsp; Main L/R</span></div>
+  </div>
+  <div class="pair">
+    <figure><img class="screen" src="@ui/phone-monitors.png" alt="[[Départs AUX depuis le téléphone|AUX sends on a phone]]"></figure>
+    <div class="copy"><div class="eyebrow">[[TEST  /  RETOUR DU CHANT|TEST  /  SINGER’S MIX]]</div>
+    <h2>[[Plus de voix sur scène|More vocal on stage]]</h2>
+    <p>[[Sélectionnez AUX 1, affecté à FLEX 09. Montez le départ de la voix sans modifier la façade. En pré-fader, le retour ne suivra pas le fader de façade.|Choose AUX 1 on FLEX 09. Raise the vocal send without changing the house mix. A pre-fader send stays independent when the house fader moves.]]</p>
+    <p>[[À l’étude : un mode casque par sortie jack. Chaque musicien réglerait son volume et entendrait le même mix mono dans les deux oreilles.|Proposed headphone mode on each FLEX jack would give every musician a separate volume control and the same mono mix in both ears.]]</p></div>
+  </div>
+  <div class="prompt">@wave<p><strong>[[Version actuelle  /  niveau ligne|Current design  /  line level]]</strong> &nbsp; [[Sur FLEX, prévoyez un ampli casque externe, un retour actif ou un émetteur intra-auriculaire. La prise PHONES reste dédiée au mix Main stéréo.|FLEX still needs an external headphone amp, powered wedge or in-ear transmitter. PHONES carries the stereo Main mix.]]</p></div>
+</section>

@@ -1,15 +1,11 @@
 # SPDX-License-Identifier: MIT
-"""Build the UCS fit study. Geometry is in mm. See README.md for scope and sources."""
+"""Shared case geometry, connector proxies and panel drawing for board_fit.py."""
 
 from __future__ import annotations
 
-import argparse
-import json
-from collections import Counter
 from pathlib import Path
 
 import cadquery as cq
-import lid
 import population as parts_lib
 from population import block, post
 
@@ -104,170 +100,6 @@ def vendor_model(stem):
     return s
 
 
-def add_components(add, vendor):
-    for p in data["frontFeatures"] + data["rearFeatures"]:
-        back = p["face"] == "rear"
-        x = W - p["x"] if back else p["x"]
-        z = -D - MOUNT if back else MOUNT
-        name = p["name"].replace(" ", "_").replace("-", "_")
-        loc = cq.Location((x, H - p["y"], z), (0, 1, 0), 180 if back else 0)
-        for key, part, shade in parts_lib.population(p["name"], vendor):
-            add(
-                f"{name}_{key}",
-                part,
-                shade,
-                "back_parts" if back else "controls",
-                location=loc,
-            )
-    for name, part, shade in parts_lib.handrails(W, H, data["grips"]):
-        add(name, part, shade, "handles")
-    add("IRM45_envelope", parts_lib.power_module(), "#a55932", "power")
-    add("Volume_carrier", parts_lib.dial_carrier(), parts_lib.TEAL, "boards")
-    for name, part, shade in parts_lib.boards():
-        add(name, part, shade, "boards")
-    add("USB_PD_reserve", parts_lib.outline(parts_lib.USB_PD), "#8164b5", "boards")
-    for name, part, shade in parts_lib.cooling(vendor):
-        add(name, part, shade, "fan")
-
-
-def audit(groups, vendor):
-    """Check board, fan and supply intersections in world coordinates."""
-    import csv
-
-    # Protect against tessellation-dependent bounding box expansion.
-    records = []
-    boxes = []
-    for group, name, s, shade in groups:
-        assert s.Solids() and (
-            group in ("sockets", "back_parts", "fan") or s.isValid()
-        ), name
-        b = s.BoundingBox()
-        coords = [
-            round(v, 4) for v in (b.xmin, b.xmax, -b.zmax, -b.zmin, b.ymin, b.ymax)
-        ]
-        records.append([group, name, *coords, len(s.Solids())])
-        boxes.append((group, name, s, coords))
-    folder = VENDOR if vendor else HERE
-    with (folder / "part-bounds.csv").open("w", encoding="utf8", newline="") as out:
-        writer = csv.writer(out, lineterminator="\n")
-        writer.writerow(
-            [
-                "group",
-                "name",
-                "x_min",
-                "x_max",
-                "d_min",
-                "d_max",
-                "y_min",
-                "y_max",
-                "solids",
-            ]
-        )
-        writer.writerows(records)
-    entry = parts_lib.ENTRY
-    boxes.append(("reserve", "Inlet_service_volume", parts_lib.outline(entry), entry))
-
-    def overlaps(a, b):
-        return all(
-            min(a[i + 1], b[i + 1]) - max(a[i], b[i]) > 0.0001 for i in [0, 2, 4]
-        )
-
-    hits = []
-    for i, (g, n, s, a) in enumerate(boxes):
-        for h, m, t, b in boxes[i + 1 :]:
-            if m == "Inlet_service_volume" and n.startswith("AC_IN_"):
-                continue
-            if (
-                not (g == h == "controls" and n.split("_")[0] != m.split("_")[0])
-                and not {g, h}.intersection(
-                    ("boards", "fan", "reserve", "handles", "power")
-                )
-                or (g == h == "fan" and "Fan_support" not in (n, m))
-            ):
-                continue
-            if overlaps(a, b):
-                # Repeated instances of an identical connector have identical
-                # local clearances, except near the board edges. Check all of them.
-                vol = s.intersect(t).Volume()
-                if vol > 1e-5:
-                    hits.append((n, m, round(vol, 5)))
-    print("Board, fan, handle and power conflicts (mm^3)", hits, flush=True)
-    assert not hits, hits
-    # Check the actual accessory footprints at their own inner-face datums.
-    for face, label, _, _, w, h, r in parts_lib.apertures(data):
-        if label.startswith(("LINK", "NETWORK")):
-            continue  # Manufacturer seating tests live in check-fit.py.
-        cut = block(w, h, 4, 0, 0, -1, r) if h else post(w, -1, 3)
-        sample = block(40, 70, P).cut(cut)
-        for key, item, _ in parts_lib.population(label, vendor):
-            assert item.intersect(sample).Volume() < 1e-5, (label, key, "panel contact")
-    print("Accessory and control seating checked", flush=True)
-
-
-def build(vendor=False):
-    base = cq.Assembly(name="UCS_project_study")
-    model = cq.Assembly(name="Mixer_fit")
-    groups = []
-
-    def add(name, s, shade, group, shared=False, location=None):
-        color = cq.Color(*[int(shade[i : i + 2], 16) / 255 for i in (1, 3, 5)], 1, True)
-        model.add(s, name=name, color=color, loc=location or cq.Location())
-        groups.append((group, name, s.moved(location) if location else s, shade))
-        if shared:
-            base.add(s, name=name, color=color)
-
-    for key, part in covers():
-        base.add(part, name=key, color=cq.Color(0.12, 0.15, 0.18))
-        slots = [
-            t for t in parts_lib.vent_tools() if (t.Center().y > 40) == (key == "upper")
-        ]
-        part = part.cut(*slots)
-        if key == "upper":
-            part, colors = lid.press(part, body, data["lidMark"])
-            for i, (film, shade) in enumerate(colors):
-                add(f"Betty_fill_{i}", film, shade, key)
-        add(key, part, EDGE, key)
-    front = panel(MOUNT)
-    base.add(front, name="blank_front", color=cq.Color(0.12, 0.15, 0.18))
-    rear = panel(-D + I)
-    base.add(rear, name="blank_rear", color=cq.Color(0.12, 0.15, 0.18))
-    # Feet are adhesive. Their positions here are examples.
-    for i, x in enumerate((16, W - 16)):
-        for j, z in enumerate((-16, -D + 16)):
-            foot = cq.Solid.makeCone(5.4, 5.1, body["foot"], (x, 0, z), (0, -1, 0))
-            add(f"foot_{i}_{j}", foot, BLACK, "feet", True)
-    tools = [post(d, MOUNT - 1, 1, x, y) for x, y, d in panel_pattern()]
-    assert len(tools) == 42
-    plate, rear = parts_lib.cut_panels(data, front.cut(*tools), rear, MOUNT, -D + I)
-    add("rear_openings_reference", rear, FACE, "rear")
-    assert plate.isValid() and len(plate.Solids()) == 1
-    add("front_openings_reference", plate, FACE, "front")
-    add_components(add, vendor)
-    for main, stem in ((False, "NCJ6FA-H"), (True, "NC3MAH")):
-        parts = [("solid", vendor_model(stem), BLACK)] if vendor else list(proxy(main))
-        for p in data["analog"]:
-            if main != p["name"].startswith("MAIN"):
-                continue
-            ident = p["name"].replace("I/O ", "IO").replace(" ", "_")
-            for key, s, shade in parts:
-                loc = cq.Location((p["x"], H - p["y"], MOUNT), (0, 0, 1), p["rotation"])
-                add(f"{ident}_{key}", s, shade, "sockets", location=loc)
-    audit(groups, vendor)
-    print("Writing assembly", flush=True)
-    if vendor:
-        model.export(str(VENDOR / "mixer-with-neutrik.step"))
-        preview(groups, VENDOR / "mixer-detailed.html", True)
-    else:
-        base.export(str(HERE / "ucs-case-study.step"))
-        model.export(str(HERE / "mixer-fit.step"))
-        write_dxf()
-        from board_plan import draw
-
-        draw()
-        preview(groups, HERE / "mixer-3d.html")
-    print("Parts by group", dict(Counter(entry[0] for entry in groups)), flush=True)
-
-
 def write_dxf():
     import ezdxf
 
@@ -281,7 +113,6 @@ def write_dxf():
         ("RESERVE", 8),
         ("LABEL", 6),
         ("TRIAL_CUT", 1),
-        ("BOARD_LIMIT", 3),
         ("FAN", 5),
         ("HANDLES", 4),
         ("POWER", 6),
@@ -350,25 +181,34 @@ def write_dxf():
             (offset, -12)
         )
     frame(0, -165, W, D, "BODY")
-    for name, (x0, x1, d0, d1, *_) in parts_lib.BOARDS.items():
-        if name == "Audio_lower":
-            continue
-        frame(x0, -165 + d0, x1 - x0, d1 - d0, "BOARD_LIMIT")
-        m.add_text(name, height=2.3, dxfattribs={"layer": "LABEL"}).set_placement(
-            (x0 + 1, -165 + d1 - 5)
-        )
-    x0, x1, d0, d1, *_ = parts_lib.USB_PD
-    frame(x0, -165 + d0, x1 - x0, d1 - d0, "BOARD_LIMIT")
-    m.add_text(
-        "USB PD reserve", height=2.3, dxfattribs={"layer": "LABEL"}
-    ).set_placement((x0 + 1, -165 + d1 - 5))
+    # Keep coincident boards on independent DXF layers. HP is edge-on.
+    for name, (x0, x1, d0, d1, *_) in data["blanks"].items():
+        layer = "PCB_" + name
+        doc.layers.add(layer, color=3)
+        points = [(x0,d0), (x1,d0), (x1,d1)]
+        if name == "MAIN":
+            for left, right, d in reversed(data["rearReliefs"]):
+                points.extend([(right,d1),(right,d),(left,d)])
+                if left > x0:
+                    points.append((left,d1))
+        else:
+            points.append((x0,d1))
+        m.add_lwpolyline([(x, -165+d) for x,d in points], close=True, dxfattribs={"layer":layer})
+        for x,d in {"MAIN":data["mainPosts"], "USB":data["usbStuds"]}.get(name, []):
+            m.add_circle((x,-165+d), 1.65 if name=="MAIN" else 1.15, dxfattribs={"layer":layer})
+        dx,dy = {"TOP":(3,7),"BOT":(3,14),"HP":(2,4),"USB":(1,17),
+                 "NET":(1,4),"MAIN":(50,20)}[name]
+        m.add_text(name, height=2.2, dxfattribs={"layer":layer}).set_placement((x0+dx,-165+d1-dy))
+    x0, x1, d0, d1, *_ = data["serviceSpace"]
+    frame(x0, -165 + d0, x1-x0, d1-d0, "RESERVE")
+    m.add_text("Service space", height=2, dxfattribs={"layer":"LABEL"}).set_placement((x0+1, -165+d1-5))
     for x in (-10, W + 10):
         frame(x - 10, 1, 20, 78, "HANDLES", 2)
         for y in (8, 72):
             m.add_circle((x, y), 2.25, dxfattribs={"layer": "HANDLES"})
         frame(x - 10, -167, 20, 2, "HANDLES")
         frame(x - 4, -200, 8, 35, "HANDLES")
-    for x0, x1, d0, d1, *_ in (parts_lib.SUPPLY, parts_lib.ENTRY):
+    for x0, x1, d0, d1, *_ in (parts_lib.SUPPLY, parts_lib.ENTRY, parts_lib.TRAY, parts_lib.SELECTOR):
         frame(x0, d0 - 165, x1 - x0, d1 - d0, "POWER")
     frame(6.1, -120, 12.4, 40, "FAN")
     xx = W + 35 + D - parts_lib.FAN_D
@@ -383,66 +223,3 @@ def write_dxf():
             frame(xx - 18, slot.Center().y - 106.5, 36, 3, "FAN", 1.49)
     doc.set_modelspace_vport(height=355, center=(W + 17.5, -55))
     doc.saveas(HERE / "panel-study.dxf")
-
-
-def preview(groups, target, detailed=False):
-    # Store triangle positions at 0.01 mm resolution. The STEP retains exact curves.
-    import base64
-    import struct
-    import zlib
-
-    binary = bytearray()
-    table = []
-    for group, name, shape, shade in groups:
-        vertices, triangles = shape.tessellate(0.1, 0.32)
-        table.append([group, shade, len(vertices), len(triangles), name])
-        for point in vertices:
-            binary.extend(
-                struct.pack("<3h", *(round(v * 100) for v in point.toTuple()))
-            )
-        for tri in triangles:
-            binary.extend(struct.pack("<3I", *tri))
-    packed = base64.b64encode(zlib.compress(binary, 9)).decode("ascii")
-    template = (HERE / "viewer-template.html").read_text(encoding="utf8")
-    values = {
-        "@GROUPS@": json.dumps(table, separators=(",", ":")),
-        "@MESH@": packed,
-        "@SCOPE@": (
-            "Supplier STEP geometry for audio, PHONES, Ethernet, LINK, volume control and fan. Two KiCad connector models. Drawing-based handles, knob cap and AC entry. Internal supply envelope only."
-            if detailed
-            else "Two KiCad connector models and simplified project geometry. Internal supply envelope only."
-        ),
-        "@DETAIL@": "Supplier assembly" if detailed else "Public study",
-        "@CASE@": json.dumps(body),
-        "@DEPTH@": str(data["lidMark"]["depth"]),
-        "@INSET@": str(data["panelInset"]),
-        "@ART@": json.dumps(
-            [
-                (HERE / "labels" / (face + ".svg"))
-                .read_text(encoding="utf8")
-                .split('<g data-layer="cuts"', 1)[0]
-                .replace('width="232mm" height="74mm"', 'width="3712" height="1184"')
-                + "</svg>"
-                for face in ("front", "rear")
-            ]
-        ),
-        "@ICON@": base64.b64encode((HERE / "labels" / "Betty.svg").read_bytes()).decode(
-            "ascii"
-        ),
-        "@PRINT@": base64.b64encode(
-            (HERE / "labels" / "Betty-labels-A4.pdf").read_bytes()
-        ).decode("ascii"),
-    }
-    for key, val in values.items():
-        template = template.replace(key, val)
-    target.write_text(template, encoding="utf8", newline="\n")
-
-
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument(
-        "--with-vendor",
-        action="store_true",
-        help="Build local assembly with Neutrik, Alps Alpine and Noctua solids",
-    )
-    build(parser.parse_args().with_vendor)

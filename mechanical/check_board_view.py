@@ -19,9 +19,17 @@ def rows(key):
 def coordinates():
     boards = {b["id"]: b for b in rows("sizes")}
     assert set(boards) == {"MAIN", "TOP", "BOT", "NET", "USB", "HP"}
-    assert math.isclose(sum(float(b["blank_mm2"]) for b in boards.values()), 27497.2)
+    assert math.isclose(sum(float(b["blank_mm2"]) for b in boards.values()), 27515.9)
     ports = rows("connectors")
-    assert len(ports) == 37 and len(rows("mounts")) == 42
+    mounts = rows("mounts")
+    assert len(ports) == 38 and len(mounts) == 46
+    gaps = {(g["object_a"], g["object_b"]): float(g["nominal_mm"]) for g in rows("gaps")}
+    assert gaps["BAY/AC-IO", "BAY/IEC-IN"] >= 5.3
+    assert gaps["BAY/tray", "BAY/entry space"] >= 5
+    for key in ("selector", "Fan_support", "AC-IO", "IEC-IN", "entry space"):
+        assert gaps["BAY/supply", "BAY/" + key] > 0, key
+    assert {(float(m["X"]),float(m["Y"]),float(m["diameter_mm"])) for m in mounts
+            if m["key"]=="AC-IO"} == set(itertools.product((23,73),(45.8,70.2),(3.2,)))
     for p in ports:
         if p["board"] in boards:
             b = boards[p["board"]]
@@ -58,7 +66,16 @@ def run():
         page.goto((here / "board-fit.html").as_uri())
         page.wait_for_function("typeof hit !== 'undefined' && hit.some(Boolean)")
         assert page.evaluate("parts.length===model.meshes.length && keys.length===6")
+        limits = {r["id"]:[float(r[k]) for k in ("X0","X1","D0","D1","Y0","Y1")] for r in rows("sizes")}
+        assert page.evaluate("Object.fromEntries(keys.map(k=>[k,boards[k].bounds]))") == limits
+        assert page.evaluate("model.usbReserveOverlap") == 0.68
+        assert page.evaluate("ports.find(p=>p.key==='USB-C').Y") == 25.18
         page.locator("#scene").screenshot(path=here / "board-view.png")
+        page.click("[data-mode=angle]")
+        page.uncheck("#cover")
+        page.wait_for_function("!queued")
+        assert page.evaluate("!parts.some(p=>p.type==='cover'&&shown(p))&&parts.filter(p=>p.type==='board'&&shown(p)).length===6")
+        page.click("[data-mode=inside]")
         page.select_option("#pick", "STRIP")
         page.wait_for_function("!queued")
         page.locator("#scene").screenshot(path=here / "cluster-view.png")
@@ -81,6 +98,21 @@ def run():
         page.wait_for_function("!queued")
         assert page.evaluate("!parts.some(p=>p.type==='lead'&&shown(p))")
         page.select_option("#pick", "MAIN")
+        with (here.parent / "hardware/studio/MAIN/locations.csv").open(encoding="utf8") as stream:
+            parts = {row["reference"]:row for row in csv.DictReader(stream) if row["constraint"]=="study"}
+        packages=page.evaluate("model.packages")
+        assert packages.keys()==parts.keys()
+        for ref, row in parts.items():
+            front = row["face"]=="F"
+            box = limits["MAIN"]
+            assert packages[ref]["origin"]==[round(box[0]+float(row["x_mm"]),3),
+                round(box[3]-float(row["y_mm"]),3),box[5 if front else 4]], ref
+        page.click("[data-key=U6]")
+        assert "S27KS0642" in page.inner_text("#detail") and page.evaluate("selected")=="U6"
+        page.evaluate("mark('C589')")
+        assert page.evaluate("mode==='below'&&selected==='C589'")
+        page.click("[data-key=U1]")
+        assert page.evaluate("mode==='top'&&selected==='U1'")
         page.click("[data-key=LINK-A]")
         assert "106.00 / 40.00" in page.inner_text("#detail")
         for w, h in [(390, 844), (680, 340), (950, 625)]:

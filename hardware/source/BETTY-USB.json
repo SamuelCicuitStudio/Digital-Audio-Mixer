@@ -4,35 +4,46 @@
   "title": "USB-C and LEVEL",
   "annotations": [
     {
-      "kind": "pcb",
       "ref": "RV1",
-      "text": "Underside. Confirm shaft, clockwise travel and supporting bracket.",
-      "source": "C1 mechanical schedule"
+      "kind": "design",
+      "text": "Wiper feeds MAIN ADC."
     },
     {
+      "ref": "RV1",
       "kind": "pcb",
+      "text": "Mount under board."
+    },
+    {
       "ref": "J3",
-      "text": "W04  Underside. Dress against the right wall.",
-      "source": "C1 mechanical schedule"
+      "kind": "design",
+      "text": "Pin 1 is LEVEL_LOW."
     },
     {
-      "kind": "pcb",
       "ref": "J1",
-      "text": "Socket axis Y 25.18 mm. Confirm panel cut and shell anchors.",
-      "source": "C1 mechanical schedule"
+      "kind": "design",
+      "text": "USB 2.0 data only."
     },
     {
+      "ref": "J1",
       "kind": "pcb",
+      "text": "Shell to chassis."
+    },
+    {
       "ref": "J2",
-      "text": "W08  Side entry. Guide the tail below MAIN.",
-      "source": "C1 mechanical schedule"
+      "kind": "design",
+      "text": "CC1 and CC2 to MAIN."
+    },
+    {
+      "ref": "J2",
+      "kind": "pcb",
+      "text": "Keep D+ and D- paired."
     }
   ],
   "intent": {
     "devices": [
       {
         "reference": "RV1",
-        "title": "10k linear / LEVEL",
+        "title": "LEVEL / 10k linear",
         "part": "PTV09A-7020F-B103",
         "fields": {
           "Description": "Potentiometer",
@@ -40,7 +51,7 @@
           "MPN": "PTV09A-7020F-B103",
           "Datasheet": "https://www.bourns.com/docs/product-datasheets/ptv09.pdf",
           "Resistance": "10k",
-          "Footprint": "Potentiometer_THT:Potentiometer_Bourns_PTV09A-2_Single_Horizontal"
+          "Footprint": "BETTY:PTV09A-7"
         },
         "pins": [
           [
@@ -71,7 +82,7 @@
       },
       {
         "reference": "J3",
-        "title": "W04 / 3 contacts",
+        "title": "W04 / MAIN J104",
         "part": "B3B-ZR",
         "fields": {
           "Description": "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)",
@@ -104,7 +115,7 @@
       },
       {
         "reference": "J1",
-        "title": "USB 2.0 device",
+        "title": "USB-C / USB 2.0",
         "part": "12401610E4#2A",
         "fields": {
           "Datasheet": "https://www.amphenol-cs.com/product/12401610e42a.html",
@@ -269,7 +280,7 @@
       },
       {
         "reference": "J2",
-        "title": "W08 / 10 contacts",
+        "title": "W08 / MAIN J108",
         "part": "S10B-ZR-SM4A-TF",
         "fields": {
           "Description": "Generic connectable mounting pin connector, single row, 01x10, script generated (kicad-library-utils/schlib/autogen/connector/)",
@@ -357,5 +368,8 @@
       "CHASSIS",
       "GND"
     ]
+  },
+  "policy": {
+    "maxPaper": "A4"
   }
 }

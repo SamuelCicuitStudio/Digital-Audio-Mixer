@@ -59,8 +59,8 @@
       ]
     },
     "J2": {
-      "value": "S3B-PH-K-S",
-      "footprint": "Connector_JST:JST_PH_S3B-PH-K_1x03_P2.00mm_Horizontal",
+      "value": "S3B-PH-SM4-TB",
+      "footprint": "Connector_JST:JST_PH_S3B-PH-SM4-TB_1x03-1MP_P2.00mm_Horizontal",
       "frames": [
         "frame-08972e89a1f671"
       ],
@@ -80,6 +80,11 @@
           "net": "/HP_RETURN",
           "function": "Pin_2_2",
           "type": "passive"
+        },
+        "MP": {
+          "net": "unconnected-(J2-MountPin-PadMP)",
+          "function": "MountPin_MP",
+          "type": "passive+no_connect"
         }
       },
       "onBoard": true,
@@ -111,9 +116,9 @@
     {
       "sheet": "BETTY-HP",
       "page": 1,
-      "title": "PHONES",
+      "title": "PHONES / stereo TRS",
       "titles": [
-        "PHONES"
+        "PHONES / stereo TRS"
       ],
       "blocks": [
         "J1"
@@ -128,27 +133,41 @@
       ],
       "notes": [
         {
-          "kind": "pcb",
-          "text": "J1  /  Fit NRJ-NUT-MK. Rotate 90 degrees toward the right wall.  /  see C1 mechanical schedule",
+          "kind": "design",
+          "text": "J1  /  Leave switches open.",
           "references": [
             "J1"
           ],
           "evidence": {
-            "kind": "pcb",
             "ref": "J1",
-            "text": "Fit NRJ-NUT-MK. Rotate 90 degrees toward the right wall.",
-            "source": "C1 mechanical schedule",
+            "kind": "design",
+            "text": "Leave switches open.",
             "missing": [],
             "status": "specified"
           },
-          "printed": false
+          "printed": true
+        },
+        {
+          "kind": "design",
+          "text": "J1  /  Tip L, ring R, sleeve return.",
+          "references": [
+            "J1"
+          ],
+          "evidence": {
+            "ref": "J1",
+            "kind": "design",
+            "text": "Tip L, ring R, sleeve return.",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
         }
       ],
       "rect": [
-        99.06,
-        64.77,
-        43.18,
-        60.96
+        100.33,
+        59.69,
+        44.45,
+        71.12
       ],
       "pageSize": [
         297,
@@ -165,9 +184,9 @@
     {
       "sheet": "BETTY-HP",
       "page": 1,
-      "title": "W03 / 3 contacts",
+      "title": "W03 / MAIN J103",
       "titles": [
-        "W03 / 3 contacts"
+        "W03 / MAIN J103"
       ],
       "blocks": [
         "J2"
@@ -183,26 +202,40 @@
       "notes": [
         {
           "kind": "pcb",
-          "text": "J2  /  W03  Right face. Rear entry with front ring loose.  /  see C1 mechanical schedule",
+          "text": "J2  /  Mate before fitting nut.",
           "references": [
             "J2"
           ],
           "evidence": {
-            "kind": "pcb",
             "ref": "J2",
-            "text": "W03  Right face. Rear entry with front ring loose.",
-            "source": "C1 mechanical schedule",
+            "kind": "pcb",
+            "text": "Mate before fitting nut.",
             "missing": [],
             "status": "specified"
           },
-          "printed": false
+          "printed": true
+        },
+        {
+          "kind": "design",
+          "text": "J2  /  Pin 2 returns to MAIN.",
+          "references": [
+            "J2"
+          ],
+          "evidence": {
+            "ref": "J2",
+            "kind": "design",
+            "text": "Pin 2 returns to MAIN.",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
         }
       ],
       "rect": [
-        152.4,
-        64.77,
-        43.18,
-        44.45
+        154.94,
+        59.69,
+        40.64,
+        71.12
       ],
       "pageSize": [
         297,
@@ -275,11 +308,11 @@
   "sourcePDF": "../handoff/BETTY-HP.pdf",
   "fingerprints": {
     "native": {
-      "BETTY-HP.kicad_sch": "84847fef8c5ca4872884b08d8660c709658c6b04b2e7c99a9873a33b646d5f4d",
+      "BETTY-HP.kicad_sch": "750d443ac233e8073e713321c9a80409eaedbd94c8fce734cb1c56719e46729e",
       "BETTY-HP.kicad_pro": "0e96a4b6cdc11f7ebaf307fca62ba7f2799f1aa252e7785a3332380a59e3cc26"
     },
-    "pdf": "fb4633bd9c7a743dac8d45d47e6e47ea6c7445c02de9fff312a08ba4d9b861b9",
-    "netlist": "d783cbbdf932a672241abaa9229f6c17bd831c1a5e8fdd838b0afacf10aa8ff4"
+    "pdf": "9b16b335aba52c361d924e79d0ea4bb0f5ef356e90db66a63321176ef1d5d311",
+    "netlist": "219801d18a52618ffada096600bf646c5cad02c141dc346d3e3da8350fa06853"
   },
   "sourceSheets": 1,
   "sheets": [
@@ -319,11 +352,11 @@
       "id": "frame-61e0da677bf54f",
       "parentId": null,
       "kind": "detail",
-      "title": "PHONES",
+      "title": "PHONES / stereo TRS",
       "sourceSheet": "BETTY-HP",
       "sourcePage": 1,
       "geometryChecks": {
-        "protectedObjects": 27,
+        "protectedObjects": 31,
         "visibleSymbols": 1,
         "clippedObjects": 0,
         "sourceEdgeObjects": 0,
@@ -352,7 +385,7 @@
         "HP_R",
         "HP_RETURN"
       ],
-      "labelSizePt": 12.67,
+      "labelSizePt": 10.9,
       "continuedWires": 3,
       "coverage": "complete",
       "warnings": [],
@@ -416,23 +449,23 @@
         }
       ],
       "sourceRectPt": [
-        278.53435,
-        181.33851,
-        405.47072,
-        358.68003
+        282.13437,
+        166.93801,
+        412.67077,
+        373.08052
       ],
       "drawingRectPt": [
-        336.67865,
+        362.43106,
         93.0,
-        783.32135,
+        757.56894,
         717.0
       ],
       "pinMapPrinted": true,
       "sourceRect": {
-        "x": 98.26,
-        "y": 63.97,
-        "width": 44.78,
-        "height": 62.56,
+        "x": 99.53,
+        "y": 58.89,
+        "width": 46.05,
+        "height": 72.72,
         "units": "mm"
       },
       "unverifiedFootprints": [
@@ -446,11 +479,11 @@
       "id": "frame-08972e89a1f671",
       "parentId": null,
       "kind": "detail",
-      "title": "W03 / 3 contacts",
+      "title": "W03 / MAIN J103",
       "sourceSheet": "BETTY-HP",
       "sourcePage": 1,
       "geometryChecks": {
-        "protectedObjects": 15,
+        "protectedObjects": 24,
         "visibleSymbols": 1,
         "clippedObjects": 0,
         "sourceEdgeObjects": 0,
@@ -467,7 +500,8 @@
           "pads": [
             "1",
             "2",
-            "3"
+            "3",
+            "MP"
           ]
         }
       ],
@@ -476,7 +510,7 @@
         "HP_R",
         "HP_RETURN"
       ],
-      "labelSizePt": 17.21,
+      "labelSizePt": 10.9,
       "continuedWires": 3,
       "coverage": "complete",
       "warnings": [],
@@ -513,25 +547,34 @@
           ],
           "peerPage": 2,
           "peerTerminal": "J1.R"
+        },
+        {
+          "terminal": "J2.MP",
+          "net": "unconnected-(J2-MountPin-PadMP)",
+          "display": "NC",
+          "peers": [],
+          "peerPage": null,
+          "peerTerminal": null
         }
       ],
       "sourceRectPt": [
-        429.73546,
-        181.33851,
+        436.93552,
+        166.93801,
         556.67184,
-        311.87842
+        373.08052
       ],
       "drawingRectPt": [
-        256.61273,
+        378.77716,
         93.0,
-        863.38727,
+        741.22284,
         717.0
       ],
+      "pinMapPrinted": true,
       "sourceRect": {
-        "x": 151.6,
-        "y": 63.97,
-        "width": 44.78,
-        "height": 46.05,
+        "x": 154.14,
+        "y": 58.89,
+        "width": 42.24,
+        "height": 72.72,
         "units": "mm"
       },
       "unverifiedFootprints": [

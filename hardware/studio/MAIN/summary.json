@@ -3,15 +3,79 @@
   "drawing": "review",
   "root": "BETTY-MAIN.kicad_sch",
   "project": "BETTY-MAIN.kicad_pro",
-  "components": 1003,
-  "terminals": 4642,
+  "components": 1168,
+  "terminals": 5227,
   "sourcePinsChecked": null,
-  "pages": 52,
+  "pages": 71,
   "organization": "declared",
+  "routeReview": {
+    "measuredLinks": 345,
+    "bypassChecked": 339,
+    "hiddenPairs": 12,
+    "bypassWithWire": 339,
+    "extraWireMm": 254.0,
+    "issues": 100,
+    "actions": [
+      {
+        "sheet": "Flex01",
+        "code": "hidden_pair",
+        "nets": [
+          "/Map_Audio_L/Flex01/F01_MIC_P",
+          "/Map_Audio_L/Flex01/F01_MIC_N"
+        ],
+        "action": "Show both legs together between their endpoints or document the boundary."
+      },
+      {
+        "sheet": "Flex02",
+        "code": "hidden_pair",
+        "nets": [
+          "/Map_Audio_L/Flex02/F02_MIC_P",
+          "/Map_Audio_L/Flex02/F02_MIC_N"
+        ],
+        "action": "Show both legs together between their endpoints or document the boundary."
+      },
+      {
+        "sheet": "Flex03",
+        "code": "hidden_pair",
+        "nets": [
+          "/Map_Audio_L/Flex03/F03_MIC_P",
+          "/Map_Audio_L/Flex03/F03_MIC_N"
+        ],
+        "action": "Show both legs together between their endpoints or document the boundary."
+      },
+      {
+        "sheet": "Flex04",
+        "code": "hidden_pair",
+        "nets": [
+          "/Map_Audio_L/Flex04/F04_MIC_P",
+          "/Map_Audio_L/Flex04/F04_MIC_N"
+        ],
+        "action": "Show both legs together between their endpoints or document the boundary."
+      },
+      {
+        "sheet": "Flex05",
+        "code": "hidden_pair",
+        "nets": [
+          "/Map_Audio_L/Flex05/F05_MIC_P",
+          "/Map_Audio_L/Flex05/F05_MIC_N"
+        ],
+        "action": "Show both legs together between their endpoints or document the boundary."
+      },
+      {
+        "sheet": "Flex06",
+        "code": "hidden_pair",
+        "nets": [
+          "/Map_Audio_L/Flex06/F06_MIC_P",
+          "/Map_Audio_L/Flex06/F06_MIC_N"
+        ],
+        "action": "Show both legs together between their endpoints or document the boundary."
+      }
+    ]
+  },
   "signalMap": {
     "file": "interfaces.svg",
     "maps": 7,
-    "membersChecked": 872
+    "membersChecked": 1168
   },
   "structure": {
     "status": "review",
@@ -19,81 +83,99 @@
     "overview": {
       "file": "BETTY-MAIN.kicad_sch",
       "depth": 0,
-      "pins": 180,
-      "visiblePins": 180,
+      "pins": 206,
+      "visiblePins": 206,
       "noConnects": 0,
       "illustratedPins": 0,
       "linkedCards": 6,
       "children": 6,
-      "busSegments": 1,
-      "wireSegments": 180
+      "busSegments": 3,
+      "wireSegments": 206
     },
     "issues": {
-      "missing_design_note": 1,
-      "isolated_card": 6
+      "flat_catalog": 2
     }
   },
-  "pageDecision": "7 overview sheets and 45 circuit sheets hold 1003 parts. With an A0 limit, a 1.27 mm label is about 1.63 px at the smallest whole-page view on a 1920 x 1080 display. About 3.68x zoom reaches the 6 px review target. The requested sheet structure takes priority. 291 signals cross sheet boundaries. The selected drawing has 151 label fallbacks, 0 print conflicts and 12 wire crossings. The signal guide fits only in the review viewer for Capture0, Headphones_1, Translation_1, Inhibit_2, Bias_Detail. Check the missing local wires on AVN5, F01_BUF_N, F01_BUF_P, F01_CS21, F01_DRIVE_LP_N, F01_DRIVE_LP_P, F01_DRIVE_OP_P, F01_FB_N, F01_FB_P, F02_BUF_N, F02_BUF_P, F02_CS21, F02_DRIVE_LP_N, F02_DRIVE_LP_P, F02_DRIVE_OP_P, F02_FB_N, F02_FB_P, F03_BUF_N, F03_BUF_P, F03_CS21, F03_DRIVE_LP_N, F03_DRIVE_LP_P, F03_DRIVE_OP_P, F03_FB_N, F03_FB_P, F04_BUF_N, F04_BUF_P, F04_CS21, F04_DRIVE_LP_N, F04_DRIVE_LP_P, F04_DRIVE_OP_P, F04_FB_N, F04_FB_P, F05_BUF_N, F05_BUF_P, F05_CS21, F05_DRIVE_LP_N, F05_DRIVE_LP_P, F05_DRIVE_OP_P, F05_FB_N, F05_FB_P, F06_BUF_N, F06_BUF_P, F06_CS21, F06_DRIVE_LP_N, F06_DRIVE_LP_P, F06_DRIVE_OP_P, F06_FB_N, F06_FB_P, F07_BUF_N, F07_BUF_P, F07_CS21, F07_DRIVE_LP_N, F07_DRIVE_LP_P, F07_DRIVE_OP_P, F07_FB_N, F07_FB_P, F08_BUF_N, F08_BUF_P, F08_CS11, F08_CS21, F08_DRIVE_LP_N, F08_DRIVE_LP_P, F08_DRIVE_OP_P, F08_FB_N, F08_FB_P, F09_BUF_N, F09_BUF_P, F09_CS11, F09_CS21, F09_DRIVE_LP_N, F09_DRIVE_LP_P, F09_DRIVE_OP_P, F09_FB_N, F09_FB_P, F10_BUF_N, F10_BUF_P, F10_CS11, F10_CS21, F10_DRIVE_LP_N, F10_DRIVE_LP_P, F10_DRIVE_OP_P, F10_FB_N, F10_FB_P, F11_BUF_N, F11_BUF_P, F11_CS11, F11_CS21, F11_DRIVE_LP_N, F11_DRIVE_LP_P, F11_DRIVE_OP_P, F11_FB_N, F11_FB_P, F12_BUF_N, F12_BUF_P, F12_CS11, F12_CS21, F12_DRIVE_LP_N, F12_DRIVE_LP_P, F12_DRIVE_OP_P, F12_FB_N, F12_FB_P, IN10_N, IN10_P, IN11_N, IN11_P, IN12_N, IN12_P, IN1_N, IN1_P, IN2_N, IN2_P, IN3_N, IN3_P, IN4_N, IN4_P, IN5_N, IN5_P, IN6_N, IN6_P, IN7_N, IN7_P, IN8_N, IN8_P, IN9_N, IN9_P, MIX_L_N, MIX_L_P, MIX_R_N, MIX_R_P, MON_L_LP_N, MON_L_LP_P, MON_R_LP_N, MON_R_LP_P, OUT10_N, OUT10_P, OUT11_N, OUT11_P, OUT12_N, OUT12_P, OUT1_N, OUT1_P, OUT2_N, OUT2_P, OUT3_N, OUT3_P, OUT4_N, OUT4_P, OUT5_N, OUT5_P, OUT6_N, OUT6_P, OUT7_N, OUT7_P, OUT8_N, OUT8_P, OUT9_N, OUT9_P.",
+  "pageDecision": "7 overview sheets and 64 circuit sheets hold 1168 parts. With an A0 limit, a 1.27 mm label is about 2.31 px at the smallest whole-page view on a 1920 x 1080 display. About 2.6x zoom reaches the 6 px review target. The requested sheet structure takes priority. 420 signals cross sheet boundaries. The selected drawing has 82 label fallbacks, 0 print conflicts and 0 wire crossings. The signal guide fits only in the review viewer for Front_L_Cable, Flex01, Flex02, Flex03, Flex04, Flex05, Flex06, Capture0, Playback0, Front_R_Cable, Flex07, Flex08, Flex09, Flex10, Flex11, Flex12, Capture1, Playback1, Control_1, Control_2, Fabric_Detail, Phantom, Inhibit_1, Inhibit_2, Bias_Detail.",
   "visibility": {
     "paper": [
-      "A0",
-      "A1",
-      "A3",
-      "A1",
-      "A1",
-      "A1",
-      "A1",
-      "A1",
-      "A1",
-      "A3",
-      "A3",
-      "A1",
-      "A3",
-      "A1",
-      "A1",
-      "A1",
-      "A1",
-      "A1",
-      "A1",
-      "A2",
-      "A3",
       "A3",
       "A2",
-      "A2",
-      "A4",
       "A4",
       "A3",
-      "A4",
-      "A3",
-      "A4",
-      "A1",
       "A3",
       "A3",
       "A3",
-      "A1",
+      "A3",
+      "A3",
+      "A3",
+      "A3",
+      "A3",
+      "A3",
+      "A3",
       "A3",
       "A4",
       "A4",
+      "A3",
+      "A3",
+      "A3",
       "A3",
       "A3",
       "A3",
       "A2",
-      "A3",
       "A4",
       "A3",
+      "A3",
+      "A3",
+      "A3",
+      "A3",
+      "A3",
+      "A3",
+      "A3",
+      "A3",
+      "A3",
+      "A3",
+      "A3",
+      "A3",
+      "A3",
+      "A4",
+      "A4",
+      "A3",
+      "A3",
+      "A3",
+      "A3",
+      "A3",
+      "A3",
+      "A3",
+      "A3",
+      "A4",
+      "A4",
+      "A4",
+      "A3",
+      "A3",
+      "A2",
+      "A4",
+      "A4",
       "A4",
       "A2",
       "A3",
-      "A3",
-      "A3",
       "A4",
+      "A4",
+      "A3",
+      "A3",
+      "A3",
+      "A3",
+      "A3",
+      "A3",
+      "A3",
+      "A3",
       "A4"
     ],
-    "sheetSignals": 291,
-    "labelFallbacks": 151,
-    "wireCrossings": 12,
+    "sheetSignals": 420,
+    "labelFallbacks": 82,
+    "wireCrossings": 0,
     "printedConflicts": 0,
-    "zoomForTarget": 3.68
+    "zoomForTarget": 2.6
   },
   "placement": "handoff/placement.json",
   "publication": {
@@ -105,27 +187,27 @@
     "manifest": "review-manifest.json",
     "report": "publication-report.json",
     "sourcePDF": "../handoff/BETTY-MAIN.pdf",
-    "pages": 411,
-    "views": 369,
-    "components": 1003,
-    "warnings": 107,
-    "links": 3326,
-    "seconds": 67.845
+    "pages": 421,
+    "views": 375,
+    "components": 1168,
+    "warnings": 95,
+    "links": 3611,
+    "seconds": 82.852
   },
   "cache": {
-    "reused": 188,
-    "withinBuild": 372,
-    "stored": 1,
+    "reused": 145,
+    "withinBuild": 284,
+    "stored": 0,
     "invalid": 0
   },
   "exports": {
     "drawing": {
-      "starts": 4,
+      "starts": 3,
       "jobs": {
-        "netlist": 4,
-        "svg": 4
+        "netlist": 3,
+        "svg": 3
       },
-      "seconds": 24.9263,
+      "seconds": 29.9235,
       "fallbacks": []
     },
     "handoff": {
@@ -135,7 +217,7 @@
         "pdf": 1,
         "erc": 1
       },
-      "seconds": 32.0479,
+      "seconds": 52.9121,
       "fallbacks": []
     }
   },
@@ -146,24 +228,24 @@
     "earlyStop": null,
     "continuedGroups": []
   },
-  "drawingWarnings": 711,
+  "drawingWarnings": 220,
   "bypassReview": [],
   "reading": {
-    "frames": 187,
-    "wireSegments": 10483,
-    "wireCrossings": 12,
-    "busEntries": 1052,
+    "frames": 143,
+    "wireSegments": 10377,
+    "wireCrossings": 0,
+    "busEntries": 1374,
     "maxJunctionDegree": 3,
-    "localNetworksChecked": 282,
-    "localNetworksDetached": 68,
+    "localNetworksChecked": 385,
+    "localNetworksDetached": 0,
     "sharedFrames": 0,
     "notes": {
-      "pcb": 50,
-      "design": 20,
+      "pcb": 94,
+      "design": 143,
       "calculation": 1
     },
-    "directLinks": 128,
-    "labelLinks": 163,
+    "directLinks": 77,
+    "labelLinks": 93,
     "buses": 7,
     "inkWarnings": 0
   },
@@ -183,14 +265,18 @@
     "report": "erc.json"
   },
   "errorNets": [],
-  "missingPartFacts": 47,
+  "missingPartFacts": 10,
   "review": "index.html",
   "handoff": "handoff/review.json",
-  "sourceSHA256": "0079a6ee5147926487eeb1860b3dabf271600733596c8e34a37bd8f53b7567df",
-  "electricalSHA256": "5055aff276e4165d81c8047acf8e39b2380eb2bea88bfe4046379d8b14c59d00",
+  "sourceSHA256": "e94f369af3d5be71ba152f0c15bd26b6c132cd790e126447dd2f7894233988d2",
+  "electricalSHA256": "d7302d0b7fde28ee442a9d8607167070bc45756343d4ba577931a0837ac933b3",
   "changes": [],
   "seconds": {
-    "drawing": 157.61,
-    "package": 116.92
+    "drawing": 168.47,
+    "package": 153.06
+  },
+  "pcbPreparation": {
+    "status": "review",
+    "next": "For PCB work use pcb-plan on this directory. Confirm process, stack, classes and groups before pcb-setup."
   }
 }

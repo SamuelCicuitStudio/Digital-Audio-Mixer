@@ -1,0 +1,7170 @@
+{
+  "revision": "C1 before MAIN field and placement revision",
+  "traceforge": "8cacc34 with working tree changes",
+  "sha256": {
+    "hardware/studio/MAIN/handoff/BETTY-MAIN.pdf": "11a8bf6d4b968d875e7fb6b504f3983c85e7be40669c2e3700c7f28fcbb7a37a",
+    "hardware/studio/MAIN/report.json": "7c7ca3ee4141153a635d984192cba708a09117c82e21cb3c65908f709b9e5c8a",
+    "hardware/source/BETTY-MAIN.json": "04e47aa35a2b8bdf1bdb27e5965a70b3301611c9cec9526c3df23f5fc3cea3f8",
+    "hardware/studio/NET/handoff/BETTY-NET.pdf": "37c49355974dc8995f2ec5e0c9ab9ccec3da2736f4e88dbdc5e63299652617ad",
+    "hardware/studio/NET/report.json": "46da37a7732d015b5a8e524cc67135aeb68fbbe6030aa8a8e7dff98850b6720b",
+    "hardware/source/BETTY-NET.json": "3ca14cdd18ea46bec9b6d713d1a66071e440e8122d98d248ba0a3ed1f2d59c61"
+  },
+  "examples": [
+    {
+      "pdf_page": 1,
+      "board": "MAIN",
+      "sheet": 16,
+      "id": "Capture0",
+      "title": "ADC0 / FLEX 01 to 08",
+      "paper": "A3",
+      "directLinks": [
+        "ADC0_FP1"
+      ],
+      "labelLinks": [
+        "ADC0_FP2",
+        "ADC0_LDOA",
+        "ADC0_LDOD",
+        "ADC0_MID1",
+        "ADC0_MID2"
+      ],
+      "metrics": {
+        "wires": 151,
+        "buses": 0,
+        "busEntries": 0,
+        "junctions": 23,
+        "wireTees": 23,
+        "pinTees": 0,
+        "maxDegree": 3,
+        "noConnects": 6,
+        "busTees": 0,
+        "fourWay": 0,
+        "unsplit": 0,
+        "symbols": 20,
+        "powerSymbols": 21,
+        "powerFlags": 0,
+        "grounds": 15,
+        "capacitors": 17,
+        "verticalCapacitors": 17,
+        "localLabels": 7,
+        "globalLabels": 0,
+        "hierarchicalLabels": 29,
+        "labelOnlyNets": 1,
+        "splitSignalPaths": 2,
+        "labels": 36,
+        "sheets": 0,
+        "sheetPins": 0,
+        "rectangles": 8,
+        "notes": 40,
+        "drawnWireMm": 1230.63,
+        "wireCrossings": 0,
+        "namedBusBranches": 0,
+        "wiredPinGroups": 9
+      }
+    },
+    {
+      "pdf_page": 2,
+      "board": "MAIN",
+      "sheet": 17,
+      "id": "Playback0",
+      "title": "DAC0 / FLEX 01 to 08",
+      "paper": "A3",
+      "directLinks": [
+        "DAC0_LDOA"
+      ],
+      "labelLinks": [
+        "DAC0_LDOD",
+        "DAC0_MID"
+      ],
+      "metrics": {
+        "wires": 118,
+        "buses": 0,
+        "busEntries": 0,
+        "junctions": 19,
+        "wireTees": 19,
+        "pinTees": 0,
+        "maxDegree": 3,
+        "noConnects": 9,
+        "busTees": 0,
+        "fourWay": 0,
+        "unsplit": 0,
+        "symbols": 11,
+        "powerSymbols": 10,
+        "powerFlags": 0,
+        "grounds": 6,
+        "capacitors": 10,
+        "verticalCapacitors": 10,
+        "localLabels": 3,
+        "globalLabels": 0,
+        "hierarchicalLabels": 27,
+        "labelOnlyNets": 0,
+        "splitSignalPaths": 1,
+        "labels": 30,
+        "sheets": 0,
+        "sheetPins": 0,
+        "rectangles": 5,
+        "notes": 34,
+        "drawnWireMm": 646.43,
+        "wireCrossings": 0,
+        "namedBusBranches": 0,
+        "wiredPinGroups": 6
+      }
+    },
+    {
+      "pdf_page": 3,
+      "board": "MAIN",
+      "sheet": 44,
+      "id": "Network_Detail",
+      "title": "Network / front PHY",
+      "paper": "A3",
+      "directLinks": [
+        "NET_25M",
+        "NET_LINE_AN"
+      ],
+      "labelLinks": [
+        "NET_BIAS",
+        "NET_INT_N",
+        "NET_LINE_AP",
+        "NET_LINE_BN",
+        "NET_LINE_BP",
+        "NET_LINE_CN",
+        "NET_LINE_CP",
+        "NET_LINE_DN",
+        "NET_LINE_DP",
+        "NET_MDIO"
+      ],
+      "metrics": {
+        "wires": 207,
+        "buses": 0,
+        "busEntries": 0,
+        "junctions": 36,
+        "wireTees": 36,
+        "pinTees": 0,
+        "maxDegree": 3,
+        "noConnects": 13,
+        "busTees": 0,
+        "fourWay": 0,
+        "unsplit": 0,
+        "symbols": 25,
+        "powerSymbols": 18,
+        "powerFlags": 0,
+        "grounds": 8,
+        "capacitors": 19,
+        "verticalCapacitors": 19,
+        "localLabels": 19,
+        "globalLabels": 0,
+        "hierarchicalLabels": 18,
+        "labelOnlyNets": 8,
+        "splitSignalPaths": 0,
+        "labels": 37,
+        "sheets": 0,
+        "sheetPins": 0,
+        "rectangles": 7,
+        "notes": 31,
+        "drawnWireMm": 2147.57,
+        "wireCrossings": 0,
+        "namedBusBranches": 0,
+        "wiredPinGroups": 14
+      }
+    },
+    {
+      "pdf_page": 4,
+      "board": "MAIN",
+      "sheet": 47,
+      "id": "Fabric_Detail",
+      "title": "Artix-7 / audio and link fabric",
+      "paper": "A1",
+      "directLinks": [],
+      "labelLinks": [],
+      "metrics": {
+        "wires": 628,
+        "buses": 0,
+        "busEntries": 0,
+        "junctions": 199,
+        "wireTees": 199,
+        "pinTees": 0,
+        "maxDegree": 3,
+        "noConnects": 230,
+        "busTees": 0,
+        "fourWay": 0,
+        "unsplit": 0,
+        "symbols": 54,
+        "powerSymbols": 18,
+        "powerFlags": 0,
+        "grounds": 9,
+        "capacitors": 30,
+        "verticalCapacitors": 30,
+        "localLabels": 0,
+        "globalLabels": 0,
+        "hierarchicalLabels": 97,
+        "labelOnlyNets": 0,
+        "splitSignalPaths": 0,
+        "labels": 97,
+        "sheets": 0,
+        "sheetPins": 0,
+        "rectangles": 2,
+        "notes": 74,
+        "drawnWireMm": 2900.68,
+        "wireCrossings": 0,
+        "namedBusBranches": 0,
+        "wiredPinGroups": 16
+      }
+    },
+    {
+      "pdf_page": 5,
+      "board": "MAIN",
+      "sheet": 9,
+      "id": "Filter03",
+      "title": "FLEX 03 / ADC input and DAC line driver",
+      "paper": "A3",
+      "directLinks": [],
+      "labelLinks": [],
+      "metrics": {
+        "wires": 122,
+        "buses": 0,
+        "busEntries": 0,
+        "junctions": 28,
+        "wireTees": 26,
+        "pinTees": 2,
+        "maxDegree": 3,
+        "noConnects": 0,
+        "busTees": 0,
+        "fourWay": 0,
+        "unsplit": 0,
+        "symbols": 33,
+        "powerSymbols": 10,
+        "powerFlags": 0,
+        "grounds": 6,
+        "capacitors": 15,
+        "verticalCapacitors": 7,
+        "localLabels": 12,
+        "globalLabels": 0,
+        "hierarchicalLabels": 10,
+        "labelOnlyNets": 0,
+        "splitSignalPaths": 0,
+        "labels": 22,
+        "sheets": 0,
+        "sheetPins": 0,
+        "rectangles": 2,
+        "notes": 15,
+        "drawnWireMm": 1526.54,
+        "wireCrossings": 0,
+        "namedBusBranches": 0,
+        "wiredPinGroups": 20
+      }
+    },
+    {
+      "pdf_page": 6,
+      "board": "MAIN",
+      "sheet": 36,
+      "id": "Map_Supervisor",
+      "title": "Supervisor / STM32, USB, level, radio and translators",
+      "paper": "A3",
+      "directLinks": [],
+      "labelLinks": [],
+      "metrics": {
+        "wires": 128,
+        "buses": 3,
+        "busEntries": 128,
+        "junctions": 0,
+        "wireTees": 0,
+        "pinTees": 0,
+        "maxDegree": 2,
+        "noConnects": 0,
+        "busTees": 0,
+        "fourWay": 0,
+        "unsplit": 0,
+        "symbols": 0,
+        "powerSymbols": 0,
+        "powerFlags": 0,
+        "grounds": 0,
+        "capacitors": 0,
+        "verticalCapacitors": 0,
+        "localLabels": 129,
+        "globalLabels": 0,
+        "hierarchicalLabels": 33,
+        "labelOnlyNets": 0,
+        "splitSignalPaths": 0,
+        "labels": 162,
+        "sheets": 6,
+        "sheetPins": 95,
+        "rectangles": 0,
+        "notes": 14,
+        "drawnWireMm": 3576.32,
+        "wireCrossings": 0,
+        "namedBusBranches": 128,
+        "wiredPinGroups": 0
+      }
+    },
+    {
+      "pdf_page": 7,
+      "board": "MAIN",
+      "sheet": 1,
+      "id": "BETTY-MAIN",
+      "title": "BETTY / system interfaces and page index",
+      "paper": "A3",
+      "directLinks": [],
+      "labelLinks": [],
+      "metrics": {
+        "wires": 180,
+        "buses": 3,
+        "busEntries": 180,
+        "junctions": 0,
+        "wireTees": 0,
+        "pinTees": 0,
+        "maxDegree": 2,
+        "noConnects": 0,
+        "busTees": 0,
+        "fourWay": 0,
+        "unsplit": 0,
+        "symbols": 0,
+        "powerSymbols": 0,
+        "powerFlags": 0,
+        "grounds": 0,
+        "capacitors": 0,
+        "verticalCapacitors": 0,
+        "localLabels": 181,
+        "globalLabels": 0,
+        "hierarchicalLabels": 0,
+        "labelOnlyNets": 0,
+        "splitSignalPaths": 0,
+        "labels": 181,
+        "sheets": 6,
+        "sheetPins": 180,
+        "rectangles": 0,
+        "notes": 19,
+        "drawnWireMm": 4572.0,
+        "wireCrossings": 0,
+        "namedBusBranches": 180,
+        "wiredPinGroups": 0
+      }
+    },
+    {
+      "pdf_page": 8,
+      "board": "NET",
+      "sheet": 1,
+      "id": "BETTY-NET",
+      "title": "NETWORK outlet",
+      "paper": "A4",
+      "directLinks": [
+        "NET_G",
+        "NET_LINE_AN",
+        "NET_LINE_AP",
+        "NET_LINE_BN",
+        "NET_LINE_BP",
+        "NET_LINE_CN",
+        "NET_LINE_CP",
+        "NET_LINE_DN",
+        "NET_LINE_DP"
+      ],
+      "labelLinks": [],
+      "metrics": {
+        "wires": 45,
+        "buses": 0,
+        "busEntries": 0,
+        "junctions": 0,
+        "wireTees": 0,
+        "pinTees": 0,
+        "maxDegree": 2,
+        "noConnects": 0,
+        "busTees": 0,
+        "fourWay": 0,
+        "unsplit": 0,
+        "symbols": 2,
+        "powerSymbols": 0,
+        "powerFlags": 0,
+        "grounds": 0,
+        "capacitors": 0,
+        "verticalCapacitors": 0,
+        "localLabels": 9,
+        "globalLabels": 0,
+        "hierarchicalLabels": 0,
+        "labelOnlyNets": 0,
+        "splitSignalPaths": 0,
+        "labels": 9,
+        "sheets": 0,
+        "sheetPins": 0,
+        "rectangles": 2,
+        "notes": 12,
+        "drawnWireMm": 617.22,
+        "wireCrossings": 0,
+        "namedBusBranches": 0,
+        "wiredPinGroups": 9
+      }
+    }
+  ],
+  "main_warning_counts": {
+    "flat_catalog": 1,
+    "no_clear_facing_route": 148,
+    "split_signal_path": 52,
+    "label_only_net": 56,
+    "passive_rating_not_visible": 352,
+    "missing_source_ratings": 100
+  },
+  "main_rating_findings": [
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R6",
+      "at": [
+        73.66,
+        101.6
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter01"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C15",
+      "at": [
+        57.15,
+        101.6
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter01"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R8",
+      "at": [
+        123.19,
+        99.06
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter01"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C16",
+      "at": [
+        100.33,
+        114.3
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter01"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R7",
+      "at": [
+        100.33,
+        125.73
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter01"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R9",
+      "at": [
+        73.66,
+        162.56
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter01"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C17",
+      "at": [
+        57.15,
+        162.56
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter01"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R11",
+      "at": [
+        123.19,
+        165.1
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter01"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C18",
+      "at": [
+        100.33,
+        149.86
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter01"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R10",
+      "at": [
+        100.33,
+        138.43
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter01"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C19",
+      "at": [
+        148.59,
+        132.08
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter01"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C13",
+      "at": [
+        185.42,
+        125.73
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter01"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C14",
+      "at": [
+        185.42,
+        151.13
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter01"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C22",
+      "at": [
+        288.29,
+        114.3
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter01"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R12",
+      "at": [
+        288.29,
+        125.73
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter01"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R13",
+      "at": [
+        311.15,
+        99.06
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter01"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C23",
+      "at": [
+        332.74,
+        99.06
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter01"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R14",
+      "at": [
+        344.17,
+        107.95
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter01"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C24",
+      "at": [
+        288.29,
+        149.86
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter01"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R15",
+      "at": [
+        288.29,
+        138.43
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter01"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R16",
+      "at": [
+        311.15,
+        165.1
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter01"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C25",
+      "at": [
+        332.74,
+        165.1
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter01"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R17",
+      "at": [
+        344.17,
+        173.99
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter01"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C26",
+      "at": [
+        247.65,
+        132.08
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter01"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C27",
+      "at": [
+        321.31,
+        132.08
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter01"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C20",
+      "at": [
+        373.38,
+        125.73
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter01"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C21",
+      "at": [
+        373.38,
+        151.13
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter01"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R23",
+      "at": [
+        73.66,
+        101.6
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter02"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C42",
+      "at": [
+        57.15,
+        101.6
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter02"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R25",
+      "at": [
+        123.19,
+        99.06
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter02"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C43",
+      "at": [
+        100.33,
+        114.3
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter02"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R24",
+      "at": [
+        100.33,
+        125.73
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter02"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R26",
+      "at": [
+        73.66,
+        162.56
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter02"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C44",
+      "at": [
+        57.15,
+        162.56
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter02"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R28",
+      "at": [
+        123.19,
+        165.1
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter02"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C45",
+      "at": [
+        100.33,
+        149.86
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter02"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R27",
+      "at": [
+        100.33,
+        138.43
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter02"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C46",
+      "at": [
+        148.59,
+        132.08
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter02"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C40",
+      "at": [
+        185.42,
+        125.73
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter02"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C41",
+      "at": [
+        185.42,
+        151.13
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter02"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C49",
+      "at": [
+        288.29,
+        114.3
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter02"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R29",
+      "at": [
+        288.29,
+        125.73
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter02"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R30",
+      "at": [
+        311.15,
+        99.06
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter02"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C50",
+      "at": [
+        332.74,
+        99.06
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter02"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R31",
+      "at": [
+        344.17,
+        107.95
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter02"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C51",
+      "at": [
+        288.29,
+        149.86
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter02"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R32",
+      "at": [
+        288.29,
+        138.43
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter02"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R33",
+      "at": [
+        311.15,
+        165.1
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter02"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C52",
+      "at": [
+        332.74,
+        165.1
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter02"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R34",
+      "at": [
+        344.17,
+        173.99
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter02"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C53",
+      "at": [
+        247.65,
+        132.08
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter02"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C54",
+      "at": [
+        321.31,
+        132.08
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter02"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C47",
+      "at": [
+        373.38,
+        125.73
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter02"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C48",
+      "at": [
+        373.38,
+        151.13
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter02"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R40",
+      "at": [
+        73.66,
+        101.6
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter03"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C69",
+      "at": [
+        57.15,
+        101.6
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter03"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R42",
+      "at": [
+        123.19,
+        99.06
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter03"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C70",
+      "at": [
+        100.33,
+        114.3
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter03"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R41",
+      "at": [
+        100.33,
+        125.73
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter03"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R43",
+      "at": [
+        73.66,
+        162.56
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter03"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C71",
+      "at": [
+        57.15,
+        162.56
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter03"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R45",
+      "at": [
+        123.19,
+        165.1
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter03"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C72",
+      "at": [
+        100.33,
+        149.86
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter03"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R44",
+      "at": [
+        100.33,
+        138.43
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter03"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C73",
+      "at": [
+        148.59,
+        132.08
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter03"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C67",
+      "at": [
+        185.42,
+        125.73
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter03"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C68",
+      "at": [
+        185.42,
+        151.13
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter03"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C76",
+      "at": [
+        288.29,
+        114.3
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter03"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R46",
+      "at": [
+        288.29,
+        125.73
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter03"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R47",
+      "at": [
+        311.15,
+        99.06
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter03"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C77",
+      "at": [
+        332.74,
+        99.06
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter03"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R48",
+      "at": [
+        344.17,
+        107.95
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter03"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C78",
+      "at": [
+        288.29,
+        149.86
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter03"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R49",
+      "at": [
+        288.29,
+        138.43
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter03"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R50",
+      "at": [
+        311.15,
+        165.1
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter03"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C79",
+      "at": [
+        332.74,
+        165.1
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter03"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R51",
+      "at": [
+        344.17,
+        173.99
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter03"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C80",
+      "at": [
+        247.65,
+        132.08
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter03"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C81",
+      "at": [
+        321.31,
+        132.08
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter03"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C74",
+      "at": [
+        373.38,
+        125.73
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter03"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C75",
+      "at": [
+        373.38,
+        151.13
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter03"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R57",
+      "at": [
+        73.66,
+        100.33
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter04"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C96",
+      "at": [
+        57.15,
+        100.33
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter04"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R59",
+      "at": [
+        123.19,
+        97.79
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter04"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C97",
+      "at": [
+        100.33,
+        113.03
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter04"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R58",
+      "at": [
+        100.33,
+        124.46
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter04"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R60",
+      "at": [
+        73.66,
+        161.29
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter04"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C98",
+      "at": [
+        57.15,
+        161.29
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter04"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R62",
+      "at": [
+        123.19,
+        163.83
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter04"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C99",
+      "at": [
+        100.33,
+        148.59
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter04"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R61",
+      "at": [
+        100.33,
+        137.16
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter04"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C100",
+      "at": [
+        148.59,
+        130.81
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter04"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C94",
+      "at": [
+        185.42,
+        124.46
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter04"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C95",
+      "at": [
+        185.42,
+        149.86
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter04"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C103",
+      "at": [
+        288.29,
+        113.03
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter04"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R63",
+      "at": [
+        288.29,
+        124.46
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter04"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R64",
+      "at": [
+        311.15,
+        97.79
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter04"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C104",
+      "at": [
+        332.74,
+        97.79
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter04"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R65",
+      "at": [
+        344.17,
+        106.68
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter04"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C105",
+      "at": [
+        288.29,
+        148.59
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter04"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R66",
+      "at": [
+        288.29,
+        137.16
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter04"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R67",
+      "at": [
+        311.15,
+        163.83
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter04"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C106",
+      "at": [
+        332.74,
+        163.83
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter04"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R68",
+      "at": [
+        344.17,
+        172.72
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter04"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C107",
+      "at": [
+        247.65,
+        130.81
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter04"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C108",
+      "at": [
+        321.31,
+        130.81
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter04"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C101",
+      "at": [
+        373.38,
+        124.46
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter04"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C102",
+      "at": [
+        373.38,
+        149.86
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter04"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R74",
+      "at": [
+        73.66,
+        101.6
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter05"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C123",
+      "at": [
+        57.15,
+        101.6
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter05"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R76",
+      "at": [
+        123.19,
+        99.06
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter05"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C124",
+      "at": [
+        100.33,
+        114.3
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter05"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R75",
+      "at": [
+        100.33,
+        125.73
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter05"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R77",
+      "at": [
+        73.66,
+        162.56
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter05"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C125",
+      "at": [
+        57.15,
+        162.56
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter05"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R79",
+      "at": [
+        123.19,
+        165.1
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter05"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C126",
+      "at": [
+        100.33,
+        149.86
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter05"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R78",
+      "at": [
+        100.33,
+        138.43
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter05"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C127",
+      "at": [
+        148.59,
+        132.08
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter05"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C121",
+      "at": [
+        185.42,
+        125.73
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter05"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C122",
+      "at": [
+        185.42,
+        151.13
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter05"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C130",
+      "at": [
+        288.29,
+        114.3
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter05"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R80",
+      "at": [
+        288.29,
+        125.73
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter05"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R81",
+      "at": [
+        311.15,
+        99.06
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter05"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C131",
+      "at": [
+        332.74,
+        99.06
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter05"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R82",
+      "at": [
+        344.17,
+        107.95
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter05"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C132",
+      "at": [
+        288.29,
+        149.86
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter05"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R83",
+      "at": [
+        288.29,
+        138.43
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter05"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R84",
+      "at": [
+        311.15,
+        165.1
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter05"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C133",
+      "at": [
+        332.74,
+        165.1
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter05"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R85",
+      "at": [
+        344.17,
+        173.99
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter05"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C134",
+      "at": [
+        247.65,
+        132.08
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter05"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C135",
+      "at": [
+        321.31,
+        132.08
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter05"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C128",
+      "at": [
+        373.38,
+        125.73
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter05"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C129",
+      "at": [
+        373.38,
+        151.13
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter05"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R91",
+      "at": [
+        73.66,
+        101.6
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter06"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C150",
+      "at": [
+        57.15,
+        101.6
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter06"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R93",
+      "at": [
+        123.19,
+        99.06
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter06"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C151",
+      "at": [
+        100.33,
+        114.3
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter06"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R92",
+      "at": [
+        100.33,
+        125.73
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter06"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R94",
+      "at": [
+        73.66,
+        162.56
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter06"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C152",
+      "at": [
+        57.15,
+        162.56
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter06"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R96",
+      "at": [
+        123.19,
+        165.1
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter06"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C153",
+      "at": [
+        100.33,
+        149.86
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter06"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R95",
+      "at": [
+        100.33,
+        138.43
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter06"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C154",
+      "at": [
+        148.59,
+        132.08
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter06"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C148",
+      "at": [
+        185.42,
+        125.73
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter06"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C149",
+      "at": [
+        185.42,
+        151.13
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter06"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C157",
+      "at": [
+        288.29,
+        114.3
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter06"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R97",
+      "at": [
+        288.29,
+        125.73
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter06"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R98",
+      "at": [
+        311.15,
+        99.06
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter06"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C158",
+      "at": [
+        332.74,
+        99.06
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter06"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R99",
+      "at": [
+        344.17,
+        107.95
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter06"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C159",
+      "at": [
+        288.29,
+        149.86
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter06"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R100",
+      "at": [
+        288.29,
+        138.43
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter06"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R101",
+      "at": [
+        311.15,
+        165.1
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter06"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C160",
+      "at": [
+        332.74,
+        165.1
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter06"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R102",
+      "at": [
+        344.17,
+        173.99
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter06"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C161",
+      "at": [
+        247.65,
+        132.08
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter06"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C162",
+      "at": [
+        321.31,
+        132.08
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter06"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C155",
+      "at": [
+        373.38,
+        125.73
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter06"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C156",
+      "at": [
+        373.38,
+        151.13
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter06"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R108",
+      "at": [
+        73.66,
+        101.6
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter07"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C177",
+      "at": [
+        57.15,
+        101.6
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter07"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R110",
+      "at": [
+        123.19,
+        99.06
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter07"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C178",
+      "at": [
+        100.33,
+        114.3
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter07"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R109",
+      "at": [
+        100.33,
+        125.73
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter07"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R111",
+      "at": [
+        73.66,
+        162.56
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter07"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C179",
+      "at": [
+        57.15,
+        162.56
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter07"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R113",
+      "at": [
+        123.19,
+        165.1
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter07"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C180",
+      "at": [
+        100.33,
+        149.86
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter07"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R112",
+      "at": [
+        100.33,
+        138.43
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter07"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C181",
+      "at": [
+        148.59,
+        132.08
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter07"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C175",
+      "at": [
+        185.42,
+        125.73
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter07"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C176",
+      "at": [
+        185.42,
+        151.13
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter07"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C184",
+      "at": [
+        288.29,
+        114.3
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter07"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R114",
+      "at": [
+        288.29,
+        125.73
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter07"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R115",
+      "at": [
+        311.15,
+        99.06
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter07"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C185",
+      "at": [
+        332.74,
+        99.06
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter07"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R116",
+      "at": [
+        344.17,
+        107.95
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter07"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C186",
+      "at": [
+        288.29,
+        149.86
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter07"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R117",
+      "at": [
+        288.29,
+        138.43
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter07"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R118",
+      "at": [
+        311.15,
+        165.1
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter07"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C187",
+      "at": [
+        332.74,
+        165.1
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter07"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R119",
+      "at": [
+        344.17,
+        173.99
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter07"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C188",
+      "at": [
+        247.65,
+        132.08
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter07"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C189",
+      "at": [
+        321.31,
+        132.08
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter07"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C182",
+      "at": [
+        373.38,
+        125.73
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter07"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C183",
+      "at": [
+        373.38,
+        151.13
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter07"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R125",
+      "at": [
+        73.66,
+        101.6
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter08"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C204",
+      "at": [
+        57.15,
+        101.6
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter08"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R127",
+      "at": [
+        123.19,
+        99.06
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter08"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C205",
+      "at": [
+        100.33,
+        114.3
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter08"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R126",
+      "at": [
+        100.33,
+        125.73
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter08"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R128",
+      "at": [
+        73.66,
+        162.56
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter08"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C206",
+      "at": [
+        57.15,
+        162.56
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter08"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R130",
+      "at": [
+        123.19,
+        165.1
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter08"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C207",
+      "at": [
+        100.33,
+        149.86
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter08"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R129",
+      "at": [
+        100.33,
+        138.43
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter08"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C208",
+      "at": [
+        148.59,
+        132.08
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter08"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C202",
+      "at": [
+        185.42,
+        125.73
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter08"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C203",
+      "at": [
+        185.42,
+        151.13
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter08"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C211",
+      "at": [
+        288.29,
+        114.3
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter08"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R131",
+      "at": [
+        288.29,
+        125.73
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter08"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R132",
+      "at": [
+        311.15,
+        99.06
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter08"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C212",
+      "at": [
+        332.74,
+        99.06
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter08"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R133",
+      "at": [
+        344.17,
+        107.95
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter08"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C213",
+      "at": [
+        288.29,
+        149.86
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter08"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R134",
+      "at": [
+        288.29,
+        138.43
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter08"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R135",
+      "at": [
+        311.15,
+        165.1
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter08"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C214",
+      "at": [
+        332.74,
+        165.1
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter08"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R136",
+      "at": [
+        344.17,
+        173.99
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter08"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C215",
+      "at": [
+        247.65,
+        132.08
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter08"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C216",
+      "at": [
+        321.31,
+        132.08
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter08"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C209",
+      "at": [
+        373.38,
+        125.73
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter08"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C210",
+      "at": [
+        373.38,
+        151.13
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter08"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R142",
+      "at": [
+        73.66,
+        101.6
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter09"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C231",
+      "at": [
+        57.15,
+        101.6
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter09"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R144",
+      "at": [
+        123.19,
+        99.06
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter09"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C232",
+      "at": [
+        100.33,
+        114.3
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter09"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R143",
+      "at": [
+        100.33,
+        125.73
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter09"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R145",
+      "at": [
+        73.66,
+        162.56
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter09"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C233",
+      "at": [
+        57.15,
+        162.56
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter09"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R147",
+      "at": [
+        123.19,
+        165.1
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter09"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C234",
+      "at": [
+        100.33,
+        149.86
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter09"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R146",
+      "at": [
+        100.33,
+        138.43
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter09"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C235",
+      "at": [
+        148.59,
+        132.08
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter09"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C229",
+      "at": [
+        185.42,
+        125.73
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter09"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C230",
+      "at": [
+        185.42,
+        151.13
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter09"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C238",
+      "at": [
+        288.29,
+        114.3
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter09"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R148",
+      "at": [
+        288.29,
+        125.73
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter09"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R149",
+      "at": [
+        311.15,
+        99.06
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter09"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C239",
+      "at": [
+        332.74,
+        99.06
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter09"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R150",
+      "at": [
+        344.17,
+        107.95
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter09"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C240",
+      "at": [
+        288.29,
+        149.86
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter09"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R151",
+      "at": [
+        288.29,
+        138.43
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter09"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R152",
+      "at": [
+        311.15,
+        165.1
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter09"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C241",
+      "at": [
+        332.74,
+        165.1
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter09"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R153",
+      "at": [
+        344.17,
+        173.99
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter09"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C242",
+      "at": [
+        247.65,
+        132.08
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter09"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C243",
+      "at": [
+        321.31,
+        132.08
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter09"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C236",
+      "at": [
+        373.38,
+        125.73
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter09"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C237",
+      "at": [
+        373.38,
+        151.13
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter09"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R159",
+      "at": [
+        73.66,
+        101.6
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter10"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C258",
+      "at": [
+        57.15,
+        101.6
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter10"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R161",
+      "at": [
+        123.19,
+        99.06
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter10"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C259",
+      "at": [
+        100.33,
+        114.3
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter10"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R160",
+      "at": [
+        100.33,
+        125.73
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter10"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R162",
+      "at": [
+        73.66,
+        162.56
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter10"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C260",
+      "at": [
+        57.15,
+        162.56
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter10"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R164",
+      "at": [
+        123.19,
+        165.1
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter10"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C261",
+      "at": [
+        100.33,
+        149.86
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter10"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R163",
+      "at": [
+        100.33,
+        138.43
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter10"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C262",
+      "at": [
+        148.59,
+        132.08
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter10"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C256",
+      "at": [
+        185.42,
+        125.73
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter10"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C257",
+      "at": [
+        185.42,
+        151.13
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter10"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C265",
+      "at": [
+        289.56,
+        114.3
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter10"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R165",
+      "at": [
+        289.56,
+        125.73
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter10"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R166",
+      "at": [
+        312.42,
+        99.06
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter10"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C266",
+      "at": [
+        334.01,
+        99.06
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter10"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R167",
+      "at": [
+        345.44,
+        107.95
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter10"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C267",
+      "at": [
+        289.56,
+        149.86
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter10"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R168",
+      "at": [
+        289.56,
+        138.43
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter10"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R169",
+      "at": [
+        312.42,
+        165.1
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter10"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C268",
+      "at": [
+        334.01,
+        165.1
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter10"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R170",
+      "at": [
+        345.44,
+        173.99
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter10"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C269",
+      "at": [
+        248.92,
+        132.08
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter10"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C270",
+      "at": [
+        322.58,
+        132.08
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter10"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C263",
+      "at": [
+        374.65,
+        125.73
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter10"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C264",
+      "at": [
+        374.65,
+        151.13
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter10"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R176",
+      "at": [
+        73.66,
+        101.6
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter11"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C285",
+      "at": [
+        57.15,
+        101.6
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter11"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R178",
+      "at": [
+        123.19,
+        99.06
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter11"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C286",
+      "at": [
+        100.33,
+        114.3
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter11"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R177",
+      "at": [
+        100.33,
+        125.73
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter11"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R179",
+      "at": [
+        73.66,
+        162.56
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter11"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C287",
+      "at": [
+        57.15,
+        162.56
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter11"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R181",
+      "at": [
+        123.19,
+        165.1
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter11"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C288",
+      "at": [
+        100.33,
+        149.86
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter11"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R180",
+      "at": [
+        100.33,
+        138.43
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter11"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C289",
+      "at": [
+        148.59,
+        132.08
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter11"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C283",
+      "at": [
+        185.42,
+        125.73
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter11"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C284",
+      "at": [
+        185.42,
+        151.13
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter11"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C292",
+      "at": [
+        289.56,
+        114.3
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter11"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R182",
+      "at": [
+        289.56,
+        125.73
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter11"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R183",
+      "at": [
+        312.42,
+        99.06
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter11"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C293",
+      "at": [
+        334.01,
+        99.06
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter11"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R184",
+      "at": [
+        345.44,
+        107.95
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter11"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C294",
+      "at": [
+        289.56,
+        149.86
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter11"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R185",
+      "at": [
+        289.56,
+        138.43
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter11"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R186",
+      "at": [
+        312.42,
+        165.1
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter11"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C295",
+      "at": [
+        334.01,
+        165.1
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter11"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R187",
+      "at": [
+        345.44,
+        173.99
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter11"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C296",
+      "at": [
+        248.92,
+        132.08
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter11"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C297",
+      "at": [
+        322.58,
+        132.08
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter11"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C290",
+      "at": [
+        374.65,
+        125.73
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter11"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C291",
+      "at": [
+        374.65,
+        151.13
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter11"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R193",
+      "at": [
+        73.66,
+        101.6
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter12"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C312",
+      "at": [
+        57.15,
+        101.6
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter12"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R195",
+      "at": [
+        123.19,
+        99.06
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter12"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C313",
+      "at": [
+        100.33,
+        114.3
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter12"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R194",
+      "at": [
+        100.33,
+        125.73
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter12"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R196",
+      "at": [
+        73.66,
+        162.56
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter12"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C314",
+      "at": [
+        57.15,
+        162.56
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter12"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R198",
+      "at": [
+        123.19,
+        165.1
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter12"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C315",
+      "at": [
+        100.33,
+        149.86
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter12"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R197",
+      "at": [
+        100.33,
+        138.43
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter12"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C316",
+      "at": [
+        148.59,
+        132.08
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter12"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C310",
+      "at": [
+        185.42,
+        125.73
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter12"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C311",
+      "at": [
+        185.42,
+        151.13
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter12"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C319",
+      "at": [
+        289.56,
+        114.3
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter12"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R199",
+      "at": [
+        289.56,
+        125.73
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter12"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R200",
+      "at": [
+        312.42,
+        99.06
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter12"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C320",
+      "at": [
+        334.01,
+        99.06
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter12"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R201",
+      "at": [
+        345.44,
+        107.95
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter12"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C321",
+      "at": [
+        289.56,
+        149.86
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter12"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R202",
+      "at": [
+        289.56,
+        138.43
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter12"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R203",
+      "at": [
+        312.42,
+        165.1
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter12"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C322",
+      "at": [
+        334.01,
+        165.1
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter12"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R204",
+      "at": [
+        345.44,
+        173.99
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Filter12"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C323",
+      "at": [
+        248.92,
+        132.08
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter12"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C324",
+      "at": [
+        322.58,
+        132.08
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter12"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C317",
+      "at": [
+        374.65,
+        125.73
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter12"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C318",
+      "at": [
+        374.65,
+        151.13
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Filter12"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C327",
+      "at": [
+        97.79,
+        115.57
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Headphones_1"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R205",
+      "at": [
+        97.79,
+        127.0
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Headphones_1"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R206",
+      "at": [
+        120.65,
+        100.33
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Headphones_1"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C328",
+      "at": [
+        142.24,
+        100.33
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Headphones_1"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R207",
+      "at": [
+        153.67,
+        109.22
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Headphones_1"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C329",
+      "at": [
+        97.79,
+        151.13
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Headphones_1"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R208",
+      "at": [
+        97.79,
+        139.7
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Headphones_1"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R209",
+      "at": [
+        120.65,
+        166.37
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Headphones_1"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C330",
+      "at": [
+        142.24,
+        166.37
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Headphones_1"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R210",
+      "at": [
+        153.67,
+        175.26
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Headphones_1"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C331",
+      "at": [
+        57.15,
+        133.35
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Headphones_1"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C332",
+      "at": [
+        130.81,
+        133.35
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Headphones_1"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C325",
+      "at": [
+        182.88,
+        127.0
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Headphones_1"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C326",
+      "at": [
+        182.88,
+        152.4
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Headphones_1"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C335",
+      "at": [
+        288.29,
+        115.57
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Headphones_1"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R211",
+      "at": [
+        288.29,
+        127.0
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Headphones_1"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R212",
+      "at": [
+        311.15,
+        100.33
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Headphones_1"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C336",
+      "at": [
+        332.74,
+        100.33
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Headphones_1"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R213",
+      "at": [
+        344.17,
+        109.22
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Headphones_1"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C337",
+      "at": [
+        288.29,
+        151.13
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Headphones_1"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R214",
+      "at": [
+        288.29,
+        139.7
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Headphones_1"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R215",
+      "at": [
+        311.15,
+        166.37
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Headphones_1"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C338",
+      "at": [
+        332.74,
+        166.37
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Headphones_1"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "R216",
+      "at": [
+        344.17,
+        175.26
+      ],
+      "fields": [
+        "Tolerance"
+      ],
+      "sheet": "Headphones_1"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C339",
+      "at": [
+        247.65,
+        133.35
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Headphones_1"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C340",
+      "at": [
+        321.31,
+        133.35
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Headphones_1"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C333",
+      "at": [
+        373.38,
+        127.0
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Headphones_1"
+    },
+    {
+      "code": "passive_rating_not_visible",
+      "ref": "C334",
+      "at": [
+        373.38,
+        152.4
+      ],
+      "fields": [
+        "Voltage",
+        "Dielectric"
+      ],
+      "sheet": "Headphones_1"
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "J103",
+      "fields": {
+        "R226": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "J104",
+      "fields": {
+        "R227": [
+          "Voltage"
+        ],
+        "R228": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U3",
+      "fields": {
+        "R259": [
+          "Voltage"
+        ],
+        "R260": [
+          "Voltage"
+        ],
+        "R261": [
+          "Voltage"
+        ],
+        "R262": [
+          "Voltage"
+        ],
+        "R263": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U240",
+      "fields": {
+        "R205": [
+          "Voltage"
+        ],
+        "R206": [
+          "Voltage"
+        ],
+        "R207": [
+          "Voltage"
+        ],
+        "R208": [
+          "Voltage"
+        ],
+        "R209": [
+          "Voltage"
+        ],
+        "R210": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U241",
+      "fields": {
+        "R211": [
+          "Voltage"
+        ],
+        "R212": [
+          "Voltage"
+        ],
+        "R213": [
+          "Voltage"
+        ],
+        "R214": [
+          "Voltage"
+        ],
+        "R215": [
+          "Voltage"
+        ],
+        "R216": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U242",
+      "fields": {
+        "R217": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U243",
+      "fields": {
+        "R221": [
+          "Voltage"
+        ],
+        "R225": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U4",
+      "fields": {
+        "R230": [
+          "Voltage"
+        ],
+        "R231": [
+          "Voltage"
+        ],
+        "R232": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U70",
+      "fields": {
+        "R275": [
+          "Voltage"
+        ],
+        "R276": [
+          "Voltage"
+        ],
+        "R277": [
+          "Voltage"
+        ],
+        "R278": [
+          "Voltage"
+        ],
+        "R279": [
+          "Voltage"
+        ],
+        "R280": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U74",
+      "fields": {
+        "R242": [
+          "Voltage"
+        ],
+        "R243": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U75",
+      "fields": {
+        "R237": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U60",
+      "fields": {
+        "R265": [
+          "Voltage"
+        ],
+        "R266": [
+          "Voltage"
+        ],
+        "R267": [
+          "Voltage"
+        ],
+        "R274": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U62",
+      "fields": {
+        "R268": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U63",
+      "fields": {
+        "R269": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U64",
+      "fields": {
+        "R270": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U65",
+      "fields": {
+        "R271": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U66",
+      "fields": {
+        "R272": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U67",
+      "fields": {
+        "R273": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U112",
+      "fields": {
+        "R1": [
+          "Voltage"
+        ],
+        "R2": [
+          "Voltage"
+        ],
+        "R3": [
+          "Voltage"
+        ],
+        "R4": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U113",
+      "fields": {
+        "R5": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U114",
+      "fields": {
+        "R6": [
+          "Voltage"
+        ],
+        "R7": [
+          "Voltage"
+        ],
+        "R8": [
+          "Voltage"
+        ],
+        "R9": [
+          "Voltage"
+        ],
+        "R10": [
+          "Voltage"
+        ],
+        "R11": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U115",
+      "fields": {
+        "R12": [
+          "Voltage"
+        ],
+        "R13": [
+          "Voltage"
+        ],
+        "R14": [
+          "Voltage"
+        ],
+        "R15": [
+          "Voltage"
+        ],
+        "R16": [
+          "Voltage"
+        ],
+        "R17": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U122",
+      "fields": {
+        "R18": [
+          "Voltage"
+        ],
+        "R19": [
+          "Voltage"
+        ],
+        "R20": [
+          "Voltage"
+        ],
+        "R21": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U123",
+      "fields": {
+        "R22": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U124",
+      "fields": {
+        "R23": [
+          "Voltage"
+        ],
+        "R24": [
+          "Voltage"
+        ],
+        "R25": [
+          "Voltage"
+        ],
+        "R26": [
+          "Voltage"
+        ],
+        "R27": [
+          "Voltage"
+        ],
+        "R28": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U125",
+      "fields": {
+        "R29": [
+          "Voltage"
+        ],
+        "R30": [
+          "Voltage"
+        ],
+        "R31": [
+          "Voltage"
+        ],
+        "R32": [
+          "Voltage"
+        ],
+        "R33": [
+          "Voltage"
+        ],
+        "R34": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U132",
+      "fields": {
+        "R35": [
+          "Voltage"
+        ],
+        "R36": [
+          "Voltage"
+        ],
+        "R37": [
+          "Voltage"
+        ],
+        "R38": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U133",
+      "fields": {
+        "R39": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U134",
+      "fields": {
+        "R40": [
+          "Voltage"
+        ],
+        "R41": [
+          "Voltage"
+        ],
+        "R42": [
+          "Voltage"
+        ],
+        "R43": [
+          "Voltage"
+        ],
+        "R44": [
+          "Voltage"
+        ],
+        "R45": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U135",
+      "fields": {
+        "R46": [
+          "Voltage"
+        ],
+        "R47": [
+          "Voltage"
+        ],
+        "R48": [
+          "Voltage"
+        ],
+        "R49": [
+          "Voltage"
+        ],
+        "R50": [
+          "Voltage"
+        ],
+        "R51": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U142",
+      "fields": {
+        "R52": [
+          "Voltage"
+        ],
+        "R53": [
+          "Voltage"
+        ],
+        "R54": [
+          "Voltage"
+        ],
+        "R55": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U143",
+      "fields": {
+        "R56": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U144",
+      "fields": {
+        "R57": [
+          "Voltage"
+        ],
+        "R58": [
+          "Voltage"
+        ],
+        "R59": [
+          "Voltage"
+        ],
+        "R60": [
+          "Voltage"
+        ],
+        "R61": [
+          "Voltage"
+        ],
+        "R62": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U145",
+      "fields": {
+        "R63": [
+          "Voltage"
+        ],
+        "R64": [
+          "Voltage"
+        ],
+        "R65": [
+          "Voltage"
+        ],
+        "R66": [
+          "Voltage"
+        ],
+        "R67": [
+          "Voltage"
+        ],
+        "R68": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U152",
+      "fields": {
+        "R69": [
+          "Voltage"
+        ],
+        "R70": [
+          "Voltage"
+        ],
+        "R71": [
+          "Voltage"
+        ],
+        "R72": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U153",
+      "fields": {
+        "R73": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U154",
+      "fields": {
+        "R74": [
+          "Voltage"
+        ],
+        "R75": [
+          "Voltage"
+        ],
+        "R76": [
+          "Voltage"
+        ],
+        "R77": [
+          "Voltage"
+        ],
+        "R78": [
+          "Voltage"
+        ],
+        "R79": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U155",
+      "fields": {
+        "R80": [
+          "Voltage"
+        ],
+        "R81": [
+          "Voltage"
+        ],
+        "R82": [
+          "Voltage"
+        ],
+        "R83": [
+          "Voltage"
+        ],
+        "R84": [
+          "Voltage"
+        ],
+        "R85": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U162",
+      "fields": {
+        "R86": [
+          "Voltage"
+        ],
+        "R87": [
+          "Voltage"
+        ],
+        "R88": [
+          "Voltage"
+        ],
+        "R89": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U163",
+      "fields": {
+        "R90": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U164",
+      "fields": {
+        "R91": [
+          "Voltage"
+        ],
+        "R92": [
+          "Voltage"
+        ],
+        "R93": [
+          "Voltage"
+        ],
+        "R94": [
+          "Voltage"
+        ],
+        "R95": [
+          "Voltage"
+        ],
+        "R96": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U165",
+      "fields": {
+        "R97": [
+          "Voltage"
+        ],
+        "R98": [
+          "Voltage"
+        ],
+        "R99": [
+          "Voltage"
+        ],
+        "R100": [
+          "Voltage"
+        ],
+        "R101": [
+          "Voltage"
+        ],
+        "R102": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U172",
+      "fields": {
+        "R103": [
+          "Voltage"
+        ],
+        "R104": [
+          "Voltage"
+        ],
+        "R105": [
+          "Voltage"
+        ],
+        "R106": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U173",
+      "fields": {
+        "R107": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U174",
+      "fields": {
+        "R108": [
+          "Voltage"
+        ],
+        "R109": [
+          "Voltage"
+        ],
+        "R110": [
+          "Voltage"
+        ],
+        "R111": [
+          "Voltage"
+        ],
+        "R112": [
+          "Voltage"
+        ],
+        "R113": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U175",
+      "fields": {
+        "R114": [
+          "Voltage"
+        ],
+        "R115": [
+          "Voltage"
+        ],
+        "R116": [
+          "Voltage"
+        ],
+        "R117": [
+          "Voltage"
+        ],
+        "R118": [
+          "Voltage"
+        ],
+        "R119": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U182",
+      "fields": {
+        "R120": [
+          "Voltage"
+        ],
+        "R121": [
+          "Voltage"
+        ],
+        "R122": [
+          "Voltage"
+        ],
+        "R123": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U183",
+      "fields": {
+        "R124": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U184",
+      "fields": {
+        "R125": [
+          "Voltage"
+        ],
+        "R126": [
+          "Voltage"
+        ],
+        "R127": [
+          "Voltage"
+        ],
+        "R128": [
+          "Voltage"
+        ],
+        "R129": [
+          "Voltage"
+        ],
+        "R130": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U185",
+      "fields": {
+        "R131": [
+          "Voltage"
+        ],
+        "R132": [
+          "Voltage"
+        ],
+        "R133": [
+          "Voltage"
+        ],
+        "R134": [
+          "Voltage"
+        ],
+        "R135": [
+          "Voltage"
+        ],
+        "R136": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U192",
+      "fields": {
+        "R137": [
+          "Voltage"
+        ],
+        "R138": [
+          "Voltage"
+        ],
+        "R139": [
+          "Voltage"
+        ],
+        "R140": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U193",
+      "fields": {
+        "R141": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U194",
+      "fields": {
+        "R142": [
+          "Voltage"
+        ],
+        "R143": [
+          "Voltage"
+        ],
+        "R144": [
+          "Voltage"
+        ],
+        "R145": [
+          "Voltage"
+        ],
+        "R146": [
+          "Voltage"
+        ],
+        "R147": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U195",
+      "fields": {
+        "R148": [
+          "Voltage"
+        ],
+        "R149": [
+          "Voltage"
+        ],
+        "R150": [
+          "Voltage"
+        ],
+        "R151": [
+          "Voltage"
+        ],
+        "R152": [
+          "Voltage"
+        ],
+        "R153": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U202",
+      "fields": {
+        "R154": [
+          "Voltage"
+        ],
+        "R155": [
+          "Voltage"
+        ],
+        "R156": [
+          "Voltage"
+        ],
+        "R157": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U203",
+      "fields": {
+        "R158": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U204",
+      "fields": {
+        "R159": [
+          "Voltage"
+        ],
+        "R160": [
+          "Voltage"
+        ],
+        "R161": [
+          "Voltage"
+        ],
+        "R162": [
+          "Voltage"
+        ],
+        "R163": [
+          "Voltage"
+        ],
+        "R164": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U205",
+      "fields": {
+        "R165": [
+          "Voltage"
+        ],
+        "R166": [
+          "Voltage"
+        ],
+        "R167": [
+          "Voltage"
+        ],
+        "R168": [
+          "Voltage"
+        ],
+        "R169": [
+          "Voltage"
+        ],
+        "R170": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U212",
+      "fields": {
+        "R171": [
+          "Voltage"
+        ],
+        "R172": [
+          "Voltage"
+        ],
+        "R173": [
+          "Voltage"
+        ],
+        "R174": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U213",
+      "fields": {
+        "R175": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U214",
+      "fields": {
+        "R176": [
+          "Voltage"
+        ],
+        "R177": [
+          "Voltage"
+        ],
+        "R178": [
+          "Voltage"
+        ],
+        "R179": [
+          "Voltage"
+        ],
+        "R180": [
+          "Voltage"
+        ],
+        "R181": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U215",
+      "fields": {
+        "R182": [
+          "Voltage"
+        ],
+        "R183": [
+          "Voltage"
+        ],
+        "R184": [
+          "Voltage"
+        ],
+        "R185": [
+          "Voltage"
+        ],
+        "R186": [
+          "Voltage"
+        ],
+        "R187": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U222",
+      "fields": {
+        "R188": [
+          "Voltage"
+        ],
+        "R189": [
+          "Voltage"
+        ],
+        "R190": [
+          "Voltage"
+        ],
+        "R191": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U223",
+      "fields": {
+        "R192": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U224",
+      "fields": {
+        "R193": [
+          "Voltage"
+        ],
+        "R194": [
+          "Voltage"
+        ],
+        "R195": [
+          "Voltage"
+        ],
+        "R196": [
+          "Voltage"
+        ],
+        "R197": [
+          "Voltage"
+        ],
+        "R198": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U225",
+      "fields": {
+        "R199": [
+          "Voltage"
+        ],
+        "R200": [
+          "Voltage"
+        ],
+        "R201": [
+          "Voltage"
+        ],
+        "R202": [
+          "Voltage"
+        ],
+        "R203": [
+          "Voltage"
+        ],
+        "R204": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "I2C_R258_R257",
+      "fields": {
+        "R257": [
+          "Voltage"
+        ],
+        "R258": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "Group_C345",
+      "fields": {
+        "R229": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "Group_C354",
+      "fields": {
+        "R238": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "Group_C384",
+      "fields": {
+        "R264": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "Group_C434",
+      "fields": {
+        "R281": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "Group_C439",
+      "fields": {
+        "R282": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "Group_C461",
+      "fields": {
+        "R283": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "Group_C466",
+      "fields": {
+        "R284": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "Group_R218",
+      "fields": {
+        "R218": [
+          "Voltage"
+        ],
+        "R219": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "Group_R220",
+      "fields": {
+        "R220": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "Group_R222",
+      "fields": {
+        "R222": [
+          "Voltage"
+        ],
+        "R223": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "Group_R224",
+      "fields": {
+        "R224": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "Group_R233",
+      "fields": {
+        "R233": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "Group_R234",
+      "fields": {
+        "R234": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "Group_R235",
+      "fields": {
+        "R235": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "Group_R236",
+      "fields": {
+        "R236": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "Group_R239",
+      "fields": {
+        "R239": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "Group_R240",
+      "fields": {
+        "R240": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "Group_R241",
+      "fields": {
+        "R241": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "Group_R244",
+      "fields": {
+        "R244": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "Group_R245",
+      "fields": {
+        "R245": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "Group_R246",
+      "fields": {
+        "R246": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "Group_R247",
+      "fields": {
+        "R247": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "Group_R248",
+      "fields": {
+        "R248": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "Group_R249",
+      "fields": {
+        "R249": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "Group_R250",
+      "fields": {
+        "R250": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "Group_R251",
+      "fields": {
+        "R251": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "Group_R252",
+      "fields": {
+        "R252": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "Group_R253",
+      "fields": {
+        "R253": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "Group_R254",
+      "fields": {
+        "R254": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "Group_R255",
+      "fields": {
+        "R255": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "Group_R256",
+      "fields": {
+        "R256": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "Group_R285",
+      "fields": {
+        "R285": [
+          "Voltage"
+        ]
+      }
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "Group_R286",
+      "fields": {
+        "R286": [
+          "Voltage"
+        ]
+      }
+    }
+  ],
+  "bypass": [
+    {
+      "capacitor": "C418",
+      "value": "4.7u",
+      "supply": "3V3_A",
+      "proposed_pin": "U30.5"
+    },
+    {
+      "capacitor": "C419",
+      "value": "10n",
+      "supply": "3V3_A",
+      "proposed_pin": "U30.5"
+    },
+    {
+      "capacitor": "C420",
+      "value": "4.7u",
+      "supply": "3V3_A",
+      "proposed_pin": "U30.9"
+    },
+    {
+      "capacitor": "C421",
+      "value": "10n",
+      "supply": "3V3_A",
+      "proposed_pin": "U30.9"
+    },
+    {
+      "capacitor": "C422",
+      "value": "100n",
+      "supply": "1V8",
+      "proposed_pin": "U30.31"
+    },
+    {
+      "capacitor": "C425",
+      "value": "4.7u",
+      "supply": "3V3_A",
+      "proposed_pin": "U32.2"
+    },
+    {
+      "capacitor": "C426",
+      "value": "10n",
+      "supply": "3V3_A",
+      "proposed_pin": "U32.2"
+    },
+    {
+      "capacitor": "C427",
+      "value": "4.7u",
+      "supply": "3V3_A",
+      "proposed_pin": "U32.38"
+    },
+    {
+      "capacitor": "C428",
+      "value": "10n",
+      "supply": "3V3_A",
+      "proposed_pin": "U32.38"
+    },
+    {
+      "capacitor": "C429",
+      "value": "100n",
+      "supply": "1V8",
+      "proposed_pin": "U32.11"
+    },
+    {
+      "capacitor": "C443",
+      "value": "22u",
+      "supply": "3V3_A",
+      "proposed_pin": "U32.2"
+    },
+    {
+      "capacitor": "C444",
+      "value": "22u",
+      "supply": "3V3_A",
+      "proposed_pin": "U32.38"
+    },
+    {
+      "capacitor": "C445",
+      "value": "4.7u",
+      "supply": "3V3_A",
+      "proposed_pin": "U31.5"
+    },
+    {
+      "capacitor": "C446",
+      "value": "10n",
+      "supply": "3V3_A",
+      "proposed_pin": "U31.5"
+    },
+    {
+      "capacitor": "C447",
+      "value": "4.7u",
+      "supply": "3V3_A",
+      "proposed_pin": "U31.9"
+    },
+    {
+      "capacitor": "C448",
+      "value": "10n",
+      "supply": "3V3_A",
+      "proposed_pin": "U31.9"
+    },
+    {
+      "capacitor": "C449",
+      "value": "100n",
+      "supply": "1V8",
+      "proposed_pin": "U31.31"
+    },
+    {
+      "capacitor": "C452",
+      "value": "4.7u",
+      "supply": "3V3_A",
+      "proposed_pin": "U33.2"
+    },
+    {
+      "capacitor": "C453",
+      "value": "10n",
+      "supply": "3V3_A",
+      "proposed_pin": "U33.2"
+    },
+    {
+      "capacitor": "C454",
+      "value": "4.7u",
+      "supply": "3V3_A",
+      "proposed_pin": "U33.38"
+    },
+    {
+      "capacitor": "C455",
+      "value": "10n",
+      "supply": "3V3_A",
+      "proposed_pin": "U33.38"
+    },
+    {
+      "capacitor": "C456",
+      "value": "100n",
+      "supply": "1V8",
+      "proposed_pin": "U33.11"
+    },
+    {
+      "capacitor": "C470",
+      "value": "22u",
+      "supply": "3V3_A",
+      "proposed_pin": "U33.2"
+    },
+    {
+      "capacitor": "C471",
+      "value": "22u",
+      "supply": "3V3_A",
+      "proposed_pin": "U33.38"
+    },
+    {
+      "capacitor": "C475",
+      "value": "1u",
+      "supply": "1V0_PHY",
+      "proposed_pin": "U20.6"
+    },
+    {
+      "capacitor": "C476",
+      "value": "100n",
+      "supply": "1V0_PHY",
+      "proposed_pin": "U20.6"
+    },
+    {
+      "capacitor": "C477",
+      "value": "1u",
+      "supply": "1V0_PHY",
+      "proposed_pin": "U20.24"
+    },
+    {
+      "capacitor": "C478",
+      "value": "100n",
+      "supply": "1V0_PHY",
+      "proposed_pin": "U20.24"
+    },
+    {
+      "capacitor": "C479",
+      "value": "1u",
+      "supply": "1V0_PHY",
+      "proposed_pin": "U20.31"
+    },
+    {
+      "capacitor": "C480",
+      "value": "100n",
+      "supply": "1V0_PHY",
+      "proposed_pin": "U20.31"
+    },
+    {
+      "capacitor": "C481",
+      "value": "1u",
+      "supply": "1V0_PHY",
+      "proposed_pin": "U20.42"
+    },
+    {
+      "capacitor": "C482",
+      "value": "100n",
+      "supply": "1V0_PHY",
+      "proposed_pin": "U20.42"
+    },
+    {
+      "capacitor": "C483",
+      "value": "1u",
+      "supply": "2V5",
+      "proposed_pin": "U20.3"
+    },
+    {
+      "capacitor": "C484",
+      "value": "100n",
+      "supply": "2V5",
+      "proposed_pin": "U20.3"
+    },
+    {
+      "capacitor": "C485",
+      "value": "1u",
+      "supply": "2V5",
+      "proposed_pin": "U20.9"
+    },
+    {
+      "capacitor": "C486",
+      "value": "100n",
+      "supply": "2V5",
+      "proposed_pin": "U20.9"
+    },
+    {
+      "capacitor": "C487",
+      "value": "1u",
+      "supply": "1V8",
+      "proposed_pin": "U20.19"
+    },
+    {
+      "capacitor": "C488",
+      "value": "100n",
+      "supply": "1V8",
+      "proposed_pin": "U20.19"
+    },
+    {
+      "capacitor": "C489",
+      "value": "1u",
+      "supply": "1V8",
+      "proposed_pin": "U20.30"
+    },
+    {
+      "capacitor": "C490",
+      "value": "100n",
+      "supply": "1V8",
+      "proposed_pin": "U20.30"
+    },
+    {
+      "capacitor": "C491",
+      "value": "1u",
+      "supply": "1V8",
+      "proposed_pin": "U20.41"
+    },
+    {
+      "capacitor": "C492",
+      "value": "100n",
+      "supply": "1V8",
+      "proposed_pin": "U20.41"
+    },
+    {
+      "capacitor": "C493",
+      "value": "1u",
+      "supply": "1V0_PHY",
+      "proposed_pin": "U21.6"
+    },
+    {
+      "capacitor": "C494",
+      "value": "100n",
+      "supply": "1V0_PHY",
+      "proposed_pin": "U21.6"
+    },
+    {
+      "capacitor": "C495",
+      "value": "1u",
+      "supply": "1V0_PHY",
+      "proposed_pin": "U21.24"
+    },
+    {
+      "capacitor": "C496",
+      "value": "100n",
+      "supply": "1V0_PHY",
+      "proposed_pin": "U21.24"
+    },
+    {
+      "capacitor": "C497",
+      "value": "1u",
+      "supply": "1V0_PHY",
+      "proposed_pin": "U21.31"
+    },
+    {
+      "capacitor": "C498",
+      "value": "100n",
+      "supply": "1V0_PHY",
+      "proposed_pin": "U21.31"
+    },
+    {
+      "capacitor": "C499",
+      "value": "1u",
+      "supply": "1V0_PHY",
+      "proposed_pin": "U21.42"
+    },
+    {
+      "capacitor": "C500",
+      "value": "100n",
+      "supply": "1V0_PHY",
+      "proposed_pin": "U21.42"
+    },
+    {
+      "capacitor": "C501",
+      "value": "1u",
+      "supply": "2V5",
+      "proposed_pin": "U21.3"
+    },
+    {
+      "capacitor": "C502",
+      "value": "100n",
+      "supply": "2V5",
+      "proposed_pin": "U21.3"
+    },
+    {
+      "capacitor": "C503",
+      "value": "1u",
+      "supply": "2V5",
+      "proposed_pin": "U21.9"
+    },
+    {
+      "capacitor": "C504",
+      "value": "100n",
+      "supply": "2V5",
+      "proposed_pin": "U21.9"
+    },
+    {
+      "capacitor": "C505",
+      "value": "1u",
+      "supply": "1V8",
+      "proposed_pin": "U21.19"
+    },
+    {
+      "capacitor": "C506",
+      "value": "100n",
+      "supply": "1V8",
+      "proposed_pin": "U21.19"
+    },
+    {
+      "capacitor": "C507",
+      "value": "1u",
+      "supply": "1V8",
+      "proposed_pin": "U21.30"
+    },
+    {
+      "capacitor": "C508",
+      "value": "100n",
+      "supply": "1V8",
+      "proposed_pin": "U21.30"
+    },
+    {
+      "capacitor": "C509",
+      "value": "1u",
+      "supply": "1V8",
+      "proposed_pin": "U21.41"
+    },
+    {
+      "capacitor": "C510",
+      "value": "100n",
+      "supply": "1V8",
+      "proposed_pin": "U21.41"
+    },
+    {
+      "capacitor": "C511",
+      "value": "1u",
+      "supply": "1V0_PHY",
+      "proposed_pin": "U22.6"
+    },
+    {
+      "capacitor": "C512",
+      "value": "100n",
+      "supply": "1V0_PHY",
+      "proposed_pin": "U22.6"
+    },
+    {
+      "capacitor": "C513",
+      "value": "1u",
+      "supply": "1V0_PHY",
+      "proposed_pin": "U22.24"
+    },
+    {
+      "capacitor": "C514",
+      "value": "100n",
+      "supply": "1V0_PHY",
+      "proposed_pin": "U22.24"
+    },
+    {
+      "capacitor": "C515",
+      "value": "1u",
+      "supply": "1V0_PHY",
+      "proposed_pin": "U22.31"
+    },
+    {
+      "capacitor": "C516",
+      "value": "100n",
+      "supply": "1V0_PHY",
+      "proposed_pin": "U22.31"
+    },
+    {
+      "capacitor": "C517",
+      "value": "1u",
+      "supply": "1V0_PHY",
+      "proposed_pin": "U22.42"
+    },
+    {
+      "capacitor": "C518",
+      "value": "100n",
+      "supply": "1V0_PHY",
+      "proposed_pin": "U22.42"
+    },
+    {
+      "capacitor": "C519",
+      "value": "1u",
+      "supply": "2V5",
+      "proposed_pin": "U22.3"
+    },
+    {
+      "capacitor": "C520",
+      "value": "100n",
+      "supply": "2V5",
+      "proposed_pin": "U22.3"
+    },
+    {
+      "capacitor": "C521",
+      "value": "1u",
+      "supply": "2V5",
+      "proposed_pin": "U22.9"
+    },
+    {
+      "capacitor": "C522",
+      "value": "100n",
+      "supply": "2V5",
+      "proposed_pin": "U22.9"
+    },
+    {
+      "capacitor": "C523",
+      "value": "1u",
+      "supply": "1V8",
+      "proposed_pin": "U22.19"
+    },
+    {
+      "capacitor": "C524",
+      "value": "100n",
+      "supply": "1V8",
+      "proposed_pin": "U22.19"
+    },
+    {
+      "capacitor": "C525",
+      "value": "1u",
+      "supply": "1V8",
+      "proposed_pin": "U22.30"
+    },
+    {
+      "capacitor": "C526",
+      "value": "100n",
+      "supply": "1V8",
+      "proposed_pin": "U22.30"
+    },
+    {
+      "capacitor": "C527",
+      "value": "1u",
+      "supply": "1V8",
+      "proposed_pin": "U22.41"
+    },
+    {
+      "capacitor": "C528",
+      "value": "100n",
+      "supply": "1V8",
+      "proposed_pin": "U22.41"
+    },
+    {
+      "capacitor": "C529",
+      "value": "100n",
+      "supply": "3V3",
+      "proposed_pin": "U2.D9"
+    },
+    {
+      "capacitor": "C530",
+      "value": "100n",
+      "supply": "3V3",
+      "proposed_pin": "U2.F7"
+    },
+    {
+      "capacitor": "C531",
+      "value": "100n",
+      "supply": "3V3",
+      "proposed_pin": "U2.F8"
+    },
+    {
+      "capacitor": "C532",
+      "value": "100n",
+      "supply": "3V3",
+      "proposed_pin": "U2.F9"
+    },
+    {
+      "capacitor": "C533",
+      "value": "100n",
+      "supply": "3V3",
+      "proposed_pin": "U2.F10"
+    },
+    {
+      "capacitor": "C534",
+      "value": "100n",
+      "supply": "3V3",
+      "proposed_pin": "U2.G6"
+    },
+    {
+      "capacitor": "C535",
+      "value": "100n",
+      "supply": "3V3",
+      "proposed_pin": "U2.G7"
+    },
+    {
+      "capacitor": "C536",
+      "value": "100n",
+      "supply": "3V3",
+      "proposed_pin": "U2.G9"
+    },
+    {
+      "capacitor": "C537",
+      "value": "100n",
+      "supply": "3V3",
+      "proposed_pin": "U2.H1"
+    },
+    {
+      "capacitor": "C538",
+      "value": "100n",
+      "supply": "3V3",
+      "proposed_pin": "U2.H6"
+    },
+    {
+      "capacitor": "C539",
+      "value": "100n",
+      "supply": "3V3",
+      "proposed_pin": "U2.H10"
+    },
+    {
+      "capacitor": "C540",
+      "value": "100n",
+      "supply": "3V3",
+      "proposed_pin": "U2.H12"
+    },
+    {
+      "capacitor": "C541",
+      "value": "100n",
+      "supply": "3V3",
+      "proposed_pin": "U2.J7"
+    },
+    {
+      "capacitor": "C542",
+      "value": "100n",
+      "supply": "3V3",
+      "proposed_pin": "U2.J9"
+    },
+    {
+      "capacitor": "C543",
+      "value": "100n",
+      "supply": "3V3",
+      "proposed_pin": "U2.J11"
+    },
+    {
+      "capacitor": "C544",
+      "value": "100n",
+      "supply": "3V3",
+      "proposed_pin": "U2.K6"
+    },
+    {
+      "capacitor": "C545",
+      "value": "100n",
+      "supply": "3V3",
+      "proposed_pin": "U2.K8"
+    },
+    {
+      "capacitor": "C546",
+      "value": "100n",
+      "supply": "3V3",
+      "proposed_pin": "U2.K10"
+    },
+    {
+      "capacitor": "C547",
+      "value": "100n",
+      "supply": "3V3",
+      "proposed_pin": "U2.K12"
+    },
+    {
+      "capacitor": "C548",
+      "value": "4.7u",
+      "supply": "3V3",
+      "proposed_pin": "U2.D9"
+    },
+    {
+      "capacitor": "C549",
+      "value": "1u",
+      "supply": "3V3",
+      "proposed_pin": "U2.D9"
+    },
+    {
+      "capacitor": "C550",
+      "value": "1u",
+      "supply": "3V3",
+      "proposed_pin": "U2.D9"
+    },
+    {
+      "capacitor": "C551",
+      "value": "100n",
+      "supply": "3V3_A",
+      "proposed_pin": "U2.J6"
+    },
+    {
+      "capacitor": "C552",
+      "value": "100n",
+      "supply": "3V3_A",
+      "proposed_pin": "U2.K5"
+    },
+    {
+      "capacitor": "C553",
+      "value": "4.7u",
+      "supply": "3V3_A",
+      "proposed_pin": "U2.J6"
+    },
+    {
+      "capacitor": "C554",
+      "value": "1u",
+      "supply": "3V3_A",
+      "proposed_pin": "U2.J6"
+    },
+    {
+      "capacitor": "C555",
+      "value": "1u",
+      "supply": "3V3_A",
+      "proposed_pin": "U2.J6"
+    },
+    {
+      "capacitor": "C556",
+      "value": "100n",
+      "supply": "1V8",
+      "proposed_pin": "U1.H12"
+    },
+    {
+      "capacitor": "C557",
+      "value": "100n",
+      "supply": "1V8",
+      "proposed_pin": "U1.K10"
+    },
+    {
+      "capacitor": "C558",
+      "value": "100n",
+      "supply": "1V8",
+      "proposed_pin": "U1.K12"
+    },
+    {
+      "capacitor": "C559",
+      "value": "100n",
+      "supply": "1V8",
+      "proposed_pin": "U1.M12"
+    },
+    {
+      "capacitor": "C560",
+      "value": "100n",
+      "supply": "1V8",
+      "proposed_pin": "U1.P12"
+    },
+    {
+      "capacitor": "C561",
+      "value": "100n",
+      "supply": "1V8",
+      "proposed_pin": "U1.R11"
+    },
+    {
+      "capacitor": "C562",
+      "value": "100n",
+      "supply": "1V8",
+      "proposed_pin": "U1.A17"
+    },
+    {
+      "capacitor": "C563",
+      "value": "100n",
+      "supply": "1V8",
+      "proposed_pin": "U1.D18"
+    },
+    {
+      "capacitor": "C564",
+      "value": "100n",
+      "supply": "1V8",
+      "proposed_pin": "U1.J3"
+    },
+    {
+      "capacitor": "C565",
+      "value": "100n",
+      "supply": "1V8",
+      "proposed_pin": "U1.P18"
+    },
+    {
+      "capacitor": "C566",
+      "value": "4.7u",
+      "supply": "1V8",
+      "proposed_pin": "U1.H12"
+    },
+    {
+      "capacitor": "C567",
+      "value": "1u",
+      "supply": "1V8",
+      "proposed_pin": "U1.H12"
+    },
+    {
+      "capacitor": "C568",
+      "value": "1u",
+      "supply": "1V8",
+      "proposed_pin": "U1.H12"
+    },
+    {
+      "capacitor": "C569",
+      "value": "100n",
+      "supply": "1V0",
+      "proposed_pin": "U1.H8"
+    },
+    {
+      "capacitor": "C570",
+      "value": "100n",
+      "supply": "1V0",
+      "proposed_pin": "U1.H10"
+    },
+    {
+      "capacitor": "C571",
+      "value": "100n",
+      "supply": "1V0",
+      "proposed_pin": "U1.J7"
+    },
+    {
+      "capacitor": "C572",
+      "value": "100n",
+      "supply": "1V0",
+      "proposed_pin": "U1.J9"
+    },
+    {
+      "capacitor": "C573",
+      "value": "100n",
+      "supply": "1V0",
+      "proposed_pin": "U1.K8"
+    },
+    {
+      "capacitor": "C574",
+      "value": "100n",
+      "supply": "1V0",
+      "proposed_pin": "U1.L7"
+    },
+    {
+      "capacitor": "C575",
+      "value": "100n",
+      "supply": "1V0",
+      "proposed_pin": "U1.M8"
+    },
+    {
+      "capacitor": "C576",
+      "value": "100n",
+      "supply": "1V0",
+      "proposed_pin": "U1.N7"
+    },
+    {
+      "capacitor": "C577",
+      "value": "100n",
+      "supply": "1V0",
+      "proposed_pin": "U1.P8"
+    },
+    {
+      "capacitor": "C578",
+      "value": "100n",
+      "supply": "1V0",
+      "proposed_pin": "U1.P10"
+    },
+    {
+      "capacitor": "C579",
+      "value": "100n",
+      "supply": "1V0",
+      "proposed_pin": "U1.R7"
+    },
+    {
+      "capacitor": "C580",
+      "value": "100n",
+      "supply": "1V0",
+      "proposed_pin": "U1.R9"
+    },
+    {
+      "capacitor": "C581",
+      "value": "100n",
+      "supply": "1V0",
+      "proposed_pin": "U1.T8"
+    },
+    {
+      "capacitor": "C582",
+      "value": "100n",
+      "supply": "1V0",
+      "proposed_pin": "U1.T10"
+    },
+    {
+      "capacitor": "C583",
+      "value": "4.7u",
+      "supply": "1V0",
+      "proposed_pin": "U1.H8"
+    },
+    {
+      "capacitor": "C584",
+      "value": "1u",
+      "supply": "1V0",
+      "proposed_pin": "U1.H8"
+    },
+    {
+      "capacitor": "C585",
+      "value": "1u",
+      "supply": "1V0",
+      "proposed_pin": "U1.H8"
+    }
+  ],
+  "related_sheets": [
+    {
+      "id": "Headphones_1",
+      "paper": "A3",
+      "directLinks": [],
+      "labelLinks": [
+        "DAC1_MID"
+      ]
+    },
+    {
+      "id": "Capture1",
+      "paper": "A3",
+      "directLinks": [
+        "ADC1_FP1"
+      ],
+      "labelLinks": [
+        "ADC1_FP2",
+        "ADC1_LDOA",
+        "ADC1_LDOD",
+        "ADC1_MID1",
+        "ADC1_MID2"
+      ]
+    },
+    {
+      "id": "Playback1",
+      "paper": "A3",
+      "directLinks": [
+        "DAC1_LDOA"
+      ],
+      "labelLinks": [
+        "DAC1_LDOD",
+        "DAC1_MID"
+      ]
+    },
+    {
+      "id": "Link_A_Detail",
+      "paper": "A3",
+      "directLinks": [
+        "LA_25M"
+      ],
+      "labelLinks": [
+        "LA_BIAS",
+        "LA_INT_N",
+        "LA_LINE_AN",
+        "LA_LINE_AP",
+        "LA_LINE_BN",
+        "LA_LINE_BP",
+        "LA_LINE_CN",
+        "LA_LINE_CP",
+        "LA_LINE_DN",
+        "LA_LINE_DP",
+        "LA_MDIO"
+      ]
+    },
+    {
+      "id": "Link_B_Detail",
+      "paper": "A3",
+      "directLinks": [
+        "LB_25M"
+      ],
+      "labelLinks": [
+        "LB_BIAS",
+        "LB_INT_N",
+        "LB_LINE_AN",
+        "LB_LINE_AP",
+        "LB_LINE_BN",
+        "LB_LINE_BP",
+        "LB_LINE_CN",
+        "LB_LINE_CP",
+        "LB_LINE_DN",
+        "LB_LINE_DP",
+        "LB_MDIO"
+      ]
+    }
+  ]
+}

@@ -4,7 +4,7 @@
   "groups": [
     {
       "id": "493d650d8d15",
-      "name": "NETWORK",
+      "name": "NETWORK / etherCON",
       "blocks": [
         "J1"
       ],
@@ -15,7 +15,7 @@
         "J1"
       ],
       "circuitSheets": [
-        "J1"
+        "BETTY-NET"
       ],
       "interfaces": {
         "NET_G": [
@@ -49,15 +49,14 @@
       "pcbNotes": [
         {
           "kind": "pcb",
-          "text": "J1  /  Check G contact and flange. No assumed chassis bond.  /  see C1 mechanical schedule",
+          "text": "J1  /  Check flange bond.",
           "references": [
             "J1"
           ],
           "evidence": {
-            "kind": "pcb",
             "ref": "J1",
-            "text": "Check G contact and flange. No assumed chassis bond.",
-            "source": "C1 mechanical schedule",
+            "kind": "pcb",
+            "text": "Check flange bond.",
             "missing": [],
             "status": "specified"
           },
@@ -69,7 +68,7 @@
     },
     {
       "id": "454763061e4b",
-      "name": "W05 / 9 contacts",
+      "name": "W05 / MAIN J105",
       "blocks": [
         "J2"
       ],
@@ -80,7 +79,7 @@
         "J2"
       ],
       "circuitSheets": [
-        "J2"
+        "BETTY-NET"
       ],
       "interfaces": {
         "NET_G": [
@@ -114,15 +113,14 @@
       "pcbNotes": [
         {
           "kind": "pcb",
-          "text": "J2  /  W05  Lift vertically before sliding out the front assembly.  /  see C1 mechanical schedule",
+          "text": "J2  /  Preserve all four pairs.",
           "references": [
             "J2"
           ],
           "evidence": {
-            "kind": "pcb",
             "ref": "J2",
-            "text": "W05  Lift vertically before sliding out the front assembly.",
-            "source": "C1 mechanical schedule",
+            "kind": "pcb",
+            "text": "Preserve all four pairs.",
             "missing": [],
             "status": "specified"
           },
@@ -140,5 +138,5 @@
   "moduleUnits": [],
   "parallelInterfaces": [],
   "matchingInventories": [],
-  "pageDecision": "An overview and 2 circuit sheets hold 2 parts. With an A3 limit, a 1.27 mm label is about 6.53 px at the smallest whole-page view on a 1920 x 1080 display. The best single sheet had 5 label fallbacks and 0 print conflicts. 9 signals cross sheet boundaries. The selected drawing has 0 label fallbacks, 0 print conflicts and 0 wire crossings."
+  "pageDecision": "One A4 sheet holds 2 parts. With an A4 limit, a 1.27 mm label is about 6.53 px at the smallest whole-page view on a 1920 x 1080 display. The requested sheet structure takes priority. The compact drawing passed layout and connectivity checks, so the search stopped early. The selected drawing has 0 label fallbacks, 0 print conflicts and 0 wire crossings."
 }

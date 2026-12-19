@@ -1,5 +1,5 @@
 {
-  "status": "review",
+  "status": "verified",
   "root": "BETTY-NET.kicad_sch",
   "project": "BETTY-NET.kicad_pro",
   "components": 2,
@@ -7,18 +7,7 @@
   "nativeConnectivity": "pass",
   "structure": {
     "status": "pass",
-    "overview": {
-      "file": "BETTY-NET.kicad_sch",
-      "depth": 0,
-      "pins": 18,
-      "visiblePins": 18,
-      "noConnects": 0,
-      "illustratedPins": 0,
-      "linkedCards": 2,
-      "children": 2,
-      "busSegments": 1,
-      "wireSegments": 18
-    },
+    "overview": null,
     "issues": {}
   },
   "buildWarnings": [],
@@ -37,34 +26,29 @@
     "report": "erc.json"
   },
   "scope": "Schematic pin numbers are intended pad identifiers. Physical pads are unverified.",
-  "missingFacts": {
-    "J1": [
-      "Footprint"
-    ]
-  },
+  "missingFacts": {},
   "excludedFromOrder": {},
   "bomLines": 2,
   "orderQuantity": 2,
   "unassigned": [],
   "withoutTerminals": [],
   "sources": {
-    "BETTY-NET.kicad_sch": "ff64131708142f77cdb8a9e1eae3922741178a0dc9a2a88ec1ffd1adf26ebd5f",
-    "J2.kicad_sch": "33248aec40150942453e1382f37819126cbef79ec8323282cff7fe7235de1bde",
-    "J1.kicad_sch": "e1c94279529b5461a574ad541d710a68a1bcd88085a7742635091204f678e153",
-    "BETTY-NET.kicad_pro": "b3a2caee123664cec6b3fc042fa9c3728752df91cf68611016305e0944e6a3b1",
-    "report.json": "1ed998fa0da625d1225ed9080c8f5c2d41f8a88d2bdc51351f0af55d36be4a5c",
-    "netlist.xml": "d4de792070e19e099b83d8afd1b63b53001edfff3657e5e6b3bc16caabf684dd",
+    "BETTY-NET.kicad_sch": "bb662bb46cf1259974eb7025b7ceb185a62cec5ec78ba3ff9943e88423ec06c8",
+    "BETTY-NET.kicad_pro": "c359e794ee025bd3997389f41498dd1760a72693a6fb8cb5e66ba4b95fbbbbbb",
+    "report.json": "46da37a7732d015b5a8e524cc67135aeb68fbbe6030aa8a8e7dff98850b6720b",
+    "netlist.xml": "b3f893ae4d267765f94a02b5e4c70f2d93409253d652fc0a5a8e06f1529c5c66",
+    "fp-lib-table": "96cf1d000f49609c26ba3880817da254ad381b6aad9ab15d30bb6dfcb34431fe",
     "sym-lib-table": "c725670a01fc2c30d6af91f8957094d72d960ef878ff51fb80ea0e1e95c2a6a0",
-    "libraries/01-Studio_Connector.kicad_sym": "f5a6b32a39b22384904a65d8cc781b1d5a2d87d9c9d2a61aa5f0d2c99472cf9b",
-    "designerNotes": "c214f741f3e59aa2d2803ee670eded345a2634cab655ebffd9c6e0a7971a48ab"
+    "libraries/01-Studio_Connector.kicad_sym": "64b06faf136975677f4c07176c61a4f050adea315ddd9329f5bc385f15d01af0",
+    "designerNotes": "4706549172f344668829c6ad28dbd342ad2dc7f81da917e97ec30d0221987a0c"
   },
   "artifacts": {
-    "BETTY-NET.pdf": "6107d573e06e53c5c77fa60d9c7409641bf2e68f1f4c87afb46532174d7ebdcc",
-    "bom.csv": "16fe4a705601aa525b4edd388d3bb70de0d95ba27e6cea5da97fc737219288d6",
-    "erc.json": "920d28a96bf6da89696ee9dbe1d5c67ecd27eac63d2910d6876879571331f8e3",
-    "notes.md": "8dfba1185df67e303e3b9caad7827568f938b5b172cce01a5fd5e3b1e0b78243",
-    "placement.json": "f08a2614fc870dc5476f1d2f28ddf72f91aa604438d8cfeccf8a0faf4130499e",
-    "terminals.csv": "a32c45a2184a3526fe62e220b07be7115c29b020e8a9b03f7fc55a06dd0db14b"
+    "BETTY-NET.pdf": "37c49355974dc8995f2ec5e0c9ab9ccec3da2736f4e88dbdc5e63299652617ad",
+    "bom.csv": "b8eb28bfd3aae528eb3fd3dadd0c29a47d3d61fdf77d96d277bfc39d2128a0fb",
+    "erc.json": "73ec0f94e731acd40de3d139a1a7d8cce4cacd84f5f229f6ef75ae6f7efba983",
+    "notes.md": "12f7392ad900d1ed9779a811af5ed73dedbafabc64143a7c7299b07de48f97a1",
+    "placement.json": "bde57b4532b9d7d357606361a9e7bafb21ad6b64c500d1ff6100601a3a2cb103",
+    "terminals.csv": "83fbbffb482675f35a65be00e6bfd0d0401314af7e2cfaaefb2f10fdb969bb9e"
   },
   "publication": {
     "status": "verified",
@@ -75,12 +59,12 @@
     "manifest": "review-manifest.json",
     "report": "publication-report.json",
     "sourcePDF": "../handoff/BETTY-NET.pdf",
-    "pages": 5,
-    "views": 3,
+    "pages": 4,
+    "views": 2,
     "components": 2,
     "warnings": 0,
-    "links": 39,
-    "seconds": 0.466
+    "links": 34,
+    "seconds": 0.408
   },
   "engineeringReview": "../review/detail-views.pdf"
 }

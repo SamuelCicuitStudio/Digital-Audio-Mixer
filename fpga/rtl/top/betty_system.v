@@ -95,7 +95,16 @@ module betty_system(
     end endgenerate
     // Previous completed frame is enqueued at a fixed tick, independent of
     // the number of jobs in the current scene.
-    wire [383:0] dac_word=audio_ready && !mute && !flex_fault ? {48'b0,outputs[335:288],drive} : 0;
+`ifdef BETTY_AUX_PREVIEW
+    // Simulation-only output study. No new physical pins or analog permissions.
+    wire [287:0] flex_playback;
+    wire [31:0] aux_status;
+    aux_listen monitor(clk,rst,tick,wr,addr,data,started,mute || flex_fault,
+        inputs,changed,input_hold,drive,flex_playback,aux_status);
+`else
+    wire [287:0] flex_playback=drive;
+`endif
+    wire [383:0] dac_word=audio_ready && !mute && !flex_fault ? {48'b0,outputs[335:288],flex_playback} : 0;
     audio_bridge converters(.clk(clk),.rst(rst),.bclk(adc_clk),.fs(adc_fs),
         .attached(1'b1),.linked(1'b0),.master(1'b1),.sd_in(adc_in),.sd_out(dac_out),
         .tick(tick),.tx_we(tick),.tx(dac_word),.rx(analog),.valid(adc_valid),
@@ -212,6 +221,9 @@ module betty_system(
             1,3: status<=mix_status;
             2: status<=group_status;
             10: status<=guard_status;
+`ifdef BETTY_AUX_PREVIEW
+            11: status<=aux_status;
+`endif
             default: status<=local_status;
         endcase
     end

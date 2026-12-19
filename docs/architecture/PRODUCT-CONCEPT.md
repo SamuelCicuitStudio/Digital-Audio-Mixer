@@ -8,7 +8,7 @@
 
 ## One box in two setups
 
-Use the same lightweight chassis on a table or secure it to a rack tray. The front is the patch side. The two rear LINK ports and power inlet stay accessible for installed cabling.
+Use the same lightweight chassis on a table or secure it to a rack tray. The front is the patch side. The two rear LINK ports and power connectors stay accessible for installed cabling.
 
 ### Front panel
 
@@ -62,7 +62,7 @@ There is no display or panel meter. The browser should show unit identity, role,
 
 ### Rear panel
 
-![LINK A and B with switched IEC inlet](visuals/03-rear.svg)
+![LINK A and B with IEC, local power rocker and rack AC IN and OUT](visuals/03-rear.svg)
 
 Connect LINK B to the next unit’s LINK A. Leave the two ends open. These two RJ45s are dedicated to intermodule audio and timing. Keep them separate from the computer LAN. Every module gets its own power lead. The [chain guide](LINKED-MIXERS.md) covers master placement and disconnections.
 
@@ -72,7 +72,11 @@ The single WI-FI connection serves mixer control. Test the hotspot on both inten
 
 ### Where the power goes
 
-Each mixer uses its own switched AC supply. Budget the analog stages, P48, converter rails, FPGA, management controller, clocking, three wired interfaces, Wi-Fi, local USB interface, PHONES, cooling and possible USB charge load together. The internal 24 V rail and 45 W supply are [sizing examples](../research/POWER.md).
+Use the lower IEC inlet for a standard PC power cord or the upper TRUE1 pair for rack power. Choose only one feed. The rocker controls this mixer in either mode. AC OUT may remain live. Each linked mixer requires its own internal supply. The [rear-panel study](../research/POWER.md#can-several-mixers-share-one-ac-feed) proposes one incoming lead to the top or bottom mixer and a dedicated AC OUT to the next AC IN. The permitted chain length remains open. A single BETTY targets one-cable playback and capture from a PC with sufficient USB-C power output. The current circuit still needs the separate DC feed. [Explore the proposed operating modes](power-modes.html). Budget the analog stages, P48, converter rails, FPGA, management controller, clocking, three wired interfaces, Wi-Fi, local USB interface, PHONES, cooling and possible USB charge load together. The internal 24 V rail and illustrative 45 W load budget are [sizing examples](../research/POWER.md).
+
+### Phone charging only
+
+Use local AC and choose charging without USB audio. After a valid attachment, offer the approved 5 V output. A phone and PC cannot use the same socket at the same time. The current power controller lacks both power paths.
 
 ### Recording while charging
 
@@ -95,6 +99,8 @@ The [238 × 80 × 140 mm enclosure](../decisions/ADR-008.md) includes the presse
 ![Main L/R at PHONES, AUX to the band and Main to the PA](visuals/17-listening.svg)
 
 Listen to Main L/R through the engineer’s wired PHONES output. Feed the band with balanced AUX sends into powered wedges or wired in-ear amplifiers. Wi-Fi changes the mix and displays meters. Audio to a computer travels over a cable.
+
+The proposed [mono headphone mode](CONTROL-PLAN.md#mono-headphones-on-flex) would let each musician plug into a FLEX jack and hear an individual AUX in both ears. With eight inputs, four jacks remain for monitoring. A box receiving its audio from another unit could devote all twelve to musicians. [Try the silent controls](power-modes.html#auxStudy). C1 still needs external amps.
 
 ## At the event
 

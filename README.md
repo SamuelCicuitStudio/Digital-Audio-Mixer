@@ -2,11 +2,13 @@
 
 # BETTY · Modular digital audio system
 
+**[Guide de scène / Live sound guide · FR + EN](DOCUMENTATION-FR-EN.pdf)** · [Rear power](mechanical/board-fit.html#ac) · [Power bay cutaway](mechanical/board-fit.html#bay)
+
 **[C1 · Explore all six boards in 3D](mechanical/board-fit.html)** · [Dimensions and connector placement](mechanical/BOARD-FIT.md) · [Mechanical STEP](mechanical/board-fit.step)
 
-**[C1 · Six TraceForge schematic projects](hardware/README.md)** · [Open the schematic gallery](hardware/studio/index.html) · [Cable contacts](hardware/studio/harness.csv) · [Electrical review](hardware/REVIEW.md)
+**[C1 · Six TraceForge schematic projects](hardware/README.md)** · [Open the schematic gallery](hardware/studio/index.html) · [PCB placement and stackups](hardware/PCB.md) · [Cable contacts](hardware/studio/harness.csv) · [Electrical review](hardware/REVIEW.md)
 
-**[Start the board schematics](docs/architecture/BOARD-HANDOFF.md)** · **[FPGA build status and next steps](docs/progress/FPGA-NEXT.md)** · [Control architecture](docs/architecture/CONTROL-PLAN.md) · [Parallel prototype pins](fpga/constraints/vivado/prototype.csv)
+**[Review the board interfaces](docs/architecture/BOARD-HANDOFF.md)** · **[FPGA build status and next steps](docs/progress/FPGA-NEXT.md)** · [Control architecture](docs/architecture/CONTROL-PLAN.md) · [Parallel prototype pins](fpga/constraints/vivado/prototype.csv)
 
 **[Open the engineering handbook](DOCUMENTATION.html)** · [Markdown index](docs/README.md) · [Roadmap](docs/ROADMAP.md) · [Current progress](docs/progress/STATUS.md)
 
@@ -28,6 +30,20 @@ BETTY is a compact mixer for live sound engineers. Patch twelve flexible analog 
 
 [Handbook](docs/README.md) · [Product guide](docs/architecture/PRODUCT-CONCEPT.md) · [Drawings](docs/architecture/visuals/README.md) · [Roadmap](docs/ROADMAP.md) · [Progress](docs/progress/STATUS.md)
 
+## Design status · 19 December 2026
+
+This is a design and simulation repository. Keep the prototype unpowered. The six PCB projects are placement studies. Routing, hardware tests and safety approval remain open.
+
+| Feature | What you can inspect now | What remains |
+| --- | --- | --- |
+| Twelve mono AUX mixes | In [the console](control-ui/index.html), open **Routing → AUX mixes → Line**. Choose headphones to hear the same mix in both ears in local Player. The [FPGA preview](fpga/experiments/aux_phones/README.md) adds separate trim, mute and digital peak limiting per FLEX output. | The current FLEX jacks provide line-level paths. Use an external headphone amplifier. The front PHONES jack follows stereo Main. |
+| Phantom power | [MAIN sheet 65](hardware/studio/MAIN/handoff/BETTY-MAIN.pdf#page=65) and [12 XLR feed circuits](hardware/README.md#xlr-phantom-path). The console previews mic-only requests. | Keep P48 off pending voltage protection, discharge sensing, connector qualification and control firmware. |
+| Standalone and rack power | [Rear AC options](mechanical/board-fit.html#ac) and the [compact supply bay](mechanical/board-fit.html#bay) share one mechanical model. The intended rocker controls one mixer. | Choose a single source. Rack OUT may stay live. Input exclusion, insulation, protection and chain rating require independent review. |
+| USB-C | [Compare PC audio, bus power and charging](docs/architecture/power-modes.html). A linked rack needs AC for each mixer. | USB-powered startup and phone charging require power circuitry and firmware. The console USB switch only previews audio. |
+| FPGA expansion | [8 MiB HyperRAM](fpga/docs/MEMORY-ARCHITECTURE.md#c1-external-memory-on-main) is on MAIN with twelve reserved FPGA signals. | Controller, timing and board qualification remain open. |
+
+The console starts at **8 inputs / 4 outputs**. Patch 12 outputs to use twelve independent mono returns from other sources. That leaves no local FLEX inputs. Fixed Main L/R stays separate.
+
 ## Connect a show
 
 | Connection | Use |
@@ -36,13 +52,13 @@ BETTY is a compact mixer for live sound engineers. Patch twelve flexible analog 
 | **NETWORK** on the front | One Gigabit Ethernet cable for computer audio, control, configuration and discovery. The planned BETTY Virtual Soundcard presents the group to the DAW. |
 | **LINK A / B** on the rear | Synchronised audio and timing between adjacent units. Connect B to the next A. Connect the PC to NETWORK on any member of a locked chain. |
 | **WI-FI** on the front | Browser control and meters from a phone, tablet or computer. No audio over Wi-Fi. |
-| **AC IN** on the rear | Independent switched supply on every unit. The prototype [power budget](docs/research/POWER.md) is open. |
+| **Rear power** | [Lower IEC with rocker or upper TRUE1 IN/OUT](mechanical/board-fit.html#ac). Choose one feed. Local off may leave OUT live. Keep the fit prototype unpowered. [Isolation and power study](docs/research/POWER.md#local-power-and-service). |
 
 [![Front panel with twelve FLEX sockets and fixed MAIN L and MAIN R](mechanical/front-view.png)](docs/architecture/visuals/02-front.svg)
 
 ## Patch the stage from the front
 
-Every numbered socket accepts XLR or 6.35 mm TRS. Choose one direction per socket in software. Start with six inputs and six outputs or pick any other split. The engineer listens to Main L/R through the front PHONES jack. Send wired AUX mixes to the band.
+Every numbered socket accepts XLR or 6.35 mm TRS. Choose one direction per socket in software. Choose eight inputs and four outputs, six of each, or another split. The engineer listens to Main L/R through the front PHONES jack. Send wired AUX mixes to the band.
 
 The **two fixed Main XLRs** stay available with all twelve FLEX sockets set to inputs. Six units have 72 FLEX positions and 12 dedicated Main outputs.
 
@@ -51,20 +67,20 @@ The **two fixed Main XLRs** stay available with all twelve FLEX sockets set to i
 ## Audio targets
 
 - **24-bit audio at 96 kHz** with a local analog-to-analog latency target of **≤250 µs**. Use 32-bit transport slots. Assess a 150 µs local stretch goal and ≤300 µs remote path separately.
-- At 96 kHz the default six-unit patch carries **36 capture and 36 playback channels**, consuming **110.592 Mbit/s each way** before overhead. [Explore the channel map](docs/architecture/LINKED-MIXERS.md).
+- At 96 kHz a six-unit patch with six inputs and six outputs per unit carries **36 capture and 36 playback channels**, consuming **110.592 Mbit/s each way** before overhead. [Explore the channel map](docs/architecture/LINKED-MIXERS.md).
 - Target native USB Audio Class 2 drivers for local use. Evaluate Windows ASIO separately for USB and the network soundcard. [Read the driver plan](docs/decisions/ADR-004.md).
 
 These are engineering targets. The controller, network protocol, PC software, charging output and end-to-end performance still need hardware validation.
 
 ## Chassis and expansion
 
-The body measures **238 × 80 × 140 mm** in the fit study. Feet and removable metal handles bring the detailed model to **278 × 83 × 177.35 mm** before plugs and antenna. Allow one box per 2U tray. [Inspect the board and fan layout](mechanical/PACKAGING.md).
+The body measures **238 × 80 × 140 mm** in the fit study. Feet and removable metal handles bring the detailed model to **278 × 83 × 181.96 mm** before plugs and antenna. Allow one box per 2U tray. [Inspect the board and fan layout](mechanical/PACKAGING.md).
 
-[![Rear LINK A, LINK B and switched power inlet](mechanical/rear-view.png)](docs/architecture/visuals/03-rear.svg)
+[![Rear LINK A, LINK B, rack IN/OUT and standalone IEC with local rocker](mechanical/rear-view.png)](docs/architecture/visuals/03-rear.svg)
 
-Download the HTML files and open them locally for interactive use. Choose **Lid detail** to inspect the pressed logo or **PCB plan** for internal clearances.
+Download the HTML files and open them locally for interactive use. Choose **Lid** to inspect the pressed logo or **PCB plan** for internal clearances.
 
-[Offline 3D viewer](mechanical/mixer-3d.html) · [Mixer STEP](mechanical/mixer-fit.step) · [Blank enclosure STEP](mechanical/ucs-case-study.step) · [Panel stickers](mechanical/labels/Betty-labels-A4.pdf) · [A4 fit sheets](docs/architecture/visuals/mockup-a4.pdf)
+[Enclosure, artwork and six boards in 3D](mechanical/board-fit.html) · [Mixer STEP](mechanical/board-fit.step) · [Blank enclosure STEP](mechanical/ucs-case-study.step) · [Panel stickers](mechanical/labels/Betty-labels-A4.pdf) · [A4 fit sheets](docs/architecture/visuals/mockup-a4.pdf)
 
 ## Follow development
 

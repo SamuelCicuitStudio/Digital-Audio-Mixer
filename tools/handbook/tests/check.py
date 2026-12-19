@@ -14,6 +14,8 @@ ROOT = Path(__file__).resolve().parents[3]
 BOOK = ROOT / "DOCUMENTATION.html"
 GUIDE = "fpga/docs/FPGA-INTERCONNECT.md"
 USB = "front-usb-c-electrical-connections"
+ASSEMBLY = "mechanical/board-fit.html"
+POWER = "docs/architecture/power-modes.html"
 
 
 def inventory():
@@ -37,7 +39,13 @@ def inventory():
                 links += 1
                 continue
             assert dest in pages, (p, target)
-            if anchor:
+            if dest == ASSEMBLY and anchor:
+                # The viewer resolves camera names and board names at run time.
+                pages[dest].setdefault("view_links", set()).add(anchor)
+            elif dest == POWER and anchor:
+                assert f'id="{anchor}"' in (ROOT / POWER).read_text(encoding="utf8")
+                pages[dest].setdefault("power_links", set()).add(anchor)
+            elif anchor:
                 assert f'id="{anchor}"' in pages[dest].get("body", ""), (p, target)
             links += 1
     print("Checked", len(pages), "indexed paths and", links, "cross-references")
@@ -214,6 +222,32 @@ def exercise(browser, entries):
         page.click("#maximize")
         assert page.locator("#tool").bounding_box()["height"] > 760
         page.click("#maximize")
+        fits()
+    saved_views = entries[ASSEMBLY]["view_links"]
+    assert {"ac", "bay", "MAIN"} <= saved_views
+    for view in sorted(saved_views):
+        target = ASSEMBLY + "#" + view
+        visit(target)
+        page.wait_for_function("view => currentAnchor === view", arg=view)
+        assert page.locator(".assetTop a.primary").get_attribute("href") == target
+        frame = page.locator("#tool").element_handle().content_frame()
+        frame.wait_for_function("""v => location.hash === '#' + v &&
+            (Object.hasOwn(choices, v) ? focus === v :
+                [...document.querySelectorAll('[data-mode]')].some(b =>
+                    b.dataset.mode === v && mode === v))""", arg=view)
+        fits()
+    print("PASS", len(saved_views), "enclosure links in embedded and standalone URLs")
+    assert "auxStudy" in entries[POWER]["power_links"]
+    for anchor in entries[POWER]["power_links"]:
+        target = POWER + "#" + anchor
+        visit(target)
+        page.wait_for_function("a => currentAnchor === a", arg=anchor)
+        assert page.locator(".assetTop a.primary").get_attribute("href") == target
+        frame = page.locator("#tool").element_handle().content_frame()
+        frame.wait_for_function("""a => location.hash === '#' + a &&
+            document.getElementById(a)?.getBoundingClientRect().top < innerHeight""", arg=anchor)
+        if anchor == "auxStudy":
+            assert frame.locator("#sockets button").count() == 12
         fits()
     for p, item in entries.items():
         if item["kind"] == "wav":

@@ -1,42 +1,31 @@
 # BETTY schematic handoff
 
-**[Open the six C1 schematics](../../hardware/studio/index.html)** · [Board and cable guide](../../hardware/README.md) · [C1 mechanical model](../../mechanical/board-fit.html) · [Electrical review register](../../hardware/REVIEW.md)
+**[Open the six C1 schematics](../../hardware/studio/index.html)** · [Board and cable guide](../../hardware/README.md) · [PCB placement and stackups](../../hardware/PCB.md) · [C1 mechanical model](../../mechanical/board-fit.html) · [Electrical review register](../../hardware/REVIEW.md)
 
-Follow [the C1 mechanical schedule](../../mechanical/BOARD-FIT.md) for connector positions, orientation and retention. The [TraceForge harness](../../hardware/studio/harness.csv) identifies both physical pads for each of the 105 inter-board conductors. TOP and BOT carry the raw socket contacts. MAIN owns all analog switching, the gain stages, conversion, processing and both rear links. USB shares its board with LEVEL. HP and NET have separate carrier boards. The proposed DC inlet and direct antenna lead terminate at chassis assemblies.
+Follow [the C1 mechanical schedule](../../mechanical/BOARD-FIT.md) for connector positions, orientation and retention. The [TraceForge harness](../../hardware/studio/harness.csv) identifies both physical pads for each of the 105 inter-board conductors. TOP and BOT carry the raw socket contacts. W01 uses reversed contact numbering from TOP J8 to MAIN J101. W02 is one-to-one. MAIN owns all analog switching, the gain stages, conversion, processing and both rear links. USB shares its board with LEVEL. HP and NET have separate carrier boards. The proposed DC inlet and direct antenna lead terminate at chassis assemblies.
 
-The current [physical FPGA map](../../fpga/contracts/physical-pins.csv) holds E22 in reserve. The C1 clock proposal uses external frame division. Hardware timing, protection, parts, fit and assembly remain open. The previous B2 schematic tree is retired. The notes below describe historical alternatives and do not set C1 connector numbers or board boundaries.
-
-## Historical revision A
-
-**18 December 2026 · Board proposal A · Ready for schematic drafts and shape studies.** Start in `electronics/sheets/BettyJLEVEL.kicad_sch` and `electronics/outlines/Volume_carrier.kicad_pcb`. These are independent reference files. The first shows the three wires between Main and the level control. The second gives the available board area. Create the actual part symbols, footprints and mounting details in a working copy before synchronising schematic and PCB.
-
-**Which pins should I use?** Use the [physical FPGA proposal](../../fpga/contracts/physical-pins.csv) and [controller additions](../../fpga/contracts/controller-pins.csv) with the [USB, SAI and SDIO tables](../../fpga/docs/FPGA-INTERCONNECT.md). Use [carrier contacts](../../electronics/interfaces.csv) to name the connections on both sides. The group and position identify a logical contact. The mating part, orientation, power contacts, current ratings and physical pad numbers remain open. A repeated ground represents another return contact.
-
-| Decision | Scope |
-| --- | --- |
-| Preserve AE | The [187-signal map](../../fpga/constraints/vivado/prototype.csv) belongs to the routed parallel test wrapper. Keep it for regression. Its parallel partner and 2.50 ns phase have no assigned device in this product. |
-| Use proposal A for drawings | XC7A200T-FBG484 speed grade −2. All six user banks at 1.8 V, no external RAM. Of 285 user positions, 15 retain AE roles, 48 serve three PHYs, 20 serve control and monitoring and six serve configuration. Hold the remaining 196 disconnected. Dedicated supply, configuration, clock configuration and JTAG pins require their own package sheet. |
-| Retire the 112-pad estimate for wiring | That study counted expansion and a parallel management bus. Here the STM32 owns the analog buses and one SPI link replaces the parallel control concept. Network packet transport for management still needs an implementation and bandwidth test. |
-| Keep the release gate closed | There is no production XDC or routed FPGA top for the 89 allocated positions. No carrier has an approved connector footprint or routing. Keep power, phantom and physical testing deferred. |
+The current [physical FPGA map](../../fpga/contracts/physical-pins.csv) allocates 101 user pins and holds 184 in reserve, including E22. [U6 memory](../../fpga/docs/MEMORY-ARCHITECTURE.md#c1-external-memory-on-main) uses twelve bank 34 pins. The routed FPGA study predates this part. The C1 clock proposal uses external frame division. Hardware timing, protection, parts, fit and assembly remain open.
 
 ## Board files and first sheet for each
 
-[Envelope coordinates in mm](../../electronics/boards.csv) come from the [fit assembly](../../mechanical/part-bounds.csv). The file stem in the first column names a separate `.kicad_pcb` in `electronics/outlines`. The sheet IDs select `electronics/sheets/Betty<ID>.kicad_sch`. Each sheet compares the Main end J1 and carrier end J2 of one interface. These are independent drawings. Assign unique designators before combining them.
+Use the [six project files](../../hardware/README.md), [board dimensions](../../mechanical/board-sizes.csv), [component bounds](../../mechanical/part-bounds.csv) and [assembly](../../mechanical/board-fit.html#angle). Select **Inside** to inspect the same boards behind the finished panels. The [harness](../../hardware/studio/harness.csv) and [position schedule](../../mechanical/board-connectors.csv) share the W numbers.
 
-| Board | Width × height, mm | Sheet and responsibility |
+| Project | Outline in mm | Responsibility |
 | --- | --- | --- |
-| Main | 142 × 90 | J1 side of all 11 drawings. Keep FPGA, STM32, radio module, three PHYs, ADCs, DACs, timing, PD and active audio stages here for the first placement study. Check area and cooling first. |
-| Audio_upper | 196 × 32 | JL and JCL. FLEX 01–06 and fixed Main L. Local protected selection and feedback. |
-| Audio_lower | 196 × 32 | JR and JCR. FLEX 07–12 and fixed Main R. Inverted sockets. Verify the mating view independently. |
-| NETWORK | 28 × 30.4 | NET. Front jack and its four transformer pairs. |
-| LINK | 62 × 33 | LA and LB. Keep rear pairs separate and retain 32 mm jack pitch. |
-| USB | 14 × 24 | JUSB. Receptacle and local ESD. Only data, returns and CC are shown. No VBUS path in this draft. |
-| WiFi | 14 × 22.5 | JRF. Coax transition to panel SMA. The module and SDIO stay on Main. |
-| Phones | 26 × 16.2 | JHP. Vertical TRS carrier. Left to tip, right to ring, dedicated return to sleeve. |
-| Volume_carrier | 13.5 × 18 | JLEVEL. Vertical position control. Reference, sense and return. |
-| Power | 58 × 91 | Mechanical envelope only. Do not use this rectangle as an electrical layout or isolation boundary. |
+| MAIN | 142 × 92 with rear reliefs | FPGA, U6 HyperRAM, control, converters, analog circuits, radio and both LINK ports |
+| TOP | 195 × 32 | FLEX 01–06 and Main L |
+| BOT | 195 × 32 | FLEX 07–12 and Main R |
+| NET | 28 × 30.4 | Front NETWORK jack |
+| USB | 28.85 × 22 | USB-C and LEVEL on opposite faces |
+| HP | 30 × 16.2 | Vertical headphone jack board |
 
-All blanks are 1.6 mm thick. KiCad (50,50) is the minimum u,v corner. Add the displacement right and down to u0,v0 using the recorded axes. X goes right from the front, D goes back and Y goes up. The normal column gives the thickness axis from normal0. Confirm the mounted component side separately. Main's four 3.3 mm circles and the 36 × 26 mm USB/PD reservation are drawing guides. There are no drills or enforced keepouts. The fit model's service windows and STEP clearances are excluded. The layer pair is a file placeholder. Choose a stackup after escape, impedance and return-path studies. Check [panel centres and component clearances](../../mechanical/PACKAGING.md) before placing any part.
+## Power and USB
+
+J109 is the only proposed source for the MAIN converters. The [power review](../research/POWER.md#what-is-wired-today) traces the missing paths through U5. Use the [mode calculator](power-modes.html) to compare a computer, a linked group and a charging phone. Leave the prototype unpowered.
+
+## Electrical design notes
+
+The following planning notes describe the initial interface and timing study. For connector numbering use the six project netlists.
 
 ## Main sheet order
 
@@ -60,7 +49,7 @@ All blanks are 1.6 mm thick. KiCad (50,50) is the minimum u,v corner. Add the di
 | [NE8FBH-M-Gb](https://www.neutrik.com/en/product/ne8fbh-m-gb) and [NE8FDH-M-Gb](https://www.neutrik.com/en/product/ne8fdh-m-gb) | **Hold both jack symbols.** The mechanical drawings establish fit. The integrated magnetics need an internal circuit showing [four isolated PHY centre taps](https://www.ti.com/lit/an/snla246d/snla246d.pdf#page=9). | Verify winding polarity, termination and ninth contact. Otherwise change to a nonmagnetic jack and a separate qualified transformer, then redo fit. Only one magnetics stage. |
 | [12401610E4#2A](https://www.amphenol-cs.com/product/12401610e42a.html) and [TPS25751DREFR](https://www.ti.com/product/TPS25751/part-details/TPS25751DREFR) | Top-mount 1.58 mm centre Type-C. Use USB 2.0 only. Pair A6/B6 and A7/B7 locally, separate A5/B5. Keep unused SuperSpeed and SBU contacts open. | Check 90 Ω channel, connector retention, ESD, PD firmware, sensing, protection and current budget. Keep source disabled. |
 | [ESP32-C5-WROOM-1U-N16R8](https://documentation.espressif.com/esp32-c5-wroom-1_wroom-1u_datasheet_en.pdf#page=4) and [132289](https://www.amphenolrf.com/zh/part/132289) | External antenna variant exists with 16 MB flash and 8 MB PSRAM. Use 3.3 V SDMMC1 and a 50 Ω antenna path. | Check module connector and pigtail, SMA jack launch for 0.062 inch board, antenna approval, straps, reset and SDIO pulls. |
-| 12 × [NCJ6FA-H](https://www.neutrik.com/en/product/ncj6fa-h) | **P48 blocked.** Supplier specifies below 50 V. The [P48 range](https://schoeps.de/fileadmin/user_upload/user_upload/Downloads/Bedienungsanleitungen/Schoeps_Manual_V4_U_DE_1388740809.pdf#page=15) reaches 52 V open circuit. | Obtain an expressly rated assembly or change the part and recheck fit. Keep independent protection, plug identification and discharge review open. |
+| 12 × [NCJ6FA-H](https://www.neutrik.com/en/product/ncj6fa-h) | **P48 on hold.** Supplier specifies below 50 V. The [new MAIN circuit](../research/POWER.md#microphone-supply-in-main) targets 45.88 V nominal. The full [P48 range](https://schoeps.de/fileadmin/user_upload/user_upload/Downloads/Bedienungsanleitungen/Schoeps_Manual_V4_U_DE_1388740809.pdf#page=15) reaches 52 V open circuit. | Require independent overvoltage protection, proof of discharge and a rated path through W01/W02. Check load, plug identification, transients and external phantom. Change the connector or assembly if these limits cannot be guaranteed. |
 | [NC3MAH](https://www.neutrik.com/en/product/nc3mah), [NRJ6HF](https://www.neutrik.com/en/product/nrj6hf), [NRJ-NUT-MK](https://www.neutrik.com/en/product/nrj-nut-mk) | Fixed balanced Main sockets and switched stereo phones jack. | Check switch normal contacts, shield policy, hardware retention, plug clearance and orientation. |
 | [RK09K1130A5R](https://tech.alpsalpine.com/e/products/detail/RK09K1130A5R/) | Single 10 kΩ 1B control. Filter sense to PA0 and bias an open wiper toward minimum. Ramp stereo gain from the command. | Confirm terminal order, knob travel, sampling impedance and failure response. |
 | [PGA2500](https://www.ti.com/product/PGA2500), [DRV134](https://www.ti.com/lit/ds/symlink/drv134.pdf), [OPA1622](https://www.ti.com/product/OPA1622) | Candidates for one channel study of microphone gain, balanced line drive and stereo headphone drive. DRV134 takes a single-ended input. A differential DAC needs an appropriate conversion stage or another driver. | No direct analog chain approved. Budget rails, levels, noise, clipping, gain steps, thermal load, headphone gain, mute transients and board area before replicating. |

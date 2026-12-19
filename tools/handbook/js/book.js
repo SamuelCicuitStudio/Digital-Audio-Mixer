@@ -400,10 +400,11 @@ function assetPage(p, item) {
   const ext = item.kind,
     tool = ext === "html",
     launch = tool || ext === "pdf",
-    tab = `<a class="primary" rel="noopener" href="${p}" target="_blank" ${launch ? "" : "download"}>${launch ? "Open in new tab" : "Download " + ext.toUpperCase()}${icon(launch ? "external" : "download")}</a>`;
+    url = esc(p + (tool && currentAnchor ? "#" + encodeURIComponent(currentAnchor) : "")),
+    tab = `<a class="primary" rel="noopener" href="${url}" target="_blank" ${launch ? "" : "download"}>${launch ? "Open in new tab" : "Download " + ext.toUpperCase()}${icon(launch ? "external" : "download")}</a>`;
   let content = "";
   if (tool)
-    content = `<iframe id="tool" src="${p}" title="${esc(item.title)}" allow="fullscreen"></iframe>`;
+    content = `<iframe id="tool" src="${url}" title="${esc(item.title)}" allow="fullscreen"></iframe>`;
   else if (["svg", "png"].includes(ext))
     content = `<img class="plate" tabindex="0" role="button" src="${p}" alt="${esc(item.title)}">`;
   else if (ext === "pdf")

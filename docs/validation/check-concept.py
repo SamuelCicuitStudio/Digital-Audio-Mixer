@@ -33,7 +33,7 @@ def drawings():
     assert [r["feature"] for r in rows if r["face"] == "rear"] == [
         "LINK A",
         "LINK B",
-        "AC IN",
+        "AC IO", "IEC IN",
     ]
     for f in VIEWS.glob("*.svg"):
         tree = ElementTree.parse(f)
@@ -122,44 +122,110 @@ def planner(page):
     assert page.evaluate("document.documentElement.scrollWidth<=375")
 
 
-def viewer(page, vendor, write):
-    file = MECH / ("vendor/mixer-detailed.html" if vendor else "mixer-3d.html")
+def power_modes(page):
+    page.goto((ARCH / "power-modes.html").as_uri())
+    # Exercise the admission boundaries independently of the visible examples.
+    # This checks the proposed policy only. No hardware rating is implied.
+    assert page.evaluate("""() => {
+        let cases=0;
+        for (const role of ['solo','master','member'])
+        for (const ac of [true,false])
+        for (const port of ['pc','charge','phone','none'])
+        for (const pd of [0,15,27,45,60])
+        for (const load of [1,35,36.66,36.67,37,54,54.01,55,300])
+        for (const swap of [true,false]){
+            const [s,,a]=evaluate({role,ac,port,pd,load,swap});
+            const input=role==='solo'&&!ac&&port==='pc'&&pd===60&&load<=54;
+            const output=ac&&load<=45-7.5/.90&&
+                (port==='charge'||(port==='phone'&&role!=='member'&&swap));
+            if ((s==='USB power candidate')!==input ||
+                (s==='5 V charging candidate')!==output ||
+                (!ac&&role!=='solo'&&!s.includes('AC required')) ||
+                (ac&&port==='charge'&&!a.includes('No USB audio')) ||
+                (ac&&port==='pc'&&!s.includes('Internal supply')) ||
+                (ac&&role==='member'&&port==='pc'&&!a.includes('suppressed')))
+                throw Error(JSON.stringify({role,ac,port,pd,load,swap,s,a}));
+            cases++;
+        }
+        return cases;
+    }""")==2160
+    assert "Use the internal supply" in page.inner_text("#state")
+    page.select_option("#pd","60")
+    assert "USB power candidate" in page.inner_text("#state")
+    page.fill("#load","55")
+    assert "Use the internal supply" in page.inner_text("#state")
+    page.fill("#load","35")
+    page.select_option("#role","member")
+    assert "AC required" in page.inner_text("#state")
+    page.select_option("#ac","yes")
+    assert "suppressed" in page.inner_text("#audio")
+    page.select_option("#port","charge")
+    assert "charging candidate" in page.inner_text("#state")
+    assert "No USB audio" in page.inner_text("#audio")
+    page.fill("#load","37")
+    assert "Charging disabled" in page.inner_text("#state")
+    page.fill("#load","35")
+    page.select_option("#role","solo")
+    page.select_option("#port","phone")
+    assert "Charging disabled" in page.inner_text("#state")
+    page.select_option("#swap","yes")
+    assert "charging candidate" in page.inner_text("#state")
+    page.select_option("#ac","no")
+    assert "No power source" in page.inner_text("#state")
+    for inputs in (8,6,0):
+        page.select_option("#patch", str(inputs))
+        assert page.locator("#sockets button:disabled").count()==inputs
+        assert page.locator("#sockets button:enabled").count()==12-inputs
+    for i in range(12):
+        page.locator("#sockets button").nth(i).click()
+        page.select_option("#use","phones")
+        assert page.inner_text("#silence")=="Unmute"
+        page.fill("#trim",str(-60+i))
+        page.click("#silence")
+    assert "750.0 mW" in page.inner_text("#auxPower")
+    for i in range(12):
+        page.locator("#sockets button").nth(i).click()
+        assert page.input_value("#trim")==str(-60+i) and page.inner_text("#silence")=="Mute"
+    page.select_option("#use","line")
+    assert page.is_disabled("#trim") and page.inner_text("#silence")=="Unmute"
+    page.select_option("#patch","8")
+    assert "0 of 12" in page.inner_text("#auxPower")
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+
+
+def viewer(page, write):
     page.set_viewport_size({"width": 1370, "height": 870})
-    page.goto(file.as_uri())
-    page.wait_for_function("get('rack').textContent || get('err').textContent")
-    assert not page.locator("#err").inner_text()
-    names = page.evaluate("groups.map(g=>g[4])")
-    assert names.count("WI_FI_132289") == 1
-    assert {"WiFi", "NETWORK", "LINK", "USB_PD_reserve"} <= set(names)
-    assert not any(n.startswith("FLEX_") for n in names)
-    assert sum("_NE8" in n for n in names) == 3
-    assert all(any(n.startswith(k) for n in names) for k in ("MAIN_L_", "MAIN_R_"))
-    assert not page.locator("#tx").count()
+    page.goto((MECH / "board-fit.html").as_uri())
+    page.wait_for_function("typeof hit!=='undefined'&&hit.some(Boolean)")
+    assert page.evaluate("keys.length===6&&parts.filter(p=>p.type==='board').length===6")
+    assert page.evaluate("parts.filter(p=>p.k.startsWith('Betty_fill_')).length===10&&skins.length===2")
     with page.expect_download() as download:
         page.locator("#printLabels").click()
-    assert (
-        download.value.path().read_bytes()
-        == (MECH / "labels/Betty-labels-A4.pdf").read_bytes()
-    )
-    for view in (
-        "angle",
-        "front",
-        "rear",
-        "top",
-        "lid",
-        "inside",
-        "plan",
-        "air",
-        "right",
-    ):
-        page.locator(f"[data-view={view}]").click()
-        if write and not vendor and view in {"angle", "front", "rear", "top", "lid"}:
-            stem = "fit" if view == "angle" else view
-            page.locator("section").screenshot(path=str(MECH / f"{stem}-view.png"))
-    page.locator("#reset").click()
-    assert page.evaluate(
-        "Array.from(document.querySelectorAll('input')).every(e=>e.checked)"
-    )
+    assert download.value.path().read_bytes() == (MECH / "labels/Betty-labels-A4.pdf").read_bytes()
+    for view in ("angle","front","rear","ac","bay","top","lid","inside","air","right"):
+        page.locator(f"[data-mode={view}]").click()
+        if view=="top":
+            page.check("#cover")
+            page.uncheck("#tags")
+        page.wait_for_function("!queued")
+        assert page.evaluate("hit.some(Boolean)&&parts.filter(p=>p.type==='board'&&shown(p)).length===6")
+        if view=="bay":
+            assert "One local supply" in page.inner_text("#detail")
+            assert page.evaluate("['IEC-IN','AC-IO','selector','supply'].every(k=>parts.some(p=>p.k===k&&hit.includes(p.i)))")
+        if view=="ac":
+            assert "NAC3PX-TOP" in page.inner_text("#detail")
+            assert page.evaluate("iec.X===55 && iec.Y===20 && parts.some(p=>p.k==='IEC-IN'&&hit.includes(p.i)) && inlet.X===48 && inlet.Y===58 && parts.some(p=>p.k==='AC-IO'&&hit.includes(p.i))")
+        if write and view in {"angle","front","rear","ac","bay","top","lid"}:
+            stem = "fit" if view=="angle" else view
+            page.locator("#scene").screenshot(path=str(MECH / f"{stem}-view.png"))
+        if view in ("front","rear"):
+            before = page.locator("#mesh").screenshot()
+            page.uncheck("#decals")
+            page.wait_for_function("!queued")
+            assert before != page.locator("#mesh").screenshot()
+            page.check("#decals")
+            page.wait_for_function("!queued")
+            assert before == page.locator("#mesh").screenshot()
 
 
 if __name__ == "__main__":
@@ -168,11 +234,6 @@ if __name__ == "__main__":
         "--write",
         action="store_true",
         help="Refresh four-page PDF and public preview PNGs",
-    )
-    parser.add_argument(
-        "--with-vendor",
-        action="store_true",
-        help="Also check the local supplier viewer",
     )
     args = parser.parse_args()
     drawings()
@@ -183,11 +244,10 @@ if __name__ == "__main__":
         tab.on("pageerror", lambda e: errors.append(str(e)))
         print_sheets(tab, args.write)
         planner(tab)
-        viewer(tab, False, args.write)
-        if args.with_vendor:
-            viewer(tab, True, False)
+        power_modes(tab)
+        viewer(tab, args.write)
         assert not errors, errors
         browser.close()
     print(
-        "Panel schedule, SVGs, four scale bars, 1,638 payload cases, planners and viewer checks passed."
+        "Panel schedule, SVGs, four scale bars, 1,638 payload and 2,160 power policy cases, planners and viewer checks passed."
     )

@@ -38,7 +38,12 @@ class Support:
         ref = kind + str(self.count[kind])
         if kind == "R":
             pn = ("RC0603JR" if val == "0R" else "RC0603FR") + "-07" + val + "L"
-            extra = {"Tolerance": "5%" if val == "0R" else "1%", "Power": "0.1W"}
+            # Yageo RC_L, characteristics table, RC0603 column. The 75 V
+            # ceiling also depends on power and resistance. Preserve the
+            # RC0603JR-070RL data sheet fields and the separate link limits.
+            extra = {"Tolerance": "5%" if val=="0R" else "1%", "Power": "0.1W", "Voltage": "75V"}
+            if val == "0R":
+                extra.update({"Current":"1A","Resistance limit":"<50mOhm"})
             pkg = "Resistor"
         else:
             pn = caps[val]

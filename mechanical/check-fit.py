@@ -14,11 +14,13 @@ here = Path(__file__).resolve().parent
 geo = runpy.run_path(str(here / "ucs-fit.py"))
 args = argparse.ArgumentParser()
 args.add_argument("--with-vendor", action="store_true")
-vendor = args.parse_args().with_vendor
+args.add_argument("--with-ac", action="store_true", help="Check the local NAC3PX-TOP supplier STEP against the trial panel")
+options = args.parse_args()
+vendor = options.with_vendor
 
-models = [here / "ucs-case-study.step", here / "mixer-fit.step"]
+models = [here / "ucs-case-study.step", here / "board-fit.step"]
 if vendor:
-    models.append(here / "vendor" / "mixer-with-neutrik.step")
+    models.append(here / "vendor" / "board-fit.step")
 for filename in models:
     is_case = filename == models[0]
     if is_case:
@@ -27,35 +29,14 @@ for filename in models:
         with (filename.parent / "part-bounds.csv").open(encoding="utf8") as src:
             rows = list(csv.DictReader(src))
         expected = sum(int(r["solids"]) for r in rows)
-        by_name = {r["name"]: r for r in rows}
-        limits = dict(population.BOARDS, USB_PD_reserve=population.USB_PD)
-        for name, dims in limits.items():
-            assert [
-                float(by_name[name][k])
-                for k in ("x_min", "x_max", "d_min", "d_max", "y_min", "y_max")
-            ] == list(dims), name
-        assert {
-            "rear",
-            "front",
-            "boards",
-            "controls",
-            "fan",
-            "back_parts",
-            "sockets",
-            "power",
-            "handles",
-        } <= {r["group"] for r in rows}
-        for channel in ("MAIN_L_", "MAIN_R_"):
-            assert any(n.startswith(channel) for n in by_name)
-        assert sum(n == "WI_FI_132289" for n in by_name) == 1
-        assert not any(n.startswith("FLEX_") for n in by_name)
-        assert sum("_NE8" in name for name in by_name) == 3
-        assert "MAIN_PHONES_NRJ6HF" in by_name and "MAIN_PHONES_NRJ_NUT_MK" in by_name
-        phones = by_name["MAIN_PHONES_NRJ6HF"]
-        assert float(phones["y_max"]) < population.BOARDS["USB"][4]
-        assert float(phones["x_min"]) >= geo["data"]["analog"][-1]["right"]
-        depth = 142.35 if filename.parent.name == "vendor" else 142.256
-        assert round(max(float(r["d_max"]) for r in rows), 3) == depth
+        boards = [r for r in rows if r["group"]=="board"]
+        assert len(boards)==6
+        assert {r["name"] for r in boards} == set(geo["data"]["blanks"])
+        for row in boards:
+            keys = ("x_min","x_max","d_min","d_max","y_min","y_max")
+            assert [float(row[k]) for k in keys] == geo["data"]["blanks"][row["name"]], row
+        assert {"panel","board","part","lead","cover","shell","fan","bay","handle"} <= {r["group"] for r in rows}
+        depth = max(float(r["d_max"]) for r in rows)
     shape = cq.importers.importStep(str(filename)).val()
     assert len(shape.Solids()) == expected, (filename, len(shape.Solids()), expected)
     assert shape.isValid(), filename
@@ -79,10 +60,10 @@ for filename in models:
         ):
             assert lid.isInside((x, y, z)) == inside, (filename, x, y, z)
     if not is_case:
-        fills = [r for r in rows if r["name"].startswith("Betty_fill_")]
+        fills = [r for r in rows if r["name"].startswith("CASE_Betty_fill_")]
         assert len(fills) == 10
         assert all(
-            r["group"] == "upper"
+            r["group"] == "cover"
             and abs(float(r["y_max"]) - (geo["H"] - press_depth + mark["fill"])) < 1e-5
             for r in fills
         )
@@ -92,11 +73,28 @@ for filename in models:
         for n in ("xmin", "xmax", "ymin", "ymax", "zmin", "zmax")
     ]
     goal = [0, 238, -3, 80, -140, 0] if is_case else [-20, 258, -3, 80, -depth, 35]
-    assert bounds == goal, bounds
+    assert all(abs(a-b)<.001 for a,b in zip(bounds,goal,strict=True)), (bounds,goal)
+    if not is_case:
+        boxes = [s.BoundingBox() for s in shape.Solids()]
+        for name,limits in geo["data"]["blanks"].items():
+            def match(b):
+                got = [b.xmin,b.xmax,-b.zmax,-b.zmin,b.ymin,b.ymax]
+                return all(abs(a-z)<.001 for a,z in zip(got,limits,strict=True))
+            assert sum(map(match,boxes))==1, name
+        print("Six unique PCB solids in the C1 coordinate frame")
     print(filename.name, expected, "valid solids", bounds, flush=True)
 
 doc = ezdxf.readfile(here / "panel-study.dxf")
 assert doc.units == ezdxf.units.MM and not doc.audit().has_errors
+edges = [o for o in doc.modelspace().query("LWPOLYLINE") if o.dxf.layer.startswith("PCB_")]
+assert len(edges)==6
+for edge in edges:
+    name=edge.dxf.layer.removeprefix("PCB_")
+    x,X,d,D,*_=geo["data"]["blanks"][name]
+    pts=list(edge.get_points("xy"))
+    assert (min(a for a,_ in pts),max(a for a,_ in pts))==(x,X)
+    assert all(abs(a-z)<1e-6 for a,z in zip((min(v for _,v in pts)+165,max(v for _,v in pts)+165),(d,D)))
+    assert len(pts)==(10 if name=="MAIN" else 4)
 holes = [
     c
     for c in doc.modelspace().query("CIRCLE")
@@ -108,7 +106,7 @@ for c, (x, y, d) in zip(holes, geo["panel_pattern"](), strict=True):
 print("42 DXF reference circles match the panel schedule", flush=True)
 
 trial = [c for c in doc.modelspace() if c.dxf.layer == "TRIAL_CUT"]
-assert len(trial) == 14
+assert len(trial) == 19
 assert any(
     t.dxftype() == "CIRCLE"
     and abs(t.dxf.center.x - 209.75) < 1e-6
@@ -138,11 +136,36 @@ for obj, (face, name, x, y, w, h, r) in zip(
                 strict=True,
             )
         )
-print("14 trial panel cuts match the component schedule", flush=True)
+print("19 trial panel cuts match the component schedule", flush=True)
 
 assert (
     len([c for c in doc.modelspace().query("CIRCLE") if c.dxf.layer == "HANDLES"]) == 4
 )
+if vendor or options.with_ac:
+    entry = geo["data"]["acEntry"]
+    width, height, radius = entry["opening"]
+    face_w, face_h = entry["flange"][:2]
+    sx, sy, dia = entry["fixings"]
+    _, ac, _ = next(population.ac_coupler(True))
+    bb = ac.BoundingBox()
+    for found, expected in zip(
+        (bb.xmin, bb.xmax, bb.ymin, bb.ymax),
+        (-face_w/2, face_w/2, -face_h/2, face_h/2), strict=True
+    ):
+        assert abs(found - expected) < .001, (found, expected)
+    coupon = population.block(face_w+10, face_h+10, entry["panel"]).cut(
+        population.block(width, height, 4, z=-1, r=radius)
+    )
+    contact = coupon.intersect(ac).Volume()
+    # Numerical tolerance for coincident edges in the supplier B-rep.
+    assert abs(contact) < .001, contact
+    for x in (-sx/2, sx/2):
+        for y in (-sy/2, sy/2):
+            gauge = population.post(dia-.25, -1, bb.zmax+1, x, y)
+            assert abs(ac.intersect(gauge).Volume()) < 1e-5, (x, y)
+    print("NAC3PX-TOP supplier flange and four axes verified, panel intersection",
+          round(contact, 6), "mm3", flush=True)
+
 if vendor:
     a = geo["A"]
     plate = geo["block"](48, 48, geo["P"])

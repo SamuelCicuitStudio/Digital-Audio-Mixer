@@ -1,7 +1,7 @@
 {
   "root": "BETTY-HP.kicad_sch",
   "components": 2,
-  "terminals": 9,
+  "terminals": 10,
   "nativeConnectivity": "pass",
   "structure": {
     "root": "BETTY-HP.kicad_sch",
@@ -21,7 +21,7 @@
   },
   "interfacePolicy": {
     "globals": [],
-    "maxPaper": "A3"
+    "maxPaper": "A4"
   },
   "status": "verified",
   "sheets": [
@@ -33,12 +33,12 @@
       "banner": true,
       "positions": {
         "J1": [
-          99.06,
-          64.77
+          100.33,
+          59.69
         ],
         "J2": [
-          152.4,
-          64.77
+          154.94,
+          59.69
         ]
       },
       "functionalGroups": [],
@@ -47,16 +47,16 @@
         "rows": []
       },
       "sharedFrames": [],
-      "alternatives": 8,
+      "alternatives": 6,
       "score": [
         0,
         0,
         -3,
         0,
-        160.02,
+        163.83,
         0,
-        0.4783,
-        5884,
+        0.558,
+        6774,
         0
       ],
       "directLinks": [
@@ -68,14 +68,14 @@
       "partialLinks": {},
       "buses": [],
       "metrics": {
-        "wires": 29,
+        "wires": 31,
         "buses": 0,
         "busEntries": 0,
         "junctions": 0,
         "wireTees": 0,
         "pinTees": 0,
         "maxDegree": 2,
-        "noConnects": 3,
+        "noConnects": 4,
         "busTees": 0,
         "fourWay": 0,
         "unsplit": 0,
@@ -94,8 +94,8 @@
         "sheets": 0,
         "sheetPins": 0,
         "rectangles": 2,
-        "notes": 7,
-        "drawnWireMm": 231.14,
+        "notes": 12,
+        "drawnWireMm": 232.41,
         "wireCrossings": 2,
         "namedBusBranches": 0,
         "wiredPinGroups": 3
@@ -103,8 +103,8 @@
       "inkReview": {
         "svg": "BETTY-HP.svg",
         "status": "clear",
-        "texts": 51,
-        "wireSegments": 35,
+        "texts": 58,
+        "wireSegments": 37,
         "warnings": [],
         "coverage": {
           "complete": true,
@@ -122,8 +122,8 @@
       "id": "J1",
       "renderer": "device",
       "box": [
-        43.18,
-        60.96
+        44.45,
+        71.12
       ],
       "missingRatings": {},
       "references": [
@@ -143,27 +143,43 @@
       "reading": {
         "notes": [
           {
-            "kind": "pcb",
-            "text": "J1  /  Fit NRJ-NUT-MK. Rotate 90 degrees toward the right wall.  /  see C1 mechanical schedule",
+            "kind": "design",
+            "text": "J1  /  Leave switches open.",
             "references": [
               "J1"
             ],
             "evidence": {
-              "kind": "pcb",
               "ref": "J1",
-              "text": "Fit NRJ-NUT-MK. Rotate 90 degrees toward the right wall.",
-              "source": "C1 mechanical schedule",
+              "kind": "design",
+              "text": "Leave switches open.",
               "missing": [],
               "status": "specified"
             },
-            "printed": false
+            "printed": true
+          },
+          {
+            "kind": "design",
+            "text": "J1  /  Tip L, ring R, sleeve return.",
+            "references": [
+              "J1"
+            ],
+            "evidence": {
+              "ref": "J1",
+              "kind": "design",
+              "text": "Tip L, ring R, sleeve return.",
+              "missing": [],
+              "status": "specified"
+            },
+            "printed": true
           }
         ],
         "review": [],
         "design": "",
         "lines": [
-          "NOTES   J1   See",
-          "review (1)"
+          "J1",
+          "  - Leave switches open.",
+          "  - Tip L, ring R,",
+          "    sleeve return."
         ]
       },
       "symbol": {
@@ -197,8 +213,8 @@
       "id": "J2",
       "renderer": "device",
       "box": [
-        43.18,
-        44.45
+        40.64,
+        68.58
       ],
       "missingRatings": {},
       "references": [
@@ -206,12 +222,12 @@
       ],
       "partFacts": {
         "J2": [
-          "S3B-PH-K-S",
-          "Connector_JST:JST_PH_S3B-PH-K_1x03_P2.00mm_Horizontal"
+          "S3B-PH-SM4-TB",
+          "Connector_JST:JST_PH_S3B-PH-SM4-TB_1x03-1MP_P2.00mm_Horizontal"
         ]
       },
       "sourceComponents": 1,
-      "sourceTerminals": 3,
+      "sourceTerminals": 4,
       "bendExits": [],
       "routedPorts": [],
       "labelRepairs": [],
@@ -219,37 +235,54 @@
         "notes": [
           {
             "kind": "pcb",
-            "text": "J2  /  W03  Right face. Rear entry with front ring loose.  /  see C1 mechanical schedule",
+            "text": "J2  /  Mate before fitting nut.",
             "references": [
               "J2"
             ],
             "evidence": {
-              "kind": "pcb",
               "ref": "J2",
-              "text": "W03  Right face. Rear entry with front ring loose.",
-              "source": "C1 mechanical schedule",
+              "kind": "pcb",
+              "text": "Mate before fitting nut.",
               "missing": [],
               "status": "specified"
             },
-            "printed": false
+            "printed": true
+          },
+          {
+            "kind": "design",
+            "text": "J2  /  Pin 2 returns to MAIN.",
+            "references": [
+              "J2"
+            ],
+            "evidence": {
+              "ref": "J2",
+              "kind": "design",
+              "text": "Pin 2 returns to MAIN.",
+              "missing": [],
+              "status": "specified"
+            },
+            "printed": true
           }
         ],
         "review": [],
         "design": "",
         "lines": [
-          "NOTES   J2   See",
-          "review (1)"
+          "J2",
+          "  - PCB   Mate before",
+          "    fitting nut.",
+          "  - Pin 2 returns",
+          "    to MAIN."
         ]
       },
       "symbol": {
-        "family": "Connector_Generic:Conn_01x03",
-        "mirrored": false,
-        "coupledContacts": [],
+        "family": "Connector_Generic_MountingPin:Conn_01x03_MountingPin",
         "units": [
           {
             "groups": [
-              "Conn_01x03"
+              "Connector_Generic_MountingPin:Conn_01x03_MountingPin"
             ],
+            "unit": 1,
+            "mirrored": false,
             "left": [
               "1",
               "2",
@@ -257,9 +290,12 @@
             ],
             "right": [],
             "power": [],
-            "ground": []
+            "ground": [
+              "MP"
+            ]
           }
-        ]
+        ],
+        "mirrored": false
       },
       "localCandidates": 1,
       "sourceIssues": []
@@ -269,9 +305,9 @@
     {
       "sheet": "BETTY-HP",
       "page": 1,
-      "title": "PHONES",
+      "title": "PHONES / stereo TRS",
       "titles": [
-        "PHONES"
+        "PHONES / stereo TRS"
       ],
       "blocks": [
         "J1"
@@ -286,27 +322,41 @@
       ],
       "notes": [
         {
-          "kind": "pcb",
-          "text": "J1  /  Fit NRJ-NUT-MK. Rotate 90 degrees toward the right wall.  /  see C1 mechanical schedule",
+          "kind": "design",
+          "text": "J1  /  Leave switches open.",
           "references": [
             "J1"
           ],
           "evidence": {
-            "kind": "pcb",
             "ref": "J1",
-            "text": "Fit NRJ-NUT-MK. Rotate 90 degrees toward the right wall.",
-            "source": "C1 mechanical schedule",
+            "kind": "design",
+            "text": "Leave switches open.",
             "missing": [],
             "status": "specified"
           },
-          "printed": false
+          "printed": true
+        },
+        {
+          "kind": "design",
+          "text": "J1  /  Tip L, ring R, sleeve return.",
+          "references": [
+            "J1"
+          ],
+          "evidence": {
+            "ref": "J1",
+            "kind": "design",
+            "text": "Tip L, ring R, sleeve return.",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
         }
       ],
       "rect": [
-        99.06,
-        64.77,
-        43.18,
-        60.96
+        100.33,
+        59.69,
+        44.45,
+        71.12
       ],
       "pageSize": [
         297,
@@ -317,9 +367,9 @@
     {
       "sheet": "BETTY-HP",
       "page": 1,
-      "title": "W03 / 3 contacts",
+      "title": "W03 / MAIN J103",
       "titles": [
-        "W03 / 3 contacts"
+        "W03 / MAIN J103"
       ],
       "blocks": [
         "J2"
@@ -335,26 +385,40 @@
       "notes": [
         {
           "kind": "pcb",
-          "text": "J2  /  W03  Right face. Rear entry with front ring loose.  /  see C1 mechanical schedule",
+          "text": "J2  /  Mate before fitting nut.",
           "references": [
             "J2"
           ],
           "evidence": {
-            "kind": "pcb",
             "ref": "J2",
-            "text": "W03  Right face. Rear entry with front ring loose.",
-            "source": "C1 mechanical schedule",
+            "kind": "pcb",
+            "text": "Mate before fitting nut.",
             "missing": [],
             "status": "specified"
           },
-          "printed": false
+          "printed": true
+        },
+        {
+          "kind": "design",
+          "text": "J2  /  Pin 2 returns to MAIN.",
+          "references": [
+            "J2"
+          ],
+          "evidence": {
+            "ref": "J2",
+            "kind": "design",
+            "text": "Pin 2 returns to MAIN.",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
         }
       ],
       "rect": [
-        152.4,
-        64.77,
-        43.18,
-        44.45
+        154.94,
+        59.69,
+        40.64,
+        71.12
       ],
       "pageSize": [
         297,
@@ -369,9 +433,9 @@
         "sheet": "BETTY-HP",
         "paper": "A4",
         "parts": 2,
-        "pins": 9,
+        "pins": 10,
         "frames": 2,
-        "frameFill": 0.135,
+        "frameFill": 0.18,
         "portrait": false,
         "reviewFit": {
           "viewportPx": [
@@ -385,7 +449,7 @@
         }
       }
     ],
-    "paperLimit": "A3",
+    "paperLimit": "A4",
     "wholePageView": {
       "viewportPx": [
         1920,
@@ -397,7 +461,7 @@
       "zoomForTarget": 1
     },
     "physicalParts": 2,
-    "physicalPins": 9,
+    "physicalPins": 10,
     "signalCount": 3,
     "sheetSignals": [],
     "fallbackSignals": [],
@@ -410,11 +474,11 @@
     "preferredPairs": 0,
     "splitPairs": [],
     "wireCrossings": 2,
-    "drawnWireMm": 231.14,
+    "drawnWireMm": 232.41,
     "printedConflicts": 0
   },
   "planning": {
-    "rationale": "One A4 sheet holds 2 parts. With an A3 limit, a 1.27 mm label is about 6.53 px at the smallest whole-page view on a 1920 x 1080 display. The selected drawing has 0 label fallbacks, 0 print conflicts and 2 wire crossings.",
+    "rationale": "One A4 sheet holds 2 parts. With an A4 limit, a 1.27 mm label is about 6.53 px at the smallest whole-page view on a 1920 x 1080 display. The selected drawing has 0 label fallbacks, 0 print conflicts and 2 wire crossings.",
     "selected": "flat",
     "alternatives": [
       {
@@ -432,9 +496,9 @@
               "sheet": "BETTY-HP",
               "paper": "A4",
               "parts": 2,
-              "pins": 9,
+              "pins": 10,
               "frames": 2,
-              "frameFill": 0.135,
+              "frameFill": 0.18,
               "portrait": false,
               "reviewFit": {
                 "viewportPx": [
@@ -448,7 +512,7 @@
               }
             }
           ],
-          "paperLimit": "A3",
+          "paperLimit": "A4",
           "wholePageView": {
             "viewportPx": [
               1920,
@@ -460,7 +524,7 @@
             "zoomForTarget": 1
           },
           "physicalParts": 2,
-          "physicalPins": 9,
+          "physicalPins": 10,
           "signalCount": 3,
           "sheetSignals": [],
           "fallbackSignals": [],
@@ -473,7 +537,7 @@
           "preferredPairs": 0,
           "splitPairs": [],
           "wireCrossings": 2,
-          "drawnWireMm": 231.14,
+          "drawnWireMm": 232.41,
           "printedConflicts": 0
         },
         "costs": {
@@ -495,9 +559,9 @@
           "wireCrossings": 13,
           "largeUnits": 0.0,
           "extraUnits": 0.0,
-          "blockArea": 0.19
+          "blockArea": 0.25
         },
-        "total": 13.19,
+        "total": 13.25,
         "pages": [
           "A4"
         ],
@@ -530,7 +594,7 @@
           "HP_RETURN"
         ],
         "comparedTo": "flat",
-        "measuredCost": 13.19,
+        "measuredCost": 13.25,
         "reason": "Even perfect routing and full sheet use cannot improve the measured score."
       }
     ],
@@ -543,7 +607,7 @@
     "groups": [
       {
         "id": "493d650d8d15",
-        "name": "PHONES",
+        "name": "PHONES / stereo TRS",
         "blocks": [
           "J1"
         ],
@@ -567,30 +631,13 @@
             "J2"
           ]
         },
-        "pcbNotes": [
-          {
-            "kind": "pcb",
-            "text": "J1  /  Fit NRJ-NUT-MK. Rotate 90 degrees toward the right wall.  /  see C1 mechanical schedule",
-            "references": [
-              "J1"
-            ],
-            "evidence": {
-              "kind": "pcb",
-              "ref": "J1",
-              "text": "Fit NRJ-NUT-MK. Rotate 90 degrees toward the right wall.",
-              "source": "C1 mechanical schedule",
-              "missing": [],
-              "status": "specified"
-            },
-            "printed": false
-          }
-        ],
+        "pcbNotes": [],
         "pinNetworks": [],
         "source": "schematic"
       },
       {
         "id": "454763061e4b",
-        "name": "W03 / 3 contacts",
+        "name": "W03 / MAIN J103",
         "blocks": [
           "J2"
         ],
@@ -617,19 +664,18 @@
         "pcbNotes": [
           {
             "kind": "pcb",
-            "text": "J2  /  W03  Right face. Rear entry with front ring loose.  /  see C1 mechanical schedule",
+            "text": "J2  /  Mate before fitting nut.",
             "references": [
               "J2"
             ],
             "evidence": {
-              "kind": "pcb",
               "ref": "J2",
-              "text": "W03  Right face. Rear entry with front ring loose.",
-              "source": "C1 mechanical schedule",
+              "kind": "pcb",
+              "text": "Mate before fitting nut.",
               "missing": [],
               "status": "specified"
             },
-            "printed": false
+            "printed": true
           }
         ],
         "pinNetworks": [],
@@ -643,7 +689,7 @@
     "moduleUnits": [],
     "parallelInterfaces": [],
     "matchingInventories": [],
-    "pageDecision": "One A4 sheet holds 2 parts. With an A3 limit, a 1.27 mm label is about 6.53 px at the smallest whole-page view on a 1920 x 1080 display. The selected drawing has 0 label fallbacks, 0 print conflicts and 2 wire crossings."
+    "pageDecision": "One A4 sheet holds 2 parts. With an A4 limit, a 1.27 mm label is about 6.53 px at the smallest whole-page view on a 1920 x 1080 display. The selected drawing has 0 label fallbacks, 0 print conflicts and 2 wire crossings."
   },
   "cache": {
     "reused": 2,
@@ -706,7 +752,7 @@
             "J1.S",
             "J2.2"
           ],
-          "segments": 7
+          "segments": 9
         }
       ],
       "unlocated": [],
@@ -768,6 +814,25 @@
       ],
       "unlocated": [],
       "path": "no connect"
+    },
+    {
+      "net": "unconnected-(J2-MountPin-PadMP)",
+      "pins": {
+        "J2.MP": "MountPin_MP"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 6,
+          "pins": [
+            "J2.MP"
+          ],
+          "segments": 0,
+          "noConnect": true
+        }
+      ],
+      "unlocated": [],
+      "path": "no connect"
     }
   ],
   "libraries": {
@@ -775,17 +840,7 @@
       "Studio_Connector": 2
     },
     "conflictingLibraries": [],
-    "headers": [
-      {
-        "sheet": "BETTY-HP.kicad_sch",
-        "reference": "J2",
-        "library": "Studio_Connector:Conn_01x03_943ed62d1b6b7dee",
-        "family": "Connector_Generic:Conn_01x03",
-        "signature": "d7d46dad8d93abb7077effd17b72bd3663c34c1b053c001f872c4b2dc1437a9d",
-        "verified": true,
-        "expected": "d7d46dad8d93abb7077effd17b72bd3663c34c1b053c001f872c4b2dc1437a9d"
-      }
-    ]
+    "headers": []
   },
   "nativeRuns": {
     "starts": 1,
@@ -793,11 +848,11 @@
       "netlist": 1,
       "svg": 1
     },
-    "seconds": 0.8796,
+    "seconds": 0.9859,
     "fallbacks": []
   },
   "drawingSHA256": {
-    "BETTY-HP.kicad_sch": "84847fef8c5ca4872884b08d8660c709658c6b04b2e7c99a9873a33b646d5f4d",
+    "BETTY-HP.kicad_sch": "750d443ac233e8073e713321c9a80409eaedbd94c8fce734cb1c56719e46729e",
     "BETTY-HP.kicad_pro": "0e96a4b6cdc11f7ebaf307fca62ba7f2799f1aa252e7785a3332380a59e3cc26"
   },
   "plots": [

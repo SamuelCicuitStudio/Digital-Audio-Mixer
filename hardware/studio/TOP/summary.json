@@ -30,19 +30,19 @@
     },
     "issues": {}
   },
-  "pageDecision": "An overview and 3 circuit sheets hold 8 parts. With an A3 limit, a 1.27 mm label is about 3.27 px at the smallest whole-page view on a 1920 x 1080 display. About 1.84x zoom reaches the 6 px review target. No tested single sheet satisfied the constraints and native checks. 26 signals cross sheet boundaries. The selected drawing has 0 label fallbacks, 0 print conflicts and 0 wire crossings. The signal guide fits only in the review viewer for Section_01.",
+  "pageDecision": "An overview and 3 circuit sheets hold 8 parts. With an A4 limit, a 1.27 mm label is about 4.62 px at the smallest whole-page view on a 1920 x 1080 display. About 1.3x zoom reaches the 6 px review target. No tested single sheet satisfied the constraints and native checks. 26 signals cross sheet boundaries. The selected drawing has 0 label fallbacks, 0 print conflicts and 0 wire crossings. The signal guide fits only in the review viewer for Section_01, J8.",
   "visibility": {
     "paper": [
       "A4",
       "A4",
-      "A3",
+      "A4",
       "A4"
     ],
     "sheetSignals": 26,
     "labelFallbacks": 0,
     "wireCrossings": 0,
     "printedConflicts": 0,
-    "zoomForTarget": 1.84
+    "zoomForTarget": 1.3
   },
   "placement": "handoff/placement.json",
   "publication": {
@@ -54,12 +54,12 @@
     "manifest": "review-manifest.json",
     "report": "publication-report.json",
     "sourcePDF": "../handoff/BETTY-TOP.pdf",
-    "pages": 14,
-    "views": 12,
+    "pages": 27,
+    "views": 24,
     "components": 8,
     "warnings": 1,
-    "links": 77,
-    "seconds": 1.575
+    "links": 159,
+    "seconds": 2.039
   },
   "cache": {
     "reused": 18,
@@ -74,7 +74,7 @@
         "netlist": 1,
         "svg": 1
       },
-      "seconds": 1.0022,
+      "seconds": 1.2884,
       "fallbacks": []
     },
     "handoff": {
@@ -84,7 +84,7 @@
         "pdf": 1,
         "erc": 1
       },
-      "seconds": 7.0997,
+      "seconds": 8.9285,
       "fallbacks": []
     }
   },
@@ -99,7 +99,7 @@
   "bypassReview": [],
   "reading": {
     "frames": 8,
-    "wireSegments": 353,
+    "wireSegments": 401,
     "wireCrossings": 0,
     "busEntries": 16,
     "maxJunctionDegree": 2,
@@ -107,6 +107,7 @@
     "localNetworksDetached": 0,
     "sharedFrames": 0,
     "notes": {
+      "design": 14,
       "pcb": 1
     },
     "directLinks": 18,
@@ -133,11 +134,11 @@
   "missingPartFacts": 0,
   "review": "index.html",
   "handoff": "handoff/review.json",
-  "sourceSHA256": "df5d8b6a18a8c22a0095d7f8f39e2724dcc3eb6591380d46fd5cc27729c4d208",
+  "sourceSHA256": "34029438a2f40142dd4542ec06eeeff1f3d6d7578e24c51bd62a43592848af70",
   "electricalSHA256": "3c0a9c3acca19805ffa781108dd112cc45e8583993402e2e43b77a54ab196bfb",
   "changes": [],
   "seconds": {
-    "drawing": 3.61,
-    "package": 9.02
+    "drawing": 4.51,
+    "package": 11.43
   }
 }

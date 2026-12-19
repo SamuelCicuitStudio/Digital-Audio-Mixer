@@ -4,6 +4,16 @@
 # Each section is an ordered list of project-relative paths. A glob picks up
 # new files in an existing family. The generator rejects overlapping sections.
 APPS = {
+    "hardware/studio/models.html": (
+        "Board models, STM32 and HyperRAM",
+        "Inspect eight KiCad views and follow the U2 and U6 capacitors to their supply balls.",
+        "chip",
+    ),
+    "hardware/studio/placement.html": (
+        "PCB placement",
+        "Inspect each board face, drill positions and the placed pad nets.",
+        "chip",
+    ),
     "hardware/studio/index.html": (
         "BETTY schematics",
         "Follow a signal through six C1 boards and their physical cable contacts.",
@@ -15,8 +25,8 @@ APPS = {
         "sliders",
     ),
     "mechanical/board-fit.html": (
-        "Board fit in 3D",
-        "Explore the six-board C1 layout, cable paths and fixing points.",
+        "Enclosure, artwork and board fit",
+        "Inspect the finished case, lift the lid and follow each cable to its board.",
         "cube",
     ),
     "fpga/board-ui/html/index.html": (
@@ -24,10 +34,10 @@ APPS = {
         "Follow logical ports and signal groups.",
         "chip",
     ),
-    "mechanical/mixer-3d.html": (
-        "S020 enclosure and artwork",
-        "Compare the earlier panels and shell finish with the C1 layout.",
-        "cube",
+    "docs/architecture/power-modes.html": (
+        "USB power and phone charging",
+        "Try one mixer on USB, an AC-powered group or a phone on the same port.",
+        "chip",
     ),
     "docs/architecture/patch-planner.html": (
         "Patch planner",
@@ -56,7 +66,6 @@ TITLES = {
     "docs/architecture/BOARD-HANDOFF.md": "Start the BETTY board schematics",
     "fpga/contracts/physical-pins.csv": "Physical FPGA pin proposal A",
     "fpga/contracts/controller-pins.csv": "Controller and peripheral pins",
-    "electronics/boards.csv": "Ten board envelopes and axes",
     "electronics/interfaces.csv": "Carrier signal positions",
     "docs/architecture/CONTROL-PLAN.md": "Mixer controls and hardware responsibilities",
     "fpga/constraints/vivado/prototype.csv": "Prototype pin assignments",
@@ -70,7 +79,7 @@ TITLES = {
     "control-ui/README.md": "Operating the mixer",
     "control-ui/FEATURES.md": "Console feature review",
     "mechanical/BOARD-FIT.md": "Six-board layout and assembly order",
-    "mechanical/board-fit.step": "C1 mechanical assembly",
+    "mechanical/board-fit.step": "C1 assembly with formed lid and six boards",
     "mechanical/board-sizes.csv": "Board dimensions and local frames",
     "mechanical/board-connectors.csv": "Connector positions and orientation",
     "mechanical/board-cables.csv": "Cable paths and guide lengths",
@@ -82,8 +91,7 @@ TITLES = {
     "mechanical/labels/README.md": "Artwork and panel labels",
     "mechanical/labels/Betty-labels-A4.pdf": "Front and rear labels · A4",
     "mechanical/part-bounds.csv": "Component dimensions",
-    "mechanical/mixer-fit.step": "S020 reference assembly",
-    "mechanical/ucs-case-study.step": "Enclosure study",
+    "mechanical/ucs-case-study.step": "Unmachined case reference",
     "mechanical/panel-study.dxf": "Panel study",
     "fpga/docs/FPGA-ARCHITECTURE-REVIEW.md": "Review before changing RTL",
     "fpga/docs/FPGA-CLOCK-MEMORY-REVIEW.md": "Clock and memory budgets",
@@ -104,6 +112,8 @@ TITLES = {
     "fpga/reports/audio_quality/BETTY-routing.wav": "Routing demonstration",
     "fpga/reports/audio_quality/digital-ab.wav": "Digital A/B comparison",
     "tools/handbook/README.md": "Maintaining this handbook",
+    "tools/handbook/review/README.md": "Building the bilingual guide",
+    "DOCUMENTATION-FR-EN.pdf": "Guide de scène / Live sound guide",
     "LICENSE": "Project licensing",
 }
 
@@ -198,6 +208,7 @@ CHAPTERS = [
         {
             "Start here": [
                 "README.md",
+                "DOCUMENTATION-FR-EN.pdf",
                 "docs/architecture/BOARD-HANDOFF.md",
                 "docs/progress/FPGA-NEXT.md",
                 "PROJECT.md",
@@ -255,12 +266,10 @@ CHAPTERS = [
                 "mechanical/board-gaps.csv",
                 "mechanical/board-seats.csv",
             ],
-            "S020 enclosure reference": [
-                "mechanical/mixer-3d.html",
+            "Case, cooling and panel geometry": [
                 "mechanical/README.md",
                 "mechanical/PACKAGING.md",
                 "mechanical/part-bounds.csv",
-                "electronics/boards.csv",
                 "electronics/interfaces.csv",
                 "mechanical/board-plan.svg",
             ],
@@ -291,15 +300,21 @@ CHAPTERS = [
         {
             "C1 board schematics": [
                 "hardware/README.md",
+                "hardware/PCB.md",
+                "hardware/studio/placement.html",
+                "hardware/studio/models.html",
+                "hardware/studio/3dmodels/README.md",
                 "hardware/studio/index.html",
                 "hardware/studio/harness.csv",
                 "hardware/REVIEW.md",
+                "hardware/traceforge-feedback/README.md",
             ],
             "System map": [
                 "docs/architecture/SYSTEM.md",
                 "docs/architecture/CONTROL-PLAN.md",
                 "fpga/docs/FPGA-INTERCONNECT.md",
                 "fpga/docs/HARDWARE-REQUIREMENTS.md",
+                "docs/architecture/power-modes.html",
                 "docs/research/POWER.md",
             ],
             "Audio and network": [
@@ -393,6 +408,7 @@ CHAPTERS = [
             ],
             "Authoring": [
                 "tools/handbook/README.md",
+                "tools/handbook/review/README.md",
                 "docs/decisions/ADR-TEMPLATE.md",
                 "docs/progress/SESSION-TEMPLATE.md",
             ],

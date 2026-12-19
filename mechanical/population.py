@@ -4,7 +4,6 @@ All mounting shoulders are at Z=0 on the INNER face. Lengths in mm.
 """
 
 import json
-import os
 import subprocess
 from functools import lru_cache
 from pathlib import Path
@@ -14,30 +13,15 @@ import cadquery as cq
 HERE = Path(__file__).resolve().parent
 VENDOR = HERE / "vendor"
 METAL, BLACK, GOLD, TEAL = "#b9c7d2", "#202933", "#d9a754", "#207565"
-KICAD = {
-    "WIFI": "Connector_Coaxial.3dshapes/SMA_Amphenol_132289_EdgeMount.step",
-    "PC": "Connector_USB.3dshapes/USB_C_Receptacle_Amphenol_12401610E4-2A.step",
-}
-# Candidate outlines on the floor plan. X from left, D from front, Y above base.
-# Tuples contain X0, X1, D0, D1, Y0, Y1. Use the bounds to generate the DXF too.
-BOARDS = {
-    "Main": (86, 228, 40, 130, 9, 10.6),
-    "Audio_upper": (7.5, 203.5, 6, 38, 42.85, 44.45),
-    "Audio_lower": (7.5, 203.5, 6, 38, 35.55, 37.15),
-    "LINK": (86, 148, 99, 132, 25.85, 27.45),
-    "Phones": (216.25, 217.85, 6, 32, 3.9, 20.1),
-    "NETWORK": (203.5, 231.5, 6.6, 37, 31.85, 33.45),
-    "Power": (23, 81, 40, 131, 8, 9.6),
-    "USB": (203.5, 217.5, 6, 30, 20.82, 22.42),
-    "WiFi": (203.5, 217.5, 6.5, 29, 67.52, 69.12),
-}
-# Volume above the main PCB for PD, protected VBUS supply and local USB 2.0 High-Speed interface.
-USB_PD = (182, 218, 54, 80, 10.6, 22.6)
-SUPPLY = (26, 78, 42, 129, 9.6, 39.1)
-ENTRY = (29.75, 74.25, 99, 135.25, 42, 72)
-FAN_D, FAN_Y = 65, 48
+# RPS-65-24 outline rotated across the bay. Keep the rear for both entries.
+SUPPLY = (6, 82.2, 42, 92.8, 8.5, 32.5)
+TRAY = (5, 83.2, 40, 94, 6, 7.5)
+SELECTOR = (26, 69, 67, 92, 39, 62)  # protected source selector volume only
+ENTRY = (17.5, 78.5, 99, 135.25, 5, 75.7)
+FAN_D, FAN_Y = 65, 55
 FAN_X = 7
-FAN_BOX = (6.1, 18.5, 45, 85, 28, 68)
+FAN_BOX = (6.1, 18.5, 45, 85, 35, 75)
+VENT_Y = (35, 45, 50, 55, 60, 65, 70)
 # Service windows in carrier blanks avoid showing solid FR4 through the pins.
 # The front audio and rear data connectors need real footprints in ECAD.
 RELIEFS = {
@@ -47,7 +31,6 @@ RELIEFS = {
     + [(x - 6.3, x - 3.8, 119.5, 123.8) for x in (100, 132)]
     + [(x + 3.8, x + 6.3, 128.8, 132.2) for x in (100, 132)]
     + [(x - 13, x - 6, 126.4, 132.2) for x in (100, 132)],
-    "USB": [(205.5, 215.5, 5, 6.3), (205.5, 215.5, 10.5, 13.3)],
     "NETWORK": [
         (217.4, 229.5, 25.5, 28),
         (211.2, 213.7, 6, 10.3),
@@ -65,7 +48,7 @@ def chassis():
                 "node",
                 "--input-type=module",
                 "-e",
-                "import * as geo from './chassis.mjs'; console.log(JSON.stringify(geo));",
+                "import * as geo from './chassis.mjs'; geo.panelSchedule(); console.log(JSON.stringify(geo));",
             ],
             cwd=HERE.parent / "docs" / "architecture" / "visuals",
         )
@@ -73,6 +56,8 @@ def chassis():
 
 
 def block(w, h, d, x=0, y=0, z=0, r=0):
+    if r and abs(h-2*r)<1e-6 and w>h:
+        return cq.Workplane("XY", origin=(x,y,z)).slot2D(w,h).extrude(d).val()
     part = cq.Workplane("XY", origin=(x, y, z)).box(
         w, h, d, centered=(True, True, False)
     )
@@ -88,58 +73,10 @@ def outline(box):
     return cq.Solid.makeBox(x1 - x0, y1 - y0, d1 - d0, (x0, y0, -d1))
 
 
-def boards():
-    for name, coords in BOARDS.items():
-        board = outline(coords)
-        tools = [
-            outline((*bounds, 0, 80)) for bounds in RELIEFS.get(name.split("_")[0], [])
-        ]
-        if tools:
-            board = board.cut(*tools)
-        if name == "Phones":
-            # Vertical carrier beside the NRJ6HF. Space for each contact and
-            # locating post, with relief for the rectangular STEP pin corners.
-            for y in (10.75 - 4.2, 10.75 + 7.23):
-                for d, r in ((4.25, 0.8), (7.45, 1.02), (10.65, 0.8), (16.95, 0.8)):
-                    drill = cq.Solid.makeCylinder(
-                        r, 3, (215.75, y, -4.75 - d), (1, 0, 0)
-                    )
-                    board = board.cut(drill)
-        if name == "Main":
-            # Four example M3 supports, chosen outside the card footprint.
-            for x in (91, 223):
-                for d in (45, 125):
-                    board = board.cut(
-                        cq.Solid.makeCylinder(1.65, 4, (x, 8, -d), (0, 1, 0))
-                    )
-                    standoff = post(6, 0, 6.5).cut(post(3.3, -1, 8))
-                    yield (
-                        f"Post_{x}_{d}",
-                        standoff.rotate((0, 0, 0), (1, 0, 0), -90).translate(
-                            (x, 2.5, -d)
-                        ),
-                        GOLD,
-                    )
-        yield name, board, "#15645b" if name == "Main" else TEAL
-
-
-# Keep the control and cap together while clearing the adjacent TRS terminals.
-DIAL_ADVANCE = 0.6
-
-
-def dial_carrier():
-    # Edge-on board. The relief groups the clip and pin openings for review.
-    return (
-        block(13.5, 18, 1.6, 225.5, 15.5, -14.844)
-        .cut(block(12, 14.8, 4, 225.5, 15, -16))
-        .translate((0, 0, DIAL_ADVANCE))
-    )
-
-
 def vent_tools():
     # Slots in the candidate covers only. No holes through the seam at Y40.
     for x in (1.25, 236.75):
-        for y in (30, 35, 45, 50, 55, 60, 65):
+        for y in VENT_Y:
             yield (
                 block(36, 3, 6, 0, 0, -3, 1.49)
                 .rotate((0, 0, 0), (0, 1, 0), 90)
@@ -160,9 +97,15 @@ def apertures(data):
             "NETWORK": (22.2, 0, 0),
             "LINK A": (24, 0, 0),
             "LINK B": (24, 0, 0),
-            "AC IN": (42, 27.5, 3),
+            "IEC IN": data["iecEntry"]["opening"],
+            "AC IO": data["acEntry"]["opening"],
         }[name]
         yield face, name, x, y, *spec
+        if name == "AC IO":
+            sx, sy, hole = data["acEntry"]["fixings"]
+            for a in (-1, 1):
+                for b in (-1, 1):
+                    yield face, "AC IO fixing", x+a*sx/2, y+b*sy/2, hole, 0, 0
         if name in ("NETWORK", "LINK A", "LINK B"):
             dx, dy = (9.9, 9.9) if name == "NETWORK" else (9.5, 12)
             for sign in (-1, 1):
@@ -216,48 +159,72 @@ def read_step(filename):
     return cq.Compound.makeCompound(solids)
 
 
-def library(key):
-    home = os.environ.get(
-        "KICAD10_3DMODEL_DIR", r"C:\Program Files\KiCad\10.0\share\kicad\3dmodels"
-    )
-    return read_step(Path(home) / KICAD[key])
-
-
 def switched_inlet():
-    """KEB2 4302.2002. Exterior panel at +1.5. Allow space for terminations."""
-    dark = "#11171d"
-    # Nominal housing only. The rear reservation includes termination space.
-    bezel = block(44.5, 30, 2.2, 0, 0, 1.5, 4)
-    housing = block(41.7, 27.2, 24, 0, 0, -22.5, 3)
-    cavity = (
-        cq.Workplane("XY", origin=(0, 0, -14))
-        .polyline(
-            [(-3.9, -8.6), (18.7, -8.6), (18.7, 4), (14.3, 8.6), (0.5, 8.6), (-3.9, 4)]
-        )
-        .close()
-        .extrude(20)
-        .val()
-    )
-    yield (
-        "KEB2",
-        bezel.fuse(housing).cut(cavity, block(12.4, 21, 6, -12.55, 0, -0.7, 1)),
-        BLACK,
-    )
-    yield "socket", block(19, 13, 0.2, 7.4, -0.8, -14), dark
-    for i, (x, y) in enumerate(((0.5, -3.6), (14.3, -3.6), (7.4, 3.5))):
-        yield f"blade{i}", block(2, 4, 14, x, y, -13.8, 0.3), METAL
-
-    # Black plastic rocker, I and O legends. One representative position.
+    """KEB2 family snap-in envelope. Request the unwired variant. Rotate the entire catalogue face together."""
+    ac = chassis()["iecEntry"]
+    w,h,t,r = ac["flange"]
+    bw,bh,depth,br = ac["housing"]
+    z = ac["panel"]
+    dark = "#0e131b"
+    bezel = block(w,h,t,0,0,z,r)
+    housing = block(bw,bh,depth,0,0,z-depth,br)
+    socket = (cq.Workplane("XY",origin=(0,0,-14))
+              .polyline([tuple(p) for p in ac["socket"]]).close().extrude(20).val())
+    switch = block(20.4,24.2,8,-8.75,0,-2,1.0)
+    yield "KEB2", bezel.fuse(housing).cut(socket,switch), BLACK
+    # A dark recess, keyed on the right. The earth blade is closer to the mouth.
+    floor = (cq.Workplane("XY",origin=(0,0,-14))
+             .polyline([tuple(p) for p in ac["socket"]]).close().extrude(0.2).val())
+    yield "cavity", floor, dark
+    for i,(x,y) in enumerate(ac["blades"]):
+        blade = block(4,2,15.6 if i==2 else 13.6,x,y,-13.8,.3)
+        yield f"blade{i}", blade, METAL
+    # Generic spring profiles and contact extents. These represent occupied
+    # space only. They deliberately carry no internal circuit detail.
+    for side in (-1,1):
+        tab = (cq.Workplane("XZ").polyline([(20.85,-10),(22.5,0),
+               (20.85,0)]).close().extrude(6,both=True).val())
+        yield "spring", tab if side>0 else tab.mirror("YZ"), BLACK
+    for i,(x,y) in enumerate([(-11,5),(-11,-5),(8.8,7),(8.8,-7),(12.8,0)]):
+        reach = 25.5 if i<2 else 27.7
+        yield "tail", block(.8,4.8,reach-depth,x,y,z-reach), METAL
+    # Local switch on the left. Both legends turn with the module.
+    cx,cy,rw,rh = ac["rocker"]
+    yield "well", block(20.35,24.15,.5,-8.75,0,-2,.9), dark
     def on_switch(s):
-        return rx(s, -9).translate((-12.55, 0, 3.3))
+        return ry(s,8).translate((cx,cy,2.3))
+    yield "rocker", on_switch(block(rw,rh,4.6,0,0,-2.3,1.4)), "#39414e"
+    yield "I", on_switch(block(3.5,.65,.1,-4.4,0,2.3)), "#f4f5fc"
+    yield "O", on_switch(post(3.6,2.3,2.4,4.2,0).cut(post(2.5,2,2.5,4.2,0))), "#f4f5fc"
 
-    yield "rocker", on_switch(block(11.6, 19.6, 4.4, 0, 0, -2.2, 1.4)), "#3b434c"
-    yield "I", on_switch(block(0.65, 4, 0.08, 0, 5, 2.2)), "#f4f5fc"
-    yield (
-        "O",
-        on_switch(post(4.4, 2.2, 2.28, 0, -5).cut(post(3.2, 2, 3, 0, -5))),
-        "#f4f5fc",
-    )
+
+def ac_coupler(vendor):
+    """NAC3PX-TOP, shared front flange. Detailed supplier solid for --vendor."""
+    ac = chassis()["acEntry"]
+    z = ac["panel"]
+    if vendor:
+        solid = read_step(VENDOR / "NAC3PX-TOP.stp")
+        yield "NAC3PX-TOP", rx(solid,90).translate((-15.2,0,z)), BLACK
+        return
+    w,h,t,r = ac["flange"]
+    sx,sy,d = ac["fixings"]
+    holes = [post(d,z-1,z+t+1,i*sx/2,j*sy/2) for i in (-1,1) for j in (-1,1)]
+    flange = block(w,h,t,0,0,z,r).cut(*holes)
+    # Lightweight face for the public assembly. Keys, contact details and
+    # sealed bridge are indicative. Envelope and fasteners use the drawing.
+    for i,(x,diam,reach) in enumerate(ac["sockets"]):
+        end = z+t+reach
+        bore = 14 if not i else 19.5
+        shoulder = 16 if not i else 13
+        flange = flange.fuse(post(diam,z-shoulder,end,x)).cut(
+            post(bore,z-8,end+1,x),block(5,4,12,x,bore/2,end-11))
+        yield "insert", post(bore-4,z-8,end-1,x).cut(post(bore-8,z-7,end,x)), "#333942"
+        yield "centre", post(3.2,z-7,end-3,x), METAL if not i else BLACK
+        yield "ring", post(diam-1,end,end+.01,x).cut(post(diam-2,end-1,end+1,x)), "#555b65"
+    yield "TRUE1", flange, BLACK
+    yield "bridge",block(33,15,4,3,0,z-20,2),BLACK
+    for x,y in [(-20,-3),(-11,-3),(-15.2,4)]:
+        yield "terminal",block(.8,6.3,13.8,x,y,z-29.8),METAL
 
 
 def handrails(width, height, grips):
@@ -308,25 +275,6 @@ def power_module():
     # Space claim only. No conductor, insulator or insulation distance is inferred.
     x0, x1, d0, d1, y0, y1 = SUPPLY
     return block(x1 - x0, y1 - y0, d1 - d0, (x0 + x1) / 2, (y0 + y1) / 2, -d1, 1.8)
-
-
-def phones_level(vendor):
-    # Control request only. Leave room behind the printed panel for the collar.
-    if vendor:
-        part = read_step(VENDOR / "RK09K1130-20.STEP")
-        yield "RK09K1130A5R", part.translate((0, 0, -2)), BLACK
-    else:
-        yield "housing", block(9, 11.8, 5, 0, -0.4, -6.6, 0.5), BLACK
-        yield "shaft", post(6, -1.6, 11.5064), METAL
-        yield "pins", block(6, 0.5, 5.6, 0, -6, -12.2), GOLD
-        for x in (-4.8, 4.8):
-            yield f"clip_{x}", block(0.6, 7.6, 8, x, 0, -10), METAL
-    # Optional slip-on cap, with a short pointer. Fit and retention to test.
-    cap = post(11.5, 4.5, 14).cut(post(6.25, 4, 12.5))
-    for i in range(24):
-        cap = cap.cut(rz(post(0.8, 4, 15, 5.9, 0), i * 15))
-    yield "cap", cap, "#687d8c"
-    yield "pointer", block(0.85, 3, 0.12, 0, 3.4, 14, 0.3), "#f6feff"
 
 
 def network(control, vendor):
@@ -395,26 +343,12 @@ def headphones(vendor):
 
 
 def population(name, vendor):
-    if name == "AC IN":
+    if name == "AC IO":
+        yield from ac_coupler(vendor)
+    elif name=="IEC IN":
         yield from switched_inlet()
-    elif name == "PHONES LEVEL":
-        for key, shape, color in phones_level(vendor):
-            yield key, shape.translate((0, 0, DIAL_ADVANCE)), color
-    elif name == "WI-FI":
-        yield (
-            "132289",
-            ry(rx(library("WIFI"), -90), -90).translate((0, -0.38, -4.19)),
-            GOLD,
-        )
-        yield "nut", nut(8, 1.5, 2.2, 6.45), GOLD
     elif name == "MAIN PHONES":
         yield from headphones(vendor)
-    elif name == "USB-C":
-        yield (
-            "12401610E4_2A",
-            rx(library("PC"), -90).translate((0, -1.58, -5.23 + 1.65)),
-            METAL,
-        )
     elif name in ("NETWORK", "LINK A", "LINK B"):
         yield from network(name == "NETWORK", vendor)
     else:
@@ -422,12 +356,12 @@ def population(name, vendor):
 
 
 def fan_bracket():
-    """Proposed removable L bracket on the floor. Keep the upper cover free."""
-    face = block(40, 65.5, 1, 0, -12.75, 5.5).cut(post(37, 5, 7))
+    """Upper bracket next to the lid. Allow for a detachable fan lead."""
+    face = block(40, 42.5, 1, 0, 1.25, 5.5).cut(post(37, 5, 7))
     for u in (-16, 16):
         for v in (-16, 16):
             face = face.cut(post(4.3, 5, 7, u, v))
-    foot = block(40, 1, 3, 0, -45, 6.5)
+    foot = block(40, 1, 7, 0, 22, 6.5)
     return ry(face.fuse(foot), 90).translate((0, FAN_Y, -FAN_D))
 
 

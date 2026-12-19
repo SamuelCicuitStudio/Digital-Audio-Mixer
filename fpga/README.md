@@ -4,15 +4,21 @@
 
 **One XC7A200T-2FBG484I per unit** · [System wiring and FPGA signals](docs/FPGA-INTERCONNECT.md) · [Architecture](docs/FPGA-ARCHITECTURE.md) · [Phase gates](docs/FPGA-DEVELOPMENT-ROADMAP.md) · [Validation and current status](docs/FPGA-VALIDATION-REPORT.md)
 
-**Phase 9 · [Board requirements and package checks](docs/PHASE-9-RESULTS.md)**. The board study reserves 112 user positions, or 168 with the optional memory example. Five invalid package assumptions were rejected. [Phase 7 timing](docs/PHASE-7-RESULTS.md) remains open. Keep the hardware decision on hold while verifying revised timing, physical crossings and the controller interfaces.
+**Current C1 board study.** The [physical register](contracts/physical-pins.csv) records proposed assignments and reserves. [U6](docs/MEMORY-ARCHITECTURE.md#c1-external-memory-on-main) reserves twelve signals for 8 MiB HyperRAM. A controller and timing qualification remain open. The earlier [Phase 9](docs/PHASE-9-RESULTS.md) capacity estimates describe a different interface. Keep hardware selection on hold.
 
 [USB startup correction](docs/FPGA-ENGINEERING-AUDIT.md#b32) · Revision U prevents the timing leader from playing local USB while waiting for the first remote PC request in a synchronized chain. Its simulation results are separate from the ISE run on revision T.
 
-[Open the board UI](board-ui/README.md) · [Interface review](contracts/README.md). Inspect all 36 internal ports, compare the bank reservations with and without optional memory, and export signals to CSV. No physical pins have been assigned.
+[Open the board UI](board-ui/README.md) · [Interface review](contracts/README.md). Inspect all 36 internal ports, compare the bank reservations with and without optional memory, and export signals to CSV. Use the C1 physical register for the current proposal.
 
 [See the controls and limits for each input](docs/FEATURES.md). [Listen to an actual Verilog routing simulation](docs/HEAR-THE-MIXER.md) and reproduce it on a PC.
 
 **Native Windows build** · [Vivado 2025.2 project and checkpoints](projects/vivado/README.md) · [Clock constraints](constraints/vivado/README.md). The AE parallel prototype wraps 31 mixer sources with registered I/O. It retains 12 mono strips, eight EQ bands per input and the 125 MHz core target. Build outputs stay under `fpga/build/vivado/`.
+
+## Current output and power boundary
+
+- [Twelve mono headphone sends](experiments/aux_phones/README.md) use existing FLEX playback slots and a separate simulation build. The default remains balanced line. No control pins are assigned to an unbuilt headphone stage.
+- [P48 requests and input hold](docs/INTEGRATION-INTERFACE.md#ac-input-hold-and-p48-status) stay separate from the STM32 and U82 switch requests. The guard cannot sense voltage or safely authorize the physical circuit alone.
+- The local rocker, IEC and TRUE1 input exclusion and rack outlet are [hardware responsibilities](../docs/research/POWER.md#local-power-and-service). USB permission handles audio. It conveys no power contract.
 
 ## Keep the ISE reference available
 

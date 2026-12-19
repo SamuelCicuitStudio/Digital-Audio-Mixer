@@ -1,17 +1,23 @@
 # Schematic notes
 
-## 10k linear / LEVEL  /  Sheet 1
+## LEVEL / 10k linear  /  Sheet 1
 
-**PCB**  RV1  /  Underside. Confirm shaft, clockwise travel and supporting bracket.  /  see C1 mechanical schedule
+**PCB**  RV1  /  Mount under board.
 
-## W04 / 3 contacts  /  Sheet 1
+RV1  /  Wiper feeds MAIN ADC.
 
-**PCB**  J3  /  W04  Underside. Dress against the right wall.  /  see C1 mechanical schedule
+## W04 / MAIN J104  /  Sheet 1
 
-## USB 2.0 device  /  Sheet 1
+J3  /  Pin 1 is LEVEL_LOW.
 
-**PCB**  J1  /  Socket axis Y 25.18 mm. Confirm panel cut and shell anchors.  /  see C1 mechanical schedule
+## USB-C / USB 2.0  /  Sheet 1
 
-## W08 / 10 contacts  /  Sheet 1
+**PCB**  J1  /  Shell to chassis.
 
-**PCB**  J2  /  W08  Side entry. Guide the tail below MAIN.  /  see C1 mechanical schedule
+J1  /  USB 2.0 data only.
+
+## W08 / MAIN J108  /  Sheet 1
+
+**PCB**  J2  /  Keep D+ and D- paired.
+
+J2  /  CC1 and CC2 to MAIN.

@@ -21,7 +21,7 @@
   },
   "interfacePolicy": {
     "globals": [],
-    "maxPaper": "A3"
+    "maxPaper": "A4"
   },
   "status": "verified",
   "sheets": [
@@ -34,19 +34,19 @@
       "positions": {
         "RV1": [
           16.51,
-          17.78
+          20.32
         ],
         "J3": [
           96.52,
-          17.78
+          20.32
         ],
         "J1": [
           149.86,
-          17.78
+          20.32
         ],
         "J2": [
           229.87,
-          17.78
+          20.32
         ]
       },
       "functionalGroups": [],
@@ -64,7 +64,7 @@
         560.07,
         1,
         0.9911,
-        36881,
+        35552,
         0
       ],
       "directLinks": [
@@ -106,7 +106,7 @@
         "sheets": 0,
         "sheetPins": 0,
         "rectangles": 4,
-        "notes": 15,
+        "notes": 17,
         "drawnWireMm": 961.39,
         "wireCrossings": 4,
         "namedBusBranches": 0,
@@ -115,7 +115,7 @@
       "inkReview": {
         "svg": "BETTY-USB.svg",
         "status": "clear",
-        "texts": 128,
+        "texts": 130,
         "wireSegments": 109,
         "warnings": [],
         "coverage": {
@@ -135,7 +135,7 @@
       "renderer": "device",
       "box": [
         67.31,
-        66.04
+        60.96
       ],
       "missingRatings": {},
       "references": [
@@ -144,7 +144,7 @@
       "partFacts": {
         "RV1": [
           "PTV09A-7020F-B103",
-          "Potentiometer_THT:Potentiometer_Bourns_PTV09A-2_Single_Horizontal"
+          "BETTY:PTV09A-7"
         ]
       },
       "sourceComponents": 1,
@@ -156,15 +156,29 @@
         "notes": [
           {
             "kind": "pcb",
-            "text": "RV1  /  Underside. Confirm shaft, clockwise travel and supporting bracket.  /  see C1 mechanical schedule",
+            "text": "RV1  /  Mount under board.",
             "references": [
               "RV1"
             ],
             "evidence": {
-              "kind": "pcb",
               "ref": "RV1",
-              "text": "Underside. Confirm shaft, clockwise travel and supporting bracket.",
-              "source": "C1 mechanical schedule",
+              "kind": "pcb",
+              "text": "Mount under board.",
+              "missing": [],
+              "status": "specified"
+            },
+            "printed": true
+          },
+          {
+            "kind": "design",
+            "text": "RV1  /  Wiper feeds MAIN ADC.",
+            "references": [
+              "RV1"
+            ],
+            "evidence": {
+              "ref": "RV1",
+              "kind": "design",
+              "text": "Wiper feeds MAIN ADC.",
               "missing": [],
               "status": "specified"
             },
@@ -175,9 +189,8 @@
         "design": "",
         "lines": [
           "RV1",
-          "  - PCB   Underside. Confirm shaft,",
-          "    clockwise travel and supporting",
-          "    bracket.   [C1 mechanical schedule]"
+          "  - PCB   Mount under board.",
+          "  - Wiper feeds MAIN ADC."
         ]
       },
       "symbol": {
@@ -222,7 +235,7 @@
       "renderer": "device",
       "box": [
         40.64,
-        44.45
+        49.53
       ],
       "missingRatings": {},
       "references": [
@@ -242,27 +255,27 @@
       "reading": {
         "notes": [
           {
-            "kind": "pcb",
-            "text": "J3  /  W04  Underside. Dress against the right wall.  /  see C1 mechanical schedule",
+            "kind": "design",
+            "text": "J3  /  Pin 1 is LEVEL_LOW.",
             "references": [
               "J3"
             ],
             "evidence": {
-              "kind": "pcb",
               "ref": "J3",
-              "text": "W04  Underside. Dress against the right wall.",
-              "source": "C1 mechanical schedule",
+              "kind": "design",
+              "text": "Pin 1 is LEVEL_LOW.",
               "missing": [],
               "status": "specified"
             },
-            "printed": false
+            "printed": true
           }
         ],
         "review": [],
         "design": "",
         "lines": [
-          "NOTES   J3   See",
-          "review (1)"
+          "J3",
+          "  - Pin 1 is",
+          "    LEVEL_LOW."
         ]
       },
       "symbol": {
@@ -293,7 +306,7 @@
       "renderer": "device",
       "box": [
         67.31,
-        140.97
+        135.89
       ],
       "missingRatings": {},
       "references": [
@@ -314,15 +327,29 @@
         "notes": [
           {
             "kind": "pcb",
-            "text": "J1  /  Socket axis Y 25.18 mm. Confirm panel cut and shell anchors.  /  see C1 mechanical schedule",
+            "text": "J1  /  Shell to chassis.",
             "references": [
               "J1"
             ],
             "evidence": {
-              "kind": "pcb",
               "ref": "J1",
-              "text": "Socket axis Y 25.18 mm. Confirm panel cut and shell anchors.",
-              "source": "C1 mechanical schedule",
+              "kind": "pcb",
+              "text": "Shell to chassis.",
+              "missing": [],
+              "status": "specified"
+            },
+            "printed": true
+          },
+          {
+            "kind": "design",
+            "text": "J1  /  USB 2.0 data only.",
+            "references": [
+              "J1"
+            ],
+            "evidence": {
+              "ref": "J1",
+              "kind": "design",
+              "text": "USB 2.0 data only.",
               "missing": [],
               "status": "specified"
             },
@@ -333,9 +360,8 @@
         "design": "",
         "lines": [
           "J1",
-          "  - PCB   Socket axis Y 25.18 mm.",
-          "    Confirm panel cut and shell",
-          "    anchors.   [C1 mechanical schedule]"
+          "  - PCB   Shell to chassis.",
+          "  - USB 2.0 data only."
         ]
       },
       "symbol": {
@@ -390,7 +416,7 @@
       "renderer": "device",
       "box": [
         48.26,
-        105.41
+        120.65
       ],
       "missingRatings": {},
       "references": [
@@ -411,25 +437,42 @@
         "notes": [
           {
             "kind": "pcb",
-            "text": "J2  /  W08  Side entry. Guide the tail below MAIN.  /  see C1 mechanical schedule",
+            "text": "J2  /  Keep D+ and D- paired.",
             "references": [
               "J2"
             ],
             "evidence": {
-              "kind": "pcb",
               "ref": "J2",
-              "text": "W08  Side entry. Guide the tail below MAIN.",
-              "source": "C1 mechanical schedule",
+              "kind": "pcb",
+              "text": "Keep D+ and D- paired.",
               "missing": [],
               "status": "specified"
             },
-            "printed": false
+            "printed": true
+          },
+          {
+            "kind": "design",
+            "text": "J2  /  CC1 and CC2 to MAIN.",
+            "references": [
+              "J2"
+            ],
+            "evidence": {
+              "ref": "J2",
+              "kind": "design",
+              "text": "CC1 and CC2 to MAIN.",
+              "missing": [],
+              "status": "specified"
+            },
+            "printed": true
           }
         ],
         "review": [],
         "design": "",
         "lines": [
-          "NOTES   J2   See review (1)"
+          "J2",
+          "  - PCB   Keep D+",
+          "    and D- paired.",
+          "  - CC1 and CC2 to MAIN."
         ]
       },
       "symbol": {
@@ -470,9 +513,9 @@
     {
       "sheet": "BETTY-USB",
       "page": 1,
-      "title": "10k linear / LEVEL",
+      "title": "LEVEL / 10k linear",
       "titles": [
-        "10k linear / LEVEL"
+        "LEVEL / 10k linear"
       ],
       "blocks": [
         "RV1"
@@ -488,15 +531,29 @@
       "notes": [
         {
           "kind": "pcb",
-          "text": "RV1  /  Underside. Confirm shaft, clockwise travel and supporting bracket.  /  see C1 mechanical schedule",
+          "text": "RV1  /  Mount under board.",
           "references": [
             "RV1"
           ],
           "evidence": {
-            "kind": "pcb",
             "ref": "RV1",
-            "text": "Underside. Confirm shaft, clockwise travel and supporting bracket.",
-            "source": "C1 mechanical schedule",
+            "kind": "pcb",
+            "text": "Mount under board.",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        },
+        {
+          "kind": "design",
+          "text": "RV1  /  Wiper feeds MAIN ADC.",
+          "references": [
+            "RV1"
+          ],
+          "evidence": {
+            "ref": "RV1",
+            "kind": "design",
+            "text": "Wiper feeds MAIN ADC.",
             "missing": [],
             "status": "specified"
           },
@@ -505,9 +562,9 @@
       ],
       "rect": [
         16.51,
-        17.78,
+        20.32,
         67.31,
-        68.58
+        63.5
       ],
       "pageSize": [
         297,
@@ -518,9 +575,9 @@
     {
       "sheet": "BETTY-USB",
       "page": 1,
-      "title": "W04 / 3 contacts",
+      "title": "W04 / MAIN J104",
       "titles": [
-        "W04 / 3 contacts"
+        "W04 / MAIN J104"
       ],
       "blocks": [
         "J3"
@@ -535,27 +592,26 @@
       ],
       "notes": [
         {
-          "kind": "pcb",
-          "text": "J3  /  W04  Underside. Dress against the right wall.  /  see C1 mechanical schedule",
+          "kind": "design",
+          "text": "J3  /  Pin 1 is LEVEL_LOW.",
           "references": [
             "J3"
           ],
           "evidence": {
-            "kind": "pcb",
             "ref": "J3",
-            "text": "W04  Underside. Dress against the right wall.",
-            "source": "C1 mechanical schedule",
+            "kind": "design",
+            "text": "Pin 1 is LEVEL_LOW.",
             "missing": [],
             "status": "specified"
           },
-          "printed": false
+          "printed": true
         }
       ],
       "rect": [
         96.52,
-        17.78,
+        20.32,
         40.64,
-        52.07
+        57.15
       ],
       "pageSize": [
         297,
@@ -566,9 +622,9 @@
     {
       "sheet": "BETTY-USB",
       "page": 1,
-      "title": "USB 2.0 device",
+      "title": "USB-C / USB 2.0",
       "titles": [
-        "USB 2.0 device"
+        "USB-C / USB 2.0"
       ],
       "blocks": [
         "J1"
@@ -588,15 +644,29 @@
       "notes": [
         {
           "kind": "pcb",
-          "text": "J1  /  Socket axis Y 25.18 mm. Confirm panel cut and shell anchors.  /  see C1 mechanical schedule",
+          "text": "J1  /  Shell to chassis.",
           "references": [
             "J1"
           ],
           "evidence": {
-            "kind": "pcb",
             "ref": "J1",
-            "text": "Socket axis Y 25.18 mm. Confirm panel cut and shell anchors.",
-            "source": "C1 mechanical schedule",
+            "kind": "pcb",
+            "text": "Shell to chassis.",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        },
+        {
+          "kind": "design",
+          "text": "J1  /  USB 2.0 data only.",
+          "references": [
+            "J1"
+          ],
+          "evidence": {
+            "ref": "J1",
+            "kind": "design",
+            "text": "USB 2.0 data only.",
             "missing": [],
             "status": "specified"
           },
@@ -605,9 +675,9 @@
       ],
       "rect": [
         149.86,
-        17.78,
+        20.32,
         67.31,
-        140.97
+        135.89
       ],
       "pageSize": [
         297,
@@ -618,9 +688,9 @@
     {
       "sheet": "BETTY-USB",
       "page": 1,
-      "title": "W08 / 10 contacts",
+      "title": "W08 / MAIN J108",
       "titles": [
-        "W08 / 10 contacts"
+        "W08 / MAIN J108"
       ],
       "blocks": [
         "J2"
@@ -640,26 +710,40 @@
       "notes": [
         {
           "kind": "pcb",
-          "text": "J2  /  W08  Side entry. Guide the tail below MAIN.  /  see C1 mechanical schedule",
+          "text": "J2  /  Keep D+ and D- paired.",
           "references": [
             "J2"
           ],
           "evidence": {
-            "kind": "pcb",
             "ref": "J2",
-            "text": "W08  Side entry. Guide the tail below MAIN.",
-            "source": "C1 mechanical schedule",
+            "kind": "pcb",
+            "text": "Keep D+ and D- paired.",
             "missing": [],
             "status": "specified"
           },
-          "printed": false
+          "printed": true
+        },
+        {
+          "kind": "design",
+          "text": "J2  /  CC1 and CC2 to MAIN.",
+          "references": [
+            "J2"
+          ],
+          "evidence": {
+            "ref": "J2",
+            "kind": "design",
+            "text": "CC1 and CC2 to MAIN.",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
         }
       ],
       "rect": [
         229.87,
-        17.78,
+        20.32,
         48.26,
-        116.84
+        132.08
       ],
       "pageSize": [
         297,
@@ -676,7 +760,7 @@
         "parts": 4,
         "pins": 43,
         "frames": 4,
-        "frameFill": 0.65,
+        "frameFill": 0.657,
         "portrait": false,
         "reviewFit": {
           "viewportPx": [
@@ -690,7 +774,7 @@
         }
       }
     ],
-    "paperLimit": "A3",
+    "paperLimit": "A4",
     "wholePageView": {
       "viewportPx": [
         1920,
@@ -719,7 +803,7 @@
     "printedConflicts": 0
   },
   "planning": {
-    "rationale": "One A4 sheet holds 4 parts. With an A3 limit, a 1.27 mm label is about 6.53 px at the smallest whole-page view on a 1920 x 1080 display. The selected drawing has 0 label fallbacks, 0 print conflicts and 4 wire crossings.",
+    "rationale": "One A4 sheet holds 4 parts. With an A4 limit, a 1.27 mm label is about 6.53 px at the smallest whole-page view on a 1920 x 1080 display. The selected drawing has 0 label fallbacks, 0 print conflicts and 4 wire crossings.",
     "selected": "flat",
     "alternatives": [
       {
@@ -741,7 +825,7 @@
               "parts": 4,
               "pins": 43,
               "frames": 4,
-              "frameFill": 0.65,
+              "frameFill": 0.657,
               "portrait": false,
               "reviewFit": {
                 "viewportPx": [
@@ -755,7 +839,7 @@
               }
             }
           ],
-          "paperLimit": "A3",
+          "paperLimit": "A4",
           "wholePageView": {
             "viewportPx": [
               1920,
@@ -802,9 +886,9 @@
           "wireCrossings": 19,
           "largeUnits": 0.0,
           "extraUnits": 0.0,
-          "blockArea": 0.87
+          "blockArea": 0.88
         },
-        "total": 19.87,
+        "total": 19.88,
         "pages": [
           "A4"
         ],
@@ -831,7 +915,7 @@
               "parts": 4,
               "pins": 43,
               "frames": 4,
-              "frameFill": 0.65,
+              "frameFill": 0.657,
               "portrait": false,
               "reviewFit": {
                 "viewportPx": [
@@ -845,7 +929,7 @@
               }
             }
           ],
-          "paperLimit": "A3",
+          "paperLimit": "A4",
           "wholePageView": {
             "viewportPx": [
               1920,
@@ -892,9 +976,9 @@
           "wireCrossings": 19,
           "largeUnits": 0.0,
           "extraUnits": 0.0,
-          "blockArea": 0.87
+          "blockArea": 0.88
         },
-        "total": 19.87,
+        "total": 19.88,
         "pages": [
           "A4"
         ]
@@ -922,7 +1006,7 @@
         },
         "crossingSignals": [],
         "comparedTo": "flat",
-        "measuredCost": 19.87,
+        "measuredCost": 19.88,
         "reason": "Even perfect routing and full sheet use cannot improve the measured score."
       },
       {
@@ -958,7 +1042,7 @@
           "USB_DP"
         ],
         "comparedTo": "flat",
-        "measuredCost": 19.87,
+        "measuredCost": 19.88,
         "reason": "Even perfect routing and full sheet use cannot improve the measured score."
       }
     ],
@@ -971,7 +1055,7 @@
     "groups": [
       {
         "id": "493d650d8d15",
-        "name": "USB 2.0 device",
+        "name": "USB-C / USB 2.0",
         "blocks": [
           "J1"
         ],
@@ -1001,15 +1085,14 @@
         "pcbNotes": [
           {
             "kind": "pcb",
-            "text": "J1  /  Socket axis Y 25.18 mm. Confirm panel cut and shell anchors.  /  see C1 mechanical schedule",
+            "text": "J1  /  Shell to chassis.",
             "references": [
               "J1"
             ],
             "evidence": {
-              "kind": "pcb",
               "ref": "J1",
-              "text": "Socket axis Y 25.18 mm. Confirm panel cut and shell anchors.",
-              "source": "C1 mechanical schedule",
+              "kind": "pcb",
+              "text": "Shell to chassis.",
               "missing": [],
               "status": "specified"
             },
@@ -1021,7 +1104,7 @@
       },
       {
         "id": "454763061e4b",
-        "name": "W08 / 10 contacts",
+        "name": "W08 / MAIN J108",
         "blocks": [
           "J2"
         ],
@@ -1051,19 +1134,18 @@
         "pcbNotes": [
           {
             "kind": "pcb",
-            "text": "J2  /  W08  Side entry. Guide the tail below MAIN.  /  see C1 mechanical schedule",
+            "text": "J2  /  Keep D+ and D- paired.",
             "references": [
               "J2"
             ],
             "evidence": {
-              "kind": "pcb",
               "ref": "J2",
-              "text": "W08  Side entry. Guide the tail below MAIN.",
-              "source": "C1 mechanical schedule",
+              "kind": "pcb",
+              "text": "Keep D+ and D- paired.",
               "missing": [],
               "status": "specified"
             },
-            "printed": false
+            "printed": true
           }
         ],
         "pinNetworks": [],
@@ -1071,7 +1153,7 @@
       },
       {
         "id": "804f4f163b25",
-        "name": "W04 / 3 contacts",
+        "name": "W04 / MAIN J104",
         "blocks": [
           "J3"
         ],
@@ -1095,30 +1177,13 @@
             "RV1"
           ]
         },
-        "pcbNotes": [
-          {
-            "kind": "pcb",
-            "text": "J3  /  W04  Underside. Dress against the right wall.  /  see C1 mechanical schedule",
-            "references": [
-              "J3"
-            ],
-            "evidence": {
-              "kind": "pcb",
-              "ref": "J3",
-              "text": "W04  Underside. Dress against the right wall.",
-              "source": "C1 mechanical schedule",
-              "missing": [],
-              "status": "specified"
-            },
-            "printed": false
-          }
-        ],
+        "pcbNotes": [],
         "pinNetworks": [],
         "source": "schematic"
       },
       {
         "id": "3b920b67ceca",
-        "name": "10k linear / LEVEL",
+        "name": "LEVEL / 10k linear",
         "blocks": [
           "RV1"
         ],
@@ -1145,15 +1210,14 @@
         "pcbNotes": [
           {
             "kind": "pcb",
-            "text": "RV1  /  Underside. Confirm shaft, clockwise travel and supporting bracket.  /  see C1 mechanical schedule",
+            "text": "RV1  /  Mount under board.",
             "references": [
               "RV1"
             ],
             "evidence": {
-              "kind": "pcb",
               "ref": "RV1",
-              "text": "Underside. Confirm shaft, clockwise travel and supporting bracket.",
-              "source": "C1 mechanical schedule",
+              "kind": "pcb",
+              "text": "Mount under board.",
               "missing": [],
               "status": "specified"
             },
@@ -1173,7 +1237,7 @@
     "moduleUnits": [],
     "parallelInterfaces": [],
     "matchingInventories": [],
-    "pageDecision": "One A4 sheet holds 4 parts. With an A3 limit, a 1.27 mm label is about 6.53 px at the smallest whole-page view on a 1920 x 1080 display. The selected drawing has 0 label fallbacks, 0 print conflicts and 4 wire crossings."
+    "pageDecision": "One A4 sheet holds 4 parts. With an A4 limit, a 1.27 mm label is about 6.53 px at the smallest whole-page view on a 1920 x 1080 display. The selected drawing has 0 label fallbacks, 0 print conflicts and 4 wire crossings."
   },
   "cache": {
     "reused": 5,
@@ -1727,11 +1791,11 @@
       "netlist": 2,
       "svg": 2
     },
-    "seconds": 1.6804,
+    "seconds": 1.9519,
     "fallbacks": []
   },
   "drawingSHA256": {
-    "BETTY-USB.kicad_sch": "fc35e84565ff5a05c40378d41aa4d15f8bbeda4c03e1cad1b0e0a03fc8caacec",
+    "BETTY-USB.kicad_sch": "0595f981adf9801ef9d0b3e7b34ced81673f7ac50721b553f0ae18e5fca7fd52",
     "BETTY-USB.kicad_pro": "7468754e5016e3d0212dcac71bf49707ca0bcc18c452d6d14531d72cb12ef1d4"
   },
   "plots": [

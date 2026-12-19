@@ -4,34 +4,48 @@
   "title": "USB-C and LEVEL",
   "annotations": [
     {
-      "kind": "pcb",
       "ref": "RV1",
-      "text": "Underside. Confirm shaft, clockwise travel and supporting bracket.",
-      "source": "C1 mechanical schedule"
+      "kind": "design",
+      "text": "Wiper feeds MAIN ADC."
     },
     {
+      "ref": "RV1",
       "kind": "pcb",
+      "text": "Mount under board."
+    },
+    {
       "ref": "J3",
-      "text": "W04  Underside. Dress against the right wall.",
-      "source": "C1 mechanical schedule"
+      "kind": "design",
+      "text": "Pin 1 is LEVEL_LOW."
     },
     {
-      "kind": "pcb",
       "ref": "J1",
-      "text": "Socket axis Y 25.18 mm. Confirm panel cut and shell anchors.",
-      "source": "C1 mechanical schedule"
+      "kind": "design",
+      "text": "USB 2.0 data only."
     },
     {
+      "ref": "J1",
       "kind": "pcb",
+      "text": "Shell to chassis."
+    },
+    {
       "ref": "J2",
-      "text": "W08  Side entry. Guide the tail below MAIN.",
-      "source": "C1 mechanical schedule"
+      "kind": "design",
+      "text": "CC1 and CC2 to MAIN."
+    },
+    {
+      "ref": "J2",
+      "kind": "pcb",
+      "text": "Keep D+ and D- paired."
     }
   ],
+  "policy": {
+    "maxPaper": "A4"
+  },
   "blocks": [
     {
       "id": "RV1",
-      "title": "10k linear / LEVEL",
+      "title": "LEVEL / 10k linear",
       "renderer": "device",
       "model": {
         "devices": [
@@ -70,7 +84,7 @@
                 "nc": true
               }
             ],
-            "footprint": "Potentiometer_THT:Potentiometer_Bourns_PTV09A-2_Single_Horizontal",
+            "footprint": "BETTY:PTV09A-7",
             "ic_fields": {
               "Description": "Potentiometer",
               "Manufacturer": "Bourns",
@@ -93,7 +107,7 @@
     },
     {
       "id": "J3",
-      "title": "W04 / 3 contacts",
+      "title": "W04 / MAIN J104",
       "renderer": "device",
       "model": {
         "devices": [
@@ -146,7 +160,7 @@
     },
     {
       "id": "J1",
-      "title": "USB 2.0 device",
+      "title": "USB-C / USB 2.0",
       "renderer": "device",
       "model": {
         "devices": [
@@ -349,7 +363,7 @@
     },
     {
       "id": "J2",
-      "title": "W08 / 10 contacts",
+      "title": "W08 / MAIN J108",
       "renderer": "device",
       "model": {
         "devices": [
@@ -492,11 +506,10 @@
       "J2": "passive"
     }
   },
-  "policy": {},
   "sheets": [
     {
       "id": "Section_01",
-      "title": "USB 2.0 device + 3 more",
+      "title": "USB-C / USB 2.0 + 3 more",
       "blocks": [
         "RV1",
         "J3",

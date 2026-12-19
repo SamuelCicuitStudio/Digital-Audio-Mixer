@@ -12,8 +12,7 @@
     "root": "BETTY-BOT.kicad_sch",
     "files": 4,
     "papers": {
-      "A4": 3,
-      "A3": 1
+      "A4": 4
     },
     "status": "pass",
     "overview": {
@@ -51,7 +50,7 @@
   },
   "interfacePolicy": {
     "globals": [],
-    "maxPaper": "A3"
+    "maxPaper": "A4"
   },
   "status": "verified",
   "sheets": [
@@ -192,26 +191,26 @@
     },
     {
       "id": "Section_01",
-      "title": "MAIN-R / F10 / F11 / F12",
+      "title": "FLEX 10 / W02.19-24 + 3 more",
       "paper": "A4",
-      "portrait": false,
+      "portrait": true,
       "banner": false,
       "positions": {
         "J7": [
-          116.84,
-          15.24
+          38.1,
+          24.13
         ],
         "J4": [
-          44.45,
-          74.93
+          106.68,
+          24.13
         ],
         "J5": [
-          115.57,
-          74.93
+          36.83,
+          135.89
         ],
         "J6": [
-          186.69,
-          74.93
+          107.95,
+          135.89
         ]
       },
       "functionalGroups": [],
@@ -244,16 +243,16 @@
         ]
       },
       "sharedFrames": [],
-      "alternatives": 36,
+      "alternatives": 24,
       "score": [
         0,
         0,
         0,
-        0,
+        1,
         0,
         1,
-        0.997,
-        30497,
+        0.9142,
+        29166,
         0
       ],
       "directLinks": [],
@@ -287,7 +286,7 @@
         "sheets": 0,
         "sheetPins": 0,
         "rectangles": 4,
-        "notes": 4,
+        "notes": 15,
         "drawnWireMm": 426.72,
         "wireCrossings": 0,
         "namedBusBranches": 0,
@@ -296,7 +295,7 @@
       "inkReview": {
         "svg": "BETTY-BOT-Section_01.svg",
         "status": "clear",
-        "texts": 108,
+        "texts": 119,
         "wireSegments": 72,
         "warnings": [],
         "coverage": {
@@ -309,19 +308,19 @@
     },
     {
       "id": "J8",
-      "title": "W02 / 40 contacts",
-      "paper": "A3",
+      "title": "W02 / MAIN J102",
+      "paper": "A4",
       "portrait": true,
-      "banner": true,
+      "banner": false,
       "positions": {
         "J8": [
-          95.25,
-          34.29
+          36.83,
+          16.51
         ]
       },
       "functionalGroups": [],
       "signalGuide": {
-        "printed": true,
+        "printed": false,
         "rows": [
           {
             "role": "SHARED",
@@ -372,14 +371,14 @@
       "sharedFrames": [],
       "alternatives": 1,
       "score": [
+        0,
+        0,
+        0,
         1,
         0,
-        0,
         1,
-        0,
-        0,
-        0.9785,
-        34806,
+        0.9845,
+        31410,
         0
       ],
       "directLinks": [],
@@ -387,7 +386,7 @@
       "partialLinks": {},
       "buses": [],
       "metrics": {
-        "wires": 184,
+        "wires": 232,
         "buses": 0,
         "busEntries": 0,
         "junctions": 0,
@@ -413,8 +412,8 @@
         "sheets": 0,
         "sheetPins": 0,
         "rectangles": 1,
-        "notes": 15,
-        "drawnWireMm": 4476.75,
+        "notes": 4,
+        "drawnWireMm": 4250.69,
         "wireCrossings": 0,
         "namedBusBranches": 0,
         "wiredPinGroups": 0
@@ -422,8 +421,8 @@
       "inkReview": {
         "svg": "BETTY-BOT-J8.svg",
         "status": "clear",
-        "texts": 135,
-        "wireSegments": 184,
+        "texts": 116,
+        "wireSegments": 232,
         "warnings": [],
         "coverage": {
           "complete": true,
@@ -435,22 +434,22 @@
     },
     {
       "id": "Section_03",
-      "title": "F07 / F08 / F09",
+      "title": "FLEX 07 / W02.1-6 + 2 more",
       "paper": "A4",
       "portrait": false,
       "banner": true,
       "positions": {
         "J1": [
           44.45,
-          50.8
+          43.18
         ],
         "J2": [
           115.57,
-          50.8
+          43.18
         ],
         "J3": [
           186.69,
-          50.8
+          43.18
         ]
       },
       "functionalGroups": [],
@@ -489,8 +488,8 @@
         0,
         0,
         0,
-        0.7842,
-        18140,
+        0.8071,
+        21295,
         0
       ],
       "directLinks": [],
@@ -524,7 +523,7 @@
         "sheets": 0,
         "sheetPins": 0,
         "rectangles": 3,
-        "notes": 6,
+        "notes": 14,
         "drawnWireMm": 369.57,
         "wireCrossings": 0,
         "namedBusBranches": 0,
@@ -533,7 +532,7 @@
       "inkReview": {
         "svg": "BETTY-BOT-Section_03.svg",
         "status": "clear",
-        "texts": 97,
+        "texts": 105,
         "wireSegments": 63,
         "warnings": [],
         "coverage": {
@@ -553,7 +552,7 @@
       "renderer": "device",
       "box": [
         64.77,
-        87.63
+        102.87
       ],
       "missingRatings": {},
       "references": [
@@ -576,10 +575,45 @@
       ],
       "labelRepairs": [],
       "reading": {
-        "notes": [],
+        "notes": [
+          {
+            "kind": "design",
+            "text": "J1  /  Sleeve to audio GND.",
+            "references": [
+              "J1"
+            ],
+            "evidence": {
+              "ref": "J1",
+              "kind": "design",
+              "text": "Sleeve to audio GND.",
+              "missing": [],
+              "status": "specified"
+            },
+            "printed": true
+          },
+          {
+            "kind": "design",
+            "text": "J1  /  XLR 1 and G to shell.",
+            "references": [
+              "J1"
+            ],
+            "evidence": {
+              "ref": "J1",
+              "kind": "design",
+              "text": "XLR 1 and G to shell.",
+              "missing": [],
+              "status": "specified"
+            },
+            "printed": true
+          }
+        ],
         "review": [],
         "design": "",
-        "lines": []
+        "lines": [
+          "J1",
+          "  - Sleeve to audio GND.",
+          "  - XLR 1 and G to shell."
+        ]
       },
       "symbol": {
         "family": "Connector_Audio:NCJ6FA-H",
@@ -628,7 +662,7 @@
       "renderer": "device",
       "box": [
         64.77,
-        87.63
+        102.87
       ],
       "missingRatings": {},
       "references": [
@@ -651,10 +685,45 @@
       ],
       "labelRepairs": [],
       "reading": {
-        "notes": [],
+        "notes": [
+          {
+            "kind": "design",
+            "text": "J2  /  Sleeve to audio GND.",
+            "references": [
+              "J2"
+            ],
+            "evidence": {
+              "ref": "J2",
+              "kind": "design",
+              "text": "Sleeve to audio GND.",
+              "missing": [],
+              "status": "specified"
+            },
+            "printed": true
+          },
+          {
+            "kind": "design",
+            "text": "J2  /  XLR 1 and G to shell.",
+            "references": [
+              "J2"
+            ],
+            "evidence": {
+              "ref": "J2",
+              "kind": "design",
+              "text": "XLR 1 and G to shell.",
+              "missing": [],
+              "status": "specified"
+            },
+            "printed": true
+          }
+        ],
         "review": [],
         "design": "",
-        "lines": []
+        "lines": [
+          "J2",
+          "  - Sleeve to audio GND.",
+          "  - XLR 1 and G to shell."
+        ]
       },
       "symbol": {
         "family": "Connector_Audio:NCJ6FA-H",
@@ -703,7 +772,7 @@
       "renderer": "device",
       "box": [
         64.77,
-        87.63
+        102.87
       ],
       "missingRatings": {},
       "references": [
@@ -726,10 +795,45 @@
       ],
       "labelRepairs": [],
       "reading": {
-        "notes": [],
+        "notes": [
+          {
+            "kind": "design",
+            "text": "J3  /  Sleeve to audio GND.",
+            "references": [
+              "J3"
+            ],
+            "evidence": {
+              "ref": "J3",
+              "kind": "design",
+              "text": "Sleeve to audio GND.",
+              "missing": [],
+              "status": "specified"
+            },
+            "printed": true
+          },
+          {
+            "kind": "design",
+            "text": "J3  /  XLR 1 and G to shell.",
+            "references": [
+              "J3"
+            ],
+            "evidence": {
+              "ref": "J3",
+              "kind": "design",
+              "text": "XLR 1 and G to shell.",
+              "missing": [],
+              "status": "specified"
+            },
+            "printed": true
+          }
+        ],
         "review": [],
         "design": "",
-        "lines": []
+        "lines": [
+          "J3",
+          "  - Sleeve to audio GND.",
+          "  - XLR 1 and G to shell."
+        ]
       },
       "symbol": {
         "family": "Connector_Audio:NCJ6FA-H",
@@ -778,7 +882,7 @@
       "renderer": "device",
       "box": [
         64.77,
-        87.63
+        102.87
       ],
       "missingRatings": {},
       "references": [
@@ -801,10 +905,45 @@
       ],
       "labelRepairs": [],
       "reading": {
-        "notes": [],
+        "notes": [
+          {
+            "kind": "design",
+            "text": "J4  /  Sleeve to audio GND.",
+            "references": [
+              "J4"
+            ],
+            "evidence": {
+              "ref": "J4",
+              "kind": "design",
+              "text": "Sleeve to audio GND.",
+              "missing": [],
+              "status": "specified"
+            },
+            "printed": true
+          },
+          {
+            "kind": "design",
+            "text": "J4  /  XLR 1 and G to shell.",
+            "references": [
+              "J4"
+            ],
+            "evidence": {
+              "ref": "J4",
+              "kind": "design",
+              "text": "XLR 1 and G to shell.",
+              "missing": [],
+              "status": "specified"
+            },
+            "printed": true
+          }
+        ],
         "review": [],
         "design": "",
-        "lines": []
+        "lines": [
+          "J4",
+          "  - Sleeve to audio GND.",
+          "  - XLR 1 and G to shell."
+        ]
       },
       "symbol": {
         "family": "Connector_Audio:NCJ6FA-H",
@@ -853,7 +992,7 @@
       "renderer": "device",
       "box": [
         64.77,
-        87.63
+        102.87
       ],
       "missingRatings": {},
       "references": [
@@ -876,10 +1015,45 @@
       ],
       "labelRepairs": [],
       "reading": {
-        "notes": [],
+        "notes": [
+          {
+            "kind": "design",
+            "text": "J5  /  Sleeve to audio GND.",
+            "references": [
+              "J5"
+            ],
+            "evidence": {
+              "ref": "J5",
+              "kind": "design",
+              "text": "Sleeve to audio GND.",
+              "missing": [],
+              "status": "specified"
+            },
+            "printed": true
+          },
+          {
+            "kind": "design",
+            "text": "J5  /  XLR 1 and G to shell.",
+            "references": [
+              "J5"
+            ],
+            "evidence": {
+              "ref": "J5",
+              "kind": "design",
+              "text": "XLR 1 and G to shell.",
+              "missing": [],
+              "status": "specified"
+            },
+            "printed": true
+          }
+        ],
         "review": [],
         "design": "",
-        "lines": []
+        "lines": [
+          "J5",
+          "  - Sleeve to audio GND.",
+          "  - XLR 1 and G to shell."
+        ]
       },
       "symbol": {
         "family": "Connector_Audio:NCJ6FA-H",
@@ -928,7 +1102,7 @@
       "renderer": "device",
       "box": [
         64.77,
-        87.63
+        102.87
       ],
       "missingRatings": {},
       "references": [
@@ -951,10 +1125,45 @@
       ],
       "labelRepairs": [],
       "reading": {
-        "notes": [],
+        "notes": [
+          {
+            "kind": "design",
+            "text": "J6  /  Sleeve to audio GND.",
+            "references": [
+              "J6"
+            ],
+            "evidence": {
+              "ref": "J6",
+              "kind": "design",
+              "text": "Sleeve to audio GND.",
+              "missing": [],
+              "status": "specified"
+            },
+            "printed": true
+          },
+          {
+            "kind": "design",
+            "text": "J6  /  XLR 1 and G to shell.",
+            "references": [
+              "J6"
+            ],
+            "evidence": {
+              "ref": "J6",
+              "kind": "design",
+              "text": "XLR 1 and G to shell.",
+              "missing": [],
+              "status": "specified"
+            },
+            "printed": true
+          }
+        ],
         "review": [],
         "design": "",
-        "lines": []
+        "lines": [
+          "J6",
+          "  - Sleeve to audio GND.",
+          "  - XLR 1 and G to shell."
+        ]
       },
       "symbol": {
         "family": "Connector_Audio:NCJ6FA-H",
@@ -1003,7 +1212,7 @@
       "renderer": "device",
       "box": [
         62.23,
-        50.8
+        60.96
       ],
       "missingRatings": {},
       "references": [
@@ -1024,10 +1233,29 @@
       ],
       "labelRepairs": [],
       "reading": {
-        "notes": [],
+        "notes": [
+          {
+            "kind": "design",
+            "text": "J7  /  Balanced right output.",
+            "references": [
+              "J7"
+            ],
+            "evidence": {
+              "ref": "J7",
+              "kind": "design",
+              "text": "Balanced right output.",
+              "missing": [],
+              "status": "specified"
+            },
+            "printed": true
+          }
+        ],
         "review": [],
         "design": "",
-        "lines": []
+        "lines": [
+          "J7",
+          "  - Balanced right output."
+        ]
       },
       "symbol": {
         "family": "Connector_Audio:NC3MAH",
@@ -1060,8 +1288,8 @@
       "id": "J8",
       "renderer": "device",
       "box": [
-        105.41,
-        330.2
+        135.89,
+        231.14
       ],
       "missingRatings": {},
       "references": [
@@ -1109,15 +1337,29 @@
         "notes": [
           {
             "kind": "pcb",
-            "text": "J8  /  W02  Flip lock. Pre-fit the row end. Check actuator travel and tail side.  /  see C1 mechanical schedule",
+            "text": "J8  /  1 to J102.1. Mate below.",
             "references": [
               "J8"
             ],
             "evidence": {
-              "kind": "pcb",
               "ref": "J8",
-              "text": "W02  Flip lock. Pre-fit the row end. Check actuator travel and tail side.",
-              "source": "C1 mechanical schedule",
+              "kind": "pcb",
+              "text": "1 to J102.1. Mate below.",
+              "missing": [],
+              "status": "specified"
+            },
+            "printed": true
+          },
+          {
+            "kind": "design",
+            "text": "J8  /  Six groups of six plus MAIN R.",
+            "references": [
+              "J8"
+            ],
+            "evidence": {
+              "ref": "J8",
+              "kind": "design",
+              "text": "Six groups of six plus MAIN R.",
               "missing": [],
               "status": "specified"
             },
@@ -1128,8 +1370,8 @@
         "design": "",
         "lines": [
           "J8",
-          "  - PCB   W02  Flip lock. Pre-fit the row end. Check actuator",
-          "    travel and tail side.   [C1 mechanical schedule]"
+          "  - PCB   1 to J102.1. Mate below.",
+          "  - Six groups of six plus MAIN R."
         ]
       },
       "symbol": {
@@ -1200,9 +1442,9 @@
     {
       "sheet": "Section_01",
       "page": 2,
-      "title": "MAIN-R",
+      "title": "MAIN R / W02.37-40",
       "titles": [
-        "MAIN-R"
+        "MAIN R / W02.37-40"
       ],
       "blocks": [
         "J7"
@@ -1215,25 +1457,41 @@
         "MAIN_R_N",
         "MAIN_R_P"
       ],
-      "notes": [],
+      "notes": [
+        {
+          "kind": "design",
+          "text": "J7  /  Balanced right output.",
+          "references": [
+            "J7"
+          ],
+          "evidence": {
+            "ref": "J7",
+            "kind": "design",
+            "text": "Balanced right output.",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        }
+      ],
       "rect": [
-        116.84,
-        15.24,
+        38.1,
+        24.13,
         62.23,
-        50.8
+        60.96
       ],
       "pageSize": [
-        297,
-        210
+        210,
+        297
       ],
       "reason": "single block"
     },
     {
       "sheet": "Section_01",
       "page": 2,
-      "title": "F10",
+      "title": "FLEX 10 / W02.19-24",
       "titles": [
-        "F10"
+        "FLEX 10 / W02.19-24"
       ],
       "blocks": [
         "J4"
@@ -1249,25 +1507,56 @@
         "F10_XLR_P",
         "GND"
       ],
-      "notes": [],
+      "notes": [
+        {
+          "kind": "design",
+          "text": "J4  /  Sleeve to audio GND.",
+          "references": [
+            "J4"
+          ],
+          "evidence": {
+            "ref": "J4",
+            "kind": "design",
+            "text": "Sleeve to audio GND.",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        },
+        {
+          "kind": "design",
+          "text": "J4  /  XLR 1 and G to shell.",
+          "references": [
+            "J4"
+          ],
+          "evidence": {
+            "ref": "J4",
+            "kind": "design",
+            "text": "XLR 1 and G to shell.",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        }
+      ],
       "rect": [
-        44.45,
-        74.93,
+        106.68,
+        24.13,
         64.77,
-        87.63
+        102.87
       ],
       "pageSize": [
-        297,
-        210
+        210,
+        297
       ],
       "reason": "single block"
     },
     {
       "sheet": "Section_01",
       "page": 2,
-      "title": "F11",
+      "title": "FLEX 11 / W02.25-30",
       "titles": [
-        "F11"
+        "FLEX 11 / W02.25-30"
       ],
       "blocks": [
         "J5"
@@ -1283,25 +1572,56 @@
         "F11_XLR_P",
         "GND"
       ],
-      "notes": [],
+      "notes": [
+        {
+          "kind": "design",
+          "text": "J5  /  Sleeve to audio GND.",
+          "references": [
+            "J5"
+          ],
+          "evidence": {
+            "ref": "J5",
+            "kind": "design",
+            "text": "Sleeve to audio GND.",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        },
+        {
+          "kind": "design",
+          "text": "J5  /  XLR 1 and G to shell.",
+          "references": [
+            "J5"
+          ],
+          "evidence": {
+            "ref": "J5",
+            "kind": "design",
+            "text": "XLR 1 and G to shell.",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        }
+      ],
       "rect": [
-        115.57,
-        74.93,
+        36.83,
+        135.89,
         64.77,
-        87.63
+        102.87
       ],
       "pageSize": [
-        297,
-        210
+        210,
+        297
       ],
       "reason": "single block"
     },
     {
       "sheet": "Section_01",
       "page": 2,
-      "title": "F12",
+      "title": "FLEX 12 / W02.31-36",
       "titles": [
-        "F12"
+        "FLEX 12 / W02.31-36"
       ],
       "blocks": [
         "J6"
@@ -1317,25 +1637,56 @@
         "F12_XLR_P",
         "GND"
       ],
-      "notes": [],
+      "notes": [
+        {
+          "kind": "design",
+          "text": "J6  /  Sleeve to audio GND.",
+          "references": [
+            "J6"
+          ],
+          "evidence": {
+            "ref": "J6",
+            "kind": "design",
+            "text": "Sleeve to audio GND.",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        },
+        {
+          "kind": "design",
+          "text": "J6  /  XLR 1 and G to shell.",
+          "references": [
+            "J6"
+          ],
+          "evidence": {
+            "ref": "J6",
+            "kind": "design",
+            "text": "XLR 1 and G to shell.",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        }
+      ],
       "rect": [
-        186.69,
-        74.93,
+        107.95,
+        135.89,
         64.77,
-        87.63
+        102.87
       ],
       "pageSize": [
-        297,
-        210
+        210,
+        297
       ],
       "reason": "single block"
     },
     {
       "sheet": "J8",
       "page": 3,
-      "title": "W02 / 40 contacts",
+      "title": "W02 / MAIN J102",
       "titles": [
-        "W02 / 40 contacts"
+        "W02 / MAIN J102"
       ],
       "blocks": [
         "J8"
@@ -1376,15 +1727,29 @@
       "notes": [
         {
           "kind": "pcb",
-          "text": "J8  /  W02  Flip lock. Pre-fit the row end. Check actuator travel and tail side.  /  see C1 mechanical schedule",
+          "text": "J8  /  1 to J102.1. Mate below.",
           "references": [
             "J8"
           ],
           "evidence": {
-            "kind": "pcb",
             "ref": "J8",
-            "text": "W02  Flip lock. Pre-fit the row end. Check actuator travel and tail side.",
-            "source": "C1 mechanical schedule",
+            "kind": "pcb",
+            "text": "1 to J102.1. Mate below.",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        },
+        {
+          "kind": "design",
+          "text": "J8  /  Six groups of six plus MAIN R.",
+          "references": [
+            "J8"
+          ],
+          "evidence": {
+            "ref": "J8",
+            "kind": "design",
+            "text": "Six groups of six plus MAIN R.",
             "missing": [],
             "status": "specified"
           },
@@ -1392,23 +1757,23 @@
         }
       ],
       "rect": [
-        95.25,
-        34.29,
-        105.41,
-        330.2
+        36.83,
+        16.51,
+        135.89,
+        231.14
       ],
       "pageSize": [
-        297,
-        420
+        210,
+        297
       ],
       "reason": "single block"
     },
     {
       "sheet": "Section_03",
       "page": 4,
-      "title": "F07",
+      "title": "FLEX 07 / W02.1-6",
       "titles": [
-        "F07"
+        "FLEX 07 / W02.1-6"
       ],
       "blocks": [
         "J1"
@@ -1424,12 +1789,43 @@
         "F07_XLR_P",
         "GND"
       ],
-      "notes": [],
+      "notes": [
+        {
+          "kind": "design",
+          "text": "J1  /  Sleeve to audio GND.",
+          "references": [
+            "J1"
+          ],
+          "evidence": {
+            "ref": "J1",
+            "kind": "design",
+            "text": "Sleeve to audio GND.",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        },
+        {
+          "kind": "design",
+          "text": "J1  /  XLR 1 and G to shell.",
+          "references": [
+            "J1"
+          ],
+          "evidence": {
+            "ref": "J1",
+            "kind": "design",
+            "text": "XLR 1 and G to shell.",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        }
+      ],
       "rect": [
         44.45,
-        50.8,
+        43.18,
         64.77,
-        87.63
+        102.87
       ],
       "pageSize": [
         297,
@@ -1440,9 +1836,9 @@
     {
       "sheet": "Section_03",
       "page": 4,
-      "title": "F08",
+      "title": "FLEX 08 / W02.7-12",
       "titles": [
-        "F08"
+        "FLEX 08 / W02.7-12"
       ],
       "blocks": [
         "J2"
@@ -1458,12 +1854,43 @@
         "F08_XLR_P",
         "GND"
       ],
-      "notes": [],
+      "notes": [
+        {
+          "kind": "design",
+          "text": "J2  /  Sleeve to audio GND.",
+          "references": [
+            "J2"
+          ],
+          "evidence": {
+            "ref": "J2",
+            "kind": "design",
+            "text": "Sleeve to audio GND.",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        },
+        {
+          "kind": "design",
+          "text": "J2  /  XLR 1 and G to shell.",
+          "references": [
+            "J2"
+          ],
+          "evidence": {
+            "ref": "J2",
+            "kind": "design",
+            "text": "XLR 1 and G to shell.",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        }
+      ],
       "rect": [
         115.57,
-        50.8,
+        43.18,
         64.77,
-        87.63
+        102.87
       ],
       "pageSize": [
         297,
@@ -1474,9 +1901,9 @@
     {
       "sheet": "Section_03",
       "page": 4,
-      "title": "F09",
+      "title": "FLEX 09 / W02.13-18",
       "titles": [
-        "F09"
+        "FLEX 09 / W02.13-18"
       ],
       "blocks": [
         "J3"
@@ -1492,12 +1919,43 @@
         "F09_XLR_P",
         "GND"
       ],
-      "notes": [],
+      "notes": [
+        {
+          "kind": "design",
+          "text": "J3  /  Sleeve to audio GND.",
+          "references": [
+            "J3"
+          ],
+          "evidence": {
+            "ref": "J3",
+            "kind": "design",
+            "text": "Sleeve to audio GND.",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        },
+        {
+          "kind": "design",
+          "text": "J3  /  XLR 1 and G to shell.",
+          "references": [
+            "J3"
+          ],
+          "evidence": {
+            "ref": "J3",
+            "kind": "design",
+            "text": "XLR 1 and G to shell.",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        }
+      ],
       "rect": [
         186.69,
-        50.8,
+        43.18,
         64.77,
-        87.63
+        102.87
       ],
       "pageSize": [
         297,
@@ -1514,36 +1972,36 @@
         "parts": 4,
         "pins": 25,
         "frames": 4,
-        "frameFill": 0.6,
-        "portrait": false,
-        "reviewFit": {
-          "viewportPx": [
-            1920,
-            1080
-          ],
-          "nominalLabelPx": 6.53,
-          "targetLabelPx": 6,
-          "meetsTarget": true,
-          "zoomForTarget": 1
-        }
-      },
-      {
-        "sheet": "J8",
-        "paper": "A3",
-        "parts": 1,
-        "pins": 41,
-        "frames": 1,
-        "frameFill": 0.391,
+        "frameFill": 0.627,
         "portrait": true,
         "reviewFit": {
           "viewportPx": [
             1920,
             1080
           ],
-          "nominalLabelPx": 3.27,
+          "nominalLabelPx": 4.62,
           "targetLabelPx": 6,
           "meetsTarget": false,
-          "zoomForTarget": 1.84
+          "zoomForTarget": 1.3
+        }
+      },
+      {
+        "sheet": "J8",
+        "paper": "A4",
+        "parts": 1,
+        "pins": 41,
+        "frames": 1,
+        "frameFill": 0.828,
+        "portrait": true,
+        "reviewFit": {
+          "viewportPx": [
+            1920,
+            1080
+          ],
+          "nominalLabelPx": 4.62,
+          "targetLabelPx": 6,
+          "meetsTarget": false,
+          "zoomForTarget": 1.3
         }
       },
       {
@@ -1552,7 +2010,7 @@
         "parts": 3,
         "pins": 21,
         "frames": 3,
-        "frameFill": 0.506,
+        "frameFill": 0.594,
         "portrait": false,
         "reviewFit": {
           "viewportPx": [
@@ -1566,16 +2024,16 @@
         }
       }
     ],
-    "paperLimit": "A3",
+    "paperLimit": "A4",
     "wholePageView": {
       "viewportPx": [
         1920,
         1080
       ],
-      "nominalLabelPx": 3.27,
+      "nominalLabelPx": 4.62,
       "targetLabelPx": 6,
       "meetsTarget": false,
-      "zoomForTarget": 1.84
+      "zoomForTarget": 1.3
     },
     "physicalParts": 8,
     "physicalPins": 87,
@@ -1614,17 +2072,18 @@
     "detachedSupport": [],
     "splitInputFilters": [],
     "guideOnlyInViewer": [
-      "Section_01"
+      "Section_01",
+      "J8"
     ],
     "untracedMemory": [],
     "preferredPairs": 0,
     "splitPairs": [],
     "wireCrossings": 0,
-    "drawnWireMm": 6309.36,
+    "drawnWireMm": 6083.3,
     "printedConflicts": 0
   },
   "planning": {
-    "rationale": "An overview and 3 circuit sheets hold 8 parts. With an A3 limit, a 1.27 mm label is about 3.27 px at the smallest whole-page view on a 1920 x 1080 display. About 1.84x zoom reaches the 6 px review target. No tested single sheet satisfied the constraints and native checks. 26 signals cross sheet boundaries. The selected drawing has 0 label fallbacks, 0 print conflicts and 0 wire crossings. The signal guide fits only in the review viewer for Section_01.",
+    "rationale": "An overview and 3 circuit sheets hold 8 parts. With an A4 limit, a 1.27 mm label is about 4.62 px at the smallest whole-page view on a 1920 x 1080 display. About 1.3x zoom reaches the 6 px review target. No tested single sheet satisfied the constraints and native checks. 26 signals cross sheet boundaries. The selected drawing has 0 label fallbacks, 0 print conflicts and 0 wire crossings. The signal guide fits only in the review viewer for Section_01, J8.",
     "selected": "3 sections",
     "alternatives": [
       {
@@ -1643,7 +2102,7 @@
         ],
         "proposal": 0,
         "failedFit": true,
-        "rejected": "No fit on any sheet up to A3 for ['J7', 'J8', 'J1', 'J2', 'J3', 'J4', 'J5', 'J6']. Check the page groups and policy.maxPaper before changing the review limit."
+        "rejected": "No fit on any sheet up to A4 for ['J7', 'J8', 'J1', 'J2', 'J3', 'J4', 'J5', 'J6']. Check the page groups and policy.maxPaper before changing the review limit."
       },
       {
         "choice": "flat with alternate unit policy",
@@ -1661,7 +2120,7 @@
         ],
         "proposal": 1,
         "failedFit": true,
-        "rejected": "No fit on any sheet up to A3 for ['J7', 'J8', 'J1', 'J2', 'J3', 'J4', 'J5', 'J6']. Check the page groups and policy.maxPaper before changing the review limit."
+        "rejected": "No fit on any sheet up to A4 for ['J7', 'J8', 'J1', 'J2', 'J3', 'J4', 'J5', 'J6']. Check the page groups and policy.maxPaper before changing the review limit."
       },
       {
         "choice": "2 sections",
@@ -1681,7 +2140,7 @@
         ],
         "proposal": 2,
         "failedFit": true,
-        "rejected": "No fit on any sheet up to A3 for ['J7', 'J8', 'J4', 'J5', 'J6']. Check the page groups and policy.maxPaper before changing the review limit."
+        "rejected": "No fit on any sheet up to A4 for ['J7', 'J8', 'J4', 'J5', 'J6']. Check the page groups and policy.maxPaper before changing the review limit."
       },
       {
         "choice": "3 sections",
@@ -1710,36 +2169,36 @@
               "parts": 4,
               "pins": 25,
               "frames": 4,
-              "frameFill": 0.6,
-              "portrait": false,
-              "reviewFit": {
-                "viewportPx": [
-                  1920,
-                  1080
-                ],
-                "nominalLabelPx": 6.53,
-                "targetLabelPx": 6,
-                "meetsTarget": true,
-                "zoomForTarget": 1
-              }
-            },
-            {
-              "sheet": "J8",
-              "paper": "A3",
-              "parts": 1,
-              "pins": 41,
-              "frames": 1,
-              "frameFill": 0.391,
+              "frameFill": 0.627,
               "portrait": true,
               "reviewFit": {
                 "viewportPx": [
                   1920,
                   1080
                 ],
-                "nominalLabelPx": 3.27,
+                "nominalLabelPx": 4.62,
                 "targetLabelPx": 6,
                 "meetsTarget": false,
-                "zoomForTarget": 1.84
+                "zoomForTarget": 1.3
+              }
+            },
+            {
+              "sheet": "J8",
+              "paper": "A4",
+              "parts": 1,
+              "pins": 41,
+              "frames": 1,
+              "frameFill": 0.828,
+              "portrait": true,
+              "reviewFit": {
+                "viewportPx": [
+                  1920,
+                  1080
+                ],
+                "nominalLabelPx": 4.62,
+                "targetLabelPx": 6,
+                "meetsTarget": false,
+                "zoomForTarget": 1.3
               }
             },
             {
@@ -1748,7 +2207,7 @@
               "parts": 3,
               "pins": 21,
               "frames": 3,
-              "frameFill": 0.506,
+              "frameFill": 0.594,
               "portrait": false,
               "reviewFit": {
                 "viewportPx": [
@@ -1762,16 +2221,16 @@
               }
             }
           ],
-          "paperLimit": "A3",
+          "paperLimit": "A4",
           "wholePageView": {
             "viewportPx": [
               1920,
               1080
             ],
-            "nominalLabelPx": 3.27,
+            "nominalLabelPx": 4.62,
             "targetLabelPx": 6,
             "meetsTarget": false,
-            "zoomForTarget": 1.84
+            "zoomForTarget": 1.3
           },
           "physicalParts": 8,
           "physicalPins": 87,
@@ -1810,21 +2269,22 @@
           "detachedSupport": [],
           "splitInputFilters": [],
           "guideOnlyInViewer": [
-            "Section_01"
+            "Section_01",
+            "J8"
           ],
           "untracedMemory": [],
           "preferredPairs": 0,
           "splitPairs": [],
           "wireCrossings": 0,
-          "drawnWireMm": 6309.36,
+          "drawnWireMm": 6083.3,
           "printedConflicts": 0
         },
         "costs": {
           "printedOverlaps": 0,
-          "screenFit": 15.12,
+          "screenFit": 5.4,
           "detachedSupport": 0,
           "splitInputFilters": 0,
-          "guideOnlyInViewer": 6,
+          "guideOnlyInViewer": 12,
           "untracedMemory": 0,
           "sparseSheets": 6.33,
           "smallSplit": 0,
@@ -1833,18 +2293,18 @@
           "incompleteWiring": 0,
           "namedFallbacks": 0.0,
           "isolatedSignals": 0.0,
-          "paperSize": 2,
+          "paperSize": 0,
           "splitGroups": 0.0,
           "wireCrossings": 0,
           "largeUnits": 0.6,
           "extraUnits": 9.0,
-          "blockArea": 3.0
+          "blockArea": 3.13
         },
-        "total": 72.05,
+        "total": 66.46,
         "pages": [
           "A4",
           "A4",
-          "A3",
+          "A4",
           "A4"
         ],
         "plots": [
@@ -1865,7 +2325,7 @@
     "groups": [
       {
         "id": "0931361a75ce",
-        "name": "F07 / F08 / F09",
+        "name": "FLEX 07 / W02.1-6 / FLEX 08 / W02.7-12 / FLEX 09 / W02.13-18",
         "blocks": [
           "J1",
           "J2",
@@ -1928,7 +2388,7 @@
       },
       {
         "id": "0e2302c011df",
-        "name": "F10 / F11 / F12 / MAIN-R",
+        "name": "FLEX 10 / W02.19-24 / FLEX 11 / W02.25-30 / FLEX 12 / W02.31-36 / MAIN R / W02.37-40",
         "blocks": [
           "J4",
           "J5",
@@ -2000,7 +2460,7 @@
       },
       {
         "id": "132efd5aae99",
-        "name": "W02 / 40 contacts",
+        "name": "W02 / MAIN J102",
         "blocks": [
           "J8"
         ],
@@ -2096,15 +2556,14 @@
         "pcbNotes": [
           {
             "kind": "pcb",
-            "text": "J8  /  W02  Flip lock. Pre-fit the row end. Check actuator travel and tail side.  /  see C1 mechanical schedule",
+            "text": "J8  /  1 to J102.1. Mate below.",
             "references": [
               "J8"
             ],
             "evidence": {
-              "kind": "pcb",
               "ref": "J8",
-              "text": "W02  Flip lock. Pre-fit the row end. Check actuator travel and tail side.",
-              "source": "C1 mechanical schedule",
+              "kind": "pcb",
+              "text": "1 to J102.1. Mate below.",
               "missing": [],
               "status": "specified"
             },
@@ -2128,7 +2587,7 @@
     "moduleUnits": [],
     "parallelInterfaces": [],
     "matchingInventories": [],
-    "pageDecision": "An overview and 3 circuit sheets hold 8 parts. With an A3 limit, a 1.27 mm label is about 3.27 px at the smallest whole-page view on a 1920 x 1080 display. About 1.84x zoom reaches the 6 px review target. No tested single sheet satisfied the constraints and native checks. 26 signals cross sheet boundaries. The selected drawing has 0 label fallbacks, 0 print conflicts and 0 wire crossings. The signal guide fits only in the review viewer for Section_01."
+    "pageDecision": "An overview and 3 circuit sheets hold 8 parts. With an A4 limit, a 1.27 mm label is about 4.62 px at the smallest whole-page view on a 1920 x 1080 display. About 1.3x zoom reaches the 6 px review target. No tested single sheet satisfied the constraints and native checks. 26 signals cross sheet boundaries. The selected drawing has 0 label fallbacks, 0 print conflicts and 0 wire crossings. The signal guide fits only in the review viewer for Section_01, J8."
   },
   "cache": {
     "reused": 18,
@@ -2180,7 +2639,7 @@
           "pins": [
             "J8.5"
           ],
-          "segments": 5,
+          "segments": 7,
           "ports": [
             "F07_TRS_N"
           ]
@@ -2243,7 +2702,7 @@
           "pins": [
             "J8.4"
           ],
-          "segments": 5,
+          "segments": 7,
           "ports": [
             "F07_TRS_P"
           ]
@@ -2306,7 +2765,7 @@
           "pins": [
             "J8.2"
           ],
-          "segments": 5,
+          "segments": 7,
           "ports": [
             "F07_XLR_N"
           ]
@@ -2369,7 +2828,7 @@
           "pins": [
             "J8.1"
           ],
-          "segments": 5,
+          "segments": 7,
           "ports": [
             "F07_XLR_P"
           ]
@@ -2418,7 +2877,7 @@
           "pins": [
             "J8.11"
           ],
-          "segments": 5,
+          "segments": 7,
           "ports": [
             "F08_TRS_N"
           ]
@@ -2467,7 +2926,7 @@
           "pins": [
             "J8.10"
           ],
-          "segments": 5,
+          "segments": 7,
           "ports": [
             "F08_TRS_P"
           ]
@@ -2516,7 +2975,7 @@
           "pins": [
             "J8.8"
           ],
-          "segments": 5,
+          "segments": 7,
           "ports": [
             "F08_XLR_N"
           ]
@@ -2565,7 +3024,7 @@
           "pins": [
             "J8.7"
           ],
-          "segments": 5,
+          "segments": 7,
           "ports": [
             "F08_XLR_P"
           ]
@@ -2614,7 +3073,7 @@
           "pins": [
             "J8.17"
           ],
-          "segments": 5,
+          "segments": 7,
           "ports": [
             "F09_TRS_N"
           ]
@@ -2663,7 +3122,7 @@
           "pins": [
             "J8.16"
           ],
-          "segments": 5,
+          "segments": 7,
           "ports": [
             "F09_TRS_P"
           ]
@@ -2712,7 +3171,7 @@
           "pins": [
             "J8.14"
           ],
-          "segments": 5,
+          "segments": 7,
           "ports": [
             "F09_XLR_N"
           ]
@@ -2761,7 +3220,7 @@
           "pins": [
             "J8.13"
           ],
-          "segments": 5,
+          "segments": 7,
           "ports": [
             "F09_XLR_P"
           ]
@@ -2835,7 +3294,7 @@
           "pins": [
             "J8.23"
           ],
-          "segments": 5,
+          "segments": 7,
           "ports": [
             "F10_TRS_N"
           ]
@@ -2898,7 +3357,7 @@
           "pins": [
             "J8.22"
           ],
-          "segments": 5,
+          "segments": 7,
           "ports": [
             "F10_TRS_P"
           ]
@@ -3073,7 +3532,7 @@
           "pins": [
             "J8.29"
           ],
-          "segments": 5,
+          "segments": 7,
           "ports": [
             "F11_TRS_N"
           ]
@@ -3122,7 +3581,7 @@
           "pins": [
             "J8.28"
           ],
-          "segments": 5,
+          "segments": 7,
           "ports": [
             "F11_TRS_P"
           ]
@@ -3171,7 +3630,7 @@
           "pins": [
             "J8.26"
           ],
-          "segments": 5,
+          "segments": 7,
           "ports": [
             "F11_XLR_N"
           ]
@@ -3220,7 +3679,7 @@
           "pins": [
             "J8.25"
           ],
-          "segments": 5,
+          "segments": 7,
           "ports": [
             "F11_XLR_P"
           ]
@@ -3269,7 +3728,7 @@
           "pins": [
             "J8.35"
           ],
-          "segments": 5,
+          "segments": 7,
           "ports": [
             "F12_TRS_N"
           ]
@@ -3318,7 +3777,7 @@
           "pins": [
             "J8.34"
           ],
-          "segments": 5,
+          "segments": 7,
           "ports": [
             "F12_TRS_P"
           ]
@@ -3367,7 +3826,7 @@
           "pins": [
             "J8.32"
           ],
-          "segments": 5,
+          "segments": 7,
           "ports": [
             "F12_XLR_N"
           ]
@@ -3416,7 +3875,7 @@
           "pins": [
             "J8.31"
           ],
-          "segments": 5,
+          "segments": 7,
           "ports": [
             "F12_XLR_P"
           ]
@@ -3465,7 +3924,7 @@
           "pins": [
             "J8.38"
           ],
-          "segments": 5,
+          "segments": 7,
           "ports": [
             "MAIN_R_N"
           ]
@@ -3514,7 +3973,7 @@
           "pins": [
             "J8.37"
           ],
-          "segments": 5,
+          "segments": 7,
           "ports": [
             "MAIN_R_P"
           ]
@@ -3983,14 +4442,14 @@
       "netlist": 1,
       "svg": 1
     },
-    "seconds": 0.9866,
+    "seconds": 1.0851,
     "fallbacks": []
   },
   "drawingSHA256": {
-    "BETTY-BOT.kicad_sch": "774f72a19c34459893c25ec3e461a49385f28c694b5a4e45258f11179ee223eb",
-    "Section_03.kicad_sch": "3c5918b892cb41960a90a1526efa9b7e4a1a65d12e34f5e1396690ffd1196844",
-    "J8.kicad_sch": "e0d68d180b4c5714c71d04abfd5005fa444035b1aa927971b4b7908492282a0d",
-    "Section_01.kicad_sch": "0be849f89a2e1f71964ee6105b89a6d0170134b4c06e93263c03f474129ef991",
+    "BETTY-BOT.kicad_sch": "f62c28293f9d08183be424babbc9917b677519cea25115d79388dff715e385e8",
+    "Section_03.kicad_sch": "0ec46d7a6aee083010d41ee0d2738d3f0f833ae9df31ecf73a09c754e2d342d9",
+    "J8.kicad_sch": "48fc6471f03ece7b46d992a2ccdc0bafb2acd68a7c8a3af0c126576b04836b6f",
+    "Section_01.kicad_sch": "212e85d119502b552dee52617ab1d946da68a520d809905634c61bc11affd188",
     "BETTY-BOT.kicad_pro": "86389cf9982e140ceae9baca0cbe131880500079d25dbd1a702ff40e4050f3c2"
   },
   "plots": [

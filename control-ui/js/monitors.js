@@ -1,5 +1,81 @@
 // SPDX-License-Identifier: MIT
 "use strict";
+// Listening settings belong to a physical socket in the local preview.
+// Never send them in a gateway scene or restore them through Undo.
+const phoneMixes = new Map();
+function phoneMix(c) {
+  return c?.role === "output" ? phoneMixes.get(c.id) : undefined;
+}
+function resetPhones() {
+  for (const id of phoneMixes.keys()) {
+    const c = mixChannel(id);
+    if (c) c.outMute = true;
+  }
+  phoneMixes.clear();
+}
+function phoneGain(c) {
+  const p = phoneMix(c);
+  if (!p) return 1;
+  return p.trim <= -80 ? 0 : Math.round(65536 * amplitude(Math.min(p.trim, p.ceiling))) / 65536;
+}
+function auxModeButton(c) {
+  const p = phoneMix(c);
+  const name = p ? "Phones · " + db(p.trim) : "Line";
+  return `<button class="auxMode" ${state.roster || deck.target ? "disabled" : ""} data-op="auxMode" data-val="${c.id}" aria-label="Output mode for ${unitName(c.box)} FLEX ${num(c.i)} · ${name}" title="Output mode and listening level" ${pressed(!!p)}>${icon("phones", 16)}<span>${name}</span></button>`;
+}
+function auxModeDialog(c) {
+  if (c?.role !== "output") return;
+  if (state.roster || deck.target) return notify("Headphone mode is available in local preview only.");
+  const old = phoneMix(c);
+  modal(
+    unitName(c.box) + " · FLEX " + num(c.i),
+    `<div class="auxSetup"><b>${esc(c.auxName)} · Local preview</b>
+    <label class="field">Output mode<select id="auxMode">
+      ${opts([["line", "Balanced line"], ["phones", "Headphones · mono in both ears"]], old ? "phones" : "line")}
+    </select></label>
+    <div id="listenSettings">
+      <label class="field">Listening trim <output id="listenValue" for="listenTrim"></output>
+      <input id="listenTrim" type="range" min="-80" max="0" step="1" value="${old?.trim ?? -60}"></label>
+      <label class="field">Trim ceiling (dB)<input id="listenLimit" type="number" min="-60" max="0" step="1" required value="${old?.ceiling ?? -12}"></label>
+      <p>The same mono mix feeds both ears. The AUX master and stereo Main stay independent.</p>
+    </div>
+    <p id="listenHint"></p>
+    <p class="hint">C1 has line outputs. Use an external headphone amp. This preview cannot switch a jack or verify listening safety.</p></div>`,
+    "Apply preview",
+    () => {
+      if (mixChannel(c.id) !== c || c.role !== "output" || state.roster || deck.target)
+        return "The output changed. Reopen its settings.";
+      const phones = $("auxMode").value === "phones";
+      const ceiling = Number($("listenLimit").value);
+      const trim = Math.min(Number($("listenTrim").value), ceiling);
+      if (!phones && !old) return;
+      commitBoundary(() => {
+        if (phones !== !!old || (phones && old && ceiling > old.ceiling)) {
+          if (playerOutput()?.channel === c) stopPlayback(false);
+          c.outMute = true;
+        }
+        if (phones) phoneMixes.set(c.id, { trim: old ? trim : -60, ceiling });
+        else phoneMixes.delete(c.id);
+      });
+    },
+  );
+  function refresh() {
+    const phones = $("auxMode").value === "phones";
+    const trim = $("listenTrim");
+    const ceiling = $("listenLimit");
+    $("listenSettings").hidden = !phones;
+    trim.disabled = !phones || !old;
+    ceiling.disabled = !phones;
+    if (ceiling.validity.valid) trim.max = ceiling.value;
+    $("listenValue").textContent = db(+trim.value) + " dB";
+    paintRange(trim);
+    $("listenHint").textContent = phones !== !!old
+      ? "Changing mode mutes this AUX. Headphones start at −60 dB. Reopen to adjust, then unmute separately."
+      : phones ? "Raising the ceiling mutes this AUX. Settings clear on recall or a group change." : "Use XLR or TRS for line level.";
+  }
+  $("dialog").querySelector(".auxSetup").oninput = refresh;
+  refresh();
+}
 function chooseMonitor(i) {
   ui.routeMode = "Sends";
   ui.monitor = i;
@@ -48,7 +124,7 @@ function monitorMix() {
  <div class="row monitorHead">${switchRoute()}${stripNavigation()}${state.count > 1 ? budgetLabel() : ""}<div class="spacer"></div><span class="monitorCopy">Faders change only the selected AUX</span>
  <button data-op="auxRename" aria-label="Rename AUX">${icon("edit", 16)}<span>${esc(aux.auxName)}</span></button>
  <button data-op="allPre">${ins().every((c) => c.sends[ui.bus].pre) ? "All post" : "All pre"}</button></div>
- <div class="monitorRow"><div class="busList" role="group" aria-label="Wired monitor mix">
+ <div class="monitorRow">${auxModeButton(aux)}<div class="busList" role="group" aria-label="Wired monitor mix">
  ${outputs.map((o) => `<button data-op="monitor" data-val="${o.id}" ${pressed(ui.bus === o.id)} style="--out:${o.color}"><span>${slotLabel(o)}</span><b>${esc(o.auxName)}</b>${returnBadge(o.id)}${o.outMute ? icon("mute", 14) : ""}</button>`).join("")}</div>${outputs.length > 6 ? `<select id="monitorUnit" aria-label="Monitor output">${opts(buses().slice(1), ui.bus)}</select>` : ""}</div>
  <div class="channels"><div class="strips">${
    list.map(monitorLane).join("") + currentReturns().map(returnLane).join("") ||

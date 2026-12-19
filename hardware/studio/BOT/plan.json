@@ -4,10 +4,79 @@
   "title": "FLEX 07-12 and MAIN R",
   "annotations": [
     {
-      "kind": "pcb",
+      "ref": "J1",
+      "kind": "design",
+      "text": "XLR 1 and G to shell."
+    },
+    {
+      "ref": "J1",
+      "kind": "design",
+      "text": "Sleeve to audio GND."
+    },
+    {
+      "ref": "J2",
+      "kind": "design",
+      "text": "XLR 1 and G to shell."
+    },
+    {
+      "ref": "J2",
+      "kind": "design",
+      "text": "Sleeve to audio GND."
+    },
+    {
+      "ref": "J3",
+      "kind": "design",
+      "text": "XLR 1 and G to shell."
+    },
+    {
+      "ref": "J3",
+      "kind": "design",
+      "text": "Sleeve to audio GND."
+    },
+    {
+      "ref": "J4",
+      "kind": "design",
+      "text": "XLR 1 and G to shell."
+    },
+    {
+      "ref": "J4",
+      "kind": "design",
+      "text": "Sleeve to audio GND."
+    },
+    {
+      "ref": "J5",
+      "kind": "design",
+      "text": "XLR 1 and G to shell."
+    },
+    {
+      "ref": "J5",
+      "kind": "design",
+      "text": "Sleeve to audio GND."
+    },
+    {
+      "ref": "J6",
+      "kind": "design",
+      "text": "XLR 1 and G to shell."
+    },
+    {
+      "ref": "J6",
+      "kind": "design",
+      "text": "Sleeve to audio GND."
+    },
+    {
+      "ref": "J7",
+      "kind": "design",
+      "text": "Balanced right output."
+    },
+    {
       "ref": "J8",
-      "text": "W02  Flip lock. Pre-fit the row end. Check actuator travel and tail side.",
-      "source": "C1 mechanical schedule"
+      "kind": "design",
+      "text": "Six groups of six plus MAIN R."
+    },
+    {
+      "ref": "J8",
+      "kind": "pcb",
+      "text": "1 to J102.1. Mate below."
     }
   ],
   "policy": {
@@ -23,12 +92,13 @@
         "J6",
         "J7"
       ]
-    ]
+    ],
+    "maxPaper": "A4"
   },
   "blocks": [
     {
       "id": "J1",
-      "title": "F07",
+      "title": "FLEX 07 / W02.1-6",
       "renderer": "device",
       "model": {
         "devices": [
@@ -113,7 +183,7 @@
     },
     {
       "id": "J2",
-      "title": "F08",
+      "title": "FLEX 08 / W02.7-12",
       "renderer": "device",
       "model": {
         "devices": [
@@ -198,7 +268,7 @@
     },
     {
       "id": "J3",
-      "title": "F09",
+      "title": "FLEX 09 / W02.13-18",
       "renderer": "device",
       "model": {
         "devices": [
@@ -283,7 +353,7 @@
     },
     {
       "id": "J4",
-      "title": "F10",
+      "title": "FLEX 10 / W02.19-24",
       "renderer": "device",
       "model": {
         "devices": [
@@ -368,7 +438,7 @@
     },
     {
       "id": "J5",
-      "title": "F11",
+      "title": "FLEX 11 / W02.25-30",
       "renderer": "device",
       "model": {
         "devices": [
@@ -453,7 +523,7 @@
     },
     {
       "id": "J6",
-      "title": "F12",
+      "title": "FLEX 12 / W02.31-36",
       "renderer": "device",
       "model": {
         "devices": [
@@ -538,7 +608,7 @@
     },
     {
       "id": "J7",
-      "title": "MAIN-R",
+      "title": "MAIN R / W02.37-40",
       "renderer": "device",
       "model": {
         "devices": [
@@ -599,7 +669,7 @@
     },
     {
       "id": "J8",
-      "title": "W02 / 40 contacts",
+      "title": "W02 / MAIN J102",
       "renderer": "device",
       "model": {
         "devices": [
@@ -1037,7 +1107,7 @@
   "sheets": [
     {
       "id": "Section_01",
-      "title": "MAIN-R / F10 / F11 / F12",
+      "title": "FLEX 10 / W02.19-24 + 3 more",
       "blocks": [
         "J7",
         "J4",
@@ -1047,14 +1117,14 @@
     },
     {
       "id": "J8",
-      "title": "W02 / 40 contacts",
+      "title": "W02 / MAIN J102",
       "blocks": [
         "J8"
       ]
     },
     {
       "id": "Section_03",
-      "title": "F07 / F08 / F09",
+      "title": "FLEX 07 / W02.1-6 + 2 more",
       "blocks": [
         "J1",
         "J2",

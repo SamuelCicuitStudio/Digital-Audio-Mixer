@@ -4,7 +4,7 @@
   "groups": [
     {
       "id": "0931361a75ce",
-      "name": "F01 / F02 / F03",
+      "name": "FLEX 01 / W01.1-6 / FLEX 02 / W01.7-12 / FLEX 03 / W01.13-18",
       "blocks": [
         "J1",
         "J2",
@@ -67,7 +67,7 @@
     },
     {
       "id": "0e2302c011df",
-      "name": "F04 / F05 / F06 / MAIN-L",
+      "name": "FLEX 04 / W01.19-24 / FLEX 05 / W01.25-30 / FLEX 06 / W01.31-36 / MAIN L / W01.37-40",
       "blocks": [
         "J4",
         "J5",
@@ -139,7 +139,7 @@
     },
     {
       "id": "132efd5aae99",
-      "name": "W01 / 40 contacts",
+      "name": "W01 / MAIN J101",
       "blocks": [
         "J8"
       ],
@@ -235,15 +235,14 @@
       "pcbNotes": [
         {
           "kind": "pcb",
-          "text": "J8  /  W01  Flip lock. Pre-fit the row end. Check actuator travel and tail side.  /  see C1 mechanical schedule",
+          "text": "J8  /  1 to J101.40. No twist.",
           "references": [
             "J8"
           ],
           "evidence": {
-            "kind": "pcb",
             "ref": "J8",
-            "text": "W01  Flip lock. Pre-fit the row end. Check actuator travel and tail side.",
-            "source": "C1 mechanical schedule",
+            "kind": "pcb",
+            "text": "1 to J101.40. No twist.",
             "missing": [],
             "status": "specified"
           },
@@ -267,5 +266,5 @@
   "moduleUnits": [],
   "parallelInterfaces": [],
   "matchingInventories": [],
-  "pageDecision": "An overview and 3 circuit sheets hold 8 parts. With an A3 limit, a 1.27 mm label is about 3.27 px at the smallest whole-page view on a 1920 x 1080 display. About 1.84x zoom reaches the 6 px review target. No tested single sheet satisfied the constraints and native checks. 26 signals cross sheet boundaries. The selected drawing has 0 label fallbacks, 0 print conflicts and 0 wire crossings. The signal guide fits only in the review viewer for Section_01."
+  "pageDecision": "An overview and 3 circuit sheets hold 8 parts. With an A4 limit, a 1.27 mm label is about 4.62 px at the smallest whole-page view on a 1920 x 1080 display. About 1.3x zoom reaches the 6 px review target. No tested single sheet satisfied the constraints and native checks. 26 signals cross sheet boundaries. The selected drawing has 0 label fallbacks, 0 print conflicts and 0 wire crossings. The signal guide fits only in the review viewer for Section_01, J8."
 }

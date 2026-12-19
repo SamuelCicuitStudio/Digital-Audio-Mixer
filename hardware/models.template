@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BETTY · PCB model review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#173443;background:#f2f5f5;font:16px/1.48 system-ui,sans-serif}
+main{max-width:1290px;margin:auto;padding:24px 4% 40px}header,nav,.bar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+header{padding-bottom:14px;border-bottom:1px solid #bdcece}header b{letter-spacing:2px} small,.muted{color:#476271}h1{font-size:30px;margin:24px 0 4px}h2{font-size:22px;margin:0 0 9px}p{margin:5px 0 14px}
+a{color:#086760;text-underline-offset:3px}button,input{color:inherit;font:inherit;background:white;border:1px solid #adbfbe;border-radius:5px;padding:8px 12px}
+button{cursor:pointer;font-weight:600}button:hover,button:focus-visible{outline:2px solid #328681}button[aria-pressed=true]{background:#075d5a;color:white}
+nav{justify-content:flex-start;gap:7px;margin:20px 0 12px}.panel{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(257px,1fr);border:1px solid #cedad9;background:white;border-radius:9px;overflow:hidden}
+figure{margin:0;display:grid;align-content:center;background:radial-gradient(#fbfbf9,#dfe8e8)}
+img{width:100%;height:auto;display:block}aside,section{padding:24px}aside{border-left:1px solid #cfdbdc}section{margin-top:16px;border-radius:9px;border:1px solid #cedad9;background:white}
+.notice{border-left:4px solid #bc6918;background:#fdf4e8;padding:12px;color:#79400c}#metric{font:600 14px/1.55 monospace;color:#00655f;margin-bottom:12px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}td,th{padding:8px;text-align:left;border-bottom:1px solid #dce6e4}th{white-space:nowrap;background:#edf5f3;position:sticky;top:0}td:nth-child(2){overflow-wrap:anywhere}#rows{overflow:auto;max-height:450px;margin-top:14px}
+#grid{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;min-width:610px;margin:5px auto 12px}#grid button{font-size:15px;padding:8px 0;display:grid;gap:3px}#grid small{color:inherit;font:13px monospace}.vcap{background:#fdf4e8;color:#79400c}
+#readout,#ramout{padding:13px;background:#edf5f3;font-variant-numeric:tabular-nums}#readout a,#ramout a{font-weight:600}
+#ramgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:410px;gap:6px;margin:10px 0}
+#ramgrid small{display:block;color:inherit;font:13px monospace}
+@media(max-width:820px){.panel{grid-template-columns:1fr}aside{border-left:0}section,aside{padding:15px}h1{font-size:25px}}
+</style>
+<main><header><b>BETTY &nbsp; / &nbsp; C1</b><small>KiCad 10 &nbsp; · &nbsp; Unrouted placement study</small><a href="placement.html">Open the placement viewer</a></header>
+<h1>Board models, STM32 and HyperRAM</h1>
+<p class="muted"><span id="placed"></span> parts on six boards. The remaining <span id="pending"></span> MAIN parts are <a href="3dmodels/unplaced.csv">listed separately</a>. Six mounting holes have no hardware attached. <a href="../../mechanical/board-fit.html#angle">See the enclosure and artwork</a>.</p>
+<nav aria-label="Select board and viewing side" id="views"></nav>
+<div class="panel"><figure><img id="photo" width="1152" height="824" alt=""></figure>
+<aside><h2 id="name"></h2><div id="metric"></div><p id="note"></p><p class="notice" id="hold"></p>
+<a id="boardfile">Open the PCB file</a> &nbsp; · &nbsp; <a href="3dmodels/placements.csv">All placements</a></aside></div>
+<section id="supply"><h2>Under U2 · back view</h2>
+<p class="muted">Select a capacitor to find its proposed ball. Left and right follow the underside view above. The amber parts share VCAP. The labels show component values and target balls.</p>
+<div style="overflow:auto"><div id="grid"></div></div><div id="readout" aria-live="polite"></div>
+<small>XY distance is measured from the capacitor supply pad to the ball centre. Vias, routing and return paths remain open. <a href="3dmodels/stm32.csv">Download the 30 measurements</a></small></section>
+<section id="memory"><h2>Under U6 · back view</h2>
+<p class="muted">The 8 MiB HyperRAM sits beside FPGA bank 34. Select a capacitor to check its supply ball. C592 shares B4 with C589. Positions are provisional.</p>
+<div id="ramgrid"></div><div id="ramout" aria-live="polite"></div>
+<small><a href="3dmodels/hyperram.csv">Download the four measurements</a> · <a href="../../fpga/docs/MEMORY-ARCHITECTURE.md">Memory interface</a></small></section>
+<section><div class="bar"><h2 id="list"></h2><input type="search" placeholder="Filter by ref, part or model" id="search" aria-label="Filter current board"></div>
+<div id="rows"><table><thead><tr><th>Ref</th><th>Part</th><th>Face</th><th>X / Y mm</th><th>Angle</th><th>STEP</th><th>Review</th></tr></thead><tbody id="items"></tbody></table></div></section>
+<p class="muted" style="margin-top:16px">The views are KiCad renders. Envelope models use approximate body geometry. Hardware fit, mating and assembly remain open. <a href="3dmodels/README.md">Read the inspection notes</a>.</p></main>
+<script>
+const data=@@PAYLOAD@@, el=id=>document.getElementById(id)
+el('placed').textContent=data.parts.length;el('pending').textContent=data.unplaced
+const notes={
+ MAIN:["Check both rear cable openings, U2, U6 and the radio socket. The back view shows the capacitors under the STM32 and HyperRAM.","Review the supply paths before fan-out. The board still needs "+data.unplaced+" components."],
+ TOP:["The upper row has six combination jacks, the left output and J8 on the front face.","Check J7 pin 3. The STEP terminal section is wider than the recommended drill. Confirm it on a sample."],
+ BOT:["The lower row mounts on the back face. Check the opposing tails and J8 cable direction.","Check J7 pin 3 against a sample before releasing the hole size."],
+ NET:["The panel jack faces outwards. J2 carries the nine harness contacts back to MAIN.","Check the latch and the two locating posts with the front panel."],
+ HP:["The jack mounts on the back of the vertical card. The PH cable connector is on the other face.","Check the jack nut and cable clearance with the neighbouring boards."],
+ USB:["Compare the front receptacle and the underside potentiometer shaft. The ZH headers serve separate cables.","Review the shaft length, clip slots and header mating travel against actual parts."]
+}
+let board
+function fill(){
+ const q=el('search').value.toLowerCase()
+ el('items').replaceChildren()
+ for(const p of data.parts.filter(p=>p.board===board&&[p.part,p.ref,p.model,p.origin].join(' ').toLowerCase().includes(q))){
+   const r=el('items').insertRow()
+   for(const v of [p.ref,p.part,p.face,p.x_mm+' / '+p.y_mm,p.rotation_deg+'°'])r.insertCell().textContent=v
+   const a=document.createElement('a');a.textContent=p.origin;a.href="3dmodels/"+encodeURIComponent(p.model);a.title=p.model;r.insertCell().append(a)
+   r.insertCell().textContent=p.review||(p.origin==="Envelope"?"Approximate":"—")
+ }
+}
+function pick(i){
+ const [key,side,img]=data.images[i];board=key
+ Array.from(el('views').children).forEach((n,j)=>n.setAttribute('aria-pressed',j===i))
+ el('photo').src='data:image/png;base64,'+img;el('photo').alt=key+' • '+side
+ el('name').textContent=key+' / '+(side==='top'?'Front':'Back')
+ el('metric').textContent=['Neutrik','KiCad','Envelope'].map(o=>[o,data.parts.filter(p=>p.board===key&&p.origin===o).length]).filter(t=>t[1]).map(([o,n])=>n+' '+o).join(' · ')
+ el('note').textContent=notes[key][0];el('hold').textContent=notes[key][1];el('supply').hidden=el('memory').hidden=key!=='MAIN'
+ el('boardfile').href=key+'/BETTY-'+key+'.kicad_pcb';el('list').textContent=key+' · both faces';el('search').value='';fill()
+}
+data.images.forEach(([key,side],i)=>{const b=document.createElement('button');b.textContent=key+(side==='top'?' · F':' · B');b.onclick=()=>pick(i);el('views').append(b)})
+function supplyMap(balls,grid,readout,sheet){
+const parts=data.parts.filter(p=>p.board==='MAIN'&&balls.some(a=>a.capacitor===p.ref))
+const xs=[...new Set(parts.map(p=>+p.x_mm))].sort((a,b)=>b-a),ys=[...new Set(parts.map(p=>+p.y_mm))].sort((a,b)=>a-b)
+for(const p of parts.sort((a,b)=>a.y_mm-b.y_mm||b.x_mm-a.x_mm)){
+ const a=balls.find(a=>a.capacitor===p.ref),b=document.createElement('button')
+ b.id=p.ref;b.style.gridColumn=xs.indexOf(+p.x_mm)+1;b.style.gridRow=ys.indexOf(+p.y_mm)+1
+ b.classList.toggle('vcap',a.association==='shared VCAP');b.textContent=p.ref
+ for(const t of [p.part+'F',a.ball]){const s=document.createElement('small');s.textContent=t;b.append(s)}
+ b.onclick=()=>{
+  el(grid).querySelectorAll('button').forEach(c=>c.setAttribute('aria-pressed',c===b))
+  el(readout).textContent=p.ref+' · '+a.ball+' · '+a.pad1_to_ball_xy_mm+' mm XY · Board coordinates '+p.x_mm+', '+p.y_mm+' mm · '
+  const link=document.createElement('a');link.href='MAIN/handoff/BETTY-MAIN.pdf#page='+sheet;link.textContent='Sheet '+sheet;el(readout).append(link)
+ };el(grid).append(b)
+}
+}
+supplyMap(data.balls,'grid','readout',49);supplyMap(data.memory,'ramgrid','ramout',59)
+el('search').oninput=fill;pick(1);el('C529').click();el('C589').click()
+</script></html>

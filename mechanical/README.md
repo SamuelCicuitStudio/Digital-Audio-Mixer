@@ -2,37 +2,37 @@
 
 **[Open the C1 board assembly in 3D](board-fit.html)** · [Board dimensions, connector coordinates and mounting order](BOARD-FIT.md) · [C1 STEP](board-fit.step)
 
-C1 proposes six custom boards and a separate supply bay. The two rear LINK ports sit on MAIN. LEVEL shares the USB board. The antenna attaches to the panel and uses a coax lead. The USB opening moves up 1.18 mm. Use C1 for internal planning and keep the earlier S020 views below for the enclosure, finish and artwork.
+C1 proposes six custom boards and a separate supply bay. The two rear LINK ports sit on MAIN. LEVEL shares the USB board. The antenna attaches to the panel and uses a coax lead. The shell, formed lid, print artwork and internal boards share a single coordinate frame.
 
-## S020 enclosure reference
+## Finished assembly
 
 [Handbook](../docs/README.md) · [Dimensioned views](../docs/architecture/visuals/29-envelope.svg) · [Panel contact detail](../docs/architecture/visuals/30-panel-check.svg) · [Print at 100%](../docs/architecture/visuals/mockup-a4.pdf) · [Decision record](../docs/decisions/ADR-008.md)
 
-**238 mm wide × 80 mm high × 140 mm deep** is the proposed bare enclosure. The S feet raise the height to **83 mm**. A 2U pitch leaves **5.9 mm total** for the tray and vertical clearance with those feet. Two removable brackets carry metal handles. The detailed model with handles and feet measures **278 × 83 × 177.35 mm** before the antenna and cables.
+**238 mm wide × 80 mm high × 140 mm deep** is the proposed bare enclosure. The S feet raise the height to **83 mm**. A 2U pitch leaves **5.9 mm total** for the tray and vertical clearance with those feet. Two removable brackets carry metal handles. The detailed model with handles and feet measures **278 × 83 × 181.96 mm** before the antenna and cables.
 
-[![CAD study of the mixer with metal handles and dimensions](fit-view.png)](mixer-3d.html)
+[![CAD study of the mixer with metal handles and dimensions](fit-view.png)](board-fit.html#angle)
 
 ## Pressed lid
 
 [![Recessed silver Betty mark with teal, blue and amber faders](lid-view.png)](top-view.png)
 
-Choose **Top** for the [full lid](top-view.png) or **Lid detail** for the angled close-up. The letter and three faders are formed into the cover in both mixer STEP files. Toggle **Upper cover** to remove the mark with the metal. **Labels** controls only front and rear ink. The separate catalogue case stays blank.
+Choose **Lid** to inspect the relief. Turn off the lid to see the boards from the same angle. **Artwork** toggles the panel ink. The blank case reference shows the unformed stock profile.
 
 The [forming model](lid.py) follows [Betty.svg](labels/Betty.svg) in an 84 × 84 mm square centred at X 119, D 70 mm. The proposed displacement is 0.60 mm. A 0.03 mm colour film sits inside the recess. The reverse face projects 0.60 mm inside the case. The outer height stays 80 mm. See [forming limits](PACKAGING.md#cover-forming) before quoting tooling.
 
 ## Inspect the model
 
-Choose **Labels** to see or hide the artwork on both faces. Download the [two Betty stickers on A4](labels/Betty-labels-A4.pdf) here or from either offline viewer. [Fit and identification notes](labels/README.md) explain the serial, hardware revision and prototype power fields.
+Choose **Artwork** to see or hide the artwork on both faces. Download the [two Betty stickers on A4](labels/Betty-labels-A4.pdf) here or from the offline viewer. [Fit and identification notes](labels/README.md) explain the serial, hardware revision and prototype power fields.
 
-Start with the [part numbers and placement limits](PACKAGING.md). Choose **Front** for the [single Wi-Fi antenna position and NETWORK port](front-view.png). The two fixed Main XLRs remain separate from the twelve FLEX sockets. Choose **Inside**, **PCB plan** or **Fan** to remove the upper cover in the viewer. In **PCB plan**, purple marks the [USB PD space](PACKAGING.md#pcb-placement-limits) above Main. Toggle **Panels** to inspect seating. The [detailed build](#reproduce-the-study) substitutes supplier CAD for the front and rear Neutrik sockets, full-size stereo headphone jack, level control and fan.
+Use [Enclosure](board-fit.html#angle), [Front](board-fit.html#front), [Rear](board-fit.html#rear) and [Lid](board-fit.html#lid) for the finish. Open [Rear power](board-fit.html#ac) to compare the upper TRUE1 IN/OUT pair with the lower IEC inlet and local rocker. The [crosswise 24 V supply](board-fit.html#bay) frees 36.2 mm behind it. Choose only one feed. Input isolation and switching remain open. Use [Inside](board-fit.html), [Exploded](board-fit.html#spread) and [PCB plan](board-fit.html#top) for the same parts with the shell removed. Select [MAIN](board-fit.html#MAIN) to inspect the FPGA, STM32 and HyperRAM. The [parts and placement notes](PACKAGING.md) cover the trial cutouts.
 
 [![Board and fan layout](board-plan.svg)](PACKAGING.md#pcb-placement-limits)
 
 | File | Purpose |
 | --- | --- |
-| [Offline 3D viewer](mixer-3d.html) | Download the HTML and open it locally in a current browser. Drag to orbit, scroll to zoom and toggle the upper cover or feet. Toggle Handles to compare overall width with body width. |
+| [Offline 3D viewer](board-fit.html#angle) | Download the HTML and open it locally in a current browser. Drag to orbit, scroll to zoom and toggle the upper cover or feet. Toggle Handles to compare overall width with body width. |
 | [Enclosure STEP](ucs-case-study.step) | Two covers, two loose blank panels and four S feet. Use this first to test shelf and cover clearances. |
-| [Mixer STEP](mixer-fit.step) | Populated panels, trial vents, front handles, switched AC entry, fan, supply and ten board outlines. The separate case STEP retains plain covers. |
+| [Assembly STEP](board-fit.step) | Six boards, panels, connectors, cable paths, supports, formed lid, handles, supply envelope and fan. Panel ink is embedded in the viewer and print files. |
 | [Panel DXF](panel-study.dxf) | Exterior views at 1 drawing unit per mm. Front at X 0 and rear at X 273. The lower views show the boards and fan position. The 42 analog reference circles are separate from 14 trial cuts on TRIAL_CUT and four mounting circles on HANDLES. |
 | [Part bounds](part-bounds.csv) | X, depth and height limits by part in mm. The detailed build writes a second table beside its own STEP. |
 | [Connector coordinates](../docs/architecture/visuals/panel-centres.csv) | All 22 locations measured from each face’s upper left, with Y increasing downward. |
@@ -68,33 +68,37 @@ Use a conservative 25.6 × 28.9 rear body and terminal rectangle per position. T
 
 **Model check.** Take the single solid from each supplier file, excluding loose drawing geometry. Intersect it with a 1.5 mm slab from local Z 0 to +1.5 after subtracting the three reference holes. The NCJ6FA-H intersects in two regions, about 0.013 mm³ combined, up to 0.245 mm deep. The NC3MAH intersects in one region of about 0.065 mm³, up to 0.507 mm deep. These are local features. The CAD check alone cannot determine their intended contact or whether the part seats correctly. Check the mounting datum, fastening and sample panel before altering hole sizes.
 
+The upper rack inlet and outlet use the [NAC3PX-TOP drawing](https://www.neutrik.com/media/12881/download/st-nac3px-top.PDF?v=1). To check this supplier part separately, save its STEP as `mechanical/vendor/NAC3PX-TOP.stp` and run `python -B mechanical/check-fit.py --with-ac`. The check covers the flange, opening and four fastener axes. It excludes cable boots and the proposed unwired IEC module. See the [power bay dimensions](PACKAGING.md#pcb-placement-limits) for the remaining fit checks.
+
 ## Reproduce the study
 
-[Component definitions](population.py) and the [board plan](board_plan.py) share the same datums. The DXF, STEP assembly and bounds table use NETWORK for the front Gigabit carrier, LINK for the rear pair and WiFi for the single antenna feed. Both builds use two models from the [KiCad 10 3D library](https://gitlab.com/kicad/libraries/kicad-packages3D). Set `KICAD10_3DMODEL_DIR` to the 3dmodels directory outside the default Windows installation. See the two paths in population.py. The [KiCad library licence](https://www.kicad.org/libraries/license/) covers the original component files and includes a design exception.
+The [placement register](../hardware/studio/3dmodels/placements.csv) supplies the package bounds for MAIN. After changing the PCB or its models, run `python -B hardware/check_models.py hardware/studio fpga/build/step-check` and review its CSV files before updating the copies in `hardware/studio/3dmodels`. The assembly checks the saved face, origin, rotation and part number against [MAIN locations](../hardware/studio/MAIN/locations.csv).
 
-The public [generator](ucs-fit.py) reads [chassis.mjs](../docs/architecture/visuals/chassis.mjs). The [viewer template](viewer-template.html) embeds a tessellation of the same solids at export. The [checker](check-fit.py) reimports the STEP files and audits the DXF. The public viewer needs no server or package installation. For regeneration, use Node.js and Python 3.11 with CadQuery 2.8.0 and ezdxf 1.4.5.
+[Chassis data](../docs/architecture/visuals/chassis.mjs) defines board bounds, mounting datums and panel centres. [The builder](board_fit.py) uses [case helpers](ucs-fit.py), [component solids](population.py) and [the interactive viewer](board-view.in). Run from the project root with Node, CadQuery, ezdxf, Playwright, PyMuPDF, Pillow, qrcode and zxing-cpp. The build refreshes the DXF, artwork, CSVs, drawings, STEP and offline viewer. Run the checks in order to regenerate the reference images, printable mock-up and handbook.
 
 ```sh
-node docs/architecture/visuals/build.mjs
-python mechanical/ucs-fit.py
-python mechanical/check-fit.py
+python -B mechanical/board_fit.py
+python -B mechanical/check-fit.py
+python -B mechanical/check_board_view.py
+python -B docs/validation/check-concept.py --write
+python -B tools/build_handbook.py
 ```
 
-For a panel change, regenerate [the two overlays](labels/README.md#reproduce-the-artwork) after the DXF and CSV, then repeat the public build to embed the new graphics. For the detailed build, save these seven files in `mechanical/vendor`. Keep the vendor notices. Run the second command pair after the public build.
+Optional supplier checks use local files in `mechanical/vendor`. Keep their original notices.
 
 | Source | Local filename |
 | --- | --- |
 | [NCJ6FA-H](https://www.neutrik.com/media/13292/download/3D%20Model%20NCJ6FA-H.stp?v=5) | `NCJ6FA-H.stp` |
 | [NC3MAH](https://www.neutrik.com/media/13337/download/nc3mah.stp?v=2) | `NC3MAH.stp` |
 | [NRJ6HF headphone jack](https://www.neutrik.com/media/16242/download/nrj6hf.stp?v=1) | `NRJ6HF.stp` |
+| [Neutrik combination inlet / outlet](https://www.neutrik.com/media/12886/download/NAC3PX-TOP.stp?v=2) | `NAC3PX-TOP.stp` |
 | [B-series Ethernet](https://www.neutrik.com/media/16806/download/ne8fbh-m-gb.stp?v=2) | `NE8FBH-M-GB.stp` |
 | [D-series LINK](https://www.neutrik.com/media/16808/download/ne8fdh-m-gb.stp?v=1) | `NE8FDH-M-GB.stp` |
-| [Alps Alpine control archive](https://tech.alpsalpine.com/cms.media/product_3dcad_rk09k1130a5r_en_39c1a176ff.zip) | Extract `RK09K1130-20.STEP` |
 | [Noctua archive](https://cdn.noctua.at/media/46800471/NF-A4x10_Public-CAD.zip?download=true) | Extract `NF-A4x10_public-CAD.stp` |
 
 ```sh
-python mechanical/ucs-fit.py --with-vendor
+python mechanical/board_fit.py --vendor
 python mechanical/check-fit.py --with-vendor
 ```
 
-The optional build updates `mechanical/vendor/mixer-with-neutrik.step`, `mixer-detailed.html` and `part-bounds.csv` in the same local folder. Supplier originals and detailed assemblies stay local. Both builds check board, fan, handle and supply intersections and accessory seating. The STEP checker reports outstanding contacts separately. Complete [V11](../docs/validation/TEST-PLAN.md#v11-mixer-fit) before releasing panel drawings.
+The optional build writes a private version of the same six-board assembly to `vendor/board-fit.step` with separate bounds, clearance and seating checks. Finish [V11](../docs/validation/TEST-PLAN.md#v11-mixer-fit) before releasing hardware.

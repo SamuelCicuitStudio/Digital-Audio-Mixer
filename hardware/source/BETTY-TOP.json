@@ -4,17 +4,86 @@
   "title": "FLEX 01-06 and MAIN L",
   "annotations": [
     {
-      "kind": "pcb",
+      "ref": "J1",
+      "kind": "design",
+      "text": "XLR 1 and G to shell."
+    },
+    {
+      "ref": "J1",
+      "kind": "design",
+      "text": "Sleeve to audio GND."
+    },
+    {
+      "ref": "J2",
+      "kind": "design",
+      "text": "XLR 1 and G to shell."
+    },
+    {
+      "ref": "J2",
+      "kind": "design",
+      "text": "Sleeve to audio GND."
+    },
+    {
+      "ref": "J3",
+      "kind": "design",
+      "text": "XLR 1 and G to shell."
+    },
+    {
+      "ref": "J3",
+      "kind": "design",
+      "text": "Sleeve to audio GND."
+    },
+    {
+      "ref": "J4",
+      "kind": "design",
+      "text": "XLR 1 and G to shell."
+    },
+    {
+      "ref": "J4",
+      "kind": "design",
+      "text": "Sleeve to audio GND."
+    },
+    {
+      "ref": "J5",
+      "kind": "design",
+      "text": "XLR 1 and G to shell."
+    },
+    {
+      "ref": "J5",
+      "kind": "design",
+      "text": "Sleeve to audio GND."
+    },
+    {
+      "ref": "J6",
+      "kind": "design",
+      "text": "XLR 1 and G to shell."
+    },
+    {
+      "ref": "J6",
+      "kind": "design",
+      "text": "Sleeve to audio GND."
+    },
+    {
+      "ref": "J7",
+      "kind": "design",
+      "text": "Balanced left output."
+    },
+    {
       "ref": "J8",
-      "text": "W01  Flip lock. Pre-fit the row end. Check actuator travel and tail side.",
-      "source": "C1 mechanical schedule"
+      "kind": "design",
+      "text": "Six groups of six plus MAIN L."
+    },
+    {
+      "ref": "J8",
+      "kind": "pcb",
+      "text": "1 to J101.40. No twist."
     }
   ],
   "intent": {
     "devices": [
       {
         "reference": "J1",
-        "title": "F01",
+        "title": "FLEX 01 / W01.1-6",
         "part": "NCJ6FA-H",
         "fields": {
           "Datasheet": "https://www.neutrik.com/en/product/ncj6fa-h",
@@ -78,7 +147,7 @@
       },
       {
         "reference": "J2",
-        "title": "F02",
+        "title": "FLEX 02 / W01.7-12",
         "part": "NCJ6FA-H",
         "fields": {
           "Datasheet": "https://www.neutrik.com/en/product/ncj6fa-h",
@@ -142,7 +211,7 @@
       },
       {
         "reference": "J3",
-        "title": "F03",
+        "title": "FLEX 03 / W01.13-18",
         "part": "NCJ6FA-H",
         "fields": {
           "Datasheet": "https://www.neutrik.com/en/product/ncj6fa-h",
@@ -206,7 +275,7 @@
       },
       {
         "reference": "J4",
-        "title": "F04",
+        "title": "FLEX 04 / W01.19-24",
         "part": "NCJ6FA-H",
         "fields": {
           "Datasheet": "https://www.neutrik.com/en/product/ncj6fa-h",
@@ -270,7 +339,7 @@
       },
       {
         "reference": "J5",
-        "title": "F05",
+        "title": "FLEX 05 / W01.25-30",
         "part": "NCJ6FA-H",
         "fields": {
           "Datasheet": "https://www.neutrik.com/en/product/ncj6fa-h",
@@ -334,7 +403,7 @@
       },
       {
         "reference": "J6",
-        "title": "F06",
+        "title": "FLEX 06 / W01.31-36",
         "part": "NCJ6FA-H",
         "fields": {
           "Datasheet": "https://www.neutrik.com/en/product/ncj6fa-h",
@@ -398,7 +467,7 @@
       },
       {
         "reference": "J7",
-        "title": "MAIN-L",
+        "title": "MAIN L / W01.37-40",
         "part": "NC3MAH",
         "fields": {
           "Datasheet": "https://www.neutrik.com/en/product/nc3mah",
@@ -441,7 +510,7 @@
       },
       {
         "reference": "J8",
-        "title": "W01 / 40 contacts",
+        "title": "W01 / MAIN J101",
         "part": "FH12-40S-0.5SH(55)",
         "fields": {
           "Description": "Generic connectable mounting pin connector, single row, 01x40, script generated (kicad-library-utils/schlib/autogen/connector/)",
@@ -721,6 +790,7 @@
         "J6",
         "J7"
       ]
-    ]
+    ],
+    "maxPaper": "A4"
   }
 }

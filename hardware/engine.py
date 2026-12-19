@@ -71,7 +71,7 @@ def populate(b, rows, profile, facts):
             group = p[2].split("_")[0]
             p.append(
                 group
-                if group in {"NET", "LA", "LB", "SUP", "CFG", "USB", "ADC", "DAC", "DIAG"}
+                if group in {"NET", "LA", "LB", "SUP", "CFG", "USB", "ADC", "DAC", "DIAG", "RAM"}
                 else "Monitoring"
             )
     section("Fabric", "U1")
@@ -252,6 +252,41 @@ def populate(b, rows, profile, facts):
     control(b, ic, ti, facts, section, s)
     supplies(b, ic, ti, facts, section, s)
     filters(b, s)
+    # Append after existing support to keep every previous reference stable.
+    # Infineon S27KS0642 standard FBGA, top view, figure 34. A1 is absent.
+    section("Fabric", "U6")
+    memory = []
+    for row, labels in zip("ABCDE", [
+        "- RFU CS_N RESET_N RFU", "CK_N CK VSS VCC RFU",
+        "VSSQ RFU RWDS DQ2 RFU", "VCCQ DQ1 DQ0 DQ3 DQ4", "DQ7 DQ6 DQ5 VCCQ VSSQ"
+    ],strict=True):
+        for col,pin in enumerate(labels.split(),1):
+            if pin=="-":
+                continue
+            name = pin.replace("_N","#")
+            if pin=="RFU":
+                net, kind = None, "passive"
+            elif pin in ("VSS","VSSQ","VCC","VCCQ"):
+                net, kind = ("GND" if pin.startswith("VSS") else "1V8"), "power_in"
+            elif pin=="CK_N":
+                net, kind = "GND","input"
+            else:
+                net = "RAM_"+pin
+                kind = "bidirectional" if pin.startswith("DQ") or pin=="RWDS" else "input"
+            memory.append([row+str(col),name,net,kind])
+    b.part("U6","8 MiB HyperRAM",facts(
+        "Infineon","S27KS0642GABHI020","https://www.infineon.com/part/S27KS0642GABHI020",
+        "Package_BGA:BGA-24_6x8mm_Layout5x5_P1.0mm",Package="FBGA-24",Voltage="1.8V",
+        Capacity="64 Mbit",Interface="HyperBus x8, single-ended clock"),memory)
+    b.note("U6","Unused until PHY qualification. Keep CS# high. CK# tied low.",
+           "Infineon S27KS0642, note 2 and Fig. 34","design")
+    for pin,value in (("B4","100n"),("D1","100n"),("E4","100n"),("B4","1u")):
+        s.c(value,"1V8",owner="U6")
+        b.passives[-1]["fields"]["Bypass target"] = "U6."+pin
+    for net,rail in (("RAM_CS_N","1V8"),("RAM_RESET_N","1V8"),("RAM_CK","GND")):
+        s.r("10K",net,rail,"U6")
+    from phantom import populate_phantom
+    populate_phantom(b, ic, ti, facts, section, s)
     # Compile support-heavy control and supply circuits before the replicated channels.
     # Page order is defined separately below.
     b.parts.sort(key=lambda d: d["reference"].startswith("U") and 110 <= int(d["reference"][1:]) <= 225)
@@ -268,6 +303,12 @@ def populate(b, rows, profile, facts):
             assert block["id"].startswith("Group_"), block["id"]
             nets = block["model"]["signal_nets"]
             lead = nets[0] if nets else ""
+            if lead.startswith(("P48_", "PH_")):
+                section("Phantom", block["id"])
+                continue
+            if lead.startswith("F") and lead[1:3].isdigit() and lead[3:].startswith(("_ISO","_XLR","_P48")):
+                section("Feed"+lead[1:3],block["id"])
+                continue
             if lead.startswith(("MON_", "HP_")):
                 section("Headphones", block["id"])
                 continue
@@ -295,9 +336,6 @@ def populate(b, rows, profile, facts):
             )
             section(group, block["id"])
     b.policy.update(buses="auto", sheets="hierarchy", maxPaper="A0")
-    # Reserve the largest overview for the whole-system bus comparison.
-    # Individual circuit sheets still use the automatic measured paper size.
-    b.data["overviewPaper"] = "A0"
     # One gain path and its matched playback path per channel. Keep row sockets
     # on the row overview's own cable page. The three PHYs have distinct jacks.
     pages = []
@@ -313,9 +351,18 @@ def populate(b, rows, profile, facts):
             for i in range(1 if k[-1] == "L" else 7, 7 if k[-1] == "L" else 13):
                 page(
                     f"Flex{i:02}",
-                    f"FLEX {i:02} / contacts, gain and line",
-                    [f"U{100 + i * 10 + j}" for j in range(6)],
+                    f"FLEX {i:02} / jack selection, inhibit and gain",
+                    [f"U{100 + i * 10 + j}" for j in range(4)],
                 )
+                page(
+                    f"Filter{i:02}",
+                    f"FLEX {i:02} / ADC input and DAC line driver",
+                    [f"U{100 + i * 10 + j}" for j in (4,5)],
+                )
+        elif k.startswith("Feed"):
+            page(k, "FLEX "+k[4:]+" / XLR phantom and DC isolation", items)
+        elif k == "Phantom":
+            page("Phantom", "Microphone power / supply and channel requests", items)
         elif k in ("Capture", "Playback"):
             for index, item in enumerate(items):
                 page(k + str(index), k + " bank " + str(index), [item])
@@ -333,7 +380,8 @@ def populate(b, rows, profile, facts):
                     ["U3"],
                 ],
                 "Headphones": [
-                    ["U240", "U241", "U242", "U243", "J103"] + [i for i in items if i.startswith("Group_")]
+                    ["U240", "U241"],
+                    ["U242", "U243", "J103"] + [i for i in items if i.startswith("Group_")]
                 ],
             }
             subsets = groups.get(k, [items[j : j + 3] for j in range(0, len(items), 3)])
@@ -358,6 +406,9 @@ def populate(b, rows, profile, facts):
     # behind the row interfaces, keeping channels 7 and 8 visible across rows.
     branches = defaultdict(list)
     for key, members in domains.items():
+        if key.startswith("Feed"):
+            branches["Audio_L" if int(key[4:])<=6 else "Audio_R"].extend(members)
+            continue
         if key in ("Capture", "Playback"):
             for j, ref in enumerate(members):
                 branches[("Audio_L", "Audio_R")[j]].extend(byid[key + str(j)]["blocks"])
@@ -370,7 +421,7 @@ def populate(b, rows, profile, facts):
                 "Fabric_IO": ("Network", "Link_A", "Link_B", "Fabric", "Boot", "BootBias"),
                 "Supervisor": ("Control", "ControlFilters", "RadioBias", "Translation"),
                 "Clock_Inhibit": ("Inhibit", "Bias", "Timing"),
-                "DC_Rails": ("Bypass", "Supplies", "PointOfLoad"),
+                "DC_Rails": ("Bypass", "Supplies", "PointOfLoad", "Phantom"),
             }.items()
             if key in keys
         )

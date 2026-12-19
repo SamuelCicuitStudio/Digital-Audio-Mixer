@@ -2,6 +2,10 @@
 
 [Overview](../../README.md) · [Handbook](../README.md) · [Roadmap](../ROADMAP.md) · [Development log](SESSION-LOG.md)
 
+**19 December 2026 · C1 engineering review**
+
+The [enclosure and interior](../../mechanical/board-fit.html#angle) share the same six boards. The [MAIN design](../architecture/BOARD-HANDOFF.md) adds [8 MiB of HyperRAM](../../fpga/docs/MEMORY-ARCHITECTURE.md#c1-external-memory-on-main). The controller, PCB routing and timing checks remain open. The [power study](../architecture/power-modes.html) explains the intended modes. C1 lacks both USB power paths. Keep the hardware unpowered.
+
 **14 December 2026 · [S030T](SESSION-LOG.md#s030t) · FPGA validation and hardware decision**
 
 [![BETTY with one Wi-Fi connection and fixed Main outputs](../../mechanical/fit-view.png)](../../mechanical/README.md)
@@ -32,7 +36,7 @@ The [FPGA interface map](../../fpga/board-ui/README.md) links all 36 internal po
 
 ## Current dimensional check
 
-The [detailed fit model](../../mechanical/PACKAGING.md) measures 278 × 83 × 177.35 mm with feet and handles, excluding antenna and cables. The 238 × 80 × 140 mm body keeps the [pressed lid](../../mechanical/lid-view.png). The 142 × 90 mm main PCB has no wireless expansion reservation. Purple in the [plan](../../mechanical/board-plan.svg) shows space for USB and charging electronics.
+The [detailed fit model](../../mechanical/PACKAGING.md) measures 278 × 83 × 181.96 mm with feet and handles, excluding antenna and cables. The 238 × 80 × 140 mm body keeps the [pressed lid](../../mechanical/lid-view.png). The 142 × 92 mm MAIN PCB carries both LINK ports. Purple in the [plan](../../mechanical/board-plan.svg) marks the service space.
 
 Both mixer assemblies and the blank case have passed CAD reimport. The [front schedule](../architecture/visuals/panel-centres.csv) and rear schedule together cover 22 positions. The known [analog and NETWORK panel contacts](../../mechanical/README.md#connector-checks) require physical review before machining. Check the lid forming process, the 0.50 mm PHONES carrier gap, handle strength and 2U tray clearance.
 

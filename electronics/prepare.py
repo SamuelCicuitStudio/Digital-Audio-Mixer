@@ -89,41 +89,22 @@ def pinmap():
                  "CTRL_READY", "CLOCK_LOCK", "AUDIO_PERMIT", "AFE_FAULT_N", "HOST_ALIVE", "SYNC_IN"):
             put(r["pin"], n, "in", "MCU via AXC" if n in ("SUP_MISO", "CTRL_READY", "HOST_ALIVE")
                 else "conditioned status", "new control")
+    # C1 bank 34. Eight data lines in T0, with RWDS on its DQS_P.
+    for ball, signal, pad in zip(
+        "T1 U1 U2 V2 W1 Y1 W2 Y2 R3 T3 U3 AA1".split(),
+        "DQ0 DQ1 DQ2 DQ3 DQ4 DQ5 DQ6 DQ7 RWDS CK CS_N RESET_N".split(),
+        "D3 D2 C4 D4 D5 E3 E2 E1 C3 B2 A3 A4".split(), strict=True
+    ):
+        if str(balls[ball]["bank"]) != "34":
+            raise ValueError(ball)
+        put(ball, "RAM_"+signal, "io" if signal.startswith("DQ") or signal=="RWDS" else "out",
+            "U6."+pad, "HyperRAM")
     if set(used) & set("H19 K19 V14 B18 C19 C17".split()) or not set(used) <= balls.keys():
         raise ValueError("clock mate or absent ball")
     table(FPGA / "contracts/physical-pins.csv", "ball bank VCCO function net FPGA peer role",
           [(b, r["bank"], 1.8, r["function"], *used.get(b, ("NC", "-", "-", "hold")))
            for b, r in sorted(balls.items())])
     print(len(used), "allocated,", len(balls)-len(used), "held")
-
-
-def outlines():
-    planes = {"Phones": "dyx", "Volume_carrier": "xyd"}
-    names = "Main Audio_upper Audio_lower LINK Phones NETWORK Power USB WiFi Volume_carrier".split()
-    boards = {r["name"]: r for r in read(ROOT / "mechanical/part-bounds.csv") if r["group"] == "boards"}
-    rows = []
-    for name in names:
-        r = boards[name]
-        axes = planes.get(name, "xdy")
-        origin = [float(r[a+"_min"]) for a in axes]
-        w, h, t = [round(float(r[a+"_max"])-v, 4) for a, v in zip(axes, origin)]
-        if min(w, h) <= 0 or t != 1.6 or r["solids"] != "1":
-            raise ValueError(name)
-        rows.append([name, *axes, *origin, w, h, t])
-        lines = ['(kicad_pcb (version 20240108) (generator "betty")',
-                 ' (general (thickness 1.6)) (paper "A4")',
-                 ' (layers (0 "F.Cu" signal) (31 "B.Cu" signal) (36 "B.SilkS" user "b.silkscreen")',
-                 '  (37 "F.SilkS" user "f.silkscreen") (44 "Edge.Cuts" user) (47 "F.CrtYd" user "f.courtyard")',
-                 '  (48 "B.Fab" user) (49 "F.Fab" user) (40 "Dwgs.User" user "User.Drawings"))',
-                 f' (gr_rect (start 50 50) (end {50+w:g} {50+h:g}) (stroke (width 0.05) (type solid)) (fill none) (layer "Edge.Cuts"))']
-        if name == "Main":
-            for x in (55, 187):
-                for y in (55, 135):
-                    lines.append(f' (gr_circle (center {x} {y}) (end {x+1.65} {y}) (stroke (width 0.1) (type solid)) (fill none) (layer "Dwgs.User"))')
-            lines.append(' (gr_rect (start 146 64) (end 182 90) (stroke (width 0.1) (type solid)) (fill none) (layer "Dwgs.User"))')
-        emit(HERE / "outlines" / (name+".kicad_pcb"), "\n".join(lines + [")", ""]))
-    table(HERE / "boards.csv", "board u v normal u0 v0 normal0 width height thickness", rows)
-    print(len(rows), "fit envelopes")
 
 
 def interfaces():
@@ -175,5 +156,4 @@ def interfaces():
 
 if __name__ == "__main__":
     pinmap()
-    outlines()
     interfaces()

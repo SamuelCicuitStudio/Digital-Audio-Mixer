@@ -42,7 +42,7 @@ function playerOutputs() {
       routes.push({
         id: id + "." + num(slot),
         label:
-          (box ? box.name : "B" + num(i)) + " · " + num(slot) + (c ? " · " + c.auxName : " · FLEX"),
+          (box ? box.name : "B" + num(i)) + " · " + num(slot) + (c ? " · " + c.auxName + (phoneMix(c) ? " · Phones preview" : "") : " · FLEX"),
         aux: true,
         channel: c,
       });
@@ -96,7 +96,7 @@ function drawPlayer() {
   const load = Number.isFinite(a.duration) && a.duration > 0;
   const route = playerBoard();
   const bus = outputBus();
-  const quiet = state.mute || bus.outMute || bus.level <= -80;
+  const quiet = state.mute || bus.outMute || bus.level <= -80 || !phoneGain(bus);
   $("elapsed").textContent = playTime(a.currentTime);
   $("length").textContent = playTime(a.duration);
   $("seekTrack").max = load ? a.duration : 1;
@@ -139,7 +139,7 @@ function applyPlaybackMute() {
   if (!deck.gain) return;
   const bus = outputBus();
   const silent = state.mute || bus.outMute || deck.level <= -60 || !playerOutput();
-  deck.gain.gain.value = silent ? 0 : Math.min(1, amplitude(deck.level) * amplitude(bus.level));
+  deck.gain.gain.value = silent ? 0 : Math.min(1, amplitude(deck.level) * amplitude(bus.level)) * phoneGain(bus);
 }
 function stopPlayback(rewind = false, message = "") {
   deck.epoch++;
@@ -159,6 +159,10 @@ function stopPlayback(rewind = false, message = "") {
 }
 function selectPlayerTarget(id) {
   stopPlayback();
+  if (id && phoneMixes.size) {
+    resetPhones();
+    histories.length = future.length = 0;
+  }
   deck.target = id;
   deck.output = playerOutputs()[0]?.id || "";
 }

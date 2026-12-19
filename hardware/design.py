@@ -73,13 +73,16 @@ class Board:
         self.data["intent"].update(power_nets=sorted(nets & RAILS), ground_nets=sorted(nets & RETURNS))
 
     def save(self):
+        from drawings import prepare
+
+        prepare(self)
         self.set_domain_nets()
         if self.policy:
             self.data["policy"] = self.policy
         write(self.data["name"] + ".json", self.data)
 
 
-RAILS = set("VBUS 24V_IN 5V 3V3 1V8 1V0 2V5 1V0_PHY 3V3_A AVP5 AVN5".split())
+RAILS = set("P48 VBUS 24V_IN 5V 3V3 1V8 1V0 2V5 1V0_PHY 3V3_A AVP5 AVN5".split())
 RETURNS = {"GND", "CHASSIS"}
 seats = {(r["board"], r["key"]): r for r in rows("mechanical/board-connectors.csv")}
 boards = {
@@ -130,7 +133,7 @@ def header(b, ref, key, nets):
         family, pitch = ("ZH", "1.50") if "ZR" in pn else ("PH", "2.00") if "PH" in pn else ("VH", "3.96")
         code = pn.removesuffix("-S") if family == "PH" else pn
         orientation = "Horizontal" if code.startswith("S") else "Vertical"
-        mp = "-1MP" if "SM4A" in pn else ""
+        mp = "-1MP" if "SM4" in pn else ""
         if mp:
             pads["MP"] = None
         land = f"Connector_JST:JST_{family}_{code}_1x{count:02}{mp}_P{pitch}mm_{orientation}"
@@ -142,13 +145,16 @@ def header(b, ref, key, nets):
 
 def cable(key, b, ref, dest, nets):
     header(b, ref, key, nets)
-    header(main, dest, key, nets)
+    # TOP and MAIN both use the upper face. Opposing mouths reverse the
+    # numbering along X. BOT faces down so its pin 1 stays on the left.
+    reverse = key == "W01"
+    header(main, dest, key, nets[::-1] if reverse else nets)
     cables.append(
         {
             "id": key,
             "from": b.code + "." + ref,
             "to": "MAIN." + dest,
-            "pins": [[i, i, net] for i, net in enumerate(nets, 1)],
+            "pins": [[i, len(nets)+1-i if reverse else i, net] for i, net in enumerate(nets, 1)],
         }
     )
 
@@ -212,6 +218,8 @@ def supply_entry(board, ref, number, net):
 
 
 def entries():
+    # U81.3 and .4 are the same regulated output. Mark one for ERC.
+    supply_entry(boards["MAIN"], "U81", 3, "P48")
     for b in ("TOP", "BOT"):
         supply_entry(boards[b], "J8", 6, "GND")
     # Proposed shell bond at TOP J1 and return distributed through W01.
@@ -220,7 +228,7 @@ def entries():
     supply_entry(boards["USB"], "J2", 1, "GND")
     supply_entry(boards["USB"], "J2", 10, "CHASSIS")
     supply_entry(boards["USB"], "J1", "A4", "VBUS")
-    supply_entry(main, "J101", 3, "CHASSIS")
+    supply_entry(main, "J101", 38, "CHASSIS")
     supply_entry(main, "J108", 8, "VBUS")
     supply_entry(main, "J109", 1, "24V_IN")
     supply_entry(main, "J109", 2, "GND")
@@ -250,7 +258,7 @@ def carriers():
             "Bourns",
             val,
             "https://www.bourns.com/docs/product-datasheets/ptv09.pdf",
-            "Potentiometer_THT:Potentiometer_Bourns_PTV09A-2_Single_Horizontal",
+            "BETTY:PTV09A-7",
             Resistance="10k",
         ),
     )
@@ -302,6 +310,8 @@ def carriers():
 
 
 if __name__ == "__main__":
+    import patterns
+    patterns.build()
     carriers()
     from engine import populate
 
@@ -317,6 +327,16 @@ if __name__ == "__main__":
     main.data["intent"]["power_nets"].extend(local)
     write("BETTY-MAIN.json", main.data)
     tree = lower(main.data, SOURCE)
+    from local_power import organize
+    organize(tree, SOURCE)
+    import converter_view
+    converter_view.organize(tree)
+    import phy_view
+    phy_view.organize(tree)
+    import fabric_view
+    fabric_view.organize(tree)
+    import detail_view
+    detail_view.organize(tree)
     for block in tree["blocks"]:
         model = block["model"]
         for rail, owner in local.items():

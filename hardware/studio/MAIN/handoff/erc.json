@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/erc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-19T01:17:42",
+    "date": "2026-12-19T18:38:09",
     "ignored_checks": [
         {
             "description": "Global label only appears once in the schematic",
@@ -35,12 +35,12 @@
                     "description": "Label connected to only one pin",
                     "items": [
                         {
-                            "description": "Label 'NET_G'",
+                            "description": "Label 'LB_G'",
                             "pos": {
-                                "x": 101.6,
-                                "y": 86.36
+                                "x": 72.39,
+                                "y": 74.93
                             },
-                            "uuid": "b00f0574-eb17-5a52-afe1-885f8ec67163"
+                            "uuid": "9184e70a-107b-54cc-a0d2-9e72ec02f798"
                         }
                     ],
                     "severity": "warning",
@@ -50,12 +50,12 @@
                     "description": "Label connected to only one pin",
                     "items": [
                         {
-                            "description": "Label 'LB_G'",
+                            "description": "Label 'NET_G'",
                             "pos": {
-                                "x": 83.82,
-                                "y": 80.01
+                                "x": 82.55,
+                                "y": 73.66
                             },
-                            "uuid": "03edaf80-ccf3-5cb3-adc9-cd2ded522d3f"
+                            "uuid": "d17f08ff-920e-579e-b743-df6bd4415d6a"
                         }
                     ],
                     "severity": "warning",
@@ -67,10 +67,10 @@
                         {
                             "description": "Label 'LA_G'",
                             "pos": {
-                                "x": 83.82,
-                                "y": 80.01
+                                "x": 72.39,
+                                "y": 74.93
                             },
-                            "uuid": "42ad4409-828f-5677-86ec-657d6c7a38d6"
+                            "uuid": "e1c043d4-d1b9-58f1-ae78-dc811bab7474"
                         }
                     ],
                     "severity": "warning",
@@ -94,8 +94,18 @@
             "violations": []
         },
         {
+            "path": "/Map_Audio_L/Filter01/",
+            "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/a70831f4-54a6-5f70-b7a0-382ef4c90d6a/b6affe2d-02c7-526e-b3b4-8ecd91a9b33c",
+            "violations": []
+        },
+        {
             "path": "/Map_Audio_L/Flex02/",
             "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/a70831f4-54a6-5f70-b7a0-382ef4c90d6a/8c4e4571-b190-5651-9ffc-335e30ddb2fe",
+            "violations": []
+        },
+        {
+            "path": "/Map_Audio_L/Filter02/",
+            "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/a70831f4-54a6-5f70-b7a0-382ef4c90d6a/3ea3ffed-331e-54da-8542-5e5b09dd83a5",
             "violations": []
         },
         {
@@ -104,8 +114,18 @@
             "violations": []
         },
         {
+            "path": "/Map_Audio_L/Filter03/",
+            "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/a70831f4-54a6-5f70-b7a0-382ef4c90d6a/4a73b4c9-40d4-5837-9acd-7079ccd4af7b",
+            "violations": []
+        },
+        {
             "path": "/Map_Audio_L/Flex04/",
             "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/a70831f4-54a6-5f70-b7a0-382ef4c90d6a/b91289e2-1e5a-5f46-bbab-4ad029bf44f6",
+            "violations": []
+        },
+        {
+            "path": "/Map_Audio_L/Filter04/",
+            "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/a70831f4-54a6-5f70-b7a0-382ef4c90d6a/fbae68fa-8abd-5ef3-9f1e-0635e8d227b2",
             "violations": []
         },
         {
@@ -114,8 +134,18 @@
             "violations": []
         },
         {
+            "path": "/Map_Audio_L/Filter05/",
+            "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/a70831f4-54a6-5f70-b7a0-382ef4c90d6a/4620bc5c-ac80-55cd-a4be-55e32865132c",
+            "violations": []
+        },
+        {
             "path": "/Map_Audio_L/Flex06/",
             "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/a70831f4-54a6-5f70-b7a0-382ef4c90d6a/95787284-8d5c-5b9e-8b18-1fe1e70a0991",
+            "violations": []
+        },
+        {
+            "path": "/Map_Audio_L/Filter06/",
+            "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/a70831f4-54a6-5f70-b7a0-382ef4c90d6a/ba354562-cf2e-5524-a5ff-0091b6bec922",
             "violations": []
         },
         {
@@ -126,6 +156,36 @@
         {
             "path": "/Map_Audio_L/Playback0/",
             "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/a70831f4-54a6-5f70-b7a0-382ef4c90d6a/f573c6f4-350d-5626-a2cf-05d7eead4ff5",
+            "violations": []
+        },
+        {
+            "path": "/Map_Audio_L/Feed01/",
+            "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/a70831f4-54a6-5f70-b7a0-382ef4c90d6a/8aa929e5-9a6f-5e45-a4aa-90f2de2840e2",
+            "violations": []
+        },
+        {
+            "path": "/Map_Audio_L/Feed02/",
+            "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/a70831f4-54a6-5f70-b7a0-382ef4c90d6a/4fb94da1-0e7c-5c57-9932-2747e0492902",
+            "violations": []
+        },
+        {
+            "path": "/Map_Audio_L/Feed03/",
+            "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/a70831f4-54a6-5f70-b7a0-382ef4c90d6a/68ccd068-edea-508e-a21b-7e1554dd6537",
+            "violations": []
+        },
+        {
+            "path": "/Map_Audio_L/Feed04/",
+            "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/a70831f4-54a6-5f70-b7a0-382ef4c90d6a/c417e410-f4e8-561c-9ac3-6198194fafc8",
+            "violations": []
+        },
+        {
+            "path": "/Map_Audio_L/Feed05/",
+            "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/a70831f4-54a6-5f70-b7a0-382ef4c90d6a/dfdc8fb6-4c4c-5fe3-a762-8d50d83d0bc3",
+            "violations": []
+        },
+        {
+            "path": "/Map_Audio_L/Feed06/",
+            "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/a70831f4-54a6-5f70-b7a0-382ef4c90d6a/f9480926-9afa-5430-9fd6-a0110ea6aefe",
             "violations": []
         },
         {
@@ -144,8 +204,18 @@
             "violations": []
         },
         {
+            "path": "/Map_Audio_R/Filter07/",
+            "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/0491a1bc-9f48-5822-b400-84a49efcf6b4/01a5b88d-fc70-59c1-8a4a-8c30da33dda1",
+            "violations": []
+        },
+        {
             "path": "/Map_Audio_R/Flex08/",
             "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/0491a1bc-9f48-5822-b400-84a49efcf6b4/798189cc-3c71-5621-8972-cdd3e0d141af",
+            "violations": []
+        },
+        {
+            "path": "/Map_Audio_R/Filter08/",
+            "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/0491a1bc-9f48-5822-b400-84a49efcf6b4/183b1a78-e2f0-5653-9214-3d5ec7fb285c",
             "violations": []
         },
         {
@@ -154,8 +224,18 @@
             "violations": []
         },
         {
+            "path": "/Map_Audio_R/Filter09/",
+            "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/0491a1bc-9f48-5822-b400-84a49efcf6b4/d807390c-52dc-585a-879f-a718a31534fd",
+            "violations": []
+        },
+        {
             "path": "/Map_Audio_R/Flex10/",
             "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/0491a1bc-9f48-5822-b400-84a49efcf6b4/83038be1-09e4-533d-bce5-b41ccdd629ca",
+            "violations": []
+        },
+        {
+            "path": "/Map_Audio_R/Filter10/",
+            "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/0491a1bc-9f48-5822-b400-84a49efcf6b4/d0e24f77-d0ef-51c7-9796-f3e29979747e",
             "violations": []
         },
         {
@@ -164,13 +244,28 @@
             "violations": []
         },
         {
+            "path": "/Map_Audio_R/Filter11/",
+            "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/0491a1bc-9f48-5822-b400-84a49efcf6b4/0f83859e-c217-58dd-8a20-7ab1a7d31d24",
+            "violations": []
+        },
+        {
             "path": "/Map_Audio_R/Flex12/",
             "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/0491a1bc-9f48-5822-b400-84a49efcf6b4/19fd5b2c-f85b-5b68-8f0e-ac19bacee2c2",
             "violations": []
         },
         {
+            "path": "/Map_Audio_R/Filter12/",
+            "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/0491a1bc-9f48-5822-b400-84a49efcf6b4/71eab1b3-a4ca-5f4d-a21d-b3db0d490ee1",
+            "violations": []
+        },
+        {
             "path": "/Map_Audio_R/Headphones_1/",
             "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/0491a1bc-9f48-5822-b400-84a49efcf6b4/d5dc6686-adac-5ee4-92f0-0b0ddb23aee6",
+            "violations": []
+        },
+        {
+            "path": "/Map_Audio_R/Headphones_2/",
+            "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/0491a1bc-9f48-5822-b400-84a49efcf6b4/d20cbc73-1944-5268-91e4-8402e192fa70",
             "violations": []
         },
         {
@@ -181,6 +276,36 @@
         {
             "path": "/Map_Audio_R/Playback1/",
             "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/0491a1bc-9f48-5822-b400-84a49efcf6b4/acef367b-1ce7-543c-bc52-4ec264d283a0",
+            "violations": []
+        },
+        {
+            "path": "/Map_Audio_R/Feed07/",
+            "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/0491a1bc-9f48-5822-b400-84a49efcf6b4/2d618906-8534-5018-b7bf-0c4906473be2",
+            "violations": []
+        },
+        {
+            "path": "/Map_Audio_R/Feed08/",
+            "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/0491a1bc-9f48-5822-b400-84a49efcf6b4/0c4a0f3e-7297-5488-8857-95721b41dd0d",
+            "violations": []
+        },
+        {
+            "path": "/Map_Audio_R/Feed09/",
+            "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/0491a1bc-9f48-5822-b400-84a49efcf6b4/6feb0c5b-1452-5be7-9f6e-04d317886e0f",
+            "violations": []
+        },
+        {
+            "path": "/Map_Audio_R/Feed10/",
+            "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/0491a1bc-9f48-5822-b400-84a49efcf6b4/460867da-4b34-522d-a59a-2b807ff906ae",
+            "violations": []
+        },
+        {
+            "path": "/Map_Audio_R/Feed11/",
+            "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/0491a1bc-9f48-5822-b400-84a49efcf6b4/4a75cfae-9fd6-5079-8dfd-77583bb6b8cc",
+            "violations": []
+        },
+        {
+            "path": "/Map_Audio_R/Feed12/",
+            "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/0491a1bc-9f48-5822-b400-84a49efcf6b4/e1b8b7bc-610d-5ed9-9042-6cf921038f14",
             "violations": []
         },
         {
@@ -216,11 +341,6 @@
         {
             "path": "/Map_Supervisor/Translation_2/",
             "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/d94492e2-6973-5805-809a-f22698d03681/f5e3ce12-1f75-5f2d-b763-8cd5c4289c12",
-            "violations": []
-        },
-        {
-            "path": "/Map_Supervisor/ControlFilters_Detail/",
-            "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/d94492e2-6973-5805-809a-f22698d03681/e5a9e12d-b396-50d7-84e7-2c5df597d38f",
             "violations": []
         },
         {
@@ -274,33 +394,8 @@
             "violations": []
         },
         {
-            "path": "/Map_DC_Rails/Rail_1/",
-            "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/dea66b53-e7bc-5f4a-9643-3afe84b0a325/137f6f07-6edc-5826-9c1e-df0a42d94dd7",
-            "violations": []
-        },
-        {
-            "path": "/Map_DC_Rails/Rail_2/",
-            "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/dea66b53-e7bc-5f4a-9643-3afe84b0a325/75cf9533-f1fa-5968-9c1e-a3d9c27cc7f0",
-            "violations": []
-        },
-        {
-            "path": "/Map_DC_Rails/Rail_3/",
-            "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/dea66b53-e7bc-5f4a-9643-3afe84b0a325/5f59a386-afc8-50d5-9bf4-08056162e2cc",
-            "violations": []
-        },
-        {
-            "path": "/Map_DC_Rails/Rail_4/",
-            "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/dea66b53-e7bc-5f4a-9643-3afe84b0a325/de4fdf35-785d-5864-8ec0-b1eb046dfbd2",
-            "violations": []
-        },
-        {
-            "path": "/Map_DC_Rails/Rail_5/",
-            "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/dea66b53-e7bc-5f4a-9643-3afe84b0a325/8c408be3-2708-57f2-9920-c49cd4534ae6",
-            "violations": []
-        },
-        {
-            "path": "/Map_DC_Rails/Rail_6/",
-            "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/dea66b53-e7bc-5f4a-9643-3afe84b0a325/d984a0dd-a2a5-5058-af6b-d42255bbd907",
+            "path": "/Map_DC_Rails/Phantom/",
+            "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/dea66b53-e7bc-5f4a-9643-3afe84b0a325/068672b1-24e8-5c99-a573-a490cf9c457f",
             "violations": []
         },
         {
