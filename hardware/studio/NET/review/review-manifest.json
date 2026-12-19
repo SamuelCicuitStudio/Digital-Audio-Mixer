@@ -1,0 +1,861 @@
+{
+  "schemaVersion": 1,
+  "project": "BETTY-NET",
+  "revision": "C1",
+  "origin": "studio",
+  "status": "pending",
+  "checks": {
+    "connectivity": "verified",
+    "erc": "verified",
+    "metadata": "pending",
+    "footprints": "pending",
+    "layout": "verified"
+  },
+  "components": {
+    "J1": {
+      "value": "NE8FBH-M-Gb",
+      "footprint": "",
+      "frames": [
+        "frame-2e668b3d0b408e"
+      ],
+      "owner": "frame-2e668b3d0b408e",
+      "pins": {
+        "SH": {
+          "net": "/NET_G",
+          "function": "",
+          "type": "passive"
+        },
+        "2": {
+          "net": "/NET_LINE_AN",
+          "function": "",
+          "type": "passive"
+        },
+        "1": {
+          "net": "/NET_LINE_AP",
+          "function": "",
+          "type": "passive"
+        },
+        "6": {
+          "net": "/NET_LINE_BN",
+          "function": "",
+          "type": "passive"
+        },
+        "3": {
+          "net": "/NET_LINE_BP",
+          "function": "",
+          "type": "passive"
+        },
+        "5": {
+          "net": "/NET_LINE_CN",
+          "function": "",
+          "type": "passive"
+        },
+        "4": {
+          "net": "/NET_LINE_CP",
+          "function": "",
+          "type": "passive"
+        },
+        "8": {
+          "net": "/NET_LINE_DN",
+          "function": "",
+          "type": "passive"
+        },
+        "7": {
+          "net": "/NET_LINE_DP",
+          "function": "",
+          "type": "passive"
+        }
+      },
+      "onBoard": true,
+      "footprintStatus": "pending",
+      "page": 4,
+      "pages": [
+        4
+      ]
+    },
+    "J2": {
+      "value": "B9B-ZR",
+      "footprint": "Connector_JST:JST_ZH_B9B-ZR_1x09_P1.50mm_Vertical",
+      "frames": [
+        "frame-d686b4367a9818"
+      ],
+      "owner": "frame-d686b4367a9818",
+      "pins": {
+        "9": {
+          "net": "/NET_G",
+          "function": "Pin_9_9",
+          "type": "passive"
+        },
+        "2": {
+          "net": "/NET_LINE_AN",
+          "function": "Pin_2_2",
+          "type": "passive"
+        },
+        "1": {
+          "net": "/NET_LINE_AP",
+          "function": "Pin_1_1",
+          "type": "passive"
+        },
+        "6": {
+          "net": "/NET_LINE_BN",
+          "function": "Pin_6_6",
+          "type": "passive"
+        },
+        "3": {
+          "net": "/NET_LINE_BP",
+          "function": "Pin_3_3",
+          "type": "passive"
+        },
+        "5": {
+          "net": "/NET_LINE_CN",
+          "function": "Pin_5_5",
+          "type": "passive"
+        },
+        "4": {
+          "net": "/NET_LINE_CP",
+          "function": "Pin_4_4",
+          "type": "passive"
+        },
+        "8": {
+          "net": "/NET_LINE_DN",
+          "function": "Pin_8_8",
+          "type": "passive"
+        },
+        "7": {
+          "net": "/NET_LINE_DP",
+          "function": "Pin_7_7",
+          "type": "passive"
+        }
+      },
+      "onBoard": true,
+      "footprintStatus": "not_checked",
+      "page": 3,
+      "pages": [
+        3
+      ]
+    }
+  },
+  "coverage": {
+    "expectedReferences": [
+      "J1",
+      "J2"
+    ],
+    "coveredReferences": [
+      "J1",
+      "J2"
+    ],
+    "omittedReferences": [],
+    "expectedFrames": [
+      "frame-2b8167d16e7701",
+      "frame-d686b4367a9818",
+      "frame-2e668b3d0b408e"
+    ],
+    "complete": true
+  },
+  "findings": [
+    {
+      "source": "inventory",
+      "status": "pending",
+      "code": "missing_facts",
+      "message": "Missing Footprint",
+      "references": [
+        "J1"
+      ],
+      "frames": [
+        "frame-2e668b3d0b408e"
+      ]
+    }
+  ],
+  "frames": [
+    {
+      "title": "NETWORK outlet",
+      "rect": [
+        0,
+        0,
+        297,
+        210
+      ],
+      "references": [],
+      "reason": "hierarchy overview",
+      "sheet": "BETTY-NET",
+      "page": 1,
+      "pageSize": [
+        297,
+        210
+      ],
+      "titles": [
+        "NETWORK outlet"
+      ],
+      "blocks": [],
+      "notes": [],
+      "nets": [],
+      "supportPairs": [],
+      "id": "frame-2b8167d16e7701",
+      "unassignedFootprints": [],
+      "unverifiedFootprints": []
+    },
+    {
+      "sheet": "J2",
+      "page": 2,
+      "title": "W05 / 9 contacts",
+      "titles": [
+        "W05 / 9 contacts"
+      ],
+      "blocks": [
+        "J2"
+      ],
+      "references": [
+        "J2"
+      ],
+      "nets": [
+        "NET_G",
+        "NET_LINE_AN",
+        "NET_LINE_AP",
+        "NET_LINE_BN",
+        "NET_LINE_BP",
+        "NET_LINE_CN",
+        "NET_LINE_CP",
+        "NET_LINE_DN",
+        "NET_LINE_DP"
+      ],
+      "notes": [
+        {
+          "kind": "pcb",
+          "text": "J2  /  W05  Lift vertically before sliding out the front assembly.  /  see C1 mechanical schedule",
+          "references": [
+            "J2"
+          ],
+          "evidence": {
+            "kind": "pcb",
+            "ref": "J2",
+            "text": "W05  Lift vertically before sliding out the front assembly.",
+            "source": "C1 mechanical schedule",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        }
+      ],
+      "rect": [
+        115.57,
+        49.53,
+        63.5,
+        91.44
+      ],
+      "pageSize": [
+        297,
+        210
+      ],
+      "reason": "single block",
+      "supportPairs": [],
+      "id": "frame-d686b4367a9818",
+      "unassignedFootprints": [],
+      "unverifiedFootprints": [
+        "J2"
+      ]
+    },
+    {
+      "sheet": "J1",
+      "page": 3,
+      "title": "NETWORK",
+      "titles": [
+        "NETWORK"
+      ],
+      "blocks": [
+        "J1"
+      ],
+      "references": [
+        "J1"
+      ],
+      "nets": [
+        "NET_G",
+        "NET_LINE_AN",
+        "NET_LINE_AP",
+        "NET_LINE_BN",
+        "NET_LINE_BP",
+        "NET_LINE_CN",
+        "NET_LINE_CP",
+        "NET_LINE_DN",
+        "NET_LINE_DP"
+      ],
+      "notes": [
+        {
+          "kind": "pcb",
+          "text": "J1  /  Check G contact and flange. No assumed chassis bond.  /  see C1 mechanical schedule",
+          "references": [
+            "J1"
+          ],
+          "evidence": {
+            "kind": "pcb",
+            "ref": "J1",
+            "text": "Check G contact and flange. No assumed chassis bond.",
+            "source": "C1 mechanical schedule",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        }
+      ],
+      "rect": [
+        106.68,
+        49.53,
+        82.55,
+        90.17
+      ],
+      "pageSize": [
+        297,
+        210
+      ],
+      "reason": "single block",
+      "supportPairs": [],
+      "id": "frame-2e668b3d0b408e",
+      "unassignedFootprints": [
+        "J1"
+      ],
+      "unverifiedFootprints": []
+    }
+  ],
+  "theme": "engineering-professional",
+  "mode": "clean",
+  "ignoredErcChecks": [
+    "single_global_label",
+    "four_way_junction",
+    "simulation_model_issue",
+    "footprint_filter"
+  ],
+  "settings": {
+    "enabled": true,
+    "theme": {
+      "name": "engineering-professional",
+      "colors": {
+        "primary": "#092638",
+        "accent": "#04666E",
+        "secondary": "#405263",
+        "divider": "#D6E0E3",
+        "footer_divider": "#C7D4DB",
+        "background": "#FFFFFF",
+        "success": "#287A55",
+        "warning": "#B7791F",
+        "error": "#B83232"
+      },
+      "page": {
+        "width": 1120,
+        "height": 780,
+        "units": "pt",
+        "margin_left": 36,
+        "margin_right": 36,
+        "header_bottom": 81,
+        "footer_top": 730
+      },
+      "typography": {
+        "family": "Helvetica",
+        "bold_family": "Helvetica-Bold",
+        "page_title": 24,
+        "section_title": 14,
+        "body": 11,
+        "description": 13,
+        "metadata": 10,
+        "navigation": 11
+      },
+      "lines": {
+        "header_thickness": 1.3,
+        "footer_thickness": 1,
+        "divider_thickness": 0.55
+      }
+    },
+    "mode": "clean",
+    "includeIndex": true,
+    "includeBookmarks": true,
+    "includeReferenceIndex": true,
+    "includeFindings": false,
+    "minimumLabelSizePt": 8
+  },
+  "sourcePDF": "../handoff/BETTY-NET.pdf",
+  "fingerprints": {
+    "native": {
+      "BETTY-NET.kicad_sch": "ff64131708142f77cdb8a9e1eae3922741178a0dc9a2a88ec1ffd1adf26ebd5f",
+      "J1.kicad_sch": "e1c94279529b5461a574ad541d710a68a1bcd88085a7742635091204f678e153",
+      "J2.kicad_sch": "33248aec40150942453e1382f37819126cbef79ec8323282cff7fe7235de1bde",
+      "BETTY-NET.kicad_pro": "b3a2caee123664cec6b3fc042fa9c3728752df91cf68611016305e0944e6a3b1"
+    },
+    "pdf": "6107d573e06e53c5c77fa60d9c7409641bf2e68f1f4c87afb46532174d7ebdcc",
+    "netlist": "d4de792070e19e099b83d8afd1b63b53001edfff3657e5e6b3bc16caabf684dd"
+  },
+  "sourceSheets": 3,
+  "sheets": [
+    {
+      "id": "BETTY-NET",
+      "page": 1,
+      "nativePdfPage": 1,
+      "path": "/",
+      "file": "BETTY-NET.kicad_sch",
+      "title": "NETWORK outlet",
+      "pageSize": [
+        297,
+        210
+      ],
+      "pdfRotation": 0,
+      "plotBoundsPt": [
+        0.0,
+        0.0,
+        841.89599609375,
+        595.2960205078125
+      ],
+      "mmToPt": [
+        2.8346666535143097,
+        2.834742954799107
+      ]
+    },
+    {
+      "id": "J2",
+      "page": 2,
+      "nativePdfPage": 2,
+      "path": "/J2/",
+      "file": "J2.kicad_sch",
+      "title": "W05 / 9 contacts",
+      "pageSize": [
+        297,
+        210
+      ],
+      "pdfRotation": 0,
+      "plotBoundsPt": [
+        0.0,
+        0.0,
+        841.89599609375,
+        595.2960205078125
+      ],
+      "mmToPt": [
+        2.8346666535143097,
+        2.834742954799107
+      ]
+    },
+    {
+      "id": "J1",
+      "page": 3,
+      "nativePdfPage": 3,
+      "path": "/J1/",
+      "file": "J1.kicad_sch",
+      "title": "NETWORK",
+      "pageSize": [
+        297,
+        210
+      ],
+      "pdfRotation": 0,
+      "plotBoundsPt": [
+        0.0,
+        0.0,
+        841.89599609375,
+        595.2960205078125
+      ],
+      "mmToPt": [
+        2.8346666535143097,
+        2.834742954799107
+      ]
+    }
+  ],
+  "totalPages": 5,
+  "sections": {
+    "index": 1,
+    "view": 3,
+    "references": 1
+  },
+  "views": [
+    {
+      "frameId": "frame-2b8167d16e7701",
+      "id": "frame-2b8167d16e7701",
+      "parentId": null,
+      "kind": "detail",
+      "title": "NETWORK outlet",
+      "sourceSheet": "BETTY-NET",
+      "sourcePage": 1,
+      "geometryChecks": {
+        "protectedObjects": 70,
+        "visibleSymbols": 0,
+        "clippedObjects": 0,
+        "sourceEdgeObjects": 0,
+        "toleranceMm": 0.01
+      },
+      "references": [],
+      "contextReferences": [],
+      "units": [],
+      "nets": [],
+      "labelSizePt": 8.75,
+      "continuedWires": 0,
+      "coverage": "complete",
+      "warnings": [],
+      "page": 2,
+      "number": 1,
+      "assemblyNotes": [],
+      "sourceRectPt": [
+        201.9759,
+        158.77985,
+        633.23029,
+        366.83819
+      ],
+      "drawingRectPt": [
+        36.0,
+        152.19661,
+        1084.0,
+        657.80339
+      ],
+      "sourceRect": {
+        "x": 71.25208,
+        "y": 56.01208,
+        "width": 152.13584,
+        "height": 73.39584,
+        "units": "mm"
+      },
+      "unverifiedFootprints": [],
+      "unassignedFootprints": [],
+      "findings": []
+    },
+    {
+      "frameId": "frame-d686b4367a9818",
+      "id": "frame-d686b4367a9818",
+      "parentId": null,
+      "kind": "detail",
+      "title": "W05 / 9 contacts",
+      "sourceSheet": "J2",
+      "sourcePage": 2,
+      "geometryChecks": {
+        "protectedObjects": 43,
+        "visibleSymbols": 1,
+        "clippedObjects": 0,
+        "sourceEdgeObjects": 0,
+        "toleranceMm": 0.01
+      },
+      "references": [
+        "J2"
+      ],
+      "contextReferences": [],
+      "units": [
+        {
+          "reference": "J2",
+          "unit": 1,
+          "pads": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ]
+        }
+      ],
+      "nets": [
+        "NET_G",
+        "NET_LINE_AN",
+        "NET_LINE_AP",
+        "NET_LINE_BN",
+        "NET_LINE_BP",
+        "NET_LINE_CN",
+        "NET_LINE_CP",
+        "NET_LINE_DN",
+        "NET_LINE_DP"
+      ],
+      "labelSizePt": 8.48,
+      "continuedWires": 0,
+      "coverage": "complete",
+      "warnings": [],
+      "page": 3,
+      "number": 2,
+      "assemblyNotes": [],
+      "pinMap": [
+        {
+          "terminal": "J2.1",
+          "net": "/NET_LINE_AP",
+          "display": "NET_LINE_AP",
+          "peers": [
+            "J1.1"
+          ],
+          "peerPage": 4,
+          "peerTerminal": "J1.1"
+        },
+        {
+          "terminal": "J2.2",
+          "net": "/NET_LINE_AN",
+          "display": "NET_LINE_AN",
+          "peers": [
+            "J1.2"
+          ],
+          "peerPage": 4,
+          "peerTerminal": "J1.2"
+        },
+        {
+          "terminal": "J2.3",
+          "net": "/NET_LINE_BP",
+          "display": "NET_LINE_BP",
+          "peers": [
+            "J1.3"
+          ],
+          "peerPage": 4,
+          "peerTerminal": "J1.3"
+        },
+        {
+          "terminal": "J2.4",
+          "net": "/NET_LINE_CP",
+          "display": "NET_LINE_CP",
+          "peers": [
+            "J1.4"
+          ],
+          "peerPage": 4,
+          "peerTerminal": "J1.4"
+        },
+        {
+          "terminal": "J2.5",
+          "net": "/NET_LINE_CN",
+          "display": "NET_LINE_CN",
+          "peers": [
+            "J1.5"
+          ],
+          "peerPage": 4,
+          "peerTerminal": "J1.5"
+        },
+        {
+          "terminal": "J2.6",
+          "net": "/NET_LINE_BN",
+          "display": "NET_LINE_BN",
+          "peers": [
+            "J1.6"
+          ],
+          "peerPage": 4,
+          "peerTerminal": "J1.6"
+        },
+        {
+          "terminal": "J2.7",
+          "net": "/NET_LINE_DP",
+          "display": "NET_LINE_DP",
+          "peers": [
+            "J1.7"
+          ],
+          "peerPage": 4,
+          "peerTerminal": "J1.7"
+        },
+        {
+          "terminal": "J2.8",
+          "net": "/NET_LINE_DN",
+          "display": "NET_LINE_DN",
+          "peers": [
+            "J1.8"
+          ],
+          "peerPage": 4,
+          "peerTerminal": "J1.8"
+        },
+        {
+          "terminal": "J2.9",
+          "net": "/NET_G",
+          "display": "NET_G",
+          "peers": [
+            "J1.SH"
+          ],
+          "peerPage": 4,
+          "peerTerminal": "J1.SH"
+        }
+      ],
+      "sourceRectPt": [
+        324.7224,
+        137.52472,
+        510.48378,
+        402.49381
+      ],
+      "drawingRectPt": [
+        341.26676,
+        93.0,
+        778.73324,
+        717.0
+      ],
+      "pinMapPrinted": true,
+      "sourceRect": {
+        "x": 114.554,
+        "y": 48.514,
+        "width": 65.532,
+        "height": 93.472,
+        "units": "mm"
+      },
+      "unverifiedFootprints": [
+        "J2"
+      ],
+      "unassignedFootprints": [],
+      "findings": []
+    },
+    {
+      "frameId": "frame-2e668b3d0b408e",
+      "id": "frame-2e668b3d0b408e",
+      "parentId": null,
+      "kind": "detail",
+      "title": "NETWORK",
+      "sourceSheet": "J1",
+      "sourcePage": 3,
+      "geometryChecks": {
+        "protectedObjects": 41,
+        "visibleSymbols": 1,
+        "clippedObjects": 0,
+        "sourceEdgeObjects": 0,
+        "toleranceMm": 0.01
+      },
+      "references": [
+        "J1"
+      ],
+      "contextReferences": [],
+      "units": [
+        {
+          "reference": "J1",
+          "unit": 1,
+          "pads": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "SH"
+          ]
+        }
+      ],
+      "nets": [
+        "NET_G",
+        "NET_LINE_AN",
+        "NET_LINE_AP",
+        "NET_LINE_BN",
+        "NET_LINE_BP",
+        "NET_LINE_CN",
+        "NET_LINE_CP",
+        "NET_LINE_DN",
+        "NET_LINE_DP"
+      ],
+      "labelSizePt": 8.54,
+      "continuedWires": 0,
+      "coverage": "complete",
+      "warnings": [],
+      "page": 4,
+      "number": 3,
+      "assemblyNotes": [],
+      "pinMap": [
+        {
+          "terminal": "J1.1",
+          "net": "/NET_LINE_AP",
+          "display": "NET_LINE_AP",
+          "peers": [
+            "J2.1"
+          ],
+          "peerPage": 3,
+          "peerTerminal": "J2.1"
+        },
+        {
+          "terminal": "J1.2",
+          "net": "/NET_LINE_AN",
+          "display": "NET_LINE_AN",
+          "peers": [
+            "J2.2"
+          ],
+          "peerPage": 3,
+          "peerTerminal": "J2.2"
+        },
+        {
+          "terminal": "J1.3",
+          "net": "/NET_LINE_BP",
+          "display": "NET_LINE_BP",
+          "peers": [
+            "J2.3"
+          ],
+          "peerPage": 3,
+          "peerTerminal": "J2.3"
+        },
+        {
+          "terminal": "J1.4",
+          "net": "/NET_LINE_CP",
+          "display": "NET_LINE_CP",
+          "peers": [
+            "J2.4"
+          ],
+          "peerPage": 3,
+          "peerTerminal": "J2.4"
+        },
+        {
+          "terminal": "J1.5",
+          "net": "/NET_LINE_CN",
+          "display": "NET_LINE_CN",
+          "peers": [
+            "J2.5"
+          ],
+          "peerPage": 3,
+          "peerTerminal": "J2.5"
+        },
+        {
+          "terminal": "J1.6",
+          "net": "/NET_LINE_BN",
+          "display": "NET_LINE_BN",
+          "peers": [
+            "J2.6"
+          ],
+          "peerPage": 3,
+          "peerTerminal": "J2.6"
+        },
+        {
+          "terminal": "J1.7",
+          "net": "/NET_LINE_DP",
+          "display": "NET_LINE_DP",
+          "peers": [
+            "J2.7"
+          ],
+          "peerPage": 3,
+          "peerTerminal": "J2.7"
+        },
+        {
+          "terminal": "J1.8",
+          "net": "/NET_LINE_DN",
+          "display": "NET_LINE_DN",
+          "peers": [
+            "J2.8"
+          ],
+          "peerPage": 3,
+          "peerTerminal": "J2.8"
+        },
+        {
+          "terminal": "J1.SH",
+          "net": "/NET_G",
+          "display": "NET_G",
+          "peers": [
+            "J2.9"
+          ],
+          "peerPage": 3,
+          "peerTerminal": "J2.9"
+        }
+      ],
+      "sourceRectPt": [
+        298.65821,
+        136.66069,
+        540.148,
+        399.75772
+      ],
+      "drawingRectPt": [
+        273.62347,
+        93.0,
+        846.37653,
+        717.0
+      ],
+      "pinMapPrinted": true,
+      "sourceRect": {
+        "x": 105.3592,
+        "y": 48.2092,
+        "width": 85.1916,
+        "height": 92.8116,
+        "units": "mm"
+      },
+      "unverifiedFootprints": [],
+      "unassignedFootprints": [
+        "J1"
+      ],
+      "findings": [
+        0
+      ]
+    }
+  ],
+  "detailPDF": "detail-views.pdf",
+  "publicationReport": "publication-report.json"
+}

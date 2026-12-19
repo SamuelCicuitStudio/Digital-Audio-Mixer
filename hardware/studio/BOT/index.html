@@ -1,0 +1,360 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>BETTY-BOT · TraceForge</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff3f5;color:#193949;font:15px/1.5 system-ui}
+main{width:min(1440px,96%);margin:auto}h1,h2{margin:0;line-height:1.3}h1{font-size:2.2rem}
+h2{font-size:1.35rem;margin:.2rem 0}small,b{font:600 .8rem monospace;letter-spacing:.12em;color:#117369}
+header,nav,.actions{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}header{justify-content:space-between;padding:1.3rem 0}
+nav{padding-bottom:1.1rem}a{color:#096860;text-decoration:underline;text-underline-offset:4px}
+article{padding:0 1.5rem 1.5rem;background:white;border:1px solid #cad6da;border-radius:10px;margin-bottom:1.5rem}
+button{border:none;background:#126c65;color:white;padding:.65rem 1rem;border-radius:5px;cursor:pointer}
+aside{background:#fff5db;padding:.8rem 1rem;margin-bottom:1rem;border-left:4px solid #c78c13}
+ul{margin:.25rem 0;overflow-wrap:anywhere}.plot{overflow:auto;max-height:85vh}img{display:block;width:100%}
+
+#finder{margin-bottom:1.3rem}
+#finder label{font-size:1.08rem;font-weight:600}
+#query{width:min(25em,100%);margin:.5rem 1em .5rem 0;padding:.65rem;font:inherit;border:1px solid #99b8b8;border-radius:.4rem}
+@media(max-width:600px){#query{margin-right:0}h1{overflow-wrap:anywhere;font-size:1.8rem}h2{overflow-wrap:anywhere}}
+#choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:.65rem;max-height:275px;overflow:auto}
+#choices a{display:block;text-decoration:none;background:white;border-left:4px solid #8dbab2;padding:.7rem 1rem;overflow-wrap:anywhere}
+#choices a[hidden]{display:none}
+#choices a:hover,#choices a:focus-visible,#choices a.current{border-left-color:#0c7365;background:#e0f2ed}
+#choices span{display:block;font:14px/1.5 Consolas,monospace;color:#355156;margin-top:.3em}
+#choices p{margin:.4em 0 0;color:#2e4347}
+.canvas{position:relative}.canvas img{display:block}
+.plot:not(.zoom) .canvas:not(.detail){max-width:calc(80vh * var(--paper-ratio));margin-inline:auto}
+.zoom .canvas{width:210%}.canvas mark{position:absolute;background:transparent;outline:2px solid #d08a1b;pointer-events:none}
+
+.trace-map{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none}
+.trace-piece{cursor:pointer;stroke:transparent;stroke-width:1.1;pointer-events:stroke}
+.trace-piece circle{pointer-events:all;fill:transparent}
+.trace-piece.lit,.trace-piece:hover{stroke:#e25109;stroke-opacity:.72;stroke-linecap:round;stroke-width:.82}
+.trace-piece.lit circle{stroke-width:.42;stroke-opacity:1;stroke:#ae3300;fill:#fff0d280}
+.trace-piece .origin{r:1.5px;stroke:#142763!important;fill:#689aff70!important}
+.trace-bus.lit{stroke:#1659bd;stroke-width:1;stroke-opacity:.8;stroke-dasharray:2 1}
+#trace-panel:not([hidden]){display:flex;align-items:start;gap:.8rem;position:fixed;z-index:10;
+bottom:0;left:0;width:100%;padding:.8rem 2vw;background:#fffaf1;box-shadow:0 -2px 12px #16394724;
+border-top:2px solid #cf650f;font-size:.91rem}
+.trace-info{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center;max-height:20vh;overflow:auto}
+.trace-info strong{overflow-wrap:anywhere;color:#923700;font:700 1rem monospace}
+.trace-info button{background:#e1f2ee;color:#11514c;border:1px solid #adcec5;padding:.37rem .6rem}
+.trace-info .index-change{background:#ffebbc;border-color:#bc7b17;color:#6b3b00}
+.trace-info button:hover,.trace-info .source-pin{background:#125851;color:white}
+.tracing{padding-bottom:24vh} .trace-help{margin:0 0 .8em;color:#475865}
+
+details{background:white;margin-bottom:1rem;padding:1rem;border-radius:8px;overflow:auto}
+summary{color:#096860;cursor:pointer;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{padding:.6rem;text-align:left;border-bottom:1px solid #e0e9ee}
+.winner{background:#def2e9}td:last-child a{white-space:nowrap}
+.sheet-tree{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));align-items:start}
+.sheet-tree>a{grid-column:1/-1}.sheet-tree section{background:white;border-radius:8px;padding:.8rem 1rem}
+.sheet-tree details{padding:.45rem 0 0;margin:0}.sheet-tree details a{display:block;padding-top:.4rem}
+.open-card{display:block;position:absolute;border-radius:.15rem}
+.open-card:hover,.open-card:focus-visible{background:#168c7122;outline:2px solid #117369}
+</style><main><header><div><small>TRACEFORGE / SCHEMATIC REVIEW</small><h1>BETTY-BOT</h1>
+8 components · 87 terminals · Native connectivity verified</div>
+<div class="actions"><a href="interfaces.svg">Signal map</a><a href="report.json">Checks</a><a href="netlist.xml">Netlist</a></div></header><details open><summary>Project review &nbsp; / &nbsp; verified</summary>
+    <p>0 ERC errors &middot; 0 ERC warnings &middot;
+    0 parts with incomplete data. Physical pads require independent verification.</p>
+    <div class="actions"><a href="handoff/BETTY-BOT.pdf">PDF</a>
+    <a href="handoff/bom.csv">BOM</a><a href="handoff/terminals.csv">Pin index</a>
+    <a href="handoff/erc.json">ERC</a><a href="handoff/review.json">Missing facts</a>
+    <a href="handoff/notes.md">Engineering notes</a><a href="handoff/placement.json">PCB groups</a><a href="source.json">Editable source</a></div></details><div class="actions" id="review-publication"><a href="review/detail-views.pdf">Engineering detail views</a><a href="review/review-manifest.json">Review manifest</a><a href="review/publication-report.json">Publication checks</a></div>
+<p class="trace-help">Click a wire or pin, or search for a pad or net and press Enter. Orange follows physical wires. Esc clears the trace.</p>
+<section id="finder"><label for="query">Find a circuit</label>
+    <input type="search" id="query" placeholder="Reference, net, function or note" autocomplete="off">
+    <small id="matches" aria-live="polite"></small>
+    <div id="choices"><a href="#frame-0" id="frame-0" data-page="1" data-box="0.393401,0.072571,0.209529,0.241905" data-terms="CHASSIS MAIN_R_N MAIN_R_P MAIN-R" data-refs="J7">
+        <strong>02 &nbsp; MAIN-R</strong><span>J7</span></a><a href="#frame-1" id="frame-1" data-page="1" data-box="0.149663,0.35681,0.218081,0.417286" data-terms="CHASSIS F10_TRS_N F10_TRS_P F10_XLR_N F10_XLR_P GND F10" data-refs="J4">
+        <strong>02 &nbsp; F10</strong><span>J4</span></a><a href="#frame-2" id="frame-2" data-page="1" data-box="0.389125,0.35681,0.218081,0.417286" data-terms="CHASSIS F11_TRS_N F11_TRS_P F11_XLR_N F11_XLR_P GND F11" data-refs="J5">
+        <strong>02 &nbsp; F11</strong><span>J5</span></a><a href="#frame-3" id="frame-3" data-page="1" data-box="0.628586,0.35681,0.218081,0.417286" data-terms="CHASSIS F12_TRS_N F12_TRS_P F12_XLR_N F12_XLR_P GND F12" data-refs="J6">
+        <strong>02 &nbsp; F12</strong><span>J6</span></a><a href="#frame-4" id="frame-4" data-page="2" data-box="0.320707,0.081643,0.354916,0.78619" data-terms="CHASSIS F07_TRS_N F07_TRS_P F07_XLR_N F07_XLR_P F08_TRS_N F08_TRS_P F08_XLR_N F08_XLR_P F09_TRS_N F09_TRS_P F09_XLR_N F09_XLR_P F10_TRS_N F10_TRS_P F10_XLR_N F10_XLR_P F11_TRS_N F11_TRS_P F11_XLR_N F11_XLR_P F12_TRS_N F12_TRS_P F12_XLR_N F12_XLR_P GND MAIN_R_N MAIN_R_P W02 / 40 contacts" data-refs="J8">
+        <strong>03 &nbsp; W02 / 40 contacts</strong><span>J8</span><p><b>PCB</b> J8  /  W02  Flip lock. Pre-fit the row end. Check actuator travel and tail side.  /  see C1 mechanical schedule</p></a><a href="#frame-5" id="frame-5" data-page="3" data-box="0.149663,0.241905,0.218081,0.417286" data-terms="CHASSIS F07_TRS_N F07_TRS_P F07_XLR_N F07_XLR_P GND F07" data-refs="J1">
+        <strong>04 &nbsp; F07</strong><span>J1</span></a><a href="#frame-6" id="frame-6" data-page="3" data-box="0.389125,0.241905,0.218081,0.417286" data-terms="CHASSIS F08_TRS_N F08_TRS_P F08_XLR_N F08_XLR_P GND F08" data-refs="J2">
+        <strong>04 &nbsp; F08</strong><span>J2</span></a><a href="#frame-7" id="frame-7" data-page="3" data-box="0.628586,0.241905,0.218081,0.417286" data-terms="CHASSIS F09_TRS_N F09_TRS_P F09_XLR_N F09_XLR_P GND F09" data-refs="J3">
+        <strong>04 &nbsp; F09</strong><span>J3</span></a></div></section><details><summary>Layout choices &nbsp; / &nbsp; 3 sections selected</summary>
+<p>An overview and 3 circuit sheets hold 8 parts. With an A3 limit, a 1.27 mm label is about 3.27 px at the smallest whole-page view on a 1920 x 1080 display. About 1.84x zoom reaches the 6 px review target. No tested single sheet satisfied the constraints and native checks. 26 signals cross sheet boundaries. The selected drawing has 0 label fallbacks, 0 print conflicts and 0 wire crossings. The signal guide fits only in the review viewer for Section_01.</p>
+<p>Lower scores favor complete wiring, readable paper sizes and intact functional groups.</p>
+<table><thead><tr><th>Organization</th><th>Cost</th><th>Contributions</th><th>Native plots</th></tr></thead>
+<tbody><tr class=""><td>flat<br>J7 + J8 + J1 + J2 + J3 + J4 + J5 + J6</td>
+<td>Rejected</td><td>No fit on any sheet up to A3 for [&#x27;J7&#x27;, &#x27;J8&#x27;, &#x27;J1&#x27;, &#x27;J2&#x27;, &#x27;J3&#x27;, &#x27;J4&#x27;, &#x27;J5&#x27;, &#x27;J6&#x27;]. Check the page groups and policy.maxPaper before changing the review limit.</td><td></td></tr><tr class=""><td>flat with alternate unit policy<br>J7 + J8 + J1 + J2 + J3 + J4 + J5 + J6</td>
+<td>Rejected</td><td>No fit on any sheet up to A3 for [&#x27;J7&#x27;, &#x27;J8&#x27;, &#x27;J1&#x27;, &#x27;J2&#x27;, &#x27;J3&#x27;, &#x27;J4&#x27;, &#x27;J5&#x27;, &#x27;J6&#x27;]. Check the page groups and policy.maxPaper before changing the review limit.</td><td></td></tr><tr class=""><td>2 sections<br>J7 + J8 + J4 + J5 + J6 · J1 + J2 + J3</td>
+<td>Rejected</td><td>No fit on any sheet up to A3 for [&#x27;J7&#x27;, &#x27;J8&#x27;, &#x27;J4&#x27;, &#x27;J5&#x27;, &#x27;J6&#x27;]. Check the page groups and policy.maxPaper before changing the review limit.</td><td></td></tr><tr class="winner"><td>3 sections<br>J7 + J4 + J5 + J6 · J8 · J1 + J2 + J3</td>
+<td>72.05</td><td>screenFit +15.12, guideOnlyInViewer +6, sparseSheets +6.33, additionalPages +18, hierarchicalSignals +12.0, paperSize +2, largeUnits +0.6, extraUnits +9.0, blockArea +3.0</td><td><a href="svg/BETTY-BOT-J8.svg">View 1</a> <a href="svg/BETTY-BOT-Section_01.svg">View 2</a> <a href="svg/BETTY-BOT-Section_03.svg">View 3</a> <a href="svg/BETTY-BOT.svg">View 4</a></td></tr></tbody></table><ul><li>J1 &nbsp; 2 unit(s) &nbsp; Connector_Audio:NCJ6FA-H · Connector_Audio:NCJ6FA-H</li><li>J2 &nbsp; 2 unit(s) &nbsp; Connector_Audio:NCJ6FA-H · Connector_Audio:NCJ6FA-H</li><li>J3 &nbsp; 2 unit(s) &nbsp; Connector_Audio:NCJ6FA-H · Connector_Audio:NCJ6FA-H</li><li>J4 &nbsp; 2 unit(s) &nbsp; Connector_Audio:NCJ6FA-H · Connector_Audio:NCJ6FA-H</li><li>J5 &nbsp; 2 unit(s) &nbsp; Connector_Audio:NCJ6FA-H · Connector_Audio:NCJ6FA-H</li><li>J6 &nbsp; 2 unit(s) &nbsp; Connector_Audio:NCJ6FA-H · Connector_Audio:NCJ6FA-H</li><li>J7 &nbsp; 1 unit(s) &nbsp; Connector_Audio:NC3MAH</li><li>J8 &nbsp; 1 unit(s) &nbsp; Connector_Generic_MountingPin:Conn_01x40_MountingPin</li></ul></details><nav><a href="#page-0"><b>01</b> FLEX 07-12 and MAIN R</a><a href="#page-1"><b>02</b> MAIN-R / F10 / F11 / F12</a><a href="#page-2"><b>03</b> W02 / 40 contacts</a><a href="#page-3"><b>04</b> F07 / F08 / F09</a></nav><article id="page-0" style="--paper-ratio:1.41429">
+<header><div><small>01 / 04 &nbsp; A4</small>
+<h2>FLEX 07-12 and MAIN R</h2>34 wire segments · 0 T junctions · 0 power symbols · {F10_TRS_N F10_TRS_P F10_XLR_N F10_XLR_P} bus · {F07_TRS_N F07_TRS_P F07_XLR_N F07_XLR_P} bus</div><div class="actions">
+<a href="BETTY-BOT.kicad_sch">KiCad</a><a href="svg/BETTY-BOT.svg">SVG</a>
+<button type="button" onclick="zoom(this)">Zoom in</button></div></header>
+<p class="trace-help">Select a sheet inside the drawing to open its circuit.</p><p class="trace-help">Select a bus trunk to choose a signal and follow it across sheets.</p><div class="plot"><div class="canvas"><img src="svg/BETTY-BOT.svg" alt="FLEX 07-12 and MAIN R"><a class="open-card" href="#page-1" aria-label="Open sheet 2 &middot; Section_01" title="Open sheet 2 &middot; Section_01" style="left:14.7845%;top:25.7476%;width:13.1919%;height:36.8000%"></a><a class="open-card" href="#page-2" aria-label="Open sheet 3 &middot; J8" title="Open sheet 3 &middot; J8" style="left:43.0067%;top:25.7476%;width:13.1919%;height:36.8000%"></a><a class="open-card" href="#page-3" aria-label="Open sheet 4 &middot; Section_03" title="Open sheet 4 &middot; Section_03" style="left:71.2290%;top:25.7476%;width:13.1919%;height:31.9619%"></a></div></div></article><article id="page-1" style="--paper-ratio:1.41429">
+<header><div><small>02 / 04 &nbsp; A4</small>
+<h2>MAIN-R / F10 / F11 / F12</h2>72 wire segments · 0 T junctions · 11 power symbols</div><div class="actions">
+<a href="#page-0">Parent sheet 1</a><a href="Section_01.kicad_sch">KiCad</a><a href="svg/BETTY-BOT-Section_01.svg">SVG</a>
+<button type="button" onclick="zoom(this)">Zoom in</button></div></header>
+<details open><summary>Signal destinations (available here only)</summary><ul><li>SHARED  p. 3  J8     F10_TRS_N, F10_TRS_P, F10_XLR_N, F10_XLR_P, F11_TRS_N, F11_TRS_P, F11_XLR_N, F11_XLR_P, F12_TRS_N, F12_TRS_P, F12_XLR_N, F12_XLR_P, MAIN_R_N, MAIN_R_P &nbsp; <a href="#page-2">Open sheet 3</a></li></ul></details><div class="plot"><div class="canvas"><img src="svg/BETTY-BOT-Section_01.svg" alt="MAIN-R / F10 / F11 / F12"><a href="#page-2">Open sheet 3</a></div></div></article><article id="page-2" style="--paper-ratio:0.70714">
+<header><div><small>03 / 04 &nbsp; A3</small>
+<h2>W02 / 40 contacts</h2>184 wire segments · 0 T junctions · 14 power symbols</div><div class="actions">
+<a href="#page-0">Parent sheet 1</a><a href="J8.kicad_sch">KiCad</a><a href="svg/BETTY-BOT-J8.svg">SVG</a>
+<button type="button" onclick="zoom(this)">Zoom in</button></div></header>
+<details><summary>Signal destinations</summary><ul><li>SHARED  p. 2  Section_01     F10_TRS_N, F10_TRS_P, F10_XLR_N, F10_XLR_P, F11_TRS_N, F11_TRS_P, F11_XLR_N, F11_XLR_P, F12_TRS_N, F12_TRS_P, F12_XLR_N, F12_XLR_P, MAIN_R_N, MAIN_R_P &nbsp; <a href="#page-1">Open sheet 2</a></li><li>SHARED  p. 4  Section_03     F07_TRS_N, F07_TRS_P, F07_XLR_N, F07_XLR_P, F08_TRS_N, F08_TRS_P, F08_XLR_N, F08_XLR_P, F09_TRS_N, F09_TRS_P, F09_XLR_N, F09_XLR_P &nbsp; <a href="#page-3">Open sheet 4</a></li></ul></details><div class="plot"><div class="canvas"><img src="svg/BETTY-BOT-J8.svg" alt="W02 / 40 contacts"><a href="#page-3">Open sheet 4</a></div></div></article><article id="page-3" style="--paper-ratio:1.41429">
+<header><div><small>04 / 04 &nbsp; A4</small>
+<h2>F07 / F08 / F09</h2>63 wire segments · 0 T junctions · 9 power symbols</div><div class="actions">
+<a href="#page-0">Parent sheet 1</a><a href="Section_03.kicad_sch">KiCad</a><a href="svg/BETTY-BOT-Section_03.svg">SVG</a>
+<button type="button" onclick="zoom(this)">Zoom in</button></div></header>
+<details><summary>Signal destinations</summary><ul><li>SHARED  p. 3  J8     F07_TRS_N, F07_TRS_P, F07_XLR_N, F07_XLR_P, F08_TRS_N, F08_TRS_P, F08_XLR_N, F08_XLR_P, F09_TRS_N, F09_TRS_P, F09_XLR_N, F09_XLR_P &nbsp; <a href="#page-2">Open sheet 3</a></li></ul></details><div class="plot"><div class="canvas"><img src="svg/BETTY-BOT-Section_03.svg" alt="F07 / F08 / F09"><a href="#page-2">Open sheet 3</a></div></div></article></main>
+<script>
+const finder=document.querySelector('#query'), cards=[...document.querySelectorAll('#choices a')];
+function filterFrames(){
+ const q=finder.value.trim().toUpperCase();
+ const base=q.split('.')[0];
+ const term=cards.some(c=>c.dataset.refs.toUpperCase().split(' ').includes(q)) ? q : base;
+ const exact=cards.some(c=>c.dataset.refs.toUpperCase().split(' ').includes(term));
+ let count=0;
+ for(const c of cards){
+   c.hidden=exact?!c.dataset.refs.toUpperCase().split(' ').includes(term):!(c.textContent+' '+c.dataset.terms).toUpperCase().includes(q);
+   if(!c.hidden)count++;
+ }
+ document.querySelector('#matches').textContent=count+' of '+cards.length+' frames';
+}
+function focusFrame(card){
+ const article=document.getElementById('page-'+card.dataset.page), plot=article.querySelector('.plot'), canvas=plot.querySelector('.canvas');
+ const [x,y,w,h]=card.dataset.box.split(',').map(Number);
+ for(const c of cards)c.classList.toggle('current',c===card);
+ document.querySelectorAll('.canvas mark').forEach(m=>m.remove());
+ plot.classList.remove('zoom');
+ const ratio=canvas.querySelector('img').naturalHeight/canvas.querySelector('img').naturalWidth||1;
+ const factor=Math.max(1,Math.min(5,.94/w,innerHeight*.76/(plot.clientWidth*ratio*h)));
+ canvas.classList.add('detail');canvas.style.width=factor*100+'%';
+ const mark=document.createElement('mark');
+ mark.style.cssText='left:'+x*100+'%;top:'+y*100+'%;width:'+w*100+'%;height:'+h*100+'%';
+ canvas.append(mark);
+ article.querySelector('button').textContent='Fit page';
+ plot.scrollLeft=(x+w/2)*canvas.offsetWidth-plot.clientWidth/2;
+ plot.scrollTop=(y+h/2)*canvas.offsetHeight-plot.clientHeight/2;
+ mark.scrollIntoView({block:'center',inline:'center'});
+}
+function openFrame(){const c=cards.find(a=>'#'+a.id===location.hash);if(c)focusFrame(c)}
+if(finder){
+ finder.addEventListener('input',filterFrames);filterFrames();
+ finder.addEventListener('keydown',e=>{if(e.key==='Enter')cards.find(c=>!c.hidden)?.click()});
+ for(const c of cards)c.addEventListener('click',e=>{e.preventDefault();history.pushState(null,'',c.hash);focusFrame(c)});
+ window.addEventListener('load',openFrame);window.addEventListener('hashchange',openFrame);
+}
+function zoom(b){
+ const p=b.closest('article').querySelector('.plot'), c=p.querySelector('.canvas');
+ if(c.style.width){c.classList.remove('detail');c.style.width='';c.querySelector('mark')?.remove();b.textContent='Zoom in';return}
+ b.textContent=p.classList.toggle('zoom')?'Fit page':'Zoom in';
+}
+</script><div id="trace-panel" hidden><button type="button">Clear trace</button><div class="trace-info" aria-live="polite"></div></div><script type="application/json" id="trace-data">{"nets":[{"net":"/F07_TRS_N","pins":{"J1.R":"","J8.5":"Pin_5_5"},"groups":[{"page":1,"slot":8,"pins":[],"segments":1,"bus":["{F07_TRS_N F07_TRS_P F07_XLR_N F07_XLR_P}"],"sheets":[["J8","F07_TRS_N"]]},{"page":1,"slot":12,"pins":[],"segments":1,"bus":["{F07_TRS_N F07_TRS_P F07_XLR_N F07_XLR_P}"],"sheets":[["Section_03","F07_TRS_N"]]},{"page":3,"slot":4,"pins":["J8.5"],"segments":5,"ports":["F07_TRS_N"]},{"page":4,"slot":5,"pins":["J1.R"],"segments":3,"ports":["F07_TRS_N"]}],"unlocated":[],"path":"bus entries"},{"net":"/F07_TRS_P","pins":{"J1.T":"","J8.4":"Pin_4_4"},"groups":[{"page":1,"slot":9,"pins":[],"segments":1,"bus":["{F07_TRS_N F07_TRS_P F07_XLR_N F07_XLR_P}"],"sheets":[["J8","F07_TRS_P"]]},{"page":1,"slot":13,"pins":[],"segments":1,"bus":["{F07_TRS_N F07_TRS_P F07_XLR_N F07_XLR_P}"],"sheets":[["Section_03","F07_TRS_P"]]},{"page":3,"slot":3,"pins":["J8.4"],"segments":5,"ports":["F07_TRS_P"]},{"page":4,"slot":6,"pins":["J1.T"],"segments":5,"ports":["F07_TRS_P"]}],"unlocated":[],"path":"bus entries"},{"net":"/F07_XLR_N","pins":{"J1.3":"","J8.2":"Pin_2_2"},"groups":[{"page":1,"slot":10,"pins":[],"segments":1,"bus":["{F07_TRS_N F07_TRS_P F07_XLR_N F07_XLR_P}"],"sheets":[["J8","F07_XLR_N"]]},{"page":1,"slot":14,"pins":[],"segments":1,"bus":["{F07_TRS_N F07_TRS_P F07_XLR_N F07_XLR_P}"],"sheets":[["Section_03","F07_XLR_N"]]},{"page":3,"slot":1,"pins":["J8.2"],"segments":5,"ports":["F07_XLR_N"]},{"page":4,"slot":0,"pins":["J1.3"],"segments":3,"ports":["F07_XLR_N"]}],"unlocated":[],"path":"bus entries"},{"net":"/F07_XLR_P","pins":{"J1.2":"","J8.1":"Pin_1_1"},"groups":[{"page":1,"slot":11,"pins":[],"segments":1,"bus":["{F07_TRS_N F07_TRS_P F07_XLR_N F07_XLR_P}"],"sheets":[["J8","F07_XLR_P"]]},{"page":1,"slot":15,"pins":[],"segments":1,"bus":["{F07_TRS_N F07_TRS_P F07_XLR_N F07_XLR_P}"],"sheets":[["Section_03","F07_XLR_P"]]},{"page":3,"slot":0,"pins":["J8.1"],"segments":5,"ports":["F07_XLR_P"]},{"page":4,"slot":3,"pins":["J1.2"],"segments":3,"ports":["F07_XLR_P"]}],"unlocated":[],"path":"bus entries"},{"net":"/F08_TRS_N","pins":{"J2.R":"","J8.11":"Pin_11_11"},"groups":[{"page":1,"slot":26,"pins":[],"segments":1,"sheets":[["J8","F08_TRS_N"],["Section_03","F08_TRS_N"]]},{"page":3,"slot":10,"pins":["J8.11"],"segments":5,"ports":["F08_TRS_N"]},{"page":4,"slot":12,"pins":["J2.R"],"segments":3,"ports":["F08_TRS_N"]}],"unlocated":[],"path":"sheet ports"},{"net":"/F08_TRS_P","pins":{"J2.T":"","J8.10":"Pin_10_10"},"groups":[{"page":1,"slot":27,"pins":[],"segments":1,"sheets":[["J8","F08_TRS_P"],["Section_03","F08_TRS_P"]]},{"page":3,"slot":9,"pins":["J8.10"],"segments":5,"ports":["F08_TRS_P"]},{"page":4,"slot":13,"pins":["J2.T"],"segments":5,"ports":["F08_TRS_P"]}],"unlocated":[],"path":"sheet ports"},{"net":"/F08_XLR_N","pins":{"J2.3":"","J8.8":"Pin_8_8"},"groups":[{"page":1,"slot":28,"pins":[],"segments":1,"sheets":[["J8","F08_XLR_N"],["Section_03","F08_XLR_N"]]},{"page":3,"slot":7,"pins":["J8.8"],"segments":5,"ports":["F08_XLR_N"]},{"page":4,"slot":7,"pins":["J2.3"],"segments":3,"ports":["F08_XLR_N"]}],"unlocated":[],"path":"sheet ports"},{"net":"/F08_XLR_P","pins":{"J2.2":"","J8.7":"Pin_7_7"},"groups":[{"page":1,"slot":29,"pins":[],"segments":1,"sheets":[["J8","F08_XLR_P"],["Section_03","F08_XLR_P"]]},{"page":3,"slot":6,"pins":["J8.7"],"segments":5,"ports":["F08_XLR_P"]},{"page":4,"slot":10,"pins":["J2.2"],"segments":3,"ports":["F08_XLR_P"]}],"unlocated":[],"path":"sheet ports"},{"net":"/F09_TRS_N","pins":{"J3.R":"","J8.17":"Pin_17_17"},"groups":[{"page":1,"slot":30,"pins":[],"segments":1,"sheets":[["J8","F09_TRS_N"],["Section_03","F09_TRS_N"]]},{"page":3,"slot":16,"pins":["J8.17"],"segments":5,"ports":["F09_TRS_N"]},{"page":4,"slot":19,"pins":["J3.R"],"segments":3,"ports":["F09_TRS_N"]}],"unlocated":[],"path":"sheet ports"},{"net":"/F09_TRS_P","pins":{"J3.T":"","J8.16":"Pin_16_16"},"groups":[{"page":1,"slot":31,"pins":[],"segments":1,"sheets":[["J8","F09_TRS_P"],["Section_03","F09_TRS_P"]]},{"page":3,"slot":15,"pins":["J8.16"],"segments":5,"ports":["F09_TRS_P"]},{"page":4,"slot":20,"pins":["J3.T"],"segments":5,"ports":["F09_TRS_P"]}],"unlocated":[],"path":"sheet ports"},{"net":"/F09_XLR_N","pins":{"J3.3":"","J8.14":"Pin_14_14"},"groups":[{"page":1,"slot":32,"pins":[],"segments":1,"sheets":[["J8","F09_XLR_N"],["Section_03","F09_XLR_N"]]},{"page":3,"slot":13,"pins":["J8.14"],"segments":5,"ports":["F09_XLR_N"]},{"page":4,"slot":14,"pins":["J3.3"],"segments":3,"ports":["F09_XLR_N"]}],"unlocated":[],"path":"sheet ports"},{"net":"/F09_XLR_P","pins":{"J3.2":"","J8.13":"Pin_13_13"},"groups":[{"page":1,"slot":33,"pins":[],"segments":1,"sheets":[["J8","F09_XLR_P"],["Section_03","F09_XLR_P"]]},{"page":3,"slot":12,"pins":["J8.13"],"segments":5,"ports":["F09_XLR_P"]},{"page":4,"slot":17,"pins":["J3.2"],"segments":3,"ports":["F09_XLR_P"]}],"unlocated":[],"path":"sheet ports"},{"net":"/F10_TRS_N","pins":{"J4.R":"","J8.23":"Pin_23_23"},"groups":[{"page":1,"slot":0,"pins":[],"segments":1,"bus":["{F10_TRS_N F10_TRS_P F10_XLR_N F10_XLR_P}"],"sheets":[["Section_01","F10_TRS_N"]]},{"page":1,"slot":4,"pins":[],"segments":1,"bus":["{F10_TRS_N F10_TRS_P F10_XLR_N F10_XLR_P}"],"sheets":[["J8","F10_TRS_N"]]},{"page":2,"slot":9,"pins":["J4.R"],"segments":3,"ports":["F10_TRS_N"]},{"page":3,"slot":22,"pins":["J8.23"],"segments":5,"ports":["F10_TRS_N"]}],"unlocated":[],"path":"bus entries"},{"net":"/F10_TRS_P","pins":{"J4.T":"","J8.22":"Pin_22_22"},"groups":[{"page":1,"slot":1,"pins":[],"segments":1,"bus":["{F10_TRS_N F10_TRS_P F10_XLR_N F10_XLR_P}"],"sheets":[["Section_01","F10_TRS_P"]]},{"page":1,"slot":5,"pins":[],"segments":1,"bus":["{F10_TRS_N F10_TRS_P F10_XLR_N F10_XLR_P}"],"sheets":[["J8","F10_TRS_P"]]},{"page":2,"slot":10,"pins":["J4.T"],"segments":5,"ports":["F10_TRS_P"]},{"page":3,"slot":21,"pins":["J8.22"],"segments":5,"ports":["F10_TRS_P"]}],"unlocated":[],"path":"bus entries"},{"net":"/F10_XLR_N","pins":{"J4.3":"","J8.20":"Pin_20_20"},"groups":[{"page":1,"slot":2,"pins":[],"segments":1,"bus":["{F10_TRS_N F10_TRS_P F10_XLR_N F10_XLR_P}"],"sheets":[["Section_01","F10_XLR_N"]]},{"page":1,"slot":6,"pins":[],"segments":1,"bus":["{F10_TRS_N F10_TRS_P F10_XLR_N F10_XLR_P}"],"sheets":[["J8","F10_XLR_N"]]},{"page":2,"slot":4,"pins":["J4.3"],"segments":3,"ports":["F10_XLR_N"]},{"page":3,"slot":19,"pins":["J8.20"],"segments":5,"ports":["F10_XLR_N"]}],"unlocated":[],"path":"bus entries"},{"net":"/F10_XLR_P","pins":{"J4.2":"","J8.19":"Pin_19_19"},"groups":[{"page":1,"slot":3,"pins":[],"segments":1,"bus":["{F10_TRS_N F10_TRS_P F10_XLR_N F10_XLR_P}"],"sheets":[["Section_01","F10_XLR_P"]]},{"page":1,"slot":7,"pins":[],"segments":1,"bus":["{F10_TRS_N F10_TRS_P F10_XLR_N F10_XLR_P}"],"sheets":[["J8","F10_XLR_P"]]},{"page":2,"slot":7,"pins":["J4.2"],"segments":3,"ports":["F10_XLR_P"]},{"page":3,"slot":18,"pins":["J8.19"],"segments":5,"ports":["F10_XLR_P"]}],"unlocated":[],"path":"bus entries"},{"net":"/F11_TRS_N","pins":{"J5.R":"","J8.29":"Pin_29_29"},"groups":[{"page":1,"slot":16,"pins":[],"segments":1,"sheets":[["J8","F11_TRS_N"],["Section_01","F11_TRS_N"]]},{"page":2,"slot":16,"pins":["J5.R"],"segments":3,"ports":["F11_TRS_N"]},{"page":3,"slot":28,"pins":["J8.29"],"segments":5,"ports":["F11_TRS_N"]}],"unlocated":[],"path":"sheet ports"},{"net":"/F11_TRS_P","pins":{"J5.T":"","J8.28":"Pin_28_28"},"groups":[{"page":1,"slot":17,"pins":[],"segments":1,"sheets":[["J8","F11_TRS_P"],["Section_01","F11_TRS_P"]]},{"page":2,"slot":17,"pins":["J5.T"],"segments":5,"ports":["F11_TRS_P"]},{"page":3,"slot":27,"pins":["J8.28"],"segments":5,"ports":["F11_TRS_P"]}],"unlocated":[],"path":"sheet ports"},{"net":"/F11_XLR_N","pins":{"J5.3":"","J8.26":"Pin_26_26"},"groups":[{"page":1,"slot":18,"pins":[],"segments":1,"sheets":[["J8","F11_XLR_N"],["Section_01","F11_XLR_N"]]},{"page":2,"slot":11,"pins":["J5.3"],"segments":3,"ports":["F11_XLR_N"]},{"page":3,"slot":25,"pins":["J8.26"],"segments":5,"ports":["F11_XLR_N"]}],"unlocated":[],"path":"sheet ports"},{"net":"/F11_XLR_P","pins":{"J5.2":"","J8.25":"Pin_25_25"},"groups":[{"page":1,"slot":19,"pins":[],"segments":1,"sheets":[["J8","F11_XLR_P"],["Section_01","F11_XLR_P"]]},{"page":2,"slot":14,"pins":["J5.2"],"segments":3,"ports":["F11_XLR_P"]},{"page":3,"slot":24,"pins":["J8.25"],"segments":5,"ports":["F11_XLR_P"]}],"unlocated":[],"path":"sheet ports"},{"net":"/F12_TRS_N","pins":{"J6.R":"","J8.35":"Pin_35_35"},"groups":[{"page":1,"slot":20,"pins":[],"segments":1,"sheets":[["J8","F12_TRS_N"],["Section_01","F12_TRS_N"]]},{"page":2,"slot":23,"pins":["J6.R"],"segments":3,"ports":["F12_TRS_N"]},{"page":3,"slot":34,"pins":["J8.35"],"segments":5,"ports":["F12_TRS_N"]}],"unlocated":[],"path":"sheet ports"},{"net":"/F12_TRS_P","pins":{"J6.T":"","J8.34":"Pin_34_34"},"groups":[{"page":1,"slot":21,"pins":[],"segments":1,"sheets":[["J8","F12_TRS_P"],["Section_01","F12_TRS_P"]]},{"page":2,"slot":24,"pins":["J6.T"],"segments":5,"ports":["F12_TRS_P"]},{"page":3,"slot":33,"pins":["J8.34"],"segments":5,"ports":["F12_TRS_P"]}],"unlocated":[],"path":"sheet ports"},{"net":"/F12_XLR_N","pins":{"J6.3":"","J8.32":"Pin_32_32"},"groups":[{"page":1,"slot":22,"pins":[],"segments":1,"sheets":[["J8","F12_XLR_N"],["Section_01","F12_XLR_N"]]},{"page":2,"slot":18,"pins":["J6.3"],"segments":3,"ports":["F12_XLR_N"]},{"page":3,"slot":31,"pins":["J8.32"],"segments":5,"ports":["F12_XLR_N"]}],"unlocated":[],"path":"sheet ports"},{"net":"/F12_XLR_P","pins":{"J6.2":"","J8.31":"Pin_31_31"},"groups":[{"page":1,"slot":23,"pins":[],"segments":1,"sheets":[["J8","F12_XLR_P"],["Section_01","F12_XLR_P"]]},{"page":2,"slot":21,"pins":["J6.2"],"segments":3,"ports":["F12_XLR_P"]},{"page":3,"slot":30,"pins":["J8.31"],"segments":5,"ports":["F12_XLR_P"]}],"unlocated":[],"path":"sheet ports"},{"net":"/MAIN_R_N","pins":{"J7.3":"","J8.38":"Pin_38_38"},"groups":[{"page":1,"slot":24,"pins":[],"segments":1,"sheets":[["J8","MAIN_R_N"],["Section_01","MAIN_R_N"]]},{"page":2,"slot":1,"pins":["J7.3"],"segments":3,"ports":["MAIN_R_N"]},{"page":3,"slot":37,"pins":["J8.38"],"segments":5,"ports":["MAIN_R_N"]}],"unlocated":[],"path":"sheet ports"},{"net":"/MAIN_R_P","pins":{"J7.2":"","J8.37":"Pin_37_37"},"groups":[{"page":1,"slot":25,"pins":[],"segments":1,"sheets":[["J8","MAIN_R_P"],["Section_01","MAIN_R_P"]]},{"page":2,"slot":3,"pins":["J7.2"],"segments":3,"ports":["MAIN_R_P"]},{"page":3,"slot":36,"pins":["J8.37"],"segments":5,"ports":["MAIN_R_P"]}],"unlocated":[],"path":"sheet ports"},{"net":"CHASSIS","pins":{"J1.1":"","J1.G":"","J2.1":"","J2.G":"","J3.1":"","J3.G":"","J4.1":"","J4.G":"","J5.1":"","J5.G":"","J6.1":"","J6.G":"","J7.1":"","J7.G":"","J8.15":"Pin_15_15","J8.21":"Pin_21_21","J8.27":"Pin_27_27","J8.3":"Pin_3_3","J8.33":"Pin_33_33","J8.39":"Pin_39_39","J8.9":"Pin_9_9"},"groups":[{"page":2,"slot":0,"pins":["J7.G"],"segments":1,"power":["CHASSIS"]},{"page":2,"slot":2,"pins":["J7.1"],"segments":2,"power":["CHASSIS"]},{"page":2,"slot":5,"pins":["J4.G"],"segments":1,"power":["CHASSIS"]},{"page":2,"slot":6,"pins":["J4.1"],"segments":2,"power":["CHASSIS"]},{"page":2,"slot":12,"pins":["J5.G"],"segments":1,"power":["CHASSIS"]},{"page":2,"slot":13,"pins":["J5.1"],"segments":2,"power":["CHASSIS"]},{"page":2,"slot":19,"pins":["J6.G"],"segments":1,"power":["CHASSIS"]},{"page":2,"slot":20,"pins":["J6.1"],"segments":2,"power":["CHASSIS"]},{"page":3,"slot":2,"pins":["J8.3"],"segments":4,"power":["CHASSIS"]},{"page":3,"slot":8,"pins":["J8.9"],"segments":4,"power":["CHASSIS"]},{"page":3,"slot":14,"pins":["J8.15"],"segments":4,"power":["CHASSIS"]},{"page":3,"slot":20,"pins":["J8.21"],"segments":2,"power":["CHASSIS"]},{"page":3,"slot":26,"pins":["J8.27"],"segments":4,"power":["CHASSIS"]},{"page":3,"slot":32,"pins":["J8.33"],"segments":4,"power":["CHASSIS"]},{"page":3,"slot":38,"pins":["J8.39"],"segments":4,"power":["CHASSIS"]},{"page":4,"slot":1,"pins":["J1.G"],"segments":1,"power":["CHASSIS"]},{"page":4,"slot":2,"pins":["J1.1"],"segments":2,"power":["CHASSIS"]},{"page":4,"slot":8,"pins":["J2.G"],"segments":1,"power":["CHASSIS"]},{"page":4,"slot":9,"pins":["J2.1"],"segments":2,"power":["CHASSIS"]},{"page":4,"slot":15,"pins":["J3.G"],"segments":1,"power":["CHASSIS"]},{"page":4,"slot":16,"pins":["J3.1"],"segments":2,"power":["CHASSIS"]}],"unlocated":[],"path":"supply symbols"},{"net":"GND","pins":{"J1.S":"","J2.S":"","J3.S":"","J4.S":"","J5.S":"","J6.S":"","J8.12":"Pin_12_12","J8.18":"Pin_18_18","J8.24":"Pin_24_24","J8.30":"Pin_30_30","J8.36":"Pin_36_36","J8.40":"Pin_40_40","J8.6":"Pin_6_6"},"groups":[{"page":2,"slot":8,"pins":["J4.S"],"segments":4,"power":["GND"]},{"page":2,"slot":15,"pins":["J5.S"],"segments":4,"power":["GND"]},{"page":2,"slot":22,"pins":["J6.S"],"segments":4,"power":["GND"]},{"page":3,"slot":5,"pins":["J8.6"],"segments":4,"power":["GND"]},{"page":3,"slot":11,"pins":["J8.12"],"segments":4,"power":["GND"]},{"page":3,"slot":17,"pins":["J8.18"],"segments":4,"power":["GND"]},{"page":3,"slot":23,"pins":["J8.24"],"segments":4,"power":["GND"]},{"page":3,"slot":29,"pins":["J8.30"],"segments":4,"power":["GND"]},{"page":3,"slot":35,"pins":["J8.36"],"segments":4,"power":["GND"]},{"page":3,"slot":39,"pins":["J8.40"],"segments":4,"power":["GND"]},{"page":4,"slot":4,"pins":["J1.S"],"segments":4,"power":["GND"]},{"page":4,"slot":11,"pins":["J2.S"],"segments":4,"power":["GND"]},{"page":4,"slot":18,"pins":["J3.S"],"segments":4,"power":["GND"]}],"unlocated":[],"path":"supply symbols"},{"net":"unconnected-(J8-MountPin-PadMP)","pins":{"J8.MP":"MountPin_MP"},"groups":[{"page":3,"slot":40,"pins":["J8.MP"],"segments":0,"noConnect":true}],"unlocated":[],"path":"no connect"}],"pages":[{"pieces":[{"pads":{},"lines":[[85.09,58.42,104.14,58.42],[104.14,58.42,105.41,59.69]],"carrier":"105410000,54610000"},{"pads":{},"lines":[[85.09,63.5,104.14,63.5],[104.14,63.5,105.41,64.77]],"carrier":"105410000,54610000"},{"pads":{},"lines":[[85.09,68.58,104.14,68.58],[104.14,68.58,105.41,69.85]],"carrier":"105410000,54610000"},{"pads":{},"lines":[[85.09,73.66,104.14,73.66],[104.14,73.66,105.41,74.93]],"carrier":"105410000,54610000"},{"pads":{},"lines":[[106.68,58.42,125.73,58.42],[106.68,58.42,105.41,57.15]],"carrier":"105410000,54610000"},{"pads":{},"lines":[[106.68,63.5,125.73,63.5],[106.68,63.5,105.41,62.23]],"carrier":"105410000,54610000"},{"pads":{},"lines":[[106.68,68.58,125.73,68.58],[106.68,68.58,105.41,67.31]],"carrier":"105410000,54610000"},{"pads":{},"lines":[[106.68,73.66,125.73,73.66],[106.68,73.66,105.41,72.39]],"carrier":"105410000,54610000"},{"pads":{},"lines":[[168.91,58.42,187.96,58.42],[187.96,58.42,189.23,59.69]],"carrier":"189230000,54610000"},{"pads":{},"lines":[[168.91,63.5,187.96,63.5],[187.96,63.5,189.23,64.77]],"carrier":"189230000,54610000"},{"pads":{},"lines":[[168.91,68.58,187.96,68.58],[187.96,68.58,189.23,69.85]],"carrier":"189230000,54610000"},{"pads":{},"lines":[[168.91,73.66,187.96,73.66],[187.96,73.66,189.23,74.93]],"carrier":"189230000,54610000"},{"pads":{},"lines":[[190.5,58.42,209.55,58.42],[190.5,58.42,189.23,57.15]],"carrier":"189230000,54610000"},{"pads":{},"lines":[[190.5,63.5,209.55,63.5],[190.5,63.5,189.23,62.23]],"carrier":"189230000,54610000"},{"pads":{},"lines":[[190.5,68.58,209.55,68.58],[190.5,68.58,189.23,67.31]],"carrier":"189230000,54610000"},{"pads":{},"lines":[[190.5,73.66,209.55,73.66],[190.5,73.66,189.23,72.39]],"carrier":"189230000,54610000"},{"pads":{},"lines":[[85.09,78.74,125.73,78.74]]},{"pads":{},"lines":[[85.09,83.82,125.73,83.82]]},{"pads":{},"lines":[[85.09,88.9,125.73,88.9]]},{"pads":{},"lines":[[85.09,93.98,125.73,93.98]]},{"pads":{},"lines":[[85.09,99.06,125.73,99.06]]},{"pads":{},"lines":[[85.09,104.14,125.73,104.14]]},{"pads":{},"lines":[[85.09,109.22,125.73,109.22]]},{"pads":{},"lines":[[85.09,114.3,125.73,114.3]]},{"pads":{},"lines":[[85.09,119.38,125.73,119.38]]},{"pads":{},"lines":[[85.09,124.46,125.73,124.46]]},{"pads":{},"lines":[[168.91,78.74,209.55,78.74]]},{"pads":{},"lines":[[168.91,83.82,209.55,83.82]]},{"pads":{},"lines":[[168.91,88.9,209.55,88.9]]},{"pads":{},"lines":[[168.91,93.98,209.55,93.98]]},{"pads":{},"lines":[[168.91,99.06,209.55,99.06]]},{"pads":{},"lines":[[168.91,104.14,209.55,104.14]]},{"pads":{},"lines":[[168.91,109.22,209.55,109.22]]},{"pads":{},"lines":[[168.91,114.3,209.55,114.3]]}],"carriers":{"105410000,54610000":[[105.41,54.61,105.41,74.93]],"189230000,54610000":[[189.23,54.61,189.23,74.93]]},"size":[297,210]},{"pieces":[{"pads":{"J7.G":[135.89,52.07]},"lines":[[135.89,52.07,135.89,55.88]]},{"pads":{"J7.3":[138.43,52.07]},"lines":[[138.43,52.07,138.43,55.88],[138.43,55.88,151.13,55.88],[151.13,55.88,163.83,55.88]]},{"pads":{"J7.1":[130.81,44.45]},"lines":[[128.27,44.45,130.81,44.45],[124.46,44.45,128.27,44.45]]},{"pads":{"J7.2":[146.05,44.45]},"lines":[[146.05,44.45,148.59,44.45],[148.59,44.45,161.29,44.45],[161.29,44.45,163.83,44.45]]},{"pads":{"J4.3":[66.04,111.76]},"lines":[[66.04,111.76,66.04,115.57],[66.04,115.57,80.01,115.57],[80.01,115.57,92.71,115.57]]},{"pads":{"J4.G":[63.5,111.76]},"lines":[[63.5,111.76,63.5,115.57]]},{"pads":{"J4.1":[58.42,104.14]},"lines":[[55.88,104.14,58.42,104.14],[52.07,104.14,55.88,104.14]]},{"pads":{"J4.2":[73.66,104.14]},"lines":[[73.66,104.14,76.2,104.14],[76.2,104.14,90.17,104.14],[90.17,104.14,92.71,104.14]]},{"pads":{"J4.S":[71.12,147.32]},"lines":[[71.12,147.32,73.66,147.32],[73.66,139.7,73.66,147.32],[73.66,139.7,76.2,139.7],[76.2,139.7,80.01,139.7]]},{"pads":{"J4.R":[71.12,149.86]},"lines":[[71.12,149.86,76.2,149.86],[76.2,149.86,90.17,149.86],[90.17,149.86,92.71,149.86]]},{"pads":{"J4.T":[71.12,152.4]},"lines":[[71.12,152.4,73.66,152.4],[73.66,152.4,73.66,156.21],[73.66,156.21,76.2,156.21],[76.2,156.21,90.17,156.21],[90.17,156.21,92.71,156.21]]},{"pads":{"J5.3":[137.16,111.76]},"lines":[[137.16,111.76,137.16,115.57],[137.16,115.57,151.13,115.57],[151.13,115.57,163.83,115.57]]},{"pads":{"J5.G":[134.62,111.76]},"lines":[[134.62,111.76,134.62,115.57]]},{"pads":{"J5.1":[129.54,104.14]},"lines":[[127.0,104.14,129.54,104.14],[123.19,104.14,127.0,104.14]]},{"pads":{"J5.2":[144.78,104.14]},"lines":[[144.78,104.14,147.32,104.14],[147.32,104.14,161.29,104.14],[161.29,104.14,163.83,104.14]]},{"pads":{"J5.S":[142.24,147.32]},"lines":[[142.24,147.32,144.78,147.32],[144.78,139.7,144.78,147.32],[144.78,139.7,147.32,139.7],[147.32,139.7,151.13,139.7]]},{"pads":{"J5.R":[142.24,149.86]},"lines":[[142.24,149.86,147.32,149.86],[147.32,149.86,161.29,149.86],[161.29,149.86,163.83,149.86]]},{"pads":{"J5.T":[142.24,152.4]},"lines":[[142.24,152.4,144.78,152.4],[144.78,152.4,144.78,156.21],[144.78,156.21,147.32,156.21],[147.32,156.21,161.29,156.21],[161.29,156.21,163.83,156.21]]},{"pads":{"J6.3":[208.28,111.76]},"lines":[[208.28,111.76,208.28,115.57],[208.28,115.57,222.25,115.57],[222.25,115.57,234.95,115.57]]},{"pads":{"J6.G":[205.74,111.76]},"lines":[[205.74,111.76,205.74,115.57]]},{"pads":{"J6.1":[200.66,104.14]},"lines":[[198.12,104.14,200.66,104.14],[194.31,104.14,198.12,104.14]]},{"pads":{"J6.2":[215.9,104.14]},"lines":[[215.9,104.14,218.44,104.14],[218.44,104.14,232.41,104.14],[232.41,104.14,234.95,104.14]]},{"pads":{"J6.S":[213.36,147.32]},"lines":[[213.36,147.32,215.9,147.32],[215.9,139.7,215.9,147.32],[215.9,139.7,218.44,139.7],[218.44,139.7,222.25,139.7]]},{"pads":{"J6.R":[213.36,149.86]},"lines":[[213.36,149.86,218.44,149.86],[218.44,149.86,232.41,149.86],[232.41,149.86,234.95,149.86]]},{"pads":{"J6.T":[213.36,152.4]},"lines":[[213.36,152.4,215.9,152.4],[215.9,152.4,215.9,156.21],[215.9,156.21,218.44,156.21],[218.44,156.21,232.41,156.21],[232.41,156.21,234.95,156.21]]}],"carriers":{},"size":[297,210]},{"pieces":[{"pads":{"J8.1":[115.57,148.59]},"lines":[[115.57,148.59,118.11,148.59],[118.11,58.42,118.11,148.59],[118.11,58.42,168.91,58.42],[168.91,58.42,182.88,58.42],[182.88,58.42,185.42,58.42]]},{"pads":{"J8.2":[115.57,151.13]},"lines":[[115.57,151.13,120.65,151.13],[120.65,64.77,120.65,151.13],[120.65,64.77,168.91,64.77],[168.91,64.77,182.88,64.77],[182.88,64.77,185.42,64.77]]},{"pads":{"J8.3":[115.57,153.67]},"lines":[[115.57,153.67,123.19,153.67],[123.19,69.85,123.19,153.67],[123.19,69.85,168.91,69.85],[168.91,69.85,172.72,69.85]]},{"pads":{"J8.4":[115.57,156.21]},"lines":[[115.57,156.21,125.73,156.21],[125.73,80.01,125.73,156.21],[125.73,80.01,168.91,80.01],[168.91,80.01,182.88,80.01],[182.88,80.01,185.42,80.01]]},{"pads":{"J8.5":[115.57,158.75]},"lines":[[115.57,158.75,128.27,158.75],[128.27,86.36,128.27,158.75],[128.27,86.36,168.91,86.36],[168.91,86.36,182.88,86.36],[182.88,86.36,185.42,86.36]]},{"pads":{"J8.6":[115.57,161.29]},"lines":[[115.57,161.29,130.81,161.29],[130.81,91.44,130.81,161.29],[130.81,91.44,168.91,91.44],[168.91,91.44,172.72,91.44]]},{"pads":{"J8.7":[115.57,163.83]},"lines":[[115.57,163.83,133.35,163.83],[133.35,101.6,133.35,163.83],[133.35,101.6,168.91,101.6],[168.91,101.6,182.88,101.6],[182.88,101.6,185.42,101.6]]},{"pads":{"J8.8":[115.57,166.37]},"lines":[[115.57,166.37,135.89,166.37],[135.89,107.95,135.89,166.37],[135.89,107.95,168.91,107.95],[168.91,107.95,182.88,107.95],[182.88,107.95,185.42,107.95]]},{"pads":{"J8.9":[115.57,168.91]},"lines":[[115.57,168.91,138.43,168.91],[138.43,113.03,138.43,168.91],[138.43,113.03,168.91,113.03],[168.91,113.03,172.72,113.03]]},{"pads":{"J8.10":[115.57,171.45]},"lines":[[115.57,171.45,140.97,171.45],[140.97,123.19,140.97,171.45],[140.97,123.19,168.91,123.19],[168.91,123.19,182.88,123.19],[182.88,123.19,185.42,123.19]]},{"pads":{"J8.11":[115.57,173.99]},"lines":[[115.57,173.99,143.51,173.99],[143.51,129.54,143.51,173.99],[143.51,129.54,168.91,129.54],[168.91,129.54,182.88,129.54],[182.88,129.54,185.42,129.54]]},{"pads":{"J8.12":[115.57,176.53]},"lines":[[115.57,176.53,146.05,176.53],[146.05,134.62,146.05,176.53],[146.05,134.62,168.91,134.62],[168.91,134.62,172.72,134.62]]},{"pads":{"J8.13":[115.57,179.07]},"lines":[[115.57,179.07,148.59,179.07],[148.59,144.78,148.59,179.07],[148.59,144.78,168.91,144.78],[168.91,144.78,182.88,144.78],[182.88,144.78,185.42,144.78]]},{"pads":{"J8.14":[115.57,181.61]},"lines":[[115.57,181.61,151.13,181.61],[151.13,151.13,151.13,181.61],[151.13,151.13,168.91,151.13],[168.91,151.13,182.88,151.13],[182.88,151.13,185.42,151.13]]},{"pads":{"J8.15":[115.57,184.15]},"lines":[[115.57,184.15,153.67,184.15],[153.67,156.21,153.67,184.15],[153.67,156.21,168.91,156.21],[168.91,156.21,172.72,156.21]]},{"pads":{"J8.16":[115.57,186.69]},"lines":[[115.57,186.69,156.21,186.69],[156.21,166.37,156.21,186.69],[156.21,166.37,168.91,166.37],[168.91,166.37,182.88,166.37],[182.88,166.37,185.42,166.37]]},{"pads":{"J8.17":[115.57,189.23]},"lines":[[115.57,189.23,158.75,189.23],[158.75,172.72,158.75,189.23],[158.75,172.72,168.91,172.72],[168.91,172.72,182.88,172.72],[182.88,172.72,185.42,172.72]]},{"pads":{"J8.18":[115.57,191.77]},"lines":[[115.57,191.77,161.29,191.77],[161.29,177.8,161.29,191.77],[161.29,177.8,168.91,177.8],[168.91,177.8,172.72,177.8]]},{"pads":{"J8.19":[115.57,194.31]},"lines":[[115.57,194.31,163.83,194.31],[163.83,187.96,163.83,194.31],[163.83,187.96,168.91,187.96],[168.91,187.96,182.88,187.96],[182.88,187.96,185.42,187.96]]},{"pads":{"J8.20":[115.57,196.85]},"lines":[[115.57,196.85,166.37,196.85],[166.37,194.31,166.37,196.85],[166.37,194.31,168.91,194.31],[168.91,194.31,182.88,194.31],[182.88,194.31,185.42,194.31]]},{"pads":{"J8.21":[115.57,199.39]},"lines":[[115.57,199.39,168.91,199.39],[168.91,199.39,172.72,199.39]]},{"pads":{"J8.22":[115.57,201.93]},"lines":[[115.57,201.93,163.83,201.93],[163.83,201.93,163.83,209.55],[163.83,209.55,168.91,209.55],[168.91,209.55,182.88,209.55],[182.88,209.55,185.42,209.55]]},{"pads":{"J8.23":[115.57,204.47]},"lines":[[115.57,204.47,161.29,204.47],[161.29,204.47,161.29,215.9],[161.29,215.9,168.91,215.9],[168.91,215.9,182.88,215.9],[182.88,215.9,185.42,215.9]]},{"pads":{"J8.24":[115.57,207.01]},"lines":[[115.57,207.01,158.75,207.01],[158.75,207.01,158.75,220.98],[158.75,220.98,168.91,220.98],[168.91,220.98,172.72,220.98]]},{"pads":{"J8.25":[115.57,209.55]},"lines":[[115.57,209.55,156.21,209.55],[156.21,209.55,156.21,231.14],[156.21,231.14,168.91,231.14],[168.91,231.14,182.88,231.14],[182.88,231.14,185.42,231.14]]},{"pads":{"J8.26":[115.57,212.09]},"lines":[[115.57,212.09,153.67,212.09],[153.67,212.09,153.67,237.49],[153.67,237.49,168.91,237.49],[168.91,237.49,182.88,237.49],[182.88,237.49,185.42,237.49]]},{"pads":{"J8.27":[115.57,214.63]},"lines":[[115.57,214.63,151.13,214.63],[151.13,214.63,151.13,242.57],[151.13,242.57,168.91,242.57],[168.91,242.57,172.72,242.57]]},{"pads":{"J8.28":[115.57,217.17]},"lines":[[115.57,217.17,148.59,217.17],[148.59,217.17,148.59,252.73],[148.59,252.73,168.91,252.73],[168.91,252.73,182.88,252.73],[182.88,252.73,185.42,252.73]]},{"pads":{"J8.29":[115.57,219.71]},"lines":[[115.57,219.71,146.05,219.71],[146.05,219.71,146.05,259.08],[146.05,259.08,168.91,259.08],[168.91,259.08,182.88,259.08],[182.88,259.08,185.42,259.08]]},{"pads":{"J8.30":[115.57,222.25]},"lines":[[115.57,222.25,143.51,222.25],[143.51,222.25,143.51,264.16],[143.51,264.16,168.91,264.16],[168.91,264.16,172.72,264.16]]},{"pads":{"J8.31":[115.57,224.79]},"lines":[[115.57,224.79,140.97,224.79],[140.97,224.79,140.97,274.32],[140.97,274.32,168.91,274.32],[168.91,274.32,182.88,274.32],[182.88,274.32,185.42,274.32]]},{"pads":{"J8.32":[115.57,227.33]},"lines":[[115.57,227.33,138.43,227.33],[138.43,227.33,138.43,280.67],[138.43,280.67,168.91,280.67],[168.91,280.67,182.88,280.67],[182.88,280.67,185.42,280.67]]},{"pads":{"J8.33":[115.57,229.87]},"lines":[[115.57,229.87,135.89,229.87],[135.89,229.87,135.89,285.75],[135.89,285.75,168.91,285.75],[168.91,285.75,172.72,285.75]]},{"pads":{"J8.34":[115.57,232.41]},"lines":[[115.57,232.41,133.35,232.41],[133.35,232.41,133.35,295.91],[133.35,295.91,168.91,295.91],[168.91,295.91,182.88,295.91],[182.88,295.91,185.42,295.91]]},{"pads":{"J8.35":[115.57,234.95]},"lines":[[115.57,234.95,130.81,234.95],[130.81,234.95,130.81,302.26],[130.81,302.26,168.91,302.26],[168.91,302.26,182.88,302.26],[182.88,302.26,185.42,302.26]]},{"pads":{"J8.36":[115.57,237.49]},"lines":[[115.57,237.49,128.27,237.49],[128.27,237.49,128.27,307.34],[128.27,307.34,168.91,307.34],[168.91,307.34,172.72,307.34]]},{"pads":{"J8.37":[115.57,240.03]},"lines":[[115.57,240.03,125.73,240.03],[125.73,240.03,125.73,317.5],[125.73,317.5,168.91,317.5],[168.91,317.5,181.61,317.5],[181.61,317.5,185.42,317.5]]},{"pads":{"J8.38":[115.57,242.57]},"lines":[[115.57,242.57,123.19,242.57],[123.19,242.57,123.19,323.85],[123.19,323.85,168.91,323.85],[168.91,323.85,181.61,323.85],[181.61,323.85,185.42,323.85]]},{"pads":{"J8.39":[115.57,245.11]},"lines":[[115.57,245.11,120.65,245.11],[120.65,245.11,120.65,328.93],[120.65,328.93,168.91,328.93],[168.91,328.93,172.72,328.93]]},{"pads":{"J8.40":[115.57,247.65]},"lines":[[115.57,247.65,118.11,247.65],[118.11,247.65,118.11,339.09],[118.11,339.09,168.91,339.09],[168.91,339.09,172.72,339.09]]},{"pads":{"J8.MP":[110.49,252.73]},"lines":[]}],"carriers":{},"size":[297,420]},{"pieces":[{"pads":{"J1.3":[66.04,87.63]},"lines":[[66.04,87.63,66.04,91.44],[66.04,91.44,80.01,91.44],[80.01,91.44,92.71,91.44]]},{"pads":{"J1.G":[63.5,87.63]},"lines":[[63.5,87.63,63.5,91.44]]},{"pads":{"J1.1":[58.42,80.01]},"lines":[[55.88,80.01,58.42,80.01],[52.07,80.01,55.88,80.01]]},{"pads":{"J1.2":[73.66,80.01]},"lines":[[73.66,80.01,76.2,80.01],[76.2,80.01,90.17,80.01],[90.17,80.01,92.71,80.01]]},{"pads":{"J1.S":[71.12,123.19]},"lines":[[71.12,123.19,73.66,123.19],[73.66,115.57,73.66,123.19],[73.66,115.57,76.2,115.57],[76.2,115.57,80.01,115.57]]},{"pads":{"J1.R":[71.12,125.73]},"lines":[[71.12,125.73,76.2,125.73],[76.2,125.73,90.17,125.73],[90.17,125.73,92.71,125.73]]},{"pads":{"J1.T":[71.12,128.27]},"lines":[[71.12,128.27,73.66,128.27],[73.66,128.27,73.66,132.08],[73.66,132.08,76.2,132.08],[76.2,132.08,90.17,132.08],[90.17,132.08,92.71,132.08]]},{"pads":{"J2.3":[137.16,87.63]},"lines":[[137.16,87.63,137.16,91.44],[137.16,91.44,151.13,91.44],[151.13,91.44,163.83,91.44]]},{"pads":{"J2.G":[134.62,87.63]},"lines":[[134.62,87.63,134.62,91.44]]},{"pads":{"J2.1":[129.54,80.01]},"lines":[[127.0,80.01,129.54,80.01],[123.19,80.01,127.0,80.01]]},{"pads":{"J2.2":[144.78,80.01]},"lines":[[144.78,80.01,147.32,80.01],[147.32,80.01,161.29,80.01],[161.29,80.01,163.83,80.01]]},{"pads":{"J2.S":[142.24,123.19]},"lines":[[142.24,123.19,144.78,123.19],[144.78,115.57,144.78,123.19],[144.78,115.57,147.32,115.57],[147.32,115.57,151.13,115.57]]},{"pads":{"J2.R":[142.24,125.73]},"lines":[[142.24,125.73,147.32,125.73],[147.32,125.73,161.29,125.73],[161.29,125.73,163.83,125.73]]},{"pads":{"J2.T":[142.24,128.27]},"lines":[[142.24,128.27,144.78,128.27],[144.78,128.27,144.78,132.08],[144.78,132.08,147.32,132.08],[147.32,132.08,161.29,132.08],[161.29,132.08,163.83,132.08]]},{"pads":{"J3.3":[208.28,87.63]},"lines":[[208.28,87.63,208.28,91.44],[208.28,91.44,222.25,91.44],[222.25,91.44,234.95,91.44]]},{"pads":{"J3.G":[205.74,87.63]},"lines":[[205.74,87.63,205.74,91.44]]},{"pads":{"J3.1":[200.66,80.01]},"lines":[[198.12,80.01,200.66,80.01],[194.31,80.01,198.12,80.01]]},{"pads":{"J3.2":[215.9,80.01]},"lines":[[215.9,80.01,218.44,80.01],[218.44,80.01,232.41,80.01],[232.41,80.01,234.95,80.01]]},{"pads":{"J3.S":[213.36,123.19]},"lines":[[213.36,123.19,215.9,123.19],[215.9,115.57,215.9,123.19],[215.9,115.57,218.44,115.57],[218.44,115.57,222.25,115.57]]},{"pads":{"J3.R":[213.36,125.73]},"lines":[[213.36,125.73,218.44,125.73],[218.44,125.73,232.41,125.73],[232.41,125.73,234.95,125.73]]},{"pads":{"J3.T":[213.36,128.27]},"lines":[[213.36,128.27,215.9,128.27],[215.9,128.27,215.9,132.08],[215.9,132.08,218.44,132.08],[218.44,132.08,232.41,132.08],[232.41,132.08,234.95,132.08]]}],"carriers":{},"size":[297,210]}]}</script><script>// The endpoints come from native wire islands. The SVG underneath stays unchanged.
+(() => {
+  const data = document.getElementById('trace-data');
+  if (!data) return;
+  const {nets, pages} = JSON.parse(data.textContent);
+  const query = document.getElementById('query');
+  const status = document.getElementById('trace-panel');
+  const content = status.querySelector('.trace-info');
+  const ns = 'http://www.w3.org/2000/svg';
+  const norm = value => value.toLowerCase();
+  const contacts = new Map();
+  const plots = pages.map((page, i) => {
+    const canvas = document.querySelector('#page-' + i + ' .canvas');
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('class', 'trace-map');
+    svg.setAttribute('viewBox', '0 0 ' + page.size.join(' '));
+    svg.setAttribute('preserveAspectRatio', 'none');
+    svg.setAttribute('aria-hidden', 'true');
+    canvas.append(svg);
+    return svg;
+  });
+
+  function draw(parent, tag, attrs) {
+    const node = document.createElementNS(ns, tag);
+    for (const [key, val] of Object.entries(attrs)) node.setAttribute(key, val);
+    parent.append(node);
+    return node;
+  }
+  function linePath(lines) {
+    return lines.map(([x,y,u,v]) => 'M' + x + ' ' + y + 'L' + u + ' ' + v).join('');
+  }
+  const carriers = pages.map((page,i) => new Map(Object.entries(page.carriers).map(([key, lines]) =>
+    [key, draw(plots[i], 'path', {d:linePath(lines), class:'trace-bus'})]
+  )));
+  const members = new Map();
+  const marks = new Map();
+  for (const net of nets) {
+    const items = [];
+    marks.set(net, items);
+    for (const pin of Object.keys(net.pins)) contacts.set(norm(pin), net);
+    for (const group of net.groups) {
+      const i = group.page - 1;
+      const piece = pages[i].pieces[group.slot];
+      const island = draw(plots[i], 'g', {class:'trace-piece'});
+      draw(island, 'title', {}).textContent = [net.net, ...group.pins].join('  ');
+      items.push(island);
+      for (const carrier of piece.carriers || [piece.carrier]) {
+        if (carrier && carriers[i].has(carrier)) {
+          const path = carriers[i].get(carrier);
+          items.push(path);
+          if (!members.has(path)) members.set(path, new Set());
+          members.get(path).add(net.net);
+        }
+      }
+      if (piece.lines.length) draw(island, 'path', {d:linePath(piece.lines)});
+      for (const [pin,[cx,cy]] of Object.entries(piece.pads)) {
+        draw(island, 'circle', {cx,cy,r:0.85,'data-pin':pin});
+      }
+      island.addEventListener('click', e => choose(e.target.dataset.pin || net.net, false));
+    }
+  }
+  // A trunk can carry different signals in different scopes. Offer only
+  // the members resolved from this physical run and the KiCad netlist.
+  for (const [path, names] of members) {
+    const ordered = [...names].sort((a,b) => a.localeCompare(b, 'en', {numeric:true}));
+    path.setAttribute('stroke', 'transparent');
+    path.setAttribute('stroke-width', '2');
+    path.setAttribute('pointer-events', 'stroke');
+    path.setAttribute('cursor', 'pointer');
+    draw(path, 'title', {}).textContent = 'Trace bus members  ' + ordered.join(', ');
+    path.addEventListener('click', () => {
+      clear();
+      path.classList.add('lit');
+      status.hidden = false;
+      content.scrollTop = 0;
+      document.body.classList.add('tracing');
+      make('strong', 'Bus members');
+      make('span', 'Choose a signal to trace its pads and sheets');
+      for (const name of ordered) {
+        const button = make('button', name, () => choose(name, false));
+        button.dataset.member = name;
+      }
+    });
+  }
+  function matches(raw) {
+    const key = norm(raw.trim());
+    if (!key) return [];
+    if (contacts.has(key)) return [contacts.get(key)];
+    if (key.startsWith('/')) {
+      const exact = nets.find(n => n.net === raw.trim());
+      if (exact) return [exact];
+    }
+    return nets.filter(n => norm(n.net) === key ||
+      (!key.startsWith('/') && norm(n.net).split('/').pop() === key));
+  }
+  function reset() {
+    document.querySelectorAll('.trace-map .lit').forEach(el => el.classList.remove('lit'));
+    document.querySelectorAll('.trace-map .origin').forEach(el => el.classList.remove('origin'));
+    content.replaceChildren();
+    status.hidden = true;
+    document.body.classList.remove('tracing');
+  }
+  function make(element, text, action) {
+    const child = document.createElement(element);
+    child.textContent = text;
+    if (action) child.addEventListener('click', action);
+    content.append(child);
+    return child;
+  }
+  function jump(page) {
+    const elem = plots[page - 1];
+    const bounds = [...elem.querySelectorAll('.lit')].map(g => g.getBBox());
+    if (!bounds.length) return;
+    if (!elem.querySelector('.lit circle')) {
+      // Parent sheet pins sit beside printed pad maps on the inner face.
+      bounds.push({x:0, y:bounds[0].y, width:pages[page-1].size[0], height:0});
+    }
+    const minX = Math.min(...bounds.map(b => b.x));
+    const minY = Math.min(...bounds.map(b => b.y));
+    const maxX = Math.max(...bounds.map(b => b.x+b.width));
+    const maxY = Math.max(...bounds.map(b => b.y+b.height));
+    const canvas = elem.closest('.canvas'), plot = canvas.closest('.plot');
+    const [width,height] = pages[page-1].size;
+    // Fit the whole local route, including a shared trunk and its entry
+    // markers, with enough space to read neighbouring pin captions.
+    const usable = Math.max(100,innerHeight-status.offsetHeight-24);
+    const scale = Math.min(9, plot.clientWidth/Math.min(width,maxX-minX+40),
+                           Math.min(usable,innerHeight*.83)/(maxY-minY+36));
+    plot.classList.remove('zoom');
+    canvas.classList.add('detail');
+    canvas.style.width = Math.round(scale*width)+'px';
+    canvas.style.marginInline = 'auto';
+    canvas.querySelector('mark')?.remove();
+    plot.closest('article').querySelector('button').textContent='Fit page';
+    const midX = canvas.clientWidth*(minX+maxX)/(2*width);
+    const midY = canvas.clientHeight*(minY+maxY)/(2*height);
+    plot.scrollLeft = midX-plot.clientWidth/2;
+    plot.scrollTop = midY-Math.min(usable,plot.clientHeight)/2;
+    const rect = canvas.getBoundingClientRect();
+    window.scrollBy(0, rect.top+midY-usable/2);
+  }
+  function select(raw, go) {
+    reset();
+    const hits = matches(raw);
+    if (!hits.length) return;
+    status.hidden = false;
+    content.scrollTop = 0;
+    document.body.classList.add('tracing');
+    if (hits.length > 1) {
+      make('span', 'Choose a sheet-local net');
+      for (const n of hits) make('button', n.net, () => choose(n.net, true));
+      return;
+    }
+    const net = hits[0];
+    const selected = Object.keys(net.pins).find(pin => norm(pin) === norm(raw.trim()));
+    for (const node of marks.get(net)) node.classList.add('lit');
+    const seen = new Set(net.groups.map(g => g.page));
+    make('strong', net.net);
+    make('span', net.path + ' · ' + net.groups.length + ' physical group' + (net.groups.length === 1 ? '' : 's'));
+    if (net.groups.some(g => g.bus)) make('span', 'Dashed blue shows the shared bus');
+    for (const page of seen) make('button', 'Sheet ' + page, () => jump(page));
+    let target;
+    for (const group of net.groups) {
+      for (const pin of group.pins) {
+        const title = net.pins[pin];
+        const button = make('button', title ? pin + ' · ' + title : pin, () => choose(pin, true));
+        if (net.differentIndices?.includes(pin)) {
+          button.classList.add('index-change');
+          button.textContent += ' (bit index differs)';
+        }
+        if (pin === selected) {
+          target = group.page;
+          button.classList.add('source-pin');
+          for (const dot of plots[group.page - 1].querySelectorAll('.lit circle')) {
+            if (dot.dataset.pin === pin) dot.classList.add('origin');
+          }
+        }
+      }
+    }
+    if (net.unlocated.length) make('span', 'No plotted location for ' + net.unlocated.join(', '));
+    if (go && seen.size) jump(target || [...seen][0]);
+  }
+  function choose(key, go) {
+    const hash = '#trace=' + encodeURIComponent(key);
+    if (location.hash !== hash) history.pushState(null, '', hash);
+    select(key, go);
+  }
+  function restore() {
+    if (!location.hash.startsWith('#trace=')) { reset(); return; }
+    try { select(decodeURIComponent(location.hash.slice(7)), true); }
+    catch (e) { if (!(e instanceof URIError)) throw e; reset(); }
+  }
+  function clear() {
+    if (location.hash.startsWith('#trace=')) history.replaceState(null, '', location.href.split('#')[0]);
+    if (query && matches(query.value).length) { query.value=''; filterFrames(); }
+    reset();
+  }
+  if (query) {
+    query.placeholder = 'Pad, net, reference, function or note';
+    query.addEventListener('input', () => select(query.value, false));
+    query.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && matches(query.value).length) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        choose(query.value.trim(), true);
+      }
+    }, true);
+  }
+  status.querySelector('button').addEventListener('click', clear);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !status.hidden) clear(); });
+  window.addEventListener('hashchange', restore);
+  window.addEventListener('load', restore);
+})();
+</script></html>

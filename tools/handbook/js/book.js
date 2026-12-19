@@ -621,7 +621,7 @@ function find() {
           : [
               "README.md",
               "fpga/docs/FPGA-INTERCONNECT.md",
-              "mechanical/mixer-3d.html",
+              "mechanical/board-fit.html",
               "docs/ROADMAP.md",
               "control-ui/README.md",
             ]

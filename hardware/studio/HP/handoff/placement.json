@@ -1,0 +1,108 @@
+{
+  "scope": "Schematic grouping suggestions. Placement coordinates, copper and physical clearances remain open.",
+  "bypassReview": [],
+  "groups": [
+    {
+      "id": "493d650d8d15",
+      "name": "PHONES",
+      "blocks": [
+        "J1"
+      ],
+      "anchors": [
+        "J1"
+      ],
+      "references": [
+        "J1"
+      ],
+      "circuitSheets": [
+        "BETTY-HP"
+      ],
+      "interfaces": {
+        "HP_L": [
+          "J2"
+        ],
+        "HP_R": [
+          "J2"
+        ],
+        "HP_RETURN": [
+          "J2"
+        ]
+      },
+      "pcbNotes": [
+        {
+          "kind": "pcb",
+          "text": "J1  /  Fit NRJ-NUT-MK. Rotate 90 degrees toward the right wall.  /  see C1 mechanical schedule",
+          "references": [
+            "J1"
+          ],
+          "evidence": {
+            "kind": "pcb",
+            "ref": "J1",
+            "text": "Fit NRJ-NUT-MK. Rotate 90 degrees toward the right wall.",
+            "source": "C1 mechanical schedule",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": false
+        }
+      ],
+      "pinNetworks": [],
+      "source": "schematic"
+    },
+    {
+      "id": "454763061e4b",
+      "name": "W03 / 3 contacts",
+      "blocks": [
+        "J2"
+      ],
+      "anchors": [
+        "J2"
+      ],
+      "references": [
+        "J2"
+      ],
+      "circuitSheets": [
+        "BETTY-HP"
+      ],
+      "interfaces": {
+        "HP_L": [
+          "J1"
+        ],
+        "HP_R": [
+          "J1"
+        ],
+        "HP_RETURN": [
+          "J1"
+        ]
+      },
+      "pcbNotes": [
+        {
+          "kind": "pcb",
+          "text": "J2  /  W03  Right face. Rear entry with front ring loose.  /  see C1 mechanical schedule",
+          "references": [
+            "J2"
+          ],
+          "evidence": {
+            "kind": "pcb",
+            "ref": "J2",
+            "text": "W03  Right face. Rear entry with front ring loose.",
+            "source": "C1 mechanical schedule",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": false
+        }
+      ],
+      "pinNetworks": [],
+      "source": "schematic"
+    }
+  ],
+  "referenceGroup": {
+    "J1": "493d650d8d15",
+    "J2": "454763061e4b"
+  },
+  "moduleUnits": [],
+  "parallelInterfaces": [],
+  "matchingInventories": [],
+  "pageDecision": "One A4 sheet holds 2 parts. With an A3 limit, a 1.27 mm label is about 6.53 px at the smallest whole-page view on a 1920 x 1080 display. The selected drawing has 0 label fallbacks, 0 print conflicts and 2 wire crossings."
+}

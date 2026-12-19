@@ -1,5 +1,7 @@
 # Panel parts, board limits and cooling
 
+**[C1 board fit in 3D](board-fit.html)** and the [new placement guide](BOARD-FIT.md) supersede the internal board positions below. The S020 dimensions remain the starting point for the outer shell. C1 moves the USB opening, replaces the separate level board, raises MAIN and puts the antenna directly on the panel. Keep the S020 artwork and DXF for comparison only.
+
 [Handbook](../docs/README.md) · [3D viewer and STEP sources](README.md) · [Panel axes](../docs/architecture/visuals/panel-centres.csv) · [Panel and board DXF](panel-study.dxf) · [Physical checks](../docs/validation/TEST-PLAN.md#v11-mixer-fit)
 
 **Betty BTY-12 · Fit study S020 · 14 December 2026.** The body stays **238 W × 80 H × 140 D mm**. The right-hand strip holds five features. The front handles extend the width to **278 mm**. Internal AC power leaves a **142 × 90 mm** main PCB in this layout, 76 mm narrower than the external-supply version. These are proposed volumes for an unpowered mock-up.

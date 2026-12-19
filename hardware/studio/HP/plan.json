@@ -1,0 +1,173 @@
+{
+  "name": "BETTY-HP",
+  "revision": "C1",
+  "title": "Headphone outlet",
+  "annotations": [
+    {
+      "kind": "pcb",
+      "ref": "J1",
+      "text": "Fit NRJ-NUT-MK. Rotate 90 degrees toward the right wall.",
+      "source": "C1 mechanical schedule"
+    },
+    {
+      "kind": "pcb",
+      "ref": "J2",
+      "text": "W03  Right face. Rear entry with front ring loose.",
+      "source": "C1 mechanical schedule"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "J1",
+      "title": "PHONES",
+      "renderer": "device",
+      "model": {
+        "devices": [
+          {
+            "reference": "J1",
+            "part": "NRJ6HF",
+            "pins": [
+              {
+                "number": "R",
+                "name": "R",
+                "net": "HP_R",
+                "type": "passive",
+                "side": "Right",
+                "order": 3
+              },
+              {
+                "number": "RN",
+                "name": "RN",
+                "type": "passive",
+                "nc": true
+              },
+              {
+                "number": "S",
+                "name": "S",
+                "net": "HP_RETURN",
+                "type": "passive",
+                "side": "Right",
+                "order": 2
+              },
+              {
+                "number": "SN",
+                "name": "SN",
+                "type": "passive",
+                "nc": true
+              },
+              {
+                "number": "T",
+                "name": "T",
+                "net": "HP_L",
+                "type": "passive",
+                "side": "Right",
+                "order": 1
+              },
+              {
+                "number": "TN",
+                "name": "TN",
+                "type": "passive",
+                "nc": true
+              }
+            ],
+            "symbol": "Connector_Audio:NRJ6HF",
+            "footprint": "Connector_Audio:Jack_6.35mm_Neutrik_NRJ6HF_Horizontal",
+            "ic_fields": {
+              "Datasheet": "https://www.neutrik.com/en/product/nrj6hf",
+              "Description": "Slim Jacks, 6.35mm (1/4in) stereo jack, switched, fully threaded nose",
+              "Manufacturer": "Neutrik",
+              "MPN": "NRJ6HF"
+            }
+          }
+        ],
+        "components": [],
+        "layout": {},
+        "power_nets": [],
+        "ground_nets": [],
+        "signal_nets": [
+          "HP_L",
+          "HP_R",
+          "HP_RETURN"
+        ]
+      }
+    },
+    {
+      "id": "J2",
+      "title": "W03 / 3 contacts",
+      "renderer": "device",
+      "model": {
+        "devices": [
+          {
+            "reference": "J2",
+            "part": "S3B-PH-K-S",
+            "pins": [
+              {
+                "number": "1",
+                "name": "Pin_1",
+                "net": "HP_L",
+                "type": "passive",
+                "side": "Left"
+              },
+              {
+                "number": "2",
+                "name": "Pin_2",
+                "net": "HP_RETURN",
+                "type": "passive",
+                "side": "Left"
+              },
+              {
+                "number": "3",
+                "name": "Pin_3",
+                "net": "HP_R",
+                "type": "passive",
+                "side": "Left"
+              }
+            ],
+            "symbol": "Connector_Generic:Conn_01x03",
+            "footprint": "Connector_JST:JST_PH_S3B-PH-K_1x03_P2.00mm_Horizontal",
+            "ic_fields": {
+              "Description": "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)",
+              "Manufacturer": "JST",
+              "MPN": "S3B-PH-K-S",
+              "Datasheet": "https://www.jst-mfg.com/product/pdf/eng/ePH.pdf"
+            }
+          }
+        ],
+        "components": [],
+        "layout": {},
+        "power_nets": [],
+        "ground_nets": [],
+        "signal_nets": [
+          "HP_L",
+          "HP_R",
+          "HP_RETURN"
+        ]
+      }
+    }
+  ],
+  "links": {
+    "HP_L": {
+      "J1": "passive",
+      "J2": "passive"
+    },
+    "HP_R": {
+      "J1": "passive",
+      "J2": "passive"
+    },
+    "HP_RETURN": {
+      "J1": "passive",
+      "J2": "passive"
+    }
+  },
+  "policy": {},
+  "sheets": [
+    {
+      "id": "Section_01",
+      "title": "PHONES / W03 / 3 contacts",
+      "blocks": [
+        "J1",
+        "J2"
+      ]
+    }
+  ]
+}

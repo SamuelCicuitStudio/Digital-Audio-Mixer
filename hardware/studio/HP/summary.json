@@ -1,0 +1,124 @@
+{
+  "status": "verified",
+  "drawing": "verified",
+  "root": "BETTY-HP.kicad_sch",
+  "project": "BETTY-HP.kicad_pro",
+  "components": 2,
+  "terminals": 9,
+  "sourcePinsChecked": 9,
+  "pages": 1,
+  "organization": "flat",
+  "structure": {
+    "status": "pass",
+    "overviews": 0,
+    "overview": null,
+    "issues": {}
+  },
+  "pageDecision": "One A4 sheet holds 2 parts. With an A3 limit, a 1.27 mm label is about 6.53 px at the smallest whole-page view on a 1920 x 1080 display. The selected drawing has 0 label fallbacks, 0 print conflicts and 2 wire crossings.",
+  "visibility": {
+    "paper": [
+      "A4"
+    ],
+    "sheetSignals": 0,
+    "labelFallbacks": 0,
+    "wireCrossings": 2,
+    "printedConflicts": 0,
+    "zoomForTarget": 1
+  },
+  "placement": "handoff/placement.json",
+  "publication": {
+    "status": "verified",
+    "engineeringStatus": "pending",
+    "structure": "pass",
+    "output": "review",
+    "pdf": "detail-views.pdf",
+    "manifest": "review-manifest.json",
+    "report": "publication-report.json",
+    "sourcePDF": "../handoff/BETTY-HP.pdf",
+    "pages": 4,
+    "views": 2,
+    "components": 2,
+    "warnings": 0,
+    "links": 19,
+    "seconds": 0.41
+  },
+  "cache": {
+    "reused": 2,
+    "withinBuild": 0,
+    "stored": 0,
+    "invalid": 0
+  },
+  "exports": {
+    "drawing": {
+      "starts": 1,
+      "jobs": {
+        "netlist": 1,
+        "svg": 1
+      },
+      "seconds": 0.8796,
+      "fallbacks": []
+    },
+    "handoff": {
+      "starts": 1,
+      "jobs": {
+        "netlist": 1,
+        "pdf": 1,
+        "erc": 1
+      },
+      "seconds": 6.1007,
+      "fallbacks": []
+    }
+  },
+  "search": {
+    "proposed": 2,
+    "attempted": 1,
+    "pruned": 1,
+    "earlyStop": null,
+    "continuedGroups": []
+  },
+  "drawingWarnings": 0,
+  "bypassReview": [],
+  "reading": {
+    "frames": 2,
+    "wireSegments": 29,
+    "wireCrossings": 2,
+    "busEntries": 0,
+    "maxJunctionDegree": 2,
+    "localNetworksChecked": 0,
+    "localNetworksDetached": 0,
+    "sharedFrames": 0,
+    "notes": {
+      "pcb": 2
+    },
+    "directLinks": 3,
+    "labelLinks": 0,
+    "buses": 0,
+    "inkWarnings": 0
+  },
+  "annotationReview": [],
+  "testPoints": null,
+  "assemblyReview": [],
+  "erc": {
+    "errors": 0,
+    "warnings": 0,
+    "exclusions": 0,
+    "ignoredChecks": [
+      "single_global_label",
+      "four_way_junction",
+      "simulation_model_issue",
+      "footprint_filter"
+    ],
+    "report": "erc.json"
+  },
+  "errorNets": [],
+  "missingPartFacts": 0,
+  "review": "index.html",
+  "handoff": "handoff/review.json",
+  "sourceSHA256": "82021fbe3dcf6a1d8861f6423fdb336d84e779ff79cd754696de5624a174d5db",
+  "electricalSHA256": "74c09abfa4e1e08f9eb4801b742d7be597e466d161c10e684c9775ab2443c8b2",
+  "changes": [],
+  "seconds": {
+    "drawing": 1.21,
+    "package": 6.66
+  }
+}

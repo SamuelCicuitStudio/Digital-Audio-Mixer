@@ -1,0 +1,86 @@
+{
+  "status": "review",
+  "root": "BETTY-NET.kicad_sch",
+  "project": "BETTY-NET.kicad_pro",
+  "components": 2,
+  "terminals": 18,
+  "nativeConnectivity": "pass",
+  "structure": {
+    "status": "pass",
+    "overview": {
+      "file": "BETTY-NET.kicad_sch",
+      "depth": 0,
+      "pins": 18,
+      "visiblePins": 18,
+      "noConnects": 0,
+      "illustratedPins": 0,
+      "linkedCards": 2,
+      "children": 2,
+      "busSegments": 1,
+      "wireSegments": 18
+    },
+    "issues": {}
+  },
+  "buildWarnings": [],
+  "bypassReview": [],
+  "electricalFindings": [],
+  "erc": {
+    "errors": 0,
+    "warnings": 0,
+    "exclusions": 0,
+    "ignoredChecks": [
+      "single_global_label",
+      "four_way_junction",
+      "simulation_model_issue",
+      "footprint_filter"
+    ],
+    "report": "erc.json"
+  },
+  "scope": "Schematic pin numbers are intended pad identifiers. Physical pads are unverified.",
+  "missingFacts": {
+    "J1": [
+      "Footprint"
+    ]
+  },
+  "excludedFromOrder": {},
+  "bomLines": 2,
+  "orderQuantity": 2,
+  "unassigned": [],
+  "withoutTerminals": [],
+  "sources": {
+    "BETTY-NET.kicad_sch": "ff64131708142f77cdb8a9e1eae3922741178a0dc9a2a88ec1ffd1adf26ebd5f",
+    "J2.kicad_sch": "33248aec40150942453e1382f37819126cbef79ec8323282cff7fe7235de1bde",
+    "J1.kicad_sch": "e1c94279529b5461a574ad541d710a68a1bcd88085a7742635091204f678e153",
+    "BETTY-NET.kicad_pro": "b3a2caee123664cec6b3fc042fa9c3728752df91cf68611016305e0944e6a3b1",
+    "report.json": "1ed998fa0da625d1225ed9080c8f5c2d41f8a88d2bdc51351f0af55d36be4a5c",
+    "netlist.xml": "d4de792070e19e099b83d8afd1b63b53001edfff3657e5e6b3bc16caabf684dd",
+    "sym-lib-table": "c725670a01fc2c30d6af91f8957094d72d960ef878ff51fb80ea0e1e95c2a6a0",
+    "libraries/01-Studio_Connector.kicad_sym": "f5a6b32a39b22384904a65d8cc781b1d5a2d87d9c9d2a61aa5f0d2c99472cf9b",
+    "designerNotes": "c214f741f3e59aa2d2803ee670eded345a2634cab655ebffd9c6e0a7971a48ab"
+  },
+  "artifacts": {
+    "BETTY-NET.pdf": "6107d573e06e53c5c77fa60d9c7409641bf2e68f1f4c87afb46532174d7ebdcc",
+    "bom.csv": "16fe4a705601aa525b4edd388d3bb70de0d95ba27e6cea5da97fc737219288d6",
+    "erc.json": "920d28a96bf6da89696ee9dbe1d5c67ecd27eac63d2910d6876879571331f8e3",
+    "notes.md": "8dfba1185df67e303e3b9caad7827568f938b5b172cce01a5fd5e3b1e0b78243",
+    "placement.json": "f08a2614fc870dc5476f1d2f28ddf72f91aa604438d8cfeccf8a0faf4130499e",
+    "terminals.csv": "a32c45a2184a3526fe62e220b07be7115c29b020e8a9b03f7fc55a06dd0db14b"
+  },
+  "publication": {
+    "status": "verified",
+    "engineeringStatus": "pending",
+    "structure": "pass",
+    "output": "review",
+    "pdf": "detail-views.pdf",
+    "manifest": "review-manifest.json",
+    "report": "publication-report.json",
+    "sourcePDF": "../handoff/BETTY-NET.pdf",
+    "pages": 5,
+    "views": 3,
+    "components": 2,
+    "warnings": 0,
+    "links": 39,
+    "seconds": 0.466
+  },
+  "engineeringReview": "../review/detail-views.pdf"
+}

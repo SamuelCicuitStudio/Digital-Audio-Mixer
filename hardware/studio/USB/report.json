@@ -1,0 +1,1740 @@
+{
+  "root": "BETTY-USB.kicad_sch",
+  "components": 4,
+  "terminals": 43,
+  "nativeConnectivity": "pass",
+  "structure": {
+    "root": "BETTY-USB.kicad_sch",
+    "files": 1,
+    "papers": {
+      "A4": 1
+    },
+    "status": "pass",
+    "overview": null,
+    "overviews": 0,
+    "globalLabels": 0,
+    "hierarchicalLabels": 0,
+    "powerFlags": 0,
+    "issues": {},
+    "actions": [],
+    "tree": []
+  },
+  "interfacePolicy": {
+    "globals": [],
+    "maxPaper": "A3"
+  },
+  "status": "verified",
+  "sheets": [
+    {
+      "id": "BETTY-USB",
+      "title": "USB-C and LEVEL",
+      "paper": "A4",
+      "portrait": false,
+      "banner": false,
+      "positions": {
+        "RV1": [
+          16.51,
+          17.78
+        ],
+        "J3": [
+          96.52,
+          17.78
+        ],
+        "J1": [
+          149.86,
+          17.78
+        ],
+        "J2": [
+          229.87,
+          17.78
+        ]
+      },
+      "functionalGroups": [],
+      "signalGuide": {
+        "printed": false,
+        "rows": []
+      },
+      "sharedFrames": [],
+      "alternatives": 44,
+      "score": [
+        0,
+        0,
+        -7,
+        0,
+        560.07,
+        1,
+        0.9911,
+        36881,
+        0
+      ],
+      "directLinks": [
+        "CC1",
+        "CC2",
+        "LEVEL_LOW",
+        "LEVEL_REF",
+        "LEVEL_WIPER",
+        "USB_DM",
+        "USB_DP"
+      ],
+      "labelLinks": [],
+      "partialLinks": {},
+      "buses": [],
+      "metrics": {
+        "wires": 97,
+        "buses": 0,
+        "busEntries": 0,
+        "junctions": 2,
+        "wireTees": 2,
+        "pinTees": 0,
+        "maxDegree": 3,
+        "noConnects": 12,
+        "busTees": 0,
+        "fourWay": 0,
+        "unsplit": 0,
+        "symbols": 4,
+        "powerSymbols": 9,
+        "powerFlags": 0,
+        "grounds": 4,
+        "capacitors": 0,
+        "verticalCapacitors": 0,
+        "localLabels": 7,
+        "globalLabels": 0,
+        "hierarchicalLabels": 0,
+        "labelOnlyNets": 0,
+        "splitSignalPaths": 0,
+        "labels": 7,
+        "sheets": 0,
+        "sheetPins": 0,
+        "rectangles": 4,
+        "notes": 15,
+        "drawnWireMm": 961.39,
+        "wireCrossings": 4,
+        "namedBusBranches": 0,
+        "wiredPinGroups": 9
+      },
+      "inkReview": {
+        "svg": "BETTY-USB.svg",
+        "status": "clear",
+        "texts": 128,
+        "wireSegments": 109,
+        "warnings": [],
+        "coverage": {
+          "complete": true,
+          "skipped": {},
+          "overplots": 0
+        }
+      },
+      "plot": "svg/BETTY-USB.svg"
+    }
+  ],
+  "warnings": [],
+  "bypassReview": [],
+  "blocks": [
+    {
+      "id": "RV1",
+      "renderer": "device",
+      "box": [
+        67.31,
+        66.04
+      ],
+      "missingRatings": {},
+      "references": [
+        "RV1"
+      ],
+      "partFacts": {
+        "RV1": [
+          "PTV09A-7020F-B103",
+          "Potentiometer_THT:Potentiometer_Bourns_PTV09A-2_Single_Horizontal"
+        ]
+      },
+      "sourceComponents": 1,
+      "sourceTerminals": 4,
+      "bendExits": [],
+      "routedPorts": [],
+      "labelRepairs": [],
+      "reading": {
+        "notes": [
+          {
+            "kind": "pcb",
+            "text": "RV1  /  Underside. Confirm shaft, clockwise travel and supporting bracket.  /  see C1 mechanical schedule",
+            "references": [
+              "RV1"
+            ],
+            "evidence": {
+              "kind": "pcb",
+              "ref": "RV1",
+              "text": "Underside. Confirm shaft, clockwise travel and supporting bracket.",
+              "source": "C1 mechanical schedule",
+              "missing": [],
+              "status": "specified"
+            },
+            "printed": true
+          }
+        ],
+        "review": [],
+        "design": "",
+        "lines": [
+          "RV1",
+          "  - PCB   Underside. Confirm shaft,",
+          "    clockwise travel and supporting",
+          "    bracket.   [C1 mechanical schedule]"
+        ]
+      },
+      "symbol": {
+        "partition": "single",
+        "candidates": [
+          {
+            "partition": "single",
+            "cost": 42,
+            "unitCount": 1
+          },
+          {
+            "partition": "split",
+            "cost": 71,
+            "unitCount": 2
+          }
+        ],
+        "units": [
+          {
+            "unit": 1,
+            "groups": [
+              "LEVEL",
+              "UNUSED"
+            ],
+            "left": [
+              "MP"
+            ],
+            "right": [
+              "1",
+              "2",
+              "3"
+            ],
+            "power": [],
+            "ground": []
+          }
+        ]
+      },
+      "localCandidates": 2,
+      "sourceIssues": []
+    },
+    {
+      "id": "J3",
+      "renderer": "device",
+      "box": [
+        40.64,
+        44.45
+      ],
+      "missingRatings": {},
+      "references": [
+        "J3"
+      ],
+      "partFacts": {
+        "J3": [
+          "B3B-ZR",
+          "Connector_JST:JST_ZH_B3B-ZR_1x03_P1.50mm_Vertical"
+        ]
+      },
+      "sourceComponents": 1,
+      "sourceTerminals": 3,
+      "bendExits": [],
+      "routedPorts": [],
+      "labelRepairs": [],
+      "reading": {
+        "notes": [
+          {
+            "kind": "pcb",
+            "text": "J3  /  W04  Underside. Dress against the right wall.  /  see C1 mechanical schedule",
+            "references": [
+              "J3"
+            ],
+            "evidence": {
+              "kind": "pcb",
+              "ref": "J3",
+              "text": "W04  Underside. Dress against the right wall.",
+              "source": "C1 mechanical schedule",
+              "missing": [],
+              "status": "specified"
+            },
+            "printed": false
+          }
+        ],
+        "review": [],
+        "design": "",
+        "lines": [
+          "NOTES   J3   See",
+          "review (1)"
+        ]
+      },
+      "symbol": {
+        "family": "Connector_Generic:Conn_01x03",
+        "mirrored": false,
+        "coupledContacts": [],
+        "units": [
+          {
+            "groups": [
+              "Conn_01x03"
+            ],
+            "left": [
+              "1",
+              "2",
+              "3"
+            ],
+            "right": [],
+            "power": [],
+            "ground": []
+          }
+        ]
+      },
+      "localCandidates": 1,
+      "sourceIssues": []
+    },
+    {
+      "id": "J1",
+      "renderer": "device",
+      "box": [
+        67.31,
+        140.97
+      ],
+      "missingRatings": {},
+      "references": [
+        "J1"
+      ],
+      "partFacts": {
+        "J1": [
+          "12401610E4#2A",
+          "Connector_USB:USB_C_Receptacle_Amphenol_12401610E4-2A"
+        ]
+      },
+      "sourceComponents": 1,
+      "sourceTerminals": 25,
+      "bendExits": [],
+      "routedPorts": [],
+      "labelRepairs": [],
+      "reading": {
+        "notes": [
+          {
+            "kind": "pcb",
+            "text": "J1  /  Socket axis Y 25.18 mm. Confirm panel cut and shell anchors.  /  see C1 mechanical schedule",
+            "references": [
+              "J1"
+            ],
+            "evidence": {
+              "kind": "pcb",
+              "ref": "J1",
+              "text": "Socket axis Y 25.18 mm. Confirm panel cut and shell anchors.",
+              "source": "C1 mechanical schedule",
+              "missing": [],
+              "status": "specified"
+            },
+            "printed": true
+          }
+        ],
+        "review": [],
+        "design": "",
+        "lines": [
+          "J1",
+          "  - PCB   Socket axis Y 25.18 mm.",
+          "    Confirm panel cut and shell",
+          "    anchors.   [C1 mechanical schedule]"
+        ]
+      },
+      "symbol": {
+        "family": "Connector:USB_C_Receptacle",
+        "units": [
+          {
+            "groups": [
+              "Connector:USB_C_Receptacle"
+            ],
+            "unit": 1,
+            "mirrored": false,
+            "left": [],
+            "right": [
+              "A2",
+              "A3",
+              "A4",
+              "A9",
+              "B4",
+              "B9",
+              "A5",
+              "A6",
+              "A7",
+              "A8",
+              "A10",
+              "A11",
+              "B2",
+              "B3",
+              "B5",
+              "B6",
+              "B7",
+              "B8",
+              "B10",
+              "B11"
+            ],
+            "power": [],
+            "ground": [
+              "A1",
+              "A12",
+              "B1",
+              "B12",
+              "SH"
+            ]
+          }
+        ],
+        "mirrored": false
+      },
+      "localCandidates": 1,
+      "sourceIssues": []
+    },
+    {
+      "id": "J2",
+      "renderer": "device",
+      "box": [
+        48.26,
+        105.41
+      ],
+      "missingRatings": {},
+      "references": [
+        "J2"
+      ],
+      "partFacts": {
+        "J2": [
+          "S10B-ZR-SM4A-TF",
+          "Connector_JST:JST_ZH_S10B-ZR-SM4A-TF_1x10-1MP_P1.50mm_Horizontal"
+        ]
+      },
+      "sourceComponents": 1,
+      "sourceTerminals": 11,
+      "bendExits": [],
+      "routedPorts": [],
+      "labelRepairs": [],
+      "reading": {
+        "notes": [
+          {
+            "kind": "pcb",
+            "text": "J2  /  W08  Side entry. Guide the tail below MAIN.  /  see C1 mechanical schedule",
+            "references": [
+              "J2"
+            ],
+            "evidence": {
+              "kind": "pcb",
+              "ref": "J2",
+              "text": "W08  Side entry. Guide the tail below MAIN.",
+              "source": "C1 mechanical schedule",
+              "missing": [],
+              "status": "specified"
+            },
+            "printed": false
+          }
+        ],
+        "review": [],
+        "design": "",
+        "lines": [
+          "NOTES   J2   See review (1)"
+        ]
+      },
+      "symbol": {
+        "family": "Connector_Generic_MountingPin:Conn_01x10_MountingPin",
+        "units": [
+          {
+            "groups": [
+              "Connector_Generic_MountingPin:Conn_01x10_MountingPin"
+            ],
+            "unit": 1,
+            "mirrored": false,
+            "left": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10"
+            ],
+            "right": [],
+            "power": [],
+            "ground": [
+              "MP"
+            ]
+          }
+        ],
+        "mirrored": false
+      },
+      "localCandidates": 1,
+      "sourceIssues": []
+    }
+  ],
+  "frames": [
+    {
+      "sheet": "BETTY-USB",
+      "page": 1,
+      "title": "10k linear / LEVEL",
+      "titles": [
+        "10k linear / LEVEL"
+      ],
+      "blocks": [
+        "RV1"
+      ],
+      "references": [
+        "RV1"
+      ],
+      "nets": [
+        "LEVEL_LOW",
+        "LEVEL_REF",
+        "LEVEL_WIPER"
+      ],
+      "notes": [
+        {
+          "kind": "pcb",
+          "text": "RV1  /  Underside. Confirm shaft, clockwise travel and supporting bracket.  /  see C1 mechanical schedule",
+          "references": [
+            "RV1"
+          ],
+          "evidence": {
+            "kind": "pcb",
+            "ref": "RV1",
+            "text": "Underside. Confirm shaft, clockwise travel and supporting bracket.",
+            "source": "C1 mechanical schedule",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        }
+      ],
+      "rect": [
+        16.51,
+        17.78,
+        67.31,
+        68.58
+      ],
+      "pageSize": [
+        297,
+        210
+      ],
+      "reason": "single block"
+    },
+    {
+      "sheet": "BETTY-USB",
+      "page": 1,
+      "title": "W04 / 3 contacts",
+      "titles": [
+        "W04 / 3 contacts"
+      ],
+      "blocks": [
+        "J3"
+      ],
+      "references": [
+        "J3"
+      ],
+      "nets": [
+        "LEVEL_LOW",
+        "LEVEL_REF",
+        "LEVEL_WIPER"
+      ],
+      "notes": [
+        {
+          "kind": "pcb",
+          "text": "J3  /  W04  Underside. Dress against the right wall.  /  see C1 mechanical schedule",
+          "references": [
+            "J3"
+          ],
+          "evidence": {
+            "kind": "pcb",
+            "ref": "J3",
+            "text": "W04  Underside. Dress against the right wall.",
+            "source": "C1 mechanical schedule",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": false
+        }
+      ],
+      "rect": [
+        96.52,
+        17.78,
+        40.64,
+        52.07
+      ],
+      "pageSize": [
+        297,
+        210
+      ],
+      "reason": "single block"
+    },
+    {
+      "sheet": "BETTY-USB",
+      "page": 1,
+      "title": "USB 2.0 device",
+      "titles": [
+        "USB 2.0 device"
+      ],
+      "blocks": [
+        "J1"
+      ],
+      "references": [
+        "J1"
+      ],
+      "nets": [
+        "CC1",
+        "CC2",
+        "CHASSIS",
+        "GND",
+        "USB_DM",
+        "USB_DP",
+        "VBUS"
+      ],
+      "notes": [
+        {
+          "kind": "pcb",
+          "text": "J1  /  Socket axis Y 25.18 mm. Confirm panel cut and shell anchors.  /  see C1 mechanical schedule",
+          "references": [
+            "J1"
+          ],
+          "evidence": {
+            "kind": "pcb",
+            "ref": "J1",
+            "text": "Socket axis Y 25.18 mm. Confirm panel cut and shell anchors.",
+            "source": "C1 mechanical schedule",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        }
+      ],
+      "rect": [
+        149.86,
+        17.78,
+        67.31,
+        140.97
+      ],
+      "pageSize": [
+        297,
+        210
+      ],
+      "reason": "single block"
+    },
+    {
+      "sheet": "BETTY-USB",
+      "page": 1,
+      "title": "W08 / 10 contacts",
+      "titles": [
+        "W08 / 10 contacts"
+      ],
+      "blocks": [
+        "J2"
+      ],
+      "references": [
+        "J2"
+      ],
+      "nets": [
+        "CC1",
+        "CC2",
+        "CHASSIS",
+        "GND",
+        "USB_DM",
+        "USB_DP",
+        "VBUS"
+      ],
+      "notes": [
+        {
+          "kind": "pcb",
+          "text": "J2  /  W08  Side entry. Guide the tail below MAIN.  /  see C1 mechanical schedule",
+          "references": [
+            "J2"
+          ],
+          "evidence": {
+            "kind": "pcb",
+            "ref": "J2",
+            "text": "W08  Side entry. Guide the tail below MAIN.",
+            "source": "C1 mechanical schedule",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": false
+        }
+      ],
+      "rect": [
+        229.87,
+        17.78,
+        48.26,
+        116.84
+      ],
+      "pageSize": [
+        297,
+        210
+      ],
+      "reason": "single block"
+    }
+  ],
+  "readability": {
+    "circuitPages": [
+      {
+        "sheet": "BETTY-USB",
+        "paper": "A4",
+        "parts": 4,
+        "pins": 43,
+        "frames": 4,
+        "frameFill": 0.65,
+        "portrait": false,
+        "reviewFit": {
+          "viewportPx": [
+            1920,
+            1080
+          ],
+          "nominalLabelPx": 6.53,
+          "targetLabelPx": 6,
+          "meetsTarget": true,
+          "zoomForTarget": 1
+        }
+      }
+    ],
+    "paperLimit": "A3",
+    "wholePageView": {
+      "viewportPx": [
+        1920,
+        1080
+      ],
+      "nominalLabelPx": 6.53,
+      "targetLabelPx": 6,
+      "meetsTarget": true,
+      "zoomForTarget": 1
+    },
+    "physicalParts": 4,
+    "physicalPins": 43,
+    "signalCount": 7,
+    "sheetSignals": [],
+    "fallbackSignals": [],
+    "partialSignals": [],
+    "isolatedSignals": [],
+    "detachedSupport": [],
+    "splitInputFilters": [],
+    "guideOnlyInViewer": [],
+    "untracedMemory": [],
+    "preferredPairs": 0,
+    "splitPairs": [],
+    "wireCrossings": 4,
+    "drawnWireMm": 961.39,
+    "printedConflicts": 0
+  },
+  "planning": {
+    "rationale": "One A4 sheet holds 4 parts. With an A3 limit, a 1.27 mm label is about 6.53 px at the smallest whole-page view on a 1920 x 1080 display. The selected drawing has 0 label fallbacks, 0 print conflicts and 4 wire crossings.",
+    "selected": "flat",
+    "alternatives": [
+      {
+        "choice": "flat",
+        "groups": [
+          [
+            "RV1",
+            "J3",
+            "J1",
+            "J2"
+          ]
+        ],
+        "proposal": 0,
+        "readability": {
+          "circuitPages": [
+            {
+              "sheet": "BETTY-USB",
+              "paper": "A4",
+              "parts": 4,
+              "pins": 43,
+              "frames": 4,
+              "frameFill": 0.65,
+              "portrait": false,
+              "reviewFit": {
+                "viewportPx": [
+                  1920,
+                  1080
+                ],
+                "nominalLabelPx": 6.53,
+                "targetLabelPx": 6,
+                "meetsTarget": true,
+                "zoomForTarget": 1
+              }
+            }
+          ],
+          "paperLimit": "A3",
+          "wholePageView": {
+            "viewportPx": [
+              1920,
+              1080
+            ],
+            "nominalLabelPx": 6.53,
+            "targetLabelPx": 6,
+            "meetsTarget": true,
+            "zoomForTarget": 1
+          },
+          "physicalParts": 4,
+          "physicalPins": 43,
+          "signalCount": 7,
+          "sheetSignals": [],
+          "fallbackSignals": [],
+          "partialSignals": [],
+          "isolatedSignals": [],
+          "detachedSupport": [],
+          "splitInputFilters": [],
+          "guideOnlyInViewer": [],
+          "untracedMemory": [],
+          "preferredPairs": 0,
+          "splitPairs": [],
+          "wireCrossings": 4,
+          "drawnWireMm": 961.39,
+          "printedConflicts": 0
+        },
+        "costs": {
+          "printedOverlaps": 0,
+          "screenFit": 0,
+          "detachedSupport": 0,
+          "splitInputFilters": 0,
+          "guideOnlyInViewer": 0,
+          "untracedMemory": 0,
+          "sparseSheets": 0,
+          "smallSplit": 0,
+          "additionalPages": 0,
+          "hierarchicalSignals": 0.0,
+          "incompleteWiring": 0,
+          "namedFallbacks": 0.0,
+          "isolatedSignals": 0.0,
+          "paperSize": 0,
+          "splitGroups": 0.0,
+          "wireCrossings": 19,
+          "largeUnits": 0.0,
+          "extraUnits": 0.0,
+          "blockArea": 0.87
+        },
+        "total": 19.87,
+        "pages": [
+          "A4"
+        ],
+        "plots": [
+          "svg/BETTY-USB.svg"
+        ]
+      },
+      {
+        "choice": "flat with alternate unit policy",
+        "groups": [
+          [
+            "RV1",
+            "J3",
+            "J1",
+            "J2"
+          ]
+        ],
+        "proposal": 1,
+        "readability": {
+          "circuitPages": [
+            {
+              "sheet": "BETTY-USB",
+              "paper": "A4",
+              "parts": 4,
+              "pins": 43,
+              "frames": 4,
+              "frameFill": 0.65,
+              "portrait": false,
+              "reviewFit": {
+                "viewportPx": [
+                  1920,
+                  1080
+                ],
+                "nominalLabelPx": 6.53,
+                "targetLabelPx": 6,
+                "meetsTarget": true,
+                "zoomForTarget": 1
+              }
+            }
+          ],
+          "paperLimit": "A3",
+          "wholePageView": {
+            "viewportPx": [
+              1920,
+              1080
+            ],
+            "nominalLabelPx": 6.53,
+            "targetLabelPx": 6,
+            "meetsTarget": true,
+            "zoomForTarget": 1
+          },
+          "physicalParts": 4,
+          "physicalPins": 43,
+          "signalCount": 7,
+          "sheetSignals": [],
+          "fallbackSignals": [],
+          "partialSignals": [],
+          "isolatedSignals": [],
+          "detachedSupport": [],
+          "splitInputFilters": [],
+          "guideOnlyInViewer": [],
+          "untracedMemory": [],
+          "preferredPairs": 0,
+          "splitPairs": [],
+          "wireCrossings": 4,
+          "drawnWireMm": 961.39,
+          "printedConflicts": 0
+        },
+        "costs": {
+          "printedOverlaps": 0,
+          "screenFit": 0,
+          "detachedSupport": 0,
+          "splitInputFilters": 0,
+          "guideOnlyInViewer": 0,
+          "untracedMemory": 0,
+          "sparseSheets": 0,
+          "smallSplit": 0,
+          "additionalPages": 0,
+          "hierarchicalSignals": 0.0,
+          "incompleteWiring": 0,
+          "namedFallbacks": 0.0,
+          "isolatedSignals": 0.0,
+          "paperSize": 0,
+          "splitGroups": 0.0,
+          "wireCrossings": 19,
+          "largeUnits": 0.0,
+          "extraUnits": 0.0,
+          "blockArea": 0.87
+        },
+        "total": 19.87,
+        "pages": [
+          "A4"
+        ]
+      }
+    ],
+    "pruned": [
+      {
+        "choice": "2 sections",
+        "groups": [
+          [
+            "RV1",
+            "J3"
+          ],
+          [
+            "J1",
+            "J2"
+          ]
+        ],
+        "minimumCost": 38.0,
+        "minimumTerms": {
+          "smallSplit": 18,
+          "additionalPages": 12,
+          "hierarchicalSignals": 0.0,
+          "sparseSheets": 8.0
+        },
+        "crossingSignals": [],
+        "comparedTo": "flat",
+        "measuredCost": 19.87,
+        "reason": "Even perfect routing and full sheet use cannot improve the measured score."
+      },
+      {
+        "choice": "4 sections",
+        "groups": [
+          [
+            "RV1"
+          ],
+          [
+            "J3"
+          ],
+          [
+            "J1"
+          ],
+          [
+            "J2"
+          ]
+        ],
+        "minimumCost": 70.0,
+        "minimumTerms": {
+          "smallSplit": 18,
+          "additionalPages": 24,
+          "hierarchicalSignals": 12.0,
+          "sparseSheets": 16.0
+        },
+        "crossingSignals": [
+          "CC1",
+          "CC2",
+          "LEVEL_LOW",
+          "LEVEL_REF",
+          "LEVEL_WIPER",
+          "USB_DM",
+          "USB_DP"
+        ],
+        "comparedTo": "flat",
+        "measuredCost": 19.87,
+        "reason": "Even perfect routing and full sheet use cannot improve the measured score."
+      }
+    ],
+    "continuedGroups": [],
+    "proposed": 4
+  },
+  "placement": {
+    "scope": "Schematic grouping suggestions. Placement coordinates, copper and physical clearances remain open.",
+    "bypassReview": [],
+    "groups": [
+      {
+        "id": "493d650d8d15",
+        "name": "USB 2.0 device",
+        "blocks": [
+          "J1"
+        ],
+        "anchors": [
+          "J1"
+        ],
+        "references": [
+          "J1"
+        ],
+        "circuitSheets": [
+          "BETTY-USB"
+        ],
+        "interfaces": {
+          "CC1": [
+            "J2"
+          ],
+          "CC2": [
+            "J2"
+          ],
+          "USB_DM": [
+            "J2"
+          ],
+          "USB_DP": [
+            "J2"
+          ]
+        },
+        "pcbNotes": [
+          {
+            "kind": "pcb",
+            "text": "J1  /  Socket axis Y 25.18 mm. Confirm panel cut and shell anchors.  /  see C1 mechanical schedule",
+            "references": [
+              "J1"
+            ],
+            "evidence": {
+              "kind": "pcb",
+              "ref": "J1",
+              "text": "Socket axis Y 25.18 mm. Confirm panel cut and shell anchors.",
+              "source": "C1 mechanical schedule",
+              "missing": [],
+              "status": "specified"
+            },
+            "printed": true
+          }
+        ],
+        "pinNetworks": [],
+        "source": "schematic"
+      },
+      {
+        "id": "454763061e4b",
+        "name": "W08 / 10 contacts",
+        "blocks": [
+          "J2"
+        ],
+        "anchors": [
+          "J2"
+        ],
+        "references": [
+          "J2"
+        ],
+        "circuitSheets": [
+          "BETTY-USB"
+        ],
+        "interfaces": {
+          "CC1": [
+            "J1"
+          ],
+          "CC2": [
+            "J1"
+          ],
+          "USB_DM": [
+            "J1"
+          ],
+          "USB_DP": [
+            "J1"
+          ]
+        },
+        "pcbNotes": [
+          {
+            "kind": "pcb",
+            "text": "J2  /  W08  Side entry. Guide the tail below MAIN.  /  see C1 mechanical schedule",
+            "references": [
+              "J2"
+            ],
+            "evidence": {
+              "kind": "pcb",
+              "ref": "J2",
+              "text": "W08  Side entry. Guide the tail below MAIN.",
+              "source": "C1 mechanical schedule",
+              "missing": [],
+              "status": "specified"
+            },
+            "printed": false
+          }
+        ],
+        "pinNetworks": [],
+        "source": "schematic"
+      },
+      {
+        "id": "804f4f163b25",
+        "name": "W04 / 3 contacts",
+        "blocks": [
+          "J3"
+        ],
+        "anchors": [
+          "J3"
+        ],
+        "references": [
+          "J3"
+        ],
+        "circuitSheets": [
+          "BETTY-USB"
+        ],
+        "interfaces": {
+          "LEVEL_LOW": [
+            "RV1"
+          ],
+          "LEVEL_REF": [
+            "RV1"
+          ],
+          "LEVEL_WIPER": [
+            "RV1"
+          ]
+        },
+        "pcbNotes": [
+          {
+            "kind": "pcb",
+            "text": "J3  /  W04  Underside. Dress against the right wall.  /  see C1 mechanical schedule",
+            "references": [
+              "J3"
+            ],
+            "evidence": {
+              "kind": "pcb",
+              "ref": "J3",
+              "text": "W04  Underside. Dress against the right wall.",
+              "source": "C1 mechanical schedule",
+              "missing": [],
+              "status": "specified"
+            },
+            "printed": false
+          }
+        ],
+        "pinNetworks": [],
+        "source": "schematic"
+      },
+      {
+        "id": "3b920b67ceca",
+        "name": "10k linear / LEVEL",
+        "blocks": [
+          "RV1"
+        ],
+        "anchors": [
+          "RV1"
+        ],
+        "references": [
+          "RV1"
+        ],
+        "circuitSheets": [
+          "BETTY-USB"
+        ],
+        "interfaces": {
+          "LEVEL_LOW": [
+            "J3"
+          ],
+          "LEVEL_REF": [
+            "J3"
+          ],
+          "LEVEL_WIPER": [
+            "J3"
+          ]
+        },
+        "pcbNotes": [
+          {
+            "kind": "pcb",
+            "text": "RV1  /  Underside. Confirm shaft, clockwise travel and supporting bracket.  /  see C1 mechanical schedule",
+            "references": [
+              "RV1"
+            ],
+            "evidence": {
+              "kind": "pcb",
+              "ref": "RV1",
+              "text": "Underside. Confirm shaft, clockwise travel and supporting bracket.",
+              "source": "C1 mechanical schedule",
+              "missing": [],
+              "status": "specified"
+            },
+            "printed": true
+          }
+        ],
+        "pinNetworks": [],
+        "source": "schematic"
+      }
+    ],
+    "referenceGroup": {
+      "J1": "493d650d8d15",
+      "J2": "454763061e4b",
+      "J3": "804f4f163b25",
+      "RV1": "3b920b67ceca"
+    },
+    "moduleUnits": [],
+    "parallelInterfaces": [],
+    "matchingInventories": [],
+    "pageDecision": "One A4 sheet holds 4 parts. With an A3 limit, a 1.27 mm label is about 6.53 px at the smallest whole-page view on a 1920 x 1080 display. The selected drawing has 0 label fallbacks, 0 print conflicts and 4 wire crossings."
+  },
+  "cache": {
+    "reused": 5,
+    "withinBuild": 3,
+    "stored": 0,
+    "invalid": 0
+  },
+  "signalPaths": [
+    {
+      "net": "/CC1",
+      "pins": {
+        "J1.A5": "CC1_A5",
+        "J2.5": "Pin_5_5"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 6,
+          "pins": [
+            "J1.A5",
+            "J2.5"
+          ],
+          "segments": 11
+        }
+      ],
+      "unlocated": [],
+      "path": "continuous wire"
+    },
+    {
+      "net": "/CC2",
+      "pins": {
+        "J1.B5": "CC2_B5",
+        "J2.6": "Pin_6_6"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 7,
+          "pins": [
+            "J1.B5",
+            "J2.6"
+          ],
+          "segments": 9
+        }
+      ],
+      "unlocated": [],
+      "path": "continuous wire"
+    },
+    {
+      "net": "/LEVEL_LOW",
+      "pins": {
+        "J3.1": "Pin_1_1",
+        "RV1.1": "1_1"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 0,
+          "pins": [
+            "J3.1",
+            "RV1.1"
+          ],
+          "segments": 7
+        }
+      ],
+      "unlocated": [],
+      "path": "continuous wire"
+    },
+    {
+      "net": "/LEVEL_REF",
+      "pins": {
+        "J3.3": "Pin_3_3",
+        "RV1.3": "3_3"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 2,
+          "pins": [
+            "J3.3",
+            "RV1.3"
+          ],
+          "segments": 7
+        }
+      ],
+      "unlocated": [],
+      "path": "continuous wire"
+    },
+    {
+      "net": "/LEVEL_WIPER",
+      "pins": {
+        "J3.2": "Pin_2_2",
+        "RV1.2": "2_2"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 1,
+          "pins": [
+            "J3.2",
+            "RV1.2"
+          ],
+          "segments": 5
+        }
+      ],
+      "unlocated": [],
+      "path": "continuous wire"
+    },
+    {
+      "net": "/USB_DM",
+      "pins": {
+        "J1.A7": "D-_A7",
+        "J1.B7": "D-_B7",
+        "J2.2": "Pin_2_2"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 8,
+          "pins": [
+            "J1.A7",
+            "J1.B7",
+            "J2.2"
+          ],
+          "segments": 13
+        }
+      ],
+      "unlocated": [],
+      "path": "continuous wire"
+    },
+    {
+      "net": "/USB_DP",
+      "pins": {
+        "J1.A6": "D+_A6",
+        "J1.B6": "D+_B6",
+        "J2.3": "Pin_3_3"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 9,
+          "pins": [
+            "J1.A6",
+            "J1.B6",
+            "J2.3"
+          ],
+          "segments": 15
+        }
+      ],
+      "unlocated": [],
+      "path": "continuous wire"
+    },
+    {
+      "net": "CHASSIS",
+      "pins": {
+        "J1.SH": "SHIELD_SH",
+        "J2.10": "Pin_10_10"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 4,
+          "pins": [
+            "J1.SH"
+          ],
+          "segments": 1,
+          "power": [
+            "CHASSIS"
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 15,
+          "pins": [
+            "J2.10"
+          ],
+          "segments": 4,
+          "power": [
+            "CHASSIS"
+          ]
+        }
+      ],
+      "unlocated": [],
+      "path": "supply symbols"
+    },
+    {
+      "net": "GND",
+      "pins": {
+        "J1.A1": "GND_A1",
+        "J1.A12": "GND_A12",
+        "J1.B1": "GND_B1",
+        "J1.B12": "GND_B12",
+        "J2.1": "Pin_1_1",
+        "J2.4": "Pin_4_4",
+        "J2.7": "Pin_7_7"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 3,
+          "pins": [
+            "J1.A1",
+            "J1.A12",
+            "J1.B1",
+            "J1.B12"
+          ],
+          "segments": 1,
+          "power": [
+            "GND"
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 10,
+          "pins": [
+            "J2.1"
+          ],
+          "segments": 4,
+          "power": [
+            "GND"
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 11,
+          "pins": [
+            "J2.4"
+          ],
+          "segments": 4,
+          "power": [
+            "GND"
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 12,
+          "pins": [
+            "J2.7"
+          ],
+          "segments": 4,
+          "power": [
+            "GND"
+          ]
+        }
+      ],
+      "unlocated": [],
+      "path": "supply symbols"
+    },
+    {
+      "net": "VBUS",
+      "pins": {
+        "J1.A4": "VBUS_A4",
+        "J1.A9": "VBUS_A9",
+        "J1.B4": "VBUS_B4",
+        "J1.B9": "VBUS_B9",
+        "J2.8": "Pin_8_8",
+        "J2.9": "Pin_9_9"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 5,
+          "pins": [
+            "J1.A4",
+            "J1.A9",
+            "J1.B4",
+            "J1.B9"
+          ],
+          "segments": 4,
+          "power": [
+            "VBUS"
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 13,
+          "pins": [
+            "J2.8"
+          ],
+          "segments": 4,
+          "power": [
+            "VBUS"
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 14,
+          "pins": [
+            "J2.9"
+          ],
+          "segments": 4,
+          "power": [
+            "VBUS"
+          ]
+        }
+      ],
+      "unlocated": [],
+      "path": "supply symbols"
+    },
+    {
+      "net": "unconnected-(J1-RX1+-PadB11)",
+      "pins": {
+        "J1.B11": "RX1+_B11"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 26,
+          "pins": [
+            "J1.B11"
+          ],
+          "segments": 0,
+          "noConnect": true
+        }
+      ],
+      "unlocated": [],
+      "path": "no connect"
+    },
+    {
+      "net": "unconnected-(J1-RX1--PadB10)",
+      "pins": {
+        "J1.B10": "RX1-_B10"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 25,
+          "pins": [
+            "J1.B10"
+          ],
+          "segments": 0,
+          "noConnect": true
+        }
+      ],
+      "unlocated": [],
+      "path": "no connect"
+    },
+    {
+      "net": "unconnected-(J1-RX2+-PadA11)",
+      "pins": {
+        "J1.A11": "RX2+_A11"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 21,
+          "pins": [
+            "J1.A11"
+          ],
+          "segments": 0,
+          "noConnect": true
+        }
+      ],
+      "unlocated": [],
+      "path": "no connect"
+    },
+    {
+      "net": "unconnected-(J1-RX2--PadA10)",
+      "pins": {
+        "J1.A10": "RX2-_A10"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 20,
+          "pins": [
+            "J1.A10"
+          ],
+          "segments": 0,
+          "noConnect": true
+        }
+      ],
+      "unlocated": [],
+      "path": "no connect"
+    },
+    {
+      "net": "unconnected-(J1-SBU1-PadA8)",
+      "pins": {
+        "J1.A8": "SBU1_A8"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 19,
+          "pins": [
+            "J1.A8"
+          ],
+          "segments": 0,
+          "noConnect": true
+        }
+      ],
+      "unlocated": [],
+      "path": "no connect"
+    },
+    {
+      "net": "unconnected-(J1-SBU2-PadB8)",
+      "pins": {
+        "J1.B8": "SBU2_B8"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 24,
+          "pins": [
+            "J1.B8"
+          ],
+          "segments": 0,
+          "noConnect": true
+        }
+      ],
+      "unlocated": [],
+      "path": "no connect"
+    },
+    {
+      "net": "unconnected-(J1-TX1+-PadA2)",
+      "pins": {
+        "J1.A2": "TX1+_A2"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 17,
+          "pins": [
+            "J1.A2"
+          ],
+          "segments": 0,
+          "noConnect": true
+        }
+      ],
+      "unlocated": [],
+      "path": "no connect"
+    },
+    {
+      "net": "unconnected-(J1-TX1--PadA3)",
+      "pins": {
+        "J1.A3": "TX1-_A3"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 18,
+          "pins": [
+            "J1.A3"
+          ],
+          "segments": 0,
+          "noConnect": true
+        }
+      ],
+      "unlocated": [],
+      "path": "no connect"
+    },
+    {
+      "net": "unconnected-(J1-TX2+-PadB2)",
+      "pins": {
+        "J1.B2": "TX2+_B2"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 22,
+          "pins": [
+            "J1.B2"
+          ],
+          "segments": 0,
+          "noConnect": true
+        }
+      ],
+      "unlocated": [],
+      "path": "no connect"
+    },
+    {
+      "net": "unconnected-(J1-TX2--PadB3)",
+      "pins": {
+        "J1.B3": "TX2-_B3"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 23,
+          "pins": [
+            "J1.B3"
+          ],
+          "segments": 0,
+          "noConnect": true
+        }
+      ],
+      "unlocated": [],
+      "path": "no connect"
+    },
+    {
+      "net": "unconnected-(J2-MountPin-PadMP)",
+      "pins": {
+        "J2.MP": "MountPin_MP"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 27,
+          "pins": [
+            "J2.MP"
+          ],
+          "segments": 0,
+          "noConnect": true
+        }
+      ],
+      "unlocated": [],
+      "path": "no connect"
+    },
+    {
+      "net": "unconnected-(RV1-Mount-PadMP)",
+      "pins": {
+        "RV1.MP": "Mount_MP"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 16,
+          "pins": [
+            "RV1.MP"
+          ],
+          "segments": 0,
+          "noConnect": true
+        }
+      ],
+      "unlocated": [],
+      "path": "no connect"
+    }
+  ],
+  "libraries": {
+    "symbols": {
+      "SCStudio_Power": 2,
+      "Studio": 1,
+      "Studio_Connector": 3
+    },
+    "conflictingLibraries": [],
+    "headers": [
+      {
+        "sheet": "BETTY-USB.kicad_sch",
+        "reference": "J3",
+        "library": "Studio_Connector:Conn_01x03_943ed62d1b6b7dee",
+        "family": "Connector_Generic:Conn_01x03",
+        "signature": "d7d46dad8d93abb7077effd17b72bd3663c34c1b053c001f872c4b2dc1437a9d",
+        "verified": true,
+        "expected": "d7d46dad8d93abb7077effd17b72bd3663c34c1b053c001f872c4b2dc1437a9d"
+      }
+    ]
+  },
+  "nativeRuns": {
+    "starts": 2,
+    "jobs": {
+      "netlist": 2,
+      "svg": 2
+    },
+    "seconds": 1.6804,
+    "fallbacks": []
+  },
+  "drawingSHA256": {
+    "BETTY-USB.kicad_sch": "fc35e84565ff5a05c40378d41aa4d15f8bbeda4c03e1cad1b0e0a03fc8caacec",
+    "BETTY-USB.kicad_pro": "7468754e5016e3d0212dcac71bf49707ca0bcc18c452d6d14531d72cb12ef1d4"
+  },
+  "plots": [
+    "svg/BETTY-USB.svg"
+  ]
+}

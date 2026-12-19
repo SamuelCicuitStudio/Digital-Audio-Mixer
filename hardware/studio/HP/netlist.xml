@@ -1,0 +1,152 @@
+<?xml version='1.0' encoding='utf-8'?>
+<export version="E">
+  <design>
+    <source>D:\Freelancer\PersonalProject\Digital-Audio-Mixer\hardware\studio\HP\BETTY-HP.kicad_sch</source>
+    <date>2026-12-19T01:13:54</date>
+    <tool>Eeschema 10.0.8</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>Headphone outlet</title>
+        <company />
+        <rev>C1</rev>
+        <date />
+        <source>BETTY-HP.kicad_sch</source>
+        <comment number="1" value="" />
+        <comment number="2" value="" />
+        <comment number="3" value="" />
+        <comment number="4" value="" />
+        <comment number="5" value="" />
+        <comment number="6" value="" />
+        <comment number="7" value="" />
+        <comment number="8" value="" />
+        <comment number="9" value="" />
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="J1">
+      <value>NRJ6HF</value>
+      <footprint>Connector_Audio:Jack_6.35mm_Neutrik_NRJ6HF_Horizontal</footprint>
+      <datasheet>https://www.neutrik.com/en/product/nrj6hf</datasheet>
+      <description>Slim Jacks, 6.35mm (1/4in) stereo jack, switched, fully threaded nose</description>
+      <fields>
+        <field name="Manufacturer">Neutrik</field>
+        <field name="MPN">NRJ6HF</field>
+        <field name="Footprint">Connector_Audio:Jack_6.35mm_Neutrik_NRJ6HF_Horizontal</field>
+        <field name="Datasheet">https://www.neutrik.com/en/product/nrj6hf</field>
+        <field name="Description">Slim Jacks, 6.35mm (1/4in) stereo jack, switched, fully threaded nose</field>
+      </fields>
+      <libsource lib="Studio_Connector" part="NRJ6HF_01c3bfda218a" description="Audio Jack, 3 Poles (Stereo / TRS), Switched Poles (Normalling)" />
+      <property name="Manufacturer" value="Neutrik" />
+      <property name="MPN" value="NRJ6HF" />
+      <property name="Sheetname" value="BETTY-HP" />
+      <property name="Sheetfile" value="BETTY-HP.kicad_sch" />
+      <property name="ki_keywords" value="audio jack receptacle stereo headphones connector" />
+      <property name="ki_fp_filters" value="Jack*" />
+      <sheetpath names="/" tstamps="/" />
+      <tstamps>4a0bc47e-a4e5-5842-9b50-728de337a4b6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="S" />
+            <pin num="SN" />
+            <pin num="R" />
+            <pin num="RN" />
+            <pin num="T" />
+            <pin num="TN" />
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J2">
+      <value>S3B-PH-K-S</value>
+      <footprint>Connector_JST:JST_PH_S3B-PH-K_1x03_P2.00mm_Horizontal</footprint>
+      <datasheet>https://www.jst-mfg.com/product/pdf/eng/ePH.pdf</datasheet>
+      <description>Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <fields>
+        <field name="Manufacturer">JST</field>
+        <field name="MPN">S3B-PH-K-S</field>
+        <field name="Footprint">Connector_JST:JST_PH_S3B-PH-K_1x03_P2.00mm_Horizontal</field>
+        <field name="Datasheet">https://www.jst-mfg.com/product/pdf/eng/ePH.pdf</field>
+        <field name="Description">Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <libsource lib="Studio_Connector" part="Conn_01x03_943ed62d1b6b7dee" description="" />
+      <property name="Manufacturer" value="JST" />
+      <property name="MPN" value="S3B-PH-K-S" />
+      <property name="Sheetname" value="BETTY-HP" />
+      <property name="Sheetfile" value="BETTY-HP.kicad_sch" />
+      <sheetpath names="/" tstamps="/" />
+      <tstamps>e47c2801-b04f-546e-ad38-f98ef05d25dc</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1" />
+            <pin num="2" />
+            <pin num="3" />
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Studio_Connector" part="Conn_01x03_943ed62d1b6b7dee">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x03</field>
+        <field name="Footprint" />
+        <field name="Datasheet" />
+        <field name="Description" />
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive" />
+        <pin num="2" name="Pin_2" type="passive" />
+        <pin num="3" name="Pin_3" type="passive" />
+      </pins>
+    </libpart>
+    <libpart lib="Studio_Connector" part="NRJ6HF_01c3bfda218a">
+      <description>Audio Jack, 3 Poles (Stereo / TRS), Switched Poles (Normalling)</description>
+      <footprints>
+        <fp>Jack*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">AudioJack3_Switch</field>
+        <field name="Footprint" />
+        <field name="Datasheet" />
+        <field name="Description">Audio Jack, 3 Poles (Stereo / TRS), Switched Poles (Normalling)</field>
+      </fields>
+      <pins>
+        <pin num="R" name="" type="passive" />
+        <pin num="RN" name="" type="passive" />
+        <pin num="S" name="" type="passive" />
+        <pin num="SN" name="" type="passive" />
+        <pin num="T" name="" type="passive" />
+        <pin num="TN" name="" type="passive" />
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries />
+  <nets>
+    <net code="1" name="/HP_L" class="Default">
+      <node ref="J1" pin="T" pintype="passive" />
+      <node ref="J2" pin="1" pinfunction="Pin_1_1" pintype="passive" />
+    </net>
+    <net code="2" name="/HP_R" class="Default">
+      <node ref="J1" pin="R" pintype="passive" />
+      <node ref="J2" pin="3" pinfunction="Pin_3_3" pintype="passive" />
+    </net>
+    <net code="3" name="/HP_RETURN" class="Default">
+      <node ref="J1" pin="S" pintype="passive" />
+      <node ref="J2" pin="2" pinfunction="Pin_2_2" pintype="passive" />
+    </net>
+    <net code="4" name="unconnected-(J1-PadRN)" class="Default">
+      <node ref="J1" pin="RN" pintype="passive+no_connect" />
+    </net>
+    <net code="5" name="unconnected-(J1-PadSN)" class="Default">
+      <node ref="J1" pin="SN" pintype="passive+no_connect" />
+    </net>
+    <net code="6" name="unconnected-(J1-PadTN)" class="Default">
+      <node ref="J1" pin="TN" pintype="passive+no_connect" />
+    </net>
+  </nets>
+</export>

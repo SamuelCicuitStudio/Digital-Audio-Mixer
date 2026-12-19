@@ -1,4 +1,12 @@
-# Start the BETTY board schematics
+# BETTY schematic handoff
+
+**[Open the six C1 schematics](../../hardware/studio/index.html)** · [Board and cable guide](../../hardware/README.md) · [C1 mechanical model](../../mechanical/board-fit.html) · [Electrical review register](../../hardware/REVIEW.md)
+
+Follow [the C1 mechanical schedule](../../mechanical/BOARD-FIT.md) for connector positions, orientation and retention. The [TraceForge harness](../../hardware/studio/harness.csv) identifies both physical pads for each of the 105 inter-board conductors. TOP and BOT carry the raw socket contacts. MAIN owns all analog switching, the gain stages, conversion, processing and both rear links. USB shares its board with LEVEL. HP and NET have separate carrier boards. The proposed DC inlet and direct antenna lead terminate at chassis assemblies.
+
+The current [physical FPGA map](../../fpga/contracts/physical-pins.csv) holds E22 in reserve. The C1 clock proposal uses external frame division. Hardware timing, protection, parts, fit and assembly remain open. The previous B2 schematic tree is retired. The notes below describe historical alternatives and do not set C1 connector numbers or board boundaries.
+
+## Historical revision A
 
 **18 December 2026 · Board proposal A · Ready for schematic drafts and shape studies.** Start in `electronics/sheets/BettyJLEVEL.kicad_sch` and `electronics/outlines/Volume_carrier.kicad_pcb`. These are independent reference files. The first shows the three wires between Main and the level control. The second gives the available board area. Create the actual part symbols, footprints and mounting details in a working copy before synchronising schematic and PCB.
 

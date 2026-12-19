@@ -1,0 +1,1065 @@
+{
+  "name": "BETTY-TOP",
+  "revision": "C1",
+  "title": "FLEX 01-06 and MAIN L",
+  "annotations": [
+    {
+      "kind": "pcb",
+      "ref": "J8",
+      "text": "W01  Flip lock. Pre-fit the row end. Check actuator travel and tail side.",
+      "source": "C1 mechanical schedule"
+    }
+  ],
+  "policy": {
+    "together": [
+      [
+        "J1",
+        "J2",
+        "J3"
+      ],
+      [
+        "J4",
+        "J5",
+        "J6",
+        "J7"
+      ]
+    ]
+  },
+  "blocks": [
+    {
+      "id": "J1",
+      "title": "F01",
+      "renderer": "device",
+      "model": {
+        "devices": [
+          {
+            "reference": "J1",
+            "part": "NCJ6FA-H",
+            "pins": [
+              {
+                "number": "1",
+                "name": "1",
+                "net": "CHASSIS",
+                "type": "passive",
+                "side": "auto"
+              },
+              {
+                "number": "2",
+                "name": "2",
+                "net": "F01_XLR_P",
+                "type": "passive",
+                "side": "right"
+              },
+              {
+                "number": "3",
+                "name": "3",
+                "net": "F01_XLR_N",
+                "type": "passive",
+                "side": "auto"
+              },
+              {
+                "number": "G",
+                "name": "G",
+                "net": "CHASSIS",
+                "type": "power_out",
+                "side": "auto"
+              },
+              {
+                "number": "R",
+                "name": "R",
+                "net": "F01_TRS_N",
+                "type": "passive",
+                "side": "right"
+              },
+              {
+                "number": "S",
+                "name": "S",
+                "net": "GND",
+                "type": "passive",
+                "side": "right"
+              },
+              {
+                "number": "T",
+                "name": "T",
+                "net": "F01_TRS_P",
+                "type": "passive",
+                "side": "right"
+              }
+            ],
+            "symbol": "Connector_Audio:NCJ6FA-H",
+            "footprint": "Connector_Audio:Jack_XLR-6.35mm_Neutrik_NCJ6FA-H_Horizontal",
+            "ic_fields": {
+              "Datasheet": "https://www.neutrik.com/en/product/ncj6fa-h",
+              "Description": "Combo A series, 3 pole XLR female receptacle with 6.35mm (1/4in) stereo jack, horizontal PCB mount",
+              "Manufacturer": "Neutrik",
+              "MPN": "NCJ6FA-H"
+            }
+          }
+        ],
+        "components": [],
+        "layout": {},
+        "power_nets": [],
+        "ground_nets": [
+          "CHASSIS",
+          "GND"
+        ],
+        "signal_nets": [
+          "F01_TRS_N",
+          "F01_TRS_P",
+          "F01_XLR_N",
+          "F01_XLR_P"
+        ]
+      }
+    },
+    {
+      "id": "J2",
+      "title": "F02",
+      "renderer": "device",
+      "model": {
+        "devices": [
+          {
+            "reference": "J2",
+            "part": "NCJ6FA-H",
+            "pins": [
+              {
+                "number": "1",
+                "name": "1",
+                "net": "CHASSIS",
+                "type": "passive",
+                "side": "auto"
+              },
+              {
+                "number": "2",
+                "name": "2",
+                "net": "F02_XLR_P",
+                "type": "passive",
+                "side": "right"
+              },
+              {
+                "number": "3",
+                "name": "3",
+                "net": "F02_XLR_N",
+                "type": "passive",
+                "side": "auto"
+              },
+              {
+                "number": "G",
+                "name": "G",
+                "net": "CHASSIS",
+                "type": "passive",
+                "side": "auto"
+              },
+              {
+                "number": "R",
+                "name": "R",
+                "net": "F02_TRS_N",
+                "type": "passive",
+                "side": "right"
+              },
+              {
+                "number": "S",
+                "name": "S",
+                "net": "GND",
+                "type": "passive",
+                "side": "right"
+              },
+              {
+                "number": "T",
+                "name": "T",
+                "net": "F02_TRS_P",
+                "type": "passive",
+                "side": "right"
+              }
+            ],
+            "symbol": "Connector_Audio:NCJ6FA-H",
+            "footprint": "Connector_Audio:Jack_XLR-6.35mm_Neutrik_NCJ6FA-H_Horizontal",
+            "ic_fields": {
+              "Datasheet": "https://www.neutrik.com/en/product/ncj6fa-h",
+              "Description": "Combo A series, 3 pole XLR female receptacle with 6.35mm (1/4in) stereo jack, horizontal PCB mount",
+              "Manufacturer": "Neutrik",
+              "MPN": "NCJ6FA-H"
+            }
+          }
+        ],
+        "components": [],
+        "layout": {},
+        "power_nets": [],
+        "ground_nets": [
+          "CHASSIS",
+          "GND"
+        ],
+        "signal_nets": [
+          "F02_TRS_N",
+          "F02_TRS_P",
+          "F02_XLR_N",
+          "F02_XLR_P"
+        ]
+      }
+    },
+    {
+      "id": "J3",
+      "title": "F03",
+      "renderer": "device",
+      "model": {
+        "devices": [
+          {
+            "reference": "J3",
+            "part": "NCJ6FA-H",
+            "pins": [
+              {
+                "number": "1",
+                "name": "1",
+                "net": "CHASSIS",
+                "type": "passive",
+                "side": "auto"
+              },
+              {
+                "number": "2",
+                "name": "2",
+                "net": "F03_XLR_P",
+                "type": "passive",
+                "side": "right"
+              },
+              {
+                "number": "3",
+                "name": "3",
+                "net": "F03_XLR_N",
+                "type": "passive",
+                "side": "auto"
+              },
+              {
+                "number": "G",
+                "name": "G",
+                "net": "CHASSIS",
+                "type": "passive",
+                "side": "auto"
+              },
+              {
+                "number": "R",
+                "name": "R",
+                "net": "F03_TRS_N",
+                "type": "passive",
+                "side": "right"
+              },
+              {
+                "number": "S",
+                "name": "S",
+                "net": "GND",
+                "type": "passive",
+                "side": "right"
+              },
+              {
+                "number": "T",
+                "name": "T",
+                "net": "F03_TRS_P",
+                "type": "passive",
+                "side": "right"
+              }
+            ],
+            "symbol": "Connector_Audio:NCJ6FA-H",
+            "footprint": "Connector_Audio:Jack_XLR-6.35mm_Neutrik_NCJ6FA-H_Horizontal",
+            "ic_fields": {
+              "Datasheet": "https://www.neutrik.com/en/product/ncj6fa-h",
+              "Description": "Combo A series, 3 pole XLR female receptacle with 6.35mm (1/4in) stereo jack, horizontal PCB mount",
+              "Manufacturer": "Neutrik",
+              "MPN": "NCJ6FA-H"
+            }
+          }
+        ],
+        "components": [],
+        "layout": {},
+        "power_nets": [],
+        "ground_nets": [
+          "CHASSIS",
+          "GND"
+        ],
+        "signal_nets": [
+          "F03_TRS_N",
+          "F03_TRS_P",
+          "F03_XLR_N",
+          "F03_XLR_P"
+        ]
+      }
+    },
+    {
+      "id": "J4",
+      "title": "F04",
+      "renderer": "device",
+      "model": {
+        "devices": [
+          {
+            "reference": "J4",
+            "part": "NCJ6FA-H",
+            "pins": [
+              {
+                "number": "1",
+                "name": "1",
+                "net": "CHASSIS",
+                "type": "passive",
+                "side": "auto"
+              },
+              {
+                "number": "2",
+                "name": "2",
+                "net": "F04_XLR_P",
+                "type": "passive",
+                "side": "right"
+              },
+              {
+                "number": "3",
+                "name": "3",
+                "net": "F04_XLR_N",
+                "type": "passive",
+                "side": "auto"
+              },
+              {
+                "number": "G",
+                "name": "G",
+                "net": "CHASSIS",
+                "type": "passive",
+                "side": "auto"
+              },
+              {
+                "number": "R",
+                "name": "R",
+                "net": "F04_TRS_N",
+                "type": "passive",
+                "side": "right"
+              },
+              {
+                "number": "S",
+                "name": "S",
+                "net": "GND",
+                "type": "passive",
+                "side": "right"
+              },
+              {
+                "number": "T",
+                "name": "T",
+                "net": "F04_TRS_P",
+                "type": "passive",
+                "side": "right"
+              }
+            ],
+            "symbol": "Connector_Audio:NCJ6FA-H",
+            "footprint": "Connector_Audio:Jack_XLR-6.35mm_Neutrik_NCJ6FA-H_Horizontal",
+            "ic_fields": {
+              "Datasheet": "https://www.neutrik.com/en/product/ncj6fa-h",
+              "Description": "Combo A series, 3 pole XLR female receptacle with 6.35mm (1/4in) stereo jack, horizontal PCB mount",
+              "Manufacturer": "Neutrik",
+              "MPN": "NCJ6FA-H"
+            }
+          }
+        ],
+        "components": [],
+        "layout": {},
+        "power_nets": [],
+        "ground_nets": [
+          "CHASSIS",
+          "GND"
+        ],
+        "signal_nets": [
+          "F04_TRS_N",
+          "F04_TRS_P",
+          "F04_XLR_N",
+          "F04_XLR_P"
+        ]
+      }
+    },
+    {
+      "id": "J5",
+      "title": "F05",
+      "renderer": "device",
+      "model": {
+        "devices": [
+          {
+            "reference": "J5",
+            "part": "NCJ6FA-H",
+            "pins": [
+              {
+                "number": "1",
+                "name": "1",
+                "net": "CHASSIS",
+                "type": "passive",
+                "side": "auto"
+              },
+              {
+                "number": "2",
+                "name": "2",
+                "net": "F05_XLR_P",
+                "type": "passive",
+                "side": "right"
+              },
+              {
+                "number": "3",
+                "name": "3",
+                "net": "F05_XLR_N",
+                "type": "passive",
+                "side": "auto"
+              },
+              {
+                "number": "G",
+                "name": "G",
+                "net": "CHASSIS",
+                "type": "passive",
+                "side": "auto"
+              },
+              {
+                "number": "R",
+                "name": "R",
+                "net": "F05_TRS_N",
+                "type": "passive",
+                "side": "right"
+              },
+              {
+                "number": "S",
+                "name": "S",
+                "net": "GND",
+                "type": "passive",
+                "side": "right"
+              },
+              {
+                "number": "T",
+                "name": "T",
+                "net": "F05_TRS_P",
+                "type": "passive",
+                "side": "right"
+              }
+            ],
+            "symbol": "Connector_Audio:NCJ6FA-H",
+            "footprint": "Connector_Audio:Jack_XLR-6.35mm_Neutrik_NCJ6FA-H_Horizontal",
+            "ic_fields": {
+              "Datasheet": "https://www.neutrik.com/en/product/ncj6fa-h",
+              "Description": "Combo A series, 3 pole XLR female receptacle with 6.35mm (1/4in) stereo jack, horizontal PCB mount",
+              "Manufacturer": "Neutrik",
+              "MPN": "NCJ6FA-H"
+            }
+          }
+        ],
+        "components": [],
+        "layout": {},
+        "power_nets": [],
+        "ground_nets": [
+          "CHASSIS",
+          "GND"
+        ],
+        "signal_nets": [
+          "F05_TRS_N",
+          "F05_TRS_P",
+          "F05_XLR_N",
+          "F05_XLR_P"
+        ]
+      }
+    },
+    {
+      "id": "J6",
+      "title": "F06",
+      "renderer": "device",
+      "model": {
+        "devices": [
+          {
+            "reference": "J6",
+            "part": "NCJ6FA-H",
+            "pins": [
+              {
+                "number": "1",
+                "name": "1",
+                "net": "CHASSIS",
+                "type": "passive",
+                "side": "auto"
+              },
+              {
+                "number": "2",
+                "name": "2",
+                "net": "F06_XLR_P",
+                "type": "passive",
+                "side": "right"
+              },
+              {
+                "number": "3",
+                "name": "3",
+                "net": "F06_XLR_N",
+                "type": "passive",
+                "side": "auto"
+              },
+              {
+                "number": "G",
+                "name": "G",
+                "net": "CHASSIS",
+                "type": "passive",
+                "side": "auto"
+              },
+              {
+                "number": "R",
+                "name": "R",
+                "net": "F06_TRS_N",
+                "type": "passive",
+                "side": "right"
+              },
+              {
+                "number": "S",
+                "name": "S",
+                "net": "GND",
+                "type": "passive",
+                "side": "right"
+              },
+              {
+                "number": "T",
+                "name": "T",
+                "net": "F06_TRS_P",
+                "type": "passive",
+                "side": "right"
+              }
+            ],
+            "symbol": "Connector_Audio:NCJ6FA-H",
+            "footprint": "Connector_Audio:Jack_XLR-6.35mm_Neutrik_NCJ6FA-H_Horizontal",
+            "ic_fields": {
+              "Datasheet": "https://www.neutrik.com/en/product/ncj6fa-h",
+              "Description": "Combo A series, 3 pole XLR female receptacle with 6.35mm (1/4in) stereo jack, horizontal PCB mount",
+              "Manufacturer": "Neutrik",
+              "MPN": "NCJ6FA-H"
+            }
+          }
+        ],
+        "components": [],
+        "layout": {},
+        "power_nets": [],
+        "ground_nets": [
+          "CHASSIS",
+          "GND"
+        ],
+        "signal_nets": [
+          "F06_TRS_N",
+          "F06_TRS_P",
+          "F06_XLR_N",
+          "F06_XLR_P"
+        ]
+      }
+    },
+    {
+      "id": "J7",
+      "title": "MAIN-L",
+      "renderer": "device",
+      "model": {
+        "devices": [
+          {
+            "reference": "J7",
+            "part": "NC3MAH",
+            "pins": [
+              {
+                "number": "1",
+                "name": "1",
+                "net": "CHASSIS",
+                "type": "passive",
+                "side": "auto"
+              },
+              {
+                "number": "2",
+                "name": "2",
+                "net": "MAIN_L_P",
+                "type": "passive",
+                "side": "right"
+              },
+              {
+                "number": "3",
+                "name": "3",
+                "net": "MAIN_L_N",
+                "type": "passive",
+                "side": "auto"
+              },
+              {
+                "number": "G",
+                "name": "G",
+                "net": "CHASSIS",
+                "type": "passive",
+                "side": "auto"
+              }
+            ],
+            "symbol": "Connector_Audio:NC3MAH",
+            "footprint": "Connector_Audio:Jack_XLR_Neutrik_NC3MAH_Horizontal",
+            "ic_fields": {
+              "Datasheet": "https://www.neutrik.com/en/product/nc3mah",
+              "Description": "A Series, 3 pole male XLR receptacle, grounding: separate ground contact to mating connector shell and front panel, horizontal PCB mount",
+              "Manufacturer": "Neutrik",
+              "MPN": "NC3MAH"
+            }
+          }
+        ],
+        "components": [],
+        "layout": {},
+        "power_nets": [],
+        "ground_nets": [
+          "CHASSIS"
+        ],
+        "signal_nets": [
+          "MAIN_L_N",
+          "MAIN_L_P"
+        ]
+      }
+    },
+    {
+      "id": "J8",
+      "title": "W01 / 40 contacts",
+      "renderer": "device",
+      "model": {
+        "devices": [
+          {
+            "reference": "J8",
+            "part": "FH12-40S-0.5SH(55)",
+            "pins": [
+              {
+                "number": "1",
+                "name": "Pin_1",
+                "net": "F01_XLR_P",
+                "type": "passive",
+                "side": "Right"
+              },
+              {
+                "number": "2",
+                "name": "Pin_2",
+                "net": "F01_XLR_N",
+                "type": "passive",
+                "side": "Right"
+              },
+              {
+                "number": "3",
+                "name": "Pin_3",
+                "net": "CHASSIS",
+                "type": "passive"
+              },
+              {
+                "number": "4",
+                "name": "Pin_4",
+                "net": "F01_TRS_P",
+                "type": "passive",
+                "side": "Right"
+              },
+              {
+                "number": "5",
+                "name": "Pin_5",
+                "net": "F01_TRS_N",
+                "type": "passive",
+                "side": "Right"
+              },
+              {
+                "number": "6",
+                "name": "Pin_6",
+                "net": "GND",
+                "type": "power_out"
+              },
+              {
+                "number": "7",
+                "name": "Pin_7",
+                "net": "F02_XLR_P",
+                "type": "passive",
+                "side": "Right"
+              },
+              {
+                "number": "8",
+                "name": "Pin_8",
+                "net": "F02_XLR_N",
+                "type": "passive",
+                "side": "Right"
+              },
+              {
+                "number": "9",
+                "name": "Pin_9",
+                "net": "CHASSIS",
+                "type": "passive"
+              },
+              {
+                "number": "10",
+                "name": "Pin_10",
+                "net": "F02_TRS_P",
+                "type": "passive",
+                "side": "Right"
+              },
+              {
+                "number": "11",
+                "name": "Pin_11",
+                "net": "F02_TRS_N",
+                "type": "passive",
+                "side": "Right"
+              },
+              {
+                "number": "12",
+                "name": "Pin_12",
+                "net": "GND",
+                "type": "passive"
+              },
+              {
+                "number": "13",
+                "name": "Pin_13",
+                "net": "F03_XLR_P",
+                "type": "passive",
+                "side": "Right"
+              },
+              {
+                "number": "14",
+                "name": "Pin_14",
+                "net": "F03_XLR_N",
+                "type": "passive",
+                "side": "Right"
+              },
+              {
+                "number": "15",
+                "name": "Pin_15",
+                "net": "CHASSIS",
+                "type": "passive"
+              },
+              {
+                "number": "16",
+                "name": "Pin_16",
+                "net": "F03_TRS_P",
+                "type": "passive",
+                "side": "Right"
+              },
+              {
+                "number": "17",
+                "name": "Pin_17",
+                "net": "F03_TRS_N",
+                "type": "passive",
+                "side": "Right"
+              },
+              {
+                "number": "18",
+                "name": "Pin_18",
+                "net": "GND",
+                "type": "passive"
+              },
+              {
+                "number": "19",
+                "name": "Pin_19",
+                "net": "F04_XLR_P",
+                "type": "passive",
+                "side": "Right"
+              },
+              {
+                "number": "20",
+                "name": "Pin_20",
+                "net": "F04_XLR_N",
+                "type": "passive",
+                "side": "Right"
+              },
+              {
+                "number": "21",
+                "name": "Pin_21",
+                "net": "CHASSIS",
+                "type": "passive"
+              },
+              {
+                "number": "22",
+                "name": "Pin_22",
+                "net": "F04_TRS_P",
+                "type": "passive",
+                "side": "Right"
+              },
+              {
+                "number": "23",
+                "name": "Pin_23",
+                "net": "F04_TRS_N",
+                "type": "passive",
+                "side": "Right"
+              },
+              {
+                "number": "24",
+                "name": "Pin_24",
+                "net": "GND",
+                "type": "passive"
+              },
+              {
+                "number": "25",
+                "name": "Pin_25",
+                "net": "F05_XLR_P",
+                "type": "passive",
+                "side": "Right"
+              },
+              {
+                "number": "26",
+                "name": "Pin_26",
+                "net": "F05_XLR_N",
+                "type": "passive",
+                "side": "Right"
+              },
+              {
+                "number": "27",
+                "name": "Pin_27",
+                "net": "CHASSIS",
+                "type": "passive"
+              },
+              {
+                "number": "28",
+                "name": "Pin_28",
+                "net": "F05_TRS_P",
+                "type": "passive",
+                "side": "Right"
+              },
+              {
+                "number": "29",
+                "name": "Pin_29",
+                "net": "F05_TRS_N",
+                "type": "passive",
+                "side": "Right"
+              },
+              {
+                "number": "30",
+                "name": "Pin_30",
+                "net": "GND",
+                "type": "passive"
+              },
+              {
+                "number": "31",
+                "name": "Pin_31",
+                "net": "F06_XLR_P",
+                "type": "passive",
+                "side": "Right"
+              },
+              {
+                "number": "32",
+                "name": "Pin_32",
+                "net": "F06_XLR_N",
+                "type": "passive",
+                "side": "Right"
+              },
+              {
+                "number": "33",
+                "name": "Pin_33",
+                "net": "CHASSIS",
+                "type": "passive"
+              },
+              {
+                "number": "34",
+                "name": "Pin_34",
+                "net": "F06_TRS_P",
+                "type": "passive",
+                "side": "Right"
+              },
+              {
+                "number": "35",
+                "name": "Pin_35",
+                "net": "F06_TRS_N",
+                "type": "passive",
+                "side": "Right"
+              },
+              {
+                "number": "36",
+                "name": "Pin_36",
+                "net": "GND",
+                "type": "passive"
+              },
+              {
+                "number": "37",
+                "name": "Pin_37",
+                "net": "MAIN_L_P",
+                "type": "passive",
+                "side": "Left"
+              },
+              {
+                "number": "38",
+                "name": "Pin_38",
+                "net": "MAIN_L_N",
+                "type": "passive",
+                "side": "Left"
+              },
+              {
+                "number": "39",
+                "name": "Pin_39",
+                "net": "CHASSIS",
+                "type": "passive"
+              },
+              {
+                "number": "40",
+                "name": "Pin_40",
+                "net": "GND",
+                "type": "passive"
+              },
+              {
+                "number": "MP",
+                "name": "MountPin",
+                "type": "passive",
+                "nc": true
+              }
+            ],
+            "symbol": "Connector_Generic_MountingPin:Conn_01x40_MountingPin",
+            "footprint": "Connector_FFC-FPC:Hirose_FH12-40S-0.5SH_1x40-1MP_P0.50mm_Horizontal",
+            "ic_fields": {
+              "Description": "Generic connectable mounting pin connector, single row, 01x40, script generated (kicad-library-utils/schlib/autogen/connector/)",
+              "Manufacturer": "Hirose",
+              "MPN": "FH12-40S-0.5SH(55)",
+              "Datasheet": "https://www.hirose.com/en/product/p/CL0586-0527-7-55"
+            }
+          }
+        ],
+        "components": [],
+        "layout": {},
+        "power_nets": [],
+        "ground_nets": [
+          "CHASSIS",
+          "GND"
+        ],
+        "signal_nets": [
+          "F01_TRS_N",
+          "F01_TRS_P",
+          "F01_XLR_N",
+          "F01_XLR_P",
+          "F02_TRS_N",
+          "F02_TRS_P",
+          "F02_XLR_N",
+          "F02_XLR_P",
+          "F03_TRS_N",
+          "F03_TRS_P",
+          "F03_XLR_N",
+          "F03_XLR_P",
+          "F04_TRS_N",
+          "F04_TRS_P",
+          "F04_XLR_N",
+          "F04_XLR_P",
+          "F05_TRS_N",
+          "F05_TRS_P",
+          "F05_XLR_N",
+          "F05_XLR_P",
+          "F06_TRS_N",
+          "F06_TRS_P",
+          "F06_XLR_N",
+          "F06_XLR_P",
+          "MAIN_L_N",
+          "MAIN_L_P"
+        ]
+      }
+    }
+  ],
+  "links": {
+    "F01_TRS_N": {
+      "J1": "passive",
+      "J8": "passive"
+    },
+    "F01_TRS_P": {
+      "J1": "passive",
+      "J8": "passive"
+    },
+    "F01_XLR_N": {
+      "J1": "passive",
+      "J8": "passive"
+    },
+    "F01_XLR_P": {
+      "J1": "passive",
+      "J8": "passive"
+    },
+    "F02_TRS_N": {
+      "J2": "passive",
+      "J8": "passive"
+    },
+    "F02_TRS_P": {
+      "J2": "passive",
+      "J8": "passive"
+    },
+    "F02_XLR_N": {
+      "J2": "passive",
+      "J8": "passive"
+    },
+    "F02_XLR_P": {
+      "J2": "passive",
+      "J8": "passive"
+    },
+    "F03_TRS_N": {
+      "J3": "passive",
+      "J8": "passive"
+    },
+    "F03_TRS_P": {
+      "J3": "passive",
+      "J8": "passive"
+    },
+    "F03_XLR_N": {
+      "J3": "passive",
+      "J8": "passive"
+    },
+    "F03_XLR_P": {
+      "J3": "passive",
+      "J8": "passive"
+    },
+    "F04_TRS_N": {
+      "J4": "passive",
+      "J8": "passive"
+    },
+    "F04_TRS_P": {
+      "J4": "passive",
+      "J8": "passive"
+    },
+    "F04_XLR_N": {
+      "J4": "passive",
+      "J8": "passive"
+    },
+    "F04_XLR_P": {
+      "J4": "passive",
+      "J8": "passive"
+    },
+    "F05_TRS_N": {
+      "J5": "passive",
+      "J8": "passive"
+    },
+    "F05_TRS_P": {
+      "J5": "passive",
+      "J8": "passive"
+    },
+    "F05_XLR_N": {
+      "J5": "passive",
+      "J8": "passive"
+    },
+    "F05_XLR_P": {
+      "J5": "passive",
+      "J8": "passive"
+    },
+    "F06_TRS_N": {
+      "J6": "passive",
+      "J8": "passive"
+    },
+    "F06_TRS_P": {
+      "J6": "passive",
+      "J8": "passive"
+    },
+    "F06_XLR_N": {
+      "J6": "passive",
+      "J8": "passive"
+    },
+    "F06_XLR_P": {
+      "J6": "passive",
+      "J8": "passive"
+    },
+    "MAIN_L_N": {
+      "J7": "passive",
+      "J8": "passive"
+    },
+    "MAIN_L_P": {
+      "J7": "passive",
+      "J8": "passive"
+    }
+  },
+  "sheets": [
+    {
+      "id": "Section_01",
+      "title": "MAIN-L / F04 / F05 / F06",
+      "blocks": [
+        "J7",
+        "J4",
+        "J5",
+        "J6"
+      ]
+    },
+    {
+      "id": "J8",
+      "title": "W01 / 40 contacts",
+      "blocks": [
+        "J8"
+      ]
+    },
+    {
+      "id": "Section_03",
+      "title": "F01 / F02 / F03",
+      "blocks": [
+        "J1",
+        "J2",
+        "J3"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "part": "PGA2500",
+  "ic_fields": {
+    "Datasheet": "https://www.ti.com/lit/ds/symlink/pga2500.pdf",
+    "Description": "Digitally Controlled Microphone Preamplifier",
+    "Footprint": "Package_SO:SSOP-28_5.3x10.2mm_P0.65mm"
+  },
+  "pins": [
+    {
+      "number": "1",
+      "name": "GPO1",
+      "type": "output"
+    },
+    {
+      "number": "2",
+      "name": "GPO2",
+      "type": "output"
+    },
+    {
+      "number": "3",
+      "name": "GPO3",
+      "type": "output"
+    },
+    {
+      "number": "4",
+      "name": "GPO4",
+      "type": "output"
+    },
+    {
+      "number": "5",
+      "name": "OVR",
+      "type": "output"
+    },
+    {
+      "number": "6",
+      "name": "DGND",
+      "type": "power_in"
+    },
+    {
+      "number": "7",
+      "name": "~{DCEN}",
+      "type": "input"
+    },
+    {
+      "number": "8",
+      "name": "0dB",
+      "type": "input"
+    },
+    {
+      "number": "9",
+      "name": "ZCEN",
+      "type": "input"
+    },
+    {
+      "number": "10",
+      "name": "SDI",
+      "type": "input"
+    },
+    {
+      "number": "11",
+      "name": "~{CS}",
+      "type": "input"
+    },
+    {
+      "number": "12",
+      "name": "SCLK",
+      "type": "input"
+    },
+    {
+      "number": "13",
+      "name": "SDO",
+      "type": "output"
+    },
+    {
+      "number": "14",
+      "name": "VD-",
+      "type": "power_in"
+    },
+    {
+      "number": "15",
+      "name": "VA-",
+      "type": "power_in"
+    },
+    {
+      "number": "16",
+      "name": "V_{OUT}-",
+      "type": "output"
+    },
+    {
+      "number": "17",
+      "name": "V_{OUT}+",
+      "type": "output"
+    },
+    {
+      "number": "18",
+      "name": "VA+",
+      "type": "power_in"
+    },
+    {
+      "number": "19",
+      "name": "VA+",
+      "type": "power_in"
+    },
+    {
+      "number": "20",
+      "name": "VA-",
+      "type": "power_in"
+    },
+    {
+      "number": "21",
+      "name": "C_{S22}",
+      "type": "output"
+    },
+    {
+      "number": "22",
+      "name": "C_{S21}",
+      "type": "output"
+    },
+    {
+      "number": "23",
+      "name": "C_{S12}",
+      "type": "output"
+    },
+    {
+      "number": "24",
+      "name": "C_{S11}",
+      "type": "output"
+    },
+    {
+      "number": "25",
+      "name": "VIN_{COM}",
+      "type": "power_in"
+    },
+    {
+      "number": "26",
+      "name": "V_{IN}-",
+      "type": "input"
+    },
+    {
+      "number": "27",
+      "name": "V_{IN}+",
+      "type": "input"
+    },
+    {
+      "number": "28",
+      "name": "AGND",
+      "type": "power_in"
+    }
+  ],
+  "provenance": {
+    "library": "Audio.kicad_sym",
+    "librarySha256": "4c518b4a4d3948c1315a04bae2e3de6bade44b92def59866a0a2a80e74fe2f4b",
+    "symbol": "PGA2500",
+    "ancestors": [],
+    "basis": "KiCad pin names, numbers, electrical types and available part fields. Verify against the selected package."
+  }
+}

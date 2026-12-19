@@ -1,0 +1,1483 @@
+{
+  "schemaVersion": 1,
+  "project": "BETTY-USB",
+  "revision": "C1",
+  "origin": "studio",
+  "status": "pending",
+  "checks": {
+    "connectivity": "verified",
+    "erc": "verified",
+    "metadata": "verified",
+    "footprints": "not_checked",
+    "layout": "verified"
+  },
+  "components": {
+    "J1": {
+      "value": "12401610E4#2A",
+      "footprint": "Connector_USB:USB_C_Receptacle_Amphenol_12401610E4-2A",
+      "frames": [
+        "frame-9e3eba558b3b26"
+      ],
+      "owner": "frame-9e3eba558b3b26",
+      "pins": {
+        "A5": {
+          "net": "/CC1",
+          "function": "CC1_A5",
+          "type": "bidirectional"
+        },
+        "B5": {
+          "net": "/CC2",
+          "function": "CC2_B5",
+          "type": "bidirectional"
+        },
+        "A7": {
+          "net": "/USB_DM",
+          "function": "D-_A7",
+          "type": "bidirectional"
+        },
+        "B7": {
+          "net": "/USB_DM",
+          "function": "D-_B7",
+          "type": "bidirectional"
+        },
+        "A6": {
+          "net": "/USB_DP",
+          "function": "D+_A6",
+          "type": "bidirectional"
+        },
+        "B6": {
+          "net": "/USB_DP",
+          "function": "D+_B6",
+          "type": "bidirectional"
+        },
+        "SH": {
+          "net": "CHASSIS",
+          "function": "SHIELD_SH",
+          "type": "passive"
+        },
+        "A1": {
+          "net": "GND",
+          "function": "GND_A1",
+          "type": "passive"
+        },
+        "A12": {
+          "net": "GND",
+          "function": "GND_A12",
+          "type": "passive"
+        },
+        "B1": {
+          "net": "GND",
+          "function": "GND_B1",
+          "type": "passive"
+        },
+        "B12": {
+          "net": "GND",
+          "function": "GND_B12",
+          "type": "passive"
+        },
+        "A4": {
+          "net": "VBUS",
+          "function": "VBUS_A4",
+          "type": "power_out"
+        },
+        "A9": {
+          "net": "VBUS",
+          "function": "VBUS_A9",
+          "type": "passive"
+        },
+        "B4": {
+          "net": "VBUS",
+          "function": "VBUS_B4",
+          "type": "passive"
+        },
+        "B9": {
+          "net": "VBUS",
+          "function": "VBUS_B9",
+          "type": "passive"
+        },
+        "B11": {
+          "net": "unconnected-(J1-RX1+-PadB11)",
+          "function": "RX1+_B11",
+          "type": "bidirectional+no_connect"
+        },
+        "B10": {
+          "net": "unconnected-(J1-RX1--PadB10)",
+          "function": "RX1-_B10",
+          "type": "bidirectional+no_connect"
+        },
+        "A11": {
+          "net": "unconnected-(J1-RX2+-PadA11)",
+          "function": "RX2+_A11",
+          "type": "bidirectional+no_connect"
+        },
+        "A10": {
+          "net": "unconnected-(J1-RX2--PadA10)",
+          "function": "RX2-_A10",
+          "type": "bidirectional+no_connect"
+        },
+        "A8": {
+          "net": "unconnected-(J1-SBU1-PadA8)",
+          "function": "SBU1_A8",
+          "type": "bidirectional+no_connect"
+        },
+        "B8": {
+          "net": "unconnected-(J1-SBU2-PadB8)",
+          "function": "SBU2_B8",
+          "type": "bidirectional+no_connect"
+        },
+        "A2": {
+          "net": "unconnected-(J1-TX1+-PadA2)",
+          "function": "TX1+_A2",
+          "type": "bidirectional+no_connect"
+        },
+        "A3": {
+          "net": "unconnected-(J1-TX1--PadA3)",
+          "function": "TX1-_A3",
+          "type": "bidirectional+no_connect"
+        },
+        "B2": {
+          "net": "unconnected-(J1-TX2+-PadB2)",
+          "function": "TX2+_B2",
+          "type": "bidirectional+no_connect"
+        },
+        "B3": {
+          "net": "unconnected-(J1-TX2--PadB3)",
+          "function": "TX2-_B3",
+          "type": "bidirectional+no_connect"
+        }
+      },
+      "onBoard": true,
+      "footprintStatus": "not_checked",
+      "page": 5,
+      "pages": [
+        4,
+        5
+      ]
+    },
+    "J2": {
+      "value": "S10B-ZR-SM4A-TF",
+      "footprint": "Connector_JST:JST_ZH_S10B-ZR-SM4A-TF_1x10-1MP_P1.50mm_Horizontal",
+      "frames": [
+        "frame-6371165f449509"
+      ],
+      "owner": "frame-6371165f449509",
+      "pins": {
+        "5": {
+          "net": "/CC1",
+          "function": "Pin_5_5",
+          "type": "passive"
+        },
+        "6": {
+          "net": "/CC2",
+          "function": "Pin_6_6",
+          "type": "passive"
+        },
+        "2": {
+          "net": "/USB_DM",
+          "function": "Pin_2_2",
+          "type": "passive"
+        },
+        "3": {
+          "net": "/USB_DP",
+          "function": "Pin_3_3",
+          "type": "passive"
+        },
+        "10": {
+          "net": "CHASSIS",
+          "function": "Pin_10_10",
+          "type": "power_out"
+        },
+        "1": {
+          "net": "GND",
+          "function": "Pin_1_1",
+          "type": "power_out"
+        },
+        "4": {
+          "net": "GND",
+          "function": "Pin_4_4",
+          "type": "passive"
+        },
+        "7": {
+          "net": "GND",
+          "function": "Pin_7_7",
+          "type": "passive"
+        },
+        "8": {
+          "net": "VBUS",
+          "function": "Pin_8_8",
+          "type": "passive"
+        },
+        "9": {
+          "net": "VBUS",
+          "function": "Pin_9_9",
+          "type": "passive"
+        },
+        "MP": {
+          "net": "unconnected-(J2-MountPin-PadMP)",
+          "function": "MountPin_MP",
+          "type": "passive+no_connect"
+        }
+      },
+      "onBoard": true,
+      "footprintStatus": "not_checked",
+      "page": 7,
+      "pages": [
+        6,
+        7
+      ]
+    },
+    "J3": {
+      "value": "B3B-ZR",
+      "footprint": "Connector_JST:JST_ZH_B3B-ZR_1x03_P1.50mm_Vertical",
+      "frames": [
+        "frame-6d4aab2ff5965e"
+      ],
+      "owner": "frame-6d4aab2ff5965e",
+      "pins": {
+        "1": {
+          "net": "/LEVEL_LOW",
+          "function": "Pin_1_1",
+          "type": "passive"
+        },
+        "3": {
+          "net": "/LEVEL_REF",
+          "function": "Pin_3_3",
+          "type": "passive"
+        },
+        "2": {
+          "net": "/LEVEL_WIPER",
+          "function": "Pin_2_2",
+          "type": "passive"
+        }
+      },
+      "onBoard": true,
+      "footprintStatus": "not_checked",
+      "page": 3,
+      "pages": [
+        3
+      ]
+    },
+    "RV1": {
+      "value": "PTV09A-7020F-B103",
+      "footprint": "Potentiometer_THT:Potentiometer_Bourns_PTV09A-2_Single_Horizontal",
+      "frames": [
+        "frame-5e74b11443c0be"
+      ],
+      "owner": "frame-5e74b11443c0be",
+      "pins": {
+        "1": {
+          "net": "/LEVEL_LOW",
+          "function": "1_1",
+          "type": "passive"
+        },
+        "3": {
+          "net": "/LEVEL_REF",
+          "function": "3_3",
+          "type": "passive"
+        },
+        "2": {
+          "net": "/LEVEL_WIPER",
+          "function": "2_2",
+          "type": "passive"
+        },
+        "MP": {
+          "net": "unconnected-(RV1-Mount-PadMP)",
+          "function": "Mount_MP",
+          "type": "passive+no_connect"
+        }
+      },
+      "onBoard": true,
+      "footprintStatus": "not_checked",
+      "page": 2,
+      "pages": [
+        2
+      ]
+    }
+  },
+  "coverage": {
+    "expectedReferences": [
+      "J1",
+      "J2",
+      "J3",
+      "RV1"
+    ],
+    "coveredReferences": [
+      "J1",
+      "J2",
+      "J3",
+      "RV1"
+    ],
+    "omittedReferences": [],
+    "expectedFrames": [
+      "frame-5e74b11443c0be",
+      "frame-6d4aab2ff5965e",
+      "frame-9e3eba558b3b26",
+      "frame-6371165f449509"
+    ],
+    "complete": true
+  },
+  "findings": [],
+  "frames": [
+    {
+      "sheet": "BETTY-USB",
+      "page": 1,
+      "title": "10k linear / LEVEL",
+      "titles": [
+        "10k linear / LEVEL"
+      ],
+      "blocks": [
+        "RV1"
+      ],
+      "references": [
+        "RV1"
+      ],
+      "nets": [
+        "LEVEL_LOW",
+        "LEVEL_REF",
+        "LEVEL_WIPER"
+      ],
+      "notes": [
+        {
+          "kind": "pcb",
+          "text": "RV1  /  Underside. Confirm shaft, clockwise travel and supporting bracket.  /  see C1 mechanical schedule",
+          "references": [
+            "RV1"
+          ],
+          "evidence": {
+            "kind": "pcb",
+            "ref": "RV1",
+            "text": "Underside. Confirm shaft, clockwise travel and supporting bracket.",
+            "source": "C1 mechanical schedule",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        }
+      ],
+      "rect": [
+        16.51,
+        17.78,
+        67.31,
+        68.58
+      ],
+      "pageSize": [
+        297,
+        210
+      ],
+      "reason": "single block",
+      "supportPairs": [],
+      "id": "frame-5e74b11443c0be",
+      "unassignedFootprints": [],
+      "unverifiedFootprints": [
+        "RV1"
+      ]
+    },
+    {
+      "sheet": "BETTY-USB",
+      "page": 1,
+      "title": "W04 / 3 contacts",
+      "titles": [
+        "W04 / 3 contacts"
+      ],
+      "blocks": [
+        "J3"
+      ],
+      "references": [
+        "J3"
+      ],
+      "nets": [
+        "LEVEL_LOW",
+        "LEVEL_REF",
+        "LEVEL_WIPER"
+      ],
+      "notes": [
+        {
+          "kind": "pcb",
+          "text": "J3  /  W04  Underside. Dress against the right wall.  /  see C1 mechanical schedule",
+          "references": [
+            "J3"
+          ],
+          "evidence": {
+            "kind": "pcb",
+            "ref": "J3",
+            "text": "W04  Underside. Dress against the right wall.",
+            "source": "C1 mechanical schedule",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": false
+        }
+      ],
+      "rect": [
+        96.52,
+        17.78,
+        40.64,
+        52.07
+      ],
+      "pageSize": [
+        297,
+        210
+      ],
+      "reason": "single block",
+      "supportPairs": [],
+      "id": "frame-6d4aab2ff5965e",
+      "unassignedFootprints": [],
+      "unverifiedFootprints": [
+        "J3"
+      ]
+    },
+    {
+      "sheet": "BETTY-USB",
+      "page": 1,
+      "title": "USB 2.0 device",
+      "titles": [
+        "USB 2.0 device"
+      ],
+      "blocks": [
+        "J1"
+      ],
+      "references": [
+        "J1"
+      ],
+      "nets": [
+        "CC1",
+        "CC2",
+        "CHASSIS",
+        "GND",
+        "USB_DM",
+        "USB_DP",
+        "VBUS"
+      ],
+      "notes": [
+        {
+          "kind": "pcb",
+          "text": "J1  /  Socket axis Y 25.18 mm. Confirm panel cut and shell anchors.  /  see C1 mechanical schedule",
+          "references": [
+            "J1"
+          ],
+          "evidence": {
+            "kind": "pcb",
+            "ref": "J1",
+            "text": "Socket axis Y 25.18 mm. Confirm panel cut and shell anchors.",
+            "source": "C1 mechanical schedule",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        }
+      ],
+      "rect": [
+        149.86,
+        17.78,
+        67.31,
+        140.97
+      ],
+      "pageSize": [
+        297,
+        210
+      ],
+      "reason": "single block",
+      "supportPairs": [],
+      "id": "frame-9e3eba558b3b26",
+      "unassignedFootprints": [],
+      "unverifiedFootprints": [
+        "J1"
+      ]
+    },
+    {
+      "sheet": "BETTY-USB",
+      "page": 1,
+      "title": "W08 / 10 contacts",
+      "titles": [
+        "W08 / 10 contacts"
+      ],
+      "blocks": [
+        "J2"
+      ],
+      "references": [
+        "J2"
+      ],
+      "nets": [
+        "CC1",
+        "CC2",
+        "CHASSIS",
+        "GND",
+        "USB_DM",
+        "USB_DP",
+        "VBUS"
+      ],
+      "notes": [
+        {
+          "kind": "pcb",
+          "text": "J2  /  W08  Side entry. Guide the tail below MAIN.  /  see C1 mechanical schedule",
+          "references": [
+            "J2"
+          ],
+          "evidence": {
+            "kind": "pcb",
+            "ref": "J2",
+            "text": "W08  Side entry. Guide the tail below MAIN.",
+            "source": "C1 mechanical schedule",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": false
+        }
+      ],
+      "rect": [
+        229.87,
+        17.78,
+        48.26,
+        116.84
+      ],
+      "pageSize": [
+        297,
+        210
+      ],
+      "reason": "single block",
+      "supportPairs": [],
+      "id": "frame-6371165f449509",
+      "unassignedFootprints": [],
+      "unverifiedFootprints": [
+        "J2"
+      ]
+    }
+  ],
+  "theme": "engineering-professional",
+  "mode": "clean",
+  "ignoredErcChecks": [
+    "single_global_label",
+    "four_way_junction",
+    "simulation_model_issue",
+    "footprint_filter"
+  ],
+  "settings": {
+    "enabled": true,
+    "theme": {
+      "name": "engineering-professional",
+      "colors": {
+        "primary": "#092638",
+        "accent": "#04666E",
+        "secondary": "#405263",
+        "divider": "#D6E0E3",
+        "footer_divider": "#C7D4DB",
+        "background": "#FFFFFF",
+        "success": "#287A55",
+        "warning": "#B7791F",
+        "error": "#B83232"
+      },
+      "page": {
+        "width": 1120,
+        "height": 780,
+        "units": "pt",
+        "margin_left": 36,
+        "margin_right": 36,
+        "header_bottom": 81,
+        "footer_top": 730
+      },
+      "typography": {
+        "family": "Helvetica",
+        "bold_family": "Helvetica-Bold",
+        "page_title": 24,
+        "section_title": 14,
+        "body": 11,
+        "description": 13,
+        "metadata": 10,
+        "navigation": 11
+      },
+      "lines": {
+        "header_thickness": 1.3,
+        "footer_thickness": 1,
+        "divider_thickness": 0.55
+      }
+    },
+    "mode": "clean",
+    "includeIndex": true,
+    "includeBookmarks": true,
+    "includeReferenceIndex": true,
+    "includeFindings": false,
+    "minimumLabelSizePt": 8
+  },
+  "sourcePDF": "../handoff/BETTY-USB.pdf",
+  "fingerprints": {
+    "native": {
+      "BETTY-USB.kicad_sch": "fc35e84565ff5a05c40378d41aa4d15f8bbeda4c03e1cad1b0e0a03fc8caacec",
+      "BETTY-USB.kicad_pro": "7468754e5016e3d0212dcac71bf49707ca0bcc18c452d6d14531d72cb12ef1d4"
+    },
+    "pdf": "103671c3d74c2096d51f6d699237c95005593f5a0076acc29ea9ce23a2d5f89d",
+    "netlist": "ee4b7e1fbfc3f00a87bf3f316482fc38863e6d8046b31189990e69a9f8bd2ebc"
+  },
+  "sourceSheets": 1,
+  "sheets": [
+    {
+      "id": "BETTY-USB",
+      "page": 1,
+      "nativePdfPage": 1,
+      "path": "/",
+      "file": "BETTY-USB.kicad_sch",
+      "title": "USB-C and LEVEL",
+      "pageSize": [
+        297,
+        210
+      ],
+      "pdfRotation": 0,
+      "plotBoundsPt": [
+        0.0,
+        0.0,
+        841.89599609375,
+        595.2960205078125
+      ],
+      "mmToPt": [
+        2.8346666535143097,
+        2.834742954799107
+      ]
+    }
+  ],
+  "totalPages": 8,
+  "sections": {
+    "index": 1,
+    "view": 6,
+    "references": 1
+  },
+  "views": [
+    {
+      "frameId": "frame-5e74b11443c0be",
+      "id": "frame-5e74b11443c0be",
+      "parentId": null,
+      "kind": "detail",
+      "title": "10k linear / LEVEL",
+      "sourceSheet": "BETTY-USB",
+      "sourcePage": 1,
+      "geometryChecks": {
+        "protectedObjects": 31,
+        "visibleSymbols": 1,
+        "clippedObjects": 0,
+        "sourceEdgeObjects": 0,
+        "toleranceMm": 0.01
+      },
+      "references": [
+        "RV1"
+      ],
+      "contextReferences": [],
+      "units": [
+        {
+          "reference": "RV1",
+          "unit": 1,
+          "pads": [
+            "MP",
+            "1",
+            "2",
+            "3"
+          ]
+        }
+      ],
+      "nets": [
+        "LEVEL_LOW",
+        "LEVEL_REF",
+        "LEVEL_WIPER"
+      ],
+      "labelSizePt": 11.2,
+      "continuedWires": 3,
+      "coverage": "complete",
+      "warnings": [],
+      "page": 2,
+      "number": 1,
+      "assemblyNotes": [],
+      "pinMap": [
+        {
+          "terminal": "RV1.1",
+          "net": "/LEVEL_LOW",
+          "display": "LEVEL_LOW",
+          "peers": [
+            "J3.1"
+          ],
+          "peerPage": 3,
+          "peerTerminal": "J3.1"
+        },
+        {
+          "terminal": "RV1.2",
+          "net": "/LEVEL_WIPER",
+          "display": "LEVEL_WIPER",
+          "peers": [
+            "J3.2"
+          ],
+          "peerPage": 3,
+          "peerTerminal": "J3.2"
+        },
+        {
+          "terminal": "RV1.3",
+          "net": "/LEVEL_REF",
+          "display": "LEVEL_REF",
+          "peers": [
+            "J3.3"
+          ],
+          "peerPage": 3,
+          "peerTerminal": "J3.3"
+        },
+        {
+          "terminal": "RV1.MP",
+          "net": "unconnected-(RV1-Mount-PadMP)",
+          "display": "NC",
+          "peers": [],
+          "peerPage": null,
+          "peerTerminal": null
+        }
+      ],
+      "sourceRectPt": [
+        43.74752,
+        47.34882,
+        240.65458,
+        247.86131
+      ],
+      "drawingRectPt": [
+        253.61009,
+        93.0,
+        866.38991,
+        717.0
+      ],
+      "sourceRect": {
+        "x": 15.43304,
+        "y": 16.70304,
+        "width": 69.46392,
+        "height": 70.73392,
+        "units": "mm"
+      },
+      "unverifiedFootprints": [
+        "RV1"
+      ],
+      "unassignedFootprints": [],
+      "findings": []
+    },
+    {
+      "frameId": "frame-6d4aab2ff5965e",
+      "id": "frame-6d4aab2ff5965e",
+      "parentId": null,
+      "kind": "detail",
+      "title": "W04 / 3 contacts",
+      "sourceSheet": "BETTY-USB",
+      "sourcePage": 1,
+      "geometryChecks": {
+        "protectedObjects": 15,
+        "visibleSymbols": 1,
+        "clippedObjects": 0,
+        "sourceEdgeObjects": 0,
+        "toleranceMm": 0.01
+      },
+      "references": [
+        "J3"
+      ],
+      "contextReferences": [],
+      "units": [
+        {
+          "reference": "J3",
+          "unit": 1,
+          "pads": [
+            "1",
+            "2",
+            "3"
+          ]
+        }
+      ],
+      "nets": [
+        "LEVEL_LOW",
+        "LEVEL_REF",
+        "LEVEL_WIPER"
+      ],
+      "labelSizePt": 14.77,
+      "continuedWires": 3,
+      "coverage": "complete",
+      "warnings": [],
+      "page": 3,
+      "number": 2,
+      "assemblyNotes": [],
+      "pinMap": [
+        {
+          "terminal": "J3.1",
+          "net": "/LEVEL_LOW",
+          "display": "LEVEL_LOW",
+          "peers": [
+            "RV1.1"
+          ],
+          "peerPage": 2,
+          "peerTerminal": "RV1.1"
+        },
+        {
+          "terminal": "J3.2",
+          "net": "/LEVEL_WIPER",
+          "display": "LEVEL_WIPER",
+          "peers": [
+            "RV1.2"
+          ],
+          "peerPage": 2,
+          "peerTerminal": "RV1.2"
+        },
+        {
+          "terminal": "J3.3",
+          "net": "/LEVEL_REF",
+          "display": "LEVEL_REF",
+          "peers": [
+            "RV1.3"
+          ],
+          "peerPage": 2,
+          "peerTerminal": "RV1.3"
+        }
+      ],
+      "sourceRectPt": [
+        271.33429,
+        48.13394,
+        391.07061,
+        200.27459
+      ],
+      "drawingRectPt": [
+        314.45267,
+        93.0,
+        805.54733,
+        717.0
+      ],
+      "pinMapPrinted": true,
+      "sourceRect": {
+        "x": 95.72,
+        "y": 16.98,
+        "width": 42.24,
+        "height": 53.67,
+        "units": "mm"
+      },
+      "unverifiedFootprints": [
+        "J3"
+      ],
+      "unassignedFootprints": [],
+      "findings": []
+    },
+    {
+      "frameId": "frame-9e3eba558b3b26",
+      "id": "frame-9e3eba558b3b26",
+      "parentId": null,
+      "kind": "overview",
+      "title": "USB 2.0 device",
+      "sourceSheet": "BETTY-USB",
+      "sourcePage": 1,
+      "geometryChecks": {
+        "protectedObjects": 80,
+        "visibleSymbols": 1,
+        "clippedObjects": 0,
+        "sourceEdgeObjects": 0,
+        "toleranceMm": 0.01
+      },
+      "references": [
+        "J1"
+      ],
+      "contextReferences": [],
+      "units": [
+        {
+          "reference": "J1",
+          "unit": 1,
+          "pads": [
+            "A1",
+            "A2",
+            "A3",
+            "A4",
+            "A5",
+            "A6",
+            "A7",
+            "A8",
+            "A9",
+            "A10",
+            "A11",
+            "A12",
+            "B1",
+            "B2",
+            "B3",
+            "B4",
+            "B5",
+            "B6",
+            "B7",
+            "B8",
+            "B9",
+            "B10",
+            "B11",
+            "B12",
+            "SH"
+          ]
+        }
+      ],
+      "nets": [
+        "CC1",
+        "CC2",
+        "CHASSIS",
+        "GND",
+        "USB_DM",
+        "USB_DP",
+        "VBUS"
+      ],
+      "labelSizePt": 5.54,
+      "continuedWires": 4,
+      "coverage": "limited",
+      "warnings": [],
+      "limitedReferences": [
+        "J1"
+      ],
+      "page": 4,
+      "number": 3,
+      "assemblyNotes": [],
+      "detailPages": [
+        5
+      ],
+      "sourceRectPt": [
+        421.75032,
+        47.34882,
+        618.65738,
+        453.06835
+      ],
+      "drawingRectPt": [
+        408.57765,
+        93.0,
+        711.42235,
+        717.0
+      ],
+      "sourceRect": {
+        "x": 148.78304,
+        "y": 16.70304,
+        "width": 69.46392,
+        "height": 143.12392,
+        "units": "mm"
+      },
+      "unverifiedFootprints": [
+        "J1"
+      ],
+      "unassignedFootprints": [],
+      "findings": []
+    },
+    {
+      "frameId": "frame-9e3eba558b3b26",
+      "id": "frame-9e3eba558b3b26-detail-1",
+      "parentId": "frame-9e3eba558b3b26",
+      "kind": "subview",
+      "title": "USB 2.0 device   /   J1",
+      "sourceSheet": "BETTY-USB",
+      "sourcePage": 1,
+      "geometryChecks": {
+        "protectedObjects": 58,
+        "visibleSymbols": 1,
+        "clippedObjects": 0,
+        "sourceEdgeObjects": 0,
+        "toleranceMm": 0.01
+      },
+      "references": [
+        "J1"
+      ],
+      "contextReferences": [],
+      "units": [
+        {
+          "reference": "J1",
+          "unit": 1,
+          "pads": [
+            "A1",
+            "A2",
+            "A3",
+            "A4",
+            "A5",
+            "A6",
+            "A7",
+            "A8",
+            "A9",
+            "A10",
+            "A11",
+            "A12",
+            "B1",
+            "B2",
+            "B3",
+            "B4",
+            "B5",
+            "B6",
+            "B7",
+            "B8",
+            "B9",
+            "B10",
+            "B11",
+            "B12",
+            "SH"
+          ]
+        }
+      ],
+      "nets": [
+        "CC1",
+        "CC2",
+        "CHASSIS",
+        "GND",
+        "USB_DM",
+        "USB_DP",
+        "VBUS"
+      ],
+      "labelSizePt": 7.5,
+      "continuedWires": 7,
+      "coverage": "limited",
+      "warnings": [
+        "Estimated labels 7.5 pt, below 8 pt. Complete symbols retained."
+      ],
+      "page": 5,
+      "number": 4,
+      "assemblyNotes": [],
+      "overviewPage": 4,
+      "sourceRectPt": [
+        430.68508,
+        84.18478,
+        515.27153,
+        383.83128
+      ],
+      "drawingRectPt": [
+        471.92631,
+        93.0,
+        648.07369,
+        717.0
+      ],
+      "sourceRect": {
+        "x": 151.935,
+        "y": 29.6975,
+        "width": 29.84,
+        "height": 105.705,
+        "units": "mm"
+      },
+      "unverifiedFootprints": [
+        "J1"
+      ],
+      "unassignedFootprints": [],
+      "findings": []
+    },
+    {
+      "frameId": "frame-6371165f449509",
+      "id": "frame-6371165f449509",
+      "parentId": null,
+      "kind": "overview",
+      "title": "W08 / 10 contacts",
+      "sourceSheet": "BETTY-USB",
+      "sourcePage": 1,
+      "geometryChecks": {
+        "protectedObjects": 35,
+        "visibleSymbols": 1,
+        "clippedObjects": 0,
+        "sourceEdgeObjects": 0,
+        "toleranceMm": 0.01
+      },
+      "references": [
+        "J2"
+      ],
+      "contextReferences": [],
+      "units": [
+        {
+          "reference": "J2",
+          "unit": 1,
+          "pads": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "MP"
+          ]
+        }
+      ],
+      "nets": [
+        "CC1",
+        "CC2",
+        "CHASSIS",
+        "GND",
+        "USB_DM",
+        "USB_DP",
+        "VBUS"
+      ],
+      "labelSizePt": 6.69,
+      "continuedWires": 4,
+      "coverage": "complete",
+      "warnings": [],
+      "page": 6,
+      "number": 5,
+      "assemblyNotes": [],
+      "detailPages": [
+        7
+      ],
+      "pinMap": [
+        {
+          "terminal": "J2.1",
+          "net": "GND",
+          "display": "GND",
+          "peers": [
+            "J1.A1",
+            "J1.A12",
+            "J1.B1",
+            "J1.B12",
+            "J2.4",
+            "J2.7"
+          ],
+          "peerPage": 5,
+          "peerTerminal": "J1.A1"
+        },
+        {
+          "terminal": "J2.2",
+          "net": "/USB_DM",
+          "display": "USB_DM",
+          "peers": [
+            "J1.A7",
+            "J1.B7"
+          ],
+          "peerPage": 5,
+          "peerTerminal": "J1.A7"
+        },
+        {
+          "terminal": "J2.3",
+          "net": "/USB_DP",
+          "display": "USB_DP",
+          "peers": [
+            "J1.A6",
+            "J1.B6"
+          ],
+          "peerPage": 5,
+          "peerTerminal": "J1.A6"
+        },
+        {
+          "terminal": "J2.4",
+          "net": "GND",
+          "display": "GND",
+          "peers": [
+            "J1.A1",
+            "J1.A12",
+            "J1.B1",
+            "J1.B12",
+            "J2.1",
+            "J2.7"
+          ],
+          "peerPage": 5,
+          "peerTerminal": "J1.A1"
+        },
+        {
+          "terminal": "J2.5",
+          "net": "/CC1",
+          "display": "CC1",
+          "peers": [
+            "J1.A5"
+          ],
+          "peerPage": 5,
+          "peerTerminal": "J1.A5"
+        },
+        {
+          "terminal": "J2.6",
+          "net": "/CC2",
+          "display": "CC2",
+          "peers": [
+            "J1.B5"
+          ],
+          "peerPage": 5,
+          "peerTerminal": "J1.B5"
+        },
+        {
+          "terminal": "J2.7",
+          "net": "GND",
+          "display": "GND",
+          "peers": [
+            "J1.A1",
+            "J1.A12",
+            "J1.B1",
+            "J1.B12",
+            "J2.1",
+            "J2.4"
+          ],
+          "peerPage": 5,
+          "peerTerminal": "J1.A1"
+        },
+        {
+          "terminal": "J2.8",
+          "net": "VBUS",
+          "display": "VBUS",
+          "peers": [
+            "J1.A4",
+            "J1.A9",
+            "J1.B4",
+            "J1.B9",
+            "J2.9"
+          ],
+          "peerPage": 5,
+          "peerTerminal": "J1.A4"
+        },
+        {
+          "terminal": "J2.9",
+          "net": "VBUS",
+          "display": "VBUS",
+          "peers": [
+            "J1.A4",
+            "J1.A9",
+            "J1.B4",
+            "J1.B9",
+            "J2.8"
+          ],
+          "peerPage": 5,
+          "peerTerminal": "J1.A4"
+        },
+        {
+          "terminal": "J2.10",
+          "net": "CHASSIS",
+          "display": "CHASSIS",
+          "peers": [
+            "J1.SH"
+          ],
+          "peerPage": 5,
+          "peerTerminal": "J1.SH"
+        },
+        {
+          "terminal": "J2.MP",
+          "net": "unconnected-(J2-MountPin-PadMP)",
+          "display": "NC",
+          "peers": [],
+          "peerPage": null,
+          "peerTerminal": null
+        }
+      ],
+      "sourceRectPt": [
+        649.33709,
+        48.13394,
+        790.67357,
+        383.88089
+      ],
+      "drawingRectPt": [
+        428.66007,
+        93.0,
+        691.33993,
+        717.0
+      ],
+      "pinMapPrinted": true,
+      "sourceRect": {
+        "x": 229.07,
+        "y": 16.98,
+        "width": 49.86,
+        "height": 118.44,
+        "units": "mm"
+      },
+      "unverifiedFootprints": [
+        "J2"
+      ],
+      "unassignedFootprints": [],
+      "findings": []
+    },
+    {
+      "frameId": "frame-6371165f449509",
+      "id": "frame-6371165f449509-detail-1",
+      "parentId": "frame-6371165f449509",
+      "kind": "subview",
+      "title": "W08 / 10 contacts   /   J2",
+      "sourceSheet": "BETTY-USB",
+      "sourcePage": 1,
+      "geometryChecks": {
+        "protectedObjects": 19,
+        "visibleSymbols": 1,
+        "clippedObjects": 0,
+        "sourceEdgeObjects": 0,
+        "toleranceMm": 0.01
+      },
+      "references": [
+        "J2"
+      ],
+      "contextReferences": [],
+      "units": [
+        {
+          "reference": "J2",
+          "unit": 1,
+          "pads": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "MP"
+          ]
+        }
+      ],
+      "nets": [
+        "CC1",
+        "CC2",
+        "CHASSIS",
+        "GND",
+        "USB_DM",
+        "USB_DP",
+        "VBUS"
+      ],
+      "labelSizePt": 12.8,
+      "continuedWires": 10,
+      "coverage": "complete",
+      "warnings": [],
+      "page": 7,
+      "number": 6,
+      "assemblyNotes": [],
+      "overviewPage": 6,
+      "pinMap": [
+        {
+          "terminal": "J2.1",
+          "net": "GND",
+          "display": "GND",
+          "peers": [
+            "J1.A1",
+            "J1.A12",
+            "J1.B1",
+            "J1.B12",
+            "J2.4",
+            "J2.7"
+          ],
+          "peerPage": 5,
+          "peerTerminal": "J1.A1"
+        },
+        {
+          "terminal": "J2.2",
+          "net": "/USB_DM",
+          "display": "USB_DM",
+          "peers": [
+            "J1.A7",
+            "J1.B7"
+          ],
+          "peerPage": 5,
+          "peerTerminal": "J1.A7"
+        },
+        {
+          "terminal": "J2.3",
+          "net": "/USB_DP",
+          "display": "USB_DP",
+          "peers": [
+            "J1.A6",
+            "J1.B6"
+          ],
+          "peerPage": 5,
+          "peerTerminal": "J1.A6"
+        },
+        {
+          "terminal": "J2.4",
+          "net": "GND",
+          "display": "GND",
+          "peers": [
+            "J1.A1",
+            "J1.A12",
+            "J1.B1",
+            "J1.B12",
+            "J2.1",
+            "J2.7"
+          ],
+          "peerPage": 5,
+          "peerTerminal": "J1.A1"
+        },
+        {
+          "terminal": "J2.5",
+          "net": "/CC1",
+          "display": "CC1",
+          "peers": [
+            "J1.A5"
+          ],
+          "peerPage": 5,
+          "peerTerminal": "J1.A5"
+        },
+        {
+          "terminal": "J2.6",
+          "net": "/CC2",
+          "display": "CC2",
+          "peers": [
+            "J1.B5"
+          ],
+          "peerPage": 5,
+          "peerTerminal": "J1.B5"
+        },
+        {
+          "terminal": "J2.7",
+          "net": "GND",
+          "display": "GND",
+          "peers": [
+            "J1.A1",
+            "J1.A12",
+            "J1.B1",
+            "J1.B12",
+            "J2.1",
+            "J2.4"
+          ],
+          "peerPage": 5,
+          "peerTerminal": "J1.A1"
+        },
+        {
+          "terminal": "J2.8",
+          "net": "VBUS",
+          "display": "VBUS",
+          "peers": [
+            "J1.A4",
+            "J1.A9",
+            "J1.B4",
+            "J1.B9",
+            "J2.9"
+          ],
+          "peerPage": 5,
+          "peerTerminal": "J1.A4"
+        },
+        {
+          "terminal": "J2.9",
+          "net": "VBUS",
+          "display": "VBUS",
+          "peers": [
+            "J1.A4",
+            "J1.A9",
+            "J1.B4",
+            "J1.B9",
+            "J2.8"
+          ],
+          "peerPage": 5,
+          "peerTerminal": "J1.A4"
+        },
+        {
+          "terminal": "J2.10",
+          "net": "CHASSIS",
+          "display": "CHASSIS",
+          "peers": [
+            "J1.SH"
+          ],
+          "peerPage": 5,
+          "peerTerminal": "J1.SH"
+        },
+        {
+          "terminal": "J2.MP",
+          "net": "unconnected-(J2-MountPin-PadMP)",
+          "display": "NC",
+          "peers": [],
+          "peerPage": null,
+          "peerTerminal": null
+        }
+      ],
+      "sourceRectPt": [
+        718.68721,
+        116.58589,
+        778.92388,
+        292.07774
+      ],
+      "drawingRectPt": [
+        452.90762,
+        93.0,
+        667.09238,
+        717.0
+      ],
+      "pinMapPrinted": true,
+      "sourceRect": {
+        "x": 253.535,
+        "y": 41.1275,
+        "width": 21.25,
+        "height": 61.9075,
+        "units": "mm"
+      },
+      "unverifiedFootprints": [
+        "J2"
+      ],
+      "unassignedFootprints": [],
+      "findings": []
+    }
+  ],
+  "detailPDF": "detail-views.pdf",
+  "publicationReport": "publication-report.json"
+}

@@ -1,0 +1,84 @@
+{
+  "status": "verified",
+  "root": "BETTY-TOP.kicad_sch",
+  "project": "BETTY-TOP.kicad_pro",
+  "components": 8,
+  "terminals": 87,
+  "nativeConnectivity": "pass",
+  "structure": {
+    "status": "pass",
+    "overview": {
+      "file": "BETTY-TOP.kicad_sch",
+      "depth": 0,
+      "pins": 52,
+      "visiblePins": 52,
+      "noConnects": 0,
+      "illustratedPins": 0,
+      "linkedCards": 3,
+      "children": 3,
+      "busSegments": 2,
+      "wireSegments": 34
+    },
+    "issues": {}
+  },
+  "buildWarnings": [],
+  "bypassReview": [],
+  "electricalFindings": [],
+  "erc": {
+    "errors": 0,
+    "warnings": 0,
+    "exclusions": 0,
+    "ignoredChecks": [
+      "single_global_label",
+      "four_way_junction",
+      "simulation_model_issue",
+      "footprint_filter"
+    ],
+    "report": "erc.json"
+  },
+  "scope": "Schematic pin numbers are intended pad identifiers. Physical pads are unverified.",
+  "missingFacts": {},
+  "excludedFromOrder": {},
+  "bomLines": 3,
+  "orderQuantity": 8,
+  "unassigned": [],
+  "withoutTerminals": [],
+  "sources": {
+    "BETTY-TOP.kicad_sch": "807cb2a1aa9bdeec960166ef46c9967be896c9024c0db3faf2fd8a7e2aede1db",
+    "Section_01.kicad_sch": "5e505df285a1ad6ed6cdce3ef50904f37442c41d548411a80cd453a801cd6521",
+    "J8.kicad_sch": "40b1f2e5fbc1e2c95513512bcc8c03d679da7f51e99360253398d8f553ddb04b",
+    "Section_03.kicad_sch": "34ee8652408674ea6e1d4645c0b92ad25e17639ffa0d008ef0ffa7ae057391ac",
+    "BETTY-TOP.kicad_pro": "98093e6132977bad866bda50fe4a68e7cdc56ff2c03c2ca8efdf565680a9afee",
+    "report.json": "d62d7a937a0660a38d25a9b27b9858953f129ea7791bb9c17be0ddf208afa55b",
+    "netlist.xml": "4f4e911ea33e1c3f2e32f350e48823b21739f4435f585437d7f457b44ab944de",
+    "sym-lib-table": "feef0574bcd0581ffd25a0ca332eadb10392e5249340d99e813eee2c9a029c53",
+    "libraries/01-SCStudio_Power.kicad_sym": "e54373898303a0a65cd9a3a6145c3057bc396b9570adf9fcc4309ff7519a83d8",
+    "libraries/02-Studio_Connector.kicad_sym": "32744981b2bc573c25f13c218b61dd4e8a4599954e49a216de6f01a83296cd0e",
+    "designerNotes": "d56e2aa7ef7bbd3fea26d28181351ebfaef4e3a7afbcdade0d1ea19f6bf017a8"
+  },
+  "artifacts": {
+    "BETTY-TOP.pdf": "b2115fd8817479874506a78f1aba9b41a4828f4141361fb9708672f86f179bc3",
+    "bom.csv": "a28125504e9b112417273fc5e0de3ecf7e6e80b13434fb7b5873b91024ae76e2",
+    "erc.json": "789ba7d118940f283a8044c985be0743807637bdb9d4db5e5c630460e3eea2a6",
+    "notes.md": "1c99297f97ec9cc3eab5e17ced81def547c79120d88a3c8b3a104efd2f2383ed",
+    "placement.json": "7671bd7ab0eb76486fa37ad1e3892a0fda55337735c7396e335042a6ddff2d25",
+    "terminals.csv": "5f4122135852afbcff6393d507bcc58685ad9db429fc7907edd53a781942b906"
+  },
+  "publication": {
+    "status": "warning",
+    "engineeringStatus": "pending",
+    "structure": "pass",
+    "output": "review",
+    "pdf": "detail-views.pdf",
+    "manifest": "review-manifest.json",
+    "report": "publication-report.json",
+    "sourcePDF": "../handoff/BETTY-TOP.pdf",
+    "pages": 14,
+    "views": 12,
+    "components": 8,
+    "warnings": 1,
+    "links": 77,
+    "seconds": 1.575
+  },
+  "engineeringReview": "../review/detail-views.pdf"
+}

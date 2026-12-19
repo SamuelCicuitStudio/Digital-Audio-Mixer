@@ -1,0 +1,110 @@
+{
+  "name": "BETTY-HP",
+  "revision": "C1",
+  "title": "Headphone outlet",
+  "annotations": [
+    {
+      "kind": "pcb",
+      "ref": "J1",
+      "text": "Fit NRJ-NUT-MK. Rotate 90 degrees toward the right wall.",
+      "source": "C1 mechanical schedule"
+    },
+    {
+      "kind": "pcb",
+      "ref": "J2",
+      "text": "W03  Right face. Rear entry with front ring loose.",
+      "source": "C1 mechanical schedule"
+    }
+  ],
+  "intent": {
+    "devices": [
+      {
+        "reference": "J1",
+        "title": "PHONES",
+        "part": "NRJ6HF",
+        "fields": {
+          "Datasheet": "https://www.neutrik.com/en/product/nrj6hf",
+          "Description": "Slim Jacks, 6.35mm (1/4in) stereo jack, switched, fully threaded nose",
+          "Footprint": "Connector_Audio:Jack_6.35mm_Neutrik_NRJ6HF_Horizontal",
+          "Manufacturer": "Neutrik",
+          "MPN": "NRJ6HF"
+        },
+        "pins": [
+          [
+            "R",
+            "R",
+            "HP_R",
+            "passive"
+          ],
+          [
+            "RN",
+            "RN",
+            null,
+            "passive"
+          ],
+          [
+            "S",
+            "S",
+            "HP_RETURN",
+            "passive"
+          ],
+          [
+            "SN",
+            "SN",
+            null,
+            "passive"
+          ],
+          [
+            "T",
+            "T",
+            "HP_L",
+            "passive"
+          ],
+          [
+            "TN",
+            "TN",
+            null,
+            "passive"
+          ]
+        ],
+        "symbol": "Connector_Audio:NRJ6HF"
+      },
+      {
+        "reference": "J2",
+        "title": "W03 / 3 contacts",
+        "part": "S3B-PH-K-S",
+        "fields": {
+          "Description": "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)",
+          "Manufacturer": "JST",
+          "MPN": "S3B-PH-K-S",
+          "Datasheet": "https://www.jst-mfg.com/product/pdf/eng/ePH.pdf",
+          "Footprint": "Connector_JST:JST_PH_S3B-PH-K_1x03_P2.00mm_Horizontal"
+        },
+        "pins": [
+          [
+            "1",
+            "Pin_1",
+            "HP_L",
+            "passive"
+          ],
+          [
+            "2",
+            "Pin_2",
+            "HP_RETURN",
+            "passive"
+          ],
+          [
+            "3",
+            "Pin_3",
+            "HP_R",
+            "passive"
+          ]
+        ],
+        "symbol": "Connector_Generic:Conn_01x03"
+      }
+    ],
+    "components": [],
+    "power_nets": [],
+    "ground_nets": []
+  }
+}

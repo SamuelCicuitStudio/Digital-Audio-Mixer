@@ -38,6 +38,12 @@ def tracked():
         if p
         and (
             p in {"README.md", "PROJECT.md", "LICENSE", "third_party/README.md"}
+            or p in {
+                "hardware/README.md",
+                "hardware/REVIEW.md",
+                "hardware/studio/index.html",
+                "hardware/studio/harness.csv",
+            }
             or p.startswith(
                 (
                     "docs/",

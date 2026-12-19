@@ -1,0 +1,546 @@
+{
+  "schemaVersion": 1,
+  "project": "BETTY-HP",
+  "revision": "C1",
+  "origin": "studio",
+  "status": "pending",
+  "checks": {
+    "connectivity": "verified",
+    "erc": "verified",
+    "metadata": "verified",
+    "footprints": "not_checked",
+    "layout": "verified"
+  },
+  "components": {
+    "J1": {
+      "value": "NRJ6HF",
+      "footprint": "Connector_Audio:Jack_6.35mm_Neutrik_NRJ6HF_Horizontal",
+      "frames": [
+        "frame-61e0da677bf54f"
+      ],
+      "owner": "frame-61e0da677bf54f",
+      "pins": {
+        "T": {
+          "net": "/HP_L",
+          "function": "",
+          "type": "passive"
+        },
+        "R": {
+          "net": "/HP_R",
+          "function": "",
+          "type": "passive"
+        },
+        "S": {
+          "net": "/HP_RETURN",
+          "function": "",
+          "type": "passive"
+        },
+        "RN": {
+          "net": "unconnected-(J1-PadRN)",
+          "function": "",
+          "type": "passive+no_connect"
+        },
+        "SN": {
+          "net": "unconnected-(J1-PadSN)",
+          "function": "",
+          "type": "passive+no_connect"
+        },
+        "TN": {
+          "net": "unconnected-(J1-PadTN)",
+          "function": "",
+          "type": "passive+no_connect"
+        }
+      },
+      "onBoard": true,
+      "footprintStatus": "not_checked",
+      "page": 2,
+      "pages": [
+        2
+      ]
+    },
+    "J2": {
+      "value": "S3B-PH-K-S",
+      "footprint": "Connector_JST:JST_PH_S3B-PH-K_1x03_P2.00mm_Horizontal",
+      "frames": [
+        "frame-08972e89a1f671"
+      ],
+      "owner": "frame-08972e89a1f671",
+      "pins": {
+        "1": {
+          "net": "/HP_L",
+          "function": "Pin_1_1",
+          "type": "passive"
+        },
+        "3": {
+          "net": "/HP_R",
+          "function": "Pin_3_3",
+          "type": "passive"
+        },
+        "2": {
+          "net": "/HP_RETURN",
+          "function": "Pin_2_2",
+          "type": "passive"
+        }
+      },
+      "onBoard": true,
+      "footprintStatus": "not_checked",
+      "page": 3,
+      "pages": [
+        3
+      ]
+    }
+  },
+  "coverage": {
+    "expectedReferences": [
+      "J1",
+      "J2"
+    ],
+    "coveredReferences": [
+      "J1",
+      "J2"
+    ],
+    "omittedReferences": [],
+    "expectedFrames": [
+      "frame-61e0da677bf54f",
+      "frame-08972e89a1f671"
+    ],
+    "complete": true
+  },
+  "findings": [],
+  "frames": [
+    {
+      "sheet": "BETTY-HP",
+      "page": 1,
+      "title": "PHONES",
+      "titles": [
+        "PHONES"
+      ],
+      "blocks": [
+        "J1"
+      ],
+      "references": [
+        "J1"
+      ],
+      "nets": [
+        "HP_L",
+        "HP_R",
+        "HP_RETURN"
+      ],
+      "notes": [
+        {
+          "kind": "pcb",
+          "text": "J1  /  Fit NRJ-NUT-MK. Rotate 90 degrees toward the right wall.  /  see C1 mechanical schedule",
+          "references": [
+            "J1"
+          ],
+          "evidence": {
+            "kind": "pcb",
+            "ref": "J1",
+            "text": "Fit NRJ-NUT-MK. Rotate 90 degrees toward the right wall.",
+            "source": "C1 mechanical schedule",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": false
+        }
+      ],
+      "rect": [
+        99.06,
+        64.77,
+        43.18,
+        60.96
+      ],
+      "pageSize": [
+        297,
+        210
+      ],
+      "reason": "single block",
+      "supportPairs": [],
+      "id": "frame-61e0da677bf54f",
+      "unassignedFootprints": [],
+      "unverifiedFootprints": [
+        "J1"
+      ]
+    },
+    {
+      "sheet": "BETTY-HP",
+      "page": 1,
+      "title": "W03 / 3 contacts",
+      "titles": [
+        "W03 / 3 contacts"
+      ],
+      "blocks": [
+        "J2"
+      ],
+      "references": [
+        "J2"
+      ],
+      "nets": [
+        "HP_L",
+        "HP_R",
+        "HP_RETURN"
+      ],
+      "notes": [
+        {
+          "kind": "pcb",
+          "text": "J2  /  W03  Right face. Rear entry with front ring loose.  /  see C1 mechanical schedule",
+          "references": [
+            "J2"
+          ],
+          "evidence": {
+            "kind": "pcb",
+            "ref": "J2",
+            "text": "W03  Right face. Rear entry with front ring loose.",
+            "source": "C1 mechanical schedule",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": false
+        }
+      ],
+      "rect": [
+        152.4,
+        64.77,
+        43.18,
+        44.45
+      ],
+      "pageSize": [
+        297,
+        210
+      ],
+      "reason": "single block",
+      "supportPairs": [],
+      "id": "frame-08972e89a1f671",
+      "unassignedFootprints": [],
+      "unverifiedFootprints": [
+        "J2"
+      ]
+    }
+  ],
+  "theme": "engineering-professional",
+  "mode": "clean",
+  "ignoredErcChecks": [
+    "single_global_label",
+    "four_way_junction",
+    "simulation_model_issue",
+    "footprint_filter"
+  ],
+  "settings": {
+    "enabled": true,
+    "theme": {
+      "name": "engineering-professional",
+      "colors": {
+        "primary": "#092638",
+        "accent": "#04666E",
+        "secondary": "#405263",
+        "divider": "#D6E0E3",
+        "footer_divider": "#C7D4DB",
+        "background": "#FFFFFF",
+        "success": "#287A55",
+        "warning": "#B7791F",
+        "error": "#B83232"
+      },
+      "page": {
+        "width": 1120,
+        "height": 780,
+        "units": "pt",
+        "margin_left": 36,
+        "margin_right": 36,
+        "header_bottom": 81,
+        "footer_top": 730
+      },
+      "typography": {
+        "family": "Helvetica",
+        "bold_family": "Helvetica-Bold",
+        "page_title": 24,
+        "section_title": 14,
+        "body": 11,
+        "description": 13,
+        "metadata": 10,
+        "navigation": 11
+      },
+      "lines": {
+        "header_thickness": 1.3,
+        "footer_thickness": 1,
+        "divider_thickness": 0.55
+      }
+    },
+    "mode": "clean",
+    "includeIndex": true,
+    "includeBookmarks": true,
+    "includeReferenceIndex": true,
+    "includeFindings": false,
+    "minimumLabelSizePt": 8
+  },
+  "sourcePDF": "../handoff/BETTY-HP.pdf",
+  "fingerprints": {
+    "native": {
+      "BETTY-HP.kicad_sch": "84847fef8c5ca4872884b08d8660c709658c6b04b2e7c99a9873a33b646d5f4d",
+      "BETTY-HP.kicad_pro": "0e96a4b6cdc11f7ebaf307fca62ba7f2799f1aa252e7785a3332380a59e3cc26"
+    },
+    "pdf": "fb4633bd9c7a743dac8d45d47e6e47ea6c7445c02de9fff312a08ba4d9b861b9",
+    "netlist": "d783cbbdf932a672241abaa9229f6c17bd831c1a5e8fdd838b0afacf10aa8ff4"
+  },
+  "sourceSheets": 1,
+  "sheets": [
+    {
+      "id": "BETTY-HP",
+      "page": 1,
+      "nativePdfPage": 1,
+      "path": "/",
+      "file": "BETTY-HP.kicad_sch",
+      "title": "Headphone outlet",
+      "pageSize": [
+        297,
+        210
+      ],
+      "pdfRotation": 0,
+      "plotBoundsPt": [
+        0.0,
+        0.0,
+        841.89599609375,
+        595.2960205078125
+      ],
+      "mmToPt": [
+        2.8346666535143097,
+        2.834742954799107
+      ]
+    }
+  ],
+  "totalPages": 4,
+  "sections": {
+    "index": 1,
+    "view": 2,
+    "references": 1
+  },
+  "views": [
+    {
+      "frameId": "frame-61e0da677bf54f",
+      "id": "frame-61e0da677bf54f",
+      "parentId": null,
+      "kind": "detail",
+      "title": "PHONES",
+      "sourceSheet": "BETTY-HP",
+      "sourcePage": 1,
+      "geometryChecks": {
+        "protectedObjects": 27,
+        "visibleSymbols": 1,
+        "clippedObjects": 0,
+        "sourceEdgeObjects": 0,
+        "toleranceMm": 0.01
+      },
+      "references": [
+        "J1"
+      ],
+      "contextReferences": [],
+      "units": [
+        {
+          "reference": "J1",
+          "unit": 1,
+          "pads": [
+            "R",
+            "RN",
+            "S",
+            "SN",
+            "T",
+            "TN"
+          ]
+        }
+      ],
+      "nets": [
+        "HP_L",
+        "HP_R",
+        "HP_RETURN"
+      ],
+      "labelSizePt": 12.67,
+      "continuedWires": 3,
+      "coverage": "complete",
+      "warnings": [],
+      "page": 2,
+      "number": 1,
+      "assemblyNotes": [],
+      "pinMap": [
+        {
+          "terminal": "J1.R",
+          "net": "/HP_R",
+          "display": "HP_R",
+          "peers": [
+            "J2.3"
+          ],
+          "peerPage": 3,
+          "peerTerminal": "J2.3"
+        },
+        {
+          "terminal": "J1.RN",
+          "net": "unconnected-(J1-PadRN)",
+          "display": "NC",
+          "peers": [],
+          "peerPage": null,
+          "peerTerminal": null
+        },
+        {
+          "terminal": "J1.S",
+          "net": "/HP_RETURN",
+          "display": "HP_RETURN",
+          "peers": [
+            "J2.2"
+          ],
+          "peerPage": 3,
+          "peerTerminal": "J2.2"
+        },
+        {
+          "terminal": "J1.SN",
+          "net": "unconnected-(J1-PadSN)",
+          "display": "NC",
+          "peers": [],
+          "peerPage": null,
+          "peerTerminal": null
+        },
+        {
+          "terminal": "J1.T",
+          "net": "/HP_L",
+          "display": "HP_L",
+          "peers": [
+            "J2.1"
+          ],
+          "peerPage": 3,
+          "peerTerminal": "J2.1"
+        },
+        {
+          "terminal": "J1.TN",
+          "net": "unconnected-(J1-PadTN)",
+          "display": "NC",
+          "peers": [],
+          "peerPage": null,
+          "peerTerminal": null
+        }
+      ],
+      "sourceRectPt": [
+        278.53435,
+        181.33851,
+        405.47072,
+        358.68003
+      ],
+      "drawingRectPt": [
+        336.67865,
+        93.0,
+        783.32135,
+        717.0
+      ],
+      "pinMapPrinted": true,
+      "sourceRect": {
+        "x": 98.26,
+        "y": 63.97,
+        "width": 44.78,
+        "height": 62.56,
+        "units": "mm"
+      },
+      "unverifiedFootprints": [
+        "J1"
+      ],
+      "unassignedFootprints": [],
+      "findings": []
+    },
+    {
+      "frameId": "frame-08972e89a1f671",
+      "id": "frame-08972e89a1f671",
+      "parentId": null,
+      "kind": "detail",
+      "title": "W03 / 3 contacts",
+      "sourceSheet": "BETTY-HP",
+      "sourcePage": 1,
+      "geometryChecks": {
+        "protectedObjects": 15,
+        "visibleSymbols": 1,
+        "clippedObjects": 0,
+        "sourceEdgeObjects": 0,
+        "toleranceMm": 0.01
+      },
+      "references": [
+        "J2"
+      ],
+      "contextReferences": [],
+      "units": [
+        {
+          "reference": "J2",
+          "unit": 1,
+          "pads": [
+            "1",
+            "2",
+            "3"
+          ]
+        }
+      ],
+      "nets": [
+        "HP_L",
+        "HP_R",
+        "HP_RETURN"
+      ],
+      "labelSizePt": 17.21,
+      "continuedWires": 3,
+      "coverage": "complete",
+      "warnings": [],
+      "page": 3,
+      "number": 2,
+      "assemblyNotes": [],
+      "pinMap": [
+        {
+          "terminal": "J2.1",
+          "net": "/HP_L",
+          "display": "HP_L",
+          "peers": [
+            "J1.T"
+          ],
+          "peerPage": 2,
+          "peerTerminal": "J1.T"
+        },
+        {
+          "terminal": "J2.2",
+          "net": "/HP_RETURN",
+          "display": "HP_RETURN",
+          "peers": [
+            "J1.S"
+          ],
+          "peerPage": 2,
+          "peerTerminal": "J1.S"
+        },
+        {
+          "terminal": "J2.3",
+          "net": "/HP_R",
+          "display": "HP_R",
+          "peers": [
+            "J1.R"
+          ],
+          "peerPage": 2,
+          "peerTerminal": "J1.R"
+        }
+      ],
+      "sourceRectPt": [
+        429.73546,
+        181.33851,
+        556.67184,
+        311.87842
+      ],
+      "drawingRectPt": [
+        256.61273,
+        93.0,
+        863.38727,
+        717.0
+      ],
+      "sourceRect": {
+        "x": 151.6,
+        "y": 63.97,
+        "width": 44.78,
+        "height": 46.05,
+        "units": "mm"
+      },
+      "unverifiedFootprints": [
+        "J2"
+      ],
+      "unassignedFootprints": [],
+      "findings": []
+    }
+  ],
+  "detailPDF": "detail-views.pdf",
+  "publicationReport": "publication-report.json"
+}

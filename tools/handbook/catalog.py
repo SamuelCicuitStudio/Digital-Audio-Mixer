@@ -4,20 +4,30 @@
 # Each section is an ordered list of project-relative paths. A glob picks up
 # new files in an existing family. The generator rejects overlapping sections.
 APPS = {
+    "hardware/studio/index.html": (
+        "BETTY schematics",
+        "Follow a signal through six C1 boards and their physical cable contacts.",
+        "chip",
+    ),
     "control-ui/index.html": (
         "Mixer console",
         "Set up channels, EQ and monitor sends.",
         "sliders",
     ),
-    "mechanical/mixer-3d.html": (
-        "3D enclosure",
-        "Inspect the chassis, panels and PCB space.",
+    "mechanical/board-fit.html": (
+        "Board fit in 3D",
+        "Explore the six-board C1 layout, cable paths and fixing points.",
         "cube",
     ),
     "fpga/board-ui/html/index.html": (
         "FPGA explorer",
         "Follow logical ports and signal groups.",
         "chip",
+    ),
+    "mechanical/mixer-3d.html": (
+        "S020 enclosure and artwork",
+        "Compare the earlier panels and shell finish with the C1 layout.",
+        "cube",
     ),
     "docs/architecture/patch-planner.html": (
         "Patch planner",
@@ -59,12 +69,20 @@ TITLES = {
     "docs/progress/SESSION-TEMPLATE.md": "Session template",
     "control-ui/README.md": "Operating the mixer",
     "control-ui/FEATURES.md": "Console feature review",
+    "mechanical/BOARD-FIT.md": "Six-board layout and assembly order",
+    "mechanical/board-fit.step": "C1 mechanical assembly",
+    "mechanical/board-sizes.csv": "Board dimensions and local frames",
+    "mechanical/board-connectors.csv": "Connector positions and orientation",
+    "mechanical/board-cables.csv": "Cable paths and guide lengths",
+    "mechanical/board-mounts.csv": "Fixing positions and trial diameters",
+    "mechanical/board-gaps.csv": "Nominal gaps in the portable model",
+    "mechanical/board-seats.csv": "Panel contacts in the portable model",
     "mechanical/README.md": "Enclosure and connector fit",
     "mechanical/PACKAGING.md": "PCB limits, parts and cooling",
     "mechanical/labels/README.md": "Artwork and panel labels",
     "mechanical/labels/Betty-labels-A4.pdf": "Front and rear labels · A4",
     "mechanical/part-bounds.csv": "Component dimensions",
-    "mechanical/mixer-fit.step": "Populated mixer assembly",
+    "mechanical/mixer-fit.step": "S020 reference assembly",
     "mechanical/ucs-case-study.step": "Enclosure study",
     "mechanical/panel-study.dxf": "Panel study",
     "fpga/docs/FPGA-ARCHITECTURE-REVIEW.md": "Review before changing RTL",
@@ -227,7 +245,17 @@ CHAPTERS = [
         "cube",
         "Inspect enclosure fit, connector placement, panel drawings and print files.",
         {
-            "Enclosure": [
+            "C1 layout and retention": [
+                "mechanical/board-fit.html",
+                "mechanical/BOARD-FIT.md",
+                "mechanical/board-sizes.csv",
+                "mechanical/board-connectors.csv",
+                "mechanical/board-mounts.csv",
+                "mechanical/board-cables.csv",
+                "mechanical/board-gaps.csv",
+                "mechanical/board-seats.csv",
+            ],
+            "S020 enclosure reference": [
                 "mechanical/mixer-3d.html",
                 "mechanical/README.md",
                 "mechanical/PACKAGING.md",
@@ -261,6 +289,12 @@ CHAPTERS = [
         "plug",
         "Trace a cable to a functional block, then inspect signals and ownership.",
         {
+            "C1 board schematics": [
+                "hardware/README.md",
+                "hardware/studio/index.html",
+                "hardware/studio/harness.csv",
+                "hardware/REVIEW.md",
+            ],
             "System map": [
                 "docs/architecture/SYSTEM.md",
                 "docs/architecture/CONTROL-PLAN.md",

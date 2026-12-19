@@ -1,0 +1,4002 @@
+{
+  "root": "BETTY-TOP.kicad_sch",
+  "components": 8,
+  "terminals": 87,
+  "nativeConnectivity": "pass",
+  "signalMap": {
+    "file": "interfaces.svg",
+    "maps": 1,
+    "membersChecked": 52
+  },
+  "structure": {
+    "root": "BETTY-TOP.kicad_sch",
+    "files": 4,
+    "papers": {
+      "A4": 3,
+      "A3": 1
+    },
+    "status": "pass",
+    "overview": {
+      "file": "BETTY-TOP.kicad_sch",
+      "depth": 0,
+      "pins": 52,
+      "visiblePins": 52,
+      "noConnects": 0,
+      "illustratedPins": 0,
+      "linkedCards": 3,
+      "children": 3,
+      "busSegments": 2,
+      "wireSegments": 34
+    },
+    "overviews": 1,
+    "globalLabels": 0,
+    "hierarchicalLabels": 52,
+    "powerFlags": 0,
+    "issues": {},
+    "actions": [],
+    "tree": [
+      {
+        "file": "BETTY-TOP.kicad_sch",
+        "depth": 0,
+        "pins": 52,
+        "visiblePins": 52,
+        "noConnects": 0,
+        "illustratedPins": 0,
+        "linkedCards": 3,
+        "children": 3,
+        "busSegments": 2,
+        "wireSegments": 34
+      }
+    ]
+  },
+  "interfacePolicy": {
+    "globals": [],
+    "maxPaper": "A3"
+  },
+  "status": "verified",
+  "sheets": [
+    {
+      "id": "BETTY-TOP",
+      "paper": "A4",
+      "portrait": false,
+      "title": "FLEX 01-06 and MAIN L",
+      "directLinks": [
+        "F02_TRS_N",
+        "F02_TRS_P",
+        "F02_XLR_N",
+        "F02_XLR_P",
+        "F03_TRS_N",
+        "F03_TRS_P",
+        "F03_XLR_N",
+        "F03_XLR_P",
+        "F05_TRS_N",
+        "F05_TRS_P",
+        "F05_XLR_N",
+        "F05_XLR_P",
+        "F06_TRS_N",
+        "F06_TRS_P",
+        "F06_XLR_N",
+        "F06_XLR_P",
+        "MAIN_L_N",
+        "MAIN_L_P"
+      ],
+      "buses": [
+        {
+          "name": "{F04_TRS_N F04_TRS_P F04_XLR_N F04_XLR_P}",
+          "members": [
+            "F04_TRS_N",
+            "F04_TRS_P",
+            "F04_XLR_N",
+            "F04_XLR_P"
+          ],
+          "label": "{F04}",
+          "entries": 8,
+          "blocks": [
+            "Section_01",
+            "J8"
+          ]
+        },
+        {
+          "name": "{F01_TRS_N F01_TRS_P F01_XLR_N F01_XLR_P}",
+          "members": [
+            "F01_TRS_N",
+            "F01_TRS_P",
+            "F01_XLR_N",
+            "F01_XLR_P"
+          ],
+          "label": "{F01}",
+          "entries": 8,
+          "blocks": [
+            "J8",
+            "Section_03"
+          ]
+        }
+      ],
+      "labelLinks": [],
+      "alternatives": 3,
+      "childLinks": [
+        {
+          "sheet": "Section_01",
+          "box": [
+            41.91,
+            52.07,
+            43.18,
+            81.28
+          ]
+        },
+        {
+          "sheet": "J8",
+          "box": [
+            125.73,
+            52.07,
+            43.18,
+            81.28
+          ]
+        },
+        {
+          "sheet": "Section_03",
+          "box": [
+            209.55,
+            52.07,
+            43.18,
+            71.12
+          ]
+        }
+      ],
+      "metrics": {
+        "wires": 34,
+        "buses": 2,
+        "busEntries": 16,
+        "junctions": 0,
+        "wireTees": 0,
+        "pinTees": 0,
+        "maxDegree": 2,
+        "noConnects": 0,
+        "busTees": 0,
+        "fourWay": 0,
+        "unsplit": 0,
+        "symbols": 0,
+        "powerSymbols": 0,
+        "powerFlags": 0,
+        "grounds": 0,
+        "capacitors": 0,
+        "verticalCapacitors": 0,
+        "localLabels": 36,
+        "globalLabels": 0,
+        "hierarchicalLabels": 0,
+        "labelOnlyNets": 0,
+        "splitSignalPaths": 0,
+        "labels": 36,
+        "sheets": 3,
+        "sheetPins": 52,
+        "rectangles": 0,
+        "notes": 7,
+        "drawnWireMm": 1036.32,
+        "wireCrossings": 0,
+        "namedBusBranches": 16,
+        "wiredPinGroups": 0
+      },
+      "inkReview": {
+        "svg": "BETTY-TOP.svg",
+        "status": "clear",
+        "texts": 129,
+        "wireSegments": 50,
+        "warnings": [],
+        "coverage": {
+          "complete": true,
+          "skipped": {},
+          "overplots": 0
+        }
+      },
+      "plot": "svg/BETTY-TOP.svg"
+    },
+    {
+      "id": "Section_01",
+      "title": "MAIN-L / F04 / F05 / F06",
+      "paper": "A4",
+      "portrait": false,
+      "banner": false,
+      "positions": {
+        "J7": [
+          116.84,
+          15.24
+        ],
+        "J4": [
+          44.45,
+          74.93
+        ],
+        "J5": [
+          115.57,
+          74.93
+        ],
+        "J6": [
+          186.69,
+          74.93
+        ]
+      },
+      "functionalGroups": [],
+      "signalGuide": {
+        "printed": false,
+        "rows": [
+          {
+            "role": "SHARED",
+            "pages": [
+              3
+            ],
+            "nets": [
+              "F04_TRS_N",
+              "F04_TRS_P",
+              "F04_XLR_N",
+              "F04_XLR_P",
+              "F05_TRS_N",
+              "F05_TRS_P",
+              "F05_XLR_N",
+              "F05_XLR_P",
+              "F06_TRS_N",
+              "F06_TRS_P",
+              "F06_XLR_N",
+              "F06_XLR_P",
+              "MAIN_L_N",
+              "MAIN_L_P"
+            ],
+            "line": "SHARED  p. 3  J8     F04_TRS_N, F04_TRS_P, F04_XLR_N, F04_XLR_P, F05_TRS_N, F05_TRS_P, F05_XLR_N, F05_XLR_P, F06_TRS_N, F06_TRS_P, F06_XLR_N, F06_XLR_P, MAIN_L_N, MAIN_L_P"
+          }
+        ]
+      },
+      "sharedFrames": [],
+      "alternatives": 36,
+      "score": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0.997,
+        30497,
+        0
+      ],
+      "directLinks": [],
+      "labelLinks": [],
+      "partialLinks": {},
+      "buses": [],
+      "metrics": {
+        "wires": 72,
+        "buses": 0,
+        "busEntries": 0,
+        "junctions": 0,
+        "wireTees": 0,
+        "pinTees": 0,
+        "maxDegree": 2,
+        "noConnects": 0,
+        "busTees": 0,
+        "fourWay": 0,
+        "unsplit": 0,
+        "symbols": 7,
+        "powerSymbols": 11,
+        "powerFlags": 0,
+        "grounds": 3,
+        "capacitors": 0,
+        "verticalCapacitors": 0,
+        "localLabels": 0,
+        "globalLabels": 0,
+        "hierarchicalLabels": 14,
+        "labelOnlyNets": 0,
+        "splitSignalPaths": 0,
+        "labels": 14,
+        "sheets": 0,
+        "sheetPins": 0,
+        "rectangles": 4,
+        "notes": 4,
+        "drawnWireMm": 426.72,
+        "wireCrossings": 0,
+        "namedBusBranches": 0,
+        "wiredPinGroups": 0
+      },
+      "inkReview": {
+        "svg": "BETTY-TOP-Section_01.svg",
+        "status": "clear",
+        "texts": 108,
+        "wireSegments": 72,
+        "warnings": [],
+        "coverage": {
+          "complete": true,
+          "skipped": {},
+          "overplots": 0
+        }
+      },
+      "plot": "svg/BETTY-TOP-Section_01.svg"
+    },
+    {
+      "id": "J8",
+      "title": "W01 / 40 contacts",
+      "paper": "A3",
+      "portrait": true,
+      "banner": true,
+      "positions": {
+        "J8": [
+          95.25,
+          34.29
+        ]
+      },
+      "functionalGroups": [],
+      "signalGuide": {
+        "printed": true,
+        "rows": [
+          {
+            "role": "SHARED",
+            "pages": [
+              2
+            ],
+            "nets": [
+              "F04_TRS_N",
+              "F04_TRS_P",
+              "F04_XLR_N",
+              "F04_XLR_P",
+              "F05_TRS_N",
+              "F05_TRS_P",
+              "F05_XLR_N",
+              "F05_XLR_P",
+              "F06_TRS_N",
+              "F06_TRS_P",
+              "F06_XLR_N",
+              "F06_XLR_P",
+              "MAIN_L_N",
+              "MAIN_L_P"
+            ],
+            "line": "SHARED  p. 2  Section_01     F04_TRS_N, F04_TRS_P, F04_XLR_N, F04_XLR_P, F05_TRS_N, F05_TRS_P, F05_XLR_N, F05_XLR_P, F06_TRS_N, F06_TRS_P, F06_XLR_N, F06_XLR_P, MAIN_L_N, MAIN_L_P"
+          },
+          {
+            "role": "SHARED",
+            "pages": [
+              4
+            ],
+            "nets": [
+              "F01_TRS_N",
+              "F01_TRS_P",
+              "F01_XLR_N",
+              "F01_XLR_P",
+              "F02_TRS_N",
+              "F02_TRS_P",
+              "F02_XLR_N",
+              "F02_XLR_P",
+              "F03_TRS_N",
+              "F03_TRS_P",
+              "F03_XLR_N",
+              "F03_XLR_P"
+            ],
+            "line": "SHARED  p. 4  Section_03     F01_TRS_N, F01_TRS_P, F01_XLR_N, F01_XLR_P, F02_TRS_N, F02_TRS_P, F02_XLR_N, F02_XLR_P, F03_TRS_N, F03_TRS_P, F03_XLR_N, F03_XLR_P"
+          }
+        ]
+      },
+      "sharedFrames": [],
+      "alternatives": 1,
+      "score": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.9785,
+        34806,
+        0
+      ],
+      "directLinks": [],
+      "labelLinks": [],
+      "partialLinks": {},
+      "buses": [],
+      "metrics": {
+        "wires": 184,
+        "buses": 0,
+        "busEntries": 0,
+        "junctions": 0,
+        "wireTees": 0,
+        "pinTees": 0,
+        "maxDegree": 2,
+        "noConnects": 1,
+        "busTees": 0,
+        "fourWay": 0,
+        "unsplit": 0,
+        "symbols": 1,
+        "powerSymbols": 14,
+        "powerFlags": 0,
+        "grounds": 7,
+        "capacitors": 0,
+        "verticalCapacitors": 0,
+        "localLabels": 0,
+        "globalLabels": 0,
+        "hierarchicalLabels": 26,
+        "labelOnlyNets": 0,
+        "splitSignalPaths": 0,
+        "labels": 26,
+        "sheets": 0,
+        "sheetPins": 0,
+        "rectangles": 1,
+        "notes": 15,
+        "drawnWireMm": 4476.75,
+        "wireCrossings": 0,
+        "namedBusBranches": 0,
+        "wiredPinGroups": 0
+      },
+      "inkReview": {
+        "svg": "BETTY-TOP-J8.svg",
+        "status": "clear",
+        "texts": 135,
+        "wireSegments": 184,
+        "warnings": [],
+        "coverage": {
+          "complete": true,
+          "skipped": {},
+          "overplots": 0
+        }
+      },
+      "plot": "svg/BETTY-TOP-J8.svg"
+    },
+    {
+      "id": "Section_03",
+      "title": "F01 / F02 / F03",
+      "paper": "A4",
+      "portrait": false,
+      "banner": true,
+      "positions": {
+        "J1": [
+          44.45,
+          50.8
+        ],
+        "J2": [
+          115.57,
+          50.8
+        ],
+        "J3": [
+          186.69,
+          50.8
+        ]
+      },
+      "functionalGroups": [],
+      "signalGuide": {
+        "printed": true,
+        "rows": [
+          {
+            "role": "SHARED",
+            "pages": [
+              3
+            ],
+            "nets": [
+              "F01_TRS_N",
+              "F01_TRS_P",
+              "F01_XLR_N",
+              "F01_XLR_P",
+              "F02_TRS_N",
+              "F02_TRS_P",
+              "F02_XLR_N",
+              "F02_XLR_P",
+              "F03_TRS_N",
+              "F03_TRS_P",
+              "F03_XLR_N",
+              "F03_XLR_P"
+            ],
+            "line": "SHARED  p. 3  J8     F01_TRS_N, F01_TRS_P, F01_XLR_N, F01_XLR_P, F02_TRS_N, F02_TRS_P, F02_XLR_N, F02_XLR_P, F03_TRS_N, F03_TRS_P, F03_XLR_N, F03_XLR_P"
+          }
+        ]
+      },
+      "sharedFrames": [],
+      "alternatives": 18,
+      "score": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.7842,
+        18140,
+        0
+      ],
+      "directLinks": [],
+      "labelLinks": [],
+      "partialLinks": {},
+      "buses": [],
+      "metrics": {
+        "wires": 63,
+        "buses": 0,
+        "busEntries": 0,
+        "junctions": 0,
+        "wireTees": 0,
+        "pinTees": 0,
+        "maxDegree": 2,
+        "noConnects": 0,
+        "busTees": 0,
+        "fourWay": 0,
+        "unsplit": 0,
+        "symbols": 6,
+        "powerSymbols": 9,
+        "powerFlags": 0,
+        "grounds": 3,
+        "capacitors": 0,
+        "verticalCapacitors": 0,
+        "localLabels": 0,
+        "globalLabels": 0,
+        "hierarchicalLabels": 12,
+        "labelOnlyNets": 0,
+        "splitSignalPaths": 0,
+        "labels": 12,
+        "sheets": 0,
+        "sheetPins": 0,
+        "rectangles": 3,
+        "notes": 6,
+        "drawnWireMm": 369.57,
+        "wireCrossings": 0,
+        "namedBusBranches": 0,
+        "wiredPinGroups": 0
+      },
+      "inkReview": {
+        "svg": "BETTY-TOP-Section_03.svg",
+        "status": "clear",
+        "texts": 97,
+        "wireSegments": 63,
+        "warnings": [],
+        "coverage": {
+          "complete": true,
+          "skipped": {},
+          "overplots": 0
+        }
+      },
+      "plot": "svg/BETTY-TOP-Section_03.svg"
+    }
+  ],
+  "warnings": [],
+  "bypassReview": [],
+  "blocks": [
+    {
+      "id": "J1",
+      "renderer": "device",
+      "box": [
+        64.77,
+        87.63
+      ],
+      "missingRatings": {},
+      "references": [
+        "J1"
+      ],
+      "partFacts": {
+        "J1": [
+          "NCJ6FA-H",
+          "Connector_Audio:Jack_XLR-6.35mm_Neutrik_NCJ6FA-H_Horizontal"
+        ]
+      },
+      "sourceComponents": 1,
+      "sourceTerminals": 7,
+      "bendExits": [],
+      "routedPorts": [
+        "F01_XLR_P",
+        "F01_XLR_N",
+        "F01_TRS_N",
+        "F01_TRS_P"
+      ],
+      "labelRepairs": [],
+      "reading": {
+        "notes": [],
+        "review": [],
+        "design": "",
+        "lines": []
+      },
+      "symbol": {
+        "family": "Connector_Audio:NCJ6FA-H",
+        "units": [
+          {
+            "groups": [
+              "Connector_Audio:NCJ6FA-H"
+            ],
+            "unit": 1,
+            "mirrored": false,
+            "left": [
+              "1"
+            ],
+            "right": [
+              "2"
+            ],
+            "power": [],
+            "ground": [
+              "3",
+              "G"
+            ]
+          },
+          {
+            "groups": [
+              "Connector_Audio:NCJ6FA-H"
+            ],
+            "unit": 2,
+            "mirrored": false,
+            "left": [],
+            "right": [
+              "R",
+              "S",
+              "T"
+            ],
+            "power": [],
+            "ground": []
+          }
+        ],
+        "mirrored": false
+      },
+      "localCandidates": 1,
+      "sourceIssues": []
+    },
+    {
+      "id": "J2",
+      "renderer": "device",
+      "box": [
+        64.77,
+        87.63
+      ],
+      "missingRatings": {},
+      "references": [
+        "J2"
+      ],
+      "partFacts": {
+        "J2": [
+          "NCJ6FA-H",
+          "Connector_Audio:Jack_XLR-6.35mm_Neutrik_NCJ6FA-H_Horizontal"
+        ]
+      },
+      "sourceComponents": 1,
+      "sourceTerminals": 7,
+      "bendExits": [],
+      "routedPorts": [
+        "F02_XLR_P",
+        "F02_XLR_N",
+        "F02_TRS_N",
+        "F02_TRS_P"
+      ],
+      "labelRepairs": [],
+      "reading": {
+        "notes": [],
+        "review": [],
+        "design": "",
+        "lines": []
+      },
+      "symbol": {
+        "family": "Connector_Audio:NCJ6FA-H",
+        "units": [
+          {
+            "groups": [
+              "Connector_Audio:NCJ6FA-H"
+            ],
+            "unit": 1,
+            "mirrored": false,
+            "left": [
+              "1"
+            ],
+            "right": [
+              "2"
+            ],
+            "power": [],
+            "ground": [
+              "3",
+              "G"
+            ]
+          },
+          {
+            "groups": [
+              "Connector_Audio:NCJ6FA-H"
+            ],
+            "unit": 2,
+            "mirrored": false,
+            "left": [],
+            "right": [
+              "R",
+              "S",
+              "T"
+            ],
+            "power": [],
+            "ground": []
+          }
+        ],
+        "mirrored": false
+      },
+      "localCandidates": 1,
+      "sourceIssues": []
+    },
+    {
+      "id": "J3",
+      "renderer": "device",
+      "box": [
+        64.77,
+        87.63
+      ],
+      "missingRatings": {},
+      "references": [
+        "J3"
+      ],
+      "partFacts": {
+        "J3": [
+          "NCJ6FA-H",
+          "Connector_Audio:Jack_XLR-6.35mm_Neutrik_NCJ6FA-H_Horizontal"
+        ]
+      },
+      "sourceComponents": 1,
+      "sourceTerminals": 7,
+      "bendExits": [],
+      "routedPorts": [
+        "F03_XLR_P",
+        "F03_XLR_N",
+        "F03_TRS_N",
+        "F03_TRS_P"
+      ],
+      "labelRepairs": [],
+      "reading": {
+        "notes": [],
+        "review": [],
+        "design": "",
+        "lines": []
+      },
+      "symbol": {
+        "family": "Connector_Audio:NCJ6FA-H",
+        "units": [
+          {
+            "groups": [
+              "Connector_Audio:NCJ6FA-H"
+            ],
+            "unit": 1,
+            "mirrored": false,
+            "left": [
+              "1"
+            ],
+            "right": [
+              "2"
+            ],
+            "power": [],
+            "ground": [
+              "3",
+              "G"
+            ]
+          },
+          {
+            "groups": [
+              "Connector_Audio:NCJ6FA-H"
+            ],
+            "unit": 2,
+            "mirrored": false,
+            "left": [],
+            "right": [
+              "R",
+              "S",
+              "T"
+            ],
+            "power": [],
+            "ground": []
+          }
+        ],
+        "mirrored": false
+      },
+      "localCandidates": 1,
+      "sourceIssues": []
+    },
+    {
+      "id": "J4",
+      "renderer": "device",
+      "box": [
+        64.77,
+        87.63
+      ],
+      "missingRatings": {},
+      "references": [
+        "J4"
+      ],
+      "partFacts": {
+        "J4": [
+          "NCJ6FA-H",
+          "Connector_Audio:Jack_XLR-6.35mm_Neutrik_NCJ6FA-H_Horizontal"
+        ]
+      },
+      "sourceComponents": 1,
+      "sourceTerminals": 7,
+      "bendExits": [],
+      "routedPorts": [
+        "F04_XLR_P",
+        "F04_XLR_N",
+        "F04_TRS_N",
+        "F04_TRS_P"
+      ],
+      "labelRepairs": [],
+      "reading": {
+        "notes": [],
+        "review": [],
+        "design": "",
+        "lines": []
+      },
+      "symbol": {
+        "family": "Connector_Audio:NCJ6FA-H",
+        "units": [
+          {
+            "groups": [
+              "Connector_Audio:NCJ6FA-H"
+            ],
+            "unit": 1,
+            "mirrored": false,
+            "left": [
+              "1"
+            ],
+            "right": [
+              "2"
+            ],
+            "power": [],
+            "ground": [
+              "3",
+              "G"
+            ]
+          },
+          {
+            "groups": [
+              "Connector_Audio:NCJ6FA-H"
+            ],
+            "unit": 2,
+            "mirrored": false,
+            "left": [],
+            "right": [
+              "R",
+              "S",
+              "T"
+            ],
+            "power": [],
+            "ground": []
+          }
+        ],
+        "mirrored": false
+      },
+      "localCandidates": 1,
+      "sourceIssues": []
+    },
+    {
+      "id": "J5",
+      "renderer": "device",
+      "box": [
+        64.77,
+        87.63
+      ],
+      "missingRatings": {},
+      "references": [
+        "J5"
+      ],
+      "partFacts": {
+        "J5": [
+          "NCJ6FA-H",
+          "Connector_Audio:Jack_XLR-6.35mm_Neutrik_NCJ6FA-H_Horizontal"
+        ]
+      },
+      "sourceComponents": 1,
+      "sourceTerminals": 7,
+      "bendExits": [],
+      "routedPorts": [
+        "F05_XLR_P",
+        "F05_XLR_N",
+        "F05_TRS_N",
+        "F05_TRS_P"
+      ],
+      "labelRepairs": [],
+      "reading": {
+        "notes": [],
+        "review": [],
+        "design": "",
+        "lines": []
+      },
+      "symbol": {
+        "family": "Connector_Audio:NCJ6FA-H",
+        "units": [
+          {
+            "groups": [
+              "Connector_Audio:NCJ6FA-H"
+            ],
+            "unit": 1,
+            "mirrored": false,
+            "left": [
+              "1"
+            ],
+            "right": [
+              "2"
+            ],
+            "power": [],
+            "ground": [
+              "3",
+              "G"
+            ]
+          },
+          {
+            "groups": [
+              "Connector_Audio:NCJ6FA-H"
+            ],
+            "unit": 2,
+            "mirrored": false,
+            "left": [],
+            "right": [
+              "R",
+              "S",
+              "T"
+            ],
+            "power": [],
+            "ground": []
+          }
+        ],
+        "mirrored": false
+      },
+      "localCandidates": 1,
+      "sourceIssues": []
+    },
+    {
+      "id": "J6",
+      "renderer": "device",
+      "box": [
+        64.77,
+        87.63
+      ],
+      "missingRatings": {},
+      "references": [
+        "J6"
+      ],
+      "partFacts": {
+        "J6": [
+          "NCJ6FA-H",
+          "Connector_Audio:Jack_XLR-6.35mm_Neutrik_NCJ6FA-H_Horizontal"
+        ]
+      },
+      "sourceComponents": 1,
+      "sourceTerminals": 7,
+      "bendExits": [],
+      "routedPorts": [
+        "F06_XLR_P",
+        "F06_XLR_N",
+        "F06_TRS_N",
+        "F06_TRS_P"
+      ],
+      "labelRepairs": [],
+      "reading": {
+        "notes": [],
+        "review": [],
+        "design": "",
+        "lines": []
+      },
+      "symbol": {
+        "family": "Connector_Audio:NCJ6FA-H",
+        "units": [
+          {
+            "groups": [
+              "Connector_Audio:NCJ6FA-H"
+            ],
+            "unit": 1,
+            "mirrored": false,
+            "left": [
+              "1"
+            ],
+            "right": [
+              "2"
+            ],
+            "power": [],
+            "ground": [
+              "3",
+              "G"
+            ]
+          },
+          {
+            "groups": [
+              "Connector_Audio:NCJ6FA-H"
+            ],
+            "unit": 2,
+            "mirrored": false,
+            "left": [],
+            "right": [
+              "R",
+              "S",
+              "T"
+            ],
+            "power": [],
+            "ground": []
+          }
+        ],
+        "mirrored": false
+      },
+      "localCandidates": 1,
+      "sourceIssues": []
+    },
+    {
+      "id": "J7",
+      "renderer": "device",
+      "box": [
+        60.96,
+        50.8
+      ],
+      "missingRatings": {},
+      "references": [
+        "J7"
+      ],
+      "partFacts": {
+        "J7": [
+          "NC3MAH",
+          "Connector_Audio:Jack_XLR_Neutrik_NC3MAH_Horizontal"
+        ]
+      },
+      "sourceComponents": 1,
+      "sourceTerminals": 4,
+      "bendExits": [],
+      "routedPorts": [
+        "MAIN_L_P",
+        "MAIN_L_N"
+      ],
+      "labelRepairs": [],
+      "reading": {
+        "notes": [],
+        "review": [],
+        "design": "",
+        "lines": []
+      },
+      "symbol": {
+        "family": "Connector_Audio:NC3MAH",
+        "units": [
+          {
+            "groups": [
+              "Connector_Audio:NC3MAH"
+            ],
+            "unit": 1,
+            "mirrored": false,
+            "left": [
+              "1"
+            ],
+            "right": [
+              "2"
+            ],
+            "power": [],
+            "ground": [
+              "G",
+              "3"
+            ]
+          }
+        ],
+        "mirrored": false
+      },
+      "localCandidates": 1,
+      "sourceIssues": []
+    },
+    {
+      "id": "J8",
+      "renderer": "device",
+      "box": [
+        105.41,
+        330.2
+      ],
+      "missingRatings": {},
+      "references": [
+        "J8"
+      ],
+      "partFacts": {
+        "J8": [
+          "FH12-40S-0.5SH(55)",
+          "Connector_FFC-FPC:Hirose_FH12-40S-0.5SH_1x40-1MP_P0.50mm_Horizontal"
+        ]
+      },
+      "sourceComponents": 1,
+      "sourceTerminals": 41,
+      "bendExits": [],
+      "routedPorts": [
+        "F01_XLR_P",
+        "F01_XLR_N",
+        "F01_TRS_P",
+        "F01_TRS_N",
+        "F02_XLR_P",
+        "F02_XLR_N",
+        "F02_TRS_P",
+        "F02_TRS_N",
+        "F03_XLR_P",
+        "F03_XLR_N",
+        "F03_TRS_P",
+        "F03_TRS_N",
+        "F04_XLR_P",
+        "F04_XLR_N",
+        "F04_TRS_P",
+        "F04_TRS_N",
+        "F05_XLR_P",
+        "F05_XLR_N",
+        "F05_TRS_P",
+        "F05_TRS_N",
+        "F06_XLR_P",
+        "F06_XLR_N",
+        "F06_TRS_P",
+        "F06_TRS_N",
+        "MAIN_L_P",
+        "MAIN_L_N"
+      ],
+      "labelRepairs": [],
+      "reading": {
+        "notes": [
+          {
+            "kind": "pcb",
+            "text": "J8  /  W01  Flip lock. Pre-fit the row end. Check actuator travel and tail side.  /  see C1 mechanical schedule",
+            "references": [
+              "J8"
+            ],
+            "evidence": {
+              "kind": "pcb",
+              "ref": "J8",
+              "text": "W01  Flip lock. Pre-fit the row end. Check actuator travel and tail side.",
+              "source": "C1 mechanical schedule",
+              "missing": [],
+              "status": "specified"
+            },
+            "printed": true
+          }
+        ],
+        "review": [],
+        "design": "",
+        "lines": [
+          "J8",
+          "  - PCB   W01  Flip lock. Pre-fit the row end. Check actuator",
+          "    travel and tail side.   [C1 mechanical schedule]"
+        ]
+      },
+      "symbol": {
+        "family": "Connector_Generic_MountingPin:Conn_01x40_MountingPin",
+        "units": [
+          {
+            "groups": [
+              "Connector_Generic_MountingPin:Conn_01x40_MountingPin"
+            ],
+            "unit": 1,
+            "mirrored": true,
+            "left": [],
+            "right": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10",
+              "11",
+              "12",
+              "13",
+              "14",
+              "15",
+              "16",
+              "17",
+              "18",
+              "19",
+              "20",
+              "21",
+              "22",
+              "23",
+              "24",
+              "25",
+              "26",
+              "27",
+              "28",
+              "29",
+              "30",
+              "31",
+              "32",
+              "33",
+              "34",
+              "35",
+              "36",
+              "37",
+              "38",
+              "39",
+              "40"
+            ],
+            "power": [],
+            "ground": [
+              "MP"
+            ]
+          }
+        ],
+        "mirrored": true
+      },
+      "localCandidates": 1,
+      "sourceIssues": []
+    }
+  ],
+  "frames": [
+    {
+      "sheet": "Section_01",
+      "page": 2,
+      "title": "MAIN-L",
+      "titles": [
+        "MAIN-L"
+      ],
+      "blocks": [
+        "J7"
+      ],
+      "references": [
+        "J7"
+      ],
+      "nets": [
+        "CHASSIS",
+        "MAIN_L_N",
+        "MAIN_L_P"
+      ],
+      "notes": [],
+      "rect": [
+        116.84,
+        15.24,
+        60.96,
+        50.8
+      ],
+      "pageSize": [
+        297,
+        210
+      ],
+      "reason": "single block"
+    },
+    {
+      "sheet": "Section_01",
+      "page": 2,
+      "title": "F04",
+      "titles": [
+        "F04"
+      ],
+      "blocks": [
+        "J4"
+      ],
+      "references": [
+        "J4"
+      ],
+      "nets": [
+        "CHASSIS",
+        "F04_TRS_N",
+        "F04_TRS_P",
+        "F04_XLR_N",
+        "F04_XLR_P",
+        "GND"
+      ],
+      "notes": [],
+      "rect": [
+        44.45,
+        74.93,
+        64.77,
+        87.63
+      ],
+      "pageSize": [
+        297,
+        210
+      ],
+      "reason": "single block"
+    },
+    {
+      "sheet": "Section_01",
+      "page": 2,
+      "title": "F05",
+      "titles": [
+        "F05"
+      ],
+      "blocks": [
+        "J5"
+      ],
+      "references": [
+        "J5"
+      ],
+      "nets": [
+        "CHASSIS",
+        "F05_TRS_N",
+        "F05_TRS_P",
+        "F05_XLR_N",
+        "F05_XLR_P",
+        "GND"
+      ],
+      "notes": [],
+      "rect": [
+        115.57,
+        74.93,
+        64.77,
+        87.63
+      ],
+      "pageSize": [
+        297,
+        210
+      ],
+      "reason": "single block"
+    },
+    {
+      "sheet": "Section_01",
+      "page": 2,
+      "title": "F06",
+      "titles": [
+        "F06"
+      ],
+      "blocks": [
+        "J6"
+      ],
+      "references": [
+        "J6"
+      ],
+      "nets": [
+        "CHASSIS",
+        "F06_TRS_N",
+        "F06_TRS_P",
+        "F06_XLR_N",
+        "F06_XLR_P",
+        "GND"
+      ],
+      "notes": [],
+      "rect": [
+        186.69,
+        74.93,
+        64.77,
+        87.63
+      ],
+      "pageSize": [
+        297,
+        210
+      ],
+      "reason": "single block"
+    },
+    {
+      "sheet": "J8",
+      "page": 3,
+      "title": "W01 / 40 contacts",
+      "titles": [
+        "W01 / 40 contacts"
+      ],
+      "blocks": [
+        "J8"
+      ],
+      "references": [
+        "J8"
+      ],
+      "nets": [
+        "CHASSIS",
+        "F01_TRS_N",
+        "F01_TRS_P",
+        "F01_XLR_N",
+        "F01_XLR_P",
+        "F02_TRS_N",
+        "F02_TRS_P",
+        "F02_XLR_N",
+        "F02_XLR_P",
+        "F03_TRS_N",
+        "F03_TRS_P",
+        "F03_XLR_N",
+        "F03_XLR_P",
+        "F04_TRS_N",
+        "F04_TRS_P",
+        "F04_XLR_N",
+        "F04_XLR_P",
+        "F05_TRS_N",
+        "F05_TRS_P",
+        "F05_XLR_N",
+        "F05_XLR_P",
+        "F06_TRS_N",
+        "F06_TRS_P",
+        "F06_XLR_N",
+        "F06_XLR_P",
+        "GND",
+        "MAIN_L_N",
+        "MAIN_L_P"
+      ],
+      "notes": [
+        {
+          "kind": "pcb",
+          "text": "J8  /  W01  Flip lock. Pre-fit the row end. Check actuator travel and tail side.  /  see C1 mechanical schedule",
+          "references": [
+            "J8"
+          ],
+          "evidence": {
+            "kind": "pcb",
+            "ref": "J8",
+            "text": "W01  Flip lock. Pre-fit the row end. Check actuator travel and tail side.",
+            "source": "C1 mechanical schedule",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        }
+      ],
+      "rect": [
+        95.25,
+        34.29,
+        105.41,
+        330.2
+      ],
+      "pageSize": [
+        297,
+        420
+      ],
+      "reason": "single block"
+    },
+    {
+      "sheet": "Section_03",
+      "page": 4,
+      "title": "F01",
+      "titles": [
+        "F01"
+      ],
+      "blocks": [
+        "J1"
+      ],
+      "references": [
+        "J1"
+      ],
+      "nets": [
+        "CHASSIS",
+        "F01_TRS_N",
+        "F01_TRS_P",
+        "F01_XLR_N",
+        "F01_XLR_P",
+        "GND"
+      ],
+      "notes": [],
+      "rect": [
+        44.45,
+        50.8,
+        64.77,
+        87.63
+      ],
+      "pageSize": [
+        297,
+        210
+      ],
+      "reason": "single block"
+    },
+    {
+      "sheet": "Section_03",
+      "page": 4,
+      "title": "F02",
+      "titles": [
+        "F02"
+      ],
+      "blocks": [
+        "J2"
+      ],
+      "references": [
+        "J2"
+      ],
+      "nets": [
+        "CHASSIS",
+        "F02_TRS_N",
+        "F02_TRS_P",
+        "F02_XLR_N",
+        "F02_XLR_P",
+        "GND"
+      ],
+      "notes": [],
+      "rect": [
+        115.57,
+        50.8,
+        64.77,
+        87.63
+      ],
+      "pageSize": [
+        297,
+        210
+      ],
+      "reason": "single block"
+    },
+    {
+      "sheet": "Section_03",
+      "page": 4,
+      "title": "F03",
+      "titles": [
+        "F03"
+      ],
+      "blocks": [
+        "J3"
+      ],
+      "references": [
+        "J3"
+      ],
+      "nets": [
+        "CHASSIS",
+        "F03_TRS_N",
+        "F03_TRS_P",
+        "F03_XLR_N",
+        "F03_XLR_P",
+        "GND"
+      ],
+      "notes": [],
+      "rect": [
+        186.69,
+        50.8,
+        64.77,
+        87.63
+      ],
+      "pageSize": [
+        297,
+        210
+      ],
+      "reason": "single block"
+    }
+  ],
+  "readability": {
+    "circuitPages": [
+      {
+        "sheet": "Section_01",
+        "paper": "A4",
+        "parts": 4,
+        "pins": 25,
+        "frames": 4,
+        "frameFill": 0.598,
+        "portrait": false,
+        "reviewFit": {
+          "viewportPx": [
+            1920,
+            1080
+          ],
+          "nominalLabelPx": 6.53,
+          "targetLabelPx": 6,
+          "meetsTarget": true,
+          "zoomForTarget": 1
+        }
+      },
+      {
+        "sheet": "J8",
+        "paper": "A3",
+        "parts": 1,
+        "pins": 41,
+        "frames": 1,
+        "frameFill": 0.391,
+        "portrait": true,
+        "reviewFit": {
+          "viewportPx": [
+            1920,
+            1080
+          ],
+          "nominalLabelPx": 3.27,
+          "targetLabelPx": 6,
+          "meetsTarget": false,
+          "zoomForTarget": 1.84
+        }
+      },
+      {
+        "sheet": "Section_03",
+        "paper": "A4",
+        "parts": 3,
+        "pins": 21,
+        "frames": 3,
+        "frameFill": 0.506,
+        "portrait": false,
+        "reviewFit": {
+          "viewportPx": [
+            1920,
+            1080
+          ],
+          "nominalLabelPx": 6.53,
+          "targetLabelPx": 6,
+          "meetsTarget": true,
+          "zoomForTarget": 1
+        }
+      }
+    ],
+    "paperLimit": "A3",
+    "wholePageView": {
+      "viewportPx": [
+        1920,
+        1080
+      ],
+      "nominalLabelPx": 3.27,
+      "targetLabelPx": 6,
+      "meetsTarget": false,
+      "zoomForTarget": 1.84
+    },
+    "physicalParts": 8,
+    "physicalPins": 87,
+    "signalCount": 26,
+    "sheetSignals": [
+      "F01_TRS_N",
+      "F01_TRS_P",
+      "F01_XLR_N",
+      "F01_XLR_P",
+      "F02_TRS_N",
+      "F02_TRS_P",
+      "F02_XLR_N",
+      "F02_XLR_P",
+      "F03_TRS_N",
+      "F03_TRS_P",
+      "F03_XLR_N",
+      "F03_XLR_P",
+      "F04_TRS_N",
+      "F04_TRS_P",
+      "F04_XLR_N",
+      "F04_XLR_P",
+      "F05_TRS_N",
+      "F05_TRS_P",
+      "F05_XLR_N",
+      "F05_XLR_P",
+      "F06_TRS_N",
+      "F06_TRS_P",
+      "F06_XLR_N",
+      "F06_XLR_P",
+      "MAIN_L_N",
+      "MAIN_L_P"
+    ],
+    "fallbackSignals": [],
+    "partialSignals": [],
+    "isolatedSignals": [],
+    "detachedSupport": [],
+    "splitInputFilters": [],
+    "guideOnlyInViewer": [
+      "Section_01"
+    ],
+    "untracedMemory": [],
+    "preferredPairs": 0,
+    "splitPairs": [],
+    "wireCrossings": 0,
+    "drawnWireMm": 6309.36,
+    "printedConflicts": 0
+  },
+  "planning": {
+    "rationale": "An overview and 3 circuit sheets hold 8 parts. With an A3 limit, a 1.27 mm label is about 3.27 px at the smallest whole-page view on a 1920 x 1080 display. About 1.84x zoom reaches the 6 px review target. No tested single sheet satisfied the constraints and native checks. 26 signals cross sheet boundaries. The selected drawing has 0 label fallbacks, 0 print conflicts and 0 wire crossings. The signal guide fits only in the review viewer for Section_01.",
+    "selected": "3 sections",
+    "alternatives": [
+      {
+        "choice": "flat",
+        "groups": [
+          [
+            "J7",
+            "J8",
+            "J1",
+            "J2",
+            "J3",
+            "J4",
+            "J5",
+            "J6"
+          ]
+        ],
+        "proposal": 0,
+        "failedFit": true,
+        "rejected": "No fit on any sheet up to A3 for ['J7', 'J8', 'J1', 'J2', 'J3', 'J4', 'J5', 'J6']. Check the page groups and policy.maxPaper before changing the review limit."
+      },
+      {
+        "choice": "flat with alternate unit policy",
+        "groups": [
+          [
+            "J7",
+            "J8",
+            "J1",
+            "J2",
+            "J3",
+            "J4",
+            "J5",
+            "J6"
+          ]
+        ],
+        "proposal": 1,
+        "failedFit": true,
+        "rejected": "No fit on any sheet up to A3 for ['J7', 'J8', 'J1', 'J2', 'J3', 'J4', 'J5', 'J6']. Check the page groups and policy.maxPaper before changing the review limit."
+      },
+      {
+        "choice": "2 sections",
+        "groups": [
+          [
+            "J7",
+            "J8",
+            "J4",
+            "J5",
+            "J6"
+          ],
+          [
+            "J1",
+            "J2",
+            "J3"
+          ]
+        ],
+        "proposal": 2,
+        "failedFit": true,
+        "rejected": "No fit on any sheet up to A3 for ['J7', 'J8', 'J4', 'J5', 'J6']. Check the page groups and policy.maxPaper before changing the review limit."
+      },
+      {
+        "choice": "3 sections",
+        "groups": [
+          [
+            "J7",
+            "J4",
+            "J5",
+            "J6"
+          ],
+          [
+            "J8"
+          ],
+          [
+            "J1",
+            "J2",
+            "J3"
+          ]
+        ],
+        "proposal": 3,
+        "readability": {
+          "circuitPages": [
+            {
+              "sheet": "Section_01",
+              "paper": "A4",
+              "parts": 4,
+              "pins": 25,
+              "frames": 4,
+              "frameFill": 0.598,
+              "portrait": false,
+              "reviewFit": {
+                "viewportPx": [
+                  1920,
+                  1080
+                ],
+                "nominalLabelPx": 6.53,
+                "targetLabelPx": 6,
+                "meetsTarget": true,
+                "zoomForTarget": 1
+              }
+            },
+            {
+              "sheet": "J8",
+              "paper": "A3",
+              "parts": 1,
+              "pins": 41,
+              "frames": 1,
+              "frameFill": 0.391,
+              "portrait": true,
+              "reviewFit": {
+                "viewportPx": [
+                  1920,
+                  1080
+                ],
+                "nominalLabelPx": 3.27,
+                "targetLabelPx": 6,
+                "meetsTarget": false,
+                "zoomForTarget": 1.84
+              }
+            },
+            {
+              "sheet": "Section_03",
+              "paper": "A4",
+              "parts": 3,
+              "pins": 21,
+              "frames": 3,
+              "frameFill": 0.506,
+              "portrait": false,
+              "reviewFit": {
+                "viewportPx": [
+                  1920,
+                  1080
+                ],
+                "nominalLabelPx": 6.53,
+                "targetLabelPx": 6,
+                "meetsTarget": true,
+                "zoomForTarget": 1
+              }
+            }
+          ],
+          "paperLimit": "A3",
+          "wholePageView": {
+            "viewportPx": [
+              1920,
+              1080
+            ],
+            "nominalLabelPx": 3.27,
+            "targetLabelPx": 6,
+            "meetsTarget": false,
+            "zoomForTarget": 1.84
+          },
+          "physicalParts": 8,
+          "physicalPins": 87,
+          "signalCount": 26,
+          "sheetSignals": [
+            "F01_TRS_N",
+            "F01_TRS_P",
+            "F01_XLR_N",
+            "F01_XLR_P",
+            "F02_TRS_N",
+            "F02_TRS_P",
+            "F02_XLR_N",
+            "F02_XLR_P",
+            "F03_TRS_N",
+            "F03_TRS_P",
+            "F03_XLR_N",
+            "F03_XLR_P",
+            "F04_TRS_N",
+            "F04_TRS_P",
+            "F04_XLR_N",
+            "F04_XLR_P",
+            "F05_TRS_N",
+            "F05_TRS_P",
+            "F05_XLR_N",
+            "F05_XLR_P",
+            "F06_TRS_N",
+            "F06_TRS_P",
+            "F06_XLR_N",
+            "F06_XLR_P",
+            "MAIN_L_N",
+            "MAIN_L_P"
+          ],
+          "fallbackSignals": [],
+          "partialSignals": [],
+          "isolatedSignals": [],
+          "detachedSupport": [],
+          "splitInputFilters": [],
+          "guideOnlyInViewer": [
+            "Section_01"
+          ],
+          "untracedMemory": [],
+          "preferredPairs": 0,
+          "splitPairs": [],
+          "wireCrossings": 0,
+          "drawnWireMm": 6309.36,
+          "printedConflicts": 0
+        },
+        "costs": {
+          "printedOverlaps": 0,
+          "screenFit": 15.12,
+          "detachedSupport": 0,
+          "splitInputFilters": 0,
+          "guideOnlyInViewer": 6,
+          "untracedMemory": 0,
+          "sparseSheets": 6.33,
+          "smallSplit": 0,
+          "additionalPages": 18,
+          "hierarchicalSignals": 12.0,
+          "incompleteWiring": 0,
+          "namedFallbacks": 0.0,
+          "isolatedSignals": 0.0,
+          "paperSize": 2,
+          "splitGroups": 0.0,
+          "wireCrossings": 0,
+          "largeUnits": 0.6,
+          "extraUnits": 9.0,
+          "blockArea": 3.0
+        },
+        "total": 72.05,
+        "pages": [
+          "A4",
+          "A4",
+          "A3",
+          "A4"
+        ],
+        "plots": [
+          "svg/BETTY-TOP-J8.svg",
+          "svg/BETTY-TOP-Section_01.svg",
+          "svg/BETTY-TOP-Section_03.svg",
+          "svg/BETTY-TOP.svg"
+        ]
+      }
+    ],
+    "pruned": [],
+    "continuedGroups": [],
+    "proposed": 4
+  },
+  "placement": {
+    "scope": "Schematic grouping suggestions. Placement coordinates, copper and physical clearances remain open.",
+    "bypassReview": [],
+    "groups": [
+      {
+        "id": "0931361a75ce",
+        "name": "F01 / F02 / F03",
+        "blocks": [
+          "J1",
+          "J2",
+          "J3"
+        ],
+        "anchors": [
+          "J1",
+          "J2",
+          "J3"
+        ],
+        "references": [
+          "J1",
+          "J2",
+          "J3"
+        ],
+        "circuitSheets": [
+          "Section_03"
+        ],
+        "interfaces": {
+          "F01_TRS_N": [
+            "J8"
+          ],
+          "F01_TRS_P": [
+            "J8"
+          ],
+          "F01_XLR_N": [
+            "J8"
+          ],
+          "F01_XLR_P": [
+            "J8"
+          ],
+          "F02_TRS_N": [
+            "J8"
+          ],
+          "F02_TRS_P": [
+            "J8"
+          ],
+          "F02_XLR_N": [
+            "J8"
+          ],
+          "F02_XLR_P": [
+            "J8"
+          ],
+          "F03_TRS_N": [
+            "J8"
+          ],
+          "F03_TRS_P": [
+            "J8"
+          ],
+          "F03_XLR_N": [
+            "J8"
+          ],
+          "F03_XLR_P": [
+            "J8"
+          ]
+        },
+        "pcbNotes": [],
+        "pinNetworks": [],
+        "source": "schematic"
+      },
+      {
+        "id": "0e2302c011df",
+        "name": "F04 / F05 / F06 / MAIN-L",
+        "blocks": [
+          "J4",
+          "J5",
+          "J6",
+          "J7"
+        ],
+        "anchors": [
+          "J4",
+          "J5",
+          "J6",
+          "J7"
+        ],
+        "references": [
+          "J4",
+          "J5",
+          "J6",
+          "J7"
+        ],
+        "circuitSheets": [
+          "Section_01"
+        ],
+        "interfaces": {
+          "F04_TRS_N": [
+            "J8"
+          ],
+          "F04_TRS_P": [
+            "J8"
+          ],
+          "F04_XLR_N": [
+            "J8"
+          ],
+          "F04_XLR_P": [
+            "J8"
+          ],
+          "F05_TRS_N": [
+            "J8"
+          ],
+          "F05_TRS_P": [
+            "J8"
+          ],
+          "F05_XLR_N": [
+            "J8"
+          ],
+          "F05_XLR_P": [
+            "J8"
+          ],
+          "F06_TRS_N": [
+            "J8"
+          ],
+          "F06_TRS_P": [
+            "J8"
+          ],
+          "F06_XLR_N": [
+            "J8"
+          ],
+          "F06_XLR_P": [
+            "J8"
+          ],
+          "MAIN_L_N": [
+            "J8"
+          ],
+          "MAIN_L_P": [
+            "J8"
+          ]
+        },
+        "pcbNotes": [],
+        "pinNetworks": [],
+        "source": "schematic"
+      },
+      {
+        "id": "132efd5aae99",
+        "name": "W01 / 40 contacts",
+        "blocks": [
+          "J8"
+        ],
+        "anchors": [
+          "J8"
+        ],
+        "references": [
+          "J8"
+        ],
+        "circuitSheets": [
+          "J8"
+        ],
+        "interfaces": {
+          "F01_TRS_N": [
+            "J1"
+          ],
+          "F01_TRS_P": [
+            "J1"
+          ],
+          "F01_XLR_N": [
+            "J1"
+          ],
+          "F01_XLR_P": [
+            "J1"
+          ],
+          "F02_TRS_N": [
+            "J2"
+          ],
+          "F02_TRS_P": [
+            "J2"
+          ],
+          "F02_XLR_N": [
+            "J2"
+          ],
+          "F02_XLR_P": [
+            "J2"
+          ],
+          "F03_TRS_N": [
+            "J3"
+          ],
+          "F03_TRS_P": [
+            "J3"
+          ],
+          "F03_XLR_N": [
+            "J3"
+          ],
+          "F03_XLR_P": [
+            "J3"
+          ],
+          "F04_TRS_N": [
+            "J4"
+          ],
+          "F04_TRS_P": [
+            "J4"
+          ],
+          "F04_XLR_N": [
+            "J4"
+          ],
+          "F04_XLR_P": [
+            "J4"
+          ],
+          "F05_TRS_N": [
+            "J5"
+          ],
+          "F05_TRS_P": [
+            "J5"
+          ],
+          "F05_XLR_N": [
+            "J5"
+          ],
+          "F05_XLR_P": [
+            "J5"
+          ],
+          "F06_TRS_N": [
+            "J6"
+          ],
+          "F06_TRS_P": [
+            "J6"
+          ],
+          "F06_XLR_N": [
+            "J6"
+          ],
+          "F06_XLR_P": [
+            "J6"
+          ],
+          "MAIN_L_N": [
+            "J7"
+          ],
+          "MAIN_L_P": [
+            "J7"
+          ]
+        },
+        "pcbNotes": [
+          {
+            "kind": "pcb",
+            "text": "J8  /  W01  Flip lock. Pre-fit the row end. Check actuator travel and tail side.  /  see C1 mechanical schedule",
+            "references": [
+              "J8"
+            ],
+            "evidence": {
+              "kind": "pcb",
+              "ref": "J8",
+              "text": "W01  Flip lock. Pre-fit the row end. Check actuator travel and tail side.",
+              "source": "C1 mechanical schedule",
+              "missing": [],
+              "status": "specified"
+            },
+            "printed": true
+          }
+        ],
+        "pinNetworks": [],
+        "source": "schematic"
+      }
+    ],
+    "referenceGroup": {
+      "J1": "0931361a75ce",
+      "J2": "0931361a75ce",
+      "J3": "0931361a75ce",
+      "J4": "0e2302c011df",
+      "J5": "0e2302c011df",
+      "J6": "0e2302c011df",
+      "J7": "0e2302c011df",
+      "J8": "132efd5aae99"
+    },
+    "moduleUnits": [],
+    "parallelInterfaces": [],
+    "matchingInventories": [],
+    "pageDecision": "An overview and 3 circuit sheets hold 8 parts. With an A3 limit, a 1.27 mm label is about 3.27 px at the smallest whole-page view on a 1920 x 1080 display. About 1.84x zoom reaches the 6 px review target. No tested single sheet satisfied the constraints and native checks. 26 signals cross sheet boundaries. The selected drawing has 0 label fallbacks, 0 print conflicts and 0 wire crossings. The signal guide fits only in the review viewer for Section_01."
+  },
+  "cache": {
+    "reused": 18,
+    "withinBuild": 14,
+    "stored": 0,
+    "invalid": 0
+  },
+  "signalPaths": [
+    {
+      "net": "/F01_TRS_N",
+      "pins": {
+        "J1.R": "",
+        "J8.5": "Pin_5_5"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 8,
+          "pins": [],
+          "segments": 1,
+          "bus": [
+            "{F01_TRS_N F01_TRS_P F01_XLR_N F01_XLR_P}"
+          ],
+          "sheets": [
+            [
+              "J8",
+              "F01_TRS_N"
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 12,
+          "pins": [],
+          "segments": 1,
+          "bus": [
+            "{F01_TRS_N F01_TRS_P F01_XLR_N F01_XLR_P}"
+          ],
+          "sheets": [
+            [
+              "Section_03",
+              "F01_TRS_N"
+            ]
+          ]
+        },
+        {
+          "page": 3,
+          "slot": 4,
+          "pins": [
+            "J8.5"
+          ],
+          "segments": 5,
+          "ports": [
+            "F01_TRS_N"
+          ]
+        },
+        {
+          "page": 4,
+          "slot": 5,
+          "pins": [
+            "J1.R"
+          ],
+          "segments": 3,
+          "ports": [
+            "F01_TRS_N"
+          ]
+        }
+      ],
+      "unlocated": [],
+      "path": "bus entries"
+    },
+    {
+      "net": "/F01_TRS_P",
+      "pins": {
+        "J1.T": "",
+        "J8.4": "Pin_4_4"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 9,
+          "pins": [],
+          "segments": 1,
+          "bus": [
+            "{F01_TRS_N F01_TRS_P F01_XLR_N F01_XLR_P}"
+          ],
+          "sheets": [
+            [
+              "J8",
+              "F01_TRS_P"
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 13,
+          "pins": [],
+          "segments": 1,
+          "bus": [
+            "{F01_TRS_N F01_TRS_P F01_XLR_N F01_XLR_P}"
+          ],
+          "sheets": [
+            [
+              "Section_03",
+              "F01_TRS_P"
+            ]
+          ]
+        },
+        {
+          "page": 3,
+          "slot": 3,
+          "pins": [
+            "J8.4"
+          ],
+          "segments": 5,
+          "ports": [
+            "F01_TRS_P"
+          ]
+        },
+        {
+          "page": 4,
+          "slot": 6,
+          "pins": [
+            "J1.T"
+          ],
+          "segments": 5,
+          "ports": [
+            "F01_TRS_P"
+          ]
+        }
+      ],
+      "unlocated": [],
+      "path": "bus entries"
+    },
+    {
+      "net": "/F01_XLR_N",
+      "pins": {
+        "J1.3": "",
+        "J8.2": "Pin_2_2"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 10,
+          "pins": [],
+          "segments": 1,
+          "bus": [
+            "{F01_TRS_N F01_TRS_P F01_XLR_N F01_XLR_P}"
+          ],
+          "sheets": [
+            [
+              "J8",
+              "F01_XLR_N"
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 14,
+          "pins": [],
+          "segments": 1,
+          "bus": [
+            "{F01_TRS_N F01_TRS_P F01_XLR_N F01_XLR_P}"
+          ],
+          "sheets": [
+            [
+              "Section_03",
+              "F01_XLR_N"
+            ]
+          ]
+        },
+        {
+          "page": 3,
+          "slot": 1,
+          "pins": [
+            "J8.2"
+          ],
+          "segments": 5,
+          "ports": [
+            "F01_XLR_N"
+          ]
+        },
+        {
+          "page": 4,
+          "slot": 0,
+          "pins": [
+            "J1.3"
+          ],
+          "segments": 3,
+          "ports": [
+            "F01_XLR_N"
+          ]
+        }
+      ],
+      "unlocated": [],
+      "path": "bus entries"
+    },
+    {
+      "net": "/F01_XLR_P",
+      "pins": {
+        "J1.2": "",
+        "J8.1": "Pin_1_1"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 11,
+          "pins": [],
+          "segments": 1,
+          "bus": [
+            "{F01_TRS_N F01_TRS_P F01_XLR_N F01_XLR_P}"
+          ],
+          "sheets": [
+            [
+              "J8",
+              "F01_XLR_P"
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 15,
+          "pins": [],
+          "segments": 1,
+          "bus": [
+            "{F01_TRS_N F01_TRS_P F01_XLR_N F01_XLR_P}"
+          ],
+          "sheets": [
+            [
+              "Section_03",
+              "F01_XLR_P"
+            ]
+          ]
+        },
+        {
+          "page": 3,
+          "slot": 0,
+          "pins": [
+            "J8.1"
+          ],
+          "segments": 5,
+          "ports": [
+            "F01_XLR_P"
+          ]
+        },
+        {
+          "page": 4,
+          "slot": 3,
+          "pins": [
+            "J1.2"
+          ],
+          "segments": 3,
+          "ports": [
+            "F01_XLR_P"
+          ]
+        }
+      ],
+      "unlocated": [],
+      "path": "bus entries"
+    },
+    {
+      "net": "/F02_TRS_N",
+      "pins": {
+        "J2.R": "",
+        "J8.11": "Pin_11_11"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 26,
+          "pins": [],
+          "segments": 1,
+          "sheets": [
+            [
+              "J8",
+              "F02_TRS_N"
+            ],
+            [
+              "Section_03",
+              "F02_TRS_N"
+            ]
+          ]
+        },
+        {
+          "page": 3,
+          "slot": 10,
+          "pins": [
+            "J8.11"
+          ],
+          "segments": 5,
+          "ports": [
+            "F02_TRS_N"
+          ]
+        },
+        {
+          "page": 4,
+          "slot": 12,
+          "pins": [
+            "J2.R"
+          ],
+          "segments": 3,
+          "ports": [
+            "F02_TRS_N"
+          ]
+        }
+      ],
+      "unlocated": [],
+      "path": "sheet ports"
+    },
+    {
+      "net": "/F02_TRS_P",
+      "pins": {
+        "J2.T": "",
+        "J8.10": "Pin_10_10"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 27,
+          "pins": [],
+          "segments": 1,
+          "sheets": [
+            [
+              "J8",
+              "F02_TRS_P"
+            ],
+            [
+              "Section_03",
+              "F02_TRS_P"
+            ]
+          ]
+        },
+        {
+          "page": 3,
+          "slot": 9,
+          "pins": [
+            "J8.10"
+          ],
+          "segments": 5,
+          "ports": [
+            "F02_TRS_P"
+          ]
+        },
+        {
+          "page": 4,
+          "slot": 13,
+          "pins": [
+            "J2.T"
+          ],
+          "segments": 5,
+          "ports": [
+            "F02_TRS_P"
+          ]
+        }
+      ],
+      "unlocated": [],
+      "path": "sheet ports"
+    },
+    {
+      "net": "/F02_XLR_N",
+      "pins": {
+        "J2.3": "",
+        "J8.8": "Pin_8_8"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 28,
+          "pins": [],
+          "segments": 1,
+          "sheets": [
+            [
+              "J8",
+              "F02_XLR_N"
+            ],
+            [
+              "Section_03",
+              "F02_XLR_N"
+            ]
+          ]
+        },
+        {
+          "page": 3,
+          "slot": 7,
+          "pins": [
+            "J8.8"
+          ],
+          "segments": 5,
+          "ports": [
+            "F02_XLR_N"
+          ]
+        },
+        {
+          "page": 4,
+          "slot": 7,
+          "pins": [
+            "J2.3"
+          ],
+          "segments": 3,
+          "ports": [
+            "F02_XLR_N"
+          ]
+        }
+      ],
+      "unlocated": [],
+      "path": "sheet ports"
+    },
+    {
+      "net": "/F02_XLR_P",
+      "pins": {
+        "J2.2": "",
+        "J8.7": "Pin_7_7"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 29,
+          "pins": [],
+          "segments": 1,
+          "sheets": [
+            [
+              "J8",
+              "F02_XLR_P"
+            ],
+            [
+              "Section_03",
+              "F02_XLR_P"
+            ]
+          ]
+        },
+        {
+          "page": 3,
+          "slot": 6,
+          "pins": [
+            "J8.7"
+          ],
+          "segments": 5,
+          "ports": [
+            "F02_XLR_P"
+          ]
+        },
+        {
+          "page": 4,
+          "slot": 10,
+          "pins": [
+            "J2.2"
+          ],
+          "segments": 3,
+          "ports": [
+            "F02_XLR_P"
+          ]
+        }
+      ],
+      "unlocated": [],
+      "path": "sheet ports"
+    },
+    {
+      "net": "/F03_TRS_N",
+      "pins": {
+        "J3.R": "",
+        "J8.17": "Pin_17_17"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 30,
+          "pins": [],
+          "segments": 1,
+          "sheets": [
+            [
+              "J8",
+              "F03_TRS_N"
+            ],
+            [
+              "Section_03",
+              "F03_TRS_N"
+            ]
+          ]
+        },
+        {
+          "page": 3,
+          "slot": 16,
+          "pins": [
+            "J8.17"
+          ],
+          "segments": 5,
+          "ports": [
+            "F03_TRS_N"
+          ]
+        },
+        {
+          "page": 4,
+          "slot": 19,
+          "pins": [
+            "J3.R"
+          ],
+          "segments": 3,
+          "ports": [
+            "F03_TRS_N"
+          ]
+        }
+      ],
+      "unlocated": [],
+      "path": "sheet ports"
+    },
+    {
+      "net": "/F03_TRS_P",
+      "pins": {
+        "J3.T": "",
+        "J8.16": "Pin_16_16"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 31,
+          "pins": [],
+          "segments": 1,
+          "sheets": [
+            [
+              "J8",
+              "F03_TRS_P"
+            ],
+            [
+              "Section_03",
+              "F03_TRS_P"
+            ]
+          ]
+        },
+        {
+          "page": 3,
+          "slot": 15,
+          "pins": [
+            "J8.16"
+          ],
+          "segments": 5,
+          "ports": [
+            "F03_TRS_P"
+          ]
+        },
+        {
+          "page": 4,
+          "slot": 20,
+          "pins": [
+            "J3.T"
+          ],
+          "segments": 5,
+          "ports": [
+            "F03_TRS_P"
+          ]
+        }
+      ],
+      "unlocated": [],
+      "path": "sheet ports"
+    },
+    {
+      "net": "/F03_XLR_N",
+      "pins": {
+        "J3.3": "",
+        "J8.14": "Pin_14_14"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 32,
+          "pins": [],
+          "segments": 1,
+          "sheets": [
+            [
+              "J8",
+              "F03_XLR_N"
+            ],
+            [
+              "Section_03",
+              "F03_XLR_N"
+            ]
+          ]
+        },
+        {
+          "page": 3,
+          "slot": 13,
+          "pins": [
+            "J8.14"
+          ],
+          "segments": 5,
+          "ports": [
+            "F03_XLR_N"
+          ]
+        },
+        {
+          "page": 4,
+          "slot": 14,
+          "pins": [
+            "J3.3"
+          ],
+          "segments": 3,
+          "ports": [
+            "F03_XLR_N"
+          ]
+        }
+      ],
+      "unlocated": [],
+      "path": "sheet ports"
+    },
+    {
+      "net": "/F03_XLR_P",
+      "pins": {
+        "J3.2": "",
+        "J8.13": "Pin_13_13"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 33,
+          "pins": [],
+          "segments": 1,
+          "sheets": [
+            [
+              "J8",
+              "F03_XLR_P"
+            ],
+            [
+              "Section_03",
+              "F03_XLR_P"
+            ]
+          ]
+        },
+        {
+          "page": 3,
+          "slot": 12,
+          "pins": [
+            "J8.13"
+          ],
+          "segments": 5,
+          "ports": [
+            "F03_XLR_P"
+          ]
+        },
+        {
+          "page": 4,
+          "slot": 17,
+          "pins": [
+            "J3.2"
+          ],
+          "segments": 3,
+          "ports": [
+            "F03_XLR_P"
+          ]
+        }
+      ],
+      "unlocated": [],
+      "path": "sheet ports"
+    },
+    {
+      "net": "/F04_TRS_N",
+      "pins": {
+        "J4.R": "",
+        "J8.23": "Pin_23_23"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 0,
+          "pins": [],
+          "segments": 1,
+          "bus": [
+            "{F04_TRS_N F04_TRS_P F04_XLR_N F04_XLR_P}"
+          ],
+          "sheets": [
+            [
+              "Section_01",
+              "F04_TRS_N"
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 4,
+          "pins": [],
+          "segments": 1,
+          "bus": [
+            "{F04_TRS_N F04_TRS_P F04_XLR_N F04_XLR_P}"
+          ],
+          "sheets": [
+            [
+              "J8",
+              "F04_TRS_N"
+            ]
+          ]
+        },
+        {
+          "page": 2,
+          "slot": 9,
+          "pins": [
+            "J4.R"
+          ],
+          "segments": 3,
+          "ports": [
+            "F04_TRS_N"
+          ]
+        },
+        {
+          "page": 3,
+          "slot": 22,
+          "pins": [
+            "J8.23"
+          ],
+          "segments": 5,
+          "ports": [
+            "F04_TRS_N"
+          ]
+        }
+      ],
+      "unlocated": [],
+      "path": "bus entries"
+    },
+    {
+      "net": "/F04_TRS_P",
+      "pins": {
+        "J4.T": "",
+        "J8.22": "Pin_22_22"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 1,
+          "pins": [],
+          "segments": 1,
+          "bus": [
+            "{F04_TRS_N F04_TRS_P F04_XLR_N F04_XLR_P}"
+          ],
+          "sheets": [
+            [
+              "Section_01",
+              "F04_TRS_P"
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 5,
+          "pins": [],
+          "segments": 1,
+          "bus": [
+            "{F04_TRS_N F04_TRS_P F04_XLR_N F04_XLR_P}"
+          ],
+          "sheets": [
+            [
+              "J8",
+              "F04_TRS_P"
+            ]
+          ]
+        },
+        {
+          "page": 2,
+          "slot": 10,
+          "pins": [
+            "J4.T"
+          ],
+          "segments": 5,
+          "ports": [
+            "F04_TRS_P"
+          ]
+        },
+        {
+          "page": 3,
+          "slot": 21,
+          "pins": [
+            "J8.22"
+          ],
+          "segments": 5,
+          "ports": [
+            "F04_TRS_P"
+          ]
+        }
+      ],
+      "unlocated": [],
+      "path": "bus entries"
+    },
+    {
+      "net": "/F04_XLR_N",
+      "pins": {
+        "J4.3": "",
+        "J8.20": "Pin_20_20"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 2,
+          "pins": [],
+          "segments": 1,
+          "bus": [
+            "{F04_TRS_N F04_TRS_P F04_XLR_N F04_XLR_P}"
+          ],
+          "sheets": [
+            [
+              "Section_01",
+              "F04_XLR_N"
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 6,
+          "pins": [],
+          "segments": 1,
+          "bus": [
+            "{F04_TRS_N F04_TRS_P F04_XLR_N F04_XLR_P}"
+          ],
+          "sheets": [
+            [
+              "J8",
+              "F04_XLR_N"
+            ]
+          ]
+        },
+        {
+          "page": 2,
+          "slot": 4,
+          "pins": [
+            "J4.3"
+          ],
+          "segments": 3,
+          "ports": [
+            "F04_XLR_N"
+          ]
+        },
+        {
+          "page": 3,
+          "slot": 19,
+          "pins": [
+            "J8.20"
+          ],
+          "segments": 5,
+          "ports": [
+            "F04_XLR_N"
+          ]
+        }
+      ],
+      "unlocated": [],
+      "path": "bus entries"
+    },
+    {
+      "net": "/F04_XLR_P",
+      "pins": {
+        "J4.2": "",
+        "J8.19": "Pin_19_19"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 3,
+          "pins": [],
+          "segments": 1,
+          "bus": [
+            "{F04_TRS_N F04_TRS_P F04_XLR_N F04_XLR_P}"
+          ],
+          "sheets": [
+            [
+              "Section_01",
+              "F04_XLR_P"
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 7,
+          "pins": [],
+          "segments": 1,
+          "bus": [
+            "{F04_TRS_N F04_TRS_P F04_XLR_N F04_XLR_P}"
+          ],
+          "sheets": [
+            [
+              "J8",
+              "F04_XLR_P"
+            ]
+          ]
+        },
+        {
+          "page": 2,
+          "slot": 7,
+          "pins": [
+            "J4.2"
+          ],
+          "segments": 3,
+          "ports": [
+            "F04_XLR_P"
+          ]
+        },
+        {
+          "page": 3,
+          "slot": 18,
+          "pins": [
+            "J8.19"
+          ],
+          "segments": 5,
+          "ports": [
+            "F04_XLR_P"
+          ]
+        }
+      ],
+      "unlocated": [],
+      "path": "bus entries"
+    },
+    {
+      "net": "/F05_TRS_N",
+      "pins": {
+        "J5.R": "",
+        "J8.29": "Pin_29_29"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 16,
+          "pins": [],
+          "segments": 1,
+          "sheets": [
+            [
+              "J8",
+              "F05_TRS_N"
+            ],
+            [
+              "Section_01",
+              "F05_TRS_N"
+            ]
+          ]
+        },
+        {
+          "page": 2,
+          "slot": 16,
+          "pins": [
+            "J5.R"
+          ],
+          "segments": 3,
+          "ports": [
+            "F05_TRS_N"
+          ]
+        },
+        {
+          "page": 3,
+          "slot": 28,
+          "pins": [
+            "J8.29"
+          ],
+          "segments": 5,
+          "ports": [
+            "F05_TRS_N"
+          ]
+        }
+      ],
+      "unlocated": [],
+      "path": "sheet ports"
+    },
+    {
+      "net": "/F05_TRS_P",
+      "pins": {
+        "J5.T": "",
+        "J8.28": "Pin_28_28"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 17,
+          "pins": [],
+          "segments": 1,
+          "sheets": [
+            [
+              "J8",
+              "F05_TRS_P"
+            ],
+            [
+              "Section_01",
+              "F05_TRS_P"
+            ]
+          ]
+        },
+        {
+          "page": 2,
+          "slot": 17,
+          "pins": [
+            "J5.T"
+          ],
+          "segments": 5,
+          "ports": [
+            "F05_TRS_P"
+          ]
+        },
+        {
+          "page": 3,
+          "slot": 27,
+          "pins": [
+            "J8.28"
+          ],
+          "segments": 5,
+          "ports": [
+            "F05_TRS_P"
+          ]
+        }
+      ],
+      "unlocated": [],
+      "path": "sheet ports"
+    },
+    {
+      "net": "/F05_XLR_N",
+      "pins": {
+        "J5.3": "",
+        "J8.26": "Pin_26_26"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 18,
+          "pins": [],
+          "segments": 1,
+          "sheets": [
+            [
+              "J8",
+              "F05_XLR_N"
+            ],
+            [
+              "Section_01",
+              "F05_XLR_N"
+            ]
+          ]
+        },
+        {
+          "page": 2,
+          "slot": 11,
+          "pins": [
+            "J5.3"
+          ],
+          "segments": 3,
+          "ports": [
+            "F05_XLR_N"
+          ]
+        },
+        {
+          "page": 3,
+          "slot": 25,
+          "pins": [
+            "J8.26"
+          ],
+          "segments": 5,
+          "ports": [
+            "F05_XLR_N"
+          ]
+        }
+      ],
+      "unlocated": [],
+      "path": "sheet ports"
+    },
+    {
+      "net": "/F05_XLR_P",
+      "pins": {
+        "J5.2": "",
+        "J8.25": "Pin_25_25"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 19,
+          "pins": [],
+          "segments": 1,
+          "sheets": [
+            [
+              "J8",
+              "F05_XLR_P"
+            ],
+            [
+              "Section_01",
+              "F05_XLR_P"
+            ]
+          ]
+        },
+        {
+          "page": 2,
+          "slot": 14,
+          "pins": [
+            "J5.2"
+          ],
+          "segments": 3,
+          "ports": [
+            "F05_XLR_P"
+          ]
+        },
+        {
+          "page": 3,
+          "slot": 24,
+          "pins": [
+            "J8.25"
+          ],
+          "segments": 5,
+          "ports": [
+            "F05_XLR_P"
+          ]
+        }
+      ],
+      "unlocated": [],
+      "path": "sheet ports"
+    },
+    {
+      "net": "/F06_TRS_N",
+      "pins": {
+        "J6.R": "",
+        "J8.35": "Pin_35_35"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 20,
+          "pins": [],
+          "segments": 1,
+          "sheets": [
+            [
+              "J8",
+              "F06_TRS_N"
+            ],
+            [
+              "Section_01",
+              "F06_TRS_N"
+            ]
+          ]
+        },
+        {
+          "page": 2,
+          "slot": 23,
+          "pins": [
+            "J6.R"
+          ],
+          "segments": 3,
+          "ports": [
+            "F06_TRS_N"
+          ]
+        },
+        {
+          "page": 3,
+          "slot": 34,
+          "pins": [
+            "J8.35"
+          ],
+          "segments": 5,
+          "ports": [
+            "F06_TRS_N"
+          ]
+        }
+      ],
+      "unlocated": [],
+      "path": "sheet ports"
+    },
+    {
+      "net": "/F06_TRS_P",
+      "pins": {
+        "J6.T": "",
+        "J8.34": "Pin_34_34"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 21,
+          "pins": [],
+          "segments": 1,
+          "sheets": [
+            [
+              "J8",
+              "F06_TRS_P"
+            ],
+            [
+              "Section_01",
+              "F06_TRS_P"
+            ]
+          ]
+        },
+        {
+          "page": 2,
+          "slot": 24,
+          "pins": [
+            "J6.T"
+          ],
+          "segments": 5,
+          "ports": [
+            "F06_TRS_P"
+          ]
+        },
+        {
+          "page": 3,
+          "slot": 33,
+          "pins": [
+            "J8.34"
+          ],
+          "segments": 5,
+          "ports": [
+            "F06_TRS_P"
+          ]
+        }
+      ],
+      "unlocated": [],
+      "path": "sheet ports"
+    },
+    {
+      "net": "/F06_XLR_N",
+      "pins": {
+        "J6.3": "",
+        "J8.32": "Pin_32_32"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 22,
+          "pins": [],
+          "segments": 1,
+          "sheets": [
+            [
+              "J8",
+              "F06_XLR_N"
+            ],
+            [
+              "Section_01",
+              "F06_XLR_N"
+            ]
+          ]
+        },
+        {
+          "page": 2,
+          "slot": 18,
+          "pins": [
+            "J6.3"
+          ],
+          "segments": 3,
+          "ports": [
+            "F06_XLR_N"
+          ]
+        },
+        {
+          "page": 3,
+          "slot": 31,
+          "pins": [
+            "J8.32"
+          ],
+          "segments": 5,
+          "ports": [
+            "F06_XLR_N"
+          ]
+        }
+      ],
+      "unlocated": [],
+      "path": "sheet ports"
+    },
+    {
+      "net": "/F06_XLR_P",
+      "pins": {
+        "J6.2": "",
+        "J8.31": "Pin_31_31"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 23,
+          "pins": [],
+          "segments": 1,
+          "sheets": [
+            [
+              "J8",
+              "F06_XLR_P"
+            ],
+            [
+              "Section_01",
+              "F06_XLR_P"
+            ]
+          ]
+        },
+        {
+          "page": 2,
+          "slot": 21,
+          "pins": [
+            "J6.2"
+          ],
+          "segments": 3,
+          "ports": [
+            "F06_XLR_P"
+          ]
+        },
+        {
+          "page": 3,
+          "slot": 30,
+          "pins": [
+            "J8.31"
+          ],
+          "segments": 5,
+          "ports": [
+            "F06_XLR_P"
+          ]
+        }
+      ],
+      "unlocated": [],
+      "path": "sheet ports"
+    },
+    {
+      "net": "/MAIN_L_N",
+      "pins": {
+        "J7.3": "",
+        "J8.38": "Pin_38_38"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 24,
+          "pins": [],
+          "segments": 1,
+          "sheets": [
+            [
+              "J8",
+              "MAIN_L_N"
+            ],
+            [
+              "Section_01",
+              "MAIN_L_N"
+            ]
+          ]
+        },
+        {
+          "page": 2,
+          "slot": 1,
+          "pins": [
+            "J7.3"
+          ],
+          "segments": 3,
+          "ports": [
+            "MAIN_L_N"
+          ]
+        },
+        {
+          "page": 3,
+          "slot": 37,
+          "pins": [
+            "J8.38"
+          ],
+          "segments": 5,
+          "ports": [
+            "MAIN_L_N"
+          ]
+        }
+      ],
+      "unlocated": [],
+      "path": "sheet ports"
+    },
+    {
+      "net": "/MAIN_L_P",
+      "pins": {
+        "J7.2": "",
+        "J8.37": "Pin_37_37"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 25,
+          "pins": [],
+          "segments": 1,
+          "sheets": [
+            [
+              "J8",
+              "MAIN_L_P"
+            ],
+            [
+              "Section_01",
+              "MAIN_L_P"
+            ]
+          ]
+        },
+        {
+          "page": 2,
+          "slot": 3,
+          "pins": [
+            "J7.2"
+          ],
+          "segments": 3,
+          "ports": [
+            "MAIN_L_P"
+          ]
+        },
+        {
+          "page": 3,
+          "slot": 36,
+          "pins": [
+            "J8.37"
+          ],
+          "segments": 5,
+          "ports": [
+            "MAIN_L_P"
+          ]
+        }
+      ],
+      "unlocated": [],
+      "path": "sheet ports"
+    },
+    {
+      "net": "CHASSIS",
+      "pins": {
+        "J1.1": "",
+        "J1.G": "",
+        "J2.1": "",
+        "J2.G": "",
+        "J3.1": "",
+        "J3.G": "",
+        "J4.1": "",
+        "J4.G": "",
+        "J5.1": "",
+        "J5.G": "",
+        "J6.1": "",
+        "J6.G": "",
+        "J7.1": "",
+        "J7.G": "",
+        "J8.15": "Pin_15_15",
+        "J8.21": "Pin_21_21",
+        "J8.27": "Pin_27_27",
+        "J8.3": "Pin_3_3",
+        "J8.33": "Pin_33_33",
+        "J8.39": "Pin_39_39",
+        "J8.9": "Pin_9_9"
+      },
+      "groups": [
+        {
+          "page": 2,
+          "slot": 0,
+          "pins": [
+            "J7.G"
+          ],
+          "segments": 1,
+          "power": [
+            "CHASSIS"
+          ]
+        },
+        {
+          "page": 2,
+          "slot": 2,
+          "pins": [
+            "J7.1"
+          ],
+          "segments": 2,
+          "power": [
+            "CHASSIS"
+          ]
+        },
+        {
+          "page": 2,
+          "slot": 5,
+          "pins": [
+            "J4.G"
+          ],
+          "segments": 1,
+          "power": [
+            "CHASSIS"
+          ]
+        },
+        {
+          "page": 2,
+          "slot": 6,
+          "pins": [
+            "J4.1"
+          ],
+          "segments": 2,
+          "power": [
+            "CHASSIS"
+          ]
+        },
+        {
+          "page": 2,
+          "slot": 12,
+          "pins": [
+            "J5.G"
+          ],
+          "segments": 1,
+          "power": [
+            "CHASSIS"
+          ]
+        },
+        {
+          "page": 2,
+          "slot": 13,
+          "pins": [
+            "J5.1"
+          ],
+          "segments": 2,
+          "power": [
+            "CHASSIS"
+          ]
+        },
+        {
+          "page": 2,
+          "slot": 19,
+          "pins": [
+            "J6.G"
+          ],
+          "segments": 1,
+          "power": [
+            "CHASSIS"
+          ]
+        },
+        {
+          "page": 2,
+          "slot": 20,
+          "pins": [
+            "J6.1"
+          ],
+          "segments": 2,
+          "power": [
+            "CHASSIS"
+          ]
+        },
+        {
+          "page": 3,
+          "slot": 2,
+          "pins": [
+            "J8.3"
+          ],
+          "segments": 4,
+          "power": [
+            "CHASSIS"
+          ]
+        },
+        {
+          "page": 3,
+          "slot": 8,
+          "pins": [
+            "J8.9"
+          ],
+          "segments": 4,
+          "power": [
+            "CHASSIS"
+          ]
+        },
+        {
+          "page": 3,
+          "slot": 14,
+          "pins": [
+            "J8.15"
+          ],
+          "segments": 4,
+          "power": [
+            "CHASSIS"
+          ]
+        },
+        {
+          "page": 3,
+          "slot": 20,
+          "pins": [
+            "J8.21"
+          ],
+          "segments": 2,
+          "power": [
+            "CHASSIS"
+          ]
+        },
+        {
+          "page": 3,
+          "slot": 26,
+          "pins": [
+            "J8.27"
+          ],
+          "segments": 4,
+          "power": [
+            "CHASSIS"
+          ]
+        },
+        {
+          "page": 3,
+          "slot": 32,
+          "pins": [
+            "J8.33"
+          ],
+          "segments": 4,
+          "power": [
+            "CHASSIS"
+          ]
+        },
+        {
+          "page": 3,
+          "slot": 38,
+          "pins": [
+            "J8.39"
+          ],
+          "segments": 4,
+          "power": [
+            "CHASSIS"
+          ]
+        },
+        {
+          "page": 4,
+          "slot": 1,
+          "pins": [
+            "J1.G"
+          ],
+          "segments": 1,
+          "power": [
+            "CHASSIS"
+          ]
+        },
+        {
+          "page": 4,
+          "slot": 2,
+          "pins": [
+            "J1.1"
+          ],
+          "segments": 2,
+          "power": [
+            "CHASSIS"
+          ]
+        },
+        {
+          "page": 4,
+          "slot": 8,
+          "pins": [
+            "J2.G"
+          ],
+          "segments": 1,
+          "power": [
+            "CHASSIS"
+          ]
+        },
+        {
+          "page": 4,
+          "slot": 9,
+          "pins": [
+            "J2.1"
+          ],
+          "segments": 2,
+          "power": [
+            "CHASSIS"
+          ]
+        },
+        {
+          "page": 4,
+          "slot": 15,
+          "pins": [
+            "J3.G"
+          ],
+          "segments": 1,
+          "power": [
+            "CHASSIS"
+          ]
+        },
+        {
+          "page": 4,
+          "slot": 16,
+          "pins": [
+            "J3.1"
+          ],
+          "segments": 2,
+          "power": [
+            "CHASSIS"
+          ]
+        }
+      ],
+      "unlocated": [],
+      "path": "supply symbols"
+    },
+    {
+      "net": "GND",
+      "pins": {
+        "J1.S": "",
+        "J2.S": "",
+        "J3.S": "",
+        "J4.S": "",
+        "J5.S": "",
+        "J6.S": "",
+        "J8.12": "Pin_12_12",
+        "J8.18": "Pin_18_18",
+        "J8.24": "Pin_24_24",
+        "J8.30": "Pin_30_30",
+        "J8.36": "Pin_36_36",
+        "J8.40": "Pin_40_40",
+        "J8.6": "Pin_6_6"
+      },
+      "groups": [
+        {
+          "page": 2,
+          "slot": 8,
+          "pins": [
+            "J4.S"
+          ],
+          "segments": 4,
+          "power": [
+            "GND"
+          ]
+        },
+        {
+          "page": 2,
+          "slot": 15,
+          "pins": [
+            "J5.S"
+          ],
+          "segments": 4,
+          "power": [
+            "GND"
+          ]
+        },
+        {
+          "page": 2,
+          "slot": 22,
+          "pins": [
+            "J6.S"
+          ],
+          "segments": 4,
+          "power": [
+            "GND"
+          ]
+        },
+        {
+          "page": 3,
+          "slot": 5,
+          "pins": [
+            "J8.6"
+          ],
+          "segments": 4,
+          "power": [
+            "GND"
+          ]
+        },
+        {
+          "page": 3,
+          "slot": 11,
+          "pins": [
+            "J8.12"
+          ],
+          "segments": 4,
+          "power": [
+            "GND"
+          ]
+        },
+        {
+          "page": 3,
+          "slot": 17,
+          "pins": [
+            "J8.18"
+          ],
+          "segments": 4,
+          "power": [
+            "GND"
+          ]
+        },
+        {
+          "page": 3,
+          "slot": 23,
+          "pins": [
+            "J8.24"
+          ],
+          "segments": 4,
+          "power": [
+            "GND"
+          ]
+        },
+        {
+          "page": 3,
+          "slot": 29,
+          "pins": [
+            "J8.30"
+          ],
+          "segments": 4,
+          "power": [
+            "GND"
+          ]
+        },
+        {
+          "page": 3,
+          "slot": 35,
+          "pins": [
+            "J8.36"
+          ],
+          "segments": 4,
+          "power": [
+            "GND"
+          ]
+        },
+        {
+          "page": 3,
+          "slot": 39,
+          "pins": [
+            "J8.40"
+          ],
+          "segments": 4,
+          "power": [
+            "GND"
+          ]
+        },
+        {
+          "page": 4,
+          "slot": 4,
+          "pins": [
+            "J1.S"
+          ],
+          "segments": 4,
+          "power": [
+            "GND"
+          ]
+        },
+        {
+          "page": 4,
+          "slot": 11,
+          "pins": [
+            "J2.S"
+          ],
+          "segments": 4,
+          "power": [
+            "GND"
+          ]
+        },
+        {
+          "page": 4,
+          "slot": 18,
+          "pins": [
+            "J3.S"
+          ],
+          "segments": 4,
+          "power": [
+            "GND"
+          ]
+        }
+      ],
+      "unlocated": [],
+      "path": "supply symbols"
+    },
+    {
+      "net": "unconnected-(J8-MountPin-PadMP)",
+      "pins": {
+        "J8.MP": "MountPin_MP"
+      },
+      "groups": [
+        {
+          "page": 3,
+          "slot": 40,
+          "pins": [
+            "J8.MP"
+          ],
+          "segments": 0,
+          "noConnect": true
+        }
+      ],
+      "unlocated": [],
+      "path": "no connect"
+    }
+  ],
+  "libraries": {
+    "symbols": {
+      "SCStudio_Power": 1,
+      "Studio_Connector": 4
+    },
+    "conflictingLibraries": [],
+    "headers": []
+  },
+  "nativeRuns": {
+    "starts": 1,
+    "jobs": {
+      "netlist": 1,
+      "svg": 1
+    },
+    "seconds": 1.0022,
+    "fallbacks": []
+  },
+  "drawingSHA256": {
+    "BETTY-TOP.kicad_sch": "807cb2a1aa9bdeec960166ef46c9967be896c9024c0db3faf2fd8a7e2aede1db",
+    "Section_03.kicad_sch": "34ee8652408674ea6e1d4645c0b92ad25e17639ffa0d008ef0ffa7ae057391ac",
+    "J8.kicad_sch": "40b1f2e5fbc1e2c95513512bcc8c03d679da7f51e99360253398d8f553ddb04b",
+    "Section_01.kicad_sch": "5e505df285a1ad6ed6cdce3ef50904f37442c41d548411a80cd453a801cd6521",
+    "BETTY-TOP.kicad_pro": "98093e6132977bad866bda50fe4a68e7cdc56ff2c03c2ca8efdf565680a9afee"
+  },
+  "plots": [
+    "svg/BETTY-TOP-J8.svg",
+    "svg/BETTY-TOP-Section_01.svg",
+    "svg/BETTY-TOP-Section_03.svg",
+    "svg/BETTY-TOP.svg"
+  ]
+}

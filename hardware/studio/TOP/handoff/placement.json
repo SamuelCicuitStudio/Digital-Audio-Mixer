@@ -1,0 +1,271 @@
+{
+  "scope": "Schematic grouping suggestions. Placement coordinates, copper and physical clearances remain open.",
+  "bypassReview": [],
+  "groups": [
+    {
+      "id": "0931361a75ce",
+      "name": "F01 / F02 / F03",
+      "blocks": [
+        "J1",
+        "J2",
+        "J3"
+      ],
+      "anchors": [
+        "J1",
+        "J2",
+        "J3"
+      ],
+      "references": [
+        "J1",
+        "J2",
+        "J3"
+      ],
+      "circuitSheets": [
+        "Section_03"
+      ],
+      "interfaces": {
+        "F01_TRS_N": [
+          "J8"
+        ],
+        "F01_TRS_P": [
+          "J8"
+        ],
+        "F01_XLR_N": [
+          "J8"
+        ],
+        "F01_XLR_P": [
+          "J8"
+        ],
+        "F02_TRS_N": [
+          "J8"
+        ],
+        "F02_TRS_P": [
+          "J8"
+        ],
+        "F02_XLR_N": [
+          "J8"
+        ],
+        "F02_XLR_P": [
+          "J8"
+        ],
+        "F03_TRS_N": [
+          "J8"
+        ],
+        "F03_TRS_P": [
+          "J8"
+        ],
+        "F03_XLR_N": [
+          "J8"
+        ],
+        "F03_XLR_P": [
+          "J8"
+        ]
+      },
+      "pcbNotes": [],
+      "pinNetworks": [],
+      "source": "schematic"
+    },
+    {
+      "id": "0e2302c011df",
+      "name": "F04 / F05 / F06 / MAIN-L",
+      "blocks": [
+        "J4",
+        "J5",
+        "J6",
+        "J7"
+      ],
+      "anchors": [
+        "J4",
+        "J5",
+        "J6",
+        "J7"
+      ],
+      "references": [
+        "J4",
+        "J5",
+        "J6",
+        "J7"
+      ],
+      "circuitSheets": [
+        "Section_01"
+      ],
+      "interfaces": {
+        "F04_TRS_N": [
+          "J8"
+        ],
+        "F04_TRS_P": [
+          "J8"
+        ],
+        "F04_XLR_N": [
+          "J8"
+        ],
+        "F04_XLR_P": [
+          "J8"
+        ],
+        "F05_TRS_N": [
+          "J8"
+        ],
+        "F05_TRS_P": [
+          "J8"
+        ],
+        "F05_XLR_N": [
+          "J8"
+        ],
+        "F05_XLR_P": [
+          "J8"
+        ],
+        "F06_TRS_N": [
+          "J8"
+        ],
+        "F06_TRS_P": [
+          "J8"
+        ],
+        "F06_XLR_N": [
+          "J8"
+        ],
+        "F06_XLR_P": [
+          "J8"
+        ],
+        "MAIN_L_N": [
+          "J8"
+        ],
+        "MAIN_L_P": [
+          "J8"
+        ]
+      },
+      "pcbNotes": [],
+      "pinNetworks": [],
+      "source": "schematic"
+    },
+    {
+      "id": "132efd5aae99",
+      "name": "W01 / 40 contacts",
+      "blocks": [
+        "J8"
+      ],
+      "anchors": [
+        "J8"
+      ],
+      "references": [
+        "J8"
+      ],
+      "circuitSheets": [
+        "J8"
+      ],
+      "interfaces": {
+        "F01_TRS_N": [
+          "J1"
+        ],
+        "F01_TRS_P": [
+          "J1"
+        ],
+        "F01_XLR_N": [
+          "J1"
+        ],
+        "F01_XLR_P": [
+          "J1"
+        ],
+        "F02_TRS_N": [
+          "J2"
+        ],
+        "F02_TRS_P": [
+          "J2"
+        ],
+        "F02_XLR_N": [
+          "J2"
+        ],
+        "F02_XLR_P": [
+          "J2"
+        ],
+        "F03_TRS_N": [
+          "J3"
+        ],
+        "F03_TRS_P": [
+          "J3"
+        ],
+        "F03_XLR_N": [
+          "J3"
+        ],
+        "F03_XLR_P": [
+          "J3"
+        ],
+        "F04_TRS_N": [
+          "J4"
+        ],
+        "F04_TRS_P": [
+          "J4"
+        ],
+        "F04_XLR_N": [
+          "J4"
+        ],
+        "F04_XLR_P": [
+          "J4"
+        ],
+        "F05_TRS_N": [
+          "J5"
+        ],
+        "F05_TRS_P": [
+          "J5"
+        ],
+        "F05_XLR_N": [
+          "J5"
+        ],
+        "F05_XLR_P": [
+          "J5"
+        ],
+        "F06_TRS_N": [
+          "J6"
+        ],
+        "F06_TRS_P": [
+          "J6"
+        ],
+        "F06_XLR_N": [
+          "J6"
+        ],
+        "F06_XLR_P": [
+          "J6"
+        ],
+        "MAIN_L_N": [
+          "J7"
+        ],
+        "MAIN_L_P": [
+          "J7"
+        ]
+      },
+      "pcbNotes": [
+        {
+          "kind": "pcb",
+          "text": "J8  /  W01  Flip lock. Pre-fit the row end. Check actuator travel and tail side.  /  see C1 mechanical schedule",
+          "references": [
+            "J8"
+          ],
+          "evidence": {
+            "kind": "pcb",
+            "ref": "J8",
+            "text": "W01  Flip lock. Pre-fit the row end. Check actuator travel and tail side.",
+            "source": "C1 mechanical schedule",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        }
+      ],
+      "pinNetworks": [],
+      "source": "schematic"
+    }
+  ],
+  "referenceGroup": {
+    "J1": "0931361a75ce",
+    "J2": "0931361a75ce",
+    "J3": "0931361a75ce",
+    "J4": "0e2302c011df",
+    "J5": "0e2302c011df",
+    "J6": "0e2302c011df",
+    "J7": "0e2302c011df",
+    "J8": "132efd5aae99"
+  },
+  "moduleUnits": [],
+  "parallelInterfaces": [],
+  "matchingInventories": [],
+  "pageDecision": "An overview and 3 circuit sheets hold 8 parts. With an A3 limit, a 1.27 mm label is about 3.27 px at the smallest whole-page view on a 1920 x 1080 display. About 1.84x zoom reaches the 6 px review target. No tested single sheet satisfied the constraints and native checks. 26 signals cross sheet boundaries. The selected drawing has 0 label fallbacks, 0 print conflicts and 0 wire crossings. The signal guide fits only in the review viewer for Section_01."
+}

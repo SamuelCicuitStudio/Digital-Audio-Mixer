@@ -1,0 +1,142 @@
+{
+  "status": "review",
+  "drawing": "verified",
+  "root": "BETTY-NET.kicad_sch",
+  "project": "BETTY-NET.kicad_pro",
+  "components": 2,
+  "terminals": 18,
+  "sourcePinsChecked": 18,
+  "pages": 3,
+  "organization": "2 sections",
+  "signalMap": {
+    "file": "interfaces.svg",
+    "maps": 1,
+    "membersChecked": 18
+  },
+  "structure": {
+    "status": "pass",
+    "overviews": 1,
+    "overview": {
+      "file": "BETTY-NET.kicad_sch",
+      "depth": 0,
+      "pins": 18,
+      "visiblePins": 18,
+      "noConnects": 0,
+      "illustratedPins": 0,
+      "linkedCards": 2,
+      "children": 2,
+      "busSegments": 1,
+      "wireSegments": 18
+    },
+    "issues": {}
+  },
+  "pageDecision": "An overview and 2 circuit sheets hold 2 parts. With an A3 limit, a 1.27 mm label is about 6.53 px at the smallest whole-page view on a 1920 x 1080 display. The best single sheet had 5 label fallbacks and 0 print conflicts. 9 signals cross sheet boundaries. The selected drawing has 0 label fallbacks, 0 print conflicts and 0 wire crossings.",
+  "visibility": {
+    "paper": [
+      "A4",
+      "A4",
+      "A4"
+    ],
+    "sheetSignals": 9,
+    "labelFallbacks": 0,
+    "wireCrossings": 0,
+    "printedConflicts": 0,
+    "zoomForTarget": 1
+  },
+  "placement": "handoff/placement.json",
+  "publication": {
+    "status": "verified",
+    "engineeringStatus": "pending",
+    "structure": "pass",
+    "output": "review",
+    "pdf": "detail-views.pdf",
+    "manifest": "review-manifest.json",
+    "report": "publication-report.json",
+    "sourcePDF": "../handoff/BETTY-NET.pdf",
+    "pages": 5,
+    "views": 3,
+    "components": 2,
+    "warnings": 0,
+    "links": 39,
+    "seconds": 0.466
+  },
+  "cache": {
+    "reused": 4,
+    "withinBuild": 0,
+    "stored": 0,
+    "invalid": 0
+  },
+  "exports": {
+    "drawing": {
+      "starts": 2,
+      "jobs": {
+        "netlist": 2,
+        "svg": 2
+      },
+      "seconds": 1.9167,
+      "fallbacks": []
+    },
+    "handoff": {
+      "starts": 1,
+      "jobs": {
+        "netlist": 1,
+        "pdf": 1,
+        "erc": 1
+      },
+      "seconds": 6.5975,
+      "fallbacks": []
+    }
+  },
+  "search": {
+    "proposed": 2,
+    "attempted": 2,
+    "pruned": 0,
+    "earlyStop": null,
+    "continuedGroups": []
+  },
+  "drawingWarnings": 0,
+  "bypassReview": [],
+  "reading": {
+    "frames": 2,
+    "wireSegments": 102,
+    "wireCrossings": 0,
+    "busEntries": 18,
+    "maxJunctionDegree": 2,
+    "localNetworksChecked": 0,
+    "localNetworksDetached": 0,
+    "sharedFrames": 0,
+    "notes": {
+      "pcb": 2
+    },
+    "directLinks": 0,
+    "labelLinks": 0,
+    "buses": 1,
+    "inkWarnings": 0
+  },
+  "annotationReview": [],
+  "testPoints": null,
+  "assemblyReview": [],
+  "erc": {
+    "errors": 0,
+    "warnings": 0,
+    "exclusions": 0,
+    "ignoredChecks": [
+      "single_global_label",
+      "four_way_junction",
+      "simulation_model_issue",
+      "footprint_filter"
+    ],
+    "report": "erc.json"
+  },
+  "errorNets": [],
+  "missingPartFacts": 1,
+  "review": "index.html",
+  "handoff": "handoff/review.json",
+  "sourceSHA256": "b5da21228d8785377f6bcb826d61dd2f964a8e46d30f166d9daf9e37b4a1ad9b",
+  "electricalSHA256": "b030e51e6fdfd1824df07eefa92c5fa0e699121cee63d92b3938b15d2b508ede",
+  "changes": [],
+  "seconds": {
+    "drawing": 3.45,
+    "package": 7.21
+  }
+}

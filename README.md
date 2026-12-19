@@ -2,6 +2,10 @@
 
 # BETTY · Modular digital audio system
 
+**[C1 · Explore all six boards in 3D](mechanical/board-fit.html)** · [Dimensions and connector placement](mechanical/BOARD-FIT.md) · [Mechanical STEP](mechanical/board-fit.step)
+
+**[C1 · Six TraceForge schematic projects](hardware/README.md)** · [Open the schematic gallery](hardware/studio/index.html) · [Cable contacts](hardware/studio/harness.csv) · [Electrical review](hardware/REVIEW.md)
+
 **[Start the board schematics](docs/architecture/BOARD-HANDOFF.md)** · **[FPGA build status and next steps](docs/progress/FPGA-NEXT.md)** · [Control architecture](docs/architecture/CONTROL-PLAN.md) · [Parallel prototype pins](fpga/constraints/vivado/prototype.csv)
 
 **[Open the engineering handbook](DOCUMENTATION.html)** · [Markdown index](docs/README.md) · [Roadmap](docs/ROADMAP.md) · [Current progress](docs/progress/STATUS.md)

@@ -1,0 +1,508 @@
+{
+  "name": "BETTY-USB",
+  "revision": "C1",
+  "title": "USB-C and LEVEL",
+  "annotations": [
+    {
+      "kind": "pcb",
+      "ref": "RV1",
+      "text": "Underside. Confirm shaft, clockwise travel and supporting bracket.",
+      "source": "C1 mechanical schedule"
+    },
+    {
+      "kind": "pcb",
+      "ref": "J3",
+      "text": "W04  Underside. Dress against the right wall.",
+      "source": "C1 mechanical schedule"
+    },
+    {
+      "kind": "pcb",
+      "ref": "J1",
+      "text": "Socket axis Y 25.18 mm. Confirm panel cut and shell anchors.",
+      "source": "C1 mechanical schedule"
+    },
+    {
+      "kind": "pcb",
+      "ref": "J2",
+      "text": "W08  Side entry. Guide the tail below MAIN.",
+      "source": "C1 mechanical schedule"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "RV1",
+      "title": "10k linear / LEVEL",
+      "renderer": "device",
+      "model": {
+        "devices": [
+          {
+            "reference": "RV1",
+            "part": "PTV09A-7020F-B103",
+            "pins": [
+              {
+                "number": "1",
+                "name": "1",
+                "net": "LEVEL_LOW",
+                "type": "passive",
+                "side": "Right",
+                "order": 1
+              },
+              {
+                "number": "2",
+                "name": "2",
+                "net": "LEVEL_WIPER",
+                "type": "passive",
+                "side": "Right",
+                "order": 2
+              },
+              {
+                "number": "3",
+                "name": "3",
+                "net": "LEVEL_REF",
+                "type": "passive",
+                "side": "Right",
+                "order": 3
+              },
+              {
+                "number": "MP",
+                "name": "Mount",
+                "type": "passive",
+                "nc": true
+              }
+            ],
+            "footprint": "Potentiometer_THT:Potentiometer_Bourns_PTV09A-2_Single_Horizontal",
+            "ic_fields": {
+              "Description": "Potentiometer",
+              "Manufacturer": "Bourns",
+              "MPN": "PTV09A-7020F-B103",
+              "Datasheet": "https://www.bourns.com/docs/product-datasheets/ptv09.pdf",
+              "Resistance": "10k"
+            }
+          }
+        ],
+        "components": [],
+        "layout": {},
+        "power_nets": [],
+        "ground_nets": [],
+        "signal_nets": [
+          "LEVEL_LOW",
+          "LEVEL_REF",
+          "LEVEL_WIPER"
+        ]
+      }
+    },
+    {
+      "id": "J3",
+      "title": "W04 / 3 contacts",
+      "renderer": "device",
+      "model": {
+        "devices": [
+          {
+            "reference": "J3",
+            "part": "B3B-ZR",
+            "pins": [
+              {
+                "number": "1",
+                "name": "Pin_1",
+                "net": "LEVEL_LOW",
+                "type": "passive",
+                "side": "Left"
+              },
+              {
+                "number": "2",
+                "name": "Pin_2",
+                "net": "LEVEL_WIPER",
+                "type": "passive",
+                "side": "Left"
+              },
+              {
+                "number": "3",
+                "name": "Pin_3",
+                "net": "LEVEL_REF",
+                "type": "passive",
+                "side": "Left"
+              }
+            ],
+            "symbol": "Connector_Generic:Conn_01x03",
+            "footprint": "Connector_JST:JST_ZH_B3B-ZR_1x03_P1.50mm_Vertical",
+            "ic_fields": {
+              "Description": "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)",
+              "Manufacturer": "JST",
+              "MPN": "B3B-ZR",
+              "Datasheet": "https://www.jst-mfg.com/product/pdf/eng/eZH.pdf"
+            }
+          }
+        ],
+        "components": [],
+        "layout": {},
+        "power_nets": [],
+        "ground_nets": [],
+        "signal_nets": [
+          "LEVEL_LOW",
+          "LEVEL_REF",
+          "LEVEL_WIPER"
+        ]
+      }
+    },
+    {
+      "id": "J1",
+      "title": "USB 2.0 device",
+      "renderer": "device",
+      "model": {
+        "devices": [
+          {
+            "reference": "J1",
+            "part": "12401610E4#2A",
+            "pins": [
+              {
+                "number": "A1",
+                "name": "GND",
+                "net": "GND",
+                "type": "passive",
+                "side": "Left"
+              },
+              {
+                "number": "A2",
+                "name": "TX1+",
+                "type": "bidirectional",
+                "nc": true
+              },
+              {
+                "number": "A3",
+                "name": "TX1-",
+                "type": "bidirectional",
+                "nc": true
+              },
+              {
+                "number": "A4",
+                "name": "VBUS",
+                "net": "VBUS",
+                "type": "power_out",
+                "side": "Left"
+              },
+              {
+                "number": "A5",
+                "name": "CC1",
+                "net": "CC1",
+                "type": "bidirectional",
+                "side": "Right"
+              },
+              {
+                "number": "A6",
+                "name": "D+",
+                "net": "USB_DP",
+                "type": "bidirectional",
+                "side": "Right"
+              },
+              {
+                "number": "A7",
+                "name": "D-",
+                "net": "USB_DM",
+                "type": "bidirectional",
+                "side": "Right"
+              },
+              {
+                "number": "A8",
+                "name": "SBU1",
+                "type": "bidirectional",
+                "nc": true
+              },
+              {
+                "number": "A9",
+                "name": "VBUS",
+                "net": "VBUS",
+                "type": "passive",
+                "side": "Left"
+              },
+              {
+                "number": "A10",
+                "name": "RX2-",
+                "type": "bidirectional",
+                "nc": true
+              },
+              {
+                "number": "A11",
+                "name": "RX2+",
+                "type": "bidirectional",
+                "nc": true
+              },
+              {
+                "number": "A12",
+                "name": "GND",
+                "net": "GND",
+                "type": "passive",
+                "side": "Left"
+              },
+              {
+                "number": "B1",
+                "name": "GND",
+                "net": "GND",
+                "type": "passive",
+                "side": "Left"
+              },
+              {
+                "number": "B2",
+                "name": "TX2+",
+                "type": "bidirectional",
+                "nc": true
+              },
+              {
+                "number": "B3",
+                "name": "TX2-",
+                "type": "bidirectional",
+                "nc": true
+              },
+              {
+                "number": "B4",
+                "name": "VBUS",
+                "net": "VBUS",
+                "type": "passive",
+                "side": "Left"
+              },
+              {
+                "number": "B5",
+                "name": "CC2",
+                "net": "CC2",
+                "type": "bidirectional",
+                "side": "Right"
+              },
+              {
+                "number": "B6",
+                "name": "D+",
+                "net": "USB_DP",
+                "type": "bidirectional",
+                "side": "Right"
+              },
+              {
+                "number": "B7",
+                "name": "D-",
+                "net": "USB_DM",
+                "type": "bidirectional",
+                "side": "Right"
+              },
+              {
+                "number": "B8",
+                "name": "SBU2",
+                "type": "bidirectional",
+                "nc": true
+              },
+              {
+                "number": "B9",
+                "name": "VBUS",
+                "net": "VBUS",
+                "type": "passive",
+                "side": "Left"
+              },
+              {
+                "number": "B10",
+                "name": "RX1-",
+                "type": "bidirectional",
+                "nc": true
+              },
+              {
+                "number": "B11",
+                "name": "RX1+",
+                "type": "bidirectional",
+                "nc": true
+              },
+              {
+                "number": "B12",
+                "name": "GND",
+                "net": "GND",
+                "type": "passive",
+                "side": "Left"
+              },
+              {
+                "number": "SH",
+                "name": "SHIELD",
+                "net": "CHASSIS",
+                "type": "passive",
+                "side": "Left"
+              }
+            ],
+            "symbol": "Connector:USB_C_Receptacle",
+            "footprint": "Connector_USB:USB_C_Receptacle_Amphenol_12401610E4-2A",
+            "ic_fields": {
+              "Datasheet": "https://www.amphenol-cs.com/product/12401610e42a.html",
+              "Description": "USB Full-Featured Type-C Receptacle connector",
+              "Manufacturer": "Amphenol",
+              "MPN": "12401610E4#2A"
+            }
+          }
+        ],
+        "components": [],
+        "layout": {},
+        "power_nets": [
+          "VBUS"
+        ],
+        "ground_nets": [
+          "CHASSIS",
+          "GND"
+        ],
+        "signal_nets": [
+          "CC1",
+          "CC2",
+          "USB_DM",
+          "USB_DP"
+        ]
+      }
+    },
+    {
+      "id": "J2",
+      "title": "W08 / 10 contacts",
+      "renderer": "device",
+      "model": {
+        "devices": [
+          {
+            "reference": "J2",
+            "part": "S10B-ZR-SM4A-TF",
+            "pins": [
+              {
+                "number": "1",
+                "name": "Pin_1",
+                "net": "GND",
+                "type": "power_out",
+                "side": "Right"
+              },
+              {
+                "number": "2",
+                "name": "Pin_2",
+                "net": "USB_DM",
+                "type": "passive",
+                "side": "Left"
+              },
+              {
+                "number": "3",
+                "name": "Pin_3",
+                "net": "USB_DP",
+                "type": "passive",
+                "side": "Left"
+              },
+              {
+                "number": "4",
+                "name": "Pin_4",
+                "net": "GND",
+                "type": "passive",
+                "side": "Right"
+              },
+              {
+                "number": "5",
+                "name": "Pin_5",
+                "net": "CC1",
+                "type": "passive",
+                "side": "Left"
+              },
+              {
+                "number": "6",
+                "name": "Pin_6",
+                "net": "CC2",
+                "type": "passive",
+                "side": "Left"
+              },
+              {
+                "number": "7",
+                "name": "Pin_7",
+                "net": "GND",
+                "type": "passive",
+                "side": "Right"
+              },
+              {
+                "number": "8",
+                "name": "Pin_8",
+                "net": "VBUS",
+                "type": "passive",
+                "side": "Right"
+              },
+              {
+                "number": "9",
+                "name": "Pin_9",
+                "net": "VBUS",
+                "type": "passive",
+                "side": "Right"
+              },
+              {
+                "number": "10",
+                "name": "Pin_10",
+                "net": "CHASSIS",
+                "type": "power_out",
+                "side": "Right"
+              },
+              {
+                "number": "MP",
+                "name": "MountPin",
+                "type": "passive",
+                "nc": true
+              }
+            ],
+            "symbol": "Connector_Generic_MountingPin:Conn_01x10_MountingPin",
+            "footprint": "Connector_JST:JST_ZH_S10B-ZR-SM4A-TF_1x10-1MP_P1.50mm_Horizontal",
+            "ic_fields": {
+              "Description": "Generic connectable mounting pin connector, single row, 01x10, script generated (kicad-library-utils/schlib/autogen/connector/)",
+              "Manufacturer": "JST",
+              "MPN": "S10B-ZR-SM4A-TF",
+              "Datasheet": "https://www.jst-mfg.com/product/pdf/eng/eZH.pdf"
+            }
+          }
+        ],
+        "components": [],
+        "layout": {},
+        "power_nets": [
+          "VBUS"
+        ],
+        "ground_nets": [
+          "CHASSIS",
+          "GND"
+        ],
+        "signal_nets": [
+          "CC1",
+          "CC2",
+          "USB_DM",
+          "USB_DP"
+        ]
+      }
+    }
+  ],
+  "links": {
+    "CC1": {
+      "J1": "bidirectional",
+      "J2": "passive"
+    },
+    "CC2": {
+      "J1": "bidirectional",
+      "J2": "passive"
+    },
+    "LEVEL_LOW": {
+      "RV1": "passive",
+      "J3": "passive"
+    },
+    "LEVEL_REF": {
+      "RV1": "passive",
+      "J3": "passive"
+    },
+    "LEVEL_WIPER": {
+      "RV1": "passive",
+      "J3": "passive"
+    },
+    "USB_DM": {
+      "J1": "bidirectional",
+      "J2": "passive"
+    },
+    "USB_DP": {
+      "J1": "bidirectional",
+      "J2": "passive"
+    }
+  },
+  "policy": {},
+  "sheets": [
+    {
+      "id": "Section_01",
+      "title": "USB 2.0 device + 3 more",
+      "blocks": [
+        "RV1",
+        "J3",
+        "J1",
+        "J2"
+      ]
+    }
+  ]
+}

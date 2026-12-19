@@ -1,0 +1,52 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-19T01:13:50",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/6fc1bfa1-de2c-59ba-ab8d-b29425aed625",
+            "violations": []
+        },
+        {
+            "path": "/Section_01/",
+            "uuid_path": "/6fc1bfa1-de2c-59ba-ab8d-b29425aed625/ebcd544c-89f3-552c-8665-7146661adac4",
+            "violations": []
+        },
+        {
+            "path": "/J8/",
+            "uuid_path": "/6fc1bfa1-de2c-59ba-ab8d-b29425aed625/d40c327d-0fcb-56c0-b263-ec7bc639de78",
+            "violations": []
+        },
+        {
+            "path": "/Section_03/",
+            "uuid_path": "/6fc1bfa1-de2c-59ba-ab8d-b29425aed625/846c9070-e4b2-55af-bc0c-721ace5ca317",
+            "violations": []
+        }
+    ],
+    "source": "BETTY-BOT.kicad_sch"
+}

@@ -1,0 +1,686 @@
+<?xml version='1.0' encoding='utf-8'?>
+<export version="E">
+  <design>
+    <source>D:\Freelancer\PersonalProject\Digital-Audio-Mixer\hardware\studio\TOP\BETTY-TOP.kicad_sch</source>
+    <date>2026-12-19T01:13:30</date>
+    <tool>Eeschema 10.0.8</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>FLEX 01-06 and MAIN L</title>
+        <company />
+        <rev>C1</rev>
+        <date />
+        <source>BETTY-TOP.kicad_sch</source>
+        <comment number="1" value="" />
+        <comment number="2" value="" />
+        <comment number="3" value="" />
+        <comment number="4" value="" />
+        <comment number="5" value="" />
+        <comment number="6" value="" />
+        <comment number="7" value="" />
+        <comment number="8" value="" />
+        <comment number="9" value="" />
+      </title_block>
+    </sheet>
+    <sheet number="2" name="/Section_01/" tstamps="/2bec1ae4-5eae-5892-bd7f-61c314696b27/">
+      <title_block>
+        <title>MAIN-L / F04 / F05 / F06</title>
+        <company />
+        <rev>C1</rev>
+        <date />
+        <source>Section_01.kicad_sch</source>
+        <comment number="1" value="" />
+        <comment number="2" value="" />
+        <comment number="3" value="" />
+        <comment number="4" value="" />
+        <comment number="5" value="" />
+        <comment number="6" value="" />
+        <comment number="7" value="" />
+        <comment number="8" value="" />
+        <comment number="9" value="" />
+      </title_block>
+    </sheet>
+    <sheet number="3" name="/J8/" tstamps="/af091620-b1aa-5463-ba6d-599f1c44af41/">
+      <title_block>
+        <title>W01 / 40 contacts</title>
+        <company />
+        <rev>C1</rev>
+        <date />
+        <source>J8.kicad_sch</source>
+        <comment number="1" value="" />
+        <comment number="2" value="" />
+        <comment number="3" value="" />
+        <comment number="4" value="" />
+        <comment number="5" value="" />
+        <comment number="6" value="" />
+        <comment number="7" value="" />
+        <comment number="8" value="" />
+        <comment number="9" value="" />
+      </title_block>
+    </sheet>
+    <sheet number="4" name="/Section_03/" tstamps="/40a665f7-ab74-5801-82ac-90a3a0b6952e/">
+      <title_block>
+        <title>F01 / F02 / F03</title>
+        <company />
+        <rev>C1</rev>
+        <date />
+        <source>Section_03.kicad_sch</source>
+        <comment number="1" value="" />
+        <comment number="2" value="" />
+        <comment number="3" value="" />
+        <comment number="4" value="" />
+        <comment number="5" value="" />
+        <comment number="6" value="" />
+        <comment number="7" value="" />
+        <comment number="8" value="" />
+        <comment number="9" value="" />
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="J4">
+      <value>NCJ6FA-H</value>
+      <footprint>Connector_Audio:Jack_XLR-6.35mm_Neutrik_NCJ6FA-H_Horizontal</footprint>
+      <datasheet>https://www.neutrik.com/en/product/ncj6fa-h</datasheet>
+      <description>Combo A series, 3 pole XLR female receptacle with 6.35mm (1/4in) stereo jack, horizontal PCB mount</description>
+      <fields>
+        <field name="Manufacturer">Neutrik</field>
+        <field name="MPN">NCJ6FA-H</field>
+        <field name="Footprint">Connector_Audio:Jack_XLR-6.35mm_Neutrik_NCJ6FA-H_Horizontal</field>
+        <field name="Datasheet">https://www.neutrik.com/en/product/ncj6fa-h</field>
+        <field name="Description">Combo A series, 3 pole XLR female receptacle with 6.35mm (1/4in) stereo jack, horizontal PCB mount</field>
+      </fields>
+      <libsource lib="Studio_Connector" part="NCJ6FA_H_2146f60d255e" description="XLR (Male or Female) and Audio Jack (Stereo / TRS) Combo Connector, Discrete Ground Pin" />
+      <property name="Manufacturer" value="Neutrik" />
+      <property name="MPN" value="NCJ6FA-H" />
+      <property name="Sheetname" value="Section_01" />
+      <property name="Sheetfile" value="Section_01.kicad_sch" />
+      <property name="ki_keywords" value="xlr connector" />
+      <property name="ki_fp_filters" value="Jack*XLR*6.35mm*" />
+      <sheetpath names="/Section_01/" tstamps="/2bec1ae4-5eae-5892-bd7f-61c314696b27/" />
+      <tstamps>27337093-f5dc-552f-a0d6-b3a3f09e651d 24f73649-4428-5994-a86d-8574da943243</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1" />
+            <pin num="G" />
+            <pin num="3" />
+            <pin num="2" />
+          </pins>
+        </unit>
+        <unit name="B">
+          <pins>
+            <pin num="S" />
+            <pin num="R" />
+            <pin num="T" />
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J5">
+      <value>NCJ6FA-H</value>
+      <footprint>Connector_Audio:Jack_XLR-6.35mm_Neutrik_NCJ6FA-H_Horizontal</footprint>
+      <datasheet>https://www.neutrik.com/en/product/ncj6fa-h</datasheet>
+      <description>Combo A series, 3 pole XLR female receptacle with 6.35mm (1/4in) stereo jack, horizontal PCB mount</description>
+      <fields>
+        <field name="Manufacturer">Neutrik</field>
+        <field name="MPN">NCJ6FA-H</field>
+        <field name="Footprint">Connector_Audio:Jack_XLR-6.35mm_Neutrik_NCJ6FA-H_Horizontal</field>
+        <field name="Datasheet">https://www.neutrik.com/en/product/ncj6fa-h</field>
+        <field name="Description">Combo A series, 3 pole XLR female receptacle with 6.35mm (1/4in) stereo jack, horizontal PCB mount</field>
+      </fields>
+      <libsource lib="Studio_Connector" part="NCJ6FA_H_2146f60d255e" description="XLR (Male or Female) and Audio Jack (Stereo / TRS) Combo Connector, Discrete Ground Pin" />
+      <property name="Manufacturer" value="Neutrik" />
+      <property name="MPN" value="NCJ6FA-H" />
+      <property name="Sheetname" value="Section_01" />
+      <property name="Sheetfile" value="Section_01.kicad_sch" />
+      <property name="ki_keywords" value="xlr connector" />
+      <property name="ki_fp_filters" value="Jack*XLR*6.35mm*" />
+      <sheetpath names="/Section_01/" tstamps="/2bec1ae4-5eae-5892-bd7f-61c314696b27/" />
+      <tstamps>aee81fa7-6c99-5a23-b14d-8f334774cac9 2e13d50f-dead-5461-aaad-50b5c0d49e6f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1" />
+            <pin num="G" />
+            <pin num="3" />
+            <pin num="2" />
+          </pins>
+        </unit>
+        <unit name="B">
+          <pins>
+            <pin num="S" />
+            <pin num="R" />
+            <pin num="T" />
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J6">
+      <value>NCJ6FA-H</value>
+      <footprint>Connector_Audio:Jack_XLR-6.35mm_Neutrik_NCJ6FA-H_Horizontal</footprint>
+      <datasheet>https://www.neutrik.com/en/product/ncj6fa-h</datasheet>
+      <description>Combo A series, 3 pole XLR female receptacle with 6.35mm (1/4in) stereo jack, horizontal PCB mount</description>
+      <fields>
+        <field name="Manufacturer">Neutrik</field>
+        <field name="MPN">NCJ6FA-H</field>
+        <field name="Footprint">Connector_Audio:Jack_XLR-6.35mm_Neutrik_NCJ6FA-H_Horizontal</field>
+        <field name="Datasheet">https://www.neutrik.com/en/product/ncj6fa-h</field>
+        <field name="Description">Combo A series, 3 pole XLR female receptacle with 6.35mm (1/4in) stereo jack, horizontal PCB mount</field>
+      </fields>
+      <libsource lib="Studio_Connector" part="NCJ6FA_H_2146f60d255e" description="XLR (Male or Female) and Audio Jack (Stereo / TRS) Combo Connector, Discrete Ground Pin" />
+      <property name="Manufacturer" value="Neutrik" />
+      <property name="MPN" value="NCJ6FA-H" />
+      <property name="Sheetname" value="Section_01" />
+      <property name="Sheetfile" value="Section_01.kicad_sch" />
+      <property name="ki_keywords" value="xlr connector" />
+      <property name="ki_fp_filters" value="Jack*XLR*6.35mm*" />
+      <sheetpath names="/Section_01/" tstamps="/2bec1ae4-5eae-5892-bd7f-61c314696b27/" />
+      <tstamps>99749dc6-762b-5c14-9bc7-debe57135f50 35f57a63-740e-59e1-8c1a-d32cd24bb5db</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1" />
+            <pin num="G" />
+            <pin num="3" />
+            <pin num="2" />
+          </pins>
+        </unit>
+        <unit name="B">
+          <pins>
+            <pin num="S" />
+            <pin num="R" />
+            <pin num="T" />
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J7">
+      <value>NC3MAH</value>
+      <footprint>Connector_Audio:Jack_XLR_Neutrik_NC3MAH_Horizontal</footprint>
+      <datasheet>https://www.neutrik.com/en/product/nc3mah</datasheet>
+      <description>A Series, 3 pole male XLR receptacle, grounding: separate ground contact to mating connector shell and front panel, horizontal PCB mount</description>
+      <fields>
+        <field name="Manufacturer">Neutrik</field>
+        <field name="MPN">NC3MAH</field>
+        <field name="Footprint">Connector_Audio:Jack_XLR_Neutrik_NC3MAH_Horizontal</field>
+        <field name="Datasheet">https://www.neutrik.com/en/product/nc3mah</field>
+        <field name="Description">A Series, 3 pole male XLR receptacle, grounding: separate ground contact to mating connector shell and front panel, horizontal PCB mount</field>
+      </fields>
+      <libsource lib="Studio_Connector" part="NC3MAH_0b07d04abed4" description="XLR Connector, Male or Female, 3 Pins, Discrete Ground Pin" />
+      <property name="Manufacturer" value="Neutrik" />
+      <property name="MPN" value="NC3MAH" />
+      <property name="Sheetname" value="Section_01" />
+      <property name="Sheetfile" value="Section_01.kicad_sch" />
+      <property name="ki_keywords" value="xlr connector" />
+      <property name="ki_fp_filters" value="Jack*XLR*" />
+      <sheetpath names="/Section_01/" tstamps="/2bec1ae4-5eae-5892-bd7f-61c314696b27/" />
+      <tstamps>981f7c8e-6f3c-52a0-af14-cd86a328917d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1" />
+            <pin num="G" />
+            <pin num="3" />
+            <pin num="2" />
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J8">
+      <value>FH12-40S-0.5SH(55)</value>
+      <footprint>Connector_FFC-FPC:Hirose_FH12-40S-0.5SH_1x40-1MP_P0.50mm_Horizontal</footprint>
+      <datasheet>https://www.hirose.com/en/product/p/CL0586-0527-7-55</datasheet>
+      <description>Generic connectable mounting pin connector, single row, 01x40, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <fields>
+        <field name="Manufacturer">Hirose</field>
+        <field name="MPN">FH12-40S-0.5SH(55)</field>
+        <field name="Footprint">Connector_FFC-FPC:Hirose_FH12-40S-0.5SH_1x40-1MP_P0.50mm_Horizontal</field>
+        <field name="Datasheet">https://www.hirose.com/en/product/p/CL0586-0527-7-55</field>
+        <field name="Description">Generic connectable mounting pin connector, single row, 01x40, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <libsource lib="Studio_Connector" part="Conn_01x40_MountingPin_e98a887706d4" description="Generic connectable mounting pin connector, single row, 01x40, script generated (kicad-library-utils/schlib/autogen/connector/)" />
+      <property name="Manufacturer" value="Hirose" />
+      <property name="MPN" value="FH12-40S-0.5SH(55)" />
+      <property name="Sheetname" value="J8" />
+      <property name="Sheetfile" value="J8.kicad_sch" />
+      <property name="ki_keywords" value="connector" />
+      <property name="ki_fp_filters" value="Connector*:*_1x??-1MP*" />
+      <sheetpath names="/J8/" tstamps="/af091620-b1aa-5463-ba6d-599f1c44af41/" />
+      <tstamps>6dec7501-0029-5a2c-bbb0-82bc3215d579</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1" />
+            <pin num="2" />
+            <pin num="3" />
+            <pin num="4" />
+            <pin num="5" />
+            <pin num="6" />
+            <pin num="7" />
+            <pin num="8" />
+            <pin num="9" />
+            <pin num="10" />
+            <pin num="11" />
+            <pin num="12" />
+            <pin num="13" />
+            <pin num="14" />
+            <pin num="15" />
+            <pin num="16" />
+            <pin num="17" />
+            <pin num="18" />
+            <pin num="19" />
+            <pin num="20" />
+            <pin num="21" />
+            <pin num="22" />
+            <pin num="23" />
+            <pin num="24" />
+            <pin num="25" />
+            <pin num="26" />
+            <pin num="27" />
+            <pin num="28" />
+            <pin num="29" />
+            <pin num="30" />
+            <pin num="31" />
+            <pin num="32" />
+            <pin num="33" />
+            <pin num="34" />
+            <pin num="35" />
+            <pin num="36" />
+            <pin num="37" />
+            <pin num="38" />
+            <pin num="39" />
+            <pin num="40" />
+            <pin num="MP" />
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J1">
+      <value>NCJ6FA-H</value>
+      <footprint>Connector_Audio:Jack_XLR-6.35mm_Neutrik_NCJ6FA-H_Horizontal</footprint>
+      <datasheet>https://www.neutrik.com/en/product/ncj6fa-h</datasheet>
+      <description>Combo A series, 3 pole XLR female receptacle with 6.35mm (1/4in) stereo jack, horizontal PCB mount</description>
+      <fields>
+        <field name="Manufacturer">Neutrik</field>
+        <field name="MPN">NCJ6FA-H</field>
+        <field name="Footprint">Connector_Audio:Jack_XLR-6.35mm_Neutrik_NCJ6FA-H_Horizontal</field>
+        <field name="Datasheet">https://www.neutrik.com/en/product/ncj6fa-h</field>
+        <field name="Description">Combo A series, 3 pole XLR female receptacle with 6.35mm (1/4in) stereo jack, horizontal PCB mount</field>
+      </fields>
+      <libsource lib="Studio_Connector" part="NCJ6FA_H_043648f1e4ff" description="XLR (Male or Female) and Audio Jack (Stereo / TRS) Combo Connector, Discrete Ground Pin" />
+      <property name="Manufacturer" value="Neutrik" />
+      <property name="MPN" value="NCJ6FA-H" />
+      <property name="Sheetname" value="Section_03" />
+      <property name="Sheetfile" value="Section_03.kicad_sch" />
+      <property name="ki_keywords" value="xlr connector" />
+      <property name="ki_fp_filters" value="Jack*XLR*6.35mm*" />
+      <sheetpath names="/Section_03/" tstamps="/40a665f7-ab74-5801-82ac-90a3a0b6952e/" />
+      <tstamps>a24c2a0b-8288-53c8-8386-95ade883eeef 066d0c67-d868-5264-8bcb-46dbdf1ceaeb</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1" />
+            <pin num="G" />
+            <pin num="3" />
+            <pin num="2" />
+          </pins>
+        </unit>
+        <unit name="B">
+          <pins>
+            <pin num="S" />
+            <pin num="R" />
+            <pin num="T" />
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J2">
+      <value>NCJ6FA-H</value>
+      <footprint>Connector_Audio:Jack_XLR-6.35mm_Neutrik_NCJ6FA-H_Horizontal</footprint>
+      <datasheet>https://www.neutrik.com/en/product/ncj6fa-h</datasheet>
+      <description>Combo A series, 3 pole XLR female receptacle with 6.35mm (1/4in) stereo jack, horizontal PCB mount</description>
+      <fields>
+        <field name="Manufacturer">Neutrik</field>
+        <field name="MPN">NCJ6FA-H</field>
+        <field name="Footprint">Connector_Audio:Jack_XLR-6.35mm_Neutrik_NCJ6FA-H_Horizontal</field>
+        <field name="Datasheet">https://www.neutrik.com/en/product/ncj6fa-h</field>
+        <field name="Description">Combo A series, 3 pole XLR female receptacle with 6.35mm (1/4in) stereo jack, horizontal PCB mount</field>
+      </fields>
+      <libsource lib="Studio_Connector" part="NCJ6FA_H_2146f60d255e" description="XLR (Male or Female) and Audio Jack (Stereo / TRS) Combo Connector, Discrete Ground Pin" />
+      <property name="Manufacturer" value="Neutrik" />
+      <property name="MPN" value="NCJ6FA-H" />
+      <property name="Sheetname" value="Section_03" />
+      <property name="Sheetfile" value="Section_03.kicad_sch" />
+      <property name="ki_keywords" value="xlr connector" />
+      <property name="ki_fp_filters" value="Jack*XLR*6.35mm*" />
+      <sheetpath names="/Section_03/" tstamps="/40a665f7-ab74-5801-82ac-90a3a0b6952e/" />
+      <tstamps>f7c09ca9-9bb9-5260-b6fd-d26c592a1b09 784dce8e-f6fc-5dd5-877b-332b9cf5773d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1" />
+            <pin num="G" />
+            <pin num="3" />
+            <pin num="2" />
+          </pins>
+        </unit>
+        <unit name="B">
+          <pins>
+            <pin num="S" />
+            <pin num="R" />
+            <pin num="T" />
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J3">
+      <value>NCJ6FA-H</value>
+      <footprint>Connector_Audio:Jack_XLR-6.35mm_Neutrik_NCJ6FA-H_Horizontal</footprint>
+      <datasheet>https://www.neutrik.com/en/product/ncj6fa-h</datasheet>
+      <description>Combo A series, 3 pole XLR female receptacle with 6.35mm (1/4in) stereo jack, horizontal PCB mount</description>
+      <fields>
+        <field name="Manufacturer">Neutrik</field>
+        <field name="MPN">NCJ6FA-H</field>
+        <field name="Footprint">Connector_Audio:Jack_XLR-6.35mm_Neutrik_NCJ6FA-H_Horizontal</field>
+        <field name="Datasheet">https://www.neutrik.com/en/product/ncj6fa-h</field>
+        <field name="Description">Combo A series, 3 pole XLR female receptacle with 6.35mm (1/4in) stereo jack, horizontal PCB mount</field>
+      </fields>
+      <libsource lib="Studio_Connector" part="NCJ6FA_H_2146f60d255e" description="XLR (Male or Female) and Audio Jack (Stereo / TRS) Combo Connector, Discrete Ground Pin" />
+      <property name="Manufacturer" value="Neutrik" />
+      <property name="MPN" value="NCJ6FA-H" />
+      <property name="Sheetname" value="Section_03" />
+      <property name="Sheetfile" value="Section_03.kicad_sch" />
+      <property name="ki_keywords" value="xlr connector" />
+      <property name="ki_fp_filters" value="Jack*XLR*6.35mm*" />
+      <sheetpath names="/Section_03/" tstamps="/40a665f7-ab74-5801-82ac-90a3a0b6952e/" />
+      <tstamps>97f1026e-8112-5d2b-9461-419af84b8fc5 50f4c835-6b33-568b-af09-a3160b4a7811</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1" />
+            <pin num="G" />
+            <pin num="3" />
+            <pin num="2" />
+          </pins>
+        </unit>
+        <unit name="B">
+          <pins>
+            <pin num="S" />
+            <pin num="R" />
+            <pin num="T" />
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Studio_Connector" part="Conn_01x40_MountingPin_e98a887706d4">
+      <description>Generic connectable mounting pin connector, single row, 01x40, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <footprints>
+        <fp>Connector*:*_1x??-1MP*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x40_MountingPin</field>
+        <field name="Footprint" />
+        <field name="Datasheet" />
+        <field name="Description">Generic connectable mounting pin connector, single row, 01x40, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive" />
+        <pin num="2" name="Pin_2" type="passive" />
+        <pin num="3" name="Pin_3" type="passive" />
+        <pin num="4" name="Pin_4" type="passive" />
+        <pin num="5" name="Pin_5" type="passive" />
+        <pin num="6" name="Pin_6" type="power_out" />
+        <pin num="7" name="Pin_7" type="passive" />
+        <pin num="8" name="Pin_8" type="passive" />
+        <pin num="9" name="Pin_9" type="passive" />
+        <pin num="10" name="Pin_10" type="passive" />
+        <pin num="11" name="Pin_11" type="passive" />
+        <pin num="12" name="Pin_12" type="passive" />
+        <pin num="13" name="Pin_13" type="passive" />
+        <pin num="14" name="Pin_14" type="passive" />
+        <pin num="15" name="Pin_15" type="passive" />
+        <pin num="16" name="Pin_16" type="passive" />
+        <pin num="17" name="Pin_17" type="passive" />
+        <pin num="18" name="Pin_18" type="passive" />
+        <pin num="19" name="Pin_19" type="passive" />
+        <pin num="20" name="Pin_20" type="passive" />
+        <pin num="21" name="Pin_21" type="passive" />
+        <pin num="22" name="Pin_22" type="passive" />
+        <pin num="23" name="Pin_23" type="passive" />
+        <pin num="24" name="Pin_24" type="passive" />
+        <pin num="25" name="Pin_25" type="passive" />
+        <pin num="26" name="Pin_26" type="passive" />
+        <pin num="27" name="Pin_27" type="passive" />
+        <pin num="28" name="Pin_28" type="passive" />
+        <pin num="29" name="Pin_29" type="passive" />
+        <pin num="30" name="Pin_30" type="passive" />
+        <pin num="31" name="Pin_31" type="passive" />
+        <pin num="32" name="Pin_32" type="passive" />
+        <pin num="33" name="Pin_33" type="passive" />
+        <pin num="34" name="Pin_34" type="passive" />
+        <pin num="35" name="Pin_35" type="passive" />
+        <pin num="36" name="Pin_36" type="passive" />
+        <pin num="37" name="Pin_37" type="passive" />
+        <pin num="38" name="Pin_38" type="passive" />
+        <pin num="39" name="Pin_39" type="passive" />
+        <pin num="40" name="Pin_40" type="passive" />
+        <pin num="MP" name="MountPin" type="passive" />
+      </pins>
+    </libpart>
+    <libpart lib="Studio_Connector" part="NC3MAH_0b07d04abed4">
+      <description>XLR Connector, Male or Female, 3 Pins, Discrete Ground Pin</description>
+      <footprints>
+        <fp>Jack*XLR*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">XLR3_Ground</field>
+        <field name="Footprint" />
+        <field name="Datasheet" />
+        <field name="Description">XLR Connector, Male or Female, 3 Pins, Discrete Ground Pin</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive" />
+        <pin num="2" name="" type="passive" />
+        <pin num="3" name="" type="passive" />
+        <pin num="G" name="" type="passive" />
+      </pins>
+    </libpart>
+    <libpart lib="Studio_Connector" part="NCJ6FA_H_043648f1e4ff">
+      <description>XLR (Male or Female) and Audio Jack (Stereo / TRS) Combo Connector, Discrete Ground Pin</description>
+      <footprints>
+        <fp>Jack*XLR*6.35mm*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">XLR3_AudioJack3_Combo_Ground</field>
+        <field name="Footprint" />
+        <field name="Datasheet" />
+        <field name="Description">XLR (Male or Female) and Audio Jack (Stereo / TRS) Combo Connector, Discrete Ground Pin</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive" />
+        <pin num="2" name="" type="passive" />
+        <pin num="3" name="" type="passive" />
+        <pin num="G" name="" type="power_out" />
+        <pin num="R" name="" type="passive" />
+        <pin num="S" name="" type="passive" />
+        <pin num="T" name="" type="passive" />
+      </pins>
+    </libpart>
+    <libpart lib="Studio_Connector" part="NCJ6FA_H_2146f60d255e">
+      <description>XLR (Male or Female) and Audio Jack (Stereo / TRS) Combo Connector, Discrete Ground Pin</description>
+      <footprints>
+        <fp>Jack*XLR*6.35mm*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">XLR3_AudioJack3_Combo_Ground</field>
+        <field name="Footprint" />
+        <field name="Datasheet" />
+        <field name="Description">XLR (Male or Female) and Audio Jack (Stereo / TRS) Combo Connector, Discrete Ground Pin</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive" />
+        <pin num="2" name="" type="passive" />
+        <pin num="3" name="" type="passive" />
+        <pin num="G" name="" type="passive" />
+        <pin num="R" name="" type="passive" />
+        <pin num="S" name="" type="passive" />
+        <pin num="T" name="" type="passive" />
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries />
+  <nets>
+    <net code="1" name="/F01_TRS_N" class="Default">
+      <node ref="J1" pin="R" pintype="passive" />
+      <node ref="J8" pin="5" pinfunction="Pin_5_5" pintype="passive" />
+    </net>
+    <net code="2" name="/F01_TRS_P" class="Default">
+      <node ref="J1" pin="T" pintype="passive" />
+      <node ref="J8" pin="4" pinfunction="Pin_4_4" pintype="passive" />
+    </net>
+    <net code="3" name="/F01_XLR_N" class="Default">
+      <node ref="J1" pin="3" pintype="passive" />
+      <node ref="J8" pin="2" pinfunction="Pin_2_2" pintype="passive" />
+    </net>
+    <net code="4" name="/F01_XLR_P" class="Default">
+      <node ref="J1" pin="2" pintype="passive" />
+      <node ref="J8" pin="1" pinfunction="Pin_1_1" pintype="passive" />
+    </net>
+    <net code="5" name="/F02_TRS_N" class="Default">
+      <node ref="J2" pin="R" pintype="passive" />
+      <node ref="J8" pin="11" pinfunction="Pin_11_11" pintype="passive" />
+    </net>
+    <net code="6" name="/F02_TRS_P" class="Default">
+      <node ref="J2" pin="T" pintype="passive" />
+      <node ref="J8" pin="10" pinfunction="Pin_10_10" pintype="passive" />
+    </net>
+    <net code="7" name="/F02_XLR_N" class="Default">
+      <node ref="J2" pin="3" pintype="passive" />
+      <node ref="J8" pin="8" pinfunction="Pin_8_8" pintype="passive" />
+    </net>
+    <net code="8" name="/F02_XLR_P" class="Default">
+      <node ref="J2" pin="2" pintype="passive" />
+      <node ref="J8" pin="7" pinfunction="Pin_7_7" pintype="passive" />
+    </net>
+    <net code="9" name="/F03_TRS_N" class="Default">
+      <node ref="J3" pin="R" pintype="passive" />
+      <node ref="J8" pin="17" pinfunction="Pin_17_17" pintype="passive" />
+    </net>
+    <net code="10" name="/F03_TRS_P" class="Default">
+      <node ref="J3" pin="T" pintype="passive" />
+      <node ref="J8" pin="16" pinfunction="Pin_16_16" pintype="passive" />
+    </net>
+    <net code="11" name="/F03_XLR_N" class="Default">
+      <node ref="J3" pin="3" pintype="passive" />
+      <node ref="J8" pin="14" pinfunction="Pin_14_14" pintype="passive" />
+    </net>
+    <net code="12" name="/F03_XLR_P" class="Default">
+      <node ref="J3" pin="2" pintype="passive" />
+      <node ref="J8" pin="13" pinfunction="Pin_13_13" pintype="passive" />
+    </net>
+    <net code="13" name="/F04_TRS_N" class="Default">
+      <node ref="J4" pin="R" pintype="passive" />
+      <node ref="J8" pin="23" pinfunction="Pin_23_23" pintype="passive" />
+    </net>
+    <net code="14" name="/F04_TRS_P" class="Default">
+      <node ref="J4" pin="T" pintype="passive" />
+      <node ref="J8" pin="22" pinfunction="Pin_22_22" pintype="passive" />
+    </net>
+    <net code="15" name="/F04_XLR_N" class="Default">
+      <node ref="J4" pin="3" pintype="passive" />
+      <node ref="J8" pin="20" pinfunction="Pin_20_20" pintype="passive" />
+    </net>
+    <net code="16" name="/F04_XLR_P" class="Default">
+      <node ref="J4" pin="2" pintype="passive" />
+      <node ref="J8" pin="19" pinfunction="Pin_19_19" pintype="passive" />
+    </net>
+    <net code="17" name="/F05_TRS_N" class="Default">
+      <node ref="J5" pin="R" pintype="passive" />
+      <node ref="J8" pin="29" pinfunction="Pin_29_29" pintype="passive" />
+    </net>
+    <net code="18" name="/F05_TRS_P" class="Default">
+      <node ref="J5" pin="T" pintype="passive" />
+      <node ref="J8" pin="28" pinfunction="Pin_28_28" pintype="passive" />
+    </net>
+    <net code="19" name="/F05_XLR_N" class="Default">
+      <node ref="J5" pin="3" pintype="passive" />
+      <node ref="J8" pin="26" pinfunction="Pin_26_26" pintype="passive" />
+    </net>
+    <net code="20" name="/F05_XLR_P" class="Default">
+      <node ref="J5" pin="2" pintype="passive" />
+      <node ref="J8" pin="25" pinfunction="Pin_25_25" pintype="passive" />
+    </net>
+    <net code="21" name="/F06_TRS_N" class="Default">
+      <node ref="J6" pin="R" pintype="passive" />
+      <node ref="J8" pin="35" pinfunction="Pin_35_35" pintype="passive" />
+    </net>
+    <net code="22" name="/F06_TRS_P" class="Default">
+      <node ref="J6" pin="T" pintype="passive" />
+      <node ref="J8" pin="34" pinfunction="Pin_34_34" pintype="passive" />
+    </net>
+    <net code="23" name="/F06_XLR_N" class="Default">
+      <node ref="J6" pin="3" pintype="passive" />
+      <node ref="J8" pin="32" pinfunction="Pin_32_32" pintype="passive" />
+    </net>
+    <net code="24" name="/F06_XLR_P" class="Default">
+      <node ref="J6" pin="2" pintype="passive" />
+      <node ref="J8" pin="31" pinfunction="Pin_31_31" pintype="passive" />
+    </net>
+    <net code="25" name="/MAIN_L_N" class="Default">
+      <node ref="J7" pin="3" pintype="passive" />
+      <node ref="J8" pin="38" pinfunction="Pin_38_38" pintype="passive" />
+    </net>
+    <net code="26" name="/MAIN_L_P" class="Default">
+      <node ref="J7" pin="2" pintype="passive" />
+      <node ref="J8" pin="37" pinfunction="Pin_37_37" pintype="passive" />
+    </net>
+    <net code="29" name="CHASSIS" class="Default">
+      <node ref="J1" pin="1" pintype="passive" />
+      <node ref="J1" pin="G" pintype="power_out" />
+      <node ref="J2" pin="1" pintype="passive" />
+      <node ref="J2" pin="G" pintype="passive" />
+      <node ref="J3" pin="1" pintype="passive" />
+      <node ref="J3" pin="G" pintype="passive" />
+      <node ref="J4" pin="1" pintype="passive" />
+      <node ref="J4" pin="G" pintype="passive" />
+      <node ref="J5" pin="1" pintype="passive" />
+      <node ref="J5" pin="G" pintype="passive" />
+      <node ref="J6" pin="1" pintype="passive" />
+      <node ref="J6" pin="G" pintype="passive" />
+      <node ref="J7" pin="1" pintype="passive" />
+      <node ref="J7" pin="G" pintype="passive" />
+      <node ref="J8" pin="15" pinfunction="Pin_15_15" pintype="passive" />
+      <node ref="J8" pin="21" pinfunction="Pin_21_21" pintype="passive" />
+      <node ref="J8" pin="27" pinfunction="Pin_27_27" pintype="passive" />
+      <node ref="J8" pin="3" pinfunction="Pin_3_3" pintype="passive" />
+      <node ref="J8" pin="33" pinfunction="Pin_33_33" pintype="passive" />
+      <node ref="J8" pin="39" pinfunction="Pin_39_39" pintype="passive" />
+      <node ref="J8" pin="9" pinfunction="Pin_9_9" pintype="passive" />
+    </net>
+    <net code="30" name="GND" class="Default">
+      <node ref="J1" pin="S" pintype="passive" />
+      <node ref="J2" pin="S" pintype="passive" />
+      <node ref="J3" pin="S" pintype="passive" />
+      <node ref="J4" pin="S" pintype="passive" />
+      <node ref="J5" pin="S" pintype="passive" />
+      <node ref="J6" pin="S" pintype="passive" />
+      <node ref="J8" pin="12" pinfunction="Pin_12_12" pintype="passive" />
+      <node ref="J8" pin="18" pinfunction="Pin_18_18" pintype="passive" />
+      <node ref="J8" pin="24" pinfunction="Pin_24_24" pintype="passive" />
+      <node ref="J8" pin="30" pinfunction="Pin_30_30" pintype="passive" />
+      <node ref="J8" pin="36" pinfunction="Pin_36_36" pintype="passive" />
+      <node ref="J8" pin="40" pinfunction="Pin_40_40" pintype="passive" />
+      <node ref="J8" pin="6" pinfunction="Pin_6_6" pintype="power_out" />
+    </net>
+    <net code="31" name="unconnected-(J8-MountPin-PadMP)" class="Default">
+      <node ref="J8" pin="MP" pinfunction="MountPin_MP" pintype="passive+no_connect" />
+    </net>
+  </nets>
+</export>

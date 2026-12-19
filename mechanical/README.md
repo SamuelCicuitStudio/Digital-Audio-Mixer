@@ -1,5 +1,11 @@
 # Betty · Mixer case and connector fit study
 
+**[Open the C1 board assembly in 3D](board-fit.html)** · [Board dimensions, connector coordinates and mounting order](BOARD-FIT.md) · [C1 STEP](board-fit.step)
+
+C1 proposes six custom boards and a separate supply bay. The two rear LINK ports sit on MAIN. LEVEL shares the USB board. The antenna attaches to the panel and uses a coax lead. The USB opening moves up 1.18 mm. Use C1 for internal planning and keep the earlier S020 views below for the enclosure, finish and artwork.
+
+## S020 enclosure reference
+
 [Handbook](../docs/README.md) · [Dimensioned views](../docs/architecture/visuals/29-envelope.svg) · [Panel contact detail](../docs/architecture/visuals/30-panel-check.svg) · [Print at 100%](../docs/architecture/visuals/mockup-a4.pdf) · [Decision record](../docs/decisions/ADR-008.md)
 
 **238 mm wide × 80 mm high × 140 mm deep** is the proposed bare enclosure. The S feet raise the height to **83 mm**. A 2U pitch leaves **5.9 mm total** for the tray and vertical clearance with those feet. Two removable brackets carry metal handles. The detailed model with handles and feet measures **278 × 83 × 177.35 mm** before the antenna and cables.

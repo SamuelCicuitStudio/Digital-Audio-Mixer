@@ -1,0 +1,123 @@
+# BETTY C1 · Six-board fit study
+
+**[Open the interactive 3D assembly](board-fit.html)** · [Download the mechanical STEP](board-fit.step) · [Board dimensions](board-sizes.csv) · [Connector coordinates](board-connectors.csv) · [Mounting points](board-mounts.csv) · [Cable paths](board-cables.csv)
+
+C1 proposes **six custom boards** in the existing 238 × 140 × 80 mm enclosure. Both rear LINK sockets move onto MAIN. The level knob shares the USB shelf. The front antenna fastens to the case. The supply gets a separate mechanical bay. A packaged supply may have its own internal board or need a support assembly. Its construction is still open.
+
+**Use this model to decide where the parts go.** The original [S020 assembly](mixer-3d.html) retains the shell finish, labels and older board positions. The B2 schematic study predates this proposal. Keep panel cutting, artwork, board fabrication and cable orders on hold.
+
+## Read the assembly
+
+1. Start with **Exploded** to see the two long jack boards, the rear sockets on MAIN and the three small boards at the right. Exploded spacing is illustrative. **Inside** restores the fitted positions.
+2. Choose **Front cluster** and then **Side**. The network jack sits on its own shelf. USB sits on the upper face of the next shelf with the level control below. The headphone jack pins turn toward the right wall.
+3. Select a board and use **Show board dimensions**. Select a connector to highlight its location, read the mechanical reference point and see which way it faces. **Fixings** highlights the proposed mounting centres.
+4. Return to **All boards**, select a cable, then choose **Below** or **Rear**. W03, W04 and W08 approach MAIN from below. **Case** shows the lower shell and handles. **Panels** fits the two loose plates. Drag to orbit, use the wheel to zoom and Shift-drag to pan.
+
+[![Inside the revised mixer with cable paths and the six board locations](board-view.png)](board-fit.html)
+
+## Board schedule
+
+All coordinates below are in **millimetres**. Looking at the front, X increases to the right, D increases toward the rear, and Y increases up from the exterior base. The STEP axes are X, Y and Z = −D. The 1.5 mm panel inner faces sit at D 4.75 and 135.25. For the outside rear view subtract X from 238. For a height measured down from either top edge subtract Y from 80.
+
+| Board | Blank | X range | D range | Y range | What fixes its position |
+| --- | --- | --- | --- | --- | --- |
+| MAIN | 142 × 92 | 86–228 | 40–132 | 25.85–27.45 | Both rear LINK flanges and four supports |
+| TOP | 195 × 32 | 7.5–202.5 | 6–38 | 42.85–44.45 | F01–06 and Main L on the upper face |
+| BOT | 195 × 32 | 7.5–202.5 | 6–38 | 35.55–37.15 | F07–12 and Main R on the lower face |
+| NET | 28 × 30.4 | 203.5–231.5 | 6.6–37 | 31.85–33.45 | Front NETWORK flange, latch up |
+| USB | 28 × 22 | 203.5–231.5 | 6–28 | 22–23.60 | Side bracket supports USB and LEVEL |
+| HP | 30 × 16.2 | 216.25–217.85 | 6–36 | 3.9–20.1 | PHONES panel ring, vertical board |
+
+Every blank is 1.60 mm thick. Local u, v, normal start at the minimum corner. The HP axes are D, Y, X. All the others use X, D, Y. The [coordinate register](board-connectors.csv) gives both frames. Panel axes and cable exit midpoints can lie outside a blank. They are mechanical references. Footprint origins and drills require the manufacturer's drawing.
+
+## Why these six
+
+**Rear sockets on MAIN.** The rear centres are 40 mm above the base. Subtracting 12.55 mm to the seating face places the top of MAIN at 27.45. Its underside moves up 16.85 mm from S020. Extending MAIN 2 mm toward the rear replaces a 62 × 33 carrier and two plug-to-plug assemblies. The trade is a taller support set and a tighter service sequence. A rear jack replacement now requires access to MAIN.
+
+**Keep the two long rows separate.** The inward faces have 5.70 mm between them. Main L and R tail tips leave only 1.80 mm. Their jacks are horizontal and the lower row is inverted. Both blanks can use the same perimeter fixture. Rotating a populated row also moves the fixed output to the opposite end. Keep TOP and BOT distinguishable. The right edge moves left 1 mm so it stops short of the front cluster.
+
+**Combine USB and LEVEL.** The [Bourns PTV09A-7 side-mount drawing](https://www.bourns.com/data/global/pdfs/ptv09.pdf#page=3) puts the shaft 6.5 mm off the board. Keeping the original shaft at Y 15.50 places the underside at 22.00. Add 1.60 mm for the board and 1.58 mm for the [Amphenol receptacle](https://www.amphenol-cs.com/product/12401610e42a.html) to get **Y 25.18**. The old USB centre was 24.00. Move the opening and its artwork **up 1.18 mm**. Check the PTV09A-7020F-B103 option, sleeve, cap engagement and orderability before freezing this arrangement. This sleeve needs a supporting bracket.
+
+**Keep NET and HP independent.** The network jack seating plane is 9.85 mm higher than the USB seating plane. Moving the socket to a shared flat shelf would move a panel opening or require a different jack. The [NRJ6HF](https://www.neutrik.com/en/product/nrj6hf) has horizontal board terminals rotated toward the side wall in this stack. Its vertical board fits underneath USB. A solder-lug jack could eliminate HP. Recheck the panel opening, retention and harness labour before changing parts.
+
+**Cost comparison.** The eight comparable B2 signal boards used 29,221.4 mm² of rectangular blanks. These six use 27,497.2 mm², down 1,724.2 mm² or **5.9%**. Both totals exclude the supply bay and the retired RF blank. The LINK change removes four internal connector ends and two harnesses. Sharing USB and LEVEL removes one board identity while keeping the two leads separate. Ask for separate quotes for the larger MAIN, taller posts, shared row tooling, bracket, second-side assembly and harness labour. Bare area alone cannot predict unit cost.
+
+## Panel and retention
+
+| Position | X from front left | Y above base | Facing and restraint |
+| --- | --- | --- | --- |
+| F01–06 and F07–12 | 21.2 + 28 × column, columns 0–5 | 57 and 23 | [NCJ6FA-H](https://www.neutrik.com/en/product/ncj6fa-h) toward front. Bottom row turns 180°. Two diagonal screws each. |
+| Main L and R | 189.2 | 57 and 23 | [NC3MAH](https://www.neutrik.com/en/product/nc3mah) follows the same orientation as its row. |
+| RF | 210.5 | 69.5 | Bulkhead with panel nut. Provide anti-rotation and strain relief. No RF carrier. |
+| NETWORK | 217.5 | 46 | [NE8FBH-M-Gb](https://www.neutrik.com/en/product/ne8fbh-m-gb) upright with two flange screws. |
+| USB-C | 210.5 | 25.18 | Upper face. Check the plug collar through a trial 10.2 × 4.7 opening. Exterior centre is 54.82 down. |
+| LEVEL | 225.5 | 15.5 | Shaft forward. Inverted control with 11.5 mm cap envelope. Check torque into the bracket. |
+| PHONES | 209.75 | 10.75 | Turn jack 90° and secure with [NRJ-NUT-MK](https://www.neutrik.com/en/product/nrj-nut-mk). |
+| LINK A and B | 132 and 100 | 40 | [NE8FDH-M-Gb](https://www.neutrik.com/en/product/ne8fdh-m-gb) toward rear. From outside rear left A is 106, B is 138. Flanges leave a 6 mm gap. |
+| Rear inlet envelope | 52 | 57 | Rear exterior X 186. Mechanical reservation only. |
+
+**MAIN supports.** Trial Ø3.3 holes on Ø6 posts at (X,D) = (91,45), (224.5,52), (91,98) and (223,125). From the 2.5 mm floor to the underside, the posts are 23.35 mm tall. The right front position clears the USB lead. The left rear post moves forward of LINK B. Reserve the two 7 × 5.6 rear edge recesses under the low flange screws at X 90.5 and 122.5. Check actual hardware length and post tolerances before fixing the outline.
+
+**USB saddle.** The 1 mm bracket has two arms below the board. Stud centres are (206.5,17.5) and (228.5,26.5) with trial Ø2.3 holes. Two side fasteners face the right wall at D 11 and 25, Y 15. The arms project 30.5 mm and 8.5 mm from the inside of the bracket to their free ends. Check bend radius, captive-stud hardware, side joint intrusion and tool access beside the control. The model omits the supplier's side joint plates. Use the [mounting schedule](board-mounts.csv) for all 42 trial centres.
+
+## Routes through the case
+
+[![The three-board front cluster with side bracket and vertical headphone board](cluster-view.png)](board-fit.html)
+
+The route lengths below follow the illustrated guide paths between exits. They exclude insertion depth, bend allowance, assembly slack and strain relief. Use the [cable coordinate file](board-cables.csv) to reproduce the paths. The wire bundles and housings are approximate envelopes. W06 and W07 retire with the LINK carrier.
+
+| Lead | Starting end | MAIN end | Guide | Assembly detail |
+| --- | --- | --- | --- | --- |
+| W01 | TOP rear edge | Top face at X 119 | 34.7 | 20.5 mm wide flex drops 17 mm. Pre-fit before the lid. |
+| W02 | BOT rear edge | Top face at X 157 | 29.2 | Same width, drops 6.1 mm. Fit the lower latch before the row goes in. |
+| W03 | HP right face, exits rearward | Underside at X 192 | 46.1 | [JST PH](https://www.jst-mfg.com/product/pdf/eng/ePH.pdf) side entry on HP, vertical under MAIN. Keep left of P2. |
+| W04 | USB underside at X 226.5 | Underside at X 217.5 | 70.3 | Level lead drops between the bracket arms, then turns around the outside of P2. |
+| W05 | NET top at X 217.5 | Top face at X 210 | 80.1 | Raise the lead first and pass above the grey 36 × 26 × 12 service volume. |
+| W08 | USB top, rear-facing exit at D 28 | Underside at X 213.5 | 36.9 | Turn below the MAIN edge before D 40. The shortened shelf makes room for this turn. |
+| W09 | Supply bay boundary | Top face at X 98 | 29.8 | Space reserved only. The actual supplier interface is unknown. |
+| W10 | Panel bulkhead | Top access near X 187 | 103.4 | Direct coax lead above NET. Allow for the actual bulkhead tail, clip and module socket. |
+
+**Mechanical candidates.** The [FH12-40S-0.5SH(92) manufacturer page](https://www.hirose.com/en/product/p/CL0586-0527-7-92) lists its replacement. The model reserves 24.1 × 6.5 × 2 mm for the [FH12-40S-0.5SH(55)](https://www.hirose.com/en/product/p/CL0586-0527-7-55). The depth is a planning allowance. Confirm the open actuator sweep. W04, W05 and W08 use [JST ZH](https://www.jst-mfg.com/product/pdf/eng/eZH.pdf) family envelopes. Check mated plugs, wire exits and vendor drawings. The proposed W09 [VH](https://www.jst-mfg.com/product/pdf/eng/eVH.pdf) location and W10 module seat are provisional. This is a mechanical comparison only.
+
+## Trial assembly sequence
+
+1. Test the two LINK sockets in a loose rear plate. Trial-fit MAIN on all four posts with the plate still adjustable. Check the two bottom flange fixings against the edge recesses. Align the flanges before tightening.
+2. Bench-fit the upper and lower jack rows to the loose front panel. Test opposing pin projection and the release tabs. Attach the two flat tails while both row latches are reachable.
+3. Prepare the front cluster outside the shell. Seat PHONES with its retaining ring loose. Fit the level knob last. Check the side bracket against PHONES, then fit NET above the shelf. Confirm the wire paths with the real mating housings.
+4. With the panels still free, connect W03, W04 and W08 from below before lowering MAIN. Check both sides of P2, then bring the front and rear plates into their grooves together. A fixture may be necessary. Test whether this motion works with production-length cables.
+5. Secure the side bracket and panel hardware, then attach the top-accessible tails, NET lead and antenna lead. Recheck latch access and knob travel. Keep the supply bay as a space reservation for this unpowered fit exercise.
+
+## Clearances and outstanding decisions
+
+The portable [STEP](board-fit.step) and viewer use project-created bodies and grouped terminal windows. The [gap report](board-gaps.csv) gives shortest 3D distances between the named objects. The [panel report](board-seats.csv) measures sample seats on those simplified shapes. The private supplier comparison uses the local manufacturer solids for the Neutrik connectors and retains the same control, USB, bracket and cable approximations.
+
+| Constraint | Nominal gap | Check before accepting the arrangement |
+| --- | --- | --- |
+| Level connector to bracket | 0.50 mm | Match the actual housing width, clip insertion and bracket bends. |
+| USB lead to right front post | 0.75 mm | Test with cable jacket, strain relief and post fastener. |
+| Bracket over HP board | 0.90 mm | Include tolerances, board bow and deflection under insertion. |
+| Bracket over headphone jack | 0.93 mm in portable model | Confirm mounting ring seating with real parts. |
+| USB lead to MAIN edge | 2.02 mm | Check bend radius around the board edge during assembly. |
+| Opposing Main L/R pin tips | 1.80 mm | Include solder, projection differences and board tolerances. |
+| Right wall and carrier | 1.00 mm to nominal planning limit | Check the supplier's side plates and the bracket attachment before ordering metalwork. |
+
+**Panel seats remain open.** There were no unexpected solid overlaps in the interior checks. The separate seating test found the following local intersections in the supplier models. The public viewer uses simplified bodies that omit these features.
+
+| Sample | Depth into trial plate | Contact volume |
+| --- | --- | --- |
+| [NCJ6FA-H](README.md#connector-checks), both orientations | 0.245 mm | about 0.013 mm³ per jack |
+| [NC3MAH](README.md#connector-checks), both orientations | 0.507 mm | about 0.065 mm³ per jack |
+| [NETWORK](PACKAGING.md#panel-seating), NE8FBH-M-Gb | 0.611 mm | 0.292 mm³ |
+| LINK A, NE8FDH-M-Gb and PHONES, NRJ6HF | No measurable intersection | 0 mm³ |
+
+The Neutrik NETWORK body reduces its gap to the proposed USB shell from 6.5 to 5.0 mm. The upper and lower combo jack tips in the supplier sample have 1.884 mm between them. Main L and R set the smaller 1.80 mm limit. Check the manufacturers' seating planes, prescribed fixing features and physical samples before revising the holes. Do not enlarge openings based only on a solid intersection.
+
+The fit test checks occupied volumes in the assembled position. It treats mating endpoints, details of a single part and original enclosure or bay joints separately. It does not simulate assembly travel, insertion force, thread clearance, wire fatigue, connector ratings, component population or temperature. The lid uses the plain case profile. The original formed lid locally reduces interior height to 76.9 mm over the central area. The power envelope remains unapproved.
+
+## Reproduce the study
+
+Use the mechanical Python environment with CadQuery and Node. Run one command at a time from the repository root.
+
+- `python -B mechanical/board_fit.py` rebuilds the portable STEP, viewer and schedules from the same mechanical data. It uses the existing chassis and public shape helpers. The browser reads its meshes from the HTML offline.
+- `python -B mechanical/board_fit.py --vendor --check` repeats the tests with the local [supplier files](README.md). Reports go to the ignored vendor directory. Omit `--check` to also write a private supplier STEP.
+- `python -B mechanical/check_board_view.py` exercises the viewer offline with Playwright and captures the two guide images. Rebuild the [handbook](../tools/handbook/README.md) after changing the model.

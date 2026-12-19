@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BETTY · Board fit in 3D</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#1b3442;background:#f1f5f6;font:14px/1.45 system-ui,sans-serif}
+button,input,label{cursor:pointer}button,select{font:inherit;color:inherit;border-radius:7px;border:1px solid #ccdadf;background:white;padding:7px 10px}
+button:hover,button:focus-visible,select:focus-visible{border-color:#157a79;box-shadow:0 1px 0 #157a79}
+button[aria-pressed=true]{color:#fff;background:#15665f;border-color:#15665f}
+header{display:flex;align-items:center;gap:12px;background:#152f3e;color:#fff;padding:12px 19px}
+header strong{letter-spacing:.16em;color:#92e1d4}header small{margin-left:auto;color:#f5d597}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(270px,25%,370px);height:calc(100dvh - 45px)}
+section{display:flex;flex-direction:column;min-width:0}nav,footer,.row{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+nav,footer{padding:10px 14px;font-size:13px}
+nav{border-bottom:1px solid #d1dee2}footer{border-top:1px solid #d1dee2;gap:6px 12px}label{display:flex;gap:3px;align-items:center}
+input{accent-color:#10746f}button{font-weight:570}#scene{position:relative;flex:1;min-height:230px;overflow:hidden;background:radial-gradient(ellipse at 45% 45%,#fff,#edf3f5 86%)}
+canvas{position:absolute;inset:0;height:100%;width:100%;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}#overlay{pointer-events:none}
+#scale{position:absolute;bottom:10px;right:14px;display:flex;gap:4px}#read{position:absolute;left:15px;top:12px;color:#304c5a;pointer-events:none;font-size:12px}
+aside{background:#fff;overflow:auto;border-left:1px solid #cddbe0;padding:17px;scrollbar-width:thin}
+h1{font-size:21px;margin:4px 0;letter-spacing:-.02em;line-height:1.17}
+h2{font-size:11px;margin:18px 0 8px;text-transform:uppercase;letter-spacing:.1em;color:#4e6470}
+p{margin:.6em 0;color:#465f6c}aside button{width:100%;text-align:left;font-size:13px;padding:9px 8px;display:flex;align-items:center;gap:8px;margin:5px 0}
+aside button span{margin-left:auto;text-align:right;font-size:12px;font-weight:430}aside small{display:block;color:#54707e;font-size:12px}
+i{display:block;flex:none;width:9px;height:16px;border-radius:3px}.size{font-size:17px;color:#056456;font-weight:630;margin:8px 0}
+.note{background:#f1f5f6;padding:10px;border-radius:7px;font-size:13px;margin-top:9px}
+.warn{background:#fff4df;color:#6a4b17;border-left:3px solid #d59939;padding:9px;margin-top:14px;font-size:12px}
+#home{background:#e4f3ef;color:#12625f;border:0;justify-content:center;margin:0 0 15px}
+#pick{max-width:100%;min-width:110px;font-weight:600;color:#145956}
+#hint{font-size:11px;margin-left:auto}#detail{font-variant-numeric:tabular-nums}
+@media(max-width:780px){header{padding:9px 11px;font-size:12px}main{display:block;height:auto}section{height:62dvh;min-height:410px}aside{border:0;border-top:1px solid #d1dee2}nav,footer{padding:7px;font-size:12px;gap:4px}button,select{padding:6px}#hint{display:none}header small{font-size:10px}#read{font-size:11px}}
+</style>
+<header><strong>BETTY</strong>Board fit in 3D <small>C1 &nbsp; / &nbsp; Mechanical proposal</small></header>
+<main>
+<section>
+<nav><select id="pick" aria-label="Isolate a board"></select>
+<button data-mode="inside">Inside</button><button data-mode="spread">Exploded</button><button data-mode="top">Plan</button><button data-mode="front">Front</button><button data-mode="rear">Rear</button><button data-mode="below">Below</button><button data-mode="right">Side</button>
+</nav>
+<div id="scene"><canvas id="mesh" aria-label="3D board assembly. Drag to rotate, click a board or use the selector." tabindex="0"></canvas><canvas id="overlay"></canvas>
+<div id="read">Loading the model…</div><div id="scale"><button id="minus" aria-label="Zoom out">−</button><button id="reset">Fit</button><button id="plus" aria-label="Zoom in">+</button></div></div>
+<footer><label><input type="checkbox" id="case">Case</label><label><input type="checkbox" id="plates">Panels</label><label><input type="checkbox" id="cables" checked>Leads</label><label><input type="checkbox" id="tags" checked>Labels</label><label><input type="checkbox" id="mount">Fixings</label><span id="hint">Drag to orbit · Shift-drag to pan · Scroll to zoom</span></footer>
+</section>
+<aside><div id="detail"></div></aside>
+</main>
+<script>
+const model=@DATA@;
+const {boards,ports,mounts,cables}=model,keys=Object.keys(boards);
+const $=s=>document.getElementById(s),can=$("mesh"),gfx=can.getContext("2d"),ink=$("overlay").getContext("2d");
+const choices={ALL:"All boards",STRIP:"Front cluster",...Object.fromEntries(keys.map(b=>[b,b+" · "+boards[b].title]))};
+$("pick").innerHTML=Object.entries(choices).map(([id,t])=>'<option value="'+id+'">'+t+'</option>').join("");
+let picks=[];
+let focus="ALL",mode="inside",selected="",heading=-.38,tilt=.89,zoom=1,pan=[0,0],drag=null,parts=[],hit,queued=false,ratio,project,sw,sh;
+const clr=s=>s.match(/[a-f0-9]{2}/ig).map(v=>parseInt(v,16));
+const strip=["NET","USB","HP"],active=b=>focus==="ALL"||focus===b||focus==="STRIP"&&strip.includes(b);
+const related=r=>focus==="ALL"||r.ends.some(active);
+const fmt=a=>a.join(" · "),size=b=>boards[b].size.slice(0,2).join(" × ");
+const check=id=>$(id).checked;
+const moves={TOP:[0,0,56],BOT:[0,0,-38],NET:[31,0,51],USB:[31,0,0],HP:[31,0,-30],BAY:[-22,0,0],MAIN:[0,30,0],CASE:[31,0,70]};
+function offset(b){return mode==="spread"?moves[b]||[0,0,0]:[0,0,0]}
+function shown(p){
+ const {b,k,type}=p;
+ if(type==="lead")return check("cables")&&mode!=="spread"&&related(cables.find(a=>a.key===k))&&(!selected.startsWith("W")||k===selected);
+ if(type==="cover")return false;
+ if(type==="shell")return check("case");
+ if(type==="panel")return check("plates");
+ if(k==="RF")return focus==="ALL"||focus==="STRIP";
+ return active(b);
+}
+async function load(){
+ const bin=Uint8Array.from(atob("@MESH@"),c=>c.charCodeAt(0));
+ const view=new DataView(await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream("deflate"))).arrayBuffer());
+ let j=0;
+ for(const [b,k,color,type,n,m] of model.meshes){
+  const v=new Float32Array(3*n),ids=new Uint16Array(3*m);
+  for(let a=0;a<v.length;a++,j+=2)v[a]=view.getInt16(j,true)/100;
+  for(let a=0;a<ids.length;a++,j+=2)ids[a]=view.getUint16(j,true);
+  parts.push({b,k,type,v,ids,c:clr(color),i:parts.length+1,t:new Float32Array(v.length)});
+ }
+ if(j!==view.byteLength)throw Error("Unexpected mesh data");
+ new ResizeObserver(draw).observe(can);
+ choose(location.hash.slice(1) in choices?location.hash.slice(1):"ALL");
+}
+function draw(){if(!queued){queued=true;requestAnimationFrame(paint)}}
+function paint(){
+ queued=false;
+ sw=can.clientWidth; sh=can.clientHeight;
+ if(!sw||!sh||!parts.length)return;
+ ratio=drag?.8:Math.min(1.7,1700/sw);
+ const w=Math.round(sw*ratio),h=Math.round(sh*ratio);
+ for(const el of [can,$("overlay")]){el.width=w;el.height=h}
+ const list=parts.filter(shown),ca=Math.cos(heading),sa=Math.sin(heading),ct=Math.cos(tilt),st=Math.sin(tilt);
+ const frame=gfx.createImageData(w,h),pix=frame.data,depth=new Float32Array(w*h).fill(-1e6);
+ hit=new Uint16Array(w*h);
+ let l=1e5,r=-1e5,top=1e5,bot=-1e5;
+ for(const {b,k,type,v,t} of list){
+  const [a,d,c]=offset(b);
+  for(let i=0;i<v.length;i+=3){
+   const x=v[i]+a,y=v[i+1]+c,z=v[i+2]-d,u=x*ca-z*sa,f=x*sa+z*ca,q=f*st-y*ct;
+   t[i]=u;t[i+1]=q;t[i+2]=f*ct+y*st;
+   if(focus!=="ALL"&&["panel","shell","lead"].includes(type))continue;
+   l=Math.min(l,u);r=Math.max(r,u);top=Math.min(top,q);bot=Math.max(bot,q);
+  }
+ }
+ const sc=zoom*Math.min((w-Math.min(130*ratio,w*.17))/(r-l),(h-Math.min(144*ratio,h*.36))/(bot-top));
+ const sx=w/2-(l+r)*sc/2+pan[0]*ratio,sy=h/2-(top+bot)*sc/2+pan[1]*ratio;
+ project=(point,b)=>{
+  const off=offset(b),x=point[0]+off[0],y=point[2]+off[2],z=-point[1]-off[1];
+  return [(sx+(x*ca-z*sa)*sc)/ratio,(sy+((x*sa+z*ca)*st-y*ct)*sc)/ratio];
+ };
+ for(const p of list){
+  const {t,ids}=p;
+  const highlight=selected&&(p.k===selected||selected===p.b);
+  const [red,green,blue]=highlight?[255,163,31]:p.c;
+  for(let i=0;i<t.length;i+=3){t[i]=sx+t[i]*sc;t[i+1]=sy+t[i+1]*sc;t[i+2]*=sc}
+  for(let i=0;i<ids.length;i+=3){
+   const a=3*ids[i],b=3*ids[i+1],c=3*ids[i+2];
+   const x=t[a],y=t[a+1],z=t[a+2],ux=t[b]-x,uy=t[b+1]-y,uz=t[b+2]-z,vx=t[c]-x,vy=t[c+1]-y,vz=t[c+2]-z;
+   const det=ux*vy-uy*vx;if(det>=-1e-6)continue;
+   const x0=Math.max(0,Math.ceil(Math.min(x,t[b],t[c]))),x1=Math.min(w-1,Math.floor(Math.max(x,t[b],t[c])));
+   const y0=Math.max(0,Math.ceil(Math.min(y,t[b+1],t[c+1]))),y1=Math.min(h-1,Math.floor(Math.max(y,t[b+1],t[c+1])));
+   if(x1<x0||y1<y0)continue;
+   const nx=uz*vy-uy*vz,ny=uz*vx-ux*vz,nz=-det,mag=Math.hypot(nx,ny,nz);
+   const light=.54+.61*Math.max(0,(.75*nz+.54*ny-.39*nx)/mag),glow=35*Math.pow(Math.max(0,(.92*nz+.33*ny-.2*nx)/mag),22);
+   for(let j=y0;j<=y1;j++){
+    let s=(x0-x)*vy-(j-y)*vx,q=(j-y)*ux-(x0-x)*uy;
+    for(let a=x0,id=j*w+x0;a<=x1;a++,id++,s+=vy,q-=uy){
+     if(s>0||q>0||s+q<det)continue;
+     const zz=z+(uz*s+vz*q)/det;
+     if(zz<=depth[id])continue;
+     hit[id]=p.i;depth[id]=zz;
+     pix[id*4]=red*light+glow;pix[id*4+1]=green*light+glow;pix[id*4+2]=blue*light+glow;pix[id*4+3]=255;
+    }
+   }
+  }
+ }
+ if(!drag){
+  const step=Math.max(2,Math.min(14,Math.round(sc*1.25))),up=w*step;
+  const sample=[step,-step,up,-up,up+step,up-step,-up+step,-up-step];
+  for(let j=0;j<depth.length;j++){
+   if(!hit[j])continue;let f=1;
+   for(const n of sample){const dz=(depth[j+n]-depth[j])/sc;if(dz>.45&&dz<24)f-=.058*(1-dz/25)}
+   if(f<1){pix[j*4]*=f;pix[j*4+1]*=f;pix[j*4+2]*=f}
+  }
+ }
+ gfx.putImageData(frame,0,0);
+ ink.setTransform(ratio,0,0,ratio,0,0);
+ annotations(sc/ratio);
+}
+function annotations(scale){
+ picks=[];
+ const used=[],ctx=ink;
+ function label(b,txt,point,color="#264453",action=txt){
+  const [x,y]=project(point,b);
+  if(x<0||y<0||x>sw||y>sh)return;
+  const w=ctx.measureText(txt).width+16;
+  let X,Y,ok=false;
+  for(let i=0;i<12&&!ok;i++){
+   const dy=(i%2?1:-1)*(txt==="BOT"||txt==="HP"||(mode==="top"&&boards[focus]&&action.startsWith("W")&&y<sh*.34)?-1:1);
+   X=Math.min(sw-w-6,Math.max(6,x-w/2+(txt==="USB"?42:txt==="NET"?-34:0)));
+   Y=Math.min(sh-53,Math.max(31,y+dy*(35+Math.floor(i/2)*25)-10));
+   ok=used.every(([a,d,e])=>X+w+4<a||X>e+4||Math.abs(Y-d)>22);
+  }
+  if(!ok)return;
+  used.push([X,Y,X+w]);
+  picks.push({x:X,y:Y,w,b,action});
+  ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(X+w/2,Y+10);
+  ctx.lineWidth=1.4;ctx.strokeStyle=color;ctx.stroke();
+  ctx.beginPath();ctx.arc(x,y,3.4,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();ctx.strokeStyle="white";ctx.stroke();
+  ctx.beginPath();ctx.roundRect(X,Y,w,20,5);ctx.fillStyle=color;ctx.fill();
+  ctx.fillStyle="white";ctx.fillText(txt,X+8,Y+14);
+ }
+ ctx.font="600 11px system-ui";
+
+ function measure(board){
+  const {bounds:[x,X,d,D,y,Y],size:[a,b]}=boards[board];
+  const hp=board==="HP";
+  const [u,v]=project(hp?[X,d,Y]:[x,d,Y],board);
+  const [w,h]=project(hp?[X,D,y]:[X,D,Y],board);
+  const left=u-22,bottom=h+(hp?21:-21);
+  function line(points){
+   ctx.beginPath();ctx.moveTo(...points[0]);
+   for(const xy of points.slice(1))ctx.lineTo(...xy);
+   ctx.strokeStyle="#176862";ctx.lineWidth=1.1;ctx.stroke();
+  }
+  function dim(x0,y0,t,angle){
+   ctx.save();ctx.translate(x0,y0);ctx.rotate(angle);
+   ctx.textAlign="center";ctx.fillStyle="#e8f3f3";
+   ctx.fillRect(-33,-8,66,16);ctx.fillStyle="#065956";ctx.fillText(t+" mm",0,4);ctx.restore();
+  }
+  line([[u,h],[u,bottom+(hp?5:-5)]]);line([[w,h],[w,bottom+(hp?5:-5)]]);line([[u,bottom],[w,bottom]]);
+  line([[u,v],[left-5,v]]);line([[u,h],[left-5,h]]);line([[left,v],[left,h]]);
+  dim((u+w)/2,bottom,a,0);dim(left,(v+h)/2,b,-Math.PI/2);
+  ctx.save();ctx.setLineDash([5,4]);line([[u,v],[w,v],[w,h],[u,h],[u,v]]);ctx.restore();
+ }
+ if(boards[focus]&&!drag&&((focus==="HP"&&mode==="right"&&heading===Math.PI/2&&tilt===0)||(focus!=="HP"&&mode==="top"&&heading===0&&tilt===Math.PI/2)))measure(focus);
+ if(check("tags")&&!drag){
+  if(selected){
+   for(const r of ports.filter(r=>r.key===selected&&active(r.board)))label(r.board,r.board+" · "+r.key,[r.X,r.D,r.Y],"#8f4a04");
+   if(selected==="W10"&&focus==="ALL")label("CASE","RF",[210.5,4.75,69.5]);
+  }else if(focus==="ALL"&&!["rear","front"].includes(mode)){
+   const positions={MAIN:[160,105,27.45],TOP:[56,33,44.45],BOT:[74,7,35.55],NET:[209,34,33],USB:[230,15,22],HP:[210,5,10]};
+   for(const b of keys)label(b,b,positions[b],boards[b].color);
+   label("BAY","Supply space",[54,76,39]);
+  }else{
+   for(const r of ports.filter(r=>(active(r.board)||focus==="STRIP"&&r.key==="RF")&&(focus!=="ALL"||(r.datum==="panel axis"&&r.faces===(mode==="rear"?"+D":"-D"))))){
+    const face=r.faces==="-Y"||r.key==="W02"&&r.board==="BOT"?"lower":r.faces==="+Y"?"upper":"";
+    const txt=boards[focus]&&face?r.key+" · "+face:r.key;
+    label(r.board,txt,[r.X,r.D,r.Y],boards[r.board]?.color,r.key);
+   }
+  }
+ }
+ if(check("mount")){
+  for(const [b,k,x,d,y,diam] of mounts){
+   if(!active(b))continue;
+   const [x0,y0]=project([x,d,y],b);
+   ctx.beginPath();ctx.arc(x0,y0,Math.max(4,diam*scale/2),0,7);ctx.strokeStyle="#fff";ctx.lineWidth=4;ctx.stroke();ctx.lineWidth=2;ctx.strokeStyle="#b94b08";ctx.stroke();
+  }
+ }
+ // Project the model frame with the same rotation as the geometry.
+ const origin=[44,sh-65],ctr=project([0,0,0],"");
+ for(const [end,n,c] of [[[1,0,0],"X","#984730"],[[0,1,0],"D","#087362"],[[0,0,1],"Y","#22599c"]]){
+  const q=project(end,""),dx=(q[0]-ctr[0])/scale,dy=(q[1]-ctr[1])/scale;
+  if(Math.hypot(dx,dy)<.3)continue;
+  ctx.beginPath();ctx.moveTo(...origin);ctx.lineTo(origin[0]+21*dx,origin[1]+21*dy);ctx.lineWidth=2;ctx.strokeStyle=ctx.fillStyle=c;ctx.stroke();ctx.fillText(n,origin[0]+30*dx-4,origin[1]+30*dy+4);
+ }
+ const unit=[.5,1,2,5,10,20,50,100].filter(v=>v*scale<85).pop()||.5;
+ ctx.strokeStyle=ctx.fillStyle="#304d5b";ctx.beginPath();ctx.moveTo(16,sh-19);ctx.lineTo(16,sh-14);ctx.lineTo(16+unit*scale,sh-14);ctx.lineTo(16+unit*scale,sh-19);ctx.stroke();ctx.fillText(unit+" mm",16,sh-23);
+}
+function button(id,text,caption,color,action="pick"){
+ return '<button data-'+action+'="'+id+'" aria-pressed="'+(selected===id)+'"><i style="background:'+color+'"></i>'+text+'<span>'+caption+'</span></button>';
+}
+function info(){
+ const b=boards[focus];
+ let out="";
+ if(focus!=="ALL")out+='<button id="home" data-pick="ALL">← Whole assembly</button>';
+ if(b){
+  out+='<small>'+focus+' &nbsp; / &nbsp; '+b.axes.split(" ").join(" × ")+'</small><h1>'+b.title+'</h1><div class="size">'+b.size.join(" × ")+' mm</div><small>Origin X · D · Y &nbsp; '+fmt([b.bounds[0],b.bounds[2],b.bounds[4]])+'</small><p>'+b.note+'</p><button data-measure="yes">Show board dimensions</button>';
+ }else{
+  out+=focus==="ALL"?'<h1>Six boards in one case</h1><div class="size">238 × 140 × 80 mm</div><small>Width × depth × height</small><p>Pick a board to isolate it. Open a cable to see both ends.</p>':'<h1>Front cluster</h1><p>NET sits above USB and LEVEL. PHONES turns sideways below them. The antenna anchors to the panel.</p>';
+  for(const k of keys.filter(active))out+=button(k,k,size(k)+" mm",boards[k].color);
+  if(focus==="ALL")out+=button("STRIP","Front cluster","Inspect stack","#62758a");
+ }
+ if(selected){
+  const r=cables.find(r=>r.key===selected);
+  out+='<div class="note"><b>'+selected+'</b>';
+  if(r)out+=" · "+r.ends.join(" ↔ ")+"<p>"+r.section+" mm envelope · "+r.length+" mm path</p><small>Guide only. Allow for mating depth, strain relief and service slack.</small>";
+  for(const p of ports.filter(p=>p.key===selected||(selected==="W10"&&p.key==="RF")))out+='<p><b>'+p.board+' · '+p.part+'</b><br>'+p.datum+' · '+p.faces+'<br>X '+p.X+' &nbsp; D '+p.D+' &nbsp; Y '+p.Y+(p.u!==""?'<br>Local '+fmt([p.u,p.v,p.normal]):"")+(p.datum==="panel axis"?'<br>Outside from left / top&nbsp; '+(p.faces==="+D"?(238-p.X).toFixed(2):p.X)+' / '+(80-p.Y).toFixed(2):"")+'</p><small>'+p.retention+'</small>';
+  const contact=/^F\d\d$/.test(selected)?0.245:/^MAIN-[LR]$/.test(selected)?0.507:selected==="NETWORK"?0.611:0;
+  if(contact)out+='<div class="warn">Supplier model intersects the trial panel by up to '+contact+' mm. Check the seat before cutting.</div>';
+  out+='<button data-key="'+selected+'">Clear highlight</button></div>';
+ }
+ if(focus!=="ALL"){
+  out+='<h2>Panel axes · X / Y</h2>';
+  for(const p of ports.filter(p=>p.datum==="panel axis"&&(active(p.board)||focus==="STRIP"&&p.key==="RF")))out+=button(p.key,p.key,p.X+" / "+p.Y,boards[p.board]?.color||"#647991","key");
+ }
+ out+='<h2>Cable paths</h2>';
+ for(const r of cables.filter(related))out+=button(r.key,r.key,r.ends.join(" ↔ "),r.color,"key");
+ if(check("mount")){
+  out+='<h2>Fixings · X / D / Y · Ø</h2>';
+  for(const [g,k,x,d,y,diam] of mounts.filter(r=>active(r[0])))out+='<small>'+k+' &nbsp; '+fmt([x,d,y])+' &nbsp; Ø'+diam+'</small>';
+ }
+ out+='<div class="note">All dimensions in mm. X goes right from the front left, D toward the back and Y up from the base. Local origins use the minimum corner. Rear X stays in the front frame.</div><div class="warn">Fit study. Connector bodies and cable paths are envelopes. Supplier models show panel contact at the audio rows and NETWORK. Check seats and mating access before tooling.</div>';
+ $("detail").innerHTML=out;
+ $("read").textContent=mode==="spread"?"Exploded · offsets for clarity · leads hidden":selected?selected+" · highlighted":focus==="ALL"?"Assembly · lid removed":b?focus+" · "+size(focus)+" mm":"Front cluster · assembled";
+}
+function camera(name){
+ mode=name;zoom=1;pan=[0,0];
+ [heading,tilt]=({inside:[-.34,.98],spread:[-.39,.48],top:[0,Math.PI/2],below:[0,-Math.PI/2],front:[0,0],rear:[Math.PI,0],right:[Math.PI/2,0]})[name];
+ if(name==="inside"&&focus==="STRIP"){heading=.66;tilt=.30}
+ if(name==="inside"&&focus==="HP"){heading=1.07;tilt=.35}
+ $("plates").checked=focus==="ALL"&&["front","rear"].includes(name);
+ $("case").checked=false;
+ for(const el of document.querySelectorAll("[data-mode]"))el.setAttribute("aria-pressed",el.dataset.mode===name);
+ info();draw();
+}
+function choose(k){
+ focus=k;$("pick").value=k;selected="";
+ $("cables").checked=k==="ALL";$("mount").checked=false;
+ camera("inside");$("detail").parentNode.scrollTop=0;
+}
+function mark(key){
+ if(selected===key)selected="";else selected=key;
+ if(selected.startsWith("W")){
+  $("cables").checked=true;
+  if(mode==="spread")camera("inside");
+ }
+ info();draw();
+ const side=$("detail").parentNode;side.scrollTop= Math.max(0,($("detail").querySelector(".note")?.offsetTop||0)-side.offsetTop-20);
+}
+$("pick").onchange=e=>choose(e.target.value);
+$("detail").onclick=e=>{const b=e.target.closest("button");if(b?.dataset.measure){selected="";$("cables").checked=false;camera(focus==="HP"?"right":"top")}else if(b)b.dataset.pick?choose(b.dataset.pick):mark(b.dataset.key)};
+for(const el of document.querySelectorAll("[data-mode]"))el.onclick=()=>camera(el.dataset.mode);
+for(const el of document.querySelectorAll("input"))el.onchange=()=>{info();draw()};
+function scaleBy(a){zoom=Math.max(.35,Math.min(8,zoom*a));draw()}
+$("plus").onclick=()=>scaleBy(1.25);$("minus").onclick=()=>scaleBy(.8);
+$("reset").onclick=()=>{zoom=1;pan=[0,0];draw()};
+can.onwheel=e=>{e.preventDefault();scaleBy(Math.exp(-e.deltaY*.0014))};
+can.onpointerdown=e=>{can.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,heading,tilt,...pan]};
+can.onpointermove=e=>{
+ if(!drag)return;
+ let a=e.clientX-drag[0],b=e.clientY-drag[1];
+ if(e.shiftKey){pan=[drag[4]+a,drag[5]+b]}else{heading=drag[2]-a*.008;tilt=Math.min(1.57,Math.max(-1.57,drag[3]+b*.008))}
+ draw();
+};
+can.onpointercancel=()=>{drag=null;draw()};
+can.onpointerup=e=>{
+ if(!drag)return;
+ if(Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<4&&hit){
+  const tag=picks.find(({x,y,w})=>e.offsetX>=x&&e.offsetX<=x+w&&e.offsetY>=y&&e.offsetY<=y+20);
+  if(tag&&boards[tag.action]){drag=null;choose(tag.action);return}
+  if(tag&&ports.some(p=>p.key===tag.action)){
+   drag=null;
+   if(!selected&&boards[tag.b]&&focus==="ALL"&&!tag.action.startsWith("W"))choose(tag.b);
+   mark(tag.action);
+   return;
+  }
+  const p=parts[hit[Math.floor(e.offsetX*ratio)+can.width*Math.floor(e.offsetY*ratio)]-1];
+  if(p){
+   if(p.type==="lead"||p.k==="RF")mark(p.k);
+   else if(boards[p.b]&&focus!==p.b)choose(p.b);
+   else if(ports.some(r=>p.k===r.key))mark(p.k);
+  }
+ }
+ drag=null;draw();
+};
+can.onkeydown=e=>{
+ if(e.key==="Escape")choose("ALL");
+ if(e.key.startsWith("Arrow")){e.preventDefault();heading+=e.key==="ArrowLeft"?-.15:e.key==="ArrowRight"?.15:0;tilt+=e.key==="ArrowUp"?.15:e.key==="ArrowDown"?-.15:0;draw()}
+};
+load().catch(e=>{$("read").textContent="Unable to open model · "+e.message;throw e});
+</script></html>

@@ -1,0 +1,84 @@
+{
+  "status": "verified",
+  "root": "BETTY-BOT.kicad_sch",
+  "project": "BETTY-BOT.kicad_pro",
+  "components": 8,
+  "terminals": 87,
+  "nativeConnectivity": "pass",
+  "structure": {
+    "status": "pass",
+    "overview": {
+      "file": "BETTY-BOT.kicad_sch",
+      "depth": 0,
+      "pins": 52,
+      "visiblePins": 52,
+      "noConnects": 0,
+      "illustratedPins": 0,
+      "linkedCards": 3,
+      "children": 3,
+      "busSegments": 2,
+      "wireSegments": 34
+    },
+    "issues": {}
+  },
+  "buildWarnings": [],
+  "bypassReview": [],
+  "electricalFindings": [],
+  "erc": {
+    "errors": 0,
+    "warnings": 0,
+    "exclusions": 0,
+    "ignoredChecks": [
+      "single_global_label",
+      "four_way_junction",
+      "simulation_model_issue",
+      "footprint_filter"
+    ],
+    "report": "erc.json"
+  },
+  "scope": "Schematic pin numbers are intended pad identifiers. Physical pads are unverified.",
+  "missingFacts": {},
+  "excludedFromOrder": {},
+  "bomLines": 3,
+  "orderQuantity": 8,
+  "unassigned": [],
+  "withoutTerminals": [],
+  "sources": {
+    "BETTY-BOT.kicad_sch": "774f72a19c34459893c25ec3e461a49385f28c694b5a4e45258f11179ee223eb",
+    "Section_01.kicad_sch": "0be849f89a2e1f71964ee6105b89a6d0170134b4c06e93263c03f474129ef991",
+    "J8.kicad_sch": "e0d68d180b4c5714c71d04abfd5005fa444035b1aa927971b4b7908492282a0d",
+    "Section_03.kicad_sch": "3c5918b892cb41960a90a1526efa9b7e4a1a65d12e34f5e1396690ffd1196844",
+    "BETTY-BOT.kicad_pro": "86389cf9982e140ceae9baca0cbe131880500079d25dbd1a702ff40e4050f3c2",
+    "report.json": "444632ee2f00d478dbede57639f604def45cd216e9ba6dbff3507a942af1755e",
+    "netlist.xml": "80fb9a06dea3831925ac96eeb753acc5e6bde1a0615f8f374df6e728e65801c5",
+    "sym-lib-table": "feef0574bcd0581ffd25a0ca332eadb10392e5249340d99e813eee2c9a029c53",
+    "libraries/01-SCStudio_Power.kicad_sym": "e54373898303a0a65cd9a3a6145c3057bc396b9570adf9fcc4309ff7519a83d8",
+    "libraries/02-Studio_Connector.kicad_sym": "5141b57825702dc187d7aa28411ba9250718590955880648214595132793c2ba",
+    "designerNotes": "70f4999dfee927cc308a2764c01b1dab84075d6421b584eb4a70cc458572f6aa"
+  },
+  "artifacts": {
+    "BETTY-BOT.pdf": "7e9ebb87b38b3bb5243b621bb249a5ff6077207ed21d8f0db749f61b04986272",
+    "bom.csv": "a28125504e9b112417273fc5e0de3ecf7e6e80b13434fb7b5873b91024ae76e2",
+    "erc.json": "b2800fa6f9dfd5595bae8c9cda38c47b5739d1ed924096a7f35d4d715b74c6c1",
+    "notes.md": "925f92e7ced9d00dfed84202ea1903af111a26d26f7ef4c7ea6e38325c6ce904",
+    "placement.json": "f6d3f42d1f818b4beb5a7b6d9ee4adaf81bd3cb22a859c231b6a2cfaeeedac91",
+    "terminals.csv": "13467d59b6242d738f81632004e180cbb38365c005ff59b31e4e7a0c54717c63"
+  },
+  "publication": {
+    "status": "warning",
+    "engineeringStatus": "pending",
+    "structure": "pass",
+    "output": "review",
+    "pdf": "detail-views.pdf",
+    "manifest": "review-manifest.json",
+    "report": "publication-report.json",
+    "sourcePDF": "../handoff/BETTY-BOT.pdf",
+    "pages": 14,
+    "views": 12,
+    "components": 8,
+    "warnings": 1,
+    "links": 77,
+    "seconds": 1.369
+  },
+  "engineeringReview": "../review/detail-views.pdf"
+}

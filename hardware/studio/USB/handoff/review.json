@@ -1,0 +1,71 @@
+{
+  "status": "verified",
+  "root": "BETTY-USB.kicad_sch",
+  "project": "BETTY-USB.kicad_pro",
+  "components": 4,
+  "terminals": 43,
+  "nativeConnectivity": "pass",
+  "structure": {
+    "status": "pass",
+    "overview": null,
+    "issues": {}
+  },
+  "buildWarnings": [],
+  "bypassReview": [],
+  "electricalFindings": [],
+  "erc": {
+    "errors": 0,
+    "warnings": 0,
+    "exclusions": 0,
+    "ignoredChecks": [
+      "single_global_label",
+      "four_way_junction",
+      "simulation_model_issue",
+      "footprint_filter"
+    ],
+    "report": "erc.json"
+  },
+  "scope": "Schematic pin numbers are intended pad identifiers. Physical pads are unverified.",
+  "missingFacts": {},
+  "excludedFromOrder": {},
+  "bomLines": 4,
+  "orderQuantity": 4,
+  "unassigned": [],
+  "withoutTerminals": [],
+  "sources": {
+    "BETTY-USB.kicad_sch": "fc35e84565ff5a05c40378d41aa4d15f8bbeda4c03e1cad1b0e0a03fc8caacec",
+    "BETTY-USB.kicad_pro": "7468754e5016e3d0212dcac71bf49707ca0bcc18c452d6d14531d72cb12ef1d4",
+    "report.json": "42153cc84909b626e1053a084eed4ac0cd55b388dc0c8edc39754d82669fac89",
+    "netlist.xml": "ee4b7e1fbfc3f00a87bf3f316482fc38863e6d8046b31189990e69a9f8bd2ebc",
+    "sym-lib-table": "90502e8936166bb081050adcdf99434a8613cf01aee689ca612d59cbc8841d71",
+    "libraries/01-SCStudio_Power.kicad_sym": "6df0529b67e9193bc8d02a8d79014d3288c9d3594ac0102ffbe3bdb6ae798787",
+    "libraries/02-Studio.kicad_sym": "ee440433fd011162da39f1dd1673808ea07cbba25823f11b4d247fb367aa0b4c",
+    "libraries/03-Studio_Connector.kicad_sym": "67a26f65549c16ffe5d4ee79897d7276cad2924b1f3e96126c57a6bf4e4cd178",
+    "designerNotes": "790910bf26f9fa30d025fd38372c639d2dc5c4d4db711609e651a38871413b97"
+  },
+  "artifacts": {
+    "BETTY-USB.pdf": "103671c3d74c2096d51f6d699237c95005593f5a0076acc29ea9ce23a2d5f89d",
+    "bom.csv": "124ab26cb8f6532912480937e1c4d7483d4d65e4eeebede289a4b94bed5190aa",
+    "erc.json": "dcf3617d8ad590d8ff412b79367a27264aa7ea77d51f7f7b383bba20cec0df28",
+    "notes.md": "5d3008f1ad6a83af6de854d42038081c6325781fe2e2833e0a6869a6f2d03183",
+    "placement.json": "f7bbbb3481167a28deb1b73ed121db1c267d335b42bc1e91fda42e01edfc0cff",
+    "terminals.csv": "1463b31dcb5be059e174ab53c55cd4d5a47c1017bdc92d523ef843af2cfee6fc"
+  },
+  "publication": {
+    "status": "warning",
+    "engineeringStatus": "pending",
+    "structure": "pass",
+    "output": "review",
+    "pdf": "detail-views.pdf",
+    "manifest": "review-manifest.json",
+    "report": "publication-report.json",
+    "sourcePDF": "../handoff/BETTY-USB.pdf",
+    "pages": 8,
+    "views": 6,
+    "components": 4,
+    "warnings": 1,
+    "links": 55,
+    "seconds": 0.729
+  },
+  "engineeringReview": "../review/detail-views.pdf"
+}

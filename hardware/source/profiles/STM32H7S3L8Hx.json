@@ -1,0 +1,1142 @@
+{
+  "part": "STM32H7S3L8Hx",
+  "ic_fields": {
+    "Datasheet": "https://www.st.com/resource/en/datasheet/stm32h7s3l8.pdf",
+    "Description": "STMicroelectronics Arm Cortex-M7 MCU, 64KB flash, 620KB RAM, 152 GPIO, TFBGA225 OCTO SMPS",
+    "Footprint": "Package_BGA:ST_TFBGA-225_13x13mm_Layout15x15_P0.8mm"
+  },
+  "pins": [
+    {
+      "number": "A1",
+      "name": "VSS",
+      "type": "power_in"
+    },
+    {
+      "number": "A2",
+      "name": "PE0",
+      "type": "bidirectional"
+    },
+    {
+      "number": "A3",
+      "name": "PF3",
+      "type": "bidirectional"
+    },
+    {
+      "number": "A4",
+      "name": "PF2",
+      "type": "bidirectional"
+    },
+    {
+      "number": "A5",
+      "name": "PG3",
+      "type": "bidirectional"
+    },
+    {
+      "number": "A6",
+      "name": "BOOT0",
+      "type": "input"
+    },
+    {
+      "number": "A7",
+      "name": "PM12",
+      "type": "bidirectional"
+    },
+    {
+      "number": "A8",
+      "name": "VSS",
+      "type": "passive"
+    },
+    {
+      "number": "A9",
+      "name": "PM6",
+      "type": "bidirectional"
+    },
+    {
+      "number": "A10",
+      "name": "PM3",
+      "type": "bidirectional"
+    },
+    {
+      "number": "A11",
+      "name": "VSS",
+      "type": "passive"
+    },
+    {
+      "number": "A12",
+      "name": "PD3",
+      "type": "bidirectional"
+    },
+    {
+      "number": "A13",
+      "name": "PE14",
+      "type": "bidirectional"
+    },
+    {
+      "number": "A14",
+      "name": "PD2",
+      "type": "bidirectional"
+    },
+    {
+      "number": "A15",
+      "name": "VSS",
+      "type": "passive"
+    },
+    {
+      "number": "B1",
+      "name": "PB8",
+      "type": "bidirectional"
+    },
+    {
+      "number": "B2",
+      "name": "PE2",
+      "type": "bidirectional"
+    },
+    {
+      "number": "B3",
+      "name": "PB5",
+      "type": "bidirectional"
+    },
+    {
+      "number": "B4",
+      "name": "PF4",
+      "type": "bidirectional"
+    },
+    {
+      "number": "B5",
+      "name": "PF0",
+      "type": "bidirectional"
+    },
+    {
+      "number": "B6",
+      "name": "PD7",
+      "type": "bidirectional"
+    },
+    {
+      "number": "B7",
+      "name": "PM11",
+      "type": "bidirectional"
+    },
+    {
+      "number": "B8",
+      "name": "PM9",
+      "type": "bidirectional"
+    },
+    {
+      "number": "B9",
+      "name": "PM5",
+      "type": "bidirectional"
+    },
+    {
+      "number": "B10",
+      "name": "PM2",
+      "type": "bidirectional"
+    },
+    {
+      "number": "B11",
+      "name": "PG0",
+      "type": "bidirectional"
+    },
+    {
+      "number": "B12",
+      "name": "PE13",
+      "type": "bidirectional"
+    },
+    {
+      "number": "B13",
+      "name": "PD1",
+      "type": "bidirectional"
+    },
+    {
+      "number": "B14",
+      "name": "PC10",
+      "type": "bidirectional"
+    },
+    {
+      "number": "B15",
+      "name": "PC11",
+      "type": "bidirectional"
+    },
+    {
+      "number": "C1",
+      "name": "VBAT",
+      "type": "power_in"
+    },
+    {
+      "number": "C2",
+      "name": "PB9",
+      "type": "bidirectional"
+    },
+    {
+      "number": "C3",
+      "name": "PE1",
+      "type": "bidirectional"
+    },
+    {
+      "number": "C4",
+      "name": "PB3(JTDO",
+      "type": "bidirectional"
+    },
+    {
+      "number": "C5",
+      "name": "PF1",
+      "type": "bidirectional"
+    },
+    {
+      "number": "C6",
+      "name": "PG2",
+      "type": "bidirectional"
+    },
+    {
+      "number": "C7",
+      "name": "PM13",
+      "type": "bidirectional"
+    },
+    {
+      "number": "C8",
+      "name": "PM14",
+      "type": "bidirectional"
+    },
+    {
+      "number": "C9",
+      "name": "PM8",
+      "type": "bidirectional"
+    },
+    {
+      "number": "C10",
+      "name": "PM1",
+      "type": "bidirectional"
+    },
+    {
+      "number": "C11",
+      "name": "PD4",
+      "type": "bidirectional"
+    },
+    {
+      "number": "C12",
+      "name": "PE11",
+      "type": "bidirectional"
+    },
+    {
+      "number": "C13",
+      "name": "PD0",
+      "type": "bidirectional"
+    },
+    {
+      "number": "C14",
+      "name": "PA12",
+      "type": "bidirectional"
+    },
+    {
+      "number": "C15",
+      "name": "PA11",
+      "type": "bidirectional"
+    },
+    {
+      "number": "D1",
+      "name": "PC15",
+      "type": "bidirectional"
+    },
+    {
+      "number": "D2",
+      "name": "PC14",
+      "type": "bidirectional"
+    },
+    {
+      "number": "D3",
+      "name": "VSS",
+      "type": "passive"
+    },
+    {
+      "number": "D4",
+      "name": "PB7",
+      "type": "bidirectional"
+    },
+    {
+      "number": "D5",
+      "name": "PB4(NJTRST)",
+      "type": "bidirectional"
+    },
+    {
+      "number": "D6",
+      "name": "VSS",
+      "type": "passive"
+    },
+    {
+      "number": "D7",
+      "name": "PD5",
+      "type": "bidirectional"
+    },
+    {
+      "number": "D8",
+      "name": "DVDD",
+      "type": "power_in"
+    },
+    {
+      "number": "D9",
+      "name": "VDD50USB",
+      "type": "power_in"
+    },
+    {
+      "number": "D10",
+      "name": "PM0",
+      "type": "bidirectional"
+    },
+    {
+      "number": "D11",
+      "name": "PE15",
+      "type": "bidirectional"
+    },
+    {
+      "number": "D12",
+      "name": "PC12",
+      "type": "bidirectional"
+    },
+    {
+      "number": "D13",
+      "name": "PA14(JTCK",
+      "type": "bidirectional"
+    },
+    {
+      "number": "D14",
+      "name": "PA9",
+      "type": "bidirectional"
+    },
+    {
+      "number": "D15",
+      "name": "PC8",
+      "type": "bidirectional"
+    },
+    {
+      "number": "E1",
+      "name": "PE6",
+      "type": "bidirectional"
+    },
+    {
+      "number": "E2",
+      "name": "PE4",
+      "type": "bidirectional"
+    },
+    {
+      "number": "E3",
+      "name": "VSS",
+      "type": "passive"
+    },
+    {
+      "number": "E4",
+      "name": "PC13",
+      "type": "bidirectional"
+    },
+    {
+      "number": "E5",
+      "name": "PB6",
+      "type": "bidirectional"
+    },
+    {
+      "number": "E6",
+      "name": "VCAP4",
+      "type": "power_out"
+    },
+    {
+      "number": "E7",
+      "name": "PD6",
+      "type": "bidirectional"
+    },
+    {
+      "number": "E8",
+      "name": "VSSUSB",
+      "type": "power_in"
+    },
+    {
+      "number": "E9",
+      "name": "VSS",
+      "type": "passive"
+    },
+    {
+      "number": "E10",
+      "name": "PG1",
+      "type": "bidirectional"
+    },
+    {
+      "number": "E11",
+      "name": "PE12",
+      "type": "bidirectional"
+    },
+    {
+      "number": "E12",
+      "name": "PA13(JTMS",
+      "type": "bidirectional"
+    },
+    {
+      "number": "E13",
+      "name": "PA10",
+      "type": "bidirectional"
+    },
+    {
+      "number": "E14",
+      "name": "PC9",
+      "type": "bidirectional"
+    },
+    {
+      "number": "E15",
+      "name": "PC6",
+      "type": "bidirectional"
+    },
+    {
+      "number": "F1",
+      "name": "PG14",
+      "type": "bidirectional"
+    },
+    {
+      "number": "F2",
+      "name": "PG12",
+      "type": "bidirectional"
+    },
+    {
+      "number": "F3",
+      "name": "PG11",
+      "type": "bidirectional"
+    },
+    {
+      "number": "F4",
+      "name": "PE5",
+      "type": "bidirectional"
+    },
+    {
+      "number": "F5",
+      "name": "PE3",
+      "type": "bidirectional"
+    },
+    {
+      "number": "F6",
+      "name": "VSS",
+      "type": "passive"
+    },
+    {
+      "number": "F7",
+      "name": "VDD",
+      "type": "power_in"
+    },
+    {
+      "number": "F8",
+      "name": "VDD33USB",
+      "type": "power_in"
+    },
+    {
+      "number": "F9",
+      "name": "VDD",
+      "type": "power_in"
+    },
+    {
+      "number": "F10",
+      "name": "VDD",
+      "type": "power_in"
+    },
+    {
+      "number": "F11",
+      "name": "VCAP3",
+      "type": "power_out"
+    },
+    {
+      "number": "F12",
+      "name": "PA8",
+      "type": "bidirectional"
+    },
+    {
+      "number": "F13",
+      "name": "PC7",
+      "type": "bidirectional"
+    },
+    {
+      "number": "F14",
+      "name": "PN1",
+      "type": "bidirectional"
+    },
+    {
+      "number": "F15",
+      "name": "VSS",
+      "type": "passive"
+    },
+    {
+      "number": "G1",
+      "name": "VLXSMPS",
+      "type": "power_in"
+    },
+    {
+      "number": "G2",
+      "name": "VFBSMPS",
+      "type": "input"
+    },
+    {
+      "number": "G3",
+      "name": "PF5",
+      "type": "bidirectional"
+    },
+    {
+      "number": "G4",
+      "name": "PG15",
+      "type": "bidirectional"
+    },
+    {
+      "number": "G5",
+      "name": "PG13",
+      "type": "bidirectional"
+    },
+    {
+      "number": "G6",
+      "name": "VDD",
+      "type": "power_in"
+    },
+    {
+      "number": "G7",
+      "name": "VDDLDO",
+      "type": "power_in"
+    },
+    {
+      "number": "G8",
+      "name": "VSS",
+      "type": "passive"
+    },
+    {
+      "number": "G9",
+      "name": "VDDLDO",
+      "type": "power_in"
+    },
+    {
+      "number": "G10",
+      "name": "VSS",
+      "type": "passive"
+    },
+    {
+      "number": "G11",
+      "name": "PA15(JTDI)",
+      "type": "bidirectional"
+    },
+    {
+      "number": "G12",
+      "name": "VSS",
+      "type": "passive"
+    },
+    {
+      "number": "G13",
+      "name": "PN3",
+      "type": "bidirectional"
+    },
+    {
+      "number": "G14",
+      "name": "PN0",
+      "type": "bidirectional"
+    },
+    {
+      "number": "G15",
+      "name": "PN11",
+      "type": "bidirectional"
+    },
+    {
+      "number": "H1",
+      "name": "VDDSMPS",
+      "type": "power_in"
+    },
+    {
+      "number": "H2",
+      "name": "VSSSMPS",
+      "type": "power_in"
+    },
+    {
+      "number": "H3",
+      "name": "PF8",
+      "type": "bidirectional"
+    },
+    {
+      "number": "H4",
+      "name": "PF7",
+      "type": "bidirectional"
+    },
+    {
+      "number": "H5",
+      "name": "PF6",
+      "type": "bidirectional"
+    },
+    {
+      "number": "H6",
+      "name": "VDD",
+      "type": "power_in"
+    },
+    {
+      "number": "H7",
+      "name": "VSS",
+      "type": "passive"
+    },
+    {
+      "number": "H8",
+      "name": "VSS",
+      "type": "passive"
+    },
+    {
+      "number": "H9",
+      "name": "VSS",
+      "type": "passive"
+    },
+    {
+      "number": "H10",
+      "name": "VDD",
+      "type": "power_in"
+    },
+    {
+      "number": "H11",
+      "name": "VSS",
+      "type": "passive"
+    },
+    {
+      "number": "H12",
+      "name": "VDDXSPI2",
+      "type": "power_in"
+    },
+    {
+      "number": "H13",
+      "name": "PN10",
+      "type": "bidirectional"
+    },
+    {
+      "number": "H14",
+      "name": "PN9",
+      "type": "bidirectional"
+    },
+    {
+      "number": "H15",
+      "name": "PN2",
+      "type": "bidirectional"
+    },
+    {
+      "number": "J1",
+      "name": "VSS",
+      "type": "passive"
+    },
+    {
+      "number": "J2",
+      "name": "PF9",
+      "type": "bidirectional"
+    },
+    {
+      "number": "J3",
+      "name": "PF10",
+      "type": "bidirectional"
+    },
+    {
+      "number": "J4",
+      "name": "NRST",
+      "type": "input"
+    },
+    {
+      "number": "J5",
+      "name": "VSSA",
+      "type": "power_in"
+    },
+    {
+      "number": "J6",
+      "name": "VDDA",
+      "type": "power_in"
+    },
+    {
+      "number": "J7",
+      "name": "VDDLDO",
+      "type": "power_in"
+    },
+    {
+      "number": "J8",
+      "name": "VSS",
+      "type": "passive"
+    },
+    {
+      "number": "J9",
+      "name": "VDDLDO",
+      "type": "power_in"
+    },
+    {
+      "number": "J10",
+      "name": "VSS",
+      "type": "passive"
+    },
+    {
+      "number": "J11",
+      "name": "VDDXSPI2",
+      "type": "power_in"
+    },
+    {
+      "number": "J12",
+      "name": "VSS",
+      "type": "passive"
+    },
+    {
+      "number": "J13",
+      "name": "PN7",
+      "type": "bidirectional"
+    },
+    {
+      "number": "J14",
+      "name": "PN6",
+      "type": "bidirectional"
+    },
+    {
+      "number": "J15",
+      "name": "VSS",
+      "type": "passive"
+    },
+    {
+      "number": "K1",
+      "name": "PH0",
+      "type": "bidirectional"
+    },
+    {
+      "number": "K2",
+      "name": "PH1",
+      "type": "bidirectional"
+    },
+    {
+      "number": "K3",
+      "name": "PC0",
+      "type": "bidirectional"
+    },
+    {
+      "number": "K4",
+      "name": "VREFM",
+      "type": "input"
+    },
+    {
+      "number": "K5",
+      "name": "VREFP",
+      "type": "input"
+    },
+    {
+      "number": "K6",
+      "name": "VDD",
+      "type": "power_in"
+    },
+    {
+      "number": "K7",
+      "name": "VSS",
+      "type": "passive"
+    },
+    {
+      "number": "K8",
+      "name": "VDD",
+      "type": "power_in"
+    },
+    {
+      "number": "K9",
+      "name": "VSS",
+      "type": "passive"
+    },
+    {
+      "number": "K10",
+      "name": "VDD",
+      "type": "power_in"
+    },
+    {
+      "number": "K11",
+      "name": "VCAP2",
+      "type": "power_out"
+    },
+    {
+      "number": "K12",
+      "name": "VDDXSPI2",
+      "type": "power_in"
+    },
+    {
+      "number": "K13",
+      "name": "PN8",
+      "type": "bidirectional"
+    },
+    {
+      "number": "K14",
+      "name": "PN4",
+      "type": "bidirectional"
+    },
+    {
+      "number": "K15",
+      "name": "PN5",
+      "type": "bidirectional"
+    },
+    {
+      "number": "L1",
+      "name": "PC1",
+      "type": "bidirectional"
+    },
+    {
+      "number": "L2",
+      "name": "PC2",
+      "type": "bidirectional"
+    },
+    {
+      "number": "L3",
+      "name": "PC3",
+      "type": "bidirectional"
+    },
+    {
+      "number": "L4",
+      "name": "PA2",
+      "type": "bidirectional"
+    },
+    {
+      "number": "L5",
+      "name": "PC4",
+      "type": "bidirectional"
+    },
+    {
+      "number": "L6",
+      "name": "VSS",
+      "type": "passive"
+    },
+    {
+      "number": "L7",
+      "name": "VCAP1",
+      "type": "power_out"
+    },
+    {
+      "number": "L8",
+      "name": "VDDXSPI1",
+      "type": "power_in"
+    },
+    {
+      "number": "L9",
+      "name": "VDD",
+      "type": "power_in"
+    },
+    {
+      "number": "L10",
+      "name": "VDDXSPI1",
+      "type": "power_in"
+    },
+    {
+      "number": "L11",
+      "name": "VSS",
+      "type": "passive"
+    },
+    {
+      "number": "L12",
+      "name": "PB12",
+      "type": "bidirectional"
+    },
+    {
+      "number": "L13",
+      "name": "PD15",
+      "type": "bidirectional"
+    },
+    {
+      "number": "L14",
+      "name": "PD14",
+      "type": "bidirectional"
+    },
+    {
+      "number": "L15",
+      "name": "PN12",
+      "type": "bidirectional"
+    },
+    {
+      "number": "M1",
+      "name": "PA0",
+      "type": "bidirectional"
+    },
+    {
+      "number": "M2",
+      "name": "PA1",
+      "type": "bidirectional"
+    },
+    {
+      "number": "M3",
+      "name": "PA4",
+      "type": "bidirectional"
+    },
+    {
+      "number": "M4",
+      "name": "PA7",
+      "type": "bidirectional"
+    },
+    {
+      "number": "M5",
+      "name": "PF11",
+      "type": "bidirectional"
+    },
+    {
+      "number": "M6",
+      "name": "PE7",
+      "type": "bidirectional"
+    },
+    {
+      "number": "M7",
+      "name": "PG6",
+      "type": "bidirectional"
+    },
+    {
+      "number": "M8",
+      "name": "VSS",
+      "type": "passive"
+    },
+    {
+      "number": "M9",
+      "name": "VSS",
+      "type": "passive"
+    },
+    {
+      "number": "M10",
+      "name": "VDDXSPI1",
+      "type": "power_in"
+    },
+    {
+      "number": "M11",
+      "name": "PD8",
+      "type": "bidirectional"
+    },
+    {
+      "number": "M12",
+      "name": "PD11",
+      "type": "bidirectional"
+    },
+    {
+      "number": "M13",
+      "name": "PB14",
+      "type": "bidirectional"
+    },
+    {
+      "number": "M14",
+      "name": "PB15",
+      "type": "bidirectional"
+    },
+    {
+      "number": "M15",
+      "name": "VSS",
+      "type": "passive"
+    },
+    {
+      "number": "N1",
+      "name": "PA3",
+      "type": "bidirectional"
+    },
+    {
+      "number": "N2",
+      "name": "PA5",
+      "type": "bidirectional"
+    },
+    {
+      "number": "N3",
+      "name": "PC5",
+      "type": "bidirectional"
+    },
+    {
+      "number": "N4",
+      "name": "PB2",
+      "type": "bidirectional"
+    },
+    {
+      "number": "N5",
+      "name": "PF15",
+      "type": "bidirectional"
+    },
+    {
+      "number": "N6",
+      "name": "PG4",
+      "type": "bidirectional"
+    },
+    {
+      "number": "N7",
+      "name": "PG7",
+      "type": "bidirectional"
+    },
+    {
+      "number": "N8",
+      "name": "PP2",
+      "type": "bidirectional"
+    },
+    {
+      "number": "N9",
+      "name": "PP3",
+      "type": "bidirectional"
+    },
+    {
+      "number": "N10",
+      "name": "PP0",
+      "type": "bidirectional"
+    },
+    {
+      "number": "N11",
+      "name": "PP7",
+      "type": "bidirectional"
+    },
+    {
+      "number": "N12",
+      "name": "PO0",
+      "type": "bidirectional"
+    },
+    {
+      "number": "N13",
+      "name": "PD12",
+      "type": "bidirectional"
+    },
+    {
+      "number": "N14",
+      "name": "PB11",
+      "type": "bidirectional"
+    },
+    {
+      "number": "N15",
+      "name": "PB13",
+      "type": "bidirectional"
+    },
+    {
+      "number": "P1",
+      "name": "PA6",
+      "type": "bidirectional"
+    },
+    {
+      "number": "P2",
+      "name": "PB0",
+      "type": "bidirectional"
+    },
+    {
+      "number": "P3",
+      "name": "PF13",
+      "type": "bidirectional"
+    },
+    {
+      "number": "P4",
+      "name": "PF14",
+      "type": "bidirectional"
+    },
+    {
+      "number": "P5",
+      "name": "PE9",
+      "type": "bidirectional"
+    },
+    {
+      "number": "P6",
+      "name": "PG5",
+      "type": "bidirectional"
+    },
+    {
+      "number": "P7",
+      "name": "PG8",
+      "type": "bidirectional"
+    },
+    {
+      "number": "P8",
+      "name": "PO1",
+      "type": "bidirectional"
+    },
+    {
+      "number": "P9",
+      "name": "VSS",
+      "type": "passive"
+    },
+    {
+      "number": "P10",
+      "name": "PP5",
+      "type": "bidirectional"
+    },
+    {
+      "number": "P11",
+      "name": "PO2",
+      "type": "bidirectional"
+    },
+    {
+      "number": "P12",
+      "name": "PP1",
+      "type": "bidirectional"
+    },
+    {
+      "number": "P13",
+      "name": "PD9",
+      "type": "bidirectional"
+    },
+    {
+      "number": "P14",
+      "name": "PD13",
+      "type": "bidirectional"
+    },
+    {
+      "number": "P15",
+      "name": "PB10",
+      "type": "bidirectional"
+    },
+    {
+      "number": "R1",
+      "name": "VSS",
+      "type": "passive"
+    },
+    {
+      "number": "R2",
+      "name": "PB1",
+      "type": "bidirectional"
+    },
+    {
+      "number": "R3",
+      "name": "PF12",
+      "type": "bidirectional"
+    },
+    {
+      "number": "R4",
+      "name": "PE8",
+      "type": "bidirectional"
+    },
+    {
+      "number": "R5",
+      "name": "PE10",
+      "type": "bidirectional"
+    },
+    {
+      "number": "R6",
+      "name": "VSS",
+      "type": "passive"
+    },
+    {
+      "number": "R7",
+      "name": "PG9",
+      "type": "bidirectional"
+    },
+    {
+      "number": "R8",
+      "name": "PP4",
+      "type": "bidirectional"
+    },
+    {
+      "number": "R9",
+      "name": "PO5",
+      "type": "bidirectional"
+    },
+    {
+      "number": "R10",
+      "name": "PO4",
+      "type": "bidirectional"
+    },
+    {
+      "number": "R11",
+      "name": "PP6",
+      "type": "bidirectional"
+    },
+    {
+      "number": "R12",
+      "name": "VSS",
+      "type": "passive"
+    },
+    {
+      "number": "R13",
+      "name": "PG10",
+      "type": "bidirectional"
+    },
+    {
+      "number": "R14",
+      "name": "PD10",
+      "type": "bidirectional"
+    },
+    {
+      "number": "R15",
+      "name": "VSS",
+      "type": "passive"
+    }
+  ],
+  "provenance": {
+    "library": "MCU_ST_STM32H7.kicad_sym",
+    "librarySha256": "a8a079fa0e3d514e3ce4de014374e61cf7c9b869bbd866c98bab52269361f229",
+    "symbol": "STM32H7S3L8Hx",
+    "ancestors": [],
+    "basis": "KiCad pin names, numbers, electrical types and available part fields. Verify against the selected package."
+  }
+}
