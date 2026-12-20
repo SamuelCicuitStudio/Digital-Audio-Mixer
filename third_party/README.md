@@ -1,5 +1,9 @@
 # External references
 
+## Live sound and DSP
+
+Start with the [live mixer reference guide](live_audio/README.md). It maps the published source extracts to the practical questions for BETTY, records the license boundaries and explains how to restore the wider study set. All references remain outside the production build.
+
 ## USB3-PIPE
 
 [Browse the local copy](usb3_pipe/README.md) · [Upstream revision](https://github.com/enjoy-digital/usb3_pipe/tree/37b8a891809b4fc8619ed3d7469d7c3a659fee92) · [BSD 2-Clause license](usb3_pipe/LICENSE)
