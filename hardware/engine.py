@@ -253,10 +253,10 @@ def populate(b, rows, profile, facts):
 
     codecs(b, ic, facts, section)
     from networks import Support
-    from audio import audio
+    from audio import audio, cue
 
     s = Support(b, facts)
-    audio(b, ic, ti, section, s)
+    amplifier = audio(b, ic, ti, section, s)
     from supervision import control
     from supplies import supplies
     from filtering import filters
@@ -299,7 +299,7 @@ def populate(b, rows, profile, facts):
         s.r("10K",net,rail,"U6")
     from phantom import populate_phantom
     populate_phantom(b, ic, ti, facts, section, s)
-    from aux_phones import populate as populate_aux
+    from aux_phones import populate as populate_aux, bypass as aux_bypass
     populate_aux(b, ic, ti, facts, section, s)
     from port_power import populate as populate_port
     populate_port(b, ic, ti, facts, section, s)
@@ -315,6 +315,8 @@ def populate(b, rows, profile, facts):
     s.r("10K","WIFI_SETUP_N","3V3","SW1")
     b.note("SW1","Rear setup access. Check actuator alignment and ESD. No MCU reset.","C1 panel schedule","pcb")
     cooling.populate(b,ic,ti,facts,section,s)
+    cue(b, ic, ti, section, s, amplifier)
+    aux_bypass(b, s)
     # Compile support-heavy control and supply circuits before the replicated channels.
     # Page order is defined separately below.
     b.parts.sort(key=lambda d: d["reference"].startswith("U") and 110 <= int(d["reference"][1:]) <= 225)
@@ -346,7 +348,7 @@ def populate(b, rows, profile, facts):
             if lead.startswith("F") and lead[1:3].isdigit() and lead[3:].startswith(("_ISO","_XLR","_P48")):
                 section("Feed"+lead[1:3],block["id"])
                 continue
-            if lead.startswith(("MON_", "HP_")):
+            if lead.startswith(("MON_", "LISTEN_", "HP_")):
                 section("Headphones", block["id"])
                 continue
             if lead.startswith(("NET_", "LA_", "LB_")):
@@ -419,8 +421,8 @@ def populate(b, rows, profile, facts):
                     ["U3"],
                 ],
                 "Headphones": [
-                    ["U240", "U241"],
-                    ["U242", "U243", "J103"] + [i for i in items if i.startswith("Group_")]
+                    ["U240", "U241", "U244", "U245"],
+                    ["U242", "U243", "U246", "J103"] + [i for i in items if i.startswith("Group_")]
                 ],
             }
             subsets = groups.get(k, [items[j : j + 3] for j in range(0, len(items), 3)])

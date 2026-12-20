@@ -343,7 +343,7 @@ For one body per sample the controller-side copy rate would reach 12.288 / 24.57
 
 ## Management and supervision
 
-Propose versioned control mailboxes with command ID, generation, application sample, payload length, checksum and completion status. Stage, validate, commit or reject. Expose read-only active configuration, fault counters, last applied generation and meter snapshots. The controller cannot write active coefficients asynchronously. Bound all accesses and keep a supervisor mute independent of management responsiveness. Validate gain and phantom state, safe relay sequencing, rail faults and temperature before unmuting. Transport and processor choices remain open.
+Propose versioned control mailboxes with command ID, generation, application sample, payload length, checksum and completion status. Stage, validate, commit or reject. Expose read-only active configuration, fault counters, last applied generation and meter snapshots. The controller cannot write active coefficients asynchronously. Bound all accesses and keep a supervisor mute independent of management responsiveness. Validate gain and phantom state, safe analog switch sequencing, rail faults and temperature before unmuting. Transport and processor choices remain open.
 
 ### Control isolation and receive limits
 

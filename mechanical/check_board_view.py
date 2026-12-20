@@ -60,6 +60,30 @@ def coordinates():
     assert all(float(g["nominal_mm"]) > 0 for g in rows("gaps"))
 
 
+def capture_readme(page):
+    """Use the same meshes, panel decals and camera presets as the handbook."""
+    style = page.add_style_tag(content="""
+        #scene {position:fixed!important;inset:0!important;width:100vw!important;
+                height:100vh!important;z-index:50}
+        #scale,#read {display:none!important}
+    """)
+    for mode, name, height in (
+        ("angle", "fit", 846), ("front", "front", 606),
+        ("rear", "rear", 606), ("inside", "board", 900),
+    ):
+        page.set_viewport_size({"width": 1440, "height": height})
+        page.evaluate("""async name=>{
+            camera(name);
+            document.querySelector("#dims").checked=false;
+            draw();
+            await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+        }""", mode)
+        page.wait_for_function("m=>mode===m && !queued && hit.some(Boolean)", arg=mode)
+        page.locator("#scene").screenshot(path=here / f"{name}-view.png")
+    style.evaluate("el=>el.remove()")
+    page.set_viewport_size({"width": 1360, "height": 812})
+
+
 def run():
     coordinates()
     errors = []
@@ -75,11 +99,10 @@ def run():
         assert page.evaluate("Object.fromEntries(keys.map(k=>[k,boards[k].bounds]))") == limits
         assert page.evaluate("model.usbReserveOverlap") == 0.68
         assert page.evaluate("ports.find(p=>p.key==='USB-C').Y") == 25.18
-        page.locator("#scene").screenshot(path=here / "board-view.png")
+        capture_readme(page)
         page.click("[data-mode=ac]")
         page.wait_for_function("!queued && parts.some(p=>p.k==='IEC-IN'&&hit.includes(p.i))")
         assert page.evaluate("!parts.some(p=>['AC-IO','guard','crank','selector'].includes(p.k))")
-        page.locator("#scene").screenshot(path=here / "ac-view.png")
         page.click("[data-mode=angle]")
         page.uncheck("#cover")
         page.wait_for_function("!queued")

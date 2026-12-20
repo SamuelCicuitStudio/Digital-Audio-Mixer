@@ -25,7 +25,7 @@ def populate(b, ic, ti, facts, section, s):
     b.note("D13","W09 supplies the mixer through D13. Test voltage and heat under load.","DC review","design")
     b.note("D14","Do not fit until UVLO, reverse leakage and the W08 harness are qualified.","DC review","design")
     ic("U86","Dedicated 5 V from W09",facts("TRACO Power","TSR 3-24150",
-       "https://www.tracopower.com/products/tsr3.pdf",Package="SIP-5",Voltage="5V",Current="3A",
+       "https://www.tracopower.com/products/tsr3.pdf","BETTY:TSR3_Upright",Package="SIP-5",Voltage="5V",Current="3A",
        Assembly="HOLD / do not fit"),"ON VIN GND VOUT TRIM","- AC_24V GND PD_5V -")
     b.note("U86","Do not fit. Check trim, temperature, PP5V limits and available AC power.","DC review","design")
     s.c("10u50","AC_24V",owner="U86") # C684

@@ -8,7 +8,7 @@ def supplies(b, ic, ti, facts, section, s):
     ic(
         "U60",
         "Shared DC to digital 5 V",
-        ti("TPSM63606RDLR", "tpsm63606"),
+        ti("TPSM63606RDLR", "tpsm63606", "BETTY:RDL0020A"),
         "VIN1 SW CBOOT RBOOT VLDOIN AGND VCC OUT1 OUT2 FB AGND RT PG EN NC VIN2 PGND PGND PGND PGND",
         "24V_IN - - - 5V GND - 5V 5V BUCK_FB GND BUCK_RT PG_5V 24V_IN - 24V_IN GND GND GND GND",
     )
@@ -57,7 +57,7 @@ def supplies(b, ic, ti, facts, section, s):
         ic(
             ref,
             rail + " fixed",
-            ti("TPSM82866AA0HRDMR", "tpsm82866a"),
+            ti("TPSM82866AA0HRDMR", "tpsm82866a", "BETTY:RDM0023A"),
             "EN PG VSET PGND PGND PGND SW PGND PGND PGND PGND VO1 VO2 VO3 VO4 VOS FB AGND PGND PGND VIN VIN EP",
             ["PG_5V", "OK_" + rail, "SET_" + rail]
             + ["GND"] * 3

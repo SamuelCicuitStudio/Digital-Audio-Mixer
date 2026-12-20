@@ -116,7 +116,96 @@ def microphone_power():
           range(1,5),(4.4,4.3),smd=True,unplaced=True)
 
 
+def regulator_lands():
+    # TI RDL0020A, 4226416/B, component side. The four centre PGND pads
+    # have distinct physical identities. Via and stencil work stays on hold.
+    p = Pattern()
+    for n,x,y in [(1,-2,-2.15),(8,-2,2.15),(9,2,2.15),(16,2,-2.15)]:
+        p.pad(n,x,y,1.4,.5)
+    for i in range(6):
+        p.pad(2+i,-2.25,-1.25+i*.5,.9,.25)
+        p.pad(15-i,2.25,-1.25+i*.5,.9,.25)
+    for i in range(4):
+        p.pad(17+i,0,(i-1.5)*1.075,1.58,.875,"rect","F.Cu F.Mask")
+    p.line(-2.65,-2.68,-2.14,-2.68)
+    write(p,"RDL0020A","TPSM63606. TI 4226416/B. Pad review only. Add stencil and thermal design.",
+          range(1,21),(5,5.5),unplaced=True,smd=True)
+
+    # TI RDM0023A, 4226712/E. Check the full bounding boxes through
+    # Studio before emitting the stepped copper inside the corner lands.
+    from studio.landpatterns import Pad, xyz
+    class Corner(Pad):
+        def render(self):
+            sx,sy = (1 if v>0 else -1 for v in (self.x,self.y))
+            outline=[(-.125,-.125),(.7,-.125),(.7,.125),(.375,.125),
+                     (.375,.375),(.125,.375),(.125,.7),(-.125,.7)]
+            vertices=" ".join(f"(xy {xyz(sx*a,sy*b)})" for a,b in outline)
+            return (f'(pad "{self.name}" smd custom (at {xyz(1.25*sx,1.5*sy)}) '
+                    '(size 0.2 0.2) (layers "F.Cu" "F.Mask") '
+                    '(options (clearance outline) (anchor rect)) '
+                    f'(primitives (gr_poly (pts {vertices}) (width 0) (fill yes))))')
+    p = Pattern()
+    for n,x,y in [(1,-1,-1),(7,-1,1),(12,1,1),(18,1,-1)]:
+        p.pads.append(Corner(str(n),x*1.5375,y*1.7875,.825,.825))
+    for i in range(5):
+        p.pad(2+i,-1.6,(i-2)*.5,.7,.25)
+        p.pad(17-i,1.6,(i-2)*.5,.7,.25)
+    for i in range(4):
+        p.pad(8+i,(i-1.5)*.5,1.85,.25,.7)
+        p.pad(22-i,(i-1.5)*.5,-1.85,.25,.7)
+    p.pad(23,0,0,1.6,1.8,"rect","F.Cu F.Mask")
+    p.line(-2.1,-2.22,-1.7,-2.22)
+    write(p,"RDM0023A","TPSM82866A. TI 4226712/E. Review copper corner radii, stencil and thermal vias.",
+          range(1,24),(3.5,4),unplaced=True,smd=True)
+
+
+def pd_lands():
+    # TI 4226763/C, REF0038A. Preserve individual pins on the four
+    # high-current groups. Mask-defined joining copper is a layout task.
+    p = Pattern()
+    for i in range(6):
+        p.pad(i+1,-2.925,(i-2.5)*.4,.55,.2)
+        p.pad(25-i,2.925,(i-2.5)*.4,.55,.2)
+    for i in range(13):
+        p.pad(i+7,(i-6)*.4,1.925,.2,.55)
+        p.pad(38-i,(i-6)*.4,-1.925,.2,.55)
+    p.pad(39,-.965,0,2.72,2.65,"rect","F.Cu F.Mask")
+    p.pad(40,1.56,0,1.53,2.65,"rect","F.Cu F.Mask")
+    p.line(-3.18,-1.45,-2.82,-1.45)
+    write(p,"REF0038A","TPS25751D, pad identity study. Complete masked power copper, vias and stencil before use.",
+          range(1,41),(6,4),unplaced=True,smd=True)
+
+
+def export_lands():
+    # Standard upright 5-pin TSR 3, Traco Power outline p4. 0.64 +/-0.10
+    # square leads. Verify finished hole, insertion, offset and orientation
+    # against samples. Reserve 6.5 mm on BOTH sides until offset is proven.
+    p = Pattern()
+    for i in range(5):
+        p.pad(i+1,1.70*(i-2),0,1.5,1.5,"circle" if i else "rect",HOLES,(1.2,))
+    p.line(-4.25,-1.2,-3.1,-1.2)
+    write(p,"TSR3_Upright","TSR 3 pin study. Symmetric keepout envelope only. DNP, verify hole and orientation.",
+          range(1,6),(10.9,13),unplaced=True)
+
+
+def cue_gate():
+    # TI DCU0008A, 4225266/A page 2. Keep 0.20 mm between neighbouring
+    # lands at 0.50 mm pitch without changing the board clearance rule.
+    p = Pattern()
+    for i in range(4):
+        y = (i-1.5)*.5
+        p.pad(1+i,-1.55,y,.85,.30)
+        p.pad(8-i,1.55,y,.85,.30)
+    p.line(-2.25,-.90,-2.25,-.60)
+    write(p,"DCU0008A","SN74LVC2G08, TI 4225266/A, 0.85 x 0.30 lands at 3.10 mm row spacing.",
+          range(1,9),(2.3,2),smd=True)
+
+
 def build():
+    cue_gate()
+    export_lands()
+    regulator_lands()
+    pd_lands()
     microphone_power()
     mounting()
     level()

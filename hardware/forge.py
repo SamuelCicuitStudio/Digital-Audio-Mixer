@@ -151,11 +151,11 @@ def signature(dev):
     import converter_view
     import fabric_view
     if dev.get("part") == fabric_view.DEVICE:
-        stamp = (stamp or "") + hashlib.sha256((BASE/"fabric_view.py").read_bytes()).hexdigest()
+        stamp = (stamp or "") + hashlib.sha256((BASE/"fabric_view.py").read_bytes() + (BASE/"local_power.py").read_bytes()).hexdigest()
     if dev.get("part") in converter_view.PARTS:
-        stamp = (stamp or "") + hashlib.sha256((BASE/"converter_view.py").read_bytes()).hexdigest()
+        stamp = (stamp or "") + hashlib.sha256((BASE/"converter_view.py").read_bytes() + (BASE/"local_power.py").read_bytes()).hexdigest()
     if dev.get("part") == "DP83867IRRGZR":
-        stamp = (stamp or "") + hashlib.sha256((BASE/"phy_view.py").read_bytes()).hexdigest()
+        stamp = (stamp or "") + hashlib.sha256((BASE/"phy_view.py").read_bytes() + (BASE/"local_power.py").read_bytes()).hexdigest()
     if dev.get("reference") in ("J103","J104"):
         stamp = (stamp or "") + hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     if dev.get("part") in ("NE8FBH-M-Gb","B9B-ZR") and dev["reference"] in ("J1","J2"):

@@ -20,6 +20,7 @@ def inventory(board):
     count = counts[0]
     require(set(count) == {"PGA2500IDBR", "OPA1652AIDR", "OPA1622IDRCR", "TMUX7412FRRPR"},
             "Review analog load assumptions")
+    require(count["OPA1652AIDR"] == 28, "Review reconstruction and cue load count")
     mic = count["PGA2500IDBR"]
     require(mic == 12 and count["OPA1622IDRCR"] == mic + 1, "Review FLEX and PHONES count")
     resistors = {c["ref"]: c["value"] for c in board["intent"]["components"] if c["kind"] == "R"}
@@ -27,6 +28,8 @@ def inventory(board):
         require(resistors[f"R{298 + 7*i}"] == "22K", "Review bleeders")
     for ref, value in {"R290":"36K", "R291":"1K", "R563":"392K", "R564":"10K"}.items():
         require(resistors[ref] == value, "Review voltage thresholds")
+    selectors = [ref for ref, part in parts.items() if part["MPN"]=="MAX14778ETP+"]
+    require(len(selectors)==mic and all(pads[ref+".13"]=="3V3" for ref in selectors), "TRS supply")
     return count
 
 
@@ -46,7 +49,7 @@ def model(count, sends, *, rms=1, impedance=32, mic_ma=10):
     ph_reg = 1.24 * (1 + 36)
     p48_ma = microphones * (mic_ma + ph_reg / 22)
     # U80 always starts with the common bus. Its actual light-load efficiency
-    # and idle losses have to be measured, even with every relay open.
+    # and idle losses have to be measured, even with every PhotoMOS open.
     phantom_w = 48 * (p48_ma + 1.24) / 1000
     return idle_pos + peak, idle_neg + peak, analog_w, p48_ma, phantom_w
 
@@ -60,4 +63,11 @@ if __name__ == "__main__":
         flag = "peak > 1.5 A" if max(pos, neg) > 1.5 else ""
         print(f"{n:3} {12-n:4} {pos:9.3f} {neg:9.3f} {audio:8.2f} {current:8.2f} {phantom:8.2f}   {flag}")
     print("Ideal high regulator / low rising trip (V)", round(1.28 * 37, 3), round(1.17 * 40.2, 3))
-    print("Excludes switches, line loads, other rails, converter losses, tolerances and thermal margin.")
+    print("U61 screen excludes switches, line loads, other rails, losses and thermal margin.")
+    # Separate low-voltage switch allocation. R_ON is for E grade and the
+    # 2R2 series part is nominal. PHONES does not use this selector.
+    amps = count["PGA2500IDBR"] * .010
+    resistance = 2.2 + 1.5
+    gain = 32 / (32 + resistance)
+    print(f"TRS selectors at 3.3 V: {amps*1000:.0f} mA, {3.3*amps:.3f} W")
+    print(f"32 ohm example: {1/gain:.3f} V driver per volt at load, {1000*gain**2/32:.1f} mW at 1 V drive")

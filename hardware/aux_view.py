@@ -22,20 +22,21 @@ def row_controller(c):
             x,n=e(base+i,1,y)
             if n:
                 c.port(x,y,n,1,20)
-    for j,note in enumerate(("Select the contact while muted.","Wait for relay transfer and verify DC.","Apply ARM only after confirmation.",
+    for j,note in enumerate(("Mute before changing SEL.","Check route, load and DC before ARM.","Apply ARM only after confirmation.",
         "Clear ARM first on exit. Do not restore it.","Address 0x%02X. Input latches are not proof."%(33+row))):
         c.b.note(-35,82+j*4,note)
 
 
 def headphone(c):
     b=c.b
-    gate,buf,amp,k,q,d=[dev["reference"] for dev in c.model["devices"]]
-    i=int(k[1:])
+    gate,buf,amp,sw=[dev["reference"] for dev in c.model["devices"]]
+    i=(int(sw[1:])-303)//10
+    pump=lambda j: 'C'+str(719+(i-1)*3+j)
     cap=lambda j: "C"+str(635+(i-1)*4+j)
     rr=lambda j: "R"+str(380+(i-1)*15+j)
     e=c.unit(gate,0,3,9,56,"TRS output permit")
-    x,n=e(16,-1,7)
-    c.decouple(x,7,n,-1,[cap(0)])
+    x,n=e(16,-1,5)
+    c.decouple(x,5,n,-1,[cap(0)])
     for j in range(6):
         y=22+j*4
         x,n=e(j+1,-1,y)
@@ -48,14 +49,21 @@ def headphone(c):
     for j,num in enumerate((7,9,10,11,13,14,15)):
         e(num,1,7+3*j)
     x,n=e(12,1,36)
-    c.port(x,36,n,1,19)
+    inhibit=x,n
     # The two tri-state gates isolate the original TRS selection and ARM.
     e=c.unit(buf,66,3,8,56,"Line veto and arm")
     x,n=e(8,-1,7)
     c.decouple(x,7,n,-1,[cap(1)])
     for num,y in [(1,23),(2,27),(7,36),(5,42)]:
         x,n=e(num,-1,y)
-        if num!=5:
+        if num==7:
+            a,v=inhibit
+            assert v==n
+            b.wire(a,y,x,y)
+            b.label(32,y,n,1)
+            c.dot(24,y)
+            c.vertical(rr(2),n,24,y,d=-1)
+        elif num!=5:
             c.port(x,y,n,-1,21)
         else:
             c.wire((x,y),(34,y),(34,61),(-13,61))
@@ -84,8 +92,9 @@ def headphone(c):
     c.rail(x,53,n,1)
 
     # Identical differential amplifiers. Each feedback loop closes ahead
-    # of its own isolation resistor. Use only the respective NO contact.
-    for j,(neg,pos,out,nc,no,com) in enumerate(((10,1,9,12,14,11),(6,5,7,22,24,21))):
+    # of its own isolation resistor. Each ear has a separate switch pole.
+    edge=c.unit(sw,74,78,10,76,"TRS / break before make")
+    for j,(neg,pos,out,balanced,ear,com) in enumerate(((10,1,9,7,8,5),(6,5,7,19,18,1))):
         y=93+j*46
         base=5+5*j
         shapes=[line((-4,-6),(-4,6),(5,0),(-4,-6),fill="background"),
@@ -109,43 +118,39 @@ def headphone(c):
         b.label(21,y,hp,1)
         b.wire(20,y,36,y)
         jack,u,_=b.two(rr(base+4),hp,36,y,1,0)
-        b.wire(u,y,63,y)
+        x,n=edge(ear,-1,y)
+        assert jack==n
+        b.wire(u,y,x,y)
         b.label(u+1,y,jack,1)
-        # IEC changeover contact, drawn at rest. COM goes to the jack.
-        shapes=[line((-5,-4),(4,0),(5,0)),line((-5,4),(-4,4)),
-                pin(str(no),"NO",-8,4,0), pin(str(nc),"NC",-8,-4,0),
-                pin(str(com),"~",8,0,180)]
-        c.units[k].append((71,y-4,8,8,shapes,list(map(str,[no,nc,com]))))
-        c.wire((63,y-8),(53,y-8),(53,y-23),(-15,y-23))
-        c.port(-15,y-23,c.pins[k][str(nc)][1],-1,20)
-        exit_y = 162 if j else 68
-        c.wire((79,y-4),(86,y-4),(86,exit_y),(134,exit_y))
-        c.port(134,exit_y,c.pins[k][str(com)][1],1,20)
-        b.note(78,y-12,"Ring" if j else "Tip")
-    e=c.unit(q,126,80,6,18,"Coil / active low")
-    x,n=e(2,-1,84)
-    c.rail(x,84,n,-1)
-    x,n=e(1,-1,94)
-    c.port(x,94,n,-1,20)
-    c.dot(106,94)
-    c.vertical(rr(2),n,106,94)
-    x,n=e(3,1,94)
-    c.wire((x,94),(145,94),(145,115))
-    b.label(x+1,94,n,1)
-    e=c.unit(k,126,111,7,17)
-    x,v=e("A1",1,115)
-    assert n==v
-    b.wire(x,115,145,115)
-    c.dot(145,115)
-    x,v=e("A2",1,124)
-    c.rail(x,124,v,1)
-    e=c.unit(d,126,140,6,14,"Flyback")
-    x,v=e(1,1,144)
-    assert n==v
-    c.wire((145,115),(155,115),(155,144),(x,144))
-    x,v=e(2,1,150)
-    c.rail(x,150,v,1)
+        x,n=edge(balanced,-1,y-8)
+        # Ring must pass below both address pairs and above the feedback loop.
+        entry=y-23
+        c.wire((x,y-8),(53,y-8),(53,entry),(-15,entry))
+        c.port(-15,entry,n,-1,20)
+        edge(20 if j else 6,-1,y-4)
+        edge(17 if j else 9,-1,y+4)
+        x,n=edge(com,1,y)
+        exit_y=162 if j else 68
+        c.wire((x,y),(97,y),(97,exit_y),(134,exit_y))
+        c.port(134,exit_y,n,1,20)
+        b.note(89,y-2,"Ring" if j else "Tip")
+    for num,y in (("10 16",100),("11 15",106),("12 14",112)):
+        x,n=edge(num,-1,y)
+        c.port(x,y,n,-1,20)
+    supply=c.unit(sw,121,82,8,69)
+    b.note(113,71,"Charge pumps / pad to VN",1.45)
+    x,n=supply(13,1,87)
+    c.decouple(x,87,n,1,[pump(2)])
+    for num,y,j in ((2,108,0),("4 21",132,1)):
+        x,n=supply(num,1,y)
+        b.wire(x,y,148,y)
+        b.label(x+1,y,n,1)
+        c.vertical(pump(j),n,148,y)
+    x,n=supply(3,-1,146)
+    c.rail(x,146,n,-1)
     b.note(-42,65,"One differential return / identical polarity at both ears",1.35)
-    b.note(40,104,"NC to line. NO to headphone drivers.")
-    b.note(40,108,"Keep both outputs muted during transfer.")
-    b.note(40,112,"Never parallel the two amplifier outputs.")
+    b.note(86,104,"T enables both poles.")
+    b.note(86,109,"01  Balanced TRS")
+    b.note(86,114,"10  Tip and ring")
+    b.note(86,119,"00 / 11  No load")
+    b.note(86,124,"Mute during transfer.")

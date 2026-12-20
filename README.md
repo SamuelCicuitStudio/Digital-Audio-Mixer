@@ -2,11 +2,11 @@
 
 **Twelve reversible analog sockets, a dedicated stereo house mix and tablet control.** BETTY is designed to let a small band run the room and its own monitors from one compact mixer. The first show we are testing uses eight inputs, four independent mono monitor mixes and stereo USB playback.
 
-[![BETTY BTY-12 enclosure study with two rows of FLEX sockets, fixed Main outputs and tablet control via Wi-Fi](mechanical/fit-view.png)](mechanical/board-fit.html)
+[![BETTY BTY-12 enclosure with twelve FLEX connectors, two Main outputs, PHONES and USB-C](mechanical/fit-view.png)](mechanical/board-fit.html)
 
-[Live sound guide · FR + EN](DOCUMENTATION-FR-EN-WIFI.pdf) · [Feature list](docs/FEATURES.md) · [Current FPGA build](fpga/docs/LIVE-C1.md) · [3D enclosure](mechanical/board-fit.html) · [Engineering handbook](DOCUMENTATION.html)
+[Live sound guide · FR + EN](DOCUMENTATION-FR-EN-WIFI.pdf) · [Feature list](docs/FEATURES.md) · [Current FPGA build](fpga/docs/LIVE-C1.md) · [MAIN schematic review](hardware/REVIEW.md) · [3D enclosure](mechanical/board-fit.html) · [Engineering handbook](DOCUMENTATION.html)
 
-**Current stage** · Software demonstrations, a routed local FPGA mixer and unpowered board studies. The hardware has no release approval. You can explore the console and 3D model without a mixer. [Download the repository ZIP](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/archive/refs/heads/main.zip), extract it and open `DOCUMENTATION.html` or `control-ui/index.html` locally.
+**Current stage** · The local mixer passed FPGA routing and timing. The [MAIN drawings](hardware/studio/MAIN/review/channel-reference.pdf) now separate private listening from the house outputs. The [power review](hardware/MAIN-POWER-REVIEW.md) traces both inputs through to the phantom feeds. The hardware has no release approval. You can explore the console and 3D model without a mixer. [Download the repository ZIP](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/archive/refs/heads/main.zip), extract it and open `DOCUMENTATION.html` or `control-ui/index.html` locally.
 
 ## Mix from a tablet
 
@@ -18,14 +18,14 @@ The planned iPad and Android tablet workflow works through BETTY’s own hotspot
 
 [Try the EQ](docs/architecture/channel-eq.html) · [Listen to digital routing examples](fpga/docs/HEAR-THE-MIXER.md) · [Try linked profiles](control-ui/README.md#try-two-profiles-on-this-computer) · [Save a scene](control-ui/README.md#save-a-linked-show)
 
-## What we are testing on the FPGA
+## What passed in simulation
 
 [![Stage patch with eight inputs, stereo USB, four independent monitor mixes, protected Main L/R and a private cue](fpga/reports/audit/live-c1.svg)](fpga/docs/LIVE-C1.md)
 
 | Soundcheck task | Current evidence | Next decision |
 | --- | --- | --- |
 | Run an eight-input band with four monitors | RTL tests raise bass for the drummer alone, then mute the house without changing any monitor. The patch uses 68 of 86 gain terms. | A dense 12-source rack mix into 14 destinations needs 168 terms. Show routing limits before recall. |
-| Hear a channel privately | Simulation checks PFL, AFL and stereo Main on the two cue slots. The present PHONES jack still taps Main. | Route U33 OUT7/8 to a separate headphone circuit and test mute and level independently. |
+| Hear a channel privately | The FPGA simulation checks PFL, AFL and stereo Main. [MAIN sheets 31–33](hardware/studio/MAIN/handoff/BETTY-MAIN.pdf#page=31) now carry a dedicated stereo cue from U33 OUT7/8 to PHONES. | Implement silent startup and independent enables in firmware. Verify the slot map, output level, mute and protection on hardware. |
 | Ring out two stage monitors | Two FPGA meters identify a rising 1 kHz test tone and ignore a steady one. A musical crescendo can still trigger a suggestion. | Let the engineer confirm and undo narrow cuts. Keep automatic cuts off. |
 | Add delay and reverb | The local stereo delay and eight room taps finish in 57 core clocks. Internal RAM keeps the dry mix independent of U6. | Listen to real instruments and confirm levels, tails and timing on hardware. |
 
@@ -37,9 +37,9 @@ The planned iPad and Android tablet workflow works through BETTY’s own hotspot
 
 [![Six boards with the lid removed. MAIN connects to the two FLEX boards, headphone, Ethernet and USB boards beside the separate 24 V supply.](mechanical/board-view.png)](mechanical/board-fit.html)
 
-The mechanical study places **six custom PCBs** around a purchased RPS-65-24 supply. The RF jack mounts to the case. The rear panel has one switched IEC inlet. Each linked mixer has its own AC cord.
+The [interactive assembly](mechanical/board-fit.html#inside) and the panel views below use the same geometry and artwork. The mechanical study places **six custom PCBs** around a purchased RPS-65-24 supply. The RF jack mounts to the case. The rear panel has one switched IEC inlet. Each linked mixer has its own AC cord.
 
-[Board roles and schematics](hardware/README.md) · [Schematic gallery](hardware/studio/index.html) · [PCB placement and stackups](hardware/PCB.md) · [Harness](hardware/studio/harness.csv) · [Firmware](firmware/README.md) · [Board handoff](docs/architecture/BOARD-HANDOFF.md) · [Electrical review](hardware/REVIEW.md)
+[Open MAIN in TraceForge](hardware/studio/MAIN/index.html) · [Full schematic PDF](hardware/studio/MAIN/handoff/BETTY-MAIN.pdf) · [Board roles and schematics](hardware/README.md) · [Schematic gallery](hardware/studio/index.html) · [PCB placement and stackups](hardware/PCB.md) · [Harness](hardware/studio/harness.csv) · [Firmware](firmware/README.md) · [Board handoff](docs/architecture/BOARD-HANDOFF.md) · [Electrical review](hardware/REVIEW.md)
 
 ## Design status · 20 December 2026
 
@@ -47,7 +47,7 @@ This is a design and simulation repository. Keep the prototype unpowered. The si
 
 | Feature | What you can inspect now | What remains |
 | --- | --- | --- |
-| Twelve mono AUX mixes | In [the console](control-ui/index.html), open **Routing → AUX mixes → Line**. Choose headphones to hear the same mix in both ears in local Player. The [FPGA preview](fpga/experiments/aux_phones/README.md) adds separate trim, mute and digital peak limiting per FLEX output. | MAIN now proposes two separate driver outputs per mono mix. Use an external headphone amplifier pending protection and load tests. The PHONES circuit needs a separate cue feed from U33. |
+| Twelve mono AUX mixes | In [the console](control-ui/index.html), open **Routing → AUX mixes → Line**. Choose headphones to hear the same mix in both ears in local Player. The [FPGA preview](fpga/experiments/aux_phones/README.md) adds separate trim, mute and digital peak limiting per FLEX output. | Each mix has separate tip and ring drivers with [solid-state switching](hardware/MAIN-POWER-REVIEW.md#solid-state-flex-switching). Use external headphone amplifiers until protection and load tests pass. |
 | Full local operation on USB-C PD | [One qualifying computer or charger](docs/FEATURES.md#full-single-mixer-operation-on-usb-c-pd) must support every legal patch including twelve phantom microphones or twelve mono headphone outputs. | [Trace the shared DC bus to P48](hardware/MAIN-POWER-REVIEW.md). W08 and protection need review. D14 and U86 are excluded from assembly. No USB-only LINK. |
 | Phantom power | [MAIN protection and distribution](hardware/studio/MAIN/handoff/BETTY-MAIN.pdf) and [12 XLR feed circuits](hardware/README.md#xlr-phantom-path). The console previews mic-only requests. | Keep P48 off pending voltage protection, discharge sensing, connector qualification and control firmware. |
 | Standalone and rack power | [Single switched IEC inlet](mechanical/board-fit.html#ac) and [RPS-65-24 supply bay](mechanical/board-fit.html#bay). Use one standard C13 power cord per mixer. | Each rack unit needs its own AC connection. Protective earthing, insulation, cooling and wiring await review. |
@@ -73,7 +73,7 @@ A 12-output patch leaves no local FLEX inputs. Each output needs a playback or l
 
 ## Patch the stage from the front
 
-Every numbered socket accepts XLR or 6.35 mm TRS. Choose one direction per socket in software. Choose eight inputs and four outputs, six of each, or another split. The engineer listens to Main L/R through the front PHONES jack. Send wired AUX mixes to the band.
+Every numbered socket accepts XLR or 6.35 mm TRS. Choose one direction per socket in software. Choose eight inputs and four outputs, six of each, or another split. The front PHONES jack is for the engineer’s choice of Main L/R or a private listen. Send wired AUX mixes to the band.
 
 The **two fixed Main XLRs** stay available with all twelve FLEX sockets set to inputs. Six units have 72 FLEX positions and 12 dedicated Main outputs.
 

@@ -117,7 +117,10 @@ def render(model, work):
             if i+1 < len(parts) or net in feeds:
                 tee(x,y)
             if target := c["fields"].get("Bypass target"):
-                bank.note(x-1,y-1,target)
+                if adc and names=="VIO":
+                    bank.note(40,y+4,target+" / 1V8")
+                else:
+                    bank.note(x-1,y-1,target)
             start = x
         if "_MID" in net:
             bank.wire(start,y,start+14,y)
@@ -142,23 +145,50 @@ def render(model, work):
         edge(("DOUT" if adc else "DIN")+str(i+2),1,34+3*i)
     if adc:
         row("FP1",29,26,spacing=9)
-        row("FP2",50,26,spacing=9)
-        row("MID1",68,30)
-        row("MID2",85,30)
+        row("FP2",47,26,spacing=9)
+        row("MID1",63,30)
+        row("MID2",79,30)
     else:
         edge("NC",1,46)
         row("MID",30,30)
         bank.note(42,38,"MID biases the drivers.")
         row("VIO",61,32,supply=True)
         bank.note(43,64,"Digital I/O at 1V8.")
+    # AV1 and AV2 share a rail but have separate capacitor ownership.
+    from local_power import bank_at_pin
     if adc:
-        # Reserve separate rows for the digital and analog pin groups.
-        row("VIO",102,32,supply=True)
-        row("AV1 AV2 CFG1",120,30,supply=True,spacing=10)
-    else:
-        row("AV1 AV2 CFG1 FP",86,30,supply=True,spacing=9)
-        bank.note(23,106,"Group bypass parts by AV pad.")
-        bank.note(23,110,"Keep returns local.")
+        row("VIO",95,24,supply=True)
+    for name,y in zip(("AV1","AV2"),(110,125) if adc else (81,101)):
+        start,net = edge(name+(" CFG1" if adc and name=="AV2" else ""),1,y)
+        tag = ref+"."+str(by_name[name][0])
+        parts = [(c["ref"],tag) for c in caps[net] if c["fields"].get("Bypass target")==tag]
+        if adc:
+            bank_at_pin(bank,ref,start,y,net,[(part,"") for part,_ in parts])
+            bank.note(40,y+4,tag+" / local pair")
+        else:
+            assert len(parts)==3
+            rail = start+4
+            bank.wire(start,y,rail,y)
+            bank.wire(rail,y,rail,y-2)
+            bank.power(rail,y-2,net)
+            tee(rail,y)
+            for i,(cap,_) in enumerate(parts):
+                x = start+8+i*9
+                bank.wire(rail,y,x,y)
+                bank.wire(x,y,x,y+4)
+                g,a,b = bank.two(cap,net,x,y+4,0,1)
+                bank.wire(a,b,a,b+2)
+                bank.power(a,b+2,g)
+                if i<2:
+                    tee(x,y)
+                rail=x
+            bank.note(start+10,y-1,tag+" / local bypass")
+    if not adc:
+        start,net = edge("CFG1 FP",1,123)
+        bank.wire(start,123,24,123)
+        bank.wire(24,123,24,121)
+        bank.power(24,121,net)
+        bank.note(31,123,"Straps at AV supply")
     depth = 130 if adc else 129
     lib = "Studio_Analog:"+dev["part"]
     art.append(f"(rectangle(start {pt(-10,0)})(end {pt(10,-depth)})(stroke(width 0.254)(type default))(fill(type background)))")

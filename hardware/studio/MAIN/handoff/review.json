@@ -2,26 +2,26 @@
   "status": "review",
   "root": "BETTY-MAIN.kicad_sch",
   "project": "BETTY-MAIN.kicad_pro",
-  "components": 1520,
-  "terminals": 6491,
+  "components": 1567,
+  "terminals": 6747,
   "nativeConnectivity": "pass",
   "structure": {
     "status": "review",
     "overview": {
       "file": "BETTY-MAIN.kicad_sch",
       "depth": 0,
-      "pins": 224,
-      "visiblePins": 224,
+      "pins": 228,
+      "visiblePins": 228,
       "noConnects": 0,
       "illustratedPins": 0,
       "linkedCards": 6,
       "children": 6,
       "busSegments": 3,
-      "wireSegments": 224
+      "wireSegments": 228
     },
     "issues": {
       "label_only_net": 25,
-      "split_signal_path": 12
+      "split_signal_path": 26
     }
   },
   "buildWarnings": [
@@ -154,32 +154,52 @@
     },
     {
       "code": "split_signal_path",
-      "net": "F01_HP_N",
+      "net": "F01_T",
       "scope": "label",
       "wireGroups": [
         [
-          "U310.12"
+          "U311.2"
         ],
         [
-          "U311.7"
-        ],
-        [
-          "Q1.1",
-          "R382.1"
+          "U313.10",
+          "U313.16"
         ]
       ],
       "locations": [
         [
-          372.11,
-          114.3
-        ],
-        [
           373.38,
-          114.3
+          102.87
         ],
         [
-          453.39,
-          187.96
+          378.46,
+          195.58
+        ]
+      ],
+      "sheet": "Aux01"
+    },
+    {
+      "code": "split_signal_path",
+      "net": "F01_HP_EN",
+      "scope": "label",
+      "wireGroups": [
+        [
+          "R384.1",
+          "U311.3",
+          "U312.8"
+        ],
+        [
+          "U313.12",
+          "U313.14"
+        ]
+      ],
+      "locations": [
+        [
+          431.8,
+          128.27
+        ],
+        [
+          378.46,
+          210.82
         ]
       ],
       "sheet": "Aux01"
@@ -313,32 +333,52 @@
     },
     {
       "code": "split_signal_path",
-      "net": "F02_HP_N",
+      "net": "F02_T",
       "scope": "label",
       "wireGroups": [
         [
-          "U320.12"
+          "U321.2"
         ],
         [
-          "U321.7"
-        ],
-        [
-          "Q2.1",
-          "R397.1"
+          "U323.10",
+          "U323.16"
         ]
       ],
       "locations": [
         [
-          372.11,
-          114.3
-        ],
-        [
           373.38,
-          114.3
+          102.87
         ],
         [
-          453.39,
-          187.96
+          378.46,
+          195.58
+        ]
+      ],
+      "sheet": "Aux02"
+    },
+    {
+      "code": "split_signal_path",
+      "net": "F02_HP_EN",
+      "scope": "label",
+      "wireGroups": [
+        [
+          "R399.1",
+          "U321.3",
+          "U322.8"
+        ],
+        [
+          "U323.12",
+          "U323.14"
+        ]
+      ],
+      "locations": [
+        [
+          431.8,
+          128.27
+        ],
+        [
+          378.46,
+          210.82
         ]
       ],
       "sheet": "Aux02"
@@ -472,32 +512,52 @@
     },
     {
       "code": "split_signal_path",
-      "net": "F03_HP_N",
+      "net": "F03_T",
       "scope": "label",
       "wireGroups": [
         [
-          "U330.12"
+          "U331.2"
         ],
         [
-          "U331.7"
-        ],
-        [
-          "Q3.1",
-          "R412.1"
+          "U333.10",
+          "U333.16"
         ]
       ],
       "locations": [
         [
-          372.11,
-          114.3
-        ],
-        [
           373.38,
-          114.3
+          102.87
         ],
         [
-          453.39,
-          187.96
+          378.46,
+          195.58
+        ]
+      ],
+      "sheet": "Aux03"
+    },
+    {
+      "code": "split_signal_path",
+      "net": "F03_HP_EN",
+      "scope": "label",
+      "wireGroups": [
+        [
+          "R414.1",
+          "U331.3",
+          "U332.8"
+        ],
+        [
+          "U333.12",
+          "U333.14"
+        ]
+      ],
+      "locations": [
+        [
+          431.8,
+          128.27
+        ],
+        [
+          378.46,
+          210.82
         ]
       ],
       "sheet": "Aux03"
@@ -631,32 +691,52 @@
     },
     {
       "code": "split_signal_path",
-      "net": "F04_HP_N",
+      "net": "F04_T",
       "scope": "label",
       "wireGroups": [
         [
-          "U340.12"
+          "U341.2"
         ],
         [
-          "U341.7"
-        ],
-        [
-          "Q4.1",
-          "R427.1"
+          "U343.10",
+          "U343.16"
         ]
       ],
       "locations": [
         [
-          372.11,
-          114.3
-        ],
-        [
           373.38,
-          114.3
+          102.87
         ],
         [
-          453.39,
-          187.96
+          378.46,
+          195.58
+        ]
+      ],
+      "sheet": "Aux04"
+    },
+    {
+      "code": "split_signal_path",
+      "net": "F04_HP_EN",
+      "scope": "label",
+      "wireGroups": [
+        [
+          "R429.1",
+          "U341.3",
+          "U342.8"
+        ],
+        [
+          "U343.12",
+          "U343.14"
+        ]
+      ],
+      "locations": [
+        [
+          431.8,
+          128.27
+        ],
+        [
+          378.46,
+          210.82
         ]
       ],
       "sheet": "Aux04"
@@ -790,32 +870,52 @@
     },
     {
       "code": "split_signal_path",
-      "net": "F05_HP_N",
+      "net": "F05_T",
       "scope": "label",
       "wireGroups": [
         [
-          "U350.12"
+          "U351.2"
         ],
         [
-          "U351.7"
-        ],
-        [
-          "Q5.1",
-          "R442.1"
+          "U353.10",
+          "U353.16"
         ]
       ],
       "locations": [
         [
-          372.11,
-          114.3
-        ],
-        [
           373.38,
-          114.3
+          102.87
         ],
         [
-          453.39,
-          187.96
+          378.46,
+          195.58
+        ]
+      ],
+      "sheet": "Aux05"
+    },
+    {
+      "code": "split_signal_path",
+      "net": "F05_HP_EN",
+      "scope": "label",
+      "wireGroups": [
+        [
+          "R444.1",
+          "U351.3",
+          "U352.8"
+        ],
+        [
+          "U353.12",
+          "U353.14"
+        ]
+      ],
+      "locations": [
+        [
+          431.8,
+          128.27
+        ],
+        [
+          378.46,
+          210.82
         ]
       ],
       "sheet": "Aux05"
@@ -949,32 +1049,52 @@
     },
     {
       "code": "split_signal_path",
-      "net": "F06_HP_N",
+      "net": "F06_T",
       "scope": "label",
       "wireGroups": [
         [
-          "U360.12"
+          "U361.2"
         ],
         [
-          "U361.7"
-        ],
-        [
-          "Q6.1",
-          "R457.1"
+          "U363.10",
+          "U363.16"
         ]
       ],
       "locations": [
         [
-          372.11,
-          114.3
-        ],
-        [
           373.38,
-          114.3
+          102.87
         ],
         [
-          453.39,
-          187.96
+          378.46,
+          195.58
+        ]
+      ],
+      "sheet": "Aux06"
+    },
+    {
+      "code": "split_signal_path",
+      "net": "F06_HP_EN",
+      "scope": "label",
+      "wireGroups": [
+        [
+          "R459.1",
+          "U361.3",
+          "U362.8"
+        ],
+        [
+          "U363.12",
+          "U363.14"
+        ]
+      ],
+      "locations": [
+        [
+          431.8,
+          128.27
+        ],
+        [
+          378.46,
+          210.82
         ]
       ],
       "sheet": "Aux06"
@@ -1013,90 +1133,6 @@
       "code": "no_clear_facing_route",
       "sheet": "Codec0",
       "net": "MCLK"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C419",
-      "pad": "C419.1",
-      "rail": "3V3_A",
-      "return": "GND",
-      "target": "U30.5",
-      "explicit": true,
-      "wireMm": 39.37,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Codec0"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C420",
-      "pad": "C420.1",
-      "rail": "3V3_A",
-      "return": "GND",
-      "target": "U30.9",
-      "explicit": true,
-      "wireMm": 55.88,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Codec0"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C421",
-      "pad": "C421.1",
-      "rail": "3V3_A",
-      "return": "GND",
-      "target": "U30.9",
-      "explicit": true,
-      "wireMm": 68.58,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Codec0"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C427",
-      "pad": "C427.1",
-      "rail": "3V3_A",
-      "return": "GND",
-      "target": "U32.38",
-      "explicit": true,
-      "wireMm": 64.77,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Codec0"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C428",
-      "pad": "C428.1",
-      "rail": "3V3_A",
-      "return": "GND",
-      "target": "U32.38",
-      "explicit": true,
-      "wireMm": 76.2,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Codec0"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C443",
-      "pad": "C443.1",
-      "rail": "3V3_A",
-      "return": "GND",
-      "target": "U32.2",
-      "explicit": true,
-      "wireMm": 49.53,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Codec0"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C444",
-      "pad": "C444.1",
-      "rail": "3V3_A",
-      "return": "GND",
-      "target": "U32.38",
-      "explicit": true,
-      "wireMm": 87.63,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Codec0"
     },
     {
       "code": "no_clear_facing_route",
@@ -1227,32 +1263,52 @@
     },
     {
       "code": "split_signal_path",
-      "net": "F07_HP_N",
+      "net": "F07_T",
       "scope": "label",
       "wireGroups": [
         [
-          "U370.12"
+          "U371.2"
         ],
         [
-          "U371.7"
-        ],
-        [
-          "Q7.1",
-          "R472.1"
+          "U373.10",
+          "U373.16"
         ]
       ],
       "locations": [
         [
-          372.11,
-          114.3
-        ],
-        [
           373.38,
-          114.3
+          102.87
         ],
         [
-          453.39,
-          187.96
+          378.46,
+          195.58
+        ]
+      ],
+      "sheet": "Aux07"
+    },
+    {
+      "code": "split_signal_path",
+      "net": "F07_HP_EN",
+      "scope": "label",
+      "wireGroups": [
+        [
+          "R474.1",
+          "U371.3",
+          "U372.8"
+        ],
+        [
+          "U373.12",
+          "U373.14"
+        ]
+      ],
+      "locations": [
+        [
+          431.8,
+          128.27
+        ],
+        [
+          378.46,
+          210.82
         ]
       ],
       "sheet": "Aux07"
@@ -1386,32 +1442,52 @@
     },
     {
       "code": "split_signal_path",
-      "net": "F08_HP_N",
+      "net": "F08_T",
       "scope": "label",
       "wireGroups": [
         [
-          "U380.12"
+          "U381.2"
         ],
         [
-          "U381.7"
-        ],
-        [
-          "Q8.1",
-          "R487.1"
+          "U383.10",
+          "U383.16"
         ]
       ],
       "locations": [
         [
-          372.11,
-          114.3
-        ],
-        [
           373.38,
-          114.3
+          102.87
         ],
         [
-          453.39,
-          187.96
+          378.46,
+          195.58
+        ]
+      ],
+      "sheet": "Aux08"
+    },
+    {
+      "code": "split_signal_path",
+      "net": "F08_HP_EN",
+      "scope": "label",
+      "wireGroups": [
+        [
+          "R489.1",
+          "U381.3",
+          "U382.8"
+        ],
+        [
+          "U383.12",
+          "U383.14"
+        ]
+      ],
+      "locations": [
+        [
+          431.8,
+          128.27
+        ],
+        [
+          378.46,
+          210.82
         ]
       ],
       "sheet": "Aux08"
@@ -1545,32 +1621,52 @@
     },
     {
       "code": "split_signal_path",
-      "net": "F09_HP_N",
+      "net": "F09_T",
       "scope": "label",
       "wireGroups": [
         [
-          "U390.12"
+          "U391.2"
         ],
         [
-          "U391.7"
-        ],
-        [
-          "Q9.1",
-          "R502.1"
+          "U393.10",
+          "U393.16"
         ]
       ],
       "locations": [
         [
-          372.11,
-          114.3
-        ],
-        [
           373.38,
-          114.3
+          102.87
         ],
         [
-          453.39,
-          187.96
+          378.46,
+          195.58
+        ]
+      ],
+      "sheet": "Aux09"
+    },
+    {
+      "code": "split_signal_path",
+      "net": "F09_HP_EN",
+      "scope": "label",
+      "wireGroups": [
+        [
+          "R504.1",
+          "U391.3",
+          "U392.8"
+        ],
+        [
+          "U393.12",
+          "U393.14"
+        ]
+      ],
+      "locations": [
+        [
+          431.8,
+          128.27
+        ],
+        [
+          378.46,
+          210.82
         ]
       ],
       "sheet": "Aux09"
@@ -1704,32 +1800,52 @@
     },
     {
       "code": "split_signal_path",
-      "net": "F10_HP_N",
+      "net": "F10_T",
       "scope": "label",
       "wireGroups": [
         [
-          "U400.12"
+          "U401.2"
         ],
         [
-          "U401.7"
-        ],
-        [
-          "Q10.1",
-          "R517.1"
+          "U403.10",
+          "U403.16"
         ]
       ],
       "locations": [
         [
-          372.11,
-          114.3
-        ],
-        [
           373.38,
-          114.3
+          102.87
         ],
         [
-          453.39,
-          187.96
+          378.46,
+          195.58
+        ]
+      ],
+      "sheet": "Aux10"
+    },
+    {
+      "code": "split_signal_path",
+      "net": "F10_HP_EN",
+      "scope": "label",
+      "wireGroups": [
+        [
+          "R519.1",
+          "U401.3",
+          "U402.8"
+        ],
+        [
+          "U403.12",
+          "U403.14"
+        ]
+      ],
+      "locations": [
+        [
+          431.8,
+          128.27
+        ],
+        [
+          378.46,
+          210.82
         ]
       ],
       "sheet": "Aux10"
@@ -1863,32 +1979,52 @@
     },
     {
       "code": "split_signal_path",
-      "net": "F11_HP_N",
+      "net": "F11_T",
       "scope": "label",
       "wireGroups": [
         [
-          "U410.12"
+          "U411.2"
         ],
         [
-          "U411.7"
-        ],
-        [
-          "Q11.1",
-          "R532.1"
+          "U413.10",
+          "U413.16"
         ]
       ],
       "locations": [
         [
-          372.11,
-          114.3
-        ],
-        [
           373.38,
-          114.3
+          102.87
         ],
         [
-          453.39,
-          187.96
+          378.46,
+          195.58
+        ]
+      ],
+      "sheet": "Aux11"
+    },
+    {
+      "code": "split_signal_path",
+      "net": "F11_HP_EN",
+      "scope": "label",
+      "wireGroups": [
+        [
+          "R534.1",
+          "U411.3",
+          "U412.8"
+        ],
+        [
+          "U413.12",
+          "U413.14"
+        ]
+      ],
+      "locations": [
+        [
+          431.8,
+          128.27
+        ],
+        [
+          378.46,
+          210.82
         ]
       ],
       "sheet": "Aux11"
@@ -2022,32 +2158,52 @@
     },
     {
       "code": "split_signal_path",
-      "net": "F12_HP_N",
+      "net": "F12_T",
       "scope": "label",
       "wireGroups": [
         [
-          "U420.12"
+          "U421.2"
         ],
         [
-          "U421.7"
-        ],
-        [
-          "Q12.1",
-          "R547.1"
+          "U423.10",
+          "U423.16"
         ]
       ],
       "locations": [
         [
-          372.11,
-          114.3
-        ],
-        [
           373.38,
-          114.3
+          102.87
         ],
         [
-          453.39,
-          187.96
+          378.46,
+          195.58
+        ]
+      ],
+      "sheet": "Aux12"
+    },
+    {
+      "code": "split_signal_path",
+      "net": "F12_HP_EN",
+      "scope": "label",
+      "wireGroups": [
+        [
+          "R549.1",
+          "U421.3",
+          "U422.8"
+        ],
+        [
+          "U423.12",
+          "U423.14"
+        ]
+      ],
+      "locations": [
+        [
+          431.8,
+          128.27
+        ],
+        [
+          378.46,
+          210.82
         ]
       ],
       "sheet": "Aux12"
@@ -2088,90 +2244,6 @@
       "net": "MCLK"
     },
     {
-      "code": "remote_bypass",
-      "ref": "C446",
-      "pad": "C446.1",
-      "rail": "3V3_A",
-      "return": "GND",
-      "target": "U31.5",
-      "explicit": true,
-      "wireMm": 39.37,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Codec1"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C447",
-      "pad": "C447.1",
-      "rail": "3V3_A",
-      "return": "GND",
-      "target": "U31.9",
-      "explicit": true,
-      "wireMm": 55.88,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Codec1"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C448",
-      "pad": "C448.1",
-      "rail": "3V3_A",
-      "return": "GND",
-      "target": "U31.9",
-      "explicit": true,
-      "wireMm": 68.58,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Codec1"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C454",
-      "pad": "C454.1",
-      "rail": "3V3_A",
-      "return": "GND",
-      "target": "U33.38",
-      "explicit": true,
-      "wireMm": 64.77,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Codec1"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C455",
-      "pad": "C455.1",
-      "rail": "3V3_A",
-      "return": "GND",
-      "target": "U33.38",
-      "explicit": true,
-      "wireMm": 76.2,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Codec1"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C470",
-      "pad": "C470.1",
-      "rail": "3V3_A",
-      "return": "GND",
-      "target": "U33.2",
-      "explicit": true,
-      "wireMm": 49.53,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Codec1"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C471",
-      "pad": "C471.1",
-      "rail": "3V3_A",
-      "return": "GND",
-      "target": "U33.38",
-      "explicit": true,
-      "wireMm": 87.63,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Codec1"
-    },
-    {
       "code": "no_clear_facing_route",
       "sheet": "Headphones_1",
       "net": "DAC1_MID"
@@ -2182,883 +2254,82 @@
       "scope": "label",
       "pins": [
         "U240.5",
-        "U241.5"
+        "U241.5",
+        "U244.5",
+        "U245.5"
       ],
       "locations": [
         [
-          68.58,
-          196.85
+          154.94,
+          186.69
         ],
         [
-          259.08,
-          196.85
+          154.94,
+          339.09
+        ],
+        [
+          345.44,
+          186.69
+        ],
+        [
+          345.44,
+          339.09
         ]
       ],
       "sheet": "Headphones_1"
     },
     {
-      "code": "remote_bypass",
-      "ref": "C531",
-      "pad": "C531.1",
-      "rail": "3V3",
-      "return": "GND",
-      "target": "U2.F8",
-      "explicit": true,
-      "wireMm": 76.2,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Control_1"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C532",
-      "pad": "C532.1",
-      "rail": "3V3",
-      "return": "GND",
-      "target": "U2.F9",
-      "explicit": true,
-      "wireMm": 41.91,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Control_1"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C533",
-      "pad": "C533.1",
-      "rail": "3V3",
-      "return": "GND",
-      "target": "U2.F10",
-      "explicit": true,
-      "wireMm": 57.15,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Control_1"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C534",
-      "pad": "C534.1",
-      "rail": "3V3",
-      "return": "GND",
-      "target": "U2.G6",
-      "explicit": true,
-      "wireMm": 72.39,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Control_1"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C536",
-      "pad": "C536.1",
-      "rail": "3V3",
-      "return": "GND",
-      "target": "U2.G9",
-      "explicit": true,
-      "wireMm": 41.91,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Control_1"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C538",
-      "pad": "C538.1",
-      "rail": "3V3",
-      "return": "GND",
-      "target": "U2.H6",
-      "explicit": true,
-      "wireMm": 87.63,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Control_1"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C541",
-      "pad": "C541.1",
-      "rail": "3V3",
-      "return": "GND",
-      "target": "U2.J7",
-      "explicit": true,
-      "wireMm": 57.15,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Control_1"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C542",
-      "pad": "C542.1",
-      "rail": "3V3",
-      "return": "GND",
-      "target": "U2.J9",
-      "explicit": true,
-      "wireMm": 72.39,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Control_1"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C543",
-      "pad": "C543.1",
-      "rail": "3V3",
-      "return": "GND",
-      "target": "U2.J11",
-      "explicit": true,
-      "wireMm": 53.34,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Control_1"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C544",
-      "pad": "C544.1",
-      "rail": "3V3",
-      "return": "GND",
-      "target": "U2.K6",
-      "explicit": true,
-      "wireMm": 41.91,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Control_1"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C545",
-      "pad": "C545.1",
-      "rail": "3V3",
-      "return": "GND",
-      "target": "U2.K8",
-      "explicit": true,
-      "wireMm": 57.15,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Control_1"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C546",
-      "pad": "C546.1",
-      "rail": "3V3",
-      "return": "GND",
-      "target": "U2.K10",
-      "explicit": true,
-      "wireMm": 72.39,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Control_1"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C547",
-      "pad": "C547.1",
-      "rail": "3V3",
-      "return": "GND",
-      "target": "U2.K12",
-      "explicit": true,
-      "wireMm": 68.58,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Control_1"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C549",
-      "pad": "C549.1",
-      "rail": "3V3",
-      "return": "GND",
-      "target": "U2.D9",
-      "explicit": true,
-      "wireMm": 49.53,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Control_1"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C550",
-      "pad": "C550.1",
-      "rail": "3V3",
-      "return": "GND",
-      "target": "U2.D9",
-      "explicit": true,
-      "wireMm": 60.96,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Control_1"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C552",
-      "pad": "C552.1",
-      "rail": "3V3_A",
-      "return": "GND",
-      "target": "U2.J6",
-      "explicit": false,
-      "wireMm": 72.39,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Control_1"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C554",
-      "pad": "C554.1",
-      "rail": "3V3_A",
-      "return": "GND",
-      "target": "U2.J6",
-      "explicit": true,
-      "wireMm": 49.53,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Control_1"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C555",
-      "pad": "C555.1",
-      "rail": "3V3_A",
-      "return": "GND",
-      "target": "U2.J6",
-      "explicit": true,
-      "wireMm": 60.96,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Control_1"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C386",
-      "pad": "C386.1",
-      "rail": "3V3",
-      "return": "GND",
-      "target": "U3.3",
-      "explicit": false,
-      "wireMm": 44.45,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Control_4"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C694",
-      "pad": "C694.1",
-      "rail": "3V3",
-      "return": "GND",
-      "target": "U88.8",
-      "explicit": false,
-      "wireMm": 41.91,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Updates_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C477",
-      "pad": "C477.1",
-      "rail": "1V0_PHY",
-      "return": "GND",
-      "target": "U20.24",
-      "explicit": true,
-      "wireMm": 52.07,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Network_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C478",
-      "pad": "C478.1",
-      "rail": "1V0_PHY",
-      "return": "GND",
-      "target": "U20.24",
-      "explicit": true,
-      "wireMm": 63.5,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Network_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C481",
-      "pad": "C481.1",
-      "rail": "1V0_PHY",
-      "return": "GND",
-      "target": "U20.42",
-      "explicit": true,
-      "wireMm": 52.07,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Network_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C482",
-      "pad": "C482.1",
-      "rail": "1V0_PHY",
-      "return": "GND",
-      "target": "U20.42",
-      "explicit": true,
-      "wireMm": 63.5,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Network_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C489",
-      "pad": "C489.1",
-      "rail": "1V8",
-      "return": "GND",
-      "target": "U20.30",
-      "explicit": true,
-      "wireMm": 52.07,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Network_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C490",
-      "pad": "C490.1",
-      "rail": "1V8",
-      "return": "GND",
-      "target": "U20.30",
-      "explicit": true,
-      "wireMm": 63.5,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Network_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C491",
-      "pad": "C491.1",
-      "rail": "1V8",
-      "return": "GND",
-      "target": "U20.41",
-      "explicit": true,
-      "wireMm": 81.28,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Network_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C492",
-      "pad": "C492.1",
-      "rail": "1V8",
-      "return": "GND",
-      "target": "U20.41",
-      "explicit": true,
-      "wireMm": 92.71,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Network_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C485",
-      "pad": "C485.1",
-      "rail": "2V5",
-      "return": "GND",
-      "target": "U20.9",
-      "explicit": true,
-      "wireMm": 52.07,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Network_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C486",
-      "pad": "C486.1",
-      "rail": "2V5",
-      "return": "GND",
-      "target": "U20.9",
-      "explicit": true,
-      "wireMm": 63.5,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Network_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C495",
-      "pad": "C495.1",
-      "rail": "1V0_PHY",
-      "return": "GND",
-      "target": "U21.24",
-      "explicit": true,
-      "wireMm": 52.07,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Link_A_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C496",
-      "pad": "C496.1",
-      "rail": "1V0_PHY",
-      "return": "GND",
-      "target": "U21.24",
-      "explicit": true,
-      "wireMm": 63.5,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Link_A_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C499",
-      "pad": "C499.1",
-      "rail": "1V0_PHY",
-      "return": "GND",
-      "target": "U21.42",
-      "explicit": true,
-      "wireMm": 52.07,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Link_A_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C500",
-      "pad": "C500.1",
-      "rail": "1V0_PHY",
-      "return": "GND",
-      "target": "U21.42",
-      "explicit": true,
-      "wireMm": 63.5,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Link_A_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C507",
-      "pad": "C507.1",
-      "rail": "1V8",
-      "return": "GND",
-      "target": "U21.30",
-      "explicit": true,
-      "wireMm": 52.07,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Link_A_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C508",
-      "pad": "C508.1",
-      "rail": "1V8",
-      "return": "GND",
-      "target": "U21.30",
-      "explicit": true,
-      "wireMm": 63.5,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Link_A_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C509",
-      "pad": "C509.1",
-      "rail": "1V8",
-      "return": "GND",
-      "target": "U21.41",
-      "explicit": true,
-      "wireMm": 81.28,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Link_A_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C510",
-      "pad": "C510.1",
-      "rail": "1V8",
-      "return": "GND",
-      "target": "U21.41",
-      "explicit": true,
-      "wireMm": 92.71,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Link_A_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C503",
-      "pad": "C503.1",
-      "rail": "2V5",
-      "return": "GND",
-      "target": "U21.9",
-      "explicit": true,
-      "wireMm": 52.07,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Link_A_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C504",
-      "pad": "C504.1",
-      "rail": "2V5",
-      "return": "GND",
-      "target": "U21.9",
-      "explicit": true,
-      "wireMm": 63.5,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Link_A_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C513",
-      "pad": "C513.1",
-      "rail": "1V0_PHY",
-      "return": "GND",
-      "target": "U22.24",
-      "explicit": true,
-      "wireMm": 52.07,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Link_B_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C514",
-      "pad": "C514.1",
-      "rail": "1V0_PHY",
-      "return": "GND",
-      "target": "U22.24",
-      "explicit": true,
-      "wireMm": 63.5,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Link_B_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C517",
-      "pad": "C517.1",
-      "rail": "1V0_PHY",
-      "return": "GND",
-      "target": "U22.42",
-      "explicit": true,
-      "wireMm": 52.07,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Link_B_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C518",
-      "pad": "C518.1",
-      "rail": "1V0_PHY",
-      "return": "GND",
-      "target": "U22.42",
-      "explicit": true,
-      "wireMm": 63.5,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Link_B_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C525",
-      "pad": "C525.1",
-      "rail": "1V8",
-      "return": "GND",
-      "target": "U22.30",
-      "explicit": true,
-      "wireMm": 52.07,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Link_B_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C526",
-      "pad": "C526.1",
-      "rail": "1V8",
-      "return": "GND",
-      "target": "U22.30",
-      "explicit": true,
-      "wireMm": 63.5,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Link_B_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C527",
-      "pad": "C527.1",
-      "rail": "1V8",
-      "return": "GND",
-      "target": "U22.41",
-      "explicit": true,
-      "wireMm": 81.28,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Link_B_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C528",
-      "pad": "C528.1",
-      "rail": "1V8",
-      "return": "GND",
-      "target": "U22.41",
-      "explicit": true,
-      "wireMm": 92.71,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Link_B_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C521",
-      "pad": "C521.1",
-      "rail": "2V5",
-      "return": "GND",
-      "target": "U22.9",
-      "explicit": true,
-      "wireMm": 52.07,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Link_B_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C522",
-      "pad": "C522.1",
-      "rail": "2V5",
-      "return": "GND",
-      "target": "U22.9",
-      "explicit": true,
-      "wireMm": 63.5,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Link_B_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C570",
-      "pad": "C570.1",
-      "rail": "1V0",
-      "return": "GND",
-      "target": "U1.H10",
-      "explicit": true,
-      "wireMm": 88.9,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Fabric_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C571",
-      "pad": "C571.1",
-      "rail": "1V0",
-      "return": "GND",
-      "target": "U1.J7",
-      "explicit": true,
-      "wireMm": 106.68,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Fabric_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C573",
-      "pad": "C573.1",
-      "rail": "1V0",
-      "return": "GND",
-      "target": "U1.K8",
-      "explicit": true,
-      "wireMm": 46.99,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Fabric_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C574",
-      "pad": "C574.1",
-      "rail": "1V0",
-      "return": "GND",
-      "target": "U1.L7",
-      "explicit": true,
-      "wireMm": 64.77,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Fabric_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C575",
-      "pad": "C575.1",
-      "rail": "1V0",
-      "return": "GND",
-      "target": "U1.M8",
-      "explicit": true,
-      "wireMm": 82.55,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Fabric_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C576",
-      "pad": "C576.1",
-      "rail": "1V0",
-      "return": "GND",
-      "target": "U1.N7",
-      "explicit": true,
-      "wireMm": 100.33,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Fabric_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C577",
-      "pad": "C577.1",
-      "rail": "1V0",
-      "return": "GND",
-      "target": "U1.P8",
-      "explicit": true,
-      "wireMm": 118.11,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Fabric_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C579",
-      "pad": "C579.1",
-      "rail": "1V0",
-      "return": "GND",
-      "target": "U1.R7",
-      "explicit": true,
-      "wireMm": 46.99,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Fabric_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C580",
-      "pad": "C580.1",
-      "rail": "1V0",
-      "return": "GND",
-      "target": "U1.R9",
-      "explicit": true,
-      "wireMm": 64.77,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Fabric_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C581",
-      "pad": "C581.1",
-      "rail": "1V0",
-      "return": "GND",
-      "target": "U1.T8",
-      "explicit": true,
-      "wireMm": 82.55,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Fabric_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C582",
-      "pad": "C582.1",
-      "rail": "1V0",
-      "return": "GND",
-      "target": "U1.T10",
-      "explicit": true,
-      "wireMm": 100.33,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Fabric_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C583",
-      "pad": "C583.1",
-      "rail": "1V0",
-      "return": "GND",
-      "target": "U1.H8",
-      "explicit": true,
-      "wireMm": 43.18,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Fabric_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C584",
-      "pad": "C584.1",
-      "rail": "1V0",
-      "return": "GND",
-      "target": "U1.H8",
-      "explicit": true,
-      "wireMm": 57.15,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Fabric_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C585",
-      "pad": "C585.1",
-      "rail": "1V0",
-      "return": "GND",
-      "target": "U1.H8",
-      "explicit": true,
-      "wireMm": 71.12,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Fabric_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C558",
-      "pad": "C558.1",
-      "rail": "1V8",
-      "return": "GND",
-      "target": "U1.K12",
-      "explicit": true,
-      "wireMm": 88.9,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Fabric_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C559",
-      "pad": "C559.1",
-      "rail": "1V8",
-      "return": "GND",
-      "target": "U1.M12",
-      "explicit": true,
-      "wireMm": 106.68,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Fabric_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C561",
-      "pad": "C561.1",
-      "rail": "1V8",
-      "return": "GND",
-      "target": "U1.R11",
-      "explicit": true,
-      "wireMm": 46.99,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Fabric_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C563",
-      "pad": "C563.1",
-      "rail": "1V8",
-      "return": "GND",
-      "target": "U1.D18",
-      "explicit": true,
-      "wireMm": 54.61,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Fabric_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C564",
-      "pad": "C564.1",
-      "rail": "1V8",
-      "return": "GND",
-      "target": "U1.J3",
-      "explicit": true,
-      "wireMm": 40.64,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Fabric_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C566",
-      "pad": "C566.1",
-      "rail": "1V8",
-      "return": "GND",
-      "target": "U1.H12",
-      "explicit": true,
-      "wireMm": 43.18,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Fabric_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C567",
-      "pad": "C567.1",
-      "rail": "1V8",
-      "return": "GND",
-      "target": "U1.H12",
-      "explicit": true,
-      "wireMm": 57.15,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Fabric_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C568",
-      "pad": "C568.1",
-      "rail": "1V8",
-      "return": "GND",
-      "target": "U1.H12",
-      "explicit": true,
-      "wireMm": 71.12,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Fabric_Detail"
+      "code": "split_signal_path",
+      "net": "LINE_EN",
+      "scope": "label",
+      "wireGroups": [
+        [
+          "U242.14",
+          "U242.15",
+          "U242.6",
+          "U242.7"
+        ],
+        [
+          "R589.1",
+          "U246.7"
+        ]
+      ],
+      "locations": [
+        [
+          50.8,
+          137.16
+        ],
+        [
+          173.99,
+          233.68
+        ]
+      ],
+      "sheet": "Headphones_2"
+    },
+    {
+      "code": "split_signal_path",
+      "net": "PHONES_EN",
+      "scope": "label",
+      "wireGroups": [
+        [
+          "U243.8"
+        ],
+        [
+          "R590.1",
+          "U246.3"
+        ]
+      ],
+      "locations": [
+        [
+          229.87,
+          154.94
+        ],
+        [
+          173.99,
+          255.27
+        ]
+      ],
+      "sheet": "Headphones_2"
     },
     {
       "code": "no_clear_facing_route",
@@ -3074,102 +2345,6 @@
       "code": "no_clear_facing_route",
       "sheet": "Boot_Detail",
       "net": "MCU_NRST"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C686",
-      "pad": "C686.1",
-      "rail": "PD_5V",
-      "return": "GND",
-      "target": "U86.4",
-      "explicit": false,
-      "wireMm": 46.99,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "PortPower_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C687",
-      "pad": "C687.1",
-      "rail": "PD_5V",
-      "return": "GND",
-      "target": "U86.4",
-      "explicit": false,
-      "wireMm": 64.77,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "PortPower_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C688",
-      "pad": "C688.1",
-      "rail": "PD_5V",
-      "return": "GND",
-      "target": "U86.4",
-      "explicit": false,
-      "wireMm": 82.55,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "PortPower_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C690",
-      "pad": "C690.1",
-      "rail": "PD_SINK",
-      "return": "GND",
-      "target": "D14.2",
-      "explicit": false,
-      "wireMm": 74.93,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "PortPower_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C391",
-      "pad": "C391.1",
-      "rail": "24V_IN",
-      "return": "GND",
-      "target": "U60.1",
-      "explicit": false,
-      "wireMm": 41.91,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "PortPower_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C392",
-      "pad": "C392.1",
-      "rail": "24V_IN",
-      "return": "GND",
-      "target": "U60.1",
-      "explicit": false,
-      "wireMm": 54.61,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "PortPower_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C390",
-      "pad": "C390.1",
-      "rail": "5V",
-      "return": "GND",
-      "target": "U60.5",
-      "explicit": false,
-      "wireMm": 39.37,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "PortPower_Detail"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C393",
-      "pad": "C393.1",
-      "rail": "5V",
-      "return": "GND",
-      "target": "U60.5",
-      "explicit": false,
-      "wireMm": 52.07,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "PortPower_Detail"
     },
     {
       "code": "no_clear_facing_route",
@@ -3233,35 +2408,7 @@
     "report": "erc.json"
   },
   "scope": "Schematic pin numbers are intended pad identifiers. Physical pads are unverified.",
-  "missingFacts": {
-    "U5": [
-      "Footprint"
-    ],
-    "U60": [
-      "Footprint"
-    ],
-    "U62": [
-      "Footprint"
-    ],
-    "U63": [
-      "Footprint"
-    ],
-    "U64": [
-      "Footprint"
-    ],
-    "U65": [
-      "Footprint"
-    ],
-    "U66": [
-      "Footprint"
-    ],
-    "U67": [
-      "Footprint"
-    ],
-    "U86": [
-      "Footprint"
-    ]
-  },
+  "missingFacts": {},
   "excludedFromOrder": {
     "D14": [
       "dnp"
@@ -3270,96 +2417,96 @@
       "dnp"
     ]
   },
-  "bomLines": 241,
-  "orderQuantity": 1518,
+  "bomLines": 337,
+  "orderQuantity": 1565,
   "unassigned": [],
   "withoutTerminals": [],
   "sources": {
-    "BETTY-MAIN.kicad_sch": "f50ae329df7a43196ed4aba9dcade7129ab37b85ac51a2d4ad591f2cb362177a",
-    "Map_Audio_L.kicad_sch": "04f561a94b2a520fdf1b59bcd8bb01b3589eedafc55a98858818d9351b357f92",
-    "Front_L_Cable.kicad_sch": "f7a684c1decc4f09551990d1d9c79ee9f61b4535a513394c33420da19807a0ef",
+    "BETTY-MAIN.kicad_sch": "5e0ca417fc2ea9f8e900b93de99165c2de0d2cc8da228dc4ecf623004b4d9585",
+    "Map_Audio_L.kicad_sch": "a2ccbf835d00667cad4687930c2503f24cad983d27327970a6be9b71a61773b5",
+    "Front_L_Cable.kicad_sch": "695ba23434c6a81b128e3f53b2f3a989fb802ff0abc74d55201ed0375a3737bb",
     "Flex01.kicad_sch": "210d3a003a73d0abe47d8c690a9562df930d2ff498fd287a0c6a940e087bc2a1",
-    "Aux01.kicad_sch": "1aebd878bf814b08424a94e0dee6e7c8dac423e9bb845526d34a32b56d9f70e7",
-    "Flex02.kicad_sch": "f1cad771f1b349a4923841f13e171d0624f2502064403af76293dcd58887025a",
-    "Aux02.kicad_sch": "569d1154191a5af8557e76351602e547bae8e9cfba970bd18e6c1c6f0918c345",
-    "Flex03.kicad_sch": "4eeb072aa89a775da3cfe4b5588cfbbd143da286d75950b8b5e9907f9b0e6cb2",
-    "Aux03.kicad_sch": "ddd79920307107718f89e9877687d2dd65acc8cdf6239ef7b1fcd582f580b98c",
-    "Flex04.kicad_sch": "0f244618b6ee0de321c010be73a1e6c96ee13cedff9a3f579384f195a9d818be",
-    "Aux04.kicad_sch": "1959361a66bd024459162282fb796c23777c495d95dda66e40f711779f459bd3",
-    "Flex05.kicad_sch": "8ae2ceda0dcaa3a68889e66a8bd4e61290a27c3d9ae3dae8eb3f9ce34ab77886",
-    "Aux05.kicad_sch": "b9339b677930b8de81cb142fd414ddfef95763035019baf45bffe8fdff255dc0",
-    "Flex06.kicad_sch": "51119addecc94b932b575bf99d1b328180b1caa0760a4e9f908903955fce1d9d",
-    "Aux06.kicad_sch": "f7e8d7a6a4631373ad0f473fd3c8f42e64fbb695480ce8cf94b70908ac680d16",
-    "Codec0.kicad_sch": "e22b668e9d032d1e65e954c58b8ae33c342f68d86ad46c4b7002bf1f6afcb453",
-    "Map_Audio_R.kicad_sch": "73c88cf08d80fc86a60d693acb4a238c5bd5fde3a9e16255d487cec11b4f5bcf",
-    "Front_R_Cable.kicad_sch": "8ad8acfd44870f704f09f9e8782bda7e6c5626e8eaf08c476ead8d835dceb1d0",
-    "Flex07.kicad_sch": "04ea69c8548af648798656e9da091af3a024e5efe260e866b26b3f1eaeed4975",
-    "Aux07.kicad_sch": "d5046bd0c20883f65c6eb27b9e92d0a1b01444232b18b9415e4956008b030646",
-    "Flex08.kicad_sch": "3ac3a4b7c58f955505dc89956052051e2a688c604084c06a74df8ea0b9d8d820",
-    "Aux08.kicad_sch": "66b0a7bfeca7d177636a555265f6410cbe242e9c7dd6033aa62346cc114fc382",
-    "Flex09.kicad_sch": "eadadaf1dc4ac4831298e6b16036e4c7fbd2dd857b4f0d6e06e5ca3bf5c52435",
-    "Aux09.kicad_sch": "2490b767b4ddde3e1e716c57bfffd3bc3e17d740b79fcb67befd0e8eee51407d",
-    "Flex10.kicad_sch": "6427ac9e5dcad628dd5f8e6bed92fca67c7df528cfdc3bbcda0ee43340859bfa",
-    "Aux10.kicad_sch": "e1a1b998115a500e89e4de771cda2e6021cc0e8cd156b9a4a8f9cab169828982",
-    "Flex11.kicad_sch": "db73b9fa124478c90676318ee0b761d95e0cd8c386985dcc23c74c5e6212020c",
-    "Aux11.kicad_sch": "a4439b9dc6e7a8e7a7b9d12f9da738c25397dc7ce89953447b97c631cfb661cb",
-    "Flex12.kicad_sch": "7d073eb0defd40cbcb67094aaac85a4b3721dfa18def97b4cbd567edd33cbc79",
-    "Aux12.kicad_sch": "15a189a909416662ec1a3f9db74bc43920370d0337191afef2ce8f87041325af",
-    "Codec1.kicad_sch": "ea68188009fe78af36783ae66e3549dea8e4058342cfab12d1be1afd585d8069",
-    "Headphones_1.kicad_sch": "10dbccc94f21b2e42b30445a37692b9add2db359f5c35d3ac7c1095a78dbca4a",
-    "Headphones_2.kicad_sch": "046ab610943f82f8eef23125dda9a8ba4b7b8431af7d31091f4a45c7c7193137",
+    "Aux01.kicad_sch": "f690bd5063234c07b96ca32fe6fe2c69cba4957c1df44b8ee89964f3db9bfce4",
+    "Flex02.kicad_sch": "e61940fea5bb4d3cb9056f7e2e0a5a6e5dac6898e0dc5773740f3a86621263bd",
+    "Aux02.kicad_sch": "e2056c5737d10466a91242d66e2833b2526a686683555212af1d87d88ef14e37",
+    "Flex03.kicad_sch": "044d0a69af0828796a86a163f716daaa71fa8472461e6682eb17ad1a87b748b4",
+    "Aux03.kicad_sch": "eccc9a3ab7d2cfdd2d04703af45606bbf240141918bf93a92c0b0b95cefe282d",
+    "Flex04.kicad_sch": "ecd646307ff66535093d51ab9bdc2da2f9fffe02bc20aaec8931d573f410cd28",
+    "Aux04.kicad_sch": "a74996601c5e640017640012eb8191e0e2853aff89a73038958539af5981fcff",
+    "Flex05.kicad_sch": "a5d6c606606c2e642ce0bb2b60f4c1e6447ec68d615a409491ee09c74df36e02",
+    "Aux05.kicad_sch": "887591725ed68e339c18f5efb4e2e97205c4aca19262daba363e0699027b8d64",
+    "Flex06.kicad_sch": "6b9e08da97b3b5869744636bee567259087ace1f0da996bd4f50dd5955e4e562",
+    "Aux06.kicad_sch": "55f0839a86dc0bceb5e9538df289f64f7fef35e3fa91e61ee6601d9ac7df9efe",
+    "Codec0.kicad_sch": "14d7fd1dc86ae7edbc2fc55460ad5786e509b5c42a8d0ef45f339cfd5ee57563",
+    "Map_Audio_R.kicad_sch": "6f2ac847cb6adeaf1c63c24254298c9bdc9af2f9ed4503739fc55dbd03e45590",
+    "Front_R_Cable.kicad_sch": "f64890dbdb0314b8af3a93f1c113275913d3f9c6ac17e457c27ce480a18a258f",
+    "Flex07.kicad_sch": "0144d78b46b156566ad89222bb368338677a03ac695c1b34fcdace5d1df3ffd8",
+    "Aux07.kicad_sch": "4c28a35739e2249458077b4143dc5985a47b7f7b570fad3fa08b7b775976040e",
+    "Flex08.kicad_sch": "c1cea31776d13e83f8b20c3a38a07df26f99600a55e084b5692a82146233901d",
+    "Aux08.kicad_sch": "c86976765a20b0b5b9cd4ec44523f92f1f78676aa33468c36da42cbca3398182",
+    "Flex09.kicad_sch": "be50fe5e8c97ec93bde4b2d9a5b4fdcf8a9b0386395245a5d8a4fe0442d191f6",
+    "Aux09.kicad_sch": "775503f404d95f2ff78afabbc78572a78c97b7548757e2884e8b1a670292a4ca",
+    "Flex10.kicad_sch": "4d3529c03ca98967b555608d0299a14654ba58403ef6fff257a70c391c9acd65",
+    "Aux10.kicad_sch": "2c69d9d3caa3a259e02ad29e6587d46edf69e869fd2c8598f21f6bc11dee5452",
+    "Flex11.kicad_sch": "fb2a8c8087ad0e54feba75a5ae8c86b2cfbcd95b67bc284528723f40e69ee5a3",
+    "Aux11.kicad_sch": "401449fc9f86ee81dee3dcc18d204450a1eb65d62a42b43159815076b4ba61da",
+    "Flex12.kicad_sch": "1ea5734e4cb9ec1a405d7e459dca57ac95c283553b5f932b666505d9edb67656",
+    "Aux12.kicad_sch": "3e4e6619346278b21695f2946776a4dac37f8ec30c3e93ed3a44dddfa9f8f339",
+    "Codec1.kicad_sch": "3f580323cb18d286ad553d200f1608a0fbede59efaba4b3e82b135474c581783",
+    "Headphones_1.kicad_sch": "0a1f0e3cc810583ca6e5cdf58bd6f918720811937323b8342f440b10e9bbbc48",
+    "Headphones_2.kicad_sch": "03cfe8f40af437138ac4131f5a843d826d7578915befebe802b8e136e9b31406",
     "Map_Supervisor.kicad_sch": "c241d2f1aeb2387ce9600c85e1d7856e2b4dcaeb5a5b331c5e2e061a46d6a030",
-    "Control_1.kicad_sch": "e67be39089dcf4e3908be903ecc4111a147c03cb7454fa53e9800c897b7e4f4e",
-    "Control_2.kicad_sch": "eed9ecd35b3408527e1f5937270e1d44241aef5c11b2aeb2b6f646f9e2b04a96",
-    "Control_3.kicad_sch": "f981ba77d1a60c32298beb90e2f9ecd6158b5fca6bb0727902bfc16ac9b685c6",
-    "Control_4.kicad_sch": "46fdf77542f6b902b49575f0e3ca43bd3afca1097c72cf251a07136f4ffd7b5e",
-    "Translation_1.kicad_sch": "9fa50901344619df2f9477c8161d0e5fb0b2c9cba58f17c31c37ae023c73918d",
-    "Translation_2.kicad_sch": "affe6676333c86bfd7d70542c3693f672f5e62de6e245d6467296b0dba9c46e6",
-    "Updates_Detail.kicad_sch": "4b4deec1ced9405bee6524f6649246ae135e7bcdb5e27a833f451647f745ba45",
+    "Control_1.kicad_sch": "f89fbc8484962cb3bc6793f3d6a6deb998914f78784ed89fd13ce268f820fe5d",
+    "Control_2.kicad_sch": "a2da554606051d8466961d0a3d8d14d543daf12e3f187ebefb63e9b0fdaeaf7c",
+    "Control_3.kicad_sch": "0a8724b85aadb6758267a90758de94273321937f320065e22a845c2b39c5d61b",
+    "Control_4.kicad_sch": "f3b8b34af3c6e11f23464cb28a4bb008a801da2d1818163395abb4c6afc6c217",
+    "Translation_1.kicad_sch": "17f9b81402d987653c44cfb722ded828a824e81d5ad8a79de4b1412ac37305ff",
+    "Translation_2.kicad_sch": "dc22447a6b8a45efc35ea56cfa77f30004a7754038fcb6801fe680e6f5f9887c",
+    "Updates_Detail.kicad_sch": "7939ab6c8f81ab4b22e61023f11f745a01c346cee930e6ec0877b4cee7dc5313",
     "Map_Fabric_IO.kicad_sch": "31e5655a8cad5a0da416dce3667c3dc14b6a695a9b864f979a1ed8eb21ebcc62",
-    "Network_Detail.kicad_sch": "fb174a6b6e2f473c51990ea03d372e6fff5742ed92a599ec7c3e1c92f42a46ae",
-    "Link_A_Detail.kicad_sch": "555597e33ecc6f2936b927772f7a31b983037d9faa378e06733731c7ffa574a1",
-    "Link_B_Detail.kicad_sch": "5ea2c217c359984b8addef2870d01c5a7e53e7d43486f1367c5596db70723a31",
-    "Fabric_Detail.kicad_sch": "14369b7f15a679d38a2b43c127d6d620ab99b9686823eefc1ce85e92031aa6b7",
-    "Boot_Detail.kicad_sch": "1b86bcf95ba756540e76643d280a7f06d7841b6593a80559799149cf2ffaf1f0",
-    "Map_DC_Rails.kicad_sch": "e482e101f3267460b5feb5a0c831b6f121b241721a04ee93add00fa3a354111f",
-    "PortPower_Detail.kicad_sch": "a178c6f44b049179108d02cfcb0a2147be5eb71f19a47abb93e8a4365095599d",
-    "Rails.kicad_sch": "16e50e3cbcff09da07c405f0a74a7a12964535c86aba72a46220b4cfe44056bb",
-    "Phantom.kicad_sch": "82999b565c9c09f708f9e0d3abc457f361910ca0d8b12e26fc69bb8f1f573a23",
-    "Cooling_Detail.kicad_sch": "5f4cad873c55b29a6ba06807bc7414a0b8186330956314a3133ed844d77be7ed",
-    "Map_Clock_Inhibit.kicad_sch": "8d725c5ae16b3ffa22b3b4879e249da611e5cda32ac4703251c7266bee2022d2",
-    "Inhibit_1.kicad_sch": "f61752570014cdd2a407e1b73b68a007a659d0c12198215fc5d71db0ef91b0b2",
-    "Inhibit_2.kicad_sch": "612cfa510c47015cf7c0dda28c607516102202a166ae4380f3d31c9605eba010",
-    "Timing_1.kicad_sch": "edf6e4c7d63ea6c22e4e2db444d216fa8ae298f1063f3426a8aa4f12a9261cf7",
-    "Timing_2.kicad_sch": "c8896c217cfec8f36cf0bbf4ae366e5f489da2297db52137536da036e8c14726",
-    "Bias_Detail.kicad_sch": "f633d32b7e512a2873bc11f372c89297efb2cacc6698b254103e22d34a834714",
+    "Network_Detail.kicad_sch": "49d86c498456f01f99f8f24b1d67c7cd5d691f617f692080c012029bd064bfe5",
+    "Link_A_Detail.kicad_sch": "16d2702cb97c21eb6fc9af935ad116b08a3ad4f5acb16586b9f8eee948528240",
+    "Link_B_Detail.kicad_sch": "1c14aa679fe6f9a410bd185d09ad564ca5d4166937c237e3718f976213f0cee2",
+    "Fabric_Detail.kicad_sch": "1cb50321cfc71655f53bb07de9603783ca0cb15cfe8aed2c25b57a9770e2fdd0",
+    "Boot_Detail.kicad_sch": "2e7f7e719e84bc8bbd9bfe92eee2adf991ce148da34a01d4e3facaa5e6df76a7",
+    "Map_DC_Rails.kicad_sch": "6cc3709a59a4cda8149c3294d354874aa65e2f41414d98a226cb8ee60a8cd9da",
+    "PortPower_Detail.kicad_sch": "7a14bae101cb823d26587c5c216bbbe6f8214cc6b6ca6f62548d15edfda3afa2",
+    "Rails.kicad_sch": "2e9c18d8e2d02e47fd111beb7653f5efd01d4b57a4b87094258abd1d3e63416b",
+    "Phantom.kicad_sch": "3f80ad95af0eedf333263ce27110d11b2b57c0f238a4797460caa2b074e34318",
+    "Cooling_Detail.kicad_sch": "d4623c1f79c5c57c207c6240951862e09f26cfcf4d4cfec6d7dca6d134262978",
+    "Map_Clock_Inhibit.kicad_sch": "f6f110a51e2bdb437789bbb8642a1e00cf81d37b94bbd59580c14ccae6975af4",
+    "Inhibit_1.kicad_sch": "cea6228b0c8fd900fa5a6cf48559cea35626fc64589abf139ab90e9b2fe7aa79",
+    "Inhibit_2.kicad_sch": "dcbfb6e4697b17ff82db696506bb2a280fd5fa2f50b94dd9152c94408b48a70c",
+    "Timing_1.kicad_sch": "093891b75848e6cb949746535c42a99c5429c7a5e37e4914cce5c2041570cdbf",
+    "Timing_2.kicad_sch": "384db6ecff6aeb29191eb8842de220f78b75fdac6beb776d16778618cae30a18",
+    "Bias_Detail.kicad_sch": "251ab3d2fdceecdb59647bb3873b81be81b53f0a4bf2427129fbe4302ee47994",
     "BETTY-MAIN.kicad_pro": "1ffe307df6a92605c269c661ac531fcff77897d8812e1d9f6bbcc219461e122f",
-    "report.json": "5e9889ef1f33e712b5d6fa2729d428d05125301330aa3d10f9e5bbe9f698469a",
-    "netlist.xml": "42a833a4184f8e8d70a7da6cc32569b438f223053672bfd873a32442963365b2",
+    "report.json": "710acf594e346de5fc3c6b7f032cace70cbb2860d84bd9d96b09f612a5cc6431",
+    "netlist.xml": "4d3d59623ab05450b9464381b665948713ae28648ed1d7385245ab2d7881d007",
     "fp-lib-table": "96cf1d000f49609c26ba3880817da254ad381b6aad9ab15d30bb6dfcb34431fe",
     "sym-lib-table": "c79a20dd43f320d8b179e7ff28c0b65694962de47e5a61f5cc3588d377ca0f04",
     "libraries/01-DroneLink_Discrete.kicad_sym": "e050c4c8c19c7c3e499bc75e4ed5c99c6422a53b8a3a4c7720746d901d4f84a9",
-    "libraries/02-PSU_Compiler.kicad_sym": "e6405e79cb0c8809c012e693ad52833de452be9910b9899d5d9f904c159e0c44",
+    "libraries/02-PSU_Compiler.kicad_sym": "09f7793e7901ccab5cbf6e04b706ef2bf78280fde89c5e0605d6500e2b62b8ae",
     "libraries/03-Package_BGA.kicad_sym": "f19636c74d57b41a5a4eecedcd6fad4931324d520b76da202c7f7800b9c5a707",
     "libraries/04-SCStudio_Passive.kicad_sym": "0be98346922a6fbba8f6a2bb14103f74d4f0a8109e238d2644fb56660cc94366",
     "libraries/05-SCStudio_Power.kicad_sym": "d95fb973887813fee1c068af96ff260cc1f0528d950f1d9b02bc437d88ca6b49",
     "libraries/06-Studio.kicad_sym": "255f392383b0728e1f49bac8ceb05b9536b3c1360d32b2fec217ef115daf218e",
-    "libraries/07-Studio_Analog.kicad_sym": "8e8be934ed10181ae076dd18ed3b7f1e54683cab674e8e8e0326a2288891387a",
-    "libraries/08-Studio_BETTY.kicad_sym": "8522551390bce1298c60a8e197f1f86e74dedd17f57449aeb3b75e6029be15de",
+    "libraries/07-Studio_Analog.kicad_sym": "3c57a56351ec91cf21231722340d5e7da06fd643f6ada91e8fde3ff77c7c0bcd",
+    "libraries/08-Studio_BETTY.kicad_sym": "78865940c5a7c3fa6c374a1e9707974c67f51a41ee537924ae5ab642a02c993d",
     "libraries/09-Studio_Clock.kicad_sym": "26b9209d21c7967e8035a1eaae366f5e7af495759c75c24f857526608a06feb9",
     "libraries/10-Studio_Connector.kicad_sym": "0d85fabd368f5521000b2158b962d94869492c733c72d23fc00828c700618295",
-    "libraries/11-Studio_FPGA.kicad_sym": "903a1952bf390e08686daf469662204d4a80ec606a5da581c2baaf1ec0884280",
+    "libraries/11-Studio_FPGA.kicad_sym": "d96650efc1627278a0c9b283113cc02291596d7a5b8e9c709c83d88c838ff844",
     "libraries/12-Studio_Logic.kicad_sym": "faa2e1d373ae833b6e022ccf70156ad19a493bc46c994e4ca92f63dc0669e3b5",
-    "libraries/13-Studio_PHY.kicad_sym": "75ef52be1e46c271d827546e0f67786320e9c9cbdbe57ce9224322135b3335e0",
-    "designerNotes": "03dd1b009d1d50a70f3c7d37cbd2c0a0bc2751b03f3e3621cff904c757551865"
+    "libraries/13-Studio_PHY.kicad_sym": "b0ad2ad7515e24ae4e02a6d919ae0ec724676ec7cc0671a9409d0e3e97db1a49",
+    "designerNotes": "c09fd7aec35c80d8411e1f6f26a7b9f2fadc97eccce7ee5fee9c751b15b352f5"
   },
   "artifacts": {
-    "BETTY-MAIN.pdf": "339b5654471c979b2905d775409024b659ef7309465030c21d70ae78f6dd282f",
-    "bom.csv": "32826856c1b413a1515015a2d123a3eee5b08ddb7f1b912875959d09a442bee8",
-    "erc.json": "700e91e0ca47fed421d1f275c4620c1a5aceb00e2958bd55ff6b4a9cde06fc7b",
-    "notes.md": "662836fb5bc08aa15d20f1030f1dc1a57c90cb1e1ede49fde659257869966bec",
-    "placement.json": "5f644a1b0dcb68f3fec5eb97cb9ea883cbf304f6b56518d7887baa86323dfc38",
-    "terminals.csv": "4ecb0afcf35e103822932c16cdeb719ff4e33114dfdbc0ea18e72c66ba104f5f"
+    "BETTY-MAIN.pdf": "b7a6b052e6e19f9b2ffa5002ba6fe8708df8c2521deb910bb1da96ce791f9449",
+    "bom.csv": "345aa5c5ddcf28b252aadd4f5400376da3fe66169fb8a4f3c905800f70bc7cf9",
+    "erc.json": "8675e909abf9429e67489e63a6be0165fc0ef4f0d8673fa1fa0e3ad9a113b07c",
+    "notes.md": "0089c58a3c17b696219f69974e37c444e6d10db412f2b51c0f54605388ccf78b",
+    "placement.json": "7451a9340b40226484c659aac04534c0aca2b109824b92ce0bbe3679853bcd7f",
+    "terminals.csv": "077267f787e9564b0e6737d42003add1fb51f6ddb4c6f08f1f7d760e284c4e92"
   },
   "publication": {
     "status": "warning",
@@ -3371,11 +2518,11 @@
     "report": "publication-report.json",
     "sourcePDF": "../handoff/BETTY-MAIN.pdf",
     "pages": 378,
-    "views": 326,
-    "components": 1520,
-    "warnings": 117,
-    "links": 3699,
-    "seconds": 89.264
+    "views": 325,
+    "components": 1567,
+    "warnings": 122,
+    "links": 3745,
+    "seconds": 86.026
   },
   "engineeringReview": "../review/detail-views.pdf"
 }

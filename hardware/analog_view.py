@@ -210,6 +210,8 @@ def render(model, work, found):
         else:
             bank.power(x,y,rail)
         bank.wire(x+12,y,x+12,y+3)
+        if ref in ("U240","U241","U244","U245"):
+            bank.note(x+9,y-2,ref+(".8" if d<0 else ".4"))
         g,u,v = pair("100n",rail,x+12,y+3,True)
         bank.wire(u,v,u,v+2)
         bank.power(u,v+2,g)

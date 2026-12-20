@@ -21,7 +21,7 @@ BURSTS = {2: (28, 35, 26), 64: (59, 66, 57), 128: (91, 98, 89)}
 CLOCK = 125_000_000
 MIB = 1 << 20
 C1_ALLOWANCE = 16  # planning space for unmeasured interfaces, not a measurement
-OUTPUT_LANES = 8  # 7 for the existing pairs plus a proposed independent cue pair
+OUTPUT_LANES = 8  # 7 Main/FLEX pairs plus independent stereo cue
 
 
 def load(rel):
@@ -116,28 +116,40 @@ def optional_models(rows):
 
 
 def phones_review():
-    """Fail if a later schematic or FPGA change invalidates the cue recommendation."""
+    """Fail if a later schematic or FPGA change breaks the cue handoff."""
     with (ROOT.parent / "hardware/studio/MAIN/handoff/terminals.csv").open(
         encoding="utf-8-sig"
     ) as stream:
         pins = {
             (r["Reference"], int(r["Pad"])): r
             for r in csv.DictReader(stream)
-            if r["Reference"] in ("U33", "U242", "U243")
+            if r["Reference"] in ("U33", "U82", "U242", "U243", "U244", "U245", "U246")
         }
-    unused = {}
+
+    def path(net, *endpoints):
+        rows = [pins[endpoint] for endpoint in endpoints]
+        assert all(r["Connection"] == "connected" for r in rows), net
+        assert len({r["Net"] for r in rows}) == 1 and rows[0]["Net"].split("/")[-1] == net, net
+
+    cue = {}
     for pad, pin in enumerate(("OUT8N", "OUT8P", "OUT7N", "OUT7P"), 24):
-        row = pins["U33", pad]
-        assert row["Connection"] == "NC" and row["PinName"].split("_")[0] == pin
-        unused[pin] = pad
-    for ref, pad in (("U242", 6), ("U242", 7), ("U243", 8)):
-        assert pins[ref, pad]["Net"] == "/HP_ENABLE"
+        assert pins["U33", pad]["PinName"].split("_")[0] == pin
+        channel, leg = pin[3:]
+        side, ref = {"7": ("L", "U244"), "8": ("R", "U245")}[channel]
+        path(f"CUE_{side}_{leg}", ("U33", pad), (ref, 2 if leg == "N" else 6))
+        cue[pin] = pad
+    path("LINE_REQ", ("U82", 18), ("U246", 1))
+    path("HP_REQ", ("U82", 19), ("U246", 5))
+    path("OUT_PERMIT", ("U246", 2), ("U246", 6))
+    path("LINE_EN", ("U246", 7), *(("U242", n) for n in (6, 7, 14, 15)))
+    path("PHONES_EN", ("U246", 3), ("U243", 8))
     assert (
         "{48'b0,outputs[335:288],flex_playback}"
         in (ROOT / "rtl/top/betty_system.v").read_text()
     )
     assert "{cue,outputs[335:288],flex_playback}" in (ROOT / "rtl/top/betty_system.v").read_text()
-    return {"U33_NC": unused, "live_cue_slots": [14, 15], "physical_cue": False}
+    return {"U33_cue": cue, "live_cue_slots": [14, 15],
+            "separate_schematic_enables": True, "physical_cue_tested": False}
 
 
 def bank(total):

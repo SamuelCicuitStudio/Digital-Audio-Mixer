@@ -121,7 +121,7 @@ class Circuit:
             self.b.wire(t,y,t+side*pitch,y)
             t += side*pitch
             self.vertical(cap,net,t,y,side=side)
-            target = self.parts[cap]["fields"].get("Bypass target") or self.parts[cap]["fields"].get("Reference target")
+            target = self.parts[cap]["fields"].get("Placement pin") or self.parts[cap]["fields"].get("Bypass target") or self.parts[cap]["fields"].get("Reference target")
             if target:
                 self.b.note(t-2,y-1,target)
 
@@ -191,23 +191,35 @@ def supervisor(c):
     io(0,10,-1,"Analog control","AFE_SCK AFE_MOSI AFE_MISO AFE_L_CS_N AFE_R_CS_N AFE_L_FAULT_N AFE_R_FAULT_N")
     io(0,52,-1,"Converter SPI","MCU_CODEC_SCK MCU_CODEC_MOSI MCU_CODEC_MISO MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_DAC0_CS_N MCU_DAC1_CS_N")
     io(0,94,-1,"USB and SAI","USB_DP USB_DM MCU_USB_BCLK MCU_USB_FS MCU_USB_REC0 MCU_USB_REC1 MCU_USB_PLAY0 MCU_USB_PLAY1")
-    io(112,10,1,"Supervisor","MCU_SUP_SCK MCU_SUP_MOSI MCU_SUP_MISO MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_CTRL_READY MCU_HOST_ALIVE MCU_WDI")
-    io(112,56,1,"SDIO and RF","SD_CK SD_CMD SD_D0 SD_D1 SD_D2 SD_D3 RADIO_EN")
-    io(112,98,1,"USB PD, debug and cooling","PD_SCL PD_SDA LEVEL_ADC SWCLK SWDIO MCU_NRST FAN_PWM_N FAN_TACH BAY_NTC")
-    edge = c.unit("U2",26,10,7,124,"Core and peripheral supplies")
-    for i,balls in enumerate([names["VDD"][:5], names["VDD"][5:],names["VDDLDO"],
-                              names["VDDXSPI1"]+names["VDDXSPI2"],
-                              names["VDD50USB"]+names["VDD33USB"],
-                              names["VDDSMPS"]+names["VBAT"]]):
-        y = 15+21*i
-        start,net = edge(balls,1,y)
-        parts = [p for n in balls for p in targets[n]]
-        c.decouple(start,y,net,1,parts,9)
-    c.b.note(64,125,"Ball tags mark proposed bypass sites.")
-    c.b.note(64,129,"Review SMPS straps and return paths.")
-    analog = c.unit("U2",117,150,7,18,"Analog reference")
-    start,net = analog("J6 K5",-1,154)
-    c.decouple(start,154,net,-1,["C551","C553","C554","C555","C552"],9)
+    io(124,10,1,"Supervisor","MCU_SUP_SCK MCU_SUP_MOSI MCU_SUP_MISO MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_CTRL_READY MCU_HOST_ALIVE MCU_WDI")
+    io(124,56,1,"SDIO and RF","SD_CK SD_CMD SD_D0 SD_D1 SD_D2 SD_D3 RADIO_EN")
+    io(124,98,1,"USB PD, debug and cooling","PD_SCL PD_SDA LEVEL_ADC SWCLK SWDIO MCU_NRST FAN_PWM_N FAN_TACH BAY_NTC")
+    # The left column carries VDD and LDO. Each row is at most two
+    # bypass sites. Keep each USB and reference reservoir at its own pin.
+    def supply(edge,balls,y,side=1):
+        from local_power import bank_at_pin
+        start,net = edge(balls,side,y)
+        local = [(p,"U2."+n) for n in balls for p in targets[n]]
+        if local:
+            bank_at_pin(c.b,"U2",start,y,net,local,side)
+        else:
+            c.rail(start,y,net,side)
+
+    left = c.unit("U2",22,10,7,126,"Core and LDO")
+    right = c.unit("U2",69,10,8,126,"USB, XSPI and SMPS")
+    vdd = names["VDD"]+names["VDDLDO"]
+    assert len(vdd)==14
+    for i in range(7):
+        supply(left,vdd[i*2:i*2+2],15+18*i)
+    supply(right,names["VDD50USB"],23)
+    supply(right,names["VDD33USB"],51)
+    supply(right,names["VDDXSPI1"],69)
+    supply(right,names["VDDXSPI2"][:2],87)
+    supply(right,names["VDDXSPI2"][2:],105)
+    supply(right,names["VDDSMPS"]+names["VBAT"],123)
+    analog = c.unit("U2",85,149,8,20,"Analog reference")
+    supply(analog,["J6"],154,-1)
+    supply(analog,["K5"],154)
     regulator = c.unit("U2",-10,150,7,19,"Internal regulator")
     start,net = regulator("L7 K11 F11 E6 D8",1,154)
     assert net == "VCAP"
@@ -218,7 +230,7 @@ def supervisor(c):
         if x!=36:
             c.dot(x,154)
         start=x
-    c.b.note(1,173,"Shared VCAP bank. Confirm the DVDD connection and capacitor count.")
+    c.b.note(1,173,"VCAP / check DVDD and count.")
     grounded = sorted(nets["GND"],key=lambda n:(c.pins["U2"][n][0]!="VSS",natural(n)))
     assert len(grounded)==40
     edge = c.unit("U2",55,184,10,63,"Return and boot")
@@ -226,7 +238,7 @@ def supervisor(c):
         start,net=edge(group,side,187)
         c.rail(start,187,net,side)
     io(0,265,-1,"Update storage","STORE_CS_N STORE_CLK STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3")
-    io(112,265,1,"FPGA maintenance","LOAD_TCK LOAD_TMS LOAD_TDI LOAD_TDO LOAD_OE_N")
+    io(124,265,1,"FPGA maintenance","LOAD_TCK LOAD_TMS LOAD_TDI LOAD_TDO LOAD_OE_N")
     # Use Studio's normally-open button primitives on the same sheet as U2.
     from studio.folio import line, pin, pt
     edge=c.unit("U2",30,265,7,19,"Rear Wi-Fi setup")
@@ -477,11 +489,11 @@ def phones(c):
             c.port(x,y,net,side,17)
     x,net=e("15 14 7 6",-1,43)
     c.port(x,43,net,-1,17)
-    x,net=e(10,1,53)
-    b.wire(x,53,24,53)
-    c.dot(24,53)
-    c.vertical("R217",net,24,53,-1)
-    c.port(24,53,net,1,17)
+    x,net=e(10,-1,55)
+    b.wire(x,55,-24,55)
+    c.dot(-24,55)
+    c.vertical("R217",net,-24,55,1,side=-1)
+    c.port(-24,55,net,-1,17)
     x,net=e("3 17",1,43)
     c.rail(x,43,net,1)
 
@@ -517,24 +529,45 @@ def phones(c):
     b.wire(50,114,31,114)
     b.label(32,114,"HP_RETURN",1)
     c.vertical("R226","HP_RETURN",31,114,run=8)
-    e=c.unit("U243",76,4,7,46,"Phones / supply")
-    for side,n,cap,y in [(-1,2,"C343",8),(-1,"4 11","C344",28)]:
+    e=c.unit("U243",84,49,7,40,"Phones / supply")
+    for side,n,cap,y in [(-1,2,"C343",53),(-1,"4 11","C344",71)]:
         x,net=e(n,side,y)
         c.decouple(x,y,net,side,[cap])
-    x,net=e(8,-1,46)
-    c.port(x,46,net,-1,14)
-    x,net=e(3,1,37)
-    c.rail(x,37,net,1)
-    b.note(36,65,"J103 to HP board")
-    b.note(36,69,"Pin 2 returns via R226.")
-    b.note(36,73,"Verify mute timing with U242.")
+    x,net=e(8,1,57)
+    c.port(x,57,net,1,14)
+    x,net=e(3,1,80)
+    c.rail(x,80,net,1)
+    b.note(10,65,"J103 to HP board")
+    b.note(10,69,"Pin 2 returns via R226.")
+    b.note(10,73,"Cue level is digital. Start muted.")
+    e=c.unit("U246",98,100,8,55,"House and cue / independent requests")
+    x,n=e(8,-1,103)
+    c.decouple(x,103,n,-1,["C718"])
+    for pad,row in ((1,108),(5,135)):
+        x,n=e(pad,1,row)
+        c.port(x,row,n,1,18)
+    x,n=e("2 6",1,114)
+    b.wire(x,114,121,114)
+    c.dot(121,114)
+    c.vertical("R591",n,121,114)
+    c.port(121,114,n,1,14)
+    for pad,row,res in ((7,119,"R589"),(3,136,"R590")):
+        x,n=e(pad,-1,row)
+        b.wire(x,row,79,row)
+        c.dot(79,row)
+        c.vertical(res,n,79,row,side=-1)
+        c.port(79,row,n,-1,14)
+    x,n=e(4,1,150)
+    c.rail(x,150,n,1)
+    b.note(23,151,"LINE_EN = P15 AND OUT_PERMIT")
+    b.note(23,155,"PHONES_EN = P16 AND OUT_PERMIT")
 
 
 def radio(c):
     """MINI variant. Keep the SDIO, enable and unused contacts together."""
     e = c.unit("U3", 0, 4, 9, 112, "Wi-Fi 6 / SDMMC1")
     x,n=e(3,-1,9)
-    c.decouple(x,9,n,-1,["C385","C386"],13)
+    c.decouple(x,9,n,-1,["C385","C386"],10)
     for j,(p,r) in enumerate(((21,0),(22,259),(20,260),(19,261),(24,262),(23,263))):
         y=26+16*j
         x,n=e(p,-1,y)
@@ -593,6 +626,8 @@ def install():
         if dev["reference"] in DRAW:
             source = (BASE/"aux_view.py") if DRAW[dev["reference"]] in (headphone,row_controller) else Path(__file__)
             contents = source.read_bytes()
+            if dev["reference"] in ("U2","U86"):
+                contents += (BASE/"local_power.py").read_bytes()
             if dev["reference"] == "U90":
                 contents += (BASE/"cooling.py").read_bytes()
             return (base or "")+hashlib.sha256(contents).hexdigest()
@@ -696,7 +731,7 @@ def mic_supply(c):
     b.note(-52,54,"Sheet 49 / D13 or qualified D14 to U80. D14 held open.")
     b.note(-52,58,"U80 pins 3 and 5 in series. Midpoint open. XLR 1 to CHASSIS.")
     b.note(-52,62,"Remote open is ON. Check cold start before connecting PD.")
-    bank = c.unit("U82",49,77,11,62,"Channel requests")
+    bank = c.unit("U82",49,77,11,85,"Mic and output requests")
     x,n = bank(24,-1,81)
     c.decouple(x,81,n,-1,["C596"])
     for pin,y in [(22,98),(23,102)]:
@@ -709,11 +744,17 @@ def mic_supply(c):
         y = 81+i*4
         x,n = bank(p,1,y)
         c.port(x,y,n,1,17)
-    for i in range(4):
+    for i in (0,3):
         x,n = bank(17+i,-1,124+4*i)
         b.label(x-1,124+4*i,n,-1)
         b.wire(x,124+4*i,-14+12*i,124+4*i)
         c.vertical("R"+str(292+i),n,-14+12*i,124+4*i,run=16-4*i)
+    for pad,row,ref in ((18,131,"R293"),(19,148,"R294")):
+        x,n=bank(pad,1,row)
+        b.wire(x,row,75,row)
+        c.dot(75,row)
+        c.vertical(ref,n,75,row)
+        c.port(75,row,n,1,14)
     b.note(-48,78,"U82 at 0x20",1.45)
     b.note(-48,84,"Ports start as inputs.")
     b.note(-48,88,"Write zeros before")
@@ -721,9 +762,51 @@ def mic_supply(c):
     b.note(-48,110,"P00-P07 / FLEX 01-08")
     b.note(-48,114,"P10-P13 / FLEX 09-12")
     b.note(-48,118,"P14 reads AC only")
+    b.note(-48,126,"P15 / Main enable")
+    b.note(-48,130,"P16 / cue enable")
     c.dot(-14,124)
     c.vertical("R562","AC_SENSE",-14,124,-1)
 
+
+
+def buck(c):
+    """Split VIN and bypass by physical pad, keep FB compensation together."""
+    b=c.b
+    e=c.unit("U60",0,4,9,96,"Common bus to 5 V")
+    for n,y,parts in ((1,9,["C389","C388"]),(16,31,["C392","C391"])):
+        x,rail=e(n,-1,y)
+        c.decouple(x,y,rail,-1,parts,pitch=10)
+        b.note(x-29,y-1,f"VIN {n} / local pair")
+    x,rail=e(14,-1,53)
+    c.rail(x,53,rail,-1)
+    for i,pin in enumerate((2,3,4,7,15)):
+        e(pin,-1,60+4*i)
+    x,rail=e("6 11 17 18 19 20",-1,83)
+    c.rail(x,83,rail,-1)
+    for n,y,cap in ((8,9,"C390"),(9,30,"C393")):
+        x,rail=e(n,1,y)
+        c.decouple(x,y,rail,1,[cap])
+    x,rail=e(5,1,48)
+    c.rail(x,48,rail,1)
+    x,net=e(10,1,64)
+    c.wire((x,64),(26,64),(40,64))
+    c.dot(26,64)
+    c.vertical("R265",net,26,64,-1)
+    c.vertical("C387",net,40,64,-1)
+    c.vertical("R266",net,40,64)
+    c.dot(40,64)
+    b.label(x+1,64,net,1)
+    x,net=e(12,1,69)
+    b.wire(x,69,26,69)
+    c.vertical("R267",net,26,69)
+    b.label(x+1,69,net,1)
+    x,net=e(13,1,95)
+    b.wire(x,95,40,95)
+    c.dot(40,95)
+    c.vertical("R274",net,40,95,-1)
+    c.port(40,95,net,1,12)
+    b.note(-36,108,"24V_IN varies with source. Check startup before enabling loads.")
+    b.note(-36,112,"Keep the two VIN pairs by pins 1 and 16. Sense 5 V after filtering.")
 
 
 def dc_entry(c):
@@ -738,7 +821,7 @@ def dc_entry(c):
         edge=c.unit(ref,0,y,6,10,"W09 / DC" if y==0 else "USB PD / HOLD")
         x,n=edge(2,-1,y+5)
         if ref=="D14":
-            c.decouple(x,y+5,n,-1,["C689","C690"],pitch=25)
+            c.decouple(x,y+5,n,-1,["C690","C689"],pitch=10)
         else:
             assert n==c.pins["J109"]["1"][1]=="AC_24V"
             c.wire(pins[1],(-25,5),(x,5))
@@ -763,7 +846,8 @@ def dc_entry(c):
     reg(1,-1,110)
     reg(5,1,110)
     x,n=reg(4,1,93)
-    c.decouple(x,93,n,1,["C685","C686","C687","C688"],pitch=14)
+    from local_power import bank_at_pin
+    bank_at_pin(b,"U86",x,93,n,[(r,"") for r in ("C685","C686","C687","C688")])
     x,n=reg(3,-1,114)
     c.rail(x,114,n,-1)
     b.note(-55,129,"AC only / U86 feeds PP5V on sheet 36. Keep U86 off the assembly.")
@@ -808,7 +892,7 @@ def maintenance(c):
     b=c.b
     flash=c.unit("U88",0,4,8,85,"XSPI2 / 64 MiB")
     x,n=flash(8,1,10)
-    c.decouple(x,10,n,1,["C693","C694"],12)
+    c.decouple(x,10,n,1,["C693","C694"],10)
     for num,y,pull in [(1,19,"R568"),(6,25,None),(5,31,None),(2,37,None),
                        (3,57,"R569"),(7,77,"R570")]:
         x,n=flash(num,-1,y)
@@ -842,6 +926,6 @@ def maintenance(c):
     b.note(-41,216,"U4 starts the factory image. U2 loads a verified volatile image.")
 from aux_view import headphone, row_controller
 from cooling import draw as exhaust
-DRAW={"U90":exhaust,"U3":radio,"U88":maintenance,"U86":dc_entry,"U87":mic_cutoff,"U83":row_controller,"U84":row_controller,"U2":supervisor,"U5":policy,"U70":interlock,"U242":phones,"U81":mic_supply}
+DRAW={"U60":buck,"U90":exhaust,"U3":radio,"U88":maintenance,"U86":dc_entry,"U87":mic_cutoff,"U83":row_controller,"U84":row_controller,"U2":supervisor,"U5":policy,"U70":interlock,"U242":phones,"U81":mic_supply}
 DRAW.update({f"U{300+i*10}":headphone for i in range(1,13)})
 DRAW.update({f"U{106+10*i}":mic_feed for i in range(1,13)})

@@ -157,7 +157,7 @@ def audio(b, ic, ti, section, s, channels=12):
             r("10R", out, port, amp)
         c("15n", "IN" + str(i) + "_P", "IN" + str(i) + "_N", amp)
         drive(drv, "OUT" + str(i), f + "DRIVE", f"DAC{(i - 1) // 8}_MID", amplifier, s)
-    # Buffered monitor tap ahead of the independent line mute.
+    # House and engineer have different DAC pairs. Keep the original house references.
     for j, side in enumerate(("L", "R")):
         ref = "U" + str(240 + j)
         section("Headphones", ref)
@@ -170,8 +170,8 @@ def audio(b, ic, ti, section, s, channels=12):
         "MAIN_R",
         "MON_L",
         "MON_R",
-        "HP_ENABLE",
-        "HP_ENABLE",
+        "LINE_EN",
+        "LINE_EN",
         "LINE_FAULT_N",
     )
     r("1K", "LINE_FAULT_N", "3V3", "U242")
@@ -180,7 +180,7 @@ def audio(b, ic, ti, section, s, channels=12):
         "Stereo headphones",
         ti("OPA1622IDRCR", "opa1622", "Package_SON:Texas_DRC0010J"),
         "PA VP GND VM PB NB OB EN OA NA EP",
-        "HP_L_P AVP5 GND AVN5 HP_R_P HP_R_N HP_R HP_ENABLE HP_L HP_L_N AVN5",
+        "HP_L_P AVP5 GND AVN5 HP_R_P HP_R_N HP_R PHONES_EN HP_L HP_L_N AVN5",
         layout={"route_max_mm": 180},
     )
     hp["pins"] = [
@@ -194,22 +194,22 @@ def audio(b, ic, ti, section, s, channels=12):
     ]
     for side in "LR":
         port = "HP_" + side
-        r("10K", "MON_" + side + "_P", port + "_P")
+        r("10K", "LISTEN_" + side + "_P", port + "_P")
         r("10K", port + "_P", "GND")
-        r("10K", "MON_" + side + "_N", port + "_N")
+        r("10K", "LISTEN_" + side + "_N", port + "_N")
         r("10K", port + "_N", port, "U243")
     for v in ("AVP5", "AVN5"):
         c("100n", v, owner="U243")
     r("0R", "HP_RETURN", "GND", "J103")
     b.note(
         "U243",
-        "Unity differential gain. Verify load, DC, mute, level and dissipation.",
+        "Private cue from U244 and U245. Verify DC, load and heat.",
         "OPA1622 pin functions",
         "design",
     )
     b.note(
         "U242",
-        "Main and phones share hardware permission. Review independent output mute.",
+        "U246 gates house and cue separately under OUT_PERMIT.",
         "Control plan",
         "design",
     )
@@ -218,6 +218,32 @@ def audio(b, ic, ti, section, s, channels=12):
     r("0R", "3V3_A", "LEVEL_REF", "J104")
     r("1K", "LEVEL_WIPER", "LEVEL_ADC")
     c("100n", "LEVEL_ADC")
+    return amplifier
+
+
+def cue(b, ic, ti, section, s, amplifier):
+    """Append cue after existing devices so references on all other sheets stay put."""
+    section("Headphones", "U244", "U245", "U246")
+    for ref, side, slot in (("U244", "L", 14), ("U245", "R", 15)):
+        drive(ref, "CUE_" + side, "LISTEN_" + side, "DAC1_MID", amplifier, s)
+        b.note(ref, f"U33 slot {slot} to PHONES {side}. Keep clear of the house pair.",
+               "CS4308P output circuit", "design")
+    ic("U246", "House and cue permits",
+       ti("SN74LVC2G08DCUR", "sn74lvc2g08", "BETTY:DCU0008A"),
+       "1A 1B 2Y GND 2A 2B 1Y VCC",
+       "LINE_REQ OUT_PERMIT PHONES_EN GND HP_REQ OUT_PERMIT LINE_EN 3V3")
+    s.c("100n", "3V3", owner="U246")
+    for net in ("LINE_EN", "PHONES_EN", "OUT_PERMIT"):
+        s.r("10K", net, "GND", "U246")
+    b.note("U246", "Both paths require U43. Clear U82 P15 and P16 before setting directions.",
+           "SN74LVC2G08 table 1", "design")
+    for part in b.passives:
+        owner = part.get("support")
+        rail, ground = part["between"]
+        pins = {"U242": (11, 2), "U243": (2, 4), "U246": (8,)}.get(owner, (8, 4))
+        if owner in ("U240","U241","U242","U243","U244","U245","U246") and (
+                part["value"] == "100n" and ground == "GND" and rail in ("AVP5","AVN5","3V3")):
+            part["fields"]["Placement pin"] = f"{owner}.{pins[int(rail == 'AVN5')]}"
 
 
 def drive(ref, src, dst, mid, amplifier, s):

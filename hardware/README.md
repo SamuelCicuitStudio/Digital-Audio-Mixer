@@ -42,7 +42,7 @@ Open [five before and after comparisons](traceforge-feedback/comparisons.pdf) to
 
 **MAIN has 58 sheets.** Seven overviews organize 51 circuit sheets. Open [Audio L](studio/MAIN/handoff/BETTY-MAIN.pdf#page=2) or [Audio R](studio/MAIN/handoff/BETTY-MAIN.pdf#page=17) and read across a bus to follow one channel. Each row's lookup table identifies the XLR pins, switches, preamp, converters and headphone amplifier. FLEX 07 and 08 still use converter bank 0.
 
-Each channel uses the same two-sheet template. **Flex** combines XLR phantom feed and isolation, contact selection, PGA and veto. **Aux** combines ADC and DAC filters, balanced drive and mono headphone selection. Studio expands the template into individually addressable KiCad children so the netlist, PCB paths, references, component fields and BOM remain unique. The [bypass schedule](source/bypass.csv) keeps 139 local capacitors associated with specific IC pins.
+Each channel uses the same two-sheet template. **Flex** combines XLR phantom feed and isolation, contact selection, PGA and veto. **Aux** combines ADC and DAC filters, balanced drive and mono headphone selection. Studio expands the template into individually addressable KiCad children so the netlist, PCB paths, references, component fields and BOM remain unique. The [bypass schedule](source/bypass.csv) keeps 236 local capacitors associated with specific IC pins.
 
 The [DC overview](studio/MAIN/handoff/BETTY-MAIN.pdf#page=48) leads to input and primary conversion, all six local regulators, P48 generation and cutoff, and cooling. The [input page](studio/MAIN/handoff/BETTY-MAIN.pdf#page=49) groups J109 with D13, D14, U86, U60 and U61. D14 and U86 remain on hold.
 
@@ -50,7 +50,7 @@ The [DC overview](studio/MAIN/handoff/BETTY-MAIN.pdf#page=48) leads to input and
 
 The [full PD requirement](../docs/FEATURES.md#full-single-mixer-operation-on-usb-c-pd) uses the same converter as AC. Check [U5 and J108](studio/MAIN/handoff/BETTY-MAIN.pdf#page=36) → PD_SINK → [D14](studio/MAIN/handoff/BETTY-MAIN.pdf#page=49) → 24V_IN → [U80, U81, U87](studio/MAIN/handoff/BETTY-MAIN.pdf#page=51). W09 reaches the same bus through J109 and D13. The name 24V_IN does not guarantee 24 V on PD. Verify minimum voltage after cable and diode losses. W08, D14 and the output interlocks remain under review. Keep the prototype unpowered.
 
-Follow J101.40 and J101.39 on [Flex01](studio/MAIN/handoff/BETTY-MAIN.pdf#page=4). U117 switches the local feed through R299 and R301. C598 and C599 isolate the XLR side from U110.1 and U110.12. [Aux01](studio/MAIN/handoff/BETTY-MAIN.pdf#page=5) shows how K1 transfers the TRS pair. [Page 51](studio/MAIN/handoff/BETTY-MAIN.pdf#page=51) shows conversion, requests and common P48 cutoff. Read the [protection limits](../docs/research/POWER.md#microphone-supply-in-main) before reviewing switch sequences.
+Follow J101.40 and J101.39 on [Flex01](studio/MAIN/handoff/BETTY-MAIN.pdf#page=4). U117 switches the local feed through R299 and R301. C598 and C599 isolate the XLR side from U110.1 and U110.12. [Aux01](studio/MAIN/handoff/BETTY-MAIN.pdf#page=5) shows the [solid-state TRS selector](MAIN-POWER-REVIEW.md#solid-state-flex-switching) U313 and the two U312 drivers. [Page 51](studio/MAIN/handoff/BETTY-MAIN.pdf#page=51) shows conversion, requests and common P48 cutoff. Read the [protection limits](../docs/research/POWER.md#microphone-supply-in-main) before reviewing switch sequences.
 
 ### STM32 and supply review
 
@@ -99,9 +99,9 @@ Open the [short reading copy](studio/MAIN/review/channel-reference.pdf) to revie
 
 1. On TOP, J1 pins 2 and 3 reach J8 pins 1 and 2. Follow W01 to J101.40 and J101.39.
 2. U110 selects the XLR or TRS pair. U111 selects input or output. U112 gates the four requests under hardware inhibit. U113 controls gain and supplies those requests.
-3. U114 filters the two input legs for U30 pins 40 and 39. Follow ADC_SD0 to U1. The return path crosses DAC_SD0 into U32. U115 drives the balanced return through U111 and U110.
-4. Each subsequent channel adds 10 to U110 through U115. FLEX 07 and 08 still use converter pair 0. FLEX 09 starts converter pair 1. Slots 5 and 6 of U33 feed the stereo monitor and MAIN outputs.
-5. Follow U240 and U241 into U242 for MAIN and U243 for phones. The knob goes through J104 to the STM32 ADC. Its effect on listening level depends on firmware.
+3. U114 filters the two input legs for U30 pins 40 and 39. Follow ADC_SD0 to U1. The return path crosses DAC_SD0 into U32. U115 drives the balanced return through U111 and U110. For TRS, U313 connects the two balanced legs or the two separate U312 headphone outputs to the jack. Follow U310 and U311 for the control logic.
+4. Each subsequent channel adds 10 to U110 through U115. FLEX 07 and 08 still use converter pair 0. FLEX 09 starts converter pair 1. U33 channels 5 and 6 feed the balanced MAIN outputs.
+5. Follow U240 and U241 into U242 for MAIN. Follow U33 channels 7 and 8 through U244/U245 to U243 and J103 for PHONES. [Check U246 and the separate output requests](MAIN-POWER-REVIEW.md#house-and-private-listening). The knob goes through J104 to the STM32 ADC. Its effect on listening level depends on firmware.
 
 ## Review the source files
 

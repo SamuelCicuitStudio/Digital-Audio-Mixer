@@ -345,10 +345,22 @@ def main(b):
         ("U20", 124, 30, 0), ("U21", 46, 31, 90), ("U22", 14, 31, 90),
         ("U30", 48, 51, 0), ("U32", 35, 51, 0), ("U31", 82, 53, 0),
         ("U33", 70, 53, 0), ("U40", 66, 14, 0), ("U242", 110, 86, 0),
-        ("U240", 99, 86, 0), ("U241", 120, 86, 0),
+        ("U240", 99, 85, 0), ("U241", 120, 85, 0),
         ("J201", 61.5, 6, 90), ("J202", 104, 6, 90), ("J203", 104, 14, 90)
     ):
         b.place(ref,x,y,angle,locked=False)
+    # Keep private cue on the jack side, opposite the house output stage.
+    # Movable study only. The rear footprints mirror their pad Y coordinates.
+    for ref,x,y in (("U243",106,77.6),("U244",98,83.5),("U245",114,83.5),("U246",106,86)):
+        b.place(ref,x,y,rear=True,locked=False)
+    for n,x,y,a in (
+        (325,101.5,80.55,90),(326,96.5,89.45,-90),(333,122.5,80.55,90),(334,117.5,89.45,-90),
+        (341,114.25,85.675,0),(342,105.75,85.675,180),
+        (343,102.5,78.5,180),(344,102.5,76.7,180),
+        (702,100.5,87.95,-90),(703,95.5,79.05,90),
+        (710,116.5,87.95,-90),(711,111.5,79.05,90),(718,110.1,86.75,0)
+    ):
+        b.place(f"C{n}",x,y,a,rear=n>=343,locked=False)
     # Two rows of preamplifiers. The underside study needs a separate service
     # and solder-height check. No layout or copper is inferred from this pitch.
     for i in range(12):

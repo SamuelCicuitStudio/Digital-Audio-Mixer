@@ -8,18 +8,18 @@ Open a board from its KiCad project, then use **View → 3D Viewer**. Keep the s
 
 | PCB | Electrical parts with models | Mechanical holes | Inspection focus |
 | --- | ---: | ---: | --- |
-| MAIN | 103 of 1,520 | 4 | SW1 plunger, rear flanges, service area, radio socket, underside power components |
+| MAIN | 120 of 1,567 | 4 | SW1 plunger, rear flanges, service area, radio socket, underside power components |
 | TOP | 8 of 8 | 0 | Six combination jacks, left main output and FFC on the front |
 | BOT | 8 of 8 | 0 | Opposing jack row and FFC on the back |
 | HP | 2 of 2 | 0 | Horizontal jack on the back, PH cable on the front |
 | USB | 4 of 4 | 2 | USB-C opening, underside shaft, cables and stud clearances |
 | NET | 2 of 2 | 0 | Panel connector, locator posts and nine-contact harness |
 
-The 127 placements use 39 distinct STEP files. Six mounting holes are empty laminate features. The remaining 1,417 MAIN references have no board location. Their register distinguishes parts awaiting footprints from parts awaiting placement. External leads, plugs, nuts and fasteners are outside these component models.
+The 144 placements use 41 distinct STEP files. Six mounting holes are empty laminate features. The remaining 1,447 MAIN references have no board location. The register lists the assigned patterns, including the unqualified power studies. External leads, plugs, nuts and fasteners are outside these component models.
 
 ## Findings from the saved boards
 
-The [interactive board review](../models.html) includes eight KiCad renders, an underside map for U2 and a searchable register. All 127 instances resolved to visible STEP models. They comprise 18 transformed vendor parts, 91 KiCad package models and 18 simplified envelopes. The geometric check covered 2,289 numbered lands, including duplicated pad numbers. It found no component pair on an individual PCB with more than 0.001 mm³ of intersecting material. This result only covers the solids currently placed.
+The [interactive board review](../models.html) includes eight KiCad renders, an underside map for U2 and a searchable register. All 144 instances resolved to visible STEP models. They comprise 18 transformed vendor parts, 108 KiCad package models and 18 simplified envelopes. The geometric check covered 2,350 numbered lands, including duplicated pad numbers. It found no component pair on an individual PCB with more than 0.001 mm³ of intersecting material. This result only covers the solids currently placed.
 
 **Keep J7 on TOP and BOT open for fit review.** At the inspection plane the NC3MAH STEP terminal at pin 3 spans 1.6 mm. The [Neutrik drill drawing](../../../mechanical/vendor/NC3MAH.pdf) calls for 1.2 mm on the centre contact, as does the KiCad pattern. The other two XLR signal contacts use 1.6 mm holes. Both boards retain the recommended drill. Check the actual tail profile, insertion compliance, finished hole tolerance and supplier revision before fabrication. The model is registered to the panel and other contacts. Moving the connector cannot resolve a diameter discrepancy.
 
@@ -31,7 +31,7 @@ Under U2, all 30 supply pads point towards their proposed balls. The projected d
 ## How to read the evidence
 
 * **Neutrik** uses the five original STEP files under `mechanical/vendor`. The project copies contain their solids, rigidly transformed into each footprint frame. The flange or jack axis uses the enclosure datum. KiCad applies the instance rotation and board side once. Drafting curves outside the solids are omitted. Check the [panel datums](../../../mechanical/board-connectors.csv).
-* **KiCad** uses unmodified KiCad 10 STEP files. Retain the original headers, authorship and license notices in each file. The generic 484-ball model matches the 23 mm square, 22 × 22 grid at 1 mm pitch of the FPGA footprint. These package representations do not establish exact order-code heights.
+* **KiCad** uses unmodified KiCad 10 STEP files. Retain the original headers, authorship and license notices in each file. The generic 484-ball model matches the 23 mm square, 22 × 22 grid at 1 mm pitch of the FPGA footprint. U243 uses a 3 × 3 mm VSON package with a 1.65 × 2.4 mm exposed pad. U246 uses the VSSOP package on the project’s TI DCU0008A lands. These package representations do not establish exact order-code heights.
 * **Envelope** marks a simplified model built from package dimensions and pad coordinates. These models show terminal positions, major dimensions and mating direction. They omit details such as molded keys, latches, internal structure and exact manufacturing tolerances. Replace with supplier CAD before relying on these surfaces for interference, panel cutouts or enclosure release.
 
 | Simplified models | Reference for final verification |
@@ -48,7 +48,7 @@ Under U2, all 30 supply pads point towards their proposed balls. The projected d
 
 The last placement export carries four footprint-relative extents in millimetres. The left, right, top and bottom values already include the side and rotation. The [case viewer](../../../mechanical/board-fit.html) places those envelopes on MAIN using the board origin and face. It shows connector mating volumes separately. The [native renders](../models.html) show more detail on each PCB.
 
-The [model checker](../../check_models.py) opens each native PCB, matches the reference, face, STEP path and digest, then imports the solids. It compares numbered pads to nearby model sections at 0.04 mm above the seating plane for SMT (0.01 mm for the thin 0603 and RGZ contacts) and 0.75 mm below it for through-hole contacts. The offset column compares the pad centre to the nearest section bounding-box centre. SMT feet may legitimately be shorter than their lands. Contact numbers, plating, annular rings and solder coverage require independent review. Potential overlaps of component bounding boxes on the same PCB trigger solid intersections, including opposite faces. The checker does not test the enclosure, inserted plugs, board-to-board collisions or assembly tolerances.
+The [model checker](../../check_models.py) opens each native PCB, matches the reference, face, STEP path and digest, then imports the solids. It compares numbered pads to nearby model sections at 0.04 mm above the seating plane for SMT (0.01 mm for the thin 0603, RGZ and DRC contacts) and 0.75 mm below it for through-hole contacts. The offset column compares the pad centre to the nearest section bounding-box centre. SMT feet may legitimately be shorter than their lands. Contact numbers, plating, annular rings and solder coverage require independent review. Potential overlaps of component bounding boxes on the same PCB trigger solid intersections, including opposite faces. The checker does not test the enclosure, inserted plugs, board-to-board collisions or assembly tolerances.
 
 The [STM32 table](stm32.csv) measures straight-line XY distance from pad 1 to a proposed U2 ball. The 27 bypass assignments come from the [bypass schedule](../../source/bypass.csv). Three additional VCAP references use representative balls on the shared rail. All 30 capacitors sit on B.Cu and are movable. Distance excludes via depth and copper path. Review fan-out, return paths and the device supply configuration before routing.
 

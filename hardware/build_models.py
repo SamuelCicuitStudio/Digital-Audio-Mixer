@@ -175,6 +175,11 @@ def generate(folder,boards):
                 else:
                     if name=="Xilinx_FBG484":
                         name="BGA-484_23.0x23.0mm_Layout22x22_P1.0mm"
+                    if name=="DCU0008A":
+                        lib,name="Package_SO","VSSOP-8_2.3x2mm_P0.5mm"
+                    if name=="Texas_DRC0010J":
+                        # Stock package analogue, 3 mm VSON, 0.5 pitch and 1.65 x 2.4 EP.
+                        name="VSON-10-1EP_3x3mm_P0.5mm_EP1.65x2.4mm"
                     path=KICAD/(lib+".3dshapes")/(name+".step")
                     dest=folder/path.name
                     assert len(dest.name)<92 and path.is_file(),path

@@ -19,7 +19,7 @@ The [C1 FPGA pin diagnostic](../../fpga/README.md#c1-package-review) routes 95 f
 ## Confirmed scope
 
 - Each input has independent EQ and dynamics. Group edits belong to the controller. Each simulated strip has eight bell bands plus two cut filters.
-- Twelve FLEX sockets and fixed MAIN L/R on every unit. The [live profile](../../fpga/docs/LIVE-C1.md) adds private cue to Main listening. PHONES needs the U33 circuit change. The band uses wired AUX sends. One Wi-Fi antenna serves control, metering and maintenance.
+- Twelve FLEX sockets and fixed MAIN L/R on every unit. The [live profile](../../fpga/docs/LIVE-C1.md) adds private cue to Main listening. MAIN now connects U33 OUT7/8 to PHONES. The output requests, level ramp and hardware tests are pending. The band uses wired AUX sends. One Wi-Fi antenna serves control, metering and maintenance.
 - [USB-C](../decisions/ADR-004.md) uses USB 2.0 High-Speed for local audio and service. The proposed charging output remains. In a group with an active PC session, [only the box serving NETWORK offers local USB audio](../architecture/LINKED-MIXERS.md#when-both-cables-are-connected).
 - [NETWORK](../decisions/ADR-010.md) combines Gigabit computer audio, control, configuration and discovery. The planned BETTY Virtual Soundcard represents one to six units. The two rear LINK connectors carry intermodule sound and timing. Any unit can be master.
 - FPGA audio and platform-independent control. Design for 24-bit sound at 96 kHz and ≤250 µs on the local analog path. These performance targets have not been measured.

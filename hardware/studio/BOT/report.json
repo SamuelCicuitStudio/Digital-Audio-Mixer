@@ -3,6 +3,15 @@
   "components": 8,
   "terminals": 87,
   "nativeConnectivity": "pass",
+  "routeReview": {
+    "measuredLinks": 0,
+    "bypassChecked": 0,
+    "hiddenPairs": 0,
+    "bypassWithWire": 0,
+    "extraWireMm": 0,
+    "issues": 0,
+    "actions": []
+  },
   "signalMap": {
     "file": "interfaces.svg",
     "maps": 1,
@@ -259,6 +268,11 @@
       "labelLinks": [],
       "partialLinks": {},
       "buses": [],
+      "reading": {
+        "paths": [],
+        "bypass": [],
+        "findings": []
+      },
       "metrics": {
         "wires": 72,
         "buses": 0,
@@ -385,6 +399,11 @@
       "labelLinks": [],
       "partialLinks": {},
       "buses": [],
+      "reading": {
+        "paths": [],
+        "bypass": [],
+        "findings": []
+      },
       "metrics": {
         "wires": 232,
         "buses": 0,
@@ -496,6 +515,11 @@
       "labelLinks": [],
       "partialLinks": {},
       "buses": [],
+      "reading": {
+        "paths": [],
+        "bypass": [],
+        "findings": []
+      },
       "metrics": {
         "wires": 63,
         "buses": 0,
@@ -2024,6 +2048,16 @@
         }
       }
     ],
+    "paths": {
+      "measuredLinks": 0,
+      "bypassChecked": 0,
+      "hiddenPairs": 0,
+      "bypassWithWire": 0,
+      "extraWireMm": 0,
+      "issues": 0,
+      "actions": []
+    },
+    "hiddenRatingCount": 0,
     "paperLimit": "A4",
     "wholePageView": {
       "viewportPx": [
@@ -2221,6 +2255,16 @@
               }
             }
           ],
+          "paths": {
+            "measuredLinks": 0,
+            "bypassChecked": 0,
+            "hiddenPairs": 0,
+            "bypassWithWire": 0,
+            "extraWireMm": 0,
+            "issues": 0,
+            "actions": []
+          },
+          "hiddenRatingCount": 0,
           "paperLimit": "A4",
           "wholePageView": {
             "viewportPx": [
@@ -2281,6 +2325,9 @@
         },
         "costs": {
           "printedOverlaps": 0,
+          "hiddenRatings": 0,
+          "readingPaths": 0,
+          "detours": 0.0,
           "screenFit": 5.4,
           "detachedSupport": 0,
           "splitInputFilters": 0,
@@ -4442,7 +4489,7 @@
       "netlist": 1,
       "svg": 1
     },
-    "seconds": 1.0851,
+    "seconds": 1.2676,
     "fallbacks": []
   },
   "drawingSHA256": {

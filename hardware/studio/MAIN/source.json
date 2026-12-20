@@ -96,13 +96,13 @@
     {
       "kind": "design",
       "ref": "U243",
-      "text": "Unity differential gain. Verify load, DC, mute, level and dissipation.",
+      "text": "Private cue from U244 and U245. Verify DC, load and heat.",
       "source": "OPA1622 pin functions"
     },
     {
       "kind": "design",
       "ref": "U242",
-      "text": "Main and phones share hardware permission. Review independent output mute.",
+      "text": "U246 gates house and cue separately under OUT_PERMIT.",
       "source": "Control plan"
     },
     {
@@ -383,8 +383,8 @@
     },
     {
       "kind": "design",
-      "ref": "K1",
-      "text": "A1 positive. Select muted, wait for contacts and confirm the load before ARM.",
+      "ref": "U313",
+      "text": "Pin 4 and pad 21 to VN. Keep pump loops local. Check off-state transients at TRS.",
       "source": "AUX control plan"
     },
     {
@@ -407,8 +407,8 @@
     },
     {
       "kind": "design",
-      "ref": "K2",
-      "text": "A1 positive. Select muted, wait for contacts and confirm the load before ARM.",
+      "ref": "U323",
+      "text": "Pin 4 and pad 21 to VN. Keep pump loops local. Check off-state transients at TRS.",
       "source": "AUX control plan"
     },
     {
@@ -431,8 +431,8 @@
     },
     {
       "kind": "design",
-      "ref": "K3",
-      "text": "A1 positive. Select muted, wait for contacts and confirm the load before ARM.",
+      "ref": "U333",
+      "text": "Pin 4 and pad 21 to VN. Keep pump loops local. Check off-state transients at TRS.",
       "source": "AUX control plan"
     },
     {
@@ -455,8 +455,8 @@
     },
     {
       "kind": "design",
-      "ref": "K4",
-      "text": "A1 positive. Select muted, wait for contacts and confirm the load before ARM.",
+      "ref": "U343",
+      "text": "Pin 4 and pad 21 to VN. Keep pump loops local. Check off-state transients at TRS.",
       "source": "AUX control plan"
     },
     {
@@ -479,8 +479,8 @@
     },
     {
       "kind": "design",
-      "ref": "K5",
-      "text": "A1 positive. Select muted, wait for contacts and confirm the load before ARM.",
+      "ref": "U353",
+      "text": "Pin 4 and pad 21 to VN. Keep pump loops local. Check off-state transients at TRS.",
       "source": "AUX control plan"
     },
     {
@@ -503,8 +503,8 @@
     },
     {
       "kind": "design",
-      "ref": "K6",
-      "text": "A1 positive. Select muted, wait for contacts and confirm the load before ARM.",
+      "ref": "U363",
+      "text": "Pin 4 and pad 21 to VN. Keep pump loops local. Check off-state transients at TRS.",
       "source": "AUX control plan"
     },
     {
@@ -527,8 +527,8 @@
     },
     {
       "kind": "design",
-      "ref": "K7",
-      "text": "A1 positive. Select muted, wait for contacts and confirm the load before ARM.",
+      "ref": "U373",
+      "text": "Pin 4 and pad 21 to VN. Keep pump loops local. Check off-state transients at TRS.",
       "source": "AUX control plan"
     },
     {
@@ -551,8 +551,8 @@
     },
     {
       "kind": "design",
-      "ref": "K8",
-      "text": "A1 positive. Select muted, wait for contacts and confirm the load before ARM.",
+      "ref": "U383",
+      "text": "Pin 4 and pad 21 to VN. Keep pump loops local. Check off-state transients at TRS.",
       "source": "AUX control plan"
     },
     {
@@ -575,8 +575,8 @@
     },
     {
       "kind": "design",
-      "ref": "K9",
-      "text": "A1 positive. Select muted, wait for contacts and confirm the load before ARM.",
+      "ref": "U393",
+      "text": "Pin 4 and pad 21 to VN. Keep pump loops local. Check off-state transients at TRS.",
       "source": "AUX control plan"
     },
     {
@@ -599,8 +599,8 @@
     },
     {
       "kind": "design",
-      "ref": "K10",
-      "text": "A1 positive. Select muted, wait for contacts and confirm the load before ARM.",
+      "ref": "U403",
+      "text": "Pin 4 and pad 21 to VN. Keep pump loops local. Check off-state transients at TRS.",
       "source": "AUX control plan"
     },
     {
@@ -623,8 +623,8 @@
     },
     {
       "kind": "design",
-      "ref": "K11",
-      "text": "A1 positive. Select muted, wait for contacts and confirm the load before ARM.",
+      "ref": "U413",
+      "text": "Pin 4 and pad 21 to VN. Keep pump loops local. Check off-state transients at TRS.",
       "source": "AUX control plan"
     },
     {
@@ -647,8 +647,8 @@
     },
     {
       "kind": "design",
-      "ref": "K12",
-      "text": "A1 positive. Select muted, wait for contacts and confirm the load before ARM.",
+      "ref": "U423",
+      "text": "Pin 4 and pad 21 to VN. Keep pump loops local. Check off-state transients at TRS.",
       "source": "AUX control plan"
     },
     {
@@ -728,6 +728,24 @@
       "ref": "U61",
       "text": "C700 and C701 at VIN. Check both audio rails under asymmetric loading.",
       "source": "Noise review"
+    },
+    {
+      "kind": "design",
+      "ref": "U244",
+      "text": "U33 slot 14 to PHONES L. Keep clear of the house pair.",
+      "source": "CS4308P output circuit"
+    },
+    {
+      "kind": "design",
+      "ref": "U245",
+      "text": "U33 slot 15 to PHONES R. Keep clear of the house pair.",
+      "source": "CS4308P output circuit"
+    },
+    {
+      "kind": "design",
+      "ref": "U246",
+      "text": "Both paths require U43. Clear U82 P15 and P16 before setting directions.",
+      "source": "SN74LVC2G08 table 1"
     },
     {
       "ref": "U110",
@@ -1257,7 +1275,7 @@
     {
       "ref": "U33",
       "kind": "design",
-      "text": "Four lines plus monitor L/R."
+      "text": "OUT5/6 house. OUT7/8 cue."
     },
     {
       "ref": "U41",
@@ -1307,12 +1325,12 @@
     {
       "ref": "U240",
       "kind": "design",
-      "text": "Left monitor before line mute."
+      "text": "Main L from U33 OUT5."
     },
     {
       "ref": "U241",
       "kind": "design",
-      "text": "Right monitor before line mute."
+      "text": "Main R from U33 OUT6."
     },
     {
       "ref": "J201",
@@ -1919,12 +1937,39 @@
     },
     {
       "id": "Codec1",
-      "title": "Bank 1 / FLEX 09-12 and monitor",
+      "title": "Bank 1 / FLEX 09-12, Main and cue",
       "blocks": [
         "U31",
         "U33"
       ],
       "ordered": true
+    },
+    {
+      "id": "Headphones_1",
+      "title": "DAC1 / Main and private cue reconstruction",
+      "blocks": [
+        "U240",
+        "U241",
+        "U244",
+        "U245"
+      ],
+      "ordered": true,
+      "channelBanks": [
+        {
+          "title": "House to U242",
+          "blocks": [
+            "U240",
+            "U241"
+          ]
+        },
+        {
+          "title": "Cue to U243",
+          "blocks": [
+            "U244",
+            "U245"
+          ]
+        }
+      ]
     },
     {
       "id": "PortPower_Detail",
@@ -1991,16 +2036,8 @@
       "ordered": true
     },
     {
-      "id": "Headphones_1",
-      "title": "Monitor / L and R buffers",
-      "blocks": [
-        "U240",
-        "U241"
-      ]
-    },
-    {
       "id": "Headphones_2",
-      "title": "Output / mute and phones",
+      "title": "Output / house mute and private phones",
       "blocks": [
         "U242"
       ]
@@ -2255,6 +2292,8 @@
         "U240",
         "U241",
         "U242",
+        "U244",
+        "U245",
         "U31",
         "U33",
         "U176",
@@ -15880,26 +15919,26 @@
               {
                 "number": "24",
                 "name": "OUT8N",
-                "type": "passive",
-                "nc": true
+                "net": "CUE_R_N",
+                "type": "passive"
               },
               {
                 "number": "25",
                 "name": "OUT8P",
-                "type": "passive",
-                "nc": true
+                "net": "CUE_R_P",
+                "type": "passive"
               },
               {
                 "number": "26",
                 "name": "OUT7N",
-                "type": "passive",
-                "nc": true
+                "net": "CUE_L_N",
+                "type": "passive"
               },
               {
                 "number": "27",
                 "name": "OUT7P",
-                "type": "passive",
-                "nc": true
+                "net": "CUE_L_P",
+                "type": "passive"
               },
               {
                 "number": "28",
@@ -16267,6 +16306,10 @@
           "CODEC_MOSI",
           "CODEC_RST_N",
           "CODEC_SCK",
+          "CUE_L_N",
+          "CUE_L_P",
+          "CUE_R_N",
+          "CUE_R_P",
           "DAC1_CS_N",
           "DAC1_LDOA",
           "DAC1_LDOD",
@@ -16382,7 +16425,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U240.8"
             }
           },
           {
@@ -16401,7 +16445,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U240.4"
             }
           },
           {
@@ -16748,7 +16793,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U241.8"
             }
           },
           {
@@ -16767,7 +16813,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U241.4"
             }
           },
           {
@@ -17022,7 +17069,7 @@
     },
     {
       "id": "U242",
-      "title": "Output / mute and phones",
+      "title": "Output / house mute and private phones",
       "renderer": "circuit",
       "model": {
         "devices": [
@@ -17073,7 +17120,7 @@
               {
                 "number": "6",
                 "name": "SEL4",
-                "net": "HP_ENABLE",
+                "net": "LINE_EN",
                 "type": "passive",
                 "side": "Right",
                 "order": 9
@@ -17081,7 +17128,7 @@
               {
                 "number": "7",
                 "name": "SEL3",
-                "net": "HP_ENABLE",
+                "net": "LINE_EN",
                 "type": "passive",
                 "side": "Right",
                 "order": 8
@@ -17137,7 +17184,7 @@
               {
                 "number": "14",
                 "name": "SEL2",
-                "net": "HP_ENABLE",
+                "net": "LINE_EN",
                 "type": "passive",
                 "side": "Right",
                 "order": 7
@@ -17145,7 +17192,7 @@
               {
                 "number": "15",
                 "name": "SEL1",
-                "net": "HP_ENABLE",
+                "net": "LINE_EN",
                 "type": "passive",
                 "side": "Right",
                 "order": 6
@@ -17227,7 +17274,7 @@
               {
                 "number": "8",
                 "name": "EN",
-                "net": "HP_ENABLE",
+                "net": "PHONES_EN",
                 "type": "passive"
               },
               {
@@ -17256,6 +17303,66 @@
               "Manufacturer": "Texas Instruments",
               "MPN": "OPA1622IDRCR",
               "Datasheet": "https://www.ti.com/lit/ds/symlink/opa1622.pdf"
+            }
+          },
+          {
+            "reference": "U246",
+            "part": "SN74LVC2G08DCUR",
+            "pins": [
+              {
+                "number": "1",
+                "name": "1A",
+                "net": "LINE_REQ",
+                "type": "passive"
+              },
+              {
+                "number": "2",
+                "name": "1B",
+                "net": "OUT_PERMIT",
+                "type": "passive"
+              },
+              {
+                "number": "3",
+                "name": "2Y",
+                "net": "PHONES_EN",
+                "type": "passive"
+              },
+              {
+                "number": "4",
+                "name": "GND",
+                "net": "GND",
+                "type": "passive"
+              },
+              {
+                "number": "5",
+                "name": "2A",
+                "net": "HP_REQ",
+                "type": "passive"
+              },
+              {
+                "number": "6",
+                "name": "2B",
+                "net": "OUT_PERMIT",
+                "type": "passive"
+              },
+              {
+                "number": "7",
+                "name": "1Y",
+                "net": "LINE_EN",
+                "type": "passive"
+              },
+              {
+                "number": "8",
+                "name": "VCC",
+                "net": "3V3",
+                "type": "passive"
+              }
+            ],
+            "footprint": "BETTY:DCU0008A",
+            "ic_fields": {
+              "Manufacturer": "Texas Instruments",
+              "MPN": "SN74LVC2G08DCUR",
+              "Datasheet": "https://www.ti.com/lit/ds/symlink/sn74lvc2g08.pdf"
             }
           },
           {
@@ -17308,7 +17415,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U242.11"
             }
           },
           {
@@ -17327,7 +17435,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U242.2"
             }
           },
           {
@@ -17365,7 +17474,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U243.2"
             }
           },
           {
@@ -17384,7 +17494,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U243.4"
             }
           },
           {
@@ -17426,6 +17537,83 @@
             }
           },
           {
+            "ref": "C718",
+            "kind": "C",
+            "value": "100n",
+            "between": [
+              "3V3",
+              "GND"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "CC0603KRX7R9BB104",
+              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+              "Package": "0603",
+              "Tolerance": "10%",
+              "Dielectric": "X7R",
+              "Voltage": "50V",
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U246.8"
+            }
+          },
+          {
+            "ref": "R589",
+            "kind": "R",
+            "value": "10K",
+            "between": [
+              "LINE_EN",
+              "GND"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "RC0603FR-0710KL",
+              "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-0710KL",
+              "Package": "0603",
+              "Tolerance": "1%",
+              "Power": "0.1W",
+              "Voltage": "75V",
+              "Footprint": "Resistor_SMD:R_0603_1608Metric"
+            }
+          },
+          {
+            "ref": "R590",
+            "kind": "R",
+            "value": "10K",
+            "between": [
+              "PHONES_EN",
+              "GND"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "RC0603FR-0710KL",
+              "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-0710KL",
+              "Package": "0603",
+              "Tolerance": "1%",
+              "Power": "0.1W",
+              "Voltage": "75V",
+              "Footprint": "Resistor_SMD:R_0603_1608Metric"
+            }
+          },
+          {
+            "ref": "R591",
+            "kind": "R",
+            "value": "10K",
+            "between": [
+              "OUT_PERMIT",
+              "GND"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "RC0603FR-0710KL",
+              "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-0710KL",
+              "Package": "0603",
+              "Tolerance": "1%",
+              "Power": "0.1W",
+              "Voltage": "75V",
+              "Footprint": "Resistor_SMD:R_0603_1608Metric"
+            }
+          },
+          {
             "ref": "R226",
             "kind": "R",
             "value": "0R",
@@ -17451,7 +17639,7 @@
             "kind": "R",
             "value": "10K",
             "between": [
-              "MON_L_P",
+              "LISTEN_L_P",
               "HP_L_P"
             ],
             "fields": {
@@ -17489,7 +17677,7 @@
             "kind": "R",
             "value": "10K",
             "between": [
-              "MON_L_N",
+              "LISTEN_L_N",
               "HP_L_N"
             ],
             "fields": {
@@ -17508,7 +17696,7 @@
             "kind": "R",
             "value": "10K",
             "between": [
-              "MON_R_P",
+              "LISTEN_R_P",
               "HP_R_P"
             ],
             "fields": {
@@ -17546,7 +17734,7 @@
             "kind": "R",
             "value": "10K",
             "between": [
-              "MON_R_N",
+              "LISTEN_R_N",
               "HP_R_N"
             ],
             "fields": {
@@ -17571,15 +17759,21 @@
           "GND"
         ],
         "signal_nets": [
-          "HP_ENABLE",
           "HP_L",
           "HP_L_N",
           "HP_L_P",
           "HP_R",
+          "HP_REQ",
           "HP_RETURN",
           "HP_R_N",
           "HP_R_P",
+          "LINE_EN",
           "LINE_FAULT_N",
+          "LINE_REQ",
+          "LISTEN_L_N",
+          "LISTEN_L_P",
+          "LISTEN_R_N",
+          "LISTEN_R_P",
           "MAIN_L_N",
           "MAIN_L_P",
           "MAIN_R_N",
@@ -17587,7 +17781,9 @@
           "MON_L_N",
           "MON_L_P",
           "MON_R_N",
-          "MON_R_P"
+          "MON_R_P",
+          "OUT_PERMIT",
+          "PHONES_EN"
         ]
       }
     },
@@ -19945,7 +20141,7 @@
               {
                 "number": "6",
                 "name": "A4",
-                "net": "HP_ENABLE",
+                "net": "OUT_PERMIT",
                 "type": "passive"
               },
               {
@@ -20070,8 +20266,8 @@
           "AUDIO_PERMIT",
           "CLOCK_LOCK",
           "FRAME_3V3",
-          "HP_ENABLE",
           "LOCK_3V3",
+          "OUT_PERMIT",
           "USB_FS"
         ]
       }
@@ -20327,6 +20523,7 @@
                 "type": "passive"
               }
             ],
+            "footprint": "BETTY:REF0038A",
             "ic_fields": {
               "Manufacturer": "Texas Instruments",
               "MPN": "TPS25751DREFR",
@@ -20900,6 +21097,7 @@
                 "type": "passive"
               }
             ],
+            "footprint": "BETTY:RDL0020A",
             "ic_fields": {
               "Manufacturer": "Texas Instruments",
               "MPN": "TPSM63606RDLR",
@@ -21393,6 +21591,7 @@
                 "type": "passive"
               }
             ],
+            "footprint": "BETTY:RDM0023A",
             "ic_fields": {
               "Manufacturer": "Texas Instruments",
               "MPN": "TPSM82866AA0HRDMR",
@@ -21661,6 +21860,7 @@
                 "type": "passive"
               }
             ],
+            "footprint": "BETTY:RDM0023A",
             "ic_fields": {
               "Manufacturer": "Texas Instruments",
               "MPN": "TPSM82866AA0HRDMR",
@@ -21929,6 +22129,7 @@
                 "type": "passive"
               }
             ],
+            "footprint": "BETTY:RDM0023A",
             "ic_fields": {
               "Manufacturer": "Texas Instruments",
               "MPN": "TPSM82866AA0HRDMR",
@@ -22197,6 +22398,7 @@
                 "type": "passive"
               }
             ],
+            "footprint": "BETTY:RDM0023A",
             "ic_fields": {
               "Manufacturer": "Texas Instruments",
               "MPN": "TPSM82866AA0HRDMR",
@@ -22465,6 +22667,7 @@
                 "type": "passive"
               }
             ],
+            "footprint": "BETTY:RDM0023A",
             "ic_fields": {
               "Manufacturer": "Texas Instruments",
               "MPN": "TPSM82866AA0HRDMR",
@@ -22733,6 +22936,7 @@
                 "type": "passive"
               }
             ],
+            "footprint": "BETTY:RDM0023A",
             "ic_fields": {
               "Manufacturer": "Texas Instruments",
               "MPN": "TPSM82866AA0HRDMR",
@@ -23134,13 +23338,13 @@
               {
                 "number": "18",
                 "name": "P15",
-                "net": "PH_SP1",
+                "net": "LINE_REQ",
                 "type": "passive"
               },
               {
                 "number": "19",
                 "name": "P16",
-                "net": "PH_SP2",
+                "net": "HP_REQ",
                 "type": "passive"
               },
               {
@@ -23317,7 +23521,7 @@
             "kind": "R",
             "value": "10K",
             "between": [
-              "PH_SP1",
+              "LINE_REQ",
               "GND"
             ],
             "fields": {
@@ -23336,7 +23540,7 @@
             "kind": "R",
             "value": "10K",
             "between": [
-              "PH_SP2",
+              "HP_REQ",
               "GND"
             ],
             "fields": {
@@ -23402,6 +23606,8 @@
         ],
         "signal_nets": [
           "AC_SENSE",
+          "HP_REQ",
+          "LINE_REQ",
           "P48_REQ01",
           "P48_REQ02",
           "P48_REQ03",
@@ -23418,8 +23624,6 @@
           "PD_SDA",
           "PH_FB",
           "PH_RAW",
-          "PH_SP1",
-          "PH_SP2",
           "PH_SP3"
         ]
       }
@@ -24375,7 +24579,7 @@
                 "type": "passive"
               }
             ],
-            "footprint": "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
+            "footprint": "BETTY:DCU0008A",
             "ic_fields": {
               "Manufacturer": "Texas Instruments",
               "MPN": "SN74LVC2G125DCUR",
@@ -24461,123 +24665,144 @@
             }
           },
           {
-            "reference": "K1",
-            "part": "G6K-2F-Y DC3",
+            "reference": "U313",
+            "part": "MAX14778ETP+",
             "pins": [
               {
-                "number": "11",
-                "name": "COM_A",
-                "net": "F01_TRS_P",
-                "type": "passive"
-              },
-              {
-                "number": "12",
-                "name": "NC_A",
-                "net": "F01_LINE_P",
-                "type": "passive"
-              },
-              {
-                "number": "14",
-                "name": "NO_A",
-                "net": "F01_TIP",
-                "type": "passive"
-              },
-              {
-                "number": "21",
-                "name": "COM_B",
+                "number": "1",
+                "name": "BCOM",
                 "net": "F01_TRS_N",
                 "type": "passive"
               },
               {
-                "number": "22",
-                "name": "NC_B",
-                "net": "F01_LINE_N",
-                "type": "passive"
-              },
-              {
-                "number": "24",
-                "name": "NO_B",
-                "net": "F01_RING",
-                "type": "passive"
-              },
-              {
-                "number": "A1",
-                "name": "COIL+",
-                "net": "F01_COIL",
-                "type": "passive"
-              },
-              {
-                "number": "A2",
-                "name": "COIL-",
-                "net": "GND",
-                "type": "passive"
-              }
-            ],
-            "footprint": "Relay_SMD:Relay_DPDT_Omron_G6K-2F-Y",
-            "ic_fields": {
-              "Manufacturer": "Omron",
-              "MPN": "G6K-2F-Y DC3",
-              "Datasheet": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g6k.pdf#page=6",
-              "Voltage": "3V",
-              "Package": "SMD DPDT"
-            }
-          },
-          {
-            "reference": "Q1",
-            "part": "DMG2305UX-7",
-            "pins": [
-              {
-                "number": "1",
-                "name": "G",
-                "net": "F01_HP_N",
-                "type": "passive"
-              },
-              {
                 "number": "2",
-                "name": "S",
-                "net": "3V3",
+                "name": "VP",
+                "net": "F01_VP",
                 "type": "passive"
               },
               {
                 "number": "3",
-                "name": "D",
-                "net": "F01_COIL",
-                "type": "passive"
-              }
-            ],
-            "footprint": "Package_TO_SOT_SMD:SOT-23",
-            "ic_fields": {
-              "Manufacturer": "Diodes Incorporated",
-              "MPN": "DMG2305UX-7",
-              "Datasheet": "https://www.diodes.com/part/view/DMG2305UX",
-              "Voltage": "-20V",
-              "Package": "SOT-23"
-            }
-          },
-          {
-            "reference": "D1",
-            "part": "1N4148WS",
-            "pins": [
-              {
-                "number": "1",
-                "name": "K",
-                "net": "F01_COIL",
+                "name": "GND",
+                "net": "GND",
                 "type": "passive"
               },
               {
-                "number": "2",
-                "name": "A",
-                "net": "GND",
+                "number": "4",
+                "name": "VN",
+                "net": "F01_VN",
+                "type": "passive"
+              },
+              {
+                "number": "5",
+                "name": "ACOM",
+                "net": "F01_TRS_P",
+                "type": "passive"
+              },
+              {
+                "number": "6",
+                "name": "A0",
+                "type": "passive",
+                "nc": true
+              },
+              {
+                "number": "7",
+                "name": "A1",
+                "net": "F01_LINE_P",
+                "type": "passive"
+              },
+              {
+                "number": "8",
+                "name": "A2",
+                "net": "F01_TIP",
+                "type": "passive"
+              },
+              {
+                "number": "9",
+                "name": "A3",
+                "type": "passive",
+                "nc": true
+              },
+              {
+                "number": "10",
+                "name": "ENA",
+                "net": "F01_T",
+                "type": "passive"
+              },
+              {
+                "number": "11",
+                "name": "SA0",
+                "net": "F01_LINE_T",
+                "type": "passive"
+              },
+              {
+                "number": "12",
+                "name": "SA1",
+                "net": "F01_HP_EN",
+                "type": "passive"
+              },
+              {
+                "number": "13",
+                "name": "VDD",
+                "net": "3V3",
+                "type": "passive"
+              },
+              {
+                "number": "14",
+                "name": "SB1",
+                "net": "F01_HP_EN",
+                "type": "passive"
+              },
+              {
+                "number": "15",
+                "name": "SB0",
+                "net": "F01_LINE_T",
+                "type": "passive"
+              },
+              {
+                "number": "16",
+                "name": "ENB",
+                "net": "F01_T",
+                "type": "passive"
+              },
+              {
+                "number": "17",
+                "name": "B3",
+                "type": "passive",
+                "nc": true
+              },
+              {
+                "number": "18",
+                "name": "B2",
+                "net": "F01_RING",
+                "type": "passive"
+              },
+              {
+                "number": "19",
+                "name": "B1",
+                "net": "F01_LINE_N",
+                "type": "passive"
+              },
+              {
+                "number": "20",
+                "name": "B0",
+                "type": "passive",
+                "nc": true
+              },
+              {
+                "number": "21",
+                "name": "EP",
+                "net": "F01_VN",
                 "type": "passive"
               }
             ],
-            "footprint": "Diode_SMD:D_SOD-323",
+            "footprint": "Package_DFN_QFN:TQFN-20-1EP_5x5mm_P0.65mm_EP3.1x3.1mm",
             "ic_fields": {
-              "Manufacturer": "onsemi",
-              "MPN": "1N4148WS",
-              "Datasheet": "https://www.onsemi.com/pdf/datasheet/1n4148ws-d.pdf",
-              "Voltage": "75V",
-              "Package": "SOD-323"
+              "Manufacturer": "Analog Devices",
+              "MPN": "MAX14778ETP+",
+              "Datasheet": "https://www.analog.com/media/en/technical-documentation/data-sheets/MAX14778.pdf#page=10",
+              "Package": "T2055+4",
+              "Voltage": "3.0 to 5.5V",
+              "Rating": "+/-25V signal"
             }
           }
         ],
@@ -24598,7 +24823,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U310.16"
             }
           },
           {
@@ -24636,7 +24862,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U311.8"
             }
           },
           {
@@ -24646,6 +24873,25 @@
             "between": [
               "F01_HP_ARM",
               "GND"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "RC0603FR-0710KL",
+              "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-0710KL",
+              "Package": "0603",
+              "Tolerance": "1%",
+              "Power": "0.1W",
+              "Voltage": "75V",
+              "Footprint": "Resistor_SMD:R_0603_1608Metric"
+            }
+          },
+          {
+            "ref": "R382",
+            "kind": "R",
+            "value": "10K",
+            "between": [
+              "F01_HP_N",
+              "3V3"
             ],
             "fields": {
               "Manufacturer": "Yageo",
@@ -24693,7 +24939,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U312.2"
             }
           },
           {
@@ -24712,7 +24959,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U312.4"
             }
           },
           {
@@ -24925,22 +25173,63 @@
             }
           },
           {
-            "ref": "R382",
-            "kind": "R",
-            "value": "10K",
+            "ref": "C719",
+            "kind": "C",
+            "value": "100n",
             "between": [
-              "F01_HP_N",
-              "3V3"
+              "F01_VP",
+              "GND"
             ],
             "fields": {
               "Manufacturer": "Yageo",
-              "MPN": "RC0603FR-0710KL",
-              "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-0710KL",
+              "MPN": "CC0603KRX7R9BB104",
+              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
               "Package": "0603",
-              "Tolerance": "1%",
-              "Power": "0.1W",
-              "Voltage": "75V",
-              "Footprint": "Resistor_SMD:R_0603_1608Metric"
+              "Tolerance": "10%",
+              "Dielectric": "X7R",
+              "Voltage": "50V",
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U313.2"
+            }
+          },
+          {
+            "ref": "C720",
+            "kind": "C",
+            "value": "100n",
+            "between": [
+              "F01_VN",
+              "GND"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "CC0603KRX7R9BB104",
+              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+              "Package": "0603",
+              "Tolerance": "10%",
+              "Dielectric": "X7R",
+              "Voltage": "50V",
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U313.4"
+            }
+          },
+          {
+            "ref": "C721",
+            "kind": "C",
+            "value": "1u",
+            "between": [
+              "3V3",
+              "GND"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "CC0603KRX7R8BB105",
+              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R8BB105",
+              "Package": "0603",
+              "Tolerance": "10%",
+              "Dielectric": "X7R",
+              "Voltage": "25V",
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U313.13"
             }
           }
         ],
@@ -24954,7 +25243,6 @@
           "GND"
         ],
         "signal_nets": [
-          "F01_COIL",
           "F01_DRIVE_N",
           "F01_DRIVE_P",
           "F01_EAR_A",
@@ -24977,6 +25265,8 @@
           "F01_TRS_N",
           "F01_TRS_P",
           "F01_TX",
+          "F01_VN",
+          "F01_VP",
           "F01_X",
           "P48_REQ01"
         ]
@@ -25149,7 +25439,7 @@
                 "type": "passive"
               }
             ],
-            "footprint": "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
+            "footprint": "BETTY:DCU0008A",
             "ic_fields": {
               "Manufacturer": "Texas Instruments",
               "MPN": "SN74LVC2G125DCUR",
@@ -25235,123 +25525,144 @@
             }
           },
           {
-            "reference": "K2",
-            "part": "G6K-2F-Y DC3",
+            "reference": "U323",
+            "part": "MAX14778ETP+",
             "pins": [
               {
-                "number": "11",
-                "name": "COM_A",
-                "net": "F02_TRS_P",
-                "type": "passive"
-              },
-              {
-                "number": "12",
-                "name": "NC_A",
-                "net": "F02_LINE_P",
-                "type": "passive"
-              },
-              {
-                "number": "14",
-                "name": "NO_A",
-                "net": "F02_TIP",
-                "type": "passive"
-              },
-              {
-                "number": "21",
-                "name": "COM_B",
+                "number": "1",
+                "name": "BCOM",
                 "net": "F02_TRS_N",
                 "type": "passive"
               },
               {
-                "number": "22",
-                "name": "NC_B",
-                "net": "F02_LINE_N",
-                "type": "passive"
-              },
-              {
-                "number": "24",
-                "name": "NO_B",
-                "net": "F02_RING",
-                "type": "passive"
-              },
-              {
-                "number": "A1",
-                "name": "COIL+",
-                "net": "F02_COIL",
-                "type": "passive"
-              },
-              {
-                "number": "A2",
-                "name": "COIL-",
-                "net": "GND",
-                "type": "passive"
-              }
-            ],
-            "footprint": "Relay_SMD:Relay_DPDT_Omron_G6K-2F-Y",
-            "ic_fields": {
-              "Manufacturer": "Omron",
-              "MPN": "G6K-2F-Y DC3",
-              "Datasheet": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g6k.pdf#page=6",
-              "Voltage": "3V",
-              "Package": "SMD DPDT"
-            }
-          },
-          {
-            "reference": "Q2",
-            "part": "DMG2305UX-7",
-            "pins": [
-              {
-                "number": "1",
-                "name": "G",
-                "net": "F02_HP_N",
-                "type": "passive"
-              },
-              {
                 "number": "2",
-                "name": "S",
-                "net": "3V3",
+                "name": "VP",
+                "net": "F02_VP",
                 "type": "passive"
               },
               {
                 "number": "3",
-                "name": "D",
-                "net": "F02_COIL",
-                "type": "passive"
-              }
-            ],
-            "footprint": "Package_TO_SOT_SMD:SOT-23",
-            "ic_fields": {
-              "Manufacturer": "Diodes Incorporated",
-              "MPN": "DMG2305UX-7",
-              "Datasheet": "https://www.diodes.com/part/view/DMG2305UX",
-              "Voltage": "-20V",
-              "Package": "SOT-23"
-            }
-          },
-          {
-            "reference": "D2",
-            "part": "1N4148WS",
-            "pins": [
-              {
-                "number": "1",
-                "name": "K",
-                "net": "F02_COIL",
+                "name": "GND",
+                "net": "GND",
                 "type": "passive"
               },
               {
-                "number": "2",
-                "name": "A",
-                "net": "GND",
+                "number": "4",
+                "name": "VN",
+                "net": "F02_VN",
+                "type": "passive"
+              },
+              {
+                "number": "5",
+                "name": "ACOM",
+                "net": "F02_TRS_P",
+                "type": "passive"
+              },
+              {
+                "number": "6",
+                "name": "A0",
+                "type": "passive",
+                "nc": true
+              },
+              {
+                "number": "7",
+                "name": "A1",
+                "net": "F02_LINE_P",
+                "type": "passive"
+              },
+              {
+                "number": "8",
+                "name": "A2",
+                "net": "F02_TIP",
+                "type": "passive"
+              },
+              {
+                "number": "9",
+                "name": "A3",
+                "type": "passive",
+                "nc": true
+              },
+              {
+                "number": "10",
+                "name": "ENA",
+                "net": "F02_T",
+                "type": "passive"
+              },
+              {
+                "number": "11",
+                "name": "SA0",
+                "net": "F02_LINE_T",
+                "type": "passive"
+              },
+              {
+                "number": "12",
+                "name": "SA1",
+                "net": "F02_HP_EN",
+                "type": "passive"
+              },
+              {
+                "number": "13",
+                "name": "VDD",
+                "net": "3V3",
+                "type": "passive"
+              },
+              {
+                "number": "14",
+                "name": "SB1",
+                "net": "F02_HP_EN",
+                "type": "passive"
+              },
+              {
+                "number": "15",
+                "name": "SB0",
+                "net": "F02_LINE_T",
+                "type": "passive"
+              },
+              {
+                "number": "16",
+                "name": "ENB",
+                "net": "F02_T",
+                "type": "passive"
+              },
+              {
+                "number": "17",
+                "name": "B3",
+                "type": "passive",
+                "nc": true
+              },
+              {
+                "number": "18",
+                "name": "B2",
+                "net": "F02_RING",
+                "type": "passive"
+              },
+              {
+                "number": "19",
+                "name": "B1",
+                "net": "F02_LINE_N",
+                "type": "passive"
+              },
+              {
+                "number": "20",
+                "name": "B0",
+                "type": "passive",
+                "nc": true
+              },
+              {
+                "number": "21",
+                "name": "EP",
+                "net": "F02_VN",
                 "type": "passive"
               }
             ],
-            "footprint": "Diode_SMD:D_SOD-323",
+            "footprint": "Package_DFN_QFN:TQFN-20-1EP_5x5mm_P0.65mm_EP3.1x3.1mm",
             "ic_fields": {
-              "Manufacturer": "onsemi",
-              "MPN": "1N4148WS",
-              "Datasheet": "https://www.onsemi.com/pdf/datasheet/1n4148ws-d.pdf",
-              "Voltage": "75V",
-              "Package": "SOD-323"
+              "Manufacturer": "Analog Devices",
+              "MPN": "MAX14778ETP+",
+              "Datasheet": "https://www.analog.com/media/en/technical-documentation/data-sheets/MAX14778.pdf#page=10",
+              "Package": "T2055+4",
+              "Voltage": "3.0 to 5.5V",
+              "Rating": "+/-25V signal"
             }
           }
         ],
@@ -25372,7 +25683,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U320.16"
             }
           },
           {
@@ -25410,7 +25722,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U321.8"
             }
           },
           {
@@ -25420,6 +25733,25 @@
             "between": [
               "F02_HP_ARM",
               "GND"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "RC0603FR-0710KL",
+              "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-0710KL",
+              "Package": "0603",
+              "Tolerance": "1%",
+              "Power": "0.1W",
+              "Voltage": "75V",
+              "Footprint": "Resistor_SMD:R_0603_1608Metric"
+            }
+          },
+          {
+            "ref": "R397",
+            "kind": "R",
+            "value": "10K",
+            "between": [
+              "F02_HP_N",
+              "3V3"
             ],
             "fields": {
               "Manufacturer": "Yageo",
@@ -25467,7 +25799,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U322.2"
             }
           },
           {
@@ -25486,7 +25819,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U322.4"
             }
           },
           {
@@ -25699,22 +26033,63 @@
             }
           },
           {
-            "ref": "R397",
-            "kind": "R",
-            "value": "10K",
+            "ref": "C722",
+            "kind": "C",
+            "value": "100n",
             "between": [
-              "F02_HP_N",
-              "3V3"
+              "F02_VP",
+              "GND"
             ],
             "fields": {
               "Manufacturer": "Yageo",
-              "MPN": "RC0603FR-0710KL",
-              "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-0710KL",
+              "MPN": "CC0603KRX7R9BB104",
+              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
               "Package": "0603",
-              "Tolerance": "1%",
-              "Power": "0.1W",
-              "Voltage": "75V",
-              "Footprint": "Resistor_SMD:R_0603_1608Metric"
+              "Tolerance": "10%",
+              "Dielectric": "X7R",
+              "Voltage": "50V",
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U323.2"
+            }
+          },
+          {
+            "ref": "C723",
+            "kind": "C",
+            "value": "100n",
+            "between": [
+              "F02_VN",
+              "GND"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "CC0603KRX7R9BB104",
+              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+              "Package": "0603",
+              "Tolerance": "10%",
+              "Dielectric": "X7R",
+              "Voltage": "50V",
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U323.4"
+            }
+          },
+          {
+            "ref": "C724",
+            "kind": "C",
+            "value": "1u",
+            "between": [
+              "3V3",
+              "GND"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "CC0603KRX7R8BB105",
+              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R8BB105",
+              "Package": "0603",
+              "Tolerance": "10%",
+              "Dielectric": "X7R",
+              "Voltage": "25V",
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U323.13"
             }
           }
         ],
@@ -25728,7 +26103,6 @@
           "GND"
         ],
         "signal_nets": [
-          "F02_COIL",
           "F02_DRIVE_N",
           "F02_DRIVE_P",
           "F02_EAR_A",
@@ -25751,6 +26125,8 @@
           "F02_TRS_N",
           "F02_TRS_P",
           "F02_TX",
+          "F02_VN",
+          "F02_VP",
           "F02_X",
           "P48_REQ02"
         ]
@@ -25923,7 +26299,7 @@
                 "type": "passive"
               }
             ],
-            "footprint": "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
+            "footprint": "BETTY:DCU0008A",
             "ic_fields": {
               "Manufacturer": "Texas Instruments",
               "MPN": "SN74LVC2G125DCUR",
@@ -26009,123 +26385,144 @@
             }
           },
           {
-            "reference": "K3",
-            "part": "G6K-2F-Y DC3",
+            "reference": "U333",
+            "part": "MAX14778ETP+",
             "pins": [
               {
-                "number": "11",
-                "name": "COM_A",
-                "net": "F03_TRS_P",
-                "type": "passive"
-              },
-              {
-                "number": "12",
-                "name": "NC_A",
-                "net": "F03_LINE_P",
-                "type": "passive"
-              },
-              {
-                "number": "14",
-                "name": "NO_A",
-                "net": "F03_TIP",
-                "type": "passive"
-              },
-              {
-                "number": "21",
-                "name": "COM_B",
+                "number": "1",
+                "name": "BCOM",
                 "net": "F03_TRS_N",
                 "type": "passive"
               },
               {
-                "number": "22",
-                "name": "NC_B",
-                "net": "F03_LINE_N",
-                "type": "passive"
-              },
-              {
-                "number": "24",
-                "name": "NO_B",
-                "net": "F03_RING",
-                "type": "passive"
-              },
-              {
-                "number": "A1",
-                "name": "COIL+",
-                "net": "F03_COIL",
-                "type": "passive"
-              },
-              {
-                "number": "A2",
-                "name": "COIL-",
-                "net": "GND",
-                "type": "passive"
-              }
-            ],
-            "footprint": "Relay_SMD:Relay_DPDT_Omron_G6K-2F-Y",
-            "ic_fields": {
-              "Manufacturer": "Omron",
-              "MPN": "G6K-2F-Y DC3",
-              "Datasheet": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g6k.pdf#page=6",
-              "Voltage": "3V",
-              "Package": "SMD DPDT"
-            }
-          },
-          {
-            "reference": "Q3",
-            "part": "DMG2305UX-7",
-            "pins": [
-              {
-                "number": "1",
-                "name": "G",
-                "net": "F03_HP_N",
-                "type": "passive"
-              },
-              {
                 "number": "2",
-                "name": "S",
-                "net": "3V3",
+                "name": "VP",
+                "net": "F03_VP",
                 "type": "passive"
               },
               {
                 "number": "3",
-                "name": "D",
-                "net": "F03_COIL",
-                "type": "passive"
-              }
-            ],
-            "footprint": "Package_TO_SOT_SMD:SOT-23",
-            "ic_fields": {
-              "Manufacturer": "Diodes Incorporated",
-              "MPN": "DMG2305UX-7",
-              "Datasheet": "https://www.diodes.com/part/view/DMG2305UX",
-              "Voltage": "-20V",
-              "Package": "SOT-23"
-            }
-          },
-          {
-            "reference": "D3",
-            "part": "1N4148WS",
-            "pins": [
-              {
-                "number": "1",
-                "name": "K",
-                "net": "F03_COIL",
+                "name": "GND",
+                "net": "GND",
                 "type": "passive"
               },
               {
-                "number": "2",
-                "name": "A",
-                "net": "GND",
+                "number": "4",
+                "name": "VN",
+                "net": "F03_VN",
+                "type": "passive"
+              },
+              {
+                "number": "5",
+                "name": "ACOM",
+                "net": "F03_TRS_P",
+                "type": "passive"
+              },
+              {
+                "number": "6",
+                "name": "A0",
+                "type": "passive",
+                "nc": true
+              },
+              {
+                "number": "7",
+                "name": "A1",
+                "net": "F03_LINE_P",
+                "type": "passive"
+              },
+              {
+                "number": "8",
+                "name": "A2",
+                "net": "F03_TIP",
+                "type": "passive"
+              },
+              {
+                "number": "9",
+                "name": "A3",
+                "type": "passive",
+                "nc": true
+              },
+              {
+                "number": "10",
+                "name": "ENA",
+                "net": "F03_T",
+                "type": "passive"
+              },
+              {
+                "number": "11",
+                "name": "SA0",
+                "net": "F03_LINE_T",
+                "type": "passive"
+              },
+              {
+                "number": "12",
+                "name": "SA1",
+                "net": "F03_HP_EN",
+                "type": "passive"
+              },
+              {
+                "number": "13",
+                "name": "VDD",
+                "net": "3V3",
+                "type": "passive"
+              },
+              {
+                "number": "14",
+                "name": "SB1",
+                "net": "F03_HP_EN",
+                "type": "passive"
+              },
+              {
+                "number": "15",
+                "name": "SB0",
+                "net": "F03_LINE_T",
+                "type": "passive"
+              },
+              {
+                "number": "16",
+                "name": "ENB",
+                "net": "F03_T",
+                "type": "passive"
+              },
+              {
+                "number": "17",
+                "name": "B3",
+                "type": "passive",
+                "nc": true
+              },
+              {
+                "number": "18",
+                "name": "B2",
+                "net": "F03_RING",
+                "type": "passive"
+              },
+              {
+                "number": "19",
+                "name": "B1",
+                "net": "F03_LINE_N",
+                "type": "passive"
+              },
+              {
+                "number": "20",
+                "name": "B0",
+                "type": "passive",
+                "nc": true
+              },
+              {
+                "number": "21",
+                "name": "EP",
+                "net": "F03_VN",
                 "type": "passive"
               }
             ],
-            "footprint": "Diode_SMD:D_SOD-323",
+            "footprint": "Package_DFN_QFN:TQFN-20-1EP_5x5mm_P0.65mm_EP3.1x3.1mm",
             "ic_fields": {
-              "Manufacturer": "onsemi",
-              "MPN": "1N4148WS",
-              "Datasheet": "https://www.onsemi.com/pdf/datasheet/1n4148ws-d.pdf",
-              "Voltage": "75V",
-              "Package": "SOD-323"
+              "Manufacturer": "Analog Devices",
+              "MPN": "MAX14778ETP+",
+              "Datasheet": "https://www.analog.com/media/en/technical-documentation/data-sheets/MAX14778.pdf#page=10",
+              "Package": "T2055+4",
+              "Voltage": "3.0 to 5.5V",
+              "Rating": "+/-25V signal"
             }
           }
         ],
@@ -26146,7 +26543,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U330.16"
             }
           },
           {
@@ -26184,7 +26582,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U331.8"
             }
           },
           {
@@ -26194,6 +26593,25 @@
             "between": [
               "F03_HP_ARM",
               "GND"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "RC0603FR-0710KL",
+              "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-0710KL",
+              "Package": "0603",
+              "Tolerance": "1%",
+              "Power": "0.1W",
+              "Voltage": "75V",
+              "Footprint": "Resistor_SMD:R_0603_1608Metric"
+            }
+          },
+          {
+            "ref": "R412",
+            "kind": "R",
+            "value": "10K",
+            "between": [
+              "F03_HP_N",
+              "3V3"
             ],
             "fields": {
               "Manufacturer": "Yageo",
@@ -26241,7 +26659,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U332.2"
             }
           },
           {
@@ -26260,7 +26679,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U332.4"
             }
           },
           {
@@ -26473,22 +26893,63 @@
             }
           },
           {
-            "ref": "R412",
-            "kind": "R",
-            "value": "10K",
+            "ref": "C725",
+            "kind": "C",
+            "value": "100n",
             "between": [
-              "F03_HP_N",
-              "3V3"
+              "F03_VP",
+              "GND"
             ],
             "fields": {
               "Manufacturer": "Yageo",
-              "MPN": "RC0603FR-0710KL",
-              "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-0710KL",
+              "MPN": "CC0603KRX7R9BB104",
+              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
               "Package": "0603",
-              "Tolerance": "1%",
-              "Power": "0.1W",
-              "Voltage": "75V",
-              "Footprint": "Resistor_SMD:R_0603_1608Metric"
+              "Tolerance": "10%",
+              "Dielectric": "X7R",
+              "Voltage": "50V",
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U333.2"
+            }
+          },
+          {
+            "ref": "C726",
+            "kind": "C",
+            "value": "100n",
+            "between": [
+              "F03_VN",
+              "GND"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "CC0603KRX7R9BB104",
+              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+              "Package": "0603",
+              "Tolerance": "10%",
+              "Dielectric": "X7R",
+              "Voltage": "50V",
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U333.4"
+            }
+          },
+          {
+            "ref": "C727",
+            "kind": "C",
+            "value": "1u",
+            "between": [
+              "3V3",
+              "GND"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "CC0603KRX7R8BB105",
+              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R8BB105",
+              "Package": "0603",
+              "Tolerance": "10%",
+              "Dielectric": "X7R",
+              "Voltage": "25V",
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U333.13"
             }
           }
         ],
@@ -26502,7 +26963,6 @@
           "GND"
         ],
         "signal_nets": [
-          "F03_COIL",
           "F03_DRIVE_N",
           "F03_DRIVE_P",
           "F03_EAR_A",
@@ -26525,6 +26985,8 @@
           "F03_TRS_N",
           "F03_TRS_P",
           "F03_TX",
+          "F03_VN",
+          "F03_VP",
           "F03_X",
           "P48_REQ03"
         ]
@@ -26697,7 +27159,7 @@
                 "type": "passive"
               }
             ],
-            "footprint": "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
+            "footprint": "BETTY:DCU0008A",
             "ic_fields": {
               "Manufacturer": "Texas Instruments",
               "MPN": "SN74LVC2G125DCUR",
@@ -26783,123 +27245,144 @@
             }
           },
           {
-            "reference": "K4",
-            "part": "G6K-2F-Y DC3",
+            "reference": "U343",
+            "part": "MAX14778ETP+",
             "pins": [
               {
-                "number": "11",
-                "name": "COM_A",
-                "net": "F04_TRS_P",
-                "type": "passive"
-              },
-              {
-                "number": "12",
-                "name": "NC_A",
-                "net": "F04_LINE_P",
-                "type": "passive"
-              },
-              {
-                "number": "14",
-                "name": "NO_A",
-                "net": "F04_TIP",
-                "type": "passive"
-              },
-              {
-                "number": "21",
-                "name": "COM_B",
+                "number": "1",
+                "name": "BCOM",
                 "net": "F04_TRS_N",
                 "type": "passive"
               },
               {
-                "number": "22",
-                "name": "NC_B",
-                "net": "F04_LINE_N",
-                "type": "passive"
-              },
-              {
-                "number": "24",
-                "name": "NO_B",
-                "net": "F04_RING",
-                "type": "passive"
-              },
-              {
-                "number": "A1",
-                "name": "COIL+",
-                "net": "F04_COIL",
-                "type": "passive"
-              },
-              {
-                "number": "A2",
-                "name": "COIL-",
-                "net": "GND",
-                "type": "passive"
-              }
-            ],
-            "footprint": "Relay_SMD:Relay_DPDT_Omron_G6K-2F-Y",
-            "ic_fields": {
-              "Manufacturer": "Omron",
-              "MPN": "G6K-2F-Y DC3",
-              "Datasheet": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g6k.pdf#page=6",
-              "Voltage": "3V",
-              "Package": "SMD DPDT"
-            }
-          },
-          {
-            "reference": "Q4",
-            "part": "DMG2305UX-7",
-            "pins": [
-              {
-                "number": "1",
-                "name": "G",
-                "net": "F04_HP_N",
-                "type": "passive"
-              },
-              {
                 "number": "2",
-                "name": "S",
-                "net": "3V3",
+                "name": "VP",
+                "net": "F04_VP",
                 "type": "passive"
               },
               {
                 "number": "3",
-                "name": "D",
-                "net": "F04_COIL",
-                "type": "passive"
-              }
-            ],
-            "footprint": "Package_TO_SOT_SMD:SOT-23",
-            "ic_fields": {
-              "Manufacturer": "Diodes Incorporated",
-              "MPN": "DMG2305UX-7",
-              "Datasheet": "https://www.diodes.com/part/view/DMG2305UX",
-              "Voltage": "-20V",
-              "Package": "SOT-23"
-            }
-          },
-          {
-            "reference": "D4",
-            "part": "1N4148WS",
-            "pins": [
-              {
-                "number": "1",
-                "name": "K",
-                "net": "F04_COIL",
+                "name": "GND",
+                "net": "GND",
                 "type": "passive"
               },
               {
-                "number": "2",
-                "name": "A",
-                "net": "GND",
+                "number": "4",
+                "name": "VN",
+                "net": "F04_VN",
+                "type": "passive"
+              },
+              {
+                "number": "5",
+                "name": "ACOM",
+                "net": "F04_TRS_P",
+                "type": "passive"
+              },
+              {
+                "number": "6",
+                "name": "A0",
+                "type": "passive",
+                "nc": true
+              },
+              {
+                "number": "7",
+                "name": "A1",
+                "net": "F04_LINE_P",
+                "type": "passive"
+              },
+              {
+                "number": "8",
+                "name": "A2",
+                "net": "F04_TIP",
+                "type": "passive"
+              },
+              {
+                "number": "9",
+                "name": "A3",
+                "type": "passive",
+                "nc": true
+              },
+              {
+                "number": "10",
+                "name": "ENA",
+                "net": "F04_T",
+                "type": "passive"
+              },
+              {
+                "number": "11",
+                "name": "SA0",
+                "net": "F04_LINE_T",
+                "type": "passive"
+              },
+              {
+                "number": "12",
+                "name": "SA1",
+                "net": "F04_HP_EN",
+                "type": "passive"
+              },
+              {
+                "number": "13",
+                "name": "VDD",
+                "net": "3V3",
+                "type": "passive"
+              },
+              {
+                "number": "14",
+                "name": "SB1",
+                "net": "F04_HP_EN",
+                "type": "passive"
+              },
+              {
+                "number": "15",
+                "name": "SB0",
+                "net": "F04_LINE_T",
+                "type": "passive"
+              },
+              {
+                "number": "16",
+                "name": "ENB",
+                "net": "F04_T",
+                "type": "passive"
+              },
+              {
+                "number": "17",
+                "name": "B3",
+                "type": "passive",
+                "nc": true
+              },
+              {
+                "number": "18",
+                "name": "B2",
+                "net": "F04_RING",
+                "type": "passive"
+              },
+              {
+                "number": "19",
+                "name": "B1",
+                "net": "F04_LINE_N",
+                "type": "passive"
+              },
+              {
+                "number": "20",
+                "name": "B0",
+                "type": "passive",
+                "nc": true
+              },
+              {
+                "number": "21",
+                "name": "EP",
+                "net": "F04_VN",
                 "type": "passive"
               }
             ],
-            "footprint": "Diode_SMD:D_SOD-323",
+            "footprint": "Package_DFN_QFN:TQFN-20-1EP_5x5mm_P0.65mm_EP3.1x3.1mm",
             "ic_fields": {
-              "Manufacturer": "onsemi",
-              "MPN": "1N4148WS",
-              "Datasheet": "https://www.onsemi.com/pdf/datasheet/1n4148ws-d.pdf",
-              "Voltage": "75V",
-              "Package": "SOD-323"
+              "Manufacturer": "Analog Devices",
+              "MPN": "MAX14778ETP+",
+              "Datasheet": "https://www.analog.com/media/en/technical-documentation/data-sheets/MAX14778.pdf#page=10",
+              "Package": "T2055+4",
+              "Voltage": "3.0 to 5.5V",
+              "Rating": "+/-25V signal"
             }
           }
         ],
@@ -26920,7 +27403,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U340.16"
             }
           },
           {
@@ -26958,7 +27442,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U341.8"
             }
           },
           {
@@ -26968,6 +27453,25 @@
             "between": [
               "F04_HP_ARM",
               "GND"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "RC0603FR-0710KL",
+              "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-0710KL",
+              "Package": "0603",
+              "Tolerance": "1%",
+              "Power": "0.1W",
+              "Voltage": "75V",
+              "Footprint": "Resistor_SMD:R_0603_1608Metric"
+            }
+          },
+          {
+            "ref": "R427",
+            "kind": "R",
+            "value": "10K",
+            "between": [
+              "F04_HP_N",
+              "3V3"
             ],
             "fields": {
               "Manufacturer": "Yageo",
@@ -27015,7 +27519,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U342.2"
             }
           },
           {
@@ -27034,7 +27539,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U342.4"
             }
           },
           {
@@ -27247,22 +27753,63 @@
             }
           },
           {
-            "ref": "R427",
-            "kind": "R",
-            "value": "10K",
+            "ref": "C728",
+            "kind": "C",
+            "value": "100n",
             "between": [
-              "F04_HP_N",
-              "3V3"
+              "F04_VP",
+              "GND"
             ],
             "fields": {
               "Manufacturer": "Yageo",
-              "MPN": "RC0603FR-0710KL",
-              "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-0710KL",
+              "MPN": "CC0603KRX7R9BB104",
+              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
               "Package": "0603",
-              "Tolerance": "1%",
-              "Power": "0.1W",
-              "Voltage": "75V",
-              "Footprint": "Resistor_SMD:R_0603_1608Metric"
+              "Tolerance": "10%",
+              "Dielectric": "X7R",
+              "Voltage": "50V",
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U343.2"
+            }
+          },
+          {
+            "ref": "C729",
+            "kind": "C",
+            "value": "100n",
+            "between": [
+              "F04_VN",
+              "GND"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "CC0603KRX7R9BB104",
+              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+              "Package": "0603",
+              "Tolerance": "10%",
+              "Dielectric": "X7R",
+              "Voltage": "50V",
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U343.4"
+            }
+          },
+          {
+            "ref": "C730",
+            "kind": "C",
+            "value": "1u",
+            "between": [
+              "3V3",
+              "GND"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "CC0603KRX7R8BB105",
+              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R8BB105",
+              "Package": "0603",
+              "Tolerance": "10%",
+              "Dielectric": "X7R",
+              "Voltage": "25V",
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U343.13"
             }
           }
         ],
@@ -27276,7 +27823,6 @@
           "GND"
         ],
         "signal_nets": [
-          "F04_COIL",
           "F04_DRIVE_N",
           "F04_DRIVE_P",
           "F04_EAR_A",
@@ -27299,6 +27845,8 @@
           "F04_TRS_N",
           "F04_TRS_P",
           "F04_TX",
+          "F04_VN",
+          "F04_VP",
           "F04_X",
           "P48_REQ04"
         ]
@@ -27471,7 +28019,7 @@
                 "type": "passive"
               }
             ],
-            "footprint": "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
+            "footprint": "BETTY:DCU0008A",
             "ic_fields": {
               "Manufacturer": "Texas Instruments",
               "MPN": "SN74LVC2G125DCUR",
@@ -27557,123 +28105,144 @@
             }
           },
           {
-            "reference": "K5",
-            "part": "G6K-2F-Y DC3",
+            "reference": "U353",
+            "part": "MAX14778ETP+",
             "pins": [
               {
-                "number": "11",
-                "name": "COM_A",
-                "net": "F05_TRS_P",
-                "type": "passive"
-              },
-              {
-                "number": "12",
-                "name": "NC_A",
-                "net": "F05_LINE_P",
-                "type": "passive"
-              },
-              {
-                "number": "14",
-                "name": "NO_A",
-                "net": "F05_TIP",
-                "type": "passive"
-              },
-              {
-                "number": "21",
-                "name": "COM_B",
+                "number": "1",
+                "name": "BCOM",
                 "net": "F05_TRS_N",
                 "type": "passive"
               },
               {
-                "number": "22",
-                "name": "NC_B",
-                "net": "F05_LINE_N",
-                "type": "passive"
-              },
-              {
-                "number": "24",
-                "name": "NO_B",
-                "net": "F05_RING",
-                "type": "passive"
-              },
-              {
-                "number": "A1",
-                "name": "COIL+",
-                "net": "F05_COIL",
-                "type": "passive"
-              },
-              {
-                "number": "A2",
-                "name": "COIL-",
-                "net": "GND",
-                "type": "passive"
-              }
-            ],
-            "footprint": "Relay_SMD:Relay_DPDT_Omron_G6K-2F-Y",
-            "ic_fields": {
-              "Manufacturer": "Omron",
-              "MPN": "G6K-2F-Y DC3",
-              "Datasheet": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g6k.pdf#page=6",
-              "Voltage": "3V",
-              "Package": "SMD DPDT"
-            }
-          },
-          {
-            "reference": "Q5",
-            "part": "DMG2305UX-7",
-            "pins": [
-              {
-                "number": "1",
-                "name": "G",
-                "net": "F05_HP_N",
-                "type": "passive"
-              },
-              {
                 "number": "2",
-                "name": "S",
-                "net": "3V3",
+                "name": "VP",
+                "net": "F05_VP",
                 "type": "passive"
               },
               {
                 "number": "3",
-                "name": "D",
-                "net": "F05_COIL",
-                "type": "passive"
-              }
-            ],
-            "footprint": "Package_TO_SOT_SMD:SOT-23",
-            "ic_fields": {
-              "Manufacturer": "Diodes Incorporated",
-              "MPN": "DMG2305UX-7",
-              "Datasheet": "https://www.diodes.com/part/view/DMG2305UX",
-              "Voltage": "-20V",
-              "Package": "SOT-23"
-            }
-          },
-          {
-            "reference": "D5",
-            "part": "1N4148WS",
-            "pins": [
-              {
-                "number": "1",
-                "name": "K",
-                "net": "F05_COIL",
+                "name": "GND",
+                "net": "GND",
                 "type": "passive"
               },
               {
-                "number": "2",
-                "name": "A",
-                "net": "GND",
+                "number": "4",
+                "name": "VN",
+                "net": "F05_VN",
+                "type": "passive"
+              },
+              {
+                "number": "5",
+                "name": "ACOM",
+                "net": "F05_TRS_P",
+                "type": "passive"
+              },
+              {
+                "number": "6",
+                "name": "A0",
+                "type": "passive",
+                "nc": true
+              },
+              {
+                "number": "7",
+                "name": "A1",
+                "net": "F05_LINE_P",
+                "type": "passive"
+              },
+              {
+                "number": "8",
+                "name": "A2",
+                "net": "F05_TIP",
+                "type": "passive"
+              },
+              {
+                "number": "9",
+                "name": "A3",
+                "type": "passive",
+                "nc": true
+              },
+              {
+                "number": "10",
+                "name": "ENA",
+                "net": "F05_T",
+                "type": "passive"
+              },
+              {
+                "number": "11",
+                "name": "SA0",
+                "net": "F05_LINE_T",
+                "type": "passive"
+              },
+              {
+                "number": "12",
+                "name": "SA1",
+                "net": "F05_HP_EN",
+                "type": "passive"
+              },
+              {
+                "number": "13",
+                "name": "VDD",
+                "net": "3V3",
+                "type": "passive"
+              },
+              {
+                "number": "14",
+                "name": "SB1",
+                "net": "F05_HP_EN",
+                "type": "passive"
+              },
+              {
+                "number": "15",
+                "name": "SB0",
+                "net": "F05_LINE_T",
+                "type": "passive"
+              },
+              {
+                "number": "16",
+                "name": "ENB",
+                "net": "F05_T",
+                "type": "passive"
+              },
+              {
+                "number": "17",
+                "name": "B3",
+                "type": "passive",
+                "nc": true
+              },
+              {
+                "number": "18",
+                "name": "B2",
+                "net": "F05_RING",
+                "type": "passive"
+              },
+              {
+                "number": "19",
+                "name": "B1",
+                "net": "F05_LINE_N",
+                "type": "passive"
+              },
+              {
+                "number": "20",
+                "name": "B0",
+                "type": "passive",
+                "nc": true
+              },
+              {
+                "number": "21",
+                "name": "EP",
+                "net": "F05_VN",
                 "type": "passive"
               }
             ],
-            "footprint": "Diode_SMD:D_SOD-323",
+            "footprint": "Package_DFN_QFN:TQFN-20-1EP_5x5mm_P0.65mm_EP3.1x3.1mm",
             "ic_fields": {
-              "Manufacturer": "onsemi",
-              "MPN": "1N4148WS",
-              "Datasheet": "https://www.onsemi.com/pdf/datasheet/1n4148ws-d.pdf",
-              "Voltage": "75V",
-              "Package": "SOD-323"
+              "Manufacturer": "Analog Devices",
+              "MPN": "MAX14778ETP+",
+              "Datasheet": "https://www.analog.com/media/en/technical-documentation/data-sheets/MAX14778.pdf#page=10",
+              "Package": "T2055+4",
+              "Voltage": "3.0 to 5.5V",
+              "Rating": "+/-25V signal"
             }
           }
         ],
@@ -27694,7 +28263,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U350.16"
             }
           },
           {
@@ -27732,7 +28302,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U351.8"
             }
           },
           {
@@ -27742,6 +28313,25 @@
             "between": [
               "F05_HP_ARM",
               "GND"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "RC0603FR-0710KL",
+              "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-0710KL",
+              "Package": "0603",
+              "Tolerance": "1%",
+              "Power": "0.1W",
+              "Voltage": "75V",
+              "Footprint": "Resistor_SMD:R_0603_1608Metric"
+            }
+          },
+          {
+            "ref": "R442",
+            "kind": "R",
+            "value": "10K",
+            "between": [
+              "F05_HP_N",
+              "3V3"
             ],
             "fields": {
               "Manufacturer": "Yageo",
@@ -27789,7 +28379,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U352.2"
             }
           },
           {
@@ -27808,7 +28399,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U352.4"
             }
           },
           {
@@ -28021,22 +28613,63 @@
             }
           },
           {
-            "ref": "R442",
-            "kind": "R",
-            "value": "10K",
+            "ref": "C731",
+            "kind": "C",
+            "value": "100n",
             "between": [
-              "F05_HP_N",
-              "3V3"
+              "F05_VP",
+              "GND"
             ],
             "fields": {
               "Manufacturer": "Yageo",
-              "MPN": "RC0603FR-0710KL",
-              "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-0710KL",
+              "MPN": "CC0603KRX7R9BB104",
+              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
               "Package": "0603",
-              "Tolerance": "1%",
-              "Power": "0.1W",
-              "Voltage": "75V",
-              "Footprint": "Resistor_SMD:R_0603_1608Metric"
+              "Tolerance": "10%",
+              "Dielectric": "X7R",
+              "Voltage": "50V",
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U353.2"
+            }
+          },
+          {
+            "ref": "C732",
+            "kind": "C",
+            "value": "100n",
+            "between": [
+              "F05_VN",
+              "GND"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "CC0603KRX7R9BB104",
+              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+              "Package": "0603",
+              "Tolerance": "10%",
+              "Dielectric": "X7R",
+              "Voltage": "50V",
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U353.4"
+            }
+          },
+          {
+            "ref": "C733",
+            "kind": "C",
+            "value": "1u",
+            "between": [
+              "3V3",
+              "GND"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "CC0603KRX7R8BB105",
+              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R8BB105",
+              "Package": "0603",
+              "Tolerance": "10%",
+              "Dielectric": "X7R",
+              "Voltage": "25V",
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U353.13"
             }
           }
         ],
@@ -28050,7 +28683,6 @@
           "GND"
         ],
         "signal_nets": [
-          "F05_COIL",
           "F05_DRIVE_N",
           "F05_DRIVE_P",
           "F05_EAR_A",
@@ -28073,6 +28705,8 @@
           "F05_TRS_N",
           "F05_TRS_P",
           "F05_TX",
+          "F05_VN",
+          "F05_VP",
           "F05_X",
           "P48_REQ05"
         ]
@@ -28245,7 +28879,7 @@
                 "type": "passive"
               }
             ],
-            "footprint": "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
+            "footprint": "BETTY:DCU0008A",
             "ic_fields": {
               "Manufacturer": "Texas Instruments",
               "MPN": "SN74LVC2G125DCUR",
@@ -28331,123 +28965,144 @@
             }
           },
           {
-            "reference": "K6",
-            "part": "G6K-2F-Y DC3",
+            "reference": "U363",
+            "part": "MAX14778ETP+",
             "pins": [
               {
-                "number": "11",
-                "name": "COM_A",
-                "net": "F06_TRS_P",
-                "type": "passive"
-              },
-              {
-                "number": "12",
-                "name": "NC_A",
-                "net": "F06_LINE_P",
-                "type": "passive"
-              },
-              {
-                "number": "14",
-                "name": "NO_A",
-                "net": "F06_TIP",
-                "type": "passive"
-              },
-              {
-                "number": "21",
-                "name": "COM_B",
+                "number": "1",
+                "name": "BCOM",
                 "net": "F06_TRS_N",
                 "type": "passive"
               },
               {
-                "number": "22",
-                "name": "NC_B",
-                "net": "F06_LINE_N",
-                "type": "passive"
-              },
-              {
-                "number": "24",
-                "name": "NO_B",
-                "net": "F06_RING",
-                "type": "passive"
-              },
-              {
-                "number": "A1",
-                "name": "COIL+",
-                "net": "F06_COIL",
-                "type": "passive"
-              },
-              {
-                "number": "A2",
-                "name": "COIL-",
-                "net": "GND",
-                "type": "passive"
-              }
-            ],
-            "footprint": "Relay_SMD:Relay_DPDT_Omron_G6K-2F-Y",
-            "ic_fields": {
-              "Manufacturer": "Omron",
-              "MPN": "G6K-2F-Y DC3",
-              "Datasheet": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g6k.pdf#page=6",
-              "Voltage": "3V",
-              "Package": "SMD DPDT"
-            }
-          },
-          {
-            "reference": "Q6",
-            "part": "DMG2305UX-7",
-            "pins": [
-              {
-                "number": "1",
-                "name": "G",
-                "net": "F06_HP_N",
-                "type": "passive"
-              },
-              {
                 "number": "2",
-                "name": "S",
-                "net": "3V3",
+                "name": "VP",
+                "net": "F06_VP",
                 "type": "passive"
               },
               {
                 "number": "3",
-                "name": "D",
-                "net": "F06_COIL",
-                "type": "passive"
-              }
-            ],
-            "footprint": "Package_TO_SOT_SMD:SOT-23",
-            "ic_fields": {
-              "Manufacturer": "Diodes Incorporated",
-              "MPN": "DMG2305UX-7",
-              "Datasheet": "https://www.diodes.com/part/view/DMG2305UX",
-              "Voltage": "-20V",
-              "Package": "SOT-23"
-            }
-          },
-          {
-            "reference": "D6",
-            "part": "1N4148WS",
-            "pins": [
-              {
-                "number": "1",
-                "name": "K",
-                "net": "F06_COIL",
+                "name": "GND",
+                "net": "GND",
                 "type": "passive"
               },
               {
-                "number": "2",
-                "name": "A",
-                "net": "GND",
+                "number": "4",
+                "name": "VN",
+                "net": "F06_VN",
+                "type": "passive"
+              },
+              {
+                "number": "5",
+                "name": "ACOM",
+                "net": "F06_TRS_P",
+                "type": "passive"
+              },
+              {
+                "number": "6",
+                "name": "A0",
+                "type": "passive",
+                "nc": true
+              },
+              {
+                "number": "7",
+                "name": "A1",
+                "net": "F06_LINE_P",
+                "type": "passive"
+              },
+              {
+                "number": "8",
+                "name": "A2",
+                "net": "F06_TIP",
+                "type": "passive"
+              },
+              {
+                "number": "9",
+                "name": "A3",
+                "type": "passive",
+                "nc": true
+              },
+              {
+                "number": "10",
+                "name": "ENA",
+                "net": "F06_T",
+                "type": "passive"
+              },
+              {
+                "number": "11",
+                "name": "SA0",
+                "net": "F06_LINE_T",
+                "type": "passive"
+              },
+              {
+                "number": "12",
+                "name": "SA1",
+                "net": "F06_HP_EN",
+                "type": "passive"
+              },
+              {
+                "number": "13",
+                "name": "VDD",
+                "net": "3V3",
+                "type": "passive"
+              },
+              {
+                "number": "14",
+                "name": "SB1",
+                "net": "F06_HP_EN",
+                "type": "passive"
+              },
+              {
+                "number": "15",
+                "name": "SB0",
+                "net": "F06_LINE_T",
+                "type": "passive"
+              },
+              {
+                "number": "16",
+                "name": "ENB",
+                "net": "F06_T",
+                "type": "passive"
+              },
+              {
+                "number": "17",
+                "name": "B3",
+                "type": "passive",
+                "nc": true
+              },
+              {
+                "number": "18",
+                "name": "B2",
+                "net": "F06_RING",
+                "type": "passive"
+              },
+              {
+                "number": "19",
+                "name": "B1",
+                "net": "F06_LINE_N",
+                "type": "passive"
+              },
+              {
+                "number": "20",
+                "name": "B0",
+                "type": "passive",
+                "nc": true
+              },
+              {
+                "number": "21",
+                "name": "EP",
+                "net": "F06_VN",
                 "type": "passive"
               }
             ],
-            "footprint": "Diode_SMD:D_SOD-323",
+            "footprint": "Package_DFN_QFN:TQFN-20-1EP_5x5mm_P0.65mm_EP3.1x3.1mm",
             "ic_fields": {
-              "Manufacturer": "onsemi",
-              "MPN": "1N4148WS",
-              "Datasheet": "https://www.onsemi.com/pdf/datasheet/1n4148ws-d.pdf",
-              "Voltage": "75V",
-              "Package": "SOD-323"
+              "Manufacturer": "Analog Devices",
+              "MPN": "MAX14778ETP+",
+              "Datasheet": "https://www.analog.com/media/en/technical-documentation/data-sheets/MAX14778.pdf#page=10",
+              "Package": "T2055+4",
+              "Voltage": "3.0 to 5.5V",
+              "Rating": "+/-25V signal"
             }
           }
         ],
@@ -28468,7 +29123,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U360.16"
             }
           },
           {
@@ -28506,7 +29162,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U361.8"
             }
           },
           {
@@ -28516,6 +29173,25 @@
             "between": [
               "F06_HP_ARM",
               "GND"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "RC0603FR-0710KL",
+              "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-0710KL",
+              "Package": "0603",
+              "Tolerance": "1%",
+              "Power": "0.1W",
+              "Voltage": "75V",
+              "Footprint": "Resistor_SMD:R_0603_1608Metric"
+            }
+          },
+          {
+            "ref": "R457",
+            "kind": "R",
+            "value": "10K",
+            "between": [
+              "F06_HP_N",
+              "3V3"
             ],
             "fields": {
               "Manufacturer": "Yageo",
@@ -28563,7 +29239,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U362.2"
             }
           },
           {
@@ -28582,7 +29259,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U362.4"
             }
           },
           {
@@ -28795,22 +29473,63 @@
             }
           },
           {
-            "ref": "R457",
-            "kind": "R",
-            "value": "10K",
+            "ref": "C734",
+            "kind": "C",
+            "value": "100n",
             "between": [
-              "F06_HP_N",
-              "3V3"
+              "F06_VP",
+              "GND"
             ],
             "fields": {
               "Manufacturer": "Yageo",
-              "MPN": "RC0603FR-0710KL",
-              "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-0710KL",
+              "MPN": "CC0603KRX7R9BB104",
+              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
               "Package": "0603",
-              "Tolerance": "1%",
-              "Power": "0.1W",
-              "Voltage": "75V",
-              "Footprint": "Resistor_SMD:R_0603_1608Metric"
+              "Tolerance": "10%",
+              "Dielectric": "X7R",
+              "Voltage": "50V",
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U363.2"
+            }
+          },
+          {
+            "ref": "C735",
+            "kind": "C",
+            "value": "100n",
+            "between": [
+              "F06_VN",
+              "GND"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "CC0603KRX7R9BB104",
+              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+              "Package": "0603",
+              "Tolerance": "10%",
+              "Dielectric": "X7R",
+              "Voltage": "50V",
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U363.4"
+            }
+          },
+          {
+            "ref": "C736",
+            "kind": "C",
+            "value": "1u",
+            "between": [
+              "3V3",
+              "GND"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "CC0603KRX7R8BB105",
+              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R8BB105",
+              "Package": "0603",
+              "Tolerance": "10%",
+              "Dielectric": "X7R",
+              "Voltage": "25V",
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U363.13"
             }
           }
         ],
@@ -28824,7 +29543,6 @@
           "GND"
         ],
         "signal_nets": [
-          "F06_COIL",
           "F06_DRIVE_N",
           "F06_DRIVE_P",
           "F06_EAR_A",
@@ -28847,6 +29565,8 @@
           "F06_TRS_N",
           "F06_TRS_P",
           "F06_TX",
+          "F06_VN",
+          "F06_VP",
           "F06_X",
           "P48_REQ06"
         ]
@@ -29019,7 +29739,7 @@
                 "type": "passive"
               }
             ],
-            "footprint": "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
+            "footprint": "BETTY:DCU0008A",
             "ic_fields": {
               "Manufacturer": "Texas Instruments",
               "MPN": "SN74LVC2G125DCUR",
@@ -29105,123 +29825,144 @@
             }
           },
           {
-            "reference": "K7",
-            "part": "G6K-2F-Y DC3",
+            "reference": "U373",
+            "part": "MAX14778ETP+",
             "pins": [
               {
-                "number": "11",
-                "name": "COM_A",
-                "net": "F07_TRS_P",
-                "type": "passive"
-              },
-              {
-                "number": "12",
-                "name": "NC_A",
-                "net": "F07_LINE_P",
-                "type": "passive"
-              },
-              {
-                "number": "14",
-                "name": "NO_A",
-                "net": "F07_TIP",
-                "type": "passive"
-              },
-              {
-                "number": "21",
-                "name": "COM_B",
+                "number": "1",
+                "name": "BCOM",
                 "net": "F07_TRS_N",
                 "type": "passive"
               },
               {
-                "number": "22",
-                "name": "NC_B",
-                "net": "F07_LINE_N",
-                "type": "passive"
-              },
-              {
-                "number": "24",
-                "name": "NO_B",
-                "net": "F07_RING",
-                "type": "passive"
-              },
-              {
-                "number": "A1",
-                "name": "COIL+",
-                "net": "F07_COIL",
-                "type": "passive"
-              },
-              {
-                "number": "A2",
-                "name": "COIL-",
-                "net": "GND",
-                "type": "passive"
-              }
-            ],
-            "footprint": "Relay_SMD:Relay_DPDT_Omron_G6K-2F-Y",
-            "ic_fields": {
-              "Manufacturer": "Omron",
-              "MPN": "G6K-2F-Y DC3",
-              "Datasheet": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g6k.pdf#page=6",
-              "Voltage": "3V",
-              "Package": "SMD DPDT"
-            }
-          },
-          {
-            "reference": "Q7",
-            "part": "DMG2305UX-7",
-            "pins": [
-              {
-                "number": "1",
-                "name": "G",
-                "net": "F07_HP_N",
-                "type": "passive"
-              },
-              {
                 "number": "2",
-                "name": "S",
-                "net": "3V3",
+                "name": "VP",
+                "net": "F07_VP",
                 "type": "passive"
               },
               {
                 "number": "3",
-                "name": "D",
-                "net": "F07_COIL",
-                "type": "passive"
-              }
-            ],
-            "footprint": "Package_TO_SOT_SMD:SOT-23",
-            "ic_fields": {
-              "Manufacturer": "Diodes Incorporated",
-              "MPN": "DMG2305UX-7",
-              "Datasheet": "https://www.diodes.com/part/view/DMG2305UX",
-              "Voltage": "-20V",
-              "Package": "SOT-23"
-            }
-          },
-          {
-            "reference": "D7",
-            "part": "1N4148WS",
-            "pins": [
-              {
-                "number": "1",
-                "name": "K",
-                "net": "F07_COIL",
+                "name": "GND",
+                "net": "GND",
                 "type": "passive"
               },
               {
-                "number": "2",
-                "name": "A",
-                "net": "GND",
+                "number": "4",
+                "name": "VN",
+                "net": "F07_VN",
+                "type": "passive"
+              },
+              {
+                "number": "5",
+                "name": "ACOM",
+                "net": "F07_TRS_P",
+                "type": "passive"
+              },
+              {
+                "number": "6",
+                "name": "A0",
+                "type": "passive",
+                "nc": true
+              },
+              {
+                "number": "7",
+                "name": "A1",
+                "net": "F07_LINE_P",
+                "type": "passive"
+              },
+              {
+                "number": "8",
+                "name": "A2",
+                "net": "F07_TIP",
+                "type": "passive"
+              },
+              {
+                "number": "9",
+                "name": "A3",
+                "type": "passive",
+                "nc": true
+              },
+              {
+                "number": "10",
+                "name": "ENA",
+                "net": "F07_T",
+                "type": "passive"
+              },
+              {
+                "number": "11",
+                "name": "SA0",
+                "net": "F07_LINE_T",
+                "type": "passive"
+              },
+              {
+                "number": "12",
+                "name": "SA1",
+                "net": "F07_HP_EN",
+                "type": "passive"
+              },
+              {
+                "number": "13",
+                "name": "VDD",
+                "net": "3V3",
+                "type": "passive"
+              },
+              {
+                "number": "14",
+                "name": "SB1",
+                "net": "F07_HP_EN",
+                "type": "passive"
+              },
+              {
+                "number": "15",
+                "name": "SB0",
+                "net": "F07_LINE_T",
+                "type": "passive"
+              },
+              {
+                "number": "16",
+                "name": "ENB",
+                "net": "F07_T",
+                "type": "passive"
+              },
+              {
+                "number": "17",
+                "name": "B3",
+                "type": "passive",
+                "nc": true
+              },
+              {
+                "number": "18",
+                "name": "B2",
+                "net": "F07_RING",
+                "type": "passive"
+              },
+              {
+                "number": "19",
+                "name": "B1",
+                "net": "F07_LINE_N",
+                "type": "passive"
+              },
+              {
+                "number": "20",
+                "name": "B0",
+                "type": "passive",
+                "nc": true
+              },
+              {
+                "number": "21",
+                "name": "EP",
+                "net": "F07_VN",
                 "type": "passive"
               }
             ],
-            "footprint": "Diode_SMD:D_SOD-323",
+            "footprint": "Package_DFN_QFN:TQFN-20-1EP_5x5mm_P0.65mm_EP3.1x3.1mm",
             "ic_fields": {
-              "Manufacturer": "onsemi",
-              "MPN": "1N4148WS",
-              "Datasheet": "https://www.onsemi.com/pdf/datasheet/1n4148ws-d.pdf",
-              "Voltage": "75V",
-              "Package": "SOD-323"
+              "Manufacturer": "Analog Devices",
+              "MPN": "MAX14778ETP+",
+              "Datasheet": "https://www.analog.com/media/en/technical-documentation/data-sheets/MAX14778.pdf#page=10",
+              "Package": "T2055+4",
+              "Voltage": "3.0 to 5.5V",
+              "Rating": "+/-25V signal"
             }
           }
         ],
@@ -29242,7 +29983,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U370.16"
             }
           },
           {
@@ -29280,7 +30022,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U371.8"
             }
           },
           {
@@ -29290,6 +30033,25 @@
             "between": [
               "F07_HP_ARM",
               "GND"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "RC0603FR-0710KL",
+              "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-0710KL",
+              "Package": "0603",
+              "Tolerance": "1%",
+              "Power": "0.1W",
+              "Voltage": "75V",
+              "Footprint": "Resistor_SMD:R_0603_1608Metric"
+            }
+          },
+          {
+            "ref": "R472",
+            "kind": "R",
+            "value": "10K",
+            "between": [
+              "F07_HP_N",
+              "3V3"
             ],
             "fields": {
               "Manufacturer": "Yageo",
@@ -29337,7 +30099,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U372.2"
             }
           },
           {
@@ -29356,7 +30119,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U372.4"
             }
           },
           {
@@ -29569,22 +30333,63 @@
             }
           },
           {
-            "ref": "R472",
-            "kind": "R",
-            "value": "10K",
+            "ref": "C737",
+            "kind": "C",
+            "value": "100n",
             "between": [
-              "F07_HP_N",
-              "3V3"
+              "F07_VP",
+              "GND"
             ],
             "fields": {
               "Manufacturer": "Yageo",
-              "MPN": "RC0603FR-0710KL",
-              "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-0710KL",
+              "MPN": "CC0603KRX7R9BB104",
+              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
               "Package": "0603",
-              "Tolerance": "1%",
-              "Power": "0.1W",
-              "Voltage": "75V",
-              "Footprint": "Resistor_SMD:R_0603_1608Metric"
+              "Tolerance": "10%",
+              "Dielectric": "X7R",
+              "Voltage": "50V",
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U373.2"
+            }
+          },
+          {
+            "ref": "C738",
+            "kind": "C",
+            "value": "100n",
+            "between": [
+              "F07_VN",
+              "GND"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "CC0603KRX7R9BB104",
+              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+              "Package": "0603",
+              "Tolerance": "10%",
+              "Dielectric": "X7R",
+              "Voltage": "50V",
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U373.4"
+            }
+          },
+          {
+            "ref": "C739",
+            "kind": "C",
+            "value": "1u",
+            "between": [
+              "3V3",
+              "GND"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "CC0603KRX7R8BB105",
+              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R8BB105",
+              "Package": "0603",
+              "Tolerance": "10%",
+              "Dielectric": "X7R",
+              "Voltage": "25V",
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U373.13"
             }
           }
         ],
@@ -29598,7 +30403,6 @@
           "GND"
         ],
         "signal_nets": [
-          "F07_COIL",
           "F07_DRIVE_N",
           "F07_DRIVE_P",
           "F07_EAR_A",
@@ -29621,6 +30425,8 @@
           "F07_TRS_N",
           "F07_TRS_P",
           "F07_TX",
+          "F07_VN",
+          "F07_VP",
           "F07_X",
           "P48_REQ07"
         ]
@@ -29793,7 +30599,7 @@
                 "type": "passive"
               }
             ],
-            "footprint": "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
+            "footprint": "BETTY:DCU0008A",
             "ic_fields": {
               "Manufacturer": "Texas Instruments",
               "MPN": "SN74LVC2G125DCUR",
@@ -29879,123 +30685,144 @@
             }
           },
           {
-            "reference": "K8",
-            "part": "G6K-2F-Y DC3",
+            "reference": "U383",
+            "part": "MAX14778ETP+",
             "pins": [
               {
-                "number": "11",
-                "name": "COM_A",
-                "net": "F08_TRS_P",
-                "type": "passive"
-              },
-              {
-                "number": "12",
-                "name": "NC_A",
-                "net": "F08_LINE_P",
-                "type": "passive"
-              },
-              {
-                "number": "14",
-                "name": "NO_A",
-                "net": "F08_TIP",
-                "type": "passive"
-              },
-              {
-                "number": "21",
-                "name": "COM_B",
+                "number": "1",
+                "name": "BCOM",
                 "net": "F08_TRS_N",
                 "type": "passive"
               },
               {
-                "number": "22",
-                "name": "NC_B",
-                "net": "F08_LINE_N",
-                "type": "passive"
-              },
-              {
-                "number": "24",
-                "name": "NO_B",
-                "net": "F08_RING",
-                "type": "passive"
-              },
-              {
-                "number": "A1",
-                "name": "COIL+",
-                "net": "F08_COIL",
-                "type": "passive"
-              },
-              {
-                "number": "A2",
-                "name": "COIL-",
-                "net": "GND",
-                "type": "passive"
-              }
-            ],
-            "footprint": "Relay_SMD:Relay_DPDT_Omron_G6K-2F-Y",
-            "ic_fields": {
-              "Manufacturer": "Omron",
-              "MPN": "G6K-2F-Y DC3",
-              "Datasheet": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g6k.pdf#page=6",
-              "Voltage": "3V",
-              "Package": "SMD DPDT"
-            }
-          },
-          {
-            "reference": "Q8",
-            "part": "DMG2305UX-7",
-            "pins": [
-              {
-                "number": "1",
-                "name": "G",
-                "net": "F08_HP_N",
-                "type": "passive"
-              },
-              {
                 "number": "2",
-                "name": "S",
-                "net": "3V3",
+                "name": "VP",
+                "net": "F08_VP",
                 "type": "passive"
               },
               {
                 "number": "3",
-                "name": "D",
-                "net": "F08_COIL",
-                "type": "passive"
-              }
-            ],
-            "footprint": "Package_TO_SOT_SMD:SOT-23",
-            "ic_fields": {
-              "Manufacturer": "Diodes Incorporated",
-              "MPN": "DMG2305UX-7",
-              "Datasheet": "https://www.diodes.com/part/view/DMG2305UX",
-              "Voltage": "-20V",
-              "Package": "SOT-23"
-            }
-          },
-          {
-            "reference": "D8",
-            "part": "1N4148WS",
-            "pins": [
-              {
-                "number": "1",
-                "name": "K",
-                "net": "F08_COIL",
+                "name": "GND",
+                "net": "GND",
                 "type": "passive"
               },
               {
-                "number": "2",
-                "name": "A",
-                "net": "GND",
+                "number": "4",
+                "name": "VN",
+                "net": "F08_VN",
+                "type": "passive"
+              },
+              {
+                "number": "5",
+                "name": "ACOM",
+                "net": "F08_TRS_P",
+                "type": "passive"
+              },
+              {
+                "number": "6",
+                "name": "A0",
+                "type": "passive",
+                "nc": true
+              },
+              {
+                "number": "7",
+                "name": "A1",
+                "net": "F08_LINE_P",
+                "type": "passive"
+              },
+              {
+                "number": "8",
+                "name": "A2",
+                "net": "F08_TIP",
+                "type": "passive"
+              },
+              {
+                "number": "9",
+                "name": "A3",
+                "type": "passive",
+                "nc": true
+              },
+              {
+                "number": "10",
+                "name": "ENA",
+                "net": "F08_T",
+                "type": "passive"
+              },
+              {
+                "number": "11",
+                "name": "SA0",
+                "net": "F08_LINE_T",
+                "type": "passive"
+              },
+              {
+                "number": "12",
+                "name": "SA1",
+                "net": "F08_HP_EN",
+                "type": "passive"
+              },
+              {
+                "number": "13",
+                "name": "VDD",
+                "net": "3V3",
+                "type": "passive"
+              },
+              {
+                "number": "14",
+                "name": "SB1",
+                "net": "F08_HP_EN",
+                "type": "passive"
+              },
+              {
+                "number": "15",
+                "name": "SB0",
+                "net": "F08_LINE_T",
+                "type": "passive"
+              },
+              {
+                "number": "16",
+                "name": "ENB",
+                "net": "F08_T",
+                "type": "passive"
+              },
+              {
+                "number": "17",
+                "name": "B3",
+                "type": "passive",
+                "nc": true
+              },
+              {
+                "number": "18",
+                "name": "B2",
+                "net": "F08_RING",
+                "type": "passive"
+              },
+              {
+                "number": "19",
+                "name": "B1",
+                "net": "F08_LINE_N",
+                "type": "passive"
+              },
+              {
+                "number": "20",
+                "name": "B0",
+                "type": "passive",
+                "nc": true
+              },
+              {
+                "number": "21",
+                "name": "EP",
+                "net": "F08_VN",
                 "type": "passive"
               }
             ],
-            "footprint": "Diode_SMD:D_SOD-323",
+            "footprint": "Package_DFN_QFN:TQFN-20-1EP_5x5mm_P0.65mm_EP3.1x3.1mm",
             "ic_fields": {
-              "Manufacturer": "onsemi",
-              "MPN": "1N4148WS",
-              "Datasheet": "https://www.onsemi.com/pdf/datasheet/1n4148ws-d.pdf",
-              "Voltage": "75V",
-              "Package": "SOD-323"
+              "Manufacturer": "Analog Devices",
+              "MPN": "MAX14778ETP+",
+              "Datasheet": "https://www.analog.com/media/en/technical-documentation/data-sheets/MAX14778.pdf#page=10",
+              "Package": "T2055+4",
+              "Voltage": "3.0 to 5.5V",
+              "Rating": "+/-25V signal"
             }
           }
         ],
@@ -30016,7 +30843,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U380.16"
             }
           },
           {
@@ -30054,7 +30882,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U381.8"
             }
           },
           {
@@ -30064,6 +30893,25 @@
             "between": [
               "F08_HP_ARM",
               "GND"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "RC0603FR-0710KL",
+              "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-0710KL",
+              "Package": "0603",
+              "Tolerance": "1%",
+              "Power": "0.1W",
+              "Voltage": "75V",
+              "Footprint": "Resistor_SMD:R_0603_1608Metric"
+            }
+          },
+          {
+            "ref": "R487",
+            "kind": "R",
+            "value": "10K",
+            "between": [
+              "F08_HP_N",
+              "3V3"
             ],
             "fields": {
               "Manufacturer": "Yageo",
@@ -30111,7 +30959,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U382.2"
             }
           },
           {
@@ -30130,7 +30979,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U382.4"
             }
           },
           {
@@ -30343,22 +31193,63 @@
             }
           },
           {
-            "ref": "R487",
-            "kind": "R",
-            "value": "10K",
+            "ref": "C740",
+            "kind": "C",
+            "value": "100n",
             "between": [
-              "F08_HP_N",
-              "3V3"
+              "F08_VP",
+              "GND"
             ],
             "fields": {
               "Manufacturer": "Yageo",
-              "MPN": "RC0603FR-0710KL",
-              "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-0710KL",
+              "MPN": "CC0603KRX7R9BB104",
+              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
               "Package": "0603",
-              "Tolerance": "1%",
-              "Power": "0.1W",
-              "Voltage": "75V",
-              "Footprint": "Resistor_SMD:R_0603_1608Metric"
+              "Tolerance": "10%",
+              "Dielectric": "X7R",
+              "Voltage": "50V",
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U383.2"
+            }
+          },
+          {
+            "ref": "C741",
+            "kind": "C",
+            "value": "100n",
+            "between": [
+              "F08_VN",
+              "GND"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "CC0603KRX7R9BB104",
+              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+              "Package": "0603",
+              "Tolerance": "10%",
+              "Dielectric": "X7R",
+              "Voltage": "50V",
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U383.4"
+            }
+          },
+          {
+            "ref": "C742",
+            "kind": "C",
+            "value": "1u",
+            "between": [
+              "3V3",
+              "GND"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "CC0603KRX7R8BB105",
+              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R8BB105",
+              "Package": "0603",
+              "Tolerance": "10%",
+              "Dielectric": "X7R",
+              "Voltage": "25V",
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U383.13"
             }
           }
         ],
@@ -30372,7 +31263,6 @@
           "GND"
         ],
         "signal_nets": [
-          "F08_COIL",
           "F08_DRIVE_N",
           "F08_DRIVE_P",
           "F08_EAR_A",
@@ -30395,6 +31285,8 @@
           "F08_TRS_N",
           "F08_TRS_P",
           "F08_TX",
+          "F08_VN",
+          "F08_VP",
           "F08_X",
           "P48_REQ08"
         ]
@@ -30567,7 +31459,7 @@
                 "type": "passive"
               }
             ],
-            "footprint": "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
+            "footprint": "BETTY:DCU0008A",
             "ic_fields": {
               "Manufacturer": "Texas Instruments",
               "MPN": "SN74LVC2G125DCUR",
@@ -30653,123 +31545,144 @@
             }
           },
           {
-            "reference": "K9",
-            "part": "G6K-2F-Y DC3",
+            "reference": "U393",
+            "part": "MAX14778ETP+",
             "pins": [
               {
-                "number": "11",
-                "name": "COM_A",
-                "net": "F09_TRS_P",
-                "type": "passive"
-              },
-              {
-                "number": "12",
-                "name": "NC_A",
-                "net": "F09_LINE_P",
-                "type": "passive"
-              },
-              {
-                "number": "14",
-                "name": "NO_A",
-                "net": "F09_TIP",
-                "type": "passive"
-              },
-              {
-                "number": "21",
-                "name": "COM_B",
+                "number": "1",
+                "name": "BCOM",
                 "net": "F09_TRS_N",
                 "type": "passive"
               },
               {
-                "number": "22",
-                "name": "NC_B",
-                "net": "F09_LINE_N",
-                "type": "passive"
-              },
-              {
-                "number": "24",
-                "name": "NO_B",
-                "net": "F09_RING",
-                "type": "passive"
-              },
-              {
-                "number": "A1",
-                "name": "COIL+",
-                "net": "F09_COIL",
-                "type": "passive"
-              },
-              {
-                "number": "A2",
-                "name": "COIL-",
-                "net": "GND",
-                "type": "passive"
-              }
-            ],
-            "footprint": "Relay_SMD:Relay_DPDT_Omron_G6K-2F-Y",
-            "ic_fields": {
-              "Manufacturer": "Omron",
-              "MPN": "G6K-2F-Y DC3",
-              "Datasheet": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g6k.pdf#page=6",
-              "Voltage": "3V",
-              "Package": "SMD DPDT"
-            }
-          },
-          {
-            "reference": "Q9",
-            "part": "DMG2305UX-7",
-            "pins": [
-              {
-                "number": "1",
-                "name": "G",
-                "net": "F09_HP_N",
-                "type": "passive"
-              },
-              {
                 "number": "2",
-                "name": "S",
-                "net": "3V3",
+                "name": "VP",
+                "net": "F09_VP",
                 "type": "passive"
               },
               {
                 "number": "3",
-                "name": "D",
-                "net": "F09_COIL",
-                "type": "passive"
-              }
-            ],
-            "footprint": "Package_TO_SOT_SMD:SOT-23",
-            "ic_fields": {
-              "Manufacturer": "Diodes Incorporated",
-              "MPN": "DMG2305UX-7",
-              "Datasheet": "https://www.diodes.com/part/view/DMG2305UX",
-              "Voltage": "-20V",
-              "Package": "SOT-23"
-            }
-          },
-          {
-            "reference": "D9",
-            "part": "1N4148WS",
-            "pins": [
-              {
-                "number": "1",
-                "name": "K",
-                "net": "F09_COIL",
+                "name": "GND",
+                "net": "GND",
                 "type": "passive"
               },
               {
-                "number": "2",
-                "name": "A",
-                "net": "GND",
+                "number": "4",
+                "name": "VN",
+                "net": "F09_VN",
+                "type": "passive"
+              },
+              {
+                "number": "5",
+                "name": "ACOM",
+                "net": "F09_TRS_P",
+                "type": "passive"
+              },
+              {
+                "number": "6",
+                "name": "A0",
+                "type": "passive",
+                "nc": true
+              },
+              {
+                "number": "7",
+                "name": "A1",
+                "net": "F09_LINE_P",
+                "type": "passive"
+              },
+              {
+                "number": "8",
+                "name": "A2",
+                "net": "F09_TIP",
+                "type": "passive"
+              },
+              {
+                "number": "9",
+                "name": "A3",
+                "type": "passive",
+                "nc": true
+              },
+              {
+                "number": "10",
+                "name": "ENA",
+                "net": "F09_T",
+                "type": "passive"
+              },
+              {
+                "number": "11",
+                "name": "SA0",
+                "net": "F09_LINE_T",
+                "type": "passive"
+              },
+              {
+                "number": "12",
+                "name": "SA1",
+                "net": "F09_HP_EN",
+                "type": "passive"
+              },
+              {
+                "number": "13",
+                "name": "VDD",
+                "net": "3V3",
+                "type": "passive"
+              },
+              {
+                "number": "14",
+                "name": "SB1",
+                "net": "F09_HP_EN",
+                "type": "passive"
+              },
+              {
+                "number": "15",
+                "name": "SB0",
+                "net": "F09_LINE_T",
+                "type": "passive"
+              },
+              {
+                "number": "16",
+                "name": "ENB",
+                "net": "F09_T",
+                "type": "passive"
+              },
+              {
+                "number": "17",
+                "name": "B3",
+                "type": "passive",
+                "nc": true
+              },
+              {
+                "number": "18",
+                "name": "B2",
+                "net": "F09_RING",
+                "type": "passive"
+              },
+              {
+                "number": "19",
+                "name": "B1",
+                "net": "F09_LINE_N",
+                "type": "passive"
+              },
+              {
+                "number": "20",
+                "name": "B0",
+                "type": "passive",
+                "nc": true
+              },
+              {
+                "number": "21",
+                "name": "EP",
+                "net": "F09_VN",
                 "type": "passive"
               }
             ],
-            "footprint": "Diode_SMD:D_SOD-323",
+            "footprint": "Package_DFN_QFN:TQFN-20-1EP_5x5mm_P0.65mm_EP3.1x3.1mm",
             "ic_fields": {
-              "Manufacturer": "onsemi",
-              "MPN": "1N4148WS",
-              "Datasheet": "https://www.onsemi.com/pdf/datasheet/1n4148ws-d.pdf",
-              "Voltage": "75V",
-              "Package": "SOD-323"
+              "Manufacturer": "Analog Devices",
+              "MPN": "MAX14778ETP+",
+              "Datasheet": "https://www.analog.com/media/en/technical-documentation/data-sheets/MAX14778.pdf#page=10",
+              "Package": "T2055+4",
+              "Voltage": "3.0 to 5.5V",
+              "Rating": "+/-25V signal"
             }
           }
         ],
@@ -30790,7 +31703,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U390.16"
             }
           },
           {
@@ -30828,7 +31742,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U391.8"
             }
           },
           {
@@ -30838,6 +31753,25 @@
             "between": [
               "F09_HP_ARM",
               "GND"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "RC0603FR-0710KL",
+              "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-0710KL",
+              "Package": "0603",
+              "Tolerance": "1%",
+              "Power": "0.1W",
+              "Voltage": "75V",
+              "Footprint": "Resistor_SMD:R_0603_1608Metric"
+            }
+          },
+          {
+            "ref": "R502",
+            "kind": "R",
+            "value": "10K",
+            "between": [
+              "F09_HP_N",
+              "3V3"
             ],
             "fields": {
               "Manufacturer": "Yageo",
@@ -30885,7 +31819,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U392.2"
             }
           },
           {
@@ -30904,7 +31839,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U392.4"
             }
           },
           {
@@ -31117,22 +32053,63 @@
             }
           },
           {
-            "ref": "R502",
-            "kind": "R",
-            "value": "10K",
+            "ref": "C743",
+            "kind": "C",
+            "value": "100n",
             "between": [
-              "F09_HP_N",
-              "3V3"
+              "F09_VP",
+              "GND"
             ],
             "fields": {
               "Manufacturer": "Yageo",
-              "MPN": "RC0603FR-0710KL",
-              "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-0710KL",
+              "MPN": "CC0603KRX7R9BB104",
+              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
               "Package": "0603",
-              "Tolerance": "1%",
-              "Power": "0.1W",
-              "Voltage": "75V",
-              "Footprint": "Resistor_SMD:R_0603_1608Metric"
+              "Tolerance": "10%",
+              "Dielectric": "X7R",
+              "Voltage": "50V",
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U393.2"
+            }
+          },
+          {
+            "ref": "C744",
+            "kind": "C",
+            "value": "100n",
+            "between": [
+              "F09_VN",
+              "GND"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "CC0603KRX7R9BB104",
+              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+              "Package": "0603",
+              "Tolerance": "10%",
+              "Dielectric": "X7R",
+              "Voltage": "50V",
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U393.4"
+            }
+          },
+          {
+            "ref": "C745",
+            "kind": "C",
+            "value": "1u",
+            "between": [
+              "3V3",
+              "GND"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "CC0603KRX7R8BB105",
+              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R8BB105",
+              "Package": "0603",
+              "Tolerance": "10%",
+              "Dielectric": "X7R",
+              "Voltage": "25V",
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U393.13"
             }
           }
         ],
@@ -31146,7 +32123,6 @@
           "GND"
         ],
         "signal_nets": [
-          "F09_COIL",
           "F09_DRIVE_N",
           "F09_DRIVE_P",
           "F09_EAR_A",
@@ -31169,6 +32145,8 @@
           "F09_TRS_N",
           "F09_TRS_P",
           "F09_TX",
+          "F09_VN",
+          "F09_VP",
           "F09_X",
           "P48_REQ09"
         ]
@@ -31341,7 +32319,7 @@
                 "type": "passive"
               }
             ],
-            "footprint": "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
+            "footprint": "BETTY:DCU0008A",
             "ic_fields": {
               "Manufacturer": "Texas Instruments",
               "MPN": "SN74LVC2G125DCUR",
@@ -31427,123 +32405,144 @@
             }
           },
           {
-            "reference": "K10",
-            "part": "G6K-2F-Y DC3",
+            "reference": "U403",
+            "part": "MAX14778ETP+",
             "pins": [
               {
-                "number": "11",
-                "name": "COM_A",
-                "net": "F10_TRS_P",
-                "type": "passive"
-              },
-              {
-                "number": "12",
-                "name": "NC_A",
-                "net": "F10_LINE_P",
-                "type": "passive"
-              },
-              {
-                "number": "14",
-                "name": "NO_A",
-                "net": "F10_TIP",
-                "type": "passive"
-              },
-              {
-                "number": "21",
-                "name": "COM_B",
+                "number": "1",
+                "name": "BCOM",
                 "net": "F10_TRS_N",
                 "type": "passive"
               },
               {
-                "number": "22",
-                "name": "NC_B",
-                "net": "F10_LINE_N",
-                "type": "passive"
-              },
-              {
-                "number": "24",
-                "name": "NO_B",
-                "net": "F10_RING",
-                "type": "passive"
-              },
-              {
-                "number": "A1",
-                "name": "COIL+",
-                "net": "F10_COIL",
-                "type": "passive"
-              },
-              {
-                "number": "A2",
-                "name": "COIL-",
-                "net": "GND",
-                "type": "passive"
-              }
-            ],
-            "footprint": "Relay_SMD:Relay_DPDT_Omron_G6K-2F-Y",
-            "ic_fields": {
-              "Manufacturer": "Omron",
-              "MPN": "G6K-2F-Y DC3",
-              "Datasheet": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g6k.pdf#page=6",
-              "Voltage": "3V",
-              "Package": "SMD DPDT"
-            }
-          },
-          {
-            "reference": "Q10",
-            "part": "DMG2305UX-7",
-            "pins": [
-              {
-                "number": "1",
-                "name": "G",
-                "net": "F10_HP_N",
-                "type": "passive"
-              },
-              {
                 "number": "2",
-                "name": "S",
-                "net": "3V3",
+                "name": "VP",
+                "net": "F10_VP",
                 "type": "passive"
               },
               {
                 "number": "3",
-                "name": "D",
-                "net": "F10_COIL",
-                "type": "passive"
-              }
-            ],
-            "footprint": "Package_TO_SOT_SMD:SOT-23",
-            "ic_fields": {
-              "Manufacturer": "Diodes Incorporated",
-              "MPN": "DMG2305UX-7",
-              "Datasheet": "https://www.diodes.com/part/view/DMG2305UX",
-              "Voltage": "-20V",
-              "Package": "SOT-23"
-            }
-          },
-          {
-            "reference": "D10",
-            "part": "1N4148WS",
-            "pins": [
-              {
-                "number": "1",
-                "name": "K",
-                "net": "F10_COIL",
+                "name": "GND",
+                "net": "GND",
                 "type": "passive"
               },
               {
-                "number": "2",
-                "name": "A",
-                "net": "GND",
+                "number": "4",
+                "name": "VN",
+                "net": "F10_VN",
+                "type": "passive"
+              },
+              {
+                "number": "5",
+                "name": "ACOM",
+                "net": "F10_TRS_P",
+                "type": "passive"
+              },
+              {
+                "number": "6",
+                "name": "A0",
+                "type": "passive",
+                "nc": true
+              },
+              {
+                "number": "7",
+                "name": "A1",
+                "net": "F10_LINE_P",
+                "type": "passive"
+              },
+              {
+                "number": "8",
+                "name": "A2",
+                "net": "F10_TIP",
+                "type": "passive"
+              },
+              {
+                "number": "9",
+                "name": "A3",
+                "type": "passive",
+                "nc": true
+              },
+              {
+                "number": "10",
+                "name": "ENA",
+                "net": "F10_T",
+                "type": "passive"
+              },
+              {
+                "number": "11",
+                "name": "SA0",
+                "net": "F10_LINE_T",
+                "type": "passive"
+              },
+              {
+                "number": "12",
+                "name": "SA1",
+                "net": "F10_HP_EN",
+                "type": "passive"
+              },
+              {
+                "number": "13",
+                "name": "VDD",
+                "net": "3V3",
+                "type": "passive"
+              },
+              {
+                "number": "14",
+                "name": "SB1",
+                "net": "F10_HP_EN",
+                "type": "passive"
+              },
+              {
+                "number": "15",
+                "name": "SB0",
+                "net": "F10_LINE_T",
+                "type": "passive"
+              },
+              {
+                "number": "16",
+                "name": "ENB",
+                "net": "F10_T",
+                "type": "passive"
+              },
+              {
+                "number": "17",
+                "name": "B3",
+                "type": "passive",
+                "nc": true
+              },
+              {
+                "number": "18",
+                "name": "B2",
+                "net": "F10_RING",
+                "type": "passive"
+              },
+              {
+                "number": "19",
+                "name": "B1",
+                "net": "F10_LINE_N",
+                "type": "passive"
+              },
+              {
+                "number": "20",
+                "name": "B0",
+                "type": "passive",
+                "nc": true
+              },
+              {
+                "number": "21",
+                "name": "EP",
+                "net": "F10_VN",
                 "type": "passive"
               }
             ],
-            "footprint": "Diode_SMD:D_SOD-323",
+            "footprint": "Package_DFN_QFN:TQFN-20-1EP_5x5mm_P0.65mm_EP3.1x3.1mm",
             "ic_fields": {
-              "Manufacturer": "onsemi",
-              "MPN": "1N4148WS",
-              "Datasheet": "https://www.onsemi.com/pdf/datasheet/1n4148ws-d.pdf",
-              "Voltage": "75V",
-              "Package": "SOD-323"
+              "Manufacturer": "Analog Devices",
+              "MPN": "MAX14778ETP+",
+              "Datasheet": "https://www.analog.com/media/en/technical-documentation/data-sheets/MAX14778.pdf#page=10",
+              "Package": "T2055+4",
+              "Voltage": "3.0 to 5.5V",
+              "Rating": "+/-25V signal"
             }
           }
         ],
@@ -31564,7 +32563,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U400.16"
             }
           },
           {
@@ -31602,7 +32602,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U401.8"
             }
           },
           {
@@ -31612,6 +32613,25 @@
             "between": [
               "F10_HP_ARM",
               "GND"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "RC0603FR-0710KL",
+              "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-0710KL",
+              "Package": "0603",
+              "Tolerance": "1%",
+              "Power": "0.1W",
+              "Voltage": "75V",
+              "Footprint": "Resistor_SMD:R_0603_1608Metric"
+            }
+          },
+          {
+            "ref": "R517",
+            "kind": "R",
+            "value": "10K",
+            "between": [
+              "F10_HP_N",
+              "3V3"
             ],
             "fields": {
               "Manufacturer": "Yageo",
@@ -31659,7 +32679,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U402.2"
             }
           },
           {
@@ -31678,7 +32699,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U402.4"
             }
           },
           {
@@ -31891,22 +32913,63 @@
             }
           },
           {
-            "ref": "R517",
-            "kind": "R",
-            "value": "10K",
+            "ref": "C746",
+            "kind": "C",
+            "value": "100n",
             "between": [
-              "F10_HP_N",
-              "3V3"
+              "F10_VP",
+              "GND"
             ],
             "fields": {
               "Manufacturer": "Yageo",
-              "MPN": "RC0603FR-0710KL",
-              "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-0710KL",
+              "MPN": "CC0603KRX7R9BB104",
+              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
               "Package": "0603",
-              "Tolerance": "1%",
-              "Power": "0.1W",
-              "Voltage": "75V",
-              "Footprint": "Resistor_SMD:R_0603_1608Metric"
+              "Tolerance": "10%",
+              "Dielectric": "X7R",
+              "Voltage": "50V",
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U403.2"
+            }
+          },
+          {
+            "ref": "C747",
+            "kind": "C",
+            "value": "100n",
+            "between": [
+              "F10_VN",
+              "GND"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "CC0603KRX7R9BB104",
+              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+              "Package": "0603",
+              "Tolerance": "10%",
+              "Dielectric": "X7R",
+              "Voltage": "50V",
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U403.4"
+            }
+          },
+          {
+            "ref": "C748",
+            "kind": "C",
+            "value": "1u",
+            "between": [
+              "3V3",
+              "GND"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "CC0603KRX7R8BB105",
+              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R8BB105",
+              "Package": "0603",
+              "Tolerance": "10%",
+              "Dielectric": "X7R",
+              "Voltage": "25V",
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U403.13"
             }
           }
         ],
@@ -31920,7 +32983,6 @@
           "GND"
         ],
         "signal_nets": [
-          "F10_COIL",
           "F10_DRIVE_N",
           "F10_DRIVE_P",
           "F10_EAR_A",
@@ -31943,6 +33005,8 @@
           "F10_TRS_N",
           "F10_TRS_P",
           "F10_TX",
+          "F10_VN",
+          "F10_VP",
           "F10_X",
           "P48_REQ10"
         ]
@@ -32115,7 +33179,7 @@
                 "type": "passive"
               }
             ],
-            "footprint": "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
+            "footprint": "BETTY:DCU0008A",
             "ic_fields": {
               "Manufacturer": "Texas Instruments",
               "MPN": "SN74LVC2G125DCUR",
@@ -32201,123 +33265,144 @@
             }
           },
           {
-            "reference": "K11",
-            "part": "G6K-2F-Y DC3",
+            "reference": "U413",
+            "part": "MAX14778ETP+",
             "pins": [
               {
-                "number": "11",
-                "name": "COM_A",
-                "net": "F11_TRS_P",
-                "type": "passive"
-              },
-              {
-                "number": "12",
-                "name": "NC_A",
-                "net": "F11_LINE_P",
-                "type": "passive"
-              },
-              {
-                "number": "14",
-                "name": "NO_A",
-                "net": "F11_TIP",
-                "type": "passive"
-              },
-              {
-                "number": "21",
-                "name": "COM_B",
+                "number": "1",
+                "name": "BCOM",
                 "net": "F11_TRS_N",
                 "type": "passive"
               },
               {
-                "number": "22",
-                "name": "NC_B",
-                "net": "F11_LINE_N",
-                "type": "passive"
-              },
-              {
-                "number": "24",
-                "name": "NO_B",
-                "net": "F11_RING",
-                "type": "passive"
-              },
-              {
-                "number": "A1",
-                "name": "COIL+",
-                "net": "F11_COIL",
-                "type": "passive"
-              },
-              {
-                "number": "A2",
-                "name": "COIL-",
-                "net": "GND",
-                "type": "passive"
-              }
-            ],
-            "footprint": "Relay_SMD:Relay_DPDT_Omron_G6K-2F-Y",
-            "ic_fields": {
-              "Manufacturer": "Omron",
-              "MPN": "G6K-2F-Y DC3",
-              "Datasheet": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g6k.pdf#page=6",
-              "Voltage": "3V",
-              "Package": "SMD DPDT"
-            }
-          },
-          {
-            "reference": "Q11",
-            "part": "DMG2305UX-7",
-            "pins": [
-              {
-                "number": "1",
-                "name": "G",
-                "net": "F11_HP_N",
-                "type": "passive"
-              },
-              {
                 "number": "2",
-                "name": "S",
-                "net": "3V3",
+                "name": "VP",
+                "net": "F11_VP",
                 "type": "passive"
               },
               {
                 "number": "3",
-                "name": "D",
-                "net": "F11_COIL",
-                "type": "passive"
-              }
-            ],
-            "footprint": "Package_TO_SOT_SMD:SOT-23",
-            "ic_fields": {
-              "Manufacturer": "Diodes Incorporated",
-              "MPN": "DMG2305UX-7",
-              "Datasheet": "https://www.diodes.com/part/view/DMG2305UX",
-              "Voltage": "-20V",
-              "Package": "SOT-23"
-            }
-          },
-          {
-            "reference": "D11",
-            "part": "1N4148WS",
-            "pins": [
-              {
-                "number": "1",
-                "name": "K",
-                "net": "F11_COIL",
+                "name": "GND",
+                "net": "GND",
                 "type": "passive"
               },
               {
-                "number": "2",
-                "name": "A",
-                "net": "GND",
+                "number": "4",
+                "name": "VN",
+                "net": "F11_VN",
+                "type": "passive"
+              },
+              {
+                "number": "5",
+                "name": "ACOM",
+                "net": "F11_TRS_P",
+                "type": "passive"
+              },
+              {
+                "number": "6",
+                "name": "A0",
+                "type": "passive",
+                "nc": true
+              },
+              {
+                "number": "7",
+                "name": "A1",
+                "net": "F11_LINE_P",
+                "type": "passive"
+              },
+              {
+                "number": "8",
+                "name": "A2",
+                "net": "F11_TIP",
+                "type": "passive"
+              },
+              {
+                "number": "9",
+                "name": "A3",
+                "type": "passive",
+                "nc": true
+              },
+              {
+                "number": "10",
+                "name": "ENA",
+                "net": "F11_T",
+                "type": "passive"
+              },
+              {
+                "number": "11",
+                "name": "SA0",
+                "net": "F11_LINE_T",
+                "type": "passive"
+              },
+              {
+                "number": "12",
+                "name": "SA1",
+                "net": "F11_HP_EN",
+                "type": "passive"
+              },
+              {
+                "number": "13",
+                "name": "VDD",
+                "net": "3V3",
+                "type": "passive"
+              },
+              {
+                "number": "14",
+                "name": "SB1",
+                "net": "F11_HP_EN",
+                "type": "passive"
+              },
+              {
+                "number": "15",
+                "name": "SB0",
+                "net": "F11_LINE_T",
+                "type": "passive"
+              },
+              {
+                "number": "16",
+                "name": "ENB",
+                "net": "F11_T",
+                "type": "passive"
+              },
+              {
+                "number": "17",
+                "name": "B3",
+                "type": "passive",
+                "nc": true
+              },
+              {
+                "number": "18",
+                "name": "B2",
+                "net": "F11_RING",
+                "type": "passive"
+              },
+              {
+                "number": "19",
+                "name": "B1",
+                "net": "F11_LINE_N",
+                "type": "passive"
+              },
+              {
+                "number": "20",
+                "name": "B0",
+                "type": "passive",
+                "nc": true
+              },
+              {
+                "number": "21",
+                "name": "EP",
+                "net": "F11_VN",
                 "type": "passive"
               }
             ],
-            "footprint": "Diode_SMD:D_SOD-323",
+            "footprint": "Package_DFN_QFN:TQFN-20-1EP_5x5mm_P0.65mm_EP3.1x3.1mm",
             "ic_fields": {
-              "Manufacturer": "onsemi",
-              "MPN": "1N4148WS",
-              "Datasheet": "https://www.onsemi.com/pdf/datasheet/1n4148ws-d.pdf",
-              "Voltage": "75V",
-              "Package": "SOD-323"
+              "Manufacturer": "Analog Devices",
+              "MPN": "MAX14778ETP+",
+              "Datasheet": "https://www.analog.com/media/en/technical-documentation/data-sheets/MAX14778.pdf#page=10",
+              "Package": "T2055+4",
+              "Voltage": "3.0 to 5.5V",
+              "Rating": "+/-25V signal"
             }
           }
         ],
@@ -32338,7 +33423,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U410.16"
             }
           },
           {
@@ -32376,7 +33462,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U411.8"
             }
           },
           {
@@ -32386,6 +33473,25 @@
             "between": [
               "F11_HP_ARM",
               "GND"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "RC0603FR-0710KL",
+              "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-0710KL",
+              "Package": "0603",
+              "Tolerance": "1%",
+              "Power": "0.1W",
+              "Voltage": "75V",
+              "Footprint": "Resistor_SMD:R_0603_1608Metric"
+            }
+          },
+          {
+            "ref": "R532",
+            "kind": "R",
+            "value": "10K",
+            "between": [
+              "F11_HP_N",
+              "3V3"
             ],
             "fields": {
               "Manufacturer": "Yageo",
@@ -32433,7 +33539,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U412.2"
             }
           },
           {
@@ -32452,7 +33559,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U412.4"
             }
           },
           {
@@ -32665,22 +33773,63 @@
             }
           },
           {
-            "ref": "R532",
-            "kind": "R",
-            "value": "10K",
+            "ref": "C749",
+            "kind": "C",
+            "value": "100n",
             "between": [
-              "F11_HP_N",
-              "3V3"
+              "F11_VP",
+              "GND"
             ],
             "fields": {
               "Manufacturer": "Yageo",
-              "MPN": "RC0603FR-0710KL",
-              "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-0710KL",
+              "MPN": "CC0603KRX7R9BB104",
+              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
               "Package": "0603",
-              "Tolerance": "1%",
-              "Power": "0.1W",
-              "Voltage": "75V",
-              "Footprint": "Resistor_SMD:R_0603_1608Metric"
+              "Tolerance": "10%",
+              "Dielectric": "X7R",
+              "Voltage": "50V",
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U413.2"
+            }
+          },
+          {
+            "ref": "C750",
+            "kind": "C",
+            "value": "100n",
+            "between": [
+              "F11_VN",
+              "GND"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "CC0603KRX7R9BB104",
+              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+              "Package": "0603",
+              "Tolerance": "10%",
+              "Dielectric": "X7R",
+              "Voltage": "50V",
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U413.4"
+            }
+          },
+          {
+            "ref": "C751",
+            "kind": "C",
+            "value": "1u",
+            "between": [
+              "3V3",
+              "GND"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "CC0603KRX7R8BB105",
+              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R8BB105",
+              "Package": "0603",
+              "Tolerance": "10%",
+              "Dielectric": "X7R",
+              "Voltage": "25V",
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U413.13"
             }
           }
         ],
@@ -32694,7 +33843,6 @@
           "GND"
         ],
         "signal_nets": [
-          "F11_COIL",
           "F11_DRIVE_N",
           "F11_DRIVE_P",
           "F11_EAR_A",
@@ -32717,6 +33865,8 @@
           "F11_TRS_N",
           "F11_TRS_P",
           "F11_TX",
+          "F11_VN",
+          "F11_VP",
           "F11_X",
           "P48_REQ11"
         ]
@@ -32889,7 +34039,7 @@
                 "type": "passive"
               }
             ],
-            "footprint": "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
+            "footprint": "BETTY:DCU0008A",
             "ic_fields": {
               "Manufacturer": "Texas Instruments",
               "MPN": "SN74LVC2G125DCUR",
@@ -32975,123 +34125,144 @@
             }
           },
           {
-            "reference": "K12",
-            "part": "G6K-2F-Y DC3",
+            "reference": "U423",
+            "part": "MAX14778ETP+",
             "pins": [
               {
-                "number": "11",
-                "name": "COM_A",
-                "net": "F12_TRS_P",
-                "type": "passive"
-              },
-              {
-                "number": "12",
-                "name": "NC_A",
-                "net": "F12_LINE_P",
-                "type": "passive"
-              },
-              {
-                "number": "14",
-                "name": "NO_A",
-                "net": "F12_TIP",
-                "type": "passive"
-              },
-              {
-                "number": "21",
-                "name": "COM_B",
+                "number": "1",
+                "name": "BCOM",
                 "net": "F12_TRS_N",
                 "type": "passive"
               },
               {
-                "number": "22",
-                "name": "NC_B",
-                "net": "F12_LINE_N",
-                "type": "passive"
-              },
-              {
-                "number": "24",
-                "name": "NO_B",
-                "net": "F12_RING",
-                "type": "passive"
-              },
-              {
-                "number": "A1",
-                "name": "COIL+",
-                "net": "F12_COIL",
-                "type": "passive"
-              },
-              {
-                "number": "A2",
-                "name": "COIL-",
-                "net": "GND",
-                "type": "passive"
-              }
-            ],
-            "footprint": "Relay_SMD:Relay_DPDT_Omron_G6K-2F-Y",
-            "ic_fields": {
-              "Manufacturer": "Omron",
-              "MPN": "G6K-2F-Y DC3",
-              "Datasheet": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g6k.pdf#page=6",
-              "Voltage": "3V",
-              "Package": "SMD DPDT"
-            }
-          },
-          {
-            "reference": "Q12",
-            "part": "DMG2305UX-7",
-            "pins": [
-              {
-                "number": "1",
-                "name": "G",
-                "net": "F12_HP_N",
-                "type": "passive"
-              },
-              {
                 "number": "2",
-                "name": "S",
-                "net": "3V3",
+                "name": "VP",
+                "net": "F12_VP",
                 "type": "passive"
               },
               {
                 "number": "3",
-                "name": "D",
-                "net": "F12_COIL",
-                "type": "passive"
-              }
-            ],
-            "footprint": "Package_TO_SOT_SMD:SOT-23",
-            "ic_fields": {
-              "Manufacturer": "Diodes Incorporated",
-              "MPN": "DMG2305UX-7",
-              "Datasheet": "https://www.diodes.com/part/view/DMG2305UX",
-              "Voltage": "-20V",
-              "Package": "SOT-23"
-            }
-          },
-          {
-            "reference": "D12",
-            "part": "1N4148WS",
-            "pins": [
-              {
-                "number": "1",
-                "name": "K",
-                "net": "F12_COIL",
+                "name": "GND",
+                "net": "GND",
                 "type": "passive"
               },
               {
-                "number": "2",
-                "name": "A",
-                "net": "GND",
+                "number": "4",
+                "name": "VN",
+                "net": "F12_VN",
+                "type": "passive"
+              },
+              {
+                "number": "5",
+                "name": "ACOM",
+                "net": "F12_TRS_P",
+                "type": "passive"
+              },
+              {
+                "number": "6",
+                "name": "A0",
+                "type": "passive",
+                "nc": true
+              },
+              {
+                "number": "7",
+                "name": "A1",
+                "net": "F12_LINE_P",
+                "type": "passive"
+              },
+              {
+                "number": "8",
+                "name": "A2",
+                "net": "F12_TIP",
+                "type": "passive"
+              },
+              {
+                "number": "9",
+                "name": "A3",
+                "type": "passive",
+                "nc": true
+              },
+              {
+                "number": "10",
+                "name": "ENA",
+                "net": "F12_T",
+                "type": "passive"
+              },
+              {
+                "number": "11",
+                "name": "SA0",
+                "net": "F12_LINE_T",
+                "type": "passive"
+              },
+              {
+                "number": "12",
+                "name": "SA1",
+                "net": "F12_HP_EN",
+                "type": "passive"
+              },
+              {
+                "number": "13",
+                "name": "VDD",
+                "net": "3V3",
+                "type": "passive"
+              },
+              {
+                "number": "14",
+                "name": "SB1",
+                "net": "F12_HP_EN",
+                "type": "passive"
+              },
+              {
+                "number": "15",
+                "name": "SB0",
+                "net": "F12_LINE_T",
+                "type": "passive"
+              },
+              {
+                "number": "16",
+                "name": "ENB",
+                "net": "F12_T",
+                "type": "passive"
+              },
+              {
+                "number": "17",
+                "name": "B3",
+                "type": "passive",
+                "nc": true
+              },
+              {
+                "number": "18",
+                "name": "B2",
+                "net": "F12_RING",
+                "type": "passive"
+              },
+              {
+                "number": "19",
+                "name": "B1",
+                "net": "F12_LINE_N",
+                "type": "passive"
+              },
+              {
+                "number": "20",
+                "name": "B0",
+                "type": "passive",
+                "nc": true
+              },
+              {
+                "number": "21",
+                "name": "EP",
+                "net": "F12_VN",
                 "type": "passive"
               }
             ],
-            "footprint": "Diode_SMD:D_SOD-323",
+            "footprint": "Package_DFN_QFN:TQFN-20-1EP_5x5mm_P0.65mm_EP3.1x3.1mm",
             "ic_fields": {
-              "Manufacturer": "onsemi",
-              "MPN": "1N4148WS",
-              "Datasheet": "https://www.onsemi.com/pdf/datasheet/1n4148ws-d.pdf",
-              "Voltage": "75V",
-              "Package": "SOD-323"
+              "Manufacturer": "Analog Devices",
+              "MPN": "MAX14778ETP+",
+              "Datasheet": "https://www.analog.com/media/en/technical-documentation/data-sheets/MAX14778.pdf#page=10",
+              "Package": "T2055+4",
+              "Voltage": "3.0 to 5.5V",
+              "Rating": "+/-25V signal"
             }
           }
         ],
@@ -33112,7 +34283,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U420.16"
             }
           },
           {
@@ -33150,7 +34322,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U421.8"
             }
           },
           {
@@ -33160,6 +34333,25 @@
             "between": [
               "F12_HP_ARM",
               "GND"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "RC0603FR-0710KL",
+              "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-0710KL",
+              "Package": "0603",
+              "Tolerance": "1%",
+              "Power": "0.1W",
+              "Voltage": "75V",
+              "Footprint": "Resistor_SMD:R_0603_1608Metric"
+            }
+          },
+          {
+            "ref": "R547",
+            "kind": "R",
+            "value": "10K",
+            "between": [
+              "F12_HP_N",
+              "3V3"
             ],
             "fields": {
               "Manufacturer": "Yageo",
@@ -33207,7 +34399,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U422.2"
             }
           },
           {
@@ -33226,7 +34419,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U422.4"
             }
           },
           {
@@ -33439,22 +34633,63 @@
             }
           },
           {
-            "ref": "R547",
-            "kind": "R",
-            "value": "10K",
+            "ref": "C752",
+            "kind": "C",
+            "value": "100n",
             "between": [
-              "F12_HP_N",
-              "3V3"
+              "F12_VP",
+              "GND"
             ],
             "fields": {
               "Manufacturer": "Yageo",
-              "MPN": "RC0603FR-0710KL",
-              "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-0710KL",
+              "MPN": "CC0603KRX7R9BB104",
+              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
               "Package": "0603",
-              "Tolerance": "1%",
-              "Power": "0.1W",
-              "Voltage": "75V",
-              "Footprint": "Resistor_SMD:R_0603_1608Metric"
+              "Tolerance": "10%",
+              "Dielectric": "X7R",
+              "Voltage": "50V",
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U423.2"
+            }
+          },
+          {
+            "ref": "C753",
+            "kind": "C",
+            "value": "100n",
+            "between": [
+              "F12_VN",
+              "GND"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "CC0603KRX7R9BB104",
+              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+              "Package": "0603",
+              "Tolerance": "10%",
+              "Dielectric": "X7R",
+              "Voltage": "50V",
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U423.4"
+            }
+          },
+          {
+            "ref": "C754",
+            "kind": "C",
+            "value": "1u",
+            "between": [
+              "3V3",
+              "GND"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "CC0603KRX7R8BB105",
+              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R8BB105",
+              "Package": "0603",
+              "Tolerance": "10%",
+              "Dielectric": "X7R",
+              "Voltage": "25V",
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U423.13"
             }
           }
         ],
@@ -33468,7 +34703,6 @@
           "GND"
         ],
         "signal_nets": [
-          "F12_COIL",
           "F12_DRIVE_N",
           "F12_DRIVE_P",
           "F12_EAR_A",
@@ -33491,6 +34725,8 @@
           "F12_TRS_N",
           "F12_TRS_P",
           "F12_TX",
+          "F12_VN",
+          "F12_VP",
           "F12_X",
           "P48_REQ12"
         ]
@@ -33537,6 +34773,7 @@
                 "nc": true
               }
             ],
+            "footprint": "BETTY:TSR3_Upright",
             "ic_fields": {
               "Manufacturer": "TRACO Power",
               "MPN": "TSR 3-24150",
@@ -34700,6 +35937,742 @@
           "FAN_PWM",
           "FAN_PWM_N",
           "FAN_TACH"
+        ]
+      }
+    },
+    {
+      "id": "U244",
+      "title": "LISTEN_L / line",
+      "renderer": "circuit",
+      "model": {
+        "devices": [
+          {
+            "reference": "U244",
+            "part": "OPA1652AIDR",
+            "pins": [
+              {
+                "number": "1",
+                "name": "OA",
+                "net": "LISTEN_L_OP_P",
+                "type": "passive",
+                "side": "Right"
+              },
+              {
+                "number": "2",
+                "name": "NA",
+                "net": "CUE_L_N",
+                "type": "passive",
+                "side": "Right"
+              },
+              {
+                "number": "3",
+                "name": "PA",
+                "net": "DAC1_MID",
+                "type": "passive",
+                "side": "Right"
+              },
+              {
+                "number": "4",
+                "name": "VM",
+                "net": "AVN5",
+                "type": "power_in",
+                "role": "input",
+                "side": "Left"
+              },
+              {
+                "number": "5",
+                "name": "PB",
+                "net": "DAC1_MID",
+                "type": "passive",
+                "side": "Right"
+              },
+              {
+                "number": "6",
+                "name": "NB",
+                "net": "CUE_L_P",
+                "type": "passive",
+                "side": "Right"
+              },
+              {
+                "number": "7",
+                "name": "OB",
+                "net": "LISTEN_L_OP_N",
+                "type": "passive",
+                "side": "Right"
+              },
+              {
+                "number": "8",
+                "name": "VP",
+                "net": "AVP5",
+                "type": "power_in",
+                "role": "input",
+                "side": "Left"
+              }
+            ],
+            "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+            "ic_fields": {
+              "Manufacturer": "Texas Instruments",
+              "MPN": "OPA1652AIDR",
+              "Datasheet": "https://www.ti.com/lit/ds/symlink/opa1652.pdf"
+            }
+          }
+        ],
+        "components": [
+          {
+            "ref": "C702",
+            "kind": "C",
+            "value": "100n",
+            "between": [
+              "AVP5",
+              "GND"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "CC0603KRX7R9BB104",
+              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+              "Package": "0603",
+              "Tolerance": "10%",
+              "Dielectric": "X7R",
+              "Voltage": "50V",
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U244.8"
+            }
+          },
+          {
+            "ref": "C703",
+            "kind": "C",
+            "value": "100n",
+            "between": [
+              "AVN5",
+              "GND"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "CC0603KRX7R9BB104",
+              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+              "Package": "0603",
+              "Tolerance": "10%",
+              "Dielectric": "X7R",
+              "Voltage": "50V",
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U244.4"
+            }
+          },
+          {
+            "ref": "C704",
+            "kind": "C",
+            "value": "620p",
+            "between": [
+              "CUE_L_N",
+              "LISTEN_L_OP_P"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "CC0603JRNPO9BN621",
+              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603JRNPO9BN621",
+              "Package": "0603",
+              "Tolerance": "5%",
+              "Dielectric": "C0G",
+              "Voltage": "50V",
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+            }
+          },
+          {
+            "ref": "C705",
+            "kind": "CP",
+            "value": "68u",
+            "between": [
+              "LISTEN_L_LP_P",
+              "LISTEN_L_P"
+            ],
+            "fields": {
+              "Manufacturer": "Panasonic",
+              "MPN": "EEU-FR1C680",
+              "Datasheet": "https://industrial.panasonic.com/ww/products/pt/aluminum-cap-lead/series/132806",
+              "Tolerance": "20%",
+              "Voltage": "16V",
+              "Dielectric": "Aluminium electrolytic",
+              "Footprint": "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"
+            }
+          },
+          {
+            "ref": "C706",
+            "kind": "C",
+            "value": "620p",
+            "between": [
+              "CUE_L_P",
+              "LISTEN_L_OP_N"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "CC0603JRNPO9BN621",
+              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603JRNPO9BN621",
+              "Package": "0603",
+              "Tolerance": "5%",
+              "Dielectric": "C0G",
+              "Voltage": "50V",
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+            }
+          },
+          {
+            "ref": "C707",
+            "kind": "CP",
+            "value": "68u",
+            "between": [
+              "LISTEN_L_LP_N",
+              "LISTEN_L_N"
+            ],
+            "fields": {
+              "Manufacturer": "Panasonic",
+              "MPN": "EEU-FR1C680",
+              "Datasheet": "https://industrial.panasonic.com/ww/products/pt/aluminum-cap-lead/series/132806",
+              "Tolerance": "20%",
+              "Voltage": "16V",
+              "Dielectric": "Aluminium electrolytic",
+              "Footprint": "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"
+            }
+          },
+          {
+            "ref": "C708",
+            "kind": "C",
+            "value": "47p",
+            "between": [
+              "CUE_L_P",
+              "CUE_L_N"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "CC0603JRNPO9BN470",
+              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603JRNPO9BN470",
+              "Package": "0603",
+              "Tolerance": "5%",
+              "Dielectric": "C0G",
+              "Voltage": "50V",
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+            }
+          },
+          {
+            "ref": "C709",
+            "kind": "C",
+            "value": "1n",
+            "between": [
+              "LISTEN_L_LP_P",
+              "LISTEN_L_LP_N"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "CC0603JRNPO9BN102",
+              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603JRNPO9BN102",
+              "Package": "0603",
+              "Tolerance": "5%",
+              "Dielectric": "C0G",
+              "Voltage": "50V",
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+            }
+          },
+          {
+            "ref": "R577",
+            "kind": "R",
+            "value": "1K2",
+            "between": [
+              "CUE_L_N",
+              "LISTEN_L_OP_P"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "RC0603FR-071K2L",
+              "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-071K2L",
+              "Package": "0603",
+              "Tolerance": "1%",
+              "Power": "0.1W",
+              "Voltage": "75V",
+              "Footprint": "Resistor_SMD:R_0603_1608Metric"
+            }
+          },
+          {
+            "ref": "R578",
+            "kind": "R",
+            "value": "100R",
+            "between": [
+              "LISTEN_L_OP_P",
+              "LISTEN_L_LP_P"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "RC0603FR-07100RL",
+              "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-07100RL",
+              "Package": "0603",
+              "Tolerance": "1%",
+              "Power": "0.1W",
+              "Voltage": "75V",
+              "Footprint": "Resistor_SMD:R_0603_1608Metric"
+            }
+          },
+          {
+            "ref": "R579",
+            "kind": "R",
+            "value": "100K",
+            "between": [
+              "LISTEN_L_P",
+              "GND"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "RC0603FR-07100KL",
+              "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-07100KL",
+              "Package": "0603",
+              "Tolerance": "1%",
+              "Power": "0.1W",
+              "Voltage": "75V",
+              "Footprint": "Resistor_SMD:R_0603_1608Metric"
+            }
+          },
+          {
+            "ref": "R580",
+            "kind": "R",
+            "value": "1K2",
+            "between": [
+              "CUE_L_P",
+              "LISTEN_L_OP_N"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "RC0603FR-071K2L",
+              "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-071K2L",
+              "Package": "0603",
+              "Tolerance": "1%",
+              "Power": "0.1W",
+              "Voltage": "75V",
+              "Footprint": "Resistor_SMD:R_0603_1608Metric"
+            }
+          },
+          {
+            "ref": "R581",
+            "kind": "R",
+            "value": "100R",
+            "between": [
+              "LISTEN_L_OP_N",
+              "LISTEN_L_LP_N"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "RC0603FR-07100RL",
+              "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-07100RL",
+              "Package": "0603",
+              "Tolerance": "1%",
+              "Power": "0.1W",
+              "Voltage": "75V",
+              "Footprint": "Resistor_SMD:R_0603_1608Metric"
+            }
+          },
+          {
+            "ref": "R582",
+            "kind": "R",
+            "value": "100K",
+            "between": [
+              "LISTEN_L_N",
+              "GND"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "RC0603FR-07100KL",
+              "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-07100KL",
+              "Package": "0603",
+              "Tolerance": "1%",
+              "Power": "0.1W",
+              "Voltage": "75V",
+              "Footprint": "Resistor_SMD:R_0603_1608Metric"
+            }
+          }
+        ],
+        "layout": {
+          "route_max_mm": 230
+        },
+        "power_nets": [
+          "AVN5",
+          "AVP5"
+        ],
+        "ground_nets": [
+          "GND"
+        ],
+        "signal_nets": [
+          "CUE_L_N",
+          "CUE_L_P",
+          "DAC1_MID",
+          "LISTEN_L_LP_N",
+          "LISTEN_L_LP_P",
+          "LISTEN_L_N",
+          "LISTEN_L_OP_N",
+          "LISTEN_L_OP_P",
+          "LISTEN_L_P"
+        ]
+      }
+    },
+    {
+      "id": "U245",
+      "title": "LISTEN_R / line",
+      "renderer": "circuit",
+      "model": {
+        "devices": [
+          {
+            "reference": "U245",
+            "part": "OPA1652AIDR",
+            "pins": [
+              {
+                "number": "1",
+                "name": "OA",
+                "net": "LISTEN_R_OP_P",
+                "type": "passive",
+                "side": "Right"
+              },
+              {
+                "number": "2",
+                "name": "NA",
+                "net": "CUE_R_N",
+                "type": "passive",
+                "side": "Right"
+              },
+              {
+                "number": "3",
+                "name": "PA",
+                "net": "DAC1_MID",
+                "type": "passive",
+                "side": "Right"
+              },
+              {
+                "number": "4",
+                "name": "VM",
+                "net": "AVN5",
+                "type": "power_in",
+                "role": "input",
+                "side": "Left"
+              },
+              {
+                "number": "5",
+                "name": "PB",
+                "net": "DAC1_MID",
+                "type": "passive",
+                "side": "Right"
+              },
+              {
+                "number": "6",
+                "name": "NB",
+                "net": "CUE_R_P",
+                "type": "passive",
+                "side": "Right"
+              },
+              {
+                "number": "7",
+                "name": "OB",
+                "net": "LISTEN_R_OP_N",
+                "type": "passive",
+                "side": "Right"
+              },
+              {
+                "number": "8",
+                "name": "VP",
+                "net": "AVP5",
+                "type": "power_in",
+                "role": "input",
+                "side": "Left"
+              }
+            ],
+            "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+            "ic_fields": {
+              "Manufacturer": "Texas Instruments",
+              "MPN": "OPA1652AIDR",
+              "Datasheet": "https://www.ti.com/lit/ds/symlink/opa1652.pdf"
+            }
+          }
+        ],
+        "components": [
+          {
+            "ref": "C710",
+            "kind": "C",
+            "value": "100n",
+            "between": [
+              "AVP5",
+              "GND"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "CC0603KRX7R9BB104",
+              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+              "Package": "0603",
+              "Tolerance": "10%",
+              "Dielectric": "X7R",
+              "Voltage": "50V",
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U245.8"
+            }
+          },
+          {
+            "ref": "C711",
+            "kind": "C",
+            "value": "100n",
+            "between": [
+              "AVN5",
+              "GND"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "CC0603KRX7R9BB104",
+              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+              "Package": "0603",
+              "Tolerance": "10%",
+              "Dielectric": "X7R",
+              "Voltage": "50V",
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Placement pin": "U245.4"
+            }
+          },
+          {
+            "ref": "C712",
+            "kind": "C",
+            "value": "620p",
+            "between": [
+              "CUE_R_N",
+              "LISTEN_R_OP_P"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "CC0603JRNPO9BN621",
+              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603JRNPO9BN621",
+              "Package": "0603",
+              "Tolerance": "5%",
+              "Dielectric": "C0G",
+              "Voltage": "50V",
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+            }
+          },
+          {
+            "ref": "C713",
+            "kind": "CP",
+            "value": "68u",
+            "between": [
+              "LISTEN_R_LP_P",
+              "LISTEN_R_P"
+            ],
+            "fields": {
+              "Manufacturer": "Panasonic",
+              "MPN": "EEU-FR1C680",
+              "Datasheet": "https://industrial.panasonic.com/ww/products/pt/aluminum-cap-lead/series/132806",
+              "Tolerance": "20%",
+              "Voltage": "16V",
+              "Dielectric": "Aluminium electrolytic",
+              "Footprint": "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"
+            }
+          },
+          {
+            "ref": "C714",
+            "kind": "C",
+            "value": "620p",
+            "between": [
+              "CUE_R_P",
+              "LISTEN_R_OP_N"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "CC0603JRNPO9BN621",
+              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603JRNPO9BN621",
+              "Package": "0603",
+              "Tolerance": "5%",
+              "Dielectric": "C0G",
+              "Voltage": "50V",
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+            }
+          },
+          {
+            "ref": "C715",
+            "kind": "CP",
+            "value": "68u",
+            "between": [
+              "LISTEN_R_LP_N",
+              "LISTEN_R_N"
+            ],
+            "fields": {
+              "Manufacturer": "Panasonic",
+              "MPN": "EEU-FR1C680",
+              "Datasheet": "https://industrial.panasonic.com/ww/products/pt/aluminum-cap-lead/series/132806",
+              "Tolerance": "20%",
+              "Voltage": "16V",
+              "Dielectric": "Aluminium electrolytic",
+              "Footprint": "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"
+            }
+          },
+          {
+            "ref": "C716",
+            "kind": "C",
+            "value": "47p",
+            "between": [
+              "CUE_R_P",
+              "CUE_R_N"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "CC0603JRNPO9BN470",
+              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603JRNPO9BN470",
+              "Package": "0603",
+              "Tolerance": "5%",
+              "Dielectric": "C0G",
+              "Voltage": "50V",
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+            }
+          },
+          {
+            "ref": "C717",
+            "kind": "C",
+            "value": "1n",
+            "between": [
+              "LISTEN_R_LP_P",
+              "LISTEN_R_LP_N"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "CC0603JRNPO9BN102",
+              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603JRNPO9BN102",
+              "Package": "0603",
+              "Tolerance": "5%",
+              "Dielectric": "C0G",
+              "Voltage": "50V",
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+            }
+          },
+          {
+            "ref": "R583",
+            "kind": "R",
+            "value": "1K2",
+            "between": [
+              "CUE_R_N",
+              "LISTEN_R_OP_P"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "RC0603FR-071K2L",
+              "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-071K2L",
+              "Package": "0603",
+              "Tolerance": "1%",
+              "Power": "0.1W",
+              "Voltage": "75V",
+              "Footprint": "Resistor_SMD:R_0603_1608Metric"
+            }
+          },
+          {
+            "ref": "R584",
+            "kind": "R",
+            "value": "100R",
+            "between": [
+              "LISTEN_R_OP_P",
+              "LISTEN_R_LP_P"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "RC0603FR-07100RL",
+              "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-07100RL",
+              "Package": "0603",
+              "Tolerance": "1%",
+              "Power": "0.1W",
+              "Voltage": "75V",
+              "Footprint": "Resistor_SMD:R_0603_1608Metric"
+            }
+          },
+          {
+            "ref": "R585",
+            "kind": "R",
+            "value": "100K",
+            "between": [
+              "LISTEN_R_P",
+              "GND"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "RC0603FR-07100KL",
+              "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-07100KL",
+              "Package": "0603",
+              "Tolerance": "1%",
+              "Power": "0.1W",
+              "Voltage": "75V",
+              "Footprint": "Resistor_SMD:R_0603_1608Metric"
+            }
+          },
+          {
+            "ref": "R586",
+            "kind": "R",
+            "value": "1K2",
+            "between": [
+              "CUE_R_P",
+              "LISTEN_R_OP_N"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "RC0603FR-071K2L",
+              "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-071K2L",
+              "Package": "0603",
+              "Tolerance": "1%",
+              "Power": "0.1W",
+              "Voltage": "75V",
+              "Footprint": "Resistor_SMD:R_0603_1608Metric"
+            }
+          },
+          {
+            "ref": "R587",
+            "kind": "R",
+            "value": "100R",
+            "between": [
+              "LISTEN_R_OP_N",
+              "LISTEN_R_LP_N"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "RC0603FR-07100RL",
+              "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-07100RL",
+              "Package": "0603",
+              "Tolerance": "1%",
+              "Power": "0.1W",
+              "Voltage": "75V",
+              "Footprint": "Resistor_SMD:R_0603_1608Metric"
+            }
+          },
+          {
+            "ref": "R588",
+            "kind": "R",
+            "value": "100K",
+            "between": [
+              "LISTEN_R_N",
+              "GND"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "RC0603FR-07100KL",
+              "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-07100KL",
+              "Package": "0603",
+              "Tolerance": "1%",
+              "Power": "0.1W",
+              "Voltage": "75V",
+              "Footprint": "Resistor_SMD:R_0603_1608Metric"
+            }
+          }
+        ],
+        "layout": {
+          "route_max_mm": 230
+        },
+        "power_nets": [
+          "AVN5",
+          "AVP5"
+        ],
+        "ground_nets": [
+          "GND"
+        ],
+        "signal_nets": [
+          "CUE_R_N",
+          "CUE_R_P",
+          "DAC1_MID",
+          "LISTEN_R_LP_N",
+          "LISTEN_R_LP_P",
+          "LISTEN_R_N",
+          "LISTEN_R_OP_N",
+          "LISTEN_R_OP_P",
+          "LISTEN_R_P"
         ]
       }
     },
@@ -61401,6 +63374,22 @@
       "Group_R246": "passive",
       "U70": "passive"
     },
+    "CUE_L_N": {
+      "U33": "passive",
+      "U244": "passive"
+    },
+    "CUE_L_P": {
+      "U33": "passive",
+      "U244": "passive"
+    },
+    "CUE_R_N": {
+      "U33": "passive",
+      "U245": "passive"
+    },
+    "CUE_R_P": {
+      "U33": "passive",
+      "U245": "passive"
+    },
     "DAC0_CS_N": {
       "U14": "passive",
       "U32": "passive"
@@ -61424,6 +63413,8 @@
       "U33": "passive",
       "U240": "passive",
       "U241": "passive",
+      "U244": "passive",
+      "U245": "passive",
       "U195": "passive",
       "U205": "passive",
       "U215": "passive",
@@ -62926,9 +64917,9 @@
       "U1": "bidirectional",
       "U12": "passive"
     },
-    "HP_ENABLE": {
+    "HP_REQ": {
       "U242": "passive",
-      "U43": "passive"
+      "U81": "passive"
     },
     "HW_MUTE": {
       "U1": "bidirectional",
@@ -63170,6 +65161,26 @@
     "LINE_FAULT_N": {
       "U242": "passive",
       "J203": "passive"
+    },
+    "LINE_REQ": {
+      "U242": "passive",
+      "U81": "passive"
+    },
+    "LISTEN_L_N": {
+      "U244": "passive",
+      "U242": "passive"
+    },
+    "LISTEN_L_P": {
+      "U244": "passive",
+      "U242": "passive"
+    },
+    "LISTEN_R_N": {
+      "U245": "passive",
+      "U242": "passive"
+    },
+    "LISTEN_R_P": {
+      "U245": "passive",
+      "U242": "passive"
     },
     "LOAD_OE_N": {
       "U2": "bidirectional",
@@ -63525,6 +65536,10 @@
     "OUT12_P": {
       "U33": "passive",
       "U225": "passive"
+    },
+    "OUT_PERMIT": {
+      "U43": "passive",
+      "U242": "passive"
     },
     "P48_REQ01": {
       "U310": "passive",

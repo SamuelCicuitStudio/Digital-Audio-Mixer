@@ -39,11 +39,11 @@ def populate_phantom(b, ic, ti, facts, section, s):
     ic("U82","Requests / I2C 20h",ti("TCA9535PWR","tca9535","Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm"),
        "INT_N A1 A2 P00 P01 P02 P03 P04 P05 P06 P07 GND P10 P11 P12 P13 P14 P15 P16 P17 A0 SCL SDA VCC",
        ["-", "GND", "GND"] + [f"P48_REQ{i:02}" for i in range(1,9)] + ["GND"] +
-       [f"P48_REQ{i:02}" for i in range(9,13)] + ["AC_SENSE","PH_SP1","PH_SP2","PH_SP3"] +
+       [f"P48_REQ{i:02}" for i in range(9,13)] + ["AC_SENSE","LINE_REQ","HP_REQ","PH_SP3"] +
        ["GND","PD_SCL","PD_SDA","3V3"])
     s.c("100n","3V3",owner="U82")
-    for i in range(4):
-        s.r("10K",f"PH_SP{i}" if i else "AC_SENSE","GND","U82")
+    for net in ("AC_SENSE","LINE_REQ","HP_REQ","PH_SP3"):
+        s.r("10K",net,"GND","U82")
     note("U82","P14 input only. Clear requests before enabling ports. Re-arm only for a confirmed mic.")
 
     feed = facts("Yageo","MFP50SBBE52-6K81","https://www.digikey.com/en/products/detail/yageo/MFP50SBBE52-6K81/9127652",

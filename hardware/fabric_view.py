@@ -68,21 +68,16 @@ def render(model, work):
                 bank.wire(start,v,start+side*12,v)
                 bank.label(start+side*12,v,net,-side)
                 continue
-            tap = start + side*5
-            bank.wire(start,v,tap,v)
-            level = v+(2 if net=="GND" else -2)
-            bank.wire(tap,v,tap,level)
-            bank.power(tap,level,net)
-            local = [(n,c) for n in numbers for c in targets[n]]
-            for i,(number,c) in enumerate(local):
-                connections.tap(bank.items,(mm(tap),mm(v)),ref)
-                bank.wire(tap,v,tap+11,v)
-                tap += 11
-                bank.note(tap-1,v-1,ref+"."+number)
-                bank.wire(tap,v,tap,v+4)
-                g,a,b = bank.two(c,net,tap,v+4,0,1)
-                bank.wire(a,b,a,b+2)
-                bank.power(a,b+2,g)
+            local = [(c,ref+"."+n) for n in numbers for c in targets[n]]
+            if local:
+                from local_power import bank_at_pin
+                bank_at_pin(bank,ref,start,v,net,local,side)
+            else:
+                tap = start + side*5
+                bank.wire(start,v,tap,v)
+                level = v+(2 if net=="GND" else -2)
+                bank.wire(tap,v,tap,level)
+                bank.power(tap,level,net)
         shapes.append(f"(rectangle(start {pt(-half,0)})(end {pt(half,-height)})(stroke(width 0.254)(type default))(fill(type background)))")
         units.append((x,y,half,height,used))
         project.unit(ident,ref,len(units),"".join(shapes))
@@ -109,18 +104,22 @@ def render(model, work):
     assert len(ground)==96
     section("Ground returns and straps",76,10,13,147,
             [(-1,3,ground[:48]),(1,3,ground[48:])])
+    # Never string all capacitors along one rail. Show each pair against
+    # its two supply balls, keeping the high-count sites H8 and H12 separate.
     core = supply["VCCINT"]
-    sections = [core[:3],core[3:9],core[9:],supply["VCCBRAM"],supply["VCCAUX"][:3],
-                supply["VCCAUX"][3:],supply["VCCADC_0"]]
-    section("Core, RAM, auxiliary and ADC",129,10,10,137,
-            [(1,5+19*i,row) for i,row in enumerate(sections)])
+    aux = supply["VCCAUX"]
+    assert core[0]=="H8" and len(core)==14 and aux[0]=="H12"
+    section("Core / 1V0",115,10,10,137,
+            [(1,13,core[:1])] + [(1,45+17*i,core[1+2*i:3+2*i]) for i in range(6)])
+    section("RAM, auxiliary and ADC",184,10,10,137,
+            [(1,5,core[13:]),(1,21,supply["VCCBRAM"]),(1,47,aux[:1]),
+             (1,79,aux[1:3]),(1,97,aux[3:]),(1,115,supply["VCCADC_0"])])
     banks = ["VCCO_0","VCCO_13","VCCO_14","VCCO_15","VCCO_16","VCCO_34","VCCO_35"]
     section("1V8 / I/O banks",252,10,10,137,
-            [(1,5+19*i,supply[key]) for i,key in enumerate(banks)] + [(1,16,supply["M0_0"])])
-    bank.note(117,151,"Ball tags identify the proposed local capacitor positions.")
-    bank.note(117,155,"Check BGA escape and return paths before layout.")
-    bank.note(240,151,"All seven VCCO banks use 1V8.")
-    bank.note(240,155,"Review the remaining bypass requirements.")
+            [(1,5+19*i,sorted(supply[key],key=lambda n:not targets[n])) for i,key in enumerate(banks)]
+            + [(1,16,supply["M0_0"])])
+    bank.note(104,152,"Ball tags are proposed sites. Review BGA escape and return paths.")
+    bank.note(240,152,"All seven VCCO banks use 1V8.")
     unused.sort(key=natural)
     assert len(unused)==218
     for i in range(3):

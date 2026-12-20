@@ -8,6 +8,15 @@
   "sourcePinsChecked": 87,
   "pages": 4,
   "organization": "3 sections",
+  "routeReview": {
+    "measuredLinks": 0,
+    "bypassChecked": 0,
+    "hiddenPairs": 0,
+    "bypassWithWire": 0,
+    "extraWireMm": 0,
+    "issues": 0,
+    "actions": []
+  },
   "signalMap": {
     "file": "interfaces.svg",
     "maps": 1,
@@ -59,7 +68,7 @@
     "components": 8,
     "warnings": 1,
     "links": 159,
-    "seconds": 1.727
+    "seconds": 1.398
   },
   "cache": {
     "reused": 18,
@@ -74,7 +83,7 @@
         "netlist": 1,
         "svg": 1
       },
-      "seconds": 1.0851,
+      "seconds": 1.2676,
       "fallbacks": []
     },
     "handoff": {
@@ -84,7 +93,7 @@
         "pdf": 1,
         "erc": 1
       },
-      "seconds": 7.5703,
+      "seconds": 6.9561,
       "fallbacks": []
     }
   },
@@ -138,7 +147,11 @@
   "electricalSHA256": "43b8105d0a8d5c19378edfd5dfa16d92f939766838dd61daebbb4c82280bea72",
   "changes": [],
   "seconds": {
-    "drawing": 3.33,
-    "package": 9.74
+    "drawing": 3.39,
+    "package": 8.91
+  },
+  "pcbPreparation": {
+    "status": "review",
+    "next": "For PCB work use pcb-plan on this directory. Confirm process, stack, classes and groups before pcb-setup."
   }
 }

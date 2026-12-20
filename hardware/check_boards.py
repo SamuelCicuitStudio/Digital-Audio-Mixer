@@ -30,7 +30,8 @@ def check(folder, key):
         schedule = {r["reference"]:r for r in csv.DictReader(f)}
     assert set(schedule) == set(parts)
     underside = {"HP":{"J1"}, "USB":{"J3","RV1"}, "BOT":set(parts),
-                 "MAIN":{"J103","J104","J108","U41","U42","U43","U74","U85","U89",*(f"U{i}" for i in range(173,224,10)),
+                 "MAIN":{"J103","J104","J108","U41","U42","U43","U74","U85","U89","U243","U244","U245","U246",
+                         *(f"C{i}" for i in [343,344,702,703,710,711,718]),*(f"U{i}" for i in range(173,224,10)),
                          *(f"C{i}" for i in [472,473,474,*range(529,556),*range(589,593)])}}
     assert underside.get(key,set()) <= set(parts), key
     for ref, f in parts.items():
@@ -63,6 +64,17 @@ def check(folder, key):
         assert all(ref in parts for ref in ["U1","U2","U3","U4","U6","R287","R288","R289","U20","U21","U22","U30","U31",
                                            "U32","U33","U40","U41","U42","U43","U74","U75","U85","U89","J106","J107","SW1","R572","J110","J111","F1","U90",
                                            "R573","R574","R575","R576","C697","C698","C699"])
+        with (Path(__file__).parent/"source/bypass.csv").open(encoding="utf8") as source:
+            aims = {r["capacitor"]:r["proposed_pin"].split(".") for r in csv.DictReader(source)
+                    if r["proposed_pin"].split(".")[0] in {f"U{i}" for i in range(240,247)}}
+        assert len(aims)==13
+        for ref,(owner,pin) in aims.items():
+            pad = parts[owner].FindPadByNumber(pin)
+            near,far = (parts[ref].FindPadByNumber(n) for n in ("1","2"))
+            assert parts[ref].GetLayer()==parts[owner].GetLayer(), ref
+            assert pad.GetNetname()==near.GetNetname() and far.GetNetname().split("/")[-1]=="GND", ref
+            d,g = (k.ToMM((p.GetPosition()-pad.GetPosition()).EuclideanNorm()) for p in (near,far))
+            assert d<g and d<=2.0, (ref,owner,pin,d,g)
         sw=parts["SW1"].GetPosition()
         assert round(k.ToMM(sw.x)-model.x,3)==123 and round(k.ToMM(sw.y)-model.y,3)==1.9
         assert abs(parts["SW1"].GetOrientationDegrees())==180 and not parts["SW1"].IsFlipped()

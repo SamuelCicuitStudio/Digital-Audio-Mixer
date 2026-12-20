@@ -88,7 +88,7 @@ def build(studio):
     text(36, 106, f"Each pair has {count} matching parts and {pins} matching local pad assignments. Read FLEX 01 and AUX 01 once.")
     text(36, 124, "Use the printed MAIN sheet numbers below in the full KiCad PDF. Use the bookmarks here for the common circuits.")
     text(36, 142, "Only the local circuits are compared. Check each external net, converter slot and cable in the complete handoff.")
-    headings = ("FLEX", "Main sheets", "XLR + / -", "P48", "PGA", "ADC / DAC", "Channel", "Relay", "Phones")
+    headings = ("FLEX", "Main sheets", "XLR + / -", "P48", "PGA", "ADC / DAC", "Channel", "TRS mux", "Phones")
     xs = (43,106,212,318,395,466,575,658,728)
     for i in range(13):
         y = 181 + i*24
@@ -100,13 +100,13 @@ def build(studio):
             row, bank = 101+int(i>6), int(i>8)
             values = (f"{i:02}", f"{native[f'Flex{i:02}']}  /  {native[f'Aux{i:02}']}",
                       f"J{row}   {a} / {b}", f"U{107+i*10}", f"U{103+i*10}",
-                      f"U{30+bank} / U{32+bank}", str(i-8*bank), f"K{i}", f"U{302+i*10}")
+                      f"U{30+bank} / U{32+bank}", str(i-8*bank), f"U{303+10*i}", f"U{302+i*10}")
         else:
             values = headings
         for x, field in zip(xs, values, strict=True):
             text(x,y,field,10,(1,1,1) if not i else ink,not i)
     text(36, 511, "Power review", 13, teal, True)
-    text(36, 531, "RPS is a purchased module. Follow its isolated W09 output to MAIN J109. The inlet transfer circuit is outside this drawing.")
+    text(36, 531, "Single switched IEC inlet to the purchased RPS. Follow W09 to J109. Pages 31-33 separate Main from the engineer cue.")
     text(36, 551, "Unpowered review only. Keep USB power links D14 and U86 on hold. Use the complete project for wiring and parts.", 11, (.51,.26,.03), True)
     toc = [[1, "Channel reference", 1], [1, "RPS / purchased module and W09", 2]]
     with fitz.open(studio / "RPS/handoff/BETTY-RPS.pdf") as module:
@@ -122,6 +122,7 @@ def build(studio):
     book.set_toc(toc)
     book.set_metadata({"title":"BETTY C1 | Channel reference and power review"})
     dest = studio / "MAIN/review/channel-reference.pdf"
+    dest.parent.mkdir(parents=True,exist_ok=True)
     book.save(dest, garbage=1, deflate=True)
     book.close()
     with fitz.open(dest) as saved:

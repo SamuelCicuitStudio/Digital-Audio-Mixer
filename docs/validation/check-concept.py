@@ -4,6 +4,7 @@
 import argparse
 import csv
 import tempfile
+import sys
 from pathlib import Path
 from xml.etree import ElementTree
 
@@ -228,6 +229,17 @@ def viewer(page, write):
     with page.expect_download() as download:
         page.locator("#printLabels").click()
     assert download.value.path().read_bytes() == (MECH / "labels/Betty-labels-A4.pdf").read_bytes()
+    if write:
+        # The handbook and README share one set of camera presets and crops.
+        sys.path.insert(0, str(MECH))
+        try:
+            from check_board_view import capture_readme
+        finally:
+            sys.path.pop(0)
+        capture_readme(page)
+        page.set_viewport_size({"width": 1370, "height": 870})
+        page.reload()
+        page.wait_for_function("typeof hit!=='undefined'&&hit.some(Boolean)")
     for view in ("angle","front","rear","ac","bay","top","lid","inside","air","right"):
         page.locator(f"[data-mode={view}]").click()
         if view=="top":
@@ -241,9 +253,8 @@ def viewer(page, write):
         if view=="ac":
             assert "C14" in page.inner_text("#detail")
             assert page.evaluate("iec.X===48 && iec.Y===40 && parts.some(p=>p.k==='IEC-IN'&&hit.includes(p.i))")
-        if write and view in {"angle","front","rear","ac","bay","top","lid"}:
-            stem = "fit" if view=="angle" else view
-            page.locator("#scene").screenshot(path=str(MECH / f"{stem}-view.png"))
+        if write and view in {"ac","bay","top","lid"}:
+            page.locator("#scene").screenshot(path=str(MECH / f"{view}-view.png"))
         if view=="bay":
             page.locator("#options summary").click()
             page.uncheck("#spaces")

@@ -92,8 +92,8 @@ def main_notes(board, note, title):
         "Control_3":"LEVEL / knob to ADC",
         "Control_4":"Radio / SDIO and reset",
         "ControlFilters_Detail":"Control / I2C bias",
-        "Headphones_1":"Monitor / L and R buffers",
-        "Headphones_2":"Output / mute and phones",
+        "Headphones_1":"DAC1 / house and private cue buffers",
+        "Headphones_2":"Output / house mute and private phones",
         "Inhibit_1":"Permit / rail checks and mute",
         "Inhibit_2":"Inhibit / faults and watchdog",
         "Timing_1":"Master / clock synthesis",
@@ -114,7 +114,7 @@ def main_notes(board, note, title):
         "Capture0":"ADC0 / FLEX 01 to 08",
         "Capture1":"ADC1 / FLEX 09 to 12",
         "Playback0":"DAC0 / FLEX 01 to 08",
-        "Playback1":"DAC1 / FLEX 09 to 12 and mix",
+        "Playback1":"DAC1 / FLEX 09-12, Main and cue",
     }
     for page in board.data["sheets"]:
         if page["id"] in pages:
@@ -155,7 +155,7 @@ def main_notes(board, note, title):
         "U30":"FLEX 01 to 08 into ADC_SD0.",
         "U31":"FLEX 09 to 12 into ADC_SD1.",
         "U32":"First eight line drivers.",
-        "U33":"Four lines plus monitor L/R.",
+        "U33":"OUT5/6 house. OUT7/8 cue.",
         "U41":"Count low four clock bits.",
         "U42":"Upper four bits. Divide by 256.",
         "U43":"Match clock logic levels.",
@@ -165,8 +165,8 @@ def main_notes(board, note, title):
         "U74":"Force mute during a fault.",
         "U75":"Check service pulse window.",
         "U76":"Enable one PGA return at a time.",
-        "U240":"Left monitor before line mute.",
-        "U241":"Right monitor before line mute.",
+        "U240":"Main L from U33 OUT5.",
+        "U241":"Main R from U33 OUT6.",
         "J201":"Program U1 at 1V8.",
         "J202":"Debug U2 at 3V3.",
     }.items():

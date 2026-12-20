@@ -15,7 +15,7 @@ In the viewer choose a board, select the front or back, then click a part. **Foc
 | [USB](studio/USB/BETTY-USB.kicad_pcb) | 28.85 × 22 | 4 | J1 and J2 on F, RV1 and J3 on B. H1 and H2 locate the side bracket. | [4 parts and 2 holes](studio/USB/locations.csv) |
 | [TOP](studio/TOP/BETTY-TOP.kicad_pcb) | 195 × 32 | 2 | Upper row on F. J1–J6 take FLEX 01–06, J7 takes MAIN L. Fit W01 before seating the flanges. | [8 parts](studio/TOP/locations.csv) |
 | [BOT](studio/BOT/BETTY-BOT.kicad_pcb) | 195 × 32 | 2 | Lower row on B. J1–J6 take FLEX 07–12, J7 takes MAIN R. Check opposing tails before closing the case. | [8 parts](studio/BOT/locations.csv) |
-| [MAIN](studio/MAIN/BETTY-MAIN.kicad_pcb) | 142 × 92 with two edge recesses | 8 | Both rear LINKs, J110 fan and J111 probe, board harnesses, service headers, digital core, radio, translators, PHYs, clock, converters, monitor and 12 preamps. | [103 parts and 4 holes](studio/MAIN/locations.csv) |
+| [MAIN](studio/MAIN/BETTY-MAIN.kicad_pcb) | 142 × 92 with two edge recesses | 8 | Both rear LINKs, J110 fan and J111 probe, board harnesses, service headers, digital core, radio, translators, PHYs, clock, converters, monitor and 12 preamps. | [120 parts and 4 holes](studio/MAIN/locations.csv) |
 
 The [mounting schedule](../mechanical/board-mounts.csv) covers the enclosure as well. Only six studs or posts pass through PCB laminate. The panel flanges and jack ring carry the other boards. Connector locating pegs belong to the footprints. There is no RF carrier.
 
@@ -25,9 +25,11 @@ U6 is an [8 MiB HyperRAM](../fpga/docs/MEMORY-ARCHITECTURE.md#c1-external-memory
 
 MAIN uses top-entry headers for the two cooling leads. J110 pin 1 is at (4, 45) mm, with pin 4 at (11.62, 45). J111 pin 1 is at (20, 45), with pin 2 at (22, 45). Both are fixed on F.Cu with zero rotation. [W11 and W12](../mechanical/board-cables.csv) use exit midpoints above the header bodies. Check latch access, cable bend, probe clip and rotor clearance with physical samples. Keep fan currents out of the probe and analog reference returns.
 
-Open the [3D review](studio/3dmodels/README.md) for model sources, limitations and the list of parts awaiting placement. The six boards now contain 127 electrical footprints. The [placement register](studio/3dmodels/placements.csv) gives the STEP file for each reference. Keep the shared model directory beside the board directories.
+Open the [3D review](studio/3dmodels/README.md) for model sources, limitations and the list of parts awaiting placement. The six boards now contain 144 electrical footprints. The [placement register](studio/3dmodels/placements.csv) gives the STEP file for each reference. Keep the shared model directory beside the board directories.
 
 The MAIN study now includes U41–U43 for clocking, U74 and U75 for supervision, U85 for PD configuration and U89 for loading. Keep U61 and U80 unplaced. The current 26.9 mm square courtyards have no clear through-board sites with these seats. Review [DC conversion and space](MAIN-POWER-REVIEW.md) and repeat `python -B hardware/main_space.py` after changes to the assembly.
+
+On sheets 32–33 the two house amplifiers U240/U241 and U242 sit on F.Cu. The private cue amplifiers U244/U245 and U243 sit on B.Cu beside J103, with U246 behind the mute section. Filter the [placement list](studio/MAIN/locations.csv) by those references. [Board checks](check_boards.py) verify that all 13 local bypass capacitors face the intended pin, on the same side, within 2 mm between pad centres. Confirm via clearance, switching noise, return loops, thermal pads, cable access and channel isolation when routing.
 
 On MAIN, switch to the back face and look below U2. C529–C555 are the 27 bypass capacitors. C472–C474 share VCAP. The four rows are a proposal for reviewing escape, power and ground vias. Compare [pad-to-ball distances](studio/3dmodels/stm32.csv) with [sheet 35](studio/MAIN/handoff/BETTY-MAIN.pdf#page=35) before moving them.
 
@@ -63,6 +65,6 @@ USB uses 0.25 mm copper-to-edge clearance for the receptacle. TOP and BOT use 0.
 
 ## What the checks cover
 
-[KiCad placement checks](check_boards.py) reopen each board, check mounting datums, matching schematic identifiers, MPNs and pad nets, and compare the enclosure X coordinate of all 80 flat-cable conductors. Each project includes a `placement-drc.json` with the error-level KiCad report. NET, USB, HP, TOP and BOT also run full schematic parity. MAIN checks the placed subset. Its remaining parts still have to be added and placed. The [review register](REVIEW.md) lists missing footprints.
+[KiCad placement checks](check_boards.py) reopen each board, check mounting datums, matching schematic identifiers, MPNs and pad nets, and compare the enclosure X coordinate of all 80 flat-cable conductors. Each project includes a `placement-drc.json` with the error-level KiCad report. NET, USB, HP, TOP and BOT also run full schematic parity. MAIN checks the placed subset. Its remaining parts still have to be added and placed. The [review register](REVIEW.md#power-footprint-studies) lists provisional power patterns and the checks still required.
 
 Run [the rebuild](README.md#rebuild-and-inspect) to a fresh directory. Studio owns the electrical source and schematic export. The board generator uses the exported netlist, local [land patterns](source/BETTY.pretty/) and KiCad 10 libraries. It refuses to replace an edited board. Save manual placement edits separately before regenerating. The viewer reads the actual board edges, pad centres and drills. It approximates footprint extents and pad corners. It has no manufacturing purpose.

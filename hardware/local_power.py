@@ -32,13 +32,14 @@ def organize(tree, path):
                 pins[dev["reference"]+"."+p["number"]] = p.get("net")
         for part in model["components"]:
             fields = part["fields"]
-            target = fields.get("Bypass target") or fields.get("Reference target")
+            target = fields.get("Placement pin") or fields.get("Bypass target") or fields.get("Reference target")
             if not target:
                 continue
             rail, ground = part["between"]
-            assert target.startswith(block["id"]+".") and pins[target]==rail and ground=="GND", target
+            assert target.split(".")[0] in {d["reference"] for d in model["devices"]}, target
+            assert pins[target]==rail and ground=="GND", target
             index.append((part["ref"], part["value"], rail, target))
-    assert len(index)==139
+    assert len(index)==236
     pages = tree["sheets"]
     for page in pages:
         if page["id"].startswith("Flex"):
@@ -63,6 +64,45 @@ def organize(tree, path):
         writer = csv.writer(file)
         writer.writerow(["capacitor","value","supply","proposed_pin"])
         writer.writerows(sorted(index,key=lambda row:int(row[0][1:])))
+
+
+def bank_at_pin(bank, ref, start, y, rail, caps, side=1, pitch=9, spacing=17):
+    """Two caps per branch, with an extra branch at high-count pins.
+
+    Work in Studio's 1.27 mm grid. The first column clears the power symbol
+    and the second leaves room for stacked ratings. Keep both ground symbols
+    below their capacitor. Each tagged capacitor still wires to its pin.
+    """
+    from studio import connections
+    from studio.folio import mm
+
+    def tap(x, v):
+        connections.tap(bank.items, (mm(x), mm(v)), ref)
+
+    assert 1 <= len(caps) <= 4
+    spine = start + 4*side
+    upper = y-spacing//2 if len(caps)>2 else y
+    bank.wire(start,y,spine,y)
+    bank.wire(spine,upper,spine,upper-2)
+    bank.power(spine,upper-2,rail)
+    if upper != y:
+        bank.wire(spine,upper,spine,y)
+        bank.wire(spine,y,spine,upper+spacing)
+        tap(spine,y)
+    tap(spine,upper)
+    for i,(part,tag) in enumerate(caps):
+        row = upper+(i//2)*spacing
+        first = start + side*(8 if len(caps)>2 else 10)
+        x = first+side*pitch*(i%2)
+        bank.wire(first if i%2 else spine,row,x,row)
+        if not i%2 and i+1<len(caps):
+            tap(x,row)
+        if tag:
+            bank.note(x-1 if side>0 else x-7,row-1,tag)
+        bank.wire(x,row,x,row+4)
+        g,a,b = bank.two(part,rail,x,row+4,0,1,text_side=side)
+        bank.wire(a,b,a,b+2)
+        bank.power(a,b+2,g)
 
 
 def install():

@@ -36,8 +36,12 @@ def organize(tree):
             filt = "Filter"+ch
             join(aux, f"AUX {ch} / converter filters, line drive and dual mono",
                  filt, aux, banks=[("Capture and playback", before[filt])])
-        join("Codec"+bank, "Bank "+bank+" / "+("FLEX 01-08" if row=="L" else "FLEX 09-12 and monitor"),
+        join("Codec"+bank, "Bank "+bank+" / "+("FLEX 01-08" if row=="L" else "FLEX 09-12, Main and cue"),
              "Capture"+bank, "Playback"+bank)
+
+    join("Headphones_1", "DAC1 / Main and private cue reconstruction", "Headphones_1",
+         banks=[("House to U242", ["U240","U241"]), ("Cue to U243", ["U244","U245"])],
+         order=["U240","U241","U244","U245"])
 
     # W09 enters the steering stage before the local switching converters.
     # J109 supplies AC_24V, never mains. D14 and U86 remain on assembly hold.

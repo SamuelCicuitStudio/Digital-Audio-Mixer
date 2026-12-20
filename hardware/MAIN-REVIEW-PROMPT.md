@@ -2,7 +2,8 @@
 
 Read the [live C1 handoff](../fpga/docs/LIVE-C1.md#main-schematic-handoff) before revising audio and clock sheets. Treat the following as explicit review items.
 
-* On sheets 31–33 retain U33 OUT5/6 for Main. Bring OUT7P/N and OUT8P/N to private PHONES L/R with separate reconstruction, mute and protection. Show pads 27/26 and 25/24 in the sheet notes and confirm the DAC operating mode. Remove the Main tap only after the cue replacement has a verified signal path. Confirm the shared hardware veto can silence both paths while the engineer can listen with the PA muted.
+* On sheets 31–33 check U33 OUT5/6 through U240/U241 and U242 to Main. Verify OUT7P/N and OUT8P/N on pads 27/26 and 25/24 through U244/U245 to U243 and J103. Confirm the DAC mode and load protection. Test the independent U82 requests at U246 and the common veto from U43. A private listen must leave house audio unchanged.
+* Keep mechanical signal relays out of MAIN. On [Aux01](studio/MAIN/handoff/BETTY-MAIN.pdf#page=5) and Aux12 follow the MAX14778 TRS selector, both independent amplifier outputs and the local pump capacitors. Check [off-state voltage, load and mute requirements](MAIN-POWER-REVIEW.md#solid-state-flex-switching) separately from the XLR PhotoMOS feed.
 * Check U15 clock translation to both STM32 SAI blocks and U10 data translation in both directions. Account for both translator delays in the [96 kHz timing budget](../fpga/docs/LIVE-C1.md#why-usb-playback-samples-a-full-cycle-later). Review the synchronous divider, output marker phase, duty cycle and reset at U40–U43. Preserve the 95-pad map unless the review uncovers a specific conflict.
 * Keep U6 available for expansion. No live monitor requires its DDR interface. Do not treat internal packet simulations as physical LINK or NETWORK validation. Record which signal, component and test close each remaining issue.
 

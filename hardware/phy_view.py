@@ -109,6 +109,8 @@ def render(model, work):
     bank.note(-82,12,"W05 to NET J2" if header else "Rear panel / "+j)
     bank.note(-82,17,"Pairs 12, 36, 45, 78")
     bank.note(-82,22,"G bond under review")
+    bank.note(-82,27,"Bypass at pin.")
+    bank.note(-82,31,"Short GND loop.")
 
     # The 25 MHz oscillator sits directly on XI. Its bypass branches off VDD.
     x,net = edge([15],-1,43)
@@ -175,35 +177,29 @@ def render(model, work):
     bank.wire(x+4,138,x+4,140)
     bank.power(x+4,140,net)
 
-    # Each two-capacitor pair is explicitly associated with its package pad.
-    bank.note(-82,65,"Bypass at tagged pins. Short GND returns.")
-    for pads,y in [([6,24],70),([31,42],89),([19,30,41],108),([3,9],127)]:
-        start,net = edge(pads,-1,y)
-        bank.wire(start,y,-22,y)
-        bank.wire(-22,y,-22,y-2)
-        bank.power(-22,y-2,net)
-        tap(-22,y)
-        start = -22
-        for i,pad in enumerate(pads):
-            target = u+"."+str(pad)
-            group = [p for p in by_net[net] if p["fields"]["Bypass target"]==target]
-            assert len(group)==2
-            for k,c in enumerate(group):
-                x = -28 - 20*i - 9*k
-                bank.wire(start,y,x,y)
-                if k==0:
-                    bank.note(x-11,y-1,target+" / "+pins[u][str(pad)][0])
-                bank.wire(x,y,x,y+4)
-                g,a,b = bank.two(c["ref"],net,x,y+4,0,1,text_side=-1)
-                bank.wire(a,b,a,b+2)
-                bank.power(a,b+2,g)
-                if k==0 or i+1<len(pads):
-                    tap(x,y)
-                start = x
+    # One pin per row. The second power unit fits below the jack so each
+    # capacitor pair has a short, visible path and its own supply symbol.
+    from local_power import bank_at_pin
     ident = "Studio_PHY:DP83867_"+u
-    outline(ident,u,11,141,art)
-    bank.stamp(u,ident,0,0,used,fy=-5)
-    bank.limit(-11,0,22,141)
+    for unit,(x,top,half,height,pads) in enumerate((
+        (0,0,11,141,[6,24,31,42]),(-48,63,7,73,[19,30,41,3,9])
+    ),1):
+        if unit==2:
+            art,used=[],[]
+        for i,pad in enumerate(pads):
+            y=(70+19*i) if unit==1 else (67+15*i)
+            net = pins[u][str(pad)][1]
+            target = u+"."+str(pad)
+            group = [(p["ref"],"") for p in by_net[net] if p["fields"]["Bypass target"]==target]
+            assert len(group)==2
+            used.append(str(pad))
+            start=bank.edge(u,([str(pad)],net,None,None,None),-1,x-half-3,y,art,center=x,mid=top)
+            bank_at_pin(bank,u,start,y,net,group,-1)
+            # Each row has one visible numbered supply pin and one pair.
+        art.append(f"(rectangle(start {pt(-half,0)})(end {pt(half,-height)})(stroke(width 0.254)(type default))(fill(type background)))")
+        project.unit(ident,u,unit,"".join(art))
+        bank.stamp(u,ident,x,top,used,unit=unit,fy=-5)
+        bank.limit(x-half,top,2*half,height)
     return functional.finish(model,work,bank,missing)
 
 

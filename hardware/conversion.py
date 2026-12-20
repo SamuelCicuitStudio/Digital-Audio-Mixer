@@ -14,7 +14,7 @@ def codecs(b, ic, facts, section):
 
         def outputs(*nums):
             names = [
-                ("OUT" + str(k * 8 + n) if k * 8 + n <= 12 else {5: "MIX_L", 6: "MIX_R"}.get(n)) for n in nums
+                ("OUT" + str(k * 8 + n) if k * 8 + n <= 12 else {5: "MIX_L", 6: "MIX_R", 7: "CUE_L", 8: "CUE_R"}.get(n)) for n in nums
             ]
             return [ch + "_" + s if ch else "-" for ch in names for s in "NP"]
 

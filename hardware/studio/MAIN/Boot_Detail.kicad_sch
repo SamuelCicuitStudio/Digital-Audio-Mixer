@@ -3051,8 +3051,8 @@
 		(uuid "f6007726-94f8-512e-85cb-4ce167b46053")
 	)
 	(symbol
-		(lib_id "power:VCC")
-		(at 64.77 166.37 0)
+		(lib_id "power:GND")
+		(at 36.83 328.93 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3060,9 +3060,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "0816d7af-28a7-50c7-887e-fa67b7112092")
-		(property "Reference" "#PWR1294"
-			(at 64.77 166.37 0)
+		(uuid "0b57f829-8483-55ad-a976-86b5b520b92f")
+		(property "Reference" "#PWR1390"
+			(at 36.83 328.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3072,8 +3072,8 @@
 				)
 			)
 		)
-		(property "Value" "1V8"
-			(at 64.77 161.92 0)
+		(property "Value" "GND"
+			(at 36.83 332.74 0)
 			(show_name no)
 			(do_not_autoplace yes)
 			(effects
@@ -3083,7 +3083,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 64.77 166.37 0)
+			(at 36.83 328.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3094,7 +3094,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 64.77 166.37 0)
+			(at 36.83 328.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3105,7 +3105,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 64.77 166.37 0)
+			(at 36.83 328.93 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3115,12 +3115,310 @@
 			)
 		)
 		(pin "1"
-			(uuid "2fcc1611-550a-5524-83ce-f3333b560a7f")
+			(uuid "4d325834-656f-58bb-9ead-34b174fd8b24")
 		)
 		(instances
 			(project "BETTY-MAIN"
 				(path "/8d95a259-e8d8-512d-990d-0686561d92c7/281e5ff1-981d-5b79-9e43-3d162de55bd3/d4758fbc-106e-5990-a99d-803060755895"
-					(reference "#PWR1294")
+					(reference "#PWR1390")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SCStudio_Power:Return")
+		(at 219.71 92.71 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0c970d11-1c84-596c-9716-7fb934a93f8a")
+		(property "Reference" "#PWR1387"
+			(at 219.71 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 219.71 97.79 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 219.71 92.71 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 219.71 92.71 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 219.71 92.71 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1ae42ab9-86b9-5ddf-b884-6740084c4370")
+		)
+		(instances
+			(project "BETTY-MAIN"
+				(path "/8d95a259-e8d8-512d-990d-0686561d92c7/281e5ff1-981d-5b79-9e43-3d162de55bd3/d4758fbc-106e-5990-a99d-803060755895"
+					(reference "#PWR1387")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SCStudio_Power:Rail")
+		(at 219.71 81.28 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0d24ffb6-6fec-513e-b22b-7728ed512264")
+		(property "Reference" "#PWR1386"
+			(at 219.71 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "3V3"
+			(at 219.71 76.2 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 219.71 81.28 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 219.71 81.28 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 219.71 81.28 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3b5d2996-2bc6-5c27-9607-210528d63991")
+		)
+		(instances
+			(project "BETTY-MAIN"
+				(path "/8d95a259-e8d8-512d-990d-0686561d92c7/281e5ff1-981d-5b79-9e43-3d162de55bd3/d4758fbc-106e-5990-a99d-803060755895"
+					(reference "#PWR1386")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VCC")
+		(at 64.77 212.09 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0e3be49f-bc1d-5da3-bed8-281730ca0e64")
+		(property "Reference" "#PWR1382"
+			(at 64.77 212.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1V8"
+			(at 64.77 207.64 0)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 64.77 212.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 64.77 212.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 64.77 212.09 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8a5ee1db-9661-5082-b57a-5edc3f72bb1c")
+		)
+		(instances
+			(project "BETTY-MAIN"
+				(path "/8d95a259-e8d8-512d-990d-0686561d92c7/281e5ff1-981d-5b79-9e43-3d162de55bd3/d4758fbc-106e-5990-a99d-803060755895"
+					(reference "#PWR1382")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SCStudio_Power:Return")
+		(at 148.59 92.71 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "117e0360-2deb-55d8-8ec0-42dab301495b")
+		(property "Reference" "#PWR1385"
+			(at 148.59 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 148.59 97.79 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 148.59 92.71 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 148.59 92.71 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 148.59 92.71 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9c8d7c0a-bcfe-568e-a9d5-4e1084ea94b9")
+		)
+		(instances
+			(project "BETTY-MAIN"
+				(path "/8d95a259-e8d8-512d-990d-0686561d92c7/281e5ff1-981d-5b79-9e43-3d162de55bd3/d4758fbc-106e-5990-a99d-803060755895"
+					(reference "#PWR1385")
 					(unit 1)
 				)
 			)
@@ -3333,158 +3631,6 @@
 			(project "BETTY-MAIN"
 				(path "/8d95a259-e8d8-512d-990d-0686561d92c7/281e5ff1-981d-5b79-9e43-3d162de55bd3/d4758fbc-106e-5990-a99d-803060755895"
 					(reference "R231")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:VCC")
-		(at 66.04 92.71 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "187269be-0cf0-54de-83d1-275887ad2148")
-		(property "Reference" "#PWR1292"
-			(at 66.04 92.71 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "1V8"
-			(at 66.04 88.26 0)
-			(show_name no)
-			(do_not_autoplace yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 66.04 92.71 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 66.04 92.71 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 66.04 92.71 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "a82de6ff-0b9f-5e80-941d-e52ff0812660")
-		)
-		(instances
-			(project "BETTY-MAIN"
-				(path "/8d95a259-e8d8-512d-990d-0686561d92c7/281e5ff1-981d-5b79-9e43-3d162de55bd3/d4758fbc-106e-5990-a99d-803060755895"
-					(reference "#PWR1292")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:VCC")
-		(at 130.81 298.45 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "1ce10112-42fc-5dfc-b3ba-36826235fb76")
-		(property "Reference" "#PWR1305"
-			(at 130.81 298.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "1V8"
-			(at 130.81 294 0)
-			(show_name no)
-			(do_not_autoplace yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 130.81 298.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 130.81 298.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 130.81 298.45 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "db2fbc25-e4c0-5bc0-be17-592bc7cb1217")
-		)
-		(instances
-			(project "BETTY-MAIN"
-				(path "/8d95a259-e8d8-512d-990d-0686561d92c7/281e5ff1-981d-5b79-9e43-3d162de55bd3/d4758fbc-106e-5990-a99d-803060755895"
-					(reference "#PWR1305")
 					(unit 1)
 				)
 			)
@@ -3832,82 +3978,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:VCC")
-		(at 36.83 298.45 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "39dd74f6-b715-5911-bb56-8af658d9b2f3")
-		(property "Reference" "#PWR1302"
-			(at 36.83 298.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "3V3"
-			(at 36.83 294 0)
-			(show_name no)
-			(do_not_autoplace yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 36.83 298.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 36.83 298.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 36.83 298.45 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "d09596e7-731b-5d47-83df-e20ccb04a78f")
-		)
-		(instances
-			(project "BETTY-MAIN"
-				(path "/8d95a259-e8d8-512d-990d-0686561d92c7/281e5ff1-981d-5b79-9e43-3d162de55bd3/d4758fbc-106e-5990-a99d-803060755895"
-					(reference "#PWR1302")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 66.04 106.68 0)
 		(unit 1)
@@ -3917,8 +3987,8 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "3a70336e-c842-593e-bccf-9b1672eee883")
-		(property "Reference" "#PWR1291"
+		(uuid "3ac9e6f9-47af-5f66-bb30-29f14f0fa4bd")
+		(property "Reference" "#PWR1378"
 			(at 66.04 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -3972,88 +4042,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "181b3ada-13ae-504f-8ab6-39671ca1a9b2")
+			(uuid "3e493be2-c004-53da-9f4e-1bbafaea65c9")
 		)
 		(instances
 			(project "BETTY-MAIN"
 				(path "/8d95a259-e8d8-512d-990d-0686561d92c7/281e5ff1-981d-5b79-9e43-3d162de55bd3/d4758fbc-106e-5990-a99d-803060755895"
-					(reference "#PWR1291")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 85.09 240.03 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "4006dbfd-e01a-5126-b21d-9d98fb065302")
-		(property "Reference" "#PWR1296"
-			(at 85.09 240.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 85.09 243.84 0)
-			(show_name no)
-			(do_not_autoplace yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 85.09 240.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 85.09 240.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 85.09 240.03 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "7bdae54a-2b6e-5a81-a580-257febf51ec3")
-		)
-		(instances
-			(project "BETTY-MAIN"
-				(path "/8d95a259-e8d8-512d-990d-0686561d92c7/281e5ff1-981d-5b79-9e43-3d162de55bd3/d4758fbc-106e-5990-a99d-803060755895"
-					(reference "#PWR1296")
+					(reference "#PWR1378")
 					(unit 1)
 				)
 			)
@@ -4201,8 +4195,8 @@
 		)
 	)
 	(symbol
-		(lib_id "SCStudio_Power:Return")
-		(at 219.71 92.71 0)
+		(lib_id "SCStudio_Power:Rail")
+		(at 148.59 81.28 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4210,9 +4204,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "436cc3e5-1ab1-51ce-8047-68c48586dd44")
-		(property "Reference" "#PWR1300"
-			(at 219.71 92.71 0)
+		(uuid "4bccb5a1-8b4e-53ac-a6f8-cc482b0da7c9")
+		(property "Reference" "#PWR1384"
+			(at 148.59 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4222,8 +4216,8 @@
 				)
 			)
 		)
-		(property "Value" "GND"
-			(at 219.71 97.79 0)
+		(property "Value" "1V8"
+			(at 148.59 76.2 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4233,7 +4227,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 219.71 92.71 0)
+			(at 148.59 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4243,7 +4237,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 219.71 92.71 0)
+			(at 148.59 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4253,7 +4247,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 219.71 92.71 0)
+			(at 148.59 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4263,12 +4257,88 @@
 			)
 		)
 		(pin "1"
-			(uuid "5ca51a65-fd3a-5528-bf20-0f0d9eda6272")
+			(uuid "d9d6cdfc-844f-53e5-81c6-3220dad50487")
 		)
 		(instances
 			(project "BETTY-MAIN"
 				(path "/8d95a259-e8d8-512d-990d-0686561d92c7/281e5ff1-981d-5b79-9e43-3d162de55bd3/d4758fbc-106e-5990-a99d-803060755895"
-					(reference "#PWR1300")
+					(reference "#PWR1384")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VCC")
+		(at 229.87 298.45 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4d132611-9a3e-538c-8ece-47ed7a806785")
+		(property "Reference" "#PWR1394"
+			(at 229.87 298.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1V8"
+			(at 229.87 294 0)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 229.87 298.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 229.87 298.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 229.87 298.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5e844761-c8a8-5543-9d47-bdae00718d42")
+		)
+		(instances
+			(project "BETTY-MAIN"
+				(path "/8d95a259-e8d8-512d-990d-0686561d92c7/281e5ff1-981d-5b79-9e43-3d162de55bd3/d4758fbc-106e-5990-a99d-803060755895"
+					(reference "#PWR1394")
 					(unit 1)
 				)
 			)
@@ -4487,8 +4557,8 @@
 		)
 	)
 	(symbol
-		(lib_id "SCStudio_Power:Rail")
-		(at 219.71 81.28 0)
+		(lib_id "power:VCC")
+		(at 83.82 298.45 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4496,9 +4566,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "7cf3f335-5314-51d4-ae15-26c0c39ff140")
-		(property "Reference" "#PWR1299"
-			(at 219.71 81.28 0)
+		(uuid "64bd70bd-ecfe-5829-aa07-532b1243b3ea")
+		(property "Reference" "#PWR1391"
+			(at 83.82 298.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4508,10 +4578,10 @@
 				)
 			)
 		)
-		(property "Value" "3V3"
-			(at 219.71 76.2 0)
+		(property "Value" "1V8"
+			(at 83.82 294 0)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4519,7 +4589,8 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 219.71 81.28 0)
+			(at 83.82 298.45 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4529,7 +4600,8 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 219.71 81.28 0)
+			(at 83.82 298.45 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4539,7 +4611,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 219.71 81.28 0)
+			(at 83.82 298.45 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4549,12 +4621,240 @@
 			)
 		)
 		(pin "1"
-			(uuid "84e0b613-dfac-56e6-a5ca-2f2762406e29")
+			(uuid "4f7d7a1f-eb2e-516f-a2e4-4e85de93bb16")
 		)
 		(instances
 			(project "BETTY-MAIN"
 				(path "/8d95a259-e8d8-512d-990d-0686561d92c7/281e5ff1-981d-5b79-9e43-3d162de55bd3/d4758fbc-106e-5990-a99d-803060755895"
-					(reference "#PWR1299")
+					(reference "#PWR1391")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VCC")
+		(at 64.77 166.37 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "6de28639-0d32-54bb-b1cc-3711e60ee535")
+		(property "Reference" "#PWR1381"
+			(at 64.77 166.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1V8"
+			(at 64.77 161.92 0)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 64.77 166.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 64.77 166.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 64.77 166.37 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "aca641ef-bfdd-5867-b545-8fd386c90c7d")
+		)
+		(instances
+			(project "BETTY-MAIN"
+				(path "/8d95a259-e8d8-512d-990d-0686561d92c7/281e5ff1-981d-5b79-9e43-3d162de55bd3/d4758fbc-106e-5990-a99d-803060755895"
+					(reference "#PWR1381")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VCC")
+		(at 177.8 298.45 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7c1c7bda-6886-51f6-9691-8df52118fc07")
+		(property "Reference" "#PWR1393"
+			(at 177.8 298.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1V8"
+			(at 177.8 294 0)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 177.8 298.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 177.8 298.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 177.8 298.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "292a4e1f-5e14-561b-9bf7-a9ac5e19efca")
+		)
+		(instances
+			(project "BETTY-MAIN"
+				(path "/8d95a259-e8d8-512d-990d-0686561d92c7/281e5ff1-981d-5b79-9e43-3d162de55bd3/d4758fbc-106e-5990-a99d-803060755895"
+					(reference "#PWR1393")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VCC")
+		(at 63.5 128.27 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7db3f278-f222-5b56-9a4b-1997cec7f3f9")
+		(property "Reference" "#PWR1380"
+			(at 63.5 128.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1V8"
+			(at 63.5 123.82 0)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 63.5 128.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 63.5 128.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 63.5 128.27 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "dd46f89f-8f52-538c-ad67-bf1e43659c6c")
+		)
+		(instances
+			(project "BETTY-MAIN"
+				(path "/8d95a259-e8d8-512d-990d-0686561d92c7/281e5ff1-981d-5b79-9e43-3d162de55bd3/d4758fbc-106e-5990-a99d-803060755895"
+					(reference "#PWR1380")
 					(unit 1)
 				)
 			)
@@ -4848,82 +5148,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:VCC")
-		(at 64.77 212.09 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "9d6b3a2a-9561-56b0-b854-c2fd00fa150f")
-		(property "Reference" "#PWR1295"
-			(at 64.77 212.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "1V8"
-			(at 64.77 207.64 0)
-			(show_name no)
-			(do_not_autoplace yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 64.77 212.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 64.77 212.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 64.77 212.09 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "4efe4580-3fab-59c6-9285-89baeb9c5cbc")
-		)
-		(instances
-			(project "BETTY-MAIN"
-				(path "/8d95a259-e8d8-512d-990d-0686561d92c7/281e5ff1-981d-5b79-9e43-3d162de55bd3/d4758fbc-106e-5990-a99d-803060755895"
-					(reference "#PWR1295")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "SCStudio_Power:Return")
 		(at 219.71 114.3 0)
 		(unit 1)
@@ -4933,8 +5157,8 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "9f85d2a7-7537-5739-8a23-e950b9bfe783")
-		(property "Reference" "#PWR1301"
+		(uuid "9a66ed62-bb7d-5b29-a9d1-e4aefacb4f6a")
+		(property "Reference" "#PWR1388"
 			(at 219.71 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -4986,12 +5210,164 @@
 			)
 		)
 		(pin "1"
-			(uuid "eae5826d-e510-5073-ba57-e36ee00ed459")
+			(uuid "66078dbe-3a33-5fc6-9b42-0381a0a64fcb")
 		)
 		(instances
 			(project "BETTY-MAIN"
 				(path "/8d95a259-e8d8-512d-990d-0686561d92c7/281e5ff1-981d-5b79-9e43-3d162de55bd3/d4758fbc-106e-5990-a99d-803060755895"
-					(reference "#PWR1301")
+					(reference "#PWR1388")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VCC")
+		(at 36.83 298.45 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9fba7648-69b6-5a07-9ebf-6ab119dbe54c")
+		(property "Reference" "#PWR1389"
+			(at 36.83 298.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "3V3"
+			(at 36.83 294 0)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 36.83 298.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 36.83 298.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 36.83 298.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "eceba6b7-ea86-591f-9dbf-8e9b2639c83f")
+		)
+		(instances
+			(project "BETTY-MAIN"
+				(path "/8d95a259-e8d8-512d-990d-0686561d92c7/281e5ff1-981d-5b79-9e43-3d162de55bd3/d4758fbc-106e-5990-a99d-803060755895"
+					(reference "#PWR1389")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VCC")
+		(at 130.81 298.45 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a1966869-4d23-5fb8-a964-72e6b0a9faaa")
+		(property "Reference" "#PWR1392"
+			(at 130.81 298.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1V8"
+			(at 130.81 294 0)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 130.81 298.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 130.81 298.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 130.81 298.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "33e7584c-e089-59f4-80b3-81130325bc75")
+		)
+		(instances
+			(project "BETTY-MAIN"
+				(path "/8d95a259-e8d8-512d-990d-0686561d92c7/281e5ff1-981d-5b79-9e43-3d162de55bd3/d4758fbc-106e-5990-a99d-803060755895"
+					(reference "#PWR1392")
 					(unit 1)
 				)
 			)
@@ -5211,7 +5587,7 @@
 	)
 	(symbol
 		(lib_id "power:VCC")
-		(at 63.5 128.27 0)
+		(at 66.04 92.71 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5219,9 +5595,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "a55938a5-deb2-5e73-a03b-7e4d4f3e4a4b")
-		(property "Reference" "#PWR1293"
-			(at 63.5 128.27 0)
+		(uuid "a79e5d05-fbd1-581c-83cb-213308ab7573")
+		(property "Reference" "#PWR1379"
+			(at 66.04 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5232,7 +5608,7 @@
 			)
 		)
 		(property "Value" "1V8"
-			(at 63.5 123.82 0)
+			(at 66.04 88.26 0)
 			(show_name no)
 			(do_not_autoplace yes)
 			(effects
@@ -5242,7 +5618,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 63.5 128.27 0)
+			(at 66.04 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5253,7 +5629,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 63.5 128.27 0)
+			(at 66.04 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5264,7 +5640,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 63.5 128.27 0)
+			(at 66.04 92.71 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5274,162 +5650,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "6db6a4bc-c7c9-58b6-9e65-45098455ca1d")
+			(uuid "8ceb4578-a851-5a8c-a325-45e609c03f1b")
 		)
 		(instances
 			(project "BETTY-MAIN"
 				(path "/8d95a259-e8d8-512d-990d-0686561d92c7/281e5ff1-981d-5b79-9e43-3d162de55bd3/d4758fbc-106e-5990-a99d-803060755895"
-					(reference "#PWR1293")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "SCStudio_Power:Rail")
-		(at 148.59 81.28 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "ab1391bc-e412-5388-8f59-c196fdb0fc8b")
-		(property "Reference" "#PWR1297"
-			(at 148.59 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "1V8"
-			(at 148.59 76.2 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 148.59 81.28 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 148.59 81.28 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 148.59 81.28 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "d5a12b70-bc52-5879-a236-e35c7d014b3d")
-		)
-		(instances
-			(project "BETTY-MAIN"
-				(path "/8d95a259-e8d8-512d-990d-0686561d92c7/281e5ff1-981d-5b79-9e43-3d162de55bd3/d4758fbc-106e-5990-a99d-803060755895"
-					(reference "#PWR1297")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:VCC")
-		(at 83.82 298.45 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "ac4f9635-2f3a-5a2b-9195-e46aa9ed85d7")
-		(property "Reference" "#PWR1304"
-			(at 83.82 298.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "1V8"
-			(at 83.82 294 0)
-			(show_name no)
-			(do_not_autoplace yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 83.82 298.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 83.82 298.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 83.82 298.45 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "400c0e26-293a-587e-8148-ab5d9660bec5")
-		)
-		(instances
-			(project "BETTY-MAIN"
-				(path "/8d95a259-e8d8-512d-990d-0686561d92c7/281e5ff1-981d-5b79-9e43-3d162de55bd3/d4758fbc-106e-5990-a99d-803060755895"
-					(reference "#PWR1304")
+					(reference "#PWR1379")
 					(unit 1)
 				)
 			)
@@ -5437,7 +5663,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 36.83 328.93 0)
+		(at 85.09 240.03 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5445,9 +5671,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "b2c467de-3ff2-578e-932d-088d5a99e677")
-		(property "Reference" "#PWR1303"
-			(at 36.83 328.93 0)
+		(uuid "ab8a5241-14a2-59af-9d7b-aaa957a007ac")
+		(property "Reference" "#PWR1383"
+			(at 85.09 240.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5458,7 +5684,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 36.83 332.74 0)
+			(at 85.09 243.84 0)
 			(show_name no)
 			(do_not_autoplace yes)
 			(effects
@@ -5468,7 +5694,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 36.83 328.93 0)
+			(at 85.09 240.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5479,7 +5705,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 36.83 328.93 0)
+			(at 85.09 240.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5490,7 +5716,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 36.83 328.93 0)
+			(at 85.09 240.03 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5500,12 +5726,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "35cc16ec-2e2d-56d9-94dc-ef30dab8dd79")
+			(uuid "87428ed8-f05a-534e-81e1-a42f6446b8c7")
 		)
 		(instances
 			(project "BETTY-MAIN"
 				(path "/8d95a259-e8d8-512d-990d-0686561d92c7/281e5ff1-981d-5b79-9e43-3d162de55bd3/d4758fbc-106e-5990-a99d-803060755895"
-					(reference "#PWR1303")
+					(reference "#PWR1383")
 					(unit 1)
 				)
 			)
@@ -5626,156 +5852,6 @@
 			(project "BETTY-MAIN"
 				(path "/8d95a259-e8d8-512d-990d-0686561d92c7/281e5ff1-981d-5b79-9e43-3d162de55bd3/d4758fbc-106e-5990-a99d-803060755895"
 					(reference "J202")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "SCStudio_Power:Return")
-		(at 148.59 92.71 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "d18d2a3d-89ec-5438-8869-b9971ca0fc6c")
-		(property "Reference" "#PWR1298"
-			(at 148.59 92.71 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 148.59 97.79 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 148.59 92.71 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 148.59 92.71 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 148.59 92.71 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "3f2aac45-9b02-56aa-a15b-ea2f9b990027")
-		)
-		(instances
-			(project "BETTY-MAIN"
-				(path "/8d95a259-e8d8-512d-990d-0686561d92c7/281e5ff1-981d-5b79-9e43-3d162de55bd3/d4758fbc-106e-5990-a99d-803060755895"
-					(reference "#PWR1298")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:VCC")
-		(at 229.87 298.45 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "d1936749-013a-5631-a738-7ad1adc801a3")
-		(property "Reference" "#PWR1307"
-			(at 229.87 298.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "1V8"
-			(at 229.87 294 0)
-			(show_name no)
-			(do_not_autoplace yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 229.87 298.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 229.87 298.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 229.87 298.45 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "3264e9c3-0011-527d-9aea-ffd549b4e0fc")
-		)
-		(instances
-			(project "BETTY-MAIN"
-				(path "/8d95a259-e8d8-512d-990d-0686561d92c7/281e5ff1-981d-5b79-9e43-3d162de55bd3/d4758fbc-106e-5990-a99d-803060755895"
-					(reference "#PWR1307")
 					(unit 1)
 				)
 			)
@@ -6331,82 +6407,6 @@
 			(project "BETTY-MAIN"
 				(path "/8d95a259-e8d8-512d-990d-0686561d92c7/281e5ff1-981d-5b79-9e43-3d162de55bd3/d4758fbc-106e-5990-a99d-803060755895"
 					(reference "J201")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:VCC")
-		(at 177.8 298.45 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "fd65e811-d3bf-5a52-81ff-0bce4e83108b")
-		(property "Reference" "#PWR1306"
-			(at 177.8 298.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "1V8"
-			(at 177.8 294 0)
-			(show_name no)
-			(do_not_autoplace yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 177.8 298.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 177.8 298.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 177.8 298.45 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "74835951-be61-5c1c-9efa-fb2d7d8c6190")
-		)
-		(instances
-			(project "BETTY-MAIN"
-				(path "/8d95a259-e8d8-512d-990d-0686561d92c7/281e5ff1-981d-5b79-9e43-3d162de55bd3/d4758fbc-106e-5990-a99d-803060755895"
-					(reference "#PWR1306")
 					(unit 1)
 				)
 			)

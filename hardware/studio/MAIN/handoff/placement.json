@@ -13371,6 +13371,8 @@
           "U225",
           "U240",
           "U241",
+          "U244",
+          "U245",
           "U33"
         ],
         "F09_DRIVE_N": [
@@ -15770,6 +15772,8 @@
           "U225",
           "U240",
           "U241",
+          "U244",
+          "U245",
           "U33"
         ],
         "F10_DRIVE_N": [
@@ -17447,6 +17451,8 @@
           "U225",
           "U240",
           "U241",
+          "U244",
+          "U245",
           "U33"
         ],
         "F11_DRIVE_N": [
@@ -19124,6 +19130,8 @@
           "U215",
           "U240",
           "U241",
+          "U244",
+          "U245",
           "U33"
         ],
         "F12_DRIVE_N": [
@@ -19463,7 +19471,7 @@
     },
     {
       "id": "d4ba79c155ed",
-      "name": "MON_L / line",
+      "name": "House to U242",
       "blocks": [
         "U240"
       ],
@@ -19497,6 +19505,8 @@
           "U215",
           "U225",
           "U241",
+          "U244",
+          "U245",
           "U33"
         ],
         "MIX_L_N": [
@@ -19604,7 +19614,7 @@
     },
     {
       "id": "3c839694136e",
-      "name": "MON_R / line",
+      "name": "House to U242",
       "blocks": [
         "U241"
       ],
@@ -19638,6 +19648,8 @@
           "U215",
           "U225",
           "U240",
+          "U244",
+          "U245",
           "U33"
         ],
         "MIX_R_N": [
@@ -19745,13 +19757,14 @@
     },
     {
       "id": "3b1a4fd1b210",
-      "name": "Output / mute and phones",
+      "name": "Output / house mute and private phones",
       "blocks": [
         "U242"
       ],
       "anchors": [
         "U242",
         "U243",
+        "U246",
         "J103"
       ],
       "references": [
@@ -19759,6 +19772,7 @@
         "C342",
         "C343",
         "C344",
+        "C718",
         "J103",
         "R217",
         "R218",
@@ -19770,18 +19784,37 @@
         "R224",
         "R225",
         "R226",
+        "R589",
+        "R590",
+        "R591",
         "U242",
-        "U243"
+        "U243",
+        "U246"
       ],
       "circuitSheets": [
         "Headphones_2"
       ],
       "interfaces": {
-        "HP_ENABLE": [
-          "U43"
+        "HP_REQ": [
+          "U81"
         ],
         "LINE_FAULT_N": [
           "J203"
+        ],
+        "LINE_REQ": [
+          "U81"
+        ],
+        "LISTEN_L_N": [
+          "U244"
+        ],
+        "LISTEN_L_P": [
+          "U244"
+        ],
+        "LISTEN_R_N": [
+          "U245"
+        ],
+        "LISTEN_R_P": [
+          "U245"
         ],
         "MAIN_L_N": [
           "J101"
@@ -19806,6 +19839,9 @@
         ],
         "MON_R_P": [
           "U241"
+        ],
+        "OUT_PERMIT": [
+          "U43"
         ]
       },
       "pcbNotes": [
@@ -19827,7 +19863,8 @@
             "returnPins": [
               "U242.3",
               "U242.17",
-              "U243.3"
+              "U243.3",
+              "U246.4"
             ],
             "capacitors": [
               "C342",
@@ -19852,7 +19889,8 @@
             "returnPins": [
               "U242.3",
               "U242.17",
-              "U243.3"
+              "U243.3",
+              "U246.4"
             ],
             "capacitors": [
               "C341",
@@ -19903,6 +19941,33 @@
         {
           "kind": "pin support",
           "anchorPins": {
+            "U246.2": "1B",
+            "U246.6": "2B"
+          },
+          "components": [
+            "R591"
+          ],
+          "across": [],
+          "branches": {
+            "U246.2": [
+              "R591"
+            ],
+            "U246.6": [
+              "R591"
+            ]
+          },
+          "wirePaths": {
+            "OUT_PERMIT": [
+              "R591.1",
+              "U246.2",
+              "U246.6"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
             "J103.2": "Pin_2"
           },
           "components": [
@@ -19918,6 +19983,85 @@
             "HP_RETURN": [
               "J103.2",
               "R226.1"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U243.1": "PA"
+          },
+          "components": [
+            "R218",
+            "R219"
+          ],
+          "across": [],
+          "branches": {
+            "U243.1": [
+              "R218",
+              "R219"
+            ]
+          },
+          "wirePaths": {
+            "HP_L_P": [
+              "R218.2",
+              "R219.1",
+              "U243.1"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U243.5": "PB"
+          },
+          "components": [
+            "R222",
+            "R223"
+          ],
+          "across": [],
+          "branches": {
+            "U243.5": [
+              "R222",
+              "R223"
+            ]
+          },
+          "wirePaths": {
+            "HP_R_P": [
+              "R222.2",
+              "R223.1",
+              "U243.5"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U246.8": "VCC"
+          },
+          "components": [
+            "C718"
+          ],
+          "supplyPads": {
+            "C718": "C718.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "U242.3",
+            "U242.17",
+            "U243.3",
+            "U246.4"
+          ],
+          "rail": "3V3",
+          "return": "GND",
+          "wirePaths": {
+            "3V3": [
+              "C718.1",
+              "U246.8"
             ]
           },
           "wirePathsVerified": true
@@ -19942,7 +20086,8 @@
           "returnPins": [
             "U242.3",
             "U242.17",
-            "U243.3"
+            "U243.3",
+            "U246.4"
           ],
           "rail": "AVN5",
           "return": "GND",
@@ -19968,11 +20113,298 @@
           "returnPins": [
             "U242.3",
             "U242.17",
-            "U243.3"
+            "U243.3",
+            "U246.4"
           ],
           "rail": "AVP5",
           "return": "GND",
           "wirePaths": {},
+          "wirePathsVerified": true
+        }
+      ],
+      "source": "schematic"
+    },
+    {
+      "id": "b13f1049d27d",
+      "name": "Cue to U243",
+      "blocks": [
+        "U244"
+      ],
+      "anchors": [
+        "U244"
+      ],
+      "references": [
+        "C702",
+        "C703",
+        "C704",
+        "C705",
+        "C706",
+        "C707",
+        "C708",
+        "C709",
+        "R577",
+        "R578",
+        "R579",
+        "R580",
+        "R581",
+        "R582",
+        "U244"
+      ],
+      "circuitSheets": [
+        "Headphones_1"
+      ],
+      "interfaces": {
+        "CUE_L_N": [
+          "U33"
+        ],
+        "CUE_L_P": [
+          "U33"
+        ],
+        "DAC1_MID": [
+          "U195",
+          "U205",
+          "U215",
+          "U225",
+          "U240",
+          "U241",
+          "U245",
+          "U33"
+        ],
+        "LISTEN_L_N": [
+          "U242"
+        ],
+        "LISTEN_L_P": [
+          "U242"
+        ]
+      },
+      "pcbNotes": [],
+      "pinNetworks": [
+        {
+          "kind": "coupled pins",
+          "anchorPins": {
+            "U244.2": "NA",
+            "U244.6": "NB",
+            "U244.7": "OB",
+            "U244.1": "OA"
+          },
+          "components": [
+            "C704",
+            "C705",
+            "C706",
+            "C707",
+            "C708",
+            "C709",
+            "R577",
+            "R578",
+            "R579",
+            "R580",
+            "R581",
+            "R582"
+          ],
+          "across": [
+            "C704",
+            "C706",
+            "C708",
+            "R577",
+            "R580"
+          ],
+          "branches": {
+            "U244.2": [],
+            "U244.6": [],
+            "U244.7": [
+              "R581"
+            ],
+            "U244.1": [
+              "R578"
+            ]
+          },
+          "wirePaths": {
+            "CUE_L_N": [
+              "C704.1",
+              "C708.2",
+              "R577.1",
+              "U244.2"
+            ],
+            "CUE_L_P": [
+              "C706.1",
+              "C708.1",
+              "R580.1",
+              "U244.6"
+            ],
+            "LISTEN_L_LP_N": [
+              "C707.1",
+              "C709.2",
+              "R581.2"
+            ],
+            "LISTEN_L_LP_P": [
+              "C705.1",
+              "C709.1",
+              "R578.2"
+            ],
+            "LISTEN_L_N": [
+              "C707.2",
+              "R582.1"
+            ],
+            "LISTEN_L_OP_N": [
+              "C706.2",
+              "R580.2",
+              "R581.1",
+              "U244.7"
+            ],
+            "LISTEN_L_OP_P": [
+              "C704.2",
+              "R577.2",
+              "R578.1",
+              "U244.1"
+            ],
+            "LISTEN_L_P": [
+              "C705.2",
+              "R579.1"
+            ]
+          },
+          "wirePathsVerified": true
+        }
+      ],
+      "source": "schematic"
+    },
+    {
+      "id": "da6d3f97a028",
+      "name": "Cue to U243",
+      "blocks": [
+        "U245"
+      ],
+      "anchors": [
+        "U245"
+      ],
+      "references": [
+        "C710",
+        "C711",
+        "C712",
+        "C713",
+        "C714",
+        "C715",
+        "C716",
+        "C717",
+        "R583",
+        "R584",
+        "R585",
+        "R586",
+        "R587",
+        "R588",
+        "U245"
+      ],
+      "circuitSheets": [
+        "Headphones_1"
+      ],
+      "interfaces": {
+        "CUE_R_N": [
+          "U33"
+        ],
+        "CUE_R_P": [
+          "U33"
+        ],
+        "DAC1_MID": [
+          "U195",
+          "U205",
+          "U215",
+          "U225",
+          "U240",
+          "U241",
+          "U244",
+          "U33"
+        ],
+        "LISTEN_R_N": [
+          "U242"
+        ],
+        "LISTEN_R_P": [
+          "U242"
+        ]
+      },
+      "pcbNotes": [],
+      "pinNetworks": [
+        {
+          "kind": "coupled pins",
+          "anchorPins": {
+            "U245.2": "NA",
+            "U245.6": "NB",
+            "U245.7": "OB",
+            "U245.1": "OA"
+          },
+          "components": [
+            "C712",
+            "C713",
+            "C714",
+            "C715",
+            "C716",
+            "C717",
+            "R583",
+            "R584",
+            "R585",
+            "R586",
+            "R587",
+            "R588"
+          ],
+          "across": [
+            "C712",
+            "C714",
+            "C716",
+            "R583",
+            "R586"
+          ],
+          "branches": {
+            "U245.2": [],
+            "U245.6": [],
+            "U245.7": [
+              "R587"
+            ],
+            "U245.1": [
+              "R584"
+            ]
+          },
+          "wirePaths": {
+            "CUE_R_N": [
+              "C712.1",
+              "C716.2",
+              "R583.1",
+              "U245.2"
+            ],
+            "CUE_R_P": [
+              "C714.1",
+              "C716.1",
+              "R586.1",
+              "U245.6"
+            ],
+            "LISTEN_R_LP_N": [
+              "C715.1",
+              "C717.2",
+              "R587.2"
+            ],
+            "LISTEN_R_LP_P": [
+              "C713.1",
+              "C717.1",
+              "R584.2"
+            ],
+            "LISTEN_R_N": [
+              "C715.2",
+              "R588.1"
+            ],
+            "LISTEN_R_OP_N": [
+              "C714.2",
+              "R586.2",
+              "R587.1",
+              "U245.7"
+            ],
+            "LISTEN_R_OP_P": [
+              "C712.2",
+              "R583.2",
+              "R584.1",
+              "U245.1"
+            ],
+            "LISTEN_R_P": [
+              "C713.2",
+              "R585.1"
+            ]
+          },
           "wirePathsVerified": true
         }
       ],
@@ -21059,18 +21491,16 @@
         "U310",
         "U311",
         "U312",
-        "K1",
-        "Q1",
-        "D1"
+        "U313"
       ],
       "references": [
         "C635",
         "C636",
         "C637",
         "C638",
-        "D1",
-        "K1",
-        "Q1",
+        "C719",
+        "C720",
+        "C721",
         "R380",
         "R381",
         "R382",
@@ -21088,7 +21518,8 @@
         "R394",
         "U310",
         "U311",
-        "U312"
+        "U312",
+        "U313"
       ],
       "circuitSheets": [
         "Aux01"
@@ -21174,28 +21605,6 @@
         {
           "kind": "pin support",
           "anchorPins": {
-            "U311.6": "Y1"
-          },
-          "components": [
-            "R383"
-          ],
-          "across": [],
-          "branches": {
-            "U311.6": [
-              "R383"
-            ]
-          },
-          "wirePaths": {
-            "F01_LINE_T": [
-              "R383.1",
-              "U311.6"
-            ]
-          },
-          "wirePathsVerified": true
-        },
-        {
-          "kind": "pin support",
-          "anchorPins": {
             "U312.1": "PA",
             "U312.5": "PB"
           },
@@ -21235,28 +21644,78 @@
           "wirePathsVerified": false
         },
         {
+          "kind": "pin support",
+          "anchorPins": {
+            "U313.2": "VP"
+          },
+          "components": [
+            "C719"
+          ],
+          "across": [],
+          "branches": {
+            "U313.2": [
+              "C719"
+            ]
+          },
+          "wirePaths": {
+            "F01_VP": [
+              "C719.1",
+              "U313.2"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U313.4": "VN",
+            "U313.21": "EP"
+          },
+          "components": [
+            "C720"
+          ],
+          "across": [],
+          "branches": {
+            "U313.4": [
+              "C720"
+            ],
+            "U313.21": [
+              "C720"
+            ]
+          },
+          "wirePaths": {
+            "F01_VN": [
+              "C720.1",
+              "U313.4",
+              "U313.21"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
           "kind": "supply capacitors",
           "anchorPins": {
             "U310.16": "VCC",
             "U311.8": "VCC",
-            "Q1.2": "S"
+            "U313.13": "VDD"
           },
           "components": [
             "C635",
-            "C636"
+            "C636",
+            "C721"
           ],
           "supplyPads": {
             "C635": "C635.1",
-            "C636": "C636.1"
+            "C636": "C636.1",
+            "C721": "C721.1"
           },
           "targets": {},
           "pendingOwners": {},
           "returnPins": [
-            "D1.2",
-            "K1.A2",
             "U310.8",
             "U311.4",
-            "U312.3"
+            "U312.3",
+            "U313.3"
           ],
           "rail": "3V3",
           "return": "GND",
@@ -21278,11 +21737,10 @@
           "targets": {},
           "pendingOwners": {},
           "returnPins": [
-            "D1.2",
-            "K1.A2",
             "U310.8",
             "U311.4",
-            "U312.3"
+            "U312.3",
+            "U313.3"
           ],
           "rail": "AVN5",
           "return": "GND",
@@ -21303,11 +21761,10 @@
           "targets": {},
           "pendingOwners": {},
           "returnPins": [
-            "D1.2",
-            "K1.A2",
             "U310.8",
             "U311.4",
-            "U312.3"
+            "U312.3",
+            "U313.3"
           ],
           "rail": "AVP5",
           "return": "GND",
@@ -21663,18 +22120,16 @@
         "U320",
         "U321",
         "U322",
-        "K2",
-        "Q2",
-        "D2"
+        "U323"
       ],
       "references": [
         "C639",
         "C640",
         "C641",
         "C642",
-        "D2",
-        "K2",
-        "Q2",
+        "C722",
+        "C723",
+        "C724",
         "R395",
         "R396",
         "R397",
@@ -21692,7 +22147,8 @@
         "R409",
         "U320",
         "U321",
-        "U322"
+        "U322",
+        "U323"
       ],
       "circuitSheets": [
         "Aux02"
@@ -21778,28 +22234,6 @@
         {
           "kind": "pin support",
           "anchorPins": {
-            "U321.6": "Y1"
-          },
-          "components": [
-            "R398"
-          ],
-          "across": [],
-          "branches": {
-            "U321.6": [
-              "R398"
-            ]
-          },
-          "wirePaths": {
-            "F02_LINE_T": [
-              "R398.1",
-              "U321.6"
-            ]
-          },
-          "wirePathsVerified": true
-        },
-        {
-          "kind": "pin support",
-          "anchorPins": {
             "U322.1": "PA",
             "U322.5": "PB"
           },
@@ -21839,28 +22273,78 @@
           "wirePathsVerified": false
         },
         {
+          "kind": "pin support",
+          "anchorPins": {
+            "U323.2": "VP"
+          },
+          "components": [
+            "C722"
+          ],
+          "across": [],
+          "branches": {
+            "U323.2": [
+              "C722"
+            ]
+          },
+          "wirePaths": {
+            "F02_VP": [
+              "C722.1",
+              "U323.2"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U323.4": "VN",
+            "U323.21": "EP"
+          },
+          "components": [
+            "C723"
+          ],
+          "across": [],
+          "branches": {
+            "U323.4": [
+              "C723"
+            ],
+            "U323.21": [
+              "C723"
+            ]
+          },
+          "wirePaths": {
+            "F02_VN": [
+              "C723.1",
+              "U323.4",
+              "U323.21"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
           "kind": "supply capacitors",
           "anchorPins": {
             "U320.16": "VCC",
             "U321.8": "VCC",
-            "Q2.2": "S"
+            "U323.13": "VDD"
           },
           "components": [
             "C639",
-            "C640"
+            "C640",
+            "C724"
           ],
           "supplyPads": {
             "C639": "C639.1",
-            "C640": "C640.1"
+            "C640": "C640.1",
+            "C724": "C724.1"
           },
           "targets": {},
           "pendingOwners": {},
           "returnPins": [
-            "D2.2",
-            "K2.A2",
             "U320.8",
             "U321.4",
-            "U322.3"
+            "U322.3",
+            "U323.3"
           ],
           "rail": "3V3",
           "return": "GND",
@@ -21882,11 +22366,10 @@
           "targets": {},
           "pendingOwners": {},
           "returnPins": [
-            "D2.2",
-            "K2.A2",
             "U320.8",
             "U321.4",
-            "U322.3"
+            "U322.3",
+            "U323.3"
           ],
           "rail": "AVN5",
           "return": "GND",
@@ -21907,11 +22390,10 @@
           "targets": {},
           "pendingOwners": {},
           "returnPins": [
-            "D2.2",
-            "K2.A2",
             "U320.8",
             "U321.4",
-            "U322.3"
+            "U322.3",
+            "U323.3"
           ],
           "rail": "AVP5",
           "return": "GND",
@@ -21990,6 +22472,18 @@
           "U31",
           "U32"
         ],
+        "CUE_L_N": [
+          "U244"
+        ],
+        "CUE_L_P": [
+          "U244"
+        ],
+        "CUE_R_N": [
+          "U245"
+        ],
+        "CUE_R_P": [
+          "U245"
+        ],
         "DAC1_CS_N": [
           "U14"
         ],
@@ -21999,7 +22493,9 @@
           "U215",
           "U225",
           "U240",
-          "U241"
+          "U241",
+          "U244",
+          "U245"
         ],
         "DAC_SD1": [
           "U1"
@@ -22253,18 +22749,16 @@
         "U330",
         "U331",
         "U332",
-        "K3",
-        "Q3",
-        "D3"
+        "U333"
       ],
       "references": [
         "C643",
         "C644",
         "C645",
         "C646",
-        "D3",
-        "K3",
-        "Q3",
+        "C725",
+        "C726",
+        "C727",
         "R410",
         "R411",
         "R412",
@@ -22282,7 +22776,8 @@
         "R424",
         "U330",
         "U331",
-        "U332"
+        "U332",
+        "U333"
       ],
       "circuitSheets": [
         "Aux03"
@@ -22368,28 +22863,6 @@
         {
           "kind": "pin support",
           "anchorPins": {
-            "U331.6": "Y1"
-          },
-          "components": [
-            "R413"
-          ],
-          "across": [],
-          "branches": {
-            "U331.6": [
-              "R413"
-            ]
-          },
-          "wirePaths": {
-            "F03_LINE_T": [
-              "R413.1",
-              "U331.6"
-            ]
-          },
-          "wirePathsVerified": true
-        },
-        {
-          "kind": "pin support",
-          "anchorPins": {
             "U332.1": "PA",
             "U332.5": "PB"
           },
@@ -22429,28 +22902,78 @@
           "wirePathsVerified": false
         },
         {
+          "kind": "pin support",
+          "anchorPins": {
+            "U333.2": "VP"
+          },
+          "components": [
+            "C725"
+          ],
+          "across": [],
+          "branches": {
+            "U333.2": [
+              "C725"
+            ]
+          },
+          "wirePaths": {
+            "F03_VP": [
+              "C725.1",
+              "U333.2"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U333.4": "VN",
+            "U333.21": "EP"
+          },
+          "components": [
+            "C726"
+          ],
+          "across": [],
+          "branches": {
+            "U333.4": [
+              "C726"
+            ],
+            "U333.21": [
+              "C726"
+            ]
+          },
+          "wirePaths": {
+            "F03_VN": [
+              "C726.1",
+              "U333.4",
+              "U333.21"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
           "kind": "supply capacitors",
           "anchorPins": {
             "U330.16": "VCC",
             "U331.8": "VCC",
-            "Q3.2": "S"
+            "U333.13": "VDD"
           },
           "components": [
             "C643",
-            "C644"
+            "C644",
+            "C727"
           ],
           "supplyPads": {
             "C643": "C643.1",
-            "C644": "C644.1"
+            "C644": "C644.1",
+            "C727": "C727.1"
           },
           "targets": {},
           "pendingOwners": {},
           "returnPins": [
-            "D3.2",
-            "K3.A2",
             "U330.8",
             "U331.4",
-            "U332.3"
+            "U332.3",
+            "U333.3"
           ],
           "rail": "3V3",
           "return": "GND",
@@ -22472,11 +22995,10 @@
           "targets": {},
           "pendingOwners": {},
           "returnPins": [
-            "D3.2",
-            "K3.A2",
             "U330.8",
             "U331.4",
-            "U332.3"
+            "U332.3",
+            "U333.3"
           ],
           "rail": "AVN5",
           "return": "GND",
@@ -22497,11 +23019,10 @@
           "targets": {},
           "pendingOwners": {},
           "returnPins": [
-            "D3.2",
-            "K3.A2",
             "U330.8",
             "U331.4",
-            "U332.3"
+            "U332.3",
+            "U333.3"
           ],
           "rail": "AVP5",
           "return": "GND",
@@ -22526,18 +23047,16 @@
         "U340",
         "U341",
         "U342",
-        "K4",
-        "Q4",
-        "D4"
+        "U343"
       ],
       "references": [
         "C647",
         "C648",
         "C649",
         "C650",
-        "D4",
-        "K4",
-        "Q4",
+        "C728",
+        "C729",
+        "C730",
         "R425",
         "R426",
         "R427",
@@ -22555,7 +23074,8 @@
         "R439",
         "U340",
         "U341",
-        "U342"
+        "U342",
+        "U343"
       ],
       "circuitSheets": [
         "Aux04"
@@ -22641,28 +23161,6 @@
         {
           "kind": "pin support",
           "anchorPins": {
-            "U341.6": "Y1"
-          },
-          "components": [
-            "R428"
-          ],
-          "across": [],
-          "branches": {
-            "U341.6": [
-              "R428"
-            ]
-          },
-          "wirePaths": {
-            "F04_LINE_T": [
-              "R428.1",
-              "U341.6"
-            ]
-          },
-          "wirePathsVerified": true
-        },
-        {
-          "kind": "pin support",
-          "anchorPins": {
             "U342.1": "PA",
             "U342.5": "PB"
           },
@@ -22702,28 +23200,78 @@
           "wirePathsVerified": false
         },
         {
+          "kind": "pin support",
+          "anchorPins": {
+            "U343.2": "VP"
+          },
+          "components": [
+            "C728"
+          ],
+          "across": [],
+          "branches": {
+            "U343.2": [
+              "C728"
+            ]
+          },
+          "wirePaths": {
+            "F04_VP": [
+              "C728.1",
+              "U343.2"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U343.4": "VN",
+            "U343.21": "EP"
+          },
+          "components": [
+            "C729"
+          ],
+          "across": [],
+          "branches": {
+            "U343.4": [
+              "C729"
+            ],
+            "U343.21": [
+              "C729"
+            ]
+          },
+          "wirePaths": {
+            "F04_VN": [
+              "C729.1",
+              "U343.4",
+              "U343.21"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
           "kind": "supply capacitors",
           "anchorPins": {
             "U340.16": "VCC",
             "U341.8": "VCC",
-            "Q4.2": "S"
+            "U343.13": "VDD"
           },
           "components": [
             "C647",
-            "C648"
+            "C648",
+            "C730"
           ],
           "supplyPads": {
             "C647": "C647.1",
-            "C648": "C648.1"
+            "C648": "C648.1",
+            "C730": "C730.1"
           },
           "targets": {},
           "pendingOwners": {},
           "returnPins": [
-            "D4.2",
-            "K4.A2",
             "U340.8",
             "U341.4",
-            "U342.3"
+            "U342.3",
+            "U343.3"
           ],
           "rail": "3V3",
           "return": "GND",
@@ -22745,11 +23293,10 @@
           "targets": {},
           "pendingOwners": {},
           "returnPins": [
-            "D4.2",
-            "K4.A2",
             "U340.8",
             "U341.4",
-            "U342.3"
+            "U342.3",
+            "U343.3"
           ],
           "rail": "AVN5",
           "return": "GND",
@@ -22770,11 +23317,10 @@
           "targets": {},
           "pendingOwners": {},
           "returnPins": [
-            "D4.2",
-            "K4.A2",
             "U340.8",
             "U341.4",
-            "U342.3"
+            "U342.3",
+            "U343.3"
           ],
           "rail": "AVP5",
           "return": "GND",
@@ -22799,18 +23345,16 @@
         "U350",
         "U351",
         "U352",
-        "K5",
-        "Q5",
-        "D5"
+        "U353"
       ],
       "references": [
         "C651",
         "C652",
         "C653",
         "C654",
-        "D5",
-        "K5",
-        "Q5",
+        "C731",
+        "C732",
+        "C733",
         "R440",
         "R441",
         "R442",
@@ -22828,7 +23372,8 @@
         "R454",
         "U350",
         "U351",
-        "U352"
+        "U352",
+        "U353"
       ],
       "circuitSheets": [
         "Aux05"
@@ -22914,28 +23459,6 @@
         {
           "kind": "pin support",
           "anchorPins": {
-            "U351.6": "Y1"
-          },
-          "components": [
-            "R443"
-          ],
-          "across": [],
-          "branches": {
-            "U351.6": [
-              "R443"
-            ]
-          },
-          "wirePaths": {
-            "F05_LINE_T": [
-              "R443.1",
-              "U351.6"
-            ]
-          },
-          "wirePathsVerified": true
-        },
-        {
-          "kind": "pin support",
-          "anchorPins": {
             "U352.1": "PA",
             "U352.5": "PB"
           },
@@ -22975,28 +23498,78 @@
           "wirePathsVerified": false
         },
         {
+          "kind": "pin support",
+          "anchorPins": {
+            "U353.2": "VP"
+          },
+          "components": [
+            "C731"
+          ],
+          "across": [],
+          "branches": {
+            "U353.2": [
+              "C731"
+            ]
+          },
+          "wirePaths": {
+            "F05_VP": [
+              "C731.1",
+              "U353.2"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U353.4": "VN",
+            "U353.21": "EP"
+          },
+          "components": [
+            "C732"
+          ],
+          "across": [],
+          "branches": {
+            "U353.4": [
+              "C732"
+            ],
+            "U353.21": [
+              "C732"
+            ]
+          },
+          "wirePaths": {
+            "F05_VN": [
+              "C732.1",
+              "U353.4",
+              "U353.21"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
           "kind": "supply capacitors",
           "anchorPins": {
             "U350.16": "VCC",
             "U351.8": "VCC",
-            "Q5.2": "S"
+            "U353.13": "VDD"
           },
           "components": [
             "C651",
-            "C652"
+            "C652",
+            "C733"
           ],
           "supplyPads": {
             "C651": "C651.1",
-            "C652": "C652.1"
+            "C652": "C652.1",
+            "C733": "C733.1"
           },
           "targets": {},
           "pendingOwners": {},
           "returnPins": [
-            "D5.2",
-            "K5.A2",
             "U350.8",
             "U351.4",
-            "U352.3"
+            "U352.3",
+            "U353.3"
           ],
           "rail": "3V3",
           "return": "GND",
@@ -23018,11 +23591,10 @@
           "targets": {},
           "pendingOwners": {},
           "returnPins": [
-            "D5.2",
-            "K5.A2",
             "U350.8",
             "U351.4",
-            "U352.3"
+            "U352.3",
+            "U353.3"
           ],
           "rail": "AVN5",
           "return": "GND",
@@ -23043,11 +23615,10 @@
           "targets": {},
           "pendingOwners": {},
           "returnPins": [
-            "D5.2",
-            "K5.A2",
             "U350.8",
             "U351.4",
-            "U352.3"
+            "U352.3",
+            "U353.3"
           ],
           "rail": "AVP5",
           "return": "GND",
@@ -23072,18 +23643,16 @@
         "U360",
         "U361",
         "U362",
-        "K6",
-        "Q6",
-        "D6"
+        "U363"
       ],
       "references": [
         "C655",
         "C656",
         "C657",
         "C658",
-        "D6",
-        "K6",
-        "Q6",
+        "C734",
+        "C735",
+        "C736",
         "R455",
         "R456",
         "R457",
@@ -23101,7 +23670,8 @@
         "R469",
         "U360",
         "U361",
-        "U362"
+        "U362",
+        "U363"
       ],
       "circuitSheets": [
         "Aux06"
@@ -23187,28 +23757,6 @@
         {
           "kind": "pin support",
           "anchorPins": {
-            "U361.6": "Y1"
-          },
-          "components": [
-            "R458"
-          ],
-          "across": [],
-          "branches": {
-            "U361.6": [
-              "R458"
-            ]
-          },
-          "wirePaths": {
-            "F06_LINE_T": [
-              "R458.1",
-              "U361.6"
-            ]
-          },
-          "wirePathsVerified": true
-        },
-        {
-          "kind": "pin support",
-          "anchorPins": {
             "U362.1": "PA",
             "U362.5": "PB"
           },
@@ -23248,28 +23796,78 @@
           "wirePathsVerified": false
         },
         {
+          "kind": "pin support",
+          "anchorPins": {
+            "U363.2": "VP"
+          },
+          "components": [
+            "C734"
+          ],
+          "across": [],
+          "branches": {
+            "U363.2": [
+              "C734"
+            ]
+          },
+          "wirePaths": {
+            "F06_VP": [
+              "C734.1",
+              "U363.2"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U363.4": "VN",
+            "U363.21": "EP"
+          },
+          "components": [
+            "C735"
+          ],
+          "across": [],
+          "branches": {
+            "U363.4": [
+              "C735"
+            ],
+            "U363.21": [
+              "C735"
+            ]
+          },
+          "wirePaths": {
+            "F06_VN": [
+              "C735.1",
+              "U363.4",
+              "U363.21"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
           "kind": "supply capacitors",
           "anchorPins": {
             "U360.16": "VCC",
             "U361.8": "VCC",
-            "Q6.2": "S"
+            "U363.13": "VDD"
           },
           "components": [
             "C655",
-            "C656"
+            "C656",
+            "C736"
           ],
           "supplyPads": {
             "C655": "C655.1",
-            "C656": "C656.1"
+            "C656": "C656.1",
+            "C736": "C736.1"
           },
           "targets": {},
           "pendingOwners": {},
           "returnPins": [
-            "D6.2",
-            "K6.A2",
             "U360.8",
             "U361.4",
-            "U362.3"
+            "U362.3",
+            "U363.3"
           ],
           "rail": "3V3",
           "return": "GND",
@@ -23291,11 +23889,10 @@
           "targets": {},
           "pendingOwners": {},
           "returnPins": [
-            "D6.2",
-            "K6.A2",
             "U360.8",
             "U361.4",
-            "U362.3"
+            "U362.3",
+            "U363.3"
           ],
           "rail": "AVN5",
           "return": "GND",
@@ -23316,11 +23913,10 @@
           "targets": {},
           "pendingOwners": {},
           "returnPins": [
-            "D6.2",
-            "K6.A2",
             "U360.8",
             "U361.4",
-            "U362.3"
+            "U362.3",
+            "U363.3"
           ],
           "rail": "AVP5",
           "return": "GND",
@@ -23345,18 +23941,16 @@
         "U370",
         "U371",
         "U372",
-        "K7",
-        "Q7",
-        "D7"
+        "U373"
       ],
       "references": [
         "C659",
         "C660",
         "C661",
         "C662",
-        "D7",
-        "K7",
-        "Q7",
+        "C737",
+        "C738",
+        "C739",
         "R470",
         "R471",
         "R472",
@@ -23374,7 +23968,8 @@
         "R484",
         "U370",
         "U371",
-        "U372"
+        "U372",
+        "U373"
       ],
       "circuitSheets": [
         "Aux07"
@@ -23460,28 +24055,6 @@
         {
           "kind": "pin support",
           "anchorPins": {
-            "U371.6": "Y1"
-          },
-          "components": [
-            "R473"
-          ],
-          "across": [],
-          "branches": {
-            "U371.6": [
-              "R473"
-            ]
-          },
-          "wirePaths": {
-            "F07_LINE_T": [
-              "R473.1",
-              "U371.6"
-            ]
-          },
-          "wirePathsVerified": true
-        },
-        {
-          "kind": "pin support",
-          "anchorPins": {
             "U372.1": "PA",
             "U372.5": "PB"
           },
@@ -23521,28 +24094,78 @@
           "wirePathsVerified": false
         },
         {
+          "kind": "pin support",
+          "anchorPins": {
+            "U373.2": "VP"
+          },
+          "components": [
+            "C737"
+          ],
+          "across": [],
+          "branches": {
+            "U373.2": [
+              "C737"
+            ]
+          },
+          "wirePaths": {
+            "F07_VP": [
+              "C737.1",
+              "U373.2"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U373.4": "VN",
+            "U373.21": "EP"
+          },
+          "components": [
+            "C738"
+          ],
+          "across": [],
+          "branches": {
+            "U373.4": [
+              "C738"
+            ],
+            "U373.21": [
+              "C738"
+            ]
+          },
+          "wirePaths": {
+            "F07_VN": [
+              "C738.1",
+              "U373.4",
+              "U373.21"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
           "kind": "supply capacitors",
           "anchorPins": {
             "U370.16": "VCC",
             "U371.8": "VCC",
-            "Q7.2": "S"
+            "U373.13": "VDD"
           },
           "components": [
             "C659",
-            "C660"
+            "C660",
+            "C739"
           ],
           "supplyPads": {
             "C659": "C659.1",
-            "C660": "C660.1"
+            "C660": "C660.1",
+            "C739": "C739.1"
           },
           "targets": {},
           "pendingOwners": {},
           "returnPins": [
-            "D7.2",
-            "K7.A2",
             "U370.8",
             "U371.4",
-            "U372.3"
+            "U372.3",
+            "U373.3"
           ],
           "rail": "3V3",
           "return": "GND",
@@ -23564,11 +24187,10 @@
           "targets": {},
           "pendingOwners": {},
           "returnPins": [
-            "D7.2",
-            "K7.A2",
             "U370.8",
             "U371.4",
-            "U372.3"
+            "U372.3",
+            "U373.3"
           ],
           "rail": "AVN5",
           "return": "GND",
@@ -23589,11 +24211,10 @@
           "targets": {},
           "pendingOwners": {},
           "returnPins": [
-            "D7.2",
-            "K7.A2",
             "U370.8",
             "U371.4",
-            "U372.3"
+            "U372.3",
+            "U373.3"
           ],
           "rail": "AVP5",
           "return": "GND",
@@ -23618,18 +24239,16 @@
         "U380",
         "U381",
         "U382",
-        "K8",
-        "Q8",
-        "D8"
+        "U383"
       ],
       "references": [
         "C663",
         "C664",
         "C665",
         "C666",
-        "D8",
-        "K8",
-        "Q8",
+        "C740",
+        "C741",
+        "C742",
         "R485",
         "R486",
         "R487",
@@ -23647,7 +24266,8 @@
         "R499",
         "U380",
         "U381",
-        "U382"
+        "U382",
+        "U383"
       ],
       "circuitSheets": [
         "Aux08"
@@ -23733,28 +24353,6 @@
         {
           "kind": "pin support",
           "anchorPins": {
-            "U381.6": "Y1"
-          },
-          "components": [
-            "R488"
-          ],
-          "across": [],
-          "branches": {
-            "U381.6": [
-              "R488"
-            ]
-          },
-          "wirePaths": {
-            "F08_LINE_T": [
-              "R488.1",
-              "U381.6"
-            ]
-          },
-          "wirePathsVerified": true
-        },
-        {
-          "kind": "pin support",
-          "anchorPins": {
             "U382.1": "PA",
             "U382.5": "PB"
           },
@@ -23794,28 +24392,78 @@
           "wirePathsVerified": false
         },
         {
+          "kind": "pin support",
+          "anchorPins": {
+            "U383.2": "VP"
+          },
+          "components": [
+            "C740"
+          ],
+          "across": [],
+          "branches": {
+            "U383.2": [
+              "C740"
+            ]
+          },
+          "wirePaths": {
+            "F08_VP": [
+              "C740.1",
+              "U383.2"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U383.4": "VN",
+            "U383.21": "EP"
+          },
+          "components": [
+            "C741"
+          ],
+          "across": [],
+          "branches": {
+            "U383.4": [
+              "C741"
+            ],
+            "U383.21": [
+              "C741"
+            ]
+          },
+          "wirePaths": {
+            "F08_VN": [
+              "C741.1",
+              "U383.4",
+              "U383.21"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
           "kind": "supply capacitors",
           "anchorPins": {
             "U380.16": "VCC",
             "U381.8": "VCC",
-            "Q8.2": "S"
+            "U383.13": "VDD"
           },
           "components": [
             "C663",
-            "C664"
+            "C664",
+            "C742"
           ],
           "supplyPads": {
             "C663": "C663.1",
-            "C664": "C664.1"
+            "C664": "C664.1",
+            "C742": "C742.1"
           },
           "targets": {},
           "pendingOwners": {},
           "returnPins": [
-            "D8.2",
-            "K8.A2",
             "U380.8",
             "U381.4",
-            "U382.3"
+            "U382.3",
+            "U383.3"
           ],
           "rail": "3V3",
           "return": "GND",
@@ -23837,11 +24485,10 @@
           "targets": {},
           "pendingOwners": {},
           "returnPins": [
-            "D8.2",
-            "K8.A2",
             "U380.8",
             "U381.4",
-            "U382.3"
+            "U382.3",
+            "U383.3"
           ],
           "rail": "AVN5",
           "return": "GND",
@@ -23862,11 +24509,10 @@
           "targets": {},
           "pendingOwners": {},
           "returnPins": [
-            "D8.2",
-            "K8.A2",
             "U380.8",
             "U381.4",
-            "U382.3"
+            "U382.3",
+            "U383.3"
           ],
           "rail": "AVP5",
           "return": "GND",
@@ -23891,18 +24537,16 @@
         "U390",
         "U391",
         "U392",
-        "K9",
-        "Q9",
-        "D9"
+        "U393"
       ],
       "references": [
         "C667",
         "C668",
         "C669",
         "C670",
-        "D9",
-        "K9",
-        "Q9",
+        "C743",
+        "C744",
+        "C745",
         "R500",
         "R501",
         "R502",
@@ -23920,7 +24564,8 @@
         "R514",
         "U390",
         "U391",
-        "U392"
+        "U392",
+        "U393"
       ],
       "circuitSheets": [
         "Aux09"
@@ -24006,28 +24651,6 @@
         {
           "kind": "pin support",
           "anchorPins": {
-            "U391.6": "Y1"
-          },
-          "components": [
-            "R503"
-          ],
-          "across": [],
-          "branches": {
-            "U391.6": [
-              "R503"
-            ]
-          },
-          "wirePaths": {
-            "F09_LINE_T": [
-              "R503.1",
-              "U391.6"
-            ]
-          },
-          "wirePathsVerified": true
-        },
-        {
-          "kind": "pin support",
-          "anchorPins": {
             "U392.1": "PA",
             "U392.5": "PB"
           },
@@ -24067,28 +24690,78 @@
           "wirePathsVerified": false
         },
         {
+          "kind": "pin support",
+          "anchorPins": {
+            "U393.2": "VP"
+          },
+          "components": [
+            "C743"
+          ],
+          "across": [],
+          "branches": {
+            "U393.2": [
+              "C743"
+            ]
+          },
+          "wirePaths": {
+            "F09_VP": [
+              "C743.1",
+              "U393.2"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U393.4": "VN",
+            "U393.21": "EP"
+          },
+          "components": [
+            "C744"
+          ],
+          "across": [],
+          "branches": {
+            "U393.4": [
+              "C744"
+            ],
+            "U393.21": [
+              "C744"
+            ]
+          },
+          "wirePaths": {
+            "F09_VN": [
+              "C744.1",
+              "U393.4",
+              "U393.21"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
           "kind": "supply capacitors",
           "anchorPins": {
             "U390.16": "VCC",
             "U391.8": "VCC",
-            "Q9.2": "S"
+            "U393.13": "VDD"
           },
           "components": [
             "C667",
-            "C668"
+            "C668",
+            "C745"
           ],
           "supplyPads": {
             "C667": "C667.1",
-            "C668": "C668.1"
+            "C668": "C668.1",
+            "C745": "C745.1"
           },
           "targets": {},
           "pendingOwners": {},
           "returnPins": [
-            "D9.2",
-            "K9.A2",
             "U390.8",
             "U391.4",
-            "U392.3"
+            "U392.3",
+            "U393.3"
           ],
           "rail": "3V3",
           "return": "GND",
@@ -24110,11 +24783,10 @@
           "targets": {},
           "pendingOwners": {},
           "returnPins": [
-            "D9.2",
-            "K9.A2",
             "U390.8",
             "U391.4",
-            "U392.3"
+            "U392.3",
+            "U393.3"
           ],
           "rail": "AVN5",
           "return": "GND",
@@ -24135,11 +24807,10 @@
           "targets": {},
           "pendingOwners": {},
           "returnPins": [
-            "D9.2",
-            "K9.A2",
             "U390.8",
             "U391.4",
-            "U392.3"
+            "U392.3",
+            "U393.3"
           ],
           "rail": "AVP5",
           "return": "GND",
@@ -24483,18 +25154,16 @@
         "U400",
         "U401",
         "U402",
-        "K10",
-        "Q10",
-        "D10"
+        "U403"
       ],
       "references": [
         "C671",
         "C672",
         "C673",
         "C674",
-        "D10",
-        "K10",
-        "Q10",
+        "C746",
+        "C747",
+        "C748",
         "R515",
         "R516",
         "R517",
@@ -24512,7 +25181,8 @@
         "R529",
         "U400",
         "U401",
-        "U402"
+        "U402",
+        "U403"
       ],
       "circuitSheets": [
         "Aux10"
@@ -24598,28 +25268,6 @@
         {
           "kind": "pin support",
           "anchorPins": {
-            "U401.6": "Y1"
-          },
-          "components": [
-            "R518"
-          ],
-          "across": [],
-          "branches": {
-            "U401.6": [
-              "R518"
-            ]
-          },
-          "wirePaths": {
-            "F10_LINE_T": [
-              "R518.1",
-              "U401.6"
-            ]
-          },
-          "wirePathsVerified": true
-        },
-        {
-          "kind": "pin support",
-          "anchorPins": {
             "U402.1": "PA",
             "U402.5": "PB"
           },
@@ -24659,28 +25307,78 @@
           "wirePathsVerified": false
         },
         {
+          "kind": "pin support",
+          "anchorPins": {
+            "U403.2": "VP"
+          },
+          "components": [
+            "C746"
+          ],
+          "across": [],
+          "branches": {
+            "U403.2": [
+              "C746"
+            ]
+          },
+          "wirePaths": {
+            "F10_VP": [
+              "C746.1",
+              "U403.2"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U403.4": "VN",
+            "U403.21": "EP"
+          },
+          "components": [
+            "C747"
+          ],
+          "across": [],
+          "branches": {
+            "U403.4": [
+              "C747"
+            ],
+            "U403.21": [
+              "C747"
+            ]
+          },
+          "wirePaths": {
+            "F10_VN": [
+              "C747.1",
+              "U403.4",
+              "U403.21"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
           "kind": "supply capacitors",
           "anchorPins": {
             "U400.16": "VCC",
             "U401.8": "VCC",
-            "Q10.2": "S"
+            "U403.13": "VDD"
           },
           "components": [
             "C671",
-            "C672"
+            "C672",
+            "C748"
           ],
           "supplyPads": {
             "C671": "C671.1",
-            "C672": "C672.1"
+            "C672": "C672.1",
+            "C748": "C748.1"
           },
           "targets": {},
           "pendingOwners": {},
           "returnPins": [
-            "D10.2",
-            "K10.A2",
             "U400.8",
             "U401.4",
-            "U402.3"
+            "U402.3",
+            "U403.3"
           ],
           "rail": "3V3",
           "return": "GND",
@@ -24702,11 +25400,10 @@
           "targets": {},
           "pendingOwners": {},
           "returnPins": [
-            "D10.2",
-            "K10.A2",
             "U400.8",
             "U401.4",
-            "U402.3"
+            "U402.3",
+            "U403.3"
           ],
           "rail": "AVN5",
           "return": "GND",
@@ -24727,11 +25424,10 @@
           "targets": {},
           "pendingOwners": {},
           "returnPins": [
-            "D10.2",
-            "K10.A2",
             "U400.8",
             "U401.4",
-            "U402.3"
+            "U402.3",
+            "U403.3"
           ],
           "rail": "AVP5",
           "return": "GND",
@@ -24819,18 +25515,16 @@
         "U410",
         "U411",
         "U412",
-        "K11",
-        "Q11",
-        "D11"
+        "U413"
       ],
       "references": [
         "C675",
         "C676",
         "C677",
         "C678",
-        "D11",
-        "K11",
-        "Q11",
+        "C749",
+        "C750",
+        "C751",
         "R530",
         "R531",
         "R532",
@@ -24848,7 +25542,8 @@
         "R544",
         "U410",
         "U411",
-        "U412"
+        "U412",
+        "U413"
       ],
       "circuitSheets": [
         "Aux11"
@@ -24934,28 +25629,6 @@
         {
           "kind": "pin support",
           "anchorPins": {
-            "U411.6": "Y1"
-          },
-          "components": [
-            "R533"
-          ],
-          "across": [],
-          "branches": {
-            "U411.6": [
-              "R533"
-            ]
-          },
-          "wirePaths": {
-            "F11_LINE_T": [
-              "R533.1",
-              "U411.6"
-            ]
-          },
-          "wirePathsVerified": true
-        },
-        {
-          "kind": "pin support",
-          "anchorPins": {
             "U412.1": "PA",
             "U412.5": "PB"
           },
@@ -24995,28 +25668,78 @@
           "wirePathsVerified": false
         },
         {
+          "kind": "pin support",
+          "anchorPins": {
+            "U413.2": "VP"
+          },
+          "components": [
+            "C749"
+          ],
+          "across": [],
+          "branches": {
+            "U413.2": [
+              "C749"
+            ]
+          },
+          "wirePaths": {
+            "F11_VP": [
+              "C749.1",
+              "U413.2"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U413.4": "VN",
+            "U413.21": "EP"
+          },
+          "components": [
+            "C750"
+          ],
+          "across": [],
+          "branches": {
+            "U413.4": [
+              "C750"
+            ],
+            "U413.21": [
+              "C750"
+            ]
+          },
+          "wirePaths": {
+            "F11_VN": [
+              "C750.1",
+              "U413.4",
+              "U413.21"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
           "kind": "supply capacitors",
           "anchorPins": {
             "U410.16": "VCC",
             "U411.8": "VCC",
-            "Q11.2": "S"
+            "U413.13": "VDD"
           },
           "components": [
             "C675",
-            "C676"
+            "C676",
+            "C751"
           ],
           "supplyPads": {
             "C675": "C675.1",
-            "C676": "C676.1"
+            "C676": "C676.1",
+            "C751": "C751.1"
           },
           "targets": {},
           "pendingOwners": {},
           "returnPins": [
-            "D11.2",
-            "K11.A2",
             "U410.8",
             "U411.4",
-            "U412.3"
+            "U412.3",
+            "U413.3"
           ],
           "rail": "3V3",
           "return": "GND",
@@ -25038,11 +25761,10 @@
           "targets": {},
           "pendingOwners": {},
           "returnPins": [
-            "D11.2",
-            "K11.A2",
             "U410.8",
             "U411.4",
-            "U412.3"
+            "U412.3",
+            "U413.3"
           ],
           "rail": "AVN5",
           "return": "GND",
@@ -25063,11 +25785,10 @@
           "targets": {},
           "pendingOwners": {},
           "returnPins": [
-            "D11.2",
-            "K11.A2",
             "U410.8",
             "U411.4",
-            "U412.3"
+            "U412.3",
+            "U413.3"
           ],
           "rail": "AVP5",
           "return": "GND",
@@ -25157,18 +25878,16 @@
         "U420",
         "U421",
         "U422",
-        "K12",
-        "Q12",
-        "D12"
+        "U423"
       ],
       "references": [
         "C679",
         "C680",
         "C681",
         "C682",
-        "D12",
-        "K12",
-        "Q12",
+        "C752",
+        "C753",
+        "C754",
         "R545",
         "R546",
         "R547",
@@ -25186,7 +25905,8 @@
         "R559",
         "U420",
         "U421",
-        "U422"
+        "U422",
+        "U423"
       ],
       "circuitSheets": [
         "Aux12"
@@ -25272,28 +25992,6 @@
         {
           "kind": "pin support",
           "anchorPins": {
-            "U421.6": "Y1"
-          },
-          "components": [
-            "R548"
-          ],
-          "across": [],
-          "branches": {
-            "U421.6": [
-              "R548"
-            ]
-          },
-          "wirePaths": {
-            "F12_LINE_T": [
-              "R548.1",
-              "U421.6"
-            ]
-          },
-          "wirePathsVerified": true
-        },
-        {
-          "kind": "pin support",
-          "anchorPins": {
             "U422.1": "PA",
             "U422.5": "PB"
           },
@@ -25333,28 +26031,78 @@
           "wirePathsVerified": false
         },
         {
+          "kind": "pin support",
+          "anchorPins": {
+            "U423.2": "VP"
+          },
+          "components": [
+            "C752"
+          ],
+          "across": [],
+          "branches": {
+            "U423.2": [
+              "C752"
+            ]
+          },
+          "wirePaths": {
+            "F12_VP": [
+              "C752.1",
+              "U423.2"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U423.4": "VN",
+            "U423.21": "EP"
+          },
+          "components": [
+            "C753"
+          ],
+          "across": [],
+          "branches": {
+            "U423.4": [
+              "C753"
+            ],
+            "U423.21": [
+              "C753"
+            ]
+          },
+          "wirePaths": {
+            "F12_VN": [
+              "C753.1",
+              "U423.4",
+              "U423.21"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
           "kind": "supply capacitors",
           "anchorPins": {
             "U420.16": "VCC",
             "U421.8": "VCC",
-            "Q12.2": "S"
+            "U423.13": "VDD"
           },
           "components": [
             "C679",
-            "C680"
+            "C680",
+            "C754"
           ],
           "supplyPads": {
             "C679": "C679.1",
-            "C680": "C680.1"
+            "C680": "C680.1",
+            "C754": "C754.1"
           },
           "targets": {},
           "pendingOwners": {},
           "returnPins": [
-            "D12.2",
-            "K12.A2",
             "U420.8",
             "U421.4",
-            "U422.3"
+            "U422.3",
+            "U423.3"
           ],
           "rail": "3V3",
           "return": "GND",
@@ -25376,11 +26124,10 @@
           "targets": {},
           "pendingOwners": {},
           "returnPins": [
-            "D12.2",
-            "K12.A2",
             "U420.8",
             "U421.4",
-            "U422.3"
+            "U422.3",
+            "U423.3"
           ],
           "rail": "AVN5",
           "return": "GND",
@@ -25401,11 +26148,10 @@
           "targets": {},
           "pendingOwners": {},
           "returnPins": [
-            "D12.2",
-            "K12.A2",
             "U420.8",
             "U421.4",
-            "U422.3"
+            "U422.3",
+            "U423.3"
           ],
           "rail": "AVP5",
           "return": "GND",
@@ -25456,13 +26202,13 @@
         "FRAME_3V3": [
           "U42"
         ],
-        "HP_ENABLE": [
-          "U242"
-        ],
         "LOCK_3V3": [
           "U40",
           "U41",
           "U42"
+        ],
+        "OUT_PERMIT": [
+          "U242"
         ],
         "USB_FS": [
           "U1",
@@ -27596,6 +28342,12 @@
         "Phantom"
       ],
       "interfaces": {
+        "HP_REQ": [
+          "U242"
+        ],
+        "LINE_REQ": [
+          "U242"
+        ],
         "P48_REQ01": [
           "U116",
           "U310"
@@ -27726,7 +28478,7 @@
             ]
           },
           "wirePaths": {
-            "PH_SP1": [
+            "LINE_REQ": [
               "R293.1",
               "U82.18"
             ]
@@ -27748,7 +28500,7 @@
             ]
           },
           "wirePaths": {
-            "PH_SP2": [
+            "HP_REQ": [
               "R294.1",
               "U82.19"
             ]
@@ -29751,6 +30503,7 @@
     "C342": "3b1a4fd1b210",
     "C343": "3b1a4fd1b210",
     "C344": "3b1a4fd1b210",
+    "C718": "3b1a4fd1b210",
     "J103": "3b1a4fd1b210",
     "R217": "3b1a4fd1b210",
     "R218": "3b1a4fd1b210",
@@ -29762,8 +30515,42 @@
     "R224": "3b1a4fd1b210",
     "R225": "3b1a4fd1b210",
     "R226": "3b1a4fd1b210",
+    "R589": "3b1a4fd1b210",
+    "R590": "3b1a4fd1b210",
+    "R591": "3b1a4fd1b210",
     "U242": "3b1a4fd1b210",
     "U243": "3b1a4fd1b210",
+    "U246": "3b1a4fd1b210",
+    "C702": "b13f1049d27d",
+    "C703": "b13f1049d27d",
+    "C704": "b13f1049d27d",
+    "C705": "b13f1049d27d",
+    "C706": "b13f1049d27d",
+    "C707": "b13f1049d27d",
+    "C708": "b13f1049d27d",
+    "C709": "b13f1049d27d",
+    "R577": "b13f1049d27d",
+    "R578": "b13f1049d27d",
+    "R579": "b13f1049d27d",
+    "R580": "b13f1049d27d",
+    "R581": "b13f1049d27d",
+    "R582": "b13f1049d27d",
+    "U244": "b13f1049d27d",
+    "C710": "da6d3f97a028",
+    "C711": "da6d3f97a028",
+    "C712": "da6d3f97a028",
+    "C713": "da6d3f97a028",
+    "C714": "da6d3f97a028",
+    "C715": "da6d3f97a028",
+    "C716": "da6d3f97a028",
+    "C717": "da6d3f97a028",
+    "R583": "da6d3f97a028",
+    "R584": "da6d3f97a028",
+    "R585": "da6d3f97a028",
+    "R586": "da6d3f97a028",
+    "R587": "da6d3f97a028",
+    "R588": "da6d3f97a028",
+    "U245": "da6d3f97a028",
     "C384": "101de8b737d2",
     "C385": "101de8b737d2",
     "C386": "101de8b737d2",
@@ -29818,9 +30605,9 @@
     "C636": "084ec9be88a0",
     "C637": "084ec9be88a0",
     "C638": "084ec9be88a0",
-    "D1": "084ec9be88a0",
-    "K1": "084ec9be88a0",
-    "Q1": "084ec9be88a0",
+    "C719": "084ec9be88a0",
+    "C720": "084ec9be88a0",
+    "C721": "084ec9be88a0",
     "R380": "084ec9be88a0",
     "R381": "084ec9be88a0",
     "R382": "084ec9be88a0",
@@ -29839,6 +30626,7 @@
     "U310": "084ec9be88a0",
     "U311": "084ec9be88a0",
     "U312": "084ec9be88a0",
+    "U313": "084ec9be88a0",
     "C425": "80072486f2ea",
     "C426": "80072486f2ea",
     "C427": "80072486f2ea",
@@ -29854,9 +30642,9 @@
     "C640": "f7c1032e9231",
     "C641": "f7c1032e9231",
     "C642": "f7c1032e9231",
-    "D2": "f7c1032e9231",
-    "K2": "f7c1032e9231",
-    "Q2": "f7c1032e9231",
+    "C722": "f7c1032e9231",
+    "C723": "f7c1032e9231",
+    "C724": "f7c1032e9231",
     "R395": "f7c1032e9231",
     "R396": "f7c1032e9231",
     "R397": "f7c1032e9231",
@@ -29875,6 +30663,7 @@
     "U320": "f7c1032e9231",
     "U321": "f7c1032e9231",
     "U322": "f7c1032e9231",
+    "U323": "f7c1032e9231",
     "C452": "1485cf55adc8",
     "C453": "1485cf55adc8",
     "C454": "1485cf55adc8",
@@ -29890,9 +30679,9 @@
     "C644": "60a82f11ff37",
     "C645": "60a82f11ff37",
     "C646": "60a82f11ff37",
-    "D3": "60a82f11ff37",
-    "K3": "60a82f11ff37",
-    "Q3": "60a82f11ff37",
+    "C725": "60a82f11ff37",
+    "C726": "60a82f11ff37",
+    "C727": "60a82f11ff37",
     "R410": "60a82f11ff37",
     "R411": "60a82f11ff37",
     "R412": "60a82f11ff37",
@@ -29911,13 +30700,14 @@
     "U330": "60a82f11ff37",
     "U331": "60a82f11ff37",
     "U332": "60a82f11ff37",
+    "U333": "60a82f11ff37",
     "C647": "58c5bf01c492",
     "C648": "58c5bf01c492",
     "C649": "58c5bf01c492",
     "C650": "58c5bf01c492",
-    "D4": "58c5bf01c492",
-    "K4": "58c5bf01c492",
-    "Q4": "58c5bf01c492",
+    "C728": "58c5bf01c492",
+    "C729": "58c5bf01c492",
+    "C730": "58c5bf01c492",
     "R425": "58c5bf01c492",
     "R426": "58c5bf01c492",
     "R427": "58c5bf01c492",
@@ -29936,13 +30726,14 @@
     "U340": "58c5bf01c492",
     "U341": "58c5bf01c492",
     "U342": "58c5bf01c492",
+    "U343": "58c5bf01c492",
     "C651": "fb1fe90dcbe2",
     "C652": "fb1fe90dcbe2",
     "C653": "fb1fe90dcbe2",
     "C654": "fb1fe90dcbe2",
-    "D5": "fb1fe90dcbe2",
-    "K5": "fb1fe90dcbe2",
-    "Q5": "fb1fe90dcbe2",
+    "C731": "fb1fe90dcbe2",
+    "C732": "fb1fe90dcbe2",
+    "C733": "fb1fe90dcbe2",
     "R440": "fb1fe90dcbe2",
     "R441": "fb1fe90dcbe2",
     "R442": "fb1fe90dcbe2",
@@ -29961,13 +30752,14 @@
     "U350": "fb1fe90dcbe2",
     "U351": "fb1fe90dcbe2",
     "U352": "fb1fe90dcbe2",
+    "U353": "fb1fe90dcbe2",
     "C655": "65eb39d31744",
     "C656": "65eb39d31744",
     "C657": "65eb39d31744",
     "C658": "65eb39d31744",
-    "D6": "65eb39d31744",
-    "K6": "65eb39d31744",
-    "Q6": "65eb39d31744",
+    "C734": "65eb39d31744",
+    "C735": "65eb39d31744",
+    "C736": "65eb39d31744",
     "R455": "65eb39d31744",
     "R456": "65eb39d31744",
     "R457": "65eb39d31744",
@@ -29986,13 +30778,14 @@
     "U360": "65eb39d31744",
     "U361": "65eb39d31744",
     "U362": "65eb39d31744",
+    "U363": "65eb39d31744",
     "C659": "883940546e3c",
     "C660": "883940546e3c",
     "C661": "883940546e3c",
     "C662": "883940546e3c",
-    "D7": "883940546e3c",
-    "K7": "883940546e3c",
-    "Q7": "883940546e3c",
+    "C737": "883940546e3c",
+    "C738": "883940546e3c",
+    "C739": "883940546e3c",
     "R470": "883940546e3c",
     "R471": "883940546e3c",
     "R472": "883940546e3c",
@@ -30011,13 +30804,14 @@
     "U370": "883940546e3c",
     "U371": "883940546e3c",
     "U372": "883940546e3c",
+    "U373": "883940546e3c",
     "C663": "6838548555ff",
     "C664": "6838548555ff",
     "C665": "6838548555ff",
     "C666": "6838548555ff",
-    "D8": "6838548555ff",
-    "K8": "6838548555ff",
-    "Q8": "6838548555ff",
+    "C740": "6838548555ff",
+    "C741": "6838548555ff",
+    "C742": "6838548555ff",
     "R485": "6838548555ff",
     "R486": "6838548555ff",
     "R487": "6838548555ff",
@@ -30036,13 +30830,14 @@
     "U380": "6838548555ff",
     "U381": "6838548555ff",
     "U382": "6838548555ff",
+    "U383": "6838548555ff",
     "C667": "0c32353031b7",
     "C668": "0c32353031b7",
     "C669": "0c32353031b7",
     "C670": "0c32353031b7",
-    "D9": "0c32353031b7",
-    "K9": "0c32353031b7",
-    "Q9": "0c32353031b7",
+    "C743": "0c32353031b7",
+    "C744": "0c32353031b7",
+    "C745": "0c32353031b7",
     "R500": "0c32353031b7",
     "R501": "0c32353031b7",
     "R502": "0c32353031b7",
@@ -30061,6 +30856,7 @@
     "U390": "0c32353031b7",
     "U391": "0c32353031b7",
     "U392": "0c32353031b7",
+    "U393": "0c32353031b7",
     "C346": "d6ba6fe2fc11",
     "R230": "d6ba6fe2fc11",
     "R231": "d6ba6fe2fc11",
@@ -30076,9 +30872,9 @@
     "C672": "2f29cae27d89",
     "C673": "2f29cae27d89",
     "C674": "2f29cae27d89",
-    "D10": "2f29cae27d89",
-    "K10": "2f29cae27d89",
-    "Q10": "2f29cae27d89",
+    "C746": "2f29cae27d89",
+    "C747": "2f29cae27d89",
+    "C748": "2f29cae27d89",
     "R515": "2f29cae27d89",
     "R516": "2f29cae27d89",
     "R517": "2f29cae27d89",
@@ -30097,15 +30893,16 @@
     "U400": "2f29cae27d89",
     "U401": "2f29cae27d89",
     "U402": "2f29cae27d89",
+    "U403": "2f29cae27d89",
     "C362": "9ecb853fb802",
     "U41": "9ecb853fb802",
     "C675": "a1df195d379d",
     "C676": "a1df195d379d",
     "C677": "a1df195d379d",
     "C678": "a1df195d379d",
-    "D11": "a1df195d379d",
-    "K11": "a1df195d379d",
-    "Q11": "a1df195d379d",
+    "C749": "a1df195d379d",
+    "C750": "a1df195d379d",
+    "C751": "a1df195d379d",
     "R530": "a1df195d379d",
     "R531": "a1df195d379d",
     "R532": "a1df195d379d",
@@ -30124,15 +30921,16 @@
     "U410": "a1df195d379d",
     "U411": "a1df195d379d",
     "U412": "a1df195d379d",
+    "U413": "a1df195d379d",
     "C363": "df5564d977b5",
     "U42": "df5564d977b5",
     "C679": "1f5dac141360",
     "C680": "1f5dac141360",
     "C681": "1f5dac141360",
     "C682": "1f5dac141360",
-    "D12": "1f5dac141360",
-    "K12": "1f5dac141360",
-    "Q12": "1f5dac141360",
+    "C752": "1f5dac141360",
+    "C753": "1f5dac141360",
+    "C754": "1f5dac141360",
     "R545": "1f5dac141360",
     "R546": "1f5dac141360",
     "R547": "1f5dac141360",
@@ -30151,6 +30949,7 @@
     "U420": "1f5dac141360",
     "U421": "1f5dac141360",
     "U422": "1f5dac141360",
+    "U423": "1f5dac141360",
     "C364": "680b166ae424",
     "C365": "680b166ae424",
     "U43": "680b166ae424",
@@ -30401,7 +31200,9 @@
       "aa1ee533c2d0",
       "d77247b99f70",
       "d4ba79c155ed",
-      "3c839694136e"
+      "3c839694136e",
+      "b13f1049d27d",
+      "da6d3f97a028"
     ],
     [
       "9f4c75ee3c28",
@@ -30448,9 +31249,17 @@
       "df5564d977b5"
     ],
     [
+      "ebee58d67712",
+      "eef648896d44"
+    ],
+    [
+      "84b89e224554",
+      "a90401ed35fc"
+    ],
+    [
       "920e0d8640fb",
       "0d5f36661ee8"
     ]
   ],
-  "pageDecision": "7 overview sheets and 51 circuit sheets hold 1520 parts. With an A0 limit, a 1.27 mm label is about 2.31 px at the smallest whole-page view on a 1920 x 1080 display. About 2.6x zoom reaches the 6 px review target. The requested sheet structure takes priority. 470 signals cross sheet boundaries. The selected drawing has 113 label fallbacks, 0 print conflicts and 0 wire crossings. The signal guide fits only in the review viewer for Codec0, Codec1, Control_1, Fabric_Detail, Inhibit_1, Inhibit_2, Bias_Detail. Check the missing local wires on F01_DRIVE_P, F02_DRIVE_P, F03_DRIVE_P, F04_DRIVE_P, F05_DRIVE_P, F06_DRIVE_P, F07_DRIVE_P, F08_DRIVE_P, F09_DRIVE_P, F10_DRIVE_P, F11_DRIVE_P, F12_DRIVE_P."
+  "pageDecision": "7 overview sheets and 51 circuit sheets hold 1567 parts. With an A0 limit, a 1.27 mm label is about 2.31 px at the smallest whole-page view on a 1920 x 1080 display. About 2.6x zoom reaches the 6 px review target. The requested sheet structure takes priority. 480 signals cross sheet boundaries. The selected drawing has 113 label fallbacks, 0 print conflicts and 0 wire crossings. The signal guide fits only in the review viewer for Codec0, Codec1, Headphones_2, Control_1, Fabric_Detail, Inhibit_1, Inhibit_2, Bias_Detail. Check the missing local wires on F01_DRIVE_P, F02_DRIVE_P, F03_DRIVE_P, F04_DRIVE_P, F05_DRIVE_P, F06_DRIVE_P, F07_DRIVE_P, F08_DRIVE_P, F09_DRIVE_P, F10_DRIVE_P, F11_DRIVE_P, F12_DRIVE_P."
 }

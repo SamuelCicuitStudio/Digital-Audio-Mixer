@@ -3,6 +3,15 @@
   "components": 2,
   "terminals": 18,
   "nativeConnectivity": "pass",
+  "routeReview": {
+    "measuredLinks": 9,
+    "bypassChecked": 0,
+    "hiddenPairs": 0,
+    "bypassWithWire": 0,
+    "extraWireMm": 0,
+    "issues": 0,
+    "actions": []
+  },
   "structure": {
     "root": "BETTY-NET.kicad_sch",
     "files": 1,
@@ -73,6 +82,102 @@
       "labelLinks": [],
       "partialLinks": {},
       "buses": [],
+      "reading": {
+        "paths": [
+          {
+            "net": "/NET_G",
+            "pins": [
+              "J1.SH",
+              "J2.9"
+            ],
+            "spanMm": 68.58,
+            "wireMm": 68.58,
+            "extraMm": 0.0
+          },
+          {
+            "net": "/NET_LINE_AN",
+            "pins": [
+              "J1.2",
+              "J2.2"
+            ],
+            "spanMm": 68.58,
+            "wireMm": 68.58,
+            "extraMm": 0.0
+          },
+          {
+            "net": "/NET_LINE_AP",
+            "pins": [
+              "J1.1",
+              "J2.1"
+            ],
+            "spanMm": 68.58,
+            "wireMm": 68.58,
+            "extraMm": 0.0
+          },
+          {
+            "net": "/NET_LINE_BN",
+            "pins": [
+              "J1.6",
+              "J2.6"
+            ],
+            "spanMm": 68.58,
+            "wireMm": 68.58,
+            "extraMm": 0.0
+          },
+          {
+            "net": "/NET_LINE_BP",
+            "pins": [
+              "J1.3",
+              "J2.3"
+            ],
+            "spanMm": 68.58,
+            "wireMm": 68.58,
+            "extraMm": 0.0
+          },
+          {
+            "net": "/NET_LINE_CN",
+            "pins": [
+              "J1.5",
+              "J2.5"
+            ],
+            "spanMm": 68.58,
+            "wireMm": 68.58,
+            "extraMm": 0.0
+          },
+          {
+            "net": "/NET_LINE_CP",
+            "pins": [
+              "J1.4",
+              "J2.4"
+            ],
+            "spanMm": 68.58,
+            "wireMm": 68.58,
+            "extraMm": 0.0
+          },
+          {
+            "net": "/NET_LINE_DN",
+            "pins": [
+              "J1.8",
+              "J2.8"
+            ],
+            "spanMm": 68.58,
+            "wireMm": 68.58,
+            "extraMm": 0.0
+          },
+          {
+            "net": "/NET_LINE_DP",
+            "pins": [
+              "J1.7",
+              "J2.7"
+            ],
+            "spanMm": 68.58,
+            "wireMm": 68.58,
+            "extraMm": 0.0
+          }
+        ],
+        "bypass": [],
+        "findings": []
+      },
       "metrics": {
         "wires": 45,
         "buses": 0,
@@ -473,6 +578,16 @@
         }
       }
     ],
+    "paths": {
+      "measuredLinks": 9,
+      "bypassChecked": 0,
+      "hiddenPairs": 0,
+      "bypassWithWire": 0,
+      "extraWireMm": 0,
+      "issues": 0,
+      "actions": []
+    },
+    "hiddenRatingCount": 0,
     "paperLimit": "A4",
     "wholePageView": {
       "viewportPx": [
@@ -536,6 +651,16 @@
               }
             }
           ],
+          "paths": {
+            "measuredLinks": 9,
+            "bypassChecked": 0,
+            "hiddenPairs": 0,
+            "bypassWithWire": 0,
+            "extraWireMm": 0,
+            "issues": 0,
+            "actions": []
+          },
+          "hiddenRatingCount": 0,
           "paperLimit": "A4",
           "wholePageView": {
             "viewportPx": [
@@ -566,6 +691,9 @@
         },
         "costs": {
           "printedOverlaps": 0,
+          "hiddenRatings": 0,
+          "readingPaths": 0,
+          "detours": 0.0,
           "screenFit": 0,
           "detachedSupport": 0,
           "splitInputFilters": 0,
@@ -742,9 +870,9 @@
     "pageDecision": "One A4 sheet holds 2 parts. With an A4 limit, a 1.27 mm label is about 6.53 px at the smallest whole-page view on a 1920 x 1080 display. The requested sheet structure takes priority. The compact drawing passed layout and connectivity checks, so the search stopped early. The selected drawing has 0 label fallbacks, 0 print conflicts and 0 wire crossings."
   },
   "cache": {
-    "reused": 0,
+    "reused": 2,
     "withinBuild": 0,
-    "stored": 2,
+    "stored": 0,
     "invalid": 0
   },
   "signalPaths": [
@@ -947,12 +1075,12 @@
     ]
   },
   "nativeRuns": {
-    "starts": 3,
+    "starts": 1,
     "jobs": {
-      "netlist": 3,
-      "svg": 3
+      "netlist": 1,
+      "svg": 1
     },
-    "seconds": 3.8409,
+    "seconds": 0.8172,
     "fallbacks": []
   },
   "drawingSHA256": {

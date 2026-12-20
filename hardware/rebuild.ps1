@@ -2,12 +2,15 @@
 # Only Studio writes schematic, hierarchy, electrical and review artifacts.
 [CmdletBinding()]
 param(
-    [string]$TraceForge = (Join-Path $PSScriptRoot '..\..\TraceForgerouter'),
-    [string]$Destination = (Join-Path $PSScriptRoot '..\fpga\build\schematic-review'),
+    [string]$TraceForge,
+    [string]$Destination,
     [string]$KiCad = 'C:\Program Files\KiCad\10.0',
     [switch]$Draft
 )
 $ErrorActionPreference = 'Stop'
+# Windows PowerShell can bind -File defaults before setting the script root.
+if (-not $TraceForge) { $TraceForge = Join-Path $PSScriptRoot '..\..\TraceForgerouter' }
+if (-not $Destination) { $Destination = Join-Path $PSScriptRoot '..\fpga\build\schematic-review' }
 $studio = (Resolve-Path -LiteralPath (Join-Path $TraceForge 'schematic-authoring')).Path
 $venv = (Resolve-Path -LiteralPath (Join-Path $TraceForge '.venv')).Path
 $python = (Get-Content -LiteralPath (Join-Path $venv 'pyvenv.cfg') |

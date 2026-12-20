@@ -44,13 +44,13 @@ U115  /  1K2 and 620p close each loop.
 
 ## AUX / FLEX 01 mono headphones  /  Sheet 5
 
-K1  /  A1 positive. Select muted, wait for contacts and confirm the load before ARM.  /  see AUX control plan
-
 U310  /  Y3 asserts on TRS transmit only. Veto removes TX and T. Check decoder skew before release.  /  see AUX control plan
 
 U311  /  SEL blocks the line switch. ARM enables the driver only with a valid route.  /  see AUX control plan
 
 U312  /  Thermal pad to AVN5. Keep the two outputs separate. Check DC, load, faults and heat.  /  see AUX control plan
+
+U313  /  Pin 4 and pad 21 to VN. Keep pump loops local. Check off-state transients at TRS.  /  see AUX control plan
 
 ## Source and preamp  /  Sheet 6
 
@@ -88,13 +88,13 @@ U125  /  1K2 and 620p close each loop.
 
 ## AUX / FLEX 02 mono headphones  /  Sheet 7
 
-K2  /  A1 positive. Select muted, wait for contacts and confirm the load before ARM.  /  see AUX control plan
-
 U320  /  Y3 asserts on TRS transmit only. Veto removes TX and T. Check decoder skew before release.  /  see AUX control plan
 
 U321  /  SEL blocks the line switch. ARM enables the driver only with a valid route.  /  see AUX control plan
 
 U322  /  Thermal pad to AVN5. Keep the two outputs separate. Check DC, load, faults and heat.  /  see AUX control plan
+
+U323  /  Pin 4 and pad 21 to VN. Keep pump loops local. Check off-state transients at TRS.  /  see AUX control plan
 
 ## Source and preamp  /  Sheet 8
 
@@ -132,13 +132,13 @@ U135  /  1K2 and 620p close each loop.
 
 ## AUX / FLEX 03 mono headphones  /  Sheet 9
 
-K3  /  A1 positive. Select muted, wait for contacts and confirm the load before ARM.  /  see AUX control plan
-
 U330  /  Y3 asserts on TRS transmit only. Veto removes TX and T. Check decoder skew before release.  /  see AUX control plan
 
 U331  /  SEL blocks the line switch. ARM enables the driver only with a valid route.  /  see AUX control plan
 
 U332  /  Thermal pad to AVN5. Keep the two outputs separate. Check DC, load, faults and heat.  /  see AUX control plan
+
+U333  /  Pin 4 and pad 21 to VN. Keep pump loops local. Check off-state transients at TRS.  /  see AUX control plan
 
 ## Source and preamp  /  Sheet 10
 
@@ -176,13 +176,13 @@ U145  /  1K2 and 620p close each loop.
 
 ## AUX / FLEX 04 mono headphones  /  Sheet 11
 
-K4  /  A1 positive. Select muted, wait for contacts and confirm the load before ARM.  /  see AUX control plan
-
 U340  /  Y3 asserts on TRS transmit only. Veto removes TX and T. Check decoder skew before release.  /  see AUX control plan
 
 U341  /  SEL blocks the line switch. ARM enables the driver only with a valid route.  /  see AUX control plan
 
 U342  /  Thermal pad to AVN5. Keep the two outputs separate. Check DC, load, faults and heat.  /  see AUX control plan
+
+U343  /  Pin 4 and pad 21 to VN. Keep pump loops local. Check off-state transients at TRS.  /  see AUX control plan
 
 ## Source and preamp  /  Sheet 12
 
@@ -220,13 +220,13 @@ U155  /  1K2 and 620p close each loop.
 
 ## AUX / FLEX 05 mono headphones  /  Sheet 13
 
-K5  /  A1 positive. Select muted, wait for contacts and confirm the load before ARM.  /  see AUX control plan
-
 U350  /  Y3 asserts on TRS transmit only. Veto removes TX and T. Check decoder skew before release.  /  see AUX control plan
 
 U351  /  SEL blocks the line switch. ARM enables the driver only with a valid route.  /  see AUX control plan
 
 U352  /  Thermal pad to AVN5. Keep the two outputs separate. Check DC, load, faults and heat.  /  see AUX control plan
+
+U353  /  Pin 4 and pad 21 to VN. Keep pump loops local. Check off-state transients at TRS.  /  see AUX control plan
 
 ## Source and preamp  /  Sheet 14
 
@@ -264,13 +264,13 @@ U165  /  1K2 and 620p close each loop.
 
 ## AUX / FLEX 06 mono headphones  /  Sheet 15
 
-K6  /  A1 positive. Select muted, wait for contacts and confirm the load before ARM.  /  see AUX control plan
-
 U360  /  Y3 asserts on TRS transmit only. Veto removes TX and T. Check decoder skew before release.  /  see AUX control plan
 
 U361  /  SEL blocks the line switch. ARM enables the driver only with a valid route.  /  see AUX control plan
 
 U362  /  Thermal pad to AVN5. Keep the two outputs separate. Check DC, load, faults and heat.  /  see AUX control plan
+
+U363  /  Pin 4 and pad 21 to VN. Keep pump loops local. Check off-state transients at TRS.  /  see AUX control plan
 
 ## ADC0 / capture  /  Sheet 16
 
@@ -332,13 +332,13 @@ U175  /  1K2 and 620p close each loop.
 
 ## AUX / FLEX 07 mono headphones  /  Sheet 20
 
-K7  /  A1 positive. Select muted, wait for contacts and confirm the load before ARM.  /  see AUX control plan
-
 U370  /  Y3 asserts on TRS transmit only. Veto removes TX and T. Check decoder skew before release.  /  see AUX control plan
 
 U371  /  SEL blocks the line switch. ARM enables the driver only with a valid route.  /  see AUX control plan
 
 U372  /  Thermal pad to AVN5. Keep the two outputs separate. Check DC, load, faults and heat.  /  see AUX control plan
+
+U373  /  Pin 4 and pad 21 to VN. Keep pump loops local. Check off-state transients at TRS.  /  see AUX control plan
 
 ## Source and preamp  /  Sheet 21
 
@@ -376,13 +376,13 @@ U185  /  1K2 and 620p close each loop.
 
 ## AUX / FLEX 08 mono headphones  /  Sheet 22
 
-K8  /  A1 positive. Select muted, wait for contacts and confirm the load before ARM.  /  see AUX control plan
-
 U380  /  Y3 asserts on TRS transmit only. Veto removes TX and T. Check decoder skew before release.  /  see AUX control plan
 
 U381  /  SEL blocks the line switch. ARM enables the driver only with a valid route.  /  see AUX control plan
 
 U382  /  Thermal pad to AVN5. Keep the two outputs separate. Check DC, load, faults and heat.  /  see AUX control plan
+
+U383  /  Pin 4 and pad 21 to VN. Keep pump loops local. Check off-state transients at TRS.  /  see AUX control plan
 
 ## Source and preamp  /  Sheet 23
 
@@ -420,13 +420,13 @@ U195  /  1K2 and 620p close each loop.
 
 ## AUX / FLEX 09 mono headphones  /  Sheet 24
 
-K9  /  A1 positive. Select muted, wait for contacts and confirm the load before ARM.  /  see AUX control plan
-
 U390  /  Y3 asserts on TRS transmit only. Veto removes TX and T. Check decoder skew before release.  /  see AUX control plan
 
 U391  /  SEL blocks the line switch. ARM enables the driver only with a valid route.  /  see AUX control plan
 
 U392  /  Thermal pad to AVN5. Keep the two outputs separate. Check DC, load, faults and heat.  /  see AUX control plan
+
+U393  /  Pin 4 and pad 21 to VN. Keep pump loops local. Check off-state transients at TRS.  /  see AUX control plan
 
 ## Source and preamp  /  Sheet 25
 
@@ -464,13 +464,13 @@ U205  /  1K2 and 620p close each loop.
 
 ## AUX / FLEX 10 mono headphones  /  Sheet 26
 
-K10  /  A1 positive. Select muted, wait for contacts and confirm the load before ARM.  /  see AUX control plan
-
 U400  /  Y3 asserts on TRS transmit only. Veto removes TX and T. Check decoder skew before release.  /  see AUX control plan
 
 U401  /  SEL blocks the line switch. ARM enables the driver only with a valid route.  /  see AUX control plan
 
 U402  /  Thermal pad to AVN5. Keep the two outputs separate. Check DC, load, faults and heat.  /  see AUX control plan
+
+U403  /  Pin 4 and pad 21 to VN. Keep pump loops local. Check off-state transients at TRS.  /  see AUX control plan
 
 ## Source and preamp  /  Sheet 27
 
@@ -508,13 +508,13 @@ U215  /  1K2 and 620p close each loop.
 
 ## AUX / FLEX 11 mono headphones  /  Sheet 28
 
-K11  /  A1 positive. Select muted, wait for contacts and confirm the load before ARM.  /  see AUX control plan
-
 U410  /  Y3 asserts on TRS transmit only. Veto removes TX and T. Check decoder skew before release.  /  see AUX control plan
 
 U411  /  SEL blocks the line switch. ARM enables the driver only with a valid route.  /  see AUX control plan
 
 U412  /  Thermal pad to AVN5. Keep the two outputs separate. Check DC, load, faults and heat.  /  see AUX control plan
+
+U413  /  Pin 4 and pad 21 to VN. Keep pump loops local. Check off-state transients at TRS.  /  see AUX control plan
 
 ## Source and preamp  /  Sheet 29
 
@@ -552,13 +552,13 @@ U225  /  1K2 and 620p close each loop.
 
 ## AUX / FLEX 12 mono headphones  /  Sheet 30
 
-K12  /  A1 positive. Select muted, wait for contacts and confirm the load before ARM.  /  see AUX control plan
-
 U420  /  Y3 asserts on TRS transmit only. Veto removes TX and T. Check decoder skew before release.  /  see AUX control plan
 
 U421  /  SEL blocks the line switch. ARM enables the driver only with a valid route.  /  see AUX control plan
 
 U422  /  Thermal pad to AVN5. Keep the two outputs separate. Check DC, load, faults and heat.  /  see AUX control plan
+
+U423  /  Pin 4 and pad 21 to VN. Keep pump loops local. Check off-state transients at TRS.  /  see AUX control plan
 
 ## ADC1 / capture  /  Sheet 31
 
@@ -574,17 +574,21 @@ U31  /  FLEX 09 to 12 into ADC_SD1.
 
 **PCB**  U33   6 bypass assignments in placement.json. Short return to GND.
 
-U33  /  Four lines plus monitor L/R.
+U33  /  OUT5/6 house. OUT7/8 cue.
 
-## MON_L / line  /  Sheet 32
+## House to U242  /  Sheet 32
 
-U240  /  Left monitor before line mute.
+U240  /  Main L from U33 OUT5.
 
-## MON_R / line  /  Sheet 32
+U241  /  Main R from U33 OUT6.
 
-U241  /  Right monitor before line mute.
+## Cue to U243  /  Sheet 32
 
-## Output / mute and phones  /  Sheet 33
+U244  /  U33 slot 14 to PHONES L. Keep clear of the house pair.  /  see CS4308P output circuit
+
+U245  /  U33 slot 15 to PHONES R. Keep clear of the house pair.  /  see CS4308P output circuit
+
+## Output / house mute and private phones  /  Sheet 33
 
 **PCB**  C342, C344 at U243 AVN5 pins. Short return to GND.
 
@@ -592,9 +596,11 @@ U241  /  Right monitor before line mute.
 
 **PCB**  J103  /  Return to star via 0R.
 
-U242  /  Main and phones share hardware permission. Review independent output mute.  /  see Control plan
+U242  /  U246 gates house and cue separately under OUT_PERMIT.  /  see Control plan
 
-U243  /  Unity differential gain. Verify load, DC, mute, level and dissipation.  /  see OPA1622 pin functions
+U243  /  Private cue from U244 and U245. Verify DC, load and heat.  /  see OPA1622 pin functions
+
+U246  /  Both paths require U43. Clear U82 P15 and P16 before setting directions.  /  see SN74LVC2G08 table 1
 
 ## STM32 / supervisor, SAI and USB  /  Sheet 35
 

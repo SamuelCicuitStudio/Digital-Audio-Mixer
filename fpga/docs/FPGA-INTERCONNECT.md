@@ -7,7 +7,7 @@
 | Level | What you want to trace | Open the section |
 | --- | --- | --- |
 | 1 · System | Which block talks to which, and what travels between them? | [Whole mixer](#whole-mixer) · [Three boxes](#example-with-the-pc-on-the-middle-box) |
-| 2 · Analog audio | What is inside one assignable channel? Where do the relay, preamp and 48 V controls go? | [FLEX 01–12](#one-flex-socket) · [Changing direction](#turning-flex-09-from-an-output-into-a-microphone-input) |
+| 2 · Analog audio | What is inside one assignable channel? Where do switching, preamp and 48 V controls go? | [FLEX 01–12](#one-flex-socket) · [Changing direction](#turning-flex-09-from-an-output-into-a-microphone-input) |
 | 2 · Monitoring | Which signal does the physical knob change? | [Main, AUX, PHONES and LEVEL](#main-aux-phones-and-level) · [Six live monitors](#six-musicians-and-a-recording-computer) |
 | 3 · Digital audio | How do the converter lanes, clocks and mixer fit together? | [Converters and clocks](#converter-wiring-and-clocks) · [Inside the FPGA](#how-audio-moves-inside-one-betty) |
 | 3 · External ports | Which chips connect to each cable? | [Overview](#where-each-cable-goes) · [NETWORK](#front-network-electrical-connections) · [LINK A and B](#rear-link-connections) · [USB-C](#front-usb-c-electrical-connections) |
@@ -35,7 +35,7 @@ These are the parts to draw and evaluate on the first prototype. The labels belo
 | FLEX and Main conversion | 2 × Cirrus Logic [**CS4308P-DN**](https://statics.cirrus.com/pubs/proDatasheet/CS4308P_DS1317A3.pdf#page=73) | [Two eight-channel DACs](#converter-wiring-and-clocks), fourteen positions used |
 | Headphone LEVEL | 1 × Alps Alpine **RK09K1130A5R** | [Knob → STM32 ADC](#main-aux-phones-and-level) → stereo headphone level |
 
-**Still open.** The mic preamp and gain range, isolation relays, P48 switching and sensing, line drivers, headphone amplifier, clock generator, configuration memory and power circuitry need separate electrical decisions. The ADCs alone provide neither microphone gain nor phantom power. See the [panel parts](../../mechanical/PACKAGING.md#panel-selections) and [per-socket signals](#front-end-control-signals).
+**Still open.** The mic preamp and gain range, analog switch isolation, P48 switching and sensing, line drivers, headphone amplifier, clock generator, configuration memory and power circuitry need separate electrical decisions. The ADCs alone provide neither microphone gain nor phantom power. See the [panel parts](../../mechanical/PACKAGING.md#panel-selections) and [per-socket signals](#front-end-control-signals).
 
 ## Whole mixer
 
@@ -71,7 +71,7 @@ config:
     curve: step
 ---
 flowchart TB
-    A["STM32 supervisor<br/>Gain and relays"] <--> B["FLEX switching<br/>and readback"]
+    A["STM32 supervisor<br/>Gain and selection"] <--> B["FLEX switching<br/>and readback"]
     C["Inhibit<br/>Power and faults"] --> B
     C --> D["Main and PHONES<br/>Output mute"]
     classDef audio fill:#d6f7ec,stroke:#08765c,color:#073e32
@@ -166,15 +166,15 @@ flowchart TB
     B --> D["Protected P48 switch<br/>Mic XLR only"]
 ```
 
-The paths through the contact selector are mutually exclusive. The drawings show the switching functions. A relay implementation may need several poles and driver outputs per socket. Both balanced conductors must follow the selected path. The shield and chassis treatment needs its own review.
+The paths through the contact selector are mutually exclusive. The drawings show the switching functions. MAIN uses [solid-state TRS switches](../../hardware/MAIN-POWER-REVIEW.md#solid-state-flex-switching) with separate mode and enable requests. Both balanced conductors must follow the selected path. The shield and chassis treatment needs its own review.
 
 ### Front-end control signals
 
 | Proposed signal per socket | Source → destination | Reset or fault state |
 | --- | --- | --- |
 | `CONTACT_SEL[n]` | STM32 → control latch → XLR/TRS path selector | Keep both paths disconnected until the contact choice is verified. |
-| `IN_CONNECT[n]`, `OUT_CONNECT[n]` | STM32 → interlocked relay or switch drivers | Both off. Reject both-on commands in hardware. Open the old path and verify isolation before closing the new path. |
-| `IN_FB[n]`, `OUT_FB[n]` | Contact or path sensing → supervisor | Unknown feedback holds mute. Reading a command latch cannot prove that a relay moved. |
+| `IN_CONNECT[n]`, `OUT_CONNECT[n]` | STM32 → interlocked switch drivers | Both off. Reject both-on commands in hardware. Open the old path and verify isolation before closing the new path. |
+| `IN_FB[n]`, `OUT_FB[n]` | Contact or path sensing → supervisor | Unknown feedback holds mute. Reading a command latch cannot prove which path is conducting. |
 | `PRE_GAIN[n]`, `LINE_MODE[n]` | STM32 → preamp control register or gain element | Start at a known low gain under mute. Validate the gain range against the chosen analog circuit. |
 | `P48_REQ[n]` | STM32 → independent interlock → protected phantom switch | Off at boot, during recall, on line inputs, on TRS, on outputs and on fault. Require explicit mic enable. |
 | `P48_PRESENT[n]`, `EXT_VOLT[n]` | Protected voltage sensing → supervisor | Hold isolated until residual or externally applied voltage is verified safe. |
@@ -183,7 +183,7 @@ The paths through the contact selector are mutually exclusive. The drawings show
 
 **C1 update.** [MAIN sheet 51](../../hardware/studio/MAIN/handoff/BETTY-MAIN.pdf#page=51) uses U82 on the STM32 I²C bus for twelve P48 requests. The twelve local P48 feeds occupy the corresponding Flex01–12 sheets. The independent voltage and discharge feedback in the table are still requirements. Keep physical phantom disabled. The [mono headphone study](../experiments/aux_phones/README.md) reuses existing playback words without altering the pin map. The [power bay](../../mechanical/board-fit.html#bay) is outside digital control.
 
-**Proposed local wiring.** Use STM32-controlled serial expanders or latches near the analog circuits. Reserve `AFE_SCK`, `AFE_MOSI`, `AFE_MISO`, `AFE_CS_N`, `AFE_LATCH`, `AFE_OE_N` and `AFE_FAULT_N` as functional connections. Use staged writes and a separate output-enable inhibit to avoid switching while shifting data. Separate chip selects or buses may be needed for gain ICs, converters and monitors. For scale, two connect requests, one mute and one phantom request per socket already represent **48 control bits** before gain, selection and feedback. The expander approach keeps those bits local. No FPGA output directly powers a relay, fan or phantom circuit.
+**Proposed local wiring.** Use STM32-controlled serial expanders or latches near the analog circuits. Reserve `AFE_SCK`, `AFE_MOSI`, `AFE_MISO`, `AFE_CS_N`, `AFE_LATCH`, `AFE_OE_N` and `AFE_FAULT_N` as functional connections. Use staged writes and a separate output-enable inhibit to avoid switching while shifting data. Separate chip selects or buses may be needed for gain ICs, converters and monitors. For scale, two connect requests, one mute and one phantom request per socket already represent **48 control bits** before gain, selection and feedback. The expander approach keeps those bits local. No FPGA output directly powers a switch, fan or phantom circuit.
 
 **Open connector check.** [Neutrik lists the NCJ6FA-H below 50 V](https://www.neutrik.com/en/product/ncj6fa-h). The [Schoeps P48 reference](https://schoeps.de/fileadmin/user_upload/user_upload/Downloads/Bedienungsanleitungen/Schoeps_Manual_V4_U_DE_1388740809.pdf#page=15) includes open-circuit operation up to 52 V. Resolve the connector rating, protection, plug identification and discharge sensing before enabling physical phantom. See [voltage review](../../docs/research/POWER.md#connector-voltage-review).
 
@@ -193,7 +193,7 @@ The paths through the contact selector are mutually exclusive. The drawings show
 2. With the 8/4 profile running, change only bit 8 in the requested direction mask from `0x0FF` to `0x1FF`. Preserve the sample-rate and group bits. The FPGA fades that path down for 32 ticks and queues a muted frame.
 3. Wait for state 3. The supervisor must inhibit the physical output, verify the old audio has drained, check voltage and confirm isolation. Only then acknowledge the current transaction with `0x51`.
 4. Prepare the isolated input and verify the new route. In state 4 acknowledge readiness with `0xA2` and the same token. Check the applied mask and return from mute. A separate verified request is required for phantom.
-5. If the clock stops, the transaction expires or feedback disagrees, retain the inhibit and require recovery. The [implemented FLEX guard](INTEGRATION-INTERFACE.md#changing-flex-direction-while-powered) handles the digital ramp and tokens. It cannot measure a voltage or a relay contact.
+5. If the clock stops, the transaction expires or feedback disagrees, retain the inhibit and require recovery. The [implemented FLEX guard](INTEGRATION-INTERFACE.md#changing-flex-direction-while-powered) handles the digital ramp and tokens. It cannot measure voltage or switch conduction.
 
 ## Main, AUX, PHONES and LEVEL
 
@@ -233,13 +233,13 @@ flowchart TB
 ### Output levels and signal names
 
 - **Main.** `MAIN_L+/−` and `MAIN_R+/−` are balanced analog outputs on the two fixed [NC3MAH sockets](../../mechanical/PACKAGING.md#panel-selections). Use a hardware `MAIN_MUTE` and a verified PA assignment. The group target is one Main L/R. Present RTL still computes a pair per box. Never assume all PA drivers should open when connecting a chain.
-- **PHONES.** The present circuit taps Main. Change [U33 OUT7/8](LIVE-C1.md#main-schematic-handoff) to feed a dedicated stereo amplifier. Its output uses tip for left, ring for right and sleeve for the headphone return. `HP_MUTE` defaults asserted. Check `HP_FAULT` if the amplifier provides it. Use this path for Main, private pre-fader or after-fader listening.
+- **PHONES.** [U33 OUT7/8](LIVE-C1.md#main-schematic-handoff) feed U244/U245 and stereo amplifier U243. Tip carries left, ring carries right and sleeve carries the return. U82 P16 requests audio through U246. U43 can veto both outputs. Require a silent start and verify independent muting and fault behavior.
 - **LEVEL.** The [Alps RK09K1130A5R](https://tech.alpsalpine.com/e/products/detail/RK09K1130A5R/) is a single 10 kΩ position control. Proposed connections are reference, analog return and filtered wiper to a spare STM32 ADC channel. Map position to a ramped stereo gain command. Bias an open wiper toward minimum, start muted and test the failure behaviour. This uses **zero FPGA pins**. Validate ADC settling, channel tracking and noise. The amplifier and gain interface remain open.
 - **AUX.** Route each monitor mix to a FLEX output. Its level belongs to that mix. No separate wireless monitor receiver, front LEDs or display are allocated.
 
 ## Six musicians and a recording computer
 
-Set FLEX 01–06 to inputs and FLEX 07–12 to six balanced line outputs. Assign a **separate mono AUX bus** to each output. Each musician can hear a different mix of all six inputs. Using two outputs per listener allows three stereo feeds instead. Main L/R has its own two XLRs. PHONES can select Main or a private cue after the planned analog change. The engineer changes levels from the control app. The FPGA carries the live samples.
+Set FLEX 01–06 to inputs and FLEX 07–12 to six balanced line outputs. Assign a **separate mono AUX bus** to each output. Each musician can hear a different mix of all six inputs. Using two outputs per listener allows three stereo feeds instead. Main L/R has its own two XLRs. The separate PHONES path is intended for Main or a private cue. The engineer changes levels from the control app. The FPGA carries the live samples.
 
 ### Six independent stage mixes
 
@@ -862,7 +862,7 @@ The [signal list](../contracts/board-signals.csv) and [reproducible checks](../c
 
 - Use four diagnostic outputs for frame deadline, latched fault, audio ready and gateway ownership. Keep the eight expansion positions unused at startup.
 - If deterministic per-channel control is needed, study bank 14 for twelve `FLEX_REQ` signals and twelve `FLEX_FB` inputs. That would consume 24 of its 36 unreserved positions, leaving 12 there. This alternative is excluded from the totals above. Check configuration conflicts, voltage and timing first.
-- Keep phantom authorisation, relay drive, voltage checks, knob sampling and cooling with the supervisor and local circuitry. A future FPGA request can coordinate the sample boundary. Independent hardware retains veto authority.
+- Keep phantom authorisation, switch control, voltage checks, knob sampling and cooling with the supervisor and local circuitry. A future FPGA request can coordinate the sample boundary. Independent hardware retains veto authority.
 
 ### Checks before a schematic freeze
 

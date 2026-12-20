@@ -3,6 +3,15 @@
   "components": 2,
   "terminals": 10,
   "nativeConnectivity": "pass",
+  "routeReview": {
+    "measuredLinks": 3,
+    "bypassChecked": 0,
+    "hiddenPairs": 0,
+    "bypassWithWire": 0,
+    "extraWireMm": 30.48,
+    "issues": 0,
+    "actions": []
+  },
   "structure": {
     "root": "BETTY-HP.kicad_sch",
     "files": 1,
@@ -67,6 +76,42 @@
       "labelLinks": [],
       "partialLinks": {},
       "buses": [],
+      "reading": {
+        "paths": [
+          {
+            "net": "/HP_L",
+            "pins": [
+              "J1.T",
+              "J2.1"
+            ],
+            "spanMm": 74.93,
+            "wireMm": 85.09,
+            "extraMm": 10.16
+          },
+          {
+            "net": "/HP_R",
+            "pins": [
+              "J1.R",
+              "J2.3"
+            ],
+            "spanMm": 64.77,
+            "wireMm": 69.85,
+            "extraMm": 5.08
+          },
+          {
+            "net": "/HP_RETURN",
+            "pins": [
+              "J1.S",
+              "J2.2"
+            ],
+            "spanMm": 62.23,
+            "wireMm": 77.47,
+            "extraMm": 15.24
+          }
+        ],
+        "bypass": [],
+        "findings": []
+      },
       "metrics": {
         "wires": 31,
         "buses": 0,
@@ -449,6 +494,16 @@
         }
       }
     ],
+    "paths": {
+      "measuredLinks": 3,
+      "bypassChecked": 0,
+      "hiddenPairs": 0,
+      "bypassWithWire": 0,
+      "extraWireMm": 30.48,
+      "issues": 0,
+      "actions": []
+    },
+    "hiddenRatingCount": 0,
     "paperLimit": "A4",
     "wholePageView": {
       "viewportPx": [
@@ -512,6 +567,16 @@
               }
             }
           ],
+          "paths": {
+            "measuredLinks": 3,
+            "bypassChecked": 0,
+            "hiddenPairs": 0,
+            "bypassWithWire": 0,
+            "extraWireMm": 30.48,
+            "issues": 0,
+            "actions": []
+          },
+          "hiddenRatingCount": 0,
           "paperLimit": "A4",
           "wholePageView": {
             "viewportPx": [
@@ -542,6 +607,9 @@
         },
         "costs": {
           "printedOverlaps": 0,
+          "hiddenRatings": 0,
+          "readingPaths": 0,
+          "detours": 0.41,
           "screenFit": 0,
           "detachedSupport": 0,
           "splitInputFilters": 0,
@@ -561,7 +629,7 @@
           "extraUnits": 0.0,
           "blockArea": 0.25
         },
-        "total": 13.25,
+        "total": 13.66,
         "pages": [
           "A4"
         ],
@@ -594,7 +662,7 @@
           "HP_RETURN"
         ],
         "comparedTo": "flat",
-        "measuredCost": 13.25,
+        "measuredCost": 13.66,
         "reason": "Even perfect routing and full sheet use cannot improve the measured score."
       }
     ],
@@ -848,7 +916,7 @@
       "netlist": 1,
       "svg": 1
     },
-    "seconds": 0.9859,
+    "seconds": 1.0281,
     "fallbacks": []
   },
   "drawingSHA256": {

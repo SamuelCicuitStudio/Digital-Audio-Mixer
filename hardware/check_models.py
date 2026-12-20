@@ -46,8 +46,10 @@ def fitted(fp,back,shape,cache):
         w,h=first(pad,"size")[1:]
         if round(((loc[3:] or [0])[0]-(pitch or [0])[0])/90)%2:
             w,h=h,w
-        # These two library bodies join their contacts at Z = 0.03 mm.
-        low=fp[1].startswith(("Capacitor_SMD:C_0603_", "Package_DFN_QFN:Texas_RGZ0048A"))
+        # These bodies join their contacts below Z = 0.04 mm. For the DRC0010J
+        # VSON the section at 0.01 mm contains all eleven separate contacts.
+        low=fp[1].startswith(("Capacitor_SMD:C_0603_", "Package_DFN_QFN:Texas_RGZ0048A",
+                                     "Package_SON:Texas_DRC0010J"))
         plane=-.75 if drill else (.01 if low else .04)
         if (fp[1],plane) not in cache:
             cache[fp[1],plane]=slice_boxes(shape,plane)
