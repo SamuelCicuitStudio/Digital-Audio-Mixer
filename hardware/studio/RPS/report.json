@@ -1,0 +1,1103 @@
+{
+  "root": "BETTY-RPS.kicad_sch",
+  "components": 3,
+  "terminals": 13,
+  "nativeConnectivity": "pass",
+  "routeReview": {
+    "measuredLinks": 2,
+    "bypassChecked": 0,
+    "hiddenPairs": 0,
+    "bypassWithWire": 0,
+    "extraWireMm": 0,
+    "issues": 0,
+    "actions": []
+  },
+  "structure": {
+    "root": "BETTY-RPS.kicad_sch",
+    "files": 1,
+    "papers": {
+      "A4": 1
+    },
+    "status": "pass",
+    "overview": null,
+    "overviews": 0,
+    "globalLabels": 0,
+    "hierarchicalLabels": 0,
+    "powerFlags": 0,
+    "issues": {},
+    "actions": [],
+    "tree": []
+  },
+  "interfacePolicy": {
+    "globals": [],
+    "maxPaper": "A4"
+  },
+  "status": "verified",
+  "sheets": [
+    {
+      "id": "BETTY-RPS",
+      "title": "RPS-65-24 / isolated 24 V supply and W09",
+      "paper": "A4",
+      "portrait": false,
+      "banner": true,
+      "positions": {
+        "J1": [
+          59.69,
+          55.88
+        ],
+        "A1": [
+          116.84,
+          55.88
+        ],
+        "J2": [
+          195.58,
+          55.88
+        ]
+      },
+      "functionalGroups": [],
+      "signalGuide": {
+        "printed": false,
+        "rows": []
+      },
+      "sharedFrames": [],
+      "alternatives": 34,
+      "score": [
+        0,
+        0,
+        -2,
+        0,
+        114.3,
+        0,
+        0.6687,
+        13676,
+        0
+      ],
+      "directLinks": [
+        "ENTRY_L",
+        "ENTRY_N"
+      ],
+      "labelLinks": [],
+      "partialLinks": {},
+      "buses": [],
+      "reading": {
+        "paths": [
+          {
+            "net": "/ENTRY_L",
+            "pins": [
+              "A1.IN3",
+              "J1.3"
+            ],
+            "spanMm": 63.5,
+            "wireMm": 63.5,
+            "extraMm": 0.0
+          },
+          {
+            "net": "/ENTRY_N",
+            "pins": [
+              "A1.IN1",
+              "J1.1"
+            ],
+            "spanMm": 63.5,
+            "wireMm": 63.5,
+            "extraMm": 0.0
+          }
+        ],
+        "bypass": [],
+        "findings": []
+      },
+      "metrics": {
+        "wires": 28,
+        "buses": 0,
+        "busEntries": 0,
+        "junctions": 2,
+        "wireTees": 2,
+        "pinTees": 0,
+        "maxDegree": 3,
+        "noConnects": 3,
+        "busTees": 0,
+        "fourWay": 0,
+        "unsplit": 0,
+        "symbols": 3,
+        "powerSymbols": 4,
+        "powerFlags": 0,
+        "grounds": 2,
+        "capacitors": 0,
+        "verticalCapacitors": 0,
+        "localLabels": 2,
+        "globalLabels": 0,
+        "hierarchicalLabels": 0,
+        "labelOnlyNets": 0,
+        "splitSignalPaths": 0,
+        "labels": 2,
+        "sheets": 0,
+        "sheetPins": 0,
+        "rectangles": 3,
+        "notes": 19,
+        "drawnWireMm": 177.8,
+        "wireCrossings": 0,
+        "namedBusBranches": 0,
+        "wiredPinGroups": 4
+      },
+      "inkReview": {
+        "svg": "BETTY-RPS.svg",
+        "status": "clear",
+        "texts": 78,
+        "wireSegments": 28,
+        "warnings": [],
+        "coverage": {
+          "complete": true,
+          "skipped": {},
+          "overplots": 15
+        }
+      },
+      "plot": "svg/BETTY-RPS.svg"
+    }
+  ],
+  "warnings": [],
+  "bypassReview": [],
+  "blocks": [
+    {
+      "id": "J1",
+      "renderer": "device",
+      "box": [
+        49.53,
+        59.69
+      ],
+      "missingRatings": {},
+      "references": [
+        "J1"
+      ],
+      "partFacts": {
+        "J1": [
+          "VHR-3N",
+          ""
+        ]
+      },
+      "sourceComponents": 1,
+      "sourceTerminals": 3,
+      "bendExits": [],
+      "routedPorts": [],
+      "labelRepairs": [],
+      "reading": {
+        "notes": [
+          {
+            "kind": "design",
+            "text": "J1  /  Entry interlock and PE outside scope.  /  see RPS-65 p4 / C1 W09 study",
+            "references": [
+              "J1"
+            ],
+            "evidence": {
+              "kind": "design",
+              "ref": "J1",
+              "text": "Entry interlock and PE outside scope.",
+              "source": "RPS-65 p4 / C1 W09 study",
+              "missing": [],
+              "status": "specified"
+            },
+            "printed": true
+          },
+          {
+            "kind": "design",
+            "text": "J1  /  Selected feed only. CN1.2 absent.  /  see RPS-65 p4 / C1 W09 study",
+            "references": [
+              "J1"
+            ],
+            "evidence": {
+              "kind": "design",
+              "ref": "J1",
+              "text": "Selected feed only. CN1.2 absent.",
+              "source": "RPS-65 p4 / C1 W09 study",
+              "missing": [],
+              "status": "specified"
+            },
+            "printed": true
+          }
+        ],
+        "review": [],
+        "design": "",
+        "lines": [
+          "J1",
+          "  - Entry interlock and",
+          "    PE outside scope.",
+          "  - Selected feed only.",
+          "    CN1.2 absent."
+        ]
+      },
+      "symbol": {
+        "family": "Connector_Generic:Conn_01x03",
+        "mirrored": true,
+        "coupledContacts": [],
+        "units": [
+          {
+            "groups": [
+              "Conn_01x03"
+            ],
+            "left": [],
+            "right": [
+              "1",
+              "2",
+              "3"
+            ],
+            "power": [],
+            "ground": []
+          }
+        ]
+      },
+      "localCandidates": 1,
+      "sourceIssues": []
+    },
+    {
+      "id": "A1",
+      "renderer": "device",
+      "box": [
+        71.12,
+        77.47
+      ],
+      "missingRatings": {},
+      "references": [
+        "A1"
+      ],
+      "partFacts": {
+        "A1": [
+          "RPS-65-24",
+          ""
+        ]
+      },
+      "sourceComponents": 1,
+      "sourceTerminals": 6,
+      "bendExits": [],
+      "routedPorts": [],
+      "labelRepairs": [],
+      "reading": {
+        "notes": [
+          {
+            "kind": "design",
+            "text": "A1  /  24 V DC / 2.71 A / 65 W nominal.  /  see RPS-65 p4 / C1 W09 study",
+            "references": [
+              "A1"
+            ],
+            "evidence": {
+              "kind": "design",
+              "ref": "A1",
+              "text": "24 V DC / 2.71 A / 65 W nominal.",
+              "source": "RPS-65 p4 / C1 W09 study",
+              "missing": [],
+              "status": "specified"
+            },
+            "printed": true
+          },
+          {
+            "kind": "design",
+            "text": "A1  /  Do not energize. Verify protection.  /  see RPS-65 p4 / C1 W09 study",
+            "references": [
+              "A1"
+            ],
+            "evidence": {
+              "kind": "design",
+              "ref": "A1",
+              "text": "Do not energize. Verify protection.",
+              "source": "RPS-65 p4 / C1 W09 study",
+              "missing": [],
+              "status": "specified"
+            },
+            "printed": true
+          }
+        ],
+        "review": [],
+        "design": "",
+        "lines": [
+          "A1",
+          "  - 24 V DC / 2.71 A / 65 W nominal.",
+          "  - Do not energize. Verify protection."
+        ]
+      },
+      "symbol": {
+        "partition": "single",
+        "candidates": [
+          {
+            "partition": "single",
+            "cost": 55,
+            "unitCount": 1
+          },
+          {
+            "partition": "split",
+            "cost": 84,
+            "unitCount": 2
+          }
+        ],
+        "units": [
+          {
+            "unit": 1,
+            "groups": [
+              "ENTRY",
+              "POWER"
+            ],
+            "left": [
+              "IN1",
+              "IN3"
+            ],
+            "right": [],
+            "power": [
+              "OUT1",
+              "OUT2"
+            ],
+            "ground": [
+              "OUT3",
+              "OUT4"
+            ]
+          }
+        ]
+      },
+      "localCandidates": 2,
+      "sourceIssues": []
+    },
+    {
+      "id": "J2",
+      "renderer": "device",
+      "box": [
+        40.64,
+        72.39
+      ],
+      "missingRatings": {},
+      "references": [
+        "J2"
+      ],
+      "partFacts": {
+        "J2": [
+          "VHR-4N",
+          ""
+        ]
+      },
+      "sourceComponents": 1,
+      "sourceTerminals": 4,
+      "bendExits": [],
+      "routedPorts": [],
+      "labelRepairs": [],
+      "reading": {
+        "notes": [
+          {
+            "kind": "design",
+            "text": "J2  /  To MAIN J109. Leave 1 and 4 empty.  /  see RPS-65 p4 / C1 W09 study",
+            "references": [
+              "J2"
+            ],
+            "evidence": {
+              "kind": "design",
+              "ref": "J2",
+              "text": "To MAIN J109. Leave 1 and 4 empty.",
+              "source": "RPS-65 p4 / C1 W09 study",
+              "missing": [],
+              "status": "specified"
+            },
+            "printed": true
+          },
+          {
+            "kind": "design",
+            "text": "J2  /  Verify crimp rating and polarity.  /  see RPS-65 p4 / C1 W09 study",
+            "references": [
+              "J2"
+            ],
+            "evidence": {
+              "kind": "design",
+              "ref": "J2",
+              "text": "Verify crimp rating and polarity.",
+              "source": "RPS-65 p4 / C1 W09 study",
+              "missing": [],
+              "status": "specified"
+            },
+            "printed": true
+          }
+        ],
+        "review": [],
+        "design": "",
+        "lines": [
+          "J2",
+          "  - To MAIN",
+          "    J109. Leave 1",
+          "    and 4 empty.",
+          "  - Verify crimp",
+          "    rating and",
+          "    polarity."
+        ]
+      },
+      "symbol": {
+        "family": "Connector_Generic:Conn_01x04",
+        "mirrored": false,
+        "coupledContacts": [],
+        "units": [
+          {
+            "groups": [
+              "Conn_01x04"
+            ],
+            "left": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "right": [],
+            "power": [],
+            "ground": []
+          }
+        ]
+      },
+      "localCandidates": 1,
+      "sourceIssues": []
+    }
+  ],
+  "frames": [
+    {
+      "sheet": "BETTY-RPS",
+      "page": 1,
+      "title": "CN1 mate / AC boundary",
+      "titles": [
+        "CN1 mate / AC boundary"
+      ],
+      "blocks": [
+        "J1"
+      ],
+      "references": [
+        "J1"
+      ],
+      "nets": [
+        "ENTRY_L",
+        "ENTRY_N"
+      ],
+      "notes": [
+        {
+          "kind": "design",
+          "text": "J1  /  Entry interlock and PE outside scope.  /  see RPS-65 p4 / C1 W09 study",
+          "references": [
+            "J1"
+          ],
+          "evidence": {
+            "kind": "design",
+            "ref": "J1",
+            "text": "Entry interlock and PE outside scope.",
+            "source": "RPS-65 p4 / C1 W09 study",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        },
+        {
+          "kind": "design",
+          "text": "J1  /  Selected feed only. CN1.2 absent.  /  see RPS-65 p4 / C1 W09 study",
+          "references": [
+            "J1"
+          ],
+          "evidence": {
+            "kind": "design",
+            "ref": "J1",
+            "text": "Selected feed only. CN1.2 absent.",
+            "source": "RPS-65 p4 / C1 W09 study",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        }
+      ],
+      "rect": [
+        59.69,
+        55.88,
+        49.53,
+        64.77
+      ],
+      "pageSize": [
+        297,
+        210
+      ],
+      "reason": "single block"
+    },
+    {
+      "sheet": "BETTY-RPS",
+      "page": 1,
+      "title": "Purchased AC to DC module",
+      "titles": [
+        "Purchased AC to DC module"
+      ],
+      "blocks": [
+        "A1"
+      ],
+      "references": [
+        "A1"
+      ],
+      "nets": [
+        "AC_24V",
+        "ENTRY_L",
+        "ENTRY_N",
+        "GND"
+      ],
+      "notes": [
+        {
+          "kind": "design",
+          "text": "A1  /  24 V DC / 2.71 A / 65 W nominal.  /  see RPS-65 p4 / C1 W09 study",
+          "references": [
+            "A1"
+          ],
+          "evidence": {
+            "kind": "design",
+            "ref": "A1",
+            "text": "24 V DC / 2.71 A / 65 W nominal.",
+            "source": "RPS-65 p4 / C1 W09 study",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        },
+        {
+          "kind": "design",
+          "text": "A1  /  Do not energize. Verify protection.  /  see RPS-65 p4 / C1 W09 study",
+          "references": [
+            "A1"
+          ],
+          "evidence": {
+            "kind": "design",
+            "ref": "A1",
+            "text": "Do not energize. Verify protection.",
+            "source": "RPS-65 p4 / C1 W09 study",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        }
+      ],
+      "rect": [
+        116.84,
+        55.88,
+        71.12,
+        77.47
+      ],
+      "pageSize": [
+        297,
+        210
+      ],
+      "reason": "single block"
+    },
+    {
+      "sheet": "BETTY-RPS",
+      "page": 1,
+      "title": "W09 / CN2 mate",
+      "titles": [
+        "W09 / CN2 mate"
+      ],
+      "blocks": [
+        "J2"
+      ],
+      "references": [
+        "J2"
+      ],
+      "nets": [
+        "AC_24V",
+        "GND"
+      ],
+      "notes": [
+        {
+          "kind": "design",
+          "text": "J2  /  To MAIN J109. Leave 1 and 4 empty.  /  see RPS-65 p4 / C1 W09 study",
+          "references": [
+            "J2"
+          ],
+          "evidence": {
+            "kind": "design",
+            "ref": "J2",
+            "text": "To MAIN J109. Leave 1 and 4 empty.",
+            "source": "RPS-65 p4 / C1 W09 study",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        },
+        {
+          "kind": "design",
+          "text": "J2  /  Verify crimp rating and polarity.  /  see RPS-65 p4 / C1 W09 study",
+          "references": [
+            "J2"
+          ],
+          "evidence": {
+            "kind": "design",
+            "ref": "J2",
+            "text": "Verify crimp rating and polarity.",
+            "source": "RPS-65 p4 / C1 W09 study",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        }
+      ],
+      "rect": [
+        195.58,
+        55.88,
+        40.64,
+        72.39
+      ],
+      "pageSize": [
+        297,
+        210
+      ],
+      "reason": "single block"
+    }
+  ],
+  "readability": {
+    "circuitPages": [
+      {
+        "sheet": "BETTY-RPS",
+        "paper": "A4",
+        "parts": 3,
+        "pins": 13,
+        "frames": 3,
+        "frameFill": 0.347,
+        "portrait": false,
+        "reviewFit": {
+          "viewportPx": [
+            1920,
+            1080
+          ],
+          "nominalLabelPx": 6.53,
+          "targetLabelPx": 6,
+          "meetsTarget": true,
+          "zoomForTarget": 1
+        }
+      }
+    ],
+    "paths": {
+      "measuredLinks": 2,
+      "bypassChecked": 0,
+      "hiddenPairs": 0,
+      "bypassWithWire": 0,
+      "extraWireMm": 0,
+      "issues": 0,
+      "actions": []
+    },
+    "hiddenRatingCount": 0,
+    "paperLimit": "A4",
+    "wholePageView": {
+      "viewportPx": [
+        1920,
+        1080
+      ],
+      "nominalLabelPx": 6.53,
+      "targetLabelPx": 6,
+      "meetsTarget": true,
+      "zoomForTarget": 1
+    },
+    "physicalParts": 3,
+    "physicalPins": 13,
+    "signalCount": 2,
+    "sheetSignals": [],
+    "fallbackSignals": [],
+    "partialSignals": [],
+    "isolatedSignals": [],
+    "detachedSupport": [],
+    "splitInputFilters": [],
+    "guideOnlyInViewer": [],
+    "untracedMemory": [],
+    "preferredPairs": 0,
+    "splitPairs": [],
+    "wireCrossings": 0,
+    "drawnWireMm": 177.8,
+    "printedConflicts": 0
+  },
+  "planning": {
+    "rationale": "One A4 sheet holds 3 parts. With an A4 limit, a 1.27 mm label is about 6.53 px at the smallest whole-page view on a 1920 x 1080 display. The requested sheet structure takes priority. The compact drawing passed layout and connectivity checks, so the search stopped early. The selected drawing has 0 label fallbacks, 0 print conflicts and 0 wire crossings.",
+    "selected": "flat",
+    "alternatives": [
+      {
+        "choice": "flat",
+        "groups": [
+          [
+            "J1",
+            "A1",
+            "J2"
+          ]
+        ],
+        "proposal": 0,
+        "readability": {
+          "circuitPages": [
+            {
+              "sheet": "BETTY-RPS",
+              "paper": "A4",
+              "parts": 3,
+              "pins": 13,
+              "frames": 3,
+              "frameFill": 0.347,
+              "portrait": false,
+              "reviewFit": {
+                "viewportPx": [
+                  1920,
+                  1080
+                ],
+                "nominalLabelPx": 6.53,
+                "targetLabelPx": 6,
+                "meetsTarget": true,
+                "zoomForTarget": 1
+              }
+            }
+          ],
+          "paths": {
+            "measuredLinks": 2,
+            "bypassChecked": 0,
+            "hiddenPairs": 0,
+            "bypassWithWire": 0,
+            "extraWireMm": 0,
+            "issues": 0,
+            "actions": []
+          },
+          "hiddenRatingCount": 0,
+          "paperLimit": "A4",
+          "wholePageView": {
+            "viewportPx": [
+              1920,
+              1080
+            ],
+            "nominalLabelPx": 6.53,
+            "targetLabelPx": 6,
+            "meetsTarget": true,
+            "zoomForTarget": 1
+          },
+          "physicalParts": 3,
+          "physicalPins": 13,
+          "signalCount": 2,
+          "sheetSignals": [],
+          "fallbackSignals": [],
+          "partialSignals": [],
+          "isolatedSignals": [],
+          "detachedSupport": [],
+          "splitInputFilters": [],
+          "guideOnlyInViewer": [],
+          "untracedMemory": [],
+          "preferredPairs": 0,
+          "splitPairs": [],
+          "wireCrossings": 0,
+          "drawnWireMm": 177.8,
+          "printedConflicts": 0
+        },
+        "costs": {
+          "printedOverlaps": 0,
+          "hiddenRatings": 0,
+          "readingPaths": 0,
+          "detours": 0.0,
+          "screenFit": 0,
+          "detachedSupport": 0,
+          "splitInputFilters": 0,
+          "guideOnlyInViewer": 0,
+          "untracedMemory": 0,
+          "sparseSheets": 0,
+          "smallSplit": 0,
+          "additionalPages": 0,
+          "hierarchicalSignals": 0.0,
+          "incompleteWiring": 0,
+          "namedFallbacks": 0.0,
+          "isolatedSignals": 0.0,
+          "paperSize": 0,
+          "splitGroups": 0.0,
+          "wireCrossings": 0,
+          "largeUnits": 0.0,
+          "extraUnits": 0.0,
+          "blockArea": 0.48
+        },
+        "total": 0.48,
+        "pages": [
+          "A4"
+        ],
+        "stopReason": "Single compact sheet passed all drawing and connectivity checks",
+        "plots": [
+          "svg/BETTY-RPS.svg"
+        ]
+      }
+    ],
+    "pruned": [],
+    "continuedGroups": [],
+    "proposed": 1
+  },
+  "placement": {
+    "scope": "Schematic grouping suggestions. Placement coordinates, copper and physical clearances remain open.",
+    "bypassReview": [],
+    "groups": [
+      {
+        "id": "16a36e86f6fe",
+        "name": "Purchased AC to DC module",
+        "blocks": [
+          "A1"
+        ],
+        "anchors": [
+          "A1"
+        ],
+        "references": [
+          "A1"
+        ],
+        "circuitSheets": [
+          "BETTY-RPS"
+        ],
+        "interfaces": {
+          "ENTRY_L": [
+            "J1"
+          ],
+          "ENTRY_N": [
+            "J1"
+          ]
+        },
+        "pcbNotes": [],
+        "pinNetworks": [],
+        "source": "schematic"
+      },
+      {
+        "id": "493d650d8d15",
+        "name": "CN1 mate / AC boundary",
+        "blocks": [
+          "J1"
+        ],
+        "anchors": [
+          "J1"
+        ],
+        "references": [
+          "J1"
+        ],
+        "circuitSheets": [
+          "BETTY-RPS"
+        ],
+        "interfaces": {
+          "ENTRY_L": [
+            "A1"
+          ],
+          "ENTRY_N": [
+            "A1"
+          ]
+        },
+        "pcbNotes": [],
+        "pinNetworks": [],
+        "source": "schematic"
+      },
+      {
+        "id": "454763061e4b",
+        "name": "W09 / CN2 mate",
+        "blocks": [
+          "J2"
+        ],
+        "anchors": [
+          "J2"
+        ],
+        "references": [
+          "J2"
+        ],
+        "circuitSheets": [
+          "BETTY-RPS"
+        ],
+        "interfaces": {},
+        "pcbNotes": [],
+        "pinNetworks": [],
+        "source": "schematic"
+      }
+    ],
+    "referenceGroup": {
+      "A1": "16a36e86f6fe",
+      "J1": "493d650d8d15",
+      "J2": "454763061e4b"
+    },
+    "moduleUnits": [],
+    "parallelInterfaces": [],
+    "matchingInventories": [],
+    "pageDecision": "One A4 sheet holds 3 parts. With an A4 limit, a 1.27 mm label is about 6.53 px at the smallest whole-page view on a 1920 x 1080 display. The requested sheet structure takes priority. The compact drawing passed layout and connectivity checks, so the search stopped early. The selected drawing has 0 label fallbacks, 0 print conflicts and 0 wire crossings."
+  },
+  "cache": {
+    "reused": 3,
+    "withinBuild": 0,
+    "stored": 0,
+    "invalid": 0
+  },
+  "signalPaths": [
+    {
+      "net": "/ENTRY_L",
+      "pins": {
+        "A1.IN3": "CN1.3_L_IN3",
+        "J1.3": "Pin_3_3"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 1,
+          "pins": [
+            "A1.IN3",
+            "J1.3"
+          ],
+          "segments": 7
+        }
+      ],
+      "unlocated": [],
+      "path": "continuous wire"
+    },
+    {
+      "net": "/ENTRY_N",
+      "pins": {
+        "A1.IN1": "CN1.1_N_IN1",
+        "J1.1": "Pin_1_1"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 0,
+          "pins": [
+            "A1.IN1",
+            "J1.1"
+          ],
+          "segments": 7
+        }
+      ],
+      "unlocated": [],
+      "path": "continuous wire"
+    },
+    {
+      "net": "AC_24V",
+      "pins": {
+        "A1.OUT1": "CN2.1_+V_OUT1",
+        "A1.OUT2": "CN2.2_+V_OUT2",
+        "J2.2": "Pin_2_2"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 2,
+          "pins": [
+            "A1.OUT1",
+            "A1.OUT2"
+          ],
+          "segments": 4,
+          "power": [
+            "AC_24V"
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 4,
+          "pins": [
+            "J2.2"
+          ],
+          "segments": 4,
+          "power": [
+            "AC_24V"
+          ]
+        }
+      ],
+      "unlocated": [],
+      "path": "supply symbols"
+    },
+    {
+      "net": "GND",
+      "pins": {
+        "A1.OUT3": "CN2.3_-V_OUT3",
+        "A1.OUT4": "CN2.4_-V_OUT4",
+        "J2.3": "Pin_3_3"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 3,
+          "pins": [
+            "A1.OUT3",
+            "A1.OUT4"
+          ],
+          "segments": 4,
+          "power": [
+            "GND"
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 5,
+          "pins": [
+            "J2.3"
+          ],
+          "segments": 2,
+          "power": [
+            "GND"
+          ]
+        }
+      ],
+      "unlocated": [],
+      "path": "supply symbols"
+    },
+    {
+      "net": "unconnected-(J1-Pin_2-Pad2)",
+      "pins": {
+        "J1.2": "Pin_2_2"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 6,
+          "pins": [
+            "J1.2"
+          ],
+          "segments": 0,
+          "noConnect": true
+        }
+      ],
+      "unlocated": [],
+      "path": "no connect"
+    },
+    {
+      "net": "unconnected-(J2-Pin_1-Pad1)",
+      "pins": {
+        "J2.1": "Pin_1_1"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 7,
+          "pins": [
+            "J2.1"
+          ],
+          "segments": 0,
+          "noConnect": true
+        }
+      ],
+      "unlocated": [],
+      "path": "no connect"
+    },
+    {
+      "net": "unconnected-(J2-Pin_4-Pad4)",
+      "pins": {
+        "J2.4": "Pin_4_4"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 8,
+          "pins": [
+            "J2.4"
+          ],
+          "segments": 0,
+          "noConnect": true
+        }
+      ],
+      "unlocated": [],
+      "path": "no connect"
+    }
+  ],
+  "libraries": {
+    "symbols": {
+      "SCStudio_Power": 2,
+      "Studio": 1,
+      "StudioPower": 2,
+      "Studio_Connector": 2
+    },
+    "conflictingLibraries": [],
+    "headers": []
+  },
+  "nativeRuns": {
+    "starts": 1,
+    "jobs": {
+      "netlist": 1,
+      "svg": 1
+    },
+    "seconds": 1.0647,
+    "fallbacks": []
+  },
+  "drawingSHA256": {
+    "BETTY-RPS.kicad_sch": "88db0a9a859c9c0f4417311521ef5c72b34e2ea2ce846538215d67c4d141e68f",
+    "BETTY-RPS.kicad_pro": "d41a8c3ef2aec545167a46f1601cf7bc867f0f661d6d9224138d077c991d7eb4"
+  },
+  "plots": [
+    "svg/BETTY-RPS.svg"
+  ]
+}

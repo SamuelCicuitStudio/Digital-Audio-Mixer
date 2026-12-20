@@ -8,7 +8,7 @@ from population import (
     FAN_BOX,
     FAN_D,
     FAN_Y,
-    SUPPLY,
+    SUPPLY, PSU_FEET,
     chassis,
 )
 
@@ -97,10 +97,12 @@ def draw():
     label(*pt(210, 12), "HP", 14, "#974022", "middle")
     top(TRAY, "#ffeadb", AMBER)
     top(SUPPLY, "#f6ceaf", AMBER)
+    for x,d in PSU_FEET:
+        circle(*pt(x,d),5,"white",AMBER)
     top(ENTRY, "#fff4ee", AMBER, 'stroke-dasharray="6 4"')
     label(*pt(48, 119), "TRUE1 · IEC", 17, AMBER, "middle")
     label(*pt(48, 110), "one feed only", 16, AMBER, "middle")
-    label(*pt(48, 79), "AC / DC", 20, AMBER, "middle")
+    label(*pt(48, 79), "RPS-65-24", 20, AMBER, "middle")
     label(*pt(48, 71), "76.2 × 50.8", 17, AMBER, "middle")
     for x,d in geo["mainPosts"]:
         circle(*pt(x, d), 6, "white", TEAL)
@@ -180,8 +182,8 @@ def draw():
         rect(1253, yy - 13, 140, 12, "#dbe5e9", "none", 4)
         rect(1253, yy - 13, 140 * gap / 67, 12, TEAL, "none", 4)
         label(1502, yy, f"{gap:.2f} mm", 17, MUTED, "end")
-    label(1090, 875, "POWER BAY   /   SUPPLY TRAY", 17, AMBER)
-    label(1090, 909, "5 mm tray gap to rear reserve.", 18, INK)
+    label(1090, 875, "POWER BAY   /   OPEN CARRIER", 17, AMBER)
+    label(1090, 909, "5 mm to the rear service zone.", 18, INK)
     label(1090, 941, "Electrical and thermal review pending.", 17, MUTED)
     label(1090, 975, "Front I/O groups several stacked boards.", 16, MUTED)
     out.append("</svg>")

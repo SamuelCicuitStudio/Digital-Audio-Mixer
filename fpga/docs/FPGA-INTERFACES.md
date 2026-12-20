@@ -2,6 +2,10 @@
 
 [Architecture](FPGA-ARCHITECTURE.md) · [Clock domains](CLOCK-ARCHITECTURE.md) · [USB decision](../../docs/decisions/ADR-004.md) · [NETWORK decision](../../docs/decisions/ADR-010.md)
 
+## Wireless isolation
+
+[REQ-WIFI-008](../../docs/REQUIREMENTS.md) applies in Standalone, Join network, Hybrid and Wired only. The tablet app, browser and wired control share the U2 command path. SW1 is local to U2, with no new FPGA ports or clocks. U2 validates both interfaces against the same applied revision before using the existing control adapter. Keep radio health independent of the FPGA watchdog. Continue servicing real safety interlocks when wireless is absent. Radio reset, scanning, traffic and channel migration must leave clocks, audio latency and the applied mix unchanged. [V26](../../docs/validation/TEST-PLAN.md#v26-wireless-control-and-recovery) requires hardware evidence. No Wi-Fi processing or new pins are assigned to the FPGA.
+
 ## Where each interface ends
 
 | Path | FPGA work in this programme | Outside the FPGA |
@@ -27,7 +31,7 @@ Use generic I²S and TDM RX/TX with separate bit clock, frame marker and data la
 
 An external controller owns USB 2.0 High-Speed device operation, UAC2 descriptors, endpoint scheduling, isochronous transfers, clock feedback and service isolation. The FPGA exchanges synchronous PCM and exposes timestamped frame counts and FIFO levels. Compare separate playback/capture buffers with per-direction high and low watermarks. Test lost feedback and missed USB service intervals. Silence starved playback and report lost capture samples without interrupting the analog path.
 
-A standalone unit or the [current computer gateway](INTEGRATION-INTERFACE.md#pc-connection-handoff) exposes **only its local channels**. Disable USB audio on secondaries. Preserve the proposed PD charging output, subject to separate power and role validation. No USB host or protocol engine in FPGA. Neither USB MCU nor management controller is selected.
+A standalone unit or the [current computer gateway](INTEGRATION-INTERFACE.md#pc-connection-handoff) exposes **only its local channels**. Disable USB audio on secondaries. U2 owns USB host and device protocols. In the [storage preview](../../firmware/README.md#fpga-contract) the FPGA sends Main L/R to the STM32 and accepts two file returns. USB power export requires AC and separate hardware qualification.
 
 ### Recording dry tracks during a live mix
 

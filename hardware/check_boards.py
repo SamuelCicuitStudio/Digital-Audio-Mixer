@@ -61,7 +61,11 @@ def check(folder, key):
         assert sch["pages"] == (4 if key in ("TOP","BOT") else 1)
     else:
         assert all(ref in parts for ref in ["U1","U2","U3","U4","U6","R287","R288","R289","U20","U21","U22","U30","U31",
-                                           "U32","U33","U40","J106","J107"])
+                                           "U32","U33","U40","J106","J107","SW1","R572","J110","J111","F1","U90",
+                                           "R573","R574","R575","R576","C697","C698","C699"])
+        sw=parts["SW1"].GetPosition()
+        assert round(k.ToMM(sw.x)-model.x,3)==123 and round(k.ToMM(sw.y)-model.y,3)==1.9
+        assert abs(parts["SW1"].GetOrientationDegrees())==180 and not parts["SW1"].IsFlipped()
     x_values = {}
     for ref, part in parts.items():
         if ref not in model.parts:
@@ -71,7 +75,7 @@ def check(folder, key):
         for field in ("MPN","Manufacturer","Datasheet"):
             assert not part.GetField(field).IsVisible(), (key,ref,field)
         if ref.startswith("C"):
-            assert part.Reference().GetLayer()==k.B_Fab
+            assert part.Reference().GetLayer()==(k.B_Fab if part.IsFlipped() else k.F_SilkS),ref
         src = model.parts[ref]
         assert part.GetFPIDAsString() == src.findtext("footprint"),(key,ref)
         assert part.GetFieldText("MPN") == src.findtext("./fields/field[@name='MPN']"),(key,ref)

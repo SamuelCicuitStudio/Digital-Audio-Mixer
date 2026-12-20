@@ -24,3 +24,7 @@ ADC0_CS_N,GPIO,PF4,B4,U_ADC0 via translation
 ADC1_CS_N,GPIO,PF5,G3,U_ADC1 via translation
 DAC0_CS_N,GPIO,PF6,H5,U_DAC0 via translation
 DAC1_CS_N,GPIO,PF7,H4,U_DAC1 via translation
+WIFI_SETUP_N,GPIO,PG10,R13,SW1 on MAIN to ground with 10K to 3V3
+FAN_PWM_N,TIM4_CH1,PB6,E5,U90 inverter to J110 pin 4
+FAN_TACH,GPIO,PG11,F3,EXTI11 falling from J110 pin 3
+BAY_NTC,ADC2_INP1,PA1,M2,J111 pin 1 and R576 C699

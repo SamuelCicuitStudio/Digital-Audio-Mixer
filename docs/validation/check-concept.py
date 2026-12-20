@@ -31,7 +31,7 @@ def drawings():
         "PHONES LEVEL",
     }
     assert [r["feature"] for r in rows if r["face"] == "rear"] == [
-        "LINK A",
+        "WIFI SETUP", "LINK A",
         "LINK B",
         "AC IO", "IEC IN",
     ]
@@ -130,25 +130,27 @@ def power_modes(page):
         let cases=0;
         for (const role of ['solo','master','member'])
         for (const ac of [true,false])
-        for (const port of ['pc','charge','phone','none'])
+        for (const port of ['pc','charger','charge','phone','none'])
         for (const pd of [0,15,27,45,60])
-        for (const load of [1,35,36.66,36.67,37,54,54.01,55,300])
+        for (const [temp,limit] of [[25,65],[50,65],[55,56.875],[60,48.75],[65,40.625],[70,32.5],[71,0],[NaN,0]])
+        for (const load of [1,30.75,30.76,35,47,47.01,54,54.01,65,300])
         for (const swap of [true,false]){
-            const [s,,a]=evaluate({role,ac,port,pd,load,swap});
-            const input=role==='solo'&&!ac&&port==='pc'&&pd===60&&load<=54;
-            const output=ac&&load<=45-7.5/.90&&
+            const [s,,a]=evaluate({role,ac,port,pd,load,swap,temp});
+            const input=role==='solo'&&!ac&&['pc','charger'].includes(port)&&pd===60&&load<=54;
+            const output=ac&&load<=limit-18&&
                 (port==='charge'||(port==='phone'&&role!=='member'&&swap));
             if ((s==='USB power candidate')!==input ||
                 (s==='5 V charging candidate')!==output ||
                 (!ac&&role!=='solo'&&!s.includes('AC required')) ||
-                (ac&&port==='charge'&&!a.includes('No USB audio')) ||
-                (ac&&port==='pc'&&!s.includes('Internal supply')) ||
-                (ac&&role==='member'&&port==='pc'&&!a.includes('suppressed')))
+                (ac&&load<=limit&&port==='charge'&&!a.includes('No USB audio')) ||
+                ((s==='AC budget unavailable')!==(ac&&load>limit)) ||
+                (ac&&load<=limit&&port==='pc'&&!s.includes('Internal supply')) ||
+                (ac&&load<=limit&&role==='member'&&port==='pc'&&!a.includes('suppressed')))
                 throw Error(JSON.stringify({role,ac,port,pd,load,swap,s,a}));
             cases++;
         }
         return cases;
-    }""")==2160
+    }""")==24000
     assert "Use the internal supply" in page.inner_text("#state")
     page.select_option("#pd","60")
     assert "USB power candidate" in page.inner_text("#state")
@@ -160,11 +162,26 @@ def power_modes(page):
     page.select_option("#ac","yes")
     assert "suppressed" in page.inner_text("#audio")
     page.select_option("#port","charge")
+    assert "12.00 W margin" in page.inner_text("#budget")
+    page.select_option("#temp","60")
+    assert "Charging disabled" in page.inner_text("#state")
+    for host in ("drive","midi","device"):
+        page.select_option("#role","solo")
+        page.select_option("#port",host)
+        assert "Host power unavailable" in page.inner_text("#state")
+        page.select_option("#temp","50")
+        assert "Host candidate" in page.inner_text("#state")
+        page.select_option("#temp","60")
+    page.select_option("#port","charge")
+    page.select_option("#temp","unknown")
+    assert "AC budget unavailable" in page.inner_text("#state")
+    page.select_option("#temp","50")
+    page.fill("#load","47")
     assert "charging candidate" in page.inner_text("#state")
     assert "No USB audio" in page.inner_text("#audio")
-    page.fill("#load","37")
+    page.fill("#load","47.01")
     assert "Charging disabled" in page.inner_text("#state")
-    page.fill("#load","35")
+    page.fill("#load","27")
     page.select_option("#role","solo")
     page.select_option("#port","phone")
     assert "Charging disabled" in page.inner_text("#state")
@@ -210,14 +227,23 @@ def viewer(page, write):
         page.wait_for_function("!queued")
         assert page.evaluate("hit.some(Boolean)&&parts.filter(p=>p.type==='board'&&shown(p)).length===6")
         if view=="bay":
-            assert "One local supply" in page.inner_text("#detail")
-            assert page.evaluate("['IEC-IN','AC-IO','selector','supply'].every(k=>parts.some(p=>p.k===k&&hit.includes(p.i)))")
+            assert "RPS-65-24" in page.inner_text("#detail") and "CN2" in page.inner_text("#detail")
+            assert page.evaluate("['IEC-IN','AC-IO','rack dock','supply'].every(k=>parts.some(p=>p.k===k&&hit.includes(p.i)))")
         if view=="ac":
             assert "NAC3PX-TOP" in page.inner_text("#detail")
             assert page.evaluate("iec.X===55 && iec.Y===20 && parts.some(p=>p.k==='IEC-IN'&&hit.includes(p.i)) && inlet.X===48 && inlet.Y===58 && parts.some(p=>p.k==='AC-IO'&&hit.includes(p.i))")
         if write and view in {"angle","front","rear","ac","bay","top","lid"}:
             stem = "fit" if view=="angle" else view
             page.locator("#scene").screenshot(path=str(MECH / f"{stem}-view.png"))
+        if view=="bay":
+            page.locator("#options summary").click()
+            page.uncheck("#spaces")
+            page.locator("#options summary").click()
+            page.evaluate("heading=2.95; tilt=1.18; draw()")
+            page.wait_for_function("!queued")
+            assert page.evaluate("['CN1','W09','supply'].every(k=>parts.some(p=>p.b==='BAY'&&p.k===k&&hit.includes(p.i)))")
+            if write:
+                page.locator("#scene").screenshot(path=str(MECH / "supply-view.png"))
         if view in ("front","rear"):
             before = page.locator("#mesh").screenshot()
             page.uncheck("#decals")
@@ -249,5 +275,5 @@ if __name__ == "__main__":
         assert not errors, errors
         browser.close()
     print(
-        "Panel schedule, SVGs, four scale bars, 1,638 payload and 2,160 power policy cases, planners and viewer checks passed."
+        "Panel schedule, SVGs, four scale bars, 1,638 payload and 24,000 power policy cases, planners and viewer checks passed."
     )

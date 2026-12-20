@@ -5,7 +5,8 @@
     "HP",
     "USB",
     "NET",
-    "MAIN"
+    "MAIN",
+    "RPS"
   ],
   "contacts": [
     {
@@ -742,6 +743,20 @@
       "fromNet": "CHASSIS",
       "to": "MAIN.J108.10",
       "toNet": "CHASSIS"
+    },
+    {
+      "cable": "W09",
+      "from": "RPS.J2.2",
+      "fromNet": "AC_24V",
+      "to": "MAIN.J109.1",
+      "toNet": "AC_24V"
+    },
+    {
+      "cable": "W09",
+      "from": "RPS.J2.3",
+      "fromNet": "GND",
+      "to": "MAIN.J109.2",
+      "toNet": "GND"
     }
   ]
 }

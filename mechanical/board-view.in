@@ -55,6 +55,7 @@ summary{cursor:pointer;font-size:13px;color:#1b5660;font-weight:600}
 <label><input type="checkbox" checked id="feet">Feet</label>
 <label><input type="checkbox" checked id="fan">Fan</label>
 <label><input type="checkbox" checked id="supply">Power bay</label>
+<label><input type="checkbox" checked id="dock">Rack dock</label>
 <label><input type="checkbox" checked id="spaces">Service space</label>
 </div></details>
 <div id="files"><a id="printLabels" href="data:application/pdf;base64,@PRINT@" download="Betty-labels-A4.pdf">A4 panel artwork ↓</a></div>
@@ -79,6 +80,7 @@ const exterior=name=>["angle","lid","front","rear","ac"].includes(name);
 const inlet=ports.find(p=>p.key==="AC-IO"),iec=ports.find(p=>p.key==="IEC-IN");
 function shown(p){
  const {b,k,type}=p;
+ if(b==="BAY"&&["AC-IO","rack dock"].includes(k)&&!check("dock"))return false;
  if(type==="lead")return check("cables")&&mode!=="spread"&&related(cables.find(a=>a.key===k))&&(!selected.startsWith("W")||k===selected);
  if(type==="cover")return check("cover");
  if(type==="handle")return check("case")&&check("handles");
@@ -171,8 +173,8 @@ function paint(){
  }
  const border=exterior(mode)?100:130;
  if(mode==="bay"){
-  const u=56*ca+94*sa,q=(56*sa-94*ca)*st-40*ct;
-  l=u-83;r=u+83;top=q-63;bot=q+63;
+  const u=56*ca+113*sa,q=(56*sa-113*ca)*st-40*ct;
+  l=u-106;r=u+106;top=q-76;bot=q+76;
  }
  if(mode==="ac"){
   const u=inlet.X*ca+inlet.D*sa,q=(inlet.X*sa-inlet.D*ca)*st-inlet.Y*ct;
@@ -280,10 +282,19 @@ function annotations(scale){
    if(selected==="W10"&&focus==="ALL")label("CASE","RF",[210.5,4.75,69.5]);
   }else if(mode==="bay"){
    if(check("supply")){
-    label("BAY","TRUE1 IN / OUT",[48,143,59],"#1b536d","AC-IO");
+    if(check("dock"))label("BAY","TRUE1 IN / OUT",[48,193,59],"#1b536d","AC-IO");
     label("BAY","IEC + I/O",[55,138,20],"#1b536d","IEC-IN");
-    label("BAY","24 V supply",[76,58,32.5],"#8b4418");
-    if(check("spaces"))label("BAY","Selector space",[47,80,62],"#80451f");
+    label("BAY","RPS-65-24",[61,58,32.1],"#8b4418");
+    if(check("cables")){
+     label("MAIN","J110 · Fan",[93.81,87,43.45],"#205475","W11");
+     label("MAIN","J111 · Probe",[107,87,39.45],"#146553","W12");
+    }
+    if(check("spaces"))label("BAY","IEC service space",[50,103,29],"#80451f");
+    else{
+     label("BAY","CN1 · AC plug",[10.45,76.925,26.6],"#8b4418");
+     label("BAY","CN2 · W09",[78.1,66.715,26.6],"#025e56","W09");
+     label("MAIN","J109 · 24 V",[98,73.5,43.95],"#025e56","W09");
+    }
    }
    if(check("fan"))label("BAY","Fan",[12,66,75]);
   }else if(focus==="ALL"&&!["rear","front"].includes(mode)){
@@ -348,17 +359,17 @@ function info(){
   }
   if(mode==="ac"){
    out='<small>Two options · one source only</small><h1>IEC or rack power</h1><div class="size">Power bay · unpowered study</div>';
-   out+='<p><b>Top · '+inlet.part+'</b><br>Rack feed on the left. OUT serves the next IN. The local rocker must leave downstream mixers independent.</p>';
-   out+='<p><b>Bottom · '+iec.part+'</b><br>A standard C13 cord mates with the C14 inlet. The rocker is intended to control this mixer in either mode.</p>';
+   out+='<p><b>Rack · '+inlet.part+'</b><br>The removable dock occupies the IEC inlet. OUT may remain live with the local rocker off.</p>';
+   out+='<p><b>Mixer · '+iec.part+'</b><br>Open Assembly layers and hide Rack dock to see the desk cord inlet. Both modes use the same local rocker.</p>';
    out+='<div class="note">Centres from rear left / top<br>TRUE1 · 190 / 22 mm · 61 × 35.4 mm<br>IEC · 183 / 60 mm · 44.5 × 30 mm<br>Crosswise 24 V supply · 76.2 × 50.8 × 24 mm</div>';
-   out+='<div class="warn">Never connect both sources. Keep unpowered. Input interlock, switch configuration, isolation and chain rating require review. OUT may be live with the rocker off.</div>';
+   out+='<div class="warn">Keep unpowered. Never connect both feeds. The dock is an envelope. Its retention, touch protection and chain rating need review.</div>';
   }
   if(mode==="bay"){
-   out='<small>Inside the rear panel</small><h1>One local supply</h1><div class="size">76.2 × 50.8 × 24 mm</div>';
-   out+='<p>Turning the 24 V module across the case frees 36.2 mm of depth for the two inlets. The fan sits above the supply edge.</p>';
-   out+='<div class="note"><b>Selector space</b> · 43 × 25 × 23 mm<br>Switch off <b>Service space</b> below the model to see the module and connector tails.</div>';
-   out+='<p>The upper pair is for the rack. The lower inlet takes a PC cord. The lower rocker controls only this mixer. Choose one source.</p>';
-   out+='<div class="warn">Keep unpowered. The brown clearance volumes reserve space for terminals and source isolation. Final switchgear, supports and wiring are still open.</div>';
+   out='<small>Inside the rear panel</small><h1>RPS-65-24</h1><div class="size">24 V · 2.71 A · 65 W nominal</div>';
+   out+='<p>A 76.2 × 50.8 mm open-frame supply sits on four seats below the fan. W09 takes isolated DC from CN2 to MAIN.</p>';
+   out+='<div class="note"><b>Rack dock</b> · 53 mm flange offset<br>Hide <b>Service space</b> to see the board and both connectors.</div>';
+   out+='<p>The rocker controls this mixer. Rack OUT can stay live. One C14 accepts either a C13 desk cord or the rigid dock.</p>';
+   out+='<div class="warn">Unpowered study only. No mains harness shown. Fan clearance with wiring, isolation and cooling still need review.</div>';
   }
   if(["ALL","STRIP"].includes(focus)&&!["ac","bay"].includes(mode))out+='<div class="warn"><b>Test both plugs together</b><br>USB-C is '+(model.body.height-ports.find(p=>p.key==="USB-C").Y).toFixed(2)+' mm from the top. The plug allowance overlaps the NETWORK reserve by '+model.usbReserveOverlap+' mm. Check boot and latch access.</div>';
   for(const k of keys.filter(active))out+=button(k,k,size(k)+" mm",boards[k].color);
@@ -401,7 +412,7 @@ function camera(name){
   focus="ALL";$("pick").value=focus;
  }
  selected="";mode=name;zoom=1;pan=[0,0];
- [heading,tilt]=({angle:[.48,.37],lid:[.24,.99],air:[-1.11,.68],inside:[-.34,.98],spread:[-.39,.48],top:[0,Math.PI/2],below:[0,-Math.PI/2],front:[0,0],rear:[Math.PI,0],ac:[Math.PI-.12,.08],bay:[Math.PI-.94,.59],right:[Math.PI/2,0]})[name];
+ [heading,tilt]=({angle:[.48,.37],lid:[.24,.99],air:[-1.11,.68],inside:[-.34,.98],spread:[-.39,.48],top:[0,Math.PI/2],below:[0,-Math.PI/2],front:[0,0],rear:[Math.PI,0],ac:[Math.PI,0],bay:[Math.PI-.94,.59],right:[Math.PI/2,0]})[name];
  if(name==="inside"&&focus==="STRIP"){heading=.66;tilt=.30}
  if(name==="inside"&&focus==="HP"){heading=1.07;tilt=.35}
  const closed=exterior(name)&&focus==="ALL";

@@ -1,0 +1,337 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>BETTY-RPS · TraceForge</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff3f5;color:#193949;font:15px/1.5 system-ui}
+main{width:min(1440px,96%);margin:auto}h1,h2{margin:0;line-height:1.3}h1{font-size:2.2rem}
+h2{font-size:1.35rem;margin:.2rem 0}small,b{font:600 .8rem monospace;letter-spacing:.12em;color:#117369}
+header,nav,.actions{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}header{justify-content:space-between;padding:1.3rem 0}
+nav{padding-bottom:1.1rem}a{color:#096860;text-decoration:underline;text-underline-offset:4px}
+article{padding:0 1.5rem 1.5rem;background:white;border:1px solid #cad6da;border-radius:10px;margin-bottom:1.5rem}
+button{border:none;background:#126c65;color:white;padding:.65rem 1rem;border-radius:5px;cursor:pointer}
+aside{background:#fff5db;padding:.8rem 1rem;margin-bottom:1rem;border-left:4px solid #c78c13}
+ul{margin:.25rem 0;overflow-wrap:anywhere}.plot{overflow:auto;max-height:85vh}img{display:block;width:100%}
+
+#finder{margin-bottom:1.3rem}
+#finder label{font-size:1.08rem;font-weight:600}
+#query{width:min(25em,100%);margin:.5rem 1em .5rem 0;padding:.65rem;font:inherit;border:1px solid #99b8b8;border-radius:.4rem}
+@media(max-width:600px){#query{margin-right:0}h1{overflow-wrap:anywhere;font-size:1.8rem}h2{overflow-wrap:anywhere}}
+#choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:.65rem;max-height:275px;overflow:auto}
+#choices a{display:block;text-decoration:none;background:white;border-left:4px solid #8dbab2;padding:.7rem 1rem;overflow-wrap:anywhere}
+#choices a[hidden]{display:none}
+#choices a:hover,#choices a:focus-visible,#choices a.current{border-left-color:#0c7365;background:#e0f2ed}
+#choices span{display:block;font:14px/1.5 Consolas,monospace;color:#355156;margin-top:.3em}
+#choices p{margin:.4em 0 0;color:#2e4347}
+.canvas{position:relative}.canvas img{display:block}
+.plot:not(.zoom) .canvas:not(.detail){max-width:calc(80vh * var(--paper-ratio));margin-inline:auto}
+.zoom .canvas{width:210%}.canvas mark{position:absolute;background:transparent;outline:2px solid #d08a1b;pointer-events:none}
+
+.trace-map{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none}
+.trace-piece{cursor:pointer;stroke:transparent;stroke-width:1.1;pointer-events:stroke}
+.trace-piece circle{pointer-events:all;fill:transparent}
+.trace-piece.lit,.trace-piece:hover{stroke:#e25109;stroke-opacity:.72;stroke-linecap:round;stroke-width:.82}
+.trace-piece.lit circle{stroke-width:.42;stroke-opacity:1;stroke:#ae3300;fill:#fff0d280}
+.trace-piece .origin{r:1.5px;stroke:#142763!important;fill:#689aff70!important}
+.trace-bus.lit{stroke:#1659bd;stroke-width:1;stroke-opacity:.8;stroke-dasharray:2 1}
+#trace-panel:not([hidden]){display:flex;align-items:start;gap:.8rem;position:fixed;z-index:10;
+bottom:0;left:0;width:100%;padding:.8rem 2vw;background:#fffaf1;box-shadow:0 -2px 12px #16394724;
+border-top:2px solid #cf650f;font-size:.91rem}
+.trace-info{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center;max-height:20vh;overflow:auto}
+.trace-info strong{overflow-wrap:anywhere;color:#923700;font:700 1rem monospace}
+.trace-info button{background:#e1f2ee;color:#11514c;border:1px solid #adcec5;padding:.37rem .6rem}
+.trace-info .index-change{background:#ffebbc;border-color:#bc7b17;color:#6b3b00}
+.trace-info button:hover,.trace-info .source-pin{background:#125851;color:white}
+.tracing{padding-bottom:24vh} .trace-help{margin:0 0 .8em;color:#475865}
+
+details{background:white;margin-bottom:1rem;padding:1rem;border-radius:8px;overflow:auto}
+summary{color:#096860;cursor:pointer;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{padding:.6rem;text-align:left;border-bottom:1px solid #e0e9ee}
+.winner{background:#def2e9}td:last-child a{white-space:nowrap}
+.sheet-tree{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));align-items:start}
+.sheet-tree>a{grid-column:1/-1}.sheet-tree section{background:white;border-radius:8px;padding:.8rem 1rem}
+.sheet-tree details{padding:.45rem 0 0;margin:0}.sheet-tree details a{display:block;padding-top:.4rem}
+.open-card{display:block;position:absolute;border-radius:.15rem}
+.open-card:hover,.open-card:focus-visible{background:#168c7122;outline:2px solid #117369}
+</style><main><header><div><small>TRACEFORGE / SCHEMATIC REVIEW</small><h1>BETTY-RPS</h1>
+3 components · 13 terminals · Native connectivity verified</div>
+<div class="actions"><a href="report.json">Checks</a><a href="netlist.xml">Netlist</a></div></header><details open><summary>Project review &nbsp; / &nbsp; review</summary>
+    <p>0 ERC errors &middot; 0 ERC warnings &middot;
+    3 parts with incomplete data. Physical pads require independent verification.</p>
+    <div class="actions"><a href="handoff/BETTY-RPS.pdf">PDF</a>
+    <a href="handoff/bom.csv">BOM</a><a href="handoff/terminals.csv">Pin index</a>
+    <a href="handoff/erc.json">ERC</a><a href="handoff/review.json">Missing facts</a>
+    <a href="handoff/notes.md">Engineering notes</a><a href="handoff/placement.json">PCB groups</a><a href="source.json">Editable source</a></div></details><div class="actions" id="review-publication"><a href="review/detail-views.pdf">Engineering detail views</a><a href="review/review-manifest.json">Review manifest</a><a href="review/publication-report.json">Publication checks</a></div>
+<p class="trace-help">Click a wire or pin, or search for a pad or net and press Enter. Orange follows physical wires. Esc clears the trace.</p>
+<section id="finder"><label for="query">Find a circuit</label>
+    <input type="search" id="query" placeholder="Reference, net, function or note" autocomplete="off">
+    <small id="matches" aria-live="polite"></small>
+    <div id="choices"><a href="#frame-0" id="frame-0" data-page="0" data-box="0.200976,0.266095,0.166768,0.308429" data-terms="ENTRY_L ENTRY_N CN1 mate / AC boundary" data-refs="J1">
+        <strong>01 &nbsp; CN1 mate / AC boundary</strong><span>J1</span><p><b>DESIGN</b> J1  /  Entry interlock and PE outside scope.  /  see RPS-65 p4 / C1 W09 study</p><p><b>DESIGN</b> J1  /  Selected feed only. CN1.2 absent.  /  see RPS-65 p4 / C1 W09 study</p></a><a href="#frame-1" id="frame-1" data-page="0" data-box="0.393401,0.266095,0.239461,0.368905" data-terms="AC_24V ENTRY_L ENTRY_N GND Purchased AC to DC module" data-refs="A1">
+        <strong>01 &nbsp; Purchased AC to DC module</strong><span>A1</span><p><b>DESIGN</b> A1  /  24 V DC / 2.71 A / 65 W nominal.  /  see RPS-65 p4 / C1 W09 study</p><p><b>DESIGN</b> A1  /  Do not energize. Verify protection.  /  see RPS-65 p4 / C1 W09 study</p></a><a href="#frame-2" id="frame-2" data-page="0" data-box="0.658519,0.266095,0.136835,0.344714" data-terms="AC_24V GND W09 / CN2 mate" data-refs="J2">
+        <strong>01 &nbsp; W09 / CN2 mate</strong><span>J2</span><p><b>DESIGN</b> J2  /  To MAIN J109. Leave 1 and 4 empty.  /  see RPS-65 p4 / C1 W09 study</p><p><b>DESIGN</b> J2  /  Verify crimp rating and polarity.  /  see RPS-65 p4 / C1 W09 study</p></a></div></section><details><summary>Layout choices &nbsp; / &nbsp; flat selected</summary>
+<p>One A4 sheet holds 3 parts. With an A4 limit, a 1.27 mm label is about 6.53 px at the smallest whole-page view on a 1920 x 1080 display. The requested sheet structure takes priority. The compact drawing passed layout and connectivity checks, so the search stopped early. The selected drawing has 0 label fallbacks, 0 print conflicts and 0 wire crossings.</p>
+<p>Lower scores favor complete wiring, readable paper sizes and intact functional groups.</p>
+<table><thead><tr><th>Organization</th><th>Cost</th><th>Contributions</th><th>Native plots</th></tr></thead>
+<tbody><tr class="winner"><td>flat<br>J1 + A1 + J2</td>
+<td>0.48</td><td>blockArea +0.48</td><td><a href="svg/BETTY-RPS.svg">View 1</a></td></tr></tbody></table><ul><li>J1 &nbsp; 1 unit(s) &nbsp; Conn_01x03</li><li>A1 &nbsp; 1 unit(s) &nbsp; ENTRY, POWER</li><li>J2 &nbsp; 1 unit(s) &nbsp; Conn_01x04</li></ul></details><nav><a href="#page-0"><b>01</b> RPS-65-24 / isolated 24 V supply and W09</a></nav><article id="page-0" style="--paper-ratio:1.41429">
+<header><div><small>01 / 01 &nbsp; A4</small>
+<h2>RPS-65-24 / isolated 24 V supply and W09</h2>28 wire segments · 2 T junctions · 4 power symbols</div><div class="actions">
+<a href="BETTY-RPS.kicad_sch">KiCad</a><a href="svg/BETTY-RPS.svg">SVG</a>
+<button type="button" onclick="zoom(this)">Zoom in</button></div></header>
+<div class="plot"><div class="canvas"><img src="svg/BETTY-RPS.svg" alt="RPS-65-24 / isolated 24 V supply and W09"></div></div></article></main>
+<script>
+const finder=document.querySelector('#query'), cards=[...document.querySelectorAll('#choices a')];
+function filterFrames(){
+ const q=finder.value.trim().toUpperCase();
+ const base=q.split('.')[0];
+ const term=cards.some(c=>c.dataset.refs.toUpperCase().split(' ').includes(q)) ? q : base;
+ const exact=cards.some(c=>c.dataset.refs.toUpperCase().split(' ').includes(term));
+ let count=0;
+ for(const c of cards){
+   c.hidden=exact?!c.dataset.refs.toUpperCase().split(' ').includes(term):!(c.textContent+' '+c.dataset.terms).toUpperCase().includes(q);
+   if(!c.hidden)count++;
+ }
+ document.querySelector('#matches').textContent=count+' of '+cards.length+' frames';
+}
+function focusFrame(card){
+ const article=document.getElementById('page-'+card.dataset.page), plot=article.querySelector('.plot'), canvas=plot.querySelector('.canvas');
+ const [x,y,w,h]=card.dataset.box.split(',').map(Number);
+ for(const c of cards)c.classList.toggle('current',c===card);
+ document.querySelectorAll('.canvas mark').forEach(m=>m.remove());
+ plot.classList.remove('zoom');
+ const ratio=canvas.querySelector('img').naturalHeight/canvas.querySelector('img').naturalWidth||1;
+ const factor=Math.max(1,Math.min(5,.94/w,innerHeight*.76/(plot.clientWidth*ratio*h)));
+ canvas.classList.add('detail');canvas.style.width=factor*100+'%';
+ const mark=document.createElement('mark');
+ mark.style.cssText='left:'+x*100+'%;top:'+y*100+'%;width:'+w*100+'%;height:'+h*100+'%';
+ canvas.append(mark);
+ article.querySelector('button').textContent='Fit page';
+ plot.scrollLeft=(x+w/2)*canvas.offsetWidth-plot.clientWidth/2;
+ plot.scrollTop=(y+h/2)*canvas.offsetHeight-plot.clientHeight/2;
+ mark.scrollIntoView({block:'center',inline:'center'});
+}
+function openFrame(){const c=cards.find(a=>'#'+a.id===location.hash);if(c)focusFrame(c)}
+if(finder){
+ finder.addEventListener('input',filterFrames);filterFrames();
+ finder.addEventListener('keydown',e=>{if(e.key==='Enter')cards.find(c=>!c.hidden)?.click()});
+ for(const c of cards)c.addEventListener('click',e=>{e.preventDefault();history.pushState(null,'',c.hash);focusFrame(c)});
+ window.addEventListener('load',openFrame);window.addEventListener('hashchange',openFrame);
+}
+function zoom(b){
+ const p=b.closest('article').querySelector('.plot'), c=p.querySelector('.canvas');
+ if(c.style.width){c.classList.remove('detail');c.style.width='';c.querySelector('mark')?.remove();b.textContent='Zoom in';return}
+ b.textContent=p.classList.toggle('zoom')?'Fit page':'Zoom in';
+}
+</script><div id="trace-panel" hidden><button type="button">Clear trace</button><div class="trace-info" aria-live="polite"></div></div><script type="application/json" id="trace-data">{"nets":[{"net":"/ENTRY_L","pins":{"A1.IN3":"CN1.3_L_IN3","J1.3":"Pin_3_3"},"groups":[{"page":1,"slot":1,"pins":["A1.IN3","J1.3"],"segments":7}],"unlocated":[],"path":"continuous wire"},{"net":"/ENTRY_N","pins":{"A1.IN1":"CN1.1_N_IN1","J1.1":"Pin_1_1"},"groups":[{"page":1,"slot":0,"pins":["A1.IN1","J1.1"],"segments":7}],"unlocated":[],"path":"continuous wire"},{"net":"AC_24V","pins":{"A1.OUT1":"CN2.1_+V_OUT1","A1.OUT2":"CN2.2_+V_OUT2","J2.2":"Pin_2_2"},"groups":[{"page":1,"slot":2,"pins":["A1.OUT1","A1.OUT2"],"segments":4,"power":["AC_24V"]},{"page":1,"slot":4,"pins":["J2.2"],"segments":4,"power":["AC_24V"]}],"unlocated":[],"path":"supply symbols"},{"net":"GND","pins":{"A1.OUT3":"CN2.3_-V_OUT3","A1.OUT4":"CN2.4_-V_OUT4","J2.3":"Pin_3_3"},"groups":[{"page":1,"slot":3,"pins":["A1.OUT3","A1.OUT4"],"segments":4,"power":["GND"]},{"page":1,"slot":5,"pins":["J2.3"],"segments":2,"power":["GND"]}],"unlocated":[],"path":"supply symbols"},{"net":"unconnected-(J1-Pin_2-Pad2)","pins":{"J1.2":"Pin_2_2"},"groups":[{"page":1,"slot":6,"pins":["J1.2"],"segments":0,"noConnect":true}],"unlocated":[],"path":"no connect"},{"net":"unconnected-(J2-Pin_1-Pad1)","pins":{"J2.1":"Pin_1_1"},"groups":[{"page":1,"slot":7,"pins":["J2.1"],"segments":0,"noConnect":true}],"unlocated":[],"path":"no connect"},{"net":"unconnected-(J2-Pin_4-Pad4)","pins":{"J2.4":"Pin_4_4"},"groups":[{"page":1,"slot":8,"pins":["J2.4"],"segments":0,"noConnect":true}],"unlocated":[],"path":"no connect"}],"pages":[{"pieces":[{"pads":{"J1.1":[74.93,82.55],"A1.IN1":[135.89,80.01]},"lines":[[74.93,82.55,77.47,82.55],[77.47,80.01,77.47,82.55],[77.47,80.01,80.01,80.01],[80.01,80.01,91.44,80.01],[132.08,80.01,135.89,80.01],[120.65,80.01,132.08,80.01],[91.44,80.01,120.65,80.01]]},{"pads":{"J1.3":[74.93,87.63],"A1.IN3":[135.89,90.17]},"lines":[[74.93,87.63,77.47,87.63],[77.47,87.63,77.47,90.17],[77.47,90.17,80.01,90.17],[80.01,90.17,91.44,90.17],[132.08,90.17,135.89,90.17],[120.65,90.17,132.08,90.17],[91.44,90.17,120.65,90.17]]},{"pads":{"A1.OUT1":[176.53,87.63],"A1.OUT2":[176.53,90.17]},"lines":[[176.53,87.63,180.34,87.63],[176.53,90.17,180.34,90.17],[180.34,87.63,180.34,90.17],[180.34,85.09,180.34,87.63]]},{"pads":{"A1.OUT3":[176.53,97.79],"A1.OUT4":[176.53,100.33]},"lines":[[176.53,97.79,180.34,97.79],[176.53,100.33,180.34,100.33],[180.34,97.79,180.34,100.33],[180.34,100.33,180.34,102.87]]},{"pads":{"J2.2":[214.63,80.01]},"lines":[[209.55,80.01,214.63,80.01],[209.55,77.47,209.55,80.01],[207.01,77.47,209.55,77.47],[203.2,77.47,207.01,77.47]]},{"pads":{"J2.3":[214.63,82.55]},"lines":[[207.01,82.55,214.63,82.55],[203.2,82.55,207.01,82.55]]},{"pads":{"J1.2":[74.93,85.09]},"lines":[]},{"pads":{"J2.1":[214.63,77.47]},"lines":[]},{"pads":{"J2.4":[214.63,85.09]},"lines":[]}],"carriers":{},"size":[297,210]}]}</script><script>// The endpoints come from native wire islands. The SVG underneath stays unchanged.
+(() => {
+  const data = document.getElementById('trace-data');
+  if (!data) return;
+  const {nets, pages} = JSON.parse(data.textContent);
+  const query = document.getElementById('query');
+  const status = document.getElementById('trace-panel');
+  const content = status.querySelector('.trace-info');
+  const ns = 'http://www.w3.org/2000/svg';
+  const norm = value => value.toLowerCase();
+  const contacts = new Map();
+  const plots = pages.map((page, i) => {
+    const canvas = document.querySelector('#page-' + i + ' .canvas');
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('class', 'trace-map');
+    svg.setAttribute('viewBox', '0 0 ' + page.size.join(' '));
+    svg.setAttribute('preserveAspectRatio', 'none');
+    svg.setAttribute('aria-hidden', 'true');
+    canvas.append(svg);
+    return svg;
+  });
+
+  function draw(parent, tag, attrs) {
+    const node = document.createElementNS(ns, tag);
+    for (const [key, val] of Object.entries(attrs)) node.setAttribute(key, val);
+    parent.append(node);
+    return node;
+  }
+  function linePath(lines) {
+    return lines.map(([x,y,u,v]) => 'M' + x + ' ' + y + 'L' + u + ' ' + v).join('');
+  }
+  const carriers = pages.map((page,i) => new Map(Object.entries(page.carriers).map(([key, lines]) =>
+    [key, draw(plots[i], 'path', {d:linePath(lines), class:'trace-bus'})]
+  )));
+  const members = new Map();
+  const marks = new Map();
+  for (const net of nets) {
+    const items = [];
+    marks.set(net, items);
+    for (const pin of Object.keys(net.pins)) contacts.set(norm(pin), net);
+    for (const group of net.groups) {
+      const i = group.page - 1;
+      const piece = pages[i].pieces[group.slot];
+      const island = draw(plots[i], 'g', {class:'trace-piece'});
+      draw(island, 'title', {}).textContent = [net.net, ...group.pins].join('  ');
+      items.push(island);
+      for (const carrier of piece.carriers || [piece.carrier]) {
+        if (carrier && carriers[i].has(carrier)) {
+          const path = carriers[i].get(carrier);
+          items.push(path);
+          if (!members.has(path)) members.set(path, new Set());
+          members.get(path).add(net.net);
+        }
+      }
+      if (piece.lines.length) draw(island, 'path', {d:linePath(piece.lines)});
+      for (const [pin,[cx,cy]] of Object.entries(piece.pads)) {
+        draw(island, 'circle', {cx,cy,r:0.85,'data-pin':pin});
+      }
+      island.addEventListener('click', e => choose(e.target.dataset.pin || net.net, false));
+    }
+  }
+  // A trunk can carry different signals in different scopes. Offer only
+  // the members resolved from this physical run and the KiCad netlist.
+  for (const [path, names] of members) {
+    const ordered = [...names].sort((a,b) => a.localeCompare(b, 'en', {numeric:true}));
+    path.setAttribute('stroke', 'transparent');
+    path.setAttribute('stroke-width', '2');
+    path.setAttribute('pointer-events', 'stroke');
+    path.setAttribute('cursor', 'pointer');
+    draw(path, 'title', {}).textContent = 'Trace bus members  ' + ordered.join(', ');
+    path.addEventListener('click', () => {
+      clear();
+      path.classList.add('lit');
+      status.hidden = false;
+      content.scrollTop = 0;
+      document.body.classList.add('tracing');
+      make('strong', 'Bus members');
+      make('span', 'Choose a signal to trace its pads and sheets');
+      for (const name of ordered) {
+        const button = make('button', name, () => choose(name, false));
+        button.dataset.member = name;
+      }
+    });
+  }
+  function matches(raw) {
+    const key = norm(raw.trim());
+    if (!key) return [];
+    if (contacts.has(key)) return [contacts.get(key)];
+    if (key.startsWith('/')) {
+      const exact = nets.find(n => n.net === raw.trim());
+      if (exact) return [exact];
+    }
+    return nets.filter(n => norm(n.net) === key ||
+      (!key.startsWith('/') && norm(n.net).split('/').pop() === key));
+  }
+  function reset() {
+    document.querySelectorAll('.trace-map .lit').forEach(el => el.classList.remove('lit'));
+    document.querySelectorAll('.trace-map .origin').forEach(el => el.classList.remove('origin'));
+    content.replaceChildren();
+    status.hidden = true;
+    document.body.classList.remove('tracing');
+  }
+  function make(element, text, action) {
+    const child = document.createElement(element);
+    child.textContent = text;
+    if (action) child.addEventListener('click', action);
+    content.append(child);
+    return child;
+  }
+  function jump(page) {
+    const elem = plots[page - 1];
+    const bounds = [...elem.querySelectorAll('.lit')].map(g => g.getBBox());
+    if (!bounds.length) return;
+    if (!elem.querySelector('.lit circle')) {
+      // Parent sheet pins sit beside printed pad maps on the inner face.
+      bounds.push({x:0, y:bounds[0].y, width:pages[page-1].size[0], height:0});
+    }
+    const minX = Math.min(...bounds.map(b => b.x));
+    const minY = Math.min(...bounds.map(b => b.y));
+    const maxX = Math.max(...bounds.map(b => b.x+b.width));
+    const maxY = Math.max(...bounds.map(b => b.y+b.height));
+    const canvas = elem.closest('.canvas'), plot = canvas.closest('.plot');
+    const [width,height] = pages[page-1].size;
+    // Fit the whole local route, including a shared trunk and its entry
+    // markers, with enough space to read neighbouring pin captions.
+    const usable = Math.max(100,innerHeight-status.offsetHeight-24);
+    const scale = Math.min(9, plot.clientWidth/Math.min(width,maxX-minX+40),
+                           Math.min(usable,innerHeight*.83)/(maxY-minY+36));
+    plot.classList.remove('zoom');
+    canvas.classList.add('detail');
+    canvas.style.width = Math.round(scale*width)+'px';
+    canvas.style.marginInline = 'auto';
+    canvas.querySelector('mark')?.remove();
+    plot.closest('article').querySelector('button').textContent='Fit page';
+    const midX = canvas.clientWidth*(minX+maxX)/(2*width);
+    const midY = canvas.clientHeight*(minY+maxY)/(2*height);
+    plot.scrollLeft = midX-plot.clientWidth/2;
+    plot.scrollTop = midY-Math.min(usable,plot.clientHeight)/2;
+    const rect = canvas.getBoundingClientRect();
+    window.scrollBy(0, rect.top+midY-usable/2);
+  }
+  function select(raw, go) {
+    reset();
+    const hits = matches(raw);
+    if (!hits.length) return;
+    status.hidden = false;
+    content.scrollTop = 0;
+    document.body.classList.add('tracing');
+    if (hits.length > 1) {
+      make('span', 'Choose a sheet-local net');
+      for (const n of hits) make('button', n.net, () => choose(n.net, true));
+      return;
+    }
+    const net = hits[0];
+    const selected = Object.keys(net.pins).find(pin => norm(pin) === norm(raw.trim()));
+    for (const node of marks.get(net)) node.classList.add('lit');
+    const seen = new Set(net.groups.map(g => g.page));
+    make('strong', net.net);
+    make('span', net.path + ' · ' + net.groups.length + ' physical group' + (net.groups.length === 1 ? '' : 's'));
+    if (net.groups.some(g => g.bus)) make('span', 'Dashed blue shows the shared bus');
+    for (const page of seen) make('button', 'Sheet ' + page, () => jump(page));
+    let target;
+    for (const group of net.groups) {
+      for (const pin of group.pins) {
+        const title = net.pins[pin];
+        const button = make('button', title ? pin + ' · ' + title : pin, () => choose(pin, true));
+        if (net.differentIndices?.includes(pin)) {
+          button.classList.add('index-change');
+          button.textContent += ' (bit index differs)';
+        }
+        if (pin === selected) {
+          target = group.page;
+          button.classList.add('source-pin');
+          for (const dot of plots[group.page - 1].querySelectorAll('.lit circle')) {
+            if (dot.dataset.pin === pin) dot.classList.add('origin');
+          }
+        }
+      }
+    }
+    if (net.unlocated.length) make('span', 'No plotted location for ' + net.unlocated.join(', '));
+    if (go && seen.size) jump(target || [...seen][0]);
+  }
+  function choose(key, go) {
+    const hash = '#trace=' + encodeURIComponent(key);
+    if (location.hash !== hash) history.pushState(null, '', hash);
+    select(key, go);
+  }
+  function restore() {
+    if (!location.hash.startsWith('#trace=')) { reset(); return; }
+    try { select(decodeURIComponent(location.hash.slice(7)), true); }
+    catch (e) { if (!(e instanceof URIError)) throw e; reset(); }
+  }
+  function clear() {
+    if (location.hash.startsWith('#trace=')) history.replaceState(null, '', location.href.split('#')[0]);
+    if (query && matches(query.value).length) { query.value=''; filterFrames(); }
+    reset();
+  }
+  if (query) {
+    query.placeholder = 'Pad, net, reference, function or note';
+    query.addEventListener('input', () => select(query.value, false));
+    query.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && matches(query.value).length) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        choose(query.value.trim(), true);
+      }
+    }, true);
+  }
+  status.querySelector('button').addEventListener('click', clear);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !status.hidden) clear(); });
+  window.addEventListener('hashchange', restore);
+  window.addEventListener('load', restore);
+})();
+</script></html>

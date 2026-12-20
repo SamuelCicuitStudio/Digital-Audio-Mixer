@@ -55,7 +55,7 @@
         "components": 8,
         "warnings": 1,
         "links": 159,
-        "seconds": 2.039
+        "seconds": 1.857
       },
       "unconfirmedCapacitors": 0
     },
@@ -111,7 +111,7 @@
         "components": 8,
         "warnings": 1,
         "links": 159,
-        "seconds": 1.727
+        "seconds": 1.716
       },
       "unconfirmedCapacitors": 0
     },
@@ -156,7 +156,7 @@
         "components": 2,
         "warnings": 0,
         "links": 22,
-        "seconds": 0.673
+        "seconds": 0.318
       },
       "unconfirmedCapacitors": 0
     },
@@ -201,7 +201,7 @@
         "components": 4,
         "warnings": 1,
         "links": 55,
-        "seconds": 0.747
+        "seconds": 0.565
       },
       "unconfirmedCapacitors": 0
     },
@@ -246,32 +246,30 @@
         "components": 2,
         "warnings": 0,
         "links": 34,
-        "seconds": 0.408
+        "seconds": 0.434
       },
       "unconfirmedCapacitors": 0
     },
     "MAIN": {
       "project": "BETTY-MAIN.kicad_pro",
-      "components": 1168,
-      "pages": 71,
+      "components": 1520,
+      "pages": 58,
       "structure": {
-        "status": "review",
+        "status": "pass",
         "overviews": 7,
         "overview": {
           "file": "BETTY-MAIN.kicad_sch",
           "depth": 0,
-          "pins": 206,
-          "visiblePins": 206,
+          "pins": 224,
+          "visiblePins": 224,
           "noConnects": 0,
           "illustratedPins": 0,
           "linkedCards": 6,
           "children": 6,
           "busSegments": 3,
-          "wireSegments": 206
+          "wireSegments": 224
         },
-        "issues": {
-          "flat_catalog": 2
-        }
+        "issues": {}
       },
       "status": "review",
       "drawing": "review",
@@ -289,31 +287,76 @@
       },
       "sourcePinsChecked": null,
       "missingPartFacts": 10,
-      "electricalSHA256": "d7302d0b7fde28ee442a9d8607167070bc45756343d4ba577931a0837ac933b3",
+      "electricalSHA256": "5a4283f585bd0372199dddbe4bc4e9ae9d2e2adb30f0e8b97e7fb59df8734e70",
       "publication": {
         "status": "warning",
         "engineeringStatus": "warning",
-        "structure": "review",
+        "structure": "pass",
         "output": "review",
         "pdf": "detail-views.pdf",
         "manifest": "review-manifest.json",
         "report": "publication-report.json",
         "sourcePDF": "../handoff/BETTY-MAIN.pdf",
-        "pages": 421,
-        "views": 375,
-        "components": 1168,
-        "warnings": 95,
-        "links": 3611,
-        "seconds": 82.852
+        "pages": 379,
+        "views": 327,
+        "components": 1520,
+        "warnings": 117,
+        "links": 3703,
+        "seconds": 107.783
+      },
+      "unconfirmedCapacitors": 0
+    },
+    "RPS": {
+      "project": "BETTY-RPS.kicad_pro",
+      "components": 3,
+      "pages": 1,
+      "structure": {
+        "status": "pass",
+        "overviews": 0,
+        "overview": null,
+        "issues": {}
+      },
+      "status": "review",
+      "drawing": "verified",
+      "erc": {
+        "errors": 0,
+        "warnings": 0,
+        "exclusions": 0,
+        "ignoredChecks": [
+          "single_global_label",
+          "four_way_junction",
+          "simulation_model_issue",
+          "footprint_filter"
+        ],
+        "report": "erc.json"
+      },
+      "sourcePinsChecked": 13,
+      "missingPartFacts": 3,
+      "electricalSHA256": "f29b81ad9f7dd51941df5994463af9fe2c16fd836a04cdb5a04ca7a67fd43ba8",
+      "publication": {
+        "status": "verified",
+        "engineeringStatus": "pending",
+        "structure": "pass",
+        "output": "review",
+        "pdf": "detail-views.pdf",
+        "manifest": "review-manifest.json",
+        "report": "publication-report.json",
+        "sourcePDF": "../handoff/BETTY-RPS.pdf",
+        "pages": 5,
+        "views": 3,
+        "components": 3,
+        "warnings": 0,
+        "links": 32,
+        "seconds": 0.417
       },
       "unconfirmedCapacitors": 0
     }
   },
   "diagram": "system.svg",
   "unmappedBoards": [],
-  "connectionsChecked": 105,
-  "cables": 6,
-  "output": "D:\\Freelancer\\PersonalProject\\Digital-Audio-Mixer\\hardware\\studio",
+  "connectionsChecked": 107,
+  "cables": 7,
+  "output": "D:\\Freelancer\\PersonalProject\\Digital-Audio-Mixer\\fpga\\build\\c2\\fixed-ac\\try3",
   "review": "index.html",
   "harness": "harness.csv",
   "next": "Inspect the native overview for each board and verify cable identities and ratings."

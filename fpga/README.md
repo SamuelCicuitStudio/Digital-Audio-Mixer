@@ -1,5 +1,7 @@
 # BETTY FPGA development
 
+An iPad or Android tablet controls the mixer through the local browser interface or planned installed app. The controller translates requests into FPGA commands. The tablet does not carry the real-time audio stream. See the [illustrated tablet workflow](../docs/FEATURES.md#mix-from-a-tablet) and [monitor mix screenshot](../control-ui/assets/previews/tablet-monitor.png).
+
 [Review by topic](docs/FPGA-ENGINEERING-AUDIT.md#review-index) · [Hardware decision](docs/FPGA-DEVELOPMENT-ROADMAP.md#hardware-selection-gate) · [Concern tracker](docs/FPGA-CONCERNS-TRACKER.md) · [Reproduce checks](audit/README.md)
 
 **One XC7A200T-2FBG484I per unit** · [System wiring and FPGA signals](docs/FPGA-INTERCONNECT.md) · [Architecture](docs/FPGA-ARCHITECTURE.md) · [Phase gates](docs/FPGA-DEVELOPMENT-ROADMAP.md) · [Validation and current status](docs/FPGA-VALIDATION-REPORT.md)

@@ -4,7 +4,15 @@
 
 Open `DOCUMENTATION.html` in a local checkout. Press **Ctrl K** or **/** to search across all chapters. Select a heading in the right column or use **On this page** on a small screen. Bookmarks and reading preferences stay in your browser.
 
-[Overview](../README.md) · [Product charter](../PROJECT.md) · [Current status](progress/STATUS.md) · [Roadmap](ROADMAP.md) · [Change history](progress/SESSION-LOG.md)
+[Feature list](FEATURES.md) · [Wi-Fi modes and recovery](decisions/ADR-005.md#wireless-operating-contract) · [Updates](architecture/OFFLINE-UPDATES.md) · [Overview](../README.md) · [Product charter](../PROJECT.md) · [Current status](progress/STATUS.md) · [Roadmap](ROADMAP.md) · [Change history](progress/SESSION-LOG.md)
+
+## Tablet control
+
+Use an iPad or Android tablet to walk the room and adjust a monitor mix. Join BETTY’s hotspot and open the mixer page in a browser, or find the unit by name in the planned installed app. Both paths are designed to work without internet. The screenshots and walkthrough use a simulated mixer.
+
+![Find BETTY on a tablet and adjust a monitor mix](../control-ui/assets/previews/tablet-guide.png)
+
+[Rehearse the tablet workflow](../control-ui/index.html?demo=tablet) · [Browser console](../control-ui/index.html) · [Rear recovery button](../mechanical/board-fit.html#rear)
 
 **Current engineering phase** · [FPGA workspace](../fpga/README.md) · [System specification](../fpga/docs/FPGA-ARCHITECTURE.md) · [Validation report](../fpga/docs/FPGA-VALIDATION-REPORT.md)
 

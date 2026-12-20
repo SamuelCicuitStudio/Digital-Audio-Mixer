@@ -28,14 +28,14 @@
         },
         "fab_line_width": 0.1,
         "fab_text_italic": false,
-        "fab_text_size_h": 1.0,
-        "fab_text_size_v": 1.0,
+        "fab_text_size_h": 1,
+        "fab_text_size_v": 1,
         "fab_text_thickness": 0.15,
         "fab_text_upright": false,
         "other_line_width": 0.1,
         "other_text_italic": false,
-        "other_text_size_h": 1.0,
-        "other_text_size_v": 1.0,
+        "other_text_size_h": 1,
+        "other_text_size_v": 1,
         "other_text_thickness": 0.15,
         "other_text_upright": false,
         "pads": {
@@ -45,23 +45,23 @@
         },
         "silk_line_width": 0.1,
         "silk_text_italic": false,
-        "silk_text_size_h": 1.0,
-        "silk_text_size_v": 1.0,
+        "silk_text_size_h": 1,
+        "silk_text_size_v": 1,
         "silk_text_thickness": 0.1,
         "silk_text_upright": false,
         "zones": {
           "border_display_style": 2,
           "border_hatch_pitch": 0.5,
-          "corner_radius": 0.0,
+          "corner_radius": 0,
           "corner_smoothing": 0,
           "fill_mode": 0,
           "hatch_gap": 1.5,
-          "hatch_orientation": 0.0,
+          "hatch_orientation": 0,
           "hatch_smoothing_level": 0,
           "hatch_smoothing_value": 0.1,
-          "hatch_thickness": 1.0,
+          "hatch_thickness": 1,
           "min_clearance": 0.5,
-          "min_island_area": 10.0,
+          "min_island_area": 10,
           "min_thickness": 0.25,
           "pad_connection": 1,
           "remove_islands": 0,
@@ -140,23 +140,23 @@
       },
       "rules": {
         "max_error": 0.005,
-        "min_clearance": 0.0,
-        "min_connection": 0.0,
+        "min_clearance": 0,
+        "min_connection": 0,
         "min_copper_edge_clearance": 0.5,
-        "min_groove_width": 0.0,
+        "min_groove_width": 0,
         "min_hole_clearance": 0.25,
         "min_hole_to_hole": 0.25,
         "min_microvia_diameter": 0.2,
         "min_microvia_drill": 0.1,
         "min_resolved_spokes": 2,
-        "min_silk_clearance": 0.0,
+        "min_silk_clearance": 0,
         "min_text_height": 0.8,
         "min_text_thickness": 0.08,
         "min_through_hole_diameter": 0.3,
         "min_track_width": 0.2,
         "min_via_annular_width": 0.1,
         "min_via_diameter": 0.5,
-        "solder_mask_to_copper_clearance": 0.0,
+        "solder_mask_to_copper_clearance": 0,
         "use_height_for_length_calcs": true
       },
       "teardrop_options": [
@@ -173,10 +173,10 @@
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
           "td_enabled": false,
-          "td_height_ratio": 1.0,
+          "td_height_ratio": 1,
           "td_length_ratio": 0.5,
-          "td_maxheight": 2.0,
-          "td_maxlen": 1.0,
+          "td_maxheight": 2,
+          "td_maxlen": 1,
           "td_on_pad_in_zone": false,
           "td_target_name": "td_round_shape",
           "td_width_to_size_filter_ratio": 0.9
@@ -185,10 +185,10 @@
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
           "td_enabled": false,
-          "td_height_ratio": 1.0,
+          "td_height_ratio": 1,
           "td_length_ratio": 0.5,
-          "td_maxheight": 2.0,
-          "td_maxlen": 1.0,
+          "td_maxheight": 2,
+          "td_maxlen": 1,
           "td_on_pad_in_zone": false,
           "td_target_name": "td_rect_shape",
           "td_width_to_size_filter_ratio": 0.9
@@ -197,10 +197,10 @@
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
           "td_enabled": false,
-          "td_height_ratio": 1.0,
+          "td_height_ratio": 1,
           "td_length_ratio": 0.5,
-          "td_maxheight": 2.0,
-          "td_maxlen": 1.0,
+          "td_maxheight": 2,
+          "td_maxlen": 1,
           "td_on_pad_in_zone": false,
           "td_target_name": "td_track_end",
           "td_width_to_size_filter_ratio": 0.9
@@ -211,15 +211,15 @@
         "diff_pair_defaults": {
           "corner_radius_percentage": 80,
           "corner_style": 1,
-          "max_amplitude": 1.0,
+          "max_amplitude": 1,
           "min_amplitude": 0.2,
           "single_sided": false,
-          "spacing": 1.0
+          "spacing": 1
         },
         "diff_pair_skew_defaults": {
           "corner_radius_percentage": 80,
           "corner_style": 1,
-          "max_amplitude": 1.0,
+          "max_amplitude": 1,
           "min_amplitude": 0.2,
           "single_sided": false,
           "spacing": 0.6
@@ -227,7 +227,7 @@
         "single_track_defaults": {
           "corner_radius_percentage": 80,
           "corner_style": 1,
-          "max_amplitude": 1.0,
+          "max_amplitude": 1,
           "min_amplitude": 0.2,
           "single_sided": false,
           "spacing": 0.6
@@ -1641,12 +1641,12 @@
         "VCAP"
       ]
     },
-    "connection_grid_size": 50.0,
+    "connection_grid_size": 50,
     "drawing": {
-      "dashed_lines_dash_length_ratio": 12.0,
-      "dashed_lines_gap_length_ratio": 3.0,
-      "default_line_thickness": 6.0,
-      "default_text_size": 50.0,
+      "dashed_lines_dash_length_ratio": 12,
+      "dashed_lines_gap_length_ratio": 3,
+      "default_line_thickness": 6,
+      "default_text_size": 50,
       "field_names": [],
       "hop_over_size_choice": 3,
       "intersheets_ref_own_page": false,
@@ -1661,7 +1661,7 @@
       "operating_point_overlay_v_precision": 3,
       "operating_point_overlay_v_range": "~V",
       "overbar_offset_ratio": 1.23,
-      "pin_symbol_size": 25.0,
+      "pin_symbol_size": 25,
       "text_offset_ratio": 0.15
     },
     "legacy_lib_dir": "",
@@ -1690,284 +1690,232 @@
       "BETTY-MAIN"
     ],
     [
-      "a70831f4-54a6-5f70-b7a0-382ef4c90d6a",
+      "552310f2-b81e-5494-a0fc-377e6702bbe7",
       "Map_Audio_L"
     ],
     [
-      "713ace21-61fb-5f78-bccb-d8a98f84e0b3",
+      "8e49828b-09d1-5cde-8124-c34f5c0f29bb",
       "Front_L_Cable"
     ],
     [
-      "734e90e4-8def-5fb3-9388-efe9b3bc500c",
+      "02700353-704d-555c-8df7-cc51f096d673",
       "Flex01"
     ],
     [
-      "b6affe2d-02c7-526e-b3b4-8ecd91a9b33c",
-      "Filter01"
+      "66444037-5d6a-5441-b946-e7ee22575095",
+      "Aux01"
     ],
     [
-      "8c4e4571-b190-5651-9ffc-335e30ddb2fe",
+      "b45d99dd-edfc-5083-9940-28dd5dc63fbe",
       "Flex02"
     ],
     [
-      "3ea3ffed-331e-54da-8542-5e5b09dd83a5",
-      "Filter02"
+      "b0b0b8b5-1c4e-5738-bfb5-9124be6cb483",
+      "Aux02"
     ],
     [
-      "8ac4b4f3-5c35-5fe6-9611-019f283f07f7",
+      "e4f58493-8911-5d3f-8425-a432430a01e9",
       "Flex03"
     ],
     [
-      "4a73b4c9-40d4-5837-9acd-7079ccd4af7b",
-      "Filter03"
+      "3364a1ad-f030-5633-8f60-5457b4894cca",
+      "Aux03"
     ],
     [
-      "b91289e2-1e5a-5f46-bbab-4ad029bf44f6",
+      "eae2ffaf-faa9-5d3e-a292-b34ee8424b68",
       "Flex04"
     ],
     [
-      "fbae68fa-8abd-5ef3-9f1e-0635e8d227b2",
-      "Filter04"
+      "6ffa5417-824a-5eac-b0f6-0d5819ebe2a1",
+      "Aux04"
     ],
     [
-      "a2a3adad-a146-5167-8b4c-24b6150a7633",
+      "47ed4887-a70b-514a-9e8c-dcf17f8da266",
       "Flex05"
     ],
     [
-      "4620bc5c-ac80-55cd-a4be-55e32865132c",
-      "Filter05"
+      "cd6e54f4-7c52-51ff-a2bf-7a1751c0b2ba",
+      "Aux05"
     ],
     [
-      "95787284-8d5c-5b9e-8b18-1fe1e70a0991",
+      "40c40c13-9619-5f4e-90e2-837ef22bcf83",
       "Flex06"
     ],
     [
-      "ba354562-cf2e-5524-a5ff-0091b6bec922",
-      "Filter06"
+      "8f8f2f8e-3d06-52ce-b95e-4b3a8b39acf9",
+      "Aux06"
     ],
     [
-      "2e535171-c308-5922-9f91-128979e73a39",
-      "Capture0"
+      "7576f4ae-601b-572c-a41c-0e8561ce4b96",
+      "Codec0"
     ],
     [
-      "f573c6f4-350d-5626-a2cf-05d7eead4ff5",
-      "Playback0"
-    ],
-    [
-      "0491a1bc-9f48-5822-b400-84a49efcf6b4",
+      "9553b173-223b-52b2-a342-8fbc061866fe",
       "Map_Audio_R"
     ],
     [
-      "6051b560-502e-5ba7-b5e8-b670a92a7919",
+      "a7b1d47d-8ea5-5102-9369-5adf001d1251",
       "Front_R_Cable"
     ],
     [
-      "56b94897-1b6d-598e-979d-5256dace48c4",
+      "f46eabfa-62d4-5369-9ac1-f06e0ff159c5",
       "Flex07"
     ],
     [
-      "01a5b88d-fc70-59c1-8a4a-8c30da33dda1",
-      "Filter07"
+      "00d1a7b8-01b2-5333-8343-759653733222",
+      "Aux07"
     ],
     [
-      "798189cc-3c71-5621-8972-cdd3e0d141af",
+      "40fcf2e5-5532-536c-b1cb-0b6382463077",
       "Flex08"
     ],
     [
-      "183b1a78-e2f0-5653-9214-3d5ec7fb285c",
-      "Filter08"
+      "b6624d8e-360e-510e-86de-09a66a014c6a",
+      "Aux08"
     ],
     [
-      "5d03ae89-8092-56d6-ab74-f79b6d068ba2",
+      "e696c29d-b711-58d1-a4f4-0a0e20e7d53a",
       "Flex09"
     ],
     [
-      "d807390c-52dc-585a-879f-a718a31534fd",
-      "Filter09"
+      "4c0de7ed-2da8-53e5-bc7e-d66bd2e52cc2",
+      "Aux09"
     ],
     [
-      "83038be1-09e4-533d-bce5-b41ccdd629ca",
+      "2b655550-9404-550e-a2ea-cf8aca0f86a2",
       "Flex10"
     ],
     [
-      "d0e24f77-d0ef-51c7-9796-f3e29979747e",
-      "Filter10"
+      "5ce922ba-b9c7-5d2d-81d7-7286694594ce",
+      "Aux10"
     ],
     [
-      "6384bdfe-687f-5959-bc89-0d15ad086a82",
+      "0eec6539-03af-52a1-a047-a3d56e24f3f9",
       "Flex11"
     ],
     [
-      "0f83859e-c217-58dd-8a20-7ab1a7d31d24",
-      "Filter11"
+      "9245026e-a973-5e0b-ba8d-7ecec0fa505d",
+      "Aux11"
     ],
     [
-      "19fd5b2c-f85b-5b68-8f0e-ac19bacee2c2",
+      "8f905ab9-d7b2-5e89-8d3f-c3a8c7487074",
       "Flex12"
     ],
     [
-      "71eab1b3-a4ca-5f4d-a21d-b3db0d490ee1",
-      "Filter12"
+      "98838cff-a4a8-50dd-8784-145d6310b58f",
+      "Aux12"
     ],
     [
-      "d5dc6686-adac-5ee4-92f0-0b0ddb23aee6",
+      "3d341226-9088-53c3-a8e4-0009c1d5a746",
+      "Codec1"
+    ],
+    [
+      "4d5df632-8c07-5740-aa50-e74888ad6390",
       "Headphones_1"
     ],
     [
-      "d20cbc73-1944-5268-91e4-8402e192fa70",
+      "a918b97d-35e3-5c06-a757-213ecf827bef",
       "Headphones_2"
     ],
     [
-      "6752aabf-1549-5991-892c-012b9a00e683",
-      "Capture1"
-    ],
-    [
-      "acef367b-1ce7-543c-bc52-4ec264d283a0",
-      "Playback1"
-    ],
-    [
-      "d94492e2-6973-5805-809a-f22698d03681",
+      "67416071-486d-5d01-8a32-a7402f6f3b20",
       "Map_Supervisor"
     ],
     [
-      "ad90563c-f89b-511f-b89a-4a646455b1ff",
+      "112253a9-5842-5444-b33d-8fa6d4fffeec",
       "Control_1"
     ],
     [
-      "9a3ad8f9-3fcf-569c-8a0d-7a538d65f5b9",
+      "53420a93-b6b5-5f9c-b0f9-4e521d2cd436",
       "Control_2"
     ],
     [
-      "61737e7b-9473-53a6-b3b1-14dff9743b51",
+      "aa006888-dc7d-5912-982d-710c639ef504",
       "Control_3"
     ],
     [
-      "00f8050d-2cb3-566c-8fce-2c3925ad48b3",
+      "9e946497-afa3-56cc-b483-d6b196a13da7",
       "Control_4"
     ],
     [
-      "835a69f8-b099-5333-ac07-0b1947ed092d",
+      "54083ac9-e20f-579b-923e-b6ef5eeb664d",
       "Translation_1"
     ],
     [
-      "f5e3ce12-1f75-5f2d-b763-8cd5c4289c12",
+      "ccac5951-c5e7-5ac5-9fbe-fe08748ff533",
       "Translation_2"
     ],
     [
-      "281e5ff1-981d-5b79-9e43-3d162de55bd3",
+      "926ab79e-c3e8-5613-a4b7-fff7ae1c0d8f",
+      "Updates_Detail"
+    ],
+    [
+      "090af479-2a89-59dd-84d6-ff2656793263",
       "Map_Fabric_IO"
     ],
     [
-      "ab3ee65d-7656-54bb-a086-f77c4ae813c7",
+      "c40c64f9-eb40-5fad-94b1-a8f40e18706e",
       "Network_Detail"
     ],
     [
-      "ea2e3eb3-c2f7-54b4-8c6f-76ffaeee46ec",
+      "20633e0d-fcdb-5fe1-8113-204d44acf3ad",
       "Link_A_Detail"
     ],
     [
-      "138f67ce-c4cf-5a3d-bbab-2e0f86daa9f6",
+      "5bd36c3d-399c-50a4-9a97-a0c2056f9235",
       "Link_B_Detail"
     ],
     [
-      "cb42db71-168c-51a6-843b-eb3427d3d762",
+      "68f06401-630c-573c-89c3-0bcbf77d276d",
       "Fabric_Detail"
     ],
     [
-      "d4758fbc-106e-5990-a99d-803060755895",
+      "7821dc2f-56b7-51b6-a07b-96e99e511a78",
       "Boot_Detail"
     ],
     [
-      "dea66b53-e7bc-5f4a-9643-3afe84b0a325",
+      "209991d6-39f2-55c2-a4a3-a0188474ef15",
       "Map_DC_Rails"
     ],
     [
-      "2b481f02-77ea-56d1-9bdd-c32bf7cac9c7",
-      "Supplies_Detail"
+      "90490f61-d7e9-5b1a-8dfc-de9e79c0c6bc",
+      "PortPower_Detail"
     ],
     [
-      "4e88b6ae-1ae1-5225-ac79-60b2398d76a9",
-      "PointOfLoad_1"
+      "5e59180d-fb8e-5764-a764-e132a417c2c0",
+      "Rails"
     ],
     [
-      "efa82ea6-cc4a-50c8-a83b-c487ac8fc134",
-      "PointOfLoad_2"
+      "331fee99-fc8b-5ec9-81d1-fd3dc5ed0e64",
+      "Phantom"
     ],
     [
-      "f97f88b5-caec-5276-acdf-da3bea16dabc",
+      "38f48a78-f17b-5bdf-baa8-ffc1b613810f",
+      "Cooling_Detail"
+    ],
+    [
+      "d471bb6a-8f94-5e96-af0a-6291a1f2cf18",
       "Map_Clock_Inhibit"
     ],
     [
-      "c1529d67-9fae-5c6a-953b-ab97c3e25bc6",
+      "2ba3fc16-26d8-584d-9092-3082090fc73e",
       "Inhibit_1"
     ],
     [
-      "e0d35b13-6593-559e-9a78-5557b14c19b1",
+      "a9247db3-30ad-51d5-8113-02004c198f35",
       "Inhibit_2"
     ],
     [
-      "f9d563e0-f258-543f-81bb-fc68293680f6",
+      "8cc9b6b3-d8f6-5aad-bd36-bcb78340fa06",
       "Timing_1"
     ],
     [
-      "68be7742-686d-5a26-94a9-054cf6497adf",
+      "0cc81a66-6f71-5f4e-a105-3ea260660266",
       "Timing_2"
     ],
     [
-      "2181bcef-99d7-5f3e-85bb-18b07ac40036",
+      "f67d12d9-e7ce-502f-af51-e8e898fe92ee",
       "Bias_Detail"
-    ],
-    [
-      "8aa929e5-9a6f-5e45-a4aa-90f2de2840e2",
-      "Feed01"
-    ],
-    [
-      "4fb94da1-0e7c-5c57-9932-2747e0492902",
-      "Feed02"
-    ],
-    [
-      "68ccd068-edea-508e-a21b-7e1554dd6537",
-      "Feed03"
-    ],
-    [
-      "c417e410-f4e8-561c-9ac3-6198194fafc8",
-      "Feed04"
-    ],
-    [
-      "dfdc8fb6-4c4c-5fe3-a762-8d50d83d0bc3",
-      "Feed05"
-    ],
-    [
-      "f9480926-9afa-5430-9fd6-a0110ea6aefe",
-      "Feed06"
-    ],
-    [
-      "2d618906-8534-5018-b7bf-0c4906473be2",
-      "Feed07"
-    ],
-    [
-      "0c4a0f3e-7297-5488-8857-95721b41dd0d",
-      "Feed08"
-    ],
-    [
-      "6feb0c5b-1452-5be7-9f6e-04d317886e0f",
-      "Feed09"
-    ],
-    [
-      "460867da-4b34-522d-a59a-2b807ff906ae",
-      "Feed10"
-    ],
-    [
-      "4a75cfae-9fd6-5079-8dfd-77583bb6b8cc",
-      "Feed11"
-    ],
-    [
-      "e1b8b7bc-610d-5ed9-9042-6cf921038f14",
-      "Feed12"
-    ],
-    [
-      "068672b1-24e8-5c99-a573-a490cf9c457f",
-      "Phantom"
     ]
   ],
   "text_variables": {},

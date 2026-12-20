@@ -98,6 +98,11 @@ def populate(b, rows, profile, facts):
     ):
         mc[ball] = "MCU_USB_" + signal
     mc.update(A9="USB_DP", B9="USB_DM", N7="MCU_WDI", M1="LEVEL_ADC", E12="SWDIO", D13="SWCLK")
+    from update_storage import PADS, populate as updates
+    assert not set(PADS).intersection(mc)
+    mc.update(PADS)
+    import cooling
+    assert all(mc[ball]==net for ball,net in cooling.PADS.items())
     key = "STM32H7S3L8Hx"
     mcu = {}
     for p in profile(key)["pins"]:
@@ -153,20 +158,23 @@ def populate(b, rows, profile, facts):
 
     esp = facts(
         "Espressif",
-        "ESP32-C5-WROOM-1U-N16R8",
-        "https://documentation.espressif.com/esp32-c5-wroom-1_wroom-1u_datasheet_en.pdf",
+        "ESP32-C5-MINI-1U-N4",
+        "https://documentation.espressif.com/esp32-c5-mini-1_mini-1u_datasheet_en.pdf",
     )
     ic(
         "U3",
         "Wireless control",
         esp,
-        "GND VDD EN IO2 IO3 IO0 IO1 IO6 IO7 IO8 IO9 IO10 IO13 IO14 IO28 IO5 IO4 IO27 SPICS1 NC IO23 NC IO24 RX TX IO25 IO26 GND EP GND ANT24 GND",
-        ["GND", "3V3", "RADIO_EN"] + ["-"] * 5 + sd + ["-"] * 13 + ["GND", "GND", "GND", "-", "GND"],
+        "GND GND 3V3 IO28 NC IO2 IO3 IO4 IO5 IO6 NC NC NC NC NC IO0 IO1 NC "
+        "IO7 IO8 IO9 IO10 IO13 IO14 NC IO15 NC NC NC NC IO23 IO24 IO25 IO26 IO27 "
+        "NC NC NC TX0 RX0 NC GND GND NC EN GND GND GND ANT2 " + "GND " * 16,
+        ["GND", "GND", "3V3"] + ["-"] * 15 + sd + ["-"] * 17 +
+        ["GND", "GND", "-", "RADIO_EN", "GND", "GND", "GND", "-"] + ["GND"] * 16,
     )
     b.note(
         "U3",
-        "W10 plugs into ANT1. Keep ANT24 unused. Check EN and boot pulls.",
-        "ESP32-C5-WROOM-1U table 3-2",
+        "W10 to ANT1 via MHF IV. Leave ANT2 open. Check EN and boot pulls.",
+        "ESP32-C5-MINI-1U table 3-2",
     )
     section("Control", "U3")
 
@@ -287,6 +295,22 @@ def populate(b, rows, profile, facts):
         s.r("10K",net,rail,"U6")
     from phantom import populate_phantom
     populate_phantom(b, ic, ti, facts, section, s)
+    from aux_phones import populate as populate_aux
+    populate_aux(b, ic, ti, facts, section, s)
+    from port_power import populate as populate_port
+    populate_port(b, ic, ti, facts, section, s)
+    updates(b,ic,ti,facts,section,s)
+    # One side-actuated contact on MAIN. The two pads per pole share a number.
+    section("Control", "SW1")
+    b.part("SW1", "Rear Wi-Fi setup", facts(
+        "Panasonic", "EVQP7A01P",
+        "https://na.industrial.panasonic.com/products/switches-encoders-interface-devices/switches/series/79247/model/79335",
+        "Button_Switch_SMD:SW_SPST_EVQP7A", Contact="SPST normally open",
+        Travel="0.2 mm", Force="2.2 N", Rating="10 uA at 2 V to 50 mA at 12 V"),
+        [["1","A","WIFI_SETUP_N","passive"],["2","B","GND","passive"]])
+    s.r("10K","WIFI_SETUP_N","3V3","SW1")
+    b.note("SW1","Rear setup access. Check actuator alignment and ESD. No MCU reset.","C1 panel schedule","pcb")
+    cooling.populate(b,ic,ti,facts,section,s)
     # Compile support-heavy control and supply circuits before the replicated channels.
     # Page order is defined separately below.
     b.parts.sort(key=lambda d: d["reference"].startswith("U") and 110 <= int(d["reference"][1:]) <= 225)
@@ -303,7 +327,16 @@ def populate(b, rows, profile, facts):
             assert block["id"].startswith("Group_"), block["id"]
             nets = block["model"]["signal_nets"]
             lead = nets[0] if nets else ""
-            if lead.startswith(("P48_", "PH_")):
+            if lead.startswith(("FAN_","BAY_NTC")):
+                section("Cooling",block["id"])
+                continue
+            if lead.startswith(("STORE_", "LOAD_")):
+                section("Updates",block["id"])
+                continue
+            if lead.startswith(("PH_OV","PH_LIMIT","PH_ON","PH_SLEW")):
+                section("MicCutoff", block["id"])
+                continue
+            if lead.startswith(("P48_", "PH_", "AC_SENSE")):
                 section("Phantom", block["id"])
                 continue
             if lead.startswith("F") and lead[1:3].isdigit() and lead[3:].startswith(("_ISO","_XLR","_P48")):
@@ -359,6 +392,8 @@ def populate(b, rows, profile, facts):
                     f"FLEX {i:02} / ADC input and DAC line driver",
                     [f"U{100 + i * 10 + j}" for j in (4,5)],
                 )
+        elif k.startswith("Aux"):
+            page(k, "AUX / " + ("row "+k[-1]+" controls" if k.startswith("AuxRow") else "FLEX "+k[3:]+" mono headphones"), items)
         elif k.startswith("Feed"):
             page(k, "FLEX "+k[4:]+" / XLR phantom and DC isolation", items)
         elif k == "Phantom":
@@ -374,8 +409,8 @@ def populate(b, rows, profile, facts):
                 "Inhibit": [["U70", "U71", "U72", "U73"], ["U74", "U75", "U76", "J203"]],
                 "Timing": [["Y1", "U40"], ["U41", "U42", "U43"]],
                 "Control": [
-                    ["U2"],
-                    ["J108", "U5"],
+                    ["U2", "SW1"],
+                    ["J108", "U5", "U85"],
                     ["J104"] + [i for i in items if i.startswith("Group_")],
                     ["U3"],
                 ],
@@ -406,6 +441,10 @@ def populate(b, rows, profile, facts):
     # behind the row interfaces, keeping channels 7 and 8 visible across rows.
     branches = defaultdict(list)
     for key, members in domains.items():
+        if key.startswith("Aux"):
+            row=key[-1] if key.startswith("AuxRow") else ("L" if int(key[3:])<=6 else "R")
+            branches["Audio_"+row].extend(members)
+            continue
         if key.startswith("Feed"):
             branches["Audio_L" if int(key[4:])<=6 else "Audio_R"].extend(members)
             continue
@@ -419,9 +458,9 @@ def populate(b, rows, profile, facts):
                 "Audio_L": ("Front_L",),
                 "Audio_R": ("Front_R", "Headphones"),
                 "Fabric_IO": ("Network", "Link_A", "Link_B", "Fabric", "Boot", "BootBias"),
-                "Supervisor": ("Control", "ControlFilters", "RadioBias", "Translation"),
+                "Supervisor": ("Control", "ControlFilters", "RadioBias", "Translation", "Updates"),
                 "Clock_Inhibit": ("Inhibit", "Bias", "Timing"),
-                "DC_Rails": ("Bypass", "Supplies", "PointOfLoad", "Phantom"),
+                "DC_Rails": ("Bypass", "Supplies", "PointOfLoad", "Phantom", "PortPower", "MicCutoff", "Cooling"),
             }.items()
             if key in keys
         )

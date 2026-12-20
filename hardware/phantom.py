@@ -24,26 +24,26 @@ def populate_phantom(b, ic, ti, facts, section, s):
         "https://www.analog.com/media/en/technical-documentation/data-sheets/lt3012.pdf",
         "Package_SO:TSSOP-16-1EP_4.4x5mm_P0.65mm", Package="FE-16"),
         "GND NC OUT OUT ADJ GND NC GND GND NC SHDN NC IN IN NC GND EP",
-        "CHASSIS - P48 P48 PH_FB CHASSIS - CHASSIS CHASSIS - PH_RAW - PH_RAW PH_RAW - CHASSIS CHASSIS")
+        "CHASSIS - PH_REG PH_REG PH_FB CHASSIS - CHASSIS CHASSIS - PH_RAW - PH_RAW PH_RAW - CHASSIS CHASSIS")
     note("U81", "45.88 V target. Verify dropout, faults and peaks below 50 V before release.")
-    for rail in ("PH_RAW","P48"):
+    for rail in ("PH_RAW","PH_REG"):
         custom("CP","10u",rail,"CHASSIS","U81",facts(
             "Panasonic","EEU-FC2A100","https://industrial.panasonic.com/ww/products/pt/aluminum-cap-lead/series/119477",
             "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm", Tolerance="20%", Voltage="100V",
             Dielectric="Aluminium electrolytic"))
-    for value, start, end in (("36K","P48","PH_FB"),("1K","PH_FB","CHASSIS")):
+    for value, start, end in (("36K","PH_REG","PH_FB"),("1K","PH_FB","CHASSIS")):
         custom("R",value,start,end,"U81",facts(
             "Yageo","RT0805BRD07"+value+"L","https://www.yageogroup.com/content/datasheet/yu/RT.pdf",
             "Resistor_SMD:R_0805_2012Metric",Tolerance="0.1%", Power="0.125W",Voltage="150V"))
     ic("U82","Requests / I2C 20h",ti("TCA9535PWR","tca9535","Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm"),
        "INT_N A1 A2 P00 P01 P02 P03 P04 P05 P06 P07 GND P10 P11 P12 P13 P14 P15 P16 P17 A0 SCL SDA VCC",
        ["-", "GND", "GND"] + [f"P48_REQ{i:02}" for i in range(1,9)] + ["GND"] +
-       [f"P48_REQ{i:02}" for i in range(9,13)] + [f"PH_SP{i}" for i in range(4)] +
+       [f"P48_REQ{i:02}" for i in range(9,13)] + ["AC_SENSE","PH_SP1","PH_SP2","PH_SP3"] +
        ["GND","PD_SCL","PD_SDA","3V3"])
     s.c("100n","3V3",owner="U82")
     for i in range(4):
-        s.r("10K",f"PH_SP{i}","GND","U82")
-    note("U82","Clear both output latches before enabling ports. Re-arm only for a confirmed mic.")
+        s.r("10K",f"PH_SP{i}" if i else "AC_SENSE","GND","U82")
+    note("U82","P14 input only. Clear requests before enabling ports. Re-arm only for a confirmed mic.")
 
     feed = facts("Yageo","MFP50SBBE52-6K81","https://www.digikey.com/en/products/detail/yageo/MFP50SBBE52-6K81/9127652",
                  "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",

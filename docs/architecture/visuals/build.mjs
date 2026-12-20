@@ -269,9 +269,12 @@ const rearX = Object.fromEntries(rearFeatures.map((p) => [p.name, mm(p.x)])),
 const rear =
   casework(W, H) +
   overlay('rear') +
+  rect(mm(157),mm(2.9),mm(66),mm(39.1),'#344758',3) +
   rearFeatures
     .map(({ shape, x, y, name }) => use(shape, mm(x), mm(y), 1, 'data-port="' + name + '"'))
-    .join('');
+    .join('') +
+  rect(mm(185),mm(42),mm(18.5),mm(32),'#344758',3);
+// Same operator-facing hardware in the two mechanically exclusive states.
 const wall =
   rect(0, 0, D, H, paint('panel')) +
   rect(0, 0, D, mm(outerRadius), paint('edge')) +
@@ -299,9 +302,43 @@ const core =
     def('combo', combo) +
     def('xlr', xlr) +
     def('front', front),
-  backs = common + def('link', link) + def('ac', ac) + def('iec', iec) + def('rear', rear),
+  backs = common + def('setup', '<circle r="'+mm(1.5)+'" fill="#060c10"/><circle r="'+mm(1.1)+'" fill="#cbd6da"/>') + def('link', link) + def('ac', ac) + def('iec', iec) + def('rear', rear),
   sides = core + def('wall', wall);
 const all = faces + backs.slice(common.length) + sides.slice(core.length);
+
+// A functional boundary drawing. No conductor routing, contact assignments or mains diagram.
+{
+  const block = (x,y,w,title,sub) =>
+    rect(x,y,w,87,'#ffffff',10,'stroke="#b9d3dd" stroke-width="2"') +
+    ink(x+20,y+35,title,24) + note(x+20,y+65,sub,19);
+  const cards = (rack,x) =>
+    rect(x,142,660,252,dark,15) +
+    ink(x+30,189,rack?'02    Rack dock':'01    Desk cord',27,rack?gold:cyan) +
+    ink(x+30,239,rack?'Dock occupies C14':'C13 fits the switched C14',23,white) +
+    ink(x+30,281,rack?'Local off can leave OUT live.':'The rack dock is removed.',19,'#bfced9',400) +
+    ink(x+30,319,rack?'One feed for a qualified chain.':'USB can still carry audio.',19,'#bfced9',400) +
+    g(x+497,322,use('iec'),.96) +
+    (rack ? rect(x+398,155,253,150,'#344758',4)+g(x+525,230,use('ac'),.94)+
+      rect(x+505,301,72,78,'#344758',4)+
+      label(x+467,246,'IN',18,white)+label(x+574,246,'OUT',18,gold)
+     : label(x+498,230,'DOCK REMOVED',16,'#a7c5d1'));
+  draw(31,'power-map','BETTY   /   One switched inlet, two ways to use it',1500,945,
+    'The desk cord and dock cannot occupy the same C14. The local rocker controls only the mixer. Isolated DC goes to MAIN. Cooling and USB limits are monitored on the DC side.',
+    cards(false,60)+cards(true,780)+
+    label(750,442,'BOTH MODES USE THE SAME LOCAL ROCKER',18,sea,'middle',700,2)+
+    block(60,481,300,'Switched C14','KEB2 4302.2002')+arrow(370,525,441,525)+
+    block(452,481,310,'RPS-65-24','65 W before derating')+arrow(775,525,942,525)+
+    label(855,506,'W09  ·  24 V',19,sea)+
+    block(957,481,483,'MAIN  /  J109','Isolated DC input and local converters')+
+    rule(612)+
+    ink(60,659,'LOW-VOLTAGE SUPERVISION',19,sea)+
+    block(60,689,390,'J110  /  Fan','W11   ·   5 V, PWM and tachometer')+
+    block(480,689,390,'J111  /  Supply air','W12   ·   10 kΩ temperature probe')+
+    block(900,689,540,'STM32  /  Load limits','Faults block requests. No mains switching.')+
+    rect(60,819,1380,82,'#ffecd2',12)+
+    ink(88,868,'Unpowered study. The dock, protective measures and chain rating still require independent review.',23,'#78431a'),
+    backs);
+}
 const caption = (y, a, b) => ink(62, y, a, 27) + note(62, y + 43, b);
 draw(
   2,
@@ -319,7 +356,7 @@ draw(
     note(
       62,
       743,
-      'NETWORK carries system audio and control. USB-C serves local audio and service. Wi-Fi carries control only.',
+      'Use a tablet for control. NETWORK carries system audio. USB-C targets local audio and wired management.',
     ),
   faces,
 );
@@ -329,17 +366,17 @@ draw(
   'Betty   /   Expansion and AC power',
   1500,
   816,
-  'Two LINK sockets, an IEC inlet with a rocker and a TRUE1 TOP inlet and outlet. Front handles project beyond both sides of the body.',
+  'Recessed Wi-Fi setup, two LINK sockets, an IEC inlet with a rocker and a TRUE1 TOP inlet and outlet. Front handles project beyond both sides of the body.',
   g(155, 159, use('brackets') + use('rear'), 1.25) +
     caption(
       647,
       'LINK B → LINK A    /    Connect each mixer to the next',
-      'IEC for standalone use. TRUE1 IN and OUT for racks. One source only. Keep the prototype unpowered.',
+      'Rack dock shown. Remove it for a standard IEC desk cord. Keep the prototype unpowered.',
     ) +
     note(
       62,
       743,
-      'NETWORK, USB-C and the Wi-Fi antenna are on the front. Allow clearance for the rear plugs and leads.',
+      'The dock moves the rack connectors 53 mm rearward. Allow more space for plugs and cable bends.',
     ),
   backs,
 );
@@ -765,7 +802,7 @@ draw(
 );
 // Operating modes, with the same front panel and label artwork as the fit study.
 const lanes = [
-  ['USB-C', 'One box', 'Recording, playback and service', 'USB 2.0 High-Speed  ·  UAC2 target', '#225eab'],
+  ['USB-C', 'One box', 'Local audio + wired management', 'USB 2.0 High-Speed  ·  UAC2 target', '#225eab'],
   [
     'NETWORK',
     'Whole group',
@@ -774,7 +811,7 @@ const lanes = [
     sea,
   ],
   ['LINK A / B', 'Next box', 'Synchronous audio in both directions', 'Rear connectors  ·  B to A', '#93511e'],
-  ['WI-FI', 'Remote control', 'Mixer settings and meters in a browser', 'No audio stream', '#6945a2'],
+  ['WI-FI', 'Remote control', 'Tablet, phone or computer control', 'No audio stream', '#6945a2'],
 ];
 draw(
   18,
@@ -786,7 +823,7 @@ draw(
   g(118, 205, use('grips') + use('front'), 0.83) +
     g(1090, 163, tablet, 0.83) +
     g(1008, 336, wifi, 1.16) +
-    label(1266, 498, 'Browser control', 24, dark) +
+    label(1266, 498, 'App or browser', 24, dark) +
     lanes
       .map(([port, scope, action, protocol, color], i) =>
         g(
@@ -908,7 +945,7 @@ draw(
   g(76, 239, laptop, 0.66) +
     ink(78, 554, 'Computer', 27) +
     note(78, 596, 'BETTY Virtual Soundcard', 22) +
-    note(78, 632, 'Browser and discovery', 22) +
+    note(78, 632, 'Apps and browser', 22) +
     arrow(440, 375, 611, 375, sea, true, 5) +
     label(525, 342, '1 Gb/s', 21, sea) +
     g(
@@ -941,7 +978,7 @@ draw(
         note(28, 186, 'Configuration and updates', 21),
     ) +
     rule(744, 1610) +
-    ink(69, 813, 'Wi-Fi reaches management only. USB-C reaches local channels only.', 26, sea) +
+    ink(69, 813, 'Wi-Fi carries control. USB-C carries local audio and wired control.', 26, sea) +
     note(
       69,
       874,
@@ -992,7 +1029,7 @@ fullSize(
   paperSide(95, 'LEFT', true) +
     paperSide(448, 'RIGHT', false) +
     ink(722, 147, 'FRONT', 20, sea) +
-    note(722, 197, 'USB-C  /  Local audio and service', 17) +
+    note(722, 197, 'USB-C  /  Local audio and control', 17) +
     note(722, 239, 'NETWORK  /  Audio and control', 17) +
     note(722, 281, 'Wi-Fi  /  Control only', 17) +
     note(722, 323, 'PHONES  /  Main L and R', 17) +
@@ -1040,7 +1077,8 @@ assert.equal((front.match(/href="#combo"/g) || []).length, 12);
 assert.equal((front.match(/href="#xlr"/g) || []).length, 2);
 assert.equal((front.match(/class="status-led"/g) || []).length, 0);
 assert.equal((front.match(/data-front=/g) || []).length, 5);
-assert.equal((rear.match(/data-port=/g) || []).length, 4);
+assert.equal((rear.match(/data-port=/g) || []).length, 5);
+assert.ok(rear.includes('data-port="WIFI SETUP"') && rear.includes('href="#setup"'));
 assert.ok(rear.includes('href="#iec"'));
 for (const id of ['usb', 'antenna']) {
   assert.ok(front.includes('href="#' + id + '"') && !rear.includes('href="#' + id + '"'));

@@ -6,8 +6,11 @@ import hashlib
 
 
 BASE = Path(__file__).resolve().parent
-PAGES = {"Control_1":"U2", "Control_2":"U5", "Inhibit_1":"U70", "Headphones_2":"U242"}
-PAGES["Phantom"] = "U81"
+PAGES = {"Control_4":"U3", "Control_1":"U2", "Control_2":"U5", "Inhibit_1":"U70", "Headphones_2":"U242"}
+PAGES["Cooling_Detail"]="U90"
+PAGES.update({"AuxRowL":"U83", "AuxRowR":"U84"})
+PAGES.update({f"Aux{i:02}":f"U{300+10*i}" for i in range(1,13)})
+PAGES.update({"Phantom":"U81","PortPower_Detail":"U86","MicCutoff_Detail":"U87","Updates_Detail":"U88"})
 PAGES.update({f"Feed{i:02}":f"U{106+10*i}" for i in range(1,13)})
 
 
@@ -30,6 +33,10 @@ def organize(tree):
             for key in ("power_nets","ground_nets","signal_nets"):
                 target[key] = sorted(set(target[key]) | set(other[key]))
         for net,ends in list(tree["links"].items()):
+            if net=="WIFI_SETUP_N" and owner=="U2":
+                assert set(ends)=={"SW1","U2"}
+                del tree["links"][net]
+                continue
             for member in members:
                 if member in ends:
                     role = ends.pop(member)
@@ -135,7 +142,7 @@ class Circuit:
             for n,(_,_,_,_,shapes,_) in enumerate(units,1):
                 self.project.unit(ident,ref,n,"".join(shapes))
             for n,(x,y,half,height,_,pads) in enumerate(units,1):
-                self.b.stamp(ref,ident,x,y,pads,unit=n,fy=-10 if ref=="U243" and n<3 else -5)
+                self.b.stamp(ref,ident,x,y,pads,unit=n,fy=-10 if (ref=="U243" and n<3) or (ref.startswith("U") and int(ref[1:])>=300 and n>1) or (ref.startswith("K") and n<3) else -5)
                 self.b.limit(x-half,y,2*half,height)
         return functional.finish(self.model,self.work,self.b,self.missing)
 
@@ -167,7 +174,7 @@ def supervisor(c):
     io(0,94,-1,"USB and SAI","USB_DP USB_DM MCU_USB_BCLK MCU_USB_FS MCU_USB_REC0 MCU_USB_REC1 MCU_USB_PLAY0 MCU_USB_PLAY1")
     io(112,10,1,"Supervisor","MCU_SUP_SCK MCU_SUP_MOSI MCU_SUP_MISO MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_CTRL_READY MCU_HOST_ALIVE MCU_WDI")
     io(112,56,1,"SDIO and RF","SD_CK SD_CMD SD_D0 SD_D1 SD_D2 SD_D3 RADIO_EN")
-    io(112,98,1,"USB PD and debug","PD_SCL PD_SDA LEVEL_ADC SWCLK SWDIO MCU_NRST")
+    io(112,98,1,"USB PD, debug and cooling","PD_SCL PD_SDA LEVEL_ADC SWCLK SWDIO MCU_NRST FAN_PWM_N FAN_TACH BAY_NTC")
     edge = c.unit("U2",26,10,7,124,"Core and peripheral supplies")
     for i,balls in enumerate([names["VDD"][:5], names["VDD"][5:],names["VDDLDO"],
                               names["VDDXSPI1"]+names["VDDXSPI2"],
@@ -199,9 +206,31 @@ def supervisor(c):
     for side,group in [(-1,grounded[:20]),(1,grounded[20:])]:
         start,net=edge(group,side,187)
         c.rail(start,187,net,side)
+    io(0,265,-1,"Update storage","STORE_CS_N STORE_CLK STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3")
+    io(112,265,1,"FPGA maintenance","LOAD_TCK LOAD_TMS LOAD_TDI LOAD_TDO LOAD_OE_N")
+    # Use Studio's normally-open button primitives on the same sheet as U2.
+    from studio.folio import line, pin, pt
+    edge=c.unit("U2",30,265,7,19,"Rear Wi-Fi setup")
+    x,n=edge("R13",1,278)
+    assert n=="WIFI_SETUP_N"
+    c.b.wire(x,278,52,278)
+    c.b.label(x+1,278,n,1)
+    c.dot(52,278)
+    c.vertical("R572",n,52,278,-1)
+    c.b.wire(52,278,71,278)
+    art=[line((-3,-1.3),(3,-1.3)),line((-1,-3),(1,-3)),line((0,-3),(0,-1.3))]
+    for i,sign in enumerate((-1,1),1):
+        art.append(f"(circle(center {pt(sign*3,0)})(radius 0.44)(stroke(width 0.254)(type default))(fill(type none)))")
+        art.append(pin(str(i),"A" if i==1 else "B",sign*5,0,180 if sign>0 else 0,2))
+    ident="Studio:SW1_PushNO"
+    c.project.unit(ident,"SW1",1,"".join(art),True)
+    c.b.stamp("SW1",ident,76,278,["1","2"],fy=-8)
+    c.b.limit(71,275,10,6)
+    c.rail(81,278,"GND",1)
+    c.b.note(24,288,"Release after 5 s for hotspot or 15 s for network defaults only.")
     unused = sorted(nets[None],key=natural)
-    assert len(unused)==109
-    for i,balls in enumerate([unused[:55],unused[55:]]):
+    assert len(unused)==94
+    for i,balls in enumerate([unused[:49],unused[49:]]):
         edge=c.unit("U2",i*110,184,14,63,"Unused / "+balls[0]+" to "+balls[-1])
         for j,n in enumerate(balls):
             edge(n,-1 if j<28 else 1,187+(j%28)*2+(j%28)//6)
@@ -249,13 +278,19 @@ def policy(c):
             b.note(-56,row,"Cable VBUS / input")
     for pins_,row in [("20 21 22",106),("34 35",117),("15 30 40",124)]:
         x,net=e(pins_,-1,row)
-        c.port(x,row,net,-1,15)
-    for pins_,row,ref in [("1",51,"C586"),("4",68,"C587"),("32 33",85,"C588"),
-                          ("2",102,"R285"),("3",119,"R286")]:
+        if pins_.startswith("15"):
+            c.port(x,row,net,-1,15)
+        else:
+            c.rail(x,row,net,-1)
+    for pins_,row,ref in [("1",51,"C586"),("4",68,"C587"),("32 33",81,"C588"),
+                          ("2",104,"R285"),("3",122,"R286")]:
         x,net=e(pins_,1,row)
-        b.wire(x,row,31,row)
-        b.label(x+2,row,net,1)
-        c.vertical(ref,net,31,row)
+        if pins_ in ("1","32 33"):
+            c.decouple(x,row,net,1,[ref])
+        else:
+            b.wire(x,row,31,row)
+            b.label(x+2,row,net,1)
+            c.vertical(ref,net,31,row)
     for n,y,ref in [(9,28,"R258"),(8,46,"R257")]:
         x,net=e(n,1,y)
         t=27
@@ -266,14 +301,29 @@ def policy(c):
     # A separate small unit keeps grounded GPIOs and the IRQ_C strap
     # explicit, without a wall of ground wires through the control pins.
     e2=c.unit("U5",-55,104,9,29,"Straps and returns")
-    for side,numbers in [(-1,"5 6 7 10 13 16 17 19"),(1,"11 12 14 26 27 31 36 37 39")]:
+    for side,numbers in [(-1,"5 6 7 10 13 19"),(1,"11 12 14 26 27 31 36 37 39")]:
         x,net=e2(numbers,side,107)
         c.rail(x,107,net,side)
     x,net=e2(18,-1,131)
     c.port(x,131,net,-1,11)
     c.vertical("R256",net,x-11,131,-1,side=-1)
-    b.note(-57,141,"PPHV and PP5V are local only.")
-    b.note(-57,145,"Verify GPIO ties before release.")
+    b.note(-57,141,"SafeMode / boot from U85")
+    b.note(-57,145,"D14 and U86 on assembly hold")
+    mem=c.unit("U85",76,61,8,62,"Boot / 0x50")
+    for a,d,y,t,r in [(17,6,98,45,"R561"),(16,5,117,55,"R560")]:
+        x,n=e(a,1,y)
+        u,v=mem(d,-1,y)
+        assert n==v
+        c.wire((x,y),(t,y),(u,y))
+        c.dot(t,y)
+        b.label(x+1,y,n,1)
+        c.vertical(r,n,t,y,-1)
+    x,n=mem("8 7",-1,66)
+    c.decouple(x,66,n,-1,["C683"])
+    x,n=mem("1 2 3 4",1,100)
+    c.rail(x,100,n,1)
+    b.note(45,134,"I2Cc only. Program before assembly.")
+    b.note(45,138,"Write protect high. Dedicated EEPROM.")
 
 
 def interlock(c):
@@ -460,23 +510,35 @@ def phones(c):
     b.note(36,73,"Verify mute timing with U242.")
 
 
-def radio_frames(record,reviewed):
-    """Measure the designer's three rectangles. U3 spans the two radio units."""
-    from studio import native
-    from operator import itemgetter
-    frames={}
-    for rect in native.children(reviewed,"rectangle"):
-        x,y=native.get(rect,"start")[1:]
-        u,v=native.get(rect,"end")[1:]
-        frames[(x,y)]=(x,y,u,v)
-    bt,enable,interface=sorted(frames.values(),key=itemgetter(1))
-    assert enable[3] < interface[1] and enable[2] < bt[0]
-    result={}
-    for name,boxes in (("U3",[bt,interface]), ("Group_C384",[enable])):
-        x,y=min(t[0] for t in boxes),min(t[1] for t in boxes)
-        result[name]=[x,y,round(max(t[2] for t in boxes)-x,4),round(max(t[3] for t in boxes)-y,4)]
-        record["positions"][name]=[x,y]
-    return result
+def radio(c):
+    """MINI variant. Keep the SDIO, enable and unused contacts together."""
+    e = c.unit("U3", 0, 4, 9, 112, "Wi-Fi 6 / SDMMC1")
+    x,n=e(3,-1,9)
+    c.decouple(x,9,n,-1,["C385","C386"],13)
+    for j,(p,r) in enumerate(((21,0),(22,259),(20,260),(19,261),(24,262),(23,263))):
+        y=26+16*j
+        x,n=e(p,-1,y)
+        c.port(x,y,n,-1,30)
+        if r:
+            c.dot(x-9,y)
+            c.vertical("R"+str(r),n,x-9,y,d=-1)
+    idle = [p for p in range(1,66) if not c.pins["U3"][str(p)][1]]
+    for j,p in enumerate(idle[:20]):
+        e(p,1,10+4*j)
+    e=c.unit("U3",73,4,9,112,"Radio enable / ground")
+    x,n=e(45,1,20)
+    c.port(x,20,n,1,33)
+    for j,(r,d) in enumerate((("R264",-1),("C384",1))):
+        c.dot(x+10+j*10,20)
+        c.vertical(r,n,x+10+j*10,20,d=d)
+    for j,p in enumerate(idle[20:]):
+        e(p,1,38+4*j)
+    ground=[p for p in range(1,66) if c.pins["U3"][str(p)][1]=="GND"]
+    x,n=e(ground,-1,10)
+    c.rail(x,10,n,-1)
+    c.b.note(-41,122,"W10 / one external antenna on ANT1. Keep ANT2 (49) open.")
+    c.b.note(-41,126,"Pin 3 bypass at U3. Short return to exposed pad 61.")
+    c.b.note(-41,130,"PG6 controls only this radio. Check boot straps and SDIO pull-ups.")
 
 
 def install():
@@ -497,7 +559,7 @@ def install():
     project.connect_ports = reviewed_ports
     def recognize(model):
         devs=model.get("devices",[])
-        if devs and devs[0]["reference"] in DRAW and len(devs[0]["pins"])>12:
+        if devs and devs[0]["reference"] in DRAW and (len(devs[0]["pins"])>12 or devs[0]["reference"] in ("U86","U88","U90")):
             return "betty-detail"
         return stock(model)
     def draw(model,work,found):
@@ -509,36 +571,13 @@ def install():
     def version(dev):
         base=signature(dev)
         if dev["reference"] in DRAW:
-            return (base or "")+hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+            source = (BASE/"aux_view.py") if DRAW[dev["reference"]] in (headphone,row_controller) else Path(__file__)
+            contents = source.read_bytes()
+            if dev["reference"] == "U90":
+                contents += (BASE/"cooling.py").read_bytes()
+            return (base or "")+hashlib.sha256(contents).hexdigest()
         return base
     paired.recognize, paired.render, connectors.signature = recognize,draw,version
-    # Keep the designer's native radio-page edits. Studio exports and audits
-    # the actual revised hierarchy and checks the XML against the source.
-    assemble=project.assemble
-    def assemble_review(spec,pages,blocks,out):
-        result=assemble(spec,pages,blocks,out)
-        if spec["name"]=="BETTY-MAIN":
-            from studio import native
-            sheet=out/"Control_4.kicad_sch"
-            saved=BASE/"source/radio/Control_4.kicad_sch"
-            generated,reviewed=native.read(sheet),native.read(saved)
-            assert native.get(generated,"uuid")[1]==native.get(reviewed,"uuid")[1]
-            # The KiCad editor rewrites default attributes in cached library
-            # symbols. Keep the reviewed geometry and reuse Studio's canonical
-            # definitions to prevent different versions of the same library.
-            lib=native.get(reviewed,"lib_symbols")
-            catalog={s[1]:s for s in native.children(native.get(generated,"lib_symbols"),"symbol")}
-            for row in native.children(lib,"symbol"):
-                if row[1].startswith("DroneLink_Discrete:"):
-                    row[:]=catalog[row[1]]
-            record,=[r for r in result[2] if r["id"]=="Control_4"]
-            record["paper"]=native.get(reviewed,"paper")[1]
-            record["portrait"]=True
-            for name,rect in radio_frames(record,reviewed).items():
-                blocks[name].report["frameRect"]=rect
-            native.write(sheet,reviewed)
-        return result
-    project.assemble=assemble_review
 
 
 def mic_feed(c):
@@ -631,7 +670,7 @@ def mic_supply(c):
     c.dot(68,28)
     c.vertical("R291",fb,68,28)
     c.dot(85,14)
-    c.vertical("C595","P48",85,14)
+    c.vertical("C595","PH_REG",85,14)
     x,n = reg("1 6 8 9 16 17",1,31)
     c.rail(x,31,n,1)
     b.note(-52,55,"Isolated secondary. P48 returns through XLR 1 to CHASSIS.")
@@ -660,8 +699,113 @@ def mic_supply(c):
     b.note(-48,100,"enabling outputs.")
     b.note(-48,110,"P00-P07 / FLEX 01-08")
     b.note(-48,114,"P10-P13 / FLEX 09-12")
-    b.note(-48,118,"P14-P17 / spare")
+    b.note(-48,118,"P14 input / P15-P17 spare")
+    c.dot(-14,124)
+    c.vertical("R562","AC_SENSE",-14,124,-1)
 
 
-DRAW={"U2":supervisor,"U5":policy,"U70":interlock,"U242":phones,"U81":mic_supply}
+
+def dc_entry(c):
+    b=c.b
+    # Only W09 can feed PP5V. The sink side cannot feed the source converter.
+    for ref,y in [("D13",0),("D14",42)]:
+        edge=c.unit(ref,0,y,6,10,"W09 / priority" if y==0 else "Sink / HOLD")
+        x,n=edge(2,-1,y+5)
+        if ref=="D14":
+            c.decouple(x,y+5,n,-1,["C689","C690"],pitch=25)
+        else:
+            c.rail(x,y+5,n,-1)
+        x,n=edge(1,1,y+5)
+        c.wire((x,y+5),(30,y+5))
+    c.wire((30,47),(30,5),(30,-4))
+    c.dot(30,5)
+    b.power(30,-4,"24V_IN")
+    b.note(39,5,"DC bus to U60, U61 and U80")
+    b.note(39,11,"Check diode loss at the 18 V limit.")
+    b.note(39,32,"D14 remains open during review.")
+    b.note(39,38,"Allow only a qualified 20 V contract.")
+    b.note(39,44,"No fallback to USB while linked.")
+    reg=c.unit("U86",0,88,8,28,"W09 to PP5V / HOLD")
+    x,n=reg(2,-1,93)
+    c.decouple(x,93,n,-1,["C684"])
+    reg(1,-1,110)
+    reg(5,1,110)
+    x,n=reg(4,1,93)
+    c.decouple(x,93,n,1,["C685","C686","C687","C688"],pitch=14)
+    x,n=reg(3,-1,114)
+    c.rail(x,114,n,-1)
+    b.note(-42,131,"Do not fit U86. Verify 5 V trim and PP5V effective capacitance.")
+    b.note(-42,136,"W08 cannot carry 3 A. Review inrush, cable drop and thermal budget.")
+
+
+def mic_cutoff(c):
+    b=c.b
+    e=c.unit("U87",0,5,11,72,"Phantom / bus cut-off")
+    x,n=e("1 2",-1,11)
+    c.rail(x,11,n,-1)
+    for num,y,top,bot in [(5,32,"R563","R564"),(7,63,"R565","R566")]:
+        x,n=e(num,-1,y)
+        b.wire(x,y,-36,y)
+        b.label(x-1,y,n,-1)
+        c.dot(-36,y)
+        c.vertical(top,n,-36,y,-1,side=-1)
+        c.vertical(bot,n,-36,y)
+    x,n=e("15 16",1,11)
+    c.decouple(x,11,n,1,["C692"])
+    for num,y,ref in [(11,31,"R567"),(12,50,"C691")]:
+        x,n=e(num,1,y)
+        b.wire(x,y,35,y)
+        b.label(x+1,y,n,1)
+        c.vertical(ref,n,35,y)
+    for j,p in enumerate((4,6,10,13,14)):
+        e(p,1,60+3*j)
+    x,n=e("3 8 17",-1,68)
+    c.rail(x,68,n,-1)
+    x,n=e(9,1,76)
+    c.rail(x,76,n,1)
+    b.note(-44,89,"U81 feeds PH_REG. U87 feeds all twelve isolated relays.")
+    b.note(-44,94,"Separate RTN and CHASSIS. Leave MODE open for latch-off.")
+    b.note(-44,99,"47.84 V nominal trip. Measure fault overshoot before release.")
+
+
+def maintenance(c):
+    b=c.b
+    flash=c.unit("U88",0,4,8,85,"XSPI2 / 64 MiB")
+    x,n=flash(8,1,10)
+    c.decouple(x,10,n,1,["C693","C694"],12)
+    for num,y,pull in [(1,19,"R568"),(6,25,None),(5,31,None),(2,37,None),
+                       (3,57,"R569"),(7,77,"R570")]:
+        x,n=flash(num,-1,y)
+        c.port(x,y,n,-1,27)
+        if pull:
+            c.dot(x-10,y)
+            c.vertical(pull,n,x-10,y,-1)
+    x,n=flash("4 9",1,79)
+    c.rail(x,79,n,1)
+    b.note(17,37,"Two complete package banks.")
+    b.note(17,42,"Keep metadata copies separate.")
+    b.note(17,47,"Use four-byte addresses.")
+    b.note(17,52,"Never erase the running image.")
+    buf=c.unit("U89",0,115,11,84,"3.3 V to 1.8 V / FPGA TAP")
+    for num,side,cap in [(16,-1,"C695"),(15,1,"C696")]:
+        x,n=buf(num,side,120)
+        c.decouple(x,120,n,side,[cap],12)
+    for j in range(4):
+        y=140+j*4
+        for num,side in [(3+j,-1),(14-j,1)]:
+            x,n=buf(num,side,y)
+            c.port(x,y,n,side,23)
+    x,n=buf(9,-1,172)
+    c.port(x,172,n,-1,27)
+    c.dot(x-10,172)
+    c.vertical("R571",n,x-10,172,-1)
+    for group,side,y in [("1 2 7",1,165),("8 10",1,185)]:
+        x,n=buf(group,side,y)
+        c.rail(x,y,n,side)
+    b.note(-41,211,"Disable before reset. J201 and U89 must never drive together.")
+    b.note(-41,216,"U4 starts the factory image. U2 loads a verified volatile image.")
+from aux_view import headphone, row_controller
+from cooling import draw as exhaust
+DRAW={"U90":exhaust,"U3":radio,"U88":maintenance,"U86":dc_entry,"U87":mic_cutoff,"U83":row_controller,"U84":row_controller,"U2":supervisor,"U5":policy,"U70":interlock,"U242":phones,"U81":mic_supply}
+DRAW.update({f"U{300+i*10}":headphone for i in range(1,13)})
 DRAW.update({f"U{106+10*i}":mic_feed for i in range(1,13)})

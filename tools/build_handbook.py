@@ -39,7 +39,7 @@ def tracked():
         and (
             p in {"README.md", "PROJECT.md", "LICENSE", "third_party/README.md"}
             or p in {
-                "DOCUMENTATION-FR-EN.pdf",
+                "DOCUMENTATION-FR-EN-WIFI.pdf",
                 "hardware/README.md",
                 "hardware/PCB.md",
                 "hardware/studio/3dmodels/README.md",
@@ -55,6 +55,7 @@ def tracked():
                     "docs/",
                     "mechanical/",
                     "electronics/",
+                    "firmware/",
                     "fpga/",
                     "control-ui/",
                     "LICENSES/",
@@ -130,6 +131,8 @@ def link(origin, href, pages, image=False):
     anchor = ("#" + url.fragment) if url.fragment else ""
     if path == BOOK.name:
         return anchor or "#/"
+    if not image and path == "control-ui/index.html" and url.query == "demo=tablet":
+        return path + "?" + url.query + anchor
     if not image and path in pages:
         return "#/" + path + anchor
     return path + anchor
@@ -284,6 +287,12 @@ def build(refresh=False):
         "mechanical/front-view.png",
         "mechanical/rear-view.png",
         "mechanical/top-view.png",
+        "mechanical/bay-view.png",
+        "mechanical/supply-view.png",
+        "control-ui/assets/previews/tablet-guide.png",
+        "control-ui/assets/previews/tablet-find.png",
+        "control-ui/assets/previews/tablet-mix.png",
+        "control-ui/assets/previews/tablet-monitor.png",
     ]:
         raw = (ROOT / filename).read_bytes()
         if filename.endswith(".svg"):

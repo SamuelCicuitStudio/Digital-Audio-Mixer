@@ -4,7 +4,11 @@
 
 **19 December 2026 · C1 engineering review**
 
-The [enclosure and interior](../../mechanical/board-fit.html#angle) share the same six boards. The [MAIN design](../architecture/BOARD-HANDOFF.md) adds [8 MiB of HyperRAM](../../fpga/docs/MEMORY-ARCHITECTURE.md#c1-external-memory-on-main). The controller, PCB routing and timing checks remain open. The [power study](../architecture/power-modes.html) explains the intended modes. C1 lacks both USB power paths. Keep the hardware unpowered.
+[Tablet and computer control](../decisions/ADR-005.md#tablet-and-computer-control) includes an offline browser and planned installed apps for Android, iPhone, iPad, Windows and macOS. The demo covers finding a mixer, choosing it by ID and adjusting an AUX. MAIN has a recessed network recovery switch. The 56-signal CubeMX map matches the schematic. Two CMake targets build independently. Live USB networking alongside UAC2, app packages, pairing and radio recovery are pending.
+
+![Tablet discovery and AUX screen](../../control-ui/assets/previews/tablet-guide.png)
+
+The [enclosure and interior](../../mechanical/board-fit.html#angle) share the same six boards. The [MAIN design](../architecture/BOARD-HANDOFF.md) adds [8 MiB of HyperRAM](../../fpga/docs/MEMORY-ARCHITECTURE.md#c1-external-memory-on-main). The controller, PCB routing and timing checks remain open. The [power study](../architecture/power-modes.html) explains the intended modes. The USB and 12 AUX circuits are proposals with release holds. See the [current feature matrix](../FEATURES.md), [wireless requirements](../decisions/ADR-005.md#wireless-operating-contract) and [three update paths](../architecture/OFFLINE-UPDATES.md). U3 targets a single ESP32-C5-MINI-1U-N4 with 4 MiB flash, Standalone, Join network, Hybrid and Wired only. The [console](../../control-ui/index.html) simulates these modes. There is no live Wi-Fi or update installer. Keep the hardware unpowered.
 
 **14 December 2026 · [S030T](SESSION-LOG.md#s030t) · FPGA validation and hardware decision**
 
@@ -29,7 +33,7 @@ The [FPGA interface map](../../fpga/board-ui/README.md) links all 36 internal po
 ## Confirmed scope
 
 - Each input has independent EQ and dynamics. Group edits belong to the controller. Each simulated strip has eight bell bands plus two cut filters.
-- Twelve FLEX sockets and fixed MAIN L/R on every unit. The PHONES output carries Main L/R and the band uses wired AUX sends. One Wi-Fi antenna serves remote control only.
+- Twelve FLEX sockets and fixed MAIN L/R on every unit. The PHONES output carries Main L/R and the band uses wired AUX sends. One Wi-Fi antenna serves control, metering and maintenance.
 - [USB-C](../decisions/ADR-004.md) uses USB 2.0 High-Speed for local audio and service. The proposed charging output remains. In a group with an active PC session, [only the box serving NETWORK offers local USB audio](../architecture/LINKED-MIXERS.md#when-both-cables-are-connected).
 - [NETWORK](../decisions/ADR-010.md) combines Gigabit computer audio, control, configuration and discovery. The planned BETTY Virtual Soundcard represents one to six units. The two rear LINK connectors carry intermodule sound and timing. Any unit can be master.
 - FPGA audio and platform-independent control. Design for 24-bit sound at 96 kHz and ≤250 µs on the local analog path. These performance targets have not been measured.

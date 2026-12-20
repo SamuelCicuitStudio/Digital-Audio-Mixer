@@ -1,0 +1,31 @@
+// SPDX-License-Identifier: MIT
+#ifndef BETTY_UPDATE_H
+#define BETTY_UPDATE_H
+#include <stdint.h>
+#include <stdbool.h>
+
+enum target { SUPERVISOR=1, FABRIC=2, RADIO=4, ALL_TARGETS=7 };
+enum transport { LOCAL_UPLOAD=1, USB_DRIVE=2, STATION_FETCH=3 };
+enum update_phase { IDLE_UPDATE, STAGING, VERIFY, REVIEW, TRIAL, RESTORE, COMMIT };
+struct release {
+    uint32_t version[3], size[3], board_id;
+    unsigned targets;
+};
+// Trusted installer observations, not fields supplied by a client.
+struct evidence {
+    bool admin, stable_ac, stopped, isolated, local_unit;
+    bool trusted_manifest, image_hashes, compatible_set, confirmed_by_operator;
+    bool rollback_ready, persisted_trial, trial_timed_out;
+    unsigned healthy;
+};
+struct update {
+    enum update_phase phase;
+    enum transport source;
+    struct release candidate;
+    uint32_t received[3];
+};
+bool begin_update(struct update *u, enum transport source, const struct release *r,
+                  const struct release *current, const struct evidence *e);
+bool accept_extent(struct update *u, unsigned index, uint32_t offset, uint32_t bytes);
+void advance_update(struct update *u, const struct evidence *e);
+#endif

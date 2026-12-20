@@ -1,0 +1,89 @@
+{
+  "scope": "Schematic grouping suggestions. Placement coordinates, copper and physical clearances remain open.",
+  "bypassReview": [],
+  "groups": [
+    {
+      "id": "16a36e86f6fe",
+      "name": "Purchased AC to DC module",
+      "blocks": [
+        "A1"
+      ],
+      "anchors": [
+        "A1"
+      ],
+      "references": [
+        "A1"
+      ],
+      "circuitSheets": [
+        "BETTY-RPS"
+      ],
+      "interfaces": {
+        "ENTRY_L": [
+          "J1"
+        ],
+        "ENTRY_N": [
+          "J1"
+        ]
+      },
+      "pcbNotes": [],
+      "pinNetworks": [],
+      "source": "schematic"
+    },
+    {
+      "id": "493d650d8d15",
+      "name": "CN1 mate / AC boundary",
+      "blocks": [
+        "J1"
+      ],
+      "anchors": [
+        "J1"
+      ],
+      "references": [
+        "J1"
+      ],
+      "circuitSheets": [
+        "BETTY-RPS"
+      ],
+      "interfaces": {
+        "ENTRY_L": [
+          "A1"
+        ],
+        "ENTRY_N": [
+          "A1"
+        ]
+      },
+      "pcbNotes": [],
+      "pinNetworks": [],
+      "source": "schematic"
+    },
+    {
+      "id": "454763061e4b",
+      "name": "W09 / CN2 mate",
+      "blocks": [
+        "J2"
+      ],
+      "anchors": [
+        "J2"
+      ],
+      "references": [
+        "J2"
+      ],
+      "circuitSheets": [
+        "BETTY-RPS"
+      ],
+      "interfaces": {},
+      "pcbNotes": [],
+      "pinNetworks": [],
+      "source": "schematic"
+    }
+  ],
+  "referenceGroup": {
+    "A1": "16a36e86f6fe",
+    "J1": "493d650d8d15",
+    "J2": "454763061e4b"
+  },
+  "moduleUnits": [],
+  "parallelInterfaces": [],
+  "matchingInventories": [],
+  "pageDecision": "One A4 sheet holds 3 parts. With an A4 limit, a 1.27 mm label is about 6.53 px at the smallest whole-page view on a 1920 x 1080 display. The requested sheet structure takes priority. The compact drawing passed layout and connectivity checks, so the search stopped early. The selected drawing has 0 label fallbacks, 0 print conflicts and 0 wire crossings."
+}

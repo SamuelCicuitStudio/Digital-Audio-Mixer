@@ -1,6 +1,8 @@
 # BETTY sound engineer edition
 
-[DOCUMENTATION-FR-EN.pdf](../../../DOCUMENTATION-FR-EN.pdf) is the only file a reviewer needs. French opens on page 1 and English on page 15. Each language link opens the equivalent topic. Both covers have a PRC model with four camera positions. The illustrations work without 3D support. Pages 14 and 28 have independent PDF checkboxes and multi-line text fields with no submit action.
+[DOCUMENTATION-FR-EN-WIFI.pdf](../../../DOCUMENTATION-FR-EN-WIFI.pdf) is the only file a reviewer needs. French opens on page 1 and English on page 16. Each language link opens the equivalent topic. Both covers have a PRC model with four camera positions. The illustrations work without 3D support. Pages 15 and 30 have independent PDF checkboxes and multi-line text fields with no submit action.
+
+The tablet walkthrough on pages 14 and 29 shows the offline app preview on an iPad-sized screen. Run `python -B control-ui/tests/tablet.py --preview` before rebuilding it. Verify Android tablet widths separately.
 
 ## Updating the guide
 

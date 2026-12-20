@@ -16,10 +16,10 @@ from playwright.sync_api import sync_playwright
 HERE = Path(__file__).resolve().parent
 BOOK = HERE.parent
 ROOT = model.ROOT
-FILE = ROOT / "DOCUMENTATION-FR-EN.pdf"
+FILE = ROOT / "DOCUMENTATION-FR-EN-WIFI.pdf"
 CHECKS = [
     "Flexible sockets",
-    "Browser mixing",
+    "Tablet mixing",
     "Monitor sends",
     "Scene recall",
     "Linked mixers",
@@ -31,11 +31,11 @@ def source(f):
     return f.read_text(encoding="utf8")
 
 
-SIZE = 14
+SIZE = 15
 LANGS = ("fr", "en")
 FR_CHECKS = [
     "Prises FLEX",
-    "Mixage par navigateur",
+    "Mixage sur tablette",
     "Retours de scène",
     "Rappel de scènes",
     "Boîtiers reliés",

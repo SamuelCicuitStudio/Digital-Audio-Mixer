@@ -9,9 +9,9 @@ original = tf.draw
 NAMES = {
     "Map_Audio_L": "Upper row / FLEX 01-06 and converter bank 0",
     "Map_Audio_R": "Lower row / FLEX 07-12, bank 1 and monitor",
-    "Map_Supervisor": "Supervisor / STM32, USB, level, radio and translators",
+    "Map_Supervisor": "Supervisor / STM32, updates, USB, level and radio",
     "Map_Fabric_IO": "Audio fabric / Artix-7, PHYs and programming",
-    "Map_DC_Rails": "DC conversion / supplies and power-good signals",
+    "Map_DC_Rails": "DC supplies / port power, phantom and rail checks",
     "Map_Clock_Inhibit": "Clock distribution / reset, watchdog and mute",
 }
 GUIDES = {
@@ -24,15 +24,71 @@ GUIDES = {
 }
 
 
-def choose(rows, arm, card, limit, margin, gap):
+def channel_index(doc, name, numbers, bottom, w, h):
+    """Read actual page numbers and the W01 / W02 connector orientations."""
+    first = 1 if name.endswith("_L") else 7
+    header = "J101" if first == 1 else "J102"
+    y = bottom + 10*G
+    if y + 58*G > h - BOTTOM:
+        raise ValueError("No space below the audio cards for the channel key")
+    x = round(.09*w/G)*G
+    tf.text(doc, "Channel index   /   match the two sheets across each bus", x, y, 2.5, True)
+    cols = (0, .085, .19, .30, .39, .48, .57, .66, .75)
+    labels = ("FLEX", "Pages", header+" XLR", "P48", "Gain", "ADC / DAC", "Slot", "Relay", "Phones")
+    for j in range(7):
+        n = first+j-1
+        if j:
+            a = 40-6*(j-1) if first==1 else 1+6*(j-1)
+            b = a-1 if first==1 else a+1
+            p = numbers[f"Flex{n:02}"]
+            q = numbers[f"Aux{n:02}"]
+            k = int(n>8)
+            cells = (f"{n:02}", f"{p} / {q}", f"{a}, {b}", f"U{107+10*n}", f"U{103+10*n}",
+                     f"U{30+k} / U{32+k}", str(n-8*k), f"K{n}", f"U{302+10*n}")
+        else:
+            cells = labels
+        for off, text in zip(cols, cells, strict=True):
+            tf.text(doc, text, x+round(off*w/G)*G, y+(7+6*j)*G, 1.85, not j)
+    tf.text(doc, "XLR pins listed as + then -.  Slot is the converter channel, counted from 1.",
+            x, y+51*G, 1.7)
+
+
+def channel_columns(rows):
+    """Keep the two halves of each channel opposite one another across a bus."""
+    by_name = {r["page"]["id"]:r for r in rows if r.get("page")}
+    numbers = sorted(key[4:] for key in by_name if key.startswith("Flex"))
+    if len(numbers) != 6:
+        raise ValueError("Audio map needs one complete six-channel row")
+    columns = [[], [], [], []]
+    for index, suffix in enumerate(numbers):
+        a, b = by_name.pop("Flex"+suffix), by_name.pop("Aux"+suffix)
+        shared = set(a["nets"]) & set(b["nets"])
+        for offset, row in enumerate((a, b)):
+            row["nets"].sort(key=lambda n: (n not in shared, tf.natural(n)))
+            row["lines"] = max(len(a["nets"]), len(b["nets"]))
+            columns[2*(index//3)+offset].append(row)
+    for name, row in by_name.items():
+        col = 0 if name.startswith("Front_") else 1 if name.startswith("Codec") else 3
+        columns[col].append(row)
+    columns[2].extend(r for r in rows if not r.get("page"))
+    assert sum(map(len,columns)) == len(rows)
+    return columns
+
+
+def choose(rows, arm, card, limit, margin, gap, audio=False):
     trials = []
-    for count in (1, 2):
-        banks = [[] for _ in range(2 * count)]
-        levels = [0] * len(banks)
-        for row in sorted(rows, key=lambda p:-len(p["nets"])):
-            col = min(range(len(banks)),key=lambda col:levels[col])
-            banks[col].append(row)
-            levels[col] += len(row["nets"])+margin+gap+2*len(row["guide"])
+    for count in ((2,) if audio else (1, 2)):
+        if audio:
+            banks = channel_columns(rows)
+            levels = [sum(row.get("lines",len(row["nets"]))+margin+gap for row in col)
+                      for col in banks]
+        else:
+            banks = [[] for _ in range(2 * count)]
+            levels = [0] * len(banks)
+            for row in sorted(rows, key=lambda p:-len(p["nets"])):
+                col = min(range(len(banks)),key=lambda col:levels[col])
+                banks[col].append(row)
+                levels[col] += len(row["nets"])+margin+gap+2*len(row["guide"])
         if not all(banks):
             continue
         for step in (3, 2):
@@ -73,7 +129,7 @@ def page(tree, group, ports, revision, limit, root=False):
         for row in rows:
             row["guide"] = []
     margin, gap = (5,4) if root else (6,4)
-    candidate = choose(rows,arm,card,limit,margin,gap)
+    candidate = choose(rows,arm,card,limit,margin,gap,name.startswith("Map_Audio_"))
     if not candidate:
         raise ValueError("No compact overview fits "+name)
     _, step, paper, portrait, columns, w, h = candidate
@@ -93,6 +149,7 @@ def page(tree, group, ports, revision, limit, root=False):
     doc.append(tf._label(caption,pt(mids[0],base),1,key))
     if len(mids)==2:
         tf._segment(doc,pt(mids[0],base),pt(mids[1],base),(*key,"link"))
+    low = 0
     for col, middle in enumerate(mids):
         bottom = base
         for side, stack in zip((-1,1),columns[col*2:col*2+2]):
@@ -102,12 +159,26 @@ def page(tree, group, ports, revision, limit, root=False):
             for i,row in enumerate(stack):
                 child = row.get("page")
                 signals = row["nets"]
-                rh = (len(signals)+margin+2*len(row["guide"]))*pitch
+                rh = (row.get("lines", len(signals))+margin+2*len(row["guide"]))*pitch
                 if child:
                     sid = child["id"]
                     body = tf.sheet_card(tree.project,sid,*pt(x,y,card,rh))
                     tf.add_card(doc,body,tree.project,numbers[sid],None if root else name)
                     heading = child.get("title",sid)
+                    if sid == "PortPower_Detail":
+                        heading = "W09 and DC conversion"
+                    elif sid == "Rails":
+                        heading = "Six local regulators"
+                    elif sid == "Phantom":
+                        heading = "P48 and cutoff"
+                    elif sid.startswith("Flex"):
+                        heading = "P48 / select / gain"
+                    elif sid.startswith("Aux"):
+                        heading = "ADC / DAC / phones"
+                    elif sid.startswith("Front_"):
+                        heading = "Jacks and AUX modes"
+                    elif sid.startswith("Codec"):
+                        heading = "Capture / playback"
                     if width(heading)*1.6 > card-5*G:
                         heading = heading.split(" / ")[0]
                     tf.text(doc,heading,x+2*G,y+2*G,1.4,True)
@@ -129,8 +200,11 @@ def page(tree, group, ports, revision, limit, root=False):
                     tf._entry(doc,(near,level),-side*G,-G,tag)
                     bottom = max(bottom,level-G)
                     entries += 1
+                low = max(low, y+rh)
                 y += rh+gap*pitch
         tf._segment(doc,pt(middle,base),pt(middle,bottom),(*key,col,"bus"))
+    if name.startswith("Map_Audio_"):
+        channel_index(doc, name, numbers, low, w, h)
     return doc, dict(id=name,title=title,paper=paper,portrait=portrait,overview=True,alternatives=1,
                      directLinks=[],labelLinks=[],buses=[dict(name=caption,label=caption,members=nets,
                      entries=entries,blocks=[p["id"] for p in group["children"]])])

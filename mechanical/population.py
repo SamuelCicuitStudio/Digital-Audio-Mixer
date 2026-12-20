@@ -16,8 +16,17 @@ METAL, BLACK, GOLD, TEAL = "#b9c7d2", "#202933", "#d9a754", "#207565"
 # RPS-65-24 outline rotated across the bay. Keep the rear for both entries.
 SUPPLY = (6, 82.2, 42, 92.8, 8.5, 32.5)
 TRAY = (5, 83.2, 40, 94, 6, 7.5)
-SELECTOR = (26, 69, 67, 92, 39, 62)  # protected source selector volume only
-ENTRY = (17.5, 78.5, 99, 135.25, 5, 75.7)
+# The external dock is removable. The rear panel under its upper half is solid.
+DOCK_NECK = (34.5, 53, 139.75, 180.75, 6, 38)
+DOCK_SEATS = ((23,58),(73,58))
+PSU_FEET = tuple((x, d) for x in (9.175, 79.025) for d in (45.175, 89.625))
+# Module STEP has 1.6 mm FR4. Allow 3 mm under the board per the drawing.
+PSU_TOP = SUPPLY[4] + 1.6
+VH_HEIGHT = 16.5
+# Connector outlines centred from the supplier 3D outline, including mated height.
+CN1 = (6.45, 14.45, 70.925, 82.925, PSU_TOP, PSU_TOP + VH_HEIGHT)
+CN2 = (74, 82.2, 58.775, 74.655, PSU_TOP, PSU_TOP + VH_HEIGHT)
+ENTRY = (31.5, 78.5, 99, 135.25, 5, 35)
 FAN_D, FAN_Y = 65, 55
 FAN_X = 7
 FAN_BOX = (6.1, 18.5, 45, 85, 35, 75)
@@ -95,11 +104,14 @@ def apertures(data):
             "WI-FI": (6.7, 0, 0),
             "USB-C": (10.2, 4.7, 1.4),
             "NETWORK": (22.2, 0, 0),
+            "WIFI SETUP": (3, 0, 0),
             "LINK A": (24, 0, 0),
             "LINK B": (24, 0, 0),
             "IEC IN": data["iecEntry"]["opening"],
             "AC IO": data["acEntry"]["opening"],
         }[name]
+        if name == "AC IO":
+            face = "dock"
         yield face, name, x, y, *spec
         if name == "AC IO":
             sx, sy, hole = data["acEntry"]["fixings"]
@@ -115,6 +127,8 @@ def apertures(data):
 def cut_panels(data, front, rear, z_front, z_rear):
     cutters = {"front": [], "rear": []}
     for face, _, x, y, w, h, r in apertures(data):
+        if face == "dock":
+            continue
         if face == "rear":
             x = data["body"]["width"] - x
         z = (z_front if face == "front" else z_rear) - 1
@@ -159,8 +173,27 @@ def read_step(filename):
     return cq.Compound.makeCompound(solids)
 
 
+def rack_dock(data):
+    """Unpowered packaging only. One rigid C13 interface, no flying mains lead."""
+    ac=data["acEntry"]
+    plane=135.25+ac["dockOffset"]
+    front=plane+ac["panel"]
+    # Closed removable pod. The TRUE1 cut and fasteners belong only to its face.
+    body=outline((15,81,137.75,front,38,77.1))
+    cavity=outline((16.5,79.5,139.25,plane,39.5,75.6))
+    tools=[]
+    for face,_,x,y,w,h,r in apertures(data):
+        if face=="dock":
+            tools.append(block(w,h,4,238-x,y,-front-1,r) if h else
+                         post(w,-front-1,-front+3,238-x,y))
+    # Keep the rear mounting pads outside the enclosure. No through holes.
+    pads=[post(6,-137.75,-136.75,x,y) for x,y in DOCK_SEATS]
+    shell=body.cut(cavity,*tools).fuse(*pads)
+    return shell.fuse(outline(DOCK_NECK))
+
+
 def switched_inlet():
-    """KEB2 family snap-in envelope. Request the unwired variant. Rotate the entire catalogue face together."""
+    """KEB2 switched inlet envelope. Switch and inlet rotate together."""
     ac = chassis()["iecEntry"]
     w,h,t,r = ac["flange"]
     bw,bh,depth,br = ac["housing"]
@@ -271,10 +304,47 @@ def handrails(width, height, grips):
         yield f"{side}_GN425", rail, "#d4dbe0"
 
 
-def power_module():
-    # Space claim only. No conductor, insulator or insulation distance is inferred.
-    x0, x1, d0, d1, y0, y1 = SUPPLY
-    return block(x1 - x0, y1 - y0, d1 - d0, (x0 + x1) / 2, (y0 + y1) / 2, -d1, 1.8)
+def supply_hole(x, d, dia, y, height):
+    return cq.Solid.makeCylinder(dia / 2, height, (x, y, -d), (0, 1, 0))
+
+
+def supply_cradle():
+    # Open below the solder side. Four local seats are intentional contacts.
+    x0, x1, d0, d1, lo, hi = TRAY
+    frame = outline(TRAY).cut(outline((5.9,82.3,41.9,92.9,lo-1,hi+1)))
+    for x,d in PSU_FEET:
+        frame = frame.fuse(supply_hole(x,d,7.2,lo,SUPPLY[4]-lo))
+        frame = frame.cut(supply_hole(x,d,3.2,lo-1,5))
+    assert frame.isValid() and len(frame.Solids()) == 1
+    return frame.clean()
+
+
+def power_module(vendor):
+    """Unpowered packaging reference. Local supplier file or simplified public volumes."""
+    x0,x1,d0,d1,y0,_ = SUPPLY
+    if vendor:
+        module = read_step(VENDOR / "RPS-65.stp")
+        b = module.BoundingBox()
+        assert abs(b.xlen-76.2)<.01 and abs(b.ylen-50.8)<.01
+        yield rx(module,-90).translate((x0-b.xmin,PSU_TOP,b.ymin-d0)), "#b97c45"
+        return
+    pcb = outline((x0,x1,d0,d1,y0,PSU_TOP))
+    for x,d in PSU_FEET:
+        pcb = pcb.cut(supply_hole(x,d,3.2,y0-1,4))
+    yield pcb, "#286449"
+    # Component groups only. No proprietary component models or primary layout.
+    for a,b,c,d,h,color in (
+        (16,43,59,76.5,18.25,"#b88c51"),
+        (47,67,48.18,75.68,22,"#d2a951"),
+        (16,64,76.55,92.55,21,"#939ea5"),
+        (16,47,42.15,43.15,21.5,"#98a3ae"),
+        (36.46,46.62,43.15,48.18,19.5,"#596374"),
+        (65,74,75.75,92.15,12.1,"#394654"),
+    ):
+        yield outline((a,b,c,d,PSU_TOP,PSU_TOP+h)),color
+    for plug in (CN1,CN2):
+        yield outline((*plug[:4],PSU_TOP,PSU_TOP+12)), "#ebe2cd"
+
 
 
 def network(control, vendor):

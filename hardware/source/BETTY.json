@@ -8,7 +8,8 @@
     "HP": "BETTY-HP.json",
     "USB": "BETTY-USB.json",
     "NET": "BETTY-NET.json",
-    "MAIN": "MAIN.studio.json"
+    "MAIN": "MAIN.studio.json",
+    "RPS": "BETTY-RPS.json"
   },
   "cables": [
     {
@@ -575,6 +576,23 @@
           10,
           10,
           "CHASSIS"
+        ]
+      ]
+    },
+    {
+      "id": "W09",
+      "from": "RPS.J2",
+      "to": "MAIN.J109",
+      "pins": [
+        [
+          2,
+          1,
+          "AC_24V"
+        ],
+        [
+          3,
+          2,
+          "GND"
         ]
       ]
     }

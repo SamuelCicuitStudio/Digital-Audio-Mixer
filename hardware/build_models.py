@@ -122,18 +122,22 @@ def level():
 
 
 def radio():
-    yield box(18,21.2,.85,z=.1)
-    yield box(16,15.9,2.25,0,-1.7,.95)
-    yield post(2.6,1.1,6,8.22,.95).cut(post(1.9,.8,6,8.22,1.45))
-    yield post(.45,.6,6,8.22,1.45)
-    for i in range(14):
-        for x in [-8.6,8.6]:
-            yield box(.8,.85,.1,x,8.91-1.27*i)
-    for i in range(3):
-        yield box(.85,.8,.1,4-i*1.27,10.2)
-    for x in [-1.7,0,1.7]:
-        for y in [-1.7,0,1.7]:
-            yield box(1.3,1.3,.1,.8298+x,.322+y)
+    # MINI-1U, datasheet figs 10-2 and 11-2. Mechanical envelope only.
+    yield box(15.4,15.4,.8,z=.1)
+    yield box(14,13.55,1.6,0,-.425,.9).cut(box(4,4,2,5.5,6.1,.8))
+    yield post(1.8,.7,6.07,6.10,.9).cut(post(1.25,.45,6.07,6.1,1.25))
+    yield post(.30,.52,6.07,6.1,1.25)
+    for i in range(15):
+        t = (i-7)*.85
+        for a in [-7,7]:
+            yield box(.8,.4,.1,a,t)
+            yield box(.4,.8,.1,t,a)
+    for a in [-7,7]:
+        for b in [-7,7]:
+            yield box(.8,.8,.1,a,b)
+    for a in [-1.65,0,1.65]:
+        for b in [-1.65,0,1.65]:
+            yield box(1.2,1.2,.1,a,b)
 
 
 GENERATORS={
@@ -141,7 +145,7 @@ GENERATORS={
     "PTV09A-7020F-B103":level, "S10B-ZR-SM4A-TF":horizontal,
     "S3B-PH-SM4-TB":lambda:horizontal(True),"B2P-VH":vh,
     "B9B-ZR":lambda:vertical(9),"B3B-ZR":lambda:vertical(3),"B10B-ZR":lambda:vertical(10),
-    "STM32H7S3L8H6":stm,"ESP32-C5-WROOM-1U-N16R8":radio,
+    "STM32H7S3L8H6":stm,"ESP32-C5-MINI-1U-N4":radio,
     "LMK03328RHSR":lambda:quad(7,12,.5,.24,5.2,1),
     "TMUX7412FRRPR":lambda:quad(4,4,.65,.28,2.6,1),
     "CS5308P-DN":lambda:quad(6,12,.4,.2,4.6,1),

@@ -25,6 +25,8 @@ def inventory():
     )
     links = 0
     assert "docs/briefs/" not in source
+    for origin in ("docs/README.md", "docs/FEATURES.md", "control-ui/README.md"):
+        assert 'href="control-ui/index.html?demo=tablet"' in pages[origin]["body"], origin
     views = {
         fig["anchor"] for page in pages.values() for fig in page.get("figures", [])
     }

@@ -1,0 +1,137 @@
+{
+  "status": "review",
+  "drawing": "verified",
+  "root": "BETTY-RPS.kicad_sch",
+  "project": "BETTY-RPS.kicad_pro",
+  "components": 3,
+  "terminals": 13,
+  "sourcePinsChecked": 13,
+  "pages": 1,
+  "organization": "flat",
+  "routeReview": {
+    "measuredLinks": 2,
+    "bypassChecked": 0,
+    "hiddenPairs": 0,
+    "bypassWithWire": 0,
+    "extraWireMm": 0,
+    "issues": 0,
+    "actions": []
+  },
+  "structure": {
+    "status": "pass",
+    "overviews": 0,
+    "overview": null,
+    "issues": {}
+  },
+  "pageDecision": "One A4 sheet holds 3 parts. With an A4 limit, a 1.27 mm label is about 6.53 px at the smallest whole-page view on a 1920 x 1080 display. The requested sheet structure takes priority. The compact drawing passed layout and connectivity checks, so the search stopped early. The selected drawing has 0 label fallbacks, 0 print conflicts and 0 wire crossings.",
+  "visibility": {
+    "paper": [
+      "A4"
+    ],
+    "sheetSignals": 0,
+    "labelFallbacks": 0,
+    "wireCrossings": 0,
+    "printedConflicts": 0,
+    "zoomForTarget": 1
+  },
+  "placement": "handoff/placement.json",
+  "publication": {
+    "status": "verified",
+    "engineeringStatus": "pending",
+    "structure": "pass",
+    "output": "review",
+    "pdf": "detail-views.pdf",
+    "manifest": "review-manifest.json",
+    "report": "publication-report.json",
+    "sourcePDF": "../handoff/BETTY-RPS.pdf",
+    "pages": 5,
+    "views": 3,
+    "components": 3,
+    "warnings": 0,
+    "links": 32,
+    "seconds": 0.417
+  },
+  "cache": {
+    "reused": 3,
+    "withinBuild": 0,
+    "stored": 0,
+    "invalid": 0
+  },
+  "exports": {
+    "drawing": {
+      "starts": 1,
+      "jobs": {
+        "netlist": 1,
+        "svg": 1
+      },
+      "seconds": 1.0647,
+      "fallbacks": []
+    },
+    "handoff": {
+      "starts": 1,
+      "jobs": {
+        "netlist": 1,
+        "pdf": 1,
+        "erc": 1
+      },
+      "seconds": 6.8778,
+      "fallbacks": []
+    }
+  },
+  "search": {
+    "proposed": 1,
+    "attempted": 1,
+    "pruned": 0,
+    "earlyStop": null,
+    "continuedGroups": []
+  },
+  "drawingWarnings": 0,
+  "bypassReview": [],
+  "reading": {
+    "frames": 3,
+    "wireSegments": 28,
+    "wireCrossings": 0,
+    "busEntries": 0,
+    "maxJunctionDegree": 3,
+    "localNetworksChecked": 0,
+    "localNetworksDetached": 0,
+    "sharedFrames": 0,
+    "notes": {
+      "design": 6
+    },
+    "directLinks": 2,
+    "labelLinks": 0,
+    "buses": 0,
+    "inkWarnings": 0
+  },
+  "annotationReview": [],
+  "testPoints": null,
+  "assemblyReview": [],
+  "erc": {
+    "errors": 0,
+    "warnings": 0,
+    "exclusions": 0,
+    "ignoredChecks": [
+      "single_global_label",
+      "four_way_junction",
+      "simulation_model_issue",
+      "footprint_filter"
+    ],
+    "report": "erc.json"
+  },
+  "errorNets": [],
+  "missingPartFacts": 3,
+  "review": "index.html",
+  "handoff": "handoff/review.json",
+  "sourceSHA256": "0930933a9c0e6ad6602cdba1c7cd3de4abc3399b5454bfadc851c5afd15847dc",
+  "electricalSHA256": "f29b81ad9f7dd51941df5994463af9fe2c16fd836a04cdb5a04ca7a67fd43ba8",
+  "changes": [],
+  "seconds": {
+    "drawing": 1.45,
+    "package": 7.45
+  },
+  "pcbPreparation": {
+    "status": "review",
+    "next": "For PCB work use pcb-plan on this directory. Confirm process, stack, classes and groups before pcb-setup."
+  }
+}

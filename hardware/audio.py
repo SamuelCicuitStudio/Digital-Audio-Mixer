@@ -71,7 +71,7 @@ def audio(b, ic, ti, section, s, channels=12):
         sel = [f + x for x in ("X", "T", "RX", "TX")]
         request = [n + "_REQ" for n in sel]
         faults = row + "FAULT_N"
-        switches(mux, f[:3] + " contacts", f + "ISO", f + "TRS", f + "A", f + "A", *sel[:2], faults)
+        switches(mux, f[:3] + " contacts", f + "ISO", f + "LINE", f + "A", f + "A", sel[0], f + "LINE_T", faults)
         switches(mode, f[:3] + " direction", f + "A", f + "A", f + "MIC", f + "DRIVE", *sel[2:], faults)
         oe = "AFE_DISABLE"
         ic(
@@ -178,7 +178,7 @@ def audio(b, ic, ti, section, s, channels=12):
     hp = ic(
         "U243",
         "Stereo headphones",
-        ti("OPA1622IDRCR", "opa1622"),
+        ti("OPA1622IDRCR", "opa1622", "Package_SON:Texas_DRC0010J"),
         "PA VP GND VM PB NB OB EN OA NA EP",
         "HP_L_P AVP5 GND AVN5 HP_R_P HP_R_N HP_R HP_ENABLE HP_L HP_L_N AVN5",
         layout={"route_max_mm": 180},

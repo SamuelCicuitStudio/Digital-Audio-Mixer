@@ -1,0 +1,826 @@
+{
+  "schemaVersion": 1,
+  "project": "BETTY-RPS",
+  "revision": "C1",
+  "origin": "studio",
+  "status": "pending",
+  "checks": {
+    "connectivity": "verified",
+    "erc": "verified",
+    "metadata": "pending",
+    "footprints": "pending",
+    "layout": "verified"
+  },
+  "components": {
+    "A1": {
+      "value": "RPS-65-24",
+      "footprint": "",
+      "frames": [
+        "frame-2b748713997a06"
+      ],
+      "owner": "frame-2b748713997a06",
+      "pins": {
+        "IN3": {
+          "net": "/ENTRY_L",
+          "function": "CN1.3_L_IN3",
+          "type": "passive"
+        },
+        "IN1": {
+          "net": "/ENTRY_N",
+          "function": "CN1.1_N_IN1",
+          "type": "passive"
+        },
+        "OUT1": {
+          "net": "AC_24V",
+          "function": "CN2.1_+V_OUT1",
+          "type": "passive"
+        },
+        "OUT2": {
+          "net": "AC_24V",
+          "function": "CN2.2_+V_OUT2",
+          "type": "power_out"
+        },
+        "OUT3": {
+          "net": "GND",
+          "function": "CN2.3_-V_OUT3",
+          "type": "power_out"
+        },
+        "OUT4": {
+          "net": "GND",
+          "function": "CN2.4_-V_OUT4",
+          "type": "passive"
+        }
+      },
+      "onBoard": true,
+      "footprintStatus": "pending",
+      "page": 3,
+      "pages": [
+        3
+      ]
+    },
+    "J1": {
+      "value": "VHR-3N",
+      "footprint": "",
+      "frames": [
+        "frame-5f6553f304a042"
+      ],
+      "owner": "frame-5f6553f304a042",
+      "pins": {
+        "3": {
+          "net": "/ENTRY_L",
+          "function": "Pin_3_3",
+          "type": "passive"
+        },
+        "1": {
+          "net": "/ENTRY_N",
+          "function": "Pin_1_1",
+          "type": "passive"
+        },
+        "2": {
+          "net": "unconnected-(J1-Pin_2-Pad2)",
+          "function": "Pin_2_2",
+          "type": "passive+no_connect"
+        }
+      },
+      "onBoard": true,
+      "footprintStatus": "pending",
+      "page": 2,
+      "pages": [
+        2
+      ]
+    },
+    "J2": {
+      "value": "VHR-4N",
+      "footprint": "",
+      "frames": [
+        "frame-6e023b861bb792"
+      ],
+      "owner": "frame-6e023b861bb792",
+      "pins": {
+        "2": {
+          "net": "AC_24V",
+          "function": "Pin_2_2",
+          "type": "passive"
+        },
+        "3": {
+          "net": "GND",
+          "function": "Pin_3_3",
+          "type": "passive"
+        },
+        "1": {
+          "net": "unconnected-(J2-Pin_1-Pad1)",
+          "function": "Pin_1_1",
+          "type": "passive+no_connect"
+        },
+        "4": {
+          "net": "unconnected-(J2-Pin_4-Pad4)",
+          "function": "Pin_4_4",
+          "type": "passive+no_connect"
+        }
+      },
+      "onBoard": true,
+      "footprintStatus": "pending",
+      "page": 4,
+      "pages": [
+        4
+      ]
+    }
+  },
+  "coverage": {
+    "expectedReferences": [
+      "A1",
+      "J1",
+      "J2"
+    ],
+    "coveredReferences": [
+      "A1",
+      "J1",
+      "J2"
+    ],
+    "omittedReferences": [],
+    "expectedFrames": [
+      "frame-5f6553f304a042",
+      "frame-2b748713997a06",
+      "frame-6e023b861bb792"
+    ],
+    "complete": true
+  },
+  "findings": [
+    {
+      "source": "inventory",
+      "status": "pending",
+      "code": "missing_facts",
+      "message": "Missing Footprint",
+      "references": [
+        "A1",
+        "J1",
+        "J2"
+      ],
+      "frames": [
+        "frame-5f6553f304a042",
+        "frame-2b748713997a06",
+        "frame-6e023b861bb792"
+      ]
+    }
+  ],
+  "frames": [
+    {
+      "sheet": "BETTY-RPS",
+      "page": 1,
+      "title": "CN1 mate / AC boundary",
+      "titles": [
+        "CN1 mate / AC boundary"
+      ],
+      "blocks": [
+        "J1"
+      ],
+      "references": [
+        "J1"
+      ],
+      "nets": [
+        "ENTRY_L",
+        "ENTRY_N"
+      ],
+      "notes": [
+        {
+          "kind": "design",
+          "text": "J1  /  Entry interlock and PE outside scope.  /  see RPS-65 p4 / C1 W09 study",
+          "references": [
+            "J1"
+          ],
+          "evidence": {
+            "kind": "design",
+            "ref": "J1",
+            "text": "Entry interlock and PE outside scope.",
+            "source": "RPS-65 p4 / C1 W09 study",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        },
+        {
+          "kind": "design",
+          "text": "J1  /  Selected feed only. CN1.2 absent.  /  see RPS-65 p4 / C1 W09 study",
+          "references": [
+            "J1"
+          ],
+          "evidence": {
+            "kind": "design",
+            "ref": "J1",
+            "text": "Selected feed only. CN1.2 absent.",
+            "source": "RPS-65 p4 / C1 W09 study",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        }
+      ],
+      "rect": [
+        59.69,
+        55.88,
+        49.53,
+        64.77
+      ],
+      "pageSize": [
+        297,
+        210
+      ],
+      "reason": "single block",
+      "supportPairs": [],
+      "id": "frame-5f6553f304a042",
+      "unassignedFootprints": [
+        "J1"
+      ],
+      "unverifiedFootprints": []
+    },
+    {
+      "sheet": "BETTY-RPS",
+      "page": 1,
+      "title": "Purchased AC to DC module",
+      "titles": [
+        "Purchased AC to DC module"
+      ],
+      "blocks": [
+        "A1"
+      ],
+      "references": [
+        "A1"
+      ],
+      "nets": [
+        "AC_24V",
+        "ENTRY_L",
+        "ENTRY_N",
+        "GND"
+      ],
+      "notes": [
+        {
+          "kind": "design",
+          "text": "A1  /  24 V DC / 2.71 A / 65 W nominal.  /  see RPS-65 p4 / C1 W09 study",
+          "references": [
+            "A1"
+          ],
+          "evidence": {
+            "kind": "design",
+            "ref": "A1",
+            "text": "24 V DC / 2.71 A / 65 W nominal.",
+            "source": "RPS-65 p4 / C1 W09 study",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        },
+        {
+          "kind": "design",
+          "text": "A1  /  Do not energize. Verify protection.  /  see RPS-65 p4 / C1 W09 study",
+          "references": [
+            "A1"
+          ],
+          "evidence": {
+            "kind": "design",
+            "ref": "A1",
+            "text": "Do not energize. Verify protection.",
+            "source": "RPS-65 p4 / C1 W09 study",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        }
+      ],
+      "rect": [
+        116.84,
+        55.88,
+        71.12,
+        77.47
+      ],
+      "pageSize": [
+        297,
+        210
+      ],
+      "reason": "single block",
+      "supportPairs": [],
+      "id": "frame-2b748713997a06",
+      "unassignedFootprints": [
+        "A1"
+      ],
+      "unverifiedFootprints": []
+    },
+    {
+      "sheet": "BETTY-RPS",
+      "page": 1,
+      "title": "W09 / CN2 mate",
+      "titles": [
+        "W09 / CN2 mate"
+      ],
+      "blocks": [
+        "J2"
+      ],
+      "references": [
+        "J2"
+      ],
+      "nets": [
+        "AC_24V",
+        "GND"
+      ],
+      "notes": [
+        {
+          "kind": "design",
+          "text": "J2  /  To MAIN J109. Leave 1 and 4 empty.  /  see RPS-65 p4 / C1 W09 study",
+          "references": [
+            "J2"
+          ],
+          "evidence": {
+            "kind": "design",
+            "ref": "J2",
+            "text": "To MAIN J109. Leave 1 and 4 empty.",
+            "source": "RPS-65 p4 / C1 W09 study",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        },
+        {
+          "kind": "design",
+          "text": "J2  /  Verify crimp rating and polarity.  /  see RPS-65 p4 / C1 W09 study",
+          "references": [
+            "J2"
+          ],
+          "evidence": {
+            "kind": "design",
+            "ref": "J2",
+            "text": "Verify crimp rating and polarity.",
+            "source": "RPS-65 p4 / C1 W09 study",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        }
+      ],
+      "rect": [
+        195.58,
+        55.88,
+        40.64,
+        72.39
+      ],
+      "pageSize": [
+        297,
+        210
+      ],
+      "reason": "single block",
+      "supportPairs": [],
+      "id": "frame-6e023b861bb792",
+      "unassignedFootprints": [
+        "J2"
+      ],
+      "unverifiedFootprints": []
+    }
+  ],
+  "theme": "engineering-professional",
+  "mode": "clean",
+  "ignoredErcChecks": [
+    "single_global_label",
+    "four_way_junction",
+    "simulation_model_issue",
+    "footprint_filter"
+  ],
+  "settings": {
+    "enabled": true,
+    "theme": {
+      "name": "engineering-professional",
+      "colors": {
+        "primary": "#092638",
+        "accent": "#04666E",
+        "secondary": "#405263",
+        "divider": "#D6E0E3",
+        "footer_divider": "#C7D4DB",
+        "background": "#FFFFFF",
+        "success": "#287A55",
+        "warning": "#B7791F",
+        "error": "#B83232"
+      },
+      "page": {
+        "width": 1120,
+        "height": 780,
+        "units": "pt",
+        "margin_left": 36,
+        "margin_right": 36,
+        "header_bottom": 81,
+        "footer_top": 730
+      },
+      "typography": {
+        "family": "Helvetica",
+        "bold_family": "Helvetica-Bold",
+        "page_title": 24,
+        "section_title": 14,
+        "body": 11,
+        "description": 13,
+        "metadata": 10,
+        "navigation": 11
+      },
+      "lines": {
+        "header_thickness": 1.3,
+        "footer_thickness": 1,
+        "divider_thickness": 0.55
+      }
+    },
+    "mode": "clean",
+    "includeIndex": true,
+    "includeBookmarks": true,
+    "includeReferenceIndex": true,
+    "includeFindings": false,
+    "minimumLabelSizePt": 8
+  },
+  "sourcePDF": "../handoff/BETTY-RPS.pdf",
+  "fingerprints": {
+    "native": {
+      "BETTY-RPS.kicad_sch": "88db0a9a859c9c0f4417311521ef5c72b34e2ea2ce846538215d67c4d141e68f",
+      "BETTY-RPS.kicad_pro": "d41a8c3ef2aec545167a46f1601cf7bc867f0f661d6d9224138d077c991d7eb4"
+    },
+    "pdf": "cae807222666c85eafaf54979edd01517be574fe7ede7e19af8d007fee808019",
+    "netlist": "61b535bdaff2aa4a76b0ecb5a57825ff35a44b151ec328443d197316fd9967d8"
+  },
+  "sourceSheets": 1,
+  "sheets": [
+    {
+      "id": "BETTY-RPS",
+      "page": 1,
+      "nativePdfPage": 1,
+      "path": "/",
+      "file": "BETTY-RPS.kicad_sch",
+      "title": "RPS-65-24 / isolated 24 V supply and W09",
+      "pageSize": [
+        297,
+        210
+      ],
+      "pdfRotation": 0,
+      "plotBoundsPt": [
+        0.0,
+        0.0,
+        841.89599609375,
+        595.2960205078125
+      ],
+      "mmToPt": [
+        2.8346666535143097,
+        2.834742954799107
+      ]
+    }
+  ],
+  "totalPages": 5,
+  "sections": {
+    "index": 1,
+    "view": 3,
+    "references": 1
+  },
+  "views": [
+    {
+      "frameId": "frame-5f6553f304a042",
+      "id": "frame-5f6553f304a042",
+      "parentId": null,
+      "kind": "detail",
+      "title": "CN1 mate / AC boundary",
+      "sourceSheet": "BETTY-RPS",
+      "sourcePage": 1,
+      "geometryChecks": {
+        "protectedObjects": 26,
+        "visibleSymbols": 1,
+        "clippedObjects": 0,
+        "sourceEdgeObjects": 0,
+        "toleranceMm": 0.01
+      },
+      "references": [
+        "J1"
+      ],
+      "contextReferences": [],
+      "units": [
+        {
+          "reference": "J1",
+          "unit": 1,
+          "pads": [
+            "1",
+            "2",
+            "3"
+          ]
+        }
+      ],
+      "nets": [
+        "ENTRY_L",
+        "ENTRY_N"
+      ],
+      "labelSizePt": 11.94,
+      "continuedWires": 2,
+      "coverage": "complete",
+      "warnings": [],
+      "page": 2,
+      "number": 1,
+      "assemblyNotes": [],
+      "pinMap": [
+        {
+          "terminal": "J1.1",
+          "net": "/ENTRY_N",
+          "display": "ENTRY_N",
+          "peers": [
+            "A1.IN1"
+          ],
+          "peerPage": 3,
+          "peerTerminal": "A1.IN1"
+        },
+        {
+          "terminal": "J1.2",
+          "net": "unconnected-(J1-Pin_2-Pad2)",
+          "display": "NC",
+          "peers": [],
+          "peerPage": null,
+          "peerTerminal": null
+        },
+        {
+          "terminal": "J1.3",
+          "net": "/ENTRY_L",
+          "display": "ENTRY_L",
+          "peers": [
+            "A1.IN3"
+          ],
+          "peerPage": 3,
+          "peerTerminal": "A1.IN3"
+        }
+      ],
+      "sourceRectPt": [
+        166.93352,
+        156.13764,
+        311.87003,
+        344.27953
+      ],
+      "drawingRectPt": [
+        319.64848,
+        93.0,
+        800.35152,
+        717.0
+      ],
+      "pinMapPrinted": true,
+      "sourceRect": {
+        "x": 58.89,
+        "y": 55.08,
+        "width": 51.13,
+        "height": 66.37,
+        "units": "mm"
+      },
+      "unverifiedFootprints": [],
+      "unassignedFootprints": [
+        "J1"
+      ],
+      "findings": [
+        0
+      ]
+    },
+    {
+      "frameId": "frame-2b748713997a06",
+      "id": "frame-2b748713997a06",
+      "parentId": null,
+      "kind": "detail",
+      "title": "Purchased AC to DC module",
+      "sourceSheet": "BETTY-RPS",
+      "sourcePage": 1,
+      "geometryChecks": {
+        "protectedObjects": 32,
+        "visibleSymbols": 1,
+        "clippedObjects": 0,
+        "sourceEdgeObjects": 0,
+        "toleranceMm": 0.01
+      },
+      "references": [
+        "A1"
+      ],
+      "contextReferences": [],
+      "units": [
+        {
+          "reference": "A1",
+          "unit": 1,
+          "pads": [
+            "IN1",
+            "IN3",
+            "OUT1",
+            "OUT2",
+            "OUT3",
+            "OUT4"
+          ]
+        }
+      ],
+      "nets": [
+        "AC_24V",
+        "ENTRY_L",
+        "ENTRY_N",
+        "GND"
+      ],
+      "labelSizePt": 9.94,
+      "continuedWires": 2,
+      "coverage": "complete",
+      "warnings": [],
+      "page": 3,
+      "number": 2,
+      "assemblyNotes": [],
+      "pinMap": [
+        {
+          "terminal": "A1.IN1",
+          "net": "/ENTRY_N",
+          "display": "ENTRY_N",
+          "peers": [
+            "J1.1"
+          ],
+          "peerPage": 2,
+          "peerTerminal": "J1.1"
+        },
+        {
+          "terminal": "A1.IN3",
+          "net": "/ENTRY_L",
+          "display": "ENTRY_L",
+          "peers": [
+            "J1.3"
+          ],
+          "peerPage": 2,
+          "peerTerminal": "J1.3"
+        },
+        {
+          "terminal": "A1.OUT1",
+          "net": "AC_24V",
+          "display": "AC_24V",
+          "peers": [
+            "A1.OUT2",
+            "J2.2"
+          ],
+          "peerPage": 4,
+          "peerTerminal": "J2.2"
+        },
+        {
+          "terminal": "A1.OUT2",
+          "net": "AC_24V",
+          "display": "AC_24V",
+          "peers": [
+            "A1.OUT1",
+            "J2.2"
+          ],
+          "peerPage": 4,
+          "peerTerminal": "J2.2"
+        },
+        {
+          "terminal": "A1.OUT3",
+          "net": "GND",
+          "display": "GND",
+          "peers": [
+            "A1.OUT4",
+            "J2.3"
+          ],
+          "peerPage": 4,
+          "peerTerminal": "J2.3"
+        },
+        {
+          "terminal": "A1.OUT4",
+          "net": "GND",
+          "display": "GND",
+          "peers": [
+            "A1.OUT3",
+            "J2.3"
+          ],
+          "peerPage": 4,
+          "peerTerminal": "J2.3"
+        }
+      ],
+      "sourceRectPt": [
+        327.97683,
+        155.17973,
+        536.02957,
+        381.23868
+      ],
+      "drawingRectPt": [
+        272.85166,
+        93.0,
+        847.14834,
+        717.0
+      ],
+      "pinMapPrinted": true,
+      "sourceRect": {
+        "x": 115.70208,
+        "y": 54.74208,
+        "width": 73.39584,
+        "height": 79.74584,
+        "units": "mm"
+      },
+      "unverifiedFootprints": [],
+      "unassignedFootprints": [
+        "A1"
+      ],
+      "findings": [
+        0
+      ]
+    },
+    {
+      "frameId": "frame-6e023b861bb792",
+      "id": "frame-6e023b861bb792",
+      "parentId": null,
+      "kind": "detail",
+      "title": "W09 / CN2 mate",
+      "sourceSheet": "BETTY-RPS",
+      "sourcePage": 1,
+      "geometryChecks": {
+        "protectedObjects": 32,
+        "visibleSymbols": 1,
+        "clippedObjects": 0,
+        "sourceEdgeObjects": 0,
+        "toleranceMm": 0.01
+      },
+      "references": [
+        "J2"
+      ],
+      "contextReferences": [],
+      "units": [
+        {
+          "reference": "J2",
+          "unit": 1,
+          "pads": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      ],
+      "nets": [
+        "AC_24V",
+        "GND"
+      ],
+      "labelSizePt": 10.71,
+      "continuedWires": 0,
+      "coverage": "complete",
+      "warnings": [],
+      "page": 4,
+      "number": 3,
+      "assemblyNotes": [],
+      "pinMap": [
+        {
+          "terminal": "J2.1",
+          "net": "unconnected-(J2-Pin_1-Pad1)",
+          "display": "NC",
+          "peers": [],
+          "peerPage": null,
+          "peerTerminal": null
+        },
+        {
+          "terminal": "J2.2",
+          "net": "AC_24V",
+          "display": "AC_24V",
+          "peers": [
+            "A1.OUT1",
+            "A1.OUT2"
+          ],
+          "peerPage": 3,
+          "peerTerminal": "A1.OUT1"
+        },
+        {
+          "terminal": "J2.3",
+          "net": "GND",
+          "display": "GND",
+          "peers": [
+            "A1.OUT3",
+            "A1.OUT4"
+          ],
+          "peerPage": 3,
+          "peerTerminal": "A1.OUT3"
+        },
+        {
+          "terminal": "J2.4",
+          "net": "unconnected-(J2-Pin_4-Pad4)",
+          "display": "NC",
+          "peers": [],
+          "peerPage": null,
+          "peerTerminal": null
+        }
+      ],
+      "sourceRectPt": [
+        552.13637,
+        156.13764,
+        671.87269,
+        365.88027
+      ],
+      "drawingRectPt": [
+        381.88775,
+        93.0,
+        738.11225,
+        717.0
+      ],
+      "pinMapPrinted": true,
+      "sourceRect": {
+        "x": 194.78,
+        "y": 55.08,
+        "width": 42.24,
+        "height": 73.99,
+        "units": "mm"
+      },
+      "unverifiedFootprints": [],
+      "unassignedFootprints": [
+        "J2"
+      ],
+      "findings": [
+        0
+      ]
+    }
+  ],
+  "detailPDF": "detail-views.pdf",
+  "publicationReport": "publication-report.json"
+}

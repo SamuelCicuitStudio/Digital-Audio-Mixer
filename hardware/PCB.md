@@ -15,7 +15,7 @@ In the viewer choose a board, select the front or back, then click a part. **Foc
 | [USB](studio/USB/BETTY-USB.kicad_pcb) | 28.85 × 22 | 4 | J1 and J2 on F, RV1 and J3 on B. H1 and H2 locate the side bracket. | [4 parts and 2 holes](studio/USB/locations.csv) |
 | [TOP](studio/TOP/BETTY-TOP.kicad_pcb) | 195 × 32 | 2 | Upper row on F. J1–J6 take FLEX 01–06, J7 takes MAIN L. Fit W01 before seating the flanges. | [8 parts](studio/TOP/locations.csv) |
 | [BOT](studio/BOT/BETTY-BOT.kicad_pcb) | 195 × 32 | 2 | Lower row on B. J1–J6 take FLEX 07–12, J7 takes MAIN R. Check opposing tails before closing the case. | [8 parts](studio/BOT/locations.csv) |
-| [MAIN](studio/MAIN/BETTY-MAIN.kicad_pcb) | 142 × 92 with two edge recesses | 8 | Both rear LINKs, board harnesses, service headers, digital core, radio, translators, PHYs, clock, converters, monitor and 12 preamps. | [83 parts and 4 holes](studio/MAIN/locations.csv) |
+| [MAIN](studio/MAIN/BETTY-MAIN.kicad_pcb) | 142 × 92 with two edge recesses | 8 | Both rear LINKs, J110 fan and J111 probe, board harnesses, service headers, digital core, radio, translators, PHYs, clock, converters, monitor and 12 preamps. | [96 parts and 4 holes](studio/MAIN/locations.csv) |
 
 The [mounting schedule](../mechanical/board-mounts.csv) covers the enclosure as well. Only six studs or posts pass through PCB laminate. The panel flanges and jack ring carry the other boards. Connector locating pegs belong to the footprints. There is no RF carrier.
 
@@ -23,9 +23,11 @@ The [mounting schedule](../mechanical/board-mounts.csv) covers the enclosure as 
 
 U6 is an [8 MiB HyperRAM](../fpga/docs/MEMORY-ARCHITECTURE.md#c1-external-memory-on-main) beside bank 34 on the front of MAIN at (55.8, 32.0) mm. R287–R289 sit above it. On the back, C589–C592 face their [supply balls](studio/3dmodels/hyperram.csv). Check the FPGA escape, CK and RWDS timing, return paths and local bypass vias before fixing these positions.
 
-Open the [3D review](studio/3dmodels/README.md) for model sources, limitations and the list of parts awaiting placement. The six boards now contain 107 electrical footprints. The [placement register](studio/3dmodels/placements.csv) gives the STEP file for each reference. Keep the shared model directory beside the board directories.
+MAIN uses top-entry headers for the two cooling leads. J110 pin 1 is at (4, 45) mm, with pin 4 at (11.62, 45). J111 pin 1 is at (20, 45), with pin 2 at (22, 45). Both are fixed on F.Cu with zero rotation. [W11 and W12](../mechanical/board-cables.csv) use exit midpoints above the header bodies. Check latch access, cable bend, probe clip and rotor clearance with physical samples. Keep fan currents out of the probe and analog reference returns.
 
-On MAIN, switch to the back face and look below U2. C529–C555 are the 27 bypass capacitors. C472–C474 share VCAP. The four rows are a proposal for reviewing escape, power and ground vias. Compare [pad-to-ball distances](studio/3dmodels/stm32.csv) with [sheet 49](studio/MAIN/handoff/BETTY-MAIN.pdf#page=49) before moving them.
+Open the [3D review](studio/3dmodels/README.md) for model sources, limitations and the list of parts awaiting placement. The six boards now contain 120 electrical footprints. The [placement register](studio/3dmodels/placements.csv) gives the STEP file for each reference. Keep the shared model directory beside the board directories.
+
+On MAIN, switch to the back face and look below U2. C529–C555 are the 27 bypass capacitors. C472–C474 share VCAP. The four rows are a proposal for reviewing escape, power and ground vias. Compare [pad-to-ball distances](studio/3dmodels/stm32.csv) with [sheet 35](studio/MAIN/handoff/BETTY-MAIN.pdf#page=35) before moving them.
 
 
 ## Coordinates and fitting
@@ -36,15 +38,16 @@ Use the top left of the enclosing rectangle in KiCad front view. For all horizon
 | --- | --- | --- |
 | MAIN H1, H2 | 5, 87 and 138.5, 80 | 3.3 mm NPTH on the front posts. Keep the two underside plugs accessible. |
 | MAIN H3, H4 | 5, 34 and 137, 7 | 3.3 mm NPTH on the rear posts. Check the bosses and screw heads. |
+| MAIN SW1 | 123, 1.90 on F at 180° | Side actuator faces the rear at exterior X 29.0, down 51.9. R572 sits at 118, 2.0. The centre is set back to meet the existing 0.50 mm copper-edge rule. Keep the insulating plunger clear of J202. |
 | MAIN LINK reliefs | x 0–8.5 and 33–40.5, y 0–5.6 | The two low flange bosses clear these reliefs. J106 and J107 use the rear flange datum, 2 mm behind the panel face for the drawing dimensions. |
 | MAIN service space | x 96–132, y 52–78 | Preserve access on the front face. Check protruding connector tails and tool travel. |
 | USB H1, H2 | 3, 9.95 and 25, 1.5 | 2.3 mm NPTH. Check the proposed 3.6 mm head, the thin web at H2 and the 0.15 mm W04 bracket gap. |
 
-**Follow W01 before laying out the rows.** J8 is fitted on opposite faces of TOP and BOT. Without twisting the flat cable, TOP J8.1 aligns with MAIN J101.40 and J8.40 aligns with J101.1. BOT J8.1 aligns with MAIN J102.1. Check the [105 conductors](studio/harness.csv) and confirm exposed contact faces and actuator travel on samples. Never infer the cable order from the connector part number alone.
+**Follow W01 before laying out the rows.** J8 is fitted on opposite faces of TOP and BOT. Without twisting the flat cable, TOP J8.1 aligns with MAIN J101.40 and J8.40 aligns with J101.1. BOT J8.1 aligns with MAIN J102.1. Check the [107 conductors](studio/harness.csv) and confirm exposed contact faces and actuator travel on samples. Never infer the cable order from the connector part number alone.
 
 ## Proposed JLCPCB build
 
-All six projects use nominal 1.60 mm FR-4. See **Board Setup → Physical Stackup** for dielectric records and **User.Comments** for fit notes. The layer purposes below guide the first routing study. Verify the actual cross-section, finished copper and impedance rules with the fabricator before setting widths or pair gaps.
+The six custom PCBs use nominal 1.60 mm FR-4. See **Board Setup → Physical Stackup** for dielectric records and **User.Comments** for fit notes. The layer purposes below guide the first routing study. Verify the actual cross-section, finished copper and impedance rules with the fabricator before setting widths or pair gaps.
 
 | Use | Construction | Dielectric gaps from F to B in mm | Intended copper use |
 | --- | --- | --- | --- |

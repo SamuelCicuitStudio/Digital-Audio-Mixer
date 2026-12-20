@@ -248,9 +248,10 @@ async def exercise(browser, url, previews):
     await other.add_init_script(
         "const fakeRoster = "
         + json.dumps(roster)
-        + """; window.BettyApp={request:async(method)=>method==="discover"?fakeRoster:{group:fakeRoster.group,scenes:[]}};"""
+        + """; window.BettyApp={request:async(method)=>method==="find"?{version:1,mixers:[{id:"lab-a",name:"Lab A",path:"Hotspot"}]}:["connect","discover"].includes(method)?fakeRoster:{group:fakeRoster.group,scenes:[]}};"""
     )
     await other.goto((ROOT / "index.html").as_uri())
+    await other.click("[data-op=connectMixer]")
     await other.wait_for_function(
         "ui.page==='Boards' && fleet.source==='app' && !fleet.busy"
     )

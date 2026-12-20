@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 "use strict";
 // Only a Betty controller can report an authoritative roster. Do not probe IPs.
-const fleet = { group: null, boards: [], view: "", busy: false, note: "", source: "preview" };
+const fleet = { group: null, candidates: [], boards: [], view: "", busy: false, note: "", source: "preview" };
 const boardStream = "pcm16-stereo-48000-v1";
 function previewUnits() {
   return state.units.map((unit, i) => ({
@@ -76,7 +76,38 @@ function streamBoards() {
       (!appBridge() || typeof appBridge().openStream === "function"),
   );
 }
+// A native app browses local service announcements. Only the selected,
+// verified session may supply a roster or authorize commands.
+function mixerCandidates(data) {
+  if (data?.version!==1 || !Array.isArray(data.mixers) || data.mixers.length>64)
+    throw Error("Invalid discovery response");
+  const result=new Map();
+  for (const m of data.mixers) {
+    if (typeof m?.id!=="string" || !/^[a-zA-Z0-9_-]{1,64}$/.test(m.id) ||
+        typeof m.name!=="string" || !m.name.trim() || m.name.length>80 ||
+        !["Hotspot","Wi-Fi","NETWORK","USB-C"].includes(m.path)) throw Error("Invalid mixer");
+    const entry=result.get(m.id) || {id:m.id,name:m.name,paths:[]};
+    if (entry.name!==m.name) throw Error("Ambiguous mixer identity");
+    if (!entry.paths.includes(m.path)) entry.paths.push(m.path);
+    result.set(m.id,entry);
+  }
+  return [...result.values()];
+}
+function findMixerPage() {
+  const unit=fleet.candidates.find(v=>v.id===fleet.view) || fleet.candidates[0];
+  return `<div class="device-page boards-view">
+    <div class="device-bar"><div><h1>Find BETTY</h1><span class="edition">Local mixers · ${appBridge().simulated?"App preview":"Installed app"}</span></div>
+    <button data-op="scanBoards" ${fleet.busy?"disabled":""}>${icon("Boards")} Search again</button></div>
+    <div class="fleet-grid"><div class="board-list" aria-label="Nearby mixers">
+    ${fleet.candidates.map(v=>`<button data-op="boardProfile" data-val="${v.id}" ${pressed(v===unit)}>${icon("System",20)}<span><b>${esc(v.name)}</b><small>${v.paths.join(" · ")}</small></span>${icon("next",16)}</button>`).join("")}</div>
+    <section class="board-detail">${unit?`<div class="board-head"><div><h2>${esc(unit.name)}</h2><p>${unit.id}</p></div><span class="badge">BETTY</span></div>
+      <dl><div><dt>Available over</dt><dd>${unit.paths.join(" · ")}</dd></div><div><dt>Access</dt><dd>Sign in on connection</dd></div></dl>
+      <div class="board-foot"><span>Check the unit ID before pairing.</span><button class="primary" data-op="connectMixer" data-val="${unit.id}" ${fleet.busy?"disabled":""}>Connect</button></div>`:
+      "Join BETTY’s hotspot or the same local network, then search again."}</section></div>
+      <p class="device-note" role="status">${esc(fleet.note)}</p></div>`;
+}
 function boardsPage() {
+  if (appBridge() && fleet.source!=="app") return findMixerPage();
   const preview = fleet.source === "preview";
   const list = preview ? previewUnits() : fleet.boards;
   const b = list.find((v) => v.id === fleet.view) || list[0];
@@ -112,7 +143,7 @@ function boardsPage() {
    <p class="device-note" role="status">${esc(fleet.note || "Preview profiles only. Scan the serving gateway for available devices.")}</p>
  </div>`;
 }
-async function scanBoards() {
+async function scanBoards(target) {
   if (fleet.busy) return;
   if (location.protocol === "file:" && !appBridge()) {
     fleet.note =
@@ -124,16 +155,28 @@ async function scanBoards() {
   fleet.note = "Checking this gateway…";
   render();
   try {
-    const roster = await gateway("discover");
+    if (appBridge() && fleet.source!=="app" && !target) {
+      fleet.candidates=[];
+      fleet.candidates=mixerCandidates(await gateway("find"));
+      fleet.note=fleet.candidates.length ? "Select a mixer to open its local session." : "No mixers discovered.";
+      return;
+    }
+    if (target && (!appBridge() || !fleet.candidates.some(v=>v.id===target))) throw Error("Unknown mixer");
+    const roster = target ? await gateway("connect",{id:target}) : await gateway("discover");
     const boards = validateRoster(roster);
+    if (target && !boards.some(v=>v.id===target)) throw Error("Wrong mixer");
     const group = rosterGroup(roster.group, boards);
+    if (target) {
+      fleet.view=target;
+      fleet.candidates=[];
+    }
     if (deck.target && !sameGroup(fleet.group, group)) selectPlayerTarget("");
     fleet.boards = boards;
     fleet.group = group;
     fleet.source = appBridge() ? "app" : "gateway";
     fleet.note = group
       ? `Master · ${masterBoard().name} · ${group.members.length} linked · ${appBridge() ? "App" : "Gateway"} discovery`
-      : "Profiles received. No compatible linked session reported.";
+      : boards.length===1 ? "Single mixer · " + boards[0].name : "Profiles received. No compatible linked session reported.";
     masterLibrary = [];
     if (state.roster)
       for (const c of sockets())
@@ -152,7 +195,8 @@ async function scanBoards() {
         c.phantom = false;
         c.mute = true;
       }
-    fleet.note = "No valid gateway response. Showing the preview session only.";
+    fleet.note = appBridge() ? "Could not verify the mixer. Check local access and try again." :
+      "No valid gateway response. Showing the preview session only.";
   } finally {
     fleet.busy = false;
     if (deck.target && (!streamBoards().some((b) => b.id === deck.target) || !playerOutput())) {

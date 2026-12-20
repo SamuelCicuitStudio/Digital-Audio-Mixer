@@ -1,4 +1,22 @@
-# BETTY · Operator console
+# BETTY control console
+
+## Mix from a tablet
+
+Take an **iPad or Android tablet** into the room. Join BETTY’s protected hotspot, even at a venue with no router or Internet. Open the local console in a browser, or launch the installed BETTY app and tap **Find BETTY**. Choose the mixer by name and unit ID, connect and sign in. On a shared network the same app can find the stage rack and monitor desk separately.
+
+![Two tablet views showing mixer discovery and a drummer’s independent monitor mix](assets/previews/tablet-guide.png)
+
+The planned apps for **Android phones and tablets, iPhone, iPad, Windows and macOS** carry their own controls, artwork and fonts. They open without a browser. In either interface an engineer can adjust the room mix and musicians can control their assigned sends. Wi-Fi carries commands and meters. Audio stays on the mixer and its wired connections.
+
+**Available for review** · The touch interface and discovery demonstration use simulated devices. Installed application packages, real discovery, pairing and live control still require integration.
+
+[Launch the offline tablet walkthrough](index.html?demo=tablet) from the extracted project. Tap **Stage left → Connect**, open **Mixer**, then choose a monitor send. The simulated discovery adapter is active only for this local preview. Use [the browser demo](index.html) for ordinary browser behavior.
+
+### Preview wireless operation and updates
+
+Open **System → Wi-Fi**. Choose **Hybrid**, scan examples and preview a venue connection. Compare the saved preference with the actual channel, then simulate a lost venue connection. Try **Join network** and **Standalone**. Select a simulated USB-C or NETWORK administrator session to enable **Wired only**. Simulate the rear button to recover the hotspot. The preview uses example networks and addresses. No passwords are collected and it makes no radio changes.
+
+Under **System → Update**, compare an online check with **Local file** and **USB drive**. In the connected station example select reachable internet to preview the check. The offline file selector displays only the filename. There is no release server, drive reader or installer connected. See [wireless behavior](../docs/decisions/ADR-005.md#wireless-operating-contract) and [offline recovery](../docs/architecture/OFFLINE-UPDATES.md).
 
 Open [index.html](index.html) from a local copy of this folder. Keep its subfolders alongside it. For a phone or tablet on a local network, serve the same folder as static files. The mixer, fonts and graphics work offline. No installation or build step is needed for the console.
 
@@ -19,7 +37,7 @@ Open [index.html](index.html) from a local copy of this folder. Keep its subfold
 
 **Preview only.** C1 requires an external amp on FLEX. The app never sends headphone mode, trim, ceiling or a phantom command to the hardware. Recall, group reconfiguration and choosing a gateway receiver clear headphone settings. Reassigning a socket clears its own settings. The preview is unavailable in a gateway group or with a receiver selected.
 
-The [power study](../docs/research/POWER.md#local-power-and-service) explains the two rear inlets and local rocker. The System USB control represents audio only. It cannot select mains, power BETTY over USB or charge a phone.
+The [power study](../docs/research/POWER.md#local-power-and-service) explains the switched C14 and removable TRUE1 rack dock. **System → Details** shows a single-unit USB input target or an AC requirement for each linked mixer. No telemetry is simulated. The System USB control represents audio only. It cannot select mains, power BETTY over USB or charge a phone.
 
 ## Mix a show
 
@@ -68,7 +86,7 @@ The DAW badge on an AUX shows a configured return. It brightens when a send is e
 
 **Boards → Scan boards** asks the gateway serving the page for its current roster. Compare unit identity, model, firmware, FLEX count, EQ bands, phantom, USB, NETWORK, rates and playback support. A local HTML file can only show the current preview units. They are marked **Preview**. An empty gateway response reports no devices. An unavailable or invalid gateway falls back to preview profiles and removes its stream targets.
 
-In an app that supplies the [discovery bridge](tools/README.md#phone-and-tablet-bridge), the console starts on Boards and scans automatically. Scan again after changing the chain. The native app and real controller discovery service are still to be built.
+In an app that supplies the [discovery bridge](tools/README.md#phone-and-tablet-bridge), the console opens Find BETTY. Select a discovered unit, verify its ID and connect to see the authenticated roster. Scan again after changing the chain. The native app and real controller discovery service are still to be built.
 
 Select a receiver with compatible playback and choose **Use in Player**. Check the output name, load a file and tap **Stream**. Confirm the receiver before transmission. The browser sends only stereo samples from that file. Local monitoring is off while streaming. Changing the destination stops the current transport. A connection error never reroutes to local speakers.
 

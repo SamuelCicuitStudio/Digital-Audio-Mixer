@@ -33,9 +33,29 @@ module betty_system(
     wire [287:0] drive;
     reg [11:0] bypass;
     wire [1:0] rate;
-    wire join_group;
+    wire join_asked;
+`ifdef BETTY_POWER_PREVIEW
+    wire local_permit,rack_permit,usb_audio;
+    wire [31:0] power_status;
+    betty_power_lease lease(clk,rst,wr && addr==16'h0c00,data,
+        local_permit,rack_permit,usb_audio,power_status);
+    // SAI carries a stereo file stream when the MCU owns a USB drive.
+    // attached is the MCU stream-ready handshake, not just CC detection.
+    wire storage=power_status[8];
+`else
+    wire local_permit=1'b1, rack_permit=1'b1, usb_audio=1'b1;
+    wire storage=1'b0;
+`endif
+    wire join_group=join_asked && rack_permit;
+    wire running=local_permit && (!join_asked || rack_permit);
+    wire usb_attached=running && (usb_audio || storage) && attached;
+    wire [21:0] link_tx;
+    wire tx_pending,mix_ready;
+    assign link_out=rack_permit ? link_tx : 0;
+    assign tx_valid=running && tx_pending;
+    assign audio_ready=running && mix_ready;
     flex_guard flex(clk,rst,tick,wr && addr==0,wr && addr==12,data,
-        inputs,rate,join_group,started,changed,level,transaction,profile);
+        inputs,rate,join_asked,started,changed,level,transaction,profile);
     reg [63:0] now,tag;
     reg [15:0] slack;
     reg [47:0] device_mac,peer_mac;
@@ -50,7 +70,7 @@ module betty_system(
     wire [24:0] playback;
     wire [23:0] aligned;
     wire adc_valid,usb_valid,net_valid,owner;
-    wire serve=owner && network_up && host_session;
+    wire serve=running && owner && network_up && host_session;
     wire [31:0] rejected,lost,bad,drops,overruns,arrival;
     wire [31:0] usb_count,usb_time;
     wire [3:0] pl,cl,adc_depth;
@@ -66,7 +86,7 @@ module betty_system(
     wire [31:0] guard_status;
     input_guard guard(clk,rst,tick,started,inputs,changed,flex_fault,
         wr && addr[15:4]==12'h0a0,addr[7:4]==0 ? addr[3:0] : 4'hf,data,input_hold,guard_status);
-    wire [11:0] local_valid=inputs & ~input_hold & {12{have_adc && !flex_fault}} & ~(changed & {12{level==0}});
+    wire [11:0] local_valid=inputs & ~input_hold & {12{running && have_adc && !flex_fault}} & ~(changed & {12{level==0}});
     reg [287:0] local_capture;
     reg use_group,group_available;
     reg [1:0] capture_start;
@@ -99,7 +119,7 @@ module betty_system(
     // Simulation-only output study. No new physical pins or analog permissions.
     wire [287:0] flex_playback;
     wire [31:0] aux_status;
-    aux_listen monitor(clk,rst,tick,wr,addr,data,started,mute || flex_fault,
+    aux_listen monitor(clk,rst,tick,wr,addr,data,started,mute || flex_fault || !running,
         inputs,changed,input_hold,drive,flex_playback,aux_status);
 `else
     wire [287:0] flex_playback=drive;
@@ -127,7 +147,7 @@ module betty_system(
         end else if(!usb_enabled) begin
             settle<=4;
             skip_adc<=0;
-            if(!cold || !attached || (join_group && !owner)) capture_ready<=0;
+            if(!cold || !usb_attached || (join_group && !owner)) capture_ready<=0;
         end else begin
             cold<=0;
             if(settle!=0) begin
@@ -139,24 +159,27 @@ module betty_system(
             end
         end
     end
-    wire [287:0] recording=capture_ready ? raw : 288'd0;
+    wire [287:0] recording=!capture_ready ? 288'd0 :
+        storage ? {240'd0,dac_word[335:288]} : raw;
+    wire [287:0] returns=storage ? {240'd0,usb[47:0]} : usb[287:0];
     audio_bridge #(8,2,0,0,1,1) controller(.clk(clk),.rst(rst),.bclk(usb_clk),.fs(usb_fs),
-        .attached(attached),.linked(join_group),.master(owner),.sd_in(usb_in),.sd_out(usb_out),
+        .attached(usb_attached),.linked(join_group),.master(owner),.sd_in(usb_in),.sd_out(usb_out),
         .tick(tick),.tx_we(tick),.tx({96'd0,recording}),.rx(usb),.valid(usb_valid),.enabled(usb_enabled),
         .playback_level(pl),.capture_level(cl),.sample_count(usb_count),.last_frame_time(usb_time),
         .faults(usb_errors),.counts(usb_counts));
 
     system_group #(1) group(clk,rst,tick,delay[2],join_group,heartbeat,now,tag,
         wr && addr[15:8]==2,addr[7:0],data,group_status,local_valid,raw,
-        have_net && network_up && host_session,playback[23:0],link_in,link_out,owner,active,aligned,network_up,host_session);
+        have_net && running && network_up && host_session,playback[23:0],
+        rack_permit ? link_in : 22'd0,link_tx,owner,active,aligned,network_up && running,host_session && running);
     betty_network #(72,8,1) network(clk,rst,tick,now,slack,
         device_mac,peer_mac,device_ip,peer_ip,net_epoch,{6'd0,rate},capture,playback,net_valid,
-        rx_valid,rx_data,tx_valid,tx_data,write,last,mgmt_byte,writable,consume,
+        rx_valid && running,rx_data,tx_pending,tx_data,write,last,mgmt_byte,writable,consume,
         management,mgmt_last,mgmt_head,lost,rejected,high,bad,drops,overruns,arrival,serve,
         queue_level,late,duplicate);
-    system_mixer #(1) mixer(clk,rst,tick,wr,addr,data,tag[31:0],bypass,inputs,raw,usb[287:0],
+    system_mixer #(1) mixer(clk,rst,tick,wr,addr,data,tag[31:0],bypass,inputs,raw,returns,
         aligned,playback,active,local_valid,have_usb && usb_enabled,have_net && serve,
-        outputs,audio_ready,mix_status);
+        outputs,mix_ready,mix_status);
     always @(posedge clk) begin
         if(rst) begin
             bypass<=0;
@@ -221,6 +244,9 @@ module betty_system(
             1,3: status<=mix_status;
             2: status<=group_status;
             10: status<=guard_status;
+`ifdef BETTY_POWER_PREVIEW
+            12: status<=power_status;
+`endif
 `ifdef BETTY_AUX_PREVIEW
             11: status<=aux_status;
 `endif

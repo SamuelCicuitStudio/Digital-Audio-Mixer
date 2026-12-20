@@ -74,8 +74,8 @@ def check_controller(xml):
         raise ValueError(("Missing or repeated STM32 function", routes))
     with (FPGA / "contracts/controller-pins.csv").open(encoding="utf8") as f:
         extra = list(csv.DictReader(f))
-    if len({r["net"] for r in extra}) != 25:
-        raise ValueError("Controller proposal needs 25 distinct nets")
+    if len({r["net"] for r in extra}) != 29:
+        raise ValueError("Controller proposal needs 29 distinct nets")
     routes.extend((r["function"], r["gpio"], r["ball"]) for r in extra)
     if len({b for _, _, b in routes}) != len(routes):
         raise ValueError("STM32 ball conflict")

@@ -18,6 +18,8 @@ Use 1.8 V on VCC, both VCCQ balls and bank 34. C589, C590 and C591 are 100 nF pr
 
 **Capacity example.** With 32-bit samples at 48 kHz, the raw maximum is 21.85 s for stereo or 3.64 s for 12 channels. Buffers, metadata and headroom reduce those times. Reserve the space for optional delays, effect history, capture windows or diagnostics. Contents disappear on power loss. The 64–256 MiB workloads later in this document remain sizing studies.
 
+The [word-level test](../experiments/hyperram/check.sh) exercises simulated HyperRAM transfers. This is a prototype behind the future physical interface. U6 loses its contents at power-off. Use [separate update flash](../../docs/architecture/OFFLINE-UPDATES.md) for retained images.
+
 **Controller work remaining.** Create a dedicated source-synchronous HyperBus interface. Check the proposed clock and strobe resources, I/O standard, bank and return placement before routing. Select an achievable clock from board flight times and I/O timing. The part speed grade is not a sign-off frequency. Constrain forwarded CK, bidirectional DQ and RWDS separately, including read capture centring, write setup/hold and output enable turnaround. Cross into the audio domain using bounded request and completion FIFOs. Verify reset, identification, latency changes, refresh, burst limits, masks, address walking and timeout recovery before enabling optional clients. No external stall may delay the dry path.
 
 ## First sizing exercise

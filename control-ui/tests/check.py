@@ -214,8 +214,63 @@ def test_console(browser, preview=False):
     op("goto", "Mixer")
     check("ins().length===0 && dest()===state.main")
     op("goto", "System")
+    op("settingsTab", "Details")
+    assert page.locator('#power-preview [data-power-mode="single"]').count() == 1
+    assert "20 V / 3 A" in page.text_content("#power-preview")
+    assert "no telemetry" in page.text_content("#power-preview")
+    op("settingsTab", "Session")
+    before_wifi = page.evaluate("JSON.stringify(state)")
+    op("settingsTab", "Wi-Fi")
+    page.select_option('[data-radio="mode"]', "APSTA")
+    page.click('[data-rf="scan"]')
+    page.click('[data-rf="connect"]')
+    assert "CH 11" in page.inner_text(".rf-readout")
+    assert page.input_value('[data-radio="channel"]') == "6"
+    page.click('[data-rf="loss"]')
+    assert "CH 11" in page.inner_text(".rf-readout")
+    page.click('[data-rf="pick"][data-id="1"]')
+    page.click('[data-rf="connect"]')
+    assert "5 GHz" in page.inner_text(".rf-readout")
+    assert page.input_value('[data-radio="channel"]') == "6"
+    op("settingsTab", "Update")
+    assert page.is_disabled('[data-rf="check"]')
+    page.select_option('[data-radio="online"]', "true")
+    page.click('[data-rf="check"]')
+    assert "unknown" in page.inner_text(".radio-console [role=status]")
+    page.select_option('[data-radio="source"]', "Local file")
+    page.set_input_files("#release-preview", {"name": "demo.bin", "mimeType": "application/octet-stream", "buffer": b"preview"})
+    assert "demo.bin" in page.inner_text(".radio-console [role=status]")
+    page.select_option('[data-radio="source"]', "USB drive")
+    page.click('[data-rf="drive"]')
+    assert page.is_disabled('[data-rf="install"]')
+    op("settingsTab", "Wi-Fi")
+    assert page.locator('[data-radio="mode"] option[value="Off"]').evaluate("option => option.disabled")
+    page.locator('[data-radio="mode"]').evaluate("""el=>{
+        el.value='Off';
+        el.dispatchEvent(new Event('change',{bubbles:true}));
+    }""")
+    assert page.input_value('[data-radio="mode"]') == "APSTA"
+    for path in ("usb","ethernet"):
+        page.select_option('[data-radio="path"]', path)
+        page.select_option('[data-radio="mode"]', "Off")
+        assert not page.locator('[data-rf="scan"]').count()
+        page.click('[data-rf="recover"]')
+        assert page.input_value('[data-radio="mode"]')=="AP"
+    page.fill('[data-radio="name"]', "My stage")
+    page.locator('[data-radio="name"]').press("Tab")
+    page.click('[data-rf="recover"]')
+    assert page.input_value('[data-radio="name"]')=="My stage"
+    page.click('[data-rf="defaults"]')
+    assert page.input_value('[data-radio="name"]')!="My stage"
+    assert page.evaluate("JSON.stringify(state)") == before_wifi
+    op("settingsTab", "Session")
     page.select_option("#units", "6")
     accept()
+    op("settingsTab", "Details")
+    assert page.locator('#power-preview [data-power-mode="rack"]').count() == 1
+    assert "USB cannot power a chain" in page.text_content("#power-preview")
+    assert "20 V / 3 A" not in page.text_content("#power-preview")
+    op("settingsTab", "Session")
     page.select_option("#pc", "2")
     accept()
     page.select_option("#mainUnit", "4")

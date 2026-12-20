@@ -83,6 +83,6 @@ for(const p of parts.sort((a,b)=>a.y_mm-b.y_mm||b.x_mm-a.x_mm)){
  };el(grid).append(b)
 }
 }
-supplyMap(data.balls,'grid','readout',49);supplyMap(data.memory,'ramgrid','ramout',59)
+supplyMap(data.balls,'grid','readout',63);supplyMap(data.memory,'ramgrid','ramout',74)
 el('search').oninput=fill;pick(1);el('C529').click();el('C589').click()
 </script></html>

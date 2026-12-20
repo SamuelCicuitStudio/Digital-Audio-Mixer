@@ -1,0 +1,205 @@
+<?xml version='1.0' encoding='utf-8'?>
+<export version="E">
+  <design>
+    <source>D:\Freelancer\PersonalProject\Digital-Audio-Mixer\fpga\build\c2\fixed-ac\try3\RPS\BETTY-RPS.kicad_sch</source>
+    <date>2026-12-20T01:39:22</date>
+    <tool>Eeschema 10.0.8</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>RPS-65-24 / isolated 24 V supply and W09</title>
+        <company />
+        <rev>C1</rev>
+        <date />
+        <source>BETTY-RPS.kicad_sch</source>
+        <comment number="1" value="" />
+        <comment number="2" value="" />
+        <comment number="3" value="" />
+        <comment number="4" value="" />
+        <comment number="5" value="" />
+        <comment number="6" value="" />
+        <comment number="7" value="" />
+        <comment number="8" value="" />
+        <comment number="9" value="" />
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="A1">
+      <value>RPS-65-24</value>
+      <datasheet>https://www.meanwell.com/Upload/PDF/RPS-65/RPS-65-spec.pdf</datasheet>
+      <fields>
+        <field name="Manufacturer">MEAN WELL</field>
+        <field name="MPN">RPS-65-24</field>
+        <field name="Voltage">24 V</field>
+        <field name="Current">2.71 A</field>
+        <field name="Power">65 W</field>
+        <field name="Assembly">Purchased module / no carrier PCB</field>
+        <field name="Footprint" />
+        <field name="Datasheet">https://www.meanwell.com/Upload/PDF/RPS-65/RPS-65-spec.pdf</field>
+        <field name="Description" />
+      </fields>
+      <libsource lib="Studio" part="Device_A1" description="" />
+      <property name="Manufacturer" value="MEAN WELL" />
+      <property name="MPN" value="RPS-65-24" />
+      <property name="Voltage" value="24 V" />
+      <property name="Current" value="2.71 A" />
+      <property name="Power" value="65 W" />
+      <property name="Assembly" value="Purchased module / no carrier PCB" />
+      <property name="Sheetname" value="BETTY-RPS" />
+      <property name="Sheetfile" value="BETTY-RPS.kicad_sch" />
+      <sheetpath names="/" tstamps="/" />
+      <tstamps>a50e6b13-8a31-58a8-9572-4040a252138a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="IN1" />
+            <pin num="IN3" />
+            <pin num="OUT1" />
+            <pin num="OUT2" />
+            <pin num="OUT3" />
+            <pin num="OUT4" />
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J1">
+      <value>VHR-3N</value>
+      <datasheet>https://www.jst-mfg.com/product/pdf/eng/eVH.pdf</datasheet>
+      <description>Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <fields>
+        <field name="Manufacturer">JST</field>
+        <field name="MPN">VHR-3N</field>
+        <field name="Assembly">Harness study / hold</field>
+        <field name="Footprint" />
+        <field name="Datasheet">https://www.jst-mfg.com/product/pdf/eng/eVH.pdf</field>
+        <field name="Description">Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <libsource lib="Studio_Connector" part="Conn_01x03_943ed62d1b6b7dee" description="" />
+      <property name="Manufacturer" value="JST" />
+      <property name="MPN" value="VHR-3N" />
+      <property name="Assembly" value="Harness study / hold" />
+      <property name="Sheetname" value="BETTY-RPS" />
+      <property name="Sheetfile" value="BETTY-RPS.kicad_sch" />
+      <sheetpath names="/" tstamps="/" />
+      <tstamps>eee492c2-0bcc-5c64-9ba0-9b0765ad698d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1" />
+            <pin num="2" />
+            <pin num="3" />
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J2">
+      <value>VHR-4N</value>
+      <datasheet>https://www.jst-mfg.com/product/pdf/eng/eVH.pdf</datasheet>
+      <description>Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <fields>
+        <field name="Manufacturer">JST</field>
+        <field name="MPN">VHR-4N</field>
+        <field name="Assembly">Harness study / hold</field>
+        <field name="Footprint" />
+        <field name="Datasheet">https://www.jst-mfg.com/product/pdf/eng/eVH.pdf</field>
+        <field name="Description">Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <libsource lib="Studio_Connector" part="Conn_01x04_0aa3a4191c30db46" description="" />
+      <property name="Manufacturer" value="JST" />
+      <property name="MPN" value="VHR-4N" />
+      <property name="Assembly" value="Harness study / hold" />
+      <property name="Sheetname" value="BETTY-RPS" />
+      <property name="Sheetfile" value="BETTY-RPS.kicad_sch" />
+      <sheetpath names="/" tstamps="/" />
+      <tstamps>461d4c5f-ee09-5aad-b45c-2e69c515d37c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1" />
+            <pin num="2" />
+            <pin num="3" />
+            <pin num="4" />
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Studio" part="Device_A1">
+      <fields>
+        <field name="Reference">A1</field>
+        <field name="Value">RPS-65-24</field>
+        <field name="Footprint" />
+        <field name="Datasheet" />
+        <field name="Description" />
+      </fields>
+      <pins>
+        <pin num="IN1" name="CN1.1_N" type="passive" />
+        <pin num="IN3" name="CN1.3_L" type="passive" />
+        <pin num="OUT1" name="CN2.1_+V" type="passive" />
+        <pin num="OUT2" name="CN2.2_+V" type="power_out" />
+        <pin num="OUT3" name="CN2.3_-V" type="power_out" />
+        <pin num="OUT4" name="CN2.4_-V" type="passive" />
+      </pins>
+    </libpart>
+    <libpart lib="Studio_Connector" part="Conn_01x03_943ed62d1b6b7dee">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x03</field>
+        <field name="Footprint" />
+        <field name="Datasheet" />
+        <field name="Description" />
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive" />
+        <pin num="2" name="Pin_2" type="passive" />
+        <pin num="3" name="Pin_3" type="passive" />
+      </pins>
+    </libpart>
+    <libpart lib="Studio_Connector" part="Conn_01x04_0aa3a4191c30db46">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x04</field>
+        <field name="Footprint" />
+        <field name="Datasheet" />
+        <field name="Description" />
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive" />
+        <pin num="2" name="Pin_2" type="passive" />
+        <pin num="3" name="Pin_3" type="passive" />
+        <pin num="4" name="Pin_4" type="passive" />
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries />
+  <nets>
+    <net code="1" name="/ENTRY_L" class="Default">
+      <node ref="A1" pin="IN3" pinfunction="CN1.3_L_IN3" pintype="passive" />
+      <node ref="J1" pin="3" pinfunction="Pin_3_3" pintype="passive" />
+    </net>
+    <net code="2" name="/ENTRY_N" class="Default">
+      <node ref="A1" pin="IN1" pinfunction="CN1.1_N_IN1" pintype="passive" />
+      <node ref="J1" pin="1" pinfunction="Pin_1_1" pintype="passive" />
+    </net>
+    <net code="3" name="AC_24V" class="Default">
+      <node ref="A1" pin="OUT1" pinfunction="CN2.1_+V_OUT1" pintype="passive" />
+      <node ref="A1" pin="OUT2" pinfunction="CN2.2_+V_OUT2" pintype="power_out" />
+      <node ref="J2" pin="2" pinfunction="Pin_2_2" pintype="passive" />
+    </net>
+    <net code="4" name="GND" class="Default">
+      <node ref="A1" pin="OUT3" pinfunction="CN2.3_-V_OUT3" pintype="power_out" />
+      <node ref="A1" pin="OUT4" pinfunction="CN2.4_-V_OUT4" pintype="passive" />
+      <node ref="J2" pin="3" pinfunction="Pin_3_3" pintype="passive" />
+    </net>
+    <net code="5" name="unconnected-(J1-Pin_2-Pad2)" class="Default">
+      <node ref="J1" pin="2" pinfunction="Pin_2_2" pintype="passive+no_connect" />
+    </net>
+    <net code="6" name="unconnected-(J2-Pin_1-Pad1)" class="Default">
+      <node ref="J2" pin="1" pinfunction="Pin_1_1" pintype="passive+no_connect" />
+    </net>
+    <net code="7" name="unconnected-(J2-Pin_4-Pad4)" class="Default">
+      <node ref="J2" pin="4" pinfunction="Pin_4_4" pintype="passive+no_connect" />
+    </net>
+  </nets>
+</export>

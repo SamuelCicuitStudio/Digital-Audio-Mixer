@@ -58,8 +58,8 @@ def views(browser, cache):
     for name, camera, w, h, yaw, pitch in shots:
         page.set_viewport_size({"width": w, "height": h})
         data = page.evaluate(
-            """([view, yaw, pitch])=>{
-            camera(view);heading=yaw;tilt=pitch;
+            """([view, yaw, pitch, rack])=>{
+            camera(view);$('dock').checked=rack;heading=yaw;tilt=pitch;
             $('dims').checked=false;paint();
             const coords=Object.fromEntries(ports.map(p=> {
                 const [u,v] = project([p.X,p.D,p.Y],'CASE');
@@ -67,7 +67,7 @@ def views(browser, cache):
             }));
             return {image:can.toDataURL(), coords};
         }""",
-            [camera, yaw, pitch],
+            [camera, yaw, pitch, name not in ("hero","desk")],
         )
         (cache / (name + ".png")).write_bytes(png(data["image"]))
         markers[name] = data["coords"]
@@ -103,14 +103,14 @@ def encode(cache, encoder):
         # Only the chassis and the operator's connectors belong in the review.
         if (
             kind not in {"cover", "handle", "panel", "shell", "foot", "part"}
-            and key not in ("AC-IO", "IEC-IN")
+            and key not in ("AC-IO", "IEC-IN", "rack dock")
         ):
             continue
         if key.startswith("W") and key[1:].isdigit():
             continue
         assert max(tris) < n
         counts[key] += 1
-        tag = key if counts[key] == 1 else f"{key}-{counts[key]}"
+        tag = (key if counts[key] == 1 else f"{key}-{counts[key]}").replace(" ", "-")
         rgb = " ".join(f"{v / 255:.6f}" for v in bytes.fromhex(color[1:]))
         out.append(f"{tag} {rgb} {n} {m}")
         out.append(
@@ -124,7 +124,7 @@ def encode(cache, encoder):
     assert offset == len(data)
     assert all(
         counts[k]
-        for k in ("F01", "F12", "MAIN-R", "MAIN-L", "AC-IO", "IEC-IN", "front", "rear", "USB-C")
+        for k in ("F01", "F12", "MAIN-R", "MAIN-L", "AC-IO", "IEC-IN", "rack dock", "front", "rear", "USB-C", "WIFI-SETUP")
     )
     result = cache / "betty.prc"
     subprocess.run(

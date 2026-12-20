@@ -72,20 +72,22 @@ def ethernet(name):
 
 
 def radio():
-    # Espressif ESP32-C5-WROOM-1U v1.3 figures 10-2 and 11-2.
+    # ESP32-C5-MINI-1U v1.4, figures 3-2, 10-2 and 11-2. Top view.
     p = Pattern()
-    for i in range(14):
-        y = -10.6+1.69+i*1.27
-        p.pad(i+1, -8.75, y, 1.5, .9, "rect")
-        p.pad(28-i, 8.75, y, 1.5, .9, "rect")
-    for i in range(3):
-        p.pad(30+i, 4-i*1.27, -10.35, .9, 1.5, "rect")
-    for x in (-1.7,0,1.7):
-        for y in (-1.7,0,1.7):
-            p.pad(29, .8298+x, -.322+y, 1.3, 1.3, "rect")
-    p.rect(4.7,-9.52,7.3,-6.92,"F.Fab")
-    write(p,"ESP32-C5-WROOM-1U","External antenna. ANT1 at 6,-8.22 from centre.",
-          [*range(1,33), *([29]*8)],(18,21.2),smd=True)
+    for i in range(15):
+        t = (i-7)*.85
+        p.pad(1+i, -7, t, .8, .4, "rect")
+        p.pad(16+i, t, 7, .4, .8, "rect")
+        p.pad(31+i, 7, -t, .8, .4, "rect")
+        p.pad(46+i, -t, -7, .4, .8, "rect")
+    for pad,(x,y) in enumerate(((-7,-7),(-7,7),(7,7),(7,-7)),62):
+        p.pad(pad,x,y,.8,.8,"rect")
+    for x in (-1.65,0,1.65):
+        for y in (-1.65,0,1.65):
+            p.pad(61,x,y,1.2,1.2,"rect")
+    p.rect(5.17,-7,6.97,-5.20,"F.Fab")
+    write(p,"ESP32-C5-MINI-1U","W10 ANT1 MHF IV at 6.07,-6.10. ANT2 pad 49 open.",
+          [*range(1,66), *([61]*8)],(15.4,15.4),smd=True)
 
 
 def quad(name, body, n, pitch, span, width, ep, pieces):

@@ -30,6 +30,7 @@ The [four-page assembly mock-up](../../docs/architecture/visuals/mockup-a4.pdf) 
 | WI-FI · CONTROL ONLY | One external antenna for the control hotspot. |
 | NETWORK / USB-C | Gigabit Ethernet carries computer audio, control and discovery. USB-C carries local USB 2.0 audio and service as a design target. [USB power roles](../../docs/decisions/ADR-004.md) remain open. |
 | PHONES / LEVEL | Full-size **6.35 mm stereo TRS** for Main L/R. The knob affects only this jack. The ticks provide a visual reference without claiming calibrated gain. |
+| WIFI SETUP | Recessed SW1. Release after 5 seconds to restore the tablet hotspot. At 15 seconds restore network defaults only. |
 | LINK A / LINK B | Chain the previous unit’s B to the next unit’s A. Use front Ethernet for LAN access. |
 | Rear identification | Enter the actual hardware revision and serial number at assembly. Use the serial for the app and service record, independently of the mixer’s position in a chain. |
 | Handbook | The QR opens the [project documentation](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/tree/main/docs). It contains no credentials or device-specific data. |

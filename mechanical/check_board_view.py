@@ -22,14 +22,25 @@ def coordinates():
     assert math.isclose(sum(float(b["blank_mm2"]) for b in boards.values()), 27515.9)
     ports = rows("connectors")
     mounts = rows("mounts")
-    assert len(ports) == 38 and len(mounts) == 46
+    assert len(ports) == 43 and len(mounts) == 52
     gaps = {(g["object_a"], g["object_b"]): float(g["nominal_mm"]) for g in rows("gaps")}
     assert gaps["BAY/AC-IO", "BAY/IEC-IN"] >= 5.3
     assert gaps["BAY/tray", "BAY/entry space"] >= 5
-    for key in ("selector", "Fan_support", "AC-IO", "IEC-IN", "entry space"):
+    assert {(float(m["X"]),float(m["D"]),float(m["diameter_mm"])) for m in mounts
+            if m["key"]=="RPS-65"} == set(itertools.product((9.175,79.025),(45.175,89.625),(3.2,)))
+    assert gaps["BAY/rack dock","BAY/entry space"] >= 4
+    assert gaps["LOOM/W09","BAY/rack dock"] > 0
+    for key in ("rack dock", "Fan_support", "AC-IO", "IEC-IN", "entry space"):
         assert gaps["BAY/supply", "BAY/" + key] > 0, key
     assert {(float(m["X"]),float(m["Y"]),float(m["diameter_mm"])) for m in mounts
             if m["key"]=="AC-IO"} == set(itertools.product((23,73),(45.8,70.2),(3.2,)))
+    dock, = [p for p in ports if p["key"]=="AC-IO"]
+    assert float(dock["D"])==188.25
+    assert gaps["BAY/rack dock","BAY/IEC-IN"] > 0
+    assert gaps["BAY/rack dock","MAIN/LINK-B"] > 0
+    switch, = [p for p in ports if p["key"]=="WIFI-SETUP"]
+    assert switch["board"]=="MAIN" and switch["part"]=="EVQP7A01P"
+    assert [float(switch[k]) for k in ("X","D","Y")]==[209,135.25,28.1]
     for p in ports:
         if p["board"] in boards:
             b = boards[p["board"]]
@@ -71,6 +82,17 @@ def run():
         assert page.evaluate("model.usbReserveOverlap") == 0.68
         assert page.evaluate("ports.find(p=>p.key==='USB-C').Y") == 25.18
         page.locator("#scene").screenshot(path=here / "board-view.png")
+        page.click("[data-mode=ac]")
+        page.locator("#options summary").click()
+        page.uncheck("#dock")
+        page.wait_for_function("!queued")
+        assert page.evaluate("""!parts.some(p=>['AC-IO','rack dock'].includes(p.k)&&shown(p))
+                            && parts.some(p=>p.k==='IEC-IN'&&hit.includes(p.i))""")
+        page.locator("#scene").screenshot(path=here / "desk-view.png")
+        page.check("#dock")
+        page.locator("#options summary").click()
+        page.wait_for_function("!queued")
+        assert page.evaluate("['AC-IO','rack dock'].every(k=>parts.some(p=>p.k===k&&hit.includes(p.i)))")
         page.click("[data-mode=angle]")
         page.uncheck("#cover")
         page.wait_for_function("!queued")

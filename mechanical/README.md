@@ -1,8 +1,14 @@
 # Betty · Mixer case and connector fit study
 
+For the [iPad and Android tablet workflow](../docs/FEATURES.md#mix-from-a-tablet), the [mixer controls](../control-ui/assets/previews/tablet-mix.png) reside on the tablet. The recessed rear WIFI SETUP switch restores access if the wireless connection is lost.
+
 **[Open the C1 board assembly in 3D](board-fit.html)** · [Board dimensions, connector coordinates and mounting order](BOARD-FIT.md) · [C1 STEP](board-fit.step)
 
-C1 proposes six custom boards and a separate supply bay. The two rear LINK ports sit on MAIN. LEVEL shares the USB board. The antenna attaches to the panel and uses a coax lead. The shell, formed lid, print artwork and internal boards share a single coordinate frame.
+C1 proposes six custom boards and a separate supply bay. The two rear LINK ports and recessed WIFI SETUP switch sit on MAIN. [Switch dimensions and tablet recovery](PACKAGING.md#panel-seating) use the same STEP and panel axes. LEVEL shares the USB board. The antenna attaches to the panel and uses a coax lead. The shell, formed lid, print artwork and internal boards share a single coordinate frame.
+
+## Fixed-inlet alternative under review
+
+[Compare desk, rack and local-off states](fixed-inlets.html). The [unpowered packaging check](fixed-inlets.py) places both connector types on the case, with a selector volume above the converter. Run `python -B mechanical/fixed-inlets.py --step` with the local Neutrik, MEAN WELL and Noctua models to save the partial assembly in `vendor/fixed-inlets-study.step`. Source isolation and a plug interlock remain open. The C1 assembly below retains the earlier dock for comparison.
 
 ## Finished assembly
 
@@ -24,7 +30,7 @@ The [forming model](lid.py) follows [Betty.svg](labels/Betty.svg) in an 84 × 84
 
 Choose **Artwork** to see or hide the artwork on both faces. Download the [two Betty stickers on A4](labels/Betty-labels-A4.pdf) here or from the offline viewer. [Fit and identification notes](labels/README.md) explain the serial, hardware revision and prototype power fields.
 
-Use [Enclosure](board-fit.html#angle), [Front](board-fit.html#front), [Rear](board-fit.html#rear) and [Lid](board-fit.html#lid) for the finish. Open [Rear power](board-fit.html#ac) to compare the upper TRUE1 IN/OUT pair with the lower IEC inlet and local rocker. The [crosswise 24 V supply](board-fit.html#bay) frees 36.2 mm behind it. Choose only one feed. Input isolation and switching remain open. Use [Inside](board-fit.html), [Exploded](board-fit.html#spread) and [PCB plan](board-fit.html#top) for the same parts with the shell removed. Select [MAIN](board-fit.html#MAIN) to inspect the FPGA, STM32 and HyperRAM. The [parts and placement notes](PACKAGING.md) cover the trial cutouts.
+Use [Enclosure](board-fit.html#angle), [Front](board-fit.html#front), [Rear](board-fit.html#rear) and [Lid](board-fit.html#lid) for the finish. Open [Rear power](board-fit.html#ac) to compare the upper TRUE1 IN/OUT pair with the lower IEC inlet and local rocker. The [RPS-65-24 board and open carrier](board-fit.html#bay) keep the exhaust in place. Open **Assembly layers** and clear **Service space** to see the CN2 cable and selector reserve. Choose only one feed. Input isolation and switching remain open. Use [Inside](board-fit.html), [Exploded](board-fit.html#spread) and [PCB plan](board-fit.html#top) for the same parts with the shell removed. Select [MAIN](board-fit.html#MAIN) to inspect the FPGA, STM32 and HyperRAM. The [parts and placement notes](PACKAGING.md) cover the trial cutouts.
 
 [![Board and fan layout](board-plan.svg)](PACKAGING.md#pcb-placement-limits)
 
@@ -68,7 +74,7 @@ Use a conservative 25.6 × 28.9 rear body and terminal rectangle per position. T
 
 **Model check.** Take the single solid from each supplier file, excluding loose drawing geometry. Intersect it with a 1.5 mm slab from local Z 0 to +1.5 after subtracting the three reference holes. The NCJ6FA-H intersects in two regions, about 0.013 mm³ combined, up to 0.245 mm deep. The NC3MAH intersects in one region of about 0.065 mm³, up to 0.507 mm deep. These are local features. The CAD check alone cannot determine their intended contact or whether the part seats correctly. Check the mounting datum, fastening and sample panel before altering hole sizes.
 
-The upper rack inlet and outlet use the [NAC3PX-TOP drawing](https://www.neutrik.com/media/12881/download/st-nac3px-top.PDF?v=1). To check this supplier part separately, save its STEP as `mechanical/vendor/NAC3PX-TOP.stp` and run `python -B mechanical/check-fit.py --with-ac`. The check covers the flange, opening and four fastener axes. It excludes cable boots and the proposed unwired IEC module. See the [power bay dimensions](PACKAGING.md#pcb-placement-limits) for the remaining fit checks.
+The unmated rack configuration reaches D 199.96 mm from the case front. The removable rack dock occupies the desk cord inlet. Hide **Rack dock** to see the desk arrangement. The upper rack inlet and outlet use the [NAC3PX-TOP drawing](https://www.neutrik.com/media/12881/download/st-nac3px-top.PDF?v=1). To check this supplier part separately, save its STEP as `mechanical/vendor/NAC3PX-TOP.stp` and run `python -B mechanical/check-fit.py --with-ac`. The check covers the flange, opening and four fastener axes. It excludes cable boots and the C13 coupling and KEB2 snap fit. See the [power bay dimensions](PACKAGING.md#pcb-placement-limits) for the remaining fit checks.
 
 ## Reproduce the study
 
@@ -94,11 +100,14 @@ Optional supplier checks use local files in `mechanical/vendor`. Keep their orig
 | [Neutrik combination inlet / outlet](https://www.neutrik.com/media/12886/download/NAC3PX-TOP.stp?v=2) | `NAC3PX-TOP.stp` |
 | [B-series Ethernet](https://www.neutrik.com/media/16806/download/ne8fbh-m-gb.stp?v=2) | `NE8FBH-M-GB.stp` |
 | [D-series LINK](https://www.neutrik.com/media/16808/download/ne8fdh-m-gb.stp?v=1) | `NE8FDH-M-GB.stp` |
+| [RPS-65 outline](https://www.meanwell.com/upload/pdf/RPS-65/RPS-65-3D.zip) | Extract `RPS-65.stp`. Use the [drawing](https://www.meanwell.com/Upload/PDF/RPS-65/RPS-65-SPEC.PDF#page=4) for lead projection and mounting dimensions. |
 | [Noctua archive](https://cdn.noctua.at/media/46800471/NF-A4x10_Public-CAD.zip?download=true) | Extract `NF-A4x10_public-CAD.stp` |
 
 ```sh
 python mechanical/board_fit.py --vendor
 python mechanical/check-fit.py --with-vendor
+# Check only the supply, exhaust and rack inlet with their vendor files
+python mechanical/check-fit.py --with-supply --with-ac
 ```
 
 The optional build writes a private version of the same six-board assembly to `vendor/board-fit.step` with separate bounds, clearance and seating checks. Finish [V11](../docs/validation/TEST-PLAN.md#v11-mixer-fit) before releasing hardware.

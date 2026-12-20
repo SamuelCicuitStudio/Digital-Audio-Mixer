@@ -82,8 +82,8 @@ class Board:
         write(self.data["name"] + ".json", self.data)
 
 
-RAILS = set("P48 VBUS 24V_IN 5V 3V3 1V8 1V0 2V5 1V0_PHY 3V3_A AVP5 AVN5".split())
-RETURNS = {"GND", "CHASSIS"}
+RAILS = set("P48 PH_REG PD_LDO33 PD_SINK PD_5V AC_24V VBUS 24V_IN 5V 3V3 1V8 1V0 2V5 1V0_PHY 3V3_A AVP5 AVN5".split())
+RETURNS = {"GND", "CHASSIS", "PH_RTN"}
 seats = {(r["board"], r["key"]): r for r in rows("mechanical/board-connectors.csv")}
 boards = {
     k: Board(k, t)
@@ -219,7 +219,13 @@ def supply_entry(board, ref, number, net):
 
 def entries():
     # U81.3 and .4 are the same regulated output. Mark one for ERC.
-    supply_entry(boards["MAIN"], "U81", 3, "P48")
+    supply_entry(boards["MAIN"], "U81", 3, "PH_REG")
+    supply_entry(boards["MAIN"], "U87", 15, "P48")
+    supply_entry(boards["MAIN"], "U87", 8, "PH_RTN")
+    supply_entry(boards["MAIN"], "U5", 1, "PD_LDO33")
+    supply_entry(boards["MAIN"], "U5", 20, "PD_SINK")
+    supply_entry(boards["MAIN"], "U86", 4, "PD_5V")
+    supply_entry(boards["MAIN"], "D13", 1, "24V_IN")
     for b in ("TOP", "BOT"):
         supply_entry(boards[b], "J8", 6, "GND")
     # Proposed shell bond at TOP J1 and return distributed through W01.
@@ -230,7 +236,7 @@ def entries():
     supply_entry(boards["USB"], "J1", "A4", "VBUS")
     supply_entry(main, "J101", 38, "CHASSIS")
     supply_entry(main, "J108", 8, "VBUS")
-    supply_entry(main, "J109", 1, "24V_IN")
+    supply_entry(main, "J109", 1, "AC_24V")
     supply_entry(main, "J109", 2, "GND")
     supply_entry(main, "U60", 8, "5V")
     supply_entry(main, "U61", 3, "AVP5")
@@ -305,8 +311,8 @@ def carriers():
         "J108",
         ["GND", "USB_DM", "USB_DP", "GND", "CC1", "CC2", "GND", "VBUS", "VBUS", "CHASSIS"],
     )
-    header(main, "J109", "W09", ["24V_IN", "GND"])
-    main.note("J109", "DC proposal only. Supplier interface and input protection pending.")
+    header(main, "J109", "W09", ["AC_24V", "GND"])
+    main.note("J109", "RPS-65-24 CN2 to J109. Isolated 24 V only. Check input protection.")
 
 
 if __name__ == "__main__":
@@ -317,6 +323,9 @@ if __name__ == "__main__":
 
     populate(main, rows, profile, facts)
     entries()
+    import rps
+    boards["RPS"] = Board("RPS", "RPS-65-24 / isolated 24 V supply and W09")
+    cables.append(rps.populate(boards["RPS"], facts))
     for b in boards.values():
         b.save()
     # Studio's explicit circuit model supports a power flag after each
@@ -348,6 +357,8 @@ if __name__ == "__main__":
             assert len(feeds) == 1 and feeds[0]["value"] == "10R"
             assert rail in model["power_nets"]
             model["flags"] = [rail]
+    import channels
+    channels.organize(tree)
     write("MAIN.studio.json", tree)
     write(
         "BETTY.json",

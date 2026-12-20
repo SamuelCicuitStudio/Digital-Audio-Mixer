@@ -1,0 +1,76 @@
+/* SPDX-License-Identifier: MIT */
+.radio-page .radio-console {
+  overflow: auto;
+  min-height: 0;
+  padding: 0 2px 12px;
+}
+.radio-console .rf-label {
+  margin-bottom: 10px;
+  font: 12px var(--mono);
+  color: var(--orange);
+}
+.rf-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 12px;
+  align-items: start;
+}
+.rf-stack, .rf-grid .panel, .rf-scan {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.rf-grid .panel {
+  padding: 14px;
+  align-content: start;
+  overflow-wrap: anywhere;
+}
+.rf-grid h2, .rf-grid p, .rf-grid dl, .rf-grid dd {
+  margin: 0;
+}
+.rf-grid label, .rf-grid dl div, .rf-readout {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+.rf-grid label, .rf-grid dt, .rf-grid p, .rf-scan small {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.radio-console input, .radio-console select {
+  min-width: 0;
+  max-width: 100%;
+  padding: 7px;
+  color: var(--ink);
+  background: var(--raised);
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+}
+.radio-console input { width: min(100%, 152px); }
+.radio-console input[type=file] {width: 100%;}
+.rf-grid .panel button {
+  height: auto;
+  min-height: 34px;
+  white-space: normal;
+  padding: 7px;
+}
+.rf-grid dl div {border-top: 1px solid var(--edge);padding: 6px 0;}
+.rf-grid dd {font: 12px var(--mono);max-width: 100%;}
+.rf-readout, .rf-warning {color: var(--accent);}
+.rf-readout strong {font: 20px var(--mono);}
+.rf-readout span {font: 14px var(--mono);}
+.rf-scan button {display: grid;gap: 4px;text-align: left;}
+.rf-scan button[aria-pressed=true] small {color: inherit;}
+@media (max-width: 960px) {
+  .rf-grid {grid-template-columns: repeat(2,minmax(0,1fr));}
+  .radio-stats {grid-column: 1 / -1;}
+  .radio-stats dl {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap: 16px;}
+}
+@media (max-width: 640px) {
+  .rf-grid, .radio-stats dl {grid-template-columns:minmax(0,1fr);}
+  .system-page .page-head {flex-wrap:wrap;gap:5px;}
+  .system-page .page-head .seg button {padding-inline:7px;}
+}

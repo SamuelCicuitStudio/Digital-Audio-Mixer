@@ -27,10 +27,12 @@ The optional group names the settings master and an ordered list of one to six d
 
 ## Phone and tablet bridge
 
-A native shell can inject `window.BettyApp` before loading [index.html](../index.html). The UI opens Boards and requests discovery at startup. The app owns local network permission, device discovery, controller selection, authentication and connection loss. The shell implements `request(method, body)`, returning a promise for the same decoded JSON as the gateway. The UI waits up to five seconds per request.
+The Android tablet and phone, iPad, iPhone, Windows and macOS clients bundle the interface, fonts, artwork and protocol adapter. They open without a browser or asset server. A native shell can inject `window.BettyApp` before loading [index.html](../index.html). The UI opens Boards and requests discovery at startup. The app owns local network permission, device discovery, controller selection, authentication and connection loss. The shell implements `request(method, body)`, returning a promise for the same decoded JSON as the gateway. The UI waits up to five seconds per request.
 
 | Method | Body | Equivalent gateway request |
 | --- | --- | --- |
+| `find` | None | App discovery only. Return `{version:1,mixers:[{id,name,path}]}`. Collapse paths by unit ID. A candidate cannot control the mixer. |
+| `connect` | `{id}` | App verifies the selected identity and opens an authorized session. Return a version 1 roster containing that ID. |
 | `discover` | None | `GET /api/betty/boards` |
 | `list` | `{group}` | `GET /api/betty/scenes` |
 | `save` | `{version: 1, group, scene}` | `POST /api/betty/scenes` |

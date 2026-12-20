@@ -133,7 +133,11 @@ function routeDialog(i, to) {
     },
   );
 }
+function systemTabs() {
+  return choices("settingsTab", ["Session", "Details", "Wi-Fi", "Update"].map(t => [t, t]), ui.settingsTab || "Session");
+}
 function systemPage() {
+  if (["Wi-Fi", "Update"].includes(ui.settingsTab)) return radioPreview.page();
   const count = state.count;
   const profile = boundGroup() ? pcProfile() : null;
   return `<div class="page system-page ${ui.settingsTab === "Details" ? "show-info" : ""}">${pageHead(
@@ -141,14 +145,7 @@ function systemPage() {
     boundGroup()
       ? "Gateway profiles loaded · mixer and metering remain simulated."
       : "Preview session · Clock, transport and metering are simulated.",
-    choices(
-      "settingsTab",
-      [
-        ["Session", "Session"],
-        ["Details", "Details"],
-      ],
-      ui.settingsTab || "Session",
-    ),
+    systemTabs(),
   )}
  <div class="system-grid"><div class="panel"><h2>Audio clock</h2><p>Choose a sample rate for all linked units.</p>${choices(
    "rate",
@@ -156,7 +153,7 @@ function systemPage() {
    state.rate,
  )}
  <p>24-bit PCM · 32-bit TDM slots. Physical clock qualification is pending.</p></div>
- <div class="panel details"><h2>Control access</h2><p>${icon("wifi", 15)} Wi-Fi hotspot or wired NETWORK</p><p>Control and meters only over Wi-Fi. A web controller can run on an MCU or a Linux host. Processor choice is open.</p></div>
+ <div class="panel details"><h2>Control access</h2><p>${icon("wifi", 15)} Wi-Fi or wired NETWORK</p><p>The ESP32-C5 serves hotspot and station clients. The STM32 checks permissions. Wireless carries control, meters and updates. Audio stays on wired links.</p></div>
  <div class="panel"><h2>Linked mixers</h2><label class="row between">Main L/R output<select id="mainUnit">${opts(unitOptions(), state.mainUnit)}</select></label><label class="row between">Units<select id="units">${opts(
    Array.from({ length: 6 }, (_, i) => [i + 1, i + 1 + " × Betty"]),
    count,
@@ -169,8 +166,12 @@ function systemPage() {
  <div class="panel"><h2>Computer audio</h2><div class="row between">NETWORK <button data-op="network" ${pressed(state.network)} ${profile && !profile.network ? "disabled" : ""}>${state.network ? "On" : "Off"}</button></div><p>${state.network ? count * 12 + " capture + playback slots via " + unitName(state.pc) : "No network session"}</p>
  <div class="row between">USB audio <button data-op="usb" ${pressed(state.usb)} ${(!state.network && count > 1) || (profile && !profile.usb) ? "disabled" : ""}>${state.usb ? "On" : "Off"}</button></div>
  <p>${state.usb ? "12 local slots on " + unitName(state.pc) : "No USB session"}. USB stays local to the serving mixer. PHONES always follows Main L/R.</p></div></div>
- <div class="panel details"><h2>Power · design preview</h2>
- <p><b>One feed per mixer.</b> On a desk, use the lower IEC inlet. In a rack, the upper TRUE1 IN and OUT would carry power from either end. Leave IEC empty. The rocker controls this mixer only. OUT can stay live.</p>
- <p>USB audio is separate from power. PC-powered operation and phone charging are unavailable on C1. Linked mixers each need local AC. Keep the prototype unpowered.</p></div>
+ <div id="power-preview" class="panel details"><h2>Power · design preview</h2>
+ <p data-power-mode="${count > 1 ? "rack" : "single"}"><b>${count > 1 ? count + " linked mixers" : "One mixer"}</b> · ${count > 1
+   ? "Each mixer needs AC. USB cannot power a chain. The rated chain length is still under review."
+   : "Standalone USB input targets 20 V / 3 A from a compatible PC or charger. A charger leaves Wi-Fi and NETWORK available."}</p>
+ <p><b>One feed per mixer.</b> The desk cord and the removable TRUE1 rack dock share one IEC inlet. The rocker controls this mixer only. Rack OUT can stay live. LINK carries no power.</p>
+ <p><b>Cooling · no telemetry.</b> Fan speed and supply air temperature are unavailable in this preview. Power grants stay blocked until the hardware is qualified.</p>
+ <p>The USB switch previews audio only. Charging up to 5 V / 3 A requires AC and spare capacity. USB power modes are disabled on C1. Keep the prototype unpowered.</p></div>
  <div class="panel details"><h2>Review scope</h2><p>Simulated meters and routing. Channel settings are editable. Hardware I/O, audio streaming, measured gain reduction, physical protection and synchronized recall still need integration.</p><p>Main L/R processing and EQ spectrum are previews. The optional mic is on this browser only. LINK currently carries raw sources. A single processed mix across all boxes needs additional FPGA work. Hardware spectrum transport, additional effects and virtual soundcard drivers are pending.</p></div></div>`;
 }

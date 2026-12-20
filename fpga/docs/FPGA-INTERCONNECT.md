@@ -30,7 +30,7 @@ These are the parts to draw and evaluate on the first prototype. The labels belo
 | Control, USB audio and recovery | 1 × ST **STM32H7S3L8H6** | [USB 2.0 High Speed device](#front-usb-c-electrical-connections), two SAI blocks, supervisory control and SDMMC1 |
 | USB power negotiation | 1 × TI [**TPS25751DREFR**](https://www.ti.com/product/TPS25751/part-details/TPS25751DREFR) | CC1, CC2 and protected VBUS path. The STM32 handles D+ and D− |
 | USB audio logic levels | 1 × TI [**SN74AXC4T774**](https://www.ti.com/lit/ds/symlink/sn74axc4t774.pdf) | [Four TDM data lines](#the-six-fpga-connections-for-usb-audio) between 3.3 V and 1.8 V. Separate clock fanout |
-| Hotspot and web server | 1 × Espressif [**ESP32-C5-WROOM-1U-N16R8**](https://documentation.espressif.com/esp32-c5-wroom-1_wroom-1u_datasheet_en.pdf#page=4) | [Four-bit SDIO](#controller-to-wi-fi-connection), 16 MB flash, 8 MB PSRAM and an external antenna |
+| Wireless control | 1 × Espressif [**ESP32-C5-MINI-1U-N4**](https://documentation.espressif.com/esp32-c5-mini-1_mini-1u_datasheet_en.pdf#page=4) | [Four-bit SDIO](#controller-to-wi-fi-connection), 4 MiB flash, no PSRAM and one external dual-band antenna |
 | FLEX input conversion | 2 × Cirrus Logic [**CS5308P-DN**](https://statics.cirrus.com/pubs/proDatasheet/CS5308P_Datasheet.pdf#page=93) | [Two eight-channel ADCs](#converter-wiring-and-clocks), twelve positions used |
 | FLEX and Main conversion | 2 × Cirrus Logic [**CS4308P-DN**](https://statics.cirrus.com/pubs/proDatasheet/CS4308P_DS1317A3.pdf#page=73) | [Two eight-channel DACs](#converter-wiring-and-clocks), fourteen positions used |
 | Headphone LEVEL | 1 × Alps Alpine **RK09K1130A5R** | [Knob → STM32 ADC](#main-aux-phones-and-level) → stereo headphone level |
@@ -181,7 +181,7 @@ The paths through the contact selector are mutually exclusive. The drawings show
 | `OUT_MUTE[n]`, `DRV_FAULT[n]` | Inhibit logic → driver, fault detector → supervisor | Muted until the direction, clock and signal path agree. |
 | `PLUG_TYPE[n]` if measurable | Independent plug detection → supervisor | Unknown blocks phantom. The selected connector alone does not establish reliable plug detection. |
 
-**C1 update.** [MAIN sheet 65](../../hardware/studio/MAIN/handoff/BETTY-MAIN.pdf#page=65) uses U82 on the STM32 I²C bus for twelve P48 requests. Feed01–12 are on pages 18–23 and 42–47. The independent voltage and discharge feedback in the table are still requirements. Keep physical phantom disabled. The [mono headphone study](../experiments/aux_phones/README.md) reuses existing playback words without altering the pin map. The [power bay](../../mechanical/board-fit.html#bay) is outside digital control.
+**C1 update.** [MAIN sheet 51](../../hardware/studio/MAIN/handoff/BETTY-MAIN.pdf#page=51) uses U82 on the STM32 I²C bus for twelve P48 requests. The twelve local P48 feeds occupy the corresponding Flex01–12 sheets. The independent voltage and discharge feedback in the table are still requirements. Keep physical phantom disabled. The [mono headphone study](../experiments/aux_phones/README.md) reuses existing playback words without altering the pin map. The [power bay](../../mechanical/board-fit.html#bay) is outside digital control.
 
 **Proposed local wiring.** Use STM32-controlled serial expanders or latches near the analog circuits. Reserve `AFE_SCK`, `AFE_MOSI`, `AFE_MISO`, `AFE_CS_N`, `AFE_LATCH`, `AFE_OE_N` and `AFE_FAULT_N` as functional connections. Use staged writes and a separate output-enable inhibit to avoid switching while shifting data. Separate chip selects or buses may be needed for gain ICs, converters and monitors. For scale, two connect requests, one mute and one phantom request per socket already represent **48 control bits** before gain, selection and feedback. The expander approach keeps those bits local. No FPGA output directly powers a relay, fan or phantom circuit.
 
@@ -607,7 +607,7 @@ These are **six FPGA pins and eight STM32 audio pins**. Each SAI B block takes i
 
 ## Controller to Wi-Fi connection
 
-**Recommendation for the prototype** · Use **four-bit SDIO** between the STM32H7S3L8H6 and [ESP32-C5-WROOM-1U-N16R8](https://documentation.espressif.com/esp32-c5-wroom-1_wroom-1u_datasheet_en.pdf#page=4). The [STM32 SDMMC1 peripheral](https://www.st.com/resource/en/datasheet/stm32h7s3l8.pdf#page=72) is the host. The C5 is an SDIO device running its own hotspot, HTTP server and WebSockets. It serves BETTY's web files from its own flash. Only commands, acknowledgements, state, meter samples and requested data need to cross the bus. No Linux computer is required for this split.
+Use SDMMC1 on STM32H7S3L8H6 as the 3.3 V host for a single ESP32-C5-MINI-1U-N4 SDIO device. The installed app and local browser console reach the same supervisor in Standalone, Join and Hybrid modes. Wired only leaves wireless access disabled. Transfer bounded commands, observations, assets and maintenance chunks over [SDIO](../../firmware/README.md#sdio-message-contract). See [REQ-WIFI-008](../../docs/REQUIREMENTS.md). Wireless traffic, scans, channel changes, reconnection and PG6 resets are outside every FPGA clock, enable and reset path. Keep processing the last valid mix under the original latency and safety constraints.
 
 ### Wi-Fi to FPGA controls
 
@@ -620,7 +620,7 @@ config:
     curve: step
 ---
 flowchart TB
-    A["Phone or tablet<br/>Browser or app"] <-->|Wi-Fi| B["ESP32-C5-WROOM-1U<br/>Hotspot and web server"]
+    A["Phone or tablet<br/>Browser or app"] <-->|Wi-Fi| B["ESP32-C5-MINI-1U-N4<br/>Hotspot or venue Wi-Fi"]
     B <-->|4-bit SDIO| C["STM32H7S3L8H6<br/>USB and control"]
     C <--> D["Separate control bus<br/>FPGA adapter to build"]
     D <--> E["FPGA mixer<br/>Settings and meters"]
@@ -636,17 +636,17 @@ flowchart TB
 
 Both chips use **3.3 V I/O** for this bus. The six bus wires stay on the board between the two controllers. They consume zero FPGA pins. Use one additional STM32 GPIO to restart the radio independently. The radio's external antenna connects to the front WI-FI SMA.
 
-| Signal | STM32 host · GPIO / ball | ESP32-C5-WROOM-1U · GPIO / module pad | Direction |
+| Signal | STM32 host · GPIO / ball | ESP32-C5-MINI-1U · GPIO / module pad | Direction |
 | --- | --- | --- | --- |
-| SDMMC1_CK | PC12 / D12 | GPIO9 / 11 | STM32 → C5 |
-| SDMMC1_CMD | PD2 / A14 | GPIO10 / 12 | Bidirectional commands and responses |
-| SDMMC1_D0 | PC8 / D15 | GPIO8 / 10 | Bidirectional data |
-| SDMMC1_D1 | PC9 / E14 | GPIO7 / 9 | Bidirectional data and device interrupt |
-| SDMMC1_D2 | PC10 / B14 | GPIO14 / 14 | Bidirectional data |
-| SDMMC1_D3 | PC11 / B15 | GPIO13 / 13 | Bidirectional data |
-| Radio enable | GPIO to allocate | EN / 3 | STM32 → C5, defined reset and power-up timing |
+| SDMMC1_CK | PC12 / D12 | GPIO9 / 21 | STM32 → C5 |
+| SDMMC1_CMD | PD2 / A14 | GPIO10 / 22 | Bidirectional commands and responses |
+| SDMMC1_D0 | PC8 / D15 | GPIO8 / 20 | Bidirectional data |
+| SDMMC1_D1 | PC9 / E14 | GPIO7 / 19 | Bidirectional data and device interrupt |
+| SDMMC1_D2 | PC10 / B14 | GPIO14 / 24 | Bidirectional data |
+| SDMMC1_D3 | PC11 / B15 | GPIO13 / 23 | Bidirectional data |
+| Radio enable | PG6 / M7 | EN / 45 | STM32 → C5, defined reset and power-up timing |
 
-The C5 pins are fixed. Follow [Espressif's SDIO pull-up and layout guidance](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32c5/schematic-checklist.html#sdio). Check GPIO25 and MTDI for SDIO clock-edge selection, GPIO7 for JTAG selection and the EN reset circuit. GPIO13 and GPIO14 are occupied by SDIO, so keep separate UART test pads for radio service. These pins have no connection to the front USB port. See [module pad and strap tables](https://documentation.espressif.com/esp32-c5-wroom-1_wroom-1u_datasheet_en.pdf#page=14).
+The C5 pins are fixed. Follow [Espressif's SDIO pull-up and layout guidance](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32c5/schematic-checklist.html#sdio). Check GPIO25 and MTDI for SDIO clock-edge selection, GPIO7 for JTAG selection and the EN reset circuit. GPIO13 and GPIO14 are occupied by SDIO, so keep separate UART test pads for radio service. These pins have no connection to the front USB port. See [module pad and strap tables](https://documentation.espressif.com/esp32-c5-mini-1_mini-1u_datasheet_en.pdf#page=14).
 
 ### Bus speed and actual workload
 
@@ -666,7 +666,7 @@ SDIO carries data in one direction at a time. Commands, turnarounds, software co
 3. A C5 restart drops the wireless session. Preserve the live mix and USB stream, then resynchronise the page from STM32 state. A wired native client can reach the STM32 through the FPGA management path once implemented. A wired browser would need a proxy to the C5 web service or a second copy of the assets. That path remains open.
 4. Verify both bus directions under load, including reconnects, dropped interrupts and repeated radio resets. Measure throughput, command latency and USB underruns while recording and playing twelve channels. Avoid running audio through Wi-Fi.
 
-**Pin check completed.** The installed CubeMX device description `STM32H7S3L8Hx.xml` lists the original 16 STM32 signals on distinct balls (two USB, eight SAI, six SDIO). This checks the alternate functions only. The [additional 25 assignments](../contracts/controller-pins.csv) also passed the combined mux check. Reserve flash and debugging before the full CubeMX and CMake build. Clock trees, DMA, memory, board timing and simultaneous operation still need validation.
+**Pin check completed.** The installed CubeMX device description `STM32H7S3L8Hx.xml` lists the original 16 STM32 signals on distinct balls (two USB, eight SAI, six SDIO). This checks the alternate functions only. The [additional 29 assignments](../contracts/controller-pins.csv) also passed the combined mux check. PG10 / R13 reads SW1. PB6 / E5, PG11 / F3 and PA1 / M2 supervise cooling on the STM32. These functions consume no FPGA pads. See the [full 59-pin check and CMake builds](../../firmware/README.md). Clock trees, DMA, memory, board timing and simultaneous operation still need validation.
 
 ## How audio moves inside one BETTY
 

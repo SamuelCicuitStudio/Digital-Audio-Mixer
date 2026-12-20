@@ -164,6 +164,18 @@ def handoff(out, *args, **kwargs):
 
 
 def install():
+    from studio import sections
+    native_reflow = sections.reflow
+
+    def keep_design_notes(block, width):
+        # Studio's optional frame reflow formats only CALC and PCB lines.
+        # Retain the original measured text when a frame includes design notes.
+        reading = getattr(block, "report", {}).get("reading", {})
+        if any(n["kind"] not in ("calculation", "pcb") for n in reading.get("notes", [])):
+            return block
+        return native_reflow(block, width)
+
+    sections.reflow = keep_design_notes
     author.DEFAULT_CACHE = BASE.parent/"fpga/build/c2/cache2"
     import analog_view
     import local_power

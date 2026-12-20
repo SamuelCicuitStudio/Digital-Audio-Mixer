@@ -54,30 +54,6 @@
       "source": "schematic"
     },
     {
-      "id": "e0f276e1a834",
-      "name": "3V3 / RADIO_EN",
-      "blocks": [
-        "Group_C384"
-      ],
-      "anchors": [],
-      "references": [
-        "C384",
-        "R264"
-      ],
-      "circuitSheets": [
-        "Control_4"
-      ],
-      "interfaces": {
-        "RADIO_EN": [
-          "U2",
-          "U3"
-        ]
-      },
-      "pcbNotes": [],
-      "pinNetworks": [],
-      "source": "schematic"
-    },
-    {
       "id": "d9d5f7e56ef1",
       "name": "1V8 / PUDC_B",
       "blocks": [
@@ -359,10 +335,10 @@
       ],
       "interfaces": {
         "F01_TRS_N": [
-          "U110"
+          "U310"
         ],
         "F01_TRS_P": [
-          "U110"
+          "U310"
         ],
         "F01_XLR_N": [
           "U116"
@@ -371,10 +347,10 @@
           "U116"
         ],
         "F02_TRS_N": [
-          "U120"
+          "U320"
         ],
         "F02_TRS_P": [
-          "U120"
+          "U320"
         ],
         "F02_XLR_N": [
           "U126"
@@ -383,10 +359,10 @@
           "U126"
         ],
         "F03_TRS_N": [
-          "U130"
+          "U330"
         ],
         "F03_TRS_P": [
-          "U130"
+          "U330"
         ],
         "F03_XLR_N": [
           "U136"
@@ -395,10 +371,10 @@
           "U136"
         ],
         "F04_TRS_N": [
-          "U140"
+          "U340"
         ],
         "F04_TRS_P": [
-          "U140"
+          "U340"
         ],
         "F04_XLR_N": [
           "U146"
@@ -407,10 +383,10 @@
           "U146"
         ],
         "F05_TRS_N": [
-          "U150"
+          "U350"
         ],
         "F05_TRS_P": [
-          "U150"
+          "U350"
         ],
         "F05_XLR_N": [
           "U156"
@@ -419,10 +395,10 @@
           "U156"
         ],
         "F06_TRS_N": [
-          "U160"
+          "U360"
         ],
         "F06_TRS_P": [
-          "U160"
+          "U360"
         ],
         "F06_XLR_N": [
           "U166"
@@ -474,10 +450,10 @@
       ],
       "interfaces": {
         "F07_TRS_N": [
-          "U170"
+          "U370"
         ],
         "F07_TRS_P": [
-          "U170"
+          "U370"
         ],
         "F07_XLR_N": [
           "U176"
@@ -486,10 +462,10 @@
           "U176"
         ],
         "F08_TRS_N": [
-          "U180"
+          "U380"
         ],
         "F08_TRS_P": [
-          "U180"
+          "U380"
         ],
         "F08_XLR_N": [
           "U186"
@@ -498,10 +474,10 @@
           "U186"
         ],
         "F09_TRS_N": [
-          "U190"
+          "U390"
         ],
         "F09_TRS_P": [
-          "U190"
+          "U390"
         ],
         "F09_XLR_N": [
           "U196"
@@ -510,10 +486,10 @@
           "U196"
         ],
         "F10_TRS_N": [
-          "U200"
+          "U400"
         ],
         "F10_TRS_P": [
-          "U200"
+          "U400"
         ],
         "F10_XLR_N": [
           "U206"
@@ -522,10 +498,10 @@
           "U206"
         ],
         "F11_TRS_N": [
-          "U210"
+          "U410"
         ],
         "F11_TRS_P": [
-          "U210"
+          "U410"
         ],
         "F11_XLR_N": [
           "U216"
@@ -534,10 +510,10 @@
           "U216"
         ],
         "F12_TRS_N": [
-          "U220"
+          "U420"
         ],
         "F12_TRS_P": [
-          "U220"
+          "U420"
         ],
         "F12_XLR_N": [
           "U226"
@@ -672,20 +648,20 @@
         "J109"
       ],
       "circuitSheets": [
-        "Supplies_Detail"
+        "PortPower_Detail"
       ],
       "interfaces": {},
       "pcbNotes": [
         {
           "kind": "pcb",
-          "text": "J109  /  DC proposal only. Supplier interface and input protection pending.  /  see C1 mechanical schedule",
+          "text": "J109  /  RPS-65-24 CN2 to J109. Isolated 24 V only. Check input protection.  /  see C1 mechanical schedule",
           "references": [
             "J109"
           ],
           "evidence": {
             "kind": "pcb",
             "ref": "J109",
-            "text": "DC proposal only. Supplier interface and input protection pending.",
+            "text": "RPS-65-24 CN2 to J109. Isolated 24 V only. Check input protection.",
             "source": "C1 mechanical schedule",
             "missing": [],
             "status": "specified"
@@ -694,14 +670,14 @@
         },
         {
           "kind": "pcb",
-          "text": "J109  /  W09  Reserved plug space only. Supply end undefined.  /  see C1 mechanical schedule",
+          "text": "J109  /  W09  J109. Isolated DC only. Check harness retention and current.  /  see C1 mechanical schedule",
           "references": [
             "J109"
           ],
           "evidence": {
             "kind": "pcb",
             "ref": "J109",
-            "text": "W09  Reserved plug space only. Supply end undefined.",
+            "text": "W09  J109. Isolated DC only. Check harness retention and current.",
             "source": "C1 mechanical schedule",
             "missing": [],
             "status": "specified"
@@ -737,16 +713,20 @@
           "U1"
         ],
         "CFG_TCK": [
-          "U1"
+          "U1",
+          "U88"
         ],
         "CFG_TDI": [
-          "U1"
+          "U1",
+          "U88"
         ],
         "CFG_TDO": [
-          "U1"
+          "U1",
+          "U88"
         ],
         "CFG_TMS": [
-          "U1"
+          "U1",
+          "U88"
         ]
       },
       "pcbNotes": [],
@@ -948,16 +928,20 @@
           "J201"
         ],
         "CFG_TCK": [
-          "J201"
+          "J201",
+          "U88"
         ],
         "CFG_TDI": [
-          "J201"
+          "J201",
+          "U88"
         ],
         "CFG_TDO": [
-          "J201"
+          "J201",
+          "U88"
         ],
         "CFG_TMS": [
-          "J201"
+          "J201",
+          "U88"
         ],
         "CLOCK_LOCK": [
           "U43",
@@ -1863,7 +1847,7 @@
     },
     {
       "id": "2549e9469a5d",
-      "name": "F01 contacts",
+      "name": "Source and preamp",
       "blocks": [
         "U110"
       ],
@@ -1906,19 +1890,19 @@
         "F01_ISO_P": [
           "U116"
         ],
-        "F01_T": [
-          "U112",
-          "U116"
+        "F01_LINE_N": [
+          "U310"
         ],
-        "F01_TRS_N": [
-          "J101"
+        "F01_LINE_P": [
+          "U310"
         ],
-        "F01_TRS_P": [
-          "J101"
+        "F01_LINE_T": [
+          "U310"
         ],
         "F01_X": [
           "U112",
-          "U116"
+          "U116",
+          "U310"
         ]
       },
       "pcbNotes": [],
@@ -1982,7 +1966,7 @@
     },
     {
       "id": "b4587e6b13af",
-      "name": "F01 direction",
+      "name": "Direction and inhibit",
       "blocks": [
         "U111"
       ],
@@ -2020,10 +2004,12 @@
           "U110"
         ],
         "F01_DRIVE_N": [
-          "U115"
+          "U115",
+          "U310"
         ],
         "F01_DRIVE_P": [
-          "U115"
+          "U115",
+          "U310"
         ],
         "F01_MIC_N": [
           "U113"
@@ -2033,11 +2019,13 @@
         ],
         "F01_RX": [
           "U112",
-          "U116"
+          "U116",
+          "U310"
         ],
         "F01_TX": [
           "U112",
-          "U116"
+          "U116",
+          "U310"
         ]
       },
       "pcbNotes": [],
@@ -2101,7 +2089,7 @@
     },
     {
       "id": "e7478be45d48",
-      "name": "F01 veto",
+      "name": "Direction and inhibit",
       "blocks": [
         "U112"
       ],
@@ -2149,28 +2137,31 @@
         ],
         "F01_RX": [
           "U111",
-          "U116"
+          "U116",
+          "U310"
         ],
         "F01_RX_REQ": [
           "U113"
         ],
         "F01_T": [
-          "U110",
-          "U116"
+          "U116",
+          "U310"
         ],
         "F01_T_REQ": [
           "U113"
         ],
         "F01_TX": [
           "U111",
-          "U116"
+          "U116",
+          "U310"
         ],
         "F01_TX_REQ": [
           "U113"
         ],
         "F01_X": [
           "U110",
-          "U116"
+          "U116",
+          "U310"
         ],
         "F01_X_REQ": [
           "U113"
@@ -2297,7 +2288,7 @@
     },
     {
       "id": "a89b6127907f",
-      "name": "F01 gain",
+      "name": "Source and preamp",
       "blocks": [
         "U113"
       ],
@@ -2607,7 +2598,7 @@
     },
     {
       "id": "3c1ac0f1b6be",
-      "name": "F01 ADC filter",
+      "name": "Capture and playback",
       "blocks": [
         "U114"
       ],
@@ -2631,7 +2622,7 @@
         "U114"
       ],
       "circuitSheets": [
-        "Filter01"
+        "Aux01"
       ],
       "interfaces": {
         "ADC0_MID1": [
@@ -2761,7 +2752,7 @@
     },
     {
       "id": "d858382c7003",
-      "name": "F01 DAC driver",
+      "name": "Capture and playback",
       "blocks": [
         "U115"
       ],
@@ -2786,7 +2777,7 @@
         "U115"
       ],
       "circuitSheets": [
-        "Filter01"
+        "Aux01"
       ],
       "interfaces": {
         "DAC0_MID": [
@@ -2800,10 +2791,12 @@
           "U32"
         ],
         "F01_DRIVE_N": [
-          "U111"
+          "U111",
+          "U310"
         ],
         "F01_DRIVE_P": [
-          "U111"
+          "U111",
+          "U310"
         ],
         "OUT1_N": [
           "U32"
@@ -2943,7 +2936,7 @@
         "U117"
       ],
       "circuitSheets": [
-        "Feed01"
+        "Flex01"
       ],
       "interfaces": {
         "AFE_DISABLE": [
@@ -2981,19 +2974,22 @@
         ],
         "F01_RX": [
           "U111",
-          "U112"
+          "U112",
+          "U310"
         ],
         "F01_T": [
-          "U110",
-          "U112"
+          "U112",
+          "U310"
         ],
         "F01_TX": [
           "U111",
-          "U112"
+          "U112",
+          "U310"
         ],
         "F01_X": [
           "U110",
-          "U112"
+          "U112",
+          "U310"
         ],
         "F01_XLR_N": [
           "J101"
@@ -3002,6 +2998,7 @@
           "J101"
         ],
         "P48_REQ01": [
+          "U310",
           "U81"
         ]
       },
@@ -3230,7 +3227,7 @@
     },
     {
       "id": "63f7a668a9ea",
-      "name": "F02 contacts",
+      "name": "Source and preamp",
       "blocks": [
         "U120"
       ],
@@ -3273,19 +3270,19 @@
         "F02_ISO_P": [
           "U126"
         ],
-        "F02_T": [
-          "U122",
-          "U126"
+        "F02_LINE_N": [
+          "U320"
         ],
-        "F02_TRS_N": [
-          "J101"
+        "F02_LINE_P": [
+          "U320"
         ],
-        "F02_TRS_P": [
-          "J101"
+        "F02_LINE_T": [
+          "U320"
         ],
         "F02_X": [
           "U122",
-          "U126"
+          "U126",
+          "U320"
         ]
       },
       "pcbNotes": [],
@@ -3349,7 +3346,7 @@
     },
     {
       "id": "ff62842f0ba0",
-      "name": "F02 direction",
+      "name": "Direction and inhibit",
       "blocks": [
         "U121"
       ],
@@ -3387,10 +3384,12 @@
           "U120"
         ],
         "F02_DRIVE_N": [
-          "U125"
+          "U125",
+          "U320"
         ],
         "F02_DRIVE_P": [
-          "U125"
+          "U125",
+          "U320"
         ],
         "F02_MIC_N": [
           "U123"
@@ -3400,11 +3399,13 @@
         ],
         "F02_RX": [
           "U122",
-          "U126"
+          "U126",
+          "U320"
         ],
         "F02_TX": [
           "U122",
-          "U126"
+          "U126",
+          "U320"
         ]
       },
       "pcbNotes": [],
@@ -3468,7 +3469,7 @@
     },
     {
       "id": "eb6d211aaa0b",
-      "name": "F02 veto",
+      "name": "Direction and inhibit",
       "blocks": [
         "U122"
       ],
@@ -3516,28 +3517,31 @@
         ],
         "F02_RX": [
           "U121",
-          "U126"
+          "U126",
+          "U320"
         ],
         "F02_RX_REQ": [
           "U123"
         ],
         "F02_T": [
-          "U120",
-          "U126"
+          "U126",
+          "U320"
         ],
         "F02_T_REQ": [
           "U123"
         ],
         "F02_TX": [
           "U121",
-          "U126"
+          "U126",
+          "U320"
         ],
         "F02_TX_REQ": [
           "U123"
         ],
         "F02_X": [
           "U120",
-          "U126"
+          "U126",
+          "U320"
         ],
         "F02_X_REQ": [
           "U123"
@@ -3664,7 +3668,7 @@
     },
     {
       "id": "64a7152bdd91",
-      "name": "F02 gain",
+      "name": "Source and preamp",
       "blocks": [
         "U123"
       ],
@@ -3973,7 +3977,7 @@
     },
     {
       "id": "8befbeed3e22",
-      "name": "F02 ADC filter",
+      "name": "Capture and playback",
       "blocks": [
         "U124"
       ],
@@ -3997,7 +4001,7 @@
         "U124"
       ],
       "circuitSheets": [
-        "Filter02"
+        "Aux02"
       ],
       "interfaces": {
         "ADC0_MID1": [
@@ -4127,7 +4131,7 @@
     },
     {
       "id": "c06ef46f469f",
-      "name": "F02 DAC driver",
+      "name": "Capture and playback",
       "blocks": [
         "U125"
       ],
@@ -4152,7 +4156,7 @@
         "U125"
       ],
       "circuitSheets": [
-        "Filter02"
+        "Aux02"
       ],
       "interfaces": {
         "DAC0_MID": [
@@ -4166,10 +4170,12 @@
           "U32"
         ],
         "F02_DRIVE_N": [
-          "U121"
+          "U121",
+          "U320"
         ],
         "F02_DRIVE_P": [
-          "U121"
+          "U121",
+          "U320"
         ],
         "OUT2_N": [
           "U32"
@@ -4309,7 +4315,7 @@
         "U127"
       ],
       "circuitSheets": [
-        "Feed02"
+        "Flex02"
       ],
       "interfaces": {
         "AFE_DISABLE": [
@@ -4347,19 +4353,22 @@
         ],
         "F02_RX": [
           "U121",
-          "U122"
+          "U122",
+          "U320"
         ],
         "F02_T": [
-          "U120",
-          "U122"
+          "U122",
+          "U320"
         ],
         "F02_TX": [
           "U121",
-          "U122"
+          "U122",
+          "U320"
         ],
         "F02_X": [
           "U120",
-          "U122"
+          "U122",
+          "U320"
         ],
         "F02_XLR_N": [
           "J101"
@@ -4368,6 +4377,7 @@
           "J101"
         ],
         "P48_REQ02": [
+          "U320",
           "U81"
         ]
       },
@@ -4603,7 +4613,7 @@
     },
     {
       "id": "f4b058c13f13",
-      "name": "F03 contacts",
+      "name": "Source and preamp",
       "blocks": [
         "U130"
       ],
@@ -4646,19 +4656,19 @@
         "F03_ISO_P": [
           "U136"
         ],
-        "F03_T": [
-          "U132",
-          "U136"
+        "F03_LINE_N": [
+          "U330"
         ],
-        "F03_TRS_N": [
-          "J101"
+        "F03_LINE_P": [
+          "U330"
         ],
-        "F03_TRS_P": [
-          "J101"
+        "F03_LINE_T": [
+          "U330"
         ],
         "F03_X": [
           "U132",
-          "U136"
+          "U136",
+          "U330"
         ]
       },
       "pcbNotes": [],
@@ -4722,7 +4732,7 @@
     },
     {
       "id": "4de7ae1ee503",
-      "name": "F03 direction",
+      "name": "Direction and inhibit",
       "blocks": [
         "U131"
       ],
@@ -4760,10 +4770,12 @@
           "U130"
         ],
         "F03_DRIVE_N": [
-          "U135"
+          "U135",
+          "U330"
         ],
         "F03_DRIVE_P": [
-          "U135"
+          "U135",
+          "U330"
         ],
         "F03_MIC_N": [
           "U133"
@@ -4773,11 +4785,13 @@
         ],
         "F03_RX": [
           "U132",
-          "U136"
+          "U136",
+          "U330"
         ],
         "F03_TX": [
           "U132",
-          "U136"
+          "U136",
+          "U330"
         ]
       },
       "pcbNotes": [],
@@ -4841,7 +4855,7 @@
     },
     {
       "id": "0a826c560d1c",
-      "name": "F03 veto",
+      "name": "Direction and inhibit",
       "blocks": [
         "U132"
       ],
@@ -4889,28 +4903,31 @@
         ],
         "F03_RX": [
           "U131",
-          "U136"
+          "U136",
+          "U330"
         ],
         "F03_RX_REQ": [
           "U133"
         ],
         "F03_T": [
-          "U130",
-          "U136"
+          "U136",
+          "U330"
         ],
         "F03_T_REQ": [
           "U133"
         ],
         "F03_TX": [
           "U131",
-          "U136"
+          "U136",
+          "U330"
         ],
         "F03_TX_REQ": [
           "U133"
         ],
         "F03_X": [
           "U130",
-          "U136"
+          "U136",
+          "U330"
         ],
         "F03_X_REQ": [
           "U133"
@@ -5037,7 +5054,7 @@
     },
     {
       "id": "b1a329625e50",
-      "name": "F03 gain",
+      "name": "Source and preamp",
       "blocks": [
         "U133"
       ],
@@ -5346,7 +5363,7 @@
     },
     {
       "id": "be0748781ac8",
-      "name": "F03 ADC filter",
+      "name": "Capture and playback",
       "blocks": [
         "U134"
       ],
@@ -5370,7 +5387,7 @@
         "U134"
       ],
       "circuitSheets": [
-        "Filter03"
+        "Aux03"
       ],
       "interfaces": {
         "ADC0_MID1": [
@@ -5500,7 +5517,7 @@
     },
     {
       "id": "f0d50a83af18",
-      "name": "F03 DAC driver",
+      "name": "Capture and playback",
       "blocks": [
         "U135"
       ],
@@ -5525,7 +5542,7 @@
         "U135"
       ],
       "circuitSheets": [
-        "Filter03"
+        "Aux03"
       ],
       "interfaces": {
         "DAC0_MID": [
@@ -5539,10 +5556,12 @@
           "U32"
         ],
         "F03_DRIVE_N": [
-          "U131"
+          "U131",
+          "U330"
         ],
         "F03_DRIVE_P": [
-          "U131"
+          "U131",
+          "U330"
         ],
         "OUT3_N": [
           "U32"
@@ -5682,7 +5701,7 @@
         "U137"
       ],
       "circuitSheets": [
-        "Feed03"
+        "Flex03"
       ],
       "interfaces": {
         "AFE_DISABLE": [
@@ -5720,19 +5739,22 @@
         ],
         "F03_RX": [
           "U131",
-          "U132"
+          "U132",
+          "U330"
         ],
         "F03_T": [
-          "U130",
-          "U132"
+          "U132",
+          "U330"
         ],
         "F03_TX": [
           "U131",
-          "U132"
+          "U132",
+          "U330"
         ],
         "F03_X": [
           "U130",
-          "U132"
+          "U132",
+          "U330"
         ],
         "F03_XLR_N": [
           "J101"
@@ -5741,6 +5763,7 @@
           "J101"
         ],
         "P48_REQ03": [
+          "U330",
           "U81"
         ]
       },
@@ -5970,7 +5993,7 @@
     },
     {
       "id": "77d88c4f9765",
-      "name": "F04 contacts",
+      "name": "Source and preamp",
       "blocks": [
         "U140"
       ],
@@ -6013,19 +6036,19 @@
         "F04_ISO_P": [
           "U146"
         ],
-        "F04_T": [
-          "U142",
-          "U146"
+        "F04_LINE_N": [
+          "U340"
         ],
-        "F04_TRS_N": [
-          "J101"
+        "F04_LINE_P": [
+          "U340"
         ],
-        "F04_TRS_P": [
-          "J101"
+        "F04_LINE_T": [
+          "U340"
         ],
         "F04_X": [
           "U142",
-          "U146"
+          "U146",
+          "U340"
         ]
       },
       "pcbNotes": [],
@@ -6089,7 +6112,7 @@
     },
     {
       "id": "08167a4ce688",
-      "name": "F04 direction",
+      "name": "Direction and inhibit",
       "blocks": [
         "U141"
       ],
@@ -6127,10 +6150,12 @@
           "U140"
         ],
         "F04_DRIVE_N": [
-          "U145"
+          "U145",
+          "U340"
         ],
         "F04_DRIVE_P": [
-          "U145"
+          "U145",
+          "U340"
         ],
         "F04_MIC_N": [
           "U143"
@@ -6140,11 +6165,13 @@
         ],
         "F04_RX": [
           "U142",
-          "U146"
+          "U146",
+          "U340"
         ],
         "F04_TX": [
           "U142",
-          "U146"
+          "U146",
+          "U340"
         ]
       },
       "pcbNotes": [],
@@ -6208,7 +6235,7 @@
     },
     {
       "id": "10fbb7a2bea4",
-      "name": "F04 veto",
+      "name": "Direction and inhibit",
       "blocks": [
         "U142"
       ],
@@ -6256,28 +6283,31 @@
         ],
         "F04_RX": [
           "U141",
-          "U146"
+          "U146",
+          "U340"
         ],
         "F04_RX_REQ": [
           "U143"
         ],
         "F04_T": [
-          "U140",
-          "U146"
+          "U146",
+          "U340"
         ],
         "F04_T_REQ": [
           "U143"
         ],
         "F04_TX": [
           "U141",
-          "U146"
+          "U146",
+          "U340"
         ],
         "F04_TX_REQ": [
           "U143"
         ],
         "F04_X": [
           "U140",
-          "U146"
+          "U146",
+          "U340"
         ],
         "F04_X_REQ": [
           "U143"
@@ -6404,7 +6434,7 @@
     },
     {
       "id": "9eafebed2b48",
-      "name": "F04 gain",
+      "name": "Source and preamp",
       "blocks": [
         "U143"
       ],
@@ -6713,7 +6743,7 @@
     },
     {
       "id": "73b95d9ad7c7",
-      "name": "F04 ADC filter",
+      "name": "Capture and playback",
       "blocks": [
         "U144"
       ],
@@ -6737,7 +6767,7 @@
         "U144"
       ],
       "circuitSheets": [
-        "Filter04"
+        "Aux04"
       ],
       "interfaces": {
         "ADC0_MID1": [
@@ -6867,7 +6897,7 @@
     },
     {
       "id": "07b279781ded",
-      "name": "F04 DAC driver",
+      "name": "Capture and playback",
       "blocks": [
         "U145"
       ],
@@ -6892,7 +6922,7 @@
         "U145"
       ],
       "circuitSheets": [
-        "Filter04"
+        "Aux04"
       ],
       "interfaces": {
         "DAC0_MID": [
@@ -6906,10 +6936,12 @@
           "U32"
         ],
         "F04_DRIVE_N": [
-          "U141"
+          "U141",
+          "U340"
         ],
         "F04_DRIVE_P": [
-          "U141"
+          "U141",
+          "U340"
         ],
         "OUT4_N": [
           "U32"
@@ -7049,7 +7081,7 @@
         "U147"
       ],
       "circuitSheets": [
-        "Feed04"
+        "Flex04"
       ],
       "interfaces": {
         "AFE_DISABLE": [
@@ -7087,19 +7119,22 @@
         ],
         "F04_RX": [
           "U141",
-          "U142"
+          "U142",
+          "U340"
         ],
         "F04_T": [
-          "U140",
-          "U142"
+          "U142",
+          "U340"
         ],
         "F04_TX": [
           "U141",
-          "U142"
+          "U142",
+          "U340"
         ],
         "F04_X": [
           "U140",
-          "U142"
+          "U142",
+          "U340"
         ],
         "F04_XLR_N": [
           "J101"
@@ -7108,6 +7143,7 @@
           "J101"
         ],
         "P48_REQ04": [
+          "U340",
           "U81"
         ]
       },
@@ -7333,7 +7369,7 @@
     },
     {
       "id": "393e7dd8d1f4",
-      "name": "F05 contacts",
+      "name": "Source and preamp",
       "blocks": [
         "U150"
       ],
@@ -7376,19 +7412,19 @@
         "F05_ISO_P": [
           "U156"
         ],
-        "F05_T": [
-          "U152",
-          "U156"
+        "F05_LINE_N": [
+          "U350"
         ],
-        "F05_TRS_N": [
-          "J101"
+        "F05_LINE_P": [
+          "U350"
         ],
-        "F05_TRS_P": [
-          "J101"
+        "F05_LINE_T": [
+          "U350"
         ],
         "F05_X": [
           "U152",
-          "U156"
+          "U156",
+          "U350"
         ]
       },
       "pcbNotes": [],
@@ -7452,7 +7488,7 @@
     },
     {
       "id": "6611cc9f72e9",
-      "name": "F05 direction",
+      "name": "Direction and inhibit",
       "blocks": [
         "U151"
       ],
@@ -7490,10 +7526,12 @@
           "U150"
         ],
         "F05_DRIVE_N": [
-          "U155"
+          "U155",
+          "U350"
         ],
         "F05_DRIVE_P": [
-          "U155"
+          "U155",
+          "U350"
         ],
         "F05_MIC_N": [
           "U153"
@@ -7503,11 +7541,13 @@
         ],
         "F05_RX": [
           "U152",
-          "U156"
+          "U156",
+          "U350"
         ],
         "F05_TX": [
           "U152",
-          "U156"
+          "U156",
+          "U350"
         ]
       },
       "pcbNotes": [],
@@ -7571,7 +7611,7 @@
     },
     {
       "id": "28853954d9d8",
-      "name": "F05 veto",
+      "name": "Direction and inhibit",
       "blocks": [
         "U152"
       ],
@@ -7619,28 +7659,31 @@
         ],
         "F05_RX": [
           "U151",
-          "U156"
+          "U156",
+          "U350"
         ],
         "F05_RX_REQ": [
           "U153"
         ],
         "F05_T": [
-          "U150",
-          "U156"
+          "U156",
+          "U350"
         ],
         "F05_T_REQ": [
           "U153"
         ],
         "F05_TX": [
           "U151",
-          "U156"
+          "U156",
+          "U350"
         ],
         "F05_TX_REQ": [
           "U153"
         ],
         "F05_X": [
           "U150",
-          "U156"
+          "U156",
+          "U350"
         ],
         "F05_X_REQ": [
           "U153"
@@ -7767,7 +7810,7 @@
     },
     {
       "id": "705c5c789ee3",
-      "name": "F05 gain",
+      "name": "Source and preamp",
       "blocks": [
         "U153"
       ],
@@ -8076,7 +8119,7 @@
     },
     {
       "id": "2f6dbc2bcfc1",
-      "name": "F05 ADC filter",
+      "name": "Capture and playback",
       "blocks": [
         "U154"
       ],
@@ -8100,7 +8143,7 @@
         "U154"
       ],
       "circuitSheets": [
-        "Filter05"
+        "Aux05"
       ],
       "interfaces": {
         "ADC0_MID2": [
@@ -8230,7 +8273,7 @@
     },
     {
       "id": "07c1915d438a",
-      "name": "F05 DAC driver",
+      "name": "Capture and playback",
       "blocks": [
         "U155"
       ],
@@ -8255,7 +8298,7 @@
         "U155"
       ],
       "circuitSheets": [
-        "Filter05"
+        "Aux05"
       ],
       "interfaces": {
         "DAC0_MID": [
@@ -8269,10 +8312,12 @@
           "U32"
         ],
         "F05_DRIVE_N": [
-          "U151"
+          "U151",
+          "U350"
         ],
         "F05_DRIVE_P": [
-          "U151"
+          "U151",
+          "U350"
         ],
         "OUT5_N": [
           "U32"
@@ -8412,7 +8457,7 @@
         "U157"
       ],
       "circuitSheets": [
-        "Feed05"
+        "Flex05"
       ],
       "interfaces": {
         "AFE_DISABLE": [
@@ -8450,19 +8495,22 @@
         ],
         "F05_RX": [
           "U151",
-          "U152"
+          "U152",
+          "U350"
         ],
         "F05_T": [
-          "U150",
-          "U152"
+          "U152",
+          "U350"
         ],
         "F05_TX": [
           "U151",
-          "U152"
+          "U152",
+          "U350"
         ],
         "F05_X": [
           "U150",
-          "U152"
+          "U152",
+          "U350"
         ],
         "F05_XLR_N": [
           "J101"
@@ -8471,6 +8519,7 @@
           "J101"
         ],
         "P48_REQ05": [
+          "U350",
           "U81"
         ]
       },
@@ -8599,7 +8648,7 @@
     },
     {
       "id": "d291a002b749",
-      "name": "F06 contacts",
+      "name": "Source and preamp",
       "blocks": [
         "U160"
       ],
@@ -8642,19 +8691,19 @@
         "F06_ISO_P": [
           "U166"
         ],
-        "F06_T": [
-          "U162",
-          "U166"
+        "F06_LINE_N": [
+          "U360"
         ],
-        "F06_TRS_N": [
-          "J101"
+        "F06_LINE_P": [
+          "U360"
         ],
-        "F06_TRS_P": [
-          "J101"
+        "F06_LINE_T": [
+          "U360"
         ],
         "F06_X": [
           "U162",
-          "U166"
+          "U166",
+          "U360"
         ]
       },
       "pcbNotes": [],
@@ -8718,7 +8767,7 @@
     },
     {
       "id": "74793c79bb50",
-      "name": "F06 direction",
+      "name": "Direction and inhibit",
       "blocks": [
         "U161"
       ],
@@ -8756,10 +8805,12 @@
           "U160"
         ],
         "F06_DRIVE_N": [
-          "U165"
+          "U165",
+          "U360"
         ],
         "F06_DRIVE_P": [
-          "U165"
+          "U165",
+          "U360"
         ],
         "F06_MIC_N": [
           "U163"
@@ -8769,11 +8820,13 @@
         ],
         "F06_RX": [
           "U162",
-          "U166"
+          "U166",
+          "U360"
         ],
         "F06_TX": [
           "U162",
-          "U166"
+          "U166",
+          "U360"
         ]
       },
       "pcbNotes": [],
@@ -8837,7 +8890,7 @@
     },
     {
       "id": "87a96a4e2887",
-      "name": "F06 veto",
+      "name": "Direction and inhibit",
       "blocks": [
         "U162"
       ],
@@ -8885,28 +8938,31 @@
         ],
         "F06_RX": [
           "U161",
-          "U166"
+          "U166",
+          "U360"
         ],
         "F06_RX_REQ": [
           "U163"
         ],
         "F06_T": [
-          "U160",
-          "U166"
+          "U166",
+          "U360"
         ],
         "F06_T_REQ": [
           "U163"
         ],
         "F06_TX": [
           "U161",
-          "U166"
+          "U166",
+          "U360"
         ],
         "F06_TX_REQ": [
           "U163"
         ],
         "F06_X": [
           "U160",
-          "U166"
+          "U166",
+          "U360"
         ],
         "F06_X_REQ": [
           "U163"
@@ -9033,7 +9089,7 @@
     },
     {
       "id": "70a0e46c675f",
-      "name": "F06 gain",
+      "name": "Source and preamp",
       "blocks": [
         "U163"
       ],
@@ -9342,7 +9398,7 @@
     },
     {
       "id": "cecf4221d333",
-      "name": "F06 ADC filter",
+      "name": "Capture and playback",
       "blocks": [
         "U164"
       ],
@@ -9366,7 +9422,7 @@
         "U164"
       ],
       "circuitSheets": [
-        "Filter06"
+        "Aux06"
       ],
       "interfaces": {
         "ADC0_MID2": [
@@ -9496,7 +9552,7 @@
     },
     {
       "id": "095c0347b47a",
-      "name": "F06 DAC driver",
+      "name": "Capture and playback",
       "blocks": [
         "U165"
       ],
@@ -9521,7 +9577,7 @@
         "U165"
       ],
       "circuitSheets": [
-        "Filter06"
+        "Aux06"
       ],
       "interfaces": {
         "DAC0_MID": [
@@ -9535,10 +9591,12 @@
           "U32"
         ],
         "F06_DRIVE_N": [
-          "U161"
+          "U161",
+          "U360"
         ],
         "F06_DRIVE_P": [
-          "U161"
+          "U161",
+          "U360"
         ],
         "OUT6_N": [
           "U32"
@@ -9678,7 +9736,7 @@
         "U167"
       ],
       "circuitSheets": [
-        "Feed06"
+        "Flex06"
       ],
       "interfaces": {
         "AFE_DISABLE": [
@@ -9716,19 +9774,22 @@
         ],
         "F06_RX": [
           "U161",
-          "U162"
+          "U162",
+          "U360"
         ],
         "F06_T": [
-          "U160",
-          "U162"
+          "U162",
+          "U360"
         ],
         "F06_TX": [
           "U161",
-          "U162"
+          "U162",
+          "U360"
         ],
         "F06_X": [
           "U160",
-          "U162"
+          "U162",
+          "U360"
         ],
         "F06_XLR_N": [
           "J101"
@@ -9737,6 +9798,7 @@
           "J101"
         ],
         "P48_REQ06": [
+          "U360",
           "U81"
         ]
       },
@@ -9865,7 +9927,7 @@
     },
     {
       "id": "d43c8f70138a",
-      "name": "F07 contacts",
+      "name": "Source and preamp",
       "blocks": [
         "U170"
       ],
@@ -9908,19 +9970,19 @@
         "F07_ISO_P": [
           "U176"
         ],
-        "F07_T": [
-          "U172",
-          "U176"
+        "F07_LINE_N": [
+          "U370"
         ],
-        "F07_TRS_N": [
-          "J102"
+        "F07_LINE_P": [
+          "U370"
         ],
-        "F07_TRS_P": [
-          "J102"
+        "F07_LINE_T": [
+          "U370"
         ],
         "F07_X": [
           "U172",
-          "U176"
+          "U176",
+          "U370"
         ]
       },
       "pcbNotes": [],
@@ -9984,7 +10046,7 @@
     },
     {
       "id": "dc530458956b",
-      "name": "F07 direction",
+      "name": "Direction and inhibit",
       "blocks": [
         "U171"
       ],
@@ -10022,10 +10084,12 @@
           "U170"
         ],
         "F07_DRIVE_N": [
-          "U175"
+          "U175",
+          "U370"
         ],
         "F07_DRIVE_P": [
-          "U175"
+          "U175",
+          "U370"
         ],
         "F07_MIC_N": [
           "U173"
@@ -10035,11 +10099,13 @@
         ],
         "F07_RX": [
           "U172",
-          "U176"
+          "U176",
+          "U370"
         ],
         "F07_TX": [
           "U172",
-          "U176"
+          "U176",
+          "U370"
         ]
       },
       "pcbNotes": [],
@@ -10103,7 +10169,7 @@
     },
     {
       "id": "7b75c4c6977a",
-      "name": "F07 veto",
+      "name": "Direction and inhibit",
       "blocks": [
         "U172"
       ],
@@ -10151,28 +10217,31 @@
         ],
         "F07_RX": [
           "U171",
-          "U176"
+          "U176",
+          "U370"
         ],
         "F07_RX_REQ": [
           "U173"
         ],
         "F07_T": [
-          "U170",
-          "U176"
+          "U176",
+          "U370"
         ],
         "F07_T_REQ": [
           "U173"
         ],
         "F07_TX": [
           "U171",
-          "U176"
+          "U176",
+          "U370"
         ],
         "F07_TX_REQ": [
           "U173"
         ],
         "F07_X": [
           "U170",
-          "U176"
+          "U176",
+          "U370"
         ],
         "F07_X_REQ": [
           "U173"
@@ -10299,7 +10368,7 @@
     },
     {
       "id": "853b996ed7ca",
-      "name": "F07 gain",
+      "name": "Source and preamp",
       "blocks": [
         "U173"
       ],
@@ -10609,7 +10678,7 @@
     },
     {
       "id": "16773e70689e",
-      "name": "F07 ADC filter",
+      "name": "Capture and playback",
       "blocks": [
         "U174"
       ],
@@ -10633,7 +10702,7 @@
         "U174"
       ],
       "circuitSheets": [
-        "Filter07"
+        "Aux07"
       ],
       "interfaces": {
         "ADC0_MID2": [
@@ -10763,7 +10832,7 @@
     },
     {
       "id": "cb7c2270e948",
-      "name": "F07 DAC driver",
+      "name": "Capture and playback",
       "blocks": [
         "U175"
       ],
@@ -10788,7 +10857,7 @@
         "U175"
       ],
       "circuitSheets": [
-        "Filter07"
+        "Aux07"
       ],
       "interfaces": {
         "DAC0_MID": [
@@ -10802,10 +10871,12 @@
           "U32"
         ],
         "F07_DRIVE_N": [
-          "U171"
+          "U171",
+          "U370"
         ],
         "F07_DRIVE_P": [
-          "U171"
+          "U171",
+          "U370"
         ],
         "OUT7_N": [
           "U32"
@@ -10945,7 +11016,7 @@
         "U177"
       ],
       "circuitSheets": [
-        "Feed07"
+        "Flex07"
       ],
       "interfaces": {
         "AFE_DISABLE": [
@@ -10983,19 +11054,22 @@
         ],
         "F07_RX": [
           "U171",
-          "U172"
+          "U172",
+          "U370"
         ],
         "F07_T": [
-          "U170",
-          "U172"
+          "U172",
+          "U370"
         ],
         "F07_TX": [
           "U171",
-          "U172"
+          "U172",
+          "U370"
         ],
         "F07_X": [
           "U170",
-          "U172"
+          "U172",
+          "U370"
         ],
         "F07_XLR_N": [
           "J102"
@@ -11004,6 +11078,7 @@
           "J102"
         ],
         "P48_REQ07": [
+          "U370",
           "U81"
         ]
       },
@@ -11132,7 +11207,7 @@
     },
     {
       "id": "3be4c8e5319d",
-      "name": "F08 contacts",
+      "name": "Source and preamp",
       "blocks": [
         "U180"
       ],
@@ -11175,19 +11250,19 @@
         "F08_ISO_P": [
           "U186"
         ],
-        "F08_T": [
-          "U182",
-          "U186"
+        "F08_LINE_N": [
+          "U380"
         ],
-        "F08_TRS_N": [
-          "J102"
+        "F08_LINE_P": [
+          "U380"
         ],
-        "F08_TRS_P": [
-          "J102"
+        "F08_LINE_T": [
+          "U380"
         ],
         "F08_X": [
           "U182",
-          "U186"
+          "U186",
+          "U380"
         ]
       },
       "pcbNotes": [],
@@ -11251,7 +11326,7 @@
     },
     {
       "id": "4e9a2a21f5e5",
-      "name": "F08 direction",
+      "name": "Direction and inhibit",
       "blocks": [
         "U181"
       ],
@@ -11289,10 +11364,12 @@
           "U180"
         ],
         "F08_DRIVE_N": [
-          "U185"
+          "U185",
+          "U380"
         ],
         "F08_DRIVE_P": [
-          "U185"
+          "U185",
+          "U380"
         ],
         "F08_MIC_N": [
           "U183"
@@ -11302,11 +11379,13 @@
         ],
         "F08_RX": [
           "U182",
-          "U186"
+          "U186",
+          "U380"
         ],
         "F08_TX": [
           "U182",
-          "U186"
+          "U186",
+          "U380"
         ]
       },
       "pcbNotes": [],
@@ -11370,7 +11449,7 @@
     },
     {
       "id": "852828cdcb76",
-      "name": "F08 veto",
+      "name": "Direction and inhibit",
       "blocks": [
         "U182"
       ],
@@ -11418,28 +11497,31 @@
         ],
         "F08_RX": [
           "U181",
-          "U186"
+          "U186",
+          "U380"
         ],
         "F08_RX_REQ": [
           "U183"
         ],
         "F08_T": [
-          "U180",
-          "U186"
+          "U186",
+          "U380"
         ],
         "F08_T_REQ": [
           "U183"
         ],
         "F08_TX": [
           "U181",
-          "U186"
+          "U186",
+          "U380"
         ],
         "F08_TX_REQ": [
           "U183"
         ],
         "F08_X": [
           "U180",
-          "U186"
+          "U186",
+          "U380"
         ],
         "F08_X_REQ": [
           "U183"
@@ -11566,7 +11648,7 @@
     },
     {
       "id": "9830d73d7ec3",
-      "name": "F08 gain",
+      "name": "Source and preamp",
       "blocks": [
         "U183"
       ],
@@ -11875,7 +11957,7 @@
     },
     {
       "id": "9925060f8496",
-      "name": "F08 ADC filter",
+      "name": "Capture and playback",
       "blocks": [
         "U184"
       ],
@@ -11899,7 +11981,7 @@
         "U184"
       ],
       "circuitSheets": [
-        "Filter08"
+        "Aux08"
       ],
       "interfaces": {
         "ADC0_MID2": [
@@ -12029,7 +12111,7 @@
     },
     {
       "id": "0dadbb6b2ad0",
-      "name": "F08 DAC driver",
+      "name": "Capture and playback",
       "blocks": [
         "U185"
       ],
@@ -12054,7 +12136,7 @@
         "U185"
       ],
       "circuitSheets": [
-        "Filter08"
+        "Aux08"
       ],
       "interfaces": {
         "DAC0_MID": [
@@ -12068,10 +12150,12 @@
           "U32"
         ],
         "F08_DRIVE_N": [
-          "U181"
+          "U181",
+          "U380"
         ],
         "F08_DRIVE_P": [
-          "U181"
+          "U181",
+          "U380"
         ],
         "OUT8_N": [
           "U32"
@@ -12211,7 +12295,7 @@
         "U187"
       ],
       "circuitSheets": [
-        "Feed08"
+        "Flex08"
       ],
       "interfaces": {
         "AFE_DISABLE": [
@@ -12249,19 +12333,22 @@
         ],
         "F08_RX": [
           "U181",
-          "U182"
+          "U182",
+          "U380"
         ],
         "F08_T": [
-          "U180",
-          "U182"
+          "U182",
+          "U380"
         ],
         "F08_TX": [
           "U181",
-          "U182"
+          "U182",
+          "U380"
         ],
         "F08_X": [
           "U180",
-          "U182"
+          "U182",
+          "U380"
         ],
         "F08_XLR_N": [
           "J102"
@@ -12270,6 +12357,7 @@
           "J102"
         ],
         "P48_REQ08": [
+          "U380",
           "U81"
         ]
       },
@@ -12398,7 +12486,7 @@
     },
     {
       "id": "223a82e78529",
-      "name": "F09 contacts",
+      "name": "Source and preamp",
       "blocks": [
         "U190"
       ],
@@ -12441,19 +12529,19 @@
         "F09_ISO_P": [
           "U196"
         ],
-        "F09_T": [
-          "U192",
-          "U196"
+        "F09_LINE_N": [
+          "U390"
         ],
-        "F09_TRS_N": [
-          "J102"
+        "F09_LINE_P": [
+          "U390"
         ],
-        "F09_TRS_P": [
-          "J102"
+        "F09_LINE_T": [
+          "U390"
         ],
         "F09_X": [
           "U192",
-          "U196"
+          "U196",
+          "U390"
         ]
       },
       "pcbNotes": [],
@@ -12517,7 +12605,7 @@
     },
     {
       "id": "b66807d84c5d",
-      "name": "F09 direction",
+      "name": "Direction and inhibit",
       "blocks": [
         "U191"
       ],
@@ -12555,10 +12643,12 @@
           "U190"
         ],
         "F09_DRIVE_N": [
-          "U195"
+          "U195",
+          "U390"
         ],
         "F09_DRIVE_P": [
-          "U195"
+          "U195",
+          "U390"
         ],
         "F09_MIC_N": [
           "U193"
@@ -12568,11 +12658,13 @@
         ],
         "F09_RX": [
           "U192",
-          "U196"
+          "U196",
+          "U390"
         ],
         "F09_TX": [
           "U192",
-          "U196"
+          "U196",
+          "U390"
         ]
       },
       "pcbNotes": [],
@@ -12636,7 +12728,7 @@
     },
     {
       "id": "83c31481c711",
-      "name": "F09 veto",
+      "name": "Direction and inhibit",
       "blocks": [
         "U192"
       ],
@@ -12684,28 +12776,31 @@
         ],
         "F09_RX": [
           "U191",
-          "U196"
+          "U196",
+          "U390"
         ],
         "F09_RX_REQ": [
           "U193"
         ],
         "F09_T": [
-          "U190",
-          "U196"
+          "U196",
+          "U390"
         ],
         "F09_T_REQ": [
           "U193"
         ],
         "F09_TX": [
           "U191",
-          "U196"
+          "U196",
+          "U390"
         ],
         "F09_TX_REQ": [
           "U193"
         ],
         "F09_X": [
           "U190",
-          "U196"
+          "U196",
+          "U390"
         ],
         "F09_X_REQ": [
           "U193"
@@ -12832,7 +12927,7 @@
     },
     {
       "id": "4f3529351cec",
-      "name": "F09 gain",
+      "name": "Source and preamp",
       "blocks": [
         "U193"
       ],
@@ -13141,7 +13236,7 @@
     },
     {
       "id": "bf6a26c50495",
-      "name": "F09 ADC filter",
+      "name": "Capture and playback",
       "blocks": [
         "U194"
       ],
@@ -13165,7 +13260,7 @@
         "U194"
       ],
       "circuitSheets": [
-        "Filter09"
+        "Aux09"
       ],
       "interfaces": {
         "ADC1_MID1": [
@@ -13295,7 +13390,7 @@
     },
     {
       "id": "f1a320ece9c7",
-      "name": "F09 DAC driver",
+      "name": "Capture and playback",
       "blocks": [
         "U195"
       ],
@@ -13320,7 +13415,7 @@
         "U195"
       ],
       "circuitSheets": [
-        "Filter09"
+        "Aux09"
       ],
       "interfaces": {
         "DAC1_MID": [
@@ -13332,10 +13427,12 @@
           "U33"
         ],
         "F09_DRIVE_N": [
-          "U191"
+          "U191",
+          "U390"
         ],
         "F09_DRIVE_P": [
-          "U191"
+          "U191",
+          "U390"
         ],
         "OUT9_N": [
           "U33"
@@ -13475,7 +13572,7 @@
         "U197"
       ],
       "circuitSheets": [
-        "Feed09"
+        "Flex09"
       ],
       "interfaces": {
         "AFE_DISABLE": [
@@ -13513,19 +13610,22 @@
         ],
         "F09_RX": [
           "U191",
-          "U192"
+          "U192",
+          "U390"
         ],
         "F09_T": [
-          "U190",
-          "U192"
+          "U192",
+          "U390"
         ],
         "F09_TX": [
           "U191",
-          "U192"
+          "U192",
+          "U390"
         ],
         "F09_X": [
           "U190",
-          "U192"
+          "U192",
+          "U390"
         ],
         "F09_XLR_N": [
           "J102"
@@ -13534,6 +13634,7 @@
           "J102"
         ],
         "P48_REQ09": [
+          "U390",
           "U81"
         ]
       },
@@ -13667,7 +13768,8 @@
         "U2"
       ],
       "anchors": [
-        "U2"
+        "U2",
+        "SW1"
       ],
       "references": [
         "C472",
@@ -13700,6 +13802,8 @@
         "C553",
         "C554",
         "C555",
+        "R572",
+        "SW1",
         "U2"
       ],
       "circuitSheets": [
@@ -13777,8 +13881,32 @@
           "U213",
           "U223"
         ],
+        "BAY_NTC": [
+          "U90"
+        ],
+        "FAN_PWM_N": [
+          "U90"
+        ],
+        "FAN_TACH": [
+          "U90"
+        ],
         "LEVEL_ADC": [
           "Group_C345"
+        ],
+        "LOAD_OE_N": [
+          "U88"
+        ],
+        "LOAD_TCK": [
+          "U88"
+        ],
+        "LOAD_TDI": [
+          "U88"
+        ],
+        "LOAD_TDO": [
+          "U88"
+        ],
+        "LOAD_TMS": [
+          "U88"
         ],
         "MCU_ADC0_CS_N": [
           "U14"
@@ -13851,15 +13979,18 @@
         "PD_SCL": [
           "U40",
           "U5",
-          "U81"
+          "U81",
+          "U83",
+          "U84"
         ],
         "PD_SDA": [
           "U40",
           "U5",
-          "U81"
+          "U81",
+          "U83",
+          "U84"
         ],
         "RADIO_EN": [
-          "Group_C384",
           "U3"
         ],
         "SD_CK": [
@@ -13879,6 +14010,24 @@
         ],
         "SD_D3": [
           "U3"
+        ],
+        "STORE_CLK": [
+          "U88"
+        ],
+        "STORE_CS_N": [
+          "U88"
+        ],
+        "STORE_IO0": [
+          "U88"
+        ],
+        "STORE_IO1": [
+          "U88"
+        ],
+        "STORE_IO2": [
+          "U88"
+        ],
+        "STORE_IO3": [
+          "U88"
         ],
         "SWCLK": [
           "J202"
@@ -13986,6 +14135,7 @@
               "U2.J6"
             ],
             "returnPins": [
+              "SW1.2",
               "U2.A1",
               "U2.A6",
               "U2.A8",
@@ -14032,6 +14182,22 @@
             ],
             "terminal": "U2.J6"
           }
+        },
+        {
+          "kind": "pcb",
+          "text": "SW1  /  Rear setup access. Check actuator alignment and ESD. No MCU reset.  /  see C1 panel schedule",
+          "references": [
+            "SW1"
+          ],
+          "evidence": {
+            "kind": "pcb",
+            "ref": "SW1",
+            "text": "Rear setup access. Check actuator alignment and ESD. No MCU reset.",
+            "source": "C1 panel schedule",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
         }
       ],
       "pinNetworks": [
@@ -14193,6 +14359,7 @@
           },
           "pendingOwners": {},
           "returnPins": [
+            "SW1.2",
             "U2.A1",
             "U2.A6",
             "U2.A8",
@@ -14267,6 +14434,7 @@
           },
           "pendingOwners": {},
           "returnPins": [
+            "SW1.2",
             "U2.A1",
             "U2.A6",
             "U2.A8",
@@ -14717,7 +14885,7 @@
     },
     {
       "id": "fd13793a6cd5",
-      "name": "F10 contacts",
+      "name": "Source and preamp",
       "blocks": [
         "U200"
       ],
@@ -14760,19 +14928,19 @@
         "F10_ISO_P": [
           "U206"
         ],
-        "F10_T": [
-          "U202",
-          "U206"
+        "F10_LINE_N": [
+          "U400"
         ],
-        "F10_TRS_N": [
-          "J102"
+        "F10_LINE_P": [
+          "U400"
         ],
-        "F10_TRS_P": [
-          "J102"
+        "F10_LINE_T": [
+          "U400"
         ],
         "F10_X": [
           "U202",
-          "U206"
+          "U206",
+          "U400"
         ]
       },
       "pcbNotes": [],
@@ -14836,7 +15004,7 @@
     },
     {
       "id": "645b565fe2a7",
-      "name": "F10 direction",
+      "name": "Direction and inhibit",
       "blocks": [
         "U201"
       ],
@@ -14874,10 +15042,12 @@
           "U200"
         ],
         "F10_DRIVE_N": [
-          "U205"
+          "U205",
+          "U400"
         ],
         "F10_DRIVE_P": [
-          "U205"
+          "U205",
+          "U400"
         ],
         "F10_MIC_N": [
           "U203"
@@ -14887,11 +15057,13 @@
         ],
         "F10_RX": [
           "U202",
-          "U206"
+          "U206",
+          "U400"
         ],
         "F10_TX": [
           "U202",
-          "U206"
+          "U206",
+          "U400"
         ]
       },
       "pcbNotes": [],
@@ -14955,7 +15127,7 @@
     },
     {
       "id": "a95f9bd65f33",
-      "name": "F10 veto",
+      "name": "Direction and inhibit",
       "blocks": [
         "U202"
       ],
@@ -15003,28 +15175,31 @@
         ],
         "F10_RX": [
           "U201",
-          "U206"
+          "U206",
+          "U400"
         ],
         "F10_RX_REQ": [
           "U203"
         ],
         "F10_T": [
-          "U200",
-          "U206"
+          "U206",
+          "U400"
         ],
         "F10_T_REQ": [
           "U203"
         ],
         "F10_TX": [
           "U201",
-          "U206"
+          "U206",
+          "U400"
         ],
         "F10_TX_REQ": [
           "U203"
         ],
         "F10_X": [
           "U200",
-          "U206"
+          "U206",
+          "U400"
         ],
         "F10_X_REQ": [
           "U203"
@@ -15151,7 +15326,7 @@
     },
     {
       "id": "30935b552ee8",
-      "name": "F10 gain",
+      "name": "Source and preamp",
       "blocks": [
         "U203"
       ],
@@ -15460,7 +15635,7 @@
     },
     {
       "id": "53a47252ad2f",
-      "name": "F10 ADC filter",
+      "name": "Capture and playback",
       "blocks": [
         "U204"
       ],
@@ -15484,7 +15659,7 @@
         "U204"
       ],
       "circuitSheets": [
-        "Filter10"
+        "Aux10"
       ],
       "interfaces": {
         "ADC1_MID1": [
@@ -15614,7 +15789,7 @@
     },
     {
       "id": "325f0b09c1ae",
-      "name": "F10 DAC driver",
+      "name": "Capture and playback",
       "blocks": [
         "U205"
       ],
@@ -15639,7 +15814,7 @@
         "U205"
       ],
       "circuitSheets": [
-        "Filter10"
+        "Aux10"
       ],
       "interfaces": {
         "DAC1_MID": [
@@ -15651,10 +15826,12 @@
           "U33"
         ],
         "F10_DRIVE_N": [
-          "U201"
+          "U201",
+          "U400"
         ],
         "F10_DRIVE_P": [
-          "U201"
+          "U201",
+          "U400"
         ],
         "OUT10_N": [
           "U33"
@@ -15794,7 +15971,7 @@
         "U207"
       ],
       "circuitSheets": [
-        "Feed10"
+        "Flex10"
       ],
       "interfaces": {
         "AFE_DISABLE": [
@@ -15832,19 +16009,22 @@
         ],
         "F10_RX": [
           "U201",
-          "U202"
+          "U202",
+          "U400"
         ],
         "F10_T": [
-          "U200",
-          "U202"
+          "U202",
+          "U400"
         ],
         "F10_TX": [
           "U201",
-          "U202"
+          "U202",
+          "U400"
         ],
         "F10_X": [
           "U200",
-          "U202"
+          "U202",
+          "U400"
         ],
         "F10_XLR_N": [
           "J102"
@@ -15853,6 +16033,7 @@
           "J102"
         ],
         "P48_REQ10": [
+          "U400",
           "U81"
         ]
       },
@@ -16381,7 +16562,7 @@
     },
     {
       "id": "2cfc0153127b",
-      "name": "F11 contacts",
+      "name": "Source and preamp",
       "blocks": [
         "U210"
       ],
@@ -16424,19 +16605,19 @@
         "F11_ISO_P": [
           "U216"
         ],
-        "F11_T": [
-          "U212",
-          "U216"
+        "F11_LINE_N": [
+          "U410"
         ],
-        "F11_TRS_N": [
-          "J102"
+        "F11_LINE_P": [
+          "U410"
         ],
-        "F11_TRS_P": [
-          "J102"
+        "F11_LINE_T": [
+          "U410"
         ],
         "F11_X": [
           "U212",
-          "U216"
+          "U216",
+          "U410"
         ]
       },
       "pcbNotes": [],
@@ -16500,7 +16681,7 @@
     },
     {
       "id": "d2677762cf33",
-      "name": "F11 direction",
+      "name": "Direction and inhibit",
       "blocks": [
         "U211"
       ],
@@ -16538,10 +16719,12 @@
           "U210"
         ],
         "F11_DRIVE_N": [
-          "U215"
+          "U215",
+          "U410"
         ],
         "F11_DRIVE_P": [
-          "U215"
+          "U215",
+          "U410"
         ],
         "F11_MIC_N": [
           "U213"
@@ -16551,11 +16734,13 @@
         ],
         "F11_RX": [
           "U212",
-          "U216"
+          "U216",
+          "U410"
         ],
         "F11_TX": [
           "U212",
-          "U216"
+          "U216",
+          "U410"
         ]
       },
       "pcbNotes": [],
@@ -16619,7 +16804,7 @@
     },
     {
       "id": "1d20cc992cb2",
-      "name": "F11 veto",
+      "name": "Direction and inhibit",
       "blocks": [
         "U212"
       ],
@@ -16667,28 +16852,31 @@
         ],
         "F11_RX": [
           "U211",
-          "U216"
+          "U216",
+          "U410"
         ],
         "F11_RX_REQ": [
           "U213"
         ],
         "F11_T": [
-          "U210",
-          "U216"
+          "U216",
+          "U410"
         ],
         "F11_T_REQ": [
           "U213"
         ],
         "F11_TX": [
           "U211",
-          "U216"
+          "U216",
+          "U410"
         ],
         "F11_TX_REQ": [
           "U213"
         ],
         "F11_X": [
           "U210",
-          "U216"
+          "U216",
+          "U410"
         ],
         "F11_X_REQ": [
           "U213"
@@ -16815,7 +17003,7 @@
     },
     {
       "id": "dee414310f78",
-      "name": "F11 gain",
+      "name": "Source and preamp",
       "blocks": [
         "U213"
       ],
@@ -17124,7 +17312,7 @@
     },
     {
       "id": "bf4dbefd11ed",
-      "name": "F11 ADC filter",
+      "name": "Capture and playback",
       "blocks": [
         "U214"
       ],
@@ -17148,7 +17336,7 @@
         "U214"
       ],
       "circuitSheets": [
-        "Filter11"
+        "Aux11"
       ],
       "interfaces": {
         "ADC1_MID1": [
@@ -17278,7 +17466,7 @@
     },
     {
       "id": "aa1ee533c2d0",
-      "name": "F11 DAC driver",
+      "name": "Capture and playback",
       "blocks": [
         "U215"
       ],
@@ -17303,7 +17491,7 @@
         "U215"
       ],
       "circuitSheets": [
-        "Filter11"
+        "Aux11"
       ],
       "interfaces": {
         "DAC1_MID": [
@@ -17315,10 +17503,12 @@
           "U33"
         ],
         "F11_DRIVE_N": [
-          "U211"
+          "U211",
+          "U410"
         ],
         "F11_DRIVE_P": [
-          "U211"
+          "U211",
+          "U410"
         ],
         "OUT11_N": [
           "U33"
@@ -17458,7 +17648,7 @@
         "U217"
       ],
       "circuitSheets": [
-        "Feed11"
+        "Flex11"
       ],
       "interfaces": {
         "AFE_DISABLE": [
@@ -17496,19 +17686,22 @@
         ],
         "F11_RX": [
           "U211",
-          "U212"
+          "U212",
+          "U410"
         ],
         "F11_T": [
-          "U210",
-          "U212"
+          "U212",
+          "U410"
         ],
         "F11_TX": [
           "U211",
-          "U212"
+          "U212",
+          "U410"
         ],
         "F11_X": [
           "U210",
-          "U212"
+          "U212",
+          "U410"
         ],
         "F11_XLR_N": [
           "J102"
@@ -17517,6 +17710,7 @@
           "J102"
         ],
         "P48_REQ11": [
+          "U410",
           "U81"
         ]
       },
@@ -18045,7 +18239,7 @@
     },
     {
       "id": "25faa6da6cc5",
-      "name": "F12 contacts",
+      "name": "Source and preamp",
       "blocks": [
         "U220"
       ],
@@ -18088,19 +18282,19 @@
         "F12_ISO_P": [
           "U226"
         ],
-        "F12_T": [
-          "U222",
-          "U226"
+        "F12_LINE_N": [
+          "U420"
         ],
-        "F12_TRS_N": [
-          "J102"
+        "F12_LINE_P": [
+          "U420"
         ],
-        "F12_TRS_P": [
-          "J102"
+        "F12_LINE_T": [
+          "U420"
         ],
         "F12_X": [
           "U222",
-          "U226"
+          "U226",
+          "U420"
         ]
       },
       "pcbNotes": [],
@@ -18164,7 +18358,7 @@
     },
     {
       "id": "3b56cd1ada17",
-      "name": "F12 direction",
+      "name": "Direction and inhibit",
       "blocks": [
         "U221"
       ],
@@ -18202,10 +18396,12 @@
           "U220"
         ],
         "F12_DRIVE_N": [
-          "U225"
+          "U225",
+          "U420"
         ],
         "F12_DRIVE_P": [
-          "U225"
+          "U225",
+          "U420"
         ],
         "F12_MIC_N": [
           "U223"
@@ -18215,11 +18411,13 @@
         ],
         "F12_RX": [
           "U222",
-          "U226"
+          "U226",
+          "U420"
         ],
         "F12_TX": [
           "U222",
-          "U226"
+          "U226",
+          "U420"
         ]
       },
       "pcbNotes": [],
@@ -18283,7 +18481,7 @@
     },
     {
       "id": "1ea8210e64fa",
-      "name": "F12 veto",
+      "name": "Direction and inhibit",
       "blocks": [
         "U222"
       ],
@@ -18331,28 +18529,31 @@
         ],
         "F12_RX": [
           "U221",
-          "U226"
+          "U226",
+          "U420"
         ],
         "F12_RX_REQ": [
           "U223"
         ],
         "F12_T": [
-          "U220",
-          "U226"
+          "U226",
+          "U420"
         ],
         "F12_T_REQ": [
           "U223"
         ],
         "F12_TX": [
           "U221",
-          "U226"
+          "U226",
+          "U420"
         ],
         "F12_TX_REQ": [
           "U223"
         ],
         "F12_X": [
           "U220",
-          "U226"
+          "U226",
+          "U420"
         ],
         "F12_X_REQ": [
           "U223"
@@ -18479,7 +18680,7 @@
     },
     {
       "id": "d9625b78369b",
-      "name": "F12 gain",
+      "name": "Source and preamp",
       "blocks": [
         "U223"
       ],
@@ -18788,7 +18989,7 @@
     },
     {
       "id": "4dda8e1fd3a6",
-      "name": "F12 ADC filter",
+      "name": "Capture and playback",
       "blocks": [
         "U224"
       ],
@@ -18812,7 +19013,7 @@
         "U224"
       ],
       "circuitSheets": [
-        "Filter12"
+        "Aux12"
       ],
       "interfaces": {
         "ADC1_MID1": [
@@ -18942,7 +19143,7 @@
     },
     {
       "id": "d77247b99f70",
-      "name": "F12 DAC driver",
+      "name": "Capture and playback",
       "blocks": [
         "U225"
       ],
@@ -18967,7 +19168,7 @@
         "U225"
       ],
       "circuitSheets": [
-        "Filter12"
+        "Aux12"
       ],
       "interfaces": {
         "DAC1_MID": [
@@ -18979,10 +19180,12 @@
           "U33"
         ],
         "F12_DRIVE_N": [
-          "U221"
+          "U221",
+          "U420"
         ],
         "F12_DRIVE_P": [
-          "U221"
+          "U221",
+          "U420"
         ],
         "OUT12_N": [
           "U33"
@@ -19122,7 +19325,7 @@
         "U227"
       ],
       "circuitSheets": [
-        "Feed12"
+        "Flex12"
       ],
       "interfaces": {
         "AFE_DISABLE": [
@@ -19160,19 +19363,22 @@
         ],
         "F12_RX": [
           "U221",
-          "U222"
+          "U222",
+          "U420"
         ],
         "F12_T": [
-          "U220",
-          "U222"
+          "U222",
+          "U420"
         ],
         "F12_TX": [
           "U221",
-          "U222"
+          "U222",
+          "U420"
         ],
         "F12_X": [
           "U220",
-          "U222"
+          "U222",
+          "U420"
         ],
         "F12_XLR_N": [
           "J102"
@@ -19181,6 +19387,7 @@
           "J102"
         ],
         "P48_REQ12": [
+          "U420",
           "U81"
         ]
       },
@@ -19826,7 +20033,7 @@
     },
     {
       "id": "101de8b737d2",
-      "name": "Wireless control",
+      "name": "Radio / SDIO and reset",
       "blocks": [
         "U3"
       ],
@@ -19834,6 +20041,7 @@
         "U3"
       ],
       "references": [
+        "C384",
         "C385",
         "C386",
         "R259",
@@ -19841,6 +20049,7 @@
         "R261",
         "R262",
         "R263",
+        "R264",
         "U3"
       ],
       "circuitSheets": [
@@ -19848,7 +20057,6 @@
       ],
       "interfaces": {
         "RADIO_EN": [
-          "Group_C384",
           "U2"
         ],
         "SD_CK": [
@@ -19873,15 +20081,15 @@
       "pcbNotes": [
         {
           "kind": "pcb",
-          "text": "U3  /  W10 plugs into ANT1. Keep ANT24 unused. Check EN and boot pulls.  /  see ESP32-C5-WROOM-1U table 3-2",
+          "text": "U3  /  W10 to ANT1 via MHF IV. Leave ANT2 open. Check EN and boot pulls.  /  see ESP32-C5-MINI-1U table 3-2",
           "references": [
             "U3"
           ],
           "evidence": {
             "kind": "pcb",
             "ref": "U3",
-            "text": "W10 plugs into ANT1. Keep ANT24 unused. Check EN and boot pulls.",
-            "source": "ESP32-C5-WROOM-1U table 3-2",
+            "text": "W10 to ANT1 via MHF IV. Leave ANT2 open. Check EN and boot pulls.",
+            "source": "ESP32-C5-MINI-1U table 3-2",
             "missing": [],
             "status": "specified"
           },
@@ -19892,21 +20100,21 @@
         {
           "kind": "pin support",
           "anchorPins": {
-            "U3.12": "IO10"
+            "U3.22": "IO10"
           },
           "components": [
             "R259"
           ],
           "across": [],
           "branches": {
-            "U3.12": [
+            "U3.22": [
               "R259"
             ]
           },
           "wirePaths": {
             "SD_CMD": [
               "R259.1",
-              "U3.12"
+              "U3.22"
             ]
           },
           "wirePathsVerified": true
@@ -19914,21 +20122,21 @@
         {
           "kind": "pin support",
           "anchorPins": {
-            "U3.10": "IO8"
+            "U3.20": "IO8"
           },
           "components": [
             "R260"
           ],
           "across": [],
           "branches": {
-            "U3.10": [
+            "U3.20": [
               "R260"
             ]
           },
           "wirePaths": {
             "SD_D0": [
               "R260.1",
-              "U3.10"
+              "U3.20"
             ]
           },
           "wirePathsVerified": true
@@ -19936,21 +20144,21 @@
         {
           "kind": "pin support",
           "anchorPins": {
-            "U3.9": "IO7"
+            "U3.19": "IO7"
           },
           "components": [
             "R261"
           ],
           "across": [],
           "branches": {
-            "U3.9": [
+            "U3.19": [
               "R261"
             ]
           },
           "wirePaths": {
             "SD_D1": [
               "R261.1",
-              "U3.9"
+              "U3.19"
             ]
           },
           "wirePathsVerified": true
@@ -19958,21 +20166,21 @@
         {
           "kind": "pin support",
           "anchorPins": {
-            "U3.14": "IO14"
+            "U3.24": "IO14"
           },
           "components": [
             "R262"
           ],
           "across": [],
           "branches": {
-            "U3.14": [
+            "U3.24": [
               "R262"
             ]
           },
           "wirePaths": {
             "SD_D2": [
               "R262.1",
-              "U3.14"
+              "U3.24"
             ]
           },
           "wirePathsVerified": true
@@ -19980,21 +20188,46 @@
         {
           "kind": "pin support",
           "anchorPins": {
-            "U3.13": "IO13"
+            "U3.23": "IO13"
           },
           "components": [
             "R263"
           ],
           "across": [],
           "branches": {
-            "U3.13": [
+            "U3.23": [
               "R263"
             ]
           },
           "wirePaths": {
             "SD_D3": [
               "R263.1",
-              "U3.13"
+              "U3.23"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U3.45": "EN"
+          },
+          "components": [
+            "C384",
+            "R264"
+          ],
+          "across": [],
+          "branches": {
+            "U3.45": [
+              "C384",
+              "R264"
+            ]
+          },
+          "wirePaths": {
+            "RADIO_EN": [
+              "C384.1",
+              "R264.1",
+              "U3.45"
             ]
           },
           "wirePathsVerified": true
@@ -20002,7 +20235,7 @@
         {
           "kind": "supply capacitors",
           "anchorPins": {
-            "U3.2": "VDD"
+            "U3.3": "3V3"
           },
           "components": [
             "C385",
@@ -20016,10 +20249,28 @@
           "pendingOwners": {},
           "returnPins": [
             "U3.1",
-            "U3.28",
-            "U3.29",
-            "U3.30",
-            "U3.32"
+            "U3.2",
+            "U3.42",
+            "U3.43",
+            "U3.46",
+            "U3.47",
+            "U3.48",
+            "U3.50",
+            "U3.51",
+            "U3.52",
+            "U3.53",
+            "U3.54",
+            "U3.55",
+            "U3.56",
+            "U3.57",
+            "U3.58",
+            "U3.59",
+            "U3.60",
+            "U3.61",
+            "U3.62",
+            "U3.63",
+            "U3.64",
+            "U3.65"
           ],
           "rail": "3V3",
           "return": "GND",
@@ -20027,7 +20278,7 @@
             "3V3": [
               "C385.1",
               "C386.1",
-              "U3.2"
+              "U3.3"
             ]
           },
           "wirePathsVerified": true
@@ -20067,7 +20318,7 @@
         "U30"
       ],
       "circuitSheets": [
-        "Capture0"
+        "Codec0"
       ],
       "interfaces": {
         "ADC0_CS_N": [
@@ -20490,7 +20741,7 @@
         "U31"
       ],
       "circuitSheets": [
-        "Capture1"
+        "Codec1"
       ],
       "interfaces": {
         "ADC1_CS_N": [
@@ -20852,6 +21103,279 @@
       "source": "schematic"
     },
     {
+      "id": "084ec9be88a0",
+      "name": "AUX / FLEX 01 mono headphones",
+      "blocks": [
+        "U310"
+      ],
+      "anchors": [
+        "U310",
+        "U311",
+        "U312",
+        "K1",
+        "Q1",
+        "D1"
+      ],
+      "references": [
+        "C635",
+        "C636",
+        "C637",
+        "C638",
+        "D1",
+        "K1",
+        "Q1",
+        "R380",
+        "R381",
+        "R382",
+        "R383",
+        "R384",
+        "R385",
+        "R386",
+        "R387",
+        "R388",
+        "R389",
+        "R390",
+        "R391",
+        "R392",
+        "R393",
+        "R394",
+        "U310",
+        "U311",
+        "U312"
+      ],
+      "circuitSheets": [
+        "Aux01"
+      ],
+      "interfaces": {
+        "F01_DRIVE_N": [
+          "U111",
+          "U115"
+        ],
+        "F01_DRIVE_P": [
+          "U111",
+          "U115"
+        ],
+        "F01_HP_ARM": [
+          "U83"
+        ],
+        "F01_HP_SEL": [
+          "U83"
+        ],
+        "F01_LINE_N": [
+          "U110"
+        ],
+        "F01_LINE_P": [
+          "U110"
+        ],
+        "F01_LINE_T": [
+          "U110"
+        ],
+        "F01_RX": [
+          "U111",
+          "U112",
+          "U116"
+        ],
+        "F01_T": [
+          "U112",
+          "U116"
+        ],
+        "F01_TRS_N": [
+          "J101"
+        ],
+        "F01_TRS_P": [
+          "J101"
+        ],
+        "F01_TX": [
+          "U111",
+          "U112",
+          "U116"
+        ],
+        "F01_X": [
+          "U110",
+          "U112",
+          "U116"
+        ],
+        "P48_REQ01": [
+          "U116",
+          "U81"
+        ]
+      },
+      "pcbNotes": [],
+      "pinNetworks": [
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U311.5": "A2"
+          },
+          "components": [
+            "R381"
+          ],
+          "across": [],
+          "branches": {
+            "U311.5": [
+              "R381"
+            ]
+          },
+          "wirePaths": {
+            "F01_HP_ARM": [
+              "R381.1",
+              "U311.5"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U311.6": "Y1"
+          },
+          "components": [
+            "R383"
+          ],
+          "across": [],
+          "branches": {
+            "U311.6": [
+              "R383"
+            ]
+          },
+          "wirePaths": {
+            "F01_LINE_T": [
+              "R383.1",
+              "U311.6"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U312.1": "PA",
+            "U312.5": "PB"
+          },
+          "components": [
+            "R385",
+            "R386",
+            "R390",
+            "R391"
+          ],
+          "across": [],
+          "branches": {
+            "U312.1": [
+              "R385",
+              "R386"
+            ],
+            "U312.5": [
+              "R390",
+              "R391"
+            ]
+          },
+          "wirePaths": {
+            "F01_DRIVE_P": [
+              "R385.1",
+              "R390.1"
+            ],
+            "F01_EAR_AP": [
+              "R385.2",
+              "R386.1",
+              "U312.1"
+            ],
+            "F01_EAR_BP": [
+              "R390.2",
+              "R391.1",
+              "U312.5"
+            ]
+          },
+          "wirePathsVerified": false
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U310.16": "VCC",
+            "U311.8": "VCC",
+            "Q1.2": "S"
+          },
+          "components": [
+            "C635",
+            "C636"
+          ],
+          "supplyPads": {
+            "C635": "C635.1",
+            "C636": "C636.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "D1.2",
+            "K1.A2",
+            "U310.8",
+            "U311.4",
+            "U312.3"
+          ],
+          "rail": "3V3",
+          "return": "GND",
+          "wirePaths": {},
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U312.4": "VM",
+            "U312.11": "EP"
+          },
+          "components": [
+            "C638"
+          ],
+          "supplyPads": {
+            "C638": "C638.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "D1.2",
+            "K1.A2",
+            "U310.8",
+            "U311.4",
+            "U312.3"
+          ],
+          "rail": "AVN5",
+          "return": "GND",
+          "wirePaths": {},
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U312.2": "VP"
+          },
+          "components": [
+            "C637"
+          ],
+          "supplyPads": {
+            "C637": "C637.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "D1.2",
+            "K1.A2",
+            "U310.8",
+            "U311.4",
+            "U312.3"
+          ],
+          "rail": "AVP5",
+          "return": "GND",
+          "wirePaths": {
+            "AVP5": [
+              "C637.1",
+              "U312.2"
+            ]
+          },
+          "wirePathsVerified": true
+        }
+      ],
+      "source": "schematic"
+    },
+    {
       "id": "80072486f2ea",
       "name": "DAC0 / playback",
       "blocks": [
@@ -20874,7 +21398,7 @@
         "U32"
       ],
       "circuitSheets": [
-        "Playback0"
+        "Codec0"
       ],
       "interfaces": {
         "ADC_BCLK": [
@@ -21183,6 +21707,279 @@
       "source": "schematic"
     },
     {
+      "id": "f7c1032e9231",
+      "name": "AUX / FLEX 02 mono headphones",
+      "blocks": [
+        "U320"
+      ],
+      "anchors": [
+        "U320",
+        "U321",
+        "U322",
+        "K2",
+        "Q2",
+        "D2"
+      ],
+      "references": [
+        "C639",
+        "C640",
+        "C641",
+        "C642",
+        "D2",
+        "K2",
+        "Q2",
+        "R395",
+        "R396",
+        "R397",
+        "R398",
+        "R399",
+        "R400",
+        "R401",
+        "R402",
+        "R403",
+        "R404",
+        "R405",
+        "R406",
+        "R407",
+        "R408",
+        "R409",
+        "U320",
+        "U321",
+        "U322"
+      ],
+      "circuitSheets": [
+        "Aux02"
+      ],
+      "interfaces": {
+        "F02_DRIVE_N": [
+          "U121",
+          "U125"
+        ],
+        "F02_DRIVE_P": [
+          "U121",
+          "U125"
+        ],
+        "F02_HP_ARM": [
+          "U83"
+        ],
+        "F02_HP_SEL": [
+          "U83"
+        ],
+        "F02_LINE_N": [
+          "U120"
+        ],
+        "F02_LINE_P": [
+          "U120"
+        ],
+        "F02_LINE_T": [
+          "U120"
+        ],
+        "F02_RX": [
+          "U121",
+          "U122",
+          "U126"
+        ],
+        "F02_T": [
+          "U122",
+          "U126"
+        ],
+        "F02_TRS_N": [
+          "J101"
+        ],
+        "F02_TRS_P": [
+          "J101"
+        ],
+        "F02_TX": [
+          "U121",
+          "U122",
+          "U126"
+        ],
+        "F02_X": [
+          "U120",
+          "U122",
+          "U126"
+        ],
+        "P48_REQ02": [
+          "U126",
+          "U81"
+        ]
+      },
+      "pcbNotes": [],
+      "pinNetworks": [
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U321.5": "A2"
+          },
+          "components": [
+            "R396"
+          ],
+          "across": [],
+          "branches": {
+            "U321.5": [
+              "R396"
+            ]
+          },
+          "wirePaths": {
+            "F02_HP_ARM": [
+              "R396.1",
+              "U321.5"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U321.6": "Y1"
+          },
+          "components": [
+            "R398"
+          ],
+          "across": [],
+          "branches": {
+            "U321.6": [
+              "R398"
+            ]
+          },
+          "wirePaths": {
+            "F02_LINE_T": [
+              "R398.1",
+              "U321.6"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U322.1": "PA",
+            "U322.5": "PB"
+          },
+          "components": [
+            "R400",
+            "R401",
+            "R405",
+            "R406"
+          ],
+          "across": [],
+          "branches": {
+            "U322.1": [
+              "R400",
+              "R401"
+            ],
+            "U322.5": [
+              "R405",
+              "R406"
+            ]
+          },
+          "wirePaths": {
+            "F02_DRIVE_P": [
+              "R400.1",
+              "R405.1"
+            ],
+            "F02_EAR_AP": [
+              "R400.2",
+              "R401.1",
+              "U322.1"
+            ],
+            "F02_EAR_BP": [
+              "R405.2",
+              "R406.1",
+              "U322.5"
+            ]
+          },
+          "wirePathsVerified": false
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U320.16": "VCC",
+            "U321.8": "VCC",
+            "Q2.2": "S"
+          },
+          "components": [
+            "C639",
+            "C640"
+          ],
+          "supplyPads": {
+            "C639": "C639.1",
+            "C640": "C640.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "D2.2",
+            "K2.A2",
+            "U320.8",
+            "U321.4",
+            "U322.3"
+          ],
+          "rail": "3V3",
+          "return": "GND",
+          "wirePaths": {},
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U322.4": "VM",
+            "U322.11": "EP"
+          },
+          "components": [
+            "C642"
+          ],
+          "supplyPads": {
+            "C642": "C642.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "D2.2",
+            "K2.A2",
+            "U320.8",
+            "U321.4",
+            "U322.3"
+          ],
+          "rail": "AVN5",
+          "return": "GND",
+          "wirePaths": {},
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U322.2": "VP"
+          },
+          "components": [
+            "C641"
+          ],
+          "supplyPads": {
+            "C641": "C641.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "D2.2",
+            "K2.A2",
+            "U320.8",
+            "U321.4",
+            "U322.3"
+          ],
+          "rail": "AVP5",
+          "return": "GND",
+          "wirePaths": {
+            "AVP5": [
+              "C641.1",
+              "U322.2"
+            ]
+          },
+          "wirePathsVerified": true
+        }
+      ],
+      "source": "schematic"
+    },
+    {
       "id": "1485cf55adc8",
       "name": "DAC1 / playback",
       "blocks": [
@@ -21205,7 +22002,7 @@
         "U33"
       ],
       "circuitSheets": [
-        "Playback1"
+        "Codec1"
       ],
       "interfaces": {
         "ADC_BCLK": [
@@ -21500,6 +22297,1917 @@
       "source": "schematic"
     },
     {
+      "id": "60a82f11ff37",
+      "name": "AUX / FLEX 03 mono headphones",
+      "blocks": [
+        "U330"
+      ],
+      "anchors": [
+        "U330",
+        "U331",
+        "U332",
+        "K3",
+        "Q3",
+        "D3"
+      ],
+      "references": [
+        "C643",
+        "C644",
+        "C645",
+        "C646",
+        "D3",
+        "K3",
+        "Q3",
+        "R410",
+        "R411",
+        "R412",
+        "R413",
+        "R414",
+        "R415",
+        "R416",
+        "R417",
+        "R418",
+        "R419",
+        "R420",
+        "R421",
+        "R422",
+        "R423",
+        "R424",
+        "U330",
+        "U331",
+        "U332"
+      ],
+      "circuitSheets": [
+        "Aux03"
+      ],
+      "interfaces": {
+        "F03_DRIVE_N": [
+          "U131",
+          "U135"
+        ],
+        "F03_DRIVE_P": [
+          "U131",
+          "U135"
+        ],
+        "F03_HP_ARM": [
+          "U83"
+        ],
+        "F03_HP_SEL": [
+          "U83"
+        ],
+        "F03_LINE_N": [
+          "U130"
+        ],
+        "F03_LINE_P": [
+          "U130"
+        ],
+        "F03_LINE_T": [
+          "U130"
+        ],
+        "F03_RX": [
+          "U131",
+          "U132",
+          "U136"
+        ],
+        "F03_T": [
+          "U132",
+          "U136"
+        ],
+        "F03_TRS_N": [
+          "J101"
+        ],
+        "F03_TRS_P": [
+          "J101"
+        ],
+        "F03_TX": [
+          "U131",
+          "U132",
+          "U136"
+        ],
+        "F03_X": [
+          "U130",
+          "U132",
+          "U136"
+        ],
+        "P48_REQ03": [
+          "U136",
+          "U81"
+        ]
+      },
+      "pcbNotes": [],
+      "pinNetworks": [
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U331.5": "A2"
+          },
+          "components": [
+            "R411"
+          ],
+          "across": [],
+          "branches": {
+            "U331.5": [
+              "R411"
+            ]
+          },
+          "wirePaths": {
+            "F03_HP_ARM": [
+              "R411.1",
+              "U331.5"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U331.6": "Y1"
+          },
+          "components": [
+            "R413"
+          ],
+          "across": [],
+          "branches": {
+            "U331.6": [
+              "R413"
+            ]
+          },
+          "wirePaths": {
+            "F03_LINE_T": [
+              "R413.1",
+              "U331.6"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U332.1": "PA",
+            "U332.5": "PB"
+          },
+          "components": [
+            "R415",
+            "R416",
+            "R420",
+            "R421"
+          ],
+          "across": [],
+          "branches": {
+            "U332.1": [
+              "R415",
+              "R416"
+            ],
+            "U332.5": [
+              "R420",
+              "R421"
+            ]
+          },
+          "wirePaths": {
+            "F03_DRIVE_P": [
+              "R415.1",
+              "R420.1"
+            ],
+            "F03_EAR_AP": [
+              "R415.2",
+              "R416.1",
+              "U332.1"
+            ],
+            "F03_EAR_BP": [
+              "R420.2",
+              "R421.1",
+              "U332.5"
+            ]
+          },
+          "wirePathsVerified": false
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U330.16": "VCC",
+            "U331.8": "VCC",
+            "Q3.2": "S"
+          },
+          "components": [
+            "C643",
+            "C644"
+          ],
+          "supplyPads": {
+            "C643": "C643.1",
+            "C644": "C644.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "D3.2",
+            "K3.A2",
+            "U330.8",
+            "U331.4",
+            "U332.3"
+          ],
+          "rail": "3V3",
+          "return": "GND",
+          "wirePaths": {},
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U332.4": "VM",
+            "U332.11": "EP"
+          },
+          "components": [
+            "C646"
+          ],
+          "supplyPads": {
+            "C646": "C646.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "D3.2",
+            "K3.A2",
+            "U330.8",
+            "U331.4",
+            "U332.3"
+          ],
+          "rail": "AVN5",
+          "return": "GND",
+          "wirePaths": {},
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U332.2": "VP"
+          },
+          "components": [
+            "C645"
+          ],
+          "supplyPads": {
+            "C645": "C645.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "D3.2",
+            "K3.A2",
+            "U330.8",
+            "U331.4",
+            "U332.3"
+          ],
+          "rail": "AVP5",
+          "return": "GND",
+          "wirePaths": {
+            "AVP5": [
+              "C645.1",
+              "U332.2"
+            ]
+          },
+          "wirePathsVerified": true
+        }
+      ],
+      "source": "schematic"
+    },
+    {
+      "id": "58c5bf01c492",
+      "name": "AUX / FLEX 04 mono headphones",
+      "blocks": [
+        "U340"
+      ],
+      "anchors": [
+        "U340",
+        "U341",
+        "U342",
+        "K4",
+        "Q4",
+        "D4"
+      ],
+      "references": [
+        "C647",
+        "C648",
+        "C649",
+        "C650",
+        "D4",
+        "K4",
+        "Q4",
+        "R425",
+        "R426",
+        "R427",
+        "R428",
+        "R429",
+        "R430",
+        "R431",
+        "R432",
+        "R433",
+        "R434",
+        "R435",
+        "R436",
+        "R437",
+        "R438",
+        "R439",
+        "U340",
+        "U341",
+        "U342"
+      ],
+      "circuitSheets": [
+        "Aux04"
+      ],
+      "interfaces": {
+        "F04_DRIVE_N": [
+          "U141",
+          "U145"
+        ],
+        "F04_DRIVE_P": [
+          "U141",
+          "U145"
+        ],
+        "F04_HP_ARM": [
+          "U83"
+        ],
+        "F04_HP_SEL": [
+          "U83"
+        ],
+        "F04_LINE_N": [
+          "U140"
+        ],
+        "F04_LINE_P": [
+          "U140"
+        ],
+        "F04_LINE_T": [
+          "U140"
+        ],
+        "F04_RX": [
+          "U141",
+          "U142",
+          "U146"
+        ],
+        "F04_T": [
+          "U142",
+          "U146"
+        ],
+        "F04_TRS_N": [
+          "J101"
+        ],
+        "F04_TRS_P": [
+          "J101"
+        ],
+        "F04_TX": [
+          "U141",
+          "U142",
+          "U146"
+        ],
+        "F04_X": [
+          "U140",
+          "U142",
+          "U146"
+        ],
+        "P48_REQ04": [
+          "U146",
+          "U81"
+        ]
+      },
+      "pcbNotes": [],
+      "pinNetworks": [
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U341.5": "A2"
+          },
+          "components": [
+            "R426"
+          ],
+          "across": [],
+          "branches": {
+            "U341.5": [
+              "R426"
+            ]
+          },
+          "wirePaths": {
+            "F04_HP_ARM": [
+              "R426.1",
+              "U341.5"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U341.6": "Y1"
+          },
+          "components": [
+            "R428"
+          ],
+          "across": [],
+          "branches": {
+            "U341.6": [
+              "R428"
+            ]
+          },
+          "wirePaths": {
+            "F04_LINE_T": [
+              "R428.1",
+              "U341.6"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U342.1": "PA",
+            "U342.5": "PB"
+          },
+          "components": [
+            "R430",
+            "R431",
+            "R435",
+            "R436"
+          ],
+          "across": [],
+          "branches": {
+            "U342.1": [
+              "R430",
+              "R431"
+            ],
+            "U342.5": [
+              "R435",
+              "R436"
+            ]
+          },
+          "wirePaths": {
+            "F04_DRIVE_P": [
+              "R430.1",
+              "R435.1"
+            ],
+            "F04_EAR_AP": [
+              "R430.2",
+              "R431.1",
+              "U342.1"
+            ],
+            "F04_EAR_BP": [
+              "R435.2",
+              "R436.1",
+              "U342.5"
+            ]
+          },
+          "wirePathsVerified": false
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U340.16": "VCC",
+            "U341.8": "VCC",
+            "Q4.2": "S"
+          },
+          "components": [
+            "C647",
+            "C648"
+          ],
+          "supplyPads": {
+            "C647": "C647.1",
+            "C648": "C648.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "D4.2",
+            "K4.A2",
+            "U340.8",
+            "U341.4",
+            "U342.3"
+          ],
+          "rail": "3V3",
+          "return": "GND",
+          "wirePaths": {},
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U342.4": "VM",
+            "U342.11": "EP"
+          },
+          "components": [
+            "C650"
+          ],
+          "supplyPads": {
+            "C650": "C650.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "D4.2",
+            "K4.A2",
+            "U340.8",
+            "U341.4",
+            "U342.3"
+          ],
+          "rail": "AVN5",
+          "return": "GND",
+          "wirePaths": {},
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U342.2": "VP"
+          },
+          "components": [
+            "C649"
+          ],
+          "supplyPads": {
+            "C649": "C649.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "D4.2",
+            "K4.A2",
+            "U340.8",
+            "U341.4",
+            "U342.3"
+          ],
+          "rail": "AVP5",
+          "return": "GND",
+          "wirePaths": {
+            "AVP5": [
+              "C649.1",
+              "U342.2"
+            ]
+          },
+          "wirePathsVerified": true
+        }
+      ],
+      "source": "schematic"
+    },
+    {
+      "id": "fb1fe90dcbe2",
+      "name": "AUX / FLEX 05 mono headphones",
+      "blocks": [
+        "U350"
+      ],
+      "anchors": [
+        "U350",
+        "U351",
+        "U352",
+        "K5",
+        "Q5",
+        "D5"
+      ],
+      "references": [
+        "C651",
+        "C652",
+        "C653",
+        "C654",
+        "D5",
+        "K5",
+        "Q5",
+        "R440",
+        "R441",
+        "R442",
+        "R443",
+        "R444",
+        "R445",
+        "R446",
+        "R447",
+        "R448",
+        "R449",
+        "R450",
+        "R451",
+        "R452",
+        "R453",
+        "R454",
+        "U350",
+        "U351",
+        "U352"
+      ],
+      "circuitSheets": [
+        "Aux05"
+      ],
+      "interfaces": {
+        "F05_DRIVE_N": [
+          "U151",
+          "U155"
+        ],
+        "F05_DRIVE_P": [
+          "U151",
+          "U155"
+        ],
+        "F05_HP_ARM": [
+          "U83"
+        ],
+        "F05_HP_SEL": [
+          "U83"
+        ],
+        "F05_LINE_N": [
+          "U150"
+        ],
+        "F05_LINE_P": [
+          "U150"
+        ],
+        "F05_LINE_T": [
+          "U150"
+        ],
+        "F05_RX": [
+          "U151",
+          "U152",
+          "U156"
+        ],
+        "F05_T": [
+          "U152",
+          "U156"
+        ],
+        "F05_TRS_N": [
+          "J101"
+        ],
+        "F05_TRS_P": [
+          "J101"
+        ],
+        "F05_TX": [
+          "U151",
+          "U152",
+          "U156"
+        ],
+        "F05_X": [
+          "U150",
+          "U152",
+          "U156"
+        ],
+        "P48_REQ05": [
+          "U156",
+          "U81"
+        ]
+      },
+      "pcbNotes": [],
+      "pinNetworks": [
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U351.5": "A2"
+          },
+          "components": [
+            "R441"
+          ],
+          "across": [],
+          "branches": {
+            "U351.5": [
+              "R441"
+            ]
+          },
+          "wirePaths": {
+            "F05_HP_ARM": [
+              "R441.1",
+              "U351.5"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U351.6": "Y1"
+          },
+          "components": [
+            "R443"
+          ],
+          "across": [],
+          "branches": {
+            "U351.6": [
+              "R443"
+            ]
+          },
+          "wirePaths": {
+            "F05_LINE_T": [
+              "R443.1",
+              "U351.6"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U352.1": "PA",
+            "U352.5": "PB"
+          },
+          "components": [
+            "R445",
+            "R446",
+            "R450",
+            "R451"
+          ],
+          "across": [],
+          "branches": {
+            "U352.1": [
+              "R445",
+              "R446"
+            ],
+            "U352.5": [
+              "R450",
+              "R451"
+            ]
+          },
+          "wirePaths": {
+            "F05_DRIVE_P": [
+              "R445.1",
+              "R450.1"
+            ],
+            "F05_EAR_AP": [
+              "R445.2",
+              "R446.1",
+              "U352.1"
+            ],
+            "F05_EAR_BP": [
+              "R450.2",
+              "R451.1",
+              "U352.5"
+            ]
+          },
+          "wirePathsVerified": false
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U350.16": "VCC",
+            "U351.8": "VCC",
+            "Q5.2": "S"
+          },
+          "components": [
+            "C651",
+            "C652"
+          ],
+          "supplyPads": {
+            "C651": "C651.1",
+            "C652": "C652.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "D5.2",
+            "K5.A2",
+            "U350.8",
+            "U351.4",
+            "U352.3"
+          ],
+          "rail": "3V3",
+          "return": "GND",
+          "wirePaths": {},
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U352.4": "VM",
+            "U352.11": "EP"
+          },
+          "components": [
+            "C654"
+          ],
+          "supplyPads": {
+            "C654": "C654.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "D5.2",
+            "K5.A2",
+            "U350.8",
+            "U351.4",
+            "U352.3"
+          ],
+          "rail": "AVN5",
+          "return": "GND",
+          "wirePaths": {},
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U352.2": "VP"
+          },
+          "components": [
+            "C653"
+          ],
+          "supplyPads": {
+            "C653": "C653.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "D5.2",
+            "K5.A2",
+            "U350.8",
+            "U351.4",
+            "U352.3"
+          ],
+          "rail": "AVP5",
+          "return": "GND",
+          "wirePaths": {
+            "AVP5": [
+              "C653.1",
+              "U352.2"
+            ]
+          },
+          "wirePathsVerified": true
+        }
+      ],
+      "source": "schematic"
+    },
+    {
+      "id": "65eb39d31744",
+      "name": "AUX / FLEX 06 mono headphones",
+      "blocks": [
+        "U360"
+      ],
+      "anchors": [
+        "U360",
+        "U361",
+        "U362",
+        "K6",
+        "Q6",
+        "D6"
+      ],
+      "references": [
+        "C655",
+        "C656",
+        "C657",
+        "C658",
+        "D6",
+        "K6",
+        "Q6",
+        "R455",
+        "R456",
+        "R457",
+        "R458",
+        "R459",
+        "R460",
+        "R461",
+        "R462",
+        "R463",
+        "R464",
+        "R465",
+        "R466",
+        "R467",
+        "R468",
+        "R469",
+        "U360",
+        "U361",
+        "U362"
+      ],
+      "circuitSheets": [
+        "Aux06"
+      ],
+      "interfaces": {
+        "F06_DRIVE_N": [
+          "U161",
+          "U165"
+        ],
+        "F06_DRIVE_P": [
+          "U161",
+          "U165"
+        ],
+        "F06_HP_ARM": [
+          "U83"
+        ],
+        "F06_HP_SEL": [
+          "U83"
+        ],
+        "F06_LINE_N": [
+          "U160"
+        ],
+        "F06_LINE_P": [
+          "U160"
+        ],
+        "F06_LINE_T": [
+          "U160"
+        ],
+        "F06_RX": [
+          "U161",
+          "U162",
+          "U166"
+        ],
+        "F06_T": [
+          "U162",
+          "U166"
+        ],
+        "F06_TRS_N": [
+          "J101"
+        ],
+        "F06_TRS_P": [
+          "J101"
+        ],
+        "F06_TX": [
+          "U161",
+          "U162",
+          "U166"
+        ],
+        "F06_X": [
+          "U160",
+          "U162",
+          "U166"
+        ],
+        "P48_REQ06": [
+          "U166",
+          "U81"
+        ]
+      },
+      "pcbNotes": [],
+      "pinNetworks": [
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U361.5": "A2"
+          },
+          "components": [
+            "R456"
+          ],
+          "across": [],
+          "branches": {
+            "U361.5": [
+              "R456"
+            ]
+          },
+          "wirePaths": {
+            "F06_HP_ARM": [
+              "R456.1",
+              "U361.5"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U361.6": "Y1"
+          },
+          "components": [
+            "R458"
+          ],
+          "across": [],
+          "branches": {
+            "U361.6": [
+              "R458"
+            ]
+          },
+          "wirePaths": {
+            "F06_LINE_T": [
+              "R458.1",
+              "U361.6"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U362.1": "PA",
+            "U362.5": "PB"
+          },
+          "components": [
+            "R460",
+            "R461",
+            "R465",
+            "R466"
+          ],
+          "across": [],
+          "branches": {
+            "U362.1": [
+              "R460",
+              "R461"
+            ],
+            "U362.5": [
+              "R465",
+              "R466"
+            ]
+          },
+          "wirePaths": {
+            "F06_DRIVE_P": [
+              "R460.1",
+              "R465.1"
+            ],
+            "F06_EAR_AP": [
+              "R460.2",
+              "R461.1",
+              "U362.1"
+            ],
+            "F06_EAR_BP": [
+              "R465.2",
+              "R466.1",
+              "U362.5"
+            ]
+          },
+          "wirePathsVerified": false
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U360.16": "VCC",
+            "U361.8": "VCC",
+            "Q6.2": "S"
+          },
+          "components": [
+            "C655",
+            "C656"
+          ],
+          "supplyPads": {
+            "C655": "C655.1",
+            "C656": "C656.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "D6.2",
+            "K6.A2",
+            "U360.8",
+            "U361.4",
+            "U362.3"
+          ],
+          "rail": "3V3",
+          "return": "GND",
+          "wirePaths": {},
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U362.4": "VM",
+            "U362.11": "EP"
+          },
+          "components": [
+            "C658"
+          ],
+          "supplyPads": {
+            "C658": "C658.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "D6.2",
+            "K6.A2",
+            "U360.8",
+            "U361.4",
+            "U362.3"
+          ],
+          "rail": "AVN5",
+          "return": "GND",
+          "wirePaths": {},
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U362.2": "VP"
+          },
+          "components": [
+            "C657"
+          ],
+          "supplyPads": {
+            "C657": "C657.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "D6.2",
+            "K6.A2",
+            "U360.8",
+            "U361.4",
+            "U362.3"
+          ],
+          "rail": "AVP5",
+          "return": "GND",
+          "wirePaths": {
+            "AVP5": [
+              "C657.1",
+              "U362.2"
+            ]
+          },
+          "wirePathsVerified": true
+        }
+      ],
+      "source": "schematic"
+    },
+    {
+      "id": "883940546e3c",
+      "name": "AUX / FLEX 07 mono headphones",
+      "blocks": [
+        "U370"
+      ],
+      "anchors": [
+        "U370",
+        "U371",
+        "U372",
+        "K7",
+        "Q7",
+        "D7"
+      ],
+      "references": [
+        "C659",
+        "C660",
+        "C661",
+        "C662",
+        "D7",
+        "K7",
+        "Q7",
+        "R470",
+        "R471",
+        "R472",
+        "R473",
+        "R474",
+        "R475",
+        "R476",
+        "R477",
+        "R478",
+        "R479",
+        "R480",
+        "R481",
+        "R482",
+        "R483",
+        "R484",
+        "U370",
+        "U371",
+        "U372"
+      ],
+      "circuitSheets": [
+        "Aux07"
+      ],
+      "interfaces": {
+        "F07_DRIVE_N": [
+          "U171",
+          "U175"
+        ],
+        "F07_DRIVE_P": [
+          "U171",
+          "U175"
+        ],
+        "F07_HP_ARM": [
+          "U84"
+        ],
+        "F07_HP_SEL": [
+          "U84"
+        ],
+        "F07_LINE_N": [
+          "U170"
+        ],
+        "F07_LINE_P": [
+          "U170"
+        ],
+        "F07_LINE_T": [
+          "U170"
+        ],
+        "F07_RX": [
+          "U171",
+          "U172",
+          "U176"
+        ],
+        "F07_T": [
+          "U172",
+          "U176"
+        ],
+        "F07_TRS_N": [
+          "J102"
+        ],
+        "F07_TRS_P": [
+          "J102"
+        ],
+        "F07_TX": [
+          "U171",
+          "U172",
+          "U176"
+        ],
+        "F07_X": [
+          "U170",
+          "U172",
+          "U176"
+        ],
+        "P48_REQ07": [
+          "U176",
+          "U81"
+        ]
+      },
+      "pcbNotes": [],
+      "pinNetworks": [
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U371.5": "A2"
+          },
+          "components": [
+            "R471"
+          ],
+          "across": [],
+          "branches": {
+            "U371.5": [
+              "R471"
+            ]
+          },
+          "wirePaths": {
+            "F07_HP_ARM": [
+              "R471.1",
+              "U371.5"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U371.6": "Y1"
+          },
+          "components": [
+            "R473"
+          ],
+          "across": [],
+          "branches": {
+            "U371.6": [
+              "R473"
+            ]
+          },
+          "wirePaths": {
+            "F07_LINE_T": [
+              "R473.1",
+              "U371.6"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U372.1": "PA",
+            "U372.5": "PB"
+          },
+          "components": [
+            "R475",
+            "R476",
+            "R480",
+            "R481"
+          ],
+          "across": [],
+          "branches": {
+            "U372.1": [
+              "R475",
+              "R476"
+            ],
+            "U372.5": [
+              "R480",
+              "R481"
+            ]
+          },
+          "wirePaths": {
+            "F07_DRIVE_P": [
+              "R475.1",
+              "R480.1"
+            ],
+            "F07_EAR_AP": [
+              "R475.2",
+              "R476.1",
+              "U372.1"
+            ],
+            "F07_EAR_BP": [
+              "R480.2",
+              "R481.1",
+              "U372.5"
+            ]
+          },
+          "wirePathsVerified": false
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U370.16": "VCC",
+            "U371.8": "VCC",
+            "Q7.2": "S"
+          },
+          "components": [
+            "C659",
+            "C660"
+          ],
+          "supplyPads": {
+            "C659": "C659.1",
+            "C660": "C660.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "D7.2",
+            "K7.A2",
+            "U370.8",
+            "U371.4",
+            "U372.3"
+          ],
+          "rail": "3V3",
+          "return": "GND",
+          "wirePaths": {},
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U372.4": "VM",
+            "U372.11": "EP"
+          },
+          "components": [
+            "C662"
+          ],
+          "supplyPads": {
+            "C662": "C662.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "D7.2",
+            "K7.A2",
+            "U370.8",
+            "U371.4",
+            "U372.3"
+          ],
+          "rail": "AVN5",
+          "return": "GND",
+          "wirePaths": {},
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U372.2": "VP"
+          },
+          "components": [
+            "C661"
+          ],
+          "supplyPads": {
+            "C661": "C661.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "D7.2",
+            "K7.A2",
+            "U370.8",
+            "U371.4",
+            "U372.3"
+          ],
+          "rail": "AVP5",
+          "return": "GND",
+          "wirePaths": {
+            "AVP5": [
+              "C661.1",
+              "U372.2"
+            ]
+          },
+          "wirePathsVerified": true
+        }
+      ],
+      "source": "schematic"
+    },
+    {
+      "id": "6838548555ff",
+      "name": "AUX / FLEX 08 mono headphones",
+      "blocks": [
+        "U380"
+      ],
+      "anchors": [
+        "U380",
+        "U381",
+        "U382",
+        "K8",
+        "Q8",
+        "D8"
+      ],
+      "references": [
+        "C663",
+        "C664",
+        "C665",
+        "C666",
+        "D8",
+        "K8",
+        "Q8",
+        "R485",
+        "R486",
+        "R487",
+        "R488",
+        "R489",
+        "R490",
+        "R491",
+        "R492",
+        "R493",
+        "R494",
+        "R495",
+        "R496",
+        "R497",
+        "R498",
+        "R499",
+        "U380",
+        "U381",
+        "U382"
+      ],
+      "circuitSheets": [
+        "Aux08"
+      ],
+      "interfaces": {
+        "F08_DRIVE_N": [
+          "U181",
+          "U185"
+        ],
+        "F08_DRIVE_P": [
+          "U181",
+          "U185"
+        ],
+        "F08_HP_ARM": [
+          "U84"
+        ],
+        "F08_HP_SEL": [
+          "U84"
+        ],
+        "F08_LINE_N": [
+          "U180"
+        ],
+        "F08_LINE_P": [
+          "U180"
+        ],
+        "F08_LINE_T": [
+          "U180"
+        ],
+        "F08_RX": [
+          "U181",
+          "U182",
+          "U186"
+        ],
+        "F08_T": [
+          "U182",
+          "U186"
+        ],
+        "F08_TRS_N": [
+          "J102"
+        ],
+        "F08_TRS_P": [
+          "J102"
+        ],
+        "F08_TX": [
+          "U181",
+          "U182",
+          "U186"
+        ],
+        "F08_X": [
+          "U180",
+          "U182",
+          "U186"
+        ],
+        "P48_REQ08": [
+          "U186",
+          "U81"
+        ]
+      },
+      "pcbNotes": [],
+      "pinNetworks": [
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U381.5": "A2"
+          },
+          "components": [
+            "R486"
+          ],
+          "across": [],
+          "branches": {
+            "U381.5": [
+              "R486"
+            ]
+          },
+          "wirePaths": {
+            "F08_HP_ARM": [
+              "R486.1",
+              "U381.5"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U381.6": "Y1"
+          },
+          "components": [
+            "R488"
+          ],
+          "across": [],
+          "branches": {
+            "U381.6": [
+              "R488"
+            ]
+          },
+          "wirePaths": {
+            "F08_LINE_T": [
+              "R488.1",
+              "U381.6"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U382.1": "PA",
+            "U382.5": "PB"
+          },
+          "components": [
+            "R490",
+            "R491",
+            "R495",
+            "R496"
+          ],
+          "across": [],
+          "branches": {
+            "U382.1": [
+              "R490",
+              "R491"
+            ],
+            "U382.5": [
+              "R495",
+              "R496"
+            ]
+          },
+          "wirePaths": {
+            "F08_DRIVE_P": [
+              "R490.1",
+              "R495.1"
+            ],
+            "F08_EAR_AP": [
+              "R490.2",
+              "R491.1",
+              "U382.1"
+            ],
+            "F08_EAR_BP": [
+              "R495.2",
+              "R496.1",
+              "U382.5"
+            ]
+          },
+          "wirePathsVerified": false
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U380.16": "VCC",
+            "U381.8": "VCC",
+            "Q8.2": "S"
+          },
+          "components": [
+            "C663",
+            "C664"
+          ],
+          "supplyPads": {
+            "C663": "C663.1",
+            "C664": "C664.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "D8.2",
+            "K8.A2",
+            "U380.8",
+            "U381.4",
+            "U382.3"
+          ],
+          "rail": "3V3",
+          "return": "GND",
+          "wirePaths": {},
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U382.4": "VM",
+            "U382.11": "EP"
+          },
+          "components": [
+            "C666"
+          ],
+          "supplyPads": {
+            "C666": "C666.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "D8.2",
+            "K8.A2",
+            "U380.8",
+            "U381.4",
+            "U382.3"
+          ],
+          "rail": "AVN5",
+          "return": "GND",
+          "wirePaths": {},
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U382.2": "VP"
+          },
+          "components": [
+            "C665"
+          ],
+          "supplyPads": {
+            "C665": "C665.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "D8.2",
+            "K8.A2",
+            "U380.8",
+            "U381.4",
+            "U382.3"
+          ],
+          "rail": "AVP5",
+          "return": "GND",
+          "wirePaths": {
+            "AVP5": [
+              "C665.1",
+              "U382.2"
+            ]
+          },
+          "wirePathsVerified": true
+        }
+      ],
+      "source": "schematic"
+    },
+    {
+      "id": "0c32353031b7",
+      "name": "AUX / FLEX 09 mono headphones",
+      "blocks": [
+        "U390"
+      ],
+      "anchors": [
+        "U390",
+        "U391",
+        "U392",
+        "K9",
+        "Q9",
+        "D9"
+      ],
+      "references": [
+        "C667",
+        "C668",
+        "C669",
+        "C670",
+        "D9",
+        "K9",
+        "Q9",
+        "R500",
+        "R501",
+        "R502",
+        "R503",
+        "R504",
+        "R505",
+        "R506",
+        "R507",
+        "R508",
+        "R509",
+        "R510",
+        "R511",
+        "R512",
+        "R513",
+        "R514",
+        "U390",
+        "U391",
+        "U392"
+      ],
+      "circuitSheets": [
+        "Aux09"
+      ],
+      "interfaces": {
+        "F09_DRIVE_N": [
+          "U191",
+          "U195"
+        ],
+        "F09_DRIVE_P": [
+          "U191",
+          "U195"
+        ],
+        "F09_HP_ARM": [
+          "U84"
+        ],
+        "F09_HP_SEL": [
+          "U84"
+        ],
+        "F09_LINE_N": [
+          "U190"
+        ],
+        "F09_LINE_P": [
+          "U190"
+        ],
+        "F09_LINE_T": [
+          "U190"
+        ],
+        "F09_RX": [
+          "U191",
+          "U192",
+          "U196"
+        ],
+        "F09_T": [
+          "U192",
+          "U196"
+        ],
+        "F09_TRS_N": [
+          "J102"
+        ],
+        "F09_TRS_P": [
+          "J102"
+        ],
+        "F09_TX": [
+          "U191",
+          "U192",
+          "U196"
+        ],
+        "F09_X": [
+          "U190",
+          "U192",
+          "U196"
+        ],
+        "P48_REQ09": [
+          "U196",
+          "U81"
+        ]
+      },
+      "pcbNotes": [],
+      "pinNetworks": [
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U391.5": "A2"
+          },
+          "components": [
+            "R501"
+          ],
+          "across": [],
+          "branches": {
+            "U391.5": [
+              "R501"
+            ]
+          },
+          "wirePaths": {
+            "F09_HP_ARM": [
+              "R501.1",
+              "U391.5"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U391.6": "Y1"
+          },
+          "components": [
+            "R503"
+          ],
+          "across": [],
+          "branches": {
+            "U391.6": [
+              "R503"
+            ]
+          },
+          "wirePaths": {
+            "F09_LINE_T": [
+              "R503.1",
+              "U391.6"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U392.1": "PA",
+            "U392.5": "PB"
+          },
+          "components": [
+            "R505",
+            "R506",
+            "R510",
+            "R511"
+          ],
+          "across": [],
+          "branches": {
+            "U392.1": [
+              "R505",
+              "R506"
+            ],
+            "U392.5": [
+              "R510",
+              "R511"
+            ]
+          },
+          "wirePaths": {
+            "F09_DRIVE_P": [
+              "R505.1",
+              "R510.1"
+            ],
+            "F09_EAR_AP": [
+              "R505.2",
+              "R506.1",
+              "U392.1"
+            ],
+            "F09_EAR_BP": [
+              "R510.2",
+              "R511.1",
+              "U392.5"
+            ]
+          },
+          "wirePathsVerified": false
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U390.16": "VCC",
+            "U391.8": "VCC",
+            "Q9.2": "S"
+          },
+          "components": [
+            "C667",
+            "C668"
+          ],
+          "supplyPads": {
+            "C667": "C667.1",
+            "C668": "C668.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "D9.2",
+            "K9.A2",
+            "U390.8",
+            "U391.4",
+            "U392.3"
+          ],
+          "rail": "3V3",
+          "return": "GND",
+          "wirePaths": {},
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U392.4": "VM",
+            "U392.11": "EP"
+          },
+          "components": [
+            "C670"
+          ],
+          "supplyPads": {
+            "C670": "C670.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "D9.2",
+            "K9.A2",
+            "U390.8",
+            "U391.4",
+            "U392.3"
+          ],
+          "rail": "AVN5",
+          "return": "GND",
+          "wirePaths": {},
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U392.2": "VP"
+          },
+          "components": [
+            "C669"
+          ],
+          "supplyPads": {
+            "C669": "C669.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "D9.2",
+            "K9.A2",
+            "U390.8",
+            "U391.4",
+            "U392.3"
+          ],
+          "rail": "AVP5",
+          "return": "GND",
+          "wirePaths": {
+            "AVP5": [
+              "C669.1",
+              "U392.2"
+            ]
+          },
+          "wirePathsVerified": true
+        }
+      ],
+      "source": "schematic"
+    },
+    {
       "id": "d6ba6fe2fc11",
       "name": "FPGA configuration",
       "blocks": [
@@ -21687,12 +24395,16 @@
         "PD_SCL": [
           "U2",
           "U5",
-          "U81"
+          "U81",
+          "U83",
+          "U84"
         ],
         "PD_SDA": [
           "U2",
           "U5",
-          "U81"
+          "U81",
+          "U83",
+          "U84"
         ],
         "USB_BCLK": [
           "U1",
@@ -21815,6 +24527,279 @@
       "source": "schematic"
     },
     {
+      "id": "2f29cae27d89",
+      "name": "AUX / FLEX 10 mono headphones",
+      "blocks": [
+        "U400"
+      ],
+      "anchors": [
+        "U400",
+        "U401",
+        "U402",
+        "K10",
+        "Q10",
+        "D10"
+      ],
+      "references": [
+        "C671",
+        "C672",
+        "C673",
+        "C674",
+        "D10",
+        "K10",
+        "Q10",
+        "R515",
+        "R516",
+        "R517",
+        "R518",
+        "R519",
+        "R520",
+        "R521",
+        "R522",
+        "R523",
+        "R524",
+        "R525",
+        "R526",
+        "R527",
+        "R528",
+        "R529",
+        "U400",
+        "U401",
+        "U402"
+      ],
+      "circuitSheets": [
+        "Aux10"
+      ],
+      "interfaces": {
+        "F10_DRIVE_N": [
+          "U201",
+          "U205"
+        ],
+        "F10_DRIVE_P": [
+          "U201",
+          "U205"
+        ],
+        "F10_HP_ARM": [
+          "U84"
+        ],
+        "F10_HP_SEL": [
+          "U84"
+        ],
+        "F10_LINE_N": [
+          "U200"
+        ],
+        "F10_LINE_P": [
+          "U200"
+        ],
+        "F10_LINE_T": [
+          "U200"
+        ],
+        "F10_RX": [
+          "U201",
+          "U202",
+          "U206"
+        ],
+        "F10_T": [
+          "U202",
+          "U206"
+        ],
+        "F10_TRS_N": [
+          "J102"
+        ],
+        "F10_TRS_P": [
+          "J102"
+        ],
+        "F10_TX": [
+          "U201",
+          "U202",
+          "U206"
+        ],
+        "F10_X": [
+          "U200",
+          "U202",
+          "U206"
+        ],
+        "P48_REQ10": [
+          "U206",
+          "U81"
+        ]
+      },
+      "pcbNotes": [],
+      "pinNetworks": [
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U401.5": "A2"
+          },
+          "components": [
+            "R516"
+          ],
+          "across": [],
+          "branches": {
+            "U401.5": [
+              "R516"
+            ]
+          },
+          "wirePaths": {
+            "F10_HP_ARM": [
+              "R516.1",
+              "U401.5"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U401.6": "Y1"
+          },
+          "components": [
+            "R518"
+          ],
+          "across": [],
+          "branches": {
+            "U401.6": [
+              "R518"
+            ]
+          },
+          "wirePaths": {
+            "F10_LINE_T": [
+              "R518.1",
+              "U401.6"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U402.1": "PA",
+            "U402.5": "PB"
+          },
+          "components": [
+            "R520",
+            "R521",
+            "R525",
+            "R526"
+          ],
+          "across": [],
+          "branches": {
+            "U402.1": [
+              "R520",
+              "R521"
+            ],
+            "U402.5": [
+              "R525",
+              "R526"
+            ]
+          },
+          "wirePaths": {
+            "F10_DRIVE_P": [
+              "R520.1",
+              "R525.1"
+            ],
+            "F10_EAR_AP": [
+              "R520.2",
+              "R521.1",
+              "U402.1"
+            ],
+            "F10_EAR_BP": [
+              "R525.2",
+              "R526.1",
+              "U402.5"
+            ]
+          },
+          "wirePathsVerified": false
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U400.16": "VCC",
+            "U401.8": "VCC",
+            "Q10.2": "S"
+          },
+          "components": [
+            "C671",
+            "C672"
+          ],
+          "supplyPads": {
+            "C671": "C671.1",
+            "C672": "C672.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "D10.2",
+            "K10.A2",
+            "U400.8",
+            "U401.4",
+            "U402.3"
+          ],
+          "rail": "3V3",
+          "return": "GND",
+          "wirePaths": {},
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U402.4": "VM",
+            "U402.11": "EP"
+          },
+          "components": [
+            "C674"
+          ],
+          "supplyPads": {
+            "C674": "C674.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "D10.2",
+            "K10.A2",
+            "U400.8",
+            "U401.4",
+            "U402.3"
+          ],
+          "rail": "AVN5",
+          "return": "GND",
+          "wirePaths": {},
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U402.2": "VP"
+          },
+          "components": [
+            "C673"
+          ],
+          "supplyPads": {
+            "C673": "C673.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "D10.2",
+            "K10.A2",
+            "U400.8",
+            "U401.4",
+            "U402.3"
+          ],
+          "rail": "AVP5",
+          "return": "GND",
+          "wirePaths": {
+            "AVP5": [
+              "C673.1",
+              "U402.2"
+            ]
+          },
+          "wirePathsVerified": true
+        }
+      ],
+      "source": "schematic"
+    },
+    {
       "id": "9ecb853fb802",
       "name": "Frame divider U41",
       "blocks": [
@@ -21872,6 +24857,279 @@
           "rail": "3V3",
           "return": "GND",
           "wirePaths": {},
+          "wirePathsVerified": true
+        }
+      ],
+      "source": "schematic"
+    },
+    {
+      "id": "a1df195d379d",
+      "name": "AUX / FLEX 11 mono headphones",
+      "blocks": [
+        "U410"
+      ],
+      "anchors": [
+        "U410",
+        "U411",
+        "U412",
+        "K11",
+        "Q11",
+        "D11"
+      ],
+      "references": [
+        "C675",
+        "C676",
+        "C677",
+        "C678",
+        "D11",
+        "K11",
+        "Q11",
+        "R530",
+        "R531",
+        "R532",
+        "R533",
+        "R534",
+        "R535",
+        "R536",
+        "R537",
+        "R538",
+        "R539",
+        "R540",
+        "R541",
+        "R542",
+        "R543",
+        "R544",
+        "U410",
+        "U411",
+        "U412"
+      ],
+      "circuitSheets": [
+        "Aux11"
+      ],
+      "interfaces": {
+        "F11_DRIVE_N": [
+          "U211",
+          "U215"
+        ],
+        "F11_DRIVE_P": [
+          "U211",
+          "U215"
+        ],
+        "F11_HP_ARM": [
+          "U84"
+        ],
+        "F11_HP_SEL": [
+          "U84"
+        ],
+        "F11_LINE_N": [
+          "U210"
+        ],
+        "F11_LINE_P": [
+          "U210"
+        ],
+        "F11_LINE_T": [
+          "U210"
+        ],
+        "F11_RX": [
+          "U211",
+          "U212",
+          "U216"
+        ],
+        "F11_T": [
+          "U212",
+          "U216"
+        ],
+        "F11_TRS_N": [
+          "J102"
+        ],
+        "F11_TRS_P": [
+          "J102"
+        ],
+        "F11_TX": [
+          "U211",
+          "U212",
+          "U216"
+        ],
+        "F11_X": [
+          "U210",
+          "U212",
+          "U216"
+        ],
+        "P48_REQ11": [
+          "U216",
+          "U81"
+        ]
+      },
+      "pcbNotes": [],
+      "pinNetworks": [
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U411.5": "A2"
+          },
+          "components": [
+            "R531"
+          ],
+          "across": [],
+          "branches": {
+            "U411.5": [
+              "R531"
+            ]
+          },
+          "wirePaths": {
+            "F11_HP_ARM": [
+              "R531.1",
+              "U411.5"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U411.6": "Y1"
+          },
+          "components": [
+            "R533"
+          ],
+          "across": [],
+          "branches": {
+            "U411.6": [
+              "R533"
+            ]
+          },
+          "wirePaths": {
+            "F11_LINE_T": [
+              "R533.1",
+              "U411.6"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U412.1": "PA",
+            "U412.5": "PB"
+          },
+          "components": [
+            "R535",
+            "R536",
+            "R540",
+            "R541"
+          ],
+          "across": [],
+          "branches": {
+            "U412.1": [
+              "R535",
+              "R536"
+            ],
+            "U412.5": [
+              "R540",
+              "R541"
+            ]
+          },
+          "wirePaths": {
+            "F11_DRIVE_P": [
+              "R535.1",
+              "R540.1"
+            ],
+            "F11_EAR_AP": [
+              "R535.2",
+              "R536.1",
+              "U412.1"
+            ],
+            "F11_EAR_BP": [
+              "R540.2",
+              "R541.1",
+              "U412.5"
+            ]
+          },
+          "wirePathsVerified": false
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U410.16": "VCC",
+            "U411.8": "VCC",
+            "Q11.2": "S"
+          },
+          "components": [
+            "C675",
+            "C676"
+          ],
+          "supplyPads": {
+            "C675": "C675.1",
+            "C676": "C676.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "D11.2",
+            "K11.A2",
+            "U410.8",
+            "U411.4",
+            "U412.3"
+          ],
+          "rail": "3V3",
+          "return": "GND",
+          "wirePaths": {},
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U412.4": "VM",
+            "U412.11": "EP"
+          },
+          "components": [
+            "C678"
+          ],
+          "supplyPads": {
+            "C678": "C678.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "D11.2",
+            "K11.A2",
+            "U410.8",
+            "U411.4",
+            "U412.3"
+          ],
+          "rail": "AVN5",
+          "return": "GND",
+          "wirePaths": {},
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U412.2": "VP"
+          },
+          "components": [
+            "C677"
+          ],
+          "supplyPads": {
+            "C677": "C677.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "D11.2",
+            "K11.A2",
+            "U410.8",
+            "U411.4",
+            "U412.3"
+          ],
+          "rail": "AVP5",
+          "return": "GND",
+          "wirePaths": {
+            "AVP5": [
+              "C677.1",
+              "U412.2"
+            ]
+          },
           "wirePathsVerified": true
         }
       ],
@@ -21937,6 +25195,279 @@
           "rail": "3V3",
           "return": "GND",
           "wirePaths": {},
+          "wirePathsVerified": true
+        }
+      ],
+      "source": "schematic"
+    },
+    {
+      "id": "1f5dac141360",
+      "name": "AUX / FLEX 12 mono headphones",
+      "blocks": [
+        "U420"
+      ],
+      "anchors": [
+        "U420",
+        "U421",
+        "U422",
+        "K12",
+        "Q12",
+        "D12"
+      ],
+      "references": [
+        "C679",
+        "C680",
+        "C681",
+        "C682",
+        "D12",
+        "K12",
+        "Q12",
+        "R545",
+        "R546",
+        "R547",
+        "R548",
+        "R549",
+        "R550",
+        "R551",
+        "R552",
+        "R553",
+        "R554",
+        "R555",
+        "R556",
+        "R557",
+        "R558",
+        "R559",
+        "U420",
+        "U421",
+        "U422"
+      ],
+      "circuitSheets": [
+        "Aux12"
+      ],
+      "interfaces": {
+        "F12_DRIVE_N": [
+          "U221",
+          "U225"
+        ],
+        "F12_DRIVE_P": [
+          "U221",
+          "U225"
+        ],
+        "F12_HP_ARM": [
+          "U84"
+        ],
+        "F12_HP_SEL": [
+          "U84"
+        ],
+        "F12_LINE_N": [
+          "U220"
+        ],
+        "F12_LINE_P": [
+          "U220"
+        ],
+        "F12_LINE_T": [
+          "U220"
+        ],
+        "F12_RX": [
+          "U221",
+          "U222",
+          "U226"
+        ],
+        "F12_T": [
+          "U222",
+          "U226"
+        ],
+        "F12_TRS_N": [
+          "J102"
+        ],
+        "F12_TRS_P": [
+          "J102"
+        ],
+        "F12_TX": [
+          "U221",
+          "U222",
+          "U226"
+        ],
+        "F12_X": [
+          "U220",
+          "U222",
+          "U226"
+        ],
+        "P48_REQ12": [
+          "U226",
+          "U81"
+        ]
+      },
+      "pcbNotes": [],
+      "pinNetworks": [
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U421.5": "A2"
+          },
+          "components": [
+            "R546"
+          ],
+          "across": [],
+          "branches": {
+            "U421.5": [
+              "R546"
+            ]
+          },
+          "wirePaths": {
+            "F12_HP_ARM": [
+              "R546.1",
+              "U421.5"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U421.6": "Y1"
+          },
+          "components": [
+            "R548"
+          ],
+          "across": [],
+          "branches": {
+            "U421.6": [
+              "R548"
+            ]
+          },
+          "wirePaths": {
+            "F12_LINE_T": [
+              "R548.1",
+              "U421.6"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U422.1": "PA",
+            "U422.5": "PB"
+          },
+          "components": [
+            "R550",
+            "R551",
+            "R555",
+            "R556"
+          ],
+          "across": [],
+          "branches": {
+            "U422.1": [
+              "R550",
+              "R551"
+            ],
+            "U422.5": [
+              "R555",
+              "R556"
+            ]
+          },
+          "wirePaths": {
+            "F12_DRIVE_P": [
+              "R550.1",
+              "R555.1"
+            ],
+            "F12_EAR_AP": [
+              "R550.2",
+              "R551.1",
+              "U422.1"
+            ],
+            "F12_EAR_BP": [
+              "R555.2",
+              "R556.1",
+              "U422.5"
+            ]
+          },
+          "wirePathsVerified": false
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U420.16": "VCC",
+            "U421.8": "VCC",
+            "Q12.2": "S"
+          },
+          "components": [
+            "C679",
+            "C680"
+          ],
+          "supplyPads": {
+            "C679": "C679.1",
+            "C680": "C680.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "D12.2",
+            "K12.A2",
+            "U420.8",
+            "U421.4",
+            "U422.3"
+          ],
+          "rail": "3V3",
+          "return": "GND",
+          "wirePaths": {},
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U422.4": "VM",
+            "U422.11": "EP"
+          },
+          "components": [
+            "C682"
+          ],
+          "supplyPads": {
+            "C682": "C682.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "D12.2",
+            "K12.A2",
+            "U420.8",
+            "U421.4",
+            "U422.3"
+          ],
+          "rail": "AVN5",
+          "return": "GND",
+          "wirePaths": {},
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U422.2": "VP"
+          },
+          "components": [
+            "C681"
+          ],
+          "supplyPads": {
+            "C681": "C681.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "D12.2",
+            "K12.A2",
+            "U420.8",
+            "U421.4",
+            "U422.3"
+          ],
+          "rail": "AVP5",
+          "return": "GND",
+          "wirePaths": {
+            "AVP5": [
+              "C681.1",
+              "U422.2"
+            ]
+          },
           "wirePathsVerified": true
         }
       ],
@@ -22058,7 +25589,8 @@
       ],
       "anchors": [
         "U5",
-        "J108"
+        "J108",
+        "U85"
       ],
       "references": [
         "C381",
@@ -22067,13 +25599,17 @@
         "C586",
         "C587",
         "C588",
+        "C683",
         "J108",
         "R256",
         "R257",
         "R258",
         "R285",
         "R286",
-        "U5"
+        "R560",
+        "R561",
+        "U5",
+        "U85"
       ],
       "circuitSheets": [
         "Control_2"
@@ -22082,12 +25618,16 @@
         "PD_SCL": [
           "U2",
           "U40",
-          "U81"
+          "U81",
+          "U83",
+          "U84"
         ],
         "PD_SDA": [
           "U2",
           "U40",
-          "U81"
+          "U81",
+          "U83",
+          "U84"
         ],
         "USB_DM": [
           "U2"
@@ -22097,6 +25637,22 @@
         ]
       },
       "pcbNotes": [
+        {
+          "kind": "pcb",
+          "text": "I2C pull-ups   R561 on PD_BOOT_SCL, R560 on PD_BOOT_SDA to PD_LDO33.",
+          "references": [
+            "R561",
+            "R560"
+          ],
+          "evidence": {
+            "function": "I2C pull-ups",
+            "nets": [
+              "PD_BOOT_SCL",
+              "PD_BOOT_SDA"
+            ],
+            "rail": "PD_LDO33"
+          }
+        },
         {
           "kind": "pcb",
           "text": "J108  /  W08 from USB. Keep D pair short.",
@@ -22114,6 +25670,28 @@
         }
       ],
       "pinNetworks": [
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U5.4": "LDO15"
+          },
+          "components": [
+            "C587"
+          ],
+          "across": [],
+          "branches": {
+            "U5.4": [
+              "C587"
+            ]
+          },
+          "wirePaths": {
+            "PD_LDO15": [
+              "C587.1",
+              "U5.4"
+            ]
+          },
+          "wirePathsVerified": true
+        },
         {
           "kind": "pin support",
           "anchorPins": {
@@ -22154,77 +25732,6 @@
             "PD_SCL": [
               "R258.1",
               "U5.9"
-            ]
-          },
-          "wirePathsVerified": true
-        },
-        {
-          "kind": "pin support",
-          "anchorPins": {
-            "U5.1": "LDO33"
-          },
-          "components": [
-            "C586"
-          ],
-          "across": [],
-          "branches": {
-            "U5.1": [
-              "C586"
-            ]
-          },
-          "wirePaths": {
-            "PD_LDO33": [
-              "C586.1",
-              "U5.1"
-            ]
-          },
-          "wirePathsVerified": true
-        },
-        {
-          "kind": "pin support",
-          "anchorPins": {
-            "U5.4": "LDO15"
-          },
-          "components": [
-            "C587"
-          ],
-          "across": [],
-          "branches": {
-            "U5.4": [
-              "C587"
-            ]
-          },
-          "wirePaths": {
-            "PD_LDO15": [
-              "C587.1",
-              "U5.4"
-            ]
-          },
-          "wirePathsVerified": true
-        },
-        {
-          "kind": "pin support",
-          "anchorPins": {
-            "U5.32": "VBUS",
-            "U5.33": "VBUS"
-          },
-          "components": [
-            "C588"
-          ],
-          "across": [],
-          "branches": {
-            "U5.32": [
-              "C588"
-            ],
-            "U5.33": [
-              "C588"
-            ]
-          },
-          "wirePaths": {
-            "PD_LOCAL": [
-              "C588.1",
-              "U5.32",
-              "U5.33"
             ]
           },
           "wirePathsVerified": true
@@ -22320,15 +25827,17 @@
             "U5.12",
             "U5.13",
             "U5.14",
-            "U5.16",
-            "U5.17",
             "U5.19",
             "U5.26",
             "U5.27",
             "U5.31",
             "U5.36",
             "U5.37",
-            "U5.39"
+            "U5.39",
+            "U85.1",
+            "U85.2",
+            "U85.3",
+            "U85.4"
           ],
           "rail": "3V3",
           "return": "GND",
@@ -22338,6 +25847,100 @@
               "U5.38"
             ]
           },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U5.1": "LDO33",
+            "U85.7": "WP",
+            "U85.8": "VCC"
+          },
+          "components": [
+            "C586",
+            "C683"
+          ],
+          "supplyPads": {
+            "C586": "C586.1",
+            "C683": "C683.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "J108.1",
+            "J108.4",
+            "J108.7",
+            "U5.5",
+            "U5.6",
+            "U5.7",
+            "U5.10",
+            "U5.11",
+            "U5.12",
+            "U5.13",
+            "U5.14",
+            "U5.19",
+            "U5.26",
+            "U5.27",
+            "U5.31",
+            "U5.36",
+            "U5.37",
+            "U5.39",
+            "U85.1",
+            "U85.2",
+            "U85.3",
+            "U85.4"
+          ],
+          "rail": "PD_LDO33",
+          "return": "GND",
+          "wirePaths": {},
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U5.23": "VBUS_IN",
+            "U5.24": "VBUS_IN",
+            "U5.25": "VBUS_IN",
+            "U5.32": "VBUS",
+            "U5.33": "VBUS",
+            "J108.8": "Pin_8",
+            "J108.9": "Pin_9"
+          },
+          "components": [
+            "C588"
+          ],
+          "supplyPads": {
+            "C588": "C588.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "J108.1",
+            "J108.4",
+            "J108.7",
+            "U5.5",
+            "U5.6",
+            "U5.7",
+            "U5.10",
+            "U5.11",
+            "U5.12",
+            "U5.13",
+            "U5.14",
+            "U5.19",
+            "U5.26",
+            "U5.27",
+            "U5.31",
+            "U5.36",
+            "U5.37",
+            "U5.39",
+            "U85.1",
+            "U85.2",
+            "U85.3",
+            "U85.4"
+          ],
+          "rail": "VBUS",
+          "return": "GND",
+          "wirePaths": {},
           "wirePathsVerified": true
         }
       ],
@@ -22367,7 +25970,7 @@
         "U60"
       ],
       "circuitSheets": [
-        "Supplies_Detail"
+        "PortPower_Detail"
       ],
       "interfaces": {
         "PG_5V": [
@@ -22530,19 +26133,69 @@
         "U61"
       ],
       "references": [
+        "C700",
+        "C701",
         "U61"
       ],
       "circuitSheets": [
-        "Supplies_Detail"
+        "PortPower_Detail"
       ],
       "interfaces": {},
-      "pcbNotes": [],
-      "pinNetworks": [],
+      "pcbNotes": [
+        {
+          "kind": "pcb",
+          "text": "U61  /  C700 and C701 at VIN. Check both audio rails under asymmetric loading.  /  see Noise review",
+          "references": [
+            "U61"
+          ],
+          "evidence": {
+            "kind": "pcb",
+            "ref": "U61",
+            "text": "C700 and C701 at VIN. Check both audio rails under asymmetric loading.",
+            "source": "Noise review",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        }
+      ],
+      "pinNetworks": [
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U61.1": "IN+"
+          },
+          "components": [
+            "C700",
+            "C701"
+          ],
+          "supplyPads": {
+            "C700": "C700.1",
+            "C701": "C701.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "U61.2",
+            "U61.4"
+          ],
+          "rail": "24V_IN",
+          "return": "GND",
+          "wirePaths": {
+            "24V_IN": [
+              "C700.1",
+              "C701.1",
+              "U61.1"
+            ]
+          },
+          "wirePathsVerified": true
+        }
+      ],
       "source": "schematic"
     },
     {
       "id": "ebee58d67712",
-      "name": "1V0 fixed",
+      "name": "FPGA core and I/O",
       "blocks": [
         "U62"
       ],
@@ -22558,7 +26211,7 @@
         "U62"
       ],
       "circuitSheets": [
-        "PointOfLoad_1"
+        "Rails"
       ],
       "interfaces": {
         "OK_1V0": [
@@ -22674,7 +26327,7 @@
     },
     {
       "id": "a7cd20f01a62",
-      "name": "1V8 fixed",
+      "name": "FPGA core and I/O",
       "blocks": [
         "U63"
       ],
@@ -22690,7 +26343,7 @@
         "U63"
       ],
       "circuitSheets": [
-        "PointOfLoad_1"
+        "Rails"
       ],
       "interfaces": {
         "OK_1V8": [
@@ -22806,7 +26459,7 @@
     },
     {
       "id": "84b89e224554",
-      "name": "3V3 fixed",
+      "name": "3.3 V digital and analog",
       "blocks": [
         "U64"
       ],
@@ -22822,7 +26475,7 @@
         "U64"
       ],
       "circuitSheets": [
-        "PointOfLoad_1"
+        "Rails"
       ],
       "interfaces": {
         "OK_3V3": [
@@ -22938,7 +26591,7 @@
     },
     {
       "id": "eef648896d44",
-      "name": "1V0_PHY fixed",
+      "name": "PHY core and 2.5 V",
       "blocks": [
         "U65"
       ],
@@ -22954,7 +26607,7 @@
         "U65"
       ],
       "circuitSheets": [
-        "PointOfLoad_2"
+        "Rails"
       ],
       "interfaces": {
         "OK_1V0_PHY": [
@@ -23070,7 +26723,7 @@
     },
     {
       "id": "02ee00fd9730",
-      "name": "2V5 fixed",
+      "name": "PHY core and 2.5 V",
       "blocks": [
         "U66"
       ],
@@ -23086,7 +26739,7 @@
         "U66"
       ],
       "circuitSheets": [
-        "PointOfLoad_2"
+        "Rails"
       ],
       "interfaces": {
         "OK_2V5": [
@@ -23202,7 +26855,7 @@
     },
     {
       "id": "a90401ed35fc",
-      "name": "3V3_A fixed",
+      "name": "3.3 V digital and analog",
       "blocks": [
         "U67"
       ],
@@ -23218,7 +26871,7 @@
         "U67"
       ],
       "circuitSheets": [
-        "PointOfLoad_2"
+        "Rails"
       ],
       "interfaces": {
         "OK_3V3_A": [
@@ -23987,6 +27640,7 @@
         "R293",
         "R294",
         "R295",
+        "R562",
         "U80",
         "U81",
         "U82"
@@ -23996,50 +27650,66 @@
       ],
       "interfaces": {
         "P48_REQ01": [
-          "U116"
+          "U116",
+          "U310"
         ],
         "P48_REQ02": [
-          "U126"
+          "U126",
+          "U320"
         ],
         "P48_REQ03": [
-          "U136"
+          "U136",
+          "U330"
         ],
         "P48_REQ04": [
-          "U146"
+          "U146",
+          "U340"
         ],
         "P48_REQ05": [
-          "U156"
+          "U156",
+          "U350"
         ],
         "P48_REQ06": [
-          "U166"
+          "U166",
+          "U360"
         ],
         "P48_REQ07": [
-          "U176"
+          "U176",
+          "U370"
         ],
         "P48_REQ08": [
-          "U186"
+          "U186",
+          "U380"
         ],
         "P48_REQ09": [
-          "U196"
+          "U196",
+          "U390"
         ],
         "P48_REQ10": [
-          "U206"
+          "U206",
+          "U400"
         ],
         "P48_REQ11": [
-          "U216"
+          "U216",
+          "U410"
         ],
         "P48_REQ12": [
-          "U226"
+          "U226",
+          "U420"
         ],
         "PD_SCL": [
           "U2",
           "U40",
-          "U5"
+          "U5",
+          "U83",
+          "U84"
         ],
         "PD_SDA": [
           "U2",
           "U40",
-          "U5"
+          "U5",
+          "U83",
+          "U84"
         ]
       },
       "pcbNotes": [],
@@ -24075,17 +27745,20 @@
             "U82.17": "P14"
           },
           "components": [
-            "R292"
+            "R292",
+            "R562"
           ],
           "across": [],
           "branches": {
             "U82.17": [
-              "R292"
+              "R292",
+              "R562"
             ]
           },
           "wirePaths": {
-            "PH_SP0": [
+            "AC_SENSE": [
               "R292.1",
+              "R562.2",
               "U82.17"
             ]
           },
@@ -24221,6 +27894,863 @@
       "source": "schematic"
     },
     {
+      "id": "920e0d8640fb",
+      "name": "AUX / row L controls",
+      "blocks": [
+        "U83"
+      ],
+      "anchors": [
+        "U83"
+      ],
+      "references": [
+        "C633",
+        "U83"
+      ],
+      "circuitSheets": [
+        "Front_L_Cable"
+      ],
+      "interfaces": {
+        "F01_HP_ARM": [
+          "U310"
+        ],
+        "F01_HP_SEL": [
+          "U310"
+        ],
+        "F02_HP_ARM": [
+          "U320"
+        ],
+        "F02_HP_SEL": [
+          "U320"
+        ],
+        "F03_HP_ARM": [
+          "U330"
+        ],
+        "F03_HP_SEL": [
+          "U330"
+        ],
+        "F04_HP_ARM": [
+          "U340"
+        ],
+        "F04_HP_SEL": [
+          "U340"
+        ],
+        "F05_HP_ARM": [
+          "U350"
+        ],
+        "F05_HP_SEL": [
+          "U350"
+        ],
+        "F06_HP_ARM": [
+          "U360"
+        ],
+        "F06_HP_SEL": [
+          "U360"
+        ],
+        "PD_SCL": [
+          "U2",
+          "U40",
+          "U5",
+          "U81",
+          "U84"
+        ],
+        "PD_SDA": [
+          "U2",
+          "U40",
+          "U5",
+          "U81",
+          "U84"
+        ]
+      },
+      "pcbNotes": [],
+      "pinNetworks": [
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U83.21": "A0",
+            "U83.24": "VCC"
+          },
+          "components": [
+            "C633"
+          ],
+          "supplyPads": {
+            "C633": "C633.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "U83.2",
+            "U83.3",
+            "U83.12"
+          ],
+          "rail": "3V3",
+          "return": "GND",
+          "wirePaths": {},
+          "wirePathsVerified": true
+        }
+      ],
+      "source": "schematic"
+    },
+    {
+      "id": "0d5f36661ee8",
+      "name": "AUX / row R controls",
+      "blocks": [
+        "U84"
+      ],
+      "anchors": [
+        "U84"
+      ],
+      "references": [
+        "C634",
+        "U84"
+      ],
+      "circuitSheets": [
+        "Front_R_Cable"
+      ],
+      "interfaces": {
+        "F07_HP_ARM": [
+          "U370"
+        ],
+        "F07_HP_SEL": [
+          "U370"
+        ],
+        "F08_HP_ARM": [
+          "U380"
+        ],
+        "F08_HP_SEL": [
+          "U380"
+        ],
+        "F09_HP_ARM": [
+          "U390"
+        ],
+        "F09_HP_SEL": [
+          "U390"
+        ],
+        "F10_HP_ARM": [
+          "U400"
+        ],
+        "F10_HP_SEL": [
+          "U400"
+        ],
+        "F11_HP_ARM": [
+          "U410"
+        ],
+        "F11_HP_SEL": [
+          "U410"
+        ],
+        "F12_HP_ARM": [
+          "U420"
+        ],
+        "F12_HP_SEL": [
+          "U420"
+        ],
+        "PD_SCL": [
+          "U2",
+          "U40",
+          "U5",
+          "U81",
+          "U83"
+        ],
+        "PD_SDA": [
+          "U2",
+          "U40",
+          "U5",
+          "U81",
+          "U83"
+        ]
+      },
+      "pcbNotes": [],
+      "pinNetworks": [
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U84.2": "A1",
+            "U84.24": "VCC"
+          },
+          "components": [
+            "C634"
+          ],
+          "supplyPads": {
+            "C634": "C634.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "U84.3",
+            "U84.12",
+            "U84.21"
+          ],
+          "rail": "3V3",
+          "return": "GND",
+          "wirePaths": {},
+          "wirePathsVerified": true
+        }
+      ],
+      "source": "schematic"
+    },
+    {
+      "id": "45f630f0904f",
+      "name": "PortPower",
+      "blocks": [
+        "U86"
+      ],
+      "anchors": [
+        "U86",
+        "D13",
+        "D14"
+      ],
+      "references": [
+        "C684",
+        "C685",
+        "C686",
+        "C687",
+        "C688",
+        "C689",
+        "C690",
+        "D13",
+        "D14",
+        "U86"
+      ],
+      "circuitSheets": [
+        "PortPower_Detail"
+      ],
+      "interfaces": {},
+      "pcbNotes": [],
+      "pinNetworks": [
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U86.2": "VIN",
+            "D13.2": "A"
+          },
+          "components": [
+            "C684"
+          ],
+          "supplyPads": {
+            "C684": "C684.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "U86.3"
+          ],
+          "rail": "AC_24V",
+          "return": "GND",
+          "wirePaths": {},
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U86.4": "VOUT"
+          },
+          "components": [
+            "C685",
+            "C686",
+            "C687",
+            "C688"
+          ],
+          "supplyPads": {
+            "C685": "C685.1",
+            "C686": "C686.1",
+            "C687": "C687.1",
+            "C688": "C688.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "U86.3"
+          ],
+          "rail": "PD_5V",
+          "return": "GND",
+          "wirePaths": {
+            "PD_5V": [
+              "C685.1",
+              "C686.1",
+              "C687.1",
+              "C688.1",
+              "U86.4"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "D14.2": "A"
+          },
+          "components": [
+            "C690"
+          ],
+          "supplyPads": {
+            "C690": "C690.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "U86.3"
+          ],
+          "rail": "PD_SINK",
+          "return": "GND",
+          "wirePaths": {
+            "PD_SINK": [
+              "C690.1",
+              "D14.2"
+            ]
+          },
+          "wirePathsVerified": true
+        }
+      ],
+      "source": "schematic"
+    },
+    {
+      "id": "cc1a6cb0174e",
+      "name": "MicCutoff",
+      "blocks": [
+        "U87"
+      ],
+      "anchors": [
+        "U87"
+      ],
+      "references": [
+        "C691",
+        "C692",
+        "R563",
+        "R564",
+        "R565",
+        "R566",
+        "R567",
+        "U87"
+      ],
+      "circuitSheets": [
+        "Phantom"
+      ],
+      "interfaces": {},
+      "pcbNotes": [],
+      "pinNetworks": [
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U87.12": "DVDT"
+          },
+          "components": [
+            "C691"
+          ],
+          "across": [],
+          "branches": {
+            "U87.12": [
+              "C691"
+            ]
+          },
+          "wirePaths": {
+            "PH_SLEW": [
+              "C691.1",
+              "U87.12"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U87.5": "OVP"
+          },
+          "components": [
+            "R563",
+            "R564"
+          ],
+          "across": [],
+          "branches": {
+            "U87.5": [
+              "R563",
+              "R564"
+            ]
+          },
+          "wirePaths": {
+            "PH_OV": [
+              "R563.2",
+              "R564.1",
+              "U87.5"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U87.7": "SHDN"
+          },
+          "components": [
+            "R565",
+            "R566"
+          ],
+          "across": [],
+          "branches": {
+            "U87.7": [
+              "R565",
+              "R566"
+            ]
+          },
+          "wirePaths": {
+            "PH_ON": [
+              "R565.2",
+              "R566.1",
+              "U87.7"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U87.11": "ILIM"
+          },
+          "components": [
+            "R567"
+          ],
+          "across": [],
+          "branches": {
+            "U87.11": [
+              "R567"
+            ]
+          },
+          "wirePaths": {
+            "PH_LIMIT": [
+              "R567.1",
+              "U87.11"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U87.15": "OUT",
+            "U87.16": "OUT"
+          },
+          "components": [
+            "C692"
+          ],
+          "supplyPads": {
+            "C692": "C692.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "U87.9"
+          ],
+          "rail": "P48",
+          "return": "CHASSIS",
+          "wirePaths": {},
+          "wirePathsVerified": true
+        }
+      ],
+      "source": "schematic"
+    },
+    {
+      "id": "77366dbaf981",
+      "name": "Updates",
+      "blocks": [
+        "U88"
+      ],
+      "anchors": [
+        "U88",
+        "U89"
+      ],
+      "references": [
+        "C693",
+        "C694",
+        "C695",
+        "C696",
+        "R568",
+        "R569",
+        "R570",
+        "R571",
+        "U88",
+        "U89"
+      ],
+      "circuitSheets": [
+        "Updates_Detail"
+      ],
+      "interfaces": {
+        "CFG_TCK": [
+          "J201",
+          "U1"
+        ],
+        "CFG_TDI": [
+          "J201",
+          "U1"
+        ],
+        "CFG_TDO": [
+          "J201",
+          "U1"
+        ],
+        "CFG_TMS": [
+          "J201",
+          "U1"
+        ],
+        "LOAD_OE_N": [
+          "U2"
+        ],
+        "LOAD_TCK": [
+          "U2"
+        ],
+        "LOAD_TDI": [
+          "U2"
+        ],
+        "LOAD_TDO": [
+          "U2"
+        ],
+        "LOAD_TMS": [
+          "U2"
+        ],
+        "STORE_CLK": [
+          "U2"
+        ],
+        "STORE_CS_N": [
+          "U2"
+        ],
+        "STORE_IO0": [
+          "U2"
+        ],
+        "STORE_IO1": [
+          "U2"
+        ],
+        "STORE_IO2": [
+          "U2"
+        ],
+        "STORE_IO3": [
+          "U2"
+        ]
+      },
+      "pcbNotes": [],
+      "pinNetworks": [
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U88.1": "CS_N"
+          },
+          "components": [
+            "R568"
+          ],
+          "across": [],
+          "branches": {
+            "U88.1": [
+              "R568"
+            ]
+          },
+          "wirePaths": {
+            "STORE_CS_N": [
+              "R568.1",
+              "U88.1"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U88.3": "IO2"
+          },
+          "components": [
+            "R569"
+          ],
+          "across": [],
+          "branches": {
+            "U88.3": [
+              "R569"
+            ]
+          },
+          "wirePaths": {
+            "STORE_IO2": [
+              "R569.1",
+              "U88.3"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U88.7": "IO3"
+          },
+          "components": [
+            "R570"
+          ],
+          "across": [],
+          "branches": {
+            "U88.7": [
+              "R570"
+            ]
+          },
+          "wirePaths": {
+            "STORE_IO3": [
+              "R570.1",
+              "U88.7"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U89.9": "OE_N"
+          },
+          "components": [
+            "R571"
+          ],
+          "across": [],
+          "branches": {
+            "U89.9": [
+              "R571"
+            ]
+          },
+          "wirePaths": {
+            "LOAD_OE_N": [
+              "R571.1",
+              "U89.9"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U89.15": "VCCB"
+          },
+          "components": [
+            "C696"
+          ],
+          "supplyPads": {
+            "C696": "C696.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "U88.4",
+            "U88.9",
+            "U89.8",
+            "U89.10"
+          ],
+          "rail": "1V8",
+          "return": "GND",
+          "wirePaths": {
+            "1V8": [
+              "C696.1",
+              "U89.15"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U88.8": "VCC",
+            "U89.1": "DIR1",
+            "U89.2": "DIR2",
+            "U89.7": "DIR3",
+            "U89.16": "VCCA"
+          },
+          "components": [
+            "C693",
+            "C694",
+            "C695"
+          ],
+          "supplyPads": {
+            "C693": "C693.1",
+            "C694": "C694.1",
+            "C695": "C695.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "U88.4",
+            "U88.9",
+            "U89.8",
+            "U89.10"
+          ],
+          "rail": "3V3",
+          "return": "GND",
+          "wirePaths": {},
+          "wirePathsVerified": true
+        }
+      ],
+      "source": "schematic"
+    },
+    {
+      "id": "fcf809d9855c",
+      "name": "Power bay / fan and temperature",
+      "blocks": [
+        "U90"
+      ],
+      "anchors": [
+        "U90",
+        "J110",
+        "J111",
+        "F1"
+      ],
+      "references": [
+        "C697",
+        "C698",
+        "C699",
+        "F1",
+        "J110",
+        "J111",
+        "R573",
+        "R574",
+        "R575",
+        "R576",
+        "U90"
+      ],
+      "circuitSheets": [
+        "Cooling_Detail"
+      ],
+      "interfaces": {
+        "BAY_NTC": [
+          "U2"
+        ],
+        "FAN_PWM_N": [
+          "U2"
+        ],
+        "FAN_TACH": [
+          "U2"
+        ]
+      },
+      "pcbNotes": [
+        {
+          "kind": "pcb",
+          "text": "J110  /  NF-A4x10 5V PWM only. Verify startup, return currents and cable restraint.  /  see C1 mechanical schedule",
+          "references": [
+            "J110"
+          ],
+          "evidence": {
+            "kind": "pcb",
+            "ref": "J110",
+            "text": "NF-A4x10 5V PWM only. Verify startup, return currents and cable restraint.",
+            "source": "C1 mechanical schedule",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        },
+        {
+          "kind": "pcb",
+          "text": "J111  /  10k NTCLE100E3103JB0 at supply air. Keep within insulated low voltage zone.  /  see C1 mechanical schedule",
+          "references": [
+            "J111"
+          ],
+          "evidence": {
+            "kind": "pcb",
+            "ref": "J111",
+            "text": "10k NTCLE100E3103JB0 at supply air. Keep within insulated low voltage zone.",
+            "source": "C1 mechanical schedule",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        }
+      ],
+      "pinNetworks": [
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "J111.1": "Pin_1"
+          },
+          "components": [
+            "C699",
+            "R576"
+          ],
+          "across": [],
+          "branches": {
+            "J111.1": [
+              "C699",
+              "R576"
+            ]
+          },
+          "wirePaths": {
+            "BAY_NTC": [
+              "C699.1",
+              "J111.1",
+              "R576.1"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U90.2": "A"
+          },
+          "components": [
+            "R573"
+          ],
+          "across": [],
+          "branches": {
+            "U90.2": [
+              "R573"
+            ]
+          },
+          "wirePaths": {
+            "FAN_PWM_N": [
+              "R573.1",
+              "U90.2"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "J110.3": "Pin_3"
+          },
+          "components": [
+            "R575"
+          ],
+          "across": [],
+          "branches": {
+            "J110.3": [
+              "R575"
+            ]
+          },
+          "wirePaths": {
+            "FAN_TACH": [
+              "J110.3",
+              "R575.1"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U90.5": "VCC"
+          },
+          "components": [
+            "C697"
+          ],
+          "supplyPads": {
+            "C697": "C697.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "J110.1",
+            "J111.2",
+            "U90.3"
+          ],
+          "rail": "3V3",
+          "return": "GND",
+          "wirePaths": {
+            "3V3": [
+              "C697.1",
+              "U90.5"
+            ]
+          },
+          "wirePathsVerified": true
+        }
+      ],
+      "source": "schematic"
+    },
+    {
       "id": "e7424eff12e0",
       "name": "25 MHz reference",
       "blocks": [
@@ -24274,8 +28804,6 @@
     "R229": "829573dee11b",
     "C354": "a7f04852e9b7",
     "R238": "a7f04852e9b7",
-    "C384": "e0f276e1a834",
-    "R264": "e0f276e1a834",
     "R233": "d9d5f7e56ef1",
     "R234": "61c98e708be3",
     "R235": "f71651ad85f1",
@@ -24940,6 +29468,8 @@
     "C553": "325a90f389d8",
     "C554": "325a90f389d8",
     "C555": "325a90f389d8",
+    "R572": "325a90f389d8",
+    "SW1": "325a90f389d8",
     "U2": "325a90f389d8",
     "C366": "9e659965b8ae",
     "C475": "9e659965b8ae",
@@ -25249,6 +29779,7 @@
     "R226": "3b1a4fd1b210",
     "U242": "3b1a4fd1b210",
     "U243": "3b1a4fd1b210",
+    "C384": "101de8b737d2",
     "C385": "101de8b737d2",
     "C386": "101de8b737d2",
     "R259": "101de8b737d2",
@@ -25256,6 +29787,7 @@
     "R261": "101de8b737d2",
     "R262": "101de8b737d2",
     "R263": "101de8b737d2",
+    "R264": "101de8b737d2",
     "U3": "101de8b737d2",
     "C418": "1ec14bf12b6d",
     "C419": "1ec14bf12b6d",
@@ -25297,6 +29829,31 @@
     "R283": "e20bb8dbfc31",
     "R284": "e20bb8dbfc31",
     "U31": "e20bb8dbfc31",
+    "C635": "084ec9be88a0",
+    "C636": "084ec9be88a0",
+    "C637": "084ec9be88a0",
+    "C638": "084ec9be88a0",
+    "D1": "084ec9be88a0",
+    "K1": "084ec9be88a0",
+    "Q1": "084ec9be88a0",
+    "R380": "084ec9be88a0",
+    "R381": "084ec9be88a0",
+    "R382": "084ec9be88a0",
+    "R383": "084ec9be88a0",
+    "R384": "084ec9be88a0",
+    "R385": "084ec9be88a0",
+    "R386": "084ec9be88a0",
+    "R387": "084ec9be88a0",
+    "R388": "084ec9be88a0",
+    "R389": "084ec9be88a0",
+    "R390": "084ec9be88a0",
+    "R391": "084ec9be88a0",
+    "R392": "084ec9be88a0",
+    "R393": "084ec9be88a0",
+    "R394": "084ec9be88a0",
+    "U310": "084ec9be88a0",
+    "U311": "084ec9be88a0",
+    "U312": "084ec9be88a0",
     "C425": "80072486f2ea",
     "C426": "80072486f2ea",
     "C427": "80072486f2ea",
@@ -25308,6 +29865,31 @@
     "C443": "80072486f2ea",
     "C444": "80072486f2ea",
     "U32": "80072486f2ea",
+    "C639": "f7c1032e9231",
+    "C640": "f7c1032e9231",
+    "C641": "f7c1032e9231",
+    "C642": "f7c1032e9231",
+    "D2": "f7c1032e9231",
+    "K2": "f7c1032e9231",
+    "Q2": "f7c1032e9231",
+    "R395": "f7c1032e9231",
+    "R396": "f7c1032e9231",
+    "R397": "f7c1032e9231",
+    "R398": "f7c1032e9231",
+    "R399": "f7c1032e9231",
+    "R400": "f7c1032e9231",
+    "R401": "f7c1032e9231",
+    "R402": "f7c1032e9231",
+    "R403": "f7c1032e9231",
+    "R404": "f7c1032e9231",
+    "R405": "f7c1032e9231",
+    "R406": "f7c1032e9231",
+    "R407": "f7c1032e9231",
+    "R408": "f7c1032e9231",
+    "R409": "f7c1032e9231",
+    "U320": "f7c1032e9231",
+    "U321": "f7c1032e9231",
+    "U322": "f7c1032e9231",
     "C452": "1485cf55adc8",
     "C453": "1485cf55adc8",
     "C454": "1485cf55adc8",
@@ -25319,6 +29901,181 @@
     "C470": "1485cf55adc8",
     "C471": "1485cf55adc8",
     "U33": "1485cf55adc8",
+    "C643": "60a82f11ff37",
+    "C644": "60a82f11ff37",
+    "C645": "60a82f11ff37",
+    "C646": "60a82f11ff37",
+    "D3": "60a82f11ff37",
+    "K3": "60a82f11ff37",
+    "Q3": "60a82f11ff37",
+    "R410": "60a82f11ff37",
+    "R411": "60a82f11ff37",
+    "R412": "60a82f11ff37",
+    "R413": "60a82f11ff37",
+    "R414": "60a82f11ff37",
+    "R415": "60a82f11ff37",
+    "R416": "60a82f11ff37",
+    "R417": "60a82f11ff37",
+    "R418": "60a82f11ff37",
+    "R419": "60a82f11ff37",
+    "R420": "60a82f11ff37",
+    "R421": "60a82f11ff37",
+    "R422": "60a82f11ff37",
+    "R423": "60a82f11ff37",
+    "R424": "60a82f11ff37",
+    "U330": "60a82f11ff37",
+    "U331": "60a82f11ff37",
+    "U332": "60a82f11ff37",
+    "C647": "58c5bf01c492",
+    "C648": "58c5bf01c492",
+    "C649": "58c5bf01c492",
+    "C650": "58c5bf01c492",
+    "D4": "58c5bf01c492",
+    "K4": "58c5bf01c492",
+    "Q4": "58c5bf01c492",
+    "R425": "58c5bf01c492",
+    "R426": "58c5bf01c492",
+    "R427": "58c5bf01c492",
+    "R428": "58c5bf01c492",
+    "R429": "58c5bf01c492",
+    "R430": "58c5bf01c492",
+    "R431": "58c5bf01c492",
+    "R432": "58c5bf01c492",
+    "R433": "58c5bf01c492",
+    "R434": "58c5bf01c492",
+    "R435": "58c5bf01c492",
+    "R436": "58c5bf01c492",
+    "R437": "58c5bf01c492",
+    "R438": "58c5bf01c492",
+    "R439": "58c5bf01c492",
+    "U340": "58c5bf01c492",
+    "U341": "58c5bf01c492",
+    "U342": "58c5bf01c492",
+    "C651": "fb1fe90dcbe2",
+    "C652": "fb1fe90dcbe2",
+    "C653": "fb1fe90dcbe2",
+    "C654": "fb1fe90dcbe2",
+    "D5": "fb1fe90dcbe2",
+    "K5": "fb1fe90dcbe2",
+    "Q5": "fb1fe90dcbe2",
+    "R440": "fb1fe90dcbe2",
+    "R441": "fb1fe90dcbe2",
+    "R442": "fb1fe90dcbe2",
+    "R443": "fb1fe90dcbe2",
+    "R444": "fb1fe90dcbe2",
+    "R445": "fb1fe90dcbe2",
+    "R446": "fb1fe90dcbe2",
+    "R447": "fb1fe90dcbe2",
+    "R448": "fb1fe90dcbe2",
+    "R449": "fb1fe90dcbe2",
+    "R450": "fb1fe90dcbe2",
+    "R451": "fb1fe90dcbe2",
+    "R452": "fb1fe90dcbe2",
+    "R453": "fb1fe90dcbe2",
+    "R454": "fb1fe90dcbe2",
+    "U350": "fb1fe90dcbe2",
+    "U351": "fb1fe90dcbe2",
+    "U352": "fb1fe90dcbe2",
+    "C655": "65eb39d31744",
+    "C656": "65eb39d31744",
+    "C657": "65eb39d31744",
+    "C658": "65eb39d31744",
+    "D6": "65eb39d31744",
+    "K6": "65eb39d31744",
+    "Q6": "65eb39d31744",
+    "R455": "65eb39d31744",
+    "R456": "65eb39d31744",
+    "R457": "65eb39d31744",
+    "R458": "65eb39d31744",
+    "R459": "65eb39d31744",
+    "R460": "65eb39d31744",
+    "R461": "65eb39d31744",
+    "R462": "65eb39d31744",
+    "R463": "65eb39d31744",
+    "R464": "65eb39d31744",
+    "R465": "65eb39d31744",
+    "R466": "65eb39d31744",
+    "R467": "65eb39d31744",
+    "R468": "65eb39d31744",
+    "R469": "65eb39d31744",
+    "U360": "65eb39d31744",
+    "U361": "65eb39d31744",
+    "U362": "65eb39d31744",
+    "C659": "883940546e3c",
+    "C660": "883940546e3c",
+    "C661": "883940546e3c",
+    "C662": "883940546e3c",
+    "D7": "883940546e3c",
+    "K7": "883940546e3c",
+    "Q7": "883940546e3c",
+    "R470": "883940546e3c",
+    "R471": "883940546e3c",
+    "R472": "883940546e3c",
+    "R473": "883940546e3c",
+    "R474": "883940546e3c",
+    "R475": "883940546e3c",
+    "R476": "883940546e3c",
+    "R477": "883940546e3c",
+    "R478": "883940546e3c",
+    "R479": "883940546e3c",
+    "R480": "883940546e3c",
+    "R481": "883940546e3c",
+    "R482": "883940546e3c",
+    "R483": "883940546e3c",
+    "R484": "883940546e3c",
+    "U370": "883940546e3c",
+    "U371": "883940546e3c",
+    "U372": "883940546e3c",
+    "C663": "6838548555ff",
+    "C664": "6838548555ff",
+    "C665": "6838548555ff",
+    "C666": "6838548555ff",
+    "D8": "6838548555ff",
+    "K8": "6838548555ff",
+    "Q8": "6838548555ff",
+    "R485": "6838548555ff",
+    "R486": "6838548555ff",
+    "R487": "6838548555ff",
+    "R488": "6838548555ff",
+    "R489": "6838548555ff",
+    "R490": "6838548555ff",
+    "R491": "6838548555ff",
+    "R492": "6838548555ff",
+    "R493": "6838548555ff",
+    "R494": "6838548555ff",
+    "R495": "6838548555ff",
+    "R496": "6838548555ff",
+    "R497": "6838548555ff",
+    "R498": "6838548555ff",
+    "R499": "6838548555ff",
+    "U380": "6838548555ff",
+    "U381": "6838548555ff",
+    "U382": "6838548555ff",
+    "C667": "0c32353031b7",
+    "C668": "0c32353031b7",
+    "C669": "0c32353031b7",
+    "C670": "0c32353031b7",
+    "D9": "0c32353031b7",
+    "K9": "0c32353031b7",
+    "Q9": "0c32353031b7",
+    "R500": "0c32353031b7",
+    "R501": "0c32353031b7",
+    "R502": "0c32353031b7",
+    "R503": "0c32353031b7",
+    "R504": "0c32353031b7",
+    "R505": "0c32353031b7",
+    "R506": "0c32353031b7",
+    "R507": "0c32353031b7",
+    "R508": "0c32353031b7",
+    "R509": "0c32353031b7",
+    "R510": "0c32353031b7",
+    "R511": "0c32353031b7",
+    "R512": "0c32353031b7",
+    "R513": "0c32353031b7",
+    "R514": "0c32353031b7",
+    "U390": "0c32353031b7",
+    "U391": "0c32353031b7",
+    "U392": "0c32353031b7",
     "C346": "d6ba6fe2fc11",
     "R230": "d6ba6fe2fc11",
     "R231": "d6ba6fe2fc11",
@@ -25330,10 +30087,85 @@
     "C360": "ffaac27d5624",
     "C361": "ffaac27d5624",
     "U40": "ffaac27d5624",
+    "C671": "2f29cae27d89",
+    "C672": "2f29cae27d89",
+    "C673": "2f29cae27d89",
+    "C674": "2f29cae27d89",
+    "D10": "2f29cae27d89",
+    "K10": "2f29cae27d89",
+    "Q10": "2f29cae27d89",
+    "R515": "2f29cae27d89",
+    "R516": "2f29cae27d89",
+    "R517": "2f29cae27d89",
+    "R518": "2f29cae27d89",
+    "R519": "2f29cae27d89",
+    "R520": "2f29cae27d89",
+    "R521": "2f29cae27d89",
+    "R522": "2f29cae27d89",
+    "R523": "2f29cae27d89",
+    "R524": "2f29cae27d89",
+    "R525": "2f29cae27d89",
+    "R526": "2f29cae27d89",
+    "R527": "2f29cae27d89",
+    "R528": "2f29cae27d89",
+    "R529": "2f29cae27d89",
+    "U400": "2f29cae27d89",
+    "U401": "2f29cae27d89",
+    "U402": "2f29cae27d89",
     "C362": "9ecb853fb802",
     "U41": "9ecb853fb802",
+    "C675": "a1df195d379d",
+    "C676": "a1df195d379d",
+    "C677": "a1df195d379d",
+    "C678": "a1df195d379d",
+    "D11": "a1df195d379d",
+    "K11": "a1df195d379d",
+    "Q11": "a1df195d379d",
+    "R530": "a1df195d379d",
+    "R531": "a1df195d379d",
+    "R532": "a1df195d379d",
+    "R533": "a1df195d379d",
+    "R534": "a1df195d379d",
+    "R535": "a1df195d379d",
+    "R536": "a1df195d379d",
+    "R537": "a1df195d379d",
+    "R538": "a1df195d379d",
+    "R539": "a1df195d379d",
+    "R540": "a1df195d379d",
+    "R541": "a1df195d379d",
+    "R542": "a1df195d379d",
+    "R543": "a1df195d379d",
+    "R544": "a1df195d379d",
+    "U410": "a1df195d379d",
+    "U411": "a1df195d379d",
+    "U412": "a1df195d379d",
     "C363": "df5564d977b5",
     "U42": "df5564d977b5",
+    "C679": "1f5dac141360",
+    "C680": "1f5dac141360",
+    "C681": "1f5dac141360",
+    "C682": "1f5dac141360",
+    "D12": "1f5dac141360",
+    "K12": "1f5dac141360",
+    "Q12": "1f5dac141360",
+    "R545": "1f5dac141360",
+    "R546": "1f5dac141360",
+    "R547": "1f5dac141360",
+    "R548": "1f5dac141360",
+    "R549": "1f5dac141360",
+    "R550": "1f5dac141360",
+    "R551": "1f5dac141360",
+    "R552": "1f5dac141360",
+    "R553": "1f5dac141360",
+    "R554": "1f5dac141360",
+    "R555": "1f5dac141360",
+    "R556": "1f5dac141360",
+    "R557": "1f5dac141360",
+    "R558": "1f5dac141360",
+    "R559": "1f5dac141360",
+    "U420": "1f5dac141360",
+    "U421": "1f5dac141360",
+    "U422": "1f5dac141360",
     "C364": "680b166ae424",
     "C365": "680b166ae424",
     "U43": "680b166ae424",
@@ -25343,13 +30175,17 @@
     "C586": "da34151d9ba2",
     "C587": "da34151d9ba2",
     "C588": "da34151d9ba2",
+    "C683": "da34151d9ba2",
     "J108": "da34151d9ba2",
     "R256": "da34151d9ba2",
     "R257": "da34151d9ba2",
     "R258": "da34151d9ba2",
     "R285": "da34151d9ba2",
     "R286": "da34151d9ba2",
+    "R560": "da34151d9ba2",
+    "R561": "da34151d9ba2",
     "U5": "da34151d9ba2",
+    "U85": "da34151d9ba2",
     "C387": "0363323fa613",
     "C388": "0363323fa613",
     "C389": "0363323fa613",
@@ -25362,6 +30198,8 @@
     "R267": "0363323fa613",
     "R274": "0363323fa613",
     "U60": "0363323fa613",
+    "C700": "76b972940514",
+    "C701": "76b972940514",
     "U61": "76b972940514",
     "C394": "ebee58d67712",
     "C395": "ebee58d67712",
@@ -25433,9 +30271,53 @@
     "R293": "1d0dcaf00e87",
     "R294": "1d0dcaf00e87",
     "R295": "1d0dcaf00e87",
+    "R562": "1d0dcaf00e87",
     "U80": "1d0dcaf00e87",
     "U81": "1d0dcaf00e87",
     "U82": "1d0dcaf00e87",
+    "C633": "920e0d8640fb",
+    "U83": "920e0d8640fb",
+    "C634": "0d5f36661ee8",
+    "U84": "0d5f36661ee8",
+    "C684": "45f630f0904f",
+    "C685": "45f630f0904f",
+    "C686": "45f630f0904f",
+    "C687": "45f630f0904f",
+    "C688": "45f630f0904f",
+    "C689": "45f630f0904f",
+    "C690": "45f630f0904f",
+    "D13": "45f630f0904f",
+    "D14": "45f630f0904f",
+    "U86": "45f630f0904f",
+    "C691": "cc1a6cb0174e",
+    "C692": "cc1a6cb0174e",
+    "R563": "cc1a6cb0174e",
+    "R564": "cc1a6cb0174e",
+    "R565": "cc1a6cb0174e",
+    "R566": "cc1a6cb0174e",
+    "R567": "cc1a6cb0174e",
+    "U87": "cc1a6cb0174e",
+    "C693": "77366dbaf981",
+    "C694": "77366dbaf981",
+    "C695": "77366dbaf981",
+    "C696": "77366dbaf981",
+    "R568": "77366dbaf981",
+    "R569": "77366dbaf981",
+    "R570": "77366dbaf981",
+    "R571": "77366dbaf981",
+    "U88": "77366dbaf981",
+    "U89": "77366dbaf981",
+    "C697": "fcf809d9855c",
+    "C698": "fcf809d9855c",
+    "C699": "fcf809d9855c",
+    "F1": "fcf809d9855c",
+    "J110": "fcf809d9855c",
+    "J111": "fcf809d9855c",
+    "R573": "fcf809d9855c",
+    "R574": "fcf809d9855c",
+    "R575": "fcf809d9855c",
+    "R576": "fcf809d9855c",
+    "U90": "fcf809d9855c",
     "C356": "e7424eff12e0",
     "Y1": "e7424eff12e0"
   },
@@ -25558,13 +30440,31 @@
       "e20bb8dbfc31"
     ],
     [
+      "084ec9be88a0",
+      "f7c1032e9231",
+      "60a82f11ff37",
+      "58c5bf01c492",
+      "fb1fe90dcbe2",
+      "65eb39d31744",
+      "883940546e3c",
+      "6838548555ff",
+      "0c32353031b7",
+      "2f29cae27d89",
+      "a1df195d379d",
+      "1f5dac141360"
+    ],
+    [
       "80072486f2ea",
       "1485cf55adc8"
     ],
     [
       "9ecb853fb802",
       "df5564d977b5"
+    ],
+    [
+      "920e0d8640fb",
+      "0d5f36661ee8"
     ]
   ],
-  "pageDecision": "7 overview sheets and 64 circuit sheets hold 1168 parts. With an A0 limit, a 1.27 mm label is about 2.31 px at the smallest whole-page view on a 1920 x 1080 display. About 2.6x zoom reaches the 6 px review target. The requested sheet structure takes priority. 420 signals cross sheet boundaries. The selected drawing has 82 label fallbacks, 0 print conflicts and 0 wire crossings. The signal guide fits only in the review viewer for Front_L_Cable, Flex01, Flex02, Flex03, Flex04, Flex05, Flex06, Capture0, Playback0, Front_R_Cable, Flex07, Flex08, Flex09, Flex10, Flex11, Flex12, Capture1, Playback1, Control_1, Control_2, Fabric_Detail, Phantom, Inhibit_1, Inhibit_2, Bias_Detail."
+  "pageDecision": "7 overview sheets and 51 circuit sheets hold 1520 parts. With an A0 limit, a 1.27 mm label is about 2.31 px at the smallest whole-page view on a 1920 x 1080 display. About 2.6x zoom reaches the 6 px review target. The requested sheet structure takes priority. 470 signals cross sheet boundaries. The selected drawing has 113 label fallbacks, 0 print conflicts and 0 wire crossings. The signal guide fits only in the review viewer for Codec0, Codec1, Control_1, Fabric_Detail, Inhibit_1, Inhibit_2, Bias_Detail. Check the missing local wires on F01_DRIVE_P, F02_DRIVE_P, F03_DRIVE_P, F04_DRIVE_P, F05_DRIVE_P, F06_DRIVE_P, F07_DRIVE_P, F08_DRIVE_P, F09_DRIVE_P, F10_DRIVE_P, F11_DRIVE_P, F12_DRIVE_P."
 }

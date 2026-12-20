@@ -322,9 +322,22 @@ def main(b):
     ):
         seat = b.seats[f"W{number:02}"]
         b.place(f"J{100+number}",float(seat["u"])+dx,b.h-float(seat["v"])+dy,0,bottom)
+    # Rear view X=29.0, down 51.90. The 180 degree turn puts the button toward LINK.
+    b.place("SW1",123,1.9,180)
+    b.place("R572",118,2,0,locked=False)
+    # W11 / W12 are on the module side of MAIN. Keep the NTC away from
+    # the fan supply. The fan header and the sensor latch both face up.
+    b.place("J110",4,45)
+    b.place("J111",20,45)
+    for ref,x,y,a in (
+        ("F1",5,51,0), ("C698",9,51,0), ("R575",9,39,0),
+        ("U90",24.5,38,0), ("C697",25,35,0), ("R573",21,38,90),
+        ("R574",27,41.5,0), ("R576",20,50,90), ("C699",23,50,90)
+    ):
+        b.place(ref,x,y,a,locked=False)
     # Rotate the radio so ANT1 coincides with the W10 centre in the enclosure.
     port = b.seats["W10"]
-    b.place("U3",float(port["u"])+6,b.h-float(port["v"])-8.22,180)
+    b.place("U3",float(port["u"])+6.07,b.h-float(port["v"])-6.10,180)
     # Digital core, slow control, clock, three PHYs and four converter sites.
     # These are movable placement proposals. Keep x=96..132, y=52..78 clear on F.
     for ref, x, y, angle in (

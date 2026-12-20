@@ -14,17 +14,20 @@
 | V06 | REQ-USB-002/006 | Test native drivers and real DAWs. Check stable channel order, buffer sizes, timestamps, reconnect and round-trip latency. Compare ASIO options and licensing separately from the network driver. |
 | V07 | REQ-NET-001/002/003, REQ-MECH-003 | Discover and edit the correct device via Ethernet and the offline hotspot. Verify app meters, clipping, role, sync and fault indication. Check concurrent clients, state recovery, authorisation and both intended Wi-Fi bands in a rack. |
 | V08 | REQ-MON-001/006, REQ-NET-002 | PHONES always follows Main L/R. LEVEL never changes PA, AUX or recorded feeds. Test wired band mixes. Verify Wi-Fi exposes no audio stream, including under active computer capture. |
-| V09 | REQ-HW-002/003 | Require a qualified electrical safety review of the [mains inlet and parallel operation](../research/POWER.md#when-another-betty-is-already-powered), including protective earth continuity, insulation, touch current, fault protection and absence of backfeed with another unit or USB powered. Keep C1 unpowered. Review [power and thermal margins](../research/POWER.md), sequencing, mute, noise and restart before planning powered qualification. |
+| V09 | REQ-HW-002/003 | Require a qualified electrical safety review of the [mains inlet and parallel operation](../research/POWER.md#when-another-betty-is-already-powered), including protective earth continuity, insulation, touch current, fault protection and absence of backfeed with another unit or USB powered. With each source and both rocker positions, require evidence that the unused inlet and detached plug cannot become hazardous. Include attempted simultaneous insertion, a jammed dock, partial withdrawal, rocker failure, loss of control power and residual charge in the [isolation review](../research/POWER.md#keeping-the-blades-beside-the-rocker-safe). Keep C1 unpowered. Review [power and thermal margins](../research/POWER.md), sequencing, mute, noise and restart before planning powered qualification. |
 | V10 | REQ-HW-001, REQ-SRC-001 | Rebuild editable CAD, KiCad, logic, firmware and software from the release tag. Record versions, dependencies, licences and reproducibility. |
 | V11 | REQ-MECH-001/002/003/004/005/006 | [Mechanical fit](#v11-mixer-fit) on a table and rack tray. |
 | V12 | REQ-SYS-001 | Reproduce all five [operating modes](../architecture/PRODUCT-CONCEPT.md#at-the-event). Verify all local wired routes before connecting any PC. |
 | V13 | REQ-HW-002/003 | Review reset domains, fault isolation, unpowered connections, emissions, susceptibility and thermal derating before a powered show trial. |
 | V14 | REQ-LINK-001/002, REQ-USB-004 | Use one, two, three and six boxes. Exercise all master locations. Confirm one network device with stable channels. Probe USB on each unit before and after forming and leaving the chain. Master USB stays local, secondaries expose no audio. |
 | V15 | REQ-LINK-003 | Measure skew, drift, hop delay and recovery. Cut each link, lose the master and reconnect. Preserve unaffected local paths. Flag missing tracks, inhibit stale returns and prevent silent renumbering. |
-| V17 | REQ-CTRL-001 | Deferred. No USB host port for control surfaces. |
+| V17 | REQ-CTRL-001, REQ-USB-011 | On AC, connect a supported MIDI device, reject unassigned commands and check removal. Repeat with a qualified USB audio peripheral. Block class startup in charge-only mode. Hardware deferred. |
+| V24 | REQ-USB-007/008/009/010 | Verify the [role matrix](../../firmware/README.md#one-port-no-battery). Compare stereo Main against saved samples, then playback against return slots. Test a slow drive, full media, write protection, safe eject, forced removal, loss of AC and loss of USB contract. Check file integrity and mute behavior. Hardware deferred. |
 | V18 | REQ-AUD-001/002/003/005/006 | [Socket direction and protection](#v18-socket-direction). |
 | V22 | REQ-USB-001/005/006, REQ-HW-003 | [USB audio and charging](#v22-usb-audio-and-charging). |
 | V23 | REQ-NET-001/003/004/005, REQ-LINK-002 | [Shared network audio and control](#v23-network-audio-and-control). |
+| V26 | REQ-WIFI-001–008, REQ-UPD-003 | [Wireless control and recovery](#v26-wireless-control-and-recovery). Planned. |
+| V25 | REQ-UPD-001/002/003, REQ-NET-002 | [Offline update tests](../architecture/OFFLINE-UPDATES.md#release-tests-still-required). Record each old and new version, transport, failed step, recovery decision and confirmation status. Hardware deferred. |
 
 Each result must record test ID, date, operator, hardware/firmware/RTL versions, instrument setup/calibration, configuration and load, expected limit, measured values, raw evidence path, result and anomalies. Use FAIL, PASS, BLOCKED or NOT RUN; do not mark an engineering gate passed on incomplete evidence.
 
@@ -43,14 +46,15 @@ Use the [panel positions and space limits](../decisions/ADR-008.md) and the [pap
 | Chassis | Check 238 × 80 × 140 mm against the chosen UCS case. Record panel thickness, grooves, retainers, side plates and opening offsets. Verify available internal depth and cable exits. |
 | Labels | Print the [Betty overlays](../../mechanical/labels/Betty-labels-A4.pdf) at 100%. Check both scale bars, 232 × 74 mm trim, all openings, grip clearance and readability on the mounted box. Scan the handbook QR. Verify model and serial fields against the app, including in a stack. |
 | Front strip | Check the single Wi-Fi SMA, antenna hinge and nut access, NETWORK latch, USB-C boots, PHONES nut and LEVEL pointer. Test both plugs together at the 0.68 mm reserve overlap and check W04 against the bracket at 0.15 mm nominal clearance. |
-| Rear | Keep the mock-up unpowered. Fit the four NAC3PX-TOP screws, both TRUE1 ends and both LINK leads. Check operation of the rocker beneath them with gloved fingers. Separately fit a straight and angled IEC C13 plug, measure latch clearance, snap retention, insulation barriers and terminal access. Confirm that the actual selector, open-frame supply supports and harness fit. Require independent safety review before any mains test. |
+| Rear | Keep the mock-up unpowered. Fit the four NAC3PX-TOP screws, both TRUE1 ends and both LINK leads. Check operation of the rocker beneath them with gloved fingers. Separately fit a straight and angled IEC C13 plug, measure latch clearance, snap retention, insulation barriers and terminal access. Verify the [RPS-65-24 carrier and removable dock](../research/POWER.md#power-bay-selection). Check all four mounting axes, underside lead projection, CN1 cable clearance to the fan and the lifted CN2 to J109 cable. Use inert samples. Prove cord exclusion in both directions. Test dock seats under strain and side loads. Verify J110 lead clearance and J111 clip location. Require independent safety review before any mains test. |
 | Handles | Confirm 278 mm overall width, grip clearance, removal and cover access. Review bracket strength, reinforcement and attachment before any load test. Check pull, twist and fatigue before approving carrying. |
 | PCB fit | Fit MAIN with both LINK ports, TOP, BOT, NET, USB with LEVEL, HP, the chassis coax and the supply tray. Check solder and connectors in the [board plan](../../mechanical/board-plan.svg). Verify there is no unused radio cut, slot or reserved volume. |
-| Side cooling | Run [passive and fan tests](../../mechanical/PACKAGING.md#fan-position-and-tests) in an occupied tray. Verify side plates, guards, blocked airflow, fan stall, temperatures and fan pickup in mic and headphone paths before adopting vents. |
+| Controller, unpowered review | Match the 59 assigned pins to the exported CSV and MAIN. Build each ELF independently with `cmake -P firmware/verify-arm.cmake`. Check W11 to J110 and W12 to J111 in the 3D viewer. Run the [policy tests](../../firmware/README.md#cooling-and-admission) including tach loss, inverted U82 polarity, stale telemetry, temperature derating and sensor faults. |
+| Side cooling | After independent power approval, run [passive and fan tests](../../mechanical/PACKAGING.md#fan-position-and-tests) in an occupied tray. Verify side plates, guards, blocked airflow, fan stall, temperatures and fan pickup in mic and headphone paths before adopting vents. |
 | Connector sample | Assemble both orientations. Inspect [A, B and C](../architecture/visuals/30-panel-check.svg) on both connector types in a 1.5 mm sample at minimum reference openings. Record seating, contact marks, latch travel and grounding hardware before any alteration. Compare against 2.4 mm lateral and 1.8 mm minimum terminal allowances including solder, bends, insulation and fasteners. Require positive worst-case clearance and tool access. |
 | Fully patched front | Fit twelve I/O leads, both mains and PHONES. Release I/O 03, 09, 04 and 10 individually with neighbours attached. Repeat with XLR input and custom output leads, TRS input and output leads and mixed rows. Check labels, local volume access, latch travel, panel flex and cable support. |
 | Rack | Fit one box on a 2U tray, with all leads, antenna and both rack lids. Measure the 5.90 mm total vertical allowance with feet, 8.90 mm without. Test release of both LINK plugs, access to IN and OUT and airflow. Resolve the separate rocker requirement. |
-| Carry and cooling | Weigh the mixer with handles and leads. Test grip and stability. Compare passive cooling with the fan under sustained rack load. |
+| Carry and cooling | Weigh the mixer with handles and leads. Test grip and stability. Compare passive cooling with the fan under sustained rack load. Check derating at the module, blocked air paths, fan stall, speed transitions, cable heating and [audio noise](../research/POWER.md#audio-noise-and-filtering). |
 
 ## V18 socket direction
 
@@ -82,6 +86,34 @@ After power review, compare disabled, idle and full approved load under simultan
 3. Compete with meter subscriptions, scene edits, discovery, configuration reads, UI downloads and a permitted background transfer. Exercise the [FPGA classifier](../decisions/ADR-010.md#packet-handling) with a stalled controller and full-length management frames. Log queue occupancy, sequence gaps, jitter, clock offset, late packets, control response and dropouts. Verify update activation stays out of a live session.
 4. Exercise packet loss, clock changes, host restart and cable removal. Monitor stale playback muting, state restoration and uninterrupted unrelated local audio. Capture traffic on the Wi-Fi side to verify control-only operation.
 5. Qualify each OS, driver build and DAW at each supported channel profile. Set measured limits for latency, packet loss, control response and clock alignment before production approval.
+
+## V26 Wireless control and recovery
+
+**Planned tests. No hardware results.** Run with the selected C5 module, regional channel list, an isolated venue AP and multiple clients. Exercise all supported audio rates under a busy mix and maximum supported metering. Capture the applied configuration version, clock lock, FPGA frame counters, digital loopback, dropout counter and latency trace before, during and after **each** case. Compare against the wired baseline with the same deliberate mixer edits. Require zero lost or repeated audio frames, unrequested parameter changes, resets, clock changes, additional pipeline stages or missed deadlines. Verify that real hardware fault inhibits remain effective.
+
+| Test | Requirement | Stimulus and pass condition |
+| --- | --- | --- |
+| 01 | WIFI-001/002 | Cold start a protected 2.4 GHz AP with internet and Ethernet absent. Join two users, obtain leases and control the mixer. |
+| 02 | WIFI-002/004 | Repeat on 5 GHz. Check auto and manual channel settings, preferred 20 MHz operation and rejection of illegal channels. |
+| 03 | WIFI-003/006 | Scan and join both bands as STA. Compare scan fields, DHCP, static IP, isolated clients, discovery and direct address access. |
+| 04 | WIFI-004 | Run APSTA on each band. Prove same-channel operation and absence of a second independent band. |
+| 05 | WIFI-004/007 | Start AP on 6. Join a venue on 11. Confirm actual and external 11, preference 6. Repeat across bands, recording client interruption. |
+| 06 | WIFI-004/005 | Change the upstream AP channel. Log CSA where supported and reconnect a client without CSA. Confirm credentials survive. |
+| 07 | WIFI-005 | Remove the upstream AP. Keep local clients when possible. Verify bounded retries, stable hotspot, renewed leases and synchronized state on return. |
+| 08 | WIFI-006/008 | With multiple musicians and engineers test allowed edits, unauthorized sends, protected controls, stale requests and client limits. |
+| 09 | WIFI-006/008 | Send competing edits over both paths. Check a single ordered result. Force subnet overlap. Verify safe renumbering or refusal and no forwarding or NAPT. |
+| 10 | WIFI-003/006 | Use wrong credentials, WPA2 and WPA3. Reject open defaults, preserve working settings and verify secret redaction in logs, storage and snapshots. |
+| 11 | WIFI-002/005 | Refuse Wired only from AP, STA, stale sessions and non-admin accounts. Test working NETWORK and USB management separately. Confirm wireless retries stop and local access survives. Re-enable over wire or SW1. |
+| 12 | WIFI-005/007 | Restart the C5 while mixing. Scope RADIO_EN and FPGA reset, compare uninterrupted audio and reconcile the new boot ID. |
+| 13 | WIFI-005/007 | Interrupt SDIO, freeze the heartbeat and inject stale events. Confirm bounded recovery, no reset loop and healthy supervisor servicing. |
+| 14 | WIFI-008 | Saturate both control paths with metering, scans, malformed traffic and rate-limited uploads. Record queue maxima, rejects, CPU and heap margin. |
+| 15 | WIFI-001–008 | Apply the audio criteria above to all fourteen runs. Record firmware versions and traces for every result. |
+| 16 | UPD-001–003 | Check all targets online in STA and APSTA. Exercise captive portal, TLS failure, stale catalog, interrupted fetch and offline mode. No false 'current' status, automatic install or loss of local and drive recovery. Repeat V25. |
+| 17 | CTRL-002 | On iPad, Android tablet, iPhone, Android phone, Windows and macOS launch the installed app offline. Find two units, deduplicate paths, select by ID, authenticate and compare the browser mix. Test permission denial, IP entry, spoofed names, stale data and reconnect without replay. |
+| 18 | USB-012 | Run UAC2 at each supported profile with active browser edits and metering on USB networking. Check driver binding, endpoint budget, address collisions, unplug, charge-only, host role, no route to other networks, no resampling and no dropouts. |
+| 19 | WIFI-009/010 | Check the SW1 axis, tolerance, retention and travel. Exercise 4.999, 5, 14.999 and 15 seconds, bounce, stuck-on-boot and lost radio response. Confirm protected access, unchanged mixes, roles and clocks. Repeat both recoveries with a tablet and no Internet. |
+
+Prefixes in the table expand to REQ-WIFI, REQ-USB, REQ-CTRL and REQ-UPD. Record region, channel, width, client count, reconnect interval and measured limits before setting release thresholds.
 
 ## V24 Unified FPGA
 

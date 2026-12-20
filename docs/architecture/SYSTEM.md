@@ -34,8 +34,33 @@ Open **Architecture** in the [offline handbook](../../DOCUMENTATION.html#/archit
 | USB power | [Standalone PC sink or AC-only charge export](../research/POWER.md) | Separate protected paths required. AC has priority and is mandatory on each linked unit. |
 | NETWORK | External Ethernet PHY, shared Gigabit link, FPGA audio queues and timing | Deliver audio and clock packets to the FPGA. Deliver management traffic to the controller. Verify priority and starvation limits. |
 | LINK A/B | Dedicated [BETTY-Link](../../fpga/docs/BETTY-LINK-PROTOCOL.md) bidirectional audio and timing | Align samples from both sides of an interior master. Bound topology and control traffic. Preserve channel identity on failure. |
-| Management and Wi-Fi | Browser control, persistent settings, authorised service, meter snapshots | Wi-Fi serves management only. Preserve validated state through reconnect. Do not send audio to wireless clients. |
+| Management and Wi-Fi | [One ESP32-C5-MINI-1U-N4](../decisions/ADR-005.md#wireless-operating-contract), four-bit SDIO and STM32H7S3L8H6 | Standalone, Join network, same-channel Hybrid or Wired only. Carry authorized controls, meters and maintenance. Reconnect without changing the mix. No audio over Wi-Fi. |
 | Supervisor and power | AC through and per-unit isolated conversion, reset and mute domains | Keep local audio independent of CPU, USB and PC resets. Log rail and clock faults. Fail muted on an invalid audio state. |
+
+## Wireless and update paths
+
+**Design requirement** · One C5 serves both wireless interfaces. Wired management stays independent. All releases pass through the STM32 before activation.
+
+```mermaid
+---
+config:
+  flowchart:
+    curve: step
+---
+flowchart TB
+    A["Local clients<br/>AP"] <--> C["ESP32-C5 MINI<br/>One channel"]
+    B["Venue clients<br/>STA and online checks"] <--> C
+    C <-->|SDIO| D["STM32H7S3<br/>Authorization"]
+    E["USB drive<br/>Local AC"] --> D
+    D --> F["U88 flash<br/>Verify and stage"]
+    D <--> G["Artix-7 mixer<br/>Independent clocks"]
+```
+
+A tablet can use the [installed app or browser](../decisions/ADR-005.md#tablet-and-computer-control). With the radio stopped, the STM32 must serve the same controls through wired NETWORK or USB networking alongside UAC2. Rear SW1 restores wireless access.
+
+![Tablet discovery and monitor mix](../../control-ui/assets/previews/tablet-guide.png)
+
+All clients use the [same control state](../../firmware/README.md#wireless-management). BETTY does not route traffic between networks. The radio can check releases over an internet-connected station. [Local files and USB storage](OFFLINE-UPDATES.md) remain independent of that service. Keep maintenance isolated from live processing.
 
 ## Computer integration
 

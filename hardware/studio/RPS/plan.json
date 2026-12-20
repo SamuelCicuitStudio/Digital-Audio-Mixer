@@ -1,0 +1,255 @@
+{
+  "name": "BETTY-RPS",
+  "revision": "C1",
+  "title": "RPS-65-24 / isolated 24 V supply and W09",
+  "annotations": [
+    {
+      "kind": "design",
+      "ref": "J1",
+      "text": "Selected feed only. CN1.2 absent.",
+      "source": "RPS-65 p4 / C1 W09 study"
+    },
+    {
+      "kind": "design",
+      "ref": "J1",
+      "text": "Entry interlock and PE outside scope.",
+      "source": "RPS-65 p4 / C1 W09 study"
+    },
+    {
+      "kind": "design",
+      "ref": "A1",
+      "text": "24 V DC / 2.71 A / 65 W nominal.",
+      "source": "RPS-65 p4 / C1 W09 study"
+    },
+    {
+      "kind": "design",
+      "ref": "A1",
+      "text": "Do not energize. Verify protection.",
+      "source": "RPS-65 p4 / C1 W09 study"
+    },
+    {
+      "kind": "design",
+      "ref": "J2",
+      "text": "To MAIN J109. Leave 1 and 4 empty.",
+      "source": "RPS-65 p4 / C1 W09 study"
+    },
+    {
+      "kind": "design",
+      "ref": "J2",
+      "text": "Verify crimp rating and polarity.",
+      "source": "RPS-65 p4 / C1 W09 study"
+    }
+  ],
+  "policy": {
+    "sheets": "single",
+    "maxPaper": "A4"
+  },
+  "blocks": [
+    {
+      "id": "J1",
+      "title": "CN1 mate / AC boundary",
+      "renderer": "device",
+      "model": {
+        "devices": [
+          {
+            "reference": "J1",
+            "part": "VHR-3N",
+            "pins": [
+              {
+                "number": "1",
+                "name": "Pin_1",
+                "net": "ENTRY_N",
+                "type": "passive",
+                "side": "Right"
+              },
+              {
+                "number": "2",
+                "name": "Pin_2",
+                "type": "passive",
+                "nc": true
+              },
+              {
+                "number": "3",
+                "name": "Pin_3",
+                "net": "ENTRY_L",
+                "type": "passive",
+                "side": "Right"
+              }
+            ],
+            "symbol": "Connector_Generic:Conn_01x03",
+            "ic_fields": {
+              "Description": "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)",
+              "Manufacturer": "JST",
+              "MPN": "VHR-3N",
+              "Datasheet": "https://www.jst-mfg.com/product/pdf/eng/eVH.pdf",
+              "Assembly": "Harness study / hold"
+            }
+          }
+        ],
+        "components": [],
+        "layout": {},
+        "power_nets": [],
+        "ground_nets": [],
+        "signal_nets": [
+          "ENTRY_L",
+          "ENTRY_N"
+        ]
+      }
+    },
+    {
+      "id": "A1",
+      "title": "Purchased AC to DC module",
+      "renderer": "device",
+      "model": {
+        "devices": [
+          {
+            "reference": "A1",
+            "part": "RPS-65-24",
+            "pins": [
+              {
+                "number": "IN1",
+                "name": "CN1.1 N",
+                "net": "ENTRY_N",
+                "type": "passive",
+                "side": "left"
+              },
+              {
+                "number": "IN3",
+                "name": "CN1.3 L",
+                "net": "ENTRY_L",
+                "type": "passive",
+                "side": "left"
+              },
+              {
+                "number": "OUT1",
+                "name": "CN2.1 +V",
+                "net": "AC_24V",
+                "type": "passive",
+                "side": "right"
+              },
+              {
+                "number": "OUT2",
+                "name": "CN2.2 +V",
+                "net": "AC_24V",
+                "type": "power_out",
+                "side": "right"
+              },
+              {
+                "number": "OUT3",
+                "name": "CN2.3 -V",
+                "net": "GND",
+                "type": "power_out",
+                "side": "right"
+              },
+              {
+                "number": "OUT4",
+                "name": "CN2.4 -V",
+                "net": "GND",
+                "type": "passive",
+                "side": "right"
+              }
+            ],
+            "ic_fields": {
+              "Manufacturer": "MEAN WELL",
+              "MPN": "RPS-65-24",
+              "Datasheet": "https://www.meanwell.com/Upload/PDF/RPS-65/RPS-65-spec.pdf",
+              "Voltage": "24 V",
+              "Current": "2.71 A",
+              "Power": "65 W",
+              "Assembly": "Purchased module / no carrier PCB"
+            }
+          }
+        ],
+        "components": [],
+        "layout": {},
+        "power_nets": [
+          "AC_24V"
+        ],
+        "ground_nets": [
+          "GND"
+        ],
+        "signal_nets": [
+          "ENTRY_L",
+          "ENTRY_N"
+        ]
+      }
+    },
+    {
+      "id": "J2",
+      "title": "W09 / CN2 mate",
+      "renderer": "device",
+      "model": {
+        "devices": [
+          {
+            "reference": "J2",
+            "part": "VHR-4N",
+            "pins": [
+              {
+                "number": "1",
+                "name": "Pin_1",
+                "type": "passive",
+                "nc": true
+              },
+              {
+                "number": "2",
+                "name": "Pin_2",
+                "net": "AC_24V",
+                "type": "passive"
+              },
+              {
+                "number": "3",
+                "name": "Pin_3",
+                "net": "GND",
+                "type": "passive"
+              },
+              {
+                "number": "4",
+                "name": "Pin_4",
+                "type": "passive",
+                "nc": true
+              }
+            ],
+            "symbol": "Connector_Generic:Conn_01x04",
+            "ic_fields": {
+              "Description": "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)",
+              "Manufacturer": "JST",
+              "MPN": "VHR-4N",
+              "Datasheet": "https://www.jst-mfg.com/product/pdf/eng/eVH.pdf",
+              "Assembly": "Harness study / hold"
+            }
+          }
+        ],
+        "components": [],
+        "layout": {},
+        "power_nets": [
+          "AC_24V"
+        ],
+        "ground_nets": [
+          "GND"
+        ],
+        "signal_nets": []
+      }
+    }
+  ],
+  "links": {
+    "ENTRY_L": {
+      "J1": "passive",
+      "A1": "passive"
+    },
+    "ENTRY_N": {
+      "J1": "passive",
+      "A1": "passive"
+    }
+  },
+  "sheets": [
+    {
+      "id": "Section_01",
+      "title": "Purchased AC to DC module + 2 more",
+      "blocks": [
+        "J1",
+        "A1",
+        "J2"
+      ]
+    }
+  ]
+}

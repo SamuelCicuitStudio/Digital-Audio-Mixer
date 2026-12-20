@@ -151,7 +151,8 @@ def rear(axes):
         text(27, 46, MODEL, 3.8, INK, "start"),
         text(53, 46, "HW REV", 2.6, ICE, "start", 0.15),
         rect(68, 42.7, 13, 6.6, INK, 0.6),
-        text(10, 55.2, "SERIAL NO.", 2.7, ICE, "start", 0.18),
+        text(10, 55.2, "SERIAL", 2.7, ICE, "start", 0.18),
+        text(33, 52.9, "WIFI SETUP", 2.65, BLUE, "start", 0.12),
         rect(10, 58, 46, 10, INK, 0.8),
         qr(61, 53, 20),
         text(10, 73, "UNPOWERED PROTOTYPE", 2.55, AMBER, "start", .05),
@@ -164,11 +165,13 @@ def rear(axes):
         [
             text(122, 62.5, "LINK B  →  LINK A", 3.2, INK, track=0.15),
             text(122, 69, "MIXERS ONLY   /   NO LAN OR PoE", 2.32, BLUE, track=0.1),
-            text(174.8, 42.35, "AC IN", 2.85, INK, track=0.16),
-            text(202.8, 42.35, "AC OUT", 2.85, AMBER, track=0.16),
-            text(225.8, 16, "RACK", 2.4, INK),
-            text(225.8, 21, "OUT", 2.45, AMBER),
-            text(225.8, 25, "LIVE", 2.45, AMBER),
+            text(190, 18, "RACK DOCK", 3.3, INK, track=0.16),
+            text(190, 24, "REMOVE FOR DESK CORD", 2.5, ICE),
+            text(174.8, 43.35, "AC IN", 2.0, INK, track=0.16),
+            text(211.5, 43.35, "AC OUT", 2.0, AMBER, track=0.16),
+            text(228, 16, "RACK", 2.4, INK),
+            text(228, 21, "OUT", 2.45, AMBER),
+            text(228, 25, "LIVE", 2.45, AMBER),
             line(209, 58, 231, 58),
             text(220, 50, "IEC IN", 3.6, INK, track=0.1),
             text(220, 54.5, "LOCAL  I / O", 2.45, ICE),
@@ -204,8 +207,12 @@ def openings(dxf, face, axes):
         if 0 < x < 238:
             cuts.append(shape)
             centres.add((round(x, 3), round(y, 3)))
+    if face == 'rear':
+        # The removable rack face has its own DXF origin, 273 mm to the right.
+        dock = axes.pop('AC IO')
+        assert dock == (190,22) and dock not in centres
     assert set(axes.values()) <= centres
-    assert len(cuts) == (49 if face == "front" else 12)
+    assert len(cuts) == (49 if face == "front" else 8)
     return cuts
 
 
@@ -360,7 +367,7 @@ def print_and_check(svg):
                 "NETWORK",
                 "WI-FI",
                 "USB-C",
-                "LINK B",
+                "LINK B", "WIFI SETUP",
                 "AC IN", "AC OUT", "IEC IN",
             ]
         )
@@ -384,7 +391,7 @@ def main():
             for r in rows
             if r["face"] == face
         }
-        assert len(axes) == (19 if face == "front" else 4)
+        assert len(axes) == (19 if face == "front" else 5)
         cuts = openings(dxf, face, axes)
         panels[face] = make_face(face, axes, cuts)
     print_and_check(sheet(panels))

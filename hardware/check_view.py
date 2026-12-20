@@ -67,7 +67,7 @@ def test(folder):
             for cap,ball in zip(("C589","C590","C591","C592"),("B4","D1","E4","B4")):
                 page.locator("#"+cap).click()
                 assert "U6."+ball in page.inner_text("#ramout")
-            assert page.locator("#ramout a").get_attribute("href").endswith("#page=59")
+            assert page.locator("#ramout a").get_attribute("href").endswith("#page=74")
             page.fill("#search","S27KS0642")
             assert page.locator("#items tr").count()==1
             assert page.locator("#items tr td").first.inner_text()=="U6"

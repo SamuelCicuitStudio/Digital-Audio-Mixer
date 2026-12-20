@@ -1,0 +1,82 @@
+{
+  "status": "review",
+  "root": "BETTY-RPS.kicad_sch",
+  "project": "BETTY-RPS.kicad_pro",
+  "components": 3,
+  "terminals": 13,
+  "nativeConnectivity": "pass",
+  "structure": {
+    "status": "pass",
+    "overview": null,
+    "issues": {}
+  },
+  "buildWarnings": [],
+  "bypassReview": [],
+  "electricalFindings": [],
+  "erc": {
+    "errors": 0,
+    "warnings": 0,
+    "exclusions": 0,
+    "ignoredChecks": [
+      "single_global_label",
+      "four_way_junction",
+      "simulation_model_issue",
+      "footprint_filter"
+    ],
+    "report": "erc.json"
+  },
+  "scope": "Schematic pin numbers are intended pad identifiers. Physical pads are unverified.",
+  "missingFacts": {
+    "A1": [
+      "Footprint"
+    ],
+    "J1": [
+      "Footprint"
+    ],
+    "J2": [
+      "Footprint"
+    ]
+  },
+  "excludedFromOrder": {},
+  "bomLines": 3,
+  "orderQuantity": 3,
+  "unassigned": [],
+  "withoutTerminals": [],
+  "sources": {
+    "BETTY-RPS.kicad_sch": "88db0a9a859c9c0f4417311521ef5c72b34e2ea2ce846538215d67c4d141e68f",
+    "BETTY-RPS.kicad_pro": "d41a8c3ef2aec545167a46f1601cf7bc867f0f661d6d9224138d077c991d7eb4",
+    "report.json": "bbdc923a68b977765ab9198c6ebfddf1826e82a2bbd630981080a98ec6ede956",
+    "netlist.xml": "61b535bdaff2aa4a76b0ecb5a57825ff35a44b151ec328443d197316fd9967d8",
+    "sym-lib-table": "8e2e0933fd0a894a72dbba4ed4aae416350af70fab5c3d79276222157a846365",
+    "libraries/01-SCStudio_Power.kicad_sym": "6df0529b67e9193bc8d02a8d79014d3288c9d3594ac0102ffbe3bdb6ae798787",
+    "libraries/02-Studio.kicad_sym": "de92a894aa611da001c5123eb9b5c3f733642243c322a43e20ed67d46e4692b2",
+    "libraries/03-StudioPower.kicad_sym": "97f94e04ba6bd909b58e7570b263168e74a5b0e0e6f5589f37dc65919175ace7",
+    "libraries/04-Studio_Connector.kicad_sym": "088d894aaa34612d0bc17fcc7386133ce911241bf68d6db3101c2f06b0097b58",
+    "designerNotes": "7bbf3419bf85fae59d47ee200d68e8c690e1727597fcdcacf69c61be1206d779"
+  },
+  "artifacts": {
+    "BETTY-RPS.pdf": "cae807222666c85eafaf54979edd01517be574fe7ede7e19af8d007fee808019",
+    "bom.csv": "3a41173fa9ac86fdc4b1a0c79c774812a1118414f2d87ec7d0456309675d543b",
+    "erc.json": "014a546b00fc717f2eb5096e45bda5ddf88ca2cdcca013b8513bd44ace5f10fd",
+    "notes.md": "182bc35e74babd339dda85dcc28cb375cf23ca7480462ca19a0f598b500b678b",
+    "placement.json": "b125bb6385f01eeb803a85773595ae75ddee423a10b553f53752c35318a13aa3",
+    "terminals.csv": "53bd738b03864b6546e8f19432cdefce8121017a0bc7050bc00e20eff999483a"
+  },
+  "publication": {
+    "status": "verified",
+    "engineeringStatus": "pending",
+    "structure": "pass",
+    "output": "review",
+    "pdf": "detail-views.pdf",
+    "manifest": "review-manifest.json",
+    "report": "publication-report.json",
+    "sourcePDF": "../handoff/BETTY-RPS.pdf",
+    "pages": 5,
+    "views": 3,
+    "components": 3,
+    "warnings": 0,
+    "links": 32,
+    "seconds": 0.417
+  },
+  "engineeringReview": "../review/detail-views.pdf"
+}

@@ -8,18 +8,18 @@ Open a board from its KiCad project, then use **View → 3D Viewer**. Keep the s
 
 | PCB | Electrical parts with models | Mechanical holes | Inspection focus |
 | --- | ---: | ---: | --- |
-| MAIN | 83 of 1,168 | 4 | Rear flanges, service area, radio socket, underside power components |
+| MAIN | 96 of 1,520 | 4 | SW1 plunger, rear flanges, service area, radio socket, underside power components |
 | TOP | 8 of 8 | 0 | Six combination jacks, left main output and FFC on the front |
 | BOT | 8 of 8 | 0 | Opposing jack row and FFC on the back |
 | HP | 2 of 2 | 0 | Horizontal jack on the back, PH cable on the front |
 | USB | 4 of 4 | 2 | USB-C opening, underside shaft, cables and stud clearances |
 | NET | 2 of 2 | 0 | Panel connector, locator posts and nine-contact harness |
 
-The 107 placements use 34 distinct STEP files. Six mounting holes are empty laminate features. The remaining 1,085 MAIN references have no board location. Their register distinguishes parts awaiting footprints from parts awaiting placement. External leads, plugs, nuts and fasteners are outside these component models.
+The 120 placements use 39 distinct STEP files. Six mounting holes are empty laminate features. The remaining 1,424 MAIN references have no board location. Their register distinguishes parts awaiting footprints from parts awaiting placement. External leads, plugs, nuts and fasteners are outside these component models.
 
 ## Findings from the saved boards
 
-The [interactive board review](../models.html) includes eight KiCad renders, an underside map for U2 and a searchable register. All 107 instances resolved to visible STEP models. They comprise 18 transformed vendor parts, 71 KiCad package models and 18 simplified envelopes. The geometric check covered 2,130 numbered lands, including duplicated pad numbers. It found no component pair on an individual PCB with more than 0.001 mm³ of intersecting material. This result only covers the solids currently placed.
+The [interactive board review](../models.html) includes eight KiCad renders, an underside map for U2 and a searchable register. All 109 instances resolved to visible STEP models. They comprise 18 transformed vendor parts, 73 KiCad package models and 18 simplified envelopes. The geometric check covered 2,169 numbered lands, including duplicated pad numbers. It found no component pair on an individual PCB with more than 0.001 mm³ of intersecting material. This result only covers the solids currently placed.
 
 **Keep J7 on TOP and BOT open for fit review.** At the inspection plane the NC3MAH STEP terminal at pin 3 spans 1.6 mm. The [Neutrik drill drawing](../../../mechanical/vendor/NC3MAH.pdf) calls for 1.2 mm on the centre contact, as does the KiCad pattern. The other two XLR signal contacts use 1.6 mm holes. Both boards retain the recommended drill. Check the actual tail profile, insertion compliance, finished hole tolerance and supplier revision before fabrication. The model is registered to the panel and other contacts. Moving the connector cannot resolve a diameter discrepancy.
 
@@ -39,7 +39,7 @@ Under U2, all 30 supply pads point towards their proposed balls. The projected d
 | B3B-ZR, B9B-ZR, B10B-ZR, S10B-ZR-SM4A-TF, S3B-PH-SM4-TB and B2P-VH | JST [ZH](https://www.jst-mfg.com/product/pdf/eng/eZH.pdf), [PH](https://www.jst-mfg.com/product/pdf/eng/ePH.pdf) and [VH](https://www.jst-mfg.com/product/pdf/eng/eVH.pdf). Review header variant, plug insertion and latch travel. |
 | S27KS0642GABHI020 | [Infineon 64 Mbit HyperRAM](https://www.infineon.com/part/S27KS0642GABHI020). Confirm the 24-ball pattern, orientation and height with supplier CAD. |
 | STM32H7S3L8H6 | [ST DS14359, TFBGA225](https://www.st.com/resource/en/datasheet/stm32h7s3l8.pdf). The model has 225 ball sites and an A1 marking. |
-| ESP32-C5-WROOM-1U-N16R8 | [Espressif module and land drawings](https://documentation.espressif.com/esp32-c5-wroom-1_wroom-1u_datasheet_en.pdf). Check the external antenna connection and cable bend. |
+| ESP32-C5-MINI-1U-N4 | [Espressif figures 10-2 and 11-2](https://documentation.espressif.com/esp32-c5-mini-1_mini-1u_datasheet_en.pdf#page=53). Envelope only. Verify the MHF IV cable and vertical clearance. |
 | LMK03328RHSR and TMUX7412FRRPR | TI [LMK03328](https://www.ti.com/lit/ds/symlink/lmk03328.pdf) and [TMUX7412F](https://www.ti.com/lit/ds/symlink/tmux7412f.pdf). Keep their exposed lands distinct. |
 | CS5308P-DN and CS4308P-DN | Cirrus [ADC](https://statics.cirrus.com/pubs/proDatasheet/CS5308P_Datasheet.pdf) and [DAC](https://statics.cirrus.com/pubs/proDatasheet/CS4308P_DS1317A3.pdf). Both use 0.4 mm pitch. Their exposed pads differ. |
 | PTV09A-7020F-B103 | [Bourns side mount, page 3](../../../mechanical/vendor/ptv09.pdf). Check shaft option, stop rotation and clip slots against a sample. |

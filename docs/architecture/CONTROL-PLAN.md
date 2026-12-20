@@ -1,5 +1,9 @@
 # BETTY control architecture
 
+An iPad or Android tablet can serve as the operator console. The browser loads the interface from BETTY. The planned installed app carries its own interface and discovers nearby mixers on the local network. Both use the same mixer identity and permissions. Only an authenticated administrator with an active Ethernet or USB network session may disable Wi-Fi. See [tablet and computer control](../decisions/ADR-005.md#tablet-and-computer-control).
+
+![Tablet mixer with Main fader and input strips](../../control-ui/assets/previews/tablet-mix.png)
+
 **Design proposal for one 12-socket unit and groups of up to six.** This is a control specification for the [product](PRODUCT-CONCEPT.md). The [requirements](../REQUIREMENTS.md), [controller decision](../decisions/ADR-005.md) and [electrical study](../../fpga/docs/FPGA-INTERCONNECT.md) describe different stages of development. A value seen in the browser, a value applied in the mixer and a measured voltage are three different facts.
 
 ## Operator experience
@@ -43,7 +47,7 @@ Put a control directly in the FPGA when the decision depends on an audio sample,
 | Network and LINK | Frame selection, CRC, queues, timestamps, matching, audio priority and ownership gating | Supervisor owns discovery and policies. Host owns soundcard presentation. | Internal byte and LINK ports exist. Actual PHY adapters and recovered-clock crossings remain separate work. |
 | USB | Local TDM bridge, permission and flush | STM32 owns enumeration and streaming endpoints. PD controller owns power negotiation. | TDM only. No USB data pair on FPGA. |
 | Faults | Counters, sticky flags, frame validity and revocation | Supervisor correlates and logs. Independent inhibit acts even if both processors stop. | Existing counters plus proposed independent alarm pins. |
-| UI and memory | Banked parameter commit and applied-state readback | ESP32 provides hotspot, STM32 checks requests and stores shows | Browser preview and internal register bus exist. Secure end-to-end transport remains open. |
+| UI and memory | Banked parameter commit and applied-state readback | C5 provides [AP, STA or both](../decisions/ADR-005.md#wireless-operating-contract). STM32 authorizes both paths and stores shows | Browser preview and internal register bus exist. Secure end-to-end transport remains open. |
 
 ## A manual change on FLEX 09
 
@@ -72,10 +76,10 @@ Select the AUX, choose its destination socket, then select **Balanced line** or 
 | Stage | Proposed design |
 | --- | --- |
 | FPGA | Use the twelve 24-bit FLEX words already presented by [system_mixer](../../fpga/rtl/mixer/system_mixer.v). Apply twelve independent ramped trims, bounded gain, peak limiting and saturation at the physical outputs before DAC serialization. Keep digital silence for inputs, inhibited sockets and faults. Preserve Main L/R and pre-trim recording taps. |
-| Control | Commit a channel mask and new coefficients at a sample boundary. Reuse the existing supervisor control link and hardware veto. Digital volume needs no dedicated FPGA pins or extra DAC slots. Reserve a separate, resettable I/O bank with readback for the twelve mode requests. The four spare U82 pins cannot individually control twelve drivers. Do not share mode bits with P48. |
+| Control | Commit a channel mask and new coefficients at a sample boundary. Reuse the existing supervisor control link and hardware veto. Digital volume needs no dedicated FPGA pins or extra DAC slots. U83 and U84 carry the twelve mode and enable requests. Check actual contact state independently. The four spare U82 pins cannot individually control twelve drivers. Do not share mode bits with P48. |
 | Audio | Tap each buffered differential DAC path before the FLEX line switch. Feed both halves of one [dual headphone amplifier](https://www.ti.com/product/OPA1622) from the same differential signal with identical polarity. One protected output drives tip, the other ring. Sleeve is the shared return. Keep both output stages separate. A balanced line signal has opposite polarity on its two legs. |
 | Isolation | Put a dedicated break-before-make selection path on the TRS side. In phones mode disconnect both normal TRS contacts from the input/line selector, isolate XLR, force P48 off and verify discharge. Provide a hardware default-off enable, short and thermal protection, DC protection and an independent analog gain ceiling. Reject ambiguous plugs, a grounded ring, missing feedback or external voltage. The current combo jack alone cannot establish the connected load. |
-| Layout | First evaluate drivers on MAIN near W01/W02. This keeps the front boards passive. Measure simultaneous sleeve-return current, cable drop, crosstalk into mic preamps, connector ratings and stability into cable capacitance. If that fails, cost local driver banks on TOP and BOT with dedicated power and return conductors. Current ribbon allocation and board space have no such allowance. |
+| Layout | MAIN carries the proposed drivers for both rows. This keeps the front boards passive. Measure simultaneous sleeve-return current, cable drop, crosstalk into mic preamps, connector ratings and stability into cable capacitance. If that fails, cost local driver banks on TOP and BOT with dedicated power and return conductors. Current ribbon allocation and board space have no such allowance. |
 
 **Sizing example only.** A 1 V RMS sine into 32 Ω draws 31.25 mA RMS and delivers 31.25 mW per earpiece. Twelve fully loaded jacks give 750 mW total at the loads and up to 62.5 mA RMS per common sleeve. An ideal class B stage on ±5 V draws about 3.38 W for these 24 in-phase loads. At the [OPA1622 typical 2.6 mA per channel](https://www.ti.com/lit/ds/symlink/opa1622.pdf), add roughly 0.62 W idle as a first estimate. Reserve additional headroom for startup, losses, peaks and other analog loads. Recalculate both DC and USB power budgets before promising this mode.
 

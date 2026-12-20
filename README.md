@@ -2,11 +2,11 @@
 
 # BETTY · Modular digital audio system
 
-**[Guide de scène / Live sound guide · FR + EN](DOCUMENTATION-FR-EN.pdf)** · [Rear power](mechanical/board-fit.html#ac) · [Power bay cutaway](mechanical/board-fit.html#bay)
+**[Guide de scène / Live sound guide · FR + EN](DOCUMENTATION-FR-EN-WIFI.pdf)** · [Rear power](mechanical/board-fit.html#ac) · [Power bay cutaway](mechanical/board-fit.html#bay) · [Desk and rack power diagram](docs/architecture/visuals/31-power-map.svg)
 
 **[C1 · Explore all six boards in 3D](mechanical/board-fit.html)** · [Dimensions and connector placement](mechanical/BOARD-FIT.md) · [Mechanical STEP](mechanical/board-fit.step)
 
-**[C1 · Six TraceForge schematic projects](hardware/README.md)** · [Open the schematic gallery](hardware/studio/index.html) · [PCB placement and stackups](hardware/PCB.md) · [Cable contacts](hardware/studio/harness.csv) · [Electrical review](hardware/REVIEW.md)
+**[C1 · Six TraceForge schematic projects](hardware/README.md)** · [Open the schematic gallery](hardware/studio/index.html) · [PCB placement and stackups](hardware/PCB.md) · [Cable contacts](hardware/studio/harness.csv) · [Electrical review](hardware/REVIEW.md) · [STM32 cooling and power checks](firmware/README.md#cooling-and-admission)
 
 **[Review the board interfaces](docs/architecture/BOARD-HANDOFF.md)** · **[FPGA build status and next steps](docs/progress/FPGA-NEXT.md)** · [Control architecture](docs/architecture/CONTROL-PLAN.md) · [Parallel prototype pins](fpga/constraints/vivado/prototype.csv)
 
@@ -16,7 +16,17 @@ For the interactive edition, download the [repository ZIP](https://github.com/Sa
 
 **Samuel Circuit Studio · BTY-12 · FPGA development and mechanical concept**
 
-BETTY is a compact mixer for live sound engineers. Patch twelve flexible analog sockets on one unit or connect up to six units for **72 FLEX sockets**. The design puts real-time audio on one **Artix-7 XC7A200T-2FBG484I** per unit. The [browser console](control-ui/README.md) runs offline for review. [Controller hardware remains open](docs/decisions/ADR-005.md).
+BETTY is a compact mixer for live sound engineers. Patch twelve flexible analog sockets on one unit or connect up to six units for **72 FLEX sockets**. The design puts real-time audio on one **Artix-7 XC7A200T-2FBG484I** per unit. The [browser console](control-ui/README.md) runs offline for review. [Agreed features and current limits](docs/FEATURES.md) · [Offline updates](docs/architecture/OFFLINE-UPDATES.md) · [Controller firmware](firmware/README.md).
+
+## Mix from a tablet
+
+Take an **iPad or Android tablet** into the room. Join BETTY’s protected hotspot, even at a venue with no router or Internet. Open the local console in a browser, or launch the installed BETTY app and tap **Find BETTY**. Choose the mixer by name and unit ID, connect and sign in. On a shared network the same app can find the stage rack and monitor desk separately.
+
+![Two tablet views showing mixer discovery and a drummer’s independent monitor mix](control-ui/assets/previews/tablet-guide.png)
+
+The planned apps for **Android phones and tablets, iPhone, iPad, Windows and macOS** carry their own controls, artwork and fonts. They open without a browser. In either interface an engineer can adjust the room mix and musicians can control their assigned sends. Wi-Fi carries commands and meters. Audio stays on the mixer and its wired connections.
+
+**Available for review** · The touch interface and discovery demonstration use simulated devices. Installed application packages, real discovery, pairing and live control still require integration.
 
 [![BETTY landscape EQ editor with a blue demo spectrum under the filter curve](control-ui/assets/previews/phone-eq.png)](control-ui/README.md)
 
@@ -36,11 +46,12 @@ This is a design and simulation repository. Keep the prototype unpowered. The si
 
 | Feature | What you can inspect now | What remains |
 | --- | --- | --- |
-| Twelve mono AUX mixes | In [the console](control-ui/index.html), open **Routing → AUX mixes → Line**. Choose headphones to hear the same mix in both ears in local Player. The [FPGA preview](fpga/experiments/aux_phones/README.md) adds separate trim, mute and digital peak limiting per FLEX output. | The current FLEX jacks provide line-level paths. Use an external headphone amplifier. The front PHONES jack follows stereo Main. |
-| Phantom power | [MAIN sheet 65](hardware/studio/MAIN/handoff/BETTY-MAIN.pdf#page=65) and [12 XLR feed circuits](hardware/README.md#xlr-phantom-path). The console previews mic-only requests. | Keep P48 off pending voltage protection, discharge sensing, connector qualification and control firmware. |
-| Standalone and rack power | [Rear AC options](mechanical/board-fit.html#ac) and the [compact supply bay](mechanical/board-fit.html#bay) share one mechanical model. The intended rocker controls one mixer. | Choose a single source. Rack OUT may stay live. Input exclusion, insulation, protection and chain rating require independent review. |
-| USB-C | [Compare PC audio, bus power and charging](docs/architecture/power-modes.html). A linked rack needs AC for each mixer. | USB-powered startup and phone charging require power circuitry and firmware. The console USB switch only previews audio. |
-| FPGA expansion | [8 MiB HyperRAM](fpga/docs/MEMORY-ARCHITECTURE.md#c1-external-memory-on-main) is on MAIN with twelve reserved FPGA signals. | Controller, timing and board qualification remain open. |
+| Twelve mono AUX mixes | In [the console](control-ui/index.html), open **Routing → AUX mixes → Line**. Choose headphones to hear the same mix in both ears in local Player. The [FPGA preview](fpga/experiments/aux_phones/README.md) adds separate trim, mute and digital peak limiting per FLEX output. | MAIN now proposes two separate driver outputs per mono mix. Use an external headphone amplifier pending protection and load tests. The front PHONES jack follows stereo Main. |
+| Phantom power | [MAIN protection and distribution](hardware/studio/MAIN/handoff/BETTY-MAIN.pdf) and [12 XLR feed circuits](hardware/README.md#xlr-phantom-path). The console previews mic-only requests. | Keep P48 off pending voltage protection, discharge sensing, connector qualification and control firmware. |
+| Standalone and rack power | [Rear AC options](mechanical/board-fit.html#ac) and the [compact supply bay](mechanical/board-fit.html#bay) share one mechanical model. The [RPS-65-24 study](docs/research/POWER.md#power-bay-selection) uses one purchased board on an open carrier. The desk cord and removable rack dock occupy the same switched C14. | The rocker controls one mixer. Rack OUT may stay live. Input exclusion, insulation, protection and chain rating require independent review. |
+| USB-C | [Compare PC audio, bus power and charging](docs/architecture/power-modes.html). A linked rack needs AC for each mixer. | One qualified PD charger can power one local mixer in the design. AC allows charging or hosting a drive, MIDI or compatible audio device. W08, power limits and USB drivers need qualification. |
+| FPGA expansion | [8 MiB HyperRAM](fpga/docs/MEMORY-ARCHITECTURE.md#c1-external-memory-on-main) is on MAIN with twelve reserved FPGA signals. | Word transfers pass simulation. Physical interface, board timing and full integration remain open. |
+| Updates | In Join network or Hybrid mode, check online for releases. For offline use download one signed file on your phone or computer. Join BETTY’s own Wi-Fi and select the file, or use a USB drive with local AC. Choose a compatible STM32, FPGA or radio release. | Policy tests and memory allocation only. Boot, upload, authentication, installation and rollback need implementation. |
 
 The console starts at **8 inputs / 4 outputs**. Patch 12 outputs to use twelve independent mono returns from other sources. That leaves no local FLEX inputs. Fixed Main L/R stays separate.
 
@@ -48,11 +59,13 @@ The console starts at **8 inputs / 4 outputs**. Patch 12 outputs to use twelve i
 
 | Connection | Use |
 | --- | --- |
-| **USB-C** on the front | Local multichannel recording, playback and service over USB 2.0 High-Speed. In a group, only the box serving the PC offers local USB audio. [How both devices appear](docs/architecture/LINKED-MIXERS.md#when-both-cables-are-connected). |
+| **USB-C** on the front | Local UAC2 audio over USB 2.0 High-Speed or, with AC, stereo WAV recording and playback on a flash drive. In a group, only the box serving the PC offers local USB audio. [How both devices appear](docs/architecture/LINKED-MIXERS.md#when-both-cables-are-connected). |
 | **NETWORK** on the front | One Gigabit Ethernet cable for computer audio, control, configuration and discovery. The planned BETTY Virtual Soundcard presents the group to the DAW. |
 | **LINK A / B** on the rear | Synchronised audio and timing between adjacent units. Connect B to the next A. Connect the PC to NETWORK on any member of a locked chain. |
-| **WI-FI** on the front | Browser control and meters from a phone, tablet or computer. No audio over Wi-Fi. |
-| **Rear power** | [Lower IEC with rocker or upper TRUE1 IN/OUT](mechanical/board-fit.html#ac). Choose one feed. Local off may leave OUT live. Keep the fit prototype unpowered. [Isolation and power study](docs/research/POWER.md#local-power-and-service). |
+| **WIFI SETUP** on the rear | Recessed SW1 on MAIN. Release after 5 seconds for the protected hotspot or 15 seconds for network defaults. Mixer settings stay intact. |
+| **Wired management** | Target USB-C network control alongside UAC2 on compatible computers, or use NETWORK. Only a connected wired administrator can select Wired only. |
+| **WI-FI** on the front | [Standalone, Join network, Hybrid or Wired only](docs/decisions/ADR-005.md#wireless-operating-contract). Control, meters and authorized updates. No audio over Wi-Fi. |
+| **Rear power** | [One switched IEC inlet for a desk cord or a removable TRUE1 IN/OUT dock](mechanical/board-fit.html#ac). Choose one feed. Local off may leave OUT live. Keep the fit prototype unpowered. [Isolation and power study](docs/research/POWER.md#local-power-and-service). |
 
 [![Front panel with twelve FLEX sockets and fixed MAIN L and MAIN R](mechanical/front-view.png)](docs/architecture/visuals/02-front.svg)
 

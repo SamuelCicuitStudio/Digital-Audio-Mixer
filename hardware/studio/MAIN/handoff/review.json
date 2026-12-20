@@ -2,42 +2,33 @@
   "status": "review",
   "root": "BETTY-MAIN.kicad_sch",
   "project": "BETTY-MAIN.kicad_pro",
-  "components": 1168,
-  "terminals": 5227,
+  "components": 1520,
+  "terminals": 6490,
   "nativeConnectivity": "pass",
   "structure": {
     "status": "review",
     "overview": {
       "file": "BETTY-MAIN.kicad_sch",
       "depth": 0,
-      "pins": 206,
-      "visiblePins": 206,
+      "pins": 224,
+      "visiblePins": 224,
       "noConnects": 0,
       "illustratedPins": 0,
       "linkedCards": 6,
       "children": 6,
       "busSegments": 3,
-      "wireSegments": 206
+      "wireSegments": 224
     },
     "issues": {
       "label_only_net": 25,
-      "flat_catalog": 2
+      "split_signal_path": 12
     }
   },
   "buildWarnings": [
     {
-      "file": "Map_Audio_L.kicad_sch",
-      "code": "flat_catalog",
-      "severity": "review",
-      "children": 21,
-      "sheet": "Map_Audio_L"
-    },
-    {
-      "file": "Map_Audio_R.kicad_sch",
-      "code": "flat_catalog",
-      "severity": "review",
-      "children": 23,
-      "sheet": "Map_Audio_R"
+      "code": "no_clear_facing_route",
+      "sheet": "Flex01",
+      "net": "AFE_DISABLE"
     },
     {
       "code": "no_clear_facing_route",
@@ -93,12 +84,12 @@
       ],
       "locations": [
         [
-          226.06,
-          96.52
+          530.86,
+          107.95
         ],
         [
-          59.69,
-          218.44
+          335.28,
+          215.9
         ]
       ],
       "sheet": "Flex01"
@@ -113,15 +104,90 @@
       ],
       "locations": [
         [
-          226.06,
-          106.68
+          530.86,
+          118.11
         ],
         [
-          59.69,
-          223.52
+          335.28,
+          220.98
         ]
       ],
       "sheet": "Flex01"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Aux01",
+      "net": "F01_DRIVE_N"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Aux01",
+      "net": "F01_DRIVE_P"
+    },
+    {
+      "code": "detached_support",
+      "net": "F01_DRIVE_P",
+      "pins": [
+        "R385.1",
+        "R390.1"
+      ],
+      "wireGroups": [
+        [
+          "R385.1"
+        ],
+        [
+          "R390.1"
+        ]
+      ],
+      "anchorPins": {
+        "U312.1": "PA",
+        "U312.5": "PB"
+      },
+      "components": [
+        "R385",
+        "R386",
+        "R390",
+        "R391"
+      ],
+      "sheet": "Aux01",
+      "block": "U310"
+    },
+    {
+      "code": "split_signal_path",
+      "net": "F01_HP_N",
+      "scope": "label",
+      "wireGroups": [
+        [
+          "U310.12"
+        ],
+        [
+          "U311.7"
+        ],
+        [
+          "Q1.1",
+          "R382.1"
+        ]
+      ],
+      "locations": [
+        [
+          372.11,
+          114.3
+        ],
+        [
+          373.38,
+          114.3
+        ],
+        [
+          453.39,
+          187.96
+        ]
+      ],
+      "sheet": "Aux01"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex02",
+      "net": "AFE_DISABLE"
     },
     {
       "code": "no_clear_facing_route",
@@ -177,12 +243,12 @@
       ],
       "locations": [
         [
-          226.06,
-          96.52
+          530.86,
+          107.95
         ],
         [
-          59.69,
-          218.44
+          335.28,
+          215.9
         ]
       ],
       "sheet": "Flex02"
@@ -197,15 +263,90 @@
       ],
       "locations": [
         [
-          226.06,
-          106.68
+          530.86,
+          118.11
         ],
         [
-          59.69,
-          223.52
+          335.28,
+          220.98
         ]
       ],
       "sheet": "Flex02"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Aux02",
+      "net": "F02_DRIVE_N"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Aux02",
+      "net": "F02_DRIVE_P"
+    },
+    {
+      "code": "detached_support",
+      "net": "F02_DRIVE_P",
+      "pins": [
+        "R400.1",
+        "R405.1"
+      ],
+      "wireGroups": [
+        [
+          "R400.1"
+        ],
+        [
+          "R405.1"
+        ]
+      ],
+      "anchorPins": {
+        "U322.1": "PA",
+        "U322.5": "PB"
+      },
+      "components": [
+        "R400",
+        "R401",
+        "R405",
+        "R406"
+      ],
+      "sheet": "Aux02",
+      "block": "U320"
+    },
+    {
+      "code": "split_signal_path",
+      "net": "F02_HP_N",
+      "scope": "label",
+      "wireGroups": [
+        [
+          "U320.12"
+        ],
+        [
+          "U321.7"
+        ],
+        [
+          "Q2.1",
+          "R397.1"
+        ]
+      ],
+      "locations": [
+        [
+          372.11,
+          114.3
+        ],
+        [
+          373.38,
+          114.3
+        ],
+        [
+          453.39,
+          187.96
+        ]
+      ],
+      "sheet": "Aux02"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex03",
+      "net": "AFE_DISABLE"
     },
     {
       "code": "no_clear_facing_route",
@@ -261,12 +402,12 @@
       ],
       "locations": [
         [
-          226.06,
-          96.52
+          530.86,
+          107.95
         ],
         [
-          59.69,
-          218.44
+          335.28,
+          215.9
         ]
       ],
       "sheet": "Flex03"
@@ -281,15 +422,90 @@
       ],
       "locations": [
         [
-          226.06,
-          106.68
+          530.86,
+          118.11
         ],
         [
-          59.69,
-          223.52
+          335.28,
+          220.98
         ]
       ],
       "sheet": "Flex03"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Aux03",
+      "net": "F03_DRIVE_N"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Aux03",
+      "net": "F03_DRIVE_P"
+    },
+    {
+      "code": "detached_support",
+      "net": "F03_DRIVE_P",
+      "pins": [
+        "R415.1",
+        "R420.1"
+      ],
+      "wireGroups": [
+        [
+          "R415.1"
+        ],
+        [
+          "R420.1"
+        ]
+      ],
+      "anchorPins": {
+        "U332.1": "PA",
+        "U332.5": "PB"
+      },
+      "components": [
+        "R415",
+        "R416",
+        "R420",
+        "R421"
+      ],
+      "sheet": "Aux03",
+      "block": "U330"
+    },
+    {
+      "code": "split_signal_path",
+      "net": "F03_HP_N",
+      "scope": "label",
+      "wireGroups": [
+        [
+          "U330.12"
+        ],
+        [
+          "U331.7"
+        ],
+        [
+          "Q3.1",
+          "R412.1"
+        ]
+      ],
+      "locations": [
+        [
+          372.11,
+          114.3
+        ],
+        [
+          373.38,
+          114.3
+        ],
+        [
+          453.39,
+          187.96
+        ]
+      ],
+      "sheet": "Aux03"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex04",
+      "net": "AFE_DISABLE"
     },
     {
       "code": "no_clear_facing_route",
@@ -345,12 +561,12 @@
       ],
       "locations": [
         [
-          226.06,
-          96.52
+          530.86,
+          107.95
         ],
         [
-          59.69,
-          218.44
+          335.28,
+          215.9
         ]
       ],
       "sheet": "Flex04"
@@ -365,15 +581,90 @@
       ],
       "locations": [
         [
-          226.06,
-          106.68
+          530.86,
+          118.11
         ],
         [
-          59.69,
-          223.52
+          335.28,
+          220.98
         ]
       ],
       "sheet": "Flex04"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Aux04",
+      "net": "F04_DRIVE_N"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Aux04",
+      "net": "F04_DRIVE_P"
+    },
+    {
+      "code": "detached_support",
+      "net": "F04_DRIVE_P",
+      "pins": [
+        "R430.1",
+        "R435.1"
+      ],
+      "wireGroups": [
+        [
+          "R430.1"
+        ],
+        [
+          "R435.1"
+        ]
+      ],
+      "anchorPins": {
+        "U342.1": "PA",
+        "U342.5": "PB"
+      },
+      "components": [
+        "R430",
+        "R431",
+        "R435",
+        "R436"
+      ],
+      "sheet": "Aux04",
+      "block": "U340"
+    },
+    {
+      "code": "split_signal_path",
+      "net": "F04_HP_N",
+      "scope": "label",
+      "wireGroups": [
+        [
+          "U340.12"
+        ],
+        [
+          "U341.7"
+        ],
+        [
+          "Q4.1",
+          "R427.1"
+        ]
+      ],
+      "locations": [
+        [
+          372.11,
+          114.3
+        ],
+        [
+          373.38,
+          114.3
+        ],
+        [
+          453.39,
+          187.96
+        ]
+      ],
+      "sheet": "Aux04"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex05",
+      "net": "AFE_DISABLE"
     },
     {
       "code": "no_clear_facing_route",
@@ -429,12 +720,12 @@
       ],
       "locations": [
         [
-          226.06,
-          96.52
+          530.86,
+          107.95
         ],
         [
-          59.69,
-          218.44
+          335.28,
+          215.9
         ]
       ],
       "sheet": "Flex05"
@@ -449,15 +740,90 @@
       ],
       "locations": [
         [
-          226.06,
-          106.68
+          530.86,
+          118.11
         ],
         [
-          59.69,
-          223.52
+          335.28,
+          220.98
         ]
       ],
       "sheet": "Flex05"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Aux05",
+      "net": "F05_DRIVE_N"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Aux05",
+      "net": "F05_DRIVE_P"
+    },
+    {
+      "code": "detached_support",
+      "net": "F05_DRIVE_P",
+      "pins": [
+        "R445.1",
+        "R450.1"
+      ],
+      "wireGroups": [
+        [
+          "R445.1"
+        ],
+        [
+          "R450.1"
+        ]
+      ],
+      "anchorPins": {
+        "U352.1": "PA",
+        "U352.5": "PB"
+      },
+      "components": [
+        "R445",
+        "R446",
+        "R450",
+        "R451"
+      ],
+      "sheet": "Aux05",
+      "block": "U350"
+    },
+    {
+      "code": "split_signal_path",
+      "net": "F05_HP_N",
+      "scope": "label",
+      "wireGroups": [
+        [
+          "U350.12"
+        ],
+        [
+          "U351.7"
+        ],
+        [
+          "Q5.1",
+          "R442.1"
+        ]
+      ],
+      "locations": [
+        [
+          372.11,
+          114.3
+        ],
+        [
+          373.38,
+          114.3
+        ],
+        [
+          453.39,
+          187.96
+        ]
+      ],
+      "sheet": "Aux05"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex06",
+      "net": "AFE_DISABLE"
     },
     {
       "code": "no_clear_facing_route",
@@ -513,12 +879,12 @@
       ],
       "locations": [
         [
-          226.06,
-          96.52
+          530.86,
+          107.95
         ],
         [
-          59.69,
-          218.44
+          335.28,
+          215.9
         ]
       ],
       "sheet": "Flex06"
@@ -533,15 +899,120 @@
       ],
       "locations": [
         [
-          226.06,
-          106.68
+          530.86,
+          118.11
         ],
         [
-          59.69,
-          223.52
+          335.28,
+          220.98
         ]
       ],
       "sheet": "Flex06"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Aux06",
+      "net": "F06_DRIVE_N"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Aux06",
+      "net": "F06_DRIVE_P"
+    },
+    {
+      "code": "detached_support",
+      "net": "F06_DRIVE_P",
+      "pins": [
+        "R460.1",
+        "R465.1"
+      ],
+      "wireGroups": [
+        [
+          "R460.1"
+        ],
+        [
+          "R465.1"
+        ]
+      ],
+      "anchorPins": {
+        "U362.1": "PA",
+        "U362.5": "PB"
+      },
+      "components": [
+        "R460",
+        "R461",
+        "R465",
+        "R466"
+      ],
+      "sheet": "Aux06",
+      "block": "U360"
+    },
+    {
+      "code": "split_signal_path",
+      "net": "F06_HP_N",
+      "scope": "label",
+      "wireGroups": [
+        [
+          "U360.12"
+        ],
+        [
+          "U361.7"
+        ],
+        [
+          "Q6.1",
+          "R457.1"
+        ]
+      ],
+      "locations": [
+        [
+          372.11,
+          114.3
+        ],
+        [
+          373.38,
+          114.3
+        ],
+        [
+          453.39,
+          187.96
+        ]
+      ],
+      "sheet": "Aux06"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Codec0",
+      "net": "ADC_BCLK"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Codec0",
+      "net": "ADC_FS"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Codec0",
+      "net": "CODEC_MISO"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Codec0",
+      "net": "CODEC_MOSI"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Codec0",
+      "net": "CODEC_RST_N"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Codec0",
+      "net": "CODEC_SCK"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Codec0",
+      "net": "MCLK"
     },
     {
       "code": "remote_bypass",
@@ -553,7 +1024,7 @@
       "explicit": true,
       "wireMm": 39.37,
       "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Capture0"
+      "sheet": "Codec0"
     },
     {
       "code": "remote_bypass",
@@ -565,7 +1036,7 @@
       "explicit": true,
       "wireMm": 55.88,
       "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Capture0"
+      "sheet": "Codec0"
     },
     {
       "code": "remote_bypass",
@@ -577,7 +1048,7 @@
       "explicit": true,
       "wireMm": 68.58,
       "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Capture0"
+      "sheet": "Codec0"
     },
     {
       "code": "remote_bypass",
@@ -589,7 +1060,7 @@
       "explicit": true,
       "wireMm": 64.77,
       "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Playback0"
+      "sheet": "Codec0"
     },
     {
       "code": "remote_bypass",
@@ -601,7 +1072,7 @@
       "explicit": true,
       "wireMm": 76.2,
       "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Playback0"
+      "sheet": "Codec0"
     },
     {
       "code": "remote_bypass",
@@ -613,7 +1084,7 @@
       "explicit": true,
       "wireMm": 49.53,
       "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Playback0"
+      "sheet": "Codec0"
     },
     {
       "code": "remote_bypass",
@@ -625,7 +1096,12 @@
       "explicit": true,
       "wireMm": 87.63,
       "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Playback0"
+      "sheet": "Codec0"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex07",
+      "net": "AFE_DISABLE"
     },
     {
       "code": "no_clear_facing_route",
@@ -681,12 +1157,12 @@
       ],
       "locations": [
         [
-          226.06,
-          96.52
+          530.86,
+          107.95
         ],
         [
-          60.96,
-          218.44
+          336.55,
+          215.9
         ]
       ],
       "sheet": "Flex07"
@@ -701,15 +1177,90 @@
       ],
       "locations": [
         [
-          226.06,
-          106.68
+          530.86,
+          118.11
         ],
         [
-          60.96,
-          223.52
+          336.55,
+          220.98
         ]
       ],
       "sheet": "Flex07"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Aux07",
+      "net": "F07_DRIVE_N"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Aux07",
+      "net": "F07_DRIVE_P"
+    },
+    {
+      "code": "detached_support",
+      "net": "F07_DRIVE_P",
+      "pins": [
+        "R475.1",
+        "R480.1"
+      ],
+      "wireGroups": [
+        [
+          "R475.1"
+        ],
+        [
+          "R480.1"
+        ]
+      ],
+      "anchorPins": {
+        "U372.1": "PA",
+        "U372.5": "PB"
+      },
+      "components": [
+        "R475",
+        "R476",
+        "R480",
+        "R481"
+      ],
+      "sheet": "Aux07",
+      "block": "U370"
+    },
+    {
+      "code": "split_signal_path",
+      "net": "F07_HP_N",
+      "scope": "label",
+      "wireGroups": [
+        [
+          "U370.12"
+        ],
+        [
+          "U371.7"
+        ],
+        [
+          "Q7.1",
+          "R472.1"
+        ]
+      ],
+      "locations": [
+        [
+          372.11,
+          114.3
+        ],
+        [
+          373.38,
+          114.3
+        ],
+        [
+          453.39,
+          187.96
+        ]
+      ],
+      "sheet": "Aux07"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex08",
+      "net": "AFE_DISABLE"
     },
     {
       "code": "no_clear_facing_route",
@@ -765,12 +1316,12 @@
       ],
       "locations": [
         [
-          226.06,
-          96.52
+          530.86,
+          107.95
         ],
         [
-          60.96,
-          218.44
+          336.55,
+          215.9
         ]
       ],
       "sheet": "Flex08"
@@ -785,15 +1336,90 @@
       ],
       "locations": [
         [
-          226.06,
-          106.68
+          530.86,
+          118.11
         ],
         [
-          60.96,
-          223.52
+          336.55,
+          220.98
         ]
       ],
       "sheet": "Flex08"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Aux08",
+      "net": "F08_DRIVE_N"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Aux08",
+      "net": "F08_DRIVE_P"
+    },
+    {
+      "code": "detached_support",
+      "net": "F08_DRIVE_P",
+      "pins": [
+        "R490.1",
+        "R495.1"
+      ],
+      "wireGroups": [
+        [
+          "R490.1"
+        ],
+        [
+          "R495.1"
+        ]
+      ],
+      "anchorPins": {
+        "U382.1": "PA",
+        "U382.5": "PB"
+      },
+      "components": [
+        "R490",
+        "R491",
+        "R495",
+        "R496"
+      ],
+      "sheet": "Aux08",
+      "block": "U380"
+    },
+    {
+      "code": "split_signal_path",
+      "net": "F08_HP_N",
+      "scope": "label",
+      "wireGroups": [
+        [
+          "U380.12"
+        ],
+        [
+          "U381.7"
+        ],
+        [
+          "Q8.1",
+          "R487.1"
+        ]
+      ],
+      "locations": [
+        [
+          372.11,
+          114.3
+        ],
+        [
+          373.38,
+          114.3
+        ],
+        [
+          453.39,
+          187.96
+        ]
+      ],
+      "sheet": "Aux08"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex09",
+      "net": "AFE_DISABLE"
     },
     {
       "code": "no_clear_facing_route",
@@ -849,12 +1475,12 @@
       ],
       "locations": [
         [
-          226.06,
-          96.52
+          530.86,
+          107.95
         ],
         [
-          60.96,
-          218.44
+          336.55,
+          215.9
         ]
       ],
       "sheet": "Flex09"
@@ -869,15 +1495,90 @@
       ],
       "locations": [
         [
-          226.06,
-          106.68
+          530.86,
+          118.11
         ],
         [
-          60.96,
-          223.52
+          336.55,
+          220.98
         ]
       ],
       "sheet": "Flex09"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Aux09",
+      "net": "F09_DRIVE_N"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Aux09",
+      "net": "F09_DRIVE_P"
+    },
+    {
+      "code": "detached_support",
+      "net": "F09_DRIVE_P",
+      "pins": [
+        "R505.1",
+        "R510.1"
+      ],
+      "wireGroups": [
+        [
+          "R505.1"
+        ],
+        [
+          "R510.1"
+        ]
+      ],
+      "anchorPins": {
+        "U392.1": "PA",
+        "U392.5": "PB"
+      },
+      "components": [
+        "R505",
+        "R506",
+        "R510",
+        "R511"
+      ],
+      "sheet": "Aux09",
+      "block": "U390"
+    },
+    {
+      "code": "split_signal_path",
+      "net": "F09_HP_N",
+      "scope": "label",
+      "wireGroups": [
+        [
+          "U390.12"
+        ],
+        [
+          "U391.7"
+        ],
+        [
+          "Q9.1",
+          "R502.1"
+        ]
+      ],
+      "locations": [
+        [
+          372.11,
+          114.3
+        ],
+        [
+          373.38,
+          114.3
+        ],
+        [
+          453.39,
+          187.96
+        ]
+      ],
+      "sheet": "Aux09"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex10",
+      "net": "AFE_DISABLE"
     },
     {
       "code": "no_clear_facing_route",
@@ -933,12 +1634,12 @@
       ],
       "locations": [
         [
-          226.06,
-          96.52
+          530.86,
+          107.95
         ],
         [
-          60.96,
-          218.44
+          336.55,
+          215.9
         ]
       ],
       "sheet": "Flex10"
@@ -953,15 +1654,90 @@
       ],
       "locations": [
         [
-          226.06,
-          106.68
+          530.86,
+          118.11
         ],
         [
-          60.96,
-          223.52
+          336.55,
+          220.98
         ]
       ],
       "sheet": "Flex10"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Aux10",
+      "net": "F10_DRIVE_N"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Aux10",
+      "net": "F10_DRIVE_P"
+    },
+    {
+      "code": "detached_support",
+      "net": "F10_DRIVE_P",
+      "pins": [
+        "R520.1",
+        "R525.1"
+      ],
+      "wireGroups": [
+        [
+          "R520.1"
+        ],
+        [
+          "R525.1"
+        ]
+      ],
+      "anchorPins": {
+        "U402.1": "PA",
+        "U402.5": "PB"
+      },
+      "components": [
+        "R520",
+        "R521",
+        "R525",
+        "R526"
+      ],
+      "sheet": "Aux10",
+      "block": "U400"
+    },
+    {
+      "code": "split_signal_path",
+      "net": "F10_HP_N",
+      "scope": "label",
+      "wireGroups": [
+        [
+          "U400.12"
+        ],
+        [
+          "U401.7"
+        ],
+        [
+          "Q10.1",
+          "R517.1"
+        ]
+      ],
+      "locations": [
+        [
+          372.11,
+          114.3
+        ],
+        [
+          373.38,
+          114.3
+        ],
+        [
+          453.39,
+          187.96
+        ]
+      ],
+      "sheet": "Aux10"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex11",
+      "net": "AFE_DISABLE"
     },
     {
       "code": "no_clear_facing_route",
@@ -1017,12 +1793,12 @@
       ],
       "locations": [
         [
-          226.06,
-          96.52
+          530.86,
+          107.95
         ],
         [
-          60.96,
-          218.44
+          336.55,
+          215.9
         ]
       ],
       "sheet": "Flex11"
@@ -1037,15 +1813,90 @@
       ],
       "locations": [
         [
-          226.06,
-          106.68
+          530.86,
+          118.11
         ],
         [
-          60.96,
-          223.52
+          336.55,
+          220.98
         ]
       ],
       "sheet": "Flex11"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Aux11",
+      "net": "F11_DRIVE_N"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Aux11",
+      "net": "F11_DRIVE_P"
+    },
+    {
+      "code": "detached_support",
+      "net": "F11_DRIVE_P",
+      "pins": [
+        "R535.1",
+        "R540.1"
+      ],
+      "wireGroups": [
+        [
+          "R535.1"
+        ],
+        [
+          "R540.1"
+        ]
+      ],
+      "anchorPins": {
+        "U412.1": "PA",
+        "U412.5": "PB"
+      },
+      "components": [
+        "R535",
+        "R536",
+        "R540",
+        "R541"
+      ],
+      "sheet": "Aux11",
+      "block": "U410"
+    },
+    {
+      "code": "split_signal_path",
+      "net": "F11_HP_N",
+      "scope": "label",
+      "wireGroups": [
+        [
+          "U410.12"
+        ],
+        [
+          "U411.7"
+        ],
+        [
+          "Q11.1",
+          "R532.1"
+        ]
+      ],
+      "locations": [
+        [
+          372.11,
+          114.3
+        ],
+        [
+          373.38,
+          114.3
+        ],
+        [
+          453.39,
+          187.96
+        ]
+      ],
+      "sheet": "Aux11"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex12",
+      "net": "AFE_DISABLE"
     },
     {
       "code": "no_clear_facing_route",
@@ -1101,12 +1952,12 @@
       ],
       "locations": [
         [
-          226.06,
-          96.52
+          530.86,
+          107.95
         ],
         [
-          60.96,
-          218.44
+          336.55,
+          215.9
         ]
       ],
       "sheet": "Flex12"
@@ -1121,15 +1972,204 @@
       ],
       "locations": [
         [
-          226.06,
-          106.68
+          530.86,
+          118.11
         ],
         [
-          60.96,
-          223.52
+          336.55,
+          220.98
         ]
       ],
       "sheet": "Flex12"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Aux12",
+      "net": "F12_DRIVE_N"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Aux12",
+      "net": "F12_DRIVE_P"
+    },
+    {
+      "code": "detached_support",
+      "net": "F12_DRIVE_P",
+      "pins": [
+        "R550.1",
+        "R555.1"
+      ],
+      "wireGroups": [
+        [
+          "R550.1"
+        ],
+        [
+          "R555.1"
+        ]
+      ],
+      "anchorPins": {
+        "U422.1": "PA",
+        "U422.5": "PB"
+      },
+      "components": [
+        "R550",
+        "R551",
+        "R555",
+        "R556"
+      ],
+      "sheet": "Aux12",
+      "block": "U420"
+    },
+    {
+      "code": "split_signal_path",
+      "net": "F12_HP_N",
+      "scope": "label",
+      "wireGroups": [
+        [
+          "U420.12"
+        ],
+        [
+          "U421.7"
+        ],
+        [
+          "Q12.1",
+          "R547.1"
+        ]
+      ],
+      "locations": [
+        [
+          372.11,
+          114.3
+        ],
+        [
+          373.38,
+          114.3
+        ],
+        [
+          453.39,
+          187.96
+        ]
+      ],
+      "sheet": "Aux12"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Codec1",
+      "net": "ADC_BCLK"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Codec1",
+      "net": "ADC_FS"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Codec1",
+      "net": "CODEC_MISO"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Codec1",
+      "net": "CODEC_MOSI"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Codec1",
+      "net": "CODEC_RST_N"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Codec1",
+      "net": "CODEC_SCK"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Codec1",
+      "net": "MCLK"
+    },
+    {
+      "code": "remote_bypass",
+      "ref": "C446",
+      "pad": "C446.1",
+      "rail": "3V3_A",
+      "return": "GND",
+      "target": "U31.5",
+      "explicit": true,
+      "wireMm": 39.37,
+      "action": "Repack the capacitor beside its supply unit and review the return.",
+      "sheet": "Codec1"
+    },
+    {
+      "code": "remote_bypass",
+      "ref": "C447",
+      "pad": "C447.1",
+      "rail": "3V3_A",
+      "return": "GND",
+      "target": "U31.9",
+      "explicit": true,
+      "wireMm": 55.88,
+      "action": "Repack the capacitor beside its supply unit and review the return.",
+      "sheet": "Codec1"
+    },
+    {
+      "code": "remote_bypass",
+      "ref": "C448",
+      "pad": "C448.1",
+      "rail": "3V3_A",
+      "return": "GND",
+      "target": "U31.9",
+      "explicit": true,
+      "wireMm": 68.58,
+      "action": "Repack the capacitor beside its supply unit and review the return.",
+      "sheet": "Codec1"
+    },
+    {
+      "code": "remote_bypass",
+      "ref": "C454",
+      "pad": "C454.1",
+      "rail": "3V3_A",
+      "return": "GND",
+      "target": "U33.38",
+      "explicit": true,
+      "wireMm": 64.77,
+      "action": "Repack the capacitor beside its supply unit and review the return.",
+      "sheet": "Codec1"
+    },
+    {
+      "code": "remote_bypass",
+      "ref": "C455",
+      "pad": "C455.1",
+      "rail": "3V3_A",
+      "return": "GND",
+      "target": "U33.38",
+      "explicit": true,
+      "wireMm": 76.2,
+      "action": "Repack the capacitor beside its supply unit and review the return.",
+      "sheet": "Codec1"
+    },
+    {
+      "code": "remote_bypass",
+      "ref": "C470",
+      "pad": "C470.1",
+      "rail": "3V3_A",
+      "return": "GND",
+      "target": "U33.2",
+      "explicit": true,
+      "wireMm": 49.53,
+      "action": "Repack the capacitor beside its supply unit and review the return.",
+      "sheet": "Codec1"
+    },
+    {
+      "code": "remote_bypass",
+      "ref": "C471",
+      "pad": "C471.1",
+      "rail": "3V3_A",
+      "return": "GND",
+      "target": "U33.38",
+      "explicit": true,
+      "wireMm": 87.63,
+      "action": "Repack the capacitor beside its supply unit and review the return.",
+      "sheet": "Codec1"
     },
     {
       "code": "no_clear_facing_route",
@@ -1155,90 +2195,6 @@
         ]
       ],
       "sheet": "Headphones_1"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C446",
-      "pad": "C446.1",
-      "rail": "3V3_A",
-      "return": "GND",
-      "target": "U31.5",
-      "explicit": true,
-      "wireMm": 39.37,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Capture1"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C447",
-      "pad": "C447.1",
-      "rail": "3V3_A",
-      "return": "GND",
-      "target": "U31.9",
-      "explicit": true,
-      "wireMm": 55.88,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Capture1"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C448",
-      "pad": "C448.1",
-      "rail": "3V3_A",
-      "return": "GND",
-      "target": "U31.9",
-      "explicit": true,
-      "wireMm": 68.58,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Capture1"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C454",
-      "pad": "C454.1",
-      "rail": "3V3_A",
-      "return": "GND",
-      "target": "U33.38",
-      "explicit": true,
-      "wireMm": 64.77,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Playback1"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C455",
-      "pad": "C455.1",
-      "rail": "3V3_A",
-      "return": "GND",
-      "target": "U33.38",
-      "explicit": true,
-      "wireMm": 76.2,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Playback1"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C470",
-      "pad": "C470.1",
-      "rail": "3V3_A",
-      "return": "GND",
-      "target": "U33.2",
-      "explicit": true,
-      "wireMm": 49.53,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Playback1"
-    },
-    {
-      "code": "remote_bypass",
-      "ref": "C471",
-      "pad": "C471.1",
-      "rail": "3V3_A",
-      "return": "GND",
-      "target": "U33.38",
-      "explicit": true,
-      "wireMm": 87.63,
-      "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Playback1"
     },
     {
       "code": "remote_bypass",
@@ -1457,9 +2413,28 @@
       "sheet": "Control_1"
     },
     {
-      "code": "no_clear_facing_route",
-      "sheet": "Control_4",
-      "net": "RADIO_EN"
+      "code": "remote_bypass",
+      "ref": "C386",
+      "pad": "C386.1",
+      "rail": "3V3",
+      "return": "GND",
+      "target": "U3.3",
+      "explicit": false,
+      "wireMm": 44.45,
+      "action": "Repack the capacitor beside its supply unit and review the return.",
+      "sheet": "Control_4"
+    },
+    {
+      "code": "remote_bypass",
+      "ref": "C694",
+      "pad": "C694.1",
+      "rail": "3V3",
+      "return": "GND",
+      "target": "U88.8",
+      "explicit": false,
+      "wireMm": 41.91,
+      "action": "Repack the capacitor beside its supply unit and review the return.",
+      "sheet": "Updates_Detail"
     },
     {
       "code": "remote_bypass",
@@ -2102,6 +3077,54 @@
     },
     {
       "code": "remote_bypass",
+      "ref": "C686",
+      "pad": "C686.1",
+      "rail": "PD_5V",
+      "return": "GND",
+      "target": "U86.4",
+      "explicit": false,
+      "wireMm": 46.99,
+      "action": "Repack the capacitor beside its supply unit and review the return.",
+      "sheet": "PortPower_Detail"
+    },
+    {
+      "code": "remote_bypass",
+      "ref": "C687",
+      "pad": "C687.1",
+      "rail": "PD_5V",
+      "return": "GND",
+      "target": "U86.4",
+      "explicit": false,
+      "wireMm": 64.77,
+      "action": "Repack the capacitor beside its supply unit and review the return.",
+      "sheet": "PortPower_Detail"
+    },
+    {
+      "code": "remote_bypass",
+      "ref": "C688",
+      "pad": "C688.1",
+      "rail": "PD_5V",
+      "return": "GND",
+      "target": "U86.4",
+      "explicit": false,
+      "wireMm": 82.55,
+      "action": "Repack the capacitor beside its supply unit and review the return.",
+      "sheet": "PortPower_Detail"
+    },
+    {
+      "code": "remote_bypass",
+      "ref": "C690",
+      "pad": "C690.1",
+      "rail": "PD_SINK",
+      "return": "GND",
+      "target": "D14.2",
+      "explicit": false,
+      "wireMm": 74.93,
+      "action": "Repack the capacitor beside its supply unit and review the return.",
+      "sheet": "PortPower_Detail"
+    },
+    {
+      "code": "remote_bypass",
       "ref": "C391",
       "pad": "C391.1",
       "rail": "24V_IN",
@@ -2110,7 +3133,7 @@
       "explicit": false,
       "wireMm": 41.91,
       "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Supplies_Detail"
+      "sheet": "PortPower_Detail"
     },
     {
       "code": "remote_bypass",
@@ -2122,7 +3145,7 @@
       "explicit": false,
       "wireMm": 54.61,
       "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Supplies_Detail"
+      "sheet": "PortPower_Detail"
     },
     {
       "code": "remote_bypass",
@@ -2134,7 +3157,7 @@
       "explicit": false,
       "wireMm": 39.37,
       "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Supplies_Detail"
+      "sheet": "PortPower_Detail"
     },
     {
       "code": "remote_bypass",
@@ -2146,16 +3169,11 @@
       "explicit": false,
       "wireMm": 52.07,
       "action": "Repack the capacitor beside its supply unit and review the return.",
-      "sheet": "Supplies_Detail"
+      "sheet": "PortPower_Detail"
     },
     {
       "code": "no_clear_facing_route",
-      "sheet": "PointOfLoad_1",
-      "net": "PG_5V"
-    },
-    {
-      "code": "no_clear_facing_route",
-      "sheet": "PointOfLoad_2",
+      "sheet": "Rails",
       "net": "PG_5V"
     },
     {
@@ -2243,131 +3261,117 @@
     "U67": [
       "Footprint"
     ],
-    "U243": [
+    "U86": [
       "Footprint"
     ]
   },
   "excludedFromOrder": {},
-  "bomLines": 218,
-  "orderQuantity": 1168,
+  "bomLines": 243,
+  "orderQuantity": 1520,
   "unassigned": [],
   "withoutTerminals": [],
   "sources": {
-    "BETTY-MAIN.kicad_sch": "25129c115c41971a2f0410095ba22ca358cda1008045c5b8720b5ee5ef93ee39",
-    "Map_Audio_L.kicad_sch": "168f8325a2c6dc75b391c3972cdbbf2a923df6dbaa686013aa1e207777e1e468",
-    "Front_L_Cable.kicad_sch": "ddf282cdf96d5df76ec597f5ef21d54371f355a6c1917dab9057327eea413e70",
-    "Flex01.kicad_sch": "58ea6dbfd268a61312dd539bf19c0d353cff6329e947e8d0bbb6b60c1c68563c",
-    "Filter01.kicad_sch": "90efbbf72df6fd1edc50b5a85072602ce7b063c79064ee9650beb3fb8f092ac0",
-    "Flex02.kicad_sch": "9aa231767a8b9c5bcc1d223953c445ff7bad4971d852a23b5f42d6693888e1c0",
-    "Filter02.kicad_sch": "67c590a51cd8f0a13062fcffac6e74794ce96d85c333cd348d7bb01d9d5a9863",
-    "Flex03.kicad_sch": "fb30c922dad23c7844b137259dae1fc0cfed9cf019bca5c024dbbfe1f693ff12",
-    "Filter03.kicad_sch": "c0124c79b9cad43f8bb99af0c3a7b40e935490883303a438337439f727816667",
-    "Flex04.kicad_sch": "db8eb5c31465a876fda7f41fa31bf90e3e503183f4bd5def9e34c6b413e25a65",
-    "Filter04.kicad_sch": "20eef1d1143b928ed173ef44dc2ed5cd1d796ee346db4d73f90369947933a233",
-    "Flex05.kicad_sch": "68e0894b90d85589ba3cbef3c7df23ca32f83de1310a81417b9c86f66067ad90",
-    "Filter05.kicad_sch": "beb6d15cfea1922fe93a75cbef5103c338b9422694005da183a3166a18790a06",
-    "Flex06.kicad_sch": "a51a25cee029859a691c6a55f50c5955cf805bcc3b8eabd7f6b2fee922627d0a",
-    "Filter06.kicad_sch": "42ff889487c662a60076bbda23b833740e0360c10a0bb7948284503d950c3b2e",
-    "Capture0.kicad_sch": "8f65d2abe11585c13efa6101b61b8b39b087ea23ce3d99a2ef88cfbf9adad6db",
-    "Playback0.kicad_sch": "674e94b6a8337407b18fc7186d4a9221d06263cdd0188f0a416ec0713bd73f20",
-    "Feed01.kicad_sch": "dc6d6a23782a43ade3aaeb9ef63a096955d7a8ecf135c0f61a1b87450de48d69",
-    "Feed02.kicad_sch": "2d0cdbccd9bdbe89753d77a4d1bd12008a1f59920cd092037005585b4a7df771",
-    "Feed03.kicad_sch": "aea4aed72df3eebc1104a67137c4c86a9c804bd85a7cae2298cddc8c1607d232",
-    "Feed04.kicad_sch": "93638155882434773ca35ae78d70c49bf85522fe05810066ba4678dadcab0421",
-    "Feed05.kicad_sch": "d4feb3c4f10dd2a73d28b5d1d2e797004db4e0ca5008d6c221fc392af41af485",
-    "Feed06.kicad_sch": "0908d4ec3e0fdd9ec75c1425423915d974068fc774825b6e344d60df2c185934",
-    "Map_Audio_R.kicad_sch": "f7beabe0c6e2ad34f8d15224e6e2f805155e13fd26589a722f76d544aa34c63f",
-    "Front_R_Cable.kicad_sch": "8ade683da7c5adc0da58b555bb7fcb60f2f25813632385ada15a25212b7d558e",
-    "Flex07.kicad_sch": "afd86224b1383b11120c28f1418d7c08ac77ca8567abcbdbe9809f27f15159c8",
-    "Filter07.kicad_sch": "8a645d62a26e5e2862c3b0228faf95ad2fa1ee9075fdfe52de933a66e8198f3b",
-    "Flex08.kicad_sch": "53d29137b134973b56ba2c79fc7cdf399c33142b054b8c1d5d655fad81cff41c",
-    "Filter08.kicad_sch": "49afb6acb08e099dfd50cc57003443a33766b6067facae876adb2ffa6717869c",
-    "Flex09.kicad_sch": "a5b317d1ab61124b4972341e677c4256fc7583409c4c8b7b75ff1d2f4b91bd9b",
-    "Filter09.kicad_sch": "6903f37dc810da2fa6b4e5d6b090debfdc985d5f47c3959fb95db67dce8874e4",
-    "Flex10.kicad_sch": "b2f96fee28337ea82c55f44d02c9dc41a921aee94d0b87460715c56b6f5d4257",
-    "Filter10.kicad_sch": "e5cc4c1b37ccee2a35dbe7fada8ec467b6e6bc233d6fe854a392265283df1299",
-    "Flex11.kicad_sch": "ee4f1f69de2d7d0f64a79a6e0ee2cc88f5c43c925d881b1102c122b6f2de9fb8",
-    "Filter11.kicad_sch": "ffe548f3196c658fc1a4e6b95e5fd79e9bb2df2165e4c65fb5eef3b350d3cb7d",
-    "Flex12.kicad_sch": "eb28d861fa83e145ed46c86d10a144e8258cbb1f7713b86c764abb7111f60644",
-    "Filter12.kicad_sch": "474fc8a7ed9b96eecff4dd457ad6ba281ee0913e6b2e8be461c80a960513b288",
-    "Headphones_1.kicad_sch": "32206b23ed97f4476de003ced8f109514ec05b422061b117c7a32d4d774b0297",
-    "Headphones_2.kicad_sch": "f7134e9fbd570f1bfe52acc51001206e071ae6dd71c96464f20b643f780a6eff",
-    "Capture1.kicad_sch": "01317a2af179639aeaa69056d09931c60e7a92659550ebd7affae8131dc7e238",
-    "Playback1.kicad_sch": "eba7bcba4f1cc8ca1bc464df66781c00e46e0d6a72ef7258d8201a1ea37f3445",
-    "Feed07.kicad_sch": "96caa786ca3590d66f90a60419b15f80fcb15129830f8ce2f439daa0d38a39ae",
-    "Feed08.kicad_sch": "f18f810f2c731bf8ac8dceaf51c28383c35e93d8277a4e116487e9fca45a415e",
-    "Feed09.kicad_sch": "0aa2762c86e29b88d1c7288907665eb64d1c62b20bc241b176401e3ee3cfc11b",
-    "Feed10.kicad_sch": "bea69ef0471db4252403c4727f691afec629a8473ff75d9beae420526dc4adf9",
-    "Feed11.kicad_sch": "a606638d62a7e44f84e9ffd1a9756c5d777a12c4771d7c72f0a5d40aadefb1ae",
-    "Feed12.kicad_sch": "0b626b4251fa14abfa7ba1b1b391fcd7eb7d8b8f6fb640de8fb2b700542778b5",
-    "Map_Supervisor.kicad_sch": "411c5bf31fbd04d7e4770b785d5f766cce7ea4e42d9c8abb512d5015a9b47cd3",
-    "Control_1.kicad_sch": "d306cc92bd158bf6061d8224679a0156852951fd27437e9e664166368beeb7ba",
-    "Control_2.kicad_sch": "5c0ced0104d57b17c44fec9d5561ae5b0b5ca64d08f8940e499ee94d67122742",
-    "Control_3.kicad_sch": "6f9759bd799b6add1f6f116a692e10ffb84c12aa987a2ae2aae67bdea374bfe5",
-    "Control_4.kicad_sch": "6141f96533c0470e2db95e683eeee4ed8aaa61222e43886b8a29a0da6e003527",
-    "Translation_1.kicad_sch": "b70f7a9eefab63d8351378aad8fd11efa74fa7f389f96feddbd54453e35da29d",
-    "Translation_2.kicad_sch": "c3c1eb1bc3c1d911bdbb32920678190cc3b677bbbac76a68e734107e7d1d9a77",
-    "Map_Fabric_IO.kicad_sch": "7034561411c6e36b376627d3f29b483f1b33156a4df67310a6b6e912699e0f63",
-    "Network_Detail.kicad_sch": "d42768ce2253b6e5aaa61eb5e776529317a4ad93ecbc585bf3d067a2375e2138",
-    "Link_A_Detail.kicad_sch": "e31584a82605c0e35fc4ed7addd84b7ce9a6b6043c8b731ece484c333cbff420",
-    "Link_B_Detail.kicad_sch": "10bf4e02d9f4970c8686a9bef07730ceb1490c09cf3944026383e671bc3fbbb9",
-    "Fabric_Detail.kicad_sch": "5f0721b4fc7c9e397cbb88bf688eb1f39c762d0881ed93d8fef0c9ae9b53ae0d",
-    "Boot_Detail.kicad_sch": "994629ca3a22ea38c04b9f86569efbdb41d4d015b6558ae9148f4c1f09d4453b",
-    "Map_DC_Rails.kicad_sch": "6020ddc0d2418d53f36ebc241293f270b9e5ef71b633693221c870e5c45c2e8b",
-    "Supplies_Detail.kicad_sch": "b9d53b14b8525227f21b2a09504e3c1a82899fd433fa530ab792a54092232587",
-    "PointOfLoad_1.kicad_sch": "f2671064ab934affdc7b523fdaf7d97b86aa2cfe2fff1e5964730bcde9134d56",
-    "PointOfLoad_2.kicad_sch": "f0bf9c01d1b5a02c1d7a8774535ed1fce3a19b01d61d0c707578c4ce1052437b",
-    "Phantom.kicad_sch": "6502413e263aea52655103ea15c494701175215ed2b2c9e601f462ddc870697c",
-    "Map_Clock_Inhibit.kicad_sch": "112fd686c0f237de50ba25d3bed6e09b01c21e431de337d5ae5fc3cf6c8189db",
-    "Inhibit_1.kicad_sch": "d2670fa9ec8938f6b1c5a6ccc17e57d1abc7f7fed3c8962bfd5707f0d474416b",
-    "Inhibit_2.kicad_sch": "b9449b73dee08a977272fcb2b2fb995ea3f3e797d0e15291793c9b52eaa1e1a2",
-    "Timing_1.kicad_sch": "40088d0a144496d5d7a8e985747a8795bae8bb12422bce32010fff747398e6c8",
-    "Timing_2.kicad_sch": "c5009eaab9950849ee9307d5b549a1e8fe0f7a0c9d6274d806ddf98c1e22c241",
-    "Bias_Detail.kicad_sch": "70da505d183fc3c11b47e735129942d15037aad8ce08da895575ef4b619f0081",
-    "BETTY-MAIN.kicad_pro": "21696463723219d238d0ccdcd9128ae61354b71b98f5aea097a1767a651f7670",
-    "report.json": "d25b24b996a335f5158bd239881cab82ce0f0ce75b8478d1e68a9a484aa32d48",
-    "netlist.xml": "661ba1aaa7ddacdb32e564f13bb3ac18c93d049ca90e6550346e231ae86b79c5",
+    "BETTY-MAIN.kicad_sch": "7e82eb4ff66219fc126177f63e927d8cab7c064a6bc37ac25b283a0ceba021d5",
+    "Map_Audio_L.kicad_sch": "04f561a94b2a520fdf1b59bcd8bb01b3589eedafc55a98858818d9351b357f92",
+    "Front_L_Cable.kicad_sch": "f7a684c1decc4f09551990d1d9c79ee9f61b4535a513394c33420da19807a0ef",
+    "Flex01.kicad_sch": "210d3a003a73d0abe47d8c690a9562df930d2ff498fd287a0c6a940e087bc2a1",
+    "Aux01.kicad_sch": "1aebd878bf814b08424a94e0dee6e7c8dac423e9bb845526d34a32b56d9f70e7",
+    "Flex02.kicad_sch": "f1cad771f1b349a4923841f13e171d0624f2502064403af76293dcd58887025a",
+    "Aux02.kicad_sch": "569d1154191a5af8557e76351602e547bae8e9cfba970bd18e6c1c6f0918c345",
+    "Flex03.kicad_sch": "4eeb072aa89a775da3cfe4b5588cfbbd143da286d75950b8b5e9907f9b0e6cb2",
+    "Aux03.kicad_sch": "ddd79920307107718f89e9877687d2dd65acc8cdf6239ef7b1fcd582f580b98c",
+    "Flex04.kicad_sch": "0f244618b6ee0de321c010be73a1e6c96ee13cedff9a3f579384f195a9d818be",
+    "Aux04.kicad_sch": "1959361a66bd024459162282fb796c23777c495d95dda66e40f711779f459bd3",
+    "Flex05.kicad_sch": "8ae2ceda0dcaa3a68889e66a8bd4e61290a27c3d9ae3dae8eb3f9ce34ab77886",
+    "Aux05.kicad_sch": "b9339b677930b8de81cb142fd414ddfef95763035019baf45bffe8fdff255dc0",
+    "Flex06.kicad_sch": "51119addecc94b932b575bf99d1b328180b1caa0760a4e9f908903955fce1d9d",
+    "Aux06.kicad_sch": "f7e8d7a6a4631373ad0f473fd3c8f42e64fbb695480ce8cf94b70908ac680d16",
+    "Codec0.kicad_sch": "e22b668e9d032d1e65e954c58b8ae33c342f68d86ad46c4b7002bf1f6afcb453",
+    "Map_Audio_R.kicad_sch": "73c88cf08d80fc86a60d693acb4a238c5bd5fde3a9e16255d487cec11b4f5bcf",
+    "Front_R_Cable.kicad_sch": "1258cc3f9d4957f09095a3688e494b8eea5202ccfb6d009107a1d27aeea5f7e3",
+    "Flex07.kicad_sch": "04ea69c8548af648798656e9da091af3a024e5efe260e866b26b3f1eaeed4975",
+    "Aux07.kicad_sch": "d5046bd0c20883f65c6eb27b9e92d0a1b01444232b18b9415e4956008b030646",
+    "Flex08.kicad_sch": "3ac3a4b7c58f955505dc89956052051e2a688c604084c06a74df8ea0b9d8d820",
+    "Aux08.kicad_sch": "66b0a7bfeca7d177636a555265f6410cbe242e9c7dd6033aa62346cc114fc382",
+    "Flex09.kicad_sch": "eadadaf1dc4ac4831298e6b16036e4c7fbd2dd857b4f0d6e06e5ca3bf5c52435",
+    "Aux09.kicad_sch": "2490b767b4ddde3e1e716c57bfffd3bc3e17d740b79fcb67befd0e8eee51407d",
+    "Flex10.kicad_sch": "6427ac9e5dcad628dd5f8e6bed92fca67c7df528cfdc3bbcda0ee43340859bfa",
+    "Aux10.kicad_sch": "e1a1b998115a500e89e4de771cda2e6021cc0e8cd156b9a4a8f9cab169828982",
+    "Flex11.kicad_sch": "db73b9fa124478c90676318ee0b761d95e0cd8c386985dcc23c74c5e6212020c",
+    "Aux11.kicad_sch": "a4439b9dc6e7a8e7a7b9d12f9da738c25397dc7ce89953447b97c631cfb661cb",
+    "Flex12.kicad_sch": "7d073eb0defd40cbcb67094aaac85a4b3721dfa18def97b4cbd567edd33cbc79",
+    "Aux12.kicad_sch": "15a189a909416662ec1a3f9db74bc43920370d0337191afef2ce8f87041325af",
+    "Codec1.kicad_sch": "ea68188009fe78af36783ae66e3549dea8e4058342cfab12d1be1afd585d8069",
+    "Headphones_1.kicad_sch": "cdae8fb62a82f06ce01e76e32f087ae00594653d14d53086dbe11d45bd9300ce",
+    "Headphones_2.kicad_sch": "e6df8691a180e395103c5d782c073bb7d4f649ec99d249276d700789edfd145b",
+    "Map_Supervisor.kicad_sch": "c241d2f1aeb2387ce9600c85e1d7856e2b4dcaeb5a5b331c5e2e061a46d6a030",
+    "Control_1.kicad_sch": "b469213a5afadc94171db253cb7f5546a34bb6c58bef4cba76dda3acd4e2df0d",
+    "Control_2.kicad_sch": "91dd001d80718f02358936c797bf98c924ba12eb0d66c28db8500f2f5ea3b195",
+    "Control_3.kicad_sch": "1e69e25f1906988e9161dcb8f883b409dd81eada224d3ca3e0593f2cb37b2d28",
+    "Control_4.kicad_sch": "3c2be607cb701f83138eae3d62d4f6532c5577fcfaa77e612f42a7de1440fbb7",
+    "Translation_1.kicad_sch": "914a2e86b5a47412fb2e27ba3912f9e6431cfd78c3721b2c0dde47994d5c883b",
+    "Translation_2.kicad_sch": "e87fdc692f899a6de2c70e3c9cca2680bad31a51acb011c1cf56fe990569c83b",
+    "Updates_Detail.kicad_sch": "2a31a2e0e6e5065f55f6d73a0e434dc4dc7127285e0667d76b366b891ae4cfb4",
+    "Map_Fabric_IO.kicad_sch": "31e5655a8cad5a0da416dce3667c3dc14b6a695a9b864f979a1ed8eb21ebcc62",
+    "Network_Detail.kicad_sch": "82bb0770a646b09f96e700fc7875d183c5f3be1d5816937821441d9b48009a78",
+    "Link_A_Detail.kicad_sch": "6d3e57e20ffe0eb3aaf70e94f8513d4d199210b9003e7ffd943e8be6d9b98e61",
+    "Link_B_Detail.kicad_sch": "42de1bb084293e88c440623b40909268c5d0aaf5884e80d2fc16b5c740360821",
+    "Fabric_Detail.kicad_sch": "3817f2ad6a5cf5a9431d24e83488a1199104f8821c7d1c4ddab5e874bfd60b3d",
+    "Boot_Detail.kicad_sch": "1235a908207e7972f035991d6266a29ea91826816d3460c8762e6e2e7f2f7e22",
+    "Map_DC_Rails.kicad_sch": "70672ea6c7a5d48234ffd1947daaf80a99dda33cb32d6f493d0ae97d5de83fe8",
+    "PortPower_Detail.kicad_sch": "a2c86eba50a4ea2ebc240f6b0a6e96f0d1563b5a52dbd502d0783d75d13091ae",
+    "Rails.kicad_sch": "5510fe53643b7b24c4926ca0fbfe626ff76b90f3b63908a82460f95138fa9d56",
+    "Phantom.kicad_sch": "557c185e14d1ac6bb0804d8f7c82b88a1edd2e5f50c6c28d14a7203cf37f160d",
+    "Cooling_Detail.kicad_sch": "5d008c692ccac1e4448c0c1cd66101525a123a6171d70108c80a3b12a907469d",
+    "Map_Clock_Inhibit.kicad_sch": "8d725c5ae16b3ffa22b3b4879e249da611e5cda32ac4703251c7266bee2022d2",
+    "Inhibit_1.kicad_sch": "9fa8b591ba5a7f596a0d21146768f8b14764c7315b07468d7b23693c4f6e5ed8",
+    "Inhibit_2.kicad_sch": "4a00e79dc3f832a2d82c37a0490c629a1eee1fa67b3fe779ad547c0e66e5caf5",
+    "Timing_1.kicad_sch": "2f4f6fcab77adc1a5a58e65e4318f906fba08e03903fd1d51993987e263f5764",
+    "Timing_2.kicad_sch": "0748475bc874dd9397cb8fb895d43ff8925e52d2ecfc0918b8d4674007e51b75",
+    "Bias_Detail.kicad_sch": "b7d10d87f12857f58f9dcf5471a74dbb8286b04062df7f2af4d24a73e4e85ba1",
+    "BETTY-MAIN.kicad_pro": "1ffe307df6a92605c269c661ac531fcff77897d8812e1d9f6bbcc219461e122f",
+    "report.json": "2ca2ba609d77c1a1d99278223b54a2f753bdee6f7388c4a7df9ad56bbaf3dbda",
+    "netlist.xml": "febd346ebe9b1dba3e78b599a4c142a2067a458f0e88cb2627710d33eb978d7b",
     "fp-lib-table": "96cf1d000f49609c26ba3880817da254ad381b6aad9ab15d30bb6dfcb34431fe",
-    "sym-lib-table": "ea7c1896287237a53a674970d079523365bbccf3fdf01c2e142b5c67946ec2c3",
+    "sym-lib-table": "c79a20dd43f320d8b179e7ff28c0b65694962de47e5a61f5cc3588d377ca0f04",
     "libraries/01-DroneLink_Discrete.kicad_sym": "e050c4c8c19c7c3e499bc75e4ed5c99c6422a53b8a3a4c7720746d901d4f84a9",
-    "libraries/02-PSU_Compiler.kicad_sym": "fe645eab5f13073b09adf62ba6c7ab844212168edc0b2b3006c46a953371514d",
+    "libraries/02-PSU_Compiler.kicad_sym": "3ca992c8d8e2d9b8778612be0cbdd205571ad5cb8e9c0417e2102c3677b6d212",
     "libraries/03-Package_BGA.kicad_sym": "f19636c74d57b41a5a4eecedcd6fad4931324d520b76da202c7f7800b9c5a707",
     "libraries/04-SCStudio_Passive.kicad_sym": "0be98346922a6fbba8f6a2bb14103f74d4f0a8109e238d2644fb56660cc94366",
     "libraries/05-SCStudio_Power.kicad_sym": "d95fb973887813fee1c068af96ff260cc1f0528d950f1d9b02bc437d88ca6b49",
-    "libraries/06-Studio.kicad_sym": "dd6af3ecc17a79183a0db4c468e815b729ad9d056a7fdf446cd7df24217b78ad",
-    "libraries/07-StudioPower.kicad_sym": "97f94e04ba6bd909b58e7570b263168e74a5b0e0e6f5589f37dc65919175ace7",
-    "libraries/08-Studio_Analog.kicad_sym": "b491d6edd2f4d0f84e5601633a9a66303903a66f6e711690655cc77c06e981ff",
-    "libraries/09-Studio_BETTY.kicad_sym": "b22f7d4ec061c391336d4caa2e274086e0166d946023fa5f13d3772c6b9048ac",
-    "libraries/10-Studio_Clock.kicad_sym": "26b9209d21c7967e8035a1eaae366f5e7af495759c75c24f857526608a06feb9",
-    "libraries/11-Studio_Connector.kicad_sym": "b280dfa8417e30745500ebcb5af43b77d540604b523946feb42cdbed258e2953",
-    "libraries/12-Studio_FPGA.kicad_sym": "903a1952bf390e08686daf469662204d4a80ec606a5da581c2baaf1ec0884280",
-    "libraries/13-Studio_Logic.kicad_sym": "faa2e1d373ae833b6e022ccf70156ad19a493bc46c994e4ca92f63dc0669e3b5",
-    "libraries/14-Studio_PHY.kicad_sym": "75ef52be1e46c271d827546e0f67786320e9c9cbdbe57ce9224322135b3335e0",
-    "designerNotes": "f9b3db0cb315c6829b9ff43d28506c01559637fd021f215892d6c1e461c6bf76"
+    "libraries/06-Studio.kicad_sym": "255f392383b0728e1f49bac8ceb05b9536b3c1360d32b2fec217ef115daf218e",
+    "libraries/07-Studio_Analog.kicad_sym": "8e8be934ed10181ae076dd18ed3b7f1e54683cab674e8e8e0326a2288891387a",
+    "libraries/08-Studio_BETTY.kicad_sym": "0f7c7fd530cb7d7f4b7168038383d64cc3429afedb7a7b340259625de83c5699",
+    "libraries/09-Studio_Clock.kicad_sym": "26b9209d21c7967e8035a1eaae366f5e7af495759c75c24f857526608a06feb9",
+    "libraries/10-Studio_Connector.kicad_sym": "be00514c979707666b293a1da812101035ed122a09906708480439335e8fef24",
+    "libraries/11-Studio_FPGA.kicad_sym": "903a1952bf390e08686daf469662204d4a80ec606a5da581c2baaf1ec0884280",
+    "libraries/12-Studio_Logic.kicad_sym": "faa2e1d373ae833b6e022ccf70156ad19a493bc46c994e4ca92f63dc0669e3b5",
+    "libraries/13-Studio_PHY.kicad_sym": "75ef52be1e46c271d827546e0f67786320e9c9cbdbe57ce9224322135b3335e0",
+    "designerNotes": "a629482d4cb5c27481ef00b61e76224654b3a395fa868939c489a9cb242ce523"
   },
   "artifacts": {
-    "BETTY-MAIN.pdf": "a0daed3acef44daede218068489a393da4eb653db51719f45070730bd57175c2",
-    "bom.csv": "1450f173bb397200190a4f78825f0bdc13253486c70552e4e7449e0aede58a58",
-    "erc.json": "5080848f31d66cb7c499c1e8c6de5b73f6d667a423439001f172f01f4404ec3a",
-    "notes.md": "bec996fab89068ae6ee41f15cfae7c9a12f330104a51c2823293593b4f7b4abd",
-    "placement.json": "3ea51d82a6f51bd0ad1187101a191f09dd3c9d2ba7bde3a0f2afbfbdf49288ae",
-    "terminals.csv": "46dee1dc8a4a0c5730c5d155e530c29f2f50c5b533aae99f3ab6e2532221a12a"
+    "BETTY-MAIN.pdf": "7daed5b20098b9a815fc5635d7b0a5dc6cbef61e209e7c1fab7e214c28519878",
+    "bom.csv": "24c36b489ffec87352ade6daa2504aa501ade85813c376ade79318b546f67298",
+    "erc.json": "2c9fa79177e6f4ad5a298d63dcaa5a7aa26ad5f030cd186b3bc3fc234137d0db",
+    "notes.md": "e8bfd0046f45599757194904934b5a297cecc2d3abbae9d5a3c256caa0613ca2",
+    "placement.json": "5b4ab485b9c5afca96dfcb69549035701876ff35e0f140f68c4522302e13bbff",
+    "terminals.csv": "16a4f8a97058d69dec2d2f5710546ad45a13599575cbb1c901e94e4ffe9576ef"
   },
   "publication": {
     "status": "warning",
     "engineeringStatus": "warning",
-    "structure": "review",
+    "structure": "pass",
     "output": "review",
     "pdf": "detail-views.pdf",
     "manifest": "review-manifest.json",
     "report": "publication-report.json",
     "sourcePDF": "../handoff/BETTY-MAIN.pdf",
-    "pages": 421,
-    "views": 375,
-    "components": 1168,
-    "warnings": 95,
-    "links": 3611,
-    "seconds": 82.852
+    "pages": 379,
+    "views": 327,
+    "components": 1520,
+    "warnings": 117,
+    "links": 3703,
+    "seconds": 107.783
   },
   "engineeringReview": "../review/detail-views.pdf"
 }

@@ -166,7 +166,11 @@ def write_dxf():
             p["bottom"] - p["top"],
             "RESERVE",
         )
+    m.add_text("REMOVABLE RACK DOCK   /   NOT REAR METAL", height=3, dxfattribs={"layer":"LABEL"}).set_placement((2*(W+35)+157,87))
+    frame(2*(W+35)+157,38,66,39.1,"LABEL")
     for face, name, x, y, w, h, r in parts_lib.apertures(data):
+        if face == "dock":
+            x += 2*(W+35)
         x += W + 35 if face == "rear" else 0
         if h:
             frame(x - w / 2, y - h / 2, w, h, "TRIAL_CUT", r)
@@ -208,8 +212,10 @@ def write_dxf():
             m.add_circle((x, y), 2.25, dxfattribs={"layer": "HANDLES"})
         frame(x - 10, -167, 20, 2, "HANDLES")
         frame(x - 4, -200, 8, 35, "HANDLES")
-    for x0, x1, d0, d1, *_ in (parts_lib.SUPPLY, parts_lib.ENTRY, parts_lib.TRAY, parts_lib.SELECTOR):
+    for x0, x1, d0, d1, *_ in (parts_lib.SUPPLY, parts_lib.ENTRY, parts_lib.TRAY):
         frame(x0, d0 - 165, x1 - x0, d1 - d0, "POWER")
+    for x, d in parts_lib.PSU_FEET:
+        m.add_circle((x, d-165), 1.6, dxfattribs={"layer":"POWER"})
     frame(6.1, -120, 12.4, 40, "FAN")
     xx = W + 35 + D - parts_lib.FAN_D
     yy = -105 + parts_lib.FAN_Y

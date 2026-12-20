@@ -194,6 +194,9 @@ function act(b) {
     case "scanBoards":
       scanBoards();
       break;
+    case "connectMixer":
+      scanBoards(val);
+      break;
     case "boardProfile":
       fleet.view = val;
       render();
@@ -696,7 +699,7 @@ document.addEventListener("input", (e) => {
   }
 });
 document.addEventListener("keydown", (e) => {
-  if ($("dialog").open) return;
+  if ($("dialog").open || e.target.closest(".radio-console")) return;
   if (e.key === "Escape" && ui.inspect) {
     ui.inspect = false;
     render();

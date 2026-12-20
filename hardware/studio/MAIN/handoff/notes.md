@@ -4,15 +4,13 @@
 
 **PCB**  J101  /  TOP J8.1 to pin 40. No twist.
 
-## F01 contacts  /  Sheet 4
+## AUX / row L controls  /  Sheet 3
+
+U83  /  Write both latches low first. Ports 06, 07, 16 and 17 are spare outputs. Never recall ARM.  /  see AUX control plan
+
+## Source and preamp  /  Sheet 4
 
 U110  /  Select XLR or TRS. Never both.
-
-## F01 direction  /  Sheet 4
-
-U111  /  Receive or drive. Break first.
-
-## F01 gain  /  Sheet 4
 
 **PCB**  C9, C12 at U113 AVN5 pins. Short return to GND.
 
@@ -22,31 +20,41 @@ U111  /  Receive or drive. Break first.
 
 U113  /  Serial gain and switch requests.
 
-## F01 veto  /  Sheet 4
+## Direction and inhibit  /  Sheet 4
+
+U111  /  Receive or drive. Break first.
 
 U112  /  Disable forces switches off.
 
-## F01 ADC filter  /  Sheet 5
+## FLEX 01 / XLR phantom and DC isolation  /  Sheet 4
+
+U116  /  Y3 sinks only for XLR RX with request, TRS and TX low, veto clear.  /  see P48 review
+
+U117  /  Match both feed legs. Mute and verify discharge before changing direction.  /  see P48 review
+
+## Capture and playback  /  Sheet 5
 
 **PCB**  U114  /  Bypass pins 8 and 4 locally.
 
 U114  /  300R feedback senses past 10R.
 
-## F01 DAC driver  /  Sheet 5
-
 **PCB**  U115  /  Bypass pins 8 and 4 locally.
 
 U115  /  1K2 and 620p close each loop.
 
-## F02 contacts  /  Sheet 6
+## AUX / FLEX 01 mono headphones  /  Sheet 5
+
+K1  /  A1 positive. Select muted, wait for contacts and confirm the load before ARM.  /  see AUX control plan
+
+U310  /  Y3 asserts on TRS transmit only. Veto removes TX and T. Check decoder skew before release.  /  see AUX control plan
+
+U311  /  SEL blocks the line switch. ARM enables the driver only with a valid route.  /  see AUX control plan
+
+U312  /  Thermal pad to AVN5. Keep the two outputs separate. Check DC, load, faults and heat.  /  see AUX control plan
+
+## Source and preamp  /  Sheet 6
 
 U120  /  Select XLR or TRS. Never both.
-
-## F02 direction  /  Sheet 6
-
-U121  /  Receive or drive. Break first.
-
-## F02 gain  /  Sheet 6
 
 **PCB**  C36, C39 at U123 AVN5 pins. Short return to GND.
 
@@ -56,31 +64,41 @@ U121  /  Receive or drive. Break first.
 
 U123  /  Serial gain and switch requests.
 
-## F02 veto  /  Sheet 6
+## Direction and inhibit  /  Sheet 6
+
+U121  /  Receive or drive. Break first.
 
 U122  /  Disable forces switches off.
 
-## F02 ADC filter  /  Sheet 7
+## FLEX 02 / XLR phantom and DC isolation  /  Sheet 6
+
+U126  /  Y3 sinks only for XLR RX with request, TRS and TX low, veto clear.  /  see P48 review
+
+U127  /  Match both feed legs. Mute and verify discharge before changing direction.  /  see P48 review
+
+## Capture and playback  /  Sheet 7
 
 **PCB**  U124  /  Bypass pins 8 and 4 locally.
 
 U124  /  300R feedback senses past 10R.
 
-## F02 DAC driver  /  Sheet 7
-
 **PCB**  U125  /  Bypass pins 8 and 4 locally.
 
 U125  /  1K2 and 620p close each loop.
 
-## F03 contacts  /  Sheet 8
+## AUX / FLEX 02 mono headphones  /  Sheet 7
+
+K2  /  A1 positive. Select muted, wait for contacts and confirm the load before ARM.  /  see AUX control plan
+
+U320  /  Y3 asserts on TRS transmit only. Veto removes TX and T. Check decoder skew before release.  /  see AUX control plan
+
+U321  /  SEL blocks the line switch. ARM enables the driver only with a valid route.  /  see AUX control plan
+
+U322  /  Thermal pad to AVN5. Keep the two outputs separate. Check DC, load, faults and heat.  /  see AUX control plan
+
+## Source and preamp  /  Sheet 8
 
 U130  /  Select XLR or TRS. Never both.
-
-## F03 direction  /  Sheet 8
-
-U131  /  Receive or drive. Break first.
-
-## F03 gain  /  Sheet 8
 
 **PCB**  C63, C66 at U133 AVN5 pins. Short return to GND.
 
@@ -90,31 +108,41 @@ U131  /  Receive or drive. Break first.
 
 U133  /  Serial gain and switch requests.
 
-## F03 veto  /  Sheet 8
+## Direction and inhibit  /  Sheet 8
+
+U131  /  Receive or drive. Break first.
 
 U132  /  Disable forces switches off.
 
-## F03 ADC filter  /  Sheet 9
+## FLEX 03 / XLR phantom and DC isolation  /  Sheet 8
+
+U136  /  Y3 sinks only for XLR RX with request, TRS and TX low, veto clear.  /  see P48 review
+
+U137  /  Match both feed legs. Mute and verify discharge before changing direction.  /  see P48 review
+
+## Capture and playback  /  Sheet 9
 
 **PCB**  U134  /  Bypass pins 8 and 4 locally.
 
 U134  /  300R feedback senses past 10R.
 
-## F03 DAC driver  /  Sheet 9
-
 **PCB**  U135  /  Bypass pins 8 and 4 locally.
 
 U135  /  1K2 and 620p close each loop.
 
-## F04 contacts  /  Sheet 10
+## AUX / FLEX 03 mono headphones  /  Sheet 9
+
+K3  /  A1 positive. Select muted, wait for contacts and confirm the load before ARM.  /  see AUX control plan
+
+U330  /  Y3 asserts on TRS transmit only. Veto removes TX and T. Check decoder skew before release.  /  see AUX control plan
+
+U331  /  SEL blocks the line switch. ARM enables the driver only with a valid route.  /  see AUX control plan
+
+U332  /  Thermal pad to AVN5. Keep the two outputs separate. Check DC, load, faults and heat.  /  see AUX control plan
+
+## Source and preamp  /  Sheet 10
 
 U140  /  Select XLR or TRS. Never both.
-
-## F04 direction  /  Sheet 10
-
-U141  /  Receive or drive. Break first.
-
-## F04 gain  /  Sheet 10
 
 **PCB**  C90, C93 at U143 AVN5 pins. Short return to GND.
 
@@ -124,31 +152,41 @@ U141  /  Receive or drive. Break first.
 
 U143  /  Serial gain and switch requests.
 
-## F04 veto  /  Sheet 10
+## Direction and inhibit  /  Sheet 10
+
+U141  /  Receive or drive. Break first.
 
 U142  /  Disable forces switches off.
 
-## F04 ADC filter  /  Sheet 11
+## FLEX 04 / XLR phantom and DC isolation  /  Sheet 10
+
+U146  /  Y3 sinks only for XLR RX with request, TRS and TX low, veto clear.  /  see P48 review
+
+U147  /  Match both feed legs. Mute and verify discharge before changing direction.  /  see P48 review
+
+## Capture and playback  /  Sheet 11
 
 **PCB**  U144  /  Bypass pins 8 and 4 locally.
 
 U144  /  300R feedback senses past 10R.
 
-## F04 DAC driver  /  Sheet 11
-
 **PCB**  U145  /  Bypass pins 8 and 4 locally.
 
 U145  /  1K2 and 620p close each loop.
 
-## F05 contacts  /  Sheet 12
+## AUX / FLEX 04 mono headphones  /  Sheet 11
+
+K4  /  A1 positive. Select muted, wait for contacts and confirm the load before ARM.  /  see AUX control plan
+
+U340  /  Y3 asserts on TRS transmit only. Veto removes TX and T. Check decoder skew before release.  /  see AUX control plan
+
+U341  /  SEL blocks the line switch. ARM enables the driver only with a valid route.  /  see AUX control plan
+
+U342  /  Thermal pad to AVN5. Keep the two outputs separate. Check DC, load, faults and heat.  /  see AUX control plan
+
+## Source and preamp  /  Sheet 12
 
 U150  /  Select XLR or TRS. Never both.
-
-## F05 direction  /  Sheet 12
-
-U151  /  Receive or drive. Break first.
-
-## F05 gain  /  Sheet 12
 
 **PCB**  C117, C120 at U153 AVN5 pins. Short return to GND.
 
@@ -158,31 +196,41 @@ U151  /  Receive or drive. Break first.
 
 U153  /  Serial gain and switch requests.
 
-## F05 veto  /  Sheet 12
+## Direction and inhibit  /  Sheet 12
+
+U151  /  Receive or drive. Break first.
 
 U152  /  Disable forces switches off.
 
-## F05 ADC filter  /  Sheet 13
+## FLEX 05 / XLR phantom and DC isolation  /  Sheet 12
+
+U156  /  Y3 sinks only for XLR RX with request, TRS and TX low, veto clear.  /  see P48 review
+
+U157  /  Match both feed legs. Mute and verify discharge before changing direction.  /  see P48 review
+
+## Capture and playback  /  Sheet 13
 
 **PCB**  U154  /  Bypass pins 8 and 4 locally.
 
 U154  /  300R feedback senses past 10R.
 
-## F05 DAC driver  /  Sheet 13
-
 **PCB**  U155  /  Bypass pins 8 and 4 locally.
 
 U155  /  1K2 and 620p close each loop.
 
-## F06 contacts  /  Sheet 14
+## AUX / FLEX 05 mono headphones  /  Sheet 13
+
+K5  /  A1 positive. Select muted, wait for contacts and confirm the load before ARM.  /  see AUX control plan
+
+U350  /  Y3 asserts on TRS transmit only. Veto removes TX and T. Check decoder skew before release.  /  see AUX control plan
+
+U351  /  SEL blocks the line switch. ARM enables the driver only with a valid route.  /  see AUX control plan
+
+U352  /  Thermal pad to AVN5. Keep the two outputs separate. Check DC, load, faults and heat.  /  see AUX control plan
+
+## Source and preamp  /  Sheet 14
 
 U160  /  Select XLR or TRS. Never both.
-
-## F06 direction  /  Sheet 14
-
-U161  /  Receive or drive. Break first.
-
-## F06 gain  /  Sheet 14
 
 **PCB**  C144, C147 at U163 AVN5 pins. Short return to GND.
 
@@ -192,21 +240,37 @@ U161  /  Receive or drive. Break first.
 
 U163  /  Serial gain and switch requests.
 
-## F06 veto  /  Sheet 14
+## Direction and inhibit  /  Sheet 14
+
+U161  /  Receive or drive. Break first.
 
 U162  /  Disable forces switches off.
 
-## F06 ADC filter  /  Sheet 15
+## FLEX 06 / XLR phantom and DC isolation  /  Sheet 14
+
+U166  /  Y3 sinks only for XLR RX with request, TRS and TX low, veto clear.  /  see P48 review
+
+U167  /  Match both feed legs. Mute and verify discharge before changing direction.  /  see P48 review
+
+## Capture and playback  /  Sheet 15
 
 **PCB**  U164  /  Bypass pins 8 and 4 locally.
 
 U164  /  300R feedback senses past 10R.
 
-## F06 DAC driver  /  Sheet 15
-
 **PCB**  U165  /  Bypass pins 8 and 4 locally.
 
 U165  /  1K2 and 620p close each loop.
+
+## AUX / FLEX 06 mono headphones  /  Sheet 15
+
+K6  /  A1 positive. Select muted, wait for contacts and confirm the load before ARM.  /  see AUX control plan
+
+U360  /  Y3 asserts on TRS transmit only. Veto removes TX and T. Check decoder skew before release.  /  see AUX control plan
+
+U361  /  SEL blocks the line switch. ARM enables the driver only with a valid route.  /  see AUX control plan
+
+U362  /  Thermal pad to AVN5. Keep the two outputs separate. Check DC, load, faults and heat.  /  see AUX control plan
 
 ## ADC0 / capture  /  Sheet 16
 
@@ -216,7 +280,7 @@ U165  /  1K2 and 620p close each loop.
 
 U30  /  FLEX 01 to 08 into ADC_SD0.
 
-## DAC0 / playback  /  Sheet 17
+## DAC0 / playback  /  Sheet 16
 
 **PCB**  C429 at U32.11. Short return to GND.
 
@@ -224,55 +288,17 @@ U30  /  FLEX 01 to 08 into ADC_SD0.
 
 U32  /  First eight line drivers.
 
-## FLEX 01 / XLR phantom and DC isolation  /  Sheet 18
-
-U116  /  Y3 sinks only for XLR RX with request, TRS and TX low, veto clear.  /  see P48 review
-
-U117  /  Match both feed legs. Mute and verify discharge before changing direction.  /  see P48 review
-
-## FLEX 02 / XLR phantom and DC isolation  /  Sheet 19
-
-U126  /  Y3 sinks only for XLR RX with request, TRS and TX low, veto clear.  /  see P48 review
-
-U127  /  Match both feed legs. Mute and verify discharge before changing direction.  /  see P48 review
-
-## FLEX 03 / XLR phantom and DC isolation  /  Sheet 20
-
-U136  /  Y3 sinks only for XLR RX with request, TRS and TX low, veto clear.  /  see P48 review
-
-U137  /  Match both feed legs. Mute and verify discharge before changing direction.  /  see P48 review
-
-## FLEX 04 / XLR phantom and DC isolation  /  Sheet 21
-
-U146  /  Y3 sinks only for XLR RX with request, TRS and TX low, veto clear.  /  see P48 review
-
-U147  /  Match both feed legs. Mute and verify discharge before changing direction.  /  see P48 review
-
-## FLEX 05 / XLR phantom and DC isolation  /  Sheet 22
-
-U156  /  Y3 sinks only for XLR RX with request, TRS and TX low, veto clear.  /  see P48 review
-
-U157  /  Match both feed legs. Mute and verify discharge before changing direction.  /  see P48 review
-
-## FLEX 06 / XLR phantom and DC isolation  /  Sheet 23
-
-U166  /  Y3 sinks only for XLR RX with request, TRS and TX low, veto clear.  /  see P48 review
-
-U167  /  Match both feed legs. Mute and verify discharge before changing direction.  /  see P48 review
-
-## W02 / 40 contacts  /  Sheet 25
+## W02 / 40 contacts  /  Sheet 18
 
 **PCB**  J102  /  BOT J8.1 to pin 1. Mate below at BOT.
 
-## F07 contacts  /  Sheet 26
+## AUX / row R controls  /  Sheet 18
+
+U84  /  Write both latches low first. Ports 06, 07, 16 and 17 are spare outputs. Never recall ARM.  /  see AUX control plan
+
+## Source and preamp  /  Sheet 19
 
 U170  /  Select XLR or TRS. Never both.
-
-## F07 direction  /  Sheet 26
-
-U171  /  Receive or drive. Break first.
-
-## F07 gain  /  Sheet 26
 
 **PCB**  C171, C174 at U173 AVN5 pins. Short return to GND.
 
@@ -282,31 +308,41 @@ U171  /  Receive or drive. Break first.
 
 U173  /  Serial gain and switch requests.
 
-## F07 veto  /  Sheet 26
+## Direction and inhibit  /  Sheet 19
+
+U171  /  Receive or drive. Break first.
 
 U172  /  Disable forces switches off.
 
-## F07 ADC filter  /  Sheet 27
+## FLEX 07 / XLR phantom and DC isolation  /  Sheet 19
+
+U176  /  Y3 sinks only for XLR RX with request, TRS and TX low, veto clear.  /  see P48 review
+
+U177  /  Match both feed legs. Mute and verify discharge before changing direction.  /  see P48 review
+
+## Capture and playback  /  Sheet 20
 
 **PCB**  U174  /  Bypass pins 8 and 4 locally.
 
 U174  /  300R feedback senses past 10R.
 
-## F07 DAC driver  /  Sheet 27
-
 **PCB**  U175  /  Bypass pins 8 and 4 locally.
 
 U175  /  1K2 and 620p close each loop.
 
-## F08 contacts  /  Sheet 28
+## AUX / FLEX 07 mono headphones  /  Sheet 20
+
+K7  /  A1 positive. Select muted, wait for contacts and confirm the load before ARM.  /  see AUX control plan
+
+U370  /  Y3 asserts on TRS transmit only. Veto removes TX and T. Check decoder skew before release.  /  see AUX control plan
+
+U371  /  SEL blocks the line switch. ARM enables the driver only with a valid route.  /  see AUX control plan
+
+U372  /  Thermal pad to AVN5. Keep the two outputs separate. Check DC, load, faults and heat.  /  see AUX control plan
+
+## Source and preamp  /  Sheet 21
 
 U180  /  Select XLR or TRS. Never both.
-
-## F08 direction  /  Sheet 28
-
-U181  /  Receive or drive. Break first.
-
-## F08 gain  /  Sheet 28
 
 **PCB**  C198, C201 at U183 AVN5 pins. Short return to GND.
 
@@ -316,31 +352,41 @@ U181  /  Receive or drive. Break first.
 
 U183  /  Serial gain and switch requests.
 
-## F08 veto  /  Sheet 28
+## Direction and inhibit  /  Sheet 21
+
+U181  /  Receive or drive. Break first.
 
 U182  /  Disable forces switches off.
 
-## F08 ADC filter  /  Sheet 29
+## FLEX 08 / XLR phantom and DC isolation  /  Sheet 21
+
+U186  /  Y3 sinks only for XLR RX with request, TRS and TX low, veto clear.  /  see P48 review
+
+U187  /  Match both feed legs. Mute and verify discharge before changing direction.  /  see P48 review
+
+## Capture and playback  /  Sheet 22
 
 **PCB**  U184  /  Bypass pins 8 and 4 locally.
 
 U184  /  300R feedback senses past 10R.
 
-## F08 DAC driver  /  Sheet 29
-
 **PCB**  U185  /  Bypass pins 8 and 4 locally.
 
 U185  /  1K2 and 620p close each loop.
 
-## F09 contacts  /  Sheet 30
+## AUX / FLEX 08 mono headphones  /  Sheet 22
+
+K8  /  A1 positive. Select muted, wait for contacts and confirm the load before ARM.  /  see AUX control plan
+
+U380  /  Y3 asserts on TRS transmit only. Veto removes TX and T. Check decoder skew before release.  /  see AUX control plan
+
+U381  /  SEL blocks the line switch. ARM enables the driver only with a valid route.  /  see AUX control plan
+
+U382  /  Thermal pad to AVN5. Keep the two outputs separate. Check DC, load, faults and heat.  /  see AUX control plan
+
+## Source and preamp  /  Sheet 23
 
 U190  /  Select XLR or TRS. Never both.
-
-## F09 direction  /  Sheet 30
-
-U191  /  Receive or drive. Break first.
-
-## F09 gain  /  Sheet 30
 
 **PCB**  C225, C228 at U193 AVN5 pins. Short return to GND.
 
@@ -350,31 +396,41 @@ U191  /  Receive or drive. Break first.
 
 U193  /  Serial gain and switch requests.
 
-## F09 veto  /  Sheet 30
+## Direction and inhibit  /  Sheet 23
+
+U191  /  Receive or drive. Break first.
 
 U192  /  Disable forces switches off.
 
-## F09 ADC filter  /  Sheet 31
+## FLEX 09 / XLR phantom and DC isolation  /  Sheet 23
+
+U196  /  Y3 sinks only for XLR RX with request, TRS and TX low, veto clear.  /  see P48 review
+
+U197  /  Match both feed legs. Mute and verify discharge before changing direction.  /  see P48 review
+
+## Capture and playback  /  Sheet 24
 
 **PCB**  U194  /  Bypass pins 8 and 4 locally.
 
 U194  /  300R feedback senses past 10R.
 
-## F09 DAC driver  /  Sheet 31
-
 **PCB**  U195  /  Bypass pins 8 and 4 locally.
 
 U195  /  1K2 and 620p close each loop.
 
-## F10 contacts  /  Sheet 32
+## AUX / FLEX 09 mono headphones  /  Sheet 24
+
+K9  /  A1 positive. Select muted, wait for contacts and confirm the load before ARM.  /  see AUX control plan
+
+U390  /  Y3 asserts on TRS transmit only. Veto removes TX and T. Check decoder skew before release.  /  see AUX control plan
+
+U391  /  SEL blocks the line switch. ARM enables the driver only with a valid route.  /  see AUX control plan
+
+U392  /  Thermal pad to AVN5. Keep the two outputs separate. Check DC, load, faults and heat.  /  see AUX control plan
+
+## Source and preamp  /  Sheet 25
 
 U200  /  Select XLR or TRS. Never both.
-
-## F10 direction  /  Sheet 32
-
-U201  /  Receive or drive. Break first.
-
-## F10 gain  /  Sheet 32
 
 **PCB**  C252, C255 at U203 AVN5 pins. Short return to GND.
 
@@ -384,31 +440,41 @@ U201  /  Receive or drive. Break first.
 
 U203  /  Serial gain and switch requests.
 
-## F10 veto  /  Sheet 32
+## Direction and inhibit  /  Sheet 25
+
+U201  /  Receive or drive. Break first.
 
 U202  /  Disable forces switches off.
 
-## F10 ADC filter  /  Sheet 33
+## FLEX 10 / XLR phantom and DC isolation  /  Sheet 25
+
+U206  /  Y3 sinks only for XLR RX with request, TRS and TX low, veto clear.  /  see P48 review
+
+U207  /  Match both feed legs. Mute and verify discharge before changing direction.  /  see P48 review
+
+## Capture and playback  /  Sheet 26
 
 **PCB**  U204  /  Bypass pins 8 and 4 locally.
 
 U204  /  300R feedback senses past 10R.
 
-## F10 DAC driver  /  Sheet 33
-
 **PCB**  U205  /  Bypass pins 8 and 4 locally.
 
 U205  /  1K2 and 620p close each loop.
 
-## F11 contacts  /  Sheet 34
+## AUX / FLEX 10 mono headphones  /  Sheet 26
+
+K10  /  A1 positive. Select muted, wait for contacts and confirm the load before ARM.  /  see AUX control plan
+
+U400  /  Y3 asserts on TRS transmit only. Veto removes TX and T. Check decoder skew before release.  /  see AUX control plan
+
+U401  /  SEL blocks the line switch. ARM enables the driver only with a valid route.  /  see AUX control plan
+
+U402  /  Thermal pad to AVN5. Keep the two outputs separate. Check DC, load, faults and heat.  /  see AUX control plan
+
+## Source and preamp  /  Sheet 27
 
 U210  /  Select XLR or TRS. Never both.
-
-## F11 direction  /  Sheet 34
-
-U211  /  Receive or drive. Break first.
-
-## F11 gain  /  Sheet 34
 
 **PCB**  C279, C282 at U213 AVN5 pins. Short return to GND.
 
@@ -418,31 +484,41 @@ U211  /  Receive or drive. Break first.
 
 U213  /  Serial gain and switch requests.
 
-## F11 veto  /  Sheet 34
+## Direction and inhibit  /  Sheet 27
+
+U211  /  Receive or drive. Break first.
 
 U212  /  Disable forces switches off.
 
-## F11 ADC filter  /  Sheet 35
+## FLEX 11 / XLR phantom and DC isolation  /  Sheet 27
+
+U216  /  Y3 sinks only for XLR RX with request, TRS and TX low, veto clear.  /  see P48 review
+
+U217  /  Match both feed legs. Mute and verify discharge before changing direction.  /  see P48 review
+
+## Capture and playback  /  Sheet 28
 
 **PCB**  U214  /  Bypass pins 8 and 4 locally.
 
 U214  /  300R feedback senses past 10R.
 
-## F11 DAC driver  /  Sheet 35
-
 **PCB**  U215  /  Bypass pins 8 and 4 locally.
 
 U215  /  1K2 and 620p close each loop.
 
-## F12 contacts  /  Sheet 36
+## AUX / FLEX 11 mono headphones  /  Sheet 28
+
+K11  /  A1 positive. Select muted, wait for contacts and confirm the load before ARM.  /  see AUX control plan
+
+U410  /  Y3 asserts on TRS transmit only. Veto removes TX and T. Check decoder skew before release.  /  see AUX control plan
+
+U411  /  SEL blocks the line switch. ARM enables the driver only with a valid route.  /  see AUX control plan
+
+U412  /  Thermal pad to AVN5. Keep the two outputs separate. Check DC, load, faults and heat.  /  see AUX control plan
+
+## Source and preamp  /  Sheet 29
 
 U220  /  Select XLR or TRS. Never both.
-
-## F12 direction  /  Sheet 36
-
-U221  /  Receive or drive. Break first.
-
-## F12 gain  /  Sheet 36
 
 **PCB**  C306, C309 at U223 AVN5 pins. Short return to GND.
 
@@ -452,31 +528,63 @@ U221  /  Receive or drive. Break first.
 
 U223  /  Serial gain and switch requests.
 
-## F12 veto  /  Sheet 36
+## Direction and inhibit  /  Sheet 29
+
+U221  /  Receive or drive. Break first.
 
 U222  /  Disable forces switches off.
 
-## F12 ADC filter  /  Sheet 37
+## FLEX 12 / XLR phantom and DC isolation  /  Sheet 29
+
+U226  /  Y3 sinks only for XLR RX with request, TRS and TX low, veto clear.  /  see P48 review
+
+U227  /  Match both feed legs. Mute and verify discharge before changing direction.  /  see P48 review
+
+## Capture and playback  /  Sheet 30
 
 **PCB**  U224  /  Bypass pins 8 and 4 locally.
 
 U224  /  300R feedback senses past 10R.
 
-## F12 DAC driver  /  Sheet 37
-
 **PCB**  U225  /  Bypass pins 8 and 4 locally.
 
 U225  /  1K2 and 620p close each loop.
 
-## MON_L / line  /  Sheet 38
+## AUX / FLEX 12 mono headphones  /  Sheet 30
+
+K12  /  A1 positive. Select muted, wait for contacts and confirm the load before ARM.  /  see AUX control plan
+
+U420  /  Y3 asserts on TRS transmit only. Veto removes TX and T. Check decoder skew before release.  /  see AUX control plan
+
+U421  /  SEL blocks the line switch. ARM enables the driver only with a valid route.  /  see AUX control plan
+
+U422  /  Thermal pad to AVN5. Keep the two outputs separate. Check DC, load, faults and heat.  /  see AUX control plan
+
+## ADC1 / capture  /  Sheet 31
+
+**PCB**  C449 at U31.31. Short return to GND.
+
+**PCB**  U31   4 bypass assignments in placement.json. Short return to GND.
+
+U31  /  FLEX 09 to 12 into ADC_SD1.
+
+## DAC1 / playback  /  Sheet 31
+
+**PCB**  C456 at U33.11. Short return to GND.
+
+**PCB**  U33   6 bypass assignments in placement.json. Short return to GND.
+
+U33  /  Four lines plus monitor L/R.
+
+## MON_L / line  /  Sheet 32
 
 U240  /  Left monitor before line mute.
 
-## MON_R / line  /  Sheet 38
+## MON_R / line  /  Sheet 32
 
 U241  /  Right monitor before line mute.
 
-## Output / mute and phones  /  Sheet 39
+## Output / mute and phones  /  Sheet 33
 
 **PCB**  C342, C344 at U243 AVN5 pins. Short return to GND.
 
@@ -488,59 +596,7 @@ U242  /  Main and phones share hardware permission. Review independent output mu
 
 U243  /  Unity differential gain. Verify load, DC, mute, level and dissipation.  /  see OPA1622 pin functions
 
-## ADC1 / capture  /  Sheet 40
-
-**PCB**  C449 at U31.31. Short return to GND.
-
-**PCB**  U31   4 bypass assignments in placement.json. Short return to GND.
-
-U31  /  FLEX 09 to 12 into ADC_SD1.
-
-## DAC1 / playback  /  Sheet 41
-
-**PCB**  C456 at U33.11. Short return to GND.
-
-**PCB**  U33   6 bypass assignments in placement.json. Short return to GND.
-
-U33  /  Four lines plus monitor L/R.
-
-## FLEX 07 / XLR phantom and DC isolation  /  Sheet 42
-
-U176  /  Y3 sinks only for XLR RX with request, TRS and TX low, veto clear.  /  see P48 review
-
-U177  /  Match both feed legs. Mute and verify discharge before changing direction.  /  see P48 review
-
-## FLEX 08 / XLR phantom and DC isolation  /  Sheet 43
-
-U186  /  Y3 sinks only for XLR RX with request, TRS and TX low, veto clear.  /  see P48 review
-
-U187  /  Match both feed legs. Mute and verify discharge before changing direction.  /  see P48 review
-
-## FLEX 09 / XLR phantom and DC isolation  /  Sheet 44
-
-U196  /  Y3 sinks only for XLR RX with request, TRS and TX low, veto clear.  /  see P48 review
-
-U197  /  Match both feed legs. Mute and verify discharge before changing direction.  /  see P48 review
-
-## FLEX 10 / XLR phantom and DC isolation  /  Sheet 45
-
-U206  /  Y3 sinks only for XLR RX with request, TRS and TX low, veto clear.  /  see P48 review
-
-U207  /  Match both feed legs. Mute and verify discharge before changing direction.  /  see P48 review
-
-## FLEX 11 / XLR phantom and DC isolation  /  Sheet 46
-
-U216  /  Y3 sinks only for XLR RX with request, TRS and TX low, veto clear.  /  see P48 review
-
-U217  /  Match both feed legs. Mute and verify discharge before changing direction.  /  see P48 review
-
-## FLEX 12 / XLR phantom and DC isolation  /  Sheet 47
-
-U226  /  Y3 sinks only for XLR RX with request, TRS and TX low, veto clear.  /  see P48 review
-
-U227  /  Match both feed legs. Mute and verify discharge before changing direction.  /  see P48 review
-
-## STM32 / supervisor, SAI and USB  /  Sheet 49
+## STM32 / supervisor, SAI and USB  /  Sheet 35
 
 **PCB**  U2   22 bypass assignments in placement.json. Short return to GND.
 
@@ -548,47 +604,59 @@ U227  /  Match both feed legs. Mute and verify discharge before changing directi
 
 **PCB**  C552 at U2.J6. Short return to GND.
 
+**PCB**  SW1  /  Rear setup access. Check actuator alignment and ESD. No MCU reset.  /  see C1 panel schedule
+
 U2  /  LDO proposal. Check SMPS pins, DVDD and reset. Start with internal flash.  /  see ST AN5935
 
-## USB-C / CC detection and PD  /  Sheet 50
+## USB-C / CC detection and PD  /  Sheet 36
+
+**PCB**  I2C pull-ups   R561 on PD_BOOT_SCL, R560 on PD_BOOT_SDA to PD_LDO33.
 
 **PCB**  J108  /  W08 from USB. Keep D pair short.
 
-U5  /  No sourcing or system sink path. Review boot straps, CC, ESD and dead battery.  /  see TPS25751D table 5-1
+U5  /  SafeMode until patch. Check VBUS transients and protection. Hold D14 and U86 open.  /  see TPS25751D table 5-1
 
-## W04 / 3 contacts  /  Sheet 51
+U85  /  Program off board before fitting. WP high. Dedicated I2Cc only.  /  see U5 boot
+
+## W04 / 3 contacts  /  Sheet 37
 
 **PCB**  J104  /  Wiper on contact 2.
 
-## Wireless control  /  Sheet 52
+## Radio / SDIO and reset  /  Sheet 38
 
-**PCB**  U3  /  W10 plugs into ANT1. Keep ANT24 unused. Check EN and boot pulls.  /  see ESP32-C5-WROOM-1U table 3-2
+**PCB**  U3  /  W10 to ANT1 via MHF IV. Leave ANT2 open. Check EN and boot pulls.  /  see ESP32-C5-MINI-1U table 3-2
 
-## SAI audio  /  Sheet 53
+## SAI audio  /  Sheet 39
 
 U10  /  SAI data. Two lanes each way.
 
-## Supervisor SPI  /  Sheet 53
+## Supervisor SPI  /  Sheet 39
 
 U11  /  SPI commands and readback.
 
-## Supervision  /  Sheet 53
+## Supervision  /  Sheet 39
 
 U12  /  IRQ, ready and heartbeat.
 
-## Converter SPI  /  Sheet 54
+## Converter SPI  /  Sheet 40
 
 U13  /  Converter serial interface.
 
-## Converter selects  /  Sheet 54
+## Converter selects  /  Sheet 40
 
 U14  /  One select per converter.
 
-## SAI clocks  /  Sheet 54
+## SAI clocks  /  Sheet 40
 
 U15  /  Translate audio timing.
 
-## Network / front PHY / J105 to U20  /  Sheet 56
+## Updates  /  Sheet 41
+
+U88  /  XSPI2. Use four-byte addresses. Protect running slot and recovery metadata.  /  see Offline update contract
+
+U89  /  Never enable with an external J201 probe. Keep the U4 factory image unchanged.  /  see Offline update contract
+
+## Network / front PHY / J105 to U20  /  Sheet 43
 
 **PCB**  U20   8 bypass assignments in placement.json. Short return to GND.
 
@@ -600,7 +668,7 @@ U15  /  Translate audio timing.
 
 U20  /  Verify integrated magnetics, G and strap levels. XI needs 25 MHz.  /  see TI DP83867IR table 5-1
 
-## Link A / rear PHY / J106 to U21  /  Sheet 57
+## Link A / rear PHY / J106 to U21  /  Sheet 44
 
 **PCB**  U21   8 bypass assignments in placement.json. Short return to GND.
 
@@ -612,7 +680,7 @@ U20  /  Verify integrated magnetics, G and strap levels. XI needs 25 MHz.  /  se
 
 U21  /  Verify integrated magnetics, G and strap levels. XI needs 25 MHz.  /  see TI DP83867IR table 5-1
 
-## Link B / rear PHY / J107 to U22  /  Sheet 58
+## Link B / rear PHY / J107 to U22  /  Sheet 45
 
 **PCB**  U22   8 bypass assignments in placement.json. Short return to GND.
 
@@ -624,7 +692,7 @@ U21  /  Verify integrated magnetics, G and strap levels. XI needs 25 MHz.  /  se
 
 U22  /  Verify integrated magnetics, G and strap levels. XI needs 25 MHz.  /  see TI DP83867IR table 5-1
 
-## Audio fabric  /  Sheet 59
+## Audio fabric  /  Sheet 46
 
 **PCB**  U1   17 bypass assignments in placement.json. Short return to GND.
 
@@ -632,67 +700,85 @@ U1  /  1.8 V I/O. E22 held. Check unused transceivers and boot straps.  /  see F
 
 U6  /  Unused until PHY qualification. Keep CS# high. CK# tied low.  /  see Infineon S27KS0642, note 2 and Fig. 34
 
-## FPGA configuration  /  Sheet 60
+## FPGA configuration  /  Sheet 47
 
 U4  /  Master SPI x1 at start. Verify density, QE state and pull values.  /  see AMD UG470
 
-## JTAG  /  Sheet 60
+## JTAG  /  Sheet 47
 
 J201  /  Program U1 at 1V8.
 
-## SWD  /  Sheet 60
+## SWD  /  Sheet 47
 
 J202  /  Debug U2 at 3V3.
 
-## W09 / 2 contacts  /  Sheet 62
+## W09 / 2 contacts  /  Sheet 49
 
-**PCB**  J109  /  DC proposal only. Supplier interface and input protection pending.  /  see C1 mechanical schedule
+**PCB**  J109  /  RPS-65-24 CN2 to J109. Isolated 24 V only. Check input protection.  /  see C1 mechanical schedule
 
-**PCB**  J109  /  W09  Reserved plug space only. Supply end undefined.  /  see C1 mechanical schedule
+**PCB**  J109  /  W09  J109. Isolated DC only. Check harness retention and current.  /  see C1 mechanical schedule
 
-## 24 V to digital 5 V  /  Sheet 62
+## PortPower  /  Sheet 49
+
+D13  /  W09 supplies the mixer through D13. Test voltage and heat under load.  /  see DC review
+
+D14  /  Do not fit until UVLO, reverse leakage and the W08 harness are qualified.  /  see DC review
+
+U86  /  Do not fit. Check trim, temperature, PP5V limits and available AC power.  /  see DC review
+
+## 24 V to digital 5 V  /  Sheet 49
 
 **Calculation**  V(5V) / V(BUCK_FB) = 1 + R265/R266 = 5.02 unloaded
 
 U60  /  5.02 V nominal. Check effective output capacitance and start-up.  /  see TI TPSM63606 table 7-1
 
-## Dual audio supply  /  Sheet 62
+## Dual audio supply  /  Sheet 49
+
+**PCB**  U61  /  C700 and C701 at VIN. Check both audio rails under asymmetric loading.  /  see Noise review
 
 U61  /  Common bonded to GND. Check module height, noise, current and heat.  /  see TEN 15 series dual pinout
 
-## 1V0 fixed  /  Sheet 63
+## FPGA core and I/O  /  Sheet 50
 
 U62  /  VSET 28K7. Verify sequencing, effective capacitance and load.  /  see TI TPSM82866A table 7-2
 
-## 1V8 fixed  /  Sheet 63
-
 U63  /  VSET 133K. Verify sequencing, effective capacitance and load.  /  see TI TPSM82866A table 7-2
 
-## 3V3 fixed  /  Sheet 63
+## 3.3 V digital and analog  /  Sheet 50
 
 U64  /  VSET 205K. Verify sequencing, effective capacitance and load.  /  see TI TPSM82866A table 7-2
 
-## 1V0_PHY fixed  /  Sheet 64
+U67  /  VSET 205K. Verify sequencing, effective capacitance and load.  /  see TI TPSM82866A table 7-2
+
+## PHY core and 2.5 V  /  Sheet 50
 
 U65  /  VSET 28K7. Verify sequencing, effective capacitance and load.  /  see TI TPSM82866A table 7-2
 
-## 2V5 fixed  /  Sheet 64
-
 U66  /  VSET 162K. Verify sequencing, effective capacitance and load.  /  see TI TPSM82866A table 7-2
 
-## 3V3_A fixed  /  Sheet 64
-
-U67  /  VSET 205K. Verify sequencing, effective capacitance and load.  /  see TI TPSM82866A table 7-2
-
-## Microphone power / supply and channel requests  /  Sheet 65
+## Microphone power / supply and channel requests  /  Sheet 51
 
 U80  /  Series output. Leave midpoint and remote open. XLR pin 1 returns via CHASSIS.  /  see P48 review
 
 U81  /  45.88 V target. Verify dropout, faults and peaks below 50 V before release.  /  see P48 review
 
-U82  /  Clear both output latches before enabling ports. Re-arm only for a confirmed mic.  /  see P48 review
+U82  /  P14 input only. Clear requests before enabling ports. Re-arm only for a confirmed mic.  /  see P48 review
 
-## Permit / rail checks and mute  /  Sheet 67
+## MicCutoff  /  Sheet 51
+
+U87  /  47.84 V nominal trip. Check worst-case surge at each jack. Keep RTN isolated from CHASSIS.  /  see TPS2660 family
+
+## Power bay / fan and temperature  /  Sheet 52
+
+**PCB**  J110  /  NF-A4x10 5V PWM only. Verify startup, return currents and cable restraint.  /  see C1 mechanical schedule
+
+**PCB**  J111  /  10k NTCLE100E3103JB0 at supply air. Keep within insulated low voltage zone.  /  see C1 mechanical schedule
+
+F1  /  Review 0.20 A hold vs temperature, starting surge and loop protection.  /  see 1206L data
+
+U90  /  PWM low gives full speed. Tach loss or bad probe blocks power grants.  /  see Cooling policy
+
+## Permit / rail checks and mute  /  Sheet 54
 
 U70  /  All local rails must be valid.
 
@@ -702,34 +788,34 @@ U72  /  Review rail sequencing, watchdog latch and mute timing before release.  
 
 U73  /  Set active levels at reset.
 
-## Hardware veto  /  Sheet 68
+## Hardware veto  /  Sheet 55
 
 U74  /  Force mute during a fault.
 
-## Host watchdog  /  Sheet 68
+## Host watchdog  /  Sheet 55
 
 U75  /  Check service pulse window.
 
-## PGA readback  /  Sheet 68
+## PGA readback  /  Sheet 55
 
 U76  /  Enable one PGA return at a time.
 
-## Monitor and thermal input  /  Sheet 68
+## Monitor and thermal input  /  Sheet 55
 
 J203  /  A disconnected thermal contact must hold the front end off.  /  see Control plan
 
-## Audio and system clocks  /  Sheet 69
+## Audio and system clocks  /  Sheet 56
 
 U40  /  Check loop filters, EEPROM and phase. DIV_CLK must track 256 fs.  /  see LMK03328 section 5
 
-## Frame divider U41  /  Sheet 70
+## Frame divider U41  /  Sheet 57
 
 U41  /  Count low four clock bits.
 
-## Frame divider U42  /  Sheet 70
+## Frame divider U42  /  Sheet 57
 
 U42  /  Upper four bits. Divide by 256.
 
-## Frame distribution  /  Sheet 70
+## Frame distribution  /  Sheet 57
 
 U43  /  Match clock logic levels.

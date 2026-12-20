@@ -16,13 +16,18 @@ APPS = {
     ),
     "hardware/studio/index.html": (
         "BETTY schematics",
-        "Follow a signal through six C1 boards and their physical cable contacts.",
+        "Follow the twelve channels and W09 across six custom boards and the purchased RPS supply.",
         "chip",
     ),
     "control-ui/index.html": (
         "Mixer console",
         "Set up channels, EQ and monitor sends.",
         "sliders",
+    ),
+    "mechanical/fixed-inlets.html": (
+        "Fixed mains inlets / unpowered study",
+        "Compare desk and rack modes and inspect the open safety decisions.",
+        "cube",
     ),
     "mechanical/board-fit.html": (
         "Enclosure, artwork and board fit",
@@ -76,7 +81,7 @@ TITLES = {
     "docs/architecture/visuals/panel-centres.csv": "Panel centres",
     "docs/decisions/ADR-TEMPLATE.md": "Decision template",
     "docs/progress/SESSION-TEMPLATE.md": "Session template",
-    "control-ui/README.md": "Operating the mixer",
+    "control-ui/README.md": "Tablet, app and browser control",
     "control-ui/FEATURES.md": "Console feature review",
     "mechanical/BOARD-FIT.md": "Six-board layout and assembly order",
     "mechanical/board-fit.step": "C1 assembly with formed lid and six boards",
@@ -113,7 +118,7 @@ TITLES = {
     "fpga/reports/audio_quality/digital-ab.wav": "Digital A/B comparison",
     "tools/handbook/README.md": "Maintaining this handbook",
     "tools/handbook/review/README.md": "Building the bilingual guide",
-    "DOCUMENTATION-FR-EN.pdf": "Guide de scène / Live sound guide",
+    "DOCUMENTATION-FR-EN-WIFI.pdf": "Guide de scène / Live sound guide",
     "LICENSE": "Project licensing",
 }
 
@@ -179,6 +184,7 @@ SIGNAL_PATHS = {
         "Separating routing decisions from audio transfers",
     ],
     "Control & power": [
+        "Wireless and update paths",
         "Wi-Fi to FPGA controls",
         "Applying a control change",
         "Supervisor commands and status",
@@ -208,7 +214,7 @@ CHAPTERS = [
         {
             "Start here": [
                 "README.md",
-                "DOCUMENTATION-FR-EN.pdf",
+                "DOCUMENTATION-FR-EN-WIFI.pdf",
                 "docs/architecture/BOARD-HANDOFF.md",
                 "docs/progress/FPGA-NEXT.md",
                 "PROJECT.md",
@@ -216,7 +222,11 @@ CHAPTERS = [
                 "docs/architecture/PRODUCT-CONCEPT.md",
             ],
             "Scope and progress": [
+                "docs/FEATURES.md",
                 "docs/REQUIREMENTS.md",
+                "docs/architecture/OFFLINE-UPDATES.md",
+                "firmware/README.md",
+                "firmware/esp32/README.md",
                 "docs/progress/STATUS.md",
                 "docs/ROADMAP.md",
                 "docs/validation/TEST-PLAN.md",
@@ -257,7 +267,7 @@ CHAPTERS = [
         "Inspect enclosure fit, connector placement, panel drawings and print files.",
         {
             "C1 layout and retention": [
-                "mechanical/board-fit.html",
+                "mechanical/*.html",
                 "mechanical/BOARD-FIT.md",
                 "mechanical/board-sizes.csv",
                 "mechanical/board-connectors.csv",

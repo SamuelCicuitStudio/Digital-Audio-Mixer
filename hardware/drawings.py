@@ -74,7 +74,7 @@ def main_notes(board, note, title):
     for part in board.parts:
         fields = part["fields"]
         fp = {
-            "ESP32-C5-WROOM-1U-N16R8": "BETTY:ESP32-C5-WROOM-1U",
+            "ESP32-C5-MINI-1U-N4": "BETTY:ESP32-C5-MINI-1U",
             "LMK03328RHSR": "BETTY:LMK03328_RHS",
             "TMUX7412FRRPR": "BETTY:TMUX7412F_RRP",
             "CS5308P-DN": "Package_DFN_QFN:QFN-48-1EP_6x6mm_P0.4mm_EP4.6x4.6mm",
@@ -86,6 +86,7 @@ def main_notes(board, note, title):
         jack["fields"]["Footprint"] = "BETTY:NE8FDH-M-Gb"
         jack["fields"]["Pad review"] = "SH maps to contact G. Bonding remains open."
     pages = {
+        "Cooling_Detail":"Power bay / fan and temperature",
         "Control_1":"STM32 / supervisor, SAI and USB",
         "Control_2":"USB-C / CC detection and PD",
         "Control_3":"LEVEL / knob to ADC",

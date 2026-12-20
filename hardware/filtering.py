@@ -85,7 +85,7 @@ def filters(b, s):
             rail_cap(owner, pin, "100n", rail)
         for val in ("4.7u", "1u", "1u"):
             rail_cap(owner, pins[0], val, rail)
-    for n in ("PD_LDO33", "PD_LDO15", "PD_LOCAL"):
-        c("1u", n)
+    for n in ("PD_LDO33", "PD_LDO15", "VBUS"):
+        c("4.7u" if n=="VBUS" else "10u", n, owner="U5")
     for n in ("PD_OPT1", "PD_OPT2"):
         r("10K", n, "GND")

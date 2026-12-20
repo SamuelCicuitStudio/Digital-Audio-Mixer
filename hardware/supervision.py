@@ -226,17 +226,17 @@ def control(b, ic, ti, facts, section, s):
         "USB-C policy",
         ti("TPS25751DREFR", "tps25751"),
         "LDO33 ADC1 ADC2 LDO15 GPIO0 GPIO1 GPIO2 SDA SCL IRQ GND GND GPIO11 GND DRAIN SDA_C SCL_C IRQ_C GPIO3 PPHV PPHV PPHV VBUS_IN VBUS_IN VBUS_IN GPIO4 GPIO5 CC1 CC2 DRAIN GND VBUS VBUS PP5V PP5V GPIO7 GPIO6 VIN33 EP_GND EP_DRAIN",
-        "PD_LDO33 PD_OPT1 PD_OPT2 PD_LDO15 GND GND GND PD_SDA PD_SCL GND GND GND GND GND PD_DRAIN GND GND PD_IRQ_C GND PD_SINK PD_SINK PD_SINK VBUS VBUS VBUS GND GND CC1 CC2 PD_DRAIN GND PD_LOCAL PD_LOCAL PD_5V PD_5V GND GND 3V3 GND PD_DRAIN",
+        "PD_LDO33 PD_OPT1 PD_OPT2 PD_LDO15 GND GND GND PD_SDA PD_SCL GND GND GND GND GND PD_DRAIN PD_BOOT_SDA PD_BOOT_SCL PD_IRQ_C GND PD_SINK PD_SINK PD_SINK VBUS VBUS VBUS GND GND CC1 CC2 PD_DRAIN GND VBUS VBUS PD_5V PD_5V GND GND 3V3 GND PD_DRAIN",
         layout={"power_entry": False},
     )
     for n in ("PD_IRQ_C", "PD_SDA", "PD_SCL"):
-        r("4K7", n, "3V3")
+        r("4K7", n, "PD_LDO33" if n=="PD_IRQ_C" else "3V3")
     for n in ("CC1", "CC2"):
         c("1n", n, owner="U5")
-    bypass("U5")
+    c("10u","3V3",owner="U5")
     b.note(
         "U5",
-        "No sourcing or system sink path. Review boot straps, CC, ESD and dead battery.",
+        "SafeMode until patch. Check VBUS transients and protection. Hold D14 and U86 open.",
         "TPS25751D table 5-1",
         "design",
     )
