@@ -25,6 +25,9 @@ module betty_system(
     output wire [7:0] mgmt_head,
     output wire audio_ready,usb_enabled,
     input wire network_up,host_session
+`ifdef BETTY_LIVE
+    ,input wire hard_reset
+`endif
 );
     wire [11:0] inputs,changed;
     wire [5:0] level;
@@ -65,6 +68,13 @@ module betty_system(
     wire [31:0] group_status,mix_status;
     wire [383:0] analog,usb;
     wire [335:0] outputs;
+`ifdef BETTY_LIVE
+    wire [335:0] mixed;
+    wire [287:0] pre_fader;
+    wire [47:0] cue;
+    wire live_ready;
+    wire [31:0] live_status;
+`endif
     wire [287:0] raw;
     wire [71:0] active;
     wire [24:0] playback;
@@ -124,9 +134,22 @@ module betty_system(
 `else
     wire [287:0] flex_playback=drive;
 `endif
+`ifdef BETTY_LIVE
+    wire live_enable=running && !mute && !flex_fault;
+    live_console desk(clk,rst,tick,live_enable,mix_ready,rate,inputs,local_valid,pre_fader,
+        mixed,wr,addr,data,outputs,cue,live_ready,live_status);
+    wire [383:0] dac_word=live_enable && mix_ready && live_ready ?
+        {cue,outputs[335:288],flex_playback} : 0;
+    wire converter_on=live_enable;
+`else
+    wire converter_on=1'b1;
     wire [383:0] dac_word=audio_ready && !mute && !flex_fault ? {48'b0,outputs[335:288],flex_playback} : 0;
+`endif
     audio_bridge converters(.clk(clk),.rst(rst),.bclk(adc_clk),.fs(adc_fs),
-        .attached(1'b1),.linked(1'b0),.master(1'b1),.sd_in(adc_in),.sd_out(dac_out),
+`ifdef BETTY_LIVE
+        .hard_reset(hard_reset),
+`endif
+        .attached(converter_on),.linked(1'b0),.master(1'b1),.sd_in(adc_in),.sd_out(dac_out),
         .tick(tick),.tx_we(tick),.tx(dac_word),.rx(analog),.valid(adc_valid),
         .playback_level(adc_depth),.faults(adc_errors),.counts(adc_counts));
     // Reopening the controller must not expose converter samples queued
@@ -162,7 +185,15 @@ module betty_system(
     wire [287:0] recording=!capture_ready ? 288'd0 :
         storage ? {240'd0,dac_word[335:288]} : raw;
     wire [287:0] returns=storage ? {240'd0,usb[47:0]} : usb[287:0];
-    audio_bridge #(8,2,0,0,1,1) controller(.clk(clk),.rst(rst),.bclk(usb_clk),.fs(usb_fs),
+`ifdef BETTY_LIVE
+    localparam SAI_CAPTURE=2;
+`else
+    localparam SAI_CAPTURE=1;
+`endif
+    audio_bridge #(8,2,0,0,SAI_CAPTURE,1) controller(.clk(clk),.rst(rst),.bclk(usb_clk),.fs(usb_fs),
+`ifdef BETTY_LIVE
+        .hard_reset(hard_reset),
+`endif
         .attached(usb_attached),.linked(join_group),.master(owner),.sd_in(usb_in),.sd_out(usb_out),
         .tick(tick),.tx_we(tick),.tx({96'd0,recording}),.rx(usb),.valid(usb_valid),.enabled(usb_enabled),
         .playback_level(pl),.capture_level(cl),.sample_count(usb_count),.last_frame_time(usb_time),
@@ -179,7 +210,11 @@ module betty_system(
         queue_level,late,duplicate);
     system_mixer #(1) mixer(clk,rst,tick,wr,addr,data,tag[31:0],bypass,inputs,raw,returns,
         aligned,playback,active,local_valid,have_usb && usb_enabled,have_net && serve,
+`ifdef BETTY_LIVE
+        mixed,mix_ready,mix_status,pre_fader);
+`else
         outputs,mix_ready,mix_status);
+`endif
     always @(posedge clk) begin
         if(rst) begin
             bypass<=0;
@@ -249,6 +284,9 @@ module betty_system(
 `endif
 `ifdef BETTY_AUX_PREVIEW
             11: status<=aux_status;
+`endif
+`ifdef BETTY_LIVE
+            13,14,32,33,34,35,36,37,38: status<=live_status;
 `endif
             default: status<=local_status;
         endcase

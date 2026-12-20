@@ -6,15 +6,15 @@ For the [iPad and Android tablet workflow](../docs/FEATURES.md#mix-from-a-tablet
 
 C1 proposes six custom boards and a separate supply bay. The two rear LINK ports and recessed WIFI SETUP switch sit on MAIN. [Switch dimensions and tablet recovery](PACKAGING.md#panel-seating) use the same STEP and panel axes. LEVEL shares the USB board. The antenna attaches to the panel and uses a coax lead. The shell, formed lid, print artwork and internal boards share a single coordinate frame.
 
-## Fixed-inlet alternative under review
+## One switched AC inlet
 
-[Compare desk, rack and local-off states](fixed-inlets.html). The [unpowered packaging check](fixed-inlets.py) places both connector types on the case, with a selector volume above the converter. Run `python -B mechanical/fixed-inlets.py --step` with the local Neutrik, MEAN WELL and Noctua models to save the partial assembly in `vendor/fixed-inlets-study.step`. Source isolation and a plug interlock remain open. The C1 assembly below retains the earlier dock for comparison.
+[Open the rear power view](board-fit.html#ac). The standard C14 and local rocker share a single opening, aligned with LINK A/B. Each rack mixer takes one C13 cord. The [SCHURTER KEB2 4302.2002](https://www.schurter.com/en/datasheet/typ_KEB2.pdf#page=3) is the non-illuminated 1.5 mm snap-in candidate. Keep the fit study unpowered.
 
 ## Finished assembly
 
 [Handbook](../docs/README.md) · [Dimensioned views](../docs/architecture/visuals/29-envelope.svg) · [Panel contact detail](../docs/architecture/visuals/30-panel-check.svg) · [Print at 100%](../docs/architecture/visuals/mockup-a4.pdf) · [Decision record](../docs/decisions/ADR-008.md)
 
-**238 mm wide × 80 mm high × 140 mm deep** is the proposed bare enclosure. The S feet raise the height to **83 mm**. A 2U pitch leaves **5.9 mm total** for the tray and vertical clearance with those feet. Two removable brackets carry metal handles. The detailed model with handles and feet measures **278 × 83 × 181.96 mm** before the antenna and cables.
+**238 mm wide × 80 mm high × 140 mm deep** is the proposed bare enclosure. The S feet raise the height to **83 mm**. A 2U pitch leaves **5.9 mm total** for the tray and vertical clearance with those feet. Two removable brackets carry metal handles. The detailed model with handles and feet measures **278 × 83 × 177.25 mm** before the antenna and cables.
 
 [![CAD study of the mixer with metal handles and dimensions](fit-view.png)](board-fit.html#angle)
 
@@ -30,7 +30,7 @@ The [forming model](lid.py) follows [Betty.svg](labels/Betty.svg) in an 84 × 84
 
 Choose **Artwork** to see or hide the artwork on both faces. Download the [two Betty stickers on A4](labels/Betty-labels-A4.pdf) here or from the offline viewer. [Fit and identification notes](labels/README.md) explain the serial, hardware revision and prototype power fields.
 
-Use [Enclosure](board-fit.html#angle), [Front](board-fit.html#front), [Rear](board-fit.html#rear) and [Lid](board-fit.html#lid) for the finish. Open [Rear power](board-fit.html#ac) to compare the upper TRUE1 IN/OUT pair with the lower IEC inlet and local rocker. The [RPS-65-24 board and open carrier](board-fit.html#bay) keep the exhaust in place. Open **Assembly layers** and clear **Service space** to see the CN2 cable and selector reserve. Choose only one feed. Input isolation and switching remain open. Use [Inside](board-fit.html), [Exploded](board-fit.html#spread) and [PCB plan](board-fit.html#top) for the same parts with the shell removed. Select [MAIN](board-fit.html#MAIN) to inspect the FPGA, STM32 and HyperRAM. The [parts and placement notes](PACKAGING.md) cover the trial cutouts.
+Use [Enclosure](board-fit.html#angle), [Front](board-fit.html#front), [Rear](board-fit.html#rear) and [Lid](board-fit.html#lid) to inspect the finish. Open [the power bay](board-fit.html#bay) and hide **Service space** to see CN2. The [inside](board-fit.html), [exploded](board-fit.html#spread), [plan](board-fit.html#top) and [MAIN](board-fit.html#MAIN) views share the same board locations.
 
 [![Board and fan layout](board-plan.svg)](PACKAGING.md#pcb-placement-limits)
 
@@ -74,7 +74,7 @@ Use a conservative 25.6 × 28.9 rear body and terminal rectangle per position. T
 
 **Model check.** Take the single solid from each supplier file, excluding loose drawing geometry. Intersect it with a 1.5 mm slab from local Z 0 to +1.5 after subtracting the three reference holes. The NCJ6FA-H intersects in two regions, about 0.013 mm³ combined, up to 0.245 mm deep. The NC3MAH intersects in one region of about 0.065 mm³, up to 0.507 mm deep. These are local features. The CAD check alone cannot determine their intended contact or whether the part seats correctly. Check the mounting datum, fastening and sample panel before altering hole sizes.
 
-The unmated rack configuration reaches D 199.96 mm from the case front. The removable rack dock occupies the desk cord inlet. Hide **Rack dock** to see the desk arrangement. The upper rack inlet and outlet use the [NAC3PX-TOP drawing](https://www.neutrik.com/media/12881/download/st-nac3px-top.PDF?v=1). To check this supplier part separately, save its STEP as `mechanical/vendor/NAC3PX-TOP.stp` and run `python -B mechanical/check-fit.py --with-ac`. The check covers the flange, opening and four fastener axes. It excludes cable boots and the C13 coupling and KEB2 snap fit. See the [power bay dimensions](PACKAGING.md#pcb-placement-limits) for the remaining fit checks.
+Use [Rear AC](board-fit.html#ac) for the switched C14 envelope. A 42.1 × 27.6 mm trial opening is centred 190 mm from the rear left and 40 mm from the top. Verify the spring fit and full mated cord depth. See [the power bay dimensions](PACKAGING.md#pcb-placement-limits).
 
 ## Reproduce the study
 
@@ -97,7 +97,6 @@ Optional supplier checks use local files in `mechanical/vendor`. Keep their orig
 | [NCJ6FA-H](https://www.neutrik.com/media/13292/download/3D%20Model%20NCJ6FA-H.stp?v=5) | `NCJ6FA-H.stp` |
 | [NC3MAH](https://www.neutrik.com/media/13337/download/nc3mah.stp?v=2) | `NC3MAH.stp` |
 | [NRJ6HF headphone jack](https://www.neutrik.com/media/16242/download/nrj6hf.stp?v=1) | `NRJ6HF.stp` |
-| [Neutrik combination inlet / outlet](https://www.neutrik.com/media/12886/download/NAC3PX-TOP.stp?v=2) | `NAC3PX-TOP.stp` |
 | [B-series Ethernet](https://www.neutrik.com/media/16806/download/ne8fbh-m-gb.stp?v=2) | `NE8FBH-M-GB.stp` |
 | [D-series LINK](https://www.neutrik.com/media/16808/download/ne8fdh-m-gb.stp?v=1) | `NE8FDH-M-GB.stp` |
 | [RPS-65 outline](https://www.meanwell.com/upload/pdf/RPS-65/RPS-65-3D.zip) | Extract `RPS-65.stp`. Use the [drawing](https://www.meanwell.com/Upload/PDF/RPS-65/RPS-65-SPEC.PDF#page=4) for lead projection and mounting dimensions. |
@@ -106,8 +105,8 @@ Optional supplier checks use local files in `mechanical/vendor`. Keep their orig
 ```sh
 python mechanical/board_fit.py --vendor
 python mechanical/check-fit.py --with-vendor
-# Check only the supply, exhaust and rack inlet with their vendor files
-python mechanical/check-fit.py --with-supply --with-ac
+# Check the IEC envelope, supply and exhaust
+python mechanical/check-fit.py --with-supply
 ```
 
 The optional build writes a private version of the same six-board assembly to `vendor/board-fit.step` with separate bounds, clearance and seating checks. Finish [V11](../docs/validation/TEST-PLAN.md#v11-mixer-fit) before releasing hardware.

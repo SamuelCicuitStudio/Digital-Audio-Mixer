@@ -74,7 +74,7 @@ The planned apps for **Android phones and tablets, iPhone, iPad, Windows and mac
 
 Release **WIFI SETUP** after 5 seconds to restore the hotspot. A 15-second hold restores network defaults only. The mixer keeps its settings.
 
-![LINK A and B with IEC, local power rocker and rack AC IN and OUT](visuals/03-rear.svg)
+![LINK A and B with one switched IEC inlet](visuals/03-rear.svg)
 
 Connect LINK B to the next unit’s LINK A. Leave the two ends open. These two RJ45s are dedicated to intermodule audio and timing. Keep them separate from the computer LAN. Every module gets its own power lead. The [chain guide](LINKED-MIXERS.md) covers master placement and disconnections.
 
@@ -84,7 +84,7 @@ The single WI-FI connection serves mixer control. Test the hotspot on both inten
 
 ### Where the power goes
 
-Use the lower IEC inlet for a standard PC power cord or a removable TRUE1 rack dock occupying that same IEC inlet. Keep the mock-up unpowered. The design requires [mechanical exclusion of a second feed](../research/POWER.md#keeping-the-blades-beside-the-rocker-safe). The rocker controls only this mixer. Rack OUT may remain live with the rocker off. Each linked mixer requires its own internal supply. The [rear-panel study](../research/POWER.md#can-several-mixers-share-one-ac-feed) proposes one incoming lead to the top or bottom mixer and a dedicated AC OUT to the next AC IN. The permitted chain length remains open. A single BETTY targets one-cable playback and capture from a PC with sufficient USB-C power output. The current circuit still needs the separate DC feed. [Explore the proposed operating modes](power-modes.html). Budget the analog stages, P48, converter rails, FPGA, management controller, clocking, three wired interfaces, Wi-Fi, local USB interface, PHONES, cooling and possible USB charge load together. The [RPS-65-24 power study](../research/POWER.md#power-bay-selection) uses a purchased 24 V, 65 W board. Temperature and the combined load determine the available USB budget.
+Use one standard computer power cord per mixer. The rear C14 and switch share one opening. In a rack each mixer has local AC power and its own rocker. LINK carries audio and timing only. [Power study](../research/POWER.md#local-power-and-service).
 
 ### Phone charging only
 

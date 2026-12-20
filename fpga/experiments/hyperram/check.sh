@@ -10,5 +10,8 @@ for fixed in 1 0; do
     vvp "$work/mem" | tee "$work/$fixed.log"
     grep -q '^PASS' "$work/$fixed.log"
 done
+iverilog -Wall -g2001 -s tb_burst -o "$work/burst" betty_hyperram.v tb_burst.v
+vvp "$work/burst" | tee "$work/burst.log"
+grep -q '^PASS three PHY-side transfer lengths' "$work/burst.log"
 yosys -q -p "read_verilog betty_hyperram.v; synth -top betty_hyperram; check -assert; stat" -l "$work/synth.log"
 echo "PASS generic synthesis $work"

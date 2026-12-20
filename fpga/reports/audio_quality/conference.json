@@ -1,0 +1,119 @@
+{
+  "scope": "Floating point, two recorded narrators, simulated rooms. No hardware.",
+  "recordings_sha256": {
+    "5703-47212-0000": "a284612b46af0535f7e1873758c4387bb8369f6dbbe192ffdec1f171108f98dd",
+    "3436-172162-0000": "780e482b52f2c8a500356babf60178ce005449cc171a8537eb3ef2961eb3e855"
+  },
+  "sample_rate": 48000,
+  "partition_samples": 256,
+  "partitions": 20,
+  "aec": {
+    "small": {
+      "decay_ms": 220,
+      "drift_ppm": 0,
+      "erle_3_6_db": 22.15,
+      "erle_11_14_db": 23.35,
+      "near_vs_residual_6_9_db": 12.55,
+      "promotions": 381,
+      "erle_10_11_db": 21.19
+    },
+    "long": {
+      "decay_ms": 650,
+      "drift_ppm": 0,
+      "erle_3_6_db": 7.12,
+      "erle_11_14_db": 8.57,
+      "near_vs_residual_6_9_db": 7.63,
+      "promotions": 384,
+      "erle_10_11_db": 7.57
+    },
+    "drift": {
+      "decay_ms": 220,
+      "drift_ppm": 100,
+      "erle_3_6_db": 16.34,
+      "erle_11_14_db": 17.19,
+      "near_vs_residual_6_9_db": 8.84,
+      "promotions": 347,
+      "erle_10_11_db": 15.6
+    },
+    "move": {
+      "decay_ms": 220,
+      "drift_ppm": 0,
+      "erle_3_6_db": 22.15,
+      "erle_11_14_db": 13.67,
+      "near_vs_residual_6_9_db": 12.55,
+      "promotions": 372,
+      "erle_10_11_db": 3.75,
+      "single_filter_11_14_db": -6.83
+    }
+  },
+  "feedback": {
+    "narration": null,
+    "growth_315_hz": {
+      "decision_ms": 260.0,
+      "centre_hz": 304.6875,
+      "refined_hz": 315.092,
+      "centre_hz_tone_rejection_db": 1.94,
+      "refined_hz_tone_rejection_db": 38.65
+    },
+    "growth_997_hz": {
+      "decision_ms": 270.0,
+      "centre_hz": 1007.8125,
+      "refined_hz": 996.889,
+      "centre_hz_tone_rejection_db": 8.04,
+      "refined_hz_tone_rejection_db": 47.03
+    },
+    "growth_1500_hz": {
+      "decision_ms": 250.0,
+      "centre_hz": 1500.0,
+      "refined_hz": 1500.0,
+      "centre_hz_tone_rejection_db": 196.99,
+      "refined_hz_tone_rejection_db": 196.99
+    },
+    "growth_3173_hz": {
+      "decision_ms": 260.0,
+      "centre_hz": 3164.0625,
+      "refined_hz": 3173.252,
+      "centre_hz_tone_rejection_db": 19.01,
+      "refined_hz_tone_rejection_db": 49.96
+    },
+    "sustained_note": null,
+    "musical_crescendo": {
+      "decision_ms": 90.0,
+      "centre_hz": 3164.0625,
+      "refined_hz": 3173.255
+    },
+    "loop_1000_0.85": {
+      "decision": null,
+      "last_half_second_dbfs": -53.21,
+      "manual_reduction_db": 0.02
+    },
+    "loop_1000_1.35": {
+      "decision": {
+        "decision_ms": 330.0,
+        "centre_hz": 1007.8125,
+        "refined_hz": 999.705
+      },
+      "last_half_second_dbfs": -9.66,
+      "manual_reduction_db": 43.59,
+      "suggested_reduction_db": 43.59
+    },
+    "loop_3200_1.35": {
+      "decision": {
+        "decision_ms": 260.0,
+        "centre_hz": 3210.9375,
+        "refined_hz": 3199.905
+      },
+      "last_half_second_dbfs": -9.66,
+      "manual_reduction_db": 43.54,
+      "suggested_reduction_db": 43.54
+    }
+  },
+  "noise_snr_db": [
+    10.87,
+    14.38
+  ],
+  "room_direct_to_error_db": [
+    -5.25,
+    -4.69
+  ]
+}

@@ -41,15 +41,17 @@ def organize(tree):
 
     # W09 enters the steering stage before the local switching converters.
     # J109 supplies AC_24V, never mains. D14 and U86 remain on assembly hold.
-    join("PortPower_Detail", "W09 / isolated DC entry, USB holds, 5 V and bipolar audio",
-         "PortPower_Detail", "Supplies_Detail", order=["J109","U86","U60","U61"])
+    join("PortPower_Detail", "USB PD and W09 / shared DC to digital, audio and P48",
+         "PortPower_Detail", "Supplies_Detail",
+         banks=[("Common loads / either qualified input", ["U60","U61"])],
+         order=["U86","U60","U61"])
     join("Rails", "Local regulators / compare setpoints, returns and power good",
          "PointOfLoad_1", "PointOfLoad_2", banks=[
              ("FPGA core and I/O", ["U62","U63"]),
              ("3.3 V digital and analog", ["U64","U67"]),
              ("PHY core and 2.5 V", ["U65","U66"])],
          order=["U62","U63","U64","U67","U65","U66"])
-    join("Phantom", "P48 / conversion, requests and common cutoff", "Phantom", "MicCutoff_Detail")
+    join("Phantom", "P48 / shared DC, bus protection and 12 mic requests", "Phantom", "MicCutoff_Detail")
     for page in tree["sheets"]:
         if page["id"] not in taken:
             pages.append(page)

@@ -15,7 +15,8 @@ def populate_phantom(b, ic, ti, facts, section, s):
     ic("U80", "Isolated conversion", facts(
         "TRACO Power", "THN 15-2425WI",
         "https://www.tracopower.com/sites/default/files/products/datasheets/thn15wi_datasheet.pdf",
-        "BETTY:THN15WI", Package="1 x 1 inch", Voltage="24V to +/-24V"),
+        "BETTY:THN15WI", Package="1 x 1 inch", Voltage="9-36 V to +/-24 V",
+        Current="315 mA series", Assembly="Study / phantom disabled"),
         "VIN RTN PLUS COM MINUS REM", "24V_IN GND PH_RAW - CHASSIS -")
     note("U80", "Series output. Leave midpoint and remote open. XLR pin 1 returns via CHASSIS.")
     s.c("10u50", "24V_IN", owner="U80")

@@ -58,8 +58,8 @@ def views(browser, cache):
     for name, camera, w, h, yaw, pitch in shots:
         page.set_viewport_size({"width": w, "height": h})
         data = page.evaluate(
-            """([view, yaw, pitch, rack])=>{
-            camera(view);$('dock').checked=rack;heading=yaw;tilt=pitch;
+            """([view, yaw, pitch])=>{
+            camera(view);heading=yaw;tilt=pitch;
             $('dims').checked=false;paint();
             const coords=Object.fromEntries(ports.map(p=> {
                 const [u,v] = project([p.X,p.D,p.Y],'CASE');
@@ -67,7 +67,7 @@ def views(browser, cache):
             }));
             return {image:can.toDataURL(), coords};
         }""",
-            [camera, yaw, pitch, name not in ("hero","desk")],
+            [camera, yaw, pitch],
         )
         (cache / (name + ".png")).write_bytes(png(data["image"]))
         markers[name] = data["coords"]
@@ -103,7 +103,7 @@ def encode(cache, encoder):
         # Only the chassis and the operator's connectors belong in the review.
         if (
             kind not in {"cover", "handle", "panel", "shell", "foot", "part"}
-            and key not in ("AC-IO", "IEC-IN", "rack dock")
+            and key != "IEC-IN"
         ):
             continue
         if key.startswith("W") and key[1:].isdigit():
@@ -124,7 +124,7 @@ def encode(cache, encoder):
     assert offset == len(data)
     assert all(
         counts[k]
-        for k in ("F01", "F12", "MAIN-R", "MAIN-L", "AC-IO", "IEC-IN", "rack dock", "front", "rear", "USB-C", "WIFI-SETUP")
+        for k in ("F01", "F12", "MAIN-R", "MAIN-L", "IEC-IN", "front", "rear", "USB-C", "WIFI-SETUP")
     )
     result = cache / "betty.prc"
     subprocess.run(

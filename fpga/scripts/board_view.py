@@ -5,11 +5,15 @@ import argparse
 import hashlib
 import json
 import re
+import sys
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parents[1]
 REVISION = "AE"
-TOP = BASE / "rtl/top/betty_system.v"
+sys.path.insert(0, str(BASE / "audit"))
+from ae_source import source
+
+TOP = source(BASE / "rtl/top/betty_system.v")
 CONTRACT = BASE / "contracts/betty-system-v0.1.json"
 UI = BASE / "board-ui"
 OUT = UI / "js/generated/board-data.js"
@@ -123,7 +127,7 @@ def render():
     for name in (BASE / "simulation/system.f").read_text().splitlines():
         if (
             name.startswith("rtl/")
-            and hashlib.sha256((BASE / name).read_bytes()).hexdigest()
+            and hashlib.sha256(source(BASE / name).read_bytes()).hexdigest()
             != tested["sha256"][name]
         ):
             raise ValueError(f"Refresh evidence for {name}")
@@ -131,7 +135,7 @@ def render():
     if set(ports["ports"]) != {p["name"] for g in spec["groups"] for p in g["ports"]}:
         raise ValueError("Stale logical connections")
     for path, digest in ports["source_sha256"].items():
-        if hashlib.sha256((BASE / path).read_bytes()).hexdigest() != digest:
+        if hashlib.sha256(source(BASE / path).read_bytes()).hexdigest() != digest:
             raise ValueError(f"Update Yosys connectivity for {path}")
     data = {
         "connections": ports["ports"],

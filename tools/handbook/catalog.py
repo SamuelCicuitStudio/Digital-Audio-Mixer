@@ -24,11 +24,6 @@ APPS = {
         "Set up channels, EQ and monitor sends.",
         "sliders",
     ),
-    "mechanical/fixed-inlets.html": (
-        "Fixed mains inlets / unpowered study",
-        "Compare desk and rack modes and inspect the open safety decisions.",
-        "cube",
-    ),
     "mechanical/board-fit.html": (
         "Enclosure, artwork and board fit",
         "Inspect the finished case, lift the lid and follow each cable to its board.",
@@ -69,7 +64,7 @@ TITLES = {
     "docs/architecture/SYSTEM.md": "System architecture",
     "docs/progress/FPGA-NEXT.md": "FPGA build status and next steps",
     "docs/architecture/BOARD-HANDOFF.md": "Start the BETTY board schematics",
-    "fpga/contracts/physical-pins.csv": "Physical FPGA pin proposal A",
+    "fpga/contracts/physical-pins.csv": "C1 FPGA package pin assignments",
     "fpga/contracts/controller-pins.csv": "Controller and peripheral pins",
     "electronics/interfaces.csv": "Carrier signal positions",
     "docs/architecture/CONTROL-PLAN.md": "Mixer controls and hardware responsibilities",
@@ -227,6 +222,8 @@ CHAPTERS = [
                 "docs/architecture/OFFLINE-UPDATES.md",
                 "firmware/README.md",
                 "firmware/esp32/README.md",
+                "firmware/esp32/partitions.csv",
+                "firmware/pin-evidence.csv",
                 "docs/progress/STATUS.md",
                 "docs/ROADMAP.md",
                 "docs/validation/TEST-PLAN.md",
@@ -317,6 +314,7 @@ CHAPTERS = [
                 "hardware/studio/index.html",
                 "hardware/studio/harness.csv",
                 "hardware/REVIEW.md",
+                "hardware/MAIN-POWER-REVIEW.md",
                 "hardware/traceforge-feedback/README.md",
             ],
             "System map": [
@@ -357,6 +355,8 @@ CHAPTERS = [
                 "fpga/docs/FPGA-RESOURCE-BUDGET.md",
             ],
             "Signal processing": [
+                "fpga/docs/LIVE-SOUND.md",
+                "fpga/docs/LIVE-C1.md",
                 "fpga/docs/MONO-INPUTS.md",
                 "fpga/docs/DSP-ENGINE.md",
                 "fpga/docs/AUDIO-FABRIC.md",
@@ -426,6 +426,7 @@ CHAPTERS = [
                 "LICENSE",
                 "LICENSES/*.txt",
                 "third_party/README.md",
+                "third_party/live_audio/README.md",
             ],
         },
     ),
@@ -444,6 +445,8 @@ CHAPTERS = [
                 "board", "port-map", "clocks", "fifo-proof", "mig-catalog", "restart"
             ),
             "Channels and mix buses": audit_files(
+                "advanced-audio",
+                "live-c1",
                 "eq-",
                 "flex-",
                 "line-dsp",

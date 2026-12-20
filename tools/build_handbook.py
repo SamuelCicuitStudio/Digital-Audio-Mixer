@@ -37,7 +37,8 @@ def tracked():
         for p in data.decode().split("\0")
         if p
         and (
-            p in {"README.md", "PROJECT.md", "LICENSE", "third_party/README.md"}
+            p in {"README.md", "PROJECT.md", "LICENSE", "third_party/README.md",
+                  "third_party/live_audio/README.md"}
             or p in {
                 "DOCUMENTATION-FR-EN-WIFI.pdf",
                 "hardware/README.md",
@@ -46,6 +47,7 @@ def tracked():
                 "hardware/studio/placement.html",
                 "hardware/studio/models.html",
                 "hardware/REVIEW.md",
+                "hardware/MAIN-POWER-REVIEW.md",
                 "hardware/traceforge-feedback/README.md",
                 "hardware/studio/index.html",
                 "hardware/studio/harness.csv",
@@ -284,6 +286,8 @@ def build(refresh=False):
     for filename in [
         "control-ui/assets/brand/betty.svg",
         "mechanical/fit-view.png",
+        "mechanical/board-view.png",
+        "fpga/reports/audit/advanced-audio.svg",
         "mechanical/front-view.png",
         "mechanical/rear-view.png",
         "mechanical/top-view.png",

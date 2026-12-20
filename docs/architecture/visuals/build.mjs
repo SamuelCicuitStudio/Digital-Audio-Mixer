@@ -13,7 +13,7 @@ import {
   analog,
   frontFeatures,
   grips,
-  acEntry, iecEntry,
+  iecEntry,
   rearFeatures,
   outerRadius,
   analogFit,
@@ -139,14 +139,6 @@ const antenna =
 const usb =
   rect(-24, -11, 48, 22, '#05070a', 11, 'stroke="url(#alloy)" stroke-width="5"') +
   rect(-18, -2.8, 36, 5.6, '#48b8db', 2.8);
-const [fw,fh,,fr] = acEntry.flange;
-const ac =
-  rect(-fw*2,-fh*2,fw*4,fh*4,'#161c24',fr*4,'stroke="#4a5159" stroke-width="2"') +
-  [-1,1].map(s=>[-1,1].map(t=>dot(100*s,48.8*t,7,'#10141b','#89929a',2)).join('')).join('') +
-  acEntry.sockets.map(([x,d],i)=>g(x*4,0,
-    dot(0,0,d*2,'#303943','#697580',2) + dot(0,0,d*2-8,'#080b11') +
-    rect(-8,-d*2+4,16,12,'#080b11') + dot(0,0,d*2-17,'#141a20','#626b74',4) +
-    dot(0,0,i?9:6,i?'#06090c':'#bec5ce','#7a848d',2))).join('');
 const [ax,ay,aw,ah] = iecEntry.rocker;
 const [iw,ih,,ir] = iecEntry.flange;
 const iec =
@@ -269,12 +261,9 @@ const rearX = Object.fromEntries(rearFeatures.map((p) => [p.name, mm(p.x)])),
 const rear =
   casework(W, H) +
   overlay('rear') +
-  rect(mm(157),mm(2.9),mm(66),mm(39.1),'#344758',3) +
   rearFeatures
     .map(({ shape, x, y, name }) => use(shape, mm(x), mm(y), 1, 'data-port="' + name + '"'))
-    .join('') +
-  rect(mm(185),mm(42),mm(18.5),mm(32),'#344758',3);
-// Same operator-facing hardware in the two mechanically exclusive states.
+    .join('');
 const wall =
   rect(0, 0, D, H, paint('panel')) +
   rect(0, 0, D, mm(outerRadius), paint('edge')) +
@@ -302,7 +291,7 @@ const core =
     def('combo', combo) +
     def('xlr', xlr) +
     def('front', front),
-  backs = common + def('setup', '<circle r="'+mm(1.5)+'" fill="#060c10"/><circle r="'+mm(1.1)+'" fill="#cbd6da"/>') + def('link', link) + def('ac', ac) + def('iec', iec) + def('rear', rear),
+  backs = common + def('setup', '<circle r="'+mm(1.5)+'" fill="#060c10"/><circle r="'+mm(1.1)+'" fill="#cbd6da"/>') + def('link', link) + def('iec', iec) + def('rear', rear),
   sides = core + def('wall', wall);
 const all = faces + backs.slice(common.length) + sides.slice(core.length);
 
@@ -311,22 +300,16 @@ const all = faces + backs.slice(common.length) + sides.slice(core.length);
   const block = (x,y,w,title,sub) =>
     rect(x,y,w,87,'#ffffff',10,'stroke="#b9d3dd" stroke-width="2"') +
     ink(x+20,y+35,title,24) + note(x+20,y+65,sub,19);
-  const cards = (rack,x) =>
-    rect(x,142,660,252,dark,15) +
-    ink(x+30,189,rack?'02    Rack dock':'01    Desk cord',27,rack?gold:cyan) +
-    ink(x+30,239,rack?'Dock occupies C14':'C13 fits the switched C14',23,white) +
-    ink(x+30,281,rack?'Local off can leave OUT live.':'The rack dock is removed.',19,'#bfced9',400) +
-    ink(x+30,319,rack?'One feed for a qualified chain.':'USB can still carry audio.',19,'#bfced9',400) +
-    g(x+497,322,use('iec'),.96) +
-    (rack ? rect(x+398,155,253,150,'#344758',4)+g(x+525,230,use('ac'),.94)+
-      rect(x+505,301,72,78,'#344758',4)+
-      label(x+467,246,'IN',18,white)+label(x+574,246,'OUT',18,gold)
-     : label(x+498,230,'DOCK REMOVED',16,'#a7c5d1'));
-  draw(31,'power-map','BETTY   /   One switched inlet, two ways to use it',1500,945,
-    'The desk cord and dock cannot occupy the same C14. The local rocker controls only the mixer. Isolated DC goes to MAIN. Cooling and USB limits are monitored on the DC side.',
-    cards(false,60)+cards(true,780)+
-    label(750,442,'BOTH MODES USE THE SAME LOCAL ROCKER',18,sea,'middle',700,2)+
-    block(60,481,300,'Switched C14','KEB2 4302.2002')+arrow(370,525,441,525)+
+  draw(31,'power-map','BETTY   /   Local power',1500,945,
+    'One IEC cord per mixer in a rack. LINK A and LINK B carry audio and timing. Only isolated DC reaches MAIN.',
+    rect(60,142,1380,252,dark,15) +
+    ink(96,195,'REAR    /    AC POWER',24,cyan) +
+    ink(96,247,'One C14 inlet and a local rocker',32,white) +
+    ink(96,298,'Connect a standard C13 cord to each mixer. The rack can use an external power strip.',21,'#bfced9',400) +
+    ink(96,341,'USB-C PD is a separate operating option for one standalone mixer.',21,'#bfced9',400) +
+    g(1240,268,use('iec'),1.56) +
+    label(750,442,'ONE AC INPUT PER MIXER          ·          PROTECTIVE EARTH UNSWITCHED',18,sea,'middle',700,2)+
+    block(60,481,300,'IEC  /  Local switch','AC input to CN1')+arrow(370,525,441,525)+
     block(452,481,310,'RPS-65-24','65 W before derating')+arrow(775,525,942,525)+
     label(855,506,'W09  ·  24 V',19,sea)+
     block(957,481,483,'MAIN  /  J109','Isolated DC input and local converters')+
@@ -336,7 +319,7 @@ const all = faces + backs.slice(common.length) + sides.slice(core.length);
     block(480,689,390,'J111  /  Supply air','W12   ·   10 kΩ temperature probe')+
     block(900,689,540,'STM32  /  Load limits','Faults block requests. No mains switching.')+
     rect(60,819,1380,82,'#ffecd2',12)+
-    ink(88,868,'Unpowered study. The dock, protective measures and chain rating still require independent review.',23,'#78431a'),
+    ink(88,868,'Unpowered study. Protection, earth bonding, wiring and cooling still need independent review.',23,'#78431a'),
     backs);
 }
 const caption = (y, a, b) => ink(62, y, a, 27) + note(62, y + 43, b);
@@ -366,17 +349,17 @@ draw(
   'Betty   /   Expansion and AC power',
   1500,
   816,
-  'Recessed Wi-Fi setup, two LINK sockets, an IEC inlet with a rocker and a TRUE1 TOP inlet and outlet. Front handles project beyond both sides of the body.',
+  'Recessed Wi-Fi setup, two LINK sockets and one IEC inlet with a rocker. Front handles project beyond both sides of the case.',
   g(155, 159, use('brackets') + use('rear'), 1.25) +
     caption(
       647,
       'LINK B → LINK A    /    Connect each mixer to the next',
-      'Rack dock shown. Remove it for a standard IEC desk cord. Keep the prototype unpowered.',
+      'One AC cord per mixer. The rocker switches local AC. Keep this prototype unpowered.',
     ) +
     note(
       62,
       743,
-      'The dock moves the rack connectors 53 mm rearward. Allow more space for plugs and cable bends.',
+      'Both inputs need independent electrical isolation. Reserve room for plugs and cable bends.',
     ),
   backs,
 );
@@ -435,7 +418,7 @@ draw(
     rule(610, 1730) +
     ink(62, 672, 'REAR    /    EQUIPMENT', 22, sea) +
     use('rear', 60, 709, 1.14) +
-    detail(1190, 729, 'POWER', 'IEC or TRUE1 TOP', 'One source at a time.') +
+    detail(1190, 729, 'POWER', 'Switched IEC inlet', 'One cord per mixer.') +
     detail(1190, 859, 'LINK A AND B', 'Mixer expansion only', 'Use NETWORK for computer audio.') +
     detail(1190, 989, 'FRONT CONTROL', 'Wi-Fi, NETWORK and USB-C', 'Wi-Fi carries control only.') +
     note(
@@ -771,11 +754,10 @@ draw(
     ink(1028, 155, 'REAR   /   AUDIO AND POWER PATHS', 21, sea) +
     stack +
     jumpers +
-    repeat(5, (i) => {
-      const y = sy+i*rackStep+mm(22)*z;
-      const a = sx+mm(202.8)*z, b = sx+mm(174.8)*z;
-      return ribbon('M'+a+' '+y+'c0 79 -'+(a-b)+' 79 -'+(a-b)+' '+rackStep,'#f5ab44',7) +
-        dot(a,y,7,'#f5ab44')+dot(b,y+rackStep,7,'#f5ab44');
+    repeat(6, (i) => {
+      const y = sy+i*rackStep+rearY*z, x = sx+mm(201.5)*z;
+      return ribbon('M'+x+' '+y+'h'+(1835-x),'#e79e36',6) +
+        dot(x,y,7,'#f5ab44')+rect(1835,y-12,23,24,dark,3);
     }) +
     g(1359, 1272, laptop, 0.77) +
     ribbon(
@@ -794,7 +776,7 @@ draw(
       'One per 2U tray   /   12U nominal',
       'Standard units shown with Wi-Fi whips removed.',
     ) +
-    detail(112, 1448, 'REAR CABLES', 'LINK B → LINK A', 'Teal / audio. Amber / proposed AC through. Rating pending.') +
+    detail(112, 1448, 'REAR CABLES', 'LINK B → LINK A', 'Teal / audio. Amber / six independent AC cords.') +
     ink(1022, 1327, 'M1   /   MASTER', 22, sea) +
     ink(1022, 1373, 'NETWORK to PC', 26) +
     note(1022, 1422, 'One group in the DAW.', 20),
@@ -1035,7 +1017,7 @@ fullSize(
     note(722, 323, 'PHONES  /  Main L and R', 17) +
     ink(722, 499, 'REAR', 20, sea) +
     note(722, 549, 'LINK B to LINK A on the next unit', 17) +
-    note(722, 591, 'AC OUT to next IN', 17) +
+    note(722, 591, 'One IEC cord per mixer', 17) +
     note(722, 687, 'Allow room for plugs, airflow', 17) +
     note(722, 717, 'and the antenna.', 17),
   sides,
@@ -1077,13 +1059,12 @@ assert.equal((front.match(/href="#combo"/g) || []).length, 12);
 assert.equal((front.match(/href="#xlr"/g) || []).length, 2);
 assert.equal((front.match(/class="status-led"/g) || []).length, 0);
 assert.equal((front.match(/data-front=/g) || []).length, 5);
-assert.equal((rear.match(/data-port=/g) || []).length, 5);
+assert.equal((rear.match(/data-port=/g) || []).length, 4);
 assert.ok(rear.includes('data-port="WIFI SETUP"') && rear.includes('href="#setup"'));
 assert.ok(rear.includes('href="#iec"'));
 for (const id of ['usb', 'antenna']) {
   assert.ok(front.includes('href="#' + id + '"') && !rear.includes('href="#' + id + '"'));
 }
-assert.ok(rear.includes('href="#ac"'));
 assert.equal((front.match(/data-front="WI-FI"/g) || []).length, 1);
 assert.equal((rear.match(/href="#link"/g) || []).length, 2);
 assert.equal((stack.match(/data-module=/g) || []).length, 6);

@@ -10,6 +10,10 @@ For a fixed operating profile, RX and TX denote converter framing on the input a
 
 Frequency-dependent group delay, fixed sample delays and scheduling phase must be accounted for without double-counting converter/serial timing. Determine worst-case latency over supported modes and measure phase response. Converter datasheet reference points matter.
 
+## Live C1 frame schedule
+
+The [live console](../../fpga/docs/LIVE-C1.md#clock-and-frame-contract) spends one more sample interval than the original mixer on output processing. In the system simulation, matrix completion takes at most 616 clocks and the preceding output takes 471 clocks in parallel. Count two frame intervals from matrix launch to converter enqueue, 20.83 µs at 96 kHz. FIFO occupancy and converter group delay still require measurement. Avoid counting the parallel jobs again in the sum.
+
 ## Illustrative budget at 96 kHz
 
 | Stage | Planning allocation | Evidence |
@@ -23,7 +27,7 @@ Frequency-dependent group delay, fixed sample delays and scheduling phase must b
 | **Total** | **211.67 µs** | Planning sum, not measured |
 | Remaining against 250 µs target | 38.33 µs | Planning headroom only |
 
-Previous discussions identified AK5578 and AK4458 short-delay modes as possible candidates; verify exact datasheet revision, mode/rate support and measurement reference before using any numerical device delays. A 150 µs stretch goal requires a tighter verified budget.
+Confirm CS5308P and CS4308P group delay in the selected filter modes and identify where each converter measurement starts and ends. The ADC and DAC numbers above are allowances.
 
 ## Serial audio and DSP scaling
 

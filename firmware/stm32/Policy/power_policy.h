@@ -22,6 +22,10 @@ struct limits {
     uint32_t ac_mw, mixer_mw, reserve_mw;
     uint16_t sink_ma, source_ma;
     bool input_ok, output_ok, device_ok, msc_ok, midi_ok, audio_host_ok;
+    // Total DC-bus load at each input count 0..12, excluding reserve.
+    // Each entry covers the worst valid patch, including eligible P48,
+    // loaded AUX, fixed outputs, cooling, startup and conversion losses.
+    uint32_t patch_mw[13];
 };
 struct snapshot {
     enum partner partner;

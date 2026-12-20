@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BETTY • Voice comparison</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101820;color:#edf3f7;font:17px/1.5 system-ui}
+main{max-width:780px;margin:auto;padding:6vh 5vw}header{font-weight:800;letter-spacing:.12em;color:#75caff}
+h1{font-size:clamp(27px,5vw,38px);line-height:1.16}h2{font-size:22px;margin-top:0}
+section{background:#1d2a36;border:1px solid #394654;border-radius:14px;padding:18px;margin:16px 0}
+p,small{color:#bdcbd6}button{border-radius:7px;border:1px solid #668396;padding:10px 14px;margin:0 6px 8px 0;
+background:#17202a;color:#fff;font:inherit;cursor:pointer}button[aria-pressed=true]{background:#80cff9;color:#0a1825}
+audio{display:block;width:100%;margin-top:12px}a{color:#86ceff}strong{color:#ffc374}
+</style>
+<main><header>BETTY &nbsp; / &nbsp; LISTENING LAB</header>
+<h1>Can you hear the person in the room?</h1>
+<p><strong>Offline algorithm tests</strong> using recorded speech in simulated rooms. The clips share a fixed gain. Start at a low volume. Choose A or B to switch at the same position. Changing clips may cause a short pause.</p>
+<div id="tests"></div>
+<small>Speech from LibriSpeech, Garth Comira and Anders Lankford, via
+<a href="https://librosa.org/doc/latest/recordings.html">librosa</a> and
+<a href="https://www.openslr.org/12/">OpenSLR 12</a> under
+<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+Recordings resampled, mixed with simulated acoustics and processed locally. These are listening examples, independent of the live stage monitor path.</small>
+</main>
+<script>
+const cases=[
+['Remote call','From 6 to 9 seconds, two people speak. Listen for the local voice while the loudspeaker echo fades.','echo-mic','echo-processed','Microphone','Echo reduction'],
+['Microphone moved','At 10 seconds the room response changes. Compare the last three seconds.','moved-single','moved-dual','Single filter','Two filters'],
+['Fan noise','Listen to the gaps in the narration and the ends of words.','fan-mic','fan-processed','Fan and speech','Noise reduction'],
+['Room reflections','Listen for lost consonants as well as a shorter room sound. This treatment is experimental.','room-mic','room-processed','Reverberant room','Late energy mask']
+];
+for(const [title,hint,a,b,l,r] of cases){
+ const s=document.createElement('section');
+ s.innerHTML='<h2>'+title+'</h2><p>'+hint+'</p><button aria-pressed="true">A · '+l+'</button><button aria-pressed="false">B · '+r+'</button><audio controls preload="metadata"></audio>';
+ const player=s.querySelector('audio'),keys=s.querySelectorAll('button');
+ player.src=a+'.wav';player.volume=.25;
+ player.onplay=()=>document.querySelectorAll('audio').forEach(x=>{if(x!==player)x.pause()});
+ keys.forEach((key,i)=>key.onclick=()=>{
+   const pos=player.ended?0:player.currentTime,resume=!player.paused;
+   keys.forEach(k=>k.setAttribute('aria-pressed',String(k===key)));
+   player.src=[a,b][i]+'.wav';
+   player.onloadedmetadata=()=>{player.currentTime=pos;if(resume)player.play().catch(()=>{})};
+ });
+ s.id=a.split('-')[0];document.getElementById('tests').append(s);
+}
+</script>
+</html>

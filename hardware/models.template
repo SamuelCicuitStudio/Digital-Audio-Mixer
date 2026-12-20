@@ -68,7 +68,7 @@ function pick(i){
  el('boardfile').href=key+'/BETTY-'+key+'.kicad_pcb';el('list').textContent=key+' · both faces';el('search').value='';fill()
 }
 data.images.forEach(([key,side],i)=>{const b=document.createElement('button');b.textContent=key+(side==='top'?' · F':' · B');b.onclick=()=>pick(i);el('views').append(b)})
-function supplyMap(balls,grid,readout,sheet){
+function supplyMap(balls,grid,readout){
 const parts=data.parts.filter(p=>p.board==='MAIN'&&balls.some(a=>a.capacitor===p.ref))
 const xs=[...new Set(parts.map(p=>+p.x_mm))].sort((a,b)=>b-a),ys=[...new Set(parts.map(p=>+p.y_mm))].sort((a,b)=>a-b)
 for(const p of parts.sort((a,b)=>a.y_mm-b.y_mm||b.x_mm-a.x_mm)){
@@ -79,10 +79,10 @@ for(const p of parts.sort((a,b)=>a.y_mm-b.y_mm||b.x_mm-a.x_mm)){
  b.onclick=()=>{
   el(grid).querySelectorAll('button').forEach(c=>c.setAttribute('aria-pressed',c===b))
   el(readout).textContent=p.ref+' · '+a.ball+' · '+a.pad1_to_ball_xy_mm+' mm XY · Board coordinates '+p.x_mm+', '+p.y_mm+' mm · '
-  const link=document.createElement('a');link.href='MAIN/handoff/BETTY-MAIN.pdf#page='+sheet;link.textContent='Sheet '+sheet;el(readout).append(link)
+  const sheet=a.page,link=document.createElement('a');link.href='MAIN/handoff/BETTY-MAIN.pdf#page='+sheet;link.textContent='Sheet '+sheet;el(readout).append(link)
  };el(grid).append(b)
 }
 }
-supplyMap(data.balls,'grid','readout',63);supplyMap(data.memory,'ramgrid','ramout',74)
+supplyMap(data.balls,'grid','readout');supplyMap(data.memory,'ramgrid','ramout')
 el('search').oninput=fill;pick(1);el('C529').click();el('C589').click()
 </script></html>

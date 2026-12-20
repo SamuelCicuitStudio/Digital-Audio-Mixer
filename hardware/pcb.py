@@ -356,6 +356,12 @@ def main(b):
     for ref,x,y in (("U10",91,35),("U11",91,44),("U12",91,26),("U13",55,40),
                     ("U14",57,51),("U15",91,61)):
         b.place(ref,x,y,locked=False)
+    # Second-side clock dividers sit behind the clock generator. Leave U1
+    # and U2 ball fields and the two STM32 bypass rows free on the back.
+    for ref,x,y in (("U41",64,12), ("U42",64,19), ("U43",74,19),
+                    ("U89",74,12), ("U74",92,25), ("U85",122,64)):
+        b.place(ref,x,y,0,rear=True,locked=False)
+    b.place("U75",99,17,0,locked=False)
     stm_supply(b)
     # U6 BGA by U1 bank 34. Place capacitors opposite their supply balls.
     b.place("U6",55.8,32,locked=False)

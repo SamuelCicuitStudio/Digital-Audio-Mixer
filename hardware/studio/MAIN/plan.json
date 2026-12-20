@@ -108,8 +108,8 @@
     {
       "kind": "design",
       "ref": "U4",
-      "text": "Master SPI x1 at start. Verify density, QE state and pull values.",
-      "source": "AMD UG470"
+      "text": "Master SPI x1 at start. PUDC_B pulled to VCCO_14 by 1K.",
+      "source": "AMD UG475 p22 / UG470"
     },
     {
       "kind": "design",
@@ -132,8 +132,8 @@
     {
       "kind": "design",
       "ref": "U5",
-      "text": "SafeMode until patch. Check VBUS transients and protection. Hold D14 and U86 open.",
-      "source": "TPS25751D table 5-1"
+      "text": "U85 patch required. Verify SafeMode straps, boot and VBUS protection.",
+      "source": "TPS25751D table 8-6"
     },
     {
       "kind": "design",
@@ -144,8 +144,8 @@
     {
       "kind": "design",
       "ref": "U61",
-      "text": "Common bonded to GND. Check module height, noise, current and heat.",
-      "source": "TEN 15 series dual pinout"
+      "text": "9-36 V in. Pin 6 open is ON. COM bonded to GND. Derate above 60 C.",
+      "source": "THN 15WI pp1,3,4"
     },
     {
       "kind": "design",
@@ -1928,14 +1928,22 @@
     },
     {
       "id": "PortPower_Detail",
-      "title": "W09 / isolated DC entry, USB holds, 5 V and bipolar audio",
+      "title": "USB PD and W09 / shared DC to digital, audio and P48",
       "blocks": [
-        "J109",
         "U86",
         "U60",
         "U61"
       ],
-      "ordered": true
+      "ordered": true,
+      "channelBanks": [
+        {
+          "title": "Common loads / either qualified input",
+          "blocks": [
+            "U60",
+            "U61"
+          ]
+        }
+      ]
     },
     {
       "id": "Rails",
@@ -1975,7 +1983,7 @@
     },
     {
       "id": "Phantom",
-      "title": "P48 / conversion, requests and common cutoff",
+      "title": "P48 / shared DC, bus protection and 12 mic requests",
       "blocks": [
         "U81",
         "U87"
@@ -2292,7 +2300,6 @@
         "Group_R236"
       ],
       "DC_Rails": [
-        "J109",
         "U60",
         "U61",
         "U62",
@@ -3111,50 +3118,6 @@
           "LEVEL_REF",
           "LEVEL_WIPER"
         ]
-      }
-    },
-    {
-      "id": "J109",
-      "title": "W09 / 2 contacts",
-      "renderer": "device",
-      "model": {
-        "devices": [
-          {
-            "reference": "J109",
-            "part": "B2P-VH",
-            "pins": [
-              {
-                "number": "1",
-                "name": "Pin_1",
-                "net": "AC_24V",
-                "type": "power_out"
-              },
-              {
-                "number": "2",
-                "name": "Pin_2",
-                "net": "GND",
-                "type": "power_out"
-              }
-            ],
-            "symbol": "Connector_Generic:Conn_01x02",
-            "footprint": "Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical",
-            "ic_fields": {
-              "Description": "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)",
-              "Manufacturer": "JST",
-              "MPN": "B2P-VH",
-              "Datasheet": "https://www.jst-mfg.com/product/pdf/eng/eVH.pdf"
-            }
-          }
-        ],
-        "components": [],
-        "layout": {},
-        "power_nets": [
-          "AC_24V"
-        ],
-        "ground_nets": [
-          "GND"
-        ],
-        "signal_nets": []
       }
     },
     {
@@ -7801,7 +7764,7 @@
               },
               {
                 "number": "D13",
-                "name": "PA14(JTCK",
+                "name": "PA14",
                 "net": "SWCLK",
                 "type": "bidirectional",
                 "group": "SWCLK",
@@ -7899,7 +7862,7 @@
               },
               {
                 "number": "E12",
-                "name": "PA13(JTMS",
+                "name": "PA13",
                 "net": "SWDIO",
                 "type": "bidirectional",
                 "group": "SWDIO",
@@ -21442,7 +21405,7 @@
     },
     {
       "id": "U60",
-      "title": "24 V to digital 5 V",
+      "title": "Shared DC to digital 5 V",
       "renderer": "circuit",
       "model": {
         "devices": [
@@ -21807,29 +21770,29 @@
     },
     {
       "id": "U61",
-      "title": "Dual audio supply",
+      "title": "Audio / shared DC to +/-5 V",
       "renderer": "circuit",
       "model": {
         "devices": [
           {
             "reference": "U61",
-            "part": "TEN 15-2421",
+            "part": "THN 15-2421WI",
             "pins": [
               {
                 "number": "1",
-                "name": "IN+",
+                "name": "VIN",
                 "net": "24V_IN",
                 "type": "passive"
               },
               {
                 "number": "2",
-                "name": "IN-",
+                "name": "RTN",
                 "net": "GND",
                 "type": "passive"
               },
               {
                 "number": "3",
-                "name": "OUT+",
+                "name": "PLUS",
                 "net": "AVP5",
                 "type": "power_out"
               },
@@ -21841,15 +21804,26 @@
               },
               {
                 "number": "5",
-                "name": "OUT-",
+                "name": "MINUS",
                 "net": "AVN5",
                 "type": "power_out"
+              },
+              {
+                "number": "6",
+                "name": "REM",
+                "type": "passive",
+                "nc": true
               }
             ],
+            "footprint": "BETTY:THN15WI",
             "ic_fields": {
               "Manufacturer": "TRACO Power",
-              "MPN": "TEN 15-2421",
-              "Datasheet": "https://www.tracopower.com/int/model/ten-15-2421"
+              "MPN": "THN 15-2421WI",
+              "Datasheet": "https://www.tracopower.com/sites/default/files/products/datasheets/thn15wi_datasheet.pdf",
+              "Package": "1 x 1 inch",
+              "Voltage": "9-36 V to +/-5 V",
+              "Current": "1.5 A per rail",
+              "Assembly": "Study / verify both rails and temperature"
             }
           }
         ],
@@ -23693,7 +23667,9 @@
               "MPN": "THN 15-2425WI",
               "Datasheet": "https://www.tracopower.com/sites/default/files/products/datasheets/thn15wi_datasheet.pdf",
               "Package": "1 x 1 inch",
-              "Voltage": "24V to +/-24V"
+              "Voltage": "9-36 V to +/-24 V",
+              "Current": "315 mA series",
+              "Assembly": "Study / phantom disabled"
             }
           },
           {
@@ -34583,6 +34559,32 @@
               "Voltage": "60V",
               "Current": "5A",
               "Assembly": "HOLD / do not fit"
+            }
+          },
+          {
+            "reference": "J109",
+            "part": "B2P-VH",
+            "pins": [
+              {
+                "number": "1",
+                "name": "Pin_1",
+                "net": "AC_24V",
+                "type": "power_out"
+              },
+              {
+                "number": "2",
+                "name": "Pin_2",
+                "net": "GND",
+                "type": "power_out"
+              }
+            ],
+            "symbol": "Connector_Generic:Conn_01x02",
+            "footprint": "Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical",
+            "ic_fields": {
+              "Description": "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)",
+              "Manufacturer": "JST",
+              "MPN": "B2P-VH",
+              "Datasheet": "https://www.jst-mfg.com/product/pdf/eng/eVH.pdf"
             }
           }
         ],
@@ -61802,15 +61804,15 @@
           {
             "ref": "R233",
             "kind": "R",
-            "value": "4K7",
+            "value": "1K",
             "between": [
               "PUDC_B",
               "1V8"
             ],
             "fields": {
               "Manufacturer": "Yageo",
-              "MPN": "RC0603FR-074K7L",
-              "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-074K7L",
+              "MPN": "RC0603FR-071KL",
+              "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-071KL",
               "Package": "0603",
               "Tolerance": "1%",
               "Power": "0.1W",

@@ -7,7 +7,7 @@ def supplies(b, ic, ti, facts, section, s):
     section("Supplies", "U60", "U61")
     ic(
         "U60",
-        "24 V to digital 5 V",
+        "Shared DC to digital 5 V",
         ti("TPSM63606RDLR", "tpsm63606"),
         "VIN1 SW CBOOT RBOOT VLDOIN AGND VCC OUT1 OUT2 FB AGND RT PG EN NC VIN2 PGND PGND PGND PGND",
         "24V_IN - - - 5V GND - 5V 5V BUCK_FB GND BUCK_RT PG_5V 24V_IN - 24V_IN GND GND GND GND",
@@ -28,15 +28,18 @@ def supplies(b, ic, ti, facts, section, s):
     )
     ic(
         "U61",
-        "Dual audio supply",
-        facts("TRACO Power", "TEN 15-2421", "https://www.tracopower.com/int/model/ten-15-2421"),
-        "IN+ IN- OUT+ COM OUT-",
-        "24V_IN GND AVP5 GND AVN5",
+        "Audio / shared DC to +/-5 V",
+        facts("TRACO Power", "THN 15-2421WI",
+              "https://www.tracopower.com/sites/default/files/products/datasheets/thn15wi_datasheet.pdf",
+              "BETTY:THN15WI", Package="1 x 1 inch", Voltage="9-36 V to +/-5 V",
+              Current="1.5 A per rail", Assembly="Study / verify both rails and temperature"),
+        "VIN RTN PLUS COM MINUS REM",
+        "24V_IN GND AVP5 GND AVN5 -",
     )
     b.note(
         "U61",
-        "Common bonded to GND. Check module height, noise, current and heat.",
-        "TEN 15 series dual pinout",
+        "9-36 V in. Pin 6 open is ON. COM bonded to GND. Derate above 60 C.",
+        "THN 15WI pp1,3,4",
         "design",
     )
     for i, (rail, setpoint) in enumerate(

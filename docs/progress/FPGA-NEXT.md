@@ -1,8 +1,10 @@
 # FPGA build status and next steps
 
-**For TraceForge, start with [the board handoff](../architecture/BOARD-HANDOFF.md).** It includes ten independent outlines, eleven interface drawings, component decisions and the [48 and 96 kHz timing checks](../../fpga/reports/audit/vivado-AE-audio.json). The 187-pin result below applies only to the parallel prototype.
+**20 December 2026** · The [live C1 build](../../fpga/docs/LIVE-C1.md) and [MAIN review brief](../../hardware/MAIN-REVIEW-PROMPT.md) govern the next schematic review. Use the 95 application pads and translated SPI/SAI timing. Retain the earlier parallel work below as historical evidence.
 
-**18 December 2026 · Revision AE** passed routing and timing on the [proposed parallel interface](../../fpga/reports/audit/vivado-AE-peer.json). All 81,270 nets routed. The FPGA still runs at 125/50/50 MHz. The external device on the 125 MHz bus must use a reference delayed by **2.50 ± 0.10 ns** relative to the FPGA clock pin. The selected phase is a board design requirement. It has not been measured.
+## Historical parallel interface
+
+**18 December 2026 · Revision AE** passed routing and timing on the [proposed parallel interface](../../fpga/reports/audit/vivado-AE-peer.json). All 81,270 nets routed. The FPGA still runs at 125/50/50 MHz. The external device on the 125 MHz bus must use a reference delayed by **2.50 ± 0.10 ns** relative to the FPGA clock pin. The selected phase was a parallel prototype requirement. It has not been measured.
 
 **Use the right checkpoint.** In the local workspace open `fpga/build/vivado/aereg4/peer2500/route.dcp`. The parent `aereg4/route.dcp` uses the earlier 3 ns phase and fails hold. The [reproduction guide](../../fpga/projects/vivado/README.md#revision-ae-parallel-prototype) explains both reports.
 

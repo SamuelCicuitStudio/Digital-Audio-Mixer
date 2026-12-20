@@ -1,12 +1,22 @@
-# BETTY engineering handoff · 19 December 2026
+# BETTY engineering handoff · 20 December 2026
+
+## Review order for C1
+
+**Live mixer first** · Read [the current 95-pad implementation](fpga/docs/LIVE-C1.md) and its [MAIN handoff](fpga/docs/LIVE-C1.md#main-schematic-handoff). Preserve Main on U33 OUT5/6. Use OUT7/8 for private cue after independent reconstruction and mute review. Leave the two original NC pairs visible in the discrepancy list until the schematic is changed. Check U15, U10, U40–U43 and the two SAI clock directions. The local mixer uses internal effects RAM. External memory and the three physical networking interfaces remain disabled in this build.
+
+Begin with [the feature list](docs/FEATURES.md), [the USB-to-P48 walkthrough](hardware/MAIN-POWER-REVIEW.md) and [the MAIN review brief](hardware/MAIN-REVIEW-PROMPT.md). One qualified PD input must support every valid FLEX split including twelve P48 inputs. USB-only LINK and USB output are inhibited. The source rating and hardware remain open. Keep the switched IEC mock-up unpowered.
+
+The [pin register](firmware/pin-evidence.csv) separates assignment, build coverage and hardware evidence. Boot, Appli and ESP-IDF 5.5.1 build separately. The [C1 FPGA diagnostic](fpga/projects/vivado/c1_pins.tcl) routed all 95 fabric ports with the reviewed bank and ball assignments. It leaves the physical outputs disabled. Product audio, networking, memory timing and final pin approval still require separate review. Keep the existing CubeMX project under firmware/stm32/BETTY.
+
+Use [the component register](hardware/studio/3dmodels/placements.csv) to check the seven new MAIN seats. The two THN converters still need space. Preserve the KiCad layout of Front_R_Cable when regenerating MAIN. Check the new native export against the Studio netlist before publication.
 
 ## C1 power and cooling review
 
-Start with [the interface drawing](docs/architecture/visuals/31-power-map.svg), [the dock and desk views](mechanical/board-fit.html#ac), [the supply bay](mechanical/board-fit.html#bay) and [the current schematic gallery](hardware/studio/index.html). C1 uses six custom boards, a purchased RPS-65-24 on a carrier and an optional removable TRUE1 dock occupying the switched IEC inlet. Use **Assembly layers → Rack dock** to show or hide it. Keep the mock-up unpowered. No mains wiring or protective design is released.
+Start with [the power drawing](docs/architecture/visuals/31-power-map.svg), [rear panel](mechanical/board-fit.html#ac), [supply bay](mechanical/board-fit.html#bay) and [schematic gallery](hardware/studio/index.html). C1 uses six custom boards, a purchased RPS-65-24 and one SCHURTER KEB2 4302.2002 switched C14 candidate. Each linked mixer requires its own AC cord. No mains distribution between mixers. Keep the mock-up unpowered.
 
-[MAIN](hardware/studio/MAIN/BETTY-MAIN.kicad_pro) has 58 sheets. Read U2 on 35 and cooling on 52. The [RPS assembly](hardware/studio/RPS/BETTY-RPS.kicad_pro) documents the purchased supply and W09. The [fixed-inlet study](mechanical/fixed-inlets.html) is unpowered. No transfer device is released. The STM32 reads U82 P14, the 5 V exhaust tachometer and the inlet probe. Its full-speed command is independent of the proof of airflow. USB power paths and firmware grants stay disabled. [Firmware build instructions](firmware/README.md#cooling-and-admission) cover the pin map, separate images and host tests. Keep one low-priority Python job active at a time.
+[MAIN](hardware/studio/MAIN/BETTY-MAIN.kicad_pro) has 58 sheets. Read U2 on 35 and cooling on 52. The [RPS assembly](hardware/studio/RPS/BETTY-RPS.kicad_pro) documents the purchased supply and W09. The [rear inlet](mechanical/board-fit.html#ac) is a fit study. No mains wiring is released. The STM32 reads U82 P14, the 5 V exhaust tachometer and the inlet probe. Its full-speed command is independent of the proof of airflow. USB power paths and firmware grants stay disabled. [Firmware build instructions](firmware/README.md#cooling-and-admission) cover the pin map, separate images and host tests. Keep one low-priority Python job active at a time.
 
-The [review register](hardware/REVIEW.md) tracks the remaining prototype work. Resolve the ten missing footprints, three shield contacts, USB harness rating and DC monitors before releasing MAIN. Prove tolerance, retention and safety independently. The placement study contains no copper routing. The following entries describe earlier revisions only.
+The [review register](hardware/REVIEW.md) tracks the remaining prototype work. Resolve the nine missing footprints, three shield contacts, USB harness rating and DC monitors before releasing MAIN. Prove tolerance, retention and safety independently. The placement study contains no copper routing. The following entries describe earlier revisions only.
 
 ## Historical record through 18 December
 

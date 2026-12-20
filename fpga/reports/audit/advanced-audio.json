@@ -1,0 +1,743 @@
+{
+  "scope": "Budget only. No audio timing, electronics, RAM PHY or release qualification.",
+  "baseline": {
+    "part": "xc7a200tfbg484-2",
+    "route": "dea1bc94c4e90ac96d8645b5d54ecaf3fa08fa39ffa98108abd862c0c82c9f12",
+    "rtl_checked": 31,
+    "rtl_different": [
+      "rtl/audio_interfaces/serial_audio.v",
+      "rtl/audio_interfaces/audio_bridge.v",
+      "rtl/mixer/system_mixer.v",
+      "rtl/top/betty_system.v"
+    ],
+    "resources": {
+      "Slice LUTs": {
+        "used": 38671.0,
+        "available": 134600
+      },
+      "Slice Registers": {
+        "used": 44062.0,
+        "available": 269200
+      },
+      "Slice": {
+        "used": 15991.0,
+        "available": 33650
+      },
+      "Block RAM Tile": {
+        "used": 131.5,
+        "available": 365
+      },
+      "DSPs": {
+        "used": 251.0,
+        "available": 740
+      },
+      "Bonded IOB": {
+        "used": 187.0,
+        "available": 285
+      },
+      "BUFGCTRL": {
+        "used": 3.0,
+        "available": 32
+      }
+    },
+    "parallel_peer_only": {
+      "setup": {
+        "worst_ns": 0.015,
+        "total_negative_ns": 0.0,
+        "failing": 0,
+        "endpoints": 134782
+      },
+      "hold": {
+        "worst_ns": 0.044,
+        "total_negative_ns": 0.0,
+        "failing": 0,
+        "endpoints": 134730
+      },
+      "pulse_width": {
+        "worst_ns": 2.87,
+        "total_negative_ns": 0.0,
+        "failing": 0,
+        "endpoints": 48793
+      }
+    }
+  },
+  "phones": {
+    "U33_NC": {
+      "OUT8N": 24,
+      "OUT8P": 25,
+      "OUT7N": 26,
+      "OUT7P": 27
+    },
+    "live_cue_slots": [
+      14,
+      15
+    ],
+    "physical_cue": false
+  },
+  "reference_model_comparison": [
+    {
+      "rate": 48000,
+      "three_algorithms_12_mics_short_echo_only": {
+        "tiles": 587.5,
+        "use_percent": 160.96,
+        "under_review_line": false,
+        "within_device": false
+      }
+    },
+    {
+      "rate": 96000,
+      "three_algorithms_12_mics_short_echo_only": {
+        "tiles": 1007.5,
+        "use_percent": 276.03,
+        "under_review_line": false,
+        "within_device": false
+      }
+    },
+    {
+      "rate": 192000,
+      "three_algorithms_12_mics_short_echo_only": {
+        "tiles": 1859.5,
+        "use_percent": 509.45,
+        "under_review_line": false,
+        "within_device": false
+      }
+    }
+  ],
+  "local_splits": [
+    {
+      "local": 0,
+      "usb": 0,
+      "linked": 0,
+      "terms": 14,
+      "clocks": 112,
+      "admitted": true
+    },
+    {
+      "local": 1,
+      "usb": 0,
+      "linked": 0,
+      "terms": 14,
+      "clocks": 112,
+      "admitted": true
+    },
+    {
+      "local": 2,
+      "usb": 0,
+      "linked": 0,
+      "terms": 26,
+      "clocks": 124,
+      "admitted": true
+    },
+    {
+      "local": 3,
+      "usb": 0,
+      "linked": 0,
+      "terms": 36,
+      "clocks": 134,
+      "admitted": true
+    },
+    {
+      "local": 4,
+      "usb": 0,
+      "linked": 0,
+      "terms": 44,
+      "clocks": 142,
+      "admitted": true
+    },
+    {
+      "local": 5,
+      "usb": 0,
+      "linked": 0,
+      "terms": 50,
+      "clocks": 148,
+      "admitted": true
+    },
+    {
+      "local": 6,
+      "usb": 0,
+      "linked": 0,
+      "terms": 54,
+      "clocks": 152,
+      "admitted": true
+    },
+    {
+      "local": 7,
+      "usb": 0,
+      "linked": 0,
+      "terms": 56,
+      "clocks": 154,
+      "admitted": true
+    },
+    {
+      "local": 8,
+      "usb": 0,
+      "linked": 0,
+      "terms": 56,
+      "clocks": 154,
+      "admitted": true
+    },
+    {
+      "local": 9,
+      "usb": 0,
+      "linked": 0,
+      "terms": 54,
+      "clocks": 152,
+      "admitted": true
+    },
+    {
+      "local": 10,
+      "usb": 0,
+      "linked": 0,
+      "terms": 50,
+      "clocks": 148,
+      "admitted": true
+    },
+    {
+      "local": 11,
+      "usb": 0,
+      "linked": 0,
+      "terms": 44,
+      "clocks": 142,
+      "admitted": true
+    },
+    {
+      "local": 12,
+      "usb": 0,
+      "linked": 0,
+      "terms": 36,
+      "clocks": 134,
+      "admitted": true
+    }
+  ],
+  "scenes": [
+    {
+      "local": 8,
+      "usb": 2,
+      "linked": 0,
+      "terms": 68,
+      "clocks": 166,
+      "admitted": true
+    },
+    {
+      "local": 8,
+      "usb": 0,
+      "linked": 4,
+      "terms": 80,
+      "clocks": 178,
+      "admitted": true
+    },
+    {
+      "local": 8,
+      "usb": 0,
+      "linked": 12,
+      "terms": 128,
+      "clocks": 226,
+      "admitted": false
+    },
+    {
+      "local": 0,
+      "usb": 0,
+      "linked": 12,
+      "terms": 168,
+      "clocks": 266,
+      "admitted": false
+    }
+  ],
+  "live": [
+    {
+      "rate": 48000,
+      "detectors": 2,
+      "bram": {
+        "tiles": 215.5,
+        "use_percent": 59.04,
+        "under_review_line": true,
+        "within_device": true
+      },
+      "output_slots_per_lane": 448,
+      "fx_slot_allowance": 400,
+      "budget_per_lane": 2083,
+      "analysis_slots": 514,
+      "analysis_lanes": 1,
+      "analysis_budget_per_lane": 2083,
+      "minimum_total_dsp": 291,
+      "with_pa_and_aux": {
+        "bram": {
+          "tiles": 216.0,
+          "use_percent": 59.18,
+          "under_review_line": true,
+          "within_device": true
+        },
+        "dsp": 335
+      },
+      "delay_bytes": 844800,
+      "u6_percent": 10.07,
+      "screen_pass": true
+    },
+    {
+      "rate": 48000,
+      "detectors": 4,
+      "bram": {
+        "tiles": 259.5,
+        "use_percent": 71.1,
+        "under_review_line": false,
+        "within_device": true
+      },
+      "output_slots_per_lane": 448,
+      "fx_slot_allowance": 400,
+      "budget_per_lane": 2083,
+      "analysis_slots": 1028,
+      "analysis_lanes": 1,
+      "analysis_budget_per_lane": 2083,
+      "minimum_total_dsp": 291,
+      "with_pa_and_aux": {
+        "bram": {
+          "tiles": 260.0,
+          "use_percent": 71.23,
+          "under_review_line": false,
+          "within_device": true
+        },
+        "dsp": 335
+      },
+      "delay_bytes": 844800,
+      "u6_percent": 10.07,
+      "screen_pass": false
+    },
+    {
+      "rate": 96000,
+      "detectors": 2,
+      "bram": {
+        "tiles": 215.5,
+        "use_percent": 59.04,
+        "under_review_line": true,
+        "within_device": true
+      },
+      "output_slots_per_lane": 448,
+      "fx_slot_allowance": 400,
+      "budget_per_lane": 1041,
+      "analysis_slots": 766,
+      "analysis_lanes": 1,
+      "analysis_budget_per_lane": 2083,
+      "minimum_total_dsp": 291,
+      "with_pa_and_aux": {
+        "bram": {
+          "tiles": 216.0,
+          "use_percent": 59.18,
+          "under_review_line": true,
+          "within_device": true
+        },
+        "dsp": 335
+      },
+      "delay_bytes": 1689600,
+      "u6_percent": 20.14,
+      "screen_pass": true
+    },
+    {
+      "rate": 96000,
+      "detectors": 4,
+      "bram": {
+        "tiles": 259.5,
+        "use_percent": 71.1,
+        "under_review_line": false,
+        "within_device": true
+      },
+      "output_slots_per_lane": 448,
+      "fx_slot_allowance": 400,
+      "budget_per_lane": 1041,
+      "analysis_slots": 1532,
+      "analysis_lanes": 1,
+      "analysis_budget_per_lane": 2083,
+      "minimum_total_dsp": 291,
+      "with_pa_and_aux": {
+        "bram": {
+          "tiles": 260.0,
+          "use_percent": 71.23,
+          "under_review_line": false,
+          "within_device": true
+        },
+        "dsp": 335
+      },
+      "delay_bytes": 1689600,
+      "u6_percent": 20.14,
+      "screen_pass": false
+    },
+    {
+      "rate": 192000,
+      "detectors": 2,
+      "bram": {
+        "tiles": 215.5,
+        "use_percent": 59.04,
+        "under_review_line": true,
+        "within_device": true
+      },
+      "output_slots_per_lane": 448,
+      "fx_slot_allowance": 400,
+      "budget_per_lane": 520,
+      "analysis_slots": 1022,
+      "analysis_lanes": 1,
+      "analysis_budget_per_lane": 2083,
+      "minimum_total_dsp": 291,
+      "with_pa_and_aux": {
+        "bram": {
+          "tiles": 216.0,
+          "use_percent": 59.18,
+          "under_review_line": true,
+          "within_device": true
+        },
+        "dsp": 335
+      },
+      "delay_bytes": 3379200,
+      "u6_percent": 40.28,
+      "screen_pass": true
+    },
+    {
+      "rate": 192000,
+      "detectors": 4,
+      "bram": {
+        "tiles": 259.5,
+        "use_percent": 71.1,
+        "under_review_line": false,
+        "within_device": true
+      },
+      "output_slots_per_lane": 448,
+      "fx_slot_allowance": 400,
+      "budget_per_lane": 520,
+      "analysis_slots": 2044,
+      "analysis_lanes": 1,
+      "analysis_budget_per_lane": 2083,
+      "minimum_total_dsp": 291,
+      "with_pa_and_aux": {
+        "bram": {
+          "tiles": 260.0,
+          "use_percent": 71.23,
+          "under_review_line": false,
+          "within_device": true
+        },
+        "dsp": 335
+      },
+      "delay_bytes": 3379200,
+      "u6_percent": 40.28,
+      "screen_pass": false
+    }
+  ],
+  "burst_clocks": {
+    "2": {
+      "write": 28,
+      "read": 35,
+      "cs_low": 26,
+      "reserved_MB_s_at_100MHz": 4.324
+    },
+    "64": {
+      "write": 59,
+      "read": 66,
+      "cs_low": 57,
+      "reserved_MB_s_at_100MHz": 75.294
+    },
+    "128": {
+      "write": 91,
+      "read": 98,
+      "cs_low": 89,
+      "reserved_MB_s_at_100MHz": 102.4
+    }
+  },
+  "memory": [
+    {
+      "rate": 48000,
+      "mhz": 50,
+      "line_bytes": 64,
+      "requests": 66,
+      "budget_clocks": 13332,
+      "last_completion": 4588,
+      "missed_streams": 0,
+      "margin_us_to_80pct": 174.88,
+      "payload_MB_s": 12.672,
+      "admit": true,
+      "blackout_us": 0
+    },
+    {
+      "rate": 48000,
+      "mhz": 75,
+      "line_bytes": 64,
+      "requests": 66,
+      "budget_clocks": 20000,
+      "last_completion": 4588,
+      "missed_streams": 0,
+      "margin_us_to_80pct": 205.493,
+      "payload_MB_s": 12.672,
+      "admit": true,
+      "blackout_us": 0
+    },
+    {
+      "rate": 48000,
+      "mhz": 100,
+      "line_bytes": 64,
+      "requests": 66,
+      "budget_clocks": 26666,
+      "last_completion": 4588,
+      "missed_streams": 0,
+      "margin_us_to_80pct": 220.78,
+      "payload_MB_s": 12.672,
+      "admit": true,
+      "blackout_us": 0
+    },
+    {
+      "rate": 48000,
+      "mhz": 125,
+      "line_bytes": 64,
+      "requests": 66,
+      "budget_clocks": 33332,
+      "last_completion": 4588,
+      "missed_streams": 0,
+      "margin_us_to_80pct": 229.952,
+      "payload_MB_s": 12.672,
+      "admit": true,
+      "blackout_us": 0
+    },
+    {
+      "rate": 96000,
+      "mhz": 50,
+      "line_bytes": 64,
+      "requests": 66,
+      "budget_clocks": 6666,
+      "last_completion": 4588,
+      "missed_streams": 0,
+      "margin_us_to_80pct": 41.56,
+      "payload_MB_s": 25.344,
+      "admit": true,
+      "blackout_us": 0
+    },
+    {
+      "rate": 96000,
+      "mhz": 75,
+      "line_bytes": 64,
+      "requests": 66,
+      "budget_clocks": 10000,
+      "last_completion": 4588,
+      "missed_streams": 0,
+      "margin_us_to_80pct": 72.16,
+      "payload_MB_s": 25.344,
+      "admit": true,
+      "blackout_us": 0
+    },
+    {
+      "rate": 96000,
+      "mhz": 100,
+      "line_bytes": 64,
+      "requests": 66,
+      "budget_clocks": 13332,
+      "last_completion": 4588,
+      "missed_streams": 0,
+      "margin_us_to_80pct": 87.44,
+      "payload_MB_s": 25.344,
+      "admit": true,
+      "blackout_us": 0
+    },
+    {
+      "rate": 96000,
+      "mhz": 125,
+      "line_bytes": 64,
+      "requests": 66,
+      "budget_clocks": 16666,
+      "last_completion": 4588,
+      "missed_streams": 0,
+      "margin_us_to_80pct": 96.624,
+      "payload_MB_s": 25.344,
+      "admit": true,
+      "blackout_us": 0
+    },
+    {
+      "rate": 192000,
+      "mhz": 50,
+      "line_bytes": 64,
+      "requests": 66,
+      "budget_clocks": 3332,
+      "last_completion": 4588,
+      "missed_streams": 3,
+      "margin_us_to_80pct": -25.12,
+      "payload_MB_s": 50.688,
+      "admit": false,
+      "blackout_us": 0
+    },
+    {
+      "rate": 192000,
+      "mhz": 75,
+      "line_bytes": 64,
+      "requests": 66,
+      "budget_clocks": 5000,
+      "last_completion": 4588,
+      "missed_streams": 0,
+      "margin_us_to_80pct": 5.493,
+      "payload_MB_s": 50.688,
+      "admit": true,
+      "blackout_us": 0
+    },
+    {
+      "rate": 192000,
+      "mhz": 100,
+      "line_bytes": 64,
+      "requests": 66,
+      "budget_clocks": 6666,
+      "last_completion": 4588,
+      "missed_streams": 0,
+      "margin_us_to_80pct": 20.78,
+      "payload_MB_s": 50.688,
+      "admit": true,
+      "blackout_us": 0
+    },
+    {
+      "rate": 192000,
+      "mhz": 125,
+      "line_bytes": 64,
+      "requests": 66,
+      "budget_clocks": 8332,
+      "last_completion": 4588,
+      "missed_streams": 0,
+      "margin_us_to_80pct": 29.952,
+      "payload_MB_s": 50.688,
+      "admit": true,
+      "blackout_us": 0
+    }
+  ],
+  "blocked_memory": {
+    "rate": 96000,
+    "mhz": 100,
+    "line_bytes": 64,
+    "requests": 66,
+    "budget_clocks": 13332,
+    "last_completion": 24588,
+    "missed_streams": 22,
+    "margin_us_to_80pct": -112.56,
+    "payload_MB_s": 25.344,
+    "admit": false,
+    "blackout_us": 200
+  },
+  "conference": [
+    {
+      "mic_count": 1,
+      "u6_for_foreground": false,
+      "bram": {
+        "tiles": 222.5,
+        "use_percent": 60.96,
+        "under_review_line": true,
+        "within_device": true
+      },
+      "payload_MB_s": 0.0,
+      "clocks_worst_case": 318184,
+      "clocks_budget": 533332,
+      "minimum_total_dsp": 291,
+      "screen_pass": true,
+      "hop_ms": 5.3333
+    },
+    {
+      "mic_count": 1,
+      "u6_for_foreground": true,
+      "bram": {
+        "tiles": 213.5,
+        "use_percent": 58.49,
+        "under_review_line": true,
+        "within_device": true
+      },
+      "payload_MB_s": 16.32,
+      "clocks_worst_case": 403184,
+      "clocks_budget": 533332,
+      "minimum_total_dsp": 291,
+      "screen_pass": true,
+      "hop_ms": 5.3333
+    },
+    {
+      "mic_count": 2,
+      "u6_for_foreground": false,
+      "bram": {
+        "tiles": 250.5,
+        "use_percent": 68.63,
+        "under_review_line": true,
+        "within_device": true
+      },
+      "payload_MB_s": 0.0,
+      "clocks_worst_case": 318184,
+      "clocks_budget": 533332,
+      "minimum_total_dsp": 295,
+      "screen_pass": true,
+      "hop_ms": 5.3333
+    },
+    {
+      "mic_count": 2,
+      "u6_for_foreground": true,
+      "bram": {
+        "tiles": 232.5,
+        "use_percent": 63.7,
+        "under_review_line": true,
+        "within_device": true
+      },
+      "payload_MB_s": 32.64,
+      "clocks_worst_case": 488184,
+      "clocks_budget": 533332,
+      "minimum_total_dsp": 295,
+      "screen_pass": true,
+      "hop_ms": 5.3333
+    },
+    {
+      "mic_count": 4,
+      "u6_for_foreground": false,
+      "bram": {
+        "tiles": 306.5,
+        "use_percent": 83.97,
+        "under_review_line": false,
+        "within_device": true
+      },
+      "payload_MB_s": 0.0,
+      "clocks_worst_case": 318184,
+      "clocks_budget": 533332,
+      "minimum_total_dsp": 303,
+      "screen_pass": false,
+      "hop_ms": 5.3333
+    },
+    {
+      "mic_count": 4,
+      "u6_for_foreground": true,
+      "bram": {
+        "tiles": 270.5,
+        "use_percent": 74.11,
+        "under_review_line": false,
+        "within_device": true
+      },
+      "payload_MB_s": 65.28,
+      "clocks_worst_case": 658184,
+      "clocks_budget": 533332,
+      "minimum_total_dsp": 303,
+      "screen_pass": false,
+      "hop_ms": 5.3333
+    },
+    {
+      "mic_count": 12,
+      "u6_for_foreground": false,
+      "bram": {
+        "tiles": 530.5,
+        "use_percent": 145.34,
+        "under_review_line": false,
+        "within_device": false
+      },
+      "payload_MB_s": 0.0,
+      "clocks_worst_case": 318184,
+      "clocks_budget": 533332,
+      "minimum_total_dsp": 335,
+      "screen_pass": false,
+      "hop_ms": 5.3333
+    },
+    {
+      "mic_count": 12,
+      "u6_for_foreground": true,
+      "bram": {
+        "tiles": 422.5,
+        "use_percent": 115.75,
+        "under_review_line": false,
+        "within_device": false
+      },
+      "payload_MB_s": 195.84,
+      "clocks_worst_case": 1338184,
+      "clocks_budget": 533332,
+      "minimum_total_dsp": 335,
+      "screen_pass": false,
+      "hop_ms": 5.3333
+    }
+  ]
+}

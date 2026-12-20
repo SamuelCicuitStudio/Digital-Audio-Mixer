@@ -132,6 +132,10 @@ def populate(b, rows, profile, facts):
         # represents the single LDO driver and the other balls share that node.
         if p[2] == "VCAP" and p[1] != "VCAP1":
             p[3] = "passive"
+        # The library importer splits combined JTAG/SWD names at a slash.
+        # Keep the port name intact. The connected net gives the SWD role.
+        if p[2] in ("SWCLK", "SWDIO"):
+            p[1] = {"SWCLK": "PA14", "SWDIO": "PA13"}[p[2]]
         if p[2] in mc.values():
             p.append(p[2].removeprefix("MCU_").split("_")[0])
     section("Control", "U2")

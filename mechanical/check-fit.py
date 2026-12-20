@@ -14,7 +14,6 @@ here = Path(__file__).resolve().parent
 geo = runpy.run_path(str(here / "ucs-fit.py"))
 args = argparse.ArgumentParser()
 args.add_argument("--with-vendor", action="store_true")
-args.add_argument("--with-ac", action="store_true", help="Check the local NAC3PX-TOP supplier STEP against the trial panel")
 args.add_argument("--with-supply",action="store_true",help="Compare local RPS and fan supplier outlines with the proposed carrier")
 options = args.parse_args()
 vendor = options.with_vendor
@@ -107,7 +106,7 @@ for c, (x, y, d) in zip(holes, geo["panel_pattern"](), strict=True):
 print("42 DXF reference circles match the panel schedule", flush=True)
 
 trial = [c for c in doc.modelspace() if c.dxf.layer == "TRIAL_CUT"]
-assert len(trial) == 20
+assert len(trial) == 15
 assert any(
     t.dxftype() == "CIRCLE"
     and abs(t.dxf.center.x - 209.75) < 1e-6
@@ -118,8 +117,6 @@ assert any(
 for obj, (face, name, x, y, w, h, r) in zip(
     trial, population.apertures(geo["data"]), strict=True
 ):
-    if face == "dock":
-        x += 546
     if face == "rear":
         x += 273
     if not h:
@@ -142,7 +139,7 @@ for obj, (face, name, x, y, w, h, r) in zip(
 assert {(round(c.dxf.center.x,3),round(c.dxf.center.y+165,3),c.dxf.radius)
         for c in doc.modelspace().query("CIRCLE") if c.dxf.layer=="POWER"} == {
         (x,d,1.6) for x,d in population.PSU_FEET}
-print("15 case and five separate dock cuts and four supply mounting centres match the schedule", flush=True)
+print("15 case cuts and four supply mounting centres match the schedule", flush=True)
 
 assert (
     len([c for c in doc.modelspace().query("CIRCLE") if c.dxf.layer == "HANDLES"]) == 4
@@ -156,51 +153,23 @@ if vendor or options.with_supply:
     for x,d in population.PSU_FEET:
         gauge = population.supply_hole(x,d,2.9,6,5)
         assert abs(supply.intersect(gauge).Volume()) < 1e-5, (x,d)
-    for name,part in (("supply",supply),("mated CN1",population.outline(population.CN1)),
-                      ("rack dock",population.rack_dock(geo["data"]))):
+    for name,part in (("supply",supply),("mated CN1",population.outline(population.CN1))):
         for feature,obstacle in (("fan",fan_body),("bracket",bracket[1])):
             gap=part.distance(obstacle)
             assert gap>0, (name,feature,gap)
             print(name, "to",feature,round(gap,3),"mm",flush=True)
     print("Four supply mounting axes and carrier checked with supplier models",flush=True)
 
-if vendor or options.with_ac:
-    entry = geo["data"]["acEntry"]
-    width, height, radius = entry["opening"]
-    face_w, face_h = entry["flange"][:2]
-    sx, sy, dia = entry["fixings"]
-    _, ac, _ = next(population.ac_coupler(True))
-    # The flange coupon alone cannot detect collision with the enclosed pod.
-    dock = population.rack_dock(geo["data"])
-    rear_d = 135.25+entry["dockOffset"]
-    mounted = ac.moved(cq.Location((48,58,-rear_d),(0,1,0),180))
-    intrusion = dock.intersect(mounted).Volume()
-    assert abs(intrusion)<.001, ("TRUE1/dock",intrusion)
-    # Body gauges only. They establish occupation, never safe partial withdrawal.
-    desk = population.outline((36,51,140,165,9,31))
-    rocker = population.outline((56,72,142,202,10,30))
-    occupied = desk.intersect(dock).Volume()
-    assert occupied>8000 and rocker.distance(dock)>2, occupied
-    print("Dock / desk plug shared volume",round(occupied,2),"mm3, rocker gauge gap",
-          round(rocker.distance(dock),2),"mm",flush=True)
-    bb = ac.BoundingBox()
-    for found, expected in zip(
-        (bb.xmin, bb.xmax, bb.ymin, bb.ymax),
-        (-face_w/2, face_w/2, -face_h/2, face_h/2), strict=True
-    ):
-        assert abs(found - expected) < .001, (found, expected)
-    coupon = population.block(face_w+10, face_h+10, entry["panel"]).cut(
-        population.block(width, height, 4, z=-1, r=radius)
-    )
-    contact = coupon.intersect(ac).Volume()
-    # Numerical tolerance for coincident edges in the supplier B-rep.
-    assert abs(contact) < .001, contact
-    for x in (-sx/2, sx/2):
-        for y in (-sy/2, sy/2):
-            gauge = population.post(dia-.25, -1, bb.zmax+1, x, y)
-            assert abs(ac.intersect(gauge).Volume()) < 1e-5, (x, y)
-    print("NAC3PX-TOP supplier flange and four axes verified, panel intersection",
-          round(contact, 6), "mm3", flush=True)
+entry = geo["data"]["iecEntry"]
+width, height, radius = entry["opening"]
+face_w, face_h = entry["flange"][:2]
+coupon = population.block(face_w+10, face_h+10, entry["panel"]).cut(
+    population.block(width, height, 4, z=-1, r=radius))
+for name, solid, _ in population.switched_inlet():
+    if name != "spring":
+        assert abs(coupon.intersect(solid).Volume()) < .001, name
+assert [f["name"] for f in geo["data"]["rearFeatures"]] == ["WIFI SETUP","LINK A","LINK B","IEC IN"]
+print("Single switched IEC panel envelope checked. Spring retention needs physical review.")
 
 if vendor:
     a = geo["A"]

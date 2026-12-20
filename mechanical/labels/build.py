@@ -142,7 +142,7 @@ def rear(axes):
         rect(3, 3, 232, 74, BG, 2.5),
         rect(88, 3, 68, 74, ZONE),
         line(88, 3, 88, 77),
-        line(156, 3, 156, 77),
+        line(156, 3, 156, 63),
         brand(10, 14.6, 1.245),
         text(10, 26, "MODULAR DIGITAL AUDIO SYSTEM", 3.4, INK, "start", 0.28),
         text(10, 33, STUDIO, 3.55, ICE, "start", 0.1, 500),
@@ -165,19 +165,11 @@ def rear(axes):
         [
             text(122, 62.5, "LINK B  →  LINK A", 3.2, INK, track=0.15),
             text(122, 69, "MIXERS ONLY   /   NO LAN OR PoE", 2.32, BLUE, track=0.1),
-            text(190, 18, "RACK DOCK", 3.3, INK, track=0.16),
-            text(190, 24, "REMOVE FOR DESK CORD", 2.5, ICE),
-            text(174.8, 43.35, "AC IN", 2.0, INK, track=0.16),
-            text(211.5, 43.35, "AC OUT", 2.0, AMBER, track=0.16),
-            text(228, 16, "RACK", 2.4, INK),
-            text(228, 21, "OUT", 2.45, AMBER),
-            text(228, 25, "LIVE", 2.45, AMBER),
-            line(209, 58, 231, 58),
-            text(220, 50, "IEC IN", 3.6, INK, track=0.1),
-            text(220, 54.5, "LOCAL  I / O", 2.45, ICE),
-            text(220, 63, "ONE FEED", 2.75, AMBER, track=.05),
-            text(220, 68, "ONLY", 3.2, AMBER, track=.15),
-            text(220, 73, "NO MAINS", 2.5, ICE),
+            text(190, 10.5, "AC POWER", 3.1, INK, track=0.53),
+            text(181.4, 18.5, "LOCAL", 2.7, ICE, track=0.1),
+            text(201.5, 18.5, "IEC IN", 2.7, INK, track=0.1),
+            text(190, 63, "ONE AC CORD PER MIXER", 2.6, INK, track=0.13),
+            text(190, 69, "UNPOWERED STUDY", 2.4, AMBER, track=0.14),
         ]
     )
     return out
@@ -207,10 +199,6 @@ def openings(dxf, face, axes):
         if 0 < x < 238:
             cuts.append(shape)
             centres.add((round(x, 3), round(y, 3)))
-    if face == 'rear':
-        # The removable rack face has its own DXF origin, 273 mm to the right.
-        dock = axes.pop('AC IO')
-        assert dock == (190,22) and dock not in centres
     assert set(axes.values()) <= centres
     assert len(cuts) == (49 if face == "front" else 8)
     return cuts
@@ -368,7 +356,7 @@ def print_and_check(svg):
                 "WI-FI",
                 "USB-C",
                 "LINK B", "WIFI SETUP",
-                "AC IN", "AC OUT", "IEC IN",
+                "ONE AC CORD PER MIXER", "IEC IN",
             ]
         )
         pix = page.get_pixmap(dpi=300)
@@ -391,7 +379,7 @@ def main():
             for r in rows
             if r["face"] == face
         }
-        assert len(axes) == (19 if face == "front" else 5)
+        assert len(axes) == (19 if face == "front" else 4)
         cuts = openings(dxf, face, axes)
         panels[face] = make_face(face, axes, cuts)
     print_and_check(sheet(panels))

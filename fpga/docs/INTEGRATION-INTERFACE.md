@@ -1,10 +1,12 @@
 # Integrated mixer · Control and signal map
 
+**Live C1** · Use the [local build and supervisor protocol](LIVE-C1.md) for the current 95-pin implementation. The original wide internal interface remains the regression fixture for LINK and NETWORK traffic.
+
 ## FLEX playback and physical power
 
-[Headphone simulation](../experiments/aux_phones/README.md) adds page 0B only when BETTY_AUX_PREVIEW is defined. The default interface has no headphone commands. Main L/R, capture and the input guard retain their roles. C1 has no internal FLEX headphone drivers.
+[AUX control](../experiments/aux_phones/README.md) adds page 0B when BETTY_AUX_PREVIEW is defined. The live C1 target includes it. The output guard requires renewed permission. Validate the proposed FLEX drivers and switching paths before using headphones.
 
-IEC and TRUE1 are mutually exclusive sources in the [rear power proposal](../../docs/research/POWER.md#local-power-and-service). Both serve the same local supply. No mains input, safety transfer or rocker is assigned to fabric pins. USB audio permission does not detect or negotiate power.
+One [switched IEC C14](../../docs/research/POWER.md#local-power-and-service) supplies each linked mixer. The FPGA has no mains control pins. AC-good reflects downstream DC. A qualifying USB-C source may power one standalone mixer only. LINK carries no power.
 
 ## AC input hold and P48 status
 
@@ -88,12 +90,12 @@ flowchart TB
 | ---: | --- |
 | 0 | Enqueue prior completed DAC frame or zero. Dequeue ADC, USB and NETWORK playback. Capture local USB recording and queue NETWORK transmission from the prior capture bank. |
 | 1 | Retain availability for this transaction. |
-| 2 | Start the twelve [mono strips](MONO-INPUTS.md). |
+| 2–3 | Live C1 snapshots the qualified ADC words at 2 and starts twelve [mono strips](MONO-INPUTS.md) at 3. The original profile starts at 2. |
 | 3 | Dispatch link records in both directions. |
 | 6 | Latch standalone ADC channels or group-aligned capture for the next NETWORK tick. |
 | 8 | Snapshot the frame sources. |
 | 9–188 | Walk IDs 0–179. Omit invalid entries. |
-| 201–202 | Receive results 199 clocks after acceptance and retain a separate completion flag per input. |
+| 201–203 | Receive results 199 clocks after acceptance and retain a separate completion flag per input. |
 | 230–242 | Load twelve processed returns including per-source validity. |
 | 244 | Trigger the fabric. Admit at most 184 clocks per pass. |
 | 431 or 615 | Final publication edge for the maximum test scene in steady operation or while rendering two graphs. |
@@ -111,7 +113,7 @@ The period always includes the leading tick in the reserved count. Each scene co
 | 108–179 | NETWORK playback | Master or standalone with valid packet |
 | 180–191 | Reserved | Absent in this build |
 
-The first fourteen bus rows are Main L, Main R, then FLEX 1–12. Gating occurs again at DAC assignment. DAC slots 0–11 are FLEX, slots 12 and 13 are Main, 14 and 15 are silent. The physical PHONES feed derives from Main. USB sends at most twelve local input slots plus four silent slots. Each input owns an independent EQ, dynamics envelope and limiter. The controller can group edits in software. External sidechain inputs are grounded in this integration profile. The standalone strip test covers external key control.
+The first fourteen bus rows are Main L, Main R, then FLEX 1–12. Gating occurs again at DAC assignment. DAC slots 0–11 are FLEX and slots 12–13 are Main. The live profile drives slots 14–15 from the private cue. The original profile fills them with zeros. The existing PHONES circuit still derives from Main until the U33 changes are made. USB sends at most twelve local input slots plus four silent slots. Each input owns an independent EQ, dynamics envelope and limiter. The controller can group edits in software. External sidechain inputs are grounded in this integration profile. The standalone strip test covers external key control.
 
 The fixed NETWORK profile carries 72 words per direction. In standalone mode only the first twelve capture slots can be nonzero. In a group the master publishes the aligned slot image. An assigned output slot may contain the master's playback return. The host must distinguish return slots from physical input recordings using the scene mask. Assign each logical slot to one unit and each network return to a physical output. Preserve the unit ID to slot mapping when reordering a chain. A sample number on the UDP header denotes the **transport tick**. The stored capture bank is one tick older, plus U−1 samples of alignment for a U-unit line. USB capture uses the previous input snapshot. Account for this fixed offset in later host compensation and analog tests.
 

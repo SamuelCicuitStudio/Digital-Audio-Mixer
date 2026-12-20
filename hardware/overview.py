@@ -11,7 +11,7 @@ NAMES = {
     "Map_Audio_R": "Lower row / FLEX 07-12, bank 1 and monitor",
     "Map_Supervisor": "Supervisor / STM32, updates, USB, level and radio",
     "Map_Fabric_IO": "Audio fabric / Artix-7, PHYs and programming",
-    "Map_DC_Rails": "DC supplies / port power, phantom and rail checks",
+    "Map_DC_Rails": "Power / USB PD or W09 to local rails and P48",
     "Map_Clock_Inhibit": "Clock distribution / reset, watchdog and mute",
 }
 GUIDES = {
@@ -22,6 +22,48 @@ GUIDES = {
     "Map_DC_Rails": ["W09 and local regulation"],
     "Map_Clock_Inhibit": ["Clock and mute permits"],
 }
+
+
+def power_index(doc, numbers, bottom, w, h, root):
+    """Explain the power symbols outside the bus. Do not invent signal pins for rails."""
+    x = round(.095*w/G)*G
+    y = bottom + 8*G
+    entry, usb, mic = (numbers[k] for k in ("PortPower_Detail", "Control_2", "Phantom"))
+    if not root:
+        # Keep the source and load references above the title block.
+        lines = [
+            f"USB   /   W08 to U5 on {usb}   /   PD_SINK to D14 on {entry}   /   D14 held open",
+            f"AC    /   W09 to D13 on {entry}   /   U86 supplies PP5V on AC only   /   U86 held open",
+            f"Both   /   24V_IN to U60 and U61 on {entry}, U80 on {mic}   /   P48 held off",
+        ]
+        assert y + 10*G < h-38, (y, h)
+        for i,line in enumerate(lines):
+            tf.text(doc,line,x,y+i*5*G,1.48,i==0)
+        return
+    guides = [
+        ("Follow a channel   /   paired circuit sheets", [
+            ("Map_Audio_L", "FLEX 01-06 and W01. Converter bank 0 serves 01-08."),
+            ("Map_Audio_R", "FLEX 07-12 and W02. Bank 1 also serves Main and PHONES."),
+            ("Flex01", "XLR selection, isolation, microphone gain and U117 phantom relay."),
+            ("Aux01", "ADC / DAC filtering, line drive and dual mono headphones."),
+            ("Fabric_Detail", "U1 digital fabric, local bypass and U6 memory."),
+        ]),
+        ("Follow power   /   USB-C or W09", [
+            ("Control_2", "USB-C via W08. U5 negotiates PD before the D14 branch."),
+            ("PortPower_Detail", "D13 or D14 to the shared bus. D14 and U86 on hold."),
+            ("Rails", "U60 supplies the six point-of-load regulators."),
+            ("Phantom", "Shared bus to U80, U81 and U87. P48 disabled pending review."),
+            ("Cooling_Detail", "Check fan, tachometer and supply air before loading."),
+        ]),
+    ]
+    assert y + 47*G <= h-BOTTOM
+    for column,(title,rows) in enumerate(guides):
+        left = x + round(column*.43*w/G)*G
+        tf.text(doc,title,left,y,2.9,True)
+        for i,(key,line) in enumerate(rows):
+            row_y = y + (10+8*i)*G
+            tf.text(doc,f"{numbers[key]:02}",left,row_y,2.35,True)
+            tf.text(doc,line,left+10*G,row_y,2.1)
 
 
 def channel_index(doc, name, numbers, bottom, w, h):
@@ -166,7 +208,7 @@ def page(tree, group, ports, revision, limit, root=False):
                     tf.add_card(doc,body,tree.project,numbers[sid],None if root else name)
                     heading = child.get("title",sid)
                     if sid == "PortPower_Detail":
-                        heading = "W09 and DC conversion"
+                        heading = "USB PD / W09 and DC"
                     elif sid == "Rails":
                         heading = "Six local regulators"
                     elif sid == "Phantom":
@@ -205,6 +247,8 @@ def page(tree, group, ports, revision, limit, root=False):
         tf._segment(doc,pt(middle,base),pt(middle,bottom),(*key,col,"bus"))
     if name.startswith("Map_Audio_"):
         channel_index(doc, name, numbers, low, w, h)
+    if root or name=="Map_DC_Rails":
+        power_index(doc,numbers,low,w,h,root)
     return doc, dict(id=name,title=title,paper=paper,portrait=portrait,overview=True,alternatives=1,
                      directLinks=[],labelLinks=[],buses=[dict(name=caption,label=caption,members=nets,
                      entries=entries,blocks=[p["id"] for p in group["children"]])])

@@ -6,13 +6,17 @@
 
 U2 R13 / PG10 reads the active-low **SW1** on Control_1. Check the 10 kΩ R572 pull-up, loss of 3V3, ESD and the recessed plunger over its full travel. Confirm 5 s hotspot and 15 s network-only recovery from an iPad and Android tablet. Qualify wired management with the radio stopped before enabling Wired only. UAC2 and the proposed USB network function share the existing HS pair. No new FPGA signal, cable or board.
 
+## Power review
+
+Follow [USB input to all twelve P48 feeds](MAIN-POWER-REVIEW.md). D14 and U86 remain on hold. The W08 harness rating, converter space, P48 trip margin, load measurements and protective design are open. A qualified PD source must support one fully functional mixer. Keep all hardware unpowered.
+
 ## Results of the C1 export
 
-The [gallery](studio/index.html) contains 70 KiCad sheets across six custom boards and the RPS assembly project. The [source comparison](audit.py) matched 6,748 schematic pin assignments, the manufacturer, order code and datasheet fields on 1,547 parts, and both ends of 107 [cable connections](studio/harness.csv). The memory revision uses twelve previously open U1 pins and adds U6, R287–R289 and C589–C592. Earlier changes cover the W01 contact order at J101 and the unconnected mounting pad on HP J2. HP J2 uses the surface-mount S3B-PH-SM4-TB.
+The [gallery](studio/index.html) contains 70 KiCad sheets across six custom boards and the RPS assembly project. The [source comparison](audit.py) matched 6,749 schematic pin assignments, the manufacturer, order code and datasheet fields on 1,547 parts, and both ends of 107 [cable connections](studio/harness.csv). The memory revision uses twelve previously open U1 pins and adds U6, R287–R289 and C589–C592. Earlier changes cover the W01 contact order at J101 and the unconnected mounting pad on HP J2. HP J2 uses the surface-mount S3B-PH-SM4-TB.
 
 * **KiCad electrical checks** returned zero errors and three warnings. The [MAIN report](studio/MAIN/handoff/erc.json) identifies isolated labels `NET_G`, `LA_G` and `LB_G`. Keep these contacts distinct until their function and chassis connection are confirmed for each jack.
-* **Drawing review** remains open. [MAIN](studio/MAIN/report.json) reports zero printed conflicts, zero wire crossings, 25 label-only nets and 12 split paths. Studio also flagged 141 inter-block connections without a clear facing route, including shared clocks, enables and channel control. Inspect the twelve detached-support warnings on the separate AUX differential inputs and the PD_5V bypass review before layout.
-* **Component data** passed the visible-field comparison for all 1,277 MAIN passives. The previous report contained 352 hidden-rating warnings and 100 source warnings covering 286 resistors. [RPS](studio/RPS/handoff/BETTY-RPS.pdf) represents one purchased supply and two cable housings with no fabricated footprints. The [MAIN BOM](studio/MAIN/handoff/bom.csv) still needs the 10 missing land patterns listed below.
+* **Drawing review** remains open. [MAIN](studio/MAIN/report.json) reports zero printed conflicts, zero wire crossings, 25 label-only nets and 12 split paths. Studio also flagged 141 inter-block connections without a clear facing route, including shared clocks, enables and channel control. Inspect the twelve detached-support warnings on the separate AUX differential inputs and verify U86 remains excluded from assembly before layout.
+* **Component data** passed the visible-field comparison for all 1,277 MAIN passives. The previous report contained 352 hidden-rating warnings and 100 source warnings covering 286 resistors. [RPS](studio/RPS/handoff/BETTY-RPS.pdf) represents one purchased supply and two cable housings with no fabricated footprints. The [MAIN BOM](studio/MAIN/handoff/bom.csv) still needs the nine missing land patterns listed below.
 * **Reading the drawings** works best with the searchable gallery. MAIN has 117 publication warnings. Some enlarged views have estimated text below 8 pt. Zoom in before reading the pin details. For MAIN use the [detail views](studio/MAIN/review/detail-views.pdf) alongside the [native sheets](studio/MAIN/handoff/BETTY-MAIN.pdf). For NET the [single A4 drawing](studio/NET/handoff/BETTY-NET.pdf) shows all nine contacts directly. HP has two wire crossings and USB has four. The remaining boards have none. All seven exports passed the printed-conflict check.
 
 ## MAIN drawing review
@@ -43,7 +47,7 @@ The [Yageo RC series characteristics table, RC0603 column](https://s3.amazonaws.
 | --- | --- | --- |
 | 1 | Supply and inhibit | Confirm the isolated DC source, connector ratings, reverse protection, input protection, thermal limits and inrush. Check analog **and** digital rails in the permission chain. Check power-up defaults, watchdog and brownout failures before connecting loads. |
 | 1 | Analog switching | Prove break-before-make on both switches. PGA outputs can request conflicting paths. Check unpowered behavior, fault thresholds, clamping, contact discharge and line switching under load. P48 is proposed on XLR 2 and 3 only. Require independent discharge and overvoltage protection, verified limits for the full cable path, reset handling and [microphone supply tests](../docs/research/POWER.md#microphone-supply-in-main). |
-| 1 | Monitor | U242 and U243 currently share a permission signal. Independent hard speaker mute, turn-on transients, headphone output protection and the complete level-control path require review. Verify the line-fault response. |
+| 1 | Monitor | [Live cue routing and sign-off checklist](../fpga/docs/LIVE-C1.md#main-schematic-handoff) for U33 OUT7/8 on sheet 31 and the PHONES path on sheets 32–33. Pads 24–27 are NC. C1 now sends the stereo cue on DAC lane 1, slots 6/7. Add a dedicated differential reconstruction path and independent headphone mute. Keep Main unchanged when selecting PFL/AFL. U242 and U243 currently share a permission signal. Independent hard speaker mute, turn-on transients, headphone output protection and the complete level-control path require review. Verify the line-fault response. |
 | 1 | USB | U5/U85 negotiate the proposed D14 input and U86 source paths. W08 lacks the required 3 A capacity. Both paths remain inhibited. |
 | 2 | Capacity | The MAIN envelope must accommodate twelve analog paths, both rear connectors, the radio, DC modules and local energy storage. The C1 enclosure checks connector seats. It has no evidence that all parts fit. Check both faces, heat, service access and component heights, particularly U61 and the 68 µF capacitors. |
 | 2 | Timing | Check U40 configuration, reference termination, phase, jitter, PLL output groups and reset. Confirm the one-cycle frame pulse and setup at every converter and SAI interface. Verify the FPGA RTL and clock constraints before enabling the audio paths. |
@@ -54,7 +58,7 @@ The [Yageo RC series characteristics table, RC0603 column](https://s3.amazonaws.
 
 ## Power review and qualification boundary
 
-The purchased [RPS assembly](studio/RPS/index.html) ends at the selected-feed interface on its primary side. Only isolated DC reaches MAIN at J109. The [fixed-inlet study](../mechanical/fixed-inlets.html) shows the intended direction without an accessory. The [existing case](../mechanical/board-fit.html#bay) still shows the earlier dock. Keep both unpowered. A qualified reviewer must establish source isolation, touch protection, protective earth continuity, inrush, local switching and safe through-current under [V09](../docs/validation/TEST-PLAN.md).
+The [RPS assembly](studio/RPS/index.html) ends at the CN1 harness interface. The [single switched C14](../mechanical/board-fit.html#ac) is a panel-mounted candidate. Only isolated DC reaches MAIN at J109. A qualified reviewer must establish bonding, disconnection, protection, thermal limits and no backfeed. Keep the model unpowered.
 
 [Cooling](studio/MAIN/handoff/BETTY-MAIN.pdf#page=52) adds W11 to J110 and W12 to J111. The STM32 samples a passive inlet probe and tachometer while commanding full speed. The two local input capacitors on U61 reserve storage and high-frequency bypass. Verify effective capacitance and audio performance under asymmetric loads. Keep power grants disabled pending AC-good and PD telemetry, DC fault protection, thermal margins, production footprints and the [noise measurements](../docs/research/POWER.md#audio-noise-and-filtering).
 
@@ -72,7 +76,7 @@ KiCad tests power per PCB. It cannot infer the source on the other side of a cab
 
 ## Missing land patterns
 
-The 10 instances below need package drawings and checked footprints. Other assignments remain candidates even where their pad lists agree. To repeat the comparison against a local KiCad 10 library, run `python -B hardware/audit.py --footprints "C:/Program Files/KiCad/10.0/share/kicad/footprints"`.
+The nine instances below need package drawings and checked footprints. Other assignments remain candidates even where their pad lists agree. To repeat the comparison against a local KiCad 10 library, run `python -B hardware/audit.py --footprints "C:/Program Files/KiCad/10.0/share/kicad/footprints"`.
 
 | Manufacturer part number | Count | Role |
 | --- | ---: | --- |
@@ -80,7 +84,6 @@ The 10 instances below need package drawings and checked footprints. Other assig
 | TSR 3-24150 | 1 | Proposed AC-powered USB source |
 | TPS25751DREFR | 1 | USB power controller |
 | TPSM63606RDLR | 1 | 5 V rail |
-| TEN 15-2421 | 1 | Analog rails |
 
 ### EasyEDA and package review
 
@@ -99,8 +102,8 @@ The C22808551 request for U2 returned no component. C5219321 returned TPSM82864A
 ## Source decisions
 
 * [FPGA package proposal](../fpga/contracts/physical-pins.csv) and [STM32 assignments](../fpga/contracts/controller-pins.csv) govern processor pads. Keep E22 reserved and I/O at 1.8 V. Bank 34 includes the twelve U6 connections. Leave the dry audio path independent of external memory. No connection to a 3.3 V digital output should bypass domain translation. N7 is a proposed watchdog service GPIO. Check boot straps, the H7 supply configuration, program space, SWD access and the unused Artix transceivers.
-* [System interconnect](../fpga/docs/FPGA-INTERCONNECT.md) supplies digital interfaces and converter slot order. [CS5308P](https://statics.cirrus.com/pubs/proDatasheet/CS5308P_Datasheet.pdf) and [CS4308P](https://statics.cirrus.com/pubs/proDatasheet/CS4308P_DS1317A3.pdf) tables 1-1 and figures 2-1 are the references for converter connections. Validate reference loads, buffer headroom, common mode, DC bias and the two inactive DAC channels.
+* [System interconnect](../fpga/docs/FPGA-INTERCONNECT.md) supplies digital interfaces and converter slot order. [CS5308P](https://statics.cirrus.com/pubs/proDatasheet/CS5308P_Datasheet.pdf) and [CS4308P](https://statics.cirrus.com/pubs/proDatasheet/CS4308P_DS1317A3.pdf) tables 1-1 and figures 2-1 are the references for converter connections. Validate reference loads, buffer headroom, common mode, DC bias and the two DAC channels reserved for private cue.
 * [PGA2500](https://www.ti.com/lit/ds/symlink/pga2500.pdf), [TMUX7412F](https://www.ti.com/lit/ds/symlink/tmux7412f.pdf) and [OPA1622](https://www.ti.com/lit/ds/symlink/opa1622.pdf) define the analog packages. The row control proposal daisy-chains six preamps per side. Only one return buffer may be enabled at a time. The four PGA commands require a separate veto. The [control policy](../docs/architecture/CONTROL-PLAN.md) remains a requirement for fault testing.
 * [LMK03328](https://www.ti.com/lit/ds/symlink/lmk03328.pdf), [SN74LV163A](https://www.ti.com/lit/ds/symlink/sn74lv163a.pdf) and [SN74AXC4T774](https://www.ti.com/lit/ds/symlink/sn74axc4t774.pdf) are the clock and translation proposals. Two synchronous four-bit counters provide the divide-by-256 frame event. The 33 nF and 3.3 nF loop capacitors assume fractional PLL1 and integer PLL2.
 * [DP83867IR](https://www.ti.com/lit/ds/symlink/dp83867ir.pdf) table 5-1, VQFN column, sets the PHY pins. Check the [front](https://www.neutrik.com/en/product/ne8fbh-m-gb) and [rear](https://www.neutrik.com/en/product/ne8fdh-m-gb) drawings separately. Neither the generic RJ symbol nor its SH label certifies the magnetic circuit.
-* [TPSM63606](https://www.ti.com/lit/ds/symlink/tpsm63606.pdf), [TPSM82866A](https://www.ti.com/lit/ds/symlink/tpsm82866a.pdf) and [TEN 15-2421](https://www.tracopower.com/int/model/ten-15-2421) are candidate DC stages. U61 shares the system return. There is no isolation claim. The radio uses ANT1 on [ESP32-C5-MINI-1U-N4](https://documentation.espressif.com/esp32-c5-mini-1_mini-1u_datasheet_en.pdf), with the second antenna path unused.
+* [TPSM63606](https://www.ti.com/lit/ds/symlink/tpsm63606.pdf), [TPSM82866A](https://www.ti.com/lit/ds/symlink/tpsm82866a.pdf) and [THN 15-2421WI](https://www.tracopower.com/sites/default/files/products/datasheets/thn15wi_datasheet.pdf) are candidate DC stages. U61 shares the system return. There is no isolation claim. The radio uses ANT1 on [ESP32-C5-MINI-1U-N4](https://documentation.espressif.com/esp32-c5-mini-1_mini-1u_datasheet_en.pdf), with the second antenna path unused.

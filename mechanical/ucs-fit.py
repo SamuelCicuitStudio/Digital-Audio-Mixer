@@ -166,11 +166,7 @@ def write_dxf():
             p["bottom"] - p["top"],
             "RESERVE",
         )
-    m.add_text("REMOVABLE RACK DOCK   /   NOT REAR METAL", height=3, dxfattribs={"layer":"LABEL"}).set_placement((2*(W+35)+157,87))
-    frame(2*(W+35)+157,38,66,39.1,"LABEL")
     for face, name, x, y, w, h, r in parts_lib.apertures(data):
-        if face == "dock":
-            x += 2*(W+35)
         x += W + 35 if face == "rear" else 0
         if h:
             frame(x - w / 2, y - h / 2, w, h, "TRIAL_CUT", r)

@@ -4,7 +4,8 @@
 #include "../stm32/Policy/power_policy.h"
 
 // Illustrative qualification fixture only. No production limits are set.
-static const struct limits demo = {65000,35000,5000,3000,3000,true,true,true,true,true,true};
+static const struct limits demo = {65000,35000,5000,3000,3000,true,true,true,true,true,true,
+    {35000,35000,35000,35000,35000,35000,35000,35000,35000,35000,35000,35000,35000}};
 static struct snapshot inputs(enum partner peer, bool ac) {
     return (struct snapshot){
         .partner=peer, .fresh=true, .ac_good=ac, .rails_good=true,
@@ -25,6 +26,22 @@ static void check(struct snapshot x, enum outcome mode, unsigned flags) {
     printf("%08x %d %d %d\n",p.fpga,!!(flags&MIX),!!(flags&RACK),!!(flags&(UAC_DEVICE|UAC_HOST)));
 }
 int main(void) {
+    // Synthetic qualification fixture. Count 0 covers twelve loaded AUX
+    // outputs. Count 12 covers twelve P48 microphones and no FLEX outputs.
+    for (unsigned count=0;count<=12;++count) {
+        struct limits l=demo;
+        struct supervisor state={0};
+        struct snapshot pd=inputs(CHARGER,false);
+        l.patch_mw[count]=0;
+        assert(betty_step(&state,&l,&pd).mode==NO_BUDGET);
+        l.patch_mw[count]=49000;
+        assert(betty_step(&state,&l,&pd).permit_in);
+        l.patch_mw[count]=49001;
+        struct plan over=betty_step(&state,&l,&pd);
+        assert(!over.permit_in && !over.fpga);
+        l.patch_mw[count]=UINT32_MAX;
+        assert(!betty_step(&state,&l,&pd).permit_in);
+    }
     const unsigned ac=MIX|LOCAL_AC;
     check(inputs(EMPTY,true),LOCAL,ac);
     check(inputs(COMPUTER,false),COMPUTER_AUDIO,MIX|IMPORT|UAC_DEVICE);

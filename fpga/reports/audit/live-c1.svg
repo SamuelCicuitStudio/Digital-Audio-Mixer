@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 535" width="1200" height="535" role="img" aria-labelledby="title desc">
+<title id="title">BETTY live signal paths</title>
+<desc id="desc">Eight inputs and two playback returns feed four monitor mixes and Main. The engineer listens separately on two proposed DAC channels.</desc>
+<defs>
+<marker id="green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path fill="#61dbc8" d="M0 0 L10 5 L0 10 Z"/></marker>
+<marker id="blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path fill="#75c9ff" d="M0 0 L10 5 L0 10 Z"/></marker>
+</defs>
+<rect width="1200" height="535" rx="16" fill="#101c28"/>
+<g font-family="Segoe UI, Arial, sans-serif">
+<text x="38" y="43" font-size="18" font-weight="700" fill="#61dbc8">BETTY    /    C1  •  LIVE MIXER</text>
+<text x="38" y="92" font-size="37" font-weight="680" fill="#ffffff">One stage, four monitor mixes and a private cue</text>
+<text x="956" y="43" font-size="18" font-weight="600" fill="#ffc477">FPGA SIMULATION</text>
+<g transform="translate(0 122)">
+<rect x="38" y="133" width="253" height="119" rx="11" fill="#172838" stroke="#375166" stroke-width="1.5"/>
+<text x="58" y="167" font-size="21" font-weight="650" fill="#61dbc8">FLEX 01–08</text>
+<text x="58" y="199" font-size="17" font-weight="500" fill="#b2c5d2">Eight input strips</text>
+<text x="58" y="225" font-size="17" font-weight="500" fill="#b2c5d2">EQ and dynamics</text>
+</g>
+<g transform="translate(0 -148)">
+<rect x="38" y="281" width="253" height="93" rx="11" fill="#172838" stroke="#375166" stroke-width="1.5"/>
+<text x="58" y="315" font-size="21" font-weight="650" fill="#80cbff">USB playback</text>
+<text x="58" y="347" font-size="17" font-weight="500" fill="#b2c5d2">Two return channels</text>
+</g>
+<rect x="383" y="135" width="300" height="152" rx="11" fill="#172838" stroke="#375166" stroke-width="1.5"/>
+<text x="403" y="169" font-size="21" font-weight="650" fill="#80cbff">Routing matrix</text>
+<text x="403" y="201" font-size="17" font-weight="500" fill="#b2c5d2">Separate gains per send</text>
+<text x="403" y="227" font-size="17" font-weight="500" fill="#b2c5d2">68 of 86 terms used</text>
+<text x="403" y="253" font-size="17" font-weight="500" fill="#b2c5d2">Scene crossfades</text>
+<rect x="383" y="315" width="300" height="98" rx="11" fill="#172838" stroke="#375166" stroke-width="1.5"/>
+<text x="403" y="349" font-size="21" font-weight="650" fill="#61dbc8">Delay and room</text>
+<text x="403" y="381" font-size="17" font-weight="500" fill="#b2c5d2">Stereo return to Main</text>
+<rect x="798" y="120" width="365" height="96" rx="11" fill="#172838" stroke="#375166" stroke-width="1.5"/>
+<text x="818" y="154" font-size="21" font-weight="650" fill="#80cbff">FLEX 09–12   /   Wedges</text>
+<text x="818" y="186" font-size="17" font-weight="500" fill="#b2c5d2">Four independent mono buses</text>
+<rect x="798" y="239" width="365" height="97" rx="11" fill="#172838" stroke="#375166" stroke-width="1.5"/>
+<text x="818" y="273" font-size="21" font-weight="650" fill="#80cbff">Main L/R   /   House</text>
+<text x="818" y="305" font-size="17" font-weight="500" fill="#b2c5d2">Ten filters each, linked limiter</text>
+<rect x="798" y="359" width="365" height="98" rx="11" fill="#172838" stroke="#375166" stroke-width="1.5"/>
+<text x="818" y="393" font-size="21" font-weight="650" fill="#61dbc8">Cue L/R   /   Engineer</text>
+<text x="818" y="425" font-size="17" font-weight="500" fill="#b2c5d2">PFL, AFL or stereo Main</text>
+<path d="M291 177 H372" stroke="#75c9ff" stroke-width="3" marker-end="url(#blue)" fill="none" stroke-linejoin="round"/>
+<path d="M291 296 H335 V241 H372" stroke="#75c9ff" stroke-width="3" marker-end="url(#blue)" fill="none" stroke-linejoin="round"/>
+<path d="M683 166 H788" stroke="#75c9ff" stroke-width="3" marker-end="url(#blue)" fill="none" stroke-linejoin="round"/>
+<path d="M683 245 H717 V282 H788" stroke="#75c9ff" stroke-width="3" marker-end="url(#blue)" fill="none" stroke-linejoin="round"/>
+<path d="M683 361 H738 V312 H788" stroke="#61dbc8" stroke-width="3" marker-end="url(#green)" fill="none" stroke-linejoin="round"/>
+<path d="M291 360 H372" stroke="#61dbc8" stroke-width="3" marker-end="url(#green)" fill="none" stroke-linejoin="round"/>
+<circle cx="335" cy="360" r="4" fill="#61dbc8"/>
+<path d="M335 360 V445 H787" stroke="#61dbc8" stroke-width="3" marker-end="url(#green)" fill="none" stroke-linejoin="round"/>
+<path d="M1163 165 H1180 V402 H1173" stroke="#61dbc8" stroke-width="3" marker-end="url(#green)" fill="none" stroke-linejoin="round"/>
+<circle cx="1180" cy="285" r="4" fill="#61dbc8"/>
+<path d="M1163 285 H1180" stroke="#61dbc8" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<text x="37" y="504" font-size="18" font-weight="650" fill="#80cbff">96 kHz  •  125 MHz core</text>
+<text x="380" y="504" font-size="18" font-weight="500" fill="#ffc477">Cue uses DAC slots 14–15. MAIN still needs separate wiring to PHONES.</text>
+</g></svg>

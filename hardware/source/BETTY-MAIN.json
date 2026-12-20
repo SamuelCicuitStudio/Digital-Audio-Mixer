@@ -108,8 +108,8 @@
     {
       "kind": "design",
       "ref": "U4",
-      "text": "Master SPI x1 at start. Verify density, QE state and pull values.",
-      "source": "AMD UG470"
+      "text": "Master SPI x1 at start. PUDC_B pulled to VCCO_14 by 1K.",
+      "source": "AMD UG475 p22 / UG470"
     },
     {
       "kind": "design",
@@ -132,8 +132,8 @@
     {
       "kind": "design",
       "ref": "U5",
-      "text": "SafeMode until patch. Check VBUS transients and protection. Hold D14 and U86 open.",
-      "source": "TPS25751D table 5-1"
+      "text": "U85 patch required. Verify SafeMode straps, boot and VBUS protection.",
+      "source": "TPS25751D table 8-6"
     },
     {
       "kind": "design",
@@ -144,8 +144,8 @@
     {
       "kind": "design",
       "ref": "U61",
-      "text": "Common bonded to GND. Check module height, noise, current and heat.",
-      "source": "TEN 15 series dual pinout"
+      "text": "9-36 V in. Pin 6 open is ON. COM bonded to GND. Derate above 60 C.",
+      "source": "THN 15WI pp1,3,4"
     },
     {
       "kind": "design",
@@ -5630,7 +5630,7 @@
           ],
           [
             "D13",
-            "PA14(JTCK",
+            "PA14",
             "SWCLK",
             "bidirectional",
             "SWCLK"
@@ -5721,7 +5721,7 @@
           ],
           [
             "E12",
-            "PA13(JTMS",
+            "PA13",
             "SWDIO",
             "bidirectional",
             "SWDIO"
@@ -12186,7 +12186,7 @@
       },
       {
         "reference": "U60",
-        "title": "24 V to digital 5 V",
+        "title": "Shared DC to digital 5 V",
         "part": "TPSM63606RDLR",
         "fields": {
           "Manufacturer": "Texas Instruments",
@@ -12318,29 +12318,34 @@
       },
       {
         "reference": "U61",
-        "title": "Dual audio supply",
-        "part": "TEN 15-2421",
+        "title": "Audio / shared DC to +/-5 V",
+        "part": "THN 15-2421WI",
         "fields": {
           "Manufacturer": "TRACO Power",
-          "MPN": "TEN 15-2421",
-          "Datasheet": "https://www.tracopower.com/int/model/ten-15-2421"
+          "MPN": "THN 15-2421WI",
+          "Datasheet": "https://www.tracopower.com/sites/default/files/products/datasheets/thn15wi_datasheet.pdf",
+          "Package": "1 x 1 inch",
+          "Voltage": "9-36 V to +/-5 V",
+          "Current": "1.5 A per rail",
+          "Assembly": "Study / verify both rails and temperature",
+          "Footprint": "BETTY:THN15WI"
         },
         "pins": [
           [
             "1",
-            "IN+",
+            "VIN",
             "24V_IN",
             "passive"
           ],
           [
             "2",
-            "IN-",
+            "RTN",
             "GND",
             "passive"
           ],
           [
             "3",
-            "OUT+",
+            "PLUS",
             "AVP5",
             "power_out"
           ],
@@ -12352,9 +12357,15 @@
           ],
           [
             "5",
-            "OUT-",
+            "MINUS",
             "AVN5",
             "power_out"
+          ],
+          [
+            "6",
+            "REM",
+            null,
+            "passive"
           ]
         ]
       },
@@ -13428,7 +13439,9 @@
           "MPN": "THN 15-2425WI",
           "Datasheet": "https://www.tracopower.com/sites/default/files/products/datasheets/thn15wi_datasheet.pdf",
           "Package": "1 x 1 inch",
-          "Voltage": "24V to +/-24V",
+          "Voltage": "9-36 V to +/-24 V",
+          "Current": "315 mA series",
+          "Assembly": "Study / phantom disabled",
           "Footprint": "BETTY:THN15WI"
         },
         "pins": [
@@ -40319,15 +40332,15 @@
       {
         "ref": "R233",
         "kind": "R",
-        "value": "4K7",
+        "value": "1K",
         "between": [
           "PUDC_B",
           "1V8"
         ],
         "fields": {
           "Manufacturer": "Yageo",
-          "MPN": "RC0603FR-074K7L",
-          "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-074K7L",
+          "MPN": "RC0603FR-071KL",
+          "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-071KL",
           "Package": "0603",
           "Tolerance": "1%",
           "Power": "0.1W",

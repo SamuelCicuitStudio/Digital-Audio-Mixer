@@ -1,5 +1,9 @@
 # Vivado clock constraints
 
+## C1 local live target
+
+[c1-pins.xdc](c1-pins.xdc) sets the common pad map and 125 MHz core. [c1-live.xdc](c1-live.xdc) adds the two incoming bit clocks, converter and translated SAI timing, and bounded asynchronous I/O. The [build](../../projects/vivado/c1_live.tcl) applies the FIFO pointer skew and datapath limits after synthesis. Review the [I/O assumptions](../../docs/LIVE-C1.md#why-usb-playback-samples-a-full-cycle-later) before committing MAIN.
+
 ## Registered interface on AE
 
 The [final phase report](../../reports/audit/vivado-AE-peer.json) uses the [187 assigned pads](prototype.csv), [98 reservations](reservations.csv) and [registered wrapper](../../projects/vivado/betty_prototype.v). Keep the 1.8 V bank supplies and compatible external devices. The four TDM outputs use 8 mA FAST slew to meet their half-cycle budget. Other outputs use 8 mA SLOW. The four TDM settings in [registered.xdc](registered.xdc) override the base table.

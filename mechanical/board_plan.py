@@ -100,7 +100,7 @@ def draw():
     for x,d in PSU_FEET:
         circle(*pt(x,d),5,"white",AMBER)
     top(ENTRY, "#fff4ee", AMBER, 'stroke-dasharray="6 4"')
-    label(*pt(48, 119), "TRUE1 · IEC", 17, AMBER, "middle")
+    label(*pt(48, 119), "IEC · I/O", 17, AMBER, "middle")
     label(*pt(48, 110), "one feed only", 16, AMBER, "middle")
     label(*pt(48, 79), "RPS-65-24", 20, AMBER, "middle")
     label(*pt(48, 71), "76.2 × 50.8", 17, AMBER, "middle")

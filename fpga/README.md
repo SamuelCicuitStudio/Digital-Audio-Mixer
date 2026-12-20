@@ -1,12 +1,14 @@
 # BETTY FPGA development
 
+**Current work** · [Live C1 implementation, SPI commands and handoff](docs/LIVE-C1.md) · [Live mixer fit, routing tests and memory bandwidth](docs/LIVE-SOUND.md) · [Reference projects](../third_party/live_audio/README.md) · [Resource calculations](reports/audit/advanced-audio.json)
+
 An iPad or Android tablet controls the mixer through the local browser interface or planned installed app. The controller translates requests into FPGA commands. The tablet does not carry the real-time audio stream. See the [illustrated tablet workflow](../docs/FEATURES.md#mix-from-a-tablet) and [monitor mix screenshot](../control-ui/assets/previews/tablet-monitor.png).
 
 [Review by topic](docs/FPGA-ENGINEERING-AUDIT.md#review-index) · [Hardware decision](docs/FPGA-DEVELOPMENT-ROADMAP.md#hardware-selection-gate) · [Concern tracker](docs/FPGA-CONCERNS-TRACKER.md) · [Reproduce checks](audit/README.md)
 
 **One XC7A200T-2FBG484I per unit** · [System wiring and FPGA signals](docs/FPGA-INTERCONNECT.md) · [Architecture](docs/FPGA-ARCHITECTURE.md) · [Phase gates](docs/FPGA-DEVELOPMENT-ROADMAP.md) · [Validation and current status](docs/FPGA-VALIDATION-REPORT.md)
 
-**Current C1 board study.** The [physical register](contracts/physical-pins.csv) records proposed assignments and reserves. [U6](docs/MEMORY-ARCHITECTURE.md#c1-external-memory-on-main) reserves twelve signals for 8 MiB HyperRAM. A controller and timing qualification remain open. The earlier [Phase 9](docs/PHASE-9-RESULTS.md) capacity estimates describe a different interface. Keep hardware selection on hold.
+**Current C1 board study.** The [physical register](contracts/physical-pins.csv) records proposed assignments and reserves. [U6](docs/MEMORY-ARCHITECTURE.md#c1-external-memory-on-main) reserves twelve signals for 8 MiB HyperRAM. Tested burst transactions stop at the controller word interface. Pad timing and the DDR PHY remain open. Live effects use internal RAM. The earlier [Phase 9](docs/PHASE-9-RESULTS.md) capacity estimates describe a different interface. Keep hardware selection on hold.
 
 [USB startup correction](docs/FPGA-ENGINEERING-AUDIT.md#b32) · Revision U prevents the timing leader from playing local USB while waiting for the first remote PC request in a synchronized chain. Its simulation results are separate from the ISE run on revision T.
 
@@ -16,11 +18,21 @@ An iPad or Android tablet controls the mixer through the local browser interface
 
 **Native Windows build** · [Vivado 2025.2 project and checkpoints](projects/vivado/README.md) · [Clock constraints](constraints/vivado/README.md). The AE parallel prototype wraps 31 mixer sources with registered I/O. It retains 12 mono strips, eight EQ bands per input and the 125 MHz core target. Build outputs stay under `fpga/build/vivado/`.
 
+## C1 package review
+
+The [local mixer target](projects/vivado/betty_c1_live.v) runs the live processing profile behind the SPI and TDM adapters. Its 125 MHz route uses 312 DSP slices and 213.5 block RAM tiles. All 103,052 nets routed with +0.004 ns setup and +0.029 ns hold slack. The [implementation report](docs/LIVE-C1.md#implementation-result) describes the narrow timing margin and unverified physical interfaces.
+
+The [C1 diagnostic top](projects/vivado/betty_c1_pins.v) and [constraint file](constraints/vivado/c1-pins.xdc) use 95 application pads. Six pads are reserved for configuration and 184 remain unused. [The register](contracts/physical-pins.csv) is the package contract. The 187-pad parallel prototype belongs to the earlier development experiment. Never combine its XDC files with the C1 pin review.
+
+The diagnostic C1 target is read-only. For the live mixer use the [eight-byte protocol](docs/LIVE-C1.md#supervisor-packets). On the diagnostic target, use a single-byte transaction. Audio outputs stay at zero, the PHYs and HyperRAM stay in reset and bidirectional buffers remain in receive mode. STM32 SPI1 is the host. Use one mode 0 byte per active-low select. Leave at least eight core clocks between transactions and keep SCK at or below one sixteenth of CORE_CLK. A command returns its answer in the following transfer. Send 0xA5 for identity 0xC1 or 0x10–0x17 for the eight bytes of the RTL pads vector, least significant byte first. Unknown, partial and long frames yield zero. Readbacks are neither coherent samples nor permissions.
+
+Run [the pin audit](audit/c1.py) from the repository root. The optional `--write` regenerates the XDC. Run [the Vivado batch file](projects/vivado/c1_pins.tcl) from an empty build directory and pass the resulting `c1_io.rpt` to the audit with `--io`. The [simulation](simulation/tb_c1_pins.v) checks pin defaults, commands, bad lengths and reset. The 2025.2 package run on XC7A200T-FBG484-2 routed 245 of 245 nets and reported zero DRC violations. This result covers the diagnostic target only. Product I/O delays, RGMII interfaces, RAM PHY, audio adapters, full mixer timing and a release bitstream remain open. Do not program this design.
+
 ## Current output and power boundary
 
 - [Twelve mono headphone sends](experiments/aux_phones/README.md) use existing FLEX playback slots and a separate simulation build. The default remains balanced line. No control pins are assigned to an unbuilt headphone stage.
 - [P48 requests and input hold](docs/INTEGRATION-INTERFACE.md#ac-input-hold-and-p48-status) stay separate from the STM32 and U82 switch requests. The guard cannot sense voltage or safely authorize the physical circuit alone.
-- The local rocker, IEC and TRUE1 input exclusion and rack outlet are [hardware responsibilities](../docs/research/POWER.md#local-power-and-service). USB permission handles audio. It conveys no power contract.
+- The [single switched C14](../docs/research/POWER.md#local-power-and-service) is a panel part. Each linked unit needs its own AC cord. The FPGA cannot switch mains. USB audio permission conveys no power contract.
 
 ## Keep the ISE reference available
 

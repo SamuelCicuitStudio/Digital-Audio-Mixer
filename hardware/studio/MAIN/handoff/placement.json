@@ -636,59 +636,6 @@
       "source": "schematic"
     },
     {
-      "id": "d06db8ae6b6c",
-      "name": "W09 / 2 contacts",
-      "blocks": [
-        "J109"
-      ],
-      "anchors": [
-        "J109"
-      ],
-      "references": [
-        "J109"
-      ],
-      "circuitSheets": [
-        "PortPower_Detail"
-      ],
-      "interfaces": {},
-      "pcbNotes": [
-        {
-          "kind": "pcb",
-          "text": "J109  /  RPS-65-24 CN2 to J109. Isolated 24 V only. Check input protection.  /  see C1 mechanical schedule",
-          "references": [
-            "J109"
-          ],
-          "evidence": {
-            "kind": "pcb",
-            "ref": "J109",
-            "text": "RPS-65-24 CN2 to J109. Isolated 24 V only. Check input protection.",
-            "source": "C1 mechanical schedule",
-            "missing": [],
-            "status": "specified"
-          },
-          "printed": false
-        },
-        {
-          "kind": "pcb",
-          "text": "J109  /  W09  J109. Isolated DC only. Check harness retention and current.  /  see C1 mechanical schedule",
-          "references": [
-            "J109"
-          ],
-          "evidence": {
-            "kind": "pcb",
-            "ref": "J109",
-            "text": "W09  J109. Isolated DC only. Check harness retention and current.",
-            "source": "C1 mechanical schedule",
-            "missing": [],
-            "status": "specified"
-          },
-          "printed": false
-        }
-      ],
-      "pinNetworks": [],
-      "source": "schematic"
-    },
-    {
       "id": "3f619b434ef6",
       "name": "JTAG",
       "blocks": [
@@ -25948,7 +25895,7 @@
     },
     {
       "id": "0363323fa613",
-      "name": "24 V to digital 5 V",
+      "name": "Common loads / either qualified input",
       "blocks": [
         "U60"
       ],
@@ -26125,7 +26072,7 @@
     },
     {
       "id": "76b972940514",
-      "name": "Dual audio supply",
+      "name": "Common loads / either qualified input",
       "blocks": [
         "U61"
       ],
@@ -26163,7 +26110,7 @@
         {
           "kind": "supply capacitors",
           "anchorPins": {
-            "U61.1": "IN+"
+            "U61.1": "VIN"
           },
           "components": [
             "C700",
@@ -28096,7 +28043,8 @@
       "anchors": [
         "U86",
         "D13",
-        "D14"
+        "D14",
+        "J109"
       ],
       "references": [
         "C684",
@@ -28108,19 +28056,54 @@
         "C690",
         "D13",
         "D14",
+        "J109",
         "U86"
       ],
       "circuitSheets": [
         "PortPower_Detail"
       ],
       "interfaces": {},
-      "pcbNotes": [],
+      "pcbNotes": [
+        {
+          "kind": "pcb",
+          "text": "J109  /  RPS-65-24 CN2 to J109. Isolated 24 V only. Check input protection.  /  see C1 mechanical schedule",
+          "references": [
+            "J109"
+          ],
+          "evidence": {
+            "kind": "pcb",
+            "ref": "J109",
+            "text": "RPS-65-24 CN2 to J109. Isolated 24 V only. Check input protection.",
+            "source": "C1 mechanical schedule",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        },
+        {
+          "kind": "pcb",
+          "text": "J109  /  W09  J109. Isolated DC only. Check harness retention and current.  /  see C1 mechanical schedule",
+          "references": [
+            "J109"
+          ],
+          "evidence": {
+            "kind": "pcb",
+            "ref": "J109",
+            "text": "W09  J109. Isolated DC only. Check harness retention and current.",
+            "source": "C1 mechanical schedule",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        }
+      ],
       "pinNetworks": [
         {
           "kind": "supply capacitors",
           "anchorPins": {
             "U86.2": "VIN",
-            "D13.2": "A"
+            "D13.2": "A",
+            "J109.1": "Pin_1"
           },
           "components": [
             "C684"
@@ -28131,6 +28114,7 @@
           "targets": {},
           "pendingOwners": {},
           "returnPins": [
+            "J109.2",
             "U86.3"
           ],
           "rail": "AC_24V",
@@ -28158,6 +28142,7 @@
           "targets": {},
           "pendingOwners": {},
           "returnPins": [
+            "J109.2",
             "U86.3"
           ],
           "rail": "PD_5V",
@@ -28187,6 +28172,7 @@
           "targets": {},
           "pendingOwners": {},
           "returnPins": [
+            "J109.2",
             "U86.3"
           ],
           "rail": "PD_SINK",
@@ -28819,7 +28805,6 @@
     "J104": "96b99b679d08",
     "R227": "96b99b679d08",
     "R228": "96b99b679d08",
-    "J109": "d06db8ae6b6c",
     "J201": "3f619b434ef6",
     "J202": "05a6a9b7c0af",
     "J203": "b5f4e3b99027",
@@ -30288,6 +30273,7 @@
     "C690": "45f630f0904f",
     "D13": "45f630f0904f",
     "D14": "45f630f0904f",
+    "J109": "45f630f0904f",
     "U86": "45f630f0904f",
     "C691": "cc1a6cb0174e",
     "C692": "cc1a6cb0174e",

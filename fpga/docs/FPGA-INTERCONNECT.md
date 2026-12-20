@@ -210,7 +210,8 @@ config:
 flowchart TB
     A["Main L/R<br/>DAC slots 13 and 14"] --> B["Buffered stereo feed"]
     B --> C["Balanced drivers<br/>Two fixed XLRs"]
-    B --> D["Headphone amplifier<br/>Ganged gain and mute"]
+    F["Cue L/R<br/>DAC slots 15 and 16"] --> G["Separate reconstruction"]
+    G --> D["Headphone amplifier<br/>Independent mute"]
     D --> E["PHONES<br/>6.35 mm TRS"]
 ```
 
@@ -226,19 +227,19 @@ config:
 ---
 flowchart TB
     A["LEVEL<br/>10 kΩ pot"] -->|HP_LEVEL_ADC| B["STM32 ADC<br/>Filter and ramp"]
-    B -->|HP_GAIN| C["Stereo headphone amplifier"]
+    B -->|SPI1| C["FPGA cue gain<br/>0x0D00"]
 ```
 
 ### Output levels and signal names
 
 - **Main.** `MAIN_L+/−` and `MAIN_R+/−` are balanced analog outputs on the two fixed [NC3MAH sockets](../../mechanical/PACKAGING.md#panel-selections). Use a hardware `MAIN_MUTE` and a verified PA assignment. The group target is one Main L/R. Present RTL still computes a pair per box. Never assume all PA drivers should open when connecting a chain.
-- **PHONES.** Feed a dedicated stereo amplifier from buffered Main L/R. Its output uses tip for left, ring for right and sleeve for the headphone return. `HP_MUTE` defaults asserted. Check `HP_FAULT` if the amplifier provides it. This output never carries a separate AUX or solo mix.
+- **PHONES.** The present circuit taps Main. Change [U33 OUT7/8](LIVE-C1.md#main-schematic-handoff) to feed a dedicated stereo amplifier. Its output uses tip for left, ring for right and sleeve for the headphone return. `HP_MUTE` defaults asserted. Check `HP_FAULT` if the amplifier provides it. Use this path for Main, private pre-fader or after-fader listening.
 - **LEVEL.** The [Alps RK09K1130A5R](https://tech.alpsalpine.com/e/products/detail/RK09K1130A5R/) is a single 10 kΩ position control. Proposed connections are reference, analog return and filtered wiper to a spare STM32 ADC channel. Map position to a ramped stereo gain command. Bias an open wiper toward minimum, start muted and test the failure behaviour. This uses **zero FPGA pins**. Validate ADC settling, channel tracking and noise. The amplifier and gain interface remain open.
 - **AUX.** Route each monitor mix to a FLEX output. Its level belongs to that mix. No separate wireless monitor receiver, front LEDs or display are allocated.
 
 ## Six musicians and a recording computer
 
-Set FLEX 01–06 to inputs and FLEX 07–12 to six balanced line outputs. Assign a **separate mono AUX bus** to each output. Each musician can hear a different mix of all six inputs. Using two outputs per listener allows three stereo feeds instead. Main L/R has its own two XLRs. PHONES follows Main. The engineer changes levels from the control app. The FPGA carries the live samples.
+Set FLEX 01–06 to inputs and FLEX 07–12 to six balanced line outputs. Assign a **separate mono AUX bus** to each output. Each musician can hear a different mix of all six inputs. Using two outputs per listener allows three stereo feeds instead. Main L/R has its own two XLRs. PHONES can select Main or a private cue after the planned analog change. The engineer changes levels from the control app. The FPGA carries the live samples.
 
 ### Six independent stage mixes
 
@@ -253,7 +254,8 @@ config:
 flowchart TB
     A["FLEX 01–06<br/>Six sources"] --> B["ADC and FPGA<br/>Local mixing"]
     B --> C["AUX 1–6<br/>Six mixes"]
-    B --> D["House mix<br/>Main L/R and PHONES"]
+    B --> D["House mix<br/>Main L/R"]
+    B --> F["Engineer cue<br/>PHONES"]
     C --> E["FLEX 07–12<br/>Wired monitors"]
 ```
 
@@ -600,7 +602,7 @@ For this trial, use 3.3 V STM32 GPIO to match the Wi-Fi module. [FPGA bank 16](P
 These are **six FPGA pins and eight STM32 audio pins**. Each SAI B block takes its timing internally from its A block. Both A blocks run as slaves. The proposal uses the same audio timebase as the converters. Neither device should drive the clock nets in this arrangement. See [ST SAI features](https://www.st.com/resource/en/datasheet/stm32h7s3l8.pdf#page=71) and [FPGA serial framing](PHASE-4-RESULTS.md).
 
 - Each lane uses eight 32-bit slots. Send signed 24-bit PCM first, MSB first, then eight zero bits. Frame sync is a one-bit pulse one bit clock before the first MSB. Change data on falling edges and sample on rising edges.
-- At **48 kHz** use 12.288 MHz BCLK. At **96 kHz** use 24.576 MHz. At 96 kHz only 20.35 ns separates launch and capture. The [STM32 slave transmit limit](https://www.st.com/resource/en/datasheet/stm32h7s3l8.pdf#page=281) permits up to 14 ns output delay under the specified conditions. That leaves about **6.35 ns** for translation, skew, routing and FPGA setup. Prove both paths and hold times. At 192 kHz the required 49.152 MHz exceeds the 35 MHz transmit rating.
+- Use 12.288 MHz at 48 kHz and 24.576 MHz at 96 kHz. The original half-cycle playback plan leaves too little margin for the two translators and the STM32 transmitter. The [live SAI path](LIVE-C1.md#why-usb-playback-samples-a-full-cycle-later) samples playback on the next falling edge. Verify the 7.5–28 ns window and both external frame markers. At 192 kHz the required 49.152 MHz exceeds the [STM32 slave TX rating](https://www.st.com/resource/en/datasheet/stm32h7s3l8.pdf#page=281).
 - The [six simulation cases](FPGA-INTERFACES.md#local-usb-admission) verify the FPGA side at 48 and 96 kHz. Test four simultaneous DMA streams, USB endpoint memory, explicit feedback, clock drift and sustained 12-in/12-out with a real host before accepting this MCU.
 
 **Service path.** The six TDM signals carry audio only. Carry settings, attachment state and acknowledgements over a separate controller interface. [USB recovery](../../docs/decisions/ADR-004.md) needs controller access to configuration storage even with the FPGA inactive. The flash arbitration circuit, boot firmware, update endpoints and physical controller bus remain open.
@@ -797,24 +799,25 @@ The [gateway test bench](../simulation/system/tb_gateway.v) models link and sess
 
 ## Supervisor and FPGA control
 
-Keep sample transport, controller traffic and the physical inhibit separate. The [Phase 9 study](PHASE-9-RESULTS.md#signal-definitions) budgets both a small supervisor interface and a wider management bus. Treat them as separate reservations during the experiment. Neither adapter exists in the current top. Use voltage-compatible buffers where 3.3 V controller signals meet 1.8 V FPGA I/O.
+Keep sample transport, controller traffic and the physical inhibit separate. The current C1 interface uses STM32 SPI1 through MAIN U11 with interrupt and readiness through U12. The wider MGMT signals below belong to the [earlier Phase 9 capacity study](PHASE-9-RESULTS.md#signal-definitions) and have no C1 pin allocation.
 
 | Proposed connection | Driver → receiver | Use after startup |
 | --- | --- | --- |
-| `SUP_SCK`, `SUP_CS_N`, `SUP_MOSI` | FPGA → STM32 | FPGA clocks a small supervisor exchange. The STM32 prepares its reply in advance. |
-| `SUP_MISO` | STM32 → FPGA | Return health, permissions and queued supervisor messages. This bus cannot recover a stopped FPGA. |
+| `SUP_SCK`, `SUP_CS_N`, `SUP_MOSI` | STM32 → FPGA | U2 SPI1 supplies clock, active-low select and command data via U11 A1–A3. |
+| `SUP_MISO` | FPGA → STM32 | U11 B4 returns status on a host-initiated transaction. This bus cannot recover a stopped FPGA. |
+| `SUP_IRQ_N`, `CTRL_READY`, `HOST_ALIVE` | IRQ to STM32, ready and host heartbeat to FPGA | U12 B1 to A1 and A2–A3 to B2–B3. Keep separate from hardware inhibit. |
 | `HW_MUTE`, `AUDIO_PERMIT` | Independent supervisor logic → FPGA and analog inhibit | Default mute asserted and permit low. The hardware must independently block the drivers and phantom permission during faults. |
 | `MGMT_D[7:0]` | STM32 ↔ FPGA, one driver at a time | Byte transfers for register transactions, discovery, meters and management frames. Allow a turnaround interval. |
 | `MGMT_CLK`, `MGMT_CS_N`, `MGMT_DIR` | FPGA → STM32-side bridge in this trial | Forwarded clock, transfer selection and direction. Both ends release the data bus on reset. |
 | `MGMT_VALID`, `MGMT_READY`, `MGMT_IRQ_N` | Producer → consumer, consumer → producer, FPGA → STM32 | Bound each transfer and report pending work. Verify MCU peripheral support before committing to this bus. |
 
-**First controller experiment.** Prove startup and command round trips on the small SPI bus. The 14-wire bus above is a capacity study. A clocked parallel interface needs a compatible STM32 peripheral or bridge and a proven turnaround protocol. Evaluate measured throughput before committing those pads. Replacing it with an STM32-master bus would change the clock-input budget. Do not bit-bang live network traffic.
+**Live C1 controller.** The [eight-byte SPI transaction](LIVE-C1.md#supervisor-packets) and clock-loss handling are simulated. Verify timing and continuous selection on the board. The 14-wire bus above is a capacity study. A clocked parallel interface needs a compatible STM32 peripheral or bridge and a proven turnaround protocol. Evaluate measured throughput before committing those pads. Replacing it with an STM32-master bus would change the clock-input budget. Do not bit-bang live network traffic.
 
 ### How board controls reach the current Verilog
 
 | Logical port group | Present behaviour and missing connection |
 | --- | --- |
-| `wr`, `addr[15:0]`, `data[31:0]`, `status[31:0]` | Internal register access, 81 bits. A controller adapter must turn a bus packet into a write pulse or two-clock read. Use [the register map](INTEGRATION-INTERFACE.md). |
+| `wr`, `addr[15:0]`, `data[31:0]`, `status[31:0]` | Internal register access, 81 bits. The [live SPI adapter](../rtl/live/live_spi.v) produces a write pulse or waits four clocks for registered status. Use [the register map](INTEGRATION-INTERFACE.md). |
 | `write`, `last`, `mgmt_byte[7:0]`, `writable` | Controller → Ethernet transmit queue, with space indication returned to the controller. |
 | `management`, `mgmt_head[7:0]`, `mgmt_last`, `consume` | Ethernet receive queue → controller, with an explicit consume strobe. Both management streams together use 22 logical bits. |
 | `clk`, `rst`, `tick`, `heartbeat` | Synchronous system controls. A clock and reset adapter must generate these from stable sources and validated group timing. |

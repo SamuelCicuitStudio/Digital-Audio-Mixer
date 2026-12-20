@@ -43,15 +43,15 @@
       "positions": {
         "J1": [
           59.69,
-          55.88
+          53.34
         ],
         "A1": [
           116.84,
-          55.88
+          53.34
         ],
         "J2": [
           195.58,
-          55.88
+          53.34
         ]
       },
       "functionalGroups": [],
@@ -60,7 +60,7 @@
         "rows": []
       },
       "sharedFrames": [],
-      "alternatives": 34,
+      "alternatives": 24,
       "score": [
         0,
         0,
@@ -69,7 +69,7 @@
         114.3,
         0,
         0.6687,
-        13676,
+        14573,
         0
       ],
       "directLinks": [
@@ -132,7 +132,7 @@
         "sheets": 0,
         "sheetPins": 0,
         "rectangles": 3,
-        "notes": 19,
+        "notes": 22,
         "drawnWireMm": 177.8,
         "wireCrossings": 0,
         "namedBusBranches": 0,
@@ -141,7 +141,7 @@
       "inkReview": {
         "svg": "BETTY-RPS.svg",
         "status": "clear",
-        "texts": 78,
+        "texts": 81,
         "wireSegments": 28,
         "warnings": [],
         "coverage": {
@@ -161,7 +161,7 @@
       "renderer": "device",
       "box": [
         49.53,
-        59.69
+        69.85
       ],
       "missingRatings": {},
       "references": [
@@ -182,15 +182,15 @@
         "notes": [
           {
             "kind": "design",
-            "text": "J1  /  Entry interlock and PE outside scope.  /  see RPS-65 p4 / C1 W09 study",
+            "text": "J1  /  IEC C14 + rocker / KEB2 4302.2002  /  see C1 / entry study",
             "references": [
               "J1"
             ],
             "evidence": {
               "kind": "design",
               "ref": "J1",
-              "text": "Entry interlock and PE outside scope.",
-              "source": "RPS-65 p4 / C1 W09 study",
+              "text": "IEC C14 + rocker / KEB2 4302.2002",
+              "source": "C1 / entry study",
               "missing": [],
               "status": "specified"
             },
@@ -198,15 +198,15 @@
           },
           {
             "kind": "design",
-            "text": "J1  /  Selected feed only. CN1.2 absent.  /  see RPS-65 p4 / C1 W09 study",
+            "text": "J1  /  One AC cord. CN1.2 absent.  /  see C1 / entry study",
             "references": [
               "J1"
             ],
             "evidence": {
               "kind": "design",
               "ref": "J1",
-              "text": "Selected feed only. CN1.2 absent.",
-              "source": "RPS-65 p4 / C1 W09 study",
+              "text": "One AC cord. CN1.2 absent.",
+              "source": "C1 / entry study",
               "missing": [],
               "status": "specified"
             },
@@ -217,10 +217,12 @@
         "design": "",
         "lines": [
           "J1",
-          "  - Entry interlock and",
-          "    PE outside scope.",
-          "  - Selected feed only.",
-          "    CN1.2 absent."
+          "  - IEC C14 + rocker / KEB2",
+          "    4302.2002",
+          "    [C1 / entry study]",
+          "  - One AC cord.",
+          "    CN1.2 absent.",
+          "    [C1 / entry study]"
         ]
       },
       "symbol": {
@@ -251,7 +253,7 @@
       "renderer": "device",
       "box": [
         71.12,
-        77.47
+        82.55
       ],
       "missingRatings": {},
       "references": [
@@ -288,14 +290,14 @@
           },
           {
             "kind": "design",
-            "text": "A1  /  Do not energize. Verify protection.  /  see RPS-65 p4 / C1 W09 study",
+            "text": "A1  /  Do not energize. Verify PE and protection.  /  see RPS-65 p4 / C1 W09 study",
             "references": [
               "A1"
             ],
             "evidence": {
               "kind": "design",
               "ref": "A1",
-              "text": "Do not energize. Verify protection.",
+              "text": "Do not energize. Verify PE and protection.",
               "source": "RPS-65 p4 / C1 W09 study",
               "missing": [],
               "status": "specified"
@@ -308,7 +310,8 @@
         "lines": [
           "A1",
           "  - 24 V DC / 2.71 A / 65 W nominal.",
-          "  - Do not energize. Verify protection."
+          "  - Do not energize. Verify PE",
+          "    and protection."
         ]
       },
       "symbol": {
@@ -466,15 +469,15 @@
       "notes": [
         {
           "kind": "design",
-          "text": "J1  /  Entry interlock and PE outside scope.  /  see RPS-65 p4 / C1 W09 study",
+          "text": "J1  /  IEC C14 + rocker / KEB2 4302.2002  /  see C1 / entry study",
           "references": [
             "J1"
           ],
           "evidence": {
             "kind": "design",
             "ref": "J1",
-            "text": "Entry interlock and PE outside scope.",
-            "source": "RPS-65 p4 / C1 W09 study",
+            "text": "IEC C14 + rocker / KEB2 4302.2002",
+            "source": "C1 / entry study",
             "missing": [],
             "status": "specified"
           },
@@ -482,15 +485,15 @@
         },
         {
           "kind": "design",
-          "text": "J1  /  Selected feed only. CN1.2 absent.  /  see RPS-65 p4 / C1 W09 study",
+          "text": "J1  /  One AC cord. CN1.2 absent.  /  see C1 / entry study",
           "references": [
             "J1"
           ],
           "evidence": {
             "kind": "design",
             "ref": "J1",
-            "text": "Selected feed only. CN1.2 absent.",
-            "source": "RPS-65 p4 / C1 W09 study",
+            "text": "One AC cord. CN1.2 absent.",
+            "source": "C1 / entry study",
             "missing": [],
             "status": "specified"
           },
@@ -499,9 +502,9 @@
       ],
       "rect": [
         59.69,
-        55.88,
+        53.34,
         49.53,
-        64.77
+        74.93
       ],
       "pageSize": [
         297,
@@ -547,14 +550,14 @@
         },
         {
           "kind": "design",
-          "text": "A1  /  Do not energize. Verify protection.  /  see RPS-65 p4 / C1 W09 study",
+          "text": "A1  /  Do not energize. Verify PE and protection.  /  see RPS-65 p4 / C1 W09 study",
           "references": [
             "A1"
           ],
           "evidence": {
             "kind": "design",
             "ref": "A1",
-            "text": "Do not energize. Verify protection.",
+            "text": "Do not energize. Verify PE and protection.",
             "source": "RPS-65 p4 / C1 W09 study",
             "missing": [],
             "status": "specified"
@@ -564,9 +567,9 @@
       ],
       "rect": [
         116.84,
-        55.88,
+        53.34,
         71.12,
-        77.47
+        82.55
       ],
       "pageSize": [
         297,
@@ -627,7 +630,7 @@
       ],
       "rect": [
         195.58,
-        55.88,
+        53.34,
         40.64,
         72.39
       ],
@@ -646,7 +649,7 @@
         "parts": 3,
         "pins": 13,
         "frames": 3,
-        "frameFill": 0.347,
+        "frameFill": 0.372,
         "portrait": false,
         "reviewFit": {
           "viewportPx": [
@@ -720,7 +723,7 @@
               "parts": 3,
               "pins": 13,
               "frames": 3,
-              "frameFill": 0.347,
+              "frameFill": 0.372,
               "portrait": false,
               "reviewFit": {
                 "viewportPx": [
@@ -794,9 +797,9 @@
           "wireCrossings": 0,
           "largeUnits": 0.0,
           "extraUnits": 0.0,
-          "blockArea": 0.48
+          "blockArea": 0.51
         },
-        "total": 0.48,
+        "total": 0.51,
         "pages": [
           "A4"
         ],
@@ -1090,11 +1093,11 @@
       "netlist": 1,
       "svg": 1
     },
-    "seconds": 1.0647,
+    "seconds": 0.9699,
     "fallbacks": []
   },
   "drawingSHA256": {
-    "BETTY-RPS.kicad_sch": "88db0a9a859c9c0f4417311521ef5c72b34e2ea2ce846538215d67c4d141e68f",
+    "BETTY-RPS.kicad_sch": "983fb9f3e06ca461a31485bf3822c21009f298895ef1242fa3aee14d5f5db276",
     "BETTY-RPS.kicad_pro": "d41a8c3ef2aec545167a46f1601cf7bc867f0f661d6d9224138d077c991d7eb4"
   },
   "plots": [

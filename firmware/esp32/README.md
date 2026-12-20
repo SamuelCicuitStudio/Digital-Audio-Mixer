@@ -8,6 +8,8 @@ MAIN U3 is ESP32-C5-MINI-1U-N4. The SDIO slave uses GPIO9 clock, GPIO10 CMD and 
 
 Verify the actual silicon revision before selecting a release toolchain. [Espressif’s compatibility table](https://github.com/espressif/esp-idf/blob/master/COMPATIBILITY.md#esp32-c5) lists 5.5.2 for C5 v1.0 and v1.2. Retain the requested 5.5.1 build for development until that check. No module has been flashed.
 
+The build refuses an incompatible flash size, a default partition layout or disabled application rollback. The radio writes the mailbox version, zero capabilities and initial counter before publishing its signature. The supervisor must still check the version and observe counter progress. A signature alone cannot establish a live link or grant access.
+
 ## Wireless service requirements
 
 Use a single [MINI-1U-N4](https://documentation.espressif.com/esp32-c5-mini-1_mini-1u_datasheet_en.pdf) and external dual-band antenna. The development target has no PSRAM. Budget both app slots, internal RAM, encrypted NVS, Wi-Fi buffers, TLS, SDIO, connections and local console assets together. Check signed image size against 0x1E0000. A larger release is blocked. Keep large assets in supervisor storage if necessary.

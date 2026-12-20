@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "audit"))
 import vivado_baseline as audit
 import prototype
+from ae_source import source
 
 
 class VivadoBaseline(unittest.TestCase):
@@ -95,7 +96,7 @@ class VivadoBaseline(unittest.TestCase):
         original = json.loads((reports / "vivado-AE-routed.json").read_bytes())
         peer = json.loads((reports / "vivado-AE-peer.json").read_bytes())
         for path, digest in original["inputs"].items():
-            self.assertEqual(audit.digest(ROOT / path), digest, path)
+            self.assertEqual(audit.digest(source(ROOT / path)), digest, path)
         self.assertEqual(peer["sha256"]["parent_route"], original["stages"]["route"]["artifact_sha256"])
         self.assertEqual(peer["sha256"]["peer.xdc"], audit.digest(ROOT / "constraints/vivado/peer.xdc"))
         for name in ("step.tcl", "peer.tcl", "report.tcl"):
@@ -124,7 +125,7 @@ class VivadoBaseline(unittest.TestCase):
         fifo = json.loads((reports / "fifo-proof-AE.json").read_bytes())
         for evidence in (clocks, fifo):
             for path, digest in evidence["sha256"].items():
-                self.assertEqual(audit.digest(ROOT / path), digest, path)
+                self.assertEqual(audit.digest(source(ROOT / path)), digest, path)
         self.assertEqual(clocks["synchronizers"]["releases"], 6)
         self.assertEqual(clocks["synchronizers"]["fifo"], 4)
         for name in ("clear", "step"):
@@ -151,7 +152,7 @@ class VivadoBaseline(unittest.TestCase):
                     previous = current
             for path, digest in previous.items():
                 if path.startswith("rtl/"):
-                    self.assertEqual(digest, audit.digest(ROOT / path))
+                    self.assertEqual(digest, audit.digest(source(ROOT / path)))
 
     def test_ab_timing_closure(self):
         reports = ROOT / "reports/audit"

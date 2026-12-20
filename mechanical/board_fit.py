@@ -160,9 +160,6 @@ def make_case():
         support("BAY", "RPS-65", (x,d,lib.SUPPLY[4]), 3.2, "Module hole centre, carrier study")
     for name,plug in (("CN1",lib.CN1),("W09",lib.CN2)):
         add("BAY",name,outline((*plug[:4],lib.PSU_TOP+12,plug[-1])),white,"bay")
-    add("BAY", "rack dock", lib.rack_dock(data), "#344758", "bay")
-    for x,y in lib.DOCK_SEATS:
-        support("BAY","dock seat",(x,136.75,y),6,"Blind support pad, retention study")
     # Leave the inlet cavity empty in the exterior view. Show just the
     # remaining service volume behind the contacts as an opaque reserve.
     x0,x1,d0,d1,y0,y1 = lib.ENTRY
@@ -221,7 +218,6 @@ def panels():
         "USB-C": ("USB", "12401610E4#2A"),
         "WI-FI": ("CASE", "SMA bulkhead"),
         "IEC IN": ("BAY", data["iecEntry"]["part"]),
-        "AC IO": ("BAY", data["acEntry"]["part"]),
     }
     for a in data["frontFeatures"] + data["rearFeatures"]:
         n = a["name"]
@@ -232,8 +228,6 @@ def panels():
             80 - a["y"],
             (135.25 if back else 4.75),
         )
-        if n == "AC IO":
-            d += data["acEntry"]["dockOffset"]
         loc = cq.Location((x, y, -d), (0, 1, 0), 180 if back else 0)
         key = {"MAIN PHONES": "PHONES", "PHONES LEVEL": "LEVEL", "WI-FI": "RF"}.get(
             n, n.replace(" ", "-")
@@ -283,14 +277,7 @@ def panels():
             )
         else:
             bodies = lib.population(n, vendor)
-            note = "TRUE1 TOP IN left, OUT right. Four dock screws. Rigid C13 branch occupies the sole mixer inlet. Keep unpowered."
-            if key == "IEC-IN":
-                note = "C14 and local rocker. The desk cord and the rack dock compete for this one socket."
-            if key == "AC-IO":
-                sx,sy,hole = data["acEntry"]["fixings"]
-                for i in (-1,1):
-                    for j in (-1,1):
-                        support(b,key,(x+i*sx/2,d,y+j*sy/2),hole,"dock")
+            note = "One C14 with local I/O rocker. Keep unpowered pending protection and wiring review."
             if key == "PHONES":
                 note = "NRJ-NUT-MK ring. Rotate 90 deg so the pins point right."
             elif b in ("NET", "MAIN"):
@@ -621,13 +608,8 @@ def wiring():
         ["BAY", "MAIN"],
         [
             start,
-            (78.1, 66.715, 39),
-            (79.5, 67.2, 46),
-            (83, 68.5, 51),
-            (88, 70, 53),
-            (93, 72, 52),
-            (97, 73.5, 49),
-            (98, 73.5, 46),
+            (78.1, 65, 36), (79.5, 62, 44), (84, 62, 49),
+            (91, 65, 53), (96, 70, 52), (98, 73.5, 48),
             q,
         ],
         4,
@@ -650,7 +632,8 @@ def wiring():
         route(key,["BAY","MAIN"],[start,*points,end],diameter,color)
     bay_lead("W11","J110",2.54,4,(11.8,7.5,16),(19,84,71),
              "Noctua NF-A4x10 5V PWM","Fan lead, 5 V only. Secure clear of rotor.",
-             [(23,88,71),(40,91,68),(72,91,65),(88,89,61),(93.81,87,54)],3.5,"#316788")
+             [(25,84,71),(31,76,70),(39,62,70),(50,56,70),
+              (72,55,70),(84,59,70),(92,70,69),(94,81,61)],3.5,"#316788")
     add("BAY","W12",outline((83,87,50,54,36,42)),"#506e72","bay")
     bay_lead("W12","J111",2,2,(6.5,6.5,12),(85,52,42),
              "Vishay NTCLE100E3103JB0","Supply inlet probe. Insulated clip study.",
@@ -697,7 +680,7 @@ def audit():
             # endpoint plug insertion are intentional contacts.
             if (name == m and (o == owner or "LOOM" in (o, owner))) or (
                 owner == o and (o == "CASE" or (o == "BAY" and
-                    not {name,m}.intersection({"supply","tray","rack dock","CN1","W09"})))
+                    not {name,m}.intersection({"supply","tray","CN1","W09","entry space"})))
             ):
                 continue
             if {k, g} == {"panel", "part"} or {k, g} == {"panel", "bay"}:
@@ -772,26 +755,20 @@ def distances():
         ("MAIN/W08", "MAIN/P2"),
         ("MAIN/MAIN", "BAY/tray"),
         ("BAY/supply", "BAY/entry space"),
-        ("BAY/supply", "BAY/AC-IO"),
         ("BAY/supply", "BAY/IEC-IN"),
-        ("BAY/AC-IO", "BAY/IEC-IN"),
-        ("BAY/supply", "BAY/rack dock"),
-        ("BAY/rack dock", "BAY/IEC-IN"),
-        ("BAY/rack dock", "MAIN/LINK-B"),
         ("BAY/supply", "BAY/Fan_support"),
         ("BAY/CN1", "BAY/Fan_support"),
-        ("BAY/W09", "BAY/rack dock"),
-        ("LOOM/W09", "BAY/rack dock"),
+        ("BAY/W09", "BAY/IEC-IN"),
+        ("LOOM/W09", "BAY/IEC-IN"),
+        ("LOOM/W11", "BAY/IEC-IN"),
         ("LOOM/W11", "BAY/supply"),
         ("LOOM/W11", "BAY/Fan_support"),
         ("LOOM/W12", "LOOM/W09"),
         ("LOOM/W12", "LOOM/W11"),
         ("BAY/W12", "BAY/supply"),
-        ("BAY/rack dock", "BAY/entry space"),
-        ("BAY/rack dock", "CASE/upper"),
+        ("BAY/entry space", "BAY/IEC-IN"),
         ("BAY/tray", "BAY/entry space"),
         ("MAIN/LINK-B", "BAY/IEC-IN"),
-        ("MAIN/LINK-B", "BAY/AC-IO"),
     ]:
         gap = round(item(a).distance(item(b)), 3)
         rows.append([a, b, gap])
@@ -817,7 +794,6 @@ def seating():
         "LEVEL",
         "LINK-A",
         "WIFI-SETUP",
-        "AC-IO",
         "IEC-IN",
         "RF",
     ):
@@ -831,7 +807,7 @@ def seating():
             if k == key and t in ("part","bay"):
                 hits.extend(plate.intersect(s).Solids())
         total = sum(x.Volume() for x in hits)
-        if key in ("AC-IO","IEC-IN","WIFI-SETUP"):
+        if key in ("IEC-IN","WIFI-SETUP"):
             assert total < 1e-5, f"{key} interferes with rear cutout by {total:.7f} mm3"
         depth = max(
             [0] + [(bounds(x)[3] - d if back else d - bounds(x)[2]) for x in hits]
@@ -944,7 +920,6 @@ def export(check):
         "body": data["body"],
         "inset": data["panelInset"],
         "lid": data["lidMark"],
-        "acEntry": data["acEntry"],
         "iecEntry": data["iecEntry"],
         "boards": meta,
         "packages": packages,

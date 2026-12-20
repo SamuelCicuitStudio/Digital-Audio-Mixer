@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Check the custom CubeMX project against MAIN U2 and optional CubeMX CSV."""
+"""Match U2 and U3 in KiCad to the IOC, generated C, IDF pin assertions and optional CubeMX CSV."""
 import csv
 import json
 from pathlib import Path
@@ -26,8 +26,9 @@ for p in gpio:
 assert gpio.isdisjoint(settings.get("Boot.Pins","").split(","))
 print("PASS all 20 discrete GPIOs assigned to Appli")
 export = {}
-if len(sys.argv) == 2:
-    with open(sys.argv[1], encoding="utf-8-sig", newline="") as stream:
+csv_args = [arg for arg in sys.argv[1:] if arg!="--report"]
+if csv_args:
+    with open(csv_args[0], encoding="utf-8-sig", newline="") as stream:
         export = {p["Position"]: p for p in csv.DictReader(stream) if p["Signal"]}
     assert set(export) == set(expected)
 for ball, (gpio, net) in expected.items():
@@ -67,5 +68,91 @@ for ball, (gpio, signal) in expected.items():
 for pin, signal in (("17","AC_SENSE"),("22","PD_SCL"),("23","PD_SDA")):
     assert nets["U82",pin] == signal, (pin,signal)
 assert nets["U61","1"] == nets["C700","1"] == nets["C701","1"] == "24V_IN"
+# Verify that the exported pin assignments are used by the intended image.
+# GPIO labels can be present in a header even if the MSP init is missing.
+def sources(image):
+    base = ioc.parent / image
+    lines = (base/"Inc/main.h").read_text()
+    macros = dict(re.findall(r"^#define\s+(\w+)\s+(\w+)$",lines,re.M))
+    files = {p.stem:p.read_text() for p in (base/"Src").glob("*.c")}
+    return macros, files
+
+
+images = {name:sources(name) for name in ("Boot","Appli")}
+report = []
+for ball,(gpio,net) in expected.items():
+    gpio = gpio.split("(")[0]
+    key = pad[gpio]
+    name, function = settings[key+".GPIO_Label"], settings[key+".Signal"]
+    context = "Boot" if function.startswith("XSPIM_") else "Appli"
+    macros, files = images[context]
+    if function.startswith("DEBUG_"):
+        assert gpio in ("PA13","PA14") and name in ("SWDIO","SWCLK")
+        evidence = "SWD reserved"
+    else:
+        port,number = re.fullmatch(r"P([A-Z])(\d+)",gpio).groups()
+        assert macros[name+"_Pin"]=="GPIO_PIN_"+number and macros[name+"_GPIO_Port"]=="GPIO"+port, name
+        if function.startswith("USB_"):
+            assert "USB_OTG_HS_EMBEDDED_PHY" in files["usb_otg"]
+            assert "PCD_SPEED_HIGH" in files["usb_otg"]
+            evidence = context+"/usb_otg.c (embedded PHY)"
+        else:
+            matches = []
+            for stem,source in files.items():
+                for pins,bank in re.findall(r"GPIO_InitStruct\.Pin\s*=\s*([^;]+);(?:(?!GPIO_InitStruct\.Pin).)*?HAL_GPIO_Init\((\w+),",source,re.S):
+                    if re.search(r"\b"+name+"_Pin\\b",pins):
+                        assert macros.get(bank,bank)=="GPIO"+port,(name,bank)
+                        matches.append(stem)
+            assert len(matches)==1,(name,matches)
+            evidence = context+"/"+matches[0]+".c"
+    report.append(("U2",ball,gpio,net,function,evidence))
+app = images["Appli"][1]
+assert "hspi1.Init.Mode = SPI_MODE_MASTER;" in app["spi"]
+assert "hspi1.Init.NSS = SPI_NSS_HARD_OUTPUT;" in app["spi"]
+assert settings["SPI1.NSSPMode"] == "SPI_NSS_PULSE_DISABLE"
+for pin in ("PD11", "PE7"):
+    assert settings[pin + ".GPIO_Speed"] == "GPIO_SPEED_FREQ_HIGH"
+for lane in ("USB_PLAY0_Pin", "USB_PLAY1_Pin"):
+    group = app["sai"].split("GPIO_InitStruct.Pin = " + lane, 1)[1].split("HAL_GPIO_Init", 1)[0]
+    assert "GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;" in group
+assert "hspi1.Init.NSSPMode = SPI_NSS_PULSE_DISABLE;" in app["spi"]
+assert "hspi1.Init.BaudRatePrescaler = SPI_BAUDRATEPRESCALER_32;" in app["spi"]
+assert "hspi1.Init.CLKPolarity = SPI_POLARITY_LOW;" in app["spi"]
+assert "hspi1.Init.CLKPhase = SPI_PHASE_1EDGE;" in app["spi"]
+assert "RADIO_EN_Pin" in app["sdmmc"].split("HAL_SDIO_Init(&")[0]
+for bank,mode in ((1,"RX"),(2,"TX")):
+    for lane in "AB":
+        assert f"hsai_Block{lane}{bank}.Init.AudioMode = SAI_MODESLAVE_{mode};" in app["sai"]
+radio = (root/"esp32/main/radio.c").read_text()
+u3, = [d for d in board["intent"]["devices"] if d["reference"]=="U3"]
+assert u3["part"]=="ESP32-C5-MINI-1U-N4"
+for pin,label,net,*_ in u3["pins"]:
+    if net in (None,"GND","3V3"):
+        continue
+    assert nets["U3",pin]==net
+    mates = [(ball,gpio) for ball,(gpio,n) in expected.items() if n==net]
+    assert len(mates)==1,(net,mates)
+    ball,gpio = mates[0]
+    if net=="RADIO_EN":
+        assert (pin,label,gpio)==("45","EN","PG6")
+        evidence = "U2 reset output"
+    else:
+        signal = net.removeprefix("SD_")
+        assert settings[gpio+".Signal"]=="SDMMC1_"+signal
+        macro = "SDIO_SLAVE_SLOT0_IOMUX_PIN_NUM_"+("CLK" if signal=="CK" else signal)
+        assert macro+" == "+label.removeprefix("IO") in radio
+        evidence = "ESP-IDF IOMUX assertion"
+    report.append(("U3",pin,label,net,"U2."+ball+" "+gpio,evidence))
+assert len(report)==66
+evidence_file = root/"pin-evidence.csv"
+columns = ("device","contact","pad","net","function_or_peer","evidence")
+if "--report" in sys.argv:
+    with evidence_file.open("w",encoding="utf8",newline="") as stream:
+        writer = csv.writer(stream,lineterminator="\n")
+        writer.writerow(columns)
+        writer.writerows(sorted(report))
+with evidence_file.open(encoding="utf8",newline="") as stream:
+    assert list(map(tuple,csv.reader(stream)))==[columns,*sorted(report)], "Regenerate --report"
+print("PASS STM32 GPIO init, USB PHY selection, SWD reservations, radio SDIO and enable")
 print("PASS published MAIN connections, U82 AC sense and U61 input bypass")
 print("PASS MAIN U2 and BETTY.ioc agree on 59 pins" + (" including CubeMX re-export" if export else ""))

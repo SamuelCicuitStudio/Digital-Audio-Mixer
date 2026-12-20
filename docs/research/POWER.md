@@ -2,7 +2,7 @@
 
 [Product concept](../architecture/PRODUCT-CONCEPT.md#where-the-power-goes) · [Research index](README.md) · [Requirements](../REQUIREMENTS.md) · [Tests](../validation/TEST-PLAN.md)
 
-**19 December 2026 · Power architecture proposal** · [Try a setup and change the load](../architecture/power-modes.html)
+**20 December 2026 · Power architecture proposal** · [Try a setup and change the load](../architecture/power-modes.html)
 
 ## What is wired today
 
@@ -12,64 +12,24 @@ The [MAIN netlist](../../hardware/studio/MAIN/netlist.xml) now distinguishes AC-
 | --- | --- | --- |
 | W09 and J109 | AC_24V via D13 to 24V_IN. AC_SENSE upstream of the diode. | Qualify isolation, source discrimination, inrush and absence of reverse current. |
 | W08 front USB | J108.2/.3 to STM32 HS. CC1/CC2 to U5. VBUS on .8/.9 reaches U5.23–25 and .32–33. | Review the [TPS25751D application](https://www.ti.com/lit/ds/symlink/tps25751.pdf#page=61) and cold boot from U85. Validate signal integrity and power contacts. |
-| Qualified USB input | U5 PPHV to PD_SINK via D14 toward 24V_IN. | Hold D14 open until the accepted 20 V contract, startup, voltage drop, converter range and hardware isolation have been proven. |
+| Qualified USB input | U5 PPHV to PD_SINK via D14 toward 24V_IN. | Hold D14 open until the required PD profile, W08 current rating, startup, voltage drop, converter range and hardware isolation have been proven. |
 | Charging or host | AC-derived input feeds the proposed U86 5 V branch for PP5V. | Leave U86 unpopulated pending output trim, thermal, protection and backfeed review. The existing harness cannot carry the 3 A target. |
 
 ## Can several mixers share one AC feed?
 
-**The proposed rack uses one incoming feed at either end.** The [rear panel](../../mechanical/board-fit.html#ac) has a [Neutrik NAC3PX-TOP](https://www.neutrik.com/en/product/nac3px-top). Viewed from the back, the smaller left socket is IN and the larger right socket is OUT. Each mixer has a local isolated AC/DC supply. A factory [NKPF-M interconnection cord](https://www.neutrik.com/en/product/powercon-true1-extension-cord) is the reference for OUT to the next IN. This is an unpowered fit study.
+Each BETTY uses a **separate C13 cord** to its own rear C14. A rack can use an external, suitably rated distribution unit with a separate outlet for each mixer. Account for the combined continuous load, fault protection and inrush of all units. BETTY has no AC outlet. The LINK B to A connections carry audio and timing only. A USB-powered mixer operates alone.
 
-| First mixer | Proposed distribution | Last mixer |
-| --- | --- | --- |
-| Top of rack | One feed to top IN. Each OUT serves the IN below. | Bottom OUT unused |
-| Bottom of rack | One feed to bottom IN. Each OUT serves the IN above. | Top OUT unused |
-
-Never feed both ends, join two inlets, close the chain into a ring or power the rig through an outlet. Removal of a jumper interrupts every downstream unit. LINK B to the next LINK A is a separate audio network. The position of the mains feed does not determine which mixer controls the group.
-
-The [drawing](https://www.neutrik.com/media/12881/download/st-nac3px-top.PDF?v=1) places the two axes 28 mm apart. The shared flange centre is 190 mm from the left and 22 mm down in the rear view. It spans X 159.5–220.5 and Y 4.3–39.7 mm. The nearest LINK B outline ends at X 151.5 mm. The 8 mm gap is a projection. Check both cable collars, latch access, panel edge, earth bond, internal termination space, strain relief and isolation barriers before committing to this chassis. AC stays in the supply bay. Only the isolated 24 V output reaches W09.
-
-**Review boundary.** A through chain has parallel loads. Its upstream path carries the aggregate current. A qualified mains designer must establish the permitted chain from the complete product ratings, protective earth continuity, fault protection, inrush, thermal rise, local switch behaviour, unplugging and applicable compliance tests. A connector rating alone gives no maximum number of mixers. Never use a [male-to-male power lead](https://www.cpsc.gov/Newsroom/News-Releases/2026/CPSC-Warns-Consumers-to-Stop-Using-Male-to-Male-Extension-Cords-Secures-Delisting-Commitments-from-e-Commerce-Platforms).
+[![Single inlet and rocker](../../mechanical/ac-view.png)](../../mechanical/board-fit.html#ac)
 
 ## Local power and service
 
-[![Desk and rack connections share the switched inlet. W09 feeds MAIN. W11 and W12 serve the fan and probe.](../architecture/visuals/31-power-map.svg)](../../mechanical/board-fit.html#ac)
-
-The rear has two options, with **one supply and one active inlet at a time**. The operator chooses a cord while the system is disconnected. The I/O rocker is local power in both modes. It does not select the source or isolate the rack.
-
-| Use | Lower IEC C14 and rocker | Upper TRUE1 pair | Required behaviour |
-| --- | --- | --- | --- |
-| Desk | Standard C13 computer cord | Both vacant | Only this BETTY can operate. Neither rack connector may be energised from IEC. |
-| Rack | Rigid dock occupies C14 | Dock IN receives the feed. OUT is reserved for the next IN. | Local off stops this mixer. OUT can remain live. No independent desk inlet is accessible. |
-| Attempted double connection | A C13 cord blocks the dock | Dock must block the desk plug | Reject any construction that allows simultaneous connection or exposes live parts during withdrawal. |
-| USB only or disconnected | Vacant | Vacant | No mains backfeed. USB operation remains a separate development target. |
-
-**Current packaging request.** Both inlets should stay fixed to the product without a removable dock. See the [rear bay comparison](../../mechanical/fixed-inlets.html). The [RPS interface](../../hardware/studio/RPS/handoff/BETTY-RPS.pdf) documents the purchased converter, CN1 boundary and isolated W09 output. A qualified changeover mechanism and plug interlock remain open. The measured selector volume carries no isolation claim. Do not release the panel or energize either study.
-
-**Earlier dock study in the C1 case model.** Retain one [SCHURTER KEB2 4302.2002](https://www.schurter.com/en/datasheet/typ_KEB2.pdf#page=3) switched C14 on the 1.5 mm mixer panel. A removable, enclosed rack accessory carries the [NAC3PX-TOP](https://www.neutrik.com/en/product/nac3px-top) pair and a rigid recessed female C13 interface. This is a custom packaging study. Neither catalog part is a transfer switch.
-
-The dock and the ordinary computer cord compete for exactly one inlet. Only the switched inlet feeds the RPS-65-24. The closed mixer panel above it has no second mains feed. The rack through path belongs wholly to the accessory, upstream of the local switch. Account for the aggregate current and inrush there. Do not rate a chain from the mixer's own consumption. Use an approved external rack distributor with independent cords where continued operation during removal is essential.
-
-### Keeping the blades beside the rocker safe
-
-| Desk cord position | Rack dock fitted |
-| --- | --- |
-| [![Switched C14 with dock removed](../../mechanical/desk-view.png)](../../mechanical/board-fit.html#ac) | [![Upper TRUE1 IN and OUT on the dock occupying the IEC inlet](../../mechanical/ac-view.png)](../../mechanical/board-fit.html#ac) |
-
-In the 3D viewer open **Assembly layers** and toggle **Rack dock** to compare the two states.
-
-**Keep the study unpowered.** In desk mode the rack connector assembly is absent. In rack mode the C14 blades are inside the dock coupling. In USB-only mode AC is absent. Never connect an independent feed to OUT. Treat the dock and through output as live even with the rocker off. No live insertion or removal is assumed.
-
-**Mechanical exclusion.** The [rack dock](../../mechanical/board-fit.html#ac) seats from the rear. The same volume must be occupied by either the dock nose or the desk plug. The neck is an allowance for a qualified coupler, with no internal contact drawing. Require retention independent of the inlet, controlled alignment, safe partial withdrawal, protection of the unmated dock and protective earth continuity. The two support positions are provisional. Prove that operating and cable loads cannot loosen the coupling.
-
-**Detection and faults.** No relay, GPIO, plug detector or software state selects mains. An AC-good indication may authorize low-voltage loads only. A failed switch, a jammed latch, missing controller power or reverse energy from USB must never expose a live contact.
-
-**Release condition** · A qualified product safety engineer must demonstrate freedom from hazardous voltage or touch current at the unused inlet and at any free plug end, in both rocker positions, through changeover and under credible single faults. Include a stuck contact, absent control power, a partly withdrawn cord, residual charge after disconnection and attempted dual connection. Reject any design that can join the supplies, even transiently. Review the applicable [IEC 62368-1 safeguards](https://webstore.iec.ch/en/publication/69308) and record evidence under [V09](../validation/TEST-PLAN.md). No component approval alone qualifies the assembly.
+The proposed [SCHURTER KEB2 4302.2002](https://www.schurter.com/en/datasheet/typ_KEB2.pdf#page=3) combines a C14 inlet and a non-illuminated two-pole line switch in a snap-in housing for a nominal 1.5 mm panel. The rear [power diagram](../architecture/visuals/31-power-map.svg) shows the functional boundary. J1 on the RPS sheet represents the harness mate at CN1. Only isolated DC reaches MAIN via W09. The rocker switches this mixer's AC supply. It does not disconnect USB power or act as a software command.
 
 ### When another BETTY is already powered
 
-* **Disconnected lead.** The energised end of a normal supply cord has recessed contacts. No unplugged male pins may be energised. Use approved factory cord sets and an appropriately rated distributor. Treat any connected supply lead as live.
-* **Disconnection.** Treat OUT as live whenever the inlet is supplied. A muted mixer, software shutdown or dark display gives no evidence of isolation. A qualified person must isolate and verify the complete supply before service.
-* **Backfeed.** No unit may energise another unit’s exposed inlet through LINK, NETWORK, USB, another supply or a proposed output. This also applies when the mixer runs from USB alone. Require independent review of power isolation and reverse-current protection in every supported mode.
+Each mixer must remain electrically independent at its inlet. Require protection against backfeed from every signal cable and USB in normal operation and under credible faults. Keep protective earth independent of the rocker. Do not rely on a shield, software indication or mute for electrical protection. A powered rack may contain other live equipment.
+
+Keep the study unpowered. The component and fit model establish neither safe disconnection nor product compliance. The [safety review](../validation/TEST-PLAN.md) must cover bonding, isolation, input protection, temperature, service access and residual energy with all external supplies considered. Refer to [IEC 62368-1](https://webstore.iec.ch/en/publication/69308).
 * **Metal housing.** The proposed Class I product needs verified protective earthing of accessible conductive parts, touch protection, insulation and fault protection. A LINK shield, audio ground or PCB chassis label cannot establish protective earthing. See [Electrical Safety First on fault protection](https://www.electricalsafetyfirst.org.uk/safety-advice/home-and-people/house-maintenance/earthing-and-bonding/). An [RCD provides secondary protection](https://www.hse.gov.uk/electricity/electricequip.htm). Neither the connector nor the 3D model proves the assembly safe.
 
 Keep C1 unpowered. A qualified electrical safety specialist must review the complete product and its test results before release.
@@ -79,7 +39,7 @@ Keep C1 unpowered. A qualified electrical safety specialist must review the comp
 | Setup | Source and USB roles | Required response |
 | --- | --- | --- |
 | Single box, AC off, qualified PC | PC hosts data and sources an accepted PD contract. BETTY sinks power and enumerates as a USB audio device. | Start locally only after power qualification. Send computer playback to the selected mixer returns and Main or PHONES. Capture the selected local channels. Powered speakers need their own supply. |
-| Single box, qualified charger | Sufficient 20 V input contract, no USB data. | Full local functions, Wi-Fi control and wired NETWORK audio. No LINK or USB host. |
+| Single box, qualified charger | Qualified PD input contract, no USB data. | Full local functions, Wi-Fi control and wired NETWORK audio. No LINK or USB host. |
 | AC and a peripheral | BETTY may source power and host a drive, MIDI or compatible USB audio device. | Enforce class, power and role constraints. Only one partner. |
 | Single box, weak or unknown PC output | Keep the main load disconnected. | Require AC. No promised low-power profile. A charging-only cable cannot carry audio. |
 | AC and computer connected | Internal supply has priority. Computer stays host. | Use ordinary USB data without a high-power contract. Disable charge export to the PC. Block current between supplies. |
@@ -92,6 +52,10 @@ One socket accepts one partner. It cannot simultaneously take PC power and charg
 ### Provisional power admission
 
 The PC must **offer power out** on the exact port in use. Its own charging wattage is irrelevant. Use a cable rated for the contract and supporting USB 2.0 data. An illustrative 20 V × 3 A contract gives 60 W at the source, or 54 W at the internal bus with an assumed 90% total delivery efficiency. At 5 V × 3 A the same calculation gives 13.5 W. Neither figure is a measured BETTY load or a guaranteed minimum. The [mode calculator](../architecture/power-modes.html) uses the first example only as a conservative trial profile. Validate the peak demand with startup, RAM, analog rails, headphone drive, thermal derating and margin before choosing an actual threshold. Leave P48 unavailable until its independent protection and power review passes.
+
+**Full local load on PD.** Include up to twelve P48 feeds or twelve AUX outputs and every valid mix in between. They share twelve FLEX positions. Include Main L/R, PHONES, controller, radio, converters, RAM, DSP and fan at the same time. A 20 V × 3 A contract is an engineering example. If the full load exceeds it, review the supply design or the required input contract. Do not qualify a reduced mixer as full operation. LINK and USB source mode still require AC.
+
+**Why a wattage alone cannot qualify a source.** The [MAIN load study](../../hardware/MAIN-POWER-REVIEW.md) checks thirteen partitions. In the illustrative 1 V RMS into 32 Ω case, twelve dual-ear AUX outputs plus stereo PHONES can reach about 1.68 A and 1.69 A on the two analog rails at opposite crests. Compare that with 1.5 A per rail on the proposed U61. Verify transient response, ripple and thermal margins before specifying a headphone load. Check U81 regulation and U87 cutoff together because their tolerance ranges overlap. These limits apply on both AC and USB.
 
 **W08 is a blocker.** The [JST ZH family](https://www.jst-mfg.com/product/pdf/eng/eZH.pdf) specifies 1 A with AWG 26. W08 has two VBUS positions and three signal returns. Even ideal sharing would place 1.5 A per VBUS contact at 3 A. Use a qualified high-current interconnect for power and return, or relocate the power stage and split the harness. Check both connector ends, PCB copper, contact imbalance, voltage drop, heating, simultaneous loads and D+/D− integrity. Keep CHASSIS separate from the operating return.
 
@@ -114,16 +78,15 @@ The PC must **offer power out** on the exact port in use. Its own charging watta
 
 ## Power bay selection
 
-**Use a MEAN WELL RPS-65-24 for the next unpowered fit prototype.** This is a complete purchased AC/DC board. Keep six custom PCBs and treat the supply, removable carrier, removable rack dock and panel connectors as a separate service assembly. Do not build a primary converter or relay controller on MAIN. No mains assembly, power rating for the mixer or dock is released.
+**Use a MEAN WELL RPS-65-24 for the unpowered fit study.** This is a purchased AC/DC board. Keep six custom PCBs and treat the supply, carrier and switched inlet as one separate service assembly. No mains wiring or mixer power rating is released.
 
-[![Power bay with the supply, external dock and side exhaust](../../mechanical/bay-view.png)](../../mechanical/board-fit.html#bay)
+[![Power bay with the supply, switched IEC and side exhaust](../../mechanical/bay-view.png)](../../mechanical/board-fit.html#bay)
 
-[Rotate the bay](../../mechanical/board-fit.html#bay) · [Compare the dock and desk inlet](../../mechanical/board-fit.html#ac) · [Try a different load and temperature](../architecture/power-modes.html) · [Check the proposed mounting points](../../mechanical/board-mounts.csv)
+[Rotate the bay](../../mechanical/board-fit.html#bay) · [Inspect the switched C14](../../mechanical/board-fit.html#ac) · [Try a different load and temperature](../architecture/power-modes.html) · [Check the proposed mounting points](../../mechanical/board-mounts.csv)
 
 | Assembly | Proposed responsibility | Evidence still needed |
 | --- | --- | --- |
-| Rear panel | Sole KEB2 inlet and two blind dock supports. Keep the rocker accessible with both rack leads present. | Retention, mating tolerance, terminal boots, inrush rating, protection and bonding. |
-| Rack dock | Occupies the same C14 as a desk cord. External housing carries the TRUE1 pair. | No released accessory. Review load protection, cable strain, touch safeguards, partial engagement and earth faults. |
+| Rear panel | One IEC inlet with integral rocker. | Verify retention, access, boots, inrush, protection and bonding. |
 | RPS-65-24 | Isolated nominal 24 V, 2.71 A, 65 W. Open frame on a separate carrier. | Insulating enclosure and underside barriers, thermal limits, propagation of faults and end-product EMC. |
 | W09 | Isolated DC from CN2 to J109. Keep outgoing and return conductors together. | Candidate JST VHR-4N and VHR-2N housings. Verify the actual equivalents, conductor size, crimp range, contact utilization, strain relief and service loop. |
 | MAIN | W09 isolated DC, conversion and audio bypass. J110 fan and J111 probe. | Verify source priority, DC reverse isolation, motor startup, telemetry and local supply noise. No mains control path. |
@@ -134,7 +97,7 @@ The PC must **offer power out** on the exact port in use. Its own charging watta
 
 **Fan clearance.** The local supplier models give 4.63 mm between the supply and the fan body. The mated CN1 envelope leaves 8.40 mm below the bracket for the lead exit. That cable bend remains unproven. Verify with an unpowered sample. Keep the panel connectors and fan fixed for this trial.
 
-**Dock comparison.** The supply occupies about 92% of the 78.2 × 54 mm carrier area. The remaining margins are unsuitable for switchgear. Moving the rack connection outside leaves the air path above the module free and removes the need for internal transfer contacts. The dock moves the TRUE1 flange 53 mm rearward, before plug and cable clearance. Test this in a shallow rack.
+**Rear clearance.** The fit model gives 16.5 mm from the IEC envelope to the supply and 16.5 mm to LINK B. These are nominal body gaps. Conductors, insulation and plug bends require separate review.
 
 ### Temperature and usable output
 
@@ -161,7 +124,7 @@ The [RPS specification](https://www.meanwell.com/Upload/PDF/RPS-65/RPS-65-SPEC.P
 | --- | --- |
 | J109 and D13 | Keep 24 V and return close. Reserve space for a damped input filter and local energy storage if measurements justify them. Check attach transients and [converter stability](https://www.analog.com/en/resources/technical-articles/design-simulation-input-filter-dc-to-dc-regulators-ltspice.html) across load steps and both supply paths. |
 | U60 and U62–U67 | Check 5 V distribution, digital return currents and the dedicated 3V3_A converter. Separate high-current loops from converter references, microphone inputs and clock returns. Keep bypass parts at their assigned pins. |
-| U61 dual analog rails | The [TEN 15-2421](https://www.tracopower.com/int/model/ten-15-2421) generates ±5 V and specifies 75 mV peak-to-peak maximum ripple and noise. Measure both rails under asymmetric loads. Evaluate local filtering at preamp and converter loads. A linear regulator needs voltage headroom, so adding one to a nominal 5 V rail cannot preserve 5 V without a supply change. C700 and C701 provide local input storage and bypass at U61. Check effective capacitance under DC bias and loop stability. |
+| U61 dual analog rails | The proposed [THN 15-2421WI](https://www.tracopower.com/sites/default/files/products/datasheets/thn15wi_datasheet.pdf) accepts 9–36 V and generates ±5 V. Check the [shared bus and placement limits](../../hardware/MAIN-POWER-REVIEW.md) for both AC and PD. Measure both rails under asymmetric loads. Evaluate local filtering at preamp and converter loads. A linear regulator needs voltage headroom, so adding one to a nominal 5 V rail cannot preserve 5 V without a supply change. C700 and C701 provide local input storage and bypass at U61. Check effective capacitance under DC bias and loop stability. |
 | U80 and U81 | Check the independent phantom branch under all twelve loads, including regulator dropout, bleed and switching transients. Keep protective earth intact throughout noise diagnosis. |
 | Fan, U86 and AUX drivers | Check motor commutation, PWM, charger and headphone load steps separately, then together. Keep their high-current returns away from sensitive references. |
 
@@ -171,9 +134,9 @@ Record input-referred noise, A-weighted and unweighted 20 Hz–20 kHz results, F
 
 ## Microphone supply in MAIN
 
-The [schematic](../../hardware/studio/MAIN/handoff/BETTY-MAIN.pdf) has a dedicated Phantom sheet and twelve Feed sheets. This is a circuit proposal. **Keep P48 disabled.** Neither firmware nor an automatic socket-voltage readback is qualified.
+The [schematic](../../hardware/studio/MAIN/handoff/BETTY-MAIN.pdf) groups the P48 generator on [Phantom](../../hardware/studio/MAIN/handoff/BETTY-MAIN.pdf#page=51) and each feed on its Flex01–Flex12 sheet. This is a circuit proposal. **Keep P48 disabled.** Neither firmware nor an automatic socket-voltage readback is qualified.
 
-1. W09 supplies 24 V. [U80](https://www.tracopower.com/sites/default/files/products/datasheets/thn15wi_datasheet.pdf) uses both ends of an isolated ±24 V secondary, midpoint open. The negative end returns to XLR pin 1 via CHASSIS. Keep the primary return on GND. This audio return cannot substitute for a protective earth bond.
+1. Two proposed sources share the bus. AC reaches J109 over W09 then D13. USB-C reaches J108 over W08, then U5 PPHV, PD_SINK and D14. Both branches meet at 24V_IN. Full local USB operation includes P48. D14 is held. Prove adequate voltage and current after cable, contact and path losses across all rails and the worst legal patch. [U80](https://www.tracopower.com/sites/default/files/products/datasheets/thn15wi_datasheet.pdf) uses both ends of an isolated ±24 V secondary, midpoint open. The negative end returns to XLR pin 1 via CHASSIS. Keep the primary return on GND. This audio return cannot substitute for a protective earth bond.
 2. [U81](https://www.analog.com/media/en/technical-documentation/data-sheets/lt3012.pdf) trims the raw supply to 1.24 × (1 + 36/1) = 45.88 V nominal. Its divider draws about 1.24 mA. With 0.1% divider resistors and 1.20–1.28 V reference limits, the first-order regulated range is approximately 44.31–47.46 V, before headroom loss and transients. Measure actual minima under load. U87 proposes independent overvoltage cutoff. Prove all tolerances and overshoot against the connector ceiling and verify discharge before release.
 3. The STM32 shares I²C with [U82](https://www.ti.com/lit/ds/symlink/tca9535.pdf) at 0x20. P00–P07 request FLEX 01–08 and P10–P13 request 09–12. Confirm all bus addresses and capacitance. On reset, inhibit first and write both output latches low before enabling any port. Clear stale requests on loss of control. Require fresh microphone confirmation after any fault, reset or scene recall.
 4. On FLEX 01, [U116](https://www.ti.com/lit/ds/symlink/sn74lvc138a.pdf) Y3 drives the [normally open U117](https://industry.panasonic.com/global/en/products/control/relay/photomos/number/aqy210s) only for an explicit request with XLR and RX selected and TRS, TX and AFE_DISABLE low. The hardware sees XLR receive. Firmware must distinguish a microphone from an XLR line input. A control bit gives no proof that the jack is discharged.
@@ -230,5 +193,5 @@ Set the advertised current from the worst supported simultaneous workload. If ma
 | Source checked 13 December 2026 | Evidence and limits |
 | --- | --- |
 | DPA Microphones, Eddy Bøgh Brixen, [Know the basics about phantom power](https://www.dpamicrophones.com/mic-university/technology/know-the-basics-about-phantom-power/), section “How much current can you draw?”, undated web article | Manufacturer summary of current levels under IEC 61938:2018. Verify the applicable standard and supported simultaneous load during electrical design. |
-| [Neutrik combination](https://www.neutrik.com/en/product/nac3px-top) and [cord set](https://www.neutrik.com/en/product/powercon-true1-extension-cord) | Proposed power interface. No completed mains assembly, chain rating or compliance approval. |
+| [SCHURTER KEB2](https://www.schurter.com/en/datasheet/typ_KEB2.pdf#page=3) | C14, integral switch, panel thickness and variant selection. |
 | [MEAN WELL RPS-65 drawing](https://www.meanwell.com/Upload/PDF/RPS-65/RPS-65-SPEC.PDF#page=2) | RPS-65-24 is the proposed purchased board for fit trials. Verify loading, derating and EMC with the intended mounting and enclosure. |

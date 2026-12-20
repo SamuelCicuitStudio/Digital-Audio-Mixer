@@ -169,8 +169,8 @@ function systemPage() {
  <div id="power-preview" class="panel details"><h2>Power · design preview</h2>
  <p data-power-mode="${count > 1 ? "rack" : "single"}"><b>${count > 1 ? count + " linked mixers" : "One mixer"}</b> · ${count > 1
    ? "Each mixer needs AC. USB cannot power a chain. The rated chain length is still under review."
-   : "Standalone USB input targets 20 V / 3 A from a compatible PC or charger. A charger leaves Wi-Fi and NETWORK available."}</p>
- <p><b>One feed per mixer.</b> The desk cord and the removable TRUE1 rack dock share one IEC inlet. The rocker controls this mixer only. Rack OUT can stay live. LINK carries no power.</p>
+   : "Standalone USB needs a qualified PC or PD charger. 20 V / 3 A is a sizing example. A charger leaves Wi-Fi and NETWORK available."}</p>
+ <p><b>One IEC cord per mixer.</b> The rear rocker controls local AC. LINK carries audio and timing only. A linked mixer requires its own AC supply. Keep this prototype unpowered.</p>
  <p><b>Cooling · no telemetry.</b> Fan speed and supply air temperature are unavailable in this preview. Power grants stay blocked until the hardware is qualified.</p>
  <p>The USB switch previews audio only. Charging up to 5 V / 3 A requires AC and spare capacity. USB power modes are disabled on C1. Keep the prototype unpowered.</p></div>
  <div class="panel details"><h2>Review scope</h2><p>Simulated meters and routing. Channel settings are editable. Hardware I/O, audio streaming, measured gain reduction, physical protection and synchronized recall still need integration.</p><p>Main L/R processing and EQ spectrum are previews. The optional mic is on this browser only. LINK currently carries raw sources. A single processed mix across all boxes needs additional FPGA work. Hardware spectrum transport, additional effects and virtual soundcard drivers are pending.</p></div></div>`;

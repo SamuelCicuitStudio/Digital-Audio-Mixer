@@ -10,9 +10,9 @@
 
 [Check the port roles](../docs/architecture/PRODUCT-CONCEPT.md#front-control-strip) · [Inspect the handle brackets](#handles-and-rack-clearance)
 
-![Two mixer links, rack AC IN and OUT, standard IEC and local rocker](rear-view.png)
+![Two LINK sockets and one switched IEC inlet](rear-view.png)
 
-[![TRUE1 TOP IN on the left and OUT on the right above the IEC inlet and rocker](ac-view.png)](board-fit.html#ac)
+[![C14 inlet and local rocker](ac-view.png)](board-fit.html#ac)
 
 [Rotate the coupler in 3D](board-fit.html#ac) · [Read the AC model comparison and safety review](../docs/research/POWER.md#local-power-and-service)
 
@@ -34,8 +34,7 @@ The twelve I/O jacks are specified. All other part numbers below are mechanical 
 | NETWORK | 1 × [Neutrik NE8FBH-M-Gb](https://www.neutrik.com/en/product/ne8fbh-m-gb) | Supplier. B-series horizontal RJ45 with magnetics. Green ring for shared Gigabit computer audio, discovery, configuration and control. |
 | WIFI SETUP | 1 × [Panasonic EVQP7A01P](https://na.industrial.panasonic.com/products/switches-encoders-interface-devices/switches/series/79247/model/79335) | SW1 on MAIN. Side push, 2.2 N nominal, 0.20 mm travel. Use a captive insulating plunger. |
 | LINK A/B | 2 × [Neutrik NE8FDH-M-Gb](https://www.neutrik.com/en/product/ne8fdh-m-gb) | Supplier. D-series horizontal locking RJ45 with magnetics. Blue rings identify the two mixer links. Their 32 mm spacing leaves 6 mm between 26 mm flanges. |
-| AC IN / OUT | 1 × [Neutrik NAC3PX-TOP](https://www.neutrik.com/en/product/nac3px-top) | [Drawing](https://www.neutrik.com/media/12881/download/st-nac3px-top.PDF?v=1) and [supplier STEP](https://www.neutrik.com/media/12886/download/NAC3PX-TOP.stp?v=2). Place the latter in vendor/NAC3PX-TOP.stp for the detailed build. The public model simplifies contacts and keyways. |
-| IEC and rocker | 1 × [SCHURTER KEB2 4302.2002](https://www.schurter.com/en/datasheet/typ_KEB2.pdf#page=3) | Standard switched C14, 1.5 mm panel. Verify snap retention, terminal envelope and switch duty. The dock and desk cord share this inlet. |
+| IEC and rocker | 1 × [SCHURTER KEB2 4302.2002](https://www.schurter.com/en/datasheet/typ_KEB2.pdf#page=3) | Switched C14, non-illuminated, 1.5 mm snap-in. Check retention, terminal envelope and switch duty. |
 | Supply space | 1 × [MEAN WELL RPS-65-24](https://www.meanwell.com/Upload/PDF/RPS-65/RPS-65-SPEC.PDF#page=2) | Purchased open-frame board, 76.2 × 50.8 × 24 mm. Use the [supplier STEP](https://www.meanwell.com/upload/pdf/RPS-65/RPS-65-3D.zip) locally. [Load, insulation, cooling and EMC](../docs/research/POWER.md) remain open. |
 | Left exhaust candidate | 1 × [Noctua NF-A4x10 5V PWM](https://www.noctua.at/en/products/nf-a4x10-5v-pwm/specifications) | 40 mm square frame, up to 12 mm with pads, 32 mm fixing pitch. Prefer the 5 V variant for the available digital rail. Reserve 0.35 W at the fan and verify startup and PWM noise. A connector and driver are still required. |
 
@@ -50,9 +49,7 @@ Use the [panel schedule](../docs/architecture/visuals/panel-centres.csv) for ext
 - The [B-series drawing](https://www.neutrik.com/media/16786/download/20003659_-_NE8FBH-M-GB.pdf?v=2) gives a minimum Ø22 opening and 19.8 mm diagonal fixing offsets on each axis. Test Ø22.2. The [D-series drawing](https://www.neutrik.com/media/16785/download/20003790_-_NE8FDH-M-GB.pdf?v=1) gives a minimum Ø23.8 and a 19 × 24 fixing pattern. Test Ø24. Both use Ø3.2 trial fixings. In the supplier files, mounting planes are at local Z −2.70 and −2.55 respectively. The rear panel faces outward along negative world Z.
 - **Hold machining.** At nominal seating the B-series model intersects the panel near the fixings by up to 0.611 mm. The D-series sample clears in CAD. Compare the [front fixing contacts](README.md#connector-checks). Inspect the physical features, compression, screw heads and grounding hardware before changing holes. Keep the case blank and grooves provisional.
 - Rear **WIFI SETUP** restores tablet access. Viewed from behind, the trial Ø3.0 mm opening is 29.0 mm from the left and 51.90 mm from the top. The MAIN origin of SW1 is (123, 1.90) mm on F at 180°. The STEP actuator centre is 0.65 mm above the laminate. A Ø2.2 mm insulating cap is recessed 0.65 mm from the panel exterior. Its 4 mm shoulder sits behind the 1.5 mm panel. Allow 0.10 mm lost motion before 0.20 mm switch travel. Check full tolerance stack, capture during assembly, overtravel, ESD and rear tool access in a rack. Never insert metal through an unprotected aperture. No extra board or cable.
-- The removable rack dock centres TRUE1 at X 190, Y 22 from the outside upper left, 53 mm behind the rear panel plane. IN at 174.8 and OUT at 202.8. Its 61 × 35.4 mm flange covers a trial 54.48 × 28.78, R14.39 cut and four Ø3.2 holes on 50 × 24.4 centres. The DXF shows these five features on a separate face. Keep the mixer wall behind them closed.
-- Lower C14 at X 183, Y 60. The 44.5 × 30 flange spans X 160.75–205.25, Y 45–75. Trial opening 42.1 × 27.6, R2.9. Check finger space, mounting tolerances and plug withdrawal. The rigid C13 body is an allowance without contacts.
-- Keep the mock-up unpowered. [Review the mechanical exclusion](../docs/research/POWER.md#keeping-the-blades-beside-the-rocker-safe). Only the dock or the ordinary desk cord can occupy the C14. The rocker is local in both cases. OUT may remain live. No chain rating is approved.
+- The C14 and local rocker share one opening at rear X 190, Y 40 from the outside upper left. The 44.5 × 30 flange spans X 167.75–212.25 and Y 25–55. Trial opening 42.1 × 27.6, R2.9. Check snap fit and cord access on an unpowered sample.
 
 ## Cover forming
 
@@ -66,7 +63,7 @@ Use two removable 20 mm side brackets so the bar centres sit 10 mm outside the b
 
 The proposed load path runs through reinforced side attachments into the lower shell. The CAD shows bracket space and handle mounting points. Shell fixings, reinforcement, load rating and transport tests remain open. Check finger space, bending, pull-out, fatigue, cover removal and lateral stability before using them to carry a mixer. The tray must retain the box independently.
 
-The public assembly spans **278 × 83 × 181.96 mm** including the feet, 35 mm in front and 6.96 mm beyond the back. Allow extra space for plugs, antenna sweep, cable bends and both rack lids. An upright antenna may extend into the unit above. Check a folded or remote mounting option for a full rack.
+The public assembly spans **278 × 83 × 177.25 mm** including feet and handles. It projects 35 mm at the front and 2.25 mm beyond the rear at LINK. Allow additional space for cables, antenna and rack lids.
 
 See the [AC distribution study](../docs/research/POWER.md#can-several-mixers-share-one-ac-feed) for the proposed single feed from either end of a rack. The prototype must stay unpowered.
 
@@ -84,7 +81,7 @@ The [C1 schedule](board-sizes.csv) uses X right, D back and Y up. See the [board
 
 The 36 × 26 × 12 mm service space on MAIN spans X 182–218, D 54–80 and Y 27.45–39.45. Check cable bends and component clearance. The formed lid leaves 49.45 mm above the bare top of MAIN under the logo. The [clearance table](board-gaps.csv) checks individual parts and leads. The 0.15 mm between W04 and the bracket needs a physical fitting trial.
 
-[![Supply bay, dock and local switch](bay-view.png)](board-fit.html#bay)
+[![Supply bay and single switched inlet](bay-view.png)](board-fit.html#bay)
 
 **Power bay dimensions in mm** · Inside coordinates use X from the front left, D from the front, Y from the base.
 
@@ -92,15 +89,14 @@ The 36 × 26 × 12 mm service space on MAIN spans X 182–218, D 54–80 and Y 2
 | --- | --- | --- | --- | --- |
 | Open carrier | 5–83.2 | 40–94 | 6–7.5 | Four seats rise to Y 8.5. Open under the solder side. Mount, material, retention and insulation require review. |
 | RPS-65-24 | 6–82.2 | 42–92.8 | 8.5–32.5 | Component envelope from board underside. Separately allow up to 3 mm of lead projection to Y 5.5. |
-| Removable dock | 15–81 | 137.75–189.75 | 38–77.1 | Separate housing. Two Ø6 blind pads on the solid panel at X 23 and 73, Y 58. No through apertures. |
-| Rigid C13 body allowance | 34.5–53 | 139.75–180.75 | 6–38 | Occupies the desk plug position. Floating alignment, mating nose, latch and protection remain to qualify. |
-| Entry and termination space | 31.5–78.5 | 99–135.25 | 5–35 | Behind the KEB2. Verify terminal boots, conductor bends and service access. |
+| Switched IEC | 48 centre | 135.25 inner face | 40 centre | Single rear panel part. Confirm snap-in retention. |
+| Service reserve | 23.5–72.5 | 99–106.95 | 23–57 | Inboard of IEC terminals. Verify boots, bend radius and service access. |
 
 **Open carrier.** The supplier drawing specifies four Ø3.2 mm holes on 69.85 × 44.45 mm centres. See [mount positions](board-mounts.csv). A continuous tray at Y 7.5 would leave just 1 mm below the PCB, so the carrier has an open centre and four mounting seats. The model locates the seats. It does not specify a load-bearing bracket or prove separation from the case. Check actual solder points, board bow, barriers, fasteners and the lid before releasing any metalwork.
 
 [![Supply board showing isolated DC cable and position under the exhaust](supply-view.png)](board-fit.html#bay)
 
-**Cable access.** The CN1 plug sits below the exhaust. The [VH family](https://www.jst.co.uk/productSeries.php?pid=9008) gives a 16.5 mm mated height. The resulting Y 26.6 leaves 8.4 mm to the bracket starting at Y 35. This is a tight exit. No mains lead or insulation boot is represented. Check the bend with an inert sample and verify strain relief, blade access, vent access and removal sequence. Keep the fan position fixed during this test. CN2 faces MAIN and the [47.3 mm W09 path](board-cables.csv) includes neither termination nor service slack. The reserve leaves 4 mm to the entry zone and 4.5 mm to the lid. These are nominal body gaps only. See the [power review](../docs/research/POWER.md#power-bay-selection).
+**Cable access.** The CN1 plug sits below the exhaust. The [VH family](https://www.jst.co.uk/productSeries.php?pid=9008) gives a 16.5 mm mated height. The resulting Y 26.6 leaves 8.4 mm to the bracket starting at Y 35. This is a tight exit. No mains lead or insulation boot is represented. Check the bend with an inert sample and verify strain relief, blade access, vent access and removal sequence. Keep the fan position fixed during this test. CN2 faces MAIN and the [50.4 mm W09 path](board-cables.csv) includes neither termination nor service slack. The service reserve leaves 2.1 mm to the modeled inlet contacts. These are nominal body gaps only. See the [power review](../docs/research/POWER.md#power-bay-selection).
 
 **Supplier geometry check.** Four 2.9 mm gauges passed the RPS-65 holes. The fan model represents the family outline. CN1 is a mated envelope. These mechanical gaps do not establish mains clearances.
 
@@ -110,7 +106,7 @@ The 36 × 26 × 12 mm service space on MAIN spans X 182–218, D 54–80 and Y 2
 | CN1 mated envelope without leads | 8.40 mm | 8.40 mm |
 
 
-**Unpowered dock fit.** The desk body gauge and dock occupy 8,250 mm³ of common volume. The rocker gauge clears by 3 mm. The current dock allowance leaves only 0.4 mm to the cover and 0.8 mm to the IEC bezel. These are nominal CAD results. Check the tolerance stack, switch travel, grip on the rocker, plug and boot access, guided mating and retention under pull before releasing any dimensions. The two blind pads indicate locations only. The docked body reaches D 199.96 mm, about 60 mm past the 140 mm case. Reserve additional room for plugs and cable bends.
+**Single C14 study.** The public model leaves 16.5 mm from the switched inlet to LINK B and 16.5 mm to the supply. The protected wiring, conductor path and cord are outside the assembly. Check actual mated dimensions and insulation before any release.
 
 **Air path.** The rack assembly is behind the enclosure. It occupies no internal fan volume. Confirm adequate flow around the module, guards, leads and the side of a loaded rack.
 

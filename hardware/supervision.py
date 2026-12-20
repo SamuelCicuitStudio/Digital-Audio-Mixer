@@ -70,8 +70,8 @@ def control(b, ic, ti, facts, section, s):
         r("4K7", n, "1V8", "U4")
     bypass("U4", "1V8")
     for n in ("PUDC_B", "CFG_INIT_B", "CFG_PROGRAM_B", "CFG_DONE"):
-        r("1K" if n == "CFG_DONE" else "4K7", n, "1V8")
-    b.note("U4", "Master SPI x1 at start. Verify density, QE state and pull values.", "AMD UG470", "design")
+        r("1K" if n in ("PUDC_B", "CFG_DONE") else "4K7", n, "1V8")
+    b.note("U4", "Master SPI x1 at start. PUDC_B pulled to VCCO_14 by 1K.", "AMD UG475 p22 / UG470", "design")
     # The row readback buffers are separately enabled, never assert both selects.
     section("Inhibit", "U70", "U71", "U72", "U73", "U74", "U75", "U76", "J203")
     service(
@@ -236,8 +236,8 @@ def control(b, ic, ti, facts, section, s):
     c("10u","3V3",owner="U5")
     b.note(
         "U5",
-        "SafeMode until patch. Check VBUS transients and protection. Hold D14 and U86 open.",
-        "TPS25751D table 5-1",
+        "U85 patch required. Verify SafeMode straps, boot and VBUS protection.",
+        "TPS25751D table 8-6",
         "design",
     )
     for n in ("SD_CMD", "SD_D0", "SD_D1", "SD_D2", "SD_D3"):

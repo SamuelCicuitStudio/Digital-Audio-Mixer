@@ -8,6 +8,10 @@ A 6-in, 6-out scene uses six input paths. All twelve strips can process inputs i
 
 [Try the patch planner](../../docs/architecture/patch-planner.html). A running FPGA can change the [direction mask](INTEGRATION-INTERFACE.md#changing-flex-direction-while-powered) without reset. The analog changeover and external safety checks remain outstanding.
 
+## Live output controls
+
+The [local C1 profile](LIVE-C1.md) adds seven output pairs with separate state, ten biquads per output, level ramps and final sample limiting. Main L/R share peak reduction. Monitor buses retain independent send gains. Two assignable meters suggest ring-out frequencies. A shared stereo delay and four damped combs per side return to Main. All effect state is local. Dry bypass and cue are separate from the physical permission to energize the outputs.
+
 ## Each input has its own controls
 
 | Function | Engineer controls | What the current FPGA does |
@@ -37,7 +41,7 @@ The [mono bench](../simulation/system/tb_mono.v) drives all twelve strips with d
 | Buses | Stereo Main, mono and stereo AUX, pre/post-fader sends, subgroups, matrices, mix-minus and output gain | Built from weighted sums. All compete for the same route budget. The integrated maximum scene uses 14 destination rows and 86 terms. |
 | Control groups | DCA-style faders, mute groups, copied parameters | The control layer computes the effective gains. A group does not create extra processing strips. |
 | Live changes | Scheduled table change, 16-sample route blend, preset fade, per-strip live update | The command path must validate the target sample and the controller must pace EQ changes. |
-| Monitoring and inserts | PFL, AFL, guarded solo-in-place, insert selection, raw/processed and pre/post-EQ taps | Demonstrated in [routing examples](../reference_models/fixed_point/fabric.py). Some examples use supplied test sources. External keys and arbitrary insert returns still require integrated wiring. PHONES always follows Main L/R. |
+| Monitoring and inserts | PFL, AFL, guarded solo-in-place, insert selection, raw/processed and pre/post-EQ taps | Demonstrated in [routing examples](../reference_models/fixed_point/fabric.py). Some examples use supplied test sources. External keys and arbitrary insert returns still require integrated wiring. [Live C1](LIVE-C1.md) adds a separate stereo selector for Main, PFL or AFL. The current analog PHONES circuit still follows Main. |
 | Metering | Peak, RMS, applied gain, clipping and diagnostic counters | [50 measurement points](INTEGRATION-INTERFACE.md#meter-readout) cover inputs, EQ, strip exits and buses. The host computes RMS from integer mean square. Per-strip readback includes applied and automatic gain, gate state and sample limiting. |
 | Computer | Local USB recording and playback, group NETWORK recording and playback | Both can be present on the [same serving box](../../docs/architecture/LINKED-MIXERS.md#when-both-cables-are-connected). USB firmware, the virtual soundcard and the device selector are separate work. |
 | Expansion | Two LINK directions, fixed channel IDs, alignment, timing leadership and PC handoff | The digital tests assume a known topology, a distributed tick, PHY status and validated session indications. Real cable and clock tests are pending. |

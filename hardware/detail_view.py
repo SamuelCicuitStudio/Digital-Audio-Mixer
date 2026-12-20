@@ -18,6 +18,11 @@ def organize(tree):
     # The original inventory remains the electrical contract. Repartition
     # the explicit Studio block graph only, preserving all off-page endpoints.
     index = {b["id"]: b for b in tree["blocks"]}
+    # Keep the physical W09 connector on D13's actual input wire. Its two
+    # contacts are supplies, so there is no signal port to move between pages.
+    pages = {p["id"]:p for p in tree["sheets"]}
+    pages["Supplies_Detail"]["blocks"].remove("J109")
+    pages["PortPower_Detail"]["blocks"].append("J109")
     for page in tree["sheets"]:
         owner = PAGES.get(page["id"])
         if not owner:
@@ -123,11 +128,16 @@ class Circuit:
     def header(self,ref,x,y,right=True,fy=-14):
         from studio import connectors
         from studio.native import node
-        from sexpdata import Symbol
+        from sexpdata import Symbol, dumps
         device, = [d for d in self.model["devices"] if d["reference"]==ref]
         library=connectors.definition(device["symbol"])
         geometry, = connectors.contacts(library,device).values()
         ident="Studio_Connector:"+device["symbol"].split(":")[1]
+        # Contacts carry electrical roles from the reviewed intent. J109
+        # drives two supply nets, whereas the same 1x02 body at J111 is
+        # passive. Studio omits libraries containing conflicting definitions.
+        if ref=="J109":
+            ident+="_"+hashlib.sha256(dumps(library).encode()).hexdigest()[:16]
         self.project.rename(library,ident)
         self.project.lib[ident]=library
         self.b.stamp(ref,ident,x,y,list(self.pins[ref]),fy=fy)
@@ -136,13 +146,22 @@ class Circuit:
         return {int(n):(x-u if right else x+u,y+v) for (u,v,_),(n,) in geometry.items()}
 
     def finish(self):
-        from studio import functional
+        from sexpdata import Symbol
+        from studio import functional, native
         for ref,units in self.units.items():
             ident = "Studio_BETTY:"+self.project.parts[ref]["Value"]+"_"+ref
             for n,(_,_,_,_,shapes,_) in enumerate(units,1):
                 self.project.unit(ident,ref,n,"".join(shapes))
             for n,(x,y,half,height,_,pads) in enumerate(units,1):
                 self.b.stamp(ref,ident,x,y,pads,unit=n,fy=-10 if (ref=="U243" and n<3) or (ref.startswith("U") and int(ref[1:])>=300 and n>1) or (ref.startswith("K") and n<3) else -5)
+                # Studio's functional stamp defaults to fitted. Reflect the
+                # explicit assembly hold while building this symbol so KiCad
+                # and the Studio purchasing BOM agree. Retain lands and nets.
+                if self.project.parts[ref].get("Assembly") == "HOLD / do not fit":
+                    symbol = self.b.items[-1]
+                    if native.props(symbol).get("Reference") != ref:
+                        raise ValueError(f"Unexpected Studio stamp for {ref}")
+                    native.get(symbol, "dnp")[1] = Symbol("yes")
                 self.b.limit(x-half,y,2*half,height)
         return functional.finish(self.model,self.work,self.b,self.missing)
 
@@ -307,8 +326,9 @@ def policy(c):
     x,net=e2(18,-1,131)
     c.port(x,131,net,-1,11)
     c.vertical("R256",net,x-11,131,-1,side=-1)
-    b.note(-57,141,"SafeMode / boot from U85")
-    b.note(-57,145,"D14 and U86 on assembly hold")
+    b.note(-57,141,"ADC straps 0 / 0. SafeMode until patch from U85.")
+    b.note(-57,145,"PPHV to D14 / sheet 49. PP5V from U86 on AC only.")
+    b.note(-57,149,"Both on hold. W08 pins 8 and 9 cannot carry 3 A together.")
     mem=c.unit("U85",76,61,8,62,"Boot / 0x50")
     for a,d,y,t,r in [(17,6,98,45,"R561"),(16,5,117,55,"R560")]:
         x,n=e(a,1,y)
@@ -637,7 +657,7 @@ def mic_feed(c):
 
 def mic_supply(c):
     b = c.b
-    dc = c.unit("U80",-18,9,9,38,"24 V input")
+    dc = c.unit("U80",-18,9,9,38,"Shared DC / 9-36 V")
     reg = c.unit("U81",42,9,9,38,"P48 supply")
     x,n = dc(1,-1,14)
     c.decouple(x,14,n,-1,["C593"])
@@ -673,8 +693,9 @@ def mic_supply(c):
     c.vertical("C595","PH_REG",85,14)
     x,n = reg("1 6 8 9 16 17",1,31)
     c.rail(x,31,n,1)
-    b.note(-52,55,"Isolated secondary. P48 returns through XLR 1 to CHASSIS.")
-    b.note(-52,59,"No link between the converter midpoint and audio ground.")
+    b.note(-52,54,"Sheet 49 / D13 or qualified D14 to U80. D14 held open.")
+    b.note(-52,58,"U80 pins 3 and 5 in series. Midpoint open. XLR 1 to CHASSIS.")
+    b.note(-52,62,"Remote open is ON. Check cold start before connecting PD.")
     bank = c.unit("U82",49,77,11,62,"Channel requests")
     x,n = bank(24,-1,81)
     c.decouple(x,81,n,-1,["C596"])
@@ -693,13 +714,13 @@ def mic_supply(c):
         b.label(x-1,124+4*i,n,-1)
         b.wire(x,124+4*i,-14+12*i,124+4*i)
         c.vertical("R"+str(292+i),n,-14+12*i,124+4*i,run=16-4*i)
-    b.note(-48,86,"U82 at 0x20",1.45)
-    b.note(-48,92,"Ports start as inputs.")
-    b.note(-48,96,"Write zeros before")
-    b.note(-48,100,"enabling outputs.")
+    b.note(-48,78,"U82 at 0x20",1.45)
+    b.note(-48,84,"Ports start as inputs.")
+    b.note(-48,88,"Write zeros before")
+    b.note(-48,92,"enabling outputs.")
     b.note(-48,110,"P00-P07 / FLEX 01-08")
     b.note(-48,114,"P10-P13 / FLEX 09-12")
-    b.note(-48,118,"P14 input / P15-P17 spare")
+    b.note(-48,118,"P14 reads AC only")
     c.dot(-14,124)
     c.vertical("R562","AC_SENSE",-14,124,-1)
 
@@ -708,23 +729,34 @@ def mic_supply(c):
 def dc_entry(c):
     b=c.b
     # Only W09 can feed PP5V. The sink side cannot feed the source converter.
+    pins = c.header("J109",-50,5)
+    assert pins[1]==(-46,5) and pins[2]==(-46,7), pins
+    c.wire(pins[2],(-39,7),(-39,11))
+    b.power(-39,11,"GND")
+    b.note(-65,-12,"W09 / isolated DC from RPS")
     for ref,y in [("D13",0),("D14",42)]:
-        edge=c.unit(ref,0,y,6,10,"W09 / priority" if y==0 else "Sink / HOLD")
+        edge=c.unit(ref,0,y,6,10,"W09 / DC" if y==0 else "USB PD / HOLD")
         x,n=edge(2,-1,y+5)
         if ref=="D14":
             c.decouple(x,y+5,n,-1,["C689","C690"],pitch=25)
         else:
-            c.rail(x,y+5,n,-1)
+            assert n==c.pins["J109"]["1"][1]=="AC_24V"
+            c.wire(pins[1],(-25,5),(x,5))
+            c.dot(-25,5)
+            c.wire((-25,5),(-25,-1))
+            b.power(-25,-1,n)
         x,n=edge(1,1,y+5)
         c.wire((x,y+5),(30,y+5))
     c.wire((30,47),(30,5),(30,-4))
     c.dot(30,5)
     b.power(30,-4,"24V_IN")
-    b.note(39,5,"DC bus to U60, U61 and U80")
-    b.note(39,11,"Check diode loss at the 18 V limit.")
-    b.note(39,32,"D14 remains open during review.")
-    b.note(39,38,"Allow only a qualified 20 V contract.")
-    b.note(39,44,"No fallback to USB while linked.")
+    b.note(39,5,"Shared bus / unregulated",1.5)
+    b.note(39,11,"U60 and U61 / this sheet")
+    b.note(39,16,"U80 / P48 on sheet 51")
+    b.note(39,32,"Sheet 36 / U5 PPHV",1.5)
+    b.note(39,38,"D14 open. Prove boot, UVLO")
+    b.note(39,43,"and a sufficient PD contract.")
+    b.note(39,48,"One mixer only. LINK off.")
     reg=c.unit("U86",0,88,8,28,"W09 to PP5V / HOLD")
     x,n=reg(2,-1,93)
     c.decouple(x,93,n,-1,["C684"])
@@ -734,8 +766,8 @@ def dc_entry(c):
     c.decouple(x,93,n,1,["C685","C686","C687","C688"],pitch=14)
     x,n=reg(3,-1,114)
     c.rail(x,114,n,-1)
-    b.note(-42,131,"Do not fit U86. Verify 5 V trim and PP5V effective capacitance.")
-    b.note(-42,136,"W08 cannot carry 3 A. Review inrush, cable drop and thermal budget.")
+    b.note(-55,129,"AC only / U86 feeds PP5V on sheet 36. Keep U86 off the assembly.")
+    b.note(-55,134,"W08 cannot carry 3 A. Check inrush, source isolation, drop and heat.")
 
 
 def mic_cutoff(c):
@@ -766,6 +798,10 @@ def mic_cutoff(c):
     b.note(-44,89,"U81 feeds PH_REG. U87 feeds all twelve isolated relays.")
     b.note(-44,94,"Separate RTN and CHASSIS. Leave MODE open for latch-off.")
     b.note(-44,99,"47.84 V nominal trip. Measure fault overshoot before release.")
+    b.note(-44,112,"P48 distribution / all twelve FLEX sheets",1.5)
+    b.note(-44,118,"FLEX 01 example / sheet 4. U116 selects U117.")
+    b.note(-44,123,"Only XLR receive may request phantom. Keep it disabled.")
+    b.note(-44,128,"No jack voltage sensing. Bleed alone cannot verify discharge.")
 
 
 def maintenance(c):

@@ -86,15 +86,9 @@ export const frontFeatures = [
   ['level', 225.5, 64.5, 'PHONES LEVEL', 13, 17],
 ].map(([shape, x, y, name, w, h]) => ({ ...feature('front', name, x, y, w, h), shape }));
 export const grips = { extension: 20, pitch: 64, reach: 35, diameter: 8, offset: 10 };
-// Neutrik ST-NAC3PX-TOP. All offsets are from the flange centre, seen from outside.
-// Two different keyed mating faces share one flange and a single stadium aperture.
-export const acEntry = {
-  part: 'Neutrik NAC3PX-TOP', panel: 1.5, dockOffset: 53,
-  flange: [61,35.4,4.5,5.5], opening:[54.48,28.78,14.39],
-  fixings: [50,24.4,3.2], sockets: [[-15.2,23.6,4],[12.8,28.4,5.7]],
-};
+// The inlet and its rocker share one rear opening.
 export const iecEntry = {
-  part: 'SCHURTER KEB2 4302.2002', panel: 1.5,
+  part: 'SCHURTER KEB2 4302.2002 (fit study)', panel: 1.5,
   // Midpoints of the drawing's 42 +0.2, 27.5 +0.2 and R3 -0.2 windows.
   flange: [44.5,30,2.2,4], opening:[42.1,27.6,2.9], housing:[41.7,27.4,17.8,2.5],
   socket: [[3.1,-12.1],[14.1,-12.1],[19.4,-6.8],[19.4,6.8],[14.1,12.1],[3.1,12.1]],
@@ -104,19 +98,18 @@ export const rearFeatures = [
   ['setup', 29, 'WIFI SETUP', 3, 3],
   ['link', 106, 'LINK A', 27, 34],
   ['link', 138, 'LINK B', 27, 34],
-  ['ac', 190, 'AC IO', ...acEntry.flange.slice(0,2)],
-  ['iec', 183, 'IEC IN', ...iecEntry.flange.slice(0,2)],
+  ['iec', 190, 'IEC IN', ...iecEntry.flange.slice(0,2)],
 ].map(([shape, x, name, w, h]) => ({
-  ...feature('rear', name, x, shape === 'setup' ? 51.90 : shape === 'ac' ? 22 : shape === 'iec' ? 60 : body.height / 2, w, h),
+  ...feature('rear', name, x, shape === 'setup' ? 51.90 : body.height / 2, w, h),
   shape,
 }));
 const items = [...analog, ...frontFeatures, ...rearFeatures];
 const close = (a, b) => assert.ok(Math.abs(a - b) < 1e-6, a + ' vs ' + b);
 export function panelSchedule() {
-  assert.equal(items.length, 24);
+  assert.equal(items.length, 23);
   assert.deepEqual(
     rearFeatures.map((p) => p.name),
-    ['WIFI SETUP', 'LINK A', 'LINK B', 'AC IO', 'IEC IN'],
+    ['WIFI SETUP', 'LINK A', 'LINK B', 'IEC IN'],
   );
   assert.deepEqual(
     frontFeatures.map((p) => p.name),

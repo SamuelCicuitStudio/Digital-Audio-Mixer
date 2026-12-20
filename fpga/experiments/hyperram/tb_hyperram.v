@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MIT
+`timescale 1ns/1ps
 // Drive a word-wide PHY model at the opposite clock edge. Check the
 // transferred bits, not internal DUT state or its packing expression.
 module tb_hyperram;
@@ -108,4 +109,8 @@ module tb_hyperram;
         $display("PASS HyperRAM FIXED=%d %d transfers, ID, mask, 22 address bits, timeout, abort",FIXED,ops);
         $finish;
     end
+endmodule
+
+module tb_variable;
+    tb_hyperram #(.FIXED(0)) variable_latency();
 endmodule

@@ -12,6 +12,18 @@ The [STM32H7S3](https://www.st.com/en/microcontrollers-microprocessors/stm32h7s3
 
 Follow the [offline procedure](../docs/architecture/OFFLINE-UPDATES.md). The same signed package can arrive by local upload or an attached flash drive. The update policy consumes trusted observations supplied by future platform drivers. It cannot authenticate a file by itself. All installation methods require explicit confirmation on a stopped, isolated, AC-powered unit. Only the optional online check and download need an internet service.
 
+## Full local audio on PD
+
+[REQ-USB-007](../docs/REQUIREMENTS.md) includes P48 and AUX on qualified PD. The mixer budget must cover the highest validated demand across all legal patches, including twelve microphone loads, twelve headphone outputs and mixed use. The supervisor requires all 13 entries of `patch_mw`, indexed by FLEX input count. Each entry is the worst complete bus load across every legal use of that split. A missing entry blocks operation. It uses the greater of the largest entry and the mixer floor, then adds reserve once. Include conversion losses and thermal margin once. The 20 V / 3 A policy fixture alone cannot prove that budget. The MIX flag permits no physical phantom switching. Qualification of each microphone request, protection and discharge proof are independent. U82 P14 observes AC-derived DC only. No pin operates the AC rocker or proves isolation. USB-only operation excludes LINK and USB export.
+
+## Pin checks and image boundaries
+
+[Controller pin evidence](pin-evidence.csv) covers U2 and U3. Run `python -B firmware/check_pins.py` from the root. Supply the CubeMX pinout CSV for an additional export check. Use `--report` to regenerate the table after an intentional mapping change. The check reads the generated Boot and Appli headers, peripheral GPIO setup, embedded USB PHY selection, SDIO radio pin assertions and published MAIN netlist.
+
+SPI1 on U2 is the host. U11 carries three outputs to U1 and returns MISO. U12 returns IRQ and sends ready and heartbeat. The optional debugger request `c1_probe_requested` reads the [C1 diagnostic FPGA](../fpga/README.md#c1-package-review). Its eight sample bytes are asynchronous observations. Only a completed transfer sets `c1_probe_valid`. No read grants power, controls a relay or confirms a valid clock. Leave the request false on all other designs. Use the separate inactive-by-default `live_probe_requested` with the live C1 profile. It reads 0x0F00 twice and publishes `live_probe_status` only after address and CRC checks. No periodic transfers or writes are scheduled.
+
+The generated SDMMC1 startup function skips discovery while PG6 holds U3 in reset. The supervisor still needs a bounded radio startup, identification and recovery driver. Keep the board unpowered. No new CubeMX pin is required for mechanical source selection.
+
 ## Pin approval before MAIN review
 
 Use the [feature inventory](../docs/FEATURES.md) with this table. All 59 U2 signal assignments are **provisional**. A successful code export or a matching net name alone cannot approve them.
@@ -20,7 +32,7 @@ Use the [feature inventory](../docs/FEATURES.md) with this table. All 59 U2 sign
 | --- | --- | --- |
 | Rear Wi-Fi setup | PG10 / R13 | SW1 to GND, R572 10 kΩ to 3V3. Appli input, active low. No FPGA path or new cable. |
 | Level and service | PA0, PA13–14 | ADC1 input and SWD recovery |
-| FPGA supervision | PA4–7, PG3–5, PG7 | SPI1 host, IRQ, ready, host alive and watchdog. Keep radio failure isolated. |
+| FPGA supervision | PA4–7, PG3–5, PG7 | SPI1 host, IRQ, ready, host alive and watchdog. [Live C1 protocol](../fpga/docs/LIVE-C1.md#supervisor-packets) uses one continuous select across eight bytes. [Packet codec](stm32/Policy/live_spi.c) and [host tests](tests/live_spi.c) are offline. Runtime transactions and physical timing remain open. |
 | Front end and channel states | PB13–15, PF0–3 | SPI2, both row selects and fault inputs. Confirm the physical I/O expander path for AUX, phantom and interlocks. |
 | Converter control | PE12–14, PF4–7 | SPI4 with separate converter selects and safe idle state |
 | Cooling | PB6, PG11, PA1 | TIM4 CH1 inverted fan PWM, falling-edge EXTI11 tachometer and ADC2 IN1 bay air probe |
@@ -102,8 +114,8 @@ The following table describes the target behavior. The [supervisor policy](stm32
 
 | Local power and attachment | USB power direction | Data owner | Permitted operation |
 | --- | --- | --- | --- |
-| No AC, compatible PC or Mac | In, adequate 20 V contract | Computer | Full local mixer and UAC2. No LINK. |
-| No AC, compatible charger | In, adequate 20 V contract | None | Full local mixer. Ethernet audio and control, Wi-Fi control. No LINK. |
+| No AC, compatible PC or Mac | In, adequate qualified PD contract | Computer | Full local mixer and UAC2. No LINK. |
+| No AC, compatible charger | In, adequate qualified PD contract | None | Full local mixer. Ethernet audio and control, Wi-Fi control. No LINK. |
 | No AC, weak source | Negotiation only | None | Keep the mixer off. No reduced-power promise. |
 | AC, no cable | None | None | Local mixer or rack member. |
 | AC, PC or Mac | No operating draw from USB | Computer | Self-powered audio. Only the rack gateway offers data. |

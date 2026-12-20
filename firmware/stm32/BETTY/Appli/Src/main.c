@@ -32,6 +32,7 @@
 /* USER CODE BEGIN Includes */
 #include "control.h"
 #include "cooling.h"
+#include "live_spi.h"
 
 /* USER CODE END Includes */
 
@@ -54,6 +55,12 @@
 
 /* USER CODE BEGIN PV */
 static struct setup_key wifi_key;
+/* One-shot debugger request. No automatic SPI traffic or output permission. */
+static volatile bool c1_probe_requested;
+static volatile bool c1_probe_valid;
+static volatile uint8_t c1_sample[8];
+static volatile bool live_probe_requested, live_probe_valid;
+static volatile uint32_t live_probe_status;
 /* Inspection only until the supervised radio command service is integrated. */
 static volatile enum setup_action last_setup_action;
 
@@ -72,6 +79,41 @@ static volatile struct dc_monitor dc_telemetry;
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+
+static bool c1_read_byte(uint8_t command, uint8_t *value)
+{
+  // One byte per NSS pulse. A second transaction clocks out the pending reply.
+  uint8_t discard, dummy = 0;
+  return HAL_SPI_TransmitReceive(&hspi1, &command, &discard, 1, 3) == HAL_OK &&
+         HAL_SPI_TransmitReceive(&hspi1, &dummy, value, 1, 3) == HAL_OK;
+}
+
+void betty_c1_probe(void)
+{
+  // This is a diagnostic image ID, never a power or audio authorization.
+  uint8_t id = 0, pending[8];
+  c1_probe_valid = false;
+  if (!c1_read_byte(0xa5, &id) || id != 0xc1) return;
+  for (unsigned i = 0; i < sizeof pending; ++i)
+    if (!c1_read_byte((uint8_t)(0x10u+i), &pending[i])) return;
+  for (unsigned i = 0; i < sizeof pending; ++i) c1_sample[i] = pending[i];
+  c1_probe_valid = true;
+}
+
+/* Live profile only. Two identical reads avoid any startup assumption about
+   the preceding transfer. A CRC or address failure invalidates the result. */
+void betty_live_probe(void)
+{
+  uint8_t tx[BETTY_LIVE_BYTES], rx[BETTY_LIVE_BYTES];
+  uint32_t word;
+  live_probe_valid = false;
+  betty_live_frame(tx, false, BETTY_LIVE_RUN, 0);
+  for (unsigned i = 0; i < 2; ++i)
+    if (HAL_SPI_TransmitReceive(&hspi1, tx, rx, BETTY_LIVE_BYTES, 3) != HAL_OK) return;
+  if (!betty_live_reply(rx, BETTY_LIVE_RUN, &word)) return;
+  live_probe_status = word;
+  live_probe_valid = true;
+}
 
 void HAL_GPIO_EXTI_Callback(uint16_t pin)
 {
@@ -170,6 +212,14 @@ int main(void)
 
     /* USER CODE BEGIN 3 */
     sample_bay(HAL_GetTick());
+    if (c1_probe_requested) {
+      c1_probe_requested = false;
+      betty_c1_probe();
+    }
+    if (live_probe_requested) {
+      live_probe_requested = false;
+      betty_live_probe();
+    }
     enum setup_action event = betty_setup_sample(&wifi_key, HAL_GetTick(),
         HAL_GPIO_ReadPin(WIFI_SETUP_N_GPIO_Port, WIFI_SETUP_N_Pin) == GPIO_PIN_RESET);
     if (event != SETUP_NONE) last_setup_action = event;

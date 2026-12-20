@@ -614,7 +614,7 @@ U2  /  LDO proposal. Check SMPS pins, DVDD and reset. Start with internal flash.
 
 **PCB**  J108  /  W08 from USB. Keep D pair short.
 
-U5  /  SafeMode until patch. Check VBUS transients and protection. Hold D14 and U86 open.  /  see TPS25751D table 5-1
+U5  /  U85 patch required. Verify SafeMode straps, boot and VBUS protection.  /  see TPS25751D table 8-6
 
 U85  /  Program off board before fitting. WP high. Dedicated I2Cc only.  /  see U5 boot
 
@@ -702,7 +702,7 @@ U6  /  Unused until PHY qualification. Keep CS# high. CK# tied low.  /  see Infi
 
 ## FPGA configuration  /  Sheet 47
 
-U4  /  Master SPI x1 at start. Verify density, QE state and pull values.  /  see AMD UG470
+U4  /  Master SPI x1 at start. PUDC_B pulled to VCCO_14 by 1K.  /  see AMD UG475 p22 / UG470
 
 ## JTAG  /  Sheet 47
 
@@ -712,13 +712,11 @@ J201  /  Program U1 at 1V8.
 
 J202  /  Debug U2 at 3V3.
 
-## W09 / 2 contacts  /  Sheet 49
+## PortPower  /  Sheet 49
 
 **PCB**  J109  /  RPS-65-24 CN2 to J109. Isolated 24 V only. Check input protection.  /  see C1 mechanical schedule
 
 **PCB**  J109  /  W09  J109. Isolated DC only. Check harness retention and current.  /  see C1 mechanical schedule
-
-## PortPower  /  Sheet 49
 
 D13  /  W09 supplies the mixer through D13. Test voltage and heat under load.  /  see DC review
 
@@ -726,17 +724,15 @@ D14  /  Do not fit until UVLO, reverse leakage and the W08 harness are qualified
 
 U86  /  Do not fit. Check trim, temperature, PP5V limits and available AC power.  /  see DC review
 
-## 24 V to digital 5 V  /  Sheet 49
+## Common loads / either qualified input  /  Sheet 49
 
 **Calculation**  V(5V) / V(BUCK_FB) = 1 + R265/R266 = 5.02 unloaded
 
 U60  /  5.02 V nominal. Check effective output capacitance and start-up.  /  see TI TPSM63606 table 7-1
 
-## Dual audio supply  /  Sheet 49
-
 **PCB**  U61  /  C700 and C701 at VIN. Check both audio rails under asymmetric loading.  /  see Noise review
 
-U61  /  Common bonded to GND. Check module height, noise, current and heat.  /  see TEN 15 series dual pinout
+U61  /  9-36 V in. Pin 6 open is ON. COM bonded to GND. Derate above 60 C.  /  see THN 15WI pp1,3,4
 
 ## FPGA core and I/O  /  Sheet 50
 

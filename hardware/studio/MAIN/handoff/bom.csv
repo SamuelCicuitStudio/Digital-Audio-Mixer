@@ -161,7 +161,6 @@
 1,C692,100n,Capacitor_SMD:C_0805_2012Metric,Yageo,CC0805KRX7R0BB104,https://yageogroup.com/download/specsheet/CC0805KRX7R0BB104,,,,,,,,,X7R,,,,,,,,,,,10%,,100V,
 12,"D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12",1N4148WS,Diode_SMD:D_SOD-323,onsemi,1N4148WS,https://www.onsemi.com/pdf/datasheet/1n4148ws-d.pdf,,,,,,,,,,,,,SOD-323,,,,,,,,,75V,
 1,D13,B560C-13-F,Diode_SMD:D_SMC,Diodes Incorporated,B560C-13-F,https://www.diodes.com/part/view/B560C,,,,,,,5A,,,,,,SMC,,,,,,,,,60V,
-1,D14,B560C-13-F,Diode_SMD:D_SMC,Diodes Incorporated,B560C-13-F,https://www.diodes.com/part/view/B560C,,,HOLD / do not fit,,,,5A,,,,,,SMC,,,,,,,,,60V,
 1,F1,1206L020YR,Fuse:Fuse_1206_3216Metric,Littelfuse,1206L020YR,https://www.littelfuse.com/assetdocs/littelfuse-ptc-1206l-datasheet?assetguid=2b6a1515-d4ee-4c83-8bd4-152b4901b8f5,,,,,,,0.20 A hold at 20 C,,,,,,,,,,,,,,,24 V,
 2,"J101, J102",FH12-40S-0.5SH(55),Connector_FFC-FPC:Hirose_FH12-40S-0.5SH_1x40-1MP_P0.50mm_Horizontal,Hirose,FH12-40S-0.5SH(55),https://www.hirose.com/en/product/p/CL0586-0527-7-55,,,,,,,,"Generic connectable mounting pin connector, single row, 01x40, script generated (kicad-library-utils/schlib/autogen/connector/)",,,,,,,,,,,,,,,Connector*:*_1x??-1MP*
 1,J103,B3B-PH-K-S,Connector_JST:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical,JST,B3B-PH-K-S,https://www.jst-mfg.com/product/pdf/eng/ePH.pdf,,,,,,,,"Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)",,,,,,,,,,,,,,,Connector*:*_1x??_*
@@ -169,7 +168,7 @@
 1,J105,B9B-ZR,Connector_JST:JST_ZH_B9B-ZR_1x09_P1.50mm_Vertical,JST,B9B-ZR,https://www.jst-mfg.com/product/pdf/eng/eZH.pdf,,,,,,,,"Generic connector, single row, 01x09, script generated (kicad-library-utils/schlib/autogen/connector/)",,,,,,,,,,,,,,,Connector*:*_1x??_*
 2,"J106, J107",NE8FDH-M-Gb,BETTY:NE8FDH-M-Gb,Neutrik,NE8FDH-M-Gb,https://www.neutrik.com/en/product/ne8fdh-m-gb,,,,,,,,"RJ connector, 8P8C (8 positions 8 connected), Shielded",,,,,,SH maps to contact G. Bonding remains open.,,,,,,,,,8P8C* RJ31* RJ32* RJ33* RJ34* RJ35* RJ41* RJ45* RJ49* RJ61*
 1,J108,B10B-ZR,Connector_JST:JST_ZH_B10B-ZR_1x10_P1.50mm_Vertical,JST,B10B-ZR,https://www.jst-mfg.com/product/pdf/eng/eZH.pdf,,,,,,,,"Generic connector, single row, 01x10, script generated (kicad-library-utils/schlib/autogen/connector/)",,,,,,,,,,,,,,,Connector*:*_1x??_*
-1,J109,B2P-VH,Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical,JST,B2P-VH,https://www.jst-mfg.com/product/pdf/eng/eVH.pdf,,,,,,,,"Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)",,,,,,,,,,,,,,,
+1,J109,B2P-VH,Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical,JST,B2P-VH,https://www.jst-mfg.com/product/pdf/eng/eVH.pdf,,,,,,,,"Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)",,,,,,,,,,,,,,,Connector*:*_1x??_*
 1,J110,470531000,Connector:FanPinHeader_1x04_P2.54mm_Vertical,Molex,470531000,https://www.molex.com/en-us/products/part-detail/470531000,,,,,,"4 pin, keyed PWM fan",,"Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)",,,,,,,,,,,,,,,Connector*:*_1x??_*
 1,J111,B2B-PH-K-S,Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical,JST,B2B-PH-K-S,https://www.jst-mfg.com/product/pdf/eng/ePH.pdf,,,,,,"PHR-2, passive sensor",,"Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)",,,,,,,,,,,,,,,Connector*:*_1x??_*
 1,J201,TSW-108-07-G-S,Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical,Samtec,TSW-108-07-G-S,https://suddendocs.samtec.com/prints/tsw-1xx-xx-x-x-xx-xxx-xx-xxx-mkt.pdf,,,,,,,,"Generic connector, single row, 01x08, script generated (kicad-library-utils/schlib/autogen/connector/)",,,,,,,,,,,,,,,
@@ -183,9 +182,9 @@
 36,"R7, R10, R24, R27, R41, R44, R58, R61, R75, R78, R92, R95, R109, R112, R126, R129, R143, R146, R160, R163, R177, R180, R194, R197, R297, R304, R311, R318, R325, R332, R339, R346, R353, R360, R367, R374",300R,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-07300RL,https://yageogroup.com/download/specsheet/RC0603FR-07300RL,,,,,,,,,,,,,0603,,0.1W,,,,,1%,,75V,
 28,"R13, R16, R30, R33, R47, R50, R64, R67, R81, R84, R98, R101, R115, R118, R132, R135, R149, R152, R166, R169, R183, R186, R200, R203, R206, R209, R212, R215",100R,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-07100RL,https://yageogroup.com/download/specsheet/RC0603FR-07100RL,,,,,,,,,,,,,0603,,0.1W,,,,,1%,,75V,
 28,"R14, R17, R31, R34, R48, R51, R65, R68, R82, R85, R99, R102, R116, R119, R133, R136, R150, R153, R167, R170, R184, R187, R201, R204, R207, R210, R213, R216",100K,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-07100KL,https://yageogroup.com/download/specsheet/RC0603FR-07100KL,,,,,,,,,,,,,0603,,0.1W,,,,,1%,,75V,
-5,"R217, R229, R236, R242, R243",1K,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-071KL,https://yageogroup.com/download/specsheet/RC0603FR-071KL,,,,,,,,,,,,,0603,,0.1W,,,,,1%,,75V,
+6,"R217, R229, R233, R236, R242, R243",1K,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-071KL,https://yageogroup.com/download/specsheet/RC0603FR-071KL,,,,,,,,,,,,,0603,,0.1W,,,,,1%,,75V,
 3,"R226, R227, R228",0R,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603JR-070RL,https://yageogroup.com/download/specsheet/RC0603JR-070RL,,,,,,,1A,,,,,,0603,,0.1W,,,<50mOhm,,5%,,75V,
-12,"R230, R231, R232, R233, R234, R235, R249, R252, R255, R256, R257, R258",4K7,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-074K7L,https://yageogroup.com/download/specsheet/RC0603FR-074K7L,,,,,,,,,,,,,0603,,0.1W,,,,,1%,,75V,
+11,"R230, R231, R232, R234, R235, R249, R252, R255, R256, R257, R258",4K7,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-074K7L,https://yageogroup.com/download/specsheet/RC0603FR-074K7L,,,,,,,,,,,,,0603,,0.1W,,,,,1%,,75V,
 3,"R247, R250, R253",11K,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-0711KL,https://yageogroup.com/download/specsheet/RC0603FR-0711KL,,,,,,,,,,,,,0603,,0.1W,,,,,1%,,75V,
 5,"R248, R251, R254, R560, R561",2K2,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-072K2L,https://yageogroup.com/download/specsheet/RC0603FR-072K2L,,,,,,,,,,,,,0603,,0.1W,,,,,1%,,75V,
 1,R265,40K2,Resistor_SMD:R_0603_1608Metric,Yageo,RC0603FR-0740K2L,https://yageogroup.com/download/specsheet/RC0603FR-0740K2L,,,,,,,,,,,,,0603,,0.1W,,,,,1%,,75V,
@@ -220,17 +219,16 @@
 1,U40,LMK03328RHSR,BETTY:LMK03328_RHS,Texas Instruments,LMK03328RHSR,https://www.ti.com/lit/ds/symlink/lmk03328.pdf,,,,,,,,,,,,,,,,,,,,,,,
 2,"U41, U42",SN74LV163APWR,Package_SO:TSSOP-16_4.4x5mm_P0.65mm,Texas Instruments,SN74LV163APWR,https://www.ti.com/lit/ds/symlink/sn74lv163a.pdf,,,,,,,,,,,,,,,,,,,,,,,
 1,U60,TPSM63606RDLR,,Texas Instruments,TPSM63606RDLR,https://www.ti.com/lit/ds/symlink/tpsm63606.pdf,,,,,,,,,,,,,,,,,,,,,,,
-1,U61,TEN 15-2421,,TRACO Power,TEN 15-2421,https://www.tracopower.com/int/model/ten-15-2421,,,,,,,,,,,,,,,,,,,,,,,
+1,U61,THN 15-2421WI,BETTY:THN15WI,TRACO Power,THN 15-2421WI,https://www.tracopower.com/sites/default/files/products/datasheets/thn15wi_datasheet.pdf,,,Study / verify both rails and temperature,,,,1.5 A per rail,,,,,,1 x 1 inch,,,,,,,,,9-36 V to +/-5 V,
 6,"U62, U63, U64, U65, U66, U67",TPSM82866AA0HRDMR,,Texas Instruments,TPSM82866AA0HRDMR,https://www.ti.com/lit/ds/symlink/tpsm82866a.pdf,,,,,,,,,,,,,,,,,,,,,,,
 3,"U70, U71, U72",SN74LVC08APWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,Texas Instruments,SN74LVC08APWR,https://www.ti.com/lit/ds/symlink/sn74lvc08a.pdf,,,,,,,,,,,,,,,,,,,,,,,DIP*W7.62mm*
 1,U73,SN74LVC04APWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,Texas Instruments,SN74LVC04APWR,https://www.ti.com/lit/ds/symlink/sn74lvc04a.pdf,,,,,,,,,,,,,,,,,,,,,,,DIP*W7.62mm* SSOP?14* TSSOP?14*
 1,U75,TPS3823-33DBVR,Package_TO_SOT_SMD:SOT-23-5,Texas Instruments,TPS3823-33DBVR,https://www.ti.com/lit/ds/symlink/tps3823.pdf,,,,,,,,,,,,,,,,,,,,,,,
 13,"U76, U112, U122, U132, U142, U152, U162, U172, U182, U192, U202, U212, U222",SN74LVC125APWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,Texas Instruments,SN74LVC125APWR,https://www.ti.com/lit/ds/symlink/sn74lvc125a.pdf,,,,,,,,,,,,,,,,,,,,,,,
-1,U80,THN 15-2425WI,BETTY:THN15WI,TRACO Power,THN 15-2425WI,https://www.tracopower.com/sites/default/files/products/datasheets/thn15wi_datasheet.pdf,,,,,,,,,,,,,1 x 1 inch,,,,,,,,,24V to +/-24V,
+1,U80,THN 15-2425WI,BETTY:THN15WI,TRACO Power,THN 15-2425WI,https://www.tracopower.com/sites/default/files/products/datasheets/thn15wi_datasheet.pdf,,,Study / phantom disabled,,,,315 mA series,,,,,,1 x 1 inch,,,,,,,,,9-36 V to +/-24 V,
 1,U81,LT3012EFE#PBF,Package_SO:TSSOP-16-1EP_4.4x5mm_P0.65mm,Analog Devices,LT3012EFE#PBF,https://www.analog.com/media/en/technical-documentation/data-sheets/lt3012.pdf,,,,,,,,,,,,,FE-16,,,,,,,,,,
 3,"U82, U83, U84",TCA9535PWR,Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm,Texas Instruments,TCA9535PWR,https://www.ti.com/lit/ds/symlink/tca9535.pdf,,,,,,,,,,,,,,,,,,,,,,,
 1,U85,24LC512-I/SN,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,Microchip,24LC512-I/SN,https://www.microchip.com/en-us/product/24LC512,,,,,512 kbit,,,,,,,,SOIC-8,,,,,,,,,,
-1,U86,TSR 3-24150,,TRACO Power,TSR 3-24150,https://www.tracopower.com/products/tsr3.pdf,,,HOLD / do not fit,,,,3A,,,,,,SIP-5,,,,,,,,,5V,
 1,U87,TPS26601PWPR,Package_SO:HTSSOP-16-1EP_4.4x5mm_P0.65mm_EP3.4x5mm,Texas Instruments,TPS26601PWPR,https://www.ti.com/lit/ds/symlink/tps2660.pdf,,,,,,,,,,,,,,,,,,,,,,,
 1,U88,W25Q512JVEIQ,Package_DFN_QFN:WDFN-8-1EP_8x6mm_P1.27mm_EP6x4.8mm,Winbond,W25Q512JVEIQ,https://www.mouser.com/datasheet/2/949/Winbond_W25Q512JV_Datasheet-3240039.pdf,,,,,512 Mbit,,,,,,,,WSON8,,,,,,,,,3.3V,
 1,U90,SN74LVC1G14DBVR,Package_TO_SOT_SMD:SOT-23-5,Texas Instruments,SN74LVC1G14DBVR,https://www.ti.com/lit/ds/symlink/sn74lvc1g14.pdf,,,,,,,,,,,,,,,,,,,,,,,

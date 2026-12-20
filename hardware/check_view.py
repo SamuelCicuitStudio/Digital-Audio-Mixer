@@ -47,8 +47,13 @@ def test(folder):
             with page.expect_popup() as popup:
                 page.locator("#pinlist").get_by_role("link", name=pin, exact=True).first.click()
             trace = popup.value
+            trace.on("pageerror", lambda error: errors.append(str(error)))
+            print("Trace", board, ref, pin, trace.url, flush=True)
             trace.locator("#trace-panel").wait_for(state="visible")
             assert signal in trace.locator(".trace-info").inner_text(), (board,ref,pin)
+            trace.wait_for_function("""() => [...document.querySelectorAll('.canvas')]
+                .some(c => c.querySelector('.trace-map .lit') && c.querySelector('img').naturalWidth
+                    && c.getBoundingClientRect().bottom > 0 && c.getBoundingClientRect().top < innerHeight)""")
             assert trace.locator(".trace-map .lit").count()
             trace.close()
         page.set_viewport_size({"width":375,"height":760})
@@ -67,7 +72,11 @@ def test(folder):
             for cap,ball in zip(("C589","C590","C591","C592"),("B4","D1","E4","B4")):
                 page.locator("#"+cap).click()
                 assert "U6."+ball in page.inner_text("#ramout")
-            assert page.locator("#ramout a").get_attribute("href").endswith("#page=74")
+            import json
+            report = json.loads((folder/"MAIN/report.json").read_text(encoding="utf8"))
+            pages = {row["id"]: i for i, row in enumerate(report["sheets"], 1)}
+            for readout, sheet in [("#ramout", "Fabric_Detail"), ("#readout", "Control_1")]:
+                assert page.locator(readout+" a").get_attribute("href").endswith(f"#page={pages[sheet]}")
             page.fill("#search","S27KS0642")
             assert page.locator("#items tr").count()==1
             assert page.locator("#items tr td").first.inner_text()=="U6"

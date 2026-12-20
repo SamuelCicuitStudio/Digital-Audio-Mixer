@@ -13,12 +13,9 @@ import cadquery as cq
 HERE = Path(__file__).resolve().parent
 VENDOR = HERE / "vendor"
 METAL, BLACK, GOLD, TEAL = "#b9c7d2", "#202933", "#d9a754", "#207565"
-# RPS-65-24 outline rotated across the bay. Keep the rear for both entries.
+# RPS-65-24 lies across the bay. Reserve the rear for one switched inlet.
 SUPPLY = (6, 82.2, 42, 92.8, 8.5, 32.5)
 TRAY = (5, 83.2, 40, 94, 6, 7.5)
-# The external dock is removable. The rear panel under its upper half is solid.
-DOCK_NECK = (34.5, 53, 139.75, 180.75, 6, 38)
-DOCK_SEATS = ((23,58),(73,58))
 PSU_FEET = tuple((x, d) for x in (9.175, 79.025) for d in (45.175, 89.625))
 # Module STEP has 1.6 mm FR4. Allow 3 mm under the board per the drawing.
 PSU_TOP = SUPPLY[4] + 1.6
@@ -26,7 +23,7 @@ VH_HEIGHT = 16.5
 # Connector outlines centred from the supplier 3D outline, including mated height.
 CN1 = (6.45, 14.45, 70.925, 82.925, PSU_TOP, PSU_TOP + VH_HEIGHT)
 CN2 = (74, 82.2, 58.775, 74.655, PSU_TOP, PSU_TOP + VH_HEIGHT)
-ENTRY = (31.5, 78.5, 99, 135.25, 5, 35)
+ENTRY = (23.5, 72.5, 99, 135.25, 23, 57)
 FAN_D, FAN_Y = 65, 55
 FAN_X = 7
 FAN_BOX = (6.1, 18.5, 45, 85, 35, 75)
@@ -108,16 +105,8 @@ def apertures(data):
             "LINK A": (24, 0, 0),
             "LINK B": (24, 0, 0),
             "IEC IN": data["iecEntry"]["opening"],
-            "AC IO": data["acEntry"]["opening"],
         }[name]
-        if name == "AC IO":
-            face = "dock"
         yield face, name, x, y, *spec
-        if name == "AC IO":
-            sx, sy, hole = data["acEntry"]["fixings"]
-            for a in (-1, 1):
-                for b in (-1, 1):
-                    yield face, "AC IO fixing", x+a*sx/2, y+b*sy/2, hole, 0, 0
         if name in ("NETWORK", "LINK A", "LINK B"):
             dx, dy = (9.9, 9.9) if name == "NETWORK" else (9.5, 12)
             for sign in (-1, 1):
@@ -127,8 +116,6 @@ def apertures(data):
 def cut_panels(data, front, rear, z_front, z_rear):
     cutters = {"front": [], "rear": []}
     for face, _, x, y, w, h, r in apertures(data):
-        if face == "dock":
-            continue
         if face == "rear":
             x = data["body"]["width"] - x
         z = (z_front if face == "front" else z_rear) - 1
@@ -173,25 +160,6 @@ def read_step(filename):
     return cq.Compound.makeCompound(solids)
 
 
-def rack_dock(data):
-    """Unpowered packaging only. One rigid C13 interface, no flying mains lead."""
-    ac=data["acEntry"]
-    plane=135.25+ac["dockOffset"]
-    front=plane+ac["panel"]
-    # Closed removable pod. The TRUE1 cut and fasteners belong only to its face.
-    body=outline((15,81,137.75,front,38,77.1))
-    cavity=outline((16.5,79.5,139.25,plane,39.5,75.6))
-    tools=[]
-    for face,_,x,y,w,h,r in apertures(data):
-        if face=="dock":
-            tools.append(block(w,h,4,238-x,y,-front-1,r) if h else
-                         post(w,-front-1,-front+3,238-x,y))
-    # Keep the rear mounting pads outside the enclosure. No through holes.
-    pads=[post(6,-137.75,-136.75,x,y) for x,y in DOCK_SEATS]
-    shell=body.cut(cavity,*tools).fuse(*pads)
-    return shell.fuse(outline(DOCK_NECK))
-
-
 def switched_inlet():
     """KEB2 switched inlet envelope. Switch and inlet rotate together."""
     ac = chassis()["iecEntry"]
@@ -229,35 +197,6 @@ def switched_inlet():
     yield "rocker", on_switch(block(rw,rh,4.6,0,0,-2.3,1.4)), "#39414e"
     yield "I", on_switch(block(3.5,.65,.1,-4.4,0,2.3)), "#f4f5fc"
     yield "O", on_switch(post(3.6,2.3,2.4,4.2,0).cut(post(2.5,2,2.5,4.2,0))), "#f4f5fc"
-
-
-def ac_coupler(vendor):
-    """NAC3PX-TOP, shared front flange. Detailed supplier solid for --vendor."""
-    ac = chassis()["acEntry"]
-    z = ac["panel"]
-    if vendor:
-        solid = read_step(VENDOR / "NAC3PX-TOP.stp")
-        yield "NAC3PX-TOP", rx(solid,90).translate((-15.2,0,z)), BLACK
-        return
-    w,h,t,r = ac["flange"]
-    sx,sy,d = ac["fixings"]
-    holes = [post(d,z-1,z+t+1,i*sx/2,j*sy/2) for i in (-1,1) for j in (-1,1)]
-    flange = block(w,h,t,0,0,z,r).cut(*holes)
-    # Lightweight face for the public assembly. Keys, contact details and
-    # sealed bridge are indicative. Envelope and fasteners use the drawing.
-    for i,(x,diam,reach) in enumerate(ac["sockets"]):
-        end = z+t+reach
-        bore = 14 if not i else 19.5
-        shoulder = 16 if not i else 13
-        flange = flange.fuse(post(diam,z-shoulder,end,x)).cut(
-            post(bore,z-8,end+1,x),block(5,4,12,x,bore/2,end-11))
-        yield "insert", post(bore-4,z-8,end-1,x).cut(post(bore-8,z-7,end,x)), "#333942"
-        yield "centre", post(3.2,z-7,end-3,x), METAL if not i else BLACK
-        yield "ring", post(diam-1,end,end+.01,x).cut(post(diam-2,end-1,end+1,x)), "#555b65"
-    yield "TRUE1", flange, BLACK
-    yield "bridge",block(33,15,4,3,0,z-20,2),BLACK
-    for x,y in [(-20,-3),(-11,-3),(-15.2,4)]:
-        yield "terminal",block(.8,6.3,13.8,x,y,z-29.8),METAL
 
 
 def handrails(width, height, grips):
@@ -413,9 +352,7 @@ def headphones(vendor):
 
 
 def population(name, vendor):
-    if name == "AC IO":
-        yield from ac_coupler(vendor)
-    elif name=="IEC IN":
+    if name=="IEC IN":
         yield from switched_inlet()
     elif name == "MAIN PHONES":
         yield from headphones(vendor)

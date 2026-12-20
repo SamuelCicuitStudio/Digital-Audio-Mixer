@@ -57,7 +57,14 @@ struct plan betty_step(struct supervisor *s, const struct limits *l,
     }
     if (x->rack && !x->ac_good) return hold(NEED_AC);
     if (!l->mixer_mw || !l->reserve_mw) return hold(NO_BUDGET);
-    uint64_t demand=(uint64_t)l->mixer_mw+l->reserve_mw;
+    // The advertised single-mixer capability covers all patches. Switching
+    // to a demanding scene must never silently shed microphones or AUX.
+    uint32_t peak=l->mixer_mw;
+    for (unsigned i=0; i<sizeof l->patch_mw/sizeof l->patch_mw[0]; ++i) {
+        if (!l->patch_mw[i]) return hold(NO_BUDGET);
+        if (peak<l->patch_mw[i]) peak=l->patch_mw[i];
+    }
+    uint64_t demand=(uint64_t)peak+l->reserve_mw;
     struct plan p=hold(LOCAL);
     uint32_t flags=MIX;
     if (!x->ac_good) {

@@ -1,0 +1,477 @@
+{
+  "scope": "Local C1 only. Simulated soundcheck, offline builds and proposed I/O windows.",
+  "open": [
+    "Physical clocks, levels and safety",
+    "U33 cue circuit and load tests",
+    "STM32 streaming and runtime grants",
+    "LINK and NETWORK PHYs",
+    "U6 DDR PHY"
+  ],
+  "source_sha256_lf": {
+    "firmware/check_pins.py": "66a8805c79150dbb5126062a2d6e25e00c9822fb397947d9473c94b1598eca26",
+    "firmware/stm32/BETTY/Appli/Src/main.c": "0420fe0638c55d41755934023f79c5684b568b096e15bc639a704bc6f26d594f",
+    "firmware/stm32/BETTY/Appli/Src/sai.c": "af400c1f2ff2e23b2a9fcad498d1e89ae728b18375f3e303eea3fc7360a99ea1",
+    "firmware/stm32/BETTY/Appli/Src/spi.c": "c6de5b5b7aceaf1299e5caac104105127d80468baea7bb78ff406279e350051f",
+    "firmware/stm32/BETTY/BETTY.ioc": "c4079a99f93d8d295c11e5244417c504104d40a5b58f15d404a0242ccfab5aa3",
+    "firmware/stm32/Policy/control.c": "09a2348bd8eb4fa7d8d501ed97a574a5711276b48e8a185082665d62e9a24c5f",
+    "firmware/stm32/Policy/cooling.c": "d436bf07c0968571f28a7c44b374a51ea86231e6ac5ddda25ce60c661353dba2",
+    "firmware/stm32/Policy/live_spi.c": "8af05bcbe8d4f46d223818130b522bf4e01e1d2385cb92b8c60ec811e4ea308a",
+    "firmware/stm32/Policy/live_spi.h": "9133fa78c33bd6d58a6b4ffc65a3667cffb48002c05fedab50c67907d44b22f7",
+    "firmware/stm32/Policy/power_policy.c": "7167e2f53f64d938dfcf51e7cf9f0de900227edb1ac87862b84bb5f423871e3e",
+    "firmware/stm32/Policy/update.c": "b4519a231244aa21bbe7c0603acb5eb0847219c7abdc57415a728c0812bf712e",
+    "firmware/stm32/Policy/wav.c": "30c4d267a315779d005a78dc822669a7ba430da2387898bf3a015ac5e5edbf0b",
+    "firmware/tests/control.c": "0a48467a9b998fa5620ec9ea5072e49544b802eed8afdf5f30b8afacfe0834da",
+    "firmware/tests/cooling.c": "67cd6f050dcaecbc7c27b37a732eb89d70db3d8443ad683a315b8be8cf1fa7dc",
+    "firmware/tests/live_spi.c": "727a88425f3bf76c111159d917d65cf6b1d94b0a57b99ab4129ef6f05e3fd55f",
+    "firmware/tests/power.c": "0f851aa50d23a98dfec4ecd243464dd406212e2a33fa1a0b4b9a24fd6cb00619",
+    "firmware/tests/update.c": "9184d8a0f6dff42f4442209d16a3b55e0aef7c4001409b8f62e30ecfe7c44810",
+    "firmware/tests/wav.c": "4db4d7b3b339383229745a7b51af02993641c8f4a34be2fe94fb6114e79567dc",
+    "firmware/verify-arm.cmake": "fbade2fc9bb7bc5d200eb7bb7d123dd177720ac25737239c33623992b8421084",
+    "fpga/audit/c1.py": "f8f4618ca0df31683472c16a0d5bde342060cfe48849249d7cbfa7d209211ea1",
+    "fpga/audit/live_c1.py": "da0b68b2e7f9a390fe9bbd960cafb0b546a61604a11c341d426ecbb4762200f3",
+    "fpga/audit/vivado_baseline.py": "fbbbbc6a0555857b1a99227dc39fb4ada82f8bbf19c645c5de2ce152e101e083",
+    "fpga/constraints/vivado/board_crossings.xdc": "44f8264dc60a0d64f96ebb466aff05a73ead3bfc2711b90855e86fd91d833e60",
+    "fpga/constraints/vivado/c1-live.xdc": "409f7e3e91cbc0d09e365ecbdcfa34f276147498b87f882a8c5e3756f179acd5",
+    "fpga/constraints/vivado/c1-pins.xdc": "7119f51c71b7db48edcb21b00d0c79006567dd3039b651834fa967886682852d",
+    "fpga/contracts/physical-pins.csv": "2d0fa691b26bf05f73ac032bd294bf6de321c99179cbb156b5c6960d52de93de",
+    "fpga/experiments/aux_phones/aux_listen.v": "2135d8ab5f5f4db248eafe36cad4e31608d3963bc8ace41fae81c970d4253dec",
+    "fpga/experiments/aux_phones/check.sh": "028a92ac18eeade7d2ed617abaede655c37c71b5932adbd6fa78298a235c07a1",
+    "fpga/experiments/aux_phones/tb_aux_phones.v": "0d5245d732574c41a71a3663d31a549f59e1db4977c1319ea8abdf8cd372fcf5",
+    "fpga/experiments/hyperram/betty_hyperram.v": "168a5150c6499566c2cad28cf45ac38fa55ec10c4dd6682fd54dc89da40d1b63",
+    "fpga/experiments/hyperram/check.ps1": "4aee7dab7439ed76cf128702c7d03a71278e64d1f9b7fb7dd2e235ba8a355605",
+    "fpga/experiments/hyperram/tb_burst.v": "2960311dc8b16189d255ee5b3609f207bdb3e9bcdc69e78c5387311df9804ab0",
+    "fpga/experiments/hyperram/tb_hyperram.v": "cfc89e4bbb2335d16a7f543198e7cc429fc8c663def3bf2035a5477368d2d3d5",
+    "fpga/experiments/power/betty_power_lease.v": "585781f411cf84a186b55f75bb22145996d4cedae3e2296d03f5b0246c4b13ba",
+    "fpga/experiments/power/check.sh": "b55a41dfe788e3d79e66fb087e0dd3bff265f8453d380d0bcf47d534609fe543",
+    "fpga/experiments/power/tb_power.v": "f7002adf5bb0e645dfef40f067cd2ab3d282dd8f87646f6f797d3c2135effdb4",
+    "fpga/experiments/power/tb_storage.v": "2e2a035855dc02f30c8a6c5ad9386aafd74030a5f3968cad730637afc33c2139",
+    "fpga/projects/vivado/betty_c1_live.v": "83dc47304131cf09e261d1d1e7ebde369515862cd895c533b200c032d5688cd4",
+    "fpga/projects/vivado/c1_live.tcl": "43761de22d75b364adbfdff37142a749da6a818216a0e3a6bd0c2e454fa4b7bb",
+    "fpga/projects/vivado/live.f": "e8af89d9b4b308ce7a40548fd7ac89abe120aed92d8541ec777fcae3c56db052",
+    "fpga/reference_models/control.py": "b62232c4bba721a79464ba47facf7043f907f078d41da14bffaab3aeee48efc6",
+    "fpga/reference_models/eq_precision.py": "df01322826eeb818e5d4cc069b87fc8cdad9947e97a9077266a50e2836932272",
+    "fpga/reference_models/eq_update.py": "3ac30cc613b9d149362399e93628d16c2968271890819c83b6d47eedd2cd6ff0",
+    "fpga/reference_models/ethernet.py": "71288575c3f28344846ffdd73ea5de818d76556e4d8f041f728952f600f66e50",
+    "fpga/reference_models/fixed_point/arithmetic.py": "f521b3c2d316211f743957b874155fd01d7aef36c64415f3dc0222d519d2dc03",
+    "fpga/reference_models/fixed_point/fabric.py": "f44f701ea730e3624da90409ff000da5a622be8cac634271a93a935759526f74",
+    "fpga/reference_models/fixed_point/filters.py": "addcba6b4b6633d47b85c51566b15addf4cfee7390caf0ed61a0b1e59c62153e",
+    "fpga/reference_models/fixed_point/live.py": "864b892d5c66b92a8362868c76ac338a78f1cd0a2897d1ced46e51b60382805b",
+    "fpga/reference_models/fixed_point/strip.py": "561ab4497e9357ad8071dd7d4f85bd59409a82b9a373abd0707ad6c1546cd6e7",
+    "fpga/reference_models/flex_policy.py": "e4a66c96194130fb900553144debb3cb4c06279b46018f63b648575a094388da",
+    "fpga/reference_models/floating_point/design.py": "f8025f67547065d508008f386c7d5f716458e7f42ae67f481a7614aee7dc8728",
+    "fpga/reference_models/floating_point/mono.py": "97384ad4af6d3baaa5583ca7adf7f826952e4aca18cbb1bbddd74b02e7e5a290",
+    "fpga/reference_models/floating_point/signals.py": "28727a08a9d792809465dc928ef24badf9d58f541dd54ad7879e54eff4a86edf",
+    "fpga/reference_models/floating_point/strip.py": "d06d04cbd555889493b5e78f4e594f5f04cb147384bf7c6ba26005a5806f03d9",
+    "fpga/reference_models/link.py": "8c01412fbdbc92eb0cd936ef37210f3cbc5b875556cfcc9e1f938b6a7e8c70f0",
+    "fpga/reference_models/membership.py": "b9d4c89cbf3ec33346a80ca02e37cf967e1f7fae68725b5f53314e46d87f7023",
+    "fpga/reference_models/meters.py": "c9725969dcd7854e8ee74b49808b0d0039d6cabee9dcdf8d8062302ebbc27022",
+    "fpga/reference_models/optional/__init__.py": "5d0fbd733b21d90f207d83c3b32179da079541248136b277fb0567aadd47fea6",
+    "fpga/reference_models/optional/acoustic.py": "8d00e1f925824eae0c8d9b510c0f663edcf51ca15ef2b879a7a5290ffc05a2b2",
+    "fpga/reference_models/optional/common.py": "e4289dd0a59a745bf9298a1312594ec13ba0982f85a28d43885e2789f0d8e149",
+    "fpga/reference_models/optional/filters.py": "c17741074be74e066dd4abd6d38462d8737e2b9c48f3731ebab7bc5fab489e46",
+    "fpga/reference_models/optional/modulation.py": "aebc530df4e6a9b91dc800771e792f65987b8b1d29d5eff70484f766c55d2b6d",
+    "fpga/reference_models/optional/patch.py": "1ca590e34cd3a3aad37512456dd891044410b96ccba6caac69b85f91a5f2a7fa",
+    "fpga/reference_models/optional/schedule.py": "37fc95a5d423e2fa209b72a30b881d5fa20c5838b4e13039582647be7c871488",
+    "fpga/reference_models/optional/spectral.py": "966222ebff5d6ef5542e91b67e8547aac3058f47870ec61cc1716eaf17965118",
+    "fpga/reference_models/optional/time_effects.py": "10299b205199ecb571865421fd22dec9d5614aeb836c3894aec363f4e2079e32",
+    "fpga/reference_models/pc_peer.py": "f6321c26ee0bf135604ecf1bd0f97feeb4263e27d462188574f56b39486fa274",
+    "fpga/reference_models/scene_session.py": "4a90a40761a9a1c3f6a1d37ab00685f89437d5674969b25daf1f13e66dedc097",
+    "fpga/rtl/audio_interfaces/audio_bridge.v": "1ce497179f8785a7cfea7b8094c1e0f428d1035fd4b0596886340e411c848238",
+    "fpga/rtl/audio_interfaces/serial_audio.v": "d7efd44d33d9157ef01cb169e8f86fce81afcef39190f949d9b0cff3985655e3",
+    "fpga/rtl/betty_link/forwarding/link_path.v": "0a1a9414e511c509b3073831c97e21fb21945f2767c83c8ea5ce7336eaa26b20",
+    "fpga/rtl/betty_link/management/gateway.v": "07ca4d99bee827e18e574555a8794e90217d92d3f623672fa26bd7dce3bdd560",
+    "fpga/rtl/betty_link/management/line_map.v": "3b3c8801fe62c84199bc890478e716def6e20f7fcba09852109fccce0b7e24d0",
+    "fpga/rtl/betty_link/management/map_lease.v": "bea84f40c2e49eb6e8657bcc89638323f7f0e84c75d249620ae7eb72dea25964",
+    "fpga/rtl/betty_link/management/system_group.v": "564a97e02859d24d81ba50e3d944a624366b3b6e601b358f4c98657da6046dd7",
+    "fpga/rtl/betty_link/protocol/link_codec.v": "39b1344e272f381485acba16d1a72e947b365a679dce4f14ed67d48dcf2d0d84",
+    "fpga/rtl/core/crc32_byte.v": "760d8f245c4d83fee7b94dd32269cc41d4869bb18370f3092e38a2eda06942b8",
+    "fpga/rtl/dsp/analysis/meter_bank.v": "4a46144032bdcf847dc9518cda0f5f44754b5d8a328f999d29f3aab7383f862a",
+    "fpga/rtl/dsp/analysis/peak_rms.v": "586665a26d52b05d3fa9d5db0279079c7a7d189979c2c97835710deeb9d9a7ec",
+    "fpga/rtl/dsp/arithmetic/gain_ramp.v": "11a3a3cbcfe6693db969b2a2a97072f1f6da5b293067a6e40a96ca712d026d95",
+    "fpga/rtl/dsp/arithmetic/mix_mac.v": "8ca851b862024bf009031dbec458e4032105a9ebb8e5dc7079df74176783ae1d",
+    "fpga/rtl/dsp/arithmetic/round_sat.v": "d99a8812e7662f06b90f71e6d1adf960be3e07fd71f0b747192753f0612a4e9a",
+    "fpga/rtl/dsp/arithmetic/sample_gain.v": "5448373b5933926ea3da7391effed3cb444f95fd6d86d9abd935f39da7f5e170",
+    "fpga/rtl/dsp/dynamics/linked_dynamics.v": "b83c0ff4c02efbf4e0778db9576c7ed48ca5aa3cf76ed176463ab1935a8759ca",
+    "fpga/rtl/dsp/dynamics/strip_bank.v": "e713d5c4912da6981ba4ba045f4353c9eb2b802af99b563cb6b7c24d83c5eb23",
+    "fpga/rtl/dsp/dynamics/strip_output.v": "8e0a1eb7d70275518c59dbb1be29502fbc3de73cd33d888f49d91700e82af7ae",
+    "fpga/rtl/dsp/filters/filter_dot.v": "d676ef64e3c31c711da84a8b1b03c6c0fa31225356708bebafcd9bc20707e5b4",
+    "fpga/rtl/dsp/filters/stream_biquad.v": "16731807f33ce0c0f69b52fa4e53a77785f352773fbca080911d21b1ed89716a",
+    "fpga/rtl/dsp/filters/stream_fir.v": "de17a5b41d5a33e454934b09f023c6067a7474d69a22077d43d67d6a4d4dc913",
+    "fpga/rtl/dsp/filters/strip_eq.v": "72c85fbc9e9061b5256d0daa296667fd602dd73cdd38b06dd8410f535117e4f6",
+    "fpga/rtl/ethernet/mac_rx.v": "0a58454391522e4a23c600b5777a600aba49f40a9612ceebc6ca98791e0e7fc5",
+    "fpga/rtl/ethernet/mac_tx.v": "087c37ee6c42c71069bf44e7dd75852ecfc009809121f5b41cbfa9620db7132c",
+    "fpga/rtl/ethernet/pcm_packet.v": "6691d57dd0ebaa15198a403b00c820756763ac7b8f68f39e56acd6006407f997",
+    "fpga/rtl/ethernet/playout.v": "a0be135618521e11dbb7cdf6621a10476e4d3fd7667c5b0d42b3d690f5df3698",
+    "fpga/rtl/live/live_console.v": "f5000262435483556626c7b37b5a56ac9aa0bc08c723085b71bc2341f82a3d40",
+    "fpga/rtl/live/live_pair.v": "11adcdbcbd62018d7795aaba2a9eb17bc506b617ffcdeeaa06885d8a8e7dd5c8",
+    "fpga/rtl/live/live_ring.v": "74d05cceccfe9b8cb15360dba65447b3241169b35bcaf5ecd4d848dcf7696a58",
+    "fpga/rtl/live/live_room.v": "bbbf928d084e43401c8b24d307234253403c2c38e9699f7763d03b7dabb598ca",
+    "fpga/rtl/live/live_spi.v": "7244c66be9f00c44827161bdd488f4c3e31f6b0f2de986ff4607943cad55a8f1",
+    "fpga/rtl/memory/history_guard.v": "8b28adc9912579f56dfb3b7b653cfcaaa5526e1cc228492a256c30c7c1608789",
+    "fpga/rtl/mixer/bus_mac.v": "9467b891ae9c860c91ae5b96ed56cb29699f18ea236fd4e2b522230581499e28",
+    "fpga/rtl/mixer/system_mixer.v": "1d3c3283568bfa642e052d7f797b3a97ff2dad3cb9f997fe56a545a6168790d1",
+    "fpga/rtl/routing/route_table.v": "e61ac1e8c5d11cbf2a0557a7d026ff90bc8c4b164755b07cb0376f264cfef3e2",
+    "fpga/rtl/synchronization/frame_fifo.v": "fdd28c0a8525a67d8b109e254a1de334343f7de5f43a0b6609a615d3141b4d8d",
+    "fpga/rtl/synchronization/link_stamps.v": "f7586e492e541e739e9fdaa490cbcb67883f9e657750d8f8a8aca06b2f88c496",
+    "fpga/rtl/synchronization/link_sync.v": "f106007a4f8fac5e56e92155c90f2875058c722495063952f80598a74a8aa9c1",
+    "fpga/rtl/top/betty_dsp_probe.v": "cc39a539a1fec8a126d96f47f76fe0c5f904cb4fbeaf597539f73c74e2bfd6cd",
+    "fpga/rtl/top/betty_fabric.v": "6bea202a686b7503159d50e007fdc4e17b29928406f804db826dbecbf5caca21",
+    "fpga/rtl/top/betty_foundations.v": "d32c8024b68a3e0ad1c207f9803d3f505ddc381168039969f3a6df6f2a9d3f96",
+    "fpga/rtl/top/betty_network.v": "0dc3d6ed1a2bc584afe025db87d41bf852c0478f6bba46360163bcc02e389075",
+    "fpga/rtl/top/betty_probe.v": "9af3656e854c3380ff38634ba1b99eea56a123593162072b6889615557aba7b6",
+    "fpga/rtl/top/betty_strip.v": "9ba742e45226ff21894de7cbcdfb5e0282698ddf740f33da76ab56625f2c3a18",
+    "fpga/rtl/top/betty_system.v": "b2bb63db4d1c2a1f190ae6661efc056c2c943d1ffdbae875043288be9b6208ce",
+    "fpga/scripts/live.sh": "da8241c0af1f9b306e729de3eff9c28a57bdb9d0a81bb0dacecb287945dd7109",
+    "fpga/scripts/prepare.py": "e44b8a3eca1f5322a82e5268a5ff28b5eda8149a3d3e5e8ea3cdb59cffaf4336",
+    "fpga/scripts/sim.sh": "7a08ff806674cdc8ec5aa66dd8d565f562dd639c72f7248ab3319e0ccb8c7d03",
+    "fpga/scripts/verify.sh": "b7d356f0d37b794a840880443bde644918cab033ee04186be4a7ce31af092914",
+    "fpga/scripts/verify_all.sh": "11fd42ca4a1cd475e2ea3a740e4e50e7c1b023f70893e8373b3456e38e1cb234",
+    "fpga/simulation/chain.f": "bc328c597280f93d9186c33b5c2478aa29acb8950cd00e3d68314ab4c30211ad",
+    "fpga/simulation/duplex.f": "8ed4688c7e184d0e5279a5104096ed0a08b76d2f5cfb99c43c90b88f71dad7ce",
+    "fpga/simulation/examples/tb_listen.v": "b274b78ded2b77b7c87564dfc24f8c99829be32557e1a1192ed3706f51a7ee57",
+    "fpga/simulation/fabric.f": "d8a4ffa88182a723651dba86a0061c551d6b225b39d3e9557334117d505bb341",
+    "fpga/simulation/fabric_live.f": "b92a13e50e3223aaedbae59305d8b7aa644a54a019d5166d008b23eece53b477",
+    "fpga/simulation/fifo.f": "03bf65f30730313f425fd91fe514ac893d60bb1f10c5aa18c7362cbdd1fd46d5",
+    "fpga/simulation/flex.f": "5bf725422a1531d3377d89c53388ed6b6f9866224b4f572349942f237561bec3",
+    "fpga/simulation/gateway.f": "3e3fe096d8a04804843d751926cbab1035323ed900b4381716a815eb32f80c52",
+    "fpga/simulation/group.f": "54ed496350fbdff65a6d0ed8791285a69aff0ad12cded693af49f3ae57c4cfb6",
+    "fpga/simulation/guard.f": "208939cf76ee0732108218b449bab86403dc2a7214c8f3c34010f93ec51604b8",
+    "fpga/simulation/history.f": "069c336403197147bab20375535fa2b7871d6e8cc333895d31a4230f85a2bebe",
+    "fpga/simulation/integration/tb_arithmetic.v": "74fb9684110481a65ce16fc7958ac00b95bfb73c5bb593783396a5a2a2923243",
+    "fpga/simulation/integration/tb_fabric.v": "da82c03c0bc7fa6cb0a93d0b9705a49b08d14578647b02941b689850cebd35d8",
+    "fpga/simulation/integration/tb_fabric_live.v": "60ffb6990d373504d85c8c62336386e9ebb58b2b6be2ed1fc2ef6df80d8e1cf2",
+    "fpga/simulation/integration/tb_foundations.v": "9302775d62fad23f24bfcc9b0d3c54a4d220b1e7267db2067ea5e1ac7eb95001",
+    "fpga/simulation/integration/tb_serial.v": "93c0c710b70cdd4e0e912e34a1900744aacabc69fbe307c6d31310f0ede4ab7a",
+    "fpga/simulation/integration/tb_strip.v": "0a7188f1826b8bffe2d12405f3c8a98153df78f76c051b0defe418d0f7338541",
+    "fpga/simulation/integration/tb_strip_live.v": "24af70a50644ff18690cc5598505a2cd65d0a7807ea8f380b42f72ebcad3e887",
+    "fpga/simulation/integration/tb_usb_peer.v": "6b5ef45cd20da48f5ba9f746b73feada848fac4960fab25e6381d0a77275f27f",
+    "fpga/simulation/interrupted.f": "0f0191d75127b18fdd20bb7aa8d0685216a48755893eedb8ca908630e01e517a",
+    "fpga/simulation/jitter.f": "fc97c3bcbf294af238bdc815992b719aeff98af4030cf43bf88bed6d74da5c44",
+    "fpga/simulation/lease.f": "100f4ecfbc80963c3f35252726b06f7cfbcdda87f7111005136f5317040f458e",
+    "fpga/simulation/link.f": "d8cf5c1dd477e3bb6c78f20830acd2126cbc4289f7bea0f99ffd902613140009",
+    "fpga/simulation/linked.f": "9c100b409dd3fbab3ed8c30a894126c412c2b1246a5e596a5574c22732bd8747",
+    "fpga/simulation/live/tb_cut.v": "ec42620972a767365a65b8862d053016f8edbef0060ba882bc5236e6df2cded9",
+    "fpga/simulation/live/tb_live.v": "dd7df02194e08cbe59acc8cb761bd5dd320e704a84c352c308f1ee5de1bde170",
+    "fpga/simulation/live/tb_live_aux.v": "ec7c0393cbf0b054652c9f4f24017efdd1e2005876cbc8d58777f7a61e1c8704",
+    "fpga/simulation/live/tb_live_c1.v": "f1a139e2688f2f6a67a71a08b613ce06fd8eaeafbcb33ae921de7b5c349f8fe0",
+    "fpga/simulation/live/tb_live_fifo.v": "8365b1b59da9f06f741db56a302d5d876fb7cbc34afa1e27645b19746aca6ba0",
+    "fpga/simulation/live/tb_live_system.v": "576cdf9750b2a2f24cc5f10f2a3b1919aceb94032df3263d3db30bb77d64da57",
+    "fpga/simulation/live/tb_ring.v": "ba6328544cf8623a02e3c27988e173620b08af704331e01eeb84735255479e78",
+    "fpga/simulation/live/tb_room.v": "7406b7f4d33046a756d6f671c88213dec41db760340361fa2993d3312c593c60",
+    "fpga/simulation/live/tb_sai.v": "fe0e8bf32fbf0ab89dbe7925aeb7302ab2f9005c09e15d61f01ab03e2238a654",
+    "fpga/simulation/live/tb_show.v": "a44493689cb686b7f375d22e189c4c0ca14707a61edf690328f72b3daed6b9cf",
+    "fpga/simulation/meters.f": "22fbcf788de1f033dd237ee29589d48abc774920e37f1044e63c99aba798e0aa",
+    "fpga/simulation/models/serial_peer.v": "bee3fe25d08eedc473645c820e302785df6e73eb301be9cdbd4b2ec0397a3134",
+    "fpga/simulation/mono.f": "c61bd2dbd35cf51065c30a6cc3b78ed9749b8f9bfc92261b59225c7946a4a558",
+    "fpga/simulation/network.f": "7a9a2f203fef52823593360c43d2fd74d47e54d88b125837227e8d7d7215fe3a",
+    "fpga/simulation/priority.f": "ca1294b79981888c01a9b796e3756ccf862146a908558bc667c14138cf8c485d",
+    "fpga/simulation/roles.f": "f39d6648c77da58d25f22aadb3cb131696502391978ddad9402cc8d819d7ac43",
+    "fpga/simulation/serial.f": "dff21069103f17abdcd463c0550aff4bd1b934ce34605534d2f4b52542e997bf",
+    "fpga/simulation/strip.f": "ef10bc00b34998efcf96cec2146535786ced8a65d850fdd2bcde31c3d7d2f724",
+    "fpga/simulation/strip_live.f": "ae7a92747787fa5a926f5a20916e41e4562d74362eb65ee6cb268cfaffe99da7",
+    "fpga/simulation/system.f": "0fb3f8be00a696ecf247f032e75c339c9ed01f2fb0d8acf2b6790f301ca60c4b",
+    "fpga/simulation/system/tb_chain.v": "2a2317afaa587ae821836179b143f4ef44944dbf87c996daaa3b0e44fada8927",
+    "fpga/simulation/system/tb_duplex.v": "a63960b828ddddd6ff6b34ada78c66aaf4828ac0d56692d1499c1e5de018958b",
+    "fpga/simulation/system/tb_gateway.v": "0a0716c020784170f4e8c98986b99f14430f02838fc0888173910daeb9011f5a",
+    "fpga/simulation/system/tb_group.v": "b13b7d5383a444e49421d1dc43f651c19d173e7f42783b0bc6327639d9b0dbb3",
+    "fpga/simulation/system/tb_guard.v": "1e4b273c06992bc54eb214ba86ce60bb9ac5d6a17afb5d2b07244abbad7a051f",
+    "fpga/simulation/system/tb_interrupted.v": "d209b1f027b8c7f2c07f4d3f1e5c026281e4a53ec90021f45207b2b81f6a566e",
+    "fpga/simulation/system/tb_linked.v": "94413476f8b99d2b5e4af97f12a7bc873cdf109ad2825e28a246f5e7ddb6468b",
+    "fpga/simulation/system/tb_mono.v": "c18e78ec161d5ab71d889f516fabfd284169073566fc0f54a350fc9f23602bbc",
+    "fpga/simulation/system/tb_network.v": "43ed01fff58b99bccf8f8b212c4ff4a99f84de28bd1f4b8c0afe43de7b4d384d",
+    "fpga/simulation/system/tb_roles.v": "efcde1186dd503974a4e67534aee4b109575507af80f8c7cb728818cbca8d309",
+    "fpga/simulation/system/tb_system.v": "df513186e62baf756d6aa73b038809bdf6b9e23bd15cc7cb00e11a25b811e263",
+    "fpga/simulation/tb_c1_pins.v": "66daa6518388c0f5ae81ee4d469c65c635c408667eaa907916285e87eb7737ed",
+    "fpga/simulation/unit/tb_decay.v": "17baea1b144df4c293fdbb775cee6335dc8c8c9f7b29504aebd6a0faa6f3138d",
+    "fpga/simulation/unit/tb_fifo.v": "630aeaf20951a2900b73dd21b216a6daaca229a368aed93b87b8dd851fcfdffd",
+    "fpga/simulation/unit/tb_filters.v": "1ec1feb68c9b06c2790c6376bfce4b7ebbef31feec41b13e4952c4fc4ba66c2d",
+    "fpga/simulation/unit/tb_fir_limits.v": "7a7f151af4de94bc2b9cb3f8518bc7a8d98f82d0a57bc935ea12c8eb1bd67ee6",
+    "fpga/simulation/unit/tb_flex.v": "26bc95fe6c9e536abdde275c613199877836d04e1b54071587c69b691ebb0d2b",
+    "fpga/simulation/unit/tb_history.v": "468b0dc1a23febdf5615027635f36aa6ca15ecf45711415f26350f6abfd52917",
+    "fpga/simulation/unit/tb_jitter.v": "5d2103e45d8bd3a35fe54af382c3ea7a38667c87947fe1a1d84a2995a244cf87",
+    "fpga/simulation/unit/tb_lease.v": "80f654859c1c72445a9cdaf5f5dd251fc84a0faa623b3d1e5fc573aaad354732",
+    "fpga/simulation/unit/tb_link.v": "23cc3dd01e7deb8ce7486e67e84bbba2861d0b056af3b175615f13bb43b94f69",
+    "fpga/simulation/unit/tb_mac_width.v": "62a59f8ab632ffcd580ead52a98612dca08797c5f4a5d65975671162d9f80f41",
+    "fpga/simulation/unit/tb_meter.v": "8757ea38b29a627c97deb21cc5589487a92c9266aae16ccbe5e93637e0a1642a",
+    "fpga/simulation/unit/tb_meters.v": "4732325c7e1f032ffe7efca3ba6260fd86d5fd284c09b468a0347c1761f97ac6",
+    "fpga/simulation/unit/tb_priority.v": "36b34d416d9a82b19a07781753f5a92455c18ef164e76efce0c1562c00cfc5fc",
+    "fpga/simulation/unit/tb_probe.v": "c36d0ff1cd854d3f6a7174f75f7702e993d522ad9cba69f24dbfc0e690ab0acf",
+    "fpga/simulation/unit/tb_round_sat.v": "b62ad1459ec4055d08d183c686bcc07fcf4aa52de908af5c7c0a4b19eeafe1e7",
+    "fpga/simulation/usb_peer.f": "450d4807fcb11e3e7529aab6977a8938118f81603a056ad5290062a8c2c22aef",
+    "fpga/tests/regression/test_arithmetic.py": "d905b47d1ab57bd553f6869b98756444ac34e16dfb0641de037ed1f0104144ac",
+    "fpga/tests/regression/test_board_view.py": "d4b46a7024e7c3d9f7f7bafcdb59777abe541b95cd3bd7cb3d87db3d4cc2ca5e",
+    "fpga/tests/regression/test_control.py": "5b1b32bb5099c0cbc06a481d167c995547be2240c06cde98404532507febe7c0",
+    "fpga/tests/regression/test_eq_precision.py": "5a5b3ea2d28e270c653f176f0ef352829838ef95992f33917c8cedb68ac2e19d",
+    "fpga/tests/regression/test_eq_update.py": "e3cb744189802b7851ba4b82e2770a5de0c5cc0c1288e64ab1763c948e6f8499",
+    "fpga/tests/regression/test_fabric.py": "ab8fe1ff8d3d3e18f7951623dab1c77445d639b0fdd89e599ff6e3116d6ebdfb",
+    "fpga/tests/regression/test_filters.py": "92ae97741e6fcafca577cbbf0a00af7d8f168cb4bc21a2bf4eb809643134665d",
+    "fpga/tests/regression/test_flex_policy.py": "b808f9bc25c7f2f6d2cb682408fccca00168d0b56c34bcb8dd65f9460d63427b",
+    "fpga/tests/regression/test_link.py": "d3c98f771dbe7be0a244add496bab490e6944cfac52b8829a6d55a4d31bf1285",
+    "fpga/tests/regression/test_live.py": "bf168259f0d2d63fe2192c2a4b6b8371b90ed4a6a00cad6eff96877e0d352dc5",
+    "fpga/tests/regression/test_membership.py": "f576396b957bff324d5177da16781b40ac839d4399eb72656106cd1f27232cde",
+    "fpga/tests/regression/test_meters.py": "8a1f26817868253ad345cec967bef2edbf8a8c12b4781655bf3367cb2f76b9d2",
+    "fpga/tests/regression/test_mono.py": "00446a16d71c14dad3f628106d50155534b00d968dec0b9f20028b6ba5f5e9f2",
+    "fpga/tests/regression/test_network.py": "9a5de76bc51ad9028b76a129982809b8539d73b8bd7e50977579f26df97ff067",
+    "fpga/tests/regression/test_scene_authority.py": "ae54d5eec1f6f563dd03bf744831ac43ffd40439efb2706aabd55396db12bb1f",
+    "fpga/tests/regression/test_scene_session.py": "9c9f35e00f24fe008c99be9f516738a00405d43675ef19d3aba79fd6b16d9ef1",
+    "fpga/tests/regression/test_strip.py": "f04d7d73a3f68f8c11e0c3ac357153610a125b68b2c3246b48017287c0762abe",
+    "fpga/tests/regression/test_timing_consistency.py": "b351bac20e0d388041b919213e4566f73d6909043f784376e65832b840e72418",
+    "fpga/tests/regression/test_vivado.py": "18a6e5d7c5769f64c45a079c25745e5bd7fa8fe60fbdea9dd196137edbc0db2a",
+    "fpga/tests/vectors/duplex.py": "ed6e8c45c1ece71592088c2cc60fe59fa4aef23d90d891a42628e0f84ddcbebc",
+    "fpga/tests/vectors/fabric.py": "949862194c85f54ba7c33292214bb2d0289fc210df6db3f6de92e4fe730456bb",
+    "fpga/tests/vectors/foundations.py": "9b05e42185aff4a3d666d8f68cff7b2b93d94e6dc49c4ac4137a016b20fa3d3e",
+    "fpga/tests/vectors/generate.py": "71a5a467bc365353e0a1dad2a63a4a939a4486a7d00a714a38a5d22466571985",
+    "fpga/tests/vectors/link.py": "d1039544a6892d158a0ed86aba573591a7dd855222d1e8b33c3fd8d6bf15f74d",
+    "fpga/tests/vectors/live.py": "47233669afbfee80103f632b76cc39da0620d3edc63961d7ff9f935b763bdc98",
+    "fpga/tests/vectors/mono.py": "a3b6f5ddcab1164562a6c5d0f12f3c804c5ff1052a3ca11689b9418738e7396d",
+    "fpga/tests/vectors/network.py": "2e2e010f39537a52aece9302f371ace9d67900a1c40fa41021947bdca1143ee7",
+    "fpga/tests/vectors/strip.py": "68b4b7df2d5b623ef90a7f4497f88792179334b86b2bd4342fa83698934fb8f2",
+    "fpga/tests/vectors/system.py": "bd17e1c38a6ee99f35937d8862d3a24721aaf7794a1327b033826ffb46d4e922",
+    "fpga/tests/vectors/usb_peer.py": "c6c78e1f691e997e7a931d1d760290bfceeff3d27f87563c78c6186d62bf2b34"
+  },
+  "tests": {
+    "software_tests": 96,
+    "baseline_simulation": [
+      "probe",
+      "round_sat",
+      "arithmetic",
+      "mac_width",
+      "filters",
+      "fir_limits",
+      "meter",
+      "foundations",
+      "decay",
+      "chain",
+      "duplex",
+      "fabric",
+      "fabric_live",
+      "fifo",
+      "flex",
+      "gateway",
+      "group",
+      "guard",
+      "history",
+      "interrupted",
+      "jitter",
+      "lease",
+      "link",
+      "linked",
+      "meters",
+      "mono",
+      "network",
+      "priority",
+      "roles",
+      "serial",
+      "strip",
+      "strip_live",
+      "system",
+      "usb_peer"
+    ],
+    "live_simulation": {
+      "live": [
+        "PASS live frames=267 deadline=471 cue=3 guards=4 filters=10 stereo=1"
+      ],
+      "room": [
+        "PASS room rates=3 taps=10 max_clocks=57 delay=32767 local_send=1 stale=0"
+      ],
+      "ring": [
+        "PASS ring hz=1000 rates=3 analyzers=2 steady=0 invalidate=1"
+      ],
+      "live_system": [
+        "SYSTEM rate=48000 slots=2604 peak=616 margin=1988",
+        "SYSTEM rate=96000 slots=1302 peak=616 margin=686",
+        "SYSTEM rate=192000 slots=651 peak=616 margin=35",
+        "PASS live_system frames=60 mono=12 bands=8 usb_to_network=1 sources=180 peak=616 outputs=14 cue_slots=2"
+      ],
+      "live_c1": [
+        "PASS live_c1 rates=2 overspeed=1 readback=1 reset_stopped=1 pads=34 writes=13 ticks=14 crc=1 truncation=1 clock_loss=1 pd=1"
+      ],
+      "show": [
+        "PASS show sources=10 monitors=4 bass_only=1 house_mute=1 cue=1 frames=38"
+      ],
+      "cut": [
+        "CUT rate=48000 hz=1000 power=0.125907 peak=709845",
+        "CUT rate=96000 hz=1000 power=0.127952 peak=726262",
+        "PASS cut rates=2 applied_db=-9 neighbor_bit_exact=1"
+      ],
+      "sai": [
+        "PASS sai rates=2 frames=20 slots=16 early_ps=7500 late_ps=28000"
+      ],
+      "live_aux": [
+        "PASS live_aux channels=12 gain_steps=48 lease=128 veto=1 limit=4194304"
+      ],
+      "live_fifo": [
+        "PASS live_fifo rates=2 frames=48 slots=16 overflow=6 release=6 stale=0"
+      ]
+    },
+    "arm_build": [
+      "-- Verified BETTY_Boot.elf. Build only.",
+      "-- Verified BETTY_Appli.elf. Build only."
+    ],
+    "spi": [
+      "PASS live SPI register codec, cue, feedback and 64 bit flips"
+    ],
+    "power": [
+      "PASS 96 management cases, USB roles, debounce, stuck switch, wrap and 5/15 s release",
+      "PASS U82 input, polarity, debounce, loss, bay probe, PWM, tach, rollover, stale samples, RPS derating and USB reserve",
+      "PASS stereo WAV 48000 frames to temporary file and back, queue wrap and bad headers",
+      "PASS update policy, three transports x seven subsets, wrong board, stale, tamper, gaps, approval and trial failure",
+      "PASS MCU role examples, AC loss, 28672 input combinations and uncommissioned limits",
+      "PASS 18 firmware words and 1024 mailbox states, reserved bits and lease expiry",
+      "PASS Main LR to drive, stereo file return, normal 12-channel capture, rack isolation",
+      "PASS system elaboration and power lease synthesis"
+    ],
+    "aux": [
+      "PASS aux_phones lanes=12 ramp_checks=576 Main=unchanged expiry=muted",
+      "PASS system frames=60 mono=12 bands=8 usb_to_network=1 sources=180 peak=616 outputs=14",
+      "PASS system frames=60 mono=12 bands=8 usb_to_network=1 sources=180 peak=616 outputs=14",
+      "PASS flex changes=26 steps=1664 rejects=133 stopped_tick=1 held=1",
+      "PASS guard misses=2 unavailable=14 recovery=1 snapshot=65 reset=1"
+    ],
+    "tb_hyperram": [
+      "PASS HyperRAM FIXED= 1 52 transfers, ID, mask, 22 address bits, timeout, abort"
+    ],
+    "tb_variable": [
+      "PASS HyperRAM FIXED= 0 52 transfers, ID, mask, 22 address bits, timeout, abort"
+    ],
+    "tb_burst": [
+      "SERVICE bytes=2 write=28 read=35 max_cs=26",
+      "SERVICE bytes=64 write=59 read=66 max_cs=57",
+      "SERVICE bytes=128 write=91 read=98 max_cs=89",
+      "PASS three PHY-side transfer lengths"
+    ]
+  },
+  "implementation": {
+    "top": "betty_c1_live",
+    "part": "xc7a200tfbg484-2",
+    "tool": "Vivado 2025.2",
+    "clock_ns": {
+      "core": 8.0,
+      "converter_clk": 40.69,
+      "peer_clk": 40.69
+    },
+    "area": {
+      "Slice LUTs": {
+        "used": 49166.0,
+        "available": 133800
+      },
+      "Slice Registers": {
+        "used": 52692.0,
+        "available": 267600
+      },
+      "Slice": {
+        "used": 17979.0,
+        "available": 33450
+      },
+      "Block RAM Tile": {
+        "used": 213.5,
+        "available": 365
+      },
+      "DSPs": {
+        "used": 312.0,
+        "available": 740
+      },
+      "Bonded IOB": {
+        "used": 95.0,
+        "available": 285
+      },
+      "BUFGCTRL": {
+        "used": 6.0,
+        "available": 32
+      }
+    },
+    "timing": {
+      "setup": {
+        "worst_ns": 0.004,
+        "total_negative_ns": 0.0,
+        "failing": 0,
+        "endpoints": 159785
+      },
+      "hold": {
+        "worst_ns": 0.029,
+        "total_negative_ns": 0.0,
+        "failing": 0,
+        "endpoints": 159675
+      },
+      "pulse_width": {
+        "worst_ns": 2.87,
+        "total_negative_ns": 0.0,
+        "failing": 0,
+        "endpoints": 57124
+      }
+    },
+    "checks": {
+      "no_clock": 0,
+      "constant_clock": 0,
+      "pulse_width_clock": 0,
+      "unconstrained_internal_endpoints": 0,
+      "no_input_delay": 0,
+      "no_output_delay": 0,
+      "multiple_clock": 0,
+      "generated_clocks": 0,
+      "loops": 0,
+      "partial_input_delay": 48,
+      "partial_output_delay": 0,
+      "latch_loops": 0
+    },
+    "route": {
+      "routable nets": 103052,
+      "fully routed nets": 103052,
+      "nets with routing errors": 0
+    },
+    "review": {
+      "fifo_skew_slack_ns": [
+        3.184,
+        3.242,
+        3.396,
+        3.36,
+        3.17,
+        3.167,
+        3.312,
+        3.349
+      ],
+      "drc_warnings": {
+        "DPIP-1": 214,
+        "DPOP-1": 24,
+        "DPOP-2": 197,
+        "PLBUFGOPT-1": 3
+      },
+      "methodology_warnings": {
+        "PDRC-190": 3,
+        "SYNTH-6": 130,
+        "TIMING-18": 8
+      },
+      "cdc": {
+        "CDC-3": {
+          "severity": "Info",
+          "count": 9
+        },
+        "CDC-6": {
+          "severity": "Warning",
+          "count": 12
+        },
+        "CDC-9": {
+          "severity": "Info",
+          "count": 4
+        },
+        "CDC-15": {
+          "severity": "Warning",
+          "count": 1248
+        }
+      }
+    },
+    "artifacts_sha256": {
+      "live_timing.rpt": "d8d44dfb5a2363c3d56105db488d8d9694f8b387724e7009e2a6fe309f623655",
+      "live_drc.rpt": "600d001f6d51a2a59957cf77f8be945c4e65a88786c79dc850add4042c3c9a28",
+      "live_cdc.rpt": "5e7403ba1daf1b19900864b1ef8f1435f0f93f9c1d4f719d1441f5f42b3e2618",
+      "live_io.rpt": "a11180f3f2d3aac71f1c15d978efb7fe19988d2d7caceec5160c7110a254757f",
+      "live_util.rpt": "524b55d475248595905d05a1bf309bfa4f95dd435d4472f0f3f96ec73877fc04",
+      "live_route.rpt": "f514aba5ac5a78b5252813c174d12a6e54491f02b9b5d98272ec8b900ffc73c5",
+      "live_skew.rpt": "244318f3cd611e253a3e62afa01e3a646890dfc216f92f1a6f8e49120116f3d5",
+      "live_clocks.rpt": "1340a1cb6d50e6891a4f08e658c20209af43cdac7ff7f7d555c746d226a92680",
+      "live_methodology.rpt": "90913f0c12e49bc36fd144a26843f35036fc13f9bd8ac9a767955e92d811afc3",
+      "live_coverage.rpt": "c89f5fd6a615da9e55b729aa6d08317db049876886ba0028017bcb4cf11ec0bd",
+      "route.dcp": "038ca21ebc9a0f0a1423a10e04febf8cb4e0300cfcc082a349aa093ab782cfab"
+    }
+  }
+}

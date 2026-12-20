@@ -8,18 +8,18 @@ Open a board from its KiCad project, then use **View → 3D Viewer**. Keep the s
 
 | PCB | Electrical parts with models | Mechanical holes | Inspection focus |
 | --- | ---: | ---: | --- |
-| MAIN | 96 of 1,520 | 4 | SW1 plunger, rear flanges, service area, radio socket, underside power components |
+| MAIN | 103 of 1,520 | 4 | SW1 plunger, rear flanges, service area, radio socket, underside power components |
 | TOP | 8 of 8 | 0 | Six combination jacks, left main output and FFC on the front |
 | BOT | 8 of 8 | 0 | Opposing jack row and FFC on the back |
 | HP | 2 of 2 | 0 | Horizontal jack on the back, PH cable on the front |
 | USB | 4 of 4 | 2 | USB-C opening, underside shaft, cables and stud clearances |
 | NET | 2 of 2 | 0 | Panel connector, locator posts and nine-contact harness |
 
-The 120 placements use 39 distinct STEP files. Six mounting holes are empty laminate features. The remaining 1,424 MAIN references have no board location. Their register distinguishes parts awaiting footprints from parts awaiting placement. External leads, plugs, nuts and fasteners are outside these component models.
+The 127 placements use 39 distinct STEP files. Six mounting holes are empty laminate features. The remaining 1,417 MAIN references have no board location. Their register distinguishes parts awaiting footprints from parts awaiting placement. External leads, plugs, nuts and fasteners are outside these component models.
 
 ## Findings from the saved boards
 
-The [interactive board review](../models.html) includes eight KiCad renders, an underside map for U2 and a searchable register. All 109 instances resolved to visible STEP models. They comprise 18 transformed vendor parts, 73 KiCad package models and 18 simplified envelopes. The geometric check covered 2,169 numbered lands, including duplicated pad numbers. It found no component pair on an individual PCB with more than 0.001 mm³ of intersecting material. This result only covers the solids currently placed.
+The [interactive board review](../models.html) includes eight KiCad renders, an underside map for U2 and a searchable register. All 127 instances resolved to visible STEP models. They comprise 18 transformed vendor parts, 91 KiCad package models and 18 simplified envelopes. The geometric check covered 2,289 numbered lands, including duplicated pad numbers. It found no component pair on an individual PCB with more than 0.001 mm³ of intersecting material. This result only covers the solids currently placed.
 
 **Keep J7 on TOP and BOT open for fit review.** At the inspection plane the NC3MAH STEP terminal at pin 3 spans 1.6 mm. The [Neutrik drill drawing](../../../mechanical/vendor/NC3MAH.pdf) calls for 1.2 mm on the centre contact, as does the KiCad pattern. The other two XLR signal contacts use 1.6 mm holes. Both boards retain the recommended drill. Check the actual tail profile, insertion compliance, finished hole tolerance and supplier revision before fabrication. The model is registered to the panel and other contacts. Moving the connector cannot resolve a diameter discrepancy.
 

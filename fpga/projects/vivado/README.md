@@ -1,5 +1,7 @@
 # Native Vivado build and checkpoints
 
+**Current local target** · Run [c1_live.tcl](c1_live.tcl) in an empty scratch directory. The [implementation and test guide](../../docs/LIVE-C1.md) lists the 95-pin top, clock assumptions, standalone restrictions and hardware decisions. The older AE projects below retain the original internal parallel interface for comparison.
+
 Use Vivado 2025.2 with Artix-7 support on Windows for `xc7a200tfbg484-2`. [Current status and next steps](../../../docs/progress/FPGA-NEXT.md) · [Pin and clock contracts](../../constraints/vivado/README.md) · [Control architecture](../../../docs/architecture/CONTROL-PLAN.md).
 
 ## Revision AE parallel prototype

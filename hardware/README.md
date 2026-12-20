@@ -4,7 +4,7 @@ Open the **[TraceForge gallery](studio/index.html)** and choose MAIN. Search for
 
 For a direct view of the cable, open [TOP J8 pin 1](studio/TOP/index.html#trace=J8.1) and [MAIN J101 pin 40](studio/MAIN/index.html#trace=J101.40). They carry the same XLR signal. The [harness table](studio/harness.csv) gives the other 106 connections.
 
-**Design proposal, 19 December 2026.** The [PCB guide](PCB.md) links all six unrouted boards with their JLCPCB layer choices, fixing positions and local coordinates. Keep fabrication, assembly, powered tests and purchase release on hold. The [review register](REVIEW.md) gives the assumptions and outstanding decisions. The [system manifest](source/BETTY.json) is the connection authority for this iteration.
+**Design proposal, 20 December 2026.** The [PCB guide](PCB.md) links all six unrouted boards with their JLCPCB layer choices, fixing positions and local coordinates. Keep fabrication, assembly, powered tests and purchase release on hold. The [review register](REVIEW.md) gives the assumptions and outstanding decisions. The [system manifest](source/BETTY.json) is the connection authority for this iteration.
 
 | Open in KiCad 10 | Function | Follow in the gallery |
 | --- | --- | --- |
@@ -20,7 +20,7 @@ For a direct view of the cable, open [TOP J8 pin 1](studio/TOP/index.html#trace=
 
 The RPS project documents a purchased assembly with two mating housings. A1 represents the complete converter. The mechanical tray has no fabricated circuitry. The module and cable mates deliberately have no board footprints. See the [MEAN WELL interface drawing](https://www.meanwell.com/Upload/PDF/RPS-65/RPS-65-spec.pdf#page=4).
 
-J1 stops at the selected-feed boundary. Keep mains and protective earth outside MAIN. The fixed inlets, local rocker and transfer mechanism are an [unpowered mechanical study](../mechanical/fixed-inlets.html). The interlock and source isolation still need engineering approval. The sheet does not connect two mains sources.
+J1 represents the harness mate at CN1. The [single switched IEC C14](../mechanical/board-fit.html#ac) is a panel part. Its rocker switches local AC. Each rack unit has a separate cord. The RPS drawing shows functional boundaries only. Keep the study unpowered.
 
 For W09 the proposed harness uses adjacent CN2 cavities 2 and 3. Module contacts 1 and 4 remain connected internally. Leave those two **harness cavities** empty. Verify the housing orientation, actual supplier connector, current and crimp choice under load before releasing a cable. `AC_24V` names isolated DC from the AC supply. The downstream `24V_IN` bus is after the steering diodes.
 
@@ -34,7 +34,7 @@ The [browser and installed tablet app](../docs/decisions/ADR-005.md#tablet-and-c
 
 The [TraceForge maintainer packet](traceforge-feedback/BETTY-TraceForge-feedback.zip) includes the [designer's review](traceforge-feedback/README.md), eight [saved examples](traceforge-feedback/examples.pdf) and the earlier and revised inputs. Use it to reproduce the issues after the live sheets change.
 
-Open [five before and after comparisons](traceforge-feedback/comparisons.pdf) to see the design changes. In the [current MAIN PDF](studio/MAIN/handoff/BETTY-MAIN.pdf), pages 16–17 and 47–48 cover the converters. Pages 71–73 show the front network port and both rear links. Page 74 groups the FPGA supplies by function and shows each assigned bypass capacitor with its proposed ball. U6 adds [8 MiB of HyperRAM](../fpga/docs/MEMORY-ARCHITECTURE.md#c1-external-memory-on-main) for future effects. Word transfers pass simulation. Hardware timing, integration and routing remain open.
+Open [five before and after comparisons](traceforge-feedback/comparisons.pdf) to see the design changes. In the [current MAIN PDF](studio/MAIN/handoff/BETTY-MAIN.pdf), pages 16 and 31 cover the converters. Pages 43–45 show the front network port and both rear links. Page 46 groups the FPGA supplies by function and shows each assigned bypass capacitor with its proposed ball. U6 adds [8 MiB of HyperRAM](../fpga/docs/MEMORY-ARCHITECTURE.md#c1-external-memory-on-main) for future effects. Word transfers pass simulation. Hardware timing, integration and routing remain open.
 
 **NET, HP and USB** each fit on one A4 page. Open the PDF in the board’s `handoff` directory for the native drawing. The separate `review/detail-views.pdf` contains enlarged views of the same circuit. On NET, read the nine direct wires horizontally from J1 to J2. The separate G contact goes to J2.9. Its treatment at MAIN is an open engineering question.
 
@@ -47,6 +47,8 @@ Each channel uses the same two-sheet template. **Flex** combines XLR phantom fee
 The [DC overview](studio/MAIN/handoff/BETTY-MAIN.pdf#page=48) leads to input and primary conversion, all six local regulators, P48 generation and cutoff, and cooling. The [input page](studio/MAIN/handoff/BETTY-MAIN.pdf#page=49) groups J109 with D13, D14, U86, U60 and U61. D14 and U86 remain on hold.
 
 ### XLR phantom path
+
+The [full PD requirement](../docs/FEATURES.md#full-single-mixer-operation-on-usb-c-pd) uses the same converter as AC. Check [U5 and J108](studio/MAIN/handoff/BETTY-MAIN.pdf#page=36) → PD_SINK → [D14](studio/MAIN/handoff/BETTY-MAIN.pdf#page=49) → 24V_IN → [U80, U81, U87](studio/MAIN/handoff/BETTY-MAIN.pdf#page=51). W09 reaches the same bus through J109 and D13. The name 24V_IN does not guarantee 24 V on PD. Verify minimum voltage after cable and diode losses. W08, D14 and the output interlocks remain under review. Keep the prototype unpowered.
 
 Follow J101.40 and J101.39 on [Flex01](studio/MAIN/handoff/BETTY-MAIN.pdf#page=4). U117 switches the local feed through R299 and R301. C598 and C599 isolate the XLR side from U110.1 and U110.12. [Aux01](studio/MAIN/handoff/BETTY-MAIN.pdf#page=5) shows how K1 transfers the TRS pair. [Page 51](studio/MAIN/handoff/BETTY-MAIN.pdf#page=51) shows conversion, requests and common P48 cutoff. Read the [protection limits](../docs/research/POWER.md#microphone-supply-in-main) before reviewing switch sequences.
 
@@ -82,6 +84,12 @@ MAIN J106 and J107 face the rear. W09 links the purchased [supply](studio/RPS/in
 U3 is a single [ESP32-C5-MINI-1U-N4](https://documentation.espressif.com/esp32-c5-mini-1_mini-1u_datasheet_en.pdf#page=14) on MAIN. Control_4 uses the [SDMMC1 mapping](../fpga/docs/FPGA-INTERCONNECT.md#controller-to-wi-fi-connection). U2 PG6 drives U3.45 independently. W10 needs a fourth-generation W.FL or MHF IV cable to ANT1. Leave pad 49 open. The 15.4 mm square envelope positions ANT1 over the existing antenna datum. Verify coax clearance, strap levels during SDIO reset, decoupling, peak current and antenna certification on the actual hardware.
 
 U88 is the proposed 64 MiB XSPI2 store. U89 allows supervised FPGA configuration while retaining the existing factory image and service header. The C5 has its own 4 MiB flash. See [release and recovery requirements](../docs/architecture/OFFLINE-UPDATES.md) and [firmware allocation](../firmware/README.md). No firmware is installed.
+
+## Review MAIN and the two power sources
+
+Open [the DC path and load study](MAIN-POWER-REVIEW.md) with [the MAIN review brief](MAIN-REVIEW-PROMPT.md). Follow W08 and W09 separately to the common bus on page 49. D14 and U86 have native do-not-populate flags. The study includes both devices for electrical review. Test the component counts and example loads with `python -B hardware/main_power.py` in the Studio environment. Use [the board-space check](main_space.py) after refreshing the mechanical bounds. Keep the assembly unpowered.
+
+The [W02 drawing coordinates](source/W02-layout.json) retain the reviewed KiCad layout of Front_R_Cable. They cover 40 named ports, 141 straight wire segments and the 3V3 symbol position, in 1.27 mm grid units. The adapter applies these before TraceForge verifies the native pin groups and renders the sheets. Review the coordinates when changing J102 or U84.
 
 ## Read a representative channel
 

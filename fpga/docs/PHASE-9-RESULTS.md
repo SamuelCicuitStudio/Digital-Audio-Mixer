@@ -32,7 +32,7 @@ Five deliberate conflicts fail the check. Six more positions overflow bank 13. T
 | Budget | What the candidate board must provide |
 | --- | --- |
 | Converter TDM | Two ADC data in, BCLK and FS in, two DAC data out. MCLK goes directly from the generator to converters in this example. |
-| USB and MCU | Two data each way, BCLK and FS in. Four-wire FPGA-master SPI to a supervisor, independent mute and permit inputs. The physical inhibit must also act outside the FPGA. No USB D+/D−, CC pins or high-voltage switching in these banks. |
+| USB and MCU | Two data each way, BCLK and FS in. Four-wire SPI to a supervisor (historical direction superseded by C1 STM32 host), independent mute and permit inputs. The physical inhibit must also act outside the FPGA. No USB D+/D−, CC pins or high-voltage switching in these banks. |
 | Timing and status | Core clock, tick, lock, sync and two-wire clock control. Only core clock uses a dedicated clock site in this group. Synchronize events or generate them internally. Four test observations for deadline, fault, ready and ownership. Eight expansion positions. |
 | NETWORK, LINK A, LINK B | Independently reserve four TX bits, TX control, forwarded TX clock, four RX bits, RX control, RX clock, MDC, MDIO, reset and interrupt per port. The LINK count assumes gigabit PHYs with a new framing adapter. |
 | Management | One 8-bit bidirectional bus with six controls, e.g. forwarded clock, select, direction, valid, ready and interrupt. Include turnaround, timing, reset and CDC checks. This bus has no implemented bridge yet. |

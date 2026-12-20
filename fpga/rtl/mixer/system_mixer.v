@@ -17,6 +17,9 @@ module system_mixer #(parameter STREAM=0) (
     output wire [335:0] dac,
     output reg complete,
     output wire [31:0] status
+`ifdef BETTY_LIVE
+    ,output wire [287:0] pre_fader
+`endif
 );
     reg [11:0] select_input,live,active;
     reg [31:0] apply_at;
@@ -29,6 +32,9 @@ module system_mixer #(parameter STREAM=0) (
     wire [11:0] ready,loaded,pending,fault,bank,done,clipped;
     wire [287:0] wet;
     wire [287:0] observed_eq,observed_wet;
+`ifdef BETTY_LIVE
+    assign pre_fader=observed_wet;
+`endif
     wire [227:0] detail;
     wire [11:0] eq_outside;
     reg [11:0] strip_clips;
@@ -36,7 +42,17 @@ module system_mixer #(parameter STREAM=0) (
     wire [203:0] gain;
     wire cfg=wr && addr[15:10]==6'd1;
     wire swap=wr && (addr==16'h0800 || addr==16'h0801);
+`ifdef BETTY_LIVE
+    // The ADC FIFO publishes at tick, validity follows one core edge later.
+    // Snapshot the qualified word before the DSP multiplier. The former
+    // permit-to-DSP path included a counter decode and direction ramp.
+    reg [287:0] strip_input;
+    always @(posedge clk) if(phase==2) strip_input<=adc;
+    wire launch=phase==3;
+`else
+    wire [287:0] strip_input=adc;
     wire launch=phase==2;
+`endif
     genvar i;
     generate
         for(i=0;i<12;i=i+1) begin: lanes
@@ -46,7 +62,7 @@ module system_mixer #(parameter STREAM=0) (
             assign observed_eq[24*i+:24]=!use_tap ? 0 : eq_outside[i] ?
                 (tap[31] ? 24'h800000 : 24'h7fffff) : tap[27:4];
             assign observed_wet[24*i+:24]=use_tap ? wet[24*i+:24] : 0;
-            betty_strip #(1) strip(clk,rst,launch,bypass[i],adc[24*i+:24],24'd0,24'd0,
+            betty_strip #(1) strip(clk,rst,launch,bypass[i],strip_input[24*i+:24],24'd0,24'd0,
                 cfg && select_input[i],swap && select_input[i],addr[9:0],data,
                 ready[i],loaded[i],pending[i],fault[i],bank[i],done[i],clipped[i],
                 wet[24*i+:24],,gain[17*i+:17],tap,detail[19*i+:19]);

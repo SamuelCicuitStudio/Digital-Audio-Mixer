@@ -167,12 +167,16 @@ def contracts(pads):
                 13:"CFG_TMS",14:"CFG_TCK",15:"1V8",16:"3V3"})
     pins("R571",{1:"LOAD_OE_N",2:"3V3"})
     print("Update NOR, TAP directions and default inhibit checked")
+    # Both dual-output TRACO modules can see the AC or PD branch. Keep their
+    # output references distinct. Only U61 bonds its common to signal GND.
+    pins("U61",{1:"24V_IN",2:"GND",3:"AVP5",4:"GND",5:"AVN5",6:None})
     pins("U80",{1:"24V_IN",2:"GND",3:"PH_RAW",4:None,5:"CHASSIS",6:None})
     pins("U81",{3:"PH_REG",4:"PH_REG",5:"PH_FB",11:"PH_RAW",13:"PH_RAW",14:"PH_RAW",
                  **{i:"CHASSIS" for i in (1,6,8,9,16,17)}})
     pins("U82",{2:"GND",3:"GND",12:"GND",21:"GND",22:"PD_SCL",23:"PD_SDA",24:"3V3"})
     required = {"R290":"RT0805BRD0736KL", "R291":"RT0805BRD071KL",
-                "U80":"THN 15-2425WI","U81":"LT3012EFE#PBF","U82":"TCA9535PWR"}
+                "U61":"THN 15-2421WI","U80":"THN 15-2425WI",
+                "U81":"LT3012EFE#PBF","U82":"TCA9535PWR"}
     pins("U87",{1:"PH_REG",2:"PH_REG",5:"PH_OV",7:"PH_ON",9:"CHASSIS",11:"PH_LIMIT",
                  12:"PH_SLEW",15:"P48",16:"P48"})
     pins("U85",{1:"GND",2:"GND",3:"GND",4:"GND",7:"PD_LDO33",8:"PD_LDO33"})
@@ -349,6 +353,8 @@ def inspect_pages(key, out, schematic):
             require(len(page["directLinks"])==9 and not page["labelLinks"]
                     and not page["metrics"]["wireCrossings"], "NET must expose all nine wires")
         return
+    require(not report["libraries"]["conflictingLibraries"],
+            "MAIN symbol definitions conflict " + str(report["libraries"]["conflictingLibraries"]))
     inspect_ratings(out)
     check_usb_pair(out)
     root = pages["BETTY-MAIN"]
@@ -403,12 +409,14 @@ def inspect_pages(key, out, schematic):
                     "Check converter or harness drawing "+name)
     for name, expected in (
         ("Rails", {"U"+str(i) for i in range(62,68)}),
-        ("PortPower_Detail", {"J109", "U86", "U60", "U61"}),
+        ("PortPower_Detail", {"U86", "U60", "U61"}),
         ("Phantom", {"U81", "U87"}),
     ):
         page = pages[name]
         require(page["parent"]=="Map_DC_Rails" and set(page["positions"])==expected
                 and not page["metrics"]["wireCrossings"], "Check DC flow "+name)
+    require({"J109","D13","D14","U86"} <= set(blocks["U86"]["references"]),
+            "W09, PD input and AC-only source branch must be visible together")
     for channel in range(1,13):
         suffix = f"{channel:02}"
         row = "Map_Audio_" + ("L" if channel <= 6 else "R")
@@ -435,6 +443,18 @@ def inspect_pages(key, out, schematic):
     print("Checked the MAIN overviews, 12 FLEX/AUX pairs, device notes and 139 bypass locations")
 
 
+def check_assembly_holds(out):
+    # Native DNP must leave the footprints and netlist intact while removing
+    # the unqualified input and export parts from the purchasing quantity.
+    review = read(out / "handoff/review.json")
+    excluded = review["excludedFromOrder"]
+    for ref in ("D14", "U86"):
+        require("dnp" in excluded.get(ref, []), ref + " missing native do-not-populate flag")
+    require("D13" not in excluded, "D13 must remain available for the W09 study")
+    require(review["orderQuantity"] == review["components"] - len(excluded),
+            "MAIN assembly quantity conflicts with the declared exclusions")
+
+
 def check(folder, library):
     manifest = read(SOURCE / "BETTY.json")
     require(set(manifest["boards"]) == {"TOP", "BOT", "NET", "USB", "HP", "MAIN", "RPS"}, "Board set changed")
@@ -452,6 +472,7 @@ def check(folder, library):
             inspect_pages(key, out, check)
             count = check["sourcePinsChecked"]
             if key == "MAIN":
+                check_assembly_holds(out)
                 # For explicit multi-block inputs Studio defers its original intent
                 # check. Run the same check against the saved pre-lowering graph.
                 import sys

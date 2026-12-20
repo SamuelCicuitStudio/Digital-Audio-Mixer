@@ -24,7 +24,8 @@ foreach(image IN ITEMS Boot Appli)
     if(image STREQUAL "Appli")
         foreach(sym IN ITEMS HAL_GPIO_EXTI_Callback EXTI11_IRQHandler
                 MX_ADC2_Init MX_TIM4_Init betty_cooling_sample betty_supervise
-                betty_dc_sample betty_setup_sample)
+                betty_dc_sample betty_setup_sample betty_c1_probe
+                betty_live_probe betty_live_frame betty_live_reply)
             if(NOT symbols MATCHES " T ${sym}[\r\n]")
                 message(FATAL_ERROR "Missing strong symbol ${sym} in application")
             endif()

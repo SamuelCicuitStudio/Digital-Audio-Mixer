@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 // BETTY ESP32-C5 transport bring-up. Advertise protocol presence only.
 // No radio credentials, remote write permissions or output commands.
+#include "sdkconfig.h"
 #include "driver/sdio_slave.h"
 #include "esp_err.h"
 #include "esp_idf_version.h"
@@ -10,6 +11,10 @@
 
 #if ESP_IDF_VERSION != ESP_IDF_VERSION_VAL(5, 5, 1) || !CONFIG_IDF_TARGET_ESP32C5
 #error "Use ESP-IDF v5.5.1 and esp32c5"
+#endif
+// Reject a cached development configuration for the wrong module or a single slot.
+#if !CONFIG_ESPTOOLPY_FLASHSIZE_4MB || !CONFIG_PARTITION_TABLE_CUSTOM || !CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE
+#error "Use the C1 4 MiB module settings and the two rollback-capable application slots"
 #endif
 _Static_assert(SDIO_SLAVE_SLOT0_IOMUX_PIN_NUM_CLK == 9 &&
                SDIO_SLAVE_SLOT0_IOMUX_PIN_NUM_CMD == 10 &&
@@ -30,8 +35,13 @@ void app_main(void)
     ESP_ERROR_CHECK(sdio_slave_start());
     // Host reads shared registers by CMD52. Never trust this as authorization.
     const uint8_t ident[] = {'B','T','Y',1,0};
-    for (unsigned i = 0; i < sizeof ident; ++i)
+    // Publish the first magic byte last. A host must also observe a changing
+    // counter before treating this transport as present.
+    ESP_ERROR_CHECK(sdio_slave_write_reg(0, 0));
+    ESP_ERROR_CHECK(sdio_slave_write_reg(5, 0));
+    for (unsigned i = 1; i < sizeof ident; ++i)
         ESP_ERROR_CHECK(sdio_slave_write_reg(i, ident[i]));
+    ESP_ERROR_CHECK(sdio_slave_write_reg(0, ident[0]));
     uint8_t beat = 0;
     for (;;) {
         ESP_ERROR_CHECK(sdio_slave_write_reg(5, ++beat));

@@ -32,6 +32,7 @@ a{color:#12655e}footer{font-size:14px;margin-top:18px}
 <small>BETTY / Engineering study</small><h1>What powers this mixer?</h1>
 <p>Choose a setup for one unit. For a linked group, repeat the check for each box.</p>
 <div class="call"><b>Current C1 hardware</b><p>The proposed input and charging paths are disabled. The current W08 harness cannot support 3 A. The calculator assumes a future qualified connection. Keep the prototype unpowered.</p></div>
+<p><strong>Full local audio on qualified PD</strong> includes the same phantom options as AC. Try 12 mic inputs, 8 mics and 4 AUX sends, or all 12 outputs. Include fixed Main, PHONES, active AUX drivers, fan and remaining loads in the base figure. These estimates cannot enable hardware.</p>
 <div class="grid">
 <section><h2>Proposed setup</h2>
 <label>Group role<select id="role"><option value="solo">One BETTY</option><option value="master">Linked · network owner</option><option value="member">Linked · secondary</option></select></label>
@@ -39,25 +40,23 @@ a{color:#12655e}footer{font-size:14px;margin-top:18px}
 <label>Front USB-C socket<select id="port"><option value="pc">Computer for local audio</option><option value="charger">PD charger · local mixer</option><option value="drive">USB drive · stereo files or update</option><option value="midi">MIDI controller</option><option value="device">USB audio peripheral</option><option value="charge">Phone · charge only</option><option value="phone">Phone · audio and charging</option><option value="none">Empty</option></select></label>
 <label id="pdrow">Power offered by source<select id="pd"><option value="0">Unknown or no usable PD contract</option><option value="15">5 V × 3 A · 15 W</option><option value="27">9 V × 3 A · 27 W</option><option value="45">15 V × 3 A · 45 W</option><option value="60">20 V × 3 A · 60 W</option></select></label>
 <label id="swaprow" hidden>Phone hosts audio and accepts power swap<select id="swap"><option value="no">No or unknown</option><option value="yes">Yes</option></select></label>
-<label id="loadrow">Mixer, startup and margin (W), excluding USB export<input id="load" type="number" min="1" max="300" step="0.1" value="35"></label>
+<label id="loadrow">Base load with startup, AUX and margin (W), excluding P48 and USB export<input id="load" type="number" min="1" max="300" step="0.1" value="35"></label>
+<label id="microw">XLR microphones requesting P48 (0–12)<input id="p48count" type="number" min="0" max="12" step="1" value="0"></label>
 <label id="temprow" hidden>Air at the RPS-65-24, inside the case
 <select id="temp"><option value="50">25–50 °C · 65 W</option><option value="55">55 °C · 56.88 W</option><option value="60">60 °C · 48.75 W</option><option value="65">65 °C · 40.63 W</option><option value="70">70 °C · 32.50 W</option><option value="unknown">Above 70 °C or unknown · hold</option></select></label>
 </section>
-<section id="result" aria-live="polite"><small>Proposed response</small><h2 id="state"></h2><p id="flow"></p><p id="audio"></p><p id="why"></p><p id="budget"></p></section>
+<section id="result" aria-live="polite"><small>Proposed response</small><h2 id="state"></h2><p id="flow"></p><p id="audio"></p><p id="why"></p><p id="budget"></p><p id="micbudget"></p></section>
 </div>
 <section id="bay" style="margin-top:16px">
 <h2>Inside the power bay</h2>
-<a href="../../mechanical/board-fit.html#bay"><img alt="Supply below the exhaust, with the removable rack dock behind the rear panel" style="width:100%;max-width:600px;display:block;margin:auto" src="../../mechanical/bay-view.png"></a>
-<p><b>RPS-65-24</b> · 24 V DC, 2.71 A. Four mounting points on an open carrier. W09 supplies MAIN. The removable dock occupies the sole switched inlet. The brown volume reserves terminal space. Keep the assembly unpowered.</p>
+<a href="../../mechanical/board-fit.html#bay"><img alt="Supply below the exhaust and one switched IEC inlet" style="width:100%;max-width:600px;display:block;margin:auto" src="../../mechanical/bay-view.png"></a>
+<p><b>RPS-65-24</b> · 24 V DC, 2.71 A. Four mounting points on an open carrier. W09 supplies MAIN. One switched IEC C14 feeds this unit.</p>
 <p>Change the internal temperature above with AC selected. A 35 W mixer with 18 W reserved for a USB device fits the 50 °C example. At 60 °C only 48.75 W remains available, so USB export must stay off.</p>
 </section>
-<section id="rack"><h2>One rack feed for a linked group</h2>
-<p><a href="../../mechanical/board-fit.html#ac">Rear panel and local I/O rocker</a> · Choose one source only. A standard PC cord fits the lower IEC inlet for standalone use. A removable TRUE1 dock occupies that same inlet in a rack. One upstream feed could enter at either end. Each mixer has its own supply.</p>
-<p><b>Local off can leave AC OUT live.</b> The rocker controls only this mixer in either mode. Keep the prototype unpowered pending source isolation, safety review and a chain rating.</p>
-<ol aria-label="Proposed top-fed example">
-<li><b>Top IN</b>One incoming feed</li><li><b>Top OUT → middle IN</b>Each box powers itself</li>
-<li><b>Middle OUT → bottom IN</b>Last OUT unused</li></ol>
-<p>Start at either end. Never feed both. The number of linked audio units does not establish the allowed power load. <a href="../research/POWER.md#can-several-mixers-share-one-ac-feed">Read the distribution study</a>.</p></section>
+<section id="rack"><h2>One AC cord per mixer</h2>
+<p><a href="../../mechanical/board-fit.html#ac">Rear IEC inlet and rocker</a> · Use a separate C13 cord for each mixer. LINK cables carry audio and timing only. A USB-powered mixer operates alone.</p>
+<p>The rocker switches local AC. USB power is independent. Keep the prototype unpowered pending safety and thermal review.</p>
+<p><a href="../research/POWER.md#can-several-mixers-share-one-ac-feed">Review rack distribution and simultaneous startup</a>.</p></section>
 <p>Mix from an iPad or Android tablet through BETTY’s protected hotspot. The installed app and local browser share controls. Only a connected NETWORK or USB management administrator can select Wired only.</p>
 <figure><img src="../../control-ui/assets/previews/tablet-guide.png" alt="Tablet preview with mixer discovery and a musician’s monitor controls" style="display:block;width:100%;border-radius:12px"></figure>
 <section id="auxStudy">
@@ -124,11 +123,19 @@ function refresh(){
  el("pdrow").hidden=!sink;el("swaprow").hidden=!phone;
  el("loadrow").hidden=!(sink||ac);
  el("temprow").hidden=!ac;
- const temp=Number(el("temp").value),load=Number(el("load").value);
+ el("microw").hidden=!(sink||ac);
+ const temp=Number(el("temp").value),base=Number(el("load").value);
+ const n=el("p48count").valueAsNumber;
+ const valid=Number.isInteger(n)&&n>=0&&n<=12;
+ // Illustrative regulated rail with one bleed per active feed and a common divider.
+ const rail=n>0?45.88*(n*(.010+45.88/22000)+.00124):0;
+ const phantom=rail/.85;
+ const load=base>=1&&valid?base+phantom:NaN;
+ el("micbudget").textContent=!(sink||ac)?"":!valid?"Enter a whole number of microphones from 0 to 12.":n+" mic inputs leave up to "+(12-n)+" AUX outputs. Estimated P48 load "+rail.toFixed(2)+" W, or "+phantom.toFixed(2)+" W from the bus at an assumed 85% efficiency. Includes 10 mA per mic, 22 kΩ bleeds and the divider when active. Allow separately for auxiliary loads and tolerances.";
  const result=evaluate({role,port,ac,pd:+el("pd").value,load,temp,swap:el("swap").value==="yes"});
  if(ac&&load>=1&&load<=300){
   const reserve=["5 V charging candidate","Host candidate"].includes(result[0])?18:0;
-  result[4]=capacity(temp)?(result[4].trim()+" RPS-65-24 · "+capacity(temp).toFixed(2)+" W capacity − "+load+" W mixer − "+reserve+" W USB reserve = "+(capacity(temp)-load-reserve).toFixed(2)+" W margin.").trim():"No qualified capacity for this temperature.";
+  result[4]=capacity(temp)?(result[4].trim()+" RPS-65-24 · "+capacity(temp).toFixed(2)+" W capacity − "+load.toFixed(2)+" W mixer − "+reserve+" W USB reserve = "+(capacity(temp)-load-reserve).toFixed(2)+" W margin.").trim():"No qualified capacity for this temperature.";
  }
  ["state","flow","audio","why","budget"].forEach((id,i)=>el(id).textContent=result[i]);
 }

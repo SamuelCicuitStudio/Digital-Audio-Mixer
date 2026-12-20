@@ -1,7 +1,7 @@
 {
   "root": "BETTY-MAIN.kicad_sch",
   "components": 1520,
-  "terminals": 6490,
+  "terminals": 6491,
   "nativeConnectivity": "pass",
   "routeReview": {
     "measuredLinks": 364,
@@ -400,7 +400,7 @@
         "sheets": 6,
         "sheetPins": 224,
         "rectangles": 0,
-        "notes": 13,
+        "notes": 35,
         "drawnWireMm": 5689.6,
         "wireCrossings": 0,
         "namedBusBranches": 224,
@@ -409,7 +409,7 @@
       "inkReview": {
         "svg": "BETTY-MAIN.svg",
         "status": "clear",
-        "texts": 520,
+        "texts": 542,
         "wireSegments": 448,
         "warnings": [],
         "coverage": {
@@ -8234,7 +8234,7 @@
         "findings": []
       },
       "metrics": {
-        "wires": 273,
+        "wires": 141,
         "buses": 0,
         "busEntries": 0,
         "junctions": 1,
@@ -8261,7 +8261,7 @@
         "sheetPins": 0,
         "rectangles": 2,
         "notes": 48,
-        "drawnWireMm": 4709.16,
+        "drawnWireMm": 4681.22,
         "wireCrossings": 0,
         "namedBusBranches": 0,
         "wiredPinGroups": 1
@@ -8270,12 +8270,12 @@
         "svg": "BETTY-MAIN-Map_Audio_R-Front_R_Cable.svg",
         "status": "clear",
         "texts": 243,
-        "wireSegments": 273,
+        "wireSegments": 141,
         "warnings": [],
         "coverage": {
           "complete": true,
           "skipped": {},
-          "overplots": 8
+          "overplots": 6
         }
       },
       "plot": "svg/BETTY-MAIN-Map_Audio_R-Front_R_Cable.svg"
@@ -16173,7 +16173,7 @@
       "positions": {
         "U5": [
           21.59,
-          77.47
+          74.93
         ]
       },
       "functionalGroups": [],
@@ -16218,7 +16218,7 @@
         0,
         0,
         0.9526,
-        61635,
+        62913,
         0
       ],
       "directLinks": [],
@@ -16355,7 +16355,7 @@
         "sheets": 0,
         "sheetPins": 0,
         "rectangles": 1,
-        "notes": 22,
+        "notes": 23,
         "drawnWireMm": 1584.96,
         "wireCrossings": 0,
         "namedBusBranches": 0,
@@ -16364,7 +16364,7 @@
       "inkReview": {
         "svg": "BETTY-MAIN-Map_Supervisor-Control_2.svg",
         "status": "clear",
-        "texts": 284,
+        "texts": 285,
         "wireSegments": 152,
         "warnings": [],
         "coverage": {
@@ -20391,7 +20391,7 @@
     },
     {
       "id": "Map_DC_Rails",
-      "title": "DC supplies / port power, phantom and rail checks",
+      "title": "Power / USB PD or W09 to local rails and P48",
       "paper": "A4",
       "portrait": true,
       "overview": true,
@@ -20502,7 +20502,7 @@
         "sheets": 4,
         "sheetPins": 25,
         "rectangles": 0,
-        "notes": 10,
+        "notes": 13,
         "drawnWireMm": 1036.32,
         "wireCrossings": 0,
         "namedBusBranches": 48,
@@ -20511,7 +20511,7 @@
       "inkReview": {
         "svg": "BETTY-MAIN-Map_DC_Rails.svg",
         "status": "clear",
-        "texts": 143,
+        "texts": 146,
         "wireSegments": 96,
         "warnings": [],
         "coverage": {
@@ -20525,29 +20525,40 @@
     {
       "id": "PortPower_Detail",
       "parent": "Map_DC_Rails",
-      "title": "W09 / isolated DC entry, USB holds, 5 V and bipolar audio",
+      "title": "USB PD and W09 / shared DC to digital, audio and P48",
       "paper": "A2",
       "portrait": false,
       "banner": true,
       "positions": {
-        "J109": [
-          275.59,
-          55.88
-        ],
         "U86": [
-          68.58,
-          110.49
+          114.3,
+          71.12
         ],
         "U60": [
-          273.05,
-          110.49
+          318.77,
+          71.12
         ],
         "U61": [
-          438.15,
-          110.49
+          318.77,
+          71.12
         ]
       },
-      "functionalGroups": [],
+      "functionalGroups": [
+        {
+          "title": "Common loads / either qualified input",
+          "members": [
+            "U60",
+            "U61"
+          ],
+          "reason": "repeated channels",
+          "rect": [
+            318.77,
+            71.12,
+            158.75,
+            257.81
+          ]
+        }
+      ],
       "signalGuide": {
         "printed": true,
         "rows": [
@@ -20564,7 +20575,7 @@
         ]
       },
       "sharedFrames": [],
-      "alternatives": 7,
+      "alternatives": 3,
       "score": [
         2,
         0,
@@ -20572,8 +20583,8 @@
         0,
         0,
         0,
-        0.8543,
-        131074,
+        0.764,
+        93642,
         0
       ],
       "directLinks": [],
@@ -20719,7 +20730,7 @@
             "return": "GND",
             "target": "U61.1",
             "explicit": false,
-            "wireMm": 12.7
+            "wireMm": 13.97
           },
           {
             "ref": "C701",
@@ -20728,7 +20739,7 @@
             "return": "GND",
             "target": "U61.1",
             "explicit": false,
-            "wireMm": 25.4
+            "wireMm": 26.67
           }
         ],
         "findings": [
@@ -20823,19 +20834,19 @@
         ]
       },
       "metrics": {
-        "wires": 138,
+        "wires": 134,
         "buses": 0,
         "busEntries": 0,
-        "junctions": 36,
-        "wireTees": 36,
+        "junctions": 37,
+        "wireTees": 37,
         "pinTees": 0,
         "maxDegree": 3,
-        "noConnects": 7,
+        "noConnects": 8,
         "busTees": 0,
         "fourWay": 0,
         "unsplit": 0,
         "symbols": 26,
-        "powerSymbols": 28,
+        "powerSymbols": 27,
         "powerFlags": 0,
         "grounds": 16,
         "capacitors": 16,
@@ -20848,18 +20859,18 @@
         "labels": 3,
         "sheets": 0,
         "sheetPins": 0,
-        "rectangles": 4,
-        "notes": 35,
-        "drawnWireMm": 861.06,
+        "rectangles": 2,
+        "notes": 40,
+        "drawnWireMm": 886.46,
         "wireCrossings": 0,
         "namedBusBranches": 0,
-        "wiredPinGroups": 15
+        "wiredPinGroups": 16
       },
       "inkReview": {
         "svg": "BETTY-MAIN-Map_DC_Rails-PortPower_Detail.svg",
         "status": "clear",
-        "texts": 295,
-        "wireSegments": 138,
+        "texts": 301,
+        "wireSegments": 134,
         "warnings": [],
         "coverage": {
           "complete": true,
@@ -21344,7 +21355,7 @@
     {
       "id": "Phantom",
       "parent": "Map_DC_Rails",
-      "title": "P48 / conversion, requests and common cutoff",
+      "title": "P48 / shared DC, bus protection and 12 mic requests",
       "paper": "A2",
       "portrait": false,
       "banner": true,
@@ -21639,7 +21650,7 @@
         "sheets": 0,
         "sheetPins": 0,
         "rectangles": 2,
-        "notes": 42,
+        "notes": 47,
         "drawnWireMm": 1654.81,
         "wireCrossings": 0,
         "namedBusBranches": 0,
@@ -21648,7 +21659,7 @@
       "inkReview": {
         "svg": "BETTY-MAIN-Map_DC_Rails-Phantom.svg",
         "status": "clear",
-        "texts": 366,
+        "texts": 372,
         "wireSegments": 138,
         "warnings": [],
         "coverage": {
@@ -26953,92 +26964,6 @@
               "2",
               "3"
             ],
-            "power": [],
-            "ground": []
-          }
-        ]
-      },
-      "localCandidates": 1,
-      "sourceIssues": []
-    },
-    {
-      "id": "J109",
-      "renderer": "device",
-      "box": [
-        40.64,
-        45.72
-      ],
-      "missingRatings": {},
-      "references": [
-        "J109"
-      ],
-      "partFacts": {
-        "J109": [
-          "B2P-VH",
-          "Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical"
-        ]
-      },
-      "sourceComponents": 1,
-      "sourceTerminals": 2,
-      "bendExits": [],
-      "routedPorts": [],
-      "labelRepairs": [],
-      "reading": {
-        "notes": [
-          {
-            "kind": "pcb",
-            "text": "J109  /  RPS-65-24 CN2 to J109. Isolated 24 V only. Check input protection.  /  see C1 mechanical schedule",
-            "references": [
-              "J109"
-            ],
-            "evidence": {
-              "kind": "pcb",
-              "ref": "J109",
-              "text": "RPS-65-24 CN2 to J109. Isolated 24 V only. Check input protection.",
-              "source": "C1 mechanical schedule",
-              "missing": [],
-              "status": "specified"
-            },
-            "printed": false
-          },
-          {
-            "kind": "pcb",
-            "text": "J109  /  W09  J109. Isolated DC only. Check harness retention and current.  /  see C1 mechanical schedule",
-            "references": [
-              "J109"
-            ],
-            "evidence": {
-              "kind": "pcb",
-              "ref": "J109",
-              "text": "W09  J109. Isolated DC only. Check harness retention and current.",
-              "source": "C1 mechanical schedule",
-              "missing": [],
-              "status": "specified"
-            },
-            "printed": false
-          }
-        ],
-        "review": [],
-        "design": "",
-        "lines": [
-          "NOTES   J109",
-          "See review (2)"
-        ]
-      },
-      "symbol": {
-        "family": "Connector_Generic:Conn_01x02",
-        "mirrored": false,
-        "coupledContacts": [],
-        "units": [
-          {
-            "groups": [
-              "Conn_01x02"
-            ],
-            "left": [
-              "1",
-              "2"
-            ],
-            "right": [],
             "power": [],
             "ground": []
           }
@@ -33758,15 +33683,15 @@
         "notes": [
           {
             "kind": "design",
-            "text": "U4  /  Master SPI x1 at start. Verify density, QE state and pull values.  /  see AMD UG470",
+            "text": "U4  /  Master SPI x1 at start. PUDC_B pulled to VCCO_14 by 1K.  /  see AMD UG475 p22 / UG470",
             "references": [
               "U4"
             ],
             "evidence": {
               "kind": "design",
               "ref": "U4",
-              "text": "Master SPI x1 at start. Verify density, QE state and pull values.",
-              "source": "AMD UG470",
+              "text": "Master SPI x1 at start. PUDC_B pulled to VCCO_14 by 1K.",
+              "source": "AMD UG475 p22 / UG470",
               "missing": [],
               "status": "specified"
             },
@@ -33777,9 +33702,9 @@
         "design": "",
         "lines": [
           "U4",
-          "  - Master SPI x1 at start. Verify",
-          "    density, QE state and",
-          "    pull values.   [AMD UG470]"
+          "  - Master SPI x1 at start.",
+          "    PUDC_B pulled to VCCO_14 by",
+          "    1K.   [AMD UG475 p22 / UG470]"
         ]
       },
       "localCandidates": 6,
@@ -35132,7 +35057,7 @@
       "renderer": "circuit",
       "box": [
         251.46,
-        245.11
+        250.19
       ],
       "missingRatings": {},
       "references": [
@@ -35544,15 +35469,15 @@
           },
           {
             "kind": "design",
-            "text": "U5  /  SafeMode until patch. Check VBUS transients and protection. Hold D14 and U86 open.  /  see TPS25751D table 5-1",
+            "text": "U5  /  U85 patch required. Verify SafeMode straps, boot and VBUS protection.  /  see TPS25751D table 8-6",
             "references": [
               "U5"
             ],
             "evidence": {
               "kind": "design",
               "ref": "U5",
-              "text": "SafeMode until patch. Check VBUS transients and protection. Hold D14 and U86 open.",
-              "source": "TPS25751D table 5-1",
+              "text": "U85 patch required. Verify SafeMode straps, boot and VBUS protection.",
+              "source": "TPS25751D table 8-6",
               "missing": [],
               "status": "specified"
             },
@@ -35582,7 +35507,7 @@
           "J108",
           "  - PCB   W08 from USB. Keep D pair short.",
           "U5",
-          "  - SafeMode until patch. Check VBUS transients and protection. Hold D14 and U86 open.   [TPS25751D table 5-1]",
+          "  - U85 patch required. Verify SafeMode straps, boot and VBUS protection.   [TPS25751D table 8-6]",
           "U85",
           "  - Program off board before fitting. WP high. Dedicated I2Cc only.   [U5 boot]"
         ]
@@ -35859,8 +35784,8 @@
       "id": "U61",
       "renderer": "circuit",
       "box": [
-        85.09,
-        92.71
+        72.39,
+        105.41
       ],
       "missingRatings": {},
       "references": [
@@ -35878,17 +35803,17 @@
           "Capacitor_SMD:C_0603_1608Metric"
         ],
         "U61": [
-          "TEN 15-2421",
-          ""
+          "THN 15-2421WI",
+          "BETTY:THN15WI"
         ]
       },
       "sourceComponents": 3,
-      "sourceTerminals": 9,
+      "sourceTerminals": 10,
       "pinNetworks": [
         {
           "kind": "supply capacitors",
           "anchorPins": {
-            "U61.1": "IN+"
+            "U61.1": "VIN"
           },
           "components": [
             "C700",
@@ -35939,15 +35864,15 @@
           },
           {
             "kind": "design",
-            "text": "U61  /  Common bonded to GND. Check module height, noise, current and heat.  /  see TEN 15 series dual pinout",
+            "text": "U61  /  9-36 V in. Pin 6 open is ON. COM bonded to GND. Derate above 60 C.  /  see THN 15WI pp1,3,4",
             "references": [
               "U61"
             ],
             "evidence": {
               "kind": "design",
               "ref": "U61",
-              "text": "Common bonded to GND. Check module height, noise, current and heat.",
-              "source": "TEN 15 series dual pinout",
+              "text": "9-36 V in. Pin 6 open is ON. COM bonded to GND. Derate above 60 C.",
+              "source": "THN 15WI pp1,3,4",
               "missing": [],
               "status": "specified"
             },
@@ -35958,10 +35883,12 @@
         "design": "",
         "lines": [
           "U61",
-          "  - PCB   C700 and C701 at VIN. Check both audio",
-          "    rails under asymmetric loading.   [Noise review]",
-          "  - Common bonded to GND. Check module",
-          "    height, noise, current and heat."
+          "  - PCB   C700 and C701 at VIN. Check",
+          "    both audio rails under asymmetric",
+          "    loading.   [Noise review]",
+          "  - 9-36 V in. Pin 6 open is ON.",
+          "    COM bonded to GND. Derate",
+          "    above 60 C.   [THN 15WI pp1,3,4]"
         ]
       },
       "localCandidates": 6,
@@ -42736,7 +42663,7 @@
       "renderer": "circuit",
       "box": [
         198.12,
-        233.68
+        246.38
       ],
       "missingRatings": {},
       "references": [
@@ -42749,6 +42676,7 @@
         "C690",
         "D13",
         "D14",
+        "J109",
         "U86"
       ],
       "partFacts": {
@@ -42788,19 +42716,24 @@
           "B560C-13-F",
           "Diode_SMD:D_SMC"
         ],
+        "J109": [
+          "B2P-VH",
+          "Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical"
+        ],
         "U86": [
           "TSR 3-24150",
           ""
         ]
       },
-      "sourceComponents": 10,
-      "sourceTerminals": 23,
+      "sourceComponents": 11,
+      "sourceTerminals": 25,
       "pinNetworks": [
         {
           "kind": "supply capacitors",
           "anchorPins": {
             "U86.2": "VIN",
-            "D13.2": "A"
+            "D13.2": "A",
+            "J109.1": "Pin_1"
           },
           "components": [
             "C684"
@@ -42811,6 +42744,7 @@
           "targets": {},
           "pendingOwners": {},
           "returnPins": [
+            "J109.2",
             "U86.3"
           ],
           "rail": "AC_24V",
@@ -42838,6 +42772,7 @@
           "targets": {},
           "pendingOwners": {},
           "returnPins": [
+            "J109.2",
             "U86.3"
           ],
           "rail": "PD_5V",
@@ -42867,6 +42802,7 @@
           "targets": {},
           "pendingOwners": {},
           "returnPins": [
+            "J109.2",
             "U86.3"
           ],
           "rail": "PD_SINK",
@@ -42885,6 +42821,38 @@
       "labelRepairs": [],
       "reading": {
         "notes": [
+          {
+            "kind": "pcb",
+            "text": "J109  /  RPS-65-24 CN2 to J109. Isolated 24 V only. Check input protection.  /  see C1 mechanical schedule",
+            "references": [
+              "J109"
+            ],
+            "evidence": {
+              "kind": "pcb",
+              "ref": "J109",
+              "text": "RPS-65-24 CN2 to J109. Isolated 24 V only. Check input protection.",
+              "source": "C1 mechanical schedule",
+              "missing": [],
+              "status": "specified"
+            },
+            "printed": true
+          },
+          {
+            "kind": "pcb",
+            "text": "J109  /  W09  J109. Isolated DC only. Check harness retention and current.  /  see C1 mechanical schedule",
+            "references": [
+              "J109"
+            ],
+            "evidence": {
+              "kind": "pcb",
+              "ref": "J109",
+              "text": "W09  J109. Isolated DC only. Check harness retention and current.",
+              "source": "C1 mechanical schedule",
+              "missing": [],
+              "status": "specified"
+            },
+            "printed": true
+          },
           {
             "kind": "design",
             "text": "D13  /  W09 supplies the mixer through D13. Test voltage and heat under load.  /  see DC review",
@@ -42931,18 +42899,20 @@
               "missing": [],
               "status": "specified"
             },
-            "printed": true
+            "printed": false
           }
         ],
         "review": [],
         "design": "",
         "lines": [
+          "J109",
+          "  - PCB   RPS-65-24 CN2 to J109. Isolated 24 V only. Check input protection.   [C1 mechanical schedule]",
+          "  - PCB   W09  J109. Isolated DC only. Check harness retention and current.   [C1 mechanical schedule]",
           "D13",
           "  - W09 supplies the mixer through D13. Test voltage and heat under load.   [DC review]",
           "D14",
           "  - Do not fit until UVLO, reverse leakage and the W08 harness are qualified.   [DC review]",
-          "U86",
-          "  - Do not fit. Check trim, temperature, PP5V limits and available AC power.   [DC review]"
+          "NOTES   U86   See review (1)"
         ]
       },
       "localCandidates": 1,
@@ -42953,7 +42923,7 @@
       "renderer": "circuit",
       "box": [
         118.11,
-        165.1
+        201.93
       ],
       "missingRatings": {},
       "references": [
@@ -62513,7 +62483,7 @@
       ],
       "partFacts": {
         "R233": [
-          "4K7",
+          "1K",
           "Resistor_SMD:R_0603_1608Metric"
         ]
       },
@@ -72069,15 +72039,15 @@
         },
         {
           "kind": "design",
-          "text": "U5  /  SafeMode until patch. Check VBUS transients and protection. Hold D14 and U86 open.  /  see TPS25751D table 5-1",
+          "text": "U5  /  U85 patch required. Verify SafeMode straps, boot and VBUS protection.  /  see TPS25751D table 8-6",
           "references": [
             "U5"
           ],
           "evidence": {
             "kind": "design",
             "ref": "U5",
-            "text": "SafeMode until patch. Check VBUS transients and protection. Hold D14 and U86 open.",
-            "source": "TPS25751D table 5-1",
+            "text": "U85 patch required. Verify SafeMode straps, boot and VBUS protection.",
+            "source": "TPS25751D table 8-6",
             "missing": [],
             "status": "specified"
           },
@@ -72102,9 +72072,9 @@
       ],
       "rect": [
         21.59,
-        77.47,
+        74.93,
         251.46,
-        245.11
+        250.19
       ],
       "pageSize": [
         297,
@@ -73543,15 +73513,15 @@
       "notes": [
         {
           "kind": "design",
-          "text": "U4  /  Master SPI x1 at start. Verify density, QE state and pull values.  /  see AMD UG470",
+          "text": "U4  /  Master SPI x1 at start. PUDC_B pulled to VCCO_14 by 1K.  /  see AMD UG475 p22 / UG470",
           "references": [
             "U4"
           ],
           "evidence": {
             "kind": "design",
             "ref": "U4",
-            "text": "Master SPI x1 at start. Verify density, QE state and pull values.",
-            "source": "AMD UG470",
+            "text": "Master SPI x1 at start. PUDC_B pulled to VCCO_14 by 1K.",
+            "source": "AMD UG475 p22 / UG470",
             "missing": [],
             "status": "specified"
           },
@@ -73826,69 +73796,6 @@
     {
       "sheet": "PortPower_Detail",
       "page": 49,
-      "title": "W09 / 2 contacts",
-      "titles": [
-        "W09 / 2 contacts"
-      ],
-      "blocks": [
-        "J109"
-      ],
-      "references": [
-        "J109"
-      ],
-      "nets": [
-        "AC_24V",
-        "GND"
-      ],
-      "notes": [
-        {
-          "kind": "pcb",
-          "text": "J109  /  RPS-65-24 CN2 to J109. Isolated 24 V only. Check input protection.  /  see C1 mechanical schedule",
-          "references": [
-            "J109"
-          ],
-          "evidence": {
-            "kind": "pcb",
-            "ref": "J109",
-            "text": "RPS-65-24 CN2 to J109. Isolated 24 V only. Check input protection.",
-            "source": "C1 mechanical schedule",
-            "missing": [],
-            "status": "specified"
-          },
-          "printed": false
-        },
-        {
-          "kind": "pcb",
-          "text": "J109  /  W09  J109. Isolated DC only. Check harness retention and current.  /  see C1 mechanical schedule",
-          "references": [
-            "J109"
-          ],
-          "evidence": {
-            "kind": "pcb",
-            "ref": "J109",
-            "text": "W09  J109. Isolated DC only. Check harness retention and current.",
-            "source": "C1 mechanical schedule",
-            "missing": [],
-            "status": "specified"
-          },
-          "printed": false
-        }
-      ],
-      "rect": [
-        275.59,
-        55.88,
-        40.64,
-        45.72
-      ],
-      "pageSize": [
-        594,
-        420
-      ],
-      "reason": "single block"
-    },
-    {
-      "sheet": "PortPower_Detail",
-      "page": 49,
       "title": "PortPower",
       "titles": [
         "PortPower"
@@ -73906,6 +73813,7 @@
         "C690",
         "D13",
         "D14",
+        "J109",
         "U86"
       ],
       "nets": [
@@ -73916,6 +73824,38 @@
         "PD_SINK"
       ],
       "notes": [
+        {
+          "kind": "pcb",
+          "text": "J109  /  RPS-65-24 CN2 to J109. Isolated 24 V only. Check input protection.  /  see C1 mechanical schedule",
+          "references": [
+            "J109"
+          ],
+          "evidence": {
+            "kind": "pcb",
+            "ref": "J109",
+            "text": "RPS-65-24 CN2 to J109. Isolated 24 V only. Check input protection.",
+            "source": "C1 mechanical schedule",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        },
+        {
+          "kind": "pcb",
+          "text": "J109  /  W09  J109. Isolated DC only. Check harness retention and current.  /  see C1 mechanical schedule",
+          "references": [
+            "J109"
+          ],
+          "evidence": {
+            "kind": "pcb",
+            "ref": "J109",
+            "text": "W09  J109. Isolated DC only. Check harness retention and current.",
+            "source": "C1 mechanical schedule",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        },
         {
           "kind": "design",
           "text": "D13  /  W09 supplies the mixer through D13. Test voltage and heat under load.  /  see DC review",
@@ -73962,14 +73902,14 @@
             "missing": [],
             "status": "specified"
           },
-          "printed": true
+          "printed": false
         }
       ],
       "rect": [
-        68.58,
-        110.49,
+        114.3,
+        71.12,
         198.12,
-        233.68
+        246.38
       ],
       "pageSize": [
         594,
@@ -73980,12 +73920,14 @@
     {
       "sheet": "PortPower_Detail",
       "page": 49,
-      "title": "24 V to digital 5 V",
+      "title": "Common loads / either qualified input",
       "titles": [
-        "24 V to digital 5 V"
+        "Shared DC to digital 5 V",
+        "Audio / shared DC to +/-5 V"
       ],
       "blocks": [
-        "U60"
+        "U60",
+        "U61"
       ],
       "references": [
         "C387",
@@ -73995,15 +73937,20 @@
         "C391",
         "C392",
         "C393",
+        "C700",
+        "C701",
         "R265",
         "R266",
         "R267",
         "R274",
-        "U60"
+        "U60",
+        "U61"
       ],
       "nets": [
         "5V",
         "24V_IN",
+        "AVN5",
+        "AVP5",
         "BUCK_FB",
         "BUCK_RT",
         "GND",
@@ -74043,42 +73990,7 @@
             "status": "specified"
           },
           "printed": true
-        }
-      ],
-      "rect": [
-        273.05,
-        110.49,
-        158.75,
-        146.05
-      ],
-      "pageSize": [
-        594,
-        420
-      ],
-      "reason": "single block"
-    },
-    {
-      "sheet": "PortPower_Detail",
-      "page": 49,
-      "title": "Dual audio supply",
-      "titles": [
-        "Dual audio supply"
-      ],
-      "blocks": [
-        "U61"
-      ],
-      "references": [
-        "C700",
-        "C701",
-        "U61"
-      ],
-      "nets": [
-        "24V_IN",
-        "AVN5",
-        "AVP5",
-        "GND"
-      ],
-      "notes": [
+        },
         {
           "kind": "pcb",
           "text": "U61  /  C700 and C701 at VIN. Check both audio rails under asymmetric loading.  /  see Noise review",
@@ -74097,15 +74009,15 @@
         },
         {
           "kind": "design",
-          "text": "U61  /  Common bonded to GND. Check module height, noise, current and heat.  /  see TEN 15 series dual pinout",
+          "text": "U61  /  9-36 V in. Pin 6 open is ON. COM bonded to GND. Derate above 60 C.  /  see THN 15WI pp1,3,4",
           "references": [
             "U61"
           ],
           "evidence": {
             "kind": "design",
             "ref": "U61",
-            "text": "Common bonded to GND. Check module height, noise, current and heat.",
-            "source": "TEN 15 series dual pinout",
+            "text": "9-36 V in. Pin 6 open is ON. COM bonded to GND. Derate above 60 C.",
+            "source": "THN 15WI pp1,3,4",
             "missing": [],
             "status": "specified"
           },
@@ -74113,16 +74025,16 @@
         }
       ],
       "rect": [
-        438.15,
-        110.49,
-        85.09,
-        92.71
+        318.77,
+        71.12,
+        158.75,
+        257.81
       ],
       "pageSize": [
         594,
         420
       ],
-      "reason": "single block"
+      "reason": "repeated channels"
     },
     {
       "sheet": "Rails",
@@ -74541,7 +74453,7 @@
         356.87,
         80.01,
         118.11,
-        165.1
+        201.93
       ],
       "pageSize": [
         594,
@@ -76044,7 +75956,7 @@
         "parts": 17,
         "pins": 86,
         "frames": 1,
-        "frameFill": 0.692,
+        "frameFill": 0.706,
         "portrait": true,
         "reviewFit": {
           "viewportPx": [
@@ -76251,9 +76163,9 @@
         "sheet": "PortPower_Detail",
         "paper": "A2",
         "parts": 26,
-        "pins": 76,
-        "frames": 4,
-        "frameFill": 0.419,
+        "pins": 77,
+        "frames": 2,
+        "frameFill": 0.474,
         "portrait": false,
         "reviewFit": {
           "viewportPx": [
@@ -76291,7 +76203,7 @@
         "parts": 22,
         "pins": 100,
         "frames": 2,
-        "frameFill": 0.398,
+        "frameFill": 0.421,
         "portrait": false,
         "reviewFit": {
           "viewportPx": [
@@ -76496,7 +76408,7 @@
       "zoomForTarget": 2.6
     },
     "physicalParts": 1520,
-    "physicalPins": 6490,
+    "physicalPins": 6491,
     "signalCount": 595,
     "sheetSignals": [
       "ADC0_CS_N",
@@ -77128,7 +77040,7 @@
     "preferredPairs": 0,
     "splitPairs": [],
     "wireCrossings": 0,
-    "drawnWireMm": 165919.15,
+    "drawnWireMm": 165916.61,
     "printedConflicts": 0
   },
   "planning": {
@@ -77299,7 +77211,6 @@
             "U33"
           ],
           [
-            "J109",
             "U86",
             "U60",
             "U61"
@@ -77999,7 +77910,7 @@
               "parts": 17,
               "pins": 86,
               "frames": 1,
-              "frameFill": 0.692,
+              "frameFill": 0.706,
               "portrait": true,
               "reviewFit": {
                 "viewportPx": [
@@ -78206,9 +78117,9 @@
               "sheet": "PortPower_Detail",
               "paper": "A2",
               "parts": 26,
-              "pins": 76,
-              "frames": 4,
-              "frameFill": 0.419,
+              "pins": 77,
+              "frames": 2,
+              "frameFill": 0.474,
               "portrait": false,
               "reviewFit": {
                 "viewportPx": [
@@ -78246,7 +78157,7 @@
               "parts": 22,
               "pins": 100,
               "frames": 2,
-              "frameFill": 0.398,
+              "frameFill": 0.421,
               "portrait": false,
               "reviewFit": {
                 "viewportPx": [
@@ -78451,7 +78362,7 @@
             "zoomForTarget": 2.6
           },
           "physicalParts": 1520,
-          "physicalPins": 6490,
+          "physicalPins": 6491,
           "signalCount": 595,
           "sheetSignals": [
             "ADC0_CS_N",
@@ -79083,7 +78994,7 @@
           "preferredPairs": 0,
           "splitPairs": [],
           "wireCrossings": 0,
-          "drawnWireMm": 165919.15,
+          "drawnWireMm": 165916.61,
           "printedConflicts": 0
         },
         "costs": {
@@ -79396,7 +79307,6 @@
             "U33"
           ],
           [
-            "J109",
             "U86",
             "U60",
             "U61"
@@ -80096,7 +80006,7 @@
               "parts": 17,
               "pins": 86,
               "frames": 1,
-              "frameFill": 0.692,
+              "frameFill": 0.706,
               "portrait": true,
               "reviewFit": {
                 "viewportPx": [
@@ -80303,9 +80213,9 @@
               "sheet": "PortPower_Detail",
               "paper": "A2",
               "parts": 26,
-              "pins": 76,
-              "frames": 4,
-              "frameFill": 0.419,
+              "pins": 77,
+              "frames": 2,
+              "frameFill": 0.474,
               "portrait": false,
               "reviewFit": {
                 "viewportPx": [
@@ -80343,7 +80253,7 @@
               "parts": 22,
               "pins": 100,
               "frames": 2,
-              "frameFill": 0.398,
+              "frameFill": 0.421,
               "portrait": false,
               "reviewFit": {
                 "viewportPx": [
@@ -80548,7 +80458,7 @@
             "zoomForTarget": 2.6
           },
           "physicalParts": 1520,
-          "physicalPins": 6490,
+          "physicalPins": 6491,
           "signalCount": 595,
           "sheetSignals": [
             "ADC0_CS_N",
@@ -81180,7 +81090,7 @@
           "preferredPairs": 0,
           "splitPairs": [],
           "wireCrossings": 0,
-          "drawnWireMm": 165919.15,
+          "drawnWireMm": 165916.61,
           "printedConflicts": 0
         },
         "costs": {
@@ -81433,7 +81343,6 @@
             "U33"
           ],
           [
-            "J109",
             "U86",
             "U60",
             "U61"
@@ -82133,7 +82042,7 @@
               "parts": 17,
               "pins": 86,
               "frames": 1,
-              "frameFill": 0.692,
+              "frameFill": 0.706,
               "portrait": true,
               "reviewFit": {
                 "viewportPx": [
@@ -82340,9 +82249,9 @@
               "sheet": "PortPower_Detail",
               "paper": "A2",
               "parts": 26,
-              "pins": 76,
-              "frames": 4,
-              "frameFill": 0.419,
+              "pins": 77,
+              "frames": 2,
+              "frameFill": 0.474,
               "portrait": false,
               "reviewFit": {
                 "viewportPx": [
@@ -82380,7 +82289,7 @@
               "parts": 22,
               "pins": 100,
               "frames": 2,
-              "frameFill": 0.398,
+              "frameFill": 0.421,
               "portrait": false,
               "reviewFit": {
                 "viewportPx": [
@@ -82585,7 +82494,7 @@
             "zoomForTarget": 2.6
           },
           "physicalParts": 1520,
-          "physicalPins": 6490,
+          "physicalPins": 6491,
           "signalCount": 595,
           "sheetSignals": [
             "ADC0_CS_N",
@@ -83217,7 +83126,7 @@
           "preferredPairs": 0,
           "splitPairs": [],
           "wireCrossings": 0,
-          "drawnWireMm": 165919.15,
+          "drawnWireMm": 165916.61,
           "printedConflicts": 0
         },
         "costs": {
@@ -83946,59 +83855,6 @@
             "wirePathsVerified": true
           }
         ],
-        "source": "schematic"
-      },
-      {
-        "id": "d06db8ae6b6c",
-        "name": "W09 / 2 contacts",
-        "blocks": [
-          "J109"
-        ],
-        "anchors": [
-          "J109"
-        ],
-        "references": [
-          "J109"
-        ],
-        "circuitSheets": [
-          "PortPower_Detail"
-        ],
-        "interfaces": {},
-        "pcbNotes": [
-          {
-            "kind": "pcb",
-            "text": "J109  /  RPS-65-24 CN2 to J109. Isolated 24 V only. Check input protection.  /  see C1 mechanical schedule",
-            "references": [
-              "J109"
-            ],
-            "evidence": {
-              "kind": "pcb",
-              "ref": "J109",
-              "text": "RPS-65-24 CN2 to J109. Isolated 24 V only. Check input protection.",
-              "source": "C1 mechanical schedule",
-              "missing": [],
-              "status": "specified"
-            },
-            "printed": false
-          },
-          {
-            "kind": "pcb",
-            "text": "J109  /  W09  J109. Isolated DC only. Check harness retention and current.  /  see C1 mechanical schedule",
-            "references": [
-              "J109"
-            ],
-            "evidence": {
-              "kind": "pcb",
-              "ref": "J109",
-              "text": "W09  J109. Isolated DC only. Check harness retention and current.",
-              "source": "C1 mechanical schedule",
-              "missing": [],
-              "status": "specified"
-            },
-            "printed": false
-          }
-        ],
-        "pinNetworks": [],
         "source": "schematic"
       },
       {
@@ -109261,7 +109117,7 @@
       },
       {
         "id": "0363323fa613",
-        "name": "24 V to digital 5 V",
+        "name": "Common loads / either qualified input",
         "blocks": [
           "U60"
         ],
@@ -109438,7 +109294,7 @@
       },
       {
         "id": "76b972940514",
-        "name": "Dual audio supply",
+        "name": "Common loads / either qualified input",
         "blocks": [
           "U61"
         ],
@@ -109476,7 +109332,7 @@
           {
             "kind": "supply capacitors",
             "anchorPins": {
-              "U61.1": "IN+"
+              "U61.1": "VIN"
             },
             "components": [
               "C700",
@@ -111409,7 +111265,8 @@
         "anchors": [
           "U86",
           "D13",
-          "D14"
+          "D14",
+          "J109"
         ],
         "references": [
           "C684",
@@ -111421,19 +111278,54 @@
           "C690",
           "D13",
           "D14",
+          "J109",
           "U86"
         ],
         "circuitSheets": [
           "PortPower_Detail"
         ],
         "interfaces": {},
-        "pcbNotes": [],
+        "pcbNotes": [
+          {
+            "kind": "pcb",
+            "text": "J109  /  RPS-65-24 CN2 to J109. Isolated 24 V only. Check input protection.  /  see C1 mechanical schedule",
+            "references": [
+              "J109"
+            ],
+            "evidence": {
+              "kind": "pcb",
+              "ref": "J109",
+              "text": "RPS-65-24 CN2 to J109. Isolated 24 V only. Check input protection.",
+              "source": "C1 mechanical schedule",
+              "missing": [],
+              "status": "specified"
+            },
+            "printed": true
+          },
+          {
+            "kind": "pcb",
+            "text": "J109  /  W09  J109. Isolated DC only. Check harness retention and current.  /  see C1 mechanical schedule",
+            "references": [
+              "J109"
+            ],
+            "evidence": {
+              "kind": "pcb",
+              "ref": "J109",
+              "text": "W09  J109. Isolated DC only. Check harness retention and current.",
+              "source": "C1 mechanical schedule",
+              "missing": [],
+              "status": "specified"
+            },
+            "printed": true
+          }
+        ],
         "pinNetworks": [
           {
             "kind": "supply capacitors",
             "anchorPins": {
               "U86.2": "VIN",
-              "D13.2": "A"
+              "D13.2": "A",
+              "J109.1": "Pin_1"
             },
             "components": [
               "C684"
@@ -111444,6 +111336,7 @@
             "targets": {},
             "pendingOwners": {},
             "returnPins": [
+              "J109.2",
               "U86.3"
             ],
             "rail": "AC_24V",
@@ -111471,6 +111364,7 @@
             "targets": {},
             "pendingOwners": {},
             "returnPins": [
+              "J109.2",
               "U86.3"
             ],
             "rail": "PD_5V",
@@ -111500,6 +111394,7 @@
             "targets": {},
             "pendingOwners": {},
             "returnPins": [
+              "J109.2",
               "U86.3"
             ],
             "rail": "PD_SINK",
@@ -112132,7 +112027,6 @@
       "J104": "96b99b679d08",
       "R227": "96b99b679d08",
       "R228": "96b99b679d08",
-      "J109": "d06db8ae6b6c",
       "J201": "3f619b434ef6",
       "J202": "05a6a9b7c0af",
       "J203": "b5f4e3b99027",
@@ -113601,6 +113495,7 @@
       "C690": "45f630f0904f",
       "D13": "45f630f0904f",
       "D14": "45f630f0904f",
+      "J109": "45f630f0904f",
       "U86": "45f630f0904f",
       "C691": "cc1a6cb0174e",
       "C692": "cc1a6cb0174e",
@@ -113782,9 +113677,9 @@
     "pageDecision": "7 overview sheets and 51 circuit sheets hold 1520 parts. With an A0 limit, a 1.27 mm label is about 2.31 px at the smallest whole-page view on a 1920 x 1080 display. About 2.6x zoom reaches the 6 px review target. The requested sheet structure takes priority. 470 signals cross sheet boundaries. The selected drawing has 113 label fallbacks, 0 print conflicts and 0 wire crossings. The signal guide fits only in the review viewer for Codec0, Codec1, Control_1, Fabric_Detail, Inhibit_1, Inhibit_2, Bias_Detail. Check the missing local wires on F01_DRIVE_P, F02_DRIVE_P, F03_DRIVE_P, F04_DRIVE_P, F05_DRIVE_P, F06_DRIVE_P, F07_DRIVE_P, F08_DRIVE_P, F09_DRIVE_P, F10_DRIVE_P, F11_DRIVE_P, F12_DRIVE_P."
   },
   "cache": {
-    "reused": 162,
-    "withinBuild": 318,
-    "stored": 0,
+    "reused": 138,
+    "withinBuild": 316,
+    "stored": 23,
     "invalid": 0
   },
   "signalPaths": [
@@ -142280,11 +142175,11 @@
         },
         {
           "page": 18,
-          "slot": 54,
+          "slot": 29,
           "pins": [
             "U84.13"
           ],
-          "segments": 2,
+          "segments": 1,
           "ports": [
             "F07_HP_ARM"
           ]
@@ -142346,11 +142241,11 @@
         },
         {
           "page": 18,
-          "slot": 48,
+          "slot": 23,
           "pins": [
             "U84.4"
           ],
-          "segments": 2,
+          "segments": 1,
           "ports": [
             "F07_HP_SEL"
           ]
@@ -142977,11 +142872,11 @@
         },
         {
           "page": 18,
-          "slot": 4,
+          "slot": 52,
           "pins": [
             "J102.5"
           ],
-          "segments": 7,
+          "segments": 3,
           "ports": [
             "F07_TRS_N"
           ]
@@ -143040,11 +142935,11 @@
         },
         {
           "page": 18,
-          "slot": 3,
+          "slot": 51,
           "pins": [
             "J102.4"
           ],
-          "segments": 7,
+          "segments": 3,
           "ports": [
             "F07_TRS_P"
           ]
@@ -143286,11 +143181,11 @@
         },
         {
           "page": 18,
-          "slot": 1,
+          "slot": 49,
           "pins": [
             "J102.2"
           ],
-          "segments": 7,
+          "segments": 3,
           "ports": [
             "F07_XLR_N"
           ]
@@ -143351,11 +143246,11 @@
         },
         {
           "page": 18,
-          "slot": 0,
+          "slot": 48,
           "pins": [
             "J102.1"
           ],
-          "segments": 7,
+          "segments": 3,
           "ports": [
             "F07_XLR_P"
           ]
@@ -143588,11 +143483,11 @@
         },
         {
           "page": 18,
-          "slot": 55,
+          "slot": 30,
           "pins": [
             "U84.14"
           ],
-          "segments": 2,
+          "segments": 1,
           "ports": [
             "F08_HP_ARM"
           ]
@@ -143654,11 +143549,11 @@
         },
         {
           "page": 18,
-          "slot": 49,
+          "slot": 24,
           "pins": [
             "U84.5"
           ],
-          "segments": 2,
+          "segments": 1,
           "ports": [
             "F08_HP_SEL"
           ]
@@ -144285,11 +144180,11 @@
         },
         {
           "page": 18,
-          "slot": 10,
+          "slot": 58,
           "pins": [
             "J102.11"
           ],
-          "segments": 7,
+          "segments": 3,
           "ports": [
             "F08_TRS_N"
           ]
@@ -144348,11 +144243,11 @@
         },
         {
           "page": 18,
-          "slot": 9,
+          "slot": 57,
           "pins": [
             "J102.10"
           ],
-          "segments": 7,
+          "segments": 3,
           "ports": [
             "F08_TRS_P"
           ]
@@ -144594,11 +144489,11 @@
         },
         {
           "page": 18,
-          "slot": 7,
+          "slot": 55,
           "pins": [
             "J102.8"
           ],
-          "segments": 7,
+          "segments": 3,
           "ports": [
             "F08_XLR_N"
           ]
@@ -144659,11 +144554,11 @@
         },
         {
           "page": 18,
-          "slot": 6,
+          "slot": 54,
           "pins": [
             "J102.7"
           ],
-          "segments": 7,
+          "segments": 3,
           "ports": [
             "F08_XLR_P"
           ]
@@ -144896,11 +144791,11 @@
         },
         {
           "page": 18,
-          "slot": 56,
+          "slot": 31,
           "pins": [
             "U84.15"
           ],
-          "segments": 2,
+          "segments": 1,
           "ports": [
             "F09_HP_ARM"
           ]
@@ -144962,11 +144857,11 @@
         },
         {
           "page": 18,
-          "slot": 50,
+          "slot": 25,
           "pins": [
             "U84.6"
           ],
-          "segments": 2,
+          "segments": 1,
           "ports": [
             "F09_HP_SEL"
           ]
@@ -145593,11 +145488,11 @@
         },
         {
           "page": 18,
-          "slot": 16,
+          "slot": 11,
           "pins": [
             "J102.17"
           ],
-          "segments": 7,
+          "segments": 3,
           "ports": [
             "F09_TRS_N"
           ]
@@ -145656,11 +145551,11 @@
         },
         {
           "page": 18,
-          "slot": 15,
+          "slot": 9,
           "pins": [
             "J102.16"
           ],
-          "segments": 7,
+          "segments": 3,
           "ports": [
             "F09_TRS_P"
           ]
@@ -145902,11 +145797,11 @@
         },
         {
           "page": 18,
-          "slot": 13,
+          "slot": 5,
           "pins": [
             "J102.14"
           ],
-          "segments": 7,
+          "segments": 3,
           "ports": [
             "F09_XLR_N"
           ]
@@ -145967,11 +145862,11 @@
         },
         {
           "page": 18,
-          "slot": 12,
+          "slot": 3,
           "pins": [
             "J102.13"
           ],
-          "segments": 7,
+          "segments": 3,
           "ports": [
             "F09_XLR_P"
           ]
@@ -146204,11 +146099,11 @@
         },
         {
           "page": 18,
-          "slot": 57,
+          "slot": 32,
           "pins": [
             "U84.16"
           ],
-          "segments": 2,
+          "segments": 1,
           "ports": [
             "F10_HP_ARM"
           ]
@@ -146270,11 +146165,11 @@
         },
         {
           "page": 18,
-          "slot": 51,
+          "slot": 26,
           "pins": [
             "U84.7"
           ],
-          "segments": 2,
+          "segments": 1,
           "ports": [
             "F10_HP_SEL"
           ]
@@ -146901,11 +146796,11 @@
         },
         {
           "page": 18,
-          "slot": 22,
+          "slot": 12,
           "pins": [
             "J102.23"
           ],
-          "segments": 7,
+          "segments": 3,
           "ports": [
             "F10_TRS_N"
           ]
@@ -146964,11 +146859,11 @@
         },
         {
           "page": 18,
-          "slot": 21,
+          "slot": 14,
           "pins": [
             "J102.22"
           ],
-          "segments": 7,
+          "segments": 3,
           "ports": [
             "F10_TRS_P"
           ]
@@ -147210,11 +147105,11 @@
         },
         {
           "page": 18,
-          "slot": 19,
+          "slot": 35,
           "pins": [
             "J102.20"
           ],
-          "segments": 5,
+          "segments": 1,
           "ports": [
             "F10_XLR_N"
           ]
@@ -147275,11 +147170,11 @@
         },
         {
           "page": 18,
-          "slot": 18,
+          "slot": 59,
           "pins": [
             "J102.19"
           ],
-          "segments": 5,
+          "segments": 1,
           "ports": [
             "F10_XLR_P"
           ]
@@ -147512,11 +147407,11 @@
         },
         {
           "page": 18,
-          "slot": 58,
+          "slot": 33,
           "pins": [
             "U84.17"
           ],
-          "segments": 2,
+          "segments": 1,
           "ports": [
             "F11_HP_ARM"
           ]
@@ -147578,11 +147473,11 @@
         },
         {
           "page": 18,
-          "slot": 52,
+          "slot": 27,
           "pins": [
             "U84.8"
           ],
-          "segments": 2,
+          "segments": 1,
           "ports": [
             "F11_HP_SEL"
           ]
@@ -148209,11 +148104,11 @@
         },
         {
           "page": 18,
-          "slot": 28,
+          "slot": 0,
           "pins": [
             "J102.29"
           ],
-          "segments": 7,
+          "segments": 3,
           "ports": [
             "F11_TRS_N"
           ]
@@ -148272,11 +148167,11 @@
         },
         {
           "page": 18,
-          "slot": 27,
+          "slot": 2,
           "pins": [
             "J102.28"
           ],
-          "segments": 7,
+          "segments": 3,
           "ports": [
             "F11_TRS_P"
           ]
@@ -148518,11 +148413,11 @@
         },
         {
           "page": 18,
-          "slot": 25,
+          "slot": 6,
           "pins": [
             "J102.26"
           ],
-          "segments": 7,
+          "segments": 3,
           "ports": [
             "F11_XLR_N"
           ]
@@ -148583,11 +148478,11 @@
         },
         {
           "page": 18,
-          "slot": 24,
+          "slot": 8,
           "pins": [
             "J102.25"
           ],
-          "segments": 7,
+          "segments": 3,
           "ports": [
             "F11_XLR_P"
           ]
@@ -148820,11 +148715,11 @@
         },
         {
           "page": 18,
-          "slot": 59,
+          "slot": 34,
           "pins": [
             "U84.18"
           ],
-          "segments": 2,
+          "segments": 1,
           "ports": [
             "F12_HP_ARM"
           ]
@@ -148886,11 +148781,11 @@
         },
         {
           "page": 18,
-          "slot": 53,
+          "slot": 28,
           "pins": [
             "U84.9"
           ],
-          "segments": 2,
+          "segments": 1,
           "ports": [
             "F12_HP_SEL"
           ]
@@ -149454,11 +149349,11 @@
         },
         {
           "page": 18,
-          "slot": 34,
+          "slot": 42,
           "pins": [
             "J102.35"
           ],
-          "segments": 7,
+          "segments": 3,
           "ports": [
             "F12_TRS_N"
           ]
@@ -149517,11 +149412,11 @@
         },
         {
           "page": 18,
-          "slot": 33,
+          "slot": 41,
           "pins": [
             "J102.34"
           ],
-          "segments": 7,
+          "segments": 3,
           "ports": [
             "F12_TRS_P"
           ]
@@ -149763,11 +149658,11 @@
         },
         {
           "page": 18,
-          "slot": 31,
+          "slot": 39,
           "pins": [
             "J102.32"
           ],
-          "segments": 7,
+          "segments": 3,
           "ports": [
             "F12_XLR_N"
           ]
@@ -149828,11 +149723,11 @@
         },
         {
           "page": 18,
-          "slot": 30,
+          "slot": 38,
           "pins": [
             "J102.31"
           ],
-          "segments": 7,
+          "segments": 3,
           "ports": [
             "F12_XLR_P"
           ]
@@ -152984,11 +152879,11 @@
         },
         {
           "page": 18,
-          "slot": 37,
+          "slot": 45,
           "pins": [
             "J102.38"
           ],
-          "segments": 7,
+          "segments": 3,
           "ports": [
             "MAIN_R_N"
           ]
@@ -153047,11 +152942,11 @@
         },
         {
           "page": 18,
-          "slot": 36,
+          "slot": 44,
           "pins": [
             "J102.37"
           ],
-          "segments": 7,
+          "segments": 3,
           "ports": [
             "MAIN_R_P"
           ]
@@ -154918,7 +154813,7 @@
         },
         {
           "page": 49,
-          "slot": 21,
+          "slot": 20,
           "pins": [
             "R274.1",
             "U60.13"
@@ -155223,7 +155118,7 @@
       "groups": [
         {
           "page": 49,
-          "slot": 19,
+          "slot": 18,
           "pins": [
             "C387.2",
             "R265.2",
@@ -155245,7 +155140,7 @@
       "groups": [
         {
           "page": 49,
-          "slot": 17,
+          "slot": 16,
           "pins": [
             "R267.1",
             "U60.12"
@@ -165999,11 +165894,11 @@
         },
         {
           "page": 18,
-          "slot": 42,
+          "slot": 15,
           "pins": [
             "U84.22"
           ],
-          "segments": 2,
+          "segments": 1,
           "ports": [
             "PD_SCL"
           ]
@@ -166307,11 +166202,11 @@
         },
         {
           "page": 18,
-          "slot": 43,
+          "slot": 16,
           "pins": [
             "U84.23"
           ],
-          "segments": 2,
+          "segments": 1,
           "ports": [
             "PD_SDA"
           ]
@@ -167293,7 +167188,7 @@
       "net": "/SWCLK",
       "pins": {
         "J202.4": "Pin_4_4",
-        "U2.D13": "PA14(JTCK_D13"
+        "U2.D13": "PA14_D13"
       },
       "groups": [
         {
@@ -167410,7 +167305,7 @@
       "net": "/SWDIO",
       "pins": {
         "J202.2": "Pin_2_2",
-        "U2.E12": "PA13(JTMS_E12"
+        "U2.E12": "PA13_E12"
       },
       "groups": [
         {
@@ -171033,7 +170928,7 @@
         },
         {
           "page": 18,
-          "slot": 40,
+          "slot": 17,
           "pins": [
             "C634.1",
             "U84.24"
@@ -171045,7 +170940,7 @@
         },
         {
           "page": 18,
-          "slot": 45,
+          "slot": 19,
           "pins": [
             "U84.2"
           ],
@@ -172596,7 +172491,7 @@
       "groups": [
         {
           "page": 49,
-          "slot": 18,
+          "slot": 17,
           "pins": [
             "C387.1",
             "C390.1",
@@ -172613,7 +172508,7 @@
         },
         {
           "page": 49,
-          "slot": 25,
+          "slot": 24,
           "pins": [
             "R274.2"
           ],
@@ -172736,13 +172631,13 @@
         "U60.1": "VIN1_1",
         "U60.14": "EN_14",
         "U60.16": "VIN2_16",
-        "U61.1": "IN+_1",
+        "U61.1": "VIN_1",
         "U80.1": "VIN_1"
       },
       "groups": [
         {
           "page": 49,
-          "slot": 3,
+          "slot": 2,
           "pins": [
             "D13.1",
             "D14.1"
@@ -172754,7 +172649,7 @@
         },
         {
           "page": 49,
-          "slot": 15,
+          "slot": 14,
           "pins": [
             "C388.1",
             "C389.1",
@@ -172771,13 +172666,13 @@
         },
         {
           "page": 49,
-          "slot": 28,
+          "slot": 25,
           "pins": [
             "C700.1",
             "C701.1",
             "U61.1"
           ],
-          "segments": 8,
+          "segments": 7,
           "power": [
             "24V_IN"
           ]
@@ -172810,29 +172705,19 @@
       "groups": [
         {
           "page": 49,
-          "slot": 0,
+          "slot": 1,
           "pins": [
+            "D13.2",
             "J109.1"
           ],
-          "segments": 4,
+          "segments": 3,
           "power": [
             "AC_24V"
           ]
         },
         {
           "page": 49,
-          "slot": 2,
-          "pins": [
-            "D13.2"
-          ],
-          "segments": 2,
-          "power": [
-            "AC_24V"
-          ]
-        },
-        {
-          "page": 49,
-          "slot": 7,
+          "slot": 6,
           "pins": [
             "C684.1",
             "U86.2"
@@ -173061,7 +172946,7 @@
         "U412.4": "VM_4",
         "U422.11": "EP_11",
         "U422.4": "VM_4",
-        "U61.5": "OUT-_5"
+        "U61.5": "MINUS_5"
       },
       "groups": [
         {
@@ -174147,7 +174032,7 @@
         },
         {
           "page": 49,
-          "slot": 27,
+          "slot": 28,
           "pins": [
             "U61.5"
           ],
@@ -174339,7 +174224,7 @@
         "U402.2": "VP_2",
         "U412.2": "VP_2",
         "U422.2": "VP_2",
-        "U61.3": "OUT+_3"
+        "U61.3": "PLUS_3"
       },
       "groups": [
         {
@@ -175280,7 +175165,7 @@
         },
         {
           "page": 49,
-          "slot": 26,
+          "slot": 27,
           "pins": [
             "U61.3"
           ],
@@ -175482,77 +175367,77 @@
         },
         {
           "page": 18,
-          "slot": 2,
-          "pins": [
-            "J102.3"
-          ],
-          "segments": 4,
-          "power": [
-            "CHASSIS"
-          ]
-        },
-        {
-          "page": 18,
-          "slot": 8,
-          "pins": [
-            "J102.9"
-          ],
-          "segments": 4,
-          "power": [
-            "CHASSIS"
-          ]
-        },
-        {
-          "page": 18,
-          "slot": 14,
-          "pins": [
-            "J102.15"
-          ],
-          "segments": 4,
-          "power": [
-            "CHASSIS"
-          ]
-        },
-        {
-          "page": 18,
-          "slot": 20,
-          "pins": [
-            "J102.21"
-          ],
-          "segments": 2,
-          "power": [
-            "CHASSIS"
-          ]
-        },
-        {
-          "page": 18,
-          "slot": 26,
+          "slot": 4,
           "pins": [
             "J102.27"
           ],
-          "segments": 4,
+          "segments": 3,
           "power": [
             "CHASSIS"
           ]
         },
         {
           "page": 18,
-          "slot": 32,
+          "slot": 7,
+          "pins": [
+            "J102.15"
+          ],
+          "segments": 3,
+          "power": [
+            "CHASSIS"
+          ]
+        },
+        {
+          "page": 18,
+          "slot": 36,
+          "pins": [
+            "J102.21"
+          ],
+          "segments": 1,
+          "power": [
+            "CHASSIS"
+          ]
+        },
+        {
+          "page": 18,
+          "slot": 40,
           "pins": [
             "J102.33"
           ],
-          "segments": 4,
+          "segments": 3,
           "power": [
             "CHASSIS"
           ]
         },
         {
           "page": 18,
-          "slot": 38,
+          "slot": 46,
           "pins": [
             "J102.39"
           ],
-          "segments": 4,
+          "segments": 3,
+          "power": [
+            "CHASSIS"
+          ]
+        },
+        {
+          "page": 18,
+          "slot": 50,
+          "pins": [
+            "J102.3"
+          ],
+          "segments": 3,
+          "power": [
+            "CHASSIS"
+          ]
+        },
+        {
+          "page": 18,
+          "slot": 56,
+          "pins": [
+            "J102.9"
+          ],
+          "segments": 3,
           "power": [
             "CHASSIS"
           ]
@@ -177217,7 +177102,7 @@
         "U60.19": "PGND_19",
         "U60.20": "PGND_20",
         "U60.6": "AGND_6",
-        "U61.2": "IN-_2",
+        "U61.2": "RTN_2",
         "U61.4": "COM_4",
         "U62.10": "PGND_10",
         "U62.11": "PGND_11",
@@ -180600,84 +180485,40 @@
         },
         {
           "page": 18,
-          "slot": 5,
-          "pins": [
-            "J102.6"
-          ],
-          "segments": 4,
-          "power": [
-            "GND"
-          ]
-        },
-        {
-          "page": 18,
-          "slot": 11,
+          "slot": 1,
           "pins": [
             "J102.12"
           ],
-          "segments": 4,
+          "segments": 3,
           "power": [
             "GND"
           ]
         },
         {
           "page": 18,
-          "slot": 17,
-          "pins": [
-            "J102.18"
-          ],
-          "segments": 4,
-          "power": [
-            "GND"
-          ]
-        },
-        {
-          "page": 18,
-          "slot": 23,
+          "slot": 10,
           "pins": [
             "J102.24"
           ],
-          "segments": 4,
+          "segments": 3,
           "power": [
             "GND"
           ]
         },
         {
           "page": 18,
-          "slot": 29,
+          "slot": 13,
           "pins": [
-            "J102.30"
+            "J102.18"
           ],
-          "segments": 4,
+          "segments": 3,
           "power": [
             "GND"
           ]
         },
         {
           "page": 18,
-          "slot": 35,
-          "pins": [
-            "J102.36"
-          ],
-          "segments": 4,
-          "power": [
-            "GND"
-          ]
-        },
-        {
-          "page": 18,
-          "slot": 39,
-          "pins": [
-            "J102.40"
-          ],
-          "segments": 4,
-          "power": [
-            "GND"
-          ]
-        },
-        {
-          "page": 18,
-          "slot": 41,
+          "slot": 18,
           "pins": [
             "C634.2"
           ],
@@ -180688,7 +180529,18 @@
         },
         {
           "page": 18,
-          "slot": 44,
+          "slot": 20,
+          "pins": [
+            "U84.12"
+          ],
+          "segments": 2,
+          "power": [
+            "GND"
+          ]
+        },
+        {
+          "page": 18,
+          "slot": 21,
           "pins": [
             "U84.21"
           ],
@@ -180699,7 +180551,7 @@
         },
         {
           "page": 18,
-          "slot": 46,
+          "slot": 22,
           "pins": [
             "U84.3"
           ],
@@ -180710,11 +180562,44 @@
         },
         {
           "page": 18,
+          "slot": 37,
+          "pins": [
+            "J102.30"
+          ],
+          "segments": 3,
+          "power": [
+            "GND"
+          ]
+        },
+        {
+          "page": 18,
+          "slot": 43,
+          "pins": [
+            "J102.36"
+          ],
+          "segments": 3,
+          "power": [
+            "GND"
+          ]
+        },
+        {
+          "page": 18,
           "slot": 47,
           "pins": [
-            "U84.12"
+            "J102.40"
           ],
-          "segments": 2,
+          "segments": 3,
+          "power": [
+            "GND"
+          ]
+        },
+        {
+          "page": 18,
+          "slot": 53,
+          "pins": [
+            "J102.6"
+          ],
+          "segments": 3,
           "power": [
             "GND"
           ]
@@ -186319,7 +186204,7 @@
         },
         {
           "page": 49,
-          "slot": 1,
+          "slot": 0,
           "pins": [
             "J109.2"
           ],
@@ -186330,7 +186215,7 @@
         },
         {
           "page": 49,
-          "slot": 5,
+          "slot": 4,
           "pins": [
             "C689.2"
           ],
@@ -186341,7 +186226,7 @@
         },
         {
           "page": 49,
-          "slot": 6,
+          "slot": 5,
           "pins": [
             "C690.2"
           ],
@@ -186352,7 +186237,7 @@
         },
         {
           "page": 49,
-          "slot": 8,
+          "slot": 7,
           "pins": [
             "C684.2"
           ],
@@ -186363,7 +186248,7 @@
         },
         {
           "page": 49,
-          "slot": 10,
+          "slot": 9,
           "pins": [
             "C685.2"
           ],
@@ -186374,7 +186259,7 @@
         },
         {
           "page": 49,
-          "slot": 11,
+          "slot": 10,
           "pins": [
             "C686.2"
           ],
@@ -186385,7 +186270,7 @@
         },
         {
           "page": 49,
-          "slot": 12,
+          "slot": 11,
           "pins": [
             "C687.2"
           ],
@@ -186396,7 +186281,7 @@
         },
         {
           "page": 49,
-          "slot": 13,
+          "slot": 12,
           "pins": [
             "C688.2"
           ],
@@ -186407,7 +186292,7 @@
         },
         {
           "page": 49,
-          "slot": 14,
+          "slot": 13,
           "pins": [
             "U86.3"
           ],
@@ -186418,7 +186303,7 @@
         },
         {
           "page": 49,
-          "slot": 16,
+          "slot": 15,
           "pins": [
             "C388.2",
             "C389.2",
@@ -186432,7 +186317,7 @@
         },
         {
           "page": 49,
-          "slot": 20,
+          "slot": 19,
           "pins": [
             "C390.2",
             "C393.2"
@@ -186444,7 +186329,7 @@
         },
         {
           "page": 49,
-          "slot": 22,
+          "slot": 21,
           "pins": [
             "U60.6",
             "U60.11",
@@ -186460,7 +186345,7 @@
         },
         {
           "page": 49,
-          "slot": 23,
+          "slot": 22,
           "pins": [
             "R267.2"
           ],
@@ -186471,7 +186356,7 @@
         },
         {
           "page": 49,
-          "slot": 24,
+          "slot": 23,
           "pins": [
             "R266.2"
           ],
@@ -186482,7 +186367,7 @@
         },
         {
           "page": 49,
-          "slot": 29,
+          "slot": 26,
           "pins": [
             "C700.2",
             "C701.2"
@@ -186494,7 +186379,7 @@
         },
         {
           "page": 49,
-          "slot": 30,
+          "slot": 29,
           "pins": [
             "U61.2",
             "U61.4"
@@ -187628,7 +187513,7 @@
         },
         {
           "page": 49,
-          "slot": 9,
+          "slot": 8,
           "pins": [
             "C685.1",
             "C686.1",
@@ -187746,7 +187631,7 @@
         },
         {
           "page": 49,
-          "slot": 4,
+          "slot": 3,
           "pins": [
             "C689.1",
             "C690.1",
@@ -196721,7 +196606,7 @@
       "groups": [
         {
           "page": 49,
-          "slot": 34,
+          "slot": 33,
           "pins": [
             "U60.3"
           ],
@@ -196740,7 +196625,7 @@
       "groups": [
         {
           "page": 49,
-          "slot": 37,
+          "slot": 36,
           "pins": [
             "U60.15"
           ],
@@ -196759,7 +196644,7 @@
       "groups": [
         {
           "page": 49,
-          "slot": 35,
+          "slot": 34,
           "pins": [
             "U60.4"
           ],
@@ -196778,7 +196663,7 @@
       "groups": [
         {
           "page": 49,
-          "slot": 33,
+          "slot": 32,
           "pins": [
             "U60.2"
           ],
@@ -196797,9 +196682,28 @@
       "groups": [
         {
           "page": 49,
-          "slot": 36,
+          "slot": 35,
           "pins": [
             "U60.7"
+          ],
+          "segments": 0,
+          "noConnect": true
+        }
+      ],
+      "unlocated": [],
+      "path": "no connect"
+    },
+    {
+      "net": "unconnected-(U61-REM-Pad6)",
+      "pins": {
+        "U61.6": "REM_6"
+      },
+      "groups": [
+        {
+          "page": 49,
+          "slot": 37,
+          "pins": [
+            "U61.6"
           ],
           "segments": 0,
           "noConnect": true
@@ -197386,7 +197290,7 @@
       "groups": [
         {
           "page": 49,
-          "slot": 31,
+          "slot": 30,
           "pins": [
             "U86.1"
           ],
@@ -197405,7 +197309,7 @@
       "groups": [
         {
           "page": 49,
-          "slot": 32,
+          "slot": 31,
           "pins": [
             "U86.5"
           ],
@@ -201053,7 +200957,7 @@
       {
         "sheet": "PortPower_Detail.kicad_sch",
         "reference": "J109",
-        "library": "Studio_Connector:Conn_01x02_56a190da650ebf2a",
+        "library": "Studio_Connector:Conn_01x02_91ec6f0a42a3a6c0",
         "family": "Connector_Generic:Conn_01x02",
         "signature": "5ec0d37b83fd539688f2df92b4567be99f70a90382f82171abbf8577897ac2cd",
         "verified": true,
@@ -201062,41 +200966,41 @@
     ]
   },
   "nativeRuns": {
-    "starts": 3,
+    "starts": 49,
     "jobs": {
-      "netlist": 3,
-      "svg": 3
+      "netlist": 48,
+      "svg": 47
     },
-    "seconds": 38.2689,
+    "seconds": 76.9998,
     "fallbacks": []
   },
   "drawingSHA256": {
-    "BETTY-MAIN.kicad_sch": "7e82eb4ff66219fc126177f63e927d8cab7c064a6bc37ac25b283a0ceba021d5",
+    "BETTY-MAIN.kicad_sch": "f50ae329df7a43196ed4aba9dcade7129ab37b85ac51a2d4ad591f2cb362177a",
     "Map_Clock_Inhibit.kicad_sch": "8d725c5ae16b3ffa22b3b4879e249da611e5cda32ac4703251c7266bee2022d2",
-    "Timing_2.kicad_sch": "0748475bc874dd9397cb8fb895d43ff8925e52d2ecfc0918b8d4674007e51b75",
-    "Inhibit_1.kicad_sch": "9fa8b591ba5a7f596a0d21146768f8b14764c7315b07468d7b23693c4f6e5ed8",
-    "Inhibit_2.kicad_sch": "4a00e79dc3f832a2d82c37a0490c629a1eee1fa67b3fe779ad547c0e66e5caf5",
-    "Bias_Detail.kicad_sch": "b7d10d87f12857f58f9dcf5471a74dbb8286b04062df7f2af4d24a73e4e85ba1",
-    "Timing_1.kicad_sch": "2f4f6fcab77adc1a5a58e65e4318f906fba08e03903fd1d51993987e263f5764",
-    "Map_DC_Rails.kicad_sch": "70672ea6c7a5d48234ffd1947daaf80a99dda33cb32d6f493d0ae97d5de83fe8",
-    "PortPower_Detail.kicad_sch": "a2c86eba50a4ea2ebc240f6b0a6e96f0d1563b5a52dbd502d0783d75d13091ae",
-    "Rails.kicad_sch": "5510fe53643b7b24c4926ca0fbfe626ff76b90f3b63908a82460f95138fa9d56",
-    "Phantom.kicad_sch": "557c185e14d1ac6bb0804d8f7c82b88a1edd2e5f50c6c28d14a7203cf37f160d",
-    "Cooling_Detail.kicad_sch": "5d008c692ccac1e4448c0c1cd66101525a123a6171d70108c80a3b12a907469d",
+    "Timing_2.kicad_sch": "c8896c217cfec8f36cf0bbf4ae366e5f489da2297db52137536da036e8c14726",
+    "Inhibit_1.kicad_sch": "f61752570014cdd2a407e1b73b68a007a659d0c12198215fc5d71db0ef91b0b2",
+    "Inhibit_2.kicad_sch": "612cfa510c47015cf7c0dda28c607516102202a166ae4380f3d31c9605eba010",
+    "Bias_Detail.kicad_sch": "f633d32b7e512a2873bc11f372c89297efb2cacc6698b254103e22d34a834714",
+    "Timing_1.kicad_sch": "edf6e4c7d63ea6c22e4e2db444d216fa8ae298f1063f3426a8aa4f12a9261cf7",
+    "Map_DC_Rails.kicad_sch": "e482e101f3267460b5feb5a0c831b6f121b241721a04ee93add00fa3a354111f",
+    "PortPower_Detail.kicad_sch": "a178c6f44b049179108d02cfcb0a2147be5eb71f19a47abb93e8a4365095599d",
+    "Rails.kicad_sch": "16e50e3cbcff09da07c405f0a74a7a12964535c86aba72a46220b4cfe44056bb",
+    "Phantom.kicad_sch": "82999b565c9c09f708f9e0d3abc457f361910ca0d8b12e26fc69bb8f1f573a23",
+    "Cooling_Detail.kicad_sch": "5f4cad873c55b29a6ba06807bc7414a0b8186330956314a3133ed844d77be7ed",
     "Map_Supervisor.kicad_sch": "c241d2f1aeb2387ce9600c85e1d7856e2b4dcaeb5a5b331c5e2e061a46d6a030",
-    "Updates_Detail.kicad_sch": "2a31a2e0e6e5065f55f6d73a0e434dc4dc7127285e0667d76b366b891ae4cfb4",
-    "Translation_2.kicad_sch": "e87fdc692f899a6de2c70e3c9cca2680bad31a51acb011c1cf56fe990569c83b",
-    "Control_2.kicad_sch": "91dd001d80718f02358936c797bf98c924ba12eb0d66c28db8500f2f5ea3b195",
-    "Control_4.kicad_sch": "3c2be607cb701f83138eae3d62d4f6532c5577fcfaa77e612f42a7de1440fbb7",
-    "Translation_1.kicad_sch": "914a2e86b5a47412fb2e27ba3912f9e6431cfd78c3721b2c0dde47994d5c883b",
-    "Control_3.kicad_sch": "1e69e25f1906988e9161dcb8f883b409dd81eada224d3ca3e0593f2cb37b2d28",
-    "Control_1.kicad_sch": "b469213a5afadc94171db253cb7f5546a34bb6c58bef4cba76dda3acd4e2df0d",
+    "Updates_Detail.kicad_sch": "4b4deec1ced9405bee6524f6649246ae135e7bcdb5e27a833f451647f745ba45",
+    "Translation_2.kicad_sch": "affe6676333c86bfd7d70542c3693f672f5e62de6e245d6467296b0dba9c46e6",
+    "Control_2.kicad_sch": "eed9ecd35b3408527e1f5937270e1d44241aef5c11b2aeb2b6f646f9e2b04a96",
+    "Control_4.kicad_sch": "46fdf77542f6b902b49575f0e3ca43bd3afca1097c72cf251a07136f4ffd7b5e",
+    "Translation_1.kicad_sch": "9fa50901344619df2f9477c8161d0e5fb0b2c9cba58f17c31c37ae023c73918d",
+    "Control_3.kicad_sch": "f981ba77d1a60c32298beb90e2f9ecd6158b5fca6bb0727902bfc16ac9b685c6",
+    "Control_1.kicad_sch": "e67be39089dcf4e3908be903ecc4111a147c03cb7454fa53e9800c897b7e4f4e",
     "Map_Fabric_IO.kicad_sch": "31e5655a8cad5a0da416dce3667c3dc14b6a695a9b864f979a1ed8eb21ebcc62",
-    "Link_A_Detail.kicad_sch": "6d3e57e20ffe0eb3aaf70e94f8513d4d199210b9003e7ffd943e8be6d9b98e61",
-    "Network_Detail.kicad_sch": "82bb0770a646b09f96e700fc7875d183c5f3be1d5816937821441d9b48009a78",
-    "Link_B_Detail.kicad_sch": "42de1bb084293e88c440623b40909268c5d0aaf5884e80d2fc16b5c740360821",
-    "Boot_Detail.kicad_sch": "1235a908207e7972f035991d6266a29ea91826816d3460c8762e6e2e7f2f7e22",
-    "Fabric_Detail.kicad_sch": "3817f2ad6a5cf5a9431d24e83488a1199104f8821c7d1c4ddab5e874bfd60b3d",
+    "Link_A_Detail.kicad_sch": "555597e33ecc6f2936b927772f7a31b983037d9faa378e06733731c7ffa574a1",
+    "Network_Detail.kicad_sch": "fb174a6b6e2f473c51990ea03d372e6fff5742ed92a599ec7c3e1c92f42a46ae",
+    "Link_B_Detail.kicad_sch": "5ea2c217c359984b8addef2870d01c5a7e53e7d43486f1367c5596db70723a31",
+    "Boot_Detail.kicad_sch": "1b86bcf95ba756540e76643d280a7f06d7841b6593a80559799149cf2ffaf1f0",
+    "Fabric_Detail.kicad_sch": "14369b7f15a679d38a2b43c127d6d620ab99b9686823eefc1ce85e92031aa6b7",
     "Map_Audio_L.kicad_sch": "04f561a94b2a520fdf1b59bcd8bb01b3589eedafc55a98858818d9351b357f92",
     "Aux06.kicad_sch": "f7e8d7a6a4631373ad0f473fd3c8f42e64fbb695480ce8cf94b70908ac680d16",
     "Aux05.kicad_sch": "b9339b677930b8de81cb142fd414ddfef95763035019baf45bffe8fdff255dc0",
@@ -201113,8 +201017,8 @@
     "Flex02.kicad_sch": "f1cad771f1b349a4923841f13e171d0624f2502064403af76293dcd58887025a",
     "Flex01.kicad_sch": "210d3a003a73d0abe47d8c690a9562df930d2ff498fd287a0c6a940e087bc2a1",
     "Map_Audio_R.kicad_sch": "73c88cf08d80fc86a60d693acb4a238c5bd5fde3a9e16255d487cec11b4f5bcf",
-    "Headphones_2.kicad_sch": "e6df8691a180e395103c5d782c073bb7d4f649ec99d249276d700789edfd145b",
-    "Headphones_1.kicad_sch": "cdae8fb62a82f06ce01e76e32f087ae00594653d14d53086dbe11d45bd9300ce",
+    "Headphones_2.kicad_sch": "046ab610943f82f8eef23125dda9a8ba4b7b8431af7d31091f4a45c7c7193137",
+    "Headphones_1.kicad_sch": "10dbccc94f21b2e42b30445a37692b9add2db359f5c35d3ac7c1095a78dbca4a",
     "Aux12.kicad_sch": "15a189a909416662ec1a3f9db74bc43920370d0337191afef2ce8f87041325af",
     "Aux11.kicad_sch": "a4439b9dc6e7a8e7a7b9d12f9da738c25397dc7ce89953447b97c631cfb661cb",
     "Aux10.kicad_sch": "e1a1b998115a500e89e4de771cda2e6021cc0e8cd156b9a4a8f9cab169828982",
@@ -201125,7 +201029,7 @@
     "Aux09.kicad_sch": "2490b767b4ddde3e1e716c57bfffd3bc3e17d740b79fcb67befd0e8eee51407d",
     "Aux08.kicad_sch": "66b0a7bfeca7d177636a555265f6410cbe242e9c7dd6033aa62346cc114fc382",
     "Aux07.kicad_sch": "d5046bd0c20883f65c6eb27b9e92d0a1b01444232b18b9415e4956008b030646",
-    "Front_R_Cable.kicad_sch": "1258cc3f9d4957f09095a3688e494b8eea5202ccfb6d009107a1d27aeea5f7e3",
+    "Front_R_Cable.kicad_sch": "8ad8acfd44870f704f09f9e8782bda7e6c5626e8eaf08c476ead8d835dceb1d0",
     "Flex09.kicad_sch": "eadadaf1dc4ac4831298e6b16036e4c7fbd2dd857b4f0d6e06e5ca3bf5c52435",
     "Flex08.kicad_sch": "3ac3a4b7c58f955505dc89956052051e2a688c604084c06a74df8ea0b9d8d820",
     "Flex07.kicad_sch": "04ea69c8548af648798656e9da091af3a024e5efe260e866b26b3f1eaeed4975",

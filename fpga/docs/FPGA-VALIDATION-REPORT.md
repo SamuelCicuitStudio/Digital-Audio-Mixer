@@ -1,5 +1,7 @@
 # FPGA development status and validation
 
+**20 December 2026** · [Live C1 results and open physical checks](LIVE-C1.md) cover the 95-pad local mixer. The material below records the separate AE parallel experiment.
+
 **18 December 2026 · Revision AE** · [Reproduce](../README.md) · [Test plan](FPGA-TEST-PLAN.md)
 
 ## Engineering dashboard

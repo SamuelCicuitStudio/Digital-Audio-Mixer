@@ -284,12 +284,16 @@ void HAL_SAI_MspInit(SAI_HandleTypeDef* saiHandle)
     PD12     ------> SAI2_FS_A
     PD13     ------> SAI2_SCK_A
     */
-    GPIO_InitStruct.Pin = USB_PLAY0_Pin|USB_FS_SAI2_Pin;
+    GPIO_InitStruct.Pin = USB_FS_SAI2_Pin;
     GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
     GPIO_InitStruct.Pull = GPIO_NOPULL;
     GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
     GPIO_InitStruct.Alternate = GPIO_AF10_SAI2;
     HAL_GPIO_Init(GPIOD, &GPIO_InitStruct);
+
+    GPIO_InitStruct.Pin = USB_PLAY0_Pin;
+    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;
+    HAL_GPIO_Init(USB_PLAY0_GPIO_Port, &GPIO_InitStruct);
 
     GPIO_InitStruct.Pin = USB_BCLK_SAI2_Pin;
     GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
@@ -324,7 +328,7 @@ void HAL_SAI_MspInit(SAI_HandleTypeDef* saiHandle)
     GPIO_InitStruct.Pin = USB_PLAY1_Pin;
     GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
     GPIO_InitStruct.Pull = GPIO_NOPULL;
-    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;
     GPIO_InitStruct.Alternate = GPIO_AF10_SAI2;
     HAL_GPIO_Init(USB_PLAY1_GPIO_Port, &GPIO_InitStruct);
 

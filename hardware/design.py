@@ -316,8 +316,14 @@ def carriers():
 
 
 if __name__ == "__main__":
-    import patterns
-    patterns.build()
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--main-only", action="store_true",
+                        help="Refresh MAIN from the existing library, leaving the other projects untouched.")
+    main_only = parser.parse_args().main_only
+    if not main_only:
+        import patterns
+        patterns.build()
     carriers()
     from engine import populate
 
@@ -326,7 +332,7 @@ if __name__ == "__main__":
     import rps
     boards["RPS"] = Board("RPS", "RPS-65-24 / isolated 24 V supply and W09")
     cables.append(rps.populate(boards["RPS"], facts))
-    for b in boards.values():
+    for b in ([main] if main_only else boards.values()):
         b.save()
     # Studio's explicit circuit model supports a power flag after each
     # verified series feed. Keep the physical intent for pin_check as well.
@@ -360,6 +366,8 @@ if __name__ == "__main__":
     import channels
     channels.organize(tree)
     write("MAIN.studio.json", tree)
+    if main_only:
+        raise SystemExit(0)
     write(
         "BETTY.json",
         dict(

@@ -33,7 +33,7 @@ def drawings():
     assert [r["feature"] for r in rows if r["face"] == "rear"] == [
         "WIFI SETUP", "LINK A",
         "LINK B",
-        "AC IO", "IEC IN",
+        "IEC IN",
     ]
     for f in VIEWS.glob("*.svg"):
         tree = ElementTree.parse(f)
@@ -154,6 +154,15 @@ def power_modes(page):
     assert "Use the internal supply" in page.inner_text("#state")
     page.select_option("#pd","60")
     assert "USB power candidate" in page.inner_text("#state")
+    page.fill("#p48count","12")
+    assert "0 AUX outputs" in page.inner_text("#micbudget")
+    assert "USB power candidate" in page.inner_text("#state")
+    page.fill("#load","48")
+    assert "Use the internal supply" in page.inner_text("#state")
+    page.fill("#p48count","13")
+    assert "whole number" in page.inner_text("#micbudget")
+    page.fill("#p48count","0")
+    assert "USB power candidate" in page.inner_text("#state")
     page.fill("#load","55")
     assert "Use the internal supply" in page.inner_text("#state")
     page.fill("#load","35")
@@ -228,10 +237,10 @@ def viewer(page, write):
         assert page.evaluate("hit.some(Boolean)&&parts.filter(p=>p.type==='board'&&shown(p)).length===6")
         if view=="bay":
             assert "RPS-65-24" in page.inner_text("#detail") and "CN2" in page.inner_text("#detail")
-            assert page.evaluate("['IEC-IN','AC-IO','rack dock','supply'].every(k=>parts.some(p=>p.k===k&&hit.includes(p.i)))")
+            assert page.evaluate("['IEC-IN','supply'].every(k=>parts.some(p=>p.k===k&&hit.includes(p.i)))")
         if view=="ac":
-            assert "NAC3PX-TOP" in page.inner_text("#detail")
-            assert page.evaluate("iec.X===55 && iec.Y===20 && parts.some(p=>p.k==='IEC-IN'&&hit.includes(p.i)) && inlet.X===48 && inlet.Y===58 && parts.some(p=>p.k==='AC-IO'&&hit.includes(p.i))")
+            assert "C14" in page.inner_text("#detail")
+            assert page.evaluate("iec.X===48 && iec.Y===40 && parts.some(p=>p.k==='IEC-IN'&&hit.includes(p.i))")
         if write and view in {"angle","front","rear","ac","bay","top","lid"}:
             stem = "fit" if view=="angle" else view
             page.locator("#scene").screenshot(path=str(MECH / f"{stem}-view.png"))

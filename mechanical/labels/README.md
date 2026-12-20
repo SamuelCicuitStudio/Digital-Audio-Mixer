@@ -34,8 +34,7 @@ The [four-page assembly mock-up](../../docs/architecture/visuals/mockup-a4.pdf) 
 | LINK A / LINK B | Chain the previous unit’s B to the next unit’s A. Use front Ethernet for LAN access. |
 | Rear identification | Enter the actual hardware revision and serial number at assembly. Use the serial for the app and service record, independently of the mixer’s position in a chain. |
 | Handbook | The QR opens the [project documentation](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/tree/main/docs). It contains no credentials or device-specific data. |
-| AC IN / AC OUT | Upper TRUE1 TOP pair. The rack outlet may remain live with local power off. |
-| IEC IN / LOCAL I/O | Lower computer-cord inlet and proposed rocker for this mixer in both modes. Use only one source. Keep the mock-up unpowered. |
+| AC POWER / IEC IN | One C14 and local rocker. Each rack mixer needs its own AC cord. The rocker controls AC only. |
 
 ## Before a production label
 

@@ -1427,8 +1427,8 @@ D12,1,/Map_Audio_R/Aux12/F12_COIL,connected,K_1,passive,A,/Map_Audio_R/Aux12/,30
 D12,2,GND,connected,A_2,passive,A,/Map_Audio_R/Aux12/,30,Aux12.kicad_sch,Diode_SMD:D_SOD-323,1N4148WS,True,True,False
 D13,1,24V_IN,connected,K_1,power_out,A,/Map_DC_Rails/PortPower_Detail/,49,PortPower_Detail.kicad_sch,Diode_SMD:D_SMC,B560C-13-F,True,True,False
 D13,2,AC_24V,connected,A_2,passive,A,/Map_DC_Rails/PortPower_Detail/,49,PortPower_Detail.kicad_sch,Diode_SMD:D_SMC,B560C-13-F,True,True,False
-D14,1,24V_IN,connected,K_1,passive,A,/Map_DC_Rails/PortPower_Detail/,49,PortPower_Detail.kicad_sch,Diode_SMD:D_SMC,B560C-13-F,True,True,False
-D14,2,PD_SINK,connected,A_2,passive,A,/Map_DC_Rails/PortPower_Detail/,49,PortPower_Detail.kicad_sch,Diode_SMD:D_SMC,B560C-13-F,True,True,False
+D14,1,24V_IN,connected,K_1,passive,A,/Map_DC_Rails/PortPower_Detail/,49,PortPower_Detail.kicad_sch,Diode_SMD:D_SMC,B560C-13-F,True,True,True
+D14,2,PD_SINK,connected,A_2,passive,A,/Map_DC_Rails/PortPower_Detail/,49,PortPower_Detail.kicad_sch,Diode_SMD:D_SMC,B560C-13-F,True,True,True
 F1,1,5V,connected,IN_1,passive,A,/Map_DC_Rails/Cooling_Detail/,52,Cooling_Detail.kicad_sch,Fuse:Fuse_1206_3216Metric,1206L020YR,True,True,False
 F1,2,/Map_DC_Rails/Cooling_Detail/FAN_5V,connected,OUT_2,passive,A,/Map_DC_Rails/Cooling_Detail/,52,Cooling_Detail.kicad_sch,Fuse:Fuse_1206_3216Metric,1206L020YR,True,True,False
 J101,1,GND,connected,Pin_1_1,passive,A,/Map_Audio_L/Front_L_Cable/,3,Front_L_Cable.kicad_sch,Connector_FFC-FPC:Hirose_FH12-40S-0.5SH_1x40-1MP_P0.50mm_Horizontal,FH12-40S-0.5SH(55),True,True,False
@@ -2184,8 +2184,8 @@ R231,1,/Map_Fabric_IO/CFG_DQ2,connected,,passive,A,/Map_Fabric_IO/Boot_Detail/,4
 R231,2,1V8,connected,,passive,A,/Map_Fabric_IO/Boot_Detail/,47,Boot_Detail.kicad_sch,Resistor_SMD:R_0603_1608Metric,4K7,True,True,False
 R232,1,/Map_Fabric_IO/CFG_DQ3,connected,,passive,A,/Map_Fabric_IO/Boot_Detail/,47,Boot_Detail.kicad_sch,Resistor_SMD:R_0603_1608Metric,4K7,True,True,False
 R232,2,1V8,connected,,passive,A,/Map_Fabric_IO/Boot_Detail/,47,Boot_Detail.kicad_sch,Resistor_SMD:R_0603_1608Metric,4K7,True,True,False
-R233,1,/Map_Fabric_IO/PUDC_B,connected,,passive,A,/Map_Fabric_IO/Boot_Detail/,47,Boot_Detail.kicad_sch,Resistor_SMD:R_0603_1608Metric,4K7,True,True,False
-R233,2,1V8,connected,,passive,A,/Map_Fabric_IO/Boot_Detail/,47,Boot_Detail.kicad_sch,Resistor_SMD:R_0603_1608Metric,4K7,True,True,False
+R233,1,/Map_Fabric_IO/PUDC_B,connected,,passive,A,/Map_Fabric_IO/Boot_Detail/,47,Boot_Detail.kicad_sch,Resistor_SMD:R_0603_1608Metric,1K,True,True,False
+R233,2,1V8,connected,,passive,A,/Map_Fabric_IO/Boot_Detail/,47,Boot_Detail.kicad_sch,Resistor_SMD:R_0603_1608Metric,1K,True,True,False
 R234,1,/Map_Fabric_IO/CFG_INIT_B,connected,,passive,A,/Map_Fabric_IO/Boot_Detail/,47,Boot_Detail.kicad_sch,Resistor_SMD:R_0603_1608Metric,4K7,True,True,False
 R234,2,1V8,connected,,passive,A,/Map_Fabric_IO/Boot_Detail/,47,Boot_Detail.kicad_sch,Resistor_SMD:R_0603_1608Metric,4K7,True,True,False
 R235,1,/Map_Fabric_IO/CFG_PROGRAM_B,connected,,passive,A,/Map_Fabric_IO/Boot_Detail/,47,Boot_Detail.kicad_sch,Resistor_SMD:R_0603_1608Metric,4K7,True,True,False
@@ -3415,7 +3415,7 @@ U2,D9,3V3,connected,VDD50USB_D9,power_in,G,/Map_Supervisor/Control_1/,35,Control
 U2,D10,unconnected-(U2N-PM0-PadD10),NC,PM0_D10,bidirectional+no_connect,N,/Map_Supervisor/Control_1/,35,Control_1.kicad_sch,Package_BGA:ST_TFBGA-225_13x13mm_Layout15x15_P0.8mm,STM32H7S3L8H6,True,True,False
 U2,D11,unconnected-(U2N-PE15-PadD11),NC,PE15_D11,bidirectional+no_connect,N,/Map_Supervisor/Control_1/,35,Control_1.kicad_sch,Package_BGA:ST_TFBGA-225_13x13mm_Layout15x15_P0.8mm,STM32H7S3L8H6,True,True,False
 U2,D12,/Map_Supervisor/SD_CK,connected,PC12_D12,bidirectional,E,/Map_Supervisor/Control_1/,35,Control_1.kicad_sch,Package_BGA:ST_TFBGA-225_13x13mm_Layout15x15_P0.8mm,STM32H7S3L8H6,True,True,False
-U2,D13,/SWCLK,connected,PA14(JTCK_D13,bidirectional,F,/Map_Supervisor/Control_1/,35,Control_1.kicad_sch,Package_BGA:ST_TFBGA-225_13x13mm_Layout15x15_P0.8mm,STM32H7S3L8H6,True,True,False
+U2,D13,/SWCLK,connected,PA14_D13,bidirectional,F,/Map_Supervisor/Control_1/,35,Control_1.kicad_sch,Package_BGA:ST_TFBGA-225_13x13mm_Layout15x15_P0.8mm,STM32H7S3L8H6,True,True,False
 U2,D14,unconnected-(U2N-PA9-PadD14),NC,PA9_D14,bidirectional+no_connect,N,/Map_Supervisor/Control_1/,35,Control_1.kicad_sch,Package_BGA:ST_TFBGA-225_13x13mm_Layout15x15_P0.8mm,STM32H7S3L8H6,True,True,False
 U2,D15,/Map_Supervisor/SD_D0,connected,PC8_D15,bidirectional,E,/Map_Supervisor/Control_1/,35,Control_1.kicad_sch,Package_BGA:ST_TFBGA-225_13x13mm_Layout15x15_P0.8mm,STM32H7S3L8H6,True,True,False
 U2,E1,/Map_Supervisor/MCU_USB_REC0,connected,PE6_E1,bidirectional,C,/Map_Supervisor/Control_1/,35,Control_1.kicad_sch,Package_BGA:ST_TFBGA-225_13x13mm_Layout15x15_P0.8mm,STM32H7S3L8H6,True,True,False
@@ -3429,7 +3429,7 @@ U2,E8,GND,connected,VSSUSB_E8,power_in,J,/Map_Supervisor/Control_1/,35,Control_1
 U2,E9,GND,connected,VSS_E9,passive,J,/Map_Supervisor/Control_1/,35,Control_1.kicad_sch,Package_BGA:ST_TFBGA-225_13x13mm_Layout15x15_P0.8mm,STM32H7S3L8H6,True,True,False
 U2,E10,/Map_Supervisor/LOAD_TMS,connected,PG1_E10,bidirectional,L,/Map_Supervisor/Control_1/,35,Control_1.kicad_sch,Package_BGA:ST_TFBGA-225_13x13mm_Layout15x15_P0.8mm,STM32H7S3L8H6,True,True,False
 U2,E11,/Map_Supervisor/MCU_CODEC_SCK,connected,PE12_E11,bidirectional,B,/Map_Supervisor/Control_1/,35,Control_1.kicad_sch,Package_BGA:ST_TFBGA-225_13x13mm_Layout15x15_P0.8mm,STM32H7S3L8H6,True,True,False
-U2,E12,/SWDIO,connected,PA13(JTMS_E12,bidirectional,F,/Map_Supervisor/Control_1/,35,Control_1.kicad_sch,Package_BGA:ST_TFBGA-225_13x13mm_Layout15x15_P0.8mm,STM32H7S3L8H6,True,True,False
+U2,E12,/SWDIO,connected,PA13_E12,bidirectional,F,/Map_Supervisor/Control_1/,35,Control_1.kicad_sch,Package_BGA:ST_TFBGA-225_13x13mm_Layout15x15_P0.8mm,STM32H7S3L8H6,True,True,False
 U2,E13,unconnected-(U2N-PA10-PadE13),NC,PA10_E13,bidirectional+no_connect,N,/Map_Supervisor/Control_1/,35,Control_1.kicad_sch,Package_BGA:ST_TFBGA-225_13x13mm_Layout15x15_P0.8mm,STM32H7S3L8H6,True,True,False
 U2,E14,/Map_Supervisor/SD_D1,connected,PC9_E14,bidirectional,E,/Map_Supervisor/Control_1/,35,Control_1.kicad_sch,Package_BGA:ST_TFBGA-225_13x13mm_Layout15x15_P0.8mm,STM32H7S3L8H6,True,True,False
 U2,E15,unconnected-(U2N-PC6-PadE15),NC,PC6_E15,bidirectional+no_connect,N,/Map_Supervisor/Control_1/,35,Control_1.kicad_sch,Package_BGA:ST_TFBGA-225_13x13mm_Layout15x15_P0.8mm,STM32H7S3L8H6,True,True,False
@@ -4276,11 +4276,12 @@ U60,17,GND,connected,PGND_17,passive,A,/Map_DC_Rails/PortPower_Detail/,49,PortPo
 U60,18,GND,connected,PGND_18,passive,A,/Map_DC_Rails/PortPower_Detail/,49,PortPower_Detail.kicad_sch,,TPSM63606RDLR,True,True,False
 U60,19,GND,connected,PGND_19,passive,A,/Map_DC_Rails/PortPower_Detail/,49,PortPower_Detail.kicad_sch,,TPSM63606RDLR,True,True,False
 U60,20,GND,connected,PGND_20,passive,A,/Map_DC_Rails/PortPower_Detail/,49,PortPower_Detail.kicad_sch,,TPSM63606RDLR,True,True,False
-U61,1,24V_IN,connected,IN+_1,passive,A,/Map_DC_Rails/PortPower_Detail/,49,PortPower_Detail.kicad_sch,,TEN 15-2421,True,True,False
-U61,2,GND,connected,IN-_2,passive,A,/Map_DC_Rails/PortPower_Detail/,49,PortPower_Detail.kicad_sch,,TEN 15-2421,True,True,False
-U61,3,AVP5,connected,OUT+_3,power_out,A,/Map_DC_Rails/PortPower_Detail/,49,PortPower_Detail.kicad_sch,,TEN 15-2421,True,True,False
-U61,4,GND,connected,COM_4,passive,A,/Map_DC_Rails/PortPower_Detail/,49,PortPower_Detail.kicad_sch,,TEN 15-2421,True,True,False
-U61,5,AVN5,connected,OUT-_5,power_out,A,/Map_DC_Rails/PortPower_Detail/,49,PortPower_Detail.kicad_sch,,TEN 15-2421,True,True,False
+U61,1,24V_IN,connected,VIN_1,passive,A,/Map_DC_Rails/PortPower_Detail/,49,PortPower_Detail.kicad_sch,BETTY:THN15WI,THN 15-2421WI,True,True,False
+U61,2,GND,connected,RTN_2,passive,A,/Map_DC_Rails/PortPower_Detail/,49,PortPower_Detail.kicad_sch,BETTY:THN15WI,THN 15-2421WI,True,True,False
+U61,3,AVP5,connected,PLUS_3,power_out,A,/Map_DC_Rails/PortPower_Detail/,49,PortPower_Detail.kicad_sch,BETTY:THN15WI,THN 15-2421WI,True,True,False
+U61,4,GND,connected,COM_4,passive,A,/Map_DC_Rails/PortPower_Detail/,49,PortPower_Detail.kicad_sch,BETTY:THN15WI,THN 15-2421WI,True,True,False
+U61,5,AVN5,connected,MINUS_5,power_out,A,/Map_DC_Rails/PortPower_Detail/,49,PortPower_Detail.kicad_sch,BETTY:THN15WI,THN 15-2421WI,True,True,False
+U61,6,unconnected-(U61-REM-Pad6),NC,REM_6,passive+no_connect,A,/Map_DC_Rails/PortPower_Detail/,49,PortPower_Detail.kicad_sch,BETTY:THN15WI,THN 15-2421WI,True,True,False
 U62,1,/Map_DC_Rails/PG_5V,connected,EN_1,passive,A,/Map_DC_Rails/Rails/,50,Rails.kicad_sch,,TPSM82866AA0HRDMR,True,True,False
 U62,2,/OK_1V0,connected,PG_2,passive,A,/Map_DC_Rails/Rails/,50,Rails.kicad_sch,,TPSM82866AA0HRDMR,True,True,False
 U62,3,/Map_DC_Rails/Rails/SET_1V0,connected,VSET_3,passive,A,/Map_DC_Rails/Rails/,50,Rails.kicad_sch,,TPSM82866AA0HRDMR,True,True,False
@@ -4613,11 +4614,11 @@ U85,5,/Map_Supervisor/Control_2/PD_BOOT_SDA,connected,SDA_5,passive,A,/Map_Super
 U85,6,/Map_Supervisor/Control_2/PD_BOOT_SCL,connected,SCL_6,passive,A,/Map_Supervisor/Control_2/,36,Control_2.kicad_sch,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,24LC512-I/SN,True,True,False
 U85,7,PD_LDO33,connected,WP_7,passive,A,/Map_Supervisor/Control_2/,36,Control_2.kicad_sch,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,24LC512-I/SN,True,True,False
 U85,8,PD_LDO33,connected,VCC_8,passive,A,/Map_Supervisor/Control_2/,36,Control_2.kicad_sch,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,24LC512-I/SN,True,True,False
-U86,1,unconnected-(U86-ON-Pad1),NC,ON_1,passive+no_connect,A,/Map_DC_Rails/PortPower_Detail/,49,PortPower_Detail.kicad_sch,,TSR 3-24150,True,True,False
-U86,2,AC_24V,connected,VIN_2,passive,A,/Map_DC_Rails/PortPower_Detail/,49,PortPower_Detail.kicad_sch,,TSR 3-24150,True,True,False
-U86,3,GND,connected,GND_3,passive,A,/Map_DC_Rails/PortPower_Detail/,49,PortPower_Detail.kicad_sch,,TSR 3-24150,True,True,False
-U86,4,PD_5V,connected,VOUT_4,power_out,A,/Map_DC_Rails/PortPower_Detail/,49,PortPower_Detail.kicad_sch,,TSR 3-24150,True,True,False
-U86,5,unconnected-(U86-TRIM-Pad5),NC,TRIM_5,passive+no_connect,A,/Map_DC_Rails/PortPower_Detail/,49,PortPower_Detail.kicad_sch,,TSR 3-24150,True,True,False
+U86,1,unconnected-(U86-ON-Pad1),NC,ON_1,passive+no_connect,A,/Map_DC_Rails/PortPower_Detail/,49,PortPower_Detail.kicad_sch,,TSR 3-24150,True,True,True
+U86,2,AC_24V,connected,VIN_2,passive,A,/Map_DC_Rails/PortPower_Detail/,49,PortPower_Detail.kicad_sch,,TSR 3-24150,True,True,True
+U86,3,GND,connected,GND_3,passive,A,/Map_DC_Rails/PortPower_Detail/,49,PortPower_Detail.kicad_sch,,TSR 3-24150,True,True,True
+U86,4,PD_5V,connected,VOUT_4,power_out,A,/Map_DC_Rails/PortPower_Detail/,49,PortPower_Detail.kicad_sch,,TSR 3-24150,True,True,True
+U86,5,unconnected-(U86-TRIM-Pad5),NC,TRIM_5,passive+no_connect,A,/Map_DC_Rails/PortPower_Detail/,49,PortPower_Detail.kicad_sch,,TSR 3-24150,True,True,True
 U87,1,PH_REG,connected,IN_1,passive,A,/Map_DC_Rails/Phantom/,51,Phantom.kicad_sch,Package_SO:HTSSOP-16-1EP_4.4x5mm_P0.65mm_EP3.4x5mm,TPS26601PWPR,True,True,False
 U87,2,PH_REG,connected,IN_2,passive,A,/Map_DC_Rails/Phantom/,51,Phantom.kicad_sch,Package_SO:HTSSOP-16-1EP_4.4x5mm_P0.65mm_EP3.4x5mm,TPS26601PWPR,True,True,False
 U87,3,PH_RTN,connected,UVLO_3,passive,A,/Map_DC_Rails/Phantom/,51,Phantom.kicad_sch,Package_SO:HTSSOP-16-1EP_4.4x5mm_P0.65mm_EP3.4x5mm,TPS26601PWPR,True,True,False

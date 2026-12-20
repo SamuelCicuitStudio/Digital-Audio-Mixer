@@ -100,13 +100,33 @@ module aux_listen #(parameter LEASE=128, GAP=4095) (
             end
         end
         wire signed [23:0] sample=pcm[24*i+:24];
+`ifdef BETTY_LIVE
+        // This profile publishes at the next tick, hundreds of clocks after
+        // the output lanes finish. Only PCM math may be pipelined.
+        reg signed [23:0] source;
+        reg signed [41:0] product;
+        always @(posedge clk) begin
+            source<=sample;
+            product<=source*$signed({1'b0,gain});
+        end
+`else
         wire signed [41:0] product=sample*$signed({1'b0,gain});
+`endif
         // Round the magnitude symmetrically. A fixed digital peak stop
         // bounds the study signal only. It is not an acoustic safety limit.
         wire [41:0] mag=product[41] ? -product : product;
         wire [41:0] rounded=(mag+42'd32768)>>16;
         wire [23:0] bounded=rounded>42'd4194304 ? 24'd4194304 : rounded[23:0];
+`ifdef BETTY_LIVE
+        reg [23:0] level,bound;
+        reg negative;
+        always @(posedge clk) begin
+            bound<=bounded; negative<=product[41];
+            level<=negative ? -bound : bound;
+        end
+`else
         wire [23:0] level=product[41] ? -bounded : bounded;
+`endif
         assign playback[24*i+:24]=(quiet || silence || inputs[i] || stop || rst) ? 0 :
             !phones ? sample : (lost || block) ? 0 : level;
         assign reports[32*i+:32]={11'd0,pending,valid[i],quiet,phones,gain};

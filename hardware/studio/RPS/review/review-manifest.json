@@ -184,15 +184,15 @@
       "notes": [
         {
           "kind": "design",
-          "text": "J1  /  Entry interlock and PE outside scope.  /  see RPS-65 p4 / C1 W09 study",
+          "text": "J1  /  IEC C14 + rocker / KEB2 4302.2002  /  see C1 / entry study",
           "references": [
             "J1"
           ],
           "evidence": {
             "kind": "design",
             "ref": "J1",
-            "text": "Entry interlock and PE outside scope.",
-            "source": "RPS-65 p4 / C1 W09 study",
+            "text": "IEC C14 + rocker / KEB2 4302.2002",
+            "source": "C1 / entry study",
             "missing": [],
             "status": "specified"
           },
@@ -200,15 +200,15 @@
         },
         {
           "kind": "design",
-          "text": "J1  /  Selected feed only. CN1.2 absent.  /  see RPS-65 p4 / C1 W09 study",
+          "text": "J1  /  One AC cord. CN1.2 absent.  /  see C1 / entry study",
           "references": [
             "J1"
           ],
           "evidence": {
             "kind": "design",
             "ref": "J1",
-            "text": "Selected feed only. CN1.2 absent.",
-            "source": "RPS-65 p4 / C1 W09 study",
+            "text": "One AC cord. CN1.2 absent.",
+            "source": "C1 / entry study",
             "missing": [],
             "status": "specified"
           },
@@ -217,9 +217,9 @@
       ],
       "rect": [
         59.69,
-        55.88,
+        53.34,
         49.53,
-        64.77
+        74.93
       ],
       "pageSize": [
         297,
@@ -271,14 +271,14 @@
         },
         {
           "kind": "design",
-          "text": "A1  /  Do not energize. Verify protection.  /  see RPS-65 p4 / C1 W09 study",
+          "text": "A1  /  Do not energize. Verify PE and protection.  /  see RPS-65 p4 / C1 W09 study",
           "references": [
             "A1"
           ],
           "evidence": {
             "kind": "design",
             "ref": "A1",
-            "text": "Do not energize. Verify protection.",
+            "text": "Do not energize. Verify PE and protection.",
             "source": "RPS-65 p4 / C1 W09 study",
             "missing": [],
             "status": "specified"
@@ -288,9 +288,9 @@
       ],
       "rect": [
         116.84,
-        55.88,
+        53.34,
         71.12,
-        77.47
+        82.55
       ],
       "pageSize": [
         297,
@@ -357,7 +357,7 @@
       ],
       "rect": [
         195.58,
-        55.88,
+        53.34,
         40.64,
         72.39
       ],
@@ -432,11 +432,11 @@
   "sourcePDF": "../handoff/BETTY-RPS.pdf",
   "fingerprints": {
     "native": {
-      "BETTY-RPS.kicad_sch": "88db0a9a859c9c0f4417311521ef5c72b34e2ea2ce846538215d67c4d141e68f",
+      "BETTY-RPS.kicad_sch": "983fb9f3e06ca461a31485bf3822c21009f298895ef1242fa3aee14d5f5db276",
       "BETTY-RPS.kicad_pro": "d41a8c3ef2aec545167a46f1601cf7bc867f0f661d6d9224138d077c991d7eb4"
     },
-    "pdf": "cae807222666c85eafaf54979edd01517be574fe7ede7e19af8d007fee808019",
-    "netlist": "61b535bdaff2aa4a76b0ecb5a57825ff35a44b151ec328443d197316fd9967d8"
+    "pdf": "18d29a61e30e6574798d4941384ee50c2f79328ce4418940d1935050a494df95",
+    "netlist": "835cf700e1d4d095f6e62c85be6429c28766179e25496bb76768b345e60185ee"
   },
   "sourceSheets": 1,
   "sheets": [
@@ -480,7 +480,7 @@
       "sourceSheet": "BETTY-RPS",
       "sourcePage": 1,
       "geometryChecks": {
-        "protectedObjects": 26,
+        "protectedObjects": 30,
         "visibleSymbols": 1,
         "clippedObjects": 0,
         "sourceEdgeObjects": 0,
@@ -505,7 +505,7 @@
         "ENTRY_L",
         "ENTRY_N"
       ],
-      "labelSizePt": 11.94,
+      "labelSizePt": 10.36,
       "continuedWires": 2,
       "coverage": "complete",
       "warnings": [],
@@ -544,22 +544,22 @@
       ],
       "sourceRectPt": [
         166.93352,
-        156.13764,
+        148.93739,
         311.87003,
-        344.27953
+        365.88027
       ],
       "drawingRectPt": [
-        319.64848,
+        351.55716,
         93.0,
-        800.35152,
+        768.44284,
         717.0
       ],
       "pinMapPrinted": true,
       "sourceRect": {
         "x": 58.89,
-        "y": 55.08,
+        "y": 52.54,
         "width": 51.13,
-        "height": 66.37,
+        "height": 76.53,
         "units": "mm"
       },
       "unverifiedFootprints": [],
@@ -579,7 +579,7 @@
       "sourceSheet": "BETTY-RPS",
       "sourcePage": 1,
       "geometryChecks": {
-        "protectedObjects": 32,
+        "protectedObjects": 34,
         "visibleSymbols": 1,
         "clippedObjects": 0,
         "sourceEdgeObjects": 0,
@@ -609,7 +609,7 @@
         "ENTRY_N",
         "GND"
       ],
-      "labelSizePt": 9.94,
+      "labelSizePt": 9.34,
       "continuedWires": 2,
       "coverage": "complete",
       "warnings": [],
@@ -684,22 +684,22 @@
       ],
       "sourceRectPt": [
         327.97683,
-        155.17973,
+        147.97948,
         536.02957,
-        381.23868
+        388.43893
       ],
       "drawingRectPt": [
-        272.85166,
+        290.04823,
         93.0,
-        847.14834,
+        829.95177,
         717.0
       ],
       "pinMapPrinted": true,
       "sourceRect": {
         "x": 115.70208,
-        "y": 54.74208,
+        "y": 52.20208,
         "width": 73.39584,
-        "height": 79.74584,
+        "height": 84.82584,
         "units": "mm"
       },
       "unverifiedFootprints": [],
@@ -794,9 +794,9 @@
       ],
       "sourceRectPt": [
         552.13637,
-        156.13764,
+        148.93739,
         671.87269,
-        365.88027
+        358.68003
       ],
       "drawingRectPt": [
         381.88775,
@@ -807,7 +807,7 @@
       "pinMapPrinted": true,
       "sourceRect": {
         "x": 194.78,
-        "y": 55.08,
+        "y": 52.54,
         "width": 42.24,
         "height": 73.99,
         "units": "mm"

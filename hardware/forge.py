@@ -3,6 +3,7 @@
 import shutil
 import os
 import hashlib
+import json
 from pathlib import Path
 
 from sexpdata import Symbol
@@ -19,6 +20,54 @@ HANDOFF = author.create_handoff
 EXPOSED = connections.exposed
 SIDE = headers._side
 HEADER_BEGIN = headers.begin
+WRITE = project.k.write
+GALLERY = project.gallery
+
+
+def defer_main_plots(html):
+    # The 58 SVG files total 97 MB. Keep the physical aspect ratio even
+    # before the browser loads a sheet, so off-screen pin jumps stay precise.
+    return html.replace('<img src="svg/BETTY-MAIN',
+                        '<img loading="lazy" decoding="async" style="aspect-ratio:var(--paper-ratio)" src="svg/BETTY-MAIN'
+                        ).replace('naturalWidth||1;', 'naturalWidth||1/parseFloat(getComputedStyle(canvas).getPropertyValue("--paper-ratio"))||1;')
+
+
+def gallery(result, overlays=None):
+    html = GALLERY(result, overlays)
+    if result.get("root") == "BETTY-MAIN.kicad_sch":
+        return defer_main_plots(html)
+    return html
+
+
+def layout_sheet(path, doc):
+    """Apply the reviewed W02 drawing before Studio checks and exports this sheet."""
+    if path.name == "Front_R_Cable.kicad_sch":
+        k = project.k
+        layout = json.loads((BASE/"source/W02-layout.json").read_text(encoding="utf8"))
+
+        def xy(x, y):
+            return [round(n * layout["grid_mm"], 4) for n in (x, y)]
+
+        # Capture geometry only. Symbols, terminal assignments, electrical
+        # identities and the hierarchy always come from the Studio design.
+        ports = {name: xy(x, y) for name, x, y in layout["ports"]}
+        labels = k.children(doc, "hierarchical_label")
+        if sorted(n[1] for n in labels) != sorted(ports):
+            raise ValueError("Review W02 layout against the new cable pinout")
+        for label in labels:
+            k.get(label, "at")[1:3] = ports[label[1]]
+        rail, = [n for n in k.children(doc, "symbol")
+                 if k.props(n).get("Value") == "3V3" and k.get(n, "at")[1:3] == xy(201, 78)]
+        dst = xy(*layout["rail_3V3"])
+        for obj in k.children(rail, "property") + [rail]:
+            at = k.get(obj, "at")
+            if at:
+                at[1:3] = [round(z + d - s, 4) for z, d, s in zip(at[1:3], dst, xy(201, 78))]
+        doc[:] = [n for n in doc if k.tag(n) != "wire"]
+        for i, (x, y, u, v) in enumerate(layout["wires"]):
+            doc.append(k.wire(xy(x,y), xy(u,v), f"W02-{i}"))
+        k.split_taps(doc)
+    return WRITE(path, doc)
 
 
 def header_begin(model, work):
@@ -176,6 +225,8 @@ def install():
         return native_reflow(block, width)
 
     sections.reflow = keep_design_notes
+    project.k.write = layout_sheet
+    project.gallery = gallery
     author.DEFAULT_CACHE = BASE.parent/"fpga/build/c2/cache2"
     import analog_view
     import local_power

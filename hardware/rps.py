@@ -26,14 +26,14 @@ def populate(board, facts):
                 [None, "AC_24V", "GND", None],
                 facts("JST", "VHR-4N", vh, Assembly="Harness study / hold"))
     for ref, line in [
-        ("J1", "Selected feed only. CN1.2 absent."),
-        ("J1", "Entry interlock and PE outside scope."),
+        ("J1", "IEC C14 + rocker / KEB2 4302.2002"),
+        ("J1", "One AC cord. CN1.2 absent."),
         ("A1", "24 V DC / 2.71 A / 65 W nominal."),
-        ("A1", "Do not energize. Verify protection."),
+        ("A1", "Do not energize. Verify PE and protection."),
         ("J2", "To MAIN J109. Leave 1 and 4 empty."),
         ("J2", "Verify crimp rating and polarity."),
     ]:
-        board.note(ref, line, "RPS-65 p4 / C1 W09 study", "design")
+        board.note(ref, line, "C1 / entry study" if ref == "J1" else "RPS-65 p4 / C1 W09 study", "design")
     return dict(id="W09", **{"from": "RPS.J2", "to": "MAIN.J109"},
                 pins=[[2, 1, "AC_24V"], [3, 2, "GND"]])
 

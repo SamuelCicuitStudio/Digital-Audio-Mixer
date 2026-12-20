@@ -2,6 +2,17 @@
 
 This is the current product scope for one mixer and a linked rack. Use it with the [requirements](REQUIREMENTS.md), [test plan](validation/TEST-PLAN.md) and [implementation notes](../firmware/README.md). A feature in this list is a design commitment. The prototype has no hardware qualification. Keep it unpowered.
 
+## What the team can review now
+
+| Work area | Design scope | What can be checked today |
+| --- | --- | --- |
+| Mixer and monitoring | Twelve reversible FLEX sockets, fixed Main L/R, stereo PHONES and independent mono AUX headphone mixes. | [Try the controls](../control-ui/index.html) and [compare signal processing with the FPGA](../control-ui/FEATURES.md). The preview uses simulated audio and meters. |
+| Control and service | Local browser, installed clients, wired fallback, protected hotspot, recovery button and three update paths. | [Firmware](../firmware/README.md) covers the controller and radio. An image build alone cannot establish working USB, wireless control or update delivery. |
+| Audio transport | Local USB, wired network audio and dedicated rack LINK A/B. No audio over Wi-Fi. | [FPGA development](../fpga/README.md) includes digital tests. Timing closure, signal integrity, interoperability and real-time audio remain separate checks. |
+| Expansion and startup | Reserve 8 MiB volatile FPGA RAM for future processing. Maintain separate nonvolatile program storage and a recovery path. | [Update design](architecture/OFFLINE-UPDATES.md) defines installation and recovery requirements. External RAM requires controller and board qualification. |
+| Chassis and cooling | Six custom boards, bought-in 24 V supply, fan speed feedback, inlet temperature and conservative power limits. | [Inside the bay](../mechanical/board-fit.html#bay) shows mechanical allowances. The [schematic gallery](../hardware/studio/index.html) and [review list](../hardware/REVIEW.md) identify work before layout release. |
+| Rear AC power | One IEC C14 inlet with a two-pole rocker per mixer. Each linked unit uses a separate C13 cord. | [Inspect the single inlet](../mechanical/board-fit.html#ac). The MCU observes downstream DC. The rocker controls local AC only. |
+
 ## Mix from a tablet
 
 Take an **iPad or Android tablet** into the room. Join BETTY’s protected hotspot, even at a venue with no router or Internet. Open the local console in a browser, or launch the installed BETTY app and tap **Find BETTY**. Choose the mixer by name and unit ID, connect and sign in. On a shared network the same app can find the stage rack and monitor desk separately.
@@ -25,19 +36,33 @@ The planned apps for **Android phones and tablets, iPhone, iPad, Windows and mac
 | Lost access | Release the recessed rear WIFI SETUP button after five seconds to restore the protected hotspot. At fifteen seconds restore network defaults only. | SW1 is on MAIN. Debounce and release timing tested. Applying the request on the radio remains open. |
 | Local control | Choose [Standalone, Join network, Hybrid or Wired only](decisions/ADR-005.md#wireless-operating-contract). The venue sets the single shared channel when connected. Wired control stays separate. | Browser demonstration and C5 SDIO heartbeat. Wi-Fi carries control, meters and local file upload. Audio uses wired paths. |
 | Computer audio | Use one USB-C port for local multichannel UAC2 at USB 2.0 High-Speed. Wired NETWORK is the audio and control path for the linked group. | Target link speed 480 Mbit/s. The initial TDM8 design targets 48 and 96 kHz. Its transmit limit excludes 192 kHz USB in this configuration. Drivers, host compatibility, channel counts and sustained performance require validation. |
-| Internal power | [RPS-65-24](research/POWER.md#power-bay-selection) on an open carrier. Desk cord or removable TRUE1 rack dock at one switched C14. | 65 W nominal before derating. J110 fan and J111 temperature inputs on MAIN. The dock, cooling, wiring and audio noise remain unqualified. Keep unpowered. |
-| Rack | Link B to the next A for up to six mixers and 72 FLEX sockets. Each mixer must have AC power. | Six-unit FPGA simulations. Timing closure, cable tests and [unused inlet isolation](research/POWER.md#keeping-the-blades-beside-the-rocker-safe) remain open. Rack OUT may remain live with the rocker off. Keep the study unpowered. |
+| Internal power | [RPS-65-24](research/POWER.md#power-bay-selection) on an open carrier. One switched C14 on the rear panel. | 65 W nominal before derating. J110 fan and J111 temperature inputs on MAIN. Cooling, protection, wiring and audio noise remain unqualified. |
+| Rack | Link B to the next A for up to six mixers and 72 FLEX sockets. Each mixer must have local AC power. | Six-unit FPGA simulations. Timing closure, cable tests and [electrical safety](research/POWER.md#local-power-and-service) remain open. Keep the study unpowered. |
 | Portable files | Record stereo Main or play a stereo WAV file directly on a USB drive. | Initial scope is 48 kHz, 24-bit PCM. Software round trip and FPGA stream selection tested. Filesystem, host stack, throughput and safe removal remain open. |
 | Maintenance | Update the STM32 application, FPGA configuration and radio, separately or together, by local file, USB drive or an online release check and approved download. | [Offline procedure and recovery](architecture/OFFLINE-UPDATES.md). Policy tests and flash allocations exist. No runnable installer yet. |
 
+## Full single-mixer operation on USB-C PD
+
+**Product requirement** · A qualifying computer or charger must support the same local audio functions as AC. This includes individual phantom power, preamps, conversion, DSP, wired NETWORK, Wi-Fi control, fixed Main L/R, stereo PHONES, cooling and every legal FLEX patch. No extra external phantom supply should be needed. Firmware must refuse insufficient power and explain the reason. It must never silently remove P48 from a supported patch.
+
+| Example patch on one BETTY | Phantom-capable XLR microphones | Independent line or mono headphone sends | Always available in the target |
+| --- | --- | --- | --- |
+| Recording | Up to 12 | 0 | Main L/R and stereo PHONES |
+| Default stage setup | Up to 8 | 4 | Main L/R and stereo PHONES |
+| Monitor distribution | 0 | Up to 12 | Main L/R and stereo PHONES |
+
+The twelve positions share one direction each. Every mixture between those extremes must fit the final budget, including startup and sustained loads. Phantom defaults off. An explicit operator confirmation applies only to a compatible XLR microphone input. A mode change requires muting, isolation and verified discharge. No phantom on TRS, line or headphones.
+
+**Where to look in MAIN** · [USB and PD](../hardware/studio/MAIN/handoff/BETTY-MAIN.pdf#page=36) → [either source into the shared bus](../hardware/studio/MAIN/handoff/BETTY-MAIN.pdf#page=49) → [P48 generation, cutoff and requests](../hardware/studio/MAIN/handoff/BETTY-MAIN.pdf#page=51) → [FLEX 01 feed](../hardware/studio/MAIN/handoff/BETTY-MAIN.pdf#page=4). These are proposed circuits. D14 is held, W08 is undersized and neither protection nor voltage feedback is qualified. **The prototype cannot run on USB or deliver approved phantom power today.** See the [power budget](architecture/power-modes.html) and [the complete path and outstanding limits](../hardware/MAIN-POWER-REVIEW.md).
+
 ## One USB-C connection at a time
 
-BETTY has no battery. AC is preferred. For USB input the design targets an adequate negotiated 20 V supply with enough power for the full single mixer. The final current requirement depends on measured load. An ordinary laptop port may be insufficient.
+BETTY has no battery. AC is preferred. For USB input the design requires a negotiated PD profile capable of powering the full single mixer. A 20 V, 3 A contract is a sizing example. The minimum supported profile depends on the measured load and voltage margins. An ordinary laptop port may be insufficient.
 
 | AC at this mixer | Attached device | Intended result |
 | --- | --- | --- |
-| No | Compatible PC or Mac | Run one mixer, exchange USB audio and manage it over USB networking. LINK stays off. |
-| No | Compatible PD charger | Run one complete mixer. Use Wi-Fi control or wired audio and control. LINK stays off. |
+| No | Compatible PC or Mac | Run one mixer including P48, exchange USB audio and manage it over USB networking. LINK stays off. |
+| No | Compatible PD charger | Run one complete mixer including P48. Use Wi-Fi control or wired audio and control. LINK stays off. |
 | No | Weak source or no source | Keep mixer and outputs off. |
 | Yes | None | Standalone or linked mixer. |
 | Yes | PC or Mac | Self-powered UAC2 and USB network management. No operating power drawn from the computer. |
@@ -47,9 +72,20 @@ BETTY has no battery. AC is preferred. For USB input the design targets an adequ
 
 USB power input, charging and host operation are design targets. First charging target is 5 V at up to 3 A. The present W08 harness has insufficient rated current. Replace or requalify the full path and prove the supply budget before enabling it. The controller firmware monitors the exhaust, the supply air and the AC-derived 24 V indication. It has no validated PD or rail snapshot. Default limits are zero. Loss of AC revokes sourcing and LINK. A new valid input contract is needed to restart. Uninterrupted transfer is outside scope.
 
+## Operator controls and audio profiles
+
+Use the [live band acceptance test](../fpga/docs/LIVE-SOUND.md) for eight inputs, stereo playback and four monitor sends. The [C1 FPGA simulation](../fpga/docs/LIVE-C1.md) carries a separate headphone cue, two feedback suggestions and shared delay and reverb. The engineer confirms each cut. The present PHONES circuit follows Main until two spare DAC channels are wired. Speech cleanup and remote-call echo cancellation are separate experiments.
+
+- Adjust trim, polarity, low and high cuts, eight parametric bands per input, gate, dynamics, limiter, pan, mute, solo and groups. The [control inventory](../control-ui/FEATURES.md) separates interactive controls, DSP trials and missing implementations.
+- Choose pre/post sends and per-source gains, mix live inputs with computer returns, audition local files and recall scenes. Recall cannot arm phantom or unmute a newly changed headphone output.
+- Connect NETWORK to the computer or network switch. LINK A and B are dedicated mixer connections. A six-unit group can expose 72 FLEX positions. Allow one separate AC outlet per mixer.
+- Select one computer session owner. Linked secondary units have no USB audio session. USB on the owner serves its local channels. Network audio for the group needs the computer audio driver. ASIO qualification and the network virtual soundcard are separate tasks.
+- Target local UAC2 at 48 and 96 kHz. The 12-in / 12-out and stereo compatibility profiles need host and throughput tests. The present TDM8 configuration excludes 192 kHz USB. USB-drive recording starts with a single 48 kHz, 24-bit stereo stream.
+- A phone can charge with its data connection off. Phone audio while charging needs compatible negotiated roles. AC is required to source power or host a peripheral. Choosing another USB function requires ending the previous session.
+
 ## How an update will work
 
-In Station or Both mode with internet, choose **Check for updates** and select a compatible release. A check alone never starts an installation. For offline use, download the signed release on a phone or computer with internet access. Save the file locally. Put **one AC-powered mixer** into maintenance with audio stopped and LINK inactive. Join that mixer’s Wi-Fi, stay connected even when the phone reports no internet, open the local console and choose **Maintenance → Update**. Select the file or insert a USB drive and choose the drive copy. Review the serial number and each version before confirming. Reconnect after any radio restart and check the reported result. Both offline methods work without internet access. Insertion alone cannot install a file.
+In Join network or Hybrid mode with internet, choose **Check for updates** and select a compatible release. A check alone never starts an installation. For offline use, download the signed release on a phone or computer with internet access. Save the file locally. Put **one AC-powered mixer** into maintenance with audio stopped and LINK inactive. Join that mixer’s Wi-Fi, stay connected even when the phone reports no internet, open the local console and choose **Maintenance → Update**. Select the file or insert a USB drive and choose the drive copy. Review the serial number and each version before confirming. Reconnect after any radio restart and check the reported result. Both offline methods work without internet access. Insertion alone cannot install a file.
 
 ## Outside the first release
 

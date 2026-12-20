@@ -4,7 +4,7 @@
 
 **[Open the interactive 3D assembly](board-fit.html)** · [Download the mechanical STEP](board-fit.step) · [Board dimensions](board-sizes.csv) · [Connector coordinates](board-connectors.csv) · [Mounting points](board-mounts.csv) · [Cable paths](board-cables.csv)
 
-C1 proposes **six custom boards** in the existing 238 × 140 × 80 mm enclosure. Both rear LINK sockets move onto MAIN. The level knob shares the USB shelf. The front antenna fastens to the case. The [power bay](board-fit.html#bay) takes a purchased MEAN WELL RPS-65-24 on an open carrier. Its board is part of the module. The removable TRUE1 rack dock and desk cord share the same C14. Toggle **Rack dock** in the viewer to expose the desk inlet. The flange is offset 53 mm and cable bends require more space.
+C1 proposes **six custom boards** in the existing 238 × 140 × 80 mm enclosure. Both rear LINK sockets move onto MAIN. The level knob shares the USB shelf. The front antenna fastens to the case. The [power bay](board-fit.html#bay) takes a purchased MEAN WELL RPS-65-24 on an open carrier. Its board is part of the module. Open [Rear AC](board-fit.html#ac) for the single switched C14. Allow additional depth for a C13 cord, LINK plugs and bends beyond D 142.25.
 
 **One assembly covers the exterior and interior.** Choose [Enclosure](board-fit.html#angle) to inspect the panel graphics, [Lid](board-fit.html#lid) for the formed mark or [Inside](board-fit.html) for all six boards. Panel cutting, board fabrication and cable orders remain on hold.
 
@@ -12,7 +12,7 @@ C1 proposes **six custom boards** in the existing 238 × 140 × 80 mm enclosure.
 
 Select **MAIN** and then **U1**, **U2** or **U6** to find the FPGA, supervisor or 8 MiB RAM. Click a package to see the part number, board face, height and footprint origin. **Below** shows the underside capacitors. The **MAIN parts** layer toggles the movable components. Open the [native board renders](../hardware/studio/models.html) for the corresponding package shapes and supply pad measurements.
 
-The [MAIN coordinate file](../hardware/studio/MAIN/locations.csv) measures right and down from the rear left of the board. In the case, X = 86 + board x and D = 132 − board y. The front seating plane is Y = 27.45 mm and the back is Y = 25.85 mm. This puts the U6 origin at X = 141.8, D = 100 and Y = 27.45 mm. The assembly uses the rotated [package bounds](../hardware/studio/3dmodels/placements.csv) from each model. Header tails, solder, manufacturing tolerances and the 1,085 unplaced parts remain outside this check.
+The [MAIN coordinate file](../hardware/studio/MAIN/locations.csv) measures right and down from the rear left of the board. In the case, X = 86 + board x and D = 132 − board y. The front seating plane is Y = 27.45 mm and the back is Y = 25.85 mm. This puts the U6 origin at X = 141.8, D = 100 and Y = 27.45 mm. The assembly uses the rotated [package bounds](../hardware/studio/3dmodels/placements.csv) from each model. Header tails, solder, manufacturing tolerances and the 1,417 unplaced MAIN parts remain outside this check.
 
 1. Start with **Exploded** to see the two long jack boards, the rear sockets on MAIN and the three small boards at the right. Exploded spacing is illustrative. **Inside** restores the fitted positions.
 2. Choose **Front cluster** and then **Side**. The network jack sits on its own shelf. USB sits on the upper face of the next shelf with the level control below. The headphone jack pins turn toward the right wall.
@@ -60,8 +60,7 @@ Every blank is 1.60 mm thick. Local u, v, normal start at the minimum corner. Th
 | LEVEL | 225.5 | 15.5 | Shaft forward. Inverted control with 11.5 mm cap envelope. Check torque into the bracket. |
 | PHONES | 209.75 | 10.75 | Turn jack 90° and secure with [NRJ-NUT-MK](https://www.neutrik.com/en/product/nrj-nut-mk). |
 | LINK A and B | 132 and 100 | 40 | [NE8FDH-M-Gb](https://www.neutrik.com/en/product/ne8fdh-m-gb) toward rear. From outside rear left A is 106, B is 138. Flanges leave a 6 mm gap. |
-| Rack TRUE1 IN / OUT | 48 | 58 | Dock exterior (190,22). Four dock screws at D 188.25. The mixer panel is closed above the IEC. |
-| IEC and local rocker | 55 | 20 | Rear exterior (183,60). Snap-in. See [power bay](PACKAGING.md#pcb-placement-limits). |
+| IEC and local rocker | 48 | 40 | Rear exterior (190,40). SCHURTER KEB2 4302.2002 snap-in study. |
 
 **MAIN supports.** Trial Ø3.3 holes on Ø6 posts at (X,D) = (91,45), (224.5,52), (91,98) and (223,125). From the 2.5 mm floor to the underside, the posts are 23.35 mm tall. The right front position clears the USB lead. The left rear post moves forward of LINK B. The 5.6 mm deep rear recesses occupy X 86–94.5 and X 119–126.5 under the low flange screws. The rear jack drawing dimensions start behind the 2 mm flange. Its locating pins are at D 130.19 and 121.295. Check actual hardware length and post tolerances before fixing the outline.
 
@@ -81,9 +80,9 @@ The route lengths below follow the illustrated guide paths between exits. They e
 | W04 | USB underside at X 226.5 | Underside at X 217.5 | 70.3 | Level lead drops between the bracket arms, then turns around the outside of P2. |
 | W05 | NET top at X 217.5 | Top face at X 212 | 80.1 | Raise the lead first and pass above the grey 36 × 26 × 12 service volume. |
 | W08 | USB top, rear-facing exit at D 27.6 | Underside at X 213.5 | 37.3 | Turn below the MAIN edge before D 40. The shortened shelf makes room for this turn. |
-| W09 | RPS-65-24 CN2 | J109, top face at X 98 | 47.3 | Isolated 24 V. Trial 4-position VH to 2-position VH. Verify the termination, cable bend and service length. |
+| W09 | RPS-65-24 CN2 | J109, top face at X 98 | 50.4 | Isolated 24 V. Trial 4-position VH to 2-position VH. Verify the termination, cable bend and service length. |
 | W10 | Panel bulkhead | Top access near X 187 | 103.4 | Direct coax lead above NET. Allow for the actual bulkhead tail, clip and module socket. |
-| W11 | 5 V exhaust | J110, top face at X 93.81 | 91.8 | Four wires. Keep clear of blades and retain in the low voltage space. |
+| W11 | 5 V exhaust | J110, top face at X 93.81 | 125.3 | Four wires. Keep clear of blades and retain in the low voltage space. |
 | W12 | Insulated inlet probe | J111, top face at X 107 | 72.1 | Passive NTC. Check the clip against the real air stream. |
 
 **Mechanical candidates.** The [FH12-40S-0.5SH(92) manufacturer page](https://www.hirose.com/en/product/p/CL0586-0527-7-92) lists its replacement. The model reserves 24.1 × 6.5 × 2 mm for the [FH12-40S-0.5SH(55)](https://www.hirose.com/en/product/p/CL0586-0527-7-55). The depth is a planning allowance. Confirm the open actuator sweep. W04, W05 and W08 use [JST ZH](https://www.jst-mfg.com/product/pdf/eng/eZH.pdf) family envelopes. Check mated plugs, wire exits and vendor drawings. The proposed W09 [VH](https://www.jst-mfg.com/product/pdf/eng/eVH.pdf) location and W10 module seat are provisional. This is a mechanical comparison only.

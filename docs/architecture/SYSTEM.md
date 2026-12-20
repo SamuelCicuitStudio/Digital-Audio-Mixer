@@ -29,13 +29,13 @@ Open **Architecture** in the [offline handbook](../../DOCUMENTATION.html#/archit
 | --- | --- | --- |
 | FLEX analog front end | Twelve NCJ6FA-H sockets, digitally controlled gain, phantom, ADC and line output stages | One active direction and one plug per position. Mute and verify each change. Verify safe isolation with [custom cables](PRODUCT-CONCEPT.md#cables-for-the-ncj6fa-h). |
 | FPGA mixer | 24-bit samples, primary rate 96 kHz, 32-bit transport slots | Fixed frame deadlines under the maximum agreed routing, processing, metering and I/O load. Target ≤250 µs local analog-to-analog. |
-| Output stages | FLEX line sends, fixed MAIN L/R XLRs and 6.35 mm stereo PHONES | Wired AUX for the band. PHONES follows Main. LEVEL changes only local headphone gain. |
+| Output stages | FLEX line sends, fixed MAIN L/R XLRs and 6.35 mm stereo PHONES | Wired AUX for the band. PHONES selects Main, private PFL or AFL in the [live target](../../fpga/docs/LIVE-C1.md). LEVEL changes only local headphone gain. |
 | USB device | External USB 2.0 HS controller, synchronous PCM, endpoint FIFOs, USB-C data and service | Direct and fixed-slot UAC2 modes for one unit. In a chain, only the PC-facing unit offers local audio. Keep service traffic outside the live path. |
 | USB power | [Standalone PC sink or AC-only charge export](../research/POWER.md) | Separate protected paths required. AC has priority and is mandatory on each linked unit. |
 | NETWORK | External Ethernet PHY, shared Gigabit link, FPGA audio queues and timing | Deliver audio and clock packets to the FPGA. Deliver management traffic to the controller. Verify priority and starvation limits. |
 | LINK A/B | Dedicated [BETTY-Link](../../fpga/docs/BETTY-LINK-PROTOCOL.md) bidirectional audio and timing | Align samples from both sides of an interior master. Bound topology and control traffic. Preserve channel identity on failure. |
 | Management and Wi-Fi | [One ESP32-C5-MINI-1U-N4](../decisions/ADR-005.md#wireless-operating-contract), four-bit SDIO and STM32H7S3L8H6 | Standalone, Join network, same-channel Hybrid or Wired only. Carry authorized controls, meters and maintenance. Reconnect without changing the mix. No audio over Wi-Fi. |
-| Supervisor and power | AC through and per-unit isolated conversion, reset and mute domains | Keep local audio independent of CPU, USB and PC resets. Log rail and clock faults. Fail muted on an invalid audio state. |
+| Supervisor and power | Single switched IEC and per-unit isolated conversion, reset and mute domains | Keep local audio independent of CPU, USB and PC resets. Log rail and clock faults. Fail muted on an invalid audio state. |
 
 ## Wireless and update paths
 

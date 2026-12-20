@@ -24,35 +24,35 @@
   <p>[[Une seule prise, un seul appareil connecté. Ces trois usages restent à valider sur le matériel.|One socket takes one connected device. These three uses still need hardware testing.]]</p></div>
   <div class="modes">
     <div><figure><div class="miniPC"><img src="@ui/daw-returns.png" alt="DAW"></div><span>USB-C<br>→</span><img src="stage.png" alt="BETTY"></figure>
-    <div><h2>[[Le PC fournit le son et le courant|PC supplies audio and power]]</h2><p>[[Avec un PC capable de fournir assez de puissance par USB Power Delivery, une BETTY seule pourrait fonctionner sans secteur. La puissance du chargeur du PC ne dit pas ce que son port peut fournir.|A PC that can supply enough USB Power Delivery output could run one BETTY without AC. The laptop charger’s rating doesn’t tell you how much power the USB port can supply.]]</p></div></div>
+    <div><h2>[[Le PC fournit le son et le courant|PC supplies audio and power]]</h2><p>[[Avec un port USB-PD assez puissant, une BETTY seule devrait garder toutes ses fonctions audio, même le 48 V sur 12 micros. Vérifiez la puissance fournie par le port du PC.|A sufficiently powerful USB-PD port should run one mixer with all local audio functions, even phantom on 12 mics. Check the power the PC port can supply.]]</p></div></div>
     <div><figure><div class="miniPC"><img src="@ui/phone-eq.png" alt="EQ"></div><span>USB-C<br>↔</span><img src="stage.png" alt="BETTY"><em>+ AC</em></figure>
-    <div><h2>[[Sur secteur, le PC gère l’audio|AC powers BETTY, USB carries audio]]</h2><p>[[En solo, un cordon secteur de PC (C13) irait sur la prise IEC du bas, à côté de l’interrupteur. Le module rack est retiré. L’USB garde la lecture et l’enregistrement.|For one mixer, a standard PC power cord (C13) would fit the lower IEC inlet beside the rocker. The rack dock is removed. USB still handles playback and recording.]]</p></div></div>
+    <div><h2>[[Sur secteur, le PC gère l’audio|AC powers BETTY, USB carries audio]]</h2><p>[[Un cordon secteur de PC (C13) se branche à côté de l’interrupteur. Le port USB-C reste disponible pour la lecture et l’enregistrement.|A standard PC power cord (C13) fits beside the rocker. USB-C remains available for playback and recording.]]</p></div></div>
     <div><figure><div class="phone"><div>87%</div></div><span>USB-C<br>←</span><img src="stage.png" alt="BETTY"><em>+ AC</em></figure>
     <div><h2>[[Recharger un téléphone sans PC|Charge a phone without a computer]]</h2><p>[[Sur secteur, le mode recharge seule viserait 5 V et jusqu’à 3 A. Pas de session audio ni de recharge rapide garantie. Il faudrait débrancher le PC pour utiliser cette prise.|On AC, charge-only mode would aim for 5 V at up to 3 A. No audio session or guaranteed fast charging. The phone would take the same socket as the computer.]]</p></div></div>
   </div>
   <div class="prompt">@plug<p><strong>[[Limite actuelle|Current limit]]</strong> &nbsp; [[Le prototype ne peut ni démarrer sur USB ni recharger un téléphone. En groupe, chaque appareil doit recevoir le secteur.|The current hardware cannot start on USB power or charge a phone. Every mixer in a linked rack needs AC.]]</p></div>
 </section>
 
-<section data-nav="[[En rack|Rack setup]]" data-icon="database" data-title="[[Une arrivée secteur pour le rack|One AC feed for the rack]]">
-  <div class="title"><div class="eyebrow">[[EN RACK  /  PRINCIPE ENVISAGÉ|RACK  /  PROPOSED OPERATION]]</div><h1>[[Une arrivée secteur pour le rack|One AC feed for the rack]]</h1>
-    <p>[[Trois BETTY, un ordinateur et une seule arrivée secteur. Chaque liaison a un rôle distinct.|Three mixers, one computer and one incoming mains lead. Each connection has its own job.]]</p></div>
+<section data-nav="[[En rack|Rack setup]]" data-icon="database" data-title="[[Un cordon par BETTY|One AC cord per BETTY]]">
+  <div class="title"><div class="eyebrow">[[EN RACK  /  PRINCIPE ENVISAGÉ|RACK  /  PROPOSED OPERATION]]</div><h1>[[Un cordon par BETTY|One AC cord per BETTY]]</h1>
+    <p>[[Trois consoles, trois prises secteur et un seul ordinateur. Les câbles LINK relient les consoles pour le son et la synchronisation.|Three mixers, three AC outlets and one computer. LINK cables carry audio and timing between the mixers.]]</p></div>
   <div class="rackDemo">
     <div class="tower"><div><img src="rear.png" alt="BETTY 01"><img src="rear.png" alt="BETTY 02"><img src="rear.png" alt="BETTY 03">
       <svg class="rackCables" viewBox="0 0 322 360" fill="none" stroke-width="4" stroke-linecap="round" aria-hidden="true">
         <path stroke="#097bb3" d="M180 57 C180 126 148 114 148 177 M180 177 C180 246 148 234 148 297"/>
-        <path stroke="#cb651d" d="M217 38 Q217 7 272 7 H315 M247 38 C247 102 217 94 217 158 M247 158 C247 222 217 214 217 278"/>
+        <path stroke="#cb651d" d="M244 57 H315 M244 177 H315 M244 297 H315"/>
         <g fill="#097bb3"><circle cx="180" cy="57" r="5"/><circle cx="148" cy="177" r="5"/><circle cx="180" cy="177" r="5"/><circle cx="148" cy="297" r="5"/></g>
-        <g fill="#cb651d"><circle cx="217" cy="38" r="5"/><circle cx="247" cy="38" r="5"/><circle cx="217" cy="158" r="5"/><circle cx="247" cy="158" r="5"/><circle cx="217" cy="278" r="5"/></g>
+        <g fill="#cb651d"><circle cx="244" cy="57" r="5"/><circle cx="244" cy="177" r="5"/><circle cx="244" cy="297" r="5"/></g>
       </svg></div>
-     <span><b style="color:#097bb3">LINK B → A</b> &nbsp; / &nbsp; <b style="color:#b05017">AC OUT → IN</b></span></div>
+     <span><b style="color:#097bb3">LINK B → A</b> &nbsp; / &nbsp; <b style="color:#b05017">[[3 cordons secteur|3 AC cords]]</b></span></div>
     <div class="racksteps">
-     <div class="note"><b>1</b><div><h3>[[Secteur  /  AC IN et OUT|Power  /  AC IN and OUT]]</h3><p>[[En haut ou en bas du rack, une seule arrivée sur AC IN. Les cordons TRUE1 relieraient AC OUT à l’entrée suivante. Le module rack occupe la prise IEC de chaque BETTY.|One feed could enter AC IN at either end of the rack. TRUE1 cords would connect each AC OUT to the next AC IN. Each rack dock occupies the same IEC inlet as the desk cord.]]</p></div></div>
+     <div class="note"><b>1</b><div><h3>[[Alimentation individuelle|Individual AC power]]</h3><p>[[Chaque BETTY utilise son propre cordon secteur et son interrupteur arrière. Prévoir une prise par console sur le bandeau du rack.|Each BETTY uses its own power cord and rear rocker. Allow one outlet per mixer on the rack power strip.]]</p></div></div>
      <div class="note"><b>2</b><div><h3>[[Audio entre boîtiers  /  LINK|Audio between units  /  LINK]]</h3><p>[[Les prises LINK arrière transporteraient le son et la synchronisation. Aucun boîtier ne peut être alimenté par le câble LINK.|The rear LINK ports would carry audio and timing. LINK cables cannot power the next unit.]]</p></div></div>
      <div class="note"><b>3</b><div><h3>[[Enregistrement  /  NETWORK|Recording  /  NETWORK]]</h3><p>[[Un seul port NETWORK en façade relierait le groupe au PC. Le port USB-C de cette unité resterait limité à son audio local.|One front NETWORK connection would give the PC access to the whole group. USB-C on that unit would still cover local channels only.]]</p></div></div>
     </div>
   </div>
   <div class="signal rackresult"><span>[[Patch de départ|Default patch]]</span>@arrow<span><b>24</b> [[entrées|inputs]]</span><span><b>12</b> [[départs|sends]]</span><span>[[Façade|PA]] <b>1 × L/R</b></span></div>
-  <div class="prompt">@plug <p><strong>[[Étude de concept|Concept only]]</strong> &nbsp; [[Une seule source. L’interrupteur coupe la BETTY locale. AC OUT peut rester sous tension. Sécurité et nombre maximal à valider. Ne pas mettre le prototype sous tension.|One source only. The rocker controls this mixer. AC OUT can stay live. Safety and chain length need approval. Keep the prototype unpowered.]]</p></div>
+  <div class="prompt">@plug <p><strong>[[Étude de concept|Concept only]]</strong> &nbsp; [[En rack, chaque console doit être alimentée sur secteur. L’alimentation par USB-C est réservée au mode solo. Ne pas mettre le prototype sous tension.|Each linked mixer requires AC. USB-C power is for standalone use only. Keep the prototype unpowered.]]</p></div>
 </section>
 
 <section data-nav="[[Plan de scène|Stage plan]]" data-icon="book" data-title="[[Une balance avec le groupe|One band, one soundcheck]]">

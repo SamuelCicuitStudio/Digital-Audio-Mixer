@@ -170,10 +170,10 @@ M22,15,1.8,IO_L15N_T2_DQS_ADV_B_15,LA_GTX_CLK,out,U_LA.29,new PHY adapter
 M3,35,1.8,IO_L16P_T2_35,NC,-,-,hold
 M5,35,1.8,IO_L23N_T3_35,POWER_GOOD,in,conditioned status,new control
 M6,35,1.8,IO_L23P_T3_35,BROWNOUT_N,in,conditioned status,new control
-N13,14,1.8,IO_L23P_T3_A03_D19_14,SUP_SCK,out,MCU via AXC,new control
-N14,14,1.8,IO_L23N_T3_A02_D18_14,SUP_CS_N,out,MCU via AXC,new control
+N13,14,1.8,IO_L23P_T3_A03_D19_14,SUP_SCK,in,MCU via AXC,new control
+N14,14,1.8,IO_L23N_T3_A02_D18_14,SUP_CS_N,in,MCU via AXC,new control
 N15,14,1.8,IO_25_14,NC,-,-,hold
-N17,14,1.8,IO_L21P_T3_DQS_14,SUP_MOSI,out,MCU via AXC,new control
+N17,14,1.8,IO_L21P_T3_DQS_14,SUP_MOSI,in,MCU via AXC,new control
 N18,15,1.8,IO_L17P_T2_A26_15,LA_RX_D3,in,U_LA.36,new PHY adapter
 N19,15,1.8,IO_L17N_T2_A25_15,LA_RX_CTRL,in,U_LA.38,new PHY adapter
 N2,35,1.8,IO_L22N_T3_35,THERM_TRIP_N,in,conditioned status,new control
@@ -184,7 +184,7 @@ N4,35,1.8,IO_L19P_T3_35,NC,-,-,hold
 N5,35,1.8,IO_L24N_T3_35,WATCHDOG_OK,in,conditioned status,new control
 P1,35,1.8,IO_L20N_T3_35,NC,-,-,hold
 P14,14,1.8,IO_L19P_T3_A10_D26_14,NC,-,-,hold
-P15,14,1.8,IO_L22P_T3_A05_D21_14,SUP_MISO,in,MCU via AXC,new control
+P15,14,1.8,IO_L22P_T3_A05_D21_14,SUP_MISO,out,MCU via AXC,new control
 P16,14,1.8,IO_L24P_T3_A01_D17_14,SUP_IRQ_N,out,MCU via AXC,new control
 P17,14,1.8,IO_L21N_T3_DQS_A06_D22_14,HOST_ALIVE,in,MCU via AXC,new control
 P19,14,1.8,IO_L5P_T0_D06_14,NC,-,-,hold

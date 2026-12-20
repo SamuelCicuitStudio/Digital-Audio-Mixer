@@ -5,8 +5,8 @@ Bank,VCCO_V,Budget group,Proposed signals,Pads,FPGA direction,Other end,Purpose 
 16,1.8,"USB controller data, BCLK, FS",USB_REC0 USB_REC1,2,Out,STM32H7S3L8H6 via SN74AXC4T774,usb_out to SAI1 via voltage translation
 16,1.8,"USB controller data, BCLK, FS",USB_PLAY0 USB_PLAY1,2,In,STM32H7S3L8H6 via SN74AXC4T774,usb_in from SAI2 via voltage translation
 16,1.8,"USB controller data, BCLK, FS",USB_BCLK USB_FS,2,In,USB audio group,usb_clk and usb_fs from a common clock source
-16,1.8,"MCU SPI, mute, permit",SUP_SCK SUP_CS_N SUP_MOSI,3,Out,Supervisor and independent inhibit,FPGA-master supervisor poll trial
-16,1.8,"MCU SPI, mute, permit",SUP_MISO,1,In,Supervisor and independent inhibit,Supervisor reply
+16,1.8,"MCU SPI, mute, permit",SUP_SCK SUP_CS_N SUP_MOSI,3,In,Supervisor and independent inhibit,STM32 SPI1 host
+16,1.8,"MCU SPI, mute, permit",SUP_MISO,1,Out,Supervisor and independent inhibit,FPGA reply
 16,1.8,"MCU SPI, mute, permit",HW_MUTE AUDIO_PERMIT,2,In,Supervisor and independent inhibit,Mute asserted and permit low until authorised
 16,1.8,"core clock, tick, lock, sync, oscillator bus",CORE_CLK,1,In,Timing circuitry,Clock-capable input. Target 125 MHz
 16,1.8,"core clock, tick, lock, sync, oscillator bus",FRAME_TICK CLK_LOCK SYNC_IN,3,In,Timing circuitry,Condition events and lock before use
