@@ -1,6 +1,15 @@
 // SPDX-License-Identifier: CERN-OHL-P-2.0
 `timescale 1ns/1ps
 module tb_pcie;
+`ifdef BETTY_HOST_FIXTURE
+    // Export one completed 96 kHz H2C period followed by its C2H period.
+    // Each line is one AXI beat. The low byte occupies the lowest address.
+    integer fixture;
+    initial begin
+        fixture=$fopen("build/native/pcie-v1.txt","w");
+        if(!fixture) $fatal(1,"cannot create host fixture");
+    end
+`endif
     reg clk=0,pclk=0,clock_ok=1,rst=1,reset_n=0,operational=0;
     reg tick=0,allowed=0,command=0,rate96=1;
     reg [31:0] control=0,awaddr=0,wdata=0,araddr=0;
@@ -86,6 +95,9 @@ module tb_pcie;
                     {sample(id,2*i-1),8'd0,sample(id,2*i-2),8'd0};
                 hlast=id%32==31 && i==7; hvalid=1;
                 check(hready,"playback rejected");
+`ifdef BETTY_HOST_FIXTURE
+                if(token==32'hb1010002) $fdisplay(fixture,"%016x",hdata);
+`endif
             end
             @(negedge pclk); hvalid=0; hlast=0;
         end
@@ -139,6 +151,9 @@ module tb_pcie;
                 held=cdata;
                 repeat(2) @(negedge pclk);
                 check(cvalid && cdata==held && clast==(seq==31 && n==7),"AXIS capture stall");
+`ifdef BETTY_HOST_FIXTURE
+                $fdisplay(fixture,"%016x",held);
+`endif
                 if(n==0) check(cdata=={seq,token},"capture header");
                 if(n>0 && n<7) check(cdata==(seq<16 ? 64'd0 :
                     {sample(seq+10,n*2-1),8'd0,sample(seq+10,n*2-2),8'd0}),"capture slot or warmup");
@@ -146,6 +161,9 @@ module tb_pcie;
             end
         end
         check(sent==32,"capture counter");
+`ifdef BETTY_HOST_FIXTURE
+        $fclose(fixture);
+`endif
         pulse;check(!active && !valid && status[7],"underrun");
         spi(32'hb7010002);check(!status[1],"replay");
         prepare(3);post(token,15,1);

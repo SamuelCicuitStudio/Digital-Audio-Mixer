@@ -5,9 +5,10 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 mkdir -p build/native
-iverilog -g2001 -Wall -s tb_pcie -o build/native/stream rtl/synchronization/frame_fifo.v rtl/audio_interfaces/pcie_audio.v simulation/live/tb_pcie.v
+iverilog -g2001 -Wall -DBETTY_HOST_FIXTURE -s tb_pcie -o build/native/stream rtl/synchronization/frame_fifo.v rtl/audio_interfaces/pcie_audio.v simulation/live/tb_pcie.v
 vvp build/native/stream | tee build/native/stream.log
 grep -q '^PASS pcie ' build/native/stream.log
+test "$(wc -l < build/native/pcie-v1.txt)" = 512
 w=build/native
 printf '%s\n' '`timescale 1ns/1ps' 'module IBUFDS_GTE2(input I,IB,CEB,output O,ODIV2);endmodule' > "$w/clock.v"
 flags=(-g2001 -Wall -DBETTY_PCIE -DBETTY_LIVE -DBETTY_AUX_PREVIEW -DBETTY_POWER_PREVIEW -DBETTY_PD_LIMITS)

@@ -5,9 +5,9 @@
 | Component | Purpose | Current boundary |
 | --- | --- | --- |
 | ASIO frontend | Let a professional DAW choose one BETTY device, rate, buffer and transport. | Windows selector, ASIO implementation and distribution rights remain open. |
-| USB backend | Local USB audio through STM32 UAC2. Test the Windows class driver and WASAPI first. | [USB format planner](src/usb/format.hpp) builds WASAPI requests and checks exact support. Shared stereo and multichannel require real device tests. |
-| Native PCIe driver | Send local audio through an authorised Thunderbolt tunnel directly to the FPGA. | [Frame codec](src/pcie/betty_pcie.h) and synthetic packets exist. KMDF, ACX, actual DMA and signing are pending. |
-| Ethernet service and virtual soundcard | One NETWORK device for a mixer or a synchronized rack. Keep the audio service running if Control closes. | The [UDP payload codec](src/ethernet/pcm.hpp) checks the stream generation and sample number, reorders a bounded window and silences gaps. The operating system service, clock tracking and virtual endpoint are pending. |
+| USB backend | Local USB audio through STM32 UAC2. Test the Windows class driver and WASAPI first. | The [Windows audio worker](src/usb/worker.cpp) opens exact exclusive formats on approved endpoints. The [diagnostic tool](src/usb/inspect.cpp) can query both modes. Live identity, grants and hardware tests are pending. |
+| Native PCIe driver | Send local audio through an authorised Thunderbolt tunnel directly to the FPGA. | The [period adapter](src/pcie/periods.hpp) packs DAW blocks and checks native frames against an RTL capture. KMDF, ACX, actual DMA and signing are pending. |
+| Ethernet service and virtual soundcard | One NETWORK device for a mixer or a synchronized rack. Keep the audio service running if Control closes. | The [Winsock transport](src/ethernet/session.hpp) binds an explicit peer, maps 72 wire slots to the active patch and silences gaps. The operating system service, clock tracking and virtual endpoint are pending. |
 | Common code | [src/host.hpp](src/host.hpp) validates layouts and packs or unpacks native periods. | [Stream selection](src/stream.hpp) verifies device reports and closes a failed stream without switching transports. Software cannot grant device power or take ownership of a live return. |
 
 ## Select and stop a stream
@@ -19,13 +19,34 @@ Choose one local serial or an ordered NETWORK group, patch revision, profile, ra
 3. **Running**. Keep the rate, serials, FLEX masks, map revision and backend fixed. Ignore stale replies. Check the deadline using a monotonic clock even when reports stop. The app can close without changing the selection.
 4. **Draining**. On stop, loss or configuration change, silence affected returns, stop submissions, quiesce the device and discard queued periods. Accept completion only for the same attempt with empty queues. Restart from an explicit choice.
 
-The C++ model consumes simulated reports on a serialized control queue. The next adapter must obtain trusted identity and fresh device grants, enforce deadlines, run real cancellation and drain operations and hand state to the audio callbacks. The model cannot perform those operations itself.
+The control service must authenticate the device, bind its serial to the physical interface and supply fresh reports. Tests provide the reports locally. The CLI cannot grant ownership or start recording.
+
+## Windows audio backends
+
+Build from this folder in PowerShell. The normal test command uses real UDP sockets on Windows loopback only. It leaves the machine’s default audio settings alone.
+
+```powershell
+.\test.cmd
+.\build\betty_audio.exe --help
+```
+
+For manual diagnostics, `--list` shows active Windows capture and playback endpoints, including unrelated devices. Use `--probe "endpoint ID"` with one exact ID to query stereo and Universal formats at 48 and 96 kHz. This activates the selected client without starting a stream. The reported periods describe the endpoint. Reported support for either direction still requires a duplex test.
+
+**USB.** The service owns a [Worker](src/usb/worker.hpp), a callback object and the selected device binding. Call `start` with a monotonic deadline. After preparing the endpoints, forward each supervisor report with the worker's attempt number using `post`. Call `stop` to join the worker and retrieve counters. Only one control producer may use this interface. Keep callbacks short and free of blocking operations. The worker runs [WASAPI](src/usb/wasapi.cpp) on one COM thread, requests the [Pro Audio scheduling class](https://learn.microsoft.com/en-us/windows/win32/procthread/multimedia-class-scheduler-service) and reports whether registration succeeded. It checks endpoint ID, direction and the [Windows container ID](https://learn.microsoft.com/en-us/windows/win32/coreaudio/device-properties) against the binding. It rejects an altered period or format, primes silence, and releases both endpoints on error. The buffer tests use doubles for the [capture](https://learn.microsoft.com/en-us/windows/win32/api/audioclient/nf-audioclient-iaudiocaptureclient-getbuffer) and [render](https://learn.microsoft.com/en-us/windows/win32/api/audioclient/nf-audioclient-iaudiorenderclient-getbuffer) APIs.
+
+**NETWORK.** Supply the local and gateway IPv4 addresses, generation, first capture tick and logical FLEX block for each serial. [Connected UDP](https://learn.microsoft.com/en-us/windows/win32/api/winsock2/nf-winsock2-connect) filters the source address and port. The [socket](src/ethernet/udp.cpp) uses port 40112 at both ends, nonblocking traffic and DF. Drive receive and playout from the service. Each packet holds one sample for every physical slot. Return scheduling accepts a lead of 1–255 device ticks. The host queues up to 256 captures. This differs from the FPGA buffer depth. The service still needs a disciplined clock, discovery, authentication, loss metrics under load and a real NIC test.
+
+**Native PCIe.** Post both DMA queues before acknowledging an approved session. The adapter supplies a silent 32-frame prefill, waits for active readback, and groups 1, 2, 4 or 8 periods per DAW block. A missing refresh stops delivery after 15 ms on the host. The FPGA watchdog expires at 20 ms. Service the lease independently of the UI. The kernel component must submit the token, process completions and confirm queues have drained. No BAR or device address is exposed by this library.
+
+The [PCIe test](tests/test_periods.cpp) reads [512 captured AXI beats](tests/pcie-v1.txt) from the [RTL bench](../../fpga/simulation/live/tb_pcie.v). Regenerate with `bash fpga/scripts/pcie.sh` from the repository root after building the endpoint IP and test vectors. Compare `fpga/build/native/pcie-v1.txt` to the checked-in fixture. Investigate any change before accepting it. The 96 kHz trace has 2,048 bytes per direction. Separate synthetic tests cover both rates.
 
 ## Channel order
 
 [Channel mapping](src/channel_map.hpp) is shared by the stream tests and Windows USB planner. USB Universal and PCIe preserve socket numbers 1–12 in both directions and disable the unused side. USB Direct and NETWORK list enabled sockets in ascending order within each member. Member order follows the selected serial list. A different gateway must not renumber tracks. A six-unit 8/4 rack maps the ninth capture to unit 2 socket 1 and the 24th playback to unit 6 socket 12. Tests cover 4,096 rack patterns and every native FLEX mask.
 
 ## What builds today
+
+The Windows x64 build passed 10 standalone checks and 12 with STM32 and FPGA comparisons on 21 December 2026. [Socket tests](tests/test_udp.cpp) use only 127.0.0.1 and 127.0.0.2. [Packet tests](tests/test_wasapi.cpp) and the [worker test](tests/test_usb_worker.cpp) use simulated audio endpoints. No physical recording or measured latency is claimed.
 
 [Host tests](tests/test_host.cpp) and [C frame tests](tests/test_frames.c) produce `betty_host_test.exe` and `betty_pcie_test.exe` in the local ignored `build` directory. They check 48 and 96 kHz, all FLEX masks, stable slot numbering, signed PCM, stale tokens, damaged packets and counter wrap. On a discontinuity, stop and establish fresh cursors. Never submit an invalid packet.
 

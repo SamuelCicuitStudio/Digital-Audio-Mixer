@@ -56,7 +56,7 @@ inline Support classify(HRESULT code) {
     return Support::unavailable;
 }
 
-// Called only by a future device backend with an already activated client.
+// Called with an already activated client by the probe and streaming backend.
 // No enumeration, activation, stream initialisation or hardware writes here.
 template<class Client>
 Support query(Client& client, const Plan& request, AUDCLNT_SHAREMODE mode) {
