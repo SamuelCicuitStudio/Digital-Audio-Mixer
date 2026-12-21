@@ -105,20 +105,21 @@ Open the [short reading copy](studio/MAIN/review/channel-reference.pdf) to revie
 
 ## Review the source files
 
-Start with [the proposed project map](plan.svg). For the measured organization open the board links above. [MAIN intent](source/BETTY-MAIN.json) gives every physical pin and passive. [MAIN Studio input](source/MAIN.studio.json) is the same graph converted by Studio's intent planner into explicit circuit blocks. These blocks carry the power flags for each filtered PGA supply. The five carrier projects and the RPS interface use the intent form directly. [channels.py](channels.py) assigns repeated circuits to their final pages after lowering. [rps.py](rps.py) defines the module interfaces.
+Start with [the proposed project map](plan.svg). For the measured organization open the board links above. [MAIN intent](source/BETTY-MAIN.json) gives every physical pin and passive. [MAIN Studio input](source/MAIN.studio.json) is the same graph converted by Studio's intent planner into explicit circuit blocks. These blocks carry the power flags for each filtered PGA supply. The five carrier projects and the RPS interface use the intent form directly. Review the [RPS interfaces](source/BETTY-RPS.json) and repeated circuits in the saved projects.
 
 The multi-block form leaves MAIN's automatic `sourcePinsChecked` counter empty. The [audit](audit.py) calls Studio's `pin_check` with the original MAIN intent and the final KiCad XML. It also compares pad groups, order identities and the cable table across all seven projects. The [review register](REVIEW.md) explains the remaining engineering work.
 
-## Rebuild and inspect
+## Local authoring and published checks
 
-The electrical inputs are plain JSON. The installed pin profiles in [source/profiles](source/profiles/) came from TraceForge `studio profile` against KiCad 10. Library hashes remain in the profiles. [design.py](design.py) reads the mechanical schedule. [engine.py](engine.py) consumes both pin contracts and uses Studio to identify its blocks. Adjacent modules describe circuit intent and part fields. The [Studio adapter](forge.py) registers the [amplifier](analog_view.py), [converter](converter_view.py), [Ethernet](phy_view.py), [FPGA](fabric_view.py) and [local supply](local_power.py) layouts. It also handles connector orientation and the overview maps. TraceForge generates the native sheets, wires, ports, reports and gallery. [pcb.py](pcb.py) uses KiCad 10’s board API and the exported XML to build the six placement studies.
+Open the editable KiCad projects under [studio](studio/index.html). The [system manifest](source/BETTY.json), board intent, [pin profiles](source/profiles/), library and exported netlists travel with the projects. The local TraceForge adapters, layout experiments and workstation export scripts stay on the authoring computer. A fresh clone supports review and editing in KiCad. Recreating the automatic layout requires the local tools.
 
-Use the sibling TraceForgerouter checkout with its configured Python environment and KiCad 10. From the mixer repository run
+Use the [hardware audit](audit.py) to compare the saved parts, pin groups and harness with the published XML. The full comparison needs the adjacent TraceForgerouter checkout and its Studio Python environment. The placement and model checks read the saved PCB files independently of the original generators.
 
 ```powershell
-.\hardware\rebuild.ps1 -Destination D:\Freelancer\PersonalProject\Digital-Audio-Mixer\fpga\build\c1-review-01
+python -B hardware/audit.py
+python -B hardware/check_view.py
 ```
 
-Use a fresh path for each review. Add `-Draft` for a drawing trial. A draft omits ERC, publication, handoff and PCB generation. Use the same TraceForge checkout for a rebuild. The adapter uses its Python interfaces. The six PCB placements exclude the RPS module project by design. Rebuilds depend on the local Studio APIs in the sibling checkout, including the working-tree changes made after 8cacc34. The script runs a single low-priority Studio job. Studio invokes its own compiler and KiCad processes sequentially. Run `python -B hardware/audit.py` to compare the saved parts and complete pin groups against Studio's exported XML independently. With Playwright and Chromium installed, `python -B hardware/check_view.py` checks both faces and the links from placed pads to schematic nets.
+The viewer check needs Playwright and Chromium. See the [board review](PCB.md) for KiCad checks and [model registration](studio/3dmodels/README.md) for the STEP checks.
 
 Each project has its own source, summary, native sheets, library and review artifacts. Open its `handoff/bom.csv` for parts, `handoff/terminals.csv` for physical pads and `handoff/review.json` for incomplete facts. The schematic and mechanical studies retain the repository's [CERN OHL P 2.0 notice](../LICENSES/CERN-OHL-P-2.0.txt). Retain upstream part and library notices.

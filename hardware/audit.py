@@ -165,7 +165,7 @@ def contracts(pads):
         require({p for p,n in pads.items() if n==net}==set(ends.split()), "C1 clock or control path "+net)
     print("C1 clock tree, both SAI ports, SPI select and translator straps checked")
 
-    from update_storage import PADS
+    from pin_contract import PADS
     pins("U2",PADS)
     pins("U2",{"E5":"FAN_PWM_N","F3":"FAN_TACH","M2":"BAY_NTC"})
     pins("J110",{1:"GND",2:"FAN_5V",3:"FAN_TACH",4:"FAN_PWM"})

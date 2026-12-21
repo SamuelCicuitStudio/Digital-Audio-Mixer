@@ -8,7 +8,40 @@ import re
 from pathlib import Path
 
 import pcbnew as k
-from pcb import Study, STACK, rows
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def rows(name):
+    with (ROOT / f"mechanical/board-{name}.csv").open(encoding="utf-8-sig", newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
+# See PCB.md. Dielectric values in mm, from front to back.
+STACK = {
+    2: ("JLCPCB FR4 1 oz", [1.53], "Signal / return"),
+    4: ("JLC04161H-7628", [.2104, 1.065, .2104], "Signal / GND / reference / signal"),
+    8: ("JLC08161H-2116", [.1164,.3,.1528,.3,.1528,.3,.1164],
+        "Signal / GND / signal / power / GND / signal / GND / signal"),
+}
+
+
+class Study:
+    """Read the published physical constraints and netlist without a board generator."""
+    def __init__(self, folder, key):
+        self.output = folder / f"BETTY-{key}.kicad_pcb"
+        self.size = next(r for r in rows("sizes") if r["id"] == key)
+        self.w, self.h = (float(self.size[t + "_mm"]) for t in ("u", "v"))
+        self.x, self.y = round(148.5 - self.w/2, 3), round(95 - self.h/2, 3)
+        self.layers = {"USB": 4, "NET": 4, "MAIN": 8}.get(key, 2)
+        xml = ET.parse(folder/"netlist.xml")
+        self.parts = {c.get("ref"):c for c in xml.findall("./components/comp")}
+        self.signals = {(p.get("ref"),p.get("pin")):n.get("name")
+                        for n in xml.findall("./nets/net") for p in n.findall("node")}
+
+    def point(self, x, y):
+        return k.VECTOR2I(k.FromMM(self.x+x), k.FromMM(self.y+y))
 
 
 def check(folder, key):

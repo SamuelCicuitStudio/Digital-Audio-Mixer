@@ -27,7 +27,7 @@ The [inventory](inventory.csv) contains 294 upstream files, 20 PDFs, twenty-thre
 
 `Intel-Certification.html` explains the certification indicated by the port icon. The ESP-IDF 5.5.1 radio register API is in `Espressif-SDIO.html`. For PC driver development see `Linux-ALSA.html`, `Microsoft-ACX.html`, `Microsoft-DMA.html` and both `Apple-*.json` files. The USB4 compatibility specification describes which features need testing on older hosts.
 
-**Six URLs refused direct download.** The EIO303 JHL8440 excerpt and both older TI community schematics are listed in [the document index](documents.json). The two connector product pages and the Satechi example were also unavailable. The corresponding Hirose and Amphenol drawings are saved as PDFs. HTTP refusal or incomplete downloads are excluded from the inventory. The EIO303 signal assignments can be reviewed locally in [the board source](../../hardware/native_host.py). This is no substitute for an approved device reference or a complete set of lands.
+**Six URLs refused direct download.** The EIO303 JHL8440 excerpt and both older TI community schematics are listed in [the document index](documents.json). The two connector product pages and the Satechi example were also unavailable. The corresponding Hirose and Amphenol drawings are saved as PDFs. HTTP refusal or incomplete downloads are excluded from the inventory. The EIO303 signal assignments can be reviewed locally in [the signal assignments](../../hardware/pin_contract.py). This is no substitute for an approved device reference or a complete set of lands.
 
 ## Restore or check the reference set
 
