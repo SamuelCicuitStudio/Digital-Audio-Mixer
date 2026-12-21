@@ -8,6 +8,7 @@ Open this folder for the installed app. Keep [BETTY Audio](../BETTY-Audio/README
 | [main.dart](lib/main.dart) | Start the Flutter shell with app-local Windows WebView2 data. |
 | [console.dart](lib/console.dart) | Host the offline console. Restrict the platform file bridge to the packaged page. |
 | [session_files.dart](lib/session_files.dart) | Open a user-selected session, bound its size, check its envelope and use the system save dialog. The shared console checks mixer values and asks for confirmation. |
+| [Control session](lib/control_session.dart) | Merge route advertisements by device serial, expire each route, reject previous connection attempts and check role and snapshot revision. No live discovery or device authentication transport yet. |
 | [Session tests](test/session_test.dart) | Check packaged resources, bridge origin and file boundaries. |
 
 ## Build and check
@@ -22,8 +23,11 @@ flutter pub get
 dart analyze lib test
 flutter test --concurrency=1
 flutter build windows --release
+$exe = (Resolve-Path build/windows/x64/runner/Release/betty_control.exe).Path
+$process = Start-Process -FilePath $exe -ArgumentList '--smoke' -WindowStyle Hidden -PassThru -Wait
+if ($process.ExitCode) { throw "BETTY Control startup failed with code $($process.ExitCode)" }
 ```
 
-Windows and Android are first. Use `flutter build apk --debug` for an Android development package. Apple runners need a Mac and platform testing. iOS export is still open. Build identifiers and icons are development defaults. No installer or hardware validation is implied. The [Windows preview](tools/windows-preview/README.md) remains available until the Flutter builds pass the same tests.
+Windows and Android are first. Use `flutter build apk --debug` for an Android development package. Apple runners need a Mac and platform testing. iOS export is still open. The Windows executable accepts `--smoke` for a hidden startup test of navigation, mixer strips, branding and the file bridge. Build identifiers and icons are development defaults. No installer or hardware validation is implied. The [Windows preview](tools/windows-preview/README.md) remains available until the Flutter builds pass the same tests.
 
 [Software overview](../README.md) · [Delivery and platform plan](../../docs/architecture/BETTY-CONTROL.md)
