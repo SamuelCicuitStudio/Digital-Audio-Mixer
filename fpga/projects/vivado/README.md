@@ -2,6 +2,8 @@
 
 **Current mixer and PCIe target** · Run [endpoint.tcl](endpoint.tcl) from `fpga/build/pc` to generate the exact XDMA IP. Next run [c1_live.tcl](c1_live.tcl) in a fresh directory such as `fpga/build/pcmain` under Vivado 2025.2. Use one process at a time. The [implementation guide](../../docs/LIVE-C1.md) covers the 96 LVCMOS18 pads and six dedicated PCIe contacts. Run `bash scripts/pcie.sh` from `fpga` after IP generation and vector preparation. This uses the emitted stub and cannot test electrical link training. No bitstream or programming command runs.
 
+The [combined implementation](../../reports/audit/host-c1.json) passed the 125 MHz constraints on 21 December 2026. In the current workspace `fpga/build/pcm5/route.dcp` is the routed design. It was implemented from `fpga/build/pcm4/synth.dcp` with fresh placement and routing after the EQ change. Both hashes are in the evidence file. The combined target still has [external timing and PCIe IP review items](../../docs/LIVE-C1.md#current-combined-build).
+
 Use Vivado 2025.2 with Artix-7 support on Windows for `xc7a200tfbg484-2`. [Current status and next steps](../../../docs/progress/FPGA-NEXT.md) · [Pin and clock contracts](../../constraints/vivado/README.md) · [Control architecture](../../../docs/architecture/CONTROL-PLAN.md).
 
 ## Revision AE parallel prototype

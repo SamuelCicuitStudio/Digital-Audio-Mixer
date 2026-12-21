@@ -8,11 +8,21 @@
 
 The implementation target now includes the [physical PCIe endpoint, power guard and host selector](../../docs/architecture/HOST-TRANSPORT.md#what-compiles-today). The seven additional pins are in [pcie.xdc](../constraints/vivado/pcie.xdc). The 95-pin numbers below describe the previous measurement only. Never treat these timing or resource values as results for the combined build.
 
-**Timing hold · 21 December 2026.** The last completed 125 MHz combined build routed 128,465 of 128,465 nets with zero route errors. Setup missed on 11 of 214,208 endpoints. Worst slack was −0.130 ns with total negative slack −0.535 ns. Hold met with +0.012 ns. The design used 63,880 LUTs, 67,093 registers, 235 RAM tiles, 312 DSPs, a single GTP and one PCIe hard block.
+**Combined route passed · 21 December 2026.** Vivado 2025.2 routed all 131,537 routable nets with zero routing errors on XC7A200T-2FBG484I. The mixer and PCIe user clock constraints remain at 8 ns. The reference clock constraint is 10 ns. All 102 routed package contacts matched the [MAIN netlist](../../hardware/studio/MAIN/netlist.xml), including the [six GTP balls](../contracts/gtp.csv) and A13 reset.
 
-Seven failures lead from EQ history memory to the residue accumulator in lanes 3, 8 and 11. Four involve the coefficient write enable on lane 8. The revised EQ calculates the correction on history write and registers each complete coefficient write locally. A same-row read can take the previous clock’s write directly. [Cycle comparison](../simulation/live/tb_eq_compare.v) against the frozen implementation matched all 6,144 mono and 7,168 stereo section evaluations, including clipping and bank changes. Combined synthesis with the new EQ used 69,654 LUTs, 69,873 registers, 205 RAM tiles and 312 DSPs. The previous route predates this change. The new implementation uses the same 8 ns clock and crossing constraints. Placement succeeded with an estimated −0.858 ns worst setup slack before physical optimization. This estimate is provisional until routing finishes. All 102 package assignments can be checked against MAIN independently of timing closure.
+| Final check | Measured result |
+| --- | --- |
+| Setup | +0.103 ns worst, 0 failures across 234,643 endpoints |
+| Hold | +0.029 ns worst, 0 failures across 234,473 endpoints |
+| Pulse width | 0.000 ns worst, 0 failures across 81,587 checked endpoints |
+| FIFO bus skew | All 12 passed, minimum slack 2.932 ns |
+| Logic | 65,985 LUTs (49.32%) and 70,582 registers (26.38%) |
+| Memory and arithmetic | 205 of 365 RAM tiles and 312 of 740 DSPs |
+| Serial hardware | One of four GTP channels and one of one PCIe hard blocks |
 
-The twelve skew checks passed. The five earlier critical CDC-10 paths cleared. Two CDC-13 critical findings at the generated PCIe clock select and two generated IP reset findings remain open. Review the 1,592 enable-controlled crossings, 48 partially constrained inputs, missing PERST# input delay and two GTP pulse-width checks. The route does not certify physical timing or the Thunderbolt controller.
+The previous build missed setup on eleven EQ endpoints. The revised EQ calculates the correction on history write and registers each complete coefficient write locally. A same-row read can take the previous clock’s write directly. [Cycle comparison](../simulation/live/tb_eq_compare.v) against the frozen implementation matched all 6,144 mono and 7,168 stereo section evaluations, including clipping and bank changes. The passing implementation started from this revision’s synthesis checkpoint and used fresh placement and routing. No clock constraint was relaxed.
+
+**Physical release remains on hold.** The earlier five CDC-10 findings cleared. Two critical CDC-13 paths reach the generated PCIe clock selector. Review those paths, the two LUT-driven asynchronous resets, 18 multi-bit synchronizer and 1,592 enable-controlled crossing warnings. Timing coverage still flags 48 partially constrained inputs, PERST# without a board delay and two GTP clock pulse-width checks. Review the eight TIMING-18 converter and SAI input/output edge warnings against the actual clocking and board delays. Keep the 478 design-rule warnings and 116 methodology warnings visible. The [audit record](../reports/audit/host-c1.json) preserves the breakdown. No controller qualification, loaded bitstream or physical link is implied.
 
 The live system simulation after the register change checked 60 frames. Matrix publication takes 433 clocks normally and 617 during the tested transition. That leaves 34 clocks in the 651-clock stress case. This simulation does not add a USB sample rate or prove routed timing.
 
