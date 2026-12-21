@@ -1,8 +1,13 @@
 {
   "name": "BETTY-USB",
   "revision": "C1",
-  "title": "USB-C and LEVEL",
+  "title": "USB-C, router study and LEVEL",
   "annotations": [
+    {
+      "ref": "J4",
+      "kind": "pcb",
+      "text": "1 VBUS / 2 GND. Clamp pair."
+    },
     {
       "ref": "RV1",
       "kind": "design",
@@ -21,7 +26,17 @@
     {
       "ref": "J1",
       "kind": "design",
-      "text": "USB 2.0 data only."
+      "text": "Qualify socket and pair loss."
+    },
+    {
+      "ref": "U1",
+      "kind": "design",
+      "text": "HOLD. 16 signals only. No lands, power or NVM."
+    },
+    {
+      "ref": "U1",
+      "kind": "pcb",
+      "text": "TX caps at K23 and K22. Reset stays low."
     },
     {
       "ref": "J1",
@@ -31,7 +46,7 @@
     {
       "ref": "J2",
       "kind": "design",
-      "text": "CC1 and CC2 to MAIN."
+      "text": "CC to MAIN. Reset held."
     },
     {
       "ref": "J2",
@@ -115,7 +130,7 @@
       },
       {
         "reference": "J1",
-        "title": "USB-C / USB 2.0",
+        "title": "USB-C / USB 2.0 and SS",
         "part": "12401610E4#2A",
         "fields": {
           "Datasheet": "https://www.amphenol-cs.com/product/12401610e42a.html",
@@ -134,13 +149,13 @@
           [
             "A2",
             "TX1+",
-            null,
+            "TX1_P",
             "bidirectional"
           ],
           [
             "A3",
             "TX1-",
-            null,
+            "TX1_N",
             "bidirectional"
           ],
           [
@@ -170,7 +185,7 @@
           [
             "A8",
             "SBU1",
-            null,
+            "SBU1",
             "bidirectional"
           ],
           [
@@ -182,13 +197,13 @@
           [
             "A10",
             "RX2-",
-            null,
+            "RX2_N",
             "bidirectional"
           ],
           [
             "A11",
             "RX2+",
-            null,
+            "RX2_P",
             "bidirectional"
           ],
           [
@@ -206,13 +221,13 @@
           [
             "B2",
             "TX2+",
-            null,
+            "TX2_P",
             "bidirectional"
           ],
           [
             "B3",
             "TX2-",
-            null,
+            "TX2_N",
             "bidirectional"
           ],
           [
@@ -242,7 +257,7 @@
           [
             "B8",
             "SBU2",
-            null,
+            "SBU2",
             "bidirectional"
           ],
           [
@@ -254,13 +269,13 @@
           [
             "B10",
             "RX1-",
-            null,
+            "RX1_N",
             "bidirectional"
           ],
           [
             "B11",
             "RX1+",
-            null,
+            "RX1_P",
             "bidirectional"
           ],
           [
@@ -281,13 +296,14 @@
       {
         "reference": "J2",
         "title": "W08 / MAIN J108",
-        "part": "S10B-ZR-SM4A-TF",
+        "part": "FH41-30S-0.5SH(05)",
         "fields": {
-          "Description": "Generic connectable mounting pin connector, single row, 01x10, script generated (kicad-library-utils/schlib/autogen/connector/)",
-          "Manufacturer": "JST",
-          "MPN": "S10B-ZR-SM4A-TF",
-          "Datasheet": "https://www.jst-mfg.com/product/pdf/eng/eZH.pdf",
-          "Footprint": "Connector_JST:JST_ZH_S10B-ZR-SM4A-TF_1x10-1MP_P1.50mm_Horizontal"
+          "Description": "Generic shielded connector, single row, 01x30, script generated (kicad-library-utils/schlib/autogen/connector/)",
+          "Manufacturer": "Hirose",
+          "MPN": "FH41-30S-0.5SH(05)",
+          "Datasheet": "https://www.hirose.com/en/product/p/CL0580-2218-5-05",
+          "Cable": "Shielded FFC, reverse contact faces",
+          "Footprint": "BETTY:FH41-30S"
         },
         "pins": [
           [
@@ -335,32 +351,369 @@
           [
             "8",
             "Pin_8",
-            "VBUS",
-            "passive"
+            "CHASSIS",
+            "power_out"
           ],
           [
             "9",
             "Pin_9",
-            "VBUS",
+            "GND",
             "passive"
           ],
           [
             "10",
             "Pin_10",
-            "CHASSIS",
-            "power_out"
+            "HOST_TX_P",
+            "passive"
           ],
           [
-            "MP",
-            "MountPin",
-            null,
+            "11",
+            "Pin_11",
+            "HOST_TX_N",
+            "passive"
+          ],
+          [
+            "12",
+            "Pin_12",
+            "GND",
+            "passive"
+          ],
+          [
+            "13",
+            "Pin_13",
+            "PCIE_RX_P",
+            "passive"
+          ],
+          [
+            "14",
+            "Pin_14",
+            "PCIE_RX_N",
+            "passive"
+          ],
+          [
+            "15",
+            "Pin_15",
+            "GND",
+            "passive"
+          ],
+          [
+            "16",
+            "Pin_16",
+            "HOST_REF_P",
+            "passive"
+          ],
+          [
+            "17",
+            "Pin_17",
+            "HOST_REF_N",
+            "passive"
+          ],
+          [
+            "18",
+            "Pin_18",
+            "GND",
+            "passive"
+          ],
+          [
+            "19",
+            "Pin_19",
+            "HOST_RESET_N",
+            "passive"
+          ],
+          [
+            "20",
+            "Pin_20",
+            "GND",
+            "passive"
+          ],
+          [
+            "21",
+            "Pin_21",
+            "GND",
+            "passive"
+          ],
+          [
+            "22",
+            "Pin_22",
+            "GND",
+            "passive"
+          ],
+          [
+            "23",
+            "Pin_23",
+            "GND",
+            "passive"
+          ],
+          [
+            "24",
+            "Pin_24",
+            "GND",
+            "passive"
+          ],
+          [
+            "25",
+            "Pin_25",
+            "GND",
+            "passive"
+          ],
+          [
+            "26",
+            "Pin_26",
+            "GND",
+            "passive"
+          ],
+          [
+            "27",
+            "Pin_27",
+            "GND",
+            "passive"
+          ],
+          [
+            "28",
+            "Pin_28",
+            "GND",
+            "passive"
+          ],
+          [
+            "29",
+            "Pin_29",
+            "GND",
+            "passive"
+          ],
+          [
+            "30",
+            "Pin_30",
+            "GND",
+            "passive"
+          ],
+          [
+            "SH",
+            "Shield",
+            "GND",
             "passive"
           ]
         ],
-        "symbol": "Connector_Generic_MountingPin:Conn_01x10_MountingPin"
+        "symbol": "Connector_Generic_Shielded:Conn_01x30_Shielded"
+      },
+      {
+        "reference": "U1",
+        "title": "HOLD / signal study only",
+        "part": "JHL8440",
+        "fields": {
+          "Manufacturer": "Intel",
+          "MPN": "JHL8440",
+          "Datasheet": "https://www.intel.com/content/www/us/en/products/sku/189982/intel-jhl8440-thunderbolt-4-controller/specifications.html",
+          "Assembly": "HOLD - signal subset only, no lands, no power, no image",
+          "Evidence": "Axiomtek EIO303 U17D, sheet 5"
+        },
+        "pins": [
+          {
+            "number": "A11",
+            "name": "PA_TX1_P",
+            "net": "TX1_P",
+            "type": "passive",
+            "side": "Left"
+          },
+          {
+            "number": "B11",
+            "name": "PA_TX1_N",
+            "net": "TX1_N",
+            "type": "passive",
+            "side": "Left"
+          },
+          {
+            "number": "B9",
+            "name": "PA_TX2_P",
+            "net": "TX2_P",
+            "type": "passive",
+            "side": "Left"
+          },
+          {
+            "number": "A9",
+            "name": "PA_TX2_N",
+            "net": "TX2_N",
+            "type": "passive",
+            "side": "Left"
+          },
+          {
+            "number": "A13",
+            "name": "PA_RX1_P",
+            "net": "RX1_P",
+            "type": "passive",
+            "side": "Left"
+          },
+          {
+            "number": "B13",
+            "name": "PA_RX1_N",
+            "net": "RX1_N",
+            "type": "passive",
+            "side": "Left"
+          },
+          {
+            "number": "B7",
+            "name": "PA_RX2_P",
+            "net": "RX2_P",
+            "type": "passive",
+            "side": "Left"
+          },
+          {
+            "number": "A7",
+            "name": "PA_RX2_N",
+            "net": "RX2_N",
+            "type": "passive",
+            "side": "Left"
+          },
+          {
+            "number": "G1",
+            "name": "PA_SBU1",
+            "net": "SBU1",
+            "type": "passive",
+            "side": "Left"
+          },
+          {
+            "number": "G2",
+            "name": "PA_SBU2",
+            "net": "SBU2",
+            "type": "passive",
+            "side": "Left"
+          },
+          {
+            "number": "H23",
+            "name": "RX0_P",
+            "net": "HOST_TX_P",
+            "type": "passive",
+            "side": "Right"
+          },
+          {
+            "number": "H22",
+            "name": "RX0_N",
+            "net": "HOST_TX_N",
+            "type": "passive",
+            "side": "Right"
+          },
+          {
+            "number": "K23",
+            "name": "TX0_P",
+            "net": "ROUTER_TX_P",
+            "type": "passive",
+            "side": "Right"
+          },
+          {
+            "number": "K22",
+            "name": "TX0_N",
+            "net": "ROUTER_TX_N",
+            "type": "passive",
+            "side": "Right"
+          },
+          {
+            "number": "F22",
+            "name": "REF_P",
+            "net": "HOST_REF_P",
+            "type": "passive",
+            "side": "Right"
+          },
+          {
+            "number": "F23",
+            "name": "REF_N",
+            "net": "HOST_REF_N",
+            "type": "passive",
+            "side": "Right"
+          }
+        ]
+      },
+      {
+        "reference": "J4",
+        "title": "W13 / MAIN J113",
+        "part": "BTY-W13-20AWG",
+        "fields": {
+          "Description": "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)",
+          "Manufacturer": "BETTY",
+          "MPN": "BTY-W13-20AWG",
+          "Datasheet": "https://www.molex.com/en-us/products/part-detail/430300007",
+          "Termination": "Captive 20 AWG pair",
+          "Mate": "436450200",
+          "Contact": "430300007",
+          "Footprint": "Connector_Wire:SolderWire-0.5sqmm_1x02_P4.6mm_D0.9mm_OD2.1mm"
+        },
+        "pins": [
+          [
+            "1",
+            "Pin_1",
+            "VBUS",
+            "passive"
+          ],
+          [
+            "2",
+            "Pin_2",
+            "GND",
+            "passive"
+          ]
+        ],
+        "symbol": "Connector_Generic:Conn_01x02"
       }
     ],
-    "components": [],
+    "components": [
+      {
+        "ref": "C1",
+        "kind": "C",
+        "value": "100n",
+        "between": [
+          "ROUTER_TX_P",
+          "PCIE_RX_P"
+        ],
+        "fields": {
+          "Manufacturer": "Yageo",
+          "MPN": "CC0603KRX7R9BB104",
+          "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+          "Package": "0603",
+          "Tolerance": "10%",
+          "Dielectric": "X7R",
+          "Voltage": "50V",
+          "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+        },
+        "support": "U1"
+      },
+      {
+        "ref": "C2",
+        "kind": "C",
+        "value": "100n",
+        "between": [
+          "ROUTER_TX_N",
+          "PCIE_RX_N"
+        ],
+        "fields": {
+          "Manufacturer": "Yageo",
+          "MPN": "CC0603KRX7R9BB104",
+          "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+          "Package": "0603",
+          "Tolerance": "10%",
+          "Dielectric": "X7R",
+          "Voltage": "50V",
+          "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+        },
+        "support": "U1"
+      },
+      {
+        "ref": "R1",
+        "kind": "R",
+        "value": "10K",
+        "between": [
+          "HOST_RESET_N",
+          "GND"
+        ],
+        "fields": {
+          "Manufacturer": "Yageo",
+          "MPN": "RC0603FR-0710KL",
+          "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-0710KL",
+          "Package": "0603",
+          "Tolerance": "1%",
+          "Power": "0.1W",
+          "Voltage": "75V",
+          "Footprint": "Resistor_SMD:R_0603_1608Metric"
+        },
+        "support": "J2"
+      }
+    ],
     "power_nets": [
       "VBUS"
     ],
@@ -370,6 +723,6 @@
     ]
   },
   "policy": {
-    "maxPaper": "A4"
+    "maxPaper": "A3"
   }
 }

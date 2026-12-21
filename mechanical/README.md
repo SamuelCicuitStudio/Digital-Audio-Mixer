@@ -6,6 +6,10 @@ For the [iPad and Android tablet workflow](../docs/FEATURES.md#mix-from-a-tablet
 
 C1 proposes six custom boards and a separate supply bay. The two rear LINK ports and recessed WIFI SETUP switch sit on MAIN. [Switch dimensions and tablet recovery](PACKAGING.md#panel-seating) use the same STEP and panel axes. LEVEL shares the USB board. The antenna attaches to the panel and uses a coax lead. The shell, formed lid, print artwork and internal boards share a single coordinate frame.
 
+## Front STATUS lamp
+
+[See the front](front-view.png) or open the [interactive front view](board-fit.html#front) and choose a STATUS colour. Select W14 in the cable list to inspect its route. One addressable RGB lens sits 16 mm right of WI-FI. The panel retains it. A three-wire lead returns to MAIN without another board. See the [opening and measured model gaps](BOARD-FIT.md#status-and-w14). The sample colour illustrates visibility only.
+
 ## One switched AC inlet
 
 [Open the rear power view](board-fit.html#ac). The standard C14 and local rocker share a single opening, aligned with LINK A/B. Each rack mixer takes one C13 cord. The [SCHURTER KEB2 4302.2002](https://www.schurter.com/en/datasheet/typ_KEB2.pdf#page=3) is the non-illuminated 1.5 mm snap-in candidate. Keep the fit study unpowered.
@@ -20,11 +24,11 @@ C1 proposes six custom boards and a separate supply bay. The two rear LINK ports
 
 ## Pressed lid
 
-[![Recessed silver Betty mark with teal, blue and amber faders](lid-view.png)](top-view.png)
+[![BETTY logo and faders pressed into a single metal lid](lid-view.png)](top-view.png)
 
 Choose **Lid** to inspect the relief. Turn off the lid to see the boards from the same angle. **Artwork** toggles the panel ink. The blank case reference shows the unformed stock profile.
 
-The [forming model](lid.py) follows [Betty.svg](labels/Betty.svg) in an 84 × 84 mm square centred at X 119, D 70 mm. The proposed displacement is 0.60 mm. A 0.03 mm colour film sits inside the recess. The reverse face projects 0.60 mm inside the case. The outer height stays 80 mm. See [forming limits](PACKAGING.md#cover-forming) before quoting tooling.
+The [forming model](lid.py) follows [Betty.svg](labels/Betty.svg) in an 84 × 84 mm square centred at X 119, D 70 mm. The proposed displacement is 0.60 mm. The B, rails and fader caps share the same metal and finish as the lid. The relief has no ink or inlay. The reverse face projects 0.60 mm inside the case. The outer height stays 80 mm. See [forming limits](PACKAGING.md#cover-forming) before quoting tooling.
 
 ## Inspect the model
 
@@ -39,7 +43,7 @@ Use [Enclosure](board-fit.html#angle), [Front](board-fit.html#front), [Rear](boa
 | [Offline 3D viewer](board-fit.html#angle) | Download the HTML and open it locally in a current browser. Drag to orbit, scroll to zoom and toggle the upper cover or feet. Toggle Handles to compare overall width with body width. |
 | [Enclosure STEP](ucs-case-study.step) | Two covers, two loose blank panels and four S feet. Use this first to test shelf and cover clearances. |
 | [Assembly STEP](board-fit.step) | Six boards, panels, connectors, cable paths, supports, formed lid, handles, supply envelope and fan. Panel ink is embedded in the viewer and print files. |
-| [Panel DXF](panel-study.dxf) | Exterior views at 1 drawing unit per mm. Front at X 0 and rear at X 273. The lower views show the boards and fan position. The 42 analog reference circles are separate from 14 trial cuts on TRIAL_CUT and four mounting circles on HANDLES. |
+| [Panel DXF](panel-study.dxf) | Exterior views at 1 drawing unit per mm. Front at X 0 and rear at X 273. The lower views show the boards and fan position. The 42 analog reference circles are separate from 16 trial cuts on TRIAL_CUT and four mounting circles on HANDLES. |
 | [Part bounds](part-bounds.csv) | X, depth and height limits by part in mm. The detailed build writes a second table beside its own STEP. |
 | [Connector coordinates](../docs/architecture/visuals/panel-centres.csv) | All 22 locations measured from each face’s upper left, with Y increasing downward. |
 

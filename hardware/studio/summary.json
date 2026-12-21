@@ -55,7 +55,7 @@
         "components": 8,
         "warnings": 1,
         "links": 159,
-        "seconds": 1.756
+        "seconds": 1.914
       },
       "unconfirmedCapacitors": 0
     },
@@ -111,7 +111,7 @@
         "components": 8,
         "warnings": 1,
         "links": 159,
-        "seconds": 1.398
+        "seconds": 1.75
       },
       "unconfirmedCapacitors": 0
     },
@@ -156,13 +156,13 @@
         "components": 2,
         "warnings": 0,
         "links": 22,
-        "seconds": 0.401
+        "seconds": 0.531
       },
       "unconfirmedCapacitors": 0
     },
     "USB": {
       "project": "BETTY-USB.kicad_pro",
-      "components": 4,
+      "components": 9,
       "pages": 1,
       "structure": {
         "status": "pass",
@@ -170,8 +170,8 @@
         "overview": null,
         "issues": {}
       },
-      "status": "verified",
-      "drawing": "verified",
+      "status": "review",
+      "drawing": "review",
       "erc": {
         "errors": 0,
         "warnings": 0,
@@ -184,24 +184,24 @@
         ],
         "report": "erc.json"
       },
-      "sourcePinsChecked": 43,
+      "sourcePinsChecked": 87,
       "missingPartFacts": 0,
-      "electricalSHA256": "a3dab62bac8a59d7a03aee316aac555eb558c3bc06f46e0fd38d36047a30dca6",
+      "electricalSHA256": "ac7b49d87bdf8c64df3b1330b98b5c115a182633b0e9593f39d9b662f5c7e610",
       "publication": {
         "status": "warning",
-        "engineeringStatus": "pending",
+        "engineeringStatus": "warning",
         "structure": "pass",
         "output": "review",
         "pdf": "detail-views.pdf",
         "manifest": "review-manifest.json",
         "report": "publication-report.json",
         "sourcePDF": "../handoff/BETTY-USB.pdf",
-        "pages": 8,
-        "views": 6,
-        "components": 4,
+        "pages": 4,
+        "views": 2,
+        "components": 9,
         "warnings": 1,
-        "links": 55,
-        "seconds": 0.518
+        "links": 25,
+        "seconds": 2.233
       },
       "unconfirmedCapacitors": 0
     },
@@ -246,30 +246,32 @@
         "components": 2,
         "warnings": 0,
         "links": 34,
-        "seconds": 0.333
+        "seconds": 0.3
       },
       "unconfirmedCapacitors": 0
     },
     "MAIN": {
       "project": "BETTY-MAIN.kicad_pro",
-      "components": 1567,
-      "pages": 58,
+      "components": 1603,
+      "pages": 62,
       "structure": {
-        "status": "pass",
+        "status": "review",
         "overviews": 7,
         "overview": {
           "file": "BETTY-MAIN.kicad_sch",
           "depth": 0,
-          "pins": 228,
-          "visiblePins": 228,
+          "pins": 238,
+          "visiblePins": 238,
           "noConnects": 0,
           "illustratedPins": 0,
           "linkedCards": 6,
           "children": 6,
           "busSegments": 3,
-          "wireSegments": 228
+          "wireSegments": 238
         },
-        "issues": {}
+        "issues": {
+          "unbound_power_flag": 1
+        }
       },
       "status": "review",
       "drawing": "review",
@@ -287,22 +289,22 @@
       },
       "sourcePinsChecked": null,
       "missingPartFacts": 0,
-      "electricalSHA256": "65009f40168797269826fa0d40f051fef7403861b404dc2f7ad713bbd0ce7e95",
+      "electricalSHA256": "64859f1fa6a0a7c3420a4367738c465d2bc6fe92b7bdddb2c43675a9b0bfe8c0",
       "publication": {
         "status": "warning",
         "engineeringStatus": "warning",
-        "structure": "pass",
+        "structure": "review",
         "output": "review",
         "pdf": "detail-views.pdf",
         "manifest": "review-manifest.json",
         "report": "publication-report.json",
         "sourcePDF": "../handoff/BETTY-MAIN.pdf",
-        "pages": 378,
-        "views": 325,
-        "components": 1567,
-        "warnings": 122,
-        "links": 3745,
-        "seconds": 86.026
+        "pages": 391,
+        "views": 337,
+        "components": 1603,
+        "warnings": 125,
+        "links": 3855,
+        "seconds": 167.447
       },
       "unconfirmedCapacitors": 0
     },
@@ -347,16 +349,16 @@
         "components": 3,
         "warnings": 0,
         "links": 32,
-        "seconds": 0.335
+        "seconds": 0.575
       },
       "unconfirmedCapacitors": 0
     }
   },
   "diagram": "system.svg",
   "unmappedBoards": [],
-  "connectionsChecked": 107,
-  "cables": 7,
-  "output": "D:\\Freelancer\\PersonalProject\\Digital-Audio-Mixer\\fpga\\build\\main-c1\\run06",
+  "connectionsChecked": 130,
+  "cables": 8,
+  "output": "D:\\Freelancer\\PersonalProject\\Digital-Audio-Mixer\\fpga\\build\\main-c1\\host05",
   "review": "index.html",
   "harness": "harness.csv",
   "next": "Inspect the native overview for each board and verify cable identities and ratings."

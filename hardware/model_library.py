@@ -14,7 +14,11 @@ def digest(path):
 
 
 def resolve(folder, footprint):
-    catalog = json.loads((HOME/"index.json").read_text(encoding="utf8"))
+    # A staged project may have corrected models still under review. Compare
+    # them with the manifest beside its boards until the set is published.
+    local = folder.parent / "3dmodels" / "index.json"
+    manifest = local if local.is_file() else HOME/"index.json"
+    catalog = json.loads(manifest.read_text(encoding="utf8"))
     info = catalog[footprint]
     filename = info["file"]
     assert Path(filename).name == filename and filename.endswith(".step")

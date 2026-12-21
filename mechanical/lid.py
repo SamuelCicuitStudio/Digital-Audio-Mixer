@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Nominal press displacement and colour fill from the approved Betty mark."""
+"""Use only the outlines of the Betty mark to press both surfaces of the lid."""
 
 import re
 from pathlib import Path
@@ -47,7 +47,6 @@ def profiles(scale, height):
     assert svg.get("viewBox") == "0 0 180 180"
     group = svg.find("{*}g")
     for element in group:
-        color = element.get("fill", group.attrib["fill"])
         if element.tag.endswith("rect"):
             u, v, w, h, r = (
                 float(element.attrib[k]) for k in ("x", "y", "width", "height", "rx")
@@ -67,21 +66,20 @@ def profiles(scale, height):
             assert element.tag.endswith("path")
             path = trace_path(element.attrib["d"], scale)
             shape = path.extrude(height).val()
-        yield shape, color
+        yield shape
 
 
 def press(cover, body, mark):
     """Move both surfaces by the same depth. Tool radii await a forming trial."""
     w, h, d, t = (body[k] for k in ("width", "height", "depth", "wall"))
     depth, scale = mark["depth"], mark["size"] / 180
-    assert 0 < mark["fill"] < depth < t
+    assert 0 < depth < t
 
     def place(s):
         return s.rotate((0, 0, 0), (1, 0, 0), -90).translate((w / 2, h - depth, -d / 2))
 
-    tools = [place(s) for s, _ in profiles(scale, depth + 0.1)]
+    tools = [place(s) for s in profiles(scale, depth + 0.1)]
     formed = cover.cut(*tools).fuse(*(s.translate((0, -t, 0)) for s in tools))
     assert len(formed.Solids()) == 1 and formed.isValid()
     assert abs(formed.Volume() - cover.Volume()) < 0.01
-    colors = [(place(s), c) for s, c in profiles(scale, mark["fill"])]
-    return formed.Solids()[0], colors
+    return formed.Solids()[0]

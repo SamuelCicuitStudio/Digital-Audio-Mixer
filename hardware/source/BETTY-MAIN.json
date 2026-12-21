@@ -42,8 +42,14 @@
     },
     {
       "kind": "pcb",
-      "ref": "J108",
-      "text": "W08 from USB. Keep D pair short."
+      "ref": "J114",
+      "text": "W14  J114. Pin 1 5 V, pin 2 pixel data, pin 3 GND. Secure tail.",
+      "source": "C1 mechanical schedule"
+    },
+    {
+      "kind": "pcb",
+      "ref": "J113",
+      "text": "W13 VBUS and return. Verify latch and current."
     },
     {
       "kind": "pcb",
@@ -60,7 +66,7 @@
     {
       "kind": "design",
       "ref": "U1",
-      "text": "1.8 V I/O. E22 held. Check unused transceivers and boot straps.",
+      "text": "1V8 banks. PCIe lane 0 uses dedicated GTP and A13 reset. E22 held.",
       "source": "FPGA physical map"
     },
     {
@@ -666,7 +672,7 @@
     {
       "kind": "design",
       "ref": "D14",
-      "text": "Do not fit until UVLO, reverse leakage and the W08 harness are qualified.",
+      "text": "Do not fit until UVLO, reverse leakage and the W13 harness are qualified.",
       "source": "DC review"
     },
     {
@@ -746,6 +752,41 @@
       "ref": "U246",
       "text": "Both paths require U43. Clear U82 P15 and P16 before setting directions.",
       "source": "SN74LVC2G08 table 1"
+    },
+    {
+      "kind": "design",
+      "ref": "U91",
+      "text": "Default off. Keep D14 open. Check 2.77 A limit against 2.90 A budget, inrush and exact contract.",
+      "source": "PD review"
+    },
+    {
+      "kind": "pcb",
+      "ref": "U92",
+      "text": "PA8 idle low. Bypass pin 5. W14 to insulated 5 mm pixel leads.",
+      "source": "W14"
+    },
+    {
+      "kind": "design",
+      "ref": "U93",
+      "text": "PERST held low. Require clock, rails and approved router reset source.",
+      "source": "Host review"
+    },
+    {
+      "kind": "pcb",
+      "ref": "J108",
+      "text": "W08. TX caps near FPGA. Check shield and pair loss."
+    },
+    {
+      "kind": "pcb",
+      "ref": "U94",
+      "text": "Review noise, ramp, load and heat. Place 100R at U1 F8. Bypass both GTP rails at U1.",
+      "source": "AMD UG482"
+    },
+    {
+      "kind": "design",
+      "ref": "U95",
+      "text": "HOLD. Confirm termination, EP, jitter, SSC and router clock input before fit.",
+      "source": "Si52112 B3"
     },
     {
       "ref": "U110",
@@ -2144,14 +2185,15 @@
       },
       {
         "reference": "J108",
-        "title": "W08 / 10 contacts",
-        "part": "B10B-ZR",
+        "title": "W08 / shielded tail",
+        "part": "FH41-30S-0.5SH(05)",
         "fields": {
-          "Description": "Generic connector, single row, 01x10, script generated (kicad-library-utils/schlib/autogen/connector/)",
-          "Manufacturer": "JST",
-          "MPN": "B10B-ZR",
-          "Datasheet": "https://www.jst-mfg.com/product/pdf/eng/eZH.pdf",
-          "Footprint": "Connector_JST:JST_ZH_B10B-ZR_1x10_P1.50mm_Vertical"
+          "Description": "Generic shielded connector, single row, 01x30, script generated (kicad-library-utils/schlib/autogen/connector/)",
+          "Manufacturer": "Hirose",
+          "MPN": "FH41-30S-0.5SH(05)",
+          "Datasheet": "https://www.hirose.com/en/product/p/CL0580-2218-5-05",
+          "Cable": "Shielded FFC, reverse contact faces",
+          "Footprint": "BETTY:FH41-30S"
         },
         "pins": [
           [
@@ -2199,23 +2241,211 @@
           [
             "8",
             "Pin_8",
-            "VBUS",
-            "power_out"
+            "CHASSIS",
+            "passive"
           ],
           [
             "9",
             "Pin_9",
-            "VBUS",
+            "GND",
             "passive"
           ],
           [
             "10",
             "Pin_10",
-            "CHASSIS",
+            "HOST_TX_P",
+            "passive"
+          ],
+          [
+            "11",
+            "Pin_11",
+            "HOST_TX_N",
+            "passive"
+          ],
+          [
+            "12",
+            "Pin_12",
+            "GND",
+            "passive"
+          ],
+          [
+            "13",
+            "Pin_13",
+            "PCIE_RX_P",
+            "passive"
+          ],
+          [
+            "14",
+            "Pin_14",
+            "PCIE_RX_N",
+            "passive"
+          ],
+          [
+            "15",
+            "Pin_15",
+            "GND",
+            "passive"
+          ],
+          [
+            "16",
+            "Pin_16",
+            "HOST_REF_P",
+            "passive"
+          ],
+          [
+            "17",
+            "Pin_17",
+            "HOST_REF_N",
+            "passive"
+          ],
+          [
+            "18",
+            "Pin_18",
+            "GND",
+            "passive"
+          ],
+          [
+            "19",
+            "Pin_19",
+            "HOST_RESET_N",
+            "passive"
+          ],
+          [
+            "20",
+            "Pin_20",
+            "GND",
+            "passive"
+          ],
+          [
+            "21",
+            "Pin_21",
+            "GND",
+            "passive"
+          ],
+          [
+            "22",
+            "Pin_22",
+            "GND",
+            "passive"
+          ],
+          [
+            "23",
+            "Pin_23",
+            "GND",
+            "passive"
+          ],
+          [
+            "24",
+            "Pin_24",
+            "GND",
+            "passive"
+          ],
+          [
+            "25",
+            "Pin_25",
+            "GND",
+            "passive"
+          ],
+          [
+            "26",
+            "Pin_26",
+            "GND",
+            "passive"
+          ],
+          [
+            "27",
+            "Pin_27",
+            "GND",
+            "passive"
+          ],
+          [
+            "28",
+            "Pin_28",
+            "GND",
+            "passive"
+          ],
+          [
+            "29",
+            "Pin_29",
+            "GND",
+            "passive"
+          ],
+          [
+            "30",
+            "Pin_30",
+            "GND",
+            "passive"
+          ],
+          [
+            "SH",
+            "Shield",
+            "GND",
             "passive"
           ]
         ],
-        "symbol": "Connector_Generic:Conn_01x10"
+        "symbol": "Connector_Generic_Shielded:Conn_01x30_Shielded"
+      },
+      {
+        "reference": "J114",
+        "title": "W14 / 3 contacts",
+        "part": "B3B-ZR",
+        "fields": {
+          "Description": "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)",
+          "Manufacturer": "JST",
+          "MPN": "B3B-ZR",
+          "Datasheet": "https://www.jst-mfg.com/product/pdf/eng/eZH.pdf",
+          "Footprint": "Connector_JST:JST_ZH_B3B-ZR_1x03_P1.50mm_Vertical"
+        },
+        "pins": [
+          [
+            "1",
+            "Pin_1",
+            "5V",
+            "passive"
+          ],
+          [
+            "2",
+            "Pin_2",
+            "PIXEL_IN",
+            "passive"
+          ],
+          [
+            "3",
+            "Pin_3",
+            "GND",
+            "passive"
+          ]
+        ],
+        "symbol": "Connector_Generic:Conn_01x03"
+      },
+      {
+        "reference": "J113",
+        "title": "W13 / 2 contacts",
+        "part": "436500215",
+        "fields": {
+          "Description": "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)",
+          "Manufacturer": "Molex",
+          "MPN": "436500215",
+          "Datasheet": "https://www.molex.com/en-us/products/part-detail/436500215",
+          "Mate": "436450200",
+          "Contact": "430300007",
+          "Footprint": "Connector_Molex:Molex_Micro-Fit_3.0_43650-0215_1x02_P3.00mm_Vertical"
+        },
+        "pins": [
+          [
+            "1",
+            "Pin_1",
+            "VBUS",
+            "power_out"
+          ],
+          [
+            "2",
+            "Pin_2",
+            "GND",
+            "passive"
+          ]
+        ],
+        "symbol": "Connector_Generic:Conn_01x02"
       },
       {
         "reference": "J109",
@@ -2331,8 +2561,9 @@
           [
             "A13",
             "IO_L10P_T1_16",
-            null,
-            "bidirectional"
+            "PCIE_PERST_N",
+            "bidirectional",
+            "PCIE"
           ],
           [
             "A14",
@@ -2692,7 +2923,7 @@
           [
             "B5",
             "MGTAVTT",
-            null,
+            "MGTAVTT",
             "power_in"
           ],
           [
@@ -2704,7 +2935,7 @@
           [
             "B7",
             "MGTAVTT",
-            null,
+            "MGTAVTT",
             "power_in"
           ],
           [
@@ -2716,7 +2947,7 @@
           [
             "B9",
             "MGTAVTT",
-            null,
+            "MGTAVTT",
             "power_in"
           ],
           [
@@ -2728,7 +2959,7 @@
           [
             "B11",
             "MGTAVTT",
-            null,
+            "MGTAVTT",
             "power_in"
           ],
           [
@@ -2820,7 +3051,7 @@
           [
             "C4",
             "MGTAVTT",
-            null,
+            "MGTAVTT",
             "power_in"
           ],
           [
@@ -2838,20 +3069,22 @@
           [
             "C7",
             "MGTPTXN3_216",
-            null,
-            "bidirectional"
+            "PCIE_TX_N",
+            "bidirectional",
+            "PCIE"
           ],
           [
             "C8",
             "MGTAVTT",
-            null,
+            "MGTAVTT",
             "power_in"
           ],
           [
             "C9",
             "MGTPRXN3_216",
-            null,
-            "bidirectional"
+            "PCIE_RX_N",
+            "bidirectional",
+            "PCIE"
           ],
           [
             "C10",
@@ -2968,14 +3201,15 @@
           [
             "D6",
             "MGTAVCC",
-            null,
+            "MGTAVCC",
             "power_in"
           ],
           [
             "D7",
             "MGTPTXP3_216",
-            null,
-            "bidirectional"
+            "PCIE_TX_P",
+            "bidirectional",
+            "PCIE"
           ],
           [
             "D8",
@@ -2986,13 +3220,14 @@
           [
             "D9",
             "MGTPRXP3_216",
-            null,
-            "bidirectional"
+            "PCIE_RX_P",
+            "bidirectional",
+            "PCIE"
           ],
           [
             "D10",
             "MGTAVCC",
-            null,
+            "MGTAVCC",
             "power_in"
           ],
           [
@@ -3103,8 +3338,9 @@
           [
             "E6",
             "MGTREFCLK0N_216",
-            null,
-            "bidirectional"
+            "PCIE_REF_N",
+            "bidirectional",
+            "PCIE"
           ],
           [
             "E7",
@@ -3115,7 +3351,7 @@
           [
             "E8",
             "MGTAVCC",
-            null,
+            "MGTAVCC",
             "power_in"
           ],
           [
@@ -3240,25 +3476,27 @@
           [
             "F6",
             "MGTREFCLK0P_216",
-            null,
-            "bidirectional"
+            "PCIE_REF_P",
+            "bidirectional",
+            "PCIE"
           ],
           [
             "F7",
             "MGTAVCC",
-            null,
+            "MGTAVCC",
             "power_in"
           ],
           [
             "F8",
             "MGTRREF_216",
-            null,
-            "power_in"
+            "MGTRREF",
+            "power_in",
+            "MGTRREF"
           ],
           [
             "F9",
             "MGTAVCC",
-            null,
+            "MGTAVCC",
             "power_in"
           ],
           [
@@ -5835,8 +6073,9 @@
           [
             "F12",
             "PA8",
-            null,
-            "bidirectional"
+            "STATUS_DATA",
+            "bidirectional",
+            "STATUS"
           ],
           [
             "F13",
@@ -11985,7 +12224,7 @@
           [
             "5",
             "GPIO0",
-            "GND",
+            "PD_ALLOW",
             "passive"
           ],
           [
@@ -19029,7 +19268,7 @@
       },
       {
         "reference": "D14",
-        "title": "DC steering / PD_SINK",
+        "title": "DC steering / PD_PROTECTED",
         "part": "B560C-13-F",
         "fields": {
           "Manufacturer": "Diodes Incorporated",
@@ -19051,7 +19290,7 @@
           [
             "2",
             "A",
-            "PD_SINK",
+            "PD_PROTECTED",
             "passive"
           ]
         ]
@@ -19769,6 +20008,391 @@
             "8",
             "VCC",
             "3V3",
+            "passive"
+          ]
+        ]
+      },
+      {
+        "reference": "U91",
+        "title": "PD sink eFuse / HOLD",
+        "part": "TPS26630PWPR",
+        "fields": {
+          "Manufacturer": "Texas Instruments",
+          "MPN": "TPS26630PWPR",
+          "Datasheet": "https://www.ti.com/lit/ds/symlink/tps2663.pdf",
+          "Footprint": "Package_SO:Texas_PWP0020A"
+        },
+        "pins": [
+          [
+            "1",
+            "IN",
+            "PD_SINK",
+            "passive"
+          ],
+          [
+            "2",
+            "IN",
+            "PD_SINK",
+            "passive"
+          ],
+          [
+            "3",
+            "IN",
+            "PD_SINK",
+            "passive"
+          ],
+          [
+            "4",
+            "B_GATE",
+            null,
+            "passive"
+          ],
+          [
+            "5",
+            "DRV",
+            null,
+            "passive"
+          ],
+          [
+            "6",
+            "IN_SYS",
+            "PD_SINK",
+            "passive"
+          ],
+          [
+            "7",
+            "UVLO",
+            "PD_UV",
+            "passive"
+          ],
+          [
+            "8",
+            "OVP",
+            "PD_OV",
+            "passive"
+          ],
+          [
+            "9",
+            "GND",
+            "GND",
+            "passive"
+          ],
+          [
+            "10",
+            "DVDT",
+            "PD_SLEW",
+            "passive"
+          ],
+          [
+            "11",
+            "ILIM",
+            "PD_ILIM",
+            "passive"
+          ],
+          [
+            "12",
+            "MODE",
+            null,
+            "passive"
+          ],
+          [
+            "13",
+            "SHDN",
+            "PD_ALLOW",
+            "passive"
+          ],
+          [
+            "14",
+            "IMON",
+            null,
+            "passive"
+          ],
+          [
+            "15",
+            "FLT_N",
+            null,
+            "passive"
+          ],
+          [
+            "16",
+            "PGTH",
+            "GND",
+            "passive"
+          ],
+          [
+            "17",
+            "PGOOD",
+            null,
+            "passive"
+          ],
+          [
+            "18",
+            "OUT",
+            "PD_PROTECTED",
+            "power_out"
+          ],
+          [
+            "19",
+            "OUT",
+            "PD_PROTECTED",
+            "passive"
+          ],
+          [
+            "20",
+            "OUT",
+            "PD_PROTECTED",
+            "passive"
+          ],
+          [
+            "21",
+            "EP",
+            "GND",
+            "passive"
+          ]
+        ]
+      },
+      {
+        "reference": "U92",
+        "title": "STATUS / 3V3 to 5V",
+        "part": "SN74AHCT1G125DBVR",
+        "fields": {
+          "Manufacturer": "Texas Instruments",
+          "MPN": "SN74AHCT1G125DBVR",
+          "Datasheet": "https://www.ti.com/lit/ds/symlink/sn74ahct1g125.pdf",
+          "Footprint": "Package_TO_SOT_SMD:SOT-23-5"
+        },
+        "pins": [
+          [
+            "1",
+            "OE_N",
+            "GND",
+            "passive"
+          ],
+          [
+            "2",
+            "A",
+            "STATUS_DATA",
+            "passive"
+          ],
+          [
+            "3",
+            "GND",
+            "GND",
+            "passive"
+          ],
+          [
+            "4",
+            "Y",
+            "STATUS_OUT",
+            "passive"
+          ],
+          [
+            "5",
+            "VCC",
+            "5V",
+            "passive"
+          ]
+        ]
+      },
+      {
+        "reference": "U93",
+        "title": "PCIe reset / 1V8",
+        "part": "SN74LVC1G17DBVR",
+        "fields": {
+          "Manufacturer": "Texas Instruments",
+          "MPN": "SN74LVC1G17DBVR",
+          "Datasheet": "https://www.ti.com/lit/ds/symlink/sn74lvc1g17.pdf",
+          "Footprint": "Package_TO_SOT_SMD:SOT-23-5"
+        },
+        "pins": [
+          [
+            "1",
+            "NC",
+            null,
+            "passive"
+          ],
+          [
+            "2",
+            "A",
+            "HOST_RESET_N",
+            "passive"
+          ],
+          [
+            "3",
+            "GND",
+            "GND",
+            "passive"
+          ],
+          [
+            "4",
+            "Y",
+            "PCIE_PERST_N",
+            "passive"
+          ],
+          [
+            "5",
+            "VCC",
+            "1V8",
+            "passive"
+          ]
+        ]
+      },
+      {
+        "reference": "U94",
+        "title": "GTP termination / 1V2",
+        "part": "AP2112K-1.2TRG1",
+        "fields": {
+          "Manufacturer": "Diodes Incorporated",
+          "MPN": "AP2112K-1.2TRG1",
+          "Datasheet": "https://www.diodes.com/assets/Datasheets/AP2112.pdf",
+          "Footprint": "Package_TO_SOT_SMD:SOT-23-5"
+        },
+        "pins": [
+          [
+            "1",
+            "VIN",
+            "3V3",
+            "passive"
+          ],
+          [
+            "2",
+            "GND",
+            "GND",
+            "passive"
+          ],
+          [
+            "3",
+            "EN",
+            "3V3",
+            "passive"
+          ],
+          [
+            "4",
+            "NC",
+            null,
+            "passive"
+          ],
+          [
+            "5",
+            "VOUT",
+            "MGTAVTT",
+            "power_out"
+          ]
+        ]
+      },
+      {
+        "reference": "Y5",
+        "title": "PCIe clock input",
+        "part": "ASV-25.000MHZ-EJ-T",
+        "fields": {
+          "Manufacturer": "Abracon",
+          "MPN": "ASV-25.000MHZ-EJ-T",
+          "Datasheet": "https://abracon.com/Oscillators/ASV.pdf",
+          "Footprint": "Oscillator:Oscillator_SMD_Abracon_ASV-4Pin_7.0x5.1mm"
+        },
+        "pins": [
+          [
+            "1",
+            "OE",
+            "3V3",
+            "passive"
+          ],
+          [
+            "2",
+            "GND",
+            "GND",
+            "passive"
+          ],
+          [
+            "3",
+            "OUT",
+            "HOST_25M",
+            "passive"
+          ],
+          [
+            "4",
+            "VDD",
+            "3V3",
+            "passive"
+          ]
+        ]
+      },
+      {
+        "reference": "U95",
+        "title": "Common 100 MHz",
+        "part": "SI52112-B3-GM2R",
+        "fields": {
+          "Manufacturer": "Silicon Labs",
+          "MPN": "SI52112-B3-GM2R",
+          "Datasheet": "https://datasheet.octopart.com/SI52112-B3-GM2-Silicon-Laboratories-datasheet-26355162.pdf",
+          "Assembly": "HOLD - check EP and clock termination",
+          "Footprint": "Package_DFN_QFN:DFN-10-1EP_3x3mm_P0.5mm_EP1.65x2.38mm"
+        },
+        "pins": [
+          [
+            "1",
+            "VDD",
+            "3V3",
+            "passive"
+          ],
+          [
+            "2",
+            "XOUT",
+            null,
+            "passive"
+          ],
+          [
+            "3",
+            "XIN",
+            "HOST_25M",
+            "passive"
+          ],
+          [
+            "4",
+            "VSS",
+            "GND",
+            "passive"
+          ],
+          [
+            "5",
+            "VSS",
+            "GND",
+            "passive"
+          ],
+          [
+            "6",
+            "CLK1_P",
+            "GTP_CLK_P",
+            "passive"
+          ],
+          [
+            "7",
+            "CLK1_N",
+            "GTP_CLK_N",
+            "passive"
+          ],
+          [
+            "8",
+            "CLK2_P",
+            "HOST_REF_P",
+            "passive"
+          ],
+          [
+            "9",
+            "CLK2_N",
+            "HOST_REF_N",
+            "passive"
+          ],
+          [
+            "10",
+            "VDD",
+            "3V3",
+            "passive"
+          ],
+          [
+            "11",
+            "EP",
+            "GND",
             "passive"
           ]
         ]
@@ -54288,7 +54912,7 @@
         "kind": "CP",
         "value": "68u",
         "between": [
-          "PD_SINK",
+          "PD_PROTECTED",
           "GND"
         ],
         "fields": {
@@ -54307,7 +54931,7 @@
         "kind": "C",
         "value": "10u",
         "between": [
-          "PD_SINK",
+          "PD_PROTECTED",
           "GND"
         ],
         "fields": {
@@ -56232,6 +56856,566 @@
           "Placement pin": "U423.13"
         },
         "support": "U423"
+      },
+      {
+        "ref": "R592",
+        "kind": "R",
+        "value": "100K",
+        "between": [
+          "PD_SINK",
+          "PD_UV"
+        ],
+        "fields": {
+          "Manufacturer": "Yageo",
+          "MPN": "RT0805BRD07100KL",
+          "Datasheet": "https://www.yageogroup.com/content/datasheet/yu/RT.pdf",
+          "Tolerance": "0.1%",
+          "Power": "0.125W",
+          "Voltage": "150V",
+          "Footprint": "Resistor_SMD:R_0805_2012Metric"
+        },
+        "support": "U91"
+      },
+      {
+        "ref": "R593",
+        "kind": "R",
+        "value": "10K",
+        "between": [
+          "PD_UV",
+          "GND"
+        ],
+        "fields": {
+          "Manufacturer": "Yageo",
+          "MPN": "RT0805BRD0710KL",
+          "Datasheet": "https://www.yageogroup.com/content/datasheet/yu/RT.pdf",
+          "Tolerance": "0.1%",
+          "Power": "0.125W",
+          "Voltage": "150V",
+          "Footprint": "Resistor_SMD:R_0805_2012Metric"
+        },
+        "support": "U91"
+      },
+      {
+        "ref": "R594",
+        "kind": "R",
+        "value": "174K",
+        "between": [
+          "PD_SINK",
+          "PD_OV"
+        ],
+        "fields": {
+          "Manufacturer": "Yageo",
+          "MPN": "RT0805BRD07174KL",
+          "Datasheet": "https://www.yageogroup.com/content/datasheet/yu/RT.pdf",
+          "Tolerance": "0.1%",
+          "Power": "0.125W",
+          "Voltage": "150V",
+          "Footprint": "Resistor_SMD:R_0805_2012Metric"
+        },
+        "support": "U91"
+      },
+      {
+        "ref": "R595",
+        "kind": "R",
+        "value": "10K",
+        "between": [
+          "PD_OV",
+          "GND"
+        ],
+        "fields": {
+          "Manufacturer": "Yageo",
+          "MPN": "RT0805BRD0710KL",
+          "Datasheet": "https://www.yageogroup.com/content/datasheet/yu/RT.pdf",
+          "Tolerance": "0.1%",
+          "Power": "0.125W",
+          "Voltage": "150V",
+          "Footprint": "Resistor_SMD:R_0805_2012Metric"
+        },
+        "support": "U91"
+      },
+      {
+        "ref": "R596",
+        "kind": "R",
+        "value": "6K49",
+        "between": [
+          "PD_ILIM",
+          "GND"
+        ],
+        "fields": {
+          "Manufacturer": "Yageo",
+          "MPN": "RT0805BRD076K49L",
+          "Datasheet": "https://www.yageogroup.com/content/datasheet/yu/RT.pdf",
+          "Tolerance": "0.1%",
+          "Power": "0.125W",
+          "Voltage": "150V",
+          "Footprint": "Resistor_SMD:R_0805_2012Metric"
+        },
+        "support": "U91"
+      },
+      {
+        "ref": "R597",
+        "kind": "R",
+        "value": "10K",
+        "between": [
+          "PD_ALLOW",
+          "GND"
+        ],
+        "fields": {
+          "Manufacturer": "Yageo",
+          "MPN": "RT0805BRD0710KL",
+          "Datasheet": "https://www.yageogroup.com/content/datasheet/yu/RT.pdf",
+          "Tolerance": "0.1%",
+          "Power": "0.125W",
+          "Voltage": "150V",
+          "Footprint": "Resistor_SMD:R_0805_2012Metric"
+        },
+        "support": "U91"
+      },
+      {
+        "ref": "C755",
+        "kind": "C",
+        "value": "100n",
+        "between": [
+          "PD_SINK",
+          "GND"
+        ],
+        "fields": {
+          "Manufacturer": "Yageo",
+          "MPN": "CC0603KRX7R9BB104",
+          "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+          "Package": "0603",
+          "Tolerance": "10%",
+          "Dielectric": "X7R",
+          "Voltage": "50V",
+          "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+        },
+        "support": "U91"
+      },
+      {
+        "ref": "C756",
+        "kind": "C",
+        "value": "10n",
+        "between": [
+          "PD_SLEW",
+          "GND"
+        ],
+        "fields": {
+          "Manufacturer": "Yageo",
+          "MPN": "CC0603KRX7R9BB103",
+          "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB103",
+          "Package": "0603",
+          "Tolerance": "10%",
+          "Dielectric": "X7R",
+          "Voltage": "50V",
+          "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+        },
+        "support": "U91"
+      },
+      {
+        "ref": "C757",
+        "kind": "C",
+        "value": "100n",
+        "between": [
+          "5V",
+          "GND"
+        ],
+        "fields": {
+          "Manufacturer": "Yageo",
+          "MPN": "CC0603KRX7R9BB104",
+          "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+          "Package": "0603",
+          "Tolerance": "10%",
+          "Dielectric": "X7R",
+          "Voltage": "50V",
+          "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+        },
+        "support": "U92"
+      },
+      {
+        "ref": "R598",
+        "kind": "R",
+        "value": "10K",
+        "between": [
+          "STATUS_DATA",
+          "GND"
+        ],
+        "fields": {
+          "Manufacturer": "Yageo",
+          "MPN": "RC0603FR-0710KL",
+          "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-0710KL",
+          "Package": "0603",
+          "Tolerance": "1%",
+          "Power": "0.1W",
+          "Voltage": "75V",
+          "Footprint": "Resistor_SMD:R_0603_1608Metric"
+        },
+        "support": "U92"
+      },
+      {
+        "ref": "R599",
+        "kind": "R",
+        "value": "330R",
+        "between": [
+          "STATUS_OUT",
+          "PIXEL_IN"
+        ],
+        "fields": {
+          "Manufacturer": "Yageo",
+          "MPN": "RC0603FR-07330RL",
+          "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-07330RL",
+          "Package": "0603",
+          "Tolerance": "1%",
+          "Power": "0.1W",
+          "Voltage": "75V",
+          "Footprint": "Resistor_SMD:R_0603_1608Metric"
+        },
+        "support": "U92"
+      },
+      {
+        "ref": "C758",
+        "kind": "C",
+        "value": "100n",
+        "between": [
+          "1V8",
+          "GND"
+        ],
+        "fields": {
+          "Manufacturer": "Yageo",
+          "MPN": "CC0603KRX7R9BB104",
+          "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+          "Package": "0603",
+          "Tolerance": "10%",
+          "Dielectric": "X7R",
+          "Voltage": "50V",
+          "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+        },
+        "support": "U93"
+      },
+      {
+        "ref": "R600",
+        "kind": "R",
+        "value": "10K",
+        "between": [
+          "HOST_RESET_N",
+          "GND"
+        ],
+        "fields": {
+          "Manufacturer": "Yageo",
+          "MPN": "RC0603FR-0710KL",
+          "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-0710KL",
+          "Package": "0603",
+          "Tolerance": "1%",
+          "Power": "0.1W",
+          "Voltage": "75V",
+          "Footprint": "Resistor_SMD:R_0603_1608Metric"
+        },
+        "support": "U93"
+      },
+      {
+        "ref": "C759",
+        "kind": "C",
+        "value": "100n",
+        "between": [
+          "PCIE_TX_P",
+          "HOST_TX_P"
+        ],
+        "fields": {
+          "Manufacturer": "Yageo",
+          "MPN": "CC0603KRX7R9BB104",
+          "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+          "Package": "0603",
+          "Tolerance": "10%",
+          "Dielectric": "X7R",
+          "Voltage": "50V",
+          "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+        },
+        "support": "J108"
+      },
+      {
+        "ref": "C760",
+        "kind": "C",
+        "value": "100n",
+        "between": [
+          "PCIE_TX_N",
+          "HOST_TX_N"
+        ],
+        "fields": {
+          "Manufacturer": "Yageo",
+          "MPN": "CC0603KRX7R9BB104",
+          "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+          "Package": "0603",
+          "Tolerance": "10%",
+          "Dielectric": "X7R",
+          "Voltage": "50V",
+          "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+        },
+        "support": "J108"
+      },
+      {
+        "ref": "C761",
+        "kind": "C",
+        "value": "1u",
+        "between": [
+          "3V3",
+          "GND"
+        ],
+        "fields": {
+          "Manufacturer": "Yageo",
+          "MPN": "CC0603KRX7R8BB105",
+          "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R8BB105",
+          "Package": "0603",
+          "Tolerance": "10%",
+          "Dielectric": "X7R",
+          "Voltage": "25V",
+          "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+        },
+        "support": "U94"
+      },
+      {
+        "ref": "C762",
+        "kind": "C",
+        "value": "1u",
+        "between": [
+          "MGTAVTT",
+          "GND"
+        ],
+        "fields": {
+          "Manufacturer": "Yageo",
+          "MPN": "CC0603KRX7R8BB105",
+          "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R8BB105",
+          "Package": "0603",
+          "Tolerance": "10%",
+          "Dielectric": "X7R",
+          "Voltage": "25V",
+          "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+        },
+        "support": "U94"
+      },
+      {
+        "ref": "R601",
+        "kind": "R",
+        "value": "100R",
+        "between": [
+          "MGTRREF",
+          "MGTAVTT"
+        ],
+        "fields": {
+          "Manufacturer": "Yageo",
+          "MPN": "RC0603FR-07100RL",
+          "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-07100RL",
+          "Package": "0603",
+          "Tolerance": "1%",
+          "Power": "0.1W",
+          "Voltage": "75V",
+          "Footprint": "Resistor_SMD:R_0603_1608Metric"
+        },
+        "support": "U94"
+      },
+      {
+        "ref": "R602",
+        "kind": "R",
+        "value": "0R",
+        "between": [
+          "1V0",
+          "MGTAVCC"
+        ],
+        "fields": {
+          "Manufacturer": "Yageo",
+          "MPN": "RC0603JR-070RL",
+          "Datasheet": "https://yageogroup.com/download/specsheet/RC0603JR-070RL",
+          "Package": "0603",
+          "Tolerance": "5%",
+          "Power": "0.1W",
+          "Voltage": "75V",
+          "Current": "1A",
+          "Resistance limit": "<50mOhm",
+          "Footprint": "Resistor_SMD:R_0603_1608Metric"
+        },
+        "support": "U94"
+      },
+      {
+        "ref": "C763",
+        "kind": "C",
+        "value": "4.7u",
+        "between": [
+          "MGTAVCC",
+          "GND"
+        ],
+        "fields": {
+          "Manufacturer": "Yageo",
+          "MPN": "CC0805KKX7R8BB475",
+          "Datasheet": "https://yageogroup.com/download/specsheet/CC0805KKX7R8BB475",
+          "Package": "0805",
+          "Tolerance": "10%",
+          "Dielectric": "X7R",
+          "Voltage": "25V",
+          "Footprint": "Capacitor_SMD:C_0805_2012Metric",
+          "Bypass target": "U1.D6"
+        },
+        "support": "U1"
+      },
+      {
+        "ref": "C764",
+        "kind": "C",
+        "value": "100n",
+        "between": [
+          "MGTAVCC",
+          "GND"
+        ],
+        "fields": {
+          "Manufacturer": "Yageo",
+          "MPN": "CC0603KRX7R9BB104",
+          "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+          "Package": "0603",
+          "Tolerance": "10%",
+          "Dielectric": "X7R",
+          "Voltage": "50V",
+          "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+          "Bypass target": "U1.D10"
+        },
+        "support": "U1"
+      },
+      {
+        "ref": "C765",
+        "kind": "C",
+        "value": "4.7u",
+        "between": [
+          "MGTAVTT",
+          "GND"
+        ],
+        "fields": {
+          "Manufacturer": "Yageo",
+          "MPN": "CC0805KKX7R8BB475",
+          "Datasheet": "https://yageogroup.com/download/specsheet/CC0805KKX7R8BB475",
+          "Package": "0805",
+          "Tolerance": "10%",
+          "Dielectric": "X7R",
+          "Voltage": "25V",
+          "Footprint": "Capacitor_SMD:C_0805_2012Metric",
+          "Bypass target": "U1.B7"
+        },
+        "support": "U1"
+      },
+      {
+        "ref": "C766",
+        "kind": "C",
+        "value": "100n",
+        "between": [
+          "MGTAVTT",
+          "GND"
+        ],
+        "fields": {
+          "Manufacturer": "Yageo",
+          "MPN": "CC0603KRX7R9BB104",
+          "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+          "Package": "0603",
+          "Tolerance": "10%",
+          "Dielectric": "X7R",
+          "Voltage": "50V",
+          "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+          "Bypass target": "U1.B9"
+        },
+        "support": "U1"
+      },
+      {
+        "ref": "C767",
+        "kind": "C",
+        "value": "100n",
+        "between": [
+          "3V3",
+          "GND"
+        ],
+        "fields": {
+          "Manufacturer": "Yageo",
+          "MPN": "CC0603KRX7R9BB104",
+          "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+          "Package": "0603",
+          "Tolerance": "10%",
+          "Dielectric": "X7R",
+          "Voltage": "50V",
+          "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+        },
+        "support": "Y5"
+      },
+      {
+        "ref": "C768",
+        "kind": "C",
+        "value": "100n",
+        "between": [
+          "GTP_CLK_P",
+          "PCIE_REF_P"
+        ],
+        "fields": {
+          "Manufacturer": "Yageo",
+          "MPN": "CC0603KRX7R9BB104",
+          "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+          "Package": "0603",
+          "Tolerance": "10%",
+          "Dielectric": "X7R",
+          "Voltage": "50V",
+          "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+        },
+        "support": "U95"
+      },
+      {
+        "ref": "C769",
+        "kind": "C",
+        "value": "100n",
+        "between": [
+          "GTP_CLK_N",
+          "PCIE_REF_N"
+        ],
+        "fields": {
+          "Manufacturer": "Yageo",
+          "MPN": "CC0603KRX7R9BB104",
+          "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+          "Package": "0603",
+          "Tolerance": "10%",
+          "Dielectric": "X7R",
+          "Voltage": "50V",
+          "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+        },
+        "support": "U95"
+      },
+      {
+        "ref": "C770",
+        "kind": "C",
+        "value": "100n",
+        "between": [
+          "3V3",
+          "GND"
+        ],
+        "fields": {
+          "Manufacturer": "Yageo",
+          "MPN": "CC0603KRX7R9BB104",
+          "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+          "Package": "0603",
+          "Tolerance": "10%",
+          "Dielectric": "X7R",
+          "Voltage": "50V",
+          "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+        },
+        "support": "U95"
+      },
+      {
+        "ref": "C771",
+        "kind": "C",
+        "value": "100n",
+        "between": [
+          "3V3",
+          "GND"
+        ],
+        "fields": {
+          "Manufacturer": "Yageo",
+          "MPN": "CC0603KRX7R9BB104",
+          "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+          "Package": "0603",
+          "Tolerance": "10%",
+          "Dielectric": "X7R",
+          "Voltage": "50V",
+          "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+        },
+        "support": "U95"
       }
     ],
     "autoSupport": false,
@@ -56247,9 +57431,12 @@
       "AC_24V",
       "AVN5",
       "AVP5",
+      "MGTAVCC",
+      "MGTAVTT",
       "P48",
       "PD_5V",
       "PD_LDO33",
+      "PD_PROTECTED",
       "PD_SINK",
       "PH_REG",
       "VBUS",
@@ -56539,7 +57726,7 @@
       "id": "Control_2",
       "title": "USB-C / CC detection and PD",
       "blocks": [
-        "J108",
+        "J113",
         "U5",
         "U85"
       ]
@@ -56991,7 +58178,8 @@
       "blocks": [
         "U86",
         "D13",
-        "D14"
+        "D14",
+        "U91"
       ]
     },
     {
@@ -57017,6 +58205,37 @@
         "J110",
         "J111",
         "F1"
+      ]
+    },
+    {
+      "id": "Indicator_Detail",
+      "title": "STATUS / front lamp",
+      "blocks": [
+        "U92",
+        "J114"
+      ]
+    },
+    {
+      "id": "Host_Detail",
+      "title": "W08 / PCIe, USB and reset",
+      "blocks": [
+        "J108",
+        "U93"
+      ]
+    },
+    {
+      "id": "GTP_Detail",
+      "title": "GTP / analog supply and calibration",
+      "blocks": [
+        "U94"
+      ]
+    },
+    {
+      "id": "HostClock_Detail",
+      "title": "PCIe / common reference",
+      "blocks": [
+        "U95",
+        "Y5"
       ]
     },
     {
@@ -57236,7 +58455,7 @@
       ],
       "Supervisor": [
         "J104",
-        "J108",
+        "J113",
         "U2",
         "U3",
         "U5",
@@ -57252,6 +58471,8 @@
         "U15",
         "U88",
         "U89",
+        "U92",
+        "J114",
         "I2C_R258_R257",
         "Group_C472",
         "Group_R256",
@@ -57286,7 +58507,12 @@
         "Group_R233",
         "Group_R234",
         "Group_R235",
-        "Group_R236"
+        "Group_R236",
+        "J108",
+        "U93",
+        "U94",
+        "U95",
+        "Y5"
       ],
       "DC_Rails": [
         "J109",
@@ -57304,6 +58530,7 @@
         "U86",
         "D13",
         "D14",
+        "U91",
         "U87",
         "U90",
         "J110",

@@ -19,8 +19,8 @@ export const body = {
   grooveWidth: 2,
   grooveDepth: 1,
 };
-// Centred 180-unit artwork, displacement of both lid faces and illustrative colour film.
-export const lidMark = { size: 84, depth: 0.6, fill: 0.03 };
+// Form a recess in the lid. Both surfaces move together.
+export const lidMark = { size: 84, depth: 0.6 };
 export const outerRadius = body.innerRadius + body.wall;
 export const panelInset = body.grooveOffset + (body.grooveWidth - body.panel) / 2;
 export const analogFit = { halfWidth: 12.8, outer: 12.8, terminal: 16.1, bore: 22, fixing: 3.2, pitch: 19.8 };
@@ -69,17 +69,19 @@ export const blanks = {
   TOP: [7.5, 202.5, 6, 38, 42.85, 44.45],
   BOT: [7.5, 202.5, 6, 38, 35.55, 37.15],
   NET: [203.5, 231.5, 6.6, 37, 31.85, 33.45],
-  USB: [203.5, 232.35, 6, 28, 22, 23.6],
+  USB: [203.5, 232.35, 6, 38, 22, 23.6],
   HP: [216.25, 217.85, 6, 36, 3.9, 20.1],
 };
-export const mainPosts = [[91, 45], [224.5, 52], [91, 98], [223, 125]];
-export const usbStuds = [[206.5, 18.05], [228.5, 26.5]];
+export const mainPosts = [[91, 45], [225.3, 52], [91, 98], [223, 125]];
+export const mainPostDiameter = 5.0;
+export const usbStuds = [[206.25, 19.25], [228.5, 26.5]];
 export const rearReliefs = [[86, 94.5, 126.4], [119, 126.5, 126.4]];
 export const serviceSpace = [182, 218, 54, 80, blanks.MAIN[5], blanks.MAIN[5] + 12];
 const usbAxis = +(body.height - blanks.USB[5] - 1.58).toFixed(2);
 // Controls fit in the strip beyond the Main pair. Dimensions refer to the body.
 export const frontFeatures = [
   ['antenna', 210.5, 10.5, 'WI-FI', 12, 12],
+  ['indicator', 226.5, 10.5, 'STATUS', 7, 7],
   ['jack', 217.5, 34, 'NETWORK', 29, 34],
   ['usb', 210.5, usbAxis, 'USB-C', 15.5, 9],
   ['phones', 209.75, 69.25, 'MAIN PHONES', 14.7, 15.2],
@@ -106,14 +108,14 @@ export const rearFeatures = [
 const items = [...analog, ...frontFeatures, ...rearFeatures];
 const close = (a, b) => assert.ok(Math.abs(a - b) < 1e-6, a + ' vs ' + b);
 export function panelSchedule() {
-  assert.equal(items.length, 23);
+  assert.equal(items.length, 24);
   assert.deepEqual(
     rearFeatures.map((p) => p.name),
     ['WIFI SETUP', 'LINK A', 'LINK B', 'IEC IN'],
   );
   assert.deepEqual(
     frontFeatures.map((p) => p.name),
-    ['WI-FI', 'NETWORK', 'USB-C', 'MAIN PHONES', 'PHONES LEVEL'],
+    ['WI-FI', 'STATUS', 'NETWORK', 'USB-C', 'MAIN PHONES', 'PHONES LEVEL'],
   );
   assert.equal(new Set(items.map((p) => p.face + p.name)).size, items.length);
   close(

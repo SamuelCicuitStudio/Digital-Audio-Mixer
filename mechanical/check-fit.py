@@ -2,6 +2,7 @@
 """Reimport the fit models. Optionally measure the two supplier models in local coordinates."""
 
 import argparse
+import math
 import csv
 import runpy
 from pathlib import Path
@@ -60,13 +61,9 @@ for filename in models:
         ):
             assert lid.isInside((x, y, z)) == inside, (filename, x, y, z)
     if not is_case:
-        fills = [r for r in rows if r["name"].startswith("CASE_Betty_fill_")]
-        assert len(fills) == 10
-        assert all(
-            r["group"] == "cover"
-            and abs(float(r["y_max"]) - (geo["H"] - press_depth + mark["fill"])) < 1e-5
-            for r in fills
-        )
+        # One continuous cover. No extra solids for lettering or faders.
+        cover, = [r for r in rows if r["group"] == "cover"]
+        assert int(cover["solids"]) == 1 and "fill" not in mark
     b = shape.BoundingBox()
     bounds = [
         round(getattr(b, n), 3)
@@ -106,7 +103,10 @@ for c, (x, y, d) in zip(holes, geo["panel_pattern"](), strict=True):
 print("42 DXF reference circles match the panel schedule", flush=True)
 
 trial = [c for c in doc.modelspace() if c.dxf.layer == "TRIAL_CUT"]
-assert len(trial) == 15
+assert len(trial) == 16
+assert any(t.dxftype() == "CIRCLE" and
+           math.dist((t.dxf.center.x, t.dxf.center.y, t.dxf.radius),
+                     (226.5, 69.5, 2.6)) < 1e-6 for t in trial), "Missing STATUS opening"
 assert any(
     t.dxftype() == "CIRCLE"
     and abs(t.dxf.center.x - 209.75) < 1e-6
@@ -139,7 +139,7 @@ for obj, (face, name, x, y, w, h, r) in zip(
 assert {(round(c.dxf.center.x,3),round(c.dxf.center.y+165,3),c.dxf.radius)
         for c in doc.modelspace().query("CIRCLE") if c.dxf.layer=="POWER"} == {
         (x,d,1.6) for x,d in population.PSU_FEET}
-print("15 case cuts and four supply mounting centres match the schedule", flush=True)
+print(f"{len(trial)} case cuts and four supply mounting centres match the schedule", flush=True)
 
 assert (
     len([c for c in doc.modelspace().query("CIRCLE") if c.dxf.layer == "HANDLES"]) == 4

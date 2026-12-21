@@ -58,6 +58,8 @@ def fitted(fp,back,shape,cache):
         if not sections:
             issues.add("no section "+str(plane))
             continue
+        if fp[1].startswith("Oscillator:Oscillator_SMD_Abracon_ASV") and len(sections)==1:
+            issues.add("body only at contact plane")
         # Bounding rectangles of individual sections are a registration
         # screen. They cannot certify plated hole tolerance or paste area.
         u,v,a,b=min(sections,key=lambda t:math.dist((x,y),t[:2]))
@@ -94,9 +96,13 @@ def supply_distances(board,owner):
     with (Path(__file__).parent/"source/bypass.csv").open(encoding="utf8") as f:
         aims={r["capacitor"]:r["proposed_pin"] for r in csv.DictReader(f)
               if r["proposed_pin"].startswith(owner+".")}
+    if owner=="U1":
+        # Only the four transceiver rail sites are placed at this stage.
+        aims={ref:ball for ref,ball in aims.items() if ref+".1" in pads}
+        assert set(aims)=={"C763","C764","C765","C766"}
     shared={"C472":"U2.L7","C473":"U2.K11","C474":"U2.F11"} if owner=="U2" else {}
     aims.update(shared)
-    assert len(aims)=={"U2":30,"U6":4}[owner]
+    assert len(aims)=={"U2":30,"U6":4,"U1":4}[owner]
     results=[]
     for ref,ball in sorted(aims.items()):
         target=pads[ball]
@@ -140,7 +146,11 @@ def check(root,report,preview=False):
             if fp[1] not in models:
                 print(key,ref,path.name,flush=True)
                 s=cq.importers.importStep(str(path)).val()
-                assert s.Solids() and s.Volume()>0,path
+                # A STEP assembly may start with an empty grouping node.
+                # Check every solid without relying on the first child.
+                solids=s.Solids()
+                assert solids and all(solid.Volume()>0 for solid in solids),path
+                s=cq.Compound.makeCompound(solids)
                 models[fp[1]]=s
             shape=models[fp[1]]
             box=shape.BoundingBox()
@@ -160,7 +170,7 @@ def check(root,report,preview=False):
                 if min(b.xmax-lim.xmin,lim.xmax-b.xmin,b.ymax-lim.ymin,lim.ymax-b.ymin,
                        b.zmax-lim.zmin,lim.zmax-b.zmin) <= .001:
                     continue
-                vol=shape.intersect(old).Volume()
+                vol=sum(solid.Volume() for solid in shape.intersect(old).Solids())
                 if vol>.001:
                     clashes.append((key,prior,ref,round(vol,4)))
                     print("Intersection",clashes[-1],flush=True)
@@ -185,10 +195,12 @@ def check(root,report,preview=False):
     # MAIN is the last project above.
     writer(report/"stm32.csv",supply_distances(board,"U2"))
     writer(report/"hyperram.csv",supply_distances(board,"U6"))
+    writer(report/"gtp.csv",supply_distances(board,"U1"))
     writer(report/"placements.csv",sorted(reviewed,key=lambda r:(r["board"],r["ref"])))
     writer(report/"unplaced.csv",sorted(unplaced,key=lambda r:(r["board"],r["ref"])))
     print(len(reviewed),Counter(r["origin"] for r in reviewed),len(unplaced),"unplaced",flush=True)
-    assert set(models)==set(index) and not clashes,clashes
+    assert set(models)==set(index), sorted(set(index).symmetric_difference(models))
+    assert not clashes,clashes
 
 
 if __name__=="__main__":

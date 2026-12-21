@@ -8,12 +8,12 @@
 
 | View | Check |
 | --- | --- |
-| [Front](02-front.svg) · [Rear](03-rear.svg) | NETWORK on the front and LINK A/B on the rear. One Wi-Fi antenna. |
+| [Front](02-front.svg) · [Rear](03-rear.svg) | NETWORK on the front and LINK A/B on the rear. One Wi-Fi antenna and a panel-mounted RGB STATUS lamp. |
 | [Top](04-enclosure.svg) · [Sides](05-side.svg) · [Pressed lid](../../../mechanical/lid-view.png) | Body footprint, stock side profile and lid detail. The assembly adds fan slots. |
 | [Connector guide](06-connectors.svg) · [Cable clearance](07-dimensions.svg) | XLR or 6.35 mm jack in each direction. |
 | [Rack](23-rack.svg) · [Stack](16-stack.svg) | One box per 2U tray, up to six units with five jumpers. |
 | [Internal plan](../../../mechanical/board-plan.svg) · [Chassis](26-chassis.svg) · [Orthographic study](29-envelope.svg) | Board limits, fan and enclosure dimensions. |
-| [Panel coordinates](panel-centres.csv) · [Contact study](30-panel-check.svg) | Two fixed Main connectors, twelve combo sockets and eight service and control features. Resolve panel contacts before cutting. |
+| [Panel coordinates](panel-centres.csv) · [Contact study](30-panel-check.svg) | Two fixed Main connectors, twelve combo sockets and ten service and control features. Resolve panel contacts before cutting. |
 
 ## Signal paths
 

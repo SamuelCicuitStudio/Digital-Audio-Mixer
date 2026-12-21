@@ -20,6 +20,7 @@ aside{background:#fff;overflow:auto;border-left:1px solid #cddbe0;padding:17px;s
 h1{font-size:21px;margin:4px 0;letter-spacing:-.02em;line-height:1.17}
 h2{font-size:11px;margin:18px 0 8px;text-transform:uppercase;letter-spacing:.1em;color:#4e6470}
 p{margin:.6em 0;color:#465f6c}aside button{width:100%;text-align:left;font-size:13px;padding:9px 8px;display:flex;align-items:center;gap:8px;margin:5px 0}
+#lampPreview{width:100%;margin:6px 0;min-width:0;color:#183444;background:#fff}
 aside button span{margin-left:auto;text-align:right;font-size:12px;font-weight:430}aside small{display:block;color:#54707e;font-size:12px}
 i{display:block;flex:none;width:9px;height:16px;border-radius:3px}.size{font-size:17px;color:#056456;font-weight:630;margin:8px 0}
 .note{background:#f1f5f6;padding:10px;border-radius:7px;font-size:13px;margin-top:9px}
@@ -69,6 +70,18 @@ $("pick").innerHTML=Object.entries(choices).map(([id,t])=>'<option value="'+id+'
 let picks=[];
 let focus="ALL",mode="inside",selected="",heading=-.38,tilt=.89,zoom=1,pan=[0,0],drag=null,parts=[],hit,queued=false,ratio,project,sw,sh;
 const clr=s=>s.match(/[a-f0-9]{2}/ig).map(v=>parseInt(v,16));
+const lampStates=[
+ ["#44e1db","Cyan · Native audio target"],
+ ["#4485ff","Blue · USB audio"],
+ ["#37d37e","Green · Ethernet audio"],
+ ["#fff5de","White · Local mix"],
+ ["#ffad24","Amber pulse · Power or hold"],
+ ["#c56afa","Violet pulse · Update"],
+ ["#fa3442","Red double flash · Fault"],
+ ["#ffffff","White pulses · Identify"],
+ ["#465865","Unlit"]
+];
+let lampIndex=0;
 const strip=["NET","USB","HP"],active=b=>focus==="ALL"||focus===b||focus==="STRIP"&&strip.includes(b);
 const related=r=>focus==="ALL"||r.ends.some(active);
 const fmt=a=>a.join(" · "),size=b=>boards[b].size.slice(0,2).join(" × ");
@@ -90,7 +103,7 @@ function shown(p){
  if(b==="BAY"&&!check("supply"))return false;
  if(type==="shell")return check("case");
  if(type==="panel")return check("plates");
- if(k==="RF")return focus==="ALL"||focus==="STRIP";
+ if(k==="RF"||k==="STATUS")return focus==="ALL"||focus==="STRIP";
  return active(b);
 }
 // Sample each print on the exterior panel only. The identity and depth
@@ -137,7 +150,7 @@ async function load(){
   const v=new Float32Array(3*n),ids=new Uint16Array(3*m);
   for(let a=0;a<v.length;a++,j+=2)v[a]=view.getInt16(j,true)/100;
   for(let a=0;a<ids.length;a++,j+=2)ids[a]=view.getUint16(j,true);
-  parts.push({b,k,type,v,ids,c:clr(color),i:parts.length+1,t:new Float32Array(v.length)});
+  parts.push({b,k,type,v,ids,lens:k==="STATUS"&&color===lampStates[0][0],c:clr(color),i:parts.length+1,t:new Float32Array(v.length)});
  }
  if(j!==view.byteLength)throw Error("Unexpected mesh data");
  new ResizeObserver(draw).observe(can);
@@ -190,7 +203,7 @@ function paint(){
  for(const p of list){
   const {t,ids}=p;
   const highlight=selected&&(p.k===selected||selected===p.b);
-  const [red,green,blue]=highlight?[255,163,31]:p.c;
+  const [red,green,blue]=p.lens?clr(lampStates[lampIndex][0]):highlight?[255,163,31]:p.c;
   for(let i=0;i<t.length;i+=3){t[i]=sx+t[i]*sc;t[i+1]=sy+t[i+1]*sc;t[i+2]*=sc}
   for(let i=0;i<ids.length;i+=3){
    const a=3*ids[i],b=3*ids[i+1],c=3*ids[i+2];
@@ -278,6 +291,7 @@ function annotations(scale){
   if(selected){
    if(model.packages[selected])label("MAIN",selected,model.packages[selected].origin,"#8f4a04");
    for(const r of ports.filter(r=>r.key===selected&&active(r.board)))label(r.board,r.board+" · "+r.key,[r.X,r.D,r.Y],"#8f4a04");
+   if(selected==="W14"&&focus==="ALL")label("CASE","STATUS",[226.5,4.75,69.5]);
    if(selected==="W10"&&focus==="ALL")label("CASE","RF",[210.5,4.75,69.5]);
   }else if(mode==="bay"){
    if(check("supply")){
@@ -300,7 +314,7 @@ function annotations(scale){
    for(const b of keys)label(b,b,positions[b],boards[b].color);
    if(check("supply"))label("BAY","24 V supply",[54,58,32.5]);
   }else{
-   for(const r of ports.filter(r=>(active(r.board)||focus==="STRIP"&&r.key==="RF")&&(focus!=="ALL"||(r.datum==="panel axis"&&r.faces===(mode==="rear"?"+D":"-D"))))){
+   for(const r of ports.filter(r=>(active(r.board)||focus==="STRIP"&&["RF","STATUS"].includes(r.key))&&(focus!=="ALL"||(r.datum==="panel axis"&&r.faces===(mode==="rear"?"+D":"-D"))))){
     const face=r.faces==="-Y"||r.key==="W02"&&r.board==="BOT"?"lower":r.faces==="+Y"?"upper":"";
     const txt=boards[focus]&&face?r.key+" · "+face:r.key;
     label(r.board,txt,[r.X,r.D,r.Y],boards[r.board]?.color,r.key);
@@ -350,10 +364,15 @@ function info(){
  if(b){
   out+='<small>'+focus+' &nbsp; / &nbsp; '+b.axes.split(" ").join(" × ")+'</small><h1>'+b.title+'</h1><div class="size">'+b.size.join(" × ")+' mm</div><small>Origin X · D · Y &nbsp; '+fmt([b.bounds[0],b.bounds[2],b.bounds[4]])+'</small><p>'+b.note+'</p><button data-measure="yes">Show board dimensions</button>';
  }else{
-  out+=focus==="ALL"?'<h1>Six boards in one case</h1><div class="size">238 × 140 × 80 mm</div><small>Width × depth × height</small><p>Pick a board to isolate it. Open a cable to see both ends.</p>':'<h1>Front cluster</h1><p>NET sits above USB and LEVEL. PHONES turns sideways below them. The antenna anchors to the panel.</p>';
+  out+=focus==="ALL"?'<h1>Six boards in one case</h1><div class="size">238 × 140 × 80 mm</div><small>Width × depth × height</small><p>Pick a board to isolate it. Open a cable to see both ends.</p>':'<h1>Front cluster</h1><p>NET sits above USB and LEVEL. PHONES turns sideways below them. The antenna and STATUS lens mount to the panel.</p>';
+  if(mode==="front"||focus==="STRIP"||selected==="STATUS"){
+   out+='<div class="note"><label for="lampPreview"><b>STATUS</b> · Colour preview</label><select id="lampPreview">'+
+    lampStates.map(([,text],i)=>'<option value="'+i+'"'+(i===lampIndex?' selected':'')+'>'+text+'</option>').join("")+
+    '</select><small>Static examples only. W14 connects the panel lamp to MAIN. No separate PCB.</small></div>';
+  }
   if(focus==="ALL"&&exterior(mode)&&mode!=="ac"){
    out+='<p>Open <b>Inside</b> for the harnesses or turn off the lid here. All views share the six board locations.</p>';
-   out+='<div class="note">Body with handles · 278 mm wide<br>Height with feet · 83 mm<br>Lid relief · '+model.lid.depth+' mm<br>Print the overlays at 100% and verify both 50 mm scales.</div>';
+   out+='<div class="note">Body with handles · 278 mm wide<br>Height with feet · 83 mm<br>Pressed lid · '+model.lid.depth+' mm recess in the same metal<br>Print the overlays at 100% and verify both 50 mm scales.</div>';
   }
   if(mode==="ac"){
    out='<small>Rear panel</small><h1>AC power</h1><div class="size">One switched IEC inlet</div>';
@@ -385,14 +404,14 @@ function info(){
    out+=' · '+span.innerHTML+'<p>MAIN · '+(pkg.face==="F"?"front":"back")+' · '+pkg.height+' mm high</p><small>Footprint origin X / D / Y<br>'+fmt(pkg.origin)+' mm</small>';
   }
   if(r)out+=" · "+r.ends.join(" ↔ ")+"<p>"+r.section+" mm envelope · "+r.length+" mm path</p><small>Guide only. Allow for mating depth, strain relief and service slack.</small>";
-  for(const p of ports.filter(p=>p.key===selected||(selected==="W10"&&p.key==="RF")))out+='<p><b>'+p.board+' · '+p.part+'</b><br>'+p.datum+' · '+p.faces+'<br>X '+p.X+' &nbsp; D '+p.D+' &nbsp; Y '+p.Y+(p.u!==""?'<br>Local '+fmt([p.u,p.v,p.normal]):"")+(p.datum==="panel axis"?'<br>Outside from left / top&nbsp; '+(p.faces==="+D"?(238-p.X).toFixed(2):p.X)+' / '+(80-p.Y).toFixed(2):"")+'</p><small>'+p.retention+'</small>';
+  for(const p of ports.filter(p=>p.key===selected||(selected==="W10"&&p.key==="RF")||(selected==="W14"&&p.key==="STATUS")))out+='<p><b>'+p.board+' · '+p.part+'</b><br>'+p.datum+' · '+p.faces+'<br>X '+p.X+' &nbsp; D '+p.D+' &nbsp; Y '+p.Y+(p.u!==""?'<br>Local '+fmt([p.u,p.v,p.normal]):"")+(p.datum==="panel axis"?'<br>Outside from left / top&nbsp; '+(p.faces==="+D"?(238-p.X).toFixed(2):p.X)+' / '+(80-p.Y).toFixed(2):"")+'</p><small>'+p.retention+'</small>';
   const contact=/^F\d\d$/.test(selected)?0.245:/^MAIN-[LR]$/.test(selected)?0.507:selected==="NETWORK"?0.611:0;
   if(contact)out+='<div class="warn">Supplier model intersects the trial panel by up to '+contact+' mm. Check the seat before cutting.</div>';
   out+='<button data-key="'+selected+'">Clear highlight</button></div>';
  }
  if(focus!=="ALL"){
   out+='<h2>Panel axes · X / Y</h2>';
-  for(const p of ports.filter(p=>p.datum==="panel axis"&&(active(p.board)||focus==="STRIP"&&p.key==="RF")))out+=button(p.key,p.key,p.X+" / "+p.Y,boards[p.board]?.color||"#647991","key");
+  for(const p of ports.filter(p=>p.datum==="panel axis"&&(active(p.board)||focus==="STRIP"&&["RF","STATUS"].includes(p.key))))out+=button(p.key,p.key,p.X+" / "+p.Y,boards[p.board]?.color||"#647991","key");
  }
  out+='<h2>Cable paths</h2>';
  for(const r of cables.filter(related))out+=button(r.key,r.key,r.ends.join(" ↔ "),r.color,"key");
@@ -446,6 +465,9 @@ function mark(key){
  const side=$("detail").parentNode;side.scrollTop= Math.max(0,($("detail").querySelector(".note")?.offsetTop||0)-side.offsetTop-20);
 }
 $("pick").onchange=e=>choose(e.target.value);
+$("detail").onchange=e=>{
+ if(e.target.id==="lampPreview"){lampIndex=e.target.selectedIndex;draw()}
+};
 $("detail").onclick=e=>{const b=e.target.closest("button");if(b?.dataset.measure){selected="";$("cables").checked=false;camera(focus==="HP"?"right":"top")}else if(b)b.dataset.pick?choose(b.dataset.pick):mark(b.dataset.key)};
 for(const el of document.querySelectorAll("[data-mode]"))el.onclick=()=>camera(el.dataset.mode);
 for(const el of document.querySelectorAll("input"))el.onchange=()=>{
@@ -481,7 +503,7 @@ can.onpointerup=e=>{
   const p=parts[hit[Math.floor(e.offsetX*ratio)+can.width*Math.floor(e.offsetY*ratio)]-1];
   if(p){
    if(p.type==="package"){if(focus!=="MAIN")choose("MAIN");mark(p.k)}
-   else if(p.type==="lead"||p.k==="RF")mark(p.k);
+   else if(p.type==="lead"||p.k==="RF"||p.k==="STATUS")mark(p.k);
    else if(boards[p.b]&&focus!==p.b)choose(p.b);
    else if(ports.some(r=>p.k===r.key))mark(p.k);
   }

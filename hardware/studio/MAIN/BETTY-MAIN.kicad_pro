@@ -1,1400 +1,256 @@
 {
-  "board": {
-    "3dviewports": [],
-    "ipc2581": {
-      "bom_rev": "",
-      "dist": "",
-      "distpn": "",
-      "internal_id": "",
-      "mfg": "",
-      "mpn": "",
-      "sch_revision": "C1"
-    },
-    "layer_pairs": [],
-    "layer_presets": [],
-    "viewports": []
-  },
-  "boards": [],
-  "component_class_settings": {
-    "assignments": [],
-    "meta": {
-      "version": 0
-    },
-    "sheet_component_classes": {
-      "enabled": false
-    }
-  },
-  "cvpcb": {
-    "equivalence_files": []
-  },
-  "erc": {
-    "erc_exclusions": [],
-    "meta": {
-      "version": 0
-    },
-    "pin_map": [
-      [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        0,
-        2
-      ],
-      [
-        0,
-        2,
-        0,
-        1,
-        0,
-        0,
-        1,
-        0,
-        2,
-        2,
-        2,
-        2
-      ],
-      [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        1,
-        0,
-        1,
-        0,
-        1,
-        2
-      ],
-      [
-        0,
-        1,
-        0,
-        0,
-        0,
-        0,
-        1,
-        1,
-        2,
-        1,
-        1,
-        2
-      ],
-      [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        0,
-        2
-      ],
-      [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        2
-      ],
-      [
-        1,
-        1,
-        1,
-        1,
-        1,
-        0,
-        1,
-        1,
-        1,
-        1,
-        1,
-        2
-      ],
-      [
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        0,
-        2
-      ],
-      [
-        0,
-        2,
-        1,
-        2,
-        0,
-        0,
-        1,
-        0,
-        2,
-        2,
-        2,
-        2
-      ],
-      [
-        0,
-        2,
-        0,
-        1,
-        0,
-        0,
-        1,
-        0,
-        2,
-        0,
-        0,
-        2
-      ],
-      [
-        0,
-        2,
-        1,
-        1,
-        0,
-        0,
-        1,
-        0,
-        2,
-        0,
-        0,
-        2
-      ],
-      [
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2,
-        2
-      ]
-    ],
-    "rule_severities": {
-      "bus_definition_conflict": "error",
-      "bus_entry_needed": "error",
-      "bus_to_bus_conflict": "error",
-      "bus_to_net_conflict": "error",
-      "different_unit_footprint": "error",
-      "different_unit_net": "error",
-      "duplicate_reference": "error",
-      "duplicate_sheet_names": "error",
-      "endpoint_off_grid": "warning",
-      "extra_units": "error",
-      "field_name_whitespace": "warning",
-      "footprint_filter": "ignore",
-      "footprint_link_issues": "warning",
-      "four_way_junction": "ignore",
-      "ground_pin_not_ground": "warning",
-      "hier_label_mismatch": "error",
-      "isolated_pin_label": "warning",
-      "label_dangling": "error",
-      "label_multiple_wires": "warning",
-      "lib_symbol_issues": "warning",
-      "lib_symbol_mismatch": "warning",
-      "missing_bidi_pin": "warning",
-      "missing_input_pin": "warning",
-      "missing_power_pin": "error",
-      "missing_unit": "warning",
-      "multiple_net_names": "warning",
-      "net_not_bus_member": "warning",
-      "no_connect_connected": "warning",
-      "no_connect_dangling": "warning",
-      "pin_not_connected": "error",
-      "pin_not_driven": "error",
-      "pin_to_pin": "warning",
-      "power_pin_not_driven": "error",
-      "same_local_global_label": "warning",
-      "same_local_global_power": "warning",
-      "similar_label_and_power": "warning",
-      "similar_labels": "warning",
-      "similar_power": "warning",
-      "simulation_model_issue": "ignore",
-      "single_global_label": "ignore",
-      "stacked_pin_name": "warning",
-      "unannotated": "error",
-      "unconnected_wire_endpoint": "warning",
-      "undefined_netclass": "error",
-      "unit_value_mismatch": "error",
-      "unresolved_variable": "error",
-      "wire_dangling": "error"
-    }
-  },
-  "libraries": {
-    "pinned_footprint_libs": [],
-    "pinned_symbol_libs": []
-  },
   "meta": {
     "filename": "BETTY-MAIN.kicad_pro",
-    "version": 3
-  },
-  "net_settings": {
-    "classes": [
-      {
-        "bus_width": 12,
-        "clearance": 0.2,
-        "diff_pair_gap": 0.25,
-        "diff_pair_via_gap": 0.25,
-        "diff_pair_width": 0.2,
-        "line_style": 0,
-        "microvia_diameter": 0.3,
-        "microvia_drill": 0.1,
-        "name": "Default",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 2147483647,
-        "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.2,
-        "tuning_profile": "",
-        "via_diameter": 0.6,
-        "via_drill": 0.3,
-        "wire_width": 6
-      }
-    ],
-    "meta": {
-      "version": 5
-    },
-    "net_colors": {},
-    "netclass_assignments": {},
-    "netclass_patterns": []
-  },
-  "pcbnew": {
-    "last_paths": {
-      "idf": "",
-      "netlist": "",
-      "plot": "",
-      "specctra_dsn": "",
-      "step": "",
-      "vrml": ""
-    },
-    "page_layout_descr_file": ""
-  },
-  "schematic": {
-    "annotate_start_num": 0,
-    "annotation": {
-      "method": 0,
-      "sort_order": 0
-    },
-    "bom_export_filename": "${PROJECTNAME}.csv",
-    "bom_fmt_presets": [],
-    "bom_fmt_settings": {
-      "field_delimiter": ",",
-      "keep_line_breaks": false,
-      "keep_tabs": false,
-      "name": "CSV",
-      "ref_delimiter": ",",
-      "ref_range_delimiter": "",
-      "string_delimiter": "\""
-    },
-    "bom_presets": [],
-    "bom_settings": {
-      "exclude_dnp": false,
-      "fields_ordered": [
-        {
-          "group_by": false,
-          "label": "Reference",
-          "name": "Reference",
-          "show": true
-        },
-        {
-          "group_by": false,
-          "label": "Qty",
-          "name": "${QUANTITY}",
-          "show": true
-        },
-        {
-          "group_by": true,
-          "label": "Value",
-          "name": "Value",
-          "show": true
-        },
-        {
-          "group_by": true,
-          "label": "DNP",
-          "name": "${DNP}",
-          "show": true
-        },
-        {
-          "group_by": true,
-          "label": "Exclude from BOM",
-          "name": "${EXCLUDE_FROM_BOM}",
-          "show": true
-        },
-        {
-          "group_by": true,
-          "label": "Exclude from Board",
-          "name": "${EXCLUDE_FROM_BOARD}",
-          "show": true
-        },
-        {
-          "group_by": true,
-          "label": "Exclude from Simulation",
-          "name": "${EXCLUDE_FROM_SIM}",
-          "show": true
-        },
-        {
-          "group_by": true,
-          "label": "Exclude from Position Files",
-          "name": "${EXCLUDE_FROM_POS_FILES}",
-          "show": true
-        },
-        {
-          "group_by": true,
-          "label": "Footprint",
-          "name": "Footprint",
-          "show": true
-        },
-        {
-          "group_by": false,
-          "label": "Datasheet",
-          "name": "Datasheet",
-          "show": true
-        }
-      ],
-      "filter_string": "",
-      "group_symbols": true,
-      "include_excluded_from_bom": true,
-      "name": "Default Editing",
-      "sort_asc": true,
-      "sort_field": "Reference"
-    },
-    "bus_aliases": {
-      "LINKS_BETTY_MAIN": [
-        "ADC0_CS_N",
-        "ADC0_MID2",
-        "ADC1_CS_N",
-        "ADC_BCLK",
-        "ADC_FS",
-        "ADC_SD0",
-        "ADC_SD1",
-        "AFE_DISABLE",
-        "AFE_FAULT_N",
-        "AFE_L_CS_N",
-        "AFE_L_FAULT_N",
-        "AFE_L_MISO",
-        "AFE_MISO",
-        "AFE_MOSI",
-        "AFE_R_CS_N",
-        "AFE_R_FAULT_N",
-        "AFE_R_MISO",
-        "AFE_SCK",
-        "AUDIO_PERMIT",
-        "BAY_NTC",
-        "BROWNOUT_N",
-        "CFG_TCK",
-        "CFG_TDI",
-        "CFG_TDO",
-        "CFG_TMS",
-        "CLOCK_LOCK",
-        "CODEC_MISO",
-        "CODEC_MOSI",
-        "CODEC_RST_N",
-        "CODEC_SCK",
-        "CORE_ALIVE",
-        "CORE_CLK",
-        "CTRL_READY",
-        "DAC0_CS_N",
-        "DAC0_MID",
-        "DAC1_CS_N",
-        "DAC_SD0",
-        "DAC_SD1",
-        "DIAG_DEADLINE",
-        "DIAG_FAULT",
-        "DIAG_OWNER",
-        "DIAG_READY",
-        "FAN_PWM_N",
-        "FAN_TACH",
-        "HOST_ALIVE",
-        "HP_REQ",
-        "HW_MUTE",
-        "IN7_N",
-        "IN7_P",
-        "IN8_N",
-        "IN8_P",
-        "LINE_FAULT_N",
-        "LINE_REQ",
-        "MAIN_L_N",
-        "MAIN_L_P",
-        "MCLK",
-        "MCU_NRST",
-        "MCU_WDI",
-        "OK_1V0",
-        "OK_1V0_PHY",
-        "OK_1V8",
-        "OK_2V5",
-        "OK_3V3",
-        "OK_3V3_A",
-        "OUT7_N",
-        "OUT7_P",
-        "OUT8_N",
-        "OUT8_P",
-        "OUT_PERMIT",
-        "P48_REQ01",
-        "P48_REQ02",
-        "P48_REQ03",
-        "P48_REQ04",
-        "P48_REQ05",
-        "P48_REQ06",
-        "P48_REQ07",
-        "P48_REQ08",
-        "P48_REQ09",
-        "P48_REQ10",
-        "P48_REQ11",
-        "P48_REQ12",
-        "PD_SCL",
-        "PD_SDA",
-        "POWER_GOOD",
-        "RESET",
-        "SUP_CS_N",
-        "SUP_IRQ_N",
-        "SUP_MISO",
-        "SUP_MOSI",
-        "SUP_SCK",
-        "SWCLK",
-        "SWDIO",
-        "SYNC_IN",
-        "THERM_TRIP_N",
-        "USB_BCLK",
-        "USB_FS",
-        "USB_PLAY0",
-        "USB_PLAY1",
-        "USB_REC0",
-        "USB_REC1",
-        "WATCHDOG_OK"
-      ],
-      "LINKS_Map_Audio_L": [
-        "ADC0_CS_N",
-        "ADC0_MID1",
-        "ADC0_MID2",
-        "ADC_BCLK",
-        "ADC_FS",
-        "ADC_SD0",
-        "AFE_DISABLE",
-        "AFE_L_CS_N",
-        "AFE_L_FAULT_N",
-        "AFE_L_MISO",
-        "AFE_MOSI",
-        "AFE_SCK",
-        "CODEC_MISO",
-        "CODEC_MOSI",
-        "CODEC_RST_N",
-        "CODEC_SCK",
-        "DAC0_CS_N",
-        "DAC0_MID",
-        "DAC_SD0",
-        "F01_DRIVE_N",
-        "F01_DRIVE_P",
-        "F01_HP_ARM",
-        "F01_HP_SEL",
-        "F01_LINE_N",
-        "F01_LINE_P",
-        "F01_LINE_T",
-        "F01_PRE_N",
-        "F01_PRE_P",
-        "F01_RX",
-        "F01_SDO",
-        "F01_T",
-        "F01_TRS_N",
-        "F01_TRS_P",
-        "F01_TX",
-        "F01_X",
-        "F01_XLR_N",
-        "F01_XLR_P",
-        "F02_DRIVE_N",
-        "F02_DRIVE_P",
-        "F02_HP_ARM",
-        "F02_HP_SEL",
-        "F02_LINE_N",
-        "F02_LINE_P",
-        "F02_LINE_T",
-        "F02_PRE_N",
-        "F02_PRE_P",
-        "F02_RX",
-        "F02_SDO",
-        "F02_T",
-        "F02_TRS_N",
-        "F02_TRS_P",
-        "F02_TX",
-        "F02_X",
-        "F02_XLR_N",
-        "F02_XLR_P",
-        "F03_DRIVE_N",
-        "F03_DRIVE_P",
-        "F03_HP_ARM",
-        "F03_HP_SEL",
-        "F03_LINE_N",
-        "F03_LINE_P",
-        "F03_LINE_T",
-        "F03_PRE_N",
-        "F03_PRE_P",
-        "F03_RX",
-        "F03_SDO",
-        "F03_T",
-        "F03_TRS_N",
-        "F03_TRS_P",
-        "F03_TX",
-        "F03_X",
-        "F03_XLR_N",
-        "F03_XLR_P",
-        "F04_DRIVE_N",
-        "F04_DRIVE_P",
-        "F04_HP_ARM",
-        "F04_HP_SEL",
-        "F04_LINE_N",
-        "F04_LINE_P",
-        "F04_LINE_T",
-        "F04_PRE_N",
-        "F04_PRE_P",
-        "F04_RX",
-        "F04_SDO",
-        "F04_T",
-        "F04_TRS_N",
-        "F04_TRS_P",
-        "F04_TX",
-        "F04_X",
-        "F04_XLR_N",
-        "F04_XLR_P",
-        "F05_DRIVE_N",
-        "F05_DRIVE_P",
-        "F05_HP_ARM",
-        "F05_HP_SEL",
-        "F05_LINE_N",
-        "F05_LINE_P",
-        "F05_LINE_T",
-        "F05_PRE_N",
-        "F05_PRE_P",
-        "F05_RX",
-        "F05_SDO",
-        "F05_T",
-        "F05_TRS_N",
-        "F05_TRS_P",
-        "F05_TX",
-        "F05_X",
-        "F05_XLR_N",
-        "F05_XLR_P",
-        "F06_DRIVE_N",
-        "F06_DRIVE_P",
-        "F06_HP_ARM",
-        "F06_HP_SEL",
-        "F06_LINE_N",
-        "F06_LINE_P",
-        "F06_LINE_T",
-        "F06_PRE_N",
-        "F06_PRE_P",
-        "F06_RX",
-        "F06_T",
-        "F06_TRS_N",
-        "F06_TRS_P",
-        "F06_TX",
-        "F06_X",
-        "F06_XLR_N",
-        "F06_XLR_P",
-        "IN1_N",
-        "IN1_P",
-        "IN2_N",
-        "IN2_P",
-        "IN3_N",
-        "IN3_P",
-        "IN4_N",
-        "IN4_P",
-        "IN5_N",
-        "IN5_P",
-        "IN6_N",
-        "IN6_P",
-        "IN7_N",
-        "IN7_P",
-        "IN8_N",
-        "IN8_P",
-        "MAIN_L_N",
-        "MAIN_L_P",
-        "MCLK",
-        "OUT1_N",
-        "OUT1_P",
-        "OUT2_N",
-        "OUT2_P",
-        "OUT3_N",
-        "OUT3_P",
-        "OUT4_N",
-        "OUT4_P",
-        "OUT5_N",
-        "OUT5_P",
-        "OUT6_N",
-        "OUT6_P",
-        "OUT7_N",
-        "OUT7_P",
-        "OUT8_N",
-        "OUT8_P",
-        "P48_REQ01",
-        "P48_REQ02",
-        "P48_REQ03",
-        "P48_REQ04",
-        "P48_REQ05",
-        "P48_REQ06",
-        "PD_SCL",
-        "PD_SDA"
-      ],
-      "LINKS_Map_Audio_R": [
-        "ADC0_MID2",
-        "ADC1_CS_N",
-        "ADC1_MID1",
-        "ADC_BCLK",
-        "ADC_FS",
-        "ADC_SD1",
-        "AFE_DISABLE",
-        "AFE_MOSI",
-        "AFE_R_CS_N",
-        "AFE_R_FAULT_N",
-        "AFE_R_MISO",
-        "AFE_SCK",
-        "CODEC_MISO",
-        "CODEC_MOSI",
-        "CODEC_RST_N",
-        "CODEC_SCK",
-        "CUE_L_N",
-        "CUE_L_P",
-        "CUE_R_N",
-        "CUE_R_P",
-        "DAC0_MID",
-        "DAC1_CS_N",
-        "DAC1_MID",
-        "DAC_SD1",
-        "F07_DRIVE_N",
-        "F07_DRIVE_P",
-        "F07_HP_ARM",
-        "F07_HP_SEL",
-        "F07_LINE_N",
-        "F07_LINE_P",
-        "F07_LINE_T",
-        "F07_PRE_N",
-        "F07_PRE_P",
-        "F07_RX",
-        "F07_SDO",
-        "F07_T",
-        "F07_TRS_N",
-        "F07_TRS_P",
-        "F07_TX",
-        "F07_X",
-        "F07_XLR_N",
-        "F07_XLR_P",
-        "F08_DRIVE_N",
-        "F08_DRIVE_P",
-        "F08_HP_ARM",
-        "F08_HP_SEL",
-        "F08_LINE_N",
-        "F08_LINE_P",
-        "F08_LINE_T",
-        "F08_PRE_N",
-        "F08_PRE_P",
-        "F08_RX",
-        "F08_SDO",
-        "F08_T",
-        "F08_TRS_N",
-        "F08_TRS_P",
-        "F08_TX",
-        "F08_X",
-        "F08_XLR_N",
-        "F08_XLR_P",
-        "F09_DRIVE_N",
-        "F09_DRIVE_P",
-        "F09_HP_ARM",
-        "F09_HP_SEL",
-        "F09_LINE_N",
-        "F09_LINE_P",
-        "F09_LINE_T",
-        "F09_PRE_N",
-        "F09_PRE_P",
-        "F09_RX",
-        "F09_SDO",
-        "F09_T",
-        "F09_TRS_N",
-        "F09_TRS_P",
-        "F09_TX",
-        "F09_X",
-        "F09_XLR_N",
-        "F09_XLR_P",
-        "F10_DRIVE_N",
-        "F10_DRIVE_P",
-        "F10_HP_ARM",
-        "F10_HP_SEL",
-        "F10_LINE_N",
-        "F10_LINE_P",
-        "F10_LINE_T",
-        "F10_PRE_N",
-        "F10_PRE_P",
-        "F10_RX",
-        "F10_SDO",
-        "F10_T",
-        "F10_TRS_N",
-        "F10_TRS_P",
-        "F10_TX",
-        "F10_X",
-        "F10_XLR_N",
-        "F10_XLR_P",
-        "F11_DRIVE_N",
-        "F11_DRIVE_P",
-        "F11_HP_ARM",
-        "F11_HP_SEL",
-        "F11_LINE_N",
-        "F11_LINE_P",
-        "F11_LINE_T",
-        "F11_PRE_N",
-        "F11_PRE_P",
-        "F11_RX",
-        "F11_SDO",
-        "F11_T",
-        "F11_TRS_N",
-        "F11_TRS_P",
-        "F11_TX",
-        "F11_X",
-        "F11_XLR_N",
-        "F11_XLR_P",
-        "F12_DRIVE_N",
-        "F12_DRIVE_P",
-        "F12_HP_ARM",
-        "F12_HP_SEL",
-        "F12_LINE_N",
-        "F12_LINE_P",
-        "F12_LINE_T",
-        "F12_PRE_N",
-        "F12_PRE_P",
-        "F12_RX",
-        "F12_T",
-        "F12_TRS_N",
-        "F12_TRS_P",
-        "F12_TX",
-        "F12_X",
-        "F12_XLR_N",
-        "F12_XLR_P",
-        "HP_REQ",
-        "IN7_N",
-        "IN7_P",
-        "IN8_N",
-        "IN8_P",
-        "IN9_N",
-        "IN9_P",
-        "IN10_N",
-        "IN10_P",
-        "IN11_N",
-        "IN11_P",
-        "IN12_N",
-        "IN12_P",
-        "LINE_FAULT_N",
-        "LINE_REQ",
-        "LISTEN_L_N",
-        "LISTEN_L_P",
-        "LISTEN_R_N",
-        "LISTEN_R_P",
-        "MAIN_L_N",
-        "MAIN_L_P",
-        "MAIN_R_N",
-        "MAIN_R_P",
-        "MCLK",
-        "MIX_L_N",
-        "MIX_L_P",
-        "MIX_R_N",
-        "MIX_R_P",
-        "MON_L_N",
-        "MON_L_P",
-        "MON_R_N",
-        "MON_R_P",
-        "OUT7_N",
-        "OUT7_P",
-        "OUT8_N",
-        "OUT8_P",
-        "OUT9_N",
-        "OUT9_P",
-        "OUT10_N",
-        "OUT10_P",
-        "OUT11_N",
-        "OUT11_P",
-        "OUT12_N",
-        "OUT12_P",
-        "OUT_PERMIT",
-        "P48_REQ07",
-        "P48_REQ08",
-        "P48_REQ09",
-        "P48_REQ10",
-        "P48_REQ11",
-        "P48_REQ12",
-        "PD_SCL",
-        "PD_SDA"
-      ],
-      "LINKS_Map_Clock_Inhibit": [
-        "ADC_BCLK",
-        "ADC_FS",
-        "AFE_DISABLE",
-        "AFE_FAULT_N",
-        "AFE_L_CS_N",
-        "AFE_L_FAULT_N",
-        "AFE_L_MISO",
-        "AFE_MISO",
-        "AFE_R_CS_N",
-        "AFE_R_FAULT_N",
-        "AFE_R_MISO",
-        "AUDIO_PERMIT",
-        "BROWNOUT_N",
-        "CLOCK_LOCK",
-        "CODEC_RST_N",
-        "CORE_ALIVE",
-        "CORE_CLK",
-        "CTRL_READY",
-        "DIAG_DEADLINE",
-        "DIAG_FAULT",
-        "DIAG_OWNER",
-        "DIAG_READY",
-        "DIV_CLK",
-        "FAULT_L_N",
-        "FAULT_R_N",
-        "HW_MUTE",
-        "LINE_FAULT_N",
-        "LOCK_3V3",
-        "MCLK",
-        "MCU_NRST",
-        "MCU_WDI",
-        "OK_1V0",
-        "OK_1V0_PHY",
-        "OK_1V8",
-        "OK_2V5",
-        "OK_3V3",
-        "OK_3V3_A",
-        "OUT_PERMIT",
-        "PD_SCL",
-        "PD_SDA",
-        "POWER_GOOD",
-        "RESET",
-        "SYNC_IN",
-        "THERM_TRIP_N",
-        "USB_BCLK",
-        "USB_FS",
-        "WATCHDOG_OK"
-      ],
-      "LINKS_Map_DC_Rails": [
-        "BAY_NTC",
-        "FAN_PWM_N",
-        "FAN_TACH",
-        "HP_REQ",
-        "LINE_REQ",
-        "OK_1V0",
-        "OK_1V0_PHY",
-        "OK_1V8",
-        "OK_2V5",
-        "OK_3V3",
-        "OK_3V3_A",
-        "P48_REQ01",
-        "P48_REQ02",
-        "P48_REQ03",
-        "P48_REQ04",
-        "P48_REQ05",
-        "P48_REQ06",
-        "P48_REQ07",
-        "P48_REQ08",
-        "P48_REQ09",
-        "P48_REQ10",
-        "P48_REQ11",
-        "P48_REQ12",
-        "PD_SCL",
-        "PD_SDA",
-        "PG_5V"
-      ],
-      "LINKS_Map_Fabric_IO": [
-        "ADC_BCLK",
-        "ADC_FS",
-        "ADC_SD0",
-        "ADC_SD1",
-        "AFE_FAULT_N",
-        "AUDIO_PERMIT",
-        "BROWNOUT_N",
-        "CFG_CCLK",
-        "CFG_CS_N",
-        "CFG_DONE",
-        "CFG_DQ0",
-        "CFG_DQ1",
-        "CFG_DQ2",
-        "CFG_DQ3",
-        "CFG_INIT_B",
-        "CFG_PROGRAM_B",
-        "CFG_TCK",
-        "CFG_TDI",
-        "CFG_TDO",
-        "CFG_TMS",
-        "CLOCK_LOCK",
-        "CORE_ALIVE",
-        "CORE_CLK",
-        "CTRL_READY",
-        "DAC_SD0",
-        "DAC_SD1",
-        "DIAG_DEADLINE",
-        "DIAG_FAULT",
-        "DIAG_OWNER",
-        "DIAG_READY",
-        "HOST_ALIVE",
-        "HW_MUTE",
-        "LA_GTX_CLK",
-        "LA_INT_N",
-        "LA_MDC",
-        "LA_MDIO",
-        "LA_RESET_N",
-        "LA_RX_CLK",
-        "LA_RX_CTRL",
-        "LA_RX_D0",
-        "LA_RX_D1",
-        "LA_RX_D2",
-        "LA_RX_D3",
-        "LA_TX_CTRL",
-        "LA_TX_D0",
-        "LA_TX_D1",
-        "LA_TX_D2",
-        "LA_TX_D3",
-        "LB_GTX_CLK",
-        "LB_INT_N",
-        "LB_MDC",
-        "LB_MDIO",
-        "LB_RESET_N",
-        "LB_RX_CLK",
-        "LB_RX_CTRL",
-        "LB_RX_D0",
-        "LB_RX_D1",
-        "LB_RX_D2",
-        "LB_RX_D3",
-        "LB_TX_CTRL",
-        "LB_TX_D0",
-        "LB_TX_D1",
-        "LB_TX_D2",
-        "LB_TX_D3",
-        "MCU_NRST",
-        "NET_GTX_CLK",
-        "NET_INT_N",
-        "NET_MDC",
-        "NET_MDIO",
-        "NET_RESET_N",
-        "NET_RX_CLK",
-        "NET_RX_CTRL",
-        "NET_RX_D0",
-        "NET_RX_D1",
-        "NET_RX_D2",
-        "NET_RX_D3",
-        "NET_TX_CTRL",
-        "NET_TX_D0",
-        "NET_TX_D1",
-        "NET_TX_D2",
-        "NET_TX_D3",
-        "POWER_GOOD",
-        "PUDC_B",
-        "RESET",
-        "SUP_CS_N",
-        "SUP_IRQ_N",
-        "SUP_MISO",
-        "SUP_MOSI",
-        "SUP_SCK",
-        "SWCLK",
-        "SWDIO",
-        "SYNC_IN",
-        "THERM_TRIP_N",
-        "USB_BCLK",
-        "USB_FS",
-        "USB_PLAY0",
-        "USB_PLAY1",
-        "USB_REC0",
-        "USB_REC1",
-        "WATCHDOG_OK"
-      ],
-      "LINKS_Map_Supervisor": [
-        "ADC0_CS_N",
-        "ADC1_CS_N",
-        "AFE_L_CS_N",
-        "AFE_L_FAULT_N",
-        "AFE_MISO",
-        "AFE_MOSI",
-        "AFE_R_CS_N",
-        "AFE_R_FAULT_N",
-        "AFE_SCK",
-        "BAY_NTC",
-        "CFG_TCK",
-        "CFG_TDI",
-        "CFG_TDO",
-        "CFG_TMS",
-        "CODEC_MISO",
-        "CODEC_MOSI",
-        "CODEC_SCK",
-        "CTRL_READY",
-        "DAC0_CS_N",
-        "DAC1_CS_N",
-        "FAN_PWM_N",
-        "FAN_TACH",
-        "HOST_ALIVE",
-        "LEVEL_ADC",
-        "LOAD_OE_N",
-        "LOAD_TCK",
-        "LOAD_TDI",
-        "LOAD_TDO",
-        "LOAD_TMS",
-        "MCU_ADC0_CS_N",
-        "MCU_ADC1_CS_N",
-        "MCU_CODEC_MISO",
-        "MCU_CODEC_MOSI",
-        "MCU_CODEC_SCK",
-        "MCU_CTRL_READY",
-        "MCU_DAC0_CS_N",
-        "MCU_DAC1_CS_N",
-        "MCU_HOST_ALIVE",
-        "MCU_NRST",
-        "MCU_SUP_CS_N",
-        "MCU_SUP_IRQ_N",
-        "MCU_SUP_MISO",
-        "MCU_SUP_MOSI",
-        "MCU_SUP_SCK",
-        "MCU_USB_BCLK",
-        "MCU_USB_FS",
-        "MCU_USB_PLAY0",
-        "MCU_USB_PLAY1",
-        "MCU_USB_REC0",
-        "MCU_USB_REC1",
-        "MCU_WDI",
-        "PD_SCL",
-        "PD_SDA",
-        "RADIO_EN",
-        "SD_CK",
-        "SD_CMD",
-        "SD_D0",
-        "SD_D1",
-        "SD_D2",
-        "SD_D3",
-        "STORE_CLK",
-        "STORE_CS_N",
-        "STORE_IO0",
-        "STORE_IO1",
-        "STORE_IO2",
-        "STORE_IO3",
-        "SUP_CS_N",
-        "SUP_IRQ_N",
-        "SUP_MISO",
-        "SUP_MOSI",
-        "SUP_SCK",
-        "SWCLK",
-        "SWDIO",
-        "USB_BCLK",
-        "USB_DM",
-        "USB_DP",
-        "USB_FS",
-        "USB_PLAY0",
-        "USB_PLAY1",
-        "USB_REC0",
-        "USB_REC1"
-      ]
-    },
-    "connection_grid_size": 50.0,
-    "drawing": {
-      "dashed_lines_dash_length_ratio": 12.0,
-      "dashed_lines_gap_length_ratio": 3.0,
-      "default_line_thickness": 6.0,
-      "default_text_size": 50.0,
-      "field_names": [],
-      "hop_over_size_choice": 3,
-      "intersheets_ref_own_page": false,
-      "intersheets_ref_prefix": "",
-      "intersheets_ref_short": false,
-      "intersheets_ref_show": false,
-      "intersheets_ref_suffix": "",
-      "junction_size_choice": 3,
-      "label_size_ratio": 0.375,
-      "operating_point_overlay_i_precision": 3,
-      "operating_point_overlay_i_range": "~A",
-      "operating_point_overlay_v_precision": 3,
-      "operating_point_overlay_v_range": "~V",
-      "overbar_offset_ratio": 1.23,
-      "pin_symbol_size": 25.0,
-      "text_offset_ratio": 0.15
-    },
-    "legacy_lib_dir": "",
-    "legacy_lib_list": [],
-    "meta": {
-      "version": 1
-    },
-    "page_layout_descr_file": "",
-    "plot_directory": "",
-    "reuse_designators": true,
-    "subpart_first_id": 65,
-    "subpart_id_separator": 0,
-    "top_level_sheets": [
-      {
-        "filename": "BETTY-MAIN.kicad_sch",
-        "name": "BETTY-MAIN",
-        "uuid": "8d95a259-e8d8-512d-990d-0686561d92c7"
-      }
-    ],
-    "used_designators": "",
-    "variants": []
+    "version": 1
   },
   "sheets": [
     [
-      "8d95a259-e8d8-512d-990d-0686561d92c7",
-      "BETTY-MAIN"
-    ],
-    [
-      "a70831f4-54a6-5f70-b7a0-382ef4c90d6a",
-      "Map_Audio_L"
-    ],
-    [
-      "713ace21-61fb-5f78-bccb-d8a98f84e0b3",
-      "Front_L_Cable"
-    ],
-    [
-      "734e90e4-8def-5fb3-9388-efe9b3bc500c",
-      "Flex01"
-    ],
-    [
-      "d61bf54b-d248-5fd6-8cda-f4590db56f6b",
+      "66444037-5d6a-5441-b946-e7ee22575095",
       "Aux01"
     ],
     [
-      "8c4e4571-b190-5651-9ffc-335e30ddb2fe",
-      "Flex02"
-    ],
-    [
-      "04e8954f-1657-5477-97e4-01a0af85603a",
+      "b0b0b8b5-1c4e-5738-bfb5-9124be6cb483",
       "Aux02"
     ],
     [
-      "8ac4b4f3-5c35-5fe6-9611-019f283f07f7",
-      "Flex03"
-    ],
-    [
-      "79ab83b0-ae0c-5597-b5c7-8b659deeedbb",
+      "3364a1ad-f030-5633-8f60-5457b4894cca",
       "Aux03"
     ],
     [
-      "b91289e2-1e5a-5f46-bbab-4ad029bf44f6",
-      "Flex04"
-    ],
-    [
-      "2dfec1a3-8e94-58f6-90fa-2c8e82ab8cab",
+      "6ffa5417-824a-5eac-b0f6-0d5819ebe2a1",
       "Aux04"
     ],
     [
-      "a2a3adad-a146-5167-8b4c-24b6150a7633",
-      "Flex05"
-    ],
-    [
-      "01ede623-314a-5245-b7d9-9ddadcd98361",
+      "cd6e54f4-7c52-51ff-a2bf-7a1751c0b2ba",
       "Aux05"
     ],
     [
-      "95787284-8d5c-5b9e-8b18-1fe1e70a0991",
-      "Flex06"
-    ],
-    [
-      "2d212d4e-cc7a-5d26-814d-6d77c760a65c",
+      "8f8f2f8e-3d06-52ce-b95e-4b3a8b39acf9",
       "Aux06"
     ],
     [
-      "6499b8bd-b68d-583a-b52d-f4511370246e",
-      "Codec0"
-    ],
-    [
-      "0491a1bc-9f48-5822-b400-84a49efcf6b4",
-      "Map_Audio_R"
-    ],
-    [
-      "6051b560-502e-5ba7-b5e8-b670a92a7919",
-      "Front_R_Cable"
-    ],
-    [
-      "56b94897-1b6d-598e-979d-5256dace48c4",
-      "Flex07"
-    ],
-    [
-      "7145222b-976c-563e-935f-5351d45bf293",
+      "00d1a7b8-01b2-5333-8343-759653733222",
       "Aux07"
     ],
     [
-      "798189cc-3c71-5621-8972-cdd3e0d141af",
-      "Flex08"
-    ],
-    [
-      "cce6699c-c3e8-533d-8ae3-d682c2235633",
+      "b6624d8e-360e-510e-86de-09a66a014c6a",
       "Aux08"
     ],
     [
-      "5d03ae89-8092-56d6-ab74-f79b6d068ba2",
-      "Flex09"
-    ],
-    [
-      "fe23cfdd-5cb4-561f-8faf-da805bd0e22d",
+      "4c0de7ed-2da8-53e5-bc7e-d66bd2e52cc2",
       "Aux09"
     ],
     [
-      "83038be1-09e4-533d-bce5-b41ccdd629ca",
-      "Flex10"
-    ],
-    [
-      "36adeac5-0cad-50a0-9718-197399f8c5f9",
+      "5ce922ba-b9c7-5d2d-81d7-7286694594ce",
       "Aux10"
     ],
     [
-      "6384bdfe-687f-5959-bc89-0d15ad086a82",
-      "Flex11"
-    ],
-    [
-      "1aacc20d-d0da-51c4-a5e4-dd91dcce08c6",
+      "9245026e-a973-5e0b-ba8d-7ecec0fa505d",
       "Aux11"
     ],
     [
-      "19fd5b2c-f85b-5b68-8f0e-ac19bacee2c2",
-      "Flex12"
-    ],
-    [
-      "2acf504f-cab8-5d29-84d8-3f7cdd014512",
+      "98838cff-a4a8-50dd-8784-145d6310b58f",
       "Aux12"
     ],
     [
-      "ff113e93-f1ad-51fa-b3ef-0bd57de8505b",
-      "Codec1"
+      "8d95a259-e8d8-512d-990d-0686561d92c7",
+      "Root"
     ],
     [
-      "d5dc6686-adac-5ee4-92f0-0b0ddb23aee6",
-      "Headphones_1"
+      "f67d12d9-e7ce-502f-af51-e8e898fe92ee",
+      "Bias_Detail"
     ],
     [
-      "d20cbc73-1944-5268-91e4-8402e192fa70",
-      "Headphones_2"
-    ],
-    [
-      "d94492e2-6973-5805-809a-f22698d03681",
-      "Map_Supervisor"
-    ],
-    [
-      "ad90563c-f89b-511f-b89a-4a646455b1ff",
-      "Control_1"
-    ],
-    [
-      "9a3ad8f9-3fcf-569c-8a0d-7a538d65f5b9",
-      "Control_2"
-    ],
-    [
-      "61737e7b-9473-53a6-b3b1-14dff9743b51",
-      "Control_3"
-    ],
-    [
-      "00f8050d-2cb3-566c-8fce-2c3925ad48b3",
-      "Control_4"
-    ],
-    [
-      "835a69f8-b099-5333-ac07-0b1947ed092d",
-      "Translation_1"
-    ],
-    [
-      "f5e3ce12-1f75-5f2d-b763-8cd5c4289c12",
-      "Translation_2"
-    ],
-    [
-      "8a69a4ed-9919-582e-adab-84d63f864768",
-      "Updates_Detail"
-    ],
-    [
-      "281e5ff1-981d-5b79-9e43-3d162de55bd3",
-      "Map_Fabric_IO"
-    ],
-    [
-      "ab3ee65d-7656-54bb-a086-f77c4ae813c7",
-      "Network_Detail"
-    ],
-    [
-      "ea2e3eb3-c2f7-54b4-8c6f-76ffaeee46ec",
-      "Link_A_Detail"
-    ],
-    [
-      "138f67ce-c4cf-5a3d-bbab-2e0f86daa9f6",
-      "Link_B_Detail"
-    ],
-    [
-      "cb42db71-168c-51a6-843b-eb3427d3d762",
-      "Fabric_Detail"
-    ],
-    [
-      "d4758fbc-106e-5990-a99d-803060755895",
+      "7821dc2f-56b7-51b6-a07b-96e99e511a78",
       "Boot_Detail"
     ],
     [
-      "dea66b53-e7bc-5f4a-9643-3afe84b0a325",
-      "Map_DC_Rails"
+      "7576f4ae-601b-572c-a41c-0e8561ce4b96",
+      "Codec0"
     ],
     [
-      "bdb846ce-5e0c-5bb8-9ac6-e8b640fc6138",
-      "PortPower_Detail"
+      "3d341226-9088-53c3-a8e4-0009c1d5a746",
+      "Codec1"
     ],
     [
-      "c1be34eb-83a7-5046-8138-2ddfd3235879",
-      "Rails"
+      "112253a9-5842-5444-b33d-8fa6d4fffeec",
+      "Control_1"
     ],
     [
-      "068672b1-24e8-5c99-a573-a490cf9c457f",
-      "Phantom"
+      "53420a93-b6b5-5f9c-b0f9-4e521d2cd436",
+      "Control_2"
     ],
     [
-      "91aad7fb-536d-5cee-bd02-6d2b4a1243c8",
+      "aa006888-dc7d-5912-982d-710c639ef504",
+      "Control_3"
+    ],
+    [
+      "9e946497-afa3-56cc-b483-d6b196a13da7",
+      "Control_4"
+    ],
+    [
+      "38f48a78-f17b-5bdf-baa8-ffc1b613810f",
       "Cooling_Detail"
     ],
     [
-      "f97f88b5-caec-5276-acdf-da3bea16dabc",
-      "Map_Clock_Inhibit"
+      "68f06401-630c-573c-89c3-0bcbf77d276d",
+      "Fabric_Detail"
     ],
     [
-      "c1529d67-9fae-5c6a-953b-ab97c3e25bc6",
+      "02700353-704d-555c-8df7-cc51f096d673",
+      "Flex01"
+    ],
+    [
+      "b45d99dd-edfc-5083-9940-28dd5dc63fbe",
+      "Flex02"
+    ],
+    [
+      "e4f58493-8911-5d3f-8425-a432430a01e9",
+      "Flex03"
+    ],
+    [
+      "eae2ffaf-faa9-5d3e-a292-b34ee8424b68",
+      "Flex04"
+    ],
+    [
+      "47ed4887-a70b-514a-9e8c-dcf17f8da266",
+      "Flex05"
+    ],
+    [
+      "40c40c13-9619-5f4e-90e2-837ef22bcf83",
+      "Flex06"
+    ],
+    [
+      "f46eabfa-62d4-5369-9ac1-f06e0ff159c5",
+      "Flex07"
+    ],
+    [
+      "40fcf2e5-5532-536c-b1cb-0b6382463077",
+      "Flex08"
+    ],
+    [
+      "e696c29d-b711-58d1-a4f4-0a0e20e7d53a",
+      "Flex09"
+    ],
+    [
+      "2b655550-9404-550e-a2ea-cf8aca0f86a2",
+      "Flex10"
+    ],
+    [
+      "0eec6539-03af-52a1-a047-a3d56e24f3f9",
+      "Flex11"
+    ],
+    [
+      "8f905ab9-d7b2-5e89-8d3f-c3a8c7487074",
+      "Flex12"
+    ],
+    [
+      "8e49828b-09d1-5cde-8124-c34f5c0f29bb",
+      "Front_L_Cable"
+    ],
+    [
+      "a7b1d47d-8ea5-5102-9369-5adf001d1251",
+      "Front_R_Cable"
+    ],
+    [
+      "085de6aa-6ff1-5501-a229-a0c881715a44",
+      "GTP_Detail"
+    ],
+    [
+      "4d5df632-8c07-5740-aa50-e74888ad6390",
+      "Headphones_1"
+    ],
+    [
+      "a918b97d-35e3-5c06-a757-213ecf827bef",
+      "Headphones_2"
+    ],
+    [
+      "382255ae-935d-58bc-adf1-babe294cd81a",
+      "Host_Detail"
+    ],
+    [
+      "297d1874-adef-5c55-b464-4246ea397579",
+      "HostClock_Detail"
+    ],
+    [
+      "3ae5d5f8-b979-55db-8c2a-2b76c86fa6fc",
+      "Indicator_Detail"
+    ],
+    [
+      "2ba3fc16-26d8-584d-9092-3082090fc73e",
       "Inhibit_1"
     ],
     [
-      "e0d35b13-6593-559e-9a78-5557b14c19b1",
+      "a9247db3-30ad-51d5-8113-02004c198f35",
       "Inhibit_2"
     ],
     [
-      "f9d563e0-f258-543f-81bb-fc68293680f6",
+      "20633e0d-fcdb-5fe1-8113-204d44acf3ad",
+      "Link_A_Detail"
+    ],
+    [
+      "5bd36c3d-399c-50a4-9a97-a0c2056f9235",
+      "Link_B_Detail"
+    ],
+    [
+      "552310f2-b81e-5494-a0fc-377e6702bbe7",
+      "Map_Audio_L"
+    ],
+    [
+      "9553b173-223b-52b2-a342-8fbc061866fe",
+      "Map_Audio_R"
+    ],
+    [
+      "d471bb6a-8f94-5e96-af0a-6291a1f2cf18",
+      "Map_Clock_Inhibit"
+    ],
+    [
+      "209991d6-39f2-55c2-a4a3-a0188474ef15",
+      "Map_DC_Rails"
+    ],
+    [
+      "090af479-2a89-59dd-84d6-ff2656793263",
+      "Map_Fabric_IO"
+    ],
+    [
+      "67416071-486d-5d01-8a32-a7402f6f3b20",
+      "Map_Supervisor"
+    ],
+    [
+      "c40c64f9-eb40-5fad-94b1-a8f40e18706e",
+      "Network_Detail"
+    ],
+    [
+      "331fee99-fc8b-5ec9-81d1-fd3dc5ed0e64",
+      "Phantom"
+    ],
+    [
+      "90490f61-d7e9-5b1a-8dfc-de9e79c0c6bc",
+      "PortPower_Detail"
+    ],
+    [
+      "5e59180d-fb8e-5764-a764-e132a417c2c0",
+      "Rails"
+    ],
+    [
+      "8cc9b6b3-d8f6-5aad-bd36-bcb78340fa06",
       "Timing_1"
     ],
     [
-      "68be7742-686d-5a26-94a9-054cf6497adf",
+      "0cc81a66-6f71-5f4e-a105-3ea260660266",
       "Timing_2"
     ],
     [
-      "2181bcef-99d7-5f3e-85bb-18b07ac40036",
-      "Bias_Detail"
+      "54083ac9-e20f-579b-923e-b6ef5eeb664d",
+      "Translation_1"
+    ],
+    [
+      "ccac5951-c5e7-5ac5-9fbe-fe08748ff533",
+      "Translation_2"
+    ],
+    [
+      "926ab79e-c3e8-5613-a4b7-fff7ae1c0d8f",
+      "Updates_Detail"
     ]
-  ],
-  "text_variables": {},
-  "tuning_profiles": {
-    "meta": {
-      "version": 0
-    },
-    "tuning_profiles_impedance_geometric": []
-  }
+  ]
 }

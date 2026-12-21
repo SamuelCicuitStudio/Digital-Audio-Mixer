@@ -110,10 +110,8 @@ def front(axes):
             text(171, 40, "12 FLEX I/O", 2.85, ICE, "end", 0.19),
             text(189.2, 40, "MAIN OUT", 2.55, AQUA, track=0.17),
             text(210.5, 4.35, "WI-FI", 1.98, INK, track=0.06),
-            text(224, 9.35, "CONTROL", 2.0, ICE, track=0.08),
-            text(224, 12.55, "ONLY", 1.94, ICE, track=0.08),
+            text(axes["STATUS"][0], 4.35, "STATUS", 1.98, INK, track=0.06),
             text(217.5, 48, "NETWORK", 2.52, AQUA, track=0.13),
-            text(axes["USB-C"][0], axes["USB-C"][1] - 3.88, "USB-C", 1.98, INK, track=0.03),
             text(209.75, 60.15, "PHONES", 2.36, INK, track=0.07),
             text(225.5, 54.1, "LEVEL", 2.42, AQUA, track=0.07),
         ]
@@ -200,7 +198,7 @@ def openings(dxf, face, axes):
             cuts.append(shape)
             centres.add((round(x, 3), round(y, 3)))
     assert set(axes.values()) <= centres
-    assert len(cuts) == (49 if face == "front" else 8)
+    assert len(cuts) == (50 if face == "front" else 8)
     return cuts
 
 
@@ -222,6 +220,36 @@ def make_face(face, axes, cuts):
         outer + label + "\n</svg>\n", encoding="utf8", newline="\n"
     )
     return label
+
+
+def port_review(axes, front_svg):
+    """A review overlay only. Manufacture from the artwork, never this detail."""
+    x,y = axes["USB-C"]
+    assert (x,y)==(210.5,54.82)
+    # Validate the actual trial opening, independent of the insertion envelope.
+    assert '<rect x="205.4" y="52.47" width="10.2" height="4.7"' in front_svg
+    left,top,width,height = x+6, y-2, 3, 4
+    assert left-(x+5.1) >= .89 and left+width <= axes["PHONES LEVEL"][0]-6
+    # Clip to the same live drawing, including holes and labels. Y is down.
+    detail = [
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 366" width="1200" height="366">',
+        '<title>BETTY front panel, proposed Thunderbolt mark location</title>',
+        rect(0,0,1200,366,BG,16),
+        '<svg x="24" y="43" width="592" height="279" viewBox="201 45.8 33.5 15.8" preserveAspectRatio="xMidYMid slice" overflow="hidden">',
+        front_svg,
+        f'<rect x="{left:g}" y="{top:g}" width="{width:g}" height="{height:g}" fill="{AMBER}" fill-opacity=".12" stroke="{AMBER}" stroke-dasharray=".4 .24" stroke-width=".13"/>',
+        '</svg>',
+        line(639,35,639,331,LINE,1),
+        text(688,65,"FRONT    /    PORT MARKING",16,AQUA,"start",2),
+        text(688,118,"Thunderbolt mark location",31,INK,"start"),
+        text(688,169,"3 × 4 mm beside USB-C",24,AMBER,"start"),
+        text(688,210,"Centre X 218.00    Y 54.82 mm from top left",19,ICE,"start",weight=400),
+        text(688,266,"Leave this area blank on the prototype.",20,INK,"start",weight=400),
+        text(688,297,"Confirm the approved icon and clear space",20,INK,"start",weight=400),
+        text(688,324,"before releasing the panel.",20,INK,"start",weight=400),
+        '</svg>'
+    ]
+    (OUT / "port-marking.svg").write_text("\n".join(detail)+"\n",encoding="utf8",newline="\n")
 
 
 def sheet(panels):
@@ -353,12 +381,12 @@ def print_and_check(svg):
                 "MAIN R",
                 "PHONES",
                 "NETWORK",
-                "WI-FI",
-                "USB-C",
+                "WI-FI", "STATUS",
                 "LINK B", "WIFI SETUP",
                 "ONE AC CORD PER MIXER", "IEC IN",
             ]
         )
+        assert "USB-C" not in page.get_text()
         pix = page.get_pixmap(dpi=300)
         img = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
         assert HANDBOOK in {r.text for r in zxingcpp.read_barcodes(img)}
@@ -379,9 +407,11 @@ def main():
             for r in rows
             if r["face"] == face
         }
-        assert len(axes) == (19 if face == "front" else 4)
+        assert len(axes) == (20 if face == "front" else 4)
         cuts = openings(dxf, face, axes)
         panels[face] = make_face(face, axes, cuts)
+        if face=="front":
+            port_review(axes,panels[face])
     print_and_check(sheet(panels))
 
 

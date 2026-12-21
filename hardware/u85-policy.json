@@ -1,0 +1,67 @@
+{
+  "purpose": "Offline requirements for a vendor-generated TPS25751D patch. Never program this file.",
+  "controller": "TPS25751DREFR",
+  "straps": {
+    "ADC1": 0,
+    "ADC2": 0,
+    "startup": "SafeMode"
+  },
+  "eeprom": {
+    "mpn": "24LC512-I/SN",
+    "address_7bit": 80,
+    "bytes": 65536,
+    "bus": "I2Cc",
+    "wp": "PD_LDO33",
+    "supply": "PD_LDO33",
+    "program": "off-board"
+  },
+  "main_load_contracts_in_priority_order": [
+    {
+      "role": "sink",
+      "type": "fixed",
+      "mv": 20000,
+      "ma": 3000,
+      "max_powered_flex": 12
+    },
+    {
+      "role": "sink",
+      "type": "fixed",
+      "mv": 15000,
+      "ma": 3000,
+      "max_powered_flex": 4,
+      "operator_confirmation": true
+    }
+  ],
+  "other_contracts": "bootstrap only, main load off",
+  "before_mcu": {
+    "source_enabled": false,
+    "gate": "GPIO0 / PD_ALLOW",
+    "inactive": "low or high impedance",
+    "requires": [
+      "verified patch",
+      "valid fixed sink contract",
+      "PS_RDY",
+      "no mismatch",
+      "no fault",
+      "no local AC conflict"
+    ],
+    "on_detach_hard_reset_fault_or_contract_change": "disable immediately"
+  },
+  "export": {
+    "ac_only": true,
+    "mv": 5000,
+    "ma": 3000,
+    "dc_reserve_mw": 18000,
+    "default_enabled": false
+  },
+  "release": {
+    "image": null,
+    "sha256": null,
+    "gpio_contract_proven": false,
+    "assembly_hold": [
+      "D14",
+      "U86"
+    ],
+    "grant": false
+  }
+}

@@ -2,9 +2,9 @@
 
 Open the **[TraceForge gallery](studio/index.html)** and choose MAIN. Search for `U110` and select **F01 contacts** to zoom into the first channel on Flex01. Aux01 has the ADC filter, balanced line driver and mono headphone path. Follow the route below from TOP J1 through W01. Compare the [board seats in 3D](../mechanical/board-fit.html) with the [connector schedule](../mechanical/board-connectors.csv).
 
-For a direct view of the cable, open [TOP J8 pin 1](studio/TOP/index.html#trace=J8.1) and [MAIN J101 pin 40](studio/MAIN/index.html#trace=J101.40). They carry the same XLR signal. The [harness table](studio/harness.csv) gives the other 106 connections.
+For a direct view of the cable, open [TOP J8 pin 1](studio/TOP/index.html#trace=J8.1) and [MAIN J101 pin 40](studio/MAIN/index.html#trace=J101.40). They carry the same XLR signal. The [harness table](studio/harness.csv) gives all 129 numbered contacts and the W08 shield.
 
-**Design proposal, 20 December 2026.** The [PCB guide](PCB.md) links all six unrouted boards with their JLCPCB layer choices, fixing positions and local coordinates. Keep fabrication, assembly, powered tests and purchase release on hold. The [review register](REVIEW.md) gives the assumptions and outstanding decisions. The [system manifest](source/BETTY.json) is the connection authority for this iteration.
+**Design proposal, 21 December 2026.** The [PCB guide](PCB.md) links all six unrouted boards with their JLCPCB layer choices, fixing positions and local coordinates. Keep fabrication, assembly, powered tests and purchase release on hold. The [review register](REVIEW.md) gives the assumptions and outstanding decisions. The [system manifest](source/BETTY.json) is the connection authority for this iteration.
 
 | Open in KiCad 10 | Function | Follow in the gallery |
 | --- | --- | --- |
@@ -15,6 +15,12 @@ For a direct view of the cable, open [TOP J8 pin 1](studio/TOP/index.html#trace=
 | [USB](studio/USB/BETTY-USB.kicad_pro) | USB-C above, level potentiometer below, separate leads | [USB](studio/USB/index.html) |
 | [NET](studio/NET/BETTY-NET.kicad_pro) | Front etherCON jack and W05 on one A4 page | [NET](studio/NET/index.html) · [Single-page PDF](studio/NET/handoff/BETTY-NET.pdf) |
 | [RPS](studio/RPS/BETTY-RPS.kicad_pro) | Purchased RPS-65-24, CN1 boundary and isolated W09 output | [RPS sheet](studio/RPS/handoff/BETTY-RPS.pdf) |
+
+## MAIN and USB review
+
+Start at [MAIN page 49](studio/MAIN/handoff/BETTY-MAIN.pdf#page=49). Select [FPGA TX+ at D7](studio/MAIN/index.html#trace=U1.D7), cross C759 to [J108.10](studio/MAIN/index.html#trace=J108.10) and follow the same contact on [USB J2.10](studio/USB/index.html#trace=J2.10). The opposite direction starts at the router, crosses C1 on USB and returns through [USB J2.13](studio/USB/index.html#trace=J2.13) to [MAIN J108.13](studio/MAIN/index.html#trace=J108.13) and U1.D9. The negative halves use 11 and 14. Pages 50 and 51 show the transceiver supplies and clock study.
+
+The [host interface](../docs/architecture/HOST-TRANSPORT.md#interface-drawing-and-holds) keeps STM32 USB 2.0 and adds a direct FPGA PCIe lane. JHL8440 is a signal study on the USB/LEVEL board. Do not fabricate from this subset. No power or reset release is approved. The [reference archive](../third_party/host_transport/README.md) explains the source boundaries. Front STATUS goes directly to J114 on MAIN through W14, with PA8 and the U92 translator.
 
 ## Power entry and W09
 
@@ -34,36 +40,38 @@ The [browser and installed tablet app](../docs/decisions/ADR-005.md#tablet-and-c
 
 The [TraceForge maintainer packet](traceforge-feedback/BETTY-TraceForge-feedback.zip) includes the [designer's review](traceforge-feedback/README.md), eight [saved examples](traceforge-feedback/examples.pdf) and the earlier and revised inputs. Use it to reproduce the issues after the live sheets change.
 
-Open [five before and after comparisons](traceforge-feedback/comparisons.pdf) to see the design changes. In the [current MAIN PDF](studio/MAIN/handoff/BETTY-MAIN.pdf), pages 16 and 31 cover the converters. Pages 43–45 show the front network port and both rear links. Page 46 groups the FPGA supplies by function and shows each assigned bypass capacitor with its proposed ball. U6 adds [8 MiB of HyperRAM](../fpga/docs/MEMORY-ARCHITECTURE.md#c1-external-memory-on-main) for future effects. Word transfers pass simulation. Hardware timing, integration and routing remain open.
+Open [five before and after comparisons](traceforge-feedback/comparisons.pdf) to see the design changes. In the [current MAIN PDF](studio/MAIN/handoff/BETTY-MAIN.pdf), pages 16 and 31 cover the converters. Pages 44–46 show the front network port and both rear links. Page 47 groups the FPGA supplies by function and shows each assigned bypass capacitor with its proposed ball. U6 adds [8 MiB of HyperRAM](../fpga/docs/MEMORY-ARCHITECTURE.md#c1-external-memory-on-main) for future effects. Word transfers pass simulation. Hardware timing, integration and routing remain open.
 
 **NET, HP and USB** each fit on one A4 page. Open the PDF in the board’s `handoff` directory for the native drawing. The separate `review/detail-views.pdf` contains enlarged views of the same circuit. On NET, read the nine direct wires horizontally from J1 to J2. The separate G contact goes to J2.9. Its treatment at MAIN is an open engineering question.
 
 **TOP and BOT** each have a cable overview and three A4 detail pages. Start with the row and jack number, then check J8 at the other end of the same cable. BOT mounts on the back face.
 
-**MAIN has 58 sheets.** Seven overviews organize 51 circuit sheets. Open [Audio L](studio/MAIN/handoff/BETTY-MAIN.pdf#page=2) or [Audio R](studio/MAIN/handoff/BETTY-MAIN.pdf#page=17) and read across a bus to follow one channel. Each row's lookup table identifies the XLR pins, switches, preamp, converters and headphone amplifier. FLEX 07 and 08 still use converter bank 0.
+**MAIN has 62 sheets.** Seven overviews organize 55 circuit sheets. Open [Audio L](studio/MAIN/handoff/BETTY-MAIN.pdf#page=2) or [Audio R](studio/MAIN/handoff/BETTY-MAIN.pdf#page=17) and read across a bus to follow one channel. Each row's lookup table identifies the XLR pins, switches, preamp, converters and headphone amplifier. FLEX 07 and 08 still use converter bank 0.
 
-Each channel uses the same two-sheet template. **Flex** combines XLR phantom feed and isolation, contact selection, PGA and veto. **Aux** combines ADC and DAC filters, balanced drive and mono headphone selection. Studio expands the template into individually addressable KiCad children so the netlist, PCB paths, references, component fields and BOM remain unique. The [bypass schedule](source/bypass.csv) keeps 236 local capacitors associated with specific IC pins.
+For the front panel, start with [STATUS and W14](studio/MAIN/handoff/BETTY-MAIN.pdf#page=42). Trace [W08 and the reset circuit](studio/MAIN/handoff/BETTY-MAIN.pdf#page=49) to [the GTP rails](studio/MAIN/handoff/BETTY-MAIN.pdf#page=50) and [common clock](studio/MAIN/handoff/BETTY-MAIN.pdf#page=51). The USB front board shows a partial router interface for review. The native path must stay in reset.
 
-The [DC overview](studio/MAIN/handoff/BETTY-MAIN.pdf#page=48) leads to input and primary conversion, all six local regulators, P48 generation and cutoff, and cooling. The [input page](studio/MAIN/handoff/BETTY-MAIN.pdf#page=49) groups J109 with D13, D14, U86, U60 and U61. D14 and U86 remain on hold.
+Each channel uses the same two-sheet template. **Flex** combines XLR phantom feed and isolation, contact selection, PGA and veto. **Aux** combines ADC and DAC filters, balanced drive and mono headphone selection. Studio expands the template into individually addressable KiCad children so the netlist, PCB paths, references, component fields and BOM remain unique. The [bypass schedule](source/bypass.csv) keeps 240 local capacitors associated with specific IC pins.
+
+The [DC overview](studio/MAIN/handoff/BETTY-MAIN.pdf#page=52) leads to input and primary conversion, all six local regulators, P48 generation and cutoff, and cooling. The [input page](studio/MAIN/handoff/BETTY-MAIN.pdf#page=53) groups J109 with D13, D14, U86, U60 and U61. D14 and U86 remain on hold.
 
 ### XLR phantom path
 
-The [full PD requirement](../docs/FEATURES.md#full-single-mixer-operation-on-usb-c-pd) uses the same converter as AC. Check [U5 and J108](studio/MAIN/handoff/BETTY-MAIN.pdf#page=36) → PD_SINK → [D14](studio/MAIN/handoff/BETTY-MAIN.pdf#page=49) → 24V_IN → [U80, U81, U87](studio/MAIN/handoff/BETTY-MAIN.pdf#page=51). W09 reaches the same bus through J109 and D13. The name 24V_IN does not guarantee 24 V on PD. Verify minimum voltage after cable and diode losses. W08, D14 and the output interlocks remain under review. Keep the prototype unpowered.
+The [full PD requirement](../docs/FEATURES.md#full-single-mixer-operation-on-usb-c-pd) uses the same converter as AC. Check [J108](studio/MAIN/handoff/BETTY-MAIN.pdf#page=49) → [U5 and J113](studio/MAIN/handoff/BETTY-MAIN.pdf#page=36) → PD_SINK → U91 → PD_PROTECTED → [D14](studio/MAIN/handoff/BETTY-MAIN.pdf#page=53) → 24V_IN → [U80, U81, U87](studio/MAIN/handoff/BETTY-MAIN.pdf#page=55). W09 reaches the same bus through J109 and D13. The name 24V_IN does not guarantee 24 V on PD. Verify minimum voltage after cable and diode losses. W13, D14 and the output interlocks remain under review. Keep the prototype unpowered.
 
-Follow J101.40 and J101.39 on [Flex01](studio/MAIN/handoff/BETTY-MAIN.pdf#page=4). U117 switches the local feed through R299 and R301. C598 and C599 isolate the XLR side from U110.1 and U110.12. [Aux01](studio/MAIN/handoff/BETTY-MAIN.pdf#page=5) shows the [solid-state TRS selector](MAIN-POWER-REVIEW.md#solid-state-flex-switching) U313 and the two U312 drivers. [Page 51](studio/MAIN/handoff/BETTY-MAIN.pdf#page=51) shows conversion, requests and common P48 cutoff. Read the [protection limits](../docs/research/POWER.md#microphone-supply-in-main) before reviewing switch sequences.
+Follow J101.40 and J101.39 on [Flex01](studio/MAIN/handoff/BETTY-MAIN.pdf#page=4). U117 switches the local feed through R299 and R301. C598 and C599 isolate the XLR side from U110.1 and U110.12. [Aux01](studio/MAIN/handoff/BETTY-MAIN.pdf#page=5) shows the [solid-state TRS selector](MAIN-POWER-REVIEW.md#solid-state-flex-switching) U313 and the two U312 drivers. [Page 55](studio/MAIN/handoff/BETTY-MAIN.pdf#page=55) shows conversion, requests and common P48 cutoff. Read the [protection limits](../docs/research/POWER.md#microphone-supply-in-main) before reviewing switch sequences.
 
 ### STM32 and supply review
 
-Open the [board renders and U2 map](studio/models.html) to locate the capacitors. Start with [the four drawing comparisons](traceforge-feedback/supervisor-comparisons.pdf). On MAIN 35, the outer U2 units show the signal groups and the centre holds the tagged supply rows. The next sheet follows the cable into the USB-C controller. Follow the two headphone feedback paths on page 33 and the rail and watchdog qualification gates on page 55. See [3D placement checks](studio/3dmodels/README.md) for the actual component population, the U2 underside layout and model limitations.
+Open the [board renders and U1, U2 and U6 supply maps](studio/models.html) to locate the capacitors. Start with [the four drawing comparisons](traceforge-feedback/supervisor-comparisons.pdf). On MAIN 35, the outer U2 units show the signal groups and the centre holds the tagged supply rows. The next sheet follows the cable into the USB-C controller. Follow the two headphone feedback paths on page 33 and the rail and watchdog qualification gates on page 59. See [3D placement checks](studio/3dmodels/README.md) for the actual component population, the U2 underside layout and model limitations.
 
 
 ## Between boards
 
-**MAIN page 52** connects [fan and probe](studio/MAIN/Cooling_Detail.kicad_sch) to [U2 on page 35](studio/MAIN/Control_1.kicad_sch). W11 terminates the four-wire 5 V fan at J110. W12 terminates the insulated 10 kΩ sensor at J111. Neither accessory is a PCB or part of the 107 harness contacts. C697 belongs to U90. C698 supports the fan and C699 filters the probe. C700 and C701 belong beside U61 VIN when its land pattern is verified.
+**MAIN page 56** connects [fan and probe](studio/MAIN/Cooling_Detail.kicad_sch) to [U2 on page 35](studio/MAIN/Control_1.kicad_sch). W11 terminates the four-wire 5 V fan at J110. W12 terminates the insulated 10 kΩ sensor at J111. W11, W12 and the STATUS leads on W14 are panel accessories outside the board-to-board harness count. C697 belongs to U90. C698 supports the fan and C699 filters the probe. C700 and C701 belong beside U61 VIN when its land pattern is verified.
 
-Read [power and USB modes](../docs/research/POWER.md#what-is-wired-today) before interpreting W08. J109 feeds AC_24V. D14 and U86 are proposed sink and source paths on hold. Do not fit or enable them until the interconnect and protection checks pass.
+Read [power and USB modes](../docs/research/POWER.md#what-is-wired-today) before interpreting W08 and W13. J109 feeds AC_24V. D14 and U86 are proposed sink and source paths on hold. Do not fit or enable them until the interconnect and protection checks pass.
 
-The [Studio harness](studio/harness.csv) lists both physical contacts on every conductor. The indices below are pad numbers. The two flexes run without a twist. Facing connector orientations reverse the pad numbers at one end of W01. W02 and W03, W04, W05 and W08 use matching numbers. W09 maps a four-position housing to two contacts. Check contact faces and numbering on both ends before ordering a cable. TOP and BOT carry raw XLR and TRS contacts. All gain and switching devices sit on MAIN. The earlier JL, JR, JCL and JCR electrical partition is retired for C1.
+The [Studio harness](studio/harness.csv) lists both physical contacts on every conductor. The indices below are pad numbers. The two flexes run without a twist. Facing connector orientations reverse the pad numbers at one end of W01. W02 and W03, W04, W05, W08 and W13 use matching numbers. W09 maps a four-position housing to two contacts. Check contact faces and numbering on both ends before ordering a cable. TOP and BOT carry raw XLR and TRS contacts. All gain and switching devices sit on MAIN. The earlier JL, JR, JCL and JCR electrical partition is retired for C1.
 
 | Cable | From | To | Contacts |
 | --- | --- | --- | --- |
@@ -72,7 +80,9 @@ The [Studio harness](studio/harness.csv) lists both physical contacts on every c
 | W03 | HP J2 | MAIN J103 | 1 left, 2 dedicated return, 3 right |
 | W04 | USB J3 | MAIN J104 | 1 low, 2 wiper, 3 reference |
 | W05 | NET J2 | MAIN J105 | 1–8 follow jack contact order. 9 carries the unresolved G contact |
-| W08 | USB J2 | MAIN J108 | 1 return, 2 D−, 3 D+, 4 return, 5 CC1, 6 CC2, 7 return, 8–9 VBUS, 10 chassis |
+| W08 | USB J2 | MAIN J108 | 30 contacts and shield. D−/D+ 2–3, CC 5–6, chassis 8, PCIe 10–11 and 13–14, clock 16–17, reset 19. All other contacts return. |
+| W14 | Captive STATUS leads | MAIN J114 | 1 5 V, 2 data, 3 ground. Fit bypass at pixel. No additional PCB. |
+| W13 | USB J4 | MAIN J113 | 1 VBUS, 2 GND. Captive 20 AWG pair to underside Micro-Fit. [87.4 mm nominal path](../mechanical/BOARD-FIT.md) |
 | W09 | RPS J2 | MAIN J109 | 2 to 1 isolated 24 V, 3 to 2 return. Positions 1 and 4 empty at the cable end. |
 
 For J8 numbering and local row index **k = 0…5**, add **6 × k** to the numbers 1…6. These carry XLR 2, XLR 3, chassis, tip, ring and sleeve respectively. XLR 1 and G are on chassis. Sleeve is signal return. Pads 37…40 carry MAIN 2, MAIN 3, chassis and signal return. Example W02.28 is the tip of FLEX 11. For W01, pad 3 reaches J101.38. For W02, pad 3 reaches J102.3.
@@ -87,7 +97,7 @@ U88 is the proposed 64 MiB XSPI2 store. U89 allows supervised FPGA configuration
 
 ## Review MAIN and the two power sources
 
-Open [the DC path and load study](MAIN-POWER-REVIEW.md) with [the MAIN review brief](MAIN-REVIEW-PROMPT.md). Follow W08 and W09 separately to the common bus on page 49. D14 and U86 have native do-not-populate flags. The study includes both devices for electrical review. Test the component counts and example loads with `python -B hardware/main_power.py` in the Studio environment. Use [the board-space check](main_space.py) after refreshing the mechanical bounds. Keep the assembly unpowered.
+Open [the DC path and load study](MAIN-POWER-REVIEW.md) with [the MAIN review brief](MAIN-REVIEW-PROMPT.md). Follow W13 and W09 separately to the common bus on page 53. D14 and U86 have native do-not-populate flags. The study includes both devices for electrical review. Test the component counts and example loads with `python -B hardware/main_power.py` in the Studio environment. Use [the board-space check](main_space.py) after refreshing the mechanical bounds. Keep the assembly unpowered.
 
 The [W02 drawing coordinates](source/W02-layout.json) retain the reviewed KiCad layout of Front_R_Cable. They cover 40 named ports, 141 straight wire segments and the 3V3 symbol position, in 1.27 mm grid units. The adapter applies these before TraceForge verifies the native pin groups and renders the sheets. Review the coordinates when changing J102 or U84.
 

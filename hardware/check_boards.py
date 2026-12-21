@@ -44,6 +44,54 @@ class Study:
         return k.VECTOR2I(k.FromMM(self.x+x), k.FromMM(self.y+y))
 
 
+def check_router_space(folder, native, model, parts):
+    """Check the body reservation on the drawing even without a land pattern."""
+    outline, = (g for g in native.GetDrawings() if isinstance(g, k.PCB_SHAPE)
+                and g.GetShape()==k.SHAPE_T_RECT and g.GetLayer()==k.Cmts_User)
+    start,end=outline.GetStart(),outline.GetEnd()
+    assert (start-model.point(5.15,10.89)).EuclideanNorm()<=2
+    assert (end-model.point(15.85,21.59)).EuclideanNorm()<=2
+    x1,y1,x2,y2=(k.ToMM(v) for v in (start.x,start.y,end.x,end.y))
+    def clearance(left, top, right, bottom):
+        return math.hypot(max(x1-right,left-x2,0),max(y1-bottom,top-y2,0))
+
+    distances=[]
+    for ref,part in parts.items():
+        for pad in part.Pads():
+            if not pad.IsOnLayer(k.F_Cu) and not pad.GetDrillSize().x:
+                continue
+            box=pad.GetBoundingBox()
+            gap=clearance(*(k.ToMM(v) for v in (box.GetLeft(),box.GetTop(),
+                                                  box.GetRight(),box.GetBottom())))
+            assert gap>0,("U1 package overlaps pad",ref,pad.GetNumber())
+            distances.append((gap,ref+"."+pad.GetNumber()))
+    gap,near=min(distances)
+    print(f"USB U1 body to nearest front pad or drill bounds {gap:.3f} mm at {near}")
+    # Run again after the model fit pass for the independent solid bounds.
+    report=folder/"3dmodels"/"placements.csv"
+    if not report.is_file():
+        print("USB U1 body to model check pending placements.csv")
+        return
+    with report.open(encoding="utf8") as source:
+        placed={r["ref"]:r for r in csv.DictReader(source) if r["board"]=="USB"}
+    assert set(placed)=={ref for ref in parts if not ref.startswith("H")}
+    bounds=[]
+    for ref,row in placed.items():
+        part=parts[ref]
+        assert (row["face"]=="B")==part.IsFlipped()
+        x,y=(k.ToMM(v) for v in (part.GetPosition().x,part.GetPosition().y))
+        assert abs(x-model.x-float(row["x_mm"]))<.001 and abs(y-model.y-float(row["y_mm"]))<.001
+        assert abs(math.remainder(part.GetOrientationDegrees()-float(row["rotation_deg"]),360))<.001
+        if part.IsFlipped() and float(row["depth_mm"])<1.6:
+            continue
+        gap=clearance(x+float(row["left_mm"]),y+float(row["top_mm"]),
+                      x+float(row["right_mm"]),y+float(row["bottom_mm"]))
+        assert gap>0,("U1 package overlaps model bounds",ref)
+        bounds.append((gap,ref))
+    gap,near=min(bounds)
+    print(f"USB U1 body to nearest STEP bounds {gap:.3f} mm at {near}")
+
+
 def check(folder, key):
     model = Study(folder / key, key)
     sch = json.loads((folder/key/"summary.json").read_text(encoding="utf-8"))
@@ -55,7 +103,9 @@ def check(folder, key):
     assert list(map(float,copper)) == [.035] + [.0152]*(model.layers-2) + [.035], key
     assert list(map(float,dielectrics)) == STACK[model.layers][1], key
     assert native.GetCopperLayerCount() == model.layers
-    assert not list(native.GetTracks()) and not list(native.Zones())
+    assert not list(native.GetTracks())
+    areas = list(native.Zones())
+    assert len(areas) == int(key=="USB") and all(z.GetIsRuleArea() for z in areas)
     assert len(list(native.GetDrawings())) >= 4
     parts = {f.GetReference(): f for f in native.GetFootprints()}
     assert len(parts) == len(list(native.GetFootprints()))
@@ -63,7 +113,7 @@ def check(folder, key):
         schedule = {r["reference"]:r for r in csv.DictReader(f)}
     assert set(schedule) == set(parts)
     underside = {"HP":{"J1"}, "USB":{"J3","RV1"}, "BOT":set(parts),
-                 "MAIN":{"J103","J104","J108","U41","U42","U43","U74","U85","U89","U243","U244","U245","U246",
+                 "MAIN":{"U93","U94","U95","Y5","R600","R601","R602",*(f"C{i}" for i in range(758,772)),"J103","J104","J108","J113","U41","U42","U43","U74","U85","U89","U243","U244","U245","U246",
                          *(f"C{i}" for i in [343,344,702,703,710,711,718]),*(f"U{i}" for i in range(173,224,10)),
                          *(f"C{i}" for i in [472,473,474,*range(529,556),*range(589,593)])}}
     assert underside.get(key,set()) <= set(parts), key
@@ -91,11 +141,36 @@ def check(folder, key):
         world_d = float(model.size["D1"]) - k.ToMM(pad.GetPosition().y) + model.y
         assert math.dist((world_x,world_d),(float(hole["X"]),float(hole["D"]))) < .001
     if key != "MAIN":
-        assert set(parts) == set(model.parts) | {f.GetReference() for f in mechanical}
+        held={"U1"} if key=="USB" else set()
+        assert set(parts)==(set(model.parts)-held)|{f.GetReference() for f in mechanical}
+        if key=="USB":
+            assert set(model.parts)&held==held and not model.parts["U1"].findtext("footprint")
+            assert model.w==28.85 and model.h==32
+            check_router_space(folder,native,model,parts)
+            # Drawing 12401610 sheet 2, including the asymmetric pins.
+            center = model.point(7, model.h-8.75)
+            j1 = parts["J1"]
+            def datum(pad):
+                v = pad.GetPosition()-center
+                return round(k.ToMM(v.x),4), round(k.ToMM(v.y),4)
+            peg = [p for p in j1.Pads() if not p.GetNumber()]
+            assert sorted(map(datum,peg))==[(-3.6,0),(3.6,0)]
+            assert sorted(datum(p) for p in j1.Pads() if p.GetNumber()=="SH")==[
+                (-4.49,7.2),(-4.13,1.25),(4.13,1.25),(4.49,7.2)]
+            for i in range(12):
+                for row, xy in (("A",(i*.5-2.75,-.66)),("B",(2.5-i*.5,1.04))):
+                    pad=j1.FindPadByNumber(row+str(i+1))
+                    assert datum(pad)==xy and (pad.GetSize().x,pad.GetSize().y)==(300000,700000)
+            z,=areas
+            assert z.GetLayer()==k.F_Cu and z.GetDoNotAllowTracks() and z.GetDoNotAllowVias()
+            assert z.GetDoNotAllowPads() and z.GetDoNotAllowZoneFills()
+            rect=z.Outline().BBox()
+            assert (rect.GetWidth(),rect.GetHeight())==(7500000,6800000)
+            assert rect.GetOrigin()==model.point(3.25,model.h-6.80)
         assert sch["pages"] == (4 if key in ("TOP","BOT") else 1)
     else:
         assert all(ref in parts for ref in ["U1","U2","U3","U4","U6","R287","R288","R289","U20","U21","U22","U30","U31",
-                                           "U32","U33","U40","U41","U42","U43","U74","U75","U85","U89","J106","J107","SW1","R572","J110","J111","F1","U90",
+                                           "J114","U92","U93","U94","U95","Y5","U32","U33","U40","U41","U42","U43","U74","U75","U85","U89","J106","J107","SW1","R572","J110","J111","F1","U90",
                                            "R573","R574","R575","R576","C697","C698","C699"])
         with (Path(__file__).parent/"source/bypass.csv").open(encoding="utf8") as source:
             aims = {r["capacitor"]:r["proposed_pin"].split(".") for r in csv.DictReader(source)
@@ -108,6 +183,27 @@ def check(folder, key):
             assert pad.GetNetname()==near.GetNetname() and far.GetNetname().split("/")[-1]=="GND", ref
             d,g = (k.ToMM((p.GetPosition()-pad.GetPosition()).EuclideanNorm()) for p in (near,far))
             assert d<g and d<=2.0, (ref,owner,pin,d,g)
+        # Check actual pad nets, orientation and projected distance on the
+        # far side of U1. Copper length and return paths need a routed board.
+        assert parts["U95"].GetAttributes() & k.FP_DNP
+        # ASV drawing p. 4. The STEP only shows the body at the solder
+        # plane, so compare the four copper lands and pin numbers directly.
+        osc=parts["Y5"]
+        assert osc.IsFlipped() and osc.GetOrientationDegrees()==0
+        for number,x,y,signal in (("1",-2.54,-2,"3V3"),("2",2.54,-2,"GND"),
+                                   ("3",2.54,2,"HOST_25M"),("4",-2.54,2,"3V3")):
+            pad=osc.FindPadByNumber(number)
+            offset=pad.GetPosition()-osc.GetPosition()
+            assert (offset.x,offset.y)==(k.FromMM(x),k.FromMM(y)),number
+            assert (pad.GetSize().x,pad.GetSize().y)==(1800000,2000000),number
+            assert pad.GetNetname().split("/")[-1]==signal,number
+        for ref,ball in (("C763","D6"),("C764","D10"),("C765","B7"),("C766","B9"),
+                         ("C759","D7"),("C760","C7"),("R601","F8")):
+            pin=parts["U1"].FindPadByNumber(ball)
+            near,far=(parts[ref].FindPadByNumber(n) for n in ("1","2"))
+            assert parts[ref].IsFlipped() and near.GetNetname()==pin.GetNetname(),ref
+            d,g=(k.ToMM((p.GetPosition()-pin.GetPosition()).EuclideanNorm()) for p in (near,far))
+            assert d<g and d<=2.25,(ref,ball,d,g)
         sw=parts["SW1"].GetPosition()
         assert round(k.ToMM(sw.x)-model.x,3)==123 and round(k.ToMM(sw.y)-model.y,3)==1.9
         assert abs(parts["SW1"].GetOrientationDegrees())==180 and not parts["SW1"].IsFlipped()
@@ -132,7 +228,7 @@ def check(folder, key):
                 continue
             numbers.add(pad_id)
             assert model.signals[ref,pad_id] == pad.GetNetname(), (key,ref,pad_id)
-            if ref in ("J8","J101","J102") and pad_id.isdigit():
+            if (ref in ("J8","J101","J102","J108") or (key=="USB" and ref=="J2")) and pad_id.isdigit():
                 x_values[f"{key}.{ref}.{pad_id}"] = k.ToMM(pad.GetPosition().x)-model.x+float(model.size["X0"])
         assert numbers == {p for r,p in model.signals if r==ref}, (key,ref)
     drc = json.loads((folder/key/"placement-drc.json").read_text(encoding="utf-8"))
@@ -152,8 +248,8 @@ if __name__ == "__main__":
     for name in ("HP","USB","NET","TOP","BOT","MAIN"):
         locations.update(check(folder, name))
     with (folder/"harness.csv").open(encoding="utf-8-sig",newline="") as file:
-        contacts = [r for r in csv.DictReader(file) if r["cable"] in ("W01","W02")]
-    assert len(contacts) == 80 and len(locations) == 160
+        contacts = [r for r in csv.DictReader(file) if r["cable"] in ("W01","W02") or (r["cable"]=="W08" and not r["from"].endswith(".SH"))]
+    assert len(contacts) == 110 and len(locations) == 220
     for r in contacts:
         assert abs(locations[r["from"]]-locations[r["to"]]) < 1e-4, r
-    print("All 80 ribbon conductors align in enclosure X.")
+    print("All 110 ribbon conductors align in enclosure X.")

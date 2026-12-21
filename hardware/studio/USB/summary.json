@@ -1,19 +1,19 @@
 {
-  "status": "verified",
-  "drawing": "verified",
+  "status": "review",
+  "drawing": "review",
   "root": "BETTY-USB.kicad_sch",
   "project": "BETTY-USB.kicad_pro",
-  "components": 4,
-  "terminals": 43,
-  "sourcePinsChecked": 43,
+  "components": 9,
+  "terminals": 87,
+  "sourcePinsChecked": 87,
   "pages": 1,
   "organization": "flat",
   "routeReview": {
-    "measuredLinks": 5,
+    "measuredLinks": 22,
     "bypassChecked": 0,
     "hiddenPairs": 0,
     "bypassWithWire": 0,
-    "extraWireMm": 45.72,
+    "extraWireMm": 0,
     "issues": 0,
     "actions": []
   },
@@ -23,38 +23,38 @@
     "overview": null,
     "issues": {}
   },
-  "pageDecision": "One A4 sheet holds 4 parts. With an A4 limit, a 1.27 mm label is about 6.53 px at the smallest whole-page view on a 1920 x 1080 display. The selected drawing has 0 label fallbacks, 0 print conflicts and 4 wire crossings.",
+  "pageDecision": "One A4 sheet holds 9 parts. With an A3 limit, a 1.27 mm label is about 6.53 px at the smallest whole-page view on a 1920 x 1080 display. The selected drawing has 0 label fallbacks, 0 print conflicts and 0 wire crossings.",
   "visibility": {
     "paper": [
       "A4"
     ],
     "sheetSignals": 0,
     "labelFallbacks": 0,
-    "wireCrossings": 4,
+    "wireCrossings": 0,
     "printedConflicts": 0,
     "zoomForTarget": 1
   },
   "placement": "handoff/placement.json",
   "publication": {
     "status": "warning",
-    "engineeringStatus": "pending",
+    "engineeringStatus": "warning",
     "structure": "pass",
     "output": "review",
     "pdf": "detail-views.pdf",
     "manifest": "review-manifest.json",
     "report": "publication-report.json",
     "sourcePDF": "../handoff/BETTY-USB.pdf",
-    "pages": 8,
-    "views": 6,
-    "components": 4,
+    "pages": 4,
+    "views": 2,
+    "components": 9,
     "warnings": 1,
-    "links": 55,
-    "seconds": 0.518
+    "links": 25,
+    "seconds": 2.233
   },
   "cache": {
-    "reused": 5,
-    "withinBuild": 3,
-    "stored": 0,
+    "reused": 0,
+    "withinBuild": 0,
+    "stored": 1,
     "invalid": 0
   },
   "exports": {
@@ -64,7 +64,7 @@
         "netlist": 2,
         "svg": 2
       },
-      "seconds": 1.9542,
+      "seconds": 2.5221,
       "fallbacks": []
     },
     "handoff": {
@@ -74,33 +74,30 @@
         "pdf": 1,
         "erc": 1
       },
-      "seconds": 7.055,
+      "seconds": 11.7476,
       "fallbacks": []
     }
   },
   "search": {
-    "proposed": 4,
-    "attempted": 2,
-    "pruned": 2,
+    "proposed": 1,
+    "attempted": 1,
+    "pruned": 0,
     "earlyStop": null,
     "continuedGroups": []
   },
-  "drawingWarnings": 0,
+  "drawingWarnings": 4,
   "bypassReview": [],
   "reading": {
-    "frames": 4,
-    "wireSegments": 97,
-    "wireCrossings": 4,
+    "frames": 1,
+    "wireSegments": 88,
+    "wireCrossings": 0,
     "busEntries": 0,
     "maxJunctionDegree": 3,
-    "localNetworksChecked": 0,
+    "localNetworksChecked": 1,
     "localNetworksDetached": 0,
     "sharedFrames": 0,
-    "notes": {
-      "pcb": 3,
-      "design": 4
-    },
-    "directLinks": 7,
+    "notes": {},
+    "directLinks": 0,
     "labelLinks": 0,
     "buses": 0,
     "inkWarnings": 0
@@ -124,12 +121,12 @@
   "missingPartFacts": 0,
   "review": "index.html",
   "handoff": "handoff/review.json",
-  "sourceSHA256": "92af8f977249be5ba3b1543b91eef48107dd9aca9bdc77e93028bb8aa2517529",
-  "electricalSHA256": "a3dab62bac8a59d7a03aee316aac555eb558c3bc06f46e0fd38d36047a30dca6",
+  "sourceSHA256": "00b5bd4196c8db4a96aec0c185631be68d63590595c7ab49a71b786052c42965",
+  "electricalSHA256": "ac7b49d87bdf8c64df3b1330b98b5c115a182633b0e9593f39d9b662f5c7e610",
   "changes": [],
   "seconds": {
-    "drawing": 3.59,
-    "package": 7.79
+    "drawing": 9.23,
+    "package": 15.43
   },
   "pcbPreparation": {
     "status": "review",

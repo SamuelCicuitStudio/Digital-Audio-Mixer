@@ -99,6 +99,7 @@ def apertures(data):
             "PHONES LEVEL": (7.2, 0, 0),
             "MAIN PHONES": (11.2, 0, 0),
             "WI-FI": (6.7, 0, 0),
+            "STATUS": (5.2, 0, 0),
             "USB-C": (10.2, 4.7, 1.4),
             "NETWORK": (22.2, 0, 0),
             "WIFI SETUP": (3, 0, 0),

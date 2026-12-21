@@ -1,16 +1,110 @@
 {
-  "status": "verified",
+  "status": "review",
   "root": "BETTY-USB.kicad_sch",
   "project": "BETTY-USB.kicad_pro",
-  "components": 4,
-  "terminals": 43,
+  "components": 9,
+  "terminals": 87,
   "nativeConnectivity": "pass",
   "structure": {
-    "status": "pass",
+    "status": "review",
     "overview": null,
-    "issues": {}
+    "issues": {
+      "label_only_net": 2,
+      "split_signal_path": 2
+    }
   },
-  "buildWarnings": [],
+  "buildWarnings": [
+    {
+      "code": "label_only_net",
+      "net": "CC1",
+      "scope": "label",
+      "pins": [
+        "J1.A5",
+        "J2.5"
+      ],
+      "locations": [
+        [
+          86.36,
+          67.31
+        ],
+        [
+          213.36,
+          72.39
+        ]
+      ],
+      "sheet": "BETTY-USB"
+    },
+    {
+      "code": "label_only_net",
+      "net": "CC2",
+      "scope": "label",
+      "pins": [
+        "J1.B5",
+        "J2.6"
+      ],
+      "locations": [
+        [
+          86.36,
+          69.85
+        ],
+        [
+          213.36,
+          74.93
+        ]
+      ],
+      "sheet": "BETTY-USB"
+    },
+    {
+      "code": "split_signal_path",
+      "net": "USB_DP",
+      "scope": "label",
+      "wireGroups": [
+        [
+          "J1.A6",
+          "J1.B6"
+        ],
+        [
+          "J2.3"
+        ]
+      ],
+      "locations": [
+        [
+          86.36,
+          80.01
+        ],
+        [
+          213.36,
+          67.31
+        ]
+      ],
+      "sheet": "BETTY-USB"
+    },
+    {
+      "code": "split_signal_path",
+      "net": "USB_DM",
+      "scope": "label",
+      "wireGroups": [
+        [
+          "J1.A7",
+          "J1.B7"
+        ],
+        [
+          "J2.2"
+        ]
+      ],
+      "locations": [
+        [
+          86.36,
+          74.93
+        ],
+        [
+          213.36,
+          64.77
+        ]
+      ],
+      "sheet": "BETTY-USB"
+    }
+  ],
   "bypassReview": [],
   "electricalFindings": [],
   "erc": {
@@ -27,46 +121,51 @@
   },
   "scope": "Schematic pin numbers are intended pad identifiers. Physical pads are unverified.",
   "missingFacts": {},
-  "excludedFromOrder": {},
-  "bomLines": 4,
-  "orderQuantity": 4,
+  "excludedFromOrder": {
+    "U1": [
+      "dnp",
+      "exclude_from_board"
+    ]
+  },
+  "bomLines": 7,
+  "orderQuantity": 8,
   "unassigned": [],
   "withoutTerminals": [],
   "sources": {
-    "BETTY-USB.kicad_sch": "0595f981adf9801ef9d0b3e7b34ced81673f7ac50721b553f0ae18e5fca7fd52",
+    "BETTY-USB.kicad_sch": "1c0b25ca3df563d6d4d81422051bed0fdab4ac4f5e9b6b741c4d1028ec9c3264",
     "BETTY-USB.kicad_pro": "7468754e5016e3d0212dcac71bf49707ca0bcc18c452d6d14531d72cb12ef1d4",
-    "report.json": "4391b94de8546ea748546d124fe1e0a663938dcd518def08e764d5cab342910a",
-    "netlist.xml": "fe21261bb89bd6d59c75344eec10fd8f59617ea2564bf58d516b87390fd212f0",
+    "report.json": "557e3ba41106e9e531fac98f212b79128a4ebf8a1e297c35bfab665f3a39c618",
+    "netlist.xml": "01e9da98ee0007db53762604e0b9e8a0d0d0220d5eced64409a51a7146553b7e",
     "fp-lib-table": "96cf1d000f49609c26ba3880817da254ad381b6aad9ab15d30bb6dfcb34431fe",
-    "sym-lib-table": "90502e8936166bb081050adcdf99434a8613cf01aee689ca612d59cbc8841d71",
-    "libraries/01-SCStudio_Power.kicad_sym": "6df0529b67e9193bc8d02a8d79014d3288c9d3594ac0102ffbe3bdb6ae798787",
-    "libraries/02-Studio.kicad_sym": "ee440433fd011162da39f1dd1673808ea07cbba25823f11b4d247fb367aa0b4c",
-    "libraries/03-Studio_Connector.kicad_sym": "67a26f65549c16ffe5d4ee79897d7276cad2924b1f3e96126c57a6bf4e4cd178",
-    "designerNotes": "2949156ea3cc605287024cd891fe7d693e8c3530e1efea11db3fd834d354a3b5"
+    "sym-lib-table": "7e7d25e63df9c07b00198c15efad2898a5f86ddf5261303c5425f5330c32d463",
+    "libraries/01-SCStudio_Passive.kicad_sym": "036939fecf72b230a37a36ed75da63320f19b8c49bf441a78bd464dee57d832e",
+    "libraries/02-SCStudio_Power.kicad_sym": "6df0529b67e9193bc8d02a8d79014d3288c9d3594ac0102ffbe3bdb6ae798787",
+    "libraries/03-Studio_BETTY.kicad_sym": "6d85122dcc4699b59cdf652a9d128341f86727fbe852007ed9370b5db7d6b4d2",
+    "libraries/04-Studio_Connector.kicad_sym": "9ad63612ed35a63b83fd34c82dad38dbdead34656449456b38580b0729c0f04c",
+    "designerNotes": null
   },
   "artifacts": {
-    "BETTY-USB.pdf": "498bd20cacc3e0290af89cc9a916d6591ca77fdcb7622fe698c4eaee83f86016",
-    "bom.csv": "e942ce7bd229d6ba5b7365c7fab352f0861c10475738a68de3f9d2dbd9a2c61c",
-    "erc.json": "4904ba3fca85340d0b517e7a96783e4d0cd7b9afb8aeac93adce8eed677d4a98",
-    "notes.md": "fba6b303425b56e7355f04137f9633ee7054bc77a41147c3be79e2e62ad4e68b",
-    "placement.json": "9c10a67dfa0fe4448f8e230a58c753ecd47ad8d6e2b2735a62166d2d499b9554",
-    "terminals.csv": "5757a0791352c6a912493e5d8b2316c83df5d448c6e6dca47d58b593e17bb2be"
+    "BETTY-USB.pdf": "b02c95a9cd6081f39c4cdf01e5ecf96a9463f90877ce4227c5a208ec3191eaae",
+    "bom.csv": "6ff35ed443ad3a2ee1ecebcda7838bb6c535df3549c3060855a12eb0e32a3b50",
+    "erc.json": "b95f01db6c052101f3b10fb425cd53436dafdd57d4def89e0a5fc662429ad9b2",
+    "placement.json": "9eb521664d7ca4eaf2148b71a1ea7125c2f540c4fa18e90e95dff57eb5dd3c5b",
+    "terminals.csv": "1a6dd161561d7b9ae92713f7670885f1f98e6fe4a1739cca47eda88e116653d7"
   },
   "publication": {
     "status": "warning",
-    "engineeringStatus": "pending",
+    "engineeringStatus": "warning",
     "structure": "pass",
     "output": "review",
     "pdf": "detail-views.pdf",
     "manifest": "review-manifest.json",
     "report": "publication-report.json",
     "sourcePDF": "../handoff/BETTY-USB.pdf",
-    "pages": 8,
-    "views": 6,
-    "components": 4,
+    "pages": 4,
+    "views": 2,
+    "components": 9,
     "warnings": 1,
-    "links": 55,
-    "seconds": 0.747
+    "links": 25,
+    "seconds": 2.233
   },
   "engineeringReview": "../review/detail-views.pdf"
 }

@@ -52,7 +52,7 @@ roles = {
         "A dedicated shelf at the jack feet. The front flange fixes the board. The cable lifts over the central service space. Leave the latch accessible.",
     ),
     "USB": (
-        "USB + level",
+        "USB, host router and level",
         "Receptacle above, side-mount level control below. Two studs on a removable side bracket carry plug and knob loads. The opening is 54.82 mm below the top rim.",
     ),
     "HP": (
@@ -133,9 +133,7 @@ def make_case():
         ]
         s = s.cut(*vents)
         if name == "upper":
-            s, films = lid.press(s, body, data["lidMark"])
-            for i,(film,color) in enumerate(films):
-                add("CASE",f"Betty_fill_{i}",film,color,"cover")
+            s = lid.press(s, body, data["lidMark"])
         add(
             "CASE",
             name,
@@ -217,6 +215,7 @@ def panels():
         "PHONES LEVEL": ("USB", "PTV09A-7020F-B103"),
         "USB-C": ("USB", "12401610E4#2A"),
         "WI-FI": ("CASE", "SMA bulkhead"),
+        "STATUS": ("CASE", "5 mm addressable RGB LED study"),
         "IEC IN": ("BAY", data["iecEntry"]["part"]),
     }
     for a in data["frontFeatures"] + data["rearFeatures"]:
@@ -266,6 +265,15 @@ def panels():
                 ("tongue", block(6, 0.7, 6.5, 0, 0.12, -6.5), ink),
             ]
             note = "Upper face. Shell anchors and two-stud bracket. Check plug collar at the raised opening."
+        elif key == "STATUS":
+            # Captive diffused lens, insulating rear retainer and sleeved flying leads.
+            # This is an envelope study. No carrier PCB or production LED is implied.
+            bodies = [
+                ("lens", post(5, -6, 2.25), "#44e1db"),
+                ("retainer", post(7, -6, 0).cut(post(5, -7, 1)), ink),
+                ("sleeve", post(5.8, -12, -6), "#435261"),
+            ]
+            note = "STATUS. W14 to MAIN. Insulated captive 5 mm pixel, no PCB. Confirm retention, wire strain and aperture."
         elif key == "RF":
             bodies = [
                 ("bulkhead", post(6.3, -9, 10).cut(post(4.5, 5, 11)), gold),
@@ -319,7 +327,7 @@ def boards():
                 add(
                     name,
                     "P" + str(j),
-                    cylinder(x, d, 2.5, 25.85, 6).cut(cylinder(x, d, 2, 26, 3.3)),
+                    cylinder(x, d, 2.5, 25.85, data["mainPostDiameter"]).cut(cylinder(x, d, 2, 26, 3.3)),
                     gold,
                     "mount",
                 )
@@ -343,8 +351,11 @@ def boards():
                 plate = plate.cut(
                     cq.Solid.makeCylinder(1.6, 3, (234, 15, -d), (1, 0, 0))
                 )
-            for x, d in studs:
-                plate = plate.fuse(outline((x - 2.5, 234.5, d - 1.8, d + 1.8, 21, 22)))
+            # S1 moves rearward to clear the J1 courtyard. Step the
+            # arm toward the face before passing under W04 and the power pair.
+            (x1, d1), (x2, d2) = studs
+            for x, end, d in ((x1-2.5,216,d1),(216,234.5,17.5),(x2-2.5,234.5,d2)):
+                plate = plate.fuse(outline((x, end, d - 1.8, d + 1.8, 21, 22)))
             add(name, "saddle", plate, "#ba914c", "mount")
         if tools:
             s = s.cut(*tools)
@@ -436,6 +447,11 @@ def route(key, ends, points, diam, shade, width=None):
 
 
 def wiring():
+    # Unrouted package volume only. No invented land pattern or underside balls.
+    # Match the Cmts.User rectangle in BETTY-USB, board coordinates in mm.
+    x0, _, _, d1, _, y1 = blanks["USB"]
+    add("USB", "U1 router reserve",
+        outline((x0+5.15, x0+15.85, d1-21.59, d1-10.89, y1, y1+2)), ink, "reserve")
     for key, b, x, y, z, tint in (
         ("W01", "TOP", 119, 44.45, 46.45, "#eaa033"),
         ("W02", "BOT", 157, 33.55, 35.55, "#d66426"),
@@ -560,37 +576,44 @@ def wiring():
     p = connector(
         "USB",
         "W08",
-        "JST S10B-ZR-SM4A-TF",
-        (204.5, 222.5, 21.6, 27.6, 23.6, 28.6),
+        "FH41-30S-0.5SH(05)",
+        (204.25, 223.75, 31.05, 37.05, 23.6, 26.1),
         "+D",
-        "Side entry. Guide the tail below MAIN.",
+        "Shielded tail. Pin 1 at right. Hold for channel validation.",
     )
     q = connector(
         "MAIN",
         "W08",
-        "JST B10B-ZR",
-        (204.75, 222.25, 56, 60, 19.95, 25.85),
-        "-Y",
-        "Bottom entry with floor access before mounting.",
+        "FH41-30S-0.5SH(05)",
+        (204.25, 223.75, 59.6, 65.6, 23.35, 25.85),
+        "-D",
+        "Underside. Opposite contact faces. Pin 1 at right.",
     )
     route(
         "W08",
         ["USB", "MAIN"],
-        [
-            p,
-            (213.5, 30, 26.1),
-            (213.5, 34, 24.6),
-            (213.5, 39, 22.8),
-            (213.5, 45, 19),
-            (213.5, 50, 15),
-            (213.5, 54, 14),
-            (213.5, 57, 16),
-            q,
-        ],
-        2.6,
+        [p, (214, 41, 24.85), (214, 55, 24.6), q],
+        .5,
         "#d561a5",
-        14.5,
+        16.7,
     )
+    p = connector(
+        "USB", "W13", "BTY-W13-20AWG",
+        (221.25, 223.25, 20.3, 26.9, 23.6, 26.6), "+Y",
+        "J4 captive pair. Clamp sleeved leads to bracket before bend.",
+    )
+    q = connector(
+        "MAIN", "W13", "436500215",
+        (192.7, 204.3, 68.1, 74.9, 16.1, 25.85), "-Y",
+        "J113 Micro-Fit. Latch underneath before mounting MAIN.",
+    )
+    route("W13", ["USB", "MAIN"], [
+        # Stay below NET tails. Pass outside MAIN before dropping under it.
+        p, (222.25, 26, 27.25), (224, 29, 27.25), (229, 32, 27.25),
+        (231.5, 35, 27.2), (231.5, 39.5, 26.5), (231.5, 43, 23),
+        (229.5, 45, 19), (224, 45.5, 14), (219, 46.5, 10), (211, 50, 7), (200, 58, 7),
+        (198.5, 68, 7), (198.5, 71.5, 11), q,
+    ], 3.8, "#db6448")
     q = connector(
         "MAIN",
         "W09",
@@ -662,6 +685,16 @@ def wiring():
         "#e3aa30",
     )
 
+    # Unassigned header envelope. Keep away from the RF pigtail and W05.
+    status = next(r for r in records if r["key"] == "STATUS")
+    x, d, y = status["X"], status["D"] + 12, status["Y"]
+    lamp = connector("MAIN", "W14", "JST B3B-ZR",
+                     (219.5, 226.5, 70, 74, 27.45, 34.45), "+Y",
+                     "J114. Pin 1 5 V, pin 2 pixel data, pin 3 GND. Secure tail.")
+    route("W14", ["CASE", "MAIN"],
+          [(x, d, y), (x, 31, y), (225, 47, 64), (223, 65, 53),
+           (223, 72, 44), lamp], 3, "#279d95")
+
 
 def bounds(s):
     b = s.BoundingBox()
@@ -711,7 +744,7 @@ def audit():
         assert any(r["board"] == b for r in records)
     for r in routes:
         assert len([a for a in records if a["key"] == r["key"]]) == (
-            1 if r["key"] == "W10" else 2
+            1 if r["key"] in ("W10", "W14") else 2
         )
     return {"pairs": n, "solid_checks": tests, "clashes": len(hits)}
 
@@ -741,16 +774,34 @@ def distances():
         ("MAIN/MAIN", "BOT/BOT"),
         ("USB/USB-C", "NET/NETWORK"),
         ("USB/W08", "NET/NETWORK"),
+        ("USB/U1 router reserve", "USB/S1"),
+        ("USB/U1 router reserve", "USB/W13"),
+        ("USB/U1 router reserve", "USB/W08"),
+        ("LOOM/W08", "MAIN/W13"),
         ("USB/saddle", "HP/PHONES"),
         ("USB/saddle", "HP/HP"),
         ("USB/W04", "USB/saddle"),
         ("HP/W03", "USB/saddle"),
+        ("USB/W13", "USB/S2"),
+        ("USB/W13", "USB/W08"),
+        ("LOOM/W13", "USB/USB"),
+        ("LOOM/W13", "USB/S2"),
+        ("LOOM/W13", "NET/NETWORK"),
+        ("LOOM/W13", "MAIN/MAIN"),
+        ("LOOM/W13", "MAIN/P2"),
+        ("LOOM/W13", "LOOM/W08"),
         ("LOOM/W08", "MAIN/MAIN"),
         ("LOOM/W08", "MAIN/P2"),
         ("LOOM/W08", "HP/HP"),
         ("LOOM/W04", "MAIN/P2"),
         ("LOOM/W05", "MAIN/service space"),
         ("LOOM/W10", "NET/NETWORK"),
+        ("CASE/STATUS", "CASE/RF"),
+        ("CASE/STATUS", "NET/NETWORK"),
+        ("LOOM/W14", "NET/NETWORK"),
+        ("LOOM/W14", "LOOM/W10"),
+        ("LOOM/W14", "LOOM/W05"),
+        ("MAIN/W14", "MAIN/service space"),
         ("MAIN/LINK-A", "MAIN/LINK-B"),
         ("MAIN/W08", "MAIN/P2"),
         ("MAIN/MAIN", "BAY/tray"),
@@ -795,7 +846,7 @@ def seating():
         "LINK-A",
         "WIFI-SETUP",
         "IEC-IN",
-        "RF",
+        "RF", "STATUS",
     ):
         r = next(a for a in records if a["key"] == key)
         back = r["faces"] == "+D"
@@ -807,8 +858,8 @@ def seating():
             if k == key and t in ("part","bay"):
                 hits.extend(plate.intersect(s).Solids())
         total = sum(x.Volume() for x in hits)
-        if key in ("IEC-IN","WIFI-SETUP"):
-            assert total < 1e-5, f"{key} interferes with rear cutout by {total:.7f} mm3"
+        if key in ("IEC-IN","WIFI-SETUP","STATUS"):
+            assert total < 1e-5, f"{key} interferes with panel cutout by {total:.7f} mm3"
         depth = max(
             [0] + [(bounds(x)[3] - d if back else d - bounds(x)[2]) for x in hits]
         )

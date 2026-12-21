@@ -239,6 +239,7 @@ const front =
     .map(({ shape, x, y, name }) => {
       const art = {
         antenna: use('antenna'),
+        indicator: '<g class="status-led">' + dot(0, 0, mm(2.6), '#101a24') + dot(0, 0, mm(2.45), '#44e1db', '#bdfdf4', 1) + dot(-3, -3, 2.4, '#ecfffa') + '</g>',
         jack:
           use('bolt', -39.6, -39.6) +
           use('bolt', 39.6, 39.6) +
@@ -272,10 +273,16 @@ const wall =
 const markArt = readFileSync(new URL('../../../mechanical/labels/Betty.svg', import.meta.url), 'utf8').match(
   /<\/title>\s*([\s\S]*?)<\/svg>/,
 )[1];
+// Pressed metal has a shadow at the top lip and a highlight at the bottom.
+// Keep the separate brand colours on the fascia only.
+const relief = markArt.replace(/ fill="#[0-9a-f]+"/gi, '');
+const pressed = g(0.65, 0.82, '<g fill="#7a8390">'+relief+'</g>') +
+  g(-0.65, -0.82, '<g fill="#10151c">'+relief+'</g>') +
+  '<g fill="#2c3238">'+relief+'</g>';
 const markSize = mm(lidMark.size);
 const lid =
   rect(0, 0, W, D, paint('top')) +
-  g((W - markSize) / 2, (D - markSize) / 2, markArt, markSize / 180) +
+  g((W - markSize) / 2, (D - markSize) / 2, pressed, markSize / 180) +
   [0, W - mm(outerRadius)].map((x) => rect(x, 0, mm(outerRadius), D, paint('edge'))).join('');
 const core =
     paints +
@@ -329,7 +336,7 @@ draw(
   'Betty   /   Stage patch and control',
   1500,
   816,
-  'Twelve FLEX sockets, two fixed Main XLRs, one Wi-Fi antenna, NETWORK, USB-C and PHONES with LEVEL.',
+  'Twelve FLEX sockets, two fixed Main XLRs, one Wi-Fi antenna, RGB STATUS, NETWORK, USB-C and PHONES with LEVEL.',
   g(155, 159, use('grips') + use('front'), 1.25) +
     caption(
       647,
@@ -369,7 +376,7 @@ draw(
   'Compact mixer   /   Top',
   1500,
   910,
-  'Takachi UCS study, 238 mm wide and 140 mm deep. A recessed silver Betty monogram with three coloured faders faces the front.',
+  'Takachi UCS study, 238 mm wide and 140 mm deep. The Betty monogram and faders are pressed into the lid with the same finish throughout.',
   g(274, 189, lid) +
     vertical(229, 189, D, '140 mm') +
     dim(274, 829, W, '238 mm') +
@@ -378,7 +385,7 @@ draw(
     note(
       62,
       864,
-      `Betty   /   ${lidMark.size} mm artwork centred on the lid   ·   ${lidMark.depth} mm recess   ·   Forming trial pending.`,
+      `Betty   /   ${lidMark.size} mm pressed mark centred on the lid   ·   ${lidMark.depth} mm recess   ·   Forming trial pending.`,
     ),
 );
 draw(
@@ -420,7 +427,7 @@ draw(
     use('rear', 60, 709, 1.14) +
     detail(1190, 729, 'POWER', 'Switched IEC inlet', 'One cord per mixer.') +
     detail(1190, 859, 'LINK A AND B', 'Mixer expansion only', 'Use NETWORK for computer audio.') +
-    detail(1190, 989, 'FRONT CONTROL', 'Wi-Fi, NETWORK and USB-C', 'Wi-Fi carries control only.') +
+    detail(1190, 989, 'FRONT CONTROL', 'Wi-Fi, STATUS and wired I/O', 'Wi-Fi carries control only.') +
     note(
       60,
       1137,
@@ -1015,6 +1022,7 @@ fullSize(
     note(722, 239, 'NETWORK  /  Audio and control', 17) +
     note(722, 281, 'Wi-Fi  /  Control only', 17) +
     note(722, 323, 'PHONES  /  Main L and R', 17) +
+    note(722, 365, 'STATUS  /  RGB indicator', 17) +
     ink(722, 499, 'REAR', 20, sea) +
     note(722, 549, 'LINK B to LINK A on the next unit', 17) +
     note(722, 591, 'One IEC cord per mixer', 17) +
@@ -1057,14 +1065,15 @@ fullSize(
 assert.equal((front.match(/data-port=/g) || []).length, 14);
 assert.equal((front.match(/href="#combo"/g) || []).length, 12);
 assert.equal((front.match(/href="#xlr"/g) || []).length, 2);
-assert.equal((front.match(/class="status-led"/g) || []).length, 0);
-assert.equal((front.match(/data-front=/g) || []).length, 5);
+assert.equal((front.match(/class="status-led"/g) || []).length, 1);
+assert.equal((front.match(/data-front=/g) || []).length, 6);
 assert.equal((rear.match(/data-port=/g) || []).length, 4);
 assert.ok(rear.includes('data-port="WIFI SETUP"') && rear.includes('href="#setup"'));
 assert.ok(rear.includes('href="#iec"'));
 for (const id of ['usb', 'antenna']) {
   assert.ok(front.includes('href="#' + id + '"') && !rear.includes('href="#' + id + '"'));
 }
+assert.equal((front.match(/data-front="STATUS"/g) || []).length, 1);
 assert.equal((front.match(/data-front="WI-FI"/g) || []).length, 1);
 assert.equal((rear.match(/href="#link"/g) || []).length, 2);
 assert.equal((stack.match(/data-module=/g) || []).length, 6);
@@ -1125,7 +1134,7 @@ const facePlan =
         label(
           p.x,
           p.y + 0.95,
-          { 'MAIN PHONES': 'JACK', 'PHONES LEVEL': 'VOL', NETWORK: 'NET' }[p.name] || p.name,
+          { STATUS: '•', 'MAIN PHONES': 'JACK', 'PHONES LEVEL': 'VOL', NETWORK: 'NET' }[p.name] || p.name,
           2.85,
           white,
           'middle',

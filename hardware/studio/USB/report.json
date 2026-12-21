@@ -1,14 +1,14 @@
 {
   "root": "BETTY-USB.kicad_sch",
-  "components": 4,
-  "terminals": 43,
+  "components": 9,
+  "terminals": 87,
   "nativeConnectivity": "pass",
   "routeReview": {
-    "measuredLinks": 5,
+    "measuredLinks": 22,
     "bypassChecked": 0,
     "hiddenPairs": 0,
     "bypassWithWire": 0,
-    "extraWireMm": 45.72,
+    "extraWireMm": 0,
     "issues": 0,
     "actions": []
   },
@@ -30,32 +30,20 @@
   },
   "interfacePolicy": {
     "globals": [],
-    "maxPaper": "A4"
+    "maxPaper": "A3"
   },
-  "status": "verified",
+  "status": "review",
   "sheets": [
     {
       "id": "BETTY-USB",
-      "title": "USB-C and LEVEL",
+      "title": "USB-C, router study and LEVEL",
       "paper": "A4",
       "portrait": false,
-      "banner": false,
+      "banner": true,
       "positions": {
-        "RV1": [
-          16.51,
-          20.32
-        ],
-        "J3": [
-          96.52,
-          20.32
-        ],
-        "J1": [
-          149.86,
-          20.32
-        ],
-        "J2": [
-          229.87,
-          20.32
+        "U1": [
+          35.56,
+          31.75
         ]
       },
       "functionalGroups": [],
@@ -64,51 +52,73 @@
         "rows": []
       },
       "sharedFrames": [],
-      "alternatives": 44,
+      "alternatives": 1,
       "score": [
         0,
         0,
-        -7,
         0,
-        560.07,
-        1,
-        0.9911,
-        35552,
+        0,
+        0,
+        0,
+        0.9965,
+        28548,
         0
       ],
-      "directLinks": [
-        "CC1",
-        "CC2",
-        "LEVEL_LOW",
-        "LEVEL_REF",
-        "LEVEL_WIPER",
-        "USB_DM",
-        "USB_DP"
-      ],
+      "directLinks": [],
       "labelLinks": [],
       "partialLinks": {},
       "buses": [],
       "reading": {
         "paths": [
           {
-            "net": "/CC1",
+            "net": "/HOST_REF_N",
             "pins": [
-              "J1.A5",
-              "J2.5"
+              "J2.17",
+              "U1.F23"
             ],
-            "spanMm": 99.06,
-            "wireMm": 124.46,
-            "extraMm": 25.4
+            "spanMm": 127.0,
+            "wireMm": 127.0,
+            "extraMm": 0.0
           },
           {
-            "net": "/CC2",
+            "net": "/HOST_REF_P",
             "pins": [
-              "J1.B5",
-              "J2.6"
+              "J2.16",
+              "U1.F22"
+            ],
+            "spanMm": 127.0,
+            "wireMm": 127.0,
+            "extraMm": 0.0
+          },
+          {
+            "net": "/HOST_RESET_N",
+            "pins": [
+              "J2.19",
+              "R1.1"
+            ],
+            "spanMm": 54.61,
+            "wireMm": 54.61,
+            "extraMm": 0.0
+          },
+          {
+            "net": "/HOST_TX_N",
+            "pins": [
+              "J2.11",
+              "U1.H22"
             ],
             "spanMm": 99.06,
-            "wireMm": 119.38,
-            "extraMm": 20.32
+            "wireMm": 99.06,
+            "extraMm": 0.0
+          },
+          {
+            "net": "/HOST_TX_P",
+            "pins": [
+              "J2.10",
+              "U1.H23"
+            ],
+            "spanMm": 99.06,
+            "wireMm": 99.06,
+            "extraMm": 0.0
           },
           {
             "net": "/LEVEL_LOW",
@@ -116,8 +126,8 @@
               "J3.1",
               "RV1.1"
             ],
-            "spanMm": 64.77,
-            "wireMm": 64.77,
+            "spanMm": 15.24,
+            "wireMm": 15.24,
             "extraMm": 0.0
           },
           {
@@ -126,8 +136,8 @@
               "J3.3",
               "RV1.3"
             ],
-            "spanMm": 64.77,
-            "wireMm": 64.77,
+            "spanMm": 15.24,
+            "wireMm": 15.24,
             "extraMm": 0.0
           },
           {
@@ -136,8 +146,148 @@
               "J3.2",
               "RV1.2"
             ],
-            "spanMm": 62.23,
-            "wireMm": 62.23,
+            "spanMm": 15.24,
+            "wireMm": 15.24,
+            "extraMm": 0.0
+          },
+          {
+            "net": "/PCIE_RX_N",
+            "pins": [
+              "C2.2",
+              "J2.14"
+            ],
+            "spanMm": 110.49,
+            "wireMm": 110.49,
+            "extraMm": 0.0
+          },
+          {
+            "net": "/PCIE_RX_P",
+            "pins": [
+              "C1.2",
+              "J2.13"
+            ],
+            "spanMm": 95.25,
+            "wireMm": 95.25,
+            "extraMm": 0.0
+          },
+          {
+            "net": "/ROUTER_TX_N",
+            "pins": [
+              "C2.1",
+              "U1.K22"
+            ],
+            "spanMm": 11.43,
+            "wireMm": 11.43,
+            "extraMm": 0.0
+          },
+          {
+            "net": "/ROUTER_TX_P",
+            "pins": [
+              "C1.1",
+              "U1.K23"
+            ],
+            "spanMm": 11.43,
+            "wireMm": 11.43,
+            "extraMm": 0.0
+          },
+          {
+            "net": "/RX1_N",
+            "pins": [
+              "J1.B10",
+              "U1.B13"
+            ],
+            "spanMm": 36.83,
+            "wireMm": 36.83,
+            "extraMm": 0.0
+          },
+          {
+            "net": "/RX1_P",
+            "pins": [
+              "J1.B11",
+              "U1.A13"
+            ],
+            "spanMm": 36.83,
+            "wireMm": 36.83,
+            "extraMm": 0.0
+          },
+          {
+            "net": "/RX2_N",
+            "pins": [
+              "J1.A10",
+              "U1.A7"
+            ],
+            "spanMm": 36.83,
+            "wireMm": 36.83,
+            "extraMm": 0.0
+          },
+          {
+            "net": "/RX2_P",
+            "pins": [
+              "J1.A11",
+              "U1.B7"
+            ],
+            "spanMm": 36.83,
+            "wireMm": 36.83,
+            "extraMm": 0.0
+          },
+          {
+            "net": "/SBU1",
+            "pins": [
+              "J1.A8",
+              "U1.G1"
+            ],
+            "spanMm": 36.83,
+            "wireMm": 36.83,
+            "extraMm": 0.0
+          },
+          {
+            "net": "/SBU2",
+            "pins": [
+              "J1.B8",
+              "U1.G2"
+            ],
+            "spanMm": 36.83,
+            "wireMm": 36.83,
+            "extraMm": 0.0
+          },
+          {
+            "net": "/TX1_N",
+            "pins": [
+              "J1.A3",
+              "U1.B11"
+            ],
+            "spanMm": 36.83,
+            "wireMm": 36.83,
+            "extraMm": 0.0
+          },
+          {
+            "net": "/TX1_P",
+            "pins": [
+              "J1.A2",
+              "U1.A11"
+            ],
+            "spanMm": 36.83,
+            "wireMm": 36.83,
+            "extraMm": 0.0
+          },
+          {
+            "net": "/TX2_N",
+            "pins": [
+              "J1.B3",
+              "U1.A9"
+            ],
+            "spanMm": 36.83,
+            "wireMm": 36.83,
+            "extraMm": 0.0
+          },
+          {
+            "net": "/TX2_P",
+            "pins": [
+              "J1.B2",
+              "U1.B9"
+            ],
+            "spanMm": 36.83,
+            "wireMm": 36.83,
             "extraMm": 0.0
           }
         ],
@@ -145,430 +295,238 @@
         "findings": []
       },
       "metrics": {
-        "wires": 97,
+        "wires": 88,
         "buses": 0,
         "busEntries": 0,
-        "junctions": 2,
-        "wireTees": 2,
+        "junctions": 13,
+        "wireTees": 13,
         "pinTees": 0,
         "maxDegree": 3,
-        "noConnects": 12,
+        "noConnects": 1,
         "busTees": 0,
         "fourWay": 0,
         "unsplit": 0,
-        "symbols": 4,
-        "powerSymbols": 9,
+        "symbols": 9,
+        "powerSymbols": 15,
         "powerFlags": 0,
-        "grounds": 4,
-        "capacitors": 0,
+        "grounds": 12,
+        "capacitors": 2,
         "verticalCapacitors": 0,
-        "localLabels": 7,
+        "localLabels": 30,
         "globalLabels": 0,
         "hierarchicalLabels": 0,
-        "labelOnlyNets": 0,
-        "splitSignalPaths": 0,
-        "labels": 7,
+        "labelOnlyNets": 2,
+        "splitSignalPaths": 2,
+        "labels": 30,
         "sheets": 0,
         "sheetPins": 0,
-        "rectangles": 4,
-        "notes": 17,
-        "drawnWireMm": 961.39,
-        "wireCrossings": 4,
+        "rectangles": 1,
+        "notes": 13,
+        "drawnWireMm": 1652.27,
+        "wireCrossings": 0,
         "namedBusBranches": 0,
-        "wiredPinGroups": 9
+        "wiredPinGroups": 27
       },
       "inkReview": {
         "svg": "BETTY-USB.svg",
         "status": "clear",
-        "texts": 130,
-        "wireSegments": 109,
+        "texts": 227,
+        "wireSegments": 88,
         "warnings": [],
         "coverage": {
           "complete": true,
           "skipped": {},
-          "overplots": 0
+          "overplots": 48
         }
       },
       "plot": "svg/BETTY-USB.svg"
     }
   ],
-  "warnings": [],
+  "warnings": [
+    {
+      "code": "label_only_net",
+      "net": "CC1",
+      "scope": "label",
+      "pins": [
+        "J1.A5",
+        "J2.5"
+      ],
+      "locations": [
+        [
+          86.36,
+          67.31
+        ],
+        [
+          213.36,
+          72.39
+        ]
+      ],
+      "sheet": "BETTY-USB"
+    },
+    {
+      "code": "label_only_net",
+      "net": "CC2",
+      "scope": "label",
+      "pins": [
+        "J1.B5",
+        "J2.6"
+      ],
+      "locations": [
+        [
+          86.36,
+          69.85
+        ],
+        [
+          213.36,
+          74.93
+        ]
+      ],
+      "sheet": "BETTY-USB"
+    },
+    {
+      "code": "split_signal_path",
+      "net": "USB_DP",
+      "scope": "label",
+      "wireGroups": [
+        [
+          "J1.A6",
+          "J1.B6"
+        ],
+        [
+          "J2.3"
+        ]
+      ],
+      "locations": [
+        [
+          86.36,
+          80.01
+        ],
+        [
+          213.36,
+          67.31
+        ]
+      ],
+      "sheet": "BETTY-USB"
+    },
+    {
+      "code": "split_signal_path",
+      "net": "USB_DM",
+      "scope": "label",
+      "wireGroups": [
+        [
+          "J1.A7",
+          "J1.B7"
+        ],
+        [
+          "J2.2"
+        ]
+      ],
+      "locations": [
+        [
+          86.36,
+          74.93
+        ],
+        [
+          213.36,
+          64.77
+        ]
+      ],
+      "sheet": "BETTY-USB"
+    }
+  ],
   "bypassReview": [],
   "blocks": [
     {
-      "id": "RV1",
-      "renderer": "device",
+      "id": "U1",
+      "renderer": "circuit",
       "box": [
-        67.31,
-        60.96
+        224.79,
+        127.0
       ],
       "missingRatings": {},
       "references": [
-        "RV1"
+        "C1",
+        "C2",
+        "J1",
+        "J2",
+        "J3",
+        "J4",
+        "R1",
+        "RV1",
+        "U1"
       ],
       "partFacts": {
-        "RV1": [
-          "PTV09A-7020F-B103",
-          "BETTY:PTV09A-7"
-        ]
-      },
-      "sourceComponents": 1,
-      "sourceTerminals": 4,
-      "bendExits": [],
-      "routedPorts": [],
-      "labelRepairs": [],
-      "reading": {
-        "notes": [
-          {
-            "kind": "pcb",
-            "text": "RV1  /  Mount under board.",
-            "references": [
-              "RV1"
-            ],
-            "evidence": {
-              "ref": "RV1",
-              "kind": "pcb",
-              "text": "Mount under board.",
-              "missing": [],
-              "status": "specified"
-            },
-            "printed": true
-          },
-          {
-            "kind": "design",
-            "text": "RV1  /  Wiper feeds MAIN ADC.",
-            "references": [
-              "RV1"
-            ],
-            "evidence": {
-              "ref": "RV1",
-              "kind": "design",
-              "text": "Wiper feeds MAIN ADC.",
-              "missing": [],
-              "status": "specified"
-            },
-            "printed": true
-          }
+        "C1": [
+          "100n",
+          "Capacitor_SMD:C_0603_1608Metric"
         ],
-        "review": [],
-        "design": "",
-        "lines": [
-          "RV1",
-          "  - PCB   Mount under board.",
-          "  - Wiper feeds MAIN ADC."
-        ]
-      },
-      "symbol": {
-        "partition": "single",
-        "candidates": [
-          {
-            "partition": "single",
-            "cost": 42,
-            "unitCount": 1
-          },
-          {
-            "partition": "split",
-            "cost": 71,
-            "unitCount": 2
-          }
+        "C2": [
+          "100n",
+          "Capacitor_SMD:C_0603_1608Metric"
         ],
-        "units": [
-          {
-            "unit": 1,
-            "groups": [
-              "LEVEL",
-              "UNUSED"
-            ],
-            "left": [
-              "MP"
-            ],
-            "right": [
-              "1",
-              "2",
-              "3"
-            ],
-            "power": [],
-            "ground": []
-          }
-        ]
-      },
-      "localCandidates": 2,
-      "sourceIssues": []
-    },
-    {
-      "id": "J3",
-      "renderer": "device",
-      "box": [
-        40.64,
-        49.53
-      ],
-      "missingRatings": {},
-      "references": [
-        "J3"
-      ],
-      "partFacts": {
-        "J3": [
-          "B3B-ZR",
-          "Connector_JST:JST_ZH_B3B-ZR_1x03_P1.50mm_Vertical"
-        ]
-      },
-      "sourceComponents": 1,
-      "sourceTerminals": 3,
-      "bendExits": [],
-      "routedPorts": [],
-      "labelRepairs": [],
-      "reading": {
-        "notes": [
-          {
-            "kind": "design",
-            "text": "J3  /  Pin 1 is LEVEL_LOW.",
-            "references": [
-              "J3"
-            ],
-            "evidence": {
-              "ref": "J3",
-              "kind": "design",
-              "text": "Pin 1 is LEVEL_LOW.",
-              "missing": [],
-              "status": "specified"
-            },
-            "printed": true
-          }
-        ],
-        "review": [],
-        "design": "",
-        "lines": [
-          "J3",
-          "  - Pin 1 is",
-          "    LEVEL_LOW."
-        ]
-      },
-      "symbol": {
-        "family": "Connector_Generic:Conn_01x03",
-        "mirrored": false,
-        "coupledContacts": [],
-        "units": [
-          {
-            "groups": [
-              "Conn_01x03"
-            ],
-            "left": [
-              "1",
-              "2",
-              "3"
-            ],
-            "right": [],
-            "power": [],
-            "ground": []
-          }
-        ]
-      },
-      "localCandidates": 1,
-      "sourceIssues": []
-    },
-    {
-      "id": "J1",
-      "renderer": "device",
-      "box": [
-        67.31,
-        135.89
-      ],
-      "missingRatings": {},
-      "references": [
-        "J1"
-      ],
-      "partFacts": {
         "J1": [
           "12401610E4#2A",
           "Connector_USB:USB_C_Receptacle_Amphenol_12401610E4-2A"
-        ]
-      },
-      "sourceComponents": 1,
-      "sourceTerminals": 25,
-      "bendExits": [],
-      "routedPorts": [],
-      "labelRepairs": [],
-      "reading": {
-        "notes": [
-          {
-            "kind": "pcb",
-            "text": "J1  /  Shell to chassis.",
-            "references": [
-              "J1"
-            ],
-            "evidence": {
-              "ref": "J1",
-              "kind": "pcb",
-              "text": "Shell to chassis.",
-              "missing": [],
-              "status": "specified"
-            },
-            "printed": true
-          },
-          {
-            "kind": "design",
-            "text": "J1  /  USB 2.0 data only.",
-            "references": [
-              "J1"
-            ],
-            "evidence": {
-              "ref": "J1",
-              "kind": "design",
-              "text": "USB 2.0 data only.",
-              "missing": [],
-              "status": "specified"
-            },
-            "printed": true
-          }
         ],
-        "review": [],
-        "design": "",
-        "lines": [
-          "J1",
-          "  - PCB   Shell to chassis.",
-          "  - USB 2.0 data only."
-        ]
-      },
-      "symbol": {
-        "family": "Connector:USB_C_Receptacle",
-        "units": [
-          {
-            "groups": [
-              "Connector:USB_C_Receptacle"
-            ],
-            "unit": 1,
-            "mirrored": false,
-            "left": [],
-            "right": [
-              "A2",
-              "A3",
-              "A4",
-              "A9",
-              "B4",
-              "B9",
-              "A5",
-              "A6",
-              "A7",
-              "A8",
-              "A10",
-              "A11",
-              "B2",
-              "B3",
-              "B5",
-              "B6",
-              "B7",
-              "B8",
-              "B10",
-              "B11"
-            ],
-            "power": [],
-            "ground": [
-              "A1",
-              "A12",
-              "B1",
-              "B12",
-              "SH"
-            ]
-          }
-        ],
-        "mirrored": false
-      },
-      "localCandidates": 1,
-      "sourceIssues": []
-    },
-    {
-      "id": "J2",
-      "renderer": "device",
-      "box": [
-        48.26,
-        120.65
-      ],
-      "missingRatings": {},
-      "references": [
-        "J2"
-      ],
-      "partFacts": {
         "J2": [
-          "S10B-ZR-SM4A-TF",
-          "Connector_JST:JST_ZH_S10B-ZR-SM4A-TF_1x10-1MP_P1.50mm_Horizontal"
+          "FH41-30S-0.5SH(05)",
+          "BETTY:FH41-30S"
+        ],
+        "J3": [
+          "B3B-ZR",
+          "Connector_JST:JST_ZH_B3B-ZR_1x03_P1.50mm_Vertical"
+        ],
+        "J4": [
+          "BTY-W13-20AWG",
+          "Connector_Wire:SolderWire-0.5sqmm_1x02_P4.6mm_D0.9mm_OD2.1mm"
+        ],
+        "R1": [
+          "10K",
+          "Resistor_SMD:R_0603_1608Metric"
+        ],
+        "RV1": [
+          "PTV09A-7020F-B103",
+          "BETTY:PTV09A-7"
+        ],
+        "U1": [
+          "JHL8440",
+          ""
         ]
       },
-      "sourceComponents": 1,
-      "sourceTerminals": 11,
+      "sourceComponents": 9,
+      "sourceTerminals": 87,
+      "pinNetworks": [
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "J2.19": "Pin_19"
+          },
+          "components": [
+            "R1"
+          ],
+          "across": [],
+          "branches": {
+            "J2.19": [
+              "R1"
+            ]
+          },
+          "wirePaths": {
+            "HOST_RESET_N": [
+              "J2.19",
+              "R1.1"
+            ]
+          },
+          "wirePathsVerified": true
+        }
+      ],
       "bendExits": [],
       "routedPorts": [],
       "labelRepairs": [],
       "reading": {
-        "notes": [
-          {
-            "kind": "pcb",
-            "text": "J2  /  Keep D+ and D- paired.",
-            "references": [
-              "J2"
-            ],
-            "evidence": {
-              "ref": "J2",
-              "kind": "pcb",
-              "text": "Keep D+ and D- paired.",
-              "missing": [],
-              "status": "specified"
-            },
-            "printed": true
-          },
-          {
-            "kind": "design",
-            "text": "J2  /  CC1 and CC2 to MAIN.",
-            "references": [
-              "J2"
-            ],
-            "evidence": {
-              "ref": "J2",
-              "kind": "design",
-              "text": "CC1 and CC2 to MAIN.",
-              "missing": [],
-              "status": "specified"
-            },
-            "printed": true
-          }
-        ],
+        "notes": [],
         "review": [],
         "design": "",
-        "lines": [
-          "J2",
-          "  - PCB   Keep D+",
-          "    and D- paired.",
-          "  - CC1 and CC2 to MAIN."
-        ]
-      },
-      "symbol": {
-        "family": "Connector_Generic_MountingPin:Conn_01x10_MountingPin",
-        "units": [
-          {
-            "groups": [
-              "Connector_Generic_MountingPin:Conn_01x10_MountingPin"
-            ],
-            "unit": 1,
-            "mirrored": false,
-            "left": [
-              "1",
-              "2",
-              "3",
-              "4",
-              "5",
-              "6",
-              "7",
-              "8",
-              "9",
-              "10"
-            ],
-            "right": [],
-            "power": [],
-            "ground": [
-              "MP"
-            ]
-          }
-        ],
-        "mirrored": false
+        "lines": []
       },
       "localCandidates": 1,
       "sourceIssues": []
@@ -578,237 +536,61 @@
     {
       "sheet": "BETTY-USB",
       "page": 1,
-      "title": "LEVEL / 10k linear",
+      "title": "Front host interface   /   signal study",
       "titles": [
-        "LEVEL / 10k linear"
+        "Front host interface   /   signal study"
       ],
       "blocks": [
-        "RV1"
+        "U1"
       ],
       "references": [
-        "RV1"
-      ],
-      "nets": [
-        "LEVEL_LOW",
-        "LEVEL_REF",
-        "LEVEL_WIPER"
-      ],
-      "notes": [
-        {
-          "kind": "pcb",
-          "text": "RV1  /  Mount under board.",
-          "references": [
-            "RV1"
-          ],
-          "evidence": {
-            "ref": "RV1",
-            "kind": "pcb",
-            "text": "Mount under board.",
-            "missing": [],
-            "status": "specified"
-          },
-          "printed": true
-        },
-        {
-          "kind": "design",
-          "text": "RV1  /  Wiper feeds MAIN ADC.",
-          "references": [
-            "RV1"
-          ],
-          "evidence": {
-            "ref": "RV1",
-            "kind": "design",
-            "text": "Wiper feeds MAIN ADC.",
-            "missing": [],
-            "status": "specified"
-          },
-          "printed": true
-        }
-      ],
-      "rect": [
-        16.51,
-        20.32,
-        67.31,
-        63.5
-      ],
-      "pageSize": [
-        297,
-        210
-      ],
-      "reason": "single block"
-    },
-    {
-      "sheet": "BETTY-USB",
-      "page": 1,
-      "title": "W04 / MAIN J104",
-      "titles": [
-        "W04 / MAIN J104"
-      ],
-      "blocks": [
-        "J3"
-      ],
-      "references": [
-        "J3"
-      ],
-      "nets": [
-        "LEVEL_LOW",
-        "LEVEL_REF",
-        "LEVEL_WIPER"
-      ],
-      "notes": [
-        {
-          "kind": "design",
-          "text": "J3  /  Pin 1 is LEVEL_LOW.",
-          "references": [
-            "J3"
-          ],
-          "evidence": {
-            "ref": "J3",
-            "kind": "design",
-            "text": "Pin 1 is LEVEL_LOW.",
-            "missing": [],
-            "status": "specified"
-          },
-          "printed": true
-        }
-      ],
-      "rect": [
-        96.52,
-        20.32,
-        40.64,
-        57.15
-      ],
-      "pageSize": [
-        297,
-        210
-      ],
-      "reason": "single block"
-    },
-    {
-      "sheet": "BETTY-USB",
-      "page": 1,
-      "title": "USB-C / USB 2.0",
-      "titles": [
-        "USB-C / USB 2.0"
-      ],
-      "blocks": [
-        "J1"
-      ],
-      "references": [
-        "J1"
+        "C1",
+        "C2",
+        "J1",
+        "J2",
+        "J3",
+        "J4",
+        "R1",
+        "RV1",
+        "U1"
       ],
       "nets": [
         "CC1",
         "CC2",
         "CHASSIS",
         "GND",
+        "HOST_REF_N",
+        "HOST_REF_P",
+        "HOST_RESET_N",
+        "HOST_TX_N",
+        "HOST_TX_P",
+        "LEVEL_LOW",
+        "LEVEL_REF",
+        "LEVEL_WIPER",
+        "PCIE_RX_N",
+        "PCIE_RX_P",
+        "ROUTER_TX_N",
+        "ROUTER_TX_P",
+        "RX1_N",
+        "RX1_P",
+        "RX2_N",
+        "RX2_P",
+        "SBU1",
+        "SBU2",
+        "TX1_N",
+        "TX1_P",
+        "TX2_N",
+        "TX2_P",
         "USB_DM",
         "USB_DP",
         "VBUS"
       ],
-      "notes": [
-        {
-          "kind": "pcb",
-          "text": "J1  /  Shell to chassis.",
-          "references": [
-            "J1"
-          ],
-          "evidence": {
-            "ref": "J1",
-            "kind": "pcb",
-            "text": "Shell to chassis.",
-            "missing": [],
-            "status": "specified"
-          },
-          "printed": true
-        },
-        {
-          "kind": "design",
-          "text": "J1  /  USB 2.0 data only.",
-          "references": [
-            "J1"
-          ],
-          "evidence": {
-            "ref": "J1",
-            "kind": "design",
-            "text": "USB 2.0 data only.",
-            "missing": [],
-            "status": "specified"
-          },
-          "printed": true
-        }
-      ],
+      "notes": [],
       "rect": [
-        149.86,
-        20.32,
-        67.31,
-        135.89
-      ],
-      "pageSize": [
-        297,
-        210
-      ],
-      "reason": "single block"
-    },
-    {
-      "sheet": "BETTY-USB",
-      "page": 1,
-      "title": "W08 / MAIN J108",
-      "titles": [
-        "W08 / MAIN J108"
-      ],
-      "blocks": [
-        "J2"
-      ],
-      "references": [
-        "J2"
-      ],
-      "nets": [
-        "CC1",
-        "CC2",
-        "CHASSIS",
-        "GND",
-        "USB_DM",
-        "USB_DP",
-        "VBUS"
-      ],
-      "notes": [
-        {
-          "kind": "pcb",
-          "text": "J2  /  Keep D+ and D- paired.",
-          "references": [
-            "J2"
-          ],
-          "evidence": {
-            "ref": "J2",
-            "kind": "pcb",
-            "text": "Keep D+ and D- paired.",
-            "missing": [],
-            "status": "specified"
-          },
-          "printed": true
-        },
-        {
-          "kind": "design",
-          "text": "J2  /  CC1 and CC2 to MAIN.",
-          "references": [
-            "J2"
-          ],
-          "evidence": {
-            "ref": "J2",
-            "kind": "design",
-            "text": "CC1 and CC2 to MAIN.",
-            "missing": [],
-            "status": "specified"
-          },
-          "printed": true
-        }
-      ],
-      "rect": [
-        229.87,
-        20.32,
-        48.26,
-        132.08
+        35.56,
+        31.75,
+        224.79,
+        127.0
       ],
       "pageSize": [
         297,
@@ -822,10 +604,10 @@
       {
         "sheet": "BETTY-USB",
         "paper": "A4",
-        "parts": 4,
-        "pins": 43,
-        "frames": 4,
-        "frameFill": 0.657,
+        "parts": 9,
+        "pins": 87,
+        "frames": 1,
+        "frameFill": 0.849,
         "portrait": false,
         "reviewFit": {
           "viewportPx": [
@@ -840,16 +622,16 @@
       }
     ],
     "paths": {
-      "measuredLinks": 5,
+      "measuredLinks": 22,
       "bypassChecked": 0,
       "hiddenPairs": 0,
       "bypassWithWire": 0,
-      "extraWireMm": 45.72,
+      "extraWireMm": 0,
       "issues": 0,
       "actions": []
     },
     "hiddenRatingCount": 0,
-    "paperLimit": "A4",
+    "paperLimit": "A3",
     "wholePageView": {
       "viewportPx": [
         1920,
@@ -860,35 +642,37 @@
       "meetsTarget": true,
       "zoomForTarget": 1
     },
-    "physicalParts": 4,
-    "physicalPins": 43,
-    "signalCount": 7,
+    "physicalParts": 9,
+    "physicalPins": 87,
+    "signalCount": 0,
     "sheetSignals": [],
     "fallbackSignals": [],
     "partialSignals": [],
-    "isolatedSignals": [],
+    "isolatedSignals": [
+      "CC1",
+      "CC2",
+      "USB_DM",
+      "USB_DP"
+    ],
     "detachedSupport": [],
     "splitInputFilters": [],
     "guideOnlyInViewer": [],
     "untracedMemory": [],
     "preferredPairs": 0,
     "splitPairs": [],
-    "wireCrossings": 4,
-    "drawnWireMm": 961.39,
+    "wireCrossings": 0,
+    "drawnWireMm": 1652.27,
     "printedConflicts": 0
   },
   "planning": {
-    "rationale": "One A4 sheet holds 4 parts. With an A4 limit, a 1.27 mm label is about 6.53 px at the smallest whole-page view on a 1920 x 1080 display. The selected drawing has 0 label fallbacks, 0 print conflicts and 4 wire crossings.",
+    "rationale": "One A4 sheet holds 9 parts. With an A3 limit, a 1.27 mm label is about 6.53 px at the smallest whole-page view on a 1920 x 1080 display. The selected drawing has 0 label fallbacks, 0 print conflicts and 0 wire crossings.",
     "selected": "flat",
     "alternatives": [
       {
         "choice": "flat",
         "groups": [
           [
-            "RV1",
-            "J3",
-            "J1",
-            "J2"
+            "U1"
           ]
         ],
         "proposal": 0,
@@ -897,10 +681,10 @@
             {
               "sheet": "BETTY-USB",
               "paper": "A4",
-              "parts": 4,
-              "pins": 43,
-              "frames": 4,
-              "frameFill": 0.657,
+              "parts": 9,
+              "pins": 87,
+              "frames": 1,
+              "frameFill": 0.849,
               "portrait": false,
               "reviewFit": {
                 "viewportPx": [
@@ -915,16 +699,16 @@
             }
           ],
           "paths": {
-            "measuredLinks": 5,
+            "measuredLinks": 22,
             "bypassChecked": 0,
             "hiddenPairs": 0,
             "bypassWithWire": 0,
-            "extraWireMm": 45.72,
+            "extraWireMm": 0,
             "issues": 0,
             "actions": []
           },
           "hiddenRatingCount": 0,
-          "paperLimit": "A4",
+          "paperLimit": "A3",
           "wholePageView": {
             "viewportPx": [
               1920,
@@ -935,28 +719,33 @@
             "meetsTarget": true,
             "zoomForTarget": 1
           },
-          "physicalParts": 4,
-          "physicalPins": 43,
-          "signalCount": 7,
+          "physicalParts": 9,
+          "physicalPins": 87,
+          "signalCount": 0,
           "sheetSignals": [],
           "fallbackSignals": [],
           "partialSignals": [],
-          "isolatedSignals": [],
+          "isolatedSignals": [
+            "CC1",
+            "CC2",
+            "USB_DM",
+            "USB_DP"
+          ],
           "detachedSupport": [],
           "splitInputFilters": [],
           "guideOnlyInViewer": [],
           "untracedMemory": [],
           "preferredPairs": 0,
           "splitPairs": [],
-          "wireCrossings": 4,
-          "drawnWireMm": 961.39,
+          "wireCrossings": 0,
+          "drawnWireMm": 1652.27,
           "printedConflicts": 0
         },
         "costs": {
           "printedOverlaps": 0,
           "hiddenRatings": 0,
           "readingPaths": 0,
-          "detours": 0.61,
+          "detours": 0.0,
           "screenFit": 0,
           "detachedSupport": 0,
           "splitInputFilters": 0,
@@ -966,384 +755,110 @@
           "smallSplit": 0,
           "additionalPages": 0,
           "hierarchicalSignals": 0.0,
-          "incompleteWiring": 0,
+          "incompleteWiring": 38,
           "namedFallbacks": 0.0,
-          "isolatedSignals": 0.0,
+          "isolatedSignals": 14.4,
           "paperSize": 0,
           "splitGroups": 0.0,
-          "wireCrossings": 19,
+          "wireCrossings": 0,
           "largeUnits": 0.0,
           "extraUnits": 0.0,
-          "blockArea": 0.88
+          "blockArea": 1.19
         },
-        "total": 20.49,
+        "total": 53.59,
         "pages": [
           "A4"
         ],
         "plots": [
           "svg/BETTY-USB.svg"
         ]
-      },
-      {
-        "choice": "flat with alternate unit policy",
-        "groups": [
-          [
-            "RV1",
-            "J3",
-            "J1",
-            "J2"
-          ]
-        ],
-        "proposal": 1,
-        "readability": {
-          "circuitPages": [
-            {
-              "sheet": "BETTY-USB",
-              "paper": "A4",
-              "parts": 4,
-              "pins": 43,
-              "frames": 4,
-              "frameFill": 0.657,
-              "portrait": false,
-              "reviewFit": {
-                "viewportPx": [
-                  1920,
-                  1080
-                ],
-                "nominalLabelPx": 6.53,
-                "targetLabelPx": 6,
-                "meetsTarget": true,
-                "zoomForTarget": 1
-              }
-            }
-          ],
-          "paths": {
-            "measuredLinks": 5,
-            "bypassChecked": 0,
-            "hiddenPairs": 0,
-            "bypassWithWire": 0,
-            "extraWireMm": 45.72,
-            "issues": 0,
-            "actions": []
-          },
-          "hiddenRatingCount": 0,
-          "paperLimit": "A4",
-          "wholePageView": {
-            "viewportPx": [
-              1920,
-              1080
-            ],
-            "nominalLabelPx": 6.53,
-            "targetLabelPx": 6,
-            "meetsTarget": true,
-            "zoomForTarget": 1
-          },
-          "physicalParts": 4,
-          "physicalPins": 43,
-          "signalCount": 7,
-          "sheetSignals": [],
-          "fallbackSignals": [],
-          "partialSignals": [],
-          "isolatedSignals": [],
-          "detachedSupport": [],
-          "splitInputFilters": [],
-          "guideOnlyInViewer": [],
-          "untracedMemory": [],
-          "preferredPairs": 0,
-          "splitPairs": [],
-          "wireCrossings": 4,
-          "drawnWireMm": 961.39,
-          "printedConflicts": 0
-        },
-        "costs": {
-          "printedOverlaps": 0,
-          "hiddenRatings": 0,
-          "readingPaths": 0,
-          "detours": 0.61,
-          "screenFit": 0,
-          "detachedSupport": 0,
-          "splitInputFilters": 0,
-          "guideOnlyInViewer": 0,
-          "untracedMemory": 0,
-          "sparseSheets": 0,
-          "smallSplit": 0,
-          "additionalPages": 0,
-          "hierarchicalSignals": 0.0,
-          "incompleteWiring": 0,
-          "namedFallbacks": 0.0,
-          "isolatedSignals": 0.0,
-          "paperSize": 0,
-          "splitGroups": 0.0,
-          "wireCrossings": 19,
-          "largeUnits": 0.0,
-          "extraUnits": 0.0,
-          "blockArea": 0.88
-        },
-        "total": 20.49,
-        "pages": [
-          "A4"
-        ]
       }
     ],
-    "pruned": [
-      {
-        "choice": "2 sections",
-        "groups": [
-          [
-            "RV1",
-            "J3"
-          ],
-          [
-            "J1",
-            "J2"
-          ]
-        ],
-        "minimumCost": 38.0,
-        "minimumTerms": {
-          "smallSplit": 18,
-          "additionalPages": 12,
-          "hierarchicalSignals": 0.0,
-          "sparseSheets": 8.0
-        },
-        "crossingSignals": [],
-        "comparedTo": "flat",
-        "measuredCost": 20.49,
-        "reason": "Even perfect routing and full sheet use cannot improve the measured score."
-      },
-      {
-        "choice": "4 sections",
-        "groups": [
-          [
-            "RV1"
-          ],
-          [
-            "J3"
-          ],
-          [
-            "J1"
-          ],
-          [
-            "J2"
-          ]
-        ],
-        "minimumCost": 70.0,
-        "minimumTerms": {
-          "smallSplit": 18,
-          "additionalPages": 24,
-          "hierarchicalSignals": 12.0,
-          "sparseSheets": 16.0
-        },
-        "crossingSignals": [
-          "CC1",
-          "CC2",
-          "LEVEL_LOW",
-          "LEVEL_REF",
-          "LEVEL_WIPER",
-          "USB_DM",
-          "USB_DP"
-        ],
-        "comparedTo": "flat",
-        "measuredCost": 20.49,
-        "reason": "Even perfect routing and full sheet use cannot improve the measured score."
-      }
-    ],
+    "pruned": [],
     "continuedGroups": [],
-    "proposed": 4
+    "proposed": 1
   },
   "placement": {
     "scope": "Schematic grouping suggestions. Placement coordinates, copper and physical clearances remain open.",
     "bypassReview": [],
     "groups": [
       {
-        "id": "493d650d8d15",
-        "name": "USB-C / USB 2.0",
+        "id": "316ca0efda62",
+        "name": "Front host interface   /   signal study",
         "blocks": [
-          "J1"
+          "U1"
         ],
         "anchors": [
-          "J1"
+          "U1",
+          "RV1",
+          "J3",
+          "J1",
+          "J2",
+          "J4"
         ],
         "references": [
-          "J1"
+          "C1",
+          "C2",
+          "J1",
+          "J2",
+          "J3",
+          "J4",
+          "R1",
+          "RV1",
+          "U1"
         ],
         "circuitSheets": [
           "BETTY-USB"
         ],
-        "interfaces": {
-          "CC1": [
-            "J2"
-          ],
-          "CC2": [
-            "J2"
-          ],
-          "USB_DM": [
-            "J2"
-          ],
-          "USB_DP": [
-            "J2"
-          ]
-        },
-        "pcbNotes": [
-          {
-            "kind": "pcb",
-            "text": "J1  /  Shell to chassis.",
-            "references": [
-              "J1"
-            ],
-            "evidence": {
-              "ref": "J1",
-              "kind": "pcb",
-              "text": "Shell to chassis.",
-              "missing": [],
-              "status": "specified"
-            },
-            "printed": true
-          }
-        ],
-        "pinNetworks": [],
-        "source": "schematic"
-      },
-      {
-        "id": "454763061e4b",
-        "name": "W08 / MAIN J108",
-        "blocks": [
-          "J2"
-        ],
-        "anchors": [
-          "J2"
-        ],
-        "references": [
-          "J2"
-        ],
-        "circuitSheets": [
-          "BETTY-USB"
-        ],
-        "interfaces": {
-          "CC1": [
-            "J1"
-          ],
-          "CC2": [
-            "J1"
-          ],
-          "USB_DM": [
-            "J1"
-          ],
-          "USB_DP": [
-            "J1"
-          ]
-        },
-        "pcbNotes": [
-          {
-            "kind": "pcb",
-            "text": "J2  /  Keep D+ and D- paired.",
-            "references": [
-              "J2"
-            ],
-            "evidence": {
-              "ref": "J2",
-              "kind": "pcb",
-              "text": "Keep D+ and D- paired.",
-              "missing": [],
-              "status": "specified"
-            },
-            "printed": true
-          }
-        ],
-        "pinNetworks": [],
-        "source": "schematic"
-      },
-      {
-        "id": "804f4f163b25",
-        "name": "W04 / MAIN J104",
-        "blocks": [
-          "J3"
-        ],
-        "anchors": [
-          "J3"
-        ],
-        "references": [
-          "J3"
-        ],
-        "circuitSheets": [
-          "BETTY-USB"
-        ],
-        "interfaces": {
-          "LEVEL_LOW": [
-            "RV1"
-          ],
-          "LEVEL_REF": [
-            "RV1"
-          ],
-          "LEVEL_WIPER": [
-            "RV1"
-          ]
-        },
+        "interfaces": {},
         "pcbNotes": [],
-        "pinNetworks": [],
-        "source": "schematic"
-      },
-      {
-        "id": "3b920b67ceca",
-        "name": "LEVEL / 10k linear",
-        "blocks": [
-          "RV1"
-        ],
-        "anchors": [
-          "RV1"
-        ],
-        "references": [
-          "RV1"
-        ],
-        "circuitSheets": [
-          "BETTY-USB"
-        ],
-        "interfaces": {
-          "LEVEL_LOW": [
-            "J3"
-          ],
-          "LEVEL_REF": [
-            "J3"
-          ],
-          "LEVEL_WIPER": [
-            "J3"
-          ]
-        },
-        "pcbNotes": [
+        "pinNetworks": [
           {
-            "kind": "pcb",
-            "text": "RV1  /  Mount under board.",
-            "references": [
-              "RV1"
-            ],
-            "evidence": {
-              "ref": "RV1",
-              "kind": "pcb",
-              "text": "Mount under board.",
-              "missing": [],
-              "status": "specified"
+            "kind": "pin support",
+            "anchorPins": {
+              "J2.19": "Pin_19"
             },
-            "printed": true
+            "components": [
+              "R1"
+            ],
+            "across": [],
+            "branches": {
+              "J2.19": [
+                "R1"
+              ]
+            },
+            "wirePaths": {
+              "HOST_RESET_N": [
+                "J2.19",
+                "R1.1"
+              ]
+            },
+            "wirePathsVerified": true
           }
         ],
-        "pinNetworks": [],
         "source": "schematic"
       }
     ],
     "referenceGroup": {
-      "J1": "493d650d8d15",
-      "J2": "454763061e4b",
-      "J3": "804f4f163b25",
-      "RV1": "3b920b67ceca"
+      "C1": "316ca0efda62",
+      "C2": "316ca0efda62",
+      "J1": "316ca0efda62",
+      "J2": "316ca0efda62",
+      "J3": "316ca0efda62",
+      "J4": "316ca0efda62",
+      "R1": "316ca0efda62",
+      "RV1": "316ca0efda62",
+      "U1": "316ca0efda62"
     },
     "moduleUnits": [],
     "parallelInterfaces": [],
     "matchingInventories": [],
-    "pageDecision": "One A4 sheet holds 4 parts. With an A4 limit, a 1.27 mm label is about 6.53 px at the smallest whole-page view on a 1920 x 1080 display. The selected drawing has 0 label fallbacks, 0 print conflicts and 4 wire crossings."
+    "pageDecision": "One A4 sheet holds 9 parts. With an A3 limit, a 1.27 mm label is about 6.53 px at the smallest whole-page view on a 1920 x 1080 display. The selected drawing has 0 label fallbacks, 0 print conflicts and 0 wire crossings."
   },
   "cache": {
-    "reused": 5,
-    "withinBuild": 3,
-    "stored": 0,
+    "reused": 0,
+    "withinBuild": 0,
+    "stored": 1,
     "invalid": 0
   },
   "signalPaths": [
@@ -1356,16 +871,23 @@
       "groups": [
         {
           "page": 1,
-          "slot": 6,
+          "slot": 4,
           "pins": [
-            "J1.A5",
+            "J1.A5"
+          ],
+          "segments": 1
+        },
+        {
+          "page": 1,
+          "slot": 20,
+          "pins": [
             "J2.5"
           ],
-          "segments": 11
+          "segments": 1
         }
       ],
       "unlocated": [],
-      "path": "continuous wire"
+      "path": "separate wire groups"
     },
     {
       "net": "/CC2",
@@ -1376,12 +898,119 @@
       "groups": [
         {
           "page": 1,
-          "slot": 7,
+          "slot": 5,
           "pins": [
-            "J1.B5",
+            "J1.B5"
+          ],
+          "segments": 1
+        },
+        {
+          "page": 1,
+          "slot": 21,
+          "pins": [
             "J2.6"
           ],
-          "segments": 9
+          "segments": 1
+        }
+      ],
+      "unlocated": [],
+      "path": "separate wire groups"
+    },
+    {
+      "net": "/HOST_REF_N",
+      "pins": {
+        "J2.17": "Pin_17_17",
+        "U1.F23": "REF_N_F23"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 37,
+          "pins": [
+            "J2.17",
+            "U1.F23"
+          ],
+          "segments": 3
+        }
+      ],
+      "unlocated": [],
+      "path": "continuous wire"
+    },
+    {
+      "net": "/HOST_REF_P",
+      "pins": {
+        "J2.16": "Pin_16_16",
+        "U1.F22": "REF_P_F22"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 36,
+          "pins": [
+            "J2.16",
+            "U1.F22"
+          ],
+          "segments": 3
+        }
+      ],
+      "unlocated": [],
+      "path": "continuous wire"
+    },
+    {
+      "net": "/HOST_RESET_N",
+      "pins": {
+        "J2.19": "Pin_19_19",
+        "R1.1": "1_1"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 38,
+          "pins": [
+            "J2.19",
+            "R1.1"
+          ],
+          "segments": 2
+        }
+      ],
+      "unlocated": [],
+      "path": "continuous wire"
+    },
+    {
+      "net": "/HOST_TX_N",
+      "pins": {
+        "J2.11": "Pin_11_11",
+        "U1.H22": "RX0_N_H22"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 31,
+          "pins": [
+            "J2.11",
+            "U1.H22"
+          ],
+          "segments": 3
+        }
+      ],
+      "unlocated": [],
+      "path": "continuous wire"
+    },
+    {
+      "net": "/HOST_TX_P",
+      "pins": {
+        "J2.10": "Pin_10_10",
+        "U1.H23": "RX0_P_H23"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 30,
+          "pins": [
+            "J2.10",
+            "U1.H23"
+          ],
+          "segments": 3
         }
       ],
       "unlocated": [],
@@ -1396,12 +1025,12 @@
       "groups": [
         {
           "page": 1,
-          "slot": 0,
+          "slot": 42,
           "pins": [
             "J3.1",
             "RV1.1"
           ],
-          "segments": 7
+          "segments": 1
         }
       ],
       "unlocated": [],
@@ -1416,12 +1045,12 @@
       "groups": [
         {
           "page": 1,
-          "slot": 2,
+          "slot": 44,
           "pins": [
             "J3.3",
             "RV1.3"
           ],
-          "segments": 7
+          "segments": 1
         }
       ],
       "unlocated": [],
@@ -1436,12 +1065,292 @@
       "groups": [
         {
           "page": 1,
-          "slot": 1,
+          "slot": 43,
           "pins": [
             "J3.2",
             "RV1.2"
           ],
-          "segments": 5
+          "segments": 1
+        }
+      ],
+      "unlocated": [],
+      "path": "continuous wire"
+    },
+    {
+      "net": "/PCIE_RX_N",
+      "pins": {
+        "C2.2": "2_2",
+        "J2.14": "Pin_14_14"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 35,
+          "pins": [
+            "C2.2",
+            "J2.14"
+          ],
+          "segments": 3
+        }
+      ],
+      "unlocated": [],
+      "path": "continuous wire"
+    },
+    {
+      "net": "/PCIE_RX_P",
+      "pins": {
+        "C1.2": "2_2",
+        "J2.13": "Pin_13_13"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 33,
+          "pins": [
+            "C1.2",
+            "J2.13"
+          ],
+          "segments": 3
+        }
+      ],
+      "unlocated": [],
+      "path": "continuous wire"
+    },
+    {
+      "net": "/ROUTER_TX_N",
+      "pins": {
+        "C2.1": "1_1",
+        "U1.K22": "TX0_N_K22"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 34,
+          "pins": [
+            "C2.1",
+            "U1.K22"
+          ],
+          "segments": 1
+        }
+      ],
+      "unlocated": [],
+      "path": "continuous wire"
+    },
+    {
+      "net": "/ROUTER_TX_P",
+      "pins": {
+        "C1.1": "1_1",
+        "U1.K23": "TX0_P_K23"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 32,
+          "pins": [
+            "C1.1",
+            "U1.K23"
+          ],
+          "segments": 1
+        }
+      ],
+      "unlocated": [],
+      "path": "continuous wire"
+    },
+    {
+      "net": "/RX1_N",
+      "pins": {
+        "J1.B10": "RX1-_B10",
+        "U1.B13": "PA_RX1_N_B13"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 8,
+          "pins": [
+            "J1.B10",
+            "U1.B13"
+          ],
+          "segments": 1
+        }
+      ],
+      "unlocated": [],
+      "path": "continuous wire"
+    },
+    {
+      "net": "/RX1_P",
+      "pins": {
+        "J1.B11": "RX1+_B11",
+        "U1.A13": "PA_RX1_P_A13"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 9,
+          "pins": [
+            "J1.B11",
+            "U1.A13"
+          ],
+          "segments": 1
+        }
+      ],
+      "unlocated": [],
+      "path": "continuous wire"
+    },
+    {
+      "net": "/RX2_N",
+      "pins": {
+        "J1.A10": "RX2-_A10",
+        "U1.A7": "PA_RX2_N_A7"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 12,
+          "pins": [
+            "J1.A10",
+            "U1.A7"
+          ],
+          "segments": 1
+        }
+      ],
+      "unlocated": [],
+      "path": "continuous wire"
+    },
+    {
+      "net": "/RX2_P",
+      "pins": {
+        "J1.A11": "RX2+_A11",
+        "U1.B7": "PA_RX2_P_B7"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 13,
+          "pins": [
+            "J1.A11",
+            "U1.B7"
+          ],
+          "segments": 1
+        }
+      ],
+      "unlocated": [],
+      "path": "continuous wire"
+    },
+    {
+      "net": "/SBU1",
+      "pins": {
+        "J1.A8": "SBU1_A8",
+        "U1.G1": "PA_SBU1_G1"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 16,
+          "pins": [
+            "J1.A8",
+            "U1.G1"
+          ],
+          "segments": 1
+        }
+      ],
+      "unlocated": [],
+      "path": "continuous wire"
+    },
+    {
+      "net": "/SBU2",
+      "pins": {
+        "J1.B8": "SBU2_B8",
+        "U1.G2": "PA_SBU2_G2"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 17,
+          "pins": [
+            "J1.B8",
+            "U1.G2"
+          ],
+          "segments": 1
+        }
+      ],
+      "unlocated": [],
+      "path": "continuous wire"
+    },
+    {
+      "net": "/TX1_N",
+      "pins": {
+        "J1.A3": "TX1-_A3",
+        "U1.B11": "PA_TX1_N_B11"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 10,
+          "pins": [
+            "J1.A3",
+            "U1.B11"
+          ],
+          "segments": 1
+        }
+      ],
+      "unlocated": [],
+      "path": "continuous wire"
+    },
+    {
+      "net": "/TX1_P",
+      "pins": {
+        "J1.A2": "TX1+_A2",
+        "U1.A11": "PA_TX1_P_A11"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 11,
+          "pins": [
+            "J1.A2",
+            "U1.A11"
+          ],
+          "segments": 1
+        }
+      ],
+      "unlocated": [],
+      "path": "continuous wire"
+    },
+    {
+      "net": "/TX2_N",
+      "pins": {
+        "J1.B3": "TX2-_B3",
+        "U1.A9": "PA_TX2_N_A9"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 14,
+          "pins": [
+            "J1.B3",
+            "U1.A9"
+          ],
+          "segments": 1
+        }
+      ],
+      "unlocated": [],
+      "path": "continuous wire"
+    },
+    {
+      "net": "/TX2_P",
+      "pins": {
+        "J1.B2": "TX2+_B2",
+        "U1.B9": "PA_TX2_P_B9"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 15,
+          "pins": [
+            "J1.B2",
+            "U1.B9"
+          ],
+          "segments": 1
         }
       ],
       "unlocated": [],
@@ -1457,17 +1366,24 @@
       "groups": [
         {
           "page": 1,
-          "slot": 8,
+          "slot": 7,
           "pins": [
             "J1.A7",
-            "J1.B7",
+            "J1.B7"
+          ],
+          "segments": 4
+        },
+        {
+          "page": 1,
+          "slot": 18,
+          "pins": [
             "J2.2"
           ],
-          "segments": 13
+          "segments": 1
         }
       ],
       "unlocated": [],
-      "path": "continuous wire"
+      "path": "separate wire groups"
     },
     {
       "net": "/USB_DP",
@@ -1479,28 +1395,35 @@
       "groups": [
         {
           "page": 1,
-          "slot": 9,
+          "slot": 6,
           "pins": [
             "J1.A6",
-            "J1.B6",
+            "J1.B6"
+          ],
+          "segments": 4
+        },
+        {
+          "page": 1,
+          "slot": 19,
+          "pins": [
             "J2.3"
           ],
-          "segments": 15
+          "segments": 1
         }
       ],
       "unlocated": [],
-      "path": "continuous wire"
+      "path": "separate wire groups"
     },
     {
       "net": "CHASSIS",
       "pins": {
         "J1.SH": "SHIELD_SH",
-        "J2.10": "Pin_10_10"
+        "J2.8": "Pin_8_8"
       },
       "groups": [
         {
           "page": 1,
-          "slot": 4,
+          "slot": 3,
           "pins": [
             "J1.SH"
           ],
@@ -1511,11 +1434,11 @@
         },
         {
           "page": 1,
-          "slot": 15,
+          "slot": 25,
           "pins": [
-            "J2.10"
+            "J2.8"
           ],
-          "segments": 4,
+          "segments": 1,
           "power": [
             "CHASSIS"
           ]
@@ -1532,13 +1455,42 @@
         "J1.B1": "GND_B1",
         "J1.B12": "GND_B12",
         "J2.1": "Pin_1_1",
+        "J2.12": "Pin_12_12",
+        "J2.15": "Pin_15_15",
+        "J2.18": "Pin_18_18",
+        "J2.20": "Pin_20_20",
+        "J2.21": "Pin_21_21",
+        "J2.22": "Pin_22_22",
+        "J2.23": "Pin_23_23",
+        "J2.24": "Pin_24_24",
+        "J2.25": "Pin_25_25",
+        "J2.26": "Pin_26_26",
+        "J2.27": "Pin_27_27",
+        "J2.28": "Pin_28_28",
+        "J2.29": "Pin_29_29",
+        "J2.30": "Pin_30_30",
         "J2.4": "Pin_4_4",
-        "J2.7": "Pin_7_7"
+        "J2.7": "Pin_7_7",
+        "J2.9": "Pin_9_9",
+        "J2.SH": "Shield_SH",
+        "J4.2": "Pin_2_2",
+        "R1.2": "2_2"
       },
       "groups": [
         {
           "page": 1,
-          "slot": 3,
+          "slot": 1,
+          "pins": [
+            "J4.2"
+          ],
+          "segments": 2,
+          "power": [
+            "GND"
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 2,
           "pins": [
             "J1.A1",
             "J1.A12",
@@ -1552,33 +1504,120 @@
         },
         {
           "page": 1,
-          "slot": 10,
+          "slot": 22,
           "pins": [
             "J2.1"
           ],
-          "segments": 4,
+          "segments": 1,
           "power": [
             "GND"
           ]
         },
         {
           "page": 1,
-          "slot": 11,
+          "slot": 23,
           "pins": [
             "J2.4"
           ],
-          "segments": 4,
+          "segments": 1,
           "power": [
             "GND"
           ]
         },
         {
           "page": 1,
-          "slot": 12,
+          "slot": 24,
           "pins": [
             "J2.7"
           ],
-          "segments": 4,
+          "segments": 1,
+          "power": [
+            "GND"
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 26,
+          "pins": [
+            "J2.9"
+          ],
+          "segments": 1,
+          "power": [
+            "GND"
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 27,
+          "pins": [
+            "J2.12"
+          ],
+          "segments": 1,
+          "power": [
+            "GND"
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 28,
+          "pins": [
+            "J2.15"
+          ],
+          "segments": 1,
+          "power": [
+            "GND"
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 29,
+          "pins": [
+            "J2.18"
+          ],
+          "segments": 1,
+          "power": [
+            "GND"
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 39,
+          "pins": [
+            "R1.2"
+          ],
+          "segments": 1,
+          "power": [
+            "GND"
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 40,
+          "pins": [
+            "J2.20",
+            "J2.21",
+            "J2.22",
+            "J2.23",
+            "J2.24",
+            "J2.25",
+            "J2.26",
+            "J2.27",
+            "J2.28",
+            "J2.29",
+            "J2.30"
+          ],
+          "segments": 22,
+          "power": [
+            "GND"
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 41,
+          "pins": [
+            "J2.SH"
+          ],
+          "segments": 1,
           "power": [
             "GND"
           ]
@@ -1594,258 +1633,27 @@
         "J1.A9": "VBUS_A9",
         "J1.B4": "VBUS_B4",
         "J1.B9": "VBUS_B9",
-        "J2.8": "Pin_8_8",
-        "J2.9": "Pin_9_9"
+        "J4.1": "Pin_1_1"
       },
       "groups": [
         {
           "page": 1,
-          "slot": 5,
+          "slot": 0,
           "pins": [
             "J1.A4",
             "J1.A9",
             "J1.B4",
-            "J1.B9"
+            "J1.B9",
+            "J4.1"
           ],
-          "segments": 4,
-          "power": [
-            "VBUS"
-          ]
-        },
-        {
-          "page": 1,
-          "slot": 13,
-          "pins": [
-            "J2.8"
-          ],
-          "segments": 4,
-          "power": [
-            "VBUS"
-          ]
-        },
-        {
-          "page": 1,
-          "slot": 14,
-          "pins": [
-            "J2.9"
-          ],
-          "segments": 4,
+          "segments": 3,
           "power": [
             "VBUS"
           ]
         }
       ],
       "unlocated": [],
-      "path": "supply symbols"
-    },
-    {
-      "net": "unconnected-(J1-RX1+-PadB11)",
-      "pins": {
-        "J1.B11": "RX1+_B11"
-      },
-      "groups": [
-        {
-          "page": 1,
-          "slot": 26,
-          "pins": [
-            "J1.B11"
-          ],
-          "segments": 0,
-          "noConnect": true
-        }
-      ],
-      "unlocated": [],
-      "path": "no connect"
-    },
-    {
-      "net": "unconnected-(J1-RX1--PadB10)",
-      "pins": {
-        "J1.B10": "RX1-_B10"
-      },
-      "groups": [
-        {
-          "page": 1,
-          "slot": 25,
-          "pins": [
-            "J1.B10"
-          ],
-          "segments": 0,
-          "noConnect": true
-        }
-      ],
-      "unlocated": [],
-      "path": "no connect"
-    },
-    {
-      "net": "unconnected-(J1-RX2+-PadA11)",
-      "pins": {
-        "J1.A11": "RX2+_A11"
-      },
-      "groups": [
-        {
-          "page": 1,
-          "slot": 21,
-          "pins": [
-            "J1.A11"
-          ],
-          "segments": 0,
-          "noConnect": true
-        }
-      ],
-      "unlocated": [],
-      "path": "no connect"
-    },
-    {
-      "net": "unconnected-(J1-RX2--PadA10)",
-      "pins": {
-        "J1.A10": "RX2-_A10"
-      },
-      "groups": [
-        {
-          "page": 1,
-          "slot": 20,
-          "pins": [
-            "J1.A10"
-          ],
-          "segments": 0,
-          "noConnect": true
-        }
-      ],
-      "unlocated": [],
-      "path": "no connect"
-    },
-    {
-      "net": "unconnected-(J1-SBU1-PadA8)",
-      "pins": {
-        "J1.A8": "SBU1_A8"
-      },
-      "groups": [
-        {
-          "page": 1,
-          "slot": 19,
-          "pins": [
-            "J1.A8"
-          ],
-          "segments": 0,
-          "noConnect": true
-        }
-      ],
-      "unlocated": [],
-      "path": "no connect"
-    },
-    {
-      "net": "unconnected-(J1-SBU2-PadB8)",
-      "pins": {
-        "J1.B8": "SBU2_B8"
-      },
-      "groups": [
-        {
-          "page": 1,
-          "slot": 24,
-          "pins": [
-            "J1.B8"
-          ],
-          "segments": 0,
-          "noConnect": true
-        }
-      ],
-      "unlocated": [],
-      "path": "no connect"
-    },
-    {
-      "net": "unconnected-(J1-TX1+-PadA2)",
-      "pins": {
-        "J1.A2": "TX1+_A2"
-      },
-      "groups": [
-        {
-          "page": 1,
-          "slot": 17,
-          "pins": [
-            "J1.A2"
-          ],
-          "segments": 0,
-          "noConnect": true
-        }
-      ],
-      "unlocated": [],
-      "path": "no connect"
-    },
-    {
-      "net": "unconnected-(J1-TX1--PadA3)",
-      "pins": {
-        "J1.A3": "TX1-_A3"
-      },
-      "groups": [
-        {
-          "page": 1,
-          "slot": 18,
-          "pins": [
-            "J1.A3"
-          ],
-          "segments": 0,
-          "noConnect": true
-        }
-      ],
-      "unlocated": [],
-      "path": "no connect"
-    },
-    {
-      "net": "unconnected-(J1-TX2+-PadB2)",
-      "pins": {
-        "J1.B2": "TX2+_B2"
-      },
-      "groups": [
-        {
-          "page": 1,
-          "slot": 22,
-          "pins": [
-            "J1.B2"
-          ],
-          "segments": 0,
-          "noConnect": true
-        }
-      ],
-      "unlocated": [],
-      "path": "no connect"
-    },
-    {
-      "net": "unconnected-(J1-TX2--PadB3)",
-      "pins": {
-        "J1.B3": "TX2-_B3"
-      },
-      "groups": [
-        {
-          "page": 1,
-          "slot": 23,
-          "pins": [
-            "J1.B3"
-          ],
-          "segments": 0,
-          "noConnect": true
-        }
-      ],
-      "unlocated": [],
-      "path": "no connect"
-    },
-    {
-      "net": "unconnected-(J2-MountPin-PadMP)",
-      "pins": {
-        "J2.MP": "MountPin_MP"
-      },
-      "groups": [
-        {
-          "page": 1,
-          "slot": 27,
-          "pins": [
-            "J2.MP"
-          ],
-          "segments": 0,
-          "noConnect": true
-        }
-      ],
-      "unlocated": [],
-      "path": "no connect"
+      "path": "continuous wire"
     },
     {
       "net": "unconnected-(RV1-Mount-PadMP)",
@@ -1855,7 +1663,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 16,
+          "slot": 45,
           "pins": [
             "RV1.MP"
           ],
@@ -1869,16 +1677,17 @@
   ],
   "libraries": {
     "symbols": {
+      "SCStudio_Passive": 2,
       "SCStudio_Power": 2,
-      "Studio": 1,
-      "Studio_Connector": 3
+      "Studio_BETTY": 2,
+      "Studio_Connector": 4
     },
     "conflictingLibraries": [],
     "headers": [
       {
         "sheet": "BETTY-USB.kicad_sch",
         "reference": "J3",
-        "library": "Studio_Connector:Conn_01x03_943ed62d1b6b7dee",
+        "library": "Studio_Connector:Conn_01x03",
         "family": "Connector_Generic:Conn_01x03",
         "signature": "d7d46dad8d93abb7077effd17b72bd3663c34c1b053c001f872c4b2dc1437a9d",
         "verified": true,
@@ -1892,11 +1701,11 @@
       "netlist": 2,
       "svg": 2
     },
-    "seconds": 1.9542,
+    "seconds": 2.5221,
     "fallbacks": []
   },
   "drawingSHA256": {
-    "BETTY-USB.kicad_sch": "0595f981adf9801ef9d0b3e7b34ced81673f7ac50721b553f0ae18e5fca7fd52",
+    "BETTY-USB.kicad_sch": "1c0b25ca3df563d6d4d81422051bed0fdab4ac4f5e9b6b741c4d1028ec9c3264",
     "BETTY-USB.kicad_pro": "7468754e5016e3d0212dcac71bf49707ca0bcc18c452d6d14531d72cb12ef1d4"
   },
   "plots": [

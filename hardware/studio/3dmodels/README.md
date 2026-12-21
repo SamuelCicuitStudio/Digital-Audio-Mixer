@@ -8,20 +8,22 @@ Open a board from its KiCad project, then use **View → 3D Viewer**. Keep the s
 
 | PCB | Electrical parts with models | Mechanical holes | Inspection focus |
 | --- | ---: | ---: | --- |
-| MAIN | 120 of 1,567 | 4 | SW1 plunger, rear flanges, service area, radio socket, underside power components |
+| MAIN | 147 of 1,603 | 4 | SW1 plunger, rear flanges, service area, radio socket, underside power components |
 | TOP | 8 of 8 | 0 | Six combination jacks, left main output and FFC on the front |
 | BOT | 8 of 8 | 0 | Opposing jack row and FFC on the back |
 | HP | 2 of 2 | 0 | Horizontal jack on the back, PH cable on the front |
-| USB | 4 of 4 | 2 | USB-C opening, underside shaft, cables and stud clearances |
+| USB | 8 of 9 | 2 | USB-C opening, underside shaft, cables and stud clearances |
 | NET | 2 of 2 | 0 | Panel connector, locator posts and nine-contact harness |
 
-The 144 placements use 41 distinct STEP files. Six mounting holes are empty laminate features. The remaining 1,447 MAIN references have no board location. The register lists the assigned patterns, including the unqualified power studies. External leads, plugs, nuts and fasteners are outside these component models.
+The 175 placements use 44 distinct STEP files. Six mounting holes are empty laminate features. The remaining 1,456 MAIN references and the JHL8440 study symbol on USB have no board location. USB U1 has neither a released footprint nor a model. The PCB reserves only a provisional area. The register lists the assigned patterns, including the unqualified power studies. External leads, plugs, nuts and fasteners are outside these component models.
 
 ## Findings from the saved boards
 
-The [interactive board review](../models.html) includes eight KiCad renders, an underside map for U2 and a searchable register. All 144 instances resolved to visible STEP models. They comprise 18 transformed vendor parts, 108 KiCad package models and 18 simplified envelopes. The geometric check covered 2,350 numbered lands, including duplicated pad numbers. It found no component pair on an individual PCB with more than 0.001 mm³ of intersecting material. This result only covers the solids currently placed.
+The [interactive board review](../models.html) includes eight KiCad renders, underside maps for U1, U2 and U6 and a searchable register. All 175 instances resolved to visible STEP models. They comprise 18 transformed vendor parts, 136 KiCad package models and 21 simplified envelopes. The geometric check covered 2,483 numbered lands, including duplicated pad numbers. It found no component pair on an individual PCB with more than 0.001 mm³ of intersecting material. This result only covers the solids currently placed.
 
 **Keep J7 on TOP and BOT open for fit review.** At the inspection plane the NC3MAH STEP terminal at pin 3 spans 1.6 mm. The [Neutrik drill drawing](../../../mechanical/vendor/NC3MAH.pdf) calls for 1.2 mm on the centre contact, as does the KiCad pattern. The other two XLR signal contacts use 1.6 mm holes. Both boards retain the recommended drill. Check the actual tail profile, insertion compliance, finished hole tolerance and supplier revision before fabrication. The model is registered to the panel and other contacts. Moving the connector cannot resolve a diameter discrepancy.
+
+At J108 on MAIN and J2 on USB the FH41 envelope includes the 30 signal contacts, six shield tails and two side tabs. The cable enters from positive local Y in KiCad. The [four transceiver capacitor sites](gtp.csv) are projected onto U1 on MAIN. The [board check](../../check_boards.py) also compares the unpopulated USB router outline with the surrounding pads and solids. See the [measured gaps](../../PCB.md) before designing the escape. For Y5 the package model has a continuous body at the contact plane. The separate [board check](../../check_boards.py) compares all four copper pads against the [ASV drawing, page 4](https://abracon.com/Oscillators/ASV.pdf#page=4). Pad centres span 5.08 × 4.00 mm. The 1.80 × 2.00 mm lands are mirrored for the underside and checked for pin order and net assignment. The STEP cannot independently confirm the four tails.
 
 Under U6, the [four supply checks](hyperram.csv) pair C589–C592 with B4, D1, E4 and B4. C592 shares B4 as local bulk capacitance. Check actual copper loops separately.
 
@@ -36,7 +38,8 @@ Under U2, all 30 supply pads point towards their proposed balls. The projected d
 
 | Simplified models | Reference for final verification |
 | --- | --- |
-| B3B-ZR, B9B-ZR, B10B-ZR, S10B-ZR-SM4A-TF, S3B-PH-SM4-TB and B2P-VH | JST [ZH](https://www.jst-mfg.com/product/pdf/eng/eZH.pdf), [PH](https://www.jst-mfg.com/product/pdf/eng/ePH.pdf) and [VH](https://www.jst-mfg.com/product/pdf/eng/eVH.pdf). Review header variant, plug insertion and latch travel. |
+| BTY-W13-20AWG and 436500215 | Captive wire ends and Micro-Fit header envelopes. Check actual insulation shape, strain relief, underside latch and mating space. |
+| B3B-ZR, B9B-ZR, S3B-PH-SM4-TB and B2P-VH | JST [ZH](https://www.jst-mfg.com/product/pdf/eng/eZH.pdf), [PH](https://www.jst-mfg.com/product/pdf/eng/ePH.pdf) and [VH](https://www.jst-mfg.com/product/pdf/eng/eVH.pdf). Review header variant, plug insertion and latch travel. |
 | S27KS0642GABHI020 | [Infineon 64 Mbit HyperRAM](https://www.infineon.com/part/S27KS0642GABHI020). Confirm the 24-ball pattern, orientation and height with supplier CAD. |
 | STM32H7S3L8H6 | [ST DS14359, TFBGA225](https://www.st.com/resource/en/datasheet/stm32h7s3l8.pdf). The model has 225 ball sites and an A1 marking. |
 | ESP32-C5-MINI-1U-N4 | [Espressif figures 10-2 and 11-2](https://documentation.espressif.com/esp32-c5-mini-1_mini-1u_datasheet_en.pdf#page=53). Envelope only. Verify the MHF IV cable and vertical clearance. |
@@ -54,11 +57,10 @@ The [STM32 table](stm32.csv) measures straight-line XY distance from pad 1 to a 
 
 ## Repeating the checks
 
-Run the standard [rebuild](../../README.md#rebuild-and-inspect) to a fresh directory. The PCB check verifies one visible model per placed component and checks its digest. For the geometric checks use a separate Python environment with CadQuery and sexpdata. Run the following commands sequentially from the repository root.
+Use the saved boards and [published checks](../../README.md#local-authoring-and-published-checks). The PCB check verifies one visible model per placed component and checks its digest. For the geometric checks use a separate Python environment with CadQuery and sexpdata. From the repository root, write a separate comparison report.
 
 ```powershell
 python -B hardware/check_models.py hardware/studio fpga/build/step-check
-python -B hardware/build_models.py fpga/build/step-candidates
 ```
 
-The second command is optional. It recreates the candidate library in a new folder. STEP timestamps can change the file digest. Review changed geometry before promoting a replacement.
+Compare the report against the published tables before changing models. STEP timestamps can change the file digest. Review changed geometry before promoting a replacement.

@@ -1,2 +1,5 @@
 # Keep the generated handbook identical on Windows, Linux and macOS.
 /DOCUMENTATION.html text eol=lf linguist-generated=true
+
+# Some PDF generators write long ASCII headers before the first binary stream.
+*.pdf binary

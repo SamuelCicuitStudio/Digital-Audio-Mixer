@@ -3,16 +3,16 @@
   "drawing": "review",
   "root": "BETTY-MAIN.kicad_sch",
   "project": "BETTY-MAIN.kicad_pro",
-  "components": 1567,
-  "terminals": 6747,
+  "components": 1603,
+  "terminals": 6880,
   "sourcePinsChecked": null,
-  "pages": 58,
+  "pages": 62,
   "organization": "declared",
   "routeReview": {
-    "measuredLinks": 368,
-    "bypassChecked": 419,
+    "measuredLinks": 381,
+    "bypassChecked": 431,
     "hiddenPairs": 12,
-    "bypassWithWire": 419,
+    "bypassWithWire": 431,
     "extraWireMm": 347.98,
     "issues": 12,
     "actions": [
@@ -75,26 +75,28 @@
   "signalMap": {
     "file": "interfaces.svg",
     "maps": 7,
-    "membersChecked": 1303
+    "membersChecked": 1341
   },
   "structure": {
-    "status": "pass",
+    "status": "review",
     "overviews": 7,
     "overview": {
       "file": "BETTY-MAIN.kicad_sch",
       "depth": 0,
-      "pins": 228,
-      "visiblePins": 228,
+      "pins": 238,
+      "visiblePins": 238,
       "noConnects": 0,
       "illustratedPins": 0,
       "linkedCards": 6,
       "children": 6,
       "busSegments": 3,
-      "wireSegments": 228
+      "wireSegments": 238
     },
-    "issues": {}
+    "issues": {
+      "unbound_power_flag": 1
+    }
   },
-  "pageDecision": "7 overview sheets and 51 circuit sheets hold 1567 parts. With an A0 limit, a 1.27 mm label is about 2.31 px at the smallest whole-page view on a 1920 x 1080 display. About 2.6x zoom reaches the 6 px review target. The requested sheet structure takes priority. 480 signals cross sheet boundaries. The selected drawing has 113 label fallbacks, 0 print conflicts and 0 wire crossings. The signal guide fits only in the review viewer for Codec0, Codec1, Headphones_2, Control_1, Fabric_Detail, Inhibit_1, Inhibit_2, Bias_Detail. Check the missing local wires on F01_DRIVE_P, F02_DRIVE_P, F03_DRIVE_P, F04_DRIVE_P, F05_DRIVE_P, F06_DRIVE_P, F07_DRIVE_P, F08_DRIVE_P, F09_DRIVE_P, F10_DRIVE_P, F11_DRIVE_P, F12_DRIVE_P.",
+  "pageDecision": "7 overview sheets and 55 circuit sheets hold 1603 parts. With an A0 limit, a 1.27 mm label is about 2.31 px at the smallest whole-page view on a 1920 x 1080 display. About 2.6x zoom reaches the 6 px review target. The requested sheet structure takes priority. 494 signals cross sheet boundaries. The selected drawing has 113 label fallbacks, 0 print conflicts and 0 wire crossings. The signal guide fits only in the review viewer for Codec0, Codec1, Headphones_2, Control_1, Host_Detail, Inhibit_1, Inhibit_2, Bias_Detail. Check the missing local wires on F01_DRIVE_P, F02_DRIVE_P, F03_DRIVE_P, F04_DRIVE_P, F05_DRIVE_P, F06_DRIVE_P, F07_DRIVE_P, F08_DRIVE_P, F09_DRIVE_P, F10_DRIVE_P, F11_DRIVE_P, F12_DRIVE_P.",
   "visibility": {
     "paper": [
       "A2",
@@ -138,12 +140,16 @@
       "A3",
       "A3",
       "A3",
-      "A2",
-      "A4",
-      "A4",
       "A4",
       "A2",
+      "A4",
+      "A4",
+      "A4",
+      "A1",
       "A3",
+      "A4",
+      "A4",
+      "A4",
       "A4",
       "A2",
       "A2",
@@ -156,7 +162,7 @@
       "A3",
       "A4"
     ],
-    "sheetSignals": 480,
+    "sheetSignals": 494,
     "labelFallbacks": 113,
     "wireCrossings": 0,
     "printedConflicts": 0,
@@ -166,33 +172,33 @@
   "publication": {
     "status": "warning",
     "engineeringStatus": "warning",
-    "structure": "pass",
+    "structure": "review",
     "output": "review",
     "pdf": "detail-views.pdf",
     "manifest": "review-manifest.json",
     "report": "publication-report.json",
     "sourcePDF": "../handoff/BETTY-MAIN.pdf",
-    "pages": 378,
-    "views": 325,
-    "components": 1567,
-    "warnings": 122,
-    "links": 3745,
-    "seconds": 86.026
+    "pages": 391,
+    "views": 337,
+    "components": 1603,
+    "warnings": 125,
+    "links": 3855,
+    "seconds": 167.447
   },
   "cache": {
-    "reused": 149,
-    "withinBuild": 320,
-    "stored": 14,
+    "reused": 162,
+    "withinBuild": 328,
+    "stored": 5,
     "invalid": 0
   },
   "exports": {
     "drawing": {
-      "starts": 31,
+      "starts": 13,
       "jobs": {
-        "netlist": 31,
-        "svg": 31
+        "netlist": 13,
+        "svg": 13
       },
-      "seconds": 56.6302,
+      "seconds": 53.5842,
       "fallbacks": []
     },
     "handoff": {
@@ -202,7 +208,7 @@
         "pdf": 1,
         "erc": 1
       },
-      "seconds": 57.7189,
+      "seconds": 220.6423,
       "fallbacks": []
     }
   },
@@ -213,20 +219,20 @@
     "earlyStop": null,
     "continuedGroups": []
   },
-  "drawingWarnings": 216,
+  "drawingWarnings": 217,
   "bypassReview": [],
   "reading": {
-    "frames": 119,
-    "wireSegments": 12802,
+    "frames": 123,
+    "wireSegments": 13073,
     "wireCrossings": 0,
-    "busEntries": 1531,
+    "busEntries": 1579,
     "maxJunctionDegree": 3,
-    "localNetworksChecked": 497,
+    "localNetworksChecked": 517,
     "localNetworksDetached": 12,
     "sharedFrames": 42,
     "notes": {
-      "pcb": 99,
-      "design": 205,
+      "pcb": 105,
+      "design": 208,
       "calculation": 1
     },
     "directLinks": 101,
@@ -253,12 +259,12 @@
   "missingPartFacts": 0,
   "review": "index.html",
   "handoff": "handoff/review.json",
-  "sourceSHA256": "262ac2efe66f1f7f299d6e821d7d7c17652d22089ca28c7bf21a8ce8eda051a7",
-  "electricalSHA256": "65009f40168797269826fa0d40f051fef7403861b404dc2f7ad713bbd0ce7e95",
+  "sourceSHA256": "91a88142d45d7562c6d2202ffd6ed9e8f5964956bda4fb1cd05dd4596b60a294",
+  "electricalSHA256": "64859f1fa6a0a7c3420a4367738c465d2bc6fe92b7bdddb2c43675a9b0bfe8c0",
   "changes": [],
   "seconds": {
-    "drawing": 292.59,
-    "package": 163.27
+    "drawing": 353.26,
+    "package": 431.9
   },
   "pcbPreparation": {
     "status": "review",

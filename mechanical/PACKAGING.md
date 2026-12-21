@@ -30,7 +30,7 @@ The twelve I/O jacks are specified. All other part numbers below are mechanical 
 | Front handles | 2 × [GN 425-NI-8-64-EP](https://www.elesa-ganter.com/siteassets/PDF/EN/GN%20425.pdf#page=2) | Drawing. Polished stainless steel, Ø8 bar, 64 mm centres, 35 mm reach. Add separate brackets. |
 | PHONES | 1 × [Neutrik NRJ6HF](https://www.neutrik.com/en/product/nrj6hf) with [NRJ-NUT-MK](https://www.neutrik.com/media/8610/download/nrj-nut-mk-2.pdf?v=1) | Supplier jack and drawing-based knurled ring. Full-size 6.35 mm stereo TRS, Main L/R only. |
 | WI-FI | 1 × panel SMA bulkhead and W10 | Confirm polarity and cable end at the radio module. The panel takes the antenna load. |
-| USB-C | 1 × [Amphenol 12401610E4#2A](https://www.amphenol-cs.com/product/12401610e42a.html) | Drawing. Top-mount Type-C receptacle for USB 2.0 High-Speed and PD, 1.58 mm centre height. Local audio and USB network management in computer mode. Verify insertion, board support and the high-speed channel to the controller. |
+| USB-C | 1 × [Amphenol 12401610E4#2A](https://www.amphenol-cs.com/product/12401610e42a.html) | Drawing. Top-mount Type-C receptacle for USB 2.0 High-Speed and PD, 1.58 mm centre height. Local audio and USB network management in computer mode. Verify insertion, board support and both high-speed channels. See the [Thunderbolt study and electrical holds](../docs/architecture/HOST-TRANSPORT.md#interface-drawing-and-holds). |
 | NETWORK | 1 × [Neutrik NE8FBH-M-Gb](https://www.neutrik.com/en/product/ne8fbh-m-gb) | Supplier. B-series horizontal RJ45 with magnetics. Green ring for shared Gigabit computer audio, discovery, configuration and control. |
 | WIFI SETUP | 1 × [Panasonic EVQP7A01P](https://na.industrial.panasonic.com/products/switches-encoders-interface-devices/switches/series/79247/model/79335) | SW1 on MAIN. Side push, 2.2 N nominal, 0.20 mm travel. Use a captive insulating plunger. |
 | LINK A/B | 2 × [Neutrik NE8FDH-M-Gb](https://www.neutrik.com/en/product/ne8fdh-m-gb) | Supplier. D-series horizontal locking RJ45 with magnetics. Blue rings identify the two mixer links. Their 32 mm spacing leaves 6 mm between 26 mm flanges. |
@@ -44,7 +44,7 @@ The twelve I/O jacks are specified. All other part numbers below are mechanical 
 
 Use the [panel schedule](../docs/architecture/visuals/panel-centres.csv) for exterior axes measured down from the top. Use the [DXF](panel-study.dxf) for nominal **trial** openings. Include component depth from the panel’s inner face. A positive projection past the rim adds to overall transport depth.
 
-- The front strip starts beyond the Main bodies at X 202. One WI-FI SMA sits at X 210.5, Y 10.5. NETWORK is centred at X 217.5, Y 34. The external boot and jack allowances overlap by 0.68 mm. Test antenna base, hinge sweep, nut access and release with a locking plug. There is no second SMA hole or cap.
+- The front strip starts beyond the Main bodies at X 202. One WI-FI SMA sits at X 210.5, Y 10.5. NETWORK is centred at X 217.5, Y 34. The external boot and jack allowances overlap by 0.68 mm. Test antenna base, hinge sweep, nut access and release with a locking plug. The next opening is STATUS. Its axis is X 226.5, Y 10.5 from the top. Verify a 5.2 mm trial bore, an insulated 7 mm retainer, a sleeved tail and a clear view with the antenna installed. [W14](BOARD-FIT.md#status-and-w14) runs to MAIN.
 - USB-C sits at X 210.5, Y 54.82 from the top. PHONES sits at X 209.75, Y 69.25. LEVEL sits at X 225.5, Y 64.5. The [Betty labels](labels/README.md) follow the exterior panel coordinates. Test a right-angle headphone plug, large USB boot and turning the knob beside the right handle. Verify full insertion, the pointer at both stops and that only the local Main headphone volume changes. The app shows all status and metering. There is no mixer display or LED array.
 - The [B-series drawing](https://www.neutrik.com/media/16786/download/20003659_-_NE8FBH-M-GB.pdf?v=2) gives a minimum Ø22 opening and 19.8 mm diagonal fixing offsets on each axis. Test Ø22.2. The [D-series drawing](https://www.neutrik.com/media/16785/download/20003790_-_NE8FDH-M-GB.pdf?v=1) gives a minimum Ø23.8 and a 19 × 24 fixing pattern. Test Ø24. Both use Ø3.2 trial fixings. In the supplier files, mounting planes are at local Z −2.70 and −2.55 respectively. The rear panel faces outward along negative world Z.
 - **Hold machining.** At nominal seating the B-series model intersects the panel near the fixings by up to 0.611 mm. The D-series sample clears in CAD. Compare the [front fixing contacts](README.md#connector-checks). Inspect the physical features, compression, screw heads and grounding hardware before changing holes. Keep the case blank and grooves provisional.
@@ -53,7 +53,7 @@ Use the [panel schedule](../docs/architecture/visuals/panel-centres.csv) for ext
 
 ## Cover forming
 
-The [lid mark](lid-view.png) has a 0.60 mm nominal recess on the 2.5 mm top wall. In the CAD frame the unformed exterior is at Y 80.0 and the inner face at Y 77.5. Within the mark these move to Y 79.4 and Y 76.9. The thin colour fill ends at Y 79.43. The STEP uses square transitions to check space. A real pressing needs tool radii and material flow.
+The [lid mark](lid-view.png) has a 0.60 mm nominal recess on the 2.5 mm top wall. In the CAD frame the unformed exterior is at Y 80.0 and the inner face at Y 77.5. Within the mark these move to Y 79.4 and Y 76.9. Use one continuous lid finish across the pressed letter, rails and fader caps. Leave the entire lid free of printed or filled artwork. The STEP uses square transitions to check space. A real pressing needs tool radii and material flow.
 
 Ask the enclosure supplier to assess forming on the actual extrusion before finishing. Trial the narrow 2.8 mm rails, roughly 0.93 mm gaps at the fader caps, springback, finish adhesion, panel grooves and lid flatness. Confirm assembly over connectors and harnesses with the cover on. Keep the blank catalogue STEP separate from the formed mixer.
 
@@ -76,7 +76,7 @@ The [C1 schedule](board-sizes.csv) uses X right, D back and Y up. See the [board
 | MAIN | 142 × 92 | Rear shelf, Y 25.85–27.45, stepped edge at the LINK brackets |
 | TOP and BOT | 195 × 32 each | Facing rows, 5.70 mm between the boards |
 | NET | 28 × 30.4 | Front top shelf with the NETWORK jack |
-| USB | 28.85 × 22 | USB-C above and LEVEL below |
+| USB | 28.85 × 32 | USB-C above, LEVEL below and a 10.7 mm square router reservation |
 | HP | 30 × 16.2 | Vertical strip with jack pins toward the right wall |
 
 The 36 × 26 × 12 mm service space on MAIN spans X 182–218, D 54–80 and Y 27.45–39.45. Check cable bends and component clearance. The formed lid leaves 49.45 mm above the bare top of MAIN under the logo. The [clearance table](board-gaps.csv) checks individual parts and leads. The 0.15 mm between W04 and the bracket needs a physical fitting trial.

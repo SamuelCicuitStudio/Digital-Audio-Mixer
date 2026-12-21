@@ -120,9 +120,11 @@ def contracts(pads):
     for net, endpoints in {
         "USB_DM":"J108.2 U2.B9", "USB_DP":"J108.3 U2.A9",
         "CC1":"J108.5 U5.28 C381.1", "CC2":"J108.6 U5.29 C382.1",
-        "VBUS":"J108.8 J108.9 U5.23 U5.24 U5.25 U5.32 U5.33 C588.1",
+        "VBUS":"J113.1 U5.23 U5.24 U5.25 U5.32 U5.33 C588.1",
         "PD_5V":"U5.34 U5.35 U86.4 C685.1 C686.1 C687.1 C688.1",
-        "PD_SINK":"U5.20 U5.21 U5.22 D14.2 C689.1 C690.1",
+        "PD_SINK":"U5.20 U5.21 U5.22 U91.1 U91.2 U91.3 U91.6 R592.1 R594.1 C755.1",
+        "PD_PROTECTED":"U91.18 U91.19 U91.20 D14.2 C689.1 C690.1",
+        "PD_ALLOW":"U5.5 U91.13 R597.1",
         "PD_BOOT_SCL":"U5.17 U85.6 R561.1", "PD_BOOT_SDA":"U5.16 U85.5 R560.1",
         "AC_24V":"J109.1 D13.2 U86.2 C684.1 R562.1",
         "AC_SENSE":"U82.17 R292.1 R562.2",
@@ -227,6 +229,13 @@ def contracts(pads):
     print("U33 OUT5/6 house and OUT7/8 private cue, DC isolation and independent permits checked")
     # Both dual-output TRACO modules can see the AC or PD branch. Keep their
     # output references distinct. Only U61 bonds its common to signal GND.
+    for r,n in [(285,"PD_OPT1"),(286,"PD_OPT2"),(597,"PD_ALLOW"),(596,"PD_ILIM")]:
+        pins("R"+str(r),{1:n,2:"GND"})
+    pins("U5",{2:"PD_OPT1",3:"PD_OPT2",5:"PD_ALLOW"})
+    pins("J108",{1:"GND",4:"GND",7:"GND",8:"CHASSIS"})
+    pins("J113",{1:"VBUS",2:"GND"})
+    pins("U91",{4:None,5:None,7:"PD_UV",8:"PD_OV",9:"GND",10:"PD_SLEW",11:"PD_ILIM",
+                12:None,13:"PD_ALLOW",14:None,15:None,16:"GND",17:None,21:"GND"})
     pins("U5",{30:"PD_DRAIN",31:"GND",39:"GND",40:"PD_DRAIN"})
     pins("U86",{1:None,2:"AC_24V",3:"GND",4:"PD_5V",5:None})
     pins("U60",{1:"24V_IN",5:"5V",8:"5V",9:"5V",14:"24V_IN",16:"24V_IN",
@@ -366,7 +375,7 @@ def inspect_ratings(out):
         with page.open(encoding="utf8") as file:
             data = file.read()
             # A page saved from the editor has multiline property bodies.
-            if page.stem == "Control_4":
+            if re.search(r"\(symbol\s*\n\s*\(lib_id ", data):
                 data = re.sub(r"\s*\n\s*", " ", data).replace("(symbol (lib_id ", "\n(symbol (lib_id ")
             for line in data.splitlines():
                 if not line.lstrip().startswith("(symbol (lib_id "):
@@ -394,7 +403,7 @@ def inspect_ratings(out):
 
 def check_usb_pair(out):
     """Both J108 data exits should stay straight through final Studio fan-out."""
-    text = re.sub(r"\s+", " ", (out/"Control_2.kicad_sch").read_text(encoding="utf8"))
+    text = re.sub(r"\s+", " ", (out/"Host_Detail.kicad_sch").read_text(encoding="utf8"))
     edges = defaultdict(list)
     for values in re.findall(r"\(wire \(pts \(xy ([-.\d]+) ([-.\d]+)\) \(xy ([-.\d]+) ([-.\d]+)\)",text):
         x,y,u,v = map(float,values)
@@ -436,10 +445,10 @@ def inspect_pages(key, out, schematic):
     check_usb_pair(out)
     root = pages["BETTY-MAIN"]
     bus, = root["buses"]
-    # Each independent output request adds an end on DC and on Audio R.
-    # Six interfaces now carry 228 endpoints. The longest bank still exceeds the A3 height.
+    # USB data and CC now cross from J108 on Fabric to the supervisor.
+    # Six interfaces now carry 238 endpoints. The longest bank still exceeds the A3 height.
     require(root["paper"] in ("A3","A4") or
-            (root["paper"]=="A2" and bus["entries"]==228 and len(bus["blocks"])==6),
+            (root["paper"]=="A2" and bus["entries"]==238 and len(bus["blocks"])==6),
             "Check MAIN overview size against interface count")
     require(pages["Map_Supervisor"]["paper"] in ("A3","A4"), "Supervisor overview too large")
     for code in ("BETTY-MAIN","Map_Supervisor","Control_4"):
@@ -461,9 +470,13 @@ def inspect_pages(key, out, schematic):
             n = int(owner[1:]) - 20
             require({f"J{105+n}", f"Y{2+n}"} <= set(blocks[owner]["references"]), "PHY " + owner)
     for page,owner,expected in (
+        ("Host_Detail","U93",{"J108","C758","R600","C759","C760"}),
+        ("GTP_Detail","U94",{"C761","C762","R601","R602"}),
+        ("HostClock_Detail","U95",{"Y5","C767","C768","C769","C770","C771"}),
+        ("Indicator_Detail","U92",{"J114","C757","R598","R599"}),
         ("Cooling_Detail","U90",{"J110","J111","F1","R573","R574","R575","R576","C697","C698","C699"}),
         ("Control_1","U2",{"SW1","R572"} | {f"C{n}" for n in range(472,475)}),
-        ("Control_2","U5",{"J108","C381","C382","C383","C586","C587","C588"}),
+        ("Control_2","U5",{"J113","C381","C382","C383","C586","C587","C588"}),
         ("Inhibit_1","U70",{"U71","U72","U73","C347","C348","C349","C350"}),
         ("Headphones_2","U242",{"U243","U246","J103","C341","C342","C343","C344","R226"})):
         require(set(pages[page]["positions"]) == {owner} and expected <= set(blocks[owner]["references"])
@@ -472,7 +485,7 @@ def inspect_pages(key, out, schematic):
         if name.startswith(("U","J")):
             require(block.get("reading",{}).get("notes"), "No design context for "+name)
     # Each repeated detail is a real child with its own pin namespace.
-    require(len(pages) == 58, "Expected seven overview and 51 circuit pages")
+    require(len(pages) == 62, "Expected seven overview and 55 circuit pages")
     for bank in range(2):
         letter = "LR"[bank]
         parent = "Map_Audio_" + letter
@@ -493,7 +506,7 @@ def inspect_pages(key, out, schematic):
         page = pages[name]
         require(page["parent"]=="Map_DC_Rails" and set(page["positions"])==expected
                 and not page["metrics"]["wireCrossings"], "Check DC flow "+name)
-    require({"J109","D13","D14","U86"} <= set(blocks["U86"]["references"]),
+    require({"J109","D13","D14","U86","U91"} <= set(blocks["U86"]["references"]),
             "W09, PD input and AC-only source branch must be visible together")
     for channel in range(1,13):
         suffix = f"{channel:02}"
@@ -512,7 +525,7 @@ def inspect_pages(key, out, schematic):
         require(not any(out.glob(old+"*.kicad_sch")), "Stale child sheet "+old)
     locations = {b:p["id"] for p in pages.values() for b in p.get("positions",{})}
     targets = csv_rows(SOURCE/"bypass.csv")
-    require(len(targets)==len({r["capacitor"] for r in targets})==236,"Bypass register")
+    require(len(targets)==len({r["capacitor"] for r in targets})==240,"Bypass register")
     for item in targets:
         owner = item["proposed_pin"].split(".")[0]
         bank = {"U6":"U1", "U243":"U242", "U246":"U242"}.get(owner,owner)
@@ -520,7 +533,7 @@ def inspect_pages(key, out, schematic):
             bank = owner[:-1]+"0"
         require(owner in blocks[bank]["references"] and item["capacitor"] in blocks[bank]["references"],
                 "Bypass separated from target " + item["capacitor"])
-    print("Checked the MAIN overviews, 12 FLEX/AUX pairs, device notes and 236 bypass locations")
+    print("Checked the MAIN overviews, 12 FLEX/AUX pairs, device notes and 240 bypass locations")
 
 
 def check_assembly_holds(out):
@@ -528,7 +541,7 @@ def check_assembly_holds(out):
     # the unqualified input and export parts from the purchasing quantity.
     review = read(out / "handoff/review.json")
     excluded = review["excludedFromOrder"]
-    for ref in ("D14", "U86"):
+    for ref in ("D14", "U86", "U95"):
         require("dnp" in excluded.get(ref, []), ref + " missing native do-not-populate flag")
     require("D13" not in excluded, "D13 must remain available for the W09 study")
     require(review["orderQuantity"] == review["components"] - len(excluded),
@@ -540,7 +553,7 @@ def check(folder, library):
     require(set(manifest["boards"]) == {"TOP", "BOT", "NET", "USB", "HP", "MAIN", "RPS"}, "Board set changed")
     allpads, allparts = {}, {}
     for key, filename in manifest["boards"].items():
-        data = read(SOURCE / ("BETTY-MAIN.json" if key == "MAIN" else filename))
+        data = read(SOURCE / ("BETTY-"+key+".json" if key in ("MAIN","USB") else filename))
         pads, parts = source_map(data)
         allpads[key] = pads
         allparts[key] = parts
@@ -551,8 +564,9 @@ def check(folder, library):
             check = read(out / "summary.json")
             inspect_pages(key, out, check)
             count = check["sourcePinsChecked"]
-            if key == "MAIN":
-                check_assembly_holds(out)
+            if key in ("MAIN","USB"):
+                if key=="MAIN":
+                    check_assembly_holds(out)
                 # For explicit multi-block inputs Studio defers its original intent
                 # check. Run the same check against the saved pre-lowering graph.
                 import sys
@@ -568,6 +582,62 @@ def check(folder, library):
     if library:
         lands(library, {key: (allpads[key], parts) for key, parts in allparts.items()})
     contracts(allpads["MAIN"])
+    # Enforce the physical boundary separately from automatic cable parity.
+    usb = allpads["USB"]
+    import pin_contract as host
+    main = allpads["MAIN"]
+    for n,name in enumerate(host.W08,1):
+        require(main[f"J108.{n}"]==usb[f"J2.{n}"]==name,"W08 contact "+str(n))
+    require(main["J108.SH"]==usb["J2.SH"]=="GND","W08 shield")
+    for pin,net in host.CONTACT.items():
+        require(usb["J1."+pin]==net,"Socket "+pin)
+    for pin,net in host.SIGNALS.items():
+        require(usb["U1."+pin]==net,"Router study "+pin)
+    require(len([k for k in usb if k.startswith("U1.")])==16 and
+            not allparts["USB"]["U1"].get("Footprint"), "Review router before assigning lands")
+    if folder:
+        require("dnp" in read(folder/"USB/handoff/review.json")["excludedFromOrder"]["U1"],"USB.U1 hold")
+    for row in csv_rows(BASE.parent/"fpga/contracts/gtp.csv"):
+        require(main["U1."+row["ball"]]==row["net"],"GTP contract "+row["ball"])
+    def check_pads(mapping, groups):
+        for net,contacts in groups.items():
+            for contact in contacts.split():
+                require(mapping[contact]==net, "Host interface mismatch "+contact+" "+net)
+    check_pads(usb,{"ROUTER_TX_P":"U1.K23 C1.1","ROUTER_TX_N":"U1.K22 C2.1",
+                    "PCIE_RX_P":"C1.2 J2.13","PCIE_RX_N":"C2.2 J2.14","HOST_RESET_N":"J2.19 R1.1",
+                    "GND":"R1.2","HOST_TX_P":"J2.10 U1.H23","HOST_TX_N":"J2.11 U1.H22"})
+    check_pads(main,{"PCIE_TX_P":"U1.D7 C759.1","PCIE_TX_N":"U1.C7 C760.1",
+        "HOST_TX_P":"C759.2 J108.10","HOST_TX_N":"C760.2 J108.11",
+        "PCIE_RX_P":"U1.D9 J108.13","PCIE_RX_N":"U1.C9 J108.14",
+        "PCIE_REF_P":"C768.2 U1.F6","PCIE_REF_N":"C769.2 U1.E6",
+        "GTP_CLK_P":"U95.6 C768.1","GTP_CLK_N":"U95.7 C769.1",
+        "HOST_REF_P":"U95.8 J108.16","HOST_REF_N":"U95.9 J108.17",
+        "MGTAVCC":"U1.D6 U1.D10 U1.E8 U1.F7 U1.F9 R602.2",
+        "MGTAVTT":"U1.B5 U1.B7 U1.B9 U1.B11 U1.C4 U1.C8 U94.5 R601.2",
+        "MGTRREF":"U1.F8 R601.1","1V0":"R602.1","1V8":"U93.5 C758.1",
+        "PCIE_PERST_N":"U93.4 U1.A13","HOST_RESET_N":"U93.2 R600.1 J108.19",
+        "5V":"U92.5 J114.1 C757.1","STATUS_DATA":"U2.F12 U92.2 R598.1",
+        "STATUS_OUT":"U92.4 R599.1","PIXEL_IN":"R599.2 J114.2",
+        "GND":"U92.1 U92.3 J114.3 U93.3 R598.2 R600.2"})
+    require(allparts["MAIN"]["R601"]["MPN"]=="RC0603FR-07100RL","GTP calibration value")
+    print("GTP, common clock, held reset, W08 and STATUS electrical paths checked")
+    require({pin for pin,net in usb.items() if net=="VBUS"} ==
+            {"J1.A4","J1.A9","J1.B4","J1.B9","J4.1"}, "USB W13 only")
+    require(usb["J4.2"]=="GND" and usb["J2.8"]=="CHASSIS","USB returns")
+    spec=json.loads((BASE/"u85-policy.json").read_text(encoding="utf8"))
+    require(spec["controller"]==allparts["MAIN"]["U5"]["MPN"] and
+            spec["eeprom"]["mpn"]==allparts["MAIN"]["U85"]["MPN"] and
+            spec["eeprom"]["address_7bit"]==0x50 and spec["eeprom"]["bytes"]==65536 and
+            spec["eeprom"]["bus"]=="I2Cc" and spec["eeprom"]["wp"]=="PD_LDO33" and
+            spec["straps"]=={"ADC1":0,"ADC2":0,"startup":"SafeMode"},"PD boot contract")
+    require([(p["role"],p["type"],p["mv"],p["ma"],p["max_powered_flex"],
+              p.get("operator_confirmation",False)) for p in spec["main_load_contracts_in_priority_order"]]
+            ==[("sink","fixed",20000,3000,12,False),("sink","fixed",15000,3000,4,True)],"PD tiers")
+    require(spec["release"]==dict(image=None,sha256=None,gpio_contract_proven=False,
+            assembly_hold=["D14","U86"],grant=False) and not spec["before_mcu"]["source_enabled"]
+            and spec["export"]==dict(ac_only=True,mv=5000,ma=3000,dc_reserve_mw=18000,default_enabled=False),
+            "Unqualified USB grant")
+    print("W08 signals, W13 VBUS, U85 cold boot specification and assembly holds checked")
     require(allpads["RPS"] == {
         "J1.1":"ENTRY_N", "J1.2":None, "J1.3":"ENTRY_L",
         "A1.IN1":"ENTRY_N", "A1.IN3":"ENTRY_L",
@@ -591,21 +661,21 @@ def check(folder, library):
                 require(allpads[pcb][ref + "." + str(p)] == n, "Mismatch " + end + "." + str(p))
                 require((end, p) not in wired, "Duplicate harness pin")
                 wired.add((end, p))
-    require(len(wired) == 214, "Cable count")
+    require(len(wired) == 260, "Cable count")
     if folder:
         contacts = csv_rows(folder / "harness.csv")
-        require(len(contacts) == 107, "Studio harness size")
+        require(len(contacts) == 130, "Studio harness size")
         columns = ("cable", "from", "fromNet", "to", "toNet")
         published = Counter(tuple(row[k] for k in columns) for row in contacts)
         require(published == expected_contacts, f"Harness mismatch {list((expected_contacts - published))[:3]}")
-    print("107 harness contacts, both ends accounted for")
+    print("129 contacts and W08 shield, both ends accounted for")
     print("Purchased module and two harness mates on RPS have no fabricated lands")
     missing = Counter(
         p["MPN"] for board, entries in allparts.items() if board != "RPS"
         for p in entries.values() if not p.get("Footprint")
     )
-    require(not missing, f"Missing custom-board footprint assignments {dict(missing)}")
-    print("All six custom boards have footprint assignments, including unplaced studies")
+    require(missing=={"JHL8440":1}, f"Review missing footprint assignments {dict(missing)}")
+    print("All footprint assignments except USB.U1 signal-only study. HOLD for controller pinout.")
     print("MAIN single-terminal signals for review")
     names = Counter(n for n in allpads["MAIN"].values() if n)
     orphan = {n for n, count in names.items() if count == 1}

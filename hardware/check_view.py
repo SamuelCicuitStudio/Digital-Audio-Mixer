@@ -38,7 +38,9 @@ def test(folder):
             page.locator("#zoom").click()
             assert page.locator("#plan circle").is_visible()
             page.locator("#zoom").click()
-        for board,ref,pin,signal in (("MAIN","U6","D3","RAM_DQ0"), ("MAIN","U1","T3","RAM_CK"),
+        for board,ref,pin,signal in (("MAIN","U1","D7","PCIE_TX_P"), ("MAIN","J108","10","HOST_TX_P"),
+                                     ("USB","J2","10","HOST_TX_P"), ("USB","J2","13","PCIE_RX_P"),
+                                     ("MAIN","U6","D3","RAM_DQ0"), ("MAIN","U1","T3","RAM_CK"),
                                      ("MAIN","J101","40","F01_XLR_P"), ("TOP","J8","1","F01_XLR_P"),
                                      ("NET","J1","SH","NET_G"), ("NET","J2","1","NET_LINE_AP")):
             page.get_by_role("button",name=board,exact=True).click()
@@ -69,22 +71,26 @@ def test(folder):
                 page.locator("#photo").evaluate("img=>img.decode()")
                 assert page.locator("#memory").is_visible()==button.inner_text().startswith("MAIN")
             page.locator("#views button").nth(1).click()
+            assert page.locator("#gtpgrid button").count()==4
+            for cap,ball in zip(("C763","C764","C765","C766"),("D6","D10","B7","B9")):
+                page.locator("#"+cap).click()
+                assert "U1."+ball in page.inner_text("#gtpout")
             for cap,ball in zip(("C589","C590","C591","C592"),("B4","D1","E4","B4")):
                 page.locator("#"+cap).click()
                 assert "U6."+ball in page.inner_text("#ramout")
             import json
             report = json.loads((folder/"MAIN/report.json").read_text(encoding="utf8"))
             pages = {row["id"]: i for i, row in enumerate(report["sheets"], 1)}
-            for readout, sheet in [("#ramout", "Fabric_Detail"), ("#readout", "Control_1")]:
+            for readout, sheet in [("#gtpout", "Fabric_Detail"), ("#ramout", "Fabric_Detail"), ("#readout", "Control_1")]:
                 assert page.locator(readout+" a").get_attribute("href").endswith(f"#page={pages[sheet]}")
             page.fill("#search","S27KS0642")
             assert page.locator("#items tr").count()==1
             assert page.locator("#items tr td").first.inner_text()=="U6"
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
-            print("Eight KiCad views, U2 and U6 supply maps checked offline")
+            print("Eight KiCad views, U1, U2 and U6 supply maps checked offline")
         browser.close()
     assert not errors, errors
-    print(count,"footprints on six PCBs, both faces and six schematic traces checked offline")
+    print(count,"footprints on six PCBs, both faces and ten schematic traces checked offline")
 
 
 if __name__ == "__main__":

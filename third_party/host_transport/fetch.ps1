@@ -86,7 +86,14 @@ foreach($row in $files.psobject.Properties){
  $pattern=if($pagePattern.ContainsKey($slug)){$pagePattern[$slug]}else{'Tunneling capabilities|Ordering and Spec Information|<title>Intel.{1,6} JHL9440 Thunderbolt'}
  $dst=Join-Path $folder "$slug.$ext";if(Test-Path -LiteralPath $dst){continue}
  $http=curl.exe --write-out '%{http_code}' -sL --connect-timeout 12 --max-time 460 -o "$dst.partial" $url
- if($LASTEXITCODE -or $http -ne '200'){if(Test-Path -LiteralPath "$dst.partial"){Remove-Item -LiteralPath "$dst.partial"};"$slug unavailable (HTTP $http)";continue}
+ if($LASTEXITCODE -or $http -eq '000'){
+    try {
+        $reply=Invoke-WebRequest -UseBasicParsing -Uri $url -TimeoutSec 35 -ErrorAction Stop
+        [IO.File]::WriteAllBytes("$dst.partial",$reply.RawContentStream.ToArray())
+        $http=[string]$reply.StatusCode
+    } catch { $http='000' }
+ }
+ if($http -ne '200'){if(Test-Path -LiteralPath "$dst.partial"){Remove-Item -LiteralPath "$dst.partial"};"$slug unavailable (HTTP $http)";continue}
  $data=[IO.File]::ReadAllBytes("$dst.partial");$txt=[Text.Encoding]::ASCII.GetString($data)
  if(($ext -eq "pdf" -and $txt.StartsWith('%PDF-') -and $txt.Contains('%%EOF')) -or ($isPage -and $txt.Length -gt 1500 -and $txt -match $pattern -and $txt -notmatch '<title>Access Denied' -and ($ext -ne 'json' -or $txt.StartsWith('{')))){
  Move-Item -LiteralPath "$dst.partial" -Destination $dst; "$slug $($data.Length)"
