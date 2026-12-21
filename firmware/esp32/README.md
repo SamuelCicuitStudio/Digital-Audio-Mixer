@@ -1,4 +1,8 @@
-# BETTY radio
+# ESP32 · Wi-Fi radio
+
+**Firmware 2 of 2** · MAIN U3, ESP32-C5. Open [CMakeLists.txt](CMakeLists.txt) in `firmware/esp32` with ESP-IDF 5.5.1. The application starts in [main/radio.c](main/radio.c). [sdkconfig.defaults](sdkconfig.defaults) and [partitions.csv](partitions.csv) belong to this build. The radio reads the [STM32 status format](../stm32/Policy/front_status.h). The STM32 owns the grant.
+
+[Both firmware projects](../README.md) · [STM32 supervisor](../stm32/README.md) · [Desktop software](../../software/README.md)
 
 The [offline update plan](../../docs/architecture/OFFLINE-UPDATES.md) reserves two 1,920 KiB application slots on the 4 MiB module. Start a fresh build with the supplied sdkconfig.defaults and check partitions.csv before deployment. Rollback is enabled in the build configuration. A future updater must authenticate the local upload and keep the mixer muted while U3 restarts. Confirm the trial only after the STM32 accepts the radio version and SDIO heartbeat. The development heartbeat has no installer or automatic confirmation.
 
@@ -10,6 +14,10 @@ Verify the actual silicon revision before selecting a release toolchain. [Espres
 
 The build refuses an incompatible flash size, a default partition layout or disabled application rollback. The radio writes the mailbox version, zero capabilities and initial counter before publishing its signature. The supervisor must still check the version and observe counter progress. A signature alone cannot establish a live link or grant access.
 
+## Front lamp status
+
+The [supervisor format](../README.md) reserves shared registers 6–9 on the [ESP-IDF SDIO slave](https://docs.espressif.com/projects/esp-idf/en/v5.5.1/esp32c5/api-reference/peripherals/sdio_slave.html). U3 checks sequence progress and indication integrity for local inspection. Missing or stale information reads as unknown. This direction carries a display value only. The STM32 is responsible for a native audio grant, including power, tunnel, PCIe link, driver readiness and operator approval. No STATUS output, gate or USB switch is assigned to U3. Runtime transmission and app delivery are still pending.
+
 ## Wireless service requirements
 
 Use a single [MINI-1U-N4](https://documentation.espressif.com/esp32-c5-mini-1_mini-1u_datasheet_en.pdf) and external dual-band antenna. The development target has no PSRAM. Budget both app slots, internal RAM, encrypted NVS, Wi-Fi buffers, TLS, SDIO, connections and local console assets together. Check signed image size against 0x1E0000. A larger release is blocked. Keep large assets in supervisor storage if necessary.
@@ -20,4 +28,4 @@ Keep the AP available on station loss when possible. Proposed retry intervals ar
 
 Use [encrypted NVS](https://docs.espressif.com/projects/esp-idf/en/v5.5.1/esp32c5/api-reference/storage/nvs_encryption.html) with protected device-specific keys and authenticated provisioning. Keep secrets out of SDIO snapshots, logs and scenes. The partition file reserves key space. No keys have been provisioned and encryption is not enabled in this development build.
 
-Serve the same local browser console over both paths. Advertise the local control service for the installed Android, iOS, iPadOS, Windows and macOS apps, which bundle their own UI. Follow [the discovery and authorization contract](../../docs/decisions/ADR-005.md#tablet-and-computer-control). Reject wireless requests for Wired only. U2 owns that transition over an authenticated wired session. On a supervised SW1 event, start the protected hotspot or restore network defaults as requested and report actual state. Never grant control privileges on association. Bound and rate-limit per-client work. Forward requests to U2 for authorization and fan out only permitted state. For [online checks](../../docs/architecture/OFFLINE-UPDATES.md), use the STA route with authenticated HTTPS. Stream the selected signed package to U2 with backpressure. A C5 restart must leave a local or drive-assisted recovery path. Hardware tests remain open.
+Serve the [shared web files](../../docs/architecture/BETTY-CONTROL.md) over both paths. Package the resources in the signed radio image and verify they fit each OTA slot. Compare their decoded bytes against the installed Flutter app bundle. Advertise the local control service for the Android, iOS, iPadOS, Windows and macOS apps. Follow [the discovery and authorization contract](../../docs/decisions/ADR-005.md#tablet-and-computer-control). Reject wireless requests for Wired only. U2 owns that transition over an authenticated wired session. On a supervised SW1 event, start the protected hotspot or restore network defaults as requested and report actual state. Never grant control privileges on association. Bound and rate-limit per-client work. Forward requests to U2 for authorization and fan out only permitted state. For [online checks](../../docs/architecture/OFFLINE-UPDATES.md), use the STA route with authenticated HTTPS. Stream the selected signed package to U2 with backpressure. A C5 restart must leave a local or drive-assisted recovery path. Hardware tests remain open.

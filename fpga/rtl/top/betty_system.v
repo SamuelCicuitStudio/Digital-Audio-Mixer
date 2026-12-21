@@ -25,6 +25,12 @@ module betty_system(
     output wire [7:0] mgmt_head,
     output wire audio_ready,usb_enabled,
     input wire network_up,host_session
+`ifdef BETTY_PCIE
+    ,input wire [287:0] native_play,
+    input wire native_valid,native_active,
+    output wire native_allowed,
+    output wire [287:0] native_capture
+`endif
 `ifdef BETTY_LIVE
     ,input wire hard_reset
 `endif
@@ -51,7 +57,18 @@ module betty_system(
 `endif
     wire join_group=join_asked && rack_permit;
     wire running=local_permit && (!join_asked || rack_permit);
-    wire usb_attached=running && (usb_audio || storage) && attached;
+    // A PCIe grant requires the supervisor to stop SAI first. A simultaneous
+    // SAI start cancels PCIe and must be released before SAI can be restarted.
+`ifdef BETTY_PCIE
+    reg block_sai;
+    always @(posedge clk)
+        if(rst || !attached) block_sai<=0;
+        else if(native_active) block_sai<=1;
+    wire sai_request=attached && !native_active && !block_sai;
+`else
+    wire sai_request=attached;
+`endif
+    wire usb_attached=running && (usb_audio || storage) && sai_request;
     wire [21:0] link_tx;
     wire tx_pending,mix_ready;
     assign link_out=rack_permit ? link_tx : 0;
@@ -184,7 +201,19 @@ module betty_system(
     end
     wire [287:0] recording=!capture_ready ? 288'd0 :
         storage ? {240'd0,dac_word[335:288]} : raw;
-    wire [287:0] returns=storage ? {240'd0,usb[47:0]} : usb[287:0];
+    wire [287:0] sai_return=storage ? {240'd0,usb[47:0]} : usb[287:0];
+`ifdef BETTY_PCIE
+    assign native_allowed=running && !mute && !flex_fault && !attached && !usb_enabled &&
+                          power_status[5] && !power_status[3] && (!join_group || owner);
+    assign native_capture=raw;
+    wire [287:0] returns=native_active ? native_play : sai_return;
+    wire local_return_valid=native_active ? native_valid : usb_valid;
+    wire local_return_on=native_active ? native_allowed : usb_enabled;
+`else
+    wire [287:0] returns=sai_return;
+    wire local_return_valid=usb_valid;
+    wire local_return_on=usb_enabled;
+`endif
 `ifdef BETTY_LIVE
     localparam SAI_CAPTURE=2;
 `else
@@ -209,7 +238,7 @@ module betty_system(
         management,mgmt_last,mgmt_head,lost,rejected,high,bad,drops,overruns,arrival,serve,
         queue_level,late,duplicate);
     system_mixer #(1) mixer(clk,rst,tick,wr,addr,data,tag[31:0],bypass,inputs,raw,returns,
-        aligned,playback,active,local_valid,have_usb && usb_enabled,have_net && serve,
+        aligned,playback,active,local_valid,have_usb && local_return_on,have_net && serve,
 `ifdef BETTY_LIVE
         mixed,mix_ready,mix_status,pre_fader);
 `else
@@ -239,7 +268,7 @@ module betty_system(
                 slack<=rate==0 ? 2603 : rate==1 ? 1301 : 650;
             end else if(slack!=0) slack<=slack-1'b1;
             if(delay[0]) begin
-                have_adc<=adc_valid; have_usb<=usb_valid; have_net<=net_valid;
+                have_adc<=adc_valid; have_usb<=local_return_valid; have_net<=net_valid;
             end
         end
     end

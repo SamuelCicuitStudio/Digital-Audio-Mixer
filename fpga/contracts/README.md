@@ -12,7 +12,7 @@ Open the [board UI folder](../board-ui/README.md) from a local checkout. Keep it
 
 The [system wiring guide](../docs/FPGA-INTERCONNECT.md) follows the analog and digital paths. The [CSV](board-signals.csv) itemises the FPGA bank reservations, including the optional memory example. The signal names are proposals. Dedicated configuration pins and analog circuits are documented separately in the guide.
 
-From `fpga/`, run `python3 audit/wiring.py` to expand bus widths and compare each group with the [board study](../reports/audit/board.json). Optionally pass `--cubemx /path/to/STM32CubeMX/db/mcu/STM32H7S3L8Hx.xml` to check the USB, SAI and SDMMC1 functions in the guide and the 29 additions in [controller-pins.csv](controller-pins.csv) against a local CubeMX installation. The check covers alternate functions and collisions within that subset. Use [the 59-pin CubeMX check](../../firmware/check_pins.py) for the full provisional map. SW1 is local to the supervisor.
+From `fpga/`, run `python3 audit/wiring.py` to expand bus widths and compare each group with the [board study](../reports/audit/board.json). Optionally pass `--cubemx /path/to/STM32CubeMX/db/mcu/STM32H7S3L8Hx.xml` to check the USB, SAI and SDMMC1 functions in the guide and the 30 additions in [controller-pins.csv](controller-pins.csv) against a local CubeMX installation. The check covers alternate functions and collisions within that subset. Use [the 60-pin CubeMX check](../../firmware/stm32/pins/check_pins.py) for the full provisional map. SW1 is local to the supervisor.
 
 ## What v0.1 fixes for comparison
 

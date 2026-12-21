@@ -49,6 +49,14 @@ void MX_GPIO_Init(void)
   __HAL_RCC_GPIOC_CLK_ENABLE();
   __HAL_RCC_GPIOA_CLK_ENABLE();
 
+  /* W14 data idles low. Keep TIM1 disconnected until the pixel is qualified. */
+  HAL_GPIO_WritePin(STATUS_DATA_GPIO_Port, STATUS_DATA_Pin, GPIO_PIN_RESET);
+  GPIO_InitStruct.Pin = STATUS_DATA_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(STATUS_DATA_GPIO_Port, &GPIO_InitStruct);
+
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(GPIOF, ADC0_CS_N_Pin|AFE_L_CS_N_Pin|AFE_R_CS_N_Pin|ADC1_CS_N_Pin
                           |DAC1_CS_N_Pin|DAC0_CS_N_Pin, GPIO_PIN_SET);

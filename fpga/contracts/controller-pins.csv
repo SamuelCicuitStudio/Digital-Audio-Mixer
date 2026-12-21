@@ -28,3 +28,4 @@ WIFI_SETUP_N,GPIO,PG10,R13,SW1 on MAIN to ground with 10K to 3V3
 FAN_PWM_N,TIM4_CH1,PB6,E5,U90 inverter to J110 pin 4
 FAN_TACH,GPIO,PG11,F3,EXTI11 falling from J110 pin 3
 BAY_NTC,ADC2_INP1,PA1,M2,J111 pin 1 and R576 C699
+STATUS_DATA,GPIO,PA8,F12,W14 via 5 V buffer (idle low - TIM1_CH1 reserved)

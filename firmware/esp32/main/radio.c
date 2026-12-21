@@ -2,6 +2,10 @@
 // BETTY ESP32-C5 transport bring-up. Advertise protocol presence only.
 // No radio credentials, remote write permissions or output commands.
 #include "sdkconfig.h"
+#include "../../stm32/Policy/front_status.h"
+
+// Local inspection only. The radio never submits transport decisions.
+static volatile enum betty_lamp supervisor_indication;
 #include "driver/sdio_slave.h"
 #include "esp_err.h"
 #include "esp_idf_version.h"
@@ -39,12 +43,18 @@ void app_main(void)
     // counter before treating this transport as present.
     ESP_ERROR_CHECK(sdio_slave_write_reg(0, 0));
     ESP_ERROR_CHECK(sdio_slave_write_reg(5, 0));
+    ESP_ERROR_CHECK(sdio_slave_write_reg(BTY_SEQUENCE, 0));
+    struct betty_lamp_reader reader = {0};
     for (unsigned i = 1; i < sizeof ident; ++i)
         ESP_ERROR_CHECK(sdio_slave_write_reg(i, ident[i]));
     ESP_ERROR_CHECK(sdio_slave_write_reg(0, ident[0]));
     uint8_t beat = 0;
     for (;;) {
         ESP_ERROR_CHECK(sdio_slave_write_reg(5, ++beat));
+        uint8_t payload[4];
+        for (int i = 0; i < 4; ++i)
+            payload[i] = sdio_slave_read_reg(BTY_SEQUENCE+i);
+        supervisor_indication = betty_lamp_poll(&reader, payload, sdio_slave_read_reg(BTY_SEQUENCE));
         vTaskDelay(pdMS_TO_TICKS(250));
     }
 }

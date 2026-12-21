@@ -1,0 +1,30 @@
+name: betty_control
+description: "BETTY mixer control and portable sessions."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.11.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_inappwebview: 6.1.5
+  file_selector: 1.1.0
+  path_provider: ^2.1.5
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - bundle/console/
+    - bundle/console/css/
+    - bundle/console/js/
+    - bundle/console/assets/brand/
+    - bundle/console/assets/icons/
+    - bundle/console/assets/fonts/inter/
+    - bundle/console/assets/fonts/ibm-plex-mono/

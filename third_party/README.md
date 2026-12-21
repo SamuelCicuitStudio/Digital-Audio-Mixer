@@ -1,5 +1,11 @@
 # External references
 
+## Host interface and board references
+
+[USB, Thunderbolt and PCIe](host_transport/README.md) covers the working references, local document cache and reuse conditions for MAIN and USB. Upstream designs remain outside the build.
+
+The [Windows development cache](windows_development/README.md) holds the WDK, C++ SDK and their checksums. [Windows host tests](../software/windows/README.md) use the shared frame contract.
+
 ## Live sound and DSP
 
 Start with the [live mixer reference guide](live_audio/README.md). It maps the published source extracts to the practical questions for BETTY, records the license boundaries and explains how to restore the wider study set. All references remain outside the production build.

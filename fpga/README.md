@@ -1,6 +1,6 @@
 # BETTY FPGA development
 
-**Current work** · [Live C1 implementation, SPI commands and handoff](docs/LIVE-C1.md) · [Live mixer fit, routing tests and memory bandwidth](docs/LIVE-SOUND.md) · [Reference projects](../third_party/live_audio/README.md) · [Resource calculations](reports/audit/advanced-audio.json)
+**Current work** · [Native host, supervisor and driver contract](../docs/architecture/HOST-TRANSPORT.md) · [Live C1 implementation, SPI commands and handoff](docs/LIVE-C1.md) · [Live mixer fit, routing tests and memory bandwidth](docs/LIVE-SOUND.md) · [Reference projects](../third_party/live_audio/README.md) · [Resource calculations](reports/audit/advanced-audio.json)
 
 An iPad or Android tablet controls the mixer through the local browser interface or planned installed app. The controller translates requests into FPGA commands. The tablet does not carry the real-time audio stream. See the [illustrated tablet workflow](../docs/FEATURES.md#mix-from-a-tablet) and [monitor mix screenshot](../control-ui/assets/previews/tablet-monitor.png).
 
@@ -20,9 +20,9 @@ An iPad or Android tablet controls the mixer through the local browser interface
 
 ## C1 package review
 
-The [local mixer target](projects/vivado/betty_c1_live.v) runs the live processing profile behind the SPI and TDM adapters. Its 125 MHz route uses 312 DSP slices and 213.5 block RAM tiles. All 103,052 nets routed with +0.004 ns setup and +0.029 ns hold slack. The [implementation report](docs/LIVE-C1.md#implementation-result) describes the narrow timing margin and unverified physical interfaces.
+The [local mixer target](projects/vivado/betty_c1_live.v) runs the live processing profile behind the SPI and TDM adapters. The [latest combined route](../docs/architecture/HOST-TRANSPORT.md#what-compiles-today) including PCIe missed setup by 0.130 ns with 11 failing endpoints. The [previous local measurement](docs/LIVE-C1.md#local-mixer-measurement) covers the earlier 95-pin design only.
 
-The [C1 diagnostic top](projects/vivado/betty_c1_pins.v) and [constraint file](constraints/vivado/c1-pins.xdc) use 95 application pads. Six pads are reserved for configuration and 184 remain unused. [The register](contracts/physical-pins.csv) is the package contract. The 187-pad parallel prototype belongs to the earlier development experiment. Never combine its XDC files with the C1 pin review.
+The [C1 diagnostic top](projects/vivado/betty_c1_pins.v) and [constraint file](constraints/vivado/c1-pins.xdc) use 95 application pads. The [integrated build](docs/LIVE-C1.md) adds A13 for reset, bringing application pads to 96. Six are reserved for configuration and 183 remain held. The six [dedicated GTP balls](contracts/gtp.csv) use separate resources. [The register](contracts/physical-pins.csv) is the package contract. The 187-pad parallel prototype belongs to the earlier development experiment. Never combine its XDC files with the C1 pin review.
 
 The diagnostic C1 target is read-only. For the live mixer use the [eight-byte protocol](docs/LIVE-C1.md#supervisor-packets). On the diagnostic target, use a single-byte transaction. Audio outputs stay at zero, the PHYs and HyperRAM stay in reset and bidirectional buffers remain in receive mode. STM32 SPI1 is the host. Use one mode 0 byte per active-low select. Leave at least eight core clocks between transactions and keep SCK at or below one sixteenth of CORE_CLK. A command returns its answer in the following transfer. Send 0xA5 for identity 0xC1 or 0x10–0x17 for the eight bytes of the RTL pads vector, least significant byte first. Unknown, partial and long frames yield zero. Readbacks are neither coherent samples nor permissions.
 

@@ -16,7 +16,12 @@ module tb_live_c1;
         fs=bit_clock==255;
         bit_clock=(bit_clock+1)%256;
     end
-    betty_c1_live dut(.CORE_CLK(clk),.RESET(rst),.HW_MUTE(mute),
+    betty_c1_live dut(
+`ifdef BETTY_PCIE
+        .PCIE_REF_P(1'b0),.PCIE_REF_N(1'b1),.PCIE_PERST_N(!rst),
+        .PCIE_RX_P(1'b0),.PCIE_RX_N(1'b1),
+`endif
+        .CORE_CLK(clk),.RESET(rst),.HW_MUTE(mute),
         .AUDIO_PERMIT(1'b1),.CLOCK_LOCK(1'b1),.SYNC_IN(1'b1),.POWER_GOOD(1'b1),
         .BROWNOUT_N(1'b1),.AFE_FAULT_N(1'b1),.THERM_TRIP_N(1'b1),
         .WATCHDOG_OK(1'b1),.CTRL_READY(1'b1),.HOST_ALIVE(1'b1),
@@ -36,6 +41,75 @@ module tb_live_c1;
         if(dut.wr) write_count<=write_count+1;
         if(dut.tick) ticks<=ticks+1;
     end
+`ifdef BETTY_PCIE
+    // Endpoint model drives only published IP pins. Exercise actual SPI,
+    // PCI command polling, BAR handshakes and the live mixer selection.
+    reg sim_pc=0;
+    always #4.3 sim_pc=!sim_pc;
+    reg [31:0] sim_dword=0;
+    reg [63:0] sim_dma=0;
+    reg sim_wr=0,sim_dma_valid=0,sim_last=0;
+    wire nrst=!rst;
+    initial begin
+        force dut.native.pclk=sim_pc;
+        force dut.native.reset_n=nrst;
+        force dut.native.up=nrst;
+        force dut.native.done=dut.native.request;
+        force dut.native.config_word=sim_dword;
+        force dut.native.awvalid=sim_wr;
+        force dut.native.awaddr=32'h14;
+        force dut.native.wvalid=sim_wr;
+        force dut.native.wstrb=4'hf;
+        force dut.native.wdata=32'hb1010001;
+        force dut.native.bready=1'b1;
+        force dut.native.arvalid=1'b0;
+        force dut.native.hvalid=sim_dma_valid;
+        force dut.native.hkeep=8'hff;
+        force dut.native.hlast=sim_last;
+        force dut.native.hdata=sim_dma;
+        force dut.native.cready=1'b1;
+    end
+    task native_stream;
+        integer frame_no,word_no;
+        begin
+            sim_dword=6;
+            transaction(8'ha2,16'h0f04,32'hb7010001,0,64);
+            if(dut.native_status[1]!==0) fail("cannot steal SAI");
+            transaction(8'ha2,16'h0f00,32'h1,0,64);
+            transaction(8'ha2,16'h0f04,32'hb7010001,0,64);
+            repeat(12) @(negedge sim_pc);
+            if(dut.native.token!==32'hb1010001) fail("native token");
+            sim_wr=1;@(negedge sim_pc);sim_wr=0;
+            repeat(10) @(negedge sim_pc);
+            for(frame_no=0;frame_no<64;frame_no=frame_no+1)
+                for(word_no=0;word_no<8;word_no=word_no+1) begin
+                    if(!dut.native.hready) fail("native DMA blocked");
+                    sim_dma_valid=1;
+                    sim_dma=word_no==0 ? {frame_no,32'hb1010001} :
+                            word_no==7 ? 0 : 64'h12345600abcdef00;
+                    sim_last=word_no==7 && (frame_no==31 || frame_no==63);
+                    @(negedge sim_pc);
+                end
+            sim_dma_valid=0;sim_last=0;
+            transaction(8'ha2,16'h0f04,32'hb7030001,0,64);
+            repeat(3900) @(negedge clk);
+            if(dut.native_active!==1 || dut.usb_enabled!==0 ||
+               dut.engine.returns[47:0]!==48'h123456abcdef || !dut.engine.have_usb)
+                fail("native mixer return");
+            transaction(8'h51,16'h0f04,0,0,64);
+            transaction(8'h51,16'h0f04,0,0,64);
+            if(answer[39:24]!==1 || answer[14]!==1) fail("SPI native acknowledgement");
+            sim_dword=2;
+            repeat(200) @(negedge clk);
+            if(dut.native_active!==0 || dut.usb_enabled!==0 || dut.mute)
+                fail("bus master revoke");
+            transaction(8'ha2,16'h0f00,32'h3,0,64);
+            repeat(3600) @(negedge clk);
+            if(dut.usb_enabled!==1 || dut.native_active!==0) fail("SAI re-arm");
+            $display("PASS native top SPI, prefill, DMA to mixer, PCI command revoke, SAI re-arm");
+        end
+    endtask
+`endif
     function [7:0] crc;
         input [55:0] bits;
         integer k;
@@ -76,6 +150,18 @@ module tb_live_c1;
         if(write_count || !dut.error) fail("bad crc");
         transaction(8'ha2,16'h0c00,32'hb7d00025,0,56);
         if(write_count || !dut.error) fail("truncated");
+`ifdef BETTY_PD_LIMITS
+        transaction(8'ha2,16'h0c00,32'hb900a005,0,64);
+        if(dut.engine.power_status!==32'hb7d00025) fail("limited audio");
+        transaction(8'h51,16'h0f03,0,0,64);
+        transaction(8'h51,16'h0f03,0,0,64);
+        if(answer[39:8]!==32'hb900a005) fail("limited mask readback");
+        transaction(8'ha2,16'h0b10,32'h00000010,0,64);
+        if(dut.engine.power_status!==0 || dut.limited_status!==0) fail("unauthorized AUX");
+        transaction(8'ha2,16'h0c00,32'hb801a005,0,64);
+        if(dut.engine.power_status!==0) fail("fifth powered position");
+        $display("PASS PD limited SPI admission and revocation");
+`endif
         transaction(8'ha2,16'h0c00,32'hb7d00025,0,64);
         if(dut.engine.power_status!==32'hb7d00025 || dut.error) fail("standalone PD");
         transaction(8'h51,16'h0c00,0,0,64);
@@ -90,6 +176,9 @@ module tb_live_c1;
         if(!dut.go || !dut.mute || dut.engine.inputs!==255 || !dut.locked) fail("startup");
         mute=0; repeat(3200) @(negedge clk);
         if(ticks<2 || dut.mute || !dut.usb_enabled) fail("start");
+`ifdef BETTY_PCIE
+        native_stream;
+`endif
         // Probe the register decoder through the serial interface. A
         // 32-bit good read must survive the packet response pipeline.
         transaction(8'ha2,16'h0e00,32'd11,0,64);

@@ -136,6 +136,28 @@ function routeDialog(i, to) {
 function systemTabs() {
   return choices("settingsTab", ["Session", "Details", "Wi-Fi", "Update"].map(t => [t, t]), ui.settingsTab || "Session");
 }
+// Session-only demonstration. A control client cannot grant input power.
+let pdPreview = "ac";
+function poweredFlex() {
+  return state.units.flatMap(u => u.channels).filter(c => c.phantom || phoneMix(c)).length;
+}
+function pdVeto(c) {
+  return pdPreview === "limited" && !c.phantom && !phoneMix(c) && poweredFlex() >= 4;
+}
+function showPowerPreview(mode) {
+  if (state.count !== 1 || boundGroup() || !["ac", "full", "limited"].includes(mode)) return;
+  if (mode === "limited" && poweredFlex() > 4)
+    return notify("Remove powered FLEX requests first. No patch was changed.");
+  modal("Preview " + (mode === "limited" ? "45 W limited" : mode === "full" ? "60 W full" : "AC") + "?",
+    "<p>Mute this session and keep the patch. " + (mode === "limited"
+      ? "Share four positions between phantom and powered AUX. Balanced line outputs stay available."
+      : "Up to twelve positions can request phantom or powered AUX.") +
+    " Power hardware remains inhibited.</p>", "Confirm muted preview", () => {
+      if (state.count !== 1 || boundGroup() || (mode === "limited" && poweredFlex() > 4))
+        return "The patch changed. Review it first.";
+      commitBoundary(() => { pdPreview = mode; state.mute = true; });
+    });
+}
 function systemPage() {
   if (["Wi-Fi", "Update"].includes(ui.settingsTab)) return radioPreview.page();
   const count = state.count;
@@ -166,10 +188,22 @@ function systemPage() {
  <div class="panel"><h2>Computer audio</h2><div class="row between">NETWORK <button data-op="network" ${pressed(state.network)} ${profile && !profile.network ? "disabled" : ""}>${state.network ? "On" : "Off"}</button></div><p>${state.network ? count * 12 + " capture + playback slots via " + unitName(state.pc) : "No network session"}</p>
  <div class="row between">USB audio <button data-op="usb" ${pressed(state.usb)} ${(!state.network && count > 1) || (profile && !profile.usb) ? "disabled" : ""}>${state.usb ? "On" : "Off"}</button></div>
  <p>${state.usb ? "12 local slots on " + unitName(state.pc) : "No USB session"}. USB stays local to the serving mixer. PHONES always follows Main L/R.</p></div></div>
+ <div id="native-preview" class="panel details"><h2>Thunderbolt · design preview</h2>
+ <p><b>Native audio unavailable</b> · No live router or driver telemetry. USB 2.0 management stays separate from audio selection.</p>
+ <p>12 local inputs and 12 outputs · 48 or 96 kHz. ${count > 1
+  ? "Power each unit from AC. Use NETWORK for the full rack."
+  : pdPreview === "limited"
+    ? "Limited power blocks native audio. Keep USB audio or NETWORK."
+    : "AC or a qualified USB supply is required. A mixer-only contract cannot authorise native audio."}</p>
+ <p>Required before switching · Qualified power · Authorised tunnel · PCIe link · Driver ready · Operator approval.</p>
+ <p data-status-preview><b>Front STATUS</b> · ${pdPreview === "limited" && count === 1 ? "Amber pulse · Limited power" : state.usb ? "Blue · USB audio" : state.network ? "Green · NETWORK" : "White · Local mixer"}. Cyan requires an acknowledged native stream.</p></div>
  <div id="power-preview" class="panel details"><h2>Power · design preview</h2>
  <p data-power-mode="${count > 1 ? "rack" : "single"}"><b>${count > 1 ? count + " linked mixers" : "One mixer"}</b> · ${count > 1
    ? "Each mixer needs AC. USB cannot power a chain. The rated chain length is still under review."
-   : "Standalone USB needs a qualified PC or PD charger. 20 V / 3 A is a sizing example. A charger leaves Wi-Fi and NETWORK available."}</p>
+   : "20 V / 3 A supports the full local plan. 15 V / 3 A requires explicit limited mode. Other contracts hold the mixer off. A charger leaves Wi-Fi and NETWORK available. Native Thunderbolt requires a separate power check."}</p>
+ ${count === 1 && !boundGroup() ? `<p data-preview-tier="${pdPreview}"><b>${poweredFlex()} / ${pdPreview === "limited" ? 4 : 12} powered FLEX</b> · Phantom and mono headphone outputs share this limit. Fixed PHONES is separate.</p>
+ <div class="row">${[["ac","AC"],["full","60 W full"],["limited","45 W limited"]].map(([mode,label]) =>
+   `<button data-op="powerTier" data-val="${mode}" ${pressed(pdPreview === mode)}>${label}</button>`).join("")}</div>` : ""}
  <p><b>One IEC cord per mixer.</b> The rear rocker controls local AC. LINK carries audio and timing only. A linked mixer requires its own AC supply. Keep this prototype unpowered.</p>
  <p><b>Cooling · no telemetry.</b> Fan speed and supply air temperature are unavailable in this preview. Power grants stay blocked until the hardware is qualified.</p>
  <p>The USB switch previews audio only. Charging up to 5 V / 3 A requires AC and spare capacity. USB power modes are disabled on C1. Keep the prototype unpowered.</p></div>

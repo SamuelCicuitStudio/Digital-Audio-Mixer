@@ -172,6 +172,8 @@ void Error_Handler(void);
 #define LOAD_OE_N_GPIO_Port GPIOG
 #define WIFI_SETUP_N_Pin GPIO_PIN_10
 #define WIFI_SETUP_N_GPIO_Port GPIOG
+#define STATUS_DATA_Pin GPIO_PIN_8
+#define STATUS_DATA_GPIO_Port GPIOA
 
 /* USER CODE BEGIN Private defines */
 

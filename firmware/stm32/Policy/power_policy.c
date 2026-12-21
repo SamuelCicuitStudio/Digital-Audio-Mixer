@@ -27,15 +27,34 @@ bool betty_dc_matches(const struct dc_monitor *d, uint32_t now, bool ac_good)
     return now-d->sampled_ms<=250u && d->state==(ac_good ? DC_PRESENT : DC_ABSENT);
 }
 
+bool betty_fixed_contract(uint32_t pdo, uint32_t rdo, unsigned position, unsigned mv)
+{
+    // USB PD fixed SPR supply in 50 mV and 10 mA units. A larger source
+    // rating is fine. Both requested currents must be exactly 3 A.
+    return (mv==15000 || mv==20000) && position>=1 && position<=7 &&
+        (pdo>>30)==0 && ((pdo>>10)&1023u)*50u==mv && (pdo&1023u)>=300 &&
+        (rdo>>28)==position && !(rdo&((1u<<27)|(1u<<26))) &&
+        ((rdo>>10)&1023u)==300 && (rdo&1023u)==300;
+}
+
 static struct plan hold(enum outcome reason)
 {
     return (struct plan){.mode=reason};
 }
 
+bool betty_grant_matches(const struct plan *plan, uint32_t core, uint32_t limited)
+{
+    if (!plan || !plan->fpga) return false;
+    if (!plan->limited) return !limited && core==plan->fpga;
+    uint32_t service=(plan->fpga & BETTY_LIMITED_AUDIO) ? UAC_DEVICE : 0u;
+    return plan->permit_in && !plan->permit_out && limited==plan->fpga &&
+           core==(BETTY_POLICY_KEY | MIX | IMPORT | service);
+}
+
 // Call on every edge and periodically with a fresh, coherent snapshot.
 // A plan requests a role. Read it back before enabling the associated data class.
 // Board protection must operate even when this task or its bus is stalled.
-struct plan betty_step(struct supervisor *s, const struct limits *l,
+static struct plan decide(struct supervisor *s, const struct limits *l,
                        const struct snapshot *x)
 {
     if (!x->fresh || x->fault || x->partner > AUDIO_BOX ||
@@ -57,23 +76,34 @@ struct plan betty_step(struct supervisor *s, const struct limits *l,
     }
     if (x->rack && !x->ac_good) return hold(NEED_AC);
     if (!l->mixer_mw || !l->reserve_mw) return hold(NO_BUDGET);
-    // The advertised single-mixer capability covers all patches. Switching
-    // to a demanding scene must never silently shed microphones or AUX.
+    const bool limited=!x->ac_good && x->mv==15000;
+    const uint32_t *loads=limited ? l->limited_mw : l->patch_mw;
+    // mixer_mw is the measured common floor. Never extrapolate one
+    // qualification table from the other or silently shed a load.
     uint32_t peak=l->mixer_mw;
-    for (unsigned i=0; i<sizeof l->patch_mw/sizeof l->patch_mw[0]; ++i) {
-        if (!l->patch_mw[i]) return hold(NO_BUDGET);
-        if (peak<l->patch_mw[i]) peak=l->patch_mw[i];
+    for (unsigned i=0; i<(limited ? 5u : 13u); ++i) {
+        if (!loads[i]) return hold(NO_BUDGET);
+        if (peak<loads[i]) peak=loads[i];
     }
     uint64_t demand=(uint64_t)peak+l->reserve_mw;
     struct plan p=hold(LOCAL);
     uint32_t flags=MIX;
+    unsigned mask=x->p48 | x->aux, count=0;
+    if (mask>4095 || (x->p48 & x->aux)) return hold(HOLD);
+    for (;mask;mask&=mask-1) ++count;
     if (!x->ac_good) {
         if (x->partner!=COMPUTER && x->partner!=CHARGER) return hold(NEED_AC);
         p.want_power=SINK;
         p.mode=NEGOTIATE;
-        if (!l->input_ok || !x->contract || x->power!=SINK || x->mv!=20000 ||
-            x->ma!=3000 || x->ma>l->sink_ma ||
-            demand>54000u /* 20 V, 3 A, at most 90% after conversion */) return p;
+        if (!l->input_ok || !x->contract || !x->fixed_verified || x->power!=SINK ||
+            (!limited && x->mv!=20000) || x->ma!=3000 || x->ma>l->sink_ma ||
+            demand>l->sink_bus_mw || demand>(limited ? 40500u : 54000u)) return p;
+        if (s->active_mv && s->active_mv!=x->mv) return hold(HOLD);
+        if (limited) {
+            if (!l->limited_ok || count>4) return hold(HOLD);
+            if (!s->limited_armed && (!x->confirm_limited || s->confirm_down)) return p;
+            p.limited=true;
+        }
         p.permit_in=true;
         if (!x->sink_path || !x->rails_good) return p;
         flags|=IMPORT;
@@ -127,6 +157,20 @@ struct plan betty_step(struct supervisor *s, const struct limits *l,
             } else p.mode=NEGOTIATE;
         } else if (x->source_path) return hold(TRIP);
     } else if (x->source_path) return hold(TRIP);
-    p.fpga=BETTY_POLICY_KEY|flags;
+    p.fpga=p.limited ? BETTY_LIMITED_KEY | ((flags&UAC_DEVICE) ? BETTY_LIMITED_AUDIO : 0u)
+                      | ((uint32_t)x->aux<<12) | x->p48 : BETTY_POLICY_KEY|flags;
+    return p;
+}
+
+struct plan betty_step(struct supervisor *s, const struct limits *l, const struct snapshot *x)
+{
+    struct plan p=decide(s,l,x);
+    // Losing an established sink or rail invalidates consent even while
+    // a button is held. Initial rail rise may take multiple samples.
+    if (s->active_mv && !x->ac_good && (!x->sink_path || !x->rails_good))
+        p=hold(HOLD);
+    s->active_mv=(p.permit_in && p.fpga) ? x->mv : 0;
+    s->limited_armed=p.permit_in && p.limited;
+    s->confirm_down=x->confirm_limited;
     return p;
 }

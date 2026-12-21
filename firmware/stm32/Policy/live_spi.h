@@ -2,6 +2,7 @@
 #ifndef BETTY_LIVE_SPI_H
 #define BETTY_LIVE_SPI_H
 #include <stdbool.h>
+#include "front_status.h"
 #include <stdint.h>
 
 #define BETTY_LIVE_BYTES 8u
@@ -23,4 +24,36 @@ bool betty_live_cue(enum betty_listen mode, uint8_t source, uint16_t q15,
                     uint32_t *word);
 bool betty_live_suggestion(uint32_t rate, uint8_t bus, uint32_t status,
                            uint32_t *hz);
+#define BETTY_LIVE_NATIVE 0x0f04u
+enum betty_transport_phase {
+    BETTY_IDLE, BETTY_OFFER, BETTY_PREFILL, BETTY_COMMIT, BETTY_PCIE
+};
+
+struct betty_transport {
+    uint32_t attachment, started_ms, previous_ms;
+    uint16_t session;
+    enum betty_transport_phase phase;
+};
+
+/* Values sampled by the supervisor. Never populate these from UI claims.
+   power_ok requires a separate qualified router budget and full computer
+   power lease. A C1 PD grant by itself cannot supply that evidence. */
+struct betty_transport_sample {
+    uint32_t attachment, now_ms, observed_ms, fpga;
+    bool tunnel, power_ok, sai_stopped, operator_request, crc_valid;
+    /* All limits include mixer, native path, STATUS, losses and reserve.
+       Use measured, released totals only. Zero means unqualified. */
+    uint32_t required_mw, available_mw;
+    uint16_t contract_mv, contract_ma, cable_ma, path_ma;
+    bool ac, computer_full, cable_data_ok, exporting, linked, contract_valid;
+};
+
+/* The return value is the complete supervisor write at BETTY_LIVE_NATIVE.
+   Start once with a new session number, then pass 0 for new_session.
+   Service at 1 ms. A return value of zero revokes, never resumes SAI. */
+uint32_t betty_transport_step(struct betty_transport *ctx,
+    const struct betty_transport_sample *sample, uint16_t new_session);
+/* Feed only current supervisor reports. No grant can be obtained here. */
+enum betty_lamp betty_front_status(const struct betty_transport *ctx,
+    const struct betty_indications *in);
 #endif

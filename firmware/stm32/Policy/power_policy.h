@@ -15,6 +15,12 @@ enum {
 };
 #define BETTY_POLICY_ADDR 0x0c00u
 #define BETTY_POLICY_KEY 0xb7d00000u
+#define BETTY_LIMITED_KEY 0xb8000000u
+#define BETTY_LIMITED_AUDIO 0x01000000u
+#define BETTY_LIMITED_ACK 0x0f03u
+// Supply the active fixed PDO and corresponding fixed-current RDO from
+// the same fresh attachment, never advertised capabilities or UI values.
+bool betty_fixed_contract(uint32_t pdo, uint32_t rdo, unsigned position, unsigned mv);
 
 // Values come from the PD controller and board monitors, never the UI.
 // The capabilities are signed-off board limits. Leave zero until qualified.
@@ -26,6 +32,10 @@ struct limits {
     // Each entry covers the worst valid patch, including eligible P48,
     // loaded AUX, fixed outputs, cooling, startup and conversion losses.
     uint32_t patch_mw[13];
+    // Separate worst bus loads for 0..4 powered sockets (every allowed split).
+    uint32_t limited_mw[5];
+    bool limited_ok;
+    uint32_t sink_bus_mw; // validated lower bound after losses and protection
 };
 struct snapshot {
     enum partner partner;
@@ -34,6 +44,9 @@ struct snapshot {
     bool fresh, fault, ac_good, rails_good, rack, rack_owner, charge_only;
     bool contract, sink_path, source_path, enumerated, high_speed;
     uint16_t mv, ma;
+    bool fixed_verified; // includes matching current PDO/RDO and successful PS_RDY
+    bool confirm_limited; // momentary operator action for this attachment, never saved
+    uint16_t p48, aux;    // physically requested powered positions, low 12 bits
 };
 struct plan {
     enum outcome mode;
@@ -41,7 +54,7 @@ struct plan {
     enum power_role want_power;
     uint16_t offer_ma;
     uint32_t fpga;
-    bool permit_in, permit_out;
+    bool permit_in, permit_out, limited;
 };
 // U82.17 is upstream of D13. A logic observation of AC-derived 24 V
 // can veto a role. It cannot qualify the supply, or prove safe isolation.
@@ -54,8 +67,12 @@ struct dc_monitor {
 void betty_dc_sample(struct dc_monitor *d, uint32_t now, bool read_ok,
                      uint8_t direction, uint8_t polarity, uint8_t input);
 bool betty_dc_matches(const struct dc_monitor *d, uint32_t now, bool ac_good);
+// A matching readback is necessary before other, independent safety checks.
+bool betty_grant_matches(const struct plan *plan, uint32_t core, uint32_t limited);
 struct supervisor {
     bool had_ac, require_detach, fault_latched;
+    bool limited_armed, confirm_down;
+    uint16_t active_mv;
 };
 struct plan betty_step(struct supervisor *state, const struct limits *limits,
                        const struct snapshot *in);

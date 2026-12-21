@@ -1,4 +1,10 @@
-# Betty gateway trial
+# Shared console packaging and gateway trial
+
+Run [the packer](console_bundle.py) as shown in the [build plan](../../docs/architecture/BETTY-CONTROL.md#build-once-from-control-ui). Keep one editable runtime under `control-ui/`. The offline check compares each installed file with its decoded firmware bytes and digest. It rejects a stale manifest, changed resource blob, modified asset or extra file. Use a fresh output directory per build.
+
+Run `python -B control-ui/tools/controller_budget.py` with the [browser test dependencies](../requirements-dev.txt) to measure the default and varied [saved sessions](../../docs/architecture/SESSIONS.md), asset sizes and serial clock budgets. Measurements use simulated mixers. The test gateway below stores snapshots on the computer running the trial.
+
+## Gateway trial
 
 This is a browser-to-controller experiment. It leaves [computer audio](../../fpga/docs/FPGA-INTERFACES.md#computer-audio-contract), local USB ownership, LINK framing and the choice of controller hardware unchanged. No FPGA parses WebSockets. Opening a local HTML file, viewing a profile or recalling a scene cannot start transmission.
 
@@ -27,7 +33,7 @@ The optional group names the settings master and an ordered list of one to six d
 
 ## Phone and tablet bridge
 
-The Android tablet and phone, iPad, iPhone, Windows and macOS clients bundle the interface, fonts, artwork and protocol adapter. They open without a browser or asset server. A native shell can inject `window.BettyApp` before loading [index.html](../index.html). The UI opens Boards and requests discovery at startup. The app owns local network permission, device discovery, controller selection, authentication and connection loss. The shell implements `request(method, body)`, returning a promise for the same decoded JSON as the gateway. The UI waits up to five seconds per request.
+The Android tablet and phone, iPad, iPhone, Windows and macOS clients bundle the interface, fonts, artwork and protocol adapter. They open without a browser or asset server. The [planned Flutter shell](../../docs/architecture/BETTY-CONTROL.md) can inject `window.BettyApp` into the trusted local console before loading [index.html](../index.html). The UI opens Boards and requests discovery at startup. The app owns local network permission, device discovery, controller selection, authentication and connection loss. The shell implements `request(method, body)`, returning a promise for the same decoded JSON as the gateway. The UI waits up to five seconds per request.
 
 | Method | Body | Equivalent gateway request |
 | --- | --- | --- |

@@ -62,6 +62,11 @@ module strip_bank #(parameter MONO=0) (
     always @(posedge clk) begin
         // A rejected write invalidates the whole upload. Only a complete,
         // in-order upload can publish, and pending freezes its shadow.
+        // This shift register is scratch only. A rejected upload clears
+        // expected and requires a fresh address zero before any publish.
+        // Keep the pole test off the reset/enable tree of all 128 bits.
+        if (wr && !pending && !commit && addr<BASE)
+            group <= {data,group[127:32]};
         if (wr && !pending && addr>=BASE && addr<TABLE)
             staged <= {data,staged[415:32]};
         if (rst) begin
@@ -93,11 +98,9 @@ module strip_bank #(parameter MONO=0) (
                 end else begin
                     expected <= addr + 1'b1;
                     if (addr==0) begin
-                        group <= {data,96'b0};
                         section <= 0;
                         word_id <= 1;
                     end else if (addr<BASE) begin
-                        group <= {data,group[127:32]};
                         if (word_id==4) begin
                             word_id <= 0;
                             section <= section + 1'b1;

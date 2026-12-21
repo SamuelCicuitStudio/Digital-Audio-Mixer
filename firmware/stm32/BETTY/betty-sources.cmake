@@ -25,7 +25,7 @@ else()
     target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE "${policy}")
     target_sources(${CMAKE_PROJECT_NAME} PRIVATE "${policy}/power_policy.c"
         "${policy}/cooling.c" "${policy}/update.c" "${policy}/wav.c" "${policy}/control.c"
-        "${policy}/live_spi.c")
+        "${policy}/live_spi.c" "${policy}/usb_audio.c")
     # Fail linking if regeneration restores a live option-byte programming call.
     target_link_options(${CMAKE_PROJECT_NAME} PRIVATE "-Wl,--wrap=HAL_FLASHEx_OBProgram")
 endif()

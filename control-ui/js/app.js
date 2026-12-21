@@ -59,6 +59,7 @@ function footer() {
  ${tool("pause", ui.paused ? "Resume meters" : "Pause meters", ui.paused ? "play" : "pause", "", 14)}`;
 }
 function render() {
+  if (state.count !== 1 || boundGroup()) pdPreview = "ac";
   drag = null;
   faderDrags.clear();
   prepareLinks();
@@ -392,15 +393,18 @@ function act(b) {
     case "phantom": {
       const input = t ?? c;
       if (!allowPhantom(input)) return;
+      if (pdVeto(input)) return notify("45 W limit reached. Release one powered FLEX first.");
       modal(
         (input.phantom ? "Disable" : "Enable") + " 48 V?",
         `<p>${unitName(input.box)} · FLEX ${num(input.i)} · ${esc(input.name)} · Mic XLR</p><p>Simulated P48 request only. This mutes the input. The hardware has no verified discharge feedback. Keep physical phantom off. Unmute separately.</p>`,
         input.phantom ? "Mute and disable" : "Mute and enable",
-        () =>
+        () => {
+          if (pdVeto(input)) return "45 W limit reached. Release one powered FLEX first.";
           commitBoundary(() => {
             input.mute = true;
             input.phantom = !input.phantom;
-          }),
+          });
+        },
       );
       break;
     }
@@ -476,12 +480,32 @@ function act(b) {
     case "save":
       saveScene();
       break;
+    case "importScene":
+      importSession();
+      break;
+    case "exportCurrent":
+    case "exportScene":
+    case "exportMaster":
+      exportSession(op, val);
+      break;
     case "recall":
+      if (pdPreview !== "ac" && (val === "default" ? demo() : library[val]).count > 1)
+        return notify("LINK requires AC. Select AC before recalling a rack.");
       modal(
         "Recall scene?",
         "<p>Replace this session and start muted with 48 V off on every input.</p>",
         "Recall muted",
-        () => restoreScene(val === "default" ? demo() : library[val]),
+        () => {
+          const chosen = val === "default" ? demo() : library[val];
+          if (!chosen) return "Choose an existing session.";
+          if (chosen.roster) {
+            try {
+              restoreScene(readScene(chosen, fleet.group));
+            } catch {
+              return "Scan the original mixer group and verify the patch and sample rate.";
+            }
+          } else restoreScene(chosen);
+        },
       );
       break;
     case "deleteScene":
@@ -493,6 +517,9 @@ function act(b) {
       break;
     case "rate":
       if (i !== state.rate) reconfigure(() => (state.rate = i));
+      break;
+    case "powerTier":
+      showPowerPreview(val);
       break;
     case "usb":
     case "network":
@@ -593,6 +620,10 @@ document.addEventListener("change", (e) => {
       );
       break;
     case "units":
+      if (i > 1 && pdPreview !== "ac") {
+        render();
+        return notify("Select AC before adding linked units.");
+      }
       reconfigure(() => (state.count = i));
       break;
     case "pc":

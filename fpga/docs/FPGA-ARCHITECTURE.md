@@ -57,6 +57,10 @@ flowchart TB
     F <--> G
 ```
 
+### Native transport design target
+
+Add an endpoint and bounded DMA FIFOs in a new PCIe clock domain. Synchronise control and preserve the audio sample clock. A local selector switches both directions between SAI and PCIe on an acknowledged frame boundary. Keep Ethernet banks independent. STM32 checks tunnel, endpoint, driver and power before granting a session. FPGA independently revokes invalid transfers and never waits for host traffic in the sample loop. See [bank 216, DMA and driver plan](../../docs/architecture/HOST-TRANSPORT.md#fpga-and-clock-work). The live build includes XDMA and the stream selector. The generated endpoint passed standalone synthesis. Real tunnel negotiation and host drivers remain open.
+
 ## Applying a control change
 
 **FPGA partition** · The proposed controller handles network management and Wi-Fi. Meter and fault reports travel back independently.
@@ -88,7 +92,7 @@ flowchart TB
 | F08 | Diagnostics and control | Count deadline misses, clips, invalid samples, CRC faults, FIFO extremes, link transitions and last applied generation. Timestamp coherent meter snapshots. Retain audio during management reset. |
 | F09 | [Memory](MEMORY-ARCHITECTURE.md) | Keep critical state on chip. A stalled effects memory must never delay a fast route. Test each fault policy and report high-water marks. |
 
-The controller owns browser sessions, authentication, Wi-Fi, ordinary network configuration, device inventory, presets, scenes, profiles, update management and FPGA image/parameter management. Loading a new image is a muted maintenance operation. A validated state must be able to run independently after startup. USB protocol and the PHY stay outside the FPGA. A supervisory MCU may also manage analog gain, switches, phantom power, rail and thermal faults. Whether it can safely share USB service is open. Status belongs in the app. The baseline has no panel display or LED bank.
+The controller owns browser sessions, authentication, Wi-Fi, ordinary network configuration, device inventory, presets, scenes, profiles, update management and FPGA image/parameter management. Loading a new image is a muted maintenance operation. A validated state must be able to run independently after startup. USB protocol and the PHY stay outside the FPGA. A supervisory MCU may also manage analog gain, switches, phantom power, rail and thermal faults. Whether it can safely share USB service is open. The app shows detailed status. STM32 drives the proposed single front RGB indicator.
 
 ## Proposed execution contract
 

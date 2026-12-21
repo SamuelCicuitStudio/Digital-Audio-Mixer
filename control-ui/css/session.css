@@ -16,9 +16,16 @@
   color: #9edbcf;
 }
 .scene-source {
+  flex-wrap: wrap;
   color: #aed7cd;
   font: 12px var(--mono);
   margin: 8px 0;
+}
+.scene-card {
+  flex-wrap: wrap;
+}
+.scene-card > .name {
+  flex-basis: 145px;
 }
 .scene-source button {
   min-height: 30px;

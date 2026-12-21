@@ -5,23 +5,42 @@ Run from the checkout with the existing browser-test dependencies. This does
 not measure MCU memory utilization, USB performance or electrical timing.
 """
 
+import gzip
 import json
+import random
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+from console_bundle import package
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def snapshot_sizes(body):
+    """Compare full mock requests. These fixtures are not a production format."""
+    raw = body.encode("utf8")
+    packed = gzip.compress(raw, compresslevel=6, mtime=0)
+    if gzip.decompress(packed) != raw:
+        raise ValueError("Scene round trip failed")
+    return {"utf8_bytes": len(raw), "gzip_bytes": len(packed)}
+
+
+def varied_sends(body):
+    """Exercise a less repetitive matrix, changing only input to AUX sends."""
+    obj = json.loads(body)
+    rng = random.Random(12)
+    for unit in obj["scene"]["units"]:
+        for channel in unit["channels"]:
+            if channel["role"] == "input":
+                for index, send in enumerate(channel["sends"]):
+                    if index % 12 >= 8:
+                        send["level"] = rng.randint(-790, 100) / 10
+                        send["pre"] = bool(rng.getrandbits(1))
+    return json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
+
+
 def measure():
-    # Count packaged assets, including font licences and the PCM worklet.
-    files = [ROOT / "index.html"]
-    for folder in ("js", "css", "assets"):
-        files += [
-            p
-            for p in (ROOT / folder).rglob("*")
-            if p.is_file() and "previews" not in p.parts
-        ]
+    files, manifest, resources = package()
     scenes = {}
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
@@ -41,12 +60,15 @@ def measure():
                   state.notes='Example';
                   const body={version:1,group,scene:sceneCopy(state)};
                   return {inputs:ins().length, outputs:outs().length,
-                     utf8_bytes:new TextEncoder().encode(JSON.stringify(body)).length};
+                     body:JSON.stringify(body)};
                 }""",
                     n,
                 )
                 if (scenes[n]["inputs"], scenes[n]["outputs"]) != (8 * n, 4 * n):
                     raise ValueError("Review the default 8/4 profile")
+                body = scenes[n].pop("body")
+                scenes[n].update(snapshot_sizes(body))
+                scenes[n]["varied_sends"] = snapshot_sizes(varied_sends(body))
         finally:
             browser.close()
     board = json.loads(
@@ -69,7 +91,9 @@ def measure():
         }
     return {
         "offline_files": len(files),
-        "offline_bytes": sum(p.stat().st_size for p in files),
+        "offline_bytes": sum(row["size"] for row in files),
+        "resource_bytes": len(resources),
+        "manifest_bytes": len(manifest),
         "example_scenes": scenes,
         "stm32h7s3_slave_clock_screen": rates,
     }

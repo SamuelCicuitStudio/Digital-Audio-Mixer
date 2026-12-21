@@ -1,5 +1,17 @@
 # BETTY control console
 
+**Edit the mixer here once.** The [delivery plan](../docs/architecture/BETTY-CONTROL.md) uses this runtime tree for BETTY’s hosted page and one Flutter app across Windows, Android and Apple devices. Dart will handle the platform bridge. Keep shared controls in HTML, CSS and JavaScript and verify them in the browser and packaged web views.
+
+## Audio transport and the front lamp
+
+Open **System → Details** to see the power, native audio and STATUS previews. Selecting limited power turns the text indication amber. The console has no live telemetry. It keeps native audio unavailable and cannot send a grant or drive the lamp.
+
+### Requirements for hardware integration
+
+The [native audio design](../docs/architecture/HOST-TRANSPORT.md) calls for separate fields for available power, negotiated tunnel, PCIe link, driver readiness, active local audio and NETWORK. Show the blocking reason in words. Request handover from the supervisor, show pending until acknowledged and offer explicit recovery on loss. Keep tablet access independent of the audio driver.
+
+Add a timed **Identify** action and brightness control for the [front STATUS lamp](../docs/architecture/HOST-TRANSPORT.md#front-status-lamp). Preserve warnings above identification and present the same state in text. These controls are pending. The preview does not drive hardware.
+
 ## Mix from a tablet
 
 Take an **iPad or Android tablet** into the room. Join BETTY’s protected hotspot, even at a venue with no router or Internet. Open the local console in a browser, or launch the installed BETTY app and tap **Find BETTY**. Choose the mixer by name and unit ID, connect and sign in. On a shared network the same app can find the stage rack and monitor desk separately.
@@ -89,6 +101,10 @@ The DAW badge on an AUX shows a configured return. It brightens when a send is e
 In an app that supplies the [discovery bridge](tools/README.md#phone-and-tablet-bridge), the console opens Find BETTY. Select a discovered unit, verify its ID and connect to see the authenticated roster. Scan again after changing the chain. The native app and real controller discovery service are still to be built.
 
 Select a receiver with compatible playback and choose **Use in Player**. Check the output name, load a file and tap **Stream**. Confirm the receiver before transmission. The browser sends only stereo samples from that file. Local monitoring is off while streaming. Changing the destination stops the current transport. A connection error never reroutes to local speakers.
+
+## Session storage and backup
+
+The [storage plan](../docs/architecture/SESSIONS.md) adds **Save on BETTY**, **Save on this device**, **Export file** and **Import file** to Scenes in both browser and installed clients. A portable backup can move from a phone browser to a computer. Import opens a review. Choose **Export current** or **Export** beside a saved copy. Select **Import file**, check the summary and choose **Save a copy**. Import leaves the active mix unchanged. Browser downloads and the shared file bridge use version 1 JSON with a 512 KiB limit. Master saves still use the test gateway.
 
 ## Save a linked show
 

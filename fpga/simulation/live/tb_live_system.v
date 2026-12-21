@@ -145,8 +145,10 @@ module tb_live_system;
                     if(dut.mixer.error || dut.mixer.misses!=0) fail;
                 end
                 if(n>0 && (dut.outputs!==expected[n-1] || dut.live_ready!==1)) fail;
+                // One core edge after fabric completion for the registered
+                // quantizer. The following tick still publishes the same samples.
                 if(dut.mixed!==expected[n] || !complete || completed==0 ||
-                   completed!=(n>=2 && n<17 ? 616 : 432)) fail;
+                   completed!=(n>=2 && n<17 ? 617 : 433)) fail;
                 if(tx_count!=(n+1)*438 || dut.bad || dut.rejected || dut.overruns || dut.lost!=1) fail;
                 frames=frames+1;
             end

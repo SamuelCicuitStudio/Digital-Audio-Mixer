@@ -17,7 +17,9 @@ module live_spi(
     reg [6:0] count;
     reg [7:0] crc,reply_crc;
     reg [63:0] rx,tx;
-    reg [3:0] wait_read;
+    // The registered PD command and downstream read mux settle before
+    // response capture. The minimum select-high interval stays 16 clocks.
+    reg [4:0] wait_read;
     reg [55:0] response;
     wire rise=sample[1] && !last_sck;
     wire fall=!sample[1] && last_sck;
@@ -36,8 +38,8 @@ module live_spi(
             count<=0; last_cs<=1; last_sck<=0; crc<=0; reply_crc<=0;
             response<=0; error<=0; tx<=0; wait_read<=0; addr<=0; data<=0;
         end else begin
-            wait_read<={wait_read[2:0],1'b0};
-            if(wait_read[3]) response<={8'hc1,addr,status};
+            wait_read<={wait_read[3:0],1'b0};
+            if(wait_read[4]) response<={8'hc1,addr,status};
             if(sample[2]) begin
                 if(!last_cs) begin
                     error<=!valid;

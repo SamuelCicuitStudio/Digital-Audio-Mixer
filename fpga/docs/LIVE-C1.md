@@ -4,7 +4,19 @@
 
 ![Signal flow from eight FLEX inputs and stereo USB to four independent monitors, the house and private cue](../reports/audit/live-c1.svg)
 
-## Implementation result
+## Current combined build
+
+The implementation target now includes the [physical PCIe endpoint, power guard and host selector](../../docs/architecture/HOST-TRANSPORT.md#what-compiles-today). The seven additional pins are in [pcie.xdc](../constraints/vivado/pcie.xdc). The 95-pin numbers below describe the previous measurement only. Never treat these timing or resource values as results for the combined build.
+
+**Timing hold · 21 December 2026.** The 125 MHz combined build routed 128,465 of 128,465 nets with zero route errors. Setup missed on 11 of 214,208 endpoints. Worst slack was −0.130 ns with total negative slack −0.535 ns. Hold met with +0.012 ns. The design used 63,880 LUTs, 67,093 registers, 235 RAM tiles, 312 DSPs, a single GTP and one PCIe hard block.
+
+Seven failures lead from EQ history memory to the residue accumulator in lanes 3, 8 and 11. Four involve the coefficient write enable on lane 8. Review staging the residue before accumulation and registering each complete coefficient write locally. Recheck filter latency, atomic changes and the sample deadline. Preserve the 8 ns clock and all crossing constraints.
+
+The twelve skew checks passed. The five earlier critical CDC-10 paths cleared. Two CDC-13 critical findings at the generated PCIe clock select and two generated IP reset findings remain open. Review the 1,592 enable-controlled crossings, 48 partially constrained inputs, missing PERST# input delay and two GTP pulse-width checks. The route does not certify physical timing or the Thunderbolt controller.
+
+The live system simulation after the register change checked 60 frames. Matrix publication takes 433 clocks normally and 617 during the tested transition. That leaves 34 clocks in the 651-clock stress case. This simulation does not add a USB sample rate or prove routed timing.
+
+## Local mixer measurement
 
 **20 December 2026 · XC7A200T-2FBG484I** · The local C1 design met its modeled clock targets after routing and physical optimization in Vivado 2025.2. Review the [machine-readable evidence](../reports/audit/live-c1.json) before changing source, pin or clock assumptions.
 
@@ -126,13 +138,19 @@ Status bits 31–16 give the current peak gain. Bits 15–10 give the number of 
 
 ## MAIN schematic handoff
 
-1. Keep the 95 application signals, six configuration pads, 184 holds and 1.8 V I/O plan. Review the [pin register](../contracts/physical-pins.csv), U10–U12 direction and separate SPI chip-select timing. Do not allocate another serial lane for cue.
+1. Keep the 96 application signals, six configuration pads, 183 holds and 1.8 V I/O plan. The [six dedicated GTP balls](../contracts/gtp.csv) are additional. Review the [pin register](../contracts/physical-pins.csv), U10–U12 direction and separate SPI chip-select timing. Do not allocate another serial lane for cue.
 2. Sheet 31 keeps U33 OUT5/6 for Main. [U33 OUT7P/N on pads 27/26 and OUT8P/N on pads 25/24](../../hardware/studio/MAIN/handoff/terminals.csv) carry cue L and R to U244/U245. Verify that the programmed DAC maps lane 1 slots 6/7 to those pins at each rate. Check polarity and common mode.
 3. [Sheets 32–33](../../hardware/MAIN-POWER-REVIEW.md#house-and-private-listening) separate U242 and U243. U82 P15 and P16 request line and headphone output independently through U246. U43 supplies a common hardware veto. Verify DC isolation, current limiting, thermal protection and a silent start. The level control must affect PHONES alone. Recalling a cue must leave house mute intact.
 4. Keep U6 reserved and off. Validate its supply, reset sequence, CK, DQ and RWDS timing before adding an external effect path. Review BCLK and frame fanout, reference jitter, USB drift, startup, clock loss, and any unconnected schedule or diagnostic pin. The build has no qualified PHY adapters.
 5. Maintain the physical phantom and FLEX changeover holds. A digital power lease never verifies voltage, discharge, switch isolation, heat, contact type or safe headphone level. The board review must verify those independently on both AC and qualifying USB-PD budgets. No board programming or powered validation is covered here.
 
 ## Reproduce offline
+### Optional PD guard
+
+The integrated build defines `BETTY_PD_LIMITS` and includes [the guard](../experiments/power/betty_pd_guard.v). Every accepted engine write passes through one register stage with its address and value. The limited status is delayed to match. The supervisor now samples readback after five core cycles. Keep the 16-clock select-high interval. Reset cancels pending writes. The previous local timing figures exclude this logic.
+
+At 0x0c00, 0xb8 or 0xb9 in bits 31 through 24 requests 15 V limited local or local with USB computer audio. Bits 23 through 12 reserve AUX and 11 through 0 reserve P48. Reject overlap, a fifth powered socket, unreserved AUX requests or a live switch of tier or mask. Revoke first. Read 0x0f03 for the exact limited word. The downstream core sees the corresponding local import lease. Neither form permits LINK or export. Old firmware cannot infer limited mode from low service bits. The [STM32](../../firmware/README.md) owns contract evidence and confirmation. The FPGA never drives the power switches.
+
 
 Run the following jobs sequentially. Use Python 3, a C compiler, Icarus Verilog, Yosys, Vivado 2025.2 and the [STM32 build prerequisites](../../firmware/README.md). Treat each build as an offline check.
 
@@ -142,10 +160,14 @@ python -B fpga/scripts/prepare.py
 Push-Location fpga
 python -B -m unittest discover -s tests/regression -v *> build/live/unit2.log
 Pop-Location
-python -B firmware/check_pins.py
-cmake -P firmware/verify-arm.cmake *> fpga/build/live/arm.log
-gcc -std=c11 -Wall -Wextra -Werror firmware/tests/live_spi.c firmware/stm32/Policy/live_spi.c -o fpga/build/live_spi.exe
+python -B firmware/stm32/pins/check_pins.py
+cmake -P firmware/stm32/verify-arm.cmake *> fpga/build/live/arm.log
+gcc -std=c11 -Wall -Wextra -Werror firmware/stm32/tests/live_spi.c firmware/stm32/Policy/live_spi.c -o fpga/build/live_spi.exe
 & ./fpga/build/live_spi.exe *> fpga/build/live/spi.log
+gcc -std=c11 -Wall -Wextra -Werror software/BETTY-Audio/tests/test_frames.c -o fpga/build/test_frames.exe
+& ./fpga/build/test_frames.exe *> fpga/build/live/host_frames.log
+& ./software/BETTY-Audio/test.cmd interop *> fpga/build/live/windows-audio.log
+if ($LASTEXITCODE) { throw "Audio interoperability tests failed" }
 & ./fpga/experiments/hyperram/check.ps1
 ```
 
@@ -153,12 +175,19 @@ gcc -std=c11 -Wall -Wextra -Werror firmware/tests/live_spi.c firmware/stm32/Poli
 bash fpga/scripts/verify_all.sh iverilog > fpga/build/live/base.log
 bash fpga/scripts/live.sh
 bash fpga/experiments/power/check.sh > fpga/build/live/power.log
-bash fpga/experiments/aux_phones/check.sh > fpga/build/live/aux.log
+bash fpga/experiments/aux_phones/check.sh > fpga/build/live/phones.log
 ```
 
 Use Vivado 2025.2 from an empty scratch directory. The [build script](../projects/vivado/c1_live.tcl) writes reports and checkpoints only. The HyperRAM check above prints a path to its own test logs. Supply that path as `$memory` when capturing evidence. Run each command only after the preceding job succeeds.
 
 ```powershell
+$endpoint = (Resolve-Path fpga/projects/vivado/endpoint.tcl).Path
+$ip = (New-Item -ItemType Directory -Force fpga/build/pc).FullName
+Push-Location $ip
+& D:/AMD/2025.2/Vivado/bin/vivado.bat -mode batch -nojournal -log ip.log -source $endpoint
+Pop-Location
+if ($LASTEXITCODE) { throw "Endpoint build failed" }
+# Run bash fpga/scripts/pcie.sh under the configured simulation environment.
 $source = (Resolve-Path fpga/projects/vivado/c1_live.tcl).Path
 $run = (New-Item -ItemType Directory -Path "fpga/build/live/route-$([guid]::NewGuid())").FullName
 Push-Location $run
@@ -169,4 +198,4 @@ python -B fpga/audit/live_c1.py --capture $run --memory $memory
 python -B fpga/audit/live_c1.py
 ```
 
-The final command checks source hashes and the C1 pad map without rebuilding. It does not recreate physical test evidence.
+For a fully routed run that fails the final setup or hold test, add `--record-hold` to the capture command. It records the failure and exits unsuccessfully. Review any unexpected clock, reset or pin findings before recording evidence. The final command checks source hashes and the C1 pad map without rebuilding. It does not recreate physical test evidence.

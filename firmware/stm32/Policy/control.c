@@ -5,7 +5,8 @@
 // Never infer a management session from a cable, audio endpoints or PD alone.
 bool betty_usb_management(const struct plan *power, bool network_ready) {
     return power && power->mode == COMPUTER_AUDIO && power->want_data == UFP &&
-           (power->fpga & (UAC_DEVICE | POWER_ONLY)) == UAC_DEVICE && network_ready;
+           (power->limited ? (power->fpga >> 24)==0xb9u :
+            (power->fpga & (UAC_DEVICE | POWER_ONLY)) == UAC_DEVICE) && network_ready;
 }
 
 bool betty_allow_wired_only(const struct control_session *s) {

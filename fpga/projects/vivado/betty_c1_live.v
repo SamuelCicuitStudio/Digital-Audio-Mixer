@@ -3,6 +3,10 @@
 // RF-independent control lines until physical adapters are qualified.
 `timescale 1ns/1ps
 module betty_c1_live(
+`ifdef BETTY_PCIE
+    input wire PCIE_REF_P,PCIE_REF_N,PCIE_PERST_N,PCIE_RX_P,PCIE_RX_N,
+    output wire PCIE_TX_P,PCIE_TX_N,
+`endif
     input wire CORE_CLK, RESET, HW_MUTE, AUDIO_PERMIT, CLOCK_LOCK, SYNC_IN,
     input wire POWER_GOOD, BROWNOUT_N, AFE_FAULT_N, THERM_TRIP_N, WATCHDOG_OK,
     input wire CTRL_READY, HOST_ALIVE, SUP_CS_N, SUP_SCK, SUP_MOSI,
@@ -85,7 +89,22 @@ module betty_c1_live(
     wire [15:0] addr;
     wire [31:0] data,status;
     wire wr,error;
+`ifdef BETTY_PD_LIMITS
+    wire [31:0] guard_state,guarded_data;
+    wire [15:0] guarded_addr;
+    reg [31:0] limited_status;
+    // Keep the PD decoder off the high fanout register bus. Carry the
+    // strobe, address and value together. Match status to the core lease.
+    (* MAX_FANOUT=128 *) reg engine_write;
+    (* MAX_FANOUT=128 *) reg [15:0] engine_addr;
+    (* MAX_FANOUT=128 *) reg [31:0] engine_data;
+`endif
     wire audio_ready,usb_enabled;
+`ifdef BETTY_PCIE
+    wire [31:0] native_status;
+    wire [287:0] native_play,native_capture;
+    wire native_allowed,native_active,native_valid;
+`endif
     wire mute=!(&flags[9:1]) || !locked || !go;
     wire proper=rate96 ? gap>=1297 && gap<=1305 : gap>=2599 && gap<=2607;
     // Raw diagnostic levels, asynchronous to core. Never used as decoded
@@ -102,6 +121,12 @@ module betty_c1_live(
     end
     wire [31:0] local_status={24'd0,rate96,flags[0],usb_enabled,audio_ready,mute,locked,stream,go};
     live_spi sup(CORE_CLK,rst,SUP_CS_N,SUP_SCK,SUP_MOSI,SUP_MISO,wr,addr,data,
+`ifdef BETTY_PD_LIMITS
+                 addr==16'h0f03 ? limited_status :
+`endif
+`ifdef BETTY_PCIE
+                 addr==16'h0f04 ? native_status :
+`endif
                  addr==16'h0f00 ? local_status : addr==16'h0f01 ? {10'd0,pads} :
                  addr==16'h0f02 ? {20'd0,sense} : status,error);
     always @(posedge CORE_CLK) begin
@@ -136,9 +161,34 @@ module betty_c1_live(
     wire profile_ok=data[31:19]==0 && data[17:12]==0 &&
                     ((!ever_started && !go) || data[18]==rate96);
     wire accept=wr && addr!=16'h0f00 && (addr!=0 || profile_ok);
+`ifdef BETTY_PD_LIMITS
+    betty_pd_guard pd_guard(CORE_CLK,rst,accept,addr,data,guarded_addr,guarded_data,guard_state);
+    always @(posedge CORE_CLK) begin
+        engine_write<=!rst && accept;
+        engine_addr<=accept ? guarded_addr : addr;
+        engine_data<=guarded_data;
+        limited_status<=rst ? 0 : guard_state;
+    end
+`endif
+`ifdef BETTY_PCIE
+    betty_pcie_port native(.ref_p(PCIE_REF_P),.ref_n(PCIE_REF_N),.perst_n(PCIE_PERST_N),
+        .rx_p(PCIE_RX_P),.rx_n(PCIE_RX_N),.tx_p(PCIE_TX_P),.tx_n(PCIE_TX_N),
+        .clk(CORE_CLK),.rst(rst),.tick(tick),.rate96(rate96),
+        .allowed(native_allowed && !stream && !mute && flags[0] && limited_status==0),
+        .command(accept && addr==16'h0f04),.control(data),.capture(native_capture),
+        .playback(native_play),.valid(native_valid),.active(native_active),.status(native_status));
+`endif
     betty_system engine(.clk(CORE_CLK),.rst(rst),.hard_reset(hard_reset),.tick(tick),.mute(mute),
         .heartbeat(flags[0]),.attached(stream && !mute),
+`ifdef BETTY_PCIE
+        .native_capture(native_capture),.native_allowed(native_allowed),
+        .native_play(native_play),.native_valid(native_valid),.native_active(native_active),
+`endif
+`ifdef BETTY_PD_LIMITS
+        .wr(engine_write),.addr(engine_addr),.data(engine_data),.status(status),
+`else
         .wr(accept),.addr(addr),.data(data),.status(status),
+`endif
         .adc_clk(ADC_BCLK),.adc_fs(ADC_FS),.usb_clk(USB_BCLK),.usb_fs(USB_FS),
         .adc_in({ADC_SD1,ADC_SD0}),.usb_in({USB_PLAY1,USB_PLAY0}),
         .dac_out({DAC_SD1,DAC_SD0}),.usb_out({USB_REC1,USB_REC0}),

@@ -1,0 +1,38 @@
+[
+  {
+    "name": "antmicro",
+    "repository": "antmicro/thunderbolt-pcie-adapter",
+    "commit": "0ae5bbe967dff2b973bcf84522a081cee28a156c",
+    "select": "^(LICENSE|NOTICE|README.md|[^/]+\\.kicad_(sch|pcb|pro)|fp-lib-table|sym-lib-table|img/.*png|doc/.*\\.pdf)$"
+  },
+  {
+    "name": "openchips",
+    "repository": "openchips/JITx-ASM2464PDX_design",
+    "commit": "0ef6ff9c09ce494f2fef8ad62c931fc61d817662",
+    "select": "^(LICENSE|README.*|.*\\.stanza|.*\\.proj|.*\\.toml|.*\\.sch)$"
+  },
+  {
+    "name": "rethunder",
+    "repository": "ReisWeirdStuff/ReThunder",
+    "commit": "ed8fd629235ccf76c2345df0c012e6a55ba20bc5",
+    "select": "^(LICENSE|readme.md|device/.*)$"
+  },
+  {
+    "name": "amd-xdma",
+    "repository": "Xilinx/dma_ip_drivers",
+    "commit": "a918c5196a09f95756af244a607d543d9dce5bfb",
+    "select": "^(README.*|XDMA/(README.*|linux-kernel/.*))$"
+  },
+  {
+    "name": "windows-usb",
+    "repository": "microsoft/low-latency-audio",
+    "commit": "ea3f4ab68c805ad529c813fed2089bf7538a9f25",
+    "select": "^(LICENSE|README\\.md|src/(uac2-driver|shared|uac2-asio|asio-control-panel)/.*)$"
+  },
+  {
+    "name": "windows-audio",
+    "repository": "microsoft/Windows-driver-samples",
+    "commit": "bc620750290b6bd463a8168ade5e54255ab9cac7",
+    "select": "^(LICENSE.*|README\\.md|audio/(acx/Samples/.*|sysvad/[^/]+))$"
+  }
+]

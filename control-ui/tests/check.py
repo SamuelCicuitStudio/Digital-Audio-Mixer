@@ -3,10 +3,46 @@
 
 import sys
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_bundle(browser):
+    sys.path.insert(0, str(ROOT / "tools"))
+    import console_bundle
+
+    with TemporaryDirectory() as folder:
+        out = Path(folder) / "release"
+        package = console_bundle.build(out)
+        assert package == console_bundle.package()
+        for name in ("manifest.json", "resources.bin", "console/index.html", "console/extra.js"):
+            asset = out / name
+            original = asset.read_bytes() if asset.is_file() else None
+            asset.write_bytes(b"changed")
+            try:
+                console_bundle.check(out, *package)
+            except ValueError:
+                pass
+            else:
+                raise AssertionError(f"Accepted altered output {name}")
+            if original is None:
+                asset.unlink()
+            else:
+                asset.write_bytes(original)
+        console_bundle.check(out, *package)
+        page = browser.new_page(offline=True)
+        errors = []
+        page.on("requestfailed", lambda request: errors.append(request.url))
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        page.goto((out / "console/index.html").as_uri())
+        page.evaluate("document.fonts.ready")
+        assert page.evaluate("ins().length === 8 && outs().length === 4")
+        assert not errors, errors
+        page.close()
+    print("PASS installed console, firmware asset parity and changed file rejection")
 
 
 def test_console(browser, preview=False):
@@ -216,8 +252,30 @@ def test_console(browser, preview=False):
     op("goto", "System")
     op("settingsTab", "Details")
     assert page.locator('#power-preview [data-power-mode="single"]').count() == 1
+    native = page.inner_text("#native-preview")
+    for requirement in ("Native audio unavailable", "Qualified power", "Authorised tunnel",
+                        "PCIe link", "Driver ready", "Operator approval", "USB 2.0 management"):
+        assert requirement in native
+    assert page.locator("#native-preview button").count() == 0
     assert "20 V / 3 A" in page.text_content("#power-preview")
     assert "no telemetry" in page.text_content("#power-preview")
+    assert "15 V / 3 A" in page.text_content("#power-preview")
+    op("powerTier", "limited")
+    accept()
+    check("pdPreview==='limited' && state.mute")
+    assert "Amber pulse" in page.inner_text("[data-status-preview]")
+    assert "Limited power blocks native audio" in page.inner_text("#native-preview")
+    check("""(() => {
+        const channels=outs();
+        for (const c of channels.slice(0,4)) phoneMixes.set(c.id,{trim:-60,ceiling:-12});
+        const veto=poweredFlex()===4 && pdVeto(channels[4]) && !pdVeto(channels[0]);
+        resetPhones();
+        return veto && !pdVeto(channels[4]);
+    })()""")
+    op("powerTier", "ac")
+    accept()
+    check("pdPreview==='ac'")
+    assert "Amber pulse" not in page.inner_text("[data-status-preview]")
     op("settingsTab", "Session")
     before_wifi = page.evaluate("JSON.stringify(state)")
     op("settingsTab", "Wi-Fi")
@@ -359,6 +417,7 @@ if __name__ == "__main__":
     with sync_playwright() as p:
         chromium = p.chromium.launch()
         try:
+            test_bundle(chromium)
             test_console(chromium, "--previews" in sys.argv)
         finally:
             chromium.close()

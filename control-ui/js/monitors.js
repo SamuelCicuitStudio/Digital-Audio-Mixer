@@ -46,6 +46,7 @@ function auxModeDialog(c) {
       if (mixChannel(c.id) !== c || c.role !== "output" || state.roster || deck.target)
         return "The output changed. Reopen its settings.";
       const phones = $("auxMode").value === "phones";
+      if (phones && pdVeto(c)) return "45 W limit reached. Release one powered FLEX first.";
       const ceiling = Number($("listenLimit").value);
       const trim = Math.min(Number($("listenTrim").value), ceiling);
       if (!phones && !old) return;

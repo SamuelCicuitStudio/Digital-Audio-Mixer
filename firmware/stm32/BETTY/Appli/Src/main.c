@@ -60,7 +60,7 @@ static volatile bool c1_probe_requested;
 static volatile bool c1_probe_valid;
 static volatile uint8_t c1_sample[8];
 static volatile bool live_probe_requested, live_probe_valid;
-static volatile uint32_t live_probe_status;
+static volatile uint32_t live_probe_status, live_probe_native;
 /* Inspection only until the supervised radio command service is integrated. */
 static volatile enum setup_action last_setup_action;
 
@@ -100,18 +100,23 @@ void betty_c1_probe(void)
   c1_probe_valid = true;
 }
 
-/* Live profile only. Two identical reads avoid any startup assumption about
-   the preceding transfer. A CRC or address failure invalidates the result. */
+/* Read-only inspection. Discard the first pipelined reply and check both
+   addresses and CRCs. A snapshot is never permission to start streaming. */
 void betty_live_probe(void)
 {
   uint8_t tx[BETTY_LIVE_BYTES], rx[BETTY_LIVE_BYTES];
-  uint32_t word;
+  uint32_t run, native;
   live_probe_valid = false;
+  live_probe_status = live_probe_native = 0;
   betty_live_frame(tx, false, BETTY_LIVE_RUN, 0);
-  for (unsigned i = 0; i < 2; ++i)
-    if (HAL_SPI_TransmitReceive(&hspi1, tx, rx, BETTY_LIVE_BYTES, 3) != HAL_OK) return;
-  if (!betty_live_reply(rx, BETTY_LIVE_RUN, &word)) return;
-  live_probe_status = word;
+  if (HAL_SPI_TransmitReceive(&hspi1, tx, rx, BETTY_LIVE_BYTES, 3) != HAL_OK) return;
+  betty_live_frame(tx, false, BETTY_LIVE_NATIVE, 0);
+  if (HAL_SPI_TransmitReceive(&hspi1, tx, rx, BETTY_LIVE_BYTES, 3) != HAL_OK ||
+      !betty_live_reply(rx, BETTY_LIVE_RUN, &run)) return;
+  if (HAL_SPI_TransmitReceive(&hspi1, tx, rx, BETTY_LIVE_BYTES, 3) != HAL_OK ||
+      !betty_live_reply(rx, BETTY_LIVE_NATIVE, &native)) return;
+  live_probe_status = run;
+  live_probe_native = native;
   live_probe_valid = true;
 }
 

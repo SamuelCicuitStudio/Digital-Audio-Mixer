@@ -6,6 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FROZEN = (
     "rtl/audio_interfaces/audio_bridge.v",
     "rtl/audio_interfaces/serial_audio.v",
+    "rtl/dsp/dynamics/strip_bank.v",
     "rtl/mixer/system_mixer.v",
     "rtl/top/betty_system.v",
 )

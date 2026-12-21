@@ -124,7 +124,25 @@ module system_mixer #(parameter STREAM=0) (
         configured,waiting,refused,applied,busy,last,valid,dest,sum,partial,clip,tick);
     reg issued;
     reg [13:0] written;
-    wire [13:0] updated=written | (14'b1<<dest);
+    // Register the rounded value before distributing it to fourteen buses.
+    // Keep the last flag, clip status and destination on the same edge.
+`ifdef BETTY_LIVE
+    reg store,store_last,store_clip;
+    reg [5:0] store_dest;
+    reg [23:0] store_value;
+    always @(posedge clk) begin
+        store<=valid && !tick && !rst;
+        store_last<=last && !tick && !rst;
+        store_clip<=clip || overflow;
+        store_dest<=dest;
+        store_value<=value;
+    end
+`else
+    wire store=valid,store_last=last,store_clip=clip || overflow;
+    wire [5:0] store_dest=dest;
+    wire [23:0] store_value=value;
+`endif
+    wire [13:0] updated=written | (14'b1<<store_dest);
     wire meter_ready;
     wire [15:0] meter_tag;
     wire [23:0] peak,rms;
@@ -177,12 +195,12 @@ module system_mixer #(parameter STREAM=0) (
             if(|fault || refused) error<=1;
             if((valid && (clip || overflow)) || |clipped) clips<=clips+1'b1;
             if(valid && partial) partials<=partials+1'b1;
-            if(valid && dest<14 && issued) begin
-                outputs[24*dest+:24]<=value;
+            if(store && store_dest<14 && issued) begin
+                outputs[24*store_dest+:24]<=store_value;
                 written<=updated;
-                output_clips[dest]<=clip || overflow;
+                output_clips[store_dest]<=store_clip;
             end
-            if(last && issued) begin
+            if(store_last && issued) begin
                 if(phase<1023 && phase+1'b1>high_water) high_water<=phase+1'b1;
                 complete<=&updated;
                 issued<=0;

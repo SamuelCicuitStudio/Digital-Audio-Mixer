@@ -58,7 +58,7 @@ function saveScene() {
       }
       state.scene = copy.scene;
       state.notes = copy.notes;
-      library[copy.savedAt.toString(36)] = copy;
+      storeCopy(copy);
       notify(
         saveLibrary() ? "Saved on this device" : "Storage unavailable · Saved for this tab only",
       );
@@ -80,6 +80,7 @@ function sceneCard(id, s, remote = false) {
     .join(" · ");
   return `<div class="panel row scene-card">${icon(remote ? "System" : "Scenes", 22)}
  <div class="name"><h2>${esc(s.scene)}</h2><p>${esc(subtitle)}</p>${s.notes ? `<p class="scene-notes">${esc(s.notes)}</p>` : ""}</div>
+ ${id === "default" ? "" : `<button data-op="${remote ? "exportMaster" : "exportScene"}" data-val="${esc(id)}">Export</button>`}
  <button data-op="${remote ? "masterRecall" : "recall"}" data-val="${esc(id)}">Recall</button>
  ${remote || id === "default" ? "" : tool("deleteScene", "Delete scene", "trash", `data-val="${esc(id)}"`)}</div>`;
 }
@@ -90,6 +91,8 @@ function scenes() {
     : "Scan Boards for master storage";
   return `<div class="page scenes-page">${pageHead("Scenes", "Recall starts muted with 48 V off and the player stopped.", `<button data-op="goto" data-val="Boards">Boards</button><button class="primary" data-op="save" ${savingScene ? "disabled" : ""}>${icon("save", 16)} Save scene</button>`)}
  <div class="scene-source row"><span>${status}</span><div class="spacer"></div>
+ <button data-op="importScene">Import file</button>
+ <button data-op="exportCurrent">Export current</button>
  ${active && !boundGroup() ? '<button data-op="joinBoards">Open chain</button>' : ""}
  ${active ? '<button data-op="refreshScenes">Refresh</button>' : ""}</div>
  <div class="sceneList">${masterLibrary.map((s) => sceneCard(s.id, s, true)).join("")}
@@ -137,7 +140,7 @@ async function saveMaster(copy) {
 }
 // Accept only fields from the local schema. GUI strings must stay plain text.
 // Every remote snapshot is validated again against current membership.
-function readScene(s, group) {
+function readScene(s, group, profiles = fleet.boards) {
   if (
     !sameGroup(group, s.roster) ||
     s.count !== group.members.length ||
@@ -149,7 +152,10 @@ function readScene(s, group) {
   )
     throw Error();
   function decode(template, value, field) {
-    if (Array.isArray(template)) return value.map((v) => decode(template[0], v));
+    if (Array.isArray(template)) {
+      if (!Array.isArray(value) || value.length > 432) throw Error();
+      return value.map((v) => decode(template[0], v));
+    }
     if (typeof template === "object")
       return Object.fromEntries(
         Object.entries(template).map(([k, v]) => [k, decode(v, value[k], k)]),
@@ -178,12 +184,13 @@ function readScene(s, group) {
     !validStrip(clean.main, 8) ||
     !Number.isInteger(clean.pc) ||
     !Number.isInteger(clean.mainUnit) ||
-    (clean.network && !pcProfile(clean)?.network) ||
-    (clean.usb && (!pcProfile(clean)?.usb || (!clean.network && clean.count > 1)))
+    (clean.network && !profiles.find((b) => b.id === group.members[clean.pc])?.network) ||
+    (clean.usb && (!profiles.find((b) => b.id === group.members[clean.pc])?.usb ||
+      (!clean.network && clean.count > 1)))
   )
     throw Error();
   for (const [j, u] of clean.units.entries()) {
-    const profile = fleet.boards.find((b) => b.id === group.members[j]);
+    const profile = profiles.find((b) => b.id === group.members[j]);
     if (u.channels.length !== 12 || !profile.rates.includes(clean.rate)) throw Error();
     u.channels.forEach((c, i) => {
       if (
