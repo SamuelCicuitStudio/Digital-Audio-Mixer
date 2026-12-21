@@ -6,9 +6,9 @@
 
 ## What compiles today
 
-Vivado routed all **128,465 nets** in the revised design with zero routing errors. **Setup failed** on 11 endpoints at 125 MHz. Worst slack is −0.130 ns and total negative slack is −0.535 ns. Worst hold slack is +0.012 ns. The remaining paths involve EQ history and coefficient writes. The earlier run had 226 failing endpoints. Registering PCIe status, separating reset sources and staging matrix publication removed the five critical CDC-10 paths and reduced the number of timing failures. Do not release a bitstream.
+The last completed Vivado run routed all **128,465 nets** with zero routing errors. **Setup failed** on 11 endpoints at 125 MHz. Worst slack is −0.130 ns and total negative slack is −0.535 ns. Worst hold slack is +0.012 ns. The remaining paths involve EQ history and coefficient writes. The earlier run had 226 failing endpoints. Registering PCIe status, separating reset sources and staging matrix publication removed the five critical CDC-10 paths and reduced the number of timing failures. Do not release a bitstream.
 
-Combined synthesis of the revised RTL used 67,806 LUTs, 66,217 registers, 235 block RAM tiles and 312 DSPs. The part has four GTP channels and one PCIe hard block. This build uses one of each. Vivado resolved 96 LVCMOS18 contacts and six dedicated pins. After routing Vivado counted 63,880 LUTs, 67,093 registers, 235 block RAM tiles and 312 DSPs. All twelve pointer-skew checks passed. Two generated PCIe clock crossings and two generated reset paths remain under review, along with asynchronous pin coverage. See [the combined implementation](../../fpga/docs/LIVE-C1.md#current-combined-build).
+The updated EQ matched all 13,312 simulated section evaluations. Combined synthesis after that change used 69,654 LUTs, 69,873 registers, 205 block RAM tiles and 312 DSPs. Placement succeeded. The provisional post-placement estimate is −0.858 ns. Wait for the routed timing report before comparing this result with the previous route. The part has four GTP channels and one PCIe hard block. This build uses one of each. Vivado resolved 96 LVCMOS18 contacts and six dedicated pins. On the previous route Vivado counted 63,880 LUTs, 67,093 registers, 235 block RAM tiles and 312 DSPs. All twelve pointer-skew checks passed. Two generated PCIe clock crossings and two generated reset paths remain under review, along with asynchronous pin coverage. See [the combined implementation](../../fpga/docs/LIVE-C1.md#current-combined-build).
 
 Vivado 2025.2 synthesized the [Gen 2 ×1 XDMA endpoint](../../fpga/projects/vivado/endpoint.tcl) on xc7a200tfbg484-2. The [live mixer build](../../fpga/projects/vivado/c1_live.tcl) includes that endpoint, the PD limiter, one bidirectional stream pair, an AXI-Lite control window and the existing SAI, DSP and network logic. The Ethernet and LINK **physical** adapters are still held in reset. This build has no rack PCIe aggregation. Time and resource figures for the earlier 95-pin mixer cannot qualify this design.
 
@@ -65,24 +65,30 @@ Current handover uses an explicit stop followed by a frame-aligned start. Seamle
 
 ```mermaid
 flowchart TB
-    PORT["One front USB-C"] <--> U["USB 2.0 HS<br/>D+ and D−"]
+    PORT["Front USB-C"] <--> STM["USB 2.0 · STM32<br/>Control and UAC2"]
     PORT <--> T["Thunderbolt router<br/>High-speed pairs"]
-    U <--> STM["STM32<br/>Management and UAC2"]
-    T <--> EP["FPGA PCIe endpoint<br/>Driver mailbox and DMA"]
-    STM --> LED["W14<br/>STATUS"]
-    STM <--> SAI["SAI and TDM slots"]
-    EP <--> F["PCIe audio FIFOs"]
-    SAI <--> SEL["FPGA local selector<br/>One active transport"]
-    F <--> SEL
+    STM <--> SAI["SAI slots"]
+    T <--> EP["PCIe DMA<br/>FPGA buffers"]
+    SAI <--> SEL["Local selector<br/>One active path"]
+    EP <--> SEL
+```
+
+### Local and network audio
+
+**Local and rack paths** · Network buffers remain separate when the local selector switches between SAI and PCIe. The STM32 will drive the STATUS light through W14.
+
+```mermaid
+flowchart TB
     NET["Front NETWORK"] <--> MAC["Ethernet PHY and MAC"]
-    MAC <--> BANK["Network sample banks"]
-    SEL <--> MIX["FPGA mixer and audio clock"]
+    MAC <--> BANK["Network buffers"]
+    LOCAL["SAI or PCIe"] <--> SEL["Local selector"]
+    SEL <--> MIX["FPGA mixer<br/>Audio clock"]
     BANK <--> MIX
 ```
 
 U2 supervises audio selection over a board-local control link. It never has to copy PCIe samples. The FPGA owns the sample counter. Ethernet has independent buffering and routing. Wi-Fi carries control only. Preserve maintenance access when the FPGA is unavailable.
 
-- **USB 2.0**. Preserve the existing logical path to U2. C1 routes D+ and D− via W08 and J108, CC to U5, and VBUS with return via W13. Determine from the chosen router reference whether U2 needs an internal USB 2.0 hub or switch. Never parallel two USB devices on D+ and D−. Check simultaneous control, both plug orientations, cable types, USB fallback, host mode and recovery. [USB-IF signal overview](https://www.usb.org/sites/default/files/D1T1-2%20-%20USB%20Type-C%20System%20Overview.pdf#page=7)
+- **USB 2.0**. Preserve the existing logical path to U2. C1 routes D+ and D− via W08 and J108, CC to U5, and VBUS with return via W13. EIO303 also identifies router Port A USB 2.0 D− and D+ at E19 and E20. They are deliberately absent from the partial symbol. Confirm whether upstream use permits bypassing them or requires a hub or switch for U2. Never parallel two USB devices on D+ and D−. Check simultaneous control, both plug orientations, cable types, USB fallback, host mode and recovery. [USB-IF signal overview](https://www.usb.org/sites/default/files/D1T1-2%20-%20USB%20Type-C%20System%20Overview.pdf#page=7)
 - **Thunderbolt**. Use [Intel JHL8440](https://www.intel.com/content/www/us/en/products/sku/189982/intel-jhl8440-thunderbolt-4-controller/specifications.html) as the study part. Intel specifies a 10.7 mm square package and an independent PCIe ×1 interface. Confirm Gen2 training, upstream-only use, Port A wiring, power, grounding, NVM, clocks, reset, configuration and qualification with the supplier. [EIO303 sheet 5, U17D](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/TPS65988DK.pdf#page=1) identifies 16 signal balls used here. The USB schematic deliberately omits power and other unverified balls. USB U1 is excluded from the order and PCB. The board marks its envelope. Never route against a partial symbol.
 - **Power and signalling**. [TI lists no Alternate Mode for TPS25751](https://www.ti.com/product/TPS25751). That field alone cannot qualify USB4 entry or a specific router combination. Keep C1 U5 and its U85 boot requirements scoped to C1. Select the new port policy, dead-battery path, safe isolation, SBU routing, ESD and clocks together with the reference design. Requalify the [current USB 3.2 Gen 2 receptacle](https://www.amphenol-cs.com/product/12401610e42a.html) or replace it.
 - **Placement**. The one USB/LEVEL project grows to 28.85 × 32 mm. J1 and the controls retain their panel positions. No SuperSpeed line leaves this board. [Hirose FH41-30S-0.5SH(05)](https://www.hirose.com/en/product/p/CL0580-2218-5-05) provides a shielded tail for the PCIe lane, common clock and USB control signals. Confirm the actual cable stack, insertion allowance, differential impedance, crosstalk and eye margin at 5 GT/s. J1 still needs explicit approval for USB4, orientation, current, protection and launch geometry.

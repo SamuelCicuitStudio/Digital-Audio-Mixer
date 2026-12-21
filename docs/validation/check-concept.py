@@ -21,11 +21,11 @@ def drawings():
     with (VIEWS / "panel-centres.csv").open(encoding="utf8") as src:
         rows = list(csv.DictReader(src))
     front = [r["feature"] for r in rows if r["face"] == "front"]
-    assert len(front) == 19 and sum(n.startswith("I/O ") for n in front) == 12
+    assert len(front) == 20 and sum(n.startswith("I/O ") for n in front) == 12
     assert set(front) - {n for n in front if n.startswith("I/O ")} == {
         "MAIN L",
         "MAIN R",
-        "WI-FI",
+        "WI-FI", "STATUS",
         "NETWORK",
         "USB-C",
         "MAIN PHONES",
@@ -125,6 +125,41 @@ def planner(page):
 
 def power_modes(page):
     page.goto((ARCH / "power-modes.html").as_uri())
+    # Compare the UI against the complete saved envelope independently of
+    # the user-entered manual override. Changing the voltage clears consent.
+    with (ROOT/"hardware"/"usb-budget.csv").open(encoding="ascii") as stream:
+        loads = list(csv.DictReader(stream))
+    assert len(loads)==91
+    assert page.evaluate("""rows => {
+        let cases=0;
+        for(const row of rows) {
+            el('p48count').value=row.p48;
+            el('auxcount').value=row.powered_aux;
+            el('pd').value="45";
+            el('limited').value="yes";
+            refresh();
+            const watts=Number(el('micbudget').textContent.split('needs ')[1].split(' ')[0]);
+            if (Math.abs(watts-Number(row.port_plus_20pct_W))>.0056 ||
+                (el('state').textContent==="Limited local candidate")!==!!Number(row.limited_eligible_counts_only))
+                throw Error(JSON.stringify(row));
+        }
+        for (const role of ['solo','master','member'])
+        for (const port of ['pc','charger'])
+        for (const pd of [-45,0,15,27,45,60])
+        for (const confirmed of [false,true])
+        for (let powered=0;powered<=12;powered++)
+        for (const load of [10,40.5,40.51,54,54.1]) {
+            const [s]=evaluate({role,port,pd,load,confirmed,powered,ac:false});
+            if ((s==="USB power candidate")!==(role==="solo" && pd===60 && load<=54) ||
+              (s==="Limited local candidate")!==(role==="solo" && pd===45 && load<=40.5 && confirmed && powered<=4))
+                throw Error(JSON.stringify({role,port,pd,load,confirmed,powered,s}));
+            cases++;
+        }
+        el('pd').value='0';
+        el('p48count').value=el('auxcount').value='0';
+        refresh();
+        return cases;
+    }""", loads)==4680
     # Exercise the admission boundaries independently of the visible examples.
     # This checks the proposed policy only. No hardware rating is implied.
     assert page.evaluate("""() => {
@@ -153,16 +188,32 @@ def power_modes(page):
         return cases;
     }""")==24000
     assert "Use the internal supply" in page.inner_text("#state")
+    page.select_option("#pd","45")
+    assert "Use the internal supply" in page.inner_text("#state")
+    page.select_option("#limited","yes")
+    page.fill("#auxcount","2")
+    page.fill("#p48count","2")
+    assert "Limited local candidate" in page.inner_text("#state")
+    page.fill("#p48count","3")
+    assert "Use the internal supply" in page.inner_text("#state")
+    page.fill("#auxcount","0")
+    page.fill("#p48count","4")
+    assert "43.53 W" in page.inner_text("#micbudget")
+    page.select_option("#pd","-45")
+    assert "Use the internal supply" in page.inner_text("#state")
+    assert page.input_value("#limited")=="no"
     page.select_option("#pd","60")
     assert "USB power candidate" in page.inner_text("#state")
     page.fill("#p48count","12")
     assert "0 AUX outputs" in page.inner_text("#micbudget")
     assert "USB power candidate" in page.inner_text("#state")
-    page.fill("#load","48")
+    assert "50.19 W" in page.inner_text("#micbudget")
+    page.fill("#load","55")
     assert "Use the internal supply" in page.inner_text("#state")
     page.fill("#p48count","13")
     assert "whole number" in page.inner_text("#micbudget")
     page.fill("#p48count","0")
+    page.fill("#load","48")
     assert "USB power candidate" in page.inner_text("#state")
     page.fill("#load","55")
     assert "Use the internal supply" in page.inner_text("#state")
@@ -225,7 +276,9 @@ def viewer(page, write):
     page.goto((MECH / "board-fit.html").as_uri())
     page.wait_for_function("typeof hit!=='undefined'&&hit.some(Boolean)")
     assert page.evaluate("keys.length===6&&parts.filter(p=>p.type==='board').length===6")
-    assert page.evaluate("parts.filter(p=>p.k.startsWith('Betty_fill_')).length===10&&skins.length===2")
+    assert page.evaluate("""skins.length===2 && parts.filter(p=>p.type==='cover').length===1
+        && !parts.some(p=>p.k.startsWith('Betty_fill_')) && !('fill' in model.lid)
+        && model.lid.depth>0""")
     with page.expect_download() as download:
         page.locator("#printLabels").click()
     assert download.value.path().read_bytes() == (MECH / "labels/Betty-labels-A4.pdf").read_bytes()
@@ -295,5 +348,5 @@ if __name__ == "__main__":
         assert not errors, errors
         browser.close()
     print(
-        "Panel schedule, SVGs, four scale bars, 1,638 payload and 24,000 power policy cases, planners and viewer checks passed."
+        "Panel schedule, SVGs, four scale bars, 1,638 payload cases, 91 load splits and 28,680 power policy cases, planners and viewer checks passed."
     )

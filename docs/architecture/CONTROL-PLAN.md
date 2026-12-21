@@ -1,5 +1,7 @@
 # BETTY control architecture
 
+[BETTY Control](BETTY-CONTROL.md) uses one HTML, CSS and JavaScript console. The firmware serves it over the local network. The planned Flutter app packages it for offline launch and adds a platform bridge for discovery and authenticated sessions. Both paths use the same device rules.
+
 An iPad or Android tablet can serve as the operator console. The browser loads the interface from BETTY. The planned installed app carries its own interface and discovers nearby mixers on the local network. Both use the same mixer identity and permissions. Only an authenticated administrator with an active Ethernet or USB network session may disable Wi-Fi. See [tablet and computer control](../decisions/ADR-005.md#tablet-and-computer-control).
 
 ![Tablet mixer with Main fader and input strips](../../control-ui/assets/previews/tablet-mix.png)
@@ -8,7 +10,7 @@ An iPad or Android tablet can serve as the operator console. The browser loads t
 
 ## Operator experience
 
-Keep the existing panel with its PHONES LEVEL knob, no screen and no LED bank. Put manual P48 in each input strip in the app. A physical toggle per socket would compete with recalled state, take space between connectors and still need measured feedback. Reserve a common hardware veto input for a future local lockout. It can only prevent permission. It cannot turn a channel on.
+Keep PHONES LEVEL and one dimmable [RGB STATUS lamp](HOST-TRANSPORT.md#front-status-lamp) beside WI-FI. STM32 owns the lamp and [local audio handover](HOST-TRANSPORT.md#who-selects-the-stream). Show each readiness condition and the current owner in the app. Keep fault detail and per-socket metering there. Put manual P48 in each input strip in the app. A physical toggle per socket would compete with recalled state, take space between connectors and still need measured feedback. Reserve a common hardware veto input for a future local lockout. It can only prevent permission. It cannot turn a channel on.
 
 Every command should identify the unit by permanent identity and the socket by local number 01–12. The visible strip number, gateway and clock leader can all change. A different box occupying the same network position must never inherit the old box's permissions. Show requested, pending, confirmed, unavailable and fault separately. Time-stamp the last physical report. On reconnect fetch actual state before accepting edits. A stale page cannot restore a previous permission.
 
@@ -30,7 +32,7 @@ Every command should identify the unit by permanent identity and the socket by l
 | NETWORK and computer driver | Prioritize time and audio frames. Validate sequence, epoch and content before playout. Bound management transfers. | Expose loss, duplication, lateness, queue depth and session identity. Reject old returns after a gateway change. Driver buffering is a host responsibility. |
 | LINK A and B | Forward both ways, align remote slots, hold the membership generation and provide one logical MAIN pair. Keep the timing leader distinct from the PC gateway. | Show link freshness, roster, owner and clock status. Remove missing contributions. Never reinterpret one box's channels as another's. |
 | Wi-Fi and wired management | Authenticate operators, serialize conflicting edits and publish applied state. Support discovery, reconnect and offline shows. | Losing a phone cannot reset the mixer. A browser session is never the hardware watchdog. Show stale data when disconnected. |
-| Scenes, startup and updates | Recall the chosen 8-in/4-out default before the first tick. Check identity, rates, routing limits and record integrity. Keep outputs muted and P48 off at recall. | Report fallback, bad version and partial group. The digital reset mask is 6/6. Verify the loaded mask. Require a new arm after recovery. |
+| Scenes, startup and updates | Store [sessions](SESSIONS.md) on the mixer or local client and support portable files in either interface. Recall the chosen 8-in/4-out default before the first tick. Check identity, rates, routing limits and record integrity. Keep outputs muted and P48 off at recall. | Report fallback, bad version and partial group. The digital reset mask is 6/6. Verify the loaded mask. Require a new arm after recovery. |
 | Power, cooling and USB-C supply | Supervise rails, temperature, fan, charge budget and start order. Enforce independent inhibit during startup, brownout and processor failure. | Record first fault, timestamp and recovery reason. Limit optional loads first. Hardware must retain veto authority with the FPGA unconfigured. |
 | Service and expansion | Read counters and last fault without interrupting the mix. Leave room for a service connector and future local controls. | Make service read-only during a show unless explicitly authorized. No automatic restore of energized states. Keep the dry path independent of the [8 MiB U6 expansion](../../fpga/docs/MEMORY-ARCHITECTURE.md#c1-external-memory-on-main). |
 

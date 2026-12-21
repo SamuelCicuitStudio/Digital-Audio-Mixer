@@ -12,7 +12,7 @@ Frequency-dependent group delay, fixed sample delays and scheduling phase must b
 
 ## Live C1 frame schedule
 
-The [live console](../../fpga/docs/LIVE-C1.md#clock-and-frame-contract) spends one more sample interval than the original mixer on output processing. In the system simulation, matrix completion takes at most 616 clocks and the preceding output takes 471 clocks in parallel. Count two frame intervals from matrix launch to converter enqueue, 20.83 µs at 96 kHz. FIFO occupancy and converter group delay still require measurement. Avoid counting the parallel jobs again in the sum.
+The [live console](../../fpga/docs/LIVE-C1.md#clock-and-frame-contract) spends one more sample interval than the original mixer on output processing. In the system simulation, matrix completion takes at most 617 clocks including the registered output stage and the preceding output takes 471 clocks in parallel. Count two frame intervals from matrix launch to converter enqueue, 20.83 µs at 96 kHz. FIFO occupancy and converter group delay still require measurement. Avoid counting the parallel jobs again in the sum.
 
 ## Illustrative budget at 96 kHz
 
@@ -64,6 +64,10 @@ The [combined DSP lane](../../fpga/docs/PHASE-1-RESULTS.md) took 25 clocks from 
 ## USB payload (separate path)
 
 At 96 kHz with 32-bit slots, twelve active local channels use 36.864 Mbit/s in total. A fixed 12 + 12 USB profile uses 73.728 Mbit/s. See the [USB endpoint budget](../decisions/ADR-004.md#payload-and-endpoint-budget) and [network calculations](LINKED-MIXERS.md#first-bandwidth-check). Buffering, scheduling and conversion contribute to host round trips.
+
+## Native PCIe target
+
+Use the [same local audio profile](HOST-TRANSPORT.md#fpga-and-clock-work) for an A/B test with UAC2. At 96 kHz a 32-frame period is 0.333 ms and 64 frames take 0.667 ms. Separate conversion, FIFO, DMA, OS, DAW and safety buffering from FPGA DSP. Measure total round trip and dropout rates on identical hardware at matched periods. No measured Thunderbolt latency is available.
 
 ## Measurement approach
 

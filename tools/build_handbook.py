@@ -38,7 +38,10 @@ def tracked():
         if p
         and (
             p in {"README.md", "PROJECT.md", "LICENSE", "third_party/README.md",
-                  "third_party/live_audio/README.md"}
+                  "third_party/live_audio/README.md", "software/README.md", "software/BETTY-Control/README.md",
+                  "software/BETTY-Control/tools/windows-preview/README.md",
+                  "software/BETTY-Audio/README.md",
+                  "third_party/windows_development/README.md"}
             or p in {
                 "DOCUMENTATION-FR-EN-WIFI.pdf",
                 "hardware/README.md",

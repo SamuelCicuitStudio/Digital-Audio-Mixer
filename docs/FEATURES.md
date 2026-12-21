@@ -2,13 +2,19 @@
 
 This is the current product scope for one mixer and a linked rack. Use it with the [requirements](REQUIREMENTS.md), [test plan](validation/TEST-PLAN.md) and [implementation notes](../firmware/README.md). A feature in this list is a design commitment. The prototype has no hardware qualification. Keep it unpowered.
 
+[Save a session](architecture/SESSIONS.md) on BETTY itself or on the current device. Both the browser and the installed app must export and import the same portable file. Recall starts muted after review. The simulator currently uses local browser and mock master storage.
+
+The [control app plan](architecture/BETTY-CONTROL.md) uses one web interface for the hotspot and all installed apps. A single Flutter project bundles the same files for Windows, Android phones and tablets, macOS, iPhone and iPad. The browser still works independently of the app.
+
+The [software feature freeze](architecture/WINDOWS-AUDIO.md) lists the Windows products, DAW connections, power cases, scope limits and tests. BETTY Control can close during recording. The audio path must keep running independently.
+
 ## What the team can review now
 
 | Work area | Design scope | What can be checked today |
 | --- | --- | --- |
 | Mixer and monitoring | Twelve reversible FLEX sockets, fixed Main L/R, stereo PHONES and independent mono AUX headphone mixes. | [Try the controls](../control-ui/index.html) and [compare signal processing with the FPGA](../control-ui/FEATURES.md). The preview uses simulated audio and meters. |
 | Control and service | Local browser, installed clients, wired fallback, protected hotspot, recovery button and three update paths. | [Firmware](../firmware/README.md) covers the controller and radio. An image build alone cannot establish working USB, wireless control or update delivery. |
-| Audio transport | Local USB, wired network audio and dedicated rack LINK A/B. No audio over Wi-Fi. | [FPGA development](../fpga/README.md) includes digital tests. Timing closure, signal integrity, interoperability and real-time audio remain separate checks. |
+| Audio transport | Local USB and native Thunderbolt, wired network audio and dedicated rack LINK A/B. No audio over Wi-Fi. | [FPGA development](../fpga/README.md) includes digital tests. Timing closure, signal integrity, interoperability and real-time audio remain separate checks. |
 | Expansion and startup | Reserve 8 MiB volatile FPGA RAM for future processing. Maintain separate nonvolatile program storage and a recovery path. | [Update design](architecture/OFFLINE-UPDATES.md) defines installation and recovery requirements. External RAM requires controller and board qualification. |
 | Chassis and cooling | Six custom boards, bought-in 24 V supply, fan speed feedback, inlet temperature and conservative power limits. | [Inside the bay](../mechanical/board-fit.html#bay) shows mechanical allowances. The [schematic gallery](../hardware/studio/index.html) and [review list](../hardware/REVIEW.md) identify work before layout release. |
 | Rear AC power | One IEC C14 inlet with a two-pole rocker per mixer. Each linked unit uses a separate C13 cord. | [Inspect the single inlet](../mechanical/board-fit.html#ac). The MCU observes downstream DC. The rocker controls local AC only. |
@@ -21,7 +27,7 @@ Take an **iPad or Android tablet** into the room. Join BETTY’s protected hotsp
 
 The planned apps for **Android phones and tablets, iPhone, iPad, Windows and macOS** carry their own controls, artwork and fonts. They open without a browser. In either interface an engineer can adjust the room mix and musicians can control their assigned sends. Wi-Fi carries commands and meters. Audio stays on the mixer and its wired connections.
 
-**Available for review** · The touch interface and discovery demonstration use simulated devices. Installed application packages, real discovery, pairing and live control still require integration.
+**Available for review** · The touch interface and discovery demonstration use simulated devices. The [Windows preview](../software/BETTY-Control/tools/windows-preview/README.md) opens the simulated console. Distribution packages, real discovery, pairing and live control still require integration.
 
 ## What musicians will use
 
@@ -41,9 +47,17 @@ The planned apps for **Android phones and tablets, iPhone, iPad, Windows and mac
 | Portable files | Record stereo Main or play a stereo WAV file directly on a USB drive. | Initial scope is 48 kHz, 24-bit PCM. Software round trip and FPGA stream selection tested. Filesystem, host stack, throughput and safe removal remain open. |
 | Maintenance | Update the STM32 application, FPGA configuration and radio, separately or together, by local file, USB drive or an online release check and approved download. | [Offline procedure and recovery](architecture/OFFLINE-UPDATES.md). Policy tests and flash allocations exist. No runnable installer yet. |
 
+## Native computer audio and front status
+
+The [new transport target](architecture/HOST-TRANSPORT.md) uses the same USB-C socket for USB 2.0 and native Thunderbolt. With an authorised tunnel, operational FPGA PCIe link, ready driver and sufficient power, STM32 can switch local audio to PCIe. Keep USB management where supported. Otherwise use the tablet or NETWORK. USB audio remains available as a separate mode. NETWORK serves a linked rack.
+
+Require full native operation without AC on a suitable data and PD source. The additional power requirement is open. The C1 figures below exclude the new electronics. The [FPGA endpoint and mixer tests](architecture/HOST-TRANSPORT.md#what-compiles-today) cover the internal stream. A native controller and computer driver still need qualification.
+
+The [front STATUS lens](../mechanical/front-view.png) beside WI-FI is a single addressable RGB indicator wired to MAIN. Identify the mixer, see the selected audio path and check the app for faults and power details. [Colour and pulse meanings](architecture/HOST-TRANSPORT.md#front-status-lamp) are proposed. The placement study shows MAIN J114, U92 and PA8. The pixel timing and driver remain unqualified.
+
 ## Full single-mixer operation on USB-C PD
 
-**Product requirement** · A qualifying computer or charger must support the same local audio functions as AC. This includes individual phantom power, preamps, conversion, DSP, wired NETWORK, Wi-Fi control, fixed Main L/R, stereo PHONES, cooling and every legal FLEX patch. No extra external phantom supply should be needed. Firmware must refuse insufficient power and explain the reason. It must never silently remove P48 from a supported patch.
+**Product requirement** · A computer or charger delivering 20 V / 3 A must support the same local audio functions as AC. This includes individual phantom power, preamps, conversion, DSP, wired NETWORK, Wi-Fi control, fixed Main L/R, stereo PHONES, cooling and every legal FLEX patch. No extra external phantom supply should be needed. Firmware must refuse insufficient power and explain the reason. It must never silently remove P48 from a supported patch.
 
 | Example patch on one BETTY | Phantom-capable XLR microphones | Independent line or mono headphone sends | Always available in the target |
 | --- | --- | --- | --- |
@@ -53,16 +67,17 @@ The planned apps for **Android phones and tablets, iPhone, iPad, Windows and mac
 
 The twelve positions share one direction each. Every mixture between those extremes must fit the final budget, including startup and sustained loads. Phantom defaults off. An explicit operator confirmation applies only to a compatible XLR microphone input. A mode change requires muting, isolation and verified discharge. No phantom on TRS, line or headphones.
 
-**Where to look in MAIN** · [USB and PD](../hardware/studio/MAIN/handoff/BETTY-MAIN.pdf#page=36) → [either source into the shared bus](../hardware/studio/MAIN/handoff/BETTY-MAIN.pdf#page=49) → [P48 generation, cutoff and requests](../hardware/studio/MAIN/handoff/BETTY-MAIN.pdf#page=51) → [FLEX 01 feed](../hardware/studio/MAIN/handoff/BETTY-MAIN.pdf#page=4). These are proposed circuits. D14 is held, W08 is undersized and neither protection nor voltage feedback is qualified. **The prototype cannot run on USB or deliver approved phantom power today.** See the [power budget](architecture/power-modes.html) and [the complete path and outstanding limits](../hardware/MAIN-POWER-REVIEW.md).
+**Where to look in MAIN** · [USB and PD](../hardware/studio/MAIN/handoff/BETTY-MAIN.pdf#page=36) → [either source into the shared bus](../hardware/studio/MAIN/handoff/BETTY-MAIN.pdf#page=53) → [P48 generation, cutoff and requests](../hardware/studio/MAIN/handoff/BETTY-MAIN.pdf#page=55) → [FLEX 01 feed](../hardware/studio/MAIN/handoff/BETTY-MAIN.pdf#page=4). These are proposed circuits. D14 and U86 are held. W13, the U85 patch, U91 and voltage feedback need qualification. **The prototype cannot run on USB or deliver approved phantom power today.** See the [power budget](architecture/power-modes.html) and [the complete path and outstanding limits](../hardware/MAIN-POWER-REVIEW.md).
 
 ## One USB-C connection at a time
 
-BETTY has no battery. AC is preferred. For USB input the design requires a negotiated PD profile capable of powering the full single mixer. A 20 V, 3 A contract is a sizing example. The minimum supported profile depends on the measured load and voltage margins. An ordinary laptop port may be insufficient.
+BETTY has no battery. AC is preferred. 20 V / 3 A targets full local operation. At 15 V / 3 A, confirm limited mode for up to four powered FLEX positions total across P48 and mono headphone AUX. Hold all other contracts, including 20 V / 2.25 A. LINK and USB export require local AC. See [power estimates and the startup sequence](architecture/USB-POWER.md).
 
 | AC at this mixer | Attached device | Intended result |
 | --- | --- | --- |
-| No | Compatible PC or Mac | Run one mixer including P48, exchange USB audio and manage it over USB networking. LINK stays off. |
-| No | Compatible PD charger | Run one complete mixer including P48. Use Wi-Fi control or wired audio and control. LINK stays off. |
+| No | 20 V / 3 A PC or Mac | Run one mixer including P48, exchange USB audio and manage it over USB networking. LINK stays off. |
+| No | 20 V / 3 A PD charger | Run one complete mixer including P48. Use Wi-Fi control or wired audio and control. LINK stays off. |
+| No | 15 V / 3 A PC or charger | Start muted. Confirm limited mode. A fifth powered request is refused. Balanced outputs and fixed PHONES stay available. |
 | No | Weak source or no source | Keep mixer and outputs off. |
 | Yes | None | Standalone or linked mixer. |
 | Yes | PC or Mac | Self-powered UAC2 and USB network management. No operating power drawn from the computer. |
@@ -70,7 +85,7 @@ BETTY has no battery. AC is preferred. For USB input the design requires a negot
 | Yes | USB storage | Host a drive for stereo files or a manually approved update. |
 | Yes | MIDI controller or supported USB audio device | Host the peripheral subject to its class, format and power budget. |
 
-USB power input, charging and host operation are design targets. First charging target is 5 V at up to 3 A. The present W08 harness has insufficient rated current. Replace or requalify the full path and prove the supply budget before enabling it. The controller firmware monitors the exhaust, the supply air and the AC-derived 24 V indication. It has no validated PD or rail snapshot. Default limits are zero. Loss of AC revokes sourcing and LINK. A new valid input contract is needed to restart. Uninterrupted transfer is outside scope.
+USB power input, charging and host operation are design targets. First charging target is 5 V at up to 3 A. W08 carries signals. Qualify the W13 pair and protection before enabling power. The controller firmware monitors the exhaust, the supply air and the AC-derived 24 V indication. It has no validated PD or rail snapshot. Default limits are zero. Loss of AC revokes sourcing and LINK. A new valid input contract is needed to restart. Uninterrupted transfer is outside scope.
 
 ## Operator controls and audio profiles
 

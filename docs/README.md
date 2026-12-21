@@ -6,9 +6,13 @@ Open `DOCUMENTATION.html` in a local checkout. Press **Ctrl K** or **/** to sear
 
 [Feature list](FEATURES.md) · [Wi-Fi modes and recovery](decisions/ADR-005.md#wireless-operating-contract) · [Updates](architecture/OFFLINE-UPDATES.md) · [Overview](../README.md) · [Product charter](../PROJECT.md) · [Current status](progress/STATUS.md) · [Roadmap](ROADMAP.md) · [Change history](progress/SESSION-LOG.md)
 
+## Find the code
+
+The left navigation has **Firmware** for [STM32 and ESP32](../firmware/README.md) and **Software & drivers** for [BETTY Control and BETTY Audio](../software/README.md). The [FPGA](../fpga/README.md) has its own chapter. Open a project page to find its source, build entry and tests.
+
 ## Tablet control
 
-Use an iPad or Android tablet to walk the room and adjust a monitor mix. Join BETTY’s hotspot and open the mixer page in a browser, or find the unit by name in the planned installed app. Both paths are designed to work without internet. The screenshots and walkthrough use a simulated mixer.
+Use an iPad or Android tablet to walk the room and adjust a monitor mix. Join BETTY’s hotspot and open the mixer page in a browser, or find the unit by name in the planned installed app. Both paths are designed to work without internet. See [one web console for firmware and Flutter](architecture/BETTY-CONTROL.md) for the build plan. The screenshots and walkthrough use a simulated mixer.
 
 ![Find BETTY on a tablet and adjust a monitor mix](../control-ui/assets/previews/tablet-guide.png)
 
@@ -100,11 +104,11 @@ Digital-Audio-Mixer/
 │       ├── S007-REPORT.md             # Earlier split-panel concept review
 │       ├── SESSION-LOG.md             # Chronological start/stop history
 │       └── SESSION-TEMPLATE.md        # New session template
-├── hardware/                         # Future KiCad modules and BOMs
+├── hardware/                         # KiCad modules, assembly studies and BOMs
 ├── control-ui/                       # Offline operator console, local assets and browser tests
 ├── fpga/                             # Verilog, ISE project, models, tests, FPGA specifications and evidence
-├── firmware/                         # Future USB/MCU firmware
-├── software/                         # Future management services and control interface
+├── firmware/                         # STM32 supervisor and ESP32 radio
+├── software/                         # Control preview and native Windows audio package
 ├── mechanical/                       # Case STEP, DXF, viewer, generator and checks
 └── manufacturing/                   # Future fabrication/release packages
 ```

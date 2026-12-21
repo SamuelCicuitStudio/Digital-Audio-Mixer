@@ -4,9 +4,9 @@
 
 [![BETTY BTY-12 enclosure with twelve FLEX connectors, two Main outputs, PHONES and USB-C](mechanical/fit-view.png)](mechanical/board-fit.html)
 
-[Live sound guide · FR + EN](DOCUMENTATION-FR-EN-WIFI.pdf) · [Feature list](docs/FEATURES.md) · [Current FPGA build](fpga/docs/LIVE-C1.md) · [MAIN schematic review](hardware/REVIEW.md) · [3D enclosure](mechanical/board-fit.html) · [Engineering handbook](DOCUMENTATION.html)
+[Live sound guide · FR + EN](DOCUMENTATION-FR-EN-WIFI.pdf) · [Feature list](docs/FEATURES.md) · [Firmware](firmware/README.md) · [Windows software and drivers](software/README.md) · [Current FPGA build](fpga/docs/LIVE-C1.md) · [MAIN schematic review](hardware/REVIEW.md) · [3D enclosure](mechanical/board-fit.html) · [Engineering handbook](DOCUMENTATION.html)
 
-**Current stage** · The local mixer passed FPGA routing and timing. The [MAIN drawings](hardware/studio/MAIN/review/channel-reference.pdf) now separate private listening from the house outputs. The [power review](hardware/MAIN-POWER-REVIEW.md) traces both inputs through to the phantom feeds. The hardware has no release approval. You can explore the console and 3D model without a mixer. [Download the repository ZIP](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/archive/refs/heads/main.zip), extract it and open `DOCUMENTATION.html` or `control-ui/index.html` locally.
+**Current stage** · The earlier local mixer passed timing. The combined PCIe build is under timing review. The [MAIN drawings](hardware/studio/MAIN/review/channel-reference.pdf) now separate private listening from the house outputs. The [power review](hardware/MAIN-POWER-REVIEW.md) traces both inputs through to the phantom feeds. The hardware has no release approval. You can explore the console and 3D model without a mixer. [Download the repository ZIP](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/archive/refs/heads/main.zip), extract it and open `DOCUMENTATION.html` or `control-ui/index.html` locally.
 
 ## Mix from a tablet
 
@@ -14,7 +14,9 @@ The drummer wants more bass. Select the drummer’s AUX mix, raise the bass send
 
 [![Tablet discovery and the pre-fader drum mix with separate sends for vocal, guitar, keys and bass](control-ui/assets/previews/tablet-guide.png)](control-ui/README.md)
 
-The planned iPad and Android tablet workflow works through BETTY’s own hotspot or a venue network. Open a browser or use **Find BETTY** in an installed app. Wi-Fi carries control and meters. Audio stays on the wired paths. The [console preview](control-ui/index.html) uses simulated devices and meters. Installed apps for phones, tablets, Windows and macOS, pairing and real control remain in development.
+[BETTY Control](docs/architecture/BETTY-CONTROL.md) uses one [Flutter project](software/BETTY-Control/README.md) for installed Windows, Android and Apple apps. The same HTML, CSS and JavaScript mixer files will ship inside BETTY for local browser access. The Windows Flutter release opens the packaged console in WebView2. [BETTY Audio](software/BETTY-Audio/README.md#windows-audio-backends) builds separately with a WASAPI worker, Ethernet transport, PCIe period adapter and diagnostic tool. ASIO and the installable PCIe driver are pending. [Session files](docs/architecture/SESSIONS.md) can be exported and imported in the browser. On-mixer persistence is planned. [BETTY Audio](software/BETTY-Audio/README.md) is a separate native Windows driver package under development.
+
+The planned iPad and Android tablet workflow works through BETTY’s own hotspot or a venue network. Open a browser or use **Find BETTY** in an installed app. Wi-Fi carries control and meters. Audio stays on the wired paths. The [console preview](control-ui/index.html) uses simulated devices and meters. The [Windows desktop preview](software/BETTY-Control/tools/windows-preview/README.md) runs the same simulated mixer. Live pairing, device control and the other installed apps remain in development.
 
 [Try the EQ](docs/architecture/channel-eq.html) · [Listen to digital routing examples](fpga/docs/HEAR-THE-MIXER.md) · [Try linked profiles](control-ui/README.md#try-two-profiles-on-this-computer) · [Save a scene](control-ui/README.md#save-a-linked-show)
 
@@ -29,7 +31,7 @@ The planned iPad and Android tablet workflow works through BETTY’s own hotspot
 | Ring out two stage monitors | Two FPGA meters identify a rising 1 kHz test tone and ignore a steady one. A musical crescendo can still trigger a suggestion. | Let the engineer confirm and undo narrow cuts. Keep automatic cuts off. |
 | Add delay and reverb | The local stereo delay and eight room taps finish in 57 core clocks. Internal RAM keeps the dry mix independent of U6. | Listen to real instruments and confirm levels, tails and timing on hardware. |
 
-**The C1 local mixer fits the XC7A200T.** The [routed 125 MHz implementation](fpga/docs/LIVE-C1.md) uses 312 of 740 DSP slices, 213.5 of 365 RAM tiles, 49,166 LUTs and all 95 proposed application pads. Setup and hold margins are only +0.004 ns and +0.029 ns. The external 8 MiB HyperRAM stays reserved for expansion. LINK and NETWORK run in system simulation. The local build holds their PHYs in reset. The PCB, physical clocks, converter settings and analog protection still need validation.
+**FPGA routing complete. Timing remains open.** The [live mixer and native PCIe endpoint](fpga/docs/LIVE-C1.md) use 67,806 LUTs, 235 of 365 RAM tiles, 312 of 740 DSPs, one transceiver and one PCIe block at synthesis. The build checks 96 application I/Os and six dedicated balls. Ethernet and LINK are tested in simulation. Their physical interfaces remain parked. The 8 MiB external RAM stays reserved for expansion.
 
 [FPGA processing inventory](fpga/docs/FEATURES.md) · [Benchmarks and listening checks](fpga/docs/LIVE-SOUND.md#repeat-the-checks) · [Third-party mixer references](third_party/live_audio/README.md) · [Physical pin map](fpga/contracts/physical-pins.csv)
 
@@ -48,14 +50,20 @@ This is a design and simulation repository. Keep the prototype unpowered. The si
 | Feature | What you can inspect now | What remains |
 | --- | --- | --- |
 | Twelve mono AUX mixes | In [the console](control-ui/index.html), open **Routing → AUX mixes → Line**. Choose headphones to hear the same mix in both ears in local Player. The [FPGA preview](fpga/experiments/aux_phones/README.md) adds separate trim, mute and digital peak limiting per FLEX output. | Each mix has separate tip and ring drivers with [solid-state switching](hardware/MAIN-POWER-REVIEW.md#solid-state-flex-switching). Use external headphone amplifiers until protection and load tests pass. |
-| Full local operation on USB-C PD | [One qualifying computer or charger](docs/FEATURES.md#full-single-mixer-operation-on-usb-c-pd) must support every legal patch including twelve phantom microphones or twelve mono headphone outputs. | [Trace the shared DC bus to P48](hardware/MAIN-POWER-REVIEW.md). W08 and protection need review. D14 and U86 are excluded from assembly. No USB-only LINK. |
+| USB-C power targets | [20 V / 3 A full local or confirmed 15 V / 3 A limited](docs/architecture/USB-POWER.md). Limited operation shares four powered FLEX positions between P48 and mono headphone AUX. Other contracts hold. C1 power hardware is inhibited. |
 | Phantom power | [MAIN protection and distribution](hardware/studio/MAIN/handoff/BETTY-MAIN.pdf) and [12 XLR feed circuits](hardware/README.md#xlr-phantom-path). The console previews mic-only requests. | Keep P48 off pending voltage protection, discharge sensing, connector qualification and control firmware. |
 | Standalone and rack power | [Single switched IEC inlet](mechanical/board-fit.html#ac) and [RPS-65-24 supply bay](mechanical/board-fit.html#bay). Use one standard C13 power cord per mixer. | Each rack unit needs its own AC connection. Protective earthing, insulation, cooling and wiring await review. |
-| USB-C | [Compare PC audio, bus power and charging](docs/architecture/power-modes.html). A linked rack needs AC for each mixer. | One qualified PD charger can power one local mixer in the design. AC allows charging or hosting a drive, MIDI or compatible audio device. W08, power limits and USB drivers need qualification. |
+| USB-C | [Compare PC audio, bus power and charging](docs/architecture/power-modes.html). A linked rack needs AC for each mixer. | One qualified PD charger can power one local mixer in the design. AC allows charging or hosting a drive, MIDI or compatible audio device. W08 data, W13 power and USB drivers need qualification. |
 | FPGA expansion | [8 MiB HyperRAM](fpga/docs/MEMORY-ARCHITECTURE.md#c1-external-memory-on-main) is on MAIN with twelve reserved FPGA signals. | Word and burst tests pass in simulation. The physical memory interface, board timing and full integration remain open. |
 | Updates | In Join network or Hybrid mode, check online for releases. For offline use download one signed file on your phone or computer. Join BETTY’s own Wi-Fi and select the file, or use a USB drive with local AC. Choose a compatible STM32, FPGA or radio release. | Policy tests and memory allocation only. Boot, upload, authentication, installation and rollback need implementation. |
 
 A 12-output patch leaves no local FLEX inputs. Each output needs a playback or linked source. Main L/R stays separate. The number of independently weighted sends depends on the route budget.
+
+## One cable for computer audio
+
+[Native Thunderbolt audio](docs/architecture/HOST-TRANSPORT.md) is a new design target, including operation without AC on a qualified USB-PD source. Keep USB 2.0 on the STM32 for control and conventional audio. The FPGA now includes PCIe DMA. The last completed route missed setup by 0.130 ns on 11 EQ endpoints. The revised EQ passed cycle comparison and full synthesis. Placement succeeded for that revision. Routed timing is still pending. The live mixer passed simulated selection and loss tests. The [Windows tests](software/README.md) check audio formats, Ethernet loopback and the STM32 session against simulated FPGA traffic. NETWORK remains the rack audio path. The revised front USB board reserves an [Intel JHL8440 interface](third_party/host_transport/README.md). Its unverified contacts, power, reset release and firmware remain held. Native OS drivers and physical testing remain open. A Thunderbolt logo alone cannot guarantee enough power.
+
+The [front model](mechanical/front-view.png) now has one dimmable RGB STATUS lamp beside WI-FI. Its [three-wire lead](mechanical/BOARD-FIT.md#status-and-w14) goes to MAIN without a separate board. STM32 PA8 drives the proposed U92 buffer and J114 header. LED timing and the pixel order code remain open.
 
 ## Connect a show
 
@@ -83,7 +91,7 @@ The **two fixed Main XLRs** stay available with all twelve FLEX sockets set to i
 
 - **24-bit audio at 96 kHz** with a local analog-to-analog latency target of **≤250 µs**. Use 32-bit transport slots. Assess a 150 µs local stretch goal and ≤300 µs remote path separately.
 - At 96 kHz a six-unit patch with six inputs and six outputs per unit carries **36 capture and 36 playback channels**, consuming **110.592 Mbit/s each way** before overhead. [Explore the channel map](docs/architecture/LINKED-MIXERS.md).
-- Target native USB Audio Class 2 drivers for local use. Evaluate Windows ASIO separately for USB and the network soundcard. [Read the driver plan](docs/decisions/ADR-004.md).
+- Target native USB Audio Class 2 drivers for local use. Build BETTY Control separately from the audio drivers. Target one ASIO selector for local USB, native PCIe and the Ethernet soundcard. [Read the driver plan](docs/decisions/ADR-004.md).
 
 These are engineering targets. The controller, network protocol, PC software, charging output and end-to-end performance still need hardware validation.
 

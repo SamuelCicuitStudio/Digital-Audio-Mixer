@@ -25,6 +25,11 @@ def inventory():
     )
     links = 0
     assert "docs/briefs/" not in source
+    for folder, entrypoint in (("BETTY-Control", "pubspec.yaml"), ("BETTY-Audio", "CMakeLists.txt")):
+        project = "software/" + folder
+        assert project + "/README.md" in pages
+        assert (ROOT / project / entrypoint).is_file()
+    assert not any(path.startswith("software/windows/") for path in pages)
     for origin in ("docs/README.md", "docs/FEATURES.md", "control-ui/README.md"):
         assert 'href="control-ui/index.html?demo=tablet"' in pages[origin]["body"], origin
     views = {
@@ -140,7 +145,19 @@ def exercise(browser, entries):
         )
 
     visit("")
-    assert page.locator(".chapterGrid a").count() >= 8
+    assert page.locator(".chapterGrid a").count() >= 10
+    for section, projects in (
+        ("firmware", ("firmware/stm32", "firmware/esp32")),
+        ("software", ("software/BETTY-Control", "software/BETTY-Audio")),
+    ):
+        group = page.locator(f'#nav .navGroup[data-id="{section}"]')
+        assert group.count() == 1
+        for folder in projects:
+            assert group.locator(f'a[href="#/{folder}/README.md"]').count() == 1
+            assert (ROOT / folder / "README.md").is_file()
+    for name in ("BETTY-CONTROL", "SESSIONS"):
+        link = f'#nav .navGroup[data-id="software"] a[href="#/docs/architecture/{name}.md"]'
+        assert page.locator(link).count() == 1
     for i in range(4):
         page.click(f'[data-view="{i}"]')
         page.locator("#case").evaluate("el => el.decode()")

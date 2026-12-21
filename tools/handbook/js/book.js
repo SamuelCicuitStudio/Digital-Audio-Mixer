@@ -28,6 +28,8 @@ const icons = {
   plug: "M7 8v4a5 5 0 0 0 10 0V8ZM5 8h14M9 3v5m6-5v5m-3 9v5",
   cube: "M12 2 3 7v10l9 5 9-5V7ZM3 7l9 5 9-5m-9 5v10",
   check: "M9 4H5v17h14V4h-4M9 2h6v4H9Zm0 11 2 2 5-5",
+  firmware: "M5 4h14v16H5ZM8 7h8v6H8ZM8 17h1m3 0h1m3 0h1M2 8h3m-3 4h3m-3 4h3M19 8h3m-3 4h3m-3 4h3",
+  software: "M2 4h20v13H2ZM8 21h8m-4-4v4M6 12v-2m4 4V7m4 6V9m4 3v-2",
   chip: "M5 5h14v14H5ZM9 9h6v6H9ZM9 2v3m6-3v3m7 4h-3m3 6h-3M9 19v3m6-3v3M2 9h3m-3 6h3",
   database: "M3 6c0-5 18-5 18 0s-18 5-18 0v12c0 5 18 5 18 0V6M3 12c0 5 18 5 18 0",
   history: "M3 4v6h6M3 10a9 9 0 1 1 2 8m7-11v5l3 2",

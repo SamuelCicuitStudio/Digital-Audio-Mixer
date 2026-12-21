@@ -1,6 +1,8 @@
 # FPGA build status and next steps
 
-**20 December 2026** · The [live C1 build](../../fpga/docs/LIVE-C1.md) and [MAIN review brief](../../hardware/MAIN-REVIEW-PROMPT.md) govern the next schematic review. Use the 95 application pads and translated SPI/SAI timing. Retain the earlier parallel work below as historical evidence.
+**21 December 2026** · The [live C1 build](../../fpga/docs/LIVE-C1.md) and [MAIN review brief](../../hardware/MAIN-REVIEW-PROMPT.md) govern the next schematic review. Use the [96 application pads](../../fpga/contracts/physical-pins.csv), six [dedicated GTP pins](../../fpga/contracts/gtp.csv) and translated SPI/SAI timing. Retain the earlier parallel work below as historical evidence.
+
+The [Windows audio project](../../software/BETTY-Audio/README.md#windows-audio-backends) consumes both the 512-beat simulation trace and five synchronized SPI, token and endpoint status readings. Regenerate the traces with `bash fpga/scripts/pcie.sh` and run `.\software\BETTY-Audio\test.cmd interop` from the repository root. The audit compares both generated traces to the checked-in fixtures. Driver readiness, physical link training and actual DMA still require separate evidence.
 
 ## Historical parallel interface
 

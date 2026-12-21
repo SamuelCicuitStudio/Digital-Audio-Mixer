@@ -2,7 +2,7 @@
 
 [Handbook](../README.md) · [Requirements](../REQUIREMENTS.md) · [Hardware fit](../../mechanical/README.md) · [Gallery](visuals/README.md)
 
-**Concept · BTY-12**. A sound engineer can control one BETTY or a group of up to six from an iPad, Android tablet, phone or computer. Use the installed app or open the local mixer page in a browser. Each unit uses a single [Artix-7 XC7A200T](../decisions/ADR-003.md) for real-time sound and intermodule audio. The controller hosts the interface and configuration.
+**Concept · BTY-12**. A sound engineer can control one BETTY or a group of up to six from an iPad, Android tablet, phone or computer. Use the installed app or open the local mixer page in a browser. Both use the [same controls and layouts](BETTY-CONTROL.md). Each unit uses a single [Artix-7 XC7A200T](../decisions/ADR-003.md) for real-time sound and intermodule audio. The controller hosts the interface and configuration.
 
 ![Local USB, shared NETWORK, two LINK ports and Wi-Fi control](visuals/18-ecosystem.svg)
 
@@ -12,7 +12,7 @@ Use the same lightweight chassis on a table or secure it to a rack tray. The fro
 
 ### Front panel
 
-![Two rows of six FLEX sockets, fixed Main XLRs, Wi-Fi, NETWORK, USB-C and headphones](visuals/02-front.svg)
+![Two rows of six FLEX sockets, fixed Main XLRs, Wi-Fi, STATUS, NETWORK, USB-C and headphones](visuals/02-front.svg)
 
 Read I/O 01–06 above 07–12. Each FLEX position takes one plug. The two male XLRs always carry **MAIN L and MAIN R**. They stay available in every patch, even with all twelve FLEX sockets used for microphones. Six boxes provide twelve fixed Main outputs in addition to 72 FLEX positions.
 
@@ -58,7 +58,7 @@ The PHONES jack takes the same 6.35 mm plug diameter as the centre of each combo
 | USB-C + PD | One dual-role port. Use local UAC2 with USB network management or, on AC, charge a phone or host USB storage, MIDI or supported audio hardware. |
 | PHONES and LEVEL | Local 6.35 mm stereo headphone output for Main L/R. The knob changes only this jack. |
 
-There is no display or panel meter. Both the browser and installed apps show unit identity, role, socket map, levels, phantom state, clock lock, link health and faults. Keep the last validated mix running when a browser or app closes.
+A single [STATUS lamp](HOST-TRANSPORT.md#front-status-lamp) beside WI-FI identifies the unit and shows the active path or a warning. There is no display or panel meter. Both the browser and installed apps show unit identity, role, socket map, levels, phantom state, clock lock, link health and faults. Keep the last validated mix running when a browser or app closes.
 
 ## Mix from a tablet
 
@@ -119,12 +119,13 @@ The proposed [mono headphone mode](CONTROL-PLAN.md#mono-headphones-on-flex) woul
 | Mode | Computer audio | Mixer control |
 | --- | --- | --- |
 | Standalone | No host needed | Wi-Fi or NETWORK |
-| Local audio interface | USB-C on this unit | Wi-Fi or NETWORK |
+| Local USB audio | USB-C on this unit | USB management when available, Wi-Fi or NETWORK |
+| [Native Thunderbolt target](HOST-TRANSPORT.md) | Same socket with a supported computer and driver, plus adequate PD or AC | STM32 USB control where supported, Wi-Fi or NETWORK |
 | Single network interface | NETWORK | Same cable or Wi-Fi |
 | Linked system | BETTY Virtual Soundcard via NETWORK on the serving unit | Same cable or Wi-Fi |
 | USB on the NETWORK serving unit | That unit’s local channels only | Wi-Fi or NETWORK |
 
-Disable USB audio on every secondary while linked. A qualified 20 V charger can run one local mixer with Wi-Fi control and wired NETWORK audio. Each rack unit requires AC. See the [feature and power matrix](../FEATURES.md).
+Disable USB audio on every secondary while linked. One charger can supply a local mixer with Wi-Fi control and wired NETWORK audio after qualification. 20 V / 3 A targets full local operation. At 15 V / 3 A, confirm limited mode for up to four powered FLEX positions total across P48 and mono headphone AUX. Hold all other contracts, including 20 V / 2.25 A. LINK and USB export require local AC. Each rack unit requires AC. See the [feature and power matrix](../FEATURES.md).
 
 ### Direct recording and updates
 

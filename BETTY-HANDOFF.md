@@ -1,22 +1,44 @@
-# BETTY engineering handoff · 20 December 2026
+# BETTY engineering handoff · 21 December 2026
+
+## Current work
+
+The [integrated FPGA](fpga/docs/LIVE-C1.md#current-combined-build) routed all 128,465 nets in the last completed Vivado 2025.2 run. Eleven EQ setup endpoints missed at 125 MHz with −0.130 ns worst slack. The revised EQ passed the cycle comparison, combined synthesis and placement. The preliminary −0.858 ns placement estimate precedes routing. Recheck timing after routing. The schematic uses the 102 assigned contacts from synthesis. Two IP clock crossings remain critical. The 96 application pins and six dedicated GTP balls include parked PHY and RAM interfaces. No bitstream or programming. Keep heavy work sequential.
+
+Edit the mixer once in [control-ui](control-ui/README.md). The [shared Flutter project](software/BETTY-Control/README.md) hosts the generated web files. [Portable sessions](docs/architecture/SESSIONS.md) work in the simulator. U88 persistence and real control are open. The Windows Flutter release passed its hidden startup test. [BETTY Audio](software/BETTY-Audio/README.md#windows-audio-backends) passes 10 standalone and 13 integrated checks. The Windows WASAPI worker uses simulated audio clients in tests. Winsock uses local loopback. The PCIe period adapter reads real RTL vectors and rejects a stale active flag after STM32 withdrawal. No hardware audio, installable driver or ASIO support has been verified.
+
+## MAIN and USB in KiCad
+
+Open the [schematic review](hardware/README.md#main-and-usb-review) for both projects. Start with MAIN sheets 42, 47 and 49–51 and the single USB sheet. Cross-probe W08 in the [placement viewer](hardware/studio/placement.html) and compare the GTP supply pads in the [model viewer](hardware/studio/models.html). The board and enclosure share H2 at PCB (139.3, 80) mm. The 87.4 mm W13 guide passes below NET, outside the right edge of MAIN and then underneath. Verify the 0.45 mm nominal clearance from W08 to P2.
+
+The exported netlists match the FPGA synthesis pin report and the STM32 pin configuration. USB U1 is a 16-signal JHL8440 study. Hold PERST# low and leave U95 unpopulated. The router still needs the complete supplier design, power and management paths, clocks, reset and a verified footprint. The boards are unrouted.
+
+## New transport and front panel review
+
+Start with the [software feature freeze](docs/architecture/WINDOWS-AUDIO.md) and [Windows x64 tests](software/README.md). USB and native serve one unit. NETWORK serves a group. The DAW must remain operational with the console closed.
+
+Read the [host transport proposal](docs/architecture/HOST-TRANSPORT.md) before changing MAIN. Native Thunderbolt must work on qualified USB power as well as AC. Keep USB 2.0 on STM32 and Ethernet independent. The combined design synthesized in Vivado and the live mixer passed the simulated SPI and DMA handover. Use the [current ABI](docs/architecture/HOST-TRANSPORT.md#driver-and-supervisor-contract). No controller pairing, native PD threshold or driver is approved. C1 limits below stay in place.
+
+Open the [front view](mechanical/board-fit.html#front) for the RGB colour preview. W14 runs directly to MAIN. [Panel and lead checks](mechanical/BOARD-FIT.md#status-and-w14) cover the mechanical reserve. U2 F12 / PA8 is assigned. Keep TIM1 inactive until the LED waveform, DMA and level translation are proven. Select the pixel.
 
 ## Review order for C1
 
-**Live mixer first** · Read [the current 95-pad implementation](fpga/docs/LIVE-C1.md) and its [MAIN handoff](fpga/docs/LIVE-C1.md#main-schematic-handoff). MAIN keeps house audio on U33 OUT5/6. OUT7/8 feed U244/U245, U243 and the PHONES jack. Check the [separate requests and shared veto](hardware/MAIN-POWER-REVIEW.md#house-and-private-listening) before implementing the firmware sequence. Check U15, U10, U40–U43 and the two SAI clock directions. The local mixer uses internal effects RAM. External memory and the three physical networking interfaces remain disabled in this build.
+**Live mixer first** · Read [the live implementation and PCIe integration](fpga/docs/LIVE-C1.md) and its [MAIN handoff](fpga/docs/LIVE-C1.md#main-schematic-handoff). MAIN keeps house audio on U33 OUT5/6. OUT7/8 feed U244/U245, U243 and the PHONES jack. Check the [separate requests and shared veto](hardware/MAIN-POWER-REVIEW.md#house-and-private-listening) before implementing the firmware sequence. Check U15, U10, U40–U43 and the two SAI clock directions. The local mixer uses internal effects RAM. External memory and the three physical networking interfaces remain disabled in this build.
 
 **Keep mechanical relays out of the audio path.** [U313 through U423](hardware/MAIN-POWER-REVIEW.md#solid-state-flex-switching) select line or dual-mono headphone drive. Check VP, VN and exposed pad routing, off-state protection, pump noise and load limits. Keep SEL and ARM low at startup. U117 through U227 are PhotoMOS switches for the DC phantom feed.
 
 Begin with [the feature list](docs/FEATURES.md), [the USB-to-P48 walkthrough](hardware/MAIN-POWER-REVIEW.md) and [the MAIN review brief](hardware/MAIN-REVIEW-PROMPT.md). One qualified PD input must support every valid FLEX split including twelve P48 inputs. USB-only LINK and USB output are inhibited. The source rating and hardware remain open. Keep the switched IEC mock-up unpowered.
 
-The [pin register](firmware/pin-evidence.csv) separates assignment, build coverage and hardware evidence. Boot, Appli and ESP-IDF 5.5.1 build separately. The [C1 FPGA diagnostic](fpga/projects/vivado/c1_pins.tcl) routed all 95 fabric ports with the reviewed bank and ball assignments. It leaves the physical outputs disabled. Product audio, networking, memory timing and final pin approval still require separate review. Keep the existing CubeMX project under firmware/stm32/BETTY.
+The [pin register](firmware/stm32/pins/pin-evidence.csv) separates assignment, build coverage and hardware evidence. Boot, Appli and ESP-IDF 5.5.1 build separately. The [C1 FPGA diagnostic](fpga/projects/vivado/c1_pins.tcl) routed all 95 fabric ports with the reviewed bank and ball assignments. It leaves the physical outputs disabled. Product audio, networking, memory timing and final pin approval still require separate review. Keep the existing CubeMX project under firmware/stm32/BETTY.
 
 Use [the component register](hardware/studio/3dmodels/placements.csv) to check the clock, controller and private cue positions on MAIN. The two THN converters still need space. Preserve the KiCad layout of Front_R_Cable when regenerating MAIN. Check the new native export against the Studio netlist before publication.
 
 ## C1 power and cooling review
 
+[Start with the PD decision](docs/architecture/USB-POWER.md). 20 V / 3 A targets full local operation. At 15 V / 3 A, confirm limited mode for up to four powered FLEX positions total across P48 and mono headphone AUX. Hold all other contracts, including 20 V / 2.25 A. LINK and USB export require local AC. W08 is signal-only. W13 carries VBUS. D14 and U86 stay out. No approved U85 image exists.
+
 Start with [the power drawing](docs/architecture/visuals/31-power-map.svg), [rear panel](mechanical/board-fit.html#ac), [supply bay](mechanical/board-fit.html#bay) and [schematic gallery](hardware/studio/index.html). C1 uses six custom boards, a purchased RPS-65-24 and one SCHURTER KEB2 4302.2002 switched C14 candidate. Each linked mixer requires its own AC cord. No mains distribution between mixers. Keep the mock-up unpowered.
 
-[MAIN](hardware/studio/MAIN/BETTY-MAIN.kicad_pro) has 58 sheets. Read U2 on 35 and cooling on 52. The [RPS assembly](hardware/studio/RPS/BETTY-RPS.kicad_pro) documents the purchased supply and W09. The [rear inlet](mechanical/board-fit.html#ac) is a fit study. No mains wiring is released. The STM32 reads U82 P14, the 5 V exhaust tachometer and the inlet probe. Its full-speed command is independent of the proof of airflow. USB power paths and firmware grants stay disabled. [Firmware build instructions](firmware/README.md#cooling-and-admission) cover the pin map, separate images and host tests. Keep one low-priority Python job active at a time.
+[MAIN](hardware/studio/MAIN/BETTY-MAIN.kicad_pro) has 62 sheets. Read U2 on 35, STATUS on 42, the host interface on 49–51 and cooling on 56. The [RPS assembly](hardware/studio/RPS/BETTY-RPS.kicad_pro) documents the purchased supply and W09. The [rear inlet](mechanical/board-fit.html#ac) is a fit study. No mains wiring is released. The STM32 reads U82 P14, the 5 V exhaust tachometer and the inlet probe. Its full-speed command is independent of the proof of airflow. USB power paths and firmware grants stay disabled. [Firmware build instructions](firmware/README.md#cooling-and-admission) cover the pin map, separate images and host tests. Keep one low-priority Python job active at a time.
 
 The [review register](hardware/REVIEW.md) tracks the remaining prototype work. Review the nine provisional power footprints, three shield contacts, USB harness rating and DC monitors before releasing MAIN. Prove tolerance, retention and safety independently. The placement study contains no copper routing. The following entries describe earlier revisions only.
 

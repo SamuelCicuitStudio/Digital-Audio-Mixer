@@ -22,7 +22,7 @@ The current preview assigns one PA pair to Betty 01 by default. In System the en
 
 ## When both cables are connected
 
-Example with three units in their default 6-in, 6-out layout and the PC using NETWORK on M3. These are proposed names for the PC software.
+Example with three units in a chosen 6-in, 6-out layout and the PC using NETWORK on M3. These are proposed names for the PC software.
 
 | Connection | What the engineer should see | Available channels |
 | --- | --- | --- |
@@ -67,7 +67,7 @@ This is one direct 6/6 profile. A fixed-slot or custom virtual profile may alloc
 
 ![One to six modules and default payload](visuals/25-scale.svg)
 
-For U units and I FLEX inputs, physical FLEX outputs = 12U − I. Fixed Main outputs = 2U. At U = 6 there are 72 FLEX positions and 12 dedicated Main outputs. With 36 inputs that is 36 FLEX outputs and 12 fixed outputs, or 48 physical line outputs. There are still only 36 computer playback streams in the default profile.
+For U units and I FLEX inputs, physical FLEX outputs = 12U − I. Fixed Main outputs = 2U. At U = 6 there are 72 FLEX positions and 12 dedicated Main outputs. With 36 inputs that is 36 FLEX outputs and 12 fixed outputs, or 48 physical line outputs. There are still only 36 computer playback streams in this 6/6 profile.
 
 The [BETTY-Link specification](../../fpga/docs/BETTY-LINK-PROTOCOL.md) separates the common audio record from the two physical candidates. Use CAT5e or CAT6 and the rear RJ45s for this study. Cable performance is unverified.
 

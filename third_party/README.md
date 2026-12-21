@@ -4,7 +4,7 @@
 
 [USB, Thunderbolt and PCIe](host_transport/README.md) covers the working references, local document cache and reuse conditions for MAIN and USB. Upstream designs remain outside the build.
 
-The [Windows development cache](windows_development/README.md) holds the WDK, C++ SDK and their checksums. [Windows host tests](../software/windows/README.md) use the shared frame contract.
+The [Windows development cache](windows_development/README.md) holds the WDK, C++ SDK and their checksums. [Windows host tests](../software/BETTY-Audio/README.md) use the shared frame contract.
 
 ## Live sound and DSP
 

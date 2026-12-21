@@ -31,16 +31,18 @@ a{color:#12655e}footer{font-size:14px;margin-top:18px}
 <main>
 <small>BETTY / Engineering study</small><h1>What powers this mixer?</h1>
 <p>Choose a setup for one unit. For a linked group, repeat the check for each box.</p>
-<div class="call"><b>Current C1 hardware</b><p>The proposed input and charging paths are disabled. The current W08 harness cannot support 3 A. The calculator assumes a future qualified connection. Keep the prototype unpowered.</p></div>
-<p><strong>Full local audio on qualified PD</strong> includes the same phantom options as AC. Try 12 mic inputs, 8 mics and 4 AUX sends, or all 12 outputs. Include fixed Main, PHONES, active AUX drivers, fan and remaining loads in the base figure. These estimates cannot enable hardware.</p>
+<div class="call"><b>Current C1 hardware</b><p>The proposed input and charging paths are disabled. W08 is signal-only. W13, U91 and the autonomous U85 patch still need qualification. The calculator assumes a future qualified connection. It excludes the proposed STATUS lamp and Thunderbolt hardware. Native audio on USB power requires a separate budget. Keep the prototype unpowered.</p></div>
+<p><strong>Full local audio at 20 V / 3 A</strong> includes the same phantom options as AC. Try 12 mic inputs, 8 mics and 4 AUX sends, or all 12 outputs. 15 V / 3 A requires explicit limited mode and up to four powered FLEX positions in total. All other contracts hold. Fixed PHONES is separate. See the <a href="USB-POWER.md">load study</a>. These estimates cannot enable hardware.</p>
 <div class="grid">
 <section><h2>Proposed setup</h2>
 <label>Group role<select id="role"><option value="solo">One BETTY</option><option value="master">Linked · network owner</option><option value="member">Linked · secondary</option></select></label>
 <label>Internal supply on this unit<select id="ac"><option value="no">Off or unavailable</option><option value="yes">AC present and rails healthy</option></select></label>
 <label>Front USB-C socket<select id="port"><option value="pc">Computer for local audio</option><option value="charger">PD charger · local mixer</option><option value="drive">USB drive · stereo files or update</option><option value="midi">MIDI controller</option><option value="device">USB audio peripheral</option><option value="charge">Phone · charge only</option><option value="phone">Phone · audio and charging</option><option value="none">Empty</option></select></label>
-<label id="pdrow">Power offered by source<select id="pd"><option value="0">Unknown or no usable PD contract</option><option value="15">5 V × 3 A · 15 W</option><option value="27">9 V × 3 A · 27 W</option><option value="45">15 V × 3 A · 45 W</option><option value="60">20 V × 3 A · 60 W</option></select></label>
+<label id="pdrow">Power offered by source<select id="pd"><option value="0">Unknown or no usable PD contract</option><option value="15">5 V × 3 A · 15 W</option><option value="27">9 V × 3 A · 27 W</option><option value="45">15 V × 3 A · 45 W</option><option value="-45">20 V × 2.25 A · 45 W · hold</option><option value="60">20 V × 3 A · 60 W</option></select></label>
 <label id="swaprow" hidden>Phone hosts audio and accepts power swap<select id="swap"><option value="no">No or unknown</option><option value="yes">Yes</option></select></label>
-<label id="loadrow">Base load with startup, AUX and margin (W), excluding P48 and USB export<input id="load" type="number" min="1" max="300" step="0.1" value="35"></label>
+<label id="loadrow">Optional total mixer bus demand (W), including margin and P48<input id="load" type="number" min="1" max="300" step="0.01" placeholder="Auto · high estimate + 20%"></label>
+<label id="auxrow">Powered mono AUX positions (0–12)<input id="auxcount" type="number" min="0" max="12" step="1" value="0"></label>
+<label id="confirmrow">45 W operating choice<select id="limited"><option value="no">Keep muted</option><option value="yes">Confirm four-position limit</option></select></label>
 <label id="microw">XLR microphones requesting P48 (0–12)<input id="p48count" type="number" min="0" max="12" step="1" value="0"></label>
 <label id="temprow" hidden>Air at the RPS-65-24, inside the case
 <select id="temp"><option value="50">25–50 °C · 65 W</option><option value="55">55 °C · 56.88 W</option><option value="60">60 °C · 48.75 W</option><option value="65">65 °C · 40.63 W</option><option value="70">70 °C · 32.50 W</option><option value="unknown">Above 70 °C or unknown · hold</option></select></label>
@@ -74,7 +76,7 @@ a{color:#12655e}footer{font-size:14px;margin-top:18px}
 <p id="auxPower"></p>
 <p><b>Design study only.</b> A line output still requires an external amplifier for headphones. MAIN proposes separate headphone drivers. Protection and loads remain unqualified. The power example below the controls is independent of the USB calculator. <a href="CONTROL-PLAN.md#mono-headphones-on-flex">Review the circuit and operating limits</a>.</p>
 </section>
-<footer><p><b>Illustrative assumptions</b> · 35 W is an editable example. USB input conversion and phone output conversion each use 90% efficiency for this example. AC estimates use the horizontal <a href="https://www.meanwell.com/Upload/PDF/RPS-65/RPS-65-SPEC.PDF#page=3">RPS-65-24 derating curve</a> at 230 V. The calculation uses the local air temperature and assumes normal cooling. Demand must include startup, RAM, accessories, losses on downstream rails and design margin. Neither the load nor the supply rating has been validated.</p>
+<footer><p><b>Illustrative assumptions</b> · Leave demand blank for the planning model. A manual total replaces it. The 20% allowance is provisional. USB input conversion and phone output conversion each use 90% efficiency for this example. AC estimates use the horizontal <a href="https://www.meanwell.com/Upload/PDF/RPS-65/RPS-65-SPEC.PDF#page=3">RPS-65-24 derating curve</a> at 230 V. The calculation uses the local air temperature and assumes normal cooling. Demand must include startup, RAM, accessories, losses on downstream rails and design margin. Neither the load nor the supply rating has been validated.</p>
 <p>A cable or laptop charging rating cannot tell you how much the computer will supply. Read the negotiated output. LINK and NETWORK carry data only. One front receptacle supports one partner at a time.</p>
 <p><a href="../research/POWER.md">Power budget and circuits</a> · <a href="../decisions/ADR-004.md">USB roles</a> · <a href="../../mechanical/board-fit.html#front">Front panel</a></p></footer></main>
 <script>
@@ -82,7 +84,7 @@ const el=id=>document.getElementById(id);
 function capacity(temp){
  return Number.isFinite(temp)&&temp>=25&&temp<=70 ? 65*(1-Math.max(0,temp-50)/40) : 0;
 }
-function evaluate({role,ac,port,pd,load,swap,temp=50}){
+function evaluate({role,ac,port,pd,load,swap,temp=50,confirmed=false,powered=0}){
  const limit=capacity(temp);
  if(ac&&!(load>=1&&load<=300))return ["Enter a load between 1 and 300 W","","","",""];
  if(ac&&(!limit||load>limit))return ["AC budget unavailable","Hold startup and USB export","Confirm local temperature and available power.","The selected supply cannot support this example.",""];
@@ -104,10 +106,14 @@ function evaluate({role,ac,port,pd,load,swap,temp=50}){
  if(pc&&ac)return ["Internal supply takes priority","AC → internal supply → BETTY",member?"USB audio suppressed on this secondary.":local,"The computer remains data host. Sense its VBUS without drawing operating power or driving it back.",""];
  if(!(load>=1&&load<=300))return ["Enter a load between 1 and 300 W","","","",""];
  if(pc||port==="charger"){
-  const usable=pd*.90,ok=pd===60&&usable>=load;
-  return [ok?"USB power candidate":"Use the internal supply",ok?"Source → USB-C → BETTY":"No qualified startup",ok?(pc?local:"One mixer. Tablet control over Wi-Fi and wired network audio. LINK disabled."):quiet,
-  ok?extra:"This study admits only the 20 V, 3 A example with adequate margin. Smaller profiles require separate qualification.",
-  pd?pd+" W offered × 90% = "+usable.toFixed(1)+" W available at the DC bus. Example margin "+(usable-load).toFixed(1)+" W.":"An unknown contract cannot authorize the main rails."];
+  const usable=Math.abs(pd)*.90,limited=pd===45;
+  const ok=usable>=load&&(pd===60||(limited&&confirmed&&Number.isInteger(powered)&&powered>=0&&powered<=4));
+  const why=pd===-45?"20 V / 2.25 A is outside both accepted contracts.":limited&&powered>4?
+    "More than four powered positions. Keep the patch and use AC or full PD.":limited&&!confirmed?
+    "Confirm limited mode first. No requests will be shed.":usable<load?"Insufficient power including margin.":"Only 15 V or 20 V at 3 A can qualify.";
+  return [ok?(limited?"Limited local candidate":"USB power candidate"):"Use the internal supply",ok?"Source → USB-C → BETTY":"No qualified startup",ok?(pc?local:"One mixer. Tablet control over Wi-Fi and wired network audio. LINK disabled."):quiet,
+  ok?extra:why,
+  pd?Math.abs(pd)+" W offered × 90% = "+usable.toFixed(1)+" W available at the DC bus. Example margin "+(usable-load).toFixed(1)+" W.":"An unknown contract cannot authorize the main rails."];
  }
  if(member&&!charge)return ["Audio unavailable on secondary","Source disabled","Use the network owner for USB audio.","Select charge only for a power-only connection.",""];
  const ok=load+18<=limit&&(charge||swap);
@@ -126,20 +132,30 @@ function refresh(){
  el("microw").hidden=!(sink||ac);
  const temp=Number(el("temp").value),base=Number(el("load").value);
  const n=el("p48count").valueAsNumber;
- const valid=Number.isInteger(n)&&n>=0&&n<=12;
- // Illustrative regulated rail with one bleed per active feed and a common divider.
- const rail=n>0?45.88*(n*(.010+45.88/22000)+.00124):0;
- const phantom=rail/.85;
- const load=base>=1&&valid?base+phantom:NaN;
- el("micbudget").textContent=!(sink||ac)?"":!valid?"Enter a whole number of microphones from 0 to 12.":n+" mic inputs leave up to "+(12-n)+" AUX outputs. Estimated P48 load "+rail.toFixed(2)+" W, or "+phantom.toFixed(2)+" W from the bus at an assumed 85% efficiency. Includes 10 mA per mic, 22 kΩ bleeds and the divider when active. Allow separately for auxiliary loads and tolerances.";
- const result=evaluate({role,port,ac,pd:+el("pd").value,load,temp,swap:el("swap").value==="yes"});
+ const a=el("auxcount").valueAsNumber,pd=+el("pd").value;
+ el("auxrow").hidden=!(sink||ac);
+ el("confirmrow").hidden=!(sink&&pd===45);
+ if(el("confirmrow").hidden)el("limited").value="no";
+ const valid=[n,a].every(i=>Number.isInteger(i)&&i>=0)&&n+a<=12;
+ // Mirror the high case in hardware/usb_budget.py. The edit box is a total.
+ const rail=48*(.00124+n*(.010+45.88/22000));
+ const analog=12*5*.082+56*10*.0028+(a+1)*(20*.0042+20*Math.SQRT2/(32*Math.PI))+1.12;
+ const digital=((4+3.14+1.5+1.5+1.3+1.5+1.5+.396+.023*n)/.88+.35)/.9;
+ const bus=2.16+analog*(1/.85-1.08/15)+rail*(1/.91-1.08/15)+digital;
+ const load=valid?(el("load").value===""?bus*1.2:base):NaN;
+ el("micbudget").textContent=!(sink||ac)?"":!valid?"Enter whole numbers totalling at most twelve powered positions.":n+" mic inputs leave up to "+(12-n)+" AUX outputs. "+a+" powered AUX selected. P48 converter load "+rail.toFixed(2)+" W. High bus estimate plus 20% = "+(bus*1.2).toFixed(2)+" W. At the USB port this needs "+(bus*1.2/.90).toFixed(2)+" W. Check peak rail currents separately.";
+ const result=evaluate({role,port,ac,pd,load,temp,swap:el("swap").value==="yes",powered:n+a,confirmed:el("limited").value==="yes"});
+ if(!valid&&(sink||ac))result[0]="Invalid FLEX patch";
  if(ac&&load>=1&&load<=300){
   const reserve=["5 V charging candidate","Host candidate"].includes(result[0])?18:0;
   result[4]=capacity(temp)?(result[4].trim()+" RPS-65-24 · "+capacity(temp).toFixed(2)+" W capacity − "+load.toFixed(2)+" W mixer − "+reserve+" W USB reserve = "+(capacity(temp)-load-reserve).toFixed(2)+" W margin.").trim():"No qualified capacity for this temperature.";
  }
  ["state","flow","audio","why","budget"].forEach((id,i)=>el(id).textContent=result[i]);
 }
-document.addEventListener("input",refresh);refresh();
+document.addEventListener("input",ev=>{
+ if(["role","ac","port","pd"].includes(ev.target.id))el("limited").value="no";
+ refresh();
+});refresh();
 const names=n=>String(n+1).padStart(2,"0");
 let aux, selected;
 function resetPatch(){

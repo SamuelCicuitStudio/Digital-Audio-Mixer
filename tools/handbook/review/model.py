@@ -124,7 +124,7 @@ def encode(cache, encoder):
     assert offset == len(data)
     assert all(
         counts[k]
-        for k in ("F01", "F12", "MAIN-R", "MAIN-L", "IEC-IN", "front", "rear", "USB-C", "WIFI-SETUP")
+        for k in ("F01", "F12", "MAIN-R", "MAIN-L", "IEC-IN", "front", "rear", "USB-C", "WIFI-SETUP", "STATUS")
     )
     result = cache / "betty.prc"
     subprocess.run(
