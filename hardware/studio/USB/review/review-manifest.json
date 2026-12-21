@@ -82,56 +82,6 @@
           "function": "CC2_B5",
           "type": "bidirectional"
         },
-        "B10": {
-          "net": "/RX1_N",
-          "function": "RX1-_B10",
-          "type": "bidirectional"
-        },
-        "B11": {
-          "net": "/RX1_P",
-          "function": "RX1+_B11",
-          "type": "bidirectional"
-        },
-        "A10": {
-          "net": "/RX2_N",
-          "function": "RX2-_A10",
-          "type": "bidirectional"
-        },
-        "A11": {
-          "net": "/RX2_P",
-          "function": "RX2+_A11",
-          "type": "bidirectional"
-        },
-        "A8": {
-          "net": "/SBU1",
-          "function": "SBU1_A8",
-          "type": "bidirectional"
-        },
-        "B8": {
-          "net": "/SBU2",
-          "function": "SBU2_B8",
-          "type": "bidirectional"
-        },
-        "A3": {
-          "net": "/TX1_N",
-          "function": "TX1-_A3",
-          "type": "bidirectional"
-        },
-        "A2": {
-          "net": "/TX1_P",
-          "function": "TX1+_A2",
-          "type": "bidirectional"
-        },
-        "B3": {
-          "net": "/TX2_N",
-          "function": "TX2-_B3",
-          "type": "bidirectional"
-        },
-        "B2": {
-          "net": "/TX2_P",
-          "function": "TX2+_B2",
-          "type": "bidirectional"
-        },
         "A7": {
           "net": "/USB_DM",
           "function": "D-_A7",
@@ -196,6 +146,56 @@
           "net": "VBUS",
           "function": "VBUS_B9",
           "type": "passive"
+        },
+        "B11": {
+          "net": "unconnected-(J1-RX1+-PadB11)",
+          "function": "RX1+_B11",
+          "type": "bidirectional+no_connect"
+        },
+        "B10": {
+          "net": "unconnected-(J1-RX1--PadB10)",
+          "function": "RX1-_B10",
+          "type": "bidirectional+no_connect"
+        },
+        "A11": {
+          "net": "unconnected-(J1-RX2+-PadA11)",
+          "function": "RX2+_A11",
+          "type": "bidirectional+no_connect"
+        },
+        "A10": {
+          "net": "unconnected-(J1-RX2--PadA10)",
+          "function": "RX2-_A10",
+          "type": "bidirectional+no_connect"
+        },
+        "A8": {
+          "net": "unconnected-(J1-SBU1-PadA8)",
+          "function": "SBU1_A8",
+          "type": "bidirectional+no_connect"
+        },
+        "B8": {
+          "net": "unconnected-(J1-SBU2-PadB8)",
+          "function": "SBU2_B8",
+          "type": "bidirectional+no_connect"
+        },
+        "A2": {
+          "net": "unconnected-(J1-TX1+-PadA2)",
+          "function": "TX1+_A2",
+          "type": "bidirectional+no_connect"
+        },
+        "A3": {
+          "net": "unconnected-(J1-TX1--PadA3)",
+          "function": "TX1-_A3",
+          "type": "bidirectional+no_connect"
+        },
+        "B2": {
+          "net": "unconnected-(J1-TX2+-PadB2)",
+          "function": "TX2+_B2",
+          "type": "bidirectional+no_connect"
+        },
+        "B3": {
+          "net": "unconnected-(J1-TX2--PadB3)",
+          "function": "TX2-_B3",
+          "type": "bidirectional+no_connect"
         }
       },
       "onBoard": true,
@@ -535,54 +535,54 @@
           "type": "passive"
         },
         "B13": {
-          "net": "/RX1_N",
+          "net": "unconnected-(U1-PA_RX1_N-PadB13)",
           "function": "PA_RX1_N_B13",
-          "type": "passive"
+          "type": "passive+no_connect"
         },
         "A13": {
-          "net": "/RX1_P",
+          "net": "unconnected-(U1-PA_RX1_P-PadA13)",
           "function": "PA_RX1_P_A13",
-          "type": "passive"
+          "type": "passive+no_connect"
         },
         "A7": {
-          "net": "/RX2_N",
+          "net": "unconnected-(U1-PA_RX2_N-PadA7)",
           "function": "PA_RX2_N_A7",
-          "type": "passive"
+          "type": "passive+no_connect"
         },
         "B7": {
-          "net": "/RX2_P",
+          "net": "unconnected-(U1-PA_RX2_P-PadB7)",
           "function": "PA_RX2_P_B7",
-          "type": "passive"
+          "type": "passive+no_connect"
         },
         "G1": {
-          "net": "/SBU1",
+          "net": "unconnected-(U1-PA_SBU1-PadG1)",
           "function": "PA_SBU1_G1",
-          "type": "passive"
+          "type": "passive+no_connect"
         },
         "G2": {
-          "net": "/SBU2",
+          "net": "unconnected-(U1-PA_SBU2-PadG2)",
           "function": "PA_SBU2_G2",
-          "type": "passive"
+          "type": "passive+no_connect"
         },
         "B11": {
-          "net": "/TX1_N",
+          "net": "unconnected-(U1-PA_TX1_N-PadB11)",
           "function": "PA_TX1_N_B11",
-          "type": "passive"
+          "type": "passive+no_connect"
         },
         "A11": {
-          "net": "/TX1_P",
+          "net": "unconnected-(U1-PA_TX1_P-PadA11)",
           "function": "PA_TX1_P_A11",
-          "type": "passive"
+          "type": "passive+no_connect"
         },
         "A9": {
-          "net": "/TX2_N",
+          "net": "unconnected-(U1-PA_TX2_N-PadA9)",
           "function": "PA_TX2_N_A9",
-          "type": "passive"
+          "type": "passive+no_connect"
         },
         "B9": {
-          "net": "/TX2_P",
+          "net": "unconnected-(U1-PA_TX2_P-PadB9)",
           "function": "PA_TX2_P_B9",
-          "type": "passive"
+          "type": "passive+no_connect"
         }
       },
       "onBoard": false,
@@ -789,16 +789,6 @@
         "PCIE_RX_P",
         "ROUTER_TX_N",
         "ROUTER_TX_P",
-        "RX1_N",
-        "RX1_P",
-        "RX2_N",
-        "RX2_P",
-        "SBU1",
-        "SBU2",
-        "TX1_N",
-        "TX1_P",
-        "TX2_N",
-        "TX2_P",
         "USB_DM",
         "USB_DP",
         "VBUS"
@@ -917,11 +907,11 @@
   "sourcePDF": "../handoff/BETTY-USB.pdf",
   "fingerprints": {
     "native": {
-      "BETTY-USB.kicad_sch": "1c0b25ca3df563d6d4d81422051bed0fdab4ac4f5e9b6b741c4d1028ec9c3264",
+      "BETTY-USB.kicad_sch": "5ed5853bd9c5070f4e06c519ae911b2c086ca3e0b6c3e96519015eb44cfcc21d",
       "BETTY-USB.kicad_pro": "7468754e5016e3d0212dcac71bf49707ca0bcc18c452d6d14531d72cb12ef1d4"
     },
-    "pdf": "b02c95a9cd6081f39c4cdf01e5ecf96a9463f90877ce4227c5a208ec3191eaae",
-    "netlist": "01e9da98ee0007db53762604e0b9e8a0d0d0220d5eced64409a51a7146553b7e"
+    "pdf": "e3ab89955f00609e78a83ec7fe5598dbd13c8a3ad9fae044cf895883664e9761",
+    "netlist": "fd0602bc813c5d2d202b9760e4dd9348cab748843d44f0e8408377c93f0c77f5"
   },
   "sourceSheets": 1,
   "sheets": [
@@ -965,7 +955,7 @@
       "sourceSheet": "BETTY-USB",
       "sourcePage": 1,
       "geometryChecks": {
-        "protectedObjects": 314,
+        "protectedObjects": 328,
         "visibleSymbols": 9,
         "clippedObjects": 0,
         "sourceEdgeObjects": 0,
@@ -1097,15 +1087,15 @@
           "reference": "U1",
           "unit": 1,
           "pads": [
-            "B13",
-            "A13",
-            "B11",
             "A11",
+            "B11",
             "A7",
             "B7",
-            "A9",
-            "B9",
             "G1",
+            "B9",
+            "A9",
+            "B13",
+            "A13",
             "G2",
             "H23",
             "H22",
@@ -1143,16 +1133,6 @@
         "PCIE_RX_P",
         "ROUTER_TX_N",
         "ROUTER_TX_P",
-        "RX1_N",
-        "RX1_P",
-        "RX2_N",
-        "RX2_P",
-        "SBU1",
-        "SBU2",
-        "TX1_N",
-        "TX1_P",
-        "TX2_N",
-        "TX2_P",
         "USB_DM",
         "USB_DP",
         "VBUS"

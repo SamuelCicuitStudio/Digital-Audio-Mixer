@@ -28,12 +28,37 @@ def slice_boxes(shape,z):
     return [(r.center.x,r.center.y,r.xlen,r.ylen) for r in (w.BoundingBox() for w in wires)]
 
 
+def inspect_xlr(fp,back,shape,cache):
+    """Compare the supplier drilling diagram and the model at five depths."""
+    # NC3MAH drawing C, component face. Include the unnumbered locator holes.
+    expected = {("1",0,0):1.6, ("2",7.62,0):1.6, ("3",3.81,0):1.2,
+                ("G",3.81,-5.08):1.2, ("",0,-8.89):1.6, ("",7.62,-13.97):1.6}
+    holes = {}
+    for pad in children(fp,"pad"):
+        x,y = first(pad,"at")[1:3]
+        holes[pad[1],x,y if back else -y] = first(pad,"drill")[1]
+    assert holes==expected and len(children(fp,"pad"))==6, ("NC3MAH drill pattern",holes)
+    spans=[]
+    for plane in (-.05,-.30,-.75,-1.20,-1.57):
+        if (fp[1],plane) not in cache:
+            cache[fp[1],plane]=slice_boxes(shape,plane)
+        sections=cache[fp[1],plane]
+        u,v,a,b=min(sections,key=lambda s:math.dist((3.81,0),s[:2]))
+        assert math.hypot(u-3.81,v)<.025, ("NC3MAH pad 3 registration",plane,u,v)
+        spans.append(round(max(a,b),3))
+    print("NC3MAH", "B" if back else "F", "pad 3 spans", spans,
+          "mm, drawing drill",holes["3",3.81,0],"mm",flush=True)
+    return max(spans)>holes["3",3.81,0]+.025
+
+
 def fitted(fp,back,shape,cache):
     # Back copper is already mirrored in native local pad coordinates.
     # Invert it here so each contact is measured against the same STEP.
     pitch=first(fp,"at")[3:]
     worst=0
     issues=set()
+    if fp[1]=="Connector_Audio:Jack_XLR_Neutrik_NC3MAH_Horizontal" and inspect_xlr(fp,back,shape,cache):
+        issues.add("check drill 3")
     checked=0
     for pad in children(fp,"pad"):
         n=pad[1]

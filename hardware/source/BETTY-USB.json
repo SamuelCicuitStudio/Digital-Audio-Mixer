@@ -149,13 +149,13 @@
           [
             "A2",
             "TX1+",
-            "TX1_P",
+            null,
             "bidirectional"
           ],
           [
             "A3",
             "TX1-",
-            "TX1_N",
+            null,
             "bidirectional"
           ],
           [
@@ -185,7 +185,7 @@
           [
             "A8",
             "SBU1",
-            "SBU1",
+            null,
             "bidirectional"
           ],
           [
@@ -197,13 +197,13 @@
           [
             "A10",
             "RX2-",
-            "RX2_N",
+            null,
             "bidirectional"
           ],
           [
             "A11",
             "RX2+",
-            "RX2_P",
+            null,
             "bidirectional"
           ],
           [
@@ -221,13 +221,13 @@
           [
             "B2",
             "TX2+",
-            "TX2_P",
+            null,
             "bidirectional"
           ],
           [
             "B3",
             "TX2-",
-            "TX2_N",
+            null,
             "bidirectional"
           ],
           [
@@ -257,7 +257,7 @@
           [
             "B8",
             "SBU2",
-            "SBU2",
+            null,
             "bidirectional"
           ],
           [
@@ -269,13 +269,13 @@
           [
             "B10",
             "RX1-",
-            "RX1_N",
+            null,
             "bidirectional"
           ],
           [
             "B11",
             "RX1+",
-            "RX1_P",
+            null,
             "bidirectional"
           ],
           [
@@ -504,77 +504,87 @@
           "MPN": "JHL8440",
           "Datasheet": "https://www.intel.com/content/www/us/en/products/sku/189982/intel-jhl8440-thunderbolt-4-controller/specifications.html",
           "Assembly": "HOLD - signal subset only, no lands, no power, no image",
-          "Evidence": "Axiomtek EIO303 U17D, sheet 5"
+          "Evidence": "EIO303 U17D and Griffin Creek B0 sheet 5. Verify B1."
         },
         "pins": [
           {
             "number": "A11",
             "name": "PA_TX1_P",
-            "net": "TX1_P",
+            "net": null,
             "type": "passive",
+            "state": "open",
             "side": "Left"
           },
           {
             "number": "B11",
             "name": "PA_TX1_N",
-            "net": "TX1_N",
+            "net": null,
             "type": "passive",
+            "state": "open",
             "side": "Left"
           },
           {
             "number": "B9",
             "name": "PA_TX2_P",
-            "net": "TX2_P",
+            "net": null,
             "type": "passive",
+            "state": "open",
             "side": "Left"
           },
           {
             "number": "A9",
             "name": "PA_TX2_N",
-            "net": "TX2_N",
+            "net": null,
             "type": "passive",
+            "state": "open",
             "side": "Left"
           },
           {
             "number": "A13",
             "name": "PA_RX1_P",
-            "net": "RX1_P",
+            "net": null,
             "type": "passive",
+            "state": "open",
             "side": "Left"
           },
           {
             "number": "B13",
             "name": "PA_RX1_N",
-            "net": "RX1_N",
+            "net": null,
             "type": "passive",
+            "state": "open",
             "side": "Left"
           },
           {
             "number": "B7",
             "name": "PA_RX2_P",
-            "net": "RX2_P",
+            "net": null,
             "type": "passive",
+            "state": "open",
             "side": "Left"
           },
           {
             "number": "A7",
             "name": "PA_RX2_N",
-            "net": "RX2_N",
+            "net": null,
             "type": "passive",
+            "state": "open",
             "side": "Left"
           },
           {
             "number": "G1",
             "name": "PA_SBU1",
-            "net": "SBU1",
+            "net": null,
             "type": "passive",
+            "state": "open",
             "side": "Left"
           },
           {
             "number": "G2",
             "name": "PA_SBU2",
-            "net": "SBU2",
+            "net": null,
             "type": "passive",
+            "state": "open",
             "side": "Left"
           },
           {
@@ -582,6 +592,7 @@
             "name": "RX0_P",
             "net": "HOST_TX_P",
             "type": "passive",
+            "state": "connected",
             "side": "Right"
           },
           {
@@ -589,6 +600,7 @@
             "name": "RX0_N",
             "net": "HOST_TX_N",
             "type": "passive",
+            "state": "connected",
             "side": "Right"
           },
           {
@@ -596,6 +608,7 @@
             "name": "TX0_P",
             "net": "ROUTER_TX_P",
             "type": "passive",
+            "state": "connected",
             "side": "Right"
           },
           {
@@ -603,6 +616,7 @@
             "name": "TX0_N",
             "net": "ROUTER_TX_N",
             "type": "passive",
+            "state": "connected",
             "side": "Right"
           },
           {
@@ -610,6 +624,7 @@
             "name": "REF_P",
             "net": "HOST_REF_P",
             "type": "passive",
+            "state": "connected",
             "side": "Right"
           },
           {
@@ -617,6 +632,7 @@
             "name": "REF_N",
             "net": "HOST_REF_N",
             "type": "passive",
+            "state": "connected",
             "side": "Right"
           }
         ]

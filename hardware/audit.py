@@ -589,10 +589,31 @@ def check(folder, library):
     for n,name in enumerate(host.W08,1):
         require(main[f"J108.{n}"]==usb[f"J2.{n}"]==name,"W08 contact "+str(n))
     require(main["J108.SH"]==usb["J2.SH"]=="GND","W08 shield")
-    for pin,net in host.CONTACT.items():
-        require(usb["J1."+pin]==net,"Socket "+pin)
+    require(len(set(host.OPEN_INTERFACE.values())) == len(host.CONTACT) == 10, "Port A roles")
+    for pin,ball in host.OPEN_INTERFACE.items():
+        require(usb["J1."+pin] is None and usb["U1."+ball] is None,
+                f"Unqualified direct connection on J1.{pin} or U1.{ball}")
     for pin,net in host.SIGNALS.items():
-        require(usb["U1."+pin]==net,"Router study "+pin)
+        if pin not in host.OPEN_INTERFACE.values():
+            require(usb["U1."+pin]==net,"Router study "+pin)
+    for name,expected in {
+        "CC1":{"J1.A5","J2.5"}, "CC2":{"J1.B5","J2.6"},
+        "USB_DM":{"J1.A7","J1.B7","J2.2"}, "USB_DP":{"J1.A6","J1.B6","J2.3"},
+    }.items():
+        require({pad for pad,net in usb.items() if net==name}==expected, "Front port "+name)
+    if folder:
+        # A singleton alone cannot prove an intentional gap. Check both printed
+        # functions and KiCad markers so swapping an open pair also fails.
+        terminals={(row["Reference"],row["Pad"]):row
+                   for row in csv_rows(folder/"USB/handoff/terminals.csv")}
+        for pin,ball in host.OPEN_INTERFACE.items():
+            role=host.CONTACT[pin]
+            contact=role.replace("_P","+").replace("_N","-")
+            for ref,pad,function in (("J1",pin,contact),("U1",ball,"PA_"+role)):
+                term=terminals[ref,pad]
+                require(term["Connection"]=="NC" and "no_connect" in term["PinType"] and
+                        term["PinName"]==function+"_"+pad, f"Front open marker {ref}.{pad}")
+        print("USB Port A: 10 contact roles, 20 intentional open ends, USB 2.0 and CC verified")
     require(len([k for k in usb if k.startswith("U1.")])==16 and
             not allparts["USB"]["U1"].get("Footprint"), "Review router before assigning lands")
     if folder:

@@ -21,7 +21,7 @@ The [gallery](studio/index.html) contains 74 KiCad sheets across six custom boar
 
 ## PCIe reference and STATUS
 
-[Page 42](studio/MAIN/handoff/BETTY-MAIN.pdf#page=42) takes PA8 through U92 and R599 to W14. [Page 49](studio/MAIN/handoff/BETTY-MAIN.pdf#page=49) separates the W08 signal tail from W13 power. Keep the native path in reset. The front USB sheet shows sixteen documented JHL8440 signals. U1 has no board lands and is excluded from the order.
+[Page 42](studio/MAIN/handoff/BETTY-MAIN.pdf#page=42) takes PA8 through U92 and R599 to W14. [Page 49](studio/MAIN/handoff/BETTY-MAIN.pdf#page=49) separates the W08 signal tail from W13 power. Keep the native path in reset. The [front USB sheet](studio/USB/handoff/BETTY-USB.pdf) shows sixteen documented JHL8440 signal positions. Ten face the socket across an intentional gap. Use the [front interface review](USB-REVIEW.md) to check coupling, protection, orientation and controller ownership. U1 has no board lands and is excluded from the order.
 
 On [page 47](studio/MAIN/handoff/BETTY-MAIN.pdf#page=47) C763–C766 sit with U1. In the [back view](studio/models.html), select each one to check the corresponding supply ball. Distances of 0.325–1.924 mm describe the XY projection of pad 1. Verify return vias and copper length during layout.
 

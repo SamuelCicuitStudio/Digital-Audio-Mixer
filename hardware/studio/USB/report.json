@@ -4,7 +4,7 @@
   "terminals": 87,
   "nativeConnectivity": "pass",
   "routeReview": {
-    "measuredLinks": 22,
+    "measuredLinks": 12,
     "bypassChecked": 0,
     "hiddenPairs": 0,
     "bypassWithWire": 0,
@@ -189,120 +189,20 @@
             "spanMm": 11.43,
             "wireMm": 11.43,
             "extraMm": 0.0
-          },
-          {
-            "net": "/RX1_N",
-            "pins": [
-              "J1.B10",
-              "U1.B13"
-            ],
-            "spanMm": 36.83,
-            "wireMm": 36.83,
-            "extraMm": 0.0
-          },
-          {
-            "net": "/RX1_P",
-            "pins": [
-              "J1.B11",
-              "U1.A13"
-            ],
-            "spanMm": 36.83,
-            "wireMm": 36.83,
-            "extraMm": 0.0
-          },
-          {
-            "net": "/RX2_N",
-            "pins": [
-              "J1.A10",
-              "U1.A7"
-            ],
-            "spanMm": 36.83,
-            "wireMm": 36.83,
-            "extraMm": 0.0
-          },
-          {
-            "net": "/RX2_P",
-            "pins": [
-              "J1.A11",
-              "U1.B7"
-            ],
-            "spanMm": 36.83,
-            "wireMm": 36.83,
-            "extraMm": 0.0
-          },
-          {
-            "net": "/SBU1",
-            "pins": [
-              "J1.A8",
-              "U1.G1"
-            ],
-            "spanMm": 36.83,
-            "wireMm": 36.83,
-            "extraMm": 0.0
-          },
-          {
-            "net": "/SBU2",
-            "pins": [
-              "J1.B8",
-              "U1.G2"
-            ],
-            "spanMm": 36.83,
-            "wireMm": 36.83,
-            "extraMm": 0.0
-          },
-          {
-            "net": "/TX1_N",
-            "pins": [
-              "J1.A3",
-              "U1.B11"
-            ],
-            "spanMm": 36.83,
-            "wireMm": 36.83,
-            "extraMm": 0.0
-          },
-          {
-            "net": "/TX1_P",
-            "pins": [
-              "J1.A2",
-              "U1.A11"
-            ],
-            "spanMm": 36.83,
-            "wireMm": 36.83,
-            "extraMm": 0.0
-          },
-          {
-            "net": "/TX2_N",
-            "pins": [
-              "J1.B3",
-              "U1.A9"
-            ],
-            "spanMm": 36.83,
-            "wireMm": 36.83,
-            "extraMm": 0.0
-          },
-          {
-            "net": "/TX2_P",
-            "pins": [
-              "J1.B2",
-              "U1.B9"
-            ],
-            "spanMm": 36.83,
-            "wireMm": 36.83,
-            "extraMm": 0.0
           }
         ],
         "bypass": [],
         "findings": []
       },
       "metrics": {
-        "wires": 88,
+        "wires": 78,
         "buses": 0,
         "busEntries": 0,
         "junctions": 13,
         "wireTees": 13,
         "pinTees": 0,
         "maxDegree": 3,
-        "noConnects": 1,
+        "noConnects": 21,
         "busTees": 0,
         "fourWay": 0,
         "unsplit": 0,
@@ -312,26 +212,26 @@
         "grounds": 12,
         "capacitors": 2,
         "verticalCapacitors": 0,
-        "localLabels": 30,
+        "localLabels": 20,
         "globalLabels": 0,
         "hierarchicalLabels": 0,
         "labelOnlyNets": 2,
         "splitSignalPaths": 2,
-        "labels": 30,
+        "labels": 20,
         "sheets": 0,
         "sheetPins": 0,
         "rectangles": 1,
-        "notes": 13,
-        "drawnWireMm": 1652.27,
+        "notes": 20,
+        "drawnWireMm": 1283.97,
         "wireCrossings": 0,
         "namedBusBranches": 0,
-        "wiredPinGroups": 27
+        "wiredPinGroups": 17
       },
       "inkReview": {
         "svg": "BETTY-USB.svg",
         "status": "clear",
-        "texts": 227,
-        "wireSegments": 88,
+        "texts": 224,
+        "wireSegments": 78,
         "warnings": [],
         "coverage": {
           "complete": true,
@@ -571,16 +471,6 @@
         "PCIE_RX_P",
         "ROUTER_TX_N",
         "ROUTER_TX_P",
-        "RX1_N",
-        "RX1_P",
-        "RX2_N",
-        "RX2_P",
-        "SBU1",
-        "SBU2",
-        "TX1_N",
-        "TX1_P",
-        "TX2_N",
-        "TX2_P",
         "USB_DM",
         "USB_DP",
         "VBUS"
@@ -622,7 +512,7 @@
       }
     ],
     "paths": {
-      "measuredLinks": 22,
+      "measuredLinks": 12,
       "bypassChecked": 0,
       "hiddenPairs": 0,
       "bypassWithWire": 0,
@@ -661,7 +551,7 @@
     "preferredPairs": 0,
     "splitPairs": [],
     "wireCrossings": 0,
-    "drawnWireMm": 1652.27,
+    "drawnWireMm": 1283.97,
     "printedConflicts": 0
   },
   "planning": {
@@ -699,7 +589,7 @@
             }
           ],
           "paths": {
-            "measuredLinks": 22,
+            "measuredLinks": 12,
             "bypassChecked": 0,
             "hiddenPairs": 0,
             "bypassWithWire": 0,
@@ -738,7 +628,7 @@
           "preferredPairs": 0,
           "splitPairs": [],
           "wireCrossings": 0,
-          "drawnWireMm": 1652.27,
+          "drawnWireMm": 1283.97,
           "printedConflicts": 0
         },
         "costs": {
@@ -879,7 +769,7 @@
         },
         {
           "page": 1,
-          "slot": 20,
+          "slot": 10,
           "pins": [
             "J2.5"
           ],
@@ -906,7 +796,7 @@
         },
         {
           "page": 1,
-          "slot": 21,
+          "slot": 11,
           "pins": [
             "J2.6"
           ],
@@ -925,7 +815,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 37,
+          "slot": 27,
           "pins": [
             "J2.17",
             "U1.F23"
@@ -945,7 +835,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 36,
+          "slot": 26,
           "pins": [
             "J2.16",
             "U1.F22"
@@ -965,7 +855,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 38,
+          "slot": 28,
           "pins": [
             "J2.19",
             "R1.1"
@@ -985,7 +875,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 31,
+          "slot": 21,
           "pins": [
             "J2.11",
             "U1.H22"
@@ -1005,7 +895,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 30,
+          "slot": 20,
           "pins": [
             "J2.10",
             "U1.H23"
@@ -1025,7 +915,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 42,
+          "slot": 32,
           "pins": [
             "J3.1",
             "RV1.1"
@@ -1045,7 +935,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 44,
+          "slot": 34,
           "pins": [
             "J3.3",
             "RV1.3"
@@ -1065,7 +955,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 43,
+          "slot": 33,
           "pins": [
             "J3.2",
             "RV1.2"
@@ -1085,7 +975,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 35,
+          "slot": 25,
           "pins": [
             "C2.2",
             "J2.14"
@@ -1105,7 +995,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 33,
+          "slot": 23,
           "pins": [
             "C1.2",
             "J2.13"
@@ -1125,7 +1015,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 34,
+          "slot": 24,
           "pins": [
             "C2.1",
             "U1.K22"
@@ -1145,210 +1035,10 @@
       "groups": [
         {
           "page": 1,
-          "slot": 32,
+          "slot": 22,
           "pins": [
             "C1.1",
             "U1.K23"
-          ],
-          "segments": 1
-        }
-      ],
-      "unlocated": [],
-      "path": "continuous wire"
-    },
-    {
-      "net": "/RX1_N",
-      "pins": {
-        "J1.B10": "RX1-_B10",
-        "U1.B13": "PA_RX1_N_B13"
-      },
-      "groups": [
-        {
-          "page": 1,
-          "slot": 8,
-          "pins": [
-            "J1.B10",
-            "U1.B13"
-          ],
-          "segments": 1
-        }
-      ],
-      "unlocated": [],
-      "path": "continuous wire"
-    },
-    {
-      "net": "/RX1_P",
-      "pins": {
-        "J1.B11": "RX1+_B11",
-        "U1.A13": "PA_RX1_P_A13"
-      },
-      "groups": [
-        {
-          "page": 1,
-          "slot": 9,
-          "pins": [
-            "J1.B11",
-            "U1.A13"
-          ],
-          "segments": 1
-        }
-      ],
-      "unlocated": [],
-      "path": "continuous wire"
-    },
-    {
-      "net": "/RX2_N",
-      "pins": {
-        "J1.A10": "RX2-_A10",
-        "U1.A7": "PA_RX2_N_A7"
-      },
-      "groups": [
-        {
-          "page": 1,
-          "slot": 12,
-          "pins": [
-            "J1.A10",
-            "U1.A7"
-          ],
-          "segments": 1
-        }
-      ],
-      "unlocated": [],
-      "path": "continuous wire"
-    },
-    {
-      "net": "/RX2_P",
-      "pins": {
-        "J1.A11": "RX2+_A11",
-        "U1.B7": "PA_RX2_P_B7"
-      },
-      "groups": [
-        {
-          "page": 1,
-          "slot": 13,
-          "pins": [
-            "J1.A11",
-            "U1.B7"
-          ],
-          "segments": 1
-        }
-      ],
-      "unlocated": [],
-      "path": "continuous wire"
-    },
-    {
-      "net": "/SBU1",
-      "pins": {
-        "J1.A8": "SBU1_A8",
-        "U1.G1": "PA_SBU1_G1"
-      },
-      "groups": [
-        {
-          "page": 1,
-          "slot": 16,
-          "pins": [
-            "J1.A8",
-            "U1.G1"
-          ],
-          "segments": 1
-        }
-      ],
-      "unlocated": [],
-      "path": "continuous wire"
-    },
-    {
-      "net": "/SBU2",
-      "pins": {
-        "J1.B8": "SBU2_B8",
-        "U1.G2": "PA_SBU2_G2"
-      },
-      "groups": [
-        {
-          "page": 1,
-          "slot": 17,
-          "pins": [
-            "J1.B8",
-            "U1.G2"
-          ],
-          "segments": 1
-        }
-      ],
-      "unlocated": [],
-      "path": "continuous wire"
-    },
-    {
-      "net": "/TX1_N",
-      "pins": {
-        "J1.A3": "TX1-_A3",
-        "U1.B11": "PA_TX1_N_B11"
-      },
-      "groups": [
-        {
-          "page": 1,
-          "slot": 10,
-          "pins": [
-            "J1.A3",
-            "U1.B11"
-          ],
-          "segments": 1
-        }
-      ],
-      "unlocated": [],
-      "path": "continuous wire"
-    },
-    {
-      "net": "/TX1_P",
-      "pins": {
-        "J1.A2": "TX1+_A2",
-        "U1.A11": "PA_TX1_P_A11"
-      },
-      "groups": [
-        {
-          "page": 1,
-          "slot": 11,
-          "pins": [
-            "J1.A2",
-            "U1.A11"
-          ],
-          "segments": 1
-        }
-      ],
-      "unlocated": [],
-      "path": "continuous wire"
-    },
-    {
-      "net": "/TX2_N",
-      "pins": {
-        "J1.B3": "TX2-_B3",
-        "U1.A9": "PA_TX2_N_A9"
-      },
-      "groups": [
-        {
-          "page": 1,
-          "slot": 14,
-          "pins": [
-            "J1.B3",
-            "U1.A9"
-          ],
-          "segments": 1
-        }
-      ],
-      "unlocated": [],
-      "path": "continuous wire"
-    },
-    {
-      "net": "/TX2_P",
-      "pins": {
-        "J1.B2": "TX2+_B2",
-        "U1.B9": "PA_TX2_P_B9"
-      },
-      "groups": [
-        {
-          "page": 1,
-          "slot": 15,
-          "pins": [
-            "J1.B2",
-            "U1.B9"
           ],
           "segments": 1
         }
@@ -1375,7 +1065,7 @@
         },
         {
           "page": 1,
-          "slot": 18,
+          "slot": 8,
           "pins": [
             "J2.2"
           ],
@@ -1404,7 +1094,7 @@
         },
         {
           "page": 1,
-          "slot": 19,
+          "slot": 9,
           "pins": [
             "J2.3"
           ],
@@ -1434,7 +1124,7 @@
         },
         {
           "page": 1,
-          "slot": 25,
+          "slot": 15,
           "pins": [
             "J2.8"
           ],
@@ -1504,7 +1194,7 @@
         },
         {
           "page": 1,
-          "slot": 22,
+          "slot": 12,
           "pins": [
             "J2.1"
           ],
@@ -1515,7 +1205,7 @@
         },
         {
           "page": 1,
-          "slot": 23,
+          "slot": 13,
           "pins": [
             "J2.4"
           ],
@@ -1526,7 +1216,7 @@
         },
         {
           "page": 1,
-          "slot": 24,
+          "slot": 14,
           "pins": [
             "J2.7"
           ],
@@ -1537,7 +1227,7 @@
         },
         {
           "page": 1,
-          "slot": 26,
+          "slot": 16,
           "pins": [
             "J2.9"
           ],
@@ -1548,7 +1238,7 @@
         },
         {
           "page": 1,
-          "slot": 27,
+          "slot": 17,
           "pins": [
             "J2.12"
           ],
@@ -1559,7 +1249,7 @@
         },
         {
           "page": 1,
-          "slot": 28,
+          "slot": 18,
           "pins": [
             "J2.15"
           ],
@@ -1570,7 +1260,7 @@
         },
         {
           "page": 1,
-          "slot": 29,
+          "slot": 19,
           "pins": [
             "J2.18"
           ],
@@ -1581,7 +1271,7 @@
         },
         {
           "page": 1,
-          "slot": 39,
+          "slot": 29,
           "pins": [
             "R1.2"
           ],
@@ -1592,7 +1282,7 @@
         },
         {
           "page": 1,
-          "slot": 40,
+          "slot": 30,
           "pins": [
             "J2.20",
             "J2.21",
@@ -1613,7 +1303,7 @@
         },
         {
           "page": 1,
-          "slot": 41,
+          "slot": 31,
           "pins": [
             "J2.SH"
           ],
@@ -1656,6 +1346,196 @@
       "path": "continuous wire"
     },
     {
+      "net": "unconnected-(J1-RX1+-PadB11)",
+      "pins": {
+        "J1.B11": "RX1+_B11"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 44,
+          "pins": [
+            "J1.B11"
+          ],
+          "segments": 0,
+          "noConnect": true
+        }
+      ],
+      "unlocated": [],
+      "path": "no connect"
+    },
+    {
+      "net": "unconnected-(J1-RX1--PadB10)",
+      "pins": {
+        "J1.B10": "RX1-_B10"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 43,
+          "pins": [
+            "J1.B10"
+          ],
+          "segments": 0,
+          "noConnect": true
+        }
+      ],
+      "unlocated": [],
+      "path": "no connect"
+    },
+    {
+      "net": "unconnected-(J1-RX2+-PadA11)",
+      "pins": {
+        "J1.A11": "RX2+_A11"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 39,
+          "pins": [
+            "J1.A11"
+          ],
+          "segments": 0,
+          "noConnect": true
+        }
+      ],
+      "unlocated": [],
+      "path": "no connect"
+    },
+    {
+      "net": "unconnected-(J1-RX2--PadA10)",
+      "pins": {
+        "J1.A10": "RX2-_A10"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 38,
+          "pins": [
+            "J1.A10"
+          ],
+          "segments": 0,
+          "noConnect": true
+        }
+      ],
+      "unlocated": [],
+      "path": "no connect"
+    },
+    {
+      "net": "unconnected-(J1-SBU1-PadA8)",
+      "pins": {
+        "J1.A8": "SBU1_A8"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 37,
+          "pins": [
+            "J1.A8"
+          ],
+          "segments": 0,
+          "noConnect": true
+        }
+      ],
+      "unlocated": [],
+      "path": "no connect"
+    },
+    {
+      "net": "unconnected-(J1-SBU2-PadB8)",
+      "pins": {
+        "J1.B8": "SBU2_B8"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 42,
+          "pins": [
+            "J1.B8"
+          ],
+          "segments": 0,
+          "noConnect": true
+        }
+      ],
+      "unlocated": [],
+      "path": "no connect"
+    },
+    {
+      "net": "unconnected-(J1-TX1+-PadA2)",
+      "pins": {
+        "J1.A2": "TX1+_A2"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 35,
+          "pins": [
+            "J1.A2"
+          ],
+          "segments": 0,
+          "noConnect": true
+        }
+      ],
+      "unlocated": [],
+      "path": "no connect"
+    },
+    {
+      "net": "unconnected-(J1-TX1--PadA3)",
+      "pins": {
+        "J1.A3": "TX1-_A3"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 36,
+          "pins": [
+            "J1.A3"
+          ],
+          "segments": 0,
+          "noConnect": true
+        }
+      ],
+      "unlocated": [],
+      "path": "no connect"
+    },
+    {
+      "net": "unconnected-(J1-TX2+-PadB2)",
+      "pins": {
+        "J1.B2": "TX2+_B2"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 40,
+          "pins": [
+            "J1.B2"
+          ],
+          "segments": 0,
+          "noConnect": true
+        }
+      ],
+      "unlocated": [],
+      "path": "no connect"
+    },
+    {
+      "net": "unconnected-(J1-TX2--PadB3)",
+      "pins": {
+        "J1.B3": "TX2-_B3"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 41,
+          "pins": [
+            "J1.B3"
+          ],
+          "segments": 0,
+          "noConnect": true
+        }
+      ],
+      "unlocated": [],
+      "path": "no connect"
+    },
+    {
       "net": "unconnected-(RV1-Mount-PadMP)",
       "pins": {
         "RV1.MP": "Mount_MP"
@@ -1663,9 +1543,199 @@
       "groups": [
         {
           "page": 1,
-          "slot": 45,
+          "slot": 55,
           "pins": [
             "RV1.MP"
+          ],
+          "segments": 0,
+          "noConnect": true
+        }
+      ],
+      "unlocated": [],
+      "path": "no connect"
+    },
+    {
+      "net": "unconnected-(U1-PA_RX1_N-PadB13)",
+      "pins": {
+        "U1.B13": "PA_RX1_N_B13"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 52,
+          "pins": [
+            "U1.B13"
+          ],
+          "segments": 0,
+          "noConnect": true
+        }
+      ],
+      "unlocated": [],
+      "path": "no connect"
+    },
+    {
+      "net": "unconnected-(U1-PA_RX1_P-PadA13)",
+      "pins": {
+        "U1.A13": "PA_RX1_P_A13"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 53,
+          "pins": [
+            "U1.A13"
+          ],
+          "segments": 0,
+          "noConnect": true
+        }
+      ],
+      "unlocated": [],
+      "path": "no connect"
+    },
+    {
+      "net": "unconnected-(U1-PA_RX2_N-PadA7)",
+      "pins": {
+        "U1.A7": "PA_RX2_N_A7"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 47,
+          "pins": [
+            "U1.A7"
+          ],
+          "segments": 0,
+          "noConnect": true
+        }
+      ],
+      "unlocated": [],
+      "path": "no connect"
+    },
+    {
+      "net": "unconnected-(U1-PA_RX2_P-PadB7)",
+      "pins": {
+        "U1.B7": "PA_RX2_P_B7"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 48,
+          "pins": [
+            "U1.B7"
+          ],
+          "segments": 0,
+          "noConnect": true
+        }
+      ],
+      "unlocated": [],
+      "path": "no connect"
+    },
+    {
+      "net": "unconnected-(U1-PA_SBU1-PadG1)",
+      "pins": {
+        "U1.G1": "PA_SBU1_G1"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 49,
+          "pins": [
+            "U1.G1"
+          ],
+          "segments": 0,
+          "noConnect": true
+        }
+      ],
+      "unlocated": [],
+      "path": "no connect"
+    },
+    {
+      "net": "unconnected-(U1-PA_SBU2-PadG2)",
+      "pins": {
+        "U1.G2": "PA_SBU2_G2"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 54,
+          "pins": [
+            "U1.G2"
+          ],
+          "segments": 0,
+          "noConnect": true
+        }
+      ],
+      "unlocated": [],
+      "path": "no connect"
+    },
+    {
+      "net": "unconnected-(U1-PA_TX1_N-PadB11)",
+      "pins": {
+        "U1.B11": "PA_TX1_N_B11"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 46,
+          "pins": [
+            "U1.B11"
+          ],
+          "segments": 0,
+          "noConnect": true
+        }
+      ],
+      "unlocated": [],
+      "path": "no connect"
+    },
+    {
+      "net": "unconnected-(U1-PA_TX1_P-PadA11)",
+      "pins": {
+        "U1.A11": "PA_TX1_P_A11"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 45,
+          "pins": [
+            "U1.A11"
+          ],
+          "segments": 0,
+          "noConnect": true
+        }
+      ],
+      "unlocated": [],
+      "path": "no connect"
+    },
+    {
+      "net": "unconnected-(U1-PA_TX2_N-PadA9)",
+      "pins": {
+        "U1.A9": "PA_TX2_N_A9"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 51,
+          "pins": [
+            "U1.A9"
+          ],
+          "segments": 0,
+          "noConnect": true
+        }
+      ],
+      "unlocated": [],
+      "path": "no connect"
+    },
+    {
+      "net": "unconnected-(U1-PA_TX2_P-PadB9)",
+      "pins": {
+        "U1.B9": "PA_TX2_P_B9"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 50,
+          "pins": [
+            "U1.B9"
           ],
           "segments": 0,
           "noConnect": true
@@ -1701,11 +1771,11 @@
       "netlist": 2,
       "svg": 2
     },
-    "seconds": 2.5221,
+    "seconds": 2.2233,
     "fallbacks": []
   },
   "drawingSHA256": {
-    "BETTY-USB.kicad_sch": "1c0b25ca3df563d6d4d81422051bed0fdab4ac4f5e9b6b741c4d1028ec9c3264",
+    "BETTY-USB.kicad_sch": "5ed5853bd9c5070f4e06c519ae911b2c086ca3e0b6c3e96519015eb44cfcc21d",
     "BETTY-USB.kicad_pro": "7468754e5016e3d0212dcac71bf49707ca0bcc18c452d6d14531d72cb12ef1d4"
   },
   "plots": [

@@ -20,7 +20,7 @@ For a direct view of the cable, open [TOP J8 pin 1](studio/TOP/index.html#trace=
 
 Start at [MAIN page 49](studio/MAIN/handoff/BETTY-MAIN.pdf#page=49). Select [FPGA TX+ at D7](studio/MAIN/index.html#trace=U1.D7), cross C759 to [J108.10](studio/MAIN/index.html#trace=J108.10) and follow the same contact on [USB J2.10](studio/USB/index.html#trace=J2.10). The opposite direction starts at the router, crosses C1 on USB and returns through [USB J2.13](studio/USB/index.html#trace=J2.13) to [MAIN J108.13](studio/MAIN/index.html#trace=J108.13) and U1.D9. The negative halves use 11 and 14. Pages 50 and 51 show the transceiver supplies and clock study.
 
-The [host interface](../docs/architecture/HOST-TRANSPORT.md#interface-drawing-and-holds) keeps STM32 USB 2.0 and adds a direct FPGA PCIe lane. JHL8440 is a signal study on the USB/LEVEL board. Do not fabricate from this subset. No power or reset release is approved. The [reference archive](../third_party/host_transport/README.md) explains the source boundaries. Front STATUS goes directly to J114 on MAIN through W14, with PA8 and the U92 translator.
+The [host interface](../docs/architecture/HOST-TRANSPORT.md#interface-drawing-and-holds) keeps STM32 USB 2.0 and adds a direct FPGA PCIe lane. JHL8440 is a signal study on the USB/LEVEL board. The [front interface review](USB-REVIEW.md) maps all ten intentionally open socket contacts to the candidate router and identifies the missing circuits. Do not fabricate from this subset. No power or reset release is approved. The [reference archive](../third_party/host_transport/README.md) explains the source boundaries. Front STATUS goes directly to J114 on MAIN through W14, with PA8 and the U92 translator.
 
 ## Power entry and W09
 

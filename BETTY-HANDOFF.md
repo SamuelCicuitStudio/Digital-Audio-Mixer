@@ -10,7 +10,7 @@ Edit the mixer once in [control-ui](control-ui/README.md). The [shared Flutter p
 
 Open the [schematic review](hardware/README.md#main-and-usb-review) for both projects. Start with MAIN sheets 42, 47 and 49–51 and the single USB sheet. Cross-probe W08 in the [placement viewer](hardware/studio/placement.html) and compare the GTP supply pads in the [model viewer](hardware/studio/models.html). The board and enclosure share H2 at PCB (139.3, 80) mm. The 87.4 mm W13 guide passes below NET, outside the right edge of MAIN and then underneath. Verify the 0.45 mm nominal clearance from W08 to P2.
 
-The exported netlists match the FPGA synthesis pin report and the STM32 pin configuration. USB U1 is a 16-signal JHL8440 study. Hold PERST# low and leave U95 unpopulated. The router still needs the complete supplier design, power and management paths, clocks, reset and a verified footprint. The boards are unrouted.
+The exported netlists match the FPGA synthesis pin report and the STM32 pin configuration. USB U1 is a 16-signal JHL8440 study. The [front review](hardware/USB-REVIEW.md) identifies ten intentionally open port connections and the six wired lane and clock signals. Hold PERST# low and leave U95 unpopulated. The router still needs the complete supplier design, power and management paths, clocks, reset and a verified footprint. The boards are unrouted.
 
 ## New transport and front panel review
 

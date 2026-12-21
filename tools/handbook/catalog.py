@@ -358,6 +358,7 @@ CHAPTERS = [
                 "hardware/studio/index.html",
                 "hardware/studio/harness.csv",
                 "hardware/REVIEW.md",
+                "hardware/USB-REVIEW.md",
                 "hardware/MAIN-POWER-REVIEW.md",
                 "hardware/traceforge-feedback/README.md",
             ],
