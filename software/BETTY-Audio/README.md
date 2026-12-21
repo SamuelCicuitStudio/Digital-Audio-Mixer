@@ -40,13 +40,15 @@ For manual diagnostics, `--list` shows active Windows capture and playback endpo
 
 The [PCIe test](tests/test_periods.cpp) reads [512 captured AXI beats](tests/pcie-v1.txt) from the [RTL bench](../../fpga/simulation/live/tb_pcie.v). Regenerate with `bash fpga/scripts/pcie.sh` from the repository root after building the endpoint IP and test vectors. Compare `fpga/build/native/pcie-v1.txt` to the checked-in fixture. Investigate any change before accepting it. The 96 kHz trace has 2,048 bytes per direction. Separate synthetic tests cover both rates.
 
+The [supervisor test](tests/test_supervisor.cpp) replays [five SPI, token and BAR observations](tests/pcie-grants.txt) through the STM32 policy and Windows audio code together. The host requires a matching supervisor session. The last observation contains an underrun while the endpoint still reports active. The driver must withhold its heartbeat and stop delivery immediately. Compare both trace files after rerunning the bench. The power inputs are simulated.
+
 ## Channel order
 
 [Channel mapping](src/channel_map.hpp) is shared by the stream tests and Windows USB planner. USB Universal and PCIe preserve socket numbers 1–12 in both directions and disable the unused side. USB Direct and NETWORK list enabled sockets in ascending order within each member. Member order follows the selected serial list. A different gateway must not renumber tracks. A six-unit 8/4 rack maps the ninth capture to unit 2 socket 1 and the 24th playback to unit 6 socket 12. Tests cover 4,096 rack patterns and every native FLEX mask.
 
 ## What builds today
 
-The Windows x64 build passed 10 standalone checks and 12 with STM32 and FPGA comparisons on 21 December 2026. [Socket tests](tests/test_udp.cpp) use only 127.0.0.1 and 127.0.0.2. [Packet tests](tests/test_wasapi.cpp) and the [worker test](tests/test_usb_worker.cpp) use simulated audio endpoints. No physical recording or measured latency is claimed.
+The Windows x64 build passed 10 standalone checks and 13 with STM32 and FPGA comparisons on 21 December 2026. [Socket tests](tests/test_udp.cpp) use only 127.0.0.1 and 127.0.0.2. [Packet tests](tests/test_wasapi.cpp) and the [worker test](tests/test_usb_worker.cpp) use simulated audio endpoints. No physical recording or measured latency is claimed.
 
 [Host tests](tests/test_host.cpp) and [C frame tests](tests/test_frames.c) produce `betty_host_test.exe` and `betty_pcie_test.exe` in the local ignored `build` directory. They check 48 and 96 kHz, all FLEX masks, stable slot numbering, signed PCM, stale tokens, damaged packets and counter wrap. On a discontinuity, stop and establish fresh cursors. Never submit an invalid packet.
 

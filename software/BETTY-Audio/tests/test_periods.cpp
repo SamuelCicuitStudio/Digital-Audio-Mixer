@@ -20,6 +20,7 @@ Report offer(Periods& engine,unsigned rate,unsigned frames,unsigned mask) {
     r.attached=r.clock_locked=r.power_admitted=r.owner_granted=r.exact_format=true;
     r.tunnel_authorized=r.native_budget_verified=r.sai_stopped=true;
     const uint32_t token=rate==96000 ? 0xb1010002u : 0xb1000002u;
+    r.native_session=2;
     r.endpoint={BETTY_ABI_V1,token,3,token,true,true};
     auto d=engine.observe(r,2);
     CHECK(!d.deliver && d.heartbeat==token);

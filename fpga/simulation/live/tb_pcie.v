@@ -4,9 +4,11 @@ module tb_pcie;
 `ifdef BETTY_HOST_FIXTURE
     // Export one completed 96 kHz H2C period followed by its C2H period.
     // Each line is one AXI beat. The low byte occupies the lowest address.
-    integer fixture;
+    integer fixture, grants;
     initial begin
         fixture=$fopen("build/native/pcie-v1.txt","w");
+        grants=$fopen("build/native/pcie-grants.txt","w");
+        if(!grants) $fatal(1,"cannot create grant trace");
         if(!fixture) $fatal(1,"cannot create host fixture");
     end
 `endif
@@ -76,9 +78,15 @@ module tb_pcie;
         input [15:0] id;
         begin
             repeat(20) @(negedge clk);
+`ifdef BETTY_HOST_FIXTURE
+            if(id==2) $fdisplay(grants,"%08x %08x %08x",status,token,state);
+`endif
             spi({16'hb701,id});
             repeat(9) @(negedge pclk);
             check(token=={8'hb1,7'd0,rate96,id},"session offer");
+`ifdef BETTY_HOST_FIXTURE
+            if(id==2) $fdisplay(grants,"%08x %08x %08x",status,token,state);
+`endif
         end
     endtask
     function [23:0] sample;
@@ -108,6 +116,9 @@ module tb_pcie;
             for(seq=0;seq<32;seq=seq+1) frame(seq);
             repeat(9) @(negedge clk);
             check(status[4] && !active && received==32,"prefill and no implicit start");
+`ifdef BETTY_HOST_FIXTURE
+            if(token==32'hb1010002) $fdisplay(grants,"%08x %08x %08x",status,token,state);
+`endif
             spi({16'hb703,token[15:0]});
             check(!active,"mid-frame grant");
             pulse;
@@ -147,6 +158,9 @@ module tb_pcie;
             for(lane=0;lane<12;lane=lane+1)
                 check(playback[24*lane+:24]==sample(seq,lane),"playback slot");
             repeat(6) @(negedge pclk);
+`ifdef BETTY_HOST_FIXTURE
+            if(seq==0) $fdisplay(grants,"%08x %08x %08x",status,token,state);
+`endif
             for(n=0;n<8;n=n+1) begin
                 held=cdata;
                 repeat(2) @(negedge pclk);
@@ -165,6 +179,10 @@ module tb_pcie;
         $fclose(fixture);
 `endif
         pulse;check(!active && !valid && status[7],"underrun");
+`ifdef BETTY_HOST_FIXTURE
+        $fdisplay(grants,"%08x %08x %08x",status,token,state);
+        $fclose(grants);
+`endif
         spi(32'hb7010002);check(!status[1],"replay");
         prepare(3);post(token,15,1);
         hvalid=1;hlast=1;hdata={32'd0,token};

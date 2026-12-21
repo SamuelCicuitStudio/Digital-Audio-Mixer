@@ -49,7 +49,7 @@ This fixes the intended behaviour and the order of development. No distributable
 
 ## Admission and failure behaviour
 
-The [C++ stream model](../../software/BETTY-Audio/README.md#select-and-stop-a-stream) tests one explicit choice, readiness, timeout, loss and teardown on synthetic reports. The host cannot authorize its own transport. The [Windows backends](../../software/BETTY-Audio/README.md#windows-audio-backends) implement WASAPI callbacks and endpoint shutdown, Winsock packet transport and PCIe period conversion. The Windows build passed 12 checks with locally generated grants, loopback and RTL data. The authenticated device reports, actual DMA completions, clock discipline and DAW drivers remain open.
+The [C++ stream model](../../software/BETTY-Audio/README.md#select-and-stop-a-stream) tests one explicit choice, readiness, timeout, loss and teardown on synthetic reports. The host cannot authorize its own transport. The [Windows backends](../../software/BETTY-Audio/README.md#windows-audio-backends) implement WASAPI callbacks and endpoint shutdown, Winsock packet transport and PCIe period conversion. The Windows build passed 13 checks with locally generated grants, loopback and RTL data. The authenticated device reports, actual DMA completions, clock discipline and DAW drivers remain open.
 
 Use the [power policy](USB-POWER.md) before offering audio. Healthy AC permits linked operation. For one local unit the C1 full target is 20 V / 3 A including up to twelve phantom or powered AUX positions in any legal patch. At 15 V / 3 A require fresh confirmation and at most four combined. Reject a fifth without dropping another socket. Other contracts stay held. Revoke on power loss. There is no battery.
 

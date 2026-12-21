@@ -9,6 +9,7 @@ iverilog -g2001 -Wall -DBETTY_HOST_FIXTURE -s tb_pcie -o build/native/stream rtl
 vvp build/native/stream | tee build/native/stream.log
 grep -q '^PASS pcie ' build/native/stream.log
 test "$(wc -l < build/native/pcie-v1.txt)" = 512
+test "$(wc -l < build/native/pcie-grants.txt)" = 5
 w=build/native
 printf '%s\n' '`timescale 1ns/1ps' 'module IBUFDS_GTE2(input I,IB,CEB,output O,ODIV2);endmodule' > "$w/clock.v"
 flags=(-g2001 -Wall -DBETTY_PCIE -DBETTY_LIVE -DBETTY_AUX_PREVIEW -DBETTY_POWER_PREVIEW -DBETTY_PD_LIMITS)
