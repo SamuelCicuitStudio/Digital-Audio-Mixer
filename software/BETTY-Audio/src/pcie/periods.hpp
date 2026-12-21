@@ -71,6 +71,8 @@ public:
     uint64_t attempt() const { return gate_.attempt(); }
     Phase phase() const { return gate_.phase(); }
     unsigned periods() const { return count_; }
+    // Also called by the transfer timer when no completions arrive.
+    Result poll(uint64_t now_ms) { return check(now_ms,true); }
     Reason begin(const Selection& s,uint64_t now_ms,uint64_t expires_ms) {
         if(s.config.path!=Path::native) return Reason::invalid_selection;
         auto why=gate_.begin(s,now_ms,expires_ms);

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-#include "pcie/periods.hpp"
+#include "pcie/transfers.hpp"
 #include <cstdio>
 #include <cstdlib>
 #include <fstream>
@@ -25,7 +25,8 @@ void exercise(const std::array<Observation,5>& trace,bool ac,bool veto) {
     sample.contract_mv=20000;
     sample.contract_ma=sample.cable_ma=sample.path_ma=4000;
     const Selection s{{Path::native,Layout::universal,96000,1,{0xff}},128,42,7,{42}};
-    Periods engine;
+    Transfers engine;
+    Ticket capture{},playback{};
     CHECK(engine.begin(s,0,50)==Reason::none);
     Report report{};
     report.actual=s;
@@ -57,20 +58,32 @@ void exercise(const std::array<Observation,5>& trace,bool ac,bool veto) {
             // loss. A stale BAR alone must never keep PCM delivery alive.
             CHECK(obs.state==23 && !command && stm.phase==BETTY_IDLE);
             CHECK(decision.teardown && !decision.deliver && !decision.heartbeat);
-            CHECK(engine.next(packet,i+1)!=Result::ok && packet==Packet{});
-            CHECK(engine.drained(report.attempt,true,true));
+            Ticket canceled{};
+            CHECK(engine.playback(canceled,packet,12,i+1)==Result::inactive && packet==Packet{});
+            CHECK(!engine.drained(report.attempt,true));
+            CHECK(engine.recorded(capture,nullptr,0,false,i+1)==Result::inactive);
+            if(!veto) {
+                CHECK(!engine.drained(report.attempt,true));
+                CHECK(engine.played(playback,packet.size(),true,i+1)==Result::inactive);
+            }
+            CHECK(engine.drained(report.attempt,true));
             return;
         }
         CHECK(!decision.teardown && decision.heartbeat==obs.token);
         if(i==1) {
             CHECK(!decision.deliver && command==0xb7010002 && stm.phase==BETTY_PREFILL);
-            CHECK(engine.prime(packet,i+1)==Result::ok);
+            CHECK(engine.capture(capture,12,i+1)==Result::ok);
+            CHECK(engine.playback(playback,packet,12,i+1)==Result::ok);
+            CHECK(engine.played(playback,packet.size(),true,i+1)==Result::ok);
         }
         if(i==2) CHECK(!decision.deliver && command==0xb7030002 && stm.phase==BETTY_COMMIT);
         if(i==3) {
             CHECK(decision.deliver && command==0xb7030002 && stm.phase==BETTY_PCIE);
-            CHECK(engine.submit(Block{},i+1)==Result::ok);
-            CHECK(engine.next(packet,i+1)==Result::ok);
+            Planes<const int32_t> silence{};
+            silence.attempt=report.attempt;
+            CHECK(engine.submit(silence,i+1)==Result::ok);
+            CHECK(engine.playback(playback,packet,12,i+1)==Result::ok);
+            CHECK(engine.pending()==2);
         }
     }
     CHECK(false);

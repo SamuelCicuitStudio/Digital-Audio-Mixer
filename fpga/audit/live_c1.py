@@ -57,6 +57,7 @@ def inputs():
     files.extend((ROOT.parent / "firmware/stm32/tests").glob("*.c"))
     files.extend(ROOT.parent / "software/BETTY-Audio" / name for name in (
         "src/pcie/betty_pcie.h", "tests/test_frames.c", "src/host.hpp", "tests/test_host.cpp",
+        "src/pcie/transfers.hpp", "tests/test_transfers.cpp",
         "src/pcie/periods.hpp", "tests/test_periods.cpp", "tests/pcie-v1.txt",
         "tests/test_supervisor.cpp", "tests/pcie-grants.txt",
         "src/ethernet/udp.hpp", "src/ethernet/udp.cpp", "src/ethernet/session.hpp", "tests/test_udp.cpp",
@@ -124,8 +125,8 @@ def tests(memory):
         result["native_"+case] = data
     result["host_frames"] = lines(BUILD / "host_frames.log", "^PASS ")
     windows = lines(BUILD / "windows-audio.log", r"^(?:\d+: PASS |100% tests passed)")
-    assert len(windows) == 13 and windows[-1] == "100% tests passed, 0 tests failed out of 13"
-    for tag in ("4096 rack and native maps", "4096 RTL bytes", "Winsock BP1 loopback",
+    assert len(windows) == 14 and windows[-1] == "100% tests passed, 0 tests failed out of 14"
+    for tag in ("4096 rack and native maps", "4096 RTL bytes", "PCIe transfer order", "Winsock BP1 loopback",
                 "WASAPI 96 packet profiles", "Windows USB worker", "STM32 and PCIe RTL grant trace", "FPGA software reference"):
         assert any(tag in line for line in windows), tag
     actual = read(ROOT / "build/native/pcie-v1.txt")
