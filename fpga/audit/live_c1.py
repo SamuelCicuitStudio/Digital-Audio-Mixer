@@ -196,11 +196,11 @@ def physical_checks(directory):
             "drc_warnings": drc, "methodology_warnings": method, "cdc": cdc}
 
 
-def route_summary(directory, *, record_hold=False):
+def route_summary(directory, *, record_hold=False, xml=NETLIST):
     summary = read(directory / "live_timing.rpt")
     route = read(directory / "live_route.rpt")
     log = read(directory / "run.log")
-    check(NETLIST, directory / "live_io.rpt")
+    check(xml, directory / "live_io.rpt")
     area = resources(read(directory / "live_util.rpt"), TOP)
     assert area["Bonded IOB"]["used"] == 96
     util = read(directory / "live_util.rpt")
@@ -247,12 +247,14 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--capture", type=Path, help="completed Vivado output directory")
     ap.add_argument("--memory", type=Path, help="completed controller simulation directory")
+    ap.add_argument("--xml", type=Path, default=NETLIST,
+                    help="MAIN netlist for pin verification (may be an unpublished Studio candidate)")
     ap.add_argument("--record-hold", action="store_true",
                     help="record a completed failing route as timing evidence and return failure")
     args = ap.parse_args()
     if args.record_hold and not args.capture:
         ap.error("Use --record-hold with --capture")
-    assert check(NETLIST, None) == xdc.read_text()
+    assert check(args.xml, None) == xdc.read_text()
     current = inputs()
     if args.capture:
         if not args.memory:
@@ -263,9 +265,10 @@ def main():
                      "Physical clocks, levels and safety", "U33 cue circuit and load tests",
                      "Router, startup, power delivery, PCIe link and real host DMA",
                      "STM32 streaming and runtime grants", "LINK and NETWORK PHYs", "U6 DDR PHY"],
+            "verified_netlist_sha256": sha256(args.xml.read_bytes()).hexdigest(),
             "source_sha256_lf": current,
             "tests": tests(args.memory),
-            "implementation": route_summary(args.capture, record_hold=args.record_hold),
+            "implementation": route_summary(args.capture, record_hold=args.record_hold, xml=args.xml),
         }
         if args.record_hold:
             evidence["open"].insert(0, "Timing failed. Do not generate a bitstream.")
