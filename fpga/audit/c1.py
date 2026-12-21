@@ -38,7 +38,19 @@ def check(xml, io):
     assert sum(row["net"]=="NC" for row in rows)==183
     with (root/"contracts/gtp.csv").open(encoding="utf8") as stream:
         gtp={p["net"]:p for p in csv.DictReader(stream)}
-    assert len(gtp)==6 and {p["ball"] for p in gtp.values()}==set("F6 E6 D7 C7 D9 C9".split())
+    # XC7A200T FBG484. Check polarity, channel and clock site against
+    # Vivado even if the netlist, CSV and XDC have all changed together.
+    sites = {
+        "PCIE_REF_P": ("F6", "MGTREFCLK0P_216", "in"),
+        "PCIE_REF_N": ("E6", "MGTREFCLK0N_216", "in"),
+        "PCIE_TX_P": ("D7", "MGTPTXP3_216", "out"),
+        "PCIE_TX_N": ("C7", "MGTPTXN3_216", "out"),
+        "PCIE_RX_P": ("D9", "MGTPRXP3_216", "in"),
+        "PCIE_RX_N": ("C9", "MGTPRXN3_216", "in"),
+    }
+    assert set(gtp) == set(sites)
+    for name, (ball, _, direction) in sites.items():
+        assert (gtp[name]["ball"], gtp[name]["FPGA"]) == (ball, direction), name
     assert all(by_pin["U1",p["ball"]]==n for n,p in gtp.items())
     extra={**gtp,"PCIE_PERST_N":used["PCIE_PERST_N"]}
     native_xdc=xdc.with_name("pcie.xdc").read_text(encoding="utf8")
@@ -54,8 +66,11 @@ def check(xml, io):
         seen = set()
         for line in io.read_text(encoding="utf8").splitlines():
             fields = [v.strip() for v in line.split("|")]
-            if len(fields)>=4 and fields[2] in gtp:
-                assert fields[1]==gtp[fields[2]]["ball"] and fields[2] not in seen, fields
+            if len(fields)>=6 and fields[2] in gtp:
+                ball, site, direction = sites[fields[2]]
+                assert (fields[1], fields[4]) == (ball, site), fields
+                assert fields[5] == {"in":"INPUT", "out":"OUTPUT"}[direction], fields
+                assert "FIXED" in fields and fields[2] not in seen, fields
                 seen.add(fields[2])
                 continue
             if len(fields) < 8 or fields[2] not in used:
@@ -117,6 +132,8 @@ def check(xml, io):
 
 
 if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("Pin verification requires Python assertions")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true")
     parser.add_argument("--xml",type=Path,default=root.parent/"hardware/studio/MAIN/netlist.xml")

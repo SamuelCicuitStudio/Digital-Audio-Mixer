@@ -29,6 +29,7 @@ def inputs():
         "audit/c1.py", "audit/live_c1.py", "audit/vivado_baseline.py",
         "projects/vivado/endpoint.tcl", "projects/vivado/betty_pcie_port.v",
         "contracts/gtp.csv", "scripts/pcie.sh",
+        "scripts/eq_compare.sh", "audit/ae/strip_eq.v.ae", "simulation/live/tb_eq_compare.v",
         "contracts/physical-pins.csv", "scripts/live.sh", "scripts/verify_all.sh",
         "experiments/hyperram/check.ps1", "experiments/power/check.sh",
         "experiments/aux_phones/check.sh", "experiments/aux_phones/tb_aux_phones.v",
@@ -56,6 +57,12 @@ def inputs():
     files.extend((ROOT.parent / "firmware/stm32/tests").glob("*.c"))
     files.extend(ROOT.parent / "software/BETTY-Audio" / name for name in (
         "src/pcie/betty_pcie.h", "tests/test_frames.c", "src/host.hpp", "tests/test_host.cpp",
+        "src/pcie/periods.hpp", "tests/test_periods.cpp", "tests/pcie-v1.txt",
+        "tests/test_supervisor.cpp", "tests/pcie-grants.txt",
+        "src/ethernet/udp.hpp", "src/ethernet/udp.cpp", "src/ethernet/session.hpp", "tests/test_udp.cpp",
+        "src/usb/wasapi.hpp", "src/usb/wasapi.cpp", "src/usb/inspect.cpp",
+        "src/usb/packets.hpp", "src/usb/session.hpp", "tests/test_wasapi.cpp",
+        "src/usb/worker.hpp", "src/usb/worker.cpp", "tests/test_usb_worker.cpp",
         "src/usb/format.hpp", "tests/test_usb.cpp", "src/stream.hpp", "tests/test_stream.cpp",
         "src/channel_map.hpp", "CMakeLists.txt", "test.cmd",
         "src/ethernet/pcm.hpp", "tests/test_ethernet.cpp", "tests/compare_ethernet.py",
@@ -95,6 +102,11 @@ def tests(memory):
     assert len(arm) == 2
     result = {"software_tests": count, "baseline_simulation": names,
               "live_simulation": results, "arm_build": arm}
+    eq = lines(BUILD / "eq_compare.log", r"^(?:MONO=|PASS EQ )")
+    assert len(eq) == 3 and eq[-1] == "PASS EQ equivalence, 512 mono and 512 stereo frames"
+    assert {tuple(map(int, re.findall(r"\d+", row))) for row in eq[:2]} == {
+        (1, 6144, 84), (0, 7168, 119)}
+    result["eq_compare"] = eq
     for name, required in (
         ("spi", ("live SPI register codec",)),
         ("power", ("1024 mailbox states", "4096 powered masks", "PD guard synthesis", "Main LR to drive", "power lease synthesis")),
@@ -112,8 +124,16 @@ def tests(memory):
         result["native_"+case] = data
     result["host_frames"] = lines(BUILD / "host_frames.log", "^PASS ")
     windows = lines(BUILD / "windows-audio.log", r"^(?:\d+: PASS |100% tests passed)")
-    assert len(windows) == 8 and windows[-1] == "100% tests passed, 0 tests failed out of 7"
-    assert "4096 rack and native maps" in windows[1] and "FPGA software reference" in windows[6]
+    assert len(windows) == 13 and windows[-1] == "100% tests passed, 0 tests failed out of 13"
+    for tag in ("4096 rack and native maps", "4096 RTL bytes", "Winsock BP1 loopback",
+                "WASAPI 96 packet profiles", "Windows USB worker", "STM32 and PCIe RTL grant trace", "FPGA software reference"):
+        assert any(tag in line for line in windows), tag
+    actual = read(ROOT / "build/native/pcie-v1.txt")
+    assert len(actual.splitlines()) == 512
+    assert actual == read(ROOT.parent / "software/BETTY-Audio/tests/pcie-v1.txt")
+    grants = read(ROOT / "build/native/pcie-grants.txt")
+    assert len(grants.splitlines()) == 5
+    assert grants == read(ROOT.parent / "software/BETTY-Audio/tests/pcie-grants.txt")
     result["windows_audio"] = windows
     for case in ("tb_hyperram", "tb_variable", "tb_burst"):
         result[case] = lines(memory / (case + ".sim.log"), "^(PASS |SERVICE )")
@@ -200,6 +220,8 @@ def route_summary(directory, *, record_hold=False, xml=NETLIST):
     summary = read(directory / "live_timing.rpt")
     route = read(directory / "live_route.rpt")
     log = read(directory / "run.log")
+    reference = re.search(r"^BETTY synthesis checkpoint: (.+)$", log, re.M)
+    reference_hash = sha256(Path(reference[1]).read_bytes()).hexdigest() if reference else None
     check(xml, directory / "live_io.rpt")
     area = resources(read(directory / "live_util.rpt"), TOP)
     assert area["Bonded IOB"]["used"] == 96
@@ -235,6 +257,7 @@ def route_summary(directory, *, record_hold=False, xml=NETLIST):
                  "live_coverage.rpt", "integrated_clocks.rpt", "route.dcp"):
         artifacts[name] = sha256((directory / name).read_bytes()).hexdigest()
     return {"top": TOP, "part": "xc7a200tfbg484-2", "tool": "Vivado 2025.2",
+            "restored_synthesis_sha256": reference_hash,
             "clock_ns": {"core": 8.0, "converter_clk": 40.690, "peer_clk": 40.690,
                          "pcie_ref": 10.0, "userclk1": 8.0},
             "timing_met": timing_ok, "area": area, "timing": overall, "checks": checks, "route": counts,

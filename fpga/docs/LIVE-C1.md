@@ -1,6 +1,6 @@
 # BETTY live mixer · C1 implementation and MAIN handoff
 
-[Live sound priorities](LIVE-SOUND.md) · [Design inputs and results](../reports/audit/live-c1.json) · [Live source list](../projects/vivado/live.f) · [Supervisor code](../../firmware/stm32/Policy/live_spi.c) · [Schematic checklist](../../hardware/REVIEW.md)
+[Live sound priorities](LIVE-SOUND.md) · [Combined PCIe route](../reports/audit/host-c1.json) · [Earlier 95-pin route](../reports/audit/live-c1.json) · [Live source list](../projects/vivado/live.f) · [Supervisor code](../../firmware/stm32/Policy/live_spi.c) · [Schematic checklist](../../hardware/REVIEW.md)
 
 ![Signal flow from eight FLEX inputs and stereo USB to four independent monitors, the house and private cue](../reports/audit/live-c1.svg)
 
@@ -8,9 +8,9 @@
 
 The implementation target now includes the [physical PCIe endpoint, power guard and host selector](../../docs/architecture/HOST-TRANSPORT.md#what-compiles-today). The seven additional pins are in [pcie.xdc](../constraints/vivado/pcie.xdc). The 95-pin numbers below describe the previous measurement only. Never treat these timing or resource values as results for the combined build.
 
-**Timing hold · 21 December 2026.** The 125 MHz combined build routed 128,465 of 128,465 nets with zero route errors. Setup missed on 11 of 214,208 endpoints. Worst slack was −0.130 ns with total negative slack −0.535 ns. Hold met with +0.012 ns. The design used 63,880 LUTs, 67,093 registers, 235 RAM tiles, 312 DSPs, a single GTP and one PCIe hard block.
+**Timing hold · 21 December 2026.** The last completed 125 MHz combined build routed 128,465 of 128,465 nets with zero route errors. Setup missed on 11 of 214,208 endpoints. Worst slack was −0.130 ns with total negative slack −0.535 ns. Hold met with +0.012 ns. The design used 63,880 LUTs, 67,093 registers, 235 RAM tiles, 312 DSPs, a single GTP and one PCIe hard block.
 
-Seven failures lead from EQ history memory to the residue accumulator in lanes 3, 8 and 11. Four involve the coefficient write enable on lane 8. Review staging the residue before accumulation and registering each complete coefficient write locally. Recheck filter latency, atomic changes and the sample deadline. Preserve the 8 ns clock and all crossing constraints.
+Seven failures lead from EQ history memory to the residue accumulator in lanes 3, 8 and 11. Four involve the coefficient write enable on lane 8. The revised EQ calculates the correction on history write and registers each complete coefficient write locally. A same-row read can take the previous clock’s write directly. [Cycle comparison](../simulation/live/tb_eq_compare.v) against the frozen implementation matched all 6,144 mono and 7,168 stereo section evaluations, including clipping and bank changes. Combined synthesis with the new EQ used 69,654 LUTs, 69,873 registers, 205 RAM tiles and 312 DSPs. The previous route predates this change. The new implementation uses the same 8 ns clock and crossing constraints. All 102 package assignments can be checked against MAIN independently of timing closure.
 
 The twelve skew checks passed. The five earlier critical CDC-10 paths cleared. Two CDC-13 critical findings at the generated PCIe clock select and two generated IP reset findings remain open. Review the 1,592 enable-controlled crossings, 48 partially constrained inputs, missing PERST# input delay and two GTP pulse-width checks. The route does not certify physical timing or the Thunderbolt controller.
 
@@ -174,6 +174,7 @@ if ($LASTEXITCODE) { throw "Audio interoperability tests failed" }
 ```bash
 bash fpga/scripts/verify_all.sh iverilog > fpga/build/live/base.log
 bash fpga/scripts/live.sh
+bash fpga/scripts/eq_compare.sh > fpga/build/live/eq_compare.log
 bash fpga/experiments/power/check.sh > fpga/build/live/power.log
 bash fpga/experiments/aux_phones/check.sh > fpga/build/live/phones.log
 ```
@@ -197,5 +198,7 @@ python -B fpga/audit/c1.py --io "$run/live_io.rpt"
 python -B fpga/audit/live_c1.py --capture $run --memory $memory
 python -B fpga/audit/live_c1.py
 ```
+
+To retry placement with identical RTL, IP and constraints, append `-tclargs $reference` to the final Vivado command. Use the absolute path of the same run’s pre-optimization `synth.dcp`. The retry starts placement from scratch and records the synthesis checkpoint hash. The incremental attempt using the previous route failed placement (Place 46-13). Always run full synthesis after a source or constraint change. For a staged MAIN design pass the same `--xml path/to/MAIN/netlist.xml` to all three audit commands.
 
 For a fully routed run that fails the final setup or hold test, add `--record-hold` to the capture command. It records the failure and exits unsuccessfully. Review any unexpected clock, reset or pin findings before recording evidence. The final command checks source hashes and the C1 pad map without rebuilding. It does not recreate physical test evidence.

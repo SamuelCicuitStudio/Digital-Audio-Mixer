@@ -3,6 +3,25 @@
 # One sequential batch. Limit implementation to two threads on the workstation.
 set_param general.maxThreads 2
 set_param synth.maxThreads 1
+# A prior synth.dcp from the same RTL and XDC includes all crossing guards.
+# Discard placement and routing completely when retrying implementation.
+if {$argc > 1} {error "Expected zero arguments or a matching synthesis checkpoint"}
+if {$argc == 1} {
+    set restored [file normalize [lindex $argv 0]]
+    if {[file tail $restored] ne "synth.dcp" || ![file isfile $restored]} {
+        error "Expected the live C1 synth.dcp before opt_design"
+    }
+    puts "BETTY synthesis checkpoint: $restored"
+    open_checkpoint $restored
+    if {[get_property PART [current_design]] ne "xc7a200tfbg484-2" ||
+        [llength [get_ports]]!=102 || [llength [get_ports -quiet PCIE_*]]!=7 ||
+        [llength [get_cells -quiet native/endpoint]]!=1} {
+        error "Expected the combined C1 endpoint design"
+    }
+    report_clocks -file integrated_clocks.rpt
+    report_utilization -file synth_util.rpt
+    report_io -file synth_io.rpt
+} else {
 set root [file normalize [file join [file dirname [info script]] ../..]]
 set stream [open $root/projects/vivado/live.f]
 set sources {}
@@ -57,6 +76,7 @@ foreach fifo {from_pc to_pc} {
 report_utilization -file synth_util.rpt
 report_io -file synth_io.rpt
 write_checkpoint -force synth.dcp
+}
 report_timing_summary -max_paths 4 -file synth_timing.rpt
 report_timing -max_paths 40 -slack_lesser_than 0 -file synth_violations.rpt
 opt_design
