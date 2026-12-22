@@ -8,6 +8,8 @@
 
 // Local inspection only. The radio never submits transport decisions.
 static volatile enum betty_lamp supervisor_indication;
+// Latest physical event for inspection until the network manager consumes it.
+static volatile enum betty_sw1 physical_request;
 #include "driver/sdio_slave.h"
 #include "esp_err.h"
 #include "esp_idf_version.h"
@@ -50,6 +52,9 @@ void app_main(void)
     ESP_ERROR_CHECK(sdio_slave_write_reg(0, 0));
     ESP_ERROR_CHECK(sdio_slave_write_reg(BTY_BEAT, 0));
     ESP_ERROR_CHECK(sdio_slave_write_reg(BTY_SEQUENCE, 0));
+    ESP_ERROR_CHECK(sdio_slave_write_reg(BTY_SW1_REQUEST, BTY_IDLE));
+    ESP_ERROR_CHECK(sdio_slave_write_reg(BTY_SW1_RECEIPT, BTY_IDLE));
+    uint8_t receipt = BTY_IDLE;
     struct betty_lamp_reader reader = {0};
     for (unsigned i = 1; i < sizeof ident; ++i)
         ESP_ERROR_CHECK(sdio_slave_write_reg(i, ident[i]));
@@ -61,6 +66,9 @@ void app_main(void)
         for (int i = 0; i < 4; ++i)
             payload[i] = sdio_slave_read_reg(BTY_SEQUENCE+i);
         supervisor_indication = betty_lamp_poll(&reader, payload, sdio_slave_read_reg(BTY_SEQUENCE));
+        enum betty_sw1 event = betty_sw1_receive(&receipt, sdio_slave_read_reg(BTY_SW1_REQUEST));
+        if (event != BTY_IDLE) physical_request = event;
+        ESP_ERROR_CHECK(sdio_slave_write_reg(BTY_SW1_RECEIPT, receipt));
         vTaskDelay(pdMS_TO_TICKS(250));
     }
 }

@@ -6,7 +6,7 @@
 
 struct mock {
     SDIO_HandleTypeDef card;
-    uint8_t reg[10];
+    uint8_t reg[12];
     uint8_t enable, ready;
     unsigned count, fail;
 };
@@ -27,7 +27,7 @@ static HAL_StatusTypeDef transact(SDIO_HandleTypeDef *card, const HAL_SDIO_Direc
     assert(cmd->IOFunctionNbr == 1 && cmd->ReadAfterWrite == 0);
     unsigned index = cmd->Reg_Addr - 0x06c;
     assert(index < sizeof m->reg);
-    assert(write == (index >= BTY_SEQUENCE));
+    assert(write == (index >= BTY_SEQUENCE && index != BTY_SW1_RECEIPT));
     card->ErrorCode = 0;
     if (++m->count == m->fail) {
         if (m->fail % 2) return HAL_TIMEOUT;
@@ -36,7 +36,7 @@ static HAL_StatusTypeDef transact(SDIO_HandleTypeDef *card, const HAL_SDIO_Direc
         return HAL_OK;
     }
     if (write) {
-        if (index != BTY_SEQUENCE) assert(!m->reg[BTY_SEQUENCE]);
+        if (index > BTY_SEQUENCE && index <= BTY_COMMIT) assert(!m->reg[BTY_SEQUENCE]);
         m->reg[index] = *value;
     } else *value = m->reg[index];
     return HAL_OK;
@@ -183,7 +183,38 @@ static void scheduling(void)
         assert(m.count == 9 + i - 252);
     }
     assert(s.link.present && m.reg[BTY_SEQUENCE] && m.reg[BTY_STATUS] == BTY_WAITING);
-    radio_service_tick(&s, &m, false, 263, BTY_USB);
+    assert(!radio_queue_sw1(&s, BTY_IDLE, 263));
+    assert(radio_queue_sw1(&s, BTY_HOTSPOT, 263));
+    assert(!radio_queue_sw1(&s, BTY_DEFAULTS, 263));
+    m.reg[BTY_SW1_RECEIPT] = BTY_HOTSPOT;
+    for (unsigned i = 263; i <= 443; ++i) {
+        unsigned before = m.count;
+        radio_service_tick(&s, &m, true, i, BTY_USB);
+        assert(m.count - before <= 1);
+        if (i == 308) {
+            assert(!m.reg[BTY_SW1_REQUEST] && s.delivery == SW1_READY);
+            m.reg[BTY_SW1_RECEIPT] = 0;
+            m.fail = m.count + 2;
+        }
+        if (i == 390) {
+            assert(m.reg[BTY_SW1_REQUEST] == BTY_HOTSPOT);
+            uint8_t *ack = &m.reg[BTY_SW1_RECEIPT];
+            assert(betty_sw1_receive(ack, BTY_HOTSPOT) == BTY_HOTSPOT);
+            assert(!betty_sw1_receive(ack, BTY_HOTSPOT));
+            assert(!betty_sw1_receive(ack, BTY_DEFAULTS));
+        }
+    }
+    assert(!m.reg[BTY_SW1_REQUEST] && s.delivery == SW1_NONE);
+    for (unsigned i = 0; i < 256; ++i) {
+        uint8_t receipt = 0;
+        assert(betty_sw1_receive(&receipt, i) ==
+               (i == BTY_HOTSPOT || i == BTY_DEFAULTS ? i : 0));
+        assert(!betty_sw1_receive(&receipt, 0) && !receipt);
+    }
+    assert(radio_queue_sw1(&s, BTY_DEFAULTS, UINT32_MAX - 1900u));
+    radio_service_tick(&s, &m, true, 444, BTY_USB);
+    assert(!m.reg[BTY_SW1_REQUEST] && s.delivery == SW1_NONE);
+    radio_service_tick(&s, &m, false, 445, BTY_USB);
     assert(!s.link.present && !s.polling && s.start.function.phase == C5_READ_ENABLE);
 }
 

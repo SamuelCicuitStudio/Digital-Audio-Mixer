@@ -8,11 +8,11 @@ The [offline update plan](../../docs/architecture/OFFLINE-UPDATES.md) reserves t
 
 Use ESP-IDF **5.5.1**, target `esp32c5`. Build from this directory with `idf.py -DIDF_TARGET=esp32c5 reconfigure` and `cmake --build build --parallel 1` in the matching IDF environment. The tested compiler for the main component was Espressif GCC 14.2.0_20241119.
 
-MAIN U3 is ESP32-C5-MINI-1U-N4. The SDIO slave uses GPIO9 clock, GPIO10 CMD and GPIO8, 7, 14, 13 for D0 through D3. The STM32 owns SDMMC1. Require external bus pulls and check strap states. The first firmware publishes BTY, protocol 1, capabilities 0 and a rolling 250 ms heartbeat in shared registers 0 through 5. No Wi-Fi credentials, control bridge or remote write capability are enabled.
+MAIN U3 is ESP32-C5-MINI-1U-N4. The SDIO slave uses GPIO9 clock, GPIO10 CMD and GPIO8, 7, 14, 13 for D0 through D3. The STM32 owns SDMMC1. Require external bus pulls and check strap states. The first firmware publishes BTY, protocol 1, capability bit 0 for SW1 receipt and a rolling 250 ms heartbeat in shared registers 0 through 5. No Wi-Fi credentials, control bridge or remote write capability are enabled.
 
 Verify the actual silicon revision before selecting a release toolchain. [Espressif’s compatibility table](https://github.com/espressif/esp-idf/blob/master/COMPATIBILITY.md#esp32-c5) lists 5.5.2 for C5 v1.0 and v1.2. Retain the requested 5.5.1 build for development until that check. No module has been flashed.
 
-The build refuses an incompatible flash size, a default partition layout or disabled application rollback. The radio writes the mailbox version, zero capabilities and initial counter before publishing its signature. The supervisor must still check the version and observe counter progress. A signature alone cannot establish a live link or grant access.
+The build refuses an incompatible flash size, a default partition layout or disabled application rollback. The radio writes the mailbox version, the SW1 receipt bit and initial counter before publishing its signature. The supervisor must still check the version and observe counter progress. A signature alone cannot establish a live link or grant access.
 
 ## Console and update slots
 
@@ -31,7 +31,7 @@ After building the apps, run `python -B scripts/firmware/esp32/tests/verify_web.
 
 ## Front lamp status
 
-The [supervisor format](../README.md) reserves shared registers 6–9 on the [ESP-IDF SDIO slave](https://docs.espressif.com/projects/esp-idf/en/v5.5.1/esp32c5/api-reference/peripherals/sdio_slave.html). U3 checks sequence progress and indication integrity for local inspection. Missing or stale information reads as unknown. This direction carries a display value only. The STM32 evaluates COMPUTER audio independently of the HOST accessory budget. FX3 exchanges DAW audio with the FPGA. No STATUS output, gate or USB switch is assigned to U3. Runtime transmission and app delivery are still pending.
+The [supervisor format](../README.md) reserves shared registers 6–9 on the [ESP-IDF SDIO slave](https://docs.espressif.com/projects/esp-idf/en/v5.5.1/esp32c5/api-reference/peripherals/sdio_slave.html). U3 checks sequence progress and indication integrity for local inspection. Missing or stale information reads as unknown. This direction carries a display value only. The STM32 evaluates COMPUTER audio independently of the HOST accessory budget. FX3 exchanges DAW audio with the FPGA. No STATUS output, gate or USB switch is assigned to U3. Registers 10 and 11 carry the local recovery request and receipt. U3 records a single event until U2 clears the request. The receipt does not confirm hotspot availability or restoration of network defaults. Runtime transmission and app delivery are still pending.
 
 ## Wireless service requirements
 

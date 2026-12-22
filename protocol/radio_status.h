@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Supervisor -> radio indication only. Never an input to the power or audio policy.
+// Supervisor indication and local SW1 delivery. Never audio or power permission.
 #ifndef BETTY_RADIO_STATUS_H
 #define BETTY_RADIO_STATUS_H
 #include <stdbool.h>
@@ -10,7 +10,25 @@ enum betty_lamp {
     BTY_USB, BTY_NETWORK=7, BTY_LOCAL
 };
 
-#define BTY_RADIO_IDENT {'B','T','Y',1,0}
+#define BTY_RADIO_IDENT {'B','T','Y',1,1}
+// Register 10 belongs to the supervisor. Register 11 echoes receipt only.
+// The three legal byte values differ by at least four bits.
+enum { BTY_SW1_REQUEST=10, BTY_SW1_RECEIPT=11 };
+enum betty_sw1 { BTY_IDLE=0, BTY_HOTSPOT=0x5a, BTY_DEFAULTS=0xa5 };
+
+static inline bool betty_sw1_valid(uint8_t value)
+{
+    return value == BTY_HOTSPOT || value == BTY_DEFAULTS;
+}
+
+// Return a new event once per idle -> request transition.
+static inline enum betty_sw1 betty_sw1_receive(uint8_t *receipt, uint8_t request)
+{
+    if (!request) *receipt = BTY_IDLE;
+    if (*receipt || !betty_sw1_valid(request)) return BTY_IDLE;
+    *receipt = request;
+    return (enum betty_sw1)request;
+}
 enum { BTY_BEAT=5 };
 enum { BTY_SEQUENCE=6, BTY_STATUS=7, BTY_INVERSE=8, BTY_COMMIT=9 };
 

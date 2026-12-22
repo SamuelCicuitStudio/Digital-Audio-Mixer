@@ -10,7 +10,7 @@ A phone on the BETTY hotspot, a tablet on venue Wi-Fi and a computer using NETWO
 | --- | --- |
 | Commands | The [shared console](../control-ui/js/control-wire.js) encodes commands and checks replies. Both firmware builds compile the same [C codec](control_wire.c). Host tests exercise the STM32 wired-only policy. |
 | Session records | Local browser storage, the shared Flutter console and the loopback gateway use the [same codec](../control-ui/js/compact.js). The test database stores each accepted record unchanged. |
-| Device services | Pairing, authenticated device endpoints, hardware writes, live control and the U88 journal are pending. The radio advertises zero capabilities. Passing a codec test grants no control of hardware. |
+| Device services | Pairing, authenticated device endpoints, hardware writes, live control and the U88 journal are pending. The radio advertises local SW1 receipt only. See the [SDIO mailbox](radio_status.h). Passing a codec test grants no control of hardware. |
 
 The [machine-readable contract](control-v1.json) fixes paths, roles and limits. The [Protobuf schema](control_v1.proto) fixes command and result fields. Change the contract before either endpoint. Incompatible changes require a newly negotiated version. The client rejects unsupported versions.
 

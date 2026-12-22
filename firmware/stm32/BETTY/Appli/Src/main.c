@@ -280,6 +280,12 @@ int main(void)
       .restricted = !load_request.fpga || load_request.limited
     };
     radio_service_tick(&radio, &hsdio1, enabled, radio_now, betty_front_status(&indications));
+    static uint32_t setup_ms;
+    if (last_setup_action != SETUP_NONE &&
+        (radio_now - setup_ms >= 5000u || wifi_mode.updating || wifi_mode.wired_only ||
+         (enabled && radio.link.present && radio_queue_sw1(&radio,
+           last_setup_action == SETUP_HOTSPOT ? BTY_HOTSPOT : BTY_DEFAULTS, radio_now))))
+      last_setup_action = SETUP_NONE;
     static uint32_t last_level;
     uint32_t level_now = HAL_GetTick();
     if (level_now - last_level >= 20u) {
@@ -314,6 +320,7 @@ int main(void)
         HAL_GPIO_ReadPin(WIFI_SETUP_N_GPIO_Port, WIFI_SETUP_N_Pin) == GPIO_PIN_RESET);
     if (betty_physical_recovery(&wifi_mode, event)) {
       last_setup_action = event;
+      setup_ms = HAL_GetTick();
       retry_radio = true;
     }
   }

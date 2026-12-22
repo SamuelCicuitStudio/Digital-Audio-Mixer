@@ -29,8 +29,8 @@ Use CMake and Ninja with STM32 Arm GNU 14.3 first on PATH. The older Arm GNU 7 l
 
 | Build | Boot flash | Appli flash | Appli flash free | Appli RAM | Appli DTCM |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Debug | 14,620 B | 60,716 B | 4,820 B | 5,372 B | 1,536 B |
-| Release | 9,028 B | 39,020 B | 26,516 B | 5,368 B | 1,536 B |
+| Debug | 14,620 B | 61,240 B | 4,296 B | 5,388 B | 1,536 B |
+| Release | 9,028 B | 39,396 B | 26,140 B | 5,384 B | 1,536 B |
 
 Each link assumes the entire 65,536-byte internal flash. These figures exclude runtime stack peaks, future class buffers and unreferenced functions removed by the linker, including the PGA2500 and converter transactions. Repeat size and RAM high-water checks with the actual USB classes before considering a smaller device.
 
