@@ -1,33 +1,33 @@
 # BETTY system diagrams
 
-[Open the 22-page book](../BETTY-system-C3.pdf) | [Editable manifest](BETTY-system.json) | [Evidence report](../BETTY-system-C3.audit.json) | [Rating sources](current-sources.md)
+[Open the 22-page book](BETTY-system-C3.pdf) | [Editable manifest](BETTY-system.json) | [Evidence report](BETTY-system-C3.audit.json) | [Rating sources](current-sources.md)
 
 The book spans seven custom boards and the purchased supply. Follow one subject per sheet. A dot joins branches. Dashed paths are on hold. The timing charts show required event order with unequal intervals. They do not establish measured startup times or a working board.
 
 | Page | Engineering question |
 | --- | --- |
-| [1](../BETTY-system-C3.pdf#page=1) | Which connectors and boards make up one BETTY? |
-| [2](../BETTY-system-C3.pdf#page=2) | Which rail reaches each load? |
-| [3](../BETTY-system-C3.pdf#page=3) | Can either input reach the shared DC bus? |
-| [4](../BETTY-system-C3.pdf#page=4) | Which current ceilings constrain simultaneous use? |
-| [5](../BETTY-system-C3.pdf#page=5) | Which hardware conditions veto audio? |
-| [6](../BETTY-system-C3.pdf#page=6) | When may audio be released? |
-| [7](../BETTY-system-C3.pdf#page=7) | When may HOST power be removed? |
-| [8](../BETTY-system-C3.pdf#page=8) | Which functions survive a fault? |
-| [9](../BETTY-system-C3.pdf#page=9) | Which source drives each clock domain? |
-| [10](../BETTY-system-C3.pdf#page=10) | What biases each I2C bus and who owns startup? |
-| [11](../BETTY-system-C3.pdf#page=11) | Which selected device supplies each serial return? |
-| [12](../BETTY-system-C3.pdf#page=12) | Where does every FLEX input reach the FPGA? |
-| [13](../BETTY-system-C3.pdf#page=13) | How are samples processed and routed? |
-| [14](../BETTY-system-C3.pdf#page=14) | How does each jack choose line or mono headphones? |
-| [15](../BETTY-system-C3.pdf#page=15) | Which DAC pairs feed house and headphones? |
-| [16](../BETTY-system-C3.pdf#page=16) | Where do COMPUTER, HOST, Ethernet and radio terminate? |
-| [17](../BETTY-system-C3.pdf#page=17) | How do the house mix, raw inputs and DAW returns use the same COMPUTER interface? |
-| [18](../BETTY-system-C3.pdf#page=18) | Which rails, filters and clock must settle before U96 reset releases? |
-| [19](../BETTY-system-C3.pdf#page=19) | How does COMPUTER unplug disconnect E11 even while AC keeps the mixer running? |
-| [20](../BETTY-system-C3.pdf#page=20) | How does an AC grant power the independent HOST controller and boot EEPROM? |
-| [21](../BETTY-system-C3.pdf#page=21) | Why does a retained HOST request stay off after AC or watchdog loss? |
-| [22](../BETTY-system-C3.pdf#page=22) | Which saved harness contacts match the board exports? |
+| [1](BETTY-system-C3.pdf#page=1) | Which connectors and boards make up one BETTY? |
+| [2](BETTY-system-C3.pdf#page=2) | Which rail reaches each load? |
+| [3](BETTY-system-C3.pdf#page=3) | Can either input reach the shared DC bus? |
+| [4](BETTY-system-C3.pdf#page=4) | Which current ceilings constrain simultaneous use? |
+| [5](BETTY-system-C3.pdf#page=5) | Which hardware conditions veto audio? |
+| [6](BETTY-system-C3.pdf#page=6) | When may audio be released? |
+| [7](BETTY-system-C3.pdf#page=7) | When may HOST power be removed? |
+| [8](BETTY-system-C3.pdf#page=8) | Which functions survive a fault? |
+| [9](BETTY-system-C3.pdf#page=9) | Which source drives each clock domain? |
+| [10](BETTY-system-C3.pdf#page=10) | What biases each I2C bus and who owns startup? |
+| [11](BETTY-system-C3.pdf#page=11) | Which selected device supplies each serial return? |
+| [12](BETTY-system-C3.pdf#page=12) | Where does every FLEX input reach the FPGA? |
+| [13](BETTY-system-C3.pdf#page=13) | How are samples processed and routed? |
+| [14](BETTY-system-C3.pdf#page=14) | How does each jack choose line or mono headphones? |
+| [15](BETTY-system-C3.pdf#page=15) | Which DAC pairs feed house and headphones? |
+| [16](BETTY-system-C3.pdf#page=16) | Where do COMPUTER, HOST, Ethernet and radio terminate? |
+| [17](BETTY-system-C3.pdf#page=17) | How do the house mix, raw inputs and DAW returns use the same COMPUTER interface? |
+| [18](BETTY-system-C3.pdf#page=18) | Which rails, filters and clock must settle before U96 reset releases? |
+| [19](BETTY-system-C3.pdf#page=19) | How does COMPUTER unplug disconnect E11 even while AC keeps the mixer running? |
+| [20](BETTY-system-C3.pdf#page=20) | How does an AC grant power the independent HOST controller and boot EEPROM? |
+| [21](BETTY-system-C3.pdf#page=21) | Why does a retained HOST request stay off after AC or watchdog loss? |
+| [22](BETTY-system-C3.pdf#page=22) | Which saved harness contacts match the board exports? |
 
 ## How to revise this book
 
@@ -49,7 +49,7 @@ Use [TraceForge Studio](https://github.com/SamuelCicuitStudio/TraceForgerouter/t
 $hardware = (Resolve-Path hardware).Path
 Push-Location ../TraceForgerouter/schematic-authoring
 try {
-    & ../.venv/Scripts/python.exe -B -m studio diagrams "$hardware/system/BETTY-system.json" -o "$hardware/BETTY-system-C3.pdf"
+    & ../.venv/Scripts/python.exe -B -m studio diagrams "$hardware/system/BETTY-system.json" -o "$hardware/system/BETTY-system-C3.pdf"
 } finally {
     Pop-Location
 }

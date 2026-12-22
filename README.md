@@ -1,14 +1,14 @@
 # BETTY · Modular digital mixer for live sound
 
-[System block diagrams and operating sequences](hardware/BETTY-system-C3.pdf) | [Cable review](hardware/system/README.md) | [Scripts](scripts/README.md) | [Board gallery](hardware/studio/index.html)
+[System block diagrams and operating sequences](hardware/system/BETTY-system-C3.pdf) | [Cable review](hardware/system/README.md) | [Scripts](scripts/README.md) | [Board gallery](hardware/studio/index.html)
 
-**BETTY** · [CORE](hardware/controller/README.md) carries the FPGA and STM32 above MAIN. The [front panel](mechanical/board-fit.html#front) has two USB-C sockets. COMPUTER receives PD power and carries FX3 USB audio. HOST powers accessories from AC and connects them to the STM32. See the [verification order](hardware/WORK-PLAN.md).
+**BETTY** · [CORE](hardware/controller/README.md) carries the FPGA and STM32 above MAIN. The [front panel](mechanical/board-fit.html#front) has two USB-C sockets. COMPUTER receives PD power and carries FX3 USB audio. HOST powers accessories from AC and connects them to the STM32. See the [verification order](hardware/docs/WORK-PLAN.md).
 
 **Twelve reversible analog sockets, a dedicated stereo house mix and tablet control.** BETTY is designed to let a small band run the room and its own monitors from one compact mixer. The first show we are testing uses eight inputs, four independent mono monitor mixes and stereo USB playback.
 
-[![BETTY BTY-12 enclosure with twelve FLEX connectors, two Main outputs, PHONES and USB-C](mechanical/fit-view.png)](mechanical/board-fit.html)
+[![BETTY BTY-12 enclosure with twelve FLEX connectors, two Main outputs, PHONES and USB-C](mechanical/assets/fit-view.png)](mechanical/board-fit.html)
 
-[Live sound guide · FR + EN](DOCUMENTATION-FR-EN-WIFI.pdf) · [Feature list](docs/FEATURES.md) · [Firmware](firmware/README.md) · [Windows software and drivers](software/README.md) · [Current FPGA build](fpga/docs/LIVE-C1.md) · [Hardware review order](hardware/WORK-PLAN.md) · [Electrical issues](hardware/REVIEW.md) · [3D enclosure](mechanical/board-fit.html) · [Engineering handbook](DOCUMENTATION.html)
+[Live sound guide · FR + EN](DOCUMENTATION-FR-EN-WIFI.pdf) · [Feature list](docs/FEATURES.md) · [Firmware](firmware/README.md) · [Windows software and drivers](software/README.md) · [Current FPGA build](fpga/docs/LIVE-C1.md) · [Hardware review order](hardware/docs/WORK-PLAN.md) · [Electrical issues](hardware/docs/REVIEW.md) · [3D enclosure](mechanical/board-fit.html) · [Engineering handbook](DOCUMENTATION.html)
 
 **Current stage** · The [connection plan](docs/architecture/HOST-TRANSPORT.md) targets COMPUTER and HOST. Hardware drawings and renders are being revised. The most recent incremental implementation failed during placement. Earlier routed results apply only to their recorded versions.
 
@@ -45,11 +45,11 @@ The planned iPad and Android tablet workflow works through BETTY’s own hotspot
 
 ## Inside the mixer
 
-[![Seven boards with the lid removed. MAIN connects to the two FLEX boards, headphone, Ethernet and USB boards beside the separate 24 V supply.](mechanical/board-view.png)](mechanical/board-fit.html)
+[![Seven boards with the lid removed. MAIN connects to the two FLEX boards, headphone, Ethernet and USB boards beside the separate 24 V supply.](mechanical/assets/board-view.png)](mechanical/board-fit.html)
 
 The [interactive assembly](mechanical/board-fit.html#inside) and the panel views below use the same geometry and artwork. The mechanical study places **seven custom PCBs** around a purchased RPS-65-24 supply. [Check both cables plugged in](mechanical/board-fit.html#access). The knob and headphone jack share HP below the USB shelf. The RF jack mounts to the case. The rear panel has one switched IEC inlet. Each linked mixer has its own AC cord.
 
-[Open MAIN in TraceForge](hardware/studio/MAIN/index.html) · [Full schematic PDF](hardware/studio/MAIN/handoff/BETTY-MAIN.pdf) · [Board roles and schematics](hardware/README.md) · [Schematic gallery](hardware/studio/index.html) · [PCB placement and stackups](hardware/PCB.md) · [Harness](hardware/studio/harness.csv) · [Firmware](firmware/README.md) · [Board handoff](docs/architecture/BOARD-HANDOFF.md) · [Electrical review](hardware/REVIEW.md)
+[Open MAIN in TraceForge](hardware/studio/MAIN/index.html) · [Full schematic PDF](hardware/studio/MAIN/handoff/BETTY-MAIN.pdf) · [Board roles and schematics](hardware/README.md) · [Schematic gallery](hardware/studio/index.html) · [PCB placement and stackups](hardware/docs/PCB.md) · [Harness](hardware/studio/harness.csv) · [Firmware](firmware/README.md) · [Board handoff](docs/architecture/BOARD-HANDOFF.md) · [Electrical review](hardware/docs/REVIEW.md)
 
 ## Design status · 20 December 2026
 
@@ -57,7 +57,7 @@ Keep the prototype unpowered. The PCB files are placement studies. Routing, hard
 
 | Feature | What you can inspect now | What remains |
 | --- | --- | --- |
-| Twelve mono AUX mixes | In [the console](control-ui/index.html), open **Routing → AUX mixes → Line**. Choose headphones to hear the same mix in both ears in local Player. The [FPGA preview](fpga/experiments/aux_phones/README.md) adds separate trim, mute and digital peak limiting per FLEX output. | Each mix has separate tip and ring drivers with [solid-state switching](hardware/MAIN-POWER-REVIEW.md#solid-state-flex-switching). Use external headphone amplifiers until protection and load tests pass. |
+| Twelve mono AUX mixes | In [the console](control-ui/index.html), open **Routing → AUX mixes → Line**. Choose headphones to hear the same mix in both ears in local Player. The [FPGA preview](fpga/experiments/aux_phones/README.md) adds separate trim, mute and digital peak limiting per FLEX output. | Each mix has separate tip and ring drivers with [solid-state switching](hardware/docs/MAIN-POWER-REVIEW.md#solid-state-flex-switching). Use external headphone amplifiers until protection and load tests pass. |
 | USB-C power targets | [20 V / 3 A full local or confirmed 15 V / 3 A limited](docs/architecture/USB-POWER.md). Limited operation shares four powered FLEX positions between P48 and mono headphone AUX. Other contracts hold. C1 power hardware is inhibited. |
 | Phantom power | [MAIN protection and distribution](hardware/studio/MAIN/handoff/BETTY-MAIN.pdf) and [12 XLR feed circuits](hardware/README.md#xlr-phantom-path). The console previews mic-only requests. | Keep P48 off pending voltage protection, discharge sensing, connector qualification and control firmware. |
 | Standalone and rack power | [Single switched IEC inlet](mechanical/board-fit.html#ac) and [RPS-65-24 supply bay](mechanical/board-fit.html#bay). Use one standard C13 power cord per mixer. | Each rack unit needs its own AC connection. Protective earthing, insulation, cooling and wiring await review. |
@@ -71,7 +71,7 @@ A 12-output patch leaves no local FLEX inputs. Each output needs a playback or l
 
 **Computer audio is under development.** COMPUTER targets 12 inputs and 12 outputs via USB 3.0 with USB 2.0 High Speed fallback. The FX3 engineering image exercises packet handling, USB Audio configuration descriptors and clock feedback calculations offline. Board connections, PD startup, USB enumeration and real-time streaming still require verification.
 
-The [front model](mechanical/front-view.png) now has one dimmable RGB STATUS lamp beside WI-FI. Its [three-wire lead](mechanical/BOARD-FIT.md#status-and-w14) goes to MAIN without a separate board. STM32 PA8 drives the proposed U92 buffer and J114 header. LED timing and the pixel order code remain open.
+The [front model](mechanical/assets/front-view.png) now has one dimmable RGB STATUS lamp beside WI-FI. Its [three-wire lead](mechanical/docs/BOARD-FIT.md#status-and-w14) goes to MAIN without a separate board. STM32 PA8 drives the proposed U92 buffer and J114 header. LED timing and the pixel order code remain open.
 
 ## Connect a show
 
@@ -85,7 +85,7 @@ The [front model](mechanical/front-view.png) now has one dimmable RGB STATUS lam
 | **WI-FI** on the front | [Standalone, Join network, Hybrid or Wired only](docs/decisions/ADR-005.md#wireless-operating-contract). Control, meters and authorized updates. No audio over Wi-Fi. |
 | **Rear power** | [One IEC C14 and local AC rocker](mechanical/board-fit.html#ac). The LINK cables carry audio and timing. [Power and service](docs/research/POWER.md#local-power-and-service). Keep the prototype unpowered. |
 
-[![Front panel with twelve FLEX sockets and fixed MAIN L and MAIN R](mechanical/front-view.png)](docs/architecture/visuals/02-front.svg)
+[![Front panel with twelve FLEX sockets and fixed MAIN L and MAIN R](mechanical/assets/front-view.png)](docs/architecture/visuals/02-front.svg)
 
 ## Patch the stage from the front
 
@@ -105,9 +105,9 @@ These are engineering targets. The controller, network protocol, PC software, ch
 
 ## Chassis and expansion
 
-The body measures **238 × 80 × 140 mm** in the fit study. Feet, handles and LINK flanges bring the detailed model to **278 × 83 × 177.25 mm** before plugs and antenna. Allow one box per 2U tray. [Inspect the board and fan layout](mechanical/PACKAGING.md).
+The body measures **238 × 80 × 140 mm** in the fit study. Feet, handles and LINK flanges bring the detailed model to **278 × 83 × 177.25 mm** before plugs and antenna. Allow one box per 2U tray. [Inspect the board and fan layout](mechanical/docs/PACKAGING.md).
 
-[![Rear LINK A, LINK B, single IEC inlet and local rocker](mechanical/rear-view.png)](docs/architecture/visuals/03-rear.svg)
+[![Rear LINK A, LINK B, single IEC inlet and local rocker](mechanical/assets/rear-view.png)](docs/architecture/visuals/03-rear.svg)
 
 Download the HTML files and open them locally for interactive use. Choose **Lid** to inspect the pressed logo or **PCB plan** for internal clearances.
 

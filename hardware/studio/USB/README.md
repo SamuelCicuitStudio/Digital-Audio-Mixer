@@ -1,6 +1,6 @@
 # BETTY front USB board C3
 
-[Single sheet](handoff/BETTY-USB.pdf) | [Details](review/detail-views.pdf) | [Signal index](signals.html) | [Interface review](../../USB-REVIEW.md)
+[Single sheet](handoff/BETTY-USB.pdf) | [Details](review/detail-views.pdf) | [Signal index](signals.html) | [Interface review](../../docs/USB-REVIEW.md)
 
 Both USB-C sockets face forward on the existing 38 x 26 mm placement study. Their axes are 33.18 mm above the enclosure datum. The left socket J5 is at X 202 mm and the right socket J1 at X 223.5 mm.
 

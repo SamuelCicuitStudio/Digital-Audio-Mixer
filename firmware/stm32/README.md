@@ -13,7 +13,7 @@
 | [Tests](tests) | Offline C tests of the policies. They run on a development computer. |
 | [Pin review](pins/pin-evidence.csv) | Compare U2 and radio U3 with the IOC, board and source using [check_pins.py](../../scripts/firmware/stm32/pins/check_pins.py). |
 
-**Supply configuration** · [MAIN sheet 35](../../hardware/studio/MAIN/handoff/BETTY-MAIN.pdf#page=35) uses U2’s internal LDO. Keep `RCC.SupplySource=PWR_LDO_SUPPLY` in the IOC and verify the [generated Boot initialization](BETTY/Boot/Src/stm32h7rsxx_hal_msp.c) after every CubeMX export. [Check the supply connections](../../hardware/MAIN-POWER-REVIEW.md#stm32-supervisor-supply) alongside the pin list. The external SMPS inductor is absent.
+**Supply configuration** · [MAIN sheet 35](../../hardware/studio/MAIN/handoff/BETTY-MAIN.pdf#page=35) uses U2’s internal LDO. Keep `RCC.SupplySource=PWR_LDO_SUPPLY` in the IOC and verify the [generated Boot initialization](BETTY/Boot/Src/stm32h7rsxx_hal_msp.c) after every CubeMX export. [Check the supply connections](../../hardware/docs/MAIN-POWER-REVIEW.md#stm32-supervisor-supply) alongside the pin list. The external SMPS inductor is absent.
 
 ## Verify from the repository root
 
@@ -42,6 +42,6 @@ The application includes a debugger-triggered, read-only [TPS25751 monitor](Poli
 
 The separate `host_pd_probe_requested` debugger flag reads U103 at `0x20` through U106. It checks the source configuration, one 5 V / 3 A offer, PP5V status, VIN supply and faults. Read-only diagnostics cannot authorize output. U82 moved to `0x24`. Check the A2 strap before using this build. The application does not drive P17. See the [HOST sequence](../../docs/architecture/USB-POWER.md#host-detector-and-accessory-supply).
 
-The [register fixture](tests/pd_monitor.c) rejects source events, role swaps, unexpected U98 configuration, active PP5V and path faults. It checks the PP3 input, both target sink contracts, interrupted exchanges, incorrect event masks, role changes, invalid positions and current mismatch. The monitor can miss a transition between reads and has no authority to enable power. The application keeps the qualification limits at zero. Independent hardware must qualify cold start, protect the power path and cut it off on a fault. See the [C3 power review](../../hardware/MAIN-POWER-REVIEW.md#i2c1-addresses-and-usb-startup).
+The [register fixture](tests/pd_monitor.c) rejects source events, role swaps, unexpected U98 configuration, active PP5V and path faults. It checks the PP3 input, both target sink contracts, interrupted exchanges, incorrect event masks, role changes, invalid positions and current mismatch. The monitor can miss a transition between reads and has no authority to enable power. The application keeps the qualification limits at zero. Independent hardware must qualify cold start, protect the power path and cut it off on a fault. See the [C3 power review](../../hardware/docs/MAIN-POWER-REVIEW.md#i2c1-addresses-and-usb-startup).
 
 [System behaviour and USB roles](../README.md) · [ESP32 radio](../esp32/README.md) · [Windows software](../../software/README.md)

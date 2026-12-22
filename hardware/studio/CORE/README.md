@@ -13,7 +13,7 @@
 | Connection to MAIN | [600 contact assignments](../../controller/contacts.csv) and [mating orientation](../../controller/README.md#contact-orientation) |
 | Paired views of every row | [MAIN and CORE contact guide](../../controller/contact-guide.pdf) |
 | Parts moving from MAIN | [Component assignments and bypass owners](../../controller/ownership.csv) |
-| Board outline and supports | [Board sizes](../../../mechanical/board-sizes.csv) and [mounting centres](../../../mechanical/board-mounts.csv) |
+| Board outline and supports | [Board sizes](../../../mechanical/tables/board-sizes.csv) and [mounting centres](../../../mechanical/tables/board-mounts.csv) |
 
 The module measures 72 × 54 mm. J401 and J402 face down and mate with MAIN J301 and J302. Each carries 300 contacts. Check the A1 corners before aligning the boards. The nominal gap between facing laminates is 8 mm.
 

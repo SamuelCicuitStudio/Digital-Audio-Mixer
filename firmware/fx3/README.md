@@ -1,6 +1,6 @@
 # FX3 · COMPUTER audio
 
-The CYUSB3014-BZXI target moves USB audio between COMPUTER and the FPGA. Mixer sessions use Wi-Fi and NETWORK. HOST belongs to the STM32. See the [MAIN interface contract](../../hardware/USB-REVIEW.md) and [package pin map](../../hardware/controller/fx3-package.csv).
+The CYUSB3014-BZXI target moves USB audio between COMPUTER and the FPGA. Mixer sessions use Wi-Fi and NETWORK. HOST belongs to the STM32. See the [MAIN interface contract](../../hardware/docs/USB-REVIEW.md) and [package pin map](../../hardware/controller/fx3-package.csv).
 
 ## Build the portable packet tests
 
@@ -46,7 +46,7 @@ The build links the SDK startup and ThreadX, then checks the image header, secti
 
 ## SPI boot on MAIN
 
-[U97 and its strap circuit](../../hardware/USB-REVIEW.md#u97-boot-flash-and-recovery) provide one ROM boot address. The SDK engineering image uses control byte 0x1C. During boot the 19.2 MHz Y5 reference gives a nominal 19.2 MHz SPI read clock at this setting. The later 50.4 MHz GPIF clock belongs to the running application. The build checks the STM32 staging ceiling, executable control bits, SPI speed encoding, alignment, overlap and checksum. These checks do not authorize installation. Physical USB recovery, signed programming and rollback remain open.
+[U97 and its strap circuit](../../hardware/docs/USB-REVIEW.md#u97-boot-flash-and-recovery) provide one ROM boot address. The SDK engineering image uses control byte 0x1C. During boot the 19.2 MHz Y5 reference gives a nominal 19.2 MHz SPI read clock at this setting. The later 50.4 MHz GPIF clock belongs to the running application. The build checks the STM32 staging ceiling, executable control bits, SPI speed encoding, alignment, overlap and checksum. These checks do not authorize installation. Physical USB recovery, signed programming and rollback remain open.
 
 ## DMA ownership and recovery
 

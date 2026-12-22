@@ -35,7 +35,7 @@ Walk through a live event using the [example show](architecture/PRODUCT-CONCEPT.
 | T05 | How do clocks cross between local DSP, USB, NETWORK and LINK? | R07, V15 |
 | T06 | Can NETWORK carry audio, discovery and management together under load? | [ADR-010](decisions/ADR-010.md), V23 |
 | T07 | What supply and thermal margins remain with PD and phantom power? | [R08](research/POWER.md), V09 and V22 |
-| T08 | Can a sound engineer patch and operate everything on a table or in a rack? | [Fit study](../mechanical/PACKAGING.md), V11 |
+| T08 | Can a sound engineer patch and operate everything on a table or in a rack? | [Fit study](../mechanical/docs/PACKAGING.md), V11 |
 | T09 | Does offline browser control recover cleanly with no wireless audio? | R09, V07/V08 |
 | T10 | Can a master anywhere in the line present one stable BETTY Virtual Soundcard? | [Group study](architecture/LINKED-MIXERS.md), V14/V15/V23 |
 

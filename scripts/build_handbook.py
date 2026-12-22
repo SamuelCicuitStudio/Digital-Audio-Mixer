@@ -33,7 +33,7 @@ def tracked():
     # Include the explicit panel and interface deliverables even during a
     # local redesign. Discover all other files strictly from the Git index.
     required = {
-        "mechanical/access-view.png",
+        "mechanical/assets/access-view.png",
         "hardware/controller/README.md",
         "hardware/controller/balls.csv",
         "hardware/controller/contacts.csv",
@@ -57,14 +57,14 @@ def tracked():
             or p in {
                 "DOCUMENTATION-FR-EN-WIFI.pdf",
                 "hardware/README.md",
-                "hardware/PCB.md",
+                "hardware/docs/PCB.md",
                 "hardware/studio/3dmodels/README.md",
                 "hardware/studio/placement.html",
                 "hardware/studio/models.html",
-                "hardware/REVIEW.md",
-                "hardware/WORK-PLAN.md",
-                "hardware/USB-REVIEW.md",
-                "hardware/MAIN-POWER-REVIEW.md",
+                "hardware/docs/REVIEW.md",
+                "hardware/docs/WORK-PLAN.md",
+                "hardware/docs/USB-REVIEW.md",
+                "hardware/docs/MAIN-POWER-REVIEW.md",
                 "hardware/studio/index.html",
                 "hardware/studio/harness.csv",
             }
@@ -168,7 +168,7 @@ def system_gallery():
     import base64
     import fitz
 
-    source = "hardware/BETTY-system-C3.pdf"
+    source = "hardware/system/BETTY-system-C3.pdf"
     manifest = json.loads(read(ROOT / "hardware/system/BETTY-system.json"))
     figures = []
     with fitz.open(ROOT / source) as pdf:
@@ -257,7 +257,7 @@ def markdown(path, pages, blocks):
     if path == "hardware/system/README.md":
         gallery = system_gallery()
         for i in range(1, gallery.count("<figure") + 1):
-            body = body.replace(f'href="hardware/BETTY-system-C3.pdf#page={i}" target="_blank"',
+            body = body.replace(f'href="hardware/system/BETTY-system-C3.pdf#page={i}" target="_blank"',
                                 f'href="#/{path}#system-sheet-{i}"')
         body = body.replace("</table>", "</table>" + gallery, 1)
     return {
@@ -333,15 +333,15 @@ def build(refresh=False):
     assets = {}
     for filename in [
         "control-ui/assets/brand/betty.svg",
-        "mechanical/fit-view.png",
-        "mechanical/board-view.png",
+        "mechanical/assets/fit-view.png",
+        "mechanical/assets/board-view.png",
         "fpga/reports/audit/advanced-audio.svg",
-        "mechanical/front-view.png",
-        "mechanical/access-view.png",
-        "mechanical/rear-view.png",
-        "mechanical/top-view.png",
-        "mechanical/bay-view.png",
-        "mechanical/supply-view.png",
+        "mechanical/assets/front-view.png",
+        "mechanical/assets/access-view.png",
+        "mechanical/assets/rear-view.png",
+        "mechanical/assets/top-view.png",
+        "mechanical/assets/bay-view.png",
+        "mechanical/assets/supply-view.png",
         "control-ui/assets/previews/tablet-guide.png",
         "control-ui/assets/previews/tablet-find.png",
         "control-ui/assets/previews/tablet-mix.png",

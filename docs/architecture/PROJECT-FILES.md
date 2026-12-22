@@ -1,8 +1,8 @@
 # Project files and TraceForge publication plan
 
-Start at the [board gallery](../../hardware/studio/index.html) or the [system diagrams](../../hardware/BETTY-system-C3.pdf). A board gallery links to its native schematic, signal search, drawing set and review. CORE also has a board-specific diagram. The system book covers the entire assembly.
+Start at the [board gallery](../../hardware/studio/index.html) or the [system diagrams](../../hardware/system/BETTY-system-C3.pdf). A board gallery links to its native schematic, signal search, drawing set and review. CORE also has a board-specific diagram. The system book covers the entire assembly.
 
-## Proposed file ownership
+## Where to look
 
 Choose a location by asking who edits the file, what consumes it and whether it can be regenerated. Extension alone cannot answer these questions.
 
@@ -27,6 +27,19 @@ Choose a location by asking who edits the file, what consumes it and whether it 
 4. For a multiboard project publish shared documents once. For single-board projects allow the system view in the schematic. Omit empty sections and report missing required evidence explicitly.
 5. Test by generating twice, renaming a sheet, removing a sheet, modifying an output manually and interrupting a build. Require stable paths, no duplicate plot trees, preserved edits and a usable previous release after failure.
 
-## Migration order
+## BETTY folder map
 
-Inventory links before relocating data. Start with Studio publication and compare every board against its manifest. Move policy and budget files only alongside their firmware, test and handbook references. Move illustrations last, with browser checks on the handbook and mechanical viewer. Keep the current system PDF path until all consumers have migrated.
+| Open this folder | You will find |
+| --- | --- |
+| hardware/docs | Design reviews, outstanding issues and board decisions |
+| hardware/power | COMPUTER U85 and HOST U104 policy inputs, the USB budget and power sweep |
+| hardware/source | TraceForge inputs, profiles and board definitions. Retired interface comparisons live in source/archive. |
+| hardware/system | Shared diagram manifest, published book, evidence audit and current sources |
+| mechanical/docs | Assembly constraints and packaging decisions |
+| mechanical/tables | Board dimensions, mounts, connector axes, cable lengths, gaps, seats and component bounds |
+| mechanical/assets | Enclosure views and board plan |
+| mechanical/labels | Editable branding, panel artwork and label sheets |
+| fpga/contracts | Pin, bus and protocol agreements used by both hardware and firmware |
+| scripts | [Tools by subsystem](../../scripts/README.md) |
+
+Studio still reads source.json, report.json, summary.json and netlist.xml from the project directory. Keep them there until every consumer supports the new layout. The gallery groups related files by purpose.

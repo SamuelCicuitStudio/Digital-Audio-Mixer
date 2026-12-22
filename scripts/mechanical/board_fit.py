@@ -794,7 +794,8 @@ def audit():
 
 
 def table(name, header, rows):
-    with (folder / (name + ".csv")).open("w", encoding="utf8", newline="") as f:
+    (folder / "tables").mkdir(exist_ok=True)
+    with (folder / "tables" / (name + ".csv")).open("w", encoding="utf8", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(header)
         w.writerows(rows)
@@ -1050,7 +1051,7 @@ def export(check):
                                 + next(p["top"] for p in data["frontFeatures"] if p["name"]=="USB-C"),2),
         "meshes": meshes,
     }
-    out = (HERE / "board-view.in").read_text(encoding="utf8")
+    out = Path(__file__).with_name("board-view.in").read_text(encoding="utf8")
     out = out.replace("@DATA@", json.dumps(payload, separators=(",", ":"))).replace(
         "@MESH@", base64.b64encode(zlib.compress(binary, 9)).decode()
     )

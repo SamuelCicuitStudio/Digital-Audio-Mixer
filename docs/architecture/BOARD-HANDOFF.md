@@ -1,10 +1,10 @@
 # BETTY schematic handoff
 
-**C3 design review.** Start with the [system diagrams](../../hardware/BETTY-system-C3.pdf) and [electrical holds](../../hardware/MAIN-POWER-REVIEW.md). Seven custom boards and the purchased RPS assembly form one mixer. The saved layouts are mechanical studies. Keep D14 and U86 unpopulated. Verify each export against its source before using it for PCB work.
+**C3 design review.** Start with the [system diagrams](../../hardware/system/BETTY-system-C3.pdf) and [electrical holds](../../hardware/docs/MAIN-POWER-REVIEW.md). Seven custom boards and the purchased RPS assembly form one mixer. The saved layouts are mechanical studies. Keep D14 and U86 unpopulated. Verify each export against its source before using it for PCB work.
 
 ## Board files and first sheet for each
 
-Use the [project index](../../hardware/studio/index.html), [board dimensions](../../mechanical/board-sizes.csv), [connector positions](../../mechanical/board-connectors.csv) and [assembly view](../../mechanical/board-fit.html#angle). Select **Inside** to see the boards behind the finished panels.
+Use the [project index](../../hardware/studio/index.html), [board dimensions](../../mechanical/tables/board-sizes.csv), [connector positions](../../mechanical/tables/board-connectors.csv) and [assembly view](../../mechanical/board-fit.html#angle). Select **Inside** to see the boards behind the finished panels.
 
 | Project | Outline in mm | Responsibility |
 | --- | --- | --- |
@@ -20,7 +20,7 @@ Use the [project index](../../hardware/studio/index.html), [board dimensions](..
 ## Next board review
 
 1. Check [MAIN and CORE](../../hardware/controller/README.md) against the [600-contact table](../../hardware/controller/contacts.csv). J301 mates with J401 and J302 with J402. Preserve spare, reserved and return contacts. Check connector orientation against the mechanical datums. The [FPGA assignments](../../fpga/contracts/physical-pins.csv) include the [21 GPIF signals](../../fpga/contracts/fx3.csv).
-2. Compare the [saved harness](../../hardware/studio/harness.csv) to [sheet 22](../../hardware/BETTY-system-C3.pdf#page=22). W01 reverses the TOP J8 to MAIN J101 numbering. W02 runs one-to-one from BOT J8 to J102. Treat [W08](../../hardware/studio/USB/W08.csv), W13 and W15 as separate interfaces. Verify power, pair polarity and returns individually.
+2. Compare the [saved harness](../../hardware/studio/harness.csv) to [sheet 22](../../hardware/system/BETTY-system-C3.pdf#page=22). W01 reverses the TOP J8 to MAIN J101 numbering. W02 runs one-to-one from BOT J8 to J102. Treat [W08](../../hardware/studio/USB/W08.csv), W13 and W15 as separate interfaces. Verify power, pair polarity and returns individually.
 3. Confirm W10 from U3 to the front antenna bulkhead. Check the rear access axis of SW1 on MAIN. SW1 reaches U2 PG10 through the arrays. A five-second hold followed by release requests hotspot recovery. A fifteen-second hold requests network defaults. See the [control plan](CONTROL-PLAN.md).
 
 ## Power and USB
@@ -29,8 +29,8 @@ J109 carries AC-derived DC. D13 and the held D14 path separate that source from 
 
 | Interface | Data owner | Power and control |
 | --- | --- | --- |
-| COMPUTER J5 | U98 selects orientation. U96 FX3 exchanges USB 3.0 or high-speed fallback audio with U1 via GPIF II. | U5 and U85 negotiate input on W13. See [sensing and boot](../../hardware/USB-REVIEW.md). |
-| HOST J1 | STM32 USB 2.0 High Speed host for accessories. Stereo SAI carries the host audio path. | U86, U103 and U104 target AC-only 5 V at up to 3 A on W15. U107–U109 clear stale grants. See [restart conditions](../../hardware/USB-REVIEW.md#host-restart-interlock). |
+| COMPUTER J5 | U98 selects orientation. U96 FX3 exchanges USB 3.0 or high-speed fallback audio with U1 via GPIF II. | U5 and U85 negotiate input on W13. See [sensing and boot](../../hardware/docs/USB-REVIEW.md). |
+| HOST J1 | STM32 USB 2.0 High Speed host for accessories. Stereo SAI carries the host audio path. | U86, U103 and U104 target AC-only 5 V at up to 3 A on W15. U107–U109 clear stale grants. See [restart conditions](../../hardware/docs/USB-REVIEW.md#host-restart-interlock). |
 | NETWORK | U20 routes RGMII directly to U1. Control messages reach U2 through the FPGA mailbox. | Wired management and network recovery. The Wi-Fi radio provides the other mixer control path. |
 
 COMPUTER carries DAW audio and essential transport management. Use Wi-Fi or NETWORK for the mixer interface on a tablet, phone or computer. See [transport ownership](HOST-TRANSPORT.md).
@@ -40,7 +40,7 @@ COMPUTER carries DAW audio and essential transport management. Use Wi-Fi or NETW
 1. **Configuration and inhibit.** Check the local FPGA configuration flash, STM32 boot storage, clocks and watchdog on CORE. Trace the hardware mute veto back to MAIN through the contacts. Verify loss of clocks, rails and supervisor. Check P48 discharge before switching a socket.
 2. **Timing and conversion.** Follow U30 and U31 to U1 and U1 back to U32 and U33 over the arrays. U2 SPI4 selects the converters. Check select polarity, inactive outputs, timing, voltage translation and shared MISO.
 3. **Audio rows.** For FLEX n, route the selected input pair from the carrier to the preamp and ADC channel n. Route its independent DAC and line driver back on the output pair. The switches on MAIN must isolate both while switching. Channels 7–8 cross to the lower row from converter 0. Converter 1 uses slots 1–4 for FLEX 09–12. DAC1 slots 5–6 carry Main L/R. Use DAC1 slots 7–8 for cue L/R. This table numbers slots from one. Ignore unused input slots. [U33 OUT7/8 feed PHONES](../../fpga/docs/LIVE-C1.md#main-schematic-handoff) through dedicated filters and a separate enable request. Keep Main muted during the independent listening test.
-4. **Row control.** U2 SPI2 drives two six-device PGA2500 chains. The left and right selects are independent. U76 selects the return. Check both fault paths and AFE_DISABLE. U82 requests P48 for each channel and U83/U84 control the two groups of headphone outputs. See [sheets 12–15](../../hardware/BETTY-system-C3.pdf#page=12).
+4. **Row control.** U2 SPI2 drives two six-device PGA2500 chains. The left and right selects are independent. U76 selects the return. Check both fault paths and AFE_DISABLE. U82 requests P48 for each channel and U83/U84 control the two groups of headphone outputs. See [sheets 12–15](../../hardware/system/BETTY-system-C3.pdf#page=12).
 5. **Supervisor.** U2 drives SPI1 to U1 in mode 0, MSB first. The [CubeMX configuration](../../firmware/stm32/BETTY/BETTY.ioc) specifies 100 MHz divided by 32, or 3.125 Mbit/s. Each eight-byte command takes 20.48 µs on the wire. Keep select active for all eight bytes. The response belongs to the preceding command. Check the [STM32 implementation](../../firmware/stm32/Policy/live_spi.c) against the [RTL interface](../../fpga/projects/vivado/betty_c1_live.v). Keep sample streams off SPI1.
 6. **Transport.** Review each PHY, the USB pair map, independent power paths and radio bus. Confirm shields and ESD paths before placement.
 
@@ -66,7 +66,7 @@ COMPUTER carries DAW audio and essential transport management. Use Wi-Fi or NETW
 
 Start at 48 kHz. Each TDM8 lane uses eight 32-bit slots with 24 significant bits. The bit clock is 12.288 MHz at 48 kHz and 24.576 MHz at 96 kHz. Verify oscillator tolerance against the converter ceiling at 96 kHz. The 192 kHz mode is outside this design.
 
-Use [sheet 9](../../hardware/BETTY-system-C3.pdf#page=9) for clock distribution. The FPGA core runs at 125 MHz. Converter and HOST SAI clocks are distinct inputs. FX3 supplies 50.4 MHz PCLK. Verify the [six live constraints and route evidence](../../fpga/docs/LIVE-C1.md) for the exact source revision. Check the remaining LINK domains separately. Do not infer timing closure from an earlier checkpoint.
+Use [sheet 9](../../hardware/system/BETTY-system-C3.pdf#page=9) for clock distribution. The FPGA core runs at 125 MHz. Converter and HOST SAI clocks are distinct inputs. FX3 supplies 50.4 MHz PCLK. Verify the [six live constraints and route evidence](../../fpga/docs/LIVE-C1.md) for the exact source revision. Check the remaining LINK domains separately. Do not infer timing closure from an earlier checkpoint.
 
 ## Repeat the checks
 

@@ -27,7 +27,7 @@ for filename in models:
     if is_case:
         expected = 8
     else:
-        with (filename.parent / "part-bounds.csv").open(encoding="utf8") as src:
+        with (filename.parent / "tables/part-bounds.csv").open(encoding="utf8") as src:
             rows = list(csv.DictReader(src))
         expected = sum(int(r["solids"]) for r in rows)
         boards = [r for r in rows if r["group"]=="board"]

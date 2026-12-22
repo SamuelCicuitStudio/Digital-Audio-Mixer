@@ -50,10 +50,10 @@ def installed(board, axis, outline):
 
 
 def check(contacts):
-    sizes = {b['id']:b for b in read(MECH/'board-sizes.csv')}
-    axes = {(a['board'], a['key']):a for a in read(MECH/'board-connectors.csv')}
-    boxes = read(MECH/'part-bounds.csv')
-    mounts = read(MECH/'board-mounts.csv')
+    sizes = {b['id']:b for b in read(MECH/'tables/board-sizes.csv')}
+    axes = {(a['board'], a['key']):a for a in read(MECH/'tables/board-connectors.csv')}
+    boxes = read(MECH/'tables/part-bounds.csv')
+    mounts = read(MECH/'tables/board-mounts.csv')
     assert len(contacts) == 600
     for n in (1, 2):
         key = 'ARRAY'+str(n)

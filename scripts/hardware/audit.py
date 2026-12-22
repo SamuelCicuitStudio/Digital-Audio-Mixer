@@ -1313,7 +1313,7 @@ def check(folder, library, fresh=None):
     require({pin for pin,net in usb.items() if net=="VBUS" and pin.startswith("J")} ==
             {"J1.A4","J1.A9","J1.B4","J1.B9","J4.1"}, "USB W13 only")
     require(usb["J4.2"]=="GND" and usb["J2.23"]=="CHASSIS","USB returns")
-    spec=json.loads((BASE/"u85-policy.json").read_text(encoding="utf8"))
+    spec=json.loads((BASE/"power/u85-policy.json").read_text(encoding="utf8"))
     check_i2c1(main, parts, spec)
     require(spec["before_mcu"]["gpio_event"] is None, "Unqualified PD_ALLOW event")
     readback=spec["readback_targets"]

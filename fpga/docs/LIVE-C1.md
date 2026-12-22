@@ -1,6 +1,6 @@
 # BETTY live mixer and FX3 implementation
 
-[System book](../../hardware/BETTY-system-C3.pdf) | [Build](../projects/vivado/README.md) | [FX3 pin map](../contracts/fx3.csv) | [Live sound priorities](LIVE-SOUND.md)
+[System book](../../hardware/system/BETTY-system-C3.pdf) | [Build](../projects/vivado/README.md) | [FX3 pin map](../contracts/fx3.csv) | [Live sound priorities](LIVE-SOUND.md)
 
 ## Current combined build
 
@@ -98,7 +98,7 @@ Status bits 31–16 give the current peak gain. Bits 15–10 give the number of 
 
 1. Review the [285 SelectIO positions](../contracts/physical-pins.csv). The 95 base ports and 21 GPIF signals use LVCMOS18. Six pads are configuration only and 163 are spare. See the [controller partition](../../hardware/controller/README.md).
 2. Sheet 31 keeps U33 OUT5/6 for Main. [U33 OUT7P/N on pads 27/26 and OUT8P/N on pads 25/24](../../hardware/studio/MAIN/handoff/terminals.csv) carry cue L and R to U244/U245. Verify that the programmed DAC maps lane 1 slots 6/7 to those pins at each rate. Check polarity and common mode.
-3. [Sheets 32–33](../../hardware/MAIN-POWER-REVIEW.md#house-and-private-listening) separate U242 and U243. U82 P15 and P16 request line and headphone output independently through U246. U43 supplies a common hardware veto. Verify DC isolation, current limiting, thermal protection and a silent start. The level control must affect PHONES alone. Recalling a cue must leave house mute intact.
+3. [Sheets 32–33](../../hardware/docs/MAIN-POWER-REVIEW.md#house-and-private-listening) separate U242 and U243. U82 P15 and P16 request line and headphone output independently through U246. U43 supplies a common hardware veto. Verify DC isolation, current limiting, thermal protection and a silent start. The level control must affect PHONES alone. Recalling a cue must leave house mute intact.
 4. Keep U6 reserved and off. Validate its supply, reset sequence, CK, DQ and RWDS timing before adding an external effect path. Review BCLK and frame fanout, reference jitter, USB drift, startup, clock loss, and any unconnected schedule or diagnostic pin. The build has no qualified PHY adapters.
 5. Maintain the physical phantom and FLEX changeover holds. A digital power lease never verifies voltage, discharge, switch isolation, heat, contact type or safe headphone level. The board review must verify those independently on both AC and qualifying USB-PD budgets. No board programming or powered validation is covered here.
 

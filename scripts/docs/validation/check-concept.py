@@ -127,7 +127,7 @@ def power_modes(page):
     page.goto((ARCH / "power-modes.html").as_uri())
     # Compare the UI against the complete saved envelope independently of
     # the user-entered manual override. Changing the voltage clears consent.
-    with (ROOT/"hardware"/"usb-budget.csv").open(encoding="ascii") as stream:
+    with (ROOT/"hardware"/"power/usb-budget.csv").open(encoding="ascii") as stream:
         loads = list(csv.DictReader(stream))
     assert len(loads)==91
     assert page.evaluate("""rows => {
@@ -308,7 +308,7 @@ def viewer(page, write):
             assert "C14" in page.inner_text("#detail")
             assert page.evaluate("iec.X===48 && iec.Y===40 && parts.some(p=>p.k==='IEC-IN'&&hit.includes(p.i))")
         if write and view in {"ac","bay","top","lid"}:
-            page.locator("#scene").screenshot(path=str(MECH / f"{view}-view.png"))
+            page.locator("#scene").screenshot(path=str(MECH / f"assets/{view}-view.png"))
         if view=="bay":
             page.locator("#options summary").click()
             page.uncheck("#spaces")
@@ -317,7 +317,7 @@ def viewer(page, write):
             page.wait_for_function("!queued")
             assert page.evaluate("['CN1','W09','supply'].every(k=>parts.some(p=>p.b==='BAY'&&p.k===k&&hit.includes(p.i)))")
             if write:
-                page.locator("#scene").screenshot(path=str(MECH / "supply-view.png"))
+                page.locator("#scene").screenshot(path=str(MECH / "assets/supply-view.png"))
         if view in ("front","rear"):
             before = page.locator("#mesh").screenshot()
             page.uncheck("#decals")

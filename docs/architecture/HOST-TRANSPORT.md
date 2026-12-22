@@ -2,7 +2,7 @@
 
 **Design target** · Record with one computer cable and connect an accessory independently. Control the mixer through Wi-Fi or NETWORK. Keep recording when the app closes or the radio fails.
 
-![Front panel with STATUS beside WI-FI](../../mechanical/front-view.png)
+![Front panel with STATUS beside WI-FI](../../mechanical/assets/front-view.png)
 
 ## What compiles today
 
@@ -42,12 +42,20 @@ flowchart TB
 flowchart TB
     ADC --> Mixer
     ADC -->|12 local inputs| DAW[FX3 capture]
-    Mixer -->|Stereo profile uses MAIN L/R| DAW
-    Play[FX3 playback] -->|DAW playback| Return
-    Files[HOST playback] -->|When COMPUTER is idle| Return
+    Mixer -->|Stereo profile| DAW
+    Mixer <--> Buffers <--> NETWORK
+```
+
+### Computer and HOST playback
+
+**Proposed operation** · HOST file playback uses the return when COMPUTER is idle. Recording takes its stereo feed from MAIN.
+
+```mermaid
+flowchart TB
+    Play[FX3 playback] --> Return
+    Files[HOST playback] --> Return
     Return --> Mixer
     Mixer -->|Stereo MAIN| Record[HOST recording]
-    Mixer <--> Buffers <--> NETWORK
 ```
 
 ## USB power without AC
@@ -82,7 +90,7 @@ Use COMPUTER on the left and HOST on the right. Keep both cables clear of PHONES
 
 ## Front STATUS lamp
 
-Choose **Front** in the [3D viewer](../../mechanical/board-fit.html) to compare static colour samples. The [mechanical study](../../mechanical/BOARD-FIT.md#status-and-w14) places one diffused 5 mm addressable RGB package beside the antenna. W14 carries 5 V, data and return directly from MAIN. There is no LED PCB. MAIN U2 PA8 at F12 drives U92 through a line with a pull-down. U92 translates to 5 V and feeds R599. J114 contacts 1, 2 and 3 carry 5 V, data and ground. Keep the GPIO low until timer/DMA, pulse widths, load and reset have been verified for the chosen LED. Place a bypass at the LED leads, insulate the unused output and secure the tail. Measure reset behaviour, RF coupling, audible interference and maximum current. A latched pixel can keep a stale colour if firmware stops. It cannot indicate electrical safety or prove phantom is off.
+Choose **Front** in the [3D viewer](../../mechanical/board-fit.html) to compare static colour samples. The [mechanical study](../../mechanical/docs/BOARD-FIT.md#status-and-w14) places one diffused 5 mm addressable RGB package beside the antenna. W14 carries 5 V, data and return directly from MAIN. There is no LED PCB. MAIN U2 PA8 at F12 drives U92 through a line with a pull-down. U92 translates to 5 V and feeds R599. J114 contacts 1, 2 and 3 carry 5 V, data and ground. Keep the GPIO low until timer/DMA, pulse widths, load and reset have been verified for the chosen LED. Place a bypass at the LED leads, insulate the unused output and secure the tail. Measure reset behaviour, RF coupling, audible interference and maximum current. A latched pixel can keep a stale colour if firmware stops. It cannot indicate electrical safety or prove phantom is off.
 
 Proposed priority runs from top to bottom. Show the exact text in the tablet, browser and wired control views. Dim steady colours for stage use. Use a timed identification pulse only below faults, update and power warnings.
 

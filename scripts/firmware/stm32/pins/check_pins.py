@@ -116,10 +116,10 @@ check_carrier("U103",{2:"HPD_LDO33",3:"GND",8:"HOST_SDA",9:"HOST_SCL",
                       16:"HPD_BOOT_SDA",17:"HPD_BOOT_SCL",28:"HOST_CC1",29:"HOST_CC2"})
 check_carrier("U104",{5:"HPD_BOOT_SDA",6:"HPD_BOOT_SCL",7:"HPD_LDO33",8:"HPD_LDO33"})
 assert nets["U61","1"] == nets["C700","1"] == nets["C701","1"] == "24V_IN"
-policy = json.loads((root.parent/"hardware/u85-policy.json").read_text(encoding="utf8"))
+policy = json.loads((root.parent/"hardware/power/u85-policy.json").read_text(encoding="utf8"))
 assert policy["i2ct"]["bus"]=="I2C1"
 monitor = (root/"stm32/Policy/pd_monitor.h").read_text()
-host_policy = json.loads((root.parent/"hardware/u104-policy.json").read_text(encoding="utf8"))
+host_policy = json.loads((root.parent/"hardware/power/u104-policy.json").read_text(encoding="utf8"))
 addresses = dict(re.findall(r"^#define BETTY_(U\d+)_ADDR (0x[0-9a-fA-F]+)u$",monitor,re.M))
 assert int(addresses["U5"],16)==policy["i2ct"]["address_7bit"]==0x21
 assert int(addresses["U103"],16)==host_policy["i2ct"]["address_7bit"]==0x20

@@ -20,21 +20,21 @@ Only the dedicated native connector communicates with the ASM2464PDX. The STM32 
 
 ## How the STM32 learns about the tunnel
 
-The PC exchanges audio with the FPGA through PCIe. The STM32 needs a status report for its [source selection policy](../firmware/stm32/Policy/live_spi.c). The [test](../firmware/stm32/tests/live_spi.c) supplies the `tunnel` value directly. A working hardware source for that value remains unverified.
+The PC exchanges audio with the FPGA through PCIe. The STM32 needs a status report for its [source selection policy](../../firmware/stm32/Policy/live_spi.c). The [test](../../firmware/stm32/tests/live_spi.c) supplies the `tunnel` value directly. A working hardware source for that value remains unverified.
 
-ASMedia lists I²C, GPIO and UART and describes I²C communication with an external PD controller. That does not establish that a second device can query the bridge. The [ReThunder catalog](../third_party/ReThunder/device/asmedia/asm2464pdx/Docs/ASM2464PDX_Docs.json) lists two PDX PDFs. Neither the catalog nor the Openchips and KiCad projects provides a verified host command guide. The available ASM2464PD document is for a different variant.
+ASMedia lists I²C, GPIO and UART and describes I²C communication with an external PD controller. That does not establish that a second device can query the bridge. The [ReThunder catalog](../../third_party/ReThunder/device/asmedia/asm2464pdx/Docs/ASM2464PDX_Docs.json) lists two PDX PDFs. Neither the catalog nor the Openchips and KiCad projects provides a verified host command guide. The available ASM2464PD document is for a different variant.
 
 1. Prefer a documented status pin or event from the paired controllers if it identifies an authorized PCIe tunnel for this device. Confirm voltage, polarity, timing, reset behavior and how disconnect revokes the indication.
 2. If a direct MCU interface is supported, obtain its controller and target roles, power domain, address, register definitions, framing, interrupt handling and initialization sequence for the matching firmware. Do not attach the STM32 to the PD management bus on pin names alone.
-3. Test mode entry with PCIe tunneling denied. The [three readiness reports](../docs/architecture/HOST-TRANSPORT.md) must stay independent. Hold PCIe audio off when the tunnel report is absent or stale, even with a power contract and trained local link.
+3. Test mode entry with PCIe tunneling denied. The [three readiness reports](../../docs/architecture/HOST-TRANSPORT.md) must stay independent. Hold PCIe audio off when the tunnel report is absent or stale, even with a power contract and trained local link.
 
 ## What to open
 
 | Snapshot | Inspect | What it demonstrates |
 | --- | --- | --- |
-| [Openchips v2](https://github.com/openchips/ASM2464PDX_v2/tree/745524768c46d20bc4f43228f5a059169114834a) | [Bridge definition](../third_party/ASM2464PDX_v2/components/Asmedia/ASM2464PDX.stanza) and [top level](../third_party/ASM2464PDX_v2/main.stanza) | The bridge model exposes I²C, SPI and USB-C functions. Its example constrains one fast lane, puts 100 nF on its TX pair and connects USB 2.0 to the bridge. An M.2 connector instance alone does not establish PCIe operation. |
+| [Openchips v2](https://github.com/openchips/ASM2464PDX_v2/tree/745524768c46d20bc4f43228f5a059169114834a) | [Bridge definition](../../third_party/ASM2464PDX_v2/components/Asmedia/ASM2464PDX.stanza) and [top level](../../third_party/ASM2464PDX_v2/main.stanza) | The bridge model exposes I²C, SPI and USB-C functions. Its example constrains one fast lane, puts 100 nF on its TX pair and connects USB 2.0 to the bridge. An M.2 connector instance alone does not establish PCIe operation. |
 | [a-little-wifi KiCad](https://github.com/a-little-wifi/ASM2464PD-test/tree/35a5ef7008b2bfee73c337c96b3437d4665330be) | Open `third_party/ASM2464PD-test/ASM2464PD-test.kicad_pro`. Inspect [main](https://github.com/a-little-wifi/ASM2464PD-test/blob/35a5ef7008b2bfee73c337c96b3437d4665330be/main.kicad_sch) and [power](https://github.com/a-little-wifi/ASM2464PD-test/blob/35a5ef7008b2bfee73c337c96b3437d4665330be/power.kicad_sch). | This PD experiment includes PDX-only annotations, PCIe connector J3, SPI footprints and an I²C header. Its author identifies the high-speed layout as unfinished. |
-| [First Openchips snapshot](../third_party/ASM2464PDX-KiCad/README.md) | [Startup excerpt](../third_party/ASM2464PDX-KiCad/handoff/PDX-Reference.pdf) and [candidate pins](source/ASM2464PDX-review.csv) | Cross-check the proposed lane against BETTY W08. The excerpt covers only the oscillator, reset, bias and flash study. |
+| [First Openchips snapshot](../../third_party/ASM2464PDX-KiCad/README.md) | [Startup excerpt](../../third_party/ASM2464PDX-KiCad/handoff/PDX-Reference.pdf) and [candidate pins](../source/archive/ASM2464PDX-review.csv) | Cross-check the proposed lane against BETTY W08. The excerpt covers only the oscillator, reset, bias and flash study. |
 
 ## What the downloads actually contain
 
@@ -52,7 +52,7 @@ All seven W08 candidates agree by position. The live USB drawing shows fourteen 
 
 J1 owns mixer power negotiation and STM32 USB. J5 can have its own CC and sideband path without sharing U5. J5 still needs to detect the host while its electronics run on local AC. The example's connector-powered rail cannot establish that behavior.
 
-The [J5 comparison](source/ASM2464PDX-front-review.csv) maps sixteen contacts to fourteen candidate functions. Both orientations of D+ and D− share the same two functions. The two PDX models agree on the ball names. The [v2 top level](../third_party/ASM2464PDX_v2/main.stanza) instantiates only lane zero. The [controller definition](../third_party/ASM2464PDX_v2/components/Asmedia/ASM2464PDX.stanza) describes a second lane, CC and SBU without demonstrating a working connection in that example.
+The [J5 comparison](../source/archive/ASM2464PDX-front-review.csv) maps sixteen contacts to fourteen candidate functions. Both orientations of D+ and D− share the same two functions. The two PDX models agree on the ball names. The [v2 top level](../../third_party/ASM2464PDX_v2/main.stanza) instantiates only lane zero. The [controller definition](../../third_party/ASM2464PDX_v2/components/Asmedia/ASM2464PDX.stanza) describes a second lane, CC and SBU without demonstrating a working connection in that example.
 
 Run `python -B scripts/hardware/audit.py --interfaces` to compare the two models and receptacle numbering. With the local ASM2464PD-test download and sexpdata installed, the same command traces each series part in the PD experiment. The CSV's PD references belong to that experiment. They are not BETTY designators. The PD example uses 330 nF on both directions of both lanes. Openchips v2 uses 100 nF on lane zero TX and connects lane zero RX directly. Keep the coupling choice open pending a PDX reference covering both orientations.
 
@@ -73,4 +73,4 @@ Run `python -B scripts/hardware/audit.py --interfaces` to compare the two models
 | Fast pairs | C2–C9 are 330 nF on both directions. The Openchips example uses 100 nF on TX only. | The two examples disagree. Obtain the correct coupling and termination per lane, revision and orientation. |
 | Power and firmware | The experiment has SPI footprints, connector power and rail labels. | A working flash image, the native rail sequence, independent tunnel state and full power budget remain outstanding. |
 
-Use the [host reference manifest](../third_party/host_transport/README.md) to restore these projects. The [front board](studio/USB/handoff/BETTY-USB.pdf) shows the PD experiment’s signal paths for review, with the PDX VBUS sense and operating supply still open. See [USB and Thunderbolt review](USB-REVIEW.md) for the current electrical boundaries.
+Use the [host reference manifest](../../third_party/host_transport/README.md) to restore these projects. The [front board](../studio/USB/handoff/BETTY-USB.pdf) shows the PD experiment’s signal paths for review, with the PDX VBUS sense and operating supply still open. See [USB and Thunderbolt review](USB-REVIEW.md) for the current electrical boundaries.

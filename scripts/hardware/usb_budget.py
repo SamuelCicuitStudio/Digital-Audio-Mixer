@@ -6,7 +6,7 @@ import io
 from math import pi, sqrt
 from pathlib import Path
 
-OUTPUT = Path(__file__).resolve().parents[2] / "hardware/usb-budget.csv"
+OUTPUT = Path(__file__).resolve().parents[2] / "hardware/power/usb-budget.csv"
 
 
 def module_input(load, full_eff):

@@ -1,6 +1,6 @@
 # Two USB-C ports | C3 interface review
 
-[Front drawing](studio/USB/handoff/BETTY-USB.pdf) | [Pin table](studio/USB/handoff/terminals.csv) | [Cable targets](studio/USB/W08.csv)
+[Front drawing](../studio/USB/handoff/BETTY-USB.pdf) | [Pin table](../studio/USB/handoff/terminals.csv) | [Cable targets](../studio/USB/W08.csv)
 
 ## COMPUTER on the left
 
@@ -8,17 +8,17 @@ J5 feeds a sink path through J4.1 and W13 to MAIN J113.1. Pin 2 is return. The d
 
 ## MAIN design inputs for COMPUTER
 
-The [MAIN input](source/BETTY-MAIN.json) assigns U96 and U97, R600, R615 to R623, C800 to C833, J115, J108 and both arrays. Run `python -B scripts/hardware/controller/carrier.py --intent-only` to check the wiring targets and bypass schedule. The [FX3 footprint](studio/MAIN/BETTY.pretty/CYUSB3014_BGA121_10x10_P0.8.kicad_mod) uses 121 pads on a 0.8 mm grid. AN70707 revision Q page 20 specifies 11 mil (0.2794 mm) pad, paste and mask diameters. Check the effective mask and paste settings in the eventual board export. KiCad plotted the library footprint. The 3D body, fabrication process and placement remain open.
+The [MAIN input](../source/BETTY-MAIN.json) assigns U96 and U97, R600, R615 to R623, C800 to C833, J115, J108 and both arrays. Run `python -B scripts/hardware/controller/carrier.py --intent-only` to check the wiring targets and bypass schedule. The [FX3 footprint](../studio/MAIN/BETTY.pretty/CYUSB3014_BGA121_10x10_P0.8.kicad_mod) uses 121 pads on a 0.8 mm grid. AN70707 revision Q page 20 specifies 11 mil (0.2794 mm) pad, paste and mask diameters. Check the effective mask and paste settings in the eventual board export. KiCad plotted the library footprint. The 3D body, fabrication process and placement remain open.
 
-The [121-ball assignment](controller/fx3-package.csv) and [decoupling list](controller/fx3-bypass.csv) are inputs to the new MAIN schematic. The saved MAIN drawing still lacks the bridge. Run `python -B scripts/hardware/controller/check.py --intent-only --front-network` to compare the pin tables, USB front export and CORE targets. A passing result does not release W08.
+The [121-ball assignment](../controller/fx3-package.csv) and [decoupling list](../controller/fx3-bypass.csv) are inputs to the new MAIN schematic. The saved MAIN drawing still lacks the bridge. Run `python -B scripts/hardware/controller/check.py --intent-only --front-network` to compare the pin tables, USB front export and CORE targets. A passing result does not release W08.
 
 | Circuit | C3 design decision | Check before release |
 | --- | --- | --- |
 | Data | CYUSB3014-BZXI. PC_DP and PC_DM reach A9 and A10. Select one set of J5 SuperSpeed lanes according to cable orientation. TX leaves A5/A6 through series coupling capacitors and RX enters A4/A3. | Check both polarities through J2, W08 and J108, switch control before enumeration, insertion loss and protection. |
-| Digital interface | GPIF II uses DQ0–15 and five control or clock signals on the 1.8 V bank. The [mapping](../fpga/contracts/fx3.csv) gives each MAIN site and corresponding CORE site. | Hold ONLINE low through boot and loss of power. Verify 50.4 MHz timing and turnaround in both directions. |
+| Digital interface | GPIF II uses DQ0–15 and five control or clock signals on the 1.8 V bank. The [mapping](../../fpga/contracts/fx3.csv) gives each MAIN site and corresponding CORE site. | Hold ONLINE low through boot and loss of power. Verify 50.4 MHz timing and turnaround in both directions. |
 | Boot | U97 [W25Q16JWSSIQ](https://datasheet.lcsc.com/datasheet/pdf/9593f35ff75ce7745ecdb7e33893da47.pdf?productCode=C6349620) on D4, C1, C2 and D5 uses the same 1.8 V as VIO4. PMODE[2:0] is 0, floating, 1 on L4, H4, G4. Reserve USB boot fallback. | Verify cold boot, write protection and recovery with the selected 16 Mbit part. Do not drive H4 at reset. |
 | Reference | Y5 drives D7 at 19.2 MHz with FSLC[2:0] = 100. C6 and C7 are open. U100 drives C5. B3 needs 200 Ω and C8 needs 6.04 kΩ to ground, both 1%. | Validate oscillator phase noise, reset timing and local ground return. |
-| USB attach | MAIN intent, [sheet 19](BETTY-system-C3.pdf#page=19). E10 uses local 5 V. R630/R631 sense COMPUTER VBUS at U101. U102 switches local 5 V to E11 and discharges C830 on detach. | Check E11 under AC and USB power, including unplug, brownout, plug reversal, PD transitions, leakage and loss of the local rail. Keep raw VBUS and HOST_5V separate. |
+| USB attach | MAIN intent, [sheet 19](../system/BETTY-system-C3.pdf#page=19). E10 uses local 5 V. R630/R631 sense COMPUTER VBUS at U101. U102 switches local 5 V to E11 and discharges C830 on detach. | Check E11 under AC and USB power, including unplug, brownout, plug reversal, PD transitions, leakage and loss of the local rail. Keep raw VBUS and HOST_5V separate. |
 | Power | U99 supplies 1.2 V. FB1, FB2 and FB3 isolate A7, A2 and B5. FB4 filters the shared 1.8 V for B6 and Y5. | Check the startup step of up to 800 mA for about 10 µs on the USB PHY supply. Include regulator response, capacitor bias derating and filter impedance. |
 
 The bypass table names the destination ball for every local capacitor. Fit the group value once per marked row. Keep E10 supply decoupling and the E11 switch design under review. References are the CYUSB301X datasheet 001-52136 Rev. *W, figure 6 and tables 2 and 7, [Infineon AN70707](https://www.infineon.com/assets/row/public/documents/30/42/infineon-an70707---ez-usb-fx3-fx3s-sx3-hardware-design-guidelines-and-schematic-checklist-applicationnotes-en.pdf#page=6) and the [FX3 camera kit architecture](https://www.infineon.com/assets/row/public/documents/24/44/infineon-demo-fx3-lvds-cam01-ez-usb-fx3-bt-usermanual-en.pdf?fileId=8ac78c8c8b6555fe018c1531687808ca#page=6). Local copies are in `third_party/host_transport/local/FX3`. The camera kit illustrates a mux and FPGA arrangement. Its supply does not qualify BETTY for PD operation.
@@ -31,7 +31,7 @@ With local 5 V within ±5%, R632 through R634 keep the [TPS22919](https://www.ti
 
 ### FX3 power and reset
 
-[Sheet 18](BETTY-system-C3.pdf#page=18) follows MAIN from U60 and U63 to U96. The current TraceForge input includes the following circuits. Keep them on hold until the regenerated schematic and measured power sequence agree.
+[Sheet 18](../system/BETTY-system-C3.pdf#page=18) follows MAIN from U60 and U63 to U96. The current TraceForge input includes the following circuits. Keep them on hold until the regenerated schematic and measured power sequence agree.
 
 1. PG_5V enables [U99](https://www.ti.com/lit/ds/symlink/tpsm82866a.pdf#page=14). R626 selects 1.20 V at 56.2 kΩ. C840 and C841 provide 20 µF nominal input capacitance. C842 and C843 provide 44 µF nominal output capacitance. Verify at least 10 µF and 22 µF effective respectively under bias. Keep VDD direct. Check the shared 5 V budget and actual converter loss.
 2. FB1 to FB4 are [BLM18PG121SN1D](https://pim.murata.com/asset/pim4/ferriteBeadInductortypefilter/ENFA2345_PDF_FERRITEBEADINDUCTORTYPEFILTER). Check the 1.2 V PHY step of up to 800 mA for about 10 µs at A2 and B5 as well as at VDD. AN70707 pages 8 to 10 give the test rationale. The 0.83 V internal reset threshold is outside normal regulation and must never serve as an operating target.
@@ -40,7 +40,7 @@ With local 5 V within ±5%, R632 through R634 keep the [TPS22919](https://www.ti
 
 ### COMPUTER orientation
 
-[TI HD3SS3212I figure 11](https://www.ti.com/lit/ds/symlink/hd3ss3212.pdf#page=15) defines the upstream connection. MAIN U98 uses the industrial RKS package with grounded exposed pad. The 3V3 rail supplies pin 6 and pulls both controls high through R624 and R625. U5 GPIO1 and GPIO2 must operate as open drains with internal pulls off. The [U85 patch requirements](u85-policy.json) follow [SLVUCR8B tables 3-28 and 5-6](https://www.ti.com/lit/ug/slvucr8b/slvucr8b.pdf#page=48). The patch is still outstanding.
+[TI HD3SS3212I figure 11](https://www.ti.com/lit/ds/symlink/hd3ss3212.pdf#page=15) defines the upstream connection. MAIN U98 uses the industrial RKS package with grounded exposed pad. The 3V3 rail supplies pin 6 and pulls both controls high through R624 and R625. U5 GPIO1 and GPIO2 must operate as open drains with internal pulls off. The [U85 patch requirements](../power/u85-policy.json) follow [SLVUCR8B tables 3-28 and 5-6](https://www.ti.com/lit/ug/slvucr8b/slvucr8b.pdf#page=48). The patch is still outstanding.
 
 | State | GPIO1 to SEL pin 9 | GPIO2 to OE_N pin 2 | Route |
 | --- | --- | --- | --- |
@@ -74,11 +74,11 @@ The ROM starts with one executable at address zero. The 2 MiB flash capacity doe
 
 ### COMPUTER reset and detach
 
-Keep FX_ONLINE low while FX3 is reset, unpowered or disconnected. The proposed MAIN R600 is a 10 kΩ RC0603FR-0710KL from U96.K8 to GND on the same net as J302.C42. Its nominal load at 1.8 V is 180 µA. Confirm leakage and reset drive in both power orders. Verify deassertion before PCLK stops and while the FPGA remains powered. The [FPGA constraint](../fpga/constraints/vivado/fx3.xdc) requests a weak pull-down after configuration. [AMD UG912](https://docs.amd.com/r/en-US/ug912-vivado-properties/PULLTYPE) explains why the pull needs a separate physical check. The current MAIN export lacks U96 and R600.
+Keep FX_ONLINE low while FX3 is reset, unpowered or disconnected. The proposed MAIN R600 is a 10 kΩ RC0603FR-0710KL from U96.K8 to GND on the same net as J302.C42. Its nominal load at 1.8 V is 180 µA. Confirm leakage and reset drive in both power orders. Verify deassertion before PCLK stops and while the FPGA remains powered. The [FPGA constraint](../../fpga/constraints/vivado/fx3.xdc) requests a weak pull-down after configuration. [AMD UG912](https://docs.amd.com/r/en-US/ug912-vivado-properties/PULLTYPE) explains why the pull needs a separate physical check. The current MAIN export lacks U96 and R600.
 
 ## HOST on the right
 
-[Sheet 20](BETTY-system-C3.pdf#page=20) follows the C3 MAIN source. U86 is on assembly hold. The separate [U104 policy](u104-policy.json) describes the required vendor image. Neither an image nor approval to power the port is supplied.
+[Sheet 20](../system/BETTY-system-C3.pdf#page=20) follows the C3 MAIN source. U86 is on assembly hold. The separate [U104 policy](../power/u104-policy.json) describes the required vendor image. Neither an image nor approval to power the port is supplied.
 
 1. On startup leave U82 P17 as an input. R295 pulls HOST_REQ low and R645 pulls HOST_EN low. Only a fresh AC budget grant may request power. Share the port write with the phantom and output state machine. Keep P14 as an input.
 2. U86 draws from AC_24V upstream of D13. The 41.2 kΩ / 10 kΩ divider targets 5.12 V. Check U103 PP5V within 4.9–5.5 V during transitions and check the voltage at J1 under load. Include the U105 logic supply, VCONN, connector losses and regulator losses in the AC reservation.
@@ -88,7 +88,7 @@ Keep FX_ONLINE low while FX3 is reset, unpowered or disconnected. The proposed M
 
 ### HOST restart interlock
 
-[Sheet 21](BETTY-system-C3.pdf#page=21) shows the asynchronous veto. U107 monitors the existing 68 kΩ / 10 kΩ divider before D13. The nominal falling threshold is 2.79 × 7.8 = 21.762 V. Check loading from U82 and U107, threshold spread, AC-derived supply tolerance, hysteresis and power sequencing. The [TPS3808G30](https://www.ti.com/lit/ds/symlink/tps3808.pdf) also takes the active-low CORE watchdog reset at MR. Confirm pulse width and delayed release with CT open.
+[Sheet 21](../system/BETTY-system-C3.pdf#page=21) shows the asynchronous veto. U107 monitors the existing 68 kΩ / 10 kΩ divider before D13. The nominal falling threshold is 2.79 × 7.8 = 21.762 V. Check loading from U82 and U107, threshold spread, AC-derived supply tolerance, hysteresis and power sequencing. The [TPS3808G30](https://www.ti.com/lit/ds/symlink/tps3808.pdf) also takes the active-low CORE watchdog reset at MR. Confirm pulse width and delayed release with CT open.
 
 The [U108 flip-flop](https://www.ti.com/lit/ds/symlink/sn74hcs74.pdf#page=3) captures a high level only on a rising request edge after clear releases. [U109](https://www.ti.com/lit/ds/symlink/sn74lvc1g08.pdf#page=3) requires both Q and P17. After a watchdog or DC fault, holding P17 high must keep EN low. Clear the latch in U82 before configuring its direction, repeat all budget checks, wait for reset release and issue a new edge. Test stuck-high requests and a request concurrent with clear release. Verify U86 stays disabled while logic rails collapse.
 

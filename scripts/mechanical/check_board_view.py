@@ -12,7 +12,7 @@ here = (Path(__file__).resolve().parents[2] / "mechanical")
 
 
 def rows(key):
-    with (here / f"board-{key}.csv").open(encoding="utf8") as f:
+    with (here / f"tables/board-{key}.csv").open(encoding="utf8") as f:
         return list(csv.DictReader(f))
 
 
@@ -107,12 +107,12 @@ def capture_readme(page):
             await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
         }""", mode)
         page.wait_for_function("m=>mode===m && !queued && hit.some(Boolean)", arg=mode)
-        page.locator("#scene").screenshot(path=here / f"{name}-view.png")
+        page.locator("#scene").screenshot(path=here / f"assets/{name}-view.png")
         if mode == "lid":
             assert page.evaluate("parts.filter(p=>p.type==='cover').length===1 && !('fill' in model.lid)")
             page.evaluate("heading=0; tilt=Math.PI/2; zoom=.66; draw()")
             page.wait_for_function("!queued && hit.some(Boolean)")
-            page.locator("#scene").screenshot(path=here / "top-view.png")
+            page.locator("#scene").screenshot(path=here / "assets/top-view.png")
     style.evaluate("el=>el.remove()")
     page.set_viewport_size({"width": 1360, "height": 812})
 
@@ -172,7 +172,7 @@ def run():
         page.select_option("#pick", "STRIP")
         page.wait_for_function("!queued")
         assert page.locator('[data-key="STATUS"]').count() == 1
-        page.locator("#scene").screenshot(path=here / "cluster-view.png")
+        page.locator("#scene").screenshot(path=here / "assets/cluster-view.png")
         for board in ["MAIN", "CORE", "NET", "TOP", "BOT", "USB", "HP"]:
             page.select_option("#pick", board)
             page.click("[data-measure]")

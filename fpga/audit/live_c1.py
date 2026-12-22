@@ -48,7 +48,7 @@ def inputs():
         "controller/contacts.csv", "controller/balls.csv", "controller/fx3-package.csv",
         "controller/fx3-bypass.csv", "studio/USB/W08.csv", "studio/CORE/netlist.xml",
         "studio/MAIN/netlist.xml", "studio/USB/netlist.xml",
-        "studio/harness.csv", "u85-policy.json",
+        "studio/harness.csv", "power/u85-policy.json",
     ))
     files.extend(ROOT.parent / "firmware" / name for name in (
         "fx3/CMakeLists.txt", "fx3/check_image.py", "fx3/device.c",

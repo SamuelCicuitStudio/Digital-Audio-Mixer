@@ -11,7 +11,7 @@ from netlist import CORE, compare, require
 
 
 def inspect(folder, name):
-    size = next(r for r in read(MECH / "board-sizes.csv") if r["id"] == name)
+    size = next(r for r in read(MECH / "tables/board-sizes.csv") if r["id"] == name)
     board = pcb.LoadBoard(str(folder / f"BETTY-{name}.kicad_pcb"))
     require(board.GetCopperLayerCount() == (6 if name == "MAIN" else 10), name)
     origin = board.GetDesignSettings().GetAuxOrigin()
@@ -49,10 +49,10 @@ def inspect(folder, name):
             if pad.GetNumber():
                 require(pad.GetNetname() == nets[ref, pad.GetNumber()], f"{name} {ref}.{pad.GetNumber()}")
     target = Counter((float(r["X"]), float(r["D"]), float(r["diameter_mm"]))
-                     for r in read(MECH / "board-mounts.csv") if r["owner"] == name and
+                     for r in read(MECH / "tables/board-mounts.csv") if r["owner"] == name and
                      r["feature"] in ("M2.5 mezzanine", "floor post"))
     compare(target, holes, f"{name} mounting")
-    axes = {r["key"]: r for r in read(MECH / "board-connectors.csv") if r["board"] == name}
+    axes = {r["key"]: r for r in read(MECH / "tables/board-connectors.csv") if r["board"] == name}
     positions = {}
     for i in (1, 2):
         ref = ("J30" if name == "MAIN" else "J40") + str(i)

@@ -25,10 +25,10 @@
   "../../docs/architecture/USB-POWER.md",
   "../../firmware/stm32/Policy/power_policy.c",
   "../../fpga/experiments/power/betty_power_lease.v",
-  "../../mechanical/BOARD-FIT.md",
-  "../usb-budget.csv",
+  "../../mechanical/docs/BOARD-FIT.md",
+  "../power/usb-budget.csv",
   "current-sources.md",
-  "../MAIN-POWER-REVIEW.md",
+  "../docs/MAIN-POWER-REVIEW.md",
   "../studio/USB/README.md",
   "../../fpga/rtl/top/betty_system.v",
   "../../fpga/rtl/top/betty_strip.v",
@@ -40,8 +40,8 @@
   "../source/BETTY-MAIN.json",
   "../controller/fx3-package.csv",
   "../controller/fx3-bypass.csv",
-  "../u85-policy.json",
-  "../u104-policy.json"
+  "../power/u85-policy.json",
+  "../power/u104-policy.json"
  ],
  "blocks": {
   "1_m": {
@@ -4098,7 +4098,7 @@
    "note": [
     "Ratings are component ceilings. Actual continuous current depends on cooling, upstream power, efficiency and shared loads.",
     "The input estimates include 20 percent allowance. Recompute with the complete FX3 design and test every active combination.",
-    "See hardware/system/current-sources.md and hardware/usb-budget.csv for data sources. No extra load is authorized by this table."
+    "See hardware/system/current-sources.md and hardware/power/usb-budget.csv for data sources. No extra load is authorized by this table."
    ],
    "devices": {},
    "nets": [],

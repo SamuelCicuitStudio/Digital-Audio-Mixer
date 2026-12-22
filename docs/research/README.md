@@ -13,7 +13,7 @@ This index links to research as it begins. Candidate parts are leads to verify a
 | R07 | [Clock and synchronization](../../fpga/docs/CLOCK-ARCHITECTURE.md) | Audio oscillator, jitter, reset, framing, USB feedback, Ethernet timing, LINK clock recovery, alignment and failure containment. | OPEN |
 | R08 | [Power, EMI and PCB](POWER.md) | Rate the supply and control noise under P48, USB PD, simultaneous audio, hotspot and packet load. | IN PROGRESS |
 | R09 | Browser control and wired listening | Multi-client state, permissions, hotspot coverage, control-only isolation, PHONES and band AUX verification. | OPEN |
-| R10 | [Industrial design and mechanical integration](../decisions/ADR-008.md) | Check UCS grooves and joints, 1.8 mm minimum nominal terminal gap, 50 mm centre depth, control strip, handle brackets, tray restraint, cooling, weight and service access. | IN PROGRESS — [component CAD, board and fan placement](../../mechanical/PACKAGING.md) |
+| R10 | [Industrial design and mechanical integration](../decisions/ADR-008.md) | Check UCS grooves and joints, 1.8 mm minimum nominal terminal gap, 50 mm centre depth, control strip, handle brackets, tray restraint, cooling, weight and service access. | IN PROGRESS — [component CAD, board and fan placement](../../mechanical/docs/PACKAGING.md) |
 | R11 | Complete product release | Identify editable formats, build tools, programming steps and third-party dependencies. Check redistribution rights and whether a reader can reproduce the build using public inputs. | OPEN |
 | R12 | [Combined network audio and LINK](../architecture/LINKED-MIXERS.md) | Test master placement, group discovery, routing, latency, channel mapping and loss recovery. Compare host soundcard implementations. | IN PROGRESS |
 

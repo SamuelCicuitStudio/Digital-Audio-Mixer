@@ -163,7 +163,7 @@ def check_mux(parts, pins):
                      "5":"GND","6":"3V3","7":"FX_RX_P","8":"FX_RX_N","9":"SS_FLIP",
                      "10":None,"11":"GND","20":"GND","21":"GND"}.items():
         require(pins["U98",pad] == net, f"Switch pad {pad}")
-    cfg = json.loads((HERE.parent/"u85-policy.json").read_text())["readback_targets"]["0x5c_mux"]
+    cfg = json.loads((HERE.parent/"power/u85-policy.json").read_text())["readback_targets"]["0x5c_mux"]
     require(cfg["open_drain"] and cfg["initial_high"] and not cfg["internal_pulls"],
             "Unsafe switch initialization")
     for index, ref, event, net in [(1,"R624",3,"SS_FLIP"),(2,"R625",1,"SS_OE_N")]:

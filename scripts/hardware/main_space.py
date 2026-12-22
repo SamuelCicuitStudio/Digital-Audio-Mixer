@@ -21,13 +21,13 @@ def table(name):
 
 
 def seats(face):
-    main, = (b for b in table("board-sizes.csv") if b["id"]=="MAIN")
+    main, = (b for b in table("tables/board-sizes.csv") if b["id"]=="MAIN")
     x0,d1,lo,hi = (D(main[k]) for k in ("X0","D1","Y0","Y1"))
     assert D(main["X1"])-x0 == 142 and d1-D(main["D0"]) == 92
     # Two rectangular recesses from the MAIN outline, local top-left datum.
     yield D(0), D("8.5"), D(0), D("5.6")
     yield D(33), D("40.5"), D(0), D("5.6")
-    for item in table("part-bounds.csv"):
+    for item in table("tables/part-bounds.csv"):
         if not item["name"].startswith("MAIN_"):
             continue
         if item["group"] not in ("part","mount","reserve","package"):

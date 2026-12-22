@@ -2,7 +2,7 @@
 
 **Unpowered design review. Keep D14 and U86 out of the assembly. Keep P48 disabled.** The screen below follows the intended path and identifies why it cannot be released.
 
-20 V / 3 A targets full local operation. At 15 V / 3 A, confirm limited mode for up to four powered FLEX positions total across P48 and mono headphone AUX. Hold all other contracts, including 20 V / 2.25 A. LINK and USB export require local AC. See [the 91-case budget, U91 current-limit conflict and U61 alternatives](../docs/architecture/USB-POWER.md).
+20 V / 3 A targets full local operation. At 15 V / 3 A, confirm limited mode for up to four powered FLEX positions total across P48 and mono headphone AUX. Hold all other contracts, including 20 V / 2.25 A. LINK and USB export require local AC. See [the 91-case budget, U91 current-limit conflict and U61 alternatives](../../docs/architecture/USB-POWER.md).
 
 The MAIN detail renderer translates the exact assembly instruction `HOLD / do not fit` into a native KiCad do-not-populate flag. Check `handoff/review.json` for D14 and U86 under `excludedFromOrder` after each export. Their symbols and nets remain in the design. D13 and J109 stay in the order study. The hardware audit rejects a missing exclusion. These flags alone cannot authorize assembly.
 
@@ -12,7 +12,7 @@ A qualified USB-C source should run one mixer with Main L/R, stereo PHONES and a
 
 | Sheet | Drawn path | Decision |
 | --- | --- | --- |
-| USB C3 target | [W08](studio/USB/W08.csv) routes COMPUTER CC to sink policy and COMPUTER data to FX3. HOST has separate CC and STM32 data. | Hold the harness until MAIN matches. Keep W13 input separate from the proposed W15 output. |
+| USB C3 target | [W08](../studio/USB/W08.csv) routes COMPUTER CC to sink policy and COMPUTER data to FX3. HOST has separate CC and STM32 data. | Hold the harness until MAIN matches. Keep W13 input separate from the proposed W15 output. |
 | 35 | U5.16/.17 on PD_BOOT_SDA/SCL to U85.5/.6. U85 write protect high and power from PD_LDO33. U5.8/.9 share PD_SDA/SCL with U82 and the supervisor. | Preprogram U85 off board and verify the image. Check controller operation before 3V3 or firmware starts. U5.10 is grounded as an unused target interrupt. A host must poll for status. Pin 18 is the separate pulled-up controller IRQ. |
 | 35, 45 | U5.20–22 PPHV → PD_SINK → U91 → PD_PROTECTED → D14.2 → D14.1 → 24V_IN. Independently RPS W09 → J109.1 AC_24V → D13.2 → D13.1 → 24V_IN. | D14 is held open. 24V_IN is the common **unregulated** DC bus. No mains comes to MAIN. R562/R292 feed AC_SENSE on U82.P14 upstream of D13. A valid USB contract need not raise AC_SENSE. |
 | HOST C3 | AC_24V feeds U86 pins 1 and 16. HOST_PP5 feeds U103 pins 34 and 35. The controlled output goes to J115.1 and W15. | U86 remains DNP. Verify the [HOST startup and shutdown sequence](USB-REVIEW.md#host-on-the-right). |
@@ -20,7 +20,7 @@ A qualified USB-C source should run one mixer with Main L/R, stereo PHONES and a
 | 47 | 24V_IN → U80.1 → U80.3 PH_RAW → U81.13/.14 → U81.3/.4 PH_REG → U87.1/.2 → U87.15/.16 P48. | U80.5 returns to CHASSIS and XLR pin 1. U80.4 midpoint and .6 remote are open. U87 PH_RTN remains distinct from CHASSIS. Source generation has no AC-only prerequisite. |
 | 47 and each FLEX | U82 at 0x24 maps P00–P07 and P10–P13 to P48_REQ01–12. U116…U226 in steps of ten select Y3. U117…U227 switch the two feed legs per socket. | Require an explicit request, XLR and RX high, TRS and TX low, AFE_DISABLE low. Clear requests before enabling outputs. Check veto timing with the analog rails invalid and throughout reset. |
 
-The [RPS study](source/BETTY-RPS.json) maps J2.2 to J109.1 and J2.3 to J109.2. An individual supply and return contact carry all the load on this proposed W09 assembly. Compare the [RPS-65-24 nominal 2.71 A](https://www.meanwell.com/Upload/PDF/RPS-65/RPS-65-spec.pdf#page=2) with the actual cable, terminations, voltage drop, inrush and thermal conditions. The [JST VH series rating](https://www.jst-mfg.com/product/pdf/eng/eVH.pdf#page=1) depends on contact, header and wire selection. Include concurrent AC-only USB export in the RPS budget. A module nameplate cannot approve this harness.
+The [RPS study](../source/BETTY-RPS.json) maps J2.2 to J109.1 and J2.3 to J109.2. An individual supply and return contact carry all the load on this proposed W09 assembly. Compare the [RPS-65-24 nominal 2.71 A](https://www.meanwell.com/Upload/PDF/RPS-65/RPS-65-spec.pdf#page=2) with the actual cable, terminations, voltage drop, inrush and thermal conditions. The [JST VH series rating](https://www.jst-mfg.com/product/pdf/eng/eVH.pdf#page=1) depends on contact, header and wire selection. Include concurrent AC-only USB export in the RPS budget. A module nameplate cannot approve this harness.
 
 ## I2C1 addresses and USB startup
 
@@ -28,24 +28,24 @@ On CORE, U2.B1 (PB8) is PD_SCL and U2.C2 (PB9) is PD_SDA. R258 and R257 pull up 
 
 | Device and sheet | Function | Startup address | Physical selection |
 | --- | --- | --- | --- |
-| [U82, 47](studio/MAIN/handoff/BETTY-MAIN.pdf#page=47) | P48 requests, AC sense and output permits | 0x24 | A2/A1/A0 = 1/0/0. Reserve 0x20 for HOST PD |
-| [U5, 35](studio/MAIN/handoff/BETTY-MAIN.pdf#page=35) | TPS25751D target interface | 0x21 | ADCIN1/2 pulled down by R285/R286. SafeMode index 2. Retain this address in any reviewed patch. |
-| [U84, 18](studio/MAIN/handoff/BETTY-MAIN.pdf#page=18) | AUX 07–12 | 0x22 | A2/A1/A0 = 0/1/0 |
-| [U83, 3](studio/MAIN/handoff/BETTY-MAIN.pdf#page=3) | AUX 01–06 | 0x23 | A2/A1/A0 = 0/1/1. Pin 2 (A1) joins 3V3. Pin 3 stays grounded. |
-| [U40, CORE 10](studio/CORE/handoff/BETTY-CORE.pdf#page=10) | Clock generator | 0x54 expected | HW_SW_CTRL and GPIO1 low. Confirm the EEPROM prefix and read back R10 before programming. |
-| [U85, 35](studio/MAIN/handoff/BETTY-MAIN.pdf#page=35) | U5 boot EEPROM | 0x50 on I2Cc only | A2/A1/A0 low, WP high. Uses PD_LDO33. |
+| [U82, 47](../studio/MAIN/handoff/BETTY-MAIN.pdf#page=47) | P48 requests, AC sense and output permits | 0x24 | A2/A1/A0 = 1/0/0. Reserve 0x20 for HOST PD |
+| [U5, 35](../studio/MAIN/handoff/BETTY-MAIN.pdf#page=35) | TPS25751D target interface | 0x21 | ADCIN1/2 pulled down by R285/R286. SafeMode index 2. Retain this address in any reviewed patch. |
+| [U84, 18](../studio/MAIN/handoff/BETTY-MAIN.pdf#page=18) | AUX 07–12 | 0x22 | A2/A1/A0 = 0/1/0 |
+| [U83, 3](../studio/MAIN/handoff/BETTY-MAIN.pdf#page=3) | AUX 01–06 | 0x23 | A2/A1/A0 = 0/1/1. Pin 2 (A1) joins 3V3. Pin 3 stays grounded. |
+| [U40, CORE 10](../studio/CORE/handoff/BETTY-CORE.pdf#page=10) | Clock generator | 0x54 expected | HW_SW_CTRL and GPIO1 low. Confirm the EEPROM prefix and read back R10 before programming. |
+| [U85, 35](../studio/MAIN/handoff/BETTY-MAIN.pdf#page=35) | U5 boot EEPROM | 0x50 on I2Cc only | A2/A1/A0 low, WP high. Uses PD_LDO33. |
 | U103 via U106 | HOST PD | 0x20 | SafeMode 7/0. Check switched bus isolation. |
 | U104 | HOST EEPROM | 0x50 on U103 I2Cc | Dedicated image. WP high on HPD_LDO33. |
 
-The STM32 [U5 monitor](../firmware/stm32/Policy/pd_monitor.c) checks COMPUTER on the left only. It compares two counted register reads and requires a previously clear consumer event followed by a new contract event. The selected source PDO, active PDO and active RDO must agree. [TI SLVUCR8B, tables 3-8, 3-17 and 3-21 through 3-24](https://www.ti.com/lit/ug/slvucr8b/slvucr8b.pdf#page=19) distinguish the consumer event after PS_RDY from an accepted request. Reading a valid contract after startup cannot resolve the cold-start dependency. Keep PD_ALLOW inactive until independent pre-boot qualification and fault removal are proven.
+The STM32 [U5 monitor](../../firmware/stm32/Policy/pd_monitor.c) checks COMPUTER on the left only. It compares two counted register reads and requires a previously clear consumer event followed by a new contract event. The selected source PDO, active PDO and active RDO must agree. [TI SLVUCR8B, tables 3-8, 3-17 and 3-21 through 3-24](https://www.ti.com/lit/ug/slvucr8b/slvucr8b.pdf#page=19) distinguish the consumer event after PS_RDY from an accepted request. Reading a valid contract after startup cannot resolve the cold-start dependency. Keep PD_ALLOW inactive until independent pre-boot qualification and fault removal are proven.
 
-[TPS25751 tables 8-5 and 8-6](https://www.ti.com/lit/ds/symlink/tps25751.pdf#page=43) reserve 0x21 with the fitted straps. [TCA9535 table 6-2](https://www.ti.com/lit/ds/symlink/tca9535.pdf#page=23) places A0, A1 and A2 on U83 pins 21, 2 and 3. Grounding U83 pin 2 would put two targets at 0x21. Acknowledge alone could hide this collision and a PD transaction could reach AUX outputs. The [audit](../scripts/hardware/audit.py) decodes each expander and checks the two buses separately.
+[TPS25751 tables 8-5 and 8-6](https://www.ti.com/lit/ds/symlink/tps25751.pdf#page=43) reserve 0x21 with the fitted straps. [TCA9535 table 6-2](https://www.ti.com/lit/ds/symlink/tca9535.pdf#page=23) places A0, A1 and A2 on U83 pins 21, 2 and 3. Grounding U83 pin 2 would put two targets at 0x21. Acknowledge alone could hide this collision and a PD transaction could reach AUX outputs. The [audit](../../scripts/hardware/audit.py) decodes each expander and checks the two buses separately.
 
 For U40, [table 8-8](https://www.ti.com/lit/ds/symlink/lmk03328.pdf#page=53) and the [evaluation guide, page 12](https://www.ti.com/lit/ug/snau184/snau184.pdf#page=12) agree on 0x54 at GPIO1 low. The preceding datasheet paragraph gives a different prefix, which would yield 0x64. Treat the programmed EEPROM as authoritative. Keep clock programming disabled until its identity and configuration are known. Discard the first transaction after power-up as specified on page 52.
 
 ### U85 configuration review
 
-The [readback targets](u85-policy.json) describe the intended controller settings. They are inputs for review and cannot be programmed as firmware. The STM32 reads these registers twice in application mode before interpreting a sink contract.
+The [readback targets](../power/u85-policy.json) describe the intended controller settings. They are inputs for review and cannot be programmed as firmware. The STM32 reads these registers twice in application mode before interpreting a sink contract.
 
 | U5 register | Expected behavior |
 | --- | --- |
@@ -62,11 +62,11 @@ With a 45 W tie between 15 V at 3 A and 20 V at 2.25 A, the lower voltage prefer
 
 * [TI SLVUCR8B, tables 5-4 and 5-6](https://www.ti.com/lit/ug/slvucr8b/slvucr8b.pdf#page=92) show why GPIO0 and a wattage test are insufficient. The example source advertises both 15 V at 3 A and 20 V at 2.25 A. Both equal 45 W and can be selected without a capability mismatch. Only 15 V at 3 A qualifies for the limited-mode confirmation prompt. Check the selected fixed PDO and operating current in the matching request after power is ready.
 * Event 75 indicates attachment as a sink. Event 76 tracks a negotiation and also falls on detach. Events 7–13 and 73 describe sourcing. None alone verifies the requested sink voltage, current, absence of faults and AC priority. The mismatch interlock in register 0x37 is an additional check.
-* Keep GPIO0 unassigned to a permission event, R597 fitted, D14 and U86 absent, and the [U85 release grant](u85-policy.json) false. A candidate port must qualify the input before system startup, revoke permission on contract changes and allow the STM32 to verify the result after boot. U5 belongs exclusively to J5 COMPUTER in the C3 target. J1 HOST requires independent port management.
+* Keep GPIO0 unassigned to a permission event, R597 fitted, D14 and U86 absent, and the [U85 release grant](../power/u85-policy.json) false. A candidate port must qualify the input before system startup, revoke permission on contract changes and allow the STM32 to verify the result after boot. U5 belongs exclusively to J5 COMPUTER in the C3 target. J1 HOST requires independent port management.
 
 ## USB controller capacitance
 
-These values apply to the C1 TPS25751D study. Keep this circuit on the STM32 port. Follow [MAIN sheet 36](studio/MAIN/handoff/BETTY-MAIN.pdf#page=36) to [sheet 53](studio/MAIN/handoff/BETTY-MAIN.pdf#page=53). [TI §6.4](https://www.ti.com/lit/ds/symlink/tps25751.pdf#page=9) gives the limits. [TI §9.3.3](https://www.ti.com/lit/ds/symlink/tps25751.pdf#page=60) requires allowance for actual capacitance at the operating voltage.
+These values apply to the C1 TPS25751D study. Keep this circuit on the STM32 port. Follow [MAIN sheet 36](../studio/MAIN/handoff/BETTY-MAIN.pdf#page=36) to [sheet 53](../studio/MAIN/handoff/BETTY-MAIN.pdf#page=53). [TI §6.4](https://www.ti.com/lit/ds/symlink/tps25751.pdf#page=9) gives the limits. [TI §9.3.3](https://www.ti.com/lit/ds/symlink/tps25751.pdf#page=60) requires allowance for actual capacitance at the operating voltage.
 
 | PD connection | C3 circuit and initial tolerance | Remaining check |
 | --- | --- | --- |
@@ -104,7 +104,7 @@ Budget FX3 and its rails for both AC and qualified COMPUTER input. Keep HOST sou
 
 ## House and private listening
 
-Follow [MAIN sheets 31–33](studio/MAIN/handoff/BETTY-MAIN.pdf#page=31). The house and the engineer now have separate analog chains. Listening to Main uses a digital selection in the cue path. There is no permanent analog tap across the line outputs.
+Follow [MAIN sheets 31–33](../studio/MAIN/handoff/BETTY-MAIN.pdf#page=31). The house and the engineer now have separate analog chains. Listening to Main uses a digital selection in the cue path. There is no permanent analog tap across the line outputs.
 
 | DAC1 channels | Serializer slots | Differential path | Output |
 | --- | --- | --- | --- |
@@ -129,7 +129,7 @@ The supervisor still needs the output sequence and level ramp. Start at digital 
 
 ## Solid-state FLEX switching
 
-**No mechanical signal relays.** On [Aux01](studio/MAIN/handoff/BETTY-MAIN.pdf#page=5), U313 switches both legs of the TRS jack. The same circuit repeats through U423. U110 and U111 still handle the normal input and line path on [Flex01](studio/MAIN/handoff/BETTY-MAIN.pdf#page=4). The [AQY210S PhotoMOS](https://industry.panasonic.com/global/en/products/control/relay/photomos/number/aqy210s) at U117 switches DC in the XLR phantom feed. Neither that supply nor its bleeder is connected to TRS.
+**No mechanical signal relays.** On [Aux01](../studio/MAIN/handoff/BETTY-MAIN.pdf#page=5), U313 switches both legs of the TRS jack. The same circuit repeats through U423. U110 and U111 still handle the normal input and line path on [Flex01](../studio/MAIN/handoff/BETTY-MAIN.pdf#page=4). The [AQY210S PhotoMOS](https://industry.panasonic.com/global/en/products/control/relay/photomos/number/aqy210s) at U117 switches DC in the XLR phantom feed. Neither that supply nor its bleeder is connected to TRS.
 
 U83 and U84 provide separate SEL and ARM requests for each socket. U310 asserts HP_N low only on SEL with TX and T asserted and RX, X and P48_REQ clear. U311 passes T to LINE_T with SEL low. It passes ARM to HP_EN only when HP_N is low. Pull resistors define the disconnected states. T comes from the existing AFE veto. No additional cable, converter slot or processor pin is needed.
 
@@ -141,7 +141,7 @@ U83 and U84 provide separate SEL and ARM requests for each socket. U310 asserts 
 | 1 | 1, 0 | A2 and B2 | Separate U312 outputs for tip and ring, same mono mix |
 | 1 | 1, 1 | A3 and B3 left unused | No audio on conflicting address bits |
 
-The [source checks](../scripts/hardware/audit.py) cover both poles in all 128 stable combinations per socket. They cannot measure decoder skew, rail sequencing, off-state leakage or switching noise. The upstream XLR, TRS and RX, TX pairs still need independent exclusion and physical feedback. Invalid simultaneous normal-path commands are not made safe by this selector.
+The [source checks](../../scripts/hardware/audit.py) cover both poles in all 128 stable combinations per socket. They cannot measure decoder skew, rail sequencing, off-state leakage or switching noise. The upstream XLR, TRS and RX, TX pairs still need independent exclusion and physical feedback. Invalid simultaneous normal-path commands are not made safe by this selector.
 
 Keep the signal muted, assert the veto and clear ARM before changing SEL. Reject P48, stored voltage, ambiguous loads and unconfirmed paths. Require a settled supply and known route before releasing the veto. ARM connects the drivers and enables them together. Keep digital silence until verified DC, protection and settling permit a controlled ramp. Clear ARM before deselecting headphones. Never restore ARM from a scene. Missing proof must block activation. This sequence is a firmware requirement. There is no working per-jack sense circuit yet.
 
@@ -156,7 +156,7 @@ Keep the signal muted, assert the veto and clear ARM before changing SEL. Reject
 
 Run `python scripts/hardware/main_power.py` from the repository root to reproduce the thirteen FLEX partitions. It reads the current MAIN part and pin inventory. The model assumes every unused send socket is a microphone with P48. A larger number of headphone sends means fewer microphones. Main L/R and the separate stereo PHONES remain present in every case.
 
-The [control plan's sizing example](../docs/architecture/CONTROL-PLAN.md) uses 1 V RMS at a 32 Ω resistive load per earpiece. There are 26 earpieces with twelve dual-mono sends plus stereo PHONES. This calculation illustrates a demanding electrical load. It establishes no listening level, supported impedance or measured output.
+The [control plan's sizing example](../../docs/architecture/CONTROL-PLAN.md) uses 1 V RMS at a 32 Ω resistive load per earpiece. There are 26 earpieces with twelve dual-mono sends plus stereo PHONES. This calculation illustrates a demanding electrical load. It establishes no listening level, supported impedance or measured output.
 
 | Always powered or enabled in the 12-send example | Typical positive rail | Typical negative rail magnitude |
 | --- | ---: | ---: |
@@ -189,10 +189,10 @@ R233 pulls FPGA U1.U22 (PUDC_B) to VCCO_14 at 1.8 V. The 910 Ω, 1% part reaches
 
 ### STM32 supervisor supply
 
-[CORE sheet 3](studio/CORE/handoff/BETTY-CORE.pdf#page=3) uses the internal LDO. The [CubeMX project](../firmware/stm32/BETTY/BETTY.ioc) and Boot startup select `PWR_LDO_SUPPLY`. Refer to [ST AN5935, table 4 and figures 2–3](https://www.st.com/resource/en/application_note/an5935-getting-started-with-stm32h7rx7sx-mcus-hardware-development-stmicroelectronics.pdf#page=8) and [DS14359](https://www.st.com/resource/en/datasheet/stm32h7s7i8.pdf#page=162).
+[CORE sheet 3](../studio/CORE/handoff/BETTY-CORE.pdf#page=3) uses the internal LDO. The [CubeMX project](../../firmware/stm32/BETTY/BETTY.ioc) and Boot startup select `PWR_LDO_SUPPLY`. Refer to [ST AN5935, table 4 and figures 2–3](https://www.st.com/resource/en/application_note/an5935-getting-started-with-stm32h7rx7sx-mcus-hardware-development-stmicroelectronics.pdf#page=8) and [DS14359](https://www.st.com/resource/en/datasheet/stm32h7s7i8.pdf#page=162).
 
 * Tie VDDSMPS H1, VFBSMPS G2 and VSSSMPS H2 to GND. Leave the switching output G1 open. The board has no external SMPS inductor.
 * Keep the four VCAP balls and DVDD D8 together on the core rail. C472–C474 are the three shared 2.2 µF reservoirs. C531 is the local 100 nF at D8.
-* C553 is the digital bulk capacitor. C772 adds a local 100 nF at L8. C773 and C774 each add 1 µF for VDDXSPI1 at L8 and VBAT at C1, respectively. Check the [bypass register](source/bypass.csv) against the footprint before routing. Those three new capacitors still need placement.
+* C553 is the digital bulk capacitor. C772 adds a local 100 nF at L8. C773 and C774 each add 1 µF for VDDXSPI1 at L8 and VBAT at C1, respectively. Check the [bypass register](../source/bypass.csv) against the footprint before routing. Those three new capacitors still need placement.
 
 The generated design retains distinct native sheet identities and unique physical references. The installed Studio version generates separate native child files for repeated circuit instances. The repeated channel generator supplies the same FLEX/AUX layout for twelve channels without aliasing their nets. The root and DC map direct readers to the physical paths.

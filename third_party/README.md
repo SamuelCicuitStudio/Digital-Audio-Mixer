@@ -2,7 +2,7 @@
 
 ## Thunderbolt and USB4 schematics
 
-Start with [BETTY's comparison of the two new projects](../hardware/ASMEDIA-COMPARISON.md). The [Openchips v2 design](ASM2464PDX_v2/main.stanza) describes a PDX interface. The [KiCad experiment](https://github.com/a-little-wifi/ASM2464PD-test/tree/35a5ef7008b2bfee73c337c96b3437d4665330be) uses the PD version. Open `third_party/ASM2464PD-test/ASM2464PD-test.kicad_pro` locally. Restore the pinned files with `./third_party/host_transport/fetch.ps1 -ProjectsOnly` after cloning.
+Start with [BETTY's comparison of the two new projects](../hardware/docs/ASMEDIA-COMPARISON.md). The [Openchips v2 design](ASM2464PDX_v2/main.stanza) describes a PDX interface. The [KiCad experiment](https://github.com/a-little-wifi/ASM2464PD-test/tree/35a5ef7008b2bfee73c337c96b3437d4665330be) uses the PD version. Open `third_party/ASM2464PD-test/ASM2464PD-test.kicad_pro` locally. Restore the pinned files with `./third_party/host_transport/fetch.ps1 -ProjectsOnly` after cloning.
 
 | Open first | What is available |
 | --- | --- |
@@ -13,7 +13,7 @@ Start with [BETTY's comparison of the two new projects](../hardware/ASMEDIA-COMP
 
 ## Openchips source
 
-Open [JITx-ASM2464PDX_design](JITx-ASM2464PDX_design/README.md) directly here. The [main design](JITx-ASM2464PDX_design/main.stanza), [ASMedia device](JITx-ASM2464PDX_design/components/Asmedia/ASM2464PDX.stanza) and [power circuit](JITx-ASM2464PDX_design/power.stanza) are JITX source. This [upstream snapshot](https://github.com/openchips/JITx-ASM2464PDX_design/tree/0ef6ff9c09ce494f2fef8ad62c931fc61d817662) has 74 files including models, documentation and generated design data. Run [the reference fetcher](host_transport/fetch.ps1) with `-ProjectsOnly` to restore the full folder locally. See [BETTY's interface review](../hardware/USB-REVIEW.md) for the limits of the reference.
+Open [JITx-ASM2464PDX_design](JITx-ASM2464PDX_design/README.md) directly here. The [main design](JITx-ASM2464PDX_design/main.stanza), [ASMedia device](JITx-ASM2464PDX_design/components/Asmedia/ASM2464PDX.stanza) and [power circuit](JITx-ASM2464PDX_design/power.stanza) are JITX source. This [upstream snapshot](https://github.com/openchips/JITx-ASM2464PDX_design/tree/0ef6ff9c09ce494f2fef8ad62c931fc61d817662) has 74 files including models, documentation and generated design data. Run [the reference fetcher](host_transport/fetch.ps1) with `-ProjectsOnly` to restore the full folder locally. See [BETTY's interface review](../hardware/docs/USB-REVIEW.md) for the limits of the reference.
 
 ## Control messages
 

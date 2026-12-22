@@ -31,7 +31,7 @@ Start with the [signal path index](architecture/SYSTEM.md#follow-a-signal). In t
 1. **Start with a show.** Review [operating modes and cabling](architecture/PRODUCT-CONCEPT.md), [current diagrams](architecture/visuals/README.md) and the [offline patch planner](architecture/patch-planner.html). Try [the operator console](../control-ui/README.md) and check [feature status](../control-ui/FEATURES.md).
 2. **Size the group.** Choose the [master and channel map](architecture/LINKED-MIXERS.md). Download the [bandwidth planner](architecture/bandwidth.html) to compare module counts, patches, rates and local USB profiles offline.
 3. **Follow the audio.** Trace the [FPGA and controller boundary](architecture/SYSTEM.md), [latency budget](architecture/LATENCY-BUDGET.md) and [power estimates](research/POWER.md).
-4. **Inspect the product.** Open the [assembly study](../mechanical/README.md), [component list and PCB layout](../mechanical/PACKAGING.md), [panel labels](../mechanical/labels/README.md) and [mechanical drawings](architecture/visuals/29-envelope.svg).
+4. **Inspect the product.** Open the [assembly study](../mechanical/README.md), [component list and PCB layout](../mechanical/docs/PACKAGING.md), [panel labels](../mechanical/labels/README.md) and [mechanical drawings](architecture/visuals/29-envelope.svg).
 5. **Check the evidence.** Link [requirements](REQUIREMENTS.md) to [research](research/README.md), [decisions](decisions/README.md) and [verification](validation/TEST-PLAN.md).
 
 ## Find a subsystem

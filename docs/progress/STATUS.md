@@ -18,7 +18,7 @@ See [transport](../architecture/HOST-TRANSPORT.md) for live test boundaries.
 
 ## Current engineering milestone
 
-The [MAIN review](../../hardware/REVIEW.md) includes all 55 MAIN sheets, individual connectors and a [short channel reference](../../hardware/studio/MAIN/review/channel-reference.pdf). The separate [power walkthrough](../../hardware/MAIN-POWER-REVIEW.md) traces the proposed USB path to all twelve P48 feeds. D14 and U86 stay unpopulated. The harness, peak analog demand, phantom cutoff margin and two converter sites require engineering review.
+The [MAIN review](../../hardware/docs/REVIEW.md) includes all 55 MAIN sheets, individual connectors and a [short channel reference](../../hardware/studio/MAIN/review/channel-reference.pdf). The separate [power walkthrough](../../hardware/docs/MAIN-POWER-REVIEW.md) traces the proposed USB path to all twelve P48 feeds. D14 and U86 stay unpopulated. The harness, peak analog demand, phantom cutoff margin and two converter sites require engineering review.
 
 The FPGA target has 116 application signals. Physical streaming and timing remain open.
 
@@ -34,9 +34,9 @@ The earlier [C1 FPGA pin diagnostic](../../fpga/README.md#c1-package-review) rou
 
 ## Current dimensional check
 
-The [detailed fit model](../../mechanical/PACKAGING.md) measures 278 × 83 × 177.25 mm with feet, handles and LINK flanges, excluding antenna and cables. The 238 × 80 × 140 mm body keeps the [pressed lid](../../mechanical/lid-view.png). The 142 × 92 mm MAIN PCB carries both LINK ports. Purple in the [plan](../../mechanical/board-plan.svg) marks the service space.
+The [detailed fit model](../../mechanical/docs/PACKAGING.md) measures 278 × 83 × 177.25 mm with feet, handles and LINK flanges, excluding antenna and cables. The 238 × 80 × 140 mm body keeps the [pressed lid](../../mechanical/assets/lid-view.png). The 142 × 92 mm MAIN PCB carries both LINK ports. Purple in the [plan](../../mechanical/assets/board-plan.svg) marks the service space.
 
-The [panel schedule](../architecture/visuals/panel-centres.csv) covers 20 front and four rear positions, including the [STATUS lamp and W14](../../mechanical/BOARD-FIT.md#status-and-w14). Verify panel seating, lid forming, the PHONES carrier gap, handle strength and tray clearance with cables attached.
+The [panel schedule](../architecture/visuals/panel-centres.csv) covers 20 front and four rear positions, including the [STATUS lamp and W14](../../mechanical/docs/BOARD-FIT.md#status-and-w14). Verify panel seating, lid forming, the PHONES carrier gap, handle strength and tray clearance with cables attached.
 
 ## Hardware and integration questions after FPGA validation
 

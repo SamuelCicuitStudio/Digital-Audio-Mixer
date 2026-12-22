@@ -4,7 +4,7 @@
 
 COMPUTER stereo capture follows MAIN L/R. The [GPIF frame](fpga/docs/LIVE-C1.md) carries that pair alongside twelve FLEX samples. USB Direct compacts channels in BETTY Audio while preserving physical socket positions on the wire. The simulation checks both profiles against FPGA output. FX3 endpoint service, GPIF II hardware and USB enumeration remain open.
 
-The [system book](hardware/BETTY-system-C3.pdf) covers power limits, sequencing, clocks, buses, individual audio paths and connector disagreements. See the [page index](hardware/system/README.md) and [audit](hardware/BETTY-system-C3.audit.json) before using it for design review.
+The [system book](hardware/system/BETTY-system-C3.pdf) covers power limits, sequencing, clocks, buses, individual audio paths and connector disagreements. See the [page index](hardware/system/README.md) and [audit](hardware/system/BETTY-system-C3.audit.json) before using it for design review.
 
 The second USB implementation snapshot predates the NETWORK integration. The subsequent live top connects the front RGMII port, MDIO, a management mailbox and a separate timed audio grant. Rear LINK PHYs remain disabled. The [adapter tests](fpga/rtl/ethernet/README.md) passed in Icarus with behavioral DDR and Vivado 2025.2 primitive models, including 72-slot timestamped playout and corruption rejection. The live simulation also looped a management frame through the pins while muted. The STM32 bench service defaults off. It expects U20 address zero, verifies STRAP_STS1 and handles ARP and ICMP on the isolated test address. A full build with the new constraints, authenticated management above the STM32 ARP and ICMP service, DAW session negotiation and hardware tests are still required.
 
@@ -14,7 +14,7 @@ Use [requirements](docs/REQUIREMENTS.md), [transport](docs/architecture/HOST-TRA
 
 ### C3 integration checkpoint
 
-The [system book](hardware/BETTY-system-C3.pdf) spans the entire mixer. The USB front schematic is C3. W08 still has 14 mismatches including five former ground returns. Keep the boards disconnected. W13 carries COMPUTER input only. W15 needs a separate protected HOST output.
+The [system book](hardware/system/BETTY-system-C3.pdf) spans the entire mixer. The USB front schematic is C3. W08 still has 14 mismatches including five former ground returns. Keep the boards disconnected. W13 carries COMPUTER input only. W15 needs a separate protected HOST output.
 
 The [CORE source](hardware/source/BETTY-CORE.json) and contact tables target C3. Run `python -B scripts/hardware/controller/check.py --intent-only` to check 140 parts, 1,839 terminals, both 300-site arrays, 116 FPGA constraints and 60 STM32 assignments. The new CORE export must pass XML and ERC review before it replaces the previous drawing. The [contact review](hardware/controller/contact-guide.pdf) shows 36 differences including two HOST label changes from the older MAIN export. The original PCB is unchanged.
 

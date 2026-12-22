@@ -38,7 +38,7 @@ def study(rows, width=18, height=12):
                 phones=pairs['PHONES/LEVEL'], minimum=min(pairs.values()))
 
 def screen():
-    with (HERE/'board-connectors.csv').open(encoding='utf8') as f:
+    with (HERE/'tables/board-connectors.csv').open(encoding='utf8') as f:
         rows=list(csv.DictReader(f))
     print('W x H    USB pair   USB-grip  PHONES-grip   worst gap (mm)')
     for wh in [(14,9),(16,10),(18,12),(20,14),(22,14)]:

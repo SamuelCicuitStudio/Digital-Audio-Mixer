@@ -1,14 +1,16 @@
 # Betty · Mixer case and connector fit study
 
+[3D assembly](board-fit.html) | [Panel artwork](labels/README.md) | [Dimensions](tables/board-sizes.csv) | [Connector positions](tables/board-connectors.csv) | [File guide](../docs/architecture/PROJECT-FILES.md)
+
 For the [iPad and Android tablet workflow](../docs/FEATURES.md#mix-from-a-tablet), the [mixer controls](../control-ui/assets/previews/tablet-mix.png) reside on the tablet. The recessed rear WIFI SETUP switch restores access if the wireless connection is lost.
 
-**[Open the C1 board assembly in 3D](board-fit.html)** · [Board dimensions, connector coordinates and mounting order](BOARD-FIT.md) · [C1 STEP](board-fit.step)
+**[Open the C1 board assembly in 3D](board-fit.html)** · [Board dimensions, connector coordinates and mounting order](docs/BOARD-FIT.md) · [C1 STEP](board-fit.step)
 
-The [CORE redesign](../hardware/controller/README.md) proposes seven custom boards and a separate supply bay. The two rear LINK ports and recessed WIFI SETUP switch sit on MAIN. [Switch dimensions and tablet recovery](PACKAGING.md#panel-seating) use the same STEP and panel axes. [Plug clearance](board-fit.html#access) shows both cable housings above PHONES and LEVEL on the shared HP board. The antenna attaches to the panel and uses a coax lead. The shell, formed lid, print artwork and internal boards share a single coordinate frame.
+The [CORE redesign](../hardware/controller/README.md) proposes seven custom boards and a separate supply bay. The two rear LINK ports and recessed WIFI SETUP switch sit on MAIN. [Switch dimensions and tablet recovery](docs/PACKAGING.md#panel-seating) use the same STEP and panel axes. [Plug clearance](board-fit.html#access) shows both cable housings above PHONES and LEVEL on the shared HP board. The antenna attaches to the panel and uses a coax lead. The shell, formed lid, print artwork and internal boards share a single coordinate frame.
 
 ## Front STATUS lamp
 
-[See the front](front-view.png) or open the [interactive front view](board-fit.html#front) and choose a STATUS colour. Select W14 in the cable list to inspect its route. One addressable RGB lens sits 16 mm right of WI-FI. The panel retains it. A three-wire lead returns to MAIN without another board. See the [opening and measured model gaps](BOARD-FIT.md#status-and-w14). The sample colour illustrates visibility only.
+[See the front](assets/front-view.png) or open the [interactive front view](board-fit.html#front) and choose a STATUS colour. Select W14 in the cable list to inspect its route. One addressable RGB lens sits 16 mm right of WI-FI. The panel retains it. A three-wire lead returns to MAIN without another board. See the [opening and measured model gaps](docs/BOARD-FIT.md#status-and-w14). The sample colour illustrates visibility only.
 
 ## One switched AC inlet
 
@@ -20,15 +22,15 @@ The [CORE redesign](../hardware/controller/README.md) proposes seven custom boar
 
 **238 mm wide × 80 mm high × 140 mm deep** is the proposed bare enclosure. The S feet raise the height to **83 mm**. A 2U pitch leaves **5.9 mm total** for the tray and vertical clearance with those feet. Two removable brackets carry metal handles. The detailed model with handles and feet measures **278 × 83 × 177.25 mm** before the antenna and cables.
 
-[![CAD study of the mixer with metal handles and dimensions](fit-view.png)](board-fit.html#angle)
+[![CAD study of the mixer with metal handles and dimensions](assets/fit-view.png)](board-fit.html#angle)
 
 ## Pressed lid
 
-[![BETTY logo and faders pressed into a single metal lid](lid-view.png)](top-view.png)
+[![BETTY logo and faders pressed into a single metal lid](assets/lid-view.png)](assets/top-view.png)
 
 Choose **Lid** to inspect the relief. Turn off the lid to see the boards from the same angle. **Artwork** toggles the panel ink. The blank case reference shows the unformed stock profile.
 
-The [forming model](../scripts/mechanical/lid.py) follows [Betty.svg](labels/Betty.svg) in an 84 × 84 mm square centred at X 119, D 70 mm. The proposed displacement is 0.60 mm. The B, rails and fader caps share the same metal and finish as the lid. The relief has no ink or inlay. The reverse face projects 0.60 mm inside the case. The outer height stays 80 mm. See [forming limits](PACKAGING.md#cover-forming) before quoting tooling.
+The [forming model](../scripts/mechanical/lid.py) follows [Betty.svg](labels/Betty.svg) in an 84 × 84 mm square centred at X 119, D 70 mm. The proposed displacement is 0.60 mm. The B, rails and fader caps share the same metal and finish as the lid. The relief has no ink or inlay. The reverse face projects 0.60 mm inside the case. The outer height stays 80 mm. See [forming limits](docs/PACKAGING.md#cover-forming) before quoting tooling.
 
 ## Inspect the model
 
@@ -36,7 +38,7 @@ Choose **Artwork** to see or hide the artwork on both faces. Download the [two B
 
 Use [Enclosure](board-fit.html#angle), [Front](board-fit.html#front), [Rear](board-fit.html#rear) and [Lid](board-fit.html#lid) to inspect the finish. Open [the power bay](board-fit.html#bay) and hide **Service space** to see CN2. The [inside](board-fit.html), [exploded](board-fit.html#spread), [plan](board-fit.html#top) and [MAIN](board-fit.html#MAIN) views share the same board locations.
 
-[![Board and fan layout](board-plan.svg)](PACKAGING.md#pcb-placement-limits)
+[![Board and fan layout](assets/board-plan.svg)](docs/PACKAGING.md#pcb-placement-limits)
 
 | File | Purpose |
 | --- | --- |
@@ -44,10 +46,10 @@ Use [Enclosure](board-fit.html#angle), [Front](board-fit.html#front), [Rear](boa
 | [Enclosure STEP](ucs-case-study.step) | Two covers, two loose blank panels and four S feet. Use this first to test shelf and cover clearances. |
 | [Assembly STEP](board-fit.step) | Seven boards, panels, connectors, cable paths, supports, formed lid, handles, supply envelope and fan. Panel ink is embedded in the viewer and print files. |
 | [Panel DXF](panel-study.dxf) | Exterior views at 1 drawing unit per mm. Front at X 0 and rear at X 273. The lower views show the boards and fan position. The 42 analog reference circles are separate from 16 trial cuts on TRIAL_CUT and four mounting circles on HANDLES. |
-| [Part bounds](part-bounds.csv) | X, depth and height limits by part in mm. The detailed build writes a second table beside its own STEP. |
+| [Part bounds](tables/part-bounds.csv) | X, depth and height limits by part in mm. The detailed build writes a second table beside its own STEP. |
 | [Connector coordinates](../docs/architecture/visuals/panel-centres.csv) | All 22 locations measured from each face’s upper left, with Y increasing downward. |
 
-**Hold panel machining.** The detailed Neutrik solids show local panel contacts at the [analog sockets](#connector-checks) and the [Ethernet fixings](PACKAGING.md#panel-seating). Simplified geometry omits some of these features.
+**Hold panel machining.** The detailed Neutrik solids show local panel contacts at the [analog sockets](#connector-checks) and the [Ethernet fixings](docs/PACKAGING.md#panel-seating). Simplified geometry omits some of these features.
 
 ## Enclosure evidence
 
@@ -78,13 +80,13 @@ Use a conservative 25.6 × 28.9 rear body and terminal rectangle per position. T
 
 **Model check.** Take the single solid from each supplier file, excluding loose drawing geometry. Intersect it with a 1.5 mm slab from local Z 0 to +1.5 after subtracting the three reference holes. The NCJ6FA-H intersects in two regions, about 0.013 mm³ combined, up to 0.245 mm deep. The NC3MAH intersects in one region of about 0.065 mm³, up to 0.507 mm deep. These are local features. The CAD check alone cannot determine their intended contact or whether the part seats correctly. Check the mounting datum, fastening and sample panel before altering hole sizes.
 
-Use [Rear AC](board-fit.html#ac) for the switched C14 envelope. A 42.1 × 27.6 mm trial opening is centred 190 mm from the rear left and 40 mm from the top. Verify the spring fit and full mated cord depth. See [the power bay dimensions](PACKAGING.md#pcb-placement-limits).
+Use [Rear AC](board-fit.html#ac) for the switched C14 envelope. A 42.1 × 27.6 mm trial opening is centred 190 mm from the rear left and 40 mm from the top. Verify the spring fit and full mated cord depth. See [the power bay dimensions](docs/PACKAGING.md#pcb-placement-limits).
 
 ## Reproduce the study
 
 The [placement register](../hardware/studio/3dmodels/placements.csv) supplies the package bounds for MAIN. After changing the PCB or its models, run `python -B scripts/hardware/check_models.py hardware/studio fpga/build/step-check` and review its CSV files before updating the copies in `hardware/studio/3dmodels`. The assembly checks the saved face, origin, rotation and part number against [MAIN locations](../hardware/studio/MAIN/locations.csv).
 
-[Chassis data](../docs/architecture/visuals/chassis.mjs) defines board bounds, mounting datums and panel centres. [The builder](../scripts/mechanical/board_fit.py) uses [case helpers](../scripts/mechanical/ucs-fit.py), [component solids](../scripts/mechanical/population.py) and [the interactive viewer](board-view.in). Run from the project root with Node, CadQuery, ezdxf, Playwright, PyMuPDF, Pillow, qrcode and zxing-cpp. The build refreshes the DXF, artwork, CSVs, drawings, STEP and offline viewer. Run the checks in order to regenerate the reference images, printable mock-up and handbook.
+[Chassis data](../docs/architecture/visuals/chassis.mjs) defines board bounds, mounting datums and panel centres. [The builder](../scripts/mechanical/board_fit.py) uses [case helpers](../scripts/mechanical/ucs-fit.py), [component solids](../scripts/mechanical/population.py) and [the interactive viewer](../scripts/mechanical/board-view.in). Run from the project root with Node, CadQuery, ezdxf, Playwright, PyMuPDF, Pillow, qrcode and zxing-cpp. The build refreshes the DXF, artwork, CSVs, drawings, STEP and offline viewer. Run the checks in order to regenerate the reference images, printable mock-up and handbook.
 
 ```sh
 python -B scripts/mechanical/board_fit.py

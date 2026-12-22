@@ -13,13 +13,13 @@ The [MAIN netlist](../../hardware/studio/MAIN/netlist.xml) now distinguishes AC-
 | W09 and J109 | AC_24V via D13 to 24V_IN. AC_SENSE upstream of the diode. | Qualify isolation, source discrimination, inrush and absence of reverse current. |
 | W08 front USB | J108.2/.3 to STM32 HS. CC1/CC2 to U5. W13 VBUS at J113.1 reaches U5.23–25 and .32–33. | Review the [TPS25751D application](https://www.ti.com/lit/ds/symlink/tps25751.pdf#page=61) and cold boot from U85. Validate signal integrity and power contacts. |
 | Qualified USB input | U5 PPHV to PD_SINK via U91, PD_PROTECTED and D14 toward 24V_IN. | Hold D14 open until the required PD profile, W13 current rating, startup, voltage drop, converter range and hardware isolation have been proven. |
-| Charging or host | AC_24V feeds U86 and the independent [U103 source path](../../hardware/USB-REVIEW.md#host-on-the-right). | Leave U86 unpopulated pending output trim, thermal, protection and backfeed review. The existing harness cannot carry the 3 A target. |
+| Charging or host | AC_24V feeds U86 and the independent [U103 source path](../../hardware/docs/USB-REVIEW.md#host-on-the-right). | Leave U86 unpopulated pending output trim, thermal, protection and backfeed review. The existing harness cannot carry the 3 A target. |
 
 ## Can several mixers share one AC feed?
 
 Each BETTY uses a **separate C13 cord** to its own rear C14. A rack can use an external, suitably rated distribution unit with a separate outlet for each mixer. Account for the combined continuous load, fault protection and inrush of all units. BETTY has no AC outlet. The LINK B to A connections carry audio and timing only. A USB-powered mixer operates alone.
 
-[![Single inlet and rocker](../../mechanical/ac-view.png)](../../mechanical/board-fit.html#ac)
+[![Single inlet and rocker](../../mechanical/assets/ac-view.png)](../../mechanical/board-fit.html#ac)
 
 ## Local power and service
 
@@ -55,7 +55,7 @@ Full local operation targets 20 V / 3 A. Limited operation requires approval at 
 
 **Full local load on PD.** Include up to twelve P48 feeds or twelve AUX outputs and every valid mix in between. They share twelve FLEX positions. Include Main L/R, PHONES, controller, radio, converters, RAM, DSP and fan at the same time. The full target requires 20 V × 3 A. If the full load exceeds it, review the supply design or the required input contract. Do not qualify a reduced mixer as full operation. LINK and USB source mode still require AC.
 
-**Why a wattage alone cannot qualify a source.** The [MAIN load study](../../hardware/MAIN-POWER-REVIEW.md) checks thirteen partitions. In the illustrative 1 V RMS into 32 Ω case, twelve dual-ear AUX outputs plus stereo PHONES can reach about 1.69 A and 1.70 A on the two analog rails at opposite crests. Compare that with 1.5 A per rail on the proposed U61. Verify transient response, ripple and thermal margins before specifying a headphone load. Check U81 regulation and U87 cutoff together because their tolerance ranges overlap. These limits apply on both AC and USB.
+**Why a wattage alone cannot qualify a source.** The [MAIN load study](../../hardware/docs/MAIN-POWER-REVIEW.md) checks thirteen partitions. In the illustrative 1 V RMS into 32 Ω case, twelve dual-ear AUX outputs plus stereo PHONES can reach about 1.69 A and 1.70 A on the two analog rails at opposite crests. Compare that with 1.5 A per rail on the proposed U61. Verify transient response, ripple and thermal margins before specifying a headphone load. Check U81 regulation and U87 cutoff together because their tolerance ranges overlap. These limits apply on both AC and USB.
 
 **Connector split.** Keep [Hirose FH41](https://www.hirose.com/en/product/p/CL0580-2218-5-05) W08 for signals and references only. W13 carries VBUS and return between USB J4 and MAIN J113. Verify every termination and residual current on the parallel signal grounds.
 
@@ -78,11 +78,11 @@ Full local operation targets 20 V / 3 A. Limited operation requires approval at 
 
 ## Power bay selection
 
-**Use a MEAN WELL RPS-65-24 for the unpowered fit study.** This is a purchased AC/DC board. The [seven custom PCBs](../../mechanical/BOARD-FIT.md) include CORE and MAIN. Treat the supply, carrier and switched inlet as a separate service assembly. No mains wiring or mixer power rating is released.
+**Use a MEAN WELL RPS-65-24 for the unpowered fit study.** This is a purchased AC/DC board. The [seven custom PCBs](../../mechanical/docs/BOARD-FIT.md) include CORE and MAIN. Treat the supply, carrier and switched inlet as a separate service assembly. No mains wiring or mixer power rating is released.
 
-[![Power bay with the supply, switched IEC and side exhaust](../../mechanical/bay-view.png)](../../mechanical/board-fit.html#bay)
+[![Power bay with the supply, switched IEC and side exhaust](../../mechanical/assets/bay-view.png)](../../mechanical/board-fit.html#bay)
 
-[Rotate the bay](../../mechanical/board-fit.html#bay) · [Inspect the switched C14](../../mechanical/board-fit.html#ac) · [Try a different load and temperature](../architecture/power-modes.html) · [Check the proposed mounting points](../../mechanical/board-mounts.csv)
+[Rotate the bay](../../mechanical/board-fit.html#bay) · [Inspect the switched C14](../../mechanical/board-fit.html#ac) · [Try a different load and temperature](../architecture/power-modes.html) · [Check the proposed mounting points](../../mechanical/tables/board-mounts.csv)
 
 | Assembly | Proposed responsibility | Evidence still needed |
 | --- | --- | --- |
@@ -91,9 +91,9 @@ Full local operation targets 20 V / 3 A. Limited operation requires approval at 
 | W09 | Isolated DC from CN2 to J109. Keep outgoing and return conductors together. | Candidate JST VHR-4N and VHR-2N housings. Verify the actual equivalents, conductor size, crimp range, contact utilization, strain relief and service loop. |
 | MAIN | W09 isolated DC, conversion and audio bypass. J110 fan and J111 probe. | Verify source priority, DC reverse isolation, motor startup, telemetry and local supply noise. No mains control path. |
 
-**Why the carrier changed.** The [drawing, page 4](https://www.meanwell.com/Upload/PDF/RPS-65/RPS-65-SPEC.PDF#page=4) allows up to 3 mm below the board. A solid plate 1 mm below it would intrude by up to 2 mm. The new open carrier supports four mounting points. The [geometry review](../../mechanical/PACKAGING.md#pcb-placement-limits) includes the fan bracket, cable exit and lid. The [manufacturer STEP](https://www.meanwell.com/upload/pdf/RPS-65/RPS-65-3D.zip) is an outline model. It cannot verify all lead lengths or insulation.
+**Why the carrier changed.** The [drawing, page 4](https://www.meanwell.com/Upload/PDF/RPS-65/RPS-65-SPEC.PDF#page=4) allows up to 3 mm below the board. A solid plate 1 mm below it would intrude by up to 2 mm. The new open carrier supports four mounting points. The [geometry review](../../mechanical/docs/PACKAGING.md#pcb-placement-limits) includes the fan bracket, cable exit and lid. The [manufacturer STEP](https://www.meanwell.com/upload/pdf/RPS-65/RPS-65-3D.zip) is an outline model. It cannot verify all lead lengths or insulation.
 
-[![Open carrier and proposed supply with W09 to MAIN, viewed without the reserved volumes](../../mechanical/supply-view.png)](../../mechanical/board-fit.html#bay)
+[![Open carrier and proposed supply with W09 to MAIN, viewed without the reserved volumes](../../mechanical/assets/supply-view.png)](../../mechanical/board-fit.html#bay)
 
 **Fan clearance.** The local supplier models give 4.63 mm between the supply and the fan body. The mated CN1 envelope leaves 8.40 mm below the bracket for the lead exit. That cable bend remains unproven. Verify with an unpowered sample. Keep the panel connectors and fan fixed for this trial.
 
@@ -124,7 +124,7 @@ The [RPS specification](https://www.meanwell.com/Upload/PDF/RPS-65/RPS-65-SPEC.P
 | --- | --- |
 | J109 and D13 | Keep 24 V and return close. Reserve space for a damped input filter and local energy storage if measurements justify them. Check attach transients and [converter stability](https://www.analog.com/en/resources/technical-articles/design-simulation-input-filter-dc-to-dc-regulators-ltspice.html) across load steps and both supply paths. |
 | U60 and U62–U67 | Check 5 V distribution, digital return currents and the dedicated 3V3_A converter. Separate high-current loops from converter references, microphone inputs and clock returns. Keep bypass parts at their assigned pins. |
-| U61 dual analog rails | The proposed [THN 15-2421WI](https://www.tracopower.com/sites/default/files/products/datasheets/thn15wi_datasheet.pdf) accepts 9–36 V and generates ±5 V. Check the [shared bus and placement limits](../../hardware/MAIN-POWER-REVIEW.md) for both AC and PD. Measure both rails under asymmetric loads. Evaluate local filtering at preamp and converter loads. A linear regulator needs voltage headroom, so adding one to a nominal 5 V rail cannot preserve 5 V without a supply change. C700 and C701 provide local input storage and bypass at U61. Check effective capacitance under DC bias and loop stability. |
+| U61 dual analog rails | The proposed [THN 15-2421WI](https://www.tracopower.com/sites/default/files/products/datasheets/thn15wi_datasheet.pdf) accepts 9–36 V and generates ±5 V. Check the [shared bus and placement limits](../../hardware/docs/MAIN-POWER-REVIEW.md) for both AC and PD. Measure both rails under asymmetric loads. Evaluate local filtering at preamp and converter loads. A linear regulator needs voltage headroom, so adding one to a nominal 5 V rail cannot preserve 5 V without a supply change. C700 and C701 provide local input storage and bypass at U61. Check effective capacitance under DC bias and loop stability. |
 | U80 and U81 | Check the independent phantom branch under all twelve loads, including regulator dropout, bleed and switching transients. Keep protective earth intact throughout noise diagnosis. |
 | Fan, U86 and AUX drivers | Check motor commutation, PWM, charger and headphone load steps separately, then together. Keep their high-current returns away from sensitive references. |
 

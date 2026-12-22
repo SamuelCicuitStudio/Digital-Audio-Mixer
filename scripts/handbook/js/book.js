@@ -284,7 +284,7 @@ function overview() {
 function changeView(i) {
   gallery = i;
   $("photo").dataset.angle = views[i][1];
-  $("case").src = assets["mechanical/" + views[i][1] + "-view.png"];
+  $("case").src = assets["mechanical/assets/" + views[i][1] + "-view.png"];
   $("case").alt = views[i][1] === "access"
     ? "Front clearance with two 18 × 12 mm plug housings in teal and a 24 mm knob grip in gold"
     : "BETTY · " + views[i][0];
@@ -402,9 +402,9 @@ function documentPage(p, item) {
   return `<div class="reading ${toc ? "hasToc" : ""}"><div class="paper">${bar}${picker}<article id="article">${item.body}</article>${pager(p)}</div>${toc}</div>`;
 }
 const registerHints = {
-  "hardware/controller/balls.csv": "U2.A9, USB_DP or J301.A49",
-  "hardware/controller/contacts.csv": "J401.A49, USB_DP or U2.A9",
-  "hardware/controller/ownership.csv": "C758, U93 or CORE",
+  "hardware/controller/balls.csv": "U2.A9, HOST_DP or J301.A49",
+  "hardware/controller/contacts.csv": "J401.A49, HOST_DP or U2.A9",
+  "hardware/controller/ownership.csv": "C346, U4 or CORE",
 };
 function registerSearch(p, rows) {
   const input = $("registerSearch");

@@ -194,7 +194,7 @@ def draw():
     label(1090, 941, "Electrical and thermal review pending.", 17, MUTED)
     label(1090, 975, "Front I/O groups several stacked boards.", 16, MUTED)
     out.append("</svg>")
-    (HERE / "board-plan.svg").write_text(
+    (HERE / "assets/board-plan.svg").write_text(
         "\n".join(out) + "\n", encoding="utf8", newline="\n"
     )
 

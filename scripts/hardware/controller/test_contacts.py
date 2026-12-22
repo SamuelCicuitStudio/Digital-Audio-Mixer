@@ -48,7 +48,7 @@ class ContactTest(unittest.TestCase):
 
     def test_two_independent_pd_policies(self):
         pc, host = [json.loads((HERE.parent / name).read_bytes())
-                    for name in ("u85-policy.json", "u104-policy.json")]
+                    for name in ("power/u85-policy.json", "power/u104-policy.json")]
         self.assertEqual(pc["i2ct"]["address_7bit"], 0x21)
         self.assertEqual(host["i2ct"]["address_7bit"], 0x20)
         self.assertEqual(host["enable"]["expander_7bit"], 0x24)

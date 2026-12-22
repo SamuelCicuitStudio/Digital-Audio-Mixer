@@ -1,6 +1,6 @@
 # BETTY hardware requirements
 
-[Phase 9 study](PHASE-9-RESULTS.md) · [Connector and board envelope](../../mechanical/PACKAGING.md) · [Product power](../../docs/research/POWER.md) · [Results](../reports/audit/board.json)
+[Phase 9 study](PHASE-9-RESULTS.md) · [Connector and board envelope](../../mechanical/docs/PACKAGING.md) · [Product power](../../docs/research/POWER.md) · [Results](../reports/audit/board.json)
 
 See the [prototype parts per BETTY](FPGA-INTERCONNECT.md#prototype-parts-per-betty) for exact device numbers, quantities and interface assignments.
 

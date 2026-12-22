@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MIT
 """Exercise the generated handbook directly from disk, with the network off."""
 
+import csv
 import json
 import re
 from html import unescape
@@ -31,9 +32,14 @@ def inventory():
         assert (ROOT / project / entrypoint).is_file()
     assert not any(path.startswith("software/windows/") for path in pages)
     board = pages["hardware/controller/README.md"]["body"]
-    for table, expected in (("balls",709), ("contacts",600), ("ownership",1618)):
+    for table, expected in (("balls",709), ("contacts",600), ("ownership",None)):
         path = f"hardware/controller/{table}.csv"
-        assert f'href="#/{path}"' in board and len(pages[path]["raw"]) == expected+1, path
+        assert f'href="#/{path}"' in board, path
+        with (ROOT / path).open(encoding="utf-8-sig", newline="") as stream:
+            rows = list(csv.reader(stream))
+        assert len(rows) > 1 and pages[path]["raw"] == rows, path
+        if expected is not None:
+            assert len(rows) == expected + 1, path
     for origin in ("docs/README.md", "docs/FEATURES.md", "control-ui/README.md"):
         assert 'href="control-ui/index.html?demo=tablet"' in pages[origin]["body"], origin
     views = {
@@ -265,9 +271,9 @@ def exercise(browser, entries):
                     b.dataset.mode === v && mode === v))""", arg=view)
         fits()
     print("PASS", len(saved_views), "enclosure links in embedded and standalone URLs")
-    for table, term, target in (("balls", "u2.a9", "USB_DP"),
-                                ("contacts", "j401.a49 usb", "U2.A9"),
-                                ("ownership", "c758 core", "U93")):
+    for table, term, target in (("balls", "u2.a9", "HOST_DP"),
+                                ("contacts", "j401.a49 host", "U2.A9"),
+                                ("ownership", "c346 core", "U4")):
         visit(f"hardware/controller/{table}.csv")
         search = page.locator("#registerSearch")
         search.fill(term)

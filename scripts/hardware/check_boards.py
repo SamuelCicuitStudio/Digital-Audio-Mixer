@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def rows(name):
-    with (ROOT / f"mechanical/board-{name}.csv").open(encoding="utf-8-sig", newline="") as stream:
+    with (ROOT / f"mechanical/tables/board-{name}.csv").open(encoding="utf-8-sig", newline="") as stream:
         return list(csv.DictReader(stream))
 
 
@@ -120,7 +120,7 @@ def check(folder, key):
                          *(f"C{i}" for i in [472,473,474,*range(529,556),*range(589,593),*range(758,772)])}}
     assert underside.get(key,set()) <= set(parts), key
     if key=="MAIN":
-        with (ROOT/"mechanical/part-bounds.csv").open(encoding="utf-8-sig") as f:
+        with (ROOT/"mechanical/tables/part-bounds.csv").open(encoding="utf-8-sig") as f:
             space, = (r for r in csv.DictReader(f) if r["name"].startswith("MAIN_service space_"))
         x0,x1 = [float(space[s])-float(model.size["X0"]) for s in ("x_min","x_max")]
         y0,y1 = [float(model.size["D1"])-float(space[s]) for s in ("d_max","d_min")]
