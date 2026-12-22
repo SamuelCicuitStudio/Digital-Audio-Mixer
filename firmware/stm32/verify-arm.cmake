@@ -29,7 +29,7 @@ foreach(image IN ITEMS Boot Appli)
                 MX_ADC2_Init MX_TIM4_Init betty_cooling_sample betty_supervise betty_watchdog_level
                 betty_dc_sample betty_pd_observe betty_host_pd_observe betty_setup_sample betty_phy_service
                 betty_wired_service betty_wired_ipv4 radio_service_tick c5_card_step c5_enable_step
-                c5_cmd52 radio_step betty_front_status
+                c5_cmd52 radio_step radio_decide betty_front_status
                   betty_live_probe betty_live_frame betty_live_reply betty_live_read_snapshot)
             if(NOT symbols MATCHES " T ${sym}[\r\n]")
                 message(FATAL_ERROR "Missing strong symbol ${sym} in application")

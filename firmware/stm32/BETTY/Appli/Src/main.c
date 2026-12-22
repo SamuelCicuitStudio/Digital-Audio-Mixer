@@ -38,6 +38,7 @@
 #include "Level/level_adc.h"
 #include "fx_supervisor_service.h"
 #include "radio_status_service.h"
+#include "radio_recovery.h"
 #include "live_spi.h"
 #include "fpga_hal.h"
 #include "tps25751.h"
@@ -249,14 +250,27 @@ int main(void)
     sample_bay(HAL_GetTick());
     service_supervisor();
     static struct radio_service radio;
+    static struct radio_recovery recovery;
+    static bool retry_radio;
     uint32_t radio_now = HAL_GetTick();
-    bool enabled = HAL_GPIO_ReadPin(RADIO_EN_GPIO_Port, RADIO_EN_Pin) == GPIO_PIN_SET;
+    const struct radio_inputs health = {
+      .admitted = load_request.fpga != 0,
+      .retry = retry_radio,
+      .en_high = HAL_GPIO_ReadPin(RADIO_EN_GPIO_Port, RADIO_EN_Pin) == GPIO_PIN_SET,
+      .heartbeat_seen = radio.link.present,
+      .heartbeat_ms = radio.link.changed_ms
+    };
+    retry_radio = false;
+    enum radio_phase phase = radio_decide(&recovery, radio_now, health);
+    bool enabled = phase == RADIO_MONITOR;
     if (enabled && radio.card.phase == C5_POWER) {
       hsdio1.Instance = SDMMC1;
       HAL_SDIO_MspInit(&hsdio1);
     } else if (!enabled && radio.card.phase != C5_POWER) {
       HAL_SDIO_DeInit(&hsdio1);
     }
+    HAL_GPIO_WritePin(RADIO_EN_GPIO_Port, RADIO_EN_Pin,
+                      enabled || phase == RADIO_BOOT ? GPIO_PIN_SET : GPIO_PIN_RESET);
     const struct betty_indications indications = {
       .fresh = fan.started && radio_now - fan.sampled_ms < 250u,
       .fault = fan.status == PROBE_FAULT || fan.status == FAN_FAULT || fan.status == OVER_TEMP,
@@ -295,7 +309,10 @@ int main(void)
     }
     enum setup_action event = betty_setup_sample(&wifi_key, HAL_GetTick(),
         HAL_GPIO_ReadPin(WIFI_SETUP_N_GPIO_Port, WIFI_SETUP_N_Pin) == GPIO_PIN_RESET);
-    if (event != SETUP_NONE) last_setup_action = event;
+    if (event != SETUP_NONE) {
+      last_setup_action = event;
+      retry_radio = true;
+    }
   }
   /* USER CODE END 3 */
 }

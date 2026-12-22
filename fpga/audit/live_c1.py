@@ -72,6 +72,14 @@ def inputs():
         "stm32/Drivers/ESP32C5/c5_sdio.c", "stm32/Drivers/ESP32C5/c5_sdio.h",
         "stm32/Services/radio_status_service.c", "stm32/Services/radio_status_service.h",
         "stm32/tests/radio_status.c",
+        "stm32/tests/radio_recovery.c", "stm32/Policy/radio_recovery.c", "stm32/Policy/radio_recovery.h",
+        "stm32/Drivers/ESP32C5/sdmmc_timeout.h", "stm32/BETTY/Appli/Src/sdmmc.c",
+        "stm32/Drivers/ESP32C5/c5_registers.h", "stm32/Drivers/FX3/fx_target_registers.h",
+        "stm32/Drivers/Cirrus/cirrus_registers.h", "stm32/Drivers/Cooling/cooling_registers.h",
+        "stm32/Drivers/DP83867/dp83867_registers.h", "stm32/Drivers/FPGA/fpga_registers.h",
+        "stm32/Drivers/Level/level_registers.h", "stm32/Drivers/PGA2500/pga2500_registers.h",
+        "stm32/Drivers/TCA9535/tca9535_registers.h", "stm32/Drivers/TPS25751/tps25751_registers.h",
+        "stm32/Drivers/W25Q512JV/w25q512_registers.h",
         "esp32/main/radio.c", "esp32/main/web_console.c", "esp32/main/web_console.h",
         "esp32/partitions.csv", "esp32/main/CMakeLists.txt", "esp32/CMakeLists.txt",
         "stm32/BETTY/Appli/Src/gpio.c", "stm32/BETTY/betty-sources.cmake", "stm32/Policy/update.h",
@@ -171,7 +179,7 @@ def tests(memory):
     result["eq_compare"] = eq
     result["stm32"] = firmware_suite(BUILD / "stm32.log", (
         "layer_boundaries radio_status pga2500 storage cirrus live_spi phy wired pd_monitor "
-        "supervisor power cooling usb_audio wav control update adapters fan level target_bus"
+        "supervisor power cooling usb_audio wav control update radio_recovery adapters fan level target_bus"
     ).split(), {
         "live_spi": ("live SPI register codec", "STATUS priority", "7 transfers and 23 failure cases"),
         "pd_monitor": ("U103 source profile, PP5V, roles, counted reads and torn snapshots",

@@ -51,6 +51,7 @@ else()
         "${drivers}/TCA9535/tca9535.c" "${drivers}/PGA2500/pga2500.c"
         "${drivers}/PGA2500/pga2500_hal.c" "${policy}/front_status.c")
     target_sources(${CMAKE_PROJECT_NAME} PRIVATE "${policy}/power_policy.c"
+        "${policy}/radio_recovery.c"
         "${services}/pd_monitor.c"
         "${policy}/cooling.c" "${policy}/update.c" "${services}/wav.c" "${policy}/control.c"
         "${policy}/computer_audio.c" "${services}/fx_supervisor_service.c" "${services}/wired.c" "${services}/usb_audio.c")

@@ -24,7 +24,7 @@ cmake -P firmware/stm32/verify-arm.cmake
 python -B scripts/firmware/stm32/pins/check_pins.py
 ```
 
-Use Arm GNU, CMake and Ninja. Boot and Appli are separate build targets and overlap in internal flash. Never flash them as a pair. Appli now links HAL_HCD_Init and excludes the STM32 device stack. PM5/PM6 serve HOST only. The current pin evidence covers 62 assigned signals including SWD. Retain STM32H7S3L8 while evaluating storage, DMA, audio and recovery. The host-mode Debug application uses size optimization for the I2C and SDIO HAL and SDMMC low-level translation units. It uses 64,180 of 65,536 internal flash bytes, leaving 1,356 bytes. The linker reports 5,340 bytes of RAM and 1,536 bytes of DTCM allocated. These figures exclude runtime stack peaks, future class buffers and unreferenced functions removed by the linker, including the PGA2500 and converter transactions. Repeat size and RAM high-water checks with the actual USB classes before considering a smaller device.
+Use Arm GNU, CMake and Ninja. Boot and Appli are separate build targets and overlap in internal flash. Never flash them as a pair. Appli now links HAL_HCD_Init and excludes the STM32 device stack. PM5/PM6 serve HOST only. The current pin evidence covers 62 assigned signals including SWD. Retain STM32H7S3L8 while evaluating storage, DMA, audio and recovery. The host-mode Debug application uses size optimization for the I2C and SDIO HAL and SDMMC low-level translation units. It uses 64,980 of 65,536 internal flash bytes, leaving 556 bytes. The linker reports 5,372 bytes of RAM and 1,536 bytes of DTCM allocated. These figures exclude runtime stack peaks, future class buffers and unreferenced functions removed by the linker, including the PGA2500 and converter transactions. Repeat size and RAM high-water checks with the actual USB classes before considering a smaller device.
 
 ## Driver register maps
 
@@ -43,6 +43,14 @@ Each driver owns one `*_registers.h` covering the registers and fields it uses. 
 | TCA9535 | [tca9535_registers.h](Drivers/TCA9535/tca9535_registers.h) |
 | TPS25751 | [tps25751_registers.h](Drivers/TPS25751/tps25751_registers.h) |
 | W25Q512JV | [w25q512_registers.h](Drivers/W25Q512JV/w25q512_registers.h) |
+
+## Radio reset and recovery
+
+[The reset policy](Policy/radio_recovery.c) owns the retry limit and timing. The application drives PG6 and the [service](Services/radio_status_service.c) handles the SDIO exchange. The current unqualified power plan keeps the radio disabled. A qualified plan is required to exercise this path on hardware.
+
+The initial targets are 20 ms low, 1 s for boot and 2 s for selection and heartbeat acquisition. During monitoring, 1.25 s without heartbeat progress requests reset. Three recovery attempts in a rolling minute are allowed. Lockout requires a new supervised retry after capacity returns. A debounced setup action can request that retry. Applying hotspot settings, persistent Wi-Fi Off and integration with the radio updater remain open.
+
+Verify the actual EN waveform at U3 with R264 and C384, including before GPIO initialization. See the [ESP32-C5 reset timing guidance](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32c5/schematic-checklist.html). These intervals are proposed firmware values.
 
 ## Radio discovery
 
@@ -66,7 +74,7 @@ Keep the CubeMX vendor tree in BETTY/Drivers. The application owns Drivers along
 | I2C1 | [U5 and U103 TPS25751](Drivers/TPS25751/tps25751.c) | Separate read transactions for COMPUTER and HOST. [Register snapshots](Drivers/TPS25751/snapshot.c) validate counted reads and boot mode. [Contract checks](Services/pd_monitor.c) remain independent of the bus. |
 | I2C1 | [U82 TCA9535](Drivers/TCA9535/tca9535.c) | Read-only sensing. No output latch writes, phantom enable or HOST grant. |
 | XSPI | U88 W25Q512JV | [Boot driver](Drivers/W25Q512JV/w25q512.c) checks identity, busy status and bounded reads. Debugger only. Programming, verification of signed images and recovery sequencing remain open. |
-| SDMMC | U3 ESP32-C5 | [CMD52 adapter](Drivers/ESP32C5/c5_sdio.c) for SDMMC1 function 1 and [heartbeat and STATUS exchange](Services/radio_status_service.c). After card selection the driver enables function 1 and checks readiness. The service schedules a heartbeat exchange every 250 ms, one CMD52 per loop iteration. PG6 still holds U3 in reset. Card discovery is host-tested. Reset release, recovery, control traffic and bench timing remain open. |
+| SDMMC | U3 ESP32-C5 | [CMD52 adapter](Drivers/ESP32C5/c5_sdio.c) for SDMMC1 function 1 and [heartbeat and STATUS exchange](Services/radio_status_service.c). After card selection the driver enables function 1 and checks readiness. The service schedules a heartbeat exchange every 250 ms, one CMD52 per loop iteration. PG6 remains low under the current unqualified power plan. Discovery and reset recovery are host-tested. Control traffic and bench timing remain open. |
 | USB HOST | Accessory port | Host controller initialization. Class enumeration, storage, MIDI and audio streaming remain open. |
 | ADC, timer and GPIO | Fan, temperature, recovery and STATUS | HAL sampling and fan control are still in the application. Pixel transmission remains open. |
 

@@ -33,7 +33,7 @@ fixture(cooling ${p}/cooling.c ${p}/power_policy.c)
 foreach(name usb_audio wav)
     fixture(${name} ${s}/${name}.c)
 endforeach()
-foreach(name control update)
+foreach(name control update radio_recovery)
     fixture(${name} ${p}/${name}.c)
 endforeach()
 fixture(adapters ${d}/FPGA/fpga_hal.c ${d}/PGA2500/pga2500_hal.c

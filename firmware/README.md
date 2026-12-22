@@ -50,7 +50,7 @@ Follow the [offline procedure](../docs/architecture/OFFLINE-UPDATES.md). The sam
 
 Set `live_probe_requested` only with the matching live profile. The read-only sequence is 0x0F00, 0x0C00, 0x0F03, 0x001A, 0x0F03, 0x0C00, 0x0F00. Ignore the first pipelined result, check the next six addresses and CRCs, and require matching leases across the USB observation. Inspect `live_probe_usb` for FIFO status.
 
-The generated SDMMC1 startup function skips discovery while PG6 holds U3 in reset. The [radio discovery service](stm32/README.md#radio-discovery) handles card selection in steps after enable. Reset release and automatic recovery remain open. Keep the board unpowered. No new CubeMX pin is required for mechanical source selection.
+The generated SDMMC1 startup function skips discovery while PG6 holds U3 in reset. The [radio discovery service](stm32/README.md#radio-discovery) handles card selection in steps after enable. The reset policy is integrated and host-tested. The unqualified power plan holds PG6 low. Bench validation remains open. Keep the board unpowered. No new CubeMX pin is required for mechanical source selection.
 
 ## Pin approval before MAIN review
 
@@ -128,7 +128,7 @@ Use nonzero sequence numbers, wrapping 255 to 1. Clear register 6, write indicat
 | METERS | U2 → U3 | Timestamped latest samples for authorized subscriptions. Drop obsolete observations. |
 | CHECK, CATALOG, RELEASE_CHUNK | Both | Internet checks through STA only. Identical bounded staging for local and online data. U2 validates signed material and independent consent. USB storage bypasses U3. |
 
-### Recovery timing proposal
+### Radio recovery and remaining integration
 
 Poll the counter in a lower-priority task. After four missed 250 ms intervals probe the link with a bounded timeout. If still unresponsive, invalidate the session, reset only PG6 / RADIO_EN according to the qualified EN timing, reinitialize SDIO and wait for a new HELLO. Try at most three resets in a minute, then report offline and require supervised retry. Freeze this monitor when Off is intentional and use the separate trial timeout for a supervised radio update. A working AP with a lost uplink never warrants a hardware reset. Use separate bounded queues for health, control, metering and bulk data. Backpressure bulk first. Profile worst-case scheduling and audio latency before enabling.
 

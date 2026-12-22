@@ -217,6 +217,8 @@ assert "hspi1.Init.CLKPhase = SPI_PHASE_1EDGE;" in app["spi"]
 startup = app["sdmmc"].split("void MX_SDMMC1_SDIO_Init(void)", 1)[1].split("HAL_SDIO_Init(&", 1)[0]
 assert re.match(r"\s*{\s*return;", re.sub(r"/\*.*?\*/|//[^\n]*", "", startup, flags=re.S))
 assert "HAL_GPIO_ReadPin(RADIO_EN_GPIO_Port, RADIO_EN_Pin) == GPIO_PIN_SET" in app["main"]
+assert "bool enabled = phase == RADIO_MONITOR;" in app["main"]
+assert "HAL_GPIO_WritePin(RADIO_EN_GPIO_Port, RADIO_EN_Pin," in app["main"]
 assert "if (enabled && radio.card.phase == C5_POWER)" in app["main"]
 assert "radio_service_tick(&radio, &hsdio1, enabled," in app["main"]
 assert "HAL_SDIO_DeInit(&hsdio1)" in app["main"]
