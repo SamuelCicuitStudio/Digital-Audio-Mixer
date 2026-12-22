@@ -60,7 +60,7 @@ Use the [feature inventory](../docs/FEATURES.md) with this table. All 60 U2 sign
 | --- | --- | --- |
 | Rear Wi-Fi setup | PG10 / R13 | SW1 to GND, R572 10 kΩ to 3V3. Appli input, active low. No FPGA path or new cable. |
 | Level and service | PA0, PA13–14 | ADC1 input and SWD recovery |
-| FPGA supervision | PA4–7, PG3–5, PG7 | SPI1 host, IRQ, ready, host alive and watchdog. [Live C1 protocol](../fpga/docs/LIVE-C1.md#supervisor-packets) uses one continuous select across eight bytes. [Packet codec](stm32/Policy/live_spi.c) and [host tests](stm32/tests/live_spi.c) are offline. Runtime transactions and physical timing remain open. |
+| FPGA supervision | PA4–7, PG3–5, PG7 | SPI1 host, IRQ, ready, host alive and watchdog. [Live C1 protocol](../fpga/docs/LIVE-C1.md#supervisor-packets) uses one continuous select across eight bytes. [Packet codec](stm32/Drivers/FPGA/live_spi.c) and [host tests](stm32/tests/live_spi.c) are offline. Runtime transactions and physical timing remain open. |
 | Front end and channel states | PB13–15, PF0–3 | SPI2, both row selects and fault inputs. Confirm the physical I/O expander path for AUX, phantom and interlocks. |
 | Converter control | PE12–14, PF4–7 | SPI4 with separate converter selects and safe idle state |
 | Cooling | PB6, PG11, PA1 | TIM4 CH1 inverted fan PWM, falling-edge EXTI11 tachometer and ADC2 IN1 bay air probe |
@@ -178,7 +178,7 @@ In drive mode the SAI stream-ready input admits stereo files. The FPGA sends mut
 
 ### Flash drive requirements
 
-The first proposed file profile is one direction at a time, stereo 48 kHz, signed 24-bit PCM in a canonical little-endian RIFF/WAVE file. [wav.c](stm32/Policy/wav.c) packs and unpacks sample pairs, checks the header and provides a nonblocking single-producer/single-consumer ring. Other WAV layouts, sample rates and compressed files are outside this first profile.
+The first proposed file profile is one direction at a time, stereo 48 kHz, signed 24-bit PCM in a canonical little-endian RIFF/WAVE file. [wav.c](stm32/Services/wav.c) packs and unpacks sample pairs, checks the header and provides a nonblocking single-producer/single-consumer ring. Other WAV layouts, sample rates and compressed files are outside this first profile.
 
 - Record Main L/R directly to a new file. Never overwrite an existing take. Select and play an existing file through returns 1 and 2. Keep DSP running independently of storage deadlines.
 - Use the STM32 USB Mass Storage Class host and a qualified filesystem. Initially target FAT32. Check media, free space and write protection before arming. Handle short writes, full disk, stalled drives and removal. No drive should need to be formatted by BETTY.

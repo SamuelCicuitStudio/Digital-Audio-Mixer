@@ -9,6 +9,29 @@ from netlist import HERE, core_contacts, expected, rows
 
 
 class ContactTest(unittest.TestCase):
+    def test_preamp_control_chains(self):
+        parts, pins = carrier(HERE.parent / "source/BETTY-MAIN.json")
+        contacts = {r["signal"]: r for r in rows("contacts.csv") if r["signal"].startswith("AFE_")}
+        for signal, site, owner in (("SCK", "A16", "N15"), ("MOSI", "A19", "M14"),
+                                    ("MISO", "A21", "M13"), ("L_CS_N", "A23", "B5"),
+                                    ("R_CS_N", "A18", "C5")):
+            contact = contacts["AFE_" + signal]
+            self.assertEqual((contact["CORE"], contact["site"], contact["core_endpoint"]),
+                             ("J401", site, "U2." + owner))
+        for row, bank in enumerate(("L", "R")):
+            select, last = f"AFE_{bank}_CS_N", f"AFE_{bank}_MISO"
+            data = "AFE_MOSI"
+            for index in range(6):
+                channel = row * 6 + index + 1
+                ref = f"U{103 + channel * 10}"
+                self.assertEqual(parts[ref][0], "PGA2500IDBR")
+                output = last if index == 5 else f"F{channel:02}_SDO"
+                self.assertEqual([pins[ref, str(p)] for p in range(10, 14)],
+                                 [data, select, "AFE_SCK", output], ref)
+                data = output
+            self.assertEqual([pins["U76", str(row * 3 + p)] for p in (1, 2, 3)],
+                             [select, last, "AFE_MISO"])
+
     def test_usb_wiring(self):
         wires = usb_wiring()
         self.assertEqual(len(wires), 35)

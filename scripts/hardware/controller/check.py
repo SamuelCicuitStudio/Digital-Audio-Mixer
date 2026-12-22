@@ -246,7 +246,7 @@ def check_front_network(contacts, xml):
         ('R248','MDIO','2K2','1V8'), ('R249','INT_N','2K2','1V8')]:
         require(values.get(ref)==value and pads.get(ref+'.1')=='/NET_'+signal
                 and pads.get(ref+'.2')==rail, f'Check U20 bias network at {ref}')
-    header = (HW.parent/'firmware/stm32/Policy/phy.h').read_text()
+    header = (HW.parent/'firmware/stm32/Drivers/DP83867/phy.h').read_text()
     require(re.search(r'^#define BETTY_NET_PHY_ADDRESS 0u$', header, re.M),
             'U20 pull-downs select address zero')
     print('Matched 16 NETWORK contacts to MAIN U20, six bias resistors and STM32 address zero.')

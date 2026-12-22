@@ -2,10 +2,12 @@
 #ifndef BETTY_LIVE_SPI_H
 #define BETTY_LIVE_SPI_H
 #include <stdbool.h>
-#include "front_status.h"
+
 #include <stdint.h>
 
 #define BETTY_LIVE_BYTES 8u
+#define BETTY_POLICY_ADDR 0x0c00u
+#define BETTY_LIMITED_ACK 0x0f03u
 #define BETTY_LIVE_RUN 0x0f00u
 #define BETTY_RUN_MIXER 1u
 #define BETTY_RUN_FX3 2u
@@ -38,5 +40,5 @@ typedef bool (*betty_live_exchange)(void *context, uint8_t tx[8], uint8_t rx[8])
    The caller bounds total elapsed time. */
 bool betty_live_read_snapshot(struct betty_live_snapshot *out,
                              betty_live_exchange exchange, void *context);
-enum betty_lamp betty_front_status(const struct betty_indications *in);
+
 #endif

@@ -55,10 +55,11 @@ def inputs():
         "fx3/period.c", "fx3/period.h", "fx3/uac2.c", "fx3/uac2.h",
         "fx3/stream.c", "fx3/stream.h", "fx3/test_period.c",
         "fx3/test_uac2.c", "fx3/test_stream.c",
-        "stm32/Policy/phy.c", "stm32/Policy/phy.h", "stm32/Policy/wired.c", "stm32/Policy/wired.h",
+        "stm32/Drivers/DP83867/phy.c", "stm32/Drivers/DP83867/phy.h", "stm32/Services/wired.c", "stm32/Services/wired.h",
+        "stm32/Drivers/TPS25751/snapshot.c", "stm32/Drivers/TPS25751/snapshot.h",
         "stm32/Policy/pd_monitor.h", "stm32/Policy/pd_monitor.c", "stm32/tests/pd_monitor.c",
         "stm32/pins/check_pins.py", "stm32/BETTY/Boot/Src/stm32h7rsxx_hal_msp.c",
-        "stm32/Policy/live_spi.c", "stm32/Policy/live_spi.h",
+        "stm32/Drivers/FPGA/live_spi.c", "stm32/Drivers/FPGA/live_spi.h",
         "stm32/Policy/front_status.h",
         "esp32/main/radio.c", "esp32/main/web_console.c", "esp32/main/web_console.h",
         "esp32/partitions.csv", "esp32/web_assets.py", "esp32/main/CMakeLists.txt", "esp32/CMakeLists.txt",
@@ -77,7 +78,10 @@ def inputs():
         files.extend(p for p in (ROOT / folder).rglob("*") if p.suffix in suffixes)
     files.extend(ROOT.parent / "firmware/stm32/Policy" / name for name in (
         "power_policy.c", "power_policy.h", "control.c", "control.h", "cooling.c", "cooling.h",
-        "wav.c", "wav.h", "update.c", "usb_audio.c", "usb_audio.h",
+        "update.c",
+    ))
+    files.extend(ROOT.parent / "firmware/stm32/Services" / name for name in (
+        "wav.c", "wav.h", "usb_audio.c", "usb_audio.h",
     ))
     files.extend((ROOT.parent / "firmware/stm32/tests").glob("*.c"))
     files.extend(ROOT.parent / "software/BETTY-Audio" / name for name in (

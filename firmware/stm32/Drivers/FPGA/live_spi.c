@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: MIT
 #include "live_spi.h"
-#include "power_policy.h"
 
 static uint8_t crc(const uint8_t *bytes) {
     uint8_t state = 0;
@@ -70,16 +69,4 @@ bool betty_live_suggestion(uint32_t rate, uint8_t bus, uint32_t status,
     if (f < 20 || f > 20000) return false;
     *hz = f;
     return true;
-}
-
-enum betty_lamp betty_front_status(const struct betty_indications *in)
-{
-    if (!in || !in->fresh) return BTY_UNKNOWN;
-    if (in->fault) return BTY_FAULT;
-    if (in->updating) return BTY_UPDATING;
-    if (in->restricted) return BTY_WAITING;
-    if (in->identifying) return BTY_IDENTIFY;
-    if (in->usb) return BTY_USB;
-    if (in->network) return BTY_NETWORK;
-    return in->ready ? BTY_LOCAL : BTY_UNKNOWN;
 }

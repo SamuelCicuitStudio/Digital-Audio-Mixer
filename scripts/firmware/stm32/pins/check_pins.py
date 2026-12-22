@@ -1,13 +1,20 @@
 # SPDX-License-Identifier: MIT
 """Match U2 and U3 in KiCad to the IOC, generated C, IDF pin assertions and optional CubeMX CSV."""
+import argparse
 import csv
 import json
 from pathlib import Path
 import re
-import sys
 import xml.etree.ElementTree as ET
 
 root = (Path(__file__).resolve().parents[4] / "firmware")
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("cubemx", nargs="?", type=Path, help="CubeMX pin export CSV")
+parser.add_argument("--main", type=Path, help="Check a candidate MAIN directory against published CORE")
+parser.add_argument("--report", action="store_true", help="Refresh published pin evidence")
+args = parser.parse_args()
+if args.main and args.report:
+    parser.error("Candidate exports cannot replace published pin evidence")
 if not __debug__:
     raise SystemExit("Pin verification requires Python assertions")
 ioc = root / "stm32/BETTY/BETTY.ioc"
@@ -38,9 +45,8 @@ for p in gpio:
 assert gpio.isdisjoint(settings.get("Boot.Pins","").split(","))
 print("PASS all 21 discrete GPIOs assigned to Appli")
 export = {}
-csv_args = [arg for arg in sys.argv[1:] if arg!="--report"]
-if csv_args:
-    with open(csv_args[0], encoding="utf-8-sig", newline="") as stream:
+if args.cubemx:
+    with args.cubemx.open(encoding="utf-8-sig", newline="") as stream:
         export = {p["Position"]: p for p in csv.DictReader(stream) if p["Signal"]}
     assert set(export) == set(expected)
 for ball, (gpio, net) in expected.items():
@@ -76,7 +82,10 @@ for sai in (1,2):
         assert int(settings[f"SAI{sai}.SlotActive-{mode}"],16)&255==255
 # Test the published KiCad export independently of the Studio intent graph.
 def pin_map(name):
-    xml = root.parent / "hardware/studio" / name / "netlist.xml"
+    folder = root.parent / "hardware/studio" / name
+    if name == "MAIN" and args.main:
+        folder = args.main
+    xml = folder / "netlist.xml"
     return {(node.attrib["ref"], node.attrib["pin"]): net.attrib["name"].split("/")[-1]
             for net in ET.parse(xml).iter("net") for node in net.findall("node")}
 
@@ -118,7 +127,8 @@ check_carrier("U104",{5:"HPD_BOOT_SDA",6:"HPD_BOOT_SCL",7:"HPD_LDO33",8:"HPD_LDO
 assert nets["U61","1"] == nets["C700","1"] == nets["C701","1"] == "24V_IN"
 policy = json.loads((root.parent/"hardware/power/u85-policy.json").read_text(encoding="utf8"))
 assert policy["i2ct"]["bus"]=="I2C1"
-monitor = (root/"stm32/Policy/pd_monitor.h").read_text()
+drivers = root / "stm32/Drivers"
+monitor = (drivers/"TCA9535/tca9535.h").read_text() + (drivers/"TPS25751/tps25751.h").read_text()
 host_policy = json.loads((root.parent/"hardware/power/u104-policy.json").read_text(encoding="utf8"))
 addresses = dict(re.findall(r"^#define BETTY_(U\d+)_ADDR (0x[0-9a-fA-F]+)u$",monitor,re.M))
 assert int(addresses["U5"],16)==policy["i2ct"]["address_7bit"]==0x21
@@ -126,7 +136,8 @@ assert int(addresses["U103"],16)==host_policy["i2ct"]["address_7bit"]==0x20
 assert int(addresses["U82"],16)==host_policy["enable"]["expander_7bit"]==0x24
 app=(src/"main.c").read_text()
 for ref in ("U5","U103","U82"):
-    body=app.split(f" {ref.lower()}_read(",1)[1].split("}",1)[0]
+    adapter = "TCA9535/tca9535.c" if ref == "U82" else "TPS25751/tps25751.c"
+    body=(drivers/adapter).read_text().split(f" {ref.lower()}_read(",1)[1].split("}",1)[0]
     assert f"BETTY_{ref}_ADDR << 1" in body, ref
 print("PASS separate COMPUTER, HOST and expander addresses in STM32 and both policy files")
 for pin,net in (("8","PD_SDA"),("9","PD_SCL")):
@@ -226,12 +237,13 @@ print("PASS STM32 hardware configuration, USB host PHY, SWD reservations, radio 
 if mismatches:
     raise SystemExit("KiCad export mismatch:\n"+"\n".join(mismatches))
 print("PASS 92 unassigned STM32 breakouts and active MAIN to CORE signal contacts")
-if "--report" in sys.argv:
+if args.report:
     with evidence_file.open("w",encoding="utf8",newline="") as stream:
         writer = csv.writer(stream,lineterminator="\n")
         writer.writerow(columns)
         writer.writerows(sorted(report))
 with evidence_file.open(encoding="utf8",newline="") as stream:
     assert list(map(tuple,csv.reader(stream)))==[columns,*sorted(report)], "Regenerate --report"
-print("PASS published MAIN connections, U82 AC sense, HOST grant, U103 boot and U61 input bypass")
+print("PASS", "candidate" if args.main else "published",
+      "MAIN connections, U82 AC sense, HOST grant, U103 boot and U61 input bypass")
 print("PASS CORE U2 and BETTY.ioc agree on 60 pins" + (" including CubeMX re-export" if export else ""))

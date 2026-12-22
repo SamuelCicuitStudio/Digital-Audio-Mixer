@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
-#include "../Policy/live_spi.h"
+#include "../Drivers/FPGA/live_spi.h"
 #include <assert.h>
+#include "../Policy/front_status.h"
 #include <stdio.h>
 #include <string.h>
 

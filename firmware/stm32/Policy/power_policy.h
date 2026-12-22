@@ -13,14 +13,12 @@ enum {
     MIX=1u, LOCAL_AC=2u, IMPORT=4u, EXPORT=8u, RACK=16u, UAC_DEVICE=32u,
     UAC_HOST=64u, POWER_ONLY=128u, MSC_HOST=256u, MIDI_HOST=512u
 };
-#define BETTY_POLICY_ADDR 0x0c00u
 #define BETTY_HOST_RESERVE_MW 18000u
 // Provisional software timeout. Verify against the U104 boot image.
 #define BETTY_HOST_BOOT_MS 1000u
 #define BETTY_POLICY_KEY 0xb7d00000u
 #define BETTY_LIMITED_KEY 0xb8000000u
 #define BETTY_LIMITED_AUDIO 0x01000000u
-#define BETTY_LIMITED_ACK 0x0f03u
 // Supply the active fixed PDO and corresponding fixed-current RDO from
 // the same fresh attachment, never advertised capabilities or UI values.
 bool betty_fixed_contract(uint32_t pdo, uint32_t rdo, unsigned position, unsigned mv);

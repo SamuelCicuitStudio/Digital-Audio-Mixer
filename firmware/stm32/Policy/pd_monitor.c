@@ -3,46 +3,19 @@
 #include "power_policy.h"
 #include <string.h>
 
-/* TPS25751 SLVUCR8B, tables 3-3, 3-8, 3-9, 3-11, 3-17, 3-21, 3-22,
-   3-24. Byte zero of each read is the controller's declared data length.
-   Read all 53 bytes of RX_SOURCE_CAPS even though SPR uses only 29. */
-struct sample {
-    uint8_t mode[5], mask[12], events[12], status[6], power[3], path[6];
-    uint8_t caps[54], pdo[7], rdo[17], port[18], control[5], io[50], sink[54], select[25];
-};
-
 static uint32_t little(const uint8_t *p)
 {
     return p[0] | ((uint32_t)p[1]<<8) | ((uint32_t)p[2]<<16) | ((uint32_t)p[3]<<24);
 }
 
-// U103 only. SLVUCR8B tables 3-11, 3-12, 3-14, 3-15, 3-19 and 3-24.
-// All slots are byte arrays, including the leading I2Ct count.
-struct host_sample {
-    uint8_t mode[5], port[18], control[5], source[64], status[6], path[6], power[3];
-};
-
 enum betty_host_pd_result betty_host_pd_observe(betty_pd_read read, void *bus)
 {
-    struct host_sample samples[2] = {0};
-    if (!read) return HOST_PD_IO;
+    struct tps_host_sample samples[2] = {0};
     for (unsigned i=0;i<2;i++) {
-        struct host_sample *s=&samples[i];
-#define READ_HOST(reg,field) do { \
-    if (read(bus,reg,s->field,sizeof s->field)!=sizeof s->field || \
-        s->field[0]!=sizeof s->field-1u) return HOST_PD_IO; \
-} while (0)
-        READ_HOST(0x03,mode);
-        if (memcmp(s->mode+1,"APP ",4)) return HOST_PD_BOOT;
-        READ_HOST(0x28,port);
-        READ_HOST(0x29,control);
-        READ_HOST(0x32,source);
-        READ_HOST(0x1a,status);
-        READ_HOST(0x26,path);
-        READ_HOST(0x3f,power);
-#undef READ_HOST
+        enum tps_read_result result=tps_read_host(&samples[i],read,bus);
+        if (result!=TPS_OK) return result==TPS_BOOT ? HOST_PD_BOOT : HOST_PD_IO;
     }
-    const struct host_sample *s=samples;
+    const struct tps_host_sample *s=samples;
     if (memcmp(s,s+1,sizeof *s)) return HOST_PD_CHANGED;
     const uint32_t pdo=little(s->source+4);
     // Source only, USB 2 data, PD enabled, Rp 3 A, no PR/DR swaps.
@@ -64,35 +37,17 @@ enum betty_host_pd_result betty_host_pd_observe(betty_pd_read read, void *bus)
     return HOST_PD_TRANSITION;
 }
 
-static enum betty_pd_result sample_port(struct sample *s, betty_pd_read read, void *bus)
+static enum betty_pd_result sample_port(struct tps_sink_sample *s, betty_pd_read read, void *bus)
 {
-#define FETCH(reg,field) do { \
-    if (read(bus,reg,s->field,sizeof s->field) != sizeof s->field || \
-        s->field[0] != sizeof s->field-1u) return PD_IO_ERROR; \
-} while (0)
-    FETCH(0x03,mode);
-    if (memcmp(s->mode+1,"APP ",4)) return PD_NOT_APP;
-    FETCH(0x16,mask);
-    FETCH(0x28,port);
-    FETCH(0x29,control);
-    FETCH(0x5c,io);
-    FETCH(0x33,sink);
-    FETCH(0x37,select);
-    FETCH(0x1a,status);
-    FETCH(0x26,path);
-    FETCH(0x3f,power);
-    FETCH(0x30,caps);
-    FETCH(0x34,pdo);
-    FETCH(0x35,rdo);
-    FETCH(0x14,events);
-#undef FETCH
-    return PD_UNREAD;
+    enum tps_read_result result=tps_read_sink(s,read,bus);
+    if (result==TPS_OK) return PD_UNREAD;
+    return result==TPS_BOOT ? PD_NOT_APP : PD_IO_ERROR;
 }
 
 /* SLVUCR8B tables 3-14, 3-15, 3-20, 3-23, 3-28 and 5-6.
    COMPUTER is a Gen1 UFP sink. The independent HOST supply is not on U5.
    Byte zero is the count, so each GPIO bitfield starts one byte later. */
-static enum betty_pd_result configuration(const struct sample *s)
+static enum betty_pd_result configuration(const struct tps_sink_sample *s)
 {
     if ((little(s->port+1)&0x7f03u)!=0x2800u ||
         (little(s->control+1)&0xc0c0u)) return PD_PORT_CONFIG;
@@ -130,7 +85,7 @@ struct betty_pd_observation betty_pd_observe(struct betty_pd_monitor *m,
     const bool armed=m->armed;
     m->armed=0;
     if (!read) return out;
-    struct sample a={0}, b={0};
+    struct tps_sink_sample a={0}, b={0};
     out.result=sample_port(&a,read,bus);
     if (out.result!=PD_UNREAD) return out;
     out.result=sample_port(&b,read,bus);

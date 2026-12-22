@@ -31,8 +31,12 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "control.h"
+#include "front_status.h"
 #include "cooling.h"
 #include "live_spi.h"
+#include "fpga_hal.h"
+#include "tps25751.h"
+#include "tca9535.h"
 #include "phy.h"
 #include "wired.h"
 #include "pd_monitor.h"
@@ -91,12 +95,6 @@ static volatile enum betty_host_pd_result host_pd_telemetry;
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
 
-static bool live_exchange(void *context, uint8_t tx[8], uint8_t rx[8])
-{
-  return HAL_SPI_TransmitReceive((SPI_HandleTypeDef *)context, tx, rx,
-                                 BETTY_LIVE_BYTES, 3) == HAL_OK;
-}
-
 /* Diagnostic only. USB FIFO status cannot grant power. */
 void betty_live_probe(void)
 {
@@ -117,25 +115,6 @@ void betty_live_probe(void)
 void HAL_GPIO_EXTI_Callback(uint16_t pin)
 {
   if (pin == FAN_TACH_Pin) ++tach_edges;
-}
-
-static unsigned u5_read(void *bus, uint8_t reg, uint8_t *data, unsigned size)
-{
-  return HAL_I2C_Mem_Read(bus, BETTY_U5_ADDR << 1, reg, I2C_MEMADD_SIZE_8BIT,
-                          data, (uint16_t)size, 10) == HAL_OK ? size : 0;
-}
-
-static unsigned u103_read(void *bus, uint8_t reg, uint8_t *data, unsigned size)
-{
-  return HAL_I2C_Mem_Read(bus, BETTY_U103_ADDR << 1, reg, I2C_MEMADD_SIZE_8BIT,
-                          data, (uint16_t)size, 10) == HAL_OK ? size : 0;
-}
-
-static bool u82_read(uint8_t reg, uint8_t *value)
-{
-  // HAL uses the shifted 7-bit address. Never write the shared request latches.
-  return HAL_I2C_Mem_Read(&hi2c1, BETTY_U82_ADDR << 1, reg, I2C_MEMADD_SIZE_8BIT,
-                          value, 1, 3) == HAL_OK;
 }
 
 static void sample_bay(uint32_t now)

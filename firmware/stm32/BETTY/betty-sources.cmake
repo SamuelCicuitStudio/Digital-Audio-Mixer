@@ -23,12 +23,23 @@ else()
     endforeach()
     include("${CMAKE_CURRENT_LIST_DIR}/../../../protocol/control-wire.cmake")
     betty_control_wire(${CMAKE_PROJECT_NAME})
+    set(services "${CMAKE_CURRENT_LIST_DIR}/../Services")
     set(policy "${CMAKE_CURRENT_LIST_DIR}/../Policy")
-    target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE "${policy}")
+    set(drivers "${CMAKE_CURRENT_LIST_DIR}/../Drivers")
+    target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE "${policy}" "${drivers}" "${services}")
+    foreach(device FPGA DP83867 TPS25751 TCA9535 PGA2500 Cirrus)
+        target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE "${drivers}/${device}")
+    endforeach()
+    target_sources(${CMAKE_PROJECT_NAME} PRIVATE
+        "${drivers}/Cirrus/cirrus.c" "${drivers}/Cirrus/cirrus_hal.c"
+        "${drivers}/FPGA/live_spi.c" "${drivers}/FPGA/fpga_hal.c"
+        "${drivers}/DP83867/phy.c" "${drivers}/TPS25751/tps25751.c" "${drivers}/TPS25751/snapshot.c"
+        "${drivers}/TCA9535/tca9535.c" "${drivers}/PGA2500/pga2500.c"
+        "${drivers}/PGA2500/pga2500_hal.c" "${policy}/front_status.c")
     target_sources(${CMAKE_PROJECT_NAME} PRIVATE "${policy}/power_policy.c"
         "${policy}/pd_monitor.c"
-        "${policy}/cooling.c" "${policy}/update.c" "${policy}/wav.c" "${policy}/control.c"
-        "${policy}/live_spi.c" "${policy}/phy.c" "${policy}/wired.c" "${policy}/usb_audio.c")
+        "${policy}/cooling.c" "${policy}/update.c" "${services}/wav.c" "${policy}/control.c"
+        "${services}/wired.c" "${services}/usb_audio.c")
     # Fail linking if regeneration restores a live option-byte programming call.
     target_link_options(${CMAKE_PROJECT_NAME} PRIVATE "-Wl,--wrap=HAL_FLASHEx_OBProgram")
 endif()

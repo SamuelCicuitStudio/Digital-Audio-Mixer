@@ -8,12 +8,12 @@ call "%BETTY_VS%\Common7\Tools\VsDevCmd.bat" -host_arch=x64 -arch=x64 -no_logo
 if errorlevel 1 exit /b 1
 set "PATH=%BETTY_VS%\Common7\IDE\CommonExtensions\Microsoft\CMake\Ninja;%PATH%"
 set "OUT=%~dp0build"
-set "POLICY="
+set "SERVICES="
 if /I "%~1"=="interop" (
-    set "POLICY=%~dp0..\..\firmware\stm32\Policy"
+    set "SERVICES=%~dp0..\..\firmware\stm32\Services"
     set "OUT=%~dp0build\interop"
 )
-cmake -S "%~dp0." -B "%OUT%" -G Ninja -DCMAKE_CXX_COMPILER=cl -DCMAKE_BUILD_TYPE=Release "-DBETTY_STM32_POLICY=%POLICY%"
+cmake -S "%~dp0." -B "%OUT%" -G Ninja -DCMAKE_CXX_COMPILER=cl -DCMAKE_BUILD_TYPE=Release "-DBETTY_STM32_SERVICES=%SERVICES%"
 if errorlevel 1 exit /b 1
 cmake --build "%OUT%" --parallel 1
 if errorlevel 1 exit /b 1

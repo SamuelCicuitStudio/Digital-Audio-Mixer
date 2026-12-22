@@ -3,12 +3,7 @@
 #define BETTY_PD_MONITOR_H
 #include <stdint.h>
 
-/* Read a counted I2Ct register, returning the actual transfer length
-   including its byte count. No commands or event acknowledgements. */
-typedef unsigned (*betty_pd_read)(void *bus, uint8_t reg, uint8_t *data, unsigned size);
-#define BETTY_U5_ADDR 0x21u
-#define BETTY_U103_ADDR 0x20u
-#define BETTY_U82_ADDR 0x24u
+#include "../Drivers/TPS25751/snapshot.h"
 enum betty_host_pd_result {
     HOST_PD_UNREAD, HOST_PD_IO, HOST_PD_BOOT, HOST_PD_CHANGED, HOST_PD_CONFIG,
     HOST_PD_FAULT, HOST_PD_IDLE, HOST_PD_TRANSITION, HOST_PD_SOURCING

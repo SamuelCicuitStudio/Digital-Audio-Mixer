@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 #ifndef BETTY_WIRED_H
 #define BETTY_WIRED_H
-#include "live_spi.h"
+#include "../Drivers/FPGA/live_spi.h"
 
 #define BETTY_MAILBOX 0x0f07u
 #define BETTY_RX_MAX 1514u

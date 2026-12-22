@@ -49,7 +49,7 @@ The Windows x64 build passed 11 standalone checks and 14 with STM32 and FPGA com
 
 The Windows build verifies USB formats, WASAPI worker behavior, stream lifecycle and UDP loopback. Target hardware validation remains open.
 
-[USB tests](tests/test_usb.cpp) build `betty_usb_test.exe`. Run `test.cmd interop` to compare all 49,152 rate, layout, mask and direction cases against the [STM32 USB planner](../../firmware/stm32/Policy/usb_audio.c). The optional comparison builds in `build/interop`. Neither test opens an audio device.
+[USB tests](tests/test_usb.cpp) build `betty_usb_test.exe`. Run `test.cmd interop` to compare all 49,152 rate, layout, mask and direction cases against the [STM32 USB planner](../../firmware/stm32/Services/usb_audio.c). The optional comparison builds in `build/interop`. Neither test opens an audio device.
 
 The same optional command checks [1,440 Ethernet packets](../../scripts/software/BETTY-Audio/tests/compare_ethernet.py) against the [FPGA project’s PC peer](../../fpga/reference_models/pc_peer.py). This comparison needs Python 3. It covers 1–72 slots, both directions, both rates and wraparound. It never opens a socket. The [current wire study](../../fpga/docs/PHASE-6-RESULTS.md) sends one sample frame per datagram. At 96 kHz that is 96,000 packets per second per direction. A four-frame queue covers just 41.7 µs. Real NIC scheduling, link timing, buffering and packet loss still require measurements. Configurable channel counts in the test do not change the FPGA’s fixed build profile.
 

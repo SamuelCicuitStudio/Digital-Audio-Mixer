@@ -14,6 +14,8 @@ struct betty_indications {
     bool fresh, fault, updating, restricted, identifying, usb, network, ready;
 };
 
+enum betty_lamp betty_front_status(const struct betty_indications *in);
+
 enum { BTY_SEQUENCE=6, BTY_STATUS=7, BTY_INVERSE=8, BTY_COMMIT=9 };
 
 struct betty_lamp_reader {

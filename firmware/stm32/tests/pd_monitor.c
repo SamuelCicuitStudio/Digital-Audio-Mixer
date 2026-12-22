@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: MIT
 #include "../Policy/pd_monitor.h"
+#include "../Drivers/TPS25751/tps25751.h"
+#include "../Drivers/TCA9535/tca9535.h"
 #include <assert.h>
 #include <stdio.h>
 #include <string.h>

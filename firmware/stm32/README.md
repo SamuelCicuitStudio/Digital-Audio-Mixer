@@ -8,9 +8,11 @@
 | --- | --- |
 | [Boot](BETTY/Boot/Src/main.c) | Boot image startup. The eventual recovery and verified handover still require integration. |
 | [Appli](BETTY/Appli/Src/main.c) | Application startup, generated peripherals and the supervisor loop. |
-| [Policy](Policy) | Handwritten power admission, cooling, access control, FPGA SPI, WAV and update rules. The [STATUS format](Policy/front_status.h) is also read by the ESP32. |
-| [USB profiles](Policy/usb_audio.c) | Capture and playback maps, disabled slots, 24-bit packet budgets and explicit feedback requirements. Run the [Windows comparison](../../software/BETTY-Audio/README.md) after a change. |
-| [Tests](tests) | Offline C tests of the policies. They run on a development computer. |
+| [Device drivers](Drivers) | One directory per device family. Each driver owns bus transactions, device registers and transfer errors. See the device map below. |
+| [Policy](Policy) | Power admission, cooling, access control, STATUS selection and update rules. The [STATUS format](Policy/front_status.h) is also read by the ESP32. |
+| [Services](Services) | [WAV buffering](Services/wav.c), [wired recovery](Services/wired.c) and USB format planning. |
+| [USB profiles](Services/usb_audio.c) | Capture and playback maps, disabled slots, 24-bit packet budgets and explicit feedback requirements. Run the [Windows comparison](../../software/BETTY-Audio/README.md) after a change. |
+| [Tests](tests) | Offline C tests of drivers, services and policies. They run on a development computer. |
 | [Pin review](pins/pin-evidence.csv) | Compare U2 and radio U3 with the IOC, board and source using [check_pins.py](../../scripts/firmware/stm32/pins/check_pins.py). |
 
 **Supply configuration** · [MAIN sheet 35](../../hardware/studio/MAIN/handoff/BETTY-MAIN.pdf#page=35) uses U2’s internal LDO. Keep `RCC.SupplySource=PWR_LDO_SUPPLY` in the IOC and verify the [generated Boot initialization](BETTY/Boot/Src/stm32h7rsxx_hal_msp.c) after every CubeMX export. [Check the supply connections](../../hardware/docs/MAIN-POWER-REVIEW.md#stm32-supervisor-supply) alongside the pin list. The external SMPS inductor is absent.
@@ -22,13 +24,40 @@ cmake -P firmware/stm32/verify-arm.cmake
 python -B scripts/firmware/stm32/pins/check_pins.py
 ```
 
-Use Arm GNU, CMake and Ninja. Boot and Appli are separate build targets and overlap in internal flash. Never flash them as a pair. Appli now links HAL_HCD_Init and excludes the STM32 device stack. PM5/PM6 serve HOST only. The current pin evidence covers 60 assigned signals including SWD. Retain STM32H7S3L8 while evaluating storage, DMA, audio and recovery. The host-mode Debug application uses 55,132 of 65,536 internal flash bytes, leaving 10,404 bytes. The linker reports 5,020 bytes of RAM and 1,536 bytes of DTCM allocated. These figures exclude runtime stack peaks and future class buffers. Repeat size and RAM high-water checks with the actual USB classes before considering a smaller device.
+Use Arm GNU, CMake and Ninja. Boot and Appli are separate build targets and overlap in internal flash. Never flash them as a pair. Appli now links HAL_HCD_Init and excludes the STM32 device stack. PM5/PM6 serve HOST only. The current pin evidence covers 60 assigned signals including SWD. Retain STM32H7S3L8 while evaluating storage, DMA, audio and recovery. The host-mode Debug application uses 56,772 of 65,536 internal flash bytes, leaving 8,764 bytes. The linker reports 5,040 bytes of RAM and 1,536 bytes of DTCM allocated. These figures exclude runtime stack peaks, future class buffers and unreferenced functions removed by the linker, including the PGA2500 and converter transactions. Repeat size and RAM high-water checks with the actual USB classes before considering a smaller device.
+
+## STM32 device map
+
+Keep the CubeMX vendor tree in BETTY/Drivers. The application owns Drivers alongside BETTY, Policy and tests. CubeMX regeneration must preserve BETTY/betty-sources.cmake and its application include. Transport code reports results. Only the supervisor decides when to release mute or enable a power path.
+
+| Interface | Device and driver | Current scope |
+| --- | --- | --- |
+| SPI1 | [U1 FPGA](Drivers/FPGA/live_spi.c) | Eight-byte framed exchange and coherent register snapshot. [HAL adapter](Drivers/FPGA/fpga_hal.c) owns the transfer. |
+| Via U1 | [U20 DP83867](Drivers/DP83867/phy.c) | MDIO over FPGA registers. Link supervision runs separately from network audio. |
+| SPI2 | [Twelve PGA2500 preamps](Drivers/PGA2500/pga2500.c) | Two six-device chains. Each update sends 96 clocks twice and verifies the second response. Gain and GPO requests require a complete bank image. Caller must keep the external inhibit asserted on failure. No automatic writes at startup. |
+| SPI4 | [U30/U31 CS5308P and U32/U33 CS4308P](Drivers/Cirrus/cirrus.c) | Single-register read, write and part identification. No reset, clock, gain or converter startup profile has been approved. |
+| I2C1 | [U5 and U103 TPS25751](Drivers/TPS25751/tps25751.c) | Separate read transactions for COMPUTER and HOST. [Register snapshots](Drivers/TPS25751/snapshot.c) validate counted reads and boot mode. [Contract checks](Policy/pd_monitor.c) remain independent of the bus. |
+| I2C1 | [U82 TCA9535](Drivers/TCA9535/tca9535.c) | Read-only sensing. No output latch writes, phantom enable or HOST grant. |
+| XSPI | U88 W25Q512JV | Boot peripheral initialization only. Flash operations and recovery sequencing remain open. |
+| SDMMC | U3 ESP32-C5 | Pin and peripheral configuration. Runtime mailbox transport remains open. |
+| USB HOST | Accessory port | Host controller initialization. Class enumeration, storage, MIDI and audio streaming remain open. |
+| ADC, timer and GPIO | Fan, temperature, recovery and STATUS | HAL sampling and fan control are still in the application. Pixel transmission remains open. |
+
+Register references are [TI PGA2500 figures 2 and 5](https://www.ti.com/lit/ds/symlink/pga2500.pdf), [CS5308P section 4.8](https://www.cirrus.com/docs/ds/cs5308p-datasheet.pdf) and [CS4308P section 4.8](https://www.cirrus.com/docs/ds/cs4308p-datasheet.pdf). The tests simulate transfer contents. Timing, reset sequencing, inhibit behavior and analog response require hardware checks.
+
+Run native tests from the repository root with a host C compiler and Ninja.
+
+```sh
+cmake -S firmware/stm32/tests -B firmware/stm32/build/native -G Ninja
+cmake --build firmware/stm32/build/native --parallel 1
+ctest --test-dir firmware/stm32/build/native --output-on-failure
+```
 
 ## Front Ethernet management
 
-The [PHY service](Policy/phy.c) replaces the single-byte diagnostic probe with the shared eight-byte SPI protocol. It is linked into Appli and starts disabled. MAIN U20 pins 33 and 35 have 10 kΩ pull-downs R609 and R610 in the [saved netlist](../../hardware/studio/MAIN/netlist.xml). Expect address zero on this private MDIO bus. Read STRAP_STS1 at 0x006E to confirm the RGZ address, RGMII mode, duplex and auto-negotiation before touching the delay configuration. See [TI table 8-38](https://www.ti.com/lit/ds/symlink/dp83867ir.pdf#page=85). The physical strap voltages still require measurement. Reset, address change, failed turnaround, controller errors or bad register readback require a new qualification cycle. The host test in [tests/phy.c](tests/phy.c) exercises those status and configuration checks.
+The [PHY service](Drivers/DP83867/phy.c) replaces the single-byte diagnostic probe with the shared eight-byte SPI protocol. It is linked into Appli and starts disabled. MAIN U20 pins 33 and 35 have 10 kΩ pull-downs R609 and R610 in the [saved netlist](../../hardware/studio/MAIN/netlist.xml). Expect address zero on this private MDIO bus. Read STRAP_STS1 at 0x006E to confirm the RGZ address, RGMII mode, duplex and auto-negotiation before touching the delay configuration. See [TI table 8-38](https://www.ti.com/lit/ds/symlink/dp83867ir.pdf#page=85). The physical strap voltages still require measurement. Reset, address change, failed turnaround, controller errors or bad register readback require a new qualification cycle. The host test in [tests/phy.c](tests/phy.c) exercises those status and configuration checks.
 
-See the [MDIO interface](../../fpga/rtl/ethernet/README.md) for the clock assumptions and register sequence. This build can observe negotiation through the new RTL. On SPI failure, shutdown retries are spaced by at least 50 ms. FPGA loopback covers the management mailbox and independent audio grant. The [wired service](Policy/wired.c) exchanges up to four body bytes per main-loop pass. It handles ARP and unicast ICMP echo on the isolated FPGA reset address 192.0.2.1. A lost SPI acknowledgement or a 100 ms stall forces PHY requalification. The [host test](tests/wired.c) checks the pipelined exchange and frame handling. Production addressing, authenticated wired recovery, serving the console and DAW session setup remain open.
+See the [MDIO interface](../../fpga/rtl/ethernet/README.md) for the clock assumptions and register sequence. This build can observe negotiation through the new RTL. On SPI failure, shutdown retries are spaced by at least 50 ms. FPGA loopback covers the management mailbox and independent audio grant. The [wired service](Services/wired.c) exchanges up to four body bytes per main-loop pass. It handles ARP and unicast ICMP echo on the isolated FPGA reset address 192.0.2.1. A lost SPI acknowledgement or a 100 ms stall forces PHY requalification. The [host test](tests/wired.c) checks the pipelined exchange and frame handling. Production addressing, authenticated wired recovery, serving the console and DAW session setup remain open.
 
 ## CORE watchdog
 

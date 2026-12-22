@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 #ifndef BETTY_PHY_H
 #define BETTY_PHY_H
-#include "live_spi.h"
+#include "../FPGA/live_spi.h"
 
 #define BETTY_MDIO 0x0f04u
 #define BETTY_PHY_CONTROL 0x0f05u

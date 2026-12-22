@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-#include "../Policy/wired.h"
+#include "../Services/wired.h"
 #include <assert.h>
 #include <stdio.h>
 #include <string.h>
