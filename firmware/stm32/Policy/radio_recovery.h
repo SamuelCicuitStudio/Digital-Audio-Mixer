@@ -13,6 +13,7 @@ struct radio_recovery {
 struct radio_inputs {
     bool admitted, updating, retry, en_high, heartbeat_seen;
     uint32_t heartbeat_ms;
+    bool wired_only;
 };
 // retry is a supervised one-shot. The uplink and client count are irrelevant.
 enum radio_phase radio_decide(struct radio_recovery *r, uint32_t now, struct radio_inputs in);

@@ -43,4 +43,15 @@ int main(void)
     i.admitted = i.en_high = true;
     assert(radio_decide(&r, t+60003, i) == RADIO_RESET);
     assert(radio_decide(&r, t+60103, i) == RADIO_LOCKOUT);
+    i.wired_only = true;
+    assert(radio_decide(&r, t+130000, i) == RADIO_LOCKOUT);
+    r = (struct radio_recovery){.phase = RADIO_MONITOR};
+    assert(radio_decide(&r, 0, i) == RADIO_OFF);
+    assert(radio_decide(&r, 60001, i) == RADIO_OFF);
+    assert(r.count == 0);
+    i.wired_only = false;
+    i.admitted = false;
+    assert(radio_decide(&r, 60002, i) == RADIO_OFF);
+    i.admitted = true;
+    assert(radio_decide(&r, 60003, i) == RADIO_RESET);
 }

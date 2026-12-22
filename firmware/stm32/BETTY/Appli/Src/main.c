@@ -68,6 +68,7 @@
 
 /* USER CODE BEGIN PV */
 static struct setup_key wifi_key;
+static struct radio_mode wifi_mode;
 /* Bench request only. Verify latched straps via MDIO before use. */
 static volatile bool phy_requested;
 static struct betty_phy front_phy;
@@ -255,6 +256,8 @@ int main(void)
     uint32_t radio_now = HAL_GetTick();
     const struct radio_inputs health = {
       .admitted = load_request.fpga != 0,
+      .wired_only = wifi_mode.wired_only,
+      .updating = wifi_mode.updating,
       .retry = retry_radio,
       .en_high = HAL_GPIO_ReadPin(RADIO_EN_GPIO_Port, RADIO_EN_Pin) == GPIO_PIN_SET,
       .heartbeat_seen = radio.link.present,
@@ -309,7 +312,7 @@ int main(void)
     }
     enum setup_action event = betty_setup_sample(&wifi_key, HAL_GetTick(),
         HAL_GPIO_ReadPin(WIFI_SETUP_N_GPIO_Port, WIFI_SETUP_N_Pin) == GPIO_PIN_RESET);
-    if (event != SETUP_NONE) {
+    if (betty_physical_recovery(&wifi_mode, event)) {
       last_setup_action = event;
       retry_radio = true;
     }

@@ -14,11 +14,12 @@ enum radio_phase radio_decide(struct radio_recovery *r, uint32_t now, struct rad
         for (unsigned i = 0; i < r->count; ++i) r->retries[i] = r->retries[i+1];
     }
     if (r->phase == RADIO_LOCKOUT) {
-        if (!in.retry || !in.admitted || in.updating || r->count == 3) return RADIO_LOCKOUT;
+        if (!in.retry || !in.admitted || in.updating || in.wired_only || r->count == 3)
+            return RADIO_LOCKOUT;
         r->retries[r->count++] = now;
         return enter(r, now, RADIO_RESET);
     }
-    if (!in.admitted) return enter(r, now, RADIO_OFF);
+    if (!in.admitted || in.wired_only) return enter(r, now, RADIO_OFF);
     if (in.updating) {
         r->last_progress = r->since = now;
         return r->phase;

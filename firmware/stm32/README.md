@@ -29,8 +29,8 @@ Use CMake and Ninja with STM32 Arm GNU 14.3 first on PATH. The older Arm GNU 7 l
 
 | Build | Boot flash | Appli flash | Appli flash free | Appli RAM | Appli DTCM |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Debug | 14,620 B | 60,604 B | 4,932 B | 5,372 B | 1,536 B |
-| Release | 9,028 B | 38,936 B | 26,600 B | 5,368 B | 1,536 B |
+| Debug | 14,620 B | 60,716 B | 4,820 B | 5,372 B | 1,536 B |
+| Release | 9,028 B | 39,020 B | 26,516 B | 5,368 B | 1,536 B |
 
 Each link assumes the entire 65,536-byte internal flash. These figures exclude runtime stack peaks, future class buffers and unreferenced functions removed by the linker, including the PGA2500 and converter transactions. Repeat size and RAM high-water checks with the actual USB classes before considering a smaller device.
 
@@ -56,7 +56,7 @@ Each driver owns one `*_registers.h` covering the registers and fields it uses. 
 
 [The reset policy](Policy/radio_recovery.c) owns the retry limit and timing. The application drives PG6 and the [service](Services/radio_status_service.c) handles the SDIO exchange. The current unqualified power plan keeps the radio disabled. A qualified plan is required to exercise this path on hardware.
 
-The initial targets are 20 ms low, 1 s for boot and 2 s for selection and heartbeat acquisition. During monitoring, 1.25 s without heartbeat progress requests reset. Three recovery attempts in a rolling minute are allowed. Lockout requires a new supervised retry after capacity returns. A debounced setup action can request that retry. Applying hotspot settings, persistent Wi-Fi Off and integration with the radio updater remain open.
+The initial targets are 20 ms low, 1 s for boot and 2 s for selection and heartbeat acquisition. During monitoring, 1.25 s without heartbeat progress requests reset. Three recovery attempts in a rolling minute are allowed. Lockout requires a new supervised retry after capacity returns. A debounced setup action can request that retry. Wired only suppresses heartbeat retries and keeps PG6 low. The [mode policy](Policy/control.c) accepts changes only from a current, paired Ethernet administrator with working management. A valid SW1 release clears the volatile setting while preserving power admission and reset limits. Both paths reject changes during a radio update. The application consumes these flags and SW1 events. The Ethernet command dispatcher, persistent storage, hotspot configuration and updater still need to supply their parts of this flow. The initial state has both flags clear.
 
 Verify the actual EN waveform at U3 with R264 and C384, including before GPIO initialization. See the [ESP32-C5 reset timing guidance](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32c5/schematic-checklist.html). These intervals are proposed firmware values.
 

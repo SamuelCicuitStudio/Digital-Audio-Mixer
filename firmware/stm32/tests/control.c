@@ -32,6 +32,24 @@ int main(void) {
     for (unsigned path=LINK_NONE; path<=LINK_RACK; ++path)
         for (unsigned mask=0; mask<16; ++mask) {
             struct control_session s={path,mask&1,mask&2,mask&4,mask&8};
+            struct radio_mode mode = {0};
+            bool allowed = mask == 15 && path == LINK_ETHERNET;
+            assert(betty_set_wired_only(&mode, &s, true) == allowed);
+            assert(mode.wired_only == allowed);
+            mode.wired_only = true;
+            assert(betty_set_wired_only(&mode, &s, false) == allowed);
+            assert(mode.wired_only != allowed);
+            mode.wired_only = mode.updating = true;
+            assert(!betty_set_wired_only(&mode, &s, false));
+            assert(!betty_physical_recovery(&mode, SETUP_HOTSPOT));
+            mode.updating = false;
+            assert(!betty_physical_recovery(&mode, SETUP_NONE));
+            assert(mode.wired_only);
+            assert(betty_physical_recovery(&mode, SETUP_HOTSPOT));
+            assert(!mode.wired_only);
+            mode.wired_only = true;
+            assert(betty_physical_recovery(&mode, SETUP_NETWORK_DEFAULTS));
+            assert(!mode.wired_only);
             assert(betty_allow_wired_only(&s)==
                    (mask==15 && path==LINK_ETHERNET));
         }
