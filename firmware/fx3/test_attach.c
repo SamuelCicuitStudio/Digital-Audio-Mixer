@@ -17,9 +17,10 @@ bool fx_sdk_start(void) { return step('S'); }
 bool fx_sdk_connect(bool on) { return step(on?'C':'D'); }
 bool fx_sdk_stop(void) { return step('X'); }
 bool fx_device_quiesce(void) { return step('Q'); }
-bool fx_device_reconcile(struct fx_audio *a,bool granted)
+uint32_t fx_device_configuration(void) { return 17; }
+bool fx_device_reconcile(struct fx_audio *a,uint32_t granted)
 {
-    assert(a->locked && granted);
+    assert(a->locked && granted==17);
     return step('R');
 }
 bool fx_device_poll(void) { return step('P'); }
@@ -32,7 +33,7 @@ int main(void)
 {
     struct fx_identity id={1,2,0x100,42};
     struct fx_attachment a={0};
-    struct fx_grant g={48000,12,0,true,true,true,true};
+    struct fx_grant g={48000,12,0,true,true,true,true,17,true};
     assert(!fx_attach(&a,NULL,&g));
     assert(!fx_attach(&a,&id,NULL));
     struct fx_grant bad=g;
@@ -51,6 +52,22 @@ int main(void)
         }
         assert(!strcmp(trace,expected[i]) && a.state==FX_OFF && !a.audio.locked);
     }
+    pos=0;
+    g.stream_valid=false;
+    assert(fx_attach(&a,&id,&g));
+    assert(!fx_service(&a,&g) && a.state==FX_CONNECTED && !strcmp(trace,"SBC"));
+    g.stream_valid=true;
+    assert(fx_service(&a,&g));
+    g.stream_valid=false;
+    assert(!fx_service(&a,&g) && a.state==FX_OFF && !strcmp(trace,"SBCRPQDX"));
+    g.stream_valid=true;
+    pos=0;
+    assert(fx_attach(&a,&id,&g));
+    bad=g;
+    bad.configuration=16;
+    assert(!fx_service(&a,&bad) && !strcmp(trace,"SBC"));
+    assert(fx_service(&a,&g));
+    assert(!fx_service(&a,&bad) && a.state==FX_OFF && !strcmp(trace,"SBCRPQDX"));
     for (unsigned i=0;i<7;i++) {
         pos=0;
         assert(fx_attach(&a,&id,&g));

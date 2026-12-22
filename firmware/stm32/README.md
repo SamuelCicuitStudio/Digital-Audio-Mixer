@@ -24,7 +24,7 @@ cmake -P firmware/stm32/verify-arm.cmake
 python -B scripts/firmware/stm32/pins/check_pins.py
 ```
 
-Use Arm GNU, CMake and Ninja. Boot and Appli are separate build targets and overlap in internal flash. Never flash them as a pair. Appli now links HAL_HCD_Init and excludes the STM32 device stack. PM5/PM6 serve HOST only. The current pin evidence covers 60 assigned signals including SWD. Retain STM32H7S3L8 while evaluating storage, DMA, audio and recovery. The host-mode Debug application uses 57,144 of 65,536 internal flash bytes, leaving 8,392 bytes. The linker reports 5,040 bytes of RAM and 1,536 bytes of DTCM allocated. These figures exclude runtime stack peaks, future class buffers and unreferenced functions removed by the linker, including the PGA2500 and converter transactions. Repeat size and RAM high-water checks with the actual USB classes before considering a smaller device.
+Use Arm GNU, CMake and Ninja. Boot and Appli are separate build targets and overlap in internal flash. Never flash them as a pair. Appli now links HAL_HCD_Init and excludes the STM32 device stack. PM5/PM6 serve HOST only. The current pin evidence covers 60 assigned signals including SWD. Retain STM32H7S3L8 while evaluating storage, DMA, audio and recovery. The host-mode Debug application uses 57,184 of 65,536 internal flash bytes, leaving 8,352 bytes. The linker reports 5,040 bytes of RAM and 1,536 bytes of DTCM allocated. These figures exclude runtime stack peaks, future class buffers and unreferenced functions removed by the linker, including the PGA2500 and converter transactions. Repeat size and RAM high-water checks with the actual USB classes before considering a smaller device.
 
 ## STM32 device map
 

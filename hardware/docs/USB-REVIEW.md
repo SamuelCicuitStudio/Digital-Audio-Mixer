@@ -72,6 +72,15 @@ The C3 source follows [Infineon AN76405, section 7](https://www.infineon.com/ass
 
 The ROM starts with one executable at address zero. The 2 MiB flash capacity does not give the ROM a second boot slot. The supervisor separately stages up to 512 KiB. Test USB recovery from an invalid image and loss of power during reprogramming. A valid image that stalls after handoff also needs a proven recovery route. Keep field programming disabled pending both tests.
 
+### COMPUTER supervisor exchange
+
+**Open before MAIN release.** U96.E11 observes protected VBUS. U96.G7 receives FX_READY for GPIF transfers. Neither conveys the supervisor power decision or sample clock qualification. The 21 [GPIF signals](../../fpga/contracts/fx3.csv) provide no dedicated supervisor link. D9 and D10 are unconnected in the [package table](../controller/fx3-package.csv).
+
+- Before attachment, U2 must qualify COMPUTER role and power independently of USB enumeration. Require VBUS, valid identity and a locked sample clock at U96.
+- After configuration, U96 must return a fresh bus configuration token and negotiated speed. U2 must withdraw previous permission on reset, expiry or restart.
+- Return the same token with permission to stream only after the FPGA confirms the corresponding audio lease. Verify stale token rejection and removal of DMA on power or clock loss.
+- Select and check a bidirectional physical path, voltage domains, startup bias and power-off isolation. U2 uses 3.3 V and U96 digital supplies use 1.8 V. Keep endpoint startup disabled until these checks and real grant expiry are implemented.
+
 ### COMPUTER reset and detach
 
 Keep FX_ONLINE low while FX3 is reset, unpowered or disconnected. The proposed MAIN R600 is a 10 kΩ RC0603FR-0710KL from U96.K8 to GND on the same net as J302.C42. Its nominal load at 1.8 V is 180 µA. Confirm leakage and reset drive in both power orders. Verify deassertion before PCLK stops and while the FPGA remains powered. The [FPGA constraint](../../fpga/constraints/vivado/fx3.xdc) requests a weak pull-down after configuration. [AMD UG912](https://docs.amd.com/r/en-US/ug912-vivado-properties/PULLTYPE) explains why the pull needs a separate physical check. The current MAIN export lacks U96 and R600.

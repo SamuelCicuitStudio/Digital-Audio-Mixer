@@ -82,7 +82,19 @@ static bool send_packet(enum fx_endpoint ep,const uint8_t *data,unsigned bytes)
 
 const struct fx_usb_io fx_usb_io={enable,disable,receive,send_packet};
 
-static volatile uint32_t selection;
+static volatile uint32_t selection,configuration;
+static uint32_t epoch;
+
+// Configuration changes invalidate the previous grant even when the host
+// selects identical alternates after a bus reset. Zero means no HS/SS link.
+uint32_t fx_device_configuration(void)
+{
+    uint32_t token=configuration;
+    if (!token) return 0;
+    CyU3PUSBSpeed_t speed=CyU3PUsbGetSpeed();
+    return (speed==CY_U3P_HIGH_SPEED || speed==CY_U3P_SUPER_SPEED) &&
+           token==configuration ? token : 0;
+}
 static struct fx_session session;
 static struct fx_boundary boundary;
 static volatile bool observing,bad_sample;
@@ -112,9 +124,14 @@ static void usb_event(CyU3PUsbEventType_t event,uint16_t data)
     case CY_U3P_USB_EVENT_RESET: op=FX_RESET; break;
     default: return;
     }
+    if (op==FX_RESET || op==FX_CONFIGURE) configuration=0;
     uint32_t next=fx_select(selection,op,data);
     if (next!=selection) observing=false;
     selection=next;
+    if (op==FX_CONFIGURE && data==1) {
+        if (++epoch==0) ++epoch;
+        configuration=epoch;
+    }
 }
 
 bool fx_device_quiesce(void)
@@ -126,14 +143,16 @@ bool fx_device_quiesce(void)
 
 void fx_events_register(void)
 {
+    configuration=0;
     selection=fx_select(selection,FX_RESET,0);
     CyU3PUsbRegisterEventCallback(usb_event);
 }
 
 // Call in worker context even when USB service interrupts have stopped.
-bool fx_device_reconcile(struct fx_audio *audio,bool granted)
+bool fx_device_reconcile(struct fx_audio *audio,uint32_t token)
 {
     uint32_t request=selection;
+    bool granted=token && token==configuration;
     if (!granted || request!=session.applied || !audio || !audio->locked) {
         observing=false;
         CyU3PUsbEnableITPEvent(CyFalse);

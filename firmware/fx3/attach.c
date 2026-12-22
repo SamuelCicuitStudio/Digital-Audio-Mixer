@@ -32,6 +32,7 @@ bool fx_attach(struct fx_attachment *a,const struct fx_identity *id,const struct
     }
     a->state=FX_STARTED;
     a->profile=*g;
+    a->profile.stream_valid=false; // Never inherit the previous USB session.
     if (betty_fx3_register(id,&a->audio,g->self_powered,g->bus_ma)) {
         a->disconnect=true;
         if (fx_sdk_connect(true)) {
@@ -52,6 +53,13 @@ bool fx_service(struct fx_attachment *a,const struct fx_grant *g)
         fx_detach(a);
         return false;
     }
-    if (!fx_device_reconcile(&a->audio,true)) return false;
+    // Enumeration must work before the supervisor has observed HS/SS.
+    // Revoke an established lease by disconnecting and flushing the session.
+    if (!g->stream_valid || !g->configuration || g->configuration!=fx_device_configuration()) {
+        if (a->profile.stream_valid) fx_detach(a);
+        return false;
+    }
+    a->profile.stream_valid=true;
+    if (!fx_device_reconcile(&a->audio,g->configuration)) return false;
     return fx_device_poll();
 }

@@ -60,7 +60,7 @@ The [host test](test_bridge.c) injects 32 setup and transfer failures and exerci
 
 [The endpoint driver](endpoints.c) configures OUT 0x01 for playback, IN 0x81 for capture and IN 0x82 for feedback. Each has four DMA buffers. The data endpoints accept up to 104 or 624 bytes, depending on the selected channel count. The feedback endpoint carries four bytes. Allocations are padded to 32-byte boundaries. Packet lengths exclude the padding.
 
-The SDK event callback records configuration, alternate selection, suspend, resume and reset. [The session logic](link.c) records a generation with each change so a reconnect cannot reuse old buffers. In worker context, call `fx_device_reconcile` with fresh permission and clock evidence even during idle periods. Then service `fx_device_poll` continuously while active. A change of streaming interfaces restarts both directions. The host must tolerate that interruption. Idle interfaces can report a qualified clock before the DAW starts.
+The SDK event callback records configuration, alternate selection, suspend, resume and reset. [The session logic](link.c) records a generation with each change so a reconnect cannot reuse old buffers. Run fx_service in worker context even during idle periods. It checks the current configuration before reconciling interface selections and polling active endpoints. A change of streaming interfaces restarts both directions. The host must tolerate that interruption. Idle interfaces can report a qualified clock before the DAW starts.
 
 The SOF/ITP callback snapshots completed capture bytes from PIB socket 0. The worker discards the partial first interval and uses unsigned counter differences to count complete 48-byte frames. A missed service interval or a malformed difference shuts down streaming. A separate two-OS-tick timeout checks for a stopped USB clock. Test the socket API in interrupt context, interrupt latency, short packet completion and the timeout on real silicon. DMA completion is only a proxy for sample arrival until these measurements are available.
 
@@ -123,6 +123,12 @@ The [pin study](../../fpga/constraints/vivado/fx3.xdc) uses 21 provisional CORE 
 The ARM build links [the attachment sequence](attach.c) against the installed SDK. The boot self-test leaves the port disconnected. A board worker still needs a provisioned identity and live evidence of VBUS, authorized power, clock lock, channel count and sample rate. A structurally valid VID and PID alone do not establish ownership.
 
 Keep one zero-initialized attachment alive across all callbacks. Call fx_attach once after qualification. Pass the descriptor current separately from the negotiated PD budget. Call fx_service continuously with fresh evidence, including while the DAW is idle. A false return can mean no active alternate. Inspect the state before proceeding. Power or clock loss and profile changes require a new attachment. Retry fx_detach in FX_CLEANUP before reusing storage. The [host fixture](test_attach.c) substitutes SDK calls and checks ordered cleanup, retry and grant withdrawal.
+
+### Two authorizations
+
+STM32 computer_attach permits enumeration after role and budget checks. It leaves the audio lease off. Once configured at High Speed or SuperSpeed, fx_device_configuration returns a nonzero token. Return this token to the supervisor and require an echo with stream_valid only after COMPUTER_AUDIO and matching FPGA acknowledgement. Reset and reconfiguration invalidate earlier tokens within a boot. A cold restart needs separate session invalidation. Loss of an established grant disconnects the device.
+
+The [physical exchange](../../hardware/docs/USB-REVIEW.md#computer-supervisor-exchange) remains open. Tests inject these inputs. Neither the application nor the USB host can supply them.
 
 ## Remaining gates
 

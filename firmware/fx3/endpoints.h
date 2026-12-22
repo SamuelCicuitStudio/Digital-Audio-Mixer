@@ -5,7 +5,8 @@
 extern const struct fx_usb_io fx_usb_io;
 void fx_events_register(void);
 bool fx_device_quiesce(void);
-bool fx_device_reconcile(struct fx_audio *audio,bool granted);
+uint32_t fx_device_configuration(void);
+bool fx_device_reconcile(struct fx_audio *audio,uint32_t configuration);
 /* Service from a single worker. False requires a stop or a new grant. */
 bool fx_device_poll(void);
 #endif

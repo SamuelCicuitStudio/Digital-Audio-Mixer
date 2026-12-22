@@ -137,7 +137,8 @@ static struct plan decide(struct supervisor *s, const struct limits *l,
         p.want_power=SINK;
         if (l->device_ok && !x->charge_only && (!x->rack || x->rack_owner)) {
             p.want_data=UFP;
-            if (x->power==SINK && x->data==UFP && x->enumerated && x->high_speed) {
+            p.computer_attach=x->power==SINK && x->data==UFP;
+            if (p.computer_attach && x->enumerated && x->high_speed) {
                 flags|=UAC_DEVICE;
                 p.mode=COMPUTER_AUDIO;
             }

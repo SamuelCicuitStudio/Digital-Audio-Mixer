@@ -5,6 +5,8 @@
 struct fx_grant {
     unsigned rate, channels, bus_ma;
     bool self_powered, power_valid, clock_locked, provisioned;
+    uint32_t configuration; // Echo of the currently configured bus epoch. Zero denies.
+    bool stream_valid; // Separate, current supervisor and FPGA authorization.
 };
 enum fx_state { FX_OFF, FX_STARTED, FX_CONNECTED, FX_CLEANUP };
 struct fx_attachment {

@@ -203,6 +203,25 @@ int main(void) {
         assert(!betty_step(&start,&limits,&boot,0).host_supply);
     }
     check(inputs(EMPTY,true),LOCAL,ac);
+    for (unsigned ac_mode=0;ac_mode<2;ac_mode++) {
+        struct supervisor owner={0};
+        struct snapshot pc=inputs(COMPUTER,ac_mode!=0);
+        pc.enumerated=pc.high_speed=false;
+        struct plan step=betty_step(&owner,&demo,&pc,0);
+        assert(step.computer_attach && step.mode==LOCAL && !(step.fpga&UAC_DEVICE));
+        pc.enumerated=true;
+        step=betty_step(&owner,&demo,&pc,1);
+        assert(step.computer_attach && !(step.fpga&UAC_DEVICE));
+        pc.high_speed=true;
+        step=betty_step(&owner,&demo,&pc,2);
+        assert(step.computer_attach && step.mode==COMPUTER_AUDIO && (step.fpga&UAC_DEVICE));
+        pc.charge_only=true;
+        step=betty_step(&owner,&demo,&pc,3);
+        assert(!step.computer_attach && !(step.fpga&UAC_DEVICE));
+        pc.charge_only=false;
+        pc.fresh=false;
+        assert(!betty_step(&owner,&demo,&pc,4).computer_attach);
+    }
     check(inputs(COMPUTER,false),COMPUTER_AUDIO,MIX|IMPORT|UAC_DEVICE);
     check(inputs(CHARGER,false),LOCAL,MIX|IMPORT);
     check(inputs(COMPUTER,true),COMPUTER_AUDIO,ac|UAC_DEVICE);

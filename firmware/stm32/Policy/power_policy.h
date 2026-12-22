@@ -72,6 +72,7 @@ struct plan {
     uint16_t offer_ma;
     uint32_t fpga;
     bool permit_in, permit_out, limited;
+    bool computer_attach; // USB enumeration only. Streaming requires COMPUTER_AUDIO and FPGA acknowledgement.
     bool host_supply; // U82 P17, separate from attached accessory and FPGA export
 };
 // U82.17 is upstream of D13. A logic observation of AC-derived 24 V
