@@ -1518,7 +1518,11 @@
       "F09_VDN": "U193",
       "F10_VDN": "U203",
       "F11_VDN": "U213",
-      "F12_VDN": "U223"
+      "F12_VDN": "U223",
+      "FX_1V8_CLK": "Y5",
+      "FX_1V2_PLL": "U96",
+      "FX_1V2_TX": "U96",
+      "FX_1V2_RX": "U96"
     },
     "devices": [
       {
@@ -57142,7 +57146,11 @@
       "F09_VDN",
       "F10_VDN",
       "F11_VDN",
-      "F12_VDN"
+      "F12_VDN",
+      "FX_1V8_CLK",
+      "FX_1V2_PLL",
+      "FX_1V2_TX",
+      "FX_1V2_RX"
     ],
     "ground_nets": [
       "CHASSIS",
@@ -61673,30 +61681,6 @@
           "order": 316
         },
         {
-          "owner": "Computer_FX3",
-          "kind": "sheet",
-          "label": "FX RAILS",
-          "members": [
-            "FX_1V2_PLL",
-            "FX_1V2_RX",
-            "FX_1V2_TX",
-            "FX_1V8_CLK"
-          ],
-          "order": 317
-        },
-        {
-          "owner": "FX3_Supplies",
-          "kind": "sheet",
-          "label": "FX RAILS",
-          "members": [
-            "FX_1V2_PLL",
-            "FX_1V2_RX",
-            "FX_1V2_TX",
-            "FX_1V8_CLK"
-          ],
-          "order": 318
-        },
-        {
           "owner": "Host_PD",
           "kind": "sheet",
           "label": "I2C",
@@ -61957,18 +61941,6 @@
         {
           "owner": "Map_Fabric_IO",
           "kind": "sheet",
-          "label": "FX RAILS",
-          "members": [
-            "FX_1V2_PLL",
-            "FX_1V2_RX",
-            "FX_1V2_TX",
-            "FX_1V8_CLK"
-          ],
-          "order": 341
-        },
-        {
-          "owner": "Map_Fabric_IO",
-          "kind": "sheet",
           "label": "I2C",
           "members": [
             "PD_SCL",
@@ -62095,18 +62067,6 @@
             "LB_RESET_N"
           ],
           "order": 351
-        },
-        {
-          "owner": "Map_DC_Rails",
-          "kind": "sheet",
-          "label": "FX RAILS",
-          "members": [
-            "FX_1V2_PLL",
-            "FX_1V2_RX",
-            "FX_1V2_TX",
-            "FX_1V8_CLK"
-          ],
-          "order": 352
         },
         {
           "owner": "Map_DC_Rails",

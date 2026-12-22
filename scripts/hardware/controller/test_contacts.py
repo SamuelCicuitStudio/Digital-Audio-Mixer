@@ -9,6 +9,24 @@ from netlist import HERE, core_contacts, expected, rows
 
 
 class ContactTest(unittest.TestCase):
+    def test_filtered_supply_ownership(self):
+        from carrier import check_filtered_supplies
+        path = HERE.parent / "source/BETTY-MAIN.json"
+        parts, pins = carrier(path)
+        intent = json.loads(path.read_bytes())["intent"]
+        for rail in intent["powerFlags"]:
+            flags = intent["powerFlags"].copy()
+            del flags[rail]
+            with self.subTest(rail=rail), self.assertRaises(ValueError):
+                check_filtered_supplies(dict(intent, powerFlags=flags), parts, pins)
+        for key in (("U96", "A7"), ("U96", "A2"), ("U96", "B5"), ("Y5", "4"), ("U113", "14")):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                check_filtered_supplies(intent, parts, pins | {key: "GND"})
+        for ref in ("R5", "C10"):
+            components = [dict(c, dnp=True) if c["ref"] == ref else c for c in intent["components"]]
+            with self.subTest(ref=ref), self.assertRaises(ValueError):
+                check_filtered_supplies(dict(intent, components=components), parts, pins)
+
     def test_supervisor_bus(self):
         from carrier import check_supervisor_bus
         parts,pins=carrier(HERE.parent / "source/BETTY-MAIN.json")

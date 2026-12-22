@@ -302,7 +302,12 @@ def check_usb_harness(table):
 
 def check_filtered_supplies(intent, parts, pins):
     flags = {f"F{i:02}_VDN": f"U{103 + i * 10}" for i in range(1, 13)}
-    require(intent.get("powerFlags") == flags, "Review MAIN supply assertions")
+    filtered = {"FX_1V8_CLK": ("Y5", "4"), "FX_1V2_PLL": ("U96", "A7"),
+                "FX_1V2_RX": ("U96", "A2"), "FX_1V2_TX": ("U96", "B5")}
+    require(intent.get("powerFlags") == flags | {n: key[0] for n, key in filtered.items()},
+            "Review MAIN supply assertions")
+    for rail, key in filtered.items():
+        require(rail in intent["power_nets"] and pins[key] == rail, f"Check filtered supply {rail}")
     for rail, owner in flags.items():
         require(parts[owner][0] == "PGA2500IDBR" and pins[owner, "14"] == rail,
                 f"Incorrect {owner} negative supply")
