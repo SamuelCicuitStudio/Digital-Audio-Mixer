@@ -21,10 +21,18 @@
 
 ```powershell
 cmake -P firmware/stm32/verify-arm.cmake
+cmake -DCONFIG=Release -P firmware/stm32/verify-arm.cmake
 python -B scripts/firmware/stm32/pins/check_pins.py
 ```
 
-Use Arm GNU, CMake and Ninja. Boot and Appli are separate build targets and overlap in internal flash. Never flash them as a pair. Appli now links HAL_HCD_Init and excludes the STM32 device stack. PM5/PM6 serve HOST only. The current pin evidence covers 62 assigned signals including SWD. Retain STM32H7S3L8 while evaluating storage, DMA, audio and recovery. The host-mode Debug application uses size optimization for the I2C and SDIO HAL and SDMMC low-level translation units. It uses 64,980 of 65,536 internal flash bytes, leaving 556 bytes. The linker reports 5,372 bytes of RAM and 1,536 bytes of DTCM allocated. These figures exclude runtime stack peaks, future class buffers and unreferenced functions removed by the linker, including the PGA2500 and converter transactions. Repeat size and RAM high-water checks with the actual USB classes before considering a smaller device.
+Use CMake and Ninja with STM32 Arm GNU 14.3 first on PATH. The older Arm GNU 7 linker fails on the generated READONLY sections. Use a fresh OUT directory after switching compilers. Boot and Appli are separate build targets and overlap in internal flash. Never flash them as a pair. Appli now links HAL_HCD_Init and excludes the STM32 device stack. PM5/PM6 serve HOST only. The current pin evidence covers 62 assigned signals including SWD. Retain STM32H7S3L8 while evaluating storage, DMA, audio and recovery. Debug keeps application code unoptimized and optimizes selected vendor I2C, SDIO, SDMMC and extended clock routines for size. Release uses size optimization throughout.
+
+| Build | Boot flash | Appli flash | Appli flash free | Appli RAM | Appli DTCM |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Debug | 14,620 B | 60,604 B | 4,932 B | 5,372 B | 1,536 B |
+| Release | 9,028 B | 38,936 B | 26,600 B | 5,368 B | 1,536 B |
+
+Each link assumes the entire 65,536-byte internal flash. These figures exclude runtime stack peaks, future class buffers and unreferenced functions removed by the linker, including the PGA2500 and converter transactions. Repeat size and RAM high-water checks with the actual USB classes before considering a smaller device.
 
 ## Driver register maps
 

@@ -3,15 +3,33 @@
 cmake_minimum_required(VERSION 3.22)
 find_program(BETTY_NM arm-none-eabi-nm REQUIRED)
 find_program(BETTY_NINJA ninja REQUIRED)
+find_program(BETTY_LD arm-none-eabi-ld REQUIRED)
+execute_process(COMMAND "${BETTY_LD}" --version OUTPUT_VARIABLE ld_version
+                COMMAND_ERROR_IS_FATAL ANY)
+if(ld_version MATCHES "GNU ld[^\r\n]* ([0-9]+[.][0-9]+)" AND
+   CMAKE_MATCH_1 VERSION_LESS "2.39")
+    message(FATAL_ERROR
+        "${BETTY_LD} lacks the required CubeMX READONLY section support. "
+        "Put the STM32 Arm GNU toolchain first on PATH and use a fresh OUT directory.")
+endif()
 set(project "${CMAKE_CURRENT_LIST_DIR}/BETTY")
+if(NOT DEFINED CONFIG)
+    set(CONFIG Debug)
+endif()
+if(NOT CONFIG MATCHES "^(Debug|Release)$")
+    message(FATAL_ERROR "CONFIG must be Debug or Release")
+endif()
 if(NOT DEFINED OUT)
     set(OUT "${CMAKE_CURRENT_LIST_DIR}/build")
+    if(CONFIG STREQUAL "Release")
+        string(APPEND OUT "/release")
+    endif()
 endif()
 foreach(image IN ITEMS Boot Appli)
     set(build "${OUT}/${image}")
     execute_process(
         COMMAND "${CMAKE_COMMAND}" -G Ninja -S "${project}/${image}" -B "${build}"
-                "-DCMAKE_MAKE_PROGRAM=${BETTY_NINJA}" -DCMAKE_BUILD_TYPE=Debug
+                "-DCMAKE_MAKE_PROGRAM=${BETTY_NINJA}" "-DCMAKE_BUILD_TYPE=${CONFIG}"
                 "-DCMAKE_TOOLCHAIN_FILE=${project}/gcc-arm-none-eabi.cmake"
         COMMAND_ERROR_IS_FATAL ANY)
     execute_process(COMMAND "${CMAKE_COMMAND}" --build "${build}" --parallel 1

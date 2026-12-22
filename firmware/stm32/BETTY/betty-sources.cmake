@@ -24,9 +24,11 @@ else()
     foreach(module adc adc_ex i2c i2c_ex tim tim_ex)
         betty_add_generated(STM32_Drivers "${hal_dir}/stm32h7rsxx_hal_${module}.c")
     endforeach()
-    # Optimize bus support in Debug while preserving application debug symbols.
+    # Keep the supervisor at -O0 in Debug. Limit optimization to vendor
+    # bus and peripheral clock code so the application still fits in flash.
     set_property(SOURCE "${hal_dir}/stm32h7rsxx_hal_i2c.c" "${hal_dir}/stm32h7rsxx_hal_sdio.c"
         "${hal_dir}/stm32h7rsxx_ll_sdmmc.c"
+        "${hal_dir}/stm32h7rsxx_hal_rcc_ex.c"
         TARGET_DIRECTORY STM32_Drivers APPEND PROPERTY COMPILE_OPTIONS "$<$<CONFIG:Debug>:-Os>")
     include("${CMAKE_CURRENT_LIST_DIR}/../../../protocol/control-wire.cmake")
     betty_control_wire(${CMAKE_PROJECT_NAME})
