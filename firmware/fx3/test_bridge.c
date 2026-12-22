@@ -178,6 +178,16 @@ static void test_events(void)
     event=fx_select(event,FX_CONFIGURE,1);
     event=fx_select(event,FX_INTERFACE,0x0101);
     assert(SYNC(true));
+    for (unsigned i=0;i<4;i++) {
+        struct fx_audio replacement=a;
+        struct fx_audio *context=i==0 ? NULL : i==1 ? &replacement : &a;
+        assert(!fx_reconcile(&s,context,event,true,i==2 ? NULL : &dma,i==3 ? NULL : &usb_io));
+        assert(s.fault && !live && !endpoints && !owned && !a.locked);
+        if (context) assert(!context->locked);
+        assert(!SYNC(true) && !live);
+        event=fx_select(event,FX_INTERFACE,0x0101);
+        assert(SYNC(true) && !s.fault && live);
+    }
     event=fx_select(event,FX_RESET,0);
     assert(!SYNC(true) && !live && !endpoints && !owned);
 #undef SYNC

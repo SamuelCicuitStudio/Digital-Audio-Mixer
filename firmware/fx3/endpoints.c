@@ -131,8 +131,13 @@ bool fx_device_reconcile(struct fx_audio *audio,bool granted)
         observing=false;
         CyU3PUsbEnableITPEvent(CyFalse);
     }
-    if (!fx_reconcile(&session,audio,request,granted,&fx_gpif_dma,&fx_usb_io))
+    if (!fx_reconcile(&session,audio,request,granted,&fx_gpif_dma,&fx_usb_io)) {
+        if (observing) {
+            observing=false;
+            CyU3PUsbEnableITPEvent(CyFalse);
+        }
         return false;
+    }
     if (!observing) {
         boundary=(struct fx_boundary){0};
         last_progress=CyU3PGetTime();

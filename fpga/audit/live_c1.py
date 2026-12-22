@@ -51,7 +51,10 @@ def inputs():
         "studio/harness.csv", "power/u85-policy.json",
     ))
     files.extend(ROOT.parent / "firmware" / name for name in (
-        "fx3/CMakeLists.txt", "fx3/device.c",
+        "fx3/CMakeLists.txt", "fx3/device.c", "fx3/arm926.cmake",
+        "fx3/bridge.c", "fx3/bridge.h", "fx3/test_bridge.c", "fx3/link.c", "fx3/link.h",
+        "fx3/endpoints.c", "fx3/endpoints.h", "fx3/gpif.c", "fx3/gpif.h",
+        "fx3/descriptors.c", "fx3/descriptors.h", "fx3/test_descriptors.c",
         "fx3/period.c", "fx3/period.h", "fx3/uac2.c", "fx3/uac2.h",
         "fx3/stream.c", "fx3/stream.h", "fx3/test_period.c",
         "fx3/test_uac2.c", "fx3/test_stream.c",
@@ -81,7 +84,7 @@ def inputs():
         files.extend(p for p in (stm / folder).rglob("*")
                      if p.suffix in {".c", ".h"} or p.name == "CMakeLists.txt")
     files.extend(ROOT.parent / "scripts" / name for name in (
-        "firmware/fx3/check_image.py", "firmware/stm32/pins/check_pins.py",
+        "firmware/fx3/gpif.py", "firmware/fx3/test_image.py", "firmware/fx3/check_image.py", "firmware/stm32/pins/check_pins.py",
         "firmware/esp32/web_assets.py", "software/BETTY-Audio/tests/compare_ethernet.py",
     ))
     files.extend(ROOT.parent / "software/BETTY-Audio" / name for name in (

@@ -31,7 +31,17 @@ uint32_t fx_select(uint32_t previous,enum fx_event event,uint16_t data)
 bool fx_reconcile(struct fx_session *s,struct fx_audio *a,uint32_t selection,
                   bool granted,const struct fx_dma *dma,const struct fx_usb_io *io)
 {
-    if (!s || !a) return false;
+    if (!s) return false;
+    // A running session owns its audio context and both transport tables.
+    // Losing any of them requires teardown through the original callbacks.
+    if (!a || !dma || !io || (s->link.bridge.active &&
+        (s->link.bridge.audio!=a || s->link.bridge.dma!=dma || s->link.io!=io))) {
+        s->fault=true;
+        s->applied=selection;
+        fx_link_stop(&s->link);
+        if (a) fx_uac_lost_clock(a);
+        return false;
+    }
     bool requested=(selection&(CONFIGURED|SUSPENDED))==CONFIGURED && (selection&(PLAY|CAP));
     if (s->applied==selection && granted && a->locked && s->link.bridge.active)
         return true;
