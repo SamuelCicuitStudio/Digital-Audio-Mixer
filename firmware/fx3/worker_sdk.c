@@ -11,7 +11,8 @@ static uint32_t audio_stack[1024] __attribute__((aligned(32)));
 static uint32_t bus_stack[768] __attribute__((aligned(32)));
 static CyU3PEvent wake;
 static CyU3PQueue requests,replies;
-static struct fx_request request_slot;
+struct queued_request { struct fx_request request; uint32_t queued_ms; };
+static struct queued_request request_slot;
 static struct fx_lease reply_slot;
 static struct fx_board board;
 static struct fx_runtime runtime;
@@ -35,11 +36,12 @@ static void bus_loop(uint32_t unused)
     (void)unused;
     if (!fx_bus_start()) return;
     for (;;) {
-        struct fx_request q;
+        struct queued_request q;
         if (CyU3PQueueReceive(&requests,&q,CYU3P_WAIT_FOREVER)!=CY_U3P_SUCCESS) return;
+        if (CyU3PGetTime()-q.queued_ms>=FX_LEASE_MS) continue;
         struct fx_lease result={.lifetime=0};
-        if (!fx_bus_exchange(&result,q,true,board.descriptor_ma))
-            result=(struct fx_lease){.lifetime=0};
+        if (!fx_bus_exchange(&result,q.request,true,board.descriptor_ma))
+            result=(struct fx_lease){.pending=q.request};
         if (CyU3PQueueSend(&replies,&result,CYU3P_WAIT_FOREVER)!=CY_U3P_SUCCESS) return;
         fx_worker_notify();
     }
@@ -58,9 +60,9 @@ static void audio_loop(uint32_t unused)
         fx_worker_step(&runtime,&board,now,token,got ? &result : NULL);
         if (!board.vbus_present()) continue;
         if (runtime.port.state!=FX_CONNECTED) token=0;
-        struct fx_request q;
+        struct queued_request q={.queued_ms=now};
         unsigned speed=token ? (CyU3PUsbGetSpeed()==CY_U3P_SUPER_SPEED ? FX_SUPER : FX_HIGH) : FX_NONE;
-        if (fx_worker_request(&runtime,now,token,speed,&q) &&
+        if (fx_worker_request(&runtime,now,token,speed,&q.request) &&
             CyU3PQueueSend(&requests,&q,CYU3P_NO_WAIT)!=CY_U3P_SUCCESS) {
             runtime.pending=false;
             runtime.current=(struct fx_lease){.lifetime=0};

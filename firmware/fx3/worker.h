@@ -10,6 +10,7 @@ struct fx_board {
 struct fx_runtime {
     struct fx_attachment port;
     struct fx_lease current;
+    struct fx_request outstanding;
     uint32_t last_query;
     uint16_t sequence;
     bool pending;

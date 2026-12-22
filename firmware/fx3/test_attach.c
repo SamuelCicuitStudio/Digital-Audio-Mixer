@@ -65,7 +65,32 @@ static void test_worker(void)
     assert(!fx_worker_step(&w,&b,147,17,NULL));
     assert(!strcmp(trace,"SBCRPRPQDX") && w.port.state==FX_OFF);
     assert(!fx_worker_step(&w,&b,148,17,&reply));
+    assert(w.pending && !w.current.grant.power_valid);
+    assert(!fx_worker_step(&w,&b,157,17,NULL));
     assert(!w.pending && !w.current.grant.power_valid);
+    // Stall across tick rollover, retry and receive the retired reply first.
+    w=(struct fx_runtime){.sequence=65534};
+    assert(fx_worker_request(&w,UINT32_MAX-19,0,FX_NONE,&q));
+    reply=(struct fx_lease){.pending=q,.grant={48000,12,0,true,true,true,true,0,false},
+                            .lifetime=30,.started=UINT32_MAX-18};
+    assert(!fx_worker_step(&w,&b,9,0,NULL) && w.pending);
+    assert(!fx_worker_step(&w,&b,10,0,NULL) && !w.pending);
+    assert(fx_worker_request(&w,10,0,FX_NONE,&q) && q.sequence==1);
+    assert(!fx_worker_step(&w,&b,11,0,&reply) && w.pending);
+    reply.pending=q;
+    reply.started=11;
+    assert(fx_worker_step(&w,&b,13,0,&reply));
+    assert(fx_worker_request(&w,18,17,FX_SUPER,&q));
+    reply.pending=q;
+    reply.pending.speed=FX_HIGH;
+    reply.grant.configuration=17;
+    reply.started=19;
+    assert(!fx_worker_step(&w,&b,20,17,&reply) && w.port.state==FX_OFF);
+    assert(fx_worker_request(&w,26,0,FX_NONE,&q));
+    reply.pending=q;
+    reply.grant.configuration=0;
+    reply.started=25;
+    assert(!fx_worker_step(&w,&b,27,0,&reply) && !w.pending);
     pos=0;
 }
 

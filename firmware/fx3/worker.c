@@ -9,6 +9,7 @@ bool fx_worker_request(struct fx_runtime *w,uint32_t now,uint32_t token,
         (w->sequence && now-w->last_query<8u)) return false;
     if (++w->sequence==0) ++w->sequence;
     *q=(struct fx_request){token,w->sequence,(uint8_t)speed};
+    w->outstanding=*q;
     w->last_query=now;
     w->pending=true;
     return true;
@@ -25,9 +26,20 @@ bool fx_worker_step(struct fx_runtime *w,const struct fx_board *board,uint32_t n
         fx_detach(&w->port);
         return false;
     }
-    if (response) {
-        if (w->pending && response->pending.sequence==w->sequence &&
-            now-w->last_query<FX_LEASE_MS && !response->awaiting)
+    // Retire stalled exchanges even if the I2C thread never posts a reply.
+    // A late result must not consume a newer request after a retry or unplug.
+    if (w->pending && (now-w->last_query>=FX_LEASE_MS ||
+        (w->outstanding.configuration && w->outstanding.configuration!=token))) {
+        w->pending=false;
+        w->current=(struct fx_lease){.lifetime=0};
+    }
+    bool matched=response && w->pending && response->pending.sequence==w->sequence;
+    if (matched) {
+        if (response->pending.configuration==w->outstanding.configuration &&
+            response->pending.speed==w->outstanding.speed &&
+            response->grant.configuration==w->outstanding.configuration &&
+            response->started-w->last_query<=now-w->last_query &&
+            response->lifetime<=FX_LEASE_MS && !response->awaiting)
             w->current=*response;
         else w->current=(struct fx_lease){.lifetime=0};
         w->pending=false;
@@ -41,7 +53,7 @@ bool fx_worker_step(struct fx_runtime *w,const struct fx_board *board,uint32_t n
     }
     if (w->port.state==FX_OFF) {
         // Only a fresh, pre-enumeration response can open a new session.
-        if (!response || token || g.configuration || g.stream_valid) return false;
+        if (!matched || token || g.configuration || g.stream_valid) return false;
         return fx_attach(&w->port,&board->id,&g);
     }
     return fx_service(&w->port,&g);
