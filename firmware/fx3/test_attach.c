@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-#include "attach.h"
+#include "worker.h"
 #include "endpoints.h"
 #include <assert.h>
 #include <string.h>
@@ -29,8 +29,49 @@ bool betty_fx3_register(const struct fx_identity *id,struct fx_audio *a,bool ac,
     assert(id->serial && a->locked && ac && !ma);
     return step('B');
 }
+static bool vbus;
+static bool present(void) { return vbus; }
+static void test_worker(void)
+{
+    struct fx_board b={{1,2,0x100,42},0,present};
+    struct fx_runtime w={0};
+    struct fx_request q;
+    struct fx_lease reply={
+        .grant={48000,12,0,true,true,true,true,0,false},
+        .lifetime=30,.started=100
+    };
+    assert(fx_worker_request(&w,100,0,FX_NONE,&q));
+    reply.pending=q;
+    assert(!fx_worker_step(&w,&b,101,0,NULL));
+    vbus=true;
+    assert(!fx_worker_step(&w,&b,102,0,&reply) && !pos);
+    b.id.vendor=0;
+    assert(!fx_worker_step(&w,&b,103,0,NULL) && !pos);
+    b.id.vendor=1;
+    assert(fx_worker_request(&w,108,0,FX_NONE,&q));
+    reply.pending=q;
+    reply.started=108;
+    assert(fx_worker_step(&w,&b,111,0,&reply) && !strcmp(trace,"SBC"));
+    assert(!fx_worker_request(&w,114,17,FX_SUPER,&q));
+    assert(fx_worker_request(&w,116,17,FX_SUPER,&q));
+    assert(!fx_worker_request(&w,125,17,FX_SUPER,&q));
+    reply.pending=q;
+    reply.grant.configuration=17;
+    reply.grant.stream_valid=true;
+    reply.started=117;
+    assert(fx_worker_step(&w,&b,126,17,&reply));
+    assert(fx_worker_request(&w,127,17,FX_SUPER,&q));
+    assert(fx_worker_step(&w,&b,146,17,NULL));
+    assert(!fx_worker_step(&w,&b,147,17,NULL));
+    assert(!strcmp(trace,"SBCRPRPQDX") && w.port.state==FX_OFF);
+    assert(!fx_worker_step(&w,&b,148,17,&reply));
+    assert(!w.pending && !w.current.grant.power_valid);
+    pos=0;
+}
+
 int main(void)
 {
+    test_worker();
     struct fx_identity id={1,2,0x100,42};
     struct fx_attachment a={0};
     struct fx_grant g={48000,12,0,true,true,true,true,17,true};

@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.20)
 project(betty_fx3 C)
-add_library(fx3_stream supervisor.c attach.c stream.c uac2.c period.c descriptors.c bridge.c link.c)
+add_library(fx3_stream worker.c supervisor.c attach.c stream.c uac2.c period.c descriptors.c bridge.c link.c)
 target_compile_features(fx3_stream PUBLIC c_std_11)
 if(CMAKE_CROSSCOMPILING)
   set(FX3_SDK "$ENV{FX3_INSTALL_PATH}" CACHE PATH "Infineon FX3 SDK 1.3.5 root")
@@ -20,7 +20,7 @@ if(CMAKE_CROSSCOMPILING)
               "${FX3_SDK}" "${gpif}"
       DEPENDS ../../scripts/firmware/fx3/gpif.py ../../fpga/contracts/fx3.csv
               "${FX3_SDK}/GPIFII Designer/bin/cyconsoletool.exe" VERBATIM)
-  add_executable(betty_fx3_check device.c endpoints.c supervisor_bus.c gpif.c "${gpif}/betty_gpif.h"
+  add_executable(betty_fx3_check device.c endpoints.c worker_sdk.c supervisor_bus.c gpif.c "${gpif}/betty_gpif.h"
                  "${fw}/cyfx_gcc_startup.S" "${fw}/cyfxtx.c")
   target_include_directories(betty_fx3_check PRIVATE "${gpif}")
   set_target_properties(betty_fx3_check PROPERTIES SUFFIX ".elf" C_STANDARD 11)

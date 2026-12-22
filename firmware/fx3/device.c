@@ -5,6 +5,7 @@
 #include "cyu3error.h"
 #include "bridge.h"
 #include "attach.h"
+#include "worker.h"
 #include "gpif.h"
 #include "descriptors.h"
 #include "endpoints.h"
@@ -143,6 +144,9 @@ static void check_stream(uint32_t arg)
         if (!fx_bridge_close(&bridge) || audio.locked) return;
     }
     betty_fx3_check_status=0x42545901;
+    struct fx_board board={0};
+    if (fx_board_read(&board) && !fx_workers_start(&board))
+        betty_fx3_check_status=0xe5;
 }
 
 void CyFxApplicationDefine(void)

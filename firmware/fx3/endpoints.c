@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 #include "endpoints.h"
+#include "worker.h"
 #include "gpif.h"
 #include "cyu3os.h"
 #include "cyu3error.h"
@@ -113,6 +114,7 @@ static void usb_event(CyU3PUsbEventType_t event,uint16_t data)
             else completed=s.xferCount;
             // Single-core interrupt publishes the count before the tick.
             ++tick;
+            fx_worker_notify();
         }
         return;
     case CY_U3P_USB_EVENT_SETCONF: op=FX_CONFIGURE; break;
@@ -132,6 +134,7 @@ static void usb_event(CyU3PUsbEventType_t event,uint16_t data)
         if (++epoch==0) ++epoch;
         configuration=epoch;
     }
+    fx_worker_notify();
 }
 
 bool fx_device_quiesce(void)

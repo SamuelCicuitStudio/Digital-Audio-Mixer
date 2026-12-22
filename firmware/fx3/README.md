@@ -118,9 +118,17 @@ The [RTL](../../fpga/rtl/audio_interfaces/fx3_pcm.v) targets a custom FX3 GPIF I
 
 The [pin study](../../fpga/constraints/vivado/fx3.xdc) uses 21 provisional CORE pins. The [RTL test](../../fpga/tests/fx3_pcm_tb.v) checks sample order and queue behavior. The timing budget is provisional. [AN65974](https://www.infineon.com/assets/row/public/documents/24/42/infineon-an65974-designing-with-the-ez-usb-fx3-slave-fifo-interface-applicationnotes-en.pdf) uses a different master arrangement. Its state machine cannot be loaded unchanged.
 
+## Worker scheduling
+
+After the packet self-test, [device.c](device.c) checks fx_board_read. Its default implementation returns false. Only a provisioned board with its own VID, PID, serial number, descriptor current and a live VBUS sensor can start the workers. Startup failure sets debugger status 0xE5.
+
+The [ThreadX adapter](worker_sdk.c) runs audio at priority 8 and blocking I2C at priority 12. USB callbacks and completed supervisor replies signal the audio worker. A one-tick timeout lets it check for lost clocks and expired grants without USB events. The queues each hold one message. Only the audio thread opens or closes USB. A stalled supervisor cannot extend a lease. The [runtime](worker.c) requests a refresh every eight ticks and allows only one outstanding transaction.
+
+The [worker tests](test_attach.c) simulate VBUS loss during a request, missing identity, transition from enumeration to streaming and a stalled refresh. Confirm tick duration, ISR notification, ThreadX scheduling and sustained duplex throughput on silicon. An interrupt notification can coalesce with another event. A skipped interval must stop the stream.
+
 ## COMPUTER attachment
 
-The ARM build links [the attachment sequence](attach.c) against the installed SDK. The boot self-test leaves the port disconnected. A board worker still needs a provisioned identity and live evidence of VBUS, authorized power, clock lock, channel count and sample rate. A structurally valid VID and PID alone do not establish ownership.
+The ARM build links [the attachment sequence](attach.c) against the installed SDK. The boot self-test leaves the port disconnected. The board binding still needs a provisioned identity and live evidence of VBUS, authorized power, clock lock, channel count and sample rate. A structurally valid VID and PID alone do not establish ownership.
 
 Keep one zero-initialized attachment alive across all callbacks. Call fx_attach once after qualification. Pass the descriptor current separately from the negotiated PD budget. Call fx_service continuously with fresh evidence, including while the DAW is idle. A false return can mean no active alternate. Inspect the state before proceeding. Power or clock loss and profile changes require a new attachment. Retry fx_detach in FX_CLEANUP before reusing storage. The [host fixture](test_attach.c) substitutes SDK calls and checks ordered cleanup, retry and grant withdrawal.
 
