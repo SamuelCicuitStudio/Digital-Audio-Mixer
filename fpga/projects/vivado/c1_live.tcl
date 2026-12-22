@@ -78,6 +78,17 @@ close $stream
 eval $constraints
 set_max_delay -datapath_only 7 -from [get_clocks net_rx] -to [get_clocks core]
 set_max_delay -datapath_only 7 -from [get_clocks core] -to [get_clocks net_rx]
+# The read-only 0F01[19] diagnostic samples RXC as asynchronous data.
+# Bound just its first stage. Keep the second stage and all five IDDRs timed.
+set rx_sample [get_pins -quiet {pads0_reg[19]/D}]
+if {[llength $rx_sample] != 1} {error "Missing RXC diagnostic input"}
+foreach stage {{pads0_reg[19]} {pads_reg[19]}} {
+    set sync_cell [get_cells -quiet $stage]
+    if {[llength $sync_cell] != 1 || ![get_property ASYNC_REG $sync_cell]} {
+        error "Unrecognized RXC synchronizer stage: $stage"
+    }
+}
+set_max_delay -datapath_only 7.000 -from [get_ports NET_RX_CLK] -to $rx_sample
 foreach side {r w} {
     set a [get_cells -hierarchical -regexp [format {front_rx/descriptors/%s(gray_reg\[[0-2]\]|p_reg\[2\])} $side]]
     set b [get_cells -hierarchical -regexp [format {front_rx/descriptors/%s1_reg\[[0-2]\]} $side]]

@@ -47,10 +47,18 @@ report_timing -from $pad -to $first -delay_type min_max -file rx_before.rpt
 set_max_delay -datapath_only 7.000 -from $pad -to $first
 set after [rx_metric $pad $first max]
 if {[lindex $after 0] != 7.0 || [lindex $after 1] < 0} {error "Unmet sampler delay bound: $after"}
-if {[llength [get_timing_paths -quiet -from $pad -to $first -delay_type min]]} {
-    error "RXC still has a synchronous hold check on the first stage"
-}
 if {$controls ne [rx_controls]} {error "Second stage or packet capture timing changed"}
-report_timing -from $pad -to $first -delay_type max -file rx_after.rpt
+report_timing -from $pad -to $first -delay_type min_max -file rx_after.rpt
+set remaining [get_timing_paths -quiet -from $pad -to $first -delay_type min]
+foreach path $remaining {
+    report_property $path
+}
 report_timing_summary -report_unconstrained -max_paths 10 -file review_timing.rpt
 puts "RXC review only. Previous hold $before, bounded data path $after, unchanged controls $controls"
+foreach path $remaining {
+    # Vivado 2025.2 returns the excluded min path without a SLACK property.
+    if {[get_property EXCEPTION $path] ne "False Path" ||
+        [get_property -quiet SLACK $path] ne ""} {
+        error "RXC still has a synchronous hold check on the first stage"
+    }
+}
