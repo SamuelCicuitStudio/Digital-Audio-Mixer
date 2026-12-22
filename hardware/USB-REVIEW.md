@@ -1,144 +1,105 @@
-# BETTY · USB-C and Thunderbolt hardware
+# Two USB-C ports | C3 interface review
 
-## Controller for the next design
+[Front drawing](studio/USB/handoff/BETTY-USB.pdf) | [Pin table](studio/USB/handoff/terminals.csv) | [Cable targets](studio/USB/W08.csv)
 
-The [comparison of two Openchips models and the KiCad experiment](ASMEDIA-COMPARISON.md) covers the seven candidate W08 connections, USB ownership, configuration and the limits of the 5 V reference.
+## COMPUTER on the left
 
-**Select the ASMedia ASM2464PDX for engineering review.** The next design has two physical USB-C ports. USB / PD belongs to the STM32. The dedicated AC-powered Thunderbolt port presents a PCIe peripheral to a computer. The existing C1 drawings below still show one opening. The [manufacturer specification](https://www.asmedia.com.tw/product/bDFzXa0ip1YI7Wj1/C64ZX59yu4sY1GW5.html) covers general PCIe peripherals over a tunnel, configurable ×1 lanes, Thunderbolt 3 interoperability, a 100 MHz differential output and an external PD controller over I²C. The 10 × 10 mm package needs its own footprint. The [device comparison](https://www.asmedia.com.tw/products-list/d8cyq6FXzaUH8XJa/C64ZX59yu4sY1GW5.html) distinguishes the PDX from the storage-oriented PD part.
+J5 feeds a sink path through J4.1 and W13 to MAIN J113.1. Pin 2 is return. The design target is 20 V at 3 A for full operation and an approved reduced profile at 15 V at 3 A. The power budget and protection still require validation. Use CC1 and CC2 to negotiate and determine orientation. Route the selected SuperSpeed pairs through an orientation switch to FX3. PC_DP and PC_DM provide high-speed fallback to the same controller. FX3 exchanges DAW audio with the FPGA. Mixer control stays on Wi-Fi or Ethernet.
 
-**Why USB-C** · [TI TIDU360](https://www.ti.com/lit/ug/tidu360/tidu360.pdf#page=11) shows a [Thunderbolt 2 peripheral](https://www.ti.com/tool/TIDA-00268) from 2014. That connector has the Mini DisplayPort shape. Thunderbolt 3, 4 and 5 use the USB-C shape. [Universal Audio's Apollo card guide](https://help.uaudio.com/hc/en-us/articles/360061415251-Apollo-Thunderbolt-Option-Card-Info) shows both generations. A computer and cable that support PCIe tunnelling are required for native audio. Ordinary USB hosts use the STM32 path when firmware and power allow it.
+## MAIN design inputs for COMPUTER
 
-| Path for the next schematic | Connection or design change |
-| --- | --- |
-| USB-C high-speed pairs and sidebands | Keep the bridge, protection, orientation handling and 25 MHz crystal on USB. Confirm the reference design before assigning the connector lanes. Keep these pairs off W08. |
-| D− and D+ | W08.2 and W08.3 connect the STM32 receptacle to U2 B9 and A9. Resolve the bridge’s own D− and D+ on the native port separately. Never parallel the two pairs. |
-| CC and VBUS | U5 serves only USB / PD. Confirm autonomous CC operation and VBUS sensing on the AC-powered native port, or use its approved policy partner. No connection between port power rails. |
-| FPGA → bridge | D7/C7 through C759/C760 and W08.10/11 to lane 0 RX. Check coupling, polarity and the complete cable channel. |
-| Bridge → FPGA | Lane 0 TX through front C1/C2 and W08.13/14 to D9/C9. Verify an isolated Gen2 ×1 endpoint with the other lanes unused. |
-| Reference clock | Route from the bridge to J2.16/17 and J108.16/17. Replace the U95 output topology with a qualified receiving circuit to F6/E6. Check levels, termination, coupling, spread spectrum and jitter. Leaving U95 empty by itself leaves the two clock nets disconnected. |
-| Reset and supervision | Review lane 0 PERST# through W08.19 and U93 to A13. Confirm voltage, assertion on faults, reset duration and reference validity. Provide a separate way for the STM32 to read tunnel state. PCIe link alone is insufficient. |
-| Interconnect | W13 carries STM32 port VBUS and return. Plan a separate AC-derived bridge supply, return and status path. Preserve W08.8 CHASSIS separately from the 18 ground contacts and SH. |
+The [MAIN input](source/BETTY-MAIN.json) assigns U96 and U97, R600, R615 to R623, C800 to C833, J115, J108 and both arrays. Run `python -B hardware/controller/carrier.py --intent-only` to check the wiring targets and bypass schedule. The [FX3 footprint](studio/MAIN/BETTY.pretty/CYUSB3014_BGA121_10x10_P0.8.kicad_mod) uses 121 pads on a 0.8 mm grid. AN70707 revision Q page 20 specifies 11 mil (0.2794 mm) pad, paste and mask diameters. Check the effective mask and paste settings in the eventual board export. KiCad plotted the library footprint. The 3D body, fabrication process and placement remain open.
 
-**Pin evidence** · The [seven-signal comparison](source/ASM2464PDX-review.csv) matches the [openchips model](../third_party/JITx-ASM2464PDX_design/components/Asmedia/ASM2464PDX.stanza) to the two published drawing files below. The [audit](audit.py) checks 273 distinct model positions and the W08, FPGA and model endpoints. The model is a work in progress. Its numbers are for checking a supplier drawing only. Do not order, create pads or connect the ten open front contacts from this table.
+The [121-ball assignment](controller/fx3-package.csv) and [decoupling list](controller/fx3-bypass.csv) are inputs to the new MAIN schematic. The saved MAIN drawing still lacks the bridge. Run `python -B hardware/controller/check.py --intent-only --front-network` to compare the pin tables, USB front export and CORE targets. A passing result does not release W08.
 
-### Bridge startup and communication
-
-[ASMedia](https://www.asmedia.com.tw/product/bDFzXa0ip1YI7Wj1/C64ZX59yu4sY1GW5.html) describes built-in USB4 and Thunderbolt 3 discovery and entry, SPI ROM for custom code and an I²C link to an external PD controller. The downloaded examples establish neither the settings shipped on the PDX nor an STM32 command interface. Keep space for configuration memory and programming access until the firmware requirements are confirmed. The [reference comparison](ASMEDIA-COMPARISON.md) records the SPI options, the missing command guide and the separate ERC results for the downloaded experiment.
-
-The STM32 [policy](../firmware/stm32/Policy/live_spi.c) checks a tunnel flag. Its [test](../firmware/stm32/tests/live_spi.c) supplies that flag directly. For hardware, obtain an event or status output that reports a PCIe tunnel to this particular endpoint, including loss of authorization. A direct STM32 connection to the bridge is only necessary if the paired controllers cannot expose that information another way. Confirm bus ownership, signal levels and the exact protocol before assigning any new MCU pins. Test a host which enters USB4 but denies PCIe tunneling. Audio must stay off PCIe.
-
-### Operating the two ports
-
-| Situation | Required decision before enabling audio |
-| --- | --- |
-| AC absent, compatible PD charger | The PD controller must start from the cable, reach an admitted contract and establish the protected input rail. A charger grants no native audio or USB host role. Use the local mixer and network control. |
-| AC absent, computer | Use USB / PD with the [ordinary power limits](MAIN-POWER-REVIEW.md). Leave the native port off even with a valid contract on the other port. |
-| AC present, computer on each port | USB or PCIe may own both stream directions. Select only on explicit request after stopping the previous stream. Require valid power, tunnel, endpoint and driver for PCIe. |
-| Native transport disappears | Withdraw the native enable, mute and drain pending work. Confirm valid USB streaming before resuming SAI. A charger-only connection must never select an inactive computer stream. |
-| AC present, phone or accessory | Only the STM32 port may source power. Host storage, MIDI or compatible audio devices. A phone may charge alone or operate as data host while drawing power after role agreement. Hold export during native streaming pending combined AC load qualification. |
-
-**Controller decision** · Keep [TPS25751](https://www.ti.com/product/TPS25751) on the STM32 port. Its lack of Alternate Mode support no longer blocks that socket. The [bridge](https://www.asmedia.com.tw/product/bDFzXa0ip1YI7Wj1/C64ZX59yu4sY1GW5.html) needs its own validated entry, isolation and disconnect behavior. A second high-power PD controller is unnecessary for mixer power on that port. Additional mode-control hardware remains an open question.
-
-**Mechanical check** · The [USB board](../mechanical/board-connectors.csv) has a top face at 31.60 mm and two axes at 33.18 mm above the enclosure datum. Target a 1.58 mm centre height on each launch. [Amphenol GSB4D313302Y1HR](https://www.amphenol-cs.com/product/gsb4d313302y1hr.html) meets the height but its [reference pattern on page 2](https://www.codico.com/de/mpattachment/file/download/id/1134/#page=2) specifies 0.80 ± 0.05 mm board thickness. BETTY uses 1.60 mm. The [plug study](../mechanical/board-fit.html#access) places PCIe / AC at X 202 mm and USB / PD at X 223.5 mm. Confirm the left launch and shell anchors before releasing a footprint. Reserve J1 for the right port.
-
-**Before replacing the C1 sheets** · Confirm the production package and pin table, configuration image, self-powered startup, CC and VBUS handling and tunnel-status reporting with ASMedia. Then revise USB and MAIN 36, 49 and 51 together, update the harness and compare the netlists. Require actual endpoint enumeration, audio transfer with simultaneous control, and a safe fallback on removal before reporting support. BETTY has no Thunderbolt certification.
-
-## Before the STM32 can start
-
-MAIN uses U5's SafeMode address 0x21 on the shared I²C bus. U83 on the left AUX row uses 0x23. U85 is the separate boot EEPROM at 0x50 on U5's controller bus. The system I²C pull-ups require 3V3. With AC absent, the system supply depends on the very input being qualified. Keep the mixer disconnected until the port can verify its own contract independently of U2.
-
-The [TI example on pages 91–92](https://www.ti.com/lit/ug/slvucr8b/slvucr8b.pdf#page=91) can select either 15 V at 3 A or 20 V at 2.25 A without signalling a capability mismatch. Both offer 45 W, but only the first matches the limited BETTY profile. Require verification of the active request, a separate assessment of the native load and a defined way to remove permission on a fault. See [the address and startup review](MAIN-POWER-REVIEW.md#i2c1-addresses-and-usb-startup).
-
-## What the reference schematics establish
-
-The [ReThunder index](../third_party/ReThunder/device/asmedia/asm2464pdx/Docs/ASM2464PDX_Docs.json) lists `ASM2464PDX_TI_R03.pdf` and `ASM2464PDX_DataSheet_R0_3.pdf`. The index contains download links only. Its host failed to resolve during this review. If supplied, place the files under `third_party/host_transport/local/ASM2464PDX/` and confirm their revision with ASMedia. The filename alone cannot identify a supported PD controller.
-
-The [second Openchips model](https://github.com/openchips/ASM2464PDX_v2/blob/745524768c46d20bc4f43228f5a059169114834a/components/Asmedia/ASM2464PDX.stanza#L511-L534) exposes I²C and maps USB 2.0, CC and SBU to the bridge. Its [example design](https://github.com/openchips/ASM2464PDX_v2/blob/745524768c46d20bc4f43228f5a059169114834a/main.stanza) gives no external PD pairing or firmware. Do not parallel these nets with U2 and U5 on MAIN. Confirm ownership of D+/D− and CC1/CC2 separately for each power and data role.
-
-Keep the native port separate. A Thunderbolt 3 peripheral can work with newer Thunderbolt hosts at the negotiated speed. An ordinary USB-C port can still serve the separate STM32 path. Check host PCIe tunnelling, cable capability and driver compatibility individually. [Universal Audio's connection matrix](https://help.uaudio.com/hc/en-us/articles/360048570512-Apollo-and-Satellite-Data-Cable-Guide) also explains why the Mini DisplayPort-shaped Thunderbolt 2 connector is unsuitable for modern Windows hosts.
-
-| Drawing | Circuit to review | Limit for BETTY |
+| Circuit | C3 design decision | Check before release |
 | --- | --- | --- |
-| [Gatkex Creek, pages 4, 5 and 8](../third_party/VD-USB-THUNDERBOLT-REF/README.md) | A common clock generator feeds both the router and the PCIe slot. Page 4 confirms the C1 lane and clock ball positions on B0. Page 5 assigns reset to a configurable GPIO. Pages 9–11 show the USB 2.0 hub and separate PD controller. | Strong evidence for the C1 clock direction and lane wiring. The part revision, multiport power source and dock firmware require independent review. The FPGA still needs a qualified reset driver. |
-| Gargoyle Creek, pages 5, 6 and 14 | The router drives an onboard Ethernet endpoint. This tests the proposed board partition against an embedded peripheral. | The endpoint differs from an Artix-7. Timing, reset levels, USB control and the external cable remain BETTY design work. |
-| [Antmicro, pages 2–5](../third_party/thunderbolt-pcie-adapter/doc/thunderbolt-pcie-adapter.pdf) | Editable Type-C, TPS65983B, PCIe slot, Intel router, supplies and flash. | [Intel discontinued the JHL6340](https://www.intel.com/content/www/us/en/products/sku/94032/intel-jhl6340-thunderbolt-3-controller/specifications.html). The project omits configuration images. |
-| [ASM2464PDX startup study](../third_party/ASM2464PDX-KiCad/handoff/PDX-Reference.pdf) | The Openchips design supplies a 25 MHz crystal, reset, bias and serial flash example. See the [review notes](../third_party/ASM2464PDX-KiCad/README.md). | The bridge supplies the PCIe clock. Reusing the Intel clock drive could connect two outputs. The [ReThunder catalog](../third_party/ReThunder/device/asmedia/asm2464pdx/Docs/ASM2464PDX_Docs.json) lists a separate PDX reference and datasheet that were unavailable during review. |
+| Data | CYUSB3014-BZXI. PC_DP and PC_DM reach A9 and A10. Select one set of J5 SuperSpeed lanes according to cable orientation. TX leaves A5/A6 through series coupling capacitors and RX enters A4/A3. | Check both polarities through J2, W08 and J108, switch control before enumeration, insertion loss and protection. |
+| Digital interface | GPIF II uses DQ0–15 and five control or clock signals on the 1.8 V bank. The [mapping](../fpga/contracts/fx3.csv) gives each MAIN site and corresponding CORE site. | Hold ONLINE low through boot and loss of power. Verify 50.4 MHz timing and turnaround in both directions. |
+| Boot | U97 [W25Q16JWSSIQ](https://datasheet.lcsc.com/datasheet/pdf/9593f35ff75ce7745ecdb7e33893da47.pdf?productCode=C6349620) on D4, C1, C2 and D5 uses the same 1.8 V as VIO4. PMODE[2:0] is 0, floating, 1 on L4, H4, G4. Reserve USB boot fallback. | Verify cold boot, write protection and recovery with the selected 16 Mbit part. Do not drive H4 at reset. |
+| Reference | Y5 drives D7 at 19.2 MHz with FSLC[2:0] = 100. C6 and C7 are open. U100 drives C5. B3 needs 200 Ω and C8 needs 6.04 kΩ to ground, both 1%. | Validate oscillator phase noise, reset timing and local ground return. |
+| USB attach | MAIN intent, [sheet 19](BETTY-system-C3.pdf#page=19). E10 uses local 5 V. R630/R631 sense COMPUTER VBUS at U101. U102 switches local 5 V to E11 and discharges C830 on detach. | Check E11 under AC and USB power, including unplug, brownout, plug reversal, PD transitions, leakage and loss of the local rail. Keep raw VBUS and HOST_5V separate. |
+| Power | U99 supplies 1.2 V. FB1, FB2 and FB3 isolate A7, A2 and B5. FB4 filters the shared 1.8 V for B6 and Y5. | Check the startup step of up to 800 mA for about 10 µs on the USB PHY supply. Include regulator response, capacitor bias derating and filter impedance. |
 
-Choose one clock architecture before routing. If a supplier confirms current Goshen Ridge silicon, a supported configuration image and self-powered startup, re-evaluate the Intel option against the ASMedia design. The downloaded CCG5 and dock management images alone cannot establish any of those conditions. Power sizing remains a separate step.
+The bypass table names the destination ball for every local capacitor. Fit the group value once per marked row. Keep E10 supply decoupling and the E11 switch design under review. References are the CYUSB301X datasheet 001-52136 Rev. *W, figure 6 and tables 2 and 7, [Infineon AN70707](https://www.infineon.com/assets/row/public/documents/30/42/infineon-an70707---ez-usb-fx3-fx3s-sx3-hardware-design-guidelines-and-schematic-checklist-applicationnotes-en.pdf#page=6) and the [FX3 camera kit architecture](https://www.infineon.com/assets/row/public/documents/24/44/infineon-demo-fx3-lvds-cam01-ez-usb-fx3-bt-usermanual-en.pdf?fileId=8ac78c8c8b6555fe018c1531687808ca#page=6). Local copies are in `third_party/host_transport/local/FX3`. The camera kit illustrates a mux and FPGA arrangement. Its supply does not qualify BETTY for PD operation.
 
-### Can the existing Intel layout be retained?
+### COMPUTER presence
 
-The closest documented pairing is **Goshen Ridge B0 with Infineon CYPD5235-96BZXI**. The [current Intel JHL8440 ordering table](https://www.intel.com/content/www/us/en/products/sku/189982/intel-jhl8440-thunderbolt-4-controller/ordering.html) lists B1 as SRKFJ or SRKFK and retires B0. [Infineon lists the CCG5 part](https://www.infineon.com/part/CYPD5235-96BZXI). Check this B1 pairing first for a design that preserves the existing MAIN clock direction. Do not transfer the B0 footprint, firmware or reset assignment to B1 without confirmation.
+The [TPS3808G01](https://www.ti.com/lit/ds/symlink/tps3808.pdf) monitors the 90.9 kΩ and 10 kΩ divider. The nominal falling threshold is 0.405 × (1 + 90.9/10) = 4.086 V. Initial tolerance analysis places the falling edge above 3.99 V and the rising edge below 4.31 V. This includes 0.1% resistors, ±2% threshold, up to 3% hysteresis and ±25 nA sense current. Add temperature drift and cable loss before qualifying the lowest input voltage.
 
-| Function | Intel feasibility check |
-| --- | --- |
-| Native connector | Review CCG5 only for the Intel reference. Verify how its CC, sidebands and controller image behave with local AC. U5 still owns the separate STM32 port. |
-| USB with a computer | Preserve a direct U2 path on USB / PD and check management with an independent native session. |
-| USB with a peripheral | Use U2 in host mode on USB / PD. Enable accessory power only with qualified AC capacity. |
-| Thunderbolt audio | Use the single PCIe lane, separate reset, common clock and configuration memory. Select FPGA audio over PCIe only after negotiation, link and driver readiness. USB audio requires its own connection to the STM32. |
-| Power | Review the dock supply drawings against [BETTY's cold-start states](MAIN-POWER-REVIEW.md). Verify the feed from MAIN, local conversions and startup order. The supplied CCG5 and dock images cannot replace a production router image. |
+With local 5 V within ±5%, R632 through R634 keep the [TPS22919](https://www.ti.com/lit/ds/symlink/tps22919.pdf) ON input below 0.35 V on reset and above 1 V after release. See `test_computer_sense_corners`. This DC check excludes ramp behavior. Scope U101 pin 1, U102 pin 3 and U96 E11 together. Verify discharge with VIN collapsing separately from powered detach.
 
-The Intel and ASMedia paths are alternatives for a **single** production bridge. The Infineon reference provides no evidence that its CCG5 firmware can manage an ASM2464PDX.
+### FX3 power and reset
 
-## Published C1 drawings
+[Sheet 18](BETTY-system-C3.pdf#page=18) follows MAIN from U60 and U63 to U96. The current TraceForge input includes the following circuits. Keep them on hold until the regenerated schematic and measured power sequence agree.
 
-See [U5 capacitor limits on MAIN](MAIN-POWER-REVIEW.md#usb-controller-capacitance). Each CC leg has one 330 pF shunt on MAIN. Count the entire path through W08 when selecting front-board ESD parts. C689 is available before U91 turns on. The separate PP5V reservoir at U5 serves the proposed AC-only accessory output. Keep the input steering diode D14 and the output converter U86 unpopulated.
+1. PG_5V enables [U99](https://www.ti.com/lit/ds/symlink/tpsm82866a.pdf#page=14). R626 selects 1.20 V at 56.2 kΩ. C840 and C841 provide 20 µF nominal input capacitance. C842 and C843 provide 44 µF nominal output capacitance. Verify at least 10 µF and 22 µF effective respectively under bias. Keep VDD direct. Check the shared 5 V budget and actual converter loss.
+2. FB1 to FB4 are [BLM18PG121SN1D](https://pim.murata.com/asset/pim4/ferriteBeadInductortypefilter/ENFA2345_PDF_FERRITEBEADINDUCTORTYPEFILTER). Check the 1.2 V PHY step of up to 800 mA for about 10 µs at A2 and B5 as well as at VDD. AN70707 pages 8 to 10 give the test rationale. The 0.83 V internal reset threshold is outside normal regulation and must never serve as an operating target.
+3. [Y5 ASEMB-19.200MHZ-LY-T](https://abracon.com/Oscillators/ASEMB.pdf#page=7) uses filtered 1.8 V with 10 nF at pin 4. Pin 1 is high. R629 pulls E6 high while B4 and B2 stay grounded. AN70707 table 7 specifies external input mode. Verify D7 timing, phase noise and jitter at the receiver.
+4. [U100 TPS3808G18](https://www.ti.com/lit/ds/symlink/tps3808.pdf#page=7) uses 5 V and senses the filtered clock rail at a nominal threshold of 1.67 V. U99 power good gates MR. The open-drain reset pulls up through R628 to the clock rail. With CT open the specified delay is 12 to 28 ms. Y5 startup is 3 ms maximum under its specified conditions. Verify the FX3 minimum 1 ms reset pulse, all supply ramps, fault response and stable reference before release. U100 does not measure each filtered branch or guarantee oscillator lock.
 
-Open the [one-page front drawing](studio/USB/handoff/BETTY-USB.pdf) beside [MAIN page 49](studio/MAIN/handoff/BETTY-MAIN.pdf#page=49). The blue crosses facing each other in the front drawing identify **ten deliberate breaks**. USB U1 is excluded from assembly and the PCB. The rectangle in the [placement study](studio/USB/BETTY-USB.kicad_pcb) reserves body space only. **Do not order or route a native interface from this revision.**
+### COMPUTER orientation
 
-### Can a computer use Thunderbolt audio today?
+[TI HD3SS3212I figure 11](https://www.ti.com/lit/ds/symlink/hd3ss3212.pdf#page=15) defines the upstream connection. MAIN U98 uses the industrial RKS package with grounded exposed pad. The 3V3 rail supplies pin 6 and pulls both controls high through R624 and R625. U5 GPIO1 and GPIO2 must operate as open drains with internal pulls off. The [U85 patch requirements](u85-policy.json) follow [SLVUCR8B tables 3-28 and 5-6](https://www.ti.com/lit/ug/slvucr8b/slvucr8b.pdf#page=48). The patch is still outstanding.
 
-**No.** The FPGA includes a PCIe audio endpoint and the MAIN schematic brings its lane to J108. USB U1 would have to turn a negotiated Thunderbolt connection into that PCIe link. U1 has no lands, power circuit or configuration memory on this revision. MAIN U95 is unpopulated and W08.19 is held low. Neither a driver nor another FPGA build can establish the missing physical link.
-
-| Connection | What the schematic actually provides |
-| --- | --- |
-| Computer → STM32 | A separate USB 2.0 data pair. Using a Thunderbolt-capable computer leaves this path in USB mode. Audio and control still need working firmware and hardware tests. |
-| Computer → USB U1 | Four fast pairs and two sideband lines remain open at the front connector. The controller study uses an earlier silicon revision. |
-| USB U1 → FPGA | W08 carries a proposed PCIe lane, reference clock and reset. The routed FPGA design proves internal implementation. There is no operating link. |
-
-**Why the change** · The available Intel example is a two-port self-powered dock. BETTY reserves one computer-facing port for the self-powered bridge and a separate port for PD and USB 2.0. The [developer portal](https://www.thunderbolttechnology.net/developer-application) remains the contact for Thunderbolt product qualification.
-
-[TI lists no Alternate Mode support for the TPS25751](https://www.ti.com/product/TPS25751). That matters for Thunderbolt 3 compatibility. USB4 entry and router coordination also need separate evidence. [Intel’s JHL9440 ordering page](https://www.intel.com/content/www/us/en/products/sku/225918/intel-jhl9440-thunderbolt-4-accessory-controller/ordering.html) identifies available revisions without giving a replacement circuit for BETTY. Changing the part number alone leaves the port unresolved.
-
-## What reaches MAIN today
-
-| Function | Path in the schematics | Limitation |
-| --- | --- | --- |
-| USB 2.0 | J1 A7/B7 and A6/B6 → W08 pins 2 and 3 → MAIN U2 B9 and A9 | Keep the STM32 accessible. Confirm simultaneous control on each host. Never parallel router E19/E20 with U2. |
-| Configuration channels | J1 A5/B5 → W08 pins 5 and 6 → MAIN U5 | One port owner. No second controller on CC. U5 has no validated native entry sequence. |
-| Connector power | J1 VBUS and return → front J4 → W13 → MAIN J113 | W13 carries port voltage. The router lacks a regulated feed and sequencing. |
-| FPGA transmit | MAIN U1 D7/C7 → C759/C760 → W08 pins 10/11 → USB U1 H23/H22 | Check the complete channel at 5 GT/s. |
-| FPGA receive | USB U1 K23/K22 → C1/C2 → W08 pins 13/14 → MAIN U1 D9/C9 | Confirm the coupling values at the transmitter. |
-| Common clock | MAIN U95 → W08 pins 16/17 → USB U1 F22/F23. The second branch feeds MAIN U1 F6/E6. | U95 remains unpopulated pending clock and package review. |
-| Reset | W08 pin 19 → MAIN U93 → MAIN U1 A13 | Held low. No approved release driver. Keep the router's own reset separate. |
-
-On both J2 and J108, follow the outer wire from contacts 1, 4, 7, 9, 12, 15, 18 and 20–30 to SH and the downward GND symbol. Contact 8 carries CHASSIS separately. The drawing faces GND pins outward so they do not cross the signal pairs. Physical numbering stays 1 to 1. Keep W13 independent. See [all contacts](studio/harness.csv) and the [system power and mode criteria](../docs/architecture/HOST-TRANSPORT.md#usb-power-without-ac).
-
-## How to read the gap on the front sheet
-
-The table gives logical roles for design review. Every listed connector contact and router ball has its own no-connect marker in the [exported terminals](studio/USB/handoff/terminals.csv). A flipped plug changes sideband routing.
-
-| Port A role | USB J1 | USB U1 candidate | Circuit to resolve |
+| State | GPIO1 to SEL pin 9 | GPIO2 to OE_N pin 2 | Route |
 | --- | --- | --- | --- |
-| TX1 + / − | A2 / A3 | A11 / B11 | Outgoing pair conditioning and protection |
-| TX2 + / − | B2 / B3 | B9 / A9 | Outgoing pair conditioning and protection |
-| RX1 + / − | B11 / B10 | A13 / B13 | Incoming pair conditioning and protection |
-| RX2 + / − | A11 / A10 | B7 / A7 | Incoming pair conditioning and protection |
-| SBU1 / SBU2 | A8 / B8 | G1 / G2 | Managed sideband switch, protection and plug orientation |
+| Reset with U5 outputs released | High | High | Disabled |
+| Detached after patch | Low | High | Disabled |
+| CC1 attached | Low | Low | B0 to TX1, B1 to RX1 |
+| CC2 attached | High | Low | C0 to TX2, C1 to RX2 |
 
-[EIO303 U17D](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/TPS65988DK.pdf#page=1) and [Griffin Creek sheet 5](https://www.infineon.com/assets/row/public/documents/30/60/infineon-griffin-creek-schematics-pcbdesigndata-en.pdf#page=5) agree on the sixteen interface positions. Sheets 5, 8 and 10 show series components on the fast pairs and a switched sideband path. Sheets 6 and 7 show additional clock, configuration, management and supply circuitry. These omissions affect both wiring and available area. The [Intel discontinuance notice](https://cdrdv2-public.intel.com/804501/PCN118263-00.pdf) identifies B0 as retired and gives B1 replacements. Confirm the B1 ball table, land pattern and assembly rules before adding copper.
+J108 contacts 10/11 and 13/14 carry set 1. Contacts 16/17 and 19/20 carry set 2. The USB 2.0 pair bypasses U98 via contacts 22/23. Attach alone establishes neither a data session nor an operating power contract. With a charger only, keep DAW audio inactive.
 
-## Information to request from ASMedia
+The switch is passive. Check the loss of both complete paths through J5, the front board, W08, J108 and MAIN. Test default GPIO levels before patch loading, both power orders, attach timing and detach during traffic. A matching digital readback cannot qualify the physical link.
 
-The [unsent questions](ASM2464PDX-REQUEST.txt) cover self-powered mode, safe detach, bridge firmware, the PCIe endpoint and status reporting. Confirm package dimensions, land pattern, NVM, oscillator, reference clock, reset levels and all rail sequences for the orderable revision. Keep supplier-restricted data private.
+### USB terminations
 
-The answers determine which circuits fit on USB, which pins must cross to MAIN and whether the current cable can be retained. Keep candidate part data separate from the held C1 design until the package and firmware revision match.
+The MAIN input places [R622, 200 Ω](https://yageogroup.com/download/specsheet/RC0603FR-07200RL) on B3 and [R623, 6.04 kΩ](https://yageogroup.com/download/specsheet/RC0603FR-076K04L) on C8. Both return to ground. Fit [C832 and C833, 100 nF](https://yageogroup.com/download/specsheet/CC0402KRX7R7BB104) symmetrically at A5 and A6, in series to FX_TX_AC_P and FX_TX_AC_N. These are signal capacitors. Exclude them from the 31 supply bypass assignments. AN70707 page 21 covers placement and plane transitions. Verify switch timing and eye diagrams in both orientations.
 
-## Reference checks and acceptance
+### U97 boot flash and recovery
 
-1. **Port ownership.** The [Infineon example](https://www.infineon.com/assets/row/public/documents/24/48/infineon-ez-pd-tm-pmg1-s3-griffin-creek-dock-release-notes-referencedesign-en.pdf#page=3) documents the Intel study only. Require a matching self-powered PDX design. Keep U5 independent.
-2. **Local power and management.** Define how the port starts with the router off. Confirm a protected supply path, rail sequence, reference oscillator, NVM, management bus, interrupt and reset ownership. Budget the router, losses and mixer loads together. W08 currently carries neither a regulated supply nor a management bus. Recheck the 28.85 × 32 mm front board, cable pinout and routing space with the complete BOM.
-3. **Electrical approval.** Qualify the receptacle, AC coupling, damping, ESD, insertion loss and sideband switching in both orientations. Check the exact clock part, terminations and common-clock requirements on [MAIN page 51](studio/MAIN/handoff/BETTY-MAIN.pdf#page=51). Keep reset asserted through rail faults or clock loss.
-4. **End-to-end acceptance.** Verify AC start, PD-only start with the bridge off, unplug, role swaps, link loss and driver restart. Remove AC with a second computer attached. Require a fresh grant for USB audio and inhibit native audio throughout PD-only operation. No hardware results are claimed.
+The C3 source follows [Infineon AN76405, section 7](https://www.infineon.com/assets/row/public/documents/30/42/infineon-an76405--ez-usb-fx3fx3s-boot-options-applicationnotes-en.pdf) and AN70707 section 8.4. The Winbond revision G datasheet shows the SS pinout on page 5, instruction set on page 20 and outline on page 65. The selected part supports 03h reads with a three-byte address, 05h status, 06h write enable, 02h page programming and D8h 64 KiB block erase. Its instruction set matches the ROM requirements. Verify this specific part on hardware.
 
-The [pin contract](pin_contract.py) and [audit](audit.py) check the drawing against exported KiCad connectivity. A clean audit can verify the intended gaps and W08 continuity. It cannot establish signal integrity, available power or Thunderbolt compliance.
+| U96 | U97 | Bias |
+| --- | --- | --- |
+| C1 chip select | 1 | R617 4.7 kΩ to 1V8 |
+| C2 MISO | 2 | R620 2 kΩ to ground |
+| D5 MOSI | 5 | Direct |
+| D4 clock | 6 | R621 100 kΩ to ground |
+| Local | 3 and 7 | R618 and R619 each 4.7 kΩ to 1V8 |
+| Supply | 8 and 4 | 1V8 and ground, C831 100 nF |
+
+The ROM starts with one executable at address zero. The 2 MiB flash capacity does not give the ROM a second boot slot. The supervisor separately stages up to 512 KiB. Test USB recovery from an invalid image and loss of power during reprogramming. A valid image that stalls after handoff also needs a proven recovery route. Keep field programming disabled pending both tests.
+
+### COMPUTER reset and detach
+
+Keep FX_ONLINE low while FX3 is reset, unpowered or disconnected. The proposed MAIN R600 is a 10 kΩ RC0603FR-0710KL from U96.K8 to GND on the same net as J302.C42. Its nominal load at 1.8 V is 180 µA. Confirm leakage and reset drive in both power orders. Verify deassertion before PCLK stops and while the FPGA remains powered. The [FPGA constraint](../fpga/constraints/vivado/fx3.xdc) requests a weak pull-down after configuration. [AMD UG912](https://docs.amd.com/r/en-US/ug912-vivado-properties/PULLTYPE) explains why the pull needs a separate physical check. The current MAIN export lacks U96 and R600.
+
+## HOST on the right
+
+[Sheet 20](BETTY-system-C3.pdf#page=20) follows the C3 MAIN source. U86 is on assembly hold. The separate [U104 policy](u104-policy.json) describes the required vendor image. Neither an image nor approval to power the port is supplied.
+
+1. On startup leave U82 P17 as an input. R295 pulls HOST_REQ low and R645 pulls HOST_EN low. Only a fresh AC budget grant may request power. Share the port write with the phantom and output state machine. Keep P14 as an input.
+2. U86 draws from AC_24V upstream of D13. The 41.2 kΩ / 10 kΩ divider targets 5.12 V. Check U103 PP5V within 4.9–5.5 V during transitions and check the voltage at J1 under load. Include the U105 logic supply, VCONN, connector losses and regulator losses in the AC reservation.
+3. U86 PG enables [U105](https://www.ti.com/lit/ds/symlink/tlv755p.pdf). HOST_3V3 powers U103 and side B of [U106](https://www.ti.com/lit/ds/symlink/tca9517a.pdf). Measure idle and low levels with either supply off. Verify no interrupted transaction holds the main bus low.
+4. U103 starts with ADCIN1 tied to its own LDO33 and ADCIN2 grounded. [TI tables 8-5 and 8-6](https://www.ti.com/lit/ds/symlink/tps25751.pdf#page=43) select SafeMode at 0x20. Its private bus reads U104 at 0x50. Confirm source-only operation and the correct image before starting USB host service. Check the isolated PPHV bank with TI. A device driving J1 must never power BETTY.
+5. Flush storage, stop transfers and release the source before clearing P17. Verify CC removal, VBUS discharge and reverse blocking with abrupt AC loss and with COMPUTER still powering the mixer. Test stale grants, stalled STM32, wrong EEPROM and unplug during storage writes before release.
+
+### HOST restart interlock
+
+[Sheet 21](BETTY-system-C3.pdf#page=21) shows the asynchronous veto. U107 monitors the existing 68 kΩ / 10 kΩ divider before D13. The nominal falling threshold is 2.79 × 7.8 = 21.762 V. Check loading from U82 and U107, threshold spread, AC-derived supply tolerance, hysteresis and power sequencing. The [TPS3808G30](https://www.ti.com/lit/ds/symlink/tps3808.pdf) also takes the active-low CORE watchdog reset at MR. Confirm pulse width and delayed release with CT open.
+
+The [U108 flip-flop](https://www.ti.com/lit/ds/symlink/sn74hcs74.pdf#page=3) captures a high level only on a rising request edge after clear releases. [U109](https://www.ti.com/lit/ds/symlink/sn74lvc1g08.pdf#page=3) requires both Q and P17. After a watchdog or DC fault, holding P17 high must keep EN low. Clear the latch in U82 before configuring its direction, repeat all budget checks, wait for reset release and issue a new edge. Test stuck-high requests and a request concurrent with clear release. Verify U86 stays disabled while logic rails collapse.
+
+**CORE dependency.** [TPS3823 section 7.3.4](https://www.ti.com/lit/ds/symlink/tps3823.pdf#page=15) warns that a floating WDI can suppress timeout and recommends 1 kΩ to ground for that case. CORE currently has 10 kΩ at R237. Review the MCU drive and reset state before qualifying watchdog coverage. The grant is a design target and remains unpowered.
+
+J1 carries HOST_DP and HOST_DM to STM32. HOST_CC1 and HOST_CC2 need independent source detection and control. W15 is a proposed dedicated pair from MAIN J115 to J6. Pin 1 carries HOST_5V and pin 2 is return. Limit service to 5 V and at most 3 A when AC and the remaining budget permit. Do not accept power here or bridge this rail to J5. A 5 V Type-C current advertisement alone does not establish a negotiated PD contract.
+
+## Integration gates
+
+* J2 contact n mates to MAIN J108 contact 31 minus n. Shield SH returns to GND. Contact 23 carries CHASSIS separately. W08 carries no VBUS. The CSV is the target for MAIN. The existing system harness still describes the earlier MAIN wiring.
+* Check the full 5 Gbit/s channel, return continuity, polarity and both plug orientations. Select low-capacitance protection for the SuperSpeed pairs and protect CC. Verify J5 VBUS clamp margin, capacitance and hot plug.
+* Select and verify the sink controller configuration, dead-battery startup, reverse blocking and input limit. Verify the independent HOST source switch, discharge, overcurrent and AC-loss behavior.
+* W15 proposes a [436500315 three-position vertical header](https://www.molex.com/en-us/products/part-detail/436500315) on MAIN, a [436450300 housing](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/436/43645/436450300_sd.pdf) and two [430300007 contacts](https://www.molex.com/en-us/products/part-detail/430300007). Leave position 3 empty and J115.3 unconnected. J6 remains a two-wire termination. Verify current derating, assembly access, cable strain and that neither plug can engage the wrong header even partially. Keep both power paths on hold pending these checks.
+* Reconcile MAIN and CORE before connecting the front board. Verify every W08, W13 and W15 terminal again after the change. The existing PCBs are placement studies.

@@ -1,101 +1,341 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>D:\Freelancer\PersonalProject\Digital-Audio-Mixer\fpga\build\c2\dual\USB-try7\BETTY-USB.kicad_sch</source>
-    <date>2026-12-22T04:03:42</date>
+    <source>D:\Freelancer\PersonalProject\Digital-Audio-Mixer\fpga\build\usb_design\tmpv2purs8j\review\project\BETTY-USB.kicad_sch</source>
+    <date>2026-12-22T09:35:56</date>
     <tool>Eeschema 10.0.8</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
-        <title>Dual USB-C</title>
-        <company />
-        <rev>C2</rev>
-        <date />
+        <title>COMPUTER and HOST / separate USB-C power paths</title>
+        <company/>
+        <rev>C3</rev>
+        <date/>
         <source>BETTY-USB.kicad_sch</source>
-        <comment number="1" value="independent computer and mixer ports" />
-        <comment number="2" value="" />
-        <comment number="3" value="" />
-        <comment number="4" value="" />
-        <comment number="5" value="" />
-        <comment number="6" value="" />
-        <comment number="7" value="" />
-        <comment number="8" value="" />
-        <comment number="9" value="" />
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
       </title_block>
     </sheet>
   </design>
   <components>
-    <comp ref="C1">
-      <value>100n</value>
+    <comp ref="C11">
+      <value>10n</value>
       <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
-      <datasheet>https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104</datasheet>
+      <datasheet>https://yageogroup.com/download/specsheet/CC0603KRX7R9BB103</datasheet>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">CC0603KRX7R9BB104</field>
-        <field name="Package">0603</field>
+        <field name="Voltage">50V</field>
         <field name="Tolerance">10%</field>
         <field name="Dielectric">X7R</field>
-        <field name="Voltage">50V</field>
+        <field name="Package">0603</field>
+        <field name="ESR"/>
+        <field name="Ripple Current"/>
+        <field name="DC Bias / Effective Capacitance"/>
+        <field name="Temperature Range"/>
+        <field name="Manufacturer">Yageo</field>
+        <field name="MPN">CC0603KRX7R9BB103</field>
+        <field name="LCSC Part #"/>
+        <field name="Supplier Part #"/>
+        <field name="Notes"/>
         <field name="Assembly">HOLD / do not fit</field>
+        <field name="Placement pin">J5.A4</field>
         <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
-        <field name="Datasheet">https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104</field>
-        <field name="Description" />
+        <field name="Datasheet">https://yageogroup.com/download/specsheet/CC0603KRX7R9BB103</field>
+        <field name="Description"/>
       </fields>
-      <libsource lib="SCStudio_Passive" part="TF_C" description="" />
-      <property name="Manufacturer" value="Yageo" />
-      <property name="MPN" value="CC0603KRX7R9BB104" />
-      <property name="Package" value="0603" />
-      <property name="Tolerance" value="10%" />
-      <property name="Dielectric" value="X7R" />
-      <property name="Voltage" value="50V" />
-      <property name="Assembly" value="HOLD / do not fit" />
-      <property name="Sheetname" value="BETTY-USB" />
-      <property name="Sheetfile" value="BETTY-USB.kicad_sch" />
-      <property name="dnp" />
-      <sheetpath names="/" tstamps="/" />
-      <tstamps>b74ecebd-887a-513e-a71b-06af30f2fa93</tstamps>
+      <libsource lib="DroneLink_Discrete" part="C" description=""/>
+      <property name="Voltage" value="50V"/>
+      <property name="Tolerance" value="10%"/>
+      <property name="Dielectric" value="X7R"/>
+      <property name="Package" value="0603"/>
+      <property name="ESR" value=""/>
+      <property name="Ripple Current" value=""/>
+      <property name="DC Bias / Effective Capacitance" value=""/>
+      <property name="Temperature Range" value=""/>
+      <property name="Manufacturer" value="Yageo"/>
+      <property name="MPN" value="CC0603KRX7R9BB103"/>
+      <property name="LCSC Part #" value=""/>
+      <property name="Supplier Part #" value=""/>
+      <property name="Notes" value=""/>
+      <property name="Assembly" value="HOLD / do not fit"/>
+      <property name="Placement pin" value="J5.A4"/>
+      <property name="Sheetname" value="BETTY-USB"/>
+      <property name="Sheetfile" value="BETTY-USB.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5db163f9-5793-5cbb-9a72-ec7e1d831949</tstamps>
       <units>
         <unit name="A">
           <pins>
-            <pin num="1" />
-            <pin num="2" />
+            <pin num="1"/>
+            <pin num="2"/>
           </pins>
         </unit>
       </units>
     </comp>
-    <comp ref="C2">
-      <value>100n</value>
+    <comp ref="C12">
+      <value>10n</value>
       <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
-      <datasheet>https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104</datasheet>
+      <datasheet>https://yageogroup.com/download/specsheet/CC0603KRX7R9BB103</datasheet>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">CC0603KRX7R9BB104</field>
-        <field name="Package">0603</field>
+        <field name="Voltage">50V</field>
         <field name="Tolerance">10%</field>
         <field name="Dielectric">X7R</field>
-        <field name="Voltage">50V</field>
+        <field name="Package">0603</field>
+        <field name="ESR"/>
+        <field name="Ripple Current"/>
+        <field name="DC Bias / Effective Capacitance"/>
+        <field name="Temperature Range"/>
+        <field name="Manufacturer">Yageo</field>
+        <field name="MPN">CC0603KRX7R9BB103</field>
+        <field name="LCSC Part #"/>
+        <field name="Supplier Part #"/>
+        <field name="Notes"/>
         <field name="Assembly">HOLD / do not fit</field>
+        <field name="Placement pin">J5.A9</field>
         <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
-        <field name="Datasheet">https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104</field>
-        <field name="Description" />
+        <field name="Datasheet">https://yageogroup.com/download/specsheet/CC0603KRX7R9BB103</field>
+        <field name="Description"/>
       </fields>
-      <libsource lib="SCStudio_Passive" part="TF_C" description="" />
-      <property name="Manufacturer" value="Yageo" />
-      <property name="MPN" value="CC0603KRX7R9BB104" />
-      <property name="Package" value="0603" />
-      <property name="Tolerance" value="10%" />
-      <property name="Dielectric" value="X7R" />
-      <property name="Voltage" value="50V" />
-      <property name="Assembly" value="HOLD / do not fit" />
-      <property name="Sheetname" value="BETTY-USB" />
-      <property name="Sheetfile" value="BETTY-USB.kicad_sch" />
-      <property name="dnp" />
-      <sheetpath names="/" tstamps="/" />
-      <tstamps>3d0f7871-f78e-5152-a04a-0502b893e765</tstamps>
+      <libsource lib="DroneLink_Discrete" part="C" description=""/>
+      <property name="Voltage" value="50V"/>
+      <property name="Tolerance" value="10%"/>
+      <property name="Dielectric" value="X7R"/>
+      <property name="Package" value="0603"/>
+      <property name="ESR" value=""/>
+      <property name="Ripple Current" value=""/>
+      <property name="DC Bias / Effective Capacitance" value=""/>
+      <property name="Temperature Range" value=""/>
+      <property name="Manufacturer" value="Yageo"/>
+      <property name="MPN" value="CC0603KRX7R9BB103"/>
+      <property name="LCSC Part #" value=""/>
+      <property name="Supplier Part #" value=""/>
+      <property name="Notes" value=""/>
+      <property name="Assembly" value="HOLD / do not fit"/>
+      <property name="Placement pin" value="J5.A9"/>
+      <property name="Sheetname" value="BETTY-USB"/>
+      <property name="Sheetfile" value="BETTY-USB.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>cfcbec01-9a49-5eb1-acb9-c1690ab691cb</tstamps>
       <units>
         <unit name="A">
           <pins>
-            <pin num="1" />
-            <pin num="2" />
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C13">
+      <value>10n</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <datasheet>https://yageogroup.com/download/specsheet/CC0603KRX7R9BB103</datasheet>
+      <fields>
+        <field name="Voltage">50V</field>
+        <field name="Tolerance">10%</field>
+        <field name="Dielectric">X7R</field>
+        <field name="Package">0603</field>
+        <field name="ESR"/>
+        <field name="Ripple Current"/>
+        <field name="DC Bias / Effective Capacitance"/>
+        <field name="Temperature Range"/>
+        <field name="Manufacturer">Yageo</field>
+        <field name="MPN">CC0603KRX7R9BB103</field>
+        <field name="LCSC Part #"/>
+        <field name="Supplier Part #"/>
+        <field name="Notes"/>
+        <field name="Assembly">HOLD / do not fit</field>
+        <field name="Placement pin">J5.B4</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet">https://yageogroup.com/download/specsheet/CC0603KRX7R9BB103</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="DroneLink_Discrete" part="C" description=""/>
+      <property name="Voltage" value="50V"/>
+      <property name="Tolerance" value="10%"/>
+      <property name="Dielectric" value="X7R"/>
+      <property name="Package" value="0603"/>
+      <property name="ESR" value=""/>
+      <property name="Ripple Current" value=""/>
+      <property name="DC Bias / Effective Capacitance" value=""/>
+      <property name="Temperature Range" value=""/>
+      <property name="Manufacturer" value="Yageo"/>
+      <property name="MPN" value="CC0603KRX7R9BB103"/>
+      <property name="LCSC Part #" value=""/>
+      <property name="Supplier Part #" value=""/>
+      <property name="Notes" value=""/>
+      <property name="Assembly" value="HOLD / do not fit"/>
+      <property name="Placement pin" value="J5.B4"/>
+      <property name="Sheetname" value="BETTY-USB"/>
+      <property name="Sheetfile" value="BETTY-USB.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>95be531e-e8ab-5399-9f9c-6b38002abe26</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C14">
+      <value>10n</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <datasheet>https://yageogroup.com/download/specsheet/CC0603KRX7R9BB103</datasheet>
+      <fields>
+        <field name="Voltage">50V</field>
+        <field name="Tolerance">10%</field>
+        <field name="Dielectric">X7R</field>
+        <field name="Package">0603</field>
+        <field name="ESR"/>
+        <field name="Ripple Current"/>
+        <field name="DC Bias / Effective Capacitance"/>
+        <field name="Temperature Range"/>
+        <field name="Manufacturer">Yageo</field>
+        <field name="MPN">CC0603KRX7R9BB103</field>
+        <field name="LCSC Part #"/>
+        <field name="Supplier Part #"/>
+        <field name="Notes"/>
+        <field name="Assembly">HOLD / do not fit</field>
+        <field name="Placement pin">J5.B9</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet">https://yageogroup.com/download/specsheet/CC0603KRX7R9BB103</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="DroneLink_Discrete" part="C" description=""/>
+      <property name="Voltage" value="50V"/>
+      <property name="Tolerance" value="10%"/>
+      <property name="Dielectric" value="X7R"/>
+      <property name="Package" value="0603"/>
+      <property name="ESR" value=""/>
+      <property name="Ripple Current" value=""/>
+      <property name="DC Bias / Effective Capacitance" value=""/>
+      <property name="Temperature Range" value=""/>
+      <property name="Manufacturer" value="Yageo"/>
+      <property name="MPN" value="CC0603KRX7R9BB103"/>
+      <property name="LCSC Part #" value=""/>
+      <property name="Supplier Part #" value=""/>
+      <property name="Notes" value=""/>
+      <property name="Assembly" value="HOLD / do not fit"/>
+      <property name="Placement pin" value="J5.B9"/>
+      <property name="Sheetname" value="BETTY-USB"/>
+      <property name="Sheetfile" value="BETTY-USB.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>cb767ad8-84c1-5dae-9030-9a9de4b77c80</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D1">
+      <value>TVS2200DRVR</value>
+      <footprint>Package_DFN_QFN:DFN-6-1EP_2x2mm_P0.65mm_EP1x1.6mm</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/tvs2200.pdf</datasheet>
+      <description>J5 VBUS / surge clamp study</description>
+      <fields>
+        <field name="Manufacturer">Texas Instruments</field>
+        <field name="MPN">TVS2200DRVR</field>
+        <field name="Assembly">HOLD / do not fit</field>
+        <field name="Footprint">Package_DFN_QFN:DFN-6-1EP_2x2mm_P0.65mm_EP1x1.6mm</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tvs2200.pdf</field>
+        <field name="Description">J5 VBUS / surge clamp study</field>
+      </fields>
+      <libsource lib="PSU_Compiler" part="TVS2200DRVR_D1" description=""/>
+      <property name="Manufacturer" value="Texas Instruments"/>
+      <property name="MPN" value="TVS2200DRVR"/>
+      <property name="Assembly" value="HOLD / do not fit"/>
+      <property name="Sheetname" value="BETTY-USB"/>
+      <property name="Sheetfile" value="BETTY-USB.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c18cfc06-b56c-5a78-a74d-a549121b52d1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="7"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D2">
+      <value>TPD2E2U06DCKR</value>
+      <footprint>Package_TO_SOT_SMD:SOT-323_SC-70</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/tpd2e2u06.pdf</datasheet>
+      <description>J1 HOST / USB 2 ESD</description>
+      <fields>
+        <field name="Manufacturer">Texas Instruments</field>
+        <field name="MPN">TPD2E2U06DCKR</field>
+        <field name="Assembly">HOLD / do not fit</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-323_SC-70</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tpd2e2u06.pdf</field>
+        <field name="Description">J1 HOST / USB 2 ESD</field>
+      </fields>
+      <libsource lib="Studio" part="Device_D2" description=""/>
+      <property name="Manufacturer" value="Texas Instruments"/>
+      <property name="MPN" value="TPD2E2U06DCKR"/>
+      <property name="Assembly" value="HOLD / do not fit"/>
+      <property name="Sheetname" value="BETTY-USB"/>
+      <property name="Sheetfile" value="BETTY-USB.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1093124f-9045-5a0f-9d43-cde54ca1e4e0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D3">
+      <value>TPD2E2U06DCKR</value>
+      <footprint>Package_TO_SOT_SMD:SOT-323_SC-70</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/tpd2e2u06.pdf</datasheet>
+      <description>J5 COMPUTER / USB 2 ESD</description>
+      <fields>
+        <field name="Manufacturer">Texas Instruments</field>
+        <field name="MPN">TPD2E2U06DCKR</field>
+        <field name="Assembly">HOLD / do not fit</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-323_SC-70</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tpd2e2u06.pdf</field>
+        <field name="Description">J5 COMPUTER / USB 2 ESD</field>
+      </fields>
+      <libsource lib="Studio" part="Device_D3" description=""/>
+      <property name="Manufacturer" value="Texas Instruments"/>
+      <property name="MPN" value="TPD2E2U06DCKR"/>
+      <property name="Assembly" value="HOLD / do not fit"/>
+      <property name="Sheetname" value="BETTY-USB"/>
+      <property name="Sheetfile" value="BETTY-USB.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>28f9c183-eaba-5421-92b4-ed92a02b62a0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
           </pins>
         </unit>
       </units>
@@ -104,51 +344,51 @@
       <value>12401610E4#2A</value>
       <footprint>Connector_USB:USB_C_Receptacle_Amphenol_12401610E4-2A</footprint>
       <datasheet>https://www.amphenol-cs.com/product/12401610e42a.html</datasheet>
-      <description>USB Full-Featured Type-C Receptacle connector</description>
+      <description>HOST / STM32 and 5 V output</description>
       <fields>
         <field name="Manufacturer">Amphenol</field>
         <field name="MPN">12401610E4#2A</field>
         <field name="Footprint">Connector_USB:USB_C_Receptacle_Amphenol_12401610E4-2A</field>
         <field name="Datasheet">https://www.amphenol-cs.com/product/12401610e42a.html</field>
-        <field name="Description">USB Full-Featured Type-C Receptacle connector</field>
+        <field name="Description">HOST / STM32 and 5 V output</field>
       </fields>
-      <libsource lib="Studio_Connector" part="USB_C_Receptacle_J1" description="USB Full-Featured Type-C Receptacle connector" />
-      <property name="Manufacturer" value="Amphenol" />
-      <property name="MPN" value="12401610E4#2A" />
-      <property name="Sheetname" value="BETTY-USB" />
-      <property name="Sheetfile" value="BETTY-USB.kicad_sch" />
-      <property name="ki_keywords" value="usb universal serial bus type-C full-featured" />
-      <property name="ki_fp_filters" value="USB*C*Receptacle*" />
-      <sheetpath names="/" tstamps="/" />
-      <tstamps>a2d33ebd-d1b1-53cd-924a-e7af22e9e217</tstamps>
+      <libsource lib="Studio_Connector" part="USB_C_Receptacle_283f9f9a2324" description="USB Full-Featured Type-C Receptacle connector"/>
+      <property name="Manufacturer" value="Amphenol"/>
+      <property name="MPN" value="12401610E4#2A"/>
+      <property name="Sheetname" value="BETTY-USB"/>
+      <property name="Sheetfile" value="BETTY-USB.kicad_sch"/>
+      <property name="ki_keywords" value="usb universal serial bus type-C full-featured"/>
+      <property name="ki_fp_filters" value="USB*C*Receptacle*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bdcb5d45-6ffb-5b33-880a-d60c4bb47a4d</tstamps>
       <units>
         <unit name="A">
           <pins>
-            <pin num="SH" />
-            <pin num="A1" />
-            <pin num="A12" />
-            <pin num="B1" />
-            <pin num="B12" />
-            <pin num="A4" />
-            <pin num="A9" />
-            <pin num="B4" />
-            <pin num="B9" />
-            <pin num="A7" />
-            <pin num="B7" />
-            <pin num="A6" />
-            <pin num="B6" />
-            <pin num="A5" />
-            <pin num="B5" />
-            <pin num="B10" />
-            <pin num="B11" />
-            <pin num="A3" />
-            <pin num="A2" />
-            <pin num="A10" />
-            <pin num="A11" />
-            <pin num="B3" />
-            <pin num="B2" />
-            <pin num="A8" />
-            <pin num="B8" />
+            <pin num="SH"/>
+            <pin num="A1"/>
+            <pin num="A12"/>
+            <pin num="B1"/>
+            <pin num="B12"/>
+            <pin num="A4"/>
+            <pin num="A9"/>
+            <pin num="B4"/>
+            <pin num="B9"/>
+            <pin num="A5"/>
+            <pin num="B5"/>
+            <pin num="A7"/>
+            <pin num="B7"/>
+            <pin num="A6"/>
+            <pin num="B6"/>
+            <pin num="B10"/>
+            <pin num="B11"/>
+            <pin num="A3"/>
+            <pin num="A2"/>
+            <pin num="A10"/>
+            <pin num="A11"/>
+            <pin num="B3"/>
+            <pin num="B2"/>
+            <pin num="A8"/>
+            <pin num="B8"/>
           </pins>
         </unit>
       </units>
@@ -157,59 +397,59 @@
       <value>FH41-30S-0.5SH(05)</value>
       <footprint>BETTY:FH41-30S</footprint>
       <datasheet>https://www.hirose.com/en/product/p/CL0580-2218-5-05</datasheet>
-      <description>Generic shielded connector, single row, 01x30, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <description>W08 / MAIN J108</description>
       <fields>
         <field name="Manufacturer">Hirose</field>
         <field name="MPN">FH41-30S-0.5SH(05)</field>
         <field name="Cable">W08 same contact face. J2.30 to J108.1. Check shield and loss.</field>
         <field name="Footprint">BETTY:FH41-30S</field>
         <field name="Datasheet">https://www.hirose.com/en/product/p/CL0580-2218-5-05</field>
-        <field name="Description">Generic shielded connector, single row, 01x30, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+        <field name="Description">W08 / MAIN J108</field>
       </fields>
-      <libsource lib="Studio_Connector" part="Conn_01x30_Shielded_W08" description="Generic shielded connector, single row, 01x30, script generated (kicad-library-utils/schlib/autogen/connector/)" />
-      <property name="Manufacturer" value="Hirose" />
-      <property name="MPN" value="FH41-30S-0.5SH(05)" />
-      <property name="Cable" value="W08 same contact face. J2.30 to J108.1. Check shield and loss." />
-      <property name="Sheetname" value="BETTY-USB" />
-      <property name="Sheetfile" value="BETTY-USB.kicad_sch" />
-      <property name="ki_keywords" value="connector" />
-      <property name="ki_fp_filters" value="Connector*:*_1x??-1SH*" />
-      <sheetpath names="/" tstamps="/" />
-      <tstamps>234d2bbb-0503-5d8f-aa73-102dc6320db0</tstamps>
+      <libsource lib="Studio_Connector" part="Conn_01x30_Shielded_827838f03413" description="Generic shielded connector, single row, 01x30, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Manufacturer" value="Hirose"/>
+      <property name="MPN" value="FH41-30S-0.5SH(05)"/>
+      <property name="Cable" value="W08 same contact face. J2.30 to J108.1. Check shield and loss."/>
+      <property name="Sheetname" value="BETTY-USB"/>
+      <property name="Sheetfile" value="BETTY-USB.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??-1SH*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>97fb538a-743f-5a82-8386-280d6b9dd026</tstamps>
       <units>
         <unit name="A">
           <pins>
-            <pin num="29" />
-            <pin num="28" />
-            <pin num="26" />
-            <pin num="25" />
-            <pin num="23" />
-            <pin num="21" />
-            <pin num="20" />
-            <pin num="18" />
-            <pin num="17" />
-            <pin num="15" />
-            <pin num="14" />
-            <pin num="12" />
-            <pin num="SH" />
-            <pin num="30" />
-            <pin num="27" />
-            <pin num="24" />
-            <pin num="22" />
-            <pin num="19" />
-            <pin num="16" />
-            <pin num="13" />
-            <pin num="11" />
-            <pin num="10" />
-            <pin num="9" />
-            <pin num="8" />
-            <pin num="7" />
-            <pin num="6" />
-            <pin num="5" />
-            <pin num="4" />
-            <pin num="3" />
-            <pin num="2" />
-            <pin num="1" />
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="12"/>
+            <pin num="13"/>
+            <pin num="14"/>
+            <pin num="15"/>
+            <pin num="16"/>
+            <pin num="17"/>
+            <pin num="18"/>
+            <pin num="19"/>
+            <pin num="20"/>
+            <pin num="21"/>
+            <pin num="22"/>
+            <pin num="23"/>
+            <pin num="24"/>
+            <pin num="25"/>
+            <pin num="26"/>
+            <pin num="27"/>
+            <pin num="28"/>
+            <pin num="29"/>
+            <pin num="30"/>
+            <pin num="SH"/>
           </pins>
         </unit>
       </units>
@@ -218,7 +458,7 @@
       <value>BTY-W13-20AWG</value>
       <footprint>Connector_Wire:SolderWire-0.5sqmm_1x02_P4.6mm_D0.9mm_OD2.1mm</footprint>
       <datasheet>https://www.molex.com/en-us/products/part-detail/430300007</datasheet>
-      <description>Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <description>W13 / PD input to MAIN J113</description>
       <fields>
         <field name="Manufacturer">BETTY</field>
         <field name="MPN">BTY-W13-20AWG</field>
@@ -227,25 +467,23 @@
         <field name="Contact">430300007</field>
         <field name="Footprint">Connector_Wire:SolderWire-0.5sqmm_1x02_P4.6mm_D0.9mm_OD2.1mm</field>
         <field name="Datasheet">https://www.molex.com/en-us/products/part-detail/430300007</field>
-        <field name="Description">Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+        <field name="Description">W13 / PD input to MAIN J113</field>
       </fields>
-      <libsource lib="Studio_Connector" part="Conn_01x02_J4" description="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)" />
-      <property name="Manufacturer" value="BETTY" />
-      <property name="MPN" value="BTY-W13-20AWG" />
-      <property name="Termination" value="Captive 20 AWG pair" />
-      <property name="Mate" value="436450200" />
-      <property name="Contact" value="430300007" />
-      <property name="Sheetname" value="BETTY-USB" />
-      <property name="Sheetfile" value="BETTY-USB.kicad_sch" />
-      <property name="ki_keywords" value="connector" />
-      <property name="ki_fp_filters" value="Connector*:*_1x??_*" />
-      <sheetpath names="/" tstamps="/" />
-      <tstamps>5aa3abf1-094c-54b3-a120-0241682857e5</tstamps>
+      <libsource lib="Studio_Connector" part="Conn_01x02_2338afb41f1d7733" description=""/>
+      <property name="Manufacturer" value="BETTY"/>
+      <property name="MPN" value="BTY-W13-20AWG"/>
+      <property name="Termination" value="Captive 20 AWG pair"/>
+      <property name="Mate" value="436450200"/>
+      <property name="Contact" value="430300007"/>
+      <property name="Sheetname" value="BETTY-USB"/>
+      <property name="Sheetfile" value="BETTY-USB.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>71455332-bcac-5cb9-8f17-4a97d7758cd5</tstamps>
       <units>
         <unit name="A">
           <pins>
-            <pin num="1" />
-            <pin num="2" />
+            <pin num="1"/>
+            <pin num="2"/>
           </pins>
         </unit>
       </units>
@@ -254,193 +492,225 @@
       <value>105450-0101</value>
       <footprint>Connector_USB:USB_C_Receptacle_Molex_105450-0101</footprint>
       <datasheet>https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/105/105450/1054500101_sd.pdf</datasheet>
-      <description>USB4 40 Gbps receptacle, top mount, axis 1.58 mm</description>
+      <description>COMPUTER / FX3 and PD input</description>
       <fields>
         <field name="Manufacturer">Molex</field>
         <field name="MPN">105450-0101</field>
         <field name="Assembly">HOLD / do not fit</field>
         <field name="Footprint">Connector_USB:USB_C_Receptacle_Molex_105450-0101</field>
         <field name="Datasheet">https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/105/105450/1054500101_sd.pdf</field>
-        <field name="Description">USB4 40 Gbps receptacle, top mount, axis 1.58 mm</field>
+        <field name="Description">COMPUTER / FX3 and PD input</field>
       </fields>
-      <libsource lib="Studio_Connector" part="USB_C_Receptacle_J5" description="USB Full-Featured Type-C Receptacle connector" />
-      <property name="Manufacturer" value="Molex" />
-      <property name="MPN" value="105450-0101" />
-      <property name="Assembly" value="HOLD / do not fit" />
-      <property name="Sheetname" value="BETTY-USB" />
-      <property name="Sheetfile" value="BETTY-USB.kicad_sch" />
-      <property name="dnp" />
-      <property name="ki_keywords" value="usb universal serial bus type-C full-featured" />
-      <property name="ki_fp_filters" value="USB*C*Receptacle*" />
-      <sheetpath names="/" tstamps="/" />
-      <tstamps>5c41a73f-e122-5ae9-9bd9-a60dc6e6b197</tstamps>
+      <libsource lib="Studio_Connector" part="USB_C_Receptacle_992005512cbc" description="USB Full-Featured Type-C Receptacle connector"/>
+      <property name="Manufacturer" value="Molex"/>
+      <property name="MPN" value="105450-0101"/>
+      <property name="Assembly" value="HOLD / do not fit"/>
+      <property name="Sheetname" value="BETTY-USB"/>
+      <property name="Sheetfile" value="BETTY-USB.kicad_sch"/>
+      <property name="dnp"/>
+      <property name="ki_keywords" value="usb universal serial bus type-C full-featured"/>
+      <property name="ki_fp_filters" value="USB*C*Receptacle*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>05458ef5-f33f-5582-840c-a2a21dd355f6</tstamps>
       <units>
         <unit name="A">
           <pins>
-            <pin num="SH" />
-            <pin num="A1" />
-            <pin num="A12" />
-            <pin num="B1" />
-            <pin num="B12" />
-            <pin num="A4" />
-            <pin num="A9" />
-            <pin num="B4" />
-            <pin num="B9" />
-            <pin num="A5" />
-            <pin num="B5" />
-            <pin num="A7" />
-            <pin num="B7" />
-            <pin num="A6" />
-            <pin num="B6" />
-            <pin num="B10" />
-            <pin num="B11" />
-            <pin num="A3" />
-            <pin num="A2" />
-            <pin num="A10" />
-            <pin num="A11" />
-            <pin num="B3" />
-            <pin num="B2" />
-            <pin num="A8" />
-            <pin num="B8" />
+            <pin num="SH"/>
+            <pin num="A1"/>
+            <pin num="A12"/>
+            <pin num="B1"/>
+            <pin num="B12"/>
+            <pin num="A4"/>
+            <pin num="A9"/>
+            <pin num="B4"/>
+            <pin num="B9"/>
+            <pin num="A5"/>
+            <pin num="B5"/>
+            <pin num="A7"/>
+            <pin num="B7"/>
+            <pin num="A6"/>
+            <pin num="B6"/>
+            <pin num="B10"/>
+            <pin num="B11"/>
+            <pin num="A3"/>
+            <pin num="A2"/>
+            <pin num="A10"/>
+            <pin num="A11"/>
+            <pin num="B3"/>
+            <pin num="B2"/>
+            <pin num="A8"/>
+            <pin num="B8"/>
           </pins>
         </unit>
       </units>
     </comp>
-    <comp ref="U1">
-      <value>ASM2464PDX</value>
-      <datasheet>https://github.com/openchips/ASM2464PDX_v2/blob/745524768c46d20bc4f43228f5a059169114834a/components/Asmedia/ASM2464PDX.stanza</datasheet>
-      <description>Seven PCIe contacts from community model. No footprint or approved power tree.</description>
+    <comp ref="J6">
+      <value>BTY-W15-20AWG</value>
+      <footprint>Connector_Wire:SolderWire-0.5sqmm_1x02_P4.6mm_D0.9mm_OD2.1mm</footprint>
+      <datasheet>https://www.molex.com/en-us/products/part-detail/430300007</datasheet>
+      <description>W15 / 5 V from MAIN J115</description>
       <fields>
-        <field name="Manufacturer">ASMedia</field>
-        <field name="MPN">ASM2464PDX</field>
+        <field name="Manufacturer">BETTY</field>
+        <field name="MPN">BTY-W15-20AWG</field>
+        <field name="Termination">Captive 20 AWG output pair. Key separately from W13.</field>
         <field name="Assembly">HOLD / do not fit</field>
-        <field name="Evidence">ASM2464PDX-review.csv, comparison only. Verify variant, boot, tunnel reporting and interface voltages.</field>
-        <field name="Footprint" />
-        <field name="Datasheet">https://github.com/openchips/ASM2464PDX_v2/blob/745524768c46d20bc4f43228f5a059169114834a/components/Asmedia/ASM2464PDX.stanza</field>
-        <field name="Description">Seven PCIe contacts from community model. No footprint or approved power tree.</field>
+        <field name="Footprint">Connector_Wire:SolderWire-0.5sqmm_1x02_P4.6mm_D0.9mm_OD2.1mm</field>
+        <field name="Datasheet">https://www.molex.com/en-us/products/part-detail/430300007</field>
+        <field name="Description">W15 / 5 V from MAIN J115</field>
       </fields>
-      <libsource lib="Studio_BETTY" part="ASM2464PDX_U1" description="" />
-      <property name="Manufacturer" value="ASMedia" />
-      <property name="MPN" value="ASM2464PDX" />
-      <property name="Assembly" value="HOLD / do not fit" />
-      <property name="Evidence" value="ASM2464PDX-review.csv, comparison only. Verify variant, boot, tunnel reporting and interface voltages." />
-      <property name="Sheetname" value="BETTY-USB" />
-      <property name="Sheetfile" value="BETTY-USB.kicad_sch" />
-      <property name="exclude_from_board" />
-      <property name="dnp" />
-      <sheetpath names="/" tstamps="/" />
-      <tstamps>4cb46dab-c41d-58ce-9372-285fa59dc878</tstamps>
+      <libsource lib="Studio_Connector" part="Conn_01x02_678c36ec5822e470" description=""/>
+      <property name="Manufacturer" value="BETTY"/>
+      <property name="MPN" value="BTY-W15-20AWG"/>
+      <property name="Termination" value="Captive 20 AWG output pair. Key separately from W13."/>
+      <property name="Assembly" value="HOLD / do not fit"/>
+      <property name="Sheetname" value="BETTY-USB"/>
+      <property name="Sheetfile" value="BETTY-USB.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ef6351ff-ee88-5415-887c-40430f8fbad3</tstamps>
       <units>
         <unit name="A">
           <pins>
-            <pin num="N21" />
-            <pin num="N20" />
-            <pin num="R20" />
-            <pin num="R21" />
-            <pin num="AA8" />
-            <pin num="Y8" />
-            <pin num="G21" />
+            <pin num="1"/>
+            <pin num="2"/>
           </pins>
         </unit>
       </units>
     </comp>
   </components>
   <libparts>
-    <libpart lib="SCStudio_Passive" part="TF_C">
+    <libpart lib="DroneLink_Discrete" part="C">
       <fields>
         <field name="Reference">C</field>
-        <field name="Value">TF_C</field>
-        <field name="Footprint" />
-        <field name="Datasheet" />
-        <field name="Description" />
+        <field name="Value">C</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
       </fields>
       <pins>
-        <pin num="1" name="1" type="passive" />
-        <pin num="2" name="2" type="passive" />
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
       </pins>
     </libpart>
-    <libpart lib="Studio_BETTY" part="ASM2464PDX_U1">
+    <libpart lib="PSU_Compiler" part="TVS2200DRVR_D1">
       <fields>
         <field name="Reference">U</field>
-        <field name="Value">ASM2464PDX</field>
-        <field name="Footprint" />
-        <field name="Datasheet" />
-        <field name="Description" />
+        <field name="Value">TVS2200DRVR</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
       </fields>
       <pins>
-        <pin num="AA8" name="REFCLKP[0]" type="passive" />
-        <pin num="G21" name="PERST#[0]" type="passive" />
-        <pin num="N20" name="PRXN[0]" type="passive" />
-        <pin num="N21" name="PRXP[0]" type="passive" />
-        <pin num="R20" name="PTXP[0]" type="passive" />
-        <pin num="R21" name="PTXN[0]" type="passive" />
-        <pin num="Y8" name="REFCLKN[0]" type="passive" />
+        <pin num="1" name="GND" type="passive"/>
+        <pin num="2" name="GND" type="passive"/>
+        <pin num="3" name="GND" type="passive"/>
+        <pin num="4" name="IN" type="passive"/>
+        <pin num="5" name="IN" type="passive"/>
+        <pin num="6" name="IN" type="passive"/>
+        <pin num="7" name="EP" type="passive"/>
       </pins>
     </libpart>
-    <libpart lib="Studio_Connector" part="Conn_01x02_J4">
-      <description>Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
-      <footprints>
-        <fp>Connector*:*_1x??_*</fp>
-      </footprints>
+    <libpart lib="Studio" part="Device_D2">
+      <fields>
+        <field name="Reference">D2</field>
+        <field name="Value">TPD2E2U06DCKR</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="IO1" type="passive"/>
+        <pin num="2" name="IO2" type="passive"/>
+        <pin num="3" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Studio" part="Device_D3">
+      <fields>
+        <field name="Reference">D3</field>
+        <field name="Value">TPD2E2U06DCKR</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="IO1" type="passive"/>
+        <pin num="2" name="IO2" type="passive"/>
+        <pin num="3" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Studio_Connector" part="Conn_01x02_2338afb41f1d7733">
       <fields>
         <field name="Reference">J</field>
-        <field name="Value">Conn_01x02_J4</field>
-        <field name="Footprint" />
-        <field name="Datasheet" />
-        <field name="Description">Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+        <field name="Value">Conn_01x02</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
       </fields>
       <pins>
-        <pin num="1" name="Pin_1" type="passive" />
-        <pin num="2" name="Pin_2" type="passive" />
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
       </pins>
     </libpart>
-    <libpart lib="Studio_Connector" part="Conn_01x30_Shielded_W08">
+    <libpart lib="Studio_Connector" part="Conn_01x02_678c36ec5822e470">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x02</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="power_out"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Studio_Connector" part="Conn_01x30_Shielded_827838f03413">
       <description>Generic shielded connector, single row, 01x30, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
       <footprints>
         <fp>Connector*:*_1x??-1SH*</fp>
       </footprints>
       <fields>
         <field name="Reference">J</field>
-        <field name="Value">Conn_01x30_Shielded_W08</field>
-        <field name="Footprint" />
-        <field name="Datasheet" />
+        <field name="Value">Conn_01x30_Shielded</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
         <field name="Description">Generic shielded connector, single row, 01x30, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
       </fields>
       <pins>
-        <pin num="1" name="Pin_1" type="passive" />
-        <pin num="2" name="Pin_2" type="passive" />
-        <pin num="3" name="Pin_3" type="passive" />
-        <pin num="4" name="Pin_4" type="passive" />
-        <pin num="5" name="Pin_5" type="passive" />
-        <pin num="6" name="Pin_6" type="passive" />
-        <pin num="7" name="Pin_7" type="passive" />
-        <pin num="8" name="Pin_8" type="passive" />
-        <pin num="9" name="Pin_9" type="passive" />
-        <pin num="10" name="Pin_10" type="passive" />
-        <pin num="11" name="Pin_11" type="passive" />
-        <pin num="12" name="Pin_12" type="passive" />
-        <pin num="13" name="Pin_13" type="passive" />
-        <pin num="14" name="Pin_14" type="passive" />
-        <pin num="15" name="Pin_15" type="passive" />
-        <pin num="16" name="Pin_16" type="passive" />
-        <pin num="17" name="Pin_17" type="passive" />
-        <pin num="18" name="Pin_18" type="passive" />
-        <pin num="19" name="Pin_19" type="passive" />
-        <pin num="20" name="Pin_20" type="passive" />
-        <pin num="21" name="Pin_21" type="passive" />
-        <pin num="22" name="Pin_22" type="passive" />
-        <pin num="23" name="Pin_23" type="power_out" />
-        <pin num="24" name="Pin_24" type="passive" />
-        <pin num="25" name="Pin_25" type="passive" />
-        <pin num="26" name="Pin_26" type="passive" />
-        <pin num="27" name="Pin_27" type="passive" />
-        <pin num="28" name="Pin_28" type="passive" />
-        <pin num="29" name="Pin_29" type="passive" />
-        <pin num="30" name="Pin_30" type="power_out" />
-        <pin num="SH" name="Shield" type="passive" />
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+        <pin num="3" name="Pin_3" type="passive"/>
+        <pin num="4" name="Pin_4" type="passive"/>
+        <pin num="5" name="Pin_5" type="passive"/>
+        <pin num="6" name="Pin_6" type="passive"/>
+        <pin num="7" name="Pin_7" type="passive"/>
+        <pin num="8" name="Pin_8" type="passive"/>
+        <pin num="9" name="Pin_9" type="passive"/>
+        <pin num="10" name="Pin_10" type="passive"/>
+        <pin num="11" name="Pin_11" type="passive"/>
+        <pin num="12" name="Pin_12" type="passive"/>
+        <pin num="13" name="Pin_13" type="passive"/>
+        <pin num="14" name="Pin_14" type="passive"/>
+        <pin num="15" name="Pin_15" type="passive"/>
+        <pin num="16" name="Pin_16" type="passive"/>
+        <pin num="17" name="Pin_17" type="passive"/>
+        <pin num="18" name="Pin_18" type="passive"/>
+        <pin num="19" name="Pin_19" type="passive"/>
+        <pin num="20" name="Pin_20" type="passive"/>
+        <pin num="21" name="Pin_21" type="passive"/>
+        <pin num="22" name="Pin_22" type="passive"/>
+        <pin num="23" name="Pin_23" type="power_out"/>
+        <pin num="24" name="Pin_24" type="passive"/>
+        <pin num="25" name="Pin_25" type="passive"/>
+        <pin num="26" name="Pin_26" type="passive"/>
+        <pin num="27" name="Pin_27" type="passive"/>
+        <pin num="28" name="Pin_28" type="passive"/>
+        <pin num="29" name="Pin_29" type="passive"/>
+        <pin num="30" name="Pin_30" type="power_out"/>
+        <pin num="SH" name="Shield" type="passive"/>
       </pins>
     </libpart>
-    <libpart lib="Studio_Connector" part="USB_C_Receptacle_J1">
+    <libpart lib="Studio_Connector" part="USB_C_Receptacle_283f9f9a2324">
       <description>USB Full-Featured Type-C Receptacle connector</description>
       <docs>https://www.usb.org/sites/default/files/documents/usb_type-c.zip</docs>
       <footprints>
@@ -448,40 +718,40 @@
       </footprints>
       <fields>
         <field name="Reference">J</field>
-        <field name="Value">USB_C_Receptacle_J1</field>
-        <field name="Footprint" />
+        <field name="Value">USB_C_Receptacle</field>
+        <field name="Footprint"/>
         <field name="Datasheet">https://www.usb.org/sites/default/files/documents/usb_type-c.zip</field>
         <field name="Description">USB Full-Featured Type-C Receptacle connector</field>
       </fields>
       <pins>
-        <pin num="A1" name="GND" type="passive" />
-        <pin num="A2" name="TX1+" type="bidirectional" />
-        <pin num="A3" name="TX1-" type="bidirectional" />
-        <pin num="A4" name="VBUS" type="power_out" />
-        <pin num="A5" name="CC1" type="bidirectional" />
-        <pin num="A6" name="D+" type="bidirectional" />
-        <pin num="A7" name="D-" type="bidirectional" />
-        <pin num="A8" name="SBU1" type="bidirectional" />
-        <pin num="A9" name="VBUS" type="passive" />
-        <pin num="A10" name="RX2-" type="bidirectional" />
-        <pin num="A11" name="RX2+" type="bidirectional" />
-        <pin num="A12" name="GND" type="passive" />
-        <pin num="B1" name="GND" type="passive" />
-        <pin num="B2" name="TX2+" type="bidirectional" />
-        <pin num="B3" name="TX2-" type="bidirectional" />
-        <pin num="B4" name="VBUS" type="passive" />
-        <pin num="B5" name="CC2" type="bidirectional" />
-        <pin num="B6" name="D+" type="bidirectional" />
-        <pin num="B7" name="D-" type="bidirectional" />
-        <pin num="B8" name="SBU2" type="bidirectional" />
-        <pin num="B9" name="VBUS" type="passive" />
-        <pin num="B10" name="RX1-" type="bidirectional" />
-        <pin num="B11" name="RX1+" type="bidirectional" />
-        <pin num="B12" name="GND" type="passive" />
-        <pin num="SH" name="SHIELD" type="passive" />
+        <pin num="A1" name="GND" type="passive"/>
+        <pin num="A2" name="TX1+" type="bidirectional"/>
+        <pin num="A3" name="TX1-" type="bidirectional"/>
+        <pin num="A4" name="VBUS" type="passive"/>
+        <pin num="A5" name="CC1" type="bidirectional"/>
+        <pin num="A6" name="D+" type="bidirectional"/>
+        <pin num="A7" name="D-" type="bidirectional"/>
+        <pin num="A8" name="SBU1" type="bidirectional"/>
+        <pin num="A9" name="VBUS" type="passive"/>
+        <pin num="A10" name="RX2-" type="bidirectional"/>
+        <pin num="A11" name="RX2+" type="bidirectional"/>
+        <pin num="A12" name="GND" type="passive"/>
+        <pin num="B1" name="GND" type="passive"/>
+        <pin num="B2" name="TX2+" type="bidirectional"/>
+        <pin num="B3" name="TX2-" type="bidirectional"/>
+        <pin num="B4" name="VBUS" type="passive"/>
+        <pin num="B5" name="CC2" type="bidirectional"/>
+        <pin num="B6" name="D+" type="bidirectional"/>
+        <pin num="B7" name="D-" type="bidirectional"/>
+        <pin num="B8" name="SBU2" type="bidirectional"/>
+        <pin num="B9" name="VBUS" type="passive"/>
+        <pin num="B10" name="RX1-" type="bidirectional"/>
+        <pin num="B11" name="RX1+" type="bidirectional"/>
+        <pin num="B12" name="GND" type="passive"/>
+        <pin num="SH" name="SHIELD" type="passive"/>
       </pins>
     </libpart>
-    <libpart lib="Studio_Connector" part="USB_C_Receptacle_J5">
+    <libpart lib="Studio_Connector" part="USB_C_Receptacle_992005512cbc">
       <description>USB Full-Featured Type-C Receptacle connector</description>
       <docs>https://www.usb.org/sites/default/files/documents/usb_type-c.zip</docs>
       <footprints>
@@ -489,221 +759,224 @@
       </footprints>
       <fields>
         <field name="Reference">J</field>
-        <field name="Value">USB_C_Receptacle_J5</field>
-        <field name="Footprint" />
+        <field name="Value">USB_C_Receptacle</field>
+        <field name="Footprint"/>
         <field name="Datasheet">https://www.usb.org/sites/default/files/documents/usb_type-c.zip</field>
         <field name="Description">USB Full-Featured Type-C Receptacle connector</field>
       </fields>
       <pins>
-        <pin num="A1" name="GND" type="passive" />
-        <pin num="A2" name="TX1+" type="bidirectional" />
-        <pin num="A3" name="TX1-" type="bidirectional" />
-        <pin num="A4" name="VBUS" type="passive" />
-        <pin num="A5" name="CC1" type="bidirectional" />
-        <pin num="A6" name="D+" type="bidirectional" />
-        <pin num="A7" name="D-" type="bidirectional" />
-        <pin num="A8" name="SBU1" type="bidirectional" />
-        <pin num="A9" name="VBUS" type="passive" />
-        <pin num="A10" name="RX2-" type="bidirectional" />
-        <pin num="A11" name="RX2+" type="bidirectional" />
-        <pin num="A12" name="GND" type="passive" />
-        <pin num="B1" name="GND" type="passive" />
-        <pin num="B2" name="TX2+" type="bidirectional" />
-        <pin num="B3" name="TX2-" type="bidirectional" />
-        <pin num="B4" name="VBUS" type="passive" />
-        <pin num="B5" name="CC2" type="bidirectional" />
-        <pin num="B6" name="D+" type="bidirectional" />
-        <pin num="B7" name="D-" type="bidirectional" />
-        <pin num="B8" name="SBU2" type="bidirectional" />
-        <pin num="B9" name="VBUS" type="passive" />
-        <pin num="B10" name="RX1-" type="bidirectional" />
-        <pin num="B11" name="RX1+" type="bidirectional" />
-        <pin num="B12" name="GND" type="passive" />
-        <pin num="SH" name="SHIELD" type="passive" />
+        <pin num="A1" name="GND" type="passive"/>
+        <pin num="A2" name="TX1+" type="bidirectional"/>
+        <pin num="A3" name="TX1-" type="bidirectional"/>
+        <pin num="A4" name="VBUS" type="power_out"/>
+        <pin num="A5" name="CC1" type="bidirectional"/>
+        <pin num="A6" name="D+" type="bidirectional"/>
+        <pin num="A7" name="D-" type="bidirectional"/>
+        <pin num="A8" name="SBU1" type="bidirectional"/>
+        <pin num="A9" name="VBUS" type="passive"/>
+        <pin num="A10" name="RX2-" type="bidirectional"/>
+        <pin num="A11" name="RX2+" type="bidirectional"/>
+        <pin num="A12" name="GND" type="passive"/>
+        <pin num="B1" name="GND" type="passive"/>
+        <pin num="B2" name="TX2+" type="bidirectional"/>
+        <pin num="B3" name="TX2-" type="bidirectional"/>
+        <pin num="B4" name="VBUS" type="passive"/>
+        <pin num="B5" name="CC2" type="bidirectional"/>
+        <pin num="B6" name="D+" type="bidirectional"/>
+        <pin num="B7" name="D-" type="bidirectional"/>
+        <pin num="B8" name="SBU2" type="bidirectional"/>
+        <pin num="B9" name="VBUS" type="passive"/>
+        <pin num="B10" name="RX1-" type="bidirectional"/>
+        <pin num="B11" name="RX1+" type="bidirectional"/>
+        <pin num="B12" name="GND" type="passive"/>
+        <pin num="SH" name="SHIELD" type="passive"/>
       </pins>
     </libpart>
   </libparts>
-  <libraries />
+  <libraries>
+    <library logical="DroneLink_Discrete">
+      <uri>${KIPRJMOD}/libraries/01-DroneLink_Discrete.kicad_sym</uri>
+    </library>
+    <library logical="PSU_Compiler">
+      <uri>${KIPRJMOD}/libraries/02-PSU_Compiler.kicad_sym</uri>
+    </library>
+    <library logical="Studio">
+      <uri>${KIPRJMOD}/libraries/04-Studio.kicad_sym</uri>
+    </library>
+    <library logical="Studio_Connector">
+      <uri>${KIPRJMOD}/libraries/06-Studio_Connector.kicad_sym</uri>
+    </library>
+  </libraries>
   <nets>
     <net code="1" name="/CC1" class="Default">
-      <node ref="J1" pin="A5" pinfunction="CC1_A5" pintype="bidirectional" />
-      <node ref="J2" pin="26" pinfunction="Pin_26_26" pintype="passive" />
+      <node ref="J2" pin="26" pinfunction="Pin_26_26" pintype="passive"/>
+      <node ref="J5" pin="A5" pinfunction="CC1_A5" pintype="bidirectional"/>
     </net>
     <net code="2" name="/CC2" class="Default">
-      <node ref="J1" pin="B5" pinfunction="CC2_B5" pintype="bidirectional" />
-      <node ref="J2" pin="25" pinfunction="Pin_25_25" pintype="passive" />
+      <node ref="J2" pin="25" pinfunction="Pin_25_25" pintype="passive"/>
+      <node ref="J5" pin="B5" pinfunction="CC2_B5" pintype="bidirectional"/>
     </net>
-    <net code="3" name="/HOST_REF_N" class="Default">
-      <node ref="J2" pin="14" pinfunction="Pin_14_14" pintype="passive" />
-      <node ref="U1" pin="Y8" pinfunction="REFCLKN[0]_Y8" pintype="passive" />
+    <net code="3" name="/HOST_CC1" class="Default">
+      <node ref="J1" pin="A5" pinfunction="CC1_A5" pintype="bidirectional"/>
+      <node ref="J2" pin="6" pinfunction="Pin_6_6" pintype="passive"/>
     </net>
-    <net code="4" name="/HOST_REF_P" class="Default">
-      <node ref="J2" pin="15" pinfunction="Pin_15_15" pintype="passive" />
-      <node ref="U1" pin="AA8" pinfunction="REFCLKP[0]_AA8" pintype="passive" />
+    <net code="4" name="/HOST_CC2" class="Default">
+      <node ref="J1" pin="B5" pinfunction="CC2_B5" pintype="bidirectional"/>
+      <node ref="J2" pin="5" pinfunction="Pin_5_5" pintype="passive"/>
     </net>
-    <net code="5" name="/HOST_RESET_N" class="Default">
-      <node ref="J2" pin="12" pinfunction="Pin_12_12" pintype="passive" />
-      <node ref="U1" pin="G21" pinfunction="PERST#[0]_G21" pintype="passive" />
+    <net code="5" name="/HOST_DM" class="Default">
+      <node ref="D2" pin="1" pinfunction="IO1_1" pintype="passive"/>
+      <node ref="J1" pin="A7" pinfunction="D-_A7" pintype="bidirectional"/>
+      <node ref="J1" pin="B7" pinfunction="D-_B7" pintype="bidirectional"/>
+      <node ref="J2" pin="29" pinfunction="Pin_29_29" pintype="passive"/>
     </net>
-    <net code="6" name="/HOST_TX_N" class="Default">
-      <node ref="J2" pin="20" pinfunction="Pin_20_20" pintype="passive" />
-      <node ref="U1" pin="N20" pinfunction="PRXN[0]_N20" pintype="passive" />
+    <net code="6" name="/HOST_DP" class="Default">
+      <node ref="D2" pin="2" pinfunction="IO2_2" pintype="passive"/>
+      <node ref="J1" pin="A6" pinfunction="D+_A6" pintype="bidirectional"/>
+      <node ref="J1" pin="B6" pinfunction="D+_B6" pintype="bidirectional"/>
+      <node ref="J2" pin="28" pinfunction="Pin_28_28" pintype="passive"/>
     </net>
-    <net code="7" name="/HOST_TX_P" class="Default">
-      <node ref="J2" pin="21" pinfunction="Pin_21_21" pintype="passive" />
-      <node ref="U1" pin="N21" pinfunction="PRXP[0]_N21" pintype="passive" />
+    <net code="7" name="/PC_DM" class="Default">
+      <node ref="D3" pin="1" pinfunction="IO1_1" pintype="passive"/>
+      <node ref="J2" pin="9" pinfunction="Pin_9_9" pintype="passive"/>
+      <node ref="J5" pin="A7" pinfunction="D-_A7" pintype="bidirectional"/>
+      <node ref="J5" pin="B7" pinfunction="D-_B7" pintype="bidirectional"/>
     </net>
-    <net code="8" name="/J5_VBUS" class="Default">
-      <node ref="J5" pin="A4" pinfunction="VBUS_A4" pintype="passive" />
-      <node ref="J5" pin="A9" pinfunction="VBUS_A9" pintype="passive" />
-      <node ref="J5" pin="B4" pinfunction="VBUS_B4" pintype="passive" />
-      <node ref="J5" pin="B9" pinfunction="VBUS_B9" pintype="passive" />
+    <net code="8" name="/PC_DP" class="Default">
+      <node ref="D3" pin="2" pinfunction="IO2_2" pintype="passive"/>
+      <node ref="J2" pin="8" pinfunction="Pin_8_8" pintype="passive"/>
+      <node ref="J5" pin="A6" pinfunction="D+_A6" pintype="bidirectional"/>
+      <node ref="J5" pin="B6" pinfunction="D+_B6" pintype="bidirectional"/>
     </net>
-    <net code="9" name="/PCIE_RX_N" class="Default">
-      <node ref="C2" pin="2" pinfunction="2_2" pintype="passive" />
-      <node ref="J2" pin="17" pinfunction="Pin_17_17" pintype="passive" />
+    <net code="9" name="/SS_RX1_N" class="Default">
+      <node ref="J2" pin="17" pinfunction="Pin_17_17" pintype="passive"/>
+      <node ref="J5" pin="B10" pinfunction="RX1-_B10" pintype="bidirectional"/>
     </net>
-    <net code="10" name="/PCIE_RX_P" class="Default">
-      <node ref="C1" pin="2" pinfunction="2_2" pintype="passive" />
-      <node ref="J2" pin="18" pinfunction="Pin_18_18" pintype="passive" />
+    <net code="10" name="/SS_RX1_P" class="Default">
+      <node ref="J2" pin="18" pinfunction="Pin_18_18" pintype="passive"/>
+      <node ref="J5" pin="B11" pinfunction="RX1+_B11" pintype="bidirectional"/>
     </net>
-    <net code="11" name="/PDX_TX_N" class="Default">
-      <node ref="C2" pin="1" pinfunction="1_1" pintype="passive" />
-      <node ref="U1" pin="R21" pinfunction="PTXN[0]_R21" pintype="passive" />
+    <net code="11" name="/SS_RX2_N" class="Default">
+      <node ref="J2" pin="11" pinfunction="Pin_11_11" pintype="passive"/>
+      <node ref="J5" pin="A10" pinfunction="RX2-_A10" pintype="bidirectional"/>
     </net>
-    <net code="12" name="/PDX_TX_P" class="Default">
-      <node ref="C1" pin="1" pinfunction="1_1" pintype="passive" />
-      <node ref="U1" pin="R20" pinfunction="PTXP[0]_R20" pintype="passive" />
+    <net code="12" name="/SS_RX2_P" class="Default">
+      <node ref="J2" pin="12" pinfunction="Pin_12_12" pintype="passive"/>
+      <node ref="J5" pin="A11" pinfunction="RX2+_A11" pintype="bidirectional"/>
     </net>
-    <net code="13" name="/USB_DM" class="Default">
-      <node ref="J1" pin="A7" pinfunction="D-_A7" pintype="bidirectional" />
-      <node ref="J1" pin="B7" pinfunction="D-_B7" pintype="bidirectional" />
-      <node ref="J2" pin="29" pinfunction="Pin_29_29" pintype="passive" />
+    <net code="13" name="/SS_TX1_N" class="Default">
+      <node ref="J2" pin="20" pinfunction="Pin_20_20" pintype="passive"/>
+      <node ref="J5" pin="A3" pinfunction="TX1-_A3" pintype="bidirectional"/>
     </net>
-    <net code="14" name="/USB_DP" class="Default">
-      <node ref="J1" pin="A6" pinfunction="D+_A6" pintype="bidirectional" />
-      <node ref="J1" pin="B6" pinfunction="D+_B6" pintype="bidirectional" />
-      <node ref="J2" pin="28" pinfunction="Pin_28_28" pintype="passive" />
+    <net code="14" name="/SS_TX1_P" class="Default">
+      <node ref="J2" pin="21" pinfunction="Pin_21_21" pintype="passive"/>
+      <node ref="J5" pin="A2" pinfunction="TX1+_A2" pintype="bidirectional"/>
     </net>
-    <net code="15" name="CHASSIS" class="Default">
-      <node ref="J1" pin="SH" pinfunction="SHIELD_SH" pintype="passive" />
-      <node ref="J2" pin="23" pinfunction="Pin_23_23" pintype="power_out" />
-      <node ref="J5" pin="SH" pinfunction="SHIELD_SH" pintype="passive" />
+    <net code="15" name="/SS_TX2_N" class="Default">
+      <node ref="J2" pin="14" pinfunction="Pin_14_14" pintype="passive"/>
+      <node ref="J5" pin="B3" pinfunction="TX2-_B3" pintype="bidirectional"/>
     </net>
-    <net code="16" name="GND" class="Default">
-      <node ref="J1" pin="A1" pinfunction="GND_A1" pintype="passive" />
-      <node ref="J1" pin="A12" pinfunction="GND_A12" pintype="passive" />
-      <node ref="J1" pin="B1" pinfunction="GND_B1" pintype="passive" />
-      <node ref="J1" pin="B12" pinfunction="GND_B12" pintype="passive" />
-      <node ref="J2" pin="1" pinfunction="Pin_1_1" pintype="passive" />
-      <node ref="J2" pin="10" pinfunction="Pin_10_10" pintype="passive" />
-      <node ref="J2" pin="11" pinfunction="Pin_11_11" pintype="passive" />
-      <node ref="J2" pin="13" pinfunction="Pin_13_13" pintype="passive" />
-      <node ref="J2" pin="16" pinfunction="Pin_16_16" pintype="passive" />
-      <node ref="J2" pin="19" pinfunction="Pin_19_19" pintype="passive" />
-      <node ref="J2" pin="2" pinfunction="Pin_2_2" pintype="passive" />
-      <node ref="J2" pin="22" pinfunction="Pin_22_22" pintype="passive" />
-      <node ref="J2" pin="24" pinfunction="Pin_24_24" pintype="passive" />
-      <node ref="J2" pin="27" pinfunction="Pin_27_27" pintype="passive" />
-      <node ref="J2" pin="3" pinfunction="Pin_3_3" pintype="passive" />
-      <node ref="J2" pin="30" pinfunction="Pin_30_30" pintype="power_out" />
-      <node ref="J2" pin="4" pinfunction="Pin_4_4" pintype="passive" />
-      <node ref="J2" pin="5" pinfunction="Pin_5_5" pintype="passive" />
-      <node ref="J2" pin="6" pinfunction="Pin_6_6" pintype="passive" />
-      <node ref="J2" pin="7" pinfunction="Pin_7_7" pintype="passive" />
-      <node ref="J2" pin="8" pinfunction="Pin_8_8" pintype="passive" />
-      <node ref="J2" pin="9" pinfunction="Pin_9_9" pintype="passive" />
-      <node ref="J2" pin="SH" pinfunction="Shield_SH" pintype="passive" />
-      <node ref="J4" pin="2" pinfunction="Pin_2_2" pintype="passive" />
-      <node ref="J5" pin="A1" pinfunction="GND_A1" pintype="passive" />
-      <node ref="J5" pin="A12" pinfunction="GND_A12" pintype="passive" />
-      <node ref="J5" pin="B1" pinfunction="GND_B1" pintype="passive" />
-      <node ref="J5" pin="B12" pinfunction="GND_B12" pintype="passive" />
+    <net code="16" name="/SS_TX2_P" class="Default">
+      <node ref="J2" pin="15" pinfunction="Pin_15_15" pintype="passive"/>
+      <node ref="J5" pin="B2" pinfunction="TX2+_B2" pintype="bidirectional"/>
     </net>
-    <net code="17" name="VBUS" class="Default">
-      <node ref="J1" pin="A4" pinfunction="VBUS_A4" pintype="power_out" />
-      <node ref="J1" pin="A9" pinfunction="VBUS_A9" pintype="passive" />
-      <node ref="J1" pin="B4" pinfunction="VBUS_B4" pintype="passive" />
-      <node ref="J1" pin="B9" pinfunction="VBUS_B9" pintype="passive" />
-      <node ref="J4" pin="1" pinfunction="Pin_1_1" pintype="passive" />
+    <net code="17" name="CHASSIS" class="Default">
+      <node ref="J1" pin="SH" pinfunction="SHIELD_SH" pintype="passive"/>
+      <node ref="J2" pin="23" pinfunction="Pin_23_23" pintype="power_out"/>
+      <node ref="J5" pin="SH" pinfunction="SHIELD_SH" pintype="passive"/>
     </net>
-    <net code="18" name="unconnected-(J1-RX1+-PadB11)" class="Default">
-      <node ref="J1" pin="B11" pinfunction="RX1+_B11" pintype="bidirectional+no_connect" />
+    <net code="18" name="GND" class="Default">
+      <node ref="C11" pin="2" pintype="passive"/>
+      <node ref="C12" pin="2" pintype="passive"/>
+      <node ref="C13" pin="2" pintype="passive"/>
+      <node ref="C14" pin="2" pintype="passive"/>
+      <node ref="D1" pin="1" pinfunction="GND_1" pintype="passive"/>
+      <node ref="D1" pin="2" pinfunction="GND_2" pintype="passive"/>
+      <node ref="D1" pin="3" pinfunction="GND_3" pintype="passive"/>
+      <node ref="D1" pin="7" pinfunction="EP_7" pintype="passive"/>
+      <node ref="D2" pin="3" pinfunction="GND_3" pintype="passive"/>
+      <node ref="D3" pin="3" pinfunction="GND_3" pintype="passive"/>
+      <node ref="J1" pin="A1" pinfunction="GND_A1" pintype="passive"/>
+      <node ref="J1" pin="A12" pinfunction="GND_A12" pintype="passive"/>
+      <node ref="J1" pin="B1" pinfunction="GND_B1" pintype="passive"/>
+      <node ref="J1" pin="B12" pinfunction="GND_B12" pintype="passive"/>
+      <node ref="J2" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="J2" pin="10" pinfunction="Pin_10_10" pintype="passive"/>
+      <node ref="J2" pin="13" pinfunction="Pin_13_13" pintype="passive"/>
+      <node ref="J2" pin="16" pinfunction="Pin_16_16" pintype="passive"/>
+      <node ref="J2" pin="19" pinfunction="Pin_19_19" pintype="passive"/>
+      <node ref="J2" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="J2" pin="22" pinfunction="Pin_22_22" pintype="passive"/>
+      <node ref="J2" pin="24" pinfunction="Pin_24_24" pintype="passive"/>
+      <node ref="J2" pin="27" pinfunction="Pin_27_27" pintype="passive"/>
+      <node ref="J2" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
+      <node ref="J2" pin="30" pinfunction="Pin_30_30" pintype="power_out"/>
+      <node ref="J2" pin="4" pinfunction="Pin_4_4" pintype="passive"/>
+      <node ref="J2" pin="7" pinfunction="Pin_7_7" pintype="passive"/>
+      <node ref="J2" pin="SH" pinfunction="Shield_SH" pintype="passive"/>
+      <node ref="J4" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="J5" pin="A1" pinfunction="GND_A1" pintype="passive"/>
+      <node ref="J5" pin="A12" pinfunction="GND_A12" pintype="passive"/>
+      <node ref="J5" pin="B1" pinfunction="GND_B1" pintype="passive"/>
+      <node ref="J5" pin="B12" pinfunction="GND_B12" pintype="passive"/>
+      <node ref="J6" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
     </net>
-    <net code="19" name="unconnected-(J1-RX1--PadB10)" class="Default">
-      <node ref="J1" pin="B10" pinfunction="RX1-_B10" pintype="bidirectional+no_connect" />
+    <net code="19" name="HOST_5V" class="Default">
+      <node ref="J1" pin="A4" pinfunction="VBUS_A4" pintype="passive"/>
+      <node ref="J1" pin="A9" pinfunction="VBUS_A9" pintype="passive"/>
+      <node ref="J1" pin="B4" pinfunction="VBUS_B4" pintype="passive"/>
+      <node ref="J1" pin="B9" pinfunction="VBUS_B9" pintype="passive"/>
+      <node ref="J6" pin="1" pinfunction="Pin_1_1" pintype="power_out"/>
     </net>
-    <net code="20" name="unconnected-(J1-RX2+-PadA11)" class="Default">
-      <node ref="J1" pin="A11" pinfunction="RX2+_A11" pintype="bidirectional+no_connect" />
+    <net code="20" name="VBUS" class="Default">
+      <node ref="C11" pin="1" pintype="passive"/>
+      <node ref="C12" pin="1" pintype="passive"/>
+      <node ref="C13" pin="1" pintype="passive"/>
+      <node ref="C14" pin="1" pintype="passive"/>
+      <node ref="D1" pin="4" pinfunction="IN_4" pintype="passive"/>
+      <node ref="D1" pin="5" pinfunction="IN_5" pintype="passive"/>
+      <node ref="D1" pin="6" pinfunction="IN_6" pintype="passive"/>
+      <node ref="J4" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="J5" pin="A4" pinfunction="VBUS_A4" pintype="power_out"/>
+      <node ref="J5" pin="A9" pinfunction="VBUS_A9" pintype="passive"/>
+      <node ref="J5" pin="B4" pinfunction="VBUS_B4" pintype="passive"/>
+      <node ref="J5" pin="B9" pinfunction="VBUS_B9" pintype="passive"/>
     </net>
-    <net code="21" name="unconnected-(J1-RX2--PadA10)" class="Default">
-      <node ref="J1" pin="A10" pinfunction="RX2-_A10" pintype="bidirectional+no_connect" />
+    <net code="21" name="unconnected-(J1-RX1+-PadB11)" class="Default">
+      <node ref="J1" pin="B11" pinfunction="RX1+_B11" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="22" name="unconnected-(J1-SBU1-PadA8)" class="Default">
-      <node ref="J1" pin="A8" pinfunction="SBU1_A8" pintype="bidirectional+no_connect" />
+    <net code="22" name="unconnected-(J1-RX1--PadB10)" class="Default">
+      <node ref="J1" pin="B10" pinfunction="RX1-_B10" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="23" name="unconnected-(J1-SBU2-PadB8)" class="Default">
-      <node ref="J1" pin="B8" pinfunction="SBU2_B8" pintype="bidirectional+no_connect" />
+    <net code="23" name="unconnected-(J1-RX2+-PadA11)" class="Default">
+      <node ref="J1" pin="A11" pinfunction="RX2+_A11" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="24" name="unconnected-(J1-TX1+-PadA2)" class="Default">
-      <node ref="J1" pin="A2" pinfunction="TX1+_A2" pintype="bidirectional+no_connect" />
+    <net code="24" name="unconnected-(J1-RX2--PadA10)" class="Default">
+      <node ref="J1" pin="A10" pinfunction="RX2-_A10" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="25" name="unconnected-(J1-TX1--PadA3)" class="Default">
-      <node ref="J1" pin="A3" pinfunction="TX1-_A3" pintype="bidirectional+no_connect" />
+    <net code="25" name="unconnected-(J1-SBU1-PadA8)" class="Default">
+      <node ref="J1" pin="A8" pinfunction="SBU1_A8" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="26" name="unconnected-(J1-TX2+-PadB2)" class="Default">
-      <node ref="J1" pin="B2" pinfunction="TX2+_B2" pintype="bidirectional+no_connect" />
+    <net code="26" name="unconnected-(J1-SBU2-PadB8)" class="Default">
+      <node ref="J1" pin="B8" pinfunction="SBU2_B8" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="27" name="unconnected-(J1-TX2--PadB3)" class="Default">
-      <node ref="J1" pin="B3" pinfunction="TX2-_B3" pintype="bidirectional+no_connect" />
+    <net code="27" name="unconnected-(J1-TX1+-PadA2)" class="Default">
+      <node ref="J1" pin="A2" pinfunction="TX1+_A2" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="28" name="unconnected-(J5-CC1-PadA5)" class="Default">
-      <node ref="J5" pin="A5" pinfunction="CC1_A5" pintype="bidirectional+no_connect" />
+    <net code="28" name="unconnected-(J1-TX1--PadA3)" class="Default">
+      <node ref="J1" pin="A3" pinfunction="TX1-_A3" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="29" name="unconnected-(J5-CC2-PadB5)" class="Default">
-      <node ref="J5" pin="B5" pinfunction="CC2_B5" pintype="bidirectional+no_connect" />
+    <net code="29" name="unconnected-(J1-TX2+-PadB2)" class="Default">
+      <node ref="J1" pin="B2" pinfunction="TX2+_B2" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="30" name="unconnected-(J5-D+-PadA6)" class="Default">
-      <node ref="J5" pin="A6" pinfunction="D+_A6" pintype="bidirectional+no_connect" />
+    <net code="30" name="unconnected-(J1-TX2--PadB3)" class="Default">
+      <node ref="J1" pin="B3" pinfunction="TX2-_B3" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="31" name="unconnected-(J5-D+-PadB6)" class="Default">
-      <node ref="J5" pin="B6" pinfunction="D+_B6" pintype="bidirectional+no_connect" />
+    <net code="31" name="unconnected-(J5-SBU1-PadA8)" class="Default">
+      <node ref="J5" pin="A8" pinfunction="SBU1_A8" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="32" name="unconnected-(J5-D--PadA7)" class="Default">
-      <node ref="J5" pin="A7" pinfunction="D-_A7" pintype="bidirectional+no_connect" />
-    </net>
-    <net code="33" name="unconnected-(J5-D--PadB7)" class="Default">
-      <node ref="J5" pin="B7" pinfunction="D-_B7" pintype="bidirectional+no_connect" />
-    </net>
-    <net code="34" name="unconnected-(J5-RX1+-PadB11)" class="Default">
-      <node ref="J5" pin="B11" pinfunction="RX1+_B11" pintype="bidirectional+no_connect" />
-    </net>
-    <net code="35" name="unconnected-(J5-RX1--PadB10)" class="Default">
-      <node ref="J5" pin="B10" pinfunction="RX1-_B10" pintype="bidirectional+no_connect" />
-    </net>
-    <net code="36" name="unconnected-(J5-RX2+-PadA11)" class="Default">
-      <node ref="J5" pin="A11" pinfunction="RX2+_A11" pintype="bidirectional+no_connect" />
-    </net>
-    <net code="37" name="unconnected-(J5-RX2--PadA10)" class="Default">
-      <node ref="J5" pin="A10" pinfunction="RX2-_A10" pintype="bidirectional+no_connect" />
-    </net>
-    <net code="38" name="unconnected-(J5-SBU1-PadA8)" class="Default">
-      <node ref="J5" pin="A8" pinfunction="SBU1_A8" pintype="bidirectional+no_connect" />
-    </net>
-    <net code="39" name="unconnected-(J5-SBU2-PadB8)" class="Default">
-      <node ref="J5" pin="B8" pinfunction="SBU2_B8" pintype="bidirectional+no_connect" />
-    </net>
-    <net code="40" name="unconnected-(J5-TX1+-PadA2)" class="Default">
-      <node ref="J5" pin="A2" pinfunction="TX1+_A2" pintype="bidirectional+no_connect" />
-    </net>
-    <net code="41" name="unconnected-(J5-TX1--PadA3)" class="Default">
-      <node ref="J5" pin="A3" pinfunction="TX1-_A3" pintype="bidirectional+no_connect" />
-    </net>
-    <net code="42" name="unconnected-(J5-TX2+-PadB2)" class="Default">
-      <node ref="J5" pin="B2" pinfunction="TX2+_B2" pintype="bidirectional+no_connect" />
-    </net>
-    <net code="43" name="unconnected-(J5-TX2--PadB3)" class="Default">
-      <node ref="J5" pin="B3" pinfunction="TX2-_B3" pintype="bidirectional+no_connect" />
+    <net code="32" name="unconnected-(J5-SBU2-PadB8)" class="Default">
+      <node ref="J5" pin="B8" pinfunction="SBU2_B8" pintype="bidirectional+no_connect"/>
     </net>
   </nets>
 </export>

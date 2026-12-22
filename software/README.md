@@ -7,7 +7,7 @@ The [control protocol](../protocol/README.md) is a shared specification and code
 | Project | Open this folder | What it does |
 | --- | --- | --- |
 | [BETTY Control](BETTY-Control/README.md) | `software/BETTY-Control` | The Flutter mixer app for Windows and Android first. It hosts the same console as the hotspot page. Today the console runs with simulated devices and supports session file import and export. |
-| [BETTY Audio](BETTY-Audio/README.md) | `software/BETTY-Audio` | Native C and C++ audio software for Windows. Windows builds the WASAPI worker, Winsock transport, PCIe period adapter and `betty_audio.exe` diagnostic tool. Tests use simulated audio endpoints, FPGA vectors and local UDP loopback. The installable driver and ASIO integration are still in development. |
+| [BETTY Audio](BETTY-Audio/README.md) | `software/BETTY-Audio` | Windows C and C++ audio package. WASAPI, Ethernet and diagnostics build locally. ASIO and an installable network soundcard remain planned. |
 
 Control can close while the DAW records. This is a requirement of the [Windows audio design](../docs/architecture/WINDOWS-AUDIO.md). The driver belongs to Audio, independently of the technology used to draw the mixer.
 

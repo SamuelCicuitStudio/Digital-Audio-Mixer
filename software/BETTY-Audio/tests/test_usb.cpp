@@ -42,7 +42,8 @@ int main() {
                     CHECK(bool(request)==(side.count!=0));
                     CHECK(request || (!side.max_bytes && !side.explicit_feedback));
                     if(request) {
-                        CHECK(request->wave.Format.nChannels==side.count && map.rate==rate);
+                        CHECK(request->logicalChannels==side.count && map.rate==rate);
+                        CHECK(request->wave.Format.nChannels==side.wire_channels);
                         CHECK(request->explicitFeedback==side.explicit_feedback);
                         CHECK(request->meanBytes==side.mean_bytes && request->maxBytes==side.max_bytes);
                         for(unsigned i=0;i<side.count;++i) {
@@ -78,7 +79,7 @@ int main() {
                         const auto& item=request->slots.at(slot++);
                         CHECK(item.enabled==enabled && item.number==pin && item.source==Source::flex);
                     }
-                    CHECK(fmt.nChannels==slot);
+                    CHECK(fmt.nChannels==12 && request->logicalChannels==slot);
                     if(layout==Layout::universal)
                         CHECK(request->maxBytes==(rate==48000 ? 336u : 624u));
                 }
@@ -95,7 +96,7 @@ int main() {
     CHECK(query(fake,p,AUDCLNT_SHAREMODE_EXCLUSIVE)==Support::unsupported);
     fake.result=AUDCLNT_E_DEVICE_INVALIDATED;
     CHECK(query(fake,p,AUDCLNT_SHAREMODE_SHARED)==Support::unavailable);
-    cfg.path=Path::native; CHECK(!plan(cfg,Direction::playback));
+    cfg.path=Path::network; CHECK(!plan(cfg,Direction::playback));
     cfg.path=Path::usb; cfg.rate=192000; CHECK(!plan(cfg,Direction::capture));
     std::puts("PASS USB 49152 direction/layout cases, PCM, slot identity, USB budget and WASAPI negotiation");
 }

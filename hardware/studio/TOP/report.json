@@ -42,6 +42,7 @@
     "powerFlags": 0,
     "issues": {},
     "actions": [],
+    "findings": [],
     "tree": [
       {
         "file": "BETTY-TOP.kicad_sch",
@@ -127,27 +128,27 @@
           "sheet": "Section_01",
           "box": [
             41.91,
-            52.07,
+            34.29,
             43.18,
-            81.28
+            102.87
           ]
         },
         {
           "sheet": "J8",
           "box": [
             125.73,
-            52.07,
+            34.29,
             43.18,
-            81.28
+            102.87
           ]
         },
         {
           "sheet": "Section_03",
           "box": [
             209.55,
-            52.07,
+            34.29,
             43.18,
-            71.12
+            88.9
           ]
         }
       ],
@@ -178,7 +179,7 @@
         "sheets": 3,
         "sheetPins": 52,
         "rectangles": 0,
-        "notes": 11,
+        "notes": 24,
         "drawnWireMm": 1036.32,
         "wireCrossings": 0,
         "namedBusBranches": 16,
@@ -187,7 +188,7 @@
       "inkReview": {
         "svg": "BETTY-TOP.svg",
         "status": "clear",
-        "texts": 133,
+        "texts": 118,
         "wireSegments": 50,
         "warnings": [],
         "coverage": {
@@ -309,7 +310,7 @@
       "inkReview": {
         "svg": "BETTY-TOP-Section_01.svg",
         "status": "clear",
-        "texts": 120,
+        "texts": 92,
         "wireSegments": 72,
         "warnings": [],
         "coverage": {
@@ -405,7 +406,7 @@
         "findings": []
       },
       "metrics": {
-        "wires": 232,
+        "wires": 206,
         "buses": 0,
         "busEntries": 0,
         "junctions": 0,
@@ -431,8 +432,8 @@
         "sheets": 0,
         "sheetPins": 0,
         "rectangles": 1,
-        "notes": 4,
-        "drawnWireMm": 4250.69,
+        "notes": 17,
+        "drawnWireMm": 4217.67,
         "wireCrossings": 0,
         "namedBusBranches": 0,
         "wiredPinGroups": 0
@@ -440,8 +441,8 @@
       "inkReview": {
         "svg": "BETTY-TOP-J8.svg",
         "status": "clear",
-        "texts": 116,
-        "wireSegments": 232,
+        "texts": 101,
+        "wireSegments": 206,
         "warnings": [],
         "coverage": {
           "complete": true,
@@ -556,7 +557,7 @@
       "inkReview": {
         "svg": "BETTY-TOP-Section_03.svg",
         "status": "clear",
-        "texts": 105,
+        "texts": 77,
         "wireSegments": 63,
         "warnings": [],
         "coverage": {
@@ -4753,9 +4754,9 @@
     "fallbacks": []
   },
   "drawingSHA256": {
-    "BETTY-TOP.kicad_sch": "bd9aca364fe63ad97f489453005d5e0fbe3c27beda837bd6a4fbe3f0b2e8c14a",
+    "BETTY-TOP.kicad_sch": "d09bcf8ee33817940fd209538c6b61db8e22d244d9905adc497703472b26daaf",
     "Section_03.kicad_sch": "0fd060526139adfa5d24fd0b7ee9a06426b03ea1e0b75e8b49de11e00425fd6f",
-    "J8.kicad_sch": "9ddfb8a81e1c7736b6570155bed6fc376333a510da621766ef1f8375994427b3",
+    "J8.kicad_sch": "1f0e475ee8e838e6ee51fe8c94473e1d79f54b7b07921d4153b8fd3030ef9c80",
     "Section_01.kicad_sch": "b4a9a3caebb0af99cb4414980aa01b267945a71945c24832520bfe41a8360d58",
     "BETTY-TOP.kicad_pro": "98093e6132977bad866bda50fe4a68e7cdc56ff2c03c2ca8efdf565680a9afee"
   },
@@ -4764,5 +4765,935 @@
     "svg/BETTY-TOP-Section_01.svg",
     "svg/BETTY-TOP-Section_03.svg",
     "svg/BETTY-TOP.svg"
-  ]
+  ],
+  "signalIndex": {
+    "file": "signals.html",
+    "nets": 29,
+    "endpoints": 87,
+    "placementNotes": 1
+  },
+  "nativeRevision": {
+    "settings": {
+      "floorplan": {
+        "mode": "preview",
+        "strategy": "auto"
+      },
+      "compactFrames": true,
+      "repairPowerPorts": true,
+      "unitGrouping": {
+        "mode": "annotate",
+        "unitBanks": true,
+        "titles": {
+          "J8.1": "W01"
+        },
+        "signalFamilies": {
+          "F01_TRS_N": "1 TRS",
+          "F01_TRS_P": "1 TRS",
+          "F01_XLR_N": "1 XLR",
+          "F01_XLR_P": "1 XLR",
+          "F02_TRS_N": "2 TRS",
+          "F02_TRS_P": "2 TRS",
+          "F02_XLR_N": "2 XLR",
+          "F02_XLR_P": "2 XLR",
+          "F03_TRS_N": "3 TRS",
+          "F03_TRS_P": "3 TRS",
+          "F03_XLR_N": "3 XLR",
+          "F03_XLR_P": "3 XLR",
+          "F04_TRS_N": "4 TRS",
+          "F04_TRS_P": "4 TRS",
+          "F04_XLR_N": "4 XLR",
+          "F04_XLR_P": "4 XLR",
+          "F05_TRS_N": "5 TRS",
+          "F05_TRS_P": "5 TRS",
+          "F05_XLR_N": "5 XLR",
+          "F05_XLR_P": "5 XLR",
+          "F06_TRS_N": "6 TRS",
+          "F06_TRS_P": "6 TRS",
+          "F06_XLR_N": "6 XLR",
+          "F06_XLR_P": "6 XLR",
+          "MAIN_L_P": "MAIN",
+          "MAIN_L_N": "MAIN",
+          "MAIN_R_P": "MAIN",
+          "MAIN_R_N": "MAIN"
+        }
+      },
+      "overviewGrouping": {
+        "families": {
+          "F01_TRS_N": "1 TRS",
+          "F01_TRS_P": "1 TRS",
+          "F01_XLR_N": "1 XLR",
+          "F01_XLR_P": "1 XLR",
+          "F02_TRS_N": "2 TRS",
+          "F02_TRS_P": "2 TRS",
+          "F02_XLR_N": "2 XLR",
+          "F02_XLR_P": "2 XLR",
+          "F03_TRS_N": "3 TRS",
+          "F03_TRS_P": "3 TRS",
+          "F03_XLR_N": "3 XLR",
+          "F03_XLR_P": "3 XLR",
+          "F04_TRS_N": "4 TRS",
+          "F04_TRS_P": "4 TRS",
+          "F04_XLR_N": "4 XLR",
+          "F04_XLR_P": "4 XLR",
+          "F05_TRS_N": "5 TRS",
+          "F05_TRS_P": "5 TRS",
+          "F05_XLR_N": "5 XLR",
+          "F05_XLR_P": "5 XLR",
+          "F06_TRS_N": "6 TRS",
+          "F06_TRS_P": "6 TRS",
+          "F06_XLR_N": "6 XLR",
+          "F06_XLR_P": "6 XLR",
+          "MAIN_L_P": "MAIN",
+          "MAIN_L_N": "MAIN",
+          "MAIN_R_P": "MAIN",
+          "MAIN_R_N": "MAIN"
+        },
+        "pairedRows": true
+      },
+      "straightenPorts": [
+        "J8"
+      ]
+    },
+    "review": {
+      "owners": [],
+      "conflicts": [],
+      "direct": "Preserved",
+      "entries": 16,
+      "floorplan": {
+        "strategy": "preserve",
+        "visiblePins": 52
+      },
+      "unitGrouping": {
+        "BETTY-TOP": {
+          "scanned": 3,
+          "units": [
+            {
+              "unit": "Section_01",
+              "pins": 14,
+              "groups": [
+                {
+                  "label": "4 TRS",
+                  "edge": "right",
+                  "outer": false,
+                  "bounds": [
+                    56.2825,
+                    39.751,
+                    69.3,
+                    45.339000000000006
+                  ],
+                  "spine": 68.03,
+                  "size": 1.905,
+                  "angle": 0,
+                  "pins": [
+                    "F04_TRS_N",
+                    "F04_TRS_P"
+                  ]
+                },
+                {
+                  "label": "4 XLR",
+                  "edge": "right",
+                  "outer": false,
+                  "bounds": [
+                    56.2825,
+                    53.721,
+                    69.3,
+                    59.309000000000005
+                  ],
+                  "spine": 68.03,
+                  "size": 1.905,
+                  "angle": 0,
+                  "pins": [
+                    "F04_XLR_N",
+                    "F04_XLR_P"
+                  ]
+                },
+                {
+                  "label": "5 TRS",
+                  "edge": "right",
+                  "outer": false,
+                  "bounds": [
+                    56.2825,
+                    67.691,
+                    69.3,
+                    73.279
+                  ],
+                  "spine": 68.03,
+                  "size": 1.905,
+                  "angle": 0,
+                  "pins": [
+                    "F05_TRS_N",
+                    "F05_TRS_P"
+                  ]
+                },
+                {
+                  "label": "5 XLR",
+                  "edge": "right",
+                  "outer": false,
+                  "bounds": [
+                    56.2825,
+                    81.661,
+                    69.3,
+                    87.249
+                  ],
+                  "spine": 68.03,
+                  "size": 1.905,
+                  "angle": 0,
+                  "pins": [
+                    "F05_XLR_N",
+                    "F05_XLR_P"
+                  ]
+                },
+                {
+                  "label": "6 TRS",
+                  "edge": "right",
+                  "outer": false,
+                  "bounds": [
+                    56.2825,
+                    95.631,
+                    69.3,
+                    101.219
+                  ],
+                  "spine": 68.03,
+                  "size": 1.905,
+                  "angle": 0,
+                  "pins": [
+                    "F06_TRS_N",
+                    "F06_TRS_P"
+                  ]
+                },
+                {
+                  "label": "6 XLR",
+                  "edge": "right",
+                  "outer": false,
+                  "bounds": [
+                    56.2825,
+                    109.601,
+                    69.3,
+                    115.189
+                  ],
+                  "spine": 68.03,
+                  "size": 1.905,
+                  "angle": 0,
+                  "pins": [
+                    "F06_XLR_N",
+                    "F06_XLR_P"
+                  ]
+                },
+                {
+                  "label": "MAIN",
+                  "edge": "right",
+                  "outer": false,
+                  "bounds": [
+                    58.378,
+                    123.571,
+                    69.3,
+                    129.15900000000002
+                  ],
+                  "spine": 68.03,
+                  "size": 1.905,
+                  "angle": 0,
+                  "pins": [
+                    "MAIN_L_N",
+                    "MAIN_L_P"
+                  ]
+                }
+              ],
+              "skipped": []
+            },
+            {
+              "unit": "J8",
+              "pins": 26,
+              "groups": [],
+              "skipped": []
+            },
+            {
+              "unit": "Section_03",
+              "pins": 12,
+              "groups": [
+                {
+                  "label": "1 TRS",
+                  "edge": "left",
+                  "outer": false,
+                  "bounds": [
+                    225.34,
+                    39.751,
+                    238.35750000000002,
+                    45.339000000000006
+                  ],
+                  "spine": 226.61,
+                  "size": 1.905,
+                  "angle": 0,
+                  "pins": [
+                    "F01_TRS_N",
+                    "F01_TRS_P"
+                  ]
+                },
+                {
+                  "label": "1 XLR",
+                  "edge": "left",
+                  "outer": false,
+                  "bounds": [
+                    225.34,
+                    53.721,
+                    238.35750000000002,
+                    59.309000000000005
+                  ],
+                  "spine": 226.61,
+                  "size": 1.905,
+                  "angle": 0,
+                  "pins": [
+                    "F01_XLR_N",
+                    "F01_XLR_P"
+                  ]
+                },
+                {
+                  "label": "2 TRS",
+                  "edge": "left",
+                  "outer": false,
+                  "bounds": [
+                    225.34,
+                    67.691,
+                    238.35750000000002,
+                    73.279
+                  ],
+                  "spine": 226.61,
+                  "size": 1.905,
+                  "angle": 0,
+                  "pins": [
+                    "F02_TRS_N",
+                    "F02_TRS_P"
+                  ]
+                },
+                {
+                  "label": "2 XLR",
+                  "edge": "left",
+                  "outer": false,
+                  "bounds": [
+                    225.34,
+                    81.661,
+                    238.35750000000002,
+                    87.249
+                  ],
+                  "spine": 226.61,
+                  "size": 1.905,
+                  "angle": 0,
+                  "pins": [
+                    "F02_XLR_N",
+                    "F02_XLR_P"
+                  ]
+                },
+                {
+                  "label": "3 TRS",
+                  "edge": "left",
+                  "outer": false,
+                  "bounds": [
+                    225.34,
+                    95.631,
+                    238.35750000000002,
+                    101.219
+                  ],
+                  "spine": 226.61,
+                  "size": 1.905,
+                  "angle": 0,
+                  "pins": [
+                    "F03_TRS_N",
+                    "F03_TRS_P"
+                  ]
+                },
+                {
+                  "label": "3 XLR",
+                  "edge": "left",
+                  "outer": false,
+                  "bounds": [
+                    225.34,
+                    109.601,
+                    238.35750000000002,
+                    115.189
+                  ],
+                  "spine": 226.61,
+                  "size": 1.905,
+                  "angle": 0,
+                  "pins": [
+                    "F03_XLR_N",
+                    "F03_XLR_P"
+                  ]
+                }
+              ],
+              "skipped": []
+            }
+          ],
+          "drawn": 13,
+          "pitch": 3.81,
+          "spacing": 10.16,
+          "reorganized": true,
+          "plot": "BETTY-TOP.svg"
+        },
+        "Section_01": {
+          "scanned": 7,
+          "units": [],
+          "drawn": 0,
+          "plot": "BETTY-TOP-Section_01.svg"
+        },
+        "J8": {
+          "scanned": 1,
+          "units": [
+            {
+              "unit": "J8.1",
+              "pins": 41,
+              "groups": [
+                {
+                  "label": "1 XLR",
+                  "edge": "left",
+                  "outer": false,
+                  "bounds": [
+                    160.57,
+                    77.851,
+                    171.49200000000002,
+                    82.169
+                  ],
+                  "spine": 161.84,
+                  "size": 1.524,
+                  "angle": 0,
+                  "pins": [
+                    "1",
+                    "2"
+                  ]
+                },
+                {
+                  "label": "1 TRS",
+                  "edge": "left",
+                  "outer": false,
+                  "bounds": [
+                    160.57,
+                    85.471,
+                    171.49200000000002,
+                    89.789
+                  ],
+                  "spine": 161.84,
+                  "size": 1.524,
+                  "angle": 0,
+                  "pins": [
+                    "4",
+                    "5"
+                  ]
+                },
+                {
+                  "label": "2 XLR",
+                  "edge": "left",
+                  "outer": false,
+                  "bounds": [
+                    160.57,
+                    93.09100000000001,
+                    171.49200000000002,
+                    97.40899999999999
+                  ],
+                  "spine": 161.84,
+                  "size": 1.524,
+                  "angle": 0,
+                  "pins": [
+                    "7",
+                    "8"
+                  ]
+                },
+                {
+                  "label": "2 TRS",
+                  "edge": "left",
+                  "outer": false,
+                  "bounds": [
+                    160.57,
+                    100.711,
+                    171.49200000000002,
+                    105.029
+                  ],
+                  "spine": 161.84,
+                  "size": 1.524,
+                  "angle": 0,
+                  "pins": [
+                    "10",
+                    "11"
+                  ]
+                },
+                {
+                  "label": "3 XLR",
+                  "edge": "left",
+                  "outer": false,
+                  "bounds": [
+                    160.57,
+                    108.331,
+                    171.49200000000002,
+                    112.649
+                  ],
+                  "spine": 161.84,
+                  "size": 1.524,
+                  "angle": 0,
+                  "pins": [
+                    "13",
+                    "14"
+                  ]
+                },
+                {
+                  "label": "3 TRS",
+                  "edge": "left",
+                  "outer": false,
+                  "bounds": [
+                    160.57,
+                    115.95100000000001,
+                    171.49200000000002,
+                    120.26899999999999
+                  ],
+                  "spine": 161.84,
+                  "size": 1.524,
+                  "angle": 0,
+                  "pins": [
+                    "16",
+                    "17"
+                  ]
+                },
+                {
+                  "label": "4 XLR",
+                  "edge": "left",
+                  "outer": false,
+                  "bounds": [
+                    160.57,
+                    123.571,
+                    171.49200000000002,
+                    127.889
+                  ],
+                  "spine": 161.84,
+                  "size": 1.524,
+                  "angle": 0,
+                  "pins": [
+                    "19",
+                    "20"
+                  ]
+                },
+                {
+                  "label": "4 TRS",
+                  "edge": "left",
+                  "outer": false,
+                  "bounds": [
+                    160.57,
+                    131.191,
+                    171.49200000000002,
+                    135.50900000000001
+                  ],
+                  "spine": 161.84,
+                  "size": 1.524,
+                  "angle": 0,
+                  "pins": [
+                    "22",
+                    "23"
+                  ]
+                },
+                {
+                  "label": "5 XLR",
+                  "edge": "left",
+                  "outer": false,
+                  "bounds": [
+                    160.57,
+                    138.81099999999998,
+                    171.49200000000002,
+                    143.12900000000002
+                  ],
+                  "spine": 161.84,
+                  "size": 1.524,
+                  "angle": 0,
+                  "pins": [
+                    "25",
+                    "26"
+                  ]
+                },
+                {
+                  "label": "5 TRS",
+                  "edge": "left",
+                  "outer": false,
+                  "bounds": [
+                    160.57,
+                    146.43099999999998,
+                    171.49200000000002,
+                    150.74900000000002
+                  ],
+                  "spine": 161.84,
+                  "size": 1.524,
+                  "angle": 0,
+                  "pins": [
+                    "28",
+                    "29"
+                  ]
+                },
+                {
+                  "label": "6 XLR",
+                  "edge": "left",
+                  "outer": false,
+                  "bounds": [
+                    160.57,
+                    154.051,
+                    171.49200000000002,
+                    158.369
+                  ],
+                  "spine": 161.84,
+                  "size": 1.524,
+                  "angle": 0,
+                  "pins": [
+                    "31",
+                    "32"
+                  ]
+                },
+                {
+                  "label": "6 TRS",
+                  "edge": "left",
+                  "outer": false,
+                  "bounds": [
+                    160.57,
+                    161.671,
+                    171.49200000000002,
+                    165.989
+                  ],
+                  "spine": 161.84,
+                  "size": 1.524,
+                  "angle": 0,
+                  "pins": [
+                    "34",
+                    "35"
+                  ]
+                },
+                {
+                  "label": "MAIN",
+                  "edge": "left",
+                  "outer": false,
+                  "bounds": [
+                    160.57,
+                    169.291,
+                    169.81560000000002,
+                    173.609
+                  ],
+                  "spine": 161.84,
+                  "size": 1.524,
+                  "angle": 0,
+                  "pins": [
+                    "37",
+                    "38"
+                  ]
+                }
+              ],
+              "skipped": [
+                "left: outer J8.1 / W01 needs more room"
+              ],
+              "titles": {
+                "J8.1": "W01"
+              }
+            }
+          ],
+          "drawn": 13,
+          "plot": "BETTY-TOP-J8.svg",
+          "portAlignment": [
+            {
+              "port": "F01_XLR_N",
+              "before": [
+                53.34,
+                44.45
+              ],
+              "after": [
+                53.34,
+                43.18
+              ]
+            },
+            {
+              "port": "F01_XLR_P",
+              "before": [
+                53.34,
+                39.37
+              ],
+              "after": [
+                53.34,
+                40.64
+              ]
+            },
+            {
+              "port": "F01_TRS_N",
+              "before": [
+                53.34,
+                58.42
+              ],
+              "after": [
+                53.34,
+                57.15
+              ]
+            },
+            {
+              "port": "F01_TRS_P",
+              "before": [
+                53.34,
+                53.34
+              ],
+              "after": [
+                53.34,
+                54.61
+              ]
+            },
+            {
+              "port": "F02_XLR_N",
+              "before": [
+                53.34,
+                72.39
+              ],
+              "after": [
+                53.34,
+                71.12
+              ]
+            },
+            {
+              "port": "F02_XLR_P",
+              "before": [
+                53.34,
+                67.31
+              ],
+              "after": [
+                53.34,
+                68.58
+              ]
+            },
+            {
+              "port": "F02_TRS_N",
+              "before": [
+                53.34,
+                86.36
+              ],
+              "after": [
+                53.34,
+                85.09
+              ]
+            },
+            {
+              "port": "F02_TRS_P",
+              "before": [
+                53.34,
+                81.28
+              ],
+              "after": [
+                53.34,
+                82.55
+              ]
+            },
+            {
+              "port": "F03_XLR_N",
+              "before": [
+                53.34,
+                100.33
+              ],
+              "after": [
+                53.34,
+                99.06
+              ]
+            },
+            {
+              "port": "F03_XLR_P",
+              "before": [
+                53.34,
+                95.25
+              ],
+              "after": [
+                53.34,
+                96.52
+              ]
+            },
+            {
+              "port": "F03_TRS_N",
+              "before": [
+                53.34,
+                114.3
+              ],
+              "after": [
+                53.34,
+                113.03
+              ]
+            },
+            {
+              "port": "F03_TRS_P",
+              "before": [
+                53.34,
+                109.22
+              ],
+              "after": [
+                53.34,
+                110.49
+              ]
+            },
+            {
+              "port": "F04_XLR_N",
+              "before": [
+                53.34,
+                128.27
+              ],
+              "after": [
+                53.34,
+                127.0
+              ]
+            },
+            {
+              "port": "F04_XLR_P",
+              "before": [
+                53.34,
+                123.19
+              ],
+              "after": [
+                53.34,
+                124.46
+              ]
+            },
+            {
+              "port": "F04_TRS_N",
+              "before": [
+                53.34,
+                142.24
+              ],
+              "after": [
+                53.34,
+                140.97
+              ]
+            },
+            {
+              "port": "F04_TRS_P",
+              "before": [
+                53.34,
+                137.16
+              ],
+              "after": [
+                53.34,
+                138.43
+              ]
+            },
+            {
+              "port": "F05_XLR_N",
+              "before": [
+                53.34,
+                156.21
+              ],
+              "after": [
+                53.34,
+                154.94
+              ]
+            },
+            {
+              "port": "F05_XLR_P",
+              "before": [
+                53.34,
+                151.13
+              ],
+              "after": [
+                53.34,
+                152.4
+              ]
+            },
+            {
+              "port": "F05_TRS_N",
+              "before": [
+                53.34,
+                170.18
+              ],
+              "after": [
+                53.34,
+                168.91
+              ]
+            },
+            {
+              "port": "F05_TRS_P",
+              "before": [
+                53.34,
+                165.1
+              ],
+              "after": [
+                53.34,
+                166.37
+              ]
+            },
+            {
+              "port": "F06_XLR_N",
+              "before": [
+                53.34,
+                184.15
+              ],
+              "after": [
+                53.34,
+                182.88
+              ]
+            },
+            {
+              "port": "F06_XLR_P",
+              "before": [
+                53.34,
+                179.07
+              ],
+              "after": [
+                53.34,
+                180.34
+              ]
+            },
+            {
+              "port": "F06_TRS_N",
+              "before": [
+                53.34,
+                198.12
+              ],
+              "after": [
+                53.34,
+                196.85
+              ]
+            },
+            {
+              "port": "F06_TRS_P",
+              "before": [
+                53.34,
+                193.04
+              ],
+              "after": [
+                53.34,
+                194.31
+              ]
+            },
+            {
+              "port": "MAIN_L_N",
+              "before": [
+                53.34,
+                212.09
+              ],
+              "after": [
+                53.34,
+                210.82
+              ]
+            },
+            {
+              "port": "MAIN_L_P",
+              "before": [
+                53.34,
+                207.01
+              ],
+              "after": [
+                53.34,
+                208.28
+              ]
+            }
+          ]
+        },
+        "Section_03": {
+          "scanned": 6,
+          "units": [],
+          "drawn": 0,
+          "plot": "BETTY-TOP-Section_03.svg"
+        }
+      },
+      "powerPortRepairs": {},
+      "powerPortConflicts": {}
+    },
+    "sourceHashes": {
+      "BETTY-TOP.kicad_pro": "c5f2aabdc58fa44351004cf10715917e46157b68bc34a5de370ef8fcc27066ed",
+      "BETTY-TOP.kicad_sch": "bd9aca364fe63ad97f489453005d5e0fbe3c27beda837bd6a4fbe3f0b2e8c14a",
+      "J8.kicad_sch": "9ddfb8a81e1c7736b6570155bed6fc376333a510da621766ef1f8375994427b3",
+      "libraries/01-SCStudio_Power.kicad_sym": "e54373898303a0a65cd9a3a6145c3057bc396b9570adf9fcc4309ff7519a83d8",
+      "libraries/02-Studio_Connector.kicad_sym": "32744981b2bc573c25f13c218b61dd4e8a4599954e49a216de6f01a83296cd0e",
+      "Section_01.kicad_sch": "b4a9a3caebb0af99cb4414980aa01b267945a71945c24832520bfe41a8360d58",
+      "Section_03.kicad_sch": "0fd060526139adfa5d24fd0b7ee9a06426b03ea1e0b75e8b49de11e00425fd6f",
+      "sym-lib-table": "feef0574bcd0581ffd25a0ca332eadb10392e5249340d99e813eee2c9a029c53"
+    }
+  }
 }

@@ -25,7 +25,7 @@ module tb_power;
             ok=$fscanf(f,"%h %d %d %d\n",word,m,r,a);
             if(ok==4) begin apply(word,{m[0],r[0],a[0]}); n=n+1; end
         end
-        if(n!=18) begin $display("FAIL missing firmware vectors"); $finish; end
+        if(n!=22) begin $display("FAIL missing firmware vectors"); $finish; end
         for (i=0;i<1024;i=i+1) begin
             apply(32'hb7d00003,3'b100);
             // Only documented low-bit combinations are legal. Each word
@@ -33,8 +33,8 @@ module tb_power;
             case(i)
                 5,3,139,267,523: apply(32'hb7d00000+i,3'b100);
                 19,155,283,539: apply(32'hb7d00000+i,3'b110);
-                37,35,43,75: apply(32'hb7d00000+i,3'b101);
-                51,59,91: apply(32'hb7d00000+i,3'b111);
+                37,35,75,107,171,299,555: apply(32'hb7d00000+i,3'b101);
+                51,91,123,187,315,571: apply(32'hb7d00000+i,3'b111);
                 default: apply(32'hb7d00000+i,0);
             endcase
         end

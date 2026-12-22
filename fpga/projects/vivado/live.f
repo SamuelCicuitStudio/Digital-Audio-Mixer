@@ -10,6 +10,7 @@ rtl/mixer/bus_mac.v
 rtl/routing/route_table.v
 rtl/top/betty_fabric.v
 rtl/synchronization/frame_fifo.v
+rtl/audio_interfaces/fx3_pcm.v
 rtl/audio_interfaces/serial_audio.v
 rtl/audio_interfaces/audio_bridge.v
 rtl/core/crc32_byte.v
@@ -36,4 +37,7 @@ rtl/live/live_room.v
 rtl/live/live_ring.v
 rtl/live/live_console.v
 rtl/live/live_spi.v
+rtl/ethernet/phy_mdio.v
+rtl/ethernet/rgmii_rx.v
+rtl/ethernet/rgmii_tx.v
 projects/vivado/betty_c1_live.v

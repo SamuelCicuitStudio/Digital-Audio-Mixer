@@ -17,7 +17,7 @@ The [Win32 application](src/desktop.cpp) loads local HTML, scripts, fonts and ar
 | Part | Location or plan |
 | --- | --- |
 | Session and discovery | [src/session.hpp](src/session.hpp) groups observations by serial, keeps the active control path and rejects late replies from previous connections. |
-| Permissions | The offline session requires authentication and a current snapshot. Only an administrator connected through NETWORK or USB management may request Wi-Fi shutdown. The STM32 must verify every request independently. |
+| Permissions | The offline session requires authentication and a current snapshot. Only an administrator connected through NETWORK over Ethernet may request Wi-Fi shutdown. The STM32 must verify every request independently. |
 | Tests | [tests/test_session.cpp](tests/test_session.cpp) covers discovery, three roles on three paths, stale snapshots and disconnect. |
 | Mixer UI | Reuse the [browser console](../../../../control-ui/README.md) and its local assets in the installed client. Add real discovery, transport, pairing, meters, scenes, patch review, device status and approved update upload. |
 

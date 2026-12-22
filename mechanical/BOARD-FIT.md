@@ -17,7 +17,7 @@ The [CORE coordinates](../hardware/studio/CORE/locations.csv) start at the rear 
 1. Start with **Exploded** to see the two long jack boards, the CORE mezzanine, rear sockets on MAIN and the three small boards at the right. Exploded spacing is illustrative. **Inside** restores the fitted positions.
 2. Choose **Front cluster** and then **Side**. The network jack sits beside the antenna and LED. Both USB-C ports share the middle shelf. The jack and level control share the bottom board.
 3. Select a board and use **Show board dimensions**. Select a connector to highlight its location, read the mechanical reference point and see which way it faces. **Fixings** highlights the proposed mounting centres.
-4. Return to **All boards**, select a cable, then choose **Below** or **Rear**. W03, W04, W08 and W13 approach MAIN from below. **Case** shows the lower shell and handles. **Panels** fits the two loose plates. Drag to orbit, use the wheel to zoom and Shift-drag to pan.
+4. Return to **All boards**, select a cable, then choose **Below** or **Rear**. W03, W04, W08, W13 and W15 approach MAIN from below. **Case** shows the lower shell and handles. **Panels** fits the two loose plates. Drag to orbit, use the wheel to zoom and Shift-drag to pan.
 
 [![Inside the revised mixer with cable paths and the seven board locations](board-view.png)](board-fit.html)
 
@@ -36,7 +36,7 @@ The new 26.5 mm row pitch recovers 9.7 mm at the right edge of Main. Both comput
 | 20 × 14 | 1.50 | 1.18 | Under 1 mm elsewhere. Check tolerances. |
 | 22 × 14 | −0.50 | 1.18 | Pair interferes |
 
-[The regression test](access.py) uses the same exported axes for every cable size. Two 22 mm wide plugs interfere with each other. An 18 mm tall plug at USB / PD intrudes 0.82 mm into the LEVEL grip allowance.
+[The regression test](access.py) uses the same exported axes for every cable size. Two 22 mm wide plugs interfere with each other. An 18 mm tall plug at HOST intrudes 0.82 mm into the LEVEL grip allowance.
 
 ## Board schedule
 
@@ -74,8 +74,8 @@ Every blank is 1.60 mm thick. Local u, v, normal start at the minimum corner. Al
 | Main L and R | 179.5 | 57 and 23 | [NC3MAH](https://www.neutrik.com/en/product/nc3mah) follows the same orientation as its row. |
 | RF | 226.5 | 69 | Bulkhead with panel nut. Provide anti-rotation and strain relief. No RF carrier. |
 | NETWORK | 207.25 | 57.5 | [NE8FBH-M-Gb](https://www.neutrik.com/en/product/ne8fbh-m-gb) upright with two flange screws. |
-| PCIe / AC | 202 | 33.18 | Left USB-C. AC-only native audio target. Trial opening 10.2 × 4.7. |
-| USB / PD | 223.5 | 33.18 | Right USB-C. STM32 audio, control, PD and peripherals. Same trial opening. |
+| COMPUTER | 202 | 33.18 | Left USB-C. USB 3.0 DAW audio and PD input. Trial opening 10.2 × 4.7. |
+| HOST | 223.5 | 33.18 | Right USB-C. STM32 accessories and AC-powered charging. Same trial opening. |
 | LEVEL | 223.5 | 13 | Shaft forward. Support behind RV1 at X 223.5, D 20. |
 | PHONES | 202 | 13 | Pins down. Secure with [NRJ-NUT-MK](https://www.neutrik.com/en/product/nrj-nut-mk). |
 | LINK A and B | 132 and 100 | 40 | [NE8FDH-M-Gb](https://www.neutrik.com/en/product/ne8fdh-m-gb) toward rear. From outside rear left A is 106, B is 138. Flanges leave a 6 mm gap. |
@@ -107,14 +107,15 @@ The route lengths below follow the illustrated guide paths between exits. They e
 | W04 | HP top at X 223.5 | Underside at X 217.5 | 69.7 | Fit before USB. Pass outside P2 and below W13. |
 | W05 | NET top at X 207.25 | Top face at X 212 | 75.5 | Lift above the service space. |
 | W08 | USB underside at D 31.05 | MAIN underside at D 59.6 | 29.7 | X 213.25. Recheck contact faces, pin order and flex bend. |
-| W13 | USB captive pair, X 222.25 | Underside J113 at X 198.5 | 91.9 | Clamp the pair, then turn around the right edge of MAIN. |
+| W13 | USB J4 input pair, X 224.6 | Underside J113 at X 198.5 | 91.6 | Clamp the pair, then turn around the right edge of MAIN. |
+| W15 | USB J6 HOST pair, X 201.5 | Underside J115 at X 178.5 | 69.6 | Proposed path under the front edge of MAIN. Check the wire bend under the housing. |
 | W14 | Front STATUS at X 226.5 | MAIN J114 at X 223 | 66.9 | Insulate and strain-relieve the pixel leads. |
 | W09 | RPS-65-24 CN2 | J109, top face at X 98 | 50.4 | Isolated 24 V. Trial 4-position VH to 2-position VH. Verify the termination, cable bend and service length. |
 | W10 | Panel bulkhead | Top access near X 187 | 112.7 | Direct coax lead above NET. Allow for the actual bulkhead tail, clip and module socket. |
 | W11 | 5 V exhaust | J110, top face at X 93.81 | 125.3 | Four wires. Keep clear of blades and retain in the low voltage space. |
 | W12 | Insulated inlet probe | J111, top face at X 107 | 72.1 | Passive NTC. Check the clip against the real air stream. |
 
-**W13 power pair.** Verify polarity against the electrical design and the new USB board origin. Check the clamp, insulation, connector derating and temperature rise. W08 carries signals only.
+**W13 and W15 power pairs.** W13 brings power in from COMPUTER. W15 provides HOST power only when AC is available and the controller grants it. The [W15 connector proposal](../hardware/USB-REVIEW.md) reserves a three-position housing with an empty third cavity. Its centre is at X 178.5, depth 68.0 mm. Leave both feeds disconnected pending verification. Verify polarity against the electrical design and the new USB board origin. Check the clamp, insulation, connector derating and temperature rise. W08 carries signals only.
 
 **Mechanical candidates.** The [FH12-40S-0.5SH(92) manufacturer page](https://www.hirose.com/en/product/p/CL0586-0527-7-92) lists its replacement. The model reserves 24.1 × 6.5 × 2 mm for the [FH12-40S-0.5SH(55)](https://www.hirose.com/en/product/p/CL0586-0527-7-55). The depth is a planning allowance. Confirm the open actuator sweep. W04, W05 and W14 use [JST ZH](https://www.jst-mfg.com/product/pdf/eng/eZH.pdf) family envelopes. Check mated plugs, wire exits and vendor drawings. The proposed W09 [VH](https://www.jst-mfg.com/product/pdf/eng/eVH.pdf) location and W10 module seat are provisional. This is a mechanical comparison only.
 
@@ -123,7 +124,7 @@ The route lengths below follow the illustrated guide paths between exits. They e
 1. Test the two LINK sockets in a loose rear plate. Trial-fit MAIN on all four posts with the plate still adjustable. Check the two bottom flange fixings against the edge recesses. Align the flanges before tightening.
 2. Bench-fit the upper and lower jack rows to the loose front panel. Test opposing pin projection and the release tabs. Attach the two flat tails while both row latches are reachable.
 3. Prepare the front cluster outside the shell. Seat PHONES with its retaining ring loose. Fit the level knob last. Check the side bracket against PHONES, then fit NET above the shelf. Confirm the wire paths with the real mating housings.
-4. With the panels still free, connect W03, W04, W08 and W13 from below before lowering MAIN. Check both sides of P2, then bring the front and rear plates into their grooves together. A fixture may be necessary. Test whether this motion works with production-length cables.
+4. With the panels still free, connect W03, W04, W08, W13 and W15 from below before lowering MAIN. Check both sides of P2, then bring the front and rear plates into their grooves together. A fixture may be necessary. Test whether this motion works with production-length cables.
 5. Secure the side bracket and panel hardware, then attach the top-accessible tails, NET lead and antenna lead. Recheck latch access and knob travel. Check the supply carrier, fan access and W09 with an inert fit model. Leave all mains wiring out.
 
 ## Clearances and outstanding decisions
@@ -136,7 +137,8 @@ The portable [STEP](board-fit.step) and viewer use project-created bodies and gr
 | W08 to P2 | 1.20 mm | Test cable jacket, strain relief and post fastener. |
 | TOP to NET | 1.00 mm | Check edge tolerances, flange seating and assembly order. |
 | W08 to MAIN | 1.00 mm | Check flex bend and clearance at the leading edge. |
-| W13 to USB blank | 1.166 mm | Check the captive pair and its bend. |
+| W15 to USB blank | 0.881 | Check the HOST bend and assembly tolerance. |
+| W13 to USB blank | 1.14 | Check the captive pair and its bend. |
 | Opposing Main L/R pin tips | 1.80 mm | Include solder, projection differences and board tolerances. |
 | Right wall and carriers | 1 mm from USB and HP to X 232.5 planning limit | Check side plates and bracket fastening. |
 

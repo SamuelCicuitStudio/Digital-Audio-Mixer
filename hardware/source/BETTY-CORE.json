@@ -1,14 +1,8 @@
 {
   "name": "BETTY-CORE",
-  "revision": "C2",
+  "revision": "C3",
   "title": "Controller / FPGA, supervisor and memory",
   "annotations": [
-    {
-      "kind": "design",
-      "ref": "U1",
-      "text": "1V8 banks. PCIe x1 uses channel 3. Keep spare GPIO high impedance.",
-      "source": "FPGA physical map"
-    },
     {
       "kind": "design",
       "ref": "U2",
@@ -50,24 +44,6 @@
       "ref": "U89",
       "text": "Never enable with an external J201 probe. Keep the U4 factory image unchanged.",
       "source": "Offline update contract"
-    },
-    {
-      "kind": "design",
-      "ref": "U93",
-      "text": "PERST held low. Require clock, rails and approved router reset source.",
-      "source": "Host review"
-    },
-    {
-      "kind": "pcb",
-      "ref": "U94",
-      "text": "Review noise, ramp, load and heat. Place 100R at U1 F8. Bypass both GTP rails at U1.",
-      "source": "AMD UG482"
-    },
-    {
-      "kind": "design",
-      "ref": "U95",
-      "text": "Do not fit. Confirm clock direction, jitter and SSC before enabling PCIe.",
-      "source": "Si52112 B3"
     },
     {
       "ref": "U10",
@@ -142,16 +118,22 @@
       "source": "Samtec SEAM fig 6"
     },
     {
-      "kind": "pcb",
-      "ref": "J402",
-      "text": "Unused RX pairs terminate at MAIN. TX and reference stay open.",
-      "source": "UG482 table 5-6"
+      "kind": "design",
+      "ref": "U1",
+      "text": "1V8 GPIO. Bank 35 carries 16 GPIF data and five interface signals. Keep unused GPIO high impedance.",
+      "source": "FX3 pin contract"
     },
     {
-      "kind": "pcb",
+      "kind": "design",
       "ref": "U1",
-      "text": "Keep C759 and C760 at D7 and C7. Match the PCIe pair.",
-      "source": "PCIe transmit path"
+      "text": "Quad 216 unused. Ground RX, analog supplies and RREF. Float TX and reference clock pairs.",
+      "source": "AMD UG482 table 5-4"
+    },
+    {
+      "kind": "design",
+      "ref": "J402",
+      "text": "GPIF to MAIN J302. FX_PCLK is the 50.4 MHz input from FX3. Check setup, hold and turnaround.",
+      "source": "FX3 pin contract"
     }
   ],
   "intent": {
@@ -171,9 +153,9 @@
           [
             "A1",
             "IO_L1N_T0_AD4N_35",
-            "J402_FPGA7",
+            "FX_DQ[7]",
             "bidirectional",
-            "Bank 35"
+            "FX3 data"
           ],
           [
             "A2",
@@ -190,7 +172,7 @@
           [
             "A4",
             "MGTPTXN0_216",
-            "MGTPTXN0",
+            null,
             "bidirectional",
             "Bank 216"
           ],
@@ -203,7 +185,7 @@
           [
             "A6",
             "MGTPTXN2_216",
-            "MGTPTXN2",
+            null,
             "bidirectional",
             "Bank 216"
           ],
@@ -216,7 +198,7 @@
           [
             "A8",
             "MGTPRXN0_216",
-            "MGTPRXN0",
+            "GND",
             "bidirectional",
             "Bank 216"
           ],
@@ -229,7 +211,7 @@
           [
             "A10",
             "MGTPRXN2_216",
-            "MGTPRXN2",
+            "GND",
             "bidirectional",
             "Bank 216"
           ],
@@ -248,9 +230,9 @@
           [
             "A13",
             "IO_L10P_T1_16",
-            "PCIE_PERST_N",
+            "J401_SPARE_A13",
             "bidirectional",
-            "PCIE"
+            "Bank 16"
           ],
           [
             "A14",
@@ -615,16 +597,16 @@
           [
             "B1",
             "IO_L1P_T0_AD4P_35",
-            "J402_FPGA6",
+            "FX_DQ[6]",
             "bidirectional",
-            "Bank 35"
+            "FX3 data"
           ],
           [
             "B2",
             "IO_L2N_T0_AD12N_35",
-            "J402_FPGA5",
+            "FX_DQ[5]",
             "bidirectional",
-            "Bank 35"
+            "FX3 data"
           ],
           [
             "B3",
@@ -635,53 +617,53 @@
           [
             "B4",
             "MGTPTXP0_216",
-            "MGTPTXP0",
+            null,
             "bidirectional",
             "Bank 216"
           ],
           [
             "B5",
             "MGTAVTT",
-            "MGTAVTT",
+            "GND",
             "power_in"
           ],
           [
             "B6",
             "MGTPTXP2_216",
-            "MGTPTXP2",
+            null,
             "bidirectional",
             "Bank 216"
           ],
           [
             "B7",
             "MGTAVTT",
-            "MGTAVTT",
+            "GND",
             "power_in"
           ],
           [
             "B8",
             "MGTPRXP0_216",
-            "MGTPRXP0",
+            "GND",
             "bidirectional",
             "Bank 216"
           ],
           [
             "B9",
             "MGTAVTT",
-            "MGTAVTT",
+            "GND",
             "power_in"
           ],
           [
             "B10",
             "MGTPRXP2_216",
-            "MGTPRXP2",
+            "GND",
             "bidirectional",
             "Bank 216"
           ],
           [
             "B11",
             "MGTAVTT",
-            "MGTAVTT",
+            "GND",
             "power_in"
           ],
           [
@@ -767,9 +749,9 @@
           [
             "C2",
             "IO_L2P_T0_AD12P_35",
-            "J402_FPGA4",
+            "FX_DQ[4]",
             "bidirectional",
-            "Bank 35"
+            "FX3 data"
           ],
           [
             "C3",
@@ -780,13 +762,13 @@
           [
             "C4",
             "MGTAVTT",
-            "MGTAVTT",
+            "GND",
             "power_in"
           ],
           [
             "C5",
             "MGTPTXN1_216",
-            "MGTPTXN1",
+            null,
             "bidirectional",
             "Bank 216"
           ],
@@ -799,22 +781,22 @@
           [
             "C7",
             "MGTPTXN3_216",
-            "PCIE_TX_N",
+            null,
             "bidirectional",
-            "PCIE"
+            "Bank 216"
           ],
           [
             "C8",
             "MGTAVTT",
-            "MGTAVTT",
+            "GND",
             "power_in"
           ],
           [
             "C9",
             "MGTPRXN3_216",
-            "PCIE_RX_N",
+            "GND",
             "bidirectional",
-            "PCIE"
+            "Bank 216"
           ],
           [
             "C10",
@@ -825,7 +807,7 @@
           [
             "C11",
             "MGTPRXN1_216",
-            "MGTPRXN1",
+            "GND",
             "bidirectional",
             "Bank 216"
           ],
@@ -906,16 +888,16 @@
           [
             "D1",
             "IO_L3N_T0_DQS_AD5N_35",
-            "J402_FPGA3",
+            "FX_DQ[3]",
             "bidirectional",
-            "Bank 35"
+            "FX3 data"
           ],
           [
             "D2",
             "IO_L4N_T0_35",
-            "J402_FPGA1",
+            "FX_DQ[1]",
             "bidirectional",
-            "Bank 35"
+            "FX3 data"
           ],
           [
             "D3",
@@ -932,22 +914,22 @@
           [
             "D5",
             "MGTPTXP1_216",
-            "MGTPTXP1",
+            null,
             "bidirectional",
             "Bank 216"
           ],
           [
             "D6",
             "MGTAVCC",
-            "MGTAVCC",
+            "GND",
             "power_in"
           ],
           [
             "D7",
             "MGTPTXP3_216",
-            "PCIE_TX_P",
+            null,
             "bidirectional",
-            "PCIE"
+            "Bank 216"
           ],
           [
             "D8",
@@ -958,20 +940,20 @@
           [
             "D9",
             "MGTPRXP3_216",
-            "PCIE_RX_P",
+            "GND",
             "bidirectional",
-            "PCIE"
+            "Bank 216"
           ],
           [
             "D10",
             "MGTAVCC",
-            "MGTAVCC",
+            "GND",
             "power_in"
           ],
           [
             "D11",
             "MGTPRXP1_216",
-            "MGTPRXP1",
+            "GND",
             "bidirectional",
             "Bank 216"
           ],
@@ -1052,16 +1034,16 @@
           [
             "E1",
             "IO_L3P_T0_DQS_AD5P_35",
-            "J402_FPGA2",
+            "FX_DQ[2]",
             "bidirectional",
-            "Bank 35"
+            "FX3 data"
           ],
           [
             "E2",
             "IO_L4P_T0_35",
-            "J402_FPGA0",
+            "FX_DQ[0]",
             "bidirectional",
-            "Bank 35"
+            "FX3 data"
           ],
           [
             "E3",
@@ -1085,9 +1067,9 @@
           [
             "E6",
             "MGTREFCLK0N_216",
-            "PCIE_REF_N",
+            null,
             "bidirectional",
-            "PCIE"
+            "Bank 216"
           ],
           [
             "E7",
@@ -1098,7 +1080,7 @@
           [
             "E8",
             "MGTAVCC",
-            "MGTAVCC",
+            "GND",
             "power_in"
           ],
           [
@@ -1110,7 +1092,7 @@
           [
             "E10",
             "MGTREFCLK1N_216",
-            "MGTREFCLK1N",
+            null,
             "bidirectional",
             "Bank 216"
           ],
@@ -1230,33 +1212,33 @@
           [
             "F6",
             "MGTREFCLK0P_216",
-            "PCIE_REF_P",
+            null,
             "bidirectional",
-            "PCIE"
+            "Bank 216"
           ],
           [
             "F7",
             "MGTAVCC",
-            "MGTAVCC",
+            "GND",
             "power_in"
           ],
           [
             "F8",
             "MGTRREF_216",
-            "MGTRREF",
+            "GND",
             "passive",
-            "MGTRREF"
+            "Bank 216"
           ],
           [
             "F9",
             "MGTAVCC",
-            "MGTAVCC",
+            "GND",
             "power_in"
           ],
           [
             "F10",
             "MGTREFCLK1P_216",
-            "MGTREFCLK1P",
+            null,
             "bidirectional",
             "Bank 216"
           ],
@@ -1666,9 +1648,9 @@
           [
             "J6",
             "IO_L17N_T2_35",
-            "J402_FPGA41",
+            "FX_READ",
             "bidirectional",
-            "Bank 35"
+            "FX3 control"
           ],
           [
             "J7",
@@ -1798,9 +1780,9 @@
           [
             "K4",
             "IO_L13P_T2_MRCC_35",
-            "J402_FPGA48",
+            "FX_PCLK",
             "bidirectional",
-            "Bank 35"
+            "FX3 control"
           ],
           [
             "K5",
@@ -1811,9 +1793,9 @@
           [
             "K6",
             "IO_L17P_T2_35",
-            "J402_FPGA40",
+            "FX_ONLINE",
             "bidirectional",
-            "Bank 35"
+            "FX3 control"
           ],
           [
             "K7",
@@ -1942,16 +1924,16 @@
           [
             "L4",
             "IO_L18N_T2_35",
-            "J402_FPGA39",
+            "FX_DQ[15]",
             "bidirectional",
-            "Bank 35"
+            "FX3 data"
           ],
           [
             "L5",
             "IO_L18P_T2_35",
-            "J402_FPGA38",
+            "FX_DQ[14]",
             "bidirectional",
-            "Bank 35"
+            "FX3 data"
           ],
           [
             "L6",
@@ -2075,16 +2057,16 @@
           [
             "M2",
             "IO_L16N_T2_35",
-            "J402_FPGA43",
+            "FX_READY",
             "bidirectional",
-            "Bank 35"
+            "FX3 control"
           ],
           [
             "M3",
             "IO_L16P_T2_35",
-            "J402_FPGA42",
+            "FX_STROBE",
             "bidirectional",
-            "Bank 35"
+            "FX3 control"
           ],
           [
             "M4",
@@ -2226,16 +2208,16 @@
           [
             "N3",
             "IO_L19N_T3_VREF_35",
-            "J402_FPGA37",
+            "FX_DQ[13]",
             "bidirectional",
-            "Bank 35"
+            "FX3 data"
           ],
           [
             "N4",
             "IO_L19P_T3_35",
-            "J402_FPGA36",
+            "FX_DQ[12]",
             "bidirectional",
-            "Bank 35"
+            "FX3 data"
           ],
           [
             "N5",
@@ -2358,9 +2340,9 @@
           [
             "P1",
             "IO_L20N_T3_35",
-            "J402_FPGA35",
+            "FX_DQ[11]",
             "bidirectional",
-            "Bank 35"
+            "FX3 data"
           ],
           [
             "P2",
@@ -2378,16 +2360,16 @@
           [
             "P4",
             "IO_L21N_T3_DQS_35",
-            "J402_FPGA33",
+            "FX_DQ[9]",
             "bidirectional",
-            "Bank 35"
+            "FX3 data"
           ],
           [
             "P5",
             "IO_L21P_T3_DQS_35",
-            "J402_FPGA32",
+            "FX_DQ[8]",
             "bidirectional",
-            "Bank 35"
+            "FX3 data"
           ],
           [
             "P6",
@@ -2503,9 +2485,9 @@
           [
             "R1",
             "IO_L20P_T3_35",
-            "J402_FPGA34",
+            "FX_DQ[10]",
             "bidirectional",
-            "Bank 35"
+            "FX3 data"
           ],
           [
             "R2",
@@ -3390,7 +3372,7 @@
       },
       {
         "reference": "U2",
-        "title": "Supervisor and USB",
+        "title": "Supervisor and USB HOST",
         "part": "STM32H7S3L8H6",
         "fields": {
           "Datasheet": "https://www.st.com/resource/en/datasheet/stm32h7s3l8.pdf",
@@ -3457,7 +3439,7 @@
           [
             "A9",
             "PM6",
-            "USB_DP",
+            "HOST_DP",
             "bidirectional",
             "USB"
           ],
@@ -3560,7 +3542,7 @@
           [
             "B9",
             "PM5",
-            "USB_DM",
+            "HOST_DM",
             "bidirectional",
             "USB"
           ],
@@ -6943,210 +6925,6 @@
         ]
       },
       {
-        "reference": "U93",
-        "title": "PCIe reset / 1V8",
-        "part": "SN74LVC1G17DBVR",
-        "fields": {
-          "Manufacturer": "Texas Instruments",
-          "MPN": "SN74LVC1G17DBVR",
-          "Datasheet": "https://www.ti.com/lit/ds/symlink/sn74lvc1g17.pdf",
-          "Footprint": "Package_TO_SOT_SMD:SOT-23-5"
-        },
-        "pins": [
-          [
-            "1",
-            "NC",
-            null,
-            "passive"
-          ],
-          [
-            "2",
-            "A",
-            "HOST_RESET_N",
-            "passive"
-          ],
-          [
-            "3",
-            "GND",
-            "GND",
-            "passive"
-          ],
-          [
-            "4",
-            "Y",
-            "PCIE_PERST_N",
-            "passive"
-          ],
-          [
-            "5",
-            "VCC",
-            "1V8",
-            "power_in"
-          ]
-        ]
-      },
-      {
-        "reference": "U94",
-        "title": "GTP termination / 1V2",
-        "part": "AP2112K-1.2TRG1",
-        "fields": {
-          "Manufacturer": "Diodes Incorporated",
-          "MPN": "AP2112K-1.2TRG1",
-          "Datasheet": "https://www.diodes.com/assets/Datasheets/AP2112.pdf",
-          "Footprint": "Package_TO_SOT_SMD:SOT-23-5"
-        },
-        "pins": [
-          [
-            "1",
-            "VIN",
-            "3V3",
-            "passive"
-          ],
-          [
-            "2",
-            "GND",
-            "GND",
-            "passive"
-          ],
-          [
-            "3",
-            "EN",
-            "3V3",
-            "passive"
-          ],
-          [
-            "4",
-            "NC",
-            null,
-            "passive"
-          ],
-          [
-            "5",
-            "VOUT",
-            "MGTAVTT",
-            "power_out"
-          ]
-        ]
-      },
-      {
-        "reference": "Y5",
-        "title": "PCIe clock input",
-        "part": "ASV-25.000MHZ-EJ-T",
-        "fields": {
-          "Manufacturer": "Abracon",
-          "MPN": "ASV-25.000MHZ-EJ-T",
-          "Datasheet": "https://abracon.com/Oscillators/ASV.pdf",
-          "Footprint": "Oscillator:Oscillator_SMD_Abracon_ASV-4Pin_7.0x5.1mm"
-        },
-        "pins": [
-          [
-            "1",
-            "OE",
-            "3V3",
-            "passive"
-          ],
-          [
-            "2",
-            "GND",
-            "GND",
-            "passive"
-          ],
-          [
-            "3",
-            "OUT",
-            "HOST_25M",
-            "passive"
-          ],
-          [
-            "4",
-            "VDD",
-            "3V3",
-            "passive"
-          ]
-        ]
-      },
-      {
-        "reference": "U95",
-        "title": "Common 100 MHz",
-        "part": "SI52112-B3-GM2R",
-        "fields": {
-          "Manufacturer": "Silicon Labs",
-          "MPN": "SI52112-B3-GM2R",
-          "Datasheet": "https://datasheet.octopart.com/SI52112-B3-GM2-Silicon-Laboratories-datasheet-26355162.pdf",
-          "Assembly": "HOLD - check EP and clock termination",
-          "Footprint": "Package_DFN_QFN:DFN-10-1EP_3x3mm_P0.5mm_EP1.65x2.38mm"
-        },
-        "pins": [
-          [
-            "1",
-            "VDD",
-            "3V3",
-            "passive"
-          ],
-          [
-            "2",
-            "XOUT",
-            null,
-            "passive"
-          ],
-          [
-            "3",
-            "XIN",
-            "HOST_25M",
-            "passive"
-          ],
-          [
-            "4",
-            "VSS",
-            "GND",
-            "passive"
-          ],
-          [
-            "5",
-            "VSS",
-            "GND",
-            "passive"
-          ],
-          [
-            "6",
-            "CLK1_P",
-            "GTP_CLK_P",
-            "passive"
-          ],
-          [
-            "7",
-            "CLK1_N",
-            "GTP_CLK_N",
-            "passive"
-          ],
-          [
-            "8",
-            "CLK2_P",
-            "HOST_REF_P",
-            "passive"
-          ],
-          [
-            "9",
-            "CLK2_N",
-            "HOST_REF_N",
-            "passive"
-          ],
-          [
-            "10",
-            "VDD",
-            "3V3",
-            "passive"
-          ],
-          [
-            "11",
-            "EP",
-            "GND",
-            "passive"
-          ]
-        ],
-        "dnp": true
-      },
-      {
         "reference": "J401",
         "title": "Front array to MAIN J301",
         "part": "SEAM-50-03.0-L-06-2-A-K-TR",
@@ -7415,7 +7193,7 @@
           [
             "A37",
             "A37",
-            "HOST_RESET_N",
+            "J401_SPARE_A13",
             "passive",
             "Row A"
           ],
@@ -7429,14 +7207,14 @@
           [
             "A39",
             "A39",
-            "HOST_REF_N",
+            null,
             "passive",
             "Row A"
           ],
           [
             "A40",
             "A40",
-            "HOST_REF_P",
+            null,
             "passive",
             "Row A"
           ],
@@ -7450,14 +7228,14 @@
           [
             "A42",
             "A42",
-            "PCIE_RX_N",
+            null,
             "passive",
             "Row A"
           ],
           [
             "A43",
             "A43",
-            "PCIE_RX_P",
+            null,
             "passive",
             "Row A"
           ],
@@ -7471,14 +7249,14 @@
           [
             "A45",
             "A45",
-            "HOST_TX_N",
+            null,
             "passive",
             "Row A"
           ],
           [
             "A46",
             "A46",
-            "HOST_TX_P",
+            null,
             "passive",
             "Row A"
           ],
@@ -7492,14 +7270,14 @@
           [
             "A48",
             "A48",
-            "USB_DM",
+            "HOST_DM",
             "passive",
             "Row A"
           ],
           [
             "A49",
             "A49",
-            "USB_DP",
+            "HOST_DP",
             "passive",
             "Row A"
           ],
@@ -9647,28 +9425,28 @@
           [
             "B3",
             "B3",
-            "J402_FPGA0",
+            "FX_DQ[0]",
             "passive",
             "Row B"
           ],
           [
             "B4",
             "B4",
-            "J402_FPGA1",
+            "FX_DQ[1]",
             "passive",
             "Row B"
           ],
           [
             "B5",
             "B5",
-            "J402_FPGA2",
+            "FX_DQ[2]",
             "passive",
             "Row B"
           ],
           [
             "B6",
             "B6",
-            "J402_FPGA3",
+            "FX_DQ[3]",
             "passive",
             "Row B"
           ],
@@ -9689,28 +9467,28 @@
           [
             "B9",
             "B9",
-            "J402_FPGA4",
+            "FX_DQ[4]",
             "passive",
             "Row B"
           ],
           [
             "B10",
             "B10",
-            "J402_FPGA5",
+            "FX_DQ[5]",
             "passive",
             "Row B"
           ],
           [
             "B11",
             "B11",
-            "J402_FPGA6",
+            "FX_DQ[6]",
             "passive",
             "Row B"
           ],
           [
             "B12",
             "B12",
-            "J402_FPGA7",
+            "FX_DQ[7]",
             "passive",
             "Row B"
           ],
@@ -10186,14 +9964,14 @@
           [
             "C30",
             "C30",
-            "J402_FPGA32",
+            "FX_DQ[8]",
             "passive",
             "Row C"
           ],
           [
             "C31",
             "C31",
-            "J402_FPGA33",
+            "FX_DQ[9]",
             "passive",
             "Row C"
           ],
@@ -10214,28 +9992,28 @@
           [
             "C34",
             "C34",
-            "J402_FPGA34",
+            "FX_DQ[10]",
             "passive",
             "Row C"
           ],
           [
             "C35",
             "C35",
-            "J402_FPGA35",
+            "FX_DQ[11]",
             "passive",
             "Row C"
           ],
           [
             "C36",
             "C36",
-            "J402_FPGA36",
+            "FX_DQ[12]",
             "passive",
             "Row C"
           ],
           [
             "C37",
             "C37",
-            "J402_FPGA37",
+            "FX_DQ[13]",
             "passive",
             "Row C"
           ],
@@ -10256,28 +10034,28 @@
           [
             "C40",
             "C40",
-            "J402_FPGA38",
+            "FX_DQ[14]",
             "passive",
             "Row C"
           ],
           [
             "C41",
             "C41",
-            "J402_FPGA39",
+            "FX_DQ[15]",
             "passive",
             "Row C"
           ],
           [
             "C42",
             "C42",
-            "J402_FPGA40",
+            "FX_ONLINE",
             "passive",
             "Row C"
           ],
           [
             "C43",
             "C43",
-            "J402_FPGA41",
+            "FX_READ",
             "passive",
             "Row C"
           ],
@@ -10298,14 +10076,14 @@
           [
             "C46",
             "C46",
-            "J402_FPGA42",
+            "FX_STROBE",
             "passive",
             "Row C"
           ],
           [
             "C47",
             "C47",
-            "J402_FPGA43",
+            "FX_READY",
             "passive",
             "Row C"
           ],
@@ -10711,7 +10489,7 @@
           [
             "E5",
             "E5",
-            "J402_FPGA48",
+            "FX_PCLK",
             "passive",
             "Row E"
           ],
@@ -11236,14 +11014,14 @@
           [
             "F30",
             "F30",
-            "MGTPRXN2",
+            null,
             "passive",
             "Row F"
           ],
           [
             "F31",
             "F31",
-            "MGTPRXP2",
+            null,
             "passive",
             "Row F"
           ],
@@ -11257,14 +11035,14 @@
           [
             "F33",
             "F33",
-            "MGTPTXN2",
+            null,
             "passive",
             "Row F"
           ],
           [
             "F34",
             "F34",
-            "MGTPTXP2",
+            null,
             "passive",
             "Row F"
           ],
@@ -11278,14 +11056,14 @@
           [
             "F36",
             "F36",
-            "MGTPRXN1",
+            null,
             "passive",
             "Row F"
           ],
           [
             "F37",
             "F37",
-            "MGTPRXP1",
+            null,
             "passive",
             "Row F"
           ],
@@ -11299,14 +11077,14 @@
           [
             "F39",
             "F39",
-            "MGTPTXN1",
+            null,
             "passive",
             "Row F"
           ],
           [
             "F40",
             "F40",
-            "MGTPTXP1",
+            null,
             "passive",
             "Row F"
           ],
@@ -11320,14 +11098,14 @@
           [
             "F42",
             "F42",
-            "MGTPRXN0",
+            null,
             "passive",
             "Row F"
           ],
           [
             "F43",
             "F43",
-            "MGTPRXP0",
+            null,
             "passive",
             "Row F"
           ],
@@ -11341,14 +11119,14 @@
           [
             "F45",
             "F45",
-            "MGTPTXN0",
+            null,
             "passive",
             "Row F"
           ],
           [
             "F46",
             "F46",
-            "MGTPTXP0",
+            null,
             "passive",
             "Row F"
           ],
@@ -11362,14 +11140,14 @@
           [
             "F48",
             "F48",
-            "MGTREFCLK1N",
+            null,
             "passive",
             "Row F"
           ],
           [
             "F49",
             "F49",
-            "MGTREFCLK1P",
+            null,
             "passive",
             "Row F"
           ],
@@ -13789,358 +13567,6 @@
         "support": "U89"
       },
       {
-        "ref": "C758",
-        "kind": "C",
-        "value": "100n",
-        "between": [
-          "1V8",
-          "GND"
-        ],
-        "fields": {
-          "Manufacturer": "Yageo",
-          "MPN": "CC0603KRX7R9BB104",
-          "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
-          "Package": "0603",
-          "Tolerance": "10%",
-          "Dielectric": "X7R",
-          "Voltage": "50V",
-          "Footprint": "Capacitor_SMD:C_0603_1608Metric",
-          "Bypass target": "U93.5"
-        },
-        "support": "U93",
-        "supportPin": "U93.5"
-      },
-      {
-        "ref": "R600",
-        "kind": "R",
-        "value": "10K",
-        "between": [
-          "HOST_RESET_N",
-          "GND"
-        ],
-        "fields": {
-          "Manufacturer": "Yageo",
-          "MPN": "RC0603FR-0710KL",
-          "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-0710KL",
-          "Package": "0603",
-          "Tolerance": "1%",
-          "Power": "0.1W",
-          "Voltage": "75V",
-          "Footprint": "Resistor_SMD:R_0603_1608Metric"
-        },
-        "support": "U93"
-      },
-      {
-        "ref": "C759",
-        "kind": "C",
-        "value": "100n",
-        "between": [
-          "PCIE_TX_P",
-          "HOST_TX_P"
-        ],
-        "fields": {
-          "Manufacturer": "Yageo",
-          "MPN": "CC0603KRX7R9BB104",
-          "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
-          "Package": "0603",
-          "Tolerance": "10%",
-          "Dielectric": "X7R",
-          "Voltage": "50V",
-          "Footprint": "Capacitor_SMD:C_0603_1608Metric"
-        },
-        "support": "U1"
-      },
-      {
-        "ref": "C760",
-        "kind": "C",
-        "value": "100n",
-        "between": [
-          "PCIE_TX_N",
-          "HOST_TX_N"
-        ],
-        "fields": {
-          "Manufacturer": "Yageo",
-          "MPN": "CC0603KRX7R9BB104",
-          "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
-          "Package": "0603",
-          "Tolerance": "10%",
-          "Dielectric": "X7R",
-          "Voltage": "50V",
-          "Footprint": "Capacitor_SMD:C_0603_1608Metric"
-        },
-        "support": "U1"
-      },
-      {
-        "ref": "C761",
-        "kind": "C",
-        "value": "1u",
-        "between": [
-          "3V3",
-          "GND"
-        ],
-        "fields": {
-          "Manufacturer": "Yageo",
-          "MPN": "CC0603KRX7R8BB105",
-          "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R8BB105",
-          "Package": "0603",
-          "Tolerance": "10%",
-          "Dielectric": "X7R",
-          "Voltage": "25V",
-          "Footprint": "Capacitor_SMD:C_0603_1608Metric"
-        },
-        "support": "U94"
-      },
-      {
-        "ref": "C762",
-        "kind": "C",
-        "value": "1u",
-        "between": [
-          "MGTAVTT",
-          "GND"
-        ],
-        "fields": {
-          "Manufacturer": "Yageo",
-          "MPN": "CC0603KRX7R8BB105",
-          "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R8BB105",
-          "Package": "0603",
-          "Tolerance": "10%",
-          "Dielectric": "X7R",
-          "Voltage": "25V",
-          "Footprint": "Capacitor_SMD:C_0603_1608Metric"
-        },
-        "support": "U94"
-      },
-      {
-        "ref": "R601",
-        "kind": "R",
-        "value": "100R",
-        "between": [
-          "MGTRREF",
-          "MGTAVTT"
-        ],
-        "fields": {
-          "Manufacturer": "Yageo",
-          "MPN": "RC0603FR-07100RL",
-          "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-07100RL",
-          "Package": "0603",
-          "Tolerance": "1%",
-          "Power": "0.1W",
-          "Voltage": "75V",
-          "Footprint": "Resistor_SMD:R_0603_1608Metric"
-        },
-        "support": "U94"
-      },
-      {
-        "ref": "R602",
-        "kind": "R",
-        "value": "0R",
-        "between": [
-          "1V0",
-          "MGTAVCC"
-        ],
-        "fields": {
-          "Manufacturer": "Yageo",
-          "MPN": "RC0603JR-070RL",
-          "Datasheet": "https://yageogroup.com/download/specsheet/RC0603JR-070RL",
-          "Package": "0603",
-          "Tolerance": "5%",
-          "Power": "0.1W",
-          "Voltage": "75V",
-          "Current": "1A",
-          "Resistance limit": "<50mOhm",
-          "Footprint": "Resistor_SMD:R_0603_1608Metric"
-        },
-        "support": "U94"
-      },
-      {
-        "ref": "C763",
-        "kind": "C",
-        "value": "4.7u",
-        "between": [
-          "MGTAVCC",
-          "GND"
-        ],
-        "fields": {
-          "Manufacturer": "Yageo",
-          "MPN": "CC0805KKX7R8BB475",
-          "Datasheet": "https://yageogroup.com/download/specsheet/CC0805KKX7R8BB475",
-          "Package": "0805",
-          "Tolerance": "10%",
-          "Dielectric": "X7R",
-          "Voltage": "25V",
-          "Footprint": "Capacitor_SMD:C_0805_2012Metric",
-          "Bypass target": "U1.D6"
-        },
-        "support": "U1",
-        "supportPin": "U1.D6"
-      },
-      {
-        "ref": "C764",
-        "kind": "C",
-        "value": "100n",
-        "between": [
-          "MGTAVCC",
-          "GND"
-        ],
-        "fields": {
-          "Manufacturer": "Yageo",
-          "MPN": "CC0603KRX7R9BB104",
-          "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
-          "Package": "0603",
-          "Tolerance": "10%",
-          "Dielectric": "X7R",
-          "Voltage": "50V",
-          "Footprint": "Capacitor_SMD:C_0603_1608Metric",
-          "Bypass target": "U1.D10"
-        },
-        "support": "U1",
-        "supportPin": "U1.D10"
-      },
-      {
-        "ref": "C765",
-        "kind": "C",
-        "value": "4.7u",
-        "between": [
-          "MGTAVTT",
-          "GND"
-        ],
-        "fields": {
-          "Manufacturer": "Yageo",
-          "MPN": "CC0805KKX7R8BB475",
-          "Datasheet": "https://yageogroup.com/download/specsheet/CC0805KKX7R8BB475",
-          "Package": "0805",
-          "Tolerance": "10%",
-          "Dielectric": "X7R",
-          "Voltage": "25V",
-          "Footprint": "Capacitor_SMD:C_0805_2012Metric",
-          "Bypass target": "U1.B7"
-        },
-        "support": "U1",
-        "supportPin": "U1.B7"
-      },
-      {
-        "ref": "C766",
-        "kind": "C",
-        "value": "100n",
-        "between": [
-          "MGTAVTT",
-          "GND"
-        ],
-        "fields": {
-          "Manufacturer": "Yageo",
-          "MPN": "CC0603KRX7R9BB104",
-          "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
-          "Package": "0603",
-          "Tolerance": "10%",
-          "Dielectric": "X7R",
-          "Voltage": "50V",
-          "Footprint": "Capacitor_SMD:C_0603_1608Metric",
-          "Bypass target": "U1.B9"
-        },
-        "support": "U1",
-        "supportPin": "U1.B9"
-      },
-      {
-        "ref": "C767",
-        "kind": "C",
-        "value": "100n",
-        "between": [
-          "3V3",
-          "GND"
-        ],
-        "fields": {
-          "Manufacturer": "Yageo",
-          "MPN": "CC0603KRX7R9BB104",
-          "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
-          "Package": "0603",
-          "Tolerance": "10%",
-          "Dielectric": "X7R",
-          "Voltage": "50V",
-          "Footprint": "Capacitor_SMD:C_0603_1608Metric"
-        },
-        "support": "Y5"
-      },
-      {
-        "ref": "C768",
-        "kind": "C",
-        "value": "100n",
-        "between": [
-          "GTP_CLK_P",
-          "PCIE_REF_P"
-        ],
-        "fields": {
-          "Manufacturer": "Yageo",
-          "MPN": "CC0603KRX7R9BB104",
-          "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
-          "Package": "0603",
-          "Tolerance": "10%",
-          "Dielectric": "X7R",
-          "Voltage": "50V",
-          "Footprint": "Capacitor_SMD:C_0603_1608Metric"
-        },
-        "support": "U95"
-      },
-      {
-        "ref": "C769",
-        "kind": "C",
-        "value": "100n",
-        "between": [
-          "GTP_CLK_N",
-          "PCIE_REF_N"
-        ],
-        "fields": {
-          "Manufacturer": "Yageo",
-          "MPN": "CC0603KRX7R9BB104",
-          "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
-          "Package": "0603",
-          "Tolerance": "10%",
-          "Dielectric": "X7R",
-          "Voltage": "50V",
-          "Footprint": "Capacitor_SMD:C_0603_1608Metric"
-        },
-        "support": "U95"
-      },
-      {
-        "ref": "C770",
-        "kind": "C",
-        "value": "100n",
-        "between": [
-          "3V3",
-          "GND"
-        ],
-        "fields": {
-          "Manufacturer": "Yageo",
-          "MPN": "CC0603KRX7R9BB104",
-          "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
-          "Package": "0603",
-          "Tolerance": "10%",
-          "Dielectric": "X7R",
-          "Voltage": "50V",
-          "Footprint": "Capacitor_SMD:C_0603_1608Metric"
-        },
-        "support": "U95"
-      },
-      {
-        "ref": "C771",
-        "kind": "C",
-        "value": "100n",
-        "between": [
-          "3V3",
-          "GND"
-        ],
-        "fields": {
-          "Manufacturer": "Yageo",
-          "MPN": "CC0603KRX7R9BB104",
-          "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
-          "Package": "0603",
-          "Tolerance": "10%",
-          "Dielectric": "X7R",
-          "Voltage": "50V",
-          "Footprint": "Capacitor_SMD:C_0603_1608Metric"
-        },
-        "support": "U95"
-      },
-      {
         "ref": "C772",
         "kind": "C",
         "value": "100n",
@@ -14214,8 +13640,6 @@
       "3V3",
       "3V3_A",
       "5V",
-      "MGTAVCC",
-      "MGTAVTT",
       "VCAP"
     ],
     "ground_nets": [
@@ -14223,6 +13647,13 @@
     ]
   },
   "policy": {
+    "floorplan": {
+      "mode": "auto",
+      "interfaceBraces": true
+    },
+    "symmetry": {
+      "hierarchicalSheets": "auto"
+    },
     "buses": "auto",
     "sheets": "hierarchy",
     "maxPaper": "A1",
@@ -14269,13 +13700,7 @@
         "U43"
       ],
       "Rails": [
-        "U62",
-        "U94"
-      ],
-      "PCIe": [
-        "U93",
-        "U95",
-        "Y5"
+        "U62"
       ]
     }
   },
@@ -14359,19 +13784,9 @@
     },
     {
       "id": "Rails",
-      "title": "Core and GTP supplies",
+      "title": "1V0 / FPGA core supply",
       "blocks": [
-        "U62",
-        "U94"
-      ]
-    },
-    {
-      "id": "PCIe",
-      "title": "PCIe reference and reset",
-      "blocks": [
-        "U93",
-        "U95",
-        "Y5"
+        "U62"
       ]
     }
   ]

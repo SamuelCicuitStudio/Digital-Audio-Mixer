@@ -113,8 +113,8 @@ def front(axes):
             text(axes["STATUS"][0], 23.5, "STATUS", 2.1, INK, track=0.06),
             text(axes["NETWORK"][0], 36.3, "NETWORK", 2.2, AQUA, track=0.13),
             text(axes["MAIN PHONES"][0], 56, "PHONES", 2.5, INK, track=0.07),
-            text(axes["THUNDERBOLT"][0], 39.15, "PCIe / AC", 2.45, AMBER, track=0.05),
-            text(axes["USB-C"][0], 39.15, "USB / PD", 2.45, AQUA, track=0.05),
+            text(axes["COMPUTER"][0], 39.15, "COMPUTER", 2.45, AMBER, track=0.05),
+            text(axes["USB-C"][0], 39.15, "HOST", 2.45, AQUA, track=0.05),
         ]
     )
     # Uncalibrated index marks only. No claimed attenuation law.
@@ -224,7 +224,7 @@ def make_face(face, axes, cuts):
 
 def port_review(axes, front_svg):
     """Show the actual front artwork and openings at a useful review scale."""
-    assert axes["THUNDERBOLT"]==(202,46.82)
+    assert axes["COMPUTER"]==(202,46.82)
     assert axes["USB-C"]==(223.5,46.82)
     assert front_svg.count('width="10.2" height="4.7"') == 2
     detail=[
@@ -235,10 +235,10 @@ def port_review(axes, front_svg):
         front_svg, '</svg>',
         line(639,40,639,470,LINE,1),
         text(678,68,"FRONT     /     COMPUTER AUDIO",17,ICE,"start",2),
-        text(678,128,"Left    PCIe / AC",32,AMBER,"start"),
-        text(678,166,"Thunderbolt device only. Requires local AC.",20,INK,"start",weight=400),
-        text(678,220,"Right    USB / PD",32,AQUA,"start"),
-        text(678,258,"USB audio and control, or a PD charger.",20,INK,"start",weight=400),
+        text(678,128,"Left    COMPUTER",32,AMBER,"start"),
+        text(678,166,"USB 3.0 audio and PD input.",20,INK,"start",weight=400),
+        text(678,220,"Right    HOST",32,AQUA,"start"),
+        text(678,258,"STM32 USB host for supported accessories.",20,INK,"start",weight=400),
         text(678,291,"On AC, charge a phone or host a drive.",20,INK,"start",weight=400),
         text(678,358,"21.5 mm between socket centres",22,ICE,"start"),
         text(678,395,"Check both cable boots, the Ethernet latch",20,INK,"start",weight=400),
@@ -376,7 +376,7 @@ def print_and_check(svg):
                 "MAIN R",
                 "PHONES",
                 "NETWORK",
-                "WI-FI", "STATUS", "PCIe / AC", "USB / PD",
+                "WI-FI", "STATUS", "COMPUTER", "HOST",
                 "LINK B", "WIFI SETUP",
                 "ONE AC CORD PER MIXER", "IEC IN",
             ]

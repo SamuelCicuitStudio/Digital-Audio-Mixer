@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 #include "live_spi.h"
+#include "power_policy.h"
 
 static uint8_t crc(const uint8_t *bytes) {
     uint8_t state = 0;
@@ -28,6 +29,29 @@ bool betty_live_reply(const uint8_t in[8], uint16_t previous, uint32_t *value) {
     return true;
 }
 
+bool betty_live_read_snapshot(struct betty_live_snapshot *out,
+                             betty_live_exchange exchange, void *context) {
+    static const uint16_t addr[] = {
+        BETTY_LIVE_RUN, BETTY_POLICY_ADDR, BETTY_LIMITED_ACK, BETTY_LIVE_USB,
+        BETTY_LIMITED_ACK, BETTY_POLICY_ADDR, BETTY_LIVE_RUN
+    };
+    uint8_t tx[BETTY_LIVE_BYTES], rx[BETTY_LIVE_BYTES];
+    uint32_t words[6];
+    if (!out) return false;
+    *out = (struct betty_live_snapshot){0};
+    if (!exchange) return false;
+    for (unsigned i=0; i<sizeof addr/sizeof addr[0]; ++i) {
+        betty_live_frame(tx, false, addr[i], 0);
+        if (!exchange(context, tx, rx)) return false;
+        /* The reply belongs to the preceding request. The final RUN read
+           flushes the last power response without acquiring a lease. */
+        if (i && !betty_live_reply(rx, addr[i-1], &words[i-1])) return false;
+    }
+    if (words[1]!=words[5] || words[2]!=words[4]) return false;
+    *out = (struct betty_live_snapshot){words[0],words[3],words[1],words[2]};
+    return true;
+}
+
 bool betty_live_cue(enum betty_listen mode, uint8_t source, uint16_t q15,
                     uint32_t *word) {
     static const uint8_t count[] = {1, 12, 14, 1};
@@ -48,63 +72,14 @@ bool betty_live_suggestion(uint32_t rate, uint8_t bus, uint32_t status,
     return true;
 }
 
-static bool native_budget(const struct betty_transport_sample *s) {
-    /* Recheck the local supply on every offer, prefill, commit and heartbeat.
-       The independent STM32 port can keep the mixer alive after AC loss. */
-    return s->ac && s->power_ok && s->computer_full && s->cable_data_ok &&
-           !s->exporting && s->required_mw && s->available_mw >= s->required_mw;
-}
-
-uint32_t betty_transport_step(struct betty_transport *ctx,
-        const struct betty_transport_sample *s, uint16_t new_session) {
-    if (!ctx) return 0;
-    if (!s || !s->crc_valid || !s->attachment || !s->tunnel || !native_budget(s) ||
-        !s->sai_stopped || !s->operator_request || s->now_ms - s->observed_ms > 2u ||
-        !(s->fpga & 1u)) goto revoke;
-    const uint16_t echo = (uint16_t)(s->fpga >> 16);
-    const uint32_t bits = s->fpga & 255u;
-    if (ctx->phase == BETTY_IDLE) {
-        if (!new_session || new_session == ctx->session || new_session == echo ||
-            (bits & 0x7eu)) goto revoke;
-        ctx->attachment = s->attachment;
-        ctx->session = new_session;
-        ctx->phase = BETTY_OFFER;
-        ctx->started_ms = s->now_ms;
-    } else {
-        if (new_session || s->attachment != ctx->attachment ||
-            s->now_ms - ctx->previous_ms >= 8u ||
-            (ctx->phase != BETTY_PCIE && s->now_ms - ctx->started_ms >= 2000u))
-            goto revoke;
-        if (echo != ctx->session || (bits & 0x80u) || !(bits & 2u)) goto revoke;
-        if (ctx->phase == BETTY_OFFER && (bits & 4u)) ctx->phase = BETTY_PREFILL;
-        if (ctx->phase >= BETTY_PREFILL && !(bits & 4u)) goto revoke;
-        if (ctx->phase == BETTY_PREFILL && (bits & 0x18u) == 0x18u)
-            ctx->phase = BETTY_COMMIT;
-        if (ctx->phase >= BETTY_COMMIT && !(bits & 8u)) goto revoke;
-        if (ctx->phase == BETTY_COMMIT && (bits & 0x60u) == 0x60u)
-            ctx->phase = BETTY_PCIE;
-        if (ctx->phase == BETTY_PCIE && (bits & 0x60u) != 0x60u) goto revoke;
-    }
-    ctx->previous_ms = s->now_ms;
-    return (ctx->phase >= BETTY_COMMIT ? 0xb7030000u : 0xb7010000u) | ctx->session;
-revoke:
-    ctx->phase = BETTY_IDLE;
-    return 0;
-}
-
-enum betty_lamp betty_front_status(const struct betty_transport *ctx,
-    const struct betty_indications *in)
+enum betty_lamp betty_front_status(const struct betty_indications *in)
 {
-    if (!ctx || !in || !in->fresh) return BTY_UNKNOWN;
-    if (in->fault || (unsigned)ctx->phase > BETTY_PCIE ||
-        (ctx->phase == BETTY_PCIE && (in->usb || in->restricted)))
-        return BTY_FAULT;
+    if (!in || !in->fresh) return BTY_UNKNOWN;
+    if (in->fault) return BTY_FAULT;
     if (in->updating) return BTY_UPDATING;
-    if (in->restricted || (ctx->phase != BETTY_IDLE && ctx->phase != BETTY_PCIE))
-        return BTY_WAITING;
+    if (in->restricted) return BTY_WAITING;
     if (in->identifying) return BTY_IDENTIFY;
     if (in->usb) return BTY_USB;
-    if (ctx->phase == BETTY_PCIE) return BTY_NATIVE;
     if (in->network) return BTY_NETWORK;
     return in->ready ? BTY_LOCAL : BTY_UNKNOWN;
 }

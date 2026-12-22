@@ -7,7 +7,7 @@
 
 enum betty_lamp {
     BTY_UNKNOWN, BTY_FAULT, BTY_UPDATING, BTY_WAITING, BTY_IDENTIFY,
-    BTY_USB, BTY_NATIVE, BTY_NETWORK, BTY_LOCAL
+    BTY_USB, BTY_NETWORK=7, BTY_LOCAL
 };
 
 struct betty_indications {
@@ -26,7 +26,7 @@ struct betty_lamp_reader {
    9 then publishes the new nonzero sequence at 6. Send even if unchanged. */
 static inline bool betty_lamp_packet(uint8_t out[4], uint8_t sequence, enum betty_lamp value)
 {
-    if (!out || !sequence || (unsigned)value > BTY_LOCAL) return false;
+    if (!out || !sequence || (unsigned)value > BTY_LOCAL || (value > BTY_USB && value < BTY_NETWORK)) return false;
     out[0] = out[3] = sequence;
     out[1] = (uint8_t)value;
     out[2] = (uint8_t)~out[1];
@@ -39,7 +39,7 @@ static inline enum betty_lamp betty_lamp_poll(struct betty_lamp_reader *r,
     const uint8_t in[4], uint8_t reread)
 {
     if (!in || !reread || reread != in[0] || reread != in[3] ||
-        in[1] > BTY_LOCAL || (in[1] ^ in[2]) != 255u) {
+        in[1] > BTY_LOCAL || (in[1] > BTY_USB && in[1] < BTY_NETWORK) || (in[1] ^ in[2]) != 255u) {
         r->last = 0;
         r->value = BTY_UNKNOWN;
     } else if (r->last == reread) {

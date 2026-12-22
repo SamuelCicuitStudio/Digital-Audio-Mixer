@@ -33,26 +33,7 @@ int main(void) {
         for (unsigned mask=0; mask<16; ++mask) {
             struct control_session s={path,mask&1,mask&2,mask&4,mask&8};
             assert(betty_allow_wired_only(&s)==
-                   (mask==15 && (path==LINK_ETHERNET || path==LINK_USB_NET)));
+                   (mask==15 && path==LINK_ETHERNET));
         }
-    struct plan p={.mode=COMPUTER_AUDIO,.want_data=UFP,.fpga=BETTY_POLICY_KEY|UAC_DEVICE};
-    assert(!betty_usb_management(NULL,true));
-    assert(betty_usb_management(&p,true));
-    assert(!betty_usb_management(&p,false));
-    p.limited=true;
-    p.fpga=0xb900a005u;
-    assert(betty_usb_management(&p,true));
-    p.fpga=0xb800a005u;
-    assert(!betty_usb_management(&p,true));
-    p.limited=false;
-    p.fpga=BETTY_POLICY_KEY|UAC_DEVICE;
-    p.fpga|=POWER_ONLY;
-    assert(!betty_usb_management(&p,true));
-    p.fpga=BETTY_POLICY_KEY|UAC_DEVICE;
-    p.mode=PHONE_AUDIO;
-    assert(!betty_usb_management(&p,true));
-    p.mode=COMPUTER_AUDIO;
-    p.want_data=DFP;
-    assert(!betty_usb_management(&p,true));
-    puts("PASS 96 management cases, USB roles, debounce, stuck switch, wrap and 5/15 s release");
+    puts("PASS Ethernet-only wired recovery, denied unknown paths, debounce and 5/15 s release");
 }

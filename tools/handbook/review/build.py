@@ -100,8 +100,8 @@ def compose(cache):
         leaders[tag+"_y"] = round(8+930*576/1500*v+offset)
     leaders["flex_left"] = round(930*front["F01"][0]-30)
     leaders["flex_right"] = round(930*front["F06"][0]+30)
-    assert front["THUNDERBOLT"][0] < front["USB-C"][0]
-    assert front["PHONES"][1] > front["THUNDERBOLT"][1]
+    assert front["COMPUTER"][0] < front["USB-C"][0]
+    assert front["PHONES"][1] > front["COMPUTER"][1]
     # Source the handbook's own light-theme tokens, typefaces and navigation icons.
     theme = source(BOOK / "css/book.css").split('body[data-theme="dark"]')[0]
     theme = theme.replace('url("control-ui/', f'url("{ROOT.as_uri()}/control-ui/')

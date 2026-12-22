@@ -1,21 +1,20 @@
 # BETTY Audio · Windows driver package
 
-**Native audio package for Windows** · Open [CMakeLists.txt](CMakeLists.txt) in this folder. Run `test.cmd` for the offline x64 build. The intended release is one audio package. Each row below belongs to that package.
+Build [BETTY Audio](CMakeLists.txt) independently of BETTY Control. Windows hosts local USB or network audio while the console is closed.
 
 | Component | Purpose | Current boundary |
 | --- | --- | --- |
-| ASIO frontend | Let a professional DAW choose one BETTY device, rate, buffer and transport. | Windows selector, ASIO implementation and distribution rights remain open. |
-| USB backend | Local USB audio through STM32 UAC2. Test the Windows class driver and WASAPI first. | The [Windows audio worker](src/usb/worker.cpp) opens exact exclusive formats on approved endpoints. The [diagnostic tool](src/usb/inspect.cpp) can query both modes. Live identity, grants and hardware tests are pending. |
-| Native PCIe driver | Send local audio through an authorised Thunderbolt tunnel directly to the FPGA. | The [period adapter](src/pcie/periods.hpp) packs DAW blocks. The [transfer queue](src/pcie/transfers.hpp) retires asynchronous requests, orders capture packets and blocks stale callbacks. KMDF, ACX, actual DMA and signing are pending. |
+| ASIO frontend | Choose USB or NETWORK in the DAW. | Planned. |
+| USB backend | Local UAC2 through FX3. | WASAPI packet and worker tests use simulated endpoints. |
 | Ethernet service and virtual soundcard | One NETWORK device for a mixer or a synchronized rack. Keep the audio service running if Control closes. | The [Winsock transport](src/ethernet/session.hpp) binds an explicit peer, maps 72 wire slots to the active patch and silences gaps. The operating system service, clock tracking and virtual endpoint are pending. |
-| Common code | [src/host.hpp](src/host.hpp) validates layouts and packs or unpacks native periods. | [Stream selection](src/stream.hpp) verifies device reports and closes a failed stream without switching transports. Software cannot grant device power or take ownership of a live return. |
+| Common code | Validate [channel counts](src/host.hpp) and [stream lifecycle](src/stream.hpp). | Offline tests. |
 
 ## Select and stop a stream
 
 Choose one local serial or an ordered NETWORK group, patch revision, profile, rate and block size. The [stream tests](tests/test_stream.cpp) exercise the selection across 48 and 96 kHz with 32, 64, 128 and 256 frames. These are test cases. Publish only measured buffer sizes.
 
 1. **Stopped**. The operator explicitly starts a new attempt. Reject duplicate IDs, local aggregation, missing revisions or invalid channel counts.
-2. **Preparing**. Require matching, unexpired observations from the selected backend. USB requires the device role. NETWORK requires a wired service and, for a rack, AC on every unit and group sync. PCIe requires local AC, a verified native power budget, authorized tunnel, SAI stopped, a fresh FPGA offer and both queues posted. A heartbeat can prepare the stream. Wait for the active acknowledgement before delivering audio.
+2. **Preparing**. Require an exact format and fresh reports. Check USB device role or the Ethernet service and clock lock. Require AC and group sync on every linked unit. Start delivery only after acknowledgement.
 3. **Running**. Keep the rate, serials, FLEX masks, map revision and backend fixed. Ignore stale replies. Check the deadline using a monotonic clock even when reports stop. The app can close without changing the selection.
 4. **Draining**. On stop, loss or configuration change, silence affected returns, stop submissions, quiesce the device and discard queued periods. Accept completion only for the same attempt with empty queues. Restart from an explicit choice.
 
@@ -36,36 +35,19 @@ For manual diagnostics, `--list` shows active Windows capture and playback endpo
 
 **NETWORK.** Supply the local and gateway IPv4 addresses, generation, first capture tick and logical FLEX block for each serial. [Connected UDP](https://learn.microsoft.com/en-us/windows/win32/api/winsock2/nf-winsock2-connect) filters the source address and port. The [socket](src/ethernet/udp.cpp) uses port 40112 at both ends, nonblocking traffic and DF. Drive receive and playout from the service. Each packet holds one sample for every physical slot. Return scheduling accepts a lead of 1–255 device ticks. The host queues up to 256 captures. This differs from the FPGA buffer depth. The service still needs a disciplined clock, discovery, authentication, loss metrics under load and a real NIC test.
 
-**Native PCIe.** Post both DMA queues before acknowledging an approved session. The adapter supplies a silent 32-frame prefill, waits for active readback, and groups 1, 2, 4 or 8 periods per DAW block. A missing refresh stops delivery after 15 ms on the host. The FPGA watchdog expires at 20 ms. Service the lease independently of the UI. The kernel component must submit the token, process completions and confirm queues have drained. No BAR or device address is exposed by this library.
+Use the USB or Ethernet backend appropriate to the selected device. The diagnostic program cannot install a driver.
 
-**DAW buffers.** On the serialized audio worker, call `submit_planar` once per playback block and `next` for each 32-frame transfer. Use `accept_planar` for each capture completion. Bind each view to the current attempt and pass a separate signed 32-bit channel buffer for each requested FLEX position. Each buffer spans exactly the selected block size. Use an empty channel for an omitted slot. Playback drops the low eight bits. Capture restores the 24 bits at full scale and returns the first mixer frame on a counter extended across 32-bit rollover within this session. The starting high word is unknown.
-
-Only `ready` authorizes delivery. On `more` wait for the remaining packets. A damaged final packet or expired grant silences the whole pending block. Reject a stale attempt or mismatched view without publishing its data. The adapter never retains the DAW pointers. The [period tests](tests/test_periods.cpp) exercise the real conversion with one RTL capture and synthetic streams at both rates. Driver installation, DMA and DAW callbacks still require OS integration.
-
-The [PCIe test](tests/test_periods.cpp) reads [512 captured AXI beats](tests/pcie-v1.txt) from the [RTL bench](../../fpga/simulation/live/tb_pcie.v). Regenerate with `bash fpga/scripts/pcie.sh` from the repository root after building the endpoint IP and test vectors. Compare `fpga/build/native/pcie-v1.txt` to the checked-in fixture. Investigate any change before accepting it. The 96 kHz trace has 2,048 bytes per direction. Separate synthetic tests cover both rates.
-
-The [supervisor test](tests/test_supervisor.cpp) replays [five SPI, token and BAR observations](tests/pcie-grants.txt) through the STM32 policy and Windows audio code together. The host requires a matching supervisor session. The last observation contains an underrun while the endpoint still reports active. The driver must withhold its heartbeat and stop delivery immediately. Compare both trace files after rerunning the bench. A separate run drops local AC while the simulated mixer still reports adequate power and an active endpoint. The supervisor withdraws PCIe and the host drains its queues. USB-only operation cannot start native audio. These inputs are simulated.
-
-## Native transfer lifetime
-
-Use one [Transfers](src/pcie/transfers.hpp) instance on the serialized Windows audio worker. Driver descriptor readiness and a valid STM32 grant are prerequisites. The object has eight outstanding period slots in each direction. Each 32-frame packet holds 2,048 bytes. Driver buffers remain with the driver.
-
-1. Call `begin`, then `observe` for each current device report. Stop immediately if the heartbeat write fails or the supervisor withdraws the grant. Poll with the same monotonic millisecond clock even when no packets arrive. Set transfer deadlines from the negotiated service window. Test deadlines are synthetic.
-2. Call `capture` or `playback` to obtain a ticket and retain it with the OS request. The first playback during preparation is silent. Submit DAW samples only after active acknowledgement. A full queue returns `busy` without consuming the next frame.
-3. Return every issued ticket once through `played` or `recorded`, including submission failures and cancellations. Pass the actual byte count. Complete captures are copied before the driver recycles their buffers. Call `read` in a loop until `more` and publish only `ready` blocks. On a fault, silence the endpoint and stop. Stale completions cannot retire a new request.
-4. Stop submissions and cancel outstanding transfers before calling `drained`. Both a hardware-idle acknowledgement and zero outstanding tickets are required. An OS driver must enforce the hardware part of this contract.
-
-The [transfer tests](tests/test_transfers.cpp) use the captured RTL packet plus synthetic completions in reverse order, repeated slot reuse, late callbacks, failed requests, timeout and restart. The [supervisor replay](tests/test_supervisor.cpp) revokes playback with requests still outstanding. These tests use ordinary memory. The OS driver still has to allocate buffers and execute DMA.
+The [WASAPI packet tests](tests/test_wasapi.cpp) check capture and playback with simulated endpoint buffers. A signed driver, DAW callbacks and real device tests remain open.
 
 ## Channel order
 
-[Channel mapping](src/channel_map.hpp) is shared by the stream tests and Windows USB planner. USB Universal and PCIe preserve socket numbers 1–12 in both directions and disable the unused side. USB Direct and NETWORK list enabled sockets in ascending order within each member. Member order follows the selected serial list. A different gateway must not renumber tracks. A six-unit 8/4 rack maps the ninth capture to unit 2 socket 1 and the 24th playback to unit 6 socket 12. Tests cover 4,096 rack patterns and every native FLEX mask.
+Universal USB keeps all twelve FLEX positions visible. USB Direct exposes only the active positions to the DAW, in socket order. Both use twelve physical slots per open direction. For example, with FLEX 1–8 recording and 9–12 playing, the first DAW return goes to wire slot 9. Unused returns carry silence. Stereo uses two physical slots and records MAIN L/R. NETWORK Direct follows the ordered FLEX patch.
 
 ## What builds today
 
 The Windows x64 build passed 11 standalone checks and 14 with STM32 and FPGA comparisons on 21 December 2026. [Socket tests](tests/test_udp.cpp) use only 127.0.0.1 and 127.0.0.2. [Packet tests](tests/test_wasapi.cpp) and the [worker test](tests/test_usb_worker.cpp) use simulated audio endpoints. No physical recording or measured latency is claimed.
 
-[Host tests](tests/test_host.cpp) and [C frame tests](tests/test_frames.c) produce `betty_host_test.exe` and `betty_pcie_test.exe` in the local ignored `build` directory. They check 48 and 96 kHz, all FLEX masks, stable slot numbering, signed PCM, stale tokens, damaged packets and counter wrap. On a discontinuity, stop and establish fresh cursors. Never submit an invalid packet.
+The Windows build verifies USB formats, WASAPI worker behavior, stream lifecycle and UDP loopback. Target hardware validation remains open.
 
 [USB tests](tests/test_usb.cpp) build `betty_usb_test.exe`. Run `test.cmd interop` to compare all 49,152 rate, layout, mask and direction cases against the [STM32 USB planner](../../firmware/stm32/Policy/usb_audio.c). The optional comparison builds in `build/interop`. Neither test opens an audio device.
 

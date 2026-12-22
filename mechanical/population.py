@@ -101,7 +101,7 @@ def apertures(data):
             "WI-FI": (6.7, 0, 0),
             "STATUS": (5.2, 0, 0),
             "USB-C": (10.2, 4.7, 1.4),
-            "THUNDERBOLT": (10.2, 4.7, 1.4),
+            "COMPUTER": (10.2, 4.7, 1.4),
             "NETWORK": (22.2, 0, 0),
             "WIFI SETUP": (3, 0, 0),
             "LINK A": (24, 0, 0),

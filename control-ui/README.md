@@ -6,11 +6,11 @@ The [v1 protocol](../protocol/README.md) defines the binary command and session 
 
 ## Audio transport and the front lamp
 
-Open **System → Details** to see the power, native audio and STATUS previews. Left PCIe / AC requires local AC throughout the stream. Right USB / PD handles USB audio, control and compatible power. Both USB power tiers block native audio. Selecting limited power turns the text indication amber. The console has no live telemetry. It keeps native audio unavailable and cannot send a grant or drive the lamp.
+Open **System → Details** to preview COMPUTER audio and PD input, HOST accessories and charging, and STATUS. These are simulated indications. Mixer control uses Wi-Fi or NETWORK.
 
 ### Requirements for hardware integration
 
-The [native audio design](../docs/architecture/HOST-TRANSPORT.md) calls for separate fields for available power, negotiated tunnel, PCIe link, driver readiness, active local audio and NETWORK. Show the blocking reason in words. Request handover from the supervisor, show pending until acknowledged and offer explicit recovery on loss. Keep tablet access independent of the audio driver.
+The [transport design](../docs/architecture/HOST-TRANSPORT.md) separates COMPUTER power, FX3 speed and stream state, HOST accessory power and class, local audio and NETWORK. Show the blocking reason in words. Request handover from the supervisor, show pending until acknowledged and offer explicit recovery on loss. Keep tablet access independent of the audio driver.
 
 Add a timed **Identify** action and brightness control for the [front STATUS lamp](../docs/architecture/HOST-TRANSPORT.md#front-status-lamp). Preserve warnings above identification and present the same state in text. These controls are pending. The preview does not drive hardware.
 

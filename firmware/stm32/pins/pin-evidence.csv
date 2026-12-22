@@ -4,7 +4,7 @@ U2,A14,PD2,SD_CMD,SDMMC1_CMD,Appli/sdmmc.c
 U2,A3,PF3,AFE_R_FAULT_N,GPIO_Input,Appli/gpio.c
 U2,A4,PF2,AFE_L_FAULT_N,GPIO_Input,Appli/gpio.c
 U2,A5,PG3,MCU_SUP_IRQ_N,GPIO_Input,Appli/gpio.c
-U2,A9,PM6,USB_DP,USB_OTG_HS_DP,Appli/usb_otg.c (embedded PHY)
+U2,A9,PM6,HOST_DP,USB_OTG_HS_DP,Appli/usb_otg.c (embedded PHY)
 U2,B1,PB8,PD_SCL,I2C1_SCL,Appli/i2c.c
 U2,B11,PG0,LOAD_TCK,GPIO_Output,Appli/gpio.c
 U2,B12,PE13,MCU_CODEC_MISO,SPI4_MISO,Appli/spi.c
@@ -12,7 +12,7 @@ U2,B14,PC10,SD_D2,SDMMC1_D2,Appli/sdmmc.c
 U2,B15,PC11,SD_D3,SDMMC1_D3,Appli/sdmmc.c
 U2,B4,PF4,MCU_ADC0_CS_N,GPIO_Output,Appli/gpio.c
 U2,B5,PF0,AFE_L_CS_N,GPIO_Output,Appli/gpio.c
-U2,B9,PM5,USB_DM,USB_OTG_HS_DM,Appli/usb_otg.c (embedded PHY)
+U2,B9,PM5,HOST_DM,USB_OTG_HS_DM,Appli/usb_otg.c (embedded PHY)
 U2,C2,PB9,PD_SDA,I2C1_SDA,Appli/i2c.c
 U2,C5,PF1,AFE_R_CS_N,GPIO_Output,Appli/gpio.c
 U2,C6,PG2,LOAD_TDI,GPIO_Output,Appli/gpio.c

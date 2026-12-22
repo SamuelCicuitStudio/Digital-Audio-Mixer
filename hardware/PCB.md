@@ -11,20 +11,20 @@
 | [MAIN](studio/MAIN/BETTY-MAIN.kicad_pcb) | 142 × 92 with two rear reliefs | 6 | Audio, converters, radio, PHYs, DC power and supervision. [73 parts and eight mounts](studio/MAIN/locations.csv). |
 | [CORE](studio/CORE/BETTY-CORE.kicad_pcb) | 72 × 54 | 10 | STM32, FPGA, local memories, support, programming headers, clocks and translation. [78 parts and four mounts](studio/CORE/locations.csv). |
 | NET | 27.5 × 30.4 | 4 | Flange-mounted front Ethernet with W05 to MAIN J105. |
-| USB | 38 × 26 | Review | Two side-by-side USB-C receptacles. Keep the native interface and USB / PD supplies separate. |
+| USB | 38 × 26 | Review | Two side-by-side USB-C receptacles. Keep COMPUTER input and HOST output separate. |
 | HP | 38 × 30 | 2 | Shared PHONES and LEVEL board. W03 to J103 and W04 to J104. |
 | TOP and BOT | 185.25 × 32 each | 2 | Six FLEX sockets and one Main output per row. |
 | RPS | [Supply bay](../mechanical/board-mounts.csv) | Module | Purchased isolated AC/DC supply. Use the four defined module fixing centres. |
 
 ## Follow the two front ports
 
-Start on [MAIN page 43](studio/MAIN/handoff/BETTY-MAIN.pdf#page=43). J108 sits on the underside at (128, 69.4) mm, turned 180°. W08 carries 30 numbered contacts plus shield. Pin 8 is CHASSIS. The shield and eighteen ground contacts share GND.
+Use the [USB C3 map](studio/USB/W08.csv). The following numbers refer to MAIN J108 targets. USB J2 uses the reverse contact order. The saved MAIN and PCB files disagree with this assignment. Keep W08 disconnected.
 
 | Function | From W08 | Endpoint and review |
 | --- | --- | --- |
-| USB / PD on right | 2, 3 and 5, 6 | D− and D+ reach CORE U2 through J301. CC1 and CC2 go to MAIN U5. VBUS travels separately on W13 to J113. |
-| AC-only native port on left | 10, 11 and 13, 14 | FPGA TX coupling is at CORE C759 and C760. The return pair goes to FPGA RX. Verify the [bridge and cable](ASMEDIA-COMPARISON.md). |
-| Clock and reset | 16, 17 and 19 | Reference path open at CORE U95. Reset conditioning moves with U93. Confirm the clock direction, protection and independent bridge supply before enable. |
+| COMPUTER left | 5, 6 and 22, 23 | CC1/2 to sink policy and D?/D+ to FX3. W13 carries input power separately. |
+| COMPUTER SuperSpeed | 10, 11 and 13, 14 plus 16, 17 and 19, 20 | Two orientations to the proposed switch and FX3. Validate the cable and return paths. |
+| HOST right | 2, 3 and 25, 26 | D?/D+ to STM32 and CC1/2 to independent source policy. W15 is a proposed AC-budgeted supply. |
 | STATUS | Separate W14 | U92 on MAIN F.Cu at (136.5, 67.8) and J114 at (135.5, 60.3) drive a panel pixel. No LED board. |
 
 ## Model checks and local supplies

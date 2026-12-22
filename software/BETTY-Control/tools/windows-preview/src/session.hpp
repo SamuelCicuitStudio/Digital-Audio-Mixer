@@ -6,7 +6,7 @@
 #include <string>
 
 namespace betty::control {
-enum class Interface { wifi, network, usb_management };
+enum class Interface { wifi, network };
 enum class Access { none, musician, engineer, administrator };
 
 // Discovery results describe reachability only. Discard the scan after its TTL.
@@ -64,7 +64,7 @@ public:
     }
     bool disableWifi(std::uint64_t attempt,std::uint64_t version) const {
         return editMix(attempt,version) && access==Access::administrator &&
-            (path==Interface::network || path==Interface::usb_management);
+            path==Interface::network;
     }
 };
 }

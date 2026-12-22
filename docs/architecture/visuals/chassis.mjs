@@ -88,7 +88,7 @@ export const frontFeatures = [
   ['antenna', 226.5, 11, 'WI-FI', 11, 10],
   ['indicator', 226.5, 29, 'STATUS', 7, 7],
   ['jack', 207.25, 22.5, 'NETWORK', 27, 34],
-  ['usb', 202, usbAxis, 'THUNDERBOLT', 18, 12],
+  ['usb', 202, usbAxis, 'COMPUTER', 18, 12],
   ['usb', 223.5, usbAxis, 'USB-C', 18, 12],
   ['phones', 202, 67, 'MAIN PHONES', 16, 16],
   ['level', 223.5, 67, 'PHONES LEVEL', 13, 13],
@@ -121,7 +121,7 @@ export function panelSchedule() {
   );
   assert.deepEqual(
     frontFeatures.map((p) => p.name),
-    ['WI-FI', 'STATUS', 'NETWORK', 'THUNDERBOLT', 'USB-C', 'MAIN PHONES', 'PHONES LEVEL'],
+    ['WI-FI', 'STATUS', 'NETWORK', 'COMPUTER', 'USB-C', 'MAIN PHONES', 'PHONES LEVEL'],
   );
   assert.equal(new Set(items.map((p) => p.face + p.name)).size, items.length);
   close(
@@ -151,7 +151,7 @@ export function panelSchedule() {
       if (a.face !== b.face) continue;
       // Validate 18 x 12 external plugs independently from the PCB bodies.
       if (b.name === 'NETWORK' && a.shape === 'usb') close(a.top - b.bottom, 1.32);
-      if (b.name === 'THUNDERBOLT' && a.name === 'USB-C') close(a.left - b.right, 3.5);
+      if (b.name === 'COMPUTER' && a.name === 'USB-C') close(a.left - b.right, 3.5);
       assert.ok(
         a.right < b.left || a.left > b.right || a.bottom < b.top || a.top > b.bottom,
         a.name + ' overlaps ' + b.name,

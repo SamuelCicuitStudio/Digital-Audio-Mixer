@@ -16,8 +16,8 @@ int main(void)
     struct cooling c={0};
     struct supervisor s={0};
     struct limits l={65000,35000,5000,3000,3000,true,true,true,true,true,true,
-        {35000,35000,35000,35000,35000,35000,35000,35000,35000,35000,35000,35000,35000},{0},false,54000};
-    struct snapshot x={.ac_good=true,.rails_good=true,.fresh=true,.partner=HANDSET};
+        {35000,35000,35000,35000,35000,35000,35000,35000,35000,35000,35000,35000,35000},{0},false,54000,18000};
+    struct snapshot x={.ac_good=true,.rails_good=true,.fresh=true,.host={.partner=HANDSET,.fresh=true}};
     uint32_t n=UINT32_MAX-500, pulses=UINT32_MAX-90;
     for (int i=0;i<10;i++,n+=100,pulses+=16) {
         betty_cooling_sample(&c,n,pulses,2048,true,true);

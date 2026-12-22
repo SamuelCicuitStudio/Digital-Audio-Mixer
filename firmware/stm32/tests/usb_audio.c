@@ -17,7 +17,8 @@ int main(void)
             for (unsigned dir = 0; dir < 2; ++dir) {
                 const struct betty_usb_direction *d = dir ? &map.playback : &map.capture;
                 assert(d->enabled == (1u << d->count)-1);
-                assert(d->max_bytes == (rate/8000+1)*4*d->count);
+                assert(d->wire_channels == (d->count ? 12 : 0));
+                assert(d->max_bytes == (rate/8000+1)*4*d->wire_channels);
                 for (unsigned i = 0; i < d->count; ++i) {
                     assert(d->slot[i] && d->slot[i] <= 12);
                     if (i) assert(d->slot[i] > d->slot[i-1]);

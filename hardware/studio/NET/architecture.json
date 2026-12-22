@@ -1,0 +1,80 @@
+{
+  "project": "BETTY-NET",
+  "mode": "preview",
+  "plans": [
+    {
+      "strategy": "stacked",
+      "cards": [
+        {
+          "id": "J1",
+          "role": "connector",
+          "title": "NETWORK / etherCON",
+          "page": null,
+          "references": [
+            "J1"
+          ],
+          "ports": 9,
+          "reason": "Connector assembly",
+          "side": "left",
+          "x": 0,
+          "y": 42,
+          "w": 280,
+          "h": 176,
+          "row": null
+        },
+        {
+          "id": "J2",
+          "role": "connector",
+          "title": "W05 / MAIN J105",
+          "page": null,
+          "references": [
+            "J2"
+          ],
+          "ports": 9,
+          "reason": "Connector assembly",
+          "side": "right",
+          "x": 392,
+          "y": 42,
+          "w": 280,
+          "h": 176,
+          "row": null
+        }
+      ],
+      "width": 672,
+      "height": 260,
+      "score": 0.70302,
+      "distance": 0.58333,
+      "id": "BETTY-NET",
+      "title": "Functional blocks",
+      "diagnostics": [],
+      "terminals": 18,
+      "alternatives": [
+        {
+          "strategy": "stacked",
+          "score": 0.70302,
+          "distance": 0.58333
+        },
+        {
+          "strategy": "flow",
+          "score": 0.70302,
+          "distance": 0.58333
+        },
+        {
+          "strategy": "grid",
+          "score": 0.70302,
+          "distance": 0.58333
+        }
+      ],
+      "interfaces": [
+        {
+          "owners": [
+            "J1",
+            "J2"
+          ],
+          "signals": 9
+        }
+      ]
+    }
+  ],
+  "nativeVerified": false
+}

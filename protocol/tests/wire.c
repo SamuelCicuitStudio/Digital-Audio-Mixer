@@ -40,7 +40,7 @@ static void command(const uint8_t *bytes, size_t n) {
     if (c.which_operation == betty_v1_Command_wired_only_tag) {
         for (enum ingress path = LINK_NONE; path <= LINK_RACK; ++path) {
             struct control_session s = {path, true, true, true, true};
-            assert(betty_allow_wired_only(&s) == (path == LINK_ETHERNET || path == LINK_USB_NET));
+            assert(betty_allow_wired_only(&s) == (path == LINK_ETHERNET));
             s.current = false;
             assert(!betty_allow_wired_only(&s));
         }

@@ -517,7 +517,7 @@ These figures are an estimate. [TI describes latency changes after a new link](h
 
 ### USB audio from connector to FPGA
 
-**Interface study** · The STM32 handles USB packets. Two TDM8 lanes in each direction carry the twelve local slots between the controller and the FPGA.
+**Interface study** · FX3 transports twelve local DAW channels. STM32 SAI carries separate HOST audio.
 
 ```mermaid
 ---
@@ -526,9 +526,9 @@ config:
     curve: step
 ---
 flowchart TB
-    A["USB-C receptacle<br/>Amphenol 12401610E4#2A"] <-->|D+ and D−| B["STM32H7S3L8H6<br/>HS PHY, UAC2, DMA and SAI"]
-    B <-->|2 record + 2 playback lanes| C["SN74AXC4T774<br/>3.3 V ↔ 1.8 V"]
-    C <-->|Four serial data lines| D["FPGA audio_bridge<br/>Local PCM"]
+    A["COMPUTER"] <-->|USB 3.0 or USB 2.0 HS| B["CYUSB3014 FX3"]
+    B <-->|GPIF II| C["16 data lines and five control signals"]
+    C <-->|1.8 V target| D["FPGA fx3_pcm"]
     classDef core fill:#d6f7ec,stroke:#08765c,color:#073e32,stroke-width:2px
     classDef gap fill:#fff1cf,stroke:#ad6604,color:#633807,stroke-dasharray:5 3,stroke-width:2px
     classDef ext fill:#e8eef5,stroke:#68798e,color:#182636
@@ -539,7 +539,7 @@ flowchart TB
 
 ### USB clock distribution
 
-**Interface study** · BCLK and FS share a common reference. Both ends must see the correct logic level.
+**HOST clock study** · BCLK and FS share a common reference. FX3 uses a separate 50.4 MHz GPIF interface with asynchronous FIFOs.
 
 ```mermaid
 ---
@@ -741,7 +741,7 @@ One converter bridge handles both ADC and DAC data. Capture branches off before 
 | Rear LINK A and B | Each of `link_in` and `link_out` contains A in bits 10–0 and B in bits 21–11. Each 11-bit group carries valid, first, last and eight data bits. [Forwarding](../rtl/betty_link/management/system_group.v) runs A to B and B to A. [Gateway grants](../rtl/betty_link/management/gateway.v) share those lanes. |
 | Local USB audio | `usb_in[1:0]` takes playback from the controller. `usb_out[1:0]` sends capture to it. `usb_clk` and `usb_fs` are inputs. Two TDM8 lanes each way carry 12 local positions. Capture pads four spare slots with zero. No USB packets or D+/D− signals reach this [bridge](../rtl/audio_interfaces/audio_bridge.v). |
 | Converters | `adc_in[1:0]` and `dac_out[1:0]` share `adc_clk` and `adc_fs`. FLEX slots 1–12 are direction gated. DAC slots 13 and 14 carry fixed Main L/R. |
-| Controller | `wr`, `addr`, `data` and `status` access the [registers](INTEGRATION-INTERFACE.md). The separate management byte streams carry one short frame per direction. The [mailbox](PHASE-6-RESULTS.md#scheduling-and-management) accepts 60–256 byte bodies with an 80-byte transmit ceiling in the 72-slot, 192 kHz test. A physical MCU bus, web server and update service are outside this build. |
+| Controller | `wr`, `addr`, `data` and `status` access the [registers](INTEGRATION-INTERFACE.md). The separate management byte streams carry one short frame per direction. The [mailbox](PHASE-6-RESULTS.md#scheduling-and-management) accepts 60–1,514 bytes on receive and 60–640 bytes on live transmit with an 80-byte transmit ceiling in the 72-slot, 192 kHz test. A physical MCU bus, web server and update service are outside this build. |
 
 ### Should a second FPGA handle communications?
 

@@ -88,9 +88,9 @@ def carrier_contracts(boards, cables):
         "W01": ("TOP.J8", "MAIN.J101", [(i, 41-i) for i in range(1, 41)]),
         "W02": ("BOT.J8", "MAIN.J102", [(i, i) for i in range(1, 41)]),
         "W03": ("HP.J2", "MAIN.J103", [(i, i) for i in range(1, 4)]),
-        "W04": ("USB.J3", "MAIN.J104", [(i, i) for i in range(1, 4)]),
+        "W04": ("HP.J3", "MAIN.J104", [(i, i) for i in range(1, 4)]),
         "W05": ("NET.J2", "MAIN.J105", [(i, i) for i in range(1, 10)]),
-        "W08": ("USB.J2", "MAIN.J108", [(i, i) for i in range(1, 31)] + [("SH", "SH")]),
+        "W08": ("USB.J2", "MAIN.J108", [(31-i, i) for i in range(1, 31)] + [("SH", "SH")]),
         "W09": ("RPS.J2", "MAIN.J109", [(2, 1), (3, 2)]),
         "W13": ("USB.J4", "MAIN.J113", [(1, 1), (2, 2)]),
     }
@@ -125,12 +125,12 @@ def carrier_contracts(boards, cables):
                         "TN": None, "RN": None, "SN": None})
     expect("HP", "J2", {1: "HP_L", 2: "HP_RETURN", 3: "HP_R", "MP": None})
     for ref in ("RV1", "J3"):
-        expect("USB", ref, {1: "LEVEL_LOW", 2: "LEVEL_WIPER", 3: "LEVEL_REF"})
+        expect("HP", ref, {1: "LEVEL_LOW", 2: "LEVEL_WIPER", 3: "LEVEL_REF"})
     expect("USB", "J4", {1: "VBUS", 2: "GND"})
     expect("USB", "J1", {"A1": "GND", "B1": "GND", "A12": "GND", "B12": "GND",
                          "SH": "CHASSIS"})
-    for board, ref in (("USB", "J2"), ("MAIN", "J108")):
-        expect(board, ref, {"SH": "GND", 8: "CHASSIS", 10: "HOST_TX_P"})
+    expect("USB", "J2", {"SH": "GND", 23: "CHASSIS", 21: "HOST_TX_P"})
+    expect("MAIN", "J108", {"SH": "GND", 8: "CHASSIS", 10: "HOST_TX_P"})
     expect("MAIN", "J109", {1: "AC_24V", 2: "GND"})
     for board, ref, phy, prefix in (("NET", "J1", "U20", "NET"),
                                     ("MAIN", "J106", "U21", "LA"),
@@ -160,7 +160,7 @@ def check_contact_table(markdown, contacts):
     # and the relevant headphone, LEVEL and network reference contacts.
     required = {at for cable, at, net, _, _ in contacts
                 if cable in {"W09", "W13"} or (cable == "W08" and net != "GND")}
-    required.update("TOP.J8.3 TOP.J8.6 BOT.J8.3 BOT.J8.6 HP.J2.2 USB.J3.2 NET.J2.9 USB.J2.SH".split())
+    required.update("TOP.J8.3 TOP.J8.6 BOT.J8.3 BOT.J8.6 HP.J2.2 HP.J3.2 NET.J2.9 USB.J2.SH".split())
     require(required <= seen, "Missing review contacts " + str(sorted(required - seen)))
     print(f"Checked {len(seen)} printed contact assignments against the harness")
 
@@ -202,7 +202,7 @@ def check_i2c1(pads, parts, policy):
 
 def main_startup(pads):
     """Independent of the generator. ST AN5935 fig. 2 (LDO), table 4 and fig. 3."""
-    src = read(SOURCE / "BETTY-MAIN.json")["intent"]
+    src = read(SOURCE / "BETTY-CORE.json")["intent"]
     parts = {p["ref"]:p for p in src["components"]}
     rails = {
         "GND": "G2 H1 H2 E8 K4",
@@ -332,9 +332,21 @@ def contracts(pads):
     print("Radio: 65 pads, SDMMC1, PG6 and unused ANT2 checked")
     folder = BASE.parent / "fpga/contracts"
     fp = csv_rows(folder / "physical-pins.csv")
+    expansion = {r["ball"]:r for r in csv_rows(BASE/"controller/balls.csv")
+                 if r["part"]=="U1" and r["route"]=="GPIO_1V8"}
+    require(len(expansion)==183 and set(expansion)=={r["ball"] for r in fp if r["role"]=="hold"},
+            "FPGA expansion inventory")
+    sites = {r["MAIN"]+"."+r["site"]: r for r in csv_rows(BASE/"controller/contacts.csv")}
     for row in fp:
         net = row["net"]
         key = "U1." + row["ball"]
+        if row["role"] == "hold":
+            pin = expansion[row["ball"]]
+            site = sites[pin["main_contacts"]]
+            require(net == "NC" and row["function"] == pin["function"] and
+                    site["role"] == "GPIO_1V8" and site["core_endpoint"] == key and
+                    pads[key] == pin["signal"] == site["signal"], "FPGA breakout " + key)
+            continue
         require(pads[key] == (None if net == "NC" else net), "Physical contract " + key)
         if row["role"]=="HyperRAM":
             require(row["bank"]=="34" and row["VCCO"]=="1.8" and pads[row["peer"]]==net,
@@ -659,7 +671,8 @@ def inspect_ratings(out):
     Studio serializes each symbol on one line. Inspect the field attributes
     separately so a later hidden field cannot mask a visible rating.
     """
-    source = read(SOURCE / "BETTY-MAIN.json")["intent"]["components"]
+    source = [item for b in ("MAIN","CORE")
+              for item in read(SOURCE / f"BETTY-{b}.json")["intent"]["components"]]
     pending = {p["ref"]: p for p in source}
     pd_capacitance(pending)
     # TI TPS25751D 6.4. Check the proposed parts independently of the
@@ -680,7 +693,7 @@ def inspect_ratings(out):
                     "MPN":mpn,"Voltage":voltage,"Tolerance":tolerance,"Footprint":land}.items()),
                 "Check U5 local capacitance, polarity or part at "+ref)
     field = re.compile(r'\(property "([^"]+)" "([^"]*)" (.*?)(?=\(property |\(pin |$)')
-    for page in out.glob("*.kicad_sch"):
+    for page in [*out.glob("*.kicad_sch"), *(out.parent/"CORE").glob("*.kicad_sch")]:
         with page.open(encoding="utf8") as file:
             data = file.read()
             # A page saved from the editor has multiline property bodies.
@@ -707,7 +720,7 @@ def inspect_ratings(out):
                 for name,value in expected.items():
                     require(visible.get(name) == value, f"{page.name} {ref} missing or hidden {name}")
     require(not pending, "Missing passive instances " + str(list(pending)[:5]))
-    print(f"Checked all visible fields on {len(source)} MAIN passives")
+    print(f"Checked all visible fields on {len(source)} MAIN and CORE passives")
 
 
 def wire_graph(text):
@@ -759,7 +772,8 @@ def check_w08_returns(name, text, rails):
     require(set(pins) == {str(i) for i in range(1, 31)} | {"SH"}, name + " W08 pin inventory")
     edges = wire_graph(text)
     dots = {tuple(map(float, p)) for p in re.findall(r"\(junction \(at ([-.\d]+) ([-.\d]+)\)", text)}
-    for origin, net in (("SH", "GND"), ("8", "CHASSIS")):
+    order = W08[::-1] if name == "BETTY-USB.kicad_sch" else W08
+    for origin, net in (("SH", "GND"), (str(order.index("CHASSIS")+1), "CHASSIS")):
         todo, seen = [pins[origin]], set()
         while todo:
             p = todo.pop()
@@ -768,7 +782,7 @@ def check_w08_returns(name, text, rails):
             seen.add(p)
             require(len(edges[p]) < 3 or p in dots, f"{name} missing {net} junction at {p}")
             todo.extend(edges[p])
-        expected = {str(i) for i, n in enumerate(W08, 1) if n == net} | {origin}
+        expected = {str(i) for i, n in enumerate(order, 1) if n == net} | {origin}
         require({n for n, p in pins.items() if p in seen} == expected, name + " W08 wiring " + net)
         symbols = seen.intersection(rails)
         require(len(symbols) == 1 and rails[next(iter(symbols))] == net,
@@ -777,28 +791,108 @@ def check_w08_returns(name, text, rails):
             require(next(iter(symbols))[1] > pins["SH"][1], name + " place GND below SH")
 
 
-def check_bridge_review(main, usb):
-    """Compare the proposed bridge to the published interface, never to U1 on USB C1."""
-    model = (BASE.parent / "third_party/JITx-ASM2464PDX_design/components"
-             / "Asmedia/ASM2464PDX.stanza").read_text(encoding="utf8")
-    rows = re.findall(r"^\s*\[([\w#]+(?:\[\d+\])?)\s*\|\s*([A-Z]+)\[(\d+)\]", model, re.M)
-    balls = {name: row + col for name, row, col in rows}
-    require(len(rows) == len(balls) == len(set(balls.values())) == 273,
-            "Review the openchips PDX model again")
-    plan = csv_rows(SOURCE / "ASM2464PDX-review.csv")
-    roles = {10: "PRXP", 11: "PRXN", 13: "PTXP", 14: "PTXN",
-             16: "REFCLKP", 17: "REFCLKN", 19: "PERST#"}
-    require([int(r["W08"]) for r in plan] == list(roles), "PDX review contact order")
-    for r in plan:
-        n, ball = int(r["W08"]), r["FPGA_ball"]
-        role = roles[n] + "[0]"
-        require(r["PDX_function"] == role and r["model_ball"] == balls[role],
-                f"PDX review model pin for W08.{n}")
-        require(usb[f"J2.{n}"] == main[f"J108.{n}"] == r["C1_net"] and
-                main["U1." + ball] == r["FPGA_net"], f"PDX review mismatch W08.{n}")
-        require(r["direction"] == ("MAIN to USB" if n in (10,11) else "USB to MAIN"),
-                f"PDX review direction W08.{n}")
-    print("PDX review only: 273 unique model pads, 7 W08 signals. No vendor or circuit approval.")
+def check_bridge_review(main, usb, core):
+    """B0 interface coordinates are review evidence only. B1 remains on hold."""
+    from pin_contract import CONTACT, SIGNALS
+    routes = {
+        10: ("H23", "HOST_TX_P", "D7"), 11: ("H22", "HOST_TX_N", "C7"),
+        13: ("K23", "ROUTER_TX_P", "D9"), 14: ("K22", "ROUTER_TX_N", "C9"),
+        16: ("F22", "HOST_REF_P", "F6"), 17: ("F23", "HOST_REF_N", "E6"),
+        19: ("U2", "GR_RESET_N", "A13"),
+    }
+    for contact,(ball,net,fpga) in routes.items():
+        require(usb["U1."+ball]==net, "Intel B0 interface "+ball)
+        require(usb[f"J2.{31-contact}"]==main[f"J108.{contact}"], "J5 link "+ball)
+        expected = {10:"PCIE_TX_P",11:"PCIE_TX_N",13:"PCIE_RX_P",14:"PCIE_RX_N",
+                    16:"PCIE_REF_P",17:"PCIE_REF_N",19:"PCIE_PERST_N"}
+        require(core["U1."+fpga]==expected[contact], "CORE lane "+fpga)
+    require({pad[3:] for pad in usb if pad.startswith("U1.")}==set(SIGNALS)|{"U2"},
+            "Intel B0 signal subset")
+    for i,pad in enumerate(("B10","B11","A3","A2","A10","A11","B3","B2")):
+        role=CONTACT[pad]
+        ball,=[p for p,n in SIGNALS.items() if n==role]
+        cap,res=f"C{i+3}",f"R{i+1}"
+        for net,pair in (("J5_"+role,{"J5."+pad,cap+".1"}),
+                         ("AC_"+role,{cap+".2",res+".1"}),
+                         (role,{res+".2","U1."+ball})):
+            require({p for p,name in usb.items() if name==net}==pair, "Intel port A "+net)
+    for pin in ("J5.A5","J5.B5","J5.A6","J5.B6","J5.A7","J5.B7","J5.A8","J5.B8","U1.G1","U1.G2"):
+        require(usb[pin] is None, "Unverified J5 contact "+pin)
+    require(usb["R9.1"]=="GR_RESET_N" and usb["R9.2"]=="HOST_RESET_N", "Reset hold")
+    print("Intel B0 signal study: 8 J5 fast contacts and 7 PCIe contacts. B1 unqualified.")
+
+
+def check_dual_port(boards, folder):
+    from pin_contract import W08, CONTACT
+    usb, main, core = (boards[key] for key in ("USB", "MAIN", "CORE"))
+    check_bridge_review(main, usb, core)
+    for n, net in enumerate(W08, 1):
+        require(main[f"J108.{n}"] == usb[f"J2.{31-n}"] == net, f"W08.{n}")
+    for net, expected in {
+        "CC1": "J1.A5 J2.26", "CC2": "J1.B5 J2.25",
+        "USB_DM": "J1.A7 J1.B7 J2.29 D2.1", "USB_DP": "J1.A6 J1.B6 J2.28 D2.2",
+        "VBUS": "J1.A4 J1.A9 J1.B4 J1.B9 J4.1 D1.4 D1.5 D1.6 C11.1 C12.1 C13.1 C14.1",
+        "J5_VBUS": "J5.A4 J5.A9 J5.B4 J5.B9",
+    }.items():
+        require({p for p, name in usb.items() if name == net} == set(expected.split()),
+                "Front port isolation " + net)
+    for pin in "D1.1 D1.2 D1.3 D1.7 D2.3 C11.2 C12.2 C13.2 C14.2".split():
+        require(usb[pin]=="GND", "J1 circuit return "+pin)
+    require(main["U5.28"] == "CC1" and main["U5.29"] == "CC2", "PD ownership")
+    links = csv_rows(BASE / "controller/contacts.csv")
+    for n, site in {2:48, 3:49, 10:46, 11:45, 13:43, 14:42, 16:40, 17:39, 19:37}.items():
+        net = W08[n-1]
+        require(main[f"J301.A{site}"] == core[f"J401.A{site}"] == net, "CORE " + net)
+        matches = [r for r in links if r["signal"] == net]
+        require(len(matches) == 1 and
+                tuple(matches[0][k] for k in ("MAIN","CORE","site","main_endpoint")) ==
+                ("J301","J401",f"A{site}",f"J108.{n}"), "Mezzanine table " + net)
+    for row in csv_rows(BASE.parent / "fpga/contracts/gtp.csv"):
+        require(core["U1." + row["ball"]] == row["net"], "GTP " + row["ball"])
+    for pads, nets in (
+        (usb, {"ROUTER_TX_P":"C1.1", "ROUTER_TX_N":"C2.1", "PCIE_RX_P":"C1.2", "PCIE_RX_N":"C2.2"}),
+        (core, {"USB_DM":"U2.B9", "USB_DP":"U2.A9",
+                "PCIE_TX_P":"C759.1", "PCIE_TX_N":"C760.1",
+                "HOST_TX_P":"C759.2", "HOST_TX_N":"C760.2",
+                "HOST_REF_P":"U95.8", "HOST_REF_N":"U95.9",
+                "GTP_CLK_P":"U95.6 C768.1", "GTP_CLK_N":"U95.7 C769.1",
+                "PCIE_REF_P":"C768.2", "PCIE_REF_N":"C769.2",
+                "HOST_RESET_N":"R600.1 U93.2", "GND":"R600.2",
+                "PCIE_PERST_N":"U93.4 U1.A13"})):
+        for net, points in nets.items():
+            for pad in points.split():
+                require(pads[pad] == net, f"{pad} expected {net}")
+    if folder:
+        native_hold = {"J5","U1"} | {f"C{i}" for i in range(1,11)} | {f"R{i}" for i in range(1,10)}
+        protection = {"D1","D2","C11","C12","C13","C14"}
+        for board, held in (("USB", native_hold | protection), ("CORE", {"U95"})):
+            terms = {(r["Reference"],r["Pad"]):r for r in
+                     csv_rows(folder / board / "handoff/terminals.csv")}
+            for ref in held:
+                flags = {r["DNP"] for (part,_),r in terms.items() if part == ref}
+                require(flags == {"True"}, f"Assembly hold {board}.{ref}")
+            if board == "USB":
+                require(terms["D1","7"]["Value"]=="TVS2200DRVR" and
+                        terms["D2","3"]["Value"]=="TPD2E2U06DCKR" and
+                        all(terms[f"C{i}","1"]["Value"]=="10n" for i in range(11,15)),
+                        "J1 clamp or local capacitance changed")
+                roles = dict(CONTACT, A5="CC1", B5="CC2", A6="D+", B6="D+", A7="D-", B7="D-")
+                for pin, role in roles.items():
+                    term = terms["J5",pin]
+                    name = role.replace("_P","+").replace("_N","-")
+                    connected=role.startswith(("TX","RX"))
+                    require(term["Connection"]==("connected" if connected else "NC") and
+                            term["PinName"]==name+"_"+pin and
+                            (not connected or term["Net"].lstrip("/")==usb["J5."+pin]), "J5 path "+pin)
+                require(all(r["Value"]=="JHL8440" and r["OnBoard"]=="False"
+                            for (part,_),r in terms.items() if part=="U1"),"Intel signal study only")
+                for ref in native_hold - {"J5","U1"}:
+                    expected = ("0R" if ref=="R9" else "2R2") if ref.startswith("R") else (
+                        "330n" if ref in ("C3","C4","C7","C8") else "220n")
+                    require(terms[ref,"1"]["Value"]==expected, "J5 study value "+ref)
+                require({r["References"] for r in csv_rows(folder/board/"handoff/bom.csv")} ==
+                        {"J1","J2","J4"}, "USB assembly hold changed")
+    print("J1 data/CC and CORE links checked. J5 DNP, reference clock interrupted at U95.")
 
 
 def check_usb_pair(out):
@@ -845,11 +939,11 @@ def check_carrier_notes(key, out):
                 key + " Main output polarity")
         return
     expected = {
-        "HP": ("MAIN U243 via W03", "MAIN J103", "via R226", "1 L / 2 return / 3 R"),
-        "NET": ("MAIN J105 and U20", "SH is G via pin 9", "A 1/2. B 3/6. C 4/5. D 7/8."),
+        "HP": ("MAIN J103", "R226 is on MAIN", "Tip left. Ring right.", "W04 / MAIN J104", "RV1"),
+        "NET": ("MAIN U20", "MAIN J105", "G via pin 9", "A 1/2. B 3/6. C 4/5. D 7/8."),
         "RPS": ("2 to J109.1 (+24 V)", "3 to J109.2 (0 V)", "1 and 4 empty on harness only"),
-        "USB": ("W04 / MAIN J104", "W08 / MAIN J108", "W13 / MAIN J113", "U1 DNP",
-                "2 D- / 3 D+ to U2", "5 CC1 / 6 CC2 to U5", "reset at pin 19"),
+        "USB": ("J5 / AC only", "W08 / MAIN J108", "W13 / MAIN J113", "J2.30 to J108.1.",
+                "USB 2.0 HS to CORE U2", "CC to MAIN U5", "Reset held low by CORE R600", "Keep U95 DNP"),
     }
     for note in expected[key]:
         require(note in root, key + " check printed connector note " + note)
@@ -866,7 +960,7 @@ def check_sheet_references(out):
         text = (out / (name + ".kicad_sch")).read_text(encoding="utf8")
         notes = re.findall(r'\(text\s+"([^"]+)"', text)
         for phrase in phrases:
-            require(any(phrase in n for n in notes), name + " check direction " + phrase)
+            require(phrase in " ".join(" ".join(notes).split()), name + " check direction " + phrase)
 
     directions("Control_2", "PPHV to U91 / sheet " + owners["U91"])
     directions("Control_2", "I2Ct 0x21", "ADC 0 / 0")
@@ -876,8 +970,8 @@ def check_sheet_references(out):
                "FLEX 01 example / sheet " + owners["U116"] + ".")
     directions("PortPower_Detail", "U80 / P48 on sheet " + owners["U80"],
                "PP5V on sheet " + owners["U5"] + ".")
-    directions("BETTY-MAIN", "PCIe on " + owners["U93"] + "-" + owners["U95"] + ".")
-    directions("Host_Detail", "W08.19 to U93 to U1 A13")
+    directions("BETTY-MAIN", owners["J301"] + " J301 to CORE J401.")
+    directions("Host_Detail", "19 to CORE reset input U93.", "16 and 17 open at CORE U95 (DNP).")
     directions("Indicator_Detail", "W14 / 1 +5V, 2 DATA, 3 GND")
     for ch in range(12):
         pin = f"P{ch//8}{ch%8}"
@@ -896,10 +990,27 @@ def inspect_pages(key, out, schematic):
     require(not report["readability"]["printedConflicts"], key + " printed conflicts")
     require(all(not page["metrics"]["wireCrossings"] for page in pages.values()),
             key + " inspect schematic wire crossings")
+    if key == "CORE":
+        require(len(pages) == 12 and pages["BETTY-CORE"]["paper"] == "A1", "CORE hierarchy")
+        require(not report["libraries"]["conflictingLibraries"], "CORE symbol conflicts")
+        groups = {row["id"]:set(row["references"]) for row in report["blocks"]}
+        for name, ref, nearby in (
+            ("Fabric","U1","U6 C589 C590 C591 C592 R287 R288 R289"),
+            ("Supervisor","U2","C472 C473 C474"),
+            ("Rails","U94","C761 C762 R601 R602"),
+            ("PCIe","U93","C758 R600"), ("PCIe","U95","C768 C769 C770 C771"),
+            ("PCIe","Y5","C767")):
+            require(ref in pages[name]["positions"] and set(nearby.split()) <= groups[ref],
+                    "CORE block " + ref)
+        check_assembly_holds(out)
+        return
     if key != "MAIN":
         check_carrier_notes(key, out)
         count = 4 if key in ("TOP","BOT") else 1
-        require(len(pages)==count and all(p["paper"]=="A4" for p in pages.values()), key+" paper size")
+        paper = "A3" if key=="USB" else "A4"
+        require(len(pages)==count and all(p["paper"]==paper for p in pages.values()), key+" paper size")
+        if key=="USB":
+            require(not pages["BETTY-USB"]["metrics"]["wireCrossings"], "J5 and J1 fan-out")
         if key=="NET":
             page, = pages.values()
             require(len(page["directLinks"])==9 and not page["labelLinks"]
@@ -912,10 +1023,10 @@ def inspect_pages(key, out, schematic):
     check_usb_pair(out)
     root = pages["BETTY-MAIN"]
     bus, = root["buses"]
-    # USB data and CC now cross from J108 on Fabric to the supervisor.
-    # Six interfaces now carry 238 endpoints. The longest bank still exceeds the A3 height.
+    # The CORE arrays are the seventh interface on the C2 overview.
+    # Check the actual aggregate bus and each child separately.
     require(root["paper"] in ("A3","A4") or
-            (root["paper"]=="A2" and bus["entries"]==238 and len(bus["blocks"])==6),
+            (root["paper"]=="A2" and bus["entries"]==324 and len(bus["blocks"])==7),
             "Check MAIN overview size against interface count")
     require(pages["Map_Supervisor"]["paper"] in ("A3","A4"), "Supervisor overview too large")
     for code in ("BETTY-MAIN","Map_Supervisor","Control_4"):
@@ -926,25 +1037,19 @@ def inspect_pages(key, out, schematic):
                                         "remote_bypass", "unexplained_bypass"),
                 "Check component fields and local bypass " + str(warning))
     for sheet, owner in (("Network_Detail","U20"), ("Link_A_Detail","U21"),
-                         ("Link_B_Detail","U22"), ("Fabric_Detail","U1")):
+                         ("Link_B_Detail","U22")):
         page = pages[sheet]
         require(set(page["positions"]) == {owner} and not page["metrics"]["wireCrossings"],
                 "Inspect local wiring on " + sheet)
-        if owner=="U1":
-            require({"U6","C589","C590","C591","C592","R287","R288","R289"} <= set(blocks[owner]["references"]),
-                    "U6 or local support missing on Fabric_Detail")
         if owner in ("U20","U21","U22"):
             n = int(owner[1:]) - 20
             require({f"J{105+n}", f"Y{2+n}", f"C{366+n}", f"R{603+2*n}", f"R{604+2*n}",
                      f"R{609+2*n}", f"R{610+2*n}"}
                     <= set(blocks[owner]["references"]), "PHY " + owner)
     for page,owner,expected in (
-        ("Host_Detail","U93",{"J108","C758","R600","C759","C760"}),
-        ("GTP_Detail","U94",{"C761","C762","R601","R602"}),
-        ("HostClock_Detail","U95",{"Y5","C767","C768","C769","C770","C771"}),
+        ("Host_Detail","J108",{"J108"}),
         ("Indicator_Detail","U92",{"J114","C757","R598","R599"}),
         ("Cooling_Detail","U90",{"J110","J111","F1","R573","R574","R575","R576","C697","C698","C699"}),
-        ("Control_1","U2",{"SW1","R572"} | {f"C{n}" for n in range(472,475)}),
         ("Control_2","U5",{"J113","C381","C382","C383","C586","C587","C588","C687","C688","C689"}),
         ("Inhibit_1","U70",{"U71","U72","U73","C347","C348","C349","C350"}),
         ("Headphones_2","U242",{"U243","U246","J103","C341","C342","C343","C344","R226"})):
@@ -954,7 +1059,9 @@ def inspect_pages(key, out, schematic):
         if name.startswith(("U","J")):
             require(block.get("reading",{}).get("notes"), "No design context for "+name)
     # Each repeated detail is a real child with its own pin namespace.
-    require(len(pages) == 62, "Expected seven overview and 55 circuit pages")
+    require(len(pages) == 55, "Expected eight overviews and 47 MAIN circuit sheets")
+    require(set(pages["Level"]["positions"]) == {"J104","SW1"} and
+            "R572" in blocks["SW1"]["references"], "MAIN level and recovery switch")
     for bank in range(2):
         letter = "LR"[bank]
         parent = "Map_Audio_" + letter
@@ -968,7 +1075,7 @@ def inspect_pages(key, out, schematic):
             require(not sheet["metrics"]["wireCrossings"] and sheet["paper"] in ("A4","A3"),
                     "Check converter or harness drawing "+name)
     for name, expected in (
-        ("Rails", {"U"+str(i) for i in range(62,68)}),
+        ("Rails", {"U"+str(i) for i in range(63,68)}),
         ("PortPower_Detail", {"U86", "U60", "U61"}),
         ("Phantom", {"U81", "U87"}),
     ):
@@ -992,7 +1099,9 @@ def inspect_pages(key, out, schematic):
                     "Check instance size or wire crossings "+tag+suffix)
     for old in ("Feed","Filter","AuxRow","PointOfLoad_","Capture","Playback","MicCutoff_Detail","Supplies_Detail"):
         require(not any(out.glob(old+"*.kicad_sch")), "Stale child sheet "+old)
-    locations = {b:p["id"] for p in pages.values() for b in p.get("positions",{})}
+    for block in read(out.parent/"CORE/report.json")["blocks"]:
+        require(block["id"] not in blocks, "Ambiguous bypass owner " + block["id"])
+        blocks[block["id"]] = block
     targets = csv_rows(SOURCE/"bypass.csv")
     require(len(targets)==len({r["capacitor"] for r in targets})==246,"Bypass register")
     for item in targets:
@@ -1011,7 +1120,7 @@ def check_assembly_holds(out):
     # the unqualified input and export parts from the purchasing quantity.
     review = read(out / "handoff/review.json")
     excluded = review["excludedFromOrder"]
-    for ref in ("D14", "U86", "U95"):
+    for ref in (("U95",) if out.name=="CORE" else ("D14", "U86")):
         require("dnp" in excluded.get(ref, []), ref + " missing native do-not-populate flag")
     require("D13" not in excluded, "D13 must remain available for the W09 study")
     require(review["orderQuantity"] == review["components"] - len(excluded),
@@ -1050,11 +1159,106 @@ def compare_exports(board, saved, fresh, pads, parts):
           f"{len(pcb['unconnected_items'])} unrouted groups")
 
 
+def joined_carrier(boards):
+    """Verify the physical split before checking system-wide endpoint sets."""
+    main, core = boards["MAIN"], boards["CORE"]
+    sites = set()
+    common = set()
+    for row in csv_rows(BASE / "controller/contacts.csv"):
+        j, k, site, net, role = (row[key] for key in ("MAIN","CORE","site","signal","role"))
+        require((j,k) in {("J301","J401"),("J302","J402")} and (j,site) not in sites,
+                "Duplicate or incorrect connector " + j + "." + site)
+        sites.add((j,site))
+        if role in {"active","rail","return"}:
+            expected = (net, net)
+            common.add(net)
+        elif role == "reserve":
+            expected = (None,None)
+        elif role == "GTP_RX_GND":
+            expected = ("GND",net)
+        else:
+            require(role in {"GPIO_1V8","MCU_GPIO_REVIEW","GTP_FLOAT"}, "Unknown role "+role)
+            expected = (None,net)
+        require((main[j+"."+site],core[k+"."+site]) == expected, "Mezzanine " + j+"."+site)
+    require(len(sites)==600, "Mezzanine size")
+    require(not ({p.split(".")[0] for p in main} & {p.split(".")[0] for p in core}),
+            "MAIN and CORE have ambiguous references")
+    require((set(main.values()) & set(core.values())) - {None} == common,
+            "Shared net name without a verified connector")
+    print("600 MAIN to CORE contacts checked")
+    return {p:n for p,n in (main | core).items()
+            if not p.startswith(("J301.","J302.","J401.","J402."))}
+
+
+def check_gallery(folder, boards, expected):
+    """Check visible TraceForge links independently of the machine-readable harness."""
+    from html import unescape
+    from urllib.parse import unquote
+    text=(folder/"index.html").read_text(encoding="utf8")
+    diagram=(folder/"system.svg").read_text(encoding="utf8")
+    summary=read(folder/"summary.json")
+    require(diagram in text and set(summary["boards"])==set(boards), "Stale system gallery")
+    for key, pins in boards.items():
+        entry=summary["boards"][key]
+        actual=read(folder/key/"summary.json")
+        for field in ("project","components","pages","drawing","status","electricalSHA256","sourcePinsChecked"):
+            require(entry[field]==actual[field], f"Stale {key} summary {field}")
+        require(actual["terminals"]==actual["signalIndex"]["endpoints"]==len(pins) and
+                entry["sourcePinsChecked"] in (None,len(pins)), key+" terminal count")
+        require(f'href="{key}/index.html">{key}</a></td><td>{entry["components"]}</td><td>{entry["pages"]}</td>'
+                in text, key+" gallery link or totals")
+    links=re.findall(r'<a href="([^"/]+)/index.html#trace=([^"]+)">([^<]+)</a>', text)
+    target=[r[k] for r in expected for k in ("from","to")]
+    require([board+"."+unquote(pin) for board,pin,_ in links]==target and
+            [unescape(label) for _,_,label in links]==target, "Stale gallery cable links")
+    require(summary["connectionsChecked"]==len(expected), "Stale gallery harness count")
+    print(f"Gallery checked for {len(boards)} projects and {len(links)} cable links")
+
+
+def check_interfaces(folder):
+    """Compare C2 cable intent, the two published tables and KiCad terminals."""
+    manifest = read(SOURCE / "BETTY.json")
+    boards = {}
+    for board in [*manifest["boards"], "CORE"]:
+        pads, parts = source_map(read(SOURCE / f"BETTY-{board}.json"))
+        check_xml(folder / board, pads, parts)
+        boards[board] = pads
+    carrier_contracts(boards, manifest["cables"])
+    joined_carrier(boards)
+    check_dual_port(boards, folder)
+    terminals = {}
+    for board in manifest["boards"]:
+        for row in csv_rows(folder / board / "handoff/terminals.csv"):
+            key = f"{board}.{row['Reference']}.{row['Pad']}"
+            require(key not in terminals, "Repeated terminal " + key)
+            terminals[key] = row["Net"].rsplit("/", 1)[-1]
+    expected = []
+    used = set()
+    for cable in manifest["cables"]:
+        for a, b, net in cable["pins"]:
+            row = {"cable": cable["id"]}
+            for end, pin in (("from", a), ("to", b)):
+                key = f"{cable[end]}.{pin}"
+                board, pad = key.split(".", 1)
+                require(key not in used, "Duplicate endpoint " + key)
+                used.add(key)
+                require(terminals[key] == boards[board][pad] == net, "Wrong net at " + key)
+                row[end], row[end + "Net"] = key, net
+            expected.append(row)
+    require(csv_rows(folder / "harness.csv") == expected, "Stale harness.csv")
+    require(read(folder / "system.json") == dict(boards=list(manifest["boards"]), contacts=expected),
+            "Stale system.json")
+    check_gallery(folder, boards, expected)
+    check_contact_table((BASE / "REVIEW.md").read_text(encoding="utf8"),
+                        Counter(tuple(row.values()) for row in expected))
+    print(f"{len(boards)} netlists and {len(used)} cable endpoints checked")
+
+
 def check(folder, library, fresh=None):
     manifest = read(SOURCE / "BETTY.json")
     require(set(manifest["boards"]) == {"TOP", "BOT", "NET", "USB", "HP", "MAIN", "RPS"}, "Board set changed")
     allpads, allparts = {}, {}
-    for key, filename in manifest["boards"].items():
+    for key, filename in (manifest["boards"] | {"CORE":"BETTY-CORE.json"}).items():
         data = read(SOURCE / ("BETTY-"+key+".json" if key in ("MAIN","USB") else filename))
         pads, parts = source_map(data)
         allpads[key] = pads
@@ -1086,60 +1290,17 @@ def check(folder, library, fresh=None):
     if library:
         lands(library, {key: (allpads[key], parts) for key, parts in allparts.items()})
     carrier_contracts(allpads, manifest["cables"])
-    contracts(allpads["MAIN"])
-    check_phy_startup(allpads["MAIN"], allparts["MAIN"])
-    # Enforce the physical boundary separately from automatic cable parity.
+    main = joined_carrier(allpads)
     usb = allpads["USB"]
-    import pin_contract as host
-    main = allpads["MAIN"]
-    for n,name in enumerate(host.W08,1):
-        require(main[f"J108.{n}"]==usb[f"J2.{n}"]==name,"W08 contact "+str(n))
-    require(main["J108.SH"]==usb["J2.SH"]=="GND","W08 shield")
-    check_bridge_review(main, usb)
-    require(len(set(host.OPEN_INTERFACE.values())) == len(host.CONTACT) == 10, "Port A roles")
-    for pin,ball in host.OPEN_INTERFACE.items():
-        require(usb["J1."+pin] is None and usb["U1."+ball] is None,
-                f"Unqualified direct connection on J1.{pin} or U1.{ball}")
-    for pin,net in host.SIGNALS.items():
-        if pin not in host.OPEN_INTERFACE.values():
-            require(usb["U1."+pin]==net,"Router study "+pin)
-    for name,expected in {
-        "CC1":{"J1.A5","J2.5"}, "CC2":{"J1.B5","J2.6"},
-        "USB_DM":{"J1.A7","J1.B7","J2.2"}, "USB_DP":{"J1.A6","J1.B6","J2.3"},
-    }.items():
-        require({pad for pad,net in usb.items() if net==name}==expected, "Front port "+name)
-    if folder:
-        # A singleton alone cannot prove an intentional gap. Check both printed
-        # functions and KiCad markers so swapping an open pair also fails.
-        terminals={(row["Reference"],row["Pad"]):row
-                   for row in csv_rows(folder/"USB/handoff/terminals.csv")}
-        for pin,ball in host.OPEN_INTERFACE.items():
-            role=host.CONTACT[pin]
-            contact=role.replace("_P","+").replace("_N","-")
-            for ref,pad,function in (("J1",pin,contact),("U1",ball,"PA_"+role)):
-                term=terminals[ref,pad]
-                require(term["Connection"]=="NC" and "no_connect" in term["PinType"] and
-                        term["PinName"]==function+"_"+pad, f"Front open marker {ref}.{pad}")
-        print("USB Port A: 10 contact roles, 20 intentional open ends, USB 2.0 and CC verified")
-    require(len([k for k in usb if k.startswith("U1.")])==16 and
-            not allparts["USB"]["U1"].get("Footprint"), "Review router before assigning lands")
-    if folder:
-        require("dnp" in read(folder/"USB/handoff/review.json")["excludedFromOrder"]["U1"],"USB.U1 hold")
-    for row in csv_rows(BASE.parent/"fpga/contracts/gtp.csv"):
-        require(main["U1."+row["ball"]]==row["net"],"GTP contract "+row["ball"])
+    parts = allparts["MAIN"] | allparts["CORE"]
+    check_dual_port(allpads, folder)
+    contracts(main)
+    check_phy_startup(main, parts)
     def check_pads(mapping, groups):
         for net,contacts in groups.items():
             for contact in contacts.split():
                 require(mapping[contact]==net, "Host interface mismatch "+contact+" "+net)
-    check_pads(usb,{"ROUTER_TX_P":"U1.K23 C1.1","ROUTER_TX_N":"U1.K22 C2.1",
-                    "PCIE_RX_P":"C1.2 J2.13","PCIE_RX_N":"C2.2 J2.14","HOST_RESET_N":"J2.19 R1.1",
-                    "GND":"R1.2","HOST_TX_P":"J2.10 U1.H23","HOST_TX_N":"J2.11 U1.H22"})
-    check_pads(main,{"PCIE_TX_P":"U1.D7 C759.1","PCIE_TX_N":"U1.C7 C760.1",
-        "HOST_TX_P":"C759.2 J108.10","HOST_TX_N":"C760.2 J108.11",
-        "PCIE_RX_P":"U1.D9 J108.13","PCIE_RX_N":"U1.C9 J108.14",
-        "PCIE_REF_P":"C768.2 U1.F6","PCIE_REF_N":"C769.2 U1.E6",
-        "GTP_CLK_P":"U95.6 C768.1","GTP_CLK_N":"U95.7 C769.1",
-        "HOST_REF_P":"U95.8 J108.16","HOST_REF_N":"U95.9 J108.17",
+    check_pads(main,{
         "MGTAVCC":"U1.D6 U1.D10 U1.E8 U1.F7 U1.F9 R602.2",
         "MGTAVTT":"U1.B5 U1.B7 U1.B9 U1.B11 U1.C4 U1.C8 U94.5 R601.2",
         "MGTRREF":"U1.F8 R601.1","1V0":"R602.1","1V8":"U93.5 C758.1",
@@ -1147,14 +1308,23 @@ def check(folder, library, fresh=None):
         "5V":"U92.5 J114.1 C757.1","STATUS_DATA":"U2.F12 U92.2 R598.1",
         "STATUS_OUT":"U92.4 R599.1","PIXEL_IN":"R599.2 J114.2",
         "GND":"U92.1 U92.3 J114.3 U93.3 R598.2 R600.2"})
-    require(allparts["MAIN"]["R601"]["MPN"]=="RC0603FR-07100RL","GTP calibration value")
+    require(allparts["CORE"]["R601"]["MPN"]=="RC0603FR-07100RL","GTP calibration value")
     print("GTP, common clock, held reset, W08 and STATUS electrical paths checked")
-    require({pin for pin,net in usb.items() if net=="VBUS"} ==
+    require({pin for pin,net in usb.items() if net=="VBUS" and pin.startswith("J")} ==
             {"J1.A4","J1.A9","J1.B4","J1.B9","J4.1"}, "USB W13 only")
-    require(usb["J4.2"]=="GND" and usb["J2.8"]=="CHASSIS","USB returns")
+    require(usb["J4.2"]=="GND" and usb["J2.23"]=="CHASSIS","USB returns")
     spec=json.loads((BASE/"u85-policy.json").read_text(encoding="utf8"))
-    check_i2c1(main, allparts["MAIN"], spec)
+    check_i2c1(main, parts, spec)
     require(spec["before_mcu"]["gpio_event"] is None, "Unqualified PD_ALLOW event")
+    readback=spec["readback_targets"]
+    require(readback["0x16_required_events"]==[1,3,4,9,12,13,17,35] and
+            readback["0x28_port"]==dict(role="sink",usb_gen=1,usb_communication=True,pd=True) and
+            readback["0x29_control"]==dict(swap_to_source=False,swap_to_dfp=False) and
+            readback["0x33_sink"]==dict(fixed_mv=[5000,15000,20000],max_ma=3000) and
+            readback["0x37_sink_selection"]==dict(max_ma=3000,min_required_mw=60000,
+                mismatch_below_mw=45000,disable_on_mismatch=True,
+                equal_power_priority="lower voltage",pps=False),
+            "Review TPS25751 policy against the STM32 readback checks")
     require(spec["controller"]==allparts["MAIN"]["U5"]["MPN"] and
             spec["eeprom"]["mpn"]==allparts["MAIN"]["U85"]["MPN"] and
             spec["eeprom"]["address_7bit"]==0x50 and spec["eeprom"]["bytes"]==65536 and
@@ -1165,7 +1335,7 @@ def check(folder, library, fresh=None):
             ==[("sink","fixed",20000,3000,12,False),("sink","fixed",15000,3000,4,True)],"PD tiers")
     require(spec["release"]==dict(image=None,sha256=None,gpio_contract_proven=False,
             assembly_hold=["D14","U86"],grant=False) and not spec["before_mcu"]["source_enabled"]
-            and spec["export"]==dict(ac_only=True,mv=5000,ma=3000,dc_reserve_mw=18000,default_enabled=False),
+            and spec["separate_host_budget"]==dict(ac_only=True,mv=5000,ma=3000,dc_reserve_mw=18000,default_enabled=False),
             "Unqualified USB grant")
     print("W08 signals, W13 VBUS, U85 cold boot specification and assembly holds checked")
     require(allpads["RPS"] == {
@@ -1208,8 +1378,10 @@ def check(folder, library, fresh=None):
     require(missing=={"JHL8440":1}, f"Review missing footprint assignments {dict(missing)}")
     print("All footprint assignments except USB.U1 signal-only study. HOLD for controller pinout.")
     print("MAIN single-terminal signals for review")
-    names = Counter(n for n in allpads["MAIN"].values() if n)
-    orphan = {n for n, count in names.items() if count == 1}
+    names = Counter(n for n in main.values() if n)
+    open_sites = {r["signal"] for r in csv_rows(BASE/"controller/contacts.csv")
+                  if r["role"] in {"GPIO_1V8","MCU_GPIO_REVIEW","GTP_FLOAT","GTP_RX_GND"}}
+    orphan = {n for n, count in names.items() if count == 1} - open_sites
     print(" ".join(sorted(orphan)))
     require(
         orphan == {k + "_G" for k in ("LA", "LB", "NET")}, "Review single-ended connections " + str(orphan)
@@ -1219,10 +1391,16 @@ def check(folder, library, fresh=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-only", action="store_true")
+    parser.add_argument("--interfaces", action="store_true", help="C2 netlists and cable tables only")
     parser.add_argument("--folder", type=Path, default=BASE / "studio")
     parser.add_argument("--footprints", type=Path, help="Optional KiCad footprint library root")
     parser.add_argument("--exports", type=Path, help="Directory of fresh per-board KiCad XML, ERC and DRC exports")
     args = parser.parse_args()
     if args.source_only and args.exports:
         parser.error("Comparing exports requires a published project")
-    check(None if args.source_only else args.folder, args.footprints, args.exports)
+    if args.interfaces:
+        if args.source_only or args.exports or args.footprints:
+            parser.error("--interfaces uses the published netlists and terminal exports")
+        check_interfaces(args.folder)
+    else:
+        check(None if args.source_only else args.folder, args.footprints, args.exports)

@@ -346,7 +346,7 @@ draw(
     note(
       62,
       743,
-      'Tablet control via Wi-Fi. Left USB-C for PCIe audio on AC. Right USB-C for USB audio, PD and accessories.',
+      'Tablet control via Wi-Fi or NETWORK. Left USB-C for DAW audio and PD input. Right USB-C for accessories and charging on AC.',
     ),
   faces,
 );
@@ -791,7 +791,8 @@ draw(
 );
 // Operating modes, with the same front panel and label artwork as the fit study.
 const lanes = [
-  ['USB-C', 'One box', 'Local audio + wired management', 'USB 2.0 High-Speed  ·  UAC2 target', '#225eab'],
+  ['COMPUTER', 'One box', 'DAW audio + PD input', 'FX3 · USB 3.0 / USB 2.0 HS · UAC2', '#225eab'],
+  ['HOST', 'One accessory', 'Drives, MIDI, compatible audio or charging', 'STM32 · USB 2.0 HS · AC required · 5 V / 3 A target', '#09746e'],
   [
     'NETWORK',
     'Whole group',
@@ -805,10 +806,10 @@ const lanes = [
 draw(
   18,
   'ecosystem',
-  'BETTY   /   Four ways to connect',
+  'BETTY   /   Five ways to connect',
   1600,
-  1120,
-  'USB-C serves one mixer. The master shares Gigabit Ethernet for computer audio and control. LINK carries inter-unit sound and timing. Wi-Fi serves control.',
+  1248,
+  'COMPUTER carries DAW audio. HOST handles accessories on AC. NETWORK carries audio and control. LINK carries inter-unit audio and timing. Wi-Fi serves control.',
   g(118, 205, use('grips') + use('front'), 0.83) +
     g(1090, 163, tablet, 0.83) +
     g(1008, 336, wifi, 1.16) +
@@ -967,7 +968,7 @@ draw(
         note(28, 186, 'Configuration and updates', 21),
     ) +
     rule(744, 1610) +
-    ink(69, 813, 'Wi-Fi carries control. USB-C carries local audio and wired control.', 26, sea) +
+    ink(69, 813, 'Mix via Wi-Fi or NETWORK. COMPUTER carries DAW audio.', 26, sea) +
     note(
       69,
       874,
@@ -1018,7 +1019,7 @@ fullSize(
   paperSide(95, 'LEFT', true) +
     paperSide(448, 'RIGHT', false) +
     ink(722, 147, 'FRONT', 20, sea) +
-    note(722, 197, 'USB-C  /  Local audio and control', 17) +
+    note(722, 197, 'COMPUTER  /  DAW audio', 17) +
     note(722, 239, 'NETWORK  /  Audio and control', 17) +
     note(722, 281, 'Wi-Fi  /  Control only', 17) +
     note(722, 323, 'PHONES  /  Main L and R', 17) +

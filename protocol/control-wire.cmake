@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# Share exactly one generated schema between the two firmware projects.
+# Share exactly one generated schema between the STM32 and ESP32 control endpoints.
 function(betty_control_wire target)
     set(root "${CMAKE_CURRENT_FUNCTION_LIST_DIR}")
     set(pb "${root}/../third_party/nanopb")

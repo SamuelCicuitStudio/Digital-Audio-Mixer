@@ -1,11 +1,12 @@
 // SPDX-License-Identifier: CERN-OHL-P-2.0
-// Local C1 implementation study. Park Ethernet ports, external RAM and
-// RF-independent control lines until physical adapters are qualified.
+// NET management can be released by SPI. Keep network data and the rear
+// PHYs inactive until the clock and session adapters are qualified.
 `timescale 1ns/1ps
 module betty_c1_live(
-`ifdef BETTY_PCIE
-    input wire PCIE_REF_P,PCIE_REF_N,PCIE_PERST_N,PCIE_RX_P,PCIE_RX_N,
-    output wire PCIE_TX_P,PCIE_TX_N,
+`ifdef BETTY_FX3
+    input wire FX_PCLK, FX_ONLINE, FX_READ, FX_STROBE,
+    inout wire [15:0] FX_DQ,
+    output wire FX_READY,
 `endif
     input wire CORE_CLK, RESET, HW_MUTE, AUDIO_PERMIT, CLOCK_LOCK, SYNC_IN,
     input wire POWER_GOOD, BROWNOUT_N, AFE_FAULT_N, THERM_TRIP_N, WATCHDOG_OK,
@@ -29,10 +30,11 @@ module betty_c1_live(
     output wire LB_TX_CTRL, LB_GTX_CLK, LB_RESET_N, LB_MDC, LB_TX_D0, LB_TX_D1, LB_TX_D2, LB_TX_D3,
     inout wire LB_MDIO
 );
-    // Hold the peripherals in reset and leave all bidirectional pins released.
+    wire net_mdo,net_drive;
+    wire [31:0] net_status;
     assign {RAM_CK, RAM_RESET_N, RAM_CS_N} = 3'b001;
     // Keep the intended bidirectional pad cell in the Vivado package test.
-    // T is hardwired to receive. There is no path from SPI to an output enable.
+    // Only the front PHY management port can turn around.
     wire [11:0] readback;
 `ifdef SYNTHESIS
     (* DONT_TOUCH="TRUE" *) IOBUF pad0 (.IO(RAM_DQ0), .I(1'b0), .T(1'b1), .O(readback[0]));
@@ -46,13 +48,12 @@ module betty_c1_live(
     (* DONT_TOUCH="TRUE" *) IOBUF pad8 (.IO(RAM_RWDS), .I(1'b0), .T(1'b1), .O(readback[8]));
     (* DONT_TOUCH="TRUE" *) IOBUF pad9 (.IO(LA_MDIO), .I(1'b0), .T(1'b1), .O(readback[9]));
     (* DONT_TOUCH="TRUE" *) IOBUF pad10 (.IO(LB_MDIO), .I(1'b0), .T(1'b1), .O(readback[10]));
-    (* DONT_TOUCH="TRUE" *) IOBUF pad11 (.IO(NET_MDIO), .I(1'b0), .T(1'b1), .O(readback[11]));
+    IOBUF pad11 (.IO(NET_MDIO), .I(net_mdo), .T(!net_drive), .O(readback[11]));
 `else
+    assign NET_MDIO=net_drive ? net_mdo : 1'bz;
     assign readback = {NET_MDIO, LB_MDIO, LA_MDIO, RAM_RWDS, RAM_DQ7,
                        RAM_DQ6, RAM_DQ5, RAM_DQ4, RAM_DQ3, RAM_DQ2, RAM_DQ1, RAM_DQ0};
 `endif
-    assign {NET_TX_CTRL, NET_GTX_CLK, NET_RESET_N, NET_MDC,
-            NET_TX_D3, NET_TX_D2, NET_TX_D1, NET_TX_D0} = 8'b0;
     assign {LA_TX_CTRL, LA_GTX_CLK, LA_RESET_N, LA_MDC,
             LA_TX_D3, LA_TX_D2, LA_TX_D1, LA_TX_D0} = 8'b0;
     assign {LB_TX_CTRL, LB_GTX_CLK, LB_RESET_N, LB_MDC,
@@ -85,7 +86,7 @@ module betty_c1_live(
     reg seen;
     reg [11:0] gap;
     reg [23:0] beat;
-    reg stream,go,locked,tick,rate96,ever_started;
+    reg stream,host_stream,go,locked,tick,rate96,ever_started;
     wire [15:0] addr;
     wire [31:0] data,status;
     wire wr,error;
@@ -97,37 +98,76 @@ module betty_c1_live(
     // strobe, address and value together. Match status to the core lease.
     (* MAX_FANOUT=128 *) reg engine_write;
     (* MAX_FANOUT=128 *) reg [15:0] engine_addr;
-    (* MAX_FANOUT=128 *) reg [31:0] engine_data;
+    // A 92-load data replica took 8.24 ns of routing alone to the live
+    // coefficient banks. Split those loads without delaying any write.
+    (* MAX_FANOUT=32 *) reg [31:0] engine_data;
 `endif
     wire audio_ready,usb_enabled;
-`ifdef BETTY_PCIE
-    wire [31:0] native_status;
-    wire [287:0] native_play,native_capture;
-    wire native_allowed,native_active,native_valid;
-`endif
     wire mute=!(&flags[9:1]) || !locked || !go;
     wire proper=rate96 ? gap>=1297 && gap<=1305 : gap>=2599 && gap<=2607;
     // Raw diagnostic levels, asynchronous to core. Never used as decoded
     // symbols, link indications or mixer permissions. Retain every C1 input.
-    (* ASYNC_REG="TRUE", SHREG_EXTRACT="NO" *) reg [21:0] pads0,pads;
+    // J19 is an MRCC in bank 15 with all five front PHY inputs.
+    // Share one regional clock between IDDR capture and packet RAM writes.
+    // The global clock tree consumed the receive hold margin in run 04.
+    wire front_rx_clk;
+`ifdef SYNTHESIS
+    wire front_rx_pad;
+    IBUF front_rx_input (.I(NET_RX_CLK), .O(front_rx_pad));
+    BUFR #(.BUFR_DIVIDE("BYPASS"), .SIM_DEVICE("7SERIES")) front_rx_region (
+        .I(front_rx_pad), .CE(1'b1), .CLR(1'b0), .O(front_rx_clk));
+`else
+    assign front_rx_clk = NET_RX_CLK;
+`endif
+    (* ASYNC_REG="TRUE", SHREG_EXTRACT="NO" *) reg [22:0] pads0,pads;
+    // The accessory stream consumes only the first two slots on PLAY0.
+    // Sample the spare lane at the normal SAI edge for continuity testing.
+    reg spare_sai;
+    always @(negedge USB_BCLK) spare_sai<=USB_PLAY1;
     (* ASYNC_REG="TRUE", SHREG_EXTRACT="NO" *) reg [11:0] sense0,sense;
     always @(posedge CORE_CLK) begin
         sense0<=readback; sense<=sense0;
-        pads0<={SYNC_IN,
-            NET_INT_N,NET_RX_CLK,NET_RX_CTRL,NET_RX_D3,NET_RX_D2,NET_RX_D1,NET_RX_D0,
+        pads0<={spare_sai,SYNC_IN,
+            NET_INT_N,front_rx_clk,NET_RX_CTRL,NET_RX_D3,NET_RX_D2,NET_RX_D1,NET_RX_D0,
             LA_INT_N,LA_RX_CLK,LA_RX_CTRL,LA_RX_D3,LA_RX_D2,LA_RX_D1,LA_RX_D0,
             LB_INT_N,LB_RX_CLK,LB_RX_CTRL,LB_RX_D3,LB_RX_D2,LB_RX_D1,LB_RX_D0};
         pads<=pads0;
     end
-    wire [31:0] local_status={24'd0,rate96,flags[0],usb_enabled,audio_ready,mute,locked,stream,go};
+    wire [31:0] local_status={23'd0,host_stream,rate96,flags[0],usb_enabled,audio_ready,mute,locked,stream,go};
+    wire net_up,net_rx,net_tx,net_writable,net_pending,net_last;
+    wire [7:0] net_in,net_out,net_head;
+    phy_mdio front_phy(CORE_CLK,rst,flags[6] && flags[5],
+        wr && addr==16'h0f05,wr && addr==16'h0f04,data,sense[11],
+        net_mdo,net_drive,NET_MDC,NET_RESET_N,net_status,net_up);
+    // STM renews only after the DAW has established the peer and epoch.
+    // PHY polling alone must never start a capture stream.
+    reg [24:0] session_left;
+    // Drain four RX banks plus one in-flight wire frame on a fresh grant.
+    // Keep the management path running throughout this 100 us guard.
+    reg [13:0] drain;
+    wire session=session_left!=0 && drain==0;
+    always @(posedge CORE_CLK) begin
+        if(rst || session_left==0) drain<=14'd12500;
+        else if(drain!=0) drain<=drain-1'b1;
+        if(rst || !net_up || mute) session_left<=0;
+        else if(wr && addr==16'h0f06)
+            session_left<=data==32'h50434d01 ? 25'd25000000 : 0;
+        else if(session) session_left<=session_left-1'b1;
+    end
+    rgmii_rx front_rx(front_rx_clk,CORE_CLK,hard_reset || !net_up,
+        {NET_RX_D3,NET_RX_D2,NET_RX_D1,NET_RX_D0},NET_RX_CTRL,net_rx,net_in,);
+    rgmii_tx front_tx(CORE_CLK,hard_reset || !net_up,net_tx,net_out,
+        NET_GTX_CLK,NET_TX_CTRL,{NET_TX_D3,NET_TX_D2,NET_TX_D1,NET_TX_D0});
+    wire [31:0] mailbox={net_up,session,net_up && net_writable,
+        net_up && net_pending,net_up && net_pending && net_last,19'd0,
+        net_up && net_pending ? net_head : 8'd0};
     live_spi sup(CORE_CLK,rst,SUP_CS_N,SUP_SCK,SUP_MOSI,SUP_MISO,wr,addr,data,
+                 addr==16'h0f06 || addr==16'h0f07 ? mailbox :
+                 addr==16'h0f04 || addr==16'h0f05 ? net_status :
 `ifdef BETTY_PD_LIMITS
                  addr==16'h0f03 ? limited_status :
 `endif
-`ifdef BETTY_PCIE
-                 addr==16'h0f04 ? native_status :
-`endif
-                 addr==16'h0f00 ? local_status : addr==16'h0f01 ? {10'd0,pads} :
+                 addr==16'h0f00 ? local_status : addr==16'h0f01 ? {9'd0,pads} :
                  addr==16'h0f02 ? {20'd0,sense} : status,error);
     always @(posedge CORE_CLK) begin
         flags0<={~HW_MUTE,AUDIO_PERMIT,CLOCK_LOCK,POWER_GOOD,BROWNOUT_N,
@@ -136,7 +176,7 @@ module betty_c1_live(
         sync0<=marker; sync1<=sync0; seen<=sync1;
         tick<=0;
         if(rst) begin
-            stream<=0; go<=0; gap<=4095; locked<=0; beat<=0; rate96<=1;
+            stream<=0; host_stream<=0; go<=0; gap<=4095; locked<=0; beat<=0; rate96<=1;
         end else begin
             beat<=beat+1'b1;
             if(gap!=4095) gap<=gap+1'b1;
@@ -146,7 +186,9 @@ module betty_c1_live(
                 tick<=proper && go && locked;
             end
             if(wr && addr==16'h0f00) begin
-                go<=data[0] && data[31:2]==0; stream<=data[1] && data[31:2]==0;
+                go<=data[0] && data[31:3]==0;
+                stream<=data[1] && data[0] && data[31:3]==0;
+                host_stream<=data[2] && data[0] && data[31:3]==0;
             end
             if(wr && addr==0 && !go && !ever_started && data[31:19]==0 && data[17:12]==0)
                 rate96<=data[18];
@@ -160,7 +202,7 @@ module betty_c1_live(
     end
     wire profile_ok=data[31:19]==0 && data[17:12]==0 &&
                     ((!ever_started && !go) || data[18]==rate96);
-    wire accept=wr && addr!=16'h0f00 && (addr!=0 || profile_ok);
+    wire accept=wr && addr[15:8]!=8'h0f && (addr!=0 || profile_ok);
 `ifdef BETTY_PD_LIMITS
     betty_pd_guard pd_guard(CORE_CLK,rst,accept,addr,data,guarded_addr,guarded_data,guard_state);
     always @(posedge CORE_CLK) begin
@@ -170,20 +212,12 @@ module betty_c1_live(
         limited_status<=rst ? 0 : guard_state;
     end
 `endif
-`ifdef BETTY_PCIE
-    betty_pcie_port native(.ref_p(PCIE_REF_P),.ref_n(PCIE_REF_N),.perst_n(PCIE_PERST_N),
-        .rx_p(PCIE_RX_P),.rx_n(PCIE_RX_N),.tx_p(PCIE_TX_P),.tx_n(PCIE_TX_N),
-        .clk(CORE_CLK),.rst(rst),.tick(tick),.rate96(rate96),
-        .allowed(native_allowed && !stream && !mute && flags[0] && limited_status==0),
-        .command(accept && addr==16'h0f04),.control(data),.capture(native_capture),
-        .playback(native_play),.valid(native_valid),.active(native_active),.status(native_status));
-`endif
     betty_system engine(.clk(CORE_CLK),.rst(rst),.hard_reset(hard_reset),.tick(tick),.mute(mute),
-        .heartbeat(flags[0]),.attached(stream && !mute),
-`ifdef BETTY_PCIE
-        .native_capture(native_capture),.native_allowed(native_allowed),
-        .native_play(native_play),.native_valid(native_valid),.native_active(native_active),
+`ifdef BETTY_FX3
+        .fx_clk(FX_PCLK),.fx_online(FX_ONLINE),.fx_read(FX_READ),.host_stream(host_stream),
+        .fx_strobe(FX_STROBE),.fx_dq(FX_DQ),.fx_ready(FX_READY),
 `endif
+        .heartbeat(flags[0]),.attached(stream && !mute),
 `ifdef BETTY_PD_LIMITS
         .wr(engine_write),.addr(engine_addr),.data(engine_data),.status(status),
 `else
@@ -192,8 +226,12 @@ module betty_c1_live(
         .adc_clk(ADC_BCLK),.adc_fs(ADC_FS),.usb_clk(USB_BCLK),.usb_fs(USB_FS),
         .adc_in({ADC_SD1,ADC_SD0}),.usb_in({USB_PLAY1,USB_PLAY0}),
         .dac_out({DAC_SD1,DAC_SD0}),.usb_out({USB_REC1,USB_REC0}),
-        .link_in(22'd0),.rx_valid(1'b0),.rx_data(8'd0),.network_up(1'b0),
-        .host_session(1'b0),.write(1'b0),.last(1'b0),.mgmt_byte(8'd0),.consume(1'b0),
+        .link_in(22'd0),.rx_valid(net_rx),.rx_data(net_in),.network_up(net_up),
+        .tx_valid(net_tx),.tx_data(net_out),.host_session(session),
+        .write(net_up && wr && addr==16'h0f07 && data[31:9]==0),
+        .last(data[8]),.mgmt_byte(data[7:0]),.writable(net_writable),
+        .consume(net_up && wr && addr==16'h0f07 && data==32'h80000000),
+        .management(net_pending),.mgmt_last(net_last),.mgmt_head(net_head),
         .audio_ready(audio_ready),.usb_enabled(usb_enabled));
     reg deadline;
     always @(posedge CORE_CLK) begin

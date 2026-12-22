@@ -4,9 +4,9 @@
 
 **21 December 2026 · C1 engineering review**
 
-[Software](../../software/README.md) has two projects. [BETTY Control](../../software/BETTY-Control/README.md) contains the Flutter app and its optional Windows preview. [BETTY Audio](../../software/BETTY-Audio/README.md) contains the native Windows transport code and tests for channel layouts, USB formats, Ethernet packets and PCIe packets. The [two device firmware projects](../../firmware/README.md) build separately. A live control client and installable Windows audio driver remain open.
+Three firmware targets serve the two USB sockets and network control. See [firmware](../../firmware/README.md).
 
-[Tablet and computer control](../decisions/ADR-005.md#tablet-and-computer-control) includes an offline browser and planned installed apps for Android, iPhone, iPad, Windows and macOS. The [app plan](../architecture/BETTY-CONTROL.md) packages the same web assets for firmware and one Flutter project. [Portable import and export](../architecture/SESSIONS.md) pass browser tests. On-device persistence is open. The current Windows preview runs in Win32 and WebView2. The demo covers finding a mixer, choosing it by ID and adjusting an AUX. MAIN has a recessed network recovery switch. The [60 STM32 signals](../../firmware/stm32/pins/pin-evidence.csv) include the new PA8 STATUS output. Repeat the published netlist and CubeMX export checks after regeneration. Boot, Appli and the ESP-IDF 5.5.1 radio build independently. Live USB networking alongside UAC2, app packages, pairing and radio recovery are pending.
+[Tablet and computer control](../decisions/ADR-005.md#tablet-and-computer-control) includes an offline browser and planned installed apps for Android, iPhone, iPad, Windows and macOS. The [app plan](../architecture/BETTY-CONTROL.md) packages the same web assets for firmware and one Flutter project. [Portable import and export](../architecture/SESSIONS.md) pass browser tests. On-device persistence is open. BETTY Control uses Flutter with the shared web console. The Win32 preview is a development tool. The demo covers finding a mixer, choosing it by ID and adjusting an AUX. MAIN has a recessed network recovery switch. The [60 STM32 signals](../../firmware/stm32/pins/pin-evidence.csv) include the new PA8 STATUS output. Repeat the published netlist and CubeMX export checks after regeneration. Boot, Appli and the ESP-IDF 5.5.1 radio build independently. The FX3 engineering image builds. USB streaming on hardware, production app packages, pairing and radio recovery are pending.
 
 ![Tablet discovery and AUX screen](../../control-ui/assets/previews/tablet-guide.png)
 
@@ -14,13 +14,13 @@ The [enclosure and interior](../../mechanical/board-fit.html#angle) share the se
 
 ## Front panel and host transport
 
-The [front STATUS lens and W14](../../mechanical/BOARD-FIT.md#status-and-w14) are in the enclosure model. [Native Thunderbolt audio](../architecture/HOST-TRANSPORT.md) requires its own device port and local AC. Only the STM32 port supports mixer power from USB. Vivado synthesized the Gen 2 ×1 DMA endpoint. The mixer simulation exercised the selected path, fault recovery and USB restart. The [combined route](../../fpga/docs/LIVE-C1.md#current-combined-build) connected all 131,803 routable nets. The revised EQ passed cycle comparison. The 125 MHz build met setup by 0.021 ns and hold by 0.033 ns. Check the two critical PCIe IP crossings, reset logic and external timing coverage. Physical release stays on hold. JHL8440 is a partial signal study. U2 PA8, U92 and J114 provide the proposed lamp path. Router qualification, power, LED timing, drivers and hardware validation remain open.
+See [transport](../architecture/HOST-TRANSPORT.md) for live test boundaries.
 
 ## Current engineering milestone
 
-The [MAIN review](../../hardware/REVIEW.md) includes all 62 sheets, individual connectors and a [short channel reference](../../hardware/studio/MAIN/review/channel-reference.pdf). The separate [power walkthrough](../../hardware/MAIN-POWER-REVIEW.md) traces the proposed USB path to all twelve P48 feeds. D14 and U86 stay unpopulated. The harness, peak analog demand, phantom cutoff margin and two converter sites require engineering review.
+The [MAIN review](../../hardware/REVIEW.md) includes all 55 MAIN sheets, individual connectors and a [short channel reference](../../hardware/studio/MAIN/review/channel-reference.pdf). The separate [power walkthrough](../../hardware/MAIN-POWER-REVIEW.md) traces the proposed USB path to all twelve P48 feeds. D14 and U86 stay unpopulated. The harness, peak analog demand, phantom cutoff margin and two converter sites require engineering review.
 
-The [combined FPGA build](../../fpga/docs/LIVE-C1.md#current-combined-build) includes USB, PCIe and the power guard. The 102 routed FPGA contacts match MAIN. LINK, NETWORK and external RAM interfaces remain parked. Keep the prototype unpowered and do not release a bitstream.
+The FPGA target has 116 application signals. Physical streaming and timing remain open.
 
 The earlier [C1 FPGA pin diagnostic](../../fpga/README.md#c1-package-review) routes 95 fabric ports in Vivado. Six additional connections serve configuration. The routed diagnostic keeps outputs disabled. It does not qualify final audio, timing, RAM or network interfaces. See [the digital simulation record](../../fpga/docs/FPGA-VALIDATION-REPORT.md), [the development log](SESSION-LOG.md) and [the implementation limits](../../control-ui/FEATURES.md) for separate experiments.
 

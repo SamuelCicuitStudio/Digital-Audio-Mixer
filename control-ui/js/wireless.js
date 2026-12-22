@@ -22,7 +22,7 @@ const radioPreview = (() => {
     return views.get(key);
   }
   const modes = { AP:"Standalone", STA:"Join network", APSTA:"Hybrid", Off:"Wired only" };
-  const wired = s => s.path==="usb" || s.path==="ethernet";
+  const wired = s => s.path==="ethernet";
   const station = s => ["STA","APSTA"].includes(s.mode);
   const ap = s => ["AP","APSTA"].includes(s.mode);
   const freq = ch => ch > 14 ? "5 GHz" : "2.4 GHz";
@@ -57,11 +57,11 @@ const radioPreview = (() => {
     return `<div class="rf-grid"><div class="rf-stack"><section class="panel"><h2>Wireless control</h2>
       ${select(s,"path","Preview session",[
         ...(s.mode==="Off" ? [] : [["wireless","Wi-Fi · tablet or browser"]]),
-        ["ethernet","NETWORK · wired admin"],["usb","USB-C · wired admin"]])}
+        ["ethernet","NETWORK · wired admin"]])}
       <label>Operating mode<select data-radio="mode">${Object.entries(modes).map(([k,v])=>
         `<option value="${k}" ${s.mode===k?"selected":""} ${k==="Off"&&!wired(s)?"disabled":""}>${v}</option>`).join("")}</select></label>
       <p>${s.mode==="Off" ? "Wireless service is stopped. Choose Standalone here or use the rear WIFI SETUP button." :
-        !wired(s) ? "Wired only requires an administrator connected through NETWORK or USB-C management." :
+        !wired(s) ? "Wired only requires an administrator connected through NETWORK." :
         "Wired only disconnects every wireless user. The mixer keeps playing."}</p></section>
       <section class="panel"><h2>Rear WIFI SETUP</h2>
         <p>Release after 5 seconds for the protected hotspot. At 15 seconds, reset network settings only. Audio and scenes stay unchanged.</p>
@@ -96,10 +96,10 @@ const radioPreview = (() => {
         ${button("check","Check for updates",!available)}` :
         s.source==="Local file" ? `<p>Download the signed file first. Join BETTY’s hotspot and choose the saved file.</p>
         <label>File name only<input type="file" id="release-preview"></label>` :
-        `<p>Copy the release to a drive. With local AC power, plug it into USB-C and choose the release in the local console.</p>${button("drive","Preview USB selection")}`}
+        `<p>Copy the release to a drive. With local AC power, plug it into HOST and choose the release in the local console.</p>${button("drive","Preview USB selection")}`}
         <p role="status">${esc(s.report)}</p></section>
       <section class="panel"><h2>Release contents</h2>
-      <dl>${["STM32 application","FPGA bitstream","C5 radio"].map(t=>visible(t,"Unknown")).join("")}</dl>
+      <dl>${["STM32 application","FPGA bitstream","C5 radio","FX3 audio bridge"].map(t=>visible(t,"Unknown")).join("")}</dl>
       <p>Check the mixer serial number, installed versions and compatibility before approval. No live device or release catalog is attached.</p></section>
       <section class="panel"><h2>Before installation</h2>
       <p>Use AC. Stop recording and playback, mute the outputs and isolate this mixer from LINK. Verify the entire package, then confirm.</p>
@@ -140,7 +140,7 @@ const radioPreview = (() => {
     if (!Object.hasOwn(s,k)) return;
     s.message=s.report="";
     if ((k==="mode" && value==="Off" && !wired(s)) ||
-        (k==="path" && s.mode==="Off" && !["usb","ethernet"].includes(value))) {
+        (k==="path" && (value!=="ethernet" && (s.mode==="Off" || value!=="wireless")))) {
       s.message="Use an authenticated wired management session.";
       refresh(s);
       return;

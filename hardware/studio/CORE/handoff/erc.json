@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/erc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-22T02:44:46",
+    "date": "2026-12-22T15:33:09",
     "ignored_checks": [
         {
             "description": "Global label only appears once in the schematic",
@@ -22,8 +22,7 @@
     ],
     "included_severities": [
         "error",
-        "warning",
-        "exclusion"
+        "warning"
     ],
     "kicad_version": "10.0.8",
     "sheets": [
@@ -35,7 +34,192 @@
         {
             "path": "/Fabric/",
             "uuid_path": "/7c46b5e7-7752-5f7d-8b4d-c6cc7f58e320/9446c6a9-aa74-5fb4-adb9-1c226fc47497",
-            "violations": []
+            "violations": [
+                {
+                    "description": "Pins of type Bidirectional and Power output are connected",
+                    "items": [
+                        {
+                            "description": "Symbol U1 Pin A8 [MGTPRXN0_216, Bidirectional, Line]",
+                            "pos": {
+                                "x": 546.1,
+                                "y": 248.92
+                            },
+                            "uuid": "981285a0-3b32-59c8-8039-aaea02ef70c8"
+                        },
+                        {
+                            "description": "Symbol J401 Pin A1 [A1, Power output, Line]",
+                            "pos": {
+                                "x": 139.7,
+                                "y": 53.34
+                            },
+                            "uuid": "b3972a04-b991-541d-b40b-dd3b8820a3d9"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Pins of type Bidirectional and Power output are connected",
+                    "items": [
+                        {
+                            "description": "Symbol U1 Pin A10 [MGTPRXN2_216, Bidirectional, Line]",
+                            "pos": {
+                                "x": 546.1,
+                                "y": 252.73
+                            },
+                            "uuid": "8f639433-3fdf-5077-b325-ca63f3e3553a"
+                        },
+                        {
+                            "description": "Symbol J401 Pin A1 [A1, Power output, Line]",
+                            "pos": {
+                                "x": 139.7,
+                                "y": 53.34
+                            },
+                            "uuid": "b3972a04-b991-541d-b40b-dd3b8820a3d9"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Pins of type Bidirectional and Power output are connected",
+                    "items": [
+                        {
+                            "description": "Symbol U1 Pin B8 [MGTPRXP0_216, Bidirectional, Line]",
+                            "pos": {
+                                "x": 546.1,
+                                "y": 256.54
+                            },
+                            "uuid": "35d9485f-c677-5cfd-a10b-26f11fcc8836"
+                        },
+                        {
+                            "description": "Symbol J401 Pin A1 [A1, Power output, Line]",
+                            "pos": {
+                                "x": 139.7,
+                                "y": 53.34
+                            },
+                            "uuid": "b3972a04-b991-541d-b40b-dd3b8820a3d9"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Pins of type Bidirectional and Power output are connected",
+                    "items": [
+                        {
+                            "description": "Symbol U1 Pin B10 [MGTPRXP2_216, Bidirectional, Line]",
+                            "pos": {
+                                "x": 546.1,
+                                "y": 260.35
+                            },
+                            "uuid": "ddd05e89-6bf4-5313-a6e2-0895454de6af"
+                        },
+                        {
+                            "description": "Symbol J401 Pin A1 [A1, Power output, Line]",
+                            "pos": {
+                                "x": 139.7,
+                                "y": 53.34
+                            },
+                            "uuid": "b3972a04-b991-541d-b40b-dd3b8820a3d9"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Pins of type Bidirectional and Power output are connected",
+                    "items": [
+                        {
+                            "description": "Symbol U1 Pin C9 [MGTPRXN3_216, Bidirectional, Line]",
+                            "pos": {
+                                "x": 546.1,
+                                "y": 264.16
+                            },
+                            "uuid": "cce23b6a-b8f5-5ace-ba6a-adf1aa65eabe"
+                        },
+                        {
+                            "description": "Symbol J401 Pin A1 [A1, Power output, Line]",
+                            "pos": {
+                                "x": 139.7,
+                                "y": 53.34
+                            },
+                            "uuid": "b3972a04-b991-541d-b40b-dd3b8820a3d9"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Pins of type Bidirectional and Power output are connected",
+                    "items": [
+                        {
+                            "description": "Symbol U1 Pin C11 [MGTPRXN1_216, Bidirectional, Line]",
+                            "pos": {
+                                "x": 546.1,
+                                "y": 267.97
+                            },
+                            "uuid": "d2578806-ec2a-50fc-bc5c-276b6d6534cb"
+                        },
+                        {
+                            "description": "Symbol J401 Pin A1 [A1, Power output, Line]",
+                            "pos": {
+                                "x": 139.7,
+                                "y": 53.34
+                            },
+                            "uuid": "b3972a04-b991-541d-b40b-dd3b8820a3d9"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Pins of type Bidirectional and Power output are connected",
+                    "items": [
+                        {
+                            "description": "Symbol U1 Pin D9 [MGTPRXP3_216, Bidirectional, Line]",
+                            "pos": {
+                                "x": 546.1,
+                                "y": 271.78
+                            },
+                            "uuid": "cf5b1224-d32f-5fe9-b5be-a2bbba60d927"
+                        },
+                        {
+                            "description": "Symbol J401 Pin A1 [A1, Power output, Line]",
+                            "pos": {
+                                "x": 139.7,
+                                "y": 53.34
+                            },
+                            "uuid": "b3972a04-b991-541d-b40b-dd3b8820a3d9"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Pins of type Bidirectional and Power output are connected",
+                    "items": [
+                        {
+                            "description": "Symbol U1 Pin D11 [MGTPRXP1_216, Bidirectional, Line]",
+                            "pos": {
+                                "x": 599.44,
+                                "y": 254.0
+                            },
+                            "uuid": "451ec4d6-a79a-59bf-a319-60e2752b4f4e"
+                        },
+                        {
+                            "description": "Symbol J401 Pin A1 [A1, Power output, Line]",
+                            "pos": {
+                                "x": 139.7,
+                                "y": 53.34
+                            },
+                            "uuid": "b3972a04-b991-541d-b40b-dd3b8820a3d9"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                }
+            ]
         },
         {
             "path": "/Supervisor/",
@@ -80,11 +264,6 @@
         {
             "path": "/Rails/",
             "uuid_path": "/7c46b5e7-7752-5f7d-8b4d-c6cc7f58e320/e57b6ac1-fff3-5a13-b6a3-424dbf0cc21a",
-            "violations": []
-        },
-        {
-            "path": "/PCIe/",
-            "uuid_path": "/7c46b5e7-7752-5f7d-8b4d-c6cc7f58e320/09efeee5-f690-5eb2-b8d2-1fe2647f7fb5",
             "violations": []
         }
     ],

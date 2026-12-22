@@ -6,11 +6,21 @@ __pycache__/
 *.bak
 
 # Workstation-specific TraceForge and placement generators live beside their
-# inputs. Keep KiCad projects, intent, libraries and review exports in Git.
+# inputs. Keep KiCad projects, intent, libraries and published board exports.
 /*.py
 /*.ps1
 /*.template
 /studio/*.zip
+# The published signal finder zooms into the shared svg/ drawing set.
+/studio/*/signal-plots/
+
+# Private comparisons, tool maintainer packets and unsent correspondence.
+# Anchored to hardware so studio/<board>/review/ remains available to readers.
+/review/
+/traceforge-feedback/
+/ASM2464PDX-REQUEST.txt
+/*-REVIEW-PROMPT.md
+/.local/
 
 # Reviewers can run these checks and regenerate the channel reference.
 !/audit.py

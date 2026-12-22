@@ -24,18 +24,14 @@ static Report ready(const Selection& s,const Stream& stream) {
     r.sequence=1;
     r.expires_ms=25;
     r.attached=r.clock_locked=r.power_admitted=r.owner_granted=r.exact_format=true;
-    r.active=s.config.path!=Path::native;
+    r.active=true;
     r.usb_device=s.config.path==Path::usb;
     r.wired_network=r.service_ready=s.config.path==Path::network;
     r.all_ac=r.group_synchronized=s.config.count>1;
-    r.local_ac=r.tunnel_authorized=r.native_budget_verified=r.sai_stopped=s.config.path==Path::native;
-    const uint32_t token=(s.config.rate==48000 ? 0xb1000000u : 0xb1010000u) | 99u;
-    r.native_session=99;
-    r.endpoint={BETTY_ABI_V1,token,3,token,true,true};
     return r;
 }
 static void check_stopped(const Decision& d,Reason reason) {
-    CHECK(!d.deliver && d.reason==reason && d.teardown && !d.heartbeat);
+    CHECK(!d.deliver && d.reason==reason && d.teardown);
 }
 static void lifecycle(Selection s) {
     Stream stream;
@@ -43,18 +39,6 @@ static void lifecycle(Selection s) {
     CHECK(!stream.tick(1).deliver);
     auto r=ready(s,stream);
     auto d=stream.observe(r,2);
-    if (s.config.path==Path::native) {
-        CHECK(!d.deliver && !d.teardown && d.heartbeat==r.endpoint.token);
-        ++r.sequence;
-        r.endpoint.flags=7;
-        d=stream.observe(r,3);
-        CHECK(!d.deliver && d.heartbeat==r.endpoint.token);
-        ++r.sequence;
-        r.active=true;
-        r.endpoint.flags=23;
-        d=stream.observe(r,4);
-        CHECK(d.heartbeat==r.endpoint.token);
-    } else CHECK(!d.heartbeat);
     CHECK(d.deliver && stream.phase()==Phase::running);
     CHECK(stream.begin(choose(Path::usb),4,30)==Reason::busy);
     CHECK(stream.observe(r,5).reason==Reason::stale);
@@ -71,11 +55,7 @@ static void lifecycle(Selection s) {
     r.expires_ms=1000;
     CHECK(stream.observe(r,27).reason==Reason::stale);
     CHECK(stream.phase()==Phase::preparing);
-    if (s.config.path==Path::native) {
-        auto repeated=ready(s,stream);
-        repeated.expires_ms=50;
-        check_stopped(stream.observe(repeated,28),Reason::native_token);
-    } else check_stopped(stream.stop(),Reason::stopped);
+    check_stopped(stream.stop(),Reason::stopped);
 }
 template<class Edit>
 static void fail_after_start(Selection s, Edit edit, Reason reason) {
@@ -85,7 +65,6 @@ static void fail_after_start(Selection s, Edit edit, Reason reason) {
     stream.observe(r,1);
     ++r.sequence;
     r.active=true;
-    r.endpoint.flags=23;
     CHECK(stream.observe(r,2).deliver);
     edit(r);
     ++r.sequence;
@@ -117,7 +96,7 @@ static void channel_order() {
         }
         CHECK((capture ? capture->count : 0)==inputs);
         CHECK((playback ? playback->count : 0)==outputs);
-        auto local=choose(Path::native);
+        auto local=choose(Path::usb);
         local.config.inputs[0]=mask;
         capture=map(local.config,Direction::capture);
         playback=map(local.config,Direction::playback);
@@ -131,7 +110,7 @@ static void channel_order() {
 }
 int main() {
     channel_order();
-    for(auto path:{Path::usb,Path::network,Path::native}) {
+    for(auto path:{Path::usb,Path::network}) {
         auto s=choose(path);
         for(auto frames:{32u,64u,128u,256u}) for(auto rate:{48000u,96000u}) {
             s.frames=frames;
@@ -158,7 +137,6 @@ int main() {
     rack.serials[4]=rack.serials[2];
     CHECK(!valid_selection(rack));
     CHECK(!valid_selection(choose(Path::usb,2)));
-    CHECK(!valid_selection(choose(Path::native,2)));
     auto usb=choose(Path::usb);
     fail_after_start(usb,[](Report& r){r.usb_device=false;},Reason::transport);
     usb.config.layout=Layout::stereo;
@@ -167,25 +145,17 @@ int main() {
     lifecycle(usb);
     usb.frames=31;
     CHECK(!valid_selection(usb));
-    auto pcie=choose(Path::native);
-    fail_after_start(pcie,[](Report& r){r.native_budget_verified=false;},Reason::power);
-    fail_after_start(pcie,[](Report& r){r.local_ac=false;},Reason::power);
-    fail_after_start(pcie,[](Report& r){r.tunnel_authorized=false;},Reason::transport);
-    fail_after_start(pcie,[](Report& r){r.sai_stopped=false;},Reason::transport);
-    fail_after_start(pcie,[](Report& r){r.endpoint.capture_posted=false;},Reason::native_token);
-    fail_after_start(pcie,[](Report& r){r.endpoint.reread++;},Reason::native_token);
-    fail_after_start(pcie,[](Report& r){r.native_session=0;},Reason::native_token);
-    fail_after_start(pcie,[](Report& r){r.native_session++;},Reason::native_token);
-    fail_after_start(pcie,[](Report& r){r.endpoint.flags=7;},Reason::interrupted);
     Stream stream;
-    CHECK(stream.begin(pcie,5,15)==Reason::none);
-    auto r=ready(pcie,stream);
+    auto local=choose(Path::usb);
+    CHECK(stream.begin(local,5,15)==Reason::none);
+    auto r=ready(local,stream);
+    r.active=false;
     r.expires_ms=10;
-    CHECK(stream.observe(r,6).heartbeat);
+    CHECK(!stream.observe(r,6).deliver);
     ++r.sequence;
     r.expires_ms=50;
-    CHECK(stream.observe(r,9).heartbeat);
+    CHECK(!stream.observe(r,9).deliver);
     CHECK(!stream.tick(10).teardown);
     check_stopped(stream.tick(15),Reason::expired);
-    std::puts("PASS stream lifecycle, transport loss, stale callbacks, 4096 rack and native maps");
+    std::puts("PASS stream lifecycle, transport loss, stale callbacks, 4096 rack and USB maps");
 }

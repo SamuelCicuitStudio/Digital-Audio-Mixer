@@ -47,7 +47,7 @@ void main() {
         expect(
           session.canDisableWifi(attempt, 2),
           role == Access.administrator &&
-              (path == ControlPath.ethernet || path == ControlPath.usbManagement),
+              path == ControlPath.ethernet,
         );
         session.disconnect();
         expect(session.canEditMix(attempt, 2), isFalse);

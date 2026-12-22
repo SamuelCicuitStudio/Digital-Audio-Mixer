@@ -40,7 +40,8 @@ def tracked():
         "hardware/controller/ownership.csv",
         "hardware/studio/CORE/README.md",
         "hardware/studio/CORE/interfaces.svg",
-        "hardware/ASMEDIA-COMPARISON.md",
+        "hardware/system/README.md",
+        "hardware/system/current-sources.md",
     }
     data = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT)
     return required | {
@@ -64,7 +65,6 @@ def tracked():
                 "hardware/WORK-PLAN.md",
                 "hardware/USB-REVIEW.md",
                 "hardware/MAIN-POWER-REVIEW.md",
-                "hardware/traceforge-feedback/README.md",
                 "hardware/studio/index.html",
                 "hardware/studio/harness.csv",
             }
@@ -164,6 +164,32 @@ def short(token):
     ).strip()
 
 
+def system_gallery():
+    import base64
+    import fitz
+
+    source = "hardware/BETTY-system-C3.pdf"
+    manifest = json.loads(read(ROOT / "hardware/system/BETTY-system.json"))
+    figures = []
+    with fitz.open(ROOT / source) as pdf:
+        sheets = [*manifest["pages"], {"title": "Cable", "caption": "Harness verification"}]
+        for number, (page, spec) in enumerate(zip(pdf, sheets, strict=True), 1):
+            title = spec["title"]
+            if title.lower() not in page.get_text().lower():
+                raise ValueError(f"System PDF page {number} differs from {title}")
+            pix = page.get_pixmap(alpha=False)
+            data = base64.b64encode(pix.tobytes("png")).decode("ascii")
+            label = f"{number:02} / {html.escape(spec.get('caption', title))}"
+            figures.append(
+                f'<figure id="system-sheet-{number}"><figcaption>'
+                f'<a href="{source}#page={number}" target="_blank" rel="noopener noreferrer">'
+                f'{label} · Open PDF</a></figcaption>'
+                f'<img loading="lazy" decoding="async" width="{pix.width}" height="{pix.height}" '
+                f'style="width:100%;height:auto" alt="{label}" src="data:image/png;base64,{data}"></figure>'
+            )
+    return "".join(figures)
+
+
 def markdown(path, pages, blocks):
     md = MarkdownIt("commonmark", {"html": False}).enable(["table", "strikethrough"])
     seen = {}
@@ -228,6 +254,12 @@ def markdown(path, pages, blocks):
                 c.attrSet("src", link(path, c.attrGet("src"), pages, True))
                 c.attrSet("loading", "lazy")
     body = md.renderer.render(tokens, md.options, {})
+    if path == "hardware/system/README.md":
+        gallery = system_gallery()
+        for i in range(1, gallery.count("<figure") + 1):
+            body = body.replace(f'href="hardware/BETTY-system-C3.pdf#page={i}" target="_blank"',
+                                f'href="#/{path}#system-sheet-{i}"')
+        body = body.replace("</table>", "</table>" + gallery, 1)
     return {
         "title": TITLES.get(path, title or path),
         "kind": "doc",

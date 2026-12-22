@@ -55,8 +55,8 @@ The PHONES jack takes the same 6.35 mm plug diameter as the centre of each combo
 | --- | --- |
 | WI-FI | One dual-band antenna for control from a tablet, phone or computer. Use the browser or installed app. |
 | NETWORK | One Gigabit RJ45 for computer audio, control, configuration and discovery. The PC may connect here on any member of a locked chain. |
-| PCIe / AC | Left USB-C socket. Dedicated native computer audio target, enabled only with local AC, a confirmed tunnel, PCIe link and ready driver. |
-| USB / PD | Right USB-C socket. Local UAC2 with USB management, a suitable PD supply or, on AC, charging and supported USB peripherals. See [simultaneous plug access](../../mechanical/board-fit.html#access). |
+| COMPUTER | Left USB-C. Local USB audio or PD input. |
+| HOST | Right USB-C. Storage, MIDI and compatible accessories with AC-budgeted charging. |
 | PHONES and LEVEL | Local 6.35 mm stereo headphone output for Main L/R. The knob changes only this jack. |
 
 A single [STATUS lamp](HOST-TRANSPORT.md#front-status-lamp) beside WI-FI identifies the unit and shows the active path or a warning. There is no display or panel meter. Both the browser and installed apps show unit identity, role, socket map, levels, phantom state, clock lock, link health and faults. Keep the last validated mix running when a browser or app closes.
@@ -93,7 +93,7 @@ On AC, choose charge-only to keep USB data off. Target up to 5 V at 3 A after at
 
 ### Recording while charging
 
-A compatible host may be able to receive charging power while it runs a local audio session. Test the [proposed power roles](../decisions/ADR-004.md#role-changes) independently of USB speed. A charge refusal must leave a valid audio session usable. No charging rating has been approved.
+Connect a phone to HOST for charging with AC present. COMPUTER stays available to the DAW.
 
 ### Freestanding and rack use
 
@@ -120,13 +120,13 @@ The proposed [mono headphone mode](CONTROL-PLAN.md#mono-headphones-on-flex) woul
 | Mode | Computer audio | Mixer control |
 | --- | --- | --- |
 | Standalone | No host needed | Wi-Fi or NETWORK |
-| Local USB audio | Right USB / PD port on this unit | USB management when available, Wi-Fi or NETWORK |
-| [Native Thunderbolt target](HOST-TRANSPORT.md) | Left PCIe / AC port with local AC, an authorised tunnel, working PCIe link and ready driver | Separate USB / PD connection where supported, Wi-Fi or NETWORK |
+| Local USB audio | Left COMPUTER socket on this unit | Wi-Fi or NETWORK |
+| USB accessory | Right HOST socket with AC | Wi-Fi or NETWORK |
 | Single network interface | NETWORK | Same cable or Wi-Fi |
 | Linked system | BETTY Virtual Soundcard via NETWORK on the serving unit | Same cable or Wi-Fi |
 | USB on the NETWORK serving unit | That unit’s local channels only | Wi-Fi or NETWORK |
 
-Disable USB audio on every secondary while linked. One charger can supply a local mixer with Wi-Fi control and wired NETWORK audio after qualification. 20 V / 3 A targets full local operation. At 15 V / 3 A, confirm limited mode for up to four powered FLEX positions total across P48 and mono headphone AUX. Hold all other contracts, including 20 V / 2.25 A. Native Thunderbolt, LINK and USB export require local AC. Each rack unit requires AC. See the [feature and power matrix](../FEATURES.md).
+Use one rack gateway. Each linked mixer requires local AC. One qualified PD charger can supply one standalone mixer.
 
 ### Direct recording and updates
 

@@ -69,17 +69,21 @@ void packets() {
         Block src{},dst{};
         src.frames=frames;
         if(p) {
-            src.channels=p->wave.Format.nChannels;
+            src.channels=p->logicalChannels;
             w.bytes.fill(0x97);
             for(unsigned i=0;i<frames;++i) for(unsigned j=0;j<src.channels;++j)
                 src.pcm[i][j]=samples[(i+j)%7];
             CHECK(send(w,*p,frames,src,false)==S_OK);
             CHECK(w.acquired==1 && w.released==1 && !w.flags);
-            CHECK(w.bytes.front()==0x97 && w.bytes[1+4*frames*src.channels]==0x97);
-            for(unsigned i=0;i<frames;++i) for(unsigned j=0;j<src.channels;++j) {
-                const auto offset=1+4*(i*src.channels+j);
-                const bool enabled=layout==Layout::stereo || layout==Layout::direct || !(mask&(1u<<j));
-                const auto expected=enabled ? static_cast<uint32_t>(src.pcm[i][j])<<8 : 0u;
+            const unsigned stride=p->wave.Format.nChannels;
+            CHECK(w.bytes.front()==0x97 && w.bytes[1+4*frames*stride]==0x97);
+            for(unsigned i=0;i<frames;++i) for(unsigned j=0;j<stride;++j) {
+                const auto offset=1+4*(i*stride+j);
+                const bool enabled=layout==Layout::stereo || !(mask&(1u<<j));
+                unsigned logical=j;
+                if(layout==Layout::direct)
+                    for(unsigned k=0;k<j;k++) if(mask&(1u<<k)) --logical;
+                const auto expected=enabled ? static_cast<uint32_t>(src.pcm[i][logical])<<8 : 0u;
                 for(unsigned byte=0;byte<4;++byte)
                     CHECK(w.bytes[offset+byte]==((expected>>(8*byte))&255));
             }
@@ -92,10 +96,15 @@ void packets() {
                 std::memcpy(w.bytes.data()+1+4*(i*n+j),&v,4);
             }
             CHECK(receive(w,*c,dst)==S_OK && dst.position==0x100000013ULL);
-            CHECK(dst.frames==frames && dst.channels==n && !dst.silent);
-            for(unsigned i=0;i<frames;++i) for(unsigned j=0;j<n;++j) {
-                const bool enabled=layout!=Layout::universal || (mask&(1u<<j));
-                CHECK(dst.pcm[i][j]==(enabled ? samples[(i+j)%7] : 0));
+            CHECK(dst.frames==frames && dst.channels==c->logicalChannels && !dst.silent);
+            for(unsigned i=0;i<frames;++i) {
+                unsigned logical=0;
+                for(unsigned j=0;j<n;++j) {
+                    const bool enabled=layout==Layout::stereo || (mask&(1u<<j));
+                    if(layout==Layout::direct && !enabled) continue;
+                    CHECK(dst.pcm[i][logical++]==(enabled ? samples[(i+j)%7] : 0));
+                }
+                CHECK(logical==dst.channels);
             }
         }
         CHECK(w.acquired==w.released);

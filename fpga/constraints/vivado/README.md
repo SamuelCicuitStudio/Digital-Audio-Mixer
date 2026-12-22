@@ -8,7 +8,7 @@
 
 The [final phase report](../../reports/audit/vivado-AE-peer.json) uses the [187 assigned pads](prototype.csv), [98 reservations](reservations.csv) and [registered wrapper](../../projects/vivado/betty_prototype.v). Keep the 1.8 V bank supplies and compatible external devices. The four TDM outputs use 8 mA FAST slew to meet their half-cycle budget. Other outputs use 8 mA SLOW. The four TDM settings in [registered.xdc](registered.xdc) override the base table.
 
-The 125 MHz parallel device and FPGA share a clock source. The proposed external device clock lags the FPGA clock pin by 2.40–2.60 ns. It launches inputs 0.50–1.00 ns later including the board path, requires 1.00 ns setup and 0.25 ns hold, and captures the previous outgoing word at its next edge. The 50 MHz USB audio clock named `peer_clk` is unrelated to this phase choice.
+The 125 MHz parallel device and FPGA share a clock source. The proposed external device clock lags the FPGA clock pin by 2.40–2.60 ns. It launches inputs 0.50–1.00 ns later including the board path, requires 1.00 ns setup and 0.25 ns hold, and captures the previous outgoing word at its next edge. The STM32 SAI clock named `peer_clk` is unrelated to this phase choice.
 
 | Core interface | Calculation | XDC delay |
 | --- | --- | ---: |

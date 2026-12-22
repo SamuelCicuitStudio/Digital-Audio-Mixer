@@ -13,7 +13,7 @@ using routing::Slot;
 struct Plan {
     WAVEFORMATEXTENSIBLE wave{};
     std::array<Slot,BETTY_CHANNELS> slots{};
-    unsigned meanBytes{}, maxBytes{};
+    unsigned logicalChannels{}, meanBytes{}, maxBytes{};
     bool explicitFeedback{};
 };
 
@@ -27,14 +27,16 @@ inline std::optional<Plan> plan(const Config& cfg, Direction direction) {
     const bool capture=direction==Direction::capture;
     const unsigned count=mapping->count;
     Plan result{};
+    result.logicalChannels=count;
     for(unsigned i=0;i<count;++i) result.slots[i]=mapping->slots[i];
     auto& wave=result.wave;
     auto& fmt=wave.Format;
     fmt.wFormatTag=WAVE_FORMAT_EXTENSIBLE;
-    fmt.nChannels=static_cast<WORD>(count);
+    // Direct is a DAW mapping over the fixed twelve-slot FX3 endpoint.
+    fmt.nChannels=static_cast<WORD>(cfg.layout==Layout::stereo ? 2 : BETTY_CHANNELS);
     fmt.nSamplesPerSec=cfg.rate;
     fmt.wBitsPerSample=32;
-    fmt.nBlockAlign=static_cast<WORD>(count*4);
+    fmt.nBlockAlign=static_cast<WORD>(fmt.nChannels*4);
     fmt.nAvgBytesPerSec=fmt.nBlockAlign*cfg.rate;
     fmt.cbSize=static_cast<WORD>(sizeof(wave)-sizeof(fmt));
     wave.Samples.wValidBitsPerSample=24;

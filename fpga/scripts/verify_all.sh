@@ -11,4 +11,7 @@ for file in simulation/*.f; do
     tests+=("${name%.f}")
 done
 bash scripts/verify.sh "$1" "${tests[@]}"
+if [[ $1 == iverilog ]]; then
+    bash scripts/rgmii.sh
+fi
 echo "PASS all $1"

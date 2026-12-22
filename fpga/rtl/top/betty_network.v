@@ -70,7 +70,9 @@ module betty_network #(parameter N=12, AW=2, STREAM=0) (
     // 72 words at 192 kHz leave about 113 cycles after the audio IFG.
     // An 80-byte body plus overhead fits. Reject larger writes without
     // holding the one-frame queue forever. Profiles are fixed at startup.
-    wire [8:0] max_body=rate==2 && N==72 ? 9'd80 : 9'd256;
+    // 640 bytes accommodates IPv4 MTU 576 and the Ethernet header.
+    // Retain the narrower 192 kHz laboratory profiles.
+    wire [10:0] max_body=rate==2 ? (N==72 ? 11'd80 : 11'd256) : 11'd640;
     mac_tx #(SIZE) send(clk,rst,ready && serve,busy || (tick && serve),
         header,word_valid,word_address,word_data,ticks_left,write,last,max_body,mgmt_byte,
         writable,take,tx_valid,tx_data,fault);

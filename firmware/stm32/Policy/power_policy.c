@@ -51,26 +51,43 @@ bool betty_grant_matches(const struct plan *plan, uint32_t core, uint32_t limite
            core==(BETTY_POLICY_KEY | MIX | IMPORT | service);
 }
 
+// Both transitions feed U75. Freeze on a fault until supervisor restart.
+bool betty_watchdog_level(struct betty_watchdog *wd, const struct plan *plan,
+    uint32_t core, uint32_t limited, uint32_t started_ms, uint32_t now_ms, bool read_ok)
+{
+    if (wd->tripped) return wd->high;
+    uint32_t age = now_ms - wd->last_ms;
+    if (!read_ok || now_ms - started_ms > 2u ||
+        !betty_grant_matches(plan, core, limited) || (wd->active && age > 250u)) {
+        wd->tripped = wd->active;
+        return wd->high;
+    }
+    if (!wd->active || age >= 100u) {
+        wd->high = !wd->high;
+        wd->last_ms = now_ms;
+        wd->active = true;
+    }
+    return wd->high;
+}
+
 // Call on every edge and periodically with a fresh, coherent snapshot.
 // A plan requests a role. Read it back before enabling the associated data class.
 // Board protection must operate even when this task or its bus is stalled.
 static struct plan decide(struct supervisor *s, const struct limits *l,
                        const struct snapshot *x)
 {
-    if (!x->fresh || x->fault || x->partner > AUDIO_BOX ||
-        x->power > SOURCE || x->data > DFP ||
-        (x->sink_path && x->source_path) ||
-        (x->source_path && x->power != SOURCE) ||
+    if (!x->fresh || x->fault || x->partner > CHARGER ||
+        x->power > SINK || x->data > UFP || x->source_path ||
         (x->sink_path && x->power != SINK))
         s->fault_latched=true;
     if (s->fault_latched) return hold(TRIP);
 
     // Do not assume the former load will start feeding us on loss of AC.
-    if ((s->had_ac && !x->ac_good) || (!x->ac_good && x->source_path))
+    if ((s->had_ac && !x->ac_good) || (!x->ac_good && x->host.source_path))
         s->require_detach=true;
     s->had_ac=x->ac_good;
     if (s->require_detach) {
-        if (x->partner==EMPTY && x->power==DETACHED && !x->source_path && !x->sink_path)
+        if (x->partner==EMPTY && x->power==DETACHED && !x->host.source_path && !x->sink_path)
             s->require_detach=false;
         return hold(HOLD);
     }
@@ -125,50 +142,74 @@ static struct plan decide(struct supervisor *s, const struct limits *l,
                 p.mode=COMPUTER_AUDIO;
             }
         }
-    } else if (x->partner>=HANDSET) {
-        // This revision offers only the complete 5 V / 3 A profile.
-        // Reserve the entire offer, including a conservative conversion allowance.
-        if (l->output_ok && l->source_ma>=3000 && l->ac_mw>=demand+18000u) {
-            p.want_power=SOURCE;
-            p.offer_ma=3000;
-            p.permit_out=true;
-            if (x->power==SOURCE && x->source_path) {
-                if (x->mv!=5000 || x->ma>3000) return hold(TRIP);
-                flags|=EXPORT|POWER_ONLY;
-                p.mode=CHARGE;
-                if (!x->charge_only && (!x->rack || x->rack_owner)) {
-                    bool phone=x->partner==HANDSET && l->device_ok;
-                    bool host=(x->partner==DRIVE && l->msc_ok) ||
-                        (x->partner==MIDI && l->midi_ok) ||
-                        (x->partner==AUDIO_BOX && l->audio_host_ok);
-                    p.want_data=phone ? UFP : host ? DFP : NO_DATA;
-                    if (p.want_data!=NO_DATA && x->data==p.want_data && x->enumerated &&
-                        ((x->partner!=HANDSET && x->partner!=AUDIO_BOX) || x->high_speed)) {
-                        flags &= ~POWER_ONLY;
-                        switch (x->partner) {
-                        case HANDSET: flags|=UAC_DEVICE; p.mode=PHONE_AUDIO; break;
-                        case DRIVE: flags|=MSC_HOST; p.mode=STORAGE; break;
-                        case MIDI: flags|=MIDI_HOST; p.mode=MIDI_INPUT; break;
-                        case AUDIO_BOX: flags|=UAC_HOST; p.mode=HOST_AUDIO; break;
-                        default: return hold(TRIP);
-                        }
-                    }
+    }
+
+    // Removing a peripheral must never revoke a valid COMPUTER stream.
+    // A live, unqualified VBUS path is a system fault. Do not keep driving it.
+    const struct host_snapshot *h=&x->host;
+    bool budget=x->ac_good && !h->fault && l->output_ok && l->source_ma>=3000 &&
+        l->host_bus_mw>=BETTY_HOST_RESERVE_MW && l->ac_mw>=demand+l->host_bus_mw;
+    // U103 and its CC detector are off until U86 starts. Reserve the full
+    // source cost before powering them, even with no accessory identified.
+    p.host_supply=budget && (s->probing || h->fresh) && h->partner==EMPTY &&
+        h->power==DETACHED && h->data==NO_DATA && !h->source_path && !h->enumerated;
+    bool qualified=budget && h->fresh &&
+        h->partner>=HANDSET && h->partner<=AUDIO_BOX &&
+        (h->power==DETACHED || h->power==SOURCE) &&
+        (h->data==NO_DATA || h->data==DFP);
+    if (h->source_path && (!qualified || h->power!=SOURCE ||
+                           h->mv!=5000 || h->ma>3000)) {
+        s->fault_latched=true;
+        return hold(TRIP);
+    }
+    if (qualified) {
+        p.host_supply=true;
+        p.host_power=SOURCE;
+        p.offer_ma=3000;
+        p.permit_out=true;
+        p.host_mode=NEGOTIATE;
+        if (h->source_path) {
+            flags|=EXPORT|POWER_ONLY;
+            p.host_mode=CHARGE;
+            bool media=(h->partner==DRIVE && l->msc_ok) ||
+                       (h->partner==MIDI && l->midi_ok) ||
+                       (h->partner==AUDIO_BOX && l->audio_host_ok);
+            if (!h->charge_only && media && (!x->rack || x->rack_owner)) {
+                p.host_data=DFP;
+                if (h->data==DFP && h->enumerated &&
+                    (h->partner!=AUDIO_BOX || h->high_speed)) {
+                    flags &= ~POWER_ONLY;
+                    if (h->partner==DRIVE) { flags|=MSC_HOST; p.host_mode=STORAGE; }
+                    if (h->partner==MIDI) { flags|=MIDI_HOST; p.host_mode=MIDI_INPUT; }
+                    if (h->partner==AUDIO_BOX) { flags|=UAC_HOST; p.host_mode=HOST_AUDIO; }
                 }
-            } else p.mode=NEGOTIATE;
-        } else if (x->source_path) return hold(TRIP);
-    } else if (x->source_path) return hold(TRIP);
+            }
+        }
+    }
     p.fpga=p.limited ? BETTY_LIMITED_KEY | ((flags&UAC_DEVICE) ? BETTY_LIMITED_AUDIO : 0u)
                       | ((uint32_t)x->aux<<12) | x->p48 : BETTY_POLICY_KEY|flags;
     return p;
 }
 
-struct plan betty_step(struct supervisor *s, const struct limits *l, const struct snapshot *x)
+struct plan betty_step(struct supervisor *s, const struct limits *l, const struct snapshot *x,
+                       uint32_t now_ms)
 {
+    const struct host_snapshot *h=&x->host;
+    if (h->probe_requested && !s->probe_down) {
+        s->probe_started_ms=now_ms;
+        s->probing=true;
+    }
+    s->probe_down=h->probe_requested;
+    if (!h->probe_requested || h->fresh || now_ms-s->probe_started_ms>=BETTY_HOST_BOOT_MS)
+        s->probing=false;
     struct plan p=decide(s,l,x);
     // Losing an established sink or rail invalidates consent even while
     // a button is held. Initial rail rise may take multiple samples.
     if (s->active_mv && !x->ac_good && (!x->sink_path || !x->rails_good))
         p=hold(HOLD);
+    // A denied start consumes the edge. A held request must never restart
+    // the port after a fault or extend the grace period on stale telemetry.
+    if (!p.host_supply) s->probing=false;
     s->active_mv=(p.permit_in && p.fpga) ? x->mv : 0;
     s->limited_armed=p.permit_in && p.limited;
     s->confirm_down=x->confirm_limited;

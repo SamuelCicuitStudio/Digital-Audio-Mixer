@@ -56,7 +56,7 @@ flowchart TB
     D <--> G["Artix-7 mixer<br/>Independent clocks"]
 ```
 
-A tablet can use the [installed app or browser](../decisions/ADR-005.md#tablet-and-computer-control). Both load the [same console](BETTY-CONTROL.md) from the Flutter package or the local firmware. With the radio stopped, the STM32 must serve the same controls through wired NETWORK or USB networking alongside UAC2. Rear SW1 restores wireless access.
+A tablet can use the [installed app or browser](../decisions/ADR-005.md#tablet-and-computer-control). Both load the [same console](BETTY-CONTROL.md) from the Flutter package or the local firmware. With the radio stopped, the STM32 must serve the same controls through NETWORK over Ethernet. Rear SW1 restores wireless access.
 
 ![Tablet discovery and monitor mix](../../control-ui/assets/previews/tablet-guide.png)
 
@@ -68,7 +68,7 @@ All clients use the [same control state](../../firmware/README.md#wireless-manag
 
 The local [USB class device](../decisions/ADR-004.md) and [BETTY Virtual Soundcard](../decisions/ADR-010.md) have distinct drivers, channel profiles and buffering. A host can control a session with the same Ethernet cable used for the soundcard. It can also control a local USB session over Wi-Fi. [Offer both paths on the serving box](LINKED-MIXERS.md#when-both-cables-are-connected). Select a single return per destination by default.
 
-The [dedicated Thunderbolt port](HOST-TRANSPORT.md) exposes one PCIe path to the FPGA with local AC. The STM32 owns the separate USB 2.0 audio and PD port and the STATUS lamp. It admits PCIe audio only after independently verifying AC power, the tunnel, the endpoint and the driver. NETWORK stays independent. C1 still shows a single receptacle.
+Use the [two USB-C ports](HOST-TRANSPORT.md) independently. COMPUTER links the DAW to FX3. HOST serves STM32 accessories.
 
 ## Clock and failure boundaries
 

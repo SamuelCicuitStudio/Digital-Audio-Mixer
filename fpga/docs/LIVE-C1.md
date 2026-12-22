@@ -1,93 +1,24 @@
-# BETTY live mixer · C1 implementation and MAIN handoff
+# BETTY live mixer and FX3 implementation
 
-[Live sound priorities](LIVE-SOUND.md) · [Combined PCIe route](../reports/audit/host-c1.json) · [Earlier 95-pin route](../reports/audit/live-c1.json) · [Live source list](../projects/vivado/live.f) · [Supervisor code](../../firmware/stm32/Policy/live_spi.c) · [Schematic checklist](../../hardware/REVIEW.md)
-
-![Signal flow from eight FLEX inputs and stereo USB to four independent monitors, the house and private cue](../reports/audit/live-c1.svg)
+[System book](../../hardware/BETTY-system-C3.pdf) | [Build](../projects/vivado/README.md) | [FX3 pin map](../contracts/fx3.csv) | [Live sound priorities](LIVE-SOUND.md)
 
 ## Current combined build
 
-The implementation target now includes the [physical PCIe endpoint, power guard and host selector](../../docs/architecture/HOST-TRANSPORT.md#what-compiles-today). The seven additional pins are in [pcie.xdc](../constraints/vivado/pcie.xdc). The 95-pin numbers below describe the previous measurement only. Never treat these timing or resource values as results for the combined build.
+The capture bus carries twelve FLEX samples in bits 31–8 of successive words. The low bytes carry a little-endian sample counter (words 0–3), playback queue status (4), the 0xB3 marker (5) and MAIN L/R (6–8 and 9–11). FX3 strips these bytes before USB transfer. Stereo capture takes MAIN L/R. The [USB regression](../scripts/usb.sh) decodes the same simulated bus capture in C for both profiles.
 
-**PCIe playback update** · The [receiver](../rtl/audio_interfaces/pcie_audio.v) now rejects nonzero padding before a malformed PCM frame reaches the playback queue. The [simulation](../simulation/live/tb_pcie.v) rejected 192 single-bit padding faults over two rates and four additional bad transfers. A new session restored playback. A further 384 frames per rate exercised both queues through three address wraps each with independent capture stalls. The test checks every slot, the initial 16 muted capture frames, packet boundaries, timestamp continuity, backpressure at capacity and silence on underrun. The test accelerates frame requests and does not measure host latency. The Windows fixture and SPI grant sequence were unchanged. The route below includes this receiver revision.
+[Run 02](../reports/audit/usb-only-02-reference.json) routed all 107,828 routable nets with zero route errors. The 22 December 2026 report shows +0.038 ns setup, +0.033 ns hold and +2.870 ns pulse-width slack. All twelve skew groups met their bounds. It used 52,116 LUTs, 57,181 registers, 183.5 block RAM tiles and 312 DSPs. The design rule check issued 455 warnings. Keep this result as a placement reference only. Its 50 MHz GPIF snapshot predates the capture metadata, front NETWORK, revised clock and reset changes.
 
-**Combined route passed · 21 December 2026.** Vivado 2025.2 routed all 131,803 routable nets with zero routing errors on XC7A200T-2FBG484I. The mixer and PCIe user clock constraints remain at 8 ns. The reference clock constraint is 10 ns. All 102 routed package contacts matched the [MAIN netlist](../../hardware/studio/MAIN/netlist.xml), including the [six GTP balls](../contracts/gtp.csv) and A13 reset.
+Vivado flagged CDC-10 from the core grant decoder to the PCLK reset chain. The current [bridge](../rtl/audio_interfaces/fx3_pcm.v) feeds that chain from the core reset register. [Simulation](../tests/fx3_pcm_tb.v) checks asynchronous detach with both clocks stopped, revocation without PCLK, ordered restart and FIFO clearing. Check CDC-10 again after fresh synthesis. Review the remaining combinational assertion path to the first reset chain, the I/O exceptions and all new timing reports before qualification.
 
-| Final check | Measured result |
-| --- | --- |
-| Setup | +0.021 ns worst, 0 failures across 234,504 endpoints |
-| Hold | +0.033 ns worst, 0 failures across 234,334 endpoints |
-| Pulse width | 0.000 ns worst, 0 failures across 81,517 checked endpoints |
-| FIFO bus skew | All 12 passed, minimum slack 2.385 ns |
-| Logic | 66,469 LUTs (49.68%) and 70,512 registers (26.35%) |
-| Memory and arithmetic | 205 of 365 RAM tiles and 312 of 740 DSPs |
-| Serial hardware | One of four GTP channels and one of one PCIe hard blocks |
+C3 separates the computer stream from the STM32 accessory stream. A COMPUTER request owns playback even during underrun. HOST can record the stereo mix independently. The FX3 interface carries 12 signed 24-bit samples per frame in 32-bit slots. Digital tests inject samples at the boundaries. Physical USB streaming, network PHY operation and routed timing are still open.
 
-An earlier build missed setup on eleven EQ endpoints. The revised EQ calculates the correction on history write and registers each complete coefficient write locally. A same-row read can take the previous clock’s write directly. [Cycle comparison](../simulation/live/tb_eq_compare.v) against the frozen implementation matched all 6,144 mono and 7,168 stereo section evaluations, including clipping and bank changes. The first attempt to reuse physical placement failed during detailed placement. Vivado then restored the new synthesis checkpoint, checked all 51 inputs and completed fresh placement and routing. Post-route optimization recovered 0.013 ns of negative slack. No clock constraint was relaxed.
+The first USB-only run routed all 106,444 routable nets without routing errors. Setup failed on the FIFO-to-GPIF path to FX_DQ[8] at −6.090 ns and in the mixer at −0.722 ns. Worst hold slack was +0.053 ns. The routed I/O report matched all 116 fixed assignments. The first run cannot qualify the revised RTL.
 
-**Physical release remains on hold.** The earlier five CDC-10 findings cleared. Two critical CDC-13 paths reach the generated PCIe clock selector. Review those paths, the two LUT-driven asynchronous resets, 18 multi-bit synchronizer and 1,592 enable-controlled crossing warnings. Timing coverage still flags 48 partially constrained inputs, PERST# without a board delay and two GTP clock pulse-width checks. Review the eight TIMING-18 converter and SAI input/output edge warnings against the actual clocking and board delays. Keep the 478 design-rule warnings and 116 methodology warnings visible. The [audit record](../reports/audit/host-c1.json) preserves the breakdown. No controller qualification, loaded bitstream or physical link is implied.
+The revised design latches the complete frame on FX_PCLK before the first transfer, holds data through stalls and releases the FIFO slot on the last accepted halfword. Expect a refill cycle with READY low. FX3 must wait for READY on every transfer. The local permit register tracks the next counter value, including exact expiry and invalid writes. The engine data fanout target is now 32 after observing 8.240 ns of routing on one 92-load replica. Check both the register bus and external I/O in the new timing report.
 
-The live system simulation after the register change checked 60 frames. Matrix publication takes 433 clocks normally and 617 during the tested transition. That leaves 34 clocks in the 651-clock stress case. This simulation does not add a USB sample rate or prove routed timing.
+The USB-only Vivado snapshot holds all PHYs in reset. Subsequent RTL connects front NETWORK to the MAC and STM32 mailbox. Reset remains the default. Rear LINK PHYs remain in reset. The [RGMII tests](../rtl/ethernet/README.md) cover packet handling and the live SPI loop. Physical timing, the STM32 recovery service and end-to-end DAW operation remain open.
 
-### PCIe clock and reset review
-
-The current route reports the same S1 input twice. Its two launch clocks are the 125 and 250 MHz versions of the selected PIPE clock. The destination is the 250 MHz input to the clock selector. The [checkpoint inspection](../projects/vivado/inspect_pcie.tcl) traced the lane rate request through two ASYNC_REG stages to the selector register. The routed BUFGCTRL takes both selects from that register, with S0 inverted inside the primitive, both enables high and both IGNORE inputs low. [AMD UG472, page 39](https://docs.amd.com/api/khub/documents/1kFbRqzm2fhwGy~cLQG2yA/content#page=39) describes that switching mode. Changing select near a clock edge can allow another pulse from the previous clock. Clock transitions, startup and reset sequencing still need verification. Leave both critical entries visible.
-
-The routed PCIe user reset combines the active-low external reset and the registered hot-reset request in a two-input LUT. A separate three-input LUT drives the receive FIFO preset. The [audit record](../reports/audit/host-c1.json) lists both sets of inputs and destinations under `routed_pcie`. A stopped-clock simulation on BETTY's side checks the audio queues. It cannot demonstrate pulse width or reset recovery inside the endpoint. Keep both findings open for IP review.
-
-The [audit](../audit/live_c1.py) compares multi-bit clock crossings by source, destination, clock direction and synchronizer depth. Twelve Gray pointer groups must correspond to the twelve 4 ns FIFO skew constraints. The remaining groups carry two independent sets of sticky flags, two event-toggle sets, the held PCIe session and a PCIe status report. Review the offer and acknowledge sequence for the held session separately from the per-bit event synchronizers.
-
-## Local mixer measurement
-
-**20 December 2026 · XC7A200T-2FBG484I** · The local C1 design met its modeled clock targets after routing and physical optimization in Vivado 2025.2. Review the [machine-readable evidence](../reports/audit/live-c1.json) before changing source, pin or clock assumptions.
-
-| Measure | Result | Interpretation |
-| --- | ---: | --- |
-| Core frequency | 125 MHz | 8 ns constraint |
-| Converter and SAI bit clocks | 24.576 MHz | 96 kHz, two lanes of eight 32-bit slots |
-| Worst setup slack | +0.004 ns | Only 4 ps. Recheck after every implementation change. |
-| Worst hold slack | +0.029 ns | Only 29 ps. Physical skew still needs verification. |
-| DSP slices | 312 / 740 | 42.16% |
-| Block RAM | 213.5 / 365 tiles | 58.49%, including 96 tiles for local history |
-| LUTs | 49,166 | 36.75% of the 133,800 available in the route report |
-| Registers | 52,692 | 19.69% of the available 267,600 |
-| Application pads | 95 / 95 planned | 1.8 V, three clock inputs |
-
-## Routing and clock review
-
-Vivado routed **103,052 of 103,052 nets** with zero routing errors. The routed pin list matches the MAIN netlist, package balls, directions, banks and voltage standards. The worst core setup paths include the strip EQ residue and the matrix result. A 4 ps margin is small enough to lose on the next change. Rerun the complete implementation for any RTL, package, placement or constraint change.
-
-The first synthesis missed setup by 0.506 ns between power qualification and the strip multiplier. Registering the sample at core clock 2 lets the strip accept it at 3. The first passing route then exposed asynchronous RAM controls and a reset driven by combinational permission logic. The revised design registers those controls, stages filter state reads and captures the transmit FIFO head in the serial clock domain. The final routing pass initially missed setup by 0.423 ns. Physical optimization recovered the deficit without relaxing a clock or external data window.
-
-| Review | Result and remaining checks |
-| --- | --- |
-| Clock crossings | Zero critical findings. All eight Gray pointer skew tests passed, with at least 3.167 ns slack on the 4 ns limits. CDC-6 flags eight Gray buses and four independent event vectors. CDC-15 flags 1,248 FIFO payload bits, 672 transmitted and 576 received. Review the enable and pointer relationship again if any queue changes. |
-| Design rules | Zero errors. Of 438 warnings, 435 concern DSP pipelining and three concern clock buffer connections. The build passed timing in this implementation. Check the clock distribution again when adding PHY logic. |
-| Methodology | 130 warnings concern RAM timing and three concern placement of the USB diagnostic toggle synchronizers. Eight TIMING-18 warnings concern alternate edges of ADC_FS, ADC_SD0/1, USB_FS, DAC_SD0/1 and USB_REC0/1. Verify the single-edge protocol and the external clock relationships before layout. |
-| Timing coverage | Zero unclocked registers or unconstrained internal endpoints. The 48 asynchronous status, SPI, reset and observation inputs have a maximum path bound only. Their external arrival phase is unknown. The constraints do not establish synchronous timing for the parked network or memory ports. |
-
-### Regression coverage
-
-The [test record](../reports/audit/live-c1.json) lists the 96 software tests, 34 baseline simulations and ten live simulations. The stage patch isolates one monitor send and preserves the cue with the house muted. The serial loopback compares 48 frames across all 16 slots, fills both queues and checks six permission losses with BCLK stopped while both data pins are high. The C1 wrapper test also stops **both** clocks during external reset. Separate tests cover grant expiry, independent headphone trims, room history, feedback detection, a confirmed 1 kHz cut and late STM32 data. No test measures audible distortion or enclosure fit.
-
-## The soundcheck
-
-Assign FLEX 01–08 to lead vocal, backing vocal, guitar, bass, stereo keys, kick and snare. Use FLEX 09–12 as mono monitors. The USB return supplies two more sources. Turn up the bass for the drummer on FLEX 12. Then mute both house rows. The other monitor sends keep their levels and the engineer can still listen to the bass in both ears.
-
-The [example patch](../reference_models/fixed_point/live.py) uses 68 of 86 matrix terms. Each of six audible destinations uses ten gains. Eight inactive rows each need one zero term. The pre-fader source comes after input processing and before the individual matrix send gains. A channel trim, input gate or missing sample still affects that source. An independent house gain is a change to the two Main rows. Use the matrix scene crossfade for send changes. Host software must refuse an over-budget scene before recall.
-
-### What runs where
-
-| Path | Implemented in this profile | Boundary |
-| --- | --- | --- |
-| Twelve local strips | The existing strip DSP and 14-row sparse mixer run in parallel with the new output stage. | A FLEX socket in input mode cannot simultaneously drive a monitor. |
-| Fourteen output channels | Seven arithmetic lanes, each with independent left and right filter state. Ten programmable sections, a ramped level and peak control on each bus. | Main L/R use the same attenuation for image stability. All twelve mono outputs are independent. |
-| Engineer cue | One post-strip pre-fader listen (PFL), one post-output after-fader listen (AFL) duplicated to both ears, or stereo Main, with a separate gain. | Starts silent. Changing the source ramps through silence. AUX headphone trim and hardware switching are downstream of this tap. |
-| Soundcheck | Two independent rising-tone meters select any two of the fourteen outputs. | A suggestion never changes a coefficient. A musical crescendo can trigger the same test. |
-| Shared effects | Stereo feedback delay and four parallel damped combs per side. Feed from stereo Main or a mono sum with twelve send gains. The stereo return joins Main before EQ and peak control. | No effect return to a monitor or recirculation through the send. The compact room tail needs listening tests. |
-| U6 | The [burst controller](../experiments/hyperram/betty_hyperram.v) has a separate word-interface test. | No live path waits for U6. CK stays low, CS_N high, RESET_N low and data pads released. DDR capture and latency training remain open. |
-| LINK and NETWORK | The internal integration bench exercises the packet and mixer interfaces. | The C1 **local** implementation holds all three PHYs in reset. No claim of RGMII, multiunit sync, networking or wireless audio on this build. |
-
-The output filters use signed Q3.29 coefficients and Q5.27 state. Pair processing preserves the discarded fraction through second-order error feedback. Output trim ranges from silence to unity. A fixed-point division sets a gain from the absolute peak and configured ceiling. Attack is immediate, recovery is eight Q15 units per sample. Stereo uses the larger peak and lower ceiling. Rounding toward zero after attenuation avoids an extra negative count. The digital ceiling cannot recover an already clipped sum or guarantee an analog or acoustic limit. Preserve headroom through matrix gains, returns and boosts. The input limiter, bus ceiling, headphone guard and analog protection have separate roles.
+The live timing audit covers six clocks including NETWORK receive and transmit. The 50.4 MHz FX_PCLK originates at FX3 and has a 19.800 ns timing constraint. The peer clock is for the STM32 SAI link. The audit checks fourteen Gray bus skew groups. Rebuild after clock changes. Older reports at 20 ns cannot qualify the current GPIF timing.
 
 ## Clock and frame contract
 
@@ -96,7 +27,7 @@ The output filters use signed Q3.29 coefficients and Q5.27 state. Pair processin
 | CORE_CLK | U40 | 125 MHz, 8 ns. No derived fabric audio clock. |
 | ADC_BCLK, ADC_FS, ADC_SD0/1 | Converter clock domain | 12.288 or 24.576 MHz at 48 or 96 kHz. A one-bit pulse precedes the first MSB. Each lane carries eight 32-bit slots with 24 payload bits. |
 | DAC_SD0/1 | U1 | Falling-edge transmit in the converter domain. Lane 0 carries FLEX 01–08. Lane 1 carries FLEX 09–12, Main L/R and cue L/R. |
-| USB_BCLK, USB_FS, USB_PLAY0/1, USB_REC0/1 | U40 clock, U43 frame marker, U2 and U1 data | Separate serial clock domain with the same framing. Host stream permission gates the bridge. USB enumeration and long-term rate matching are external. |
+| USB_BCLK, USB_FS, USB_PLAY0/1, USB_REC0/1 | U40 clock, U43 frame marker, U2 and U1 data | Accessory audio only. HOST uses the first stereo pair. PLAY1 is available for a continuity check. |
 | SUP_CS_N, SUP_SCK, SUP_MOSI, SUP_MISO | U2 SPI1 and U1 | Mode 0, MSB first, oversampled in the core domain. Do not clock SCK above 7.8125 MHz. The IOC target is 3.125 MHz. |
 | RESET, HW_MUTE, AUDIO_PERMIT and supervisor flags | Independent hardware and supervisor | Synchronize status into the core. Reset, lost permission or loss of frame lock clears the converter bridge. Independent hardware must still inhibit the analog path. |
 
@@ -143,9 +74,16 @@ The [existing register map](INTEGRATION-INTERFACE.md) owns the strip, route, met
 | 0D02 | Bit 16 selects stereo Main. Clear for input sends. Room level in 15–8 and delay level in 7–0, both divided by 256. | Same status as 0D01. |
 | 0D10–0D1B | Twelve individual send gains, 0–32768. | No gain echo. Maintain the requested scene on the host. |
 | 0E00–0E01 | Select bus 0–13. Other values disable. Rewrite to acknowledge and clear. | Bus in 31–28, growth count in 17–16 and latched duration of 16 periods in 15–0. |
-| 0F00 | C1 wrapper only. Bit 0 run, bit 1 MCU stream ready. | Bits 7–0 are 96 kHz, host pin, USB enabled, matrix complete, muted, clock lock, stream request, run request. |
-| 0F01 | Read only, C1 wrapper. | Bit 21 samples SYNC_IN. Bits 20–14, 13–7 and 6–0 sample NET, LA and LB respectively. Each group carries INT_N, RX_CLK, RX_CTRL and RX_D3..0. These are independent sampled levels with no packet or clock interpretation. |
-| 0F02 | Read only, C1 wrapper. | Bits 11–9 sample NET_MDIO, LB_MDIO and LA_MDIO. Bit 8 samples RAM_RWDS and bits 7–0 sample RAM_DQ7..0. Pins stay high impedance. Floating inputs have no defined value. |
+| 0F00 | Bit 0 run, bit 1 COMPUTER audio, bit 2 HOST audio. Set all higher bits to zero. | Bit 8 HOST request. Bits 7-0 are 96 kHz, host pin, FX3 enabled, matrix complete, muted, clock lock, COMPUTER request and run. |
+| 0F01 | Read only, C1 wrapper. | Bit 22 reports the spare USB_PLAY1 lane sampled on falling USB_BCLK. Bit 21 samples SYNC_IN. Bits 20–14, 13–7 and 6–0 sample NET, LA and LB respectively. Each group carries INT_N, RX_CLK, RX_CTRL and RX_D3..0. These are independent sampled levels with no packet or clock interpretation. |
+| 0F02 | Read only. | Bits 11–9 sample NET_MDIO, LB_MDIO and LA_MDIO. Bit 8 samples RAM_RWDS and bits 7–0 sample RAM_DQ7..0. Only NET_MDIO drives during management transactions. |
+| 0F03 | Read only. | Limited power lease readback. |
+| 0F04 | Front PHY Clause 22 command. Bit 31 selects write. Bits 30–27 tag the request, 26–25 must be zero, 24–21 address the RGZ PHY and 20–16 select the register. Bits 15–0 carry write data or zero on read. | Bits 31–28 are busy, ready, done and error. Bits 27–24 echo the tag. Bits 17 and 16 show enable and RESET_N. Bits 15–0 contain read data. |
+| 0F05 | Write 0x4E455401 to request front PHY release. Any other write returns it to reset. | Same status as 0F04. |
+| 0F06 | Renew a 200 ms audio grant with 0x50434D01 after establishing the peer and epoch. Other values revoke it. Mute or link loss clears the grant. Allow 100 µs for queued frames to drain before first use. | Same status as 0F07. |
+| 0F07 | Append one management byte in bits 7–0. Set bit 8 on the last byte. Write 0x80000000 to consume one received byte. Reads never consume. | Bits 31–27 show qualified gigabit link, audio grant, TX writable, RX pending and RX last. Bits 7–0 hold the pending byte. |
+
+Each wired mailbox holds one Ethernet body, including the Ethernet header and excluding preamble and FCS. Receive accepts 60–1,514 bytes. Live 48 and 96 kHz transmit accepts 60–640 bytes. The STM32 must segment larger replies before transmission. Pad short frames before sending. Check writable before starting and never interleave senders. On an uncertain SPI write, reset the link before restarting the frame. The mailbox has no transaction replay protection. A management frame does not authorize mixer changes. The STM32 must validate the protocol and permissions separately.
 | 2000–26FF | Seven output pairs described below. | Selected side status. |
 
 **Output bank.** For channel i in physical order use base 0x2000 + 128 × i. Channels 0–11 are FLEX, 12 and 13 are Main. Write offsets 0–49 sequentially in groups of b0, b1, b2, f1, f2 with positive feedback signs in the difference equation. Six bands followed by four confirmed cuts are a host convention. Use unity for unused sections. Offset 0x40 accepts value 1 only after a complete stable bank. A missed word or unstable feedback fails admission. The active bank fades down, switches at silence with clean state and ramps back. Offset 0x41 sets a nonnegative absolute ceiling up to 8,388,607. Offset 0x42 sets target gain up to 32,768. Gain moves up to 1,024 units per frame. Configure both sides while muted for coordinated stereo changes.
@@ -158,7 +96,7 @@ Status bits 31–16 give the current peak gain. Bits 15–10 give the number of 
 
 ## MAIN schematic handoff
 
-1. Keep the 96 application signals, six configuration pads, 183 holds and 1.8 V I/O plan. The [six dedicated GTP balls](../contracts/gtp.csv) are additional. Review the [pin register](../contracts/physical-pins.csv), U10–U12 direction and separate SPI chip-select timing. Do not allocate another serial lane for cue.
+1. Review the [285 SelectIO positions](../contracts/physical-pins.csv). The 95 base ports and 21 GPIF signals use LVCMOS18. Six pads are configuration only and 163 are spare. See the [controller partition](../../hardware/controller/README.md).
 2. Sheet 31 keeps U33 OUT5/6 for Main. [U33 OUT7P/N on pads 27/26 and OUT8P/N on pads 25/24](../../hardware/studio/MAIN/handoff/terminals.csv) carry cue L and R to U244/U245. Verify that the programmed DAC maps lane 1 slots 6/7 to those pins at each rate. Check polarity and common mode.
 3. [Sheets 32–33](../../hardware/MAIN-POWER-REVIEW.md#house-and-private-listening) separate U242 and U243. U82 P15 and P16 request line and headphone output independently through U246. U43 supplies a common hardware veto. Verify DC isolation, current limiting, thermal protection and a silent start. The level control must affect PHONES alone. Recalling a cue must leave house mute intact.
 4. Keep U6 reserved and off. Validate its supply, reset sequence, CK, DQ and RWDS timing before adding an external effect path. Review BCLK and frame fanout, reference jitter, USB drift, startup, clock loss, and any unconnected schedule or diagnostic pin. The build has no qualified PHY adapters.
@@ -172,61 +110,8 @@ The integrated build defines `BETTY_PD_LIMITS` and includes [the guard](../exper
 At 0x0c00, 0xb8 or 0xb9 in bits 31 through 24 requests 15 V limited local or local with USB computer audio. Bits 23 through 12 reserve AUX and 11 through 0 reserve P48. Reject overlap, a fifth powered socket, unreserved AUX requests or a live switch of tier or mask. Revoke first. Read 0x0f03 for the exact limited word. The downstream core sees the corresponding local import lease. Neither form permits LINK or export. Old firmware cannot infer limited mode from low service bits. The [STM32](../../firmware/README.md) owns contract evidence and confirmation. The FPGA never drives the power switches.
 
 
-Run the following jobs sequentially. Use Python 3, a C compiler, Icarus Verilog, Yosys, Vivado 2025.2 and the [STM32 build prerequisites](../../firmware/README.md). Treat each build as an offline check.
+## Offline checks
 
-```powershell
-New-Item -ItemType Directory -Force fpga/build/live
-python -B fpga/scripts/prepare.py
-Push-Location fpga
-python -B -m unittest discover -s tests/regression -v *> build/live/unit2.log
-Pop-Location
-python -B firmware/stm32/pins/check_pins.py
-cmake -P firmware/stm32/verify-arm.cmake *> fpga/build/live/arm.log
-gcc -std=c11 -Wall -Wextra -Werror firmware/stm32/tests/live_spi.c firmware/stm32/Policy/live_spi.c -o fpga/build/live_spi.exe
-& ./fpga/build/live_spi.exe *> fpga/build/live/spi.log
-gcc -std=c11 -Wall -Wextra -Werror software/BETTY-Audio/tests/test_frames.c -o fpga/build/test_frames.exe
-& ./fpga/build/test_frames.exe *> fpga/build/live/host_frames.log
-& ./software/BETTY-Audio/test.cmd interop *> fpga/build/live/windows-audio.log
-if ($LASTEXITCODE) { throw "Audio interoperability tests failed" }
-& ./fpga/experiments/hyperram/check.ps1
-```
+After preparing the vectors, run `bash fpga/scripts/usb.sh` to exercise the transport, host concurrency and integrated top in sequence.
 
-```bash
-bash fpga/scripts/verify_all.sh iverilog > fpga/build/live/base.log
-bash fpga/scripts/live.sh
-bash fpga/scripts/eq_compare.sh > fpga/build/live/eq_compare.log
-bash fpga/experiments/power/check.sh > fpga/build/live/power.log
-bash fpga/experiments/aux_phones/check.sh > fpga/build/live/phones.log
-```
-
-Use Vivado 2025.2 from an empty scratch directory. The [build script](../projects/vivado/c1_live.tcl) writes reports and checkpoints only. The HyperRAM check above prints a path to its own test logs. Supply that path as `$memory` when capturing evidence. Run each command only after the preceding job succeeds.
-
-```powershell
-$endpoint = (Resolve-Path fpga/projects/vivado/endpoint.tcl).Path
-$ip = (New-Item -ItemType Directory -Force fpga/build/pc).FullName
-Push-Location $ip
-& D:/AMD/2025.2/Vivado/bin/vivado.bat -mode batch -nojournal -log ip.log -source $endpoint
-Pop-Location
-if ($LASTEXITCODE) { throw "Endpoint build failed" }
-# Run bash fpga/scripts/pcie.sh under the configured simulation environment.
-$probe = (Resolve-Path fpga/projects/vivado/inspect_pcie.tcl).Path
-$source = (Resolve-Path fpga/projects/vivado/c1_live.tcl).Path
-$run = (New-Item -ItemType Directory -Path "fpga/build/live/route-$([guid]::NewGuid())").FullName
-Push-Location $run
-& D:/AMD/2025.2/Vivado/bin/vivado.bat -mode batch -nojournal -log run.log -source $source
-Pop-Location
-if ($LASTEXITCODE) { throw "Check implementation reports before continuing" }
-Push-Location $run
-& D:/AMD/2025.2/Vivado/bin/vivado.bat -mode batch -nojournal -log probe.log -source $probe
-Pop-Location
-if ($LASTEXITCODE) { throw "PCIe inspection failed" }
-python -B fpga/audit/c1.py --io "$run/live_io.rpt"
-if ($LASTEXITCODE) { throw "C1 pin check failed" }
-python -B fpga/audit/live_c1.py --capture $run --memory $memory
-if ($LASTEXITCODE) { throw "Evidence capture failed" }
-python -B fpga/audit/live_c1.py
-```
-
-To retry placement with identical RTL, IP and constraints, append `-tclargs $reference` to the Vivado implementation command that writes `run.log`. Use the absolute path of the same run’s pre-optimization `synth.dcp`. The retry starts placement from scratch and records the synthesis checkpoint hash. The incremental attempt using the previous route failed placement (Place 46-13). Always run full synthesis after a source or constraint change. For a staged MAIN design pass the same `--xml path/to/MAIN/netlist.xml` to all three audit commands.
-
-For a fully routed run that fails the final setup or hold test, add `--record-hold` to the capture command. It records the failure and exits unsuccessfully. Review any unexpected clock, reset or pin findings before recording evidence. The final command checks source hashes and the C1 pad map without rebuilding. It does not recreate physical test evidence.
+Run the [FPGA package audit](../audit/c1.py) on the CORE export. Use its explicit --core-only scope while MAIN is being migrated. The full check must pass before integration. Run the [FX3 transport test](../tests/fx3_pcm_tb.v), [two-port test](../experiments/power/tb_dual_port.v), [lease test](../experiments/power/tb_power.v), [PD guard test](../experiments/power/tb_pd.v) and [live wrapper simulation](../simulation/live/tb_live_c1.v) before implementation. Compare the exact build inputs and all 116 I/O against the new run.

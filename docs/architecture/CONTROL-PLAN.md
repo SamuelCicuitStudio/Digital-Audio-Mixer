@@ -2,7 +2,7 @@
 
 [BETTY Control](BETTY-CONTROL.md) uses one HTML, CSS and JavaScript console. The firmware serves it over the local network. The planned Flutter app packages it for offline launch and adds a platform bridge for discovery and authenticated sessions. Both paths use the same device rules.
 
-An iPad or Android tablet can serve as the operator console. The browser loads the interface from BETTY. The planned installed app carries its own interface and discovers nearby mixers on the local network. Both use the same mixer identity and permissions. Only an authenticated administrator with an active Ethernet or USB network session may disable Wi-Fi. See [tablet and computer control](../decisions/ADR-005.md#tablet-and-computer-control).
+An iPad or Android tablet can serve as the operator console. The browser loads the interface from BETTY. The planned installed app carries its own interface and discovers nearby mixers on the local network. Both use the same mixer identity and permissions. Only an authenticated administrator with an active Ethernet session may disable Wi-Fi. See [tablet and computer control](../decisions/ADR-005.md#tablet-and-computer-control).
 
 ![Tablet mixer with Main fader and input strips](../../control-ui/assets/previews/tablet-mix.png)
 

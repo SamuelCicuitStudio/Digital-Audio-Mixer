@@ -78,5 +78,5 @@ struct plan betty_supervise(struct supervisor *s, const struct limits *limits,
     if (l.sink_bus_mw>cap) l.sink_bus_mw=cap;
     if (!cap) l.mixer_mw=0; // block USB-only operation on cooling failure too
     // Keep processing faults and AC loss during holds.
-    return betty_step(s,&l,x);
+    return betty_step(s,&l,x,now);
 }

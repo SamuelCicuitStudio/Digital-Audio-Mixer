@@ -53,14 +53,8 @@ table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{padding:.6rem;te
 .open-card:hover,.open-card:focus-visible{background:#168c7122;outline:2px solid #117369}
 </style><main><header><div><small>TRACEFORGE / SCHEMATIC REVIEW</small><h1>BETTY-BOT</h1>
 8 components · 87 terminals · Native connectivity verified</div>
-<div class="actions"><a href="interfaces.svg">Signal map</a><a href="report.json">Checks</a><a href="netlist.xml">Netlist</a></div></header><details open><summary>Project review &nbsp; / &nbsp; verified</summary>
-    <p>0 ERC errors &middot; 0 ERC warnings &middot;
-    0 parts with incomplete data. Physical pads require independent verification.</p>
-    <div class="actions"><a href="handoff/BETTY-BOT.pdf">PDF</a>
-    <a href="handoff/bom.csv">BOM</a><a href="handoff/terminals.csv">Pin index</a>
-    <a href="handoff/erc.json">ERC</a><a href="handoff/review.json">Missing facts</a>
-    <a href="handoff/notes.md">Engineering notes</a><a href="handoff/placement.json">PCB groups</a><a href="source.json">Editable source</a></div></details><div class="actions" id="review-publication"><a href="review/detail-views.pdf">Engineering detail views</a><a href="review/review-manifest.json">Review manifest</a><a href="review/publication-report.json">Publication checks</a></div>
-<p class="trace-help">Click a wire or pin, or search for a pad or net and press Enter. Orange follows physical wires. Esc clears the trace.</p>
+<div class="actions"><a href="signals.html">Signal references</a><a href="interfaces.svg">Signal map</a><a href="report.json">Checks</a><a href="netlist.xml">Netlist</a></div></header><div class="actions" id="review-publication"><a href="review/detail-views.pdf">Engineering detail views</a><a href="review/review-manifest.json">Review manifest</a><a href="review/publication-report.json">Publication checks</a></div>
+
 <section id="finder"><label for="query">Find a circuit</label>
     <input type="search" id="query" placeholder="Reference, net, function or note" autocomplete="off">
     <small id="matches" aria-live="polite"></small>
@@ -83,14 +77,14 @@ table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{padding:.6rem;te
 <h2>FLEX 07-12 and MAIN R</h2>34 wire segments · 0 T junctions · 0 power symbols · {F10_TRS_N F10_TRS_P F10_XLR_N F10_XLR_P} bus · {F07_TRS_N F07_TRS_P F07_XLR_N F07_XLR_P} bus</div><div class="actions">
 <a href="BETTY-BOT.kicad_sch">KiCad</a><a href="svg/BETTY-BOT.svg">SVG</a>
 <button type="button" onclick="zoom(this)">Zoom in</button></div></header>
-<p class="trace-help">Select a sheet inside the drawing to open its circuit.</p><p class="trace-help">Select a bus trunk to choose a signal and follow it across sheets.</p><div class="plot"><div class="canvas"><img src="svg/BETTY-BOT.svg" alt="FLEX 07-12 and MAIN R"><a class="open-card" href="#page-1" aria-label="Open sheet 2 &middot; Section_01" title="Open sheet 2 &middot; Section_01" style="left:14.7845%;top:25.7476%;width:13.1919%;height:36.8000%"></a><a class="open-card" href="#page-2" aria-label="Open sheet 3 &middot; J8" title="Open sheet 3 &middot; J8" style="left:43.0067%;top:25.7476%;width:13.1919%;height:36.8000%"></a><a class="open-card" href="#page-3" aria-label="Open sheet 4 &middot; Section_03" title="Open sheet 4 &middot; Section_03" style="left:71.2290%;top:25.7476%;width:13.1919%;height:31.9619%"></a></div></div></article><article id="page-1" style="--paper-ratio:0.70707">
+<p class="trace-help">Select a sheet inside the drawing to open its circuit.</p><div class="plot"><div class="canvas"><img src="svg/BETTY-BOT.svg" alt="FLEX 07-12 and MAIN R"><a class="open-card" href="#page-1" aria-label="Open sheet 2 &middot; Section_01" title="Open sheet 2 &middot; Section_01" style="left:14.7845%;top:17.2810%;width:13.1919%;height:47.0810%"></a><a class="open-card" href="#page-2" aria-label="Open sheet 3 &middot; J8" title="Open sheet 3 &middot; J8" style="left:43.0067%;top:17.2810%;width:13.1919%;height:47.0810%"></a><a class="open-card" href="#page-3" aria-label="Open sheet 4 &middot; Section_03" title="Open sheet 4 &middot; Section_03" style="left:71.2290%;top:17.2810%;width:13.1919%;height:40.4286%"></a></div></div></article><article id="page-1" style="--paper-ratio:0.70707">
 <header><div><small>02 / 04 &nbsp; A4</small>
 <h2>FLEX 10-12 and MAIN R</h2>72 wire segments · 0 T junctions · 11 power symbols</div><div class="actions">
 <a href="#page-0">Parent sheet 1</a><a href="Section_01.kicad_sch">KiCad</a><a href="svg/BETTY-BOT-Section_01.svg">SVG</a>
 <button type="button" onclick="zoom(this)">Zoom in</button></div></header>
 <details open><summary>Signal destinations (available here only)</summary><ul><li>SHARED  p. 3  J8     F10_TRS_N, F10_TRS_P, F10_XLR_N, F10_XLR_P, F11_TRS_N, F11_TRS_P, F11_XLR_N, F11_XLR_P, F12_TRS_N, F12_TRS_P, F12_XLR_N, F12_XLR_P, MAIN_R_N, MAIN_R_P &nbsp; <a href="#page-2">Open sheet 3</a></li></ul></details><div class="plot"><div class="canvas"><img src="svg/BETTY-BOT-Section_01.svg" alt="FLEX 10-12 and MAIN R"><a href="#page-2">Open sheet 3</a></div></div></article><article id="page-2" style="--paper-ratio:0.70707">
 <header><div><small>03 / 04 &nbsp; A4</small>
-<h2>W02 / MAIN J102</h2>232 wire segments · 0 T junctions · 14 power symbols</div><div class="actions">
+<h2>W02 / MAIN J102</h2>206 wire segments · 0 T junctions · 14 power symbols</div><div class="actions">
 <a href="#page-0">Parent sheet 1</a><a href="J8.kicad_sch">KiCad</a><a href="svg/BETTY-BOT-J8.svg">SVG</a>
 <button type="button" onclick="zoom(this)">Zoom in</button></div></header>
 <details open><summary>Signal destinations (available here only)</summary><ul><li>SHARED  p. 2  Section_01     F10_TRS_N, F10_TRS_P, F10_XLR_N, F10_XLR_P, F11_TRS_N, F11_TRS_P, F11_XLR_N, F11_XLR_P, F12_TRS_N, F12_TRS_P, F12_XLR_N, F12_XLR_P, MAIN_R_N, MAIN_R_P &nbsp; <a href="#page-1">Open sheet 2</a></li><li>SHARED  p. 4  Section_03     F07_TRS_N, F07_TRS_P, F07_XLR_N, F07_XLR_P, F08_TRS_N, F08_TRS_P, F08_XLR_N, F08_XLR_P, F09_TRS_N, F09_TRS_P, F09_XLR_N, F09_XLR_P &nbsp; <a href="#page-3">Open sheet 4</a></li></ul></details><div class="plot"><div class="canvas"><img src="svg/BETTY-BOT-J8.svg" alt="W02 / MAIN J102"><a href="#page-3">Open sheet 4</a></div></div></article><article id="page-3" style="--paper-ratio:1.41429">
@@ -142,217 +136,4 @@ function zoom(b){
  if(c.style.width){c.classList.remove('detail');c.style.width='';c.querySelector('mark')?.remove();b.textContent='Zoom in';return}
  b.textContent=p.classList.toggle('zoom')?'Fit page':'Zoom in';
 }
-</script><div id="trace-panel" hidden><button type="button">Clear trace</button><div class="trace-info" aria-live="polite"></div></div><script type="application/json" id="trace-data">{"nets":[{"net":"/F07_TRS_N","pins":{"J1.R":"","J8.5":"Pin_5_5"},"groups":[{"page":1,"slot":8,"pins":[],"segments":1,"bus":["{F07_TRS_N F07_TRS_P F07_XLR_N F07_XLR_P}"],"sheets":[["J8","F07_TRS_N"]]},{"page":1,"slot":12,"pins":[],"segments":1,"bus":["{F07_TRS_N F07_TRS_P F07_XLR_N F07_XLR_P}"],"sheets":[["Section_03","F07_TRS_N"]]},{"page":3,"slot":4,"pins":["J8.5"],"segments":7,"ports":["F07_TRS_N"]},{"page":4,"slot":5,"pins":["J1.R"],"segments":3,"ports":["F07_TRS_N"]}],"unlocated":[],"path":"bus entries"},{"net":"/F07_TRS_P","pins":{"J1.T":"","J8.4":"Pin_4_4"},"groups":[{"page":1,"slot":9,"pins":[],"segments":1,"bus":["{F07_TRS_N F07_TRS_P F07_XLR_N F07_XLR_P}"],"sheets":[["J8","F07_TRS_P"]]},{"page":1,"slot":13,"pins":[],"segments":1,"bus":["{F07_TRS_N F07_TRS_P F07_XLR_N F07_XLR_P}"],"sheets":[["Section_03","F07_TRS_P"]]},{"page":3,"slot":3,"pins":["J8.4"],"segments":7,"ports":["F07_TRS_P"]},{"page":4,"slot":6,"pins":["J1.T"],"segments":5,"ports":["F07_TRS_P"]}],"unlocated":[],"path":"bus entries"},{"net":"/F07_XLR_N","pins":{"J1.3":"","J8.2":"Pin_2_2"},"groups":[{"page":1,"slot":10,"pins":[],"segments":1,"bus":["{F07_TRS_N F07_TRS_P F07_XLR_N F07_XLR_P}"],"sheets":[["J8","F07_XLR_N"]]},{"page":1,"slot":14,"pins":[],"segments":1,"bus":["{F07_TRS_N F07_TRS_P F07_XLR_N F07_XLR_P}"],"sheets":[["Section_03","F07_XLR_N"]]},{"page":3,"slot":1,"pins":["J8.2"],"segments":7,"ports":["F07_XLR_N"]},{"page":4,"slot":0,"pins":["J1.3"],"segments":3,"ports":["F07_XLR_N"]}],"unlocated":[],"path":"bus entries"},{"net":"/F07_XLR_P","pins":{"J1.2":"","J8.1":"Pin_1_1"},"groups":[{"page":1,"slot":11,"pins":[],"segments":1,"bus":["{F07_TRS_N F07_TRS_P F07_XLR_N F07_XLR_P}"],"sheets":[["J8","F07_XLR_P"]]},{"page":1,"slot":15,"pins":[],"segments":1,"bus":["{F07_TRS_N F07_TRS_P F07_XLR_N F07_XLR_P}"],"sheets":[["Section_03","F07_XLR_P"]]},{"page":3,"slot":0,"pins":["J8.1"],"segments":7,"ports":["F07_XLR_P"]},{"page":4,"slot":3,"pins":["J1.2"],"segments":3,"ports":["F07_XLR_P"]}],"unlocated":[],"path":"bus entries"},{"net":"/F08_TRS_N","pins":{"J2.R":"","J8.11":"Pin_11_11"},"groups":[{"page":1,"slot":26,"pins":[],"segments":1,"sheets":[["J8","F08_TRS_N"],["Section_03","F08_TRS_N"]]},{"page":3,"slot":10,"pins":["J8.11"],"segments":7,"ports":["F08_TRS_N"]},{"page":4,"slot":12,"pins":["J2.R"],"segments":3,"ports":["F08_TRS_N"]}],"unlocated":[],"path":"sheet ports"},{"net":"/F08_TRS_P","pins":{"J2.T":"","J8.10":"Pin_10_10"},"groups":[{"page":1,"slot":27,"pins":[],"segments":1,"sheets":[["J8","F08_TRS_P"],["Section_03","F08_TRS_P"]]},{"page":3,"slot":9,"pins":["J8.10"],"segments":7,"ports":["F08_TRS_P"]},{"page":4,"slot":13,"pins":["J2.T"],"segments":5,"ports":["F08_TRS_P"]}],"unlocated":[],"path":"sheet ports"},{"net":"/F08_XLR_N","pins":{"J2.3":"","J8.8":"Pin_8_8"},"groups":[{"page":1,"slot":28,"pins":[],"segments":1,"sheets":[["J8","F08_XLR_N"],["Section_03","F08_XLR_N"]]},{"page":3,"slot":7,"pins":["J8.8"],"segments":7,"ports":["F08_XLR_N"]},{"page":4,"slot":7,"pins":["J2.3"],"segments":3,"ports":["F08_XLR_N"]}],"unlocated":[],"path":"sheet ports"},{"net":"/F08_XLR_P","pins":{"J2.2":"","J8.7":"Pin_7_7"},"groups":[{"page":1,"slot":29,"pins":[],"segments":1,"sheets":[["J8","F08_XLR_P"],["Section_03","F08_XLR_P"]]},{"page":3,"slot":6,"pins":["J8.7"],"segments":7,"ports":["F08_XLR_P"]},{"page":4,"slot":10,"pins":["J2.2"],"segments":3,"ports":["F08_XLR_P"]}],"unlocated":[],"path":"sheet ports"},{"net":"/F09_TRS_N","pins":{"J3.R":"","J8.17":"Pin_17_17"},"groups":[{"page":1,"slot":30,"pins":[],"segments":1,"sheets":[["J8","F09_TRS_N"],["Section_03","F09_TRS_N"]]},{"page":3,"slot":16,"pins":["J8.17"],"segments":7,"ports":["F09_TRS_N"]},{"page":4,"slot":19,"pins":["J3.R"],"segments":3,"ports":["F09_TRS_N"]}],"unlocated":[],"path":"sheet ports"},{"net":"/F09_TRS_P","pins":{"J3.T":"","J8.16":"Pin_16_16"},"groups":[{"page":1,"slot":31,"pins":[],"segments":1,"sheets":[["J8","F09_TRS_P"],["Section_03","F09_TRS_P"]]},{"page":3,"slot":15,"pins":["J8.16"],"segments":7,"ports":["F09_TRS_P"]},{"page":4,"slot":20,"pins":["J3.T"],"segments":5,"ports":["F09_TRS_P"]}],"unlocated":[],"path":"sheet ports"},{"net":"/F09_XLR_N","pins":{"J3.3":"","J8.14":"Pin_14_14"},"groups":[{"page":1,"slot":32,"pins":[],"segments":1,"sheets":[["J8","F09_XLR_N"],["Section_03","F09_XLR_N"]]},{"page":3,"slot":13,"pins":["J8.14"],"segments":7,"ports":["F09_XLR_N"]},{"page":4,"slot":14,"pins":["J3.3"],"segments":3,"ports":["F09_XLR_N"]}],"unlocated":[],"path":"sheet ports"},{"net":"/F09_XLR_P","pins":{"J3.2":"","J8.13":"Pin_13_13"},"groups":[{"page":1,"slot":33,"pins":[],"segments":1,"sheets":[["J8","F09_XLR_P"],["Section_03","F09_XLR_P"]]},{"page":3,"slot":12,"pins":["J8.13"],"segments":7,"ports":["F09_XLR_P"]},{"page":4,"slot":17,"pins":["J3.2"],"segments":3,"ports":["F09_XLR_P"]}],"unlocated":[],"path":"sheet ports"},{"net":"/F10_TRS_N","pins":{"J4.R":"","J8.23":"Pin_23_23"},"groups":[{"page":1,"slot":0,"pins":[],"segments":1,"bus":["{F10_TRS_N F10_TRS_P F10_XLR_N F10_XLR_P}"],"sheets":[["Section_01","F10_TRS_N"]]},{"page":1,"slot":4,"pins":[],"segments":1,"bus":["{F10_TRS_N F10_TRS_P F10_XLR_N F10_XLR_P}"],"sheets":[["J8","F10_TRS_N"]]},{"page":2,"slot":9,"pins":["J4.R"],"segments":3,"ports":["F10_TRS_N"]},{"page":3,"slot":22,"pins":["J8.23"],"segments":7,"ports":["F10_TRS_N"]}],"unlocated":[],"path":"bus entries"},{"net":"/F10_TRS_P","pins":{"J4.T":"","J8.22":"Pin_22_22"},"groups":[{"page":1,"slot":1,"pins":[],"segments":1,"bus":["{F10_TRS_N F10_TRS_P F10_XLR_N F10_XLR_P}"],"sheets":[["Section_01","F10_TRS_P"]]},{"page":1,"slot":5,"pins":[],"segments":1,"bus":["{F10_TRS_N F10_TRS_P F10_XLR_N F10_XLR_P}"],"sheets":[["J8","F10_TRS_P"]]},{"page":2,"slot":10,"pins":["J4.T"],"segments":5,"ports":["F10_TRS_P"]},{"page":3,"slot":21,"pins":["J8.22"],"segments":7,"ports":["F10_TRS_P"]}],"unlocated":[],"path":"bus entries"},{"net":"/F10_XLR_N","pins":{"J4.3":"","J8.20":"Pin_20_20"},"groups":[{"page":1,"slot":2,"pins":[],"segments":1,"bus":["{F10_TRS_N F10_TRS_P F10_XLR_N F10_XLR_P}"],"sheets":[["Section_01","F10_XLR_N"]]},{"page":1,"slot":6,"pins":[],"segments":1,"bus":["{F10_TRS_N F10_TRS_P F10_XLR_N F10_XLR_P}"],"sheets":[["J8","F10_XLR_N"]]},{"page":2,"slot":4,"pins":["J4.3"],"segments":3,"ports":["F10_XLR_N"]},{"page":3,"slot":19,"pins":["J8.20"],"segments":5,"ports":["F10_XLR_N"]}],"unlocated":[],"path":"bus entries"},{"net":"/F10_XLR_P","pins":{"J4.2":"","J8.19":"Pin_19_19"},"groups":[{"page":1,"slot":3,"pins":[],"segments":1,"bus":["{F10_TRS_N F10_TRS_P F10_XLR_N F10_XLR_P}"],"sheets":[["Section_01","F10_XLR_P"]]},{"page":1,"slot":7,"pins":[],"segments":1,"bus":["{F10_TRS_N F10_TRS_P F10_XLR_N F10_XLR_P}"],"sheets":[["J8","F10_XLR_P"]]},{"page":2,"slot":7,"pins":["J4.2"],"segments":3,"ports":["F10_XLR_P"]},{"page":3,"slot":18,"pins":["J8.19"],"segments":5,"ports":["F10_XLR_P"]}],"unlocated":[],"path":"bus entries"},{"net":"/F11_TRS_N","pins":{"J5.R":"","J8.29":"Pin_29_29"},"groups":[{"page":1,"slot":16,"pins":[],"segments":1,"sheets":[["J8","F11_TRS_N"],["Section_01","F11_TRS_N"]]},{"page":2,"slot":16,"pins":["J5.R"],"segments":3,"ports":["F11_TRS_N"]},{"page":3,"slot":28,"pins":["J8.29"],"segments":7,"ports":["F11_TRS_N"]}],"unlocated":[],"path":"sheet ports"},{"net":"/F11_TRS_P","pins":{"J5.T":"","J8.28":"Pin_28_28"},"groups":[{"page":1,"slot":17,"pins":[],"segments":1,"sheets":[["J8","F11_TRS_P"],["Section_01","F11_TRS_P"]]},{"page":2,"slot":17,"pins":["J5.T"],"segments":5,"ports":["F11_TRS_P"]},{"page":3,"slot":27,"pins":["J8.28"],"segments":7,"ports":["F11_TRS_P"]}],"unlocated":[],"path":"sheet ports"},{"net":"/F11_XLR_N","pins":{"J5.3":"","J8.26":"Pin_26_26"},"groups":[{"page":1,"slot":18,"pins":[],"segments":1,"sheets":[["J8","F11_XLR_N"],["Section_01","F11_XLR_N"]]},{"page":2,"slot":11,"pins":["J5.3"],"segments":3,"ports":["F11_XLR_N"]},{"page":3,"slot":25,"pins":["J8.26"],"segments":7,"ports":["F11_XLR_N"]}],"unlocated":[],"path":"sheet ports"},{"net":"/F11_XLR_P","pins":{"J5.2":"","J8.25":"Pin_25_25"},"groups":[{"page":1,"slot":19,"pins":[],"segments":1,"sheets":[["J8","F11_XLR_P"],["Section_01","F11_XLR_P"]]},{"page":2,"slot":14,"pins":["J5.2"],"segments":3,"ports":["F11_XLR_P"]},{"page":3,"slot":24,"pins":["J8.25"],"segments":7,"ports":["F11_XLR_P"]}],"unlocated":[],"path":"sheet ports"},{"net":"/F12_TRS_N","pins":{"J6.R":"","J8.35":"Pin_35_35"},"groups":[{"page":1,"slot":20,"pins":[],"segments":1,"sheets":[["J8","F12_TRS_N"],["Section_01","F12_TRS_N"]]},{"page":2,"slot":23,"pins":["J6.R"],"segments":3,"ports":["F12_TRS_N"]},{"page":3,"slot":34,"pins":["J8.35"],"segments":7,"ports":["F12_TRS_N"]}],"unlocated":[],"path":"sheet ports"},{"net":"/F12_TRS_P","pins":{"J6.T":"","J8.34":"Pin_34_34"},"groups":[{"page":1,"slot":21,"pins":[],"segments":1,"sheets":[["J8","F12_TRS_P"],["Section_01","F12_TRS_P"]]},{"page":2,"slot":24,"pins":["J6.T"],"segments":5,"ports":["F12_TRS_P"]},{"page":3,"slot":33,"pins":["J8.34"],"segments":7,"ports":["F12_TRS_P"]}],"unlocated":[],"path":"sheet ports"},{"net":"/F12_XLR_N","pins":{"J6.3":"","J8.32":"Pin_32_32"},"groups":[{"page":1,"slot":22,"pins":[],"segments":1,"sheets":[["J8","F12_XLR_N"],["Section_01","F12_XLR_N"]]},{"page":2,"slot":18,"pins":["J6.3"],"segments":3,"ports":["F12_XLR_N"]},{"page":3,"slot":31,"pins":["J8.32"],"segments":7,"ports":["F12_XLR_N"]}],"unlocated":[],"path":"sheet ports"},{"net":"/F12_XLR_P","pins":{"J6.2":"","J8.31":"Pin_31_31"},"groups":[{"page":1,"slot":23,"pins":[],"segments":1,"sheets":[["J8","F12_XLR_P"],["Section_01","F12_XLR_P"]]},{"page":2,"slot":21,"pins":["J6.2"],"segments":3,"ports":["F12_XLR_P"]},{"page":3,"slot":30,"pins":["J8.31"],"segments":7,"ports":["F12_XLR_P"]}],"unlocated":[],"path":"sheet ports"},{"net":"/MAIN_R_N","pins":{"J7.3":"","J8.38":"Pin_38_38"},"groups":[{"page":1,"slot":24,"pins":[],"segments":1,"sheets":[["J8","MAIN_R_N"],["Section_01","MAIN_R_N"]]},{"page":2,"slot":1,"pins":["J7.3"],"segments":3,"ports":["MAIN_R_N"]},{"page":3,"slot":37,"pins":["J8.38"],"segments":7,"ports":["MAIN_R_N"]}],"unlocated":[],"path":"sheet ports"},{"net":"/MAIN_R_P","pins":{"J7.2":"","J8.37":"Pin_37_37"},"groups":[{"page":1,"slot":25,"pins":[],"segments":1,"sheets":[["J8","MAIN_R_P"],["Section_01","MAIN_R_P"]]},{"page":2,"slot":3,"pins":["J7.2"],"segments":3,"ports":["MAIN_R_P"]},{"page":3,"slot":36,"pins":["J8.37"],"segments":7,"ports":["MAIN_R_P"]}],"unlocated":[],"path":"sheet ports"},{"net":"CHASSIS","pins":{"J1.1":"","J1.G":"","J2.1":"","J2.G":"","J3.1":"","J3.G":"","J4.1":"","J4.G":"","J5.1":"","J5.G":"","J6.1":"","J6.G":"","J7.1":"","J7.G":"","J8.15":"Pin_15_15","J8.21":"Pin_21_21","J8.27":"Pin_27_27","J8.3":"Pin_3_3","J8.33":"Pin_33_33","J8.39":"Pin_39_39","J8.9":"Pin_9_9"},"groups":[{"page":2,"slot":0,"pins":["J7.G"],"segments":1,"power":["CHASSIS"]},{"page":2,"slot":2,"pins":["J7.1"],"segments":2,"power":["CHASSIS"]},{"page":2,"slot":5,"pins":["J4.G"],"segments":1,"power":["CHASSIS"]},{"page":2,"slot":6,"pins":["J4.1"],"segments":2,"power":["CHASSIS"]},{"page":2,"slot":12,"pins":["J5.G"],"segments":1,"power":["CHASSIS"]},{"page":2,"slot":13,"pins":["J5.1"],"segments":2,"power":["CHASSIS"]},{"page":2,"slot":19,"pins":["J6.G"],"segments":1,"power":["CHASSIS"]},{"page":2,"slot":20,"pins":["J6.1"],"segments":2,"power":["CHASSIS"]},{"page":3,"slot":2,"pins":["J8.3"],"segments":4,"power":["CHASSIS"]},{"page":3,"slot":8,"pins":["J8.9"],"segments":4,"power":["CHASSIS"]},{"page":3,"slot":14,"pins":["J8.15"],"segments":4,"power":["CHASSIS"]},{"page":3,"slot":20,"pins":["J8.21"],"segments":2,"power":["CHASSIS"]},{"page":3,"slot":26,"pins":["J8.27"],"segments":4,"power":["CHASSIS"]},{"page":3,"slot":32,"pins":["J8.33"],"segments":4,"power":["CHASSIS"]},{"page":3,"slot":38,"pins":["J8.39"],"segments":4,"power":["CHASSIS"]},{"page":4,"slot":1,"pins":["J1.G"],"segments":1,"power":["CHASSIS"]},{"page":4,"slot":2,"pins":["J1.1"],"segments":2,"power":["CHASSIS"]},{"page":4,"slot":8,"pins":["J2.G"],"segments":1,"power":["CHASSIS"]},{"page":4,"slot":9,"pins":["J2.1"],"segments":2,"power":["CHASSIS"]},{"page":4,"slot":15,"pins":["J3.G"],"segments":1,"power":["CHASSIS"]},{"page":4,"slot":16,"pins":["J3.1"],"segments":2,"power":["CHASSIS"]}],"unlocated":[],"path":"supply symbols"},{"net":"GND","pins":{"J1.S":"","J2.S":"","J3.S":"","J4.S":"","J5.S":"","J6.S":"","J8.12":"Pin_12_12","J8.18":"Pin_18_18","J8.24":"Pin_24_24","J8.30":"Pin_30_30","J8.36":"Pin_36_36","J8.40":"Pin_40_40","J8.6":"Pin_6_6"},"groups":[{"page":2,"slot":8,"pins":["J4.S"],"segments":4,"power":["GND"]},{"page":2,"slot":15,"pins":["J5.S"],"segments":4,"power":["GND"]},{"page":2,"slot":22,"pins":["J6.S"],"segments":4,"power":["GND"]},{"page":3,"slot":5,"pins":["J8.6"],"segments":4,"power":["GND"]},{"page":3,"slot":11,"pins":["J8.12"],"segments":4,"power":["GND"]},{"page":3,"slot":17,"pins":["J8.18"],"segments":4,"power":["GND"]},{"page":3,"slot":23,"pins":["J8.24"],"segments":4,"power":["GND"]},{"page":3,"slot":29,"pins":["J8.30"],"segments":4,"power":["GND"]},{"page":3,"slot":35,"pins":["J8.36"],"segments":4,"power":["GND"]},{"page":3,"slot":39,"pins":["J8.40"],"segments":4,"power":["GND"]},{"page":4,"slot":4,"pins":["J1.S"],"segments":4,"power":["GND"]},{"page":4,"slot":11,"pins":["J2.S"],"segments":4,"power":["GND"]},{"page":4,"slot":18,"pins":["J3.S"],"segments":4,"power":["GND"]}],"unlocated":[],"path":"supply symbols"},{"net":"unconnected-(J8-MountPin-PadMP)","pins":{"J8.MP":"MountPin_MP"},"groups":[{"page":3,"slot":40,"pins":["J8.MP"],"segments":0,"noConnect":true}],"unlocated":[],"path":"no connect"}],"pages":[{"pieces":[{"pads":{},"lines":[[85.09,58.42,104.14,58.42],[104.14,58.42,105.41,59.69]],"carrier":"105410000,54610000"},{"pads":{},"lines":[[85.09,63.5,104.14,63.5],[104.14,63.5,105.41,64.77]],"carrier":"105410000,54610000"},{"pads":{},"lines":[[85.09,68.58,104.14,68.58],[104.14,68.58,105.41,69.85]],"carrier":"105410000,54610000"},{"pads":{},"lines":[[85.09,73.66,104.14,73.66],[104.14,73.66,105.41,74.93]],"carrier":"105410000,54610000"},{"pads":{},"lines":[[106.68,58.42,125.73,58.42],[106.68,58.42,105.41,57.15]],"carrier":"105410000,54610000"},{"pads":{},"lines":[[106.68,63.5,125.73,63.5],[106.68,63.5,105.41,62.23]],"carrier":"105410000,54610000"},{"pads":{},"lines":[[106.68,68.58,125.73,68.58],[106.68,68.58,105.41,67.31]],"carrier":"105410000,54610000"},{"pads":{},"lines":[[106.68,73.66,125.73,73.66],[106.68,73.66,105.41,72.39]],"carrier":"105410000,54610000"},{"pads":{},"lines":[[168.91,58.42,187.96,58.42],[187.96,58.42,189.23,59.69]],"carrier":"189230000,54610000"},{"pads":{},"lines":[[168.91,63.5,187.96,63.5],[187.96,63.5,189.23,64.77]],"carrier":"189230000,54610000"},{"pads":{},"lines":[[168.91,68.58,187.96,68.58],[187.96,68.58,189.23,69.85]],"carrier":"189230000,54610000"},{"pads":{},"lines":[[168.91,73.66,187.96,73.66],[187.96,73.66,189.23,74.93]],"carrier":"189230000,54610000"},{"pads":{},"lines":[[190.5,58.42,209.55,58.42],[190.5,58.42,189.23,57.15]],"carrier":"189230000,54610000"},{"pads":{},"lines":[[190.5,63.5,209.55,63.5],[190.5,63.5,189.23,62.23]],"carrier":"189230000,54610000"},{"pads":{},"lines":[[190.5,68.58,209.55,68.58],[190.5,68.58,189.23,67.31]],"carrier":"189230000,54610000"},{"pads":{},"lines":[[190.5,73.66,209.55,73.66],[190.5,73.66,189.23,72.39]],"carrier":"189230000,54610000"},{"pads":{},"lines":[[85.09,78.74,125.73,78.74]]},{"pads":{},"lines":[[85.09,83.82,125.73,83.82]]},{"pads":{},"lines":[[85.09,88.9,125.73,88.9]]},{"pads":{},"lines":[[85.09,93.98,125.73,93.98]]},{"pads":{},"lines":[[85.09,99.06,125.73,99.06]]},{"pads":{},"lines":[[85.09,104.14,125.73,104.14]]},{"pads":{},"lines":[[85.09,109.22,125.73,109.22]]},{"pads":{},"lines":[[85.09,114.3,125.73,114.3]]},{"pads":{},"lines":[[85.09,119.38,125.73,119.38]]},{"pads":{},"lines":[[85.09,124.46,125.73,124.46]]},{"pads":{},"lines":[[168.91,78.74,209.55,78.74]]},{"pads":{},"lines":[[168.91,83.82,209.55,83.82]]},{"pads":{},"lines":[[168.91,88.9,209.55,88.9]]},{"pads":{},"lines":[[168.91,93.98,209.55,93.98]]},{"pads":{},"lines":[[168.91,99.06,209.55,99.06]]},{"pads":{},"lines":[[168.91,104.14,209.55,104.14]]},{"pads":{},"lines":[[168.91,109.22,209.55,109.22]]},{"pads":{},"lines":[[168.91,114.3,209.55,114.3]]}],"carriers":{"105410000,54610000":[[105.41,54.61,105.41,74.93]],"189230000,54610000":[[189.23,54.61,189.23,74.93]]},"size":[297,210]},{"pieces":[{"pads":{"J7.G":[57.15,60.96]},"lines":[[57.15,60.96,57.15,64.77]]},{"pads":{"J7.3":[59.69,60.96]},"lines":[[59.69,60.96,59.69,64.77],[59.69,64.77,72.39,64.77],[72.39,64.77,85.09,64.77]]},{"pads":{"J7.1":[52.07,53.34]},"lines":[[49.53,53.34,52.07,53.34],[45.72,53.34,49.53,53.34]]},{"pads":{"J7.2":[67.31,53.34]},"lines":[[67.31,53.34,69.85,53.34],[69.85,53.34,82.55,53.34],[82.55,53.34,85.09,53.34]]},{"pads":{"J4.3":[128.27,60.96]},"lines":[[128.27,60.96,128.27,64.77],[128.27,64.77,142.24,64.77],[142.24,64.77,154.94,64.77]]},{"pads":{"J4.G":[125.73,60.96]},"lines":[[125.73,60.96,125.73,64.77]]},{"pads":{"J4.1":[120.65,53.34]},"lines":[[118.11,53.34,120.65,53.34],[114.3,53.34,118.11,53.34]]},{"pads":{"J4.2":[135.89,53.34]},"lines":[[135.89,53.34,138.43,53.34],[138.43,53.34,152.4,53.34],[152.4,53.34,154.94,53.34]]},{"pads":{"J4.S":[133.35,96.52]},"lines":[[133.35,96.52,135.89,96.52],[135.89,88.9,135.89,96.52],[135.89,88.9,138.43,88.9],[138.43,88.9,142.24,88.9]]},{"pads":{"J4.R":[133.35,99.06]},"lines":[[133.35,99.06,138.43,99.06],[138.43,99.06,152.4,99.06],[152.4,99.06,154.94,99.06]]},{"pads":{"J4.T":[133.35,101.6]},"lines":[[133.35,101.6,135.89,101.6],[135.89,101.6,135.89,105.41],[135.89,105.41,138.43,105.41],[138.43,105.41,152.4,105.41],[152.4,105.41,154.94,105.41]]},{"pads":{"J5.3":[58.42,172.72]},"lines":[[58.42,172.72,58.42,176.53],[58.42,176.53,72.39,176.53],[72.39,176.53,85.09,176.53]]},{"pads":{"J5.G":[55.88,172.72]},"lines":[[55.88,172.72,55.88,176.53]]},{"pads":{"J5.1":[50.8,165.1]},"lines":[[48.26,165.1,50.8,165.1],[44.45,165.1,48.26,165.1]]},{"pads":{"J5.2":[66.04,165.1]},"lines":[[66.04,165.1,68.58,165.1],[68.58,165.1,82.55,165.1],[82.55,165.1,85.09,165.1]]},{"pads":{"J5.S":[63.5,208.28]},"lines":[[63.5,208.28,66.04,208.28],[66.04,200.66,66.04,208.28],[66.04,200.66,68.58,200.66],[68.58,200.66,72.39,200.66]]},{"pads":{"J5.R":[63.5,210.82]},"lines":[[63.5,210.82,68.58,210.82],[68.58,210.82,82.55,210.82],[82.55,210.82,85.09,210.82]]},{"pads":{"J5.T":[63.5,213.36]},"lines":[[63.5,213.36,66.04,213.36],[66.04,213.36,66.04,217.17],[66.04,217.17,68.58,217.17],[68.58,217.17,82.55,217.17],[82.55,217.17,85.09,217.17]]},{"pads":{"J6.3":[129.54,172.72]},"lines":[[129.54,172.72,129.54,176.53],[129.54,176.53,143.51,176.53],[143.51,176.53,156.21,176.53]]},{"pads":{"J6.G":[127.0,172.72]},"lines":[[127.0,172.72,127.0,176.53]]},{"pads":{"J6.1":[121.92,165.1]},"lines":[[119.38,165.1,121.92,165.1],[115.57,165.1,119.38,165.1]]},{"pads":{"J6.2":[137.16,165.1]},"lines":[[137.16,165.1,139.7,165.1],[139.7,165.1,153.67,165.1],[153.67,165.1,156.21,165.1]]},{"pads":{"J6.S":[134.62,208.28]},"lines":[[134.62,208.28,137.16,208.28],[137.16,200.66,137.16,208.28],[137.16,200.66,139.7,200.66],[139.7,200.66,143.51,200.66]]},{"pads":{"J6.R":[134.62,210.82]},"lines":[[134.62,210.82,139.7,210.82],[139.7,210.82,153.67,210.82],[153.67,210.82,156.21,210.82]]},{"pads":{"J6.T":[134.62,213.36]},"lines":[[134.62,213.36,137.16,213.36],[137.16,213.36,137.16,217.17],[137.16,217.17,139.7,217.17],[139.7,217.17,153.67,217.17],[153.67,217.17,156.21,217.17]]}],"carriers":{},"size":[210,297]},{"pieces":[{"pads":{"J8.1":[153.67,78.74]},"lines":[[151.13,78.74,153.67,78.74],[151.13,40.64,151.13,78.74],[102.87,40.64,151.13,40.64],[88.9,40.64,102.87,40.64],[86.36,40.64,88.9,40.64],[86.36,39.37,86.36,40.64],[53.34,39.37,86.36,39.37]]},{"pads":{"J8.2":[153.67,81.28]},"lines":[[148.59,81.28,153.67,81.28],[148.59,43.18,148.59,81.28],[102.87,43.18,148.59,43.18],[88.9,43.18,102.87,43.18],[55.88,43.18,88.9,43.18],[55.88,43.18,55.88,44.45],[53.34,44.45,55.88,44.45]]},{"pads":{"J8.3":[153.67,83.82]},"lines":[[146.05,83.82,153.67,83.82],[146.05,45.72,146.05,83.82],[102.87,45.72,146.05,45.72],[99.06,45.72,102.87,45.72]]},{"pads":{"J8.4":[153.67,86.36]},"lines":[[143.51,86.36,153.67,86.36],[143.51,54.61,143.51,86.36],[102.87,54.61,143.51,54.61],[88.9,54.61,102.87,54.61],[83.82,54.61,88.9,54.61],[83.82,53.34,83.82,54.61],[53.34,53.34,83.82,53.34]]},{"pads":{"J8.5":[153.67,88.9]},"lines":[[140.97,88.9,153.67,88.9],[140.97,57.15,140.97,88.9],[102.87,57.15,140.97,57.15],[88.9,57.15,102.87,57.15],[58.42,57.15,88.9,57.15],[58.42,57.15,58.42,58.42],[53.34,58.42,58.42,58.42]]},{"pads":{"J8.6":[153.67,91.44]},"lines":[[138.43,91.44,153.67,91.44],[138.43,59.69,138.43,91.44],[102.87,59.69,138.43,59.69],[99.06,59.69,102.87,59.69]]},{"pads":{"J8.7":[153.67,93.98]},"lines":[[135.89,93.98,153.67,93.98],[135.89,68.58,135.89,93.98],[102.87,68.58,135.89,68.58],[88.9,68.58,102.87,68.58],[81.28,68.58,88.9,68.58],[81.28,67.31,81.28,68.58],[53.34,67.31,81.28,67.31]]},{"pads":{"J8.8":[153.67,96.52]},"lines":[[133.35,96.52,153.67,96.52],[133.35,71.12,133.35,96.52],[102.87,71.12,133.35,71.12],[88.9,71.12,102.87,71.12],[60.96,71.12,88.9,71.12],[60.96,71.12,60.96,72.39],[53.34,72.39,60.96,72.39]]},{"pads":{"J8.9":[153.67,99.06]},"lines":[[130.81,99.06,153.67,99.06],[130.81,73.66,130.81,99.06],[102.87,73.66,130.81,73.66],[99.06,73.66,102.87,73.66]]},{"pads":{"J8.10":[153.67,101.6]},"lines":[[128.27,101.6,153.67,101.6],[128.27,82.55,128.27,101.6],[102.87,82.55,128.27,82.55],[88.9,82.55,102.87,82.55],[78.74,82.55,88.9,82.55],[78.74,81.28,78.74,82.55],[53.34,81.28,78.74,81.28]]},{"pads":{"J8.11":[153.67,104.14]},"lines":[[125.73,104.14,153.67,104.14],[125.73,85.09,125.73,104.14],[102.87,85.09,125.73,85.09],[88.9,85.09,102.87,85.09],[63.5,85.09,88.9,85.09],[63.5,85.09,63.5,86.36],[53.34,86.36,63.5,86.36]]},{"pads":{"J8.12":[153.67,106.68]},"lines":[[123.19,106.68,153.67,106.68],[123.19,87.63,123.19,106.68],[102.87,87.63,123.19,87.63],[99.06,87.63,102.87,87.63]]},{"pads":{"J8.13":[153.67,109.22]},"lines":[[120.65,109.22,153.67,109.22],[120.65,96.52,120.65,109.22],[102.87,96.52,120.65,96.52],[88.9,96.52,102.87,96.52],[76.2,96.52,88.9,96.52],[76.2,95.25,76.2,96.52],[53.34,95.25,76.2,95.25]]},{"pads":{"J8.14":[153.67,111.76]},"lines":[[118.11,111.76,153.67,111.76],[118.11,99.06,118.11,111.76],[102.87,99.06,118.11,99.06],[88.9,99.06,102.87,99.06],[66.04,99.06,88.9,99.06],[66.04,99.06,66.04,100.33],[53.34,100.33,66.04,100.33]]},{"pads":{"J8.15":[153.67,114.3]},"lines":[[115.57,114.3,153.67,114.3],[115.57,101.6,115.57,114.3],[102.87,101.6,115.57,101.6],[99.06,101.6,102.87,101.6]]},{"pads":{"J8.16":[153.67,116.84]},"lines":[[113.03,116.84,153.67,116.84],[113.03,110.49,113.03,116.84],[102.87,110.49,113.03,110.49],[88.9,110.49,102.87,110.49],[73.66,110.49,88.9,110.49],[73.66,109.22,73.66,110.49],[53.34,109.22,73.66,109.22]]},{"pads":{"J8.17":[153.67,119.38]},"lines":[[110.49,119.38,153.67,119.38],[110.49,113.03,110.49,119.38],[102.87,113.03,110.49,113.03],[88.9,113.03,102.87,113.03],[68.58,113.03,88.9,113.03],[68.58,113.03,68.58,114.3],[53.34,114.3,68.58,114.3]]},{"pads":{"J8.18":[153.67,121.92]},"lines":[[107.95,121.92,153.67,121.92],[107.95,115.57,107.95,121.92],[102.87,115.57,107.95,115.57],[99.06,115.57,102.87,115.57]]},{"pads":{"J8.19":[153.67,124.46]},"lines":[[102.87,124.46,153.67,124.46],[88.9,124.46,102.87,124.46],[71.12,124.46,88.9,124.46],[71.12,123.19,71.12,124.46],[53.34,123.19,71.12,123.19]]},{"pads":{"J8.20":[153.67,127.0]},"lines":[[102.87,127.0,153.67,127.0],[88.9,127.0,102.87,127.0],[71.12,127.0,88.9,127.0],[71.12,127.0,71.12,128.27],[53.34,128.27,71.12,128.27]]},{"pads":{"J8.21":[153.67,129.54]},"lines":[[102.87,129.54,153.67,129.54],[99.06,129.54,102.87,129.54]]},{"pads":{"J8.22":[153.67,132.08]},"lines":[[105.41,132.08,153.67,132.08],[105.41,132.08,105.41,138.43],[102.87,138.43,105.41,138.43],[88.9,138.43,102.87,138.43],[68.58,138.43,88.9,138.43],[68.58,137.16,68.58,138.43],[53.34,137.16,68.58,137.16]]},{"pads":{"J8.23":[153.67,134.62]},"lines":[[107.95,134.62,153.67,134.62],[107.95,134.62,107.95,140.97],[102.87,140.97,107.95,140.97],[88.9,140.97,102.87,140.97],[73.66,140.97,88.9,140.97],[73.66,140.97,73.66,142.24],[53.34,142.24,73.66,142.24]]},{"pads":{"J8.24":[153.67,137.16]},"lines":[[110.49,137.16,153.67,137.16],[110.49,137.16,110.49,143.51],[102.87,143.51,110.49,143.51],[99.06,143.51,102.87,143.51]]},{"pads":{"J8.25":[153.67,139.7]},"lines":[[113.03,139.7,153.67,139.7],[113.03,139.7,113.03,152.4],[102.87,152.4,113.03,152.4],[88.9,152.4,102.87,152.4],[66.04,152.4,88.9,152.4],[66.04,151.13,66.04,152.4],[53.34,151.13,66.04,151.13]]},{"pads":{"J8.26":[153.67,142.24]},"lines":[[115.57,142.24,153.67,142.24],[115.57,142.24,115.57,154.94],[102.87,154.94,115.57,154.94],[88.9,154.94,102.87,154.94],[76.2,154.94,88.9,154.94],[76.2,154.94,76.2,156.21],[53.34,156.21,76.2,156.21]]},{"pads":{"J8.27":[153.67,144.78]},"lines":[[118.11,144.78,153.67,144.78],[118.11,144.78,118.11,157.48],[102.87,157.48,118.11,157.48],[99.06,157.48,102.87,157.48]]},{"pads":{"J8.28":[153.67,147.32]},"lines":[[120.65,147.32,153.67,147.32],[120.65,147.32,120.65,166.37],[102.87,166.37,120.65,166.37],[88.9,166.37,102.87,166.37],[63.5,166.37,88.9,166.37],[63.5,165.1,63.5,166.37],[53.34,165.1,63.5,165.1]]},{"pads":{"J8.29":[153.67,149.86]},"lines":[[123.19,149.86,153.67,149.86],[123.19,149.86,123.19,168.91],[102.87,168.91,123.19,168.91],[88.9,168.91,102.87,168.91],[78.74,168.91,88.9,168.91],[78.74,168.91,78.74,170.18],[53.34,170.18,78.74,170.18]]},{"pads":{"J8.30":[153.67,152.4]},"lines":[[125.73,152.4,153.67,152.4],[125.73,152.4,125.73,171.45],[102.87,171.45,125.73,171.45],[99.06,171.45,102.87,171.45]]},{"pads":{"J8.31":[153.67,154.94]},"lines":[[128.27,154.94,153.67,154.94],[128.27,154.94,128.27,180.34],[102.87,180.34,128.27,180.34],[88.9,180.34,102.87,180.34],[60.96,180.34,88.9,180.34],[60.96,179.07,60.96,180.34],[53.34,179.07,60.96,179.07]]},{"pads":{"J8.32":[153.67,157.48]},"lines":[[130.81,157.48,153.67,157.48],[130.81,157.48,130.81,182.88],[102.87,182.88,130.81,182.88],[88.9,182.88,102.87,182.88],[81.28,182.88,88.9,182.88],[81.28,182.88,81.28,184.15],[53.34,184.15,81.28,184.15]]},{"pads":{"J8.33":[153.67,160.02]},"lines":[[133.35,160.02,153.67,160.02],[133.35,160.02,133.35,185.42],[102.87,185.42,133.35,185.42],[99.06,185.42,102.87,185.42]]},{"pads":{"J8.34":[153.67,162.56]},"lines":[[135.89,162.56,153.67,162.56],[135.89,162.56,135.89,194.31],[102.87,194.31,135.89,194.31],[88.9,194.31,102.87,194.31],[58.42,194.31,88.9,194.31],[58.42,193.04,58.42,194.31],[53.34,193.04,58.42,193.04]]},{"pads":{"J8.35":[153.67,165.1]},"lines":[[138.43,165.1,153.67,165.1],[138.43,165.1,138.43,196.85],[102.87,196.85,138.43,196.85],[88.9,196.85,102.87,196.85],[83.82,196.85,88.9,196.85],[83.82,196.85,83.82,198.12],[53.34,198.12,83.82,198.12]]},{"pads":{"J8.36":[153.67,167.64]},"lines":[[140.97,167.64,153.67,167.64],[140.97,167.64,140.97,199.39],[102.87,199.39,140.97,199.39],[99.06,199.39,102.87,199.39]]},{"pads":{"J8.37":[153.67,170.18]},"lines":[[143.51,170.18,153.67,170.18],[143.51,170.18,143.51,208.28],[102.87,208.28,143.51,208.28],[90.17,208.28,102.87,208.28],[55.88,208.28,90.17,208.28],[55.88,207.01,55.88,208.28],[53.34,207.01,55.88,207.01]]},{"pads":{"J8.38":[153.67,172.72]},"lines":[[146.05,172.72,153.67,172.72],[146.05,172.72,146.05,210.82],[102.87,210.82,146.05,210.82],[90.17,210.82,102.87,210.82],[86.36,210.82,90.17,210.82],[86.36,210.82,86.36,212.09],[53.34,212.09,86.36,212.09]]},{"pads":{"J8.39":[153.67,175.26]},"lines":[[148.59,175.26,153.67,175.26],[148.59,175.26,148.59,213.36],[102.87,213.36,148.59,213.36],[99.06,213.36,102.87,213.36]]},{"pads":{"J8.40":[153.67,177.8]},"lines":[[151.13,177.8,153.67,177.8],[151.13,177.8,151.13,222.25],[102.87,222.25,151.13,222.25],[99.06,222.25,102.87,222.25]]},{"pads":{"J8.MP":[158.75,182.88]},"lines":[]}],"carriers":{},"size":[210,297]},{"pieces":[{"pads":{"J1.3":[66.04,80.01]},"lines":[[66.04,80.01,66.04,83.82],[66.04,83.82,80.01,83.82],[80.01,83.82,92.71,83.82]]},{"pads":{"J1.G":[63.5,80.01]},"lines":[[63.5,80.01,63.5,83.82]]},{"pads":{"J1.1":[58.42,72.39]},"lines":[[55.88,72.39,58.42,72.39],[52.07,72.39,55.88,72.39]]},{"pads":{"J1.2":[73.66,72.39]},"lines":[[73.66,72.39,76.2,72.39],[76.2,72.39,90.17,72.39],[90.17,72.39,92.71,72.39]]},{"pads":{"J1.S":[71.12,115.57]},"lines":[[71.12,115.57,73.66,115.57],[73.66,107.95,73.66,115.57],[73.66,107.95,76.2,107.95],[76.2,107.95,80.01,107.95]]},{"pads":{"J1.R":[71.12,118.11]},"lines":[[71.12,118.11,76.2,118.11],[76.2,118.11,90.17,118.11],[90.17,118.11,92.71,118.11]]},{"pads":{"J1.T":[71.12,120.65]},"lines":[[71.12,120.65,73.66,120.65],[73.66,120.65,73.66,124.46],[73.66,124.46,76.2,124.46],[76.2,124.46,90.17,124.46],[90.17,124.46,92.71,124.46]]},{"pads":{"J2.3":[137.16,80.01]},"lines":[[137.16,80.01,137.16,83.82],[137.16,83.82,151.13,83.82],[151.13,83.82,163.83,83.82]]},{"pads":{"J2.G":[134.62,80.01]},"lines":[[134.62,80.01,134.62,83.82]]},{"pads":{"J2.1":[129.54,72.39]},"lines":[[127.0,72.39,129.54,72.39],[123.19,72.39,127.0,72.39]]},{"pads":{"J2.2":[144.78,72.39]},"lines":[[144.78,72.39,147.32,72.39],[147.32,72.39,161.29,72.39],[161.29,72.39,163.83,72.39]]},{"pads":{"J2.S":[142.24,115.57]},"lines":[[142.24,115.57,144.78,115.57],[144.78,107.95,144.78,115.57],[144.78,107.95,147.32,107.95],[147.32,107.95,151.13,107.95]]},{"pads":{"J2.R":[142.24,118.11]},"lines":[[142.24,118.11,147.32,118.11],[147.32,118.11,161.29,118.11],[161.29,118.11,163.83,118.11]]},{"pads":{"J2.T":[142.24,120.65]},"lines":[[142.24,120.65,144.78,120.65],[144.78,120.65,144.78,124.46],[144.78,124.46,147.32,124.46],[147.32,124.46,161.29,124.46],[161.29,124.46,163.83,124.46]]},{"pads":{"J3.3":[208.28,80.01]},"lines":[[208.28,80.01,208.28,83.82],[208.28,83.82,222.25,83.82],[222.25,83.82,234.95,83.82]]},{"pads":{"J3.G":[205.74,80.01]},"lines":[[205.74,80.01,205.74,83.82]]},{"pads":{"J3.1":[200.66,72.39]},"lines":[[198.12,72.39,200.66,72.39],[194.31,72.39,198.12,72.39]]},{"pads":{"J3.2":[215.9,72.39]},"lines":[[215.9,72.39,218.44,72.39],[218.44,72.39,232.41,72.39],[232.41,72.39,234.95,72.39]]},{"pads":{"J3.S":[213.36,115.57]},"lines":[[213.36,115.57,215.9,115.57],[215.9,107.95,215.9,115.57],[215.9,107.95,218.44,107.95],[218.44,107.95,222.25,107.95]]},{"pads":{"J3.R":[213.36,118.11]},"lines":[[213.36,118.11,218.44,118.11],[218.44,118.11,232.41,118.11],[232.41,118.11,234.95,118.11]]},{"pads":{"J3.T":[213.36,120.65]},"lines":[[213.36,120.65,215.9,120.65],[215.9,120.65,215.9,124.46],[215.9,124.46,218.44,124.46],[218.44,124.46,232.41,124.46],[232.41,124.46,234.95,124.46]]}],"carriers":{},"size":[297,210]}]}</script><script>// The endpoints come from native wire islands. The SVG underneath stays unchanged.
-(() => {
-  const data = document.getElementById('trace-data');
-  if (!data) return;
-  const {nets, pages} = JSON.parse(data.textContent);
-  const query = document.getElementById('query');
-  const status = document.getElementById('trace-panel');
-  const content = status.querySelector('.trace-info');
-  const ns = 'http://www.w3.org/2000/svg';
-  const norm = value => value.toLowerCase();
-  const contacts = new Map();
-  const plots = pages.map((page, i) => {
-    const canvas = document.querySelector('#page-' + i + ' .canvas');
-    const svg = document.createElementNS(ns, 'svg');
-    svg.setAttribute('class', 'trace-map');
-    svg.setAttribute('viewBox', '0 0 ' + page.size.join(' '));
-    svg.setAttribute('preserveAspectRatio', 'none');
-    svg.setAttribute('aria-hidden', 'true');
-    canvas.append(svg);
-    return svg;
-  });
-
-  function draw(parent, tag, attrs) {
-    const node = document.createElementNS(ns, tag);
-    for (const [key, val] of Object.entries(attrs)) node.setAttribute(key, val);
-    parent.append(node);
-    return node;
-  }
-  function linePath(lines) {
-    return lines.map(([x,y,u,v]) => 'M' + x + ' ' + y + 'L' + u + ' ' + v).join('');
-  }
-  const carriers = pages.map((page,i) => new Map(Object.entries(page.carriers).map(([key, lines]) =>
-    [key, draw(plots[i], 'path', {d:linePath(lines), class:'trace-bus'})]
-  )));
-  const members = new Map();
-  const marks = new Map();
-  for (const net of nets) {
-    const items = [];
-    marks.set(net, items);
-    for (const pin of Object.keys(net.pins)) contacts.set(norm(pin), net);
-    for (const group of net.groups) {
-      const i = group.page - 1;
-      const piece = pages[i].pieces[group.slot];
-      const island = draw(plots[i], 'g', {class:'trace-piece'});
-      draw(island, 'title', {}).textContent = [net.net, ...group.pins].join('  ');
-      items.push(island);
-      for (const carrier of piece.carriers || [piece.carrier]) {
-        if (carrier && carriers[i].has(carrier)) {
-          const path = carriers[i].get(carrier);
-          items.push(path);
-          if (!members.has(path)) members.set(path, new Set());
-          members.get(path).add(net.net);
-        }
-      }
-      if (piece.lines.length) draw(island, 'path', {d:linePath(piece.lines)});
-      for (const [pin,[cx,cy]] of Object.entries(piece.pads)) {
-        draw(island, 'circle', {cx,cy,r:0.85,'data-pin':pin});
-      }
-      island.addEventListener('click', e => choose(e.target.dataset.pin || net.net, false));
-    }
-  }
-  // A trunk can carry different signals in different scopes. Offer only
-  // the members resolved from this physical run and the KiCad netlist.
-  for (const [path, names] of members) {
-    const ordered = [...names].sort((a,b) => a.localeCompare(b, 'en', {numeric:true}));
-    path.setAttribute('stroke', 'transparent');
-    path.setAttribute('stroke-width', '2');
-    path.setAttribute('pointer-events', 'stroke');
-    path.setAttribute('cursor', 'pointer');
-    draw(path, 'title', {}).textContent = 'Trace bus members  ' + ordered.join(', ');
-    path.addEventListener('click', () => {
-      clear();
-      path.classList.add('lit');
-      status.hidden = false;
-      content.scrollTop = 0;
-      document.body.classList.add('tracing');
-      make('strong', 'Bus members');
-      make('span', 'Choose a signal to trace its pads and sheets');
-      for (const name of ordered) {
-        const button = make('button', name, () => choose(name, false));
-        button.dataset.member = name;
-      }
-    });
-  }
-  function matches(raw) {
-    const key = norm(raw.trim());
-    if (!key) return [];
-    if (contacts.has(key)) return [contacts.get(key)];
-    if (key.startsWith('/')) {
-      const exact = nets.find(n => n.net === raw.trim());
-      if (exact) return [exact];
-    }
-    return nets.filter(n => norm(n.net) === key ||
-      (!key.startsWith('/') && norm(n.net).split('/').pop() === key));
-  }
-  function reset() {
-    document.querySelectorAll('.trace-map .lit').forEach(el => el.classList.remove('lit'));
-    document.querySelectorAll('.trace-map .origin').forEach(el => el.classList.remove('origin'));
-    content.replaceChildren();
-    status.hidden = true;
-    document.body.classList.remove('tracing');
-  }
-  function make(element, text, action) {
-    const child = document.createElement(element);
-    child.textContent = text;
-    if (action) child.addEventListener('click', action);
-    content.append(child);
-    return child;
-  }
-  function jump(page) {
-    const elem = plots[page - 1];
-    const bounds = [...elem.querySelectorAll('.lit')].map(g => g.getBBox());
-    if (!bounds.length) return;
-    if (!elem.querySelector('.lit circle')) {
-      // Parent sheet pins sit beside printed pad maps on the inner face.
-      bounds.push({x:0, y:bounds[0].y, width:pages[page-1].size[0], height:0});
-    }
-    const minX = Math.min(...bounds.map(b => b.x));
-    const minY = Math.min(...bounds.map(b => b.y));
-    const maxX = Math.max(...bounds.map(b => b.x+b.width));
-    const maxY = Math.max(...bounds.map(b => b.y+b.height));
-    const canvas = elem.closest('.canvas'), plot = canvas.closest('.plot');
-    const [width,height] = pages[page-1].size;
-    // Fit the whole local route, including a shared trunk and its entry
-    // markers, with enough space to read neighbouring pin captions.
-    const usable = Math.max(100,innerHeight-status.offsetHeight-24);
-    const scale = Math.min(9, plot.clientWidth/Math.min(width,maxX-minX+40),
-                           Math.min(usable,innerHeight*.83)/(maxY-minY+36));
-    plot.classList.remove('zoom');
-    canvas.classList.add('detail');
-    canvas.style.width = Math.round(scale*width)+'px';
-    canvas.style.marginInline = 'auto';
-    canvas.querySelector('mark')?.remove();
-    plot.closest('article').querySelector('button').textContent='Fit page';
-    const midX = canvas.clientWidth*(minX+maxX)/(2*width);
-    const midY = canvas.clientHeight*(minY+maxY)/(2*height);
-    plot.scrollLeft = midX-plot.clientWidth/2;
-    plot.scrollTop = midY-Math.min(usable,plot.clientHeight)/2;
-    const rect = canvas.getBoundingClientRect();
-    window.scrollBy(0, rect.top+midY-usable/2);
-  }
-  function select(raw, go) {
-    reset();
-    const hits = matches(raw);
-    if (!hits.length) return;
-    status.hidden = false;
-    content.scrollTop = 0;
-    document.body.classList.add('tracing');
-    if (hits.length > 1) {
-      make('span', 'Choose a sheet-local net');
-      for (const n of hits) make('button', n.net, () => choose(n.net, true));
-      return;
-    }
-    const net = hits[0];
-    const selected = Object.keys(net.pins).find(pin => norm(pin) === norm(raw.trim()));
-    for (const node of marks.get(net)) node.classList.add('lit');
-    const seen = new Set(net.groups.map(g => g.page));
-    make('strong', net.net);
-    make('span', net.path + ' · ' + net.groups.length + ' physical group' + (net.groups.length === 1 ? '' : 's'));
-    if (net.groups.some(g => g.bus)) make('span', 'Dashed blue shows the shared bus');
-    for (const page of seen) make('button', 'Sheet ' + page, () => jump(page));
-    let target;
-    for (const group of net.groups) {
-      for (const pin of group.pins) {
-        const title = net.pins[pin];
-        const button = make('button', title ? pin + ' · ' + title : pin, () => choose(pin, true));
-        if (net.differentIndices?.includes(pin)) {
-          button.classList.add('index-change');
-          button.textContent += ' (bit index differs)';
-        }
-        if (pin === selected) {
-          target = group.page;
-          button.classList.add('source-pin');
-          for (const dot of plots[group.page - 1].querySelectorAll('.lit circle')) {
-            if (dot.dataset.pin === pin) dot.classList.add('origin');
-          }
-        }
-      }
-    }
-    if (net.unlocated.length) make('span', 'No plotted location for ' + net.unlocated.join(', '));
-    if (go && seen.size) jump(target || [...seen][0]);
-  }
-  function choose(key, go) {
-    const hash = '#trace=' + encodeURIComponent(key);
-    if (location.hash !== hash) history.pushState(null, '', hash);
-    select(key, go);
-  }
-  function restore() {
-    if (!location.hash.startsWith('#trace=')) { reset(); return; }
-    try { select(decodeURIComponent(location.hash.slice(7)), true); }
-    catch (e) { if (!(e instanceof URIError)) throw e; reset(); }
-  }
-  function clear() {
-    if (location.hash.startsWith('#trace=')) history.replaceState(null, '', location.href.split('#')[0]);
-    if (query && matches(query.value).length) { query.value=''; filterFrames(); }
-    reset();
-  }
-  if (query) {
-    query.placeholder = 'Pad, net, reference, function or note';
-    query.addEventListener('input', () => select(query.value, false));
-    query.addEventListener('keydown', e => {
-      if (e.key === 'Enter' && matches(query.value).length) {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        choose(query.value.trim(), true);
-      }
-    }, true);
-  }
-  status.querySelector('button').addEventListener('click', clear);
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !status.hidden) clear(); });
-  window.addEventListener('hashchange', restore);
-  window.addEventListener('load', restore);
-})();
 </script></html>

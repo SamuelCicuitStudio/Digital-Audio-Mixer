@@ -16,8 +16,8 @@ BOT,MAIN-R,NC3MAH,panel axis,179.5,4.75,23,172.0,-1.25,-12.55,-D,180 deg. Two di
 CASE,RF,SMA bulkhead,panel axis,226.5,4.75,69,,,,-D,Panel nut and anti-rotation feature to confirm. Direct coax. No board.
 CASE,STATUS,5 mm addressable RGB LED study,panel axis,226.5,4.75,51,,,,-D,"STATUS. W14 to MAIN. Insulated captive 5 mm pixel, no PCB. Confirm retention, wire strain and aperture."
 NET,NETWORK,NE8FBH-M-Gb,panel axis,207.25,4.75,57.5,13.5,-1.85,14.15,-D,Two diagonal flange screws. Latch up. Confirm panel seating.
-USB,THUNDERBOLT,USB4 connector envelope,panel axis,202,4.75,33.18,8.5,-1.25,3.18,-D,"Left. AC-only PCIe device. Verify USB4 launch, bridge and plug collar."
-USB,USB-C,12401610E4#2A study,panel axis,223.5,4.75,33.18,30.0,-1.25,3.18,-D,"Right. USB audio, PD or host on AC. Verify shell anchors."
+USB,COMPUTER,105450-0101,panel axis,202,4.75,33.18,8.5,-1.25,3.18,-D,Left COMPUTER. USB 3.0 audio and PD input. Verify both cable orientations and plug clearance.
+USB,USB-C,12401610E4#2A,panel axis,223.5,4.75,33.18,30.0,-1.25,3.18,-D,Right HOST. STM32 USB accessories and AC-budgeted charging. Verify shell anchors.
 HP,PHONES,NRJ6HF,panel axis,202,4.75,13,8.5,-1.25,8.1,-D,NRJ-NUT-MK ring. Terminals down. Shares HP with the level control.
 HP,LEVEL,PTV09A-7020F-B103,panel axis,223.5,4.75,13,30.0,-1.25,8.1,-D,RV1 on HP. Sleeve through panel. Support behind the pot takes torque. Check shaft and knob fit.
 MAIN,WIFI-SETUP,EVQP7A01P,panel axis,209,135.25,28.1,123,95.25,2.25,+D,SW1 on MAIN. Recessed insulating plunger. Release after 5 s for hotspot or 15 s for network defaults. Check travel and ESD.
@@ -34,10 +34,12 @@ HP,W04,JST B3B-ZR,exit midpoint,223.5,27.0,12.4,30.0,21.0,7.5,+Y,RV1 on HP. Fit 
 MAIN,W04,JST B3B-ZR,exit midpoint,217.5,77.0,19.95,131.5,37.0,-5.9,-Y,Bottom entry. Pre-mate before MAIN install.
 NET,W05,JST B9B-ZR,exit midpoint,207.25,32.5,50.85,13.5,25.9,7.5,+Y,Lift vertically before sliding out the front assembly.
 MAIN,W05,JST B9B-ZR,exit midpoint,212.0,92.0,33.35,126.0,52.0,7.5,+Y,Upper face. Rise over the service volume.
-USB,W08,FH41-30S-0.5SH(05),exit midpoint,213.25,31.05,28.75,19.75,25.05,-1.25,+D,"Underside. Recheck pin 1, same-side contacts, bend and channel before assigning the cable."
-MAIN,W08,FH41-30S-0.5SH(05),exit midpoint,213.25,59.6,24.6,127.25,19.6,-1.25,-D,Underside. Confirm pin 1 and same-side contacts with the USB end.
-USB,W13,BTY-W13-20AWG,exit midpoint,222.25,23.6,34.6,28.75,17.6,4.6,+Y,J4 captive pair. Clamp sleeved leads to bracket before bend.
+USB,W08,FH41-30S-0.5SH(05),exit midpoint,213.25,31.05,28.75,19.75,25.05,-1.25,+D,"Underside. J2.30 to J108.1. Verify same-side contacts, bend and channel."
+MAIN,W08,FH41-30S-0.5SH(05),exit midpoint,213.25,59.6,24.6,127.25,19.6,-1.25,-D,Underside. J108.1 to USB J2.30. Verify same-side contact faces.
+USB,W13,BTY-W13-20AWG,exit midpoint,224.6,22.9,34.6,31.1,16.9,4.6,+Y,J4 captive pair. Clamp sleeved leads to bracket before bend.
 MAIN,W13,436500215,exit midpoint,198.5,71.5,16.1,112.5,31.5,-9.75,-Y,J113 Micro-Fit. Latch underneath before mounting MAIN.
+USB,W15,BTY-W15-20AWG,exit midpoint,201.5,23.3,34.6,8.0,17.3,4.6,+Y,J6 captive HOST pair. Secure at the shelf. Check bend before fitting NET.
+MAIN,W15,436500315,exit midpoint,178.5,68.0,8.29,92.5,28.0,-17.56,-Y,"J115 proposed. 436450300 housing, contacts 1 and 2 only. Check key and latch."
 MAIN,W09,JST B2P-VH,exit midpoint,98.0,73.5,43.95,12.0,33.5,18.1,+Y,J109. Isolated DC only. Check harness retention and current.
 BAY,W09,RPS-65-24 CN2 / JST VH 4,exit midpoint,78.1,66.715,26.6,,,,+Y,VHR-4N to MAIN VHR-2N. Termination and derating review open.
 MAIN,W11,470531000,exit midpoint,93.81,87.0,43.45,7.81,47.0,17.6,+Y,"J110. Fan lead, 5 V only. Secure clear of rotor."

@@ -252,24 +252,23 @@ def test_console(browser, preview=False):
     op("goto", "System")
     op("settingsTab", "Details")
     assert page.locator('#power-preview [data-power-mode="single"]').count() == 1
-    native = page.inner_text("#native-preview")
-    for requirement in ("Native audio unavailable", "Qualified power", "Authorised tunnel",
-                        "PCIe link", "Driver ready", "Operator approval", "USB 2.0 management",
-                        "Left · PCIe / AC", "Right · USB / PD", "Native audio requires local AC"):
-        assert requirement in native
-    assert page.locator("#native-preview button").count() == 0
+    ports = page.inner_text("#ports-preview")
+    for requirement in ("Left · COMPUTER", "Right · HOST", "USB 3.0", "USB 2.0 High Speed",
+                        "PD input", "charging require AC", "Wi-Fi or NETWORK"):
+        assert requirement in ports
+    assert page.locator("#ports-preview button").count() == 0
     assert "20 V / 3 A" in page.text_content("#power-preview")
     assert "no telemetry" in page.text_content("#power-preview")
     assert "15 V / 3 A" in page.text_content("#power-preview")
     op("powerTier", "full")
     accept()
     check("pdPreview==='full'")
-    assert "Full USB power runs the local mixer only" in page.inner_text("#native-preview")
+    assert "Full USB power runs the local mixer only" in page.inner_text("#ports-preview")
     op("powerTier", "limited")
     accept()
     check("pdPreview==='limited' && state.mute")
     assert "Amber pulse" in page.inner_text("[data-status-preview]")
-    assert "Limited power blocks native audio" in page.inner_text("#native-preview")
+    assert "Limited power allows four powered FLEX positions" in page.inner_text("#ports-preview")
     check("""(() => {
         const channels=outs();
         for (const c of channels.slice(0,4)) phoneMixes.set(c.id,{trim:-60,ceiling:-12});
@@ -313,12 +312,20 @@ def test_console(browser, preview=False):
         el.dispatchEvent(new Event('change',{bubbles:true}));
     }""")
     assert page.input_value('[data-radio="mode"]') == "APSTA"
-    for path in ("usb","ethernet"):
-        page.select_option('[data-radio="path"]', path)
-        page.select_option('[data-radio="mode"]', "Off")
-        assert not page.locator('[data-rf="scan"]').count()
-        page.click('[data-rf="recover"]')
-        assert page.input_value('[data-radio="mode"]')=="AP"
+    path = page.locator('[data-radio="path"]')
+    assert not path.locator('option[value="usb"]').count()
+    path.evaluate("""el=>{
+        el.add(new Option('Invalid','usb'));
+        el.value='usb';
+        el.dispatchEvent(new Event('change',{bubbles:true}));
+    }""")
+    assert path.input_value() == "wireless"
+    assert page.locator('[data-radio="mode"] option[value="Off"]').evaluate("option => option.disabled")
+    path.select_option("ethernet")
+    page.select_option('[data-radio="mode"]', "Off")
+    assert not page.locator('[data-rf="scan"]').count()
+    page.click('[data-rf="recover"]')
+    assert page.input_value('[data-radio="mode"]')=="AP"
     page.fill('[data-radio="name"]', "My stage")
     page.locator('[data-radio="name"]').press("Tab")
     page.click('[data-rf="recover"]')

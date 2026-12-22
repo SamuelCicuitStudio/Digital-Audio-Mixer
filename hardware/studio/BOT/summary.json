@@ -23,8 +23,12 @@
     "membersChecked": 52
   },
   "structure": {
+    "root": "BETTY-BOT.kicad_sch",
+    "files": 4,
+    "papers": {
+      "A4": 4
+    },
     "status": "pass",
-    "overviews": 1,
     "overview": {
       "file": "BETTY-BOT.kicad_sch",
       "depth": 0,
@@ -37,7 +41,27 @@
       "busSegments": 2,
       "wireSegments": 34
     },
-    "issues": {}
+    "overviews": 1,
+    "globalLabels": 0,
+    "hierarchicalLabels": 52,
+    "powerFlags": 0,
+    "issues": {},
+    "actions": [],
+    "findings": [],
+    "tree": [
+      {
+        "file": "BETTY-BOT.kicad_sch",
+        "depth": 0,
+        "pins": 52,
+        "visiblePins": 52,
+        "noConnects": 0,
+        "illustratedPins": 0,
+        "linkedCards": 3,
+        "children": 3,
+        "busSegments": 2,
+        "wireSegments": 34
+      }
+    ]
   },
   "pageDecision": "An overview and 3 circuit sheets hold 8 parts. With an A4 limit, a 1.27 mm label is about 4.62 px at the smallest whole-page view on a 1920 x 1080 display. About 1.3x zoom reaches the 6 px review target. The requested sheet structure takes priority. 26 signals cross sheet boundaries. The selected drawing has 0 label fallbacks, 0 print conflicts and 0 wire crossings. The signal guide fits only in the review viewer for Section_01, J8.",
   "visibility": {
@@ -63,12 +87,12 @@
     "manifest": "review-manifest.json",
     "report": "publication-report.json",
     "sourcePDF": "../handoff/BETTY-BOT.pdf",
-    "pages": 27,
-    "views": 24,
+    "pages": 28,
+    "views": 25,
     "components": 8,
-    "warnings": 1,
-    "links": 159,
-    "seconds": 1.725
+    "warnings": 3,
+    "links": 165,
+    "seconds": 1.753
   },
   "cache": {
     "reused": 7,
@@ -153,5 +177,11 @@
   "pcbPreparation": {
     "status": "review",
     "next": "For PCB work use pcb-plan on this directory. Confirm process, stack, classes and groups before pcb-setup."
+  },
+  "signalIndex": {
+    "file": "signals.html",
+    "nets": 29,
+    "endpoints": 87,
+    "placementNotes": 1
   }
 }

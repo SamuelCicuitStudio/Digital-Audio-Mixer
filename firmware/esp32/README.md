@@ -1,8 +1,8 @@
 # ESP32 · Wi-Fi radio
 
-**Firmware 2 of 2** · MAIN U3, ESP32-C5. Open [CMakeLists.txt](CMakeLists.txt) in `firmware/esp32` with ESP-IDF 5.5.1. The application starts in [main/radio.c](main/radio.c). [sdkconfig.defaults](sdkconfig.defaults) and [partitions.csv](partitions.csv) belong to this build. The radio reads the [STM32 status format](../stm32/Policy/front_status.h). The STM32 owns the grant.
+**Radio firmware** · MAIN U3, ESP32-C5. Open [CMakeLists.txt](CMakeLists.txt) in `firmware/esp32` with ESP-IDF 5.5.1. The application starts in [main/radio.c](main/radio.c). [sdkconfig.defaults](sdkconfig.defaults) and [partitions.csv](partitions.csv) belong to this build. The radio reads the [STM32 status format](../stm32/Policy/front_status.h). The STM32 owns the grant.
 
-[Both firmware projects](../README.md) · [STM32 supervisor](../stm32/README.md) · [Desktop software](../../software/README.md)
+[All three firmware projects](../README.md) · [STM32 supervisor](../stm32/README.md) · [Desktop software](../../software/README.md)
 
 The [offline update plan](../../docs/architecture/OFFLINE-UPDATES.md) reserves two 1,664 KiB application slots and two 320 KiB SPIFFS partitions on the 4 MiB module. Start a fresh build with the supplied sdkconfig.defaults and check partitions.csv before deployment. Rollback is enabled in the build configuration. A future updater must authenticate the local upload and keep the mixer muted while U3 restarts. Confirm the trial only after the STM32 accepts the radio version and SDIO heartbeat. The development heartbeat has no installer or automatic confirmation.
 
@@ -31,7 +31,7 @@ After building the apps, run `python -B firmware/esp32/tests/verify_web.py firmw
 
 ## Front lamp status
 
-The [supervisor format](../README.md) reserves shared registers 6–9 on the [ESP-IDF SDIO slave](https://docs.espressif.com/projects/esp-idf/en/v5.5.1/esp32c5/api-reference/peripherals/sdio_slave.html). U3 checks sequence progress and indication integrity for local inspection. Missing or stale information reads as unknown. This direction carries a display value only. The STM32 is responsible for a native audio grant, including local AC, available power, tunnel, PCIe link, driver readiness and operator approval. No STATUS output, gate or USB switch is assigned to U3. Runtime transmission and app delivery are still pending.
+The [supervisor format](../README.md) reserves shared registers 6–9 on the [ESP-IDF SDIO slave](https://docs.espressif.com/projects/esp-idf/en/v5.5.1/esp32c5/api-reference/peripherals/sdio_slave.html). U3 checks sequence progress and indication integrity for local inspection. Missing or stale information reads as unknown. This direction carries a display value only. The STM32 evaluates COMPUTER audio independently of the HOST accessory budget. FX3 exchanges DAW audio with the FPGA. No STATUS output, gate or USB switch is assigned to U3. Runtime transmission and app delivery are still pending.
 
 ## Wireless service requirements
 

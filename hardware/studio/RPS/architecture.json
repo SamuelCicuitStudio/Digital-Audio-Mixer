@@ -1,0 +1,102 @@
+{
+  "project": "BETTY-RPS",
+  "mode": "preview",
+  "plans": [
+    {
+      "strategy": "stacked",
+      "cards": [
+        {
+          "id": "A1",
+          "role": "support",
+          "title": "A1 / purchased supply",
+          "page": null,
+          "references": [
+            "A1"
+          ],
+          "ports": 2,
+          "reason": "Local function",
+          "side": "center",
+          "x": 375,
+          "y": 70,
+          "w": 402,
+          "h": 120,
+          "row": 0
+        },
+        {
+          "id": "J1",
+          "role": "connector",
+          "title": "CN1 mate / switched inlet",
+          "page": null,
+          "references": [
+            "J1"
+          ],
+          "ports": 2,
+          "reason": "Connector assembly",
+          "side": "left",
+          "x": 0,
+          "y": 42,
+          "w": 280,
+          "h": 176,
+          "row": null
+        },
+        {
+          "id": "J2",
+          "role": "connector",
+          "title": "W09 / to MAIN J109",
+          "page": null,
+          "references": [
+            "J2"
+          ],
+          "ports": 0,
+          "reason": "Connector assembly",
+          "side": "right",
+          "x": 872,
+          "y": 42,
+          "w": 280,
+          "h": 176,
+          "row": null
+        }
+      ],
+      "width": 1152,
+      "height": 260,
+      "score": 0.74793,
+      "distance": 0.37847,
+      "id": "BETTY-RPS",
+      "title": "Functional blocks",
+      "diagnostics": [
+        {
+          "owner": "J2",
+          "reason": "No crossing interfaces"
+        }
+      ],
+      "terminals": 4,
+      "alternatives": [
+        {
+          "strategy": "stacked",
+          "score": 0.74793,
+          "distance": 0.37847
+        },
+        {
+          "strategy": "flow",
+          "score": 0.74793,
+          "distance": 0.37847
+        },
+        {
+          "strategy": "grid",
+          "score": 0.74793,
+          "distance": 0.37847
+        }
+      ],
+      "interfaces": [
+        {
+          "owners": [
+            "A1",
+            "J1"
+          ],
+          "signals": 2
+        }
+      ]
+    }
+  ],
+  "nativeVerified": false
+}

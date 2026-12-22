@@ -1,0 +1,30 @@
+<!doctype html><meta charset="utf-8">
+<title>Signal references</title>
+<style>body{margin:0 auto;max-width:1150px;padding:0 20px 50px;background:#f6f7f5;color:#193245;font:15px/1.6 system-ui}header{position:sticky;top:0;background:#f6f7f5;padding:10px 0}h1{margin:0;font-size:25px}input{padding:10px;width:65%;font:inherit}table{background:white;border-collapse:collapse;width:100%}th,td{padding:9px 12px;border-bottom:1px solid #dae4e4;text-align:left;vertical-align:top}a{color:#006567}th{font-family:monospace}summary{cursor:pointer}</style>
+<header><h1>Signal references</h1>Search by net, sheet, unit, pin or group. Select an endpoint to open the KiCad plot.<br>
+<input type="search" placeholder="Find a signal or component" aria-label="Search"> <output></output></header>
+<details><summary>Placement notes (5)</summary>BETTY-HP / J1.1 / right: outer J1.1 / Phones needs more room<br>BETTY-HP / J2.1 / left: AUDIO needs more room<br>BETTY-HP / J2.1 / left: outer J2.1 / Audio needs more room<br>BETTY-HP / J3.1 / left: outer J3.1 / Level needs more room<br>BETTY-HP / RV1.1 / No contiguous repeated family</details>
+<table><tr><th>/HP_L</th><td><a href="svg/BETTY-HP.svg#svgView(viewBox(26.61%2083.25%2064.89%2039.24))" target="_blank" rel="noopener">BETTY-HP · J1.1 · pin T · </a> <br><a href="svg/BETTY-HP.svg#svgView(viewBox(100.27%2080.71%2058.54%2032.38))" target="_blank" rel="noopener">BETTY-HP · J2.1 · pin 1 · Pin_1</a> </td></tr><tr><th>/HP_R</th><td><a href="svg/BETTY-HP.svg#svgView(viewBox(26.61%2083.25%2064.89%2039.24))" target="_blank" rel="noopener">BETTY-HP · J1.1 · pin R · </a> <br><a href="svg/BETTY-HP.svg#svgView(viewBox(100.27%2080.71%2058.54%2032.38))" target="_blank" rel="noopener">BETTY-HP · J2.1 · pin 3 · Pin_3</a> </td></tr><tr><th>/HP_RETURN</th><td><a href="svg/BETTY-HP.svg#svgView(viewBox(26.61%2083.25%2064.89%2039.24))" target="_blank" rel="noopener">BETTY-HP · J1.1 · pin S · </a> <br><a href="svg/BETTY-HP.svg#svgView(viewBox(100.27%2080.71%2058.54%2032.38))" target="_blank" rel="noopener">BETTY-HP · J2.1 · pin 2 · Pin_2</a> </td></tr><tr><th>/LEVEL_LOW</th><td><a href="svg/BETTY-HP.svg#svgView(viewBox(218.38%2080.71%2058.54%2031.62))" target="_blank" rel="noopener">BETTY-HP · J3.1 · pin 1 · Pin_1</a> LEVEL<br><a href="svg/BETTY-HP.svg#svgView(viewBox(143.45%2079.44%2064.26%2034.16))" target="_blank" rel="noopener">BETTY-HP · RV1.1 · pin 1 · LOW</a> </td></tr><tr><th>/LEVEL_REF</th><td><a href="svg/BETTY-HP.svg#svgView(viewBox(218.38%2080.71%2058.54%2031.62))" target="_blank" rel="noopener">BETTY-HP · J3.1 · pin 3 · Pin_3</a> LEVEL<br><a href="svg/BETTY-HP.svg#svgView(viewBox(143.45%2079.44%2064.26%2034.16))" target="_blank" rel="noopener">BETTY-HP · RV1.1 · pin 3 · REF</a> </td></tr><tr><th>/LEVEL_WIPER</th><td><a href="svg/BETTY-HP.svg#svgView(viewBox(218.38%2080.71%2058.54%2031.62))" target="_blank" rel="noopener">BETTY-HP · J3.1 · pin 2 · Pin_2</a> LEVEL<br><a href="svg/BETTY-HP.svg#svgView(viewBox(143.45%2079.44%2064.26%2034.16))" target="_blank" rel="noopener">BETTY-HP · RV1.1 · pin 2 · W</a> </td></tr><tr><th>unconnected-(J1-PadRN)</th><td><a href="svg/BETTY-HP.svg#svgView(viewBox(26.61%2083.25%2064.89%2039.24))" target="_blank" rel="noopener">BETTY-HP · J1.1 · pin RN · </a> </td></tr><tr><th>unconnected-(J1-PadSN)</th><td><a href="svg/BETTY-HP.svg#svgView(viewBox(26.61%2083.25%2064.89%2039.24))" target="_blank" rel="noopener">BETTY-HP · J1.1 · pin SN · </a> </td></tr><tr><th>unconnected-(J1-PadTN)</th><td><a href="svg/BETTY-HP.svg#svgView(viewBox(26.61%2083.25%2064.89%2039.24))" target="_blank" rel="noopener">BETTY-HP · J1.1 · pin TN · </a> </td></tr><tr><th>unconnected-(J2-MountPin-PadMP)</th><td><a href="svg/BETTY-HP.svg#svgView(viewBox(100.27%2080.71%2058.54%2032.38))" target="_blank" rel="noopener">BETTY-HP · J2.1 · pin MP · MountPin</a> </td></tr><tr><th>unconnected-(RV1-PadMP)</th><td><a href="svg/BETTY-HP.svg#svgView(viewBox(143.45%2079.44%2064.26%2034.16))" target="_blank" rel="noopener">BETTY-HP · RV1.1 · pin MP · MP</a> </td></tr></table>
+<script>
+const query=document.querySelector('input'),rows=Array.from(document.querySelectorAll('tr'),r=>[r,r.textContent.toLowerCase()]);
+function search(){
+ const words=query.value.toLowerCase().trim().split(/ +/);let count=0;
+ for(const [r,s] of rows){r.hidden=!words.every(w=>s.includes(w));if(!r.hidden)count++}
+ document.querySelector('output').textContent=count+' of '+rows.length+' nets';
+}
+query.oninput=search;query.value=new URLSearchParams(location.search).get('q')||'';search();
+</script>
+<dialog id="pin-view" style="width:92vw;padding:1rem;border:1px solid #8ea5af">
+<form method="dialog"><button autofocus>Close</button> <a target="_blank" rel="noopener">Full sheet</a></form>
+<img alt="KiCad pin detail" style="width:100%;height:78vh;object-fit:contain"></dialog>
+<script>
+const pinView=document.querySelector('#pin-view');
+document.querySelector('table').addEventListener('click',event=>{
+ const anchor=event.target.closest('a[href^="svg/"]');
+ if(!anchor || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+ event.preventDefault();
+ pinView.querySelector('a').href=anchor.href.split('#')[0];
+ pinView.querySelector('img').src=anchor.href;
+ pinView.showModal();
+});
+</script>

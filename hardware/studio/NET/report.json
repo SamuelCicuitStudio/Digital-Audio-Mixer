@@ -25,8 +25,7 @@
     "hierarchicalLabels": 0,
     "powerFlags": 0,
     "issues": {},
-    "actions": [],
-    "tree": []
+    "actions": []
   },
   "interfacePolicy": {
     "globals": [],
@@ -205,7 +204,7 @@
         "sheets": 0,
         "sheetPins": 0,
         "rectangles": 2,
-        "notes": 13,
+        "notes": 16,
         "drawnWireMm": 617.22,
         "wireCrossings": 0,
         "namedBusBranches": 0,
@@ -214,7 +213,7 @@
       "inkReview": {
         "svg": "BETTY-NET.svg",
         "status": "clear",
-        "texts": 73,
+        "texts": 47,
         "wireSegments": 45,
         "warnings": [],
         "coverage": {
@@ -1085,10 +1084,133 @@
     "fallbacks": []
   },
   "drawingSHA256": {
-    "BETTY-NET.kicad_sch": "6843ee6c25093153ae943796a7b7b8d1c59b2fa5e9b6f5fb2d628dae0391a6bd",
+    "BETTY-NET.kicad_sch": "89c39c50db08c27bfc9a0852285434c7eb72ce6c2b1baeb77db72f23057a935a",
     "BETTY-NET.kicad_pro": "c359e794ee025bd3997389f41498dd1760a72693a6fb8cb5e66ba4b95fbbbbbb"
   },
   "plots": [
     "svg/BETTY-NET.svg"
-  ]
+  ],
+  "signalIndex": {
+    "file": "signals.html",
+    "nets": 9,
+    "endpoints": 18,
+    "placementNotes": 5
+  },
+  "nativeRevision": {
+    "settings": {
+      "floorplan": {
+        "mode": "preview",
+        "strategy": "auto"
+      },
+      "compactFrames": true,
+      "repairPowerPorts": true,
+      "unitGrouping": {
+        "mode": "annotate",
+        "unitBanks": true,
+        "titles": {
+          "J1.1": "LAN",
+          "J2.1": "Cable"
+        },
+        "signalFamilies": {}
+      }
+    },
+    "review": {
+      "owners": [],
+      "conflicts": [],
+      "direct": "Preserved",
+      "entries": 0,
+      "floorplan": {
+        "strategy": "preserve",
+        "visiblePins": 0
+      },
+      "unitGrouping": {
+        "BETTY-NET": {
+          "scanned": 2,
+          "units": [
+            {
+              "unit": "J1.1",
+              "pins": 9,
+              "groups": [],
+              "skipped": [
+                "right: NET A needs more room",
+                "right: NET C needs more room",
+                "right: NET D needs more room",
+                "right: outer J1.1 / LAN needs more room"
+              ],
+              "titles": {
+                "J1.1": "LAN"
+              }
+            },
+            {
+              "unit": "J2.1",
+              "pins": 9,
+              "groups": [
+                {
+                  "label": "NET A",
+                  "edge": "left",
+                  "outer": false,
+                  "bounds": [
+                    191.04999999999998,
+                    79.12100000000001,
+                    200.575,
+                    83.439
+                  ],
+                  "pins": [
+                    "1",
+                    "2"
+                  ]
+                },
+                {
+                  "label": "NET C",
+                  "edge": "left",
+                  "outer": false,
+                  "bounds": [
+                    191.04999999999998,
+                    86.741,
+                    200.575,
+                    91.059
+                  ],
+                  "pins": [
+                    "4",
+                    "5"
+                  ]
+                },
+                {
+                  "label": "NET D",
+                  "edge": "left",
+                  "outer": false,
+                  "bounds": [
+                    191.04999999999998,
+                    94.361,
+                    200.575,
+                    98.679
+                  ],
+                  "pins": [
+                    "7",
+                    "8"
+                  ]
+                }
+              ],
+              "skipped": [
+                "left: outer J2.1 / Cable needs more room"
+              ],
+              "titles": {
+                "J2.1": "Cable"
+              }
+            }
+          ],
+          "drawn": 3,
+          "plot": "BETTY-NET.svg"
+        }
+      },
+      "powerPortRepairs": {},
+      "powerPortConflicts": {}
+    },
+    "sourceHashes": {
+      "BETTY-NET.kicad_pro": "c359e794ee025bd3997389f41498dd1760a72693a6fb8cb5e66ba4b95fbbbbbb",
+      "BETTY-NET.kicad_sch": "6843ee6c25093153ae943796a7b7b8d1c59b2fa5e9b6f5fb2d628dae0391a6bd",
+      "libraries/01-Studio_Connector.kicad_sym": "64b06faf136975677f4c07176c61a4f050adea315ddd9329f5bc385f15d01af0",
+      "sym-lib-table": "c725670a01fc2c30d6af91f8957094d72d960ef878ff51fb80ea0e1e95c2a6a0"
+    }
+  }
 }

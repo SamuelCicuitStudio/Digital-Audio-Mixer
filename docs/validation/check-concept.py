@@ -27,7 +27,7 @@ def drawings():
         "MAIN R",
         "WI-FI", "STATUS",
         "NETWORK",
-        "USB-C", "THUNDERBOLT",
+        "USB-C", "COMPUTER",
         "MAIN PHONES",
         "PHONES LEVEL",
     }
@@ -166,27 +166,27 @@ def power_modes(page):
         let cases=0;
         for (const role of ['solo','master','member'])
         for (const ac of [true,false])
-        for (const port of ['pc','charger','charge','phone','none'])
+        for (const port of ['pc','charger','none'])
+        for (const host of ['none','charge','drive','midi','device'])
         for (const pd of [0,15,27,45,60])
         for (const [temp,limit] of [[25,65],[50,65],[55,56.875],[60,48.75],[65,40.625],[70,32.5],[71,0],[NaN,0]])
-        for (const load of [1,30.75,30.76,35,47,47.01,54,54.01,65,300])
-        for (const swap of [true,false]){
-            const [s,,a]=evaluate({role,ac,port,pd,load,swap,temp});
+        for (const load of [1,30.75,30.76,35,47,47.01,54,54.01,65,300]) {
+            const [s,,a]=evaluate({role,ac,port,host,pd,load,temp});
             const input=role==='solo'&&!ac&&['pc','charger'].includes(port)&&pd===60&&load<=54;
-            const output=ac&&load<=limit-18&&
-                (port==='charge'||(port==='phone'&&role!=='member'&&swap));
+            const output=ac&&load<=limit-18&&host!=='none';
+            const charge=host==='charge'||role==='member';
             if ((s==='USB power candidate')!==input ||
-                (s==='5 V charging candidate')!==output ||
+                (s==='5 V charging candidate')!==(output&&charge) ||
+                (s==='Host candidate')!==(output&&!charge) ||
                 (!ac&&role!=='solo'&&!s.includes('AC required')) ||
-                (ac&&load<=limit&&port==='charge'&&!a.includes('No USB audio')) ||
                 ((s==='AC budget unavailable')!==(ac&&load>limit)) ||
-                (ac&&load<=limit&&port==='pc'&&!s.includes('Internal supply')) ||
+                (a.includes('FX3 DAW audio')!==(port==='pc'&&role!=='member'&&(input||(ac&&load<=limit)))) ||
                 (ac&&load<=limit&&role==='member'&&port==='pc'&&!a.includes('suppressed')))
-                throw Error(JSON.stringify({role,ac,port,pd,load,swap,s,a}));
+                throw Error(JSON.stringify({role,ac,port,host,pd,load,temp,s,a}));
             cases++;
         }
         return cases;
-    }""")==24000
+    }""")==36000
     assert "Use the internal supply" in page.inner_text("#state")
     page.select_option("#pd","45")
     assert "Use the internal supply" in page.inner_text("#state")
@@ -222,33 +222,34 @@ def power_modes(page):
     assert "AC required" in page.inner_text("#state")
     page.select_option("#ac","yes")
     assert "suppressed" in page.inner_text("#audio")
-    page.select_option("#port","charge")
+    page.select_option("#host","charge")
     assert "12.00 W margin" in page.inner_text("#budget")
     page.select_option("#temp","60")
     assert "Charging disabled" in page.inner_text("#state")
     for host in ("drive","midi","device"):
         page.select_option("#role","solo")
-        page.select_option("#port",host)
+        page.select_option("#host",host)
         assert "Host power unavailable" in page.inner_text("#state")
         page.select_option("#temp","50")
         assert "Host candidate" in page.inner_text("#state")
         page.select_option("#temp","60")
-    page.select_option("#port","charge")
+    page.select_option("#host","charge")
     page.select_option("#temp","unknown")
     assert "AC budget unavailable" in page.inner_text("#state")
     page.select_option("#temp","50")
     page.fill("#load","47")
     assert "charging candidate" in page.inner_text("#state")
-    assert "No USB audio" in page.inner_text("#audio")
+    assert "FX3 DAW audio" in page.inner_text("#audio")
     page.fill("#load","47.01")
     assert "Charging disabled" in page.inner_text("#state")
     page.fill("#load","27")
     page.select_option("#role","solo")
-    page.select_option("#port","phone")
-    assert "Charging disabled" in page.inner_text("#state")
-    page.select_option("#swap","yes")
-    assert "charging candidate" in page.inner_text("#state")
+    assert "FX3 DAW audio" in page.inner_text("#audio")
     page.select_option("#ac","no")
+    page.select_option("#pd","60")
+    assert "USB power candidate" in page.inner_text("#state")
+    assert "HOST requires AC" in page.inner_text("#why")
+    page.select_option("#port","none")
     assert "No power source" in page.inner_text("#state")
     for inputs in (8,6,0):
         page.select_option("#patch", str(inputs))
@@ -348,5 +349,5 @@ if __name__ == "__main__":
         assert not errors, errors
         browser.close()
     print(
-        "Panel schedule, SVGs, four scale bars, 1,638 payload cases, 91 load splits and 28,680 power policy cases, planners and viewer checks passed."
+        "Panel schedule, SVGs, four scale bars, 1,638 payload cases, 91 load splits and 40,680 power policy cases, planners and viewer checks passed."
     )

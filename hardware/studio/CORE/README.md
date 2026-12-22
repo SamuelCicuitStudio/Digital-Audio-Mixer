@@ -1,10 +1,10 @@
 # BETTY CORE
 
-**C2 · [Open the KiCad project](BETTY-CORE.kicad_pro)** or [browse the schematic](index.html). CORE carries the FPGA, STM32, their memories, clocks and local supplies. MAIN carries the external interfaces and analogue circuitry. Open the [assembly with CORE selected](../../../mechanical/board-fit.html#CORE) to see where it mounts.
+**C3 schematic. MAIN and the existing PCB placement still require reconciliation.** [Open the KiCad project](BETTY-CORE.kicad_pro) or [browse the schematic](index.html). CORE carries the FPGA, STM32, their memories, clocks and local supplies. MAIN carries the external interfaces and analogue circuitry. Open the [assembly with CORE selected](../../../mechanical/board-fit.html#CORE) to see where it mounts.
 
 | What to inspect | Open |
 | --- | --- |
-| All 12 sheets | [KiCad root](BETTY-CORE.kicad_sch) · [Printable PDF](handoff/BETTY-CORE.pdf) · [Detail views](review/detail-views.pdf) |
+| All 11 sheets | [KiCad root](BETTY-CORE.kicad_sch) · [Printable PDF](handoff/BETTY-CORE.pdf) · [Detail views](review/detail-views.pdf) |
 | Sheet connections | [Signal map](interfaces.svg) · [KiCad XML](netlist.xml) · [Contact list](handoff/terminals.csv) |
 | Editable circuit input | [Authoring input](../../source/BETTY-CORE.json) · [TraceForge snapshot](source.json) |
 | Part selection and placement | [BOM](handoff/bom.csv) · [Notes](handoff/notes.md) · [Bypass assignments](handoff/placement.json) |
@@ -17,15 +17,15 @@
 
 The module measures 72 × 54 mm. J401 and J402 face down and mate with MAIN J301 and J302. Each carries 300 contacts. Check the A1 corners before aligning the boards. The nominal gap between facing laminates is 8 mm.
 
-For the USB data pair, follow U2.A9 through J401.A49 to J301.A49 and MAIN J108.3. The other leg runs from U2.B9 through J401.A48 to J301.A48 and MAIN J108.2. USB power and CC stay off these contacts.
+## C3 signal paths
 
-## Reading the circuit
+The KiCad export has 140 components, 1,839 terminals and 474 connected nets. The [ERC report](handoff/erc.json) lists eight warnings and zero errors. All 116 FPGA I/O assignments match the current USB-only synthesis pin report (run 03). This checks the pad map only. Clock timing and physical integration require separate validation.
 
-Page 1 connects the 11 circuit sheets. Start with the [FPGA and HyperRAM](handoff/BETTY-CORE.pdf#page=2) or the [STM32 and watchdog](handoff/BETTY-CORE.pdf#page=3). The 484-ball diagram uses A1 to keep the RAM bus, PCIe pairs and local bypass groups together. The [front](handoff/BETTY-CORE.pdf#page=4) and [rear](handoff/BETTY-CORE.pdf#page=5) connectors each have six columns in physical A–F order. Numbering runs from 1 to 50 within each column. Leave all 275 spare GPIO undriven on MAIN.
+* **HOST** runs from the right USB-C socket through W08. J108.2 and J108.3 feed MAIN J301.A48 and A49. These mate with J401.A48 and A49 to reach STM32 U2.B9 and A9 respectively. CC and power stay on the carrier and front panel.
+* **COMPUTER** uses the proposed FX3 on MAIN. The 16-bit GPIF II bus crosses J302 to J402 along with the clock and four control lines. Follow [each FX3 ball to its FPGA pad](../../../fpga/contracts/fx3.csv). U1.K4 receives the 50.4 MHz clock at J402.E5.
+* **NETWORK** carries mixer control and audio. Follow the PHY on MAIN to the FPGA through the [contact list](../../controller/contacts.csv). The front PHY has separate management signals. The rear links remain in reset in the current FPGA build.
 
-[Page 11](handoff/BETTY-CORE.pdf#page=11) shows the local supply paths. J401 represents incoming power and return in ERC at A1, B14, C2, C14 and D14. All parallel contacts remain connected. U62 feeds MGTAVCC through R602. The flag on the load side assumes R602 is fitted. U1.F8 is the resistor reference terminal through R601. Keep U95 unpopulated until the PCIe reference clock design is qualified.
-
-At each connector, follow D11–D13 to the end of the ground group on J401 or D13 on J402. The D14–D18 supply trunk starts 6.35 mm further right on both sheets. This keeps the 3V3 arrow and its value clear of the GND triangle and text. The same rule separates B13/B14, C1/C2 and C13/C14. Check icon and value clearances after moving any group.
+The C3 source assigns 106 ordinary signals, 21 GPIF signals, 32 supply contacts and 158 returns. Keep the 163 FPGA and 92 MCU spare GPIO positions open on MAIN. The remaining 28 sites are reserved on both boards. See the [comparison against MAIN](../../controller/contact-guide.pdf) before using the drawings.
 
 ## Placement study
 
@@ -37,10 +37,10 @@ This study places 78 of 161 electrical parts plus the four holes. All 78 have lo
 
 ## Review status
 
-The [native comparison](../../controller/netlist.py) matched 161 parts, 1,898 terminals and 505 connected nets. The [ERC run](handoff/erc.json) has zero errors, warnings and exclusions. The [drawing report](summary.json) found 104 wired bypass assignments, zero wire crossings and zero printed conflicts. Review the seven local label connections, especially DIV_CLK and LOCK_3V3 between the clock generator and divider on [page 10](handoff/BETTY-CORE.pdf#page=10). A label repeats across two wire groups on each of these nets. The native export confirms continuity.
+The [source checker](../../controller/netlist.py) covers 140 parts, 1,839 terminals and all 600 array assignments. Confirm a new export with the [CORE audit](../../controller/README.md) before using it.
 
 The [Winbond W25Q512JV drawing](https://atta.szlcsc.com/upload/public/pdf/source/20220120/47E6721C383E27B87B7B8E57C5CB9673.pdf#page=89) gives U88 a nominal 3.4 × 4.3 mm exposed pad. The local footprint connects it to ground. Keep exposed vias clear of that pad. The proposed 1.0 × 0.50 mm peripheral lands and four 1.25 × 1.60 mm paste windows need assembly review.
 
-R601.1 is 0.775 mm from U1.F8 in projection. The six adjacent coupling and bypass capacitors are within 2.19 mm of their assigned pads. The [STM32 measurements](../3dmodels/stm32.csv) cover 30 capacitors, including three shared VCAP parts. In each case pad 1 is closer to its assigned ball than the return pad. Recheck the actual loop length and escape geometry during routing.
+The [STM32 measurements](../3dmodels/stm32.csv) cover 30 capacitors, including three shared VCAP parts. In each case pad 1 is closer to its assigned ball than the return pad. Recheck the actual loop length and escape geometry during routing.
 
-**Hold fabrication.** The [MAIN carrier](../MAIN/README.md) and CORE share 600 verified mating sites. The bridge, clock direction, native power, reset and cable still require qualification. ERC cannot establish board fit, power margins or signal integrity.
+**Hold fabrication.** The [MAIN carrier](../MAIN/README.md) differs from the CORE target at 36 contacts. Geometric alignment does not establish electrical continuity.

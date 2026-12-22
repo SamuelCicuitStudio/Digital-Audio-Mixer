@@ -3,7 +3,7 @@
 import argparse
 import csv
 import json
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
@@ -28,10 +28,41 @@ def compare(expected, actual, what):
     require(not errors, f"{what} - {len(errors)} differences (pin, expected, actual) {errors[:8]}")
 
 
+def core_contacts(table, pins):
+    """Check every CORE landing and its local fanout before MAIN exists."""
+    pairs = {"J401": "J301", "J402": "J302"}
+    roles = {"active": 106, "FX3": 21, "GPIO_1V8": 163, "MCU_GPIO_REVIEW": 92,
+             "return": 158, "rail": 32, "reserve": 28}
+    require(Counter(p["role"] for p in table) == roles, "C3 contact allocation changed")
+    endpoints = defaultdict(set)
+    for (ref, pad), net in pins.items():
+        if ref not in pairs and net:
+            endpoints[net].add(f"{ref}.{pad}")
+    sites, signals = {}, set()
+    for p in table:
+        key = p["CORE"], p["site"]
+        role, net = p["role"], p["signal"]
+        require(key not in sites and pairs.get(key[0]) == p["MAIN"], key)
+        sites[key] = None if role == "reserve" else net
+        if role == "reserve":
+            require(net == "NC" and p["core_endpoint"] == "leave open", key)
+        elif role in ("rail", "return"):
+            allowed = {"GND"} if role == "return" else {"5V", "3V3", "1V8", "3V3_A"}
+            require(net in allowed and endpoints[net], (key, net))
+        else:
+            require(net not in signals and endpoints[net] and
+                    endpoints[net] == set(p["core_endpoint"].split()),
+                    (key, net, p["core_endpoint"], endpoints[net]))
+            signals.add(net)
+    require(set(sites) == {(ref, f"{row}{col}") for ref in pairs
+                           for row in "ABCDEF" for col in range(1, 51)}, "Incomplete array")
+    return sites
+
+
 def expected(source):
     """Match two independently reviewed tables before considering a native export."""
     data = json.loads(source.read_text(encoding="utf-8-sig"))
-    require(data["name"] == "BETTY-CORE" and data["revision"] == "C2", "Unexpected project")
+    require(data["name"] == "BETTY-CORE" and data["revision"] == "C3", "Unexpected project")
     components, pins = {}, {}
 
     def assign(ref, pad, signal):
@@ -65,19 +96,44 @@ def expected(source):
             require(pins[tuple(target.split("."))] == a and b == "GND", (ref, target, a, b))
 
     ownership = {r["reference"] for r in rows("ownership.csv") if r["board"] == "CORE"}
-    require(len(ownership) == 159 and set(components) == ownership | {"J401", "J402"},
+    require(len(ownership) == 138 and set(components) == ownership | {"J401", "J402"},
             "Missing owner, carrier part or connector duplication")
-    require({ref for ref, (_, _, hold) in components.items() if hold} == {"U95"},
-            "The unqualified clock generator must stay DNP")
+    require({ref for ref, (_, _, hold) in components.items() if hold} == set(),
+            "Unexpected held part on CORE")
     balls = {(p["part"], p["ball"]): p["signal"] or None for p in rows("balls.csv")}
-    contacts = {(p["CORE"], p["site"]): None if p["role"] == "reserve" else p["signal"]
-                for p in rows("contacts.csv")}
-    require(len(balls) == 709 and len(contacts) == 600 and len(pins) == 1898, "Incomplete tables")
+    contacts = core_contacts(rows("contacts.csv"), pins)
+    require(len(balls) == 709 and len(contacts) == 600 and len(pins) == 1839, "Incomplete tables")
     for table, refs in ((balls, {"U1", "U2"}), (contacts, {"J401", "J402"})):
         compare(table, {k: n for k, n in pins.items() if k[0] in refs}, "Interface")
-    require(list(balls.values()).count(None) == 3, "Expected three special NCs")
-    require(list(contacts.values()).count(None) == 8, "Expected eight reserved contacts")
+    require(list(balls.values()).count(None) == 15, "Expected three special NCs and twelve floating transceiver pins")
+    require(list(contacts.values()).count(None) == 28, "Expected 28 reserved contacts")
     return components, pins
+
+
+def check_terminal_export(folder, refs):
+    """Check that a connector handoff still describes the exported KiCad nets."""
+    root = ET.parse(folder / "netlist.xml")
+    actual, saved = {}, {}
+    for net in root.findall("./nets/net"):
+        nodes = net.findall("node")
+        for node in nodes:
+            if node.attrib["ref"] not in refs:
+                continue
+            key = node.attrib["ref"], node.attrib["pin"]
+            require(key not in actual, f"Duplicate XML contact {key}")
+            nc = "no_connect" in node.attrib.get("pintype", "").split("+")
+            require(not nc or len(nodes) == 1, f"Shared NC contact {key}")
+            actual[key] = None if nc else net.attrib["name"].split("/")[-1]
+    with (folder / "handoff/terminals.csv").open(encoding="utf-8-sig", newline="") as f:
+        for row in csv.DictReader(f):
+            if row["Reference"] not in refs:
+                continue
+            key = row["Reference"], row["Pad"]
+            require(key not in saved and row["Connection"] in ("NC","connected"), key)
+            saved[key] = None if row["Connection"] == "NC" else row["Net"].split("/")[-1]
+    require({key[0] for key in actual} == set(refs), f"Missing connector in {folder}")
+    compare(actual, saved, f"Stale terminal export in {folder}")
+    return actual
 
 
 def check_xml(path, components, pins):

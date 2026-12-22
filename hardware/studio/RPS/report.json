@@ -26,6 +26,7 @@
     "powerFlags": 0,
     "issues": {},
     "actions": [],
+    "findings": [],
     "tree": []
   },
   "interfacePolicy": {
@@ -141,7 +142,7 @@
       "inkReview": {
         "svg": "BETTY-RPS.svg",
         "status": "clear",
-        "texts": 77,
+        "texts": 49,
         "wireSegments": 28,
         "warnings": [],
         "coverage": {
@@ -1098,5 +1099,82 @@
   },
   "plots": [
     "svg/BETTY-RPS.svg"
-  ]
+  ],
+  "signalIndex": {
+    "file": "signals.html",
+    "nets": 7,
+    "endpoints": 13,
+    "placementNotes": 2
+  },
+  "nativeRevision": {
+    "settings": {
+      "floorplan": {
+        "mode": "preview",
+        "strategy": "auto"
+      },
+      "compactFrames": true,
+      "repairPowerPorts": true,
+      "unitGrouping": {
+        "mode": "annotate",
+        "unitBanks": true,
+        "titles": {
+          "J1.1": "Input",
+          "J2.1": "Output"
+        },
+        "signalFamilies": {}
+      }
+    },
+    "review": {
+      "owners": [],
+      "conflicts": [],
+      "direct": "Preserved",
+      "entries": 0,
+      "floorplan": {
+        "strategy": "preserve",
+        "visiblePins": 0
+      },
+      "unitGrouping": {
+        "BETTY-RPS": {
+          "scanned": 3,
+          "units": [
+            {
+              "unit": "J1.1",
+              "pins": 3,
+              "groups": [],
+              "skipped": [
+                "right: outer J1.1 / Input needs more room"
+              ],
+              "titles": {
+                "J1.1": "Input"
+              }
+            },
+            {
+              "unit": "J2.1",
+              "pins": 4,
+              "groups": [],
+              "skipped": [
+                "left: outer J2.1 / Output needs more room"
+              ],
+              "titles": {
+                "J2.1": "Output"
+              }
+            }
+          ],
+          "drawn": 0,
+          "plot": "BETTY-RPS.svg"
+        }
+      },
+      "powerPortRepairs": {},
+      "powerPortConflicts": {}
+    },
+    "sourceHashes": {
+      "BETTY-RPS.kicad_pro": "d41a8c3ef2aec545167a46f1601cf7bc867f0f661d6d9224138d077c991d7eb4",
+      "BETTY-RPS.kicad_sch": "33a1cb9645271a27809c26abb09bda465c5ce6e74b9213032f4a19a97bb265e8",
+      "libraries/01-SCStudio_Power.kicad_sym": "6df0529b67e9193bc8d02a8d79014d3288c9d3594ac0102ffbe3bdb6ae798787",
+      "libraries/02-Studio.kicad_sym": "de92a894aa611da001c5123eb9b5c3f733642243c322a43e20ed67d46e4692b2",
+      "libraries/03-StudioPower.kicad_sym": "97f94e04ba6bd909b58e7570b263168e74a5b0e0e6f5589f37dc65919175ace7",
+      "libraries/04-Studio_Connector.kicad_sym": "088d894aaa34612d0bc17fcc7386133ce911241bf68d6db3101c2f06b0097b58",
+      "sym-lib-table": "8e2e0933fd0a894a72dbba4ed4aae416350af70fab5c3d79276222157a846365"
+    }
+  }
 }

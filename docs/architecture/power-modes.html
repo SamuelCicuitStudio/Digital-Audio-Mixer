@@ -31,15 +31,15 @@ a{color:#12655e}footer{font-size:14px;margin-top:18px}
 <main>
 <small>BETTY / Engineering study</small><h1>What powers this mixer?</h1>
 <p>Choose a setup for one unit. For a linked group, repeat the check for each box.</p>
-<div class="call"><b>Current C1 hardware</b><p>The proposed input and charging paths are disabled. W08 is signal-only. W13, U91 and the autonomous U85 patch still need qualification. The calculator assumes a future qualified connection. It excludes the proposed STATUS lamp and Thunderbolt hardware. Native audio on USB power requires a separate budget. Keep the prototype unpowered.</p></div>
+<div class="call"><b>C3 engineering targets</b><p>COMPUTER and HOST operate independently. The input and charging paths are on hold. W13 supplies the mixer, W15 is the proposed HOST feed and W08 carries signals. Verify U85 startup, U91 protection and FX3 consumption before relying on these estimates. Keep the prototype unpowered.</p></div>
 <p><strong>Full local audio at 20 V / 3 A</strong> includes the same phantom options as AC. Try 12 mic inputs, 8 mics and 4 AUX sends, or all 12 outputs. 15 V / 3 A requires explicit limited mode and up to four powered FLEX positions in total. All other contracts hold. Fixed PHONES is separate. See the <a href="USB-POWER.md">load study</a>. These estimates cannot enable hardware.</p>
 <div class="grid">
 <section><h2>Proposed setup</h2>
 <label>Group role<select id="role"><option value="solo">One BETTY</option><option value="master">Linked · network owner</option><option value="member">Linked · secondary</option></select></label>
 <label>Internal supply on this unit<select id="ac"><option value="no">Off or unavailable</option><option value="yes">AC present and rails healthy</option></select></label>
-<label>Front USB-C socket<select id="port"><option value="pc">Computer for local audio</option><option value="charger">PD charger · local mixer</option><option value="drive">USB drive · stereo files or update</option><option value="midi">MIDI controller</option><option value="device">USB audio peripheral</option><option value="charge">Phone · charge only</option><option value="phone">Phone · audio and charging</option><option value="none">Empty</option></select></label>
+<label>COMPUTER ? left USB-C<select id="port"><option value="pc">Computer ? DAW audio</option><option value="charger">PD charger ? local mixer</option><option value="none">Empty</option></select></label>
+<label>HOST ? right USB-C<select id="host"><option value="none">Empty</option><option value="drive">USB drive ? stereo files or update</option><option value="midi">MIDI controller</option><option value="device">USB audio peripheral</option><option value="charge">Phone ? charge only</option></select></label>
 <label id="pdrow">Power offered by source<select id="pd"><option value="0">Unknown or no usable PD contract</option><option value="15">5 V × 3 A · 15 W</option><option value="27">9 V × 3 A · 27 W</option><option value="45">15 V × 3 A · 45 W</option><option value="-45">20 V × 2.25 A · 45 W · hold</option><option value="60">20 V × 3 A · 60 W</option></select></label>
-<label id="swaprow" hidden>Phone hosts audio and accepts power swap<select id="swap"><option value="no">No or unknown</option><option value="yes">Yes</option></select></label>
 <label id="loadrow">Optional total mixer bus demand (W), including margin and P48<input id="load" type="number" min="1" max="300" step="0.01" placeholder="Auto · high estimate + 20%"></label>
 <label id="auxrow">Powered mono AUX positions (0–12)<input id="auxcount" type="number" min="0" max="12" step="1" value="0"></label>
 <label id="confirmrow">45 W operating choice<select id="limited"><option value="no">Keep muted</option><option value="yes">Confirm four-position limit</option></select></label>
@@ -59,7 +59,7 @@ a{color:#12655e}footer{font-size:14px;margin-top:18px}
 <p><a href="../../mechanical/board-fit.html#ac">Rear IEC inlet and rocker</a> · Use a separate C13 cord for each mixer. LINK cables carry audio and timing only. A USB-powered mixer operates alone.</p>
 <p>The rocker switches local AC. USB power is independent. Keep the prototype unpowered pending safety and thermal review.</p>
 <p><a href="../research/POWER.md#can-several-mixers-share-one-ac-feed">Review rack distribution and simultaneous startup</a>.</p></section>
-<p>Mix from an iPad or Android tablet through BETTY’s protected hotspot. The installed app and local browser share controls. Only a connected NETWORK or USB management administrator can select Wired only.</p>
+<p>Mix from an iPad or Android tablet through BETTY’s protected hotspot. The installed app and local browser share controls. Only an administrator connected through NETWORK can switch off Wi-Fi. Neither USB-C socket carries mixer control.</p>
 <figure><img src="../../control-ui/assets/previews/tablet-guide.png" alt="Tablet preview with mixer discovery and a musician’s monitor controls" style="display:block;width:100%;border-radius:12px"></figure>
 <section id="auxStudy">
 <small>Interactive proposal / silent simulation</small>
@@ -84,27 +84,26 @@ const el=id=>document.getElementById(id);
 function capacity(temp){
  return Number.isFinite(temp)&&temp>=25&&temp<=70 ? 65*(1-Math.max(0,temp-50)/40) : 0;
 }
-function evaluate({role,ac,port,pd,load,swap,temp=50,confirmed=false,powered=0}){
- const limit=capacity(temp);
- if(ac&&!(load>=1&&load<=300))return ["Enter a load between 1 and 300 W","","","",""];
- if(ac&&(!limit||load>limit))return ["AC budget unavailable","Hold startup and USB export","Confirm local temperature and available power.","The selected supply cannot support this example.",""];
- const linked=role!=="solo",member=role==="member",pc=port==="pc",charge=port==="charge";
- const quiet="Keep the audio outputs muted and the source switch off.";
- const local="Local USB audio when compatible. A computer can also use the proposed USB network for browser or app control.";
- const extra="The port cannot feed another device while it powers the mixer.";
- const deny="The unit cannot join the group until its own AC supply is healthy. Other units receive no power through LINK.";
- if(linked&&!ac)return ["AC required for this box","No group admission",quiet,deny,"A unit already running locally from USB stays local if a LINK cable is inserted."];
- if(["drive","midi","device"].includes(port)){
-  if(!ac)return ["Local AC required","Source disabled",quiet,"A drive or peripheral cannot power the mixer.",""];
-  if(member)return ["Secondary unit","No USB host preview","Use the serving mixer.","",""];
-  if(load+18>limit)return ["Host power unavailable","No USB export","Keep local mixing active.","This example reserves 18 W for a full 5 V offer.",""];
-  return ["Host candidate","AC → BETTY → peripheral",port==="drive"?"Record stereo Main or play a WAV. Install only when isolated and stopped.":port==="midi"?"Receive MIDI commands.":"Negotiate a compatible audio format.","Check class support, 5 V power reserve and protection first.",""];
+function evaluate({role,ac,port,host="none",pd,load,temp=50,confirmed=false,powered=0}){
+ const limit=capacity(temp),linked=role!=="solo",member=role==="member",pc=port==="pc";
+ const quiet="Keep outputs muted. HOST power stays off.";
+ const local="COMPUTER supports FX3 DAW audio after enumeration. Use Wi-Fi or NETWORK for mixer control.";
+ const extra="HOST requires AC. LINK stays disabled.";
+ if(linked&&!ac)return ["AC required for this box","No group admission",quiet,"Each linked unit needs local AC.","A USB-powered unit can run alone."];
+ if(!ac&&port==="none")return ["No power source","HOST disabled",quiet,"Connect local AC or a qualified supply to COMPUTER.",""];
+ if(!(load>=1&&load<=300))return ["Enter a load between 1 and 300 W","",quiet,"",""];
+ if(!Number.isInteger(powered)||powered<0||powered>12)return ["Invalid FLEX patch","",quiet,"",""];
+ if(ac){
+  if(!limit||load>limit)return ["AC budget unavailable","Hold startup and USB export",quiet,"Check temperature and available power.",""];
+  const audio=pc?(member?"COMPUTER audio suppressed on this secondary.":local):"Mixer active without COMPUTER audio.";
+  if(host==="none")return ["Internal supply","AC ? BETTY",audio,"HOST power stays off.",""];
+  const charge=host==="charge"||member;
+  if(load+18>limit)return [charge?"Charging disabled":"Host power unavailable","AC ? BETTY",audio,"Insufficient reserve for HOST. Leave the mixer running.",""];
+  const use=charge?(member?"Power only on this secondary.":"Charge only. No HOST data."):
+   host==="drive"?"Record stereo Main or play a WAV. Install updates only while isolated and stopped.":
+   host==="midi"?"Receive mapped MIDI commands.":"Negotiate compatible peripheral audio. COMPUTER retains playback priority.";
+  return [charge?"5 V charging candidate":"Host candidate","AC ? BETTY ? HOST",audio,use+" Verify attachment, class and protection before enabling 5 V at up to 3 A.",""];
  }
- if(port==="charger"&&ac)return ["Internal supply","AC → BETTY","Mixer active without USB audio.","Keep source output off.",""];
- if(!ac&&!pc&&port!=="charger")return ["No power source","USB output disabled",quiet,"A phone cannot supply BETTY and receive charging power through that same port.",""];
- if(ac&&port==="none")return ["Internal supply","AC → internal supply → BETTY",linked?"Ready for the group power check.":"Standalone operation without a computer.","VBUS output stays off.",""];
- if(pc&&ac)return ["Internal supply takes priority","AC → internal supply → BETTY",member?"USB audio suppressed on this secondary.":local,"The computer remains data host. Sense its VBUS without drawing operating power or driving it back.",""];
- if(!(load>=1&&load<=300))return ["Enter a load between 1 and 300 W","","","",""];
  if(pc||port==="charger"){
   const usable=Math.abs(pd)*.90,limited=pd===45;
   const ok=usable>=load&&(pd===60||(limited&&confirmed&&Number.isInteger(powered)&&powered>=0&&powered<=4));
@@ -112,21 +111,15 @@ function evaluate({role,ac,port,pd,load,swap,temp=50,confirmed=false,powered=0})
     "More than four powered positions. Keep the patch and use AC or full PD.":limited&&!confirmed?
     "Confirm limited mode first. No requests will be shed.":usable<load?"Insufficient power including margin.":"Only 15 V or 20 V at 3 A can qualify.";
   return [ok?(limited?"Limited local candidate":"USB power candidate"):"Use the internal supply",ok?"Source → USB-C → BETTY":"No qualified startup",ok?(pc?local:"One mixer. Tablet control over Wi-Fi and wired network audio. LINK disabled."):quiet,
-  ok?extra:why,
+  ok?extra:why+" HOST stays off.",
   pd?Math.abs(pd)+" W offered × 90% = "+usable.toFixed(1)+" W available at the DC bus. Example margin "+(usable-load).toFixed(1)+" W.":"An unknown contract cannot authorize the main rails."];
  }
- if(member&&!charge)return ["Audio unavailable on secondary","Source disabled","Use the network owner for USB audio.","Select charge only for a power-only connection.",""];
- const ok=load+18<=limit&&(charge||swap);
- return [ok?"5 V charging candidate":"Charging disabled",ok?"Internal supply → 5 V → phone":"No 5 V export",
- charge?"No USB audio or data session.":"Phone audio requires compatible data roles. Use the tablet app over Wi-Fi for control.",
- !charge&&!swap?"The phone must remain the data host and agree to receive power. Keep any working audio session if the swap fails.":
- ok?"After attachment and protection checks, target up to 3 A. Actual draw depends on the phone.":"The example supply has insufficient spare output.",
- "15 W at 90% efficiency requires 16.67 W. The supervisor reserves 18 W."];
+ return ["Unknown source","",quiet,"",""];
 }
 function refresh(){
  const role=el("role").value,port=el("port").value,ac=el("ac").value==="yes";
- const sink=role==="solo"&&!ac&&["pc","charger"].includes(port),phone=ac&&port==="phone"&&role!=="member";
- el("pdrow").hidden=!sink;el("swaprow").hidden=!phone;
+ const sink=role==="solo"&&!ac&&["pc","charger"].includes(port);
+ el("pdrow").hidden=!sink;
  el("loadrow").hidden=!(sink||ac);
  el("temprow").hidden=!ac;
  el("microw").hidden=!(sink||ac);
@@ -144,7 +137,7 @@ function refresh(){
  const bus=2.16+analog*(1/.85-1.08/15)+rail*(1/.91-1.08/15)+digital;
  const load=valid?(el("load").value===""?bus*1.2:base):NaN;
  el("micbudget").textContent=!(sink||ac)?"":!valid?"Enter whole numbers totalling at most twelve powered positions.":n+" mic inputs leave up to "+(12-n)+" AUX outputs. "+a+" powered AUX selected. P48 converter load "+rail.toFixed(2)+" W. High bus estimate plus 20% = "+(bus*1.2).toFixed(2)+" W. At the USB port this needs "+(bus*1.2/.90).toFixed(2)+" W. Check peak rail currents separately.";
- const result=evaluate({role,port,ac,pd,load,temp,swap:el("swap").value==="yes",powered:n+a,confirmed:el("limited").value==="yes"});
+ const result=evaluate({role,port,ac,pd,load,temp,host:el("host").value,powered:n+a,confirmed:el("limited").value==="yes"});
  if(!valid&&(sink||ac))result[0]="Invalid FLEX patch";
  if(ac&&load>=1&&load<=300){
   const reserve=["5 V charging candidate","Host candidate"].includes(result[0])?18:0;

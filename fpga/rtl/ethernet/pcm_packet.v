@@ -2,7 +2,7 @@
 `timescale 1ns/1ps
 // Fixed-profile UDP packet. One frame per packet. The Linux-facing control
 // port supplies the neighbour and local addresses at a muted profile reset.
-module pcm_packet #(parameter N=12, STREAM=0) (
+module pcm_packet #(parameter N=12, STREAM=0, parameter [7:0] DIRECTION=8'd1) (
     input wire clk,rst,capture,
     input wire [47:0] device_mac,peer_mac,
     input wire [31:0] device_ip,peer_ip,generation,
@@ -22,7 +22,7 @@ module pcm_packet #(parameter N=12, STREAM=0) (
     localparam [15:0] PORT=40112;
     localparam BITS=8*(24+4*N);
     localparam SCAN=STREAM ? 192 : BITS;
-    wire [191:0] prefix={32'h42500101,generation,sample[31:0],sample,rate,CHANNELS,16'd1};
+    wire [191:0] prefix={24'h425001,DIRECTION,generation,sample[31:0],sample,rate,CHANNELS,16'd1};
     wire [SCAN-1:0] encoding;
     reg [SCAN-1:0] scan;
     reg [15:0] identifier;

@@ -4,7 +4,7 @@
 
 ## C1 external memory on MAIN
 
-U6 is the [Infineon S27KS0642GABHI020](https://www.infineon.com/part/S27KS0642GABHI020), a 64 Mbit, 8 MiB volatile HyperRAM. The [Fabric sheet](../../hardware/studio/MAIN/Fabric_Detail.kicad_sch) connects it directly to U1 in bank 34. The physical pin map allocates 102 of 285 user positions including six configuration pads, leaving 183 held including E22. The [board contract](../contracts/physical-pins.csv) is separate from the earlier 187-port FPGA implementation study. No released bitstream uses U6. The dry mixer stays in on-chip memory.
+U6 is the [Infineon S27KS0642GABHI020](https://www.infineon.com/part/S27KS0642GABHI020), a 64 Mbit, 8 MiB volatile HyperRAM. The [Fabric sheet](../../hardware/studio/CORE/Fabric.kicad_sch) connects it directly to U1 in bank 34. The physical pin map allocates 102 of 285 user positions including six configuration pads, leaving 183 held including E22. The [board contract](../contracts/physical-pins.csv) is separate from the earlier 187-port FPGA implementation study. No released bitstream uses U6. The dry mixer stays in on-chip memory.
 
 | Function | FPGA balls in bit order | U6 balls in bit order | Proposed direction at U1 |
 | --- | --- | --- | --- |

@@ -22,7 +22,7 @@ def coordinates():
     assert math.isclose(sum(float(b["blank_mm2"]) for b in boards.values()), 31772)
     ports = rows("connectors")
     mounts = rows("mounts")
-    assert len(ports) == 51 and len(mounts) == 55
+    assert len(ports) == 53 and len(mounts) == 55
     for key in ("ARRAY1","ARRAY2"):
         m,c=sorted((p for p in ports if p["key"]==key),key=lambda p:float(p["Y"]))
         assert (m["board"],c["board"])==("MAIN","CORE")
@@ -32,6 +32,8 @@ def coordinates():
         assert len([r for r in mounts if r["owner"]==board and r["key"].startswith("M") and r["diameter_mm"]=="2.7"])==4
     assert {(p["board"], p["part"]) for p in ports if p["key"]=="W13"} == {
         ("MAIN","436500215"),("USB","BTY-W13-20AWG")}
+    assert {(p["board"], p["part"]) for p in ports if p["key"]=="W15"} == {
+        ("MAIN","436500315"),("USB","BTY-W15-20AWG")}
     assert (float(boards["USB"]["u_mm"]),float(boards["USB"]["v_mm"]))==(38,26)
     assert {(p["board"],p["part"],float(p["X"]),float(p["D"])) for p in ports if p["key"]=="W08"} == {
         ("USB","FH41-30S-0.5SH(05)",213.25,31.05),("MAIN","FH41-30S-0.5SH(05)",213.25,59.6)}
@@ -39,7 +41,10 @@ def coordinates():
     assert [float(p2[k]) for k in ("X","D","diameter_mm")]==[225.3,52,3.3]
     guides={r["id"]:r for r in rows("cables")}
     assert guides["W08"]["section_mm"]=="16.7 x 0.5"
-    assert float(guides["W13"]["sampled_mm"])==91.9
+    for key in ("W13","W15"):
+        assert (guides[key]["from"],guides[key]["to"])==("USB","MAIN")
+    assert float(guides["W13"]["sampled_mm"])==91.6
+    assert float(guides["W15"]["sampled_mm"])==69.6
     gaps = {(g["object_a"], g["object_b"]): float(g["nominal_mm"]) for g in rows("gaps")}
     assert gaps["LOOM/W08","MAIN/P2"]>=1.2
     for feature in ("NET/NETWORK","USB/USB","MAIN/MAIN"):
@@ -122,7 +127,7 @@ def run():
         page.set_default_timeout(30000)
         page.goto((here / "board-fit.html").as_uri())
         page.wait_for_function("typeof hit !== 'undefined' && hit.some(Boolean)")
-        assert page.evaluate("['STATUS','PCIe / AC','USB / PD'].every(s=>art[0].includes('>'+s+'</text>')) && !art[0].includes('>LEVEL</text>')")
+        assert page.evaluate("['STATUS','COMPUTER','HOST'].every(s=>art[0].includes('>'+s+'</text>')) && !art[0].includes('>LEVEL</text>')")
         assert page.evaluate("parts.length===model.meshes.length && keys.length===7 && keys.includes('CORE')")
         limits = {r["id"]:[float(r[k]) for k in ("X0","X1","D0","D1","Y0","Y1")] for r in rows("sizes")}
         assert page.evaluate("Object.fromEntries(keys.map(k=>[k,boards[k].bounds]))") == limits
@@ -133,7 +138,7 @@ def run():
         page.wait_for_function("mode==='access'&&!queued")
         assert all(t in page.inner_text("#detail") for t in ("3.5 mm", "2.18 mm", "1.5 mm"))
         assert page.evaluate("model.usbReserveGap") == 1.32
-        assert page.evaluate("ports.find(p=>p.key==='THUNDERBOLT').X") == 202
+        assert page.evaluate("ports.find(p=>p.key==='COMPUTER').X") == 202
         assert page.evaluate("ports.find(p=>p.key==='USB-C').X") == 223.5
         assert page.evaluate("model.packages.U1.board==='CORE' && model.packages.U2.board==='CORE'")
         assert page.evaluate("ports.find(p=>p.key==='USB-C').Y") == 33.18
@@ -141,13 +146,13 @@ def run():
         page.wait_for_function("!queued && parts.some(p=>p.lens&&hit.includes(p.i))")
         assert page.evaluate("parts.filter(p=>p.lens).length") == 1
         preview = page.locator("#lampPreview")
-        assert preview.locator("option").count() == 9
+        assert preview.locator("option").count() == 8
         def lens_rgb():
             return page.evaluate("""()=>{
               const i=hit.indexOf(parts.find(p=>p.lens).i);
               return Array.from(gfx.getImageData(i%can.width,Math.floor(i/can.width),1,1).data).slice(0,3)
             }""")
-        for colour, channel in [("6",0),("2",1),("1",2)]:
+        for colour, channel in [("5",0),("1",1),("0",2)]:
             preview.select_option(colour)
             page.wait_for_function("!queued")
             rgb=lens_rgb()

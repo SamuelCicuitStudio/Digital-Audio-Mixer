@@ -2,9 +2,9 @@
 
 [Print the two stickers on A4](Betty-labels-A4.pdf) · [Front artwork](front.svg) · [Rear artwork](rear.svg) · [3D viewer](../board-fit.html#front) · [Fit checks](../../docs/validation/TEST-PLAN.md#v11-mixer-fit)
 
-![Two computer connections and the headphone controls](port-marking.svg)
+![Computer and accessory connections and the headphone controls](port-marking.svg)
 
-Both sockets are horizontal and 21.5 mm apart. PCIe / AC marks the left native audio target and USB / PD identifies the independent STM32 port. Check [installed plug access](../board-fit.html#access) before tooling. The markings describe the proposed functions and imply no certification.
+Both sockets are horizontal and 21.5 mm apart. COMPUTER marks the left audio and PD input and HOST identifies the independent STM32 port. Check [installed plug access](../board-fit.html#access) before tooling. The markings describe the proposed functions and imply no certification.
 
 **Samuel Circuit Studio** is the maker credit. The front and rear identify **BETTY** as a modular digital audio system. The twelve FLEX ports sit alongside fixed MAIN L and MAIN R outputs. **BTY-12** is the proposed model reference. Every unit of this model can share that reference. Each built unit needs its own serial number.
 

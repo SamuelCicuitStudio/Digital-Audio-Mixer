@@ -12,7 +12,7 @@
     <div><strong>[[Bande-son du PC|Computer backing track]]</strong><b>→ &nbsp; USB 03 &nbsp; →</b>[[Retour sur FLEX 09|Monitor on FLEX 09]]</div></div>
   </div>
   <div class="three mixerkey">
-    <div class="note"><b>1</b><div><h3>[[Brancher|Connect]]</h3><p>[[Le PC utiliserait la prise USB / PD de droite pour l’audio et le pilotage. Le même câble pourrait alimenter BETTY si le PC le permet.|Use the right USB / PD port for computer audio and control. A compatible computer could also power BETTY through that cable.]]</p></div></div>
+    <div class="note"><b>1</b><div><h3>[[Brancher|Connect]]</h3><p>[[Branchez le PC sur COMPUTER à gauche pour l’audio et éventuellement l’alimentation. Pilotez BETTY par Wi-Fi ou NETWORK.|Use COMPUTER on the left for audio and optional power. Control BETTY over Wi-Fi or NETWORK.]]</p></div></div>
     <div class="note"><b>2</b><div><h3>[[Enregistrer|Record]]</h3><p>[[Dans le logiciel audio, sélectionnez BETTY puis affectez l’entrée USB 01 à la piste de chant.|In the recording app, select BETTY as the audio device and arm the vocal track from USB 01.]]</p></div></div>
     <div class="note"><b>3</b><div><h3>[[Écouter|Listen]]</h3><p>[[Affectez le retour USB 03 à l’AUX du chant. Ajoutez-le aussi à Main pour l’entendre au casque.|Send USB 03 to the singer’s AUX. Add it to Main if you also want to hear it in the headphones.]]</p></div></div>
   </div>
@@ -21,14 +21,14 @@
 
 <section data-nav="[[USB et recharge|USB & charging]]" data-icon="tools" data-title="[[Quelle prise USB-C choisir ?|Which USB-C port should I use?]]">
   <div class="title"><div class="eyebrow">[[ALIMENTATION  /  OPTIONS À VALIDER|POWER  /  PLANNED OPTIONS]]</div><h1>[[Quelle prise USB-C choisir ?|Which USB-C port should I use?]]</h1>
-  <p>[[À droite, USB / PD pour les trois usages ci-dessous. À gauche, PCIe / AC pour le futur audio Thunderbolt sur secteur. Une seule liaison audio locale à la fois.|Use the right USB / PD port for these three setups. The left PCIe / AC port is reserved for Thunderbolt audio on AC. Choose one local audio link at a time.]]</p></div>
+  <p>[[À gauche, COMPUTER reçoit le PC ou le chargeur. À droite, HOST accueille les accessoires sur secteur.|Use COMPUTER on the left for a PC or charger. Use HOST on the right for accessories with AC power.]]</p></div>
   <div class="modes">
     <div><figure><div class="miniPC"><img src="@ui/daw-returns.png" alt="DAW"></div><span>USB-C<br>→</span><img src="stage.png" alt="BETTY"></figure>
     <div><h2>[[Le PC fournit le son et le courant|PC supplies audio and power]]</h2><p>[[20 V / 3 A pour toutes les fonctions locales. À 15 V / 3 A, confirmez le mode limité. Quatre prises FLEX au total pour le 48 V et les retours casque.|20 V / 3 A for full local audio. At 15 V / 3 A, confirm limited mode. Share four FLEX sockets between phantom and headphone mixes.]]</p></div></div>
     <div><figure><div class="miniPC"><img src="@ui/phone-eq.png" alt="EQ"></div><span>USB-C<br>↔</span><img src="stage.png" alt="BETTY"><em>+ AC</em></figure>
-    <div><h2>[[Sur secteur, le PC gère l’audio|AC powers BETTY, USB carries audio]]</h2><p>[[Le secteur alimente BETTY. La prise USB / PD reste disponible pour la lecture, l’enregistrement et le pilotage depuis le PC.|With BETTY on AC, USB / PD stays available for playback, recording and control from the computer.]]</p></div></div>
+    <div><h2>[[Sur secteur, le PC gère l’audio|AC powers BETTY, USB carries audio]]</h2><p>[[Sur secteur, le PC assure la lecture et l’enregistrement via COMPUTER. Pilotez BETTY par Wi-Fi ou NETWORK.|With AC connected, use COMPUTER for playback and recording. Use Wi-Fi or NETWORK for control.]]</p></div></div>
     <div><figure><div class="phone"><div>87%</div></div><span>USB-C<br>←</span><img src="stage.png" alt="BETTY"><em>+ AC</em></figure>
-    <div><h2>[[Recharger un téléphone sans PC|Charge a phone without a computer]]</h2><p>[[Sur secteur, la prise de droite viserait 5 V et jusqu’à 3 A. Le mode recharge seule coupe les données USB. La recharge pendant une session Thunderbolt reste désactivée.|On AC, the right port targets up to 5 V at 3 A. Charge-only mode turns off USB data. Charging during a Thunderbolt session remains disabled.]]</p></div></div>
+    <div><h2>[[Recharger un téléphone sans PC|Charge a phone without a computer]]</h2><p>[[Sur secteur, HOST vise 5 V et jusqu’à 3 A selon la puissance disponible. La recharge seule coupe les données sur HOST.|On AC, HOST targets 5 V at up to 3 A within the power budget. Charge-only mode disables HOST data.]]</p></div></div>
   </div>
   <div class="prompt">@plug<p><strong>[[Limite actuelle|Current limit]]</strong> &nbsp; [[Le prototype ne peut ni démarrer sur USB ni recharger un téléphone. En groupe, chaque appareil doit recevoir le secteur.|The current hardware cannot start on USB power or charge a phone. Every mixer in a linked rack needs AC.]]</p></div>
 </section>

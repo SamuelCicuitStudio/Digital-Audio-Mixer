@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 /// Shared by the installed clients. Discovery does not confer access.
-enum ControlPath { wifiAP, wifiSTA, ethernet, usbManagement }
+enum ControlPath { wifiAP, wifiSTA, ethernet }
 
 enum Access { musician, engineer, administrator }
 
@@ -96,6 +96,5 @@ class ControlSession {
   bool canDisableWifi(int attempt, int revision) =>
       canEditMix(attempt, revision) &&
       _access == Access.administrator &&
-      (_selection?.path == ControlPath.ethernet ||
-          _selection?.path == ControlPath.usbManagement);
+      _selection?.path == ControlPath.ethernet;
 }

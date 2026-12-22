@@ -4,125 +4,41 @@
 #include <stdio.h>
 #include <string.h>
 
-static void transport_test(void) {
-    struct betty_transport c = {0};
-    struct betty_transport_sample s = {
-        .attachment=4, .now_ms=42, .observed_ms=41, .fpga=1,
-        .tunnel=true, .sai_stopped=true, .operator_request=true, .crc_valid=true
-    };
-    assert(!betty_transport_step(&c,&s,12)); /* no qualified budget */
-    /* Synthetic budgets only. No product limits are released here. */
-    s.power_ok=true;
-    s.ac=s.computer_full=s.cable_data_ok=true;
-    s.required_mw=60001; s.available_mw=60000;
-    assert(!betty_transport_step(&c,&s,12));
-    s.required_mw=60000;
-    assert(betty_transport_step(&c,&s,12)==0xb701000cu);
-    s.fpga=0x000c0007;
-    assert(betty_transport_step(&c,&s,0)==0xb701000cu && c.phase==BETTY_PREFILL);
-    s.fpga|=8;
-    assert(betty_transport_step(&c,&s,0)==0xb701000cu);
-    s.fpga|=16;
-    assert(betty_transport_step(&c,&s,0)==0xb703000cu && c.phase==BETTY_COMMIT);
-    s.fpga=0x000c006f;
-    assert(betty_transport_step(&c,&s,0)==0xb703000cu && c.phase==BETTY_PCIE);
-    for (unsigned i=0; i<23; ++i) {
-        struct betty_transport test=c;
-        struct betty_transport_sample x=s;
-        switch (i) {
-        case 0: x.attachment++; break;
-        case 1: x.power_ok=false; break;
-        case 2: x.sai_stopped=false; break;
-        case 3: x.tunnel=false; break;
-        case 4: x.fpga^=1; break;
-        case 5: x.fpga^=8; break;
-        case 6: x.fpga^=64; break;
-        case 7: x.fpga^=0x10000; break;
-        case 8: x.fpga|=128; break;
-        case 9: x.operator_request=false; break;
-        case 10: x.crc_valid=false; break;
-        case 11: x.now_ms+=3; break;
-        case 12: x.now_ms+=8; x.observed_ms=x.now_ms; break;
-        case 13: x.ac=false; break;
-        case 14: x.cable_data_ok=false; break;
-        case 15: x.attachment=0; break;
-        case 16: x.exporting=true; break;
-        case 17: x.fpga^=4; break;
-        case 18: x.required_mw=0; break;
-        case 19: x.available_mw--; break;
-        case 20: x.computer_full=false; break;
-        case 21: x.fpga^=2; break;
-        case 22: x.fpga^=32; break;
-        }
-        assert(!betty_transport_step(&test,&x,0) && test.phase==BETTY_IDLE);
-        assert(!betty_transport_step(&test,&s,0));
-    }
-    assert(!betty_transport_step(&c,NULL,0));
-    s.fpga=1;
-    assert(!betty_transport_step(&c,&s,12));
-    s.now_ms=s.observed_ms=0xfffffffeu;
-    assert(betty_transport_step(&c,&s,13)==0xb701000du);
-    s.now_ms=s.observed_ms=1; s.fpga=0x000d0007;
-    assert(betty_transport_step(&c,&s,0)==0xb701000du);
-    assert(!betty_transport_step(&c,NULL,0));
-    s.fpga=1; s.ac=false;
-    for (unsigned mw=60000; mw<=100000; mw+=5000) {
-        s.available_mw=mw;
-        assert(!betty_transport_step(&c,&s,14) && c.phase==BETTY_IDLE);
-    }
-    s.ac=true;
-    assert(betty_transport_step(&c,&s,14)==0xb701000eu);
-    s.ac=false; s.fpga=0x000e0007;
-    assert(!betty_transport_step(&c,&s,0) && c.phase==BETTY_IDLE);
-    s.ac=true; s.fpga=1;
-    assert(!betty_transport_step(&c,&s,14)); /* no stale session after AC return */
-    assert(betty_transport_step(&c,&s,15)==0xb701000fu);
-    puts("PASS native supervisor, AC only, 9 USB-only denials, 23 revocations and timer wrap");
-}
-
 static void status_test(void) {
-    struct betty_transport c = {0};
     struct betty_indications s = {0};
-    assert(betty_front_status(&c,&s)==BTY_UNKNOWN);
+    assert(betty_front_status(&s)==BTY_UNKNOWN);
     s.fresh=s.ready=true;
-    assert(betty_front_status(&c,&s)==BTY_LOCAL);
+    assert(betty_front_status(&s)==BTY_LOCAL);
     s.network=true;
-    assert(betty_front_status(&c,&s)==BTY_NETWORK);
+    assert(betty_front_status(&s)==BTY_NETWORK);
     s.usb=true;
-    assert(betty_front_status(&c,&s)==BTY_USB);
+    assert(betty_front_status(&s)==BTY_USB);
     s.usb=false;
-    for (int phase=BETTY_OFFER; phase<=BETTY_COMMIT; ++phase) {
-        c.phase=(enum betty_transport_phase)phase;
-        assert(betty_front_status(&c,&s)==BTY_WAITING);
-    }
-    c.phase=BETTY_PCIE;
-    assert(betty_front_status(&c,&s)==BTY_NATIVE);
-    s.usb=true;
-    assert(betty_front_status(&c,&s)==BTY_FAULT);
     s.usb=false; s.identifying=true;
-    assert(betty_front_status(&c,&s)==BTY_IDENTIFY);
-    c.phase=BETTY_IDLE; s.restricted=true;
-    assert(betty_front_status(&c,&s)==BTY_WAITING);
+    assert(betty_front_status(&s)==BTY_IDENTIFY);
+    s.restricted=true;
+    assert(betty_front_status(&s)==BTY_WAITING);
     s.updating=true;
-    assert(betty_front_status(&c,&s)==BTY_UPDATING);
+    assert(betty_front_status(&s)==BTY_UPDATING);
     s.fault=true;
-    assert(betty_front_status(&c,&s)==BTY_FAULT);
+    assert(betty_front_status(&s)==BTY_FAULT);
 
     uint8_t p[4];
     struct betty_lamp_reader r={0};
-    assert(!betty_lamp_packet(p,0,BTY_NATIVE));
+    assert(!betty_lamp_packet(p,0,BTY_USB));
+    assert(!betty_lamp_packet(p,1,(enum betty_lamp)6));
     assert(!betty_lamp_packet(p,1,(enum betty_lamp)255));
-    assert(betty_lamp_packet(p,255,BTY_NATIVE));
+    assert(betty_lamp_packet(p,255,BTY_USB));
     assert(betty_lamp_poll(&r,p,255)==BTY_UNKNOWN);
-    assert(betty_lamp_packet(p,1,BTY_NATIVE));
-    assert(betty_lamp_poll(&r,p,1)==BTY_NATIVE);
-    assert(betty_lamp_poll(&r,p,1)==BTY_NATIVE);
+    assert(betty_lamp_packet(p,1,BTY_USB));
+    assert(betty_lamp_poll(&r,p,1)==BTY_USB);
+    assert(betty_lamp_poll(&r,p,1)==BTY_USB);
     assert(betty_lamp_poll(&r,p,1)==BTY_UNKNOWN);
     assert(betty_lamp_packet(p,2,BTY_LOCAL));
     assert(betty_lamp_poll(&r,p,2)==BTY_LOCAL);
     for (unsigned bit=0;bit<32;++bit) {
         struct betty_lamp_reader t=r;
-        assert(betty_lamp_packet(p,3,BTY_NATIVE));
+        assert(betty_lamp_packet(p,3,BTY_USB));
         p[bit/8]^=1u<<(bit%8);
         assert(betty_lamp_poll(&t,p,3)==BTY_UNKNOWN);
     }
@@ -131,8 +47,55 @@ static void status_test(void) {
     puts("PASS STATUS priority, stale indication, torn register read, 32 bit flips and sequence wrap");
 }
 
+struct probe_test { unsigned step, fail, corrupt, wrong_address, changed; };
+
+static bool probe_frame(void *context, uint8_t tx[8], uint8_t rx[8]) {
+    static const uint16_t address[]={0xf00,0xc00,0xf03,0x1a,0xf03,0xc00,0xf00};
+    static const uint32_t reply[]={0,0x80,0xb7d00003,0,0x00000145,0,0xb7d00003};
+    struct probe_test *t=context;
+    unsigned i=t->step++;
+    uint8_t expected[8];
+    assert(i<7);
+    betty_live_frame(expected,false,address[i],0);
+    assert(memcmp(tx,expected,8)==0 && tx[0]==0x51);
+    if(t->fail==i+1) return false;
+    memset(rx,0xff,8);
+    if(!i) return true;
+    uint16_t tag=address[i-1] ^ (t->wrong_address==i);
+    betty_live_frame(rx,false,tag,reply[i] ^ (t->changed==i));
+    rx[0]=0xc1;
+    unsigned check=0;
+    for(unsigned n=0;n<7;n++){
+        check^=rx[n];
+        for(unsigned bit=0;bit<8;bit++)
+            check=((check<<1)^((check&128u)?7u:0u))&255u;
+    }
+    rx[7]=(uint8_t)(check ^ (t->corrupt==i));
+    return true;
+}
+
+static void snapshot_test(void) {
+    struct betty_live_snapshot s;
+    struct probe_test t={0};
+    assert(betty_live_read_snapshot(&s,probe_frame,&t) && t.step==7);
+    assert(s.run==0x80 && s.usb==0x00000145 &&
+           s.power_lease==0xb7d00003 && !s.limited_lease);
+    for(unsigned i=1;i<=23;i++){
+        t=(struct probe_test){0};
+        if(i<=7)t.fail=i;
+        else if(i<=13)t.corrupt=i-7;
+        else if(i<=19)t.wrong_address=i-13;
+        else t.changed=(unsigned[]){2,3,5,6}[i-20];
+        s=(struct betty_live_snapshot){1,2,3,4};
+        assert(!betty_live_read_snapshot(&s,probe_frame,&t));
+        assert(!s.run && !s.usb && !s.power_lease && !s.limited_lease);
+    }
+    puts("PASS read-only SPI snapshot, 7 transfers and 23 failure cases");
+}
+
 int main(void) {
-    transport_test();
+    snapshot_test();
+    assert(betty_front_status(NULL)==BTY_UNKNOWN);
     status_test();
     uint8_t request[8], reply[] = {0xc1, 12, 0, 0xb7, 0xd0, 0, 0x25, 0xd5};
     const uint8_t expected[] = {0xa2, 12, 0, 0xb7, 0xd0, 0, 0x25, 0x57};

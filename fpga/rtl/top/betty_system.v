@@ -3,6 +3,11 @@
 // Internal integration profile. All control, tick, management and byte
 // interfaces are synchronous to clk. Only the two TDM ports use other clocks.
 module betty_system(
+`ifdef BETTY_FX3
+    input wire fx_clk,fx_online,fx_read,fx_strobe,host_stream,
+    inout wire [15:0] fx_dq,
+    output wire fx_ready,
+`endif
     input wire clk,rst,tick,mute,heartbeat,attached,
     input wire wr,
     input wire [15:0] addr,
@@ -25,12 +30,6 @@ module betty_system(
     output wire [7:0] mgmt_head,
     output wire audio_ready,usb_enabled,
     input wire network_up,host_session
-`ifdef BETTY_PCIE
-    ,input wire [287:0] native_play,
-    input wire native_valid,native_active,
-    output wire native_allowed,
-    output wire [287:0] native_capture
-`endif
 `ifdef BETTY_LIVE
     ,input wire hard_reset
 `endif
@@ -57,22 +56,23 @@ module betty_system(
 `endif
     wire join_group=join_asked && rack_permit;
     wire running=local_permit && (!join_asked || rack_permit);
-    // A PCIe grant requires the supervisor to stop SAI first. A simultaneous
-    // SAI start cancels PCIe and must be released before SAI can be restarted.
-`ifdef BETTY_PCIE
-    reg block_sai;
-    always @(posedge clk)
-        if(rst || !attached) block_sai<=0;
-        else if(native_active) block_sai<=1;
-    wire sai_request=attached && !native_active && !block_sai;
+`ifdef BETTY_FX3
+    wire usb_attached=running && power_status[5] && attached;
 `else
-    wire sai_request=attached;
+    wire usb_attached=running && (usb_audio || storage) && attached;
 `endif
-    wire usb_attached=running && (usb_audio || storage) && sai_request;
     wire [21:0] link_tx;
     wire tx_pending,mix_ready;
     assign link_out=rack_permit ? link_tx : 0;
+`ifdef BETTY_LIVE
+    wire net_reset=rst || !network_up;
+    wire receive_enable=network_up;
+    assign tx_valid=network_up && tx_pending;
+`else
+    wire net_reset=rst;
+    wire receive_enable=running;
     assign tx_valid=running && tx_pending;
+`endif
     assign audio_ready=running && mix_ready;
     flex_guard flex(clk,rst,tick,wr && addr==0,wr && addr==12,data,
         inputs,rate,join_asked,started,changed,level,transaction,profile);
@@ -109,6 +109,10 @@ module betty_system(
     // An invalid FLEX state freezes the physical direction until reset.
     // Stop admitting local samples and enqueuing nonzero DAC words now.
     wire flex_fault=transaction[26:24]==3'd7;
+`ifdef BETTY_FX3
+    wire host_grant=running && host_stream && (storage || power_status[6]) &&
+                    !mute && !flex_fault && (!join_group || owner);
+`endif
     wire [11:0] input_hold;
     wire [31:0] guard_status;
     input_guard guard(clk,rst,tick,started,inputs,changed,flex_fault,
@@ -199,16 +203,35 @@ module betty_system(
             end
         end
     end
+`ifdef BETTY_FX3
+    // HOST records MAIN L/R. Never substitute its stereo frame for DAW inputs.
+    wire [287:0] recording=host_grant ? {240'd0,dac_word[335:288]} : 288'd0;
+    wire [287:0] sai_return={240'd0,usb[47:0]};
+`else
     wire [287:0] recording=!capture_ready ? 288'd0 :
         storage ? {240'd0,dac_word[335:288]} : raw;
     wire [287:0] sai_return=storage ? {240'd0,usb[47:0]} : usb[287:0];
-`ifdef BETTY_PCIE
-    assign native_allowed=running && !mute && !flex_fault && !attached && !usb_enabled &&
-                          power_status[5] && !power_status[3] && (!join_group || owner);
-    assign native_capture=raw;
-    wire [287:0] returns=native_active ? native_play : sai_return;
-    wire local_return_valid=native_active ? native_valid : usb_valid;
-    wire local_return_on=native_active ? native_allowed : usb_enabled;
+`endif
+    // Independent USB audio paths.
+`ifdef BETTY_FX3
+    wire fx_valid,fx_enabled,fx_lost,sai_enabled;
+    wire [5:0] fx_level;
+    wire [287:0] fx_return;
+    wire fx_grant=usb_attached && !mute &&
+                  !flex_fault && (!join_group || owner);
+    wire [287:0] fx_capture=capture_ready && fx_grant ? raw : 288'd0;
+    wire [47:0] fx_main=fx_grant ? dac_word[335:288] : 48'd0;
+    fx3_pcm computer(.clk(clk),.reset(rst),.tick(tick),.grant(fx_grant),
+        .capture(fx_capture),.main_pair(fx_main),.playback(fx_return),.valid(fx_valid),
+        .pclk(fx_clk),.online(fx_online),.read_bus(fx_read),
+        .strobe(fx_strobe),.ready(fx_ready),.dq(fx_dq),
+        .enabled(fx_enabled),.level(fx_level),.lost(fx_lost));
+    assign usb_enabled=fx_enabled;
+    // DAW owns the local return while selected, including USB underruns.
+    wire host_return=host_grant && sai_enabled && !attached;
+    wire [287:0] returns=host_return ? sai_return : fx_return;
+    wire local_return_valid=host_return ? usb_valid : fx_valid;
+    wire local_return_on=(fx_enabled || host_return);
 `else
     wire [287:0] returns=sai_return;
     wire local_return_valid=usb_valid;
@@ -223,8 +246,13 @@ module betty_system(
 `ifdef BETTY_LIVE
         .hard_reset(hard_reset),
 `endif
-        .attached(usb_attached),.linked(join_group),.master(owner),.sd_in(usb_in),.sd_out(usb_out),
-        .tick(tick),.tx_we(tick),.tx({96'd0,recording}),.rx(usb),.valid(usb_valid),.enabled(usb_enabled),
+`ifdef BETTY_FX3
+        .attached(host_grant),.enabled(sai_enabled),
+`else
+        .attached(usb_attached),.enabled(usb_enabled),
+`endif
+        .linked(join_group),.master(owner),.sd_in(usb_in),.sd_out(usb_out),
+        .tick(tick),.tx_we(tick),.tx({96'd0,recording}),.rx(usb),.valid(usb_valid),
         .playback_level(pl),.capture_level(cl),.sample_count(usb_count),.last_frame_time(usb_time),
         .faults(usb_errors),.counts(usb_counts));
 
@@ -232,9 +260,9 @@ module betty_system(
         wr && addr[15:8]==2,addr[7:0],data,group_status,local_valid,raw,
         have_net && running && network_up && host_session,playback[23:0],
         rack_permit ? link_in : 22'd0,link_tx,owner,active,aligned,network_up && running,host_session && running);
-    betty_network #(72,8,1) network(clk,rst,tick,now,slack,
+    betty_network #(72,8,1) network(clk,net_reset,tick,now,serve ? slack : 16'hffff,
         device_mac,peer_mac,device_ip,peer_ip,net_epoch,{6'd0,rate},capture,playback,net_valid,
-        rx_valid && running,rx_data,tx_pending,tx_data,write,last,mgmt_byte,writable,consume,
+        rx_valid && receive_enable,rx_data,tx_pending,tx_data,write,last,mgmt_byte,writable,consume,
         management,mgmt_last,mgmt_head,lost,rejected,high,bad,drops,overruns,arrival,serve,
         queue_level,late,duplicate);
     system_mixer #(1) mixer(clk,rst,tick,wr,addr,data,tag[31:0],bypass,inputs,raw,returns,
@@ -302,6 +330,9 @@ module betty_system(
             23: local_status<=usb_counts[95:64];
             24: local_status<=usb_counts[127:96];
             25: local_status<=usb_counts[159:128];
+`ifdef BETTY_FX3
+            26: local_status<={22'd0,host_return,sai_enabled,fx_lost,fx_enabled,fx_level};
+`endif
             default: local_status<=0;
         endcase
         case(page)

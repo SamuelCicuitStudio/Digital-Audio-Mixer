@@ -1,18 +1,14 @@
-# Native Vivado build and checkpoints
+# Vivado implementation
 
-**Current mixer and PCIe target** · Run [endpoint.tcl](endpoint.tcl) from `fpga/build/pc` to generate the exact XDMA IP. Next run [c1_live.tcl](c1_live.tcl) in a fresh directory such as `fpga/build/pcmain` under Vivado 2025.2. Use one process at a time. The [implementation guide](../../docs/LIVE-C1.md) covers the 96 LVCMOS18 pads and six dedicated PCIe contacts. Run `bash scripts/pcie.sh` from `fpga` after IP generation and vector preparation. This uses the emitted stub and cannot test electrical link training. No bitstream or programming command runs.
+The live C3 target combines the mixer and FX3 transport on an XC7A200T-2FBG484. Use Vivado 2025.2 from a fresh build directory below fpga/build.
 
-Use fresh placement for the playback padding revision. The incremental run with `pcm5/route.dcp` as a reference failed during detailed placement (Place 46-13). The new `pcm6/synth.dcp` was written before optimization or loading the previous layout. It can be used to retry placement after checking the build inputs.
+```powershell
+vivado -mode batch -nojournal -log run.log -source ../../projects/vivado/c1_live.tcl
+```
 
-To evaluate physical reuse separately, pass the absolute path to a previous `route.dcp` after `-tclargs`. The script runs fresh synthesis and loads the placement and routing reference after optimization using [AMD’s non-project incremental flow](https://docs.amd.com/r/2025.2-English/ug904-vivado-implementation/Using-Incremental-Implementation-in-Non-Project-Mode). Review `incremental_reuse.rpt`, the complete timing report, route status and all clock and reset warnings.
+The [source list](live.f) and script include the power guard and all four constraint files. The script records build inputs. Reuse a synthesis checkpoint only with identical inputs. Start fresh for any RTL change.
 
-A run saves its HDL, constraint files, scripts, source list, XDMA configuration and IP checkpoint under `build_inputs`. To retry placement with a saved `synth.dcp`, pass that file as the sole argument. The script compares its original inputs byte for byte before restoring it. The audit also rejects missing, extra or changed build inputs when capturing the result. Older checkpoints without a snapshot qualify only as physical references.
-
-The updated [combined implementation](../../reports/audit/host-c1.json) passed the 125 MHz constraints on 21 December 2026. The new route lives in `fpga/build/pcm7/route.dcp`. It was implemented from `fpga/build/pcm6/synth.dcp` with fresh placement and routing after the playback check. Both hashes are in the evidence file. The combined target still has [external timing and PCIe IP review items](../../docs/LIVE-C1.md#current-combined-build).
-
-Use Vivado 2025.2 with Artix-7 support on Windows for `xc7a200tfbg484-2`. [Current status and next steps](../../../docs/progress/FPGA-NEXT.md) · [Pin and clock contracts](../../constraints/vivado/README.md) · [Control architecture](../../../docs/architecture/CONTROL-PLAN.md).
-
-After routing, run the [offline PCIe inspection](inspect_pcie.tcl) from the completed implementation directory. Keep the implementation log intact. From a directory such as `fpga/build/pcm7`, run `vivado -mode batch -nojournal -log probe.log -source ../../projects/vivado/inspect_pcie.tcl`. The inspection reads `route.dcp` and writes `pcie_paths.tsv`. The audit checks both clock-select polarities, the synchronizer chain and asynchronous preset drivers when capturing a passing route. The inspection leaves the clock and reset findings open for review.
+Review the 125 MHz core, 50.4 MHz GPIF, two audio clocks, front NETWORK receive clock and forwarded transmit clock. Check all 116 ports, the routed timing summary, fourteen FIFO skew groups and CDC report. The NETWORK descriptor FIFO adds two pointer crossings. The GPIF and RGMII external delays still require board timing budgets. Run `software/BETTY-Audio/test.cmd interop` from the repository root and capture its output in `fpga/build/live/windows-audio.log` for the integrated audit.
 
 ## Revision AE parallel prototype
 

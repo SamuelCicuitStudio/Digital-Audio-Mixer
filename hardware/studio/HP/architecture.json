@@ -1,0 +1,63 @@
+{
+  "project": "BETTY-HP",
+  "mode": "preview",
+  "plans": [
+    {
+      "strategy": "stacked",
+      "cards": [
+        {
+          "id": "RV1",
+          "role": "support",
+          "title": "PHONES and LEVEL   /   two independent cables to MAIN",
+          "page": null,
+          "references": [
+            "J1",
+            "J2",
+            "J3",
+            "RV1"
+          ],
+          "ports": 0,
+          "reason": "Local function",
+          "side": "center",
+          "x": 119,
+          "y": 70,
+          "w": 402,
+          "h": 120,
+          "row": 0
+        }
+      ],
+      "width": 521,
+      "height": 260,
+      "score": 0.04111,
+      "distance": 0.0,
+      "id": "BETTY-HP",
+      "title": "Functional blocks",
+      "diagnostics": [
+        {
+          "owner": "RV1",
+          "reason": "No crossing interfaces"
+        }
+      ],
+      "terminals": 0,
+      "alternatives": [
+        {
+          "strategy": "stacked",
+          "score": 0.04111,
+          "distance": 0.0
+        },
+        {
+          "strategy": "flow",
+          "score": 0.04111,
+          "distance": 0.0
+        },
+        {
+          "strategy": "grid",
+          "score": 0.04111,
+          "distance": 0.0
+        }
+      ],
+      "interfaces": []
+    }
+  ],
+  "nativeVerified": false
+}

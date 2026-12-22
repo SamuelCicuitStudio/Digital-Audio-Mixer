@@ -2,12 +2,21 @@
 `timescale 1ns/1ps
 module tb_live_c1;
     reg clk=0,rst=1,sck=0,cs=1,mosi=0,fs=0,bclk=0,mute=1;
+    reg spare_sai=0;
     wire miso;
     integer i,n,write_count=0,ticks=0;
     reg [63:0] answer;
     integer bit_clock=0;
     reg stop=0,stop_core=0;
     wire one=1'b1,zero=1'b0;
+    tri1 mdio;
+    reg respond=0;
+    wire [15:0] physts=16'hac00;
+    wire [5:0] position=dut.front_phy.pos;
+    assign mdio=respond && dut.front_phy.busy && position>=47 ?
+        (position==47 ? 1'b0 : physts[63-position]) : 1'bz;
+    wire #2 loop_clk=respond && dut.NET_GTX_CLK;
+    wire [3:0] loop_d=respond ? {dut.NET_TX_D3,dut.NET_TX_D2,dut.NET_TX_D1,dut.NET_TX_D0} : 4'd1;
     always #4 if(!stop_core) clk=~clk;
     // Converter at nominal 96k. FS is a single bit-clock pulse.
     real half_period=20.345;
@@ -16,10 +25,13 @@ module tb_live_c1;
         fs=bit_clock==255;
         bit_clock=(bit_clock+1)%256;
     end
+`ifdef BETTY_FX3
+    reg gpif=0;
+    always #10 gpif=~gpif;
+`endif
     betty_c1_live dut(
-`ifdef BETTY_PCIE
-        .PCIE_REF_P(1'b0),.PCIE_REF_N(1'b1),.PCIE_PERST_N(!rst),
-        .PCIE_RX_P(1'b0),.PCIE_RX_N(1'b1),
+`ifdef BETTY_FX3
+        .FX_PCLK(gpif),.FX_ONLINE(1'b1),.FX_STROBE(1'b0),.FX_READ(1'b0),
 `endif
         .CORE_CLK(clk),.RESET(rst),.HW_MUTE(mute),
         .AUDIO_PERMIT(1'b1),.CLOCK_LOCK(1'b1),.SYNC_IN(1'b1),.POWER_GOOD(1'b1),
@@ -27,89 +39,23 @@ module tb_live_c1;
         .WATCHDOG_OK(1'b1),.CTRL_READY(1'b1),.HOST_ALIVE(1'b1),
         .SUP_CS_N(cs),.SUP_SCK(sck),.SUP_MOSI(mosi),.SUP_MISO(miso),
         .ADC_BCLK(bclk),.ADC_FS(fs),.ADC_SD0(1'b0),.ADC_SD1(1'b0),
-        .NET_INT_N(1'b1),.NET_RX_CLK(1'b0),.NET_RX_CTRL(1'b0),.NET_RX_D0(1'b1),
-        .NET_RX_D1(1'b0),.NET_RX_D2(1'b0),.NET_RX_D3(1'b0),
+        .NET_INT_N(1'b1),.NET_RX_CLK(loop_clk),.NET_RX_CTRL(respond && dut.NET_TX_CTRL),
+        .NET_RX_D0(loop_d[0]),.NET_RX_D1(loop_d[1]),.NET_RX_D2(loop_d[2]),.NET_RX_D3(loop_d[3]),
         .LA_INT_N(1'b0),.LA_RX_CLK(1'b0),.LA_RX_CTRL(1'b0),.LA_RX_D0(1'b0),
         .LA_RX_D1(1'b1),.LA_RX_D2(1'b0),.LA_RX_D3(1'b0),
         .LB_INT_N(1'b0),.LB_RX_CLK(1'b0),.LB_RX_CTRL(1'b0),.LB_RX_D0(1'b0),
         .LB_RX_D1(1'b0),.LB_RX_D2(1'b1),.LB_RX_D3(1'b0),
-        .NET_MDIO(one),.LB_MDIO(zero),.LA_MDIO(one),.RAM_RWDS(zero),
+        .NET_MDIO(mdio),.LB_MDIO(zero),.LA_MDIO(one),.RAM_RWDS(zero),
         .RAM_DQ7(one),.RAM_DQ6(zero),.RAM_DQ5(zero),.RAM_DQ4(one),
         .RAM_DQ3(zero),.RAM_DQ2(one),.RAM_DQ1(one),.RAM_DQ0(zero),
-        .USB_BCLK(bclk),.USB_FS(fs),.USB_PLAY0(1'b0),.USB_PLAY1(1'b0));
+        .USB_BCLK(bclk),.USB_FS(fs),.USB_PLAY0(1'b0),.USB_PLAY1(spare_sai));
+    // Accelerate only the initial power and reset waits for this SPI test.
+    defparam dut.front_phy.POWER_WAIT=250;
+    defparam dut.front_phy.RESET_WAIT=25;
     always @(posedge clk) begin
         if(dut.wr) write_count<=write_count+1;
         if(dut.tick) ticks<=ticks+1;
     end
-`ifdef BETTY_PCIE
-    // Endpoint model drives only published IP pins. Exercise actual SPI,
-    // PCI command polling, BAR handshakes and the live mixer selection.
-    reg sim_pc=0;
-    always #4.3 sim_pc=!sim_pc;
-    reg [31:0] sim_dword=0;
-    reg [63:0] sim_dma=0;
-    reg sim_wr=0,sim_dma_valid=0,sim_last=0;
-    wire nrst=!rst;
-    initial begin
-        force dut.native.pclk=sim_pc;
-        force dut.native.reset_n=nrst;
-        force dut.native.up=nrst;
-        force dut.native.done=dut.native.request;
-        force dut.native.config_word=sim_dword;
-        force dut.native.awvalid=sim_wr;
-        force dut.native.awaddr=32'h14;
-        force dut.native.wvalid=sim_wr;
-        force dut.native.wstrb=4'hf;
-        force dut.native.wdata=32'hb1010001;
-        force dut.native.bready=1'b1;
-        force dut.native.arvalid=1'b0;
-        force dut.native.hvalid=sim_dma_valid;
-        force dut.native.hkeep=8'hff;
-        force dut.native.hlast=sim_last;
-        force dut.native.hdata=sim_dma;
-        force dut.native.cready=1'b1;
-    end
-    task native_stream;
-        integer frame_no,word_no;
-        begin
-            sim_dword=6;
-            transaction(8'ha2,16'h0f04,32'hb7010001,0,64);
-            if(dut.native_status[1]!==0) fail("cannot steal SAI");
-            transaction(8'ha2,16'h0f00,32'h1,0,64);
-            transaction(8'ha2,16'h0f04,32'hb7010001,0,64);
-            repeat(12) @(negedge sim_pc);
-            if(dut.native.token!==32'hb1010001) fail("native token");
-            sim_wr=1;@(negedge sim_pc);sim_wr=0;
-            repeat(10) @(negedge sim_pc);
-            for(frame_no=0;frame_no<64;frame_no=frame_no+1)
-                for(word_no=0;word_no<8;word_no=word_no+1) begin
-                    if(!dut.native.hready) fail("native DMA blocked");
-                    sim_dma_valid=1;
-                    sim_dma=word_no==0 ? {frame_no,32'hb1010001} :
-                            word_no==7 ? 0 : 64'h12345600abcdef00;
-                    sim_last=word_no==7 && (frame_no==31 || frame_no==63);
-                    @(negedge sim_pc);
-                end
-            sim_dma_valid=0;sim_last=0;
-            transaction(8'ha2,16'h0f04,32'hb7030001,0,64);
-            repeat(3900) @(negedge clk);
-            if(dut.native_active!==1 || dut.usb_enabled!==0 ||
-               dut.engine.returns[47:0]!==48'h123456abcdef || !dut.engine.have_usb)
-                fail("native mixer return");
-            transaction(8'h51,16'h0f04,0,0,64);
-            transaction(8'h51,16'h0f04,0,0,64);
-            if(answer[39:24]!==1 || answer[14]!==1) fail("SPI native acknowledgement");
-            sim_dword=2;
-            repeat(200) @(negedge clk);
-            if(dut.native_active!==0 || dut.usb_enabled!==0 || dut.mute)
-                fail("bus master revoke");
-            transaction(8'ha2,16'h0f00,32'h3,0,64);
-            repeat(3600) @(negedge clk);
-            if(dut.usb_enabled!==1 || dut.native_active!==0) fail("SAI re-arm");
-            $display("PASS native top SPI, prefill, DMA to mixer, PCI command revoke, SAI re-arm");
-        end
-    endtask
-`endif
     function [7:0] crc;
         input [55:0] bits;
         integer k;
@@ -168,17 +114,17 @@ module tb_live_c1;
         transaction(8'ha2,0,32'h000400ff,0,64);
         if(answer[63:8]!==56'hc10c00b7d00025 || crc(answer[63:8])!==answer[7:0])
             fail("read pipeline");
+        spare_sai=1;
+        repeat(3) @(negedge bclk);
         transaction(8'h51,16'h0f01,0,0,64);
+        spare_sai=0;
         transaction(8'h51,16'h0f02,0,0,64);
-        if(answer[39:8]!=={10'd0,1'b1,7'h41,7'h02,7'h04}) fail("pad observation");
+        if(answer[39:8]!=={9'd0,2'b11,7'h41,7'h02,7'h04}) fail("pad observation");
         transaction(8'ha2,16'h0f00,3,0,64);
         if(answer[39:8]!==32'h00000a96) fail("released pads");
         if(!dut.go || !dut.mute || dut.engine.inputs!==255 || !dut.locked) fail("startup");
         mute=0; repeat(3200) @(negedge clk);
         if(ticks<2 || dut.mute || !dut.usb_enabled) fail("start");
-`ifdef BETTY_PCIE
-        native_stream;
-`endif
         // Probe the register decoder through the serial interface. A
         // 32-bit good read must survive the packet response pipeline.
         transaction(8'ha2,16'h0e00,32'd11,0,64);
@@ -199,7 +145,12 @@ module tb_live_c1;
         // Reacquire after a valid grant. Both clocks must then be
         // stopped with the serial bridges running before asserting RESET.
         stop=0;
+`ifdef BETTY_FX3
+        transaction(8'ha2,16'h0c00,32'hb7d0012b,0,64);
+        transaction(8'ha2,16'h0f00,7,0,64);
+`else
         transaction(8'ha2,16'h0c00,32'hb7d00025,0,64);
+`endif
         repeat(4400) @(negedge clk);
         if(dut.engine.converters.breset!==0 || dut.engine.controller.breset!==0)
             fail("bridges did not restart");
@@ -222,7 +173,50 @@ module tb_live_c1;
         if(dut.rate96!==0 || dut.engine.rate!==0) fail("running rate change");
         half_period=20.345; repeat(3650) @(negedge clk);
         if(dut.locked!==0 || dut.mute!==1) fail("wrong frame rate");
-        $display("PASS live_c1 rates=2 overspeed=1 readback=1 reset_stopped=1 pads=34 writes=%0d ticks=%0d crc=1 truncation=1 clock_loss=1 pd=1",write_count,ticks);
+        if(dut.NET_RESET_N!==0) fail("unexpected PHY enable");
+        transaction(8'ha2,16'h0f05,32'h4e455401,0,64);
+        transaction(8'h51,16'h0f04,0,0,64);
+        transaction(8'h51,16'h0f04,0,0,64);
+        if(answer[39:8]!==32'h40030000) fail("PHY reset release");
+        // No PHY responds to the read. The pulled-up bus must report a
+        // failed turnaround, never a valid FFFF status word.
+        transaction(8'ha2,16'h0f04,32'h08110000,0,64);
+        repeat(3300) @(negedge clk);
+        transaction(8'h51,16'h0f04,0,0,64);
+        transaction(8'h51,16'h0f04,0,0,64);
+        if(answer[39:8]!==32'h7103ffff) fail("MDIO turnaround");
+        respond=1;
+        transaction(8'ha2,16'h0f04,32'h10110000,0,64);
+        repeat(3300) @(negedge clk);
+        if(!dut.net_up || dut.session) fail("PHY link admission");
+        mute=1;
+        transaction(8'ha2,16'h0f06,32'h50434d01,0,64);
+        if(dut.session) fail("muted capture");
+        for(n=0;n<60;n=n+1)
+            transaction(8'ha2,16'h0f07,n+1+(n==59 ? 256 : 0),0,64);
+        repeat(300) @(negedge clk);
+        transaction(8'h51,16'h0f07,0,0,64);
+        transaction(8'h51,16'h0f07,0,0,64);
+        if(answer[39:8]!==32'hb0000001) fail("muted recovery read");
+        transaction(8'ha2,16'h0f07,32'h80000000,0,64);
+        if(dut.net_head!==2) fail("management advance");
+        half_period=40.690; mute=0;
+        repeat(15000) @(negedge clk);
+        if(dut.mute || dut.session) fail("automatic capture");
+        transaction(8'ha2,16'h0f06,32'h50434d01,0,64);
+        if(dut.session) fail("stale frame guard");
+        repeat(12510) @(negedge clk);
+        if(!dut.session) fail("capture grant");
+        mute=1;
+        repeat(8) @(negedge clk);
+        if(dut.session || !dut.net_up || !dut.net_pending) fail("mute separation");
+        transaction(8'ha2,16'h0f05,0,0,64);
+        if(dut.net_up || dut.net_pending || dut.NET_TX_CTRL) fail("stale PHY data");
+        $display("PASS live muted SPI to RGMII loop and mailbox flush");
+        if(dut.NET_RESET_N!==0 || dut.NET_MDC!==0 || mdio!==1)
+            fail("MDIO park");
+        $display("PASS live SPI PHY release, missing response and disable");
+        $display("PASS live_c1 rates=2 overspeed=1 readback=1 reset_stopped=1 pads=35 writes=%0d ticks=%0d crc=1 truncation=1 clock_loss=1 pd=1",write_count,ticks);
         $finish;
     end
 endmodule

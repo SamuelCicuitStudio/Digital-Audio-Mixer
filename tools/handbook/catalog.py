@@ -62,7 +62,8 @@ TITLES = {
     "docs/README.md": "Reading guide",
     "docs/architecture/PRODUCT-CONCEPT.md": "The mixer and its connections",
     "docs/architecture/SYSTEM.md": "System architecture",
-    "firmware/README.md": "Two firmware projects",
+    "firmware/README.md": "Three firmware targets",
+    "firmware/fx3/README.md": "FX3 · Computer audio",
     "firmware/stm32/README.md": "STM32 · Supervisor",
     "firmware/esp32/README.md": "ESP32 · Wi-Fi radio",
     "firmware/stm32/pins/pin-evidence.csv": "MAIN pin checks",
@@ -74,7 +75,7 @@ TITLES = {
     "software/BETTY-Audio/README.md": "BETTY Audio · Driver package",
     "third_party/windows_development/README.md": "Windows driver tools",
     "docs/architecture/WINDOWS-AUDIO.md": "Windows software and use cases",
-    "docs/architecture/HOST-TRANSPORT.md": "USB, native Thunderbolt and front status",
+    "docs/architecture/HOST-TRANSPORT.md": "COMPUTER, HOST and front status",
     "docs/architecture/USB-POWER.md": "USB-C power limits and startup",
     "docs/progress/FPGA-NEXT.md": "FPGA build status and next steps",
     "docs/architecture/BOARD-HANDOFF.md": "Start the BETTY board schematics",
@@ -278,7 +279,7 @@ CHAPTERS = [
         "firmware",
         "Firmware",
         "firmware",
-        "Two device projects. Open STM32 for supervisor and USB code, or ESP32 for Wi-Fi.",
+        "STM32 supervises HOST, ESP32 serves Wi-Fi and FX3 handles COMPUTER audio.",
         {
             "Start here": ["firmware/README.md"],
             "1 · STM32 supervisor": [
@@ -289,6 +290,7 @@ CHAPTERS = [
                 "firmware/esp32/README.md",
                 "firmware/esp32/partitions.csv",
             ],
+            "3 · FX3 computer audio": ["firmware/fx3/README.md"],
             "Updates and recovery": ["docs/architecture/OFFLINE-UPDATES.md"],
         },
     ),
@@ -356,6 +358,10 @@ CHAPTERS = [
         "plug",
         "Trace a cable to a functional block, then inspect signals and ownership.",
         {
+            "System diagrams": [
+                "hardware/system/README.md",
+                "hardware/system/current-sources.md",
+            ],
             "CORE, MAIN and the front ports": [
                 "hardware/WORK-PLAN.md",
                 "hardware/studio/CORE/README.md",
@@ -364,9 +370,8 @@ CHAPTERS = [
                 "hardware/controller/balls.csv",
                 "hardware/controller/contacts.csv",
                 "hardware/controller/ownership.csv",
-                "hardware/ASMEDIA-COMPARISON.md",
             ],
-            "C1 electrical review": [
+            "Electrical review": [
                 "hardware/README.md",
                 "hardware/PCB.md",
                 "hardware/studio/placement.html",
@@ -377,7 +382,6 @@ CHAPTERS = [
                 "hardware/REVIEW.md",
                 "hardware/USB-REVIEW.md",
                 "hardware/MAIN-POWER-REVIEW.md",
-                "hardware/traceforge-feedback/README.md",
             ],
             "System map": [
                 "docs/architecture/SYSTEM.md",

@@ -1,4 +1,6 @@
-# Dedicated AC-powered Thunderbolt port for BETTY
+# Retired bridge study · ASM2464PDX
+
+Historical reference only. [C3 computer and accessory paths](USB-REVIEW.md) use FX3 and STM32. This comparison has no active circuit, firmware or purchasing role.
 
 **Design question** · Can an ASM2464PDX boot as a self-powered peripheral, expose the Artix-7 PCIe audio endpoint and provide a reliable tunnel status indication? The independent USB / PD connector handles mixer power, UAC2, service, USB hosting and charging. Neither data nor power needs to switch between receptacles.
 
@@ -44,7 +46,15 @@ On a separate copy of the **a-little-wifi experiment**, KiCad 10 exported 93 com
 
 The two Openchips bridge definitions each name 273 physical positions. AA3 changes from UREXT to REXT. Comparing the v2 names against the KiCad experiment gives 12 literal matches, 31 differences in indexing or punctuation, 196 supply, ground or NC pins without indices and 34 entries with an additional function name. A matching GPIO number does not confirm the alternate function selected at boot.
 
-All seven W08 candidates agree by position. These are **review coordinates** in the community PDX models. The current USB schematic still contains a held Intel study with a different package.
+All seven W08 candidates agree by position. The live USB drawing shows fourteen USB functions on U1A and seven PCIe contacts on U1B. J5, U1, R1–R6 and C1–C10 remain on assembly hold. The bridge has no footprint.
+
+### What the two-port split resolves
+
+J1 owns mixer power negotiation and STM32 USB. J5 can have its own CC and sideband path without sharing U5. J5 still needs to detect the host while its electronics run on local AC. The example's connector-powered rail cannot establish that behavior.
+
+The [J5 comparison](source/ASM2464PDX-front-review.csv) maps sixteen contacts to fourteen candidate functions. Both orientations of D+ and D− share the same two functions. The two PDX models agree on the ball names. The [v2 top level](../third_party/ASM2464PDX_v2/main.stanza) instantiates only lane zero. The [controller definition](../third_party/ASM2464PDX_v2/components/Asmedia/ASM2464PDX.stanza) describes a second lane, CC and SBU without demonstrating a working connection in that example.
+
+Run `python -B hardware/audit.py --interfaces` to compare the two models and receptacle numbering. With the local ASM2464PD-test download and sexpdata installed, the same command traces each series part in the PD experiment. The CSV's PD references belong to that experiment. They are not BETTY designators. The PD example uses 330 nF on both directions of both lanes. Openchips v2 uses 100 nF on lane zero TX and connects lane zero RX directly. Keep the coupling choice open pending a PDX reference covering both orientations.
 
 | Direction | W08 | Bridge model | Artix-7 | Check before wiring |
 | --- | --- | --- | --- | --- |
@@ -63,4 +73,4 @@ All seven W08 candidates agree by position. These are **review coordinates** in 
 | Fast pairs | C2–C9 are 330 nF on both directions. The Openchips example uses 100 nF on TX only. | The two examples disagree. Obtain the correct coupling and termination per lane, revision and orientation. |
 | Power and firmware | The experiment has SPI footprints, connector power and rail labels. | A working flash image, the native rail sequence, independent tunnel state and full power budget remain outstanding. |
 
-Use the [host reference manifest](../third_party/host_transport/README.md) to restore these projects. The [front board](studio/USB/handoff/BETTY-USB.pdf) keeps the four fast pairs and the two sidebands open. See [USB and Thunderbolt review](USB-REVIEW.md) for the current electrical boundaries.
+Use the [host reference manifest](../third_party/host_transport/README.md) to restore these projects. The [front board](studio/USB/handoff/BETTY-USB.pdf) shows the PD experiment’s signal paths for review, with the PDX VBUS sense and operating supply still open. See [USB and Thunderbolt review](USB-REVIEW.md) for the current electrical boundaries.

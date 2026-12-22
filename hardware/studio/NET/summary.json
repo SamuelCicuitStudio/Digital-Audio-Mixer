@@ -18,10 +18,19 @@
     "actions": []
   },
   "structure": {
+    "root": "BETTY-NET.kicad_sch",
+    "files": 1,
+    "papers": {
+      "A4": 1
+    },
     "status": "pass",
-    "overviews": 0,
     "overview": null,
-    "issues": {}
+    "overviews": 0,
+    "globalLabels": 0,
+    "hierarchicalLabels": 0,
+    "powerFlags": 0,
+    "issues": {},
+    "actions": []
   },
   "pageDecision": "One A4 sheet holds 2 parts. With an A4 limit, a 1.27 mm label is about 6.53 px at the smallest whole-page view on a 1920 x 1080 display. The requested sheet structure takes priority. The compact drawing passed layout and connectivity checks, so the search stopped early. The selected drawing has 0 label fallbacks, 0 print conflicts and 0 wire crossings.",
   "visibility": {
@@ -49,7 +58,7 @@
     "components": 2,
     "warnings": 0,
     "links": 34,
-    "seconds": 1.384
+    "seconds": 0.647
   },
   "cache": {
     "reused": 0,
@@ -134,5 +143,11 @@
   "pcbPreparation": {
     "status": "review",
     "next": "For PCB work use pcb-plan on this directory. Confirm process, stack, classes and groups before pcb-setup."
+  },
+  "signalIndex": {
+    "file": "signals.html",
+    "nets": 9,
+    "endpoints": 18,
+    "placementNotes": 5
   }
 }

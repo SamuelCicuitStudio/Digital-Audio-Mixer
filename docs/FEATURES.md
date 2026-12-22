@@ -2,7 +2,7 @@
 
 This is the current product scope for one mixer and a linked rack. Use it with the [requirements](REQUIREMENTS.md), [test plan](validation/TEST-PLAN.md) and [implementation notes](../firmware/README.md). A feature in this list is a design commitment. The prototype has no hardware qualification. Keep it unpowered.
 
-The [responsibility map](architecture/RESPONSIBILITIES.md) traces one command across clients, U3, U2 and U1. The [v1 protocol](../protocol/README.md) has the same binary payloads on Wi-Fi, NETWORK and USB management. ESP32 SPIFFS holds the browser console. STM32 U88 is reserved for mixer settings and wired recovery.
+The [responsibility map](architecture/RESPONSIBILITIES.md) traces one command across clients, U3, U2 and U1. The [v1 protocol](../protocol/README.md) has the same binary payloads on Wi-Fi and NETWORK. ESP32 SPIFFS holds the browser console. STM32 U88 is reserved for mixer settings and wired recovery.
 
 [Save a session](architecture/SESSIONS.md) on BETTY itself or on the current device. Both the browser and the installed app must export and import the same portable binary `.betty` file. Recall starts muted after review. The simulator currently uses local browser and mock master storage.
 
@@ -16,7 +16,7 @@ The [software feature freeze](architecture/WINDOWS-AUDIO.md) lists the Windows p
 | --- | --- | --- |
 | Mixer and monitoring | Twelve reversible FLEX sockets, fixed Main L/R, stereo PHONES and independent mono AUX headphone mixes. | [Try the controls](../control-ui/index.html) and [compare signal processing with the FPGA](../control-ui/FEATURES.md). The preview uses simulated audio and meters. |
 | Control and service | Local browser, installed clients, wired fallback, protected hotspot, recovery button and three update paths. | [Firmware](../firmware/README.md) covers the controller and radio. An image build alone cannot establish working USB, wireless control or update delivery. |
-| Audio transport | Local USB and native Thunderbolt, wired network audio and dedicated rack LINK A/B. No audio over Wi-Fi. | [FPGA development](../fpga/README.md) includes digital tests. Timing closure, signal integrity, interoperability and real-time audio remain separate checks. |
+| Audio transport | Local USB, wired network audio and dedicated rack LINK A/B. No audio over Wi-Fi. | [FPGA development](../fpga/README.md) includes digital tests. Timing closure, signal integrity, interoperability and real-time audio remain separate checks. |
 | Expansion and startup | Reserve 8 MiB volatile FPGA RAM for future processing. Maintain separate nonvolatile program storage and a recovery path. | [Update design](architecture/OFFLINE-UPDATES.md) defines installation and recovery requirements. External RAM requires controller and board qualification. |
 | Chassis and cooling | Seven custom boards including [CORE](../hardware/controller/README.md), bought-in 24 V supply, fan speed feedback, inlet temperature and conservative power limits. | [Inside the bay](../mechanical/board-fit.html#bay) shows mechanical allowances. The [schematic gallery](../hardware/studio/index.html) and [review list](../hardware/REVIEW.md) identify work before layout release. |
 | Rear AC power | One IEC C14 inlet with a two-pole rocker per mixer. Each linked unit uses a separate C13 cord. | [Inspect the single inlet](../mechanical/board-fit.html#ac). The MCU observes downstream DC. The rocker controls local AC only. |
@@ -40,20 +40,20 @@ The planned apps for **Android phones and tablets, iPhone, iPad, Windows and mac
 | Microphones | Arm phantom per XLR mic input with operator confirmation, mute and safe discharge before changing mode. | Feed circuits and protection proposal. Voltage ceiling, discharge measurement, transients and connector qualification remain open. Keep phantom disabled. |
 | Mixing | Route and mix, adjust gain, EQ, dynamics and effects, store and recall scenes, monitor levels and protect outputs. | [Console feature review](../control-ui/FEATURES.md) tracks individual controls against the FPGA. The browser preview can work offline. Hardware control is pending. |
 | App discovery | Find BETTY on a local network or its hotspot, select a unit, authenticate and open the mix. The same device can be reachable by several paths. | [Try the tablet walkthrough](../control-ui/index.html?demo=tablet) or see its [offline test](../control-ui/tests/tablet.py). Discovery grants no control privileges. |
-| Wired access | Use the same app or browser through NETWORK or USB-C on a supported computer while recording over UAC2. Only a wired administrator with an active connection can stop Wi-Fi. | USB networking and NETWORK management still need working device drivers. The virtual soundcard is a separate computer audio product. |
+| Wired access | Connect NETWORK for browser or app control during a show. Only an authenticated administrator on a verified local Ethernet session may disable Wi-Fi. | Prove recovery with the radio unavailable. COMPUTER and HOST cannot administer BETTY. |
 | Lost access | Release the recessed rear WIFI SETUP button after five seconds to restore the protected hotspot. At fifteen seconds restore network defaults only. | SW1 is on MAIN. Debounce and release timing tested. Applying the request on the radio remains open. |
 | Local control | Choose [Standalone, Join network, Hybrid or Wired only](decisions/ADR-005.md#wireless-operating-contract). The venue sets the single shared channel when connected. Wired control stays separate. | Browser demonstration and C5 SDIO heartbeat. Wi-Fi carries control, meters and local file upload. Audio uses wired paths. |
-| Computer audio | Use the right USB / PD port for local multichannel UAC2 at USB 2.0 High-Speed. Wired NETWORK is the audio and control path for the linked group. | Target link speed 480 Mbit/s. The initial TDM8 design targets 48 and 96 kHz. Its transmit limit excludes 192 kHz USB in this configuration. Drivers, host compatibility, channel counts and sustained performance require validation. |
+| Computer audio | Use COMPUTER for local USB audio. Use NETWORK for group audio and control. | FX3 targets USB 3.0 and USB 2.0 fallback. Hardware selection, host compatibility and real-time streaming require validation. |
 | Internal power | [RPS-65-24](research/POWER.md#power-bay-selection) on an open carrier. One switched C14 on the rear panel. | 65 W nominal before derating. J110 fan and J111 temperature inputs on MAIN. Cooling, protection, wiring and audio noise remain unqualified. |
 | Rack | Link B to the next A for up to six mixers and 72 FLEX sockets. Each mixer must have local AC power. | Six-unit FPGA simulations. Timing closure, cable tests and [electrical safety](research/POWER.md#local-power-and-service) remain open. Keep the study unpowered. |
 | Portable files | Record stereo Main or play a stereo WAV file directly on a USB drive. | Initial scope is 48 kHz, 24-bit PCM. Software round trip and FPGA stream selection tested. Filesystem, host stack, throughput and safe removal remain open. |
-| Maintenance | Update the STM32 application, FPGA configuration and radio, separately or together, by local file, USB drive or an online release check and approved download. | [Offline procedure and recovery](architecture/OFFLINE-UPDATES.md). Policy tests and flash allocations exist. No runnable installer yet. |
+| Maintenance | Update the STM32 application, FPGA configuration, radio and FX3, separately or together, by local file, USB drive or an online release check and approved download. | [Offline procedure and recovery](architecture/OFFLINE-UPDATES.md). Policy tests and flash allocations exist. No runnable installer yet. |
 
 ## Native computer audio and front status
 
-The [computer audio design](architecture/HOST-TRANSPORT.md) has two USB-C sockets. **USB / PD** connects to the STM32 for USB audio, control, power or accessories. **PCIe / AC** connects a computer to the FPGA through a dedicated bridge. Only one local computer stream can own capture and playback. NETWORK remains independent.
+The [front connections](architecture/HOST-TRANSPORT.md) separate two jobs. Plug a DAW computer or PD charger into **COMPUTER** on the left. Plug a drive, MIDI controller or phone into **HOST** on the right. With enough AC power, both sockets can work at once. Mix from a browser or app on Wi-Fi or NETWORK. Closing the console must leave recording and playback running.
 
-Thunderbolt requires local AC, an authorised PCIe tunnel, an operational FPGA link and a ready driver. It cannot charge a phone, host a drive or run on the other port’s PD contract. The [FPGA tests](architecture/HOST-TRANSPORT.md#what-compiles-today) cover the internal stream. The extra receptacle, bridge, AC budget and computer driver still need qualification.
+COMPUTER carries UAC2 audio at either supported USB speed. HOST may record stereo MAIN alongside the DAW. Its playback cannot replace an active computer return. [Digital tests](architecture/HOST-TRANSPORT.md#what-compiles-today) cover routing only.
 
 The [front STATUS lens](../mechanical/front-view.png) beside WI-FI is a single addressable RGB indicator wired to MAIN. Identify the mixer, see the selected audio path and check the app for faults and power details. [Colour and pulse meanings](architecture/HOST-TRANSPORT.md#front-status-lamp) are proposed. The placement study shows MAIN J114, U92 and PA8. The pixel timing and driver remain unqualified.
 
@@ -71,23 +71,23 @@ The twelve positions share one direction each. Every mixture between those extre
 
 **Where to look in MAIN** · [USB and PD](../hardware/studio/MAIN/handoff/BETTY-MAIN.pdf#page=36) → [either source into the shared bus](../hardware/studio/MAIN/handoff/BETTY-MAIN.pdf#page=53) → [P48 generation, cutoff and requests](../hardware/studio/MAIN/handoff/BETTY-MAIN.pdf#page=55) → [FLEX 01 feed](../hardware/studio/MAIN/handoff/BETTY-MAIN.pdf#page=4). These are proposed circuits. D14 and U86 are held. W13, the U85 patch, U91 and voltage feedback need qualification. **The prototype cannot run on USB or deliver approved phantom power today.** See the [power budget](architecture/power-modes.html) and [the complete path and outstanding limits](../hardware/MAIN-POWER-REVIEW.md).
 
-## USB / PD modes
+## COMPUTER input and HOST output
 
-BETTY has no battery. AC is preferred. 20 V / 3 A targets full local operation. At 15 V / 3 A, confirm limited mode for up to four powered FLEX positions total across P48 and mono headphone AUX. Hold all other contracts, including 20 V / 2.25 A. LINK, Thunderbolt and USB power output require local AC. See [power estimates and the startup sequence](architecture/USB-POWER.md).
+BETTY has no battery. AC is preferred. 20 V / 3 A targets full local operation. At 15 V / 3 A, confirm limited mode for up to four powered FLEX positions total across P48 and mono headphone AUX. Hold all other contracts, including 20 V / 2.25 A. LINK and USB power output require local AC. See [power estimates and the startup sequence](architecture/USB-POWER.md).
 
-| AC at this mixer | Device on USB / PD | Intended result |
+| AC at this mixer | Connection | Intended result |
 | --- | --- | --- |
-| No | 20 V / 3 A PC or Mac | Run one mixer including P48, exchange USB audio and manage it over USB networking. LINK stays off. |
+| No | COMPUTER · 20 V / 3 A PC or Mac | Run one mixer including P48 and USB audio. Control over Wi-Fi or NETWORK. LINK and HOST stay off. |
 | No | 20 V / 3 A PD charger | Run one complete mixer including P48. Use Wi-Fi control or wired audio and control. LINK stays off. |
 | No | 15 V / 3 A PC or charger | Start muted. Confirm limited mode. A fifth powered request is refused. Balanced outputs and fixed PHONES stay available. |
 | No | Weak source or no source | Keep mixer and outputs off. |
 | Yes | None | Standalone or linked mixer. |
-| Yes | PC or Mac | Self-powered UAC2 and USB network management. No operating power drawn from the computer. |
-| Yes | Phone or tablet | Supply charging power. Permit audio only if roles and formats match. Charge-only leaves USB data off. |
-| Yes | USB storage | Host a drive for stereo files or a manually approved update. |
-| Yes | MIDI controller or supported USB audio device | Host the peripheral subject to its class, format and power budget. |
+| Yes | COMPUTER · PC or Mac | Use USB audio. No mixer operating power drawn from the computer. |
+| Yes | HOST · phone or tablet | Charge within the available budget. Audio requires a supported peripheral class. |
+| Yes | HOST · USB storage | Host a drive for stereo files or a manually approved update. |
+| Yes | HOST · MIDI controller or supported USB audio device | Host the peripheral subject to its class, format and power budget. |
 
-USB power input, charging and host operation are design targets. First charging target is 5 V at up to 3 A. W08 carries signals. Qualify the W13 pair and protection before enabling power. The controller firmware monitors the exhaust, the supply air and the AC-derived 24 V indication. It has no validated PD or rail snapshot. Default limits are zero. Loss of AC revokes Thunderbolt, sourcing and LINK. A new valid input contract is needed to restart. Uninterrupted transfer is outside scope.
+USB power input, charging and host operation are design targets. First charging target is 5 V at up to 3 A. W08 carries signals. Qualify the W13 pair and protection before enabling power. The controller firmware monitors the exhaust, the supply air and the AC-derived 24 V indication. It has no validated PD or rail snapshot. Default limits are zero. Loss of AC revokes sourcing and LINK. A new valid input contract is needed to restart. Uninterrupted transfer is outside scope.
 
 ## Operator controls and audio profiles
 
@@ -97,8 +97,8 @@ Use the [live band acceptance test](../fpga/docs/LIVE-SOUND.md) for eight inputs
 - Choose pre/post sends and per-source gains, mix live inputs with computer returns, audition local files and recall scenes. Recall cannot arm phantom or unmute a newly changed headphone output.
 - Connect NETWORK to the computer or network switch. LINK A and B are dedicated mixer connections. A six-unit group can expose 72 FLEX positions. Allow one separate AC outlet per mixer.
 - Select one computer session owner. Linked secondary units have no USB audio session. USB on the owner serves its local channels. Network audio for the group needs the computer audio driver. ASIO qualification and the network virtual soundcard are separate tasks.
-- Target local UAC2 at 48 and 96 kHz. The 12-in / 12-out and stereo compatibility profiles need host and throughput tests. The present TDM8 configuration excludes 192 kHz USB. USB-drive recording starts with a single 48 kHz, 24-bit stereo stream.
-- A phone can charge with its data connection off. Phone audio while charging needs compatible negotiated roles. AC is required to source power or host a peripheral. Choosing another USB function requires ending the previous session.
+- Target local UAC2 at 48 and 96 kHz. The 12-in / 12-out and stereo compatibility profiles need host and throughput tests. 192 kHz USB is outside the initial target. USB-drive recording starts with a single 48 kHz, 24-bit stereo stream.
+- HOST targets 5 V at up to 3 A with AC and verified reserves. Reject over-budget requests. Removing HOST media or a phone must leave the COMPUTER stream running.
 
 ## How an update will work
 

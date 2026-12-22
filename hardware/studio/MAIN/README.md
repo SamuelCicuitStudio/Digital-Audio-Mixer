@@ -4,6 +4,8 @@
 
 MAIN carries the analogue channels, converters, radio, Ethernet PHYs, USB power policy and mixer supply distribution. The FPGA, STM32, memories, local clocks and their support circuits are on [CORE](../CORE/README.md). A numeric reference identifies one physical part across this pair.
 
+**Do not mate the saved MAIN drawing to USB or CORE.** The [C3 authoring input](../../source/BETTY-MAIN.json) updates the arrays, W08, W15, FX3 U96 and SPI flash U97. The saved KiCad drawing and PDF still show the earlier circuit. [Open the integration holds](../../USB-REVIEW.md) and [compare the two KiCad exports](../../controller/contact-guide.pdf).
+
 ## Find a circuit
 
 | PDF pages | What to trace |

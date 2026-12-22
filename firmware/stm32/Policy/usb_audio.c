@@ -13,7 +13,9 @@ static void direction(struct betty_usb_direction *d, enum betty_usb_layout layou
     }
     // One service interval per HS microframe. Reserve an extra sample
     // frame for feedback variation. This is a budget, not a feedback loop.
-    const uint32_t stride = d->count * 4u;
+    // Direct mode compacts the DAW view only. FX3 keeps fixed slot numbers.
+    d->wire_channels = d->count ? (uint8_t)end : 0;
+    const uint32_t stride = d->wire_channels * 4u;
     d->mean_bytes = (uint16_t)(rate / 8000u * stride);
     d->max_bytes = (uint16_t)(d->mean_bytes + stride);
     d->explicit_feedback = playback && d->count != 0;

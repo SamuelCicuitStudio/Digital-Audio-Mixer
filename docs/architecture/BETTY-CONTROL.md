@@ -6,7 +6,7 @@
 
 Use **Scenes** to [save a session on BETTY, keep a local copy or transfer a file](SESSIONS.md). A browser user can take a show to another computer without installing an app.
 
-The [control protocol](../../protocol/README.md) defines the same bytes over the hotspot, venue LAN, wired Ethernet and USB management. The client sends short edits as Protobuf. A whole session uses a compressed binary record with packed sends. Only the verified connection supplies the ingress and role. Windows and Android builds package the codecs. The connection workflows below describe the intended hardware behavior. Pairing and device control remain open.
+The [control protocol](../../protocol/README.md) defines the same bytes over the hotspot, venue Wi-Fi and wired Ethernet. The client sends short edits as Protobuf. A whole session uses a compressed binary record with packed sends. Only the verified connection supplies the ingress and role. Windows and Android builds package the codecs. The connection workflows below describe the intended hardware behavior. Pairing and device control remain open.
 
 ## Which version to use
 
@@ -15,7 +15,7 @@ The [control protocol](../../protocol/README.md) defines the same bytes over the
 | A guest brings a tablet | Join BETTY’s protected hotspot and open the local address. No install or internet required. | The ESP32-C5 serves the console. Browser requests go to the same gateway that served the files. |
 | An engineer uses a laptop or tablet | Open BETTY Control. Its installed copy starts even before connecting. Select **Find BETTY** and confirm the unit ID. | The app discovers local units, requests permission, authenticates and fetches a current snapshot. Manual address entry covers blocked discovery. |
 | The venue provides a network | Open the same app or browser console on the management network. | Use the selected LAN path. Wireless access carries control and meters. Wired audio has its own transport. |
-| The radio is off | Open the console over working Ethernet or USB network management on a supported computer. | An authenticated wired administrator can re-enable Wi-Fi. The recessed recovery button remains available without software. |
+| The radio is off | Open the console over working Ethernet on a supported computer. | An authenticated wired administrator can re-enable Wi-Fi. The recessed recovery button remains available without software. |
 | A DAW is recording | Close Control if desired. | [BETTY Audio](WINDOWS-AUDIO.md) or the USB class driver keeps the stream running independently. |
 
 An installed copy can show the connection screen offline. Show live controls only after authenticating and receiving the device state. No saved session can grant power, select an audio transport or restore P48 on reconnect.
@@ -27,7 +27,7 @@ An installed copy can show the connection screen offline. Show live controls onl
 | Shared console | Maintain [index.html](../../control-ui/index.html), `css/`, `js/`, `assets/brand/`, `assets/fonts/` and `assets/icons/` under `control-ui/`. Keep font licences. Exclude preview images, test fixtures, design comparisons and development tools. |
 | Firmware | Generate a compact resource table from that tree during the [ESP32 build](../../firmware/esp32/README.md). Serve the assets locally in hotspot and station modes. U3 reads the matching SPIFFS partition. Wired recovery has a separate U88 allocation and needs a working STM32 delivery path. Keep the Flutter engine off the device. |
 | Installed app | Open the [single Flutter project](../../software/BETTY-Control/README.md). Stage the same files under generated assets and include them in the [Flutter asset bundle](https://docs.flutter.dev/ui/assets/assets-and-images). Package a separate executable per OS. Keep generated copies out of source control. |
-| Audio | Keep [Windows BETTY Audio](../../software/BETTY-Audio/README.md) in C and C++. USB, PCIe, Ethernet, ASIO, streaming services and device drivers have their own tests and installer. Flutter handles control only. |
+[BETTY Audio](../../software/BETTY-Audio/README.md) owns USB, Ethernet and ASIO. Mixer control uses Wi-Fi or NETWORK.
 
 **Windows and Android builds · 21 December 2026.** The release-mode APK uses a development key and targets phones and tablets. The Flutter release executable opened the packaged console in WebView2. Its hidden startup test found the navigation, channel strips, logo and session file bridge. The [control session tests](../../software/BETTY-Control/test/control_session_test.dart) cover route expiry, rejected connections and stale snapshots with simulated devices. The [C++ preview](../../software/BETTY-Control/tools/windows-preview/README.md) remains a test fixture until the Flutter app covers its session and permission cases. Live discovery, authentication, embedded network service activation, production signing and hardware control remain open.
 

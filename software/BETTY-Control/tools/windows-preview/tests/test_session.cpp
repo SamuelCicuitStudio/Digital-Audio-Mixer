@@ -8,12 +8,12 @@ int main() {
     Discovery scan;
     scan.observe("A",Interface::network);
     scan.observe("A",Interface::wifi);
-    scan.observe("B",Interface::usb_management);
+    scan.observe("B",Interface::network);
     scan.observe("",Interface::network);
     CHECK(scan.units()==2 && scan.reachable("A",Interface::wifi));
     CHECK(!scan.reachable("B",Interface::wifi));
     Session session;
-    for(auto path : {Interface::wifi, Interface::network, Interface::usb_management}) {
+    for(auto path : {Interface::wifi, Interface::network}) {
         for(auto role : {Access::musician,Access::engineer,Access::administrator}) {
             auto a=session.select("A",path);
             CHECK(!session.editMix(a,1) && !session.snapshot(a,1));
@@ -30,5 +30,5 @@ int main() {
             CHECK(!session.authenticated(b,"B",role));
         }
     }
-    std::puts("PASS discovery, 9 path/role combinations, stale replies and reconnect");
+    std::puts("PASS discovery, 6 path/role combinations, stale replies and reconnect");
 }

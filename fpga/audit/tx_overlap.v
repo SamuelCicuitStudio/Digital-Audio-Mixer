@@ -29,7 +29,7 @@ module tb_tx_overlap;
     pcm_packet #(N) tx(clk,reset,capture,48'd2,48'd5,32'd3,32'd4,32'd7,
         8'd2,sample,pcm,take,header,word_valid,address,word_data,ready,busy,overrun);
     mac_tx #(SIZE) mac(clk,rst,ready && serve,busy || capture,
-        header,word_valid,address,word_data,16'd651,write,last,9'd80,control,
+        header,word_valid,address,word_data,16'd651,write,last,11'd80,control,
         writable,take,valid,data,fault);
     integer cycle,i,bytes=0,swaps=0,aborts=0,overlaps=0;
     initial begin

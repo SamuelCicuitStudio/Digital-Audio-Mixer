@@ -1,6 +1,6 @@
 # Architecture decision register
 
-[ADR-008](ADR-008.md) sets the working chassis and panel coordinates for the first fit model. Production approval remains open. [ADR-004](ADR-004.md) defines USB audio, peripheral and charging roles on the right USB / PD port. The [left PCIe / AC port](../architecture/HOST-TRANSPORT.md) is dedicated to computer audio on local AC. [ADR-010](ADR-010.md) specifies the network and link boundaries.
+See [USB and power](ADR-004.md), [firmware](ADR-005.md) and [network audio](ADR-010.md). COMPUTER is the upstream port. HOST is the accessory port.
 
 | ADR | Topic | Status | Evidence dependency |
 |---|---|---|---|

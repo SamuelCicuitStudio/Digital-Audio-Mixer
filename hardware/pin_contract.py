@@ -14,8 +14,8 @@ W08 = ("GND USB_DM USB_DP GND CC1 CC2 GND CHASSIS GND "
        "HOST_TX_P HOST_TX_N GND PCIE_RX_P PCIE_RX_N GND "
        "HOST_REF_P HOST_REF_N GND HOST_RESET_N").split() + ["GND"]*11
 
-# Desired interface roles. Hold ten contacts open until a qualified
-# front end implements protection, coupling and oriented sideband switching.
+# J5 has eight high-speed contacts in the held B0 study. Keep CC,
+# D+/D- and SBU open until the companion circuit is verified.
 CONTACT = {"A2":"TX1_P","A3":"TX1_N","A10":"RX2_N","A11":"RX2_P","A8":"SBU1",
            "B2":"TX2_P","B3":"TX2_N","B10":"RX1_N","B11":"RX1_P","B8":"SBU2"}
 # Interface roles only. EIO303 U17D and Griffin Creek B0 sheet 5 agree

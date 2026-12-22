@@ -20,13 +20,13 @@ An iPad or Android tablet controls the mixer through the local browser interface
 
 ## C1 package review
 
-The [local mixer target](projects/vivado/betty_c1_live.v) runs the live processing profile behind the SPI and TDM adapters. The [latest combined route](../docs/architecture/HOST-TRANSPORT.md#what-compiles-today) including PCIe passed the 125 MHz timing constraints with +0.021 ns setup and +0.033 ns hold slack. See the [open coverage and IP checks](docs/LIVE-C1.md#current-combined-build) before considering hardware. The [previous local measurement](docs/LIVE-C1.md#local-mixer-measurement) covers the earlier 95-pin design only.
+The [current integrated build](docs/LIVE-C1.md) uses FX3 for COMPUTER and the STM32 SAI link for HOST. Simulation exercises 48 and 96 kHz. Timing and physical streaming are unverified.
 
-The [C1 diagnostic top](projects/vivado/betty_c1_pins.v) and [constraint file](constraints/vivado/c1-pins.xdc) use 95 application pads. The [integrated build](docs/LIVE-C1.md) adds A13 for reset, bringing application pads to 96. Six are reserved for configuration and 183 remain held. The six [dedicated GTP balls](contracts/gtp.csv) use separate resources. [The register](contracts/physical-pins.csv) is the package contract. The 187-pad parallel prototype belongs to the earlier development experiment. Never combine its XDC files with the C1 pin review.
+The [base XDC](constraints/vivado/c1-pins.xdc) assigns 95 application pads. The [FX3 XDC](constraints/vivado/fx3.xdc) adds 21 bank 35 signals. See the [full contact map](../hardware/controller/contacts.csv).
 
 The diagnostic C1 target is read-only. For the live mixer use the [eight-byte protocol](docs/LIVE-C1.md#supervisor-packets). On the diagnostic target, use a single-byte transaction. Audio outputs stay at zero, the PHYs and HyperRAM stay in reset and bidirectional buffers remain in receive mode. STM32 SPI1 is the host. Use one mode 0 byte per active-low select. Leave at least eight core clocks between transactions and keep SCK at or below one sixteenth of CORE_CLK. A command returns its answer in the following transfer. Send 0xA5 for identity 0xC1 or 0x10–0x17 for the eight bytes of the RTL pads vector, least significant byte first. Unknown, partial and long frames yield zero. Readbacks are neither coherent samples nor permissions.
 
-Run [the pin audit](audit/c1.py) from the repository root. The optional `--write` regenerates the XDC. Run [the Vivado batch file](projects/vivado/c1_pins.tcl) from an empty build directory and pass the resulting `c1_io.rpt` to the audit with `--io`. The [simulation](simulation/tb_c1_pins.v) checks pin defaults, commands, bad lengths and reset. The 2025.2 package run on XC7A200T-FBG484-2 routed 245 of 245 nets and reported zero DRC violations. This result covers the diagnostic target only. Product I/O delays, RGMII interfaces, RAM PHY, physical audio validation and a release bitstream remain open. The separate [integrated target](docs/LIVE-C1.md#current-combined-build) covers the live mixer with PCIe. Do not program this design.
+Run the [package check](audit/c1.py) against CORE and the [FX3 integration check](audit/fx3.py) against both boards. Use a new directory for each [Vivado run](projects/vivado/README.md).
 
 ## Current output and power boundary
 

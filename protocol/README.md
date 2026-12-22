@@ -2,7 +2,7 @@
 
 **21 December 2026** · [Browser and app](../docs/architecture/BETTY-CONTROL.md) · [Firmware](../firmware/README.md) · [Session storage](../docs/architecture/SESSIONS.md)
 
-A phone on the BETTY hotspot, a tablet on venue Wi-Fi and a computer using NETWORK or USB management send **the same application bytes**. Only the connection changes. Firmware obtains the actual ingress from the trusted connection. A cable, an advertised path, an audio endpoint or a saved file cannot grant access.
+A phone on the BETTY hotspot, a tablet on venue Wi-Fi and a computer using NETWORK send **the same application bytes**. Only the connection changes. Firmware obtains the actual ingress from the trusted connection. A cable, an advertised path, an audio endpoint or a saved file cannot grant access.
 
 ## What works today
 
@@ -22,7 +22,7 @@ The [machine-readable contract](control-v1.json) fixes paths, roles and limits. 
 
 ## Short control messages
 
-Use a persistent authenticated WebSocket on `/api/betty/commands` with subprotocol `betty.control.v1`. Carry one binary Protobuf message per direction per edit. Do not send JSON, base64, compressed blocks or another length prefix on this channel. Do not transmit device names, credentials, transport choices or roles on each edit. USB management uses IP through the right STM32 port. The left native audio port requires local AC. The operator may request a source change but cannot assert power, tunnel or driver readiness. The STM32 must revoke a native grant on loss of AC even when the right socket remains powered. Thunderbolt, USB audio, Ethernet audio, FPGA SPI and the radio SDIO mailbox have separate framing.
+Use a persistent authenticated WebSocket on `/api/betty/commands` with subprotocol `betty.control.v1`. Carry one binary Protobuf message per direction per edit. Do not send JSON, base64, compressed blocks or another length prefix on this channel. Do not transmit device names, credentials, transport choices or roles on each edit. Only Wi-Fi and NETWORK carry this service. COMPUTER accepts transport setup and stream health only. Neither USB-C port can authenticate a mixer session. On AC loss revoke HOST power and LINK. Require a new qualified supply and fresh grants before resuming COMPUTER audio.
 
 | Message | Fields in ascending order | Payload bytes |
 | --- | --- | ---: |
@@ -43,7 +43,7 @@ Application bytes exclude the WebSocket header and mask, encryption and link ove
 | Operation | Who may request it | Checks at the STM32 |
 | --- | --- | --- |
 | `mix.mute` | Engineer or administrator | One-based local slot 1–12. Validate the actual FLEX path and interlocks before unmuting. |
-| `network.wiredOnly` | Paired administrator | Require current, working local Ethernet or USB management and available recovery. Reject AP, station, rack, power-only and host connections. |
+| `network.wiredOnly` | Paired administrator | Require current, working local Ethernet and available recovery. Reject AP, station, rack, power-only and host connections. |
 
 Serialize changes. Deduplicate the latest ID within its connected session before checking revision. Return the recorded result for an exact duplicate. Reject a changed payload with the same ID or any older ID. Confirm a committed operation exactly once and increment the revision once. Status 0 means applied. Status 1–8 follow the schema in order. An error, out-of-sequence reply or lost confirmation ends the write session. Queue acceptance alone never means applied.
 

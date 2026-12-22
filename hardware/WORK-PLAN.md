@@ -4,13 +4,13 @@
 
 **Scope** · Finish one editable project at a time. Samuel owns component density, placement and routing optimization. Preserve the saved projects in a verified local backup before replacement. Publish one design per board, with one matching set of sources, drawings, exports and checks. Retire the single-port and unsplit designs together. A connector change reopens both ends of its cable. Run FPGA and microcontroller pin checks whenever a pin, bank, reset or clock changes.
 
-1. **Product scope** · Align the [requirements](../docs/REQUIREMENTS.md), [features](../docs/FEATURES.md), README and handbook. Both connectors face forward. Only the STM32 port can power the mixer or supply peripherals. The PCIe audio port requires AC.
+1. **Product scope** ? Both sockets face forward. COMPUTER accepts PD and handles DAW audio via FX3. HOST powers accessories from the AC budget and carries STM32 USB host traffic. See the [USB interface review](USB-REVIEW.md).
 2. **Controller** · Verify [CORE](controller/README.md) against the unsplit MAIN export. Reconcile every MCU and FPGA ball, boundary net, bypass owner and unused position. Check the array drawings, pin-one orientation, supply and return budget, layer options, mechanical support and cost.
 3. **Physical verification** · [Plug clearance](../mechanical/board-fit.html#access) now checks two 18 × 12 mm housings and a 24 mm grip. The [board schedule](../mechanical/BOARD-FIT.md) sets both audio rows at 26.5 mm pitch, raises NET beside the antenna and LED, and places two sockets on USB at 21.5 mm pitch. Transfer RV1 and W04 to HP alongside the pin-down jack. Verify the underside W08 tail at both ends. The [C1 projects](studio/index.html) still use the prior mechanics. Hold tooling for the connector seats and a real plugged-in trial.
-4. **Code before schematics** · Synchronize FPGA permissions, CubeMX, STM32, ESP32, the compact protocol, control surfaces and audio drivers. Test AC loss with PD present, mutually exclusive streams, independent USB management, boot and update conditions. Verify package constraints and builds. Keep real operation inhibited until qualification.
-5. **Schematic projects** · CORE → MAIN → USB → NET → TOP → BOT → HP → RPS. Preserve the C1 references before the split. Review one project at a time in TraceForge. Each needs an editable schematic, readable PDF, netlist, component and footprint evidence, stackup, board outline, mounting locations and primary placement. Check both ends of every harness and array. Run ERC, pin checks and handbook tests on the delivered projects.
+4. **Code before schematics** ? Verify the independent FX3 and STM32 paths, the AC-loss policy, network control and audio fallback. Check the physical pin map against the implemented design.
+5. **Schematic projects** ? USB C3 is the front cable target. Update CORE, then MAIN. Reconcile both ends of every cable before release. Keep the PCB files unchanged.
 
-The new scope has seven custom PCBs plus a purchased power assembly. [CORE](studio/CORE/README.md) has an editable C2 project with 11 circuit sheets and one overview. Compare the [contact map](controller/contacts.csv) to both revised netlists before releasing the pair. The following section records the seven existing C1 projects before CORE extraction. The counts describe the reference export.
+The new scope has seven custom PCBs plus a purchased power assembly. [CORE](studio/CORE/README.md) has an editable C3 project with 10 circuit sheets and one overview. Compare the [contact map](controller/contacts.csv) to both revised netlists before releasing the pair. The following section records the seven existing C1 projects before CORE extraction. The counts describe the reference export.
 
 ## Published schematic changes
 
@@ -18,15 +18,15 @@ The new scope has seven custom PCBs plus a purchased power assembly. [CORE](stud
 
 All seven editable projects have refreshed TraceForge outputs. The Ethernet revision changes the drawings on MAIN sheets 44 through 46. Fifteen more sheet files differ only in generated power symbol identifiers. The supervisor and FPGA startup corrections affect [U2 power on sheet 35](studio/MAIN/handoff/BETTY-MAIN.pdf#page=35) and [FPGA startup on sheet 48](studio/MAIN/handoff/BETTY-MAIN.pdf#page=48). Three existing pads change supply, three capacitors are added, DVDD is typed as a power input and R233 is 910 Ω. Signal assignments, cable contacts, project settings and placed coordinates remain unchanged. See the [supervisor supply review](MAIN-POWER-REVIEW.md#stm32-supervisor-supply).
 
-**I²C address correction** · [U83 on MAIN sheet 3](studio/MAIN/handoff/BETTY-MAIN.pdf#page=3) now has pin 2 on 3V3. AUX 01–06 uses 0x23, AUX 07–12 stays at 0x22, P48 stays at 0x20 and U5 retains SafeMode 0x21. Only U83.2 changes nets in this correction. No STM32 or FPGA pins move. The [bus check](MAIN-POWER-REVIEW.md#i2c1-addresses-and-usb-startup) also explains why the single GPIO cannot qualify an exact sink contract.
+**I²C address correction** · [U83 on MAIN sheet 3](studio/MAIN/handoff/BETTY-MAIN.pdf#page=3) now has pin 2 on 3V3. AUX 01–06 uses 0x23, AUX 07–12 stays at 0x22, U82 moves to 0x24 with A2 high and U5 retains SafeMode 0x21. The HOST controller U103 uses 0x20 through U106. P17 requests the AC-only HOST supply. No STM32 or FPGA pins move. The [bus check](MAIN-POWER-REVIEW.md#i2c1-addresses-and-usb-startup) also explains why the single GPIO cannot qualify an exact sink contract.
 
-**USB power review** · On [MAIN sheet 36](studio/MAIN/handoff/BETTY-MAIN.pdf#page=36), U5 owns the CC shunts and local PP5V and PPHV capacitors. On [sheet 53](studio/MAIN/handoff/BETTY-MAIN.pdf#page=53) U91 still isolates the downstream bus at startup. The [calculation](MAIN-POWER-REVIEW.md#usb-controller-capacitance) covers initial tolerances only. Confirm the entire CC path, the protected load, the U85 image and the separate native PD design before release.
+**Power review** ? U5 must accept COMPUTER input through W13. The independent HOST output still needs current limiting, CC control and W15 on MAIN.
 
 | Project | Native sheets | Where to look |
 | --- | ---: | --- |
-| [MAIN](studio/MAIN/handoff/BETTY-MAIN.pdf) | 62 | Start at the root and the two audio maps. FLEX 01–12 identify U82 P00–P07 and P10–P13. AUX 01–06 use U83 and 07–12 use U84. Follow PD on 36 to the shared DC path on 53 and P48 on 55. PCIe occupies 49–51. [J108 on 49](studio/MAIN/handoff/BETTY-MAIN.pdf#page=49) mirrors USB J2. Pin 8 is CHASSIS. |
+| [MAIN](studio/MAIN/handoff/BETTY-MAIN.pdf) | 62 | Follow PD on 36 to the shared DC path on 53 and P48 on 55. Replace the computer interface on 49?51 and reconcile J108 against USB C3. |
 | [RPS](studio/RPS/handoff/BETTY-RPS.pdf) | 1 | W09 maps J2.2 to J109.1 and J2.3 to J109.2. Only the harness leaves cavities 1 and 4 empty. |
-| [USB](studio/USB/handoff/BETTY-USB.pdf) | 1 | W04 carries LEVEL, W08 carries signals and W13 carries VBUS. Follow the 18 GND contacts and SH down to the common return on J2. Identify the open Port A contacts and the reset hold on W08.19. |
+| [USB](studio/USB/handoff/BETTY-USB.pdf) | 1 | COMPUTER input on W13, HOST output on proposed W15, data and CC on W08. |
 | [TOP](studio/TOP/handoff/BETTY-TOP.pdf) | 4 | Read each socket's XLR and TRS destinations on MAIN J101. W01 numbering reverses. Check Main L on contacts 4 and 3. |
 | [BOT](studio/BOT/handoff/BETTY-BOT.pdf) | 4 | Follow the lower row to J102 in direct order. Check Main R on contacts 37 and 38. |
 | [HP](studio/HP/handoff/BETTY-HP.pdf) | 1 | Trace the stereo cue from MAIN U243 through J103 and W03. Follow the return via R226. |
@@ -34,7 +34,7 @@ All seven editable projects have refreshed TraceForge outputs. The Ethernet revi
 
 The [channel reference](studio/MAIN/review/channel-reference.pdf) combines RPS with a shortened reading copy of MAIN. Its bookmarks show the native sheet numbers. Use the full project for editing.
 
-**Review result** · Studio inspected all 74 native sheets with zero wire crossings and zero printed conflicts. All 130 contacts matched with no stale or unmapped projects. MAIN and USB retain engineering review items. The RPS drawing passed, with the module and harness parts excluded from fabricated footprint work. See the [review register](REVIEW.md) before authorizing layout or assembly.
+**Integration hold** ? The USB drawing is newer than MAIN. Validate the complete harness after both projects agree.
 
 ## Current drawings and placement context
 
@@ -44,7 +44,7 @@ The six custom PCBs and one purchased power assembly have 74 sheets, 1,650 compo
 | --- | ---: | ---: | ---: | ---: | --- |
 | 1 · [MAIN](studio/MAIN/BETTY-MAIN.kicad_pro) | 62 | 1,618 | 147 | 499 | Cross-check power, host clock and reset pages. Identify each phantom request and dual-mono path. |
 | 2 · [RPS](studio/RPS/BETTY-RPS.kicad_pro) | 1 | 3 | Purchased assembly | — | Identify the purchased module and trace both W09 contacts to J109. |
-| 3 · [USB](studio/USB/BETTY-USB.kicad_pro) | 1 | 9 | 8 | 50 | Separate W08 signals, W13 power and W04 level. Identify each held native connection. |
+| 3 ? [USB](studio/USB/BETTY-USB.kicad_pro) | 1 | 9 | 8 | 50 | Existing placement study only. Recheck W08, W13 and added W15 against C3. |
 | 4 · [TOP](studio/TOP/BETTY-TOP.kicad_pro) | 4 | 8 | 8 | 65 | Trace six XLR and TRS groups, W01 reversal and MAIN L. |
 | 5 · [BOT](studio/BOT/BETTY-BOT.kicad_pro) | 4 | 8 | 8 | 65 | Check channels 07–12, W02 direct order and MAIN R. |
 | 6 · [HP](studio/HP/BETTY-HP.kicad_pro) | 1 | 2 | 2 | 4 | Review the stereo jack, W03 and return path. |
@@ -57,7 +57,7 @@ These counts describe the current placement studies. All six KiCad boards had ze
 - **Fixed points** · Compare rear LINK openings, four fixing holes, J101–J114, service access, fan space and the panel STATUS lead with the [mechanical schedule](../mechanical/board-connectors.csv). The [MAIN positions](studio/MAIN/locations.csv) distinguish fixed parts from studies.
 - **Power** · Trace [W09, W13, source selection, the P48 rail and all twelve feeds](MAIN-POWER-REVIEW.md). Resolve the protection and DC conversion holds before approving full USB operation. Validate the independent inhibits for PHONES and Main. A current estimate cannot authorize powered operation.
 - **Analog** · Trace a complete input, line output and dual-mono AUX from [the channel reference](studio/MAIN/review/channel-reference.pdf). Review the default mute, discharge, switch truth table and local capacitors. Check the repeated instances against the reference before propagating a change.
-- **Digital** · Cross-probe U1 on [sheet 47](studio/MAIN/handoff/BETTY-MAIN.pdf#page=47), the host pages 49–51, U2, U3 and U6 against the [pin contract](pin_contract.py). Keep PCIe in reset while reference clock, rails, reset source and router remain under review. U1 A13 is the reset input. W08 contact 19 is the separate host reset boundary.
+- **Digital** ? Cross-probe U1 and the FX3 bus against the Vivado package report, verify the 50.4 MHz clock direction and confirm U2 host data and VBUS control.
 - **Placement** · Review the [STEP results](studio/3dmodels/placements.csv). C555 has a closer ground pad than supply pad at K5 and fails the orientation check. Its placement is unchanged. The OSC Y5 model has a body-only contact-plane result. Check its terminals against the selected package. Across all boards 21 models are simplified envelopes. Physical lead or mating fit cannot be inferred from their shapes.
 - **Evidence** · The [routed FPGA study](../fpga/reports/audit/host-c1.json) has 131,803 routed nets, zero routing errors and positive setup and hold margins. 96 LVCMOS18 pins and six dedicated GTP pins agree with MAIN. Review clock crossings, resets and external timing constraints. The live LINK, NETWORK and memory physical interfaces still need work. A successful Vivado route covers the FPGA study only.
 
@@ -65,9 +65,9 @@ These counts describe the current placement studies. All six KiCad boards had ze
 
 The [RPS interface](studio/RPS/handoff/BETTY-RPS.pdf) ends at the purchased supply and its harness mates. The enclosure uses one switched C14. W09 brings isolated DC to J109. The schematic assigns RPS J2.2 to J109.1 and J2.3 to J109.2. Review the [W09 design assumptions](README.md#power-entry-and-w09) and the installed module's mechanical clearances. Mains protection, bonding, isolation and thermal qualification require a qualified reviewer. Keep the assembly unpowered.
 
-## 3 · USB and level
+## 3 ? USB
 
-Read [the one-page drawing](studio/USB/handoff/BETTY-USB.pdf) with the [front-end review](USB-REVIEW.md). W04 uses three contacts for low, wiper and reference. W08 has 30 numbered conductors and a shield. W13 is the separate VBUS and return connection. Keep the stepped bracket, mounting holes, RV1 tabs and plug clearance in the fit review. Check the 0.15 mm nominal clearance at the level connector and the 0.45 mm gap from W08 to P2. C1 still has a held JHL8440 study. For the next drawing, use the [ASM2464PDX review](USB-REVIEW.md) and change the clock source on both boards together. Ten intentionally open receptacle signals must be resolved before routing. Do not bridge the drawing gap by matching names.
+Review [USB C3](USB-REVIEW.md) and check both cable orientations. W04 and the level knob belong to HP. Recheck bracket clearance, W08 bend radius and strain relief for W13 and W15.
 
 ## 4–5 · TOP and BOT
 
@@ -120,4 +120,4 @@ The numbered scope above defines the order. These checks apply again after board
 2. **FPGA** · Repeat affected simulations, constraints, implementation and timing once the physical interfaces are fixed. Resolve every held pin, CDC and reset disposition before approving a bitstream. Reopen hardware if the required pin map changes.
 3. **Firmware** · Rebuild STM32 Boot and Appli and the ESP32-C5 application with both SPIFFS images. Verify the update policy, pin assignments, paired rollback, connection authority and [binary protocol](../protocol/README.md). Refresh the combined audit after checking changed firmware inputs.
 4. **BETTY Control** · Check the complete Windows package and Android APK against the SPIFFS bytes. Verify phone and tablet use, file exchange, pairing, reconnection, and wired recovery. Use the [responsibility map](../docs/architecture/RESPONSIBILITIES.md) for boundaries.
-5. **BETTY Audio** · Resume the independent Windows recording and playback project. Verify the USB, PCIe and NETWORK paths and failure handling with Control closed. Hardware interoperability, ASIO, driver installation and signing need their own evidence.
+5. **BETTY Audio** ? Verify USB and Ethernet recording and playback with Control closed. Test failure handling, ASIO, installation and signing separately.

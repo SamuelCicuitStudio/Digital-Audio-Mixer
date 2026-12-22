@@ -21,8 +21,8 @@ module mac_rx #(parameter N=12, STREAM=0) (
     localparam [15:0] IP_LEN=52+4*N;
     localparam [7:0] CHANNELS=N;
     localparam [15:0] PORT=40112;
-    reg [7:0] control_ram [0:255];
-    reg [8:0] length,rd;
+    reg [7:0] control_ram [0:1513];
+    reg [10:0] length,rd;
     reg blocked,queued,running,invalid;
     reg [11:0] pos;
     reg [7:0] high;
@@ -54,7 +54,13 @@ module mac_rx #(parameter N=12, STREAM=0) (
     wire [11:0] offset=pos-12'd8;
     assign management=queued;
     assign last=queued && rd+1'b1==length;
-    assign head=control_ram[rd[7:0]];
+    // Preload byte zero before publication. A consume advances the
+    // synchronous RAM on that edge, including back-to-back reads.
+    reg [7:0] control_byte;
+    always @(posedge clk)
+        control_byte<=control_ram[queued && !last && consume ? rd+11'd1 :
+                                   queued ? rd : 11'd0];
+    assign head=control_byte;
     wire [527:0] header=frame[BYTES*8-1-:528];
     wire [63:0] sample=header[95:32];
     wire bad_pad;
@@ -101,8 +107,8 @@ module mac_rx #(parameter N=12, STREAM=0) (
         assign bad_pad=|padding;
     end endgenerate
     always @(posedge clk) begin
-        if(valid && running && offset<256 && !blocked)
-            control_ram[offset[7:0]]<=data;
+        if(valid && running && offset<1514 && !blocked)
+            control_ram[offset[10:0]]<=data;
         if(rst) begin
             pos<=0; running<=0; queued<=0; length<=0; rd<=0;
             audio<=0; malformed<=0; refused<=0; check<=0;
@@ -144,7 +150,7 @@ module mac_rx #(parameter N=12, STREAM=0) (
                         ip_check<=ip_sum[15:0]+ip_sum[23:16];
                         udp_check<=udp_sum[15:0]+udp_sum[23:16];
                     end
-                end else if(blocked || pos>268) refused<=1;
+                end else if(blocked) refused<=1;
                 else begin length<=pos-12; queued<=1; rd<=0; end
             end
             if(check==1) begin

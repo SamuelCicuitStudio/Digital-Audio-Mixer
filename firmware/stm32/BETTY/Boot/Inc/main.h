@@ -63,8 +63,8 @@ void Error_Handler(void);
 #define AFE_L_FAULT_N_GPIO_Port GPIOF
 #define SUP_IRQ_N_Pin GPIO_PIN_3
 #define SUP_IRQ_N_GPIO_Port GPIOG
-#define USB_DP_Pin GPIO_PIN_6
-#define USB_DP_GPIO_Port GPIOM
+#define HOST_DP_Pin GPIO_PIN_6
+#define HOST_DP_GPIO_Port GPIOM
 #define CODEC_MOSI_Pin GPIO_PIN_14
 #define CODEC_MOSI_GPIO_Port GPIOE
 #define SD_CMD_Pin GPIO_PIN_2
@@ -75,8 +75,8 @@ void Error_Handler(void);
 #define ADC0_CS_N_GPIO_Port GPIOF
 #define AFE_L_CS_N_Pin GPIO_PIN_0
 #define AFE_L_CS_N_GPIO_Port GPIOF
-#define USB_DM_Pin GPIO_PIN_5
-#define USB_DM_GPIO_Port GPIOM
+#define HOST_DM_Pin GPIO_PIN_5
+#define HOST_DM_GPIO_Port GPIOM
 #define LOAD_TCK_Pin GPIO_PIN_0
 #define LOAD_TCK_GPIO_Port GPIOG
 #define CODEC_MISO_Pin GPIO_PIN_13

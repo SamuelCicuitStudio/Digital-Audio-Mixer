@@ -24,7 +24,23 @@ set_output_delay -clock peer_clk -max 9.0 [get_ports {USB_REC0 USB_REC1}]
 set_property IOB TRUE [get_ports {DAC_SD0 DAC_SD1 USB_REC0 USB_REC1}]
 # Synchronizer inputs and SPI are asynchronous. Bound pad routing without
 # claiming an edge relationship to the STM32 or the safety controller.
+# MDC changes every 25 core cycles. Bound data, output enable and reset.
+set_max_delay -datapath_only 12.000 -from [get_clocks core] -to [get_ports {NET_MDC NET_MDIO NET_RESET_N}]
 set_max_delay -datapath_only 7.000 -from [get_ports {RESET HW_MUTE AUDIO_PERMIT CLOCK_LOCK POWER_GOOD BROWNOUT_N AFE_FAULT_N THERM_TRIP_N WATCHDOG_OK CTRL_READY HOST_ALIVE SUP_CS_N SUP_SCK SUP_MOSI}]
 set_max_delay -datapath_only 7.000 -from [get_ports {RAM_DQ* RAM_RWDS NET_MDIO LA_MDIO LB_MDIO}]
-set_max_delay -datapath_only 7.000 -from [get_ports {SYNC_IN NET_RX_* NET_INT_N LA_RX_* LA_INT_N LB_RX_* LB_INT_N}]
+set_max_delay -datapath_only 7.000 -from [get_ports {SYNC_IN NET_INT_N LA_RX_* LA_INT_N LB_RX_* LB_INT_N}]
+# Front NETWORK only. Provisional 2 ns centre, +/-0.75 ns aggregate
+# uncertainty in the incoming data boundary relative to each RXC edge.
+create_clock -name net_rx -period 8.000 [get_ports NET_RX_CLK]
+set_input_delay -clock net_rx -min 1.250 [get_ports {NET_RX_D* NET_RX_CTRL}]
+set_input_delay -clock net_rx -max 2.750 [get_ports {NET_RX_D* NET_RX_CTRL}]
+set_input_delay -clock net_rx -clock_fall -add_delay -min 1.250 [get_ports {NET_RX_D* NET_RX_CTRL}]
+set_input_delay -clock net_rx -clock_fall -add_delay -max 2.750 [get_ports {NET_RX_D* NET_RX_CTRL}]
+# Forwarded GTX is edge aligned. Model PHY capture 2 ns later with
+# 1 ns reserved on each side for aperture, skew and delay variation.
+create_generated_clock -name net_tx -source [get_ports CORE_CLK] -edges {1 2 3} -edge_shift {2.000 2.000 2.000} [get_ports NET_GTX_CLK]
+set_output_delay -clock net_tx -min -1.000 [get_ports {NET_TX_CTRL NET_TX_D*}]
+set_output_delay -clock net_tx -max 1.000 [get_ports {NET_TX_CTRL NET_TX_D*}]
+set_output_delay -clock net_tx -clock_fall -add_delay -min -1.000 [get_ports {NET_TX_CTRL NET_TX_D*}]
+set_output_delay -clock net_tx -clock_fall -add_delay -max 1.000 [get_ports {NET_TX_CTRL NET_TX_D*}]
 set_max_delay -datapath_only 12.000 -from [get_clocks core] -to [get_ports {SUP_MISO SUP_IRQ_N CORE_ALIVE DIAG_FAULT DIAG_READY DIAG_DEADLINE}]

@@ -71,7 +71,6 @@ let picks=[];
 let focus="ALL",mode="inside",selected="",heading=-.38,tilt=.89,zoom=1,pan=[0,0],drag=null,parts=[],hit,queued=false,ratio,project,sw,sh;
 const clr=s=>s.match(/[a-f0-9]{2}/ig).map(v=>parseInt(v,16));
 const lampStates=[
- ["#44e1db","Cyan · Native audio target"],
  ["#4485ff","Blue · USB audio"],
  ["#37d37e","Green · Ethernet audio"],
  ["#fff5de","White · Local mix"],
@@ -150,7 +149,7 @@ async function load(){
   const v=new Float32Array(3*n),ids=new Uint16Array(3*m);
   for(let a=0;a<v.length;a++,j+=2)v[a]=view.getInt16(j,true)/100;
   for(let a=0;a<ids.length;a++,j+=2)ids[a]=view.getUint16(j,true);
-  parts.push({b,k,type,v,ids,lens:k==="STATUS"&&color===lampStates[0][0],c:clr(color),i:parts.length+1,t:new Float32Array(v.length)});
+  parts.push({b,k,type,v,ids,lens:k==="STATUS"&&color==="#44e1db",c:clr(color),i:parts.length+1,t:new Float32Array(v.length)});
  }
  if(j!==view.byteLength)throw Error("Unexpected mesh data");
  new ResizeObserver(draw).observe(can);
@@ -248,7 +247,7 @@ function annotations(scale){
   const a=model.access;
   ctx.save();
   for(const p of ports){
-   const usb=["THUNDERBOLT","USB-C"].includes(p.key),dia=a.diameters[p.key];
+   const usb=["COMPUTER","USB-C"].includes(p.key),dia=a.diameters[p.key];
    if(!usb&&!dia)continue;
    const [x,y]=project([p.X,p.D,p.Y],p.board);
    const color=p.key==="LEVEL"?"#f4d266":usb?"#5ffae1":"#a4c7e6";
@@ -404,7 +403,7 @@ function info(){
    out+='<div class="note">One switched IEC entry feeds CN1. Hide Service space to inspect the supply connectors.</div>';
    out+='<div class="warn">Unpowered study only. No mains harness shown. Fan clearance with wiring, isolation and cooling still need review.</div>';
   }
-  if(["ALL","STRIP"].includes(focus)&&!["ac","bay"].includes(mode))out+='<div class="warn"><b>Two front sockets</b><br>Left · PCIe audio on AC. Right · USB audio, PD or accessories. Two 18 × 12 mm plug gauges leave '+model.access.pair+' mm between them. Select Plug clearance to inspect the front.</div>';
+  if(["ALL","STRIP"].includes(focus)&&!["ac","bay"].includes(mode))out+='<div class="warn"><b>Two front sockets</b><br>Left · COMPUTER for USB 3.0 audio and PD input. Right · HOST for AC-powered accessories. Two 18 × 12 mm plug gauges leave '+model.access.pair+' mm between them. Select Plug clearance to inspect the front.</div>';
   for(const k of keys.filter(active))out+=button(k,k,size(k)+" mm",boards[k].color);
   if(focus==="ALL")out+=button("STRIP","Front cluster","Inspect stack","#62758a");
  }

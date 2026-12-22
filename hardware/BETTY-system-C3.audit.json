@@ -1,0 +1,888 @@
+{
+  "sha256": {
+    "../controller/contacts.csv": "0f2c33a6a11bbfdadbeb94819e161f696c4f49b4d1051e45c8bc977bf160b09e",
+    "../studio/USB/W08.csv": "e2f78c5e991b0cc7f696475460d52307c342ed0cb0cfe963f4bbe681bbad375a",
+    "../../fpga/contracts/fx3.csv": "f33ccd7be7238a80c150c7d23d6cd45e156fa22fbece7afe3b3001c04676d5b4",
+    "../../docs/architecture/HOST-TRANSPORT.md": "9392ed26d75470226b7b534a98b5a3436011630a7f98b3cc098dfe0fd9f2922d",
+    "../../docs/architecture/CONTROL-PLAN.md": "a745c15cda07dc85acb9bb5c70307eb43474c2643f42a1d8287659c96fee1a6a",
+    "../../docs/architecture/USB-POWER.md": "fdc02b5e03efbd1590ef358a33666b3a0ba89d4c62c64b9c203bf123b352e24c",
+    "../../firmware/stm32/Policy/power_policy.c": "06bf15d9dd2af53226113877057aaba5f61980d63519fb57624c9189c826046d",
+    "../../fpga/experiments/power/betty_power_lease.v": "c79ef8159f0c863075c617960510d1856eb096b83573a74738ed042d59d947a7",
+    "../../mechanical/BOARD-FIT.md": "faaf716c95173e7f5421b2d1f1983e59757a6f13d6b2e1fa60b70e54bf8e4b69",
+    "../usb-budget.csv": "b583f0be88b415785a2412f7a9513933eccd6e5c6cd300d35d13b3d585653d3e",
+    "current-sources.md": "892e0985ca9490b6a73fbae5930f35b6e6e8ce55e9f9c675771e6818aac1a67b",
+    "../MAIN-POWER-REVIEW.md": "6fd3e4cc5f2f58391081c858d3214a11a59a9c43511196293b11f0add53edf22",
+    "../studio/USB/README.md": "490b4bb524cf4f533271ca8f5ad0cb817f3f4dfeb9439128875e3e90c2f66c75",
+    "../../fpga/rtl/top/betty_system.v": "a3664d5d89b5f3dea66947cfda4bb4404fd4aa5ff771abd483b3f3f600dbe4b7",
+    "../../fpga/rtl/top/betty_strip.v": "9ba742e45226ff21894de7cbcdfb5e0282698ddf740f33da76ab56625f2c3a18",
+    "../../fpga/rtl/mixer/system_mixer.v": "aaead2517ad4d50ac03452618589be0f0a920ce4e5450e2e11984ad610f50d77",
+    "../../fpga/rtl/audio_interfaces/fx3_pcm.v": "d5bece501d141239d353f231dfa3f8b33f9d869a4a34837238003d73e3c25639",
+    "../../firmware/fx3/stream.c": "bb82a5ca445af77ff91739ce059ad56c18b797fc4d664a792e13ea7ee4f6a982",
+    "../../firmware/fx3/uac2.c": "de63eae2b81cf60bbe9ddac5e9738dca38c00418698de38531c249e1f7a2c57b",
+    "../../software/BETTY-Audio/src/usb/packets.hpp": "6d609947f4750284309a8792ced9f99c89858742965ba2efda750c49c9cd3d0e",
+    "../source/BETTY-MAIN.json": "2d2bd23c3b504c333a7297d1b8bdac9202ddea5057edda24df6fb0a73aaaa888",
+    "../controller/fx3-package.csv": "7911123ea7c0baa9817db34c021c4221ef593f12cba1e6f1f21be9adbe0a274f",
+    "../controller/fx3-bypass.csv": "888c0f524490c3af816b6a2820ffc56532be201e6c74847295d15690f8a22a99",
+    "../u85-policy.json": "8fc6046f4f6c6c716eb155f72802dce662204bce15c9369dcc5f355deda32a30",
+    "../u104-policy.json": "a78ff0669ee89ceae0e2fdf0ab4e686f9b492c893528cac891e3f9f0d55094dc",
+    "../studio/MAIN/netlist.xml": "3b9dd86bfafa03b4226c437cfdd117e29c14dcdede7a03fc25a699ad87f5b407",
+    "../studio/CORE/netlist.xml": "6b90e5259987cccb664123c5b8ef7d097c34d2a488a04e1ddcdc73bc19288562",
+    "../studio/TOP/netlist.xml": "0efb279295b6488697dc4e73c91bc8cd24e7086e1d5edc3c4a800d41b68de35e",
+    "../studio/BOT/netlist.xml": "8efe7c79c31fb2f9bd114322a732e1280bfa3049be9e5727fcb26940f77eb48b",
+    "../studio/USB/netlist.xml": "fdf7a2a7dfc89539027b17e903f97390020c39856f79431051b62de789c9ede2",
+    "../studio/HP/netlist.xml": "643b5b004adf4396c3470c5011f2a561b9a6a51f866d08e8a498c42198e76ddf",
+    "../studio/NET/netlist.xml": "ccda7fb35248bb37b95f9c6e8ff4faeceb460ccf1489ab3ca58717a7fe580834",
+    "../studio/RPS/netlist.xml": "ce052b1812c9af2763e5d3e0491a148e762a3ff387a47ca4372baf6ddaf7b960",
+    "../studio/harness.csv": "2e74eb144763b1d4e94b702464062bf556878cd83ffd408e73676d2e847e90d2"
+  },
+  "cables": {
+    "W01": {
+      "ends": [
+        "TOP.J8",
+        "MAIN.J101"
+      ],
+      "contacts": 40,
+      "errors": []
+    },
+    "W02": {
+      "ends": [
+        "BOT.J8",
+        "MAIN.J102"
+      ],
+      "contacts": 40,
+      "errors": []
+    },
+    "W03": {
+      "ends": [
+        "HP.J2",
+        "MAIN.J103"
+      ],
+      "contacts": 3,
+      "errors": []
+    },
+    "W04": {
+      "ends": [
+        "HP.J3",
+        "MAIN.J104"
+      ],
+      "contacts": 3,
+      "errors": []
+    },
+    "W05": {
+      "ends": [
+        "NET.J2",
+        "MAIN.J105"
+      ],
+      "contacts": 9,
+      "errors": []
+    },
+    "W08": {
+      "ends": [
+        "USB.J2",
+        "MAIN.J108"
+      ],
+      "contacts": 31,
+      "errors": [
+        "USB.J2.29 expected USB_DM, found /HOST_DM",
+        "USB.J2.28 expected USB_DP, found /HOST_DP",
+        "USB.J2.21 expected HOST_TX_P, found /SS_TX1_P",
+        "USB.J2.20 expected HOST_TX_N, found /SS_TX1_N",
+        "USB.J2.18 expected PCIE_RX_P, found /SS_RX1_P",
+        "USB.J2.17 expected PCIE_RX_N, found /SS_RX1_N",
+        "USB.J2.15 expected HOST_REF_P, found /SS_TX2_P",
+        "USB.J2.14 expected HOST_REF_N, found /SS_TX2_N",
+        "USB.J2.12 expected HOST_RESET_N, found /SS_RX2_P",
+        "USB.J2.11 expected GND, found /SS_RX2_N",
+        "USB.J2.9 expected GND, found /PC_DM",
+        "USB.J2.8 expected GND, found /PC_DP",
+        "USB.J2.6 expected GND, found /HOST_CC1",
+        "USB.J2.5 expected GND, found /HOST_CC2"
+      ]
+    },
+    "W13": {
+      "ends": [
+        "USB.J4",
+        "MAIN.J113"
+      ],
+      "contacts": 2,
+      "errors": []
+    },
+    "W09": {
+      "ends": [
+        "RPS.J2",
+        "MAIN.J109"
+      ],
+      "contacts": 2,
+      "errors": []
+    }
+  },
+  "review": [
+    {
+      "subject": "BETTY / BOARD INTERCONNECT",
+      "question": "Which connectors and boards make up one BETTY?",
+      "reason": "Board ownership and the two CORE arrays constrain every subsequent path.",
+      "decision": "draw",
+      "pages": [
+        "BETTY / BOARD INTERCONNECT"
+      ],
+      "separate": [
+        "1_m",
+        "1_c",
+        "1_RPS",
+        "1_TOP",
+        "1_BOT",
+        "1_HP",
+        "1_rv",
+        "1_NET",
+        "1_USB",
+        "1_in",
+        "1_out",
+        "1_rgb",
+        "1_ram",
+        "1_cfg",
+        "1_jtag",
+        "1_time",
+        "1_store",
+        "1_dbg"
+      ]
+    },
+    {
+      "subject": "POWER DISTRIBUTION",
+      "question": "Which rail reaches each load?",
+      "reason": "Track intermediate conversion and separate the negative analog supply from the positive rail.",
+      "decision": "draw",
+      "pages": [
+        "POWER DISTRIBUTION"
+      ],
+      "separate": [
+        "2_ac",
+        "2_host",
+        "2_jack",
+        "2_pc",
+        "2_pd",
+        "2_guard",
+        "2_reg",
+        "2_bip",
+        "2_boost",
+        "2_ldo",
+        "2_prot",
+        "2_sel",
+        "2_r62",
+        "2_r63",
+        "2_r64",
+        "2_r65",
+        "2_r66",
+        "2_r67",
+        "2_services",
+        "2_u1",
+        "2_digital",
+        "2_eth",
+        "2_conv",
+        "2_misc",
+        "2_loads",
+        "2_feed"
+      ]
+    },
+    {
+      "subject": "SOURCE SELECTION / INPUT CURRENT",
+      "question": "Can either input reach the shared DC bus?",
+      "reason": "Assembly state and U91 bias determine whether a negotiated contract reaches the load.",
+      "decision": "draw",
+      "pages": [
+        "SOURCE SELECTION / INPUT CURRENT"
+      ],
+      "separate": [
+        "3_src0",
+        "3_D13",
+        "3_src1",
+        "3_D14",
+        "3_bus",
+        "3_ac",
+        "3_pc",
+        "3_patch",
+        "3_bias0",
+        "3_bias1"
+      ]
+    },
+    {
+      "subject": "POWER BUDGET / RAIL LIMITS",
+      "question": "Which current ceilings constrain simultaneous use?",
+      "reason": "A shared input, peak demand and nominal current limits cannot be treated as independent capacity.",
+      "decision": "draw",
+      "pages": [
+        "POWER BUDGET / RAIL LIMITS"
+      ],
+      "separate": []
+    },
+    {
+      "subject": "HARDWARE INHIBIT / RESET AND MUTE",
+      "question": "Which hardware conditions veto audio?",
+      "reason": "Digital power-good alone cannot qualify analog output.",
+      "decision": "draw",
+      "pages": [
+        "HARDWARE INHIBIT / RESET AND MUTE"
+      ],
+      "separate": [
+        "5_rail",
+        "5_a",
+        "5_b",
+        "5_c",
+        "5_d",
+        "5_checks",
+        "5_ctl",
+        "5_permit"
+      ]
+    },
+    {
+      "subject": "POWER ON / SOURCE TO AUDIO RELEASE",
+      "question": "When may audio be released?",
+      "reason": "Separate the new lease and readiness checks from reset release.",
+      "decision": "draw",
+      "pages": [
+        "POWER ON / SOURCE TO AUDIO RELEASE"
+      ],
+      "separate": []
+    },
+    {
+      "subject": "POWER OFF / CONTROLLED SHUTDOWN",
+      "question": "When may HOST power be removed?",
+      "reason": "Storage writes and phantom discharge need distinct completion checks.",
+      "decision": "draw",
+      "pages": [
+        "POWER OFF / CONTROLLED SHUTDOWN"
+      ],
+      "separate": []
+    },
+    {
+      "subject": "Fault response and restart",
+      "question": "Which functions survive a fault?",
+      "reason": "A hard power loss differs from software shutdown and transport loss.",
+      "decision": "draw",
+      "pages": [
+        "Fault response and restart"
+      ],
+      "separate": []
+    },
+    {
+      "subject": "CLOCK DISTRIBUTION",
+      "question": "Which source drives each clock domain?",
+      "reason": "PHY, converter, memory and FX3 timing have different owners.",
+      "decision": "draw",
+      "pages": [
+        "CLOCK DISTRIBUTION"
+      ],
+      "separate": [
+        "9_osc",
+        "9_clk",
+        "9_fp",
+        "9_conv",
+        "9_div",
+        "9_fr",
+        "9_lock",
+        "9_u15",
+        "9_stm",
+        "9_fx",
+        "9_mem",
+        "9_boot",
+        "9_phy0",
+        "9_y0",
+        "9_phy1",
+        "9_y1",
+        "9_phy2",
+        "9_y2",
+        "9_bias"
+      ]
+    },
+    {
+      "subject": "I2C BLOCK DIAGRAM",
+      "question": "What biases each I2C bus and who owns startup?",
+      "reason": "The main bus and private boot pair use different rail references.",
+      "decision": "draw",
+      "pages": [
+        "I2C BLOCK DIAGRAM"
+      ],
+      "separate": [
+        "10_cpu",
+        "10_clk",
+        "10_array",
+        "10_u5",
+        "10_eep",
+        "10_guard",
+        "10_e0",
+        "10_e1",
+        "10_e2",
+        "10_pr0",
+        "10_br0",
+        "10_pr1",
+        "10_br1",
+        "10_p",
+        "10_out",
+        "10_ac",
+        "10_h00",
+        "10_h01",
+        "10_h02",
+        "10_h03",
+        "10_h04",
+        "10_h05",
+        "10_h10",
+        "10_h11",
+        "10_h12",
+        "10_h13",
+        "10_h14",
+        "10_h15"
+      ]
+    },
+    {
+      "subject": "SPI AND SERIAL FLASH",
+      "question": "Which selected device supplies each serial return?",
+      "reason": "Keep both gain chains and local flash interfaces identifiable.",
+      "decision": "draw",
+      "pages": [
+        "SPI AND SERIAL FLASH"
+      ],
+      "separate": [
+        "11_cpu",
+        "11_u11",
+        "11_fp",
+        "11_boot",
+        "11_store",
+        "11_u13",
+        "11_u14",
+        "11_ADC0",
+        "11_ADC1",
+        "11_DAC0",
+        "11_DAC1",
+        "11_p00",
+        "11_p01",
+        "11_p02",
+        "11_p03",
+        "11_p04",
+        "11_p05",
+        "11_p10",
+        "11_p11",
+        "11_p12",
+        "11_p13",
+        "11_p14",
+        "11_p15",
+        "11_ret"
+      ]
+    },
+    {
+      "subject": "AUDIO INPUT / 12 CAPTURE CHANNELS",
+      "question": "Where does every FLEX input reach the FPGA?",
+      "reason": "Track all twelve channels through their own front ends and converter slots.",
+      "decision": "draw",
+      "pages": [
+        "AUDIO INPUT / 12 CAPTURE CHANNELS"
+      ],
+      "separate": [
+        "12_a",
+        "12_b",
+        "12_u1",
+        "12_j01",
+        "12_sw01",
+        "12_pre01",
+        "12_lp01",
+        "12_j02",
+        "12_sw02",
+        "12_pre02",
+        "12_lp02",
+        "12_j03",
+        "12_sw03",
+        "12_pre03",
+        "12_lp03",
+        "12_j04",
+        "12_sw04",
+        "12_pre04",
+        "12_lp04",
+        "12_j05",
+        "12_sw05",
+        "12_pre05",
+        "12_lp05",
+        "12_j06",
+        "12_sw06",
+        "12_pre06",
+        "12_lp06",
+        "12_j07",
+        "12_sw07",
+        "12_pre07",
+        "12_lp07",
+        "12_j08",
+        "12_sw08",
+        "12_pre08",
+        "12_lp08",
+        "12_j09",
+        "12_sw09",
+        "12_pre09",
+        "12_lp09",
+        "12_j10",
+        "12_sw10",
+        "12_pre10",
+        "12_lp10",
+        "12_j11",
+        "12_sw11",
+        "12_pre11",
+        "12_lp11",
+        "12_j12",
+        "12_sw12",
+        "12_pre12",
+        "12_lp12"
+      ]
+    },
+    {
+      "subject": "FPGA / DIGITAL AUDIO SIGNAL FLOW",
+      "question": "How are samples processed and routed?",
+      "reason": "Show internal DSP, USB stream ownership and the independent cue pair.",
+      "decision": "draw",
+      "pages": [
+        "FPGA / DIGITAL AUDIO SIGNAL FLOW"
+      ],
+      "separate": [
+        "13_in",
+        "13_eq",
+        "13_dyn",
+        "13_out",
+        "13_mix",
+        "13_live",
+        "13_src0",
+        "13_src1",
+        "13_src2",
+        "13_src3",
+        "13_arb",
+        "13_dst0",
+        "13_dst1",
+        "13_dst2",
+        "13_dst3"
+      ]
+    },
+    {
+      "subject": "AUDIO OUTPUT / 12 FLEX LINE AND AUX PATHS",
+      "question": "How does each jack choose line or mono headphones?",
+      "reason": "Each of twelve channels needs a distinct amplifier and selector.",
+      "decision": "draw",
+      "pages": [
+        "AUDIO OUTPUT / 12 FLEX LINE AND AUX PATHS"
+      ],
+      "separate": [
+        "14_u1",
+        "14_a",
+        "14_b",
+        "14_d01",
+        "14_amp01",
+        "14_sel01",
+        "14_p01",
+        "14_d02",
+        "14_amp02",
+        "14_sel02",
+        "14_p02",
+        "14_d03",
+        "14_amp03",
+        "14_sel03",
+        "14_p03",
+        "14_d04",
+        "14_amp04",
+        "14_sel04",
+        "14_p04",
+        "14_d05",
+        "14_amp05",
+        "14_sel05",
+        "14_p05",
+        "14_d06",
+        "14_amp06",
+        "14_sel06",
+        "14_p06",
+        "14_d07",
+        "14_amp07",
+        "14_sel07",
+        "14_p07",
+        "14_d08",
+        "14_amp08",
+        "14_sel08",
+        "14_p08",
+        "14_d09",
+        "14_amp09",
+        "14_sel09",
+        "14_p09",
+        "14_d10",
+        "14_amp10",
+        "14_sel10",
+        "14_p10",
+        "14_d11",
+        "14_amp11",
+        "14_sel11",
+        "14_p11",
+        "14_d12",
+        "14_amp12",
+        "14_sel12",
+        "14_p12"
+      ]
+    },
+    {
+      "subject": "AUDIO OUTPUT / MAIN AND STEREO PHONES",
+      "question": "Which DAC pairs feed house and headphones?",
+      "reason": "The dedicated stereo cue and level control differ from the twelve AUX taps.",
+      "decision": "draw",
+      "pages": [
+        "AUDIO OUTPUT / MAIN AND STEREO PHONES"
+      ],
+      "separate": [
+        "15_dac",
+        "15_sw",
+        "15_amp",
+        "15_hp",
+        "15_op0",
+        "15_j0",
+        "15_op1",
+        "15_j1",
+        "15_op2",
+        "15_op3",
+        "15_gate",
+        "15_rv",
+        "15_rc",
+        "15_mcu"
+      ]
+    },
+    {
+      "subject": "USB / ETHERNET / CONTROL PATHS",
+      "question": "Where do COMPUTER, HOST, Ethernet and radio terminate?",
+      "reason": "Separate the two USB data roles and distinguish management from audio.",
+      "decision": "draw",
+      "pages": [
+        "USB / ETHERNET / CONTROL PATHS"
+      ],
+      "separate": [
+        "16_pc",
+        "16_mux",
+        "16_fx",
+        "16_fp",
+        "16_host",
+        "16_pd",
+        "16_hpd",
+        "16_cpu",
+        "16_esp",
+        "16_net",
+        "16_phy"
+      ]
+    },
+    {
+      "subject": "COMPUTER / FPGA CAPTURE AND USB PROFILES",
+      "question": "Which samples reach a DAW in each USB profile?",
+      "reason": "Trace the stereo tap, twelve physical slots, timing metadata and logical returns independently.",
+      "decision": "draw",
+      "pages": [
+        "COMPUTER / FPGA CAPTURE AND USB PROFILES"
+      ],
+      "separate": [
+        "17_flex",
+        "17_main",
+        "17_stat",
+        "17_gpif",
+        "17_fx",
+        "17_multi",
+        "17_st",
+        "17_fb",
+        "17_daw",
+        "17_win",
+        "17_play",
+        "17_fp"
+      ]
+    },
+    {
+      "subject": "COMPUTER / FX3 POWER, CLOCK AND RESET",
+      "question": "What has to be stable before the FX3 starts?",
+      "reason": "Show the four filtered branches, unfiltered core and independent reset inputs.",
+      "decision": "draw",
+      "pages": [
+        "COMPUTER / FX3 POWER, CLOCK AND RESET"
+      ],
+      "separate": [
+        "18_five",
+        "18_reg",
+        "18_bridge",
+        "18_pll",
+        "18_rx",
+        "18_tx",
+        "18_io",
+        "18_clkrail",
+        "18_osc",
+        "18_reset",
+        "18_pg",
+        "18_strap"
+      ]
+    },
+    {
+      "subject": "COMPUTER / VBUS DETECTION AND FX3 ATTACH",
+      "question": "How does E11 lose power on unplug with AC still present?",
+      "reason": "Separate the raw sense divider from the switched supply.",
+      "decision": "draw",
+      "pages": [
+        "COMPUTER / VBUS DETECTION AND FX3 ATTACH"
+      ],
+      "separate": [
+        "19_raw",
+        "19_top",
+        "19_bottom",
+        "19_sense",
+        "19_pull",
+        "19_divide",
+        "19_low",
+        "19_switch",
+        "19_local",
+        "19_usb"
+      ]
+    },
+    {
+      "subject": "HOST / AC GRANT, POWER AND PD STARTUP",
+      "question": "How is HOST powered without drawing from COMPUTER?",
+      "reason": "Show the AC grant, separate policy, switched I2C and local EEPROM.",
+      "decision": "draw",
+      "pages": [
+        "HOST / AC GRANT, POWER AND PD STARTUP"
+      ],
+      "separate": [
+        "20_ac",
+        "20_exp",
+        "20_reg",
+        "20_ldo",
+        "20_bus",
+        "20_buf",
+        "20_pd",
+        "20_load",
+        "20_cc",
+        "20_boot"
+      ]
+    },
+    {
+      "subject": "HOST / LOSS OF AC AND RESTART INHIBIT",
+      "question": "Can a retained high request turn HOST back on after a fault?",
+      "reason": "Trace both asynchronous clear and the rising edge for rearming.",
+      "decision": "draw",
+      "pages": [
+        "HOST / LOSS OF AC AND RESTART INHIBIT"
+      ],
+      "separate": [
+        "21_input",
+        "21_sense",
+        "21_wd",
+        "21_edge",
+        "21_veto",
+        "21_latch",
+        "21_and",
+        "21_buck",
+        "21_div"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "sheet": "SOURCE SELECTION / INPUT CURRENT",
+      "owner": "MAIN",
+      "connections": {
+        "L": "AC_24V",
+        "R": "24V_IN"
+      },
+      "ref": "D13",
+      "kind": "diode",
+      "pins": {
+        "L": "2",
+        "R": "1"
+      },
+      "held": false,
+      "value": "B560C-13-F"
+    },
+    {
+      "sheet": "SOURCE SELECTION / INPUT CURRENT",
+      "owner": "MAIN",
+      "connections": {
+        "L": "PD_PROTECTED",
+        "R": "24V_IN"
+      },
+      "ref": "D14",
+      "kind": "diode",
+      "pins": {
+        "L": "2",
+        "R": "1"
+      },
+      "held": true,
+      "value": "B560C-13-F"
+    },
+    {
+      "sheet": "SOURCE SELECTION / INPUT CURRENT",
+      "owner": "MAIN",
+      "connections": {
+        "T": "/PD_ALLOW",
+        "rail": "GND"
+      },
+      "ref": "R597",
+      "kind": "pulldown",
+      "pins": {
+        "T": "1",
+        "rail": "2"
+      },
+      "rail": "GND",
+      "held": false,
+      "value": "10K"
+    },
+    {
+      "sheet": "SOURCE SELECTION / INPUT CURRENT",
+      "owner": "MAIN",
+      "connections": {
+        "T": "/Map_DC_Rails/PortPower_Detail/PD_ILIM",
+        "rail": "GND"
+      },
+      "ref": "R596",
+      "kind": "pulldown",
+      "pins": {
+        "T": "1",
+        "rail": "2"
+      },
+      "rail": "GND",
+      "held": false,
+      "value": "6K49"
+    },
+    {
+      "sheet": "CLOCK DISTRIBUTION",
+      "owner": "CORE",
+      "connections": {
+        "T": "/Fabric/RAM_CK",
+        "rail": "GND"
+      },
+      "ref": "R289",
+      "kind": "pulldown",
+      "pins": {
+        "T": "1",
+        "rail": "2"
+      },
+      "rail": "GND",
+      "held": false,
+      "value": "10K"
+    },
+    {
+      "sheet": "I2C BLOCK DIAGRAM",
+      "owner": "MAIN",
+      "connections": {
+        "B": "/PD_SCL",
+        "rail": "3V3"
+      },
+      "ref": "R258",
+      "kind": "pullup",
+      "pins": {
+        "B": "1",
+        "rail": "2"
+      },
+      "rail": "3V3",
+      "held": false,
+      "value": "4K7"
+    },
+    {
+      "sheet": "I2C BLOCK DIAGRAM",
+      "owner": "MAIN",
+      "connections": {
+        "B": "/Map_Supervisor/Control_2/PD_BOOT_SCL",
+        "rail": "PD_LDO33"
+      },
+      "ref": "R561",
+      "kind": "pullup",
+      "pins": {
+        "B": "1",
+        "rail": "2"
+      },
+      "rail": "PD_LDO33",
+      "held": false,
+      "value": "2K2"
+    },
+    {
+      "sheet": "I2C BLOCK DIAGRAM",
+      "owner": "MAIN",
+      "connections": {
+        "B": "/PD_SDA",
+        "rail": "3V3"
+      },
+      "ref": "R257",
+      "kind": "pullup",
+      "pins": {
+        "B": "1",
+        "rail": "2"
+      },
+      "rail": "3V3",
+      "held": false,
+      "value": "4K7"
+    },
+    {
+      "sheet": "I2C BLOCK DIAGRAM",
+      "owner": "MAIN",
+      "connections": {
+        "B": "/Map_Supervisor/Control_2/PD_BOOT_SDA",
+        "rail": "PD_LDO33"
+      },
+      "ref": "R560",
+      "kind": "pullup",
+      "pins": {
+        "B": "1",
+        "rail": "2"
+      },
+      "rail": "PD_LDO33",
+      "held": false,
+      "value": "2K2"
+    },
+    {
+      "sheet": "HOST / LOSS OF AC AND RESTART INHIBIT",
+      "owner": "MAIN",
+      "connections": {
+        "L": "AC_24V",
+        "R": "/Map_DC_Rails/Phantom/AC_SENSE"
+      },
+      "ref": "R562",
+      "kind": "series",
+      "pins": {
+        "L": "1",
+        "R": "2"
+      },
+      "held": false,
+      "value": "68K"
+    },
+    {
+      "sheet": "HOST / LOSS OF AC AND RESTART INHIBIT",
+      "owner": "MAIN",
+      "connections": {
+        "T": "/Map_DC_Rails/Phantom/AC_SENSE",
+        "rail": "GND"
+      },
+      "ref": "R292",
+      "kind": "pulldown",
+      "pins": {
+        "T": "1",
+        "rail": "2"
+      },
+      "rail": "GND",
+      "held": false,
+      "value": "10K"
+    }
+  ],
+  "pages": [
+    "BETTY / BOARD INTERCONNECT",
+    "POWER DISTRIBUTION",
+    "SOURCE SELECTION / INPUT CURRENT",
+    "POWER BUDGET / RAIL LIMITS",
+    "HARDWARE INHIBIT / RESET AND MUTE",
+    "POWER ON / SOURCE TO AUDIO RELEASE",
+    "POWER OFF / CONTROLLED SHUTDOWN",
+    "Fault response and restart",
+    "CLOCK DISTRIBUTION",
+    "I2C BLOCK DIAGRAM",
+    "SPI AND SERIAL FLASH",
+    "AUDIO INPUT / 12 CAPTURE CHANNELS",
+    "FPGA / DIGITAL AUDIO SIGNAL FLOW",
+    "AUDIO OUTPUT / 12 FLEX LINE AND AUX PATHS",
+    "AUDIO OUTPUT / MAIN AND STEREO PHONES",
+    "USB / ETHERNET / CONTROL PATHS",
+    "COMPUTER / FPGA CAPTURE AND USB PROFILES",
+    "COMPUTER / FX3 POWER, CLOCK AND RESET",
+    "COMPUTER / VBUS DETECTION AND FX3 ATTACH",
+    "HOST / AC GRANT, POWER AND PD STARTUP",
+    "HOST / LOSS OF AC AND RESTART INHIBIT",
+    "Cable contact review"
+  ],
+  "pdfSHA256": "695a72f67f59cbf7d0cdf5b73cc2a92fcc6d6af90e346ce46240a09a20eaaa60",
+  "manifestSHA256": "7cb0e5ea71869d8f2bdca41d34a0b6c430cf6f4cfd92a47ed126fe9d7f7dfcde"
+}

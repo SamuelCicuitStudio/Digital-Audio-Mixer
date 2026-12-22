@@ -17,7 +17,7 @@ Open a board from its KiCad project, then use **View → 3D Viewer**. Keep the p
 | USB | 8 of 9 | 2 | USB-C opening, underside shaft, cables and stud clearances |
 | NET | 2 of 2 | 0 | Panel connector, locator posts and nine-contact harness |
 
-The 175 placements use 44 distinct STEP files. Six mounting holes are empty laminate features. The remaining 1,471 MAIN references and the JHL8440 study symbol on USB have no board location. USB U1 has neither a released footprint nor a model. The PCB reserves only a provisional area. The register lists the assigned patterns, including the unqualified power studies. External leads, plugs, nuts and fasteners are outside these component models.
+The placement study covers 175 placements and 44 distinct STEP files. Six mounting holes are empty laminate features. The counts describe the preserved PCB files only. Reconcile the [C3 board split and USB parts](../../controller/README.md) before using these models for clearance checks. External leads, plugs, nuts and fasteners are outside these component models.
 
 ## Findings from the saved boards
 

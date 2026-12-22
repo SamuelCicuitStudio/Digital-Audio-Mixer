@@ -3,26 +3,318 @@
   "bypassReview": [],
   "groups": [
     {
-      "id": "316ca0efda62",
-      "name": "Left    /    native on AC only                       Right    /    USB audio, control and PD                         W08    /    MAIN",
+      "id": "33a123e5d474",
+      "name": "J5 VBUS / surge clamp study",
       "blocks": [
-        "U1"
+        "D1"
       ],
       "anchors": [
-        "U1",
-        "J5",
-        "J1",
-        "J2",
+        "D1"
+      ],
+      "references": [
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "D1"
+      ],
+      "circuitSheets": [
+        "BETTY-USB"
+      ],
+      "interfaces": {},
+      "pcbNotes": [],
+      "pinNetworks": [
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "D1.4": "IN",
+            "D1.5": "IN",
+            "D1.6": "IN"
+          },
+          "components": [
+            "C11",
+            "C12",
+            "C13",
+            "C14"
+          ],
+          "supplyPads": {
+            "C11": "C11.1",
+            "C12": "C12.1",
+            "C13": "C13.1",
+            "C14": "C14.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "D1.1",
+            "D1.2",
+            "D1.3",
+            "D1.7"
+          ],
+          "rail": "VBUS",
+          "return": "GND",
+          "wirePaths": {},
+          "wirePathsVerified": true
+        }
+      ],
+      "source": "schematic"
+    },
+    {
+      "id": "2265f5336d7b",
+      "name": "J1 HOST / USB 2 ESD",
+      "blocks": [
+        "D2"
+      ],
+      "anchors": [
+        "D2"
+      ],
+      "references": [
+        "D2"
+      ],
+      "circuitSheets": [
+        "BETTY-USB"
+      ],
+      "interfaces": {
+        "HOST_DM": [
+          "J1",
+          "J2"
+        ],
+        "HOST_DP": [
+          "J1",
+          "J2"
+        ]
+      },
+      "pcbNotes": [],
+      "pinNetworks": [],
+      "source": "schematic"
+    },
+    {
+      "id": "bed7abeac56e",
+      "name": "J5 COMPUTER / USB 2 ESD",
+      "blocks": [
+        "D3"
+      ],
+      "anchors": [
+        "D3"
+      ],
+      "references": [
+        "D3"
+      ],
+      "circuitSheets": [
+        "BETTY-USB"
+      ],
+      "interfaces": {
+        "PC_DM": [
+          "J2",
+          "J5"
+        ],
+        "PC_DP": [
+          "J2",
+          "J5"
+        ]
+      },
+      "pcbNotes": [],
+      "pinNetworks": [],
+      "source": "schematic"
+    },
+    {
+      "id": "493d650d8d15",
+      "name": "HOST / STM32 and 5 V output",
+      "blocks": [
+        "J1"
+      ],
+      "anchors": [
+        "J1"
+      ],
+      "references": [
+        "J1"
+      ],
+      "circuitSheets": [
+        "BETTY-USB"
+      ],
+      "interfaces": {
+        "HOST_CC1": [
+          "J2"
+        ],
+        "HOST_CC2": [
+          "J2"
+        ],
+        "HOST_DM": [
+          "D2",
+          "J2"
+        ],
+        "HOST_DP": [
+          "D2",
+          "J2"
+        ]
+      },
+      "pcbNotes": [],
+      "pinNetworks": [],
+      "source": "schematic"
+    },
+    {
+      "id": "454763061e4b",
+      "name": "W08 / MAIN J108",
+      "blocks": [
+        "J2"
+      ],
+      "anchors": [
+        "J2"
+      ],
+      "references": [
+        "J2"
+      ],
+      "circuitSheets": [
+        "BETTY-USB"
+      ],
+      "interfaces": {
+        "CC1": [
+          "J5"
+        ],
+        "CC2": [
+          "J5"
+        ],
+        "HOST_CC1": [
+          "J1"
+        ],
+        "HOST_CC2": [
+          "J1"
+        ],
+        "HOST_DM": [
+          "D2",
+          "J1"
+        ],
+        "HOST_DP": [
+          "D2",
+          "J1"
+        ],
+        "PC_DM": [
+          "D3",
+          "J5"
+        ],
+        "PC_DP": [
+          "D3",
+          "J5"
+        ],
+        "SS_RX1_N": [
+          "J5"
+        ],
+        "SS_RX1_P": [
+          "J5"
+        ],
+        "SS_RX2_N": [
+          "J5"
+        ],
+        "SS_RX2_P": [
+          "J5"
+        ],
+        "SS_TX1_N": [
+          "J5"
+        ],
+        "SS_TX1_P": [
+          "J5"
+        ],
+        "SS_TX2_N": [
+          "J5"
+        ],
+        "SS_TX2_P": [
+          "J5"
+        ]
+      },
+      "pcbNotes": [],
+      "pinNetworks": [],
+      "source": "schematic"
+    },
+    {
+      "id": "ea02801aadb2",
+      "name": "W13 / PD input to MAIN J113",
+      "blocks": [
+        "J4"
+      ],
+      "anchors": [
         "J4"
       ],
       "references": [
-        "C1",
-        "C2",
-        "J1",
-        "J2",
-        "J4",
-        "J5",
-        "U1"
+        "J4"
+      ],
+      "circuitSheets": [
+        "BETTY-USB"
+      ],
+      "interfaces": {},
+      "pcbNotes": [],
+      "pinNetworks": [],
+      "source": "schematic"
+    },
+    {
+      "id": "085aa91a4e43",
+      "name": "COMPUTER / FX3 and PD input",
+      "blocks": [
+        "J5"
+      ],
+      "anchors": [
+        "J5"
+      ],
+      "references": [
+        "J5"
+      ],
+      "circuitSheets": [
+        "BETTY-USB"
+      ],
+      "interfaces": {
+        "CC1": [
+          "J2"
+        ],
+        "CC2": [
+          "J2"
+        ],
+        "PC_DM": [
+          "D3",
+          "J2"
+        ],
+        "PC_DP": [
+          "D3",
+          "J2"
+        ],
+        "SS_RX1_N": [
+          "J2"
+        ],
+        "SS_RX1_P": [
+          "J2"
+        ],
+        "SS_RX2_N": [
+          "J2"
+        ],
+        "SS_RX2_P": [
+          "J2"
+        ],
+        "SS_TX1_N": [
+          "J2"
+        ],
+        "SS_TX1_P": [
+          "J2"
+        ],
+        "SS_TX2_N": [
+          "J2"
+        ],
+        "SS_TX2_P": [
+          "J2"
+        ]
+      },
+      "pcbNotes": [],
+      "pinNetworks": [],
+      "source": "schematic"
+    },
+    {
+      "id": "bfde4c341e0c",
+      "name": "W15 / 5 V from MAIN J115",
+      "blocks": [
+        "J6"
+      ],
+      "anchors": [
+        "J6"
+      ],
+      "references": [
+        "J6"
       ],
       "circuitSheets": [
         "BETTY-USB"
@@ -34,16 +326,21 @@
     }
   ],
   "referenceGroup": {
-    "C1": "316ca0efda62",
-    "C2": "316ca0efda62",
-    "J1": "316ca0efda62",
-    "J2": "316ca0efda62",
-    "J4": "316ca0efda62",
-    "J5": "316ca0efda62",
-    "U1": "316ca0efda62"
+    "C11": "33a123e5d474",
+    "C12": "33a123e5d474",
+    "C13": "33a123e5d474",
+    "C14": "33a123e5d474",
+    "D1": "33a123e5d474",
+    "D2": "2265f5336d7b",
+    "D3": "bed7abeac56e",
+    "J1": "493d650d8d15",
+    "J2": "454763061e4b",
+    "J4": "ea02801aadb2",
+    "J5": "085aa91a4e43",
+    "J6": "bfde4c341e0c"
   },
   "moduleUnits": [],
   "parallelInterfaces": [],
   "matchingInventories": [],
-  "pageDecision": "One A4 sheet holds 7 parts. With an A3 limit, a 1.27 mm label is about 6.53 px at the smallest whole-page view on a 1920 x 1080 display. The compact drawing passed layout and connectivity checks, so the search stopped early. The selected drawing has 0 label fallbacks, 0 print conflicts and 0 wire crossings."
+  "pageDecision": "One A3 sheet holds 12 parts. With an A3 limit, a 1.27 mm label is about 3.27 px at the smallest whole-page view on a 1920 x 1080 display. About 1.84x zoom reaches the 6 px review target. The requested sheet structure takes priority. The selected drawing has 16 label fallbacks, 0 print conflicts and 0 wire crossings. The signal guide fits only in the review viewer for BETTY-USB."
 }

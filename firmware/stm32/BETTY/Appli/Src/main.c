@@ -33,6 +33,9 @@
 #include "control.h"
 #include "cooling.h"
 #include "live_spi.h"
+#include "phy.h"
+#include "wired.h"
+#include "pd_monitor.h"
 
 /* USER CODE END Includes */
 
@@ -55,12 +58,15 @@
 
 /* USER CODE BEGIN PV */
 static struct setup_key wifi_key;
-/* One-shot debugger request. No automatic SPI traffic or output permission. */
-static volatile bool c1_probe_requested;
-static volatile bool c1_probe_valid;
-static volatile uint8_t c1_sample[8];
+/* Bench request only. Verify latched straps via MDIO before use. */
+static volatile bool phy_requested;
+static struct betty_phy front_phy;
+static struct wired_port front_mailbox;
+/* Match the FPGA reset identity on an isolated test cable only. */
+static struct wired_address front_address = {{2,0,0,0,0,1},{192,0,2,1}};
 static volatile bool live_probe_requested, live_probe_valid;
-static volatile uint32_t live_probe_status, live_probe_native;
+static volatile uint32_t live_probe_status, live_probe_usb;
+static volatile uint32_t live_probe_power, live_probe_limited;
 /* Inspection only until the supervised radio command service is integrated. */
 static volatile enum setup_action last_setup_action;
 
@@ -70,6 +76,11 @@ static bool cooling_hw;
 static volatile struct cooling fan_telemetry;
 static volatile struct plan load_request;
 static volatile struct dc_monitor dc_telemetry;
+static volatile bool pd_probe_requested;
+static struct betty_pd_monitor pd_monitor;
+static volatile struct betty_pd_observation pd_telemetry;
+static volatile bool host_pd_probe_requested;
+static volatile enum betty_host_pd_result host_pd_telemetry;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -80,43 +91,26 @@ static volatile struct dc_monitor dc_telemetry;
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
 
-static bool c1_read_byte(uint8_t command, uint8_t *value)
+static bool live_exchange(void *context, uint8_t tx[8], uint8_t rx[8])
 {
-  // One byte per NSS pulse. A second transaction clocks out the pending reply.
-  uint8_t discard, dummy = 0;
-  return HAL_SPI_TransmitReceive(&hspi1, &command, &discard, 1, 3) == HAL_OK &&
-         HAL_SPI_TransmitReceive(&hspi1, &dummy, value, 1, 3) == HAL_OK;
+  return HAL_SPI_TransmitReceive((SPI_HandleTypeDef *)context, tx, rx,
+                                 BETTY_LIVE_BYTES, 3) == HAL_OK;
 }
 
-void betty_c1_probe(void)
-{
-  // This is a diagnostic image ID, never a power or audio authorization.
-  uint8_t id = 0, pending[8];
-  c1_probe_valid = false;
-  if (!c1_read_byte(0xa5, &id) || id != 0xc1) return;
-  for (unsigned i = 0; i < sizeof pending; ++i)
-    if (!c1_read_byte((uint8_t)(0x10u+i), &pending[i])) return;
-  for (unsigned i = 0; i < sizeof pending; ++i) c1_sample[i] = pending[i];
-  c1_probe_valid = true;
-}
-
-/* Read-only inspection. Discard the first pipelined reply and check both
-   addresses and CRCs. A snapshot is never permission to start streaming. */
+/* Diagnostic only. USB FIFO status cannot grant power. */
 void betty_live_probe(void)
 {
-  uint8_t tx[BETTY_LIVE_BYTES], rx[BETTY_LIVE_BYTES];
-  uint32_t run, native;
+  struct betty_live_snapshot snapshot;
   live_probe_valid = false;
-  live_probe_status = live_probe_native = 0;
-  betty_live_frame(tx, false, BETTY_LIVE_RUN, 0);
-  if (HAL_SPI_TransmitReceive(&hspi1, tx, rx, BETTY_LIVE_BYTES, 3) != HAL_OK) return;
-  betty_live_frame(tx, false, BETTY_LIVE_NATIVE, 0);
-  if (HAL_SPI_TransmitReceive(&hspi1, tx, rx, BETTY_LIVE_BYTES, 3) != HAL_OK ||
-      !betty_live_reply(rx, BETTY_LIVE_RUN, &run)) return;
-  if (HAL_SPI_TransmitReceive(&hspi1, tx, rx, BETTY_LIVE_BYTES, 3) != HAL_OK ||
-      !betty_live_reply(rx, BETTY_LIVE_NATIVE, &native)) return;
-  live_probe_status = run;
-  live_probe_native = native;
+  live_probe_status = live_probe_usb = 0;
+  live_probe_power = live_probe_limited = 0;
+  const uint32_t start = HAL_GetTick();
+  if (!betty_live_read_snapshot(&snapshot, live_exchange, &hspi1) ||
+      HAL_GetTick() - start > 2u) return;
+  live_probe_status = snapshot.run;
+  live_probe_usb = snapshot.usb;
+  live_probe_power = snapshot.power_lease;
+  live_probe_limited = snapshot.limited_lease;
   live_probe_valid = true;
 }
 
@@ -125,10 +119,22 @@ void HAL_GPIO_EXTI_Callback(uint16_t pin)
   if (pin == FAN_TACH_Pin) ++tach_edges;
 }
 
+static unsigned u5_read(void *bus, uint8_t reg, uint8_t *data, unsigned size)
+{
+  return HAL_I2C_Mem_Read(bus, BETTY_U5_ADDR << 1, reg, I2C_MEMADD_SIZE_8BIT,
+                          data, (uint16_t)size, 10) == HAL_OK ? size : 0;
+}
+
+static unsigned u103_read(void *bus, uint8_t reg, uint8_t *data, unsigned size)
+{
+  return HAL_I2C_Mem_Read(bus, BETTY_U103_ADDR << 1, reg, I2C_MEMADD_SIZE_8BIT,
+                          data, (uint16_t)size, 10) == HAL_OK ? size : 0;
+}
+
 static bool u82_read(uint8_t reg, uint8_t *value)
 {
   // HAL uses the shifted 7-bit address. Never write the shared request latches.
-  return HAL_I2C_Mem_Read(&hi2c1, 0x20u << 1, reg, I2C_MEMADD_SIZE_8BIT,
+  return HAL_I2C_Mem_Read(&hi2c1, BETTY_U82_ADDR << 1, reg, I2C_MEMADD_SIZE_8BIT,
                           value, 1, 3) == HAL_OK;
 }
 
@@ -158,7 +164,16 @@ static void sample_bay(uint32_t now)
   static struct supervisor power;
   static const struct limits unqualified = {0};
   static const struct snapshot unavailable = {0};
-  load_request = betty_supervise(&power, &unqualified, &unavailable, &fan, &dc, HAL_GetTick(), false);
+  struct plan requested = betty_supervise(&power, &unqualified, &unavailable, &fan, &dc, HAL_GetTick(), false);
+  load_request = requested;
+  static struct betty_watchdog watchdog;
+  struct betty_live_snapshot status = {0};
+  const uint32_t start = HAL_GetTick();
+  bool fresh = requested.fpga && !watchdog.tripped &&
+               betty_live_read_snapshot(&status, live_exchange, &hspi1);
+  bool level = betty_watchdog_level(&watchdog, &requested, status.power_lease,
+      status.limited_lease, start, HAL_GetTick(), fresh);
+  HAL_GPIO_WritePin(MCU_WDI_GPIO_Port, MCU_WDI_Pin, level ? GPIO_PIN_SET : GPIO_PIN_RESET);
 }
 /* USER CODE END 0 */
 
@@ -197,7 +212,7 @@ int main(void)
   MX_SPI1_Init();
   MX_SPI2_Init();
   MX_SPI4_Init();
-  MX_USB_OTG_HS_PCD_Init();
+  MX_USB_OTG_HS_HCD_Init();
   MX_ADC1_Init();
   MX_I2C1_Init();
   MX_FLASH_Init();
@@ -217,9 +232,21 @@ int main(void)
 
     /* USER CODE BEGIN 3 */
     sample_bay(HAL_GetTick());
-    if (c1_probe_requested) {
-      c1_probe_requested = false;
-      betty_c1_probe();
+    if (pd_probe_requested) {
+      pd_probe_requested = false;
+      pd_telemetry = betty_pd_observe(&pd_monitor, u5_read, &hi2c1);
+    }
+    if (host_pd_probe_requested) {
+      host_pd_probe_requested = false;
+      host_pd_telemetry = betty_host_pd_observe(u103_read, &hi2c1);
+    }
+    betty_phy_service(&front_phy, phy_requested, BETTY_NET_PHY_ADDRESS, HAL_GetTick(),
+                      live_exchange, &hspi1);
+    if (!betty_wired_service(&front_mailbox, front_phy.gigabit, HAL_GetTick(),
+                             live_exchange, &hspi1, betty_wired_ipv4, &front_address)) {
+      phy_requested = false;
+      betty_phy_service(&front_phy, false, BETTY_NET_PHY_ADDRESS, HAL_GetTick(),
+                        live_exchange, &hspi1);
     }
     if (live_probe_requested) {
       live_probe_requested = false;

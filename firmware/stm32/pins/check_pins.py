@@ -8,14 +8,26 @@ import sys
 import xml.etree.ElementTree as ET
 
 root = Path(__file__).resolve().parents[2]
+if not __debug__:
+    raise SystemExit("Pin verification requires Python assertions")
 ioc = root / "stm32/BETTY/BETTY.ioc"
 settings = dict(row.split("=", 1) for row in ioc.read_text(encoding="utf-8-sig").splitlines()
                 if "=" in row and not row.startswith("#"))
 board = json.loads((root.parent / "hardware/source/BETTY-MAIN.json").read_text(encoding="utf8"))
-u2, = [dev for dev in board["intent"]["devices"] if dev["reference"] == "U2"]
+core = json.loads((root.parent / "hardware/source/BETTY-CORE.json").read_text(encoding="utf8"))
+u2, = [dev for dev in core["intent"]["devices"] if dev["reference"] == "U2"]
+with (root.parent/"hardware/controller/balls.csv").open(encoding="utf-8-sig") as stream:
+    spare = {r["ball"]:r for r in csv.DictReader(stream)
+             if r["part"]=="U2" and r["route"]=="MCU_GPIO_REVIEW"}
+assert len(spare)==92
 assert settings["Mcu.CPN"] == u2["part"] == "STM32H7S3L8H6"
 assert settings["ProjectManager.TargetToolchain"] == "CMake"
-expected = {p[0]: (p[1], p[2]) for p in u2["pins"] if p[2] and re.match(r"^P[A-Z]\d+", p[1])}
+package = {p[0]:(p[1],p[2]) for p in
+           (entry if isinstance(entry,list) else (entry["number"],entry["name"],entry.get("net"))
+            for entry in u2["pins"])}
+assert len(package)==len(u2["pins"])==225
+expected = {ball:(gpio,net) for ball,(gpio,net) in package.items()
+            if ball not in spare and net and re.match(r"^P[A-Z]\d+", gpio)}
 pad = {settings[f"Mcu.Pin{i}"].split("(")[0]: settings[f"Mcu.Pin{i}"]
        for i in range(int(settings["Mcu.PinsNb"])) if not settings[f"Mcu.Pin{i}"].startswith("VP_")}
 assert len(expected) == len(pad) == 60
@@ -63,14 +75,62 @@ for sai in (1,2):
     for mode in ("SAI_A_AsyncSlave","SAI_B_SyncSlave"):
         assert int(settings[f"SAI{sai}.SlotActive-{mode}"],16)&255==255
 # Test the published KiCad export independently of the Studio intent graph.
-xml = root.parent / "hardware/studio/MAIN/netlist.xml"
-nets = {(node.attrib["ref"], node.attrib["pin"]): net.attrib["name"].split("/")[-1]
-        for net in ET.parse(xml).iter("net") for node in net.findall("node")}
+def pin_map(name):
+    xml = root.parent / "hardware/studio" / name / "netlist.xml"
+    return {(node.attrib["ref"], node.attrib["pin"]): net.attrib["name"].split("/")[-1]
+            for net in ET.parse(xml).iter("net") for node in net.findall("node")}
+
+carrier, module = pin_map("MAIN"), pin_map("CORE")
+assert not (carrier.keys() & module.keys())
+nets = carrier | module
+with (root.parent/"hardware/controller/contacts.csv").open(encoding="utf-8-sig") as stream:
+    links = {r["MAIN"]+"."+r["site"]:r for r in csv.DictReader(stream)}
+for ball, row in spare.items():
+    site = links[row["main_contacts"]]
+    assert site["role"]=="MCU_GPIO_REVIEW" and site["core_endpoint"]=="U2."+ball
+    assert module["U2",ball] == module[site["CORE"],site["site"]] == row["signal"] == site["signal"]
+    assert carrier[site["MAIN"],site["site"]].startswith("unconnected-")
+mismatches = []
+for site in links.values():
+    if site["role"] == "active":
+        for board_id, table in (("MAIN", carrier), ("CORE", module)):
+            key = (site[board_id], site["site"])
+            if table.get(key) != site["signal"]:
+                mismatches.append(f"{board_id} {'.'.join(key)} {table.get(key)} expected {site['signal']}")
 for ball, (gpio, signal) in expected.items():
-    assert nets["U2", ball] == signal, (ball, gpio, signal, nets["U2", ball])
-for pin, signal in (("17","AC_SENSE"),("22","PD_SCL"),("23","PD_SDA")):
-    assert nets["U82",pin] == signal, (pin,signal)
+    if nets.get(("U2", ball)) != signal:
+        mismatches.append(f"U2.{ball} {gpio} {nets.get(('U2',ball))} expected {signal}")
+def check_carrier(ref, mapping):
+    for pin, signal in mapping.items():
+        actual=carrier.get((ref,str(pin)))
+        if actual!=signal:
+            mismatches.append(f"MAIN {ref}.{pin} {actual} expected {signal}")
+
+check_carrier("U82",{3:"3V3",2:"GND",21:"GND",17:"AC_SENSE",20:"HOST_REQ",22:"PD_SCL",23:"PD_SDA"})
+check_carrier("U86",{1:"AC_24V",14:"HOST_EN",16:"AC_24V"})
+check_carrier("U107",{1:"HOST_CLEAR_N",3:"WATCHDOG_3V3",5:"AC_SENSE"})
+check_carrier("U108",{1:"HOST_CLEAR_N",3:"HOST_REQ",5:"HOST_ARMED"})
+check_carrier("U109",{1:"HOST_ARMED",2:"HOST_REQ",4:"HOST_EN"})
+check_carrier("U106",{1:"3V3",2:"PD_SCL",3:"PD_SDA",5:"HOST_3V3",6:"HOST_SDA",7:"HOST_SCL",8:"HOST_3V3"})
+check_carrier("U103",{2:"HPD_LDO33",3:"GND",8:"HOST_SDA",9:"HOST_SCL",
+                      16:"HPD_BOOT_SDA",17:"HPD_BOOT_SCL",28:"HOST_CC1",29:"HOST_CC2"})
+check_carrier("U104",{5:"HPD_BOOT_SDA",6:"HPD_BOOT_SCL",7:"HPD_LDO33",8:"HPD_LDO33"})
 assert nets["U61","1"] == nets["C700","1"] == nets["C701","1"] == "24V_IN"
+policy = json.loads((root.parent/"hardware/u85-policy.json").read_text(encoding="utf8"))
+assert policy["i2ct"]["bus"]=="I2C1"
+monitor = (root/"stm32/Policy/pd_monitor.h").read_text()
+host_policy = json.loads((root.parent/"hardware/u104-policy.json").read_text(encoding="utf8"))
+addresses = dict(re.findall(r"^#define BETTY_(U\d+)_ADDR (0x[0-9a-fA-F]+)u$",monitor,re.M))
+assert int(addresses["U5"],16)==policy["i2ct"]["address_7bit"]==0x21
+assert int(addresses["U103"],16)==host_policy["i2ct"]["address_7bit"]==0x20
+assert int(addresses["U82"],16)==host_policy["enable"]["expander_7bit"]==0x24
+app=(src/"main.c").read_text()
+for ref in ("U5","U103","U82"):
+    body=app.split(f" {ref.lower()}_read(",1)[1].split("}",1)[0]
+    assert f"BETTY_{ref}_ADDR << 1" in body, ref
+print("PASS separate COMPUTER, HOST and expander addresses in STM32 and both policy files")
+for pin,net in (("8","PD_SDA"),("9","PD_SCL")):
+    assert carrier["U5",pin]==net
 # Verify that the exported pin assignments are used by the intended image.
 # GPIO labels can be present in a header even if the MSP init is missing.
 def sources(image):
@@ -86,12 +146,12 @@ assert "SupplySource" in settings["RCC.IPParameters"].split(",")
 assert settings["RCC.SupplySource"] == "PWR_LDO_SUPPLY"
 boot_msp = images["Boot"][1]["stm32h7rsxx_hal_msp"]
 assert re.findall(r"HAL_PWREx_ConfigSupply\s*\(\s*(\w+)\s*\)", boot_msp) == ["PWR_LDO_SUPPLY"]
-power = {p[0]: p[2] for p in u2["pins"]}
+power = {ball:net for ball,(_,net) in package.items()}
 for rail,balls in (("GND","H1 H2 G2"),("3V3","G7 G9 J7 J9 D9 F8"),("VCAP","L7 K11 F11 E6 D8")):
     for ball in balls.split():
         assert power[ball] == nets["U2",ball] == rail, (ball,rail)
 assert power["G1"] is None and nets["U2","G1"].startswith("unconnected-")
-print("PASS CubeMX, Boot and MAIN agree on LDO, VCAP, SMPS off and external USB supply")
+print("PASS CubeMX, Boot and CORE agree on LDO, VCAP, SMPS off and external USB supply")
 report = []
 for ball,(gpio,net) in expected.items():
     gpio = gpio.split("(")[0]
@@ -107,7 +167,10 @@ for ball,(gpio,net) in expected.items():
         assert macros[name+"_Pin"]=="GPIO_PIN_"+number and macros[name+"_GPIO_Port"]=="GPIO"+port, name
         if function.startswith("USB_"):
             assert "USB_OTG_HS_EMBEDDED_PHY" in files["usb_otg"]
-            assert "PCD_SPEED_HIGH" in files["usb_otg"]
+            assert settings[gpio+".Mode"] == "Internal_Phy_Host"
+            assert settings["USB_OTG_HS.VirtualMode"] == "Host_HS"
+            assert "HCD_SPEED_HIGH" in files["usb_otg"]
+            assert "HAL_HCD_Init(" in files["usb_otg"] and "HAL_PCD_Init(" not in files["usb_otg"]
             evidence = context+"/usb_otg.c (embedded PHY)"
         else:
             matches = []
@@ -159,6 +222,10 @@ for pin,label,net,*_ in u3["pins"]:
 assert len(report)==67
 evidence_file = Path(__file__).with_name("pin-evidence.csv")
 columns = ("device","contact","pad","net","function_or_peer","evidence")
+print("PASS STM32 hardware configuration, USB host PHY, SWD reservations, radio SDIO and enable")
+if mismatches:
+    raise SystemExit("KiCad export mismatch:\n"+"\n".join(mismatches))
+print("PASS 92 unassigned STM32 breakouts and active MAIN to CORE signal contacts")
 if "--report" in sys.argv:
     with evidence_file.open("w",encoding="utf8",newline="") as stream:
         writer = csv.writer(stream,lineterminator="\n")
@@ -166,6 +233,5 @@ if "--report" in sys.argv:
         writer.writerows(sorted(report))
 with evidence_file.open(encoding="utf8",newline="") as stream:
     assert list(map(tuple,csv.reader(stream)))==[columns,*sorted(report)], "Regenerate --report"
-print("PASS STM32 GPIO init, USB PHY selection, SWD reservations, radio SDIO and enable")
-print("PASS published MAIN connections, U82 AC sense and U61 input bypass")
-print("PASS MAIN U2 and BETTY.ioc agree on 60 pins" + (" including CubeMX re-export" if export else ""))
+print("PASS published MAIN connections, U82 AC sense, HOST grant, U103 boot and U61 input bypass")
+print("PASS CORE U2 and BETTY.ioc agree on 60 pins" + (" including CubeMX re-export" if export else ""))

@@ -1,0 +1,33 @@
+# Provisional GPIF II budget. Recheck FX3 I/O domain, trace delays and
+# register timing before board release. K4 is MRCC in bank 35.
+set_property -dict {PACKAGE_PIN E2 IOSTANDARD LVCMOS18} [get_ports {FX_DQ[0]}]
+set_property -dict {PACKAGE_PIN D2 IOSTANDARD LVCMOS18} [get_ports {FX_DQ[1]}]
+set_property -dict {PACKAGE_PIN E1 IOSTANDARD LVCMOS18} [get_ports {FX_DQ[2]}]
+set_property -dict {PACKAGE_PIN D1 IOSTANDARD LVCMOS18} [get_ports {FX_DQ[3]}]
+set_property -dict {PACKAGE_PIN C2 IOSTANDARD LVCMOS18} [get_ports {FX_DQ[4]}]
+set_property -dict {PACKAGE_PIN B2 IOSTANDARD LVCMOS18} [get_ports {FX_DQ[5]}]
+set_property -dict {PACKAGE_PIN B1 IOSTANDARD LVCMOS18} [get_ports {FX_DQ[6]}]
+set_property -dict {PACKAGE_PIN A1 IOSTANDARD LVCMOS18} [get_ports {FX_DQ[7]}]
+set_property -dict {PACKAGE_PIN P5 IOSTANDARD LVCMOS18} [get_ports {FX_DQ[8]}]
+set_property -dict {PACKAGE_PIN P4 IOSTANDARD LVCMOS18} [get_ports {FX_DQ[9]}]
+set_property -dict {PACKAGE_PIN R1 IOSTANDARD LVCMOS18} [get_ports {FX_DQ[10]}]
+set_property -dict {PACKAGE_PIN P1 IOSTANDARD LVCMOS18} [get_ports {FX_DQ[11]}]
+set_property -dict {PACKAGE_PIN N4 IOSTANDARD LVCMOS18} [get_ports {FX_DQ[12]}]
+set_property -dict {PACKAGE_PIN N3 IOSTANDARD LVCMOS18} [get_ports {FX_DQ[13]}]
+set_property -dict {PACKAGE_PIN L5 IOSTANDARD LVCMOS18} [get_ports {FX_DQ[14]}]
+set_property -dict {PACKAGE_PIN L4 IOSTANDARD LVCMOS18} [get_ports {FX_DQ[15]}]
+set_property -dict {PACKAGE_PIN K4 IOSTANDARD LVCMOS18} [get_ports {FX_PCLK}]
+set_property -dict {PACKAGE_PIN K6 IOSTANDARD LVCMOS18} [get_ports {FX_ONLINE}]
+# Hold the asynchronous link clear asserted if the GPIF pins float after
+# configuration. MAIN also needs the external bias during device reset.
+set_property PULLTYPE PULLDOWN [get_ports FX_ONLINE]
+set_property -dict {PACKAGE_PIN J6 IOSTANDARD LVCMOS18} [get_ports {FX_READ}]
+set_property -dict {PACKAGE_PIN M3 IOSTANDARD LVCMOS18} [get_ports {FX_STROBE}]
+set_property -dict {PACKAGE_PIN M2 IOSTANDARD LVCMOS18} [get_ports {FX_READY}]
+# FX3 19.2 MHz reference, 403.2 MHz SYS_CLK / 8. Round 19.84127 ns down.
+create_clock -name fx_clk -period 19.800 [get_ports FX_PCLK]
+set_input_delay -clock fx_clk -max 9.000 [get_ports {FX_READ FX_STROBE FX_DQ[*]}]
+set_input_delay -clock fx_clk -min 1.000 [get_ports {FX_READ FX_STROBE FX_DQ[*]}]
+set_output_delay -clock fx_clk -max 6.000 [get_ports {FX_READY FX_DQ[*]}]
+set_output_delay -clock fx_clk -min -1.000 [get_ports {FX_READY FX_DQ[*]}]
+set_max_delay -datapath_only 7.000 -from [get_ports FX_ONLINE]

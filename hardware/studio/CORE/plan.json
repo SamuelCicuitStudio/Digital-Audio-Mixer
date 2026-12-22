@@ -1,14 +1,8 @@
 {
   "name": "BETTY-CORE",
-  "revision": "C2",
+  "revision": "C3",
   "title": "Controller / FPGA, supervisor and memory",
   "annotations": [
-    {
-      "kind": "design",
-      "ref": "U1",
-      "text": "1V8 banks. PCIe x1 uses channel 3. Keep spare GPIO high impedance.",
-      "source": "FPGA physical map"
-    },
     {
       "kind": "design",
       "ref": "U2",
@@ -50,24 +44,6 @@
       "ref": "U89",
       "text": "Never enable with an external J201 probe. Keep the U4 factory image unchanged.",
       "source": "Offline update contract"
-    },
-    {
-      "kind": "design",
-      "ref": "U93",
-      "text": "PERST held low. Require clock, rails and approved router reset source.",
-      "source": "Host review"
-    },
-    {
-      "kind": "pcb",
-      "ref": "U94",
-      "text": "Review noise, ramp, load and heat. Place 100R at U1 F8. Bypass both GTP rails at U1.",
-      "source": "AMD UG482"
-    },
-    {
-      "kind": "design",
-      "ref": "U95",
-      "text": "Do not fit. Confirm clock direction, jitter and SSC before enabling PCIe.",
-      "source": "Si52112 B3"
     },
     {
       "ref": "U10",
@@ -142,16 +118,22 @@
       "source": "Samtec SEAM fig 6"
     },
     {
-      "kind": "pcb",
-      "ref": "J402",
-      "text": "Unused RX pairs terminate at MAIN. TX and reference stay open.",
-      "source": "UG482 table 5-6"
+      "kind": "design",
+      "ref": "U1",
+      "text": "1V8 GPIO. Bank 35 carries 16 GPIF data and five interface signals. Keep unused GPIO high impedance.",
+      "source": "FX3 pin contract"
     },
     {
-      "kind": "pcb",
+      "kind": "design",
       "ref": "U1",
-      "text": "Keep C759 and C760 at D7 and C7. Match the PCIe pair.",
-      "source": "PCIe transmit path"
+      "text": "Quad 216 unused. Ground RX, analog supplies and RREF. Float TX and reference clock pairs.",
+      "source": "AMD UG482 table 5-4"
+    },
+    {
+      "kind": "design",
+      "ref": "J402",
+      "text": "GPIF to MAIN J302. FX_PCLK is the 50.4 MHz input from FX3. Check setup, hold and turnaround.",
+      "source": "FX3 pin contract"
     }
   ],
   "policy": {
@@ -200,13 +182,7 @@
         "U43"
       ],
       "Rails": [
-        "U62",
-        "U94"
-      ],
-      "PCIe": [
-        "U93",
-        "U95",
-        "Y5"
+        "U62"
       ]
     }
   },
@@ -289,19 +265,9 @@
     },
     {
       "id": "Rails",
-      "title": "Core and GTP supplies",
+      "title": "1V0 / FPGA core supply",
       "blocks": [
-        "U62",
-        "U94"
-      ]
-    },
-    {
-      "id": "PCIe",
-      "title": "PCIe reference and reset",
-      "blocks": [
-        "U93",
-        "U95",
-        "Y5"
+        "U62"
       ]
     }
   ],
@@ -319,9 +285,9 @@
               {
                 "number": "A1",
                 "name": "IO_L1N_T0_AD4N_35",
-                "net": "J402_FPGA7",
+                "net": "FX_DQ[7]",
                 "type": "bidirectional",
-                "group": "Bank 35",
+                "group": "FX3 data",
                 "side": "Right"
               },
               {
@@ -339,10 +305,9 @@
               {
                 "number": "A4",
                 "name": "MGTPTXN0_216",
-                "net": "MGTPTXN0",
                 "type": "bidirectional",
                 "group": "Bank 216",
-                "side": "Right"
+                "nc": true
               },
               {
                 "number": "A5",
@@ -353,10 +318,9 @@
               {
                 "number": "A6",
                 "name": "MGTPTXN2_216",
-                "net": "MGTPTXN2",
                 "type": "bidirectional",
                 "group": "Bank 216",
-                "side": "Right"
+                "nc": true
               },
               {
                 "number": "A7",
@@ -367,10 +331,9 @@
               {
                 "number": "A8",
                 "name": "MGTPRXN0_216",
-                "net": "MGTPRXN0",
+                "net": "GND",
                 "type": "bidirectional",
-                "group": "Bank 216",
-                "side": "Right"
+                "group": "Bank 216"
               },
               {
                 "number": "A9",
@@ -381,10 +344,9 @@
               {
                 "number": "A10",
                 "name": "MGTPRXN2_216",
-                "net": "MGTPRXN2",
+                "net": "GND",
                 "type": "bidirectional",
-                "group": "Bank 216",
-                "side": "Right"
+                "group": "Bank 216"
               },
               {
                 "number": "A11",
@@ -401,9 +363,9 @@
               {
                 "number": "A13",
                 "name": "IO_L10P_T1_16",
-                "net": "PCIE_PERST_N",
+                "net": "J401_SPARE_A13",
                 "type": "bidirectional",
-                "group": "PCIE",
+                "group": "Bank 16",
                 "side": "Right"
               },
               {
@@ -815,17 +777,17 @@
               {
                 "number": "B1",
                 "name": "IO_L1P_T0_AD4P_35",
-                "net": "J402_FPGA6",
+                "net": "FX_DQ[6]",
                 "type": "bidirectional",
-                "group": "Bank 35",
+                "group": "FX3 data",
                 "side": "Right"
               },
               {
                 "number": "B2",
                 "name": "IO_L2N_T0_AD12N_35",
-                "net": "J402_FPGA5",
+                "net": "FX_DQ[5]",
                 "type": "bidirectional",
-                "group": "Bank 35",
+                "group": "FX3 data",
                 "side": "Right"
               },
               {
@@ -837,62 +799,54 @@
               {
                 "number": "B4",
                 "name": "MGTPTXP0_216",
-                "net": "MGTPTXP0",
                 "type": "bidirectional",
                 "group": "Bank 216",
-                "side": "Right"
+                "nc": true
               },
               {
                 "number": "B5",
                 "name": "MGTAVTT",
-                "net": "MGTAVTT",
-                "type": "power_in",
-                "side": "Right"
+                "net": "GND",
+                "type": "power_in"
               },
               {
                 "number": "B6",
                 "name": "MGTPTXP2_216",
-                "net": "MGTPTXP2",
                 "type": "bidirectional",
                 "group": "Bank 216",
-                "side": "Right"
+                "nc": true
               },
               {
                 "number": "B7",
                 "name": "MGTAVTT",
-                "net": "MGTAVTT",
-                "type": "power_in",
-                "side": "Right"
+                "net": "GND",
+                "type": "power_in"
               },
               {
                 "number": "B8",
                 "name": "MGTPRXP0_216",
-                "net": "MGTPRXP0",
+                "net": "GND",
                 "type": "bidirectional",
-                "group": "Bank 216",
-                "side": "Right"
+                "group": "Bank 216"
               },
               {
                 "number": "B9",
                 "name": "MGTAVTT",
-                "net": "MGTAVTT",
-                "type": "power_in",
-                "side": "Right"
+                "net": "GND",
+                "type": "power_in"
               },
               {
                 "number": "B10",
                 "name": "MGTPRXP2_216",
-                "net": "MGTPRXP2",
+                "net": "GND",
                 "type": "bidirectional",
-                "group": "Bank 216",
-                "side": "Right"
+                "group": "Bank 216"
               },
               {
                 "number": "B11",
                 "name": "MGTAVTT",
-                "net": "MGTAVTT",
-                "type": "power_in",
-                "side": "Right"
+                "net": "GND",
+                "type": "power_in"
               },
               {
                 "number": "B12",
@@ -987,9 +941,9 @@
               {
                 "number": "C2",
                 "name": "IO_L2P_T0_AD12P_35",
-                "net": "J402_FPGA4",
+                "net": "FX_DQ[4]",
                 "type": "bidirectional",
-                "group": "Bank 35",
+                "group": "FX3 data",
                 "side": "Right"
               },
               {
@@ -1001,17 +955,15 @@
               {
                 "number": "C4",
                 "name": "MGTAVTT",
-                "net": "MGTAVTT",
-                "type": "power_in",
-                "side": "Right"
+                "net": "GND",
+                "type": "power_in"
               },
               {
                 "number": "C5",
                 "name": "MGTPTXN1_216",
-                "net": "MGTPTXN1",
                 "type": "bidirectional",
                 "group": "Bank 216",
-                "side": "Right"
+                "nc": true
               },
               {
                 "number": "C6",
@@ -1022,25 +974,22 @@
               {
                 "number": "C7",
                 "name": "MGTPTXN3_216",
-                "net": "PCIE_TX_N",
                 "type": "bidirectional",
-                "group": "PCIE",
-                "side": "Right"
+                "group": "Bank 216",
+                "nc": true
               },
               {
                 "number": "C8",
                 "name": "MGTAVTT",
-                "net": "MGTAVTT",
-                "type": "power_in",
-                "side": "Right"
+                "net": "GND",
+                "type": "power_in"
               },
               {
                 "number": "C9",
                 "name": "MGTPRXN3_216",
-                "net": "PCIE_RX_N",
+                "net": "GND",
                 "type": "bidirectional",
-                "group": "PCIE",
-                "side": "Right"
+                "group": "Bank 216"
               },
               {
                 "number": "C10",
@@ -1051,10 +1000,9 @@
               {
                 "number": "C11",
                 "name": "MGTPRXN1_216",
-                "net": "MGTPRXN1",
+                "net": "GND",
                 "type": "bidirectional",
-                "group": "Bank 216",
-                "side": "Right"
+                "group": "Bank 216"
               },
               {
                 "number": "C12",
@@ -1142,17 +1090,17 @@
               {
                 "number": "D1",
                 "name": "IO_L3N_T0_DQS_AD5N_35",
-                "net": "J402_FPGA3",
+                "net": "FX_DQ[3]",
                 "type": "bidirectional",
-                "group": "Bank 35",
+                "group": "FX3 data",
                 "side": "Right"
               },
               {
                 "number": "D2",
                 "name": "IO_L4N_T0_35",
-                "net": "J402_FPGA1",
+                "net": "FX_DQ[1]",
                 "type": "bidirectional",
-                "group": "Bank 35",
+                "group": "FX3 data",
                 "side": "Right"
               },
               {
@@ -1170,24 +1118,22 @@
               {
                 "number": "D5",
                 "name": "MGTPTXP1_216",
-                "net": "MGTPTXP1",
                 "type": "bidirectional",
                 "group": "Bank 216",
-                "side": "Right"
+                "nc": true
               },
               {
                 "number": "D6",
                 "name": "MGTAVCC",
-                "net": "MGTAVCC",
+                "net": "GND",
                 "type": "power_in"
               },
               {
                 "number": "D7",
                 "name": "MGTPTXP3_216",
-                "net": "PCIE_TX_P",
                 "type": "bidirectional",
-                "group": "PCIE",
-                "side": "Right"
+                "group": "Bank 216",
+                "nc": true
               },
               {
                 "number": "D8",
@@ -1198,24 +1144,22 @@
               {
                 "number": "D9",
                 "name": "MGTPRXP3_216",
-                "net": "PCIE_RX_P",
+                "net": "GND",
                 "type": "bidirectional",
-                "group": "PCIE",
-                "side": "Right"
+                "group": "Bank 216"
               },
               {
                 "number": "D10",
                 "name": "MGTAVCC",
-                "net": "MGTAVCC",
+                "net": "GND",
                 "type": "power_in"
               },
               {
                 "number": "D11",
                 "name": "MGTPRXP1_216",
-                "net": "MGTPRXP1",
+                "net": "GND",
                 "type": "bidirectional",
-                "group": "Bank 216",
-                "side": "Right"
+                "group": "Bank 216"
               },
               {
                 "number": "D12",
@@ -1303,17 +1247,17 @@
               {
                 "number": "E1",
                 "name": "IO_L3P_T0_DQS_AD5P_35",
-                "net": "J402_FPGA2",
+                "net": "FX_DQ[2]",
                 "type": "bidirectional",
-                "group": "Bank 35",
+                "group": "FX3 data",
                 "side": "Right"
               },
               {
                 "number": "E2",
                 "name": "IO_L4P_T0_35",
-                "net": "J402_FPGA0",
+                "net": "FX_DQ[0]",
                 "type": "bidirectional",
-                "group": "Bank 35",
+                "group": "FX3 data",
                 "side": "Right"
               },
               {
@@ -1339,10 +1283,9 @@
               {
                 "number": "E6",
                 "name": "MGTREFCLK0N_216",
-                "net": "PCIE_REF_N",
                 "type": "bidirectional",
-                "group": "PCIE",
-                "side": "Right"
+                "group": "Bank 216",
+                "nc": true
               },
               {
                 "number": "E7",
@@ -1353,7 +1296,7 @@
               {
                 "number": "E8",
                 "name": "MGTAVCC",
-                "net": "MGTAVCC",
+                "net": "GND",
                 "type": "power_in"
               },
               {
@@ -1365,10 +1308,9 @@
               {
                 "number": "E10",
                 "name": "MGTREFCLK1N_216",
-                "net": "MGTREFCLK1N",
                 "type": "bidirectional",
                 "group": "Bank 216",
-                "side": "Right"
+                "nc": true
               },
               {
                 "number": "E11",
@@ -1499,38 +1441,35 @@
               {
                 "number": "F6",
                 "name": "MGTREFCLK0P_216",
-                "net": "PCIE_REF_P",
                 "type": "bidirectional",
-                "group": "PCIE",
-                "side": "Right"
+                "group": "Bank 216",
+                "nc": true
               },
               {
                 "number": "F7",
                 "name": "MGTAVCC",
-                "net": "MGTAVCC",
+                "net": "GND",
                 "type": "power_in"
               },
               {
                 "number": "F8",
                 "name": "MGTRREF_216",
-                "net": "MGTRREF",
+                "net": "GND",
                 "type": "passive",
-                "group": "MGTRREF",
-                "side": "Right"
+                "group": "Bank 216"
               },
               {
                 "number": "F9",
                 "name": "MGTAVCC",
-                "net": "MGTAVCC",
+                "net": "GND",
                 "type": "power_in"
               },
               {
                 "number": "F10",
                 "name": "MGTREFCLK1P_216",
-                "net": "MGTREFCLK1P",
                 "type": "bidirectional",
                 "group": "Bank 216",
-                "side": "Right"
+                "nc": true
               },
               {
                 "number": "F11",
@@ -1985,9 +1924,9 @@
               {
                 "number": "J6",
                 "name": "IO_L17N_T2_35",
-                "net": "J402_FPGA41",
+                "net": "FX_READ",
                 "type": "bidirectional",
-                "group": "Bank 35",
+                "group": "FX3 control",
                 "side": "Right"
               },
               {
@@ -2133,9 +2072,9 @@
               {
                 "number": "K4",
                 "name": "IO_L13P_T2_MRCC_35",
-                "net": "J402_FPGA48",
+                "net": "FX_PCLK",
                 "type": "bidirectional",
-                "group": "Bank 35",
+                "group": "FX3 control",
                 "side": "Right"
               },
               {
@@ -2147,9 +2086,9 @@
               {
                 "number": "K6",
                 "name": "IO_L17P_T2_35",
-                "net": "J402_FPGA40",
+                "net": "FX_ONLINE",
                 "type": "bidirectional",
-                "group": "Bank 35",
+                "group": "FX3 control",
                 "side": "Right"
               },
               {
@@ -2293,17 +2232,17 @@
               {
                 "number": "L4",
                 "name": "IO_L18N_T2_35",
-                "net": "J402_FPGA39",
+                "net": "FX_DQ[15]",
                 "type": "bidirectional",
-                "group": "Bank 35",
+                "group": "FX3 data",
                 "side": "Right"
               },
               {
                 "number": "L5",
                 "name": "IO_L18P_T2_35",
-                "net": "J402_FPGA38",
+                "net": "FX_DQ[14]",
                 "type": "bidirectional",
-                "group": "Bank 35",
+                "group": "FX3 data",
                 "side": "Right"
               },
               {
@@ -2442,17 +2381,17 @@
               {
                 "number": "M2",
                 "name": "IO_L16N_T2_35",
-                "net": "J402_FPGA43",
+                "net": "FX_READY",
                 "type": "bidirectional",
-                "group": "Bank 35",
+                "group": "FX3 control",
                 "side": "Right"
               },
               {
                 "number": "M3",
                 "name": "IO_L16P_T2_35",
-                "net": "J402_FPGA42",
+                "net": "FX_STROBE",
                 "type": "bidirectional",
-                "group": "Bank 35",
+                "group": "FX3 control",
                 "side": "Right"
               },
               {
@@ -2611,17 +2550,17 @@
               {
                 "number": "N3",
                 "name": "IO_L19N_T3_VREF_35",
-                "net": "J402_FPGA37",
+                "net": "FX_DQ[13]",
                 "type": "bidirectional",
-                "group": "Bank 35",
+                "group": "FX3 data",
                 "side": "Right"
               },
               {
                 "number": "N4",
                 "name": "IO_L19P_T3_35",
-                "net": "J402_FPGA36",
+                "net": "FX_DQ[12]",
                 "type": "bidirectional",
-                "group": "Bank 35",
+                "group": "FX3 data",
                 "side": "Right"
               },
               {
@@ -2759,9 +2698,9 @@
               {
                 "number": "P1",
                 "name": "IO_L20N_T3_35",
-                "net": "J402_FPGA35",
+                "net": "FX_DQ[11]",
                 "type": "bidirectional",
-                "group": "Bank 35",
+                "group": "FX3 data",
                 "side": "Right"
               },
               {
@@ -2781,17 +2720,17 @@
               {
                 "number": "P4",
                 "name": "IO_L21N_T3_DQS_35",
-                "net": "J402_FPGA33",
+                "net": "FX_DQ[9]",
                 "type": "bidirectional",
-                "group": "Bank 35",
+                "group": "FX3 data",
                 "side": "Right"
               },
               {
                 "number": "P5",
                 "name": "IO_L21P_T3_DQS_35",
-                "net": "J402_FPGA32",
+                "net": "FX_DQ[8]",
                 "type": "bidirectional",
-                "group": "Bank 35",
+                "group": "FX3 data",
                 "side": "Right"
               },
               {
@@ -2921,9 +2860,9 @@
               {
                 "number": "R1",
                 "name": "IO_L20P_T3_35",
-                "net": "J402_FPGA34",
+                "net": "FX_DQ[10]",
                 "type": "bidirectional",
-                "group": "Bank 35",
+                "group": "FX3 data",
                 "side": "Right"
               },
               {
@@ -4675,124 +4614,6 @@
             }
           },
           {
-            "ref": "C759",
-            "kind": "C",
-            "value": "100n",
-            "between": [
-              "PCIE_TX_P",
-              "HOST_TX_P"
-            ],
-            "fields": {
-              "Manufacturer": "Yageo",
-              "MPN": "CC0603KRX7R9BB104",
-              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
-              "Package": "0603",
-              "Tolerance": "10%",
-              "Dielectric": "X7R",
-              "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
-            }
-          },
-          {
-            "ref": "C760",
-            "kind": "C",
-            "value": "100n",
-            "between": [
-              "PCIE_TX_N",
-              "HOST_TX_N"
-            ],
-            "fields": {
-              "Manufacturer": "Yageo",
-              "MPN": "CC0603KRX7R9BB104",
-              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
-              "Package": "0603",
-              "Tolerance": "10%",
-              "Dielectric": "X7R",
-              "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
-            }
-          },
-          {
-            "ref": "C763",
-            "kind": "C",
-            "value": "4.7u",
-            "between": [
-              "MGTAVCC",
-              "GND"
-            ],
-            "fields": {
-              "Manufacturer": "Yageo",
-              "MPN": "CC0805KKX7R8BB475",
-              "Datasheet": "https://yageogroup.com/download/specsheet/CC0805KKX7R8BB475",
-              "Package": "0805",
-              "Tolerance": "10%",
-              "Dielectric": "X7R",
-              "Voltage": "25V",
-              "Footprint": "Capacitor_SMD:C_0805_2012Metric",
-              "Bypass target": "U1.D6"
-            }
-          },
-          {
-            "ref": "C764",
-            "kind": "C",
-            "value": "100n",
-            "between": [
-              "MGTAVCC",
-              "GND"
-            ],
-            "fields": {
-              "Manufacturer": "Yageo",
-              "MPN": "CC0603KRX7R9BB104",
-              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
-              "Package": "0603",
-              "Tolerance": "10%",
-              "Dielectric": "X7R",
-              "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
-              "Bypass target": "U1.D10"
-            }
-          },
-          {
-            "ref": "C765",
-            "kind": "C",
-            "value": "4.7u",
-            "between": [
-              "MGTAVTT",
-              "GND"
-            ],
-            "fields": {
-              "Manufacturer": "Yageo",
-              "MPN": "CC0805KKX7R8BB475",
-              "Datasheet": "https://yageogroup.com/download/specsheet/CC0805KKX7R8BB475",
-              "Package": "0805",
-              "Tolerance": "10%",
-              "Dielectric": "X7R",
-              "Voltage": "25V",
-              "Footprint": "Capacitor_SMD:C_0805_2012Metric",
-              "Bypass target": "U1.B7"
-            }
-          },
-          {
-            "ref": "C766",
-            "kind": "C",
-            "value": "100n",
-            "between": [
-              "MGTAVTT",
-              "GND"
-            ],
-            "fields": {
-              "Manufacturer": "Yageo",
-              "MPN": "CC0603KRX7R9BB104",
-              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
-              "Package": "0603",
-              "Tolerance": "10%",
-              "Dielectric": "X7R",
-              "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
-              "Bypass target": "U1.B9"
-            }
-          },
-          {
             "ref": "R233",
             "kind": "R",
             "value": "910R",
@@ -5007,7 +4828,7 @@
           }
         ],
         "layout": {
-          "drawingRevision": "7aa2849bfc8412b69f4e743da6d63c5ab75d5e7b98b86ba3e232cdc8b17f078b"
+          "drawingRevision": "9f79a14cf65fdad71f81cc66e70d1bcb0cedcf582cec07177708c8875cff19f7"
         },
         "_supplyTargets": {
           "C556": "U1.H12",
@@ -5040,10 +4861,6 @@
           "C583": "U1.H8",
           "C584": "U1.H8",
           "C585": "U1.H8",
-          "C763": "U1.D6",
-          "C764": "U1.D10",
-          "C765": "U1.B7",
-          "C766": "U1.B9",
           "C589": "U6.B4",
           "C590": "U6.D1",
           "C591": "U6.E4",
@@ -5051,9 +4868,7 @@
         },
         "power_nets": [
           "1V0",
-          "1V8",
-          "MGTAVCC",
-          "MGTAVTT"
+          "1V8"
         ],
         "ground_nets": [
           "GND"
@@ -5089,9 +4904,28 @@
           "DIAG_FAULT",
           "DIAG_OWNER",
           "DIAG_READY",
+          "FX_DQ[0]",
+          "FX_DQ[10]",
+          "FX_DQ[11]",
+          "FX_DQ[12]",
+          "FX_DQ[13]",
+          "FX_DQ[14]",
+          "FX_DQ[15]",
+          "FX_DQ[1]",
+          "FX_DQ[2]",
+          "FX_DQ[3]",
+          "FX_DQ[4]",
+          "FX_DQ[5]",
+          "FX_DQ[6]",
+          "FX_DQ[7]",
+          "FX_DQ[8]",
+          "FX_DQ[9]",
+          "FX_ONLINE",
+          "FX_PCLK",
+          "FX_READ",
+          "FX_READY",
+          "FX_STROBE",
           "HOST_ALIVE",
-          "HOST_TX_N",
-          "HOST_TX_P",
           "HW_MUTE",
           "J401_FPGA0",
           "J401_FPGA1",
@@ -5210,8 +5044,7 @@
           "J401_FPGA97",
           "J401_FPGA98",
           "J401_FPGA99",
-          "J402_FPGA0",
-          "J402_FPGA1",
+          "J401_SPARE_A13",
           "J402_FPGA10",
           "J402_FPGA11",
           "J402_FPGA12",
@@ -5222,7 +5055,6 @@
           "J402_FPGA17",
           "J402_FPGA18",
           "J402_FPGA19",
-          "J402_FPGA2",
           "J402_FPGA20",
           "J402_FPGA21",
           "J402_FPGA22",
@@ -5233,29 +5065,13 @@
           "J402_FPGA27",
           "J402_FPGA28",
           "J402_FPGA29",
-          "J402_FPGA3",
           "J402_FPGA30",
           "J402_FPGA31",
-          "J402_FPGA32",
-          "J402_FPGA33",
-          "J402_FPGA34",
-          "J402_FPGA35",
-          "J402_FPGA36",
-          "J402_FPGA37",
-          "J402_FPGA38",
-          "J402_FPGA39",
-          "J402_FPGA4",
-          "J402_FPGA40",
-          "J402_FPGA41",
-          "J402_FPGA42",
-          "J402_FPGA43",
           "J402_FPGA44",
           "J402_FPGA45",
           "J402_FPGA46",
           "J402_FPGA47",
-          "J402_FPGA48",
           "J402_FPGA49",
-          "J402_FPGA5",
           "J402_FPGA50",
           "J402_FPGA51",
           "J402_FPGA52",
@@ -5266,14 +5082,12 @@
           "J402_FPGA57",
           "J402_FPGA58",
           "J402_FPGA59",
-          "J402_FPGA6",
           "J402_FPGA60",
           "J402_FPGA61",
           "J402_FPGA62",
           "J402_FPGA63",
           "J402_FPGA64",
           "J402_FPGA65",
-          "J402_FPGA7",
           "J402_FPGA8",
           "J402_FPGA9",
           "LA_GTX_CLK",
@@ -5308,21 +5122,6 @@
           "LB_TX_D1",
           "LB_TX_D2",
           "LB_TX_D3",
-          "MGTPRXN0",
-          "MGTPRXN1",
-          "MGTPRXN2",
-          "MGTPRXP0",
-          "MGTPRXP1",
-          "MGTPRXP2",
-          "MGTPTXN0",
-          "MGTPTXN1",
-          "MGTPTXN2",
-          "MGTPTXP0",
-          "MGTPTXP1",
-          "MGTPTXP2",
-          "MGTREFCLK1N",
-          "MGTREFCLK1P",
-          "MGTRREF",
           "NET_GTX_CLK",
           "NET_INT_N",
           "NET_MDC",
@@ -5339,13 +5138,6 @@
           "NET_TX_D1",
           "NET_TX_D2",
           "NET_TX_D3",
-          "PCIE_PERST_N",
-          "PCIE_REF_N",
-          "PCIE_REF_P",
-          "PCIE_RX_N",
-          "PCIE_RX_P",
-          "PCIE_TX_N",
-          "PCIE_TX_P",
           "POWER_GOOD",
           "PUDC_B",
           "RAM_CK",
@@ -5380,7 +5172,7 @@
     },
     {
       "id": "U2",
-      "title": "Supervisor and USB",
+      "title": "Supervisor and USB HOST",
       "renderer": "circuit",
       "model": {
         "devices": [
@@ -5450,7 +5242,7 @@
               {
                 "number": "A9",
                 "name": "PM6",
-                "net": "USB_DP",
+                "net": "HOST_DP",
                 "type": "bidirectional",
                 "group": "USB",
                 "side": "Right"
@@ -5566,7 +5358,7 @@
               {
                 "number": "B9",
                 "name": "PM5",
-                "net": "USB_DM",
+                "net": "HOST_DM",
                 "type": "bidirectional",
                 "group": "USB",
                 "side": "Right"
@@ -7715,7 +7507,7 @@
         ],
         "layout": {
           "unit_pin_limit": 30,
-          "drawingRevision": "add4ad683d79d1cc5542f03b14d4db7a9f25330cf9165187bf43cdd7347c7488"
+          "drawingRevision": "d95e4020c0e7925f50d5a9557613ab177413ad1da6daeb05d3cfa674c27efaef"
         },
         "_supplyTargets": {
           "C529": "U2.F8",
@@ -7766,6 +7558,8 @@
           "BAY_NTC",
           "FAN_PWM_N",
           "FAN_TACH",
+          "HOST_DM",
+          "HOST_DP",
           "J401_STM0",
           "J401_STM1",
           "J401_STM2",
@@ -7904,8 +7698,6 @@
           "STORE_IO3",
           "SWCLK",
           "SWDIO",
-          "USB_DM",
-          "USB_DP",
           "WIFI_SETUP_N"
         ]
       }
@@ -11129,527 +10921,6 @@
       }
     },
     {
-      "id": "U93",
-      "title": "PCIe reset / 1V8",
-      "renderer": "circuit",
-      "model": {
-        "devices": [
-          {
-            "reference": "U93",
-            "part": "SN74LVC1G17DBVR",
-            "pins": [
-              {
-                "number": "1",
-                "name": "NC",
-                "type": "passive",
-                "nc": true
-              },
-              {
-                "number": "2",
-                "name": "A",
-                "net": "HOST_RESET_N",
-                "type": "passive",
-                "side": "Left"
-              },
-              {
-                "number": "3",
-                "name": "GND",
-                "net": "GND",
-                "type": "passive"
-              },
-              {
-                "number": "4",
-                "name": "Y",
-                "net": "PCIE_PERST_N",
-                "type": "passive",
-                "side": "Left"
-              },
-              {
-                "number": "5",
-                "name": "VCC",
-                "net": "1V8",
-                "type": "power_in",
-                "side": "Right",
-                "order": -1
-              }
-            ],
-            "footprint": "Package_TO_SOT_SMD:SOT-23-5",
-            "ic_fields": {
-              "Manufacturer": "Texas Instruments",
-              "MPN": "SN74LVC1G17DBVR",
-              "Datasheet": "https://www.ti.com/lit/ds/symlink/sn74lvc1g17.pdf"
-            }
-          }
-        ],
-        "components": [
-          {
-            "ref": "C758",
-            "kind": "C",
-            "value": "100n",
-            "between": [
-              "1V8",
-              "GND"
-            ],
-            "fields": {
-              "Manufacturer": "Yageo",
-              "MPN": "CC0603KRX7R9BB104",
-              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
-              "Package": "0603",
-              "Tolerance": "10%",
-              "Dielectric": "X7R",
-              "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
-              "Bypass target": "U93.5"
-            }
-          },
-          {
-            "ref": "R600",
-            "kind": "R",
-            "value": "10K",
-            "between": [
-              "HOST_RESET_N",
-              "GND"
-            ],
-            "fields": {
-              "Manufacturer": "Yageo",
-              "MPN": "RC0603FR-0710KL",
-              "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-0710KL",
-              "Package": "0603",
-              "Tolerance": "1%",
-              "Power": "0.1W",
-              "Voltage": "75V",
-              "Footprint": "Resistor_SMD:R_0603_1608Metric"
-            }
-          }
-        ],
-        "layout": {},
-        "_supplyTargets": {
-          "C758": "U93.5"
-        },
-        "power_nets": [
-          "1V8"
-        ],
-        "ground_nets": [
-          "GND"
-        ],
-        "signal_nets": [
-          "HOST_RESET_N",
-          "PCIE_PERST_N"
-        ]
-      }
-    },
-    {
-      "id": "U94",
-      "title": "GTP termination / 1V2",
-      "renderer": "circuit",
-      "model": {
-        "devices": [
-          {
-            "reference": "U94",
-            "part": "AP2112K-1.2TRG1",
-            "pins": [
-              {
-                "number": "1",
-                "name": "VIN",
-                "net": "3V3",
-                "type": "passive"
-              },
-              {
-                "number": "2",
-                "name": "GND",
-                "net": "GND",
-                "type": "passive"
-              },
-              {
-                "number": "3",
-                "name": "EN",
-                "net": "3V3",
-                "type": "passive"
-              },
-              {
-                "number": "4",
-                "name": "NC",
-                "type": "passive",
-                "nc": true
-              },
-              {
-                "number": "5",
-                "name": "VOUT",
-                "net": "MGTAVTT",
-                "type": "power_out"
-              }
-            ],
-            "footprint": "Package_TO_SOT_SMD:SOT-23-5",
-            "ic_fields": {
-              "Manufacturer": "Diodes Incorporated",
-              "MPN": "AP2112K-1.2TRG1",
-              "Datasheet": "https://www.diodes.com/assets/Datasheets/AP2112.pdf"
-            }
-          }
-        ],
-        "components": [
-          {
-            "ref": "C761",
-            "kind": "C",
-            "value": "1u",
-            "between": [
-              "3V3",
-              "GND"
-            ],
-            "fields": {
-              "Manufacturer": "Yageo",
-              "MPN": "CC0603KRX7R8BB105",
-              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R8BB105",
-              "Package": "0603",
-              "Tolerance": "10%",
-              "Dielectric": "X7R",
-              "Voltage": "25V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
-            }
-          },
-          {
-            "ref": "C762",
-            "kind": "C",
-            "value": "1u",
-            "between": [
-              "MGTAVTT",
-              "GND"
-            ],
-            "fields": {
-              "Manufacturer": "Yageo",
-              "MPN": "CC0603KRX7R8BB105",
-              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R8BB105",
-              "Package": "0603",
-              "Tolerance": "10%",
-              "Dielectric": "X7R",
-              "Voltage": "25V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
-            }
-          },
-          {
-            "ref": "R601",
-            "kind": "R",
-            "value": "100R",
-            "between": [
-              "MGTRREF",
-              "MGTAVTT"
-            ],
-            "fields": {
-              "Manufacturer": "Yageo",
-              "MPN": "RC0603FR-07100RL",
-              "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-07100RL",
-              "Package": "0603",
-              "Tolerance": "1%",
-              "Power": "0.1W",
-              "Voltage": "75V",
-              "Footprint": "Resistor_SMD:R_0603_1608Metric"
-            }
-          },
-          {
-            "ref": "R602",
-            "kind": "R",
-            "value": "0R",
-            "between": [
-              "1V0",
-              "MGTAVCC"
-            ],
-            "fields": {
-              "Manufacturer": "Yageo",
-              "MPN": "RC0603JR-070RL",
-              "Datasheet": "https://yageogroup.com/download/specsheet/RC0603JR-070RL",
-              "Package": "0603",
-              "Tolerance": "5%",
-              "Power": "0.1W",
-              "Voltage": "75V",
-              "Current": "1A",
-              "Resistance limit": "<50mOhm",
-              "Footprint": "Resistor_SMD:R_0603_1608Metric"
-            }
-          }
-        ],
-        "layout": {},
-        "power_nets": [
-          "1V0",
-          "3V3",
-          "MGTAVCC",
-          "MGTAVTT"
-        ],
-        "ground_nets": [
-          "GND"
-        ],
-        "signal_nets": [
-          "MGTRREF"
-        ]
-      }
-    },
-    {
-      "id": "Y5",
-      "title": "PCIe clock input",
-      "renderer": "circuit",
-      "model": {
-        "devices": [
-          {
-            "reference": "Y5",
-            "part": "ASV-25.000MHZ-EJ-T",
-            "pins": [
-              {
-                "number": "1",
-                "name": "OE",
-                "net": "3V3",
-                "type": "passive"
-              },
-              {
-                "number": "2",
-                "name": "GND",
-                "net": "GND",
-                "type": "passive"
-              },
-              {
-                "number": "3",
-                "name": "OUT",
-                "net": "HOST_25M",
-                "type": "passive",
-                "side": "Left"
-              },
-              {
-                "number": "4",
-                "name": "VDD",
-                "net": "3V3",
-                "type": "passive"
-              }
-            ],
-            "footprint": "Oscillator:Oscillator_SMD_Abracon_ASV-4Pin_7.0x5.1mm",
-            "ic_fields": {
-              "Manufacturer": "Abracon",
-              "MPN": "ASV-25.000MHZ-EJ-T",
-              "Datasheet": "https://abracon.com/Oscillators/ASV.pdf"
-            }
-          }
-        ],
-        "components": [
-          {
-            "ref": "C767",
-            "kind": "C",
-            "value": "100n",
-            "between": [
-              "3V3",
-              "GND"
-            ],
-            "fields": {
-              "Manufacturer": "Yageo",
-              "MPN": "CC0603KRX7R9BB104",
-              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
-              "Package": "0603",
-              "Tolerance": "10%",
-              "Dielectric": "X7R",
-              "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
-            }
-          }
-        ],
-        "layout": {},
-        "power_nets": [
-          "3V3"
-        ],
-        "ground_nets": [
-          "GND"
-        ],
-        "signal_nets": [
-          "HOST_25M"
-        ]
-      }
-    },
-    {
-      "id": "U95",
-      "title": "Common 100 MHz",
-      "renderer": "circuit",
-      "model": {
-        "devices": [
-          {
-            "reference": "U95",
-            "part": "SI52112-B3-GM2R",
-            "pins": [
-              {
-                "number": "1",
-                "name": "VDD",
-                "net": "3V3",
-                "type": "passive"
-              },
-              {
-                "number": "2",
-                "name": "XOUT",
-                "type": "passive",
-                "nc": true
-              },
-              {
-                "number": "3",
-                "name": "XIN",
-                "net": "HOST_25M",
-                "type": "passive",
-                "side": "Right"
-              },
-              {
-                "number": "4",
-                "name": "VSS",
-                "net": "GND",
-                "type": "passive"
-              },
-              {
-                "number": "5",
-                "name": "VSS",
-                "net": "GND",
-                "type": "passive"
-              },
-              {
-                "number": "6",
-                "name": "CLK1_P",
-                "net": "GTP_CLK_P",
-                "type": "passive",
-                "side": "Left",
-                "order": 0
-              },
-              {
-                "number": "7",
-                "name": "CLK1_N",
-                "net": "GTP_CLK_N",
-                "type": "passive",
-                "side": "Left",
-                "order": 0
-              },
-              {
-                "number": "8",
-                "name": "CLK2_P",
-                "net": "HOST_REF_P",
-                "type": "passive",
-                "side": "Left"
-              },
-              {
-                "number": "9",
-                "name": "CLK2_N",
-                "net": "HOST_REF_N",
-                "type": "passive",
-                "side": "Left"
-              },
-              {
-                "number": "10",
-                "name": "VDD",
-                "net": "3V3",
-                "type": "passive"
-              },
-              {
-                "number": "11",
-                "name": "EP",
-                "net": "GND",
-                "type": "passive"
-              }
-            ],
-            "dnp": true,
-            "footprint": "Package_DFN_QFN:DFN-10-1EP_3x3mm_P0.5mm_EP1.65x2.38mm",
-            "ic_fields": {
-              "Manufacturer": "Silicon Labs",
-              "MPN": "SI52112-B3-GM2R",
-              "Datasheet": "https://datasheet.octopart.com/SI52112-B3-GM2-Silicon-Laboratories-datasheet-26355162.pdf",
-              "Assembly": "HOLD - check EP and clock termination"
-            }
-          }
-        ],
-        "components": [
-          {
-            "ref": "C768",
-            "kind": "C",
-            "value": "100n",
-            "between": [
-              "GTP_CLK_P",
-              "PCIE_REF_P"
-            ],
-            "fields": {
-              "Manufacturer": "Yageo",
-              "MPN": "CC0603KRX7R9BB104",
-              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
-              "Package": "0603",
-              "Tolerance": "10%",
-              "Dielectric": "X7R",
-              "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
-            }
-          },
-          {
-            "ref": "C769",
-            "kind": "C",
-            "value": "100n",
-            "between": [
-              "GTP_CLK_N",
-              "PCIE_REF_N"
-            ],
-            "fields": {
-              "Manufacturer": "Yageo",
-              "MPN": "CC0603KRX7R9BB104",
-              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
-              "Package": "0603",
-              "Tolerance": "10%",
-              "Dielectric": "X7R",
-              "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
-            }
-          },
-          {
-            "ref": "C770",
-            "kind": "C",
-            "value": "100n",
-            "between": [
-              "3V3",
-              "GND"
-            ],
-            "fields": {
-              "Manufacturer": "Yageo",
-              "MPN": "CC0603KRX7R9BB104",
-              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
-              "Package": "0603",
-              "Tolerance": "10%",
-              "Dielectric": "X7R",
-              "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
-            }
-          },
-          {
-            "ref": "C771",
-            "kind": "C",
-            "value": "100n",
-            "between": [
-              "3V3",
-              "GND"
-            ],
-            "fields": {
-              "Manufacturer": "Yageo",
-              "MPN": "CC0603KRX7R9BB104",
-              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
-              "Package": "0603",
-              "Tolerance": "10%",
-              "Dielectric": "X7R",
-              "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
-            }
-          }
-        ],
-        "layout": {},
-        "power_nets": [
-          "3V3"
-        ],
-        "ground_nets": [
-          "GND"
-        ],
-        "signal_nets": [
-          "GTP_CLK_N",
-          "GTP_CLK_P",
-          "HOST_25M",
-          "HOST_REF_N",
-          "HOST_REF_P",
-          "PCIE_REF_N",
-          "PCIE_REF_P"
-        ]
-      }
-    },
-    {
       "id": "J401",
       "title": "Front array to MAIN J301",
       "renderer": "circuit",
@@ -11944,10 +11215,10 @@
               {
                 "number": "A37",
                 "name": "A37",
-                "net": "HOST_RESET_N",
+                "net": "J401_SPARE_A13",
                 "type": "passive",
                 "group": "Row A",
-                "side": "Right"
+                "side": "Left"
               },
               {
                 "number": "A38",
@@ -11959,18 +11230,16 @@
               {
                 "number": "A39",
                 "name": "A39",
-                "net": "HOST_REF_N",
                 "type": "passive",
                 "group": "Row A",
-                "side": "Right"
+                "nc": true
               },
               {
                 "number": "A40",
                 "name": "A40",
-                "net": "HOST_REF_P",
                 "type": "passive",
                 "group": "Row A",
-                "side": "Right"
+                "nc": true
               },
               {
                 "number": "A41",
@@ -11982,18 +11251,16 @@
               {
                 "number": "A42",
                 "name": "A42",
-                "net": "PCIE_RX_N",
                 "type": "passive",
                 "group": "Row A",
-                "side": "Left"
+                "nc": true
               },
               {
                 "number": "A43",
                 "name": "A43",
-                "net": "PCIE_RX_P",
                 "type": "passive",
                 "group": "Row A",
-                "side": "Left"
+                "nc": true
               },
               {
                 "number": "A44",
@@ -12005,18 +11272,16 @@
               {
                 "number": "A45",
                 "name": "A45",
-                "net": "HOST_TX_N",
                 "type": "passive",
                 "group": "Row A",
-                "side": "Left"
+                "nc": true
               },
               {
                 "number": "A46",
                 "name": "A46",
-                "net": "HOST_TX_P",
                 "type": "passive",
                 "group": "Row A",
-                "side": "Left"
+                "nc": true
               },
               {
                 "number": "A47",
@@ -12028,7 +11293,7 @@
               {
                 "number": "A48",
                 "name": "A48",
-                "net": "USB_DM",
+                "net": "HOST_DM",
                 "type": "passive",
                 "group": "Row A",
                 "side": "Left"
@@ -12036,7 +11301,7 @@
               {
                 "number": "A49",
                 "name": "A49",
-                "net": "USB_DP",
+                "net": "HOST_DP",
                 "type": "passive",
                 "group": "Row A",
                 "side": "Left"
@@ -13969,7 +13234,7 @@
         "layout": {
           "partition": "split",
           "unit_pin_limit": 50,
-          "drawingRevision": "add4ad683d79d1cc5542f03b14d4db7a9f25330cf9165187bf43cdd7347c7488"
+          "drawingRevision": "d95e4020c0e7925f50d5a9557613ab177413ad1da6daeb05d3cfa674c27efaef"
         },
         "power_nets": [
           "1V8",
@@ -14010,11 +13275,8 @@
           "DAC_SD1",
           "FAN_PWM_N",
           "FAN_TACH",
-          "HOST_REF_N",
-          "HOST_REF_P",
-          "HOST_RESET_N",
-          "HOST_TX_N",
-          "HOST_TX_P",
+          "HOST_DM",
+          "HOST_DP",
           "HW_MUTE",
           "J401_FPGA0",
           "J401_FPGA1",
@@ -14133,6 +13395,7 @@
           "J401_FPGA97",
           "J401_FPGA98",
           "J401_FPGA99",
+          "J401_SPARE_A13",
           "J401_STM0",
           "J401_STM1",
           "J401_STM2",
@@ -14159,8 +13422,6 @@
           "NET_TX_D3",
           "OK_1V0",
           "OUT_PERMIT",
-          "PCIE_RX_N",
-          "PCIE_RX_P",
           "PD_SCL",
           "PD_SDA",
           "PG_5V",
@@ -14170,8 +13431,6 @@
           "STATUS_DATA",
           "SYNC_IN",
           "THERM_TRIP_N",
-          "USB_DM",
-          "USB_DP",
           "WATCHDOG_3V3",
           "WATCHDOG_OK",
           "WIFI_SETUP_N"
@@ -14597,7 +13856,7 @@
               {
                 "number": "B3",
                 "name": "B3",
-                "net": "J402_FPGA0",
+                "net": "FX_DQ[0]",
                 "type": "passive",
                 "group": "Row B",
                 "side": "Left"
@@ -14605,7 +13864,7 @@
               {
                 "number": "B4",
                 "name": "B4",
-                "net": "J402_FPGA1",
+                "net": "FX_DQ[1]",
                 "type": "passive",
                 "group": "Row B",
                 "side": "Left"
@@ -14613,7 +13872,7 @@
               {
                 "number": "B5",
                 "name": "B5",
-                "net": "J402_FPGA2",
+                "net": "FX_DQ[2]",
                 "type": "passive",
                 "group": "Row B",
                 "side": "Left"
@@ -14621,7 +13880,7 @@
               {
                 "number": "B6",
                 "name": "B6",
-                "net": "J402_FPGA3",
+                "net": "FX_DQ[3]",
                 "type": "passive",
                 "group": "Row B",
                 "side": "Left"
@@ -14644,7 +13903,7 @@
               {
                 "number": "B9",
                 "name": "B9",
-                "net": "J402_FPGA4",
+                "net": "FX_DQ[4]",
                 "type": "passive",
                 "group": "Row B",
                 "side": "Left"
@@ -14652,7 +13911,7 @@
               {
                 "number": "B10",
                 "name": "B10",
-                "net": "J402_FPGA5",
+                "net": "FX_DQ[5]",
                 "type": "passive",
                 "group": "Row B",
                 "side": "Left"
@@ -14660,7 +13919,7 @@
               {
                 "number": "B11",
                 "name": "B11",
-                "net": "J402_FPGA6",
+                "net": "FX_DQ[6]",
                 "type": "passive",
                 "group": "Row B",
                 "side": "Left"
@@ -14668,7 +13927,7 @@
               {
                 "number": "B12",
                 "name": "B12",
-                "net": "J402_FPGA7",
+                "net": "FX_DQ[7]",
                 "type": "passive",
                 "group": "Row B",
                 "side": "Left"
@@ -15189,7 +14448,7 @@
               {
                 "number": "C30",
                 "name": "C30",
-                "net": "J402_FPGA32",
+                "net": "FX_DQ[8]",
                 "type": "passive",
                 "group": "Row C",
                 "side": "Left"
@@ -15197,7 +14456,7 @@
               {
                 "number": "C31",
                 "name": "C31",
-                "net": "J402_FPGA33",
+                "net": "FX_DQ[9]",
                 "type": "passive",
                 "group": "Row C",
                 "side": "Left"
@@ -15220,7 +14479,7 @@
               {
                 "number": "C34",
                 "name": "C34",
-                "net": "J402_FPGA34",
+                "net": "FX_DQ[10]",
                 "type": "passive",
                 "group": "Row C",
                 "side": "Left"
@@ -15228,7 +14487,7 @@
               {
                 "number": "C35",
                 "name": "C35",
-                "net": "J402_FPGA35",
+                "net": "FX_DQ[11]",
                 "type": "passive",
                 "group": "Row C",
                 "side": "Left"
@@ -15236,7 +14495,7 @@
               {
                 "number": "C36",
                 "name": "C36",
-                "net": "J402_FPGA36",
+                "net": "FX_DQ[12]",
                 "type": "passive",
                 "group": "Row C",
                 "side": "Left"
@@ -15244,7 +14503,7 @@
               {
                 "number": "C37",
                 "name": "C37",
-                "net": "J402_FPGA37",
+                "net": "FX_DQ[13]",
                 "type": "passive",
                 "group": "Row C",
                 "side": "Left"
@@ -15267,7 +14526,7 @@
               {
                 "number": "C40",
                 "name": "C40",
-                "net": "J402_FPGA38",
+                "net": "FX_DQ[14]",
                 "type": "passive",
                 "group": "Row C",
                 "side": "Left"
@@ -15275,7 +14534,7 @@
               {
                 "number": "C41",
                 "name": "C41",
-                "net": "J402_FPGA39",
+                "net": "FX_DQ[15]",
                 "type": "passive",
                 "group": "Row C",
                 "side": "Left"
@@ -15283,7 +14542,7 @@
               {
                 "number": "C42",
                 "name": "C42",
-                "net": "J402_FPGA40",
+                "net": "FX_ONLINE",
                 "type": "passive",
                 "group": "Row C",
                 "side": "Left"
@@ -15291,7 +14550,7 @@
               {
                 "number": "C43",
                 "name": "C43",
-                "net": "J402_FPGA41",
+                "net": "FX_READ",
                 "type": "passive",
                 "group": "Row C",
                 "side": "Left"
@@ -15314,7 +14573,7 @@
               {
                 "number": "C46",
                 "name": "C46",
-                "net": "J402_FPGA42",
+                "net": "FX_STROBE",
                 "type": "passive",
                 "group": "Row C",
                 "side": "Left"
@@ -15322,7 +14581,7 @@
               {
                 "number": "C47",
                 "name": "C47",
-                "net": "J402_FPGA43",
+                "net": "FX_READY",
                 "type": "passive",
                 "group": "Row C",
                 "side": "Left"
@@ -15766,7 +15025,7 @@
               {
                 "number": "E5",
                 "name": "E5",
-                "net": "J402_FPGA48",
+                "net": "FX_PCLK",
                 "type": "passive",
                 "group": "Row E",
                 "side": "Left"
@@ -16338,18 +15597,16 @@
               {
                 "number": "F30",
                 "name": "F30",
-                "net": "MGTPRXN2",
                 "type": "passive",
                 "group": "Row F",
-                "side": "Left"
+                "nc": true
               },
               {
                 "number": "F31",
                 "name": "F31",
-                "net": "MGTPRXP2",
                 "type": "passive",
                 "group": "Row F",
-                "side": "Left"
+                "nc": true
               },
               {
                 "number": "F32",
@@ -16361,18 +15618,16 @@
               {
                 "number": "F33",
                 "name": "F33",
-                "net": "MGTPTXN2",
                 "type": "passive",
                 "group": "Row F",
-                "side": "Left"
+                "nc": true
               },
               {
                 "number": "F34",
                 "name": "F34",
-                "net": "MGTPTXP2",
                 "type": "passive",
                 "group": "Row F",
-                "side": "Left"
+                "nc": true
               },
               {
                 "number": "F35",
@@ -16384,18 +15639,16 @@
               {
                 "number": "F36",
                 "name": "F36",
-                "net": "MGTPRXN1",
                 "type": "passive",
                 "group": "Row F",
-                "side": "Left"
+                "nc": true
               },
               {
                 "number": "F37",
                 "name": "F37",
-                "net": "MGTPRXP1",
                 "type": "passive",
                 "group": "Row F",
-                "side": "Left"
+                "nc": true
               },
               {
                 "number": "F38",
@@ -16407,18 +15660,16 @@
               {
                 "number": "F39",
                 "name": "F39",
-                "net": "MGTPTXN1",
                 "type": "passive",
                 "group": "Row F",
-                "side": "Left"
+                "nc": true
               },
               {
                 "number": "F40",
                 "name": "F40",
-                "net": "MGTPTXP1",
                 "type": "passive",
                 "group": "Row F",
-                "side": "Left"
+                "nc": true
               },
               {
                 "number": "F41",
@@ -16430,18 +15681,16 @@
               {
                 "number": "F42",
                 "name": "F42",
-                "net": "MGTPRXN0",
                 "type": "passive",
                 "group": "Row F",
-                "side": "Left"
+                "nc": true
               },
               {
                 "number": "F43",
                 "name": "F43",
-                "net": "MGTPRXP0",
                 "type": "passive",
                 "group": "Row F",
-                "side": "Left"
+                "nc": true
               },
               {
                 "number": "F44",
@@ -16453,18 +15702,16 @@
               {
                 "number": "F45",
                 "name": "F45",
-                "net": "MGTPTXN0",
                 "type": "passive",
                 "group": "Row F",
-                "side": "Left"
+                "nc": true
               },
               {
                 "number": "F46",
                 "name": "F46",
-                "net": "MGTPTXP0",
                 "type": "passive",
                 "group": "Row F",
-                "side": "Left"
+                "nc": true
               },
               {
                 "number": "F47",
@@ -16476,18 +15723,16 @@
               {
                 "number": "F48",
                 "name": "F48",
-                "net": "MGTREFCLK1N",
                 "type": "passive",
                 "group": "Row F",
-                "side": "Left"
+                "nc": true
               },
               {
                 "number": "F49",
                 "name": "F49",
-                "net": "MGTREFCLK1P",
                 "type": "passive",
                 "group": "Row F",
-                "side": "Left"
+                "nc": true
               },
               {
                 "number": "F50",
@@ -16512,7 +15757,7 @@
         "layout": {
           "partition": "split",
           "unit_pin_limit": 50,
-          "drawingRevision": "add4ad683d79d1cc5542f03b14d4db7a9f25330cf9165187bf43cdd7347c7488"
+          "drawingRevision": "d95e4020c0e7925f50d5a9557613ab177413ad1da6daeb05d3cfa674c27efaef"
         },
         "power_nets": [
           "1V8",
@@ -16528,8 +15773,27 @@
           "DIAG_FAULT",
           "DIAG_OWNER",
           "DIAG_READY",
-          "J402_FPGA0",
-          "J402_FPGA1",
+          "FX_DQ[0]",
+          "FX_DQ[10]",
+          "FX_DQ[11]",
+          "FX_DQ[12]",
+          "FX_DQ[13]",
+          "FX_DQ[14]",
+          "FX_DQ[15]",
+          "FX_DQ[1]",
+          "FX_DQ[2]",
+          "FX_DQ[3]",
+          "FX_DQ[4]",
+          "FX_DQ[5]",
+          "FX_DQ[6]",
+          "FX_DQ[7]",
+          "FX_DQ[8]",
+          "FX_DQ[9]",
+          "FX_ONLINE",
+          "FX_PCLK",
+          "FX_READ",
+          "FX_READY",
+          "FX_STROBE",
           "J402_FPGA10",
           "J402_FPGA11",
           "J402_FPGA12",
@@ -16540,7 +15804,6 @@
           "J402_FPGA17",
           "J402_FPGA18",
           "J402_FPGA19",
-          "J402_FPGA2",
           "J402_FPGA20",
           "J402_FPGA21",
           "J402_FPGA22",
@@ -16551,29 +15814,13 @@
           "J402_FPGA27",
           "J402_FPGA28",
           "J402_FPGA29",
-          "J402_FPGA3",
           "J402_FPGA30",
           "J402_FPGA31",
-          "J402_FPGA32",
-          "J402_FPGA33",
-          "J402_FPGA34",
-          "J402_FPGA35",
-          "J402_FPGA36",
-          "J402_FPGA37",
-          "J402_FPGA38",
-          "J402_FPGA39",
-          "J402_FPGA4",
-          "J402_FPGA40",
-          "J402_FPGA41",
-          "J402_FPGA42",
-          "J402_FPGA43",
           "J402_FPGA44",
           "J402_FPGA45",
           "J402_FPGA46",
           "J402_FPGA47",
-          "J402_FPGA48",
           "J402_FPGA49",
-          "J402_FPGA5",
           "J402_FPGA50",
           "J402_FPGA51",
           "J402_FPGA52",
@@ -16584,14 +15831,12 @@
           "J402_FPGA57",
           "J402_FPGA58",
           "J402_FPGA59",
-          "J402_FPGA6",
           "J402_FPGA60",
           "J402_FPGA61",
           "J402_FPGA62",
           "J402_FPGA63",
           "J402_FPGA64",
           "J402_FPGA65",
-          "J402_FPGA7",
           "J402_FPGA8",
           "J402_FPGA9",
           "J402_STM0",
@@ -16712,20 +15957,6 @@
           "LB_TX_D1",
           "LB_TX_D2",
           "LB_TX_D3",
-          "MGTPRXN0",
-          "MGTPRXN1",
-          "MGTPRXN2",
-          "MGTPRXP0",
-          "MGTPRXP1",
-          "MGTPRXP2",
-          "MGTPTXN0",
-          "MGTPTXN1",
-          "MGTPTXN2",
-          "MGTPTXP0",
-          "MGTPTXP1",
-          "MGTPTXP2",
-          "MGTREFCLK1N",
-          "MGTREFCLK1P",
           "RADIO_EN",
           "SD_CMD",
           "SD_D0",
@@ -17003,33 +16234,101 @@
       "U42": "passive",
       "U43": "passive"
     },
-    "HOST_25M": {
-      "Y5": "passive",
-      "U95": "passive"
+    "FX_DQ[0]": {
+      "U1": "bidirectional",
+      "J402": "passive"
+    },
+    "FX_DQ[1]": {
+      "U1": "bidirectional",
+      "J402": "passive"
+    },
+    "FX_DQ[2]": {
+      "U1": "bidirectional",
+      "J402": "passive"
+    },
+    "FX_DQ[3]": {
+      "U1": "bidirectional",
+      "J402": "passive"
+    },
+    "FX_DQ[4]": {
+      "U1": "bidirectional",
+      "J402": "passive"
+    },
+    "FX_DQ[5]": {
+      "U1": "bidirectional",
+      "J402": "passive"
+    },
+    "FX_DQ[6]": {
+      "U1": "bidirectional",
+      "J402": "passive"
+    },
+    "FX_DQ[7]": {
+      "U1": "bidirectional",
+      "J402": "passive"
+    },
+    "FX_DQ[8]": {
+      "U1": "bidirectional",
+      "J402": "passive"
+    },
+    "FX_DQ[9]": {
+      "U1": "bidirectional",
+      "J402": "passive"
+    },
+    "FX_DQ[10]": {
+      "U1": "bidirectional",
+      "J402": "passive"
+    },
+    "FX_DQ[11]": {
+      "U1": "bidirectional",
+      "J402": "passive"
+    },
+    "FX_DQ[12]": {
+      "U1": "bidirectional",
+      "J402": "passive"
+    },
+    "FX_DQ[13]": {
+      "U1": "bidirectional",
+      "J402": "passive"
+    },
+    "FX_DQ[14]": {
+      "U1": "bidirectional",
+      "J402": "passive"
+    },
+    "FX_DQ[15]": {
+      "U1": "bidirectional",
+      "J402": "passive"
+    },
+    "FX_ONLINE": {
+      "U1": "bidirectional",
+      "J402": "passive"
+    },
+    "FX_PCLK": {
+      "U1": "bidirectional",
+      "J402": "passive"
+    },
+    "FX_READ": {
+      "U1": "bidirectional",
+      "J402": "passive"
+    },
+    "FX_READY": {
+      "U1": "bidirectional",
+      "J402": "passive"
+    },
+    "FX_STROBE": {
+      "U1": "bidirectional",
+      "J402": "passive"
     },
     "HOST_ALIVE": {
       "U1": "bidirectional",
       "U12": "passive"
     },
-    "HOST_REF_N": {
-      "U95": "passive",
+    "HOST_DM": {
+      "U2": "bidirectional",
       "J401": "passive"
     },
-    "HOST_REF_P": {
-      "U95": "passive",
+    "HOST_DP": {
+      "U2": "bidirectional",
       "J401": "passive"
-    },
-    "HOST_RESET_N": {
-      "U93": "passive",
-      "J401": "passive"
-    },
-    "HOST_TX_N": {
-      "J401": "passive",
-      "U1": "passive"
-    },
-    "HOST_TX_P": {
-      "J401": "passive",
-      "U1": "passive"
     },
     "HW_MUTE": {
       "U1": "bidirectional",
@@ -17503,6 +16802,10 @@
       "U1": "bidirectional",
       "J401": "passive"
     },
+    "J401_SPARE_A13": {
+      "U1": "bidirectional",
+      "J401": "passive"
+    },
     "J401_STM0": {
       "U2": "bidirectional",
       "J401": "passive"
@@ -17526,38 +16829,6 @@
     "J401_STM5": {
       "U2": "bidirectional",
       "J401": "passive"
-    },
-    "J402_FPGA0": {
-      "U1": "bidirectional",
-      "J402": "passive"
-    },
-    "J402_FPGA1": {
-      "U1": "bidirectional",
-      "J402": "passive"
-    },
-    "J402_FPGA2": {
-      "U1": "bidirectional",
-      "J402": "passive"
-    },
-    "J402_FPGA3": {
-      "U1": "bidirectional",
-      "J402": "passive"
-    },
-    "J402_FPGA4": {
-      "U1": "bidirectional",
-      "J402": "passive"
-    },
-    "J402_FPGA5": {
-      "U1": "bidirectional",
-      "J402": "passive"
-    },
-    "J402_FPGA6": {
-      "U1": "bidirectional",
-      "J402": "passive"
-    },
-    "J402_FPGA7": {
-      "U1": "bidirectional",
-      "J402": "passive"
     },
     "J402_FPGA8": {
       "U1": "bidirectional",
@@ -17655,54 +16926,6 @@
       "U1": "bidirectional",
       "J402": "passive"
     },
-    "J402_FPGA32": {
-      "U1": "bidirectional",
-      "J402": "passive"
-    },
-    "J402_FPGA33": {
-      "U1": "bidirectional",
-      "J402": "passive"
-    },
-    "J402_FPGA34": {
-      "U1": "bidirectional",
-      "J402": "passive"
-    },
-    "J402_FPGA35": {
-      "U1": "bidirectional",
-      "J402": "passive"
-    },
-    "J402_FPGA36": {
-      "U1": "bidirectional",
-      "J402": "passive"
-    },
-    "J402_FPGA37": {
-      "U1": "bidirectional",
-      "J402": "passive"
-    },
-    "J402_FPGA38": {
-      "U1": "bidirectional",
-      "J402": "passive"
-    },
-    "J402_FPGA39": {
-      "U1": "bidirectional",
-      "J402": "passive"
-    },
-    "J402_FPGA40": {
-      "U1": "bidirectional",
-      "J402": "passive"
-    },
-    "J402_FPGA41": {
-      "U1": "bidirectional",
-      "J402": "passive"
-    },
-    "J402_FPGA42": {
-      "U1": "bidirectional",
-      "J402": "passive"
-    },
-    "J402_FPGA43": {
-      "U1": "bidirectional",
-      "J402": "passive"
-    },
     "J402_FPGA44": {
       "U1": "bidirectional",
       "J402": "passive"
@@ -17716,10 +16939,6 @@
       "J402": "passive"
     },
     "J402_FPGA47": {
-      "U1": "bidirectional",
-      "J402": "passive"
-    },
-    "J402_FPGA48": {
       "U1": "bidirectional",
       "J402": "passive"
     },
@@ -18387,66 +17606,6 @@
       "U2": "bidirectional",
       "U75": "passive"
     },
-    "MGTPRXN0": {
-      "U1": "bidirectional",
-      "J402": "passive"
-    },
-    "MGTPRXN1": {
-      "U1": "bidirectional",
-      "J402": "passive"
-    },
-    "MGTPRXN2": {
-      "U1": "bidirectional",
-      "J402": "passive"
-    },
-    "MGTPRXP0": {
-      "U1": "bidirectional",
-      "J402": "passive"
-    },
-    "MGTPRXP1": {
-      "U1": "bidirectional",
-      "J402": "passive"
-    },
-    "MGTPRXP2": {
-      "U1": "bidirectional",
-      "J402": "passive"
-    },
-    "MGTPTXN0": {
-      "U1": "bidirectional",
-      "J402": "passive"
-    },
-    "MGTPTXN1": {
-      "U1": "bidirectional",
-      "J402": "passive"
-    },
-    "MGTPTXN2": {
-      "U1": "bidirectional",
-      "J402": "passive"
-    },
-    "MGTPTXP0": {
-      "U1": "bidirectional",
-      "J402": "passive"
-    },
-    "MGTPTXP1": {
-      "U1": "bidirectional",
-      "J402": "passive"
-    },
-    "MGTPTXP2": {
-      "U1": "bidirectional",
-      "J402": "passive"
-    },
-    "MGTREFCLK1N": {
-      "U1": "bidirectional",
-      "J402": "passive"
-    },
-    "MGTREFCLK1P": {
-      "U1": "bidirectional",
-      "J402": "passive"
-    },
-    "MGTRREF": {
-      "U1": "passive",
-      "U94": "passive"
-    },
     "NET_GTX_CLK": {
       "U1": "bidirectional",
       "J401": "passive"
@@ -18517,26 +17676,6 @@
     },
     "OUT_PERMIT": {
       "U43": "passive",
-      "J401": "passive"
-    },
-    "PCIE_PERST_N": {
-      "U1": "bidirectional",
-      "U93": "passive"
-    },
-    "PCIE_REF_N": {
-      "U1": "bidirectional",
-      "U95": "passive"
-    },
-    "PCIE_REF_P": {
-      "U1": "bidirectional",
-      "U95": "passive"
-    },
-    "PCIE_RX_N": {
-      "U1": "bidirectional",
-      "J401": "passive"
-    },
-    "PCIE_RX_P": {
-      "U1": "bidirectional",
       "J401": "passive"
     },
     "PD_SCL": {
@@ -18657,14 +17796,6 @@
       "U1": "bidirectional",
       "U15": "passive",
       "U40": "passive"
-    },
-    "USB_DM": {
-      "U2": "bidirectional",
-      "J401": "passive"
-    },
-    "USB_DP": {
-      "U2": "bidirectional",
-      "J401": "passive"
     },
     "USB_FS": {
       "U1": "bidirectional",

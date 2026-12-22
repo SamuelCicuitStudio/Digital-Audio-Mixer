@@ -89,13 +89,13 @@ Record host, OS, firmware, cable, orientation, charger policy, negotiated power 
 
 After power review, compare disabled, idle and full approved load under simultaneous phantom, Wi-Fi, LINK, USB and NETWORK activity. Measure rail margin, port temperature, preamp noise, USB dropouts and live audio continuity. Confirm no reverse powering with AC absent and clean recovery. Repeat under V14 role changes. Publish only validated host combinations.
 
-## Native audio and STATUS
+## USB audio and STATUS
 
-Use [REQ-TB-001 through 003 and REQ-MECH-003](../REQUIREMENTS.md) with the [transport design](../architecture/HOST-TRANSPORT.md). Hardware qualification remains open.
+Use [REQ-USB-013 through 015](../REQUIREMENTS.md).
 
-1. Exercise both receptacles in both orientations, separately and together. Check shell clearance, CC ownership and VBUS isolation with independent computers. Prove that native entry and PCIe audio stay off on PD alone, including 20 V / 3 A. Remove AC during native streaming while the other cable remains connected. Require immediate revocation and a fresh start. Test USB-only mixer startup, phone charging, drive removal and overcurrent separately. Do not enable simultaneous power export and native streaming before qualifying AC capacity and thermal margin.
-2. Test every combination of tunnel, PCIe link and driver readiness. Require fresh power, session and explicit start. Interrupt each report before and after commit. Test stale heartbeats, delayed acknowledgement, driver crash, bus-master loss, DMA faults, removal, suspend, USB control loss and sample-rate changes. Prove no stale playback, implicit switch or double capture. Keep the local mix and NETWORK live where powered.
-3. Run comparable 12 × 12 capture and playback at 48 and 96 kHz on USB and PCIe. Record round trip, dropouts, CPU utilisation, counter drift and frame continuity with the tablet connected. Check concurrent management on Windows and macOS, authorisation denial and fallback on ordinary USB.
+1. Test both ports separately and together, both orientations and both cable orders.
+2. Confirm HOST charging requires AC and spare capacity. Remove HOST with the DAW active.
+3. Record 12 × 12 at both USB speeds and rates. Measure round trip latency, drift, CPU use and dropouts alongside stereo HOST recording.
 4. Inspect W14 routing and retention on the panel mock-up with antenna and locking network lead installed. Test power-on, stale colour after reset, stage dimming, Identify timeout, warnings, visibility and matching text on the tablet. Measure full-white current, data quality, RF coupling and noise at maximum microphone gain. Check every lamp state without relying on colour for safety.
 
 ## V23 Network audio and control
@@ -122,14 +122,14 @@ Use [REQ-TB-001 through 003 and REQ-MECH-003](../REQUIREMENTS.md) with the [tran
 | 08 | WIFI-006/008 | With multiple musicians and engineers test allowed edits, unauthorized sends, protected controls, stale requests and client limits. |
 | 09 | WIFI-006/008 | Send competing edits over both paths. Check a single ordered result. Force subnet overlap. Verify safe renumbering or refusal and no forwarding or NAPT. |
 | 10 | WIFI-003/006 | Use wrong credentials, WPA2 and WPA3. Reject open defaults, preserve working settings and verify secret redaction in logs, storage and snapshots. |
-| 11 | WIFI-002/005 | Refuse Wired only from AP, STA, stale sessions and non-admin accounts. Test working NETWORK and USB management separately. Confirm wireless retries stop and local access survives. Re-enable over wire or SW1. |
+| 11 | WIFI-002/005 | Refuse Wired only from AP, STA, stale sessions and non-admin accounts. Reject both USB ports as management paths. Confirm an authenticated NETWORK administrator can disable Wi-Fi. Confirm wireless retries stop and local access survives. Re-enable over wire or SW1. |
 | 12 | WIFI-005/007 | Restart the C5 while mixing. Scope RADIO_EN and FPGA reset, compare uninterrupted audio and reconcile the new boot ID. |
 | 13 | WIFI-005/007 | Interrupt SDIO, freeze the heartbeat and inject stale events. Confirm bounded recovery, no reset loop and healthy supervisor servicing. |
 | 14 | WIFI-008 | Saturate both control paths with metering, scans, malformed traffic and rate-limited uploads. Record queue maxima, rejects, CPU and heap margin. |
 | 15 | WIFI-001–008 | Apply the audio criteria above to all fourteen runs. Record firmware versions and traces for every result. |
 | 16 | UPD-001–003 | Check all targets online in STA and APSTA. Exercise captive portal, TLS failure, stale catalog, interrupted fetch and offline mode. No false 'current' status, automatic install or loss of local and drive recovery. Repeat V25. |
 | 17 | CTRL-002 | On iPad, Android tablet, iPhone, Android phone, Windows and macOS launch the installed app offline. Find two units, deduplicate paths, select by ID, authenticate and compare the browser mix. Test permission denial, IP entry, spoofed names, stale data and reconnect without replay. |
-| 18 | USB-012 | Run UAC2 at each supported profile with active browser edits and metering on USB networking. Check driver binding, endpoint budget, address collisions, unplug, charge-only, host role, no route to other networks, no resampling and no dropouts. |
+| 18 | USB-012 | Run COMPUTER audio at each supported profile with edits and metering over Wi-Fi and NETWORK. Reject USB mixer commands. Verify stream setup and health reporting, then close the console and check DAW continuity. Test HOST accessories independently.
 | 19 | WIFI-009/010 | Check the SW1 axis, tolerance, retention and travel. Exercise 4.999, 5, 14.999 and 15 seconds, bounce, stuck-on-boot and lost radio response. Confirm protected access, unchanged mixes, roles and clocks. Repeat both recoveries with a tablet and no Internet. |
 
 Prefixes in the table expand to REQ-WIFI, REQ-USB, REQ-CTRL and REQ-UPD. Record region, channel, width, client count, reconnect interval and measured limits before setting release thresholds.

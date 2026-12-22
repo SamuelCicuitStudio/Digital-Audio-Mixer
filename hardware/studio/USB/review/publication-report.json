@@ -2,37 +2,522 @@
   "schemaVersion": 1,
   "generator": "TraceForge Engineering Review",
   "status": "warning",
-  "engineeringStatus": "pending",
+  "engineeringStatus": "warning",
   "structure": {
     "root": "BETTY-USB.kicad_sch",
     "files": 1,
     "papers": {
-      "A4": 1
+      "A3": 1
     },
-    "status": "pass",
+    "status": "review",
     "overview": null,
     "overviews": 0,
     "globalLabels": 0,
     "hierarchicalLabels": 0,
     "powerFlags": 0,
-    "issues": {},
-    "actions": [],
+    "issues": {
+      "split_signal_path": 4,
+      "label_only_net": 12,
+      "unexplained_bypass": 1
+    },
+    "actions": [
+      {
+        "example": {
+          "file": "BETTY-USB.kicad_sch",
+          "code": "label_only_net",
+          "severity": "review",
+          "net": "HOST_CC1",
+          "scope": "label",
+          "pins": [
+            "J1.A5",
+            "J2.6"
+          ],
+          "locations": [
+            [
+              274.32,
+              48.26
+            ],
+            [
+              181.61,
+              74.93
+            ]
+          ]
+        },
+        "action": "Inspect native drawing geometry."
+      },
+      {
+        "example": {
+          "file": "BETTY-USB.kicad_sch",
+          "code": "split_signal_path",
+          "severity": "review",
+          "net": "HOST_DM",
+          "scope": "label",
+          "wireGroups": [
+            [
+              "D2.1"
+            ],
+            [
+              "J1.A7",
+              "J1.B7"
+            ],
+            [
+              "J2.29"
+            ]
+          ],
+          "locations": [
+            [
+              120.65,
+              236.22
+            ],
+            [
+              273.05,
+              58.42
+            ],
+            [
+              180.34,
+              190.5
+            ]
+          ]
+        },
+        "action": "Inspect native drawing geometry."
+      },
+      {
+        "example": {
+          "file": "BETTY-USB.kicad_sch",
+          "code": "unexplained_bypass",
+          "severity": "review",
+          "rail": "VBUS",
+          "count": 4,
+          "examples": [
+            "C11",
+            "C12",
+            "C13",
+            "C14"
+          ]
+        },
+        "action": "Confirm the intended supply pins and keep the bank and a short placement note with its owner."
+      }
+    ],
+    "findings": [
+      {
+        "file": "BETTY-USB.kicad_sch",
+        "code": "label_only_net",
+        "severity": "review",
+        "net": "HOST_CC1",
+        "scope": "label",
+        "pins": [
+          "J1.A5",
+          "J2.6"
+        ],
+        "locations": [
+          [
+            274.32,
+            48.26
+          ],
+          [
+            181.61,
+            74.93
+          ]
+        ]
+      },
+      {
+        "file": "BETTY-USB.kicad_sch",
+        "code": "label_only_net",
+        "severity": "review",
+        "net": "HOST_CC2",
+        "scope": "label",
+        "pins": [
+          "J1.B5",
+          "J2.5"
+        ],
+        "locations": [
+          [
+            274.32,
+            53.34
+          ],
+          [
+            181.61,
+            72.39
+          ]
+        ]
+      },
+      {
+        "file": "BETTY-USB.kicad_sch",
+        "code": "label_only_net",
+        "severity": "review",
+        "net": "SS_RX2_N",
+        "scope": "label",
+        "pins": [
+          "J2.11",
+          "J5.A10"
+        ],
+        "locations": [
+          [
+            181.61,
+            100.33
+          ],
+          [
+            21.59,
+            99.06
+          ]
+        ]
+      },
+      {
+        "file": "BETTY-USB.kicad_sch",
+        "code": "label_only_net",
+        "severity": "review",
+        "net": "SS_RX2_P",
+        "scope": "label",
+        "pins": [
+          "J2.12",
+          "J5.A11"
+        ],
+        "locations": [
+          [
+            181.61,
+            102.87
+          ],
+          [
+            21.59,
+            104.14
+          ]
+        ]
+      },
+      {
+        "file": "BETTY-USB.kicad_sch",
+        "code": "label_only_net",
+        "severity": "review",
+        "net": "SS_TX2_N",
+        "scope": "label",
+        "pins": [
+          "J2.14",
+          "J5.B3"
+        ],
+        "locations": [
+          [
+            181.61,
+            114.3
+          ],
+          [
+            21.59,
+            109.22
+          ]
+        ]
+      },
+      {
+        "file": "BETTY-USB.kicad_sch",
+        "code": "label_only_net",
+        "severity": "review",
+        "net": "SS_TX2_P",
+        "scope": "label",
+        "pins": [
+          "J2.15",
+          "J5.B2"
+        ],
+        "locations": [
+          [
+            181.61,
+            116.84
+          ],
+          [
+            21.59,
+            114.3
+          ]
+        ]
+      },
+      {
+        "file": "BETTY-USB.kicad_sch",
+        "code": "label_only_net",
+        "severity": "review",
+        "net": "SS_RX1_N",
+        "scope": "label",
+        "pins": [
+          "J2.17",
+          "J5.B10"
+        ],
+        "locations": [
+          [
+            181.61,
+            128.27
+          ],
+          [
+            21.59,
+            78.74
+          ]
+        ]
+      },
+      {
+        "file": "BETTY-USB.kicad_sch",
+        "code": "label_only_net",
+        "severity": "review",
+        "net": "SS_RX1_P",
+        "scope": "label",
+        "pins": [
+          "J2.18",
+          "J5.B11"
+        ],
+        "locations": [
+          [
+            181.61,
+            130.81
+          ],
+          [
+            21.59,
+            83.82
+          ]
+        ]
+      },
+      {
+        "file": "BETTY-USB.kicad_sch",
+        "code": "label_only_net",
+        "severity": "review",
+        "net": "SS_TX1_N",
+        "scope": "label",
+        "pins": [
+          "J2.20",
+          "J5.A3"
+        ],
+        "locations": [
+          [
+            181.61,
+            142.24
+          ],
+          [
+            21.59,
+            88.9
+          ]
+        ]
+      },
+      {
+        "file": "BETTY-USB.kicad_sch",
+        "code": "label_only_net",
+        "severity": "review",
+        "net": "SS_TX1_P",
+        "scope": "label",
+        "pins": [
+          "J2.21",
+          "J5.A2"
+        ],
+        "locations": [
+          [
+            181.61,
+            144.78
+          ],
+          [
+            21.59,
+            93.98
+          ]
+        ]
+      },
+      {
+        "file": "BETTY-USB.kicad_sch",
+        "code": "label_only_net",
+        "severity": "review",
+        "net": "CC2",
+        "scope": "label",
+        "pins": [
+          "J2.25",
+          "J5.B5"
+        ],
+        "locations": [
+          [
+            175.26,
+            173.99
+          ],
+          [
+            27.94,
+            53.34
+          ]
+        ]
+      },
+      {
+        "file": "BETTY-USB.kicad_sch",
+        "code": "label_only_net",
+        "severity": "review",
+        "net": "CC1",
+        "scope": "label",
+        "pins": [
+          "J2.26",
+          "J5.A5"
+        ],
+        "locations": [
+          [
+            175.26,
+            176.53
+          ],
+          [
+            27.94,
+            48.26
+          ]
+        ]
+      },
+      {
+        "file": "BETTY-USB.kicad_sch",
+        "code": "split_signal_path",
+        "severity": "review",
+        "net": "HOST_DM",
+        "scope": "label",
+        "wireGroups": [
+          [
+            "D2.1"
+          ],
+          [
+            "J1.A7",
+            "J1.B7"
+          ],
+          [
+            "J2.29"
+          ]
+        ],
+        "locations": [
+          [
+            120.65,
+            236.22
+          ],
+          [
+            273.05,
+            58.42
+          ],
+          [
+            180.34,
+            190.5
+          ]
+        ]
+      },
+      {
+        "file": "BETTY-USB.kicad_sch",
+        "code": "split_signal_path",
+        "severity": "review",
+        "net": "HOST_DP",
+        "scope": "label",
+        "wireGroups": [
+          [
+            "D2.2"
+          ],
+          [
+            "J1.A6",
+            "J1.B6"
+          ],
+          [
+            "J2.28"
+          ]
+        ],
+        "locations": [
+          [
+            120.65,
+            241.3
+          ],
+          [
+            273.05,
+            68.58
+          ],
+          [
+            180.34,
+            187.96
+          ]
+        ]
+      },
+      {
+        "file": "BETTY-USB.kicad_sch",
+        "code": "split_signal_path",
+        "severity": "review",
+        "net": "PC_DP",
+        "scope": "label",
+        "wireGroups": [
+          [
+            "J2.8"
+          ],
+          [
+            "J5.A6",
+            "J5.B6"
+          ],
+          [
+            "D3.2"
+          ]
+        ],
+        "locations": [
+          [
+            177.8,
+            86.36
+          ],
+          [
+            25.4,
+            68.58
+          ],
+          [
+            25.4,
+            294.64
+          ]
+        ]
+      },
+      {
+        "file": "BETTY-USB.kicad_sch",
+        "code": "split_signal_path",
+        "severity": "review",
+        "net": "PC_DM",
+        "scope": "label",
+        "wireGroups": [
+          [
+            "J2.9"
+          ],
+          [
+            "J5.A7",
+            "J5.B7"
+          ],
+          [
+            "D3.1"
+          ]
+        ],
+        "locations": [
+          [
+            177.8,
+            88.9
+          ],
+          [
+            25.4,
+            58.42
+          ],
+          [
+            25.4,
+            289.56
+          ]
+        ]
+      },
+      {
+        "file": "BETTY-USB.kicad_sch",
+        "code": "unexplained_bypass",
+        "severity": "review",
+        "rail": "VBUS",
+        "count": 4,
+        "examples": [
+          "C11",
+          "C12",
+          "C13",
+          "C14"
+        ]
+      }
+    ],
     "tree": []
   },
   "checks": {
-    "frames": 1,
-    "references": 7,
-    "detailPages": 2,
-    "protectedObjectChecks": 408,
+    "frames": 8,
+    "references": 12,
+    "detailPages": 11,
+    "protectedObjectChecks": 596,
     "clippedObjects": 0,
     "sourceEdgeObjects": 0,
     "limitedViews": [
-      2
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
     ],
-    "pages": 4,
-    "links": 23,
-    "bookmarks": 4,
-    "vectorViews": 2,
+    "pages": 13,
+    "links": 77,
+    "bookmarks": 13,
+    "vectorViews": 11,
     "missingReferences": [],
     "sourceUnchanged": true,
     "numbering": true,
@@ -41,10 +526,13 @@
     "navigation": true
   },
   "warnings": [
-    "Page 2 · No sufficiently enlarged full symbol for C1, C2, J1, J2, J4, U1"
+    "Schematic structure review   split_signal_path, label_only_net, unexplained_bypass. Run studio inspect for details.",
+    "Page 3 · Estimated labels 7.5 pt, below 8 pt. Complete symbols retained.",
+    "Page 5 · Estimated labels 5.51 pt, below 8 pt. Complete symbols retained.",
+    "Page 7 · Estimated labels 7.5 pt, below 8 pt. Complete symbols retained."
   ],
   "artifacts": {
-    "detail-views.pdf": "e2df7458d823db0090aea4d49f986a6cbbc2afd454619ca7547a5970edddb832",
-    "review-manifest.json": "14db5f13787b519107b0fc892a82831c4a9392a83976efde2608e89759d2544c"
+    "detail-views.pdf": "49ceb9b1d96fe6cd736deda40a2c408db50feab4028691389ac89760a650da1b",
+    "review-manifest.json": "629ed501729fcfae3caaad444bc01f53fa01fd9e6bb7d85e3155a4b7f21dc5fb"
   }
 }

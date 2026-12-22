@@ -1,0 +1,218 @@
+{
+  "project": "BETTY-USB",
+  "mode": "preview",
+  "plans": [
+    {
+      "strategy": "stacked",
+      "cards": [
+        {
+          "id": "D1",
+          "role": "support",
+          "title": "J5 VBUS / surge clamp study",
+          "page": null,
+          "references": [
+            "D1"
+          ],
+          "ports": 0,
+          "reason": "Local function",
+          "side": "center",
+          "x": 336,
+          "y": 84,
+          "w": 268,
+          "h": 120,
+          "row": 0
+        },
+        {
+          "id": "D2",
+          "role": "support",
+          "title": "J1 HOST / USB 2 ESD",
+          "page": null,
+          "references": [
+            "D2"
+          ],
+          "ports": 2,
+          "reason": "Local function",
+          "side": "center",
+          "x": 636,
+          "y": 84,
+          "w": 268,
+          "h": 120,
+          "row": 0
+        },
+        {
+          "id": "D3",
+          "role": "support",
+          "title": "J5 COMPUTER / USB 2 ESD",
+          "page": null,
+          "references": [
+            "D3"
+          ],
+          "ports": 2,
+          "reason": "Local function",
+          "side": "center",
+          "x": 419,
+          "y": 252,
+          "w": 402,
+          "h": 120,
+          "row": 1
+        },
+        {
+          "id": "J1",
+          "role": "connector",
+          "title": "HOST / STM32 and 5 V output",
+          "page": null,
+          "references": [
+            "J1"
+          ],
+          "ports": 4,
+          "reason": "Connector assembly",
+          "side": "left",
+          "x": 0,
+          "y": 1,
+          "w": 280,
+          "h": 130,
+          "row": null
+        },
+        {
+          "id": "J2",
+          "role": "connector",
+          "title": "W08 / MAIN J108",
+          "page": null,
+          "references": [
+            "J2"
+          ],
+          "ports": 16,
+          "reason": "Connector assembly",
+          "side": "right",
+          "x": 960,
+          "y": 0,
+          "w": 280,
+          "h": 212,
+          "row": null
+        },
+        {
+          "id": "J4",
+          "role": "connector",
+          "title": "W13 / PD input to MAIN J113",
+          "page": null,
+          "references": [
+            "J4"
+          ],
+          "ports": 0,
+          "reason": "Connector assembly",
+          "side": "left",
+          "x": 0,
+          "y": 163,
+          "w": 280,
+          "h": 130,
+          "row": null
+        },
+        {
+          "id": "J5",
+          "role": "connector",
+          "title": "COMPUTER / FX3 and PD input",
+          "page": null,
+          "references": [
+            "J5"
+          ],
+          "ports": 12,
+          "reason": "Connector assembly",
+          "side": "left",
+          "x": 0,
+          "y": 325,
+          "w": 280,
+          "h": 130,
+          "row": null
+        },
+        {
+          "id": "J6",
+          "role": "connector",
+          "title": "W15 / 5 V from MAIN J115",
+          "page": null,
+          "references": [
+            "J6"
+          ],
+          "ports": 0,
+          "reason": "Connector assembly",
+          "side": "right",
+          "x": 960,
+          "y": 244,
+          "w": 280,
+          "h": 212,
+          "row": null
+        }
+      ],
+      "width": 1240,
+      "height": 456,
+      "score": 1.41155,
+      "distance": 1.27365,
+      "id": "BETTY-USB",
+      "title": "Functional blocks",
+      "diagnostics": [
+        {
+          "owner": "D1",
+          "reason": "No crossing interfaces"
+        },
+        {
+          "owner": "J4",
+          "reason": "No crossing interfaces"
+        },
+        {
+          "owner": "J6",
+          "reason": "No crossing interfaces"
+        }
+      ],
+      "terminals": 36,
+      "alternatives": [
+        {
+          "strategy": "stacked",
+          "score": 1.41155,
+          "distance": 1.27365
+        },
+        {
+          "strategy": "flow",
+          "score": 1.41155,
+          "distance": 1.27365
+        },
+        {
+          "strategy": "grid",
+          "score": 1.41155,
+          "distance": 1.27365
+        }
+      ],
+      "interfaces": [
+        {
+          "owners": [
+            "J2",
+            "J5"
+          ],
+          "signals": 10
+        },
+        {
+          "owners": [
+            "D3",
+            "J2",
+            "J5"
+          ],
+          "signals": 2
+        },
+        {
+          "owners": [
+            "J1",
+            "J2"
+          ],
+          "signals": 2
+        },
+        {
+          "owners": [
+            "D2",
+            "J1",
+            "J2"
+          ],
+          "signals": 2
+        }
+      ]
+    }
+  ],
+  "nativeVerified": false
+}

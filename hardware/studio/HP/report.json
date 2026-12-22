@@ -25,8 +25,7 @@
     "hierarchicalLabels": 0,
     "powerFlags": 0,
     "issues": {},
-    "actions": [],
-    "tree": []
+    "actions": []
   },
   "interfacePolicy": {
     "globals": [],
@@ -161,7 +160,7 @@
         "sheets": 0,
         "sheetPins": 0,
         "rectangles": 1,
-        "notes": 13,
+        "notes": 14,
         "drawnWireMm": 469.9,
         "wireCrossings": 0,
         "namedBusBranches": 0,
@@ -170,7 +169,7 @@
       "inkReview": {
         "svg": "BETTY-HP.svg",
         "status": "clear",
-        "texts": 73,
+        "texts": 46,
         "wireSegments": 19,
         "warnings": [],
         "coverage": {
@@ -735,10 +734,133 @@
     "fallbacks": []
   },
   "drawingSHA256": {
-    "BETTY-HP.kicad_sch": "1668811fa4aa36f45074c09440b6d6f34f0edaf0e3b2027729cb9e8643ed2a94",
+    "BETTY-HP.kicad_sch": "4500c6fa8e399e87121dd5b06eebdc0aec619f413a78ab13a51f12ee98a1adda",
     "BETTY-HP.kicad_pro": "0e96a4b6cdc11f7ebaf307fca62ba7f2799f1aa252e7785a3332380a59e3cc26"
   },
   "plots": [
     "svg/BETTY-HP.svg"
-  ]
+  ],
+  "signalIndex": {
+    "file": "signals.html",
+    "nets": 11,
+    "endpoints": 17,
+    "placementNotes": 5
+  },
+  "nativeRevision": {
+    "settings": {
+      "floorplan": {
+        "mode": "preview",
+        "strategy": "auto"
+      },
+      "compactFrames": true,
+      "repairPowerPorts": true,
+      "unitGrouping": {
+        "mode": "annotate",
+        "unitBanks": true,
+        "titles": {
+          "J1.1": "Phones",
+          "J2.1": "Audio",
+          "J3.1": "Level",
+          "RV1.1": "Level"
+        },
+        "signalFamilies": {
+          "HP_L": "AUDIO",
+          "HP_R": "AUDIO",
+          "HP_RETURN": "AUDIO",
+          "LEVEL_LOW": "LEVEL",
+          "LEVEL_WIPER": "LEVEL"
+        }
+      }
+    },
+    "review": {
+      "owners": [],
+      "conflicts": [],
+      "direct": "Preserved",
+      "entries": 0,
+      "floorplan": {
+        "strategy": "preserve",
+        "visiblePins": 0
+      },
+      "unitGrouping": {
+        "BETTY-HP": {
+          "scanned": 4,
+          "units": [
+            {
+              "unit": "J1.1",
+              "pins": 6,
+              "groups": [],
+              "skipped": [
+                "right: outer J1.1 / Phones needs more room"
+              ],
+              "titles": {
+                "J1.1": "Phones"
+              }
+            },
+            {
+              "unit": "J2.1",
+              "pins": 4,
+              "groups": [],
+              "skipped": [
+                "left: AUDIO needs more room",
+                "left: outer J2.1 / Audio needs more room"
+              ],
+              "titles": {
+                "J2.1": "Audio"
+              }
+            },
+            {
+              "unit": "J3.1",
+              "pins": 3,
+              "groups": [
+                {
+                  "label": "LEVEL",
+                  "edge": "left",
+                  "outer": false,
+                  "bounds": [
+                    249.47,
+                    93.09100000000001,
+                    254.042,
+                    99.949
+                  ],
+                  "pins": [
+                    "1",
+                    "2",
+                    "3"
+                  ]
+                }
+              ],
+              "skipped": [
+                "left: outer J3.1 / Level needs more room"
+              ],
+              "titles": {
+                "J3.1": "Level"
+              }
+            },
+            {
+              "unit": "RV1.1",
+              "pins": 4,
+              "groups": [],
+              "skipped": [
+                "No contiguous repeated family"
+              ],
+              "titles": {
+                "RV1.1": "Level"
+              }
+            }
+          ],
+          "drawn": 1,
+          "plot": "BETTY-HP.svg"
+        }
+      },
+      "powerPortRepairs": {},
+      "powerPortConflicts": {}
+    },
+    "sourceHashes": {
+      "BETTY-HP.kicad_pro": "0e96a4b6cdc11f7ebaf307fca62ba7f2799f1aa252e7785a3332380a59e3cc26",
+      "BETTY-HP.kicad_sch": "1668811fa4aa36f45074c09440b6d6f34f0edaf0e3b2027729cb9e8643ed2a94",
+      "libraries/01-Studio_BETTY.kicad_sym": "5c1632eb3b567dc070bfb1620d89fa5fb637d85d27936edf7886e272c60c646b",
+      "libraries/02-Studio_Connector.kicad_sym": "34752c2538811935d469bf1be1948c4d5d18900370bed8fcbde84127835af83e",
+      "sym-lib-table": "67e855262e9b0304537b5982e50104ab96e3b8bf947c24d4bbda62fb5f0d8138"
+    }
+  }
 }

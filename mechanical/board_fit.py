@@ -59,7 +59,7 @@ roles = {
     ),
     "USB": (
         "Two USB-C ports",
-        "Left PCIe audio on AC. Right USB audio and PD. The side bracket supports both ports. Centres are 21.5 mm apart and 46.82 mm below the top rim.",
+        "Left COMPUTER for USB 3.0 audio and PD input. Right HOST for AC-powered accessories. The side bracket supports both ports. Centres are 21.5 mm apart and 46.82 mm below the top rim.",
     ),
     "HP": (
         "Headphones and level",
@@ -218,7 +218,7 @@ def panels():
         "MAIN PHONES": ("HP", "NRJ6HF"),
         "PHONES LEVEL": ("HP", "PTV09A-7020F-B103"),
         "USB-C": ("USB", "12401610E4#2A"),
-        "THUNDERBOLT": ("USB", "105450-0101"),
+        "COMPUTER": ("USB", "105450-0101"),
         "WI-FI": ("CASE", "SMA bulkhead"),
         "STATUS": ("CASE", "5 mm addressable RGB LED study"),
         "IEC IN": ("BAY", data["iecEntry"]["part"]),
@@ -263,13 +263,13 @@ def panels():
                 ("mark", block(0.9, 2.4, 0.1, 0, 4.15, 14), white),
             ]
             note = "RV1 on HP. Sleeve through panel. Support behind the pot takes torque. Check shaft and knob fit."
-        elif key in ("USB-C","THUNDERBOLT"):
+        elif key in ("USB-C","COMPUTER"):
             shell = block(9.2, 3.4, 10.50, 0, 0.12, -10.62, 1.45)
             bodies = [
                 ("shell", shell.cut(block(8.6, 2.8, 8, 0, 0.12, -6, 1.30)), metal),
                 ("tongue", block(6, 0.7, 6.5, 0, 0.12, -6.5), ink),
             ]
-            note = ("Right. USB audio, PD or host on AC. Verify shell anchors." if key=="USB-C" else "Left. AC-only PCIe device. Verify USB4 launch, bridge and plug collar.")
+            note = ("Right HOST. STM32 USB accessories and AC-budgeted charging. Verify shell anchors." if key=="USB-C" else "Left COMPUTER. USB 3.0 audio and PD input. Verify both cable orientations and plug clearance.")
         elif key == "STATUS":
             # Captive diffused lens, insulating rear retainer and sleeved flying leads.
             # This is an envelope study. No carrier PCB or production LED is implied.
@@ -476,11 +476,6 @@ def route(key, ends, points, diam, shade, width=None):
 
 
 def wiring():
-    # Unrouted package volume only. No invented land pattern or underside balls.
-    # Leave a 10.7 mm square behind the left receptacle. No ball map implied.
-    x0, _, _, d1, _, y1 = blanks["USB"]
-    add("USB", "U1 router reserve",
-        outline((203, 213.7, 16.6, 27.3, y1, y1+2)), ink, "reserve")
     for key, b, x, y, z, tint in (
         ("W01", "TOP", 119, 44.45, 46.45, "#eaa033"),
         ("W02", "BOT", 157, 33.55, 35.55, "#d66426"),
@@ -645,6 +640,24 @@ def wiring():
         (229.5, 45, 19), (224, 45.5, 14), (219, 46.5, 10), (211, 50, 7), (200, 58, 7),
         (198.5, 68, 7), (198.5, 71.5, 11), q,
     ], 3.8, "#db6448")
+    # W15 is physically separate from W13. Reserve the full mated height
+    # below MAIN, including the unpopulated third housing cavity.
+    p = connector(
+        "USB", "W15", "BTY-W15-20AWG",
+        (200.5, 202.5, 20, 26.6, 31.6, 34.6), "+Y",
+        "J6 captive HOST pair. Secure at the shelf. Check bend before fitting NET.",
+    )
+    q = connector(
+        "MAIN", "W15", "436500315",
+        (171.2, 185.8, 64.6, 71.4, 8.29, 25.85), "-Y",
+        "J115 proposed. 436450300 housing, contacts 1 and 2 only. Check key and latch.",
+    )
+    route("W15", ["USB", "MAIN"], [
+        p, (201.5, 23.3, 35.5), (201.5, 27, 35.5), (200, 31, 35.5),
+        (198, 34, 34.5), (195, 35.5, 31), (191, 36, 26),
+        (186, 37, 21), (184, 42, 16), (182, 47, 11), (180, 53, 7.5),
+        (178.5, 59, 5.7), (178.5, 64, 5.5), (178.5, 66.5, 6.2), q,
+    ], 4.2, "#178779")
     q = connector(
         "MAIN",
         "W09",
@@ -810,17 +823,14 @@ def distances():
         ("HP/LEVEL","USB/USB-C"),
         ("CASE/RF","NET/NETWORK"),
         ("USB/USB-C", "NET/NETWORK"),
-        ("USB/THUNDERBOLT","USB/USB-C"),
-        ("USB/THUNDERBOLT","NET/NETWORK"),
+        ("USB/COMPUTER","USB/USB-C"),
+        ("USB/COMPUTER","NET/NETWORK"),
         ("CORE/CORE","MAIN/MAIN"),
         ("CORE/CORE","MAIN/LINK-A"),
         ("CORE/CORE","LOOM/W01"),
         ("CORE/CORE","MAIN/W12"),
         ("CORE/CORE","MAIN/W10"),
         ("USB/W08", "NET/NETWORK"),
-        ("USB/U1 router reserve", "USB/S1"),
-        ("USB/U1 router reserve", "USB/W13"),
-        ("USB/U1 router reserve", "USB/W08"),
         ("LOOM/W08", "MAIN/W13"),
         ("USB/saddle", "HP/PHONES"),
         ("USB/saddle", "HP/HP"),
@@ -834,6 +844,16 @@ def distances():
         ("LOOM/W13", "MAIN/MAIN"),
         ("LOOM/W13", "MAIN/P2"),
         ("LOOM/W13", "LOOM/W08"),
+        ("USB/W15", "USB/S1"),
+        ("MAIN/W15", "MAIN/W03"),
+        ("MAIN/W15", "MAIN/W13"),
+        ("LOOM/W15", "USB/USB"),
+        ("LOOM/W15", "MAIN/MAIN"),
+        ("LOOM/W15", "BOT/MAIN-R"),
+        ("LOOM/W15", "BOT/BOT"),
+        ("LOOM/W15", "LOOM/W03"),
+        ("LOOM/W15", "LOOM/W08"),
+        ("LOOM/W15", "LOOM/W13"),
         ("LOOM/W08", "MAIN/MAIN"),
         ("LOOM/W08", "MAIN/P2"),
         ("LOOM/W08", "HP/HP"),
@@ -887,7 +907,7 @@ def seating():
         "MAIN-R",
         "NETWORK",
         "PHONES",
-        "USB-C", "THUNDERBOLT",
+        "USB-C", "COMPUTER",
         "LEVEL",
         "LINK-A",
         "WIFI-SETUP",

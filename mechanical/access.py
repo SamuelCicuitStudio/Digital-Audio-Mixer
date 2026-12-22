@@ -10,7 +10,7 @@ HERE = Path(__file__).resolve().parent
 
 from itertools import combinations
 
-USB = ('THUNDERBOLT', 'USB-C')
+USB = ('COMPUTER', 'USB-C')
 GAUGES = {'PHONES':16, 'LEVEL':24, 'NETWORK':26, 'RF':12,
           'MAIN-L':24, 'MAIN-R':24, **{f'F{i:02}':24 for i in range(1,13)}}
 
@@ -33,7 +33,7 @@ def study(rows, width=18, height=12):
         return math.hypot(dx,dy)-(GAUGES[a]+GAUGES[b])/2
     pairs = {f'{a}/{b}':round(gap(a,b),3) for a,b in combinations([*USB,*GAUGES],2)}
     return dict(width=width,height=height,diameters=GAUGES,gaps=pairs,
-                pair=pairs['THUNDERBOLT/USB-C'],
+                pair=pairs['COMPUTER/USB-C'],
                 grip=min(pairs[f'{a}/LEVEL'] for a in USB),
                 phones=pairs['PHONES/LEVEL'], minimum=min(pairs.values()))
 

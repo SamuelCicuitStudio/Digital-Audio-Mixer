@@ -1,0 +1,21 @@
+{
+  "purpose": "Requirements only. Generate a separate TI patch for U104. Never flash this file.",
+  "controller": "TPS25751DREFR",
+  "reference": "U103",
+  "connector": "USB J1",
+  "i2ct": {"bus": "I2C1 via U106", "address_index": 1, "address_7bit": 32, "preserve_after_patch": true},
+  "straps": {"ADC1": 7, "ADC2": 0, "startup": "SafeMode"},
+  "eeprom": {"reference": "U104", "mpn": "24LC512-I/SN", "bus": "HPD_BOOT", "address_7bit": 80, "bytes": 65536, "wp": "HPD_LDO33", "supply": "HPD_LDO33", "program": "off-board"},
+  "power_role": "source",
+  "data_role": "DFP",
+  "source_pdos": [{"type": "fixed", "millivolts": 5000, "milliamps": 3000}],
+  "sink_pdos": [],
+  "power_role_swap": false,
+  "data_role_swap": false,
+  "sink_path": false,
+  "enable": {"expander_7bit": 36, "pin": "P17", "requires_ac": true, "requires_full_output_budget": true, "default": false},
+  "minimum_reserve_mw": 18000,
+  "qualified_host_bus_mw": null,
+  "image": null,
+  "release_approved": false
+}

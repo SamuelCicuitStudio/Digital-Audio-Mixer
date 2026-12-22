@@ -10,7 +10,7 @@
     "commandBytes": 14
   },
   "roles": ["musician", "engineer", "administrator"],
-  "paths": ["wifiAP", "wifiSTA", "ethernet", "usbManagement"],
+  "paths": ["wifiAP", "wifiSTA", "ethernet"],
   "command": {
     "protocol": "betty.control.v1",
     "schema": "control_v1.proto",
@@ -36,8 +36,8 @@
   },
   "bridgeOnly": ["find", "connect"],
   "operations": {
-    "mix.mute": {"roles": ["engineer", "administrator"], "paths": ["wifiAP", "wifiSTA", "ethernet", "usbManagement"]},
-    "network.wiredOnly": {"roles": ["administrator"], "paths": ["ethernet", "usbManagement"]}
+    "mix.mute": {"roles": ["engineer", "administrator"], "paths": ["wifiAP", "wifiSTA", "ethernet"]},
+    "network.wiredOnly": {"roles": ["administrator"], "paths": ["ethernet"]}
   },
   "errors": ["invalid", "unauthenticated", "forbidden", "unknown_target", "conflict", "unsupported", "busy", "unavailable"]
 }

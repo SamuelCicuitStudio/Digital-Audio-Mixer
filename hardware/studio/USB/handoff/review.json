@@ -1,16 +1,543 @@
 {
-  "status": "verified",
+  "status": "review",
   "root": "BETTY-USB.kicad_sch",
   "project": "BETTY-USB.kicad_pro",
-  "components": 7,
-  "terminals": 94,
+  "components": 12,
+  "terminals": 106,
   "nativeConnectivity": "pass",
   "structure": {
-    "status": "pass",
+    "status": "review",
     "overview": null,
-    "issues": {}
+    "issues": {
+      "split_signal_path": 4,
+      "label_only_net": 12,
+      "unexplained_bypass": 1
+    }
   },
-  "buildWarnings": [],
+  "buildWarnings": [
+    {
+      "file": "BETTY-USB.kicad_sch",
+      "code": "unexplained_bypass",
+      "severity": "review",
+      "rail": "VBUS",
+      "count": 4,
+      "examples": [
+        "C11",
+        "C12",
+        "C13",
+        "C14"
+      ],
+      "sheet": "BETTY-USB"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "BETTY-USB",
+      "net": "CC1"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "BETTY-USB",
+      "net": "CC2"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "BETTY-USB",
+      "net": "HOST_CC1"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "BETTY-USB",
+      "net": "HOST_CC2"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "BETTY-USB",
+      "net": "HOST_DM"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "BETTY-USB",
+      "net": "HOST_DP"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "BETTY-USB",
+      "net": "PC_DM"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "BETTY-USB",
+      "net": "PC_DP"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "BETTY-USB",
+      "net": "SS_RX1_N"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "BETTY-USB",
+      "net": "SS_RX1_P"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "BETTY-USB",
+      "net": "SS_RX2_N"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "BETTY-USB",
+      "net": "SS_RX2_P"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "BETTY-USB",
+      "net": "SS_TX1_N"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "BETTY-USB",
+      "net": "SS_TX1_P"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "BETTY-USB",
+      "net": "SS_TX2_N"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "BETTY-USB",
+      "net": "SS_TX2_P"
+    },
+    {
+      "code": "hidden_pair",
+      "nets": [
+        "/SS_RX1_P",
+        "/SS_RX1_N"
+      ],
+      "action": "Show both legs together between their endpoints or document the boundary.",
+      "sheet": "BETTY-USB"
+    },
+    {
+      "code": "hidden_pair",
+      "nets": [
+        "/SS_RX2_P",
+        "/SS_RX2_N"
+      ],
+      "action": "Show both legs together between their endpoints or document the boundary.",
+      "sheet": "BETTY-USB"
+    },
+    {
+      "code": "hidden_pair",
+      "nets": [
+        "/SS_TX1_P",
+        "/SS_TX1_N"
+      ],
+      "action": "Show both legs together between their endpoints or document the boundary.",
+      "sheet": "BETTY-USB"
+    },
+    {
+      "code": "hidden_pair",
+      "nets": [
+        "/SS_TX2_P",
+        "/SS_TX2_N"
+      ],
+      "action": "Show both legs together between their endpoints or document the boundary.",
+      "sheet": "BETTY-USB"
+    },
+    {
+      "code": "remote_bypass",
+      "ref": "C13",
+      "pad": "C13.1",
+      "rail": "VBUS",
+      "return": "GND",
+      "target": "D1.4",
+      "explicit": false,
+      "wireMm": 40.64,
+      "action": "Repack the capacitor beside its supply unit and review the return.",
+      "sheet": "BETTY-USB"
+    },
+    {
+      "code": "remote_bypass",
+      "ref": "C14",
+      "pad": "C14.1",
+      "rail": "VBUS",
+      "return": "GND",
+      "target": "D1.4",
+      "explicit": false,
+      "wireMm": 53.34,
+      "action": "Repack the capacitor beside its supply unit and review the return.",
+      "sheet": "BETTY-USB"
+    },
+    {
+      "code": "split_signal_path",
+      "net": "HOST_DM",
+      "scope": "label",
+      "wireGroups": [
+        [
+          "D2.1"
+        ],
+        [
+          "J1.A7",
+          "J1.B7"
+        ],
+        [
+          "J2.29"
+        ]
+      ],
+      "locations": [
+        [
+          120.65,
+          236.22
+        ],
+        [
+          273.05,
+          58.42
+        ],
+        [
+          180.34,
+          190.5
+        ]
+      ],
+      "sheet": "BETTY-USB"
+    },
+    {
+      "code": "split_signal_path",
+      "net": "HOST_DP",
+      "scope": "label",
+      "wireGroups": [
+        [
+          "D2.2"
+        ],
+        [
+          "J1.A6",
+          "J1.B6"
+        ],
+        [
+          "J2.28"
+        ]
+      ],
+      "locations": [
+        [
+          120.65,
+          241.3
+        ],
+        [
+          273.05,
+          68.58
+        ],
+        [
+          180.34,
+          187.96
+        ]
+      ],
+      "sheet": "BETTY-USB"
+    },
+    {
+      "code": "label_only_net",
+      "net": "HOST_CC1",
+      "scope": "label",
+      "pins": [
+        "J1.A5",
+        "J2.6"
+      ],
+      "locations": [
+        [
+          274.32,
+          48.26
+        ],
+        [
+          181.61,
+          74.93
+        ]
+      ],
+      "sheet": "BETTY-USB"
+    },
+    {
+      "code": "label_only_net",
+      "net": "HOST_CC2",
+      "scope": "label",
+      "pins": [
+        "J1.B5",
+        "J2.5"
+      ],
+      "locations": [
+        [
+          274.32,
+          53.34
+        ],
+        [
+          181.61,
+          72.39
+        ]
+      ],
+      "sheet": "BETTY-USB"
+    },
+    {
+      "code": "split_signal_path",
+      "net": "PC_DP",
+      "scope": "label",
+      "wireGroups": [
+        [
+          "J2.8"
+        ],
+        [
+          "J5.A6",
+          "J5.B6"
+        ],
+        [
+          "D3.2"
+        ]
+      ],
+      "locations": [
+        [
+          177.8,
+          86.36
+        ],
+        [
+          25.4,
+          68.58
+        ],
+        [
+          25.4,
+          294.64
+        ]
+      ],
+      "sheet": "BETTY-USB"
+    },
+    {
+      "code": "split_signal_path",
+      "net": "PC_DM",
+      "scope": "label",
+      "wireGroups": [
+        [
+          "J2.9"
+        ],
+        [
+          "J5.A7",
+          "J5.B7"
+        ],
+        [
+          "D3.1"
+        ]
+      ],
+      "locations": [
+        [
+          177.8,
+          88.9
+        ],
+        [
+          25.4,
+          58.42
+        ],
+        [
+          25.4,
+          289.56
+        ]
+      ],
+      "sheet": "BETTY-USB"
+    },
+    {
+      "code": "label_only_net",
+      "net": "SS_RX2_N",
+      "scope": "label",
+      "pins": [
+        "J2.11",
+        "J5.A10"
+      ],
+      "locations": [
+        [
+          181.61,
+          100.33
+        ],
+        [
+          21.59,
+          99.06
+        ]
+      ],
+      "sheet": "BETTY-USB"
+    },
+    {
+      "code": "label_only_net",
+      "net": "SS_RX2_P",
+      "scope": "label",
+      "pins": [
+        "J2.12",
+        "J5.A11"
+      ],
+      "locations": [
+        [
+          181.61,
+          102.87
+        ],
+        [
+          21.59,
+          104.14
+        ]
+      ],
+      "sheet": "BETTY-USB"
+    },
+    {
+      "code": "label_only_net",
+      "net": "SS_TX2_N",
+      "scope": "label",
+      "pins": [
+        "J2.14",
+        "J5.B3"
+      ],
+      "locations": [
+        [
+          181.61,
+          114.3
+        ],
+        [
+          21.59,
+          109.22
+        ]
+      ],
+      "sheet": "BETTY-USB"
+    },
+    {
+      "code": "label_only_net",
+      "net": "SS_TX2_P",
+      "scope": "label",
+      "pins": [
+        "J2.15",
+        "J5.B2"
+      ],
+      "locations": [
+        [
+          181.61,
+          116.84
+        ],
+        [
+          21.59,
+          114.3
+        ]
+      ],
+      "sheet": "BETTY-USB"
+    },
+    {
+      "code": "label_only_net",
+      "net": "SS_RX1_N",
+      "scope": "label",
+      "pins": [
+        "J2.17",
+        "J5.B10"
+      ],
+      "locations": [
+        [
+          181.61,
+          128.27
+        ],
+        [
+          21.59,
+          78.74
+        ]
+      ],
+      "sheet": "BETTY-USB"
+    },
+    {
+      "code": "label_only_net",
+      "net": "SS_RX1_P",
+      "scope": "label",
+      "pins": [
+        "J2.18",
+        "J5.B11"
+      ],
+      "locations": [
+        [
+          181.61,
+          130.81
+        ],
+        [
+          21.59,
+          83.82
+        ]
+      ],
+      "sheet": "BETTY-USB"
+    },
+    {
+      "code": "label_only_net",
+      "net": "SS_TX1_N",
+      "scope": "label",
+      "pins": [
+        "J2.20",
+        "J5.A3"
+      ],
+      "locations": [
+        [
+          181.61,
+          142.24
+        ],
+        [
+          21.59,
+          88.9
+        ]
+      ],
+      "sheet": "BETTY-USB"
+    },
+    {
+      "code": "label_only_net",
+      "net": "SS_TX1_P",
+      "scope": "label",
+      "pins": [
+        "J2.21",
+        "J5.A2"
+      ],
+      "locations": [
+        [
+          181.61,
+          144.78
+        ],
+        [
+          21.59,
+          93.98
+        ]
+      ],
+      "sheet": "BETTY-USB"
+    },
+    {
+      "code": "label_only_net",
+      "net": "CC2",
+      "scope": "label",
+      "pins": [
+        "J2.25",
+        "J5.B5"
+      ],
+      "locations": [
+        [
+          175.26,
+          173.99
+        ],
+        [
+          27.94,
+          53.34
+        ]
+      ],
+      "sheet": "BETTY-USB"
+    },
+    {
+      "code": "label_only_net",
+      "net": "CC1",
+      "scope": "label",
+      "pins": [
+        "J2.26",
+        "J5.A5"
+      ],
+      "locations": [
+        [
+          175.26,
+          176.53
+        ],
+        [
+          27.94,
+          48.26
+        ]
+      ],
+      "sheet": "BETTY-USB"
+    }
+  ],
   "bypassReview": [],
   "electricalFindings": [],
   "erc": {
@@ -28,18 +555,32 @@
   "scope": "Schematic pin numbers are intended pad identifiers. Physical pads are unverified.",
   "missingFacts": {},
   "excludedFromOrder": {
-    "C1": [
+    "C11": [
       "dnp"
     ],
-    "C2": [
+    "C12": [
+      "dnp"
+    ],
+    "C13": [
+      "dnp"
+    ],
+    "C14": [
+      "dnp"
+    ],
+    "D1": [
+      "dnp"
+    ],
+    "D2": [
+      "dnp"
+    ],
+    "D3": [
       "dnp"
     ],
     "J5": [
       "dnp"
     ],
-    "U1": [
-      "dnp",
-      "exclude_from_board"
+    "J6": [
+      "dnp"
     ]
   },
   "bomLines": 3,
@@ -47,40 +588,42 @@
   "unassigned": [],
   "withoutTerminals": [],
   "sources": {
-    "BETTY-USB.kicad_sch": "40fcd1514e07ac3c43fac5a338063c5071654aaf1dbfeb07d258ce544e379e30",
+    "BETTY-USB.kicad_sch": "64facded6caae590c339049e81168280a6ca56d5a41b63aa2d72602e40cfc9fb",
     "BETTY-USB.kicad_pro": "7468754e5016e3d0212dcac71bf49707ca0bcc18c452d6d14531d72cb12ef1d4",
-    "report.json": "c81033387be46c536c8230a6e5c9f3329fcb1e99d09d14f3f90fcf9385d25ab3",
-    "netlist.xml": "dc4e36f2b1d9c7fbf506c711008b7d5260f0821d1b2c35b0b41e633d8ceb3a23",
+    "report.json": "de0ab2f5a68f37bc0774658a39122883aa01b2028e0b0c030556afe58507290e",
+    "netlist.xml": "fdf7a2a7dfc89539027b17e903f97390020c39856f79431051b62de789c9ede2",
     "fp-lib-table": "f7eb78b6c0d45179580422e1871adcc6f01c18e68226049e6998c2ca9eb26960",
-    "sym-lib-table": "7e7d25e63df9c07b00198c15efad2898a5f86ddf5261303c5425f5330c32d463",
-    "libraries/01-SCStudio_Passive.kicad_sym": "8ba7f3a4a022b84d853de49768dace7596c90761632b1e5402d0bc70c21e9e5d",
-    "libraries/02-SCStudio_Power.kicad_sym": "6df0529b67e9193bc8d02a8d79014d3288c9d3594ac0102ffbe3bdb6ae798787",
-    "libraries/03-Studio_BETTY.kicad_sym": "5b975d56bdafd55fed72b9a203b7c14bd26536ee9afdfc45f375a4810cecbff9",
-    "libraries/04-Studio_Connector.kicad_sym": "158bd4ffbeb3e6f4cc0b6cb824e44f4a5f15948e057367164df921e2224c3eba",
+    "sym-lib-table": "94a255629829f61c1436f8167af9fa6e646a0cd44492ac2985eb6b9ff25f6ce4",
+    "libraries/01-DroneLink_Discrete.kicad_sym": "de80ab8c09e515d9c8ee80f74664f0be226d1c1575fb5385be28b955ca928a0a",
+    "libraries/02-PSU_Compiler.kicad_sym": "983c502f4145a7aaeac7d0ba577f8e52165fcbfce2272418d0acf21ac4cc68ab",
+    "libraries/03-SCStudio_Power.kicad_sym": "6df0529b67e9193bc8d02a8d79014d3288c9d3594ac0102ffbe3bdb6ae798787",
+    "libraries/04-Studio.kicad_sym": "d47dececde0fceaee79c0ec1ef50b8a347503afb797ad3176b160e3c27baec78",
+    "libraries/05-StudioPower.kicad_sym": "32966374efcc9db750fe776f7a89f61e52608e932a25a7c8f7f7b9767fbfe2f2",
+    "libraries/06-Studio_Connector.kicad_sym": "68807b4be5744df18e6ea53e718cb2f75bbab13cda67e75efb1c2c0a24eb21b0",
     "designerNotes": null
   },
   "artifacts": {
-    "BETTY-USB.pdf": "c740d3faca6f7de95b83b95ab8a7f069f412439c608dc16cbce691953cc10073",
-    "bom.csv": "6ffaacf0dd4cda9cbfb58333d96f7055cfd0a5de349f73338452bbc1d5cccb42",
-    "erc.json": "377dd2a511d5e23a5129b24d17ea59525ec765d6a1f79ead15b57b8d99f58e1b",
-    "placement.json": "3e3d718dcbe30621aed72271d84bda140b0cbbc8a9741ab3da8cedce66b1ceed",
-    "terminals.csv": "fa5820ae0715003c6f1cd63286e6efdaa27e97df9310027b47749b406a04103b"
+    "BETTY-USB.pdf": "94c985fa87bb648868ace05d7f0919c133b825deca8e8d3f1cb19cf5e1a23e39",
+    "bom.csv": "924030ff2a4ca684ed289311072be8eeac7a2024765bbd4c6f846b091d174f30",
+    "erc.json": "26382824af135083f1a6203412d16f5d24fa3a718643352022cf09dc9c593bc5",
+    "placement.json": "086dcca8808119fd9573e508c1a81cef1adef95810a32d78c8e0ca4e7c06c362",
+    "terminals.csv": "409855be82ff3ba4742f322a6eb7ae70bb75a4c4d3d3c85246b8a5cbab32ecb2"
   },
   "publication": {
     "status": "warning",
-    "engineeringStatus": "pending",
-    "structure": "pass",
+    "engineeringStatus": "warning",
+    "structure": "review",
     "output": "review",
     "pdf": "detail-views.pdf",
     "manifest": "review-manifest.json",
     "report": "publication-report.json",
     "sourcePDF": "../handoff/BETTY-USB.pdf",
-    "pages": 4,
-    "views": 2,
-    "components": 7,
-    "warnings": 1,
-    "links": 23,
-    "seconds": 3.624
+    "pages": 13,
+    "views": 11,
+    "components": 12,
+    "warnings": 4,
+    "links": 77,
+    "seconds": 3.347
   },
   "engineeringReview": "../review/detail-views.pdf"
 }

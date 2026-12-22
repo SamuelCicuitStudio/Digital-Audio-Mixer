@@ -1,716 +1,847 @@
 {
   "name": "BETTY-USB",
-  "revision": "C2",
-  "title": "Dual USB-C   /   independent computer and mixer ports",
+  "revision": "C3",
+  "title": "COMPUTER and HOST / separate USB-C power paths",
   "annotations": [],
-  "policy": {
-    "maxPaper": "A3"
-  },
-  "blocks": [
-    {
-      "id": "U1",
-      "title": "Left    /    native on AC only                       Right    /    USB audio, control and PD                         W08    /    MAIN",
-      "renderer": "circuit",
-      "model": {
-        "devices": [
+  "intent": {
+    "devices": [
+      {
+        "reference": "J5",
+        "title": "COMPUTER / FX3 and PD input",
+        "part": "105450-0101",
+        "fields": {
+          "Manufacturer": "Molex",
+          "MPN": "105450-0101",
+          "Footprint": "Connector_USB:USB_C_Receptacle_Molex_105450-0101",
+          "Datasheet": "https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/105/105450/1054500101_sd.pdf",
+          "Description": "COMPUTER / FX3 and PD input",
+          "Assembly": "HOLD / do not fit"
+        },
+        "pins": [
+          [
+            "A1",
+            "GND",
+            "GND",
+            "passive"
+          ],
+          [
+            "A2",
+            "TX1+",
+            "SS_TX1_P",
+            "bidirectional"
+          ],
+          [
+            "A3",
+            "TX1-",
+            "SS_TX1_N",
+            "bidirectional"
+          ],
+          [
+            "A4",
+            "VBUS",
+            "VBUS",
+            "power_out"
+          ],
+          [
+            "A5",
+            "CC1",
+            "CC1",
+            "bidirectional"
+          ],
+          [
+            "A6",
+            "D+",
+            "PC_DP",
+            "bidirectional"
+          ],
+          [
+            "A7",
+            "D-",
+            "PC_DM",
+            "bidirectional"
+          ],
+          [
+            "A8",
+            "SBU1",
+            null,
+            "bidirectional"
+          ],
+          [
+            "A9",
+            "VBUS",
+            "VBUS",
+            "passive"
+          ],
+          [
+            "A10",
+            "RX2-",
+            "SS_RX2_N",
+            "bidirectional"
+          ],
+          [
+            "A11",
+            "RX2+",
+            "SS_RX2_P",
+            "bidirectional"
+          ],
+          [
+            "A12",
+            "GND",
+            "GND",
+            "passive"
+          ],
+          [
+            "B1",
+            "GND",
+            "GND",
+            "passive"
+          ],
+          [
+            "B2",
+            "TX2+",
+            "SS_TX2_P",
+            "bidirectional"
+          ],
+          [
+            "B3",
+            "TX2-",
+            "SS_TX2_N",
+            "bidirectional"
+          ],
+          [
+            "B4",
+            "VBUS",
+            "VBUS",
+            "passive"
+          ],
+          [
+            "B5",
+            "CC2",
+            "CC2",
+            "bidirectional"
+          ],
+          [
+            "B6",
+            "D+",
+            "PC_DP",
+            "bidirectional"
+          ],
+          [
+            "B7",
+            "D-",
+            "PC_DM",
+            "bidirectional"
+          ],
+          [
+            "B8",
+            "SBU2",
+            null,
+            "bidirectional"
+          ],
+          [
+            "B9",
+            "VBUS",
+            "VBUS",
+            "passive"
+          ],
+          [
+            "B10",
+            "RX1-",
+            "SS_RX1_N",
+            "bidirectional"
+          ],
+          [
+            "B11",
+            "RX1+",
+            "SS_RX1_P",
+            "bidirectional"
+          ],
+          [
+            "B12",
+            "GND",
+            "GND",
+            "passive"
+          ],
+          [
+            "SH",
+            "SHIELD",
+            "CHASSIS",
+            "passive"
+          ]
+        ],
+        "symbol": "Connector:USB_C_Receptacle"
+      },
+      {
+        "reference": "J1",
+        "title": "HOST / STM32 and 5 V output",
+        "part": "12401610E4#2A",
+        "fields": {
+          "Datasheet": "https://www.amphenol-cs.com/product/12401610e42a.html",
+          "Description": "HOST / STM32 and 5 V output",
+          "Manufacturer": "Amphenol",
+          "MPN": "12401610E4#2A",
+          "Footprint": "Connector_USB:USB_C_Receptacle_Amphenol_12401610E4-2A"
+        },
+        "pins": [
+          [
+            "A1",
+            "GND",
+            "GND",
+            "passive"
+          ],
+          [
+            "A2",
+            "TX1+",
+            null,
+            "bidirectional"
+          ],
+          [
+            "A3",
+            "TX1-",
+            null,
+            "bidirectional"
+          ],
+          [
+            "A4",
+            "VBUS",
+            "HOST_5V",
+            "passive"
+          ],
+          [
+            "A5",
+            "CC1",
+            "HOST_CC1",
+            "bidirectional"
+          ],
+          [
+            "A6",
+            "D+",
+            "HOST_DP",
+            "bidirectional"
+          ],
+          [
+            "A7",
+            "D-",
+            "HOST_DM",
+            "bidirectional"
+          ],
+          [
+            "A8",
+            "SBU1",
+            null,
+            "bidirectional"
+          ],
+          [
+            "A9",
+            "VBUS",
+            "HOST_5V",
+            "passive"
+          ],
+          [
+            "A10",
+            "RX2-",
+            null,
+            "bidirectional"
+          ],
+          [
+            "A11",
+            "RX2+",
+            null,
+            "bidirectional"
+          ],
+          [
+            "A12",
+            "GND",
+            "GND",
+            "passive"
+          ],
+          [
+            "B1",
+            "GND",
+            "GND",
+            "passive"
+          ],
+          [
+            "B2",
+            "TX2+",
+            null,
+            "bidirectional"
+          ],
+          [
+            "B3",
+            "TX2-",
+            null,
+            "bidirectional"
+          ],
+          [
+            "B4",
+            "VBUS",
+            "HOST_5V",
+            "passive"
+          ],
+          [
+            "B5",
+            "CC2",
+            "HOST_CC2",
+            "bidirectional"
+          ],
+          [
+            "B6",
+            "D+",
+            "HOST_DP",
+            "bidirectional"
+          ],
+          [
+            "B7",
+            "D-",
+            "HOST_DM",
+            "bidirectional"
+          ],
+          [
+            "B8",
+            "SBU2",
+            null,
+            "bidirectional"
+          ],
+          [
+            "B9",
+            "VBUS",
+            "HOST_5V",
+            "passive"
+          ],
+          [
+            "B10",
+            "RX1-",
+            null,
+            "bidirectional"
+          ],
+          [
+            "B11",
+            "RX1+",
+            null,
+            "bidirectional"
+          ],
+          [
+            "B12",
+            "GND",
+            "GND",
+            "passive"
+          ],
+          [
+            "SH",
+            "SHIELD",
+            "CHASSIS",
+            "passive"
+          ]
+        ],
+        "symbol": "Connector:USB_C_Receptacle"
+      },
+      {
+        "reference": "J2",
+        "title": "W08 / MAIN J108",
+        "part": "FH41-30S-0.5SH(05)",
+        "fields": {
+          "Description": "W08 / MAIN J108",
+          "Manufacturer": "Hirose",
+          "MPN": "FH41-30S-0.5SH(05)",
+          "Datasheet": "https://www.hirose.com/en/product/p/CL0580-2218-5-05",
+          "Cable": "W08 same contact face. J2.30 to J108.1. Check shield and loss.",
+          "Footprint": "BETTY:FH41-30S"
+        },
+        "pins": [
+          [
+            "1",
+            "Pin_1",
+            "GND",
+            "passive"
+          ],
+          [
+            "2",
+            "Pin_2",
+            "GND",
+            "passive"
+          ],
+          [
+            "3",
+            "Pin_3",
+            "GND",
+            "passive"
+          ],
+          [
+            "4",
+            "Pin_4",
+            "GND",
+            "passive"
+          ],
+          [
+            "5",
+            "Pin_5",
+            "HOST_CC2",
+            "passive"
+          ],
+          [
+            "6",
+            "Pin_6",
+            "HOST_CC1",
+            "passive"
+          ],
+          [
+            "7",
+            "Pin_7",
+            "GND",
+            "passive"
+          ],
+          [
+            "8",
+            "Pin_8",
+            "PC_DP",
+            "passive"
+          ],
+          [
+            "9",
+            "Pin_9",
+            "PC_DM",
+            "passive"
+          ],
+          [
+            "10",
+            "Pin_10",
+            "GND",
+            "passive"
+          ],
+          [
+            "11",
+            "Pin_11",
+            "SS_RX2_N",
+            "passive"
+          ],
+          [
+            "12",
+            "Pin_12",
+            "SS_RX2_P",
+            "passive"
+          ],
+          [
+            "13",
+            "Pin_13",
+            "GND",
+            "passive"
+          ],
+          [
+            "14",
+            "Pin_14",
+            "SS_TX2_N",
+            "passive"
+          ],
+          [
+            "15",
+            "Pin_15",
+            "SS_TX2_P",
+            "passive"
+          ],
+          [
+            "16",
+            "Pin_16",
+            "GND",
+            "passive"
+          ],
+          [
+            "17",
+            "Pin_17",
+            "SS_RX1_N",
+            "passive"
+          ],
+          [
+            "18",
+            "Pin_18",
+            "SS_RX1_P",
+            "passive"
+          ],
+          [
+            "19",
+            "Pin_19",
+            "GND",
+            "passive"
+          ],
+          [
+            "20",
+            "Pin_20",
+            "SS_TX1_N",
+            "passive"
+          ],
+          [
+            "21",
+            "Pin_21",
+            "SS_TX1_P",
+            "passive"
+          ],
+          [
+            "22",
+            "Pin_22",
+            "GND",
+            "passive"
+          ],
+          [
+            "23",
+            "Pin_23",
+            "CHASSIS",
+            "power_out"
+          ],
+          [
+            "24",
+            "Pin_24",
+            "GND",
+            "passive"
+          ],
+          [
+            "25",
+            "Pin_25",
+            "CC2",
+            "passive"
+          ],
+          [
+            "26",
+            "Pin_26",
+            "CC1",
+            "passive"
+          ],
+          [
+            "27",
+            "Pin_27",
+            "GND",
+            "passive"
+          ],
+          [
+            "28",
+            "Pin_28",
+            "HOST_DP",
+            "passive"
+          ],
+          [
+            "29",
+            "Pin_29",
+            "HOST_DM",
+            "passive"
+          ],
+          [
+            "30",
+            "Pin_30",
+            "GND",
+            "power_out"
+          ],
+          [
+            "SH",
+            "Shield",
+            "GND",
+            "passive"
+          ]
+        ],
+        "symbol": "Connector_Generic_Shielded:Conn_01x30_Shielded"
+      },
+      {
+        "reference": "J4",
+        "title": "W13 / PD input to MAIN J113",
+        "part": "BTY-W13-20AWG",
+        "fields": {
+          "Description": "W13 / PD input to MAIN J113",
+          "Manufacturer": "BETTY",
+          "MPN": "BTY-W13-20AWG",
+          "Datasheet": "https://www.molex.com/en-us/products/part-detail/430300007",
+          "Termination": "Captive 20 AWG pair",
+          "Mate": "436450200",
+          "Contact": "430300007",
+          "Footprint": "Connector_Wire:SolderWire-0.5sqmm_1x02_P4.6mm_D0.9mm_OD2.1mm"
+        },
+        "pins": [
+          [
+            "1",
+            "Pin_1",
+            "VBUS",
+            "passive"
+          ],
+          [
+            "2",
+            "Pin_2",
+            "GND",
+            "passive"
+          ]
+        ],
+        "symbol": "Connector_Generic:Conn_01x02"
+      },
+      {
+        "reference": "D1",
+        "part": "TVS2200DRVR",
+        "pins": [
           {
-            "reference": "U1",
-            "part": "ASM2464PDX",
-            "pins": [
-              {
-                "number": "AA8",
-                "name": "REFCLKP[0]",
-                "net": "HOST_REF_P",
-                "type": "passive",
-                "state": "connected",
-                "side": "Right"
-              },
-              {
-                "number": "G21",
-                "name": "PERST#[0]",
-                "net": "HOST_RESET_N",
-                "type": "passive",
-                "state": "connected",
-                "side": "Right"
-              },
-              {
-                "number": "N20",
-                "name": "PRXN[0]",
-                "net": "HOST_TX_N",
-                "type": "passive",
-                "state": "connected",
-                "side": "Right"
-              },
-              {
-                "number": "N21",
-                "name": "PRXP[0]",
-                "net": "HOST_TX_P",
-                "type": "passive",
-                "state": "connected",
-                "side": "Right"
-              },
-              {
-                "number": "R20",
-                "name": "PTXP[0]",
-                "net": "PDX_TX_P",
-                "type": "passive",
-                "state": "connected",
-                "side": "Right"
-              },
-              {
-                "number": "R21",
-                "name": "PTXN[0]",
-                "net": "PDX_TX_N",
-                "type": "passive",
-                "state": "connected",
-                "side": "Right"
-              },
-              {
-                "number": "Y8",
-                "name": "REFCLKN[0]",
-                "net": "HOST_REF_N",
-                "type": "passive",
-                "state": "connected",
-                "side": "Right"
-              }
-            ],
-            "ic_fields": {
-              "Manufacturer": "ASMedia",
-              "MPN": "ASM2464PDX",
-              "Datasheet": "https://github.com/openchips/ASM2464PDX_v2/blob/745524768c46d20bc4f43228f5a059169114834a/components/Asmedia/ASM2464PDX.stanza",
-              "Description": "Seven PCIe contacts from community model. No footprint or approved power tree.",
-              "Assembly": "HOLD / do not fit",
-              "Evidence": "ASM2464PDX-review.csv, comparison only. Verify variant, boot, tunnel reporting and interface voltages."
-            }
+            "number": "1",
+            "name": "GND",
+            "net": "GND",
+            "type": "passive",
+            "state": "connected"
           },
           {
-            "reference": "J5",
-            "part": "105450-0101",
-            "pins": [
-              {
-                "number": "A1",
-                "name": "GND",
-                "net": "GND",
-                "type": "passive"
-              },
-              {
-                "number": "A2",
-                "name": "TX1+",
-                "type": "bidirectional",
-                "nc": true
-              },
-              {
-                "number": "A3",
-                "name": "TX1-",
-                "type": "bidirectional",
-                "nc": true
-              },
-              {
-                "number": "A4",
-                "name": "VBUS",
-                "net": "J5_VBUS",
-                "type": "passive"
-              },
-              {
-                "number": "A5",
-                "name": "CC1",
-                "type": "bidirectional",
-                "nc": true
-              },
-              {
-                "number": "A6",
-                "name": "D+",
-                "type": "bidirectional",
-                "nc": true
-              },
-              {
-                "number": "A7",
-                "name": "D-",
-                "type": "bidirectional",
-                "nc": true
-              },
-              {
-                "number": "A8",
-                "name": "SBU1",
-                "type": "bidirectional",
-                "nc": true
-              },
-              {
-                "number": "A9",
-                "name": "VBUS",
-                "net": "J5_VBUS",
-                "type": "passive"
-              },
-              {
-                "number": "A10",
-                "name": "RX2-",
-                "type": "bidirectional",
-                "nc": true
-              },
-              {
-                "number": "A11",
-                "name": "RX2+",
-                "type": "bidirectional",
-                "nc": true
-              },
-              {
-                "number": "A12",
-                "name": "GND",
-                "net": "GND",
-                "type": "passive"
-              },
-              {
-                "number": "B1",
-                "name": "GND",
-                "net": "GND",
-                "type": "passive"
-              },
-              {
-                "number": "B2",
-                "name": "TX2+",
-                "type": "bidirectional",
-                "nc": true
-              },
-              {
-                "number": "B3",
-                "name": "TX2-",
-                "type": "bidirectional",
-                "nc": true
-              },
-              {
-                "number": "B4",
-                "name": "VBUS",
-                "net": "J5_VBUS",
-                "type": "passive"
-              },
-              {
-                "number": "B5",
-                "name": "CC2",
-                "type": "bidirectional",
-                "nc": true
-              },
-              {
-                "number": "B6",
-                "name": "D+",
-                "type": "bidirectional",
-                "nc": true
-              },
-              {
-                "number": "B7",
-                "name": "D-",
-                "type": "bidirectional",
-                "nc": true
-              },
-              {
-                "number": "B8",
-                "name": "SBU2",
-                "type": "bidirectional",
-                "nc": true
-              },
-              {
-                "number": "B9",
-                "name": "VBUS",
-                "net": "J5_VBUS",
-                "type": "passive"
-              },
-              {
-                "number": "B10",
-                "name": "RX1-",
-                "type": "bidirectional",
-                "nc": true
-              },
-              {
-                "number": "B11",
-                "name": "RX1+",
-                "type": "bidirectional",
-                "nc": true
-              },
-              {
-                "number": "B12",
-                "name": "GND",
-                "net": "GND",
-                "type": "passive"
-              },
-              {
-                "number": "SH",
-                "name": "SHIELD",
-                "net": "CHASSIS",
-                "type": "passive"
-              }
-            ],
-            "symbol": "Connector:USB_C_Receptacle",
-            "footprint": "Connector_USB:USB_C_Receptacle_Molex_105450-0101",
-            "ic_fields": {
-              "Manufacturer": "Molex",
-              "MPN": "105450-0101",
-              "Datasheet": "https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/105/105450/1054500101_sd.pdf",
-              "Description": "USB4 40 Gbps receptacle, top mount, axis 1.58 mm",
-              "Assembly": "HOLD / do not fit"
-            }
+            "number": "2",
+            "name": "GND",
+            "net": "GND",
+            "type": "passive",
+            "state": "connected"
           },
           {
-            "reference": "J1",
-            "part": "12401610E4#2A",
-            "pins": [
-              {
-                "number": "A1",
-                "name": "GND",
-                "net": "GND",
-                "type": "passive"
-              },
-              {
-                "number": "A2",
-                "name": "TX1+",
-                "type": "bidirectional",
-                "nc": true
-              },
-              {
-                "number": "A3",
-                "name": "TX1-",
-                "type": "bidirectional",
-                "nc": true
-              },
-              {
-                "number": "A4",
-                "name": "VBUS",
-                "net": "VBUS",
-                "type": "power_out"
-              },
-              {
-                "number": "A5",
-                "name": "CC1",
-                "net": "CC1",
-                "type": "bidirectional"
-              },
-              {
-                "number": "A6",
-                "name": "D+",
-                "net": "USB_DP",
-                "type": "bidirectional"
-              },
-              {
-                "number": "A7",
-                "name": "D-",
-                "net": "USB_DM",
-                "type": "bidirectional"
-              },
-              {
-                "number": "A8",
-                "name": "SBU1",
-                "type": "bidirectional",
-                "nc": true
-              },
-              {
-                "number": "A9",
-                "name": "VBUS",
-                "net": "VBUS",
-                "type": "passive"
-              },
-              {
-                "number": "A10",
-                "name": "RX2-",
-                "type": "bidirectional",
-                "nc": true
-              },
-              {
-                "number": "A11",
-                "name": "RX2+",
-                "type": "bidirectional",
-                "nc": true
-              },
-              {
-                "number": "A12",
-                "name": "GND",
-                "net": "GND",
-                "type": "passive"
-              },
-              {
-                "number": "B1",
-                "name": "GND",
-                "net": "GND",
-                "type": "passive"
-              },
-              {
-                "number": "B2",
-                "name": "TX2+",
-                "type": "bidirectional",
-                "nc": true
-              },
-              {
-                "number": "B3",
-                "name": "TX2-",
-                "type": "bidirectional",
-                "nc": true
-              },
-              {
-                "number": "B4",
-                "name": "VBUS",
-                "net": "VBUS",
-                "type": "passive"
-              },
-              {
-                "number": "B5",
-                "name": "CC2",
-                "net": "CC2",
-                "type": "bidirectional"
-              },
-              {
-                "number": "B6",
-                "name": "D+",
-                "net": "USB_DP",
-                "type": "bidirectional"
-              },
-              {
-                "number": "B7",
-                "name": "D-",
-                "net": "USB_DM",
-                "type": "bidirectional"
-              },
-              {
-                "number": "B8",
-                "name": "SBU2",
-                "type": "bidirectional",
-                "nc": true
-              },
-              {
-                "number": "B9",
-                "name": "VBUS",
-                "net": "VBUS",
-                "type": "passive"
-              },
-              {
-                "number": "B10",
-                "name": "RX1-",
-                "type": "bidirectional",
-                "nc": true
-              },
-              {
-                "number": "B11",
-                "name": "RX1+",
-                "type": "bidirectional",
-                "nc": true
-              },
-              {
-                "number": "B12",
-                "name": "GND",
-                "net": "GND",
-                "type": "passive"
-              },
-              {
-                "number": "SH",
-                "name": "SHIELD",
-                "net": "CHASSIS",
-                "type": "passive"
-              }
-            ],
-            "symbol": "Connector:USB_C_Receptacle",
-            "footprint": "Connector_USB:USB_C_Receptacle_Amphenol_12401610E4-2A",
-            "ic_fields": {
-              "Datasheet": "https://www.amphenol-cs.com/product/12401610e42a.html",
-              "Description": "USB Full-Featured Type-C Receptacle connector",
-              "Manufacturer": "Amphenol",
-              "MPN": "12401610E4#2A"
-            }
+            "number": "3",
+            "name": "GND",
+            "net": "GND",
+            "type": "passive",
+            "state": "connected"
           },
           {
-            "reference": "J2",
-            "part": "FH41-30S-0.5SH(05)",
-            "pins": [
-              {
-                "number": "1",
-                "name": "Pin_1",
-                "net": "GND",
-                "type": "passive"
-              },
-              {
-                "number": "2",
-                "name": "Pin_2",
-                "net": "GND",
-                "type": "passive"
-              },
-              {
-                "number": "3",
-                "name": "Pin_3",
-                "net": "GND",
-                "type": "passive"
-              },
-              {
-                "number": "4",
-                "name": "Pin_4",
-                "net": "GND",
-                "type": "passive"
-              },
-              {
-                "number": "5",
-                "name": "Pin_5",
-                "net": "GND",
-                "type": "passive"
-              },
-              {
-                "number": "6",
-                "name": "Pin_6",
-                "net": "GND",
-                "type": "passive"
-              },
-              {
-                "number": "7",
-                "name": "Pin_7",
-                "net": "GND",
-                "type": "passive"
-              },
-              {
-                "number": "8",
-                "name": "Pin_8",
-                "net": "GND",
-                "type": "passive"
-              },
-              {
-                "number": "9",
-                "name": "Pin_9",
-                "net": "GND",
-                "type": "passive"
-              },
-              {
-                "number": "10",
-                "name": "Pin_10",
-                "net": "GND",
-                "type": "passive"
-              },
-              {
-                "number": "11",
-                "name": "Pin_11",
-                "net": "GND",
-                "type": "passive"
-              },
-              {
-                "number": "12",
-                "name": "Pin_12",
-                "net": "HOST_RESET_N",
-                "type": "passive"
-              },
-              {
-                "number": "13",
-                "name": "Pin_13",
-                "net": "GND",
-                "type": "passive"
-              },
-              {
-                "number": "14",
-                "name": "Pin_14",
-                "net": "HOST_REF_N",
-                "type": "passive"
-              },
-              {
-                "number": "15",
-                "name": "Pin_15",
-                "net": "HOST_REF_P",
-                "type": "passive"
-              },
-              {
-                "number": "16",
-                "name": "Pin_16",
-                "net": "GND",
-                "type": "passive"
-              },
-              {
-                "number": "17",
-                "name": "Pin_17",
-                "net": "PCIE_RX_N",
-                "type": "passive"
-              },
-              {
-                "number": "18",
-                "name": "Pin_18",
-                "net": "PCIE_RX_P",
-                "type": "passive"
-              },
-              {
-                "number": "19",
-                "name": "Pin_19",
-                "net": "GND",
-                "type": "passive"
-              },
-              {
-                "number": "20",
-                "name": "Pin_20",
-                "net": "HOST_TX_N",
-                "type": "passive"
-              },
-              {
-                "number": "21",
-                "name": "Pin_21",
-                "net": "HOST_TX_P",
-                "type": "passive"
-              },
-              {
-                "number": "22",
-                "name": "Pin_22",
-                "net": "GND",
-                "type": "passive"
-              },
-              {
-                "number": "23",
-                "name": "Pin_23",
-                "net": "CHASSIS",
-                "type": "power_out"
-              },
-              {
-                "number": "24",
-                "name": "Pin_24",
-                "net": "GND",
-                "type": "passive"
-              },
-              {
-                "number": "25",
-                "name": "Pin_25",
-                "net": "CC2",
-                "type": "passive"
-              },
-              {
-                "number": "26",
-                "name": "Pin_26",
-                "net": "CC1",
-                "type": "passive"
-              },
-              {
-                "number": "27",
-                "name": "Pin_27",
-                "net": "GND",
-                "type": "passive"
-              },
-              {
-                "number": "28",
-                "name": "Pin_28",
-                "net": "USB_DP",
-                "type": "passive"
-              },
-              {
-                "number": "29",
-                "name": "Pin_29",
-                "net": "USB_DM",
-                "type": "passive"
-              },
-              {
-                "number": "30",
-                "name": "Pin_30",
-                "net": "GND",
-                "type": "power_out"
-              },
-              {
-                "number": "SH",
-                "name": "Shield",
-                "net": "GND",
-                "type": "passive"
-              }
-            ],
-            "symbol": "Connector_Generic_Shielded:Conn_01x30_Shielded",
-            "footprint": "BETTY:FH41-30S",
-            "ic_fields": {
-              "Description": "Generic shielded connector, single row, 01x30, script generated (kicad-library-utils/schlib/autogen/connector/)",
-              "Manufacturer": "Hirose",
-              "MPN": "FH41-30S-0.5SH(05)",
-              "Datasheet": "https://www.hirose.com/en/product/p/CL0580-2218-5-05",
-              "Cable": "W08 same contact face. J2.30 to J108.1. Check shield and loss."
-            }
+            "number": "4",
+            "name": "IN",
+            "net": "VBUS",
+            "type": "passive",
+            "state": "connected",
+            "side": "Right"
           },
           {
-            "reference": "J4",
-            "part": "BTY-W13-20AWG",
-            "pins": [
-              {
-                "number": "1",
-                "name": "Pin_1",
-                "net": "VBUS",
-                "type": "passive"
-              },
-              {
-                "number": "2",
-                "name": "Pin_2",
-                "net": "GND",
-                "type": "passive"
-              }
-            ],
-            "symbol": "Connector_Generic:Conn_01x02",
-            "footprint": "Connector_Wire:SolderWire-0.5sqmm_1x02_P4.6mm_D0.9mm_OD2.1mm",
-            "ic_fields": {
-              "Description": "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)",
-              "Manufacturer": "BETTY",
-              "MPN": "BTY-W13-20AWG",
-              "Datasheet": "https://www.molex.com/en-us/products/part-detail/430300007",
-              "Termination": "Captive 20 AWG pair",
-              "Mate": "436450200",
-              "Contact": "430300007"
-            }
+            "number": "5",
+            "name": "IN",
+            "net": "VBUS",
+            "type": "passive",
+            "state": "connected",
+            "side": "Right"
+          },
+          {
+            "number": "6",
+            "name": "IN",
+            "net": "VBUS",
+            "type": "passive",
+            "state": "connected",
+            "side": "Right"
+          },
+          {
+            "number": "7",
+            "name": "EP",
+            "net": "GND",
+            "type": "passive",
+            "state": "connected"
           }
         ],
-        "components": [
+        "title": "J5 VBUS / surge clamp study",
+        "fields": {
+          "Manufacturer": "Texas Instruments",
+          "MPN": "TVS2200DRVR",
+          "Datasheet": "https://www.ti.com/lit/ds/symlink/tvs2200.pdf",
+          "Footprint": "Package_DFN_QFN:DFN-6-1EP_2x2mm_P0.65mm_EP1x1.6mm",
+          "Description": "J5 VBUS / surge clamp study",
+          "Assembly": "HOLD / do not fit"
+        }
+      },
+      {
+        "reference": "D2",
+        "part": "TPD2E2U06DCKR",
+        "pins": [
           {
-            "ref": "C1",
-            "kind": "C",
-            "value": "100n",
-            "between": [
-              "PDX_TX_P",
-              "PCIE_RX_P"
-            ],
-            "fields": {
-              "Manufacturer": "Yageo",
-              "MPN": "CC0603KRX7R9BB104",
-              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
-              "Package": "0603",
-              "Tolerance": "10%",
-              "Dielectric": "X7R",
-              "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
-              "Assembly": "HOLD / do not fit"
-            }
+            "number": "1",
+            "name": "IO1",
+            "net": "HOST_DM",
+            "type": "passive",
+            "state": "connected",
+            "side": "Left"
           },
           {
-            "ref": "C2",
-            "kind": "C",
-            "value": "100n",
-            "between": [
-              "PDX_TX_N",
-              "PCIE_RX_N"
-            ],
-            "fields": {
-              "Manufacturer": "Yageo",
-              "MPN": "CC0603KRX7R9BB104",
-              "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
-              "Package": "0603",
-              "Tolerance": "10%",
-              "Dielectric": "X7R",
-              "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
-              "Assembly": "HOLD / do not fit"
-            }
+            "number": "2",
+            "name": "IO2",
+            "net": "HOST_DP",
+            "type": "passive",
+            "state": "connected",
+            "side": "Left"
+          },
+          {
+            "number": "3",
+            "name": "GND",
+            "net": "GND",
+            "type": "passive",
+            "state": "connected"
           }
         ],
-        "layout": {},
-        "power_nets": [
-          "VBUS"
+        "title": "J1 HOST / USB 2 ESD",
+        "fields": {
+          "Manufacturer": "Texas Instruments",
+          "MPN": "TPD2E2U06DCKR",
+          "Datasheet": "https://www.ti.com/lit/ds/symlink/tpd2e2u06.pdf",
+          "Footprint": "Package_TO_SOT_SMD:SOT-323_SC-70",
+          "Description": "J1 HOST / USB 2 ESD",
+          "Assembly": "HOLD / do not fit"
+        }
+      },
+      {
+        "reference": "D3",
+        "part": "TPD2E2U06DCKR",
+        "pins": [
+          {
+            "number": "1",
+            "name": "IO1",
+            "net": "PC_DM",
+            "type": "passive",
+            "state": "connected",
+            "side": "Left"
+          },
+          {
+            "number": "2",
+            "name": "IO2",
+            "net": "PC_DP",
+            "type": "passive",
+            "state": "connected",
+            "side": "Left"
+          },
+          {
+            "number": "3",
+            "name": "GND",
+            "net": "GND",
+            "type": "passive",
+            "state": "connected"
+          }
         ],
-        "ground_nets": [
-          "CHASSIS",
+        "title": "J5 COMPUTER / USB 2 ESD",
+        "fields": {
+          "Manufacturer": "Texas Instruments",
+          "MPN": "TPD2E2U06DCKR",
+          "Datasheet": "https://www.ti.com/lit/ds/symlink/tpd2e2u06.pdf",
+          "Footprint": "Package_TO_SOT_SMD:SOT-323_SC-70",
+          "Description": "J5 COMPUTER / USB 2 ESD",
+          "Assembly": "HOLD / do not fit"
+        }
+      },
+      {
+        "reference": "J6",
+        "title": "W15 / 5 V from MAIN J115",
+        "part": "BTY-W15-20AWG",
+        "fields": {
+          "Description": "W15 / 5 V from MAIN J115",
+          "Manufacturer": "BETTY",
+          "MPN": "BTY-W15-20AWG",
+          "Datasheet": "https://www.molex.com/en-us/products/part-detail/430300007",
+          "Termination": "Captive 20 AWG output pair. Key separately from W13.",
+          "Footprint": "Connector_Wire:SolderWire-0.5sqmm_1x02_P4.6mm_D0.9mm_OD2.1mm",
+          "Assembly": "HOLD / do not fit"
+        },
+        "pins": [
+          [
+            "1",
+            "Pin_1",
+            "HOST_5V",
+            "power_out"
+          ],
+          [
+            "2",
+            "Pin_2",
+            "GND",
+            "passive"
+          ]
+        ],
+        "symbol": "Connector_Generic:Conn_01x02"
+      }
+    ],
+    "components": [
+      {
+        "ref": "C11",
+        "kind": "C",
+        "value": "10n",
+        "between": [
+          "VBUS",
           "GND"
         ],
-        "signal_nets": [
-          "CC1",
-          "CC2",
-          "HOST_REF_N",
-          "HOST_REF_P",
-          "HOST_RESET_N",
-          "HOST_TX_N",
-          "HOST_TX_P",
-          "J5_VBUS",
-          "PCIE_RX_N",
-          "PCIE_RX_P",
-          "PDX_TX_N",
-          "PDX_TX_P",
-          "USB_DM",
-          "USB_DP"
-        ]
+        "fields": {
+          "Manufacturer": "Yageo",
+          "MPN": "CC0603KRX7R9BB103",
+          "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB103",
+          "Package": "0603",
+          "Tolerance": "10%",
+          "Dielectric": "X7R",
+          "Voltage": "50V",
+          "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+          "Assembly": "HOLD / do not fit",
+          "Placement pin": "J5.A4"
+        },
+        "support": "D1"
+      },
+      {
+        "ref": "C12",
+        "kind": "C",
+        "value": "10n",
+        "between": [
+          "VBUS",
+          "GND"
+        ],
+        "fields": {
+          "Manufacturer": "Yageo",
+          "MPN": "CC0603KRX7R9BB103",
+          "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB103",
+          "Package": "0603",
+          "Tolerance": "10%",
+          "Dielectric": "X7R",
+          "Voltage": "50V",
+          "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+          "Assembly": "HOLD / do not fit",
+          "Placement pin": "J5.A9"
+        },
+        "support": "D1"
+      },
+      {
+        "ref": "C13",
+        "kind": "C",
+        "value": "10n",
+        "between": [
+          "VBUS",
+          "GND"
+        ],
+        "fields": {
+          "Manufacturer": "Yageo",
+          "MPN": "CC0603KRX7R9BB103",
+          "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB103",
+          "Package": "0603",
+          "Tolerance": "10%",
+          "Dielectric": "X7R",
+          "Voltage": "50V",
+          "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+          "Assembly": "HOLD / do not fit",
+          "Placement pin": "J5.B4"
+        },
+        "support": "D1"
+      },
+      {
+        "ref": "C14",
+        "kind": "C",
+        "value": "10n",
+        "between": [
+          "VBUS",
+          "GND"
+        ],
+        "fields": {
+          "Manufacturer": "Yageo",
+          "MPN": "CC0603KRX7R9BB103",
+          "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB103",
+          "Package": "0603",
+          "Tolerance": "10%",
+          "Dielectric": "X7R",
+          "Voltage": "50V",
+          "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+          "Assembly": "HOLD / do not fit",
+          "Placement pin": "J5.B9"
+        },
+        "support": "D1"
       }
-    }
-  ],
-  "links": {}
+    ],
+    "power_nets": [
+      "VBUS",
+      "HOST_5V"
+    ],
+    "ground_nets": [
+      "CHASSIS",
+      "GND"
+    ]
+  },
+  "policy": {
+    "maxPaper": "A3",
+    "sheets": "single"
+  }
 }

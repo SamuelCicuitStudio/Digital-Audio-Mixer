@@ -52,30 +52,32 @@ table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{padding:.6rem;te
 .open-card{display:block;position:absolute;border-radius:.15rem}
 .open-card:hover,.open-card:focus-visible{background:#168c7122;outline:2px solid #117369}
 </style><main><header><div><small>TRACEFORGE / SCHEMATIC REVIEW</small><h1>BETTY-USB</h1>
-7 components · 94 terminals · Native connectivity verified</div>
-<div class="actions"><a href="report.json">Checks</a><a href="netlist.xml">Netlist</a></div></header><details open><summary>Project review &nbsp; / &nbsp; verified</summary>
-    <p>0 ERC errors &middot; 0 ERC warnings &middot;
-    0 parts with incomplete data. Physical pads require independent verification.</p>
-    <div class="actions"><a href="handoff/BETTY-USB.pdf">PDF</a>
-    <a href="handoff/bom.csv">BOM</a><a href="handoff/terminals.csv">Pin index</a>
-    <a href="handoff/erc.json">ERC</a><a href="handoff/review.json">Missing facts</a>
-    <a href="handoff/placement.json">PCB groups</a><a href="source.json">Editable source</a></div></details><div class="actions" id="review-publication"><a href="review/detail-views.pdf">Engineering detail views</a><a href="review/review-manifest.json">Review manifest</a><a href="review/publication-report.json">Publication checks</a></div>
-<p class="trace-help">Click a wire or pin, or search for a pad or net and press Enter. Orange follows physical wires. Esc clears the trace.</p>
+12 components · 106 terminals · Native connectivity verified</div>
+<div class="actions"><a href="signals.html">Signal references</a><a href="report.json">Checks</a><a href="netlist.xml">Netlist</a></div></header><div class="actions" id="review-publication"><a href="review/detail-views.pdf">Engineering detail views</a><a href="review/review-manifest.json">Review manifest</a><a href="review/publication-report.json">Publication checks</a></div>
+
 <section id="finder"><label for="query">Find a circuit</label>
     <input type="search" id="query" placeholder="Reference, net, function or note" autocomplete="off">
     <small id="matches" aria-live="polite"></small>
-    <div id="choices"><a href="#frame-0" id="frame-0" data-page="0" data-box="0.068418,0.10281,0.855219,0.635" data-terms="CC1 CC2 CHASSIS GND HOST_REF_N HOST_REF_P HOST_RESET_N HOST_TX_N HOST_TX_P J5_VBUS PCIE_RX_N PCIE_RX_P PDX_TX_N PDX_TX_P USB_DM USB_DP VBUS Left    /    native on AC only                       Right    /    USB audio, control and PD                         W08    /    MAIN" data-refs="C1 C2 J1 J2 J4 J5 U1">
-        <strong>01 &nbsp; Left    /    native on AC only                       Right    /    USB audio, control and PD                         W08    /    MAIN</strong><span>C1 C2 J1 J2 J4 J5 U1</span></a></div></section><details><summary>Layout choices &nbsp; / &nbsp; flat selected</summary>
-<p>One A4 sheet holds 7 parts. With an A3 limit, a 1.27 mm label is about 6.53 px at the smallest whole-page view on a 1920 x 1080 display. The compact drawing passed layout and connectivity checks, so the search stopped early. The selected drawing has 0 label fallbacks, 0 print conflicts and 0 wire crossings.</p>
+    <div id="choices"><a href="#frame-0" id="frame-0" data-page="0" data-box="0.059865,0.036286,0.235185,0.287262" data-terms="CC1 CC2 CHASSIS GND PC_DM PC_DP SS_RX1_N SS_RX1_P SS_RX2_N SS_RX2_P SS_TX1_N SS_TX1_P SS_TX2_N SS_TX2_P VBUS COMPUTER / FX3 and PD input" data-refs="J5">
+        <strong>01 &nbsp; COMPUTER / FX3 and PD input</strong><span>J5</span></a><a href="#frame-1" id="frame-1" data-page="0" data-box="0.37202,0.036286,0.25229,0.447524" data-terms="CC1 CC2 CHASSIS GND HOST_CC1 HOST_CC2 HOST_DM HOST_DP PC_DM PC_DP SS_RX1_N SS_RX1_P SS_RX2_N SS_RX2_P SS_TX1_N SS_TX1_P SS_TX2_N SS_TX2_P W08 / MAIN J108" data-refs="J2">
+        <strong>01 &nbsp; W08 / MAIN J108</strong><span>J2</span></a><a href="#frame-2" id="frame-2" data-page="0" data-box="0.701279,0.036286,0.235185,0.287262" data-terms="CHASSIS GND HOST_5V HOST_CC1 HOST_CC2 HOST_DM HOST_DP HOST / STM32 and 5 V output" data-refs="J1">
+        <strong>01 &nbsp; HOST / STM32 and 5 V output</strong><span>J1</span></a><a href="#frame-3" id="frame-3" data-page="0" data-box="0.393401,0.504976,0.209529,0.105833" data-terms="GND HOST_DM HOST_DP J1 HOST / USB 2 ESD" data-refs="D2">
+        <strong>01 &nbsp; J1 HOST / USB 2 ESD</strong><span>D2</span></a><a href="#frame-4" id="frame-4" data-page="0" data-box="0.072694,0.631976,0.200976,0.105833" data-terms="GND PC_DM PC_DP J5 COMPUTER / USB 2 ESD" data-refs="D3">
+        <strong>01 &nbsp; J5 COMPUTER / USB 2 ESD</strong><span>D3</span></a><a href="#frame-5" id="frame-5" data-page="0" data-box="0.35064,0.631976,0.188148,0.084667" data-terms="GND VBUS W13 / PD input to MAIN J113" data-refs="J4">
+        <strong>01 &nbsp; W13 / PD input to MAIN J113</strong><span>J4</span></a><a href="#frame-6" id="frame-6" data-page="0" data-box="0.615758,0.631976,0.307879,0.15119" data-terms="GND VBUS J5 VBUS / surge clamp study" data-refs="C11 C12 C13 C14 D1">
+        <strong>01 &nbsp; J5 VBUS / surge clamp study</strong><span>C11 C12 C13 C14 D1</span></a><a href="#frame-7" id="frame-7" data-page="0" data-box="0.410505,0.804333,0.17532,0.081643" data-terms="GND HOST_5V W15 / 5 V from MAIN J115" data-refs="J6">
+        <strong>01 &nbsp; W15 / 5 V from MAIN J115</strong><span>J6</span></a></div></section><details><summary>Layout choices &nbsp; / &nbsp; flat selected</summary>
+<p>One A3 sheet holds 12 parts. With an A3 limit, a 1.27 mm label is about 3.27 px at the smallest whole-page view on a 1920 x 1080 display. About 1.84x zoom reaches the 6 px review target. The requested sheet structure takes priority. The selected drawing has 16 label fallbacks, 0 print conflicts and 0 wire crossings. The signal guide fits only in the review viewer for BETTY-USB.</p>
 <p>Lower scores favor complete wiring, readable paper sizes and intact functional groups.</p>
 <table><thead><tr><th>Organization</th><th>Cost</th><th>Contributions</th><th>Native plots</th></tr></thead>
-<tbody><tr class="winner"><td>flat<br>U1</td>
-<td>1.41</td><td>blockArea +1.41</td><td><a href="svg/BETTY-USB.svg">View 1</a></td></tr></tbody></table><ul></ul></details><nav><a href="#page-0"><b>01</b> Dual USB-C   /   independent computer and mixer ports</a></nav><article id="page-0" style="--paper-ratio:1.41429">
-<header><div><small>01 / 01 &nbsp; A4</small>
-<h2>Dual USB-C   /   independent computer and mixer ports</h2>91 wire segments · 21 T junctions · 8 power symbols</div><div class="actions">
+<tbody><tr class="winner"><td>flat<br>J4 + D1 + J6 + D2 + J1 + J2 + J5 + D3</td>
+<td>164.03</td><td>readingPaths +75, screenFit +15.12, guideOnlyInViewer +6, incompleteWiring +38, namedFallbacks +26, paperSize +2, blockArea +1.91</td><td><a href="svg/BETTY-USB.svg">View 1</a></td></tr><tr class=""><td>flat with alternate unit policy<br>J4 + D1 + J6 + D2 + J1 + J2 + J5 + D3</td>
+<td>164.03</td><td>readingPaths +75, screenFit +15.12, guideOnlyInViewer +6, incompleteWiring +38, namedFallbacks +26, paperSize +2, blockArea +1.91</td><td></td></tr></tbody></table><ul><li>J5 &nbsp; 1 unit(s) &nbsp; Connector:USB_C_Receptacle</li><li>J1 &nbsp; 1 unit(s) &nbsp; Connector:USB_C_Receptacle</li><li>J2 &nbsp; 1 unit(s) &nbsp; Connector_Generic_Shielded:Conn_01x30_Shielded</li><li>J4 &nbsp; 1 unit(s) &nbsp; Conn_01x02</li><li>D2 &nbsp; 1 unit(s) &nbsp; HOST, POWER</li><li>D3 &nbsp; 1 unit(s) &nbsp; PC, POWER</li><li>J6 &nbsp; 1 unit(s) &nbsp; Conn_01x02</li></ul></details><nav><a href="#page-0"><b>01</b> COMPUTER and HOST / separate USB-C power paths</a></nav><article id="page-0" style="--paper-ratio:0.70714">
+<header><div><small>01 / 01 &nbsp; A3</small>
+<h2>COMPUTER and HOST / separate USB-C power paths</h2>258 wire segments · 16 T junctions · 30 power symbols</div><div class="actions">
 <a href="BETTY-USB.kicad_sch">KiCad</a><a href="svg/BETTY-USB.svg">SVG</a>
 <button type="button" onclick="zoom(this)">Zoom in</button></div></header>
-<div class="plot"><div class="canvas"><img src="svg/BETTY-USB.svg" alt="Dual USB-C   /   independent computer and mixer ports"></div></div></article></main>
+<aside><strong>Review</strong><ul><li>{&quot;file&quot;: &quot;BETTY-USB.kicad_sch&quot;, &quot;code&quot;: &quot;unexplained_bypass&quot;, &quot;severity&quot;: &quot;review&quot;, &quot;rail&quot;: &quot;VBUS&quot;, &quot;count&quot;: 4, &quot;examples&quot;: [&quot;C11&quot;, &quot;C12&quot;, &quot;C13&quot;, &quot;C14&quot;], &quot;sheet&quot;: &quot;BETTY-USB&quot;}</li><li>CC1 uses named connections between sections. Review spacing and signal flow.</li><li>CC2 uses named connections between sections. Review spacing and signal flow.</li><li>HOST_CC1 uses named connections between sections. Review spacing and signal flow.</li><li>HOST_CC2 uses named connections between sections. Review spacing and signal flow.</li><li>HOST_DM uses named connections between sections. Review spacing and signal flow.</li><li>HOST_DP uses named connections between sections. Review spacing and signal flow.</li><li>PC_DM uses named connections between sections. Review spacing and signal flow.</li><li>PC_DP uses named connections between sections. Review spacing and signal flow.</li><li>SS_RX1_N uses named connections between sections. Review spacing and signal flow.</li><li>SS_RX1_P uses named connections between sections. Review spacing and signal flow.</li><li>SS_RX2_N uses named connections between sections. Review spacing and signal flow.</li><li>SS_RX2_P uses named connections between sections. Review spacing and signal flow.</li><li>SS_TX1_N uses named connections between sections. Review spacing and signal flow.</li><li>SS_TX1_P uses named connections between sections. Review spacing and signal flow.</li><li>SS_TX2_N uses named connections between sections. Review spacing and signal flow.</li><li>SS_TX2_P uses named connections between sections. Review spacing and signal flow.</li><li>{&quot;code&quot;: &quot;hidden_pair&quot;, &quot;nets&quot;: [&quot;/SS_RX1_P&quot;, &quot;/SS_RX1_N&quot;], &quot;action&quot;: &quot;Show both legs together between their endpoints or document the boundary.&quot;, &quot;sheet&quot;: &quot;BETTY-USB&quot;}</li><li>{&quot;code&quot;: &quot;hidden_pair&quot;, &quot;nets&quot;: [&quot;/SS_RX2_P&quot;, &quot;/SS_RX2_N&quot;], &quot;action&quot;: &quot;Show both legs together between their endpoints or document the boundary.&quot;, &quot;sheet&quot;: &quot;BETTY-USB&quot;}</li><li>{&quot;code&quot;: &quot;hidden_pair&quot;, &quot;nets&quot;: [&quot;/SS_TX1_P&quot;, &quot;/SS_TX1_N&quot;], &quot;action&quot;: &quot;Show both legs together between their endpoints or document the boundary.&quot;, &quot;sheet&quot;: &quot;BETTY-USB&quot;}</li><li>{&quot;code&quot;: &quot;hidden_pair&quot;, &quot;nets&quot;: [&quot;/SS_TX2_P&quot;, &quot;/SS_TX2_N&quot;], &quot;action&quot;: &quot;Show both legs together between their endpoints or document the boundary.&quot;, &quot;sheet&quot;: &quot;BETTY-USB&quot;}</li><li>{&quot;code&quot;: &quot;remote_bypass&quot;, &quot;ref&quot;: &quot;C13&quot;, &quot;pad&quot;: &quot;C13.1&quot;, &quot;rail&quot;: &quot;VBUS&quot;, &quot;return&quot;: &quot;GND&quot;, &quot;target&quot;: &quot;D1.4&quot;, &quot;explicit&quot;: false, &quot;wireMm&quot;: 40.64, &quot;action&quot;: &quot;Repack the capacitor beside its supply unit and review the return.&quot;, &quot;sheet&quot;: &quot;BETTY-USB&quot;}</li><li>{&quot;code&quot;: &quot;remote_bypass&quot;, &quot;ref&quot;: &quot;C14&quot;, &quot;pad&quot;: &quot;C14.1&quot;, &quot;rail&quot;: &quot;VBUS&quot;, &quot;return&quot;: &quot;GND&quot;, &quot;target&quot;: &quot;D1.4&quot;, &quot;explicit&quot;: false, &quot;wireMm&quot;: 53.34, &quot;action&quot;: &quot;Repack the capacitor beside its supply unit and review the return.&quot;, &quot;sheet&quot;: &quot;BETTY-USB&quot;}</li><li>{&quot;code&quot;: &quot;split_signal_path&quot;, &quot;net&quot;: &quot;HOST_DM&quot;, &quot;scope&quot;: &quot;label&quot;, &quot;wireGroups&quot;: [[&quot;D2.1&quot;], [&quot;J1.A7&quot;, &quot;J1.B7&quot;], [&quot;J2.29&quot;]], &quot;locations&quot;: [[120.65, 236.22], [273.05, 58.42], [180.34, 190.5]], &quot;sheet&quot;: &quot;BETTY-USB&quot;}</li><li>{&quot;code&quot;: &quot;split_signal_path&quot;, &quot;net&quot;: &quot;HOST_DP&quot;, &quot;scope&quot;: &quot;label&quot;, &quot;wireGroups&quot;: [[&quot;D2.2&quot;], [&quot;J1.A6&quot;, &quot;J1.B6&quot;], [&quot;J2.28&quot;]], &quot;locations&quot;: [[120.65, 241.3], [273.05, 68.58], [180.34, 187.96]], &quot;sheet&quot;: &quot;BETTY-USB&quot;}</li><li>{&quot;code&quot;: &quot;label_only_net&quot;, &quot;net&quot;: &quot;HOST_CC1&quot;, &quot;scope&quot;: &quot;label&quot;, &quot;pins&quot;: [&quot;J1.A5&quot;, &quot;J2.6&quot;], &quot;locations&quot;: [[274.32, 48.26], [181.61, 74.93]], &quot;sheet&quot;: &quot;BETTY-USB&quot;}</li><li>{&quot;code&quot;: &quot;label_only_net&quot;, &quot;net&quot;: &quot;HOST_CC2&quot;, &quot;scope&quot;: &quot;label&quot;, &quot;pins&quot;: [&quot;J1.B5&quot;, &quot;J2.5&quot;], &quot;locations&quot;: [[274.32, 53.34], [181.61, 72.39]], &quot;sheet&quot;: &quot;BETTY-USB&quot;}</li><li>{&quot;code&quot;: &quot;split_signal_path&quot;, &quot;net&quot;: &quot;PC_DP&quot;, &quot;scope&quot;: &quot;label&quot;, &quot;wireGroups&quot;: [[&quot;J2.8&quot;], [&quot;J5.A6&quot;, &quot;J5.B6&quot;], [&quot;D3.2&quot;]], &quot;locations&quot;: [[177.8, 86.36], [25.4, 68.58], [25.4, 294.64]], &quot;sheet&quot;: &quot;BETTY-USB&quot;}</li><li>{&quot;code&quot;: &quot;split_signal_path&quot;, &quot;net&quot;: &quot;PC_DM&quot;, &quot;scope&quot;: &quot;label&quot;, &quot;wireGroups&quot;: [[&quot;J2.9&quot;], [&quot;J5.A7&quot;, &quot;J5.B7&quot;], [&quot;D3.1&quot;]], &quot;locations&quot;: [[177.8, 88.9], [25.4, 58.42], [25.4, 289.56]], &quot;sheet&quot;: &quot;BETTY-USB&quot;}</li><li>{&quot;code&quot;: &quot;label_only_net&quot;, &quot;net&quot;: &quot;SS_RX2_N&quot;, &quot;scope&quot;: &quot;label&quot;, &quot;pins&quot;: [&quot;J2.11&quot;, &quot;J5.A10&quot;], &quot;locations&quot;: [[181.61, 100.33], [21.59, 99.06]], &quot;sheet&quot;: &quot;BETTY-USB&quot;}</li><li>{&quot;code&quot;: &quot;label_only_net&quot;, &quot;net&quot;: &quot;SS_RX2_P&quot;, &quot;scope&quot;: &quot;label&quot;, &quot;pins&quot;: [&quot;J2.12&quot;, &quot;J5.A11&quot;], &quot;locations&quot;: [[181.61, 102.87], [21.59, 104.14]], &quot;sheet&quot;: &quot;BETTY-USB&quot;}</li><li>{&quot;code&quot;: &quot;label_only_net&quot;, &quot;net&quot;: &quot;SS_TX2_N&quot;, &quot;scope&quot;: &quot;label&quot;, &quot;pins&quot;: [&quot;J2.14&quot;, &quot;J5.B3&quot;], &quot;locations&quot;: [[181.61, 114.3], [21.59, 109.22]], &quot;sheet&quot;: &quot;BETTY-USB&quot;}</li><li>{&quot;code&quot;: &quot;label_only_net&quot;, &quot;net&quot;: &quot;SS_TX2_P&quot;, &quot;scope&quot;: &quot;label&quot;, &quot;pins&quot;: [&quot;J2.15&quot;, &quot;J5.B2&quot;], &quot;locations&quot;: [[181.61, 116.84], [21.59, 114.3]], &quot;sheet&quot;: &quot;BETTY-USB&quot;}</li><li>{&quot;code&quot;: &quot;label_only_net&quot;, &quot;net&quot;: &quot;SS_RX1_N&quot;, &quot;scope&quot;: &quot;label&quot;, &quot;pins&quot;: [&quot;J2.17&quot;, &quot;J5.B10&quot;], &quot;locations&quot;: [[181.61, 128.27], [21.59, 78.74]], &quot;sheet&quot;: &quot;BETTY-USB&quot;}</li><li>{&quot;code&quot;: &quot;label_only_net&quot;, &quot;net&quot;: &quot;SS_RX1_P&quot;, &quot;scope&quot;: &quot;label&quot;, &quot;pins&quot;: [&quot;J2.18&quot;, &quot;J5.B11&quot;], &quot;locations&quot;: [[181.61, 130.81], [21.59, 83.82]], &quot;sheet&quot;: &quot;BETTY-USB&quot;}</li><li>{&quot;code&quot;: &quot;label_only_net&quot;, &quot;net&quot;: &quot;SS_TX1_N&quot;, &quot;scope&quot;: &quot;label&quot;, &quot;pins&quot;: [&quot;J2.20&quot;, &quot;J5.A3&quot;], &quot;locations&quot;: [[181.61, 142.24], [21.59, 88.9]], &quot;sheet&quot;: &quot;BETTY-USB&quot;}</li><li>{&quot;code&quot;: &quot;label_only_net&quot;, &quot;net&quot;: &quot;SS_TX1_P&quot;, &quot;scope&quot;: &quot;label&quot;, &quot;pins&quot;: [&quot;J2.21&quot;, &quot;J5.A2&quot;], &quot;locations&quot;: [[181.61, 144.78], [21.59, 93.98]], &quot;sheet&quot;: &quot;BETTY-USB&quot;}</li><li>{&quot;code&quot;: &quot;label_only_net&quot;, &quot;net&quot;: &quot;CC2&quot;, &quot;scope&quot;: &quot;label&quot;, &quot;pins&quot;: [&quot;J2.25&quot;, &quot;J5.B5&quot;], &quot;locations&quot;: [[175.26, 173.99], [27.94, 53.34]], &quot;sheet&quot;: &quot;BETTY-USB&quot;}</li><li>{&quot;code&quot;: &quot;label_only_net&quot;, &quot;net&quot;: &quot;CC1&quot;, &quot;scope&quot;: &quot;label&quot;, &quot;pins&quot;: [&quot;J2.26&quot;, &quot;J5.A5&quot;], &quot;locations&quot;: [[175.26, 176.53], [27.94, 48.26]], &quot;sheet&quot;: &quot;BETTY-USB&quot;}</li></ul></aside><details open><summary>Signal destinations (available here only)</summary><ul><li>CC1     J2.26 / J5.A5 &nbsp; </li><li>CC2     J2.25 / J5.B5 &nbsp; </li><li>HOST_CC1     J1.A5 / J2.6 &nbsp; </li><li>HOST_CC2     J1.B5 / J2.5 &nbsp; </li><li>HOST_DM     D2.1 / J1.A7 / J1.B7 / J2.29 &nbsp; </li><li>HOST_DP     D2.2 / J1.A6 / J1.B6 / J2.28 &nbsp; </li><li>PC_DM     D3.1 / J2.9 / J5.A7 / J5.B7 &nbsp; </li><li>PC_DP     D3.2 / J2.8 / J5.A6 / J5.B6 &nbsp; </li><li>SS_RX1_N     J2.17 / J5.B10 &nbsp; </li><li>SS_RX1_P     J2.18 / J5.B11 &nbsp; </li><li>SS_RX2_N     J2.11 / J5.A10 &nbsp; </li><li>SS_RX2_P     J2.12 / J5.A11 &nbsp; </li><li>SS_TX1_N     J2.20 / J5.A3 &nbsp; </li><li>SS_TX1_P     J2.21 / J5.A2 &nbsp; </li><li>SS_TX2_N     J2.14 / J5.B3 &nbsp; </li><li>SS_TX2_P     J2.15 / J5.B2 &nbsp; </li></ul></details><div class="plot"><div class="canvas"><img src="svg/BETTY-USB.svg" alt="COMPUTER and HOST / separate USB-C power paths"></div></div></article></main>
 <script>
 const finder=document.querySelector('#query'), cards=[...document.querySelectorAll('#choices a')];
 function filterFrames(){
@@ -119,217 +121,4 @@ function zoom(b){
  if(c.style.width){c.classList.remove('detail');c.style.width='';c.querySelector('mark')?.remove();b.textContent='Zoom in';return}
  b.textContent=p.classList.toggle('zoom')?'Fit page':'Zoom in';
 }
-</script><div id="trace-panel" hidden><button type="button">Clear trace</button><div class="trace-info" aria-live="polite"></div></div><script type="application/json" id="trace-data">{"nets":[{"net":"/CC1","pins":{"J1.A5":"CC1_A5","J2.26":"Pin_26_26"},"groups":[{"page":1,"slot":7,"pins":["J1.A5","J2.26"],"segments":3}],"unlocated":[],"path":"continuous wire"},{"net":"/CC2","pins":{"J1.B5":"CC2_B5","J2.25":"Pin_25_25"},"groups":[{"page":1,"slot":8,"pins":["J1.B5","J2.25"],"segments":3}],"unlocated":[],"path":"continuous wire"},{"net":"/HOST_REF_N","pins":{"J2.14":"Pin_14_14","U1.Y8":"REFCLKN[0]_Y8"},"groups":[{"page":1,"slot":20,"pins":["J2.14","U1.Y8"],"segments":3}],"unlocated":[],"path":"continuous wire"},{"net":"/HOST_REF_P","pins":{"J2.15":"Pin_15_15","U1.AA8":"REFCLKP[0]_AA8"},"groups":[{"page":1,"slot":19,"pins":["J2.15","U1.AA8"],"segments":3}],"unlocated":[],"path":"continuous wire"},{"net":"/HOST_RESET_N","pins":{"J2.12":"Pin_12_12","U1.G21":"PERST#[0]_G21"},"groups":[{"page":1,"slot":21,"pins":["J2.12","U1.G21"],"segments":3}],"unlocated":[],"path":"continuous wire"},{"net":"/HOST_TX_N","pins":{"J2.20":"Pin_20_20","U1.N20":"PRXN[0]_N20"},"groups":[{"page":1,"slot":14,"pins":["J2.20","U1.N20"],"segments":3}],"unlocated":[],"path":"continuous wire"},{"net":"/HOST_TX_P","pins":{"J2.21":"Pin_21_21","U1.N21":"PRXP[0]_N21"},"groups":[{"page":1,"slot":13,"pins":["J2.21","U1.N21"],"segments":3}],"unlocated":[],"path":"continuous wire"},{"net":"/J5_VBUS","pins":{"J5.A4":"VBUS_A4","J5.A9":"VBUS_A9","J5.B4":"VBUS_B4","J5.B9":"VBUS_B9"},"groups":[{"page":1,"slot":2,"pins":["J5.A4","J5.A9","J5.B4","J5.B9"],"segments":1}],"unlocated":[],"path":"continuous wire"},{"net":"/PCIE_RX_N","pins":{"C2.2":"2_2","J2.17":"Pin_17_17"},"groups":[{"page":1,"slot":18,"pins":["C2.2","J2.17"],"segments":3}],"unlocated":[],"path":"continuous wire"},{"net":"/PCIE_RX_P","pins":{"C1.2":"2_2","J2.18":"Pin_18_18"},"groups":[{"page":1,"slot":16,"pins":["C1.2","J2.18"],"segments":3}],"unlocated":[],"path":"continuous wire"},{"net":"/PDX_TX_N","pins":{"C2.1":"1_1","U1.R21":"PTXN[0]_R21"},"groups":[{"page":1,"slot":17,"pins":["C2.1","U1.R21"],"segments":1}],"unlocated":[],"path":"continuous wire"},{"net":"/PDX_TX_P","pins":{"C1.1":"1_1","U1.R20":"PTXP[0]_R20"},"groups":[{"page":1,"slot":15,"pins":["C1.1","U1.R20"],"segments":1}],"unlocated":[],"path":"continuous wire"},{"net":"/USB_DM","pins":{"J1.A7":"D-_A7","J1.B7":"D-_B7","J2.29":"Pin_29_29"},"groups":[{"page":1,"slot":10,"pins":["J1.A7","J1.B7","J2.29"],"segments":6}],"unlocated":[],"path":"continuous wire"},{"net":"/USB_DP","pins":{"J1.A6":"D+_A6","J1.B6":"D+_B6","J2.28":"Pin_28_28"},"groups":[{"page":1,"slot":9,"pins":["J1.A6","J1.B6","J2.28"],"segments":6}],"unlocated":[],"path":"continuous wire"},{"net":"CHASSIS","pins":{"J1.SH":"SHIELD_SH","J2.23":"Pin_23_23","J5.SH":"SHIELD_SH"},"groups":[{"page":1,"slot":1,"pins":["J5.SH"],"segments":1,"power":["CHASSIS"]},{"page":1,"slot":4,"pins":["J1.SH"],"segments":1,"power":["CHASSIS"]},{"page":1,"slot":12,"pins":["J2.23"],"segments":1,"power":["CHASSIS"]}],"unlocated":[],"path":"supply symbols"},{"net":"GND","pins":{"J1.A1":"GND_A1","J1.A12":"GND_A12","J1.B1":"GND_B1","J1.B12":"GND_B12","J2.1":"Pin_1_1","J2.10":"Pin_10_10","J2.11":"Pin_11_11","J2.13":"Pin_13_13","J2.16":"Pin_16_16","J2.19":"Pin_19_19","J2.2":"Pin_2_2","J2.22":"Pin_22_22","J2.24":"Pin_24_24","J2.27":"Pin_27_27","J2.3":"Pin_3_3","J2.30":"Pin_30_30","J2.4":"Pin_4_4","J2.5":"Pin_5_5","J2.6":"Pin_6_6","J2.7":"Pin_7_7","J2.8":"Pin_8_8","J2.9":"Pin_9_9","J2.SH":"Shield_SH","J4.2":"Pin_2_2","J5.A1":"GND_A1","J5.A12":"GND_A12","J5.B1":"GND_B1","J5.B12":"GND_B12"},"groups":[{"page":1,"slot":0,"pins":["J5.A1","J5.A12","J5.B1","J5.B12"],"segments":1,"power":["GND"]},{"page":1,"slot":3,"pins":["J1.A1","J1.A12","J1.B1","J1.B12"],"segments":1,"power":["GND"]},{"page":1,"slot":6,"pins":["J4.2"],"segments":2,"power":["GND"]},{"page":1,"slot":11,"pins":["J2.1","J2.2","J2.3","J2.4","J2.5","J2.6","J2.7","J2.8","J2.9","J2.10","J2.11","J2.13","J2.16","J2.19","J2.22","J2.24","J2.27","J2.30","J2.SH"],"segments":39,"power":["GND"]}],"unlocated":[],"path":"supply symbols"},{"net":"VBUS","pins":{"J1.A4":"VBUS_A4","J1.A9":"VBUS_A9","J1.B4":"VBUS_B4","J1.B9":"VBUS_B9","J4.1":"Pin_1_1"},"groups":[{"page":1,"slot":5,"pins":["J1.A4","J1.A9","J1.B4","J1.B9","J4.1"],"segments":3,"power":["VBUS"]}],"unlocated":[],"path":"continuous wire"},{"net":"unconnected-(J1-RX1+-PadB11)","pins":{"J1.B11":"RX1+_B11"},"groups":[{"page":1,"slot":47,"pins":["J1.B11"],"segments":0,"noConnect":true}],"unlocated":[],"path":"no connect"},{"net":"unconnected-(J1-RX1--PadB10)","pins":{"J1.B10":"RX1-_B10"},"groups":[{"page":1,"slot":46,"pins":["J1.B10"],"segments":0,"noConnect":true}],"unlocated":[],"path":"no connect"},{"net":"unconnected-(J1-RX2+-PadA11)","pins":{"J1.A11":"RX2+_A11"},"groups":[{"page":1,"slot":42,"pins":["J1.A11"],"segments":0,"noConnect":true}],"unlocated":[],"path":"no connect"},{"net":"unconnected-(J1-RX2--PadA10)","pins":{"J1.A10":"RX2-_A10"},"groups":[{"page":1,"slot":41,"pins":["J1.A10"],"segments":0,"noConnect":true}],"unlocated":[],"path":"no connect"},{"net":"unconnected-(J1-SBU1-PadA8)","pins":{"J1.A8":"SBU1_A8"},"groups":[{"page":1,"slot":40,"pins":["J1.A8"],"segments":0,"noConnect":true}],"unlocated":[],"path":"no connect"},{"net":"unconnected-(J1-SBU2-PadB8)","pins":{"J1.B8":"SBU2_B8"},"groups":[{"page":1,"slot":45,"pins":["J1.B8"],"segments":0,"noConnect":true}],"unlocated":[],"path":"no connect"},{"net":"unconnected-(J1-TX1+-PadA2)","pins":{"J1.A2":"TX1+_A2"},"groups":[{"page":1,"slot":38,"pins":["J1.A2"],"segments":0,"noConnect":true}],"unlocated":[],"path":"no connect"},{"net":"unconnected-(J1-TX1--PadA3)","pins":{"J1.A3":"TX1-_A3"},"groups":[{"page":1,"slot":39,"pins":["J1.A3"],"segments":0,"noConnect":true}],"unlocated":[],"path":"no connect"},{"net":"unconnected-(J1-TX2+-PadB2)","pins":{"J1.B2":"TX2+_B2"},"groups":[{"page":1,"slot":43,"pins":["J1.B2"],"segments":0,"noConnect":true}],"unlocated":[],"path":"no connect"},{"net":"unconnected-(J1-TX2--PadB3)","pins":{"J1.B3":"TX2-_B3"},"groups":[{"page":1,"slot":44,"pins":["J1.B3"],"segments":0,"noConnect":true}],"unlocated":[],"path":"no connect"},{"net":"unconnected-(J5-CC1-PadA5)","pins":{"J5.A5":"CC1_A5"},"groups":[{"page":1,"slot":24,"pins":["J5.A5"],"segments":0,"noConnect":true}],"unlocated":[],"path":"no connect"},{"net":"unconnected-(J5-CC2-PadB5)","pins":{"J5.B5":"CC2_B5"},"groups":[{"page":1,"slot":32,"pins":["J5.B5"],"segments":0,"noConnect":true}],"unlocated":[],"path":"no connect"},{"net":"unconnected-(J5-D+-PadA6)","pins":{"J5.A6":"D+_A6"},"groups":[{"page":1,"slot":25,"pins":["J5.A6"],"segments":0,"noConnect":true}],"unlocated":[],"path":"no connect"},{"net":"unconnected-(J5-D+-PadB6)","pins":{"J5.B6":"D+_B6"},"groups":[{"page":1,"slot":33,"pins":["J5.B6"],"segments":0,"noConnect":true}],"unlocated":[],"path":"no connect"},{"net":"unconnected-(J5-D--PadA7)","pins":{"J5.A7":"D-_A7"},"groups":[{"page":1,"slot":26,"pins":["J5.A7"],"segments":0,"noConnect":true}],"unlocated":[],"path":"no connect"},{"net":"unconnected-(J5-D--PadB7)","pins":{"J5.B7":"D-_B7"},"groups":[{"page":1,"slot":34,"pins":["J5.B7"],"segments":0,"noConnect":true}],"unlocated":[],"path":"no connect"},{"net":"unconnected-(J5-RX1+-PadB11)","pins":{"J5.B11":"RX1+_B11"},"groups":[{"page":1,"slot":37,"pins":["J5.B11"],"segments":0,"noConnect":true}],"unlocated":[],"path":"no connect"},{"net":"unconnected-(J5-RX1--PadB10)","pins":{"J5.B10":"RX1-_B10"},"groups":[{"page":1,"slot":36,"pins":["J5.B10"],"segments":0,"noConnect":true}],"unlocated":[],"path":"no connect"},{"net":"unconnected-(J5-RX2+-PadA11)","pins":{"J5.A11":"RX2+_A11"},"groups":[{"page":1,"slot":29,"pins":["J5.A11"],"segments":0,"noConnect":true}],"unlocated":[],"path":"no connect"},{"net":"unconnected-(J5-RX2--PadA10)","pins":{"J5.A10":"RX2-_A10"},"groups":[{"page":1,"slot":28,"pins":["J5.A10"],"segments":0,"noConnect":true}],"unlocated":[],"path":"no connect"},{"net":"unconnected-(J5-SBU1-PadA8)","pins":{"J5.A8":"SBU1_A8"},"groups":[{"page":1,"slot":27,"pins":["J5.A8"],"segments":0,"noConnect":true}],"unlocated":[],"path":"no connect"},{"net":"unconnected-(J5-SBU2-PadB8)","pins":{"J5.B8":"SBU2_B8"},"groups":[{"page":1,"slot":35,"pins":["J5.B8"],"segments":0,"noConnect":true}],"unlocated":[],"path":"no connect"},{"net":"unconnected-(J5-TX1+-PadA2)","pins":{"J5.A2":"TX1+_A2"},"groups":[{"page":1,"slot":22,"pins":["J5.A2"],"segments":0,"noConnect":true}],"unlocated":[],"path":"no connect"},{"net":"unconnected-(J5-TX1--PadA3)","pins":{"J5.A3":"TX1-_A3"},"groups":[{"page":1,"slot":23,"pins":["J5.A3"],"segments":0,"noConnect":true}],"unlocated":[],"path":"no connect"},{"net":"unconnected-(J5-TX2+-PadB2)","pins":{"J5.B2":"TX2+_B2"},"groups":[{"page":1,"slot":30,"pins":["J5.B2"],"segments":0,"noConnect":true}],"unlocated":[],"path":"no connect"},{"net":"unconnected-(J5-TX2--PadB3)","pins":{"J5.B3":"TX2-_B3"},"groups":[{"page":1,"slot":31,"pins":["J5.B3"],"segments":0,"noConnect":true}],"unlocated":[],"path":"no connect"}],"pages":[{"pieces":[{"pads":{"J5.A1":[35.56,118.11],"J5.A12":[35.56,118.11],"J5.B1":[35.56,118.11],"J5.B12":[35.56,118.11]},"lines":[[35.56,118.11,35.56,121.92]]},{"pads":{"J5.SH":[27.94,118.11]},"lines":[[27.94,118.11,27.94,121.92]]},{"pads":{"J5.A4":[50.8,52.07],"J5.A9":[50.8,52.07],"J5.B4":[50.8,52.07],"J5.B9":[50.8,52.07]},"lines":[[50.8,52.07,72.39,52.07]]},{"pads":{"J1.A1":[91.44,118.11],"J1.A12":[91.44,118.11],"J1.B1":[91.44,118.11],"J1.B12":[91.44,118.11]},"lines":[[91.44,118.11,91.44,121.92]]},{"pads":{"J1.SH":[83.82,118.11]},"lines":[[83.82,118.11,83.82,121.92]]},{"pads":{"J1.A4":[106.68,52.07],"J1.A9":[106.68,52.07],"J1.B4":[106.68,52.07],"J1.B9":[106.68,52.07],"J4.1":[139.7,52.07]},"lines":[[123.19,48.26,123.19,52.07],[106.68,52.07,123.19,52.07],[123.19,52.07,139.7,52.07]]},{"pads":{"J4.2":[139.7,54.61]},"lines":[[133.35,54.61,139.7,54.61],[133.35,54.61,133.35,57.15]]},{"pads":{"J1.A5":[106.68,68.58],"J2.26":[251.46,68.58]},"lines":[[106.68,68.58,113.03,68.58],[113.03,68.58,119.38,68.58],[119.38,68.58,251.46,68.58]]},{"pads":{"J1.B5":[106.68,71.12],"J2.25":[251.46,71.12]},"lines":[[106.68,71.12,113.03,71.12],[113.03,71.12,119.38,71.12],[119.38,71.12,251.46,71.12]]},{"pads":{"J1.A6":[106.68,62.23],"J1.B6":[106.68,64.77],"J2.28":[251.46,63.5]},"lines":[[106.68,62.23,113.03,62.23],[106.68,64.77,113.03,64.77],[113.03,62.23,113.03,64.77],[113.03,62.23,116.84,62.23],[116.84,62.23,116.84,63.5],[116.84,63.5,251.46,63.5]]},{"pads":{"J1.A7":[106.68,57.15],"J1.B7":[106.68,59.69],"J2.29":[251.46,60.96]},"lines":[[106.68,57.15,113.03,57.15],[106.68,59.69,113.03,59.69],[113.03,57.15,113.03,59.69],[113.03,57.15,119.38,57.15],[119.38,57.15,119.38,60.96],[119.38,60.96,251.46,60.96]]},{"pads":{"J2.30":[261.62,58.42],"J2.27":[261.62,66.04],"J2.24":[261.62,73.66],"J2.22":[261.62,78.74],"J2.19":[261.62,86.36],"J2.16":[261.62,93.98],"J2.13":[261.62,101.6],"J2.11":[261.62,106.68],"J2.10":[261.62,109.22],"J2.9":[261.62,111.76],"J2.8":[261.62,114.3],"J2.7":[261.62,116.84],"J2.6":[261.62,119.38],"J2.5":[261.62,121.92],"J2.4":[261.62,124.46],"J2.3":[261.62,127.0],"J2.2":[261.62,129.54],"J2.1":[261.62,132.08],"J2.SH":[256.54,137.16]},"lines":[[261.62,58.42,269.24,58.42],[261.62,66.04,269.24,66.04],[269.24,58.42,269.24,66.04],[261.62,73.66,269.24,73.66],[269.24,66.04,269.24,73.66],[261.62,78.74,269.24,78.74],[269.24,73.66,269.24,78.74],[261.62,86.36,269.24,86.36],[269.24,78.74,269.24,86.36],[261.62,93.98,269.24,93.98],[269.24,86.36,269.24,93.98],[261.62,101.6,269.24,101.6],[269.24,93.98,269.24,101.6],[261.62,106.68,269.24,106.68],[269.24,101.6,269.24,106.68],[261.62,109.22,269.24,109.22],[269.24,106.68,269.24,109.22],[261.62,111.76,269.24,111.76],[269.24,109.22,269.24,111.76],[261.62,114.3,269.24,114.3],[269.24,111.76,269.24,114.3],[261.62,116.84,269.24,116.84],[269.24,114.3,269.24,116.84],[261.62,119.38,269.24,119.38],[269.24,116.84,269.24,119.38],[261.62,121.92,269.24,121.92],[269.24,119.38,269.24,121.92],[261.62,124.46,269.24,124.46],[269.24,121.92,269.24,124.46],[261.62,127.0,269.24,127.0],[269.24,124.46,269.24,127.0],[261.62,129.54,269.24,129.54],[269.24,127.0,269.24,129.54],[261.62,132.08,269.24,132.08],[269.24,129.54,269.24,132.08],[269.24,132.08,269.24,139.7],[256.54,139.7,269.24,139.7],[256.54,137.16,256.54,139.7],[256.54,139.7,256.54,142.24]]},{"pads":{"J2.23":[251.46,76.2]},"lines":[[243.84,76.2,251.46,76.2]]},{"pads":{"J2.21":[251.46,81.28],"U1.N21":[179.07,83.82]},"lines":[[179.07,83.82,209.55,83.82],[209.55,81.28,209.55,83.82],[209.55,81.28,251.46,81.28]]},{"pads":{"J2.20":[251.46,83.82],"U1.N20":[179.07,86.36]},"lines":[[179.07,86.36,212.09,86.36],[212.09,83.82,212.09,86.36],[212.09,83.82,251.46,83.82]]},{"pads":{"C1.1":[196.85,104.14],"U1.R20":[179.07,104.14]},"lines":[[179.07,104.14,196.85,104.14]]},{"pads":{"J2.18":[251.46,88.9],"C1.2":[201.93,104.14]},"lines":[[201.93,104.14,214.63,104.14],[214.63,88.9,214.63,104.14],[214.63,88.9,251.46,88.9]]},{"pads":{"C2.1":[196.85,123.19],"U1.R21":[179.07,123.19]},"lines":[[179.07,123.19,196.85,123.19]]},{"pads":{"J2.17":[251.46,91.44],"C2.2":[201.93,123.19]},"lines":[[201.93,123.19,217.17,123.19],[217.17,91.44,217.17,123.19],[217.17,91.44,251.46,91.44]]},{"pads":{"J2.15":[251.46,96.52],"U1.AA8":[179.07,130.81]},"lines":[[179.07,130.81,219.71,130.81],[219.71,96.52,219.71,130.81],[219.71,96.52,251.46,96.52]]},{"pads":{"J2.14":[251.46,99.06],"U1.Y8":[179.07,133.35]},"lines":[[179.07,133.35,222.25,133.35],[222.25,99.06,222.25,133.35],[222.25,99.06,251.46,99.06]]},{"pads":{"J2.12":[251.46,104.14],"U1.G21":[179.07,137.16]},"lines":[[179.07,137.16,224.79,137.16],[224.79,104.14,224.79,137.16],[224.79,104.14,251.46,104.14]]},{"pads":{"J5.A2":[50.8,87.63]},"lines":[]},{"pads":{"J5.A3":[50.8,85.09]},"lines":[]},{"pads":{"J5.A5":[50.8,57.15]},"lines":[]},{"pads":{"J5.A6":[50.8,69.85]},"lines":[]},{"pads":{"J5.A7":[50.8,64.77]},"lines":[]},{"pads":{"J5.A8":[50.8,107.95]},"lines":[]},{"pads":{"J5.A10":[50.8,92.71]},"lines":[]},{"pads":{"J5.A11":[50.8,95.25]},"lines":[]},{"pads":{"J5.B2":[50.8,102.87]},"lines":[]},{"pads":{"J5.B3":[50.8,100.33]},"lines":[]},{"pads":{"J5.B5":[50.8,59.69]},"lines":[]},{"pads":{"J5.B6":[50.8,72.39]},"lines":[]},{"pads":{"J5.B7":[50.8,67.31]},"lines":[]},{"pads":{"J5.B8":[50.8,110.49]},"lines":[]},{"pads":{"J5.B10":[50.8,77.47]},"lines":[]},{"pads":{"J5.B11":[50.8,80.01]},"lines":[]},{"pads":{"J1.A2":[106.68,87.63]},"lines":[]},{"pads":{"J1.A3":[106.68,85.09]},"lines":[]},{"pads":{"J1.A8":[106.68,107.95]},"lines":[]},{"pads":{"J1.A10":[106.68,92.71]},"lines":[]},{"pads":{"J1.A11":[106.68,95.25]},"lines":[]},{"pads":{"J1.B2":[106.68,102.87]},"lines":[]},{"pads":{"J1.B3":[106.68,100.33]},"lines":[]},{"pads":{"J1.B8":[106.68,110.49]},"lines":[]},{"pads":{"J1.B10":[106.68,77.47]},"lines":[]},{"pads":{"J1.B11":[106.68,80.01]},"lines":[]}],"carriers":{},"size":[297,210]}]}</script><script>// The endpoints come from native wire islands. The SVG underneath stays unchanged.
-(() => {
-  const data = document.getElementById('trace-data');
-  if (!data) return;
-  const {nets, pages} = JSON.parse(data.textContent);
-  const query = document.getElementById('query');
-  const status = document.getElementById('trace-panel');
-  const content = status.querySelector('.trace-info');
-  const ns = 'http://www.w3.org/2000/svg';
-  const norm = value => value.toLowerCase();
-  const contacts = new Map();
-  const plots = pages.map((page, i) => {
-    const canvas = document.querySelector('#page-' + i + ' .canvas');
-    const svg = document.createElementNS(ns, 'svg');
-    svg.setAttribute('class', 'trace-map');
-    svg.setAttribute('viewBox', '0 0 ' + page.size.join(' '));
-    svg.setAttribute('preserveAspectRatio', 'none');
-    svg.setAttribute('aria-hidden', 'true');
-    canvas.append(svg);
-    return svg;
-  });
-
-  function draw(parent, tag, attrs) {
-    const node = document.createElementNS(ns, tag);
-    for (const [key, val] of Object.entries(attrs)) node.setAttribute(key, val);
-    parent.append(node);
-    return node;
-  }
-  function linePath(lines) {
-    return lines.map(([x,y,u,v]) => 'M' + x + ' ' + y + 'L' + u + ' ' + v).join('');
-  }
-  const carriers = pages.map((page,i) => new Map(Object.entries(page.carriers).map(([key, lines]) =>
-    [key, draw(plots[i], 'path', {d:linePath(lines), class:'trace-bus'})]
-  )));
-  const members = new Map();
-  const marks = new Map();
-  for (const net of nets) {
-    const items = [];
-    marks.set(net, items);
-    for (const pin of Object.keys(net.pins)) contacts.set(norm(pin), net);
-    for (const group of net.groups) {
-      const i = group.page - 1;
-      const piece = pages[i].pieces[group.slot];
-      const island = draw(plots[i], 'g', {class:'trace-piece'});
-      draw(island, 'title', {}).textContent = [net.net, ...group.pins].join('  ');
-      items.push(island);
-      for (const carrier of piece.carriers || [piece.carrier]) {
-        if (carrier && carriers[i].has(carrier)) {
-          const path = carriers[i].get(carrier);
-          items.push(path);
-          if (!members.has(path)) members.set(path, new Set());
-          members.get(path).add(net.net);
-        }
-      }
-      if (piece.lines.length) draw(island, 'path', {d:linePath(piece.lines)});
-      for (const [pin,[cx,cy]] of Object.entries(piece.pads)) {
-        draw(island, 'circle', {cx,cy,r:0.85,'data-pin':pin});
-      }
-      island.addEventListener('click', e => choose(e.target.dataset.pin || net.net, false));
-    }
-  }
-  // A trunk can carry different signals in different scopes. Offer only
-  // the members resolved from this physical run and the KiCad netlist.
-  for (const [path, names] of members) {
-    const ordered = [...names].sort((a,b) => a.localeCompare(b, 'en', {numeric:true}));
-    path.setAttribute('stroke', 'transparent');
-    path.setAttribute('stroke-width', '2');
-    path.setAttribute('pointer-events', 'stroke');
-    path.setAttribute('cursor', 'pointer');
-    draw(path, 'title', {}).textContent = 'Trace bus members  ' + ordered.join(', ');
-    path.addEventListener('click', () => {
-      clear();
-      path.classList.add('lit');
-      status.hidden = false;
-      content.scrollTop = 0;
-      document.body.classList.add('tracing');
-      make('strong', 'Bus members');
-      make('span', 'Choose a signal to trace its pads and sheets');
-      for (const name of ordered) {
-        const button = make('button', name, () => choose(name, false));
-        button.dataset.member = name;
-      }
-    });
-  }
-  function matches(raw) {
-    const key = norm(raw.trim());
-    if (!key) return [];
-    if (contacts.has(key)) return [contacts.get(key)];
-    if (key.startsWith('/')) {
-      const exact = nets.find(n => n.net === raw.trim());
-      if (exact) return [exact];
-    }
-    return nets.filter(n => norm(n.net) === key ||
-      (!key.startsWith('/') && norm(n.net).split('/').pop() === key));
-  }
-  function reset() {
-    document.querySelectorAll('.trace-map .lit').forEach(el => el.classList.remove('lit'));
-    document.querySelectorAll('.trace-map .origin').forEach(el => el.classList.remove('origin'));
-    content.replaceChildren();
-    status.hidden = true;
-    document.body.classList.remove('tracing');
-  }
-  function make(element, text, action) {
-    const child = document.createElement(element);
-    child.textContent = text;
-    if (action) child.addEventListener('click', action);
-    content.append(child);
-    return child;
-  }
-  function jump(page) {
-    const elem = plots[page - 1];
-    const bounds = [...elem.querySelectorAll('.lit')].map(g => g.getBBox());
-    if (!bounds.length) return;
-    if (!elem.querySelector('.lit circle')) {
-      // Parent sheet pins sit beside printed pad maps on the inner face.
-      bounds.push({x:0, y:bounds[0].y, width:pages[page-1].size[0], height:0});
-    }
-    const minX = Math.min(...bounds.map(b => b.x));
-    const minY = Math.min(...bounds.map(b => b.y));
-    const maxX = Math.max(...bounds.map(b => b.x+b.width));
-    const maxY = Math.max(...bounds.map(b => b.y+b.height));
-    const canvas = elem.closest('.canvas'), plot = canvas.closest('.plot');
-    const [width,height] = pages[page-1].size;
-    // Fit the whole local route, including a shared trunk and its entry
-    // markers, with enough space to read neighbouring pin captions.
-    const usable = Math.max(100,innerHeight-status.offsetHeight-24);
-    const scale = Math.min(9, plot.clientWidth/Math.min(width,maxX-minX+40),
-                           Math.min(usable,innerHeight*.83)/(maxY-minY+36));
-    plot.classList.remove('zoom');
-    canvas.classList.add('detail');
-    canvas.style.width = Math.round(scale*width)+'px';
-    canvas.style.marginInline = 'auto';
-    canvas.querySelector('mark')?.remove();
-    plot.closest('article').querySelector('button').textContent='Fit page';
-    const midX = canvas.clientWidth*(minX+maxX)/(2*width);
-    const midY = canvas.clientHeight*(minY+maxY)/(2*height);
-    plot.scrollLeft = midX-plot.clientWidth/2;
-    plot.scrollTop = midY-Math.min(usable,plot.clientHeight)/2;
-    const rect = canvas.getBoundingClientRect();
-    window.scrollBy(0, rect.top+midY-usable/2);
-  }
-  function select(raw, go) {
-    reset();
-    const hits = matches(raw);
-    if (!hits.length) return;
-    status.hidden = false;
-    content.scrollTop = 0;
-    document.body.classList.add('tracing');
-    if (hits.length > 1) {
-      make('span', 'Choose a sheet-local net');
-      for (const n of hits) make('button', n.net, () => choose(n.net, true));
-      return;
-    }
-    const net = hits[0];
-    const selected = Object.keys(net.pins).find(pin => norm(pin) === norm(raw.trim()));
-    for (const node of marks.get(net)) node.classList.add('lit');
-    const seen = new Set(net.groups.map(g => g.page));
-    make('strong', net.net);
-    make('span', net.path + ' · ' + net.groups.length + ' physical group' + (net.groups.length === 1 ? '' : 's'));
-    if (net.groups.some(g => g.bus)) make('span', 'Dashed blue shows the shared bus');
-    for (const page of seen) make('button', 'Sheet ' + page, () => jump(page));
-    let target;
-    for (const group of net.groups) {
-      for (const pin of group.pins) {
-        const title = net.pins[pin];
-        const button = make('button', title ? pin + ' · ' + title : pin, () => choose(pin, true));
-        if (net.differentIndices?.includes(pin)) {
-          button.classList.add('index-change');
-          button.textContent += ' (bit index differs)';
-        }
-        if (pin === selected) {
-          target = group.page;
-          button.classList.add('source-pin');
-          for (const dot of plots[group.page - 1].querySelectorAll('.lit circle')) {
-            if (dot.dataset.pin === pin) dot.classList.add('origin');
-          }
-        }
-      }
-    }
-    if (net.unlocated.length) make('span', 'No plotted location for ' + net.unlocated.join(', '));
-    if (go && seen.size) jump(target || [...seen][0]);
-  }
-  function choose(key, go) {
-    const hash = '#trace=' + encodeURIComponent(key);
-    if (location.hash !== hash) history.pushState(null, '', hash);
-    select(key, go);
-  }
-  function restore() {
-    if (!location.hash.startsWith('#trace=')) { reset(); return; }
-    try { select(decodeURIComponent(location.hash.slice(7)), true); }
-    catch (e) { if (!(e instanceof URIError)) throw e; reset(); }
-  }
-  function clear() {
-    if (location.hash.startsWith('#trace=')) history.replaceState(null, '', location.href.split('#')[0]);
-    if (query && matches(query.value).length) { query.value=''; filterFrames(); }
-    reset();
-  }
-  if (query) {
-    query.placeholder = 'Pad, net, reference, function or note';
-    query.addEventListener('input', () => select(query.value, false));
-    query.addEventListener('keydown', e => {
-      if (e.key === 'Enter' && matches(query.value).length) {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        choose(query.value.trim(), true);
-      }
-    }, true);
-  }
-  status.querySelector('button').addEventListener('click', clear);
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !status.hidden) clear(); });
-  window.addEventListener('hashchange', restore);
-  window.addEventListener('load', restore);
-})();
 </script></html>

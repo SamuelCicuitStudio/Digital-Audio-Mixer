@@ -22,10 +22,14 @@ foreach(image IN ITEMS Boot Appli)
         message(FATAL_ERROR "Option-byte programming is linked into ${image}")
     endif()
     if(image STREQUAL "Appli")
-        foreach(sym IN ITEMS HAL_GPIO_EXTI_Callback EXTI11_IRQHandler
-                MX_ADC2_Init MX_TIM4_Init betty_cooling_sample betty_supervise
-                betty_dc_sample betty_setup_sample betty_c1_probe
-                betty_live_probe betty_live_frame betty_live_reply)
+        if(symbols MATCHES " [Tt] HAL_PCD_Init[\r\n]")
+            message(FATAL_ERROR "STM32 device-mode driver linked into the HOST image")
+        endif()
+        foreach(sym IN ITEMS HAL_GPIO_EXTI_Callback EXTI11_IRQHandler HAL_HCD_Init MX_USB_OTG_HS_HCD_Init
+                MX_ADC2_Init MX_TIM4_Init betty_cooling_sample betty_supervise betty_watchdog_level
+                betty_dc_sample betty_pd_observe betty_host_pd_observe betty_setup_sample betty_phy_service
+                betty_wired_service betty_wired_ipv4
+                  betty_live_probe betty_live_frame betty_live_reply betty_live_read_snapshot)
             if(NOT symbols MATCHES " T ${sym}[\r\n]")
                 message(FATAL_ERROR "Missing strong symbol ${sym} in application")
             endif()

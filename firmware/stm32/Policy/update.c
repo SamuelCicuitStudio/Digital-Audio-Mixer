@@ -11,12 +11,13 @@ static bool safe(const struct evidence *e)
 bool begin_update(struct update *u, enum transport source, const struct release *r,
                   const struct release *current, const struct evidence *e)
 {
-    static const uint32_t capacity[3]={8u<<20,12u<<20,BETTY_RADIO_SLOT};
+    static const uint32_t capacity[BETTY_TARGET_COUNT]={8u<<20,12u<<20,BETTY_RADIO_SLOT,BETTY_FX3_SLOT};
     if (u->phase!=IDLE_UPDATE || !safe(e) || !e->admin ||
         (source!=USB_DRIVE && source!=LOCAL_UPLOAD && source!=STATION_FETCH) ||
         !r->board_id || r->board_id!=current->board_id ||
         !r->targets || (r->targets&~ALL_TARGETS)) return false;
-    for (unsigned i=0;i<3;i++) {
+    if ((r->targets & FX3_BRIDGE) && !e->fx3_recovery_ready) return false;
+    for (unsigned i=0;i<BETTY_TARGET_COUNT;i++) {
         if (r->targets&(1u<<i)) {
             if (!r->size[i] || r->size[i]>capacity[i] || r->version[i]<=current->version[i])
                 return false;
@@ -42,15 +43,16 @@ bool accept_extent(struct update *u, unsigned index, uint32_t offset, uint32_t b
 
 void advance_update(struct update *u, const struct evidence *e)
 {
+    bool bridge_ready=!(u->candidate.targets & FX3_BRIDGE) || e->fx3_recovery_ready;
     bool verified=e->trusted_manifest && e->image_hashes && e->compatible_set;
     if (u->phase==TRIAL) {
         // The AP may drop while the radio reboots. A working browser is
         // intentionally not a trial dependency. Require the entire set.
-        if (!safe(e) || !verified || !e->persisted_trial || e->trial_timed_out)
+        if (!bridge_ready || !safe(e) || !verified || !e->persisted_trial || e->trial_timed_out)
             u->phase=RESTORE;
         else if (e->healthy==ALL_TARGETS) u->phase=COMMIT;
     } else if (u->phase==STAGING || u->phase==VERIFY || u->phase==REVIEW) {
-        if (!safe(e) || !e->admin || (u->phase!=STAGING && !verified))
+        if (!bridge_ready || !safe(e) || !e->admin || (u->phase!=STAGING && !verified))
             *u=(struct update){0};
         else if (u->phase==VERIFY) u->phase=REVIEW;
         else if (u->phase==REVIEW && e->confirmed_by_operator && e->rollback_ready &&

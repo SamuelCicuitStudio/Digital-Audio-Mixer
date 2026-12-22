@@ -1,0 +1,352 @@
+{
+  "project": "BETTY-CORE",
+  "mode": "auto",
+  "plans": [
+    {
+      "strategy": "stacked",
+      "cards": [
+        {
+          "id": "Audio",
+          "role": "shared",
+          "title": "SAI audio and control",
+          "page": 6,
+          "references": [
+            "U10",
+            "U11",
+            "U12"
+          ],
+          "ports": 22,
+          "reason": "Interfaces to multiple controllers",
+          "side": "center",
+          "x": 636,
+          "y": 380,
+          "w": 268,
+          "h": 120,
+          "row": 2
+        },
+        {
+          "id": "Boot",
+          "role": "shared",
+          "title": "FPGA flash and JTAG",
+          "page": 8,
+          "references": [
+            "J201",
+            "U4",
+            "U89"
+          ],
+          "ports": 17,
+          "reason": "Interfaces to multiple controllers",
+          "side": "center",
+          "x": 936,
+          "y": 380,
+          "w": 268,
+          "h": 120,
+          "row": 2
+        },
+        {
+          "id": "Converter",
+          "role": "shared",
+          "title": "Converters and clocks",
+          "page": 7,
+          "references": [
+            "U13",
+            "U14",
+            "U15"
+          ],
+          "ports": 18,
+          "reason": "Interfaces to multiple controllers",
+          "side": "center",
+          "x": 336,
+          "y": 380,
+          "w": 268,
+          "h": 120,
+          "row": 2
+        },
+        {
+          "id": "Fabric",
+          "role": "controller",
+          "title": "FPGA and local HyperRAM",
+          "page": 2,
+          "references": [
+            "U1",
+            "U6"
+          ],
+          "ports": 279,
+          "reason": "Large device with multiple interfaces",
+          "side": "center",
+          "x": 336,
+          "y": 168,
+          "w": 868,
+          "h": 164,
+          "row": 1
+        },
+        {
+          "id": "Front_Array",
+          "role": "connector",
+          "title": "J401 / MAIN J301",
+          "page": 4,
+          "references": [
+            "J401"
+          ],
+          "ports": 188,
+          "reason": "Connector assembly",
+          "side": "left",
+          "x": 0,
+          "y": 141,
+          "w": 280,
+          "h": 598,
+          "row": null
+        },
+        {
+          "id": "Rails",
+          "role": "support",
+          "title": "1V0 / FPGA core supply",
+          "page": 11,
+          "references": [
+            "U62"
+          ],
+          "ports": 2,
+          "reason": "Local function",
+          "side": "center",
+          "x": 336,
+          "y": 0,
+          "w": 418,
+          "h": 120,
+          "row": 0
+        },
+        {
+          "id": "Rear_Array",
+          "role": "connector",
+          "title": "J402 / MAIN J302",
+          "page": 5,
+          "references": [
+            "J402"
+          ],
+          "ports": 194,
+          "reason": "Connector assembly",
+          "side": "right",
+          "x": 1260,
+          "y": 141,
+          "w": 280,
+          "h": 598,
+          "row": null
+        },
+        {
+          "id": "Storage",
+          "role": "support",
+          "title": "Firmware storage and SWD",
+          "page": 9,
+          "references": [
+            "J202",
+            "U88"
+          ],
+          "ports": 9,
+          "reason": "Local function",
+          "side": "center",
+          "x": 569,
+          "y": 760,
+          "w": 402,
+          "h": 120,
+          "row": 4
+        },
+        {
+          "id": "Supervisor",
+          "role": "controller",
+          "title": "STM32 and watchdog",
+          "page": 3,
+          "references": [
+            "U2",
+            "U75"
+          ],
+          "ports": 151,
+          "reason": "Large device with multiple interfaces",
+          "side": "center",
+          "x": 336,
+          "y": 548,
+          "w": 868,
+          "h": 164,
+          "row": 3
+        },
+        {
+          "id": "Timing",
+          "role": "support",
+          "title": "Clocks and frame sync",
+          "page": 10,
+          "references": [
+            "U40",
+            "U41",
+            "U42",
+            "U43",
+            "Y1"
+          ],
+          "ports": 11,
+          "reason": "Local function",
+          "side": "center",
+          "x": 786,
+          "y": 0,
+          "w": 418,
+          "h": 120,
+          "row": 0
+        }
+      ],
+      "width": 1540,
+      "height": 880,
+      "score": 0.96363,
+      "distance": 0.58595,
+      "id": "BETTY-CORE",
+      "title": "Board interfaces",
+      "diagnostics": [],
+      "terminals": 891,
+      "alternatives": [
+        {
+          "strategy": "stacked",
+          "score": 0.96363,
+          "distance": 0.58595
+        },
+        {
+          "strategy": "flow",
+          "score": 1.58115,
+          "distance": 0.69355
+        },
+        {
+          "strategy": "grid",
+          "score": 1.45615,
+          "distance": 0.56856
+        }
+      ],
+      "interfaces": [
+        {
+          "owners": [
+            "Fabric",
+            "Front_Array",
+            "Timing"
+          ],
+          "signals": 4
+        },
+        {
+          "owners": [
+            "Fabric",
+            "Front_Array"
+          ],
+          "signals": 147
+        },
+        {
+          "owners": [
+            "Audio",
+            "Fabric",
+            "Front_Array"
+          ],
+          "signals": 1
+        },
+        {
+          "owners": [
+            "Fabric",
+            "Rear_Array"
+          ],
+          "signals": 102
+        },
+        {
+          "owners": [
+            "Audio",
+            "Fabric"
+          ],
+          "signals": 10
+        },
+        {
+          "owners": [
+            "Converter",
+            "Fabric",
+            "Timing"
+          ],
+          "signals": 2
+        },
+        {
+          "owners": [
+            "Boot",
+            "Fabric"
+          ],
+          "signals": 12
+        },
+        {
+          "owners": [
+            "Fabric",
+            "Timing"
+          ],
+          "signals": 1
+        },
+        {
+          "owners": [
+            "Front_Array",
+            "Supervisor"
+          ],
+          "signals": 23
+        },
+        {
+          "owners": [
+            "Front_Array",
+            "Supervisor",
+            "Timing"
+          ],
+          "signals": 2
+        },
+        {
+          "owners": [
+            "Rear_Array",
+            "Supervisor"
+          ],
+          "signals": 92
+        },
+        {
+          "owners": [
+            "Audio",
+            "Supervisor"
+          ],
+          "signals": 11
+        },
+        {
+          "owners": [
+            "Converter",
+            "Supervisor"
+          ],
+          "signals": 9
+        },
+        {
+          "owners": [
+            "Boot",
+            "Supervisor"
+          ],
+          "signals": 5
+        },
+        {
+          "owners": [
+            "Storage",
+            "Supervisor"
+          ],
+          "signals": 9
+        },
+        {
+          "owners": [
+            "Converter",
+            "Front_Array"
+          ],
+          "signals": 7
+        },
+        {
+          "owners": [
+            "Front_Array",
+            "Timing"
+          ],
+          "signals": 2
+        },
+        {
+          "owners": [
+            "Front_Array",
+            "Rails"
+          ],
+          "signals": 2
+        }
+      ]
+    }
+  ],
+  "nativeVerified": false
+}

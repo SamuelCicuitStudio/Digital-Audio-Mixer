@@ -8,8 +8,12 @@
       "components": 8,
       "pages": 4,
       "structure": {
+        "root": "BETTY-TOP.kicad_sch",
+        "files": 4,
+        "papers": {
+          "A4": 4
+        },
         "status": "pass",
-        "overviews": 1,
         "overview": {
           "file": "BETTY-TOP.kicad_sch",
           "depth": 0,
@@ -22,7 +26,27 @@
           "busSegments": 2,
           "wireSegments": 34
         },
-        "issues": {}
+        "overviews": 1,
+        "globalLabels": 0,
+        "hierarchicalLabels": 52,
+        "powerFlags": 0,
+        "issues": {},
+        "actions": [],
+        "findings": [],
+        "tree": [
+          {
+            "file": "BETTY-TOP.kicad_sch",
+            "depth": 0,
+            "pins": 52,
+            "visiblePins": 52,
+            "noConnects": 0,
+            "illustratedPins": 0,
+            "linkedCards": 3,
+            "children": 3,
+            "busSegments": 2,
+            "wireSegments": 34
+          }
+        ]
       },
       "status": "verified",
       "drawing": "verified",
@@ -50,12 +74,12 @@
         "manifest": "review-manifest.json",
         "report": "publication-report.json",
         "sourcePDF": "../handoff/BETTY-TOP.pdf",
-        "pages": 27,
-        "views": 24,
+        "pages": 28,
+        "views": 25,
         "components": 8,
-        "warnings": 1,
-        "links": 161,
-        "seconds": 2.262
+        "warnings": 3,
+        "links": 167,
+        "seconds": 1.921
       },
       "unconfirmedCapacitors": 0
     },
@@ -64,8 +88,12 @@
       "components": 8,
       "pages": 4,
       "structure": {
+        "root": "BETTY-BOT.kicad_sch",
+        "files": 4,
+        "papers": {
+          "A4": 4
+        },
         "status": "pass",
-        "overviews": 1,
         "overview": {
           "file": "BETTY-BOT.kicad_sch",
           "depth": 0,
@@ -78,7 +106,27 @@
           "busSegments": 2,
           "wireSegments": 34
         },
-        "issues": {}
+        "overviews": 1,
+        "globalLabels": 0,
+        "hierarchicalLabels": 52,
+        "powerFlags": 0,
+        "issues": {},
+        "actions": [],
+        "findings": [],
+        "tree": [
+          {
+            "file": "BETTY-BOT.kicad_sch",
+            "depth": 0,
+            "pins": 52,
+            "visiblePins": 52,
+            "noConnects": 0,
+            "illustratedPins": 0,
+            "linkedCards": 3,
+            "children": 3,
+            "busSegments": 2,
+            "wireSegments": 34
+          }
+        ]
       },
       "status": "verified",
       "drawing": "verified",
@@ -106,24 +154,33 @@
         "manifest": "review-manifest.json",
         "report": "publication-report.json",
         "sourcePDF": "../handoff/BETTY-BOT.pdf",
-        "pages": 27,
-        "views": 24,
+        "pages": 28,
+        "views": 25,
         "components": 8,
-        "warnings": 1,
-        "links": 159,
-        "seconds": 1.725
+        "warnings": 3,
+        "links": 165,
+        "seconds": 1.753
       },
       "unconfirmedCapacitors": 0
     },
     "HP": {
       "project": "BETTY-HP.kicad_pro",
-      "components": 2,
+      "components": 4,
       "pages": 1,
       "structure": {
+        "root": "BETTY-HP.kicad_sch",
+        "files": 1,
+        "papers": {
+          "A4": 1
+        },
         "status": "pass",
-        "overviews": 0,
         "overview": null,
-        "issues": {}
+        "overviews": 0,
+        "globalLabels": 0,
+        "hierarchicalLabels": 0,
+        "powerFlags": 0,
+        "issues": {},
+        "actions": []
       },
       "status": "verified",
       "drawing": "verified",
@@ -139,9 +196,9 @@
         ],
         "report": "erc.json"
       },
-      "sourcePinsChecked": 10,
+      "sourcePinsChecked": 17,
       "missingPartFacts": 0,
-      "electricalSHA256": "1349906b11f4832e252a5dd0f6c4a2963fe6207f799788d8de1197d217283ad3",
+      "electricalSHA256": "bc832a5706e1707250207bdffc281afad3624ee5cdd339dab1b47ad48a8132ee",
       "publication": {
         "status": "verified",
         "engineeringStatus": "pending",
@@ -151,27 +208,38 @@
         "manifest": "review-manifest.json",
         "report": "publication-report.json",
         "sourcePDF": "../handoff/BETTY-HP.pdf",
-        "pages": 4,
-        "views": 2,
-        "components": 2,
+        "pages": 5,
+        "views": 3,
+        "components": 4,
         "warnings": 0,
-        "links": 22,
-        "seconds": 0.587
+        "links": 26,
+        "seconds": 0.681
       },
       "unconfirmedCapacitors": 0
     },
     "USB": {
       "project": "BETTY-USB.kicad_pro",
-      "components": 9,
+      "components": 30,
       "pages": 1,
       "structure": {
+        "root": "BETTY-USB.kicad_sch",
+        "files": 1,
+        "papers": {
+          "A3": 1
+        },
         "status": "pass",
-        "overviews": 0,
         "overview": null,
-        "issues": {}
+        "overviews": 0,
+        "globalLabels": 0,
+        "hierarchicalLabels": 0,
+        "powerFlags": 0,
+        "issues": {},
+        "actions": [],
+        "findings": [],
+        "tree": []
       },
-      "status": "review",
-      "drawing": "review",
+      "status": "verified",
+      "drawing": "verified",
       "erc": {
         "errors": 0,
         "warnings": 0,
@@ -184,24 +252,24 @@
         ],
         "report": "erc.json"
       },
-      "sourcePinsChecked": 87,
+      "sourcePinsChecked": 156,
       "missingPartFacts": 0,
-      "electricalSHA256": "1d0eb3ce7666e88c7eddb5733927a536e0c86a0ee6c3a39ac41183c00e90cc4d",
+      "electricalSHA256": "b14419b97520f7522ba07b10ebb79897d61ac093015aa3c7c45fdbf1a0a47910",
       "publication": {
         "status": "warning",
-        "engineeringStatus": "warning",
+        "engineeringStatus": "pending",
         "structure": "pass",
         "output": "review",
         "pdf": "detail-views.pdf",
         "manifest": "review-manifest.json",
         "report": "publication-report.json",
         "sourcePDF": "../handoff/BETTY-USB.pdf",
-        "pages": 4,
-        "views": 2,
-        "components": 9,
-        "warnings": 1,
-        "links": 25,
-        "seconds": 0.773
+        "pages": 9,
+        "views": 7,
+        "components": 30,
+        "warnings": 4,
+        "links": 76,
+        "seconds": 1.781
       },
       "unconfirmedCapacitors": 0
     },
@@ -210,10 +278,19 @@
       "components": 2,
       "pages": 1,
       "structure": {
+        "root": "BETTY-NET.kicad_sch",
+        "files": 1,
+        "papers": {
+          "A4": 1
+        },
         "status": "pass",
-        "overviews": 0,
         "overview": null,
-        "issues": {}
+        "overviews": 0,
+        "globalLabels": 0,
+        "hierarchicalLabels": 0,
+        "powerFlags": 0,
+        "issues": {},
+        "actions": []
       },
       "status": "verified",
       "drawing": "verified",
@@ -246,32 +323,1437 @@
         "components": 2,
         "warnings": 0,
         "links": 34,
-        "seconds": 0.963
+        "seconds": 0.647
       },
       "unconfirmedCapacitors": 0
     },
     "MAIN": {
       "project": "BETTY-MAIN.kicad_pro",
-      "components": 1618,
-      "pages": 62,
+      "components": 1461,
+      "pages": 55,
       "structure": {
+        "root": "BETTY-MAIN.kicad_sch",
+        "files": 55,
+        "papers": {
+          "A2": 32,
+          "A1": 2,
+          "A3": 12,
+          "A4": 9
+        },
         "status": "review",
-        "overviews": 7,
         "overview": {
           "file": "BETTY-MAIN.kicad_sch",
           "depth": 0,
-          "pins": 238,
-          "visiblePins": 238,
+          "pins": 324,
+          "visiblePins": 324,
           "noConnects": 0,
           "illustratedPins": 0,
-          "linkedCards": 6,
-          "children": 6,
+          "linkedCards": 7,
+          "children": 7,
           "busSegments": 3,
-          "wireSegments": 238
+          "wireSegments": 324
         },
+        "overviews": 8,
+        "globalLabels": 0,
+        "hierarchicalLabels": 1437,
+        "powerFlags": 12,
         "issues": {
-          "unbound_power_flag": 1
-        }
+          "label_only_net": 25,
+          "split_signal_path": 26
+        },
+        "actions": [
+          {
+            "example": {
+              "file": "Flex01.kicad_sch",
+              "code": "label_only_net",
+              "severity": "review",
+              "net": "F01_MIC_P",
+              "scope": "label",
+              "pins": [
+                "U111.16",
+                "U113.27"
+              ],
+              "locations": [
+                [
+                  530.86,
+                  107.95
+                ],
+                [
+                  335.28,
+                  215.9
+                ]
+              ]
+            },
+            "action": "Inspect native drawing geometry."
+          },
+          {
+            "example": {
+              "file": "Aux01.kicad_sch",
+              "code": "split_signal_path",
+              "severity": "review",
+              "net": "F01_T",
+              "scope": "label",
+              "wireGroups": [
+                [
+                  "U311.2"
+                ],
+                [
+                  "U313.10",
+                  "U313.16"
+                ]
+              ],
+              "locations": [
+                [
+                  373.38,
+                  102.87
+                ],
+                [
+                  378.46,
+                  195.58
+                ]
+              ]
+            },
+            "action": "Inspect native drawing geometry."
+          }
+        ],
+        "findings": [
+          {
+            "file": "Flex01.kicad_sch",
+            "code": "label_only_net",
+            "severity": "review",
+            "net": "F01_MIC_P",
+            "scope": "label",
+            "pins": [
+              "U111.16",
+              "U113.27"
+            ],
+            "locations": [
+              [
+                530.86,
+                107.95
+              ],
+              [
+                335.28,
+                215.9
+              ]
+            ]
+          },
+          {
+            "file": "Flex01.kicad_sch",
+            "code": "label_only_net",
+            "severity": "review",
+            "net": "F01_MIC_N",
+            "scope": "label",
+            "pins": [
+              "U111.13",
+              "U113.26"
+            ],
+            "locations": [
+              [
+                530.86,
+                118.11
+              ],
+              [
+                335.28,
+                220.98
+              ]
+            ]
+          },
+          {
+            "file": "Flex02.kicad_sch",
+            "code": "label_only_net",
+            "severity": "review",
+            "net": "F02_MIC_P",
+            "scope": "label",
+            "pins": [
+              "U121.16",
+              "U123.27"
+            ],
+            "locations": [
+              [
+                530.86,
+                107.95
+              ],
+              [
+                335.28,
+                215.9
+              ]
+            ]
+          },
+          {
+            "file": "Flex02.kicad_sch",
+            "code": "label_only_net",
+            "severity": "review",
+            "net": "F02_MIC_N",
+            "scope": "label",
+            "pins": [
+              "U121.13",
+              "U123.26"
+            ],
+            "locations": [
+              [
+                530.86,
+                118.11
+              ],
+              [
+                335.28,
+                220.98
+              ]
+            ]
+          },
+          {
+            "file": "Flex03.kicad_sch",
+            "code": "label_only_net",
+            "severity": "review",
+            "net": "F03_MIC_P",
+            "scope": "label",
+            "pins": [
+              "U131.16",
+              "U133.27"
+            ],
+            "locations": [
+              [
+                530.86,
+                107.95
+              ],
+              [
+                335.28,
+                215.9
+              ]
+            ]
+          },
+          {
+            "file": "Flex03.kicad_sch",
+            "code": "label_only_net",
+            "severity": "review",
+            "net": "F03_MIC_N",
+            "scope": "label",
+            "pins": [
+              "U131.13",
+              "U133.26"
+            ],
+            "locations": [
+              [
+                530.86,
+                118.11
+              ],
+              [
+                335.28,
+                220.98
+              ]
+            ]
+          },
+          {
+            "file": "Flex04.kicad_sch",
+            "code": "label_only_net",
+            "severity": "review",
+            "net": "F04_MIC_P",
+            "scope": "label",
+            "pins": [
+              "U141.16",
+              "U143.27"
+            ],
+            "locations": [
+              [
+                530.86,
+                107.95
+              ],
+              [
+                335.28,
+                215.9
+              ]
+            ]
+          },
+          {
+            "file": "Flex04.kicad_sch",
+            "code": "label_only_net",
+            "severity": "review",
+            "net": "F04_MIC_N",
+            "scope": "label",
+            "pins": [
+              "U141.13",
+              "U143.26"
+            ],
+            "locations": [
+              [
+                530.86,
+                118.11
+              ],
+              [
+                335.28,
+                220.98
+              ]
+            ]
+          },
+          {
+            "file": "Flex05.kicad_sch",
+            "code": "label_only_net",
+            "severity": "review",
+            "net": "F05_MIC_P",
+            "scope": "label",
+            "pins": [
+              "U151.16",
+              "U153.27"
+            ],
+            "locations": [
+              [
+                530.86,
+                107.95
+              ],
+              [
+                335.28,
+                215.9
+              ]
+            ]
+          },
+          {
+            "file": "Flex05.kicad_sch",
+            "code": "label_only_net",
+            "severity": "review",
+            "net": "F05_MIC_N",
+            "scope": "label",
+            "pins": [
+              "U151.13",
+              "U153.26"
+            ],
+            "locations": [
+              [
+                530.86,
+                118.11
+              ],
+              [
+                335.28,
+                220.98
+              ]
+            ]
+          },
+          {
+            "file": "Flex06.kicad_sch",
+            "code": "label_only_net",
+            "severity": "review",
+            "net": "F06_MIC_P",
+            "scope": "label",
+            "pins": [
+              "U161.16",
+              "U163.27"
+            ],
+            "locations": [
+              [
+                530.86,
+                107.95
+              ],
+              [
+                335.28,
+                215.9
+              ]
+            ]
+          },
+          {
+            "file": "Flex06.kicad_sch",
+            "code": "label_only_net",
+            "severity": "review",
+            "net": "F06_MIC_N",
+            "scope": "label",
+            "pins": [
+              "U161.13",
+              "U163.26"
+            ],
+            "locations": [
+              [
+                530.86,
+                118.11
+              ],
+              [
+                335.28,
+                220.98
+              ]
+            ]
+          },
+          {
+            "file": "Flex07.kicad_sch",
+            "code": "label_only_net",
+            "severity": "review",
+            "net": "F07_MIC_P",
+            "scope": "label",
+            "pins": [
+              "U171.16",
+              "U173.27"
+            ],
+            "locations": [
+              [
+                530.86,
+                107.95
+              ],
+              [
+                336.55,
+                215.9
+              ]
+            ]
+          },
+          {
+            "file": "Flex07.kicad_sch",
+            "code": "label_only_net",
+            "severity": "review",
+            "net": "F07_MIC_N",
+            "scope": "label",
+            "pins": [
+              "U171.13",
+              "U173.26"
+            ],
+            "locations": [
+              [
+                530.86,
+                118.11
+              ],
+              [
+                336.55,
+                220.98
+              ]
+            ]
+          },
+          {
+            "file": "Flex08.kicad_sch",
+            "code": "label_only_net",
+            "severity": "review",
+            "net": "F08_MIC_P",
+            "scope": "label",
+            "pins": [
+              "U181.16",
+              "U183.27"
+            ],
+            "locations": [
+              [
+                530.86,
+                107.95
+              ],
+              [
+                336.55,
+                215.9
+              ]
+            ]
+          },
+          {
+            "file": "Flex08.kicad_sch",
+            "code": "label_only_net",
+            "severity": "review",
+            "net": "F08_MIC_N",
+            "scope": "label",
+            "pins": [
+              "U181.13",
+              "U183.26"
+            ],
+            "locations": [
+              [
+                530.86,
+                118.11
+              ],
+              [
+                336.55,
+                220.98
+              ]
+            ]
+          },
+          {
+            "file": "Flex09.kicad_sch",
+            "code": "label_only_net",
+            "severity": "review",
+            "net": "F09_MIC_P",
+            "scope": "label",
+            "pins": [
+              "U191.16",
+              "U193.27"
+            ],
+            "locations": [
+              [
+                530.86,
+                107.95
+              ],
+              [
+                336.55,
+                215.9
+              ]
+            ]
+          },
+          {
+            "file": "Flex09.kicad_sch",
+            "code": "label_only_net",
+            "severity": "review",
+            "net": "F09_MIC_N",
+            "scope": "label",
+            "pins": [
+              "U191.13",
+              "U193.26"
+            ],
+            "locations": [
+              [
+                530.86,
+                118.11
+              ],
+              [
+                336.55,
+                220.98
+              ]
+            ]
+          },
+          {
+            "file": "Flex10.kicad_sch",
+            "code": "label_only_net",
+            "severity": "review",
+            "net": "F10_MIC_P",
+            "scope": "label",
+            "pins": [
+              "U201.16",
+              "U203.27"
+            ],
+            "locations": [
+              [
+                530.86,
+                107.95
+              ],
+              [
+                336.55,
+                215.9
+              ]
+            ]
+          },
+          {
+            "file": "Flex10.kicad_sch",
+            "code": "label_only_net",
+            "severity": "review",
+            "net": "F10_MIC_N",
+            "scope": "label",
+            "pins": [
+              "U201.13",
+              "U203.26"
+            ],
+            "locations": [
+              [
+                530.86,
+                118.11
+              ],
+              [
+                336.55,
+                220.98
+              ]
+            ]
+          },
+          {
+            "file": "Flex11.kicad_sch",
+            "code": "label_only_net",
+            "severity": "review",
+            "net": "F11_MIC_P",
+            "scope": "label",
+            "pins": [
+              "U211.16",
+              "U213.27"
+            ],
+            "locations": [
+              [
+                530.86,
+                107.95
+              ],
+              [
+                336.55,
+                215.9
+              ]
+            ]
+          },
+          {
+            "file": "Flex11.kicad_sch",
+            "code": "label_only_net",
+            "severity": "review",
+            "net": "F11_MIC_N",
+            "scope": "label",
+            "pins": [
+              "U211.13",
+              "U213.26"
+            ],
+            "locations": [
+              [
+                530.86,
+                118.11
+              ],
+              [
+                336.55,
+                220.98
+              ]
+            ]
+          },
+          {
+            "file": "Flex12.kicad_sch",
+            "code": "label_only_net",
+            "severity": "review",
+            "net": "F12_MIC_P",
+            "scope": "label",
+            "pins": [
+              "U221.16",
+              "U223.27"
+            ],
+            "locations": [
+              [
+                530.86,
+                107.95
+              ],
+              [
+                336.55,
+                215.9
+              ]
+            ]
+          },
+          {
+            "file": "Flex12.kicad_sch",
+            "code": "label_only_net",
+            "severity": "review",
+            "net": "F12_MIC_N",
+            "scope": "label",
+            "pins": [
+              "U221.13",
+              "U223.26"
+            ],
+            "locations": [
+              [
+                530.86,
+                118.11
+              ],
+              [
+                336.55,
+                220.98
+              ]
+            ]
+          },
+          {
+            "file": "Headphones_1.kicad_sch",
+            "code": "label_only_net",
+            "severity": "review",
+            "net": "DAC1_MID",
+            "scope": "label",
+            "pins": [
+              "U240.5",
+              "U241.5",
+              "U244.5",
+              "U245.5"
+            ],
+            "locations": [
+              [
+                154.94,
+                186.69
+              ],
+              [
+                154.94,
+                339.09
+              ],
+              [
+                345.44,
+                186.69
+              ],
+              [
+                345.44,
+                339.09
+              ]
+            ]
+          },
+          {
+            "file": "Aux01.kicad_sch",
+            "code": "split_signal_path",
+            "severity": "review",
+            "net": "F01_T",
+            "scope": "label",
+            "wireGroups": [
+              [
+                "U311.2"
+              ],
+              [
+                "U313.10",
+                "U313.16"
+              ]
+            ],
+            "locations": [
+              [
+                373.38,
+                102.87
+              ],
+              [
+                378.46,
+                195.58
+              ]
+            ]
+          },
+          {
+            "file": "Aux01.kicad_sch",
+            "code": "split_signal_path",
+            "severity": "review",
+            "net": "F01_HP_EN",
+            "scope": "label",
+            "wireGroups": [
+              [
+                "R384.1",
+                "U311.3",
+                "U312.8"
+              ],
+              [
+                "U313.12",
+                "U313.14"
+              ]
+            ],
+            "locations": [
+              [
+                431.8,
+                128.27
+              ],
+              [
+                378.46,
+                210.82
+              ]
+            ]
+          },
+          {
+            "file": "Aux02.kicad_sch",
+            "code": "split_signal_path",
+            "severity": "review",
+            "net": "F02_T",
+            "scope": "label",
+            "wireGroups": [
+              [
+                "U321.2"
+              ],
+              [
+                "U323.10",
+                "U323.16"
+              ]
+            ],
+            "locations": [
+              [
+                373.38,
+                102.87
+              ],
+              [
+                378.46,
+                195.58
+              ]
+            ]
+          },
+          {
+            "file": "Aux02.kicad_sch",
+            "code": "split_signal_path",
+            "severity": "review",
+            "net": "F02_HP_EN",
+            "scope": "label",
+            "wireGroups": [
+              [
+                "R399.1",
+                "U321.3",
+                "U322.8"
+              ],
+              [
+                "U323.12",
+                "U323.14"
+              ]
+            ],
+            "locations": [
+              [
+                431.8,
+                128.27
+              ],
+              [
+                378.46,
+                210.82
+              ]
+            ]
+          },
+          {
+            "file": "Aux03.kicad_sch",
+            "code": "split_signal_path",
+            "severity": "review",
+            "net": "F03_T",
+            "scope": "label",
+            "wireGroups": [
+              [
+                "U331.2"
+              ],
+              [
+                "U333.10",
+                "U333.16"
+              ]
+            ],
+            "locations": [
+              [
+                373.38,
+                102.87
+              ],
+              [
+                378.46,
+                195.58
+              ]
+            ]
+          },
+          {
+            "file": "Aux03.kicad_sch",
+            "code": "split_signal_path",
+            "severity": "review",
+            "net": "F03_HP_EN",
+            "scope": "label",
+            "wireGroups": [
+              [
+                "R414.1",
+                "U331.3",
+                "U332.8"
+              ],
+              [
+                "U333.12",
+                "U333.14"
+              ]
+            ],
+            "locations": [
+              [
+                431.8,
+                128.27
+              ],
+              [
+                378.46,
+                210.82
+              ]
+            ]
+          },
+          {
+            "file": "Aux04.kicad_sch",
+            "code": "split_signal_path",
+            "severity": "review",
+            "net": "F04_T",
+            "scope": "label",
+            "wireGroups": [
+              [
+                "U341.2"
+              ],
+              [
+                "U343.10",
+                "U343.16"
+              ]
+            ],
+            "locations": [
+              [
+                373.38,
+                102.87
+              ],
+              [
+                378.46,
+                195.58
+              ]
+            ]
+          },
+          {
+            "file": "Aux04.kicad_sch",
+            "code": "split_signal_path",
+            "severity": "review",
+            "net": "F04_HP_EN",
+            "scope": "label",
+            "wireGroups": [
+              [
+                "R429.1",
+                "U341.3",
+                "U342.8"
+              ],
+              [
+                "U343.12",
+                "U343.14"
+              ]
+            ],
+            "locations": [
+              [
+                431.8,
+                128.27
+              ],
+              [
+                378.46,
+                210.82
+              ]
+            ]
+          },
+          {
+            "file": "Aux05.kicad_sch",
+            "code": "split_signal_path",
+            "severity": "review",
+            "net": "F05_T",
+            "scope": "label",
+            "wireGroups": [
+              [
+                "U351.2"
+              ],
+              [
+                "U353.10",
+                "U353.16"
+              ]
+            ],
+            "locations": [
+              [
+                373.38,
+                102.87
+              ],
+              [
+                378.46,
+                195.58
+              ]
+            ]
+          },
+          {
+            "file": "Aux05.kicad_sch",
+            "code": "split_signal_path",
+            "severity": "review",
+            "net": "F05_HP_EN",
+            "scope": "label",
+            "wireGroups": [
+              [
+                "R444.1",
+                "U351.3",
+                "U352.8"
+              ],
+              [
+                "U353.12",
+                "U353.14"
+              ]
+            ],
+            "locations": [
+              [
+                431.8,
+                128.27
+              ],
+              [
+                378.46,
+                210.82
+              ]
+            ]
+          },
+          {
+            "file": "Aux06.kicad_sch",
+            "code": "split_signal_path",
+            "severity": "review",
+            "net": "F06_T",
+            "scope": "label",
+            "wireGroups": [
+              [
+                "U361.2"
+              ],
+              [
+                "U363.10",
+                "U363.16"
+              ]
+            ],
+            "locations": [
+              [
+                373.38,
+                102.87
+              ],
+              [
+                378.46,
+                195.58
+              ]
+            ]
+          },
+          {
+            "file": "Aux06.kicad_sch",
+            "code": "split_signal_path",
+            "severity": "review",
+            "net": "F06_HP_EN",
+            "scope": "label",
+            "wireGroups": [
+              [
+                "R459.1",
+                "U361.3",
+                "U362.8"
+              ],
+              [
+                "U363.12",
+                "U363.14"
+              ]
+            ],
+            "locations": [
+              [
+                431.8,
+                128.27
+              ],
+              [
+                378.46,
+                210.82
+              ]
+            ]
+          },
+          {
+            "file": "Aux07.kicad_sch",
+            "code": "split_signal_path",
+            "severity": "review",
+            "net": "F07_T",
+            "scope": "label",
+            "wireGroups": [
+              [
+                "U371.2"
+              ],
+              [
+                "U373.10",
+                "U373.16"
+              ]
+            ],
+            "locations": [
+              [
+                373.38,
+                102.87
+              ],
+              [
+                378.46,
+                195.58
+              ]
+            ]
+          },
+          {
+            "file": "Aux07.kicad_sch",
+            "code": "split_signal_path",
+            "severity": "review",
+            "net": "F07_HP_EN",
+            "scope": "label",
+            "wireGroups": [
+              [
+                "R474.1",
+                "U371.3",
+                "U372.8"
+              ],
+              [
+                "U373.12",
+                "U373.14"
+              ]
+            ],
+            "locations": [
+              [
+                431.8,
+                128.27
+              ],
+              [
+                378.46,
+                210.82
+              ]
+            ]
+          },
+          {
+            "file": "Aux08.kicad_sch",
+            "code": "split_signal_path",
+            "severity": "review",
+            "net": "F08_T",
+            "scope": "label",
+            "wireGroups": [
+              [
+                "U381.2"
+              ],
+              [
+                "U383.10",
+                "U383.16"
+              ]
+            ],
+            "locations": [
+              [
+                373.38,
+                102.87
+              ],
+              [
+                378.46,
+                195.58
+              ]
+            ]
+          },
+          {
+            "file": "Aux08.kicad_sch",
+            "code": "split_signal_path",
+            "severity": "review",
+            "net": "F08_HP_EN",
+            "scope": "label",
+            "wireGroups": [
+              [
+                "R489.1",
+                "U381.3",
+                "U382.8"
+              ],
+              [
+                "U383.12",
+                "U383.14"
+              ]
+            ],
+            "locations": [
+              [
+                431.8,
+                128.27
+              ],
+              [
+                378.46,
+                210.82
+              ]
+            ]
+          },
+          {
+            "file": "Aux09.kicad_sch",
+            "code": "split_signal_path",
+            "severity": "review",
+            "net": "F09_T",
+            "scope": "label",
+            "wireGroups": [
+              [
+                "U391.2"
+              ],
+              [
+                "U393.10",
+                "U393.16"
+              ]
+            ],
+            "locations": [
+              [
+                373.38,
+                102.87
+              ],
+              [
+                378.46,
+                195.58
+              ]
+            ]
+          },
+          {
+            "file": "Aux09.kicad_sch",
+            "code": "split_signal_path",
+            "severity": "review",
+            "net": "F09_HP_EN",
+            "scope": "label",
+            "wireGroups": [
+              [
+                "R504.1",
+                "U391.3",
+                "U392.8"
+              ],
+              [
+                "U393.12",
+                "U393.14"
+              ]
+            ],
+            "locations": [
+              [
+                431.8,
+                128.27
+              ],
+              [
+                378.46,
+                210.82
+              ]
+            ]
+          },
+          {
+            "file": "Aux10.kicad_sch",
+            "code": "split_signal_path",
+            "severity": "review",
+            "net": "F10_T",
+            "scope": "label",
+            "wireGroups": [
+              [
+                "U401.2"
+              ],
+              [
+                "U403.10",
+                "U403.16"
+              ]
+            ],
+            "locations": [
+              [
+                373.38,
+                102.87
+              ],
+              [
+                378.46,
+                195.58
+              ]
+            ]
+          },
+          {
+            "file": "Aux10.kicad_sch",
+            "code": "split_signal_path",
+            "severity": "review",
+            "net": "F10_HP_EN",
+            "scope": "label",
+            "wireGroups": [
+              [
+                "R519.1",
+                "U401.3",
+                "U402.8"
+              ],
+              [
+                "U403.12",
+                "U403.14"
+              ]
+            ],
+            "locations": [
+              [
+                431.8,
+                128.27
+              ],
+              [
+                378.46,
+                210.82
+              ]
+            ]
+          },
+          {
+            "file": "Aux11.kicad_sch",
+            "code": "split_signal_path",
+            "severity": "review",
+            "net": "F11_T",
+            "scope": "label",
+            "wireGroups": [
+              [
+                "U411.2"
+              ],
+              [
+                "U413.10",
+                "U413.16"
+              ]
+            ],
+            "locations": [
+              [
+                373.38,
+                102.87
+              ],
+              [
+                378.46,
+                195.58
+              ]
+            ]
+          },
+          {
+            "file": "Aux11.kicad_sch",
+            "code": "split_signal_path",
+            "severity": "review",
+            "net": "F11_HP_EN",
+            "scope": "label",
+            "wireGroups": [
+              [
+                "R534.1",
+                "U411.3",
+                "U412.8"
+              ],
+              [
+                "U413.12",
+                "U413.14"
+              ]
+            ],
+            "locations": [
+              [
+                431.8,
+                128.27
+              ],
+              [
+                378.46,
+                210.82
+              ]
+            ]
+          },
+          {
+            "file": "Aux12.kicad_sch",
+            "code": "split_signal_path",
+            "severity": "review",
+            "net": "F12_T",
+            "scope": "label",
+            "wireGroups": [
+              [
+                "U421.2"
+              ],
+              [
+                "U423.10",
+                "U423.16"
+              ]
+            ],
+            "locations": [
+              [
+                373.38,
+                102.87
+              ],
+              [
+                378.46,
+                195.58
+              ]
+            ]
+          },
+          {
+            "file": "Aux12.kicad_sch",
+            "code": "split_signal_path",
+            "severity": "review",
+            "net": "F12_HP_EN",
+            "scope": "label",
+            "wireGroups": [
+              [
+                "R549.1",
+                "U421.3",
+                "U422.8"
+              ],
+              [
+                "U423.12",
+                "U423.14"
+              ]
+            ],
+            "locations": [
+              [
+                431.8,
+                128.27
+              ],
+              [
+                378.46,
+                210.82
+              ]
+            ]
+          },
+          {
+            "file": "Headphones_2.kicad_sch",
+            "code": "split_signal_path",
+            "severity": "review",
+            "net": "LINE_EN",
+            "scope": "label",
+            "wireGroups": [
+              [
+                "U242.14",
+                "U242.15",
+                "U242.6",
+                "U242.7"
+              ],
+              [
+                "R589.1",
+                "U246.7"
+              ]
+            ],
+            "locations": [
+              [
+                50.8,
+                137.16
+              ],
+              [
+                173.99,
+                233.68
+              ]
+            ]
+          },
+          {
+            "file": "Headphones_2.kicad_sch",
+            "code": "split_signal_path",
+            "severity": "review",
+            "net": "PHONES_EN",
+            "scope": "label",
+            "wireGroups": [
+              [
+                "U243.8"
+              ],
+              [
+                "R590.1",
+                "U246.3"
+              ]
+            ],
+            "locations": [
+              [
+                229.87,
+                154.94
+              ],
+              [
+                173.99,
+                255.27
+              ]
+            ]
+          }
+        ],
+        "tree": [
+          {
+            "file": "BETTY-MAIN.kicad_sch",
+            "depth": 0,
+            "pins": 324,
+            "visiblePins": 324,
+            "noConnects": 0,
+            "illustratedPins": 0,
+            "linkedCards": 7,
+            "children": 7,
+            "busSegments": 3,
+            "wireSegments": 324
+          },
+          {
+            "file": "Map_Audio_L.kicad_sch",
+            "depth": 1,
+            "pins": 338,
+            "visiblePins": 338,
+            "noConnects": 0,
+            "illustratedPins": 0,
+            "linkedCards": 14,
+            "children": 14,
+            "busSegments": 3,
+            "wireSegments": 375
+          },
+          {
+            "file": "Map_Clock_Inhibit.kicad_sch",
+            "depth": 1,
+            "pins": 46,
+            "visiblePins": 46,
+            "noConnects": 0,
+            "illustratedPins": 0,
+            "linkedCards": 3,
+            "children": 3,
+            "busSegments": 1,
+            "wireSegments": 79
+          },
+          {
+            "file": "Map_Fabric_IO.kicad_sch",
+            "depth": 1,
+            "pins": 59,
+            "visiblePins": 59,
+            "noConnects": 0,
+            "illustratedPins": 0,
+            "linkedCards": 4,
+            "children": 4,
+            "busSegments": 3,
+            "wireSegments": 118
+          },
+          {
+            "file": "Map_Supervisor.kicad_sch",
+            "depth": 1,
+            "pins": 15,
+            "visiblePins": 15,
+            "noConnects": 0,
+            "illustratedPins": 0,
+            "linkedCards": 4,
+            "children": 4,
+            "busSegments": 1,
+            "wireSegments": 30
+          },
+          {
+            "file": "Map_Audio_R.kicad_sch",
+            "depth": 1,
+            "pins": 362,
+            "visiblePins": 362,
+            "noConnects": 0,
+            "illustratedPins": 0,
+            "linkedCards": 16,
+            "children": 16,
+            "busSegments": 3,
+            "wireSegments": 403
+          },
+          {
+            "file": "Map_DC_Rails.kicad_sch",
+            "depth": 1,
+            "pins": 27,
+            "visiblePins": 27,
+            "noConnects": 0,
+            "illustratedPins": 0,
+            "linkedCards": 4,
+            "children": 4,
+            "busSegments": 1,
+            "wireSegments": 53
+          },
+          {
+            "file": "Map_Core_Mates.kicad_sch",
+            "depth": 1,
+            "pins": 113,
+            "visiblePins": 113,
+            "noConnects": 0,
+            "illustratedPins": 0,
+            "linkedCards": 2,
+            "children": 2,
+            "busSegments": 1,
+            "wireSegments": 226
+          }
+        ]
       },
       "status": "review",
       "drawing": "review",
@@ -289,7 +1771,7 @@
       },
       "sourcePinsChecked": null,
       "missingPartFacts": 0,
-      "electricalSHA256": "2a1a6790a6fd9fb494bbfc9a241924e8e6812a184c6c260808612159aba392cc",
+      "electricalSHA256": "47560a1b2295a5e153506371f80df260a374a3dfede9acc0607c308e7fbac152",
       "publication": {
         "status": "warning",
         "engineeringStatus": "warning",
@@ -299,12 +1781,12 @@
         "manifest": "review-manifest.json",
         "report": "publication-report.json",
         "sourcePDF": "../handoff/BETTY-MAIN.pdf",
-        "pages": 391,
-        "views": 337,
-        "components": 1618,
-        "warnings": 124,
-        "links": 3870,
-        "seconds": 147.894
+        "pages": 346,
+        "views": 297,
+        "components": 1461,
+        "warnings": 154,
+        "links": 3432,
+        "seconds": 133.544
       },
       "unconfirmedCapacitors": 0
     },
@@ -313,10 +1795,21 @@
       "components": 3,
       "pages": 1,
       "structure": {
+        "root": "BETTY-RPS.kicad_sch",
+        "files": 1,
+        "papers": {
+          "A4": 1
+        },
         "status": "pass",
-        "overviews": 0,
         "overview": null,
-        "issues": {}
+        "overviews": 0,
+        "globalLabels": 0,
+        "hierarchicalLabels": 0,
+        "powerFlags": 0,
+        "issues": {},
+        "actions": [],
+        "findings": [],
+        "tree": []
       },
       "status": "review",
       "drawing": "verified",
@@ -349,17 +1842,200 @@
         "components": 3,
         "warnings": 0,
         "links": 32,
-        "seconds": 0.563
+        "seconds": 0.803
+      },
+      "unconfirmedCapacitors": 0
+    },
+    "CORE": {
+      "project": "BETTY-CORE.kicad_pro",
+      "components": 161,
+      "pages": 12,
+      "structure": {
+        "root": "BETTY-CORE.kicad_sch",
+        "files": 12,
+        "papers": {
+          "A1": 2,
+          "A2": 3,
+          "A3": 4,
+          "A4": 3
+        },
+        "status": "review",
+        "overview": {
+          "file": "BETTY-CORE.kicad_sch",
+          "depth": 0,
+          "pins": 939,
+          "visiblePins": 939,
+          "noConnects": 0,
+          "illustratedPins": 0,
+          "linkedCards": 11,
+          "children": 11,
+          "busSegments": 9,
+          "wireSegments": 581
+        },
+        "overviews": 1,
+        "globalLabels": 0,
+        "hierarchicalLabels": 945,
+        "powerFlags": 1,
+        "issues": {
+          "split_signal_path": 2
+        },
+        "actions": [
+          {
+            "example": {
+              "file": "Timing.kicad_sch",
+              "code": "split_signal_path",
+              "severity": "review",
+              "net": "DIV_CLK",
+              "scope": "label",
+              "wireGroups": [
+                [
+                  "U40.42"
+                ],
+                [
+                  "U41.2",
+                  "U42.2"
+                ]
+              ],
+              "locations": [
+                [
+                  250.19,
+                  228.6
+                ],
+                [
+                  104.14,
+                  127.0
+                ]
+              ]
+            },
+            "action": "Inspect native drawing geometry."
+          }
+        ],
+        "findings": [
+          {
+            "file": "Timing.kicad_sch",
+            "code": "split_signal_path",
+            "severity": "review",
+            "net": "DIV_CLK",
+            "scope": "label",
+            "wireGroups": [
+              [
+                "U40.42"
+              ],
+              [
+                "U41.2",
+                "U42.2"
+              ]
+            ],
+            "locations": [
+              [
+                250.19,
+                228.6
+              ],
+              [
+                104.14,
+                127.0
+              ]
+            ]
+          },
+          {
+            "file": "Timing.kicad_sch",
+            "code": "split_signal_path",
+            "severity": "review",
+            "net": "LOCK_3V3",
+            "scope": "label",
+            "wireGroups": [
+              [
+                "U40.1"
+              ],
+              [
+                "U41.1",
+                "U42.1"
+              ],
+              [
+                "U43.5"
+              ]
+            ],
+            "locations": [
+              [
+                250.19,
+                224.79
+              ],
+              [
+                104.14,
+                123.19
+              ],
+              [
+                218.44,
+                101.6
+              ]
+            ]
+          }
+        ],
+        "tree": [
+          {
+            "file": "BETTY-CORE.kicad_sch",
+            "depth": 0,
+            "pins": 939,
+            "visiblePins": 939,
+            "noConnects": 0,
+            "illustratedPins": 0,
+            "linkedCards": 11,
+            "children": 11,
+            "busSegments": 9,
+            "wireSegments": 581
+          }
+        ]
+      },
+      "status": "review",
+      "drawing": "review",
+      "erc": {
+        "errors": 0,
+        "warnings": 0,
+        "exclusions": 0,
+        "ignoredChecks": [
+          "single_global_label",
+          "four_way_junction",
+          "simulation_model_issue",
+          "footprint_filter"
+        ],
+        "report": "erc.json"
+      },
+      "sourcePinsChecked": 1898,
+      "missingPartFacts": 0,
+      "electricalSHA256": "be22e210e6b7d5d43af4c9777b1650ed9be8eb689c238f5599e7726ccfc97b9b",
+      "publication": {
+        "status": "warning",
+        "engineeringStatus": "warning",
+        "structure": "review",
+        "output": "review",
+        "pdf": "detail-views.pdf",
+        "manifest": "review-manifest.json",
+        "report": "publication-report.json",
+        "sourcePDF": "../handoff/BETTY-CORE.pdf",
+        "pages": 71,
+        "views": 63,
+        "components": 161,
+        "warnings": 27,
+        "links": 602,
+        "seconds": 49.477
       },
       "unconfirmedCapacitors": 0
     }
   },
   "diagram": "system.svg",
-  "unmappedBoards": [],
+  "unmappedBoards": [
+    "CORE"
+  ],
   "connectionsChecked": 130,
   "cables": 8,
-  "output": "D:\\Freelancer\\PersonalProject\\Digital-Audio-Mixer\\hardware\\studio",
+  "output": ".",
   "review": "index.html",
   "harness": "harness.csv",
-  "next": "Inspect the native overview for each board and verify cable identities and ratings."
+  "next": "Inspect the native overview for each board and verify cable identities and ratings.",
+  "mezzanine": {
+    "board": "CORE",
+    "carrier": "MAIN",
+    "table": "../controller/contacts.csv",
+    "sites": 600
+  }
 }
