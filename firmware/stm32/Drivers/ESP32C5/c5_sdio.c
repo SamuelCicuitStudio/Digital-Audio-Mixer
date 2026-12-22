@@ -11,6 +11,11 @@ bool c5_cmd52(void *bus, bool write, uint8_t index, uint8_t *data)
     const HAL_SDIO_DirectCmd_TypeDef cmd = {
         .Reg_Addr = 0x06cu + index, .IOFunctionNbr = 1
     };
-    return (write ? HAL_SDIO_WriteDirect(card, &cmd, *data)
-                  : HAL_SDIO_ReadDirect(card, &cmd, data)) == HAL_OK;
+    uint8_t received = 0;
+    HAL_StatusTypeDef status = write ? HAL_SDIO_WriteDirect(card, &cmd, *data)
+                                     : HAL_SDIO_ReadDirect(card, &cmd, &received);
+    // STM32H7RS HAL can retain a combined CMD52 error when returning HAL_OK.
+    if (status != HAL_OK || card->ErrorCode != HAL_SDIO_ERROR_NONE) return false;
+    if (!write) *data = received;
+    return true;
 }
