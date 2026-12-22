@@ -30,3 +30,6 @@ endforeach()
 foreach(name control update)
     fixture(${name} ${p}/${name}.c)
 endforeach()
+fixture(adapters ${d}/FPGA/fpga_hal.c ${d}/PGA2500/pga2500_hal.c
+        ${d}/Cirrus/cirrus_hal.c ${d}/TPS25751/tps25751.c ${d}/TCA9535/tca9535.c)
+target_include_directories(adapters PRIVATE fakes)

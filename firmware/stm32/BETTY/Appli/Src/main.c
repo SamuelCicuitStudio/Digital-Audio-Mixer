@@ -133,11 +133,9 @@ static void sample_bay(uint32_t now)
       ((htim4.Init.Period + 1u) * (100u - fan.duty_pct)) / 100u);
   fan_telemetry = fan;
   static struct dc_monitor dc;
-  uint8_t direction=0, polarity=0, input=0;
-  // TCA9535 port 1 configuration, polarity and input registers. P14 is AC_SENSE.
-  bool read_ok = u82_read(0x07,&direction) && u82_read(0x05,&polarity) &&
-                 u82_read(0x01,&input);
-  betty_dc_sample(&dc, now, read_ok, direction, polarity, input);
+  struct u82_port1 port = {0};
+  bool read_ok = u82_read_port1(&port);
+  betty_dc_sample(&dc, now, read_ok, port.direction, port.polarity, port.input);
   dc_telemetry = dc;
   // Deliberately no live PD snapshot or board qualification. Debugger only.
   static struct supervisor power;

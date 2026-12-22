@@ -4,4 +4,5 @@
 #include <stdbool.h>
 #define BETTY_U82_ADDR 0x24u
 
-bool u82_read(uint8_t reg, uint8_t *value);
+struct u82_port1 { uint8_t direction, polarity, input; };
+bool u82_read_port1(struct u82_port1 *out);

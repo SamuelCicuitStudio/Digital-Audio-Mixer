@@ -12,7 +12,7 @@
 | [Policy](Policy) | Power admission, cooling, access control, STATUS selection and update rules. The [STATUS format](Policy/front_status.h) is also read by the ESP32. |
 | [Services](Services) | [WAV buffering](Services/wav.c), [wired recovery](Services/wired.c) and USB format planning. |
 | [USB profiles](Services/usb_audio.c) | Capture and playback maps, disabled slots, 24-bit packet budgets and explicit feedback requirements. Run the [Windows comparison](../../software/BETTY-Audio/README.md) after a change. |
-| [Tests](tests) | Offline C tests of drivers, services and policies. They run on a development computer. |
+| [Tests](tests) | Offline C tests of drivers, services and policies. The [adapter tests](tests/adapters.c) simulate SPI and I2C failures on a development computer. Physical timing and wiring still need bench checks. |
 | [Pin review](pins/pin-evidence.csv) | Compare U2 and radio U3 with the IOC, board and source using [check_pins.py](../../scripts/firmware/stm32/pins/check_pins.py). |
 
 **Supply configuration** · [MAIN sheet 35](../../hardware/studio/MAIN/handoff/BETTY-MAIN.pdf#page=35) uses U2’s internal LDO. Keep `RCC.SupplySource=PWR_LDO_SUPPLY` in the IOC and verify the [generated Boot initialization](BETTY/Boot/Src/stm32h7rsxx_hal_msp.c) after every CubeMX export. [Check the supply connections](../../hardware/docs/MAIN-POWER-REVIEW.md#stm32-supervisor-supply) alongside the pin list. The external SMPS inductor is absent.
@@ -24,7 +24,7 @@ cmake -P firmware/stm32/verify-arm.cmake
 python -B scripts/firmware/stm32/pins/check_pins.py
 ```
 
-Use Arm GNU, CMake and Ninja. Boot and Appli are separate build targets and overlap in internal flash. Never flash them as a pair. Appli now links HAL_HCD_Init and excludes the STM32 device stack. PM5/PM6 serve HOST only. The current pin evidence covers 60 assigned signals including SWD. Retain STM32H7S3L8 while evaluating storage, DMA, audio and recovery. The host-mode Debug application uses 56,772 of 65,536 internal flash bytes, leaving 8,764 bytes. The linker reports 5,040 bytes of RAM and 1,536 bytes of DTCM allocated. These figures exclude runtime stack peaks, future class buffers and unreferenced functions removed by the linker, including the PGA2500 and converter transactions. Repeat size and RAM high-water checks with the actual USB classes before considering a smaller device.
+Use Arm GNU, CMake and Ninja. Boot and Appli are separate build targets and overlap in internal flash. Never flash them as a pair. Appli now links HAL_HCD_Init and excludes the STM32 device stack. PM5/PM6 serve HOST only. The current pin evidence covers 60 assigned signals including SWD. Retain STM32H7S3L8 while evaluating storage, DMA, audio and recovery. The host-mode Debug application uses 56,968 of 65,536 internal flash bytes, leaving 8,568 bytes. The linker reports 5,040 bytes of RAM and 1,536 bytes of DTCM allocated. These figures exclude runtime stack peaks, future class buffers and unreferenced functions removed by the linker, including the PGA2500 and converter transactions. Repeat size and RAM high-water checks with the actual USB classes before considering a smaller device.
 
 ## STM32 device map
 
