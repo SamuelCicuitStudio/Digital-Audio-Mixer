@@ -1,0 +1,1191 @@
+{
+  "generator": "TraceForge netlist diagrams",
+  "version": 1,
+  "boards": {
+    "BETTY-USB": "fdf7a2a7dfc89539027b17e903f97390020c39856f79431051b62de789c9ede2"
+  },
+  "nets": [
+    {
+      "board": "BETTY-USB",
+      "name": "/CC1",
+      "endpoints": [
+        {
+          "ref": "J2",
+          "value": "FH41-30S-0.5SH(05)",
+          "pin": "26",
+          "function": "Pin_26_26",
+          "held": false,
+          "kind": "unknown"
+        },
+        {
+          "ref": "J5",
+          "value": "105450-0101",
+          "pin": "A5",
+          "function": "CC1_A5",
+          "held": true,
+          "kind": "io"
+        }
+      ],
+      "topic": "signal"
+    },
+    {
+      "board": "BETTY-USB",
+      "name": "/CC2",
+      "endpoints": [
+        {
+          "ref": "J2",
+          "value": "FH41-30S-0.5SH(05)",
+          "pin": "25",
+          "function": "Pin_25_25",
+          "held": false,
+          "kind": "unknown"
+        },
+        {
+          "ref": "J5",
+          "value": "105450-0101",
+          "pin": "B5",
+          "function": "CC2_B5",
+          "held": true,
+          "kind": "io"
+        }
+      ],
+      "topic": "signal"
+    },
+    {
+      "board": "BETTY-USB",
+      "name": "/HOST_CC1",
+      "endpoints": [
+        {
+          "ref": "J1",
+          "value": "12401610E4#2A",
+          "pin": "A5",
+          "function": "CC1_A5",
+          "held": false,
+          "kind": "io"
+        },
+        {
+          "ref": "J2",
+          "value": "FH41-30S-0.5SH(05)",
+          "pin": "6",
+          "function": "Pin_6_6",
+          "held": false,
+          "kind": "unknown"
+        }
+      ],
+      "topic": "signal"
+    },
+    {
+      "board": "BETTY-USB",
+      "name": "/HOST_CC2",
+      "endpoints": [
+        {
+          "ref": "J1",
+          "value": "12401610E4#2A",
+          "pin": "B5",
+          "function": "CC2_B5",
+          "held": false,
+          "kind": "io"
+        },
+        {
+          "ref": "J2",
+          "value": "FH41-30S-0.5SH(05)",
+          "pin": "5",
+          "function": "Pin_5_5",
+          "held": false,
+          "kind": "unknown"
+        }
+      ],
+      "topic": "signal"
+    },
+    {
+      "board": "BETTY-USB",
+      "name": "/HOST_DM",
+      "endpoints": [
+        {
+          "ref": "D2",
+          "value": "TPD2E2U06DCKR",
+          "pin": "1",
+          "function": "IO1_1",
+          "held": true,
+          "kind": "unknown"
+        },
+        {
+          "ref": "J1",
+          "value": "12401610E4#2A",
+          "pin": "A7",
+          "function": "D-_A7",
+          "held": false,
+          "kind": "io"
+        },
+        {
+          "ref": "J1",
+          "value": "12401610E4#2A",
+          "pin": "B7",
+          "function": "D-_B7",
+          "held": false,
+          "kind": "io"
+        },
+        {
+          "ref": "J2",
+          "value": "FH41-30S-0.5SH(05)",
+          "pin": "29",
+          "function": "Pin_29_29",
+          "held": false,
+          "kind": "unknown"
+        }
+      ],
+      "topic": "signal"
+    },
+    {
+      "board": "BETTY-USB",
+      "name": "/HOST_DP",
+      "endpoints": [
+        {
+          "ref": "D2",
+          "value": "TPD2E2U06DCKR",
+          "pin": "2",
+          "function": "IO2_2",
+          "held": true,
+          "kind": "unknown"
+        },
+        {
+          "ref": "J1",
+          "value": "12401610E4#2A",
+          "pin": "A6",
+          "function": "D+_A6",
+          "held": false,
+          "kind": "io"
+        },
+        {
+          "ref": "J1",
+          "value": "12401610E4#2A",
+          "pin": "B6",
+          "function": "D+_B6",
+          "held": false,
+          "kind": "io"
+        },
+        {
+          "ref": "J2",
+          "value": "FH41-30S-0.5SH(05)",
+          "pin": "28",
+          "function": "Pin_28_28",
+          "held": false,
+          "kind": "unknown"
+        }
+      ],
+      "topic": "signal"
+    },
+    {
+      "board": "BETTY-USB",
+      "name": "/PC_DM",
+      "endpoints": [
+        {
+          "ref": "D3",
+          "value": "TPD2E2U06DCKR",
+          "pin": "1",
+          "function": "IO1_1",
+          "held": true,
+          "kind": "unknown"
+        },
+        {
+          "ref": "J2",
+          "value": "FH41-30S-0.5SH(05)",
+          "pin": "9",
+          "function": "Pin_9_9",
+          "held": false,
+          "kind": "unknown"
+        },
+        {
+          "ref": "J5",
+          "value": "105450-0101",
+          "pin": "A7",
+          "function": "D-_A7",
+          "held": true,
+          "kind": "io"
+        },
+        {
+          "ref": "J5",
+          "value": "105450-0101",
+          "pin": "B7",
+          "function": "D-_B7",
+          "held": true,
+          "kind": "io"
+        }
+      ],
+      "topic": "signal"
+    },
+    {
+      "board": "BETTY-USB",
+      "name": "/PC_DP",
+      "endpoints": [
+        {
+          "ref": "D3",
+          "value": "TPD2E2U06DCKR",
+          "pin": "2",
+          "function": "IO2_2",
+          "held": true,
+          "kind": "unknown"
+        },
+        {
+          "ref": "J2",
+          "value": "FH41-30S-0.5SH(05)",
+          "pin": "8",
+          "function": "Pin_8_8",
+          "held": false,
+          "kind": "unknown"
+        },
+        {
+          "ref": "J5",
+          "value": "105450-0101",
+          "pin": "A6",
+          "function": "D+_A6",
+          "held": true,
+          "kind": "io"
+        },
+        {
+          "ref": "J5",
+          "value": "105450-0101",
+          "pin": "B6",
+          "function": "D+_B6",
+          "held": true,
+          "kind": "io"
+        }
+      ],
+      "topic": "signal"
+    },
+    {
+      "board": "BETTY-USB",
+      "name": "/SS_RX1_N",
+      "endpoints": [
+        {
+          "ref": "J2",
+          "value": "FH41-30S-0.5SH(05)",
+          "pin": "17",
+          "function": "Pin_17_17",
+          "held": false,
+          "kind": "unknown"
+        },
+        {
+          "ref": "J5",
+          "value": "105450-0101",
+          "pin": "B10",
+          "function": "RX1-_B10",
+          "held": true,
+          "kind": "io"
+        }
+      ],
+      "topic": "serial"
+    },
+    {
+      "board": "BETTY-USB",
+      "name": "/SS_RX1_P",
+      "endpoints": [
+        {
+          "ref": "J2",
+          "value": "FH41-30S-0.5SH(05)",
+          "pin": "18",
+          "function": "Pin_18_18",
+          "held": false,
+          "kind": "unknown"
+        },
+        {
+          "ref": "J5",
+          "value": "105450-0101",
+          "pin": "B11",
+          "function": "RX1+_B11",
+          "held": true,
+          "kind": "io"
+        }
+      ],
+      "topic": "serial"
+    },
+    {
+      "board": "BETTY-USB",
+      "name": "/SS_RX2_N",
+      "endpoints": [
+        {
+          "ref": "J2",
+          "value": "FH41-30S-0.5SH(05)",
+          "pin": "11",
+          "function": "Pin_11_11",
+          "held": false,
+          "kind": "unknown"
+        },
+        {
+          "ref": "J5",
+          "value": "105450-0101",
+          "pin": "A10",
+          "function": "RX2-_A10",
+          "held": true,
+          "kind": "io"
+        }
+      ],
+      "topic": "serial"
+    },
+    {
+      "board": "BETTY-USB",
+      "name": "/SS_RX2_P",
+      "endpoints": [
+        {
+          "ref": "J2",
+          "value": "FH41-30S-0.5SH(05)",
+          "pin": "12",
+          "function": "Pin_12_12",
+          "held": false,
+          "kind": "unknown"
+        },
+        {
+          "ref": "J5",
+          "value": "105450-0101",
+          "pin": "A11",
+          "function": "RX2+_A11",
+          "held": true,
+          "kind": "io"
+        }
+      ],
+      "topic": "serial"
+    },
+    {
+      "board": "BETTY-USB",
+      "name": "/SS_TX1_N",
+      "endpoints": [
+        {
+          "ref": "J2",
+          "value": "FH41-30S-0.5SH(05)",
+          "pin": "20",
+          "function": "Pin_20_20",
+          "held": false,
+          "kind": "unknown"
+        },
+        {
+          "ref": "J5",
+          "value": "105450-0101",
+          "pin": "A3",
+          "function": "TX1-_A3",
+          "held": true,
+          "kind": "io"
+        }
+      ],
+      "topic": "serial"
+    },
+    {
+      "board": "BETTY-USB",
+      "name": "/SS_TX1_P",
+      "endpoints": [
+        {
+          "ref": "J2",
+          "value": "FH41-30S-0.5SH(05)",
+          "pin": "21",
+          "function": "Pin_21_21",
+          "held": false,
+          "kind": "unknown"
+        },
+        {
+          "ref": "J5",
+          "value": "105450-0101",
+          "pin": "A2",
+          "function": "TX1+_A2",
+          "held": true,
+          "kind": "io"
+        }
+      ],
+      "topic": "serial"
+    },
+    {
+      "board": "BETTY-USB",
+      "name": "/SS_TX2_N",
+      "endpoints": [
+        {
+          "ref": "J2",
+          "value": "FH41-30S-0.5SH(05)",
+          "pin": "14",
+          "function": "Pin_14_14",
+          "held": false,
+          "kind": "unknown"
+        },
+        {
+          "ref": "J5",
+          "value": "105450-0101",
+          "pin": "B3",
+          "function": "TX2-_B3",
+          "held": true,
+          "kind": "io"
+        }
+      ],
+      "topic": "serial"
+    },
+    {
+      "board": "BETTY-USB",
+      "name": "/SS_TX2_P",
+      "endpoints": [
+        {
+          "ref": "J2",
+          "value": "FH41-30S-0.5SH(05)",
+          "pin": "15",
+          "function": "Pin_15_15",
+          "held": false,
+          "kind": "unknown"
+        },
+        {
+          "ref": "J5",
+          "value": "105450-0101",
+          "pin": "B2",
+          "function": "TX2+_B2",
+          "held": true,
+          "kind": "io"
+        }
+      ],
+      "topic": "serial"
+    },
+    {
+      "board": "BETTY-USB",
+      "name": "CHASSIS",
+      "endpoints": [
+        {
+          "ref": "J1",
+          "value": "12401610E4#2A",
+          "pin": "SH",
+          "function": "SHIELD_SH",
+          "held": false,
+          "kind": "unknown"
+        },
+        {
+          "ref": "J2",
+          "value": "FH41-30S-0.5SH(05)",
+          "pin": "23",
+          "function": "Pin_23_23",
+          "held": false,
+          "kind": "out"
+        },
+        {
+          "ref": "J5",
+          "value": "105450-0101",
+          "pin": "SH",
+          "function": "SHIELD_SH",
+          "held": true,
+          "kind": "unknown"
+        }
+      ],
+      "topic": "power"
+    },
+    {
+      "board": "BETTY-USB",
+      "name": "GND",
+      "endpoints": [
+        {
+          "ref": "C11",
+          "value": "10n",
+          "pin": "2",
+          "function": "",
+          "held": true,
+          "kind": "unknown"
+        },
+        {
+          "ref": "C12",
+          "value": "10n",
+          "pin": "2",
+          "function": "",
+          "held": true,
+          "kind": "unknown"
+        },
+        {
+          "ref": "C13",
+          "value": "10n",
+          "pin": "2",
+          "function": "",
+          "held": true,
+          "kind": "unknown"
+        },
+        {
+          "ref": "C14",
+          "value": "10n",
+          "pin": "2",
+          "function": "",
+          "held": true,
+          "kind": "unknown"
+        },
+        {
+          "ref": "D1",
+          "value": "TVS2200DRVR",
+          "pin": "1",
+          "function": "GND_1",
+          "held": true,
+          "kind": "unknown"
+        },
+        {
+          "ref": "D1",
+          "value": "TVS2200DRVR",
+          "pin": "2",
+          "function": "GND_2",
+          "held": true,
+          "kind": "unknown"
+        },
+        {
+          "ref": "D1",
+          "value": "TVS2200DRVR",
+          "pin": "3",
+          "function": "GND_3",
+          "held": true,
+          "kind": "unknown"
+        },
+        {
+          "ref": "D1",
+          "value": "TVS2200DRVR",
+          "pin": "7",
+          "function": "EP_7",
+          "held": true,
+          "kind": "unknown"
+        },
+        {
+          "ref": "D2",
+          "value": "TPD2E2U06DCKR",
+          "pin": "3",
+          "function": "GND_3",
+          "held": true,
+          "kind": "unknown"
+        },
+        {
+          "ref": "D3",
+          "value": "TPD2E2U06DCKR",
+          "pin": "3",
+          "function": "GND_3",
+          "held": true,
+          "kind": "unknown"
+        },
+        {
+          "ref": "J1",
+          "value": "12401610E4#2A",
+          "pin": "A1",
+          "function": "GND_A1",
+          "held": false,
+          "kind": "unknown"
+        },
+        {
+          "ref": "J1",
+          "value": "12401610E4#2A",
+          "pin": "A12",
+          "function": "GND_A12",
+          "held": false,
+          "kind": "unknown"
+        },
+        {
+          "ref": "J1",
+          "value": "12401610E4#2A",
+          "pin": "B1",
+          "function": "GND_B1",
+          "held": false,
+          "kind": "unknown"
+        },
+        {
+          "ref": "J1",
+          "value": "12401610E4#2A",
+          "pin": "B12",
+          "function": "GND_B12",
+          "held": false,
+          "kind": "unknown"
+        },
+        {
+          "ref": "J2",
+          "value": "FH41-30S-0.5SH(05)",
+          "pin": "1",
+          "function": "Pin_1_1",
+          "held": false,
+          "kind": "unknown"
+        },
+        {
+          "ref": "J2",
+          "value": "FH41-30S-0.5SH(05)",
+          "pin": "2",
+          "function": "Pin_2_2",
+          "held": false,
+          "kind": "unknown"
+        },
+        {
+          "ref": "J2",
+          "value": "FH41-30S-0.5SH(05)",
+          "pin": "3",
+          "function": "Pin_3_3",
+          "held": false,
+          "kind": "unknown"
+        },
+        {
+          "ref": "J2",
+          "value": "FH41-30S-0.5SH(05)",
+          "pin": "4",
+          "function": "Pin_4_4",
+          "held": false,
+          "kind": "unknown"
+        },
+        {
+          "ref": "J2",
+          "value": "FH41-30S-0.5SH(05)",
+          "pin": "7",
+          "function": "Pin_7_7",
+          "held": false,
+          "kind": "unknown"
+        },
+        {
+          "ref": "J2",
+          "value": "FH41-30S-0.5SH(05)",
+          "pin": "10",
+          "function": "Pin_10_10",
+          "held": false,
+          "kind": "unknown"
+        },
+        {
+          "ref": "J2",
+          "value": "FH41-30S-0.5SH(05)",
+          "pin": "13",
+          "function": "Pin_13_13",
+          "held": false,
+          "kind": "unknown"
+        },
+        {
+          "ref": "J2",
+          "value": "FH41-30S-0.5SH(05)",
+          "pin": "16",
+          "function": "Pin_16_16",
+          "held": false,
+          "kind": "unknown"
+        },
+        {
+          "ref": "J2",
+          "value": "FH41-30S-0.5SH(05)",
+          "pin": "19",
+          "function": "Pin_19_19",
+          "held": false,
+          "kind": "unknown"
+        },
+        {
+          "ref": "J2",
+          "value": "FH41-30S-0.5SH(05)",
+          "pin": "22",
+          "function": "Pin_22_22",
+          "held": false,
+          "kind": "unknown"
+        },
+        {
+          "ref": "J2",
+          "value": "FH41-30S-0.5SH(05)",
+          "pin": "24",
+          "function": "Pin_24_24",
+          "held": false,
+          "kind": "unknown"
+        },
+        {
+          "ref": "J2",
+          "value": "FH41-30S-0.5SH(05)",
+          "pin": "27",
+          "function": "Pin_27_27",
+          "held": false,
+          "kind": "unknown"
+        },
+        {
+          "ref": "J2",
+          "value": "FH41-30S-0.5SH(05)",
+          "pin": "30",
+          "function": "Pin_30_30",
+          "held": false,
+          "kind": "out"
+        },
+        {
+          "ref": "J2",
+          "value": "FH41-30S-0.5SH(05)",
+          "pin": "SH",
+          "function": "Shield_SH",
+          "held": false,
+          "kind": "unknown"
+        },
+        {
+          "ref": "J4",
+          "value": "BTY-W13-20AWG",
+          "pin": "2",
+          "function": "Pin_2_2",
+          "held": false,
+          "kind": "unknown"
+        },
+        {
+          "ref": "J5",
+          "value": "105450-0101",
+          "pin": "A1",
+          "function": "GND_A1",
+          "held": true,
+          "kind": "unknown"
+        },
+        {
+          "ref": "J5",
+          "value": "105450-0101",
+          "pin": "A12",
+          "function": "GND_A12",
+          "held": true,
+          "kind": "unknown"
+        },
+        {
+          "ref": "J5",
+          "value": "105450-0101",
+          "pin": "B1",
+          "function": "GND_B1",
+          "held": true,
+          "kind": "unknown"
+        },
+        {
+          "ref": "J5",
+          "value": "105450-0101",
+          "pin": "B12",
+          "function": "GND_B12",
+          "held": true,
+          "kind": "unknown"
+        },
+        {
+          "ref": "J6",
+          "value": "BTY-W15-20AWG",
+          "pin": "2",
+          "function": "Pin_2_2",
+          "held": true,
+          "kind": "unknown"
+        }
+      ],
+      "topic": "power"
+    },
+    {
+      "board": "BETTY-USB",
+      "name": "HOST_5V",
+      "endpoints": [
+        {
+          "ref": "J1",
+          "value": "12401610E4#2A",
+          "pin": "A4",
+          "function": "VBUS_A4",
+          "held": false,
+          "kind": "unknown"
+        },
+        {
+          "ref": "J1",
+          "value": "12401610E4#2A",
+          "pin": "A9",
+          "function": "VBUS_A9",
+          "held": false,
+          "kind": "unknown"
+        },
+        {
+          "ref": "J1",
+          "value": "12401610E4#2A",
+          "pin": "B4",
+          "function": "VBUS_B4",
+          "held": false,
+          "kind": "unknown"
+        },
+        {
+          "ref": "J1",
+          "value": "12401610E4#2A",
+          "pin": "B9",
+          "function": "VBUS_B9",
+          "held": false,
+          "kind": "unknown"
+        },
+        {
+          "ref": "J6",
+          "value": "BTY-W15-20AWG",
+          "pin": "1",
+          "function": "Pin_1_1",
+          "held": true,
+          "kind": "out"
+        }
+      ],
+      "topic": "power"
+    },
+    {
+      "board": "BETTY-USB",
+      "name": "VBUS",
+      "endpoints": [
+        {
+          "ref": "C11",
+          "value": "10n",
+          "pin": "1",
+          "function": "",
+          "held": true,
+          "kind": "unknown"
+        },
+        {
+          "ref": "C12",
+          "value": "10n",
+          "pin": "1",
+          "function": "",
+          "held": true,
+          "kind": "unknown"
+        },
+        {
+          "ref": "C13",
+          "value": "10n",
+          "pin": "1",
+          "function": "",
+          "held": true,
+          "kind": "unknown"
+        },
+        {
+          "ref": "C14",
+          "value": "10n",
+          "pin": "1",
+          "function": "",
+          "held": true,
+          "kind": "unknown"
+        },
+        {
+          "ref": "D1",
+          "value": "TVS2200DRVR",
+          "pin": "4",
+          "function": "IN_4",
+          "held": true,
+          "kind": "unknown"
+        },
+        {
+          "ref": "D1",
+          "value": "TVS2200DRVR",
+          "pin": "5",
+          "function": "IN_5",
+          "held": true,
+          "kind": "unknown"
+        },
+        {
+          "ref": "D1",
+          "value": "TVS2200DRVR",
+          "pin": "6",
+          "function": "IN_6",
+          "held": true,
+          "kind": "unknown"
+        },
+        {
+          "ref": "J4",
+          "value": "BTY-W13-20AWG",
+          "pin": "1",
+          "function": "Pin_1_1",
+          "held": false,
+          "kind": "unknown"
+        },
+        {
+          "ref": "J5",
+          "value": "105450-0101",
+          "pin": "A4",
+          "function": "VBUS_A4",
+          "held": true,
+          "kind": "out"
+        },
+        {
+          "ref": "J5",
+          "value": "105450-0101",
+          "pin": "A9",
+          "function": "VBUS_A9",
+          "held": true,
+          "kind": "unknown"
+        },
+        {
+          "ref": "J5",
+          "value": "105450-0101",
+          "pin": "B4",
+          "function": "VBUS_B4",
+          "held": true,
+          "kind": "unknown"
+        },
+        {
+          "ref": "J5",
+          "value": "105450-0101",
+          "pin": "B9",
+          "function": "VBUS_B9",
+          "held": true,
+          "kind": "unknown"
+        }
+      ],
+      "topic": "power"
+    }
+  ],
+  "designBrief": {
+    "instructions": [
+      "Review requirements, schematic evidence and device data locally. Add system-specific questions before drafting.",
+      "Decide each subject. Assign actual page titles or explain an omission. Split independent functions into separate views.",
+      "Set separate to the block keys that must each have a distinct device outline. Never infer timing or current capacity from a net name.",
+      "Inspect detailCandidates. Show components that change bias, gating, direction, termination or isolation. Verify pin functions and population.",
+      "Use ordered wave charts for known transitions. Identify unknown limits explicitly. Do not invent sources or measured delays."
+    ],
+    "detailCandidates": [
+      {
+        "device": "BETTY-USB.D1",
+        "value": "TVS2200DRVR",
+        "pins": {
+          "1": [
+            "GND",
+            "GND_1",
+            true
+          ],
+          "2": [
+            "GND",
+            "GND_2",
+            true
+          ],
+          "3": [
+            "GND",
+            "GND_3",
+            true
+          ],
+          "7": [
+            "GND",
+            "EP_7",
+            true
+          ],
+          "4": [
+            "VBUS",
+            "IN_4",
+            true
+          ],
+          "5": [
+            "VBUS",
+            "IN_5",
+            true
+          ],
+          "6": [
+            "VBUS",
+            "IN_6",
+            true
+          ]
+        }
+      },
+      {
+        "device": "BETTY-USB.D2",
+        "value": "TPD2E2U06DCKR",
+        "pins": {
+          "1": [
+            "/HOST_DM",
+            "IO1_1",
+            true
+          ],
+          "2": [
+            "/HOST_DP",
+            "IO2_2",
+            true
+          ],
+          "3": [
+            "GND",
+            "GND_3",
+            true
+          ]
+        }
+      },
+      {
+        "device": "BETTY-USB.D3",
+        "value": "TPD2E2U06DCKR",
+        "pins": {
+          "1": [
+            "/PC_DM",
+            "IO1_1",
+            true
+          ],
+          "2": [
+            "/PC_DP",
+            "IO2_2",
+            true
+          ],
+          "3": [
+            "GND",
+            "GND_3",
+            true
+          ]
+        }
+      }
+    ],
+    "hubs": [
+      {
+        "device": "BETTY-USB.J2",
+        "value": "FH41-30S-0.5SH(05)",
+        "contacts": 31
+      },
+      {
+        "device": "BETTY-USB.J5",
+        "value": "105450-0101",
+        "contacts": 23
+      },
+      {
+        "device": "BETTY-USB.J1",
+        "value": "12401610E4#2A",
+        "contacts": 15
+      },
+      {
+        "device": "BETTY-USB.D1",
+        "value": "TVS2200DRVR",
+        "contacts": 7
+      },
+      {
+        "device": "BETTY-USB.D2",
+        "value": "TPD2E2U06DCKR",
+        "contacts": 3
+      },
+      {
+        "device": "BETTY-USB.D3",
+        "value": "TPD2E2U06DCKR",
+        "contacts": 3
+      },
+      {
+        "device": "BETTY-USB.C11",
+        "value": "10n",
+        "contacts": 2
+      },
+      {
+        "device": "BETTY-USB.C12",
+        "value": "10n",
+        "contacts": 2
+      },
+      {
+        "device": "BETTY-USB.C13",
+        "value": "10n",
+        "contacts": 2
+      },
+      {
+        "device": "BETTY-USB.C14",
+        "value": "10n",
+        "contacts": 2
+      },
+      {
+        "device": "BETTY-USB.J4",
+        "value": "BTY-W13-20AWG",
+        "contacts": 2
+      },
+      {
+        "device": "BETTY-USB.J6",
+        "value": "BTY-W15-20AWG",
+        "contacts": 2
+      }
+    ],
+    "topics": {
+      "signal": {
+        "count": 8,
+        "examples": [
+          "BETTY-USB /CC1",
+          "BETTY-USB /CC2",
+          "BETTY-USB /HOST_CC1",
+          "BETTY-USB /HOST_CC2",
+          "BETTY-USB /HOST_DM",
+          "BETTY-USB /HOST_DP",
+          "BETTY-USB /PC_DM",
+          "BETTY-USB /PC_DP"
+        ]
+      },
+      "serial": {
+        "count": 8,
+        "examples": [
+          "BETTY-USB /SS_RX1_N",
+          "BETTY-USB /SS_RX1_P",
+          "BETTY-USB /SS_RX2_N",
+          "BETTY-USB /SS_RX2_P",
+          "BETTY-USB /SS_TX1_N",
+          "BETTY-USB /SS_TX1_P",
+          "BETTY-USB /SS_TX2_N",
+          "BETTY-USB /SS_TX2_P"
+        ]
+      },
+      "power": {
+        "count": 4,
+        "examples": [
+          "BETTY-USB CHASSIS",
+          "BETTY-USB GND",
+          "BETTY-USB HOST_5V",
+          "BETTY-USB VBUS"
+        ]
+      }
+    },
+    "review": [
+      {
+        "subject": "overview",
+        "question": "What is the purpose of each processing, interface and power block? Trace all board boundaries.",
+        "decision": "pending",
+        "pages": [],
+        "separate": [],
+        "reason": ""
+      },
+      {
+        "subject": "power",
+        "question": "Which source feeds each load? Separate supply rating, safe continuous current, peak demand, thermal derating and margin.",
+        "decision": "pending",
+        "pages": [],
+        "separate": [],
+        "reason": ""
+      },
+      {
+        "subject": "startup",
+        "question": "Which rails, clocks, resets and software checks release the system? Show relative transitions and fault vetoes.",
+        "decision": "pending",
+        "pages": [],
+        "separate": [],
+        "reason": ""
+      },
+      {
+        "subject": "shutdown",
+        "question": "What is the controlled stop order? Distinguish sudden loss and restart from orderly shutdown.",
+        "decision": "pending",
+        "pages": [],
+        "separate": [],
+        "reason": ""
+      },
+      {
+        "subject": "clock",
+        "question": "Which devices generate, divide and consume each clock? Mark rates and clock-domain boundaries.",
+        "decision": "pending",
+        "pages": [],
+        "separate": [],
+        "reason": ""
+      },
+      {
+        "subject": "i2c",
+        "question": "Where are the controllers, pull-ups, level changes, addresses and private boot buses?",
+        "decision": "pending",
+        "pages": [],
+        "separate": [],
+        "reason": ""
+      },
+      {
+        "subject": "spi",
+        "question": "Which clock, select, data and return signals belong to each controller and device?",
+        "decision": "pending",
+        "pages": [],
+        "separate": [],
+        "reason": ""
+      },
+      {
+        "subject": "memory",
+        "question": "Who owns each local memory, bootstrap device, data lane and update path?",
+        "decision": "pending",
+        "pages": [],
+        "separate": [],
+        "reason": ""
+      },
+      {
+        "subject": "audio",
+        "question": "Split capture, playback, monitor and protection. Trace each channel, converter, direction, jack mode and amplifier.",
+        "decision": "pending",
+        "pages": [],
+        "separate": [],
+        "reason": ""
+      },
+      {
+        "subject": "serial",
+        "question": "Which serial paths are significant enough to show separately?",
+        "decision": "pending",
+        "pages": [],
+        "separate": [],
+        "reason": ""
+      },
+      {
+        "subject": "signal",
+        "question": "Which signal paths are significant enough to show separately?",
+        "decision": "pending",
+        "pages": [],
+        "separate": [],
+        "reason": ""
+      }
+    ]
+  },
+  "pages": [
+    "BETTY-USB / INTERCONNECT / J2",
+    "BETTY-USB / POWER DISTRIBUTION",
+    "BETTY-USB / SERIAL / DISTRIBUTION",
+    "BETTY-USB / SIGNAL / DISTRIBUTION"
+  ],
+  "pdfSHA256": "10f3340c3f152e2b5d8f4a952408f1410dd66cc889f413f22bf5f576be9ffe3b"
+}

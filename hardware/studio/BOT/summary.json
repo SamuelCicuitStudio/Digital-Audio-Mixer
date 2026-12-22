@@ -23,11 +23,6 @@
     "membersChecked": 52
   },
   "structure": {
-    "root": "BETTY-BOT.kicad_sch",
-    "files": 4,
-    "papers": {
-      "A4": 4
-    },
     "status": "pass",
     "overview": {
       "file": "BETTY-BOT.kicad_sch",
@@ -42,26 +37,7 @@
       "wireSegments": 34
     },
     "overviews": 1,
-    "globalLabels": 0,
-    "hierarchicalLabels": 52,
-    "powerFlags": 0,
-    "issues": {},
-    "actions": [],
-    "findings": [],
-    "tree": [
-      {
-        "file": "BETTY-BOT.kicad_sch",
-        "depth": 0,
-        "pins": 52,
-        "visiblePins": 52,
-        "noConnects": 0,
-        "illustratedPins": 0,
-        "linkedCards": 3,
-        "children": 3,
-        "busSegments": 2,
-        "wireSegments": 34
-      }
-    ]
+    "issues": {}
   },
   "pageDecision": "An overview and 3 circuit sheets hold 8 parts. With an A4 limit, a 1.27 mm label is about 4.62 px at the smallest whole-page view on a 1920 x 1080 display. About 1.3x zoom reaches the 6 px review target. The requested sheet structure takes priority. 26 signals cross sheet boundaries. The selected drawing has 0 label fallbacks, 0 print conflicts and 0 wire crossings. The signal guide fits only in the review viewer for Section_01, J8.",
   "visibility": {
@@ -92,7 +68,19 @@
     "components": 8,
     "warnings": 3,
     "links": 165,
-    "seconds": 1.753
+    "diagrams": {
+      "status": "review",
+      "netlistSHA256": {
+        "BETTY-BOT": "8efe7c79c31fb2f9bd114322a732e1280bfa3049be9e5727fcb26940f77eb48b"
+      },
+      "pdf": "../handoff/block-diagrams.pdf",
+      "audit": "../handoff/block-diagrams.audit.json",
+      "pages": 4,
+      "nets": 28,
+      "pdfSHA256": "56bed1da5756f1ba2439bf8f468dbb9a89c9bc906c0dd78b6ada6c84b955413c",
+      "auditSHA256": "bd2f572fabb6c9f4ffb110c88524f3e2df692ffbe1668c36b33571bafd41910e"
+    },
+    "seconds": 1.408
   },
   "cache": {
     "reused": 7,
@@ -183,5 +171,6 @@
     "nets": 29,
     "endpoints": 87,
     "placementNotes": 1
-  }
+  },
+  "diagrams": null
 }

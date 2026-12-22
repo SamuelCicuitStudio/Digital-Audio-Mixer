@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/erc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-22T09:36:52",
+    "date": "2026-12-22T16:23:34",
     "ignored_checks": [
         {
             "description": "Global label only appears once in the schematic",
@@ -30,7 +30,23 @@
         {
             "path": "/",
             "uuid_path": "/59bfb545-3f66-5e01-b444-2f32c1688781",
-            "violations": []
+            "violations": [
+                {
+                    "description": "The current configuration does not include the footprint library 'BETTY'",
+                    "items": [
+                        {
+                            "description": "Symbol J2 [Conn_01x30_Shielded_827838f03413]",
+                            "pos": {
+                                "x": 125.73,
+                                "y": 116.84
+                            },
+                            "uuid": "97fb538a-743f-5a82-8386-280d6b9dd026"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                }
+            ]
         }
     ],
     "source": "BETTY-USB.kicad_sch"

@@ -7,12 +7,12 @@
     "root": "BETTY-CORE.kicad_sch",
     "files": 11,
     "papers": {
-      "A2": 4,
-      "A1": 1,
+      "A1": 2,
+      "A2": 3,
       "A3": 4,
       "A4": 2
     },
-    "status": "pass",
+    "status": "review",
     "overview": {
       "file": "BETTY-CORE.kicad_sch",
       "depth": 0,
@@ -22,44 +22,63 @@
       "illustratedPins": 0,
       "linkedCards": 10,
       "children": 10,
-      "busSegments": 10,
+      "busSegments": 9,
       "wireSegments": 550
     },
     "overviews": 1,
     "globalLabels": 0,
     "hierarchicalLabels": 897,
     "powerFlags": 0,
-    "issues": {},
-    "actions": [],
-    "tree": [
+    "issues": {
+      "split_signal_path": 2
+    },
+    "actions": [
       {
-        "file": "BETTY-CORE.kicad_sch",
-        "depth": 0,
-        "pins": 891,
-        "visiblePins": 891,
-        "noConnects": 0,
-        "illustratedPins": 0,
-        "linkedCards": 10,
-        "children": 10,
-        "busSegments": 10,
-        "wireSegments": 550
+        "example": {
+          "file": "Timing.kicad_sch",
+          "code": "split_signal_path",
+          "severity": "review",
+          "net": "DIV_CLK",
+          "scope": "label",
+          "wireGroups": [
+            [
+              "U40.42"
+            ],
+            [
+              "U41.2",
+              "U42.2"
+            ]
+          ],
+          "locations": [
+            [
+              250.19,
+              228.6
+            ],
+            [
+              104.14,
+              127.0
+            ]
+          ]
+        },
+        "action": "Inspect native drawing geometry."
       }
     ]
   },
   "checks": {
     "frames": 24,
     "references": 140,
-    "detailPages": 56,
-    "protectedObjectChecks": 15696,
+    "detailPages": 55,
+    "protectedObjectChecks": 15632,
     "clippedObjects": 0,
     "sourceEdgeObjects": 0,
     "limitedViews": [
       5,
       6,
       7,
-      8,
+      11,
+      12,
       13,
-      14,
+      16,
       17,
       18,
       19,
@@ -79,22 +98,21 @@
       33,
       34,
       35,
-      36,
+      39,
       40,
       41,
       42,
-      43,
+      44,
       45,
-      46,
+      50,
       51,
-      52,
-      55,
-      56
+      54,
+      55
     ],
-    "pages": 63,
-    "links": 525,
-    "bookmarks": 63,
-    "vectorViews": 56,
+    "pages": 62,
+    "links": 519,
+    "bookmarks": 62,
+    "vectorViews": 55,
     "missingReferences": [],
     "sourceUnchanged": true,
     "numbering": true,
@@ -103,46 +121,47 @@
     "navigation": true
   },
   "warnings": [
-    "Page 5 · Estimated labels 2 pt, below 8 pt. Complete symbols retained.",
-    "Page 6 · Estimated labels 2.01 pt, below 8 pt. Complete symbols retained.",
-    "Page 7 · Estimated labels 2.01 pt, below 8 pt. Complete symbols retained.",
-    "Page 8 · Estimated labels 2.01 pt, below 8 pt. Complete symbols retained.",
-    "Page 13 · Estimated labels 1.36 pt, below 8 pt. Complete view retained.",
-    "Page 14 · Estimated labels 1.39 pt, below 8 pt. Complete view retained.",
-    "Page 17 · No sufficiently enlarged full symbol for J401",
-    "Page 18 · Estimated labels 2.51 pt, below 8 pt. Complete symbols retained.",
-    "Page 19 · Estimated labels 2.13 pt, below 8 pt. Complete symbols retained.",
-    "Page 21 · Estimated labels 2.57 pt, below 8 pt. Complete symbols retained.",
-    "Page 22 · Estimated labels 2.03 pt, below 8 pt. Complete symbols retained.",
-    "Page 23 · Estimated labels 2.51 pt, below 8 pt. Complete symbols retained.",
-    "Page 24 · Estimated labels 2.54 pt, below 8 pt. Complete symbols retained.",
-    "Page 25 · Estimated labels 2.05 pt, below 8 pt. Complete symbols retained.",
-    "Page 26 · Estimated labels 2.45 pt, below 8 pt. Complete symbols retained.",
-    "Page 28 · Estimated labels 6.14 pt, below 8 pt. Complete symbols retained.",
-    "Page 30 · Estimated labels 6.15 pt, below 8 pt. Complete symbols retained.",
-    "Page 32 · Estimated labels 6.99 pt, below 8 pt. Complete symbols retained.",
-    "Page 34 · Estimated labels 6.99 pt, below 8 pt. Complete symbols retained.",
-    "Page 36 · Estimated labels 4.93 pt, below 8 pt. Complete symbols retained.",
-    "Page 41 · Estimated labels 4.61 pt, below 8 pt. Complete symbols retained.",
-    "Page 43 · Estimated labels 4.97 pt, below 8 pt. Complete symbols retained.",
-    "Page 46 · Estimated labels 4.94 pt, below 8 pt. Complete symbols retained.",
-    "Page 52 · Estimated labels 5.28 pt, below 8 pt. Complete symbols retained.",
-    "Page 56 · Estimated labels 4.94 pt, below 8 pt. Complete symbols retained."
+    "Schematic structure review   split_signal_path. Run studio inspect for details.",
+    "Page 5 · Estimated labels 1.04 pt, below 8 pt. Complete symbols retained.",
+    "Page 6 · Estimated labels 1.9 pt, below 8 pt. Complete symbols retained.",
+    "Page 7 · Estimated labels 1.04 pt, below 8 pt. Complete symbols retained.",
+    "Page 11 · Estimated labels 3.02 pt, below 8 pt. Complete symbols retained.",
+    "Page 12 · Estimated labels 1.36 pt, below 8 pt. Complete view retained.",
+    "Page 13 · Estimated labels 1.39 pt, below 8 pt. Complete view retained.",
+    "Page 16 · No sufficiently enlarged full symbol for J401",
+    "Page 17 · Estimated labels 2.51 pt, below 8 pt. Complete symbols retained.",
+    "Page 18 · Estimated labels 2.13 pt, below 8 pt. Complete symbols retained.",
+    "Page 20 · Estimated labels 2.57 pt, below 8 pt. Complete symbols retained.",
+    "Page 21 · Estimated labels 2.03 pt, below 8 pt. Complete symbols retained.",
+    "Page 22 · Estimated labels 2.51 pt, below 8 pt. Complete symbols retained.",
+    "Page 23 · Estimated labels 2.54 pt, below 8 pt. Complete symbols retained.",
+    "Page 24 · Estimated labels 2.05 pt, below 8 pt. Complete symbols retained.",
+    "Page 25 · Estimated labels 2.45 pt, below 8 pt. Complete symbols retained.",
+    "Page 27 · Estimated labels 6.14 pt, below 8 pt. Complete symbols retained.",
+    "Page 29 · Estimated labels 6.15 pt, below 8 pt. Complete symbols retained.",
+    "Page 31 · Estimated labels 6.99 pt, below 8 pt. Complete symbols retained.",
+    "Page 33 · Estimated labels 6.99 pt, below 8 pt. Complete symbols retained.",
+    "Page 35 · Estimated labels 4.93 pt, below 8 pt. Complete symbols retained.",
+    "Page 40 · Estimated labels 4.61 pt, below 8 pt. Complete symbols retained.",
+    "Page 42 · Estimated labels 4.97 pt, below 8 pt. Complete symbols retained.",
+    "Page 45 · Estimated labels 4.94 pt, below 8 pt. Complete symbols retained.",
+    "Page 51 · Estimated labels 5.28 pt, below 8 pt. Complete symbols retained.",
+    "Page 55 · Estimated labels 4.94 pt, below 8 pt. Complete symbols retained."
   ],
   "diagrams": {
     "status": "review",
     "netlistSHA256": {
-      "BETTY-CORE": "6b90e5259987cccb664123c5b8ef7d097c34d2a488a04e1ddcdc73bc19288562"
+      "BETTY-CORE": "46adf067cfc8ffd62f6cfc93696e65954bed835fea4e71696d3367d76c5b74d3"
     },
     "pdf": "../handoff/block-diagrams.pdf",
     "audit": "../handoff/block-diagrams.audit.json",
     "pages": 19,
     "nets": 474,
-    "pdfSHA256": "01806aa036669a22c5104e274df194d638042697c181bff3a88962e8556dcb93",
-    "auditSHA256": "b8d39e2a4bb888947cb26f5204c865cea32f3eb4a1fe0ad6f51b92921dcaaffd"
+    "pdfSHA256": "e82550e1262e4fa0681062ddad99b6a33e6d44b085a9cd1bedcb5b1a1701c5f5",
+    "auditSHA256": "b21ea5158c1051a0a038ec1616d69caca3ec37d32c94696cb618e9a7f907ccb9"
   },
   "artifacts": {
-    "detail-views.pdf": "d5faa1a215dfba1624791d7a308081605d8bde9927224714fc27503b122efa0a",
-    "review-manifest.json": "26b03250fb0a4dad77663c7f7cb1bcb59a690b16b4b3aa9f516bfc5abcc50e96"
+    "detail-views.pdf": "a2ff6a4282489445f237414a39278843b0afde8271408f47d218b4a414d2600e",
+    "review-manifest.json": "b6a469e4a9a8864c81cccd7528241d43d9fb7febfb4a3f6e316e1cb405335f62"
   }
 }

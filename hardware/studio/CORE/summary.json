@@ -20,14 +20,14 @@
   "diagrams": {
     "status": "review",
     "netlistSHA256": {
-      "BETTY-CORE": "6b90e5259987cccb664123c5b8ef7d097c34d2a488a04e1ddcdc73bc19288562"
+      "BETTY-CORE": "46adf067cfc8ffd62f6cfc93696e65954bed835fea4e71696d3367d76c5b74d3"
     },
     "pdf": "handoff/block-diagrams.pdf",
     "audit": "handoff/block-diagrams.audit.json",
     "pages": 19,
     "nets": 474,
-    "pdfSHA256": "01806aa036669a22c5104e274df194d638042697c181bff3a88962e8556dcb93",
-    "auditSHA256": "b8d39e2a4bb888947cb26f5204c865cea32f3eb4a1fe0ad6f51b92921dcaaffd"
+    "pdfSHA256": "e82550e1262e4fa0681062ddad99b6a33e6d44b085a9cd1bedcb5b1a1701c5f5",
+    "auditSHA256": "b21ea5158c1051a0a038ec1616d69caca3ec37d32c94696cb618e9a7f907ccb9"
   },
   "signalIndex": {
     "file": "signals.html",
@@ -41,8 +41,7 @@
     "membersChecked": 891
   },
   "structure": {
-    "status": "pass",
-    "overviews": 1,
+    "status": "review",
     "overview": {
       "file": "BETTY-CORE.kicad_sch",
       "depth": 0,
@@ -52,15 +51,18 @@
       "illustratedPins": 0,
       "linkedCards": 10,
       "children": 10,
-      "busSegments": 10,
+      "busSegments": 9,
       "wireSegments": 550
     },
-    "issues": {}
+    "overviews": 1,
+    "issues": {
+      "split_signal_path": 2
+    }
   },
   "pageDecision": "An overview and 10 circuit sheets hold 140 parts. With an A1 limit, a 1.27 mm label is about 2.31 px at the smallest whole-page view on a 1920 x 1080 display. About 2.6x zoom reaches the 6 px review target. The requested sheet structure takes priority. 441 signals cross sheet boundaries. The selected drawing has 7 label fallbacks, 17 print conflicts and 0 wire crossings.",
   "visibility": {
     "paper": [
-      "A2",
+      "A1",
       "A1",
       "A2",
       "A2",
@@ -76,36 +78,36 @@
     "labelFallbacks": 7,
     "wireCrossings": 0,
     "printedConflicts": 17,
-    "zoomForTarget": 2.6
+    "zoomForTarget": 3.68
   },
   "placement": "handoff/placement.json",
   "publication": {
     "status": "warning",
     "engineeringStatus": "warning",
-    "structure": "pass",
+    "structure": "review",
     "output": "review",
     "pdf": "detail-views.pdf",
     "manifest": "review-manifest.json",
     "report": "publication-report.json",
     "sourcePDF": "../handoff/BETTY-CORE.pdf",
-    "pages": 63,
-    "views": 56,
+    "pages": 62,
+    "views": 55,
     "components": 140,
-    "warnings": 25,
-    "links": 525,
+    "warnings": 26,
+    "links": 519,
     "diagrams": {
       "status": "review",
       "netlistSHA256": {
-        "BETTY-CORE": "6b90e5259987cccb664123c5b8ef7d097c34d2a488a04e1ddcdc73bc19288562"
+        "BETTY-CORE": "46adf067cfc8ffd62f6cfc93696e65954bed835fea4e71696d3367d76c5b74d3"
       },
       "pdf": "../handoff/block-diagrams.pdf",
       "audit": "../handoff/block-diagrams.audit.json",
       "pages": 19,
       "nets": 474,
-      "pdfSHA256": "01806aa036669a22c5104e274df194d638042697c181bff3a88962e8556dcb93",
-      "auditSHA256": "b8d39e2a4bb888947cb26f5204c865cea32f3eb4a1fe0ad6f51b92921dcaaffd"
+      "pdfSHA256": "e82550e1262e4fa0681062ddad99b6a33e6d44b085a9cd1bedcb5b1a1701c5f5",
+      "auditSHA256": "b21ea5158c1051a0a038ec1616d69caca3ec37d32c94696cb618e9a7f907ccb9"
     },
-    "seconds": 16.165
+    "seconds": 16.092
   },
   "cache": {
     "reused": 0,
@@ -166,7 +168,7 @@
   "assemblyReview": [],
   "erc": {
     "errors": 0,
-    "warnings": 8,
+    "warnings": 24,
     "exclusions": 0,
     "ignoredChecks": [
       "single_global_label",
@@ -180,7 +182,7 @@
   "missingPartFacts": 0,
   "review": "index.html",
   "handoff": "handoff/review.json",
-  "sourceSHA256": "ee68eb5d4d9435178cf0c19f552ca56522efc7ba410ac4426a187d1a9b250daf",
+  "sourceSHA256": "39b3225d6921a7e399e9ea5153e1cdb6de41d8adff95d43655d93fb25a2e07f1",
   "electricalSHA256": "2e32cc6470868fcdab2550cdb68429ec6a6313c66b1a4061b1c7ea22a2ad95a2",
   "changes": [],
   "seconds": {

@@ -6,7 +6,7 @@
   "status": "warning",
   "checks": {
     "connectivity": "verified",
-    "erc": "verified",
+    "erc": "warning",
     "metadata": "verified",
     "footprints": "not_checked",
     "layout": "warning"
@@ -1661,6 +1661,34 @@
         ],
         "sheet": "BETTY-USB"
       }
+    },
+    {
+      "source": "erc",
+      "status": "warning",
+      "code": "footprint_link_issues",
+      "message": "The current configuration does not include the footprint library 'BETTY'",
+      "references": [
+        "J2"
+      ],
+      "frames": [
+        "frame-6371165f449509"
+      ],
+      "sheet": "BETTY-USB",
+      "evidence": {
+        "description": "The current configuration does not include the footprint library 'BETTY'",
+        "items": [
+          {
+            "description": "Symbol J2 [Conn_01x30_Shielded_827838f03413]",
+            "pos": {
+              "x": 125.73,
+              "y": 116.84
+            },
+            "uuid": "97fb538a-743f-5a82-8386-280d6b9dd026"
+          }
+        ],
+        "severity": "warning",
+        "type": "footprint_link_issues"
+      }
     }
   ],
   "frames": [
@@ -2107,9 +2135,9 @@
   "fingerprints": {
     "native": {
       "BETTY-USB.kicad_sch": "64facded6caae590c339049e81168280a6ca56d5a41b63aa2d72602e40cfc9fb",
-      "BETTY-USB.kicad_pro": "7468754e5016e3d0212dcac71bf49707ca0bcc18c452d6d14531d72cb12ef1d4"
+      "BETTY-USB.kicad_pro": "ed37ef9d3e0e1c365d9dd72aa9e6dfb99640598f49985e4f3354290f0104e779"
     },
-    "pdf": "94c985fa87bb648868ace05d7f0919c133b825deca8e8d3f1cb19cf5e1a23e39",
+    "pdf": "ec8d61c2a622aadc100461b9622ddb793f78308fae7ac3288b9cd89dd47b18cd",
     "netlist": "fdf7a2a7dfc89539027b17e903f97390020c39856f79431051b62de789c9ede2"
   },
   "sourceSheets": 1,
@@ -2470,7 +2498,9 @@
         "J2"
       ],
       "unassignedFootprints": [],
-      "findings": []
+      "findings": [
+        39
+      ]
     },
     {
       "frameId": "frame-6371165f449509",
@@ -2583,7 +2613,9 @@
         "J2"
       ],
       "unassignedFootprints": [],
-      "findings": []
+      "findings": [
+        39
+      ]
     },
     {
       "frameId": "frame-9e3eba558b3b26",

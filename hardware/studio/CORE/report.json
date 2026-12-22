@@ -21,12 +21,12 @@
     "root": "BETTY-CORE.kicad_sch",
     "files": 11,
     "papers": {
-      "A2": 4,
-      "A1": 1,
+      "A1": 2,
+      "A2": 3,
       "A3": 4,
       "A4": 2
     },
-    "status": "pass",
+    "status": "review",
     "overview": {
       "file": "BETTY-CORE.kicad_sch",
       "depth": 0,
@@ -36,27 +36,45 @@
       "illustratedPins": 0,
       "linkedCards": 10,
       "children": 10,
-      "busSegments": 10,
+      "busSegments": 9,
       "wireSegments": 550
     },
     "overviews": 1,
     "globalLabels": 0,
     "hierarchicalLabels": 897,
     "powerFlags": 0,
-    "issues": {},
-    "actions": [],
-    "tree": [
+    "issues": {
+      "split_signal_path": 2
+    },
+    "actions": [
       {
-        "file": "BETTY-CORE.kicad_sch",
-        "depth": 0,
-        "pins": 891,
-        "visiblePins": 891,
-        "noConnects": 0,
-        "illustratedPins": 0,
-        "linkedCards": 10,
-        "children": 10,
-        "busSegments": 10,
-        "wireSegments": 550
+        "example": {
+          "file": "Timing.kicad_sch",
+          "code": "split_signal_path",
+          "severity": "review",
+          "net": "DIV_CLK",
+          "scope": "label",
+          "wireGroups": [
+            [
+              "U40.42"
+            ],
+            [
+              "U41.2",
+              "U42.2"
+            ]
+          ],
+          "locations": [
+            [
+              250.19,
+              228.6
+            ],
+            [
+              104.14,
+              127.0
+            ]
+          ]
+        },
+        "action": "Inspect native drawing geometry."
       }
     ]
   },
@@ -69,358 +87,400 @@
     {
       "id": "BETTY-CORE",
       "title": "Controller / FPGA, supervisor and memory",
-      "paper": "A2",
+      "paper": "A1",
       "portrait": true,
       "overview": true,
-      "alternatives": 3,
-      "directLinks": [
-        "ADC_SD0",
-        "ADC_SD1",
-        "AFE_FAULT_N",
-        "BROWNOUT_N",
-        "CORE_ALIVE",
-        "DAC_SD0",
-        "DAC_SD1",
-        "DIAG_DEADLINE",
-        "DIAG_FAULT",
-        "DIAG_OWNER",
-        "DIAG_READY",
-        "FX_DQ[0]",
-        "FX_DQ[10]",
-        "FX_DQ[11]",
-        "FX_DQ[12]",
-        "FX_DQ[13]",
-        "FX_DQ[14]",
-        "FX_DQ[15]",
-        "FX_DQ[1]",
-        "FX_DQ[2]",
-        "FX_DQ[3]",
-        "FX_DQ[4]",
-        "FX_DQ[5]",
-        "FX_DQ[6]",
-        "FX_DQ[7]",
-        "FX_DQ[8]",
-        "FX_DQ[9]",
-        "FX_ONLINE",
-        "FX_PCLK",
-        "FX_READ",
-        "FX_READY",
-        "FX_STROBE",
-        "HW_MUTE",
-        "J401_FPGA0",
-        "J401_FPGA1",
-        "J401_FPGA10",
-        "J401_FPGA100",
-        "J401_FPGA101",
-        "J401_FPGA102",
-        "J401_FPGA103",
-        "J401_FPGA104",
-        "J401_FPGA105",
-        "J401_FPGA106",
-        "J401_FPGA107",
-        "J401_FPGA108",
-        "J401_FPGA109",
-        "J401_FPGA11",
-        "J401_FPGA110",
-        "J401_FPGA111",
-        "J401_FPGA112",
-        "J401_FPGA113",
-        "J401_FPGA114",
-        "J401_FPGA115",
-        "J401_FPGA116",
-        "J401_FPGA12",
-        "J401_FPGA13",
-        "J401_FPGA14",
-        "J401_FPGA15",
-        "J401_FPGA16",
-        "J401_FPGA17",
-        "J401_FPGA18",
-        "J401_FPGA19",
-        "J401_FPGA2",
-        "J401_FPGA20",
-        "J401_FPGA21",
-        "J401_FPGA22",
-        "J401_FPGA23",
-        "J401_FPGA24",
-        "J401_FPGA25",
-        "J401_FPGA26",
-        "J401_FPGA27",
-        "J401_FPGA28",
-        "J401_FPGA29",
-        "J401_FPGA3",
-        "J401_FPGA30",
-        "J401_FPGA31",
-        "J401_FPGA32",
-        "J401_FPGA33",
-        "J401_FPGA34",
-        "J401_FPGA35",
-        "J401_FPGA36",
-        "J401_FPGA37",
-        "J401_FPGA38",
-        "J401_FPGA39",
-        "J401_FPGA4",
-        "J401_FPGA40",
-        "J401_FPGA41",
-        "J401_FPGA42",
-        "J401_FPGA43",
-        "J401_FPGA44",
-        "J401_FPGA45",
-        "J401_FPGA46",
-        "J401_FPGA47",
-        "J401_FPGA48",
-        "J401_FPGA49",
-        "J401_FPGA5",
-        "J401_FPGA50",
-        "J401_FPGA51",
-        "J401_FPGA52",
-        "J401_FPGA53",
-        "J401_FPGA54",
-        "J401_FPGA55",
-        "J401_FPGA56",
-        "J401_FPGA57",
-        "J401_FPGA58",
-        "J401_FPGA59",
-        "J401_FPGA6",
-        "J401_FPGA60",
-        "J401_FPGA61",
-        "J401_FPGA62",
-        "J401_FPGA63",
-        "J401_FPGA64",
-        "J401_FPGA65",
-        "J401_FPGA66",
-        "J401_FPGA67",
-        "J401_FPGA68",
-        "J401_FPGA69",
-        "J401_FPGA7",
-        "J401_FPGA70",
-        "J401_FPGA71",
-        "J401_FPGA72",
-        "J401_FPGA73",
-        "J401_FPGA74",
-        "J401_FPGA75",
-        "J401_FPGA76",
-        "J401_FPGA77",
-        "J401_FPGA78",
-        "J401_FPGA79",
-        "J401_FPGA8",
-        "J401_FPGA80",
-        "J401_FPGA81",
-        "J401_FPGA82",
-        "J401_FPGA83",
-        "J401_FPGA84",
-        "J401_FPGA85",
-        "J401_FPGA86",
-        "J401_FPGA87",
-        "J401_FPGA88",
-        "J401_FPGA89",
-        "J401_FPGA9",
-        "J401_FPGA90",
-        "J401_FPGA91",
-        "J401_FPGA92",
-        "J401_FPGA93",
-        "J401_FPGA94",
-        "J401_FPGA95",
-        "J401_FPGA96",
-        "J401_FPGA97",
-        "J401_FPGA98",
-        "J401_FPGA99",
-        "J401_SPARE_A13",
-        "J402_FPGA10",
-        "J402_FPGA11",
-        "J402_FPGA12",
-        "J402_FPGA13",
-        "J402_FPGA14",
-        "J402_FPGA15",
-        "J402_FPGA16",
-        "J402_FPGA17",
-        "J402_FPGA18",
-        "J402_FPGA19",
-        "J402_FPGA20",
-        "J402_FPGA21",
-        "J402_FPGA22",
-        "J402_FPGA23",
-        "J402_FPGA24",
-        "J402_FPGA25",
-        "J402_FPGA26",
-        "J402_FPGA27",
-        "J402_FPGA28",
-        "J402_FPGA29",
-        "J402_FPGA30",
-        "J402_FPGA31",
-        "J402_FPGA44",
-        "J402_FPGA45",
-        "J402_FPGA46",
-        "J402_FPGA47",
-        "J402_FPGA49",
-        "J402_FPGA50",
-        "J402_FPGA51",
-        "J402_FPGA52",
-        "J402_FPGA53",
-        "J402_FPGA54",
-        "J402_FPGA55",
-        "J402_FPGA56",
-        "J402_FPGA57",
-        "J402_FPGA58",
-        "J402_FPGA59",
-        "J402_FPGA60",
-        "J402_FPGA61",
-        "J402_FPGA62",
-        "J402_FPGA63",
-        "J402_FPGA64",
-        "J402_FPGA65",
-        "J402_FPGA8",
-        "J402_FPGA9",
-        "J402_STM0",
-        "J402_STM1",
-        "J402_STM10",
-        "J402_STM11",
-        "J402_STM12",
-        "J402_STM13",
-        "J402_STM14",
-        "J402_STM15",
-        "J402_STM16",
-        "J402_STM17",
-        "J402_STM18",
-        "J402_STM19",
-        "J402_STM2",
-        "J402_STM20",
-        "J402_STM21",
-        "J402_STM22",
-        "J402_STM23",
-        "J402_STM24",
-        "J402_STM25",
-        "J402_STM26",
-        "J402_STM27",
-        "J402_STM28",
-        "J402_STM29",
-        "J402_STM3",
-        "J402_STM30",
-        "J402_STM31",
-        "J402_STM32",
-        "J402_STM33",
-        "J402_STM34",
-        "J402_STM35",
-        "J402_STM36",
-        "J402_STM37",
-        "J402_STM38",
-        "J402_STM39",
-        "J402_STM4",
-        "J402_STM40",
-        "J402_STM41",
-        "J402_STM42",
-        "J402_STM43",
-        "J402_STM44",
-        "J402_STM45",
-        "J402_STM46",
-        "J402_STM47",
-        "J402_STM48",
-        "J402_STM49",
-        "J402_STM5",
-        "J402_STM50",
-        "J402_STM51",
-        "J402_STM52",
-        "J402_STM53",
-        "J402_STM54",
-        "J402_STM55",
-        "J402_STM56",
-        "J402_STM57",
-        "J402_STM58",
-        "J402_STM59",
-        "J402_STM6",
-        "J402_STM60",
-        "J402_STM61",
-        "J402_STM62",
-        "J402_STM63",
-        "J402_STM64",
-        "J402_STM65",
-        "J402_STM66",
-        "J402_STM67",
-        "J402_STM68",
-        "J402_STM69",
-        "J402_STM7",
-        "J402_STM70",
-        "J402_STM71",
-        "J402_STM72",
-        "J402_STM73",
-        "J402_STM74",
-        "J402_STM75",
-        "J402_STM76",
-        "J402_STM77",
-        "J402_STM78",
-        "J402_STM79",
-        "J402_STM8",
-        "J402_STM80",
-        "J402_STM81",
-        "J402_STM82",
-        "J402_STM83",
-        "J402_STM84",
-        "J402_STM85",
-        "J402_STM9",
-        "LA_GTX_CLK",
-        "LA_INT_N",
-        "LA_MDC",
-        "LA_MDIO",
-        "LA_RESET_N",
-        "LA_RX_CLK",
-        "LA_RX_CTRL",
-        "LA_RX_D0",
-        "LA_RX_D1",
-        "LA_RX_D2",
-        "LA_RX_D3",
-        "LA_TX_CTRL",
-        "LA_TX_D0",
-        "LA_TX_D1",
-        "LA_TX_D2",
-        "LA_TX_D3",
-        "LB_GTX_CLK",
-        "LB_INT_N",
-        "LB_MDC",
-        "LB_MDIO",
-        "LB_RESET_N",
-        "LB_RX_CLK",
-        "LB_RX_CTRL",
-        "LB_RX_D0",
-        "LB_RX_D1",
-        "LB_RX_D2",
-        "LB_RX_D3",
-        "LB_TX_CTRL",
-        "LB_TX_D0",
-        "LB_TX_D1",
-        "LB_TX_D2",
-        "LB_TX_D3",
-        "NET_GTX_CLK",
-        "NET_INT_N",
-        "NET_MDC",
-        "NET_MDIO",
-        "NET_RESET_N",
-        "NET_RX_CLK",
-        "NET_RX_CTRL",
-        "NET_RX_D0",
-        "NET_RX_D1",
-        "NET_RX_D2",
-        "NET_RX_D3",
-        "NET_TX_CTRL",
-        "NET_TX_D0",
-        "NET_TX_D1",
-        "NET_TX_D2",
-        "NET_TX_D3",
-        "POWER_GOOD",
-        "RADIO_EN",
-        "RESET",
-        "SD_CMD",
-        "SD_D0",
-        "SD_D1",
-        "SD_D2",
-        "SD_D3",
-        "SYNC_IN",
-        "THERM_TRIP_N",
-        "WATCHDOG_OK"
+      "unitGrouping": {
+        "scanned": 0,
+        "units": [],
+        "drawn": 0
+      },
+      "childLinks": [
+        {
+          "sheet": "Fabric",
+          "box": [
+            172.72,
+            35.56,
+            246.38,
+            407.67
+          ]
+        },
+        {
+          "sheet": "Supervisor",
+          "box": [
+            172.72,
+            533.4,
+            246.38,
+            252.73
+          ]
+        },
+        {
+          "sheet": "Front_Array",
+          "box": [
+            54.61,
+            35.56,
+            69.85,
+            750.57
+          ]
+        },
+        {
+          "sheet": "Rear_Array",
+          "box": [
+            467.36,
+            35.56,
+            69.85,
+            750.57
+          ]
+        },
+        {
+          "sheet": "Audio",
+          "box": [
+            172.72,
+            458.47,
+            48.26,
+            33.02
+          ]
+        },
+        {
+          "sheet": "Converter",
+          "box": [
+            365.76,
+            458.47,
+            48.26,
+            33.02
+          ]
+        },
+        {
+          "sheet": "Boot",
+          "box": [
+            269.24,
+            458.47,
+            48.26,
+            33.02
+          ]
+        },
+        {
+          "sheet": "Storage",
+          "box": [
+            273.05,
+            500.38,
+            40.64,
+            20.32
+          ]
+        },
+        {
+          "sheet": "Timing",
+          "box": [
+            369.57,
+            500.38,
+            40.64,
+            20.32
+          ]
+        },
+        {
+          "sheet": "Rails",
+          "box": [
+            176.53,
+            500.38,
+            40.64,
+            7.62
+          ]
+        }
       ],
-      "labelLinks": [],
+      "metrics": {
+        "wires": 550,
+        "buses": 9,
+        "busEntries": 209,
+        "junctions": 0,
+        "wireTees": 0,
+        "pinTees": 0,
+        "maxDegree": 2,
+        "noConnects": 0,
+        "busTees": 0,
+        "fourWay": 0,
+        "unsplit": 0,
+        "symbols": 0,
+        "powerSymbols": 0,
+        "powerFlags": 0,
+        "grounds": 0,
+        "capacitors": 0,
+        "verticalCapacitors": 0,
+        "localLabels": 551,
+        "globalLabels": 0,
+        "hierarchicalLabels": 0,
+        "labelOnlyNets": 0,
+        "splitSignalPaths": 0,
+        "labels": 551,
+        "sheets": 10,
+        "sheetPins": 891,
+        "rectangles": 0,
+        "notes": 121,
+        "drawnWireMm": 21318.22,
+        "wireCrossings": 0,
+        "namedBusBranches": 209,
+        "wiredPinGroups": 0
+      },
+      "inkReview": {
+        "svg": "BETTY-CORE.svg",
+        "status": "review",
+        "texts": 1645,
+        "wireSegments": 759,
+        "warnings": [
+          {
+            "code": "wire_through_label",
+            "at": [
+              428.2716,
+              53.34
+            ],
+            "text": "FX_DQ[0]",
+            "depthMm": 0.063,
+            "wire": [
+              419.1,
+              53.34,
+              467.36,
+              53.34
+            ]
+          },
+          {
+            "code": "wire_through_label",
+            "at": [
+              428.2716,
+              55.88
+            ],
+            "text": "FX_DQ[1]",
+            "depthMm": 0.063,
+            "wire": [
+              419.1,
+              55.88,
+              467.36,
+              55.88
+            ]
+          },
+          {
+            "code": "wire_through_label",
+            "at": [
+              428.2716,
+              58.42
+            ],
+            "text": "FX_DQ[2]",
+            "depthMm": 0.063,
+            "wire": [
+              419.1,
+              58.42,
+              467.36,
+              58.42
+            ]
+          },
+          {
+            "code": "wire_through_label",
+            "at": [
+              428.2716,
+              60.96
+            ],
+            "text": "FX_DQ[3]",
+            "depthMm": 0.063,
+            "wire": [
+              419.1,
+              60.96,
+              467.36,
+              60.96
+            ]
+          },
+          {
+            "code": "wire_through_label",
+            "at": [
+              428.2716,
+              63.5
+            ],
+            "text": "FX_DQ[4]",
+            "depthMm": 0.063,
+            "wire": [
+              419.1,
+              63.5,
+              467.36,
+              63.5
+            ]
+          },
+          {
+            "code": "wire_through_label",
+            "at": [
+              428.2716,
+              66.04
+            ],
+            "text": "FX_DQ[5]",
+            "depthMm": 0.063,
+            "wire": [
+              419.1,
+              66.04,
+              467.36,
+              66.04
+            ]
+          },
+          {
+            "code": "wire_through_label",
+            "at": [
+              428.2716,
+              68.58
+            ],
+            "text": "FX_DQ[6]",
+            "depthMm": 0.063,
+            "wire": [
+              419.1,
+              68.58,
+              467.36,
+              68.58
+            ]
+          },
+          {
+            "code": "wire_through_label",
+            "at": [
+              428.2716,
+              71.12
+            ],
+            "text": "FX_DQ[7]",
+            "depthMm": 0.063,
+            "wire": [
+              419.1,
+              71.12,
+              467.36,
+              71.12
+            ]
+          },
+          {
+            "code": "wire_through_label",
+            "at": [
+              428.2716,
+              73.66
+            ],
+            "text": "FX_DQ[8]",
+            "depthMm": 0.063,
+            "wire": [
+              419.1,
+              73.66,
+              467.36,
+              73.66
+            ]
+          },
+          {
+            "code": "wire_through_label",
+            "at": [
+              428.2716,
+              76.2
+            ],
+            "text": "FX_DQ[9]",
+            "depthMm": 0.063,
+            "wire": [
+              419.1,
+              76.2,
+              467.36,
+              76.2
+            ]
+          },
+          {
+            "code": "wire_through_label",
+            "at": [
+              428.2716,
+              78.74
+            ],
+            "text": "FX_DQ[10]",
+            "depthMm": 0.063,
+            "wire": [
+              419.1,
+              78.74,
+              467.36,
+              78.74
+            ]
+          },
+          {
+            "code": "wire_through_label",
+            "at": [
+              428.2716,
+              81.28
+            ],
+            "text": "FX_DQ[11]",
+            "depthMm": 0.063,
+            "wire": [
+              419.1,
+              81.28,
+              467.36,
+              81.28
+            ]
+          },
+          {
+            "code": "wire_through_label",
+            "at": [
+              428.2716,
+              83.82
+            ],
+            "text": "FX_DQ[12]",
+            "depthMm": 0.063,
+            "wire": [
+              419.1,
+              83.82,
+              467.36,
+              83.82
+            ]
+          },
+          {
+            "code": "wire_through_label",
+            "at": [
+              428.2716,
+              86.36
+            ],
+            "text": "FX_DQ[13]",
+            "depthMm": 0.063,
+            "wire": [
+              419.1,
+              86.36,
+              467.36,
+              86.36
+            ]
+          },
+          {
+            "code": "wire_through_label",
+            "at": [
+              428.2716,
+              88.9
+            ],
+            "text": "FX_DQ[14]",
+            "depthMm": 0.063,
+            "wire": [
+              419.1,
+              88.9,
+              467.36,
+              88.9
+            ]
+          },
+          {
+            "code": "wire_through_label",
+            "at": [
+              428.2716,
+              91.44
+            ],
+            "text": "FX_DQ[15]",
+            "depthMm": 0.063,
+            "wire": [
+              419.1,
+              91.44,
+              467.36,
+              91.44
+            ]
+          }
+        ],
+        "coverage": {
+          "complete": true,
+          "skipped": {},
+          "overplots": 0
+        }
+      },
+      "plot": "svg/BETTY-CORE.svg",
+      "floorplan": {
+        "strategy": "stacked",
+        "visiblePins": 891
+      },
       "buses": [
         {
           "name": "{Control_and_clocks}",
-          "label": "{Control_and_clocks}",
           "members": [
             "ADC0_CS_N",
             "ADC1_CS_N",
@@ -528,6 +588,7 @@
             "Fabric",
             "Supervisor",
             "Front_Array",
+            "Rear_Array",
             "Audio",
             "Converter",
             "Boot",
@@ -536,391 +597,7 @@
             "Rails"
           ]
         }
-      ],
-      "unitGrouping": {
-        "scanned": 0,
-        "units": [],
-        "drawn": 0
-      },
-      "childLinks": [
-        {
-          "sheet": "Front_Array",
-          "box": [
-            45.72,
-            35.56,
-            55.88,
-            383.54
-          ]
-        },
-        {
-          "sheet": "Fabric",
-          "box": [
-            125.73,
-            35.56,
-            55.88,
-            383.54
-          ]
-        },
-        {
-          "sheet": "Rear_Array",
-          "box": [
-            237.49,
-            35.56,
-            55.88,
-            383.54
-          ]
-        },
-        {
-          "sheet": "Supervisor",
-          "box": [
-            317.5,
-            35.56,
-            55.88,
-            383.54
-          ]
-        },
-        {
-          "sheet": "Audio",
-          "box": [
-            45.72,
-            431.8,
-            55.88,
-            64.77
-          ]
-        },
-        {
-          "sheet": "Converter",
-          "box": [
-            125.73,
-            431.8,
-            55.88,
-            54.61
-          ]
-        },
-        {
-          "sheet": "Rails",
-          "box": [
-            125.73,
-            492.76,
-            55.88,
-            13.97
-          ]
-        },
-        {
-          "sheet": "Boot",
-          "box": [
-            237.49,
-            431.8,
-            55.88,
-            52.07
-          ]
-        },
-        {
-          "sheet": "Storage",
-          "box": [
-            317.5,
-            431.8,
-            55.88,
-            31.75
-          ]
-        },
-        {
-          "sheet": "Timing",
-          "box": [
-            317.5,
-            469.9,
-            55.88,
-            36.83
-          ]
-        }
-      ],
-      "metrics": {
-        "wires": 550,
-        "buses": 10,
-        "busEntries": 209,
-        "junctions": 4,
-        "wireTees": 0,
-        "pinTees": 0,
-        "maxDegree": 3,
-        "noConnects": 0,
-        "busTees": 4,
-        "fourWay": 0,
-        "unsplit": 0,
-        "symbols": 0,
-        "powerSymbols": 0,
-        "powerFlags": 0,
-        "grounds": 0,
-        "capacitors": 0,
-        "verticalCapacitors": 0,
-        "localLabels": 551,
-        "globalLabels": 0,
-        "hierarchicalLabels": 0,
-        "labelOnlyNets": 0,
-        "splitSignalPaths": 0,
-        "labels": 551,
-        "sheets": 10,
-        "sheetPins": 891,
-        "rectangles": 0,
-        "notes": 11,
-        "drawnWireMm": 17040.86,
-        "wireCrossings": 0,
-        "namedBusBranches": 209,
-        "wiredPinGroups": 0
-      },
-      "inkReview": {
-        "svg": "BETTY-CORE.svg",
-        "status": "review",
-        "texts": 1519,
-        "wireSegments": 759,
-        "warnings": [
-          {
-            "code": "wire_through_label",
-            "at": [
-              190.7816,
-              88.9
-            ],
-            "text": "FX_DQ[14]",
-            "depthMm": 0.063,
-            "wire": [
-              181.61,
-              88.9,
-              237.49,
-              88.9
-            ]
-          },
-          {
-            "code": "wire_through_label",
-            "at": [
-              190.7816,
-              91.44
-            ],
-            "text": "FX_DQ[15]",
-            "depthMm": 0.063,
-            "wire": [
-              181.61,
-              91.44,
-              237.49,
-              91.44
-            ]
-          },
-          {
-            "code": "wire_through_label",
-            "at": [
-              190.7816,
-              63.5
-            ],
-            "text": "FX_DQ[4]",
-            "depthMm": 0.063,
-            "wire": [
-              181.61,
-              63.5,
-              237.49,
-              63.5
-            ]
-          },
-          {
-            "code": "wire_through_label",
-            "at": [
-              190.7816,
-              66.04
-            ],
-            "text": "FX_DQ[5]",
-            "depthMm": 0.063,
-            "wire": [
-              181.61,
-              66.04,
-              237.49,
-              66.04
-            ]
-          },
-          {
-            "code": "wire_through_label",
-            "at": [
-              190.7816,
-              53.34
-            ],
-            "text": "FX_DQ[0]",
-            "depthMm": 0.063,
-            "wire": [
-              181.61,
-              53.34,
-              237.49,
-              53.34
-            ]
-          },
-          {
-            "code": "wire_through_label",
-            "at": [
-              190.7816,
-              73.66
-            ],
-            "text": "FX_DQ[8]",
-            "depthMm": 0.063,
-            "wire": [
-              181.61,
-              73.66,
-              237.49,
-              73.66
-            ]
-          },
-          {
-            "code": "wire_through_label",
-            "at": [
-              190.7816,
-              76.2
-            ],
-            "text": "FX_DQ[9]",
-            "depthMm": 0.063,
-            "wire": [
-              181.61,
-              76.2,
-              237.49,
-              76.2
-            ]
-          },
-          {
-            "code": "wire_through_label",
-            "at": [
-              190.7816,
-              78.74
-            ],
-            "text": "FX_DQ[10]",
-            "depthMm": 0.063,
-            "wire": [
-              181.61,
-              78.74,
-              237.49,
-              78.74
-            ]
-          },
-          {
-            "code": "wire_through_label",
-            "at": [
-              190.7816,
-              81.28
-            ],
-            "text": "FX_DQ[11]",
-            "depthMm": 0.063,
-            "wire": [
-              181.61,
-              81.28,
-              237.49,
-              81.28
-            ]
-          },
-          {
-            "code": "wire_through_label",
-            "at": [
-              190.7816,
-              55.88
-            ],
-            "text": "FX_DQ[1]",
-            "depthMm": 0.063,
-            "wire": [
-              181.61,
-              55.88,
-              237.49,
-              55.88
-            ]
-          },
-          {
-            "code": "wire_through_label",
-            "at": [
-              190.7816,
-              58.42
-            ],
-            "text": "FX_DQ[2]",
-            "depthMm": 0.063,
-            "wire": [
-              181.61,
-              58.42,
-              237.49,
-              58.42
-            ]
-          },
-          {
-            "code": "wire_through_label",
-            "at": [
-              190.7816,
-              60.96
-            ],
-            "text": "FX_DQ[3]",
-            "depthMm": 0.063,
-            "wire": [
-              181.61,
-              60.96,
-              237.49,
-              60.96
-            ]
-          },
-          {
-            "code": "wire_through_label",
-            "at": [
-              190.7816,
-              83.82
-            ],
-            "text": "FX_DQ[12]",
-            "depthMm": 0.063,
-            "wire": [
-              181.61,
-              83.82,
-              237.49,
-              83.82
-            ]
-          },
-          {
-            "code": "wire_through_label",
-            "at": [
-              190.7816,
-              86.36
-            ],
-            "text": "FX_DQ[13]",
-            "depthMm": 0.063,
-            "wire": [
-              181.61,
-              86.36,
-              237.49,
-              86.36
-            ]
-          },
-          {
-            "code": "wire_through_label",
-            "at": [
-              190.7816,
-              68.58
-            ],
-            "text": "FX_DQ[6]",
-            "depthMm": 0.063,
-            "wire": [
-              181.61,
-              68.58,
-              237.49,
-              68.58
-            ]
-          },
-          {
-            "code": "wire_through_label",
-            "at": [
-              190.7816,
-              71.12
-            ],
-            "text": "FX_DQ[7]",
-            "depthMm": 0.063,
-            "wire": [
-              181.61,
-              71.12,
-              237.49,
-              71.12
-            ]
-          }
-        ],
-        "coverage": {
-          "complete": true,
-          "skipped": {},
-          "overplots": 0
-        }
-      },
-      "plot": "svg/BETTY-CORE.svg"
+      ]
     },
     {
       "id": "Fabric",
@@ -9589,262 +9266,6 @@
       "sheet": "Timing"
     },
     {
-      "code": "wire_through_label",
-      "at": [
-        190.7816,
-        88.9
-      ],
-      "text": "FX_DQ[14]",
-      "depthMm": 0.063,
-      "wire": [
-        181.61,
-        88.9,
-        237.49,
-        88.9
-      ],
-      "sheet": "BETTY-CORE"
-    },
-    {
-      "code": "wire_through_label",
-      "at": [
-        190.7816,
-        91.44
-      ],
-      "text": "FX_DQ[15]",
-      "depthMm": 0.063,
-      "wire": [
-        181.61,
-        91.44,
-        237.49,
-        91.44
-      ],
-      "sheet": "BETTY-CORE"
-    },
-    {
-      "code": "wire_through_label",
-      "at": [
-        190.7816,
-        63.5
-      ],
-      "text": "FX_DQ[4]",
-      "depthMm": 0.063,
-      "wire": [
-        181.61,
-        63.5,
-        237.49,
-        63.5
-      ],
-      "sheet": "BETTY-CORE"
-    },
-    {
-      "code": "wire_through_label",
-      "at": [
-        190.7816,
-        66.04
-      ],
-      "text": "FX_DQ[5]",
-      "depthMm": 0.063,
-      "wire": [
-        181.61,
-        66.04,
-        237.49,
-        66.04
-      ],
-      "sheet": "BETTY-CORE"
-    },
-    {
-      "code": "wire_through_label",
-      "at": [
-        190.7816,
-        53.34
-      ],
-      "text": "FX_DQ[0]",
-      "depthMm": 0.063,
-      "wire": [
-        181.61,
-        53.34,
-        237.49,
-        53.34
-      ],
-      "sheet": "BETTY-CORE"
-    },
-    {
-      "code": "wire_through_label",
-      "at": [
-        190.7816,
-        73.66
-      ],
-      "text": "FX_DQ[8]",
-      "depthMm": 0.063,
-      "wire": [
-        181.61,
-        73.66,
-        237.49,
-        73.66
-      ],
-      "sheet": "BETTY-CORE"
-    },
-    {
-      "code": "wire_through_label",
-      "at": [
-        190.7816,
-        76.2
-      ],
-      "text": "FX_DQ[9]",
-      "depthMm": 0.063,
-      "wire": [
-        181.61,
-        76.2,
-        237.49,
-        76.2
-      ],
-      "sheet": "BETTY-CORE"
-    },
-    {
-      "code": "wire_through_label",
-      "at": [
-        190.7816,
-        78.74
-      ],
-      "text": "FX_DQ[10]",
-      "depthMm": 0.063,
-      "wire": [
-        181.61,
-        78.74,
-        237.49,
-        78.74
-      ],
-      "sheet": "BETTY-CORE"
-    },
-    {
-      "code": "wire_through_label",
-      "at": [
-        190.7816,
-        81.28
-      ],
-      "text": "FX_DQ[11]",
-      "depthMm": 0.063,
-      "wire": [
-        181.61,
-        81.28,
-        237.49,
-        81.28
-      ],
-      "sheet": "BETTY-CORE"
-    },
-    {
-      "code": "wire_through_label",
-      "at": [
-        190.7816,
-        55.88
-      ],
-      "text": "FX_DQ[1]",
-      "depthMm": 0.063,
-      "wire": [
-        181.61,
-        55.88,
-        237.49,
-        55.88
-      ],
-      "sheet": "BETTY-CORE"
-    },
-    {
-      "code": "wire_through_label",
-      "at": [
-        190.7816,
-        58.42
-      ],
-      "text": "FX_DQ[2]",
-      "depthMm": 0.063,
-      "wire": [
-        181.61,
-        58.42,
-        237.49,
-        58.42
-      ],
-      "sheet": "BETTY-CORE"
-    },
-    {
-      "code": "wire_through_label",
-      "at": [
-        190.7816,
-        60.96
-      ],
-      "text": "FX_DQ[3]",
-      "depthMm": 0.063,
-      "wire": [
-        181.61,
-        60.96,
-        237.49,
-        60.96
-      ],
-      "sheet": "BETTY-CORE"
-    },
-    {
-      "code": "wire_through_label",
-      "at": [
-        190.7816,
-        83.82
-      ],
-      "text": "FX_DQ[12]",
-      "depthMm": 0.063,
-      "wire": [
-        181.61,
-        83.82,
-        237.49,
-        83.82
-      ],
-      "sheet": "BETTY-CORE"
-    },
-    {
-      "code": "wire_through_label",
-      "at": [
-        190.7816,
-        86.36
-      ],
-      "text": "FX_DQ[13]",
-      "depthMm": 0.063,
-      "wire": [
-        181.61,
-        86.36,
-        237.49,
-        86.36
-      ],
-      "sheet": "BETTY-CORE"
-    },
-    {
-      "code": "wire_through_label",
-      "at": [
-        190.7816,
-        68.58
-      ],
-      "text": "FX_DQ[6]",
-      "depthMm": 0.063,
-      "wire": [
-        181.61,
-        68.58,
-        237.49,
-        68.58
-      ],
-      "sheet": "BETTY-CORE"
-    },
-    {
-      "code": "wire_through_label",
-      "at": [
-        190.7816,
-        71.12
-      ],
-      "text": "FX_DQ[7]",
-      "depthMm": 0.063,
-      "wire": [
-        181.61,
-        71.12,
-        237.49,
-        71.12
-      ],
-      "sheet": "BETTY-CORE"
-    },
-    {
       "code": "text_overlap",
       "at": [
         527.939,
@@ -9854,6 +9275,262 @@
       "depthMm": 0.1524,
       "other": "8 MiB HyperRAM",
       "sheet": "Fabric"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        428.2716,
+        53.34
+      ],
+      "text": "FX_DQ[0]",
+      "depthMm": 0.063,
+      "wire": [
+        419.1,
+        53.34,
+        467.36,
+        53.34
+      ],
+      "sheet": "BETTY-CORE"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        428.2716,
+        55.88
+      ],
+      "text": "FX_DQ[1]",
+      "depthMm": 0.063,
+      "wire": [
+        419.1,
+        55.88,
+        467.36,
+        55.88
+      ],
+      "sheet": "BETTY-CORE"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        428.2716,
+        58.42
+      ],
+      "text": "FX_DQ[2]",
+      "depthMm": 0.063,
+      "wire": [
+        419.1,
+        58.42,
+        467.36,
+        58.42
+      ],
+      "sheet": "BETTY-CORE"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        428.2716,
+        60.96
+      ],
+      "text": "FX_DQ[3]",
+      "depthMm": 0.063,
+      "wire": [
+        419.1,
+        60.96,
+        467.36,
+        60.96
+      ],
+      "sheet": "BETTY-CORE"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        428.2716,
+        63.5
+      ],
+      "text": "FX_DQ[4]",
+      "depthMm": 0.063,
+      "wire": [
+        419.1,
+        63.5,
+        467.36,
+        63.5
+      ],
+      "sheet": "BETTY-CORE"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        428.2716,
+        66.04
+      ],
+      "text": "FX_DQ[5]",
+      "depthMm": 0.063,
+      "wire": [
+        419.1,
+        66.04,
+        467.36,
+        66.04
+      ],
+      "sheet": "BETTY-CORE"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        428.2716,
+        68.58
+      ],
+      "text": "FX_DQ[6]",
+      "depthMm": 0.063,
+      "wire": [
+        419.1,
+        68.58,
+        467.36,
+        68.58
+      ],
+      "sheet": "BETTY-CORE"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        428.2716,
+        71.12
+      ],
+      "text": "FX_DQ[7]",
+      "depthMm": 0.063,
+      "wire": [
+        419.1,
+        71.12,
+        467.36,
+        71.12
+      ],
+      "sheet": "BETTY-CORE"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        428.2716,
+        73.66
+      ],
+      "text": "FX_DQ[8]",
+      "depthMm": 0.063,
+      "wire": [
+        419.1,
+        73.66,
+        467.36,
+        73.66
+      ],
+      "sheet": "BETTY-CORE"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        428.2716,
+        76.2
+      ],
+      "text": "FX_DQ[9]",
+      "depthMm": 0.063,
+      "wire": [
+        419.1,
+        76.2,
+        467.36,
+        76.2
+      ],
+      "sheet": "BETTY-CORE"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        428.2716,
+        78.74
+      ],
+      "text": "FX_DQ[10]",
+      "depthMm": 0.063,
+      "wire": [
+        419.1,
+        78.74,
+        467.36,
+        78.74
+      ],
+      "sheet": "BETTY-CORE"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        428.2716,
+        81.28
+      ],
+      "text": "FX_DQ[11]",
+      "depthMm": 0.063,
+      "wire": [
+        419.1,
+        81.28,
+        467.36,
+        81.28
+      ],
+      "sheet": "BETTY-CORE"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        428.2716,
+        83.82
+      ],
+      "text": "FX_DQ[12]",
+      "depthMm": 0.063,
+      "wire": [
+        419.1,
+        83.82,
+        467.36,
+        83.82
+      ],
+      "sheet": "BETTY-CORE"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        428.2716,
+        86.36
+      ],
+      "text": "FX_DQ[13]",
+      "depthMm": 0.063,
+      "wire": [
+        419.1,
+        86.36,
+        467.36,
+        86.36
+      ],
+      "sheet": "BETTY-CORE"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        428.2716,
+        88.9
+      ],
+      "text": "FX_DQ[14]",
+      "depthMm": 0.063,
+      "wire": [
+        419.1,
+        88.9,
+        467.36,
+        88.9
+      ],
+      "sheet": "BETTY-CORE"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        428.2716,
+        91.44
+      ],
+      "text": "FX_DQ[15]",
+      "depthMm": 0.063,
+      "wire": [
+        419.1,
+        91.44,
+        467.36,
+        91.44
+      ],
+      "sheet": "BETTY-CORE"
     }
   ],
   "bypassReview": [],
@@ -17473,10 +17150,10 @@
         1920,
         1080
       ],
-      "nominalLabelPx": 2.31,
+      "nominalLabelPx": 1.63,
       "targetLabelPx": 6,
       "meetsTarget": false,
-      "zoomForTarget": 2.6
+      "zoomForTarget": 3.68
     },
     "physicalParts": 140,
     "physicalPins": 1839,
@@ -17945,7 +17622,7 @@
     "preferredPairs": 0,
     "splitPairs": [],
     "wireCrossings": 0,
-    "drawnWireMm": 31799.53,
+    "drawnWireMm": 36076.89,
     "printedConflicts": 17
   },
   "planning": {
@@ -24525,7 +24202,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 341,
+          "slot": 338,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -24540,7 +24217,7 @@
         },
         {
           "page": 1,
-          "slot": 493,
+          "slot": 510,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -24588,7 +24265,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 342,
+          "slot": 339,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -24603,7 +24280,7 @@
         },
         {
           "page": 1,
-          "slot": 494,
+          "slot": 511,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -24652,22 +24329,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 343,
-          "pins": [],
-          "segments": 1,
-          "bus": [
-            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
-          ],
-          "sheets": [
-            [
-              "Front_Array",
-              "ADC_BCLK"
-            ]
-          ]
-        },
-        {
-          "page": 1,
-          "slot": 382,
+          "slot": 249,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -24676,6 +24338,21 @@
           "sheets": [
             [
               "Fabric",
+              "ADC_BCLK"
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 340,
+          "pins": [],
+          "segments": 1,
+          "bus": [
+            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
+          ],
+          "sheets": [
+            [
+              "Front_Array",
               "ADC_BCLK"
             ]
           ]
@@ -24742,22 +24419,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 344,
-          "pins": [],
-          "segments": 1,
-          "bus": [
-            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
-          ],
-          "sheets": [
-            [
-              "Front_Array",
-              "ADC_FS"
-            ]
-          ]
-        },
-        {
-          "page": 1,
-          "slot": 383,
+          "slot": 250,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -24766,6 +24428,21 @@
           "sheets": [
             [
               "Fabric",
+              "ADC_FS"
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 341,
+          "pins": [],
+          "segments": 1,
+          "bus": [
+            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
+          ],
+          "sheets": [
+            [
+              "Front_Array",
               "ADC_FS"
             ]
           ]
@@ -24929,7 +24606,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 2,
+          "slot": 137,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -24978,22 +24655,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 345,
-          "pins": [],
-          "segments": 1,
-          "bus": [
-            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
-          ],
-          "sheets": [
-            [
-              "Front_Array",
-              "AFE_L_CS_N"
-            ]
-          ]
-        },
-        {
-          "page": 1,
-          "slot": 412,
+          "slot": 329,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -25002,6 +24664,21 @@
           "sheets": [
             [
               "Supervisor",
+              "AFE_L_CS_N"
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 364,
+          "pins": [],
+          "segments": 1,
+          "bus": [
+            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
+          ],
+          "sheets": [
+            [
+              "Front_Array",
               "AFE_L_CS_N"
             ]
           ]
@@ -25041,22 +24718,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 346,
-          "pins": [],
-          "segments": 1,
-          "bus": [
-            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
-          ],
-          "sheets": [
-            [
-              "Front_Array",
-              "AFE_L_FAULT_N"
-            ]
-          ]
-        },
-        {
-          "page": 1,
-          "slot": 413,
+          "slot": 279,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -25065,6 +24727,21 @@
           "sheets": [
             [
               "Supervisor",
+              "AFE_L_FAULT_N"
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 342,
+          "pins": [],
+          "segments": 1,
+          "bus": [
+            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
+          ],
+          "sheets": [
+            [
+              "Front_Array",
               "AFE_L_FAULT_N"
             ]
           ]
@@ -25104,22 +24781,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 347,
-          "pins": [],
-          "segments": 1,
-          "bus": [
-            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
-          ],
-          "sheets": [
-            [
-              "Front_Array",
-              "AFE_MISO"
-            ]
-          ]
-        },
-        {
-          "page": 1,
-          "slot": 414,
+          "slot": 280,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -25128,6 +24790,21 @@
           "sheets": [
             [
               "Supervisor",
+              "AFE_MISO"
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 343,
+          "pins": [],
+          "segments": 1,
+          "bus": [
+            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
+          ],
+          "sheets": [
+            [
+              "Front_Array",
               "AFE_MISO"
             ]
           ]
@@ -25167,22 +24844,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 348,
-          "pins": [],
-          "segments": 1,
-          "bus": [
-            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
-          ],
-          "sheets": [
-            [
-              "Front_Array",
-              "AFE_MOSI"
-            ]
-          ]
-        },
-        {
-          "page": 1,
-          "slot": 415,
+          "slot": 281,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -25191,6 +24853,21 @@
           "sheets": [
             [
               "Supervisor",
+              "AFE_MOSI"
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 344,
+          "pins": [],
+          "segments": 1,
+          "bus": [
+            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
+          ],
+          "sheets": [
+            [
+              "Front_Array",
               "AFE_MOSI"
             ]
           ]
@@ -25230,22 +24907,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 349,
-          "pins": [],
-          "segments": 1,
-          "bus": [
-            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
-          ],
-          "sheets": [
-            [
-              "Front_Array",
-              "AFE_R_CS_N"
-            ]
-          ]
-        },
-        {
-          "page": 1,
-          "slot": 416,
+          "slot": 330,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -25254,6 +24916,21 @@
           "sheets": [
             [
               "Supervisor",
+              "AFE_R_CS_N"
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 365,
+          "pins": [],
+          "segments": 1,
+          "bus": [
+            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
+          ],
+          "sheets": [
+            [
+              "Front_Array",
               "AFE_R_CS_N"
             ]
           ]
@@ -25293,22 +24970,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 350,
-          "pins": [],
-          "segments": 1,
-          "bus": [
-            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
-          ],
-          "sheets": [
-            [
-              "Front_Array",
-              "AFE_R_FAULT_N"
-            ]
-          ]
-        },
-        {
-          "page": 1,
-          "slot": 417,
+          "slot": 282,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -25317,6 +24979,21 @@
           "sheets": [
             [
               "Supervisor",
+              "AFE_R_FAULT_N"
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 345,
+          "pins": [],
+          "segments": 1,
+          "bus": [
+            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
+          ],
+          "sheets": [
+            [
+              "Front_Array",
               "AFE_R_FAULT_N"
             ]
           ]
@@ -25356,22 +25033,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 351,
-          "pins": [],
-          "segments": 1,
-          "bus": [
-            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
-          ],
-          "sheets": [
-            [
-              "Front_Array",
-              "AFE_SCK"
-            ]
-          ]
-        },
-        {
-          "page": 1,
-          "slot": 418,
+          "slot": 283,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -25380,6 +25042,21 @@
           "sheets": [
             [
               "Supervisor",
+              "AFE_SCK"
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 346,
+          "pins": [],
+          "segments": 1,
+          "bus": [
+            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
+          ],
+          "sheets": [
+            [
+              "Front_Array",
               "AFE_SCK"
             ]
           ]
@@ -25420,22 +25097,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 352,
-          "pins": [],
-          "segments": 1,
-          "bus": [
-            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
-          ],
-          "sheets": [
-            [
-              "Front_Array",
-              "AUDIO_PERMIT"
-            ]
-          ]
-        },
-        {
-          "page": 1,
-          "slot": 384,
+          "slot": 274,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -25444,6 +25106,21 @@
           "sheets": [
             [
               "Fabric",
+              "AUDIO_PERMIT"
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 366,
+          "pins": [],
+          "segments": 1,
+          "bus": [
+            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
+          ],
+          "sheets": [
+            [
+              "Front_Array",
               "AUDIO_PERMIT"
             ]
           ]
@@ -25509,22 +25186,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 353,
-          "pins": [],
-          "segments": 1,
-          "bus": [
-            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
-          ],
-          "sheets": [
-            [
-              "Front_Array",
-              "BAY_NTC"
-            ]
-          ]
-        },
-        {
-          "page": 1,
-          "slot": 419,
+          "slot": 331,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -25533,6 +25195,21 @@
           "sheets": [
             [
               "Supervisor",
+              "BAY_NTC"
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 367,
+          "pins": [],
+          "segments": 1,
+          "bus": [
+            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
+          ],
+          "sheets": [
+            [
+              "Front_Array",
               "BAY_NTC"
             ]
           ]
@@ -25572,7 +25249,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 3,
+          "slot": 138,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -25621,7 +25298,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 385,
+          "slot": 251,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -25636,7 +25313,7 @@
         },
         {
           "page": 1,
-          "slot": 513,
+          "slot": 493,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -25685,7 +25362,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 386,
+          "slot": 252,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -25700,7 +25377,7 @@
         },
         {
           "page": 1,
-          "slot": 514,
+          "slot": 494,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -25750,7 +25427,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 387,
+          "slot": 253,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -25765,7 +25442,7 @@
         },
         {
           "page": 1,
-          "slot": 515,
+          "slot": 495,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -25814,7 +25491,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 388,
+          "slot": 255,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -25829,7 +25506,7 @@
         },
         {
           "page": 1,
-          "slot": 516,
+          "slot": 496,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -25877,7 +25554,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 389,
+          "slot": 256,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -25892,7 +25569,7 @@
         },
         {
           "page": 1,
-          "slot": 517,
+          "slot": 497,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -25941,7 +25618,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 390,
+          "slot": 257,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -25956,7 +25633,7 @@
         },
         {
           "page": 1,
-          "slot": 518,
+          "slot": 498,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -26006,7 +25683,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 391,
+          "slot": 258,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -26021,7 +25698,7 @@
         },
         {
           "page": 1,
-          "slot": 519,
+          "slot": 499,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -26071,7 +25748,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 392,
+          "slot": 254,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -26086,7 +25763,7 @@
         },
         {
           "page": 1,
-          "slot": 520,
+          "slot": 500,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -26136,7 +25813,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 393,
+          "slot": 259,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -26151,7 +25828,7 @@
         },
         {
           "page": 1,
-          "slot": 521,
+          "slot": 501,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -26211,7 +25888,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 394,
+          "slot": 260,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -26226,7 +25903,7 @@
         },
         {
           "page": 1,
-          "slot": 522,
+          "slot": 502,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -26286,7 +25963,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 395,
+          "slot": 261,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -26301,7 +25978,7 @@
         },
         {
           "page": 1,
-          "slot": 523,
+          "slot": 503,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -26361,7 +26038,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 396,
+          "slot": 262,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -26376,7 +26053,7 @@
         },
         {
           "page": 1,
-          "slot": 524,
+          "slot": 504,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -26436,22 +26113,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 354,
-          "pins": [],
-          "segments": 1,
-          "bus": [
-            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
-          ],
-          "sheets": [
-            [
-              "Front_Array",
-              "CLOCK_LOCK"
-            ]
-          ]
-        },
-        {
-          "page": 1,
-          "slot": 397,
+          "slot": 275,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -26460,6 +26122,21 @@
           "sheets": [
             [
               "Fabric",
+              "CLOCK_LOCK"
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 368,
+          "pins": [],
+          "segments": 1,
+          "bus": [
+            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
+          ],
+          "sheets": [
+            [
+              "Front_Array",
               "CLOCK_LOCK"
             ]
           ]
@@ -26525,7 +26202,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 355,
+          "slot": 347,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -26540,7 +26217,7 @@
         },
         {
           "page": 1,
-          "slot": 495,
+          "slot": 512,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -26588,7 +26265,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 356,
+          "slot": 348,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -26603,7 +26280,7 @@
         },
         {
           "page": 1,
-          "slot": 496,
+          "slot": 513,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -26651,7 +26328,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 357,
+          "slot": 349,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -26666,7 +26343,7 @@
         },
         {
           "page": 1,
-          "slot": 497,
+          "slot": 514,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -26714,7 +26391,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 4,
+          "slot": 139,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -26763,7 +26440,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 398,
+          "slot": 276,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -26827,22 +26504,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 358,
-          "pins": [],
-          "segments": 1,
-          "bus": [
-            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
-          ],
-          "sheets": [
-            [
-              "Front_Array",
-              "CTRL_READY"
-            ]
-          ]
-        },
-        {
-          "page": 1,
-          "slot": 399,
+          "slot": 277,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -26851,6 +26513,21 @@
           "sheets": [
             [
               "Fabric",
+              "CTRL_READY"
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 369,
+          "pins": [],
+          "segments": 1,
+          "bus": [
+            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
+          ],
+          "sheets": [
+            [
+              "Front_Array",
               "CTRL_READY"
             ]
           ]
@@ -26916,7 +26593,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 359,
+          "slot": 350,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -26931,7 +26608,7 @@
         },
         {
           "page": 1,
-          "slot": 498,
+          "slot": 515,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -26979,7 +26656,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 360,
+          "slot": 351,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -26994,7 +26671,7 @@
         },
         {
           "page": 1,
-          "slot": 499,
+          "slot": 516,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -27042,7 +26719,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 5,
+          "slot": 2,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -27091,7 +26768,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 6,
+          "slot": 3,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -27336,22 +27013,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 361,
-          "pins": [],
-          "segments": 1,
-          "bus": [
-            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
-          ],
-          "sheets": [
-            [
-              "Front_Array",
-              "FAN_PWM_N"
-            ]
-          ]
-        },
-        {
-          "page": 1,
-          "slot": 420,
+          "slot": 284,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -27360,6 +27022,21 @@
           "sheets": [
             [
               "Supervisor",
+              "FAN_PWM_N"
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 352,
+          "pins": [],
+          "segments": 1,
+          "bus": [
+            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
+          ],
+          "sheets": [
+            [
+              "Front_Array",
               "FAN_PWM_N"
             ]
           ]
@@ -27399,22 +27076,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 362,
-          "pins": [],
-          "segments": 1,
-          "bus": [
-            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
-          ],
-          "sheets": [
-            [
-              "Front_Array",
-              "FAN_TACH"
-            ]
-          ]
-        },
-        {
-          "page": 1,
-          "slot": 421,
+          "slot": 285,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -27423,6 +27085,21 @@
           "sheets": [
             [
               "Supervisor",
+              "FAN_TACH"
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 353,
+          "pins": [],
+          "segments": 1,
+          "bus": [
+            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
+          ],
+          "sheets": [
+            [
+              "Front_Array",
               "FAN_TACH"
             ]
           ]
@@ -28777,7 +28454,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 400,
+          "slot": 278,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -28840,22 +28517,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 363,
-          "pins": [],
-          "segments": 1,
-          "bus": [
-            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
-          ],
-          "sheets": [
-            [
-              "Front_Array",
-              "HOST_DM"
-            ]
-          ]
-        },
-        {
-          "page": 1,
-          "slot": 422,
+          "slot": 286,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -28864,6 +28526,21 @@
           "sheets": [
             [
               "Supervisor",
+              "HOST_DM"
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 354,
+          "pins": [],
+          "segments": 1,
+          "bus": [
+            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
+          ],
+          "sheets": [
+            [
+              "Front_Array",
               "HOST_DM"
             ]
           ]
@@ -28903,22 +28580,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 364,
-          "pins": [],
-          "segments": 1,
-          "bus": [
-            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
-          ],
-          "sheets": [
-            [
-              "Front_Array",
-              "HOST_DP"
-            ]
-          ]
-        },
-        {
-          "page": 1,
-          "slot": 423,
+          "slot": 287,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -28927,6 +28589,21 @@
           "sheets": [
             [
               "Supervisor",
+              "HOST_DP"
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 355,
+          "pins": [],
+          "segments": 1,
+          "bus": [
+            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
+          ],
+          "sheets": [
+            [
+              "Front_Array",
               "HOST_DP"
             ]
           ]
@@ -28966,7 +28643,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 7,
+          "slot": 140,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -29015,7 +28692,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 8,
+          "slot": 4,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -29064,7 +28741,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 9,
+          "slot": 5,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -29113,7 +28790,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 10,
+          "slot": 6,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -29162,7 +28839,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 11,
+          "slot": 7,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -29211,7 +28888,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 12,
+          "slot": 8,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -29260,7 +28937,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 13,
+          "slot": 9,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -29309,7 +28986,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 14,
+          "slot": 10,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -29358,7 +29035,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 15,
+          "slot": 11,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -29407,7 +29084,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 16,
+          "slot": 12,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -29456,7 +29133,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 17,
+          "slot": 13,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -29505,7 +29182,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 18,
+          "slot": 14,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -29554,7 +29231,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 19,
+          "slot": 15,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -29603,7 +29280,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 20,
+          "slot": 16,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -29652,7 +29329,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 21,
+          "slot": 17,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -29701,7 +29378,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 22,
+          "slot": 18,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -29750,7 +29427,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 23,
+          "slot": 19,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -29799,7 +29476,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 24,
+          "slot": 20,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -29848,7 +29525,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 25,
+          "slot": 21,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -29897,7 +29574,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 26,
+          "slot": 22,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -29946,7 +29623,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 27,
+          "slot": 23,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -29995,7 +29672,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 28,
+          "slot": 24,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -30044,7 +29721,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 29,
+          "slot": 25,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -30093,7 +29770,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 30,
+          "slot": 26,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -30142,7 +29819,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 31,
+          "slot": 27,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -30191,7 +29868,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 32,
+          "slot": 28,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -30240,7 +29917,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 33,
+          "slot": 29,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -30289,7 +29966,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 34,
+          "slot": 30,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -30338,7 +30015,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 35,
+          "slot": 31,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -30387,7 +30064,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 36,
+          "slot": 32,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -30436,7 +30113,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 37,
+          "slot": 33,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -30485,7 +30162,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 38,
+          "slot": 34,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -30534,7 +30211,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 39,
+          "slot": 35,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -30583,7 +30260,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 40,
+          "slot": 36,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -30632,7 +30309,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 41,
+          "slot": 37,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -30681,7 +30358,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 42,
+          "slot": 38,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -30730,7 +30407,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 43,
+          "slot": 39,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -30779,7 +30456,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 44,
+          "slot": 40,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -30828,7 +30505,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 45,
+          "slot": 41,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -30877,7 +30554,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 46,
+          "slot": 42,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -30926,7 +30603,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 47,
+          "slot": 43,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -30975,7 +30652,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 48,
+          "slot": 44,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -31024,7 +30701,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 49,
+          "slot": 45,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -31073,7 +30750,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 50,
+          "slot": 46,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -31122,7 +30799,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 51,
+          "slot": 47,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -31171,7 +30848,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 52,
+          "slot": 48,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -31220,7 +30897,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 53,
+          "slot": 49,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -31269,7 +30946,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 54,
+          "slot": 50,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -31318,7 +30995,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 55,
+          "slot": 51,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -31367,7 +31044,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 56,
+          "slot": 52,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -31416,7 +31093,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 57,
+          "slot": 53,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -31465,7 +31142,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 58,
+          "slot": 54,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -31514,7 +31191,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 59,
+          "slot": 55,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -31563,7 +31240,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 60,
+          "slot": 56,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -31612,7 +31289,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 61,
+          "slot": 57,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -31661,7 +31338,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 62,
+          "slot": 58,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -31710,7 +31387,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 63,
+          "slot": 59,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -31759,7 +31436,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 64,
+          "slot": 60,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -31808,7 +31485,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 65,
+          "slot": 61,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -31857,7 +31534,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 66,
+          "slot": 62,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -31906,7 +31583,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 67,
+          "slot": 63,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -31955,7 +31632,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 68,
+          "slot": 64,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -32004,7 +31681,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 69,
+          "slot": 65,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -32053,7 +31730,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 70,
+          "slot": 66,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -32102,7 +31779,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 71,
+          "slot": 67,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -32151,7 +31828,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 72,
+          "slot": 68,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -32200,7 +31877,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 73,
+          "slot": 69,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -32249,7 +31926,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 74,
+          "slot": 70,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -32298,7 +31975,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 75,
+          "slot": 71,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -32347,7 +32024,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 76,
+          "slot": 72,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -32396,7 +32073,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 77,
+          "slot": 73,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -32445,7 +32122,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 78,
+          "slot": 74,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -32494,7 +32171,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 79,
+          "slot": 75,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -32543,7 +32220,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 80,
+          "slot": 76,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -32592,7 +32269,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 81,
+          "slot": 77,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -32641,7 +32318,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 82,
+          "slot": 78,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -32690,7 +32367,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 83,
+          "slot": 79,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -32739,7 +32416,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 84,
+          "slot": 80,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -32788,7 +32465,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 85,
+          "slot": 81,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -32837,7 +32514,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 86,
+          "slot": 82,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -32886,7 +32563,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 87,
+          "slot": 83,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -32935,7 +32612,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 88,
+          "slot": 84,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -32984,7 +32661,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 89,
+          "slot": 85,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -33033,7 +32710,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 90,
+          "slot": 86,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -33082,7 +32759,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 91,
+          "slot": 87,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -33131,7 +32808,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 92,
+          "slot": 88,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -33180,7 +32857,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 93,
+          "slot": 89,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -33229,7 +32906,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 94,
+          "slot": 90,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -33278,7 +32955,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 95,
+          "slot": 91,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -33327,7 +33004,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 96,
+          "slot": 92,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -33376,7 +33053,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 97,
+          "slot": 93,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -33425,7 +33102,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 98,
+          "slot": 94,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -33474,7 +33151,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 99,
+          "slot": 95,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -33523,7 +33200,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 100,
+          "slot": 96,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -33572,7 +33249,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 101,
+          "slot": 97,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -33621,7 +33298,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 102,
+          "slot": 98,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -33670,7 +33347,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 103,
+          "slot": 99,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -33719,7 +33396,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 104,
+          "slot": 100,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -33768,7 +33445,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 105,
+          "slot": 101,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -33817,7 +33494,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 106,
+          "slot": 102,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -33866,7 +33543,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 107,
+          "slot": 103,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -33915,7 +33592,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 108,
+          "slot": 104,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -33964,7 +33641,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 109,
+          "slot": 105,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -34013,7 +33690,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 110,
+          "slot": 106,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -34062,7 +33739,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 111,
+          "slot": 107,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -34111,7 +33788,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 112,
+          "slot": 108,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -34160,7 +33837,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 113,
+          "slot": 109,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -34209,7 +33886,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 114,
+          "slot": 110,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -34258,7 +33935,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 115,
+          "slot": 111,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -34307,7 +33984,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 116,
+          "slot": 112,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -34356,7 +34033,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 117,
+          "slot": 113,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -34405,7 +34082,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 118,
+          "slot": 114,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -34454,7 +34131,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 119,
+          "slot": 115,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -34503,7 +34180,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 120,
+          "slot": 116,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -34552,7 +34229,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 121,
+          "slot": 117,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -34601,7 +34278,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 122,
+          "slot": 118,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -34650,7 +34327,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 123,
+          "slot": 119,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -34699,7 +34376,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 124,
+          "slot": 120,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -34748,7 +34425,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 125,
+          "slot": 141,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -34800,22 +34477,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 365,
-          "pins": [],
-          "segments": 1,
-          "bus": [
-            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
-          ],
-          "sheets": [
-            [
-              "Front_Array",
-              "J401_STM0"
-            ]
-          ]
-        },
-        {
-          "page": 1,
-          "slot": 424,
+          "slot": 288,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -34824,6 +34486,21 @@
           "sheets": [
             [
               "Supervisor",
+              "J401_STM0"
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 356,
+          "pins": [],
+          "segments": 1,
+          "bus": [
+            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
+          ],
+          "sheets": [
+            [
+              "Front_Array",
               "J401_STM0"
             ]
           ]
@@ -34863,22 +34540,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 366,
-          "pins": [],
-          "segments": 1,
-          "bus": [
-            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
-          ],
-          "sheets": [
-            [
-              "Front_Array",
-              "J401_STM1"
-            ]
-          ]
-        },
-        {
-          "page": 1,
-          "slot": 425,
+          "slot": 289,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -34887,6 +34549,21 @@
           "sheets": [
             [
               "Supervisor",
+              "J401_STM1"
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 357,
+          "pins": [],
+          "segments": 1,
+          "bus": [
+            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
+          ],
+          "sheets": [
+            [
+              "Front_Array",
               "J401_STM1"
             ]
           ]
@@ -34926,22 +34603,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 367,
-          "pins": [],
-          "segments": 1,
-          "bus": [
-            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
-          ],
-          "sheets": [
-            [
-              "Front_Array",
-              "J401_STM2"
-            ]
-          ]
-        },
-        {
-          "page": 1,
-          "slot": 426,
+          "slot": 290,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -34950,6 +34612,21 @@
           "sheets": [
             [
               "Supervisor",
+              "J401_STM2"
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 358,
+          "pins": [],
+          "segments": 1,
+          "bus": [
+            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
+          ],
+          "sheets": [
+            [
+              "Front_Array",
               "J401_STM2"
             ]
           ]
@@ -34989,22 +34666,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 368,
-          "pins": [],
-          "segments": 1,
-          "bus": [
-            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
-          ],
-          "sheets": [
-            [
-              "Front_Array",
-              "J401_STM3"
-            ]
-          ]
-        },
-        {
-          "page": 1,
-          "slot": 427,
+          "slot": 291,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -35013,6 +34675,21 @@
           "sheets": [
             [
               "Supervisor",
+              "J401_STM3"
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 359,
+          "pins": [],
+          "segments": 1,
+          "bus": [
+            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
+          ],
+          "sheets": [
+            [
+              "Front_Array",
               "J401_STM3"
             ]
           ]
@@ -35052,22 +34729,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 369,
-          "pins": [],
-          "segments": 1,
-          "bus": [
-            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
-          ],
-          "sheets": [
-            [
-              "Front_Array",
-              "J401_STM4"
-            ]
-          ]
-        },
-        {
-          "page": 1,
-          "slot": 428,
+          "slot": 292,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -35076,6 +34738,21 @@
           "sheets": [
             [
               "Supervisor",
+              "J401_STM4"
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 360,
+          "pins": [],
+          "segments": 1,
+          "bus": [
+            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
+          ],
+          "sheets": [
+            [
+              "Front_Array",
               "J401_STM4"
             ]
           ]
@@ -35115,22 +34792,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 370,
-          "pins": [],
-          "segments": 1,
-          "bus": [
-            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
-          ],
-          "sheets": [
-            [
-              "Front_Array",
-              "J401_STM5"
-            ]
-          ]
-        },
-        {
-          "page": 1,
-          "slot": 429,
+          "slot": 293,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -35139,6 +34801,21 @@
           "sheets": [
             [
               "Supervisor",
+              "J401_STM5"
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 361,
+          "pins": [],
+          "segments": 1,
+          "bus": [
+            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
+          ],
+          "sheets": [
+            [
+              "Front_Array",
               "J401_STM5"
             ]
           ]
@@ -37383,7 +37060,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 249,
+          "slot": 379,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -37432,7 +37109,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 250,
+          "slot": 380,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -37481,7 +37158,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 251,
+          "slot": 381,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -37530,7 +37207,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 252,
+          "slot": 382,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -37579,7 +37256,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 253,
+          "slot": 383,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -37628,7 +37305,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 254,
+          "slot": 384,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -37677,7 +37354,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 255,
+          "slot": 385,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -37726,7 +37403,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 256,
+          "slot": 386,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -37775,7 +37452,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 257,
+          "slot": 387,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -37824,7 +37501,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 258,
+          "slot": 388,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -37873,7 +37550,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 259,
+          "slot": 389,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -37922,7 +37599,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 260,
+          "slot": 390,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -37971,7 +37648,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 261,
+          "slot": 391,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -38020,7 +37697,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 262,
+          "slot": 392,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -38069,7 +37746,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 263,
+          "slot": 393,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -38118,7 +37795,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 264,
+          "slot": 394,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -38167,7 +37844,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 265,
+          "slot": 395,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -38216,7 +37893,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 266,
+          "slot": 396,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -38265,7 +37942,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 267,
+          "slot": 397,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -38314,7 +37991,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 268,
+          "slot": 398,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -38363,7 +38040,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 269,
+          "slot": 399,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -38412,7 +38089,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 270,
+          "slot": 400,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -38461,7 +38138,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 271,
+          "slot": 401,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -38510,7 +38187,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 272,
+          "slot": 402,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -38559,7 +38236,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 273,
+          "slot": 403,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -38608,7 +38285,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 274,
+          "slot": 404,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -38657,7 +38334,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 275,
+          "slot": 405,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -38706,7 +38383,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 276,
+          "slot": 406,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -38755,7 +38432,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 277,
+          "slot": 407,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -38804,7 +38481,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 278,
+          "slot": 408,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -38853,7 +38530,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 279,
+          "slot": 409,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -38902,7 +38579,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 280,
+          "slot": 410,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -38951,7 +38628,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 281,
+          "slot": 411,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -39000,7 +38677,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 282,
+          "slot": 412,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -39049,7 +38726,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 283,
+          "slot": 413,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -39098,7 +38775,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 284,
+          "slot": 414,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -39147,7 +38824,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 285,
+          "slot": 415,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -39196,7 +38873,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 286,
+          "slot": 416,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -39245,7 +38922,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 287,
+          "slot": 417,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -39294,7 +38971,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 288,
+          "slot": 418,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -39343,7 +39020,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 289,
+          "slot": 419,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -39392,7 +39069,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 290,
+          "slot": 420,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -39441,7 +39118,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 291,
+          "slot": 421,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -39490,7 +39167,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 292,
+          "slot": 422,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -39539,7 +39216,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 293,
+          "slot": 423,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -39588,7 +39265,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 294,
+          "slot": 424,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -39637,7 +39314,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 295,
+          "slot": 425,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -39686,7 +39363,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 296,
+          "slot": 426,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -39735,7 +39412,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 297,
+          "slot": 427,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -39784,7 +39461,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 298,
+          "slot": 428,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -39833,7 +39510,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 299,
+          "slot": 429,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -39882,7 +39559,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 300,
+          "slot": 430,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -39931,7 +39608,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 301,
+          "slot": 431,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -39980,7 +39657,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 302,
+          "slot": 432,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -40029,7 +39706,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 303,
+          "slot": 433,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -40078,7 +39755,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 304,
+          "slot": 434,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -40127,7 +39804,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 305,
+          "slot": 435,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -40176,7 +39853,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 306,
+          "slot": 436,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -40225,7 +39902,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 307,
+          "slot": 437,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -40274,7 +39951,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 308,
+          "slot": 438,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -40323,7 +40000,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 309,
+          "slot": 439,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -40372,7 +40049,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 310,
+          "slot": 440,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -40421,7 +40098,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 311,
+          "slot": 441,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -40470,7 +40147,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 312,
+          "slot": 442,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -40519,7 +40196,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 313,
+          "slot": 443,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -40568,7 +40245,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 314,
+          "slot": 444,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -40617,7 +40294,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 315,
+          "slot": 445,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -40666,7 +40343,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 316,
+          "slot": 446,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -40715,7 +40392,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 317,
+          "slot": 447,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -40764,7 +40441,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 318,
+          "slot": 448,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -40813,7 +40490,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 319,
+          "slot": 449,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -40862,7 +40539,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 320,
+          "slot": 450,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -40911,7 +40588,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 321,
+          "slot": 451,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -40960,7 +40637,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 322,
+          "slot": 452,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -41009,7 +40686,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 323,
+          "slot": 453,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -41058,7 +40735,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 324,
+          "slot": 454,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -41107,7 +40784,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 325,
+          "slot": 455,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -41156,7 +40833,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 326,
+          "slot": 456,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -41205,7 +40882,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 327,
+          "slot": 457,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -41254,7 +40931,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 328,
+          "slot": 458,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -41303,7 +40980,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 329,
+          "slot": 459,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -41352,7 +41029,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 330,
+          "slot": 460,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -41401,7 +41078,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 331,
+          "slot": 461,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -41450,7 +41127,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 332,
+          "slot": 462,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -41499,7 +41176,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 333,
+          "slot": 463,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -41548,7 +41225,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 334,
+          "slot": 464,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -41646,7 +41323,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 218,
+          "slot": 223,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -41695,7 +41372,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 219,
+          "slot": 225,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -41744,7 +41421,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 220,
+          "slot": 226,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -41793,7 +41470,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 221,
+          "slot": 224,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -41842,7 +41519,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 222,
+          "slot": 227,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -41891,7 +41568,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 223,
+          "slot": 228,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -41940,7 +41617,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 224,
+          "slot": 229,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -41989,7 +41666,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 225,
+          "slot": 230,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -42038,7 +41715,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 226,
+          "slot": 231,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -42087,7 +41764,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 227,
+          "slot": 232,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -42136,7 +41813,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 228,
+          "slot": 218,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -42185,7 +41862,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 229,
+          "slot": 219,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -42234,7 +41911,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 230,
+          "slot": 220,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -42283,7 +41960,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 231,
+          "slot": 221,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -42332,7 +42009,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 232,
+          "slot": 222,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -42430,7 +42107,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 234,
+          "slot": 239,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -42479,7 +42156,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 235,
+          "slot": 241,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -42528,7 +42205,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 236,
+          "slot": 242,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -42577,7 +42254,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 237,
+          "slot": 240,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -42626,7 +42303,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 238,
+          "slot": 243,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -42675,7 +42352,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 239,
+          "slot": 244,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -42724,7 +42401,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 240,
+          "slot": 245,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -42773,7 +42450,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 241,
+          "slot": 246,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -42822,7 +42499,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 242,
+          "slot": 247,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -42871,7 +42548,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 243,
+          "slot": 248,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -42920,7 +42597,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 244,
+          "slot": 234,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -42969,7 +42646,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 245,
+          "slot": 235,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -43018,7 +42695,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 246,
+          "slot": 236,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -43067,7 +42744,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 247,
+          "slot": 237,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -43116,7 +42793,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 248,
+          "slot": 238,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -43165,22 +42842,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 371,
-          "pins": [],
-          "segments": 1,
-          "bus": [
-            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
-          ],
-          "sheets": [
-            [
-              "Front_Array",
-              "LEVEL_ADC"
-            ]
-          ]
-        },
-        {
-          "page": 1,
-          "slot": 430,
+          "slot": 332,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -43189,6 +42851,21 @@
           "sheets": [
             [
               "Supervisor",
+              "LEVEL_ADC"
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 370,
+          "pins": [],
+          "segments": 1,
+          "bus": [
+            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
+          ],
+          "sheets": [
+            [
+              "Front_Array",
               "LEVEL_ADC"
             ]
           ]
@@ -43229,7 +42906,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 431,
+          "slot": 333,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -43244,7 +42921,7 @@
         },
         {
           "page": 1,
-          "slot": 525,
+          "slot": 505,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -43293,7 +42970,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 432,
+          "slot": 294,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -43308,7 +42985,7 @@
         },
         {
           "page": 1,
-          "slot": 526,
+          "slot": 506,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -43356,7 +43033,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 433,
+          "slot": 295,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -43371,7 +43048,7 @@
         },
         {
           "page": 1,
-          "slot": 527,
+          "slot": 507,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -43419,7 +43096,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 434,
+          "slot": 296,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -43434,7 +43111,7 @@
         },
         {
           "page": 1,
-          "slot": 528,
+          "slot": 508,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -43482,7 +43159,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 435,
+          "slot": 297,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -43497,7 +43174,7 @@
         },
         {
           "page": 1,
-          "slot": 529,
+          "slot": 509,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -43545,7 +43222,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 372,
+          "slot": 371,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -43608,7 +43285,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 436,
+          "slot": 298,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -43623,7 +43300,7 @@
         },
         {
           "page": 1,
-          "slot": 500,
+          "slot": 517,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -43671,7 +43348,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 437,
+          "slot": 299,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -43686,7 +43363,7 @@
         },
         {
           "page": 1,
-          "slot": 501,
+          "slot": 518,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -43734,7 +43411,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 438,
+          "slot": 300,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -43749,7 +43426,7 @@
         },
         {
           "page": 1,
-          "slot": 502,
+          "slot": 519,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -43797,7 +43474,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 439,
+          "slot": 301,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -43812,7 +43489,7 @@
         },
         {
           "page": 1,
-          "slot": 503,
+          "slot": 520,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -43860,7 +43537,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 440,
+          "slot": 302,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -43875,7 +43552,7 @@
         },
         {
           "page": 1,
-          "slot": 504,
+          "slot": 521,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -43923,7 +43600,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 441,
+          "slot": 303,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -43986,7 +43663,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 442,
+          "slot": 306,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -44001,7 +43678,7 @@
         },
         {
           "page": 1,
-          "slot": 505,
+          "slot": 522,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -44049,7 +43726,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 443,
+          "slot": 307,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -44064,7 +43741,7 @@
         },
         {
           "page": 1,
-          "slot": 506,
+          "slot": 523,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -44112,7 +43789,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 444,
+          "slot": 304,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -44178,7 +43855,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 445,
+          "slot": 305,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -44264,7 +43941,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 446,
+          "slot": 308,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -44327,7 +44004,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 447,
+          "slot": 309,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -44390,7 +44067,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 448,
+          "slot": 310,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -44453,7 +44130,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 449,
+          "slot": 311,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -44516,7 +44193,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 450,
+          "slot": 312,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -44580,7 +44257,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 451,
+          "slot": 313,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -44595,7 +44272,7 @@
         },
         {
           "page": 1,
-          "slot": 507,
+          "slot": 524,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -44645,7 +44322,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 452,
+          "slot": 314,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -44660,7 +44337,7 @@
         },
         {
           "page": 1,
-          "slot": 508,
+          "slot": 525,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -44709,7 +44386,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 453,
+          "slot": 315,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -44772,7 +44449,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 454,
+          "slot": 316,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -44835,7 +44512,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 455,
+          "slot": 317,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -44898,7 +44575,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 456,
+          "slot": 318,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -44961,7 +44638,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 126,
+          "slot": 121,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -45059,7 +44736,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 128,
+          "slot": 129,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -45108,7 +44785,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 129,
+          "slot": 130,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -45157,7 +44834,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 130,
+          "slot": 128,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -45500,7 +45177,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 137,
+          "slot": 122,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -45549,7 +45226,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 138,
+          "slot": 123,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -45598,7 +45275,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 139,
+          "slot": 124,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -45647,7 +45324,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 140,
+          "slot": 125,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -45696,7 +45373,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 141,
+          "slot": 126,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -45745,7 +45422,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 373,
+          "slot": 372,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -45760,7 +45437,7 @@
         },
         {
           "page": 1,
-          "slot": 511,
+          "slot": 528,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -45808,7 +45485,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 374,
+          "slot": 373,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -45872,22 +45549,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 375,
-          "pins": [],
-          "segments": 1,
-          "bus": [
-            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
-          ],
-          "sheets": [
-            [
-              "Front_Array",
-              "PD_SCL"
-            ]
-          ]
-        },
-        {
-          "page": 1,
-          "slot": 457,
+          "slot": 319,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -45896,6 +45558,21 @@
           "sheets": [
             [
               "Supervisor",
+              "PD_SCL"
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 362,
+          "pins": [],
+          "segments": 1,
+          "bus": [
+            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
+          ],
+          "sheets": [
+            [
+              "Front_Array",
               "PD_SCL"
             ]
           ]
@@ -45962,22 +45639,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 376,
-          "pins": [],
-          "segments": 1,
-          "bus": [
-            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
-          ],
-          "sheets": [
-            [
-              "Front_Array",
-              "PD_SDA"
-            ]
-          ]
-        },
-        {
-          "page": 1,
-          "slot": 458,
+          "slot": 320,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -45986,6 +45648,21 @@
           "sheets": [
             [
               "Supervisor",
+              "PD_SDA"
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 363,
+          "pins": [],
+          "segments": 1,
+          "bus": [
+            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
+          ],
+          "sheets": [
+            [
+              "Front_Array",
               "PD_SDA"
             ]
           ]
@@ -46051,7 +45728,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 377,
+          "slot": 374,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -46066,7 +45743,7 @@
         },
         {
           "page": 1,
-          "slot": 512,
+          "slot": 529,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -46163,7 +45840,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 335,
+          "slot": 469,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -46281,22 +45958,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 378,
-          "pins": [],
-          "segments": 1,
-          "bus": [
-            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
-          ],
-          "sheets": [
-            [
-              "Front_Array",
-              "SD_CK"
-            ]
-          ]
-        },
-        {
-          "page": 1,
-          "slot": 459,
+          "slot": 334,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -46305,6 +45967,21 @@
           "sheets": [
             [
               "Supervisor",
+              "SD_CK"
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 375,
+          "pins": [],
+          "segments": 1,
+          "bus": [
+            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
+          ],
+          "sheets": [
+            [
+              "Front_Array",
               "SD_CK"
             ]
           ]
@@ -46344,7 +46021,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 336,
+          "slot": 470,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -46393,7 +46070,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 337,
+          "slot": 465,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -46442,7 +46119,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 338,
+          "slot": 466,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -46491,7 +46168,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 339,
+          "slot": 467,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -46540,7 +46217,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 340,
+          "slot": 468,
           "pins": [],
           "segments": 1,
           "sheets": [
@@ -46589,22 +46266,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 379,
-          "pins": [],
-          "segments": 1,
-          "bus": [
-            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
-          ],
-          "sheets": [
-            [
-              "Front_Array",
-              "STATUS_DATA"
-            ]
-          ]
-        },
-        {
-          "page": 1,
-          "slot": 460,
+          "slot": 335,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -46613,6 +46275,21 @@
           "sheets": [
             [
               "Supervisor",
+              "STATUS_DATA"
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 376,
+          "pins": [],
+          "segments": 1,
+          "bus": [
+            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
+          ],
+          "sheets": [
+            [
+              "Front_Array",
               "STATUS_DATA"
             ]
           ]
@@ -46652,7 +46329,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 461,
+          "slot": 321,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -46716,7 +46393,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 462,
+          "slot": 322,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -46780,7 +46457,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 463,
+          "slot": 323,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -46843,7 +46520,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 464,
+          "slot": 324,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -46907,7 +46584,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 465,
+          "slot": 325,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -46972,7 +46649,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 466,
+          "slot": 326,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -47036,7 +46713,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 401,
+          "slot": 263,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -47099,7 +46776,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 402,
+          "slot": 264,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -47162,7 +46839,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 403,
+          "slot": 265,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -47225,7 +46902,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 404,
+          "slot": 266,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -47288,7 +46965,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 405,
+          "slot": 267,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -47351,7 +47028,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 467,
+          "slot": 327,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -47414,7 +47091,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 468,
+          "slot": 328,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -47861,7 +47538,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 406,
+          "slot": 268,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -47876,7 +47553,7 @@
         },
         {
           "page": 1,
-          "slot": 509,
+          "slot": 526,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -47951,7 +47628,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 407,
+          "slot": 269,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -47966,7 +47643,7 @@
         },
         {
           "page": 1,
-          "slot": 510,
+          "slot": 527,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -48040,7 +47717,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 408,
+          "slot": 270,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -48103,7 +47780,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 409,
+          "slot": 271,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -48166,7 +47843,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 410,
+          "slot": 272,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -48229,7 +47906,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 411,
+          "slot": 273,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -48292,22 +47969,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 380,
-          "pins": [],
-          "segments": 1,
-          "bus": [
-            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
-          ],
-          "sheets": [
-            [
-              "Front_Array",
-              "WATCHDOG_3V3"
-            ]
-          ]
-        },
-        {
-          "page": 1,
-          "slot": 469,
+          "slot": 336,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -48316,6 +47978,21 @@
           "sheets": [
             [
               "Supervisor",
+              "WATCHDOG_3V3"
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 377,
+          "pins": [],
+          "segments": 1,
+          "bus": [
+            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
+          ],
+          "sheets": [
+            [
+              "Front_Array",
               "WATCHDOG_3V3"
             ]
           ]
@@ -48404,22 +48081,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 381,
-          "pins": [],
-          "segments": 1,
-          "bus": [
-            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
-          ],
-          "sheets": [
-            [
-              "Front_Array",
-              "WIFI_SETUP_N"
-            ]
-          ]
-        },
-        {
-          "page": 1,
-          "slot": 470,
+          "slot": 337,
           "pins": [],
           "segments": 1,
           "bus": [
@@ -48428,6 +48090,21 @@
           "sheets": [
             [
               "Supervisor",
+              "WIFI_SETUP_N"
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 378,
+          "pins": [],
+          "segments": 1,
+          "bus": [
+            "{ADC0_CS_N ADC1_CS_N ADC_BCLK ADC_FS AFE_L_CS_N AFE_L_FAULT_N AFE_MISO AFE_MOSI AFE_R_CS_N AFE_R_FAULT_N AFE_SCK AUDIO_PERMIT BAY_NTC CFG_CCLK CFG_CS_N CFG_DONE CFG_DQ0 CFG_DQ1 CFG_DQ2 CFG_DQ3 CFG_PROGRAM_B CFG_TCK CFG_TDI CFG_TDO CFG_TMS CLOCK_LOCK CODEC_MISO CODEC_MOSI CODEC_SCK CORE_CLK CTRL_READY DAC0_CS_N DAC1_CS_N FAN_PWM_N FAN_TACH HOST_ALIVE HOST_DM HOST_DP J401_STM0 J401_STM1 J401_STM2 J401_STM3 J401_STM4 J401_STM5 LEVEL_ADC LOAD_OE_N LOAD_TCK LOAD_TDI LOAD_TDO LOAD_TMS MCLK MCU_ADC0_CS_N MCU_ADC1_CS_N MCU_CODEC_MISO MCU_CODEC_MOSI MCU_CODEC_SCK MCU_CTRL_READY MCU_DAC0_CS_N MCU_DAC1_CS_N MCU_HOST_ALIVE MCU_NRST MCU_SUP_CS_N MCU_SUP_IRQ_N MCU_SUP_MISO MCU_SUP_MOSI MCU_SUP_SCK MCU_USB_BCLK MCU_USB_FS MCU_USB_PLAY0 MCU_USB_PLAY1 MCU_USB_REC0 MCU_USB_REC1 OK_1V0 OUT_PERMIT PD_SCL PD_SDA PG_5V SD_CK STATUS_DATA STORE_CLK STORE_CS_N STORE_IO0 STORE_IO1 STORE_IO2 STORE_IO3 SUP_CS_N SUP_IRQ_N SUP_MISO SUP_MOSI SUP_SCK SWCLK SWDIO USB_BCLK USB_FS USB_PLAY0 USB_PLAY1 USB_REC0 USB_REC1 WATCHDOG_3V3 WIFI_SETUP_N}"
+          ],
+          "sheets": [
+            [
+              "Front_Array",
               "WIFI_SETUP_N"
             ]
           ]
@@ -54810,17 +54487,17 @@
     "fallbacks": []
   },
   "drawingSHA256": {
-    "BETTY-CORE.kicad_sch": "ea95cc3acee9ca9deef5f0856af4544ccc9e978de58ea5e842fe39edc3ebb815",
+    "BETTY-CORE.kicad_sch": "380cc2c08ce0ace37e559ebb0a83394f3d7980b207837f84dae1b20bcc1e6081",
+    "Rails.kicad_sch": "0aa677f1f803979c7dd29441a36da28dadd8d10efad75aceb8c57f65bfc1339a",
     "Timing.kicad_sch": "074c2d2202834e18e013e67c7fe120256067450373758e8ae2c9c848e211e07f",
     "Storage.kicad_sch": "0a9cbe1e8a32e9859942db976e1b18c382643a85d1158776b774be72128e27e5",
     "Boot.kicad_sch": "2f5b1d4650ffa36d0f5a743cac290daf87e1ebe941f8882c4b401812912214c6",
-    "Rails.kicad_sch": "0aa677f1f803979c7dd29441a36da28dadd8d10efad75aceb8c57f65bfc1339a",
     "Converter.kicad_sch": "c8fc9436c12e4a4d24b32a7d68d18c851792cae9e80d2a8dbbb8348ee3e6d72c",
     "Audio.kicad_sch": "d859ccdb83560843370558de578d1dd7bb5e88450eae284ba02033dc4cbcbe2b",
-    "Supervisor.kicad_sch": "3fa754f6b189152d97a3773d83810146dd6327dc59850bff5a5fc1f3ba531b62",
     "Rear_Array.kicad_sch": "51dcb71bb99234974dbbf654470499c30eac7cc0d8d487f80fb5945d416e16c9",
-    "Fabric.kicad_sch": "0970d21d1f5be3dcab0a8beb7cfccb4cd12c9a95e4605f81d24ce81a2dc4277a",
     "Front_Array.kicad_sch": "f51dcb637f60090458aff20e234071328c8784e32039eba5890b1f67d98d41bb",
+    "Supervisor.kicad_sch": "3fa754f6b189152d97a3773d83810146dd6327dc59850bff5a5fc1f3ba531b62",
+    "Fabric.kicad_sch": "0970d21d1f5be3dcab0a8beb7cfccb4cd12c9a95e4605f81d24ce81a2dc4277a",
     "BETTY-CORE.kicad_pro": "f6d345b34b3b101fc2ce54526151756058e4ec44922ed864b92ca4aa210545f4"
   },
   "plots": [
@@ -54839,13 +54516,13 @@
   "diagrams": {
     "status": "review",
     "netlistSHA256": {
-      "BETTY-CORE": "6b90e5259987cccb664123c5b8ef7d097c34d2a488a04e1ddcdc73bc19288562"
+      "BETTY-CORE": "46adf067cfc8ffd62f6cfc93696e65954bed835fea4e71696d3367d76c5b74d3"
     },
     "pdf": "handoff/block-diagrams.pdf",
     "audit": "handoff/block-diagrams.audit.json",
     "pages": 19,
     "nets": 474,
-    "pdfSHA256": "01806aa036669a22c5104e274df194d638042697c181bff3a88962e8556dcb93",
-    "auditSHA256": "b8d39e2a4bb888947cb26f5204c865cea32f3eb4a1fe0ad6f51b92921dcaaffd"
+    "pdfSHA256": "e82550e1262e4fa0681062ddad99b6a33e6d44b085a9cd1bedcb5b1a1701c5f5",
+    "auditSHA256": "b21ea5158c1051a0a038ec1616d69caca3ec37d32c94696cb618e9a7f907ccb9"
   }
 }

@@ -27,22 +27,7 @@
     "hierarchicalLabels": 52,
     "powerFlags": 0,
     "issues": {},
-    "actions": [],
-    "findings": [],
-    "tree": [
-      {
-        "file": "BETTY-BOT.kicad_sch",
-        "depth": 0,
-        "pins": 52,
-        "visiblePins": 52,
-        "noConnects": 0,
-        "illustratedPins": 0,
-        "linkedCards": 3,
-        "children": 3,
-        "busSegments": 2,
-        "wireSegments": 34
-      }
-    ]
+    "actions": []
   },
   "checks": {
     "frames": 9,
@@ -73,8 +58,20 @@
     "Page 5 · Estimated labels 7.01 pt, below 8 pt. Complete symbols retained.",
     "Page 18 · Estimated labels 5.08 pt, below 8 pt. Complete symbols retained."
   ],
+  "diagrams": {
+    "status": "review",
+    "netlistSHA256": {
+      "BETTY-BOT": "8efe7c79c31fb2f9bd114322a732e1280bfa3049be9e5727fcb26940f77eb48b"
+    },
+    "pdf": "../handoff/block-diagrams.pdf",
+    "audit": "../handoff/block-diagrams.audit.json",
+    "pages": 4,
+    "nets": 28,
+    "pdfSHA256": "56bed1da5756f1ba2439bf8f468dbb9a89c9bc906c0dd78b6ada6c84b955413c",
+    "auditSHA256": "bd2f572fabb6c9f4ffb110c88524f3e2df692ffbe1668c36b33571bafd41910e"
+  },
   "artifacts": {
     "detail-views.pdf": "bb0545d7eeffcb195bca6604593c31ce4821afdac63076e623d8cb81c509342b",
-    "review-manifest.json": "f4628a42c559f01a1633dbc7ac3b01b82fdf99ed3757a0a2d48f447bb4b8a34d"
+    "review-manifest.json": "7be78230ea58df979acab3be5ddc07396ee2d4726112f0bdda7454880a2d938d"
   }
 }

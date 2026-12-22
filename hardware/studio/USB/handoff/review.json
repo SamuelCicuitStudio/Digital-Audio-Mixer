@@ -539,10 +539,35 @@
     }
   ],
   "bypassReview": [],
-  "electricalFindings": [],
+  "electricalFindings": [
+    {
+      "code": "footprint_link_issues",
+      "severity": "warning",
+      "message": "The current configuration does not include the footprint library 'BETTY'",
+      "path": "/",
+      "sheets": [
+        "BETTY-USB"
+      ],
+      "pins": [],
+      "nets": [],
+      "connectedPins": []
+    }
+  ],
+  "diagrams": {
+    "status": "review",
+    "netlistSHA256": {
+      "BETTY-USB": "fdf7a2a7dfc89539027b17e903f97390020c39856f79431051b62de789c9ede2"
+    },
+    "pdf": "block-diagrams.pdf",
+    "audit": "block-diagrams.audit.json",
+    "pages": 4,
+    "nets": 20,
+    "pdfSHA256": "10f3340c3f152e2b5d8f4a952408f1410dd66cc889f413f22bf5f576be9ffe3b",
+    "auditSHA256": "5f5382d5e601b0d46982d8d82757667bfd7d68e647e6ed2e4bb4547e5468d0f5"
+  },
   "erc": {
     "errors": 0,
-    "warnings": 0,
+    "warnings": 1,
     "exclusions": 0,
     "ignoredChecks": [
       "single_global_label",
@@ -589,8 +614,8 @@
   "withoutTerminals": [],
   "sources": {
     "BETTY-USB.kicad_sch": "64facded6caae590c339049e81168280a6ca56d5a41b63aa2d72602e40cfc9fb",
-    "BETTY-USB.kicad_pro": "7468754e5016e3d0212dcac71bf49707ca0bcc18c452d6d14531d72cb12ef1d4",
-    "report.json": "de0ab2f5a68f37bc0774658a39122883aa01b2028e0b0c030556afe58507290e",
+    "BETTY-USB.kicad_pro": "ed37ef9d3e0e1c365d9dd72aa9e6dfb99640598f49985e4f3354290f0104e779",
+    "report.json": "9beba2898b224fdfcacecb0e3d907c3a3e172f3fb20339fba0b025161cf21d69",
     "netlist.xml": "fdf7a2a7dfc89539027b17e903f97390020c39856f79431051b62de789c9ede2",
     "fp-lib-table": "f7eb78b6c0d45179580422e1871adcc6f01c18e68226049e6998c2ca9eb26960",
     "sym-lib-table": "94a255629829f61c1436f8167af9fa6e646a0cd44492ac2985eb6b9ff25f6ce4",
@@ -603,9 +628,11 @@
     "designerNotes": null
   },
   "artifacts": {
-    "BETTY-USB.pdf": "94c985fa87bb648868ace05d7f0919c133b825deca8e8d3f1cb19cf5e1a23e39",
+    "BETTY-USB.pdf": "ec8d61c2a622aadc100461b9622ddb793f78308fae7ac3288b9cd89dd47b18cd",
+    "block-diagrams.audit.json": "5f5382d5e601b0d46982d8d82757667bfd7d68e647e6ed2e4bb4547e5468d0f5",
+    "block-diagrams.pdf": "10f3340c3f152e2b5d8f4a952408f1410dd66cc889f413f22bf5f576be9ffe3b",
     "bom.csv": "924030ff2a4ca684ed289311072be8eeac7a2024765bbd4c6f846b091d174f30",
-    "erc.json": "26382824af135083f1a6203412d16f5d24fa3a718643352022cf09dc9c593bc5",
+    "erc.json": "0466cdb5716df0e51176ec5f768f28c9517baff5fedca04bb750a5a4310862da",
     "placement.json": "086dcca8808119fd9573e508c1a81cef1adef95810a32d78c8e0ca4e7c06c362",
     "terminals.csv": "409855be82ff3ba4742f322a6eb7ae70bb75a4c4d3d3c85246b8a5cbab32ecb2"
   },
@@ -623,7 +650,19 @@
     "components": 12,
     "warnings": 4,
     "links": 77,
-    "seconds": 3.347
+    "diagrams": {
+      "status": "review",
+      "netlistSHA256": {
+        "BETTY-USB": "fdf7a2a7dfc89539027b17e903f97390020c39856f79431051b62de789c9ede2"
+      },
+      "pdf": "../handoff/block-diagrams.pdf",
+      "audit": "../handoff/block-diagrams.audit.json",
+      "pages": 4,
+      "nets": 20,
+      "pdfSHA256": "10f3340c3f152e2b5d8f4a952408f1410dd66cc889f413f22bf5f576be9ffe3b",
+      "auditSHA256": "5f5382d5e601b0d46982d8d82757667bfd7d68e647e6ed2e4bb4547e5468d0f5"
+    },
+    "seconds": 0.993
   },
   "engineeringReview": "../review/detail-views.pdf"
 }
