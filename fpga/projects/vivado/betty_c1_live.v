@@ -110,13 +110,16 @@ module betty_c1_live(
     // J19 is an MRCC in bank 15 with all five front PHY inputs.
     // Share one regional clock between IDDR capture and packet RAM writes.
     // The global clock tree consumed the receive hold margin in run 04.
-    wire front_rx_clk;
+    wire front_rx_clk,front_capture_clk;
 `ifdef SYNTHESIS
     wire front_rx_pad;
     IBUF front_rx_input (.I(NET_RX_CLK), .O(front_rx_pad));
+    // Keep only the five bank 15 IDDRs on the low-latency I/O clock.
+    BUFIO front_rx_io (.I(front_rx_pad), .O(front_capture_clk));
     BUFR #(.BUFR_DIVIDE("BYPASS"), .SIM_DEVICE("7SERIES")) front_rx_region (
         .I(front_rx_pad), .CE(1'b1), .CLR(1'b0), .O(front_rx_clk));
 `else
+    assign front_capture_clk = NET_RX_CLK;
     assign front_rx_clk = NET_RX_CLK;
 `endif
     (* ASYNC_REG="TRUE", SHREG_EXTRACT="NO" *) reg [22:0] pads0,pads;
@@ -154,7 +157,7 @@ module betty_c1_live(
             session_left<=data==32'h50434d01 ? 25'd25000000 : 0;
         else if(session) session_left<=session_left-1'b1;
     end
-    rgmii_rx front_rx(front_rx_clk,CORE_CLK,hard_reset || !net_up,
+    rgmii_rx front_rx(front_rx_clk,front_capture_clk,CORE_CLK,hard_reset || !net_up,
         {NET_RX_D3,NET_RX_D2,NET_RX_D1,NET_RX_D0},NET_RX_CTRL,net_rx,net_in,);
     rgmii_tx front_tx(CORE_CLK,hard_reset || !net_up,net_tx,net_out,
         NET_GTX_CLK,NET_TX_CTRL,{NET_TX_D3,NET_TX_D2,NET_TX_D1,NET_TX_D0});

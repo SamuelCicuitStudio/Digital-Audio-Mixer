@@ -27,7 +27,7 @@ module rgmii_loop_tb #(parameter LIVE=0);
     reg corrupt=0;
     rgmii_tx launch(clk,rst,tx_valid,tx_byte,forwarded,control,pins);
     wire #2 delayed=forwarded;
-    rgmii_rx capture(delayed,core,rst,pins^{3'b000,corrupt},control,rx_valid,rx_byte,dropped);
+    rgmii_rx capture(delayed,delayed,core,rst,pins^{3'b000,corrupt},control,rx_valid,rx_byte,dropped);
     wire management,tail,audio,malformed,refused;
     wire [63:0] tag;
     wire [(LIVE ? 40 : 24*N)-1:0] decoded;

@@ -3,7 +3,7 @@
 // Gigabit only. Supply a buffered, phase-aligned PHY clock. The supervisor
 // must assert clear on loss of link, speed change or management reset.
 module rgmii_rx(
-    input wire rx_clk, core_clk, clear,
+    input wire rx_clk, capture_clk, core_clk, clear,
     input wire [3:0] rxd,
     input wire rx_ctl,
     output reg valid,
@@ -19,14 +19,14 @@ module rgmii_rx(
     genvar i;
     generate for(i=0;i<5;i=i+1) begin: input_ddr
         IDDR #(.DDR_CLK_EDGE("SAME_EDGE_PIPELINED"),.SRTYPE("ASYNC")) capture(
-            .C(rx_clk),.CE(1'b1),.D(pads[i]),.R(rx_rst),.S(1'b0),
+            .C(capture_clk),.CE(1'b1),.D(pads[i]),.R(rx_rst),.S(1'b0),
             .Q1(rising[i]),.Q2(falling[i]));
     end endgenerate
 `else
     reg [4:0] low,high,rising,falling;
-    always @(negedge rx_clk or posedge rx_rst)
+    always @(negedge capture_clk or posedge rx_rst)
         if(rx_rst) high<=0; else high<=pads;
-    always @(posedge rx_clk or posedge rx_rst)
+    always @(posedge capture_clk or posedge rx_rst)
         if(rx_rst) begin low<=0; rising<=0; falling<=0; end
         else begin low<=pads; rising<=low; falling<=high; end
 `endif
@@ -41,10 +41,14 @@ module rgmii_rx(
     wire full,empty;
     wire [12:0] descriptor;
     wire commit=inside_frame && !dv && !bad && !full && length>=72;
-    wire [10:0] size=descriptor[10:0];
+    // The synchronized FIFO empty flag qualifies the bundled data. Capture
+    // once in the core domain before using it for BRAM addressing or pop.
+    reg [12:0] current;
+    reg loaded;
+    wire [10:0] size=current[10:0];
     reg [10:0] offset;
     reg [3:0] gap;
-    wire reading=!empty && gap==0 && !core_rst;
+    wire reading=loaded && gap==0 && !core_rst;
     wire finish=reading && offset==size-1'b1;
     // Only a completed frame crosses the domain boundary. Hold the FIFO
     // head until the last byte has been read so the bank cannot be reused.
@@ -56,7 +60,9 @@ module rgmii_rx(
     always @(posedge rx_clk)
         if(!rx_rst && armed && dv && !full && !bad && length<1526)
             bytes[{bank,length}]<={falling[3:0],rising[3:0]};
-    always @(posedge rx_clk or posedge rx_rst) begin
+    // Reset the write address counters synchronously in the PHY domain.
+    // release_rx holds reset through the first clocks after a stopped PHY.
+    always @(posedge rx_clk) begin
         if(rx_rst) begin
             armed<=0; primed<=0; inside_frame<=0; length<=0;
             bank<=0; bad<=0; dropped_rx<=0;
@@ -78,11 +84,17 @@ module rgmii_rx(
     // Synchronous read, one uninterrupted byte per core clock. mac_rx
     // receives preamble and FCS and remains responsible for CRC validation.
     always @(posedge core_clk)
-        if(reading) data<=bytes[{descriptor[12:11],offset}];
-    always @(posedge core_clk or posedge core_rst) begin
-        if(core_rst) begin offset<=0; valid<=0; gap<=0; end
+        if(reading) data<=bytes[{current[12:11],offset}];
+    always @(posedge core_clk or posedge core_rst)
+        if(core_rst) valid<=0;
+        else valid<=reading;
+    always @(posedge core_clk) begin
+        if(core_rst) begin offset<=0; loaded<=0; gap<=0; end
         else begin
-            valid<=reading;
+            if(!loaded && !empty) begin
+                current<=descriptor;
+                loaded<=1;
+            end else if(finish) loaded<=0;
             if(gap!=0) gap<=gap-1'b1;
             if(finish) begin offset<=0; gap<=12; end
             else if(reading) offset<=offset+1'b1;

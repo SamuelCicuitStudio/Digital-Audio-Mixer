@@ -7,7 +7,11 @@ module rgmii_rx_tb;
     wire [7:0] data;
     always #4 rx=~rx;
     always #4.013 if(run) core=~core;
-    rgmii_rx dut(rx,core,clear,pins,ctl,valid,data,drop);
+    // Exercise the regional clock arriving after the input capture clock.
+    // Loopback tests also exercise coincident clocks.
+    wire regional;
+    assign #0.6 regional = rx;
+    rgmii_rx dut(regional,rx,core,clear,pins,ctl,valid,data,drop);
     integer expected[0:31],sizes[0:31];
     integer sent=0,received=0,pos=0,idle=0,drops=0;
     always @(negedge rx) if(drop) drops=drops+1;
