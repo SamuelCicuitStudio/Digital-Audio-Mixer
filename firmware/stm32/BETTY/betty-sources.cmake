@@ -25,7 +25,7 @@ else()
         betty_add_generated(STM32_Drivers "${hal_dir}/stm32h7rsxx_hal_${module}.c")
     endforeach()
     # Keep the target/listen HAL within the internal flash budget in Debug.
-    set_property(SOURCE "${hal_dir}/stm32h7rsxx_hal_i2c.c"
+    set_property(SOURCE "${hal_dir}/stm32h7rsxx_hal_i2c.c" "${hal_dir}/stm32h7rsxx_hal_sdio.c"
         TARGET_DIRECTORY STM32_Drivers APPEND PROPERTY COMPILE_OPTIONS "$<$<CONFIG:Debug>:-Os>")
     include("${CMAKE_CURRENT_LIST_DIR}/../../../protocol/control-wire.cmake")
     betty_control_wire(${CMAKE_PROJECT_NAME})

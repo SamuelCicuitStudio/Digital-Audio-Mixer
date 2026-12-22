@@ -5,9 +5,27 @@
 
 struct radio_link {
     uint32_t changed_ms;
+    uint32_t started_ms;
+    uint8_t step, packet[4];
     uint8_t heartbeat, sequence;
     bool sampled, present;
 };
-// Poll every 250 ms from the radio task. Presence is diagnostic only.
-bool radio_poll(struct radio_link *link, c5_transfer transfer, void *bus,
-                uint32_t now, enum betty_lamp lamp);
+struct radio_start {
+    struct c5_function function;
+    uint32_t started_ms;
+};
+// Begin after selection with a fresh state. Failure requires a new selection.
+enum c5_phase radio_start_step(struct radio_start *start, void *bus, uint32_t now);
+// Start every 250 ms. While pending, call once per supervisor iteration.
+enum radio_result { RADIO_PENDING, RADIO_INACTIVE, RADIO_SENT };
+enum radio_result radio_step(struct radio_link *link, c5_transfer transfer, void *bus,
+                             uint32_t now, enum betty_lamp lamp);
+
+struct radio_service {
+    struct radio_start start;
+    struct radio_link link;
+    uint32_t poll_ms;
+    bool polling;
+};
+void radio_service_tick(struct radio_service *s, void *bus, bool selected,
+                        uint32_t now, enum betty_lamp lamp);

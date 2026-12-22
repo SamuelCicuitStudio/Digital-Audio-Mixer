@@ -37,6 +37,7 @@
 #include "FX3/fx_target.h"
 #include "Level/level_adc.h"
 #include "fx_supervisor_service.h"
+#include "radio_status_service.h"
 #include "live_spi.h"
 #include "fpga_hal.h"
 #include "tps25751.h"
@@ -247,6 +248,16 @@ int main(void)
     fx_target_rearm();
     sample_bay(HAL_GetTick());
     service_supervisor();
+    static struct radio_service radio;
+    uint32_t radio_now = HAL_GetTick();
+    bool selected = HAL_GPIO_ReadPin(RADIO_EN_GPIO_Port, RADIO_EN_Pin) == GPIO_PIN_SET &&
+                    hsdio1.State == HAL_SDIO_STATE_READY;
+    const struct betty_indications indications = {
+      .fresh = fan.started && radio_now - fan.sampled_ms < 250u,
+      .fault = fan.status == PROBE_FAULT || fan.status == FAN_FAULT || fan.status == OVER_TEMP,
+      .restricted = !load_request.fpga || load_request.limited
+    };
+    radio_service_tick(&radio, &hsdio1, selected, radio_now, betty_front_status(&indications));
     static uint32_t last_level;
     uint32_t level_now = HAL_GetTick();
     if (level_now - last_level >= 20u) {
