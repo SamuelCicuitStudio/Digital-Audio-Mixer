@@ -300,6 +300,18 @@ def check_usb_harness(table):
             "USB cable endpoints")
 
 
+def check_filtered_supplies(intent, parts, pins):
+    flags = {f"F{i:02}_VDN": f"U{103 + i * 10}" for i in range(1, 13)}
+    require(intent.get("powerFlags") == flags, "Review MAIN supply assertions")
+    for rail, owner in flags.items():
+        require(parts[owner][0] == "PGA2500IDBR" and pins[owner, "14"] == rail,
+                f"Incorrect {owner} negative supply")
+        local = [p for p in intent["components"] if rail in p["between"] and not p.get("dnp")]
+        for kind, value, peer in (("R", "10R", "AVN5"), ("C", "100n", "GND")):
+            require(sum(p["kind"] == kind and p["value"] == value and peer in p["between"]
+                        for p in local) == 1, f"Check {rail} {value} connection to {peer}")
+
+
 def carrier(source):
     data = json.loads(source.read_text(encoding="utf-8-sig"))
     require((data["name"], data["revision"]) == ("BETTY-MAIN", "C3"), "Expected MAIN C3")
@@ -323,6 +335,7 @@ def carrier(source):
                 key = (ref, str(pad))
                 require(key not in pins, f"Repeated pad {key}")
                 pins[key] = signal
+    check_filtered_supplies(data["intent"], parts, pins)
     ownership = rows("ownership.csv")
     owners = {p["reference"] for p in ownership if p["board"] == "MAIN"}
     require(set(parts) == owners | set(SOCKETS), "Wrong MAIN partition")
