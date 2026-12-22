@@ -40,6 +40,7 @@ else()
         "${drivers}/ESP32C5/c5_sdio.c" "${services}/radio_status_service.c"
         "${drivers}/FX3/fx_target.c"
         "${drivers}/Cooling/cooling_hal.c"
+        "${drivers}/Level/level_adc.c"
         "${drivers}/Cirrus/cirrus.c" "${drivers}/Cirrus/cirrus_hal.c"
         "${drivers}/FPGA/live_spi.c" "${drivers}/FPGA/fpga_hal.c"
         "${drivers}/DP83867/phy.c" "${drivers}/TPS25751/tps25751.c" "${drivers}/TPS25751/snapshot.c"

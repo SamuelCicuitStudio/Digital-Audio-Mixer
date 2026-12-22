@@ -40,6 +40,8 @@ fixture(adapters ${d}/FPGA/fpga_hal.c ${d}/PGA2500/pga2500_hal.c
         ${d}/Cirrus/cirrus_hal.c ${d}/TPS25751/tps25751.c ${d}/TCA9535/tca9535.c)
 target_include_directories(adapters PRIVATE fakes)
 fixture(fan ${d}/Cooling/cooling_hal.c)
+fixture(level ${d}/Level/level_adc.c)
+target_include_directories(level PRIVATE fakes)
 target_include_directories(fan PRIVATE fakes)
 fixture(target_bus ${d}/FX3/fx_target.c)
 target_include_directories(target_bus PRIVATE fakes)

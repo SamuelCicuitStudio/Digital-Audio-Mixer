@@ -35,6 +35,7 @@
 #include "cooling.h"
 #include "cooling_hal.h"
 #include "FX3/fx_target.h"
+#include "Level/level_adc.h"
 #include "fx_supervisor_service.h"
 #include "live_spi.h"
 #include "fpga_hal.h"
@@ -78,6 +79,9 @@ static volatile uint32_t live_probe_power, live_probe_limited;
 static volatile enum setup_action last_setup_action;
 
 static struct cooling fan;
+// Debug only. A valid conversion cannot prove that W04 is connected.
+static volatile uint16_t level_raw;
+static volatile bool level_valid;
 static volatile struct cooling fan_telemetry;
 static volatile struct plan load_request;
 static volatile struct dc_monitor dc_telemetry;
@@ -228,6 +232,7 @@ int main(void)
   MX_I2C2_Init();
   /* USER CODE BEGIN 2 */
   (void)cooling_hw_start();
+  (void)level_adc_start();
   (void)fx_target_start(supervisor_response);
 
   /* USER CODE END 2 */
@@ -242,6 +247,16 @@ int main(void)
     fx_target_rearm();
     sample_bay(HAL_GetTick());
     service_supervisor();
+    static uint32_t last_level;
+    uint32_t level_now = HAL_GetTick();
+    if (level_now - last_level >= 20u) {
+      last_level = level_now;
+      uint16_t raw;
+      level_valid = false;
+      bool valid = level_adc_read(&raw);
+      level_raw = raw;
+      level_valid = valid;
+    }
     if (pd_probe_requested) {
       pd_probe_requested = false;
       pd_telemetry = betty_pd_observe(&pd_monitor, u5_read, &hi2c1);

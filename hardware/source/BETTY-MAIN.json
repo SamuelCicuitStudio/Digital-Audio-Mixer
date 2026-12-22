@@ -21,7 +21,7 @@
     {
       "kind": "pcb",
       "ref": "J104",
-      "text": "HP J3.2 through W04 to LEVEL_ADC via the CORE array."
+      "text": "HP J3.2 via W04. R704 pulls LEVEL_ADC low if unplugged."
     },
     {
       "kind": "pcb",
@@ -57075,6 +57075,25 @@
           "Footprint": "Capacitor_SMD:C_0603_1608Metric"
         },
         "support": "U404"
+      },
+      {
+        "ref": "R704",
+        "kind": "R",
+        "value": "100K",
+        "between": [
+          "LEVEL_ADC",
+          "GND"
+        ],
+        "fields": {
+          "Manufacturer": "Yageo",
+          "MPN": "RC0603FR-07100KL",
+          "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-07100KL",
+          "Package": "0603",
+          "Tolerance": "1%",
+          "Power": "0.1W",
+          "Voltage": "75V",
+          "Footprint": "Resistor_SMD:R_0603_1608Metric"
+        }
       }
     ],
     "autoSupport": false,

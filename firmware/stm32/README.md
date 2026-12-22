@@ -33,6 +33,7 @@ Keep the CubeMX vendor tree in BETTY/Drivers. The application owns Drivers along
 | Interface | Device and driver | Current scope |
 | --- | --- | --- |
 | I2C2 | [FX3 supervisor link](../../hardware/docs/USB-REVIEW.md#computer-supervisor-exchange) | PB10 and PB11 on J402.F10 and F9. The IOC and HAL initialization were edited together. Check address 0x32 and AF4 after CubeMX regeneration. The [I2C2 target](Drivers/FX3/fx_target.c) listens at startup. Its current decision always denies permission while qualification is pending. |
+| ADC1 | [PHONES LEVEL](Drivers/Level/level_adc.c) | PA0 on U2 M1, 12-bit single conversion every 20 ms. Debugger telemetry only. Invalid reads clear the value and validity flag. |
 | TIM4, EXTI11, ADC2 | [Fan and inlet sensor](Drivers/Cooling/cooling_hal.c) | Counts tach edges, inverts PWM for U90 and samples the probe. [Cooling policy](Policy/cooling.c) evaluates faults and requests full speed during qualification. |
 | SPI1 | [U1 FPGA](Drivers/FPGA/live_spi.c) | Eight-byte framed exchange and coherent register snapshot. [HAL adapter](Drivers/FPGA/fpga_hal.c) owns the transfer. |
 | Via U1 | [U20 DP83867](Drivers/DP83867/phy.c) | MDIO over FPGA registers. Link supervision runs separately from network audio. |
@@ -84,3 +85,9 @@ The [register fixture](tests/pd_monitor.c) rejects source events, role swaps, un
 Use the Boot image with U88 in standard SPI mode. Set `u88_probe_address` to the byte offset and then set `u88_probe_requested` in the debugger. Wait for the loop to complete before checking `u88_probe_valid`. Ignore old bytes on failure. Successful reads put 16 bytes in `u88_probe_bytes`. The application image has no access through this driver.
 
 The [Winbond W25Q512JV datasheet](https://www.mouser.com/datasheet/2/949/W25Q512JV_SPI_RevB_06252019_KMS-2487502.pdf) identifies the IQ variant in section 8.1.1. The driver requires EF 40 20, rejects a busy device and uses 0Ch with a four-byte address and eight dummy clocks per section 8.2.13. The [host fixture](tests/storage.c) checks command fields and error handling. Check CS timing, clock rate, actual bytes and recovery from warm reset on hardware. No mode changes, erases or writes are issued.
+
+## PHONES LEVEL verification
+
+The HP 10 kOhm linear RV1 wiper reaches MAIN J104.2 through W04. R229 (1 kOhm) feeds C345 (100 nF) and CORE J401.F10 via J301.F10. MAIN C3 source adds R704 (100 kOhm) from LEVEL_ADC to ground. Inspect the regenerated MAIN netlist before assembly. An unplugged W04 gives a nominal 10 ms discharge time constant with the MAIN and CORE connector seated. The 100 kOhm load reduces the ideal midpoint to 48.31% of reference and the high endpoint to 99.01%. These are circuit estimates before ADC loading, tolerances and leakage.
+
+Check `level_valid` and `level_raw` together. A high reading cannot distinguish a broken ground wire from the knob at maximum. Verify the physical minimum direction, open wires, start-up transients and ADC reference before connecting a gain policy. No conversion controls live gain. The [test](tests/level.c) covers every 12-bit result, invalid data, calibration failure and conversion errors.

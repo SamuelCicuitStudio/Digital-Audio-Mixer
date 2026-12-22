@@ -231,6 +231,8 @@ def check_fx3_bypass(components, pins, assignments):
 def check_retained(pins, ownership):
     retained = {p["reference"] for p in ownership if p["board"] == "MAIN"
                 and Path(p["source_sheet"]).stem not in PORT_SHEETS}
+    # C3 adds one independently checked load. Preserve the original pin digest.
+    retained.remove("R704")
     lines = sorted(f"{r} {p} {n or ''}" for (r, p), n in pins.items() if r in retained)
     require(len(retained) == 1406 and len(lines) == 5389 and
             hashlib.sha256("\n".join(lines).encode()).hexdigest() == UNCHANGED_MAIN,
@@ -307,6 +309,9 @@ def carrier(source):
     ownership = rows("ownership.csv")
     owners = {p["reference"] for p in ownership if p["board"] == "MAIN"}
     require(set(parts) == owners | set(SOCKETS), "Wrong MAIN partition")
+    require(parts["R704"][0] == "RC0603FR-07100KL" and not parts["R704"][2]
+            and {p:v for (r,p),v in pins.items() if r=="R704"} == {"1":"LEVEL_ADC","2":"GND"},
+            "LEVEL needs a populated 100k pull-down at the ADC")
     check_retained(pins, ownership)
     check_boot(parts, pins)
     check_fx3_power(parts, pins)
