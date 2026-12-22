@@ -29,9 +29,22 @@ The [partition table](partitions.csv) places key storage at 0x3F0000. Earlier de
 
 After building the apps, run `python -B scripts/firmware/esp32/tests/verify_web.py firmware/esp32/build --flutter software/BETTY-Control/build` from the checkout. The checker reads the file data from both generated SPIFFS images and compares each decoded asset with the Windows and APK payloads. Use the actual ESP-IDF build directory when working out of tree.
 
+## Physical recovery
+
+The [SW1 worker](main/recovery.c) runs outside the heartbeat loop. A queue receipt never grants a session. No remote command invokes it. Development defaults leave encrypted NVS disabled, so recovery cannot start a hotspot on a stock development image. Production requires protected NVS, flash encryption and a provisioned per-unit profile. The worker refuses plain storage and never formats NVS on failure.
+
+| SW1 release | AP profile | Changes to storage |
+| --- | --- | --- |
+| 5 to under 15 seconds | Saved network profile, or onboarding if absent | None |
+| 15 seconds or longer | Unit onboarding profile | Clear only the network namespace after the Wi-Fi driver accepts startup |
+
+The NVS namespaces are **network** and **onboarding**. Each AP profile uses string keys **ssid** (1–31 bytes) and **password** (8–63 bytes). Factory credentials must be unique per unit. The recovery AP uses WPA2-PSK, channel 1 and up to four clients as initial implementation settings. Wi-Fi driver configuration stays in RAM. Pairing and audio data must never reside in the resettable network namespace.
+
+The [native tests](tests/recovery.c) simulate the storage and radio APIs. Compile with GCC C11 and CONFIG_NVS_ENCRYPTION set to 0 and 1. Hardware qualification must confirm the actual AP starts, a client can connect, recovery preserves pairing and scenes, and the unit can report completion to U2. A driver return code alone cannot establish these results. The worker does not yet start the authenticated console, join a venue or restore stored profiles at boot.
+
 ## Front lamp status
 
-The [supervisor format](../README.md) reserves shared registers 6–9 on the [ESP-IDF SDIO slave](https://docs.espressif.com/projects/esp-idf/en/v5.5.1/esp32c5/api-reference/peripherals/sdio_slave.html). U3 checks sequence progress and indication integrity for local inspection. Missing or stale information reads as unknown. This direction carries a display value only. The STM32 evaluates COMPUTER audio independently of the HOST accessory budget. FX3 exchanges DAW audio with the FPGA. No STATUS output, gate or USB switch is assigned to U3. Registers 10 and 11 carry the local recovery request and receipt. U3 records a single event until U2 clears the request. The receipt does not confirm hotspot availability or restoration of network defaults. Runtime transmission and app delivery are still pending.
+The [supervisor format](../README.md) reserves shared registers 6–9 on the [ESP-IDF SDIO slave](https://docs.espressif.com/projects/esp-idf/en/v5.5.1/esp32c5/api-reference/peripherals/sdio_slave.html). U3 checks sequence progress and indication integrity for local inspection. Missing or stale information reads as unknown. This direction carries a display value only. The STM32 evaluates COMPUTER audio independently of the HOST accessory budget. FX3 exchanges DAW audio with the FPGA. No STATUS output, gate or USB switch is assigned to U3. Registers 10 and 11 carry the local recovery request and receipt. U3 queues one physical event per asserted request and waits for U2 to clear it before accepting another. The receipt does not confirm hotspot availability or restoration of network defaults. Runtime transmission and app delivery are still pending.
 
 ## Wireless service requirements
 

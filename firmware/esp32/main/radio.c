@@ -1,15 +1,13 @@
 // SPDX-License-Identifier: MIT
-// BETTY ESP32-C5 transport bring-up. Advertise protocol presence only.
-// No radio credentials, remote write permissions or output commands.
+// BETTY ESP32-C5 mailbox and local recovery. No remote write permissions.
 #include "sdkconfig.h"
 #include "web_console.h"
+#include "recovery.h"
 #include "esp_log.h"
 #include "../../../protocol/radio_status.h"
 
 // Local inspection only. The radio never submits transport decisions.
 static volatile enum betty_lamp supervisor_indication;
-// Latest physical event for inspection until the network manager consumes it.
-static volatile enum betty_sw1 physical_request;
 #include "driver/sdio_slave.h"
 #include "esp_err.h"
 #include "esp_idf_version.h"
@@ -59,6 +57,7 @@ void app_main(void)
     for (unsigned i = 1; i < sizeof ident; ++i)
         ESP_ERROR_CHECK(sdio_slave_write_reg(i, ident[i]));
     ESP_ERROR_CHECK(sdio_slave_write_reg(0, ident[0]));
+    if (!recovery_start()) ESP_LOGW("BETTY", "SW1 worker unavailable");
     uint8_t beat = 0;
     for (;;) {
         ESP_ERROR_CHECK(sdio_slave_write_reg(BTY_BEAT, ++beat));
@@ -67,7 +66,7 @@ void app_main(void)
             payload[i] = sdio_slave_read_reg(BTY_SEQUENCE+i);
         supervisor_indication = betty_lamp_poll(&reader, payload, sdio_slave_read_reg(BTY_SEQUENCE));
         enum betty_sw1 event = betty_sw1_receive(&receipt, sdio_slave_read_reg(BTY_SW1_REQUEST));
-        if (event != BTY_IDLE) physical_request = event;
+        if (event != BTY_IDLE && !recovery_submit(event)) receipt = BTY_IDLE;
         ESP_ERROR_CHECK(sdio_slave_write_reg(BTY_SW1_RECEIPT, receipt));
         vTaskDelay(pdMS_TO_TICKS(250));
     }
