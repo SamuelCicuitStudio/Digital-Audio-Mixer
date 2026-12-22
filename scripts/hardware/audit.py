@@ -35,15 +35,19 @@ def source_map(board):
         parts[ref] = entry["fields"]
         require(all(parts[ref].get(k) for k in ("Manufacturer", "MPN", "Datasheet")), "Order identity " + ref)
 
-    for dev in board["intent"]["devices"]:
+    models = [board["intent"]] if "intent" in board else [b["model"] for b in board["blocks"]]
+    for dev in (d for model in models for d in model["devices"]):
         ref = dev["reference"]
-        part(ref, dev)
+        if "fields" in dev:
+            part(ref, dev)
+        else:
+            part(ref, {"fields": {**dev["ic_fields"], "Footprint": dev["footprint"]}})
         for pin in dev["pins"]:
             p, n = (pin[0], pin[2]) if isinstance(pin, list) else (pin["number"], pin.get("net"))
             key = f"{ref}.{p}"
             require(key not in pads, "Repeated contact " + key)
             pads[key] = n
-    for item in board["intent"]["components"]:
+    for item in (c for model in models for c in model["components"]):
         ref = item["ref"]
         part(ref, item)
         for p, n in enumerate(item["between"], 1):

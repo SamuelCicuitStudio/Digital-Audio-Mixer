@@ -32,6 +32,9 @@ def check(board):
     hashes = manifest["fingerprints"]
     summary = read(board / "summary.json")
     verify(board, {"source.json": summary["sourceSHA256"]})
+    # A self-consistent publication may still be stale after a same-revision edit.
+    if read(board / "source.json") != target:
+        errors.add("published source differs from authored project")
     if set(hashes["native"]) != set(report["drawingSHA256"]):
         errors.add("inconsistent native drawing inventory")
     if manifest["sourceSheets"] != len(report["sheets"]):
