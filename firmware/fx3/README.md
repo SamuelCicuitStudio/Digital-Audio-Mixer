@@ -118,6 +118,12 @@ The [RTL](../../fpga/rtl/audio_interfaces/fx3_pcm.v) targets a custom FX3 GPIF I
 
 The [pin study](../../fpga/constraints/vivado/fx3.xdc) uses 21 provisional CORE pins. The [RTL test](../../fpga/tests/fx3_pcm_tb.v) checks sample order and queue behavior. The timing budget is provisional. [AN65974](https://www.infineon.com/assets/row/public/documents/24/42/infineon-an65974-designing-with-the-ez-usb-fx3-slave-fifo-interface-applicationnotes-en.pdf) uses a different master arrangement. Its state machine cannot be loaded unchanged.
 
+## COMPUTER attachment
+
+The ARM build links [the attachment sequence](attach.c) against the installed SDK. The boot self-test leaves the port disconnected. A board worker still needs a provisioned identity and live evidence of VBUS, authorized power, clock lock, channel count and sample rate. A structurally valid VID and PID alone do not establish ownership.
+
+Keep one zero-initialized attachment alive across all callbacks. Call fx_attach once after qualification. Pass the descriptor current separately from the negotiated PD budget. Call fx_service continuously with fresh evidence, including while the DAW is idle. A false return can mean no active alternate. Inspect the state before proceeding. Power or clock loss and profile changes require a new attachment. Retry fx_detach in FX_CLEANUP before reusing storage. The [host fixture](test_attach.c) substitutes SDK calls and checks ordered cleanup, retry and grant withdrawal.
+
 ## Remaining gates
 
 Measure the GPIF II state machine on hardware. Bind the actual clock and power evidence, run the worker against physical USB endpoints, provision an identity and test enumeration at both speeds. Verify clock requests and asynchronous feedback from the actual mixer clock. Prove reset coordination and queue fault reporting, test concurrent capture and playback, and check AC and PD startup, attach and detach. Verify SPI boot, USB recovery, signed updates and rollback. The [Infineon SDK](https://www.infineon.com/design-resources/development-tools/sdk/usb-controllers-sdk/ez-usb-fx3-software-development-kit) is required for the device build. There is no release image yet.

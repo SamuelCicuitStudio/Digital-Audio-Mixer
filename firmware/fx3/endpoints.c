@@ -117,6 +117,13 @@ static void usb_event(CyU3PUsbEventType_t event,uint16_t data)
     selection=next;
 }
 
+bool fx_device_quiesce(void)
+{
+    observing=false;
+    CyU3PUsbEnableITPEvent(CyFalse);
+    return fx_link_stop(&session.link);
+}
+
 void fx_events_register(void)
 {
     selection=fx_select(selection,FX_RESET,0);

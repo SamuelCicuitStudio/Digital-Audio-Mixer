@@ -7,6 +7,7 @@ struct fx_identity {
     uint16_t vendor, product, revision_bcd;
     uint64_t serial;
 };
+bool fx_identity_valid(const struct fx_identity *id);
 enum fx_descriptor {
     FX_DEV_SS, FX_DEV_HS, FX_QUALIFIER, FX_BOS, FX_CFG_FS, FX_CFG_HS,
     FX_CFG_SS, FX_LANGUAGE, FX_MAKER, FX_PRODUCT, FX_SERIAL, FX_DESC_COUNT

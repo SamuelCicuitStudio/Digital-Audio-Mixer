@@ -4,6 +4,7 @@
 #include "cyu3os.h"
 #include "cyu3error.h"
 #include "bridge.h"
+#include "attach.h"
 #include "gpif.h"
 #include "descriptors.h"
 #include "endpoints.h"
@@ -39,7 +40,19 @@ static bool register_descriptor(enum fx_descriptor kind,uint8_t *data,void *cont
     return CyU3PUsbSetDesc(types[kind],0,data)==CY_U3P_SUCCESS;
 }
 
-/* Called once by the future attach worker after USB start, before connect.
+bool fx_sdk_start(void) { return CyU3PUsbStart()==CY_U3P_SUCCESS; }
+bool fx_sdk_connect(bool enable)
+{
+    return CyU3PConnectState(enable ? CyTrue : CyFalse,CyTrue)==CY_U3P_SUCCESS;
+}
+bool fx_sdk_stop(void)
+{
+    if (CyU3PUsbStop()!=CY_U3P_SUCCESS) return false;
+    active_audio=NULL;
+    return true;
+}
+
+/* Called once by the attach worker after USB start, before connect.
    Neither provisioning nor a link start is performed by this self-test. */
 bool betty_fx3_register(const struct fx_identity *id,struct fx_audio *audio,bool ac,unsigned bus_ma)
 {

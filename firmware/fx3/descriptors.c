@@ -12,14 +12,20 @@ static void usb_string(uint8_t *dst,const char *ascii)
     }
 }
 
+bool fx_identity_valid(const struct fx_identity *id)
+{
+    if (!id || !id->vendor || id->vendor==0xffff ||
+        !id->product || !id->serial || id->serial==UINT64_MAX) return false;
+    for (unsigned i=0;i<16;i+=4)
+        if (((id->revision_bcd>>i)&15)>9) return false;
+    return true;
+}
+
 bool fx_describe(struct fx_descriptors *d,const struct fx_identity *id,
                  unsigned channels,bool self_powered,unsigned bus_ma,
                  fx_register_fn bind,void *context)
 {
-    if (!d || !id || !bind || !id->vendor || id->vendor==0xffff ||
-        !id->product || !id->serial || id->serial==UINT64_MAX) return false;
-    for (unsigned i=0;i<16;i+=4)
-        if (((id->revision_bcd>>i)&15)>9) return false;
+    if (!d || !bind || !fx_identity_valid(id)) return false;
     memset(d,0,sizeof *d);
     if (fx_uac_config(d->hs,sizeof d->hs,channels,false,self_powered,bus_ma)!=FX_HS_CONFIG ||
         fx_uac_config(d->ss,sizeof d->ss,channels,true,self_powered,bus_ma)!=FX_SS_CONFIG)
