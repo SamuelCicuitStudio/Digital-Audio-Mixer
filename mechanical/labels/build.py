@@ -92,9 +92,9 @@ def front(axes):
     # The two latch tabs point outwards. Keep all brand details in the centre.
     out = [
         rect(3, 3, 232, 74, BG, 2.5),
-        rect(175.5, 3, 27.4, 74, ZONE),
-        line(175.5, 3, 175.5, 77, AQUA, 0.38),
-        line(202.9, 3, 202.9, 77, LINE, 0.3),
+        rect(166.25, 3, 26.5, 74, ZONE),
+        line(166.25, 3, 166.25, 77, AQUA, 0.38),
+        line(192.75, 3, 192.75, 77, LINE, 0.3),
     ]
     for name, (x, y) in axes.items():
         if name.startswith("I/O"):
@@ -106,32 +106,33 @@ def front(axes):
             brand(14.25, 40, 0.82),
             line(64, 37, 64, 43),
             text(68, 40, "MODULAR DIGITAL AUDIO SYSTEM", 2.85, INK, "start", 0.16),
-            line(127, 40, 139, 40, LINE, 0.32),
-            text(171, 40, "12 FLEX I/O", 2.85, ICE, "end", 0.19),
-            text(189.2, 40, "MAIN OUT", 2.55, AQUA, track=0.17),
-            text(210.5, 4.35, "WI-FI", 1.98, INK, track=0.06),
-            text(axes["STATUS"][0], 4.35, "STATUS", 1.98, INK, track=0.06),
-            text(217.5, 48, "NETWORK", 2.52, AQUA, track=0.13),
-            text(209.75, 60.15, "PHONES", 2.36, INK, track=0.07),
-            text(225.5, 54.1, "LEVEL", 2.42, AQUA, track=0.07),
+            line(127, 40, 135, 40, LINE, 0.32),
+            text(162, 40, "12 FLEX I/O", 2.85, ICE, "end", 0.19),
+            text(axes["MAIN L"][0], 40, "MAIN OUT", 2.55, AQUA, track=0.17),
+            text(axes["WI-FI"][0], 18.95, "WI-FI", 2.1, INK, track=0.06),
+            text(axes["STATUS"][0], 23.5, "STATUS", 2.1, INK, track=0.06),
+            text(axes["NETWORK"][0], 36.3, "NETWORK", 2.2, AQUA, track=0.13),
+            text(axes["MAIN PHONES"][0], 56, "PHONES", 2.5, INK, track=0.07),
+            text(axes["THUNDERBOLT"][0], 39.15, "PCIe / AC", 2.45, AMBER, track=0.05),
+            text(axes["USB-C"][0], 39.15, "USB / PD", 2.45, AQUA, track=0.05),
         ]
     )
     # Uncalibrated index marks only. No claimed attenuation law.
     for i in range(11):
         a = math.radians(-135 + i * 27)
         x, y = axes["PHONES LEVEL"]
-        r = 7.85 if i % 5 == 0 else 7.45
+        r = 8.66 if i % 5 == 0 else 8.15
         out.append(
             line(
-                x + 6.5 * math.sin(a),
-                y - 6.5 * math.cos(a),
+                x + 6.95 * math.sin(a),
+                y - 6.95 * math.cos(a),
                 x + r * math.sin(a),
                 y - r * math.cos(a),
                 AQUA if i == 5 else ICE,
                 0.42,
             )
         )
-    out += [text(220, 72.4, "−", 3.5, ICE), text(231, 72.4, "+", 3.35, ICE)]
+    out += [text(x-7.6, y+7.6, "−", 3.5, ICE), text(x+7.6, y+7.6, "+", 3.35, ICE)]
     return out
 
 
@@ -198,7 +199,7 @@ def openings(dxf, face, axes):
             cuts.append(shape)
             centres.add((round(x, 3), round(y, 3)))
     assert set(axes.values()) <= centres
-    assert len(cuts) == (50 if face == "front" else 8)
+    assert len(cuts) == (51 if face == "front" else 8)
     return cuts
 
 
@@ -221,34 +222,28 @@ def make_face(face, axes, cuts):
     )
     return label
 
-
 def port_review(axes, front_svg):
-    """A review overlay only. Manufacture from the artwork, never this detail."""
-    x,y = axes["USB-C"]
-    assert (x,y)==(210.5,54.82)
-    # Validate the actual trial opening, independent of the insertion envelope.
-    assert '<rect x="205.4" y="52.47" width="10.2" height="4.7"' in front_svg
-    left,top,width,height = x+6, y-2, 3, 4
-    assert left-(x+5.1) >= .89 and left+width <= axes["PHONES LEVEL"][0]-6
-    # Clip to the same live drawing, including holes and labels. Y is down.
-    detail = [
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 366" width="1200" height="366">',
-        '<title>BETTY front panel, proposed Thunderbolt mark location</title>',
-        rect(0,0,1200,366,BG,16),
-        '<svg x="24" y="43" width="592" height="279" viewBox="201 45.8 33.5 15.8" preserveAspectRatio="xMidYMid slice" overflow="hidden">',
-        front_svg,
-        f'<rect x="{left:g}" y="{top:g}" width="{width:g}" height="{height:g}" fill="{AMBER}" fill-opacity=".12" stroke="{AMBER}" stroke-dasharray=".4 .24" stroke-width=".13"/>',
-        '</svg>',
-        line(639,35,639,331,LINE,1),
-        text(688,65,"FRONT    /    PORT MARKING",16,AQUA,"start",2),
-        text(688,118,"Thunderbolt mark location",31,INK,"start"),
-        text(688,169,"3 × 4 mm beside USB-C",24,AMBER,"start"),
-        text(688,210,"Centre X 218.00    Y 54.82 mm from top left",19,ICE,"start",weight=400),
-        text(688,266,"Leave this area blank on the prototype.",20,INK,"start",weight=400),
-        text(688,297,"Confirm the approved icon and clear space",20,INK,"start",weight=400),
-        text(688,324,"before releasing the panel.",20,INK,"start",weight=400),
-        '</svg>'
-    ]
+    """Show the actual front artwork and openings at a useful review scale."""
+    assert axes["THUNDERBOLT"]==(202,46.82)
+    assert axes["USB-C"]==(223.5,46.82)
+    assert front_svg.count('width="10.2" height="4.7"') == 2
+    detail=[
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 510" width="1200" height="510">',
+        '<title>BETTY front connections</title>',
+        rect(0,0,1200,510,BG,16),
+        '<svg x="20" y="20" width="600" height="470" viewBox="191 35 45 42" overflow="hidden">',
+        front_svg, '</svg>',
+        line(639,40,639,470,LINE,1),
+        text(678,68,"FRONT     /     COMPUTER AUDIO",17,ICE,"start",2),
+        text(678,128,"Left    PCIe / AC",32,AMBER,"start"),
+        text(678,166,"Thunderbolt device only. Requires local AC.",20,INK,"start",weight=400),
+        text(678,220,"Right    USB / PD",32,AQUA,"start"),
+        text(678,258,"USB audio and control, or a PD charger.",20,INK,"start",weight=400),
+        text(678,291,"On AC, charge a phone or host a drive.",20,INK,"start",weight=400),
+        text(678,358,"21.5 mm between socket centres",22,ICE,"start"),
+        text(678,395,"Check both cable boots, the Ethernet latch",20,INK,"start",weight=400),
+        text(678,425,"and the headphone knob before tooling.",20,INK,"start",weight=400),
+        '</svg>']
     (OUT / "port-marking.svg").write_text("\n".join(detail)+"\n",encoding="utf8",newline="\n")
 
 
@@ -381,7 +376,7 @@ def print_and_check(svg):
                 "MAIN R",
                 "PHONES",
                 "NETWORK",
-                "WI-FI", "STATUS",
+                "WI-FI", "STATUS", "PCIe / AC", "USB / PD",
                 "LINK B", "WIFI SETUP",
                 "ONE AC CORD PER MIXER", "IEC IN",
             ]
@@ -407,7 +402,7 @@ def main():
             for r in rows
             if r["face"] == face
         }
-        assert len(axes) == (20 if face == "front" else 4)
+        assert len(axes) == (21 if face == "front" else 4)
         cuts = openings(dxf, face, axes)
         panels[face] = make_face(face, axes, cuts)
         if face=="front":

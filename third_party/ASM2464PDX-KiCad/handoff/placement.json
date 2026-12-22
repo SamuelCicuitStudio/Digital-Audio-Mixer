@@ -1,0 +1,191 @@
+{
+  "scope": "Schematic grouping suggestions. Placement coordinates, copper and physical clearances remain open.",
+  "bypassReview": [],
+  "groups": [
+    {
+      "id": "d6ba6fe2fc11",
+      "name": "openchips   /   U4 selected pins, X1 and U5",
+      "blocks": [
+        "U4"
+      ],
+      "anchors": [
+        "U4",
+        "U5",
+        "X1"
+      ],
+      "references": [
+        "C28",
+        "C29",
+        "R10",
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R15",
+        "U4",
+        "U5",
+        "X1"
+      ],
+      "circuitSheets": [
+        "PDX-Reference"
+      ],
+      "interfaces": {},
+      "pcbNotes": [],
+      "pinNetworks": [
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U5.3": "SPI_IO2"
+          },
+          "components": [
+            "R10"
+          ],
+          "across": [],
+          "branches": {
+            "U5.3": [
+              "R10"
+            ]
+          },
+          "wirePaths": {
+            "WP_N": [
+              "R10.1",
+              "U5.3"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U5.7": "SPI_IO3"
+          },
+          "components": [
+            "R11"
+          ],
+          "across": [],
+          "branches": {
+            "U5.7": [
+              "R11"
+            ]
+          },
+          "wirePaths": {
+            "HOLD_N": [
+              "R11.1",
+              "U5.7"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U4.B21": "UART_TX"
+          },
+          "components": [
+            "R12"
+          ],
+          "across": [],
+          "branches": {
+            "U4.B21": [
+              "R12"
+            ]
+          },
+          "wirePaths": {
+            "UART_TX": [
+              "R12.1",
+              "U4.B21"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U4.H1": "RST#"
+          },
+          "components": [
+            "C29",
+            "R13"
+          ],
+          "across": [],
+          "branches": {
+            "U4.H1": [
+              "C29",
+              "R13"
+            ]
+          },
+          "wirePaths": {
+            "RESET_N": [
+              "C29.1",
+              "R13.1",
+              "U4.H1"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U4.H21": "TEST_EN"
+          },
+          "components": [
+            "R15"
+          ],
+          "across": [],
+          "branches": {
+            "U4.H21": [
+              "R15"
+            ]
+          },
+          "wirePaths": {
+            "TEST_EN": [
+              "R15.1",
+              "U4.H21"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U4.AA3": "UREXT"
+          },
+          "components": [
+            "R14"
+          ],
+          "across": [],
+          "branches": {
+            "U4.AA3": [
+              "R14"
+            ]
+          },
+          "wirePaths": {
+            "UREXT": [
+              "R14.1",
+              "U4.AA3"
+            ]
+          },
+          "wirePathsVerified": true
+        }
+      ],
+      "source": "schematic"
+    }
+  ],
+  "referenceGroup": {
+    "C28": "d6ba6fe2fc11",
+    "C29": "d6ba6fe2fc11",
+    "R10": "d6ba6fe2fc11",
+    "R11": "d6ba6fe2fc11",
+    "R12": "d6ba6fe2fc11",
+    "R13": "d6ba6fe2fc11",
+    "R14": "d6ba6fe2fc11",
+    "R15": "d6ba6fe2fc11",
+    "U4": "d6ba6fe2fc11",
+    "U5": "d6ba6fe2fc11",
+    "X1": "d6ba6fe2fc11"
+  },
+  "moduleUnits": [],
+  "parallelInterfaces": [],
+  "matchingInventories": [],
+  "pageDecision": "One A4 sheet holds 11 parts. With an A4 limit, a 1.27 mm label is about 6.53 px at the smallest whole-page view on a 1920 x 1080 display. The compact drawing passed layout and connectivity checks, so the search stopped early. The selected drawing has 0 label fallbacks, 0 print conflicts and 0 wire crossings."
+}

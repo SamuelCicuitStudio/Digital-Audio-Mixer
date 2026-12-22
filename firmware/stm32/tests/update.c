@@ -24,21 +24,35 @@ int main(void)
             next.size[i]=256;
         }
         if (mask & RADIO) {
-            next.size[2]=0x1e0001u;
+            assert(!begin_update(&u,source,&next,&current,&e)); // no UI
+            next.size[RADIO_WEB]=BETTY_WEB_SLOT-1;
             assert(!begin_update(&u,source,&next,&current,&e));
-            next.size[2]=256;
+            next.size[RADIO_WEB]=BETTY_WEB_SLOT;
+            next.size[RADIO_IMAGE]=BETTY_RADIO_SLOT+1;
+            assert(!begin_update(&u,source,&next,&current,&e));
+            next.size[RADIO_IMAGE]=256;
         }
         next.board_id=42; assert(!begin_update(&u,source,&next,&current,&e));
         next.board_id=12;
         e.stable_ac=false; assert(!begin_update(&u,source,&next,&current,&e));
         e.stable_ac=true;
         assert(begin_update(&u,source,&next,&current,&e));
-        assert(!accept_extent(&u,3,0,1));
+        assert(!accept_extent(&u,EXTENT_COUNT,0,1));
+        if (!(mask & RADIO)) assert(!accept_extent(&u,RADIO_WEB,0,1));
         for (unsigned i=0;i<3;i++) if (mask&(1u<<i)) {
             assert(!accept_extent(&u,i,0,UINT32_MAX));
             assert(accept_extent(&u,i,0,128) && u.phase==STAGING);
             assert(!accept_extent(&u,i,0,128));
             assert(accept_extent(&u,i,128,128));
+        }
+        if (mask & RADIO) {
+            assert(u.phase==STAGING);
+            assert(!accept_extent(&u,RADIO_WEB,0,BETTY_WEB_SLOT+1));
+            assert(!accept_extent(&u,RADIO_WEB,1,1));
+            assert(accept_extent(&u,RADIO_WEB,0,BETTY_WEB_SLOT-1));
+            assert(u.phase==STAGING);
+            assert(!accept_extent(&u,RADIO_WEB,0,1));
+            assert(accept_extent(&u,RADIO_WEB,BETTY_WEB_SLOT-1,1));
         }
         assert(u.phase==VERIFY);
         struct update invalid=u;

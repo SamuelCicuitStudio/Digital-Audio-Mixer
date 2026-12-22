@@ -511,7 +511,9 @@ function act(b) {
     case "deleteScene":
       modal("Delete local scene?", `<p>${esc(library[val].scene)}</p>`, "Delete", () => {
         delete library[val];
-        saveLibrary();
+        saveLibrary().then((saved) => {
+          if (!saved) notify("Couldn't persist deletion. Reload to check this device.");
+        });
         render();
       });
       break;
@@ -788,6 +790,9 @@ window.addEventListener("resize", () => {
   else resizePlots();
 });
 state = demo();
+libraryReady.then(() => {
+  if (ui.page === "Scenes") render();
+});
 if (appBridge()) ui.page = "Boards";
 render();
 if (appBridge()) scanBoards();

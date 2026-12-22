@@ -2,6 +2,8 @@
 
 Open one of the **two project folders** in VS Code. Each has its own build, tests and dependencies.
 
+The [control protocol](../protocol/README.md) is a shared specification and codec for Control and both firmware builds. The DAW audio transport stays in BETTY Audio.
+
 | Project | Open this folder | What it does |
 | --- | --- | --- |
 | [BETTY Control](BETTY-Control/README.md) | `software/BETTY-Control` | The Flutter mixer app for Windows and Android first. It hosts the same console as the hotspot page. Today the console runs with simulated devices and supports session file import and export. |

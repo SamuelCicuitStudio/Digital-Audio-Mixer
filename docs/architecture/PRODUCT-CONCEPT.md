@@ -12,7 +12,7 @@ Use the same lightweight chassis on a table or secure it to a rack tray. The fro
 
 ### Front panel
 
-![Two rows of six FLEX sockets, fixed Main XLRs, Wi-Fi, STATUS, NETWORK, USB-C and headphones](visuals/02-front.svg)
+![Two rows of six FLEX sockets, fixed Main XLRs, Wi-Fi, STATUS, NETWORK, both USB-C ports and headphones](visuals/02-front.svg)
 
 Read I/O 01–06 above 07–12. Each FLEX position takes one plug. The two male XLRs always carry **MAIN L and MAIN R**. They stay available in every patch, even with all twelve FLEX sockets used for microphones. Six boxes provide twelve fixed Main outputs in addition to 72 FLEX positions.
 
@@ -55,7 +55,8 @@ The PHONES jack takes the same 6.35 mm plug diameter as the centre of each combo
 | --- | --- |
 | WI-FI | One dual-band antenna for control from a tablet, phone or computer. Use the browser or installed app. |
 | NETWORK | One Gigabit RJ45 for computer audio, control, configuration and discovery. The PC may connect here on any member of a locked chain. |
-| USB-C + PD | One dual-role port. Use local UAC2 with USB network management or, on AC, charge a phone or host USB storage, MIDI or supported audio hardware. |
+| PCIe / AC | Left USB-C socket. Dedicated native computer audio target, enabled only with local AC, a confirmed tunnel, PCIe link and ready driver. |
+| USB / PD | Right USB-C socket. Local UAC2 with USB management, a suitable PD supply or, on AC, charging and supported USB peripherals. See [simultaneous plug access](../../mechanical/board-fit.html#access). |
 | PHONES and LEVEL | Local 6.35 mm stereo headphone output for Main L/R. The knob changes only this jack. |
 
 A single [STATUS lamp](HOST-TRANSPORT.md#front-status-lamp) beside WI-FI identifies the unit and shows the active path or a warning. There is no display or panel meter. Both the browser and installed apps show unit identity, role, socket map, levels, phantom state, clock lock, link health and faults. Keep the last validated mix running when a browser or app closes.
@@ -103,7 +104,7 @@ The [238 × 80 × 140 mm enclosure](../decisions/ADR-008.md) includes the presse
 ### Fit check
 
 1. Print the [four sheets](visuals/mockup-a4.pdf) and [panel labels](../../mechanical/labels/Betty-labels-A4.pdf) at 100%. Measure each 50 mm bar.
-2. On an unpowered mock-up, check latch release and plug access in both rows with the output pair, antenna, NETWORK, USB-C and PHONES occupied. Try the largest cable boots with LEVEL at both extremes.
+2. On an unpowered mock-up, check latch release and plug access in both rows with the output pair, antenna, NETWORK, both USB-C ports and PHONES occupied. Try the largest cable boots with LEVEL at both extremes.
 3. Check handle strength, cover removal, air path and rear power and link access on the tray. Resolve the known [panel contacts](../../mechanical/README.md#connector-checks) before machining. Record [V11](../validation/TEST-PLAN.md#v11-mixer-fit).
 
 ## Monitoring
@@ -119,13 +120,13 @@ The proposed [mono headphone mode](CONTROL-PLAN.md#mono-headphones-on-flex) woul
 | Mode | Computer audio | Mixer control |
 | --- | --- | --- |
 | Standalone | No host needed | Wi-Fi or NETWORK |
-| Local USB audio | USB-C on this unit | USB management when available, Wi-Fi or NETWORK |
-| [Native Thunderbolt target](HOST-TRANSPORT.md) | Same socket with a supported computer and driver, plus adequate PD or AC | STM32 USB control where supported, Wi-Fi or NETWORK |
+| Local USB audio | Right USB / PD port on this unit | USB management when available, Wi-Fi or NETWORK |
+| [Native Thunderbolt target](HOST-TRANSPORT.md) | Left PCIe / AC port with local AC, an authorised tunnel, working PCIe link and ready driver | Separate USB / PD connection where supported, Wi-Fi or NETWORK |
 | Single network interface | NETWORK | Same cable or Wi-Fi |
 | Linked system | BETTY Virtual Soundcard via NETWORK on the serving unit | Same cable or Wi-Fi |
 | USB on the NETWORK serving unit | That unit’s local channels only | Wi-Fi or NETWORK |
 
-Disable USB audio on every secondary while linked. One charger can supply a local mixer with Wi-Fi control and wired NETWORK audio after qualification. 20 V / 3 A targets full local operation. At 15 V / 3 A, confirm limited mode for up to four powered FLEX positions total across P48 and mono headphone AUX. Hold all other contracts, including 20 V / 2.25 A. LINK and USB export require local AC. Each rack unit requires AC. See the [feature and power matrix](../FEATURES.md).
+Disable USB audio on every secondary while linked. One charger can supply a local mixer with Wi-Fi control and wired NETWORK audio after qualification. 20 V / 3 A targets full local operation. At 15 V / 3 A, confirm limited mode for up to four powered FLEX positions total across P48 and mono headphone AUX. Hold all other contracts, including 20 V / 2.25 A. Native Thunderbolt, LINK and USB export require local AC. Each rack unit requires AC. See the [feature and power matrix](../FEATURES.md).
 
 ### Direct recording and updates
 

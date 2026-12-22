@@ -28,7 +28,7 @@ static Report ready(const Selection& s,const Stream& stream) {
     r.usb_device=s.config.path==Path::usb;
     r.wired_network=r.service_ready=s.config.path==Path::network;
     r.all_ac=r.group_synchronized=s.config.count>1;
-    r.tunnel_authorized=r.native_budget_verified=r.sai_stopped=s.config.path==Path::native;
+    r.local_ac=r.tunnel_authorized=r.native_budget_verified=r.sai_stopped=s.config.path==Path::native;
     const uint32_t token=(s.config.rate==48000 ? 0xb1000000u : 0xb1010000u) | 99u;
     r.native_session=99;
     r.endpoint={BETTY_ABI_V1,token,3,token,true,true};
@@ -169,6 +169,7 @@ int main() {
     CHECK(!valid_selection(usb));
     auto pcie=choose(Path::native);
     fail_after_start(pcie,[](Report& r){r.native_budget_verified=false;},Reason::power);
+    fail_after_start(pcie,[](Report& r){r.local_ac=false;},Reason::power);
     fail_after_start(pcie,[](Report& r){r.tunnel_authorized=false;},Reason::transport);
     fail_after_start(pcie,[](Report& r){r.sai_stopped=false;},Reason::transport);
     fail_after_start(pcie,[](Report& r){r.endpoint.capture_posted=false;},Reason::native_token);

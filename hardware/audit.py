@@ -82,7 +82,243 @@ def check_xml(folder, pads, parts):
     require(refs == parts.keys(), "Missing references " + str(set(parts) ^ refs))
 
 
+def carrier_contracts(boards, cables):
+    """Catch a consistent but incorrect swap on both ends of a cable."""
+    layout = {
+        "W01": ("TOP.J8", "MAIN.J101", [(i, 41-i) for i in range(1, 41)]),
+        "W02": ("BOT.J8", "MAIN.J102", [(i, i) for i in range(1, 41)]),
+        "W03": ("HP.J2", "MAIN.J103", [(i, i) for i in range(1, 4)]),
+        "W04": ("USB.J3", "MAIN.J104", [(i, i) for i in range(1, 4)]),
+        "W05": ("NET.J2", "MAIN.J105", [(i, i) for i in range(1, 10)]),
+        "W08": ("USB.J2", "MAIN.J108", [(i, i) for i in range(1, 31)] + [("SH", "SH")]),
+        "W09": ("RPS.J2", "MAIN.J109", [(2, 1), (3, 2)]),
+        "W13": ("USB.J4", "MAIN.J113", [(1, 1), (2, 2)]),
+    }
+    require(Counter(c["id"] for c in cables) == Counter(layout.keys()), "Cable IDs")
+    for cable in cables:
+        start, end, pins = layout[cable["id"]]
+        require((cable["from"], cable["to"]) == (start, end) and
+                Counter((a, b) for a, b, _ in cable["pins"]) == Counter(pins),
+                f'{cable["id"]} orientation or mating connector')
+
+    def expect(board, ref, mapping):
+        for pin, net in mapping.items():
+            pad = f"{ref}.{pin}"
+            require(pad in boards[board] and boards[board][pad] == net,
+                    f"{board} {pad} expected {net}")
+
+    for board, first, side in (("TOP", 1, "L"), ("BOT", 7, "R")):
+        row = []
+        for j in range(6):
+            prefix = f"F{first+j:02}_"
+            pins = {"1": "CHASSIS", "G": "CHASSIS", "S": "GND",
+                    "2": prefix+"XLR_P", "3": prefix+"XLR_N",
+                    "T": prefix+"TRS_P", "R": prefix+"TRS_N"}
+            expect(board, f"J{j+1}", pins)
+            row.extend(pins[k] for k in "231TRS")
+        plus, minus = f"MAIN_{side}_P", f"MAIN_{side}_N"
+        expect(board, "J7", {1: "CHASSIS", 2: plus, 3: minus, "G": "CHASSIS"})
+        row.extend([plus, minus, "CHASSIS", "GND"])
+        expect(board, "J8", {**dict(enumerate(row, 1)), "MP": None})
+
+    expect("HP", "J1", {"T": "HP_L", "R": "HP_R", "S": "HP_RETURN",
+                        "TN": None, "RN": None, "SN": None})
+    expect("HP", "J2", {1: "HP_L", 2: "HP_RETURN", 3: "HP_R", "MP": None})
+    for ref in ("RV1", "J3"):
+        expect("USB", ref, {1: "LEVEL_LOW", 2: "LEVEL_WIPER", 3: "LEVEL_REF"})
+    expect("USB", "J4", {1: "VBUS", 2: "GND"})
+    expect("USB", "J1", {"A1": "GND", "B1": "GND", "A12": "GND", "B12": "GND",
+                         "SH": "CHASSIS"})
+    for board, ref in (("USB", "J2"), ("MAIN", "J108")):
+        expect(board, ref, {"SH": "GND", 8: "CHASSIS", 10: "HOST_TX_P"})
+    expect("MAIN", "J109", {1: "AC_24V", 2: "GND"})
+    for board, ref, phy, prefix in (("NET", "J1", "U20", "NET"),
+                                    ("MAIN", "J106", "U21", "LA"),
+                                    ("MAIN", "J107", "U22", "LB")):
+        pairs = [f"{prefix}_LINE_{pair}{sign}" for pair in "ABCD" for sign in "PN"]
+        jack = dict(zip((1, 2, 3, 6, 4, 5, 7, 8), pairs))
+        expect(board, ref, {**jack, "SH": prefix+"_G"})
+        expect("MAIN", phy, dict(zip((1, 2, 4, 5, 7, 8, 10, 11), pairs)))
+        if board == "NET":
+            expect(board, "J2", {**jack, 9: "NET_G"})
+    print("Carrier orientation, twelve combo jacks, stereo, LEVEL, three PHY pair maps and DC checked")
+
+
+def check_contact_table(markdown, contacts):
+    """Verify the printed endpoints against the already checked two-sided harness."""
+    table = markdown.partition("| Cable | Carrier contact | MAIN contact | Net | What to trace |")[2]
+    rows = table.strip().partition("\n\n")[0].splitlines()[1:]
+    seen = set()
+    for line in rows:
+        cells = [s.strip() for s in line.strip("|").split("|")]
+        require(len(cells) == 5, "Malformed contact review row " + line)
+        cable, at, main, net, _ = cells
+        require(contacts.get((cable, at, net, main, net)) == 1, "Wrong review contact " + line)
+        require(at not in seen, "Repeated review contact " + at)
+        seen.add(at)
+    # All power and host signals plus the shield. One return pair per row
+    # and the relevant headphone, LEVEL and network reference contacts.
+    required = {at for cable, at, net, _, _ in contacts
+                if cable in {"W09", "W13"} or (cable == "W08" and net != "GND")}
+    required.update("TOP.J8.3 TOP.J8.6 BOT.J8.3 BOT.J8.6 HP.J2.2 USB.J3.2 NET.J2.9 USB.J2.SH".split())
+    require(required <= seen, "Missing review contacts " + str(sorted(required - seen)))
+    print(f"Checked {len(seen)} printed contact assignments against the harness")
+
+
+def check_i2c1(pads, parts, policy):
+    """Decode the power-on straps before allowing the STM32 to address I2C1."""
+    # TI TPS25751 tables 8-5/8-6 and TCA9535 table 6-2. All addresses are
+    # seven-bit target IDs. R/W is the extra bit on the wire.
+    for net, expected in {
+        "PD_SCL": "U2.B1 U5.9 U40.26 U82.22 U83.22 U84.22 R258.1",
+        "PD_SDA": "U2.C2 U5.8 U40.25 U82.23 U83.23 U84.23 R257.1",
+        "PD_OPT1": "U5.2 R285.1", "PD_OPT2": "U5.3 R286.1",
+    }.items():
+        require({p for p, signal in pads.items() if signal == net} == set(expected.split()),
+                "Recheck I2C1 bus ownership on " + net)
+    require(pads["R257.2"] == pads["R258.2"] == "3V3", "I2C1 pull-up supply")
+    require(pads["R285.2"] == pads["R286.2"] == "GND", "U5 no longer strapped for SafeMode 0/0")
+    require(parts["U5"]["MPN"] == "TPS25751DREFR" and
+            policy["i2ct"] == dict(bus="I2C1", address_index=2, address_7bit=0x21,
+                                    preserve_after_patch=True), "Recheck U5 default and patched address")
+    # LMK03328 is a separate target. Use the Table 8-8 / EVM factory
+    # prefix, subject to the actual EEPROM image and R10 readback.
+    require(parts["U40"]["MPN"] == "LMK03328RHSR" and pads["U40.9"] == pads["U40.24"] == "GND"
+            and pads["U40.13"] == "3V3", "U40 soft-pin address or PDN changed")
+    addresses = {"U5": 0x21, "U40": 0x54}
+    levels = {"GND": 0, "3V3": 1}
+    for ref in ("U82", "U83", "U84"):
+        require(parts[ref]["MPN"] == "TCA9535PWR", "Review address decoding " + ref)
+        bits = [pads[f"{ref}.{pin}"] for pin in (21, 2, 3)]  # A0, A1, A2
+        require(all(n in levels for n in bits), ref + " floating or unverified address strap")
+        addr = 0x20 + sum(levels[n] << i for i, n in enumerate(bits))
+        for target, used in addresses.items():
+            require(addr != used, f"I2C1 collision at 0x{addr:02X} between {target} and {ref}")
+        addresses[ref] = addr
+    require([addresses[r] for r in ("U82", "U83", "U84")] == [0x20, 0x23, 0x22],
+            "Review phantom and AUX row addresses")
+    print("I2C1 U82 0x20, U5 0x21, U84 0x22, U83 0x23. Verify U40 EEPROM and PD patch.")
+
+
+def main_startup(pads):
+    """Independent of the generator. ST AN5935 fig. 2 (LDO), table 4 and fig. 3."""
+    src = read(SOURCE / "BETTY-MAIN.json")["intent"]
+    parts = {p["ref"]:p for p in src["components"]}
+    rails = {
+        "GND": "G2 H1 H2 E8 K4",
+        "VCAP": "L7 K11 F11 E6 D8",
+        "3V3_A": "J6 K5",
+        "3V3": "C1 F7 F8 F9 F10 D9 G6 G7 G9 H6 H10 H12 J7 J9 J11 K6 K8 K10 K12 L8 L9 L10 M10",
+    }
+    for rail, balls in rails.items():
+        for ball in balls.split():
+            require(pads["U2."+ball] == rail, f"U2.{ball} requires {rail} for LDO boot")
+    require(pads["U2.G1"] is None, "U2.G1 must remain open in LDO mode")
+    require({p for p,n in pads.items() if n=="VCAP"} ==
+            {"U2."+b for b in rails["VCAP"].split()} | {"C472.1","C473.1","C474.1","C531.1"},
+            "VCAP may only feed the regulator bank and DVDD")
+    for ref in ("C472","C473","C474"):
+        require(parts[ref]["value"]=="2.2u" and parts[ref]["between"]==["VCAP","GND"], ref+" LDO stability")
+    expected = Counter((ball,value) for value, balls in (
+        ("100n","F7 F9 F10 G6 H6 H10 K6 K8 K10 L9 J7 F8 D8 J6 K5 C1 L8 L10 M10 H12 J11 K12"),
+        ("1u","F8 J6 K5 C1 L8 H12"), ("4.7u","F7 J7")) for ball in balls.split())
+    actual = Counter()
+    seen = set()
+    for row in csv_rows(SOURCE/"bypass.csv"):
+        if not row["proposed_pin"].startswith("U2."):
+            continue
+        pin,ref = row["proposed_pin"], row["capacitor"]
+        part = parts[ref]
+        label = "Reference target" if pin=="U2.K5" else "Bypass target"
+        require(ref not in seen and part["support"]=="U2" and part["fields"][label]==pin and
+                part["value"]==row["value"] and row["supply"]==pads[pin] and
+                part["between"]==[pads[pin],"GND"], f"Incorrect U2 bypass {ref} at {pin}")
+        seen.add(ref)
+        actual[pin.split(".")[1],row["value"]]+=1
+    require(actual==expected, f"U2 bypass differences {expected-actual} / {actual-expected}")
+    # Keep AMD UG475 p.22's 1 kOhm limit at the upper tolerance edge.
+    resistor=parts["R233"]
+    require(pads["U1.U22"]=="PUDC_B" and resistor["between"]==["PUDC_B","1V8"] and
+            resistor["value"]=="910R" and resistor["fields"]["MPN"]=="RC0603FR-07910RL" and
+            resistor["fields"]["Tolerance"]=="1%", "Check PUDC_B strap resistance and bank")
+    print("LDO supply, 30 STM32 bypass assignments, 3 regulator capacitors and PUDC_B checked")
+
+
+def phy_corners(high, low, address, tolerance=.017):
+    """Static strap voltages as fractions of VDDIO, and external output loads.
+
+    1% plus a temperature allowance for 100 ppm/K across the -40 to +85 C
+    study. DS181 IL is signed here. No FPGA pulls, board leakage or noise.
+    """
+    from itertools import product
+    inputs, addrs, loads = [], [], []
+    limits = lambda ohms: (ohms*(1-tolerance),ohms*(1+tolerance))
+    for v, leak, internal, top, bottom, pull in product(
+            (1.71,1.89), (-15e-6,15e-6), (6750,11250),
+            limits(high), limits(low), limits(address)):
+        inputs.append((v/top+leak)/(1/top+1/bottom+1/internal)/v)
+        addrs.append(max(0,leak)/(1/pull+1/internal)/v)
+        # Conservative bound on current from an output driving either rail.
+        loads.append(v/min(top,bottom,pull)+abs(leak))
+    return min(inputs), max(inputs), max(addrs), max(loads)
+
+
+def check_phy_startup(pads, parts):
+    """DP83867IR RGZ, SNLS484J sections 6, 7.5.1, 9.2.1.2 and 9.3."""
+    on = defaultdict(set)
+    for pin, net in pads.items():
+        on[net].add(pin)
+
+    def resistor(ref, signal, rail, value):
+        part = parts[ref]
+        require([pads[ref+".1"], pads[ref+".2"]] == [signal, rail] and
+                part["MPN"] == "RC0603FR-07"+value+"L" and part["Tolerance"] == "1%",
+                f"{ref} expected {value} from {signal} to {rail}")
+
+    for i, stem in enumerate(("NET", "LA", "LB")):
+        u, y, c = f"U{20+i}", f"Y{2+i}", f"C{366+i}"
+        require(parts[u]["MPN"] == "DP83867IRRGZR", u+" needs the 48-pin RGZ pin map")
+        for rail, pins in (("1V0_PHY", (6,24,31,42)), ("2V5", (3,9)), ("1V8", (19,30,41)),
+                           ("GND", (49,)), (None, (13,14,39,40,45,46,47,48))):
+            require(all(pads[f"{u}.{pin}"] == rail for pin in pins), u+" power, XO or strap defaults")
+        clk = stem+"_25M"
+        require(parts[y]["MPN"] == "ECS-2520MV-250-CN-TR" and
+                parts[y]["Footprint"] == "Oscillator:Oscillator_SMD_ECS_2520MV-xxx-xx-4Pin_2.5x2.0mm" and
+                [pads[f"{y}.{p}"] for p in range(1,5)] == ["1V8","GND",clk,"1V8"] and
+                on[clk] == {y+".3", u+".15"}, y+" must drive only its own XI from 1V8")
+        require(parts[c].get("Bypass target") == y+".4" and parts[c]["MPN"] == "CC0603KRX7R9BB104" and
+                [pads[c+".1"],pads[c+".2"]] == ["1V8","GND"], c+" 100 nF at "+y+".4")
+        r = 247+3*i
+        resistor(f"R{r}", stem+"_BIAS", "GND", "11K")
+        require(on[stem+"_BIAS"] == {u+".12", f"R{r}.1"}, u+" RBIAS")
+        hi, lo = f"R{603+2*i}", f"R{604+2*i}"
+        resistor(hi, stem+"_RX_CTRL", "1V8", "4K75")
+        resistor(lo, stem+"_RX_CTRL", "GND", "2K")
+        extra = {"RX_CTRL": {hi+".1",lo+".1"}}
+        for k, suffix in enumerate(("RX_D0","RX_D2")):
+            ref = f"R{609+2*i+k}"
+            resistor(ref, stem+"_"+suffix, "GND", "10K")
+            extra[suffix] = {ref+".1"}
+        for k, suffix in enumerate(("MDIO","INT_N"),1):
+            ref = f"R{r+k}"
+            resistor(ref, stem+"_"+suffix, "1V8", "2K2")
+            extra[suffix] = {ref+".1"}
+        # Each PHY can use address zero only with separate management buses.
+        # RX_D0 / RX_D2 must sample mode 1 and RX_CTRL mode 3.
+        for p, suffix in ((16,"MDC"),(17,"MDIO"),(33,"RX_D0"),(35,"RX_D2"),
+                          (38,"RX_CTRL"),(43,"RESET_N"),(44,"INT_N")):
+            net = stem+"_"+suffix
+            ends = on[net] - extra.get(suffix,set())
+            require(u+"."+str(p) in ends and len(ends)==2 and any(t.startswith("U1.") for t in ends),
+                    net+" unexpected endpoint or strap load")
+    vmin, vmax, address, current = phy_corners(4750,2000,10000)
+    require(.225 < vmin <= vmax < .284 and address < .098 and current < .001, "PHY strap margins")
+    print(f"Three PHYs, XI, bypass, bias and interrupts checked. RX_CTRL {vmin:.3%} to {vmax:.3%}, "
+          f"address <= {address:.3%}, external load <= {1000*current:.3f} mA")
+
+
 def contracts(pads):
+    main_startup(pads)
     # ESP32-C5-MINI-1U-N4 datasheet v1.4 table 3-2, top view.
     radio={1:"GND",2:"GND",3:"3V3",45:"RADIO_EN",42:"GND",43:"GND"}
     radio.update({i:"GND" for i in range(46,66) if i!=49})
@@ -122,8 +358,8 @@ def contracts(pads):
         "CC1":"J108.5 U5.28 C381.1", "CC2":"J108.6 U5.29 C382.1",
         "VBUS":"J113.1 U5.23 U5.24 U5.25 U5.32 U5.33 C588.1",
         "PD_5V":"U5.34 U5.35 U86.4 C685.1 C686.1 C687.1 C688.1",
-        "PD_SINK":"U5.20 U5.21 U5.22 U91.1 U91.2 U91.3 U91.6 R592.1 R594.1 C755.1",
-        "PD_PROTECTED":"U91.18 U91.19 U91.20 D14.2 C689.1 C690.1",
+        "PD_SINK":"U5.20 U5.21 U5.22 U91.1 U91.2 U91.3 U91.6 R592.1 R594.1 C755.1 C689.1",
+        "PD_PROTECTED":"U91.18 U91.19 U91.20 D14.2 C690.1",
         "PD_ALLOW":"U5.5 U91.13 R597.1",
         "PD_BOOT_SCL":"U5.17 U85.6 R561.1", "PD_BOOT_SDA":"U5.16 U85.5 R560.1",
         "AC_24V":"J109.1 D13.2 U86.2 C684.1 R562.1",
@@ -232,10 +468,21 @@ def contracts(pads):
     for r,n in [(285,"PD_OPT1"),(286,"PD_OPT2"),(597,"PD_ALLOW"),(596,"PD_ILIM")]:
         pins("R"+str(r),{1:n,2:"GND"})
     pins("U5",{2:"PD_OPT1",3:"PD_OPT2",5:"PD_ALLOW"})
+    for ref,rail in [("C381","CC1"),("C382","CC2"),("C687","PD_5V"),
+                     ("C688","PD_5V"),("C689","PD_SINK"),("C690","PD_PROTECTED")]:
+        pins(ref,{1:rail,2:"GND"})
     pins("J108",{1:"GND",4:"GND",7:"GND",8:"CHASSIS"})
     pins("J113",{1:"VBUS",2:"GND"})
     pins("U91",{4:None,5:None,7:"PD_UV",8:"PD_OV",9:"GND",10:"PD_SLEW",11:"PD_ILIM",
                 12:None,13:"PD_ALLOW",14:None,15:None,16:"GND",17:None,21:"GND"})
+    # MAIN-POWER-REVIEW uses these dividers and the TPS26630 ILIM resistor.
+    # A negotiated 3 A contract must not be treated as 3 A at the mixer.
+    for ref,top,bottom in [
+        ("R592","PD_SINK","PD_UV"), ("R593","PD_UV","GND"),
+        ("R594","PD_SINK","PD_OV"), ("R595","PD_OV","GND"),
+        ("R596","PD_ILIM","GND"), ("R597","PD_ALLOW","GND"),
+    ]:
+        pins(ref,{1:top,2:bottom})
     pins("U5",{30:"PD_DRAIN",31:"GND",39:"GND",40:"PD_DRAIN"})
     pins("U86",{1:None,2:"AC_24V",3:"GND",4:"PD_5V",5:None})
     pins("U60",{1:"24V_IN",5:"5V",8:"5V",9:"5V",14:"24V_IN",16:"24V_IN",
@@ -246,6 +493,9 @@ def contracts(pads):
                  **{i:"CHASSIS" for i in (1,6,8,9,16,17)}})
     pins("U82",{2:"GND",3:"GND",12:"GND",21:"GND",22:"PD_SCL",23:"PD_SDA",24:"3V3"})
     required = {"R290":"RT0805BRD0736KL", "R291":"RT0805BRD071KL",
+                "U91":"TPS26630PWPR", "R592":"RT0805BRD07100KL", "R593":"RT0805BRD0710KL",
+                "R594":"RT0805BRD07174KL", "R595":"RT0805BRD0710KL",
+                "R596":"RT0805BRD076K49L", "R597":"RT0805BRD0710KL",
                 "U61":"THN 15-2421WI","U80":"THN 15-2425WI",
                 "U81":"LT3012EFE#PBF","U82":"TCA9535PWR"}
     pins("U87",{1:"PH_REG",2:"PH_REG",5:"PH_OV",7:"PH_ON",9:"CHASSIS",11:"PH_LIMIT",
@@ -337,7 +587,7 @@ def contracts(pads):
             not any((n or "").endswith("_COIL") for n in pads.values()), "Mechanical signal switching")
     print("12 solid-state selectors, both polarities, 12 x 128 headphone states checked")
     for ref,mpn in required.items():
-        require(components[ref]["MPN"]==mpn,"Review P48 order code on "+ref)
+        require(components[ref]["MPN"]==mpn,"Review power circuit order code on "+ref)
     print("P48 source, 24 isolated XLR legs and 12 x 64 switch combinations checked")
     print(
         f"Pin contracts: {len(fp)} FPGA assignments and reserves, {len(controller)} STM32 additions, 12 FLEX sockets"
@@ -362,6 +612,47 @@ def lands(library, records):
     print(f"{len(checked)} distinct footprint pad inventories checked")
 
 
+def pd_capacitance(parts):
+    """Check initial tolerances against TPS25751D table 6.4, before derating."""
+    def window(rail, refs, rating, scale="u"):
+        low, high = 0., 0.
+        for ref in refs.split():
+            p = parts[ref]
+            fields = p["fields"]
+            require(p["between"] == [rail,"GND"] and float(fields["Voltage"].removesuffix("V")) >= rating,
+                    f"{ref} check voltage and orientation on {rail}")
+            value = p["value"]
+            factor = {"p":1e-6, "n":1e-3, "u":1.}
+            nominal = float(value[:-1]) * factor[value[-1]] / factor[scale]
+            spread = float(fields["Tolerance"].removesuffix("%")) / 100
+            low += nominal * (1 - spread)
+            high += nominal * (1 + spread)
+        return low, high
+
+    for rail, refs, rating, minimum, maximum in [
+        ("3V3","C383",6.3,5,float("inf")), ("PD_LDO33","C586 C683",6.3,5,25),
+        ("PD_LDO15","C587",4,4.5,12), ("VBUS","C588",25,1,10),
+    ]:
+        low, high = window(rail, refs, rating)
+        require(minimum <= low and high <= maximum, "U5 initial capacitance on " + rail)
+
+    for rail, ref in (("CC1","C381"), ("CC2","C382")):
+        low, high = window(rail, ref, 6.3, "p")
+        require(low >= 200 and high <= 480, f"CC shunt out of range at {ref}")
+        print(f"{rail} shunt {low:.1f}-{high:.1f} pF, at most {480-high:.1f} pF left to receptacle")
+
+    # Include both sides of U91 when conducting. D14 remains absent.
+    sink_lo, sink_hi = window("PD_SINK","C689 C755",25)
+    _, downstream = window("PD_PROTECTED","C690",25)
+    local_lo, _ = window("PD_5V","C687 C688",10)
+    source_lo, source_hi = window("PD_5V","C685 C686 C687 C688",10)
+    require(sink_lo >= 47 and sink_hi + downstream <= 100, "Check PPHV input and protected load")
+    require(local_lo >= 10 and source_lo >= 120 and source_hi <= 500,
+            "Check PP5V direct capacitance and TSR 3 loading")
+    print(f"U5 initial tolerance only. PPHV with U91 on up to {sink_hi+downstream:.2f} uF, "
+          f"PP5V {source_lo:.1f}-{source_hi:.1f} uF. Derating and inrush open.")
+
+
 def inspect_ratings(out):
     """Check the visible native fields against the original MAIN inventory.
 
@@ -370,6 +661,24 @@ def inspect_ratings(out):
     """
     source = read(SOURCE / "BETTY-MAIN.json")["intent"]["components"]
     pending = {p["ref"]: p for p in source}
+    pd_capacitance(pending)
+    # TI TPS25751D 6.4. Check the proposed parts independently of the
+    # drawing. A moved positive terminal or support block changes startup.
+    radial = "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
+    smd = "Capacitor_SMD:C_0603_1608Metric"
+    for ref,rail,value,mpn,voltage,tolerance,land in [
+        ("C381","CC1","330p","CC0603JRNPO9BN331","50V","5%",smd),
+        ("C382","CC2","330p","CC0603JRNPO9BN331","50V","5%",smd),
+        ("C687","PD_5V","220u","EEU-FR1C221","16V","20%",radial),
+        ("C688","PD_5V","1u","CC0603KRX7R8BB105","25V","10%",smd),
+        ("C689","PD_SINK","68u","EEU-FR1V680","35V","20%",radial),
+    ]:
+        p = pending[ref]
+        require(p["between"] == [rail,"GND"] and p["support"] == "U5"
+                and p["kind"] == ("CP" if land == radial else "C")
+                and p["value"] == value and all(p["fields"][k] == v for k,v in {
+                    "MPN":mpn,"Voltage":voltage,"Tolerance":tolerance,"Footprint":land}.items()),
+                "Check U5 local capacitance, polarity or part at "+ref)
     field = re.compile(r'\(property "([^"]+)" "([^"]*)" (.*?)(?=\(property |\(pin |$)')
     for page in out.glob("*.kicad_sch"):
         with page.open(encoding="utf8") as file:
@@ -401,14 +710,101 @@ def inspect_ratings(out):
     print(f"Checked all visible fields on {len(source)} MAIN passives")
 
 
-def check_usb_pair(out):
-    """Both J108 data exits should stay straight through final Studio fan-out."""
-    text = re.sub(r"\s+", " ", (out/"Host_Detail.kicad_sch").read_text(encoding="utf8"))
+def wire_graph(text):
+    """Only drawn segments connect here. Net names cannot bridge a gap."""
     edges = defaultdict(list)
     for values in re.findall(r"\(wire \(pts \(xy ([-.\d]+) ([-.\d]+)\) \(xy ([-.\d]+) ([-.\d]+)\)",text):
         x,y,u,v = map(float,values)
         edges[x,y].append((u,v))
         edges[u,v].append((x,y))
+    return edges
+
+
+def check_power_symbols(page):
+    """Studio return and supply library symbols are upright at zero degrees."""
+    text = re.sub(r"\s+", " ", page.read_text(encoding="utf8"))
+    rails = {}
+    for instance in text.split('(symbol (lib_id "')[1:]:
+        lib = instance.split('"', 1)[0]
+        if lib not in ("SCStudio_Power:Return", "SCStudio_Power:Rail",
+                       "StudioPower:GND", "StudioPower:VCC"):
+            continue
+        position = re.search(r'\(at ([-.\d]+) ([-.\d]+) ([-.\d]+)\)', instance)
+        name = re.search(r'\(property "Value" "([^"]+)"', instance)
+        require(position and name, page.name + " malformed power symbol")
+        x, y, angle = map(float, position.groups())
+        require(angle == 0 and "(mirror x)" not in instance.split("(property", 1)[0],
+                f"{page.name} {name[1]} at {x}, {y} must point up for supply or down for return")
+        rails[x, y] = name[1]
+    if page.stem in ("Host_Detail", "BETTY-USB"):
+        check_w08_returns(page.name, text, rails)
+
+
+def check_w08_returns(name, text, rails):
+    """Read both the stock contact numbers and their edited symbol positions."""
+    from pin_contract import W08
+    symbol = "Studio_Connector:Conn_01x30_Shielded_W08"
+    placement = re.search(r'\(symbol \(lib_id "' + symbol +
+                          r'"\) \(at ([-.\d]+) ([-.\d]+) 0\)( \(mirror y\))?', text)
+    require(placement, name + " W08 connector missing or rotated")
+    x, y = map(float, placement.group(1, 2))
+    side = -1 if placement[3] else 1
+    body = text.split('(symbol "' + symbol + '"', 1)[-1].split('(embedded_fonts', 1)[0]
+    pins = {}
+    for pin in body.split("(pin ")[1:]:
+        at = re.search(r'\(at ([-.\d]+) ([-.\d]+) ', pin)
+        number = re.search(r'\(number "([^"]+)"', pin)
+        require(at and number, name + " unreadable W08 pin")
+        pins[number[1]] = (round(x + side * float(at[1]), 4), round(y - float(at[2]), 4))
+    require(set(pins) == {str(i) for i in range(1, 31)} | {"SH"}, name + " W08 pin inventory")
+    edges = wire_graph(text)
+    dots = {tuple(map(float, p)) for p in re.findall(r"\(junction \(at ([-.\d]+) ([-.\d]+)\)", text)}
+    for origin, net in (("SH", "GND"), ("8", "CHASSIS")):
+        todo, seen = [pins[origin]], set()
+        while todo:
+            p = todo.pop()
+            if p in seen:
+                continue
+            seen.add(p)
+            require(len(edges[p]) < 3 or p in dots, f"{name} missing {net} junction at {p}")
+            todo.extend(edges[p])
+        expected = {str(i) for i, n in enumerate(W08, 1) if n == net} | {origin}
+        require({n for n, p in pins.items() if p in seen} == expected, name + " W08 wiring " + net)
+        symbols = seen.intersection(rails)
+        require(len(symbols) == 1 and rails[next(iter(symbols))] == net,
+                name + " W08 needs one visible return for " + net)
+        if net == "GND":
+            require(next(iter(symbols))[1] > pins["SH"][1], name + " place GND below SH")
+
+
+def check_bridge_review(main, usb):
+    """Compare the proposed bridge to the published interface, never to U1 on USB C1."""
+    model = (BASE.parent / "third_party/JITx-ASM2464PDX_design/components"
+             / "Asmedia/ASM2464PDX.stanza").read_text(encoding="utf8")
+    rows = re.findall(r"^\s*\[([\w#]+(?:\[\d+\])?)\s*\|\s*([A-Z]+)\[(\d+)\]", model, re.M)
+    balls = {name: row + col for name, row, col in rows}
+    require(len(rows) == len(balls) == len(set(balls.values())) == 273,
+            "Review the openchips PDX model again")
+    plan = csv_rows(SOURCE / "ASM2464PDX-review.csv")
+    roles = {10: "PRXP", 11: "PRXN", 13: "PTXP", 14: "PTXN",
+             16: "REFCLKP", 17: "REFCLKN", 19: "PERST#"}
+    require([int(r["W08"]) for r in plan] == list(roles), "PDX review contact order")
+    for r in plan:
+        n, ball = int(r["W08"]), r["FPGA_ball"]
+        role = roles[n] + "[0]"
+        require(r["PDX_function"] == role and r["model_ball"] == balls[role],
+                f"PDX review model pin for W08.{n}")
+        require(usb[f"J2.{n}"] == main[f"J108.{n}"] == r["C1_net"] and
+                main["U1." + ball] == r["FPGA_net"], f"PDX review mismatch W08.{n}")
+        require(r["direction"] == ("MAIN to USB" if n in (10,11) else "USB to MAIN"),
+                f"PDX review direction W08.{n}")
+    print("PDX review only: 273 unique model pads, 7 W08 signals. No vendor or circuit approval.")
+
+
+def check_usb_pair(out):
+    """Both J108 data exits should stay straight through final Studio fan-out."""
+    text = re.sub(r"\s+", " ", (out/"Host_Detail.kicad_sch").read_text(encoding="utf8"))
+    edges = wire_graph(text)
     for net in ("USB_DM","USB_DP"):
         terminal = re.search(r'\(hierarchical_label "' + net + r'" .*?\(at ([-.\d]+) ([-.\d]+) ',text)
         require(terminal, "Missing exit "+net)
@@ -425,13 +821,83 @@ def check_usb_pair(out):
         require(point[0]<start[0], "Detached USB data exit "+net)
 
 
+def check_carrier_notes(key, out):
+    """Check visible pin callouts separately from KiCad connectivity."""
+    def notes(page):
+        text = (out / (page + ".kicad_sch")).read_text(encoding="utf8")
+        return " ".join(" ".join(re.findall(r'\(text\s+"([^"]+)"', text)).split())
+
+    root = notes("BETTY-" + key)
+    if key in ("TOP", "BOT"):
+        top = key == "TOP"
+        dest = "J101" if top else "J102"
+        order = "pin 1 to 40, pin 40 to 1" if top else "pin 1 to 1, pin 40 to 40"
+        require(order in root and "J8 to MAIN " + dest in root, key + " ribbon orientation")
+        rows = {int(a):int(b) for cable in read(SOURCE / "BETTY.json")["cables"]
+                if cable["from"] == key + ".J8" for a, b, _ in cable["pins"]}
+        for index in range(6):
+            page = notes("Section_03" if index < 3 else "Section_01")
+            base = 1 + 6*index
+            require(f"XLR 2/3 to {dest}.{rows[base]}/{rows[base+1]}" in page and
+                    f"TRS T/R to {dest}.{rows[base+3]}/{rows[base+4]}" in page,
+                    f"{key} J{index+1} contact note disagrees with the harness")
+        require(f"2/3 from {dest}.{rows[37]}/{rows[38]} (+/-)" in notes("Section_01"),
+                key + " Main output polarity")
+        return
+    expected = {
+        "HP": ("MAIN U243 via W03", "MAIN J103", "via R226", "1 L / 2 return / 3 R"),
+        "NET": ("MAIN J105 and U20", "SH is G via pin 9", "A 1/2. B 3/6. C 4/5. D 7/8."),
+        "RPS": ("2 to J109.1 (+24 V)", "3 to J109.2 (0 V)", "1 and 4 empty on harness only"),
+        "USB": ("W04 / MAIN J104", "W08 / MAIN J108", "W13 / MAIN J113", "U1 DNP",
+                "2 D- / 3 D+ to U2", "5 CC1 / 6 CC2 to U5", "reset at pin 19"),
+    }
+    for note in expected[key]:
+        require(note in root, key + " check printed connector note " + note)
+
+
+def check_sheet_references(out):
+    """Resolve printed directions against KiCad's sheet numbers and component ownership."""
+    xml = ET.parse(out / "netlist.xml")
+    numbers = {s.get("name"):s.get("number") for s in xml.findall("design/sheet")}
+    owners = {c.get("ref"):numbers[c.find("sheetpath").get("names")]
+              for c in xml.findall("components/comp")}
+
+    def directions(name, *phrases):
+        text = (out / (name + ".kicad_sch")).read_text(encoding="utf8")
+        notes = re.findall(r'\(text\s+"([^"]+)"', text)
+        for phrase in phrases:
+            require(any(phrase in n for n in notes), name + " check direction " + phrase)
+
+    directions("Control_2", "PPHV to U91 / sheet " + owners["U91"])
+    directions("Control_2", "I2Ct 0x21", "ADC 0 / 0")
+    directions("Front_L_Cable", "I2C 0x23. A2/A1/A0 = 0/1/1")
+    directions("Front_R_Cable", "I2C 0x22. A2/A1/A0 = 0/1/0")
+    directions("Phantom", "Sheet " + owners["D13"] + " / W09 via D13",
+               "FLEX 01 example / sheet " + owners["U116"] + ".")
+    directions("PortPower_Detail", "U80 / P48 on sheet " + owners["U80"],
+               "PP5V on sheet " + owners["U5"] + ".")
+    directions("BETTY-MAIN", "PCIe on " + owners["U93"] + "-" + owners["U95"] + ".")
+    directions("Host_Detail", "W08.19 to U93 to U1 A13")
+    directions("Indicator_Detail", "W14 / 1 +5V, 2 DATA, 3 GND")
+    for ch in range(12):
+        pin = f"P{ch//8}{ch%8}"
+        directions(f"Flex{ch+1:02}", f"U82 {pin} / sheet " + owners["U82"] + ".")
+        directions(f"Aux{ch+1:02}", f"U{83+ch//6} / AUX {ch+1:02} from one DAC.")
+    print("Checked printed MAIN cross-references against native sheet numbers and 12 channel assignments")
+
+
 def inspect_pages(key, out, schematic):
     report = read(out / "report.json")
     pages = {p["id"]: p for p in report["sheets"]}
+    for page in out.glob("*.kicad_sch"):
+        check_power_symbols(page)
     require(report["nativeConnectivity"] == "pass", key + " native connectivity")
     require(not schematic["erc"]["errors"], key + " electrical errors")
     require(not report["readability"]["printedConflicts"], key + " printed conflicts")
+    require(all(not page["metrics"]["wireCrossings"] for page in pages.values()),
+            key + " inspect schematic wire crossings")
     if key != "MAIN":
+        check_carrier_notes(key, out)
         count = 4 if key in ("TOP","BOT") else 1
         require(len(pages)==count and all(p["paper"]=="A4" for p in pages.values()), key+" paper size")
         if key=="NET":
@@ -442,6 +908,7 @@ def inspect_pages(key, out, schematic):
     require(not report["libraries"]["conflictingLibraries"],
             "MAIN symbol definitions conflict " + str(report["libraries"]["conflictingLibraries"]))
     inspect_ratings(out)
+    check_sheet_references(out)
     check_usb_pair(out)
     root = pages["BETTY-MAIN"]
     bus, = root["buses"]
@@ -468,7 +935,9 @@ def inspect_pages(key, out, schematic):
                     "U6 or local support missing on Fabric_Detail")
         if owner in ("U20","U21","U22"):
             n = int(owner[1:]) - 20
-            require({f"J{105+n}", f"Y{2+n}"} <= set(blocks[owner]["references"]), "PHY " + owner)
+            require({f"J{105+n}", f"Y{2+n}", f"C{366+n}", f"R{603+2*n}", f"R{604+2*n}",
+                     f"R{609+2*n}", f"R{610+2*n}"}
+                    <= set(blocks[owner]["references"]), "PHY " + owner)
     for page,owner,expected in (
         ("Host_Detail","U93",{"J108","C758","R600","C759","C760"}),
         ("GTP_Detail","U94",{"C761","C762","R601","R602"}),
@@ -476,7 +945,7 @@ def inspect_pages(key, out, schematic):
         ("Indicator_Detail","U92",{"J114","C757","R598","R599"}),
         ("Cooling_Detail","U90",{"J110","J111","F1","R573","R574","R575","R576","C697","C698","C699"}),
         ("Control_1","U2",{"SW1","R572"} | {f"C{n}" for n in range(472,475)}),
-        ("Control_2","U5",{"J113","C381","C382","C383","C586","C587","C588"}),
+        ("Control_2","U5",{"J113","C381","C382","C383","C586","C587","C588","C687","C688","C689"}),
         ("Inhibit_1","U70",{"U71","U72","U73","C347","C348","C349","C350"}),
         ("Headphones_2","U242",{"U243","U246","J103","C341","C342","C343","C344","R226"})):
         require(set(pages[page]["positions"]) == {owner} and expected <= set(blocks[owner]["references"])
@@ -525,15 +994,16 @@ def inspect_pages(key, out, schematic):
         require(not any(out.glob(old+"*.kicad_sch")), "Stale child sheet "+old)
     locations = {b:p["id"] for p in pages.values() for b in p.get("positions",{})}
     targets = csv_rows(SOURCE/"bypass.csv")
-    require(len(targets)==len({r["capacitor"] for r in targets})==240,"Bypass register")
+    require(len(targets)==len({r["capacitor"] for r in targets})==246,"Bypass register")
     for item in targets:
         owner = item["proposed_pin"].split(".")[0]
-        bank = {"U6":"U1", "U243":"U242", "U246":"U242"}.get(owner,owner)
+        bank = {"U6":"U1", "U243":"U242", "U246":"U242",
+                "Y2":"U20", "Y3":"U21", "Y4":"U22"}.get(owner,owner)
         if 310 <= int(owner[1:]) <= 423:
             bank = owner[:-1]+"0"
         require(owner in blocks[bank]["references"] and item["capacitor"] in blocks[bank]["references"],
                 "Bypass separated from target " + item["capacitor"])
-    print("Checked the MAIN overviews, 12 FLEX/AUX pairs, device notes and 240 bypass locations")
+    print(f"Checked the MAIN overviews, 12 FLEX/AUX pairs, device notes and {len(targets)} bypass locations")
 
 
 def check_assembly_holds(out):
@@ -548,7 +1018,39 @@ def check_assembly_holds(out):
             "MAIN assembly quantity conflicts with the declared exclusions")
 
 
-def check(folder, library):
+def compare_exports(board, saved, fresh, pads, parts):
+    """Independently check a KiCad CLI re-export before a layout review."""
+    check_xml(fresh, pads, parts)
+
+    def rows(directory):
+        doc = ET.parse(directory / "netlist.xml")
+        symbols = {p.get("ref"): (p.findtext("value"), p.findtext("footprint"))
+                   for p in doc.findall("components/comp")}
+        signals = {(p.get("ref"), p.get("pin")): (net.get("name"), p.get("pintype"))
+                   for net in doc.findall("nets/net") for p in net.findall("node")}
+        return symbols, signals
+
+    require(rows(saved) == rows(fresh), board + " re-export differs from the published netlist")
+    sheets = read(fresh / "erc.json")["sheets"]
+    warnings = []
+    for sheet in sheets:
+        for item in sheet["violations"]:
+            require(item["severity"] == "warning" and item["type"] == "isolated_pin_label",
+                    f"{board} ERC: {item}")
+            warnings.extend(x["description"] for x in item["items"])
+    expected = ["Label 'LA_G'", "Label 'LB_G'", "Label 'NET_G'"] if board == "MAIN" else []
+    require(sorted(warnings) == expected, board + " review the Ethernet contact disposition")
+    if board == "RPS":
+        require(not list(saved.glob("*.kicad_pcb")), "Purchased RPS must not become a fabricated PCB")
+        return
+    pcb = read(fresh / "pcb.json")
+    require(not pcb["violations"] and not pcb["schematic_parity"],
+            board + " inspect the error-level placement and parity findings")
+    print(f"{board} fresh export matches, {len(warnings)} known ERC warnings, "
+          f"{len(pcb['unconnected_items'])} unrouted groups")
+
+
+def check(folder, library, fresh=None):
     manifest = read(SOURCE / "BETTY.json")
     require(set(manifest["boards"]) == {"TOP", "BOT", "NET", "USB", "HP", "MAIN", "RPS"}, "Board set changed")
     allpads, allparts = {}, {}
@@ -561,6 +1063,8 @@ def check(folder, library):
         if folder:
             out = folder / key
             check_xml(out, pads, parts)
+            if fresh is not None:
+                compare_exports(key, out, fresh / key, pads, parts)
             check = read(out / "summary.json")
             inspect_pages(key, out, check)
             count = check["sourcePinsChecked"]
@@ -581,7 +1085,9 @@ def check(folder, library):
         print(total)
     if library:
         lands(library, {key: (allpads[key], parts) for key, parts in allparts.items()})
+    carrier_contracts(allpads, manifest["cables"])
     contracts(allpads["MAIN"])
+    check_phy_startup(allpads["MAIN"], allparts["MAIN"])
     # Enforce the physical boundary separately from automatic cable parity.
     usb = allpads["USB"]
     import pin_contract as host
@@ -589,6 +1095,7 @@ def check(folder, library):
     for n,name in enumerate(host.W08,1):
         require(main[f"J108.{n}"]==usb[f"J2.{n}"]==name,"W08 contact "+str(n))
     require(main["J108.SH"]==usb["J2.SH"]=="GND","W08 shield")
+    check_bridge_review(main, usb)
     require(len(set(host.OPEN_INTERFACE.values())) == len(host.CONTACT) == 10, "Port A roles")
     for pin,ball in host.OPEN_INTERFACE.items():
         require(usb["J1."+pin] is None and usb["U1."+ball] is None,
@@ -646,6 +1153,8 @@ def check(folder, library):
             {"J1.A4","J1.A9","J1.B4","J1.B9","J4.1"}, "USB W13 only")
     require(usb["J4.2"]=="GND" and usb["J2.8"]=="CHASSIS","USB returns")
     spec=json.loads((BASE/"u85-policy.json").read_text(encoding="utf8"))
+    check_i2c1(main, allparts["MAIN"], spec)
+    require(spec["before_mcu"]["gpio_event"] is None, "Unqualified PD_ALLOW event")
     require(spec["controller"]==allparts["MAIN"]["U5"]["MPN"] and
             spec["eeprom"]["mpn"]==allparts["MAIN"]["U85"]["MPN"] and
             spec["eeprom"]["address_7bit"]==0x50 and spec["eeprom"]["bytes"]==65536 and
@@ -683,6 +1192,7 @@ def check(folder, library):
                 require((end, p) not in wired, "Duplicate harness pin")
                 wired.add((end, p))
     require(len(wired) == 260, "Cable count")
+    check_contact_table((BASE/"REVIEW.md").read_text(encoding="utf8"), expected_contacts)
     if folder:
         contacts = csv_rows(folder / "harness.csv")
         require(len(contacts) == 130, "Studio harness size")
@@ -711,5 +1221,8 @@ if __name__ == "__main__":
     parser.add_argument("--source-only", action="store_true")
     parser.add_argument("--folder", type=Path, default=BASE / "studio")
     parser.add_argument("--footprints", type=Path, help="Optional KiCad footprint library root")
+    parser.add_argument("--exports", type=Path, help="Directory of fresh per-board KiCad XML, ERC and DRC exports")
     args = parser.parse_args()
-    check(None if args.source_only else args.folder, args.footprints)
+    if args.source_only and args.exports:
+        parser.error("Comparing exports requires a published project")
+    check(None if args.source_only else args.folder, args.footprints, args.exports)

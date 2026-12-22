@@ -1,8 +1,29 @@
 # External references
 
+## Thunderbolt and USB4 schematics
+
+Start with [BETTY's comparison of the two new projects](../hardware/ASMEDIA-COMPARISON.md). The [Openchips v2 design](ASM2464PDX_v2/main.stanza) describes a PDX interface. The [KiCad experiment](https://github.com/a-little-wifi/ASM2464PD-test/tree/35a5ef7008b2bfee73c337c96b3437d4665330be) uses the PD version. Open `third_party/ASM2464PD-test/ASM2464PD-test.kicad_pro` locally. Restore the pinned files with `./third_party/host_transport/fetch.ps1 -ProjectsOnly` after cloning.
+
+| Open first | What is available |
+| --- | --- |
+| [Antmicro schematic PDF](thunderbolt-pcie-adapter/doc/thunderbolt-pcie-adapter.pdf) · [KiCad project](thunderbolt-pcie-adapter/thunderbolt-pcie-adapter.kicad_pro) | Editable Thunderbolt 3 to PCIe ×4 adapter and PCB. The standalone library referenced by fp-lib-table is absent. Intel has discontinued the JHL6340. |
+| [Infineon design index](VD-USB-THUNDERBOLT-REF/README.md) | Local supplier schematics. Gatkex shows a single PCIe lane to a slot. Gargoyle connects the lane to an onboard peripheral. |
+| [ASMedia startup PDF](ASM2464PDX-KiCad/handoff/PDX-Reference.pdf) · [KiCad study](ASM2464PDX-KiCad/README.md) | A partial translation of Openchips for checking clock, reset, straps and serial flash. |
+| [ReThunder](ReThunder/readme.md) | Device catalog, community symbols and a [list of external ASM2464PDX documents](ReThunder/device/asmedia/asm2464pdx/Docs/ASM2464PDX_Docs.json). The list contains URLs. |
+
+## Openchips source
+
+Open [JITx-ASM2464PDX_design](JITx-ASM2464PDX_design/README.md) directly here. The [main design](JITx-ASM2464PDX_design/main.stanza), [ASMedia device](JITx-ASM2464PDX_design/components/Asmedia/ASM2464PDX.stanza) and [power circuit](JITx-ASM2464PDX_design/power.stanza) are JITX source. This [upstream snapshot](https://github.com/openchips/JITx-ASM2464PDX_design/tree/0ef6ff9c09ce494f2fef8ad62c931fc61d817662) has 74 files including models, documentation and generated design data. Run [the reference fetcher](host_transport/fetch.ps1) with `-ProjectsOnly` to restore the full folder locally. See [BETTY's interface review](../hardware/USB-REVIEW.md) for the limits of the reference.
+
+## Control messages
+
+The STM32 and ESP32 builds compile the C runtime from [nanopb 0.4.9.1](https://github.com/nanopb/nanopb/releases/tag/0.4.9.1). Keep its [license](nanopb/LICENSE.txt) alongside the unmodified runtime. The schema, generated bindings and verification steps live in [protocol](../protocol/README.md).
+
 ## Host interface and board references
 
 [USB, Thunderbolt and PCIe](host_transport/README.md) covers the working references, local document cache and reuse conditions for MAIN and USB. Upstream designs remain outside the build.
+
+The [etherCON reference index](ethercon/README.md) identifies the two connector drawings and panel assembly instructions used for NET and LINK.
 
 The [Windows development cache](windows_development/README.md) holds the WDK, C++ SDK and their checksums. [Windows host tests](../software/BETTY-Audio/README.md) use the shared frame contract.
 

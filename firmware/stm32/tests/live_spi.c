@@ -13,8 +13,7 @@ static void transport_test(void) {
     assert(!betty_transport_step(&c,&s,12)); /* no qualified budget */
     /* Synthetic budgets only. No product limits are released here. */
     s.power_ok=true;
-    s.computer_full=s.cable_data_ok=s.contract_valid=true;
-    s.contract_mv=20000; s.contract_ma=s.path_ma=s.cable_ma=3000;
+    s.ac=s.computer_full=s.cable_data_ok=true;
     s.required_mw=60001; s.available_mw=60000;
     assert(!betty_transport_step(&c,&s,12));
     s.required_mw=60000;
@@ -44,16 +43,16 @@ static void transport_test(void) {
         case 10: x.crc_valid=false; break;
         case 11: x.now_ms+=3; break;
         case 12: x.now_ms+=8; x.observed_ms=x.now_ms; break;
-        case 13: x.contract_valid=false; break;
+        case 13: x.ac=false; break;
         case 14: x.cable_data_ok=false; break;
-        case 15: x.contract_mv=15000; break;
+        case 15: x.attachment=0; break;
         case 16: x.exporting=true; break;
-        case 17: x.linked=true; break;
+        case 17: x.fpga^=4; break;
         case 18: x.required_mw=0; break;
-        case 19: x.available_mw++; break;
+        case 19: x.available_mw--; break;
         case 20: x.computer_full=false; break;
-        case 21: x.cable_ma--; break;
-        case 22: x.path_ma--; break;
+        case 21: x.fpga^=2; break;
+        case 22: x.fpga^=32; break;
         }
         assert(!betty_transport_step(&test,&x,0) && test.phase==BETTY_IDLE);
         assert(!betty_transport_step(&test,&s,0));
@@ -66,15 +65,19 @@ static void transport_test(void) {
     s.now_ms=s.observed_ms=1; s.fpga=0x000d0007;
     assert(betty_transport_step(&c,&s,0)==0xb701000du);
     assert(!betty_transport_step(&c,NULL,0));
-    s.fpga=1; s.required_mw=70000; s.available_mw=90000;
-    s.contract_ma=4500;
-    assert(!betty_transport_step(&c,&s,14));
-    s.cable_ma=s.path_ma=5000;
+    s.fpga=1; s.ac=false;
+    for (unsigned mw=60000; mw<=100000; mw+=5000) {
+        s.available_mw=mw;
+        assert(!betty_transport_step(&c,&s,14) && c.phase==BETTY_IDLE);
+    }
+    s.ac=true;
     assert(betty_transport_step(&c,&s,14)==0xb701000eu);
-    assert(!betty_transport_step(&c,NULL,0));
-    s.ac=true; s.contract_valid=false; s.contract_ma=0;
+    s.ac=false; s.fpga=0x000e0007;
+    assert(!betty_transport_step(&c,&s,0) && c.phase==BETTY_IDLE);
+    s.ac=true; s.fpga=1;
+    assert(!betty_transport_step(&c,&s,14)); /* no stale session after AC return */
     assert(betty_transport_step(&c,&s,15)==0xb701000fu);
-    puts("PASS native supervisor, AC and USB budgets, 23 revocations and timer wrap");
+    puts("PASS native supervisor, AC only, 9 USB-only denials, 23 revocations and timer wrap");
 }
 
 static void status_test(void) {

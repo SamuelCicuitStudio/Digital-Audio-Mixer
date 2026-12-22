@@ -1,0 +1,1271 @@
+{
+  "root": "PDX-Reference.kicad_sch",
+  "components": 11,
+  "terminals": 38,
+  "nativeConnectivity": "pass",
+  "routeReview": {
+    "measuredLinks": 9,
+    "bypassChecked": 0,
+    "hiddenPairs": 0,
+    "bypassWithWire": 0,
+    "extraWireMm": 0,
+    "issues": 0,
+    "actions": []
+  },
+  "structure": {
+    "root": "PDX-Reference.kicad_sch",
+    "files": 1,
+    "papers": {
+      "A4": 1
+    },
+    "status": "pass",
+    "overview": null,
+    "overviews": 0,
+    "globalLabels": 0,
+    "hierarchicalLabels": 0,
+    "powerFlags": 2,
+    "issues": {},
+    "actions": [],
+    "tree": []
+  },
+  "interfacePolicy": {
+    "globals": [],
+    "maxPaper": "A4"
+  },
+  "status": "verified",
+  "sheets": [
+    {
+      "id": "PDX-Reference",
+      "title": "ASM2464PDX   /   startup reference   /   do not build",
+      "paper": "A4",
+      "portrait": false,
+      "banner": false,
+      "positions": {
+        "U4": [
+          27.94,
+          16.51
+        ]
+      },
+      "functionalGroups": [],
+      "signalGuide": {
+        "printed": false,
+        "rows": []
+      },
+      "sharedFrames": [],
+      "alternatives": 1,
+      "score": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0.9798,
+        34752,
+        0
+      ],
+      "directLinks": [],
+      "labelLinks": [],
+      "partialLinks": {},
+      "buses": [],
+      "reading": {
+        "paths": [
+          {
+            "net": "/DI_REVIEW",
+            "pins": [
+              "U4.A4",
+              "U5.5"
+            ],
+            "spanMm": 44.45,
+            "wireMm": 44.45,
+            "extraMm": 0.0
+          },
+          {
+            "net": "/DO_REVIEW",
+            "pins": [
+              "U4.A3",
+              "U5.2"
+            ],
+            "spanMm": 44.45,
+            "wireMm": 44.45,
+            "extraMm": 0.0
+          },
+          {
+            "net": "/FLASH_CLK",
+            "pins": [
+              "U4.A5",
+              "U5.6"
+            ],
+            "spanMm": 44.45,
+            "wireMm": 44.45,
+            "extraMm": 0.0
+          },
+          {
+            "net": "/FLASH_CS_N",
+            "pins": [
+              "U4.A2",
+              "U5.1"
+            ],
+            "spanMm": 44.45,
+            "wireMm": 44.45,
+            "extraMm": 0.0
+          },
+          {
+            "net": "/HOLD_N",
+            "pins": [
+              "R11.1",
+              "U5.7"
+            ],
+            "spanMm": 20.32,
+            "wireMm": 20.32,
+            "extraMm": 0.0
+          },
+          {
+            "net": "/TEST_EN",
+            "pins": [
+              "R15.1",
+              "U4.H21"
+            ],
+            "spanMm": 31.75,
+            "wireMm": 31.75,
+            "extraMm": 0.0
+          },
+          {
+            "net": "/UART_TX",
+            "pins": [
+              "R12.1",
+              "U4.B21"
+            ],
+            "spanMm": 31.75,
+            "wireMm": 31.75,
+            "extraMm": 0.0
+          },
+          {
+            "net": "/UREXT",
+            "pins": [
+              "R14.1",
+              "U4.AA3"
+            ],
+            "spanMm": 45.72,
+            "wireMm": 45.72,
+            "extraMm": 0.0
+          },
+          {
+            "net": "/WP_N",
+            "pins": [
+              "R10.1",
+              "U5.3"
+            ],
+            "spanMm": 20.32,
+            "wireMm": 20.32,
+            "extraMm": 0.0
+          }
+        ],
+        "bypass": [],
+        "findings": []
+      },
+      "metrics": {
+        "wires": 42,
+        "buses": 0,
+        "busEntries": 0,
+        "junctions": 4,
+        "wireTees": 4,
+        "pinTees": 0,
+        "maxDegree": 3,
+        "noConnects": 0,
+        "busTees": 0,
+        "fourWay": 0,
+        "unsplit": 0,
+        "symbols": 11,
+        "powerSymbols": 12,
+        "powerFlags": 2,
+        "grounds": 6,
+        "capacitors": 2,
+        "verticalCapacitors": 2,
+        "localLabels": 12,
+        "globalLabels": 0,
+        "hierarchicalLabels": 0,
+        "labelOnlyNets": 0,
+        "splitSignalPaths": 0,
+        "labels": 12,
+        "sheets": 0,
+        "sheetPins": 0,
+        "rectangles": 1,
+        "notes": 13,
+        "drawnWireMm": 576.58,
+        "wireCrossings": 0,
+        "namedBusBranches": 0,
+        "wiredPinGroups": 13
+      },
+      "inkReview": {
+        "svg": "PDX-Reference.svg",
+        "status": "clear",
+        "texts": 158,
+        "wireSegments": 42,
+        "warnings": [],
+        "coverage": {
+          "complete": true,
+          "skipped": {},
+          "overplots": 42
+        }
+      },
+      "plot": "svg/PDX-Reference.svg"
+    }
+  ],
+  "warnings": [],
+  "bypassReview": [],
+  "blocks": [
+    {
+      "id": "U4",
+      "renderer": "circuit",
+      "box": [
+        240.03,
+        144.78
+      ],
+      "missingRatings": {},
+      "references": [
+        "C28",
+        "C29",
+        "R10",
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R15",
+        "U4",
+        "U5",
+        "X1"
+      ],
+      "partFacts": {
+        "C28": [
+          "10p",
+          ""
+        ],
+        "C29": [
+          "1u",
+          ""
+        ],
+        "R10": [
+          "4K7",
+          ""
+        ],
+        "R11": [
+          "4K7",
+          ""
+        ],
+        "R12": [
+          "4K7",
+          ""
+        ],
+        "R13": [
+          "100K",
+          ""
+        ],
+        "R14": [
+          "12K1",
+          ""
+        ],
+        "R15": [
+          "4K7",
+          ""
+        ],
+        "U4": [
+          "ASM2464PDX",
+          ""
+        ],
+        "U5": [
+          "W25Q32JVSSIQ",
+          ""
+        ],
+        "X1": [
+          "ABMM2-25.000MHZ-D1-T",
+          ""
+        ]
+      },
+      "sourceComponents": 11,
+      "sourceTerminals": 38,
+      "pinNetworks": [
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U5.3": "SPI_IO2"
+          },
+          "components": [
+            "R10"
+          ],
+          "across": [],
+          "branches": {
+            "U5.3": [
+              "R10"
+            ]
+          },
+          "wirePaths": {
+            "WP_N": [
+              "R10.1",
+              "U5.3"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U5.7": "SPI_IO3"
+          },
+          "components": [
+            "R11"
+          ],
+          "across": [],
+          "branches": {
+            "U5.7": [
+              "R11"
+            ]
+          },
+          "wirePaths": {
+            "HOLD_N": [
+              "R11.1",
+              "U5.7"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U4.B21": "UART_TX"
+          },
+          "components": [
+            "R12"
+          ],
+          "across": [],
+          "branches": {
+            "U4.B21": [
+              "R12"
+            ]
+          },
+          "wirePaths": {
+            "UART_TX": [
+              "R12.1",
+              "U4.B21"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U4.H1": "RST#"
+          },
+          "components": [
+            "C29",
+            "R13"
+          ],
+          "across": [],
+          "branches": {
+            "U4.H1": [
+              "C29",
+              "R13"
+            ]
+          },
+          "wirePaths": {
+            "RESET_N": [
+              "C29.1",
+              "R13.1",
+              "U4.H1"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U4.H21": "TEST_EN"
+          },
+          "components": [
+            "R15"
+          ],
+          "across": [],
+          "branches": {
+            "U4.H21": [
+              "R15"
+            ]
+          },
+          "wirePaths": {
+            "TEST_EN": [
+              "R15.1",
+              "U4.H21"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U4.AA3": "UREXT"
+          },
+          "components": [
+            "R14"
+          ],
+          "across": [],
+          "branches": {
+            "U4.AA3": [
+              "R14"
+            ]
+          },
+          "wirePaths": {
+            "UREXT": [
+              "R14.1",
+              "U4.AA3"
+            ]
+          },
+          "wirePathsVerified": true
+        }
+      ],
+      "bendExits": [],
+      "routedPorts": [],
+      "labelRepairs": [],
+      "reading": {
+        "notes": [],
+        "review": [],
+        "design": "",
+        "lines": []
+      },
+      "localCandidates": 1,
+      "sourceIssues": []
+    }
+  ],
+  "frames": [
+    {
+      "sheet": "PDX-Reference",
+      "page": 1,
+      "title": "openchips   /   U4 selected pins, X1 and U5",
+      "titles": [
+        "openchips   /   U4 selected pins, X1 and U5"
+      ],
+      "blocks": [
+        "U4"
+      ],
+      "references": [
+        "C28",
+        "C29",
+        "R10",
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R15",
+        "U4",
+        "U5",
+        "X1"
+      ],
+      "nets": [
+        "DI_REVIEW",
+        "DO_REVIEW",
+        "FLASH_CLK",
+        "FLASH_CS_N",
+        "GND",
+        "HOLD_N",
+        "P3V3",
+        "RESET_N",
+        "TEST_EN",
+        "UART_TX",
+        "UREXT",
+        "WP_N",
+        "XI",
+        "XO"
+      ],
+      "notes": [],
+      "rect": [
+        27.94,
+        16.51,
+        240.03,
+        144.78
+      ],
+      "pageSize": [
+        297,
+        210
+      ],
+      "reason": "single block"
+    }
+  ],
+  "readability": {
+    "circuitPages": [
+      {
+        "sheet": "PDX-Reference",
+        "paper": "A4",
+        "parts": 11,
+        "pins": 38,
+        "frames": 1,
+        "frameFill": 1.0,
+        "portrait": false,
+        "reviewFit": {
+          "viewportPx": [
+            1920,
+            1080
+          ],
+          "nominalLabelPx": 6.53,
+          "targetLabelPx": 6,
+          "meetsTarget": true,
+          "zoomForTarget": 1
+        }
+      }
+    ],
+    "paths": {
+      "measuredLinks": 9,
+      "bypassChecked": 0,
+      "hiddenPairs": 0,
+      "bypassWithWire": 0,
+      "extraWireMm": 0,
+      "issues": 0,
+      "actions": []
+    },
+    "hiddenRatingCount": 0,
+    "paperLimit": "A4",
+    "wholePageView": {
+      "viewportPx": [
+        1920,
+        1080
+      ],
+      "nominalLabelPx": 6.53,
+      "targetLabelPx": 6,
+      "meetsTarget": true,
+      "zoomForTarget": 1
+    },
+    "physicalParts": 11,
+    "physicalPins": 38,
+    "signalCount": 0,
+    "sheetSignals": [],
+    "fallbackSignals": [],
+    "partialSignals": [],
+    "isolatedSignals": [],
+    "detachedSupport": [],
+    "splitInputFilters": [],
+    "guideOnlyInViewer": [],
+    "untracedMemory": [],
+    "preferredPairs": 0,
+    "splitPairs": [],
+    "wireCrossings": 0,
+    "drawnWireMm": 576.58,
+    "printedConflicts": 0
+  },
+  "planning": {
+    "rationale": "One A4 sheet holds 11 parts. With an A4 limit, a 1.27 mm label is about 6.53 px at the smallest whole-page view on a 1920 x 1080 display. The compact drawing passed layout and connectivity checks, so the search stopped early. The selected drawing has 0 label fallbacks, 0 print conflicts and 0 wire crossings.",
+    "selected": "flat",
+    "alternatives": [
+      {
+        "choice": "flat",
+        "groups": [
+          [
+            "U4"
+          ]
+        ],
+        "proposal": 0,
+        "readability": {
+          "circuitPages": [
+            {
+              "sheet": "PDX-Reference",
+              "paper": "A4",
+              "parts": 11,
+              "pins": 38,
+              "frames": 1,
+              "frameFill": 1.0,
+              "portrait": false,
+              "reviewFit": {
+                "viewportPx": [
+                  1920,
+                  1080
+                ],
+                "nominalLabelPx": 6.53,
+                "targetLabelPx": 6,
+                "meetsTarget": true,
+                "zoomForTarget": 1
+              }
+            }
+          ],
+          "paths": {
+            "measuredLinks": 9,
+            "bypassChecked": 0,
+            "hiddenPairs": 0,
+            "bypassWithWire": 0,
+            "extraWireMm": 0,
+            "issues": 0,
+            "actions": []
+          },
+          "hiddenRatingCount": 0,
+          "paperLimit": "A4",
+          "wholePageView": {
+            "viewportPx": [
+              1920,
+              1080
+            ],
+            "nominalLabelPx": 6.53,
+            "targetLabelPx": 6,
+            "meetsTarget": true,
+            "zoomForTarget": 1
+          },
+          "physicalParts": 11,
+          "physicalPins": 38,
+          "signalCount": 0,
+          "sheetSignals": [],
+          "fallbackSignals": [],
+          "partialSignals": [],
+          "isolatedSignals": [],
+          "detachedSupport": [],
+          "splitInputFilters": [],
+          "guideOnlyInViewer": [],
+          "untracedMemory": [],
+          "preferredPairs": 0,
+          "splitPairs": [],
+          "wireCrossings": 0,
+          "drawnWireMm": 576.58,
+          "printedConflicts": 0
+        },
+        "costs": {
+          "printedOverlaps": 0,
+          "hiddenRatings": 0,
+          "readingPaths": 0,
+          "detours": 0.0,
+          "screenFit": 0,
+          "detachedSupport": 0,
+          "splitInputFilters": 0,
+          "guideOnlyInViewer": 0,
+          "untracedMemory": 0,
+          "sparseSheets": 0,
+          "smallSplit": 0,
+          "additionalPages": 0,
+          "hierarchicalSignals": 0.0,
+          "incompleteWiring": 0,
+          "namedFallbacks": 0.0,
+          "isolatedSignals": 0.0,
+          "paperSize": 0,
+          "splitGroups": 0.0,
+          "wireCrossings": 0,
+          "largeUnits": 0.0,
+          "extraUnits": 0.0,
+          "blockArea": 1.45
+        },
+        "total": 1.45,
+        "pages": [
+          "A4"
+        ],
+        "stopReason": "Single compact sheet passed all drawing and connectivity checks",
+        "plots": [
+          "svg/PDX-Reference.svg"
+        ]
+      }
+    ],
+    "pruned": [],
+    "continuedGroups": [],
+    "proposed": 1
+  },
+  "placement": {
+    "scope": "Schematic grouping suggestions. Placement coordinates, copper and physical clearances remain open.",
+    "bypassReview": [],
+    "groups": [
+      {
+        "id": "d6ba6fe2fc11",
+        "name": "openchips   /   U4 selected pins, X1 and U5",
+        "blocks": [
+          "U4"
+        ],
+        "anchors": [
+          "U4",
+          "U5",
+          "X1"
+        ],
+        "references": [
+          "C28",
+          "C29",
+          "R10",
+          "R11",
+          "R12",
+          "R13",
+          "R14",
+          "R15",
+          "U4",
+          "U5",
+          "X1"
+        ],
+        "circuitSheets": [
+          "PDX-Reference"
+        ],
+        "interfaces": {},
+        "pcbNotes": [],
+        "pinNetworks": [
+          {
+            "kind": "pin support",
+            "anchorPins": {
+              "U5.3": "SPI_IO2"
+            },
+            "components": [
+              "R10"
+            ],
+            "across": [],
+            "branches": {
+              "U5.3": [
+                "R10"
+              ]
+            },
+            "wirePaths": {
+              "WP_N": [
+                "R10.1",
+                "U5.3"
+              ]
+            },
+            "wirePathsVerified": true
+          },
+          {
+            "kind": "pin support",
+            "anchorPins": {
+              "U5.7": "SPI_IO3"
+            },
+            "components": [
+              "R11"
+            ],
+            "across": [],
+            "branches": {
+              "U5.7": [
+                "R11"
+              ]
+            },
+            "wirePaths": {
+              "HOLD_N": [
+                "R11.1",
+                "U5.7"
+              ]
+            },
+            "wirePathsVerified": true
+          },
+          {
+            "kind": "pin support",
+            "anchorPins": {
+              "U4.B21": "UART_TX"
+            },
+            "components": [
+              "R12"
+            ],
+            "across": [],
+            "branches": {
+              "U4.B21": [
+                "R12"
+              ]
+            },
+            "wirePaths": {
+              "UART_TX": [
+                "R12.1",
+                "U4.B21"
+              ]
+            },
+            "wirePathsVerified": true
+          },
+          {
+            "kind": "pin support",
+            "anchorPins": {
+              "U4.H1": "RST#"
+            },
+            "components": [
+              "C29",
+              "R13"
+            ],
+            "across": [],
+            "branches": {
+              "U4.H1": [
+                "C29",
+                "R13"
+              ]
+            },
+            "wirePaths": {
+              "RESET_N": [
+                "C29.1",
+                "R13.1",
+                "U4.H1"
+              ]
+            },
+            "wirePathsVerified": true
+          },
+          {
+            "kind": "pin support",
+            "anchorPins": {
+              "U4.H21": "TEST_EN"
+            },
+            "components": [
+              "R15"
+            ],
+            "across": [],
+            "branches": {
+              "U4.H21": [
+                "R15"
+              ]
+            },
+            "wirePaths": {
+              "TEST_EN": [
+                "R15.1",
+                "U4.H21"
+              ]
+            },
+            "wirePathsVerified": true
+          },
+          {
+            "kind": "pin support",
+            "anchorPins": {
+              "U4.AA3": "UREXT"
+            },
+            "components": [
+              "R14"
+            ],
+            "across": [],
+            "branches": {
+              "U4.AA3": [
+                "R14"
+              ]
+            },
+            "wirePaths": {
+              "UREXT": [
+                "R14.1",
+                "U4.AA3"
+              ]
+            },
+            "wirePathsVerified": true
+          }
+        ],
+        "source": "schematic"
+      }
+    ],
+    "referenceGroup": {
+      "C28": "d6ba6fe2fc11",
+      "C29": "d6ba6fe2fc11",
+      "R10": "d6ba6fe2fc11",
+      "R11": "d6ba6fe2fc11",
+      "R12": "d6ba6fe2fc11",
+      "R13": "d6ba6fe2fc11",
+      "R14": "d6ba6fe2fc11",
+      "R15": "d6ba6fe2fc11",
+      "U4": "d6ba6fe2fc11",
+      "U5": "d6ba6fe2fc11",
+      "X1": "d6ba6fe2fc11"
+    },
+    "moduleUnits": [],
+    "parallelInterfaces": [],
+    "matchingInventories": [],
+    "pageDecision": "One A4 sheet holds 11 parts. With an A4 limit, a 1.27 mm label is about 6.53 px at the smallest whole-page view on a 1920 x 1080 display. The compact drawing passed layout and connectivity checks, so the search stopped early. The selected drawing has 0 label fallbacks, 0 print conflicts and 0 wire crossings."
+  },
+  "cache": {
+    "reused": 0,
+    "withinBuild": 0,
+    "stored": 1,
+    "invalid": 0
+  },
+  "signalPaths": [
+    {
+      "net": "/DI_REVIEW",
+      "pins": {
+        "U4.A4": "SPI_DI_A4",
+        "U5.5": "SPI_DI_5"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 6,
+          "pins": [
+            "U4.A4",
+            "U5.5"
+          ],
+          "segments": 1
+        }
+      ],
+      "unlocated": [],
+      "path": "continuous wire"
+    },
+    {
+      "net": "/DO_REVIEW",
+      "pins": {
+        "U4.A3": "SPI_DO_A3",
+        "U5.2": "SPI_DO_2"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 5,
+          "pins": [
+            "U4.A3",
+            "U5.2"
+          ],
+          "segments": 1
+        }
+      ],
+      "unlocated": [],
+      "path": "continuous wire"
+    },
+    {
+      "net": "/FLASH_CLK",
+      "pins": {
+        "U4.A5": "SPI_CLK_A5",
+        "U5.6": "SPI_CLK_6"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 4,
+          "pins": [
+            "U4.A5",
+            "U5.6"
+          ],
+          "segments": 1
+        }
+      ],
+      "unlocated": [],
+      "path": "continuous wire"
+    },
+    {
+      "net": "/FLASH_CS_N",
+      "pins": {
+        "U4.A2": "SPI_CS#_A2",
+        "U5.1": "SPI_CS#_1"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 3,
+          "pins": [
+            "U4.A2",
+            "U5.1"
+          ],
+          "segments": 1
+        }
+      ],
+      "unlocated": [],
+      "path": "continuous wire"
+    },
+    {
+      "net": "/HOLD_N",
+      "pins": {
+        "R11.1": "1_1",
+        "U5.7": "SPI_IO3_7"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 10,
+          "pins": [
+            "R11.1",
+            "U5.7"
+          ],
+          "segments": 2
+        }
+      ],
+      "unlocated": [],
+      "path": "continuous wire"
+    },
+    {
+      "net": "/RESET_N",
+      "pins": {
+        "C29.1": "1_1",
+        "R13.1": "1_1",
+        "U4.H1": "RST#_H1"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 15,
+          "pins": [
+            "C29.1",
+            "R13.1",
+            "U4.H1"
+          ],
+          "segments": 4
+        }
+      ],
+      "unlocated": [],
+      "path": "continuous wire"
+    },
+    {
+      "net": "/TEST_EN",
+      "pins": {
+        "R15.1": "1_1",
+        "U4.H21": "TEST_EN_H21"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 20,
+          "pins": [
+            "R15.1",
+            "U4.H21"
+          ],
+          "segments": 2
+        }
+      ],
+      "unlocated": [],
+      "path": "continuous wire"
+    },
+    {
+      "net": "/UART_TX",
+      "pins": {
+        "R12.1": "1_1",
+        "U4.B21": "UART_TX_B21"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 13,
+          "pins": [
+            "R12.1",
+            "U4.B21"
+          ],
+          "segments": 2
+        }
+      ],
+      "unlocated": [],
+      "path": "continuous wire"
+    },
+    {
+      "net": "/UREXT",
+      "pins": {
+        "R14.1": "1_1",
+        "U4.AA3": "UREXT_AA3"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 18,
+          "pins": [
+            "R14.1",
+            "U4.AA3"
+          ],
+          "segments": 2
+        }
+      ],
+      "unlocated": [],
+      "path": "continuous wire"
+    },
+    {
+      "net": "/WP_N",
+      "pins": {
+        "R10.1": "1_1",
+        "U5.3": "SPI_IO2_3"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 8,
+          "pins": [
+            "R10.1",
+            "U5.3"
+          ],
+          "segments": 2
+        }
+      ],
+      "unlocated": [],
+      "path": "continuous wire"
+    },
+    {
+      "net": "/XI",
+      "pins": {
+        "C28.1": "1_1",
+        "U4.AA4": "XI_AA4",
+        "X1.1": "XTAL1_1"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 0,
+          "pins": [
+            "C28.1",
+            "U4.AA4",
+            "X1.1"
+          ],
+          "segments": 3
+        }
+      ],
+      "unlocated": [],
+      "path": "continuous wire"
+    },
+    {
+      "net": "/XO",
+      "pins": {
+        "C28.2": "2_2",
+        "U4.Y4": "XO_Y4",
+        "X1.3": "XTAL2_3"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 1,
+          "pins": [
+            "C28.2",
+            "U4.Y4",
+            "X1.3"
+          ],
+          "segments": 3
+        }
+      ],
+      "unlocated": [],
+      "path": "continuous wire"
+    },
+    {
+      "net": "GND",
+      "pins": {
+        "C29.2": "2_2",
+        "R14.2": "2_2",
+        "R15.2": "2_2",
+        "U5.4": "GND_4",
+        "X1.2": "GND0_2",
+        "X1.4": "GND1_4"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 2,
+          "pins": [
+            "X1.2",
+            "X1.4"
+          ],
+          "segments": 5,
+          "power": [
+            "GND"
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 12,
+          "pins": [
+            "U5.4"
+          ],
+          "segments": 2,
+          "power": [
+            "GND"
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 17,
+          "pins": [
+            "C29.2"
+          ],
+          "segments": 1,
+          "power": [
+            "GND"
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 19,
+          "pins": [
+            "R14.2"
+          ],
+          "segments": 1,
+          "power": [
+            "GND"
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 21,
+          "pins": [
+            "R15.2"
+          ],
+          "segments": 1,
+          "power": [
+            "GND"
+          ]
+        }
+      ],
+      "unlocated": [],
+      "path": "supply symbols"
+    },
+    {
+      "net": "P3V3",
+      "pins": {
+        "R10.2": "2_2",
+        "R11.2": "2_2",
+        "R12.2": "2_2",
+        "R13.2": "2_2",
+        "U5.8": "VCC_8"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 7,
+          "pins": [
+            "U5.8"
+          ],
+          "segments": 2,
+          "power": [
+            "P3V3"
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 9,
+          "pins": [
+            "R10.2"
+          ],
+          "segments": 1,
+          "power": [
+            "P3V3"
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 11,
+          "pins": [
+            "R11.2"
+          ],
+          "segments": 1,
+          "power": [
+            "P3V3"
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 14,
+          "pins": [
+            "R12.2"
+          ],
+          "segments": 1,
+          "power": [
+            "P3V3"
+          ]
+        },
+        {
+          "page": 1,
+          "slot": 16,
+          "pins": [
+            "R13.2"
+          ],
+          "segments": 1,
+          "power": [
+            "P3V3"
+          ]
+        }
+      ],
+      "unlocated": [],
+      "path": "supply symbols"
+    }
+  ],
+  "libraries": {
+    "symbols": {
+      "SCStudio_Passive": 2,
+      "SCStudio_Power": 3,
+      "Studio_BETTY": 3
+    },
+    "conflictingLibraries": [],
+    "headers": []
+  },
+  "nativeRuns": {
+    "starts": 2,
+    "jobs": {
+      "netlist": 2,
+      "svg": 2
+    },
+    "seconds": 1.8917,
+    "fallbacks": []
+  },
+  "drawingSHA256": {
+    "PDX-Reference.kicad_sch": "1407078b70da41a56d5f3a48a559ebfa56e96c54a1bd4ee3ae4580182017e631",
+    "PDX-Reference.kicad_pro": "59c8cd708f5e1215e4f15e9a64c4605cf86c8e5e8d07baf06bc7718217af1df1"
+  },
+  "plots": [
+    "svg/PDX-Reference.svg"
+  ]
+}

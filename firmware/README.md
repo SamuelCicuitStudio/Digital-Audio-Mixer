@@ -1,6 +1,10 @@
 # Firmware · Two projects
 
-The [session plan](../docs/architecture/SESSIONS.md) assigns on-device saves to STM32 U2 and U88 flash. The ESP32 relays authorized requests and serves the console. Local exports and imports also work in a browser without the app once implemented.
+Both firmware builds compile the [v1 control codec](../protocol/README.md). Wi-Fi AP, Wi-Fi station, Ethernet and USB management carry identical commands. The STM32 checks actual ingress before accepting wired-only operations. Pairing, command dispatch and storage services still need implementation.
+
+The [session plan](../docs/architecture/SESSIONS.md) assigns on-device saves to STM32 U2 and U88 flash. The ESP32 relays authorized requests and serves the console. The shared console already supports local file export and import in a browser.
+
+The [roles and connection flow](../docs/architecture/RESPONSIBILITIES.md) explain the two firmware projects and the shared UI. U3 stores the web files in [paired SPIFFS partitions](esp32/README.md#console-and-update-slots). U2 owns durable scenes on U88.
 
 The [shared mixer bundle](../docs/architecture/BETTY-CONTROL.md) comes from `control-ui/`. The ESP32 will serve it over the local hotspot and station network. The STM32 must keep it available for wired recovery when Wi-Fi is stopped. Verify independent storage or access before release. The installed Flutter app packages the same files on the operator’s computer, phone or tablet.
 
@@ -23,9 +27,11 @@ The [STM32H7S3](https://www.st.com/en/microcontrollers-microprocessors/stm32h7s3
 
 ## Native audio and STATUS requirements
 
-The [native transport](../docs/architecture/HOST-TRANSPORT.md#who-selects-the-stream) keeps USB 2.0 management on U2 where supported. PA8 at F12 drives STATUS through U92 and W14. CubeMX holds it low until the pixel and TIM1/DMA timing are qualified. ESP32 may forward operator requests. Only U2 can grant a session. The SPI policy verifies fresh tunnel status, DMA readiness, explicit request, stopped SAI, measured full-system budget and cable and path limits. AC and sufficiently powered USB are separate cases. No real controller supplies this telemetry yet. Boot and Appli remain build-only. [Host frame code](../software/BETTY-Audio/src/pcie/betty_pcie.h) and [tests](../software/BETTY-Audio/tests/test_frames.c) exercise the format before OS integration.
+The [native transport](../docs/architecture/HOST-TRANSPORT.md#who-selects-the-stream) uses the left PCIe / AC socket. The right USB / PD socket keeps USB 2.0 management on U2 where supported. PA8 at F12 drives STATUS through U92 and W14. CubeMX holds it low until the pixel and TIM1/DMA timing are qualified. ESP32 may forward operator requests. Only U2 can grant a session.
 
-Keep C1 PD limits for the current build. Qualify native operation without AC separately, including higher contracts on revised hardware. Review the TIM1_CH1 reservation, DMA channel and buffered data output for [one W14 pixel](../docs/architecture/HOST-TRANSPORT.md#front-status-lamp). Review against SAI and USB timing before enabling alternate function output. The ESP32 relays operator requests. It cannot grant a stream or a power limit. The [SPI and AXI register contract](../docs/architecture/HOST-TRANSPORT.md#driver-and-supervisor-contract) is exercised in simulation. The current images cannot yet negotiate or operate the native path.
+The [STM32 policy test](stm32/tests/live_spi.c) denies native admission on USB alone across nine simulated budgets from 60 to 100 W. The grant requires verified local AC on every sample, fresh tunnel status, a qualified budget, a suitable data cable, operator request and stopped SAI. Starting delivery also requires driver and DMA readiness. AC loss clears the grant even if PD keeps the rest of BETTY alive. A new request and fresh session are required after recovery. The [host replay](../software/BETTY-Audio/tests/test_supervisor.cpp) checks withdrawal with a stale active endpoint. Real controller telemetry, the runtime service and board measurements remain open. Boot and Appli remain build-only.
+
+Keep C1 PD limits for the current build. Only the STM32 port may power the mixer from PD. Review the TIM1_CH1 reservation, DMA channel and buffered data output for [one W14 pixel](../docs/architecture/HOST-TRANSPORT.md#front-status-lamp). Review against SAI and USB timing before enabling alternate function output. The ESP32 relays operator requests. It cannot grant a stream or a power limit. The [SPI and AXI register contract](../docs/architecture/HOST-TRANSPORT.md#driver-and-supervisor-contract) is exercised in simulation. The current images cannot yet negotiate or operate the native path.
 
 ## Local updates
 
@@ -80,6 +86,8 @@ Follow [MAIN sheet 56](../hardware/studio/MAIN/handoff/BETTY-MAIN.pdf#page=56) t
 
 [Cooling policy](stm32/Policy/cooling.c) requires a valid probe and an entire tach window. A sample gap above 250 ms discards the window. Probe faults, implausible speed or an inlet above 70 °C remove the budget. The nominal AC ceiling falls from 65 W at 50 °C to 32.5 W at 70 °C. It cannot increase a lower approved limit. After the 90% delivery allowance require at most 54 W on 20 V / 3 A or 40.5 W on confirmed 15 V / 3 A. The AC-only 5 V, 3 A offer needs another 18 W above mixer demand and reserve.
 
+**MAIN I2C1 map.** PB8 and PB9 carry SCL and SDA. Use seven-bit addresses 0x20 for U82, 0x21 for U5, 0x22 for U84 (AUX 07–12) and 0x23 for U83 (AUX 01–06). U40 expects 0x54 under its factory setup, subject to EEPROM verification. U85 at 0x50 belongs to the separate U5 boot bus. Check the [physical straps and cold-start dependency](../hardware/MAIN-POWER-REVIEW.md#i2c1-addresses-and-usb-startup). The STM32 can verify an established input after boot. Initial USB power admission requires a controller that already has power.
+
 **AC-derived DC.** On I2C1, [TCA9535 U82](https://www.ti.com/lit/ds/symlink/tca9535.pdf#page=23) uses 7-bit address 0x20. Read port 1 configuration, polarity and input at 0x07, 0x05 and 0x01. Bit 4 must be an input with normal polarity. No output latch or phantom request is written. After 300 ms of consistent samples the 24 V hint may agree with the independent power snapshot. A read error, mismatch or sample older than 250 ms vetoes grants. DC absence does not indicate a disconnected or safe AC input.
 
 **Current build.** Appli samples the probe and tachometer and commands full speed. Variable speed is disabled. The debugger can inspect `fan_telemetry`, `dc_telemetry` and `load_request`. The board limits remain unset and the external PD and rail monitor snapshot is unavailable. The resulting trip issues no grant, no FPGA write and no source command. No software action protects exposed mains. The boot and application images are separate build checks. Do not flash them as a combined product.
@@ -131,9 +139,9 @@ Use the project in this directory for subsequent regeneration. In CubeMX select 
 
 Leave USBPD, USB_DEVICE and USB_HOST middleware unselected in this generation. [U5 owns Type-C power negotiation](../docs/decisions/ADR-004.md#who-negotiates-usb-power). PM5/PM6 carry USB HS data. The saved IOC initializes the internal PHY in device mode. A future USB device stack must implement UAC2 for a PC. A host stack must support storage and selected peripherals. Stop the active stack before switching roles. Enabling both middleware checkboxes does not implement a dual-role manager. A drive requires host power and the AC policy.
 
-## One port, no battery
+## USB AUDIO and PD, no battery
 
-The following table describes the target behavior. The [supervisor policy](stm32/Policy/power_policy.c) consumes a qualified board profile and a fresh snapshot from a trusted driver. All hardware capabilities and power limits start at zero. Test fixtures demonstrate decisions only. Never copy their budgets into production.
+This table describes the STM32 socket. The independent Thunderbolt port is an AC-only peripheral. Never source power to a phone or host accessories through the native connector. The [supervisor policy](stm32/Policy/power_policy.c) consumes a qualified board profile and a fresh snapshot from a trusted driver. All hardware capabilities and power limits start at zero. Test fixtures demonstrate decisions only. Never copy their budgets into production.
 
 | Local power and attachment | USB power direction | Data owner | Permitted operation |
 | --- | --- | --- | --- |

@@ -5,6 +5,7 @@ Run from the checkout with the existing browser-test dependencies. This does
 not measure MCU memory utilization, USB performance or electrical timing.
 """
 
+import base64
 import gzip
 import json
 import random
@@ -12,17 +13,26 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 from console_bundle import package
+from scene_record import decode_record
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def snapshot_sizes(body):
+def snapshot_sizes(page, body):
     """Compare full mock requests. These fixtures are not a production format."""
     raw = body.encode("utf8")
     packed = gzip.compress(raw, compresslevel=6, mtime=0)
     if gzip.decompress(packed) != raw:
         raise ValueError("Scene round trip failed")
-    return {"utf8_bytes": len(raw), "gzip_bytes": len(packed)}
+    result = page.evaluate("""async body => {
+        const bytes = await BettyCompact.encode(body);
+        return {data: BettyCompact.base64(bytes), restored: await BettyCompact.decode(bytes)};
+    }""", json.loads(body))
+    record = base64.b64decode(result["data"], validate=True)
+    if result["restored"] != json.loads(body) or decode_record(record) != json.loads(body):
+        raise ValueError("Different browser and gateway snapshots")
+    return {"utf8_bytes": len(raw), "gzip_bytes": len(packed),
+            "record_bytes": len(record)}
 
 
 def varied_sends(body):
@@ -67,8 +77,8 @@ def measure():
                 if (scenes[n]["inputs"], scenes[n]["outputs"]) != (8 * n, 4 * n):
                     raise ValueError("Review the default 8/4 profile")
                 body = scenes[n].pop("body")
-                scenes[n].update(snapshot_sizes(body))
-                scenes[n]["varied_sends"] = snapshot_sizes(varied_sends(body))
+                scenes[n].update(snapshot_sizes(page, body))
+                scenes[n]["varied_sends"] = snapshot_sizes(page, varied_sends(body))
         finally:
             browser.close()
     board = json.loads(

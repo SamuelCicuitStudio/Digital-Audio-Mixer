@@ -1,0 +1,92 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-22T02:44:46",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/7c46b5e7-7752-5f7d-8b4d-c6cc7f58e320",
+            "violations": []
+        },
+        {
+            "path": "/Fabric/",
+            "uuid_path": "/7c46b5e7-7752-5f7d-8b4d-c6cc7f58e320/9446c6a9-aa74-5fb4-adb9-1c226fc47497",
+            "violations": []
+        },
+        {
+            "path": "/Supervisor/",
+            "uuid_path": "/7c46b5e7-7752-5f7d-8b4d-c6cc7f58e320/14ba7720-97f0-5709-a694-e63f50e3a5e9",
+            "violations": []
+        },
+        {
+            "path": "/Front_Array/",
+            "uuid_path": "/7c46b5e7-7752-5f7d-8b4d-c6cc7f58e320/f71f8a53-3897-52f2-8718-ad9cb4ca7920",
+            "violations": []
+        },
+        {
+            "path": "/Rear_Array/",
+            "uuid_path": "/7c46b5e7-7752-5f7d-8b4d-c6cc7f58e320/189ef6c6-962b-5557-ac8c-72252b244a9d",
+            "violations": []
+        },
+        {
+            "path": "/Audio/",
+            "uuid_path": "/7c46b5e7-7752-5f7d-8b4d-c6cc7f58e320/f478c52a-0de6-5c6d-984a-78841d20cb23",
+            "violations": []
+        },
+        {
+            "path": "/Converter/",
+            "uuid_path": "/7c46b5e7-7752-5f7d-8b4d-c6cc7f58e320/e183efd6-858e-5c3b-8b22-ef95b4746906",
+            "violations": []
+        },
+        {
+            "path": "/Boot/",
+            "uuid_path": "/7c46b5e7-7752-5f7d-8b4d-c6cc7f58e320/a3e24ff3-42c2-5388-a868-7656f0d22a5e",
+            "violations": []
+        },
+        {
+            "path": "/Storage/",
+            "uuid_path": "/7c46b5e7-7752-5f7d-8b4d-c6cc7f58e320/40d19f75-2451-5d9f-9232-c85ea652dec3",
+            "violations": []
+        },
+        {
+            "path": "/Timing/",
+            "uuid_path": "/7c46b5e7-7752-5f7d-8b4d-c6cc7f58e320/bb0dc328-cdbc-575c-bbdf-3546d9b8156a",
+            "violations": []
+        },
+        {
+            "path": "/Rails/",
+            "uuid_path": "/7c46b5e7-7752-5f7d-8b4d-c6cc7f58e320/e57b6ac1-fff3-5a13-b6a3-424dbf0cc21a",
+            "violations": []
+        },
+        {
+            "path": "/PCIe/",
+            "uuid_path": "/7c46b5e7-7752-5f7d-8b4d-c6cc7f58e320/09efeee5-f690-5eb2-b8d2-1fe2647f7fb5",
+            "violations": []
+        }
+    ],
+    "source": "BETTY-CORE.kicad_sch"
+}

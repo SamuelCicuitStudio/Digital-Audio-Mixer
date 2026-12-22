@@ -33,7 +33,7 @@ export const limits = {
   bottom: body.height - marginY,
 };
 export const depthZones = [35, body.insideDepth - 35 - 45, 45];
-export const columns = Array.from({ length: 7 }, (_, i) => 21.2 + i * 28);
+export const columns = Array.from({ length: 7 }, (_, i) => 20.5 + i * 26.5);
 export const rows = [23, 57];
 const feature = (face, name, x, y, w, h, rotation = 0, offset = 0) => ({
   face,
@@ -66,26 +66,32 @@ export const analog = rows.flatMap((y, r) =>
 // C1 common PCB datums, ordered Xmin, Xmax, depth min/max, Ymin, Ymax.
 export const blanks = {
   MAIN: [86, 228, 40, 132, 25.85, 27.45],
-  TOP: [7.5, 202.5, 6, 38, 42.85, 44.45],
-  BOT: [7.5, 202.5, 6, 38, 35.55, 37.15],
-  NET: [203.5, 231.5, 6.6, 37, 31.85, 33.45],
-  USB: [203.5, 232.35, 6, 38, 22, 23.6],
-  HP: [216.25, 217.85, 6, 36, 3.9, 20.1],
+  TOP: [7.5, 192.75, 6, 38, 42.85, 44.45],
+  BOT: [7.5, 192.75, 6, 38, 35.55, 37.15],
+  NET: [193.75, 221.25, 6.6, 37, 43.35, 44.95],
+  CORE: [111.5, 183.5, 56, 110, 35.45, 37.05],
+  USB: [193.5, 231.5, 6, 32, 30, 31.6],
+  HP: [193.5, 231.5, 6, 36, 4.9, 6.5],
 };
 export const mainPosts = [[91, 45], [225.3, 52], [91, 98], [223, 125]];
+// M2.5 removable mezzanine. The second post clears the flex between W01 and W02.
+export const corePosts = [[135.5,60.5],[178.5,60.5],[115,106.5],[170,106.5]];
+export const arrays = [[147.5,78.25],[147.5,98.25]];
 export const mainPostDiameter = 5.0;
-export const usbStuds = [[206.25, 19.25], [228.5, 26.5]];
+export const usbStuds = [[196.5, 20], [228.5, 26.5]];
+export const hpPosts = [[223.5, 20]];
 export const rearReliefs = [[86, 94.5, 126.4], [119, 126.5, 126.4]];
-export const serviceSpace = [182, 218, 54, 80, blanks.MAIN[5], blanks.MAIN[5] + 12];
+export const serviceSpace = [184.5, 218, 54, 80, blanks.MAIN[5], blanks.MAIN[5] + 12];
 const usbAxis = +(body.height - blanks.USB[5] - 1.58).toFixed(2);
 // Controls fit in the strip beyond the Main pair. Dimensions refer to the body.
 export const frontFeatures = [
-  ['antenna', 210.5, 10.5, 'WI-FI', 12, 12],
-  ['indicator', 226.5, 10.5, 'STATUS', 7, 7],
-  ['jack', 217.5, 34, 'NETWORK', 29, 34],
-  ['usb', 210.5, usbAxis, 'USB-C', 15.5, 9],
-  ['phones', 209.75, 69.25, 'MAIN PHONES', 14.7, 15.2],
-  ['level', 225.5, 64.5, 'PHONES LEVEL', 13, 17],
+  ['antenna', 226.5, 11, 'WI-FI', 11, 10],
+  ['indicator', 226.5, 29, 'STATUS', 7, 7],
+  ['jack', 207.25, 22.5, 'NETWORK', 27, 34],
+  ['usb', 202, usbAxis, 'THUNDERBOLT', 18, 12],
+  ['usb', 223.5, usbAxis, 'USB-C', 18, 12],
+  ['phones', 202, 67, 'MAIN PHONES', 16, 16],
+  ['level', 223.5, 67, 'PHONES LEVEL', 13, 13],
 ].map(([shape, x, y, name, w, h]) => ({ ...feature('front', name, x, y, w, h), shape }));
 export const grips = { extension: 20, pitch: 64, reach: 35, diameter: 8, offset: 10 };
 // The inlet and its rocker share one rear opening.
@@ -108,14 +114,14 @@ export const rearFeatures = [
 const items = [...analog, ...frontFeatures, ...rearFeatures];
 const close = (a, b) => assert.ok(Math.abs(a - b) < 1e-6, a + ' vs ' + b);
 export function panelSchedule() {
-  assert.equal(items.length, 24);
+  assert.equal(items.length, 25);
   assert.deepEqual(
     rearFeatures.map((p) => p.name),
     ['WIFI SETUP', 'LINK A', 'LINK B', 'IEC IN'],
   );
   assert.deepEqual(
     frontFeatures.map((p) => p.name),
-    ['WI-FI', 'STATUS', 'NETWORK', 'USB-C', 'MAIN PHONES', 'PHONES LEVEL'],
+    ['WI-FI', 'STATUS', 'NETWORK', 'THUNDERBOLT', 'USB-C', 'MAIN PHONES', 'PHONES LEVEL'],
   );
   assert.equal(new Set(items.map((p) => p.face + p.name)).size, items.length);
   close(
@@ -133,7 +139,7 @@ export function panelSchedule() {
   close(limits.bottom - analog[7].bottom, 7.7);
   for (let i = 0; i < 7; i++) {
     close(analog[i + 7].top - analog[i].bottom, 1.8);
-    if (i) close(analog[i].left - analog[i - 1].right, 2.4);
+    if (i) close(analog[i].left - analog[i - 1].right, 0.9);
   }
   for (const [i, a] of items.entries()) {
     assert.ok(a.left < a.x && a.x < a.right && a.top < a.y && a.y < a.bottom);
@@ -143,12 +149,9 @@ export function panelSchedule() {
     );
     for (const b of items.slice(0, i)) {
       if (a.face !== b.face) continue;
-      // The 9 mm USB plug allowance extends under the NET flange reserve.
-      // Keep the full insertion envelope visible until paired plugs are tested.
-      if (b.name === 'NETWORK' && a.name === 'USB-C') {
-        close(b.bottom - a.top, 0.68);
-        continue;
-      }
+      // Validate 18 x 12 external plugs independently from the PCB bodies.
+      if (b.name === 'NETWORK' && a.shape === 'usb') close(a.top - b.bottom, 1.32);
+      if (b.name === 'THUNDERBOLT' && a.name === 'USB-C') close(a.left - b.right, 3.5);
       assert.ok(
         a.right < b.left || a.left > b.right || a.bottom < b.top || a.top > b.bottom,
         a.name + ' overlaps ' + b.name,

@@ -57,7 +57,7 @@ def fitted(fp,back,shape,cache):
     pitch=first(fp,"at")[3:]
     worst=0
     issues=set()
-    if fp[1]=="Connector_Audio:Jack_XLR_Neutrik_NC3MAH_Horizontal" and inspect_xlr(fp,back,shape,cache):
+    if fp[1]=="BETTY:NC3MAH_Panel" and inspect_xlr(fp,back,shape,cache):
         issues.add("check drill 3")
     checked=0
     for pad in children(fp,"pad"):
@@ -127,23 +127,34 @@ def supply_distances(board,owner):
         assert set(aims)=={"C763","C764","C765","C766"}
     shared={"C472":"U2.L7","C473":"U2.K11","C474":"U2.F11"} if owner=="U2" else {}
     aims.update(shared)
-    assert len(aims)=={"U2":30,"U6":4,"U1":4}[owner]
+    if owner=="U2":
+        # The new digital and XSPI capacitors have no approved sites yet.
+        pending={ref for ref in aims if ref+".1" not in pads}
+        assert pending <= {"C772","C773","C774"},pending
+        assert len(aims)==33
+        aims={ref:ball for ref,ball in aims.items() if ref not in pending}
+    else:
+        assert len(aims)==4
     results=[]
     for ref,ball in sorted(aims.items()):
         target=pads[ball]
         d,g=(math.dist(target,pads[ref+"."+i]) for i in "12")
-        assert d<=g+.001,(ref,ball,d,g)
+        issue="Review orientation. Ground pad is closer to the target." if d>g+.001 else ""
         results.append(dict(capacitor=ref,ball=ball,association="shared VCAP" if ref in shared
-                            else "proposed bypass",side="B",pad1_to_ball_xy_mm=round(d,3)))
+                            else "proposed bypass",side="B",pad1_to_ball_xy_mm=round(d,3),
+                            pad2_to_ball_xy_mm=round(g,3),orientation_review=issue))
     return results
 
 
-def check(root,report,preview=False):
+def check(root,report,preview=False,*,boards=None):
     assets=root/"3dmodels"
     index=json.loads((assets/"index.json").read_text(encoding="utf8"))
     reviewed,unplaced,clashes=[],[],[]
     cache,models={},{}
-    for key in ("HP","USB","NET","TOP","BOT","MAIN"):
+    complete=("HP","USB","NET","TOP","BOT","MAIN","CORE")
+    if boards is not None:
+        assert boards and set(boards)<=set(complete)
+    for key in (complete if boards is None else boards):
         base=root/key
         project="BETTY-"+key
         board=loads((base/(project+".kicad_pcb")).read_text(encoding="utf8"),nil=None,true=None)
@@ -182,7 +193,12 @@ def check(root,report,preview=False):
             assert box.zmax>.2 and box.zmin<.2,(ref,box.zmin)
             back=first(fp,"layer")[1]=="B.Cu"
             assert back==(row["face"]=="B")
-            n,delta,flags=fitted(fp,back,shape,cache)
+            if info["origin"]=="Envelope":
+                # A clearance volume cannot verify solder contacts. The
+                # Samtec pad and stencil coordinates are checked by placed.py.
+                n,delta,flags=0,"",["clearance envelope only"]
+            else:
+                n,delta,flags=fitted(fp,back,shape,cache)
             xx,yy,*angle=first(fp,"at")[1:]
             rot=(angle or [0])[0]
             if back:
@@ -217,15 +233,38 @@ def check(root,report,preview=False):
                     mpn=comp.findtext("./fields/field[@name='MPN']"),footprint=comp.findtext("footprint") or "",
                     status="schematic only" if comp.findtext("footprint") else "no footprint"))
     report.mkdir(parents=True,exist_ok=True)
-    # MAIN is the last project above.
-    writer(report/"stm32.csv",supply_distances(board,"U2"))
-    writer(report/"hyperram.csv",supply_distances(board,"U6"))
-    writer(report/"gtp.csv",supply_distances(board,"U1"))
+    if boards is not None:
+        # Use a separate file for scoped checks. The complete review still
+        # requires the full placement set and tests all unused STEP assets.
+        writer(report/"subset.csv",sorted(reviewed,key=lambda r:(r["board"],r["ref"])))
+        print("Partial model check",list(boards),len(reviewed),"placements",flush=True)
+        assert not clashes,clashes
+        return
+    # CORE carries the processor and memory bypass banks.
+    holds=[]
+    for device,name in [("U2","stm32"),("U6","hyperram"),("U1","gtp")]:
+        distances=supply_distances(board,device)
+        writer(report/(name+".csv"),distances)
+        holds.extend(row for row in distances if row["orientation_review"])
     writer(report/"placements.csv",sorted(reviewed,key=lambda r:(r["board"],r["ref"])))
     writer(report/"unplaced.csv",sorted(unplaced,key=lambda r:(r["board"],r["ref"])))
     print(len(reviewed),Counter(r["origin"] for r in reviewed),len(unplaced),"unplaced",flush=True)
-    assert set(models)==set(index), sorted(set(index).symmetric_difference(models))
+    unused=set(index)-set(models)
+    reserved={item["footprint"] for item in unplaced}
+    assert unused<=reserved, sorted(unused-reserved)
+    for footprint in sorted(unused):
+        # C2 includes STEP assets for some parts awaiting a placement.
+        # Check the actual file, without claiming a pad or clearance check.
+        info=index[footprint]
+        path=assets/info["file"]
+        assert path.parent==assets and digest(path)==info["sha256"],path
+        solids=cq.importers.importStep(str(path)).val().Solids()
+        assert solids and all(s.Volume()>0 for s in solids), path
+        print("STEP only, no placement",footprint)
     assert not clashes,clashes
+    # Retain the failure, but publish all measurements so layout can act on it.
+    if holds:
+        raise ValueError("Placement review required: "+str(holds))
 
 
 if __name__=="__main__":

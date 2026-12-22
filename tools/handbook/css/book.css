@@ -560,6 +560,9 @@ main {
 }
 .segments {
   display: flex;
+  max-width: calc(100% - 12px);
+  flex-wrap: wrap;
+  justify-content: center;
   background: #ffffffb5;
   padding: 3px;
   border: 1px solid #cedbe1;
@@ -568,7 +571,7 @@ main {
   bottom: 18px;
 }
 .segments button {
-  padding: 6px 12px;
+  padding: 6px 8px;
   line-height: 1.4;
   font-size: 12px;
   font-weight: 550;
@@ -918,6 +921,37 @@ article > .fold > summary {
 }
 .headingLink svg {
   width: 16px;
+}
+.registerBar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin: 16px 0 10px;
+  font-weight: 600;
+}
+.registerBar input {
+  flex: 1 1 240px;
+  min-width: 0;
+  font: inherit;
+  color: inherit;
+  background: var(--muted);
+  padding: 8px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+.registerBar output {
+  font-variant-numeric: tabular-nums;
+}
+@media screen {
+  .registerRows {
+    max-height: 60vh;
+  }
+  .registerRows th {
+    position: sticky;
+    top: 0;
+    white-space: nowrap;
+  }
 }
 .tableScroll {
   max-width: 100%;

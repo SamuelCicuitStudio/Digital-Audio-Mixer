@@ -2,6 +2,8 @@
 // BETTY ESP32-C5 transport bring-up. Advertise protocol presence only.
 // No radio credentials, remote write permissions or output commands.
 #include "sdkconfig.h"
+#include "web_console.h"
+#include "esp_log.h"
 #include "../../stm32/Policy/front_status.h"
 
 // Local inspection only. The radio never submits transport decisions.
@@ -29,6 +31,10 @@ _Static_assert(SDIO_SLAVE_SLOT0_IOMUX_PIN_NUM_CLK == 9 &&
 
 void app_main(void)
 {
+    // No auto-format and no network listeners here. A bad console must not
+    // disable the supervisor heartbeat or prevent wired recovery.
+    if (betty_console_mount() != ESP_OK)
+        ESP_LOGW("BETTY", "Web assets unavailable for this OTA slot");
     sdio_slave_config_t link = {
         .timing = SDIO_SLAVE_TIMING_NSEND_PSAMPLE,
         .sending_mode = SDIO_SLAVE_SEND_PACKET,

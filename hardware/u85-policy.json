@@ -1,6 +1,12 @@
 {
   "purpose": "Offline requirements for a vendor-generated TPS25751D patch. Never program this file.",
   "controller": "TPS25751DREFR",
+  "i2ct": {
+    "bus": "I2C1",
+    "address_index": 2,
+    "address_7bit": 33,
+    "preserve_after_patch": true
+  },
   "straps": {
     "ADC1": 0,
     "ADC2": 0,
@@ -37,9 +43,11 @@
     "source_enabled": false,
     "gate": "GPIO0 / PD_ALLOW",
     "inactive": "low or high impedance",
+    "gpio_event": null,
+    "gate_review": "SLVUCR8B Table 5-6 has no single event that certifies the exact sink contract. Keep PD_ALLOW inactive until the pre-boot decision circuit is verified.",
     "requires": [
       "verified patch",
-      "valid fixed sink contract",
+      "selected fixed source PDO and matching request at the required voltage and operating current",
       "PS_RDY",
       "no mismatch",
       "no fault",
@@ -47,6 +55,13 @@
     ],
     "on_detach_hard_reset_fault_or_contract_change": "disable immediately"
   },
+  "negative_cases": [
+    "attached without PS_RDY",
+    "20 V at 2.25 A even with no capability mismatch",
+    "20 V at 3 A advertised but less than 3 A negotiated",
+    "power role swap in progress",
+    "charger present with no data role must never select native audio"
+  ],
   "export": {
     "ac_only": true,
     "mv": 5000,

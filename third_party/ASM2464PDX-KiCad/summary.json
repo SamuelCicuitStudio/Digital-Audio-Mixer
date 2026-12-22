@@ -1,0 +1,135 @@
+{
+  "status": "verified",
+  "drawing": "verified",
+  "root": "PDX-Reference.kicad_sch",
+  "project": "PDX-Reference.kicad_pro",
+  "components": 11,
+  "terminals": 38,
+  "sourcePinsChecked": 38,
+  "pages": 1,
+  "organization": "flat",
+  "routeReview": {
+    "measuredLinks": 9,
+    "bypassChecked": 0,
+    "hiddenPairs": 0,
+    "bypassWithWire": 0,
+    "extraWireMm": 0,
+    "issues": 0,
+    "actions": []
+  },
+  "structure": {
+    "status": "pass",
+    "overviews": 0,
+    "overview": null,
+    "issues": {}
+  },
+  "pageDecision": "One A4 sheet holds 11 parts. With an A4 limit, a 1.27 mm label is about 6.53 px at the smallest whole-page view on a 1920 x 1080 display. The compact drawing passed layout and connectivity checks, so the search stopped early. The selected drawing has 0 label fallbacks, 0 print conflicts and 0 wire crossings.",
+  "visibility": {
+    "paper": [
+      "A4"
+    ],
+    "sheetSignals": 0,
+    "labelFallbacks": 0,
+    "wireCrossings": 0,
+    "printedConflicts": 0,
+    "zoomForTarget": 1
+  },
+  "placement": "handoff/placement.json",
+  "publication": {
+    "status": "warning",
+    "engineeringStatus": "pending",
+    "structure": "pass",
+    "output": "review",
+    "pdf": "detail-views.pdf",
+    "manifest": "review-manifest.json",
+    "report": "publication-report.json",
+    "sourcePDF": "../handoff/PDX-Reference.pdf",
+    "pages": 4,
+    "views": 2,
+    "components": 11,
+    "warnings": 1,
+    "links": 32,
+    "seconds": 1.901
+  },
+  "cache": {
+    "reused": 0,
+    "withinBuild": 0,
+    "stored": 1,
+    "invalid": 0
+  },
+  "exports": {
+    "drawing": {
+      "starts": 2,
+      "jobs": {
+        "netlist": 2,
+        "svg": 2
+      },
+      "seconds": 1.8917,
+      "fallbacks": []
+    },
+    "handoff": {
+      "starts": 1,
+      "jobs": {
+        "netlist": 1,
+        "pdf": 1,
+        "erc": 1
+      },
+      "seconds": 8.9552,
+      "fallbacks": []
+    }
+  },
+  "search": {
+    "proposed": 1,
+    "attempted": 1,
+    "pruned": 0,
+    "earlyStop": null,
+    "continuedGroups": []
+  },
+  "drawingWarnings": 0,
+  "bypassReview": [],
+  "reading": {
+    "frames": 1,
+    "wireSegments": 42,
+    "wireCrossings": 0,
+    "busEntries": 0,
+    "maxJunctionDegree": 3,
+    "localNetworksChecked": 6,
+    "localNetworksDetached": 0,
+    "sharedFrames": 0,
+    "notes": {},
+    "directLinks": 0,
+    "labelLinks": 0,
+    "buses": 0,
+    "inkWarnings": 0
+  },
+  "annotationReview": [],
+  "testPoints": null,
+  "assemblyReview": [],
+  "erc": {
+    "errors": 0,
+    "warnings": 0,
+    "exclusions": 0,
+    "ignoredChecks": [
+      "single_global_label",
+      "four_way_junction",
+      "simulation_model_issue",
+      "footprint_filter"
+    ],
+    "report": "erc.json"
+  },
+  "errorNets": [],
+  "missingPartFacts": 0,
+  "review": "index.html",
+  "handoff": "handoff/review.json",
+  "sourceSHA256": "48c616f33937d5fd549f247b53bae5c5828746807f554dca52179b66a0fcebca",
+  "electricalSHA256": "3f4fe1958438541bb380228ddafe06533f4f9d66982c53828eda27b533c9f691",
+  "changes": [],
+  "seconds": {
+    "drawing": 3.55,
+    "package": 11.46
+  },
+  "pcbPreparation": {
+    "status": "review",
+    "next": "For PCB work use pcb-plan on this directory. Confirm process, stack, classes and groups before pcb-setup."
+  }
+}

@@ -1,39 +1,56 @@
 {
   "name": "BETTY-HP",
-  "revision": "C1",
-  "title": "Headphone outlet",
-  "annotations": [
-    {
-      "ref": "J1",
-      "kind": "design",
-      "text": "Tip L, ring R, sleeve return."
-    },
-    {
-      "ref": "J1",
-      "kind": "design",
-      "text": "Leave switches open."
-    },
-    {
-      "ref": "J2",
-      "kind": "design",
-      "text": "Pin 2 returns to MAIN."
-    },
-    {
-      "ref": "J2",
-      "kind": "pcb",
-      "text": "Mate before fitting nut."
-    }
-  ],
+  "revision": "C2",
+  "title": "PHONES and LEVEL   /   local stereo cue",
+  "annotations": [],
   "policy": {
     "maxPaper": "A4"
   },
   "blocks": [
     {
-      "id": "J1",
-      "title": "PHONES / stereo TRS",
-      "renderer": "device",
+      "id": "RV1",
+      "title": "PHONES and LEVEL   /   two independent cables to MAIN",
+      "renderer": "circuit",
       "model": {
         "devices": [
+          {
+            "reference": "RV1",
+            "part": "PTV09A-7020F-B103",
+            "pins": [
+              {
+                "number": "1",
+                "name": "1",
+                "net": "LEVEL_LOW",
+                "type": "passive"
+              },
+              {
+                "number": "2",
+                "name": "2",
+                "net": "LEVEL_WIPER",
+                "type": "passive"
+              },
+              {
+                "number": "3",
+                "name": "3",
+                "net": "LEVEL_REF",
+                "type": "passive"
+              },
+              {
+                "number": "MP",
+                "name": "Mount",
+                "type": "passive",
+                "nc": true
+              }
+            ],
+            "footprint": "BETTY:PTV09A-7",
+            "ic_fields": {
+              "Description": "10k linear front panel potentiometer, F shaft",
+              "Manufacturer": "Bourns",
+              "MPN": "PTV09A-7020F-B103",
+              "Datasheet": "https://www.bourns.com/docs/product-datasheets/ptv09.pdf",
+              "Resistance": "10k"
+            }
+          },
           {
             "reference": "J1",
             "part": "NRJ6HF",
@@ -42,8 +59,7 @@
                 "number": "R",
                 "name": "R",
                 "net": "HP_R",
-                "type": "passive",
-                "side": "Right"
+                "type": "passive"
               },
               {
                 "number": "RN",
@@ -55,8 +71,7 @@
                 "number": "S",
                 "name": "S",
                 "net": "HP_RETURN",
-                "type": "passive",
-                "side": "Right"
+                "type": "passive"
               },
               {
                 "number": "SN",
@@ -68,8 +83,7 @@
                 "number": "T",
                 "name": "T",
                 "net": "HP_L",
-                "type": "passive",
-                "side": "Right"
+                "type": "passive"
               },
               {
                 "number": "TN",
@@ -79,32 +93,14 @@
               }
             ],
             "symbol": "Connector_Audio:NRJ6HF",
-            "footprint": "Connector_Audio:Jack_6.35mm_Neutrik_NRJ6HF_Horizontal",
+            "footprint": "BETTY:NRJ6HF_Panel",
             "ic_fields": {
               "Datasheet": "https://www.neutrik.com/en/product/nrj6hf",
               "Description": "Slim Jacks, 6.35mm (1/4in) stereo jack, switched, fully threaded nose",
               "Manufacturer": "Neutrik",
               "MPN": "NRJ6HF"
             }
-          }
-        ],
-        "components": [],
-        "layout": {},
-        "power_nets": [],
-        "ground_nets": [],
-        "signal_nets": [
-          "HP_L",
-          "HP_R",
-          "HP_RETURN"
-        ]
-      }
-    },
-    {
-      "id": "J2",
-      "title": "W03 / MAIN J103",
-      "renderer": "device",
-      "model": {
-        "devices": [
+          },
           {
             "reference": "J2",
             "part": "S3B-PH-SM4-TB",
@@ -113,22 +109,19 @@
                 "number": "1",
                 "name": "Pin_1",
                 "net": "HP_L",
-                "type": "passive",
-                "side": "Left"
+                "type": "passive"
               },
               {
                 "number": "2",
                 "name": "Pin_2",
                 "net": "HP_RETURN",
-                "type": "passive",
-                "side": "Left"
+                "type": "passive"
               },
               {
                 "number": "3",
                 "name": "Pin_3",
                 "net": "HP_R",
-                "type": "passive",
-                "side": "Left"
+                "type": "passive"
               },
               {
                 "number": "MP",
@@ -145,6 +138,38 @@
               "MPN": "S3B-PH-SM4-TB",
               "Datasheet": "https://www.jst-mfg.com/product/pdf/eng/ePH.pdf"
             }
+          },
+          {
+            "reference": "J3",
+            "part": "B3B-ZR",
+            "pins": [
+              {
+                "number": "1",
+                "name": "Pin_1",
+                "net": "LEVEL_LOW",
+                "type": "passive"
+              },
+              {
+                "number": "2",
+                "name": "Pin_2",
+                "net": "LEVEL_WIPER",
+                "type": "passive"
+              },
+              {
+                "number": "3",
+                "name": "Pin_3",
+                "net": "LEVEL_REF",
+                "type": "passive"
+              }
+            ],
+            "symbol": "Connector_Generic:Conn_01x03",
+            "footprint": "Connector_JST:JST_ZH_B3B-ZR_1x03_P1.50mm_Vertical",
+            "ic_fields": {
+              "Description": "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)",
+              "Manufacturer": "JST",
+              "MPN": "B3B-ZR",
+              "Datasheet": "https://www.jst-mfg.com/product/pdf/eng/eZH.pdf"
+            }
           }
         ],
         "components": [],
@@ -154,32 +179,21 @@
         "signal_nets": [
           "HP_L",
           "HP_R",
-          "HP_RETURN"
+          "HP_RETURN",
+          "LEVEL_LOW",
+          "LEVEL_REF",
+          "LEVEL_WIPER"
         ]
       }
     }
   ],
-  "links": {
-    "HP_L": {
-      "J1": "passive",
-      "J2": "passive"
-    },
-    "HP_R": {
-      "J1": "passive",
-      "J2": "passive"
-    },
-    "HP_RETURN": {
-      "J1": "passive",
-      "J2": "passive"
-    }
-  },
+  "links": {},
   "sheets": [
     {
-      "id": "Section_01",
-      "title": "PHONES / stereo TRS / W03 / MAIN J103",
+      "id": "RV1",
+      "title": "PHONES and LEVEL   /   two independent cables to MAIN",
       "blocks": [
-        "J1",
-        "J2"
+        "RV1"
       ]
     }
   ]

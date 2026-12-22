@@ -1,0 +1,1123 @@
+{
+  "schemaVersion": 1,
+  "project": "PDX-Reference",
+  "revision": "R1",
+  "origin": "studio",
+  "status": "pending",
+  "checks": {
+    "connectivity": "verified",
+    "erc": "verified",
+    "metadata": "verified",
+    "footprints": "not_checked",
+    "layout": "verified"
+  },
+  "components": {
+    "C28": {
+      "value": "10p",
+      "footprint": "",
+      "frames": [
+        "frame-d2901b9166323d"
+      ],
+      "owner": "frame-d2901b9166323d",
+      "pins": {
+        "1": {
+          "net": "/XI",
+          "function": "1_1",
+          "type": "passive"
+        },
+        "2": {
+          "net": "/XO",
+          "function": "2_2",
+          "type": "passive"
+        }
+      },
+      "onBoard": false,
+      "footprintStatus": "not_checked",
+      "page": 2,
+      "pages": [
+        2
+      ]
+    },
+    "C29": {
+      "value": "1u",
+      "footprint": "",
+      "frames": [
+        "frame-d2901b9166323d"
+      ],
+      "owner": "frame-d2901b9166323d",
+      "pins": {
+        "1": {
+          "net": "/RESET_N",
+          "function": "1_1",
+          "type": "passive"
+        },
+        "2": {
+          "net": "GND",
+          "function": "2_2",
+          "type": "passive"
+        }
+      },
+      "onBoard": false,
+      "footprintStatus": "not_checked",
+      "page": 2,
+      "pages": [
+        2
+      ]
+    },
+    "R10": {
+      "value": "4K7",
+      "footprint": "",
+      "frames": [
+        "frame-d2901b9166323d"
+      ],
+      "owner": "frame-d2901b9166323d",
+      "pins": {
+        "1": {
+          "net": "/WP_N",
+          "function": "1_1",
+          "type": "passive"
+        },
+        "2": {
+          "net": "P3V3",
+          "function": "2_2",
+          "type": "passive"
+        }
+      },
+      "onBoard": false,
+      "footprintStatus": "not_checked",
+      "page": 3,
+      "pages": [
+        2,
+        3
+      ]
+    },
+    "R11": {
+      "value": "4K7",
+      "footprint": "",
+      "frames": [
+        "frame-d2901b9166323d"
+      ],
+      "owner": "frame-d2901b9166323d",
+      "pins": {
+        "1": {
+          "net": "/HOLD_N",
+          "function": "1_1",
+          "type": "passive"
+        },
+        "2": {
+          "net": "P3V3",
+          "function": "2_2",
+          "type": "passive"
+        }
+      },
+      "onBoard": false,
+      "footprintStatus": "not_checked",
+      "page": 3,
+      "pages": [
+        2,
+        3
+      ]
+    },
+    "R12": {
+      "value": "4K7",
+      "footprint": "",
+      "frames": [
+        "frame-d2901b9166323d"
+      ],
+      "owner": "frame-d2901b9166323d",
+      "pins": {
+        "1": {
+          "net": "/UART_TX",
+          "function": "1_1",
+          "type": "passive"
+        },
+        "2": {
+          "net": "P3V3",
+          "function": "2_2",
+          "type": "passive"
+        }
+      },
+      "onBoard": false,
+      "footprintStatus": "not_checked",
+      "page": 2,
+      "pages": [
+        2
+      ]
+    },
+    "R13": {
+      "value": "100K",
+      "footprint": "",
+      "frames": [
+        "frame-d2901b9166323d"
+      ],
+      "owner": "frame-d2901b9166323d",
+      "pins": {
+        "1": {
+          "net": "/RESET_N",
+          "function": "1_1",
+          "type": "passive"
+        },
+        "2": {
+          "net": "P3V3",
+          "function": "2_2",
+          "type": "passive"
+        }
+      },
+      "onBoard": false,
+      "footprintStatus": "not_checked",
+      "page": 2,
+      "pages": [
+        2
+      ]
+    },
+    "R14": {
+      "value": "12K1",
+      "footprint": "",
+      "frames": [
+        "frame-d2901b9166323d"
+      ],
+      "owner": "frame-d2901b9166323d",
+      "pins": {
+        "1": {
+          "net": "/UREXT",
+          "function": "1_1",
+          "type": "passive"
+        },
+        "2": {
+          "net": "GND",
+          "function": "2_2",
+          "type": "passive"
+        }
+      },
+      "onBoard": false,
+      "footprintStatus": "not_checked",
+      "page": 2,
+      "pages": [
+        2
+      ]
+    },
+    "R15": {
+      "value": "4K7",
+      "footprint": "",
+      "frames": [
+        "frame-d2901b9166323d"
+      ],
+      "owner": "frame-d2901b9166323d",
+      "pins": {
+        "1": {
+          "net": "/TEST_EN",
+          "function": "1_1",
+          "type": "passive"
+        },
+        "2": {
+          "net": "GND",
+          "function": "2_2",
+          "type": "passive"
+        }
+      },
+      "onBoard": false,
+      "footprintStatus": "not_checked",
+      "page": 2,
+      "pages": [
+        2
+      ]
+    },
+    "U4": {
+      "value": "ASM2464PDX",
+      "footprint": "",
+      "frames": [
+        "frame-d2901b9166323d"
+      ],
+      "owner": "frame-d2901b9166323d",
+      "pins": {
+        "A4": {
+          "net": "/DI_REVIEW",
+          "function": "SPI_DI_A4",
+          "type": "passive"
+        },
+        "A3": {
+          "net": "/DO_REVIEW",
+          "function": "SPI_DO_A3",
+          "type": "passive"
+        },
+        "A5": {
+          "net": "/FLASH_CLK",
+          "function": "SPI_CLK_A5",
+          "type": "passive"
+        },
+        "A2": {
+          "net": "/FLASH_CS_N",
+          "function": "SPI_CS#_A2",
+          "type": "passive"
+        },
+        "H1": {
+          "net": "/RESET_N",
+          "function": "RST#_H1",
+          "type": "passive"
+        },
+        "H21": {
+          "net": "/TEST_EN",
+          "function": "TEST_EN_H21",
+          "type": "passive"
+        },
+        "B21": {
+          "net": "/UART_TX",
+          "function": "UART_TX_B21",
+          "type": "passive"
+        },
+        "AA3": {
+          "net": "/UREXT",
+          "function": "UREXT_AA3",
+          "type": "passive"
+        },
+        "AA4": {
+          "net": "/XI",
+          "function": "XI_AA4",
+          "type": "passive"
+        },
+        "Y4": {
+          "net": "/XO",
+          "function": "XO_Y4",
+          "type": "passive"
+        }
+      },
+      "onBoard": false,
+      "footprintStatus": "not_checked",
+      "page": 2,
+      "pages": [
+        2
+      ]
+    },
+    "U5": {
+      "value": "W25Q32JVSSIQ",
+      "footprint": "",
+      "frames": [
+        "frame-d2901b9166323d"
+      ],
+      "owner": "frame-d2901b9166323d",
+      "pins": {
+        "5": {
+          "net": "/DI_REVIEW",
+          "function": "SPI_DI_5",
+          "type": "passive"
+        },
+        "2": {
+          "net": "/DO_REVIEW",
+          "function": "SPI_DO_2",
+          "type": "passive"
+        },
+        "6": {
+          "net": "/FLASH_CLK",
+          "function": "SPI_CLK_6",
+          "type": "passive"
+        },
+        "1": {
+          "net": "/FLASH_CS_N",
+          "function": "SPI_CS#_1",
+          "type": "passive"
+        },
+        "7": {
+          "net": "/HOLD_N",
+          "function": "SPI_IO3_7",
+          "type": "passive"
+        },
+        "3": {
+          "net": "/WP_N",
+          "function": "SPI_IO2_3",
+          "type": "passive"
+        },
+        "4": {
+          "net": "GND",
+          "function": "GND_4",
+          "type": "passive"
+        },
+        "8": {
+          "net": "P3V3",
+          "function": "VCC_8",
+          "type": "passive"
+        }
+      },
+      "onBoard": false,
+      "footprintStatus": "not_checked",
+      "page": 3,
+      "pages": [
+        2,
+        3
+      ]
+    },
+    "X1": {
+      "value": "ABMM2-25.000MHZ-D1-T",
+      "footprint": "",
+      "frames": [
+        "frame-d2901b9166323d"
+      ],
+      "owner": "frame-d2901b9166323d",
+      "pins": {
+        "1": {
+          "net": "/XI",
+          "function": "XTAL1_1",
+          "type": "passive"
+        },
+        "3": {
+          "net": "/XO",
+          "function": "XTAL2_3",
+          "type": "passive"
+        },
+        "2": {
+          "net": "GND",
+          "function": "GND0_2",
+          "type": "passive"
+        },
+        "4": {
+          "net": "GND",
+          "function": "GND1_4",
+          "type": "passive"
+        }
+      },
+      "onBoard": false,
+      "footprintStatus": "not_checked",
+      "page": 2,
+      "pages": [
+        2
+      ]
+    }
+  },
+  "coverage": {
+    "expectedReferences": [
+      "C28",
+      "C29",
+      "R10",
+      "R11",
+      "R12",
+      "R13",
+      "R14",
+      "R15",
+      "U4",
+      "U5",
+      "X1"
+    ],
+    "coveredReferences": [
+      "C28",
+      "C29",
+      "R10",
+      "R11",
+      "R12",
+      "R13",
+      "R14",
+      "R15",
+      "U4",
+      "U5",
+      "X1"
+    ],
+    "omittedReferences": [],
+    "expectedFrames": [
+      "frame-d2901b9166323d"
+    ],
+    "complete": true
+  },
+  "findings": [],
+  "frames": [
+    {
+      "sheet": "PDX-Reference",
+      "page": 1,
+      "title": "openchips   /   U4 selected pins, X1 and U5",
+      "titles": [
+        "openchips   /   U4 selected pins, X1 and U5"
+      ],
+      "blocks": [
+        "U4"
+      ],
+      "references": [
+        "C28",
+        "C29",
+        "R10",
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R15",
+        "U4",
+        "U5",
+        "X1"
+      ],
+      "nets": [
+        "DI_REVIEW",
+        "DO_REVIEW",
+        "FLASH_CLK",
+        "FLASH_CS_N",
+        "GND",
+        "HOLD_N",
+        "P3V3",
+        "RESET_N",
+        "TEST_EN",
+        "UART_TX",
+        "UREXT",
+        "WP_N",
+        "XI",
+        "XO"
+      ],
+      "notes": [],
+      "rect": [
+        27.94,
+        16.51,
+        240.03,
+        144.78
+      ],
+      "pageSize": [
+        297,
+        210
+      ],
+      "reason": "single block",
+      "supportPairs": [
+        [
+          "U4",
+          "C29"
+        ],
+        [
+          "U4",
+          "R12"
+        ],
+        [
+          "U4",
+          "R13"
+        ],
+        [
+          "U4",
+          "R14"
+        ],
+        [
+          "U4",
+          "R15"
+        ],
+        [
+          "U5",
+          "R10"
+        ],
+        [
+          "U5",
+          "R11"
+        ]
+      ],
+      "pinNetworks": [
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U5.3": "SPI_IO2"
+          },
+          "components": [
+            "R10"
+          ],
+          "across": [],
+          "branches": {
+            "U5.3": [
+              "R10"
+            ]
+          },
+          "wirePaths": {
+            "WP_N": [
+              "R10.1",
+              "U5.3"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U5.7": "SPI_IO3"
+          },
+          "components": [
+            "R11"
+          ],
+          "across": [],
+          "branches": {
+            "U5.7": [
+              "R11"
+            ]
+          },
+          "wirePaths": {
+            "HOLD_N": [
+              "R11.1",
+              "U5.7"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U4.B21": "UART_TX"
+          },
+          "components": [
+            "R12"
+          ],
+          "across": [],
+          "branches": {
+            "U4.B21": [
+              "R12"
+            ]
+          },
+          "wirePaths": {
+            "UART_TX": [
+              "R12.1",
+              "U4.B21"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U4.H1": "RST#"
+          },
+          "components": [
+            "C29",
+            "R13"
+          ],
+          "across": [],
+          "branches": {
+            "U4.H1": [
+              "C29",
+              "R13"
+            ]
+          },
+          "wirePaths": {
+            "RESET_N": [
+              "C29.1",
+              "R13.1",
+              "U4.H1"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U4.H21": "TEST_EN"
+          },
+          "components": [
+            "R15"
+          ],
+          "across": [],
+          "branches": {
+            "U4.H21": [
+              "R15"
+            ]
+          },
+          "wirePaths": {
+            "TEST_EN": [
+              "R15.1",
+              "U4.H21"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U4.AA3": "UREXT"
+          },
+          "components": [
+            "R14"
+          ],
+          "across": [],
+          "branches": {
+            "U4.AA3": [
+              "R14"
+            ]
+          },
+          "wirePaths": {
+            "UREXT": [
+              "R14.1",
+              "U4.AA3"
+            ]
+          },
+          "wirePathsVerified": true
+        }
+      ],
+      "id": "frame-d2901b9166323d",
+      "unassignedFootprints": [],
+      "unverifiedFootprints": []
+    }
+  ],
+  "theme": "engineering-professional",
+  "mode": "clean",
+  "ignoredErcChecks": [
+    "single_global_label",
+    "four_way_junction",
+    "simulation_model_issue",
+    "footprint_filter"
+  ],
+  "settings": {
+    "enabled": true,
+    "theme": {
+      "name": "engineering-professional",
+      "colors": {
+        "primary": "#092638",
+        "accent": "#04666E",
+        "secondary": "#405263",
+        "divider": "#D6E0E3",
+        "footer_divider": "#C7D4DB",
+        "background": "#FFFFFF",
+        "success": "#287A55",
+        "warning": "#B7791F",
+        "error": "#B83232"
+      },
+      "page": {
+        "width": 1120,
+        "height": 780,
+        "units": "pt",
+        "margin_left": 36,
+        "margin_right": 36,
+        "header_bottom": 81,
+        "footer_top": 730
+      },
+      "typography": {
+        "family": "Helvetica",
+        "bold_family": "Helvetica-Bold",
+        "page_title": 24,
+        "section_title": 14,
+        "body": 11,
+        "description": 13,
+        "metadata": 10,
+        "navigation": 11
+      },
+      "lines": {
+        "header_thickness": 1.3,
+        "footer_thickness": 1,
+        "divider_thickness": 0.55
+      }
+    },
+    "mode": "clean",
+    "includeIndex": true,
+    "includeBookmarks": true,
+    "includeReferenceIndex": true,
+    "includeFindings": false,
+    "minimumLabelSizePt": 8
+  },
+  "sourcePDF": "../handoff/PDX-Reference.pdf",
+  "fingerprints": {
+    "native": {
+      "PDX-Reference.kicad_sch": "1407078b70da41a56d5f3a48a559ebfa56e96c54a1bd4ee3ae4580182017e631",
+      "PDX-Reference.kicad_pro": "59c8cd708f5e1215e4f15e9a64c4605cf86c8e5e8d07baf06bc7718217af1df1"
+    },
+    "pdf": "70eb1c7fb9926aee67d31f6b6034a0f2d9a45c5def9b0a42663aebb97002303d",
+    "netlist": "54b86a78e6a95ae70727124c5d67c515d4cf3fce5436bc542578cfb85a2ad797"
+  },
+  "sourceSheets": 1,
+  "sheets": [
+    {
+      "id": "PDX-Reference",
+      "page": 1,
+      "nativePdfPage": 1,
+      "path": "/",
+      "file": "PDX-Reference.kicad_sch",
+      "title": "ASM2464PDX",
+      "pageSize": [
+        297,
+        210
+      ],
+      "pdfRotation": 0,
+      "plotBoundsPt": [
+        0.0,
+        0.0,
+        841.89599609375,
+        595.2960205078125
+      ],
+      "mmToPt": [
+        2.8346666535143097,
+        2.834742954799107
+      ]
+    }
+  ],
+  "totalPages": 4,
+  "sections": {
+    "index": 1,
+    "view": 2,
+    "references": 1
+  },
+  "views": [
+    {
+      "frameId": "frame-d2901b9166323d",
+      "id": "frame-d2901b9166323d",
+      "parentId": null,
+      "kind": "overview",
+      "title": "openchips   /   U4 selected pins, X1 and U5",
+      "sourceSheet": "PDX-Reference",
+      "sourcePage": 1,
+      "geometryChecks": {
+        "protectedObjects": 240,
+        "visibleSymbols": 11,
+        "clippedObjects": 0,
+        "sourceEdgeObjects": 0,
+        "toleranceMm": 0.01
+      },
+      "references": [
+        "C28",
+        "C29",
+        "R10",
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R15",
+        "U4",
+        "U5",
+        "X1"
+      ],
+      "contextReferences": [],
+      "units": [
+        {
+          "reference": "C28",
+          "unit": 1,
+          "pads": [
+            "1",
+            "2"
+          ]
+        },
+        {
+          "reference": "R10",
+          "unit": 1,
+          "pads": [
+            "1",
+            "2"
+          ]
+        },
+        {
+          "reference": "R11",
+          "unit": 1,
+          "pads": [
+            "1",
+            "2"
+          ]
+        },
+        {
+          "reference": "R12",
+          "unit": 1,
+          "pads": [
+            "1",
+            "2"
+          ]
+        },
+        {
+          "reference": "R13",
+          "unit": 1,
+          "pads": [
+            "1",
+            "2"
+          ]
+        },
+        {
+          "reference": "C29",
+          "unit": 1,
+          "pads": [
+            "1",
+            "2"
+          ]
+        },
+        {
+          "reference": "R14",
+          "unit": 1,
+          "pads": [
+            "1",
+            "2"
+          ]
+        },
+        {
+          "reference": "R15",
+          "unit": 1,
+          "pads": [
+            "1",
+            "2"
+          ]
+        },
+        {
+          "reference": "X1",
+          "unit": 1,
+          "pads": [
+            "1",
+            "3",
+            "2",
+            "4"
+          ]
+        },
+        {
+          "reference": "U4",
+          "unit": 1,
+          "pads": [
+            "AA4",
+            "Y4",
+            "A2",
+            "A5",
+            "A3",
+            "A4",
+            "B21",
+            "H1",
+            "AA3",
+            "H21"
+          ]
+        },
+        {
+          "reference": "U5",
+          "unit": 1,
+          "pads": [
+            "1",
+            "6",
+            "2",
+            "5",
+            "8",
+            "3",
+            "7",
+            "4"
+          ]
+        }
+      ],
+      "nets": [
+        "DI_REVIEW",
+        "DO_REVIEW",
+        "FLASH_CLK",
+        "FLASH_CS_N",
+        "GND",
+        "HOLD_N",
+        "P3V3",
+        "RESET_N",
+        "TEST_EN",
+        "UART_TX",
+        "UREXT",
+        "WP_N",
+        "XI",
+        "XO"
+      ],
+      "labelSizePt": 5.24,
+      "continuedWires": 0,
+      "coverage": "limited",
+      "warnings": [
+        "No sufficiently enlarged full symbol for C28, C29, R12, R13, R14, R15, U4, X1"
+      ],
+      "limitedReferences": [
+        "C28",
+        "C29",
+        "R12",
+        "R13",
+        "R14",
+        "R15",
+        "U4",
+        "X1"
+      ],
+      "page": 2,
+      "number": 1,
+      "assemblyNotes": [],
+      "detailPages": [
+        3
+      ],
+      "sourceRectPt": [
+        73.53125,
+        41.13212,
+        765.27496,
+        462.88518
+      ],
+      "drawingRectPt": [
+        48.26919,
+        93.0,
+        1071.73081,
+        717.0
+      ],
+      "sourceRect": {
+        "x": 25.94,
+        "y": 14.51,
+        "width": 244.03,
+        "height": 148.78,
+        "units": "mm"
+      },
+      "unverifiedFootprints": [],
+      "unassignedFootprints": [],
+      "findings": []
+    },
+    {
+      "frameId": "frame-d2901b9166323d",
+      "id": "frame-d2901b9166323d-detail-1",
+      "parentId": "frame-d2901b9166323d",
+      "kind": "subview",
+      "title": "openchips   /   U4 selected pins, X1 and U5   /   U5",
+      "sourceSheet": "PDX-Reference",
+      "sourcePage": 1,
+      "geometryChecks": {
+        "protectedObjects": 58,
+        "visibleSymbols": 3,
+        "clippedObjects": 0,
+        "sourceEdgeObjects": 0,
+        "toleranceMm": 0.01
+      },
+      "references": [
+        "R10",
+        "R11",
+        "U5"
+      ],
+      "contextReferences": [],
+      "units": [
+        {
+          "reference": "R10",
+          "unit": 1,
+          "pads": [
+            "1",
+            "2"
+          ]
+        },
+        {
+          "reference": "R11",
+          "unit": 1,
+          "pads": [
+            "1",
+            "2"
+          ]
+        },
+        {
+          "reference": "U5",
+          "unit": 1,
+          "pads": [
+            "1",
+            "6",
+            "2",
+            "5",
+            "8",
+            "3",
+            "7",
+            "4"
+          ]
+        }
+      ],
+      "nets": [
+        "/DI_REVIEW",
+        "/DO_REVIEW",
+        "/FLASH_CLK",
+        "/FLASH_CS_N",
+        "/HOLD_N",
+        "/WP_N",
+        "GND",
+        "P3V3"
+      ],
+      "labelSizePt": 10.06,
+      "continuedWires": 4,
+      "coverage": "complete",
+      "warnings": [],
+      "page": 3,
+      "number": 2,
+      "assemblyNotes": [],
+      "overviewPage": 2,
+      "pinMap": [
+        {
+          "terminal": "U5.1",
+          "net": "/FLASH_CS_N",
+          "display": "FLASH_CS_N",
+          "peers": [
+            "U4.A2"
+          ],
+          "peerPage": 2,
+          "peerTerminal": "U4.A2"
+        },
+        {
+          "terminal": "U5.2",
+          "net": "/DO_REVIEW",
+          "display": "DO_REVIEW",
+          "peers": [
+            "U4.A3"
+          ],
+          "peerPage": 2,
+          "peerTerminal": "U4.A3"
+        },
+        {
+          "terminal": "U5.3",
+          "net": "/WP_N",
+          "display": "WP_N",
+          "peers": [
+            "R10.1"
+          ],
+          "peerPage": null,
+          "peerTerminal": null
+        },
+        {
+          "terminal": "U5.4",
+          "net": "GND",
+          "display": "GND",
+          "peers": [
+            "C29.2",
+            "R14.2",
+            "R15.2",
+            "X1.2",
+            "X1.4"
+          ],
+          "peerPage": 2,
+          "peerTerminal": "C29.2"
+        },
+        {
+          "terminal": "U5.5",
+          "net": "/DI_REVIEW",
+          "display": "DI_REVIEW",
+          "peers": [
+            "U4.A4"
+          ],
+          "peerPage": 2,
+          "peerTerminal": "U4.A4"
+        },
+        {
+          "terminal": "U5.6",
+          "net": "/FLASH_CLK",
+          "display": "FLASH_CLK",
+          "peers": [
+            "U4.A5"
+          ],
+          "peerPage": 2,
+          "peerTerminal": "U4.A5"
+        },
+        {
+          "terminal": "U5.7",
+          "net": "/HOLD_N",
+          "display": "HOLD_N",
+          "peers": [
+            "R11.1"
+          ],
+          "peerPage": null,
+          "peerTerminal": null
+        },
+        {
+          "terminal": "U5.8",
+          "net": "P3V3",
+          "display": "P3V3",
+          "peers": [
+            "R10.2",
+            "R11.2",
+            "R12.2",
+            "R13.2"
+          ],
+          "peerPage": 2,
+          "peerTerminal": "R12.2"
+        }
+      ],
+      "sourceRectPt": [
+        567.04672,
+        94.04742,
+        763.66146,
+        317.26089
+      ],
+      "drawingRectPt": [
+        285.17877,
+        93.0,
+        834.82123,
+        717.0
+      ],
+      "pinMapPrinted": true,
+      "sourceRect": {
+        "x": 200.04,
+        "y": 33.1767,
+        "width": 69.3608,
+        "height": 78.74205,
+        "units": "mm"
+      },
+      "unverifiedFootprints": [],
+      "unassignedFootprints": [],
+      "findings": []
+    }
+  ],
+  "detailPDF": "detail-views.pdf",
+  "publicationReport": "publication-report.json"
+}

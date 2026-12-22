@@ -6,6 +6,8 @@
 
 Use **Scenes** to [save a session on BETTY, keep a local copy or transfer a file](SESSIONS.md). A browser user can take a show to another computer without installing an app.
 
+The [control protocol](../../protocol/README.md) defines the same bytes over the hotspot, venue LAN, wired Ethernet and USB management. The client sends short edits as Protobuf. A whole session uses a compressed binary record with packed sends. Only the verified connection supplies the ingress and role. Windows and Android builds package the codecs. The connection workflows below describe the intended hardware behavior. Pairing and device control remain open.
+
 ## Which version to use
 
 | At the show | What opens | How it reaches the mixer |
@@ -23,11 +25,11 @@ An installed copy can show the connection screen offline. Show live controls onl
 | Owner | Files and responsibilities |
 | --- | --- |
 | Shared console | Maintain [index.html](../../control-ui/index.html), `css/`, `js/`, `assets/brand/`, `assets/fonts/` and `assets/icons/` under `control-ui/`. Keep font licences. Exclude preview images, test fixtures, design comparisons and development tools. |
-| Firmware | Generate a compact resource table from that tree during the [ESP32 build](../../firmware/esp32/README.md). Serve the assets locally in hotspot and station modes. The wired management gateway must serve the same version when Wi-Fi is disabled. Prove how it obtains those bytes with the radio disabled. Keep the Flutter engine off the device. |
+| Firmware | Generate a compact resource table from that tree during the [ESP32 build](../../firmware/esp32/README.md). Serve the assets locally in hotspot and station modes. U3 reads the matching SPIFFS partition. Wired recovery has a separate U88 allocation and needs a working STM32 delivery path. Keep the Flutter engine off the device. |
 | Installed app | Open the [single Flutter project](../../software/BETTY-Control/README.md). Stage the same files under generated assets and include them in the [Flutter asset bundle](https://docs.flutter.dev/ui/assets/assets-and-images). Package a separate executable per OS. Keep generated copies out of source control. |
 | Audio | Keep [Windows BETTY Audio](../../software/BETTY-Audio/README.md) in C and C++. USB, PCIe, Ethernet, ASIO, streaming services and device drivers have their own tests and installer. Flutter handles control only. |
 
-**Windows build checked on 21 December 2026.** The Flutter release executable opened the packaged console in WebView2. Its hidden startup test found the navigation, channel strips, logo and session file bridge. The [control session tests](../../software/BETTY-Control/test/control_session_test.dart) cover route expiry, rejected connections and stale snapshots with simulated devices. The [C++ preview](../../software/BETTY-Control/tools/windows-preview/README.md) remains a test fixture until the Flutter app covers its session and permission cases. Live discovery, authentication, the embedded web server, signed packages and hardware control remain open.
+**Windows and Android builds · 21 December 2026.** The release-mode APK uses a development key and targets phones and tablets. The Flutter release executable opened the packaged console in WebView2. Its hidden startup test found the navigation, channel strips, logo and session file bridge. The [control session tests](../../software/BETTY-Control/test/control_session_test.dart) cover route expiry, rejected connections and stale snapshots with simulated devices. The [C++ preview](../../software/BETTY-Control/tools/windows-preview/README.md) remains a test fixture until the Flutter app covers its session and permission cases. Live discovery, authentication, embedded network service activation, production signing and hardware control remain open.
 
 ## Platform work inside the single Flutter project
 
@@ -56,10 +58,10 @@ python -B control-ui/tools/console_bundle.py --out fpga/build/ui-review
 python -B control-ui/tools/console_bundle.py --check fpga/build/ui-review
 ```
 
-Only edit `control-ui/`. Feed the generated `console/` tree to the Flutter build. Feed `resources.bin` and `manifest.json` to the embedded web server build. The manifest gives the relative path, MIME type, encoding, offset, lengths and checksum. Keep the raw tree on the build machine. Only the packed resources and index belong on the board. Each project can run the same packer into its own ignored build directory when built separately. A release compares them to a single approved manifest. The [offline check](../../control-ui/tools/README.md) validates file parity. [prepare.py](../../software/BETTY-Control/prepare.py) stages and verifies the app assets. Embedded server integration remains open.
+Edit the shared screen only in `control-ui/`. The [Flutter staging tool](../../software/BETTY-Control/prepare.py) produces the installed console. The [radio generator](../../firmware/esp32/web_assets.py) packs the same paths into `resources.bin` in SPIFFS, with an index of paths, MIME types, encodings and byte ranges in the paired firmware. The build manifest supports [asset parity checks](../../control-ui/tools/README.md).
 
 ## Radio size budget
 
-The current [Windows asset selection](../../software/BETTY-Control/tools/windows-preview/CMakeLists.txt) contains **42 files, 343,046 bytes raw**. Selecting the smaller of raw and gzip level 9 for each file gives **158,959 bytes** before the resource table, alignment and signing. The generated manifest adds **8,413 bytes** for **167,372 bytes** combined. This measurement covers the preview assets only. The [ESP32 partition table](../../firmware/esp32/partitions.csv) has two application slots of 1,966,080 bytes **each**. Require the complete signed image with networking, TLS, update support and the console to fit either slot independently. Never add the two capacities together. Budget browser connections, streaming buffers and TLS separately in RAM.
+The shared console has **44 files, 356,119 bytes raw**. The packed payload is **163,737 bytes**. The 8,820-byte build manifest stays on the build machine. Each [SPIFFS slot](../../firmware/esp32/README.md#console-and-update-slots) is 320 KiB. Each application gets 1,664 KiB separately. Verify the signed release, network buffers, TLS and active connection count before deployment.
 
 [Software overview](../../software/README.md) · [Firmware](../../firmware/README.md) · [Connection policy](../decisions/ADR-005.md#tablet-and-computer-control) · [Test plan](../validation/TEST-PLAN.md)

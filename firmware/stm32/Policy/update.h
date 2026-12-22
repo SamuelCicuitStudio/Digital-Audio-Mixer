@@ -7,8 +7,12 @@
 enum target { SUPERVISOR=1, FABRIC=2, RADIO=4, ALL_TARGETS=7 };
 enum transport { LOCAL_UPLOAD=1, USB_DRIVE=2, STATION_FETCH=3 };
 enum update_phase { IDLE_UPDATE, STAGING, VERIFY, REVIEW, TRIAL, RESTORE, COMMIT };
+// RADIO is one versioned target with two required extents, code and SPIFFS.
+enum update_extent { MCU_IMAGE, FPGA_IMAGE, RADIO_IMAGE, RADIO_WEB, EXTENT_COUNT };
+#define BETTY_RADIO_SLOT 0x1a0000u
+#define BETTY_WEB_SLOT 0x50000u
 struct release {
-    uint32_t version[3], size[3], board_id;
+    uint32_t version[3], size[EXTENT_COUNT], board_id;
     unsigned targets;
 };
 // Trusted installer observations, not fields supplied by a client.
@@ -22,7 +26,7 @@ struct update {
     enum update_phase phase;
     enum transport source;
     struct release candidate;
-    uint32_t received[3];
+    uint32_t received[EXTENT_COUNT];
 };
 bool begin_update(struct update *u, enum transport source, const struct release *r,
                   const struct release *current, const struct evidence *e);

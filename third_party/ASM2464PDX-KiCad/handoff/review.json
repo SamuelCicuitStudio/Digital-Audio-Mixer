@@ -1,0 +1,115 @@
+{
+  "status": "verified",
+  "root": "PDX-Reference.kicad_sch",
+  "project": "PDX-Reference.kicad_pro",
+  "components": 11,
+  "terminals": 38,
+  "nativeConnectivity": "pass",
+  "structure": {
+    "status": "pass",
+    "overview": null,
+    "issues": {}
+  },
+  "buildWarnings": [],
+  "bypassReview": [],
+  "electricalFindings": [],
+  "erc": {
+    "errors": 0,
+    "warnings": 0,
+    "exclusions": 0,
+    "ignoredChecks": [
+      "single_global_label",
+      "four_way_junction",
+      "simulation_model_issue",
+      "footprint_filter"
+    ],
+    "report": "erc.json"
+  },
+  "scope": "Schematic pin numbers are intended pad identifiers. Physical pads are unverified.",
+  "missingFacts": {},
+  "excludedFromOrder": {
+    "C28": [
+      "exclude_from_board",
+      "exclude_from_bom"
+    ],
+    "C29": [
+      "exclude_from_board",
+      "exclude_from_bom"
+    ],
+    "R10": [
+      "exclude_from_board",
+      "exclude_from_bom"
+    ],
+    "R11": [
+      "exclude_from_board",
+      "exclude_from_bom"
+    ],
+    "R12": [
+      "exclude_from_board",
+      "exclude_from_bom"
+    ],
+    "R13": [
+      "exclude_from_board",
+      "exclude_from_bom"
+    ],
+    "R14": [
+      "exclude_from_board",
+      "exclude_from_bom"
+    ],
+    "R15": [
+      "exclude_from_board",
+      "exclude_from_bom"
+    ],
+    "U4": [
+      "exclude_from_board",
+      "exclude_from_bom"
+    ],
+    "U5": [
+      "exclude_from_board",
+      "exclude_from_bom"
+    ],
+    "X1": [
+      "exclude_from_board",
+      "exclude_from_bom"
+    ]
+  },
+  "bomLines": 0,
+  "orderQuantity": 0,
+  "unassigned": [],
+  "withoutTerminals": [],
+  "sources": {
+    "PDX-Reference.kicad_sch": "1407078b70da41a56d5f3a48a559ebfa56e96c54a1bd4ee3ae4580182017e631",
+    "PDX-Reference.kicad_pro": "59c8cd708f5e1215e4f15e9a64c4605cf86c8e5e8d07baf06bc7718217af1df1",
+    "report.json": "cead0c007971b76fc8d4b802f22463f115a01b6253c7e38bb5e7db25c89da384",
+    "netlist.xml": "54b86a78e6a95ae70727124c5d67c515d4cf3fce5436bc542578cfb85a2ad797",
+    "sym-lib-table": "5945fbdd3a6aa9b2072fe445164e69b0b08c64a061963386dac219473c50a38e",
+    "libraries/01-SCStudio_Passive.kicad_sym": "036939fecf72b230a37a36ed75da63320f19b8c49bf441a78bd464dee57d832e",
+    "libraries/02-SCStudio_Power.kicad_sym": "aa7cf74fe2946e7e7f4405db1718fa0f898ef67640bb05aa0d8446ebf307909e",
+    "libraries/03-Studio_BETTY.kicad_sym": "0ce46d6874e4ae98690afd71cd534a80ab004ec5ff9c722f8e546d588b9a3d57",
+    "designerNotes": null
+  },
+  "artifacts": {
+    "bom.csv": "a9f280a7bed37e2413c4ccf4d7aeeebaeb1650d85c6ab966ca68383266915639",
+    "erc.json": "aae463171bf7c031ebe562882bf41af44cbecdf6e32b2633818cd2332a783dc9",
+    "PDX-Reference.pdf": "70eb1c7fb9926aee67d31f6b6034a0f2d9a45c5def9b0a42663aebb97002303d",
+    "placement.json": "0f8f98d1467e7c85e82a112b5fde5c6dd561ff25de453c3373ff4d1f4499cba9",
+    "terminals.csv": "43ad3c946c8a8937ddf7e184f3bfbdbdf272f6f43f05d77717b35feb2b5e6214"
+  },
+  "publication": {
+    "status": "warning",
+    "engineeringStatus": "pending",
+    "structure": "pass",
+    "output": "review",
+    "pdf": "detail-views.pdf",
+    "manifest": "review-manifest.json",
+    "report": "publication-report.json",
+    "sourcePDF": "../handoff/PDX-Reference.pdf",
+    "pages": 4,
+    "views": 2,
+    "components": 11,
+    "warnings": 1,
+    "links": 32,
+    "seconds": 1.901
+  },
+  "engineeringReview": "../review/detail-views.pdf"
+}

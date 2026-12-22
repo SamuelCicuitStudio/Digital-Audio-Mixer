@@ -82,6 +82,16 @@ def sources(image):
 
 
 images = {name:sources(name) for name in ("Boot","Appli")}
+assert "SupplySource" in settings["RCC.IPParameters"].split(",")
+assert settings["RCC.SupplySource"] == "PWR_LDO_SUPPLY"
+boot_msp = images["Boot"][1]["stm32h7rsxx_hal_msp"]
+assert re.findall(r"HAL_PWREx_ConfigSupply\s*\(\s*(\w+)\s*\)", boot_msp) == ["PWR_LDO_SUPPLY"]
+power = {p[0]: p[2] for p in u2["pins"]}
+for rail,balls in (("GND","H1 H2 G2"),("3V3","G7 G9 J7 J9 D9 F8"),("VCAP","L7 K11 F11 E6 D8")):
+    for ball in balls.split():
+        assert power[ball] == nets["U2",ball] == rail, (ball,rail)
+assert power["G1"] is None and nets["U2","G1"].startswith("unconnected-")
+print("PASS CubeMX, Boot and MAIN agree on LDO, VCAP, SMPS off and external USB supply")
 report = []
 for ball,(gpio,net) in expected.items():
     gpio = gpio.split("(")[0]

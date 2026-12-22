@@ -72,7 +72,7 @@ function portableScene(raw) {
   if (local) delete s.roster;
   return s;
 }
-function encodeSession(source) {
+async function encodeSession(source) {
   const raw = sceneCopy(source);
   raw.notes ??= "";
   raw.savedAt = source === state ? Date.now() : raw.savedAt || Date.now();
@@ -81,18 +81,15 @@ function encodeSession(source) {
     delete c.phantom;
     delete c.solo;
   }
-  const text = JSON.stringify({ format: "betty.session", version: 1, scene });
-  sessionCheck(new TextEncoder().encode(text).length <= sessionLimit);
-  return text;
+  return BettyCompact.encode({ version: 1, group: scene.roster, scene });
 }
-function decodeSession(text) {
-  sessionCheck(typeof text === "string" && new TextEncoder().encode(text).length <= sessionLimit);
-  const file = JSON.parse(text);
-  sessionCheck(file?.format === "betty.session" && file.version === 1);
-  return portableScene(file.scene);
+async function decodeSession(bytes) {
+  const body = await BettyCompact.decode(bytes);
+  sessionCheck((!body.group && !body.scene.roster) || sameGroup(body.group, body.scene.roster));
+  return portableScene(body.scene);
 }
-function previewImport(text) {
-  const copy = decodeSession(text);
+async function previewImport(bytes) {
+  const copy = await decodeSession(bytes);
   const memberInfo = copy.roster
     ? "Requires the same master and ordered units. " + copy.roster.members.join(", ")
     : "Local setup. No mixer identity attached.";
@@ -104,27 +101,27 @@ function previewImport(text) {
     "</p><p>This saves a local copy. The active mix stays unchanged. Recall separately with outputs muted.</p>",
     "Save a copy", () => {
       storeCopy(copy);
-      const saved = saveLibrary();
+      saveLibrary().then((saved) =>
+        notify(saved ? "Imported on this device" : "Storage unavailable · This tab only"));
       render();
-      notify(saved ? "Imported on this device" : "Storage unavailable · This tab only");
     });
 }
 async function importSession() {
   try {
     if (window.BettyFiles) {
-      const text = await window.BettyFiles.open();
-      if (text !== null) previewImport(text);
+      const bytes = await window.BettyFiles.open();
+      if (bytes !== null) await previewImport(bytes);
       return;
     }
     const picker = document.createElement("input");
     picker.type = "file";
-    picker.accept = ".json,application/json";
+    picker.accept = ".betty";
     picker.onchange = async () => {
       try {
         const file = picker.files[0];
         if (!file) return;
         sessionCheck(file.size <= sessionLimit);
-        previewImport(new TextDecoder("utf-8", { fatal: true }).decode(await file.arrayBuffer()));
+        await previewImport(new Uint8Array(await file.arrayBuffer()));
       } catch {
         notify("Cannot import this session. Check format and 512 KiB limit.");
       }
@@ -146,15 +143,15 @@ async function exportSession(op, id) {
       source = readScene(response.scene, group);
       source.savedAt = response.scene.savedAt;
     }
-    const text = encodeSession(source);
-    const name = (source.scene.replace(/[^a-zA-Z0-9 _-]/g, "_").trim() || "Session") + ".betty.json";
+    const bytes = await encodeSession(source);
+    const name = (source.scene.replace(/[^a-zA-Z0-9 _-]/g, "_").trim() || "Session") + ".betty";
     if (window.BettyFiles) {
-      if (await window.BettyFiles.save(name, text)) notify("Session exported");
+      if (await window.BettyFiles.save(name, bytes)) notify("Session exported");
       return;
     }
     const link = document.createElement("a");
     link.download = name;
-    link.href = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+    link.href = URL.createObjectURL(new Blob([bytes], { type: BettyCompact.mime }));
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 30000);
   } catch {

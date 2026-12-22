@@ -1,21 +1,23 @@
-# BETTY C1 · STEP models and placement review
+# BETTY · STEP models and placement review
 
-Open a board from its KiCad project, then use **View → 3D Viewer**. Keep the six project directories together with this shared `3dmodels` directory. Each electrical footprint links one STEP through `${KIPRJMOD}/../3dmodels/`. Local project copies keep the models available offline.
+Open a board from its KiCad project, then use **View → 3D Viewer**. Keep the project directories together with this shared `3dmodels` directory. Each placed electrical footprint links one STEP through `${KIPRJMOD}/../3dmodels/`. Local project copies keep the models available offline.
+
+[C2 CORE](../CORE/README.md) has [78 electrical placements and four holes](../CORE/locations.csv). J401 and J402 use keyed mated envelopes. The matching sockets use the remaining 5 mm of the nominal gap on MAIN. Treat these simplified solids as space reservations. The U62 and U88 envelopes are available for placement. The [source drawings](../../../third_party/board_reference/README.md) and [model manifest](index.json) distinguish package dimensions from supplier solids. The following C1 register still describes the unsplit MAIN, so its component count includes the parts moving to CORE.
 
 [Placement register](placements.csv) · [STM32 pad distances](stm32.csv) · [HyperRAM pad distances](hyperram.csv) · [Schematic parts awaiting placement](unplaced.csv) · [Model names, sources and SHA-256](index.json) · [Board guide](../../PCB.md)
 
-## What is populated
+## C1 reference placements
 
 | PCB | Electrical parts with models | Mechanical holes | Inspection focus |
 | --- | ---: | ---: | --- |
-| MAIN | 147 of 1,603 | 4 | SW1 plunger, rear flanges, service area, radio socket, underside power components |
+| MAIN | 147 of 1,618 | 4 | SW1 plunger, rear flanges, service area, radio socket, underside power components |
 | TOP | 8 of 8 | 0 | Six combination jacks, left main output and FFC on the front |
 | BOT | 8 of 8 | 0 | Opposing jack row and FFC on the back |
 | HP | 2 of 2 | 0 | Horizontal jack on the back, PH cable on the front |
 | USB | 8 of 9 | 2 | USB-C opening, underside shaft, cables and stud clearances |
 | NET | 2 of 2 | 0 | Panel connector, locator posts and nine-contact harness |
 
-The 175 placements use 44 distinct STEP files. Six mounting holes are empty laminate features. The remaining 1,456 MAIN references and the JHL8440 study symbol on USB have no board location. USB U1 has neither a released footprint nor a model. The PCB reserves only a provisional area. The register lists the assigned patterns, including the unqualified power studies. External leads, plugs, nuts and fasteners are outside these component models.
+The 175 placements use 44 distinct STEP files. Six mounting holes are empty laminate features. The remaining 1,471 MAIN references and the JHL8440 study symbol on USB have no board location. USB U1 has neither a released footprint nor a model. The PCB reserves only a provisional area. The register lists the assigned patterns, including the unqualified power studies. External leads, plugs, nuts and fasteners are outside these component models.
 
 ## Findings from the saved boards
 
@@ -53,7 +55,7 @@ The last placement export carries four footprint-relative extents in millimetres
 
 The [model checker](../../check_models.py) opens each native PCB, matches the reference, face, STEP path and digest, then imports the solids. It compares numbered pads to nearby model sections at 0.04 mm above the seating plane for SMT (0.01 mm for the thin 0603, RGZ and DRC contacts) and 0.75 mm below it for through-hole contacts. The offset column compares the pad centre to the nearest section bounding-box centre. SMT feet may legitimately be shorter than their lands. Contact numbers, plating, annular rings and solder coverage require independent review. Potential overlaps of component bounding boxes on the same PCB trigger solid intersections, including opposite faces. The checker does not test the enclosure, inserted plugs, board-to-board collisions or assembly tolerances.
 
-The [STM32 table](stm32.csv) measures straight-line XY distance from pad 1 to a proposed U2 ball. The 27 bypass assignments come from the [bypass schedule](../../source/bypass.csv). Three additional VCAP references use representative balls on the shared rail. All 30 capacitors sit on B.Cu and are movable. Distance excludes via depth and copper path. Review fan-out, return paths and the device supply configuration before routing.
+The [STM32 table](stm32.csv) measures straight-line XY distance from pad 1 to a proposed U2 ball. Of the 30 U2 bypass assignments in the [bypass schedule](../../source/bypass.csv), 27 have locations. C772 and C773 at U2.L8 and C774 at U2.C1 still need placement. Three additional VCAP references use representative balls on the shared rail. All 30 capacitors sit on B.Cu and are movable. **C555 needs orientation review.** Its 1 µF target is VREF+ at K5. The ground pad is 2.179 mm from K5 and the supply pad is 2.460 mm away. The strict geometry check reports this after writing the tables. The [model viewer](../models.html) marks this part in amber. Distance excludes via depth and copper path. Review fan-out, return paths and the device supply configuration before routing.
 
 ## Repeating the checks
 

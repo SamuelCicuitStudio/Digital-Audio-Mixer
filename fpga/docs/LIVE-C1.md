@@ -8,23 +8,33 @@
 
 The implementation target now includes the [physical PCIe endpoint, power guard and host selector](../../docs/architecture/HOST-TRANSPORT.md#what-compiles-today). The seven additional pins are in [pcie.xdc](../constraints/vivado/pcie.xdc). The 95-pin numbers below describe the previous measurement only. Never treat these timing or resource values as results for the combined build.
 
-**Combined route passed · 21 December 2026.** Vivado 2025.2 routed all 131,537 routable nets with zero routing errors on XC7A200T-2FBG484I. The mixer and PCIe user clock constraints remain at 8 ns. The reference clock constraint is 10 ns. All 102 routed package contacts matched the [MAIN netlist](../../hardware/studio/MAIN/netlist.xml), including the [six GTP balls](../contracts/gtp.csv) and A13 reset.
+**PCIe playback update** · The [receiver](../rtl/audio_interfaces/pcie_audio.v) now rejects nonzero padding before a malformed PCM frame reaches the playback queue. The [simulation](../simulation/live/tb_pcie.v) rejected 192 single-bit padding faults over two rates and four additional bad transfers. A new session restored playback. A further 384 frames per rate exercised both queues through three address wraps each with independent capture stalls. The test checks every slot, the initial 16 muted capture frames, packet boundaries, timestamp continuity, backpressure at capacity and silence on underrun. The test accelerates frame requests and does not measure host latency. The Windows fixture and SPI grant sequence were unchanged. The route below includes this receiver revision.
+
+**Combined route passed · 21 December 2026.** Vivado 2025.2 routed all 131,803 routable nets with zero routing errors on XC7A200T-2FBG484I. The mixer and PCIe user clock constraints remain at 8 ns. The reference clock constraint is 10 ns. All 102 routed package contacts matched the [MAIN netlist](../../hardware/studio/MAIN/netlist.xml), including the [six GTP balls](../contracts/gtp.csv) and A13 reset.
 
 | Final check | Measured result |
 | --- | --- |
-| Setup | +0.103 ns worst, 0 failures across 234,643 endpoints |
-| Hold | +0.029 ns worst, 0 failures across 234,473 endpoints |
-| Pulse width | 0.000 ns worst, 0 failures across 81,587 checked endpoints |
-| FIFO bus skew | All 12 passed, minimum slack 2.932 ns |
-| Logic | 65,985 LUTs (49.32%) and 70,582 registers (26.38%) |
+| Setup | +0.021 ns worst, 0 failures across 234,504 endpoints |
+| Hold | +0.033 ns worst, 0 failures across 234,334 endpoints |
+| Pulse width | 0.000 ns worst, 0 failures across 81,517 checked endpoints |
+| FIFO bus skew | All 12 passed, minimum slack 2.385 ns |
+| Logic | 66,469 LUTs (49.68%) and 70,512 registers (26.35%) |
 | Memory and arithmetic | 205 of 365 RAM tiles and 312 of 740 DSPs |
 | Serial hardware | One of four GTP channels and one of one PCIe hard blocks |
 
-The previous build missed setup on eleven EQ endpoints. The revised EQ calculates the correction on history write and registers each complete coefficient write locally. A same-row read can take the previous clock’s write directly. [Cycle comparison](../simulation/live/tb_eq_compare.v) against the frozen implementation matched all 6,144 mono and 7,168 stereo section evaluations, including clipping and bank changes. The passing implementation started from this revision’s synthesis checkpoint and used fresh placement and routing. No clock constraint was relaxed.
+An earlier build missed setup on eleven EQ endpoints. The revised EQ calculates the correction on history write and registers each complete coefficient write locally. A same-row read can take the previous clock’s write directly. [Cycle comparison](../simulation/live/tb_eq_compare.v) against the frozen implementation matched all 6,144 mono and 7,168 stereo section evaluations, including clipping and bank changes. The first attempt to reuse physical placement failed during detailed placement. Vivado then restored the new synthesis checkpoint, checked all 51 inputs and completed fresh placement and routing. Post-route optimization recovered 0.013 ns of negative slack. No clock constraint was relaxed.
 
 **Physical release remains on hold.** The earlier five CDC-10 findings cleared. Two critical CDC-13 paths reach the generated PCIe clock selector. Review those paths, the two LUT-driven asynchronous resets, 18 multi-bit synchronizer and 1,592 enable-controlled crossing warnings. Timing coverage still flags 48 partially constrained inputs, PERST# without a board delay and two GTP clock pulse-width checks. Review the eight TIMING-18 converter and SAI input/output edge warnings against the actual clocking and board delays. Keep the 478 design-rule warnings and 116 methodology warnings visible. The [audit record](../reports/audit/host-c1.json) preserves the breakdown. No controller qualification, loaded bitstream or physical link is implied.
 
 The live system simulation after the register change checked 60 frames. Matrix publication takes 433 clocks normally and 617 during the tested transition. That leaves 34 clocks in the 651-clock stress case. This simulation does not add a USB sample rate or prove routed timing.
+
+### PCIe clock and reset review
+
+The current route reports the same S1 input twice. Its two launch clocks are the 125 and 250 MHz versions of the selected PIPE clock. The destination is the 250 MHz input to the clock selector. The [checkpoint inspection](../projects/vivado/inspect_pcie.tcl) traced the lane rate request through two ASYNC_REG stages to the selector register. The routed BUFGCTRL takes both selects from that register, with S0 inverted inside the primitive, both enables high and both IGNORE inputs low. [AMD UG472, page 39](https://docs.amd.com/api/khub/documents/1kFbRqzm2fhwGy~cLQG2yA/content#page=39) describes that switching mode. Changing select near a clock edge can allow another pulse from the previous clock. Clock transitions, startup and reset sequencing still need verification. Leave both critical entries visible.
+
+The routed PCIe user reset combines the active-low external reset and the registered hot-reset request in a two-input LUT. A separate three-input LUT drives the receive FIFO preset. The [audit record](../reports/audit/host-c1.json) lists both sets of inputs and destinations under `routed_pcie`. A stopped-clock simulation on BETTY's side checks the audio queues. It cannot demonstrate pulse width or reset recovery inside the endpoint. Keep both findings open for IP review.
+
+The [audit](../audit/live_c1.py) compares multi-bit clock crossings by source, destination, clock direction and synchronizer depth. Twelve Gray pointer groups must correspond to the twelve 4 ns FIFO skew constraints. The remaining groups carry two independent sets of sticky flags, two event-toggle sets, the held PCIe session and a PCIe status report. Review the offer and acknowledge sequence for the held session separately from the per-bit event synchronizers.
 
 ## Local mixer measurement
 
@@ -199,16 +209,24 @@ Push-Location $ip
 Pop-Location
 if ($LASTEXITCODE) { throw "Endpoint build failed" }
 # Run bash fpga/scripts/pcie.sh under the configured simulation environment.
+$probe = (Resolve-Path fpga/projects/vivado/inspect_pcie.tcl).Path
 $source = (Resolve-Path fpga/projects/vivado/c1_live.tcl).Path
 $run = (New-Item -ItemType Directory -Path "fpga/build/live/route-$([guid]::NewGuid())").FullName
 Push-Location $run
 & D:/AMD/2025.2/Vivado/bin/vivado.bat -mode batch -nojournal -log run.log -source $source
 Pop-Location
+if ($LASTEXITCODE) { throw "Check implementation reports before continuing" }
+Push-Location $run
+& D:/AMD/2025.2/Vivado/bin/vivado.bat -mode batch -nojournal -log probe.log -source $probe
+Pop-Location
+if ($LASTEXITCODE) { throw "PCIe inspection failed" }
 python -B fpga/audit/c1.py --io "$run/live_io.rpt"
+if ($LASTEXITCODE) { throw "C1 pin check failed" }
 python -B fpga/audit/live_c1.py --capture $run --memory $memory
+if ($LASTEXITCODE) { throw "Evidence capture failed" }
 python -B fpga/audit/live_c1.py
 ```
 
-To retry placement with identical RTL, IP and constraints, append `-tclargs $reference` to the final Vivado command. Use the absolute path of the same run’s pre-optimization `synth.dcp`. The retry starts placement from scratch and records the synthesis checkpoint hash. The incremental attempt using the previous route failed placement (Place 46-13). Always run full synthesis after a source or constraint change. For a staged MAIN design pass the same `--xml path/to/MAIN/netlist.xml` to all three audit commands.
+To retry placement with identical RTL, IP and constraints, append `-tclargs $reference` to the Vivado implementation command that writes `run.log`. Use the absolute path of the same run’s pre-optimization `synth.dcp`. The retry starts placement from scratch and records the synthesis checkpoint hash. The incremental attempt using the previous route failed placement (Place 46-13). Always run full synthesis after a source or constraint change. For a staged MAIN design pass the same `--xml path/to/MAIN/netlist.xml` to all three audit commands.
 
 For a fully routed run that fails the final setup or hold test, add `--record-hold` to the capture command. It records the failure and exits unsuccessfully. Review any unexpected clock, reset or pin findings before recording evidence. The final command checks source hashes and the C1 pad map without rebuilding. It does not recreate physical test evidence.

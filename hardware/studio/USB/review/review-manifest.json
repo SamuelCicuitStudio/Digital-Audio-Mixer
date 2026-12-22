@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "project": "BETTY-USB",
-  "revision": "C1",
+  "revision": "C2",
   "origin": "studio",
-  "status": "warning",
+  "status": "pending",
   "checks": {
     "connectivity": "verified",
     "erc": "verified",
     "metadata": "verified",
     "footprints": "not_checked",
-    "layout": "warning"
+    "layout": "verified"
   },
   "components": {
     "C1": {
@@ -26,7 +26,7 @@
           "type": "passive"
         },
         "1": {
-          "net": "/ROUTER_TX_P",
+          "net": "/PDX_TX_P",
           "function": "1_1",
           "type": "passive"
         }
@@ -52,7 +52,7 @@
           "type": "passive"
         },
         "1": {
-          "net": "/ROUTER_TX_N",
+          "net": "/PDX_TX_N",
           "function": "1_1",
           "type": "passive"
         }
@@ -213,94 +213,99 @@
       ],
       "owner": "frame-e531316f9a898b",
       "pins": {
-        "5": {
+        "26": {
           "net": "/CC1",
-          "function": "Pin_5_5",
+          "function": "Pin_26_26",
           "type": "passive"
         },
-        "6": {
+        "25": {
           "net": "/CC2",
-          "function": "Pin_6_6",
-          "type": "passive"
-        },
-        "17": {
-          "net": "/HOST_REF_N",
-          "function": "Pin_17_17",
-          "type": "passive"
-        },
-        "16": {
-          "net": "/HOST_REF_P",
-          "function": "Pin_16_16",
-          "type": "passive"
-        },
-        "19": {
-          "net": "/HOST_RESET_N",
-          "function": "Pin_19_19",
-          "type": "passive"
-        },
-        "11": {
-          "net": "/HOST_TX_N",
-          "function": "Pin_11_11",
-          "type": "passive"
-        },
-        "10": {
-          "net": "/HOST_TX_P",
-          "function": "Pin_10_10",
+          "function": "Pin_25_25",
           "type": "passive"
         },
         "14": {
-          "net": "/PCIE_RX_N",
+          "net": "/HOST_REF_N",
           "function": "Pin_14_14",
           "type": "passive"
         },
-        "13": {
+        "15": {
+          "net": "/HOST_REF_P",
+          "function": "Pin_15_15",
+          "type": "passive"
+        },
+        "12": {
+          "net": "/HOST_RESET_N",
+          "function": "Pin_12_12",
+          "type": "passive"
+        },
+        "20": {
+          "net": "/HOST_TX_N",
+          "function": "Pin_20_20",
+          "type": "passive"
+        },
+        "21": {
+          "net": "/HOST_TX_P",
+          "function": "Pin_21_21",
+          "type": "passive"
+        },
+        "17": {
+          "net": "/PCIE_RX_N",
+          "function": "Pin_17_17",
+          "type": "passive"
+        },
+        "18": {
           "net": "/PCIE_RX_P",
-          "function": "Pin_13_13",
+          "function": "Pin_18_18",
           "type": "passive"
         },
-        "2": {
+        "29": {
           "net": "/USB_DM",
-          "function": "Pin_2_2",
+          "function": "Pin_29_29",
           "type": "passive"
         },
-        "3": {
+        "28": {
           "net": "/USB_DP",
-          "function": "Pin_3_3",
+          "function": "Pin_28_28",
           "type": "passive"
         },
-        "8": {
+        "23": {
           "net": "CHASSIS",
-          "function": "Pin_8_8",
+          "function": "Pin_23_23",
           "type": "power_out"
         },
         "1": {
           "net": "GND",
           "function": "Pin_1_1",
-          "type": "power_out"
-        },
-        "12": {
-          "net": "GND",
-          "function": "Pin_12_12",
           "type": "passive"
         },
-        "15": {
+        "10": {
           "net": "GND",
-          "function": "Pin_15_15",
+          "function": "Pin_10_10",
           "type": "passive"
         },
-        "18": {
+        "11": {
           "net": "GND",
-          "function": "Pin_18_18",
+          "function": "Pin_11_11",
           "type": "passive"
         },
-        "20": {
+        "13": {
           "net": "GND",
-          "function": "Pin_20_20",
+          "function": "Pin_13_13",
           "type": "passive"
         },
-        "21": {
+        "16": {
           "net": "GND",
-          "function": "Pin_21_21",
+          "function": "Pin_16_16",
+          "type": "passive"
+        },
+        "19": {
+          "net": "GND",
+          "function": "Pin_19_19",
+          "type": "passive"
+        },
+        "2": {
+          "net": "GND",
+          "function": "Pin_2_2",
           "type": "passive"
         },
         "22": {
@@ -308,24 +313,9 @@
           "function": "Pin_22_22",
           "type": "passive"
         },
-        "23": {
-          "net": "GND",
-          "function": "Pin_23_23",
-          "type": "passive"
-        },
         "24": {
           "net": "GND",
           "function": "Pin_24_24",
-          "type": "passive"
-        },
-        "25": {
-          "net": "GND",
-          "function": "Pin_25_25",
-          "type": "passive"
-        },
-        "26": {
-          "net": "GND",
-          "function": "Pin_26_26",
           "type": "passive"
         },
         "27": {
@@ -333,29 +323,39 @@
           "function": "Pin_27_27",
           "type": "passive"
         },
-        "28": {
+        "3": {
           "net": "GND",
-          "function": "Pin_28_28",
-          "type": "passive"
-        },
-        "29": {
-          "net": "GND",
-          "function": "Pin_29_29",
+          "function": "Pin_3_3",
           "type": "passive"
         },
         "30": {
           "net": "GND",
           "function": "Pin_30_30",
-          "type": "passive"
+          "type": "power_out"
         },
         "4": {
           "net": "GND",
           "function": "Pin_4_4",
           "type": "passive"
         },
+        "5": {
+          "net": "GND",
+          "function": "Pin_5_5",
+          "type": "passive"
+        },
+        "6": {
+          "net": "GND",
+          "function": "Pin_6_6",
+          "type": "passive"
+        },
         "7": {
           "net": "GND",
           "function": "Pin_7_7",
+          "type": "passive"
+        },
+        "8": {
+          "net": "GND",
+          "function": "Pin_8_8",
           "type": "passive"
         },
         "9": {
@@ -366,37 +366,6 @@
         "SH": {
           "net": "GND",
           "function": "Shield_SH",
-          "type": "passive"
-        }
-      },
-      "onBoard": true,
-      "footprintStatus": "not_checked",
-      "page": 2,
-      "pages": [
-        2
-      ]
-    },
-    "J3": {
-      "value": "B3B-ZR",
-      "footprint": "Connector_JST:JST_ZH_B3B-ZR_1x03_P1.50mm_Vertical",
-      "frames": [
-        "frame-e531316f9a898b"
-      ],
-      "owner": "frame-e531316f9a898b",
-      "pins": {
-        "1": {
-          "net": "/LEVEL_LOW",
-          "function": "Pin_1_1",
-          "type": "passive"
-        },
-        "3": {
-          "net": "/LEVEL_REF",
-          "function": "Pin_3_3",
-          "type": "passive"
-        },
-        "2": {
-          "net": "/LEVEL_WIPER",
-          "function": "Pin_2_2",
           "type": "passive"
         }
       },
@@ -433,59 +402,138 @@
         2
       ]
     },
-    "R1": {
-      "value": "10K",
-      "footprint": "Resistor_SMD:R_0603_1608Metric",
+    "J5": {
+      "value": "105450-0101",
+      "footprint": "Connector_USB:USB_C_Receptacle_Molex_105450-0101",
       "frames": [
         "frame-e531316f9a898b"
       ],
       "owner": "frame-e531316f9a898b",
       "pins": {
-        "1": {
-          "net": "/HOST_RESET_N",
-          "function": "1_1",
+        "A4": {
+          "net": "/J5_VBUS",
+          "function": "VBUS_A4",
           "type": "passive"
         },
-        "2": {
+        "A9": {
+          "net": "/J5_VBUS",
+          "function": "VBUS_A9",
+          "type": "passive"
+        },
+        "B4": {
+          "net": "/J5_VBUS",
+          "function": "VBUS_B4",
+          "type": "passive"
+        },
+        "B9": {
+          "net": "/J5_VBUS",
+          "function": "VBUS_B9",
+          "type": "passive"
+        },
+        "SH": {
+          "net": "CHASSIS",
+          "function": "SHIELD_SH",
+          "type": "passive"
+        },
+        "A1": {
           "net": "GND",
-          "function": "2_2",
-          "type": "passive"
-        }
-      },
-      "onBoard": true,
-      "footprintStatus": "not_checked",
-      "page": 2,
-      "pages": [
-        2
-      ]
-    },
-    "RV1": {
-      "value": "PTV09A-7020F-B103",
-      "footprint": "BETTY:PTV09A-7",
-      "frames": [
-        "frame-e531316f9a898b"
-      ],
-      "owner": "frame-e531316f9a898b",
-      "pins": {
-        "1": {
-          "net": "/LEVEL_LOW",
-          "function": "1_1",
+          "function": "GND_A1",
           "type": "passive"
         },
-        "3": {
-          "net": "/LEVEL_REF",
-          "function": "3_3",
+        "A12": {
+          "net": "GND",
+          "function": "GND_A12",
           "type": "passive"
         },
-        "2": {
-          "net": "/LEVEL_WIPER",
-          "function": "2_2",
+        "B1": {
+          "net": "GND",
+          "function": "GND_B1",
           "type": "passive"
         },
-        "MP": {
-          "net": "unconnected-(RV1-Mount-PadMP)",
-          "function": "Mount_MP",
-          "type": "passive+no_connect"
+        "B12": {
+          "net": "GND",
+          "function": "GND_B12",
+          "type": "passive"
+        },
+        "A5": {
+          "net": "unconnected-(J5-CC1-PadA5)",
+          "function": "CC1_A5",
+          "type": "bidirectional+no_connect"
+        },
+        "B5": {
+          "net": "unconnected-(J5-CC2-PadB5)",
+          "function": "CC2_B5",
+          "type": "bidirectional+no_connect"
+        },
+        "A6": {
+          "net": "unconnected-(J5-D+-PadA6)",
+          "function": "D+_A6",
+          "type": "bidirectional+no_connect"
+        },
+        "B6": {
+          "net": "unconnected-(J5-D+-PadB6)",
+          "function": "D+_B6",
+          "type": "bidirectional+no_connect"
+        },
+        "A7": {
+          "net": "unconnected-(J5-D--PadA7)",
+          "function": "D-_A7",
+          "type": "bidirectional+no_connect"
+        },
+        "B7": {
+          "net": "unconnected-(J5-D--PadB7)",
+          "function": "D-_B7",
+          "type": "bidirectional+no_connect"
+        },
+        "B11": {
+          "net": "unconnected-(J5-RX1+-PadB11)",
+          "function": "RX1+_B11",
+          "type": "bidirectional+no_connect"
+        },
+        "B10": {
+          "net": "unconnected-(J5-RX1--PadB10)",
+          "function": "RX1-_B10",
+          "type": "bidirectional+no_connect"
+        },
+        "A11": {
+          "net": "unconnected-(J5-RX2+-PadA11)",
+          "function": "RX2+_A11",
+          "type": "bidirectional+no_connect"
+        },
+        "A10": {
+          "net": "unconnected-(J5-RX2--PadA10)",
+          "function": "RX2-_A10",
+          "type": "bidirectional+no_connect"
+        },
+        "A8": {
+          "net": "unconnected-(J5-SBU1-PadA8)",
+          "function": "SBU1_A8",
+          "type": "bidirectional+no_connect"
+        },
+        "B8": {
+          "net": "unconnected-(J5-SBU2-PadB8)",
+          "function": "SBU2_B8",
+          "type": "bidirectional+no_connect"
+        },
+        "A2": {
+          "net": "unconnected-(J5-TX1+-PadA2)",
+          "function": "TX1+_A2",
+          "type": "bidirectional+no_connect"
+        },
+        "A3": {
+          "net": "unconnected-(J5-TX1--PadA3)",
+          "function": "TX1-_A3",
+          "type": "bidirectional+no_connect"
+        },
+        "B2": {
+          "net": "unconnected-(J5-TX2+-PadB2)",
+          "function": "TX2+_B2",
+          "type": "bidirectional+no_connect"
+        },
+        "B3": {
+          "net": "unconnected-(J5-TX2--PadB3)",
+          "function": "TX2-_B3",
+          "type": "bidirectional+no_connect"
         }
       },
       "onBoard": true,
@@ -497,92 +545,47 @@
       ]
     },
     "U1": {
-      "value": "JHL8440",
+      "value": "ASM2464PDX",
       "footprint": "",
       "frames": [
         "frame-e531316f9a898b"
       ],
       "owner": "frame-e531316f9a898b",
       "pins": {
-        "F23": {
+        "Y8": {
           "net": "/HOST_REF_N",
-          "function": "REF_N_F23",
+          "function": "REFCLKN[0]_Y8",
           "type": "passive"
         },
-        "F22": {
+        "AA8": {
           "net": "/HOST_REF_P",
-          "function": "REF_P_F22",
+          "function": "REFCLKP[0]_AA8",
           "type": "passive"
         },
-        "H22": {
+        "G21": {
+          "net": "/HOST_RESET_N",
+          "function": "PERST#[0]_G21",
+          "type": "passive"
+        },
+        "N20": {
           "net": "/HOST_TX_N",
-          "function": "RX0_N_H22",
+          "function": "PRXN[0]_N20",
           "type": "passive"
         },
-        "H23": {
+        "N21": {
           "net": "/HOST_TX_P",
-          "function": "RX0_P_H23",
+          "function": "PRXP[0]_N21",
           "type": "passive"
         },
-        "K22": {
-          "net": "/ROUTER_TX_N",
-          "function": "TX0_N_K22",
+        "R21": {
+          "net": "/PDX_TX_N",
+          "function": "PTXN[0]_R21",
           "type": "passive"
         },
-        "K23": {
-          "net": "/ROUTER_TX_P",
-          "function": "TX0_P_K23",
+        "R20": {
+          "net": "/PDX_TX_P",
+          "function": "PTXP[0]_R20",
           "type": "passive"
-        },
-        "B13": {
-          "net": "unconnected-(U1-PA_RX1_N-PadB13)",
-          "function": "PA_RX1_N_B13",
-          "type": "passive+no_connect"
-        },
-        "A13": {
-          "net": "unconnected-(U1-PA_RX1_P-PadA13)",
-          "function": "PA_RX1_P_A13",
-          "type": "passive+no_connect"
-        },
-        "A7": {
-          "net": "unconnected-(U1-PA_RX2_N-PadA7)",
-          "function": "PA_RX2_N_A7",
-          "type": "passive+no_connect"
-        },
-        "B7": {
-          "net": "unconnected-(U1-PA_RX2_P-PadB7)",
-          "function": "PA_RX2_P_B7",
-          "type": "passive+no_connect"
-        },
-        "G1": {
-          "net": "unconnected-(U1-PA_SBU1-PadG1)",
-          "function": "PA_SBU1_G1",
-          "type": "passive+no_connect"
-        },
-        "G2": {
-          "net": "unconnected-(U1-PA_SBU2-PadG2)",
-          "function": "PA_SBU2_G2",
-          "type": "passive+no_connect"
-        },
-        "B11": {
-          "net": "unconnected-(U1-PA_TX1_N-PadB11)",
-          "function": "PA_TX1_N_B11",
-          "type": "passive+no_connect"
-        },
-        "A11": {
-          "net": "unconnected-(U1-PA_TX1_P-PadA11)",
-          "function": "PA_TX1_P_A11",
-          "type": "passive+no_connect"
-        },
-        "A9": {
-          "net": "unconnected-(U1-PA_TX2_N-PadA9)",
-          "function": "PA_TX2_N_A9",
-          "type": "passive+no_connect"
-        },
-        "B9": {
-          "net": "unconnected-(U1-PA_TX2_P-PadB9)",
-          "function": "PA_TX2_P_B9",
-          "type": "passive+no_connect"
         }
       },
       "onBoard": false,
@@ -599,10 +602,8 @@
       "C2",
       "J1",
       "J2",
-      "J3",
       "J4",
-      "R1",
-      "RV1",
+      "J5",
       "U1"
     ],
     "coveredReferences": [
@@ -610,10 +611,8 @@
       "C2",
       "J1",
       "J2",
-      "J3",
       "J4",
-      "R1",
-      "RV1",
+      "J5",
       "U1"
     ],
     "omittedReferences": [],
@@ -622,141 +621,14 @@
     ],
     "complete": true
   },
-  "findings": [
-    {
-      "source": "studio",
-      "status": "warning",
-      "code": "label_only_net",
-      "message": "Label only net — CC1",
-      "references": [],
-      "frames": [],
-      "sheet": "BETTY-USB",
-      "evidence": {
-        "code": "label_only_net",
-        "net": "CC1",
-        "scope": "label",
-        "pins": [
-          "J1.A5",
-          "J2.5"
-        ],
-        "locations": [
-          [
-            86.36,
-            67.31
-          ],
-          [
-            213.36,
-            72.39
-          ]
-        ],
-        "sheet": "BETTY-USB"
-      }
-    },
-    {
-      "source": "studio",
-      "status": "warning",
-      "code": "label_only_net",
-      "message": "Label only net — CC2",
-      "references": [],
-      "frames": [],
-      "sheet": "BETTY-USB",
-      "evidence": {
-        "code": "label_only_net",
-        "net": "CC2",
-        "scope": "label",
-        "pins": [
-          "J1.B5",
-          "J2.6"
-        ],
-        "locations": [
-          [
-            86.36,
-            69.85
-          ],
-          [
-            213.36,
-            74.93
-          ]
-        ],
-        "sheet": "BETTY-USB"
-      }
-    },
-    {
-      "source": "studio",
-      "status": "warning",
-      "code": "split_signal_path",
-      "message": "Split signal path — USB_DP",
-      "references": [],
-      "frames": [],
-      "sheet": "BETTY-USB",
-      "evidence": {
-        "code": "split_signal_path",
-        "net": "USB_DP",
-        "scope": "label",
-        "wireGroups": [
-          [
-            "J1.A6",
-            "J1.B6"
-          ],
-          [
-            "J2.3"
-          ]
-        ],
-        "locations": [
-          [
-            86.36,
-            80.01
-          ],
-          [
-            213.36,
-            67.31
-          ]
-        ],
-        "sheet": "BETTY-USB"
-      }
-    },
-    {
-      "source": "studio",
-      "status": "warning",
-      "code": "split_signal_path",
-      "message": "Split signal path — USB_DM",
-      "references": [],
-      "frames": [],
-      "sheet": "BETTY-USB",
-      "evidence": {
-        "code": "split_signal_path",
-        "net": "USB_DM",
-        "scope": "label",
-        "wireGroups": [
-          [
-            "J1.A7",
-            "J1.B7"
-          ],
-          [
-            "J2.2"
-          ]
-        ],
-        "locations": [
-          [
-            86.36,
-            74.93
-          ],
-          [
-            213.36,
-            64.77
-          ]
-        ],
-        "sheet": "BETTY-USB"
-      }
-    }
-  ],
+  "findings": [],
   "frames": [
     {
       "sheet": "BETTY-USB",
       "page": 1,
-      "title": "Front host interface   /   signal study",
+      "title": "Left    /    native on AC only                       Right    /    USB audio, control and PD                         W08    /    MAIN",
       "titles": [
-        "Front host interface   /   signal study"
+        "Left    /    native on AC only                       Right    /    USB audio, control and PD                         W08    /    MAIN"
       ],
       "blocks": [
         "U1"
@@ -766,10 +638,8 @@
         "C2",
         "J1",
         "J2",
-        "J3",
         "J4",
-        "R1",
-        "RV1",
+        "J5",
         "U1"
       ],
       "nets": [
@@ -782,59 +652,28 @@
         "HOST_RESET_N",
         "HOST_TX_N",
         "HOST_TX_P",
-        "LEVEL_LOW",
-        "LEVEL_REF",
-        "LEVEL_WIPER",
+        "J5_VBUS",
         "PCIE_RX_N",
         "PCIE_RX_P",
-        "ROUTER_TX_N",
-        "ROUTER_TX_P",
+        "PDX_TX_N",
+        "PDX_TX_P",
         "USB_DM",
         "USB_DP",
         "VBUS"
       ],
       "notes": [],
       "rect": [
-        35.56,
-        31.75,
-        224.79,
-        127.0
+        20.32,
+        21.59,
+        254.0,
+        133.35
       ],
       "pageSize": [
         297,
         210
       ],
       "reason": "single block",
-      "supportPairs": [
-        [
-          "J2",
-          "R1"
-        ]
-      ],
-      "pinNetworks": [
-        {
-          "kind": "pin support",
-          "anchorPins": {
-            "J2.19": "Pin_19"
-          },
-          "components": [
-            "R1"
-          ],
-          "across": [],
-          "branches": {
-            "J2.19": [
-              "R1"
-            ]
-          },
-          "wirePaths": {
-            "HOST_RESET_N": [
-              "J2.19",
-              "R1.1"
-            ]
-          },
-          "wirePathsVerified": true
-        }
-      ],
+      "supportPairs": [],
       "id": "frame-e531316f9a898b",
       "unassignedFootprints": [],
       "unverifiedFootprints": [
@@ -842,10 +681,8 @@
         "C2",
         "J1",
         "J2",
-        "J3",
         "J4",
-        "R1",
-        "RV1"
+        "J5"
       ]
     }
   ],
@@ -907,11 +744,11 @@
   "sourcePDF": "../handoff/BETTY-USB.pdf",
   "fingerprints": {
     "native": {
-      "BETTY-USB.kicad_sch": "5ed5853bd9c5070f4e06c519ae911b2c086ca3e0b6c3e96519015eb44cfcc21d",
+      "BETTY-USB.kicad_sch": "40fcd1514e07ac3c43fac5a338063c5071654aaf1dbfeb07d258ce544e379e30",
       "BETTY-USB.kicad_pro": "7468754e5016e3d0212dcac71bf49707ca0bcc18c452d6d14531d72cb12ef1d4"
     },
-    "pdf": "e3ab89955f00609e78a83ec7fe5598dbd13c8a3ad9fae044cf895883664e9761",
-    "netlist": "fd0602bc813c5d2d202b9760e4dd9348cab748843d44f0e8408377c93f0c77f5"
+    "pdf": "c740d3faca6f7de95b83b95ab8a7f069f412439c608dc16cbce691953cc10073",
+    "netlist": "dc4e36f2b1d9c7fbf506c711008b7d5260f0821d1b2c35b0b41e633d8ceb3a23"
   },
   "sourceSheets": 1,
   "sheets": [
@@ -921,7 +758,7 @@
       "nativePdfPage": 1,
       "path": "/",
       "file": "BETTY-USB.kicad_sch",
-      "title": "USB-C, router study and LEVEL",
+      "title": "Dual USB-C",
       "pageSize": [
         297,
         210
@@ -951,12 +788,12 @@
       "id": "frame-e531316f9a898b",
       "parentId": null,
       "kind": "overview",
-      "title": "Front host interface   /   signal study",
+      "title": "Left    /    native on AC only                       Right    /    USB audio, control and PD                         W08    /    MAIN",
       "sourceSheet": "BETTY-USB",
       "sourcePage": 1,
       "geometryChecks": {
-        "protectedObjects": 328,
-        "visibleSymbols": 9,
+        "protectedObjects": 324,
+        "visibleSymbols": 7,
         "clippedObjects": 0,
         "sourceEdgeObjects": 0,
         "toleranceMm": 0.01
@@ -966,14 +803,43 @@
         "C2",
         "J1",
         "J2",
-        "J3",
         "J4",
-        "R1",
-        "RV1",
+        "J5",
         "U1"
       ],
       "contextReferences": [],
       "units": [
+        {
+          "reference": "J5",
+          "unit": 1,
+          "pads": [
+            "A1",
+            "A2",
+            "A3",
+            "A4",
+            "A5",
+            "A6",
+            "A7",
+            "A8",
+            "A9",
+            "A10",
+            "A11",
+            "A12",
+            "B1",
+            "B2",
+            "B3",
+            "B4",
+            "B5",
+            "B6",
+            "B7",
+            "B8",
+            "B9",
+            "B10",
+            "B11",
+            "B12",
+            "SH"
+          ]
+        },
         {
           "reference": "J1",
           "unit": 1,
@@ -1006,48 +872,48 @@
           ]
         },
         {
-          "reference": "J2",
-          "unit": 1,
-          "pads": [
-            "1",
-            "2",
-            "3",
-            "4",
-            "5",
-            "6",
-            "7",
-            "8",
-            "9",
-            "10",
-            "11",
-            "12",
-            "13",
-            "14",
-            "15",
-            "16",
-            "17",
-            "18",
-            "19",
-            "20",
-            "21",
-            "22",
-            "23",
-            "24",
-            "25",
-            "26",
-            "27",
-            "28",
-            "29",
-            "30",
-            "SH"
-          ]
-        },
-        {
           "reference": "J4",
           "unit": 1,
           "pads": [
             "1",
             "2"
+          ]
+        },
+        {
+          "reference": "J2",
+          "unit": 1,
+          "pads": [
+            "30",
+            "29",
+            "28",
+            "27",
+            "26",
+            "25",
+            "24",
+            "23",
+            "22",
+            "21",
+            "20",
+            "19",
+            "18",
+            "17",
+            "16",
+            "15",
+            "14",
+            "13",
+            "12",
+            "11",
+            "10",
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "4",
+            "3",
+            "2",
+            "1",
+            "SH"
           ]
         },
         {
@@ -1067,52 +933,16 @@
           ]
         },
         {
-          "reference": "R1",
-          "unit": 1,
-          "pads": [
-            "1",
-            "2"
-          ]
-        },
-        {
-          "reference": "J3",
-          "unit": 1,
-          "pads": [
-            "1",
-            "2",
-            "3"
-          ]
-        },
-        {
           "reference": "U1",
           "unit": 1,
           "pads": [
-            "A11",
-            "B11",
-            "A7",
-            "B7",
-            "G1",
-            "B9",
-            "A9",
-            "B13",
-            "A13",
-            "G2",
-            "H23",
-            "H22",
-            "K23",
-            "K22",
-            "F22",
-            "F23"
-          ]
-        },
-        {
-          "reference": "RV1",
-          "unit": 1,
-          "pads": [
-            "1",
-            "2",
-            "3",
-            "MP"
+            "N21",
+            "N20",
+            "R20",
+            "R21",
+            "AA8",
+            "Y8",
+            "G21"
           ]
         }
       ],
@@ -1126,31 +956,27 @@
         "HOST_RESET_N",
         "HOST_TX_N",
         "HOST_TX_P",
-        "LEVEL_LOW",
-        "LEVEL_REF",
-        "LEVEL_WIPER",
+        "J5_VBUS",
         "PCIE_RX_N",
         "PCIE_RX_P",
-        "ROUTER_TX_N",
-        "ROUTER_TX_P",
+        "PDX_TX_N",
+        "PDX_TX_P",
         "USB_DM",
         "USB_DP",
         "VBUS"
       ],
-      "labelSizePt": 5.82,
+      "labelSizePt": 5.16,
       "continuedWires": 0,
       "coverage": "limited",
       "warnings": [
-        "No sufficiently enlarged full symbol for C1, C2, J1, J2, J3, J4, R1, U1"
+        "No sufficiently enlarged full symbol for C1, C2, J1, J2, J4, U1"
       ],
       "limitedReferences": [
         "C1",
         "C2",
         "J1",
         "J2",
-        "J3",
         "J4",
-        "R1",
         "U1"
       ],
       "page": 2,
@@ -1160,22 +986,22 @@
         3
       ],
       "sourceRectPt": [
-        95.13141,
-        84.3336,
-        743.6748,
-        455.68493
+        51.93109,
+        55.53261,
+        783.27509,
+        444.88456
       ],
       "drawingRectPt": [
         36.0,
-        104.96133,
+        126.03358,
         1084.0,
-        705.03867
+        683.96642
       ],
       "sourceRect": {
-        "x": 33.56,
-        "y": 29.75,
-        "width": 228.79,
-        "height": 131.0,
+        "x": 18.32,
+        "y": 19.59,
+        "width": 258.0,
+        "height": 137.35,
         "units": "mm"
       },
       "unverifiedFootprints": [
@@ -1183,10 +1009,8 @@
         "C2",
         "J1",
         "J2",
-        "J3",
         "J4",
-        "R1",
-        "RV1"
+        "J5"
       ],
       "unassignedFootprints": [],
       "findings": []
@@ -1196,106 +1020,87 @@
       "id": "frame-e531316f9a898b-detail-1",
       "parentId": "frame-e531316f9a898b",
       "kind": "subview",
-      "title": "Front host interface   /   signal study   /   RV1",
+      "title": "Left    /    native on AC only                       Right    /    USB audio, control and PD                         W08    /    MAIN   /   J5",
       "sourceSheet": "BETTY-USB",
       "sourcePage": 1,
       "geometryChecks": {
-        "protectedObjects": 17,
+        "protectedObjects": 84,
         "visibleSymbols": 1,
         "clippedObjects": 0,
         "sourceEdgeObjects": 0,
         "toleranceMm": 0.01
       },
       "references": [
-        "RV1"
+        "J5"
       ],
       "contextReferences": [],
       "units": [
         {
-          "reference": "RV1",
+          "reference": "J5",
           "unit": 1,
           "pads": [
-            "1",
-            "2",
-            "3",
-            "MP"
+            "A1",
+            "A2",
+            "A3",
+            "A4",
+            "A5",
+            "A6",
+            "A7",
+            "A8",
+            "A9",
+            "A10",
+            "A11",
+            "A12",
+            "B1",
+            "B2",
+            "B3",
+            "B4",
+            "B5",
+            "B6",
+            "B7",
+            "B8",
+            "B9",
+            "B10",
+            "B11",
+            "B12",
+            "SH"
           ]
         }
       ],
       "nets": [
-        "/LEVEL_LOW",
-        "/LEVEL_REF",
-        "/LEVEL_WIPER"
+        "/J5_VBUS",
+        "CHASSIS",
+        "GND"
       ],
-      "labelSizePt": 28.52,
-      "continuedWires": 4,
+      "labelSizePt": 8.29,
+      "continuedWires": 0,
       "coverage": "complete",
       "warnings": [],
       "page": 3,
       "number": 2,
       "assemblyNotes": [],
       "overviewPage": 2,
-      "pinMap": [
-        {
-          "terminal": "RV1.1",
-          "net": "/LEVEL_LOW",
-          "display": "LEVEL_LOW",
-          "peers": [
-            "J3.1"
-          ],
-          "peerPage": 2,
-          "peerTerminal": "J3.1"
-        },
-        {
-          "terminal": "RV1.2",
-          "net": "/LEVEL_WIPER",
-          "display": "LEVEL_WIPER",
-          "peers": [
-            "J3.2"
-          ],
-          "peerPage": 2,
-          "peerTerminal": "J3.2"
-        },
-        {
-          "terminal": "RV1.3",
-          "net": "/LEVEL_REF",
-          "display": "LEVEL_REF",
-          "peers": [
-            "J3.3"
-          ],
-          "peerPage": 2,
-          "peerTerminal": "J3.3"
-        },
-        {
-          "terminal": "RV1.MP",
-          "net": "unconnected-(RV1-Mount-PadMP)",
-          "display": "NC",
-          "peers": [],
-          "peerPage": null,
-          "peerTerminal": null
-        }
-      ],
       "sourceRectPt": [
-        136.80101,
-        369.05519,
-        232.1592,
-        447.83269
+        63.39006,
+        94.89285,
+        215.612,
+        365.92296
       ],
       "drawingRectPt": [
-        182.33186,
+        384.76765,
         93.0,
-        937.66814,
+        735.23235,
         717.0
       ],
       "sourceRect": {
-        "x": 48.26,
-        "y": 130.19,
-        "width": 33.64,
-        "height": 27.79,
+        "x": 22.36244,
+        "y": 33.47494,
+        "width": 53.70012,
+        "height": 95.61012,
         "units": "mm"
       },
       "unverifiedFootprints": [
-        "RV1"
+        "J5"
       ],
       "unassignedFootprints": [],
       "findings": []

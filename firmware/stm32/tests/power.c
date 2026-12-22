@@ -52,6 +52,33 @@ int main(void) {
     assert(!betty_fixed_contract(pd20|0xc0000000u,req,3,20000));
     assert(!betty_fixed_contract(pd15-1,req,3,15000));
     assert(!betty_fixed_contract(pd20,req-75,3,20000));
+    // TI SLVUCR8B table 5-4. Two fixed 45 W offers can both have a clear
+    // mismatch flag. Only position 3 in this particular offer is eligible.
+    const uint32_t offer45[] = {100u<<10|300u, 180u<<10|300u,
+                                300u<<10|300u, 400u<<10|225u};
+    const uint32_t rdo45[] = {3u<<28|300u<<10|300u, 4u<<28|225u<<10|225u};
+    for (unsigned i=0; i<2; ++i) {
+        const unsigned pos=rdo45[i]>>28;
+        const uint32_t pdo=offer45[pos-1];
+        const unsigned mv=((pdo>>10)&1023u)*50u;
+        const unsigned ma=((rdo45[i]>>10)&1023u)*10u;
+        assert(mv*ma==45000000u && !(rdo45[i]&(1u<<26)));
+        struct snapshot input=inputs(CHARGER,false);
+        struct supervisor fresh={0};
+        input.mv=mv;
+        input.ma=ma;
+        input.fixed_verified=betty_fixed_contract(pdo,rdo45[i],pos,mv);
+        assert(input.fixed_verified==(pos==3));
+        struct plan pending=betty_step(&fresh,&demo,&input);
+        assert(!pending.permit_in && !pending.fpga);
+        input.confirm_limited=true;
+        struct plan confirmed=betty_step(&fresh,&demo,&input);
+        assert(confirmed.permit_in==(pos==3) && confirmed.limited==(pos==3));
+        assert(!confirmed.permit_out && confirmed.want_data==NO_DATA);
+        assert(confirmed.fpga==(pos==3 ? BETTY_LIMITED_KEY : 0u));
+    }
+    // Standard output is the word stream consumed by the Verilog test.
+    fputs("PASS 45 W fixed contracts: 15 V 3 A confirmation, 20 V 2.25 A denied\n", stderr);
     struct snapshot low=inputs(COMPUTER,false);
     struct supervisor gate={0};
     low.mv=15000; low.p48=5; low.aux=10;

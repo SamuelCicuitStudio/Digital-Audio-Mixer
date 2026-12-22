@@ -12,23 +12,23 @@
     <div><strong>[[Bande-son du PC|Computer backing track]]</strong><b>→ &nbsp; USB 03 &nbsp; →</b>[[Retour sur FLEX 09|Monitor on FLEX 09]]</div></div>
   </div>
   <div class="three mixerkey">
-    <div class="note"><b>1</b><div><h3>[[Brancher|Connect]]</h3><p>[[Un câble USB-C de données relierait la console et l’audio du PC. La gestion filaire permettrait aussi de couper le Wi-Fi.|One USB-C data cable would carry computer audio and browser control. A wired admin could turn Wi-Fi off.]]</p></div></div>
+    <div class="note"><b>1</b><div><h3>[[Brancher|Connect]]</h3><p>[[Le PC utiliserait la prise USB / PD de droite pour l’audio et le pilotage. Le même câble pourrait alimenter BETTY si le PC le permet.|Use the right USB / PD port for computer audio and control. A compatible computer could also power BETTY through that cable.]]</p></div></div>
     <div class="note"><b>2</b><div><h3>[[Enregistrer|Record]]</h3><p>[[Dans le logiciel audio, sélectionnez BETTY puis affectez l’entrée USB 01 à la piste de chant.|In the recording app, select BETTY as the audio device and arm the vocal track from USB 01.]]</p></div></div>
     <div class="note"><b>3</b><div><h3>[[Écouter|Listen]]</h3><p>[[Affectez le retour USB 03 à l’AUX du chant. Ajoutez-le aussi à Main pour l’entendre au casque.|Send USB 03 to the singer’s AUX. Add it to Main if you also want to hear it in the headphones.]]</p></div></div>
   </div>
   <div class="prompt">@panel<p><strong>[[Aujourd’hui|Today]]</strong> &nbsp; [[La démo permet de préparer les routages. Le PC ne peut pas encore enregistrer le son de BETTY par USB.|You can rehearse the routing in the browser demo. Recording and playback over BETTY’s USB port are still in development.]]</p></div>
 </section>
 
-<section data-nav="[[USB et recharge|USB & charging]]" data-icon="tools" data-title="[[Que permet le port USB-C ?|What can the USB-C port do?]]">
-  <div class="title"><div class="eyebrow">[[ALIMENTATION  /  OPTIONS À VALIDER|POWER  /  PLANNED OPTIONS]]</div><h1>[[Que permet le port USB-C ?|What can the USB-C port do?]]</h1>
-  <p>[[Une seule prise, un seul appareil connecté. Ces trois usages restent à valider sur le matériel.|One socket takes one connected device. These three uses still need hardware testing.]]</p></div>
+<section data-nav="[[USB et recharge|USB & charging]]" data-icon="tools" data-title="[[Quelle prise USB-C choisir ?|Which USB-C port should I use?]]">
+  <div class="title"><div class="eyebrow">[[ALIMENTATION  /  OPTIONS À VALIDER|POWER  /  PLANNED OPTIONS]]</div><h1>[[Quelle prise USB-C choisir ?|Which USB-C port should I use?]]</h1>
+  <p>[[À droite, USB / PD pour les trois usages ci-dessous. À gauche, PCIe / AC pour le futur audio Thunderbolt sur secteur. Une seule liaison audio locale à la fois.|Use the right USB / PD port for these three setups. The left PCIe / AC port is reserved for Thunderbolt audio on AC. Choose one local audio link at a time.]]</p></div>
   <div class="modes">
     <div><figure><div class="miniPC"><img src="@ui/daw-returns.png" alt="DAW"></div><span>USB-C<br>→</span><img src="stage.png" alt="BETTY"></figure>
     <div><h2>[[Le PC fournit le son et le courant|PC supplies audio and power]]</h2><p>[[20 V / 3 A pour toutes les fonctions locales. À 15 V / 3 A, confirmez le mode limité. Quatre prises FLEX au total pour le 48 V et les retours casque.|20 V / 3 A for full local audio. At 15 V / 3 A, confirm limited mode. Share four FLEX sockets between phantom and headphone mixes.]]</p></div></div>
     <div><figure><div class="miniPC"><img src="@ui/phone-eq.png" alt="EQ"></div><span>USB-C<br>↔</span><img src="stage.png" alt="BETTY"><em>+ AC</em></figure>
-    <div><h2>[[Sur secteur, le PC gère l’audio|AC powers BETTY, USB carries audio]]</h2><p>[[Un cordon secteur de PC (C13) se branche à côté de l’interrupteur. Le port USB-C reste disponible pour la lecture et l’enregistrement.|A standard PC power cord (C13) fits beside the rocker. USB-C remains available for playback and recording.]]</p></div></div>
+    <div><h2>[[Sur secteur, le PC gère l’audio|AC powers BETTY, USB carries audio]]</h2><p>[[Le secteur alimente BETTY. La prise USB / PD reste disponible pour la lecture, l’enregistrement et le pilotage depuis le PC.|With BETTY on AC, USB / PD stays available for playback, recording and control from the computer.]]</p></div></div>
     <div><figure><div class="phone"><div>87%</div></div><span>USB-C<br>←</span><img src="stage.png" alt="BETTY"><em>+ AC</em></figure>
-    <div><h2>[[Recharger un téléphone sans PC|Charge a phone without a computer]]</h2><p>[[Sur secteur, le mode recharge seule viserait 5 V et jusqu’à 3 A. Pas de session audio ni de recharge rapide garantie. Il faudrait débrancher le PC pour utiliser cette prise.|On AC, charge-only mode would aim for 5 V at up to 3 A. No audio session or guaranteed fast charging. The phone would take the same socket as the computer.]]</p></div></div>
+    <div><h2>[[Recharger un téléphone sans PC|Charge a phone without a computer]]</h2><p>[[Sur secteur, la prise de droite viserait 5 V et jusqu’à 3 A. Le mode recharge seule coupe les données USB. La recharge pendant une session Thunderbolt reste désactivée.|On AC, the right port targets up to 5 V at 3 A. Charge-only mode turns off USB data. Charging during a Thunderbolt session remains disabled.]]</p></div></div>
   </div>
   <div class="prompt">@plug<p><strong>[[Limite actuelle|Current limit]]</strong> &nbsp; [[Le prototype ne peut ni démarrer sur USB ni recharger un téléphone. En groupe, chaque appareil doit recevoir le secteur.|The current hardware cannot start on USB power or charge a phone. Every mixer in a linked rack needs AC.]]</p></div>
 </section>
@@ -48,7 +48,7 @@
     <div class="racksteps">
      <div class="note"><b>1</b><div><h3>[[Alimentation individuelle|Individual AC power]]</h3><p>[[Chaque BETTY utilise son propre cordon secteur et son interrupteur arrière. Prévoir une prise par console sur le bandeau du rack.|Each BETTY uses its own power cord and rear rocker. Allow one outlet per mixer on the rack power strip.]]</p></div></div>
      <div class="note"><b>2</b><div><h3>[[Audio entre boîtiers  /  LINK|Audio between units  /  LINK]]</h3><p>[[Les prises LINK arrière transporteraient le son et la synchronisation. Aucun boîtier ne peut être alimenté par le câble LINK.|The rear LINK ports would carry audio and timing. LINK cables cannot power the next unit.]]</p></div></div>
-     <div class="note"><b>3</b><div><h3>[[Enregistrement  /  NETWORK|Recording  /  NETWORK]]</h3><p>[[Un seul port NETWORK en façade relierait le groupe au PC. Le port USB-C de cette unité resterait limité à son audio local.|One front NETWORK connection would give the PC access to the whole group. USB-C on that unit would still cover local channels only.]]</p></div></div>
+     <div class="note"><b>3</b><div><h3>[[Enregistrement  /  NETWORK|Recording  /  NETWORK]]</h3><p>[[Un seul port NETWORK en façade relierait le groupe au PC. Les deux prises USB-C ne donneraient accès qu’aux voies locales.|One front NETWORK connection would give the PC access to the whole group. Either USB-C port would cover local channels only.]]</p></div></div>
     </div>
   </div>
   <div class="signal rackresult"><span>[[Patch de départ|Default patch]]</span>@arrow<span><b>24</b> [[entrées|inputs]]</span><span><b>12</b> [[départs|sends]]</span><span>[[Façade|PA]] <b>1 × L/R</b></span></div>

@@ -15,7 +15,7 @@
 Choose one local serial or an ordered NETWORK group, patch revision, profile, rate and block size. The [stream tests](tests/test_stream.cpp) exercise the selection across 48 and 96 kHz with 32, 64, 128 and 256 frames. These are test cases. Publish only measured buffer sizes.
 
 1. **Stopped**. The operator explicitly starts a new attempt. Reject duplicate IDs, local aggregation, missing revisions or invalid channel counts.
-2. **Preparing**. Require matching, unexpired observations from the selected backend. USB requires the device role. NETWORK requires a wired service and, for a rack, AC on every unit and group sync. PCIe requires a verified native power budget, authorized tunnel, SAI stopped, a fresh FPGA offer and both queues posted. A heartbeat can prepare the stream. Wait for the active acknowledgement before delivering audio.
+2. **Preparing**. Require matching, unexpired observations from the selected backend. USB requires the device role. NETWORK requires a wired service and, for a rack, AC on every unit and group sync. PCIe requires local AC, a verified native power budget, authorized tunnel, SAI stopped, a fresh FPGA offer and both queues posted. A heartbeat can prepare the stream. Wait for the active acknowledgement before delivering audio.
 3. **Running**. Keep the rate, serials, FLEX masks, map revision and backend fixed. Ignore stale replies. Check the deadline using a monotonic clock even when reports stop. The app can close without changing the selection.
 4. **Draining**. On stop, loss or configuration change, silence affected returns, stop submissions, quiesce the device and discard queued periods. Accept completion only for the same attempt with empty queues. Restart from an explicit choice.
 
@@ -44,7 +44,7 @@ Only `ready` authorizes delivery. On `more` wait for the remaining packets. A da
 
 The [PCIe test](tests/test_periods.cpp) reads [512 captured AXI beats](tests/pcie-v1.txt) from the [RTL bench](../../fpga/simulation/live/tb_pcie.v). Regenerate with `bash fpga/scripts/pcie.sh` from the repository root after building the endpoint IP and test vectors. Compare `fpga/build/native/pcie-v1.txt` to the checked-in fixture. Investigate any change before accepting it. The 96 kHz trace has 2,048 bytes per direction. Separate synthetic tests cover both rates.
 
-The [supervisor test](tests/test_supervisor.cpp) replays [five SPI, token and BAR observations](tests/pcie-grants.txt) through the STM32 policy and Windows audio code together. The host requires a matching supervisor session. The last observation contains an underrun while the endpoint still reports active. The driver must withhold its heartbeat and stop delivery immediately. Compare both trace files after rerunning the bench. The power inputs are simulated.
+The [supervisor test](tests/test_supervisor.cpp) replays [five SPI, token and BAR observations](tests/pcie-grants.txt) through the STM32 policy and Windows audio code together. The host requires a matching supervisor session. The last observation contains an underrun while the endpoint still reports active. The driver must withhold its heartbeat and stop delivery immediately. Compare both trace files after rerunning the bench. A separate run drops local AC while the simulated mixer still reports adequate power and an active endpoint. The supervisor withdraws PCIe and the host drains its queues. USB-only operation cannot start native audio. These inputs are simulated.
 
 ## Native transfer lifetime
 

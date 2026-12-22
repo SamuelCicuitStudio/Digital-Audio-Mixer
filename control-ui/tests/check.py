@@ -254,12 +254,17 @@ def test_console(browser, preview=False):
     assert page.locator('#power-preview [data-power-mode="single"]').count() == 1
     native = page.inner_text("#native-preview")
     for requirement in ("Native audio unavailable", "Qualified power", "Authorised tunnel",
-                        "PCIe link", "Driver ready", "Operator approval", "USB 2.0 management"):
+                        "PCIe link", "Driver ready", "Operator approval", "USB 2.0 management",
+                        "Left · PCIe / AC", "Right · USB / PD", "Native audio requires local AC"):
         assert requirement in native
     assert page.locator("#native-preview button").count() == 0
     assert "20 V / 3 A" in page.text_content("#power-preview")
     assert "no telemetry" in page.text_content("#power-preview")
     assert "15 V / 3 A" in page.text_content("#power-preview")
+    op("powerTier", "full")
+    accept()
+    check("pdPreview==='full'")
+    assert "Full USB power runs the local mixer only" in page.inner_text("#native-preview")
     op("powerTier", "limited")
     accept()
     check("pdPreview==='limited' && state.mute")

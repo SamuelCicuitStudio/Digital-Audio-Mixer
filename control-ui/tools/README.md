@@ -33,7 +33,7 @@ The optional group names the settings master and an ordered list of one to six d
 
 ## Phone and tablet bridge
 
-The Android tablet and phone, iPad, iPhone, Windows and macOS clients bundle the interface, fonts, artwork and protocol adapter. They open without a browser or asset server. The [planned Flutter shell](../../docs/architecture/BETTY-CONTROL.md) can inject `window.BettyApp` into the trusted local console before loading [index.html](../index.html). The UI opens Boards and requests discovery at startup. The app owns local network permission, device discovery, controller selection, authentication and connection loss. The shell implements `request(method, body)`, returning a promise for the same decoded JSON as the gateway. The UI waits up to five seconds per request.
+The Android tablet and phone, iPad, iPhone, Windows and macOS clients bundle the interface, fonts, artwork and protocol adapter. They open without a browser or asset server. The [Flutter shell design](../../docs/architecture/BETTY-CONTROL.md) can inject `window.BettyApp` into the trusted local console before loading [index.html](../index.html). The UI opens Boards and requests discovery at startup. The app owns local network permission, device discovery, controller selection, authentication and connection loss. The planned device bridge implements `request(method, body)` and returns a promise. Save accepts and load returns a Uint8Array containing a [v1 session record](../../protocol/README.md#binary-session-record). Other methods return decoded metadata. The UI waits up to five seconds per request.
 
 | Method | Body | Equivalent gateway request |
 | --- | --- | --- |
@@ -41,16 +41,18 @@ The Android tablet and phone, iPad, iPhone, Windows and macOS clients bundle the
 | `connect` | `{id}` | App verifies the selected identity and opens an authorized session. Return a version 1 roster containing that ID. |
 | `discover` | None | `GET /api/betty/boards` |
 | `list` | `{group}` | `GET /api/betty/scenes` |
-| `save` | `{version: 1, group, scene}` | `POST /api/betty/scenes` |
+| `save` | Binary v1 record | `POST /api/betty/scenes` |
 | `load` | `{group, id}` | `GET /api/betty/scenes/{id}` |
 
 Optional `openStream(boardId, outputId)` returns a WebSocket-compatible object with `send`, `close`, `readyState`, `bufferedAmount` and message, error and close event handlers. It must deliver the handshake asynchronously and accept the binary blocks described below. Streaming still requires an AudioWorklet-capable WebView. A discovery-only shell can omit this method. The tests inject an app provider in Chromium. No native application or device discovery daemon ships with this trial.
 
 ## Master scenes
 
+Use `application/vnd.betty.scene.v1` for POST Content-Type and GET Accept. The simulator validates the record and stores the accepted bytes unchanged in SQLite. Metadata replies use `application/vnd.betty.metadata.v1` with a version byte and compressed fields. There is no text fallback. [The size checks](controller_budget.py) require agreement between separate JavaScript and Python decoders.
+
 Only a group advertising `scenes: true` can store scenes. Each explicit save creates a new ID. List returns `{group, scenes}`, newest first, with `id`, `scene` (name), `notes`, `count` (units), `inputs`, `rate` (kHz) and `savedAt` (Unix milliseconds) per row. Save returns the new row. Load returns the stored version, group and complete [scene](../js/scenes.js). Require the same master and ordered member IDs. Recheck the current capabilities before accepting a recall. Solos and phantom are cleared. Playback is independent and must stop. Recall always starts muted.
 
-The simulator binds to loopback only. It uses SQLite at `~/.betty-simulator.sqlite3` by default. Select a test file with `--storage PATH`. [Playback tests](../tests/playback.py) use a temporary database, an independent client and a restarted server. The simulator only exercises the controller interface. Firmware needs durable writes, limits, ownership, failover behavior and a synchronized, verified activation protocol before recalling scenes on real hardware.
+The simulator binds to loopback only. It uses SQLite at `~~/.betty-v1.sqlite3` by default. Select a test file with `--storage PATH`. [Playback tests](../tests/playback.py) use a temporary database, an independent client and a restarted server. The simulator only exercises the controller interface. Firmware needs durable writes, limits, ownership, failover behavior and a synchronized, verified activation protocol before recalling scenes on real hardware.
 
 ## Stream
 

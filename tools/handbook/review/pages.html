@@ -25,14 +25,14 @@
 
 <section data-nav="Front panel" data-icon="cube" data-title="What plugs in where?">
   <div class="title"><div class="eyebrow">THE BOX &nbsp; / &nbsp; FRONT VIEW</div><h1>What plugs in where?</h1>
-    <p>Patch audio at the front. Power and the links between mixers are on the <a data-to="8">rear panel @right</a></p></div>
+    <p>Audio and USB are at the front. AC power and mixer links are on the <a data-to="8">rear panel @right</a></p></div>
   <div class="plate" id="front">
     <img src="front.png" alt="Front of the proposed BETTY enclosure with two rows of six combo sockets">
     <svg class="pointer" viewBox="0 0 930 380">
-      <path d="M160 57V46H597V57 M378 46V31 M685 70V32H651 M773 108V32H796 M759 294V348H733"/>
-      <circle cx="685" cy="70" r="5"/><circle cx="773" cy="108" r="5"/><circle cx="759" cy="294" r="5"/>
+      <path d="M@flex_left 57V46H@flex_right V57 M378 46V31 M@main_x @main_y V32H651 M@radio_x @radio_y V32H796 M@phones_x @phones_y V333"/>
+      <circle cx="@main_x" cy="@main_y" r="5"/><circle cx="@radio_x" cy="@radio_y" r="5"/><circle cx="@phones_x" cy="@phones_y" r="5"/>
       <g text-anchor="middle"><text x="378" y="25">01   /   FLEX 01–12</text><text x="646" y="25">02   /   MAIN</text>
-      <text x="816" y="25">03   /   CONTROL</text><text x="663" y="354">04   /   PHONES</text></g>
+      <text x="816" y="25">03   /   CONTROL</text><text x="@phones_x" y="354">04   /   PHONES</text></g>
     </svg>
     <div class="measure">278 × 83 × 177 mm with handles and feet &nbsp;·&nbsp; Allow room for plugs and antenna.</div>
   </div>
@@ -153,18 +153,18 @@
   <div class="title"><div class="eyebrow">COMPUTER AUDIO &nbsp; / &nbsp; PROPOSED WORKFLOW</div><h1>Record one box or the whole stage</h1>
     <p>Choose the connection by the sources you need to record. Here’s what the computer would see.</p></div>
   <div class="compare">
-    <div><div class="eyebrow">USB-C &nbsp; / &nbsp; LOCAL</div><h2>One mixer</h2>
+    <div><div class="eyebrow">USB / PD &nbsp; / &nbsp; LOCAL</div><h2>One mixer</h2>
       <div class="devices"><img src="hero.png" alt="One BETTY"></div>
       <div class="flow">@cube <span>USB-C</span> @arrow <b>Computer</b></div>
       <p>With the default patch, you could record <strong>8 separate tracks</strong> and play back <strong>4 returns</strong> from the computer.</p>
-      <p>USB 2.0 serves one box. Native Thunderbolt audio is under study.</p></div>
+      <p>Right USB / PD for USB audio. Left PCIe / AC for planned Thunderbolt audio on AC only.</p></div>
     <div><div class="eyebrow">NETWORK &nbsp; / &nbsp; LINKED</div><h2>Two mixers</h2>
       <div class="devices twin"><img src="stage.png" alt="Stage left BETTY"><img src="desk.png" alt="Stage right BETTY"></div>
       <div class="flow">@link <span>NETWORK</span> @arrow <b>Computer</b></div>
       <p>Two default patches would appear as <strong>16 tracks in and 8 returns</strong> on one proposed network audio device.</p>
       <p>Use NETWORK on either box. Check updates online or load a file via local Wi-Fi or a USB drive.</p></div>
   </div>
-  <div class="intro power">@plug<div><strong>Power at a gig</strong><p>Planned modes. Use AC on every linked unit. One mixer can use a suitable USB-C PD charger or PC. On AC, use the port to charge a phone or record stereo to a USB drive.</p></div></div>
+  <div class="intro power">@plug<div><strong>Power at a gig</strong><p>Power each linked unit from AC. A compatible PC or charger could run one mixer via USB / PD. On AC, that port could charge a phone or record to a USB drive.</p></div></div>
   <div class="reviewline">Would you usually record the stereo mix, isolated tracks, or both?</div>
 </section>
 

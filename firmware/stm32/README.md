@@ -2,7 +2,7 @@
 
 **Planned session library.** U2 validates the active user, mixer IDs, patch, power exclusions and expected revision. Use [U88 user storage](../../docs/architecture/SESSIONS.md#proposed-storage-on-main) independently of firmware A/B and boot metadata. Confirm a save only after verification and maintain a recoverable previous generation. Enforce the same permissions for the browser and installed app. Flash persistence, import validation, export and muted live recall are open.
 
-**Firmware 1 of 2** · MAIN U2, STM32H7S3L8H6. Open [BETTY.ioc](BETTY/BETTY.ioc) in STM32CubeMX. Keep the generated CMake project in `firmware/stm32/BETTY`. This folder owns the mixer’s decisions about power, control and USB.
+**Firmware 1 of 2** · U2 on CORE in the redesign, MAIN U2 in C1, STM32H7S3L8H6. Open [BETTY.ioc](BETTY/BETTY.ioc) in STM32CubeMX. Keep the generated CMake project in `firmware/stm32/BETTY`. This folder owns the mixer’s decisions about power, control and USB.
 
 | Start here | Responsibility |
 | --- | --- |
@@ -12,6 +12,8 @@
 | [USB profiles](Policy/usb_audio.c) | Capture and playback maps, disabled slots, 24-bit packet budgets and explicit feedback requirements. Run the [Windows comparison](../../software/BETTY-Audio/README.md) after a change. |
 | [Tests](tests) | Offline C tests of the policies. They run on a development computer. |
 | [Pin review](pins/pin-evidence.csv) | Compare U2 and radio U3 with the IOC, board and source using [check_pins.py](pins/check_pins.py). |
+
+**Supply configuration** · [MAIN sheet 35](../../hardware/studio/MAIN/handoff/BETTY-MAIN.pdf#page=35) uses U2’s internal LDO. Keep `RCC.SupplySource=PWR_LDO_SUPPLY` in the IOC and verify the [generated Boot initialization](BETTY/Boot/Src/stm32h7rsxx_hal_msp.c) after every CubeMX export. [Check the supply connections](../../hardware/MAIN-POWER-REVIEW.md#stm32-supervisor-supply) alongside the pin list. The external SMPS inductor is absent.
 
 ## Verify from the repository root
 

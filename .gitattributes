@@ -3,3 +3,7 @@
 
 # Some PDF generators write long ASCII headers before the first binary stream.
 *.pdf binary
+
+# Keep upstream runtime byte-for-byte intact.
+/third_party/nanopb/* -text
+/protocol/generated/* text eol=lf linguist-generated=true whitespace=-blank-at-eof

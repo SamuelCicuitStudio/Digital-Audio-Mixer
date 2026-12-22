@@ -1,0 +1,19 @@
+Subject: ASM2464PDX self-powered PCIe audio peripheral
+
+Hello ASMedia team,
+
+Could you connect us with an applications engineer or an authorized distributor for the ASM2464PDX? BETTY is a digital mixer with an Artix-7 FPGA acting as a general-purpose PCIe Gen 2 x1 audio endpoint.
+
+The dedicated USB-C port for the bridge will operate only with the mixer’s local AC supply. It will connect to a computer as a peripheral. A separate USB-C port handles conventional USB audio, USB power and accessories through its own controller.
+
+Could you confirm the following points before we finalize our schematic?
+
+1. Does the integrated CC interface support USB4 and Thunderbolt 3 discovery and entry on a self-powered peripheral? If it needs another controller, which part and firmware should we use?
+2. What connections are required for D+/D-, SBU and VBUS sensing? How should the port behave when local AC disappears with the cable still attached?
+3. Does the factory configuration support a single non-storage Gen 2 x1 endpoint in this self-powered topology? Which straps are required? If external SPI memory is needed, please specify the part, firmware image and programming procedure.
+4. How can the STM32 detect when the host authorizes, establishes and tears down a PCIe tunnel to this device, independently of USB4 mode entry and local PCIe link status? Is there a status output or event on either controller? Please specify its timing, voltage and reset state.
+5. Is a direct MCU management interface supported, or is the I2C link dedicated to the PD controller? If supported, please provide the integration guide with bus ownership, addresses, electrical levels, command and status registers, interrupts and an example startup sequence for the matching firmware.
+
+We found catalog entries for ASM2464PDX_TI_R03.pdf and ASM2464PDX_DataSheet_R0_3.pdf. Could you provide the current approved versions or their replacements, including the package and layout data, power sequencing, REFCLK and PERST# specifications, and firmware access procedure? If access requires an NDA, please tell us how to start that process and which orderable part revision to request.
+
+Thank you.

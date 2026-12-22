@@ -3,88 +3,40 @@
   "bypassReview": [],
   "groups": [
     {
-      "id": "493d650d8d15",
-      "name": "PHONES / stereo TRS",
+      "id": "3b920b67ceca",
+      "name": "PHONES and LEVEL   /   two independent cables to MAIN",
       "blocks": [
-        "J1"
+        "RV1"
       ],
       "anchors": [
-        "J1"
+        "RV1",
+        "J1",
+        "J2",
+        "J3"
       ],
       "references": [
-        "J1"
+        "J1",
+        "J2",
+        "J3",
+        "RV1"
       ],
       "circuitSheets": [
         "BETTY-HP"
       ],
-      "interfaces": {
-        "HP_L": [
-          "J2"
-        ],
-        "HP_R": [
-          "J2"
-        ],
-        "HP_RETURN": [
-          "J2"
-        ]
-      },
+      "interfaces": {},
       "pcbNotes": [],
-      "pinNetworks": [],
-      "source": "schematic"
-    },
-    {
-      "id": "454763061e4b",
-      "name": "W03 / MAIN J103",
-      "blocks": [
-        "J2"
-      ],
-      "anchors": [
-        "J2"
-      ],
-      "references": [
-        "J2"
-      ],
-      "circuitSheets": [
-        "BETTY-HP"
-      ],
-      "interfaces": {
-        "HP_L": [
-          "J1"
-        ],
-        "HP_R": [
-          "J1"
-        ],
-        "HP_RETURN": [
-          "J1"
-        ]
-      },
-      "pcbNotes": [
-        {
-          "kind": "pcb",
-          "text": "J2  /  Mate before fitting nut.",
-          "references": [
-            "J2"
-          ],
-          "evidence": {
-            "ref": "J2",
-            "kind": "pcb",
-            "text": "Mate before fitting nut.",
-            "missing": [],
-            "status": "specified"
-          },
-          "printed": true
-        }
-      ],
       "pinNetworks": [],
       "source": "schematic"
     }
   ],
   "referenceGroup": {
-    "J1": "493d650d8d15",
-    "J2": "454763061e4b"
+    "J1": "3b920b67ceca",
+    "J2": "3b920b67ceca",
+    "J3": "3b920b67ceca",
+    "RV1": "3b920b67ceca"
   },
   "moduleUnits": [],
   "parallelInterfaces": [],
   "matchingInventories": [],
-  "pageDecision": "One A4 sheet holds 2 parts. With an A4 limit, a 1.27 mm label is about 6.53 px at the smallest whole-page view on a 1920 x 1080 display. The selected drawing has 0 label fallbacks, 0 print conflicts and 2 wire crossings."
+  "pageDecision": "One A4 sheet holds 4 parts. With an A4 limit, a 1.27 mm label is about 6.53 px at the smallest whole-page view on a 1920 x 1080 display. The compact drawing passed layout and connectivity checks, so the search stopped early. The selected drawing has 0 label fallbacks, 0 print conflicts and 0 wire crossings."
 }

@@ -31,16 +31,16 @@ VENT_Y = (35, 45, 50, 55, 60, 65, 70)
 # Service windows in carrier blanks avoid showing solid FR4 through the pins.
 # The front audio and rear data connectors need real footprints in ECAD.
 RELIEFS = {
-    "Audio": [(21.2 + 28 * i - 9, 21.2 + 28 * i + 9, 9.9, 29.25) for i in range(6)]
-    + [(183, 195, 7.3, 24.25)],
+    "Audio": [(20.5 + 26.5 * i - 9, 20.5 + 26.5 * i + 9, 9.9, 29.25) for i in range(6)]
+    + [(173.3, 185.3, 7.3, 24.25)],
     "LINK": [(x - 12, x + 0.1, 112, 114.5) for x in (100, 132)]
     + [(x - 6.3, x - 3.8, 119.5, 123.8) for x in (100, 132)]
     + [(x + 3.8, x + 6.3, 128.8, 132.2) for x in (100, 132)]
     + [(x - 13, x - 6, 126.4, 132.2) for x in (100, 132)],
     "NETWORK": [
-        (217.4, 229.5, 25.5, 28),
-        (211.2, 213.7, 6, 10.3),
-        (221.3, 223.8, 16.2, 20.5),
+        (207.15, 219.25, 25.5, 28),
+        (200.95, 203.45, 6, 10.3),
+        (211.05, 213.55, 16.2, 20.5),
     ],
 }
 
@@ -101,6 +101,7 @@ def apertures(data):
             "WI-FI": (6.7, 0, 0),
             "STATUS": (5.2, 0, 0),
             "USB-C": (10.2, 4.7, 1.4),
+            "THUNDERBOLT": (10.2, 4.7, 1.4),
             "NETWORK": (22.2, 0, 0),
             "WIFI SETUP": (3, 0, 0),
             "LINK A": (24, 0, 0),
@@ -326,17 +327,17 @@ def network(control, vendor):
 
 
 def headphones(vendor):
-    # 1/4-inch stereo TRS. Rotate the terminals toward the right side wall.
+    # 1/4-inch stereo TRS in its pin-down orientation on HP.
     if vendor:
-        yield "NRJ6HF", rz(read_step(VENDOR / "NRJ6HF.stp"), 90), BLACK
+        yield "NRJ6HF", read_step(VENDOR / "NRJ6HF.stp"), BLACK
     else:
         housing = block(12.7, 15.75, 21.36, 0.15, 1.445, -21.36, 0.7)
         barrel = post(10.95, -24.3, 8.9).fuse(housing).cut(post(6.35, -23, 10))
-        yield "NRJ6HF", barrel, BLACK
+        yield "NRJ6HF", rz(barrel, -90), BLACK
         for row, y in enumerate((-4.2, 7.23)):
             for i, d in enumerate((4.25, 10.65, 16.95)):
                 pin = block(3.25, 0.46, 1.35, 8.125, y, -d - 0.675)
-                yield f"pin_{row}_{i}", pin, METAL
+                yield f"pin_{row}_{i}", rz(pin, -90), METAL
     # NRJ-NUT-MK outside the 1.5 mm panel. Threads omitted.
     import math
 

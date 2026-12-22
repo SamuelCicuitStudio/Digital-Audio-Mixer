@@ -8,7 +8,8 @@ plugins {
 android {
     namespace = "studio.samuelcircuit.betty_control"
     compileSdk = flutter.compileSdkVersion
-    ndkVersion = flutter.ndkVersion
+    // CI can select an installed side-by-side NDK without changing Flutter itself.
+    ndkVersion = providers.environmentVariable("BETTY_ANDROID_NDK").orElse(flutter.ndkVersion).get()
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

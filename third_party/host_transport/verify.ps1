@@ -15,5 +15,5 @@ foreach($entry in (Import-Csv -LiteralPath "$folder/inventory.csv")){
     }
     if($entry.path.StartsWith("local/")){$local++}else{$count++}
 }
-if($count -ne 294){throw "Check reference selection"}
+if($count -ne 471){throw "Check reference selection"}
 Write-Output "$count upstream files verified. $local local documents match this review."

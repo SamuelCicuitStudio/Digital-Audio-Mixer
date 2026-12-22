@@ -1,0 +1,165 @@
+{
+  "status": "review",
+  "drawing": "review",
+  "root": "BETTY-CORE.kicad_sch",
+  "project": "BETTY-CORE.kicad_pro",
+  "components": 161,
+  "terminals": 1898,
+  "sourcePinsChecked": 1898,
+  "pages": 12,
+  "organization": "declared",
+  "routeReview": {
+    "measuredLinks": 36,
+    "bypassChecked": 104,
+    "hiddenPairs": 0,
+    "bypassWithWire": 104,
+    "extraWireMm": 15.24,
+    "issues": 0,
+    "actions": []
+  },
+  "signalMap": {
+    "file": "interfaces.svg",
+    "maps": 1,
+    "membersChecked": 939
+  },
+  "structure": {
+    "status": "pass",
+    "overviews": 1,
+    "overview": {
+      "file": "BETTY-CORE.kicad_sch",
+      "depth": 0,
+      "pins": 939,
+      "visiblePins": 939,
+      "noConnects": 0,
+      "illustratedPins": 0,
+      "linkedCards": 11,
+      "children": 11,
+      "busSegments": 10,
+      "wireSegments": 581
+    },
+    "issues": {}
+  },
+  "pageDecision": "An overview and 11 circuit sheets hold 161 parts. With an A1 limit, a 1.27 mm label is about 2.31 px at the smallest whole-page view on a 1920 x 1080 display. About 2.6x zoom reaches the 6 px review target. The requested sheet structure takes priority. 465 signals cross sheet boundaries. The selected drawing has 7 label fallbacks, 0 print conflicts and 0 wire crossings.",
+  "visibility": {
+    "paper": [
+      "A2",
+      "A1",
+      "A2",
+      "A2",
+      "A2",
+      "A3",
+      "A3",
+      "A3",
+      "A4",
+      "A3",
+      "A4",
+      "A4"
+    ],
+    "sheetSignals": 465,
+    "labelFallbacks": 7,
+    "wireCrossings": 0,
+    "printedConflicts": 0,
+    "zoomForTarget": 2.6
+  },
+  "placement": "handoff/placement.json",
+  "publication": {
+    "status": "warning",
+    "engineeringStatus": "warning",
+    "structure": "pass",
+    "output": "review",
+    "pdf": "detail-views.pdf",
+    "manifest": "review-manifest.json",
+    "report": "publication-report.json",
+    "sourcePDF": "../handoff/BETTY-CORE.pdf",
+    "pages": 69,
+    "views": 61,
+    "components": 161,
+    "warnings": 23,
+    "links": 590,
+    "seconds": 28.7
+  },
+  "cache": {
+    "reused": 26,
+    "withinBuild": 27,
+    "stored": 1,
+    "invalid": 0
+  },
+  "exports": {
+    "drawing": {
+      "starts": 2,
+      "jobs": {
+        "netlist": 2,
+        "svg": 2
+      },
+      "seconds": 11.0166,
+      "fallbacks": []
+    },
+    "handoff": {
+      "starts": 1,
+      "jobs": {
+        "netlist": 1,
+        "pdf": 1,
+        "erc": 1
+      },
+      "seconds": 29.8362,
+      "fallbacks": []
+    }
+  },
+  "search": {
+    "proposed": 2,
+    "attempted": 2,
+    "pruned": 0,
+    "earlyStop": null,
+    "continuedGroups": []
+  },
+  "drawingWarnings": 9,
+  "bypassReview": [],
+  "reading": {
+    "frames": 27,
+    "wireSegments": 3486,
+    "wireCrossings": 0,
+    "busEntries": 223,
+    "maxJunctionDegree": 3,
+    "localNetworksChecked": 59,
+    "localNetworksDetached": 0,
+    "sharedFrames": 0,
+    "notes": {
+      "pcb": 15,
+      "design": 22
+    },
+    "directLinks": 363,
+    "labelLinks": 7,
+    "buses": 1,
+    "inkWarnings": 0
+  },
+  "annotationReview": [],
+  "testPoints": null,
+  "assemblyReview": [],
+  "erc": {
+    "errors": 0,
+    "warnings": 0,
+    "exclusions": 0,
+    "ignoredChecks": [
+      "single_global_label",
+      "four_way_junction",
+      "simulation_model_issue",
+      "footprint_filter"
+    ],
+    "report": "erc.json"
+  },
+  "errorNets": [],
+  "missingPartFacts": 0,
+  "review": "index.html",
+  "handoff": "handoff/review.json",
+  "sourceSHA256": "3bda50501762dcae37a9697c62f9fbe57a6091c69bdb664baccac00a407615d5",
+  "electricalSHA256": "be22e210e6b7d5d43af4c9777b1650ed9be8eb689c238f5599e7726ccfc97b9b",
+  "changes": [],
+  "seconds": {
+    "drawing": 74.56,
+    "package": 70.35
+  },
+  "pcbPreparation": {
+    "status": "review",
+    "next": "For PCB work use pcb-plan on this directory. Confirm process, stack, classes and groups before pcb-setup."
+  }
+}

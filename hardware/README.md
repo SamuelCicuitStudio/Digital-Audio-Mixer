@@ -1,4 +1,10 @@
-# BETTY C1 schematics and PCB placement
+# BETTY schematics and PCB placement
+
+**[Open CORE](studio/CORE/README.md)** · [KiCad project](studio/CORE/BETTY-CORE.kicad_pro) · [TraceForge drawing](studio/CORE/index.html) · [12-page PDF](studio/CORE/handoff/BETTY-CORE.pdf). The C2 controller contains 161 components and 1,898 terminals. The current MAIN still includes the controller parts, so do not combine the two BOMs.
+
+**Next design** · [CORE](controller/README.md) takes the FPGA, STM32, their memories and local support from MAIN. The new USB board has two adjacent front sockets. [Review order](WORK-PLAN.md) and [mechanical study](../mechanical/board-fit.html#CORE). The files below are the unsplit reference.
+
+**[Start with the hardware review order](WORK-PLAN.md)** for the seven custom PCBs, purchased power assembly, FPGA checks and conditions for releasing each board to layout.
 
 Open the **[TraceForge gallery](studio/index.html)** and choose MAIN. Search for `U110` and select **F01 contacts** to zoom into the first channel on Flex01. Aux01 has the ADC filter, balanced line driver and mono headphone path. Follow the route below from TOP J1 through W01. Compare the [board seats in 3D](../mechanical/board-fit.html) with the [connector schedule](../mechanical/board-connectors.csv).
 
@@ -50,7 +56,7 @@ Open [five before and after comparisons](traceforge-feedback/comparisons.pdf) to
 
 For the front panel, start with [STATUS and W14](studio/MAIN/handoff/BETTY-MAIN.pdf#page=42). Trace [W08 and the reset circuit](studio/MAIN/handoff/BETTY-MAIN.pdf#page=49) to [the GTP rails](studio/MAIN/handoff/BETTY-MAIN.pdf#page=50) and [common clock](studio/MAIN/handoff/BETTY-MAIN.pdf#page=51). The USB front board shows a partial router interface for review. The native path must stay in reset.
 
-Each channel uses the same two-sheet template. **Flex** combines XLR phantom feed and isolation, contact selection, PGA and veto. **Aux** combines ADC and DAC filters, balanced drive and mono headphone selection. Studio expands the template into individually addressable KiCad children so the netlist, PCB paths, references, component fields and BOM remain unique. The [bypass schedule](source/bypass.csv) keeps 240 local capacitors associated with specific IC pins.
+Each channel uses the same two-sheet template. **Flex** combines XLR phantom feed and isolation, contact selection, PGA and veto. **Aux** combines ADC and DAC filters, balanced drive and mono headphone selection. Studio expands the template into individually addressable KiCad children so the netlist, PCB paths, references, component fields and BOM remain unique. The [bypass schedule](source/bypass.csv) keeps 246 local capacitors associated with specific IC pins. For U2 see [the internal LDO, DVDD and XSPI supplies](MAIN-POWER-REVIEW.md#stm32-supervisor-supply).
 
 The [DC overview](studio/MAIN/handoff/BETTY-MAIN.pdf#page=52) leads to input and primary conversion, all six local regulators, P48 generation and cutoff, and cooling. The [input page](studio/MAIN/handoff/BETTY-MAIN.pdf#page=53) groups J109 with D13, D14, U86, U60 and U61. D14 and U86 remain on hold.
 

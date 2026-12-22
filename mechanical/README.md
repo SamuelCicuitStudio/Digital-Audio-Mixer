@@ -4,7 +4,7 @@ For the [iPad and Android tablet workflow](../docs/FEATURES.md#mix-from-a-tablet
 
 **[Open the C1 board assembly in 3D](board-fit.html)** · [Board dimensions, connector coordinates and mounting order](BOARD-FIT.md) · [C1 STEP](board-fit.step)
 
-C1 proposes six custom boards and a separate supply bay. The two rear LINK ports and recessed WIFI SETUP switch sit on MAIN. [Switch dimensions and tablet recovery](PACKAGING.md#panel-seating) use the same STEP and panel axes. LEVEL shares the USB board. The antenna attaches to the panel and uses a coax lead. The shell, formed lid, print artwork and internal boards share a single coordinate frame.
+The [CORE redesign](../hardware/controller/README.md) proposes seven custom boards and a separate supply bay. The two rear LINK ports and recessed WIFI SETUP switch sit on MAIN. [Switch dimensions and tablet recovery](PACKAGING.md#panel-seating) use the same STEP and panel axes. [Plug clearance](board-fit.html#access) shows both cable housings above PHONES and LEVEL on the shared HP board. The antenna attaches to the panel and uses a coax lead. The shell, formed lid, print artwork and internal boards share a single coordinate frame.
 
 ## Front STATUS lamp
 
@@ -42,7 +42,7 @@ Use [Enclosure](board-fit.html#angle), [Front](board-fit.html#front), [Rear](boa
 | --- | --- |
 | [Offline 3D viewer](board-fit.html#angle) | Download the HTML and open it locally in a current browser. Drag to orbit, scroll to zoom and toggle the upper cover or feet. Toggle Handles to compare overall width with body width. |
 | [Enclosure STEP](ucs-case-study.step) | Two covers, two loose blank panels and four S feet. Use this first to test shelf and cover clearances. |
-| [Assembly STEP](board-fit.step) | Six boards, panels, connectors, cable paths, supports, formed lid, handles, supply envelope and fan. Panel ink is embedded in the viewer and print files. |
+| [Assembly STEP](board-fit.step) | Seven boards, panels, connectors, cable paths, supports, formed lid, handles, supply envelope and fan. Panel ink is embedded in the viewer and print files. |
 | [Panel DXF](panel-study.dxf) | Exterior views at 1 drawing unit per mm. Front at X 0 and rear at X 273. The lower views show the boards and fan position. The 42 analog reference circles are separate from 16 trial cuts on TRIAL_CUT and four mounting circles on HANDLES. |
 | [Part bounds](part-bounds.csv) | X, depth and height limits by part in mm. The detailed build writes a second table beside its own STEP. |
 | [Connector coordinates](../docs/architecture/visuals/panel-centres.csv) | All 22 locations measured from each face’s upper left, with Y increasing downward. |
@@ -72,7 +72,7 @@ The upper sockets are upright. Rotate the lower row 180° about the connector ax
 | [NCJ6FA-H drawing](https://www.neutrik.com/media/8443/download/Drawing%20NCJ6FA-H.pdf?v=4) · [STEP v5](https://www.neutrik.com/media/13292/download/3D%20Model%20NCJ6FA-H.stp?v=5) | 25.0 wide, 24.5 behind panel, 7.713 forward at latch, terminal extent 16.058 toward centre | 1.884 minimum distance between opposed solids |
 | [NC3MAH drawing](https://www.neutrik.com/media/8308/download/nc3mah-2.pdf?v=1) · [STEP v2](https://www.neutrik.com/media/13337/download/nc3mah.stp?v=2) | 25.3 wide, 19.0 behind panel, 2.7 forward, terminal extent 16.1 toward centre | 1.800 minimum distance between opposed solids |
 
-Use a conservative 25.6 × 28.9 rear body and terminal rectangle per position. The resulting gaps are 2.4 across and 1.8 between rows. These exclude boards, solder, tolerances and tool access. The assumed front recess puts the NCJ6FA-H latch about 2.96 beyond the case rim. The latch extends 16.413 vertically from its axis, leaving about 4.09 to the estimated opening edge. Check release travel and printed legends with cables fitted.
+Use a conservative 25.6 × 28.9 rear body and terminal rectangle per position. The resulting gaps are 0.9 across and 1.8 between rows. These exclude boards, solder, tolerances and tool access. The assumed front recess puts the NCJ6FA-H latch about 2.96 beyond the case rim. The latch extends 16.413 vertically from its axis, leaving about 4.09 to the estimated opening edge. Check release travel and printed legends with cables fitted.
 
 ![Locations to check on a real panel sample](../docs/architecture/visuals/30-panel-check.svg)
 
@@ -113,4 +113,4 @@ python mechanical/check-fit.py --with-vendor
 python mechanical/check-fit.py --with-supply
 ```
 
-The optional build writes a private version of the same six-board assembly to `vendor/board-fit.step` with separate bounds, clearance and seating checks. Finish [V11](../docs/validation/TEST-PLAN.md#v11-mixer-fit) before releasing hardware.
+The optional build writes a private version of the same seven-board assembly to `vendor/board-fit.step` with separate bounds, clearance and seating checks. Finish [V11](../docs/validation/TEST-PLAN.md#v11-mixer-fit) before releasing hardware.

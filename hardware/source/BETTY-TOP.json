@@ -6,77 +6,82 @@
     {
       "ref": "J1",
       "kind": "design",
-      "text": "XLR 1 and G to shell."
+      "text": "XLR 2/3 to J101.40/39"
     },
     {
       "ref": "J1",
       "kind": "design",
-      "text": "Sleeve to audio GND."
+      "text": "TRS T/R to J101.37/36"
     },
     {
       "ref": "J2",
       "kind": "design",
-      "text": "XLR 1 and G to shell."
+      "text": "XLR 2/3 to J101.34/33"
     },
     {
       "ref": "J2",
       "kind": "design",
-      "text": "Sleeve to audio GND."
+      "text": "TRS T/R to J101.31/30"
     },
     {
       "ref": "J3",
       "kind": "design",
-      "text": "XLR 1 and G to shell."
+      "text": "XLR 2/3 to J101.28/27"
     },
     {
       "ref": "J3",
       "kind": "design",
-      "text": "Sleeve to audio GND."
+      "text": "TRS T/R to J101.25/24"
     },
     {
       "ref": "J4",
       "kind": "design",
-      "text": "XLR 1 and G to shell."
+      "text": "XLR 2/3 to J101.22/21"
     },
     {
       "ref": "J4",
       "kind": "design",
-      "text": "Sleeve to audio GND."
+      "text": "TRS T/R to J101.19/18"
     },
     {
       "ref": "J5",
       "kind": "design",
-      "text": "XLR 1 and G to shell."
+      "text": "XLR 2/3 to J101.16/15"
     },
     {
       "ref": "J5",
       "kind": "design",
-      "text": "Sleeve to audio GND."
+      "text": "TRS T/R to J101.13/12"
     },
     {
       "ref": "J6",
       "kind": "design",
-      "text": "XLR 1 and G to shell."
+      "text": "XLR 2/3 to J101.10/9"
     },
     {
       "ref": "J6",
       "kind": "design",
-      "text": "Sleeve to audio GND."
+      "text": "TRS T/R to J101.7/6"
     },
     {
       "ref": "J7",
       "kind": "design",
-      "text": "Balanced left output."
+      "text": "2/3 from J101.4/3 (+/-)."
+    },
+    {
+      "ref": "J7",
+      "kind": "pcb",
+      "text": "Check pin 3 drill vs STEP."
     },
     {
       "ref": "J8",
       "kind": "design",
-      "text": "Six groups of six plus MAIN L."
+      "text": "37/38 MAIN L +/-. 39 shell. 40 GND."
     },
     {
       "ref": "J8",
       "kind": "pcb",
-      "text": "1 to J101.40. No twist."
+      "text": "J8.1-40 to J101.40-1."
     }
   ],
   "intent": {
@@ -777,20 +782,35 @@
       "GND"
     ]
   },
-  "policy": {
-    "together": [
-      [
+  "sheets": [
+    {
+      "id": "Section_01",
+      "title": "FLEX 04-06 and MAIN L",
+      "blocks": [
+        "J7",
+        "J4",
+        "J5",
+        "J6"
+      ]
+    },
+    {
+      "id": "J8",
+      "title": "W01 / MAIN J101",
+      "blocks": [
+        "J8"
+      ]
+    },
+    {
+      "id": "Section_03",
+      "title": "FLEX 01-03 / W01.1-18",
+      "blocks": [
         "J1",
         "J2",
         "J3"
-      ],
-      [
-        "J4",
-        "J5",
-        "J6",
-        "J7"
       ]
-    ],
+    }
+  ],
+  "policy": {
     "maxPaper": "A4"
   }
 }

@@ -7,7 +7,7 @@
   "terminals": 87,
   "sourcePinsChecked": 87,
   "pages": 4,
-  "organization": "3 sections",
+  "organization": "declared",
   "routeReview": {
     "measuredLinks": 0,
     "bypassChecked": 0,
@@ -39,7 +39,7 @@
     },
     "issues": {}
   },
-  "pageDecision": "An overview and 3 circuit sheets hold 8 parts. With an A4 limit, a 1.27 mm label is about 4.62 px at the smallest whole-page view on a 1920 x 1080 display. About 1.3x zoom reaches the 6 px review target. No tested single sheet satisfied the constraints and native checks. 26 signals cross sheet boundaries. The selected drawing has 0 label fallbacks, 0 print conflicts and 0 wire crossings. The signal guide fits only in the review viewer for Section_01, J8.",
+  "pageDecision": "An overview and 3 circuit sheets hold 8 parts. With an A4 limit, a 1.27 mm label is about 4.62 px at the smallest whole-page view on a 1920 x 1080 display. About 1.3x zoom reaches the 6 px review target. The requested sheet structure takes priority. 26 signals cross sheet boundaries. The selected drawing has 0 label fallbacks, 0 print conflicts and 0 wire crossings. The signal guide fits only in the review viewer for Section_01, J8.",
   "visibility": {
     "paper": [
       "A4",
@@ -68,22 +68,22 @@
     "components": 8,
     "warnings": 1,
     "links": 159,
-    "seconds": 3.615
+    "seconds": 1.725
   },
   "cache": {
-    "reused": 18,
-    "withinBuild": 14,
-    "stored": 0,
+    "reused": 7,
+    "withinBuild": 7,
+    "stored": 2,
     "invalid": 0
   },
   "exports": {
     "drawing": {
-      "starts": 1,
+      "starts": 6,
       "jobs": {
-        "netlist": 1,
-        "svg": 1
+        "netlist": 6,
+        "svg": 6
       },
-      "seconds": 1.1962,
+      "seconds": 5.9452,
       "fallbacks": []
     },
     "handoff": {
@@ -93,13 +93,13 @@
         "pdf": 1,
         "erc": 1
       },
-      "seconds": 10.8817,
+      "seconds": 7.8745,
       "fallbacks": []
     }
   },
   "search": {
-    "proposed": 4,
-    "attempted": 4,
+    "proposed": 2,
+    "attempted": 2,
     "pruned": 0,
     "earlyStop": null,
     "continuedGroups": []
@@ -116,8 +116,8 @@
     "localNetworksDetached": 0,
     "sharedFrames": 0,
     "notes": {
-      "design": 14,
-      "pcb": 1
+      "pcb": 2,
+      "design": 14
     },
     "directLinks": 18,
     "labelLinks": 0,
@@ -143,12 +143,12 @@
   "missingPartFacts": 0,
   "review": "index.html",
   "handoff": "handoff/review.json",
-  "sourceSHA256": "80eadd0c16258c43f997b2b3e64964b259aef31ad696b2bbe1183e8256a1b432",
+  "sourceSHA256": "2d30958e362daeff366d28a554b0ae0e9e33a6f2ca69816e62d132849b74c33c",
   "electricalSHA256": "43b8105d0a8d5c19378edfd5dfa16d92f939766838dd61daebbb4c82280bea72",
   "changes": [],
   "seconds": {
-    "drawing": 4.24,
-    "package": 15.14
+    "drawing": 10.54,
+    "package": 9.93
   },
   "pcbPreparation": {
     "status": "review",

@@ -21,9 +21,7 @@ void exercise(const std::array<Observation,5>& trace,bool ac,bool veto) {
     sample.required_mw=60000;
     sample.available_mw=80000;
     sample.ac=ac;
-    sample.computer_full=sample.cable_data_ok=sample.contract_valid=true;
-    sample.contract_mv=20000;
-    sample.contract_ma=sample.cable_ma=sample.path_ma=4000;
+    sample.computer_full=sample.cable_data_ok=true;
     const Selection s{{Path::native,Layout::universal,96000,1,{0xff}},128,42,7,{42}};
     Transfers engine;
     Ticket capture{},playback{};
@@ -38,8 +36,13 @@ void exercise(const std::array<Observation,5>& trace,bool ac,bool veto) {
         const auto& obs=trace[i];
         sample.now_ms=sample.observed_ms=i+1;
         sample.fpga=obs.spi;
-        if(veto && i==3) sample.power_ok=false;
+        // A second supply still reports enough power when local AC drops.
+        if(veto && i==3) sample.ac=false;
         const auto command=betty_transport_step(&stm,&sample,i==0 ? 2 : 0);
+        if(!ac) {
+            CHECK(!command && stm.phase==BETTY_IDLE);
+            continue;
+        }
         if(i==0) {
             CHECK(command==0xb7010002 && stm.phase==BETTY_OFFER);
             continue;
@@ -48,6 +51,7 @@ void exercise(const std::array<Observation,5>& trace,bool ac,bool veto) {
         report.sai_stopped=sample.sai_stopped;
         report.tunnel_authorized=sample.tunnel;
         report.power_admitted=report.native_budget_verified=sample.power_ok;
+        report.local_ac=sample.ac;
         report.native_session=static_cast<uint16_t>(command);
         report.owner_granted=command!=0;
         report.active=stm.phase==BETTY_PCIE;
@@ -86,7 +90,7 @@ void exercise(const std::array<Observation,5>& trace,bool ac,bool veto) {
             CHECK(engine.pending()==2);
         }
     }
-    CHECK(false);
+    CHECK(!ac);
 }
 int main(int argc,char** argv) {
     CHECK(argc==2);
@@ -96,5 +100,5 @@ int main(int argc,char** argv) {
     in>>std::ws;
     CHECK(in.eof());
     for(bool ac:{false,true}) for(bool veto:{false,true}) exercise(trace,ac,veto);
-    std::puts("PASS STM32 and PCIe RTL grant trace, USB and AC, commit, withdrawal and stale BAR");
+    std::puts("PASS STM32 and PCIe RTL grant trace, AC only, USB denial, AC loss, withdrawal and stale BAR");
 }

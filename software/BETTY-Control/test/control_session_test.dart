@@ -3,7 +3,7 @@ import 'package:betty_control/control_session.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  const wireless = (serial: 'B123', path: ControlPath.wifi);
+  const wireless = (serial: 'B123', path: ControlPath.wifiAP);
   const wired = (serial: 'B123', path: ControlPath.ethernet);
 
   test(
@@ -15,7 +15,7 @@ void main() {
       directory.observe(wired, const Duration(seconds: 4));
       directory.observe(wired, const Duration(seconds: 5));
       expect(directory.devices, {
-        'B123': {ControlPath.wifi, ControlPath.ethernet},
+        'B123': {ControlPath.wifiAP, ControlPath.ethernet},
       });
       elapsed = const Duration(seconds: 2);
       expect(directory.devices, {
@@ -28,7 +28,7 @@ void main() {
     },
   );
 
-  test('all nine route and role combinations need a fresh revision', () {
+  test('all twelve route and role combinations need a fresh revision', () {
     final session = ControlSession();
     for (final path in ControlPath.values) {
       for (final role in Access.values) {
@@ -38,6 +38,7 @@ void main() {
         expect(session.authenticate(attempt, route, role), isTrue);
         expect(session.canEditMix(attempt, 1), isFalse);
         expect(session.snapshot(attempt, -1), isFalse);
+        expect(session.snapshot(attempt, 0xffffffff), isFalse);
         expect(session.snapshot(attempt, 1), isTrue);
         expect(session.snapshot(attempt, 2), isTrue);
         expect(session.snapshot(attempt, 1), isFalse);
@@ -45,7 +46,8 @@ void main() {
         expect(session.canEditMix(attempt, 2), role != Access.musician);
         expect(
           session.canDisableWifi(attempt, 2),
-          role == Access.administrator && path != ControlPath.wifi,
+          role == Access.administrator &&
+              (path == ControlPath.ethernet || path == ControlPath.usbManagement),
         );
         session.disconnect();
         expect(session.canEditMix(attempt, 2), isFalse);

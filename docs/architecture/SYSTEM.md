@@ -68,7 +68,7 @@ All clients use the [same control state](../../firmware/README.md#wireless-manag
 
 The local [USB class device](../decisions/ADR-004.md) and [BETTY Virtual Soundcard](../decisions/ADR-010.md) have distinct drivers, channel profiles and buffering. A host can control a session with the same Ethernet cable used for the soundcard. It can also control a local USB session over Wi-Fi. [Offer both paths on the serving box](LINKED-MIXERS.md#when-both-cables-are-connected). Select a single return per destination by default.
 
-For the [native Thunderbolt target](HOST-TRANSPORT.md), the same socket exposes a PCIe path to the FPGA. STM32 keeps USB 2.0, selects one local audio owner after verifying the tunnel, endpoint and driver, and drives the single STATUS lamp. Require a qualified USB-powered mode as well as AC. NETWORK stays independent. The C1 partition above predates the router.
+The [dedicated Thunderbolt port](HOST-TRANSPORT.md) exposes one PCIe path to the FPGA with local AC. The STM32 owns the separate USB 2.0 audio and PD port and the STATUS lamp. It admits PCIe audio only after independently verifying AC power, the tunnel, the endpoint and the driver. NETWORK stays independent. C1 still shows a single receptacle.
 
 ## Clock and failure boundaries
 

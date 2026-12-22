@@ -78,6 +78,16 @@ def test(folder):
             for cap,ball in zip(("C589","C590","C591","C592"),("B4","D1","E4","B4")):
                 page.locator("#"+cap).click()
                 assert "U6."+ball in page.inner_text("#ramout")
+            with (folder/"3dmodels/stm32.csv").open(encoding="utf8") as f:
+                caps=list(csv.DictReader(f))
+            assert page.locator("#grid button").count()==len(caps)
+            for row in caps:
+                if row["orientation_review"]:
+                    button=page.locator("#"+row["capacitor"])
+                    assert row["orientation_review"]==button.get_attribute("title")
+                    button.click()
+                    text=page.inner_text("#readout")
+                    assert all(row[k] in text for k in ("ball","orientation_review","pad2_to_ball_xy_mm"))
             import json
             report = json.loads((folder/"MAIN/report.json").read_text(encoding="utf8"))
             pages = {row["id"]: i for i, row in enumerate(report["sheets"], 1)}

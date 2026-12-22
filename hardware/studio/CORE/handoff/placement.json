@@ -1,0 +1,6544 @@
+{
+  "scope": "Schematic grouping suggestions. Placement coordinates, copper and physical clearances remain open.",
+  "bypassReview": [],
+  "groups": [
+    {
+      "id": "a7f04852e9b7",
+      "name": "3V3 / MCU_NRST",
+      "blocks": [
+        "Group_C354"
+      ],
+      "anchors": [],
+      "references": [
+        "C354",
+        "R238"
+      ],
+      "circuitSheets": [
+        "Supervisor"
+      ],
+      "interfaces": {
+        "MCU_NRST": [
+          "J202",
+          "U2",
+          "U75"
+        ]
+      },
+      "pcbNotes": [],
+      "pinNetworks": [],
+      "source": "schematic"
+    },
+    {
+      "id": "3f619b434ef6",
+      "name": "JTAG",
+      "blocks": [
+        "J201"
+      ],
+      "anchors": [
+        "J201"
+      ],
+      "references": [
+        "J201"
+      ],
+      "circuitSheets": [
+        "Boot"
+      ],
+      "interfaces": {
+        "CFG_DONE": [
+          "U1"
+        ],
+        "CFG_PROGRAM_B": [
+          "U1"
+        ],
+        "CFG_TCK": [
+          "U1",
+          "U89"
+        ],
+        "CFG_TDI": [
+          "U1",
+          "U89"
+        ],
+        "CFG_TDO": [
+          "U1",
+          "U89"
+        ],
+        "CFG_TMS": [
+          "U1",
+          "U89"
+        ]
+      },
+      "pcbNotes": [],
+      "pinNetworks": [],
+      "source": "schematic"
+    },
+    {
+      "id": "05a6a9b7c0af",
+      "name": "SWD",
+      "blocks": [
+        "J202"
+      ],
+      "anchors": [
+        "J202"
+      ],
+      "references": [
+        "J202"
+      ],
+      "circuitSheets": [
+        "Storage"
+      ],
+      "interfaces": {
+        "MCU_NRST": [
+          "Group_C354",
+          "U2",
+          "U75"
+        ],
+        "SWCLK": [
+          "U2"
+        ],
+        "SWDIO": [
+          "U2"
+        ]
+      },
+      "pcbNotes": [],
+      "pinNetworks": [],
+      "source": "schematic"
+    },
+    {
+      "id": "6e710c190d5a",
+      "name": "Front array to MAIN J301",
+      "blocks": [
+        "J401"
+      ],
+      "anchors": [
+        "J401"
+      ],
+      "references": [
+        "J401"
+      ],
+      "circuitSheets": [
+        "Front_Array"
+      ],
+      "interfaces": {
+        "ADC0_CS_N": [
+          "U14"
+        ],
+        "ADC1_CS_N": [
+          "U14"
+        ],
+        "ADC_BCLK": [
+          "U1",
+          "U40"
+        ],
+        "ADC_FS": [
+          "U1",
+          "U43"
+        ],
+        "ADC_SD0": [
+          "U1"
+        ],
+        "ADC_SD1": [
+          "U1"
+        ],
+        "AFE_FAULT_N": [
+          "U1"
+        ],
+        "AFE_L_CS_N": [
+          "U2"
+        ],
+        "AFE_L_FAULT_N": [
+          "U2"
+        ],
+        "AFE_MISO": [
+          "U2"
+        ],
+        "AFE_MOSI": [
+          "U2"
+        ],
+        "AFE_R_CS_N": [
+          "U2"
+        ],
+        "AFE_R_FAULT_N": [
+          "U2"
+        ],
+        "AFE_SCK": [
+          "U2"
+        ],
+        "AUDIO_PERMIT": [
+          "U1",
+          "U43"
+        ],
+        "BAY_NTC": [
+          "U2"
+        ],
+        "BROWNOUT_N": [
+          "U1"
+        ],
+        "CLOCK_LOCK": [
+          "U1",
+          "U43"
+        ],
+        "CODEC_MISO": [
+          "U13"
+        ],
+        "CODEC_MOSI": [
+          "U13"
+        ],
+        "CODEC_SCK": [
+          "U13"
+        ],
+        "CORE_ALIVE": [
+          "U1"
+        ],
+        "CTRL_READY": [
+          "U1",
+          "U12"
+        ],
+        "DAC0_CS_N": [
+          "U14"
+        ],
+        "DAC1_CS_N": [
+          "U14"
+        ],
+        "DAC_SD0": [
+          "U1"
+        ],
+        "DAC_SD1": [
+          "U1"
+        ],
+        "FAN_PWM_N": [
+          "U2"
+        ],
+        "FAN_TACH": [
+          "U2"
+        ],
+        "HOST_REF_N": [
+          "U95"
+        ],
+        "HOST_REF_P": [
+          "U95"
+        ],
+        "HOST_RESET_N": [
+          "U93"
+        ],
+        "HOST_TX_N": [
+          "U1"
+        ],
+        "HOST_TX_P": [
+          "U1"
+        ],
+        "HW_MUTE": [
+          "U1"
+        ],
+        "J401_FPGA0": [
+          "U1"
+        ],
+        "J401_FPGA1": [
+          "U1"
+        ],
+        "J401_FPGA2": [
+          "U1"
+        ],
+        "J401_FPGA3": [
+          "U1"
+        ],
+        "J401_FPGA4": [
+          "U1"
+        ],
+        "J401_FPGA5": [
+          "U1"
+        ],
+        "J401_FPGA6": [
+          "U1"
+        ],
+        "J401_FPGA7": [
+          "U1"
+        ],
+        "J401_FPGA8": [
+          "U1"
+        ],
+        "J401_FPGA9": [
+          "U1"
+        ],
+        "J401_FPGA10": [
+          "U1"
+        ],
+        "J401_FPGA11": [
+          "U1"
+        ],
+        "J401_FPGA12": [
+          "U1"
+        ],
+        "J401_FPGA13": [
+          "U1"
+        ],
+        "J401_FPGA14": [
+          "U1"
+        ],
+        "J401_FPGA15": [
+          "U1"
+        ],
+        "J401_FPGA16": [
+          "U1"
+        ],
+        "J401_FPGA17": [
+          "U1"
+        ],
+        "J401_FPGA18": [
+          "U1"
+        ],
+        "J401_FPGA19": [
+          "U1"
+        ],
+        "J401_FPGA20": [
+          "U1"
+        ],
+        "J401_FPGA21": [
+          "U1"
+        ],
+        "J401_FPGA22": [
+          "U1"
+        ],
+        "J401_FPGA23": [
+          "U1"
+        ],
+        "J401_FPGA24": [
+          "U1"
+        ],
+        "J401_FPGA25": [
+          "U1"
+        ],
+        "J401_FPGA26": [
+          "U1"
+        ],
+        "J401_FPGA27": [
+          "U1"
+        ],
+        "J401_FPGA28": [
+          "U1"
+        ],
+        "J401_FPGA29": [
+          "U1"
+        ],
+        "J401_FPGA30": [
+          "U1"
+        ],
+        "J401_FPGA31": [
+          "U1"
+        ],
+        "J401_FPGA32": [
+          "U1"
+        ],
+        "J401_FPGA33": [
+          "U1"
+        ],
+        "J401_FPGA34": [
+          "U1"
+        ],
+        "J401_FPGA35": [
+          "U1"
+        ],
+        "J401_FPGA36": [
+          "U1"
+        ],
+        "J401_FPGA37": [
+          "U1"
+        ],
+        "J401_FPGA38": [
+          "U1"
+        ],
+        "J401_FPGA39": [
+          "U1"
+        ],
+        "J401_FPGA40": [
+          "U1"
+        ],
+        "J401_FPGA41": [
+          "U1"
+        ],
+        "J401_FPGA42": [
+          "U1"
+        ],
+        "J401_FPGA43": [
+          "U1"
+        ],
+        "J401_FPGA44": [
+          "U1"
+        ],
+        "J401_FPGA45": [
+          "U1"
+        ],
+        "J401_FPGA46": [
+          "U1"
+        ],
+        "J401_FPGA47": [
+          "U1"
+        ],
+        "J401_FPGA48": [
+          "U1"
+        ],
+        "J401_FPGA49": [
+          "U1"
+        ],
+        "J401_FPGA50": [
+          "U1"
+        ],
+        "J401_FPGA51": [
+          "U1"
+        ],
+        "J401_FPGA52": [
+          "U1"
+        ],
+        "J401_FPGA53": [
+          "U1"
+        ],
+        "J401_FPGA54": [
+          "U1"
+        ],
+        "J401_FPGA55": [
+          "U1"
+        ],
+        "J401_FPGA56": [
+          "U1"
+        ],
+        "J401_FPGA57": [
+          "U1"
+        ],
+        "J401_FPGA58": [
+          "U1"
+        ],
+        "J401_FPGA59": [
+          "U1"
+        ],
+        "J401_FPGA60": [
+          "U1"
+        ],
+        "J401_FPGA61": [
+          "U1"
+        ],
+        "J401_FPGA62": [
+          "U1"
+        ],
+        "J401_FPGA63": [
+          "U1"
+        ],
+        "J401_FPGA64": [
+          "U1"
+        ],
+        "J401_FPGA65": [
+          "U1"
+        ],
+        "J401_FPGA66": [
+          "U1"
+        ],
+        "J401_FPGA67": [
+          "U1"
+        ],
+        "J401_FPGA68": [
+          "U1"
+        ],
+        "J401_FPGA69": [
+          "U1"
+        ],
+        "J401_FPGA70": [
+          "U1"
+        ],
+        "J401_FPGA71": [
+          "U1"
+        ],
+        "J401_FPGA72": [
+          "U1"
+        ],
+        "J401_FPGA73": [
+          "U1"
+        ],
+        "J401_FPGA74": [
+          "U1"
+        ],
+        "J401_FPGA75": [
+          "U1"
+        ],
+        "J401_FPGA76": [
+          "U1"
+        ],
+        "J401_FPGA77": [
+          "U1"
+        ],
+        "J401_FPGA78": [
+          "U1"
+        ],
+        "J401_FPGA79": [
+          "U1"
+        ],
+        "J401_FPGA80": [
+          "U1"
+        ],
+        "J401_FPGA81": [
+          "U1"
+        ],
+        "J401_FPGA82": [
+          "U1"
+        ],
+        "J401_FPGA83": [
+          "U1"
+        ],
+        "J401_FPGA84": [
+          "U1"
+        ],
+        "J401_FPGA85": [
+          "U1"
+        ],
+        "J401_FPGA86": [
+          "U1"
+        ],
+        "J401_FPGA87": [
+          "U1"
+        ],
+        "J401_FPGA88": [
+          "U1"
+        ],
+        "J401_FPGA89": [
+          "U1"
+        ],
+        "J401_FPGA90": [
+          "U1"
+        ],
+        "J401_FPGA91": [
+          "U1"
+        ],
+        "J401_FPGA92": [
+          "U1"
+        ],
+        "J401_FPGA93": [
+          "U1"
+        ],
+        "J401_FPGA94": [
+          "U1"
+        ],
+        "J401_FPGA95": [
+          "U1"
+        ],
+        "J401_FPGA96": [
+          "U1"
+        ],
+        "J401_FPGA97": [
+          "U1"
+        ],
+        "J401_FPGA98": [
+          "U1"
+        ],
+        "J401_FPGA99": [
+          "U1"
+        ],
+        "J401_FPGA100": [
+          "U1"
+        ],
+        "J401_FPGA101": [
+          "U1"
+        ],
+        "J401_FPGA102": [
+          "U1"
+        ],
+        "J401_FPGA103": [
+          "U1"
+        ],
+        "J401_FPGA104": [
+          "U1"
+        ],
+        "J401_FPGA105": [
+          "U1"
+        ],
+        "J401_FPGA106": [
+          "U1"
+        ],
+        "J401_FPGA107": [
+          "U1"
+        ],
+        "J401_FPGA108": [
+          "U1"
+        ],
+        "J401_FPGA109": [
+          "U1"
+        ],
+        "J401_FPGA110": [
+          "U1"
+        ],
+        "J401_FPGA111": [
+          "U1"
+        ],
+        "J401_FPGA112": [
+          "U1"
+        ],
+        "J401_FPGA113": [
+          "U1"
+        ],
+        "J401_FPGA114": [
+          "U1"
+        ],
+        "J401_FPGA115": [
+          "U1"
+        ],
+        "J401_FPGA116": [
+          "U1"
+        ],
+        "J401_STM0": [
+          "U2"
+        ],
+        "J401_STM1": [
+          "U2"
+        ],
+        "J401_STM2": [
+          "U2"
+        ],
+        "J401_STM3": [
+          "U2"
+        ],
+        "J401_STM4": [
+          "U2"
+        ],
+        "J401_STM5": [
+          "U2"
+        ],
+        "LEVEL_ADC": [
+          "U2"
+        ],
+        "MCLK": [
+          "U40"
+        ],
+        "NET_GTX_CLK": [
+          "U1"
+        ],
+        "NET_INT_N": [
+          "U1"
+        ],
+        "NET_MDC": [
+          "U1"
+        ],
+        "NET_MDIO": [
+          "U1"
+        ],
+        "NET_RESET_N": [
+          "U1"
+        ],
+        "NET_RX_CLK": [
+          "U1"
+        ],
+        "NET_RX_CTRL": [
+          "U1"
+        ],
+        "NET_RX_D0": [
+          "U1"
+        ],
+        "NET_RX_D1": [
+          "U1"
+        ],
+        "NET_RX_D2": [
+          "U1"
+        ],
+        "NET_RX_D3": [
+          "U1"
+        ],
+        "NET_TX_CTRL": [
+          "U1"
+        ],
+        "NET_TX_D0": [
+          "U1"
+        ],
+        "NET_TX_D1": [
+          "U1"
+        ],
+        "NET_TX_D2": [
+          "U1"
+        ],
+        "NET_TX_D3": [
+          "U1"
+        ],
+        "OK_1V0": [
+          "U62"
+        ],
+        "OUT_PERMIT": [
+          "U43"
+        ],
+        "PCIE_RX_N": [
+          "U1"
+        ],
+        "PCIE_RX_P": [
+          "U1"
+        ],
+        "PD_SCL": [
+          "U2",
+          "U40"
+        ],
+        "PD_SDA": [
+          "U2",
+          "U40"
+        ],
+        "PG_5V": [
+          "U62"
+        ],
+        "POWER_GOOD": [
+          "U1"
+        ],
+        "RESET": [
+          "U1"
+        ],
+        "SD_CK": [
+          "U2"
+        ],
+        "STATUS_DATA": [
+          "U2"
+        ],
+        "SYNC_IN": [
+          "U1"
+        ],
+        "THERM_TRIP_N": [
+          "U1"
+        ],
+        "USB_DM": [
+          "U2"
+        ],
+        "USB_DP": [
+          "U2"
+        ],
+        "WATCHDOG_3V3": [
+          "U75"
+        ],
+        "WATCHDOG_OK": [
+          "U1"
+        ],
+        "WIFI_SETUP_N": [
+          "U2"
+        ]
+      },
+      "pcbNotes": [
+        {
+          "kind": "pcb",
+          "text": "J401  /  Mount below. Mate J301 A1 to A1. D2 to D5 stay open.  /  see Samtec SEAM fig 6",
+          "references": [
+            "J401"
+          ],
+          "evidence": {
+            "kind": "pcb",
+            "ref": "J401",
+            "text": "Mount below. Mate J301 A1 to A1. D2 to D5 stay open.",
+            "source": "Samtec SEAM fig 6",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        }
+      ],
+      "pinNetworks": [],
+      "source": "schematic"
+    },
+    {
+      "id": "c2ad4978b4b8",
+      "name": "Rear array to MAIN J302",
+      "blocks": [
+        "J402"
+      ],
+      "anchors": [
+        "J402"
+      ],
+      "references": [
+        "J402"
+      ],
+      "circuitSheets": [
+        "Rear_Array"
+      ],
+      "interfaces": {
+        "DIAG_DEADLINE": [
+          "U1"
+        ],
+        "DIAG_FAULT": [
+          "U1"
+        ],
+        "DIAG_OWNER": [
+          "U1"
+        ],
+        "DIAG_READY": [
+          "U1"
+        ],
+        "J402_FPGA0": [
+          "U1"
+        ],
+        "J402_FPGA1": [
+          "U1"
+        ],
+        "J402_FPGA2": [
+          "U1"
+        ],
+        "J402_FPGA3": [
+          "U1"
+        ],
+        "J402_FPGA4": [
+          "U1"
+        ],
+        "J402_FPGA5": [
+          "U1"
+        ],
+        "J402_FPGA6": [
+          "U1"
+        ],
+        "J402_FPGA7": [
+          "U1"
+        ],
+        "J402_FPGA8": [
+          "U1"
+        ],
+        "J402_FPGA9": [
+          "U1"
+        ],
+        "J402_FPGA10": [
+          "U1"
+        ],
+        "J402_FPGA11": [
+          "U1"
+        ],
+        "J402_FPGA12": [
+          "U1"
+        ],
+        "J402_FPGA13": [
+          "U1"
+        ],
+        "J402_FPGA14": [
+          "U1"
+        ],
+        "J402_FPGA15": [
+          "U1"
+        ],
+        "J402_FPGA16": [
+          "U1"
+        ],
+        "J402_FPGA17": [
+          "U1"
+        ],
+        "J402_FPGA18": [
+          "U1"
+        ],
+        "J402_FPGA19": [
+          "U1"
+        ],
+        "J402_FPGA20": [
+          "U1"
+        ],
+        "J402_FPGA21": [
+          "U1"
+        ],
+        "J402_FPGA22": [
+          "U1"
+        ],
+        "J402_FPGA23": [
+          "U1"
+        ],
+        "J402_FPGA24": [
+          "U1"
+        ],
+        "J402_FPGA25": [
+          "U1"
+        ],
+        "J402_FPGA26": [
+          "U1"
+        ],
+        "J402_FPGA27": [
+          "U1"
+        ],
+        "J402_FPGA28": [
+          "U1"
+        ],
+        "J402_FPGA29": [
+          "U1"
+        ],
+        "J402_FPGA30": [
+          "U1"
+        ],
+        "J402_FPGA31": [
+          "U1"
+        ],
+        "J402_FPGA32": [
+          "U1"
+        ],
+        "J402_FPGA33": [
+          "U1"
+        ],
+        "J402_FPGA34": [
+          "U1"
+        ],
+        "J402_FPGA35": [
+          "U1"
+        ],
+        "J402_FPGA36": [
+          "U1"
+        ],
+        "J402_FPGA37": [
+          "U1"
+        ],
+        "J402_FPGA38": [
+          "U1"
+        ],
+        "J402_FPGA39": [
+          "U1"
+        ],
+        "J402_FPGA40": [
+          "U1"
+        ],
+        "J402_FPGA41": [
+          "U1"
+        ],
+        "J402_FPGA42": [
+          "U1"
+        ],
+        "J402_FPGA43": [
+          "U1"
+        ],
+        "J402_FPGA44": [
+          "U1"
+        ],
+        "J402_FPGA45": [
+          "U1"
+        ],
+        "J402_FPGA46": [
+          "U1"
+        ],
+        "J402_FPGA47": [
+          "U1"
+        ],
+        "J402_FPGA48": [
+          "U1"
+        ],
+        "J402_FPGA49": [
+          "U1"
+        ],
+        "J402_FPGA50": [
+          "U1"
+        ],
+        "J402_FPGA51": [
+          "U1"
+        ],
+        "J402_FPGA52": [
+          "U1"
+        ],
+        "J402_FPGA53": [
+          "U1"
+        ],
+        "J402_FPGA54": [
+          "U1"
+        ],
+        "J402_FPGA55": [
+          "U1"
+        ],
+        "J402_FPGA56": [
+          "U1"
+        ],
+        "J402_FPGA57": [
+          "U1"
+        ],
+        "J402_FPGA58": [
+          "U1"
+        ],
+        "J402_FPGA59": [
+          "U1"
+        ],
+        "J402_FPGA60": [
+          "U1"
+        ],
+        "J402_FPGA61": [
+          "U1"
+        ],
+        "J402_FPGA62": [
+          "U1"
+        ],
+        "J402_FPGA63": [
+          "U1"
+        ],
+        "J402_FPGA64": [
+          "U1"
+        ],
+        "J402_FPGA65": [
+          "U1"
+        ],
+        "J402_STM0": [
+          "U2"
+        ],
+        "J402_STM1": [
+          "U2"
+        ],
+        "J402_STM2": [
+          "U2"
+        ],
+        "J402_STM3": [
+          "U2"
+        ],
+        "J402_STM4": [
+          "U2"
+        ],
+        "J402_STM5": [
+          "U2"
+        ],
+        "J402_STM6": [
+          "U2"
+        ],
+        "J402_STM7": [
+          "U2"
+        ],
+        "J402_STM8": [
+          "U2"
+        ],
+        "J402_STM9": [
+          "U2"
+        ],
+        "J402_STM10": [
+          "U2"
+        ],
+        "J402_STM11": [
+          "U2"
+        ],
+        "J402_STM12": [
+          "U2"
+        ],
+        "J402_STM13": [
+          "U2"
+        ],
+        "J402_STM14": [
+          "U2"
+        ],
+        "J402_STM15": [
+          "U2"
+        ],
+        "J402_STM16": [
+          "U2"
+        ],
+        "J402_STM17": [
+          "U2"
+        ],
+        "J402_STM18": [
+          "U2"
+        ],
+        "J402_STM19": [
+          "U2"
+        ],
+        "J402_STM20": [
+          "U2"
+        ],
+        "J402_STM21": [
+          "U2"
+        ],
+        "J402_STM22": [
+          "U2"
+        ],
+        "J402_STM23": [
+          "U2"
+        ],
+        "J402_STM24": [
+          "U2"
+        ],
+        "J402_STM25": [
+          "U2"
+        ],
+        "J402_STM26": [
+          "U2"
+        ],
+        "J402_STM27": [
+          "U2"
+        ],
+        "J402_STM28": [
+          "U2"
+        ],
+        "J402_STM29": [
+          "U2"
+        ],
+        "J402_STM30": [
+          "U2"
+        ],
+        "J402_STM31": [
+          "U2"
+        ],
+        "J402_STM32": [
+          "U2"
+        ],
+        "J402_STM33": [
+          "U2"
+        ],
+        "J402_STM34": [
+          "U2"
+        ],
+        "J402_STM35": [
+          "U2"
+        ],
+        "J402_STM36": [
+          "U2"
+        ],
+        "J402_STM37": [
+          "U2"
+        ],
+        "J402_STM38": [
+          "U2"
+        ],
+        "J402_STM39": [
+          "U2"
+        ],
+        "J402_STM40": [
+          "U2"
+        ],
+        "J402_STM41": [
+          "U2"
+        ],
+        "J402_STM42": [
+          "U2"
+        ],
+        "J402_STM43": [
+          "U2"
+        ],
+        "J402_STM44": [
+          "U2"
+        ],
+        "J402_STM45": [
+          "U2"
+        ],
+        "J402_STM46": [
+          "U2"
+        ],
+        "J402_STM47": [
+          "U2"
+        ],
+        "J402_STM48": [
+          "U2"
+        ],
+        "J402_STM49": [
+          "U2"
+        ],
+        "J402_STM50": [
+          "U2"
+        ],
+        "J402_STM51": [
+          "U2"
+        ],
+        "J402_STM52": [
+          "U2"
+        ],
+        "J402_STM53": [
+          "U2"
+        ],
+        "J402_STM54": [
+          "U2"
+        ],
+        "J402_STM55": [
+          "U2"
+        ],
+        "J402_STM56": [
+          "U2"
+        ],
+        "J402_STM57": [
+          "U2"
+        ],
+        "J402_STM58": [
+          "U2"
+        ],
+        "J402_STM59": [
+          "U2"
+        ],
+        "J402_STM60": [
+          "U2"
+        ],
+        "J402_STM61": [
+          "U2"
+        ],
+        "J402_STM62": [
+          "U2"
+        ],
+        "J402_STM63": [
+          "U2"
+        ],
+        "J402_STM64": [
+          "U2"
+        ],
+        "J402_STM65": [
+          "U2"
+        ],
+        "J402_STM66": [
+          "U2"
+        ],
+        "J402_STM67": [
+          "U2"
+        ],
+        "J402_STM68": [
+          "U2"
+        ],
+        "J402_STM69": [
+          "U2"
+        ],
+        "J402_STM70": [
+          "U2"
+        ],
+        "J402_STM71": [
+          "U2"
+        ],
+        "J402_STM72": [
+          "U2"
+        ],
+        "J402_STM73": [
+          "U2"
+        ],
+        "J402_STM74": [
+          "U2"
+        ],
+        "J402_STM75": [
+          "U2"
+        ],
+        "J402_STM76": [
+          "U2"
+        ],
+        "J402_STM77": [
+          "U2"
+        ],
+        "J402_STM78": [
+          "U2"
+        ],
+        "J402_STM79": [
+          "U2"
+        ],
+        "J402_STM80": [
+          "U2"
+        ],
+        "J402_STM81": [
+          "U2"
+        ],
+        "J402_STM82": [
+          "U2"
+        ],
+        "J402_STM83": [
+          "U2"
+        ],
+        "J402_STM84": [
+          "U2"
+        ],
+        "J402_STM85": [
+          "U2"
+        ],
+        "LA_GTX_CLK": [
+          "U1"
+        ],
+        "LA_INT_N": [
+          "U1"
+        ],
+        "LA_MDC": [
+          "U1"
+        ],
+        "LA_MDIO": [
+          "U1"
+        ],
+        "LA_RESET_N": [
+          "U1"
+        ],
+        "LA_RX_CLK": [
+          "U1"
+        ],
+        "LA_RX_CTRL": [
+          "U1"
+        ],
+        "LA_RX_D0": [
+          "U1"
+        ],
+        "LA_RX_D1": [
+          "U1"
+        ],
+        "LA_RX_D2": [
+          "U1"
+        ],
+        "LA_RX_D3": [
+          "U1"
+        ],
+        "LA_TX_CTRL": [
+          "U1"
+        ],
+        "LA_TX_D0": [
+          "U1"
+        ],
+        "LA_TX_D1": [
+          "U1"
+        ],
+        "LA_TX_D2": [
+          "U1"
+        ],
+        "LA_TX_D3": [
+          "U1"
+        ],
+        "LB_GTX_CLK": [
+          "U1"
+        ],
+        "LB_INT_N": [
+          "U1"
+        ],
+        "LB_MDC": [
+          "U1"
+        ],
+        "LB_MDIO": [
+          "U1"
+        ],
+        "LB_RESET_N": [
+          "U1"
+        ],
+        "LB_RX_CLK": [
+          "U1"
+        ],
+        "LB_RX_CTRL": [
+          "U1"
+        ],
+        "LB_RX_D0": [
+          "U1"
+        ],
+        "LB_RX_D1": [
+          "U1"
+        ],
+        "LB_RX_D2": [
+          "U1"
+        ],
+        "LB_RX_D3": [
+          "U1"
+        ],
+        "LB_TX_CTRL": [
+          "U1"
+        ],
+        "LB_TX_D0": [
+          "U1"
+        ],
+        "LB_TX_D1": [
+          "U1"
+        ],
+        "LB_TX_D2": [
+          "U1"
+        ],
+        "LB_TX_D3": [
+          "U1"
+        ],
+        "MGTPRXN0": [
+          "U1"
+        ],
+        "MGTPRXN1": [
+          "U1"
+        ],
+        "MGTPRXN2": [
+          "U1"
+        ],
+        "MGTPRXP0": [
+          "U1"
+        ],
+        "MGTPRXP1": [
+          "U1"
+        ],
+        "MGTPRXP2": [
+          "U1"
+        ],
+        "MGTPTXN0": [
+          "U1"
+        ],
+        "MGTPTXN1": [
+          "U1"
+        ],
+        "MGTPTXN2": [
+          "U1"
+        ],
+        "MGTPTXP0": [
+          "U1"
+        ],
+        "MGTPTXP1": [
+          "U1"
+        ],
+        "MGTPTXP2": [
+          "U1"
+        ],
+        "MGTREFCLK1N": [
+          "U1"
+        ],
+        "MGTREFCLK1P": [
+          "U1"
+        ],
+        "RADIO_EN": [
+          "U2"
+        ],
+        "SD_CMD": [
+          "U2"
+        ],
+        "SD_D0": [
+          "U2"
+        ],
+        "SD_D1": [
+          "U2"
+        ],
+        "SD_D2": [
+          "U2"
+        ],
+        "SD_D3": [
+          "U2"
+        ]
+      },
+      "pcbNotes": [
+        {
+          "kind": "pcb",
+          "text": "J402  /  Mount below. Mate J302 A1 to A1. D2 to D5 stay open.  /  see Samtec SEAM fig 6",
+          "references": [
+            "J402"
+          ],
+          "evidence": {
+            "kind": "pcb",
+            "ref": "J402",
+            "text": "Mount below. Mate J302 A1 to A1. D2 to D5 stay open.",
+            "source": "Samtec SEAM fig 6",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        },
+        {
+          "kind": "pcb",
+          "text": "J402  /  Unused RX pairs terminate at MAIN. TX and reference stay open.  /  see UG482 table 5-6",
+          "references": [
+            "J402"
+          ],
+          "evidence": {
+            "kind": "pcb",
+            "ref": "J402",
+            "text": "Unused RX pairs terminate at MAIN. TX and reference stay open.",
+            "source": "UG482 table 5-6",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        }
+      ],
+      "pinNetworks": [],
+      "source": "schematic"
+    },
+    {
+      "id": "316ca0efda62",
+      "name": "Audio fabric",
+      "blocks": [
+        "U1"
+      ],
+      "anchors": [
+        "U1",
+        "U6"
+      ],
+      "references": [
+        "C556",
+        "C557",
+        "C558",
+        "C559",
+        "C560",
+        "C561",
+        "C562",
+        "C563",
+        "C564",
+        "C565",
+        "C566",
+        "C567",
+        "C568",
+        "C569",
+        "C570",
+        "C571",
+        "C572",
+        "C573",
+        "C574",
+        "C575",
+        "C576",
+        "C577",
+        "C578",
+        "C579",
+        "C580",
+        "C581",
+        "C582",
+        "C583",
+        "C584",
+        "C585",
+        "C589",
+        "C590",
+        "C591",
+        "C592",
+        "C759",
+        "C760",
+        "C763",
+        "C764",
+        "C765",
+        "C766",
+        "R233",
+        "R234",
+        "R235",
+        "R236",
+        "R287",
+        "R288",
+        "R289",
+        "U1",
+        "U6"
+      ],
+      "circuitSheets": [
+        "Fabric"
+      ],
+      "interfaces": {
+        "ADC_BCLK": [
+          "J401",
+          "U40"
+        ],
+        "ADC_FS": [
+          "J401",
+          "U43"
+        ],
+        "ADC_SD0": [
+          "J401"
+        ],
+        "ADC_SD1": [
+          "J401"
+        ],
+        "AFE_FAULT_N": [
+          "J401"
+        ],
+        "AUDIO_PERMIT": [
+          "J401",
+          "U43"
+        ],
+        "BROWNOUT_N": [
+          "J401"
+        ],
+        "CFG_CCLK": [
+          "U4"
+        ],
+        "CFG_CS_N": [
+          "U4"
+        ],
+        "CFG_DONE": [
+          "J201"
+        ],
+        "CFG_DQ0": [
+          "U4"
+        ],
+        "CFG_DQ1": [
+          "U4"
+        ],
+        "CFG_DQ2": [
+          "U4"
+        ],
+        "CFG_DQ3": [
+          "U4"
+        ],
+        "CFG_PROGRAM_B": [
+          "J201"
+        ],
+        "CFG_TCK": [
+          "J201",
+          "U89"
+        ],
+        "CFG_TDI": [
+          "J201",
+          "U89"
+        ],
+        "CFG_TDO": [
+          "J201",
+          "U89"
+        ],
+        "CFG_TMS": [
+          "J201",
+          "U89"
+        ],
+        "CLOCK_LOCK": [
+          "J401",
+          "U43"
+        ],
+        "CORE_ALIVE": [
+          "J401"
+        ],
+        "CORE_CLK": [
+          "U40"
+        ],
+        "CTRL_READY": [
+          "J401",
+          "U12"
+        ],
+        "DAC_SD0": [
+          "J401"
+        ],
+        "DAC_SD1": [
+          "J401"
+        ],
+        "DIAG_DEADLINE": [
+          "J402"
+        ],
+        "DIAG_FAULT": [
+          "J402"
+        ],
+        "DIAG_OWNER": [
+          "J402"
+        ],
+        "DIAG_READY": [
+          "J402"
+        ],
+        "HOST_ALIVE": [
+          "U12"
+        ],
+        "HOST_TX_N": [
+          "J401"
+        ],
+        "HOST_TX_P": [
+          "J401"
+        ],
+        "HW_MUTE": [
+          "J401"
+        ],
+        "J401_FPGA0": [
+          "J401"
+        ],
+        "J401_FPGA1": [
+          "J401"
+        ],
+        "J401_FPGA2": [
+          "J401"
+        ],
+        "J401_FPGA3": [
+          "J401"
+        ],
+        "J401_FPGA4": [
+          "J401"
+        ],
+        "J401_FPGA5": [
+          "J401"
+        ],
+        "J401_FPGA6": [
+          "J401"
+        ],
+        "J401_FPGA7": [
+          "J401"
+        ],
+        "J401_FPGA8": [
+          "J401"
+        ],
+        "J401_FPGA9": [
+          "J401"
+        ],
+        "J401_FPGA10": [
+          "J401"
+        ],
+        "J401_FPGA11": [
+          "J401"
+        ],
+        "J401_FPGA12": [
+          "J401"
+        ],
+        "J401_FPGA13": [
+          "J401"
+        ],
+        "J401_FPGA14": [
+          "J401"
+        ],
+        "J401_FPGA15": [
+          "J401"
+        ],
+        "J401_FPGA16": [
+          "J401"
+        ],
+        "J401_FPGA17": [
+          "J401"
+        ],
+        "J401_FPGA18": [
+          "J401"
+        ],
+        "J401_FPGA19": [
+          "J401"
+        ],
+        "J401_FPGA20": [
+          "J401"
+        ],
+        "J401_FPGA21": [
+          "J401"
+        ],
+        "J401_FPGA22": [
+          "J401"
+        ],
+        "J401_FPGA23": [
+          "J401"
+        ],
+        "J401_FPGA24": [
+          "J401"
+        ],
+        "J401_FPGA25": [
+          "J401"
+        ],
+        "J401_FPGA26": [
+          "J401"
+        ],
+        "J401_FPGA27": [
+          "J401"
+        ],
+        "J401_FPGA28": [
+          "J401"
+        ],
+        "J401_FPGA29": [
+          "J401"
+        ],
+        "J401_FPGA30": [
+          "J401"
+        ],
+        "J401_FPGA31": [
+          "J401"
+        ],
+        "J401_FPGA32": [
+          "J401"
+        ],
+        "J401_FPGA33": [
+          "J401"
+        ],
+        "J401_FPGA34": [
+          "J401"
+        ],
+        "J401_FPGA35": [
+          "J401"
+        ],
+        "J401_FPGA36": [
+          "J401"
+        ],
+        "J401_FPGA37": [
+          "J401"
+        ],
+        "J401_FPGA38": [
+          "J401"
+        ],
+        "J401_FPGA39": [
+          "J401"
+        ],
+        "J401_FPGA40": [
+          "J401"
+        ],
+        "J401_FPGA41": [
+          "J401"
+        ],
+        "J401_FPGA42": [
+          "J401"
+        ],
+        "J401_FPGA43": [
+          "J401"
+        ],
+        "J401_FPGA44": [
+          "J401"
+        ],
+        "J401_FPGA45": [
+          "J401"
+        ],
+        "J401_FPGA46": [
+          "J401"
+        ],
+        "J401_FPGA47": [
+          "J401"
+        ],
+        "J401_FPGA48": [
+          "J401"
+        ],
+        "J401_FPGA49": [
+          "J401"
+        ],
+        "J401_FPGA50": [
+          "J401"
+        ],
+        "J401_FPGA51": [
+          "J401"
+        ],
+        "J401_FPGA52": [
+          "J401"
+        ],
+        "J401_FPGA53": [
+          "J401"
+        ],
+        "J401_FPGA54": [
+          "J401"
+        ],
+        "J401_FPGA55": [
+          "J401"
+        ],
+        "J401_FPGA56": [
+          "J401"
+        ],
+        "J401_FPGA57": [
+          "J401"
+        ],
+        "J401_FPGA58": [
+          "J401"
+        ],
+        "J401_FPGA59": [
+          "J401"
+        ],
+        "J401_FPGA60": [
+          "J401"
+        ],
+        "J401_FPGA61": [
+          "J401"
+        ],
+        "J401_FPGA62": [
+          "J401"
+        ],
+        "J401_FPGA63": [
+          "J401"
+        ],
+        "J401_FPGA64": [
+          "J401"
+        ],
+        "J401_FPGA65": [
+          "J401"
+        ],
+        "J401_FPGA66": [
+          "J401"
+        ],
+        "J401_FPGA67": [
+          "J401"
+        ],
+        "J401_FPGA68": [
+          "J401"
+        ],
+        "J401_FPGA69": [
+          "J401"
+        ],
+        "J401_FPGA70": [
+          "J401"
+        ],
+        "J401_FPGA71": [
+          "J401"
+        ],
+        "J401_FPGA72": [
+          "J401"
+        ],
+        "J401_FPGA73": [
+          "J401"
+        ],
+        "J401_FPGA74": [
+          "J401"
+        ],
+        "J401_FPGA75": [
+          "J401"
+        ],
+        "J401_FPGA76": [
+          "J401"
+        ],
+        "J401_FPGA77": [
+          "J401"
+        ],
+        "J401_FPGA78": [
+          "J401"
+        ],
+        "J401_FPGA79": [
+          "J401"
+        ],
+        "J401_FPGA80": [
+          "J401"
+        ],
+        "J401_FPGA81": [
+          "J401"
+        ],
+        "J401_FPGA82": [
+          "J401"
+        ],
+        "J401_FPGA83": [
+          "J401"
+        ],
+        "J401_FPGA84": [
+          "J401"
+        ],
+        "J401_FPGA85": [
+          "J401"
+        ],
+        "J401_FPGA86": [
+          "J401"
+        ],
+        "J401_FPGA87": [
+          "J401"
+        ],
+        "J401_FPGA88": [
+          "J401"
+        ],
+        "J401_FPGA89": [
+          "J401"
+        ],
+        "J401_FPGA90": [
+          "J401"
+        ],
+        "J401_FPGA91": [
+          "J401"
+        ],
+        "J401_FPGA92": [
+          "J401"
+        ],
+        "J401_FPGA93": [
+          "J401"
+        ],
+        "J401_FPGA94": [
+          "J401"
+        ],
+        "J401_FPGA95": [
+          "J401"
+        ],
+        "J401_FPGA96": [
+          "J401"
+        ],
+        "J401_FPGA97": [
+          "J401"
+        ],
+        "J401_FPGA98": [
+          "J401"
+        ],
+        "J401_FPGA99": [
+          "J401"
+        ],
+        "J401_FPGA100": [
+          "J401"
+        ],
+        "J401_FPGA101": [
+          "J401"
+        ],
+        "J401_FPGA102": [
+          "J401"
+        ],
+        "J401_FPGA103": [
+          "J401"
+        ],
+        "J401_FPGA104": [
+          "J401"
+        ],
+        "J401_FPGA105": [
+          "J401"
+        ],
+        "J401_FPGA106": [
+          "J401"
+        ],
+        "J401_FPGA107": [
+          "J401"
+        ],
+        "J401_FPGA108": [
+          "J401"
+        ],
+        "J401_FPGA109": [
+          "J401"
+        ],
+        "J401_FPGA110": [
+          "J401"
+        ],
+        "J401_FPGA111": [
+          "J401"
+        ],
+        "J401_FPGA112": [
+          "J401"
+        ],
+        "J401_FPGA113": [
+          "J401"
+        ],
+        "J401_FPGA114": [
+          "J401"
+        ],
+        "J401_FPGA115": [
+          "J401"
+        ],
+        "J401_FPGA116": [
+          "J401"
+        ],
+        "J402_FPGA0": [
+          "J402"
+        ],
+        "J402_FPGA1": [
+          "J402"
+        ],
+        "J402_FPGA2": [
+          "J402"
+        ],
+        "J402_FPGA3": [
+          "J402"
+        ],
+        "J402_FPGA4": [
+          "J402"
+        ],
+        "J402_FPGA5": [
+          "J402"
+        ],
+        "J402_FPGA6": [
+          "J402"
+        ],
+        "J402_FPGA7": [
+          "J402"
+        ],
+        "J402_FPGA8": [
+          "J402"
+        ],
+        "J402_FPGA9": [
+          "J402"
+        ],
+        "J402_FPGA10": [
+          "J402"
+        ],
+        "J402_FPGA11": [
+          "J402"
+        ],
+        "J402_FPGA12": [
+          "J402"
+        ],
+        "J402_FPGA13": [
+          "J402"
+        ],
+        "J402_FPGA14": [
+          "J402"
+        ],
+        "J402_FPGA15": [
+          "J402"
+        ],
+        "J402_FPGA16": [
+          "J402"
+        ],
+        "J402_FPGA17": [
+          "J402"
+        ],
+        "J402_FPGA18": [
+          "J402"
+        ],
+        "J402_FPGA19": [
+          "J402"
+        ],
+        "J402_FPGA20": [
+          "J402"
+        ],
+        "J402_FPGA21": [
+          "J402"
+        ],
+        "J402_FPGA22": [
+          "J402"
+        ],
+        "J402_FPGA23": [
+          "J402"
+        ],
+        "J402_FPGA24": [
+          "J402"
+        ],
+        "J402_FPGA25": [
+          "J402"
+        ],
+        "J402_FPGA26": [
+          "J402"
+        ],
+        "J402_FPGA27": [
+          "J402"
+        ],
+        "J402_FPGA28": [
+          "J402"
+        ],
+        "J402_FPGA29": [
+          "J402"
+        ],
+        "J402_FPGA30": [
+          "J402"
+        ],
+        "J402_FPGA31": [
+          "J402"
+        ],
+        "J402_FPGA32": [
+          "J402"
+        ],
+        "J402_FPGA33": [
+          "J402"
+        ],
+        "J402_FPGA34": [
+          "J402"
+        ],
+        "J402_FPGA35": [
+          "J402"
+        ],
+        "J402_FPGA36": [
+          "J402"
+        ],
+        "J402_FPGA37": [
+          "J402"
+        ],
+        "J402_FPGA38": [
+          "J402"
+        ],
+        "J402_FPGA39": [
+          "J402"
+        ],
+        "J402_FPGA40": [
+          "J402"
+        ],
+        "J402_FPGA41": [
+          "J402"
+        ],
+        "J402_FPGA42": [
+          "J402"
+        ],
+        "J402_FPGA43": [
+          "J402"
+        ],
+        "J402_FPGA44": [
+          "J402"
+        ],
+        "J402_FPGA45": [
+          "J402"
+        ],
+        "J402_FPGA46": [
+          "J402"
+        ],
+        "J402_FPGA47": [
+          "J402"
+        ],
+        "J402_FPGA48": [
+          "J402"
+        ],
+        "J402_FPGA49": [
+          "J402"
+        ],
+        "J402_FPGA50": [
+          "J402"
+        ],
+        "J402_FPGA51": [
+          "J402"
+        ],
+        "J402_FPGA52": [
+          "J402"
+        ],
+        "J402_FPGA53": [
+          "J402"
+        ],
+        "J402_FPGA54": [
+          "J402"
+        ],
+        "J402_FPGA55": [
+          "J402"
+        ],
+        "J402_FPGA56": [
+          "J402"
+        ],
+        "J402_FPGA57": [
+          "J402"
+        ],
+        "J402_FPGA58": [
+          "J402"
+        ],
+        "J402_FPGA59": [
+          "J402"
+        ],
+        "J402_FPGA60": [
+          "J402"
+        ],
+        "J402_FPGA61": [
+          "J402"
+        ],
+        "J402_FPGA62": [
+          "J402"
+        ],
+        "J402_FPGA63": [
+          "J402"
+        ],
+        "J402_FPGA64": [
+          "J402"
+        ],
+        "J402_FPGA65": [
+          "J402"
+        ],
+        "LA_GTX_CLK": [
+          "J402"
+        ],
+        "LA_INT_N": [
+          "J402"
+        ],
+        "LA_MDC": [
+          "J402"
+        ],
+        "LA_MDIO": [
+          "J402"
+        ],
+        "LA_RESET_N": [
+          "J402"
+        ],
+        "LA_RX_CLK": [
+          "J402"
+        ],
+        "LA_RX_CTRL": [
+          "J402"
+        ],
+        "LA_RX_D0": [
+          "J402"
+        ],
+        "LA_RX_D1": [
+          "J402"
+        ],
+        "LA_RX_D2": [
+          "J402"
+        ],
+        "LA_RX_D3": [
+          "J402"
+        ],
+        "LA_TX_CTRL": [
+          "J402"
+        ],
+        "LA_TX_D0": [
+          "J402"
+        ],
+        "LA_TX_D1": [
+          "J402"
+        ],
+        "LA_TX_D2": [
+          "J402"
+        ],
+        "LA_TX_D3": [
+          "J402"
+        ],
+        "LB_GTX_CLK": [
+          "J402"
+        ],
+        "LB_INT_N": [
+          "J402"
+        ],
+        "LB_MDC": [
+          "J402"
+        ],
+        "LB_MDIO": [
+          "J402"
+        ],
+        "LB_RESET_N": [
+          "J402"
+        ],
+        "LB_RX_CLK": [
+          "J402"
+        ],
+        "LB_RX_CTRL": [
+          "J402"
+        ],
+        "LB_RX_D0": [
+          "J402"
+        ],
+        "LB_RX_D1": [
+          "J402"
+        ],
+        "LB_RX_D2": [
+          "J402"
+        ],
+        "LB_RX_D3": [
+          "J402"
+        ],
+        "LB_TX_CTRL": [
+          "J402"
+        ],
+        "LB_TX_D0": [
+          "J402"
+        ],
+        "LB_TX_D1": [
+          "J402"
+        ],
+        "LB_TX_D2": [
+          "J402"
+        ],
+        "LB_TX_D3": [
+          "J402"
+        ],
+        "MGTPRXN0": [
+          "J402"
+        ],
+        "MGTPRXN1": [
+          "J402"
+        ],
+        "MGTPRXN2": [
+          "J402"
+        ],
+        "MGTPRXP0": [
+          "J402"
+        ],
+        "MGTPRXP1": [
+          "J402"
+        ],
+        "MGTPRXP2": [
+          "J402"
+        ],
+        "MGTPTXN0": [
+          "J402"
+        ],
+        "MGTPTXN1": [
+          "J402"
+        ],
+        "MGTPTXN2": [
+          "J402"
+        ],
+        "MGTPTXP0": [
+          "J402"
+        ],
+        "MGTPTXP1": [
+          "J402"
+        ],
+        "MGTPTXP2": [
+          "J402"
+        ],
+        "MGTREFCLK1N": [
+          "J402"
+        ],
+        "MGTREFCLK1P": [
+          "J402"
+        ],
+        "MGTRREF": [
+          "U94"
+        ],
+        "NET_GTX_CLK": [
+          "J401"
+        ],
+        "NET_INT_N": [
+          "J401"
+        ],
+        "NET_MDC": [
+          "J401"
+        ],
+        "NET_MDIO": [
+          "J401"
+        ],
+        "NET_RESET_N": [
+          "J401"
+        ],
+        "NET_RX_CLK": [
+          "J401"
+        ],
+        "NET_RX_CTRL": [
+          "J401"
+        ],
+        "NET_RX_D0": [
+          "J401"
+        ],
+        "NET_RX_D1": [
+          "J401"
+        ],
+        "NET_RX_D2": [
+          "J401"
+        ],
+        "NET_RX_D3": [
+          "J401"
+        ],
+        "NET_TX_CTRL": [
+          "J401"
+        ],
+        "NET_TX_D0": [
+          "J401"
+        ],
+        "NET_TX_D1": [
+          "J401"
+        ],
+        "NET_TX_D2": [
+          "J401"
+        ],
+        "NET_TX_D3": [
+          "J401"
+        ],
+        "PCIE_PERST_N": [
+          "U93"
+        ],
+        "PCIE_REF_N": [
+          "U95"
+        ],
+        "PCIE_REF_P": [
+          "U95"
+        ],
+        "PCIE_RX_N": [
+          "J401"
+        ],
+        "PCIE_RX_P": [
+          "J401"
+        ],
+        "POWER_GOOD": [
+          "J401"
+        ],
+        "RESET": [
+          "J401"
+        ],
+        "SUP_CS_N": [
+          "U11"
+        ],
+        "SUP_IRQ_N": [
+          "U12"
+        ],
+        "SUP_MISO": [
+          "U11"
+        ],
+        "SUP_MOSI": [
+          "U11"
+        ],
+        "SUP_SCK": [
+          "U11"
+        ],
+        "SYNC_IN": [
+          "J401"
+        ],
+        "THERM_TRIP_N": [
+          "J401"
+        ],
+        "USB_BCLK": [
+          "U15",
+          "U40"
+        ],
+        "USB_FS": [
+          "U15",
+          "U43"
+        ],
+        "USB_PLAY0": [
+          "U10"
+        ],
+        "USB_PLAY1": [
+          "U10"
+        ],
+        "USB_REC0": [
+          "U10"
+        ],
+        "USB_REC1": [
+          "U10"
+        ],
+        "WATCHDOG_OK": [
+          "J401"
+        ]
+      },
+      "pcbNotes": [
+        {
+          "kind": "pcb",
+          "text": "U1   17 bypass assignments in placement.json. Short return to GND.",
+          "references": [
+            "U1",
+            "C569",
+            "C570",
+            "C571",
+            "C572",
+            "C573",
+            "C574",
+            "C575",
+            "C576",
+            "C577",
+            "C578",
+            "C579",
+            "C580",
+            "C581",
+            "C582",
+            "C583",
+            "C584",
+            "C585"
+          ],
+          "evidence": {
+            "supply": "1V0",
+            "return": "GND",
+            "targets": {
+              "C569": "U1.H8",
+              "C570": "U1.H10",
+              "C571": "U1.J7",
+              "C572": "U1.J9",
+              "C573": "U1.K8",
+              "C574": "U1.L7",
+              "C575": "U1.M8",
+              "C576": "U1.N7",
+              "C577": "U1.P8",
+              "C578": "U1.P10",
+              "C579": "U1.R7",
+              "C580": "U1.R9",
+              "C581": "U1.T8",
+              "C582": "U1.T10",
+              "C583": "U1.H8",
+              "C584": "U1.H8",
+              "C585": "U1.H8"
+            }
+          }
+        },
+        {
+          "kind": "pcb",
+          "text": "C763 at U1.D6, C764 at U1.D10. Short return to GND.",
+          "references": [
+            "U1",
+            "C763",
+            "C764"
+          ],
+          "evidence": {
+            "supply": "MGTAVCC",
+            "return": "GND",
+            "targets": {
+              "C763": "U1.D6",
+              "C764": "U1.D10"
+            }
+          }
+        },
+        {
+          "kind": "pcb",
+          "text": "C765 at U1.B7, C766 at U1.B9. Short return to GND.",
+          "references": [
+            "U1",
+            "C765",
+            "C766"
+          ],
+          "evidence": {
+            "supply": "MGTAVTT",
+            "return": "GND",
+            "targets": {
+              "C765": "U1.B7",
+              "C766": "U1.B9"
+            }
+          }
+        },
+        {
+          "kind": "pcb",
+          "text": "U1  /  Keep C759 and C760 at D7 and C7. Match the PCIe pair.  /  see PCIe transmit path",
+          "references": [
+            "U1"
+          ],
+          "evidence": {
+            "kind": "pcb",
+            "ref": "U1",
+            "text": "Keep C759 and C760 at D7 and C7. Match the PCIe pair.",
+            "source": "PCIe transmit path",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        }
+      ],
+      "pinNetworks": [
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U1.D7": "MGTPTXP3_216"
+          },
+          "components": [
+            "C759"
+          ],
+          "across": [],
+          "branches": {
+            "U1.D7": [
+              "C759"
+            ]
+          },
+          "wirePaths": {
+            "PCIE_TX_P": [
+              "C759.1",
+              "U1.D7"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U1.C7": "MGTPTXN3_216"
+          },
+          "components": [
+            "C760"
+          ],
+          "across": [],
+          "branches": {
+            "U1.C7": [
+              "C760"
+            ]
+          },
+          "wirePaths": {
+            "PCIE_TX_N": [
+              "C760.1",
+              "U1.C7"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U1.U22": "IO_L3P_T0_DQS_PUDC_B_14"
+          },
+          "components": [
+            "R233"
+          ],
+          "across": [],
+          "branches": {
+            "U1.U22": [
+              "R233"
+            ]
+          },
+          "wirePaths": {
+            "PUDC_B": [
+              "R233.1",
+              "U1.U22"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U1.U12": "INIT_B_0"
+          },
+          "components": [
+            "R234"
+          ],
+          "across": [],
+          "branches": {
+            "U1.U12": [
+              "R234"
+            ]
+          },
+          "wirePaths": {
+            "CFG_INIT_B": [
+              "R234.1",
+              "U1.U12"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U1.N12": "PROGRAM_B_0"
+          },
+          "components": [
+            "R235"
+          ],
+          "across": [],
+          "branches": {
+            "U1.N12": [
+              "R235"
+            ]
+          },
+          "wirePaths": {
+            "CFG_PROGRAM_B": [
+              "R235.1",
+              "U1.N12"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U1.G11": "DONE_0"
+          },
+          "components": [
+            "R236"
+          ],
+          "across": [],
+          "branches": {
+            "U1.G11": [
+              "R236"
+            ]
+          },
+          "wirePaths": {
+            "CFG_DONE": [
+              "R236.1",
+              "U1.G11"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U1.H8": "VCCINT",
+            "U1.H10": "VCCINT",
+            "U1.J7": "VCCINT",
+            "U1.J9": "VCCINT",
+            "U1.J11": "VCCBRAM",
+            "U1.K8": "VCCINT",
+            "U1.L7": "VCCINT",
+            "U1.L11": "VCCBRAM",
+            "U1.M8": "VCCINT",
+            "U1.N7": "VCCINT",
+            "U1.N11": "VCCBRAM",
+            "U1.P8": "VCCINT",
+            "U1.P10": "VCCINT",
+            "U1.R7": "VCCINT",
+            "U1.R9": "VCCINT",
+            "U1.T8": "VCCINT",
+            "U1.T10": "VCCINT"
+          },
+          "components": [
+            "C569",
+            "C570",
+            "C571",
+            "C572",
+            "C573",
+            "C574",
+            "C575",
+            "C576",
+            "C577",
+            "C578",
+            "C579",
+            "C580",
+            "C581",
+            "C582",
+            "C583",
+            "C584",
+            "C585"
+          ],
+          "supplyPads": {
+            "C569": "C569.1",
+            "C570": "C570.1",
+            "C571": "C571.1",
+            "C572": "C572.1",
+            "C573": "C573.1",
+            "C574": "C574.1",
+            "C575": "C575.1",
+            "C576": "C576.1",
+            "C577": "C577.1",
+            "C578": "C578.1",
+            "C579": "C579.1",
+            "C580": "C580.1",
+            "C581": "C581.1",
+            "C582": "C582.1",
+            "C583": "C583.1",
+            "C584": "C584.1",
+            "C585": "C585.1"
+          },
+          "targets": {
+            "C569": "U1.H8",
+            "C570": "U1.H10",
+            "C571": "U1.J7",
+            "C572": "U1.J9",
+            "C573": "U1.K8",
+            "C574": "U1.L7",
+            "C575": "U1.M8",
+            "C576": "U1.N7",
+            "C577": "U1.P8",
+            "C578": "U1.P10",
+            "C579": "U1.R7",
+            "C580": "U1.R9",
+            "C581": "U1.T8",
+            "C582": "U1.T10",
+            "C583": "U1.H8",
+            "C584": "U1.H8",
+            "C585": "U1.H8"
+          },
+          "pendingOwners": {},
+          "returnPins": [
+            "U1.A2",
+            "U1.A3",
+            "U1.A5",
+            "U1.A7",
+            "U1.A9",
+            "U1.A11",
+            "U1.A12",
+            "U1.A22",
+            "U1.AA2",
+            "U1.AA12",
+            "U1.AA22",
+            "U1.AB9",
+            "U1.AB19",
+            "U1.B3",
+            "U1.B12",
+            "U1.B19",
+            "U1.C3",
+            "U1.C6",
+            "U1.C10",
+            "U1.C12",
+            "U1.C16",
+            "U1.D3",
+            "U1.D4",
+            "U1.D8",
+            "U1.D12",
+            "U1.D13",
+            "U1.E4",
+            "U1.E5",
+            "U1.E7",
+            "U1.E9",
+            "U1.E11",
+            "U1.E12",
+            "U1.E20",
+            "U1.F5",
+            "U1.F11",
+            "U1.F17",
+            "U1.G5",
+            "U1.G6",
+            "U1.G7",
+            "U1.G8",
+            "U1.G9",
+            "U1.G10",
+            "U1.G12",
+            "U1.G14",
+            "U1.H1",
+            "U1.H7",
+            "U1.H9",
+            "U1.H11",
+            "U1.H21",
+            "U1.J8",
+            "U1.J10",
+            "U1.J12",
+            "U1.J18",
+            "U1.K5",
+            "U1.K7",
+            "U1.K9",
+            "U1.K11",
+            "U1.K15",
+            "U1.L2",
+            "U1.L8",
+            "U1.L9",
+            "U1.L10",
+            "U1.L22",
+            "U1.M7",
+            "U1.M9",
+            "U1.M10",
+            "U1.M11",
+            "U1.M19",
+            "U1.N6",
+            "U1.N8",
+            "U1.N16",
+            "U1.P3",
+            "U1.P7",
+            "U1.P9",
+            "U1.P11",
+            "U1.P13",
+            "U1.R8",
+            "U1.R10",
+            "U1.R12",
+            "U1.R20",
+            "U1.T7",
+            "U1.T9",
+            "U1.T11",
+            "U1.T17",
+            "U1.U4",
+            "U1.U8",
+            "U1.U9",
+            "U1.U10",
+            "U1.U14",
+            "U1.V1",
+            "U1.V11",
+            "U1.V21",
+            "U1.W8",
+            "U1.W18",
+            "U1.Y5",
+            "U1.Y15",
+            "U6.B1",
+            "U6.B3",
+            "U6.C1",
+            "U6.E5"
+          ],
+          "rail": "1V0",
+          "return": "GND",
+          "wirePaths": {},
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U1.A17": "VCCO_16",
+            "U1.AA7": "VCCO_34",
+            "U1.AA17": "VCCO_13",
+            "U1.AB4": "VCCO_34",
+            "U1.AB14": "VCCO_13",
+            "U1.B14": "VCCO_16",
+            "U1.C1": "VCCO_35",
+            "U1.C21": "VCCO_16",
+            "U1.D18": "VCCO_16",
+            "U1.E15": "VCCO_16",
+            "U1.F2": "VCCO_35",
+            "U1.F12": "VCCO_0",
+            "U1.F22": "VCCO_16",
+            "U1.G19": "VCCO_15",
+            "U1.H6": "VCCO_35",
+            "U1.H12": "VCCAUX",
+            "U1.H16": "VCCO_15",
+            "U1.J3": "VCCO_35",
+            "U1.J13": "VCCO_15",
+            "U1.K10": "VCCADC_0",
+            "U1.K12": "VCCAUX",
+            "U1.K20": "VCCO_15",
+            "U1.L17": "VCCO_15",
+            "U1.M4": "VCCO_35",
+            "U1.M12": "VCCAUX",
+            "U1.M14": "VCCO_14",
+            "U1.N1": "VCCO_35",
+            "U1.N21": "VCCO_15",
+            "U1.P12": "VCCAUX",
+            "U1.P18": "VCCO_14",
+            "U1.R5": "VCCO_34",
+            "U1.R11": "VCCAUX",
+            "U1.R15": "VCCO_14",
+            "U1.T2": "VCCO_34",
+            "U1.T12": "VCCO_0",
+            "U1.T22": "VCCO_14",
+            "U1.U11": "M0_0",
+            "U1.U19": "VCCO_14",
+            "U1.V6": "VCCO_34",
+            "U1.V16": "VCCO_13",
+            "U1.W3": "VCCO_34",
+            "U1.W13": "VCCO_13",
+            "U1.Y10": "VCCO_13",
+            "U1.Y20": "VCCO_14",
+            "U6.B4": "VCC",
+            "U6.D1": "VCCQ",
+            "U6.E4": "VCCQ"
+          },
+          "components": [
+            "C556",
+            "C557",
+            "C558",
+            "C559",
+            "C560",
+            "C561",
+            "C562",
+            "C563",
+            "C564",
+            "C565",
+            "C566",
+            "C567",
+            "C568",
+            "C589",
+            "C590",
+            "C591",
+            "C592"
+          ],
+          "supplyPads": {
+            "C556": "C556.1",
+            "C557": "C557.1",
+            "C558": "C558.1",
+            "C559": "C559.1",
+            "C560": "C560.1",
+            "C561": "C561.1",
+            "C562": "C562.1",
+            "C563": "C563.1",
+            "C564": "C564.1",
+            "C565": "C565.1",
+            "C566": "C566.1",
+            "C567": "C567.1",
+            "C568": "C568.1",
+            "C589": "C589.1",
+            "C590": "C590.1",
+            "C591": "C591.1",
+            "C592": "C592.1"
+          },
+          "targets": {
+            "C556": "U1.H12",
+            "C557": "U1.K10",
+            "C558": "U1.K12",
+            "C559": "U1.M12",
+            "C560": "U1.P12",
+            "C561": "U1.R11",
+            "C562": "U1.A17",
+            "C563": "U1.D18",
+            "C564": "U1.J3",
+            "C565": "U1.P18",
+            "C566": "U1.H12",
+            "C567": "U1.H12",
+            "C568": "U1.H12",
+            "C589": "U6.B4",
+            "C590": "U6.D1",
+            "C591": "U6.E4",
+            "C592": "U6.B4"
+          },
+          "pendingOwners": {},
+          "returnPins": [
+            "U1.A2",
+            "U1.A3",
+            "U1.A5",
+            "U1.A7",
+            "U1.A9",
+            "U1.A11",
+            "U1.A12",
+            "U1.A22",
+            "U1.AA2",
+            "U1.AA12",
+            "U1.AA22",
+            "U1.AB9",
+            "U1.AB19",
+            "U1.B3",
+            "U1.B12",
+            "U1.B19",
+            "U1.C3",
+            "U1.C6",
+            "U1.C10",
+            "U1.C12",
+            "U1.C16",
+            "U1.D3",
+            "U1.D4",
+            "U1.D8",
+            "U1.D12",
+            "U1.D13",
+            "U1.E4",
+            "U1.E5",
+            "U1.E7",
+            "U1.E9",
+            "U1.E11",
+            "U1.E12",
+            "U1.E20",
+            "U1.F5",
+            "U1.F11",
+            "U1.F17",
+            "U1.G5",
+            "U1.G6",
+            "U1.G7",
+            "U1.G8",
+            "U1.G9",
+            "U1.G10",
+            "U1.G12",
+            "U1.G14",
+            "U1.H1",
+            "U1.H7",
+            "U1.H9",
+            "U1.H11",
+            "U1.H21",
+            "U1.J8",
+            "U1.J10",
+            "U1.J12",
+            "U1.J18",
+            "U1.K5",
+            "U1.K7",
+            "U1.K9",
+            "U1.K11",
+            "U1.K15",
+            "U1.L2",
+            "U1.L8",
+            "U1.L9",
+            "U1.L10",
+            "U1.L22",
+            "U1.M7",
+            "U1.M9",
+            "U1.M10",
+            "U1.M11",
+            "U1.M19",
+            "U1.N6",
+            "U1.N8",
+            "U1.N16",
+            "U1.P3",
+            "U1.P7",
+            "U1.P9",
+            "U1.P11",
+            "U1.P13",
+            "U1.R8",
+            "U1.R10",
+            "U1.R12",
+            "U1.R20",
+            "U1.T7",
+            "U1.T9",
+            "U1.T11",
+            "U1.T17",
+            "U1.U4",
+            "U1.U8",
+            "U1.U9",
+            "U1.U10",
+            "U1.U14",
+            "U1.V1",
+            "U1.V11",
+            "U1.V21",
+            "U1.W8",
+            "U1.W18",
+            "U1.Y5",
+            "U1.Y15",
+            "U6.B1",
+            "U6.B3",
+            "U6.C1",
+            "U6.E5"
+          ],
+          "rail": "1V8",
+          "return": "GND",
+          "wirePaths": {},
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U1.D6": "MGTAVCC",
+            "U1.D10": "MGTAVCC",
+            "U1.E8": "MGTAVCC",
+            "U1.F7": "MGTAVCC",
+            "U1.F9": "MGTAVCC"
+          },
+          "components": [
+            "C763",
+            "C764"
+          ],
+          "supplyPads": {
+            "C763": "C763.1",
+            "C764": "C764.1"
+          },
+          "targets": {
+            "C763": "U1.D6",
+            "C764": "U1.D10"
+          },
+          "pendingOwners": {},
+          "returnPins": [
+            "U1.A2",
+            "U1.A3",
+            "U1.A5",
+            "U1.A7",
+            "U1.A9",
+            "U1.A11",
+            "U1.A12",
+            "U1.A22",
+            "U1.AA2",
+            "U1.AA12",
+            "U1.AA22",
+            "U1.AB9",
+            "U1.AB19",
+            "U1.B3",
+            "U1.B12",
+            "U1.B19",
+            "U1.C3",
+            "U1.C6",
+            "U1.C10",
+            "U1.C12",
+            "U1.C16",
+            "U1.D3",
+            "U1.D4",
+            "U1.D8",
+            "U1.D12",
+            "U1.D13",
+            "U1.E4",
+            "U1.E5",
+            "U1.E7",
+            "U1.E9",
+            "U1.E11",
+            "U1.E12",
+            "U1.E20",
+            "U1.F5",
+            "U1.F11",
+            "U1.F17",
+            "U1.G5",
+            "U1.G6",
+            "U1.G7",
+            "U1.G8",
+            "U1.G9",
+            "U1.G10",
+            "U1.G12",
+            "U1.G14",
+            "U1.H1",
+            "U1.H7",
+            "U1.H9",
+            "U1.H11",
+            "U1.H21",
+            "U1.J8",
+            "U1.J10",
+            "U1.J12",
+            "U1.J18",
+            "U1.K5",
+            "U1.K7",
+            "U1.K9",
+            "U1.K11",
+            "U1.K15",
+            "U1.L2",
+            "U1.L8",
+            "U1.L9",
+            "U1.L10",
+            "U1.L22",
+            "U1.M7",
+            "U1.M9",
+            "U1.M10",
+            "U1.M11",
+            "U1.M19",
+            "U1.N6",
+            "U1.N8",
+            "U1.N16",
+            "U1.P3",
+            "U1.P7",
+            "U1.P9",
+            "U1.P11",
+            "U1.P13",
+            "U1.R8",
+            "U1.R10",
+            "U1.R12",
+            "U1.R20",
+            "U1.T7",
+            "U1.T9",
+            "U1.T11",
+            "U1.T17",
+            "U1.U4",
+            "U1.U8",
+            "U1.U9",
+            "U1.U10",
+            "U1.U14",
+            "U1.V1",
+            "U1.V11",
+            "U1.V21",
+            "U1.W8",
+            "U1.W18",
+            "U1.Y5",
+            "U1.Y15",
+            "U6.B1",
+            "U6.B3",
+            "U6.C1",
+            "U6.E5"
+          ],
+          "rail": "MGTAVCC",
+          "return": "GND",
+          "wirePaths": {},
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U1.B5": "MGTAVTT",
+            "U1.B7": "MGTAVTT",
+            "U1.B9": "MGTAVTT",
+            "U1.B11": "MGTAVTT",
+            "U1.C4": "MGTAVTT",
+            "U1.C8": "MGTAVTT"
+          },
+          "components": [
+            "C765",
+            "C766"
+          ],
+          "supplyPads": {
+            "C765": "C765.1",
+            "C766": "C766.1"
+          },
+          "targets": {
+            "C765": "U1.B7",
+            "C766": "U1.B9"
+          },
+          "pendingOwners": {},
+          "returnPins": [
+            "U1.A2",
+            "U1.A3",
+            "U1.A5",
+            "U1.A7",
+            "U1.A9",
+            "U1.A11",
+            "U1.A12",
+            "U1.A22",
+            "U1.AA2",
+            "U1.AA12",
+            "U1.AA22",
+            "U1.AB9",
+            "U1.AB19",
+            "U1.B3",
+            "U1.B12",
+            "U1.B19",
+            "U1.C3",
+            "U1.C6",
+            "U1.C10",
+            "U1.C12",
+            "U1.C16",
+            "U1.D3",
+            "U1.D4",
+            "U1.D8",
+            "U1.D12",
+            "U1.D13",
+            "U1.E4",
+            "U1.E5",
+            "U1.E7",
+            "U1.E9",
+            "U1.E11",
+            "U1.E12",
+            "U1.E20",
+            "U1.F5",
+            "U1.F11",
+            "U1.F17",
+            "U1.G5",
+            "U1.G6",
+            "U1.G7",
+            "U1.G8",
+            "U1.G9",
+            "U1.G10",
+            "U1.G12",
+            "U1.G14",
+            "U1.H1",
+            "U1.H7",
+            "U1.H9",
+            "U1.H11",
+            "U1.H21",
+            "U1.J8",
+            "U1.J10",
+            "U1.J12",
+            "U1.J18",
+            "U1.K5",
+            "U1.K7",
+            "U1.K9",
+            "U1.K11",
+            "U1.K15",
+            "U1.L2",
+            "U1.L8",
+            "U1.L9",
+            "U1.L10",
+            "U1.L22",
+            "U1.M7",
+            "U1.M9",
+            "U1.M10",
+            "U1.M11",
+            "U1.M19",
+            "U1.N6",
+            "U1.N8",
+            "U1.N16",
+            "U1.P3",
+            "U1.P7",
+            "U1.P9",
+            "U1.P11",
+            "U1.P13",
+            "U1.R8",
+            "U1.R10",
+            "U1.R12",
+            "U1.R20",
+            "U1.T7",
+            "U1.T9",
+            "U1.T11",
+            "U1.T17",
+            "U1.U4",
+            "U1.U8",
+            "U1.U9",
+            "U1.U10",
+            "U1.U14",
+            "U1.V1",
+            "U1.V11",
+            "U1.V21",
+            "U1.W8",
+            "U1.W18",
+            "U1.Y5",
+            "U1.Y15",
+            "U6.B1",
+            "U6.B3",
+            "U6.C1",
+            "U6.E5"
+          ],
+          "rail": "MGTAVTT",
+          "return": "GND",
+          "wirePaths": {},
+          "wirePathsVerified": true
+        }
+      ],
+      "source": "schematic"
+    },
+    {
+      "id": "fc763b722e02",
+      "name": "SAI audio",
+      "blocks": [
+        "U10"
+      ],
+      "anchors": [
+        "U10"
+      ],
+      "references": [
+        "C369",
+        "C370",
+        "U10"
+      ],
+      "circuitSheets": [
+        "Audio"
+      ],
+      "interfaces": {
+        "MCU_USB_PLAY0": [
+          "U2"
+        ],
+        "MCU_USB_PLAY1": [
+          "U2"
+        ],
+        "MCU_USB_REC0": [
+          "U2"
+        ],
+        "MCU_USB_REC1": [
+          "U2"
+        ],
+        "USB_PLAY0": [
+          "U1"
+        ],
+        "USB_PLAY1": [
+          "U1"
+        ],
+        "USB_REC0": [
+          "U1"
+        ],
+        "USB_REC1": [
+          "U1"
+        ]
+      },
+      "pcbNotes": [],
+      "pinNetworks": [
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U10.15": "VCCB"
+          },
+          "components": [
+            "C369"
+          ],
+          "supplyPads": {
+            "C369": "C369.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "U10.1",
+            "U10.2",
+            "U10.9",
+            "U10.10"
+          ],
+          "rail": "1V8",
+          "return": "GND",
+          "wirePaths": {
+            "1V8": [
+              "C369.1",
+              "U10.15"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U10.7": "DIR3",
+            "U10.8": "DIR4",
+            "U10.16": "VCCA"
+          },
+          "components": [
+            "C370"
+          ],
+          "supplyPads": {
+            "C370": "C370.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "U10.1",
+            "U10.2",
+            "U10.9",
+            "U10.10"
+          ],
+          "rail": "3V3",
+          "return": "GND",
+          "wirePaths": {},
+          "wirePathsVerified": true
+        }
+      ],
+      "source": "schematic"
+    },
+    {
+      "id": "1966758d720b",
+      "name": "Supervisor SPI",
+      "blocks": [
+        "U11"
+      ],
+      "anchors": [
+        "U11"
+      ],
+      "references": [
+        "C371",
+        "C372",
+        "U11"
+      ],
+      "circuitSheets": [
+        "Audio"
+      ],
+      "interfaces": {
+        "MCU_SUP_CS_N": [
+          "U2"
+        ],
+        "MCU_SUP_MISO": [
+          "U2"
+        ],
+        "MCU_SUP_MOSI": [
+          "U2"
+        ],
+        "MCU_SUP_SCK": [
+          "U2"
+        ],
+        "SUP_CS_N": [
+          "U1"
+        ],
+        "SUP_MISO": [
+          "U1"
+        ],
+        "SUP_MOSI": [
+          "U1"
+        ],
+        "SUP_SCK": [
+          "U1"
+        ]
+      },
+      "pcbNotes": [],
+      "pinNetworks": [
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U11.15": "VCCB"
+          },
+          "components": [
+            "C371"
+          ],
+          "supplyPads": {
+            "C371": "C371.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "U11.8",
+            "U11.9",
+            "U11.10"
+          ],
+          "rail": "1V8",
+          "return": "GND",
+          "wirePaths": {
+            "1V8": [
+              "C371.1",
+              "U11.15"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U11.1": "DIR1",
+            "U11.2": "DIR2",
+            "U11.7": "DIR3",
+            "U11.16": "VCCA"
+          },
+          "components": [
+            "C372"
+          ],
+          "supplyPads": {
+            "C372": "C372.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "U11.8",
+            "U11.9",
+            "U11.10"
+          ],
+          "rail": "3V3",
+          "return": "GND",
+          "wirePaths": {},
+          "wirePathsVerified": true
+        }
+      ],
+      "source": "schematic"
+    },
+    {
+      "id": "439346fce670",
+      "name": "Supervision",
+      "blocks": [
+        "U12"
+      ],
+      "anchors": [
+        "U12"
+      ],
+      "references": [
+        "C373",
+        "C374",
+        "U12"
+      ],
+      "circuitSheets": [
+        "Audio"
+      ],
+      "interfaces": {
+        "CTRL_READY": [
+          "J401",
+          "U1"
+        ],
+        "HOST_ALIVE": [
+          "U1"
+        ],
+        "MCU_CTRL_READY": [
+          "U2"
+        ],
+        "MCU_HOST_ALIVE": [
+          "U2"
+        ],
+        "MCU_SUP_IRQ_N": [
+          "U2"
+        ],
+        "SUP_IRQ_N": [
+          "U1"
+        ]
+      },
+      "pcbNotes": [],
+      "pinNetworks": [
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U12.15": "VCCB"
+          },
+          "components": [
+            "C373"
+          ],
+          "supplyPads": {
+            "C373": "C373.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "U12.1",
+            "U12.6",
+            "U12.9",
+            "U12.10"
+          ],
+          "rail": "1V8",
+          "return": "GND",
+          "wirePaths": {
+            "1V8": [
+              "C373.1",
+              "U12.15"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U12.2": "DIR2",
+            "U12.7": "DIR3",
+            "U12.8": "DIR4",
+            "U12.16": "VCCA"
+          },
+          "components": [
+            "C374"
+          ],
+          "supplyPads": {
+            "C374": "C374.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "U12.1",
+            "U12.6",
+            "U12.9",
+            "U12.10"
+          ],
+          "rail": "3V3",
+          "return": "GND",
+          "wirePaths": {},
+          "wirePathsVerified": true
+        }
+      ],
+      "source": "schematic"
+    },
+    {
+      "id": "b406afe12f14",
+      "name": "Converter SPI",
+      "blocks": [
+        "U13"
+      ],
+      "anchors": [
+        "U13"
+      ],
+      "references": [
+        "C375",
+        "C376",
+        "U13"
+      ],
+      "circuitSheets": [
+        "Converter"
+      ],
+      "interfaces": {
+        "CODEC_MISO": [
+          "J401"
+        ],
+        "CODEC_MOSI": [
+          "J401"
+        ],
+        "CODEC_SCK": [
+          "J401"
+        ],
+        "MCU_CODEC_MISO": [
+          "U2"
+        ],
+        "MCU_CODEC_MOSI": [
+          "U2"
+        ],
+        "MCU_CODEC_SCK": [
+          "U2"
+        ]
+      },
+      "pcbNotes": [],
+      "pinNetworks": [
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U13.15": "VCCB"
+          },
+          "components": [
+            "C375"
+          ],
+          "supplyPads": {
+            "C375": "C375.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "U13.6",
+            "U13.7",
+            "U13.9",
+            "U13.10"
+          ],
+          "rail": "1V8",
+          "return": "GND",
+          "wirePaths": {
+            "1V8": [
+              "C375.1",
+              "U13.15"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U13.1": "DIR1",
+            "U13.2": "DIR2",
+            "U13.8": "DIR4",
+            "U13.16": "VCCA"
+          },
+          "components": [
+            "C376"
+          ],
+          "supplyPads": {
+            "C376": "C376.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "U13.6",
+            "U13.7",
+            "U13.9",
+            "U13.10"
+          ],
+          "rail": "3V3",
+          "return": "GND",
+          "wirePaths": {},
+          "wirePathsVerified": true
+        }
+      ],
+      "source": "schematic"
+    },
+    {
+      "id": "c90a23ce28c1",
+      "name": "Converter selects",
+      "blocks": [
+        "U14"
+      ],
+      "anchors": [
+        "U14"
+      ],
+      "references": [
+        "C377",
+        "C378",
+        "U14"
+      ],
+      "circuitSheets": [
+        "Converter"
+      ],
+      "interfaces": {
+        "ADC0_CS_N": [
+          "J401"
+        ],
+        "ADC1_CS_N": [
+          "J401"
+        ],
+        "DAC0_CS_N": [
+          "J401"
+        ],
+        "DAC1_CS_N": [
+          "J401"
+        ],
+        "MCU_ADC0_CS_N": [
+          "U2"
+        ],
+        "MCU_ADC1_CS_N": [
+          "U2"
+        ],
+        "MCU_DAC0_CS_N": [
+          "U2"
+        ],
+        "MCU_DAC1_CS_N": [
+          "U2"
+        ]
+      },
+      "pcbNotes": [],
+      "pinNetworks": [
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U14.15": "VCCB"
+          },
+          "components": [
+            "C377"
+          ],
+          "supplyPads": {
+            "C377": "C377.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "U14.9",
+            "U14.10"
+          ],
+          "rail": "1V8",
+          "return": "GND",
+          "wirePaths": {
+            "1V8": [
+              "C377.1",
+              "U14.15"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U14.1": "DIR1",
+            "U14.2": "DIR2",
+            "U14.7": "DIR3",
+            "U14.8": "DIR4",
+            "U14.16": "VCCA"
+          },
+          "components": [
+            "C378"
+          ],
+          "supplyPads": {
+            "C378": "C378.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "U14.9",
+            "U14.10"
+          ],
+          "rail": "3V3",
+          "return": "GND",
+          "wirePaths": {},
+          "wirePathsVerified": true
+        }
+      ],
+      "source": "schematic"
+    },
+    {
+      "id": "e838eaf18357",
+      "name": "SAI clocks",
+      "blocks": [
+        "U15"
+      ],
+      "anchors": [
+        "U15"
+      ],
+      "references": [
+        "C379",
+        "C380",
+        "U15"
+      ],
+      "circuitSheets": [
+        "Converter"
+      ],
+      "interfaces": {
+        "MCU_USB_BCLK": [
+          "U2"
+        ],
+        "MCU_USB_FS": [
+          "U2"
+        ],
+        "USB_BCLK": [
+          "U1",
+          "U40"
+        ],
+        "USB_FS": [
+          "U1",
+          "U43"
+        ]
+      },
+      "pcbNotes": [],
+      "pinNetworks": [
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U15.15": "VCCB"
+          },
+          "components": [
+            "C379"
+          ],
+          "supplyPads": {
+            "C379": "C379.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "U15.1",
+            "U15.2",
+            "U15.5",
+            "U15.6",
+            "U15.9",
+            "U15.10"
+          ],
+          "rail": "1V8",
+          "return": "GND",
+          "wirePaths": {
+            "1V8": [
+              "C379.1",
+              "U15.15"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U15.7": "DIR3",
+            "U15.8": "DIR4",
+            "U15.16": "VCCA"
+          },
+          "components": [
+            "C380"
+          ],
+          "supplyPads": {
+            "C380": "C380.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "U15.1",
+            "U15.2",
+            "U15.5",
+            "U15.6",
+            "U15.9",
+            "U15.10"
+          ],
+          "rail": "3V3",
+          "return": "GND",
+          "wirePaths": {},
+          "wirePathsVerified": true
+        }
+      ],
+      "source": "schematic"
+    },
+    {
+      "id": "325a90f389d8",
+      "name": "Supervisor and USB",
+      "blocks": [
+        "U2"
+      ],
+      "anchors": [
+        "U2"
+      ],
+      "references": [
+        "C472",
+        "C473",
+        "C474",
+        "C529",
+        "C530",
+        "C531",
+        "C532",
+        "C533",
+        "C534",
+        "C535",
+        "C536",
+        "C537",
+        "C538",
+        "C539",
+        "C540",
+        "C541",
+        "C542",
+        "C543",
+        "C544",
+        "C545",
+        "C546",
+        "C547",
+        "C548",
+        "C549",
+        "C550",
+        "C551",
+        "C552",
+        "C553",
+        "C554",
+        "C555",
+        "C772",
+        "C773",
+        "C774",
+        "U2"
+      ],
+      "circuitSheets": [
+        "Supervisor"
+      ],
+      "interfaces": {
+        "AFE_L_CS_N": [
+          "J401"
+        ],
+        "AFE_L_FAULT_N": [
+          "J401"
+        ],
+        "AFE_MISO": [
+          "J401"
+        ],
+        "AFE_MOSI": [
+          "J401"
+        ],
+        "AFE_R_CS_N": [
+          "J401"
+        ],
+        "AFE_R_FAULT_N": [
+          "J401"
+        ],
+        "AFE_SCK": [
+          "J401"
+        ],
+        "BAY_NTC": [
+          "J401"
+        ],
+        "FAN_PWM_N": [
+          "J401"
+        ],
+        "FAN_TACH": [
+          "J401"
+        ],
+        "J401_STM0": [
+          "J401"
+        ],
+        "J401_STM1": [
+          "J401"
+        ],
+        "J401_STM2": [
+          "J401"
+        ],
+        "J401_STM3": [
+          "J401"
+        ],
+        "J401_STM4": [
+          "J401"
+        ],
+        "J401_STM5": [
+          "J401"
+        ],
+        "J402_STM0": [
+          "J402"
+        ],
+        "J402_STM1": [
+          "J402"
+        ],
+        "J402_STM2": [
+          "J402"
+        ],
+        "J402_STM3": [
+          "J402"
+        ],
+        "J402_STM4": [
+          "J402"
+        ],
+        "J402_STM5": [
+          "J402"
+        ],
+        "J402_STM6": [
+          "J402"
+        ],
+        "J402_STM7": [
+          "J402"
+        ],
+        "J402_STM8": [
+          "J402"
+        ],
+        "J402_STM9": [
+          "J402"
+        ],
+        "J402_STM10": [
+          "J402"
+        ],
+        "J402_STM11": [
+          "J402"
+        ],
+        "J402_STM12": [
+          "J402"
+        ],
+        "J402_STM13": [
+          "J402"
+        ],
+        "J402_STM14": [
+          "J402"
+        ],
+        "J402_STM15": [
+          "J402"
+        ],
+        "J402_STM16": [
+          "J402"
+        ],
+        "J402_STM17": [
+          "J402"
+        ],
+        "J402_STM18": [
+          "J402"
+        ],
+        "J402_STM19": [
+          "J402"
+        ],
+        "J402_STM20": [
+          "J402"
+        ],
+        "J402_STM21": [
+          "J402"
+        ],
+        "J402_STM22": [
+          "J402"
+        ],
+        "J402_STM23": [
+          "J402"
+        ],
+        "J402_STM24": [
+          "J402"
+        ],
+        "J402_STM25": [
+          "J402"
+        ],
+        "J402_STM26": [
+          "J402"
+        ],
+        "J402_STM27": [
+          "J402"
+        ],
+        "J402_STM28": [
+          "J402"
+        ],
+        "J402_STM29": [
+          "J402"
+        ],
+        "J402_STM30": [
+          "J402"
+        ],
+        "J402_STM31": [
+          "J402"
+        ],
+        "J402_STM32": [
+          "J402"
+        ],
+        "J402_STM33": [
+          "J402"
+        ],
+        "J402_STM34": [
+          "J402"
+        ],
+        "J402_STM35": [
+          "J402"
+        ],
+        "J402_STM36": [
+          "J402"
+        ],
+        "J402_STM37": [
+          "J402"
+        ],
+        "J402_STM38": [
+          "J402"
+        ],
+        "J402_STM39": [
+          "J402"
+        ],
+        "J402_STM40": [
+          "J402"
+        ],
+        "J402_STM41": [
+          "J402"
+        ],
+        "J402_STM42": [
+          "J402"
+        ],
+        "J402_STM43": [
+          "J402"
+        ],
+        "J402_STM44": [
+          "J402"
+        ],
+        "J402_STM45": [
+          "J402"
+        ],
+        "J402_STM46": [
+          "J402"
+        ],
+        "J402_STM47": [
+          "J402"
+        ],
+        "J402_STM48": [
+          "J402"
+        ],
+        "J402_STM49": [
+          "J402"
+        ],
+        "J402_STM50": [
+          "J402"
+        ],
+        "J402_STM51": [
+          "J402"
+        ],
+        "J402_STM52": [
+          "J402"
+        ],
+        "J402_STM53": [
+          "J402"
+        ],
+        "J402_STM54": [
+          "J402"
+        ],
+        "J402_STM55": [
+          "J402"
+        ],
+        "J402_STM56": [
+          "J402"
+        ],
+        "J402_STM57": [
+          "J402"
+        ],
+        "J402_STM58": [
+          "J402"
+        ],
+        "J402_STM59": [
+          "J402"
+        ],
+        "J402_STM60": [
+          "J402"
+        ],
+        "J402_STM61": [
+          "J402"
+        ],
+        "J402_STM62": [
+          "J402"
+        ],
+        "J402_STM63": [
+          "J402"
+        ],
+        "J402_STM64": [
+          "J402"
+        ],
+        "J402_STM65": [
+          "J402"
+        ],
+        "J402_STM66": [
+          "J402"
+        ],
+        "J402_STM67": [
+          "J402"
+        ],
+        "J402_STM68": [
+          "J402"
+        ],
+        "J402_STM69": [
+          "J402"
+        ],
+        "J402_STM70": [
+          "J402"
+        ],
+        "J402_STM71": [
+          "J402"
+        ],
+        "J402_STM72": [
+          "J402"
+        ],
+        "J402_STM73": [
+          "J402"
+        ],
+        "J402_STM74": [
+          "J402"
+        ],
+        "J402_STM75": [
+          "J402"
+        ],
+        "J402_STM76": [
+          "J402"
+        ],
+        "J402_STM77": [
+          "J402"
+        ],
+        "J402_STM78": [
+          "J402"
+        ],
+        "J402_STM79": [
+          "J402"
+        ],
+        "J402_STM80": [
+          "J402"
+        ],
+        "J402_STM81": [
+          "J402"
+        ],
+        "J402_STM82": [
+          "J402"
+        ],
+        "J402_STM83": [
+          "J402"
+        ],
+        "J402_STM84": [
+          "J402"
+        ],
+        "J402_STM85": [
+          "J402"
+        ],
+        "LEVEL_ADC": [
+          "J401"
+        ],
+        "LOAD_OE_N": [
+          "U89"
+        ],
+        "LOAD_TCK": [
+          "U89"
+        ],
+        "LOAD_TDI": [
+          "U89"
+        ],
+        "LOAD_TDO": [
+          "U89"
+        ],
+        "LOAD_TMS": [
+          "U89"
+        ],
+        "MCU_ADC0_CS_N": [
+          "U14"
+        ],
+        "MCU_ADC1_CS_N": [
+          "U14"
+        ],
+        "MCU_CODEC_MISO": [
+          "U13"
+        ],
+        "MCU_CODEC_MOSI": [
+          "U13"
+        ],
+        "MCU_CODEC_SCK": [
+          "U13"
+        ],
+        "MCU_CTRL_READY": [
+          "U12"
+        ],
+        "MCU_DAC0_CS_N": [
+          "U14"
+        ],
+        "MCU_DAC1_CS_N": [
+          "U14"
+        ],
+        "MCU_HOST_ALIVE": [
+          "U12"
+        ],
+        "MCU_NRST": [
+          "Group_C354",
+          "J202",
+          "U75"
+        ],
+        "MCU_SUP_CS_N": [
+          "U11"
+        ],
+        "MCU_SUP_IRQ_N": [
+          "U12"
+        ],
+        "MCU_SUP_MISO": [
+          "U11"
+        ],
+        "MCU_SUP_MOSI": [
+          "U11"
+        ],
+        "MCU_SUP_SCK": [
+          "U11"
+        ],
+        "MCU_USB_BCLK": [
+          "U15"
+        ],
+        "MCU_USB_FS": [
+          "U15"
+        ],
+        "MCU_USB_PLAY0": [
+          "U10"
+        ],
+        "MCU_USB_PLAY1": [
+          "U10"
+        ],
+        "MCU_USB_REC0": [
+          "U10"
+        ],
+        "MCU_USB_REC1": [
+          "U10"
+        ],
+        "MCU_WDI": [
+          "U75"
+        ],
+        "PD_SCL": [
+          "J401",
+          "U40"
+        ],
+        "PD_SDA": [
+          "J401",
+          "U40"
+        ],
+        "RADIO_EN": [
+          "J402"
+        ],
+        "SD_CK": [
+          "J401"
+        ],
+        "SD_CMD": [
+          "J402"
+        ],
+        "SD_D0": [
+          "J402"
+        ],
+        "SD_D1": [
+          "J402"
+        ],
+        "SD_D2": [
+          "J402"
+        ],
+        "SD_D3": [
+          "J402"
+        ],
+        "STATUS_DATA": [
+          "J401"
+        ],
+        "STORE_CLK": [
+          "U88"
+        ],
+        "STORE_CS_N": [
+          "U88"
+        ],
+        "STORE_IO0": [
+          "U88"
+        ],
+        "STORE_IO1": [
+          "U88"
+        ],
+        "STORE_IO2": [
+          "U88"
+        ],
+        "STORE_IO3": [
+          "U88"
+        ],
+        "SWCLK": [
+          "J202"
+        ],
+        "SWDIO": [
+          "J202"
+        ],
+        "USB_DM": [
+          "J401"
+        ],
+        "USB_DP": [
+          "J401"
+        ],
+        "WIFI_SETUP_N": [
+          "J401"
+        ]
+      },
+      "pcbNotes": [
+        {
+          "kind": "pcb",
+          "text": "U2   25 bypass assignments in placement.json. Short return to GND.",
+          "references": [
+            "U2",
+            "C529",
+            "C530",
+            "C532",
+            "C533",
+            "C534",
+            "C535",
+            "C536",
+            "C537",
+            "C538",
+            "C539",
+            "C540",
+            "C541",
+            "C542",
+            "C543",
+            "C544",
+            "C545",
+            "C546",
+            "C547",
+            "C548",
+            "C549",
+            "C550",
+            "C553",
+            "C772",
+            "C773",
+            "C774"
+          ],
+          "evidence": {
+            "supply": "3V3",
+            "return": "GND",
+            "targets": {
+              "C529": "U2.F8",
+              "C530": "U2.C1",
+              "C532": "U2.K10",
+              "C533": "U2.K12",
+              "C534": "U2.H6",
+              "C535": "U2.K8",
+              "C536": "U2.F10",
+              "C537": "U2.G6",
+              "C538": "U2.F7",
+              "C539": "U2.H10",
+              "C540": "U2.H12",
+              "C541": "U2.J7",
+              "C542": "U2.F9",
+              "C543": "U2.J11",
+              "C544": "U2.K6",
+              "C545": "U2.L9",
+              "C546": "U2.M10",
+              "C547": "U2.L10",
+              "C548": "U2.F7",
+              "C549": "U2.H12",
+              "C550": "U2.F8",
+              "C553": "U2.J7",
+              "C772": "U2.L8",
+              "C773": "U2.L8",
+              "C774": "U2.C1"
+            }
+          }
+        },
+        {
+          "kind": "pcb",
+          "text": "C551 at U2.J6, C554 at U2.J6. Short return to GND.",
+          "references": [
+            "U2",
+            "C551",
+            "C554"
+          ],
+          "evidence": {
+            "supply": "3V3_A",
+            "return": "GND",
+            "targets": {
+              "C551": "U2.J6",
+              "C554": "U2.J6"
+            }
+          }
+        },
+        {
+          "kind": "pcb",
+          "text": "C552, C555 at U2.J6. Short return to GND.",
+          "references": [
+            "U2",
+            "C552",
+            "C555"
+          ],
+          "evidence": {
+            "supply": "3V3_A",
+            "return": "GND",
+            "supplyPins": [
+              "U2.J6"
+            ],
+            "returnPins": [
+              "U2.A1",
+              "U2.A6",
+              "U2.A8",
+              "U2.A11",
+              "U2.A15",
+              "U2.D3",
+              "U2.D6",
+              "U2.E3",
+              "U2.E8",
+              "U2.E9",
+              "U2.F6",
+              "U2.F15",
+              "U2.G2",
+              "U2.G8",
+              "U2.G10",
+              "U2.G12",
+              "U2.H1",
+              "U2.H2",
+              "U2.H7",
+              "U2.H8",
+              "U2.H9",
+              "U2.H11",
+              "U2.J1",
+              "U2.J5",
+              "U2.J8",
+              "U2.J10",
+              "U2.J12",
+              "U2.J15",
+              "U2.K4",
+              "U2.K7",
+              "U2.K9",
+              "U2.L6",
+              "U2.L11",
+              "U2.M8",
+              "U2.M9",
+              "U2.M15",
+              "U2.P9",
+              "U2.R1",
+              "U2.R6",
+              "U2.R12",
+              "U2.R15"
+            ],
+            "capacitors": [
+              "C552",
+              "C555"
+            ],
+            "terminal": "U2.J6"
+          }
+        },
+        {
+          "kind": "pcb",
+          "text": "C531 at U2.D8. Short return to GND.",
+          "references": [
+            "U2",
+            "C531"
+          ],
+          "evidence": {
+            "supply": "VCAP",
+            "return": "GND",
+            "targets": {
+              "C531": "U2.D8"
+            }
+          }
+        },
+        {
+          "kind": "pcb",
+          "text": "C472, C473, C474 at U2.D8. Short return to GND.",
+          "references": [
+            "U2",
+            "C472",
+            "C473",
+            "C474"
+          ],
+          "evidence": {
+            "supply": "VCAP",
+            "return": "GND",
+            "supplyPins": [
+              "U2.D8"
+            ],
+            "returnPins": [
+              "U2.A1",
+              "U2.A6",
+              "U2.A8",
+              "U2.A11",
+              "U2.A15",
+              "U2.D3",
+              "U2.D6",
+              "U2.E3",
+              "U2.E8",
+              "U2.E9",
+              "U2.F6",
+              "U2.F15",
+              "U2.G2",
+              "U2.G8",
+              "U2.G10",
+              "U2.G12",
+              "U2.H1",
+              "U2.H2",
+              "U2.H7",
+              "U2.H8",
+              "U2.H9",
+              "U2.H11",
+              "U2.J1",
+              "U2.J5",
+              "U2.J8",
+              "U2.J10",
+              "U2.J12",
+              "U2.J15",
+              "U2.K4",
+              "U2.K7",
+              "U2.K9",
+              "U2.L6",
+              "U2.L11",
+              "U2.M8",
+              "U2.M9",
+              "U2.M15",
+              "U2.P9",
+              "U2.R1",
+              "U2.R6",
+              "U2.R12",
+              "U2.R15"
+            ],
+            "capacitors": [
+              "C472",
+              "C473",
+              "C474"
+            ],
+            "terminal": "U2.D8"
+          }
+        }
+      ],
+      "pinNetworks": [
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U2.C1": "VBAT",
+            "U2.D9": "VDD50USB",
+            "U2.F7": "VDD",
+            "U2.F8": "VDD33USB",
+            "U2.F9": "VDD",
+            "U2.F10": "VDD",
+            "U2.G6": "VDD",
+            "U2.G7": "VDDLDO",
+            "U2.G9": "VDDLDO",
+            "U2.H6": "VDD",
+            "U2.H10": "VDD",
+            "U2.H12": "VDDXSPI2",
+            "U2.J7": "VDDLDO",
+            "U2.J9": "VDDLDO",
+            "U2.J11": "VDDXSPI2",
+            "U2.K6": "VDD",
+            "U2.K8": "VDD",
+            "U2.K10": "VDD",
+            "U2.K12": "VDDXSPI2",
+            "U2.L8": "VDDXSPI1",
+            "U2.L9": "VDD",
+            "U2.L10": "VDDXSPI1",
+            "U2.M10": "VDDXSPI1"
+          },
+          "components": [
+            "C529",
+            "C530",
+            "C532",
+            "C533",
+            "C534",
+            "C535",
+            "C536",
+            "C537",
+            "C538",
+            "C539",
+            "C540",
+            "C541",
+            "C542",
+            "C543",
+            "C544",
+            "C545",
+            "C546",
+            "C547",
+            "C548",
+            "C549",
+            "C550",
+            "C553",
+            "C772",
+            "C773",
+            "C774"
+          ],
+          "supplyPads": {
+            "C529": "C529.1",
+            "C530": "C530.1",
+            "C532": "C532.1",
+            "C533": "C533.1",
+            "C534": "C534.1",
+            "C535": "C535.1",
+            "C536": "C536.1",
+            "C537": "C537.1",
+            "C538": "C538.1",
+            "C539": "C539.1",
+            "C540": "C540.1",
+            "C541": "C541.1",
+            "C542": "C542.1",
+            "C543": "C543.1",
+            "C544": "C544.1",
+            "C545": "C545.1",
+            "C546": "C546.1",
+            "C547": "C547.1",
+            "C548": "C548.1",
+            "C549": "C549.1",
+            "C550": "C550.1",
+            "C553": "C553.1",
+            "C772": "C772.1",
+            "C773": "C773.1",
+            "C774": "C774.1"
+          },
+          "targets": {
+            "C529": "U2.F8",
+            "C530": "U2.C1",
+            "C532": "U2.K10",
+            "C533": "U2.K12",
+            "C534": "U2.H6",
+            "C535": "U2.K8",
+            "C536": "U2.F10",
+            "C537": "U2.G6",
+            "C538": "U2.F7",
+            "C539": "U2.H10",
+            "C540": "U2.H12",
+            "C541": "U2.J7",
+            "C542": "U2.F9",
+            "C543": "U2.J11",
+            "C544": "U2.K6",
+            "C545": "U2.L9",
+            "C546": "U2.M10",
+            "C547": "U2.L10",
+            "C548": "U2.F7",
+            "C549": "U2.H12",
+            "C550": "U2.F8",
+            "C553": "U2.J7",
+            "C772": "U2.L8",
+            "C773": "U2.L8",
+            "C774": "U2.C1"
+          },
+          "pendingOwners": {},
+          "returnPins": [
+            "U2.A1",
+            "U2.A6",
+            "U2.A8",
+            "U2.A11",
+            "U2.A15",
+            "U2.D3",
+            "U2.D6",
+            "U2.E3",
+            "U2.E8",
+            "U2.E9",
+            "U2.F6",
+            "U2.F15",
+            "U2.G2",
+            "U2.G8",
+            "U2.G10",
+            "U2.G12",
+            "U2.H1",
+            "U2.H2",
+            "U2.H7",
+            "U2.H8",
+            "U2.H9",
+            "U2.H11",
+            "U2.J1",
+            "U2.J5",
+            "U2.J8",
+            "U2.J10",
+            "U2.J12",
+            "U2.J15",
+            "U2.K4",
+            "U2.K7",
+            "U2.K9",
+            "U2.L6",
+            "U2.L11",
+            "U2.M8",
+            "U2.M9",
+            "U2.M15",
+            "U2.P9",
+            "U2.R1",
+            "U2.R6",
+            "U2.R12",
+            "U2.R15"
+          ],
+          "rail": "3V3",
+          "return": "GND",
+          "wirePaths": {},
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U2.J6": "VDDA",
+            "U2.K5": "VREFP"
+          },
+          "components": [
+            "C551",
+            "C552",
+            "C554",
+            "C555"
+          ],
+          "supplyPads": {
+            "C551": "C551.1",
+            "C552": "C552.1",
+            "C554": "C554.1",
+            "C555": "C555.1"
+          },
+          "targets": {
+            "C551": "U2.J6",
+            "C554": "U2.J6"
+          },
+          "pendingOwners": {},
+          "returnPins": [
+            "U2.A1",
+            "U2.A6",
+            "U2.A8",
+            "U2.A11",
+            "U2.A15",
+            "U2.D3",
+            "U2.D6",
+            "U2.E3",
+            "U2.E8",
+            "U2.E9",
+            "U2.F6",
+            "U2.F15",
+            "U2.G2",
+            "U2.G8",
+            "U2.G10",
+            "U2.G12",
+            "U2.H1",
+            "U2.H2",
+            "U2.H7",
+            "U2.H8",
+            "U2.H9",
+            "U2.H11",
+            "U2.J1",
+            "U2.J5",
+            "U2.J8",
+            "U2.J10",
+            "U2.J12",
+            "U2.J15",
+            "U2.K4",
+            "U2.K7",
+            "U2.K9",
+            "U2.L6",
+            "U2.L11",
+            "U2.M8",
+            "U2.M9",
+            "U2.M15",
+            "U2.P9",
+            "U2.R1",
+            "U2.R6",
+            "U2.R12",
+            "U2.R15"
+          ],
+          "rail": "3V3_A",
+          "return": "GND",
+          "wirePaths": {},
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U2.D8": "DVDD",
+            "U2.E6": "VCAP4",
+            "U2.F11": "VCAP3",
+            "U2.K11": "VCAP2",
+            "U2.L7": "VCAP1"
+          },
+          "components": [
+            "C472",
+            "C473",
+            "C474",
+            "C531"
+          ],
+          "supplyPads": {
+            "C472": "C472.1",
+            "C473": "C473.1",
+            "C474": "C474.1",
+            "C531": "C531.1"
+          },
+          "targets": {
+            "C531": "U2.D8"
+          },
+          "pendingOwners": {},
+          "returnPins": [
+            "U2.A1",
+            "U2.A6",
+            "U2.A8",
+            "U2.A11",
+            "U2.A15",
+            "U2.D3",
+            "U2.D6",
+            "U2.E3",
+            "U2.E8",
+            "U2.E9",
+            "U2.F6",
+            "U2.F15",
+            "U2.G2",
+            "U2.G8",
+            "U2.G10",
+            "U2.G12",
+            "U2.H1",
+            "U2.H2",
+            "U2.H7",
+            "U2.H8",
+            "U2.H9",
+            "U2.H11",
+            "U2.J1",
+            "U2.J5",
+            "U2.J8",
+            "U2.J10",
+            "U2.J12",
+            "U2.J15",
+            "U2.K4",
+            "U2.K7",
+            "U2.K9",
+            "U2.L6",
+            "U2.L11",
+            "U2.M8",
+            "U2.M9",
+            "U2.M15",
+            "U2.P9",
+            "U2.R1",
+            "U2.R6",
+            "U2.R12",
+            "U2.R15"
+          ],
+          "rail": "VCAP",
+          "return": "GND",
+          "wirePaths": {},
+          "wirePathsVerified": true
+        }
+      ],
+      "source": "schematic"
+    },
+    {
+      "id": "d6ba6fe2fc11",
+      "name": "FPGA configuration",
+      "blocks": [
+        "U4"
+      ],
+      "anchors": [
+        "U4"
+      ],
+      "references": [
+        "C346",
+        "R230",
+        "R231",
+        "R232",
+        "U4"
+      ],
+      "circuitSheets": [
+        "Boot"
+      ],
+      "interfaces": {
+        "CFG_CCLK": [
+          "U1"
+        ],
+        "CFG_CS_N": [
+          "U1"
+        ],
+        "CFG_DQ0": [
+          "U1"
+        ],
+        "CFG_DQ1": [
+          "U1"
+        ],
+        "CFG_DQ2": [
+          "U1"
+        ],
+        "CFG_DQ3": [
+          "U1"
+        ]
+      },
+      "pcbNotes": [],
+      "pinNetworks": [
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U4.1": "CS_N"
+          },
+          "components": [
+            "R230"
+          ],
+          "across": [],
+          "branches": {
+            "U4.1": [
+              "R230"
+            ]
+          },
+          "wirePaths": {
+            "CFG_CS_N": [
+              "R230.1",
+              "U4.1"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U4.3": "IO2"
+          },
+          "components": [
+            "R231"
+          ],
+          "across": [],
+          "branches": {
+            "U4.3": [
+              "R231"
+            ]
+          },
+          "wirePaths": {
+            "CFG_DQ2": [
+              "R231.1",
+              "U4.3"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U4.7": "IO3"
+          },
+          "components": [
+            "R232"
+          ],
+          "across": [],
+          "branches": {
+            "U4.7": [
+              "R232"
+            ]
+          },
+          "wirePaths": {
+            "CFG_DQ3": [
+              "R232.1",
+              "U4.7"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U4.8": "VCC"
+          },
+          "components": [
+            "C346"
+          ],
+          "supplyPads": {
+            "C346": "C346.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "U4.4"
+          ],
+          "rail": "1V8",
+          "return": "GND",
+          "wirePaths": {
+            "1V8": [
+              "C346.1",
+              "U4.8"
+            ]
+          },
+          "wirePathsVerified": true
+        }
+      ],
+      "source": "schematic"
+    },
+    {
+      "id": "ffaac27d5624",
+      "name": "Audio and system clocks",
+      "blocks": [
+        "U40"
+      ],
+      "anchors": [
+        "U40"
+      ],
+      "references": [
+        "C357",
+        "C358",
+        "C359",
+        "C360",
+        "C361",
+        "U40"
+      ],
+      "circuitSheets": [
+        "Timing"
+      ],
+      "interfaces": {
+        "ADC_BCLK": [
+          "J401",
+          "U1"
+        ],
+        "CLK_REF": [
+          "Y1"
+        ],
+        "CORE_CLK": [
+          "U1"
+        ],
+        "DIV_CLK": [
+          "U41",
+          "U42"
+        ],
+        "LOCK_3V3": [
+          "U41",
+          "U42",
+          "U43"
+        ],
+        "MCLK": [
+          "J401"
+        ],
+        "PD_SCL": [
+          "J401",
+          "U2"
+        ],
+        "PD_SDA": [
+          "J401",
+          "U2"
+        ],
+        "USB_BCLK": [
+          "U1",
+          "U15"
+        ]
+      },
+      "pcbNotes": [],
+      "pinNetworks": [
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U40.3": "CAP_DIG"
+          },
+          "components": [
+            "C357"
+          ],
+          "across": [],
+          "branches": {
+            "U40.3": [
+              "C357"
+            ]
+          },
+          "wirePaths": {
+            "CAP_DIG": [
+              "C357.1",
+              "U40.3"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U40.35": "CAP1"
+          },
+          "components": [
+            "C358"
+          ],
+          "across": [],
+          "branches": {
+            "U40.35": [
+              "C358"
+            ]
+          },
+          "wirePaths": {
+            "PLL1_CAP": [
+              "C358.1",
+              "U40.35"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U40.28": "CAP2"
+          },
+          "components": [
+            "C359"
+          ],
+          "across": [],
+          "branches": {
+            "U40.28": [
+              "C359"
+            ]
+          },
+          "wirePaths": {
+            "PLL2_CAP": [
+              "C359.1",
+              "U40.28"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U40.34": "LF1"
+          },
+          "components": [
+            "C360"
+          ],
+          "across": [],
+          "branches": {
+            "U40.34": [
+              "C360"
+            ]
+          },
+          "wirePaths": {
+            "PLL1_LF": [
+              "C360.1",
+              "U40.34"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U40.29": "LF2"
+          },
+          "components": [
+            "C361"
+          ],
+          "across": [],
+          "branches": {
+            "U40.29": [
+              "C361"
+            ]
+          },
+          "wirePaths": {
+            "PLL2_LF": [
+              "C361.1",
+              "U40.29"
+            ]
+          },
+          "wirePathsVerified": true
+        }
+      ],
+      "source": "schematic"
+    },
+    {
+      "id": "9ecb853fb802",
+      "name": "Frame divider U41",
+      "blocks": [
+        "U41"
+      ],
+      "anchors": [
+        "U41"
+      ],
+      "references": [
+        "C362",
+        "U41"
+      ],
+      "circuitSheets": [
+        "Timing"
+      ],
+      "interfaces": {
+        "CARRY4": [
+          "U42"
+        ],
+        "DIV_CLK": [
+          "U40",
+          "U42"
+        ],
+        "LOCK_3V3": [
+          "U40",
+          "U42",
+          "U43"
+        ]
+      },
+      "pcbNotes": [],
+      "pinNetworks": [
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U41.7": "ENP",
+            "U41.9": "LOAD_N",
+            "U41.10": "ENT",
+            "U41.16": "VCC"
+          },
+          "components": [
+            "C362"
+          ],
+          "supplyPads": {
+            "C362": "C362.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "U41.3",
+            "U41.4",
+            "U41.5",
+            "U41.6",
+            "U41.8"
+          ],
+          "rail": "3V3",
+          "return": "GND",
+          "wirePaths": {},
+          "wirePathsVerified": true
+        }
+      ],
+      "source": "schematic"
+    },
+    {
+      "id": "df5564d977b5",
+      "name": "Frame divider U42",
+      "blocks": [
+        "U42"
+      ],
+      "anchors": [
+        "U42"
+      ],
+      "references": [
+        "C363",
+        "U42"
+      ],
+      "circuitSheets": [
+        "Timing"
+      ],
+      "interfaces": {
+        "CARRY4": [
+          "U41"
+        ],
+        "DIV_CLK": [
+          "U40",
+          "U41"
+        ],
+        "FRAME_3V3": [
+          "U43"
+        ],
+        "LOCK_3V3": [
+          "U40",
+          "U41",
+          "U43"
+        ]
+      },
+      "pcbNotes": [],
+      "pinNetworks": [
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U42.7": "ENP",
+            "U42.9": "LOAD_N",
+            "U42.16": "VCC"
+          },
+          "components": [
+            "C363"
+          ],
+          "supplyPads": {
+            "C363": "C363.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "U42.3",
+            "U42.4",
+            "U42.5",
+            "U42.6",
+            "U42.8"
+          ],
+          "rail": "3V3",
+          "return": "GND",
+          "wirePaths": {},
+          "wirePathsVerified": true
+        }
+      ],
+      "source": "schematic"
+    },
+    {
+      "id": "680b166ae424",
+      "name": "Frame distribution",
+      "blocks": [
+        "U43"
+      ],
+      "anchors": [
+        "U43"
+      ],
+      "references": [
+        "C364",
+        "C365",
+        "U43"
+      ],
+      "circuitSheets": [
+        "Timing"
+      ],
+      "interfaces": {
+        "ADC_FS": [
+          "J401",
+          "U1"
+        ],
+        "AUDIO_PERMIT": [
+          "J401",
+          "U1"
+        ],
+        "CLOCK_LOCK": [
+          "J401",
+          "U1"
+        ],
+        "FRAME_3V3": [
+          "U42"
+        ],
+        "LOCK_3V3": [
+          "U40",
+          "U41",
+          "U42"
+        ],
+        "OUT_PERMIT": [
+          "J401"
+        ],
+        "USB_FS": [
+          "U1",
+          "U15"
+        ]
+      },
+      "pcbNotes": [],
+      "pinNetworks": [
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U43.15": "VCCB"
+          },
+          "components": [
+            "C365"
+          ],
+          "supplyPads": {
+            "C365": "C365.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "U43.8",
+            "U43.9",
+            "U43.10"
+          ],
+          "rail": "1V8",
+          "return": "GND",
+          "wirePaths": {
+            "1V8": [
+              "C365.1",
+              "U43.15"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U43.1": "DIR1",
+            "U43.2": "DIR2",
+            "U43.7": "DIR3",
+            "U43.16": "VCCA"
+          },
+          "components": [
+            "C364"
+          ],
+          "supplyPads": {
+            "C364": "C364.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "U43.8",
+            "U43.9",
+            "U43.10"
+          ],
+          "rail": "3V3",
+          "return": "GND",
+          "wirePaths": {},
+          "wirePathsVerified": true
+        }
+      ],
+      "source": "schematic"
+    },
+    {
+      "id": "ebee58d67712",
+      "name": "1V0 fixed",
+      "blocks": [
+        "U62"
+      ],
+      "anchors": [
+        "U62"
+      ],
+      "references": [
+        "C394",
+        "C395",
+        "C396",
+        "C397",
+        "R268",
+        "U62"
+      ],
+      "circuitSheets": [
+        "Rails"
+      ],
+      "interfaces": {
+        "OK_1V0": [
+          "J401"
+        ],
+        "PG_5V": [
+          "J401"
+        ]
+      },
+      "pcbNotes": [],
+      "pinNetworks": [
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U62.3": "VSET"
+          },
+          "components": [
+            "R268"
+          ],
+          "across": [],
+          "branches": {
+            "U62.3": [
+              "R268"
+            ]
+          },
+          "wirePaths": {
+            "SET_1V0": [
+              "R268.1",
+              "U62.3"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U62.12": "VO1",
+            "U62.13": "VO2",
+            "U62.14": "VO3",
+            "U62.15": "VO4",
+            "U62.16": "VOS",
+            "U62.17": "FB"
+          },
+          "components": [
+            "C395",
+            "C397"
+          ],
+          "supplyPads": {
+            "C395": "C395.1",
+            "C397": "C397.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "U62.4",
+            "U62.5",
+            "U62.6",
+            "U62.8",
+            "U62.9",
+            "U62.10",
+            "U62.11",
+            "U62.18",
+            "U62.19",
+            "U62.20",
+            "U62.23"
+          ],
+          "rail": "1V0",
+          "return": "GND",
+          "wirePaths": {},
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U62.21": "VIN",
+            "U62.22": "VIN"
+          },
+          "components": [
+            "C394",
+            "C396"
+          ],
+          "supplyPads": {
+            "C394": "C394.1",
+            "C396": "C396.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "U62.4",
+            "U62.5",
+            "U62.6",
+            "U62.8",
+            "U62.9",
+            "U62.10",
+            "U62.11",
+            "U62.18",
+            "U62.19",
+            "U62.20",
+            "U62.23"
+          ],
+          "rail": "5V",
+          "return": "GND",
+          "wirePaths": {},
+          "wirePathsVerified": true
+        }
+      ],
+      "source": "schematic"
+    },
+    {
+      "id": "090bc3479fa9",
+      "name": "Host watchdog",
+      "blocks": [
+        "U75"
+      ],
+      "anchors": [
+        "U75"
+      ],
+      "references": [
+        "C353",
+        "R237",
+        "U75"
+      ],
+      "circuitSheets": [
+        "Supervisor"
+      ],
+      "interfaces": {
+        "MCU_NRST": [
+          "Group_C354",
+          "J202",
+          "U2"
+        ],
+        "MCU_WDI": [
+          "U2"
+        ],
+        "WATCHDOG_3V3": [
+          "J401"
+        ]
+      },
+      "pcbNotes": [
+        {
+          "kind": "pcb",
+          "text": "C353 at U75.5. Short return to GND.",
+          "references": [
+            "U75",
+            "C353"
+          ],
+          "evidence": {
+            "supply": "3V3",
+            "return": "GND",
+            "targets": {
+              "C353": "U75.5"
+            }
+          }
+        }
+      ],
+      "pinNetworks": [
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U75.4": "WDI"
+          },
+          "components": [
+            "R237"
+          ],
+          "across": [],
+          "branches": {
+            "U75.4": [
+              "R237"
+            ]
+          },
+          "wirePaths": {
+            "MCU_WDI": [
+              "R237.1",
+              "U75.4"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U75.5": "VDD"
+          },
+          "components": [
+            "C353"
+          ],
+          "supplyPads": {
+            "C353": "C353.1"
+          },
+          "targets": {
+            "C353": "U75.5"
+          },
+          "pendingOwners": {},
+          "returnPins": [
+            "U75.2"
+          ],
+          "rail": "3V3",
+          "return": "GND",
+          "wirePaths": {
+            "3V3": [
+              "C353.1",
+              "U75.5"
+            ]
+          },
+          "wirePathsVerified": true
+        }
+      ],
+      "source": "schematic"
+    },
+    {
+      "id": "77366dbaf981",
+      "name": "Local staging / 64 MiB",
+      "blocks": [
+        "U88"
+      ],
+      "anchors": [
+        "U88"
+      ],
+      "references": [
+        "C693",
+        "C694",
+        "R568",
+        "R569",
+        "R570",
+        "U88"
+      ],
+      "circuitSheets": [
+        "Storage"
+      ],
+      "interfaces": {
+        "STORE_CLK": [
+          "U2"
+        ],
+        "STORE_CS_N": [
+          "U2"
+        ],
+        "STORE_IO0": [
+          "U2"
+        ],
+        "STORE_IO1": [
+          "U2"
+        ],
+        "STORE_IO2": [
+          "U2"
+        ],
+        "STORE_IO3": [
+          "U2"
+        ]
+      },
+      "pcbNotes": [],
+      "pinNetworks": [
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U88.1": "CS_N"
+          },
+          "components": [
+            "R568"
+          ],
+          "across": [],
+          "branches": {
+            "U88.1": [
+              "R568"
+            ]
+          },
+          "wirePaths": {
+            "STORE_CS_N": [
+              "R568.1",
+              "U88.1"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U88.3": "IO2"
+          },
+          "components": [
+            "R569"
+          ],
+          "across": [],
+          "branches": {
+            "U88.3": [
+              "R569"
+            ]
+          },
+          "wirePaths": {
+            "STORE_IO2": [
+              "R569.1",
+              "U88.3"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U88.7": "IO3"
+          },
+          "components": [
+            "R570"
+          ],
+          "across": [],
+          "branches": {
+            "U88.7": [
+              "R570"
+            ]
+          },
+          "wirePaths": {
+            "STORE_IO3": [
+              "R570.1",
+              "U88.7"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U88.8": "VCC"
+          },
+          "components": [
+            "C693",
+            "C694"
+          ],
+          "supplyPads": {
+            "C693": "C693.1",
+            "C694": "C694.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "U88.4",
+            "U88.9"
+          ],
+          "rail": "3V3",
+          "return": "GND",
+          "wirePaths": {
+            "3V3": [
+              "C693.1",
+              "C694.1",
+              "U88.8"
+            ]
+          },
+          "wirePathsVerified": true
+        }
+      ],
+      "source": "schematic"
+    },
+    {
+      "id": "95150d745945",
+      "name": "FPGA load / disabled at reset",
+      "blocks": [
+        "U89"
+      ],
+      "anchors": [
+        "U89"
+      ],
+      "references": [
+        "C695",
+        "C696",
+        "R571",
+        "U89"
+      ],
+      "circuitSheets": [
+        "Boot"
+      ],
+      "interfaces": {
+        "CFG_TCK": [
+          "J201",
+          "U1"
+        ],
+        "CFG_TDI": [
+          "J201",
+          "U1"
+        ],
+        "CFG_TDO": [
+          "J201",
+          "U1"
+        ],
+        "CFG_TMS": [
+          "J201",
+          "U1"
+        ],
+        "LOAD_OE_N": [
+          "U2"
+        ],
+        "LOAD_TCK": [
+          "U2"
+        ],
+        "LOAD_TDI": [
+          "U2"
+        ],
+        "LOAD_TDO": [
+          "U2"
+        ],
+        "LOAD_TMS": [
+          "U2"
+        ]
+      },
+      "pcbNotes": [],
+      "pinNetworks": [
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U89.9": "OE_N"
+          },
+          "components": [
+            "R571"
+          ],
+          "across": [],
+          "branches": {
+            "U89.9": [
+              "R571"
+            ]
+          },
+          "wirePaths": {
+            "LOAD_OE_N": [
+              "R571.1",
+              "U89.9"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U89.15": "VCCB"
+          },
+          "components": [
+            "C696"
+          ],
+          "supplyPads": {
+            "C696": "C696.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "U89.8",
+            "U89.10"
+          ],
+          "rail": "1V8",
+          "return": "GND",
+          "wirePaths": {
+            "1V8": [
+              "C696.1",
+              "U89.15"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U89.1": "DIR1",
+            "U89.2": "DIR2",
+            "U89.7": "DIR3",
+            "U89.16": "VCCA"
+          },
+          "components": [
+            "C695"
+          ],
+          "supplyPads": {
+            "C695": "C695.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "U89.8",
+            "U89.10"
+          ],
+          "rail": "3V3",
+          "return": "GND",
+          "wirePaths": {},
+          "wirePathsVerified": true
+        }
+      ],
+      "source": "schematic"
+    },
+    {
+      "id": "2ecb414f81bd",
+      "name": "PCIe reset / 1V8",
+      "blocks": [
+        "U93"
+      ],
+      "anchors": [
+        "U93"
+      ],
+      "references": [
+        "C758",
+        "R600",
+        "U93"
+      ],
+      "circuitSheets": [
+        "PCIe"
+      ],
+      "interfaces": {
+        "HOST_RESET_N": [
+          "J401"
+        ],
+        "PCIE_PERST_N": [
+          "U1"
+        ]
+      },
+      "pcbNotes": [
+        {
+          "kind": "pcb",
+          "text": "C758 at U93.5. Short return to GND.",
+          "references": [
+            "U93",
+            "C758"
+          ],
+          "evidence": {
+            "supply": "1V8",
+            "return": "GND",
+            "targets": {
+              "C758": "U93.5"
+            }
+          }
+        }
+      ],
+      "pinNetworks": [
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U93.2": "A"
+          },
+          "components": [
+            "R600"
+          ],
+          "across": [],
+          "branches": {
+            "U93.2": [
+              "R600"
+            ]
+          },
+          "wirePaths": {
+            "HOST_RESET_N": [
+              "R600.1",
+              "U93.2"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U93.5": "VCC"
+          },
+          "components": [
+            "C758"
+          ],
+          "supplyPads": {
+            "C758": "C758.1"
+          },
+          "targets": {
+            "C758": "U93.5"
+          },
+          "pendingOwners": {},
+          "returnPins": [
+            "U93.3"
+          ],
+          "rail": "1V8",
+          "return": "GND",
+          "wirePaths": {
+            "1V8": [
+              "C758.1",
+              "U93.5"
+            ]
+          },
+          "wirePathsVerified": true
+        }
+      ],
+      "source": "schematic"
+    },
+    {
+      "id": "5de5c131e18b",
+      "name": "GTP termination / 1V2",
+      "blocks": [
+        "U94"
+      ],
+      "anchors": [
+        "U94"
+      ],
+      "references": [
+        "C761",
+        "C762",
+        "R601",
+        "R602",
+        "U94"
+      ],
+      "circuitSheets": [
+        "Rails"
+      ],
+      "interfaces": {
+        "MGTRREF": [
+          "U1"
+        ]
+      },
+      "pcbNotes": [
+        {
+          "kind": "pcb",
+          "text": "U94  /  Review noise, ramp, load and heat. Place 100R at U1 F8. Bypass both GTP rails at U1.  /  see AMD UG482",
+          "references": [
+            "U94"
+          ],
+          "evidence": {
+            "kind": "pcb",
+            "ref": "U94",
+            "text": "Review noise, ramp, load and heat. Place 100R at U1 F8. Bypass both GTP rails at U1.",
+            "source": "AMD UG482",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        }
+      ],
+      "pinNetworks": [
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U94.1": "VIN",
+            "U94.3": "EN"
+          },
+          "components": [
+            "C761"
+          ],
+          "supplyPads": {
+            "C761": "C761.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "U94.2"
+          ],
+          "rail": "3V3",
+          "return": "GND",
+          "wirePaths": {},
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U94.5": "VOUT"
+          },
+          "components": [
+            "C762"
+          ],
+          "supplyPads": {
+            "C762": "C762.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "U94.2"
+          ],
+          "rail": "MGTAVTT",
+          "return": "GND",
+          "wirePaths": {
+            "MGTAVTT": [
+              "C762.1",
+              "U94.5"
+            ]
+          },
+          "wirePathsVerified": true
+        }
+      ],
+      "source": "schematic"
+    },
+    {
+      "id": "f06d3449fd41",
+      "name": "Common 100 MHz",
+      "blocks": [
+        "U95"
+      ],
+      "anchors": [
+        "U95"
+      ],
+      "references": [
+        "C768",
+        "C769",
+        "C770",
+        "C771",
+        "U95"
+      ],
+      "circuitSheets": [
+        "PCIe"
+      ],
+      "interfaces": {
+        "HOST_25M": [
+          "Y5"
+        ],
+        "HOST_REF_N": [
+          "J401"
+        ],
+        "HOST_REF_P": [
+          "J401"
+        ],
+        "PCIE_REF_N": [
+          "U1"
+        ],
+        "PCIE_REF_P": [
+          "U1"
+        ]
+      },
+      "pcbNotes": [],
+      "pinNetworks": [
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U95.6": "CLK1_P"
+          },
+          "components": [
+            "C768"
+          ],
+          "across": [],
+          "branches": {
+            "U95.6": [
+              "C768"
+            ]
+          },
+          "wirePaths": {
+            "GTP_CLK_P": [
+              "C768.1",
+              "U95.6"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "pin support",
+          "anchorPins": {
+            "U95.7": "CLK1_N"
+          },
+          "components": [
+            "C769"
+          ],
+          "across": [],
+          "branches": {
+            "U95.7": [
+              "C769"
+            ]
+          },
+          "wirePaths": {
+            "GTP_CLK_N": [
+              "C769.1",
+              "U95.7"
+            ]
+          },
+          "wirePathsVerified": true
+        },
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "U95.1": "VDD",
+            "U95.10": "VDD"
+          },
+          "components": [
+            "C770",
+            "C771"
+          ],
+          "supplyPads": {
+            "C770": "C770.1",
+            "C771": "C771.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "U95.4",
+            "U95.5",
+            "U95.11"
+          ],
+          "rail": "3V3",
+          "return": "GND",
+          "wirePaths": {},
+          "wirePathsVerified": true
+        }
+      ],
+      "source": "schematic"
+    },
+    {
+      "id": "e7424eff12e0",
+      "name": "25 MHz reference",
+      "blocks": [
+        "Y1"
+      ],
+      "anchors": [
+        "Y1"
+      ],
+      "references": [
+        "C356",
+        "Y1"
+      ],
+      "circuitSheets": [
+        "Timing"
+      ],
+      "interfaces": {
+        "CLK_REF": [
+          "U40"
+        ]
+      },
+      "pcbNotes": [],
+      "pinNetworks": [
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "Y1.1": "OE",
+            "Y1.4": "VDD"
+          },
+          "components": [
+            "C356"
+          ],
+          "supplyPads": {
+            "C356": "C356.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "Y1.2"
+          ],
+          "rail": "3V3",
+          "return": "GND",
+          "wirePaths": {},
+          "wirePathsVerified": true
+        }
+      ],
+      "source": "schematic"
+    },
+    {
+      "id": "70f7459c4b6b",
+      "name": "PCIe clock input",
+      "blocks": [
+        "Y5"
+      ],
+      "anchors": [
+        "Y5"
+      ],
+      "references": [
+        "C767",
+        "Y5"
+      ],
+      "circuitSheets": [
+        "PCIe"
+      ],
+      "interfaces": {
+        "HOST_25M": [
+          "U95"
+        ]
+      },
+      "pcbNotes": [],
+      "pinNetworks": [
+        {
+          "kind": "supply capacitors",
+          "anchorPins": {
+            "Y5.1": "OE",
+            "Y5.4": "VDD"
+          },
+          "components": [
+            "C767"
+          ],
+          "supplyPads": {
+            "C767": "C767.1"
+          },
+          "targets": {},
+          "pendingOwners": {},
+          "returnPins": [
+            "Y5.2"
+          ],
+          "rail": "3V3",
+          "return": "GND",
+          "wirePaths": {},
+          "wirePathsVerified": true
+        }
+      ],
+      "source": "schematic"
+    }
+  ],
+  "referenceGroup": {
+    "C354": "a7f04852e9b7",
+    "R238": "a7f04852e9b7",
+    "J201": "3f619b434ef6",
+    "J202": "05a6a9b7c0af",
+    "J401": "6e710c190d5a",
+    "J402": "c2ad4978b4b8",
+    "C556": "316ca0efda62",
+    "C557": "316ca0efda62",
+    "C558": "316ca0efda62",
+    "C559": "316ca0efda62",
+    "C560": "316ca0efda62",
+    "C561": "316ca0efda62",
+    "C562": "316ca0efda62",
+    "C563": "316ca0efda62",
+    "C564": "316ca0efda62",
+    "C565": "316ca0efda62",
+    "C566": "316ca0efda62",
+    "C567": "316ca0efda62",
+    "C568": "316ca0efda62",
+    "C569": "316ca0efda62",
+    "C570": "316ca0efda62",
+    "C571": "316ca0efda62",
+    "C572": "316ca0efda62",
+    "C573": "316ca0efda62",
+    "C574": "316ca0efda62",
+    "C575": "316ca0efda62",
+    "C576": "316ca0efda62",
+    "C577": "316ca0efda62",
+    "C578": "316ca0efda62",
+    "C579": "316ca0efda62",
+    "C580": "316ca0efda62",
+    "C581": "316ca0efda62",
+    "C582": "316ca0efda62",
+    "C583": "316ca0efda62",
+    "C584": "316ca0efda62",
+    "C585": "316ca0efda62",
+    "C589": "316ca0efda62",
+    "C590": "316ca0efda62",
+    "C591": "316ca0efda62",
+    "C592": "316ca0efda62",
+    "C759": "316ca0efda62",
+    "C760": "316ca0efda62",
+    "C763": "316ca0efda62",
+    "C764": "316ca0efda62",
+    "C765": "316ca0efda62",
+    "C766": "316ca0efda62",
+    "R233": "316ca0efda62",
+    "R234": "316ca0efda62",
+    "R235": "316ca0efda62",
+    "R236": "316ca0efda62",
+    "R287": "316ca0efda62",
+    "R288": "316ca0efda62",
+    "R289": "316ca0efda62",
+    "U1": "316ca0efda62",
+    "U6": "316ca0efda62",
+    "C369": "fc763b722e02",
+    "C370": "fc763b722e02",
+    "U10": "fc763b722e02",
+    "C371": "1966758d720b",
+    "C372": "1966758d720b",
+    "U11": "1966758d720b",
+    "C373": "439346fce670",
+    "C374": "439346fce670",
+    "U12": "439346fce670",
+    "C375": "b406afe12f14",
+    "C376": "b406afe12f14",
+    "U13": "b406afe12f14",
+    "C377": "c90a23ce28c1",
+    "C378": "c90a23ce28c1",
+    "U14": "c90a23ce28c1",
+    "C379": "e838eaf18357",
+    "C380": "e838eaf18357",
+    "U15": "e838eaf18357",
+    "C472": "325a90f389d8",
+    "C473": "325a90f389d8",
+    "C474": "325a90f389d8",
+    "C529": "325a90f389d8",
+    "C530": "325a90f389d8",
+    "C531": "325a90f389d8",
+    "C532": "325a90f389d8",
+    "C533": "325a90f389d8",
+    "C534": "325a90f389d8",
+    "C535": "325a90f389d8",
+    "C536": "325a90f389d8",
+    "C537": "325a90f389d8",
+    "C538": "325a90f389d8",
+    "C539": "325a90f389d8",
+    "C540": "325a90f389d8",
+    "C541": "325a90f389d8",
+    "C542": "325a90f389d8",
+    "C543": "325a90f389d8",
+    "C544": "325a90f389d8",
+    "C545": "325a90f389d8",
+    "C546": "325a90f389d8",
+    "C547": "325a90f389d8",
+    "C548": "325a90f389d8",
+    "C549": "325a90f389d8",
+    "C550": "325a90f389d8",
+    "C551": "325a90f389d8",
+    "C552": "325a90f389d8",
+    "C553": "325a90f389d8",
+    "C554": "325a90f389d8",
+    "C555": "325a90f389d8",
+    "C772": "325a90f389d8",
+    "C773": "325a90f389d8",
+    "C774": "325a90f389d8",
+    "U2": "325a90f389d8",
+    "C346": "d6ba6fe2fc11",
+    "R230": "d6ba6fe2fc11",
+    "R231": "d6ba6fe2fc11",
+    "R232": "d6ba6fe2fc11",
+    "U4": "d6ba6fe2fc11",
+    "C357": "ffaac27d5624",
+    "C358": "ffaac27d5624",
+    "C359": "ffaac27d5624",
+    "C360": "ffaac27d5624",
+    "C361": "ffaac27d5624",
+    "U40": "ffaac27d5624",
+    "C362": "9ecb853fb802",
+    "U41": "9ecb853fb802",
+    "C363": "df5564d977b5",
+    "U42": "df5564d977b5",
+    "C364": "680b166ae424",
+    "C365": "680b166ae424",
+    "U43": "680b166ae424",
+    "C394": "ebee58d67712",
+    "C395": "ebee58d67712",
+    "C396": "ebee58d67712",
+    "C397": "ebee58d67712",
+    "R268": "ebee58d67712",
+    "U62": "ebee58d67712",
+    "C353": "090bc3479fa9",
+    "R237": "090bc3479fa9",
+    "U75": "090bc3479fa9",
+    "C693": "77366dbaf981",
+    "C694": "77366dbaf981",
+    "R568": "77366dbaf981",
+    "R569": "77366dbaf981",
+    "R570": "77366dbaf981",
+    "U88": "77366dbaf981",
+    "C695": "95150d745945",
+    "C696": "95150d745945",
+    "R571": "95150d745945",
+    "U89": "95150d745945",
+    "C758": "2ecb414f81bd",
+    "R600": "2ecb414f81bd",
+    "U93": "2ecb414f81bd",
+    "C761": "5de5c131e18b",
+    "C762": "5de5c131e18b",
+    "R601": "5de5c131e18b",
+    "R602": "5de5c131e18b",
+    "U94": "5de5c131e18b",
+    "C768": "f06d3449fd41",
+    "C769": "f06d3449fd41",
+    "C770": "f06d3449fd41",
+    "C771": "f06d3449fd41",
+    "U95": "f06d3449fd41",
+    "C356": "e7424eff12e0",
+    "Y1": "e7424eff12e0",
+    "C767": "70f7459c4b6b",
+    "Y5": "70f7459c4b6b"
+  },
+  "moduleUnits": [],
+  "parallelInterfaces": [],
+  "matchingInventories": [
+    [
+      "fc763b722e02",
+      "1966758d720b",
+      "439346fce670",
+      "b406afe12f14",
+      "c90a23ce28c1",
+      "e838eaf18357",
+      "680b166ae424"
+    ],
+    [
+      "9ecb853fb802",
+      "df5564d977b5"
+    ],
+    [
+      "e7424eff12e0",
+      "70f7459c4b6b"
+    ]
+  ],
+  "pageDecision": "An overview and 11 circuit sheets hold 161 parts. With an A1 limit, a 1.27 mm label is about 2.31 px at the smallest whole-page view on a 1920 x 1080 display. About 2.6x zoom reaches the 6 px review target. The requested sheet structure takes priority. 465 signals cross sheet boundaries. The selected drawing has 7 label fallbacks, 0 print conflicts and 0 wire crossings."
+}

@@ -178,7 +178,7 @@
         "sheets": 3,
         "sheetPins": 52,
         "rectangles": 0,
-        "notes": 7,
+        "notes": 11,
         "drawnWireMm": 1036.32,
         "wireCrossings": 0,
         "namedBusBranches": 16,
@@ -187,7 +187,7 @@
       "inkReview": {
         "svg": "BETTY-TOP.svg",
         "status": "clear",
-        "texts": 129,
+        "texts": 133,
         "wireSegments": 50,
         "warnings": [],
         "coverage": {
@@ -200,7 +200,7 @@
     },
     {
       "id": "Section_01",
-      "title": "FLEX 04 / W01.19-24 + 3 more",
+      "title": "FLEX 04-06 and MAIN L",
       "paper": "A4",
       "portrait": true,
       "banner": false,
@@ -300,7 +300,7 @@
         "sheets": 0,
         "sheetPins": 0,
         "rectangles": 4,
-        "notes": 15,
+        "notes": 16,
         "drawnWireMm": 426.72,
         "wireCrossings": 0,
         "namedBusBranches": 0,
@@ -309,7 +309,7 @@
       "inkReview": {
         "svg": "BETTY-TOP-Section_01.svg",
         "status": "clear",
-        "texts": 119,
+        "texts": 120,
         "wireSegments": 72,
         "warnings": [],
         "coverage": {
@@ -453,7 +453,7 @@
     },
     {
       "id": "Section_03",
-      "title": "FLEX 01 / W01.1-6 + 2 more",
+      "title": "FLEX 01-03 / W01.1-18",
       "paper": "A4",
       "portrait": false,
       "banner": true,
@@ -602,14 +602,14 @@
         "notes": [
           {
             "kind": "design",
-            "text": "J1  /  Sleeve to audio GND.",
+            "text": "J1  /  TRS T/R to J101.37/36",
             "references": [
               "J1"
             ],
             "evidence": {
               "ref": "J1",
               "kind": "design",
-              "text": "Sleeve to audio GND.",
+              "text": "TRS T/R to J101.37/36",
               "missing": [],
               "status": "specified"
             },
@@ -617,14 +617,14 @@
           },
           {
             "kind": "design",
-            "text": "J1  /  XLR 1 and G to shell.",
+            "text": "J1  /  XLR 2/3 to J101.40/39",
             "references": [
               "J1"
             ],
             "evidence": {
               "ref": "J1",
               "kind": "design",
-              "text": "XLR 1 and G to shell.",
+              "text": "XLR 2/3 to J101.40/39",
               "missing": [],
               "status": "specified"
             },
@@ -635,8 +635,8 @@
         "design": "",
         "lines": [
           "J1",
-          "  - Sleeve to audio GND.",
-          "  - XLR 1 and G to shell."
+          "  - TRS T/R to J101.37/36",
+          "  - XLR 2/3 to J101.40/39"
         ]
       },
       "symbol": {
@@ -712,14 +712,14 @@
         "notes": [
           {
             "kind": "design",
-            "text": "J2  /  Sleeve to audio GND.",
+            "text": "J2  /  TRS T/R to J101.31/30",
             "references": [
               "J2"
             ],
             "evidence": {
               "ref": "J2",
               "kind": "design",
-              "text": "Sleeve to audio GND.",
+              "text": "TRS T/R to J101.31/30",
               "missing": [],
               "status": "specified"
             },
@@ -727,14 +727,14 @@
           },
           {
             "kind": "design",
-            "text": "J2  /  XLR 1 and G to shell.",
+            "text": "J2  /  XLR 2/3 to J101.34/33",
             "references": [
               "J2"
             ],
             "evidence": {
               "ref": "J2",
               "kind": "design",
-              "text": "XLR 1 and G to shell.",
+              "text": "XLR 2/3 to J101.34/33",
               "missing": [],
               "status": "specified"
             },
@@ -745,8 +745,8 @@
         "design": "",
         "lines": [
           "J2",
-          "  - Sleeve to audio GND.",
-          "  - XLR 1 and G to shell."
+          "  - TRS T/R to J101.31/30",
+          "  - XLR 2/3 to J101.34/33"
         ]
       },
       "symbol": {
@@ -822,14 +822,14 @@
         "notes": [
           {
             "kind": "design",
-            "text": "J3  /  Sleeve to audio GND.",
+            "text": "J3  /  TRS T/R to J101.25/24",
             "references": [
               "J3"
             ],
             "evidence": {
               "ref": "J3",
               "kind": "design",
-              "text": "Sleeve to audio GND.",
+              "text": "TRS T/R to J101.25/24",
               "missing": [],
               "status": "specified"
             },
@@ -837,14 +837,14 @@
           },
           {
             "kind": "design",
-            "text": "J3  /  XLR 1 and G to shell.",
+            "text": "J3  /  XLR 2/3 to J101.28/27",
             "references": [
               "J3"
             ],
             "evidence": {
               "ref": "J3",
               "kind": "design",
-              "text": "XLR 1 and G to shell.",
+              "text": "XLR 2/3 to J101.28/27",
               "missing": [],
               "status": "specified"
             },
@@ -855,8 +855,8 @@
         "design": "",
         "lines": [
           "J3",
-          "  - Sleeve to audio GND.",
-          "  - XLR 1 and G to shell."
+          "  - TRS T/R to J101.25/24",
+          "  - XLR 2/3 to J101.28/27"
         ]
       },
       "symbol": {
@@ -932,14 +932,14 @@
         "notes": [
           {
             "kind": "design",
-            "text": "J4  /  Sleeve to audio GND.",
+            "text": "J4  /  TRS T/R to J101.19/18",
             "references": [
               "J4"
             ],
             "evidence": {
               "ref": "J4",
               "kind": "design",
-              "text": "Sleeve to audio GND.",
+              "text": "TRS T/R to J101.19/18",
               "missing": [],
               "status": "specified"
             },
@@ -947,14 +947,14 @@
           },
           {
             "kind": "design",
-            "text": "J4  /  XLR 1 and G to shell.",
+            "text": "J4  /  XLR 2/3 to J101.22/21",
             "references": [
               "J4"
             ],
             "evidence": {
               "ref": "J4",
               "kind": "design",
-              "text": "XLR 1 and G to shell.",
+              "text": "XLR 2/3 to J101.22/21",
               "missing": [],
               "status": "specified"
             },
@@ -965,8 +965,8 @@
         "design": "",
         "lines": [
           "J4",
-          "  - Sleeve to audio GND.",
-          "  - XLR 1 and G to shell."
+          "  - TRS T/R to J101.19/18",
+          "  - XLR 2/3 to J101.22/21"
         ]
       },
       "symbol": {
@@ -1042,14 +1042,14 @@
         "notes": [
           {
             "kind": "design",
-            "text": "J5  /  Sleeve to audio GND.",
+            "text": "J5  /  TRS T/R to J101.13/12",
             "references": [
               "J5"
             ],
             "evidence": {
               "ref": "J5",
               "kind": "design",
-              "text": "Sleeve to audio GND.",
+              "text": "TRS T/R to J101.13/12",
               "missing": [],
               "status": "specified"
             },
@@ -1057,14 +1057,14 @@
           },
           {
             "kind": "design",
-            "text": "J5  /  XLR 1 and G to shell.",
+            "text": "J5  /  XLR 2/3 to J101.16/15",
             "references": [
               "J5"
             ],
             "evidence": {
               "ref": "J5",
               "kind": "design",
-              "text": "XLR 1 and G to shell.",
+              "text": "XLR 2/3 to J101.16/15",
               "missing": [],
               "status": "specified"
             },
@@ -1075,8 +1075,8 @@
         "design": "",
         "lines": [
           "J5",
-          "  - Sleeve to audio GND.",
-          "  - XLR 1 and G to shell."
+          "  - TRS T/R to J101.13/12",
+          "  - XLR 2/3 to J101.16/15"
         ]
       },
       "symbol": {
@@ -1152,14 +1152,14 @@
         "notes": [
           {
             "kind": "design",
-            "text": "J6  /  Sleeve to audio GND.",
+            "text": "J6  /  TRS T/R to J101.7/6",
             "references": [
               "J6"
             ],
             "evidence": {
               "ref": "J6",
               "kind": "design",
-              "text": "Sleeve to audio GND.",
+              "text": "TRS T/R to J101.7/6",
               "missing": [],
               "status": "specified"
             },
@@ -1167,14 +1167,14 @@
           },
           {
             "kind": "design",
-            "text": "J6  /  XLR 1 and G to shell.",
+            "text": "J6  /  XLR 2/3 to J101.10/9",
             "references": [
               "J6"
             ],
             "evidence": {
               "ref": "J6",
               "kind": "design",
-              "text": "XLR 1 and G to shell.",
+              "text": "XLR 2/3 to J101.10/9",
               "missing": [],
               "status": "specified"
             },
@@ -1185,8 +1185,8 @@
         "design": "",
         "lines": [
           "J6",
-          "  - Sleeve to audio GND.",
-          "  - XLR 1 and G to shell."
+          "  - TRS T/R to J101.7/6",
+          "  - XLR 2/3 to J101.10/9"
         ]
       },
       "symbol": {
@@ -1236,7 +1236,7 @@
       "renderer": "device",
       "box": [
         60.96,
-        60.96
+        66.04
       ],
       "missingRatings": {},
       "references": [
@@ -1259,15 +1259,30 @@
       "reading": {
         "notes": [
           {
+            "kind": "pcb",
+            "text": "J7  /  Check pin 3 drill vs STEP.",
+            "references": [
+              "J7"
+            ],
+            "evidence": {
+              "ref": "J7",
+              "kind": "pcb",
+              "text": "Check pin 3 drill vs STEP.",
+              "missing": [],
+              "status": "specified"
+            },
+            "printed": true
+          },
+          {
             "kind": "design",
-            "text": "J7  /  Balanced left output.",
+            "text": "J7  /  2/3 from J101.4/3 (+/-).",
             "references": [
               "J7"
             ],
             "evidence": {
               "ref": "J7",
               "kind": "design",
-              "text": "Balanced left output.",
+              "text": "2/3 from J101.4/3 (+/-).",
               "missing": [],
               "status": "specified"
             },
@@ -1278,7 +1293,8 @@
         "design": "",
         "lines": [
           "J7",
-          "  - Balanced left output."
+          "  - PCB   Check pin 3 drill vs STEP.",
+          "  - 2/3 from J101.4/3 (+/-)."
         ]
       },
       "symbol": {
@@ -1361,14 +1377,14 @@
         "notes": [
           {
             "kind": "pcb",
-            "text": "J8  /  1 to J101.40. No twist.",
+            "text": "J8  /  J8.1-40 to J101.40-1.",
             "references": [
               "J8"
             ],
             "evidence": {
               "ref": "J8",
               "kind": "pcb",
-              "text": "1 to J101.40. No twist.",
+              "text": "J8.1-40 to J101.40-1.",
               "missing": [],
               "status": "specified"
             },
@@ -1376,14 +1392,14 @@
           },
           {
             "kind": "design",
-            "text": "J8  /  Six groups of six plus MAIN L.",
+            "text": "J8  /  37/38 MAIN L +/-. 39 shell. 40 GND.",
             "references": [
               "J8"
             ],
             "evidence": {
               "ref": "J8",
               "kind": "design",
-              "text": "Six groups of six plus MAIN L.",
+              "text": "37/38 MAIN L +/-. 39 shell. 40 GND.",
               "missing": [],
               "status": "specified"
             },
@@ -1394,8 +1410,8 @@
         "design": "",
         "lines": [
           "J8",
-          "  - PCB   1 to J101.40. No twist.",
-          "  - Six groups of six plus MAIN L."
+          "  - PCB   J8.1-40 to J101.40-1.",
+          "  - 37/38 MAIN L +/-. 39 shell. 40 GND."
         ]
       },
       "symbol": {
@@ -1406,9 +1422,8 @@
               "Connector_Generic_MountingPin:Conn_01x40_MountingPin"
             ],
             "unit": 1,
-            "mirrored": true,
-            "left": [],
-            "right": [
+            "mirrored": false,
+            "left": [
               "1",
               "2",
               "3",
@@ -1450,13 +1465,14 @@
               "39",
               "40"
             ],
+            "right": [],
             "power": [],
             "ground": [
               "MP"
             ]
           }
         ],
-        "mirrored": true
+        "mirrored": false
       },
       "localCandidates": 1,
       "sourceIssues": []
@@ -1483,15 +1499,30 @@
       ],
       "notes": [
         {
+          "kind": "pcb",
+          "text": "J7  /  Check pin 3 drill vs STEP.",
+          "references": [
+            "J7"
+          ],
+          "evidence": {
+            "ref": "J7",
+            "kind": "pcb",
+            "text": "Check pin 3 drill vs STEP.",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        },
+        {
           "kind": "design",
-          "text": "J7  /  Balanced left output.",
+          "text": "J7  /  2/3 from J101.4/3 (+/-).",
           "references": [
             "J7"
           ],
           "evidence": {
             "ref": "J7",
             "kind": "design",
-            "text": "Balanced left output.",
+            "text": "2/3 from J101.4/3 (+/-).",
             "missing": [],
             "status": "specified"
           },
@@ -1502,7 +1533,7 @@
         38.1,
         24.13,
         60.96,
-        60.96
+        66.04
       ],
       "pageSize": [
         210,
@@ -1534,14 +1565,14 @@
       "notes": [
         {
           "kind": "design",
-          "text": "J4  /  Sleeve to audio GND.",
+          "text": "J4  /  TRS T/R to J101.19/18",
           "references": [
             "J4"
           ],
           "evidence": {
             "ref": "J4",
             "kind": "design",
-            "text": "Sleeve to audio GND.",
+            "text": "TRS T/R to J101.19/18",
             "missing": [],
             "status": "specified"
           },
@@ -1549,14 +1580,14 @@
         },
         {
           "kind": "design",
-          "text": "J4  /  XLR 1 and G to shell.",
+          "text": "J4  /  XLR 2/3 to J101.22/21",
           "references": [
             "J4"
           ],
           "evidence": {
             "ref": "J4",
             "kind": "design",
-            "text": "XLR 1 and G to shell.",
+            "text": "XLR 2/3 to J101.22/21",
             "missing": [],
             "status": "specified"
           },
@@ -1599,14 +1630,14 @@
       "notes": [
         {
           "kind": "design",
-          "text": "J5  /  Sleeve to audio GND.",
+          "text": "J5  /  TRS T/R to J101.13/12",
           "references": [
             "J5"
           ],
           "evidence": {
             "ref": "J5",
             "kind": "design",
-            "text": "Sleeve to audio GND.",
+            "text": "TRS T/R to J101.13/12",
             "missing": [],
             "status": "specified"
           },
@@ -1614,14 +1645,14 @@
         },
         {
           "kind": "design",
-          "text": "J5  /  XLR 1 and G to shell.",
+          "text": "J5  /  XLR 2/3 to J101.16/15",
           "references": [
             "J5"
           ],
           "evidence": {
             "ref": "J5",
             "kind": "design",
-            "text": "XLR 1 and G to shell.",
+            "text": "XLR 2/3 to J101.16/15",
             "missing": [],
             "status": "specified"
           },
@@ -1664,14 +1695,14 @@
       "notes": [
         {
           "kind": "design",
-          "text": "J6  /  Sleeve to audio GND.",
+          "text": "J6  /  TRS T/R to J101.7/6",
           "references": [
             "J6"
           ],
           "evidence": {
             "ref": "J6",
             "kind": "design",
-            "text": "Sleeve to audio GND.",
+            "text": "TRS T/R to J101.7/6",
             "missing": [],
             "status": "specified"
           },
@@ -1679,14 +1710,14 @@
         },
         {
           "kind": "design",
-          "text": "J6  /  XLR 1 and G to shell.",
+          "text": "J6  /  XLR 2/3 to J101.10/9",
           "references": [
             "J6"
           ],
           "evidence": {
             "ref": "J6",
             "kind": "design",
-            "text": "XLR 1 and G to shell.",
+            "text": "XLR 2/3 to J101.10/9",
             "missing": [],
             "status": "specified"
           },
@@ -1751,14 +1782,14 @@
       "notes": [
         {
           "kind": "pcb",
-          "text": "J8  /  1 to J101.40. No twist.",
+          "text": "J8  /  J8.1-40 to J101.40-1.",
           "references": [
             "J8"
           ],
           "evidence": {
             "ref": "J8",
             "kind": "pcb",
-            "text": "1 to J101.40. No twist.",
+            "text": "J8.1-40 to J101.40-1.",
             "missing": [],
             "status": "specified"
           },
@@ -1766,14 +1797,14 @@
         },
         {
           "kind": "design",
-          "text": "J8  /  Six groups of six plus MAIN L.",
+          "text": "J8  /  37/38 MAIN L +/-. 39 shell. 40 GND.",
           "references": [
             "J8"
           ],
           "evidence": {
             "ref": "J8",
             "kind": "design",
-            "text": "Six groups of six plus MAIN L.",
+            "text": "37/38 MAIN L +/-. 39 shell. 40 GND.",
             "missing": [],
             "status": "specified"
           },
@@ -1816,14 +1847,14 @@
       "notes": [
         {
           "kind": "design",
-          "text": "J1  /  Sleeve to audio GND.",
+          "text": "J1  /  TRS T/R to J101.37/36",
           "references": [
             "J1"
           ],
           "evidence": {
             "ref": "J1",
             "kind": "design",
-            "text": "Sleeve to audio GND.",
+            "text": "TRS T/R to J101.37/36",
             "missing": [],
             "status": "specified"
           },
@@ -1831,14 +1862,14 @@
         },
         {
           "kind": "design",
-          "text": "J1  /  XLR 1 and G to shell.",
+          "text": "J1  /  XLR 2/3 to J101.40/39",
           "references": [
             "J1"
           ],
           "evidence": {
             "ref": "J1",
             "kind": "design",
-            "text": "XLR 1 and G to shell.",
+            "text": "XLR 2/3 to J101.40/39",
             "missing": [],
             "status": "specified"
           },
@@ -1881,14 +1912,14 @@
       "notes": [
         {
           "kind": "design",
-          "text": "J2  /  Sleeve to audio GND.",
+          "text": "J2  /  TRS T/R to J101.31/30",
           "references": [
             "J2"
           ],
           "evidence": {
             "ref": "J2",
             "kind": "design",
-            "text": "Sleeve to audio GND.",
+            "text": "TRS T/R to J101.31/30",
             "missing": [],
             "status": "specified"
           },
@@ -1896,14 +1927,14 @@
         },
         {
           "kind": "design",
-          "text": "J2  /  XLR 1 and G to shell.",
+          "text": "J2  /  XLR 2/3 to J101.34/33",
           "references": [
             "J2"
           ],
           "evidence": {
             "ref": "J2",
             "kind": "design",
-            "text": "XLR 1 and G to shell.",
+            "text": "XLR 2/3 to J101.34/33",
             "missing": [],
             "status": "specified"
           },
@@ -1946,14 +1977,14 @@
       "notes": [
         {
           "kind": "design",
-          "text": "J3  /  Sleeve to audio GND.",
+          "text": "J3  /  TRS T/R to J101.25/24",
           "references": [
             "J3"
           ],
           "evidence": {
             "ref": "J3",
             "kind": "design",
-            "text": "Sleeve to audio GND.",
+            "text": "TRS T/R to J101.25/24",
             "missing": [],
             "status": "specified"
           },
@@ -1961,14 +1992,14 @@
         },
         {
           "kind": "design",
-          "text": "J3  /  XLR 1 and G to shell.",
+          "text": "J3  /  XLR 2/3 to J101.28/27",
           "references": [
             "J3"
           ],
           "evidence": {
             "ref": "J3",
             "kind": "design",
-            "text": "XLR 1 and G to shell.",
+            "text": "XLR 2/3 to J101.28/27",
             "missing": [],
             "status": "specified"
           },
@@ -1996,7 +2027,7 @@
         "parts": 4,
         "pins": 25,
         "frames": 4,
-        "frameFill": 0.625,
+        "frameFill": 0.633,
         "portrait": true,
         "reviewFit": {
           "viewportPx": [
@@ -2117,67 +2148,11 @@
     "printedConflicts": 0
   },
   "planning": {
-    "rationale": "An overview and 3 circuit sheets hold 8 parts. With an A4 limit, a 1.27 mm label is about 4.62 px at the smallest whole-page view on a 1920 x 1080 display. About 1.3x zoom reaches the 6 px review target. No tested single sheet satisfied the constraints and native checks. 26 signals cross sheet boundaries. The selected drawing has 0 label fallbacks, 0 print conflicts and 0 wire crossings. The signal guide fits only in the review viewer for Section_01, J8.",
-    "selected": "3 sections",
+    "rationale": "An overview and 3 circuit sheets hold 8 parts. With an A4 limit, a 1.27 mm label is about 4.62 px at the smallest whole-page view on a 1920 x 1080 display. About 1.3x zoom reaches the 6 px review target. The requested sheet structure takes priority. 26 signals cross sheet boundaries. The selected drawing has 0 label fallbacks, 0 print conflicts and 0 wire crossings. The signal guide fits only in the review viewer for Section_01, J8.",
+    "selected": "declared",
     "alternatives": [
       {
-        "choice": "flat",
-        "groups": [
-          [
-            "J7",
-            "J8",
-            "J1",
-            "J2",
-            "J3",
-            "J4",
-            "J5",
-            "J6"
-          ]
-        ],
-        "proposal": 0,
-        "failedFit": true,
-        "rejected": "No fit on any sheet up to A4 for ['J7', 'J8', 'J1', 'J2', 'J3', 'J4', 'J5', 'J6']. Check the page groups and policy.maxPaper before changing the review limit."
-      },
-      {
-        "choice": "flat with alternate unit policy",
-        "groups": [
-          [
-            "J7",
-            "J8",
-            "J1",
-            "J2",
-            "J3",
-            "J4",
-            "J5",
-            "J6"
-          ]
-        ],
-        "proposal": 1,
-        "failedFit": true,
-        "rejected": "No fit on any sheet up to A4 for ['J7', 'J8', 'J1', 'J2', 'J3', 'J4', 'J5', 'J6']. Check the page groups and policy.maxPaper before changing the review limit."
-      },
-      {
-        "choice": "2 sections",
-        "groups": [
-          [
-            "J7",
-            "J8",
-            "J4",
-            "J5",
-            "J6"
-          ],
-          [
-            "J1",
-            "J2",
-            "J3"
-          ]
-        ],
-        "proposal": 2,
-        "failedFit": true,
-        "rejected": "No fit on any sheet up to A4 for ['J7', 'J8', 'J4', 'J5', 'J6']. Check the page groups and policy.maxPaper before changing the review limit."
-      },
-      {
-        "choice": "3 sections",
+        "choice": "declared",
         "groups": [
           [
             "J7",
@@ -2194,7 +2169,7 @@
             "J3"
           ]
         ],
-        "proposal": 3,
+        "proposal": 0,
         "readability": {
           "circuitPages": [
             {
@@ -2203,7 +2178,7 @@
               "parts": 4,
               "pins": 25,
               "frames": 4,
-              "frameFill": 0.625,
+              "frameFill": 0.633,
               "portrait": true,
               "reviewFit": {
                 "viewportPx": [
@@ -2345,9 +2320,9 @@
           "wireCrossings": 0,
           "largeUnits": 0.6,
           "extraUnits": 9.0,
-          "blockArea": 3.13
+          "blockArea": 3.14
         },
-        "total": 66.46,
+        "total": 66.47,
         "pages": [
           "A4",
           "A4",
@@ -2360,33 +2335,206 @@
           "svg/BETTY-TOP-Section_03.svg",
           "svg/BETTY-TOP.svg"
         ]
+      },
+      {
+        "choice": "declared with alternate unit policy",
+        "groups": [
+          [
+            "J7",
+            "J4",
+            "J5",
+            "J6"
+          ],
+          [
+            "J8"
+          ],
+          [
+            "J1",
+            "J2",
+            "J3"
+          ]
+        ],
+        "proposal": 1,
+        "readability": {
+          "circuitPages": [
+            {
+              "sheet": "Section_01",
+              "paper": "A4",
+              "parts": 4,
+              "pins": 25,
+              "frames": 4,
+              "frameFill": 0.633,
+              "portrait": true,
+              "reviewFit": {
+                "viewportPx": [
+                  1920,
+                  1080
+                ],
+                "nominalLabelPx": 4.62,
+                "targetLabelPx": 6,
+                "meetsTarget": false,
+                "zoomForTarget": 1.3
+              }
+            },
+            {
+              "sheet": "J8",
+              "paper": "A4",
+              "parts": 1,
+              "pins": 41,
+              "frames": 1,
+              "frameFill": 0.828,
+              "portrait": true,
+              "reviewFit": {
+                "viewportPx": [
+                  1920,
+                  1080
+                ],
+                "nominalLabelPx": 4.62,
+                "targetLabelPx": 6,
+                "meetsTarget": false,
+                "zoomForTarget": 1.3
+              }
+            },
+            {
+              "sheet": "Section_03",
+              "paper": "A4",
+              "parts": 3,
+              "pins": 21,
+              "frames": 3,
+              "frameFill": 0.594,
+              "portrait": false,
+              "reviewFit": {
+                "viewportPx": [
+                  1920,
+                  1080
+                ],
+                "nominalLabelPx": 6.53,
+                "targetLabelPx": 6,
+                "meetsTarget": true,
+                "zoomForTarget": 1
+              }
+            }
+          ],
+          "paths": {
+            "measuredLinks": 0,
+            "bypassChecked": 0,
+            "hiddenPairs": 0,
+            "bypassWithWire": 0,
+            "extraWireMm": 0,
+            "issues": 0,
+            "actions": []
+          },
+          "hiddenRatingCount": 0,
+          "paperLimit": "A4",
+          "wholePageView": {
+            "viewportPx": [
+              1920,
+              1080
+            ],
+            "nominalLabelPx": 4.62,
+            "targetLabelPx": 6,
+            "meetsTarget": false,
+            "zoomForTarget": 1.3
+          },
+          "physicalParts": 8,
+          "physicalPins": 87,
+          "signalCount": 26,
+          "sheetSignals": [
+            "F01_TRS_N",
+            "F01_TRS_P",
+            "F01_XLR_N",
+            "F01_XLR_P",
+            "F02_TRS_N",
+            "F02_TRS_P",
+            "F02_XLR_N",
+            "F02_XLR_P",
+            "F03_TRS_N",
+            "F03_TRS_P",
+            "F03_XLR_N",
+            "F03_XLR_P",
+            "F04_TRS_N",
+            "F04_TRS_P",
+            "F04_XLR_N",
+            "F04_XLR_P",
+            "F05_TRS_N",
+            "F05_TRS_P",
+            "F05_XLR_N",
+            "F05_XLR_P",
+            "F06_TRS_N",
+            "F06_TRS_P",
+            "F06_XLR_N",
+            "F06_XLR_P",
+            "MAIN_L_N",
+            "MAIN_L_P"
+          ],
+          "fallbackSignals": [],
+          "partialSignals": [],
+          "isolatedSignals": [],
+          "detachedSupport": [],
+          "splitInputFilters": [],
+          "guideOnlyInViewer": [
+            "Section_01",
+            "J8"
+          ],
+          "untracedMemory": [],
+          "preferredPairs": 0,
+          "splitPairs": [],
+          "wireCrossings": 0,
+          "drawnWireMm": 6083.3,
+          "printedConflicts": 0
+        },
+        "costs": {
+          "printedOverlaps": 0,
+          "hiddenRatings": 0,
+          "readingPaths": 0,
+          "detours": 0.0,
+          "screenFit": 5.4,
+          "detachedSupport": 0,
+          "splitInputFilters": 0,
+          "guideOnlyInViewer": 12,
+          "untracedMemory": 0,
+          "sparseSheets": 6.33,
+          "smallSplit": 0,
+          "additionalPages": 18,
+          "hierarchicalSignals": 12.0,
+          "incompleteWiring": 0,
+          "namedFallbacks": 0.0,
+          "isolatedSignals": 0.0,
+          "paperSize": 0,
+          "splitGroups": 0.0,
+          "wireCrossings": 0,
+          "largeUnits": 0.6,
+          "extraUnits": 9.0,
+          "blockArea": 3.14
+        },
+        "total": 66.47,
+        "pages": [
+          "A4",
+          "A4",
+          "A4",
+          "A4"
+        ]
       }
     ],
     "pruned": [],
     "continuedGroups": [],
-    "proposed": 4
+    "proposed": 2
   },
   "placement": {
     "scope": "Schematic grouping suggestions. Placement coordinates, copper and physical clearances remain open.",
     "bypassReview": [],
     "groups": [
       {
-        "id": "0931361a75ce",
-        "name": "FLEX 01 / W01.1-6 / FLEX 02 / W01.7-12 / FLEX 03 / W01.13-18",
+        "id": "493d650d8d15",
+        "name": "FLEX 01 / W01.1-6",
         "blocks": [
-          "J1",
-          "J2",
-          "J3"
+          "J1"
         ],
         "anchors": [
-          "J1",
-          "J2",
-          "J3"
+          "J1"
         ],
         "references": [
-          "J1",
-          "J2",
-          "J3"
+          "J1"
         ],
         "circuitSheets": [
           "Section_03"
@@ -2403,7 +2551,28 @@
           ],
           "F01_XLR_P": [
             "J8"
-          ],
+          ]
+        },
+        "pcbNotes": [],
+        "pinNetworks": [],
+        "source": "schematic"
+      },
+      {
+        "id": "454763061e4b",
+        "name": "FLEX 02 / W01.7-12",
+        "blocks": [
+          "J2"
+        ],
+        "anchors": [
+          "J2"
+        ],
+        "references": [
+          "J2"
+        ],
+        "circuitSheets": [
+          "Section_03"
+        ],
+        "interfaces": {
           "F02_TRS_N": [
             "J8"
           ],
@@ -2415,7 +2584,28 @@
           ],
           "F02_XLR_P": [
             "J8"
-          ],
+          ]
+        },
+        "pcbNotes": [],
+        "pinNetworks": [],
+        "source": "schematic"
+      },
+      {
+        "id": "804f4f163b25",
+        "name": "FLEX 03 / W01.13-18",
+        "blocks": [
+          "J3"
+        ],
+        "anchors": [
+          "J3"
+        ],
+        "references": [
+          "J3"
+        ],
+        "circuitSheets": [
+          "Section_03"
+        ],
+        "interfaces": {
           "F03_TRS_N": [
             "J8"
           ],
@@ -2434,25 +2624,16 @@
         "source": "schematic"
       },
       {
-        "id": "0e2302c011df",
-        "name": "FLEX 04 / W01.19-24 / FLEX 05 / W01.25-30 / FLEX 06 / W01.31-36 / MAIN L / W01.37-40",
+        "id": "ea02801aadb2",
+        "name": "FLEX 04 / W01.19-24",
         "blocks": [
-          "J4",
-          "J5",
-          "J6",
-          "J7"
+          "J4"
         ],
         "anchors": [
-          "J4",
-          "J5",
-          "J6",
-          "J7"
+          "J4"
         ],
         "references": [
-          "J4",
-          "J5",
-          "J6",
-          "J7"
+          "J4"
         ],
         "circuitSheets": [
           "Section_01"
@@ -2469,7 +2650,28 @@
           ],
           "F04_XLR_P": [
             "J8"
-          ],
+          ]
+        },
+        "pcbNotes": [],
+        "pinNetworks": [],
+        "source": "schematic"
+      },
+      {
+        "id": "085aa91a4e43",
+        "name": "FLEX 05 / W01.25-30",
+        "blocks": [
+          "J5"
+        ],
+        "anchors": [
+          "J5"
+        ],
+        "references": [
+          "J5"
+        ],
+        "circuitSheets": [
+          "Section_01"
+        ],
+        "interfaces": {
           "F05_TRS_N": [
             "J8"
           ],
@@ -2481,7 +2683,28 @@
           ],
           "F05_XLR_P": [
             "J8"
-          ],
+          ]
+        },
+        "pcbNotes": [],
+        "pinNetworks": [],
+        "source": "schematic"
+      },
+      {
+        "id": "bfde4c341e0c",
+        "name": "FLEX 06 / W01.31-36",
+        "blocks": [
+          "J6"
+        ],
+        "anchors": [
+          "J6"
+        ],
+        "references": [
+          "J6"
+        ],
+        "circuitSheets": [
+          "Section_01"
+        ],
+        "interfaces": {
           "F06_TRS_N": [
             "J8"
           ],
@@ -2493,7 +2716,28 @@
           ],
           "F06_XLR_P": [
             "J8"
-          ],
+          ]
+        },
+        "pcbNotes": [],
+        "pinNetworks": [],
+        "source": "schematic"
+      },
+      {
+        "id": "9680536d4018",
+        "name": "MAIN L / W01.37-40",
+        "blocks": [
+          "J7"
+        ],
+        "anchors": [
+          "J7"
+        ],
+        "references": [
+          "J7"
+        ],
+        "circuitSheets": [
+          "Section_01"
+        ],
+        "interfaces": {
           "MAIN_L_N": [
             "J8"
           ],
@@ -2501,7 +2745,23 @@
             "J8"
           ]
         },
-        "pcbNotes": [],
+        "pcbNotes": [
+          {
+            "kind": "pcb",
+            "text": "J7  /  Check pin 3 drill vs STEP.",
+            "references": [
+              "J7"
+            ],
+            "evidence": {
+              "ref": "J7",
+              "kind": "pcb",
+              "text": "Check pin 3 drill vs STEP.",
+              "missing": [],
+              "status": "specified"
+            },
+            "printed": true
+          }
+        ],
         "pinNetworks": [],
         "source": "schematic"
       },
@@ -2603,14 +2863,14 @@
         "pcbNotes": [
           {
             "kind": "pcb",
-            "text": "J8  /  1 to J101.40. No twist.",
+            "text": "J8  /  J8.1-40 to J101.40-1.",
             "references": [
               "J8"
             ],
             "evidence": {
               "ref": "J8",
               "kind": "pcb",
-              "text": "1 to J101.40. No twist.",
+              "text": "J8.1-40 to J101.40-1.",
               "missing": [],
               "status": "specified"
             },
@@ -2622,24 +2882,24 @@
       }
     ],
     "referenceGroup": {
-      "J1": "0931361a75ce",
-      "J2": "0931361a75ce",
-      "J3": "0931361a75ce",
-      "J4": "0e2302c011df",
-      "J5": "0e2302c011df",
-      "J6": "0e2302c011df",
-      "J7": "0e2302c011df",
+      "J1": "493d650d8d15",
+      "J2": "454763061e4b",
+      "J3": "804f4f163b25",
+      "J4": "ea02801aadb2",
+      "J5": "085aa91a4e43",
+      "J6": "bfde4c341e0c",
+      "J7": "9680536d4018",
       "J8": "132efd5aae99"
     },
     "moduleUnits": [],
     "parallelInterfaces": [],
     "matchingInventories": [],
-    "pageDecision": "An overview and 3 circuit sheets hold 8 parts. With an A4 limit, a 1.27 mm label is about 4.62 px at the smallest whole-page view on a 1920 x 1080 display. About 1.3x zoom reaches the 6 px review target. No tested single sheet satisfied the constraints and native checks. 26 signals cross sheet boundaries. The selected drawing has 0 label fallbacks, 0 print conflicts and 0 wire crossings. The signal guide fits only in the review viewer for Section_01, J8."
+    "pageDecision": "An overview and 3 circuit sheets hold 8 parts. With an A4 limit, a 1.27 mm label is about 4.62 px at the smallest whole-page view on a 1920 x 1080 display. About 1.3x zoom reaches the 6 px review target. The requested sheet structure takes priority. 26 signals cross sheet boundaries. The selected drawing has 0 label fallbacks, 0 print conflicts and 0 wire crossings. The signal guide fits only in the review viewer for Section_01, J8."
   },
   "cache": {
-    "reused": 18,
-    "withinBuild": 14,
-    "stored": 0,
+    "reused": 7,
+    "withinBuild": 7,
+    "stored": 2,
     "invalid": 0
   },
   "signalPaths": [
@@ -4484,19 +4744,19 @@
     "headers": []
   },
   "nativeRuns": {
-    "starts": 1,
+    "starts": 6,
     "jobs": {
-      "netlist": 1,
-      "svg": 1
+      "netlist": 6,
+      "svg": 6
     },
-    "seconds": 1.6018,
+    "seconds": 5.3845,
     "fallbacks": []
   },
   "drawingSHA256": {
-    "BETTY-TOP.kicad_sch": "19c56df5b6bb5b99b40dfda32619016b5a67890fe7140326559eb865330ca51a",
-    "Section_03.kicad_sch": "39ea03de5ca784736852fd898b476d44cc9c8b8d25bdbd2792d3d2e921896318",
-    "J8.kicad_sch": "546b1fd3229d0de1c48972f31206d588f767a58efc085067b543d547a7074379",
-    "Section_01.kicad_sch": "70dd353e0f88f00821dc99107229d8858c59614ba3543ae9e3e70a3e2777ad57",
+    "BETTY-TOP.kicad_sch": "bd9aca364fe63ad97f489453005d5e0fbe3c27beda837bd6a4fbe3f0b2e8c14a",
+    "Section_03.kicad_sch": "0fd060526139adfa5d24fd0b7ee9a06426b03ea1e0b75e8b49de11e00425fd6f",
+    "J8.kicad_sch": "9ddfb8a81e1c7736b6570155bed6fc376333a510da621766ef1f8375994427b3",
+    "Section_01.kicad_sch": "b4a9a3caebb0af99cb4414980aa01b267945a71945c24832520bfe41a8360d58",
     "BETTY-TOP.kicad_pro": "98093e6132977bad866bda50fe4a68e7cdc56ff2c03c2ca8efdf565680a9afee"
   },
   "plots": [

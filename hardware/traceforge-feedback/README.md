@@ -108,6 +108,14 @@ The updated Studio output fits Control_1 on A3 and Control_2 on A4. Both other d
 **Regression cases for EasyEDA imports** include the 34 numbered pads returned for the 40-contact U5 and the through-hole attribute on an all-SMD regulator. Keep the original MPN, LCSC ID, pad set and package description. An exact catalogue hit can still contain the wrong asset. Stage imports separately. Preserve existing author placement and flag incompatible parts before linking. A failed download, a missing asset and a failed dimension check should produce distinct results.
 
 
+## W08 ground symbols on both ends of the cable
+
+The designer found sideways ground symbols on [USB J2](../studio/USB/handoff/BETTY-USB.pdf). The mirrored [MAIN J108](../studio/MAIN/handoff/BETTY-MAIN.pdf#page=49) had the same problem. TraceForge’s schematic style rule 3 requires upright supplies and downward returns. Apply it after rotation, mirroring and final placement.
+
+For this single-row connector, keep all contact numbers in order. Face the GND pins toward the free side and draw one vertical wire with junction dots down to SH and one downward GND symbol. Contact 8 is CHASSIS and needs its own downward symbol. Mirroring the body changes the side of the wire. It must preserve both the direction of each return and the cable pin numbers. On other circuits, prefer a short local return when a common wire would cut through signals.
+
+Check both PDFs and the native wire graph. Removing a branch and substituting a net label can leave the same netlist while making the drawing harder to follow. [The project audit](../audit.py) checks the visible connections independently.
+
 ## Related project requirements
 
 The designer also asked for a cost-conscious partition based on the enclosure and actual connector mechanics. Keep one project per independent board. For BETTY C1 these are MAIN, TOP, BOT, NET, HP and USB. Document their roles, dimensions, common coordinates, insertion faces, fastening, mounting holes, board-to-board cables and pin reversals. Keep the RF path as a cable to a secured bulkhead. Avoid adding a PCB solely for that cable. Keep the mechanical 3D views, board outline, main components, JLCPCB stackup information and fabrication comments consistent with each project. The PILOT main and joystick drawings were cited as examples of useful PCB notes.

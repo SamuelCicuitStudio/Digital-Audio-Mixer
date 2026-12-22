@@ -92,9 +92,9 @@ def draw():
     top(boards["NET"], "#cce1ef", BLUE)
     top(boards["USB"], "none", "#9454a8", 'stroke-dasharray="5 3"')
     top(boards["HP"], "none", "#bd5a37")
-    label(*pt(224, 31), "NET", 14, BLUE, "middle")
-    label(*pt(224, 19), "USB", 14, "#753680", "middle")
-    label(*pt(210, 12), "HP", 14, "#974022", "middle")
+    label(*pt(206, 31), "NET", 14, BLUE, "middle")
+    label(*pt(221, 19), "USB", 14, "#753680", "middle")
+    label(*pt(204, 12), "HP", 14, "#974022", "middle")
     top(TRAY, "#ffeadb", AMBER)
     top(SUPPLY, "#f6ceaf", AMBER)
     for x,d in PSU_FEET:
@@ -108,10 +108,17 @@ def draw():
         circle(*pt(x, d), 6, "white", TEAL)
     top(geo["serviceSpace"], "#e8e0f9", "#614190", 'stroke-dasharray="7 4"')
     label(*pt(200, 69), "Service", 18, "#614190", "middle")
-    label(*pt(200, 62), "36 × 26", 16, "#614190", "middle")
+    label(*pt(200, 62), "33.5 × 26", 16, "#614190", "middle")
     top(FAN_BOX, "#fae4d1", AMBER)
     label(*pt(12.3, 64), "FAN", 15, AMBER, "middle")
-    label(*pt(158, 87), "MAIN    142 × 92 mm", 28, TEAL, "middle")
+    top(boards["CORE"], "#e0eafa", BLUE)
+    for x,d in geo["arrays"]:
+        top((x-34.66,x+35.13,d-4.8,d+4.8), "#afcdec", BLUE)
+    for x,d in geo["corePosts"]:
+        circle(*pt(x,d), 5, "white", BLUE)
+    label(*pt(147.5, 88.2), "CORE   72 × 54 mm", 21, BLUE, "middle")
+    label(*pt(147.5, 68), "2 × 300   ·   8 mm stack", 16, BLUE, "middle")
+    label(*pt(185, 122), "MAIN   142 × 92 mm", 19, TEAL, "middle")
     line(*pt(203, 49), *pt(38, 49), TEAL, 4)
     for d in (46, 52):
         line(*pt(38, 49), *pt(44, d), TEAL, 4)

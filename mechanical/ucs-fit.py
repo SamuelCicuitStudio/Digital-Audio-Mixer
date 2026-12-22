@@ -194,10 +194,13 @@ def write_dxf():
         else:
             points.append((x0,d1))
         m.add_lwpolyline([(x, -165+d) for x,d in points], close=True, dxfattribs={"layer":layer})
-        for x,d in {"MAIN":data["mainPosts"], "USB":data["usbStuds"]}.get(name, []):
+        if name in ("MAIN","CORE"):
+            for x,d in data["corePosts"]:
+                m.add_circle((x,-165+d), 1.35, dxfattribs={"layer":layer})
+        for x,d in {"MAIN":data["mainPosts"], "USB":data["usbStuds"], "HP":data["hpPosts"]}.get(name, []):
             m.add_circle((x,-165+d), 1.65 if name=="MAIN" else 1.15, dxfattribs={"layer":layer})
         dx,dy = {"TOP":(3,7),"BOT":(3,14),"HP":(2,4),"USB":(1,17),
-                 "NET":(1,4),"MAIN":(50,20)}[name]
+                 "NET":(1,4),"MAIN":(50,20),"CORE":(3,6)}[name]
         m.add_text(name, height=2.2, dxfattribs={"layer":layer}).set_placement((x0+dx,-165+d1-dy))
     x0, x1, d0, d1, *_ = data["serviceSpace"]
     frame(x0, -165 + d0, x1-x0, d1-d0, "RESERVE")

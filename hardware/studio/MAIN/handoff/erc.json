@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/erc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-21T04:38:50",
+    "date": "2026-12-22T03:28:55",
     "ignored_checks": [
         {
             "description": "Global label only appears once in the schematic",
@@ -35,21 +35,6 @@
                     "description": "Label connected to only one pin",
                     "items": [
                         {
-                            "description": "Label 'LB_G'",
-                            "pos": {
-                                "x": 72.39,
-                                "y": 74.93
-                            },
-                            "uuid": "9184e70a-107b-54cc-a0d2-9e72ec02f798"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "isolated_pin_label"
-                },
-                {
-                    "description": "Label connected to only one pin",
-                    "items": [
-                        {
                             "description": "Label 'NET_G'",
                             "pos": {
                                 "x": 82.55,
@@ -67,10 +52,25 @@
                         {
                             "description": "Label 'LA_G'",
                             "pos": {
-                                "x": 72.39,
+                                "x": 68.58,
                                 "y": 74.93
                             },
                             "uuid": "e1c043d4-d1b9-58f1-ae78-dc811bab7474"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Label 'LB_G'",
+                            "pos": {
+                                "x": 68.58,
+                                "y": 74.93
+                            },
+                            "uuid": "9184e70a-107b-54cc-a0d2-9e72ec02f798"
                         }
                     ],
                     "severity": "warning",
@@ -244,38 +244,18 @@
             "violations": []
         },
         {
-            "path": "/Map_Supervisor/Control_1/",
-            "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/d94492e2-6973-5805-809a-f22698d03681/ad90563c-f89b-511f-b89a-4a646455b1ff",
-            "violations": []
-        },
-        {
             "path": "/Map_Supervisor/Control_2/",
             "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/d94492e2-6973-5805-809a-f22698d03681/9a3ad8f9-3fcf-569c-8a0d-7a538d65f5b9",
             "violations": []
         },
         {
-            "path": "/Map_Supervisor/Control_3/",
-            "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/d94492e2-6973-5805-809a-f22698d03681/61737e7b-9473-53a6-b3b1-14dff9743b51",
+            "path": "/Map_Supervisor/Level/",
+            "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/d94492e2-6973-5805-809a-f22698d03681/88cedade-f011-50df-9add-27cf3e02ffe9",
             "violations": []
         },
         {
             "path": "/Map_Supervisor/Control_4/",
             "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/d94492e2-6973-5805-809a-f22698d03681/00f8050d-2cb3-566c-8fce-2c3925ad48b3",
-            "violations": []
-        },
-        {
-            "path": "/Map_Supervisor/Translation_1/",
-            "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/d94492e2-6973-5805-809a-f22698d03681/835a69f8-b099-5333-ac07-0b1947ed092d",
-            "violations": []
-        },
-        {
-            "path": "/Map_Supervisor/Translation_2/",
-            "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/d94492e2-6973-5805-809a-f22698d03681/f5e3ce12-1f75-5f2d-b763-8cd5c4289c12",
-            "violations": []
-        },
-        {
-            "path": "/Map_Supervisor/Updates_Detail/",
-            "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/d94492e2-6973-5805-809a-f22698d03681/8a69a4ed-9919-582e-adab-84d63f864768",
             "violations": []
         },
         {
@@ -304,28 +284,8 @@
             "violations": []
         },
         {
-            "path": "/Map_Fabric_IO/Fabric_Detail/",
-            "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/281e5ff1-981d-5b79-9e43-3d162de55bd3/cb42db71-168c-51a6-843b-eb3427d3d762",
-            "violations": []
-        },
-        {
-            "path": "/Map_Fabric_IO/Boot_Detail/",
-            "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/281e5ff1-981d-5b79-9e43-3d162de55bd3/d4758fbc-106e-5990-a99d-803060755895",
-            "violations": []
-        },
-        {
             "path": "/Map_Fabric_IO/Host_Detail/",
             "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/281e5ff1-981d-5b79-9e43-3d162de55bd3/fe500cc0-aaa2-55ee-b08c-f2467d5eb498",
-            "violations": []
-        },
-        {
-            "path": "/Map_Fabric_IO/GTP_Detail/",
-            "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/281e5ff1-981d-5b79-9e43-3d162de55bd3/082975d0-d6ce-51df-bad7-2c0317ee2a43",
-            "violations": []
-        },
-        {
-            "path": "/Map_Fabric_IO/HostClock_Detail/",
-            "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/281e5ff1-981d-5b79-9e43-3d162de55bd3/1a405e12-3d24-521c-9f13-dab77495671e",
             "violations": []
         },
         {
@@ -369,18 +329,23 @@
             "violations": []
         },
         {
-            "path": "/Map_Clock_Inhibit/Timing_1/",
-            "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/f97f88b5-caec-5276-acdf-da3bea16dabc/f9d563e0-f258-543f-81bb-fc68293680f6",
-            "violations": []
-        },
-        {
-            "path": "/Map_Clock_Inhibit/Timing_2/",
-            "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/f97f88b5-caec-5276-acdf-da3bea16dabc/68be7742-686d-5a26-94a9-054cf6497adf",
-            "violations": []
-        },
-        {
             "path": "/Map_Clock_Inhibit/Bias_Detail/",
             "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/f97f88b5-caec-5276-acdf-da3bea16dabc/2181bcef-99d7-5f3e-85bb-18b07ac40036",
+            "violations": []
+        },
+        {
+            "path": "/Map_Core_Mates/",
+            "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/93a84b2c-d4fb-5548-9bc6-8e7c6813084c",
+            "violations": []
+        },
+        {
+            "path": "/Map_Core_Mates/Front_Array/",
+            "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/93a84b2c-d4fb-5548-9bc6-8e7c6813084c/aba91a9f-0730-525b-8938-b23c4d7b8280",
+            "violations": []
+        },
+        {
+            "path": "/Map_Core_Mates/Rear_Array/",
+            "uuid_path": "/8d95a259-e8d8-512d-990d-0686561d92c7/93a84b2c-d4fb-5548-9bc6-8e7c6813084c/46e0bd0e-f141-54dd-be63-1743d4d4eadf",
             "violations": []
         }
     ],

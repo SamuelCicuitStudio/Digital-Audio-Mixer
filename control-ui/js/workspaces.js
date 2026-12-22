@@ -189,18 +189,22 @@ function systemPage() {
  <div class="row between">USB audio <button data-op="usb" ${pressed(state.usb)} ${(!state.network && count > 1) || (profile && !profile.usb) ? "disabled" : ""}>${state.usb ? "On" : "Off"}</button></div>
  <p>${state.usb ? "12 local slots on " + unitName(state.pc) : "No USB session"}. USB stays local to the serving mixer. PHONES always follows Main L/R.</p></div></div>
  <div id="native-preview" class="panel details"><h2>Thunderbolt · design preview</h2>
- <p><b>Native audio unavailable</b> · No live router or driver telemetry. USB 2.0 management stays separate from audio selection.</p>
- <p>12 local inputs and 12 outputs · 48 or 96 kHz. ${count > 1
+ <p><b>Native audio unavailable</b> · No live router or driver telemetry.</p>
+ <p><b>Left · PCIe / AC</b> · Native audio requires local AC. Losing AC ends the session even if USB power remains.</p>
+ <p><b>Right · USB / PD</b> · USB audio, power and USB 2.0 management. Use one local audio stream at a time.</p>
+ <p>12 local slots in each direction · 48 or 96 kHz. ${count > 1
   ? "Power each unit from AC. Use NETWORK for the full rack."
   : pdPreview === "limited"
     ? "Limited power blocks native audio. Keep USB audio or NETWORK."
-    : "AC or a qualified USB supply is required. A mixer-only contract cannot authorise native audio."}</p>
+    : pdPreview === "full"
+      ? "Full USB power runs the local mixer only. Use USB audio or NETWORK."
+      : "Keep the unit on AC for the entire native session."}</p>
  <p>Required before switching · Qualified power · Authorised tunnel · PCIe link · Driver ready · Operator approval.</p>
  <p data-status-preview><b>Front STATUS</b> · ${pdPreview === "limited" && count === 1 ? "Amber pulse · Limited power" : state.usb ? "Blue · USB audio" : state.network ? "Green · NETWORK" : "White · Local mixer"}. Cyan requires an acknowledged native stream.</p></div>
  <div id="power-preview" class="panel details"><h2>Power · design preview</h2>
  <p data-power-mode="${count > 1 ? "rack" : "single"}"><b>${count > 1 ? count + " linked mixers" : "One mixer"}</b> · ${count > 1
    ? "Each mixer needs AC. USB cannot power a chain. The rated chain length is still under review."
-   : "20 V / 3 A supports the full local plan. 15 V / 3 A requires explicit limited mode. Other contracts hold the mixer off. A charger leaves Wi-Fi and NETWORK available. Native Thunderbolt requires a separate power check."}</p>
+   : "USB / PD targets full local operation at 20 V / 3 A. 15 V / 3 A requires explicit limited mode. Other contracts hold the mixer off. A charger leaves Wi-Fi and NETWORK available. Thunderbolt always requires AC."}</p>
  ${count === 1 && !boundGroup() ? `<p data-preview-tier="${pdPreview}"><b>${poweredFlex()} / ${pdPreview === "limited" ? 4 : 12} powered FLEX</b> · Phantom and mono headphone outputs share this limit. Fixed PHONES is separate.</p>
  <div class="row">${[["ac","AC"],["full","60 W full"],["limited","45 W limited"]].map(([mode,label]) =>
    `<button data-op="powerTier" data-val="${mode}" ${pressed(pdPreview === mode)}>${label}</button>`).join("")}</div>` : ""}

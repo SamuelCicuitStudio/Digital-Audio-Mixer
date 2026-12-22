@@ -4,14 +4,13 @@
   "groups": [
     {
       "id": "316ca0efda62",
-      "name": "Front host interface   /   signal study",
+      "name": "Left    /    native on AC only                       Right    /    USB audio, control and PD                         W08    /    MAIN",
       "blocks": [
         "U1"
       ],
       "anchors": [
         "U1",
-        "RV1",
-        "J3",
+        "J5",
         "J1",
         "J2",
         "J4"
@@ -21,10 +20,8 @@
         "C2",
         "J1",
         "J2",
-        "J3",
         "J4",
-        "R1",
-        "RV1",
+        "J5",
         "U1"
       ],
       "circuitSheets": [
@@ -32,30 +29,7 @@
       ],
       "interfaces": {},
       "pcbNotes": [],
-      "pinNetworks": [
-        {
-          "kind": "pin support",
-          "anchorPins": {
-            "J2.19": "Pin_19"
-          },
-          "components": [
-            "R1"
-          ],
-          "across": [],
-          "branches": {
-            "J2.19": [
-              "R1"
-            ]
-          },
-          "wirePaths": {
-            "HOST_RESET_N": [
-              "J2.19",
-              "R1.1"
-            ]
-          },
-          "wirePathsVerified": true
-        }
-      ],
+      "pinNetworks": [],
       "source": "schematic"
     }
   ],
@@ -64,14 +38,12 @@
     "C2": "316ca0efda62",
     "J1": "316ca0efda62",
     "J2": "316ca0efda62",
-    "J3": "316ca0efda62",
     "J4": "316ca0efda62",
-    "R1": "316ca0efda62",
-    "RV1": "316ca0efda62",
+    "J5": "316ca0efda62",
     "U1": "316ca0efda62"
   },
   "moduleUnits": [],
   "parallelInterfaces": [],
   "matchingInventories": [],
-  "pageDecision": "One A4 sheet holds 9 parts. With an A3 limit, a 1.27 mm label is about 6.53 px at the smallest whole-page view on a 1920 x 1080 display. The selected drawing has 0 label fallbacks, 0 print conflicts and 0 wire crossings."
+  "pageDecision": "One A4 sheet holds 7 parts. With an A3 limit, a 1.27 mm label is about 6.53 px at the smallest whole-page view on a 1920 x 1080 display. The compact drawing passed layout and connectivity checks, so the search stopped early. The selected drawing has 0 label fallbacks, 0 print conflicts and 0 wire crossings."
 }

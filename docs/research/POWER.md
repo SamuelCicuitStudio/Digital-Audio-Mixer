@@ -47,11 +47,11 @@ Keep C1 unpowered. A qualified electrical safety specialist must review the comp
 | Phone only, charging selected | Healthy internal supply on this box. BETTY sources 5 V after valid sink attach. | Leave audio enumeration off. Aim for up to 3 A, subject to tested reserve. No computer needed. No promise of fast charging. |
 | Phone as audio host | Same AC requirement for charging. | The phone must support USB audio host mode. Keep it as host and negotiate a power role swap for charging. On refusal keep audio where possible and report charging unavailable. |
 
-One socket accepts one partner. It cannot simultaneously take PC power and charge a separate phone. A second independently protected port would require a new mechanical and electrical design. The [USB-IF description](https://www.usb.org/usb-charger-pd) explains independent data and power roles. Where app control is unavailable, charge-only mode can use a saved, explicitly enabled preference. Start with output disabled after a fault or unknown configuration.
+Only the right **USB / PD** socket accepts charger power or supplies a peripheral. It accepts one partner at a time. The independent left **PCIe / AC** socket is for [native computer audio](../architecture/HOST-TRANSPORT.md) on local AC only. Keep each port’s VBUS and CC circuits separate. Block charging during native audio until the shared AC supply budget is proven. The [USB-IF description](https://www.usb.org/usb-charger-pd) explains independent data and power roles. Where app control is unavailable, charge-only mode can use a saved, explicitly enabled preference. Start with output disabled after a fault or unknown configuration.
 
 ### Provisional power admission
 
-20 V / 3 A targets full local operation. At 15 V / 3 A, confirm limited mode for up to four powered FLEX positions total across P48 and mono headphone AUX. Hold all other contracts, including 20 V / 2.25 A. LINK and USB export require local AC. A PC must supply the required contract on the exact port in use. Its own charging wattage is irrelevant. The [calculator](../architecture/power-modes.html) assumes 90% delivery, giving 54 W or 40.5 W at the common bus. Review the [91 load combinations and qualification gates](../architecture/USB-POWER.md).
+20 V / 3 A targets full local operation. At 15 V / 3 A, confirm limited mode for up to four powered FLEX positions total across P48 and mono headphone AUX. Hold all other contracts, including 20 V / 2.25 A. Native PCIe audio, LINK and USB export require local AC. A PC must supply the required contract on the exact port in use. Its own charging wattage is irrelevant. The [calculator](../architecture/power-modes.html) assumes 90% delivery, giving 54 W or 40.5 W at the common bus. Review the [91 load combinations and qualification gates](../architecture/USB-POWER.md).
 
 **Full local load on PD.** Include up to twelve P48 feeds or twelve AUX outputs and every valid mix in between. They share twelve FLEX positions. Include Main L/R, PHONES, controller, radio, converters, RAM, DSP and fan at the same time. The full target requires 20 V × 3 A. If the full load exceeds it, review the supply design or the required input contract. Do not qualify a reduced mixer as full operation. LINK and USB source mode still require AC.
 
@@ -78,7 +78,7 @@ One socket accepts one partner. It cannot simultaneously take PC power and charg
 
 ## Power bay selection
 
-**Use a MEAN WELL RPS-65-24 for the unpowered fit study.** This is a purchased AC/DC board. Keep six custom PCBs and treat the supply, carrier and switched inlet as one separate service assembly. No mains wiring or mixer power rating is released.
+**Use a MEAN WELL RPS-65-24 for the unpowered fit study.** This is a purchased AC/DC board. The [seven custom PCBs](../../mechanical/BOARD-FIT.md) include CORE and MAIN. Treat the supply, carrier and switched inlet as a separate service assembly. No mains wiring or mixer power rating is released.
 
 [![Power bay with the supply, switched IEC and side exhaust](../../mechanical/bay-view.png)](../../mechanical/board-fit.html#bay)
 

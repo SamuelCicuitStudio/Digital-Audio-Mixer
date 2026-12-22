@@ -19,7 +19,7 @@ Report start(Transfers& io,unsigned rate,unsigned frames,uint16_t session=2) {
     r.sequence=1;
     r.expires_ms=40;
     r.attached=r.clock_locked=r.power_admitted=r.owner_granted=r.exact_format=true;
-    r.tunnel_authorized=r.native_budget_verified=r.sai_stopped=true;
+    r.local_ac=r.tunnel_authorized=r.native_budget_verified=r.sai_stopped=true;
     const auto token=(rate==96000 ? 0xb1010000u : 0xb1000000u)|session;
     r.native_session=session;
     r.endpoint={BETTY_ABI_V1,token,3,token,true,true};

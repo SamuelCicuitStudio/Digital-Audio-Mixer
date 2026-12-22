@@ -1,0 +1,369 @@
+{
+  "name": "PDX-Reference",
+  "revision": "R1",
+  "title": "ASM2464PDX   /   startup reference   /   do not build",
+  "annotations": [],
+  "policy": {
+    "maxPaper": "A4"
+  },
+  "blocks": [
+    {
+      "id": "U4",
+      "title": "openchips   /   U4 selected pins, X1 and U5",
+      "renderer": "circuit",
+      "model": {
+        "devices": [
+          {
+            "reference": "U4",
+            "part": "ASM2464PDX",
+            "pins": [
+              {
+                "number": "AA4",
+                "name": "XI",
+                "net": "XI",
+                "type": "passive"
+              },
+              {
+                "number": "Y4",
+                "name": "XO",
+                "net": "XO",
+                "type": "passive"
+              },
+              {
+                "number": "H1",
+                "name": "RST#",
+                "net": "RESET_N",
+                "type": "passive"
+              },
+              {
+                "number": "AA3",
+                "name": "UREXT",
+                "net": "UREXT",
+                "type": "passive"
+              },
+              {
+                "number": "H21",
+                "name": "TEST_EN",
+                "net": "TEST_EN",
+                "type": "passive"
+              },
+              {
+                "number": "B21",
+                "name": "UART_TX",
+                "net": "UART_TX",
+                "type": "passive"
+              },
+              {
+                "number": "A2",
+                "name": "SPI_CS#",
+                "net": "FLASH_CS_N",
+                "type": "passive"
+              },
+              {
+                "number": "A5",
+                "name": "SPI_CLK",
+                "net": "FLASH_CLK",
+                "type": "passive"
+              },
+              {
+                "number": "A3",
+                "name": "SPI_DO",
+                "net": "DO_REVIEW",
+                "type": "passive"
+              },
+              {
+                "number": "A4",
+                "name": "SPI_DI",
+                "net": "DI_REVIEW",
+                "type": "passive"
+              }
+            ],
+            "ic_fields": {
+              "Manufacturer": "ASMedia",
+              "MPN": "ASM2464PDX",
+              "Datasheet": "https://www.asmedia.com.tw/product/bDFzXa0ip1YI7Wj1/C64ZX59yu4sY1GW5.html",
+              "Assembly": "Reference only / do not fit"
+            }
+          },
+          {
+            "reference": "U5",
+            "part": "W25Q32JVSSIQ",
+            "pins": [
+              {
+                "number": "1",
+                "name": "SPI_CS#",
+                "net": "FLASH_CS_N",
+                "type": "passive"
+              },
+              {
+                "number": "2",
+                "name": "SPI_DO",
+                "net": "DO_REVIEW",
+                "type": "passive"
+              },
+              {
+                "number": "3",
+                "name": "SPI_IO2",
+                "net": "WP_N",
+                "type": "passive"
+              },
+              {
+                "number": "4",
+                "name": "GND",
+                "net": "GND",
+                "type": "passive"
+              },
+              {
+                "number": "5",
+                "name": "SPI_DI",
+                "net": "DI_REVIEW",
+                "type": "passive"
+              },
+              {
+                "number": "6",
+                "name": "SPI_CLK",
+                "net": "FLASH_CLK",
+                "type": "passive"
+              },
+              {
+                "number": "7",
+                "name": "SPI_IO3",
+                "net": "HOLD_N",
+                "type": "passive"
+              },
+              {
+                "number": "8",
+                "name": "VCC",
+                "net": "P3V3",
+                "type": "passive"
+              }
+            ],
+            "ic_fields": {
+              "Manufacturer": "Winbond",
+              "MPN": "W25Q32JVSSIQ",
+              "Datasheet": "https://www.lcsc.com/product-detail/C82344.html",
+              "Assembly": "Reference only / do not fit"
+            }
+          },
+          {
+            "reference": "X1",
+            "part": "ABMM2-25.000MHZ-D1-T",
+            "pins": [
+              {
+                "number": "1",
+                "name": "XTAL1",
+                "net": "XI",
+                "type": "passive"
+              },
+              {
+                "number": "2",
+                "name": "GND0",
+                "net": "GND",
+                "type": "passive"
+              },
+              {
+                "number": "3",
+                "name": "XTAL2",
+                "net": "XO",
+                "type": "passive"
+              },
+              {
+                "number": "4",
+                "name": "GND1",
+                "net": "GND",
+                "type": "passive"
+              }
+            ],
+            "ic_fields": {
+              "Manufacturer": "Abracon",
+              "MPN": "ABMM2-25.000MHZ-D1-T",
+              "Datasheet": "https://www.lcsc.com/product-detail/C1985419.html",
+              "Assembly": "Reference only / do not fit"
+            }
+          }
+        ],
+        "components": [
+          {
+            "ref": "R10",
+            "kind": "R",
+            "value": "4K7",
+            "between": [
+              "WP_N",
+              "P3V3"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "RC0402FR-074K7L",
+              "Datasheet": "https://yageogroup.com/download/specsheet/RC0402FR-074K7L",
+              "Package": "0402",
+              "Tolerance": "1%",
+              "Power": "1/16W",
+              "Voltage": "50V",
+              "Evidence": "Illustrative rating and part number. Upstream specifies the resistance.",
+              "Assembly": "Reference only / do not fit"
+            }
+          },
+          {
+            "ref": "R11",
+            "kind": "R",
+            "value": "4K7",
+            "between": [
+              "HOLD_N",
+              "P3V3"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "RC0402FR-074K7L",
+              "Datasheet": "https://yageogroup.com/download/specsheet/RC0402FR-074K7L",
+              "Package": "0402",
+              "Tolerance": "1%",
+              "Power": "1/16W",
+              "Voltage": "50V",
+              "Evidence": "Illustrative rating and part number. Upstream specifies the resistance.",
+              "Assembly": "Reference only / do not fit"
+            }
+          },
+          {
+            "ref": "R12",
+            "kind": "R",
+            "value": "4K7",
+            "between": [
+              "UART_TX",
+              "P3V3"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "RC0402FR-074K7L",
+              "Datasheet": "https://yageogroup.com/download/specsheet/RC0402FR-074K7L",
+              "Package": "0402",
+              "Tolerance": "1%",
+              "Power": "1/16W",
+              "Voltage": "50V",
+              "Evidence": "Illustrative rating and part number. Upstream specifies the resistance.",
+              "Assembly": "Reference only / do not fit"
+            }
+          },
+          {
+            "ref": "R13",
+            "kind": "R",
+            "value": "100K",
+            "between": [
+              "RESET_N",
+              "P3V3"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "RC0402FR-07100KL",
+              "Datasheet": "https://yageogroup.com/download/specsheet/RC0402FR-07100KL",
+              "Package": "0402",
+              "Tolerance": "1%",
+              "Power": "1/16W",
+              "Voltage": "50V",
+              "Evidence": "Illustrative rating and part number. Upstream specifies the resistance.",
+              "Assembly": "Reference only / do not fit"
+            }
+          },
+          {
+            "ref": "R15",
+            "kind": "R",
+            "value": "4K7",
+            "between": [
+              "TEST_EN",
+              "GND"
+            ],
+            "fields": {
+              "Manufacturer": "Yageo",
+              "MPN": "RC0402FR-074K7L",
+              "Datasheet": "https://yageogroup.com/download/specsheet/RC0402FR-074K7L",
+              "Package": "0402",
+              "Tolerance": "1%",
+              "Power": "1/16W",
+              "Voltage": "50V",
+              "Evidence": "Illustrative rating and part number. Upstream specifies the resistance.",
+              "Assembly": "Reference only / do not fit"
+            }
+          },
+          {
+            "ref": "R14",
+            "kind": "R",
+            "value": "12K1",
+            "between": [
+              "UREXT",
+              "GND"
+            ],
+            "fields": {
+              "Manufacturer": "Walsin",
+              "MPN": "WR04X1212FTL",
+              "Datasheet": "https://www.lcsc.com/product-detail/C168199.html",
+              "Package": "0402",
+              "Tolerance": "1%",
+              "Power": "1/16W",
+              "Voltage": "50V",
+              "Assembly": "Reference only / do not fit"
+            }
+          },
+          {
+            "ref": "C28",
+            "kind": "C",
+            "value": "10p",
+            "between": [
+              "XI",
+              "XO"
+            ],
+            "fields": {
+              "Manufacturer": "KYOCERA AVX",
+              "MPN": "04025A100FAT2A",
+              "Datasheet": "https://datasheets.avx.com/C0GNP0-Dielectric.pdf",
+              "Package": "0402",
+              "Tolerance": "1%",
+              "Dielectric": "NP0",
+              "Voltage": "50V",
+              "Assembly": "Reference only / do not fit"
+            }
+          },
+          {
+            "ref": "C29",
+            "kind": "C",
+            "value": "1u",
+            "between": [
+              "RESET_N",
+              "GND"
+            ],
+            "fields": {
+              "Manufacturer": "Murata",
+              "MPN": "GRM155R61H105KE05D",
+              "Datasheet": "https://www.lcsc.com/product-detail/C1518208.html",
+              "Package": "0402",
+              "Tolerance": "10%",
+              "Dielectric": "X5R",
+              "Voltage": "50V",
+              "Assembly": "Reference only / do not fit"
+            }
+          }
+        ],
+        "layout": {},
+        "power_nets": [
+          "P3V3"
+        ],
+        "ground_nets": [
+          "GND"
+        ],
+        "signal_nets": [
+          "DI_REVIEW",
+          "DO_REVIEW",
+          "FLASH_CLK",
+          "FLASH_CS_N",
+          "HOLD_N",
+          "RESET_N",
+          "TEST_EN",
+          "UART_TX",
+          "UREXT",
+          "WP_N",
+          "XI",
+          "XO"
+        ]
+      }
+    }
+  ],
+  "links": {}
+}

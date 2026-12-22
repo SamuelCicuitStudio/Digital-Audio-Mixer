@@ -2,8 +2,8 @@
   "status": "verified",
   "root": "BETTY-HP.kicad_sch",
   "project": "BETTY-HP.kicad_pro",
-  "components": 2,
-  "terminals": 10,
+  "components": 4,
+  "terminals": 17,
   "nativeConnectivity": "pass",
   "structure": {
     "status": "pass",
@@ -28,26 +28,27 @@
   "scope": "Schematic pin numbers are intended pad identifiers. Physical pads are unverified.",
   "missingFacts": {},
   "excludedFromOrder": {},
-  "bomLines": 2,
-  "orderQuantity": 2,
+  "bomLines": 4,
+  "orderQuantity": 4,
   "unassigned": [],
   "withoutTerminals": [],
   "sources": {
-    "BETTY-HP.kicad_sch": "750d443ac233e8073e713321c9a80409eaedbd94c8fce734cb1c56719e46729e",
+    "BETTY-HP.kicad_sch": "1668811fa4aa36f45074c09440b6d6f34f0edaf0e3b2027729cb9e8643ed2a94",
     "BETTY-HP.kicad_pro": "0e96a4b6cdc11f7ebaf307fca62ba7f2799f1aa252e7785a3332380a59e3cc26",
-    "report.json": "e36c2b72451965074c0fbd54ca4d3018d00d91a1f051cf3d2ede9de9ec977e01",
-    "netlist.xml": "219801d18a52618ffada096600bf646c5cad02c141dc346d3e3da8350fa06853",
-    "sym-lib-table": "c725670a01fc2c30d6af91f8957094d72d960ef878ff51fb80ea0e1e95c2a6a0",
-    "libraries/01-Studio_Connector.kicad_sym": "9b6777d54a4663ef562f8f0f60425de8db66708f3aa970718d6dcddc49b5d518",
-    "designerNotes": "e8294246a34fe37218459da07b05a8da95798bc588efb10eea10d5e217c8d8e2"
+    "report.json": "724beeea68acefb7f830d3e2e2e01771abaea309a37f29ebbca663bf95ec1391",
+    "netlist.xml": "d86e27b6ca1d2f99a35868d36361b67be500c633c0d77e21e12ef3de87d63d8e",
+    "fp-lib-table": "f7eb78b6c0d45179580422e1871adcc6f01c18e68226049e6998c2ca9eb26960",
+    "sym-lib-table": "67e855262e9b0304537b5982e50104ab96e3b8bf947c24d4bbda62fb5f0d8138",
+    "libraries/01-Studio_BETTY.kicad_sym": "5c1632eb3b567dc070bfb1620d89fa5fb637d85d27936edf7886e272c60c646b",
+    "libraries/02-Studio_Connector.kicad_sym": "34752c2538811935d469bf1be1948c4d5d18900370bed8fcbde84127835af83e",
+    "designerNotes": null
   },
   "artifacts": {
-    "BETTY-HP.pdf": "9b16b335aba52c361d924e79d0ea4bb0f5ef356e90db66a63321176ef1d5d311",
-    "bom.csv": "1c310994a06f4945ac2693769e57fb67e98631fa53722c48b1529046b7dbac86",
-    "erc.json": "529b8d34e8f334285186e0d1c8b7c60b589256b5dc99e3d571953cc93b8aaecf",
-    "notes.md": "6ffdfbdc0e72304669d3d42ee8e883ec3cfba63465f7093fd56817e4bfee360b",
-    "placement.json": "5dd298e58df1304992310ec237cf06f88da9eee2bac69ee5670f70bc46aa94ca",
-    "terminals.csv": "d7f922cfc09e07b2f3f32d02e74ed9983c2aa1deeae686da312d70811c2162b3"
+    "BETTY-HP.pdf": "ed86cad816a985beb100f91b30c097b8d4732abc8fa01085170f6c3d5477cb22",
+    "bom.csv": "9d0ef7f96ec10b940a483dab69c2ff72f37dc463a30b95cf952bb4dc20ba09c5",
+    "erc.json": "e1ebd0b80a3afe63b499ce491f9ebb638c3891c64bc59f68092867b2cddf5274",
+    "placement.json": "37abdec42a7f029e45b259f67228d1f0f154054f3bb3b5ec8320cce3cf901077",
+    "terminals.csv": "0f445311bacbab3588af254d7a388ea9c8364cbf078bae760c553ae06f177a2c"
   },
   "publication": {
     "status": "verified",
@@ -58,12 +59,12 @@
     "manifest": "review-manifest.json",
     "report": "publication-report.json",
     "sourcePDF": "../handoff/BETTY-HP.pdf",
-    "pages": 4,
-    "views": 2,
-    "components": 2,
+    "pages": 5,
+    "views": 3,
+    "components": 4,
     "warnings": 0,
-    "links": 22,
-    "seconds": 0.673
+    "links": 26,
+    "seconds": 2.712
   },
   "engineeringReview": "../review/detail-views.pdf"
 }

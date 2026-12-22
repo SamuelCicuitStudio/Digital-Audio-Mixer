@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-19T06:48:40",
+    "date": "2026-12-22T04:17:32",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -25,7 +25,8 @@
         }
     ],
     "included_severities": [
-        "error"
+        "error",
+        "warning"
     ],
     "kicad_version": "10.0.8",
     "schematic_parity": [],
@@ -35,20 +36,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "PTH pad T [/HP_L] of J1",
+                    "description": "PTH pad R [/HP_R] of J1",
                     "pos": {
-                        "x": 149.2,
-                        "y": 89.02
+                        "x": 145.23,
+                        "y": 100.65
                     },
-                    "uuid": "df5043c9-acfc-464a-be31-f7410b7aafd3"
+                    "uuid": "91153eac-95f2-49fd-ab5e-53a1b4f7d982"
                 },
                 {
-                    "description": "Pad 1 [/HP_L] of J2 on F.Cu",
+                    "description": "Pad 3 [/HP_R] of J2 on F.Cu",
                     "pos": {
-                        "x": 155.45,
-                        "y": 97.0
+                        "x": 151.65,
+                        "y": 88.15
                     },
-                    "uuid": "879acd8a-64b8-46de-82fd-f441b9e511a1"
+                    "uuid": "2c26bb7f-cb42-448b-9f0b-8dea8ae6b5bf"
                 }
             ],
             "severity": "error",
@@ -60,18 +61,18 @@
                 {
                     "description": "PTH pad S [/HP_RETURN] of J1",
                     "pos": {
-                        "x": 136.5,
-                        "y": 89.02
+                        "x": 145.23,
+                        "y": 107.0
                     },
-                    "uuid": "dd9febe0-e3cd-493c-9244-00c1c4ee44b9"
+                    "uuid": "1e16d4fa-9771-4345-86ce-aabf19c10145"
                 },
                 {
                     "description": "Pad 2 [/HP_RETURN] of J2 on F.Cu",
                     "pos": {
-                        "x": 155.45,
-                        "y": 95.0
+                        "x": 153.65,
+                        "y": 88.15
                     },
-                    "uuid": "6f008bd8-5255-4a3c-b011-6bcf9683efaa"
+                    "uuid": "d1a60685-3a6f-468c-b4c7-e31bef2c2b45"
                 }
             ],
             "severity": "error",
@@ -81,20 +82,112 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "PTH pad R [/HP_R] of J1",
+                    "description": "PTH pad T [/HP_L] of J1",
                     "pos": {
-                        "x": 142.85,
-                        "y": 89.02
+                        "x": 145.23,
+                        "y": 94.3
                     },
-                    "uuid": "c2a6921d-ad02-4640-9083-d8a77594bade"
+                    "uuid": "1a9ac1d5-bca8-472a-9ed8-0052e0da45a4"
                 },
                 {
-                    "description": "Pad 3 [/HP_R] of J2 on F.Cu",
+                    "description": "Pad 1 [/HP_L] of J2 on F.Cu",
                     "pos": {
-                        "x": 155.45,
-                        "y": 93.0
+                        "x": 155.65,
+                        "y": 88.15
                     },
-                    "uuid": "140bc6ae-e37c-414c-8aed-43d8927e3801"
+                    "uuid": "107fd541-f13a-4050-9962-166db3a65333"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 1 [/LEVEL_LOW] of RV1",
+                    "pos": {
+                        "x": 157.0,
+                        "y": 104.6
+                    },
+                    "uuid": "2ed70b27-e7f7-459d-abcd-5e78d7f108be"
+                },
+                {
+                    "description": "PTH pad 1 [/LEVEL_LOW] of J3",
+                    "pos": {
+                        "x": 161.4,
+                        "y": 88.55
+                    },
+                    "uuid": "fb68f22c-54b0-4bba-ae5d-ed792aa7984e"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 2 [/LEVEL_WIPER] of RV1",
+                    "pos": {
+                        "x": 159.5,
+                        "y": 104.6
+                    },
+                    "uuid": "20c26f45-413b-4f07-bc87-88f97cc44cdb"
+                },
+                {
+                    "description": "PTH pad 2 [/LEVEL_WIPER] of J3",
+                    "pos": {
+                        "x": 162.9,
+                        "y": 88.55
+                    },
+                    "uuid": "8e9db300-b6ca-4701-a585-5574ccb83ed5"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 3 [/LEVEL_REF] of RV1",
+                    "pos": {
+                        "x": 162.0,
+                        "y": 104.6
+                    },
+                    "uuid": "b46111c2-fb92-4412-a9ab-e2603b23c0ef"
+                },
+                {
+                    "description": "PTH pad 3 [/LEVEL_REF] of J3",
+                    "pos": {
+                        "x": 164.4,
+                        "y": 88.55
+                    },
+                    "uuid": "1e8e09ca-ab4f-4cde-875c-1e197778b189"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad MP [unconnected-(RV1-PadMP)] of RV1",
+                    "pos": {
+                        "x": 154.5,
+                        "y": 101.3
+                    },
+                    "uuid": "fe773348-aa68-411d-bbc7-b7bb2b71fe47"
+                },
+                {
+                    "description": "PTH pad MP [unconnected-(RV1-PadMP)] of RV1",
+                    "pos": {
+                        "x": 164.5,
+                        "y": 101.3
+                    },
+                    "uuid": "1b184f0a-8874-49f0-bd7c-340f083ed7ba"
                 }
             ],
             "severity": "error",
@@ -106,18 +199,18 @@
                 {
                     "description": "Pad MP [unconnected-(J2-MountPin-PadMP)] of J2 on F.Cu",
                     "pos": {
-                        "x": 161.2,
-                        "y": 90.65
+                        "x": 149.3,
+                        "y": 82.4
                     },
-                    "uuid": "6ad7692d-8576-430d-aea5-02a92e025f1b"
+                    "uuid": "5bbfb698-1fbd-48ea-a862-9045b8fa9f1c"
                 },
                 {
                     "description": "Pad MP [unconnected-(J2-MountPin-PadMP)] of J2 on F.Cu",
                     "pos": {
-                        "x": 161.2,
-                        "y": 99.35
+                        "x": 158.0,
+                        "y": 82.4
                     },
-                    "uuid": "2d20dfab-3517-489d-8561-4508bbe1f2b4"
+                    "uuid": "4f9f99fd-83b9-4524-a016-bcb676764b2e"
                 }
             ],
             "severity": "error",

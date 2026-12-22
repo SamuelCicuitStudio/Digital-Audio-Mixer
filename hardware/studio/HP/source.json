@@ -1,127 +1,191 @@
 {
   "name": "BETTY-HP",
-  "revision": "C1",
-  "title": "Headphone outlet",
-  "annotations": [
-    {
-      "ref": "J1",
-      "kind": "design",
-      "text": "Tip L, ring R, sleeve return."
-    },
-    {
-      "ref": "J1",
-      "kind": "design",
-      "text": "Leave switches open."
-    },
-    {
-      "ref": "J2",
-      "kind": "design",
-      "text": "Pin 2 returns to MAIN."
-    },
-    {
-      "ref": "J2",
-      "kind": "pcb",
-      "text": "Mate before fitting nut."
-    }
-  ],
-  "intent": {
-    "devices": [
-      {
-        "reference": "J1",
-        "title": "PHONES / stereo TRS",
-        "part": "NRJ6HF",
-        "fields": {
-          "Datasheet": "https://www.neutrik.com/en/product/nrj6hf",
-          "Description": "Slim Jacks, 6.35mm (1/4in) stereo jack, switched, fully threaded nose",
-          "Footprint": "Connector_Audio:Jack_6.35mm_Neutrik_NRJ6HF_Horizontal",
-          "Manufacturer": "Neutrik",
-          "MPN": "NRJ6HF"
-        },
-        "pins": [
-          [
-            "R",
-            "R",
-            "HP_R",
-            "passive"
-          ],
-          [
-            "RN",
-            "RN",
-            null,
-            "passive"
-          ],
-          [
-            "S",
-            "S",
-            "HP_RETURN",
-            "passive"
-          ],
-          [
-            "SN",
-            "SN",
-            null,
-            "passive"
-          ],
-          [
-            "T",
-            "T",
-            "HP_L",
-            "passive"
-          ],
-          [
-            "TN",
-            "TN",
-            null,
-            "passive"
-          ]
-        ],
-        "symbol": "Connector_Audio:NRJ6HF"
-      },
-      {
-        "reference": "J2",
-        "title": "W03 / MAIN J103",
-        "part": "S3B-PH-SM4-TB",
-        "fields": {
-          "Description": "Generic connectable mounting pin connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)",
-          "Manufacturer": "JST",
-          "MPN": "S3B-PH-SM4-TB",
-          "Datasheet": "https://www.jst-mfg.com/product/pdf/eng/ePH.pdf",
-          "Footprint": "Connector_JST:JST_PH_S3B-PH-SM4-TB_1x03-1MP_P2.00mm_Horizontal"
-        },
-        "pins": [
-          [
-            "1",
-            "Pin_1",
-            "HP_L",
-            "passive"
-          ],
-          [
-            "2",
-            "Pin_2",
-            "HP_RETURN",
-            "passive"
-          ],
-          [
-            "3",
-            "Pin_3",
-            "HP_R",
-            "passive"
-          ],
-          [
-            "MP",
-            "MountPin",
-            null,
-            "passive"
-          ]
-        ],
-        "symbol": "Connector_Generic_MountingPin:Conn_01x03_MountingPin"
-      }
-    ],
-    "components": [],
-    "power_nets": [],
-    "ground_nets": []
-  },
+  "revision": "C2",
+  "title": "PHONES and LEVEL   /   local stereo cue",
+  "annotations": [],
   "policy": {
     "maxPaper": "A4"
-  }
+  },
+  "blocks": [
+    {
+      "id": "RV1",
+      "title": "PHONES and LEVEL   /   two independent cables to MAIN",
+      "renderer": "circuit",
+      "model": {
+        "devices": [
+          {
+            "reference": "RV1",
+            "part": "PTV09A-7020F-B103",
+            "pins": [
+              {
+                "number": "1",
+                "name": "1",
+                "net": "LEVEL_LOW",
+                "type": "passive"
+              },
+              {
+                "number": "2",
+                "name": "2",
+                "net": "LEVEL_WIPER",
+                "type": "passive"
+              },
+              {
+                "number": "3",
+                "name": "3",
+                "net": "LEVEL_REF",
+                "type": "passive"
+              },
+              {
+                "number": "MP",
+                "name": "Mount",
+                "type": "passive",
+                "nc": true
+              }
+            ],
+            "footprint": "BETTY:PTV09A-7",
+            "ic_fields": {
+              "Description": "10k linear front panel potentiometer, F shaft",
+              "Manufacturer": "Bourns",
+              "MPN": "PTV09A-7020F-B103",
+              "Datasheet": "https://www.bourns.com/docs/product-datasheets/ptv09.pdf",
+              "Resistance": "10k"
+            }
+          },
+          {
+            "reference": "J1",
+            "part": "NRJ6HF",
+            "pins": [
+              {
+                "number": "R",
+                "name": "R",
+                "net": "HP_R",
+                "type": "passive"
+              },
+              {
+                "number": "RN",
+                "name": "RN",
+                "type": "passive",
+                "nc": true
+              },
+              {
+                "number": "S",
+                "name": "S",
+                "net": "HP_RETURN",
+                "type": "passive"
+              },
+              {
+                "number": "SN",
+                "name": "SN",
+                "type": "passive",
+                "nc": true
+              },
+              {
+                "number": "T",
+                "name": "T",
+                "net": "HP_L",
+                "type": "passive"
+              },
+              {
+                "number": "TN",
+                "name": "TN",
+                "type": "passive",
+                "nc": true
+              }
+            ],
+            "symbol": "Connector_Audio:NRJ6HF",
+            "footprint": "BETTY:NRJ6HF_Panel",
+            "ic_fields": {
+              "Datasheet": "https://www.neutrik.com/en/product/nrj6hf",
+              "Description": "Slim Jacks, 6.35mm (1/4in) stereo jack, switched, fully threaded nose",
+              "Manufacturer": "Neutrik",
+              "MPN": "NRJ6HF"
+            }
+          },
+          {
+            "reference": "J2",
+            "part": "S3B-PH-SM4-TB",
+            "pins": [
+              {
+                "number": "1",
+                "name": "Pin_1",
+                "net": "HP_L",
+                "type": "passive"
+              },
+              {
+                "number": "2",
+                "name": "Pin_2",
+                "net": "HP_RETURN",
+                "type": "passive"
+              },
+              {
+                "number": "3",
+                "name": "Pin_3",
+                "net": "HP_R",
+                "type": "passive"
+              },
+              {
+                "number": "MP",
+                "name": "MountPin",
+                "type": "passive",
+                "nc": true
+              }
+            ],
+            "symbol": "Connector_Generic_MountingPin:Conn_01x03_MountingPin",
+            "footprint": "Connector_JST:JST_PH_S3B-PH-SM4-TB_1x03-1MP_P2.00mm_Horizontal",
+            "ic_fields": {
+              "Description": "Generic connectable mounting pin connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)",
+              "Manufacturer": "JST",
+              "MPN": "S3B-PH-SM4-TB",
+              "Datasheet": "https://www.jst-mfg.com/product/pdf/eng/ePH.pdf"
+            }
+          },
+          {
+            "reference": "J3",
+            "part": "B3B-ZR",
+            "pins": [
+              {
+                "number": "1",
+                "name": "Pin_1",
+                "net": "LEVEL_LOW",
+                "type": "passive"
+              },
+              {
+                "number": "2",
+                "name": "Pin_2",
+                "net": "LEVEL_WIPER",
+                "type": "passive"
+              },
+              {
+                "number": "3",
+                "name": "Pin_3",
+                "net": "LEVEL_REF",
+                "type": "passive"
+              }
+            ],
+            "symbol": "Connector_Generic:Conn_01x03",
+            "footprint": "Connector_JST:JST_ZH_B3B-ZR_1x03_P1.50mm_Vertical",
+            "ic_fields": {
+              "Description": "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)",
+              "Manufacturer": "JST",
+              "MPN": "B3B-ZR",
+              "Datasheet": "https://www.jst-mfg.com/product/pdf/eng/eZH.pdf"
+            }
+          }
+        ],
+        "components": [],
+        "layout": {},
+        "power_nets": [],
+        "ground_nets": [],
+        "signal_nets": [
+          "HP_L",
+          "HP_R",
+          "HP_RETURN",
+          "LEVEL_LOW",
+          "LEVEL_REF",
+          "LEVEL_WIPER"
+        ]
+      }
+    }
+  ],
+  "links": {}
 }

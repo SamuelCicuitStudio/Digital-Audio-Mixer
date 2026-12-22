@@ -6,37 +6,37 @@
     {
       "kind": "design",
       "ref": "J1",
-      "text": "IEC C14 + rocker / KEB2 4302.2002",
+      "text": "One C14 inlet / KEB2 4302.2002",
       "source": "C1 / entry study"
     },
     {
       "kind": "design",
       "ref": "J1",
-      "text": "One AC cord. CN1.2 absent.",
+      "text": "1 neutral. 3 line. No CN1.2.",
       "source": "C1 / entry study"
     },
     {
       "kind": "design",
       "ref": "A1",
-      "text": "24 V DC / 2.71 A / 65 W nominal.",
+      "text": "24 V DC / 2.71 A. No AC link.",
       "source": "RPS-65 p4 / C1 W09 study"
     },
     {
       "kind": "design",
       "ref": "A1",
-      "text": "Do not energize. Verify PE and protection.",
+      "text": "HOLD. Check PE and protection.",
       "source": "RPS-65 p4 / C1 W09 study"
     },
     {
       "kind": "design",
       "ref": "J2",
-      "text": "To MAIN J109. Leave 1 and 4 empty.",
+      "text": "2 to J109.1 (+24 V). 3 to J109.2 (0 V).",
       "source": "RPS-65 p4 / C1 W09 study"
     },
     {
       "kind": "design",
       "ref": "J2",
-      "text": "Verify crimp rating and polarity.",
+      "text": "1 and 4 empty on harness only.",
       "source": "RPS-65 p4 / C1 W09 study"
     }
   ],
@@ -44,7 +44,7 @@
     "devices": [
       {
         "reference": "J1",
-        "title": "CN1 mate / AC boundary",
+        "title": "CN1 mate / switched inlet",
         "part": "VHR-3N",
         "fields": {
           "Description": "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)",
@@ -77,7 +77,7 @@
       },
       {
         "reference": "A1",
-        "title": "Purchased AC to DC module",
+        "title": "A1 / purchased supply",
         "part": "RPS-65-24",
         "fields": {
           "Manufacturer": "MEAN WELL",
@@ -135,7 +135,7 @@
       },
       {
         "reference": "J2",
-        "title": "W09 / CN2 mate",
+        "title": "W09 / to MAIN J109",
         "part": "VHR-4N",
         "fields": {
           "Description": "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)",

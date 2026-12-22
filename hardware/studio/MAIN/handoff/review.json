@@ -2,37 +2,29 @@
   "status": "review",
   "root": "BETTY-MAIN.kicad_sch",
   "project": "BETTY-MAIN.kicad_pro",
-  "components": 1603,
-  "terminals": 6880,
+  "components": 1461,
+  "terminals": 6212,
   "nativeConnectivity": "pass",
   "structure": {
     "status": "review",
     "overview": {
       "file": "BETTY-MAIN.kicad_sch",
       "depth": 0,
-      "pins": 238,
-      "visiblePins": 238,
+      "pins": 324,
+      "visiblePins": 324,
       "noConnects": 0,
       "illustratedPins": 0,
-      "linkedCards": 6,
-      "children": 6,
+      "linkedCards": 7,
+      "children": 7,
       "busSegments": 3,
-      "wireSegments": 238
+      "wireSegments": 324
     },
     "issues": {
       "label_only_net": 25,
-      "split_signal_path": 26,
-      "unbound_power_flag": 1
+      "split_signal_path": 26
     }
   },
   "buildWarnings": [
-    {
-      "file": "GTP_Detail.kicad_sch",
-      "code": "unbound_power_flag",
-      "severity": "review",
-      "ref": "#FLG1521",
-      "sheet": "GTP_Detail"
-    },
     {
       "code": "no_clear_facing_route",
       "sheet": "Flex01",
@@ -42,16 +34,6 @@
       "code": "no_clear_facing_route",
       "sheet": "Flex01",
       "net": "AFE_L_FAULT_N"
-    },
-    {
-      "code": "no_clear_facing_route",
-      "sheet": "Flex01",
-      "net": "F01_MIC_N"
-    },
-    {
-      "code": "no_clear_facing_route",
-      "sheet": "Flex01",
-      "net": "F01_MIC_P"
     },
     {
       "code": "no_clear_facing_route",
@@ -72,6 +54,16 @@
       "code": "no_clear_facing_route",
       "sheet": "Flex01",
       "net": "F01_X"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex01",
+      "net": "F01_MIC_N"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex01",
+      "net": "F01_MIC_P"
     },
     {
       "code": "hidden_pair",
@@ -225,16 +217,6 @@
     {
       "code": "no_clear_facing_route",
       "sheet": "Flex02",
-      "net": "F02_MIC_N"
-    },
-    {
-      "code": "no_clear_facing_route",
-      "sheet": "Flex02",
-      "net": "F02_MIC_P"
-    },
-    {
-      "code": "no_clear_facing_route",
-      "sheet": "Flex02",
       "net": "F02_RX"
     },
     {
@@ -251,6 +233,16 @@
       "code": "no_clear_facing_route",
       "sheet": "Flex02",
       "net": "F02_X"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex02",
+      "net": "F02_MIC_N"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex02",
+      "net": "F02_MIC_P"
     },
     {
       "code": "hidden_pair",
@@ -404,16 +396,6 @@
     {
       "code": "no_clear_facing_route",
       "sheet": "Flex03",
-      "net": "F03_MIC_N"
-    },
-    {
-      "code": "no_clear_facing_route",
-      "sheet": "Flex03",
-      "net": "F03_MIC_P"
-    },
-    {
-      "code": "no_clear_facing_route",
-      "sheet": "Flex03",
       "net": "F03_RX"
     },
     {
@@ -430,6 +412,16 @@
       "code": "no_clear_facing_route",
       "sheet": "Flex03",
       "net": "F03_X"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex03",
+      "net": "F03_MIC_N"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex03",
+      "net": "F03_MIC_P"
     },
     {
       "code": "hidden_pair",
@@ -583,16 +575,6 @@
     {
       "code": "no_clear_facing_route",
       "sheet": "Flex04",
-      "net": "F04_MIC_N"
-    },
-    {
-      "code": "no_clear_facing_route",
-      "sheet": "Flex04",
-      "net": "F04_MIC_P"
-    },
-    {
-      "code": "no_clear_facing_route",
-      "sheet": "Flex04",
       "net": "F04_RX"
     },
     {
@@ -609,6 +591,16 @@
       "code": "no_clear_facing_route",
       "sheet": "Flex04",
       "net": "F04_X"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex04",
+      "net": "F04_MIC_N"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex04",
+      "net": "F04_MIC_P"
     },
     {
       "code": "hidden_pair",
@@ -762,16 +754,6 @@
     {
       "code": "no_clear_facing_route",
       "sheet": "Flex05",
-      "net": "F05_MIC_N"
-    },
-    {
-      "code": "no_clear_facing_route",
-      "sheet": "Flex05",
-      "net": "F05_MIC_P"
-    },
-    {
-      "code": "no_clear_facing_route",
-      "sheet": "Flex05",
       "net": "F05_RX"
     },
     {
@@ -788,6 +770,16 @@
       "code": "no_clear_facing_route",
       "sheet": "Flex05",
       "net": "F05_X"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex05",
+      "net": "F05_MIC_N"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex05",
+      "net": "F05_MIC_P"
     },
     {
       "code": "hidden_pair",
@@ -941,16 +933,6 @@
     {
       "code": "no_clear_facing_route",
       "sheet": "Flex06",
-      "net": "F06_MIC_N"
-    },
-    {
-      "code": "no_clear_facing_route",
-      "sheet": "Flex06",
-      "net": "F06_MIC_P"
-    },
-    {
-      "code": "no_clear_facing_route",
-      "sheet": "Flex06",
       "net": "F06_RX"
     },
     {
@@ -967,6 +949,16 @@
       "code": "no_clear_facing_route",
       "sheet": "Flex06",
       "net": "F06_X"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex06",
+      "net": "F06_MIC_N"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex06",
+      "net": "F06_MIC_P"
     },
     {
       "code": "hidden_pair",
@@ -1155,16 +1147,6 @@
     {
       "code": "no_clear_facing_route",
       "sheet": "Flex07",
-      "net": "F07_MIC_N"
-    },
-    {
-      "code": "no_clear_facing_route",
-      "sheet": "Flex07",
-      "net": "F07_MIC_P"
-    },
-    {
-      "code": "no_clear_facing_route",
-      "sheet": "Flex07",
       "net": "F07_RX"
     },
     {
@@ -1181,6 +1163,16 @@
       "code": "no_clear_facing_route",
       "sheet": "Flex07",
       "net": "F07_X"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex07",
+      "net": "F07_MIC_N"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex07",
+      "net": "F07_MIC_P"
     },
     {
       "code": "hidden_pair",
@@ -1334,16 +1326,6 @@
     {
       "code": "no_clear_facing_route",
       "sheet": "Flex08",
-      "net": "F08_MIC_N"
-    },
-    {
-      "code": "no_clear_facing_route",
-      "sheet": "Flex08",
-      "net": "F08_MIC_P"
-    },
-    {
-      "code": "no_clear_facing_route",
-      "sheet": "Flex08",
       "net": "F08_RX"
     },
     {
@@ -1360,6 +1342,16 @@
       "code": "no_clear_facing_route",
       "sheet": "Flex08",
       "net": "F08_X"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex08",
+      "net": "F08_MIC_N"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex08",
+      "net": "F08_MIC_P"
     },
     {
       "code": "hidden_pair",
@@ -1513,16 +1505,6 @@
     {
       "code": "no_clear_facing_route",
       "sheet": "Flex09",
-      "net": "F09_MIC_N"
-    },
-    {
-      "code": "no_clear_facing_route",
-      "sheet": "Flex09",
-      "net": "F09_MIC_P"
-    },
-    {
-      "code": "no_clear_facing_route",
-      "sheet": "Flex09",
       "net": "F09_RX"
     },
     {
@@ -1539,6 +1521,16 @@
       "code": "no_clear_facing_route",
       "sheet": "Flex09",
       "net": "F09_X"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex09",
+      "net": "F09_MIC_N"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex09",
+      "net": "F09_MIC_P"
     },
     {
       "code": "hidden_pair",
@@ -1692,16 +1684,6 @@
     {
       "code": "no_clear_facing_route",
       "sheet": "Flex10",
-      "net": "F10_MIC_N"
-    },
-    {
-      "code": "no_clear_facing_route",
-      "sheet": "Flex10",
-      "net": "F10_MIC_P"
-    },
-    {
-      "code": "no_clear_facing_route",
-      "sheet": "Flex10",
       "net": "F10_RX"
     },
     {
@@ -1718,6 +1700,16 @@
       "code": "no_clear_facing_route",
       "sheet": "Flex10",
       "net": "F10_X"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex10",
+      "net": "F10_MIC_N"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex10",
+      "net": "F10_MIC_P"
     },
     {
       "code": "hidden_pair",
@@ -1871,16 +1863,6 @@
     {
       "code": "no_clear_facing_route",
       "sheet": "Flex11",
-      "net": "F11_MIC_N"
-    },
-    {
-      "code": "no_clear_facing_route",
-      "sheet": "Flex11",
-      "net": "F11_MIC_P"
-    },
-    {
-      "code": "no_clear_facing_route",
-      "sheet": "Flex11",
       "net": "F11_RX"
     },
     {
@@ -1897,6 +1879,16 @@
       "code": "no_clear_facing_route",
       "sheet": "Flex11",
       "net": "F11_X"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex11",
+      "net": "F11_MIC_N"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex11",
+      "net": "F11_MIC_P"
     },
     {
       "code": "hidden_pair",
@@ -2050,16 +2042,6 @@
     {
       "code": "no_clear_facing_route",
       "sheet": "Flex12",
-      "net": "F12_MIC_N"
-    },
-    {
-      "code": "no_clear_facing_route",
-      "sheet": "Flex12",
-      "net": "F12_MIC_P"
-    },
-    {
-      "code": "no_clear_facing_route",
-      "sheet": "Flex12",
       "net": "F12_RX"
     },
     {
@@ -2076,6 +2058,16 @@
       "code": "no_clear_facing_route",
       "sheet": "Flex12",
       "net": "F12_X"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex12",
+      "net": "F12_MIC_N"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex12",
+      "net": "F12_MIC_P"
     },
     {
       "code": "hidden_pair",
@@ -2341,33 +2333,8 @@
     },
     {
       "code": "no_clear_facing_route",
-      "sheet": "Boot_Detail",
-      "net": "CFG_DONE"
-    },
-    {
-      "code": "no_clear_facing_route",
-      "sheet": "Boot_Detail",
-      "net": "CFG_PROGRAM_B"
-    },
-    {
-      "code": "no_clear_facing_route",
-      "sheet": "Boot_Detail",
-      "net": "MCU_NRST"
-    },
-    {
-      "code": "no_clear_facing_route",
       "sheet": "Rails",
       "net": "PG_5V"
-    },
-    {
-      "code": "no_clear_facing_route",
-      "sheet": "Timing_2",
-      "net": "DIV_CLK"
-    },
-    {
-      "code": "no_clear_facing_route",
-      "sheet": "Timing_2",
-      "net": "LOCK_3V3"
     }
   ],
   "bypassReview": [],
@@ -2423,121 +2390,109 @@
     ],
     "U86": [
       "dnp"
-    ],
-    "U95": [
-      "dnp"
     ]
   },
-  "bomLines": 350,
-  "orderQuantity": 1600,
+  "bomLines": 283,
+  "orderQuantity": 1459,
   "unassigned": [],
   "withoutTerminals": [],
   "sources": {
-    "BETTY-MAIN.kicad_sch": "443b8fe7560c8abcae1ae0542bc764ec76cafecfc6075e8203fab8b4d9ed7782",
-    "Map_Audio_L.kicad_sch": "a2ccbf835d00667cad4687930c2503f24cad983d27327970a6be9b71a61773b5",
-    "Front_L_Cable.kicad_sch": "532380ea8f6a0db9fdf4ea15e56442940fa0449acaab4cdfa5b6bf6e253fdb82",
-    "Flex01.kicad_sch": "963fb37174f7b5906823810fa7c1003d875bb4225ac00246812d17538c348ffc",
-    "Aux01.kicad_sch": "dca67a6cc9bfcc2e02790d5df20694ec617d8212639c4cdefced2246343f66b3",
-    "Flex02.kicad_sch": "ccfca0fbbb99c63fb89236e30ad2e5533454de1ad707805d7e08917dbaa0810e",
-    "Aux02.kicad_sch": "143a9730e31aaeb2953fd4081597f4ec7c2a57e957f475fee874260d43d139e7",
-    "Flex03.kicad_sch": "3169d71d20aeb473990194bc9dee8a5cce267695dd8bc6280e15e0f4bf50cca9",
-    "Aux03.kicad_sch": "fccd697bb038376dec9db21c471945f1bfb7d6470f89d6aa27b70fab48595c7b",
-    "Flex04.kicad_sch": "662d9cf52d1ea0e8a0299e943a650ea9d3b8bcb8a41dd7cf280f63c60582ab0e",
-    "Aux04.kicad_sch": "0a36269d5dc154327194ac01f30d865137e9625010c9d30897b2ac47ecad096d",
-    "Flex05.kicad_sch": "8bbf3d7c5d6ec5f747828871cdd487af58e0c1a60b5a1adec6355441c9dfb346",
-    "Aux05.kicad_sch": "f8cad9ecddbed12ee5db03fa985123e081487df7dc7909a37399cce8e6ac1df8",
-    "Flex06.kicad_sch": "e30ce93d12725e7483d844b01b2e2a1e2c81045f27d0893150aef8b291434286",
-    "Aux06.kicad_sch": "3e200d445b4c2cdf64bce69e5370f04178ffc43467a85e78ec0bffe05771eb62",
-    "Codec0.kicad_sch": "14d7fd1dc86ae7edbc2fc55460ad5786e509b5c42a8d0ef45f339cfd5ee57563",
-    "Map_Audio_R.kicad_sch": "6f2ac847cb6adeaf1c63c24254298c9bdc9af2f9ed4503739fc55dbd03e45590",
-    "Front_R_Cable.kicad_sch": "36ed040684d7f510cd6c7d77a912149bb8da48ee1dc1e4d8abc643ca1bea9e83",
-    "Flex07.kicad_sch": "da1d0a8b208baee87f7946313b4672bade1b2c1b0f8a7acd0316817341c9559c",
-    "Aux07.kicad_sch": "9535d9e9cf0fe447401ddde0eb8b2053186e8c1b6598d218da059ac297548802",
-    "Flex08.kicad_sch": "e05fc5d8f658708477923b4ed5d2608503b519432304ec95cf74c33fa5bcb8c9",
-    "Aux08.kicad_sch": "48594dc93eab2ff298660141a16433d14085dc7140351569e3445e2bd923cd94",
-    "Flex09.kicad_sch": "1b577d15dd5484106363d0647f69bc1f6732ce26618e54dcfa84fa47773ceeec",
-    "Aux09.kicad_sch": "a3d13eac146865ad49f77b65e21bbb26628c43e4cc6237719794bc2a966464d3",
-    "Flex10.kicad_sch": "baeb79fcf4c0c93c5f782728a256776b3fdbb90683a73ef64b998db32a34edff",
-    "Aux10.kicad_sch": "8b804b749c20793d3732aa7b4b8d0d3b2dece837f7862c8fcdc4f7f8642420c6",
-    "Flex11.kicad_sch": "452a687e000c02d98f2b67b5c884beee00cdf60c8c191cdd52ede8f7a2aef68f",
-    "Aux11.kicad_sch": "a9d8dda62d69cae0d8df80a6da770ca90aeb22681bcc81edcc54e6d5497a54a3",
-    "Flex12.kicad_sch": "ff2db3980638799064248ac893be8fb8cb994a4e9931bea012c0450a768c4593",
-    "Aux12.kicad_sch": "8f97aa79304c63a8d7fc549f989415e5564d9aabef671c89d2dcd3bfe57fc570",
-    "Codec1.kicad_sch": "3f580323cb18d286ad553d200f1608a0fbede59efaba4b3e82b135474c581783",
-    "Headphones_1.kicad_sch": "0a1f0e3cc810583ca6e5cdf58bd6f918720811937323b8342f440b10e9bbbc48",
-    "Headphones_2.kicad_sch": "f277442f3d5b16f04f412b0b349be261b53beb8914fbc9e4b831dd21dc59387e",
-    "Map_Supervisor.kicad_sch": "d41c1f9ae1c8550111bef74b3ce0bd4cc50783c379ec5ee53f645d387821daf9",
-    "Control_1.kicad_sch": "8bf6c9ecf1ad993b0ce127367ee50cf18355493cb2d19357758d38ca76b769a7",
-    "Control_2.kicad_sch": "554830886b6ed80c7795dd60acc11297db896fe25f7932be863fa36db37e51cb",
-    "Control_3.kicad_sch": "f0f8e9b7587ab9943316bd38323d992c5e1106983ddf3510ab1b26b9bdabf70e",
-    "Control_4.kicad_sch": "758aa578136253cc6a42ade7cde05008fc4665210c941bde0c3b5111c0619c2a",
-    "Translation_1.kicad_sch": "a6a58f724714847af2b3a84b6129e98e7ab249757101064f99848e862d986c3d",
-    "Translation_2.kicad_sch": "6451a671bc000bbd72f83efb0a321e18251903e97f0261fb21d8c2db0e3ee0b2",
-    "Updates_Detail.kicad_sch": "48cb508c2eb3e52f7ce10dd9956bdf33d49ea2e4163f8ac0d3a7b4138f8a8aa0",
-    "Indicator_Detail.kicad_sch": "f023713229ff13906d89656cff3d86dac9095f57d6b0f03774ddc512b9bb5825",
-    "Map_Fabric_IO.kicad_sch": "d9c6ef161d9ac3d7a3c0589821a5f0be9032f24b102b2ceaad12cc9b61b6ab8f",
-    "Network_Detail.kicad_sch": "0b97a7c52d21845c56a743e91b320b61814b9ecf7c40707ca4e49223fdb38258",
-    "Link_A_Detail.kicad_sch": "dd2d89786d2696f10984c4652ff942fc4cca8d19bee39d66d49d4f7ad90421df",
-    "Link_B_Detail.kicad_sch": "ced94735338e5959c1b2083dc78c60cbe205acf355b461b39bb377d0cdabde27",
-    "Fabric_Detail.kicad_sch": "c51e35f3ca8eda520496769312c002830dbd13a3ce522278c5fe728815178ee4",
-    "Boot_Detail.kicad_sch": "da55c4c5a3bd9137fc025b2943a87b68ebc3a36f00981431249a89ecc70ee465",
-    "Host_Detail.kicad_sch": "9d8ece636af2ce70a554de49c3d68e4f25e0fa219444ea3181fcd093536b659e",
-    "GTP_Detail.kicad_sch": "7546c25bc49d85a6955aa74cca4ae0ebf8f112bee36db3df3bbe781c4a51959b",
-    "HostClock_Detail.kicad_sch": "0ff92191d6beed0435936f751eebd505a8848b5d08cd924231173ad55f8bd00b",
-    "Map_DC_Rails.kicad_sch": "05fe9c9b328bc029a8de49dbe4d0c54e857c1040007711b9dddc3fc83b587d09",
-    "PortPower_Detail.kicad_sch": "6f00dcce53ba09db51b4ed6509289f155f96478bc53c96b4145630a4ae59da28",
-    "Rails.kicad_sch": "c15af4f94eea1c3e7a104c2a997931a4ab27af9fe9e54f7d4b055681f39b6955",
-    "Phantom.kicad_sch": "c57f2810806d6381f4e3d579dcc39e4402ac47e85328d3065768077c49b33f77",
-    "Cooling_Detail.kicad_sch": "8052419d51d57cd4d56d0510375f85872c48c74ecb7504c0610fbed96fb89d55",
-    "Map_Clock_Inhibit.kicad_sch": "c428ecf46676ec30a7387f17e2a854cadd7191912b07bfe9bae897f3c36abd9f",
-    "Inhibit_1.kicad_sch": "f8a39808ce1854de0573e93cba183004752bda46b0e732fd7981b4734bbd5072",
-    "Inhibit_2.kicad_sch": "4fb6b8b5aaff8d45d2498aea31e103386634ce9a94d62a8d29a1ad0422cccf89",
-    "Timing_1.kicad_sch": "12bc71951cec31c5fb3944250acc304e7043dfa413a58e9f588c30eeeb9ec9ba",
-    "Timing_2.kicad_sch": "4259f6daac429f818687f611d1c1bdd30c7238c12fb25df27d2fb85eb5277f01",
-    "Bias_Detail.kicad_sch": "6c52f6dd545a1a802568ba531aff20b2b13c31bc70cbd6b4c2a79407efd285e5",
-    "BETTY-MAIN.kicad_pro": "698d5881c83ab9af8b47faf7f0423ea07aa865e4281c4f2383d0cf88a60cbd4c",
-    "report.json": "182b8d29cffaba5bfa711b18ad9e1ffa6351b809c669a5de0a6b340507a7cb1d",
-    "netlist.xml": "01c5e33e25f2cf9ecf50229daa30c25bd9a2a5790f1666e87047c1ecc3fb2a7f",
-    "fp-lib-table": "96cf1d000f49609c26ba3880817da254ad381b6aad9ab15d30bb6dfcb34431fe",
-    "sym-lib-table": "c79a20dd43f320d8b179e7ff28c0b65694962de47e5a61f5cc3588d377ca0f04",
+    "BETTY-MAIN.kicad_sch": "4eddb4a80bcc9ba5ac0d5dff79dc590450b21113025d6b7b525e82339b2fac47",
+    "Map_Audio_L.kicad_sch": "cbae382fcb5b9ddf5111d3ac5d2b43107e3db39ecca6853f8291aaca42f92849",
+    "Front_L_Cable.kicad_sch": "63aa6d8fcee4df4b1f7efce70053c13e1e160d1613e171a1d441ede69b447d27",
+    "Flex01.kicad_sch": "ba6e6e7ea8fb5039fec6cec284937dd5bb4d9417d11897f15d9483909fccc105",
+    "Aux01.kicad_sch": "13aea5a6154029292046823884be413e00998ba106195dff8d83c9772d5263fc",
+    "Flex02.kicad_sch": "4617322bd88d84ae35f88b9920e6b4cac6289785a7bb37155fe32172d58dc744",
+    "Aux02.kicad_sch": "a3eabec27259b683e9d15e40ddfc405d76046f875fa95f9264fdcad2902ede15",
+    "Flex03.kicad_sch": "40b5c82bd6863dcf064b271e872d03ebf38953593199f3e7f8d0064ec0d3fb2c",
+    "Aux03.kicad_sch": "de0ccd56c1dfa856a8bd27e2dca782d7469dbd9fb8bc1df9641e6fa24de69f83",
+    "Flex04.kicad_sch": "455136e73203d187704498c978da429a4fb936744e2cb4e4b4793c8b7bd233fc",
+    "Aux04.kicad_sch": "41b865cf9bf1f7f1131303167ba6d05ff6f356301bf922ff5ddf4fe434f75230",
+    "Flex05.kicad_sch": "e24c367519a842c926ddf9a184c9cde7544ec8bab42503afcdb65b93c808365d",
+    "Aux05.kicad_sch": "2514c47d7a1be5bac8260890572a26840200ab211b6d3bc5ffb5fa6f5b2bfc05",
+    "Flex06.kicad_sch": "cf7575a424c46a831f24907ee43265cd74055dc5ae2e88b7136c86b19ee16399",
+    "Aux06.kicad_sch": "ed3d6a878a976a587a86e6c1c5a4224f9130b3983cc65e294c129af991317f38",
+    "Codec0.kicad_sch": "2c6e71e4175a32c1f68b2e5770a5ac9398c1cc3a0839b14aad3e7c6545182a1c",
+    "Map_Audio_R.kicad_sch": "2d3f9da6cdd3af89eb5f2c6f41b37cc5ee77f49d16bfa48cebfc5eecbc572645",
+    "Front_R_Cable.kicad_sch": "303ea7ce127697a9ee639dff3583388c518495b42f5d91f10d40f2b98932ee70",
+    "Flex07.kicad_sch": "4b6cd758eed8e2548aa4566148f567397b8b2fc98dbfaf42b914107e35c2a3e7",
+    "Aux07.kicad_sch": "e5d4b6b4b3f4df9c3dbd4810404c4cdef8d50aa5dd1b02b110744b32e73cca23",
+    "Flex08.kicad_sch": "6bb9d0d635f62886f1aa4fdd7eb7d13c1673d784f3549d522f4fe00460e276f6",
+    "Aux08.kicad_sch": "da6f5811c5a2155de3529a9928e32c220b0e18cd82bf2d95a860abfdbfce872a",
+    "Flex09.kicad_sch": "ad1ab997afebdc865303e7f1c4d7f031191af670e8379d9db4c5b32507c883cc",
+    "Aux09.kicad_sch": "0991ab44f47ad7295cfd23c17796b79cb510b1ad86b0812491a868f3c5499e91",
+    "Flex10.kicad_sch": "3d9a680cb2f893666cd5741ab1d8943cea3cb648e6a9000975e4abbd052ece4d",
+    "Aux10.kicad_sch": "e55a4cd8edc22546baf15bab674e08475d62e5d6fc16cd5c47b64458f07461d0",
+    "Flex11.kicad_sch": "d335fa528e67ae469760fe44fc84c352eeb60f2f792900a85f4488adb93201c6",
+    "Aux11.kicad_sch": "add4f2400cbf4542ae90472beeaf6ae586b39c28940b50d1f1601b09614917f6",
+    "Flex12.kicad_sch": "3978ae43caf8265e0d0f90eedad8b9c91a587ff2477b395acbf2e98d63fc66e4",
+    "Aux12.kicad_sch": "7ffc237e4915b8a8c8016e42264c4c619793f998cd2a802e251d9f34f16c7930",
+    "Codec1.kicad_sch": "80bcb34ee96aca6c0c193e68938808c053b626c24e51c83d686066eaae4ac2c7",
+    "Headphones_1.kicad_sch": "d22fd71dc8ec3b4d6d18cb0f4be892e59c4790f2debc95b2077a1982972d2887",
+    "Headphones_2.kicad_sch": "ce927107a3f285da9ea484c4261c458b2849cfb868e01fa00a0831f98e772148",
+    "Map_Supervisor.kicad_sch": "65f7a33fe1121c37088334b138e906aa24a75a57f1403e5de1acdbe1af9f4aa4",
+    "Control_2.kicad_sch": "aa680779164b3e68dce37ad88a53b309d114076534e72a0fd156b161d147854b",
+    "Level.kicad_sch": "fa46dc1b69dc10162f88b2ba411e02bc46f4cbc2de2d557e63e4e401e2ffceaf",
+    "Control_4.kicad_sch": "e71d855929f095385ab8feb62df47c41f9bcb3cabde866b221b7e9879f246ad5",
+    "Indicator_Detail.kicad_sch": "e9fc9781727355c3687c0c28d224f829ea1a33dc16c15a9ae64ce8b1faa043c1",
+    "Map_Fabric_IO.kicad_sch": "14c114e3552063eed95e3e44e790e391560de6fb6974040064b20e105920f768",
+    "Network_Detail.kicad_sch": "72f23571ae2b2738e780aa7b16ac5fb9b65c8abe62cf6e830b2070a01f273cd9",
+    "Link_A_Detail.kicad_sch": "434a3e5e5f832338f757bcf60c8c9c23d0b3b3fd0f9f816e473ecabbc5c656f4",
+    "Link_B_Detail.kicad_sch": "11154d152c8ec986f7c30f0947c2d60cc46d11c4a669888724656574d06d3bc9",
+    "Host_Detail.kicad_sch": "bfe203826fb8df45c941daa320bdb6cfc2862fccefefffe2b8f7ef52db4bd1d6",
+    "Map_DC_Rails.kicad_sch": "73e556d83d69513a614f4ed36e1b4e5bc74fbec0076cbdbac75d3dd14420b392",
+    "PortPower_Detail.kicad_sch": "f9e317db00bb52dfff76206ce4f59f0cd715bd5f57882a61bada6290f9387fcf",
+    "Rails.kicad_sch": "99e49af3a66ff61087b6d88df33d6ef033bbcf1ff9eb4a0c2c9558b832ca52aa",
+    "Phantom.kicad_sch": "37df7ad6987979e9d1ab3d1d897752a29a267e5a3004e44ab19c5a49797c94db",
+    "Cooling_Detail.kicad_sch": "8ea74b732d65961519b6b5a1f8badf304cd42cebc33961aafa40e482b50b4716",
+    "Map_Clock_Inhibit.kicad_sch": "74665155245ae02c0abff871cd3ddd6bae9887a224af51b20833f79d0801f067",
+    "Inhibit_1.kicad_sch": "f2c43f1d10f5cef650e78fbf406390466db786e5358d99071c771fabd45063bf",
+    "Inhibit_2.kicad_sch": "a2cd3f188af4b3dd2af126cb53c8dcd1682e93a0cf68c447f7a31cdbf29f5dbd",
+    "Bias_Detail.kicad_sch": "618c207093737e16cab6d6afaffba3b49f325987acf3071df4c0ab6407c2b432",
+    "Map_Core_Mates.kicad_sch": "32d6866d890970d3edafa2d5c27a539e59ab5383c0fa2672d91e5fe5ba56427e",
+    "Front_Array.kicad_sch": "4241265bdccd7691520f22fd48980c41c2df107619e6756c706b512f6ee6cfab",
+    "Rear_Array.kicad_sch": "53ded0f0429c1385dec85cbd91e9b170739ba6ccb139d8fd4483cd98c9a4cfac",
+    "BETTY-MAIN.kicad_pro": "10ea84fad0f64cdad725722ed6f2817efe32c1d466d01af80a588c4cc01444be",
+    "report.json": "d2e50b53be3dfbcbc199f3ad7282479cd4c5ec595be82805df32eb1206deae5d",
+    "netlist.xml": "3ebc7d143ad99bf4ef5fcf07add79feb1706f228b7e7788c139a2170a96a4145",
+    "fp-lib-table": "f7eb78b6c0d45179580422e1871adcc6f01c18e68226049e6998c2ca9eb26960",
+    "sym-lib-table": "7bfbddc00379e1e59d9ce605966cd1185b1c0d8285e323179bc8d498f7323389",
     "libraries/01-DroneLink_Discrete.kicad_sym": "e050c4c8c19c7c3e499bc75e4ed5c99c6422a53b8a3a4c7720746d901d4f84a9",
-    "libraries/02-PSU_Compiler.kicad_sym": "09f7793e7901ccab5cbf6e04b706ef2bf78280fde89c5e0605d6500e2b62b8ae",
-    "libraries/03-Package_BGA.kicad_sym": "f19636c74d57b41a5a4eecedcd6fad4931324d520b76da202c7f7800b9c5a707",
-    "libraries/04-SCStudio_Passive.kicad_sym": "0be98346922a6fbba8f6a2bb14103f74d4f0a8109e238d2644fb56660cc94366",
-    "libraries/05-SCStudio_Power.kicad_sym": "d95fb973887813fee1c068af96ff260cc1f0528d950f1d9b02bc437d88ca6b49",
-    "libraries/06-Studio.kicad_sym": "255f392383b0728e1f49bac8ceb05b9536b3c1360d32b2fec217ef115daf218e",
-    "libraries/07-Studio_Analog.kicad_sym": "3c57a56351ec91cf21231722340d5e7da06fd643f6ada91e8fde3ff77c7c0bcd",
-    "libraries/08-Studio_BETTY.kicad_sym": "bbf99644504f16aa952999d777723b08ada8c3c32f985d6299ad2ac272ac0bf5",
-    "libraries/09-Studio_Clock.kicad_sym": "26b9209d21c7967e8035a1eaae366f5e7af495759c75c24f857526608a06feb9",
-    "libraries/10-Studio_Connector.kicad_sym": "04b465f363b16250ac43783f121798febc306fe7179c2c0f7f57f3bfd287d8f9",
-    "libraries/11-Studio_FPGA.kicad_sym": "f30ad718c589fb6bcc6e0af16956b0ea7a70f55a00a10972429513e577e2450b",
-    "libraries/12-Studio_Logic.kicad_sym": "faa2e1d373ae833b6e022ccf70156ad19a493bc46c994e4ca92f63dc0669e3b5",
-    "libraries/13-Studio_PHY.kicad_sym": "b0ad2ad7515e24ae4e02a6d919ae0ec724676ec7cc0671a9409d0e3e97db1a49",
-    "designerNotes": "d9bcff8fcaf60a703badaf45fbe650a786176a1ede3d62f99edbcff06ae32a5d"
+    "libraries/02-PSU_Compiler.kicad_sym": "eb4770ca892242664eb7f547af190fabfcf04d5eaa5b75ea85180c1415004526",
+    "libraries/03-SCStudio_Passive.kicad_sym": "0be98346922a6fbba8f6a2bb14103f74d4f0a8109e238d2644fb56660cc94366",
+    "libraries/04-SCStudio_Power.kicad_sym": "d95fb973887813fee1c068af96ff260cc1f0528d950f1d9b02bc437d88ca6b49",
+    "libraries/05-Studio.kicad_sym": "9dc2d1ce07bdabc2a7f31ded9225f4aab48da21017c1a2a8596702fbd1c3b332",
+    "libraries/06-Studio_Analog.kicad_sym": "3c57a56351ec91cf21231722340d5e7da06fd643f6ada91e8fde3ff77c7c0bcd",
+    "libraries/07-Studio_BETTY.kicad_sym": "ec60d3b38521d3a7868144c6abc8783882ad7669e0d7749bb1bda1478e9d9af2",
+    "libraries/08-Studio_Clock.kicad_sym": "d08fbecb0abcfca16b8c3fd97a8125094854dc889569da52573174edaeb2927e",
+    "libraries/09-Studio_Connector.kicad_sym": "eb5fece4d3a1651e1f4d3f3c3e846dd6bcc4997f98a424c8483601d304009522",
+    "libraries/10-Studio_Logic.kicad_sym": "faa2e1d373ae833b6e022ccf70156ad19a493bc46c994e4ca92f63dc0669e3b5",
+    "libraries/11-Studio_PHY.kicad_sym": "bc37f7617ad4a9196435d0bdf88a162bc24c5c7d297c0bbafaf8f9c689f5893b",
+    "designerNotes": "36648cdfbe8e102eec2080dd2eb4cf4dfcdc10d0cfca3bfb040d03ac5e5d6f5d"
   },
   "artifacts": {
-    "BETTY-MAIN.pdf": "8ba78917ffa93d6642ec2c39ceef9470f3a0b4bb90e2e3c070df8cee4302f313",
-    "bom.csv": "455a733ce4b3bfba936564335929486d9353d7c5cff2f49e78cb11aa27e5c028",
-    "erc.json": "3f799e3e490d560c61040c8b18afffa3da8f4a2bba4500630b67e062bf834b32",
-    "notes.md": "f672c093213aa8481b9ec20d8cc2311910b00cd6de59d1d0f85eb23750ea1961",
-    "placement.json": "2c987c1b2cf4e420f067a254697fa880aa193baefeeef85df888e0c39e49724a",
-    "terminals.csv": "eef99e5a020ffec08997bab86b571774589c246695752621920e9344b943eea1"
+    "BETTY-MAIN.pdf": "5a826b528f5bdaf1ddc2138ecd72ba1461032825ab47496134c030ecceb3f2d3",
+    "bom.csv": "adfcb6cd4149a8becb9ce5f6f13f8de5de421824134b7929c87f520befe8a4ec",
+    "erc.json": "9285e33a048a0d1888c50be3275b235dce93dde2133b16f34135db39c775e779",
+    "notes.md": "9e146e3b1c4c02339be20e4e3a69deb834b65c8c6e4b5d62f5f246a67c66df3f",
+    "placement.json": "94fb557ea258ccf0b8a4014865d791c2e08e770db4245022bc77d9514f6d883d",
+    "terminals.csv": "ae7b7f92bd8914aea08a37efaca9a233466d4726c93533cec07eda186d7388bf"
   },
   "publication": {
     "status": "warning",
     "engineeringStatus": "warning",
-    "structure": "review",
+    "structure": "pass",
     "output": "review",
     "pdf": "detail-views.pdf",
     "manifest": "review-manifest.json",
     "report": "publication-report.json",
     "sourcePDF": "../handoff/BETTY-MAIN.pdf",
-    "pages": 391,
-    "views": 337,
-    "components": 1603,
-    "warnings": 125,
-    "links": 3855,
-    "seconds": 167.447
+    "pages": 343,
+    "views": 294,
+    "components": 1461,
+    "warnings": 114,
+    "links": 3414,
+    "seconds": 171.319
   },
   "engineeringReview": "../review/detail-views.pdf"
 }

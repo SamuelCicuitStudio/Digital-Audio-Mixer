@@ -49,17 +49,10 @@ bool betty_live_suggestion(uint32_t rate, uint8_t bus, uint32_t status,
 }
 
 static bool native_budget(const struct betty_transport_sample *s) {
-    if (!s->power_ok || !s->computer_full || !s->cable_data_ok ||
-        !s->required_mw || s->available_mw < s->required_mw || s->exporting)
-        return false;
-    /* AC still requires an approved system budget. USB-only is local.
-       An unapproved cable or sink path cannot be rescued by a bigger PDO. */
-    if (s->ac) return true;
-    if (s->linked || !s->contract_valid || s->contract_mv != 20000u ||
-        s->contract_ma < 3000u || s->contract_ma > 5000u ||
-        s->cable_ma < s->contract_ma || s->path_ma < s->contract_ma)
-        return false;
-    return s->available_mw <= (uint32_t)s->contract_mv * s->contract_ma / 1000u;
+    /* Recheck the local supply on every offer, prefill, commit and heartbeat.
+       The independent STM32 port can keep the mixer alive after AC loss. */
+    return s->ac && s->power_ok && s->computer_full && s->cable_data_ok &&
+           !s->exporting && s->required_mw && s->available_mw >= s->required_mw;
 }
 
 uint32_t betty_transport_step(struct betty_transport *ctx,

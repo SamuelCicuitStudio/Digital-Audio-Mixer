@@ -44,8 +44,10 @@ struct betty_transport_sample {
     /* All limits include mixer, native path, STATUS, losses and reserve.
        Use measured, released totals only. Zero means unqualified. */
     uint32_t required_mw, available_mw;
-    uint16_t contract_mv, contract_ma, cable_ma, path_ma;
-    bool ac, computer_full, cable_data_ok, exporting, linked, contract_valid;
+    /* ac is qualified local AC-derived DC. cable_data_ok belongs to the
+       native port. exporting reports an active source on the STM32 port.
+       Sink contracts on that port never participate in native admission. */
+    bool ac, computer_full, cable_data_ok, exporting;
 };
 
 /* The return value is the complete supervisor write at BETTY_LIVE_NATIVE.

@@ -36,18 +36,18 @@
   "sheets": [
     {
       "id": "BETTY-NET",
-      "title": "NETWORK outlet",
+      "title": "NETWORK   /   front Ethernet to MAIN U20   /   no PoE",
       "paper": "A4",
       "portrait": false,
       "banner": true,
       "positions": {
         "J1": [
           93.98,
-          57.15
+          55.88
         ],
         "J2": [
           161.29,
-          57.15
+          55.88
         ]
       },
       "functionalGroups": [],
@@ -64,8 +64,8 @@
         0,
         605.79,
         0,
-        0.5979,
-        8226,
+        0.6078,
+        8363,
         0
       ],
       "directLinks": [
@@ -205,7 +205,7 @@
         "sheets": 0,
         "sheetPins": 0,
         "rectangles": 2,
-        "notes": 12,
+        "notes": 13,
         "drawnWireMm": 617.22,
         "wireCrossings": 0,
         "namedBusBranches": 0,
@@ -214,7 +214,7 @@
       "inkReview": {
         "svg": "BETTY-NET.svg",
         "status": "clear",
-        "texts": 71,
+        "texts": 73,
         "wireSegments": 45,
         "warnings": [],
         "coverage": {
@@ -234,7 +234,7 @@
       "renderer": "device",
       "box": [
         44.45,
-        72.39
+        77.47
       ],
       "missingRatings": {},
       "references": [
@@ -255,14 +255,14 @@
         "notes": [
           {
             "kind": "pcb",
-            "text": "J1  /  Check flange bond.",
+            "text": "J1  /  G via pin 9. Bond open at MAIN.",
             "references": [
               "J1"
             ],
             "evidence": {
               "ref": "J1",
               "kind": "pcb",
-              "text": "Check flange bond.",
+              "text": "G via pin 9. Bond open at MAIN.",
               "missing": [],
               "status": "specified"
             },
@@ -270,14 +270,14 @@
           },
           {
             "kind": "design",
-            "text": "J1  /  Pin SH represents G.",
+            "text": "J1  /  Integrated magnetics. No PoE.",
             "references": [
               "J1"
             ],
             "evidence": {
               "ref": "J1",
               "kind": "design",
-              "text": "Pin SH represents G.",
+              "text": "Integrated magnetics. No PoE.",
               "missing": [],
               "status": "specified"
             },
@@ -288,9 +288,10 @@
         "design": "",
         "lines": [
           "J1",
-          "  - PCB   Check",
-          "    flange bond.",
-          "  - Pin SH represents G."
+          "  - PCB   G via pin 9.",
+          "    Bond open at MAIN.",
+          "  - Integrated",
+          "    magnetics. No PoE."
         ]
       },
       "symbol": {
@@ -349,14 +350,14 @@
         "notes": [
           {
             "kind": "pcb",
-            "text": "J2  /  Preserve all four pairs.",
+            "text": "J2  /  A 1/2. B 3/6. C 4/5. D 7/8.",
             "references": [
               "J2"
             ],
             "evidence": {
               "ref": "J2",
               "kind": "pcb",
-              "text": "Preserve all four pairs.",
+              "text": "A 1/2. B 3/6. C 4/5. D 7/8.",
               "missing": [],
               "status": "specified"
             },
@@ -364,14 +365,14 @@
           },
           {
             "kind": "design",
-            "text": "J2  /  1-2, 3-6, 4-5, 7-8.",
+            "text": "J2  /  W05 to J105. Keep pairs intact.",
             "references": [
               "J2"
             ],
             "evidence": {
               "ref": "J2",
               "kind": "design",
-              "text": "1-2, 3-6, 4-5, 7-8.",
+              "text": "W05 to J105. Keep pairs intact.",
               "missing": [],
               "status": "specified"
             },
@@ -382,10 +383,10 @@
         "design": "",
         "lines": [
           "J2",
-          "  - PCB   Preserve",
-          "    all four pairs.",
-          "  - 1-2, 3-6,",
-          "    4-5, 7-8."
+          "  - PCB   A 1/2. B 3/6.",
+          "    C 4/5. D 7/8.",
+          "  - W05 to J105. Keep",
+          "    pairs intact."
         ]
       },
       "symbol": {
@@ -446,14 +447,14 @@
       "notes": [
         {
           "kind": "pcb",
-          "text": "J1  /  Check flange bond.",
+          "text": "J1  /  G via pin 9. Bond open at MAIN.",
           "references": [
             "J1"
           ],
           "evidence": {
             "ref": "J1",
             "kind": "pcb",
-            "text": "Check flange bond.",
+            "text": "G via pin 9. Bond open at MAIN.",
             "missing": [],
             "status": "specified"
           },
@@ -461,14 +462,14 @@
         },
         {
           "kind": "design",
-          "text": "J1  /  Pin SH represents G.",
+          "text": "J1  /  Integrated magnetics. No PoE.",
           "references": [
             "J1"
           ],
           "evidence": {
             "ref": "J1",
             "kind": "design",
-            "text": "Pin SH represents G.",
+            "text": "Integrated magnetics. No PoE.",
             "missing": [],
             "status": "specified"
           },
@@ -477,9 +478,9 @@
       ],
       "rect": [
         93.98,
-        57.15,
+        55.88,
         44.45,
-        72.39
+        77.47
       ],
       "pageSize": [
         297,
@@ -514,14 +515,14 @@
       "notes": [
         {
           "kind": "pcb",
-          "text": "J2  /  Preserve all four pairs.",
+          "text": "J2  /  A 1/2. B 3/6. C 4/5. D 7/8.",
           "references": [
             "J2"
           ],
           "evidence": {
             "ref": "J2",
             "kind": "pcb",
-            "text": "Preserve all four pairs.",
+            "text": "A 1/2. B 3/6. C 4/5. D 7/8.",
             "missing": [],
             "status": "specified"
           },
@@ -529,14 +530,14 @@
         },
         {
           "kind": "design",
-          "text": "J2  /  1-2, 3-6, 4-5, 7-8.",
+          "text": "J2  /  W05 to J105. Keep pairs intact.",
           "references": [
             "J2"
           ],
           "evidence": {
             "ref": "J2",
             "kind": "design",
-            "text": "1-2, 3-6, 4-5, 7-8.",
+            "text": "W05 to J105. Keep pairs intact.",
             "missing": [],
             "status": "specified"
           },
@@ -545,7 +546,7 @@
       ],
       "rect": [
         161.29,
-        57.15,
+        55.88,
         40.64,
         76.2
       ],
@@ -564,7 +565,7 @@
         "parts": 2,
         "pins": 18,
         "frames": 2,
-        "frameFill": 0.188,
+        "frameFill": 0.194,
         "portrait": false,
         "reviewFit": {
           "viewportPx": [
@@ -637,7 +638,7 @@
               "parts": 2,
               "pins": 18,
               "frames": 2,
-              "frameFill": 0.188,
+              "frameFill": 0.194,
               "portrait": false,
               "reviewFit": {
                 "viewportPx": [
@@ -711,9 +712,9 @@
           "wireCrossings": 0,
           "largeUnits": 0.0,
           "extraUnits": 0.0,
-          "blockArea": 0.26
+          "blockArea": 0.27
         },
-        "total": 0.26,
+        "total": 0.27,
         "pages": [
           "A4"
         ],
@@ -778,14 +779,14 @@
         "pcbNotes": [
           {
             "kind": "pcb",
-            "text": "J1  /  Check flange bond.",
+            "text": "J1  /  G via pin 9. Bond open at MAIN.",
             "references": [
               "J1"
             ],
             "evidence": {
               "ref": "J1",
               "kind": "pcb",
-              "text": "Check flange bond.",
+              "text": "G via pin 9. Bond open at MAIN.",
               "missing": [],
               "status": "specified"
             },
@@ -842,14 +843,14 @@
         "pcbNotes": [
           {
             "kind": "pcb",
-            "text": "J2  /  Preserve all four pairs.",
+            "text": "J2  /  A 1/2. B 3/6. C 4/5. D 7/8.",
             "references": [
               "J2"
             ],
             "evidence": {
               "ref": "J2",
               "kind": "pcb",
-              "text": "Preserve all four pairs.",
+              "text": "A 1/2. B 3/6. C 4/5. D 7/8.",
               "missing": [],
               "status": "specified"
             },
@@ -870,9 +871,9 @@
     "pageDecision": "One A4 sheet holds 2 parts. With an A4 limit, a 1.27 mm label is about 6.53 px at the smallest whole-page view on a 1920 x 1080 display. The requested sheet structure takes priority. The compact drawing passed layout and connectivity checks, so the search stopped early. The selected drawing has 0 label fallbacks, 0 print conflicts and 0 wire crossings."
   },
   "cache": {
-    "reused": 2,
+    "reused": 0,
     "withinBuild": 0,
-    "stored": 0,
+    "stored": 2,
     "invalid": 0
   },
   "signalPaths": [
@@ -1075,16 +1076,16 @@
     ]
   },
   "nativeRuns": {
-    "starts": 1,
+    "starts": 3,
     "jobs": {
-      "netlist": 1,
-      "svg": 1
+      "netlist": 3,
+      "svg": 3
     },
-    "seconds": 0.9418,
+    "seconds": 3.311,
     "fallbacks": []
   },
   "drawingSHA256": {
-    "BETTY-NET.kicad_sch": "bb662bb46cf1259974eb7025b7ceb185a62cec5ec78ba3ff9943e88423ec06c8",
+    "BETTY-NET.kicad_sch": "6843ee6c25093153ae943796a7b7b8d1c59b2fa5e9b6f5fb2d628dae0391a6bd",
     "BETTY-NET.kicad_pro": "c359e794ee025bd3997389f41498dd1760a72693a6fb8cb5e66ba4b95fbbbbbb"
   },
   "plots": [

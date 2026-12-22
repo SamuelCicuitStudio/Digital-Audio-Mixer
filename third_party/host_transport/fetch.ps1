@@ -23,7 +23,11 @@ foreach($item in (Get-Content -Raw "$ref/projects.json"|ConvertFrom-Json)){
     $repo=$item.repository
     $sha=$item.commit
     $index=Join-Path $trees "$sha.json"
-    $folder=Join-Path $ref "sources/$name"
+    $folder=if($name -in 'openchips','openchips-v2','pd-test','antmicro','rethunder'){
+        Join-Path (Split-Path -Parent $ref) ($repo.Split('/')[-1])
+    } else {
+        Join-Path $ref "sources/$name"
+    }
     if (!(Test-Path -LiteralPath $index)) {
         if ($Offline){throw "Missing $index"}
         curl.exe -fsSL --retry 2 "https://api.github.com/repos/$repo/git/trees/${sha}?recursive=1" -o "$index.partial"
@@ -39,7 +43,8 @@ foreach($item in (Get-Content -Raw "$ref/projects.json"|ConvertFrom-Json)){
         if(!$dst.StartsWith($folder+[IO.Path]::DirectorySeparatorChar)){throw $dst}
         [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($dst))
         if(!(Test-Path -LiteralPath $dst) -and !$Offline){
-            $url="https://raw.githubusercontent.com/$repo/$sha/"+$sub.Replace(" ","%20")
+            $encoded=($sub.Split('/') | ForEach-Object { [Uri]::EscapeDataString($_) }) -join '/'
+            $url="https://raw.githubusercontent.com/$repo/$sha/$encoded"
             curl.exe -fsSL --connect-timeout 15 --max-time 480 --retry 1 -o "$dst.partial" $url
             if($LASTEXITCODE -or !(Test-ReferenceBlob "$dst.partial" $f)){throw "Failed upstream blob $url"}
             Move-Item -LiteralPath "$dst.partial" -Destination $dst
@@ -54,6 +59,12 @@ foreach($item in (Get-Content -Raw "$ref/projects.json"|ConvertFrom-Json)){
 if ($Offline -or $ProjectsOnly){return}
 $folder=(New-Item -ItemType Directory -Force "$ref/local/documents").FullName; $files=Get-Content -Raw "$ref/documents.json"|ConvertFrom-Json
 $pagePattern=@{
+    'Intel-JHL9440-ordering'='SRPNP'
+    'Intel-Thunderbolt-Portal'='Thunderbolt.{0,25}Developer Portal'
+    'TI-TPS25751-product'='Alternate mode'
+    'ASMedia-ASM2464PDX'='100MHz Differential'
+    'ASMedia-USB4-devices'='ASM2464PDX'
+    'ADT-UT4G'='ASM2464PDX'
     'Intel-Certification'='logo or icon'
     'Espressif-SDIO'='sdio_slave_read_reg'
     'Intel-Thunderbolt'='Thunderbolt.{0,35}4'

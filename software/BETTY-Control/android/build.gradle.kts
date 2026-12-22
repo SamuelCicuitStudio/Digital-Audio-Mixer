@@ -15,7 +15,17 @@ subprojects {
     val newSubprojectBuildDir: Directory = newBuildDir.dir(project.name)
     project.layout.buildDirectory.value(newSubprojectBuildDir)
 }
+// Native libraries such as jni otherwise select Flutter's default NDK
+// independently of the app. Keep the optional override consistent.
+val bettyNdk = providers.environmentVariable("BETTY_ANDROID_NDK")
 subprojects {
+    if (bettyNdk.isPresent) {
+        pluginManager.withPlugin("com.android.library") {
+            extensions.configure<com.android.build.api.variant.LibraryAndroidComponentsExtension> {
+                finalizeDsl { it.ndkVersion = bettyNdk.get() }
+            }
+        }
+    }
     project.evaluationDependsOn(":app")
 }
 

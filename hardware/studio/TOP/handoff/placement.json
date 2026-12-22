@@ -3,22 +3,16 @@
   "bypassReview": [],
   "groups": [
     {
-      "id": "0931361a75ce",
-      "name": "FLEX 01 / W01.1-6 / FLEX 02 / W01.7-12 / FLEX 03 / W01.13-18",
+      "id": "493d650d8d15",
+      "name": "FLEX 01 / W01.1-6",
       "blocks": [
-        "J1",
-        "J2",
-        "J3"
+        "J1"
       ],
       "anchors": [
-        "J1",
-        "J2",
-        "J3"
+        "J1"
       ],
       "references": [
-        "J1",
-        "J2",
-        "J3"
+        "J1"
       ],
       "circuitSheets": [
         "Section_03"
@@ -35,7 +29,28 @@
         ],
         "F01_XLR_P": [
           "J8"
-        ],
+        ]
+      },
+      "pcbNotes": [],
+      "pinNetworks": [],
+      "source": "schematic"
+    },
+    {
+      "id": "454763061e4b",
+      "name": "FLEX 02 / W01.7-12",
+      "blocks": [
+        "J2"
+      ],
+      "anchors": [
+        "J2"
+      ],
+      "references": [
+        "J2"
+      ],
+      "circuitSheets": [
+        "Section_03"
+      ],
+      "interfaces": {
         "F02_TRS_N": [
           "J8"
         ],
@@ -47,7 +62,28 @@
         ],
         "F02_XLR_P": [
           "J8"
-        ],
+        ]
+      },
+      "pcbNotes": [],
+      "pinNetworks": [],
+      "source": "schematic"
+    },
+    {
+      "id": "804f4f163b25",
+      "name": "FLEX 03 / W01.13-18",
+      "blocks": [
+        "J3"
+      ],
+      "anchors": [
+        "J3"
+      ],
+      "references": [
+        "J3"
+      ],
+      "circuitSheets": [
+        "Section_03"
+      ],
+      "interfaces": {
         "F03_TRS_N": [
           "J8"
         ],
@@ -66,25 +102,16 @@
       "source": "schematic"
     },
     {
-      "id": "0e2302c011df",
-      "name": "FLEX 04 / W01.19-24 / FLEX 05 / W01.25-30 / FLEX 06 / W01.31-36 / MAIN L / W01.37-40",
+      "id": "ea02801aadb2",
+      "name": "FLEX 04 / W01.19-24",
       "blocks": [
-        "J4",
-        "J5",
-        "J6",
-        "J7"
+        "J4"
       ],
       "anchors": [
-        "J4",
-        "J5",
-        "J6",
-        "J7"
+        "J4"
       ],
       "references": [
-        "J4",
-        "J5",
-        "J6",
-        "J7"
+        "J4"
       ],
       "circuitSheets": [
         "Section_01"
@@ -101,7 +128,28 @@
         ],
         "F04_XLR_P": [
           "J8"
-        ],
+        ]
+      },
+      "pcbNotes": [],
+      "pinNetworks": [],
+      "source": "schematic"
+    },
+    {
+      "id": "085aa91a4e43",
+      "name": "FLEX 05 / W01.25-30",
+      "blocks": [
+        "J5"
+      ],
+      "anchors": [
+        "J5"
+      ],
+      "references": [
+        "J5"
+      ],
+      "circuitSheets": [
+        "Section_01"
+      ],
+      "interfaces": {
         "F05_TRS_N": [
           "J8"
         ],
@@ -113,7 +161,28 @@
         ],
         "F05_XLR_P": [
           "J8"
-        ],
+        ]
+      },
+      "pcbNotes": [],
+      "pinNetworks": [],
+      "source": "schematic"
+    },
+    {
+      "id": "bfde4c341e0c",
+      "name": "FLEX 06 / W01.31-36",
+      "blocks": [
+        "J6"
+      ],
+      "anchors": [
+        "J6"
+      ],
+      "references": [
+        "J6"
+      ],
+      "circuitSheets": [
+        "Section_01"
+      ],
+      "interfaces": {
         "F06_TRS_N": [
           "J8"
         ],
@@ -125,7 +194,28 @@
         ],
         "F06_XLR_P": [
           "J8"
-        ],
+        ]
+      },
+      "pcbNotes": [],
+      "pinNetworks": [],
+      "source": "schematic"
+    },
+    {
+      "id": "9680536d4018",
+      "name": "MAIN L / W01.37-40",
+      "blocks": [
+        "J7"
+      ],
+      "anchors": [
+        "J7"
+      ],
+      "references": [
+        "J7"
+      ],
+      "circuitSheets": [
+        "Section_01"
+      ],
+      "interfaces": {
         "MAIN_L_N": [
           "J8"
         ],
@@ -133,7 +223,23 @@
           "J8"
         ]
       },
-      "pcbNotes": [],
+      "pcbNotes": [
+        {
+          "kind": "pcb",
+          "text": "J7  /  Check pin 3 drill vs STEP.",
+          "references": [
+            "J7"
+          ],
+          "evidence": {
+            "ref": "J7",
+            "kind": "pcb",
+            "text": "Check pin 3 drill vs STEP.",
+            "missing": [],
+            "status": "specified"
+          },
+          "printed": true
+        }
+      ],
       "pinNetworks": [],
       "source": "schematic"
     },
@@ -235,14 +341,14 @@
       "pcbNotes": [
         {
           "kind": "pcb",
-          "text": "J8  /  1 to J101.40. No twist.",
+          "text": "J8  /  J8.1-40 to J101.40-1.",
           "references": [
             "J8"
           ],
           "evidence": {
             "ref": "J8",
             "kind": "pcb",
-            "text": "1 to J101.40. No twist.",
+            "text": "J8.1-40 to J101.40-1.",
             "missing": [],
             "status": "specified"
           },
@@ -254,17 +360,17 @@
     }
   ],
   "referenceGroup": {
-    "J1": "0931361a75ce",
-    "J2": "0931361a75ce",
-    "J3": "0931361a75ce",
-    "J4": "0e2302c011df",
-    "J5": "0e2302c011df",
-    "J6": "0e2302c011df",
-    "J7": "0e2302c011df",
+    "J1": "493d650d8d15",
+    "J2": "454763061e4b",
+    "J3": "804f4f163b25",
+    "J4": "ea02801aadb2",
+    "J5": "085aa91a4e43",
+    "J6": "bfde4c341e0c",
+    "J7": "9680536d4018",
     "J8": "132efd5aae99"
   },
   "moduleUnits": [],
   "parallelInterfaces": [],
   "matchingInventories": [],
-  "pageDecision": "An overview and 3 circuit sheets hold 8 parts. With an A4 limit, a 1.27 mm label is about 4.62 px at the smallest whole-page view on a 1920 x 1080 display. About 1.3x zoom reaches the 6 px review target. No tested single sheet satisfied the constraints and native checks. 26 signals cross sheet boundaries. The selected drawing has 0 label fallbacks, 0 print conflicts and 0 wire crossings. The signal guide fits only in the review viewer for Section_01, J8."
+  "pageDecision": "An overview and 3 circuit sheets hold 8 parts. With an A4 limit, a 1.27 mm label is about 4.62 px at the smallest whole-page view on a 1920 x 1080 display. About 1.3x zoom reaches the 6 px review target. The requested sheet structure takes priority. 26 signals cross sheet boundaries. The selected drawing has 0 label fallbacks, 0 print conflicts and 0 wire crossings. The signal guide fits only in the review viewer for Section_01, J8."
 }

@@ -12,12 +12,14 @@ Follow [USB input to all twelve P48 feeds](MAIN-POWER-REVIEW.md). D14 and U86 re
 
 ## Results of the C1 export
 
-The [gallery](studio/index.html) contains 74 KiCad sheets across six custom boards and the RPS assembly project. The [source comparison](audit.py) matched 7,182 schematic pin assignments, the manufacturer, order code and datasheet fields on 1,635 parts, and both ends of [129 cable contacts plus the W08 shield](studio/harness.csv). The memory revision uses twelve previously open U1 pins and adds U6, R287–R289 and C589–C592. Earlier changes cover the W01 contact order at J101 and the unconnected mounting pad on HP J2. HP J2 uses the surface-mount S3B-PH-SM4-TB.
+See the [per-project change list](WORK-PLAN.md#published-schematic-changes) for the 67 changed native sheet files, including 12 with identifier changes only. The native documents and routed FPGA evidence were rechecked after publication. The firmware pin check matched 60 STM32 assignments. No bitstream was loaded and no circuits were powered.
+
+The [gallery](studio/index.html) contains 74 KiCad sheets across six custom boards and the RPS assembly project. The [source comparison](audit.py) matched 7,212 schematic pin assignments, the manufacturer, order code and datasheet fields on 1,650 parts, and both ends of [129 cable contacts plus the W08 shield](studio/harness.csv). The memory revision uses twelve previously open U1 pins and adds U6, R287–R289 and C589–C592. Earlier changes cover the W01 contact order at J101 and the unconnected mounting pad on HP J2. HP J2 uses the surface-mount S3B-PH-SM4-TB.
 
 * **KiCad electrical checks** returned zero errors and three warnings. The [MAIN report](studio/MAIN/handoff/erc.json) identifies isolated labels `NET_G`, `LA_G` and `LB_G`. Keep these contacts distinct until their function and chassis connection are confirmed for each jack.
 * **Drawing review** remains open. [MAIN](studio/MAIN/report.json) reports zero printed conflicts, zero wire crossings, 25 label-only nets and 26 split paths. Studio also flagged 141 inter-block connections without a clear facing route, including shared clocks, enables and channel control. Inspect the twelve detached-support warnings on the separate AUX differential inputs and verify U86 remains excluded from assembly before layout.
-* **Component data** passed the visible-field comparison for all 1,373 MAIN passives. The previous report contained 352 hidden-rating warnings and 100 source warnings covering 286 resistors. [RPS](studio/RPS/handoff/BETTY-RPS.pdf) represents one purchased supply and two cable housings with no fabricated footprints. The [MAIN BOM](studio/MAIN/handoff/bom.csv) includes the provisional power footprints below.
-* **Reading the drawings** works best with the searchable gallery. MAIN has 125 publication warnings. Some enlarged views have estimated text below 8 pt. Zoom in before reading the pin details. For MAIN use the [detail views](studio/MAIN/review/detail-views.pdf) alongside the [native sheets](studio/MAIN/handoff/BETTY-MAIN.pdf). For NET the [single A4 drawing](studio/NET/handoff/BETTY-NET.pdf) shows all nine contacts directly. HP has two wire crossings. The revised USB sheet has none. The remaining boards have none. All seven exports passed the printed-conflict check.
+* **Component data** passed the visible-field comparison for all 1,388 MAIN passives. The previous report contained 352 hidden-rating warnings and 100 source warnings covering 286 resistors. [RPS](studio/RPS/handoff/BETTY-RPS.pdf) represents one purchased supply and two cable housings with no fabricated footprints. The [MAIN BOM](studio/MAIN/handoff/bom.csv) includes the provisional power footprints below.
+* **Reading the drawings** works best with the searchable gallery. MAIN has 124 publication warnings. Some enlarged views have estimated text below 8 pt. Zoom in before reading the pin details. For MAIN use the [detail views](studio/MAIN/review/detail-views.pdf) alongside the [native sheets](studio/MAIN/handoff/BETTY-MAIN.pdf). For NET the [single A4 drawing](studio/NET/handoff/BETTY-NET.pdf) shows all nine contacts directly. The [revised HP drawing](studio/HP/handoff/BETTY-HP.pdf) preserves jack and header contact order with a continuous tip path. All seven projects now report zero schematic wire crossings. All seven exports passed the printed-conflict check.
 
 ## PCIe reference and STATUS
 
@@ -29,7 +31,7 @@ On [page 50](studio/MAIN/handoff/BETTY-MAIN.pdf#page=50) R601 connects MGTAVTT t
 
 ## MAIN drawing review
 
-Studio traced all 431 bypass checks through drawn wires. No bypass connection exceeded the 38.1 mm drawing threshold. Twelve microphone pairs use matching labels between the direction switch and the PGA on separate rows. Twenty-four split paths carry T and HP_EN between the logic and the two TRS poles, two per channel. The remaining two carry the independent house and cue enables. Keep these labels visible when reading the signal path. Review those warnings in the [native report](studio/MAIN/report.json). Schematic wire length and PCB loop length are separate measurements. The [four U6 underside checks](studio/3dmodels/hyperram.csv) range from 0.075 to 2.967 mm projected distance. The largest is C592, the shared local bulk capacitor. These figures exclude vias and actual routing.
+Studio traced all 436 bypass checks through drawn wires. No bypass connection exceeded the 38.1 mm drawing threshold. Twelve microphone pairs use matching labels between the direction switch and the PGA on separate rows. Twenty-four split paths carry T and HP_EN between the logic and the two TRS poles, two per channel. The remaining two carry the independent house and cue enables. Keep these labels visible when reading the signal path. Review those warnings in the [native report](studio/MAIN/report.json). Schematic wire length and PCB loop length are separate measurements. The [four U6 underside checks](studio/3dmodels/hyperram.csv) range from 0.075 to 2.967 mm projected distance. The largest is C592, the shared local bulk capacitor. These figures exclude vias and actual routing.
 
 Use the [designer's TraceForge review](traceforge-feedback/README.md) and [saved C1 examples](traceforge-feedback/examples.pdf) for the earlier drawings. In the [live MAIN gallery](studio/MAIN/index.html), look for former Feed blocks on Flex, Filter on Aux, and Capture and Playback on Codec. The measurements in the review packet are a historical baseline.
 
@@ -43,11 +45,41 @@ MAIN has 62 sheets, including six functional maps below the root. The root carri
 | Codec0 and Codec1 | 0 | Follow each LDO, bias and supply connection directly from the converter. The two ADC reference branches have separate 1 Ω feeds. |
 | Headphones_1 | 1 | Follow DAC1_MID. The four reconstruction stages share this reference. The left column feeds the house and the right column feeds the private cue. |
 
-All 240 entries in the [bypass register](source/bypass.csv) are wired on their owner drawings. U2 has 27 tagged bypass capacitors plus C472–C474 on the common VCAP net. Review the [four revised drawings](traceforge-feedback/supervisor-comparisons.pdf) and the [PCB model checks](studio/3dmodels/README.md). The proposed ball assignments and short physical paths still require a package escape and power review.
+All 246 entries in the [bypass register](source/bypass.csv) are wired on their owner drawings. U2 has 30 tagged bypass capacitors plus C472–C474 on the common VCAP net. Review [sheet 35](studio/MAIN/handoff/BETTY-MAIN.pdf#page=35), the [supply configuration](MAIN-POWER-REVIEW.md#stm32-supervisor-supply) and the [PCB model checks](studio/3dmodels/README.md). C772–C774 await placement. C555 is still oriented toward the old target. The geometry check flags its ground pad as closer to U2.K5 than its supply pad. The proposed ball assignments and short physical paths still require a package escape and power review.
+
+### USB power controller
+
+On [sheet 36](studio/MAIN/handoff/BETTY-MAIN.pdf#page=36), check C381 and C382 against the entire CC path to the receptacle. C689 connects directly to U5 PPHV ahead of the input switch. C687 and C688 sit on the PP5V accessory supply. Both polarized parts have pad 1 positive. Check the [capacitance and inrush limits](MAIN-POWER-REVIEW.md#usb-controller-capacitance) before placing the new C687 footprint. Keep D14 and U86 unpopulated. Reopen this calculation when the native bridge and its controller are selected.
 
 ### Resistor ratings
 
 The [Yageo RC series characteristics table, RC0603 column](https://s3.amazonaws.com/snapeda/datasheet/RC0603FR-07270RL_Yageo.pdf#page=5) gives the 0.1 W rating and 75 V maximum working voltage. The operating limit also depends on resistance and derating. Check the lower of the voltage ceiling and the limit set by dissipated power at the actual temperature. For R226–R228, the [RC0603JR-070RL order-code sheet](https://yageogroup.com/component-documentation/download/specsheet/RC0603JR-070RL) retains catalogue tolerance, power and voltage. Use the jumper criteria of less than 50 mΩ and 1 A rated current when reviewing these links. Never apply the package voltage ceiling across a closed jumper. This records the part specifications only. Circuit stress and return-current paths remain open.
+
+## Ethernet startup
+
+Read [front NET on page 44](studio/MAIN/handoff/BETTY-MAIN.pdf#page=44), [rear LINK A on 45](studio/MAIN/handoff/BETTY-MAIN.pdf#page=45) and [rear LINK B on 46](studio/MAIN/handoff/BETTY-MAIN.pdf#page=46). Each DP83867IRRGZR has its own MDC, MDIO and active-low reset. The three devices can therefore share address 0. NET serves the front network connector. The two LINK jacks are reserved for BETTY expansion.
+
+| Port | Reference and bypass | RX_CTRL to 1V8 / GND | RX_D0 / RX_D2 to GND | MDIO / INT_N to 1V8 |
+| --- | --- | --- | --- | --- |
+| NET U20 | Y2, C366 | R603 / R604 | R609 / R610 | R248 / R249 |
+| LA U21 | Y3, C367 | R605 / R606 | R611 / R612 | R251 / R252 |
+| LB U22 | Y4, C368 | R607 / R608 | R613 / R614 | R254 / R255 |
+
+**Clock and power** · Each [ECS-2520MV-250-CN-TR](https://ecsxtal.com/products/oscillators/surface-mount-oscillators/ecs-2520mv-250-cn-tr/) uses 1V8 on enable and VDD, 100 nF at pad 4 and a direct 25 MHz connection from pad 3 to XI on pin 15. XO stays open. The [ECS land pattern](https://ecsxtal.com/store/pdf/ECS-2520MV.pdf) matches the KiCad footprint after a quarter turn. Use the pad numbers when placing the part. Keep Y1 and Y5 on their own clock circuits. A direct 3.3 V clock exceeds the [2.1 V absolute limit](https://www.ti.com/lit/ds/symlink/dp83867ir.pdf#page=10). Verify 1.5–1.9 V peak-to-peak, duty cycle, jitter, load and edge rates at XI. The ECS 7 ns rating uses 10–90% thresholds while [TI specifies 5 ns](https://www.ti.com/lit/ds/symlink/dp83867ir.pdf#page=116) at 20–80%. The two ratings alone leave this check open.
+
+Use the [two-supply connection](https://www.ti.com/lit/ds/symlink/dp83867ir.pdf#page=120) with 1V0_PHY, 2V5 and an independent 1V8 digital interface. Leave VDDA1P8 pins 13 and 48 open. Place the 100 nF capacitor closest to each powered PHY pin, then its 1 µF partner. Each RBIAS has 11 kΩ to ground. Each MDIO and interrupt pin has a separate 2.2 kΩ pull-up. Pin 44 also acts as a power-down input at startup.
+
+**Reset levels** · Keep the FPGA receive pins as inputs with no pulls, including during configuration. R233 holds PUDC_B high. On each pin 38, 4.75 kΩ to 1V8 and 2 kΩ to ground select [mode 3 for automatic negotiation](https://www.ti.com/lit/ds/symlink/dp83867ir.pdf#page=42). The 10 kΩ pull-downs on pins 33 and 35 select address zero. All three pins become receiver signals after reset.
+
+The [electrical check](audit.py) combines the internal 9 kΩ ±25% pull-down with both external resistors. It adds or subtracts [15 µA of Artix pin leakage](https://docs.amd.com/api/khub/documents/iAkxxTOk96ANLJqYf2hgrQ/content#page=3) and checks 1.71–1.89 V. TI's nominal 5.76 kΩ and 2.49 kΩ at 1% can fall to 22.478% of VDDIO under that load. The unassisted address pins can reach 9.87%. The proposed values below include a combined ±1.7% resistance allowance for initial tolerance and temperature drift.
+
+| Static check | Calculated | TI limit |
+| --- | --- | --- |
+| RX_CTRL at reset | 22.949–28.053% of VDDIO | 22.5–28.4% |
+| RX_D0 and RX_D2 at reset | ≤4.686% of VDDIO | ≤9.8% |
+| External load bound in receive mode | ≤0.977 mA per pin | 1 mA test current at 1.8 V |
+
+The smallest calculated voltage margin is about 5.9 mV. Board leakage, rail noise, switching transients and sampling still need checking. Verify the latched address, negotiated speed and skew registers. [TI reset timing](https://www.ti.com/lit/ds/symlink/dp83867ir.pdf#page=13) requires at least 1 µs of stable XI while reset is low. Wait for both the 200 ms power-up interval and 195 µs after release before starting the management preamble. Keep audio disabled until 1000BASE-T full duplex and a valid session are established. The current FPGA proof holds these ports in reset. The three connector G contacts, magnetics and W05 signal integrity still need review.
 
 ## Before completing layout
 
@@ -77,11 +109,42 @@ KiCad tests power per PCB. It cannot infer the source on the other side of a cab
 
 | Reference | Proposed physical path |
 | --- | --- |
-| DC input and return | MAIN J109.1 and J109.2 from the isolated DC assembly. Return enters the rows through J8.6 and the USB board through J2.1. |
-| Chassis | TOP J1.G is the proposed shell bond. W01 carries this reference to MAIN J101.38, which distributes it to BOT J8.3 and USB J2.10. Confirm the actual panel bond, mounting hardware and EMC return paths. |
-| VBUS | W13 carries VBUS on J113.1 and return on J113.2. U5.23–25 and .32–33 use VBUS. Check source/sink exclusion, PD boot image, voltage margin, temperature and discharge. |
+| DC input and return | W09 brings isolated DC to MAIN. W13 carries USB power and its return. W08 also has 18 numbered GND contacts and a shield. Check parallel return currents before rating the cable. |
+| Chassis | The XLR shells and USB receptacle shell share CHASSIS. The W08 cable shield uses circuit GND. Confirm the panel bond, mounting hardware and EMC return paths. |
+| VBUS | U5.23–25 and .32–33 use VBUS. Check source/sink exclusion, PD boot image, voltage margin, temperature and discharge. |
 | Local rails | U60.8, U61.3, U61.5 and U62–U67.12 identify the proposed regulator outputs. Check peak and continuous current, sequencing and thermal capacity independently of ERC. |
 | Preamp digital supplies | Each VD− pin receives AVN5 through its own 10 Ω filter resistor. TraceForge places one power flag on the filtered side per channel. Confirm the drop and return current. |
+
+### Connector and return checks
+
+Use these points to cross-probe the [full harness](studio/harness.csv). The [schematic audit](audit.py) compares the first four columns against the electrical assignments at both ends. The first socket on each row illustrates the reversed W01 and straight W02 order.
+
+| Cable | Carrier contact | MAIN contact | Net | What to trace |
+| --- | --- | --- | --- | --- |
+| W01 | TOP.J8.3 | MAIN.J101.38 | CHASSIS | FLEX 01 XLR pin 1 and shell |
+| W01 | TOP.J8.6 | MAIN.J101.35 | GND | FLEX 01 TRS sleeve |
+| W02 | BOT.J8.3 | MAIN.J102.3 | CHASSIS | FLEX 07 XLR pin 1 and shell |
+| W02 | BOT.J8.6 | MAIN.J102.6 | GND | FLEX 07 TRS sleeve |
+| W03 | HP.J2.2 | MAIN.J103.2 | HP_RETURN | Headphone sleeve |
+| W04 | USB.J3.2 | MAIN.J104.2 | LEVEL_WIPER | Front volume control |
+| W05 | NET.J2.9 | MAIN.J105.9 | NET_G | Isolated on MAIN pending connector review |
+| W08 | USB.J2.2 | MAIN.J108.2 | USB_DM | USB 2.0 D− |
+| W08 | USB.J2.3 | MAIN.J108.3 | USB_DP | USB 2.0 D+ |
+| W08 | USB.J2.5 | MAIN.J108.5 | CC1 | Configuration channel 1 |
+| W08 | USB.J2.6 | MAIN.J108.6 | CC2 | Configuration channel 2 |
+| W08 | USB.J2.8 | MAIN.J108.8 | CHASSIS | USB-C receptacle shell J1.SH |
+| W08 | USB.J2.10 | MAIN.J108.10 | HOST_TX_P | FPGA transmit + after C759 |
+| W08 | USB.J2.11 | MAIN.J108.11 | HOST_TX_N | FPGA transmit − after C760 |
+| W08 | USB.J2.13 | MAIN.J108.13 | PCIE_RX_P | FPGA receive + after USB C1 |
+| W08 | USB.J2.14 | MAIN.J108.14 | PCIE_RX_N | FPGA receive − after USB C2 |
+| W08 | USB.J2.16 | MAIN.J108.16 | HOST_REF_P | Clock + from unpopulated U95 |
+| W08 | USB.J2.17 | MAIN.J108.17 | HOST_REF_N | Clock − from unpopulated U95 |
+| W08 | USB.J2.19 | MAIN.J108.19 | HOST_RESET_N | Active-low reset held asserted |
+| W08 | USB.J2.SH | MAIN.J108.SH | GND | Cable shield |
+| W09 | RPS.J2.2 | MAIN.J109.1 | AC_24V | Positive isolated DC |
+| W09 | RPS.J2.3 | MAIN.J109.2 | GND | Isolated DC return |
+| W13 | USB.J4.1 | MAIN.J113.1 | VBUS | Four USB-C power contacts |
+| W13 | USB.J4.2 | MAIN.J113.2 | GND | USB power return |
 
 ## Power footprint studies
 

@@ -4,6 +4,10 @@
 // controller transports. A browser only asks the gateway that served this UI.
 const appBridge = () => window.BettyApp;
 async function gateway(method, body) {
+  // Never turn a misspelled method or binary command into a scene request.
+  if (!["discover", "find", "connect", "list", "load", "save"].includes(method) ||
+      (!appBridge() && (method === "find" || method === "connect")))
+    throw Error("Unsupported gateway method");
   const bridge = appBridge();
   const ctl = new AbortController();
   let timer;
@@ -15,23 +19,36 @@ async function gateway(method, body) {
       }, 5000);
     });
     const send = async () => {
-      if (bridge) return bridge.request(method, body);
+      if (bridge) {
+        if (method === "save") return bridge.request(method, await BettyCompact.encode(body));
+        const result = await bridge.request(method, body);
+        return method === "load" ? BettyCompact.decode(result) : result;
+      }
       const scan = method === "discover",
         write = method === "save";
       const url = scan
         ? "/api/betty/boards"
         : "/api/betty/scenes" + (method === "load" ? "/" + encodeURIComponent(body.id) : "");
+      const read = method === "load";
+      const headers = { Accept: read ? BettyCompact.mime : BettyCompact.metadata };
+      if (write) headers["Content-Type"] = BettyCompact.mime;
       const response = await fetch(url, {
         method: write ? "POST" : "GET",
         cache: "no-store",
         redirect: "error",
         signal: ctl.signal,
-        ...(write
-          ? { headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }
-          : {}),
+        headers,
+        body: write ? await BettyCompact.encode(body) : undefined,
       });
       if (!response.ok) throw Error("Gateway rejected request");
-      return response.json();
+      if (read) {
+        if (response.headers.get("Content-Type")?.split(";")[0] !== BettyCompact.mime)
+          throw Error("Unexpected session type");
+        return BettyCompact.decode(await BettyCompact.bounded(response.body));
+      }
+      if (response.headers.get("Content-Type")?.split(";")[0] !== BettyCompact.metadata)
+        throw Error("Unexpected control response");
+      return BettyCompact.readMetadata(await BettyCompact.bounded(response.body));
     };
     return await Promise.race([send(), timeout]);
   } finally {

@@ -196,9 +196,12 @@ module betty_pcie_audio #(
     wire packet_end=in_end && rx_period==PERIOD-1;
     assign hready=driver && !preset && !play_full;
     wire transfer=hvalid && hready;
+    // Only the six PCM beats have two reserved low bytes. Reject a format
+    // mismatch before the offending frame can enter the playback FIFO.
+    wire bad_padding=rx_beat!=0 && !in_end && (|{hdata[39:32],hdata[7:0]});
     wire malformed=hkeep!=8'hff || hlast!=packet_end ||
                    (rx_beat==0 && hdata!={received,token}) ||
-                   (in_end && hdata!=0);
+                   (in_end && hdata!=0) || bad_padding;
     wire enqueue=transfer && in_end && !malformed;
     always @(posedge pclk) begin
         if(preset || !offered) begin

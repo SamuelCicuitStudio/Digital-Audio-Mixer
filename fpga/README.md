@@ -20,7 +20,7 @@ An iPad or Android tablet controls the mixer through the local browser interface
 
 ## C1 package review
 
-The [local mixer target](projects/vivado/betty_c1_live.v) runs the live processing profile behind the SPI and TDM adapters. The [latest combined route](../docs/architecture/HOST-TRANSPORT.md#what-compiles-today) including PCIe passed the 125 MHz timing constraints with +0.103 ns setup and +0.029 ns hold slack. See the [open coverage and IP checks](docs/LIVE-C1.md#current-combined-build) before considering hardware. The [previous local measurement](docs/LIVE-C1.md#local-mixer-measurement) covers the earlier 95-pin design only.
+The [local mixer target](projects/vivado/betty_c1_live.v) runs the live processing profile behind the SPI and TDM adapters. The [latest combined route](../docs/architecture/HOST-TRANSPORT.md#what-compiles-today) including PCIe passed the 125 MHz timing constraints with +0.021 ns setup and +0.033 ns hold slack. See the [open coverage and IP checks](docs/LIVE-C1.md#current-combined-build) before considering hardware. The [previous local measurement](docs/LIVE-C1.md#local-mixer-measurement) covers the earlier 95-pin design only.
 
 The [C1 diagnostic top](projects/vivado/betty_c1_pins.v) and [constraint file](constraints/vivado/c1-pins.xdc) use 95 application pads. The [integrated build](docs/LIVE-C1.md) adds A13 for reset, bringing application pads to 96. Six are reserved for configuration and 183 remain held. The six [dedicated GTP balls](contracts/gtp.csv) use separate resources. [The register](contracts/physical-pins.csv) is the package contract. The 187-pad parallel prototype belongs to the earlier development experiment. Never combine its XDC files with the C1 pin review.
 

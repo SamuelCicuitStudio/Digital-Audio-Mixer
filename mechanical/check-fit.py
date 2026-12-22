@@ -31,7 +31,7 @@ for filename in models:
             rows = list(csv.DictReader(src))
         expected = sum(int(r["solids"]) for r in rows)
         boards = [r for r in rows if r["group"]=="board"]
-        assert len(boards)==6
+        assert len(boards)==7
         assert {r["name"] for r in boards} == set(geo["data"]["blanks"])
         for row in boards:
             keys = ("x_min","x_max","d_min","d_max","y_min","y_max")
@@ -78,13 +78,13 @@ for filename in models:
                 got = [b.xmin,b.xmax,-b.zmax,-b.zmin,b.ymin,b.ymax]
                 return all(abs(a-z)<.001 for a,z in zip(got,limits,strict=True))
             assert sum(map(match,boxes))==1, name
-        print("Six unique PCB solids in the C1 coordinate frame")
+        print("Seven unique PCB solids in the assembly coordinate frame")
     print(filename.name, expected, "valid solids", bounds, flush=True)
 
 doc = ezdxf.readfile(here / "panel-study.dxf")
 assert doc.units == ezdxf.units.MM and not doc.audit().has_errors
 edges = [o for o in doc.modelspace().query("LWPOLYLINE") if o.dxf.layer.startswith("PCB_")]
-assert len(edges)==6
+assert len(edges)==7
 for edge in edges:
     name=edge.dxf.layer.removeprefix("PCB_")
     x,X,d,D,*_=geo["data"]["blanks"][name]
@@ -103,14 +103,14 @@ for c, (x, y, d) in zip(holes, geo["panel_pattern"](), strict=True):
 print("42 DXF reference circles match the panel schedule", flush=True)
 
 trial = [c for c in doc.modelspace() if c.dxf.layer == "TRIAL_CUT"]
-assert len(trial) == 16
+assert len(trial) == 17
 assert any(t.dxftype() == "CIRCLE" and
            math.dist((t.dxf.center.x, t.dxf.center.y, t.dxf.radius),
-                     (226.5, 69.5, 2.6)) < 1e-6 for t in trial), "Missing STATUS opening"
+                     (226.5, 51, 2.6)) < 1e-6 for t in trial), "Missing STATUS opening"
 assert any(
     t.dxftype() == "CIRCLE"
-    and abs(t.dxf.center.x - 209.75) < 1e-6
-    and abs(t.dxf.center.y - 10.75) < 1e-6
+    and abs(t.dxf.center.x - 202) < 1e-6
+    and abs(t.dxf.center.y - 13) < 1e-6
     and abs(t.dxf.radius - 5.6) < 1e-6
     for t in trial
 ), "Missing full-size headphone aperture"

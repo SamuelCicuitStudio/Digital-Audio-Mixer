@@ -30,6 +30,10 @@ def inventory():
         assert project + "/README.md" in pages
         assert (ROOT / project / entrypoint).is_file()
     assert not any(path.startswith("software/windows/") for path in pages)
+    board = pages["hardware/controller/README.md"]["body"]
+    for table, expected in (("balls",709), ("contacts",600), ("ownership",1618)):
+        path = f"hardware/controller/{table}.csv"
+        assert f'href="#/{path}"' in board and len(pages[path]["raw"]) == expected+1, path
     for origin in ("docs/README.md", "docs/FEATURES.md", "control-ui/README.md"):
         assert 'href="control-ui/index.html?demo=tablet"' in pages[origin]["body"], origin
     views = {
@@ -158,9 +162,12 @@ def exercise(browser, entries):
     for name in ("BETTY-CONTROL", "SESSIONS"):
         link = f'#nav .navGroup[data-id="software"] a[href="#/docs/architecture/{name}.md"]'
         assert page.locator(link).count() == 1
-    for i in range(4):
+    assert page.locator("[data-view]").count() == 5
+    for i in range(5):
         page.click(f'[data-view="{i}"]')
         page.locator("#case").evaluate("el => el.decode()")
+        if i == 2:
+            assert page.locator("#photo").get_attribute("data-angle") == "access"
     check_paths(page)
     visit("data")
     topic = page.locator('#nav .navGroup[data-id="data"] .subgroup').last
@@ -243,19 +250,34 @@ def exercise(browser, entries):
         page.click("#maximize")
         fits()
     saved_views = entries[ASSEMBLY]["view_links"]
-    assert {"ac", "bay", "MAIN"} <= saved_views
+    assert {"ac", "bay", "MAIN", "CORE", "access"} <= saved_views
     for view in sorted(saved_views):
         target = ASSEMBLY + "#" + view
         visit(target)
         page.wait_for_function("view => currentAnchor === view", arg=view)
         assert page.locator(".assetTop a.primary").get_attribute("href") == target
-        frame = page.locator("#tool").element_handle().content_frame()
+        # Opening the embedded assembly can block the renderer while it
+        # decodes all bodies. Keep the fast timeout on ordinary tool pages.
+        frame = page.locator("#tool").element_handle(timeout=24000).content_frame()
         frame.wait_for_function("""v => location.hash === '#' + v &&
             (Object.hasOwn(choices, v) ? focus === v :
                 [...document.querySelectorAll('[data-mode]')].some(b =>
                     b.dataset.mode === v && mode === v))""", arg=view)
         fits()
     print("PASS", len(saved_views), "enclosure links in embedded and standalone URLs")
+    for table, term, target in (("balls", "u2.a9", "USB_DP"),
+                                ("contacts", "j401.a49 usb", "U2.A9"),
+                                ("ownership", "c758 core", "U93")):
+        visit(f"hardware/controller/{table}.csv")
+        search = page.locator("#registerSearch")
+        search.fill(term)
+        visible = page.locator("#registerTable tbody tr:visible")
+        assert visible.count() == 1 and target in visible.first.inner_text()
+        search.fill("no-such-site")
+        assert visible.count() == 0
+        search.fill("")
+        assert visible.count() == len(entries[f"hardware/controller/{table}.csv"]["raw"])-1
+        fits()
     assert "auxStudy" in entries[POWER]["power_links"]
     for anchor in entries[POWER]["power_links"]:
         target = POWER + "#" + anchor

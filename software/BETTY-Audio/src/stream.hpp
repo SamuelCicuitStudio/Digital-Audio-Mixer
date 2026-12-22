@@ -49,7 +49,7 @@ struct Report {
     bool attached{}, clock_locked{}, power_admitted{}, owner_granted{}, exact_format{};
     bool active{}; // device acknowledgement, independent of OS readiness
     bool usb_device{}, wired_network{}, service_ready{}, group_synchronized{}, all_ac{};
-    bool tunnel_authorized{}, native_budget_verified{}, sai_stopped{};
+    bool local_ac{}, tunnel_authorized{}, native_budget_verified{}, sai_stopped{};
     uint16_t native_session{}; // independent supervisor observation, never copied from the BAR
     Endpoint endpoint{};
 };
@@ -122,7 +122,7 @@ public:
                 return revoke(Reason::transport);
             break;
         case Path::native: {
-            if (!r.native_budget_verified) return revoke(Reason::power);
+            if (!r.local_ac || !r.native_budget_verified) return revoke(Reason::power);
             if (!r.tunnel_authorized || !r.sai_stopped) return revoke(Reason::transport);
             const auto& e=r.endpoint;
             if (!r.native_session || static_cast<uint16_t>(e.token)!=r.native_session)

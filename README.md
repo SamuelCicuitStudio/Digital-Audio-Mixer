@@ -1,12 +1,16 @@
 # BETTY · Modular digital mixer for live sound
 
+**22 December redesign** · [CORE](hardware/controller/README.md) puts the FPGA and STM32 above the MAIN carrier. In the [front view](mechanical/board-fit.html#front), the left socket is for native PCIe audio with AC and the right socket handles USB audio, PD and accessories. See the [verification order](hardware/WORK-PLAN.md). The current KiCad projects are the baseline for this design.
+
 **Twelve reversible analog sockets, a dedicated stereo house mix and tablet control.** BETTY is designed to let a small band run the room and its own monitors from one compact mixer. The first show we are testing uses eight inputs, four independent mono monitor mixes and stereo USB playback.
 
 [![BETTY BTY-12 enclosure with twelve FLEX connectors, two Main outputs, PHONES and USB-C](mechanical/fit-view.png)](mechanical/board-fit.html)
 
-[Live sound guide · FR + EN](DOCUMENTATION-FR-EN-WIFI.pdf) · [Feature list](docs/FEATURES.md) · [Firmware](firmware/README.md) · [Windows software and drivers](software/README.md) · [Current FPGA build](fpga/docs/LIVE-C1.md) · [MAIN schematic review](hardware/REVIEW.md) · [3D enclosure](mechanical/board-fit.html) · [Engineering handbook](DOCUMENTATION.html)
+[Live sound guide · FR + EN](DOCUMENTATION-FR-EN-WIFI.pdf) · [Feature list](docs/FEATURES.md) · [Firmware](firmware/README.md) · [Windows software and drivers](software/README.md) · [Current FPGA build](fpga/docs/LIVE-C1.md) · [Hardware review order](hardware/WORK-PLAN.md) · [Electrical issues](hardware/REVIEW.md) · [3D enclosure](mechanical/board-fit.html) · [Engineering handbook](DOCUMENTATION.html)
 
-**Current stage** · The earlier local mixer passed timing. The combined PCIe build is under timing review. The [MAIN drawings](hardware/studio/MAIN/review/channel-reference.pdf) now separate private listening from the house outputs. The [power review](hardware/MAIN-POWER-REVIEW.md) traces both inputs through to the phantom feeds. The hardware has no release approval. You can explore the console and 3D model without a mixer. [Download the repository ZIP](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/archive/refs/heads/main.zip), extract it and open `DOCUMENTATION.html` or `control-ui/index.html` locally.
+**Current stage** · The [assembly](mechanical/board-fit.html#access) has two front USB-C ports and a [removable CORE board](hardware/controller/README.md) above MAIN. The [electrical redesign](hardware/WORK-PLAN.md) starts with CORE and MAIN and covers seven custom boards plus the purchased supply assembly. The [C1 drawings](hardware/studio/index.html) still describe the pre-split electrical design. The combined 125 MHz FPGA design with PCIe passed routed timing. Clock crossings, reset, external timing and the Thunderbolt bridge remain under review.
+
+Explore the console and 3D model without a mixer. [Download the repository ZIP](https://github.com/SamuelCicuitStudio/Digital-Audio-Mixer/archive/refs/heads/main.zip), extract it and open `DOCUMENTATION.html` or `control-ui/index.html` locally.
 
 ## Mix from a tablet
 
@@ -14,9 +18,11 @@ The drummer wants more bass. Select the drummer’s AUX mix, raise the bass send
 
 [![Tablet discovery and the pre-fader drum mix with separate sends for vocal, guitar, keys and bass](control-ui/assets/previews/tablet-guide.png)](control-ui/README.md)
 
-[BETTY Control](docs/architecture/BETTY-CONTROL.md) uses one [Flutter project](software/BETTY-Control/README.md) for installed Windows, Android and Apple apps. The same HTML, CSS and JavaScript mixer files will ship inside BETTY for local browser access. The Windows Flutter release opens the packaged console in WebView2. [BETTY Audio](software/BETTY-Audio/README.md#windows-audio-backends) builds separately with a WASAPI worker, Ethernet transport, PCIe period adapter and diagnostic tool. ASIO and the installable PCIe driver are pending. [Session files](docs/architecture/SESSIONS.md) can be exported and imported in the browser. On-mixer persistence is planned. [BETTY Audio](software/BETTY-Audio/README.md) is a separate native Windows driver package under development.
+[BETTY Control](docs/architecture/BETTY-CONTROL.md) uses one [Flutter project](software/BETTY-Control/README.md) for installed Windows, Android and Apple apps. The same HTML, CSS and JavaScript mixer files will ship inside BETTY for local browser access. Windows and Android builds package the same console with the BETTY launcher logo. The [v1 control protocol](protocol/README.md) uses compact Protobuf commands and shared binary session records over Wi-Fi, Ethernet and USB management. [BETTY Audio](software/BETTY-Audio/README.md#windows-audio-backends) builds separately with a WASAPI worker, Ethernet transport, PCIe period adapter and diagnostic tool. ASIO and the installable PCIe driver are pending. [Session files](docs/architecture/SESSIONS.md) can be exported and imported in the browser. The simulator stores compact records. On-mixer persistence is planned.
 
-The planned iPad and Android tablet workflow works through BETTY’s own hotspot or a venue network. Open a browser or use **Find BETTY** in an installed app. Wi-Fi carries control and meters. Audio stays on the wired paths. The [console preview](control-ui/index.html) uses simulated devices and meters. The [Windows desktop preview](software/BETTY-Control/tools/windows-preview/README.md) runs the same simulated mixer. Live pairing, device control and the other installed apps remain in development.
+[Who does what in BETTY](docs/architecture/RESPONSIBILITIES.md) explains how the two firmware projects, both software products and the FPGA exchange commands, audio and sessions.
+
+The planned iPad and Android tablet workflow works through BETTY’s own hotspot or a venue network. Open a browser or use **Find BETTY** in an installed app. Wi-Fi carries control and meters. Audio stays on the wired paths. The [console preview](control-ui/index.html) uses simulated devices and meters. The [Windows desktop preview](software/BETTY-Control/tools/windows-preview/README.md) runs the same simulated mixer. Live pairing, device control and Apple builds remain in development.
 
 [Try the EQ](docs/architecture/channel-eq.html) · [Listen to digital routing examples](fpga/docs/HEAR-THE-MIXER.md) · [Try linked profiles](control-ui/README.md#try-two-profiles-on-this-computer) · [Save a scene](control-ui/README.md#save-a-linked-show)
 
@@ -37,15 +43,15 @@ The planned iPad and Android tablet workflow works through BETTY’s own hotspot
 
 ## Inside the mixer
 
-[![Six boards with the lid removed. MAIN connects to the two FLEX boards, headphone, Ethernet and USB boards beside the separate 24 V supply.](mechanical/board-view.png)](mechanical/board-fit.html)
+[![Seven boards with the lid removed. MAIN connects to the two FLEX boards, headphone, Ethernet and USB boards beside the separate 24 V supply.](mechanical/board-view.png)](mechanical/board-fit.html)
 
-The [interactive assembly](mechanical/board-fit.html#inside) and the panel views below use the same geometry and artwork. The mechanical study places **six custom PCBs** around a purchased RPS-65-24 supply. The RF jack mounts to the case. The rear panel has one switched IEC inlet. Each linked mixer has its own AC cord.
+The [interactive assembly](mechanical/board-fit.html#inside) and the panel views below use the same geometry and artwork. The mechanical study places **seven custom PCBs** around a purchased RPS-65-24 supply. [Check both cables plugged in](mechanical/board-fit.html#access). The knob and headphone jack share HP below the USB shelf. The RF jack mounts to the case. The rear panel has one switched IEC inlet. Each linked mixer has its own AC cord.
 
 [Open MAIN in TraceForge](hardware/studio/MAIN/index.html) · [Full schematic PDF](hardware/studio/MAIN/handoff/BETTY-MAIN.pdf) · [Board roles and schematics](hardware/README.md) · [Schematic gallery](hardware/studio/index.html) · [PCB placement and stackups](hardware/PCB.md) · [Harness](hardware/studio/harness.csv) · [Firmware](firmware/README.md) · [Board handoff](docs/architecture/BOARD-HANDOFF.md) · [Electrical review](hardware/REVIEW.md)
 
 ## Design status · 20 December 2026
 
-This is a design and simulation repository. Keep the prototype unpowered. The six PCB projects are placement studies. Routing, hardware tests and safety approval remain open.
+Keep the prototype unpowered. The PCB files are placement studies. Routing, hardware tests and safety approval remain open.
 
 | Feature | What you can inspect now | What remains |
 | --- | --- | --- |
@@ -59,9 +65,9 @@ This is a design and simulation repository. Keep the prototype unpowered. The si
 
 A 12-output patch leaves no local FLEX inputs. Each output needs a playback or linked source. Main L/R stays separate. The number of independently weighted sends depends on the route budget.
 
-## One cable for computer audio
+## Two computer ports, one local audio stream
 
-[Native Thunderbolt audio](docs/architecture/HOST-TRANSPORT.md) is a new design target, including operation without AC on a qualified USB-PD source. Keep USB 2.0 on the STM32 for control and conventional audio. The FPGA now includes PCIe DMA. The [combined 125 MHz build](fpga/docs/LIVE-C1.md#current-combined-build) routed all 131,537 nets and met the modeled timing constraints with +0.103 ns setup and +0.029 ns hold slack. All 102 FPGA contacts match MAIN. Generated IP and external timing still need review. The live mixer passed simulated selection and loss tests. The [Windows tests](software/README.md) check audio formats, Ethernet loopback and the STM32 session against simulated FPGA traffic. NETWORK remains the rack audio path. The revised front USB board reserves an [Intel JHL8440 interface](third_party/host_transport/README.md). The [front port review](hardware/USB-REVIEW.md) explains the ten open contacts, power, reset and firmware requirements. Native OS drivers and physical testing remain open. A Thunderbolt logo alone cannot guarantee enough power.
+**The current boards cannot run [native Thunderbolt audio](docs/architecture/HOST-TRANSPORT.md).** The next design separates an **AC-only Thunderbolt device port** from **USB / PD** on the STM32. The latter targets USB 2.0 HS, mixer power from a qualified PD source and AC-powered charging or accessory hosting. The fit model shows both sockets. The C1 electrical drawings still show one. The FPGA now includes PCIe DMA. The [combined 125 MHz build](fpga/docs/LIVE-C1.md#current-combined-build) routed all 131,803 nets and met the modeled timing constraints with +0.021 ns setup and +0.033 ns hold slack. All 102 FPGA contacts match MAIN. Generated IP and external timing still need review. The live mixer passed simulated selection and loss tests. The [Windows tests](software/README.md) check audio formats, Ethernet loopback and the STM32 session against simulated FPGA traffic. NETWORK remains the rack audio path. The next design uses the [ASMedia ASM2464PDX as its bridge candidate](hardware/USB-REVIEW.md). The published C1 drawing still shows the held Intel study. USB U1 has no lands, and MAIN holds PCIe in reset. The [front port review](hardware/USB-REVIEW.md) explains the ten open contacts, power, reset and firmware requirements. Native OS drivers and physical testing remain open. A Thunderbolt logo alone cannot guarantee enough power.
 
 The [front model](mechanical/front-view.png) now has one dimmable RGB STATUS lamp beside WI-FI. Its [three-wire lead](mechanical/BOARD-FIT.md#status-and-w14) goes to MAIN without a separate board. STM32 PA8 drives the proposed U92 buffer and J114 header. LED timing and the pixel order code remain open.
 
@@ -103,7 +109,7 @@ The body measures **238 × 80 × 140 mm** in the fit study. Feet, handles and LI
 
 Download the HTML files and open them locally for interactive use. Choose **Lid** to inspect the pressed logo or **PCB plan** for internal clearances.
 
-[Enclosure, artwork and six boards in 3D](mechanical/board-fit.html) · [Mixer STEP](mechanical/board-fit.step) · [Blank enclosure STEP](mechanical/ucs-case-study.step) · [Panel stickers](mechanical/labels/Betty-labels-A4.pdf) · [A4 fit sheets](docs/architecture/visuals/mockup-a4.pdf)
+[Enclosure, artwork and seven boards in 3D](mechanical/board-fit.html) · [Mixer STEP](mechanical/board-fit.step) · [Blank enclosure STEP](mechanical/ucs-case-study.step) · [Panel stickers](mechanical/labels/Betty-labels-A4.pdf) · [A4 fit sheets](docs/architecture/visuals/mockup-a4.pdf)
 
 ## Follow development
 

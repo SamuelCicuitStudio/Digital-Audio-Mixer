@@ -1,6 +1,6 @@
 # Architecture decision register
 
-[ADR-008](ADR-008.md) sets the working chassis and panel coordinates for the first fit model. Production approval remains open. [ADR-004](ADR-004.md) proposes the shared USB audio and charging port. [ADR-010](ADR-010.md) specifies the network and link boundaries.
+[ADR-008](ADR-008.md) sets the working chassis and panel coordinates for the first fit model. Production approval remains open. [ADR-004](ADR-004.md) defines USB audio, peripheral and charging roles on the right USB / PD port. The [left PCIe / AC port](../architecture/HOST-TRANSPORT.md) is dedicated to computer audio on local AC. [ADR-010](ADR-010.md) specifies the network and link boundaries.
 
 | ADR | Topic | Status | Evidence dependency |
 |---|---|---|---|

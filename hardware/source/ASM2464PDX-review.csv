@@ -1,0 +1,8 @@
+W08,C1_net,PDX_function,model_ball,FPGA_ball,FPGA_net,direction,review_action
+10,HOST_TX_P,PRXP[0],N21,D7,PCIE_TX_P,MAIN to USB,Review C759 at FPGA TX
+11,HOST_TX_N,PRXN[0],N20,C7,PCIE_TX_N,MAIN to USB,Review C760 at FPGA TX
+13,PCIE_RX_P,PTXP[0],R20,D9,PCIE_RX_P,USB to MAIN,Review C1 at PDX TX
+14,PCIE_RX_N,PTXN[0],R21,C9,PCIE_RX_N,USB to MAIN,Review C2 at PDX TX
+16,HOST_REF_P,REFCLKP[0],AA8,F6,PCIE_REF_P,USB to MAIN,Remove U95 drive and design input termination before C768
+17,HOST_REF_N,REFCLKN[0],Y8,E6,PCIE_REF_N,USB to MAIN,Remove U95 drive and design input termination before C769
+19,HOST_RESET_N,PERST#[0],G21,A13,PCIE_PERST_N,USB to MAIN,Qualify reset and voltage through U93 before enabling

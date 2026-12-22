@@ -1,5 +1,7 @@
 # BETTY engineering handbook
 
+Start with [who does what](architecture/RESPONSIBILITIES.md). Follow the [control protocol](../protocol/README.md) from a tablet or PC to the firmware, then review [session storage](architecture/SESSIONS.md).
+
 **[Interactive edition](../DOCUMENTATION.html)** · [How the handbook is built](../tools/handbook/README.md)
 
 Open `DOCUMENTATION.html` in a local checkout. Press **Ctrl K** or **/** to search across all chapters. Select a heading in the right column or use **On this page** on a small screen. Bookmarks and reading preferences stay in your browser.

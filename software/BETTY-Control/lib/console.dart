@@ -30,8 +30,11 @@ const fileBridge = """
 (() => {
   const call = (...args) => window.flutter_inappwebview.callHandler('sessionFile', ...args);
   window.BettyFiles = Object.freeze({
-    open: () => call('open'),
-    save: (name, text) => call('save', name, text)
+    open: async () => {
+      const encoded = await call('open');
+      return encoded === null ? null : BettyCompact.binary(encoded);
+    },
+    save: (name, bytes) => call('save', name, BettyCompact.base64(bytes))
   });
 })();
 """;
@@ -102,6 +105,11 @@ class _ConsoleState extends State<Console> {
               !!document.querySelector('#workspace .strips') &&
               document.querySelector('.brand img')?.naturalWidth > 0 &&
               document.styleSheets.length > 5 &&
+              typeof CompressionStream === 'function' &&
+              typeof DecompressionStream === 'function' &&
+              BettyCompact.packRow(unit(0).channels[0].sends, 0).length === 18 &&
+              BettyControlWire.protocol === 'betty.control.v1' &&
+              BettyControlWire.encode(1, 0, 'mix.mute', {slot: 3, muted: true}).join(',') === '8,1,16,0,24,3' &&
               typeof window.BettyFiles?.open === 'function' &&
               typeof window.BettyFiles?.save === 'function' &&
               typeof window.flutter_inappwebview?.callHandler === 'function')()

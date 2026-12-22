@@ -11,7 +11,7 @@ static bool safe(const struct evidence *e)
 bool begin_update(struct update *u, enum transport source, const struct release *r,
                   const struct release *current, const struct evidence *e)
 {
-    static const uint32_t capacity[3]={8u<<20,12u<<20,0x1e0000u};
+    static const uint32_t capacity[3]={8u<<20,12u<<20,BETTY_RADIO_SLOT};
     if (u->phase!=IDLE_UPDATE || !safe(e) || !e->admin ||
         (source!=USB_DRIVE && source!=LOCAL_UPLOAD && source!=STATION_FETCH) ||
         !r->board_id || r->board_id!=current->board_id ||
@@ -22,6 +22,8 @@ bool begin_update(struct update *u, enum transport source, const struct release 
                 return false;
         } else if (r->size[i] || r->version[i]!=current->version[i]) return false;
     }
+    if (r->size[RADIO_WEB] != ((r->targets & RADIO) ? BETTY_WEB_SLOT : 0u))
+        return false;
     *u=(struct update){.phase=STAGING,.source=source,.candidate=*r};
     return true;
 }
@@ -29,10 +31,10 @@ bool begin_update(struct update *u, enum transport source, const struct release 
 // Acknowledge a chunk only after a successful bounded write to the inactive bank.
 bool accept_extent(struct update *u, unsigned index, uint32_t offset, uint32_t bytes)
 {
-    if (u->phase!=STAGING || index>=3 || !bytes || offset!=u->received[index] ||
+    if (u->phase!=STAGING || index>=EXTENT_COUNT || !bytes || offset!=u->received[index] ||
         offset>u->candidate.size[index] || bytes>u->candidate.size[index]-offset) return false;
     u->received[index]+=bytes;
-    for (unsigned i=0;i<3;i++)
+    for (unsigned i=0;i<EXTENT_COUNT;i++)
         if (u->received[i]!=u->candidate.size[i]) return true;
     u->phase=VERIFY;
     return true;

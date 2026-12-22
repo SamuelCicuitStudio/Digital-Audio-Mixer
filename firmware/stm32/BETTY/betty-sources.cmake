@@ -21,6 +21,8 @@ else()
     foreach(module adc adc_ex i2c i2c_ex tim tim_ex)
         betty_add_generated(STM32_Drivers "${hal_dir}/stm32h7rsxx_hal_${module}.c")
     endforeach()
+    include("${CMAKE_CURRENT_LIST_DIR}/../../../protocol/control-wire.cmake")
+    betty_control_wire(${CMAKE_PROJECT_NAME})
     set(policy "${CMAKE_CURRENT_LIST_DIR}/../Policy")
     target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE "${policy}")
     target_sources(${CMAKE_PROJECT_NAME} PRIVATE "${policy}/power_policy.c"

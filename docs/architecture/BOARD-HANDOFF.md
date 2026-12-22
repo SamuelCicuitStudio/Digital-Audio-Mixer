@@ -1,5 +1,7 @@
 # BETTY schematic handoff
 
+Start with the [board-by-board work plan](../../hardware/WORK-PLAN.md). It lists the seven reference projects and the new CORE project, open electrical and mechanical decisions and the order of the FPGA, firmware and software checks.
+
 The [tablet and computer control plan](../decisions/ADR-005.md#tablet-and-computer-control) uses the existing C5 and USB data pair. MAIN now carries SW1 and R572 at U2 PG10 / R13. Release SW1 after 5 s to restore the protected hotspot. At 15 s restore network defaults. [Review the rear access axis](../../mechanical/PACKAGING.md#panel-seating) before tooling. The button needs no cable. The RPS assembly adds W09 to the harness record.
 
 **[Open the six C1 board projects and purchased supply interface](../../hardware/studio/index.html)** · [Board and cable guide](../../hardware/README.md) · [PCB placement and stackups](../../hardware/PCB.md) · [C1 mechanical model](../../mechanical/board-fit.html) · [Electrical review register](../../hardware/REVIEW.md)
@@ -14,16 +16,17 @@ Use the [six project files](../../hardware/README.md), [board dimensions](../../
 
 | Project | Outline in mm | Responsibility |
 | --- | --- | --- |
-| MAIN | 142 × 92 with rear reliefs | FPGA, U6 HyperRAM, control, converters, analog circuits, radio and both LINK ports |
-| TOP | 195 × 32 | FLEX 01–06 and Main L |
-| BOT | 195 × 32 | FLEX 07–12 and Main R |
-| NET | 28 × 30.4 | Front NETWORK jack |
-| USB | 28.85 × 32 | USB-C and LEVEL on opposite faces, space reserved for the host router |
-| HP | 30 × 16.2 | Vertical headphone jack board |
+| MAIN | 142 × 92 with rear reliefs | Lower-layer carrier, converters, analog circuits, radio, both LINK ports and power |
+| [CORE](../../hardware/controller/README.md) | 72 × 54, proposed | STM32, FPGA, U6 HyperRAM, flash, clocks and support, 8 mm above MAIN |
+| TOP | 185.25 × 32 | FLEX 01–06 and Main L at 26.5 mm pitch |
+| BOT | 185.25 × 32 | FLEX 07–12 and Main R at 26.5 mm pitch |
+| NET | 27.5 × 30.4 | Upright NETWORK next to antenna and indicator |
+| USB | 38 × 26 | PCIe / AC and USB / PD at 21.5 mm pitch. Check both anchors, the bridge reserve and W08 underside contacts. |
+| HP | 38 × 30 | Horizontal jack and level board. W03 and W04 exit from HP to MAIN. |
 
 ## Next board review
 
-Carry [native audio and USB-powered operation](HOST-TRANSPORT.md) into the MAIN and USB review. Confirm the router, PD pairing, PCIe lane, clocks and transceiver power first. Preserve USB 2.0 STM32 control. Check [W14 and the STATUS retainer](../../mechanical/BOARD-FIT.md#status-and-w14) before placing the new header. Both are future electrical work.
+Carry [two separate USB-C receptacles for AC-only native audio and STM32 USB audio with PD](HOST-TRANSPORT.md) into the MAIN and USB review. Confirm the router, PD pairing, PCIe lane, clocks and transceiver power first. Preserve USB 2.0 STM32 control. Check [W14 and the STATUS retainer](../../mechanical/BOARD-FIT.md#status-and-w14) before placing the new header. Both are future electrical work.
 
 ## Power and USB
 

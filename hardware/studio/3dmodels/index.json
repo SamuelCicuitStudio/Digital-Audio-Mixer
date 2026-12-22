@@ -37,17 +37,48 @@
     "source": "mechanical/vendor/NE8FDH-M-GB.stp",
     "source_sha256": "485ea39e17194817f76c0bd45d9f6a6c2fc06191b4bc4467a1a839ff884e05d2"
   },
+  "BETTY:NRJ6HF_Panel": {
+    "file": "NRJ6HF.step",
+    "origin": "Neutrik",
+    "sha256": "0d8239a6bf3c783ae29ee7488d89072f048d3085158e7ae8b76b2928542f38bd",
+    "source": "mechanical/vendor/NRJ6HF.stp",
+    "source_sha256": "e51a1bd52f4121717e132deb0255d7ba4ce42c64f40ae28dce1ca808de5aa80b"
+  },
   "BETTY:PTV09A-7": {
     "file": "PTV09A-7020F-B103.step",
     "origin": "Envelope",
     "sha256": "83d11d31f739ff563eb1fa5730d7bfa1fc905e29444907acd36417846fde7c08",
     "source": "hardware/build_models.py"
   },
+  "BETTY:RDM0023A": {
+    "file": "TPSM82866A-RDM.step",
+    "origin": "Envelope",
+    "sha256": "962adeee3eacc8572c449019964e6d1c92fecaca69126bb356fa5680cc7463c3",
+    "source": "TI 4226712/E, nominal body and maximum height"
+  },
+  "BETTY:SEAF_50_05_0_06_A": {
+    "file": "SEAF-50-05-mated.step",
+    "origin": "Envelope",
+    "sha256": "667f431d7cdd0d8c8208925d5f7f03281b99842874c1a581267077cbb1413c4a",
+    "source": "Samtec SEAF figure 4, paired clearance envelope, 5 mm share of mated gap"
+  },
+  "BETTY:SEAM_50_03_0_06_A": {
+    "file": "SEAM-50-03-mated.step",
+    "origin": "Envelope",
+    "sha256": "b8d3ab70647b89e0ead8da7d3670eec4e8f13fe8ec11100d4e7d8ea1f1a63dbc",
+    "source": "Samtec SEAM figure 6, 3 mm share of mated gap, envelope only"
+  },
   "BETTY:TMUX7412F_RRP": {
     "file": "TMUX7412FRRPR.step",
     "origin": "Envelope",
     "sha256": "3d3bb13905fd9c1259502b0eff39accc26e468b2e8ccc4f5ea30e0ae2911b5f0",
     "source": "hardware/build_models.py"
+  },
+  "BETTY:Winbond_WSON8_E_8x6mm_EP3.4x4.3mm": {
+    "file": "Winbond-W25Q512JVEIQ.step",
+    "origin": "Envelope",
+    "sha256": "12345d26b5bfd7ed5f642d51d0eea6dd83082168004693f14cfc6e7cabe633e8",
+    "source": "W25Q512JV Rev G section 9.1, nominal body and maximum height"
   },
   "Button_Switch_SMD:SW_SPST_EVQP7A": {
     "file": "SW_SPST_EVQP7A.step",
@@ -67,18 +98,17 @@
     "sha256": "9a669c1a2f1ea25b88b401acef6efeaa80a067bd7da9db6993de719a7fbe155c",
     "source": "Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
   },
+  "Capacitor_SMD:C_1210_3225Metric": {
+    "file": "C_1210_3225Metric.step",
+    "origin": "KiCad",
+    "sha256": "f8510481c5044113cf49b0fa6dd54ddab9224508bd6808e1afab8ef0cefdefc9",
+    "source": "Capacitor_SMD.3dshapes/C_1210_3225Metric.step"
+  },
   "Connector:FanPinHeader_1x04_P2.54mm_Vertical": {
     "file": "FanPinHeader_1x04_P2.54mm_Vertical.step",
     "origin": "KiCad",
     "sha256": "1d900c334d9ae5f2f931eb94dcb75647f9463fd4c63e25ecaeca7f8ee97c547c",
     "source": "Connector.3dshapes/FanPinHeader_1x04_P2.54mm_Vertical.step"
-  },
-  "Connector_Audio:Jack_6.35mm_Neutrik_NRJ6HF_Horizontal": {
-    "file": "NRJ6HF.step",
-    "origin": "Neutrik",
-    "sha256": "0d8239a6bf3c783ae29ee7488d89072f048d3085158e7ae8b76b2928542f38bd",
-    "source": "mechanical/vendor/NRJ6HF.stp",
-    "source_sha256": "e51a1bd52f4121717e132deb0255d7ba4ce42c64f40ae28dce1ca808de5aa80b"
   },
   "Connector_Audio:Jack_XLR-6.35mm_Neutrik_NCJ6FA-H_Horizontal": {
     "file": "NCJ6FA-H.step",
@@ -165,6 +195,12 @@
     "origin": "KiCad",
     "sha256": "0fff21d93e9849e225695fc34dc559359fefeed80c8046e55eecc9f011ec2d87",
     "source": "Connector_USB.3dshapes/USB_C_Receptacle_Amphenol_12401610E4-2A.step"
+  },
+  "Connector_USB:USB_C_Receptacle_Molex_105450-0101": {
+    "file": "105450-0101.step",
+    "origin": "Envelope",
+    "sha256": "89edfc3c48d48a3e033de425949ba0fabce7663fd65a0ece4666be9bab9639f2",
+    "source": "hardware/build_models.py"
   },
   "Connector_Wire:SolderWire-0.5sqmm_1x02_P4.6mm_D0.9mm_OD2.1mm": {
     "file": "BTY-W13-20AWG.step",

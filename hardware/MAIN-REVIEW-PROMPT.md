@@ -1,6 +1,6 @@
 # BETTY MAIN schematic and placement review
 
-Read the [native transport and STATUS requirements](../docs/architecture/HOST-TRANSPORT.md) first. Keep the USB 2.0 and C1 limits separate from the proposed PCIe path. Check bank 216 supplies, reference clock, reset, port controller pairing and USB-powered operation. Verify W14 at J114 through U92 and PA8 and the 30-contact W08 plus shield. USB U1 is a partial drawing. Never infer missing controller pins. Do not assume the PCB or new power contract is approved.
+Read the [native transport and STATUS requirements](../docs/architecture/HOST-TRANSPORT.md) first. Keep the USB 2.0 and C1 limits separate from the proposed PCIe path. Check bank 216 supplies, reference clock, reset, self-powered controller startup and AC-loss shutdown. Keep PD input, USB 2.0 and AC-powered accessory output on the independent STM32 port. Verify W14 at J114 through U92 and PA8 and the 30-contact W08 plus shield. USB U1 is a partial drawing. Never infer missing controller pins. Do not assume the PCB or new power contract is approved.
 
 Read the [live C1 handoff](../fpga/docs/LIVE-C1.md#main-schematic-handoff) before revising audio and clock sheets. Treat the following as explicit review items.
 

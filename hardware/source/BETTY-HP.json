@@ -1,31 +1,49 @@
 {
   "name": "BETTY-HP",
-  "revision": "C1",
-  "title": "Headphone outlet",
-  "annotations": [
-    {
-      "ref": "J1",
-      "kind": "design",
-      "text": "Tip L, ring R, sleeve return."
-    },
-    {
-      "ref": "J1",
-      "kind": "design",
-      "text": "Leave switches open."
-    },
-    {
-      "ref": "J2",
-      "kind": "design",
-      "text": "Pin 2 returns to MAIN."
-    },
-    {
-      "ref": "J2",
-      "kind": "pcb",
-      "text": "Mate before fitting nut."
-    }
-  ],
+  "revision": "C2",
+  "title": "PHONES and LEVEL   /   local stereo cue",
+  "annotations": [],
   "intent": {
     "devices": [
+      {
+        "reference": "RV1",
+        "title": "LEVEL / 10k linear",
+        "part": "PTV09A-7020F-B103",
+        "fields": {
+          "Description": "10k linear front panel potentiometer, F shaft",
+          "Manufacturer": "Bourns",
+          "MPN": "PTV09A-7020F-B103",
+          "Datasheet": "https://www.bourns.com/docs/product-datasheets/ptv09.pdf",
+          "Resistance": "10k",
+          "Footprint": "BETTY:PTV09A-7"
+        },
+        "pins": [
+          [
+            "1",
+            "1",
+            "LEVEL_LOW",
+            "passive"
+          ],
+          [
+            "2",
+            "2",
+            "LEVEL_WIPER",
+            "passive"
+          ],
+          [
+            "3",
+            "3",
+            "LEVEL_REF",
+            "passive"
+          ],
+          [
+            "MP",
+            "Mount",
+            null,
+            "passive"
+          ]
+        ]
+      },
       {
         "reference": "J1",
         "title": "PHONES / stereo TRS",
@@ -33,7 +51,7 @@
         "fields": {
           "Datasheet": "https://www.neutrik.com/en/product/nrj6hf",
           "Description": "Slim Jacks, 6.35mm (1/4in) stereo jack, switched, fully threaded nose",
-          "Footprint": "Connector_Audio:Jack_6.35mm_Neutrik_NRJ6HF_Horizontal",
+          "Footprint": "BETTY:NRJ6HF_Panel",
           "Manufacturer": "Neutrik",
           "MPN": "NRJ6HF"
         },
@@ -115,6 +133,39 @@
           ]
         ],
         "symbol": "Connector_Generic_MountingPin:Conn_01x03_MountingPin"
+      },
+      {
+        "reference": "J3",
+        "title": "W04 / MAIN J104",
+        "part": "B3B-ZR",
+        "fields": {
+          "Description": "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)",
+          "Manufacturer": "JST",
+          "MPN": "B3B-ZR",
+          "Datasheet": "https://www.jst-mfg.com/product/pdf/eng/eZH.pdf",
+          "Footprint": "Connector_JST:JST_ZH_B3B-ZR_1x03_P1.50mm_Vertical"
+        },
+        "pins": [
+          [
+            "1",
+            "Pin_1",
+            "LEVEL_LOW",
+            "passive"
+          ],
+          [
+            "2",
+            "Pin_2",
+            "LEVEL_WIPER",
+            "passive"
+          ],
+          [
+            "3",
+            "Pin_3",
+            "LEVEL_REF",
+            "passive"
+          ]
+        ],
+        "symbol": "Connector_Generic:Conn_01x03"
       }
     ],
     "components": [],

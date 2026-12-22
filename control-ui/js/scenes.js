@@ -59,9 +59,9 @@ function saveScene() {
       state.scene = copy.scene;
       state.notes = copy.notes;
       storeCopy(copy);
-      notify(
-        saveLibrary() ? "Saved on this device" : "Storage unavailable · Saved for this tab only",
-      );
+      saveLibrary().then((saved) => notify(
+        saved ? "Saved on this device" : "Storage unavailable · Saved for this tab only",
+      ));
       render();
     },
   );

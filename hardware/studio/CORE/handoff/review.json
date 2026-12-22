@@ -1,0 +1,210 @@
+{
+  "status": "review",
+  "root": "BETTY-CORE.kicad_sch",
+  "project": "BETTY-CORE.kicad_pro",
+  "components": 161,
+  "terminals": 1898,
+  "nativeConnectivity": "pass",
+  "structure": {
+    "status": "review",
+    "overview": {
+      "file": "BETTY-CORE.kicad_sch",
+      "depth": 0,
+      "pins": 939,
+      "visiblePins": 939,
+      "noConnects": 0,
+      "illustratedPins": 0,
+      "linkedCards": 11,
+      "children": 11,
+      "busSegments": 10,
+      "wireSegments": 581
+    },
+    "issues": {
+      "split_signal_path": 2
+    }
+  },
+  "buildWarnings": [
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Supervisor",
+      "net": "MCU_NRST"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Boot",
+      "net": "CFG_TCK"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Boot",
+      "net": "CFG_TDI"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Boot",
+      "net": "CFG_TDO"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Boot",
+      "net": "CFG_TMS"
+    },
+    {
+      "code": "partial_facing_route",
+      "sheet": "Timing",
+      "net": "DIV_CLK",
+      "runs": [
+        [
+          "U41",
+          "U42"
+        ]
+      ]
+    },
+    {
+      "code": "partial_facing_route",
+      "sheet": "Timing",
+      "net": "LOCK_3V3",
+      "runs": [
+        [
+          "U41",
+          "U42"
+        ]
+      ]
+    },
+    {
+      "code": "split_signal_path",
+      "net": "DIV_CLK",
+      "scope": "label",
+      "wireGroups": [
+        [
+          "U40.42"
+        ],
+        [
+          "U41.2",
+          "U42.2"
+        ]
+      ],
+      "locations": [
+        [
+          250.19,
+          228.6
+        ],
+        [
+          104.14,
+          127.0
+        ]
+      ],
+      "sheet": "Timing"
+    },
+    {
+      "code": "split_signal_path",
+      "net": "LOCK_3V3",
+      "scope": "label",
+      "wireGroups": [
+        [
+          "U40.1"
+        ],
+        [
+          "U41.1",
+          "U42.1"
+        ],
+        [
+          "U43.5"
+        ]
+      ],
+      "locations": [
+        [
+          250.19,
+          224.79
+        ],
+        [
+          104.14,
+          123.19
+        ],
+        [
+          218.44,
+          101.6
+        ]
+      ],
+      "sheet": "Timing"
+    }
+  ],
+  "bypassReview": [],
+  "electricalFindings": [],
+  "erc": {
+    "errors": 0,
+    "warnings": 0,
+    "exclusions": 0,
+    "ignoredChecks": [
+      "single_global_label",
+      "four_way_junction",
+      "simulation_model_issue",
+      "footprint_filter"
+    ],
+    "report": "erc.json"
+  },
+  "scope": "Schematic pin numbers are intended pad identifiers. Physical pads are unverified.",
+  "missingFacts": {},
+  "excludedFromOrder": {
+    "U95": [
+      "dnp"
+    ]
+  },
+  "bomLines": 99,
+  "orderQuantity": 160,
+  "unassigned": [],
+  "withoutTerminals": [],
+  "sources": {
+    "BETTY-CORE.kicad_sch": "f26a97b064b95289c81c575c1467bd8b8eae021305d98183c74aa909ab55c601",
+    "Fabric.kicad_sch": "4d05d7df5928f71fc439bc10a34683d4d7ddef1ab17de17262fcf198494d8fe8",
+    "Supervisor.kicad_sch": "d7db5393a66e187faae9a76bfcc57036e6f1668b5be8d01c365eaaa7723a0948",
+    "Front_Array.kicad_sch": "c8a06903703ca3d1b930789d9b16d133f6602c7dcc7b5fd10c9fd4ca06fe7939",
+    "Rear_Array.kicad_sch": "876d9ea606e42825ce367b696fefa1abbc29dc20659d59b385c71137e576d360",
+    "Audio.kicad_sch": "7c5da26b427a22930a23dd95670551f93146e22a32a25e0e0b5414200eb5fab2",
+    "Converter.kicad_sch": "e90f6d3205b76a01808385c409af1a84cafd16a72226b4a16c5a6f3e3042e80d",
+    "Boot.kicad_sch": "15cfbfa6141ab624c6da01f505e6c9ef73a51ee4a5db8b98f94f4f26a70ca4ae",
+    "Storage.kicad_sch": "d1b894769515ef5c4babfb47420ec8722cc200ca49e8bcb8a6ea2f9206017d1a",
+    "Timing.kicad_sch": "a431004976988463041add088d4e14c1d6783fa5c0aa3c106d61d49fe364e720",
+    "Rails.kicad_sch": "9c39d59501fb249158832710e74f542da7be385be019fe508e43d37753020df4",
+    "PCIe.kicad_sch": "42a27d070aa0d7a8c388866d055b02428e60a491499c9c52d43d77789fb22937",
+    "BETTY-CORE.kicad_pro": "9000f1a097f25f99d038957cef6f2ab1c7f64138c324694065d59f3d3a92830e",
+    "report.json": "eb6e9602e454eefcdfe9601e81b1f83b18ad40e3943bf28444cd896fa109857c",
+    "netlist.xml": "ce28a6ee32eaf83d252a30710902a593697ad3888b65c986b855b56be5d23a23",
+    "fp-lib-table": "2dcf97c8a8fe6f62cbb175d82994d40370cda4722c989d0291a85bfc782bf336",
+    "sym-lib-table": "b17de01dc9e1965b8abf30eb0bfd694e5f34c8fd1633eb5633adb8ee30f4e95f",
+    "libraries/01-DroneLink_Discrete.kicad_sym": "f3133044b694ffc53f56f0c23eeb78bd377d0b8f30c3f0f2d53366d8b69a771e",
+    "libraries/02-PSU_Compiler.kicad_sym": "2db44c7a38486af614b5a1264a5e02101a1eb5df7c38142f274c2f82398d547b",
+    "libraries/03-Package_BGA.kicad_sym": "f19636c74d57b41a5a4eecedcd6fad4931324d520b76da202c7f7800b9c5a707",
+    "libraries/04-SCStudio_Passive.kicad_sym": "036939fecf72b230a37a36ed75da63320f19b8c49bf441a78bd464dee57d832e",
+    "libraries/05-SCStudio_Power.kicad_sym": "d95fb973887813fee1c068af96ff260cc1f0528d950f1d9b02bc437d88ca6b49",
+    "libraries/06-Studio_BETTY.kicad_sym": "9dd48e326d0432d98256af44992f6453ba7397d72ae545b091f5a34288499013",
+    "libraries/07-Studio_Connector.kicad_sym": "b07b2e8379f24c9bfe60944a553eb3ffcda947b9af284c7c20ad33d1e503c0bc",
+    "libraries/08-Studio_FPGA.kicad_sym": "4c11b95e694f3539dadeaa7f3ecde874675ee46dc8d70e4624f7fbb8bd8af192",
+    "designerNotes": "bbd0b9850cca943b7815b0bf7e695a4a29ab3a88613feb0600d6775eb340465b"
+  },
+  "artifacts": {
+    "BETTY-CORE.pdf": "67802b738b7d7fbc2fa3a1ee6d1f402aa674b5f8c48f9a7a299ebac91e04ff54",
+    "bom.csv": "12af860a4ae0745a89fad874565a4a530998908ddba0117811ad0b4f35d98526",
+    "erc.json": "5670a3c7b388fac83750026b4f39b1efb427a2ad8416634e5ea837a9e5187488",
+    "notes.md": "150fe9ce1379f62c1fe7a43a047ebf1c765f0a2df74dfa9ba013528f8c0c9b92",
+    "placement.json": "dc817ad3a235c5ce04de6c6623bbf0acd88b881ca3800d4e2789d65ed5dfb5cc",
+    "terminals.csv": "3cd803470a45acee24f22f47b34b40760e0c63ba3f0b2b5032df76fdbf5a9de2"
+  },
+  "publication": {
+    "status": "warning",
+    "engineeringStatus": "warning",
+    "structure": "pass",
+    "output": "review",
+    "pdf": "detail-views.pdf",
+    "manifest": "review-manifest.json",
+    "report": "publication-report.json",
+    "sourcePDF": "../handoff/BETTY-CORE.pdf",
+    "pages": 69,
+    "views": 61,
+    "components": 161,
+    "warnings": 23,
+    "links": 590,
+    "seconds": 28.7
+  },
+  "engineeringReview": "../review/detail-views.pdf"
+}

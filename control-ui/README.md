@@ -1,10 +1,12 @@
 # BETTY control console
 
+The [v1 protocol](../protocol/README.md) defines the binary command and session formats. [control-wire.js](js/control-wire.js) handles commands on an already authenticated link. [compact.js](js/compact.js) handles local and master saves. Real mixer authentication is pending.
+
 **Edit the mixer here once.** The [delivery plan](../docs/architecture/BETTY-CONTROL.md) uses this runtime tree for BETTY’s hosted page and one Flutter app across Windows, Android and Apple devices. Dart will handle the platform bridge. Keep shared controls in HTML, CSS and JavaScript and verify them in the browser and packaged web views.
 
 ## Audio transport and the front lamp
 
-Open **System → Details** to see the power, native audio and STATUS previews. Selecting limited power turns the text indication amber. The console has no live telemetry. It keeps native audio unavailable and cannot send a grant or drive the lamp.
+Open **System → Details** to see the power, native audio and STATUS previews. Left PCIe / AC requires local AC throughout the stream. Right USB / PD handles USB audio, control and compatible power. Both USB power tiers block native audio. Selecting limited power turns the text indication amber. The console has no live telemetry. It keeps native audio unavailable and cannot send a grant or drive the lamp.
 
 ### Requirements for hardware integration
 
@@ -104,7 +106,7 @@ Select a receiver with compatible playback and choose **Use in Player**. Check t
 
 ## Session storage and backup
 
-The [storage plan](../docs/architecture/SESSIONS.md) adds **Save on BETTY**, **Save on this device**, **Export file** and **Import file** to Scenes in both browser and installed clients. A portable backup can move from a phone browser to a computer. Import opens a review. Choose **Export current** or **Export** beside a saved copy. Select **Import file**, check the summary and choose **Save a copy**. Import leaves the active mix unchanged. Browser downloads and the shared file bridge use version 1 JSON with a 512 KiB limit. Master saves still use the test gateway.
+The [storage plan](../docs/architecture/SESSIONS.md) adds **Save on BETTY**, **Save on this device**, **Export file** and **Import file** to Scenes in both browser and installed clients. A portable backup can move from a phone browser to a computer. Import opens a review. Choose **Export current** or **Export** beside a saved copy. Select **Import file**, check the summary and choose **Save a copy**. Import leaves the active mix unchanged. Browser downloads and the shared file bridge use compact binary `.betty` records with a 512 KiB limit. Master saves still use the test gateway.
 
 ## Save a linked show
 

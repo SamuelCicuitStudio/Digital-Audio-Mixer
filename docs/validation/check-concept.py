@@ -21,13 +21,13 @@ def drawings():
     with (VIEWS / "panel-centres.csv").open(encoding="utf8") as src:
         rows = list(csv.DictReader(src))
     front = [r["feature"] for r in rows if r["face"] == "front"]
-    assert len(front) == 20 and sum(n.startswith("I/O ") for n in front) == 12
+    assert len(front) == 21 and sum(n.startswith("I/O ") for n in front) == 12
     assert set(front) - {n for n in front if n.startswith("I/O ")} == {
         "MAIN L",
         "MAIN R",
         "WI-FI", "STATUS",
         "NETWORK",
-        "USB-C",
+        "USB-C", "THUNDERBOLT",
         "MAIN PHONES",
         "PHONES LEVEL",
     }
@@ -275,7 +275,7 @@ def viewer(page, write):
     page.set_viewport_size({"width": 1370, "height": 870})
     page.goto((MECH / "board-fit.html").as_uri())
     page.wait_for_function("typeof hit!=='undefined'&&hit.some(Boolean)")
-    assert page.evaluate("keys.length===6&&parts.filter(p=>p.type==='board').length===6")
+    assert page.evaluate("keys.length===7&&parts.filter(p=>p.type==='board').length===7")
     assert page.evaluate("""skins.length===2 && parts.filter(p=>p.type==='cover').length===1
         && !parts.some(p=>p.k.startsWith('Betty_fill_')) && !('fill' in model.lid)
         && model.lid.depth>0""")
@@ -299,7 +299,7 @@ def viewer(page, write):
             page.check("#cover")
             page.uncheck("#tags")
         page.wait_for_function("!queued")
-        assert page.evaluate("hit.some(Boolean)&&parts.filter(p=>p.type==='board'&&shown(p)).length===6")
+        assert page.evaluate("hit.some(Boolean)&&parts.filter(p=>p.type==='board'&&shown(p)).length===7")
         if view=="bay":
             assert "RPS-65-24" in page.inner_text("#detail") and "CN2" in page.inner_text("#detail")
             assert page.evaluate("['IEC-IN','supply'].every(k=>parts.some(p=>p.k===k&&hit.includes(p.i)))")

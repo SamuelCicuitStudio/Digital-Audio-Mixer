@@ -3,17 +3,17 @@
   "drawing": "review",
   "root": "BETTY-MAIN.kicad_sch",
   "project": "BETTY-MAIN.kicad_pro",
-  "components": 1603,
-  "terminals": 6880,
+  "components": 1461,
+  "terminals": 6212,
   "sourcePinsChecked": null,
-  "pages": 62,
+  "pages": 55,
   "organization": "declared",
   "routeReview": {
-    "measuredLinks": 381,
-    "bypassChecked": 431,
+    "measuredLinks": 355,
+    "bypassChecked": 332,
     "hiddenPairs": 12,
-    "bypassWithWire": 431,
-    "extraWireMm": 347.98,
+    "bypassWithWire": 332,
+    "extraWireMm": 190.5,
     "issues": 12,
     "actions": [
       {
@@ -74,29 +74,27 @@
   },
   "signalMap": {
     "file": "interfaces.svg",
-    "maps": 7,
-    "membersChecked": 1341
+    "maps": 8,
+    "membersChecked": 1284
   },
   "structure": {
-    "status": "review",
-    "overviews": 7,
+    "status": "pass",
+    "overviews": 8,
     "overview": {
       "file": "BETTY-MAIN.kicad_sch",
       "depth": 0,
-      "pins": 238,
-      "visiblePins": 238,
+      "pins": 324,
+      "visiblePins": 324,
       "noConnects": 0,
       "illustratedPins": 0,
-      "linkedCards": 6,
-      "children": 6,
+      "linkedCards": 7,
+      "children": 7,
       "busSegments": 3,
-      "wireSegments": 238
+      "wireSegments": 324
     },
-    "issues": {
-      "unbound_power_flag": 1
-    }
+    "issues": {}
   },
-  "pageDecision": "7 overview sheets and 55 circuit sheets hold 1603 parts. With an A0 limit, a 1.27 mm label is about 2.31 px at the smallest whole-page view on a 1920 x 1080 display. About 2.6x zoom reaches the 6 px review target. The requested sheet structure takes priority. 494 signals cross sheet boundaries. The selected drawing has 113 label fallbacks, 0 print conflicts and 0 wire crossings. The signal guide fits only in the review viewer for Codec0, Codec1, Headphones_2, Control_1, Host_Detail, Inhibit_1, Inhibit_2, Bias_Detail. Check the missing local wires on F01_DRIVE_P, F02_DRIVE_P, F03_DRIVE_P, F04_DRIVE_P, F05_DRIVE_P, F06_DRIVE_P, F07_DRIVE_P, F08_DRIVE_P, F09_DRIVE_P, F10_DRIVE_P, F11_DRIVE_P, F12_DRIVE_P.",
+  "pageDecision": "8 overview sheets and 47 circuit sheets hold 1461 parts. With an A1 limit, a 1.27 mm label is about 2.31 px at the smallest whole-page view on a 1920 x 1080 display. About 2.6x zoom reaches the 6 px review target. The requested sheet structure takes priority. 429 signals cross sheet boundaries. The selected drawing has 108 label fallbacks, 0 print conflicts and 0 wire crossings. The signal guide fits only in the review viewer for Codec0, Codec1, Headphones_2, Control_2, Inhibit_1, Inhibit_2, Bias_Detail, Front_Array. Check the missing local wires on F01_DRIVE_P, F02_DRIVE_P, F03_DRIVE_P, F04_DRIVE_P, F05_DRIVE_P, F06_DRIVE_P, F07_DRIVE_P, F08_DRIVE_P, F09_DRIVE_P, F10_DRIVE_P, F11_DRIVE_P, F12_DRIVE_P.",
   "visibility": {
     "paper": [
       "A2",
@@ -132,21 +130,13 @@
       "A3",
       "A2",
       "A3",
-      "A3",
-      "A2",
+      "A4",
       "A3",
       "A4",
       "A3",
-      "A3",
-      "A3",
+      "A4",
       "A3",
       "A4",
-      "A2",
-      "A4",
-      "A4",
-      "A4",
-      "A1",
-      "A3",
       "A4",
       "A4",
       "A4",
@@ -155,15 +145,16 @@
       "A2",
       "A2",
       "A3",
+      "A4",
       "A3",
       "A3",
-      "A3",
-      "A3",
-      "A3",
-      "A4"
+      "A4",
+      "A2",
+      "A2",
+      "A2"
     ],
-    "sheetSignals": 494,
-    "labelFallbacks": 113,
+    "sheetSignals": 429,
+    "labelFallbacks": 108,
     "wireCrossings": 0,
     "printedConflicts": 0,
     "zoomForTarget": 2.6
@@ -172,33 +163,33 @@
   "publication": {
     "status": "warning",
     "engineeringStatus": "warning",
-    "structure": "review",
+    "structure": "pass",
     "output": "review",
     "pdf": "detail-views.pdf",
     "manifest": "review-manifest.json",
     "report": "publication-report.json",
     "sourcePDF": "../handoff/BETTY-MAIN.pdf",
-    "pages": 391,
-    "views": 337,
-    "components": 1603,
-    "warnings": 125,
-    "links": 3855,
-    "seconds": 167.447
+    "pages": 343,
+    "views": 294,
+    "components": 1461,
+    "warnings": 114,
+    "links": 3414,
+    "seconds": 171.319
   },
   "cache": {
-    "reused": 162,
-    "withinBuild": 328,
+    "reused": 138,
+    "withinBuild": 280,
     "stored": 5,
     "invalid": 0
   },
   "exports": {
     "drawing": {
-      "starts": 13,
+      "starts": 8,
       "jobs": {
-        "netlist": 13,
-        "svg": 13
+        "netlist": 8,
+        "svg": 8
       },
-      "seconds": 53.5842,
+      "seconds": 42.752,
       "fallbacks": []
     },
     "handoff": {
@@ -208,7 +199,7 @@
         "pdf": 1,
         "erc": 1
       },
-      "seconds": 220.6423,
+      "seconds": 61.5979,
       "fallbacks": []
     }
   },
@@ -219,25 +210,25 @@
     "earlyStop": null,
     "continuedGroups": []
   },
-  "drawingWarnings": 217,
+  "drawingWarnings": 211,
   "bypassReview": [],
   "reading": {
-    "frames": 123,
-    "wireSegments": 13073,
+    "frames": 100,
+    "wireSegments": 11656,
     "wireCrossings": 0,
-    "busEntries": 1579,
+    "busEntries": 1608,
     "maxJunctionDegree": 3,
-    "localNetworksChecked": 517,
+    "localNetworksChecked": 474,
     "localNetworksDetached": 12,
-    "sharedFrames": 42,
+    "sharedFrames": 41,
     "notes": {
-      "pcb": 105,
-      "design": 208,
+      "pcb": 97,
+      "design": 188,
       "calculation": 1
     },
-    "directLinks": 101,
-    "labelLinks": 141,
-    "buses": 7,
+    "directLinks": 96,
+    "labelLinks": 136,
+    "buses": 8,
     "inkWarnings": 0
   },
   "annotationReview": [],
@@ -259,12 +250,12 @@
   "missingPartFacts": 0,
   "review": "index.html",
   "handoff": "handoff/review.json",
-  "sourceSHA256": "91a88142d45d7562c6d2202ffd6ed9e8f5964956bda4fb1cd05dd4596b60a294",
-  "electricalSHA256": "64859f1fa6a0a7c3420a4367738c465d2bc6fe92b7bdddb2c43675a9b0bfe8c0",
+  "sourceSHA256": "be7d5f4aeaa3fdfc0be82daf627ddc89361da92e892a3d56a3f0488992792422",
+  "electricalSHA256": "47560a1b2295a5e153506371f80df260a374a3dfede9acc0607c308e7fbac152",
   "changes": [],
   "seconds": {
-    "drawing": 353.26,
-    "package": 431.9
+    "drawing": 241.37,
+    "package": 254.64
   },
   "pcbPreparation": {
     "status": "review",

@@ -1,0 +1,335 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>PDX-Reference · TraceForge</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff3f5;color:#193949;font:15px/1.5 system-ui}
+main{width:min(1440px,96%);margin:auto}h1,h2{margin:0;line-height:1.3}h1{font-size:2.2rem}
+h2{font-size:1.35rem;margin:.2rem 0}small,b{font:600 .8rem monospace;letter-spacing:.12em;color:#117369}
+header,nav,.actions{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}header{justify-content:space-between;padding:1.3rem 0}
+nav{padding-bottom:1.1rem}a{color:#096860;text-decoration:underline;text-underline-offset:4px}
+article{padding:0 1.5rem 1.5rem;background:white;border:1px solid #cad6da;border-radius:10px;margin-bottom:1.5rem}
+button{border:none;background:#126c65;color:white;padding:.65rem 1rem;border-radius:5px;cursor:pointer}
+aside{background:#fff5db;padding:.8rem 1rem;margin-bottom:1rem;border-left:4px solid #c78c13}
+ul{margin:.25rem 0;overflow-wrap:anywhere}.plot{overflow:auto;max-height:85vh}img{display:block;width:100%}
+
+#finder{margin-bottom:1.3rem}
+#finder label{font-size:1.08rem;font-weight:600}
+#query{width:min(25em,100%);margin:.5rem 1em .5rem 0;padding:.65rem;font:inherit;border:1px solid #99b8b8;border-radius:.4rem}
+@media(max-width:600px){#query{margin-right:0}h1{overflow-wrap:anywhere;font-size:1.8rem}h2{overflow-wrap:anywhere}}
+#choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:.65rem;max-height:275px;overflow:auto}
+#choices a{display:block;text-decoration:none;background:white;border-left:4px solid #8dbab2;padding:.7rem 1rem;overflow-wrap:anywhere}
+#choices a[hidden]{display:none}
+#choices a:hover,#choices a:focus-visible,#choices a.current{border-left-color:#0c7365;background:#e0f2ed}
+#choices span{display:block;font:14px/1.5 Consolas,monospace;color:#355156;margin-top:.3em}
+#choices p{margin:.4em 0 0;color:#2e4347}
+.canvas{position:relative}.canvas img{display:block}
+.plot:not(.zoom) .canvas:not(.detail){max-width:calc(80vh * var(--paper-ratio));margin-inline:auto}
+.zoom .canvas{width:210%}.canvas mark{position:absolute;background:transparent;outline:2px solid #d08a1b;pointer-events:none}
+
+.trace-map{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none}
+.trace-piece{cursor:pointer;stroke:transparent;stroke-width:1.1;pointer-events:stroke}
+.trace-piece circle{pointer-events:all;fill:transparent}
+.trace-piece.lit,.trace-piece:hover{stroke:#e25109;stroke-opacity:.72;stroke-linecap:round;stroke-width:.82}
+.trace-piece.lit circle{stroke-width:.42;stroke-opacity:1;stroke:#ae3300;fill:#fff0d280}
+.trace-piece .origin{r:1.5px;stroke:#142763!important;fill:#689aff70!important}
+.trace-bus.lit{stroke:#1659bd;stroke-width:1;stroke-opacity:.8;stroke-dasharray:2 1}
+#trace-panel:not([hidden]){display:flex;align-items:start;gap:.8rem;position:fixed;z-index:10;
+bottom:0;left:0;width:100%;padding:.8rem 2vw;background:#fffaf1;box-shadow:0 -2px 12px #16394724;
+border-top:2px solid #cf650f;font-size:.91rem}
+.trace-info{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center;max-height:20vh;overflow:auto}
+.trace-info strong{overflow-wrap:anywhere;color:#923700;font:700 1rem monospace}
+.trace-info button{background:#e1f2ee;color:#11514c;border:1px solid #adcec5;padding:.37rem .6rem}
+.trace-info .index-change{background:#ffebbc;border-color:#bc7b17;color:#6b3b00}
+.trace-info button:hover,.trace-info .source-pin{background:#125851;color:white}
+.tracing{padding-bottom:24vh} .trace-help{margin:0 0 .8em;color:#475865}
+
+details{background:white;margin-bottom:1rem;padding:1rem;border-radius:8px;overflow:auto}
+summary{color:#096860;cursor:pointer;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{padding:.6rem;text-align:left;border-bottom:1px solid #e0e9ee}
+.winner{background:#def2e9}td:last-child a{white-space:nowrap}
+.sheet-tree{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));align-items:start}
+.sheet-tree>a{grid-column:1/-1}.sheet-tree section{background:white;border-radius:8px;padding:.8rem 1rem}
+.sheet-tree details{padding:.45rem 0 0;margin:0}.sheet-tree details a{display:block;padding-top:.4rem}
+.open-card{display:block;position:absolute;border-radius:.15rem}
+.open-card:hover,.open-card:focus-visible{background:#168c7122;outline:2px solid #117369}
+</style><main><header><div><small>TRACEFORGE / SCHEMATIC REVIEW</small><h1>PDX-Reference</h1>
+11 components · 38 terminals · Native connectivity verified</div>
+<div class="actions"><a href="report.json">Checks</a><a href="netlist.xml">Netlist</a></div></header><details open><summary>Project review &nbsp; / &nbsp; verified</summary>
+    <p>0 ERC errors &middot; 0 ERC warnings &middot;
+    0 parts with incomplete data. Physical pads require independent verification.</p>
+    <div class="actions"><a href="handoff/PDX-Reference.pdf">PDF</a>
+    <a href="handoff/bom.csv">BOM</a><a href="handoff/terminals.csv">Pin index</a>
+    <a href="handoff/erc.json">ERC</a><a href="handoff/review.json">Missing facts</a>
+    <a href="handoff/placement.json">PCB groups</a><a href="source.json">Editable source</a></div></details><div class="actions" id="review-publication"><a href="review/detail-views.pdf">Engineering detail views</a><a href="review/review-manifest.json">Review manifest</a><a href="review/publication-report.json">Publication checks</a></div>
+<p class="trace-help">Click a wire or pin, or search for a pad or net and press Enter. Orange follows physical wires. Esc clears the trace.</p>
+<section id="finder"><label for="query">Find a circuit</label>
+    <input type="search" id="query" placeholder="Reference, net, function or note" autocomplete="off">
+    <small id="matches" aria-live="polite"></small>
+    <div id="choices"><a href="#frame-0" id="frame-0" data-page="0" data-box="0.094074,0.078619,0.808182,0.689429" data-terms="DI_REVIEW DO_REVIEW FLASH_CLK FLASH_CS_N GND HOLD_N P3V3 RESET_N TEST_EN UART_TX UREXT WP_N XI XO openchips   /   U4 selected pins, X1 and U5" data-refs="C28 C29 R10 R11 R12 R13 R14 R15 U4 U5 X1">
+        <strong>01 &nbsp; openchips   /   U4 selected pins, X1 and U5</strong><span>C28 C29 R10 R11 R12 R13 R14 R15 U4 U5 X1</span></a></div></section><details><summary>Layout choices &nbsp; / &nbsp; flat selected</summary>
+<p>One A4 sheet holds 11 parts. With an A4 limit, a 1.27 mm label is about 6.53 px at the smallest whole-page view on a 1920 x 1080 display. The compact drawing passed layout and connectivity checks, so the search stopped early. The selected drawing has 0 label fallbacks, 0 print conflicts and 0 wire crossings.</p>
+<p>Lower scores favor complete wiring, readable paper sizes and intact functional groups.</p>
+<table><thead><tr><th>Organization</th><th>Cost</th><th>Contributions</th><th>Native plots</th></tr></thead>
+<tbody><tr class="winner"><td>flat<br>U4</td>
+<td>1.45</td><td>blockArea +1.45</td><td><a href="svg/PDX-Reference.svg">View 1</a></td></tr></tbody></table><ul></ul></details><nav><a href="#page-0"><b>01</b> ASM2464PDX   /   startup reference   /   do not build</a></nav><article id="page-0" style="--paper-ratio:1.41429">
+<header><div><small>01 / 01 &nbsp; A4</small>
+<h2>ASM2464PDX   /   startup reference   /   do not build</h2>42 wire segments · 4 T junctions · 12 power symbols</div><div class="actions">
+<a href="PDX-Reference.kicad_sch">KiCad</a><a href="svg/PDX-Reference.svg">SVG</a>
+<button type="button" onclick="zoom(this)">Zoom in</button></div></header>
+<div class="plot"><div class="canvas"><img src="svg/PDX-Reference.svg" alt="ASM2464PDX   /   startup reference   /   do not build"></div></div></article></main>
+<script>
+const finder=document.querySelector('#query'), cards=[...document.querySelectorAll('#choices a')];
+function filterFrames(){
+ const q=finder.value.trim().toUpperCase();
+ const base=q.split('.')[0];
+ const term=cards.some(c=>c.dataset.refs.toUpperCase().split(' ').includes(q)) ? q : base;
+ const exact=cards.some(c=>c.dataset.refs.toUpperCase().split(' ').includes(term));
+ let count=0;
+ for(const c of cards){
+   c.hidden=exact?!c.dataset.refs.toUpperCase().split(' ').includes(term):!(c.textContent+' '+c.dataset.terms).toUpperCase().includes(q);
+   if(!c.hidden)count++;
+ }
+ document.querySelector('#matches').textContent=count+' of '+cards.length+' frames';
+}
+function focusFrame(card){
+ const article=document.getElementById('page-'+card.dataset.page), plot=article.querySelector('.plot'), canvas=plot.querySelector('.canvas');
+ const [x,y,w,h]=card.dataset.box.split(',').map(Number);
+ for(const c of cards)c.classList.toggle('current',c===card);
+ document.querySelectorAll('.canvas mark').forEach(m=>m.remove());
+ plot.classList.remove('zoom');
+ const ratio=canvas.querySelector('img').naturalHeight/canvas.querySelector('img').naturalWidth||1;
+ const factor=Math.max(1,Math.min(5,.94/w,innerHeight*.76/(plot.clientWidth*ratio*h)));
+ canvas.classList.add('detail');canvas.style.width=factor*100+'%';
+ const mark=document.createElement('mark');
+ mark.style.cssText='left:'+x*100+'%;top:'+y*100+'%;width:'+w*100+'%;height:'+h*100+'%';
+ canvas.append(mark);
+ article.querySelector('button').textContent='Fit page';
+ plot.scrollLeft=(x+w/2)*canvas.offsetWidth-plot.clientWidth/2;
+ plot.scrollTop=(y+h/2)*canvas.offsetHeight-plot.clientHeight/2;
+ mark.scrollIntoView({block:'center',inline:'center'});
+}
+function openFrame(){const c=cards.find(a=>'#'+a.id===location.hash);if(c)focusFrame(c)}
+if(finder){
+ finder.addEventListener('input',filterFrames);filterFrames();
+ finder.addEventListener('keydown',e=>{if(e.key==='Enter')cards.find(c=>!c.hidden)?.click()});
+ for(const c of cards)c.addEventListener('click',e=>{e.preventDefault();history.pushState(null,'',c.hash);focusFrame(c)});
+ window.addEventListener('load',openFrame);window.addEventListener('hashchange',openFrame);
+}
+function zoom(b){
+ const p=b.closest('article').querySelector('.plot'), c=p.querySelector('.canvas');
+ if(c.style.width){c.classList.remove('detail');c.style.width='';c.querySelector('mark')?.remove();b.textContent='Zoom in';return}
+ b.textContent=p.classList.toggle('zoom')?'Fit page':'Zoom in';
+}
+</script><div id="trace-panel" hidden><button type="button">Clear trace</button><div class="trace-info" aria-live="polite"></div></div><script type="application/json" id="trace-data">{"nets":[{"net":"/DI_REVIEW","pins":{"U4.A4":"SPI_DI_A4","U5.5":"SPI_DI_5"},"groups":[{"page":1,"slot":6,"pins":["U4.A4","U5.5"],"segments":1}],"unlocated":[],"path":"continuous wire"},{"net":"/DO_REVIEW","pins":{"U4.A3":"SPI_DO_A3","U5.2":"SPI_DO_2"},"groups":[{"page":1,"slot":5,"pins":["U4.A3","U5.2"],"segments":1}],"unlocated":[],"path":"continuous wire"},{"net":"/FLASH_CLK","pins":{"U4.A5":"SPI_CLK_A5","U5.6":"SPI_CLK_6"},"groups":[{"page":1,"slot":4,"pins":["U4.A5","U5.6"],"segments":1}],"unlocated":[],"path":"continuous wire"},{"net":"/FLASH_CS_N","pins":{"U4.A2":"SPI_CS#_A2","U5.1":"SPI_CS#_1"},"groups":[{"page":1,"slot":3,"pins":["U4.A2","U5.1"],"segments":1}],"unlocated":[],"path":"continuous wire"},{"net":"/HOLD_N","pins":{"R11.1":"1_1","U5.7":"SPI_IO3_7"},"groups":[{"page":1,"slot":10,"pins":["R11.1","U5.7"],"segments":2}],"unlocated":[],"path":"continuous wire"},{"net":"/RESET_N","pins":{"C29.1":"1_1","R13.1":"1_1","U4.H1":"RST#_H1"},"groups":[{"page":1,"slot":15,"pins":["C29.1","R13.1","U4.H1"],"segments":4}],"unlocated":[],"path":"continuous wire"},{"net":"/TEST_EN","pins":{"R15.1":"1_1","U4.H21":"TEST_EN_H21"},"groups":[{"page":1,"slot":20,"pins":["R15.1","U4.H21"],"segments":2}],"unlocated":[],"path":"continuous wire"},{"net":"/UART_TX","pins":{"R12.1":"1_1","U4.B21":"UART_TX_B21"},"groups":[{"page":1,"slot":13,"pins":["R12.1","U4.B21"],"segments":2}],"unlocated":[],"path":"continuous wire"},{"net":"/UREXT","pins":{"R14.1":"1_1","U4.AA3":"UREXT_AA3"},"groups":[{"page":1,"slot":18,"pins":["R14.1","U4.AA3"],"segments":2}],"unlocated":[],"path":"continuous wire"},{"net":"/WP_N","pins":{"R10.1":"1_1","U5.3":"SPI_IO2_3"},"groups":[{"page":1,"slot":8,"pins":["R10.1","U5.3"],"segments":2}],"unlocated":[],"path":"continuous wire"},{"net":"/XI","pins":{"C28.1":"1_1","U4.AA4":"XI_AA4","X1.1":"XTAL1_1"},"groups":[{"page":1,"slot":0,"pins":["C28.1","U4.AA4","X1.1"],"segments":3}],"unlocated":[],"path":"continuous wire"},{"net":"/XO","pins":{"C28.2":"2_2","U4.Y4":"XO_Y4","X1.3":"XTAL2_3"},"groups":[{"page":1,"slot":1,"pins":["C28.2","U4.Y4","X1.3"],"segments":3}],"unlocated":[],"path":"continuous wire"},{"net":"GND","pins":{"C29.2":"2_2","R14.2":"2_2","R15.2":"2_2","U5.4":"GND_4","X1.2":"GND0_2","X1.4":"GND1_4"},"groups":[{"page":1,"slot":2,"pins":["X1.2","X1.4"],"segments":5,"power":["GND"]},{"page":1,"slot":12,"pins":["U5.4"],"segments":2,"power":["GND"]},{"page":1,"slot":17,"pins":["C29.2"],"segments":1,"power":["GND"]},{"page":1,"slot":19,"pins":["R14.2"],"segments":1,"power":["GND"]},{"page":1,"slot":21,"pins":["R15.2"],"segments":1,"power":["GND"]}],"unlocated":[],"path":"supply symbols"},{"net":"P3V3","pins":{"R10.2":"2_2","R11.2":"2_2","R12.2":"2_2","R13.2":"2_2","U5.8":"VCC_8"},"groups":[{"page":1,"slot":7,"pins":["U5.8"],"segments":2,"power":["P3V3"]},{"page":1,"slot":9,"pins":["R10.2"],"segments":1,"power":["P3V3"]},{"page":1,"slot":11,"pins":["R11.2"],"segments":1,"power":["P3V3"]},{"page":1,"slot":14,"pins":["R12.2"],"segments":1,"power":["P3V3"]},{"page":1,"slot":16,"pins":["R13.2"],"segments":1,"power":["P3V3"]}],"unlocated":[],"path":"supply symbols"}],"pages":[{"pieces":[{"pads":{"C28.1":[91.44,59.69],"X1.1":[74.93,52.07],"U4.AA4":[118.11,52.07]},"lines":[[74.93,52.07,91.44,52.07],[91.44,52.07,118.11,52.07],[91.44,52.07,91.44,59.69]]},{"pads":{"C28.2":[91.44,64.77],"X1.3":[74.93,72.39],"U4.Y4":[118.11,72.39]},"lines":[[74.93,72.39,91.44,72.39],[91.44,72.39,118.11,72.39],[91.44,64.77,91.44,72.39]]},{"pads":{"X1.2":[44.45,59.69],"X1.4":[44.45,63.5]},"lines":[[40.64,59.69,44.45,59.69],[40.64,63.5,44.45,63.5],[40.64,59.69,40.64,63.5],[34.29,59.69,40.64,59.69],[34.29,59.69,34.29,62.23]]},{"pads":{"U4.A2":[158.75,53.34],"U5.1":[203.2,53.34]},"lines":[[158.75,53.34,203.2,53.34]]},{"pads":{"U4.A5":[158.75,60.96],"U5.6":[203.2,60.96]},"lines":[[158.75,60.96,203.2,60.96]]},{"pads":{"U4.A3":[158.75,68.58],"U5.2":[203.2,68.58]},"lines":[[158.75,68.58,203.2,68.58]]},{"pads":{"U4.A4":[158.75,76.2],"U5.5":[203.2,76.2]},"lines":[[158.75,76.2,203.2,76.2]]},{"pads":{"U5.8":[241.3,52.07]},"lines":[[241.3,52.07,247.65,52.07],[247.65,49.53,247.65,52.07]]},{"pads":{"R10.1":[255.27,67.31],"U5.3":[241.3,73.66]},"lines":[[241.3,73.66,255.27,73.66],[255.27,67.31,255.27,73.66]]},{"pads":{"R10.2":[255.27,62.23]},"lines":[[255.27,59.69,255.27,62.23]]},{"pads":{"R11.1":[255.27,88.9],"U5.7":[241.3,95.25]},"lines":[[241.3,95.25,255.27,95.25],[255.27,88.9,255.27,95.25]]},{"pads":{"R11.2":[255.27,83.82]},"lines":[[255.27,81.28,255.27,83.82]]},{"pads":{"U5.4":[241.3,102.87]},"lines":[[241.3,102.87,247.65,102.87],[247.65,102.87,247.65,105.41]]},{"pads":{"R12.1":[184.15,109.22],"U4.B21":[158.75,115.57]},"lines":[[158.75,115.57,184.15,115.57],[184.15,109.22,184.15,115.57]]},{"pads":{"R12.2":[184.15,104.14]},"lines":[[184.15,101.6,184.15,104.14]]},{"pads":{"R13.1":[93.98,104.14],"C29.1":[60.96,118.11],"U4.H1":[118.11,110.49]},"lines":[[93.98,110.49,118.11,110.49],[93.98,104.14,93.98,110.49],[60.96,110.49,93.98,110.49],[60.96,110.49,60.96,118.11]]},{"pads":{"R13.2":[93.98,99.06]},"lines":[[93.98,96.52,93.98,99.06]]},{"pads":{"C29.2":[60.96,123.19]},"lines":[[60.96,123.19,60.96,125.73]]},{"pads":{"R14.1":[78.74,130.81],"U4.AA3":[118.11,124.46]},"lines":[[78.74,124.46,118.11,124.46],[78.74,124.46,78.74,130.81]]},{"pads":{"R14.2":[78.74,135.89]},"lines":[[78.74,135.89,78.74,138.43]]},{"pads":{"R15.1":[184.15,130.81],"U4.H21":[158.75,124.46]},"lines":[[158.75,124.46,184.15,124.46],[184.15,124.46,184.15,130.81]]},{"pads":{"R15.2":[184.15,135.89]},"lines":[[184.15,135.89,184.15,138.43]]}],"carriers":{},"size":[297,210]}]}</script><script>// The endpoints come from native wire islands. The SVG underneath stays unchanged.
+(() => {
+  const data = document.getElementById('trace-data');
+  if (!data) return;
+  const {nets, pages} = JSON.parse(data.textContent);
+  const query = document.getElementById('query');
+  const status = document.getElementById('trace-panel');
+  const content = status.querySelector('.trace-info');
+  const ns = 'http://www.w3.org/2000/svg';
+  const norm = value => value.toLowerCase();
+  const contacts = new Map();
+  const plots = pages.map((page, i) => {
+    const canvas = document.querySelector('#page-' + i + ' .canvas');
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('class', 'trace-map');
+    svg.setAttribute('viewBox', '0 0 ' + page.size.join(' '));
+    svg.setAttribute('preserveAspectRatio', 'none');
+    svg.setAttribute('aria-hidden', 'true');
+    canvas.append(svg);
+    return svg;
+  });
+
+  function draw(parent, tag, attrs) {
+    const node = document.createElementNS(ns, tag);
+    for (const [key, val] of Object.entries(attrs)) node.setAttribute(key, val);
+    parent.append(node);
+    return node;
+  }
+  function linePath(lines) {
+    return lines.map(([x,y,u,v]) => 'M' + x + ' ' + y + 'L' + u + ' ' + v).join('');
+  }
+  const carriers = pages.map((page,i) => new Map(Object.entries(page.carriers).map(([key, lines]) =>
+    [key, draw(plots[i], 'path', {d:linePath(lines), class:'trace-bus'})]
+  )));
+  const members = new Map();
+  const marks = new Map();
+  for (const net of nets) {
+    const items = [];
+    marks.set(net, items);
+    for (const pin of Object.keys(net.pins)) contacts.set(norm(pin), net);
+    for (const group of net.groups) {
+      const i = group.page - 1;
+      const piece = pages[i].pieces[group.slot];
+      const island = draw(plots[i], 'g', {class:'trace-piece'});
+      draw(island, 'title', {}).textContent = [net.net, ...group.pins].join('  ');
+      items.push(island);
+      for (const carrier of piece.carriers || [piece.carrier]) {
+        if (carrier && carriers[i].has(carrier)) {
+          const path = carriers[i].get(carrier);
+          items.push(path);
+          if (!members.has(path)) members.set(path, new Set());
+          members.get(path).add(net.net);
+        }
+      }
+      if (piece.lines.length) draw(island, 'path', {d:linePath(piece.lines)});
+      for (const [pin,[cx,cy]] of Object.entries(piece.pads)) {
+        draw(island, 'circle', {cx,cy,r:0.85,'data-pin':pin});
+      }
+      island.addEventListener('click', e => choose(e.target.dataset.pin || net.net, false));
+    }
+  }
+  // A trunk can carry different signals in different scopes. Offer only
+  // the members resolved from this physical run and the KiCad netlist.
+  for (const [path, names] of members) {
+    const ordered = [...names].sort((a,b) => a.localeCompare(b, 'en', {numeric:true}));
+    path.setAttribute('stroke', 'transparent');
+    path.setAttribute('stroke-width', '2');
+    path.setAttribute('pointer-events', 'stroke');
+    path.setAttribute('cursor', 'pointer');
+    draw(path, 'title', {}).textContent = 'Trace bus members  ' + ordered.join(', ');
+    path.addEventListener('click', () => {
+      clear();
+      path.classList.add('lit');
+      status.hidden = false;
+      content.scrollTop = 0;
+      document.body.classList.add('tracing');
+      make('strong', 'Bus members');
+      make('span', 'Choose a signal to trace its pads and sheets');
+      for (const name of ordered) {
+        const button = make('button', name, () => choose(name, false));
+        button.dataset.member = name;
+      }
+    });
+  }
+  function matches(raw) {
+    const key = norm(raw.trim());
+    if (!key) return [];
+    if (contacts.has(key)) return [contacts.get(key)];
+    if (key.startsWith('/')) {
+      const exact = nets.find(n => n.net === raw.trim());
+      if (exact) return [exact];
+    }
+    return nets.filter(n => norm(n.net) === key ||
+      (!key.startsWith('/') && norm(n.net).split('/').pop() === key));
+  }
+  function reset() {
+    document.querySelectorAll('.trace-map .lit').forEach(el => el.classList.remove('lit'));
+    document.querySelectorAll('.trace-map .origin').forEach(el => el.classList.remove('origin'));
+    content.replaceChildren();
+    status.hidden = true;
+    document.body.classList.remove('tracing');
+  }
+  function make(element, text, action) {
+    const child = document.createElement(element);
+    child.textContent = text;
+    if (action) child.addEventListener('click', action);
+    content.append(child);
+    return child;
+  }
+  function jump(page) {
+    const elem = plots[page - 1];
+    const bounds = [...elem.querySelectorAll('.lit')].map(g => g.getBBox());
+    if (!bounds.length) return;
+    if (!elem.querySelector('.lit circle')) {
+      // Parent sheet pins sit beside printed pad maps on the inner face.
+      bounds.push({x:0, y:bounds[0].y, width:pages[page-1].size[0], height:0});
+    }
+    const minX = Math.min(...bounds.map(b => b.x));
+    const minY = Math.min(...bounds.map(b => b.y));
+    const maxX = Math.max(...bounds.map(b => b.x+b.width));
+    const maxY = Math.max(...bounds.map(b => b.y+b.height));
+    const canvas = elem.closest('.canvas'), plot = canvas.closest('.plot');
+    const [width,height] = pages[page-1].size;
+    // Fit the whole local route, including a shared trunk and its entry
+    // markers, with enough space to read neighbouring pin captions.
+    const usable = Math.max(100,innerHeight-status.offsetHeight-24);
+    const scale = Math.min(9, plot.clientWidth/Math.min(width,maxX-minX+40),
+                           Math.min(usable,innerHeight*.83)/(maxY-minY+36));
+    plot.classList.remove('zoom');
+    canvas.classList.add('detail');
+    canvas.style.width = Math.round(scale*width)+'px';
+    canvas.style.marginInline = 'auto';
+    canvas.querySelector('mark')?.remove();
+    plot.closest('article').querySelector('button').textContent='Fit page';
+    const midX = canvas.clientWidth*(minX+maxX)/(2*width);
+    const midY = canvas.clientHeight*(minY+maxY)/(2*height);
+    plot.scrollLeft = midX-plot.clientWidth/2;
+    plot.scrollTop = midY-Math.min(usable,plot.clientHeight)/2;
+    const rect = canvas.getBoundingClientRect();
+    window.scrollBy(0, rect.top+midY-usable/2);
+  }
+  function select(raw, go) {
+    reset();
+    const hits = matches(raw);
+    if (!hits.length) return;
+    status.hidden = false;
+    content.scrollTop = 0;
+    document.body.classList.add('tracing');
+    if (hits.length > 1) {
+      make('span', 'Choose a sheet-local net');
+      for (const n of hits) make('button', n.net, () => choose(n.net, true));
+      return;
+    }
+    const net = hits[0];
+    const selected = Object.keys(net.pins).find(pin => norm(pin) === norm(raw.trim()));
+    for (const node of marks.get(net)) node.classList.add('lit');
+    const seen = new Set(net.groups.map(g => g.page));
+    make('strong', net.net);
+    make('span', net.path + ' · ' + net.groups.length + ' physical group' + (net.groups.length === 1 ? '' : 's'));
+    if (net.groups.some(g => g.bus)) make('span', 'Dashed blue shows the shared bus');
+    for (const page of seen) make('button', 'Sheet ' + page, () => jump(page));
+    let target;
+    for (const group of net.groups) {
+      for (const pin of group.pins) {
+        const title = net.pins[pin];
+        const button = make('button', title ? pin + ' · ' + title : pin, () => choose(pin, true));
+        if (net.differentIndices?.includes(pin)) {
+          button.classList.add('index-change');
+          button.textContent += ' (bit index differs)';
+        }
+        if (pin === selected) {
+          target = group.page;
+          button.classList.add('source-pin');
+          for (const dot of plots[group.page - 1].querySelectorAll('.lit circle')) {
+            if (dot.dataset.pin === pin) dot.classList.add('origin');
+          }
+        }
+      }
+    }
+    if (net.unlocated.length) make('span', 'No plotted location for ' + net.unlocated.join(', '));
+    if (go && seen.size) jump(target || [...seen][0]);
+  }
+  function choose(key, go) {
+    const hash = '#trace=' + encodeURIComponent(key);
+    if (location.hash !== hash) history.pushState(null, '', hash);
+    select(key, go);
+  }
+  function restore() {
+    if (!location.hash.startsWith('#trace=')) { reset(); return; }
+    try { select(decodeURIComponent(location.hash.slice(7)), true); }
+    catch (e) { if (!(e instanceof URIError)) throw e; reset(); }
+  }
+  function clear() {
+    if (location.hash.startsWith('#trace=')) history.replaceState(null, '', location.href.split('#')[0]);
+    if (query && matches(query.value).length) { query.value=''; filterFrames(); }
+    reset();
+  }
+  if (query) {
+    query.placeholder = 'Pad, net, reference, function or note';
+    query.addEventListener('input', () => select(query.value, false));
+    query.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && matches(query.value).length) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        choose(query.value.trim(), true);
+      }
+    }, true);
+  }
+  status.querySelector('button').addEventListener('click', clear);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !status.hidden) clear(); });
+  window.addEventListener('hashchange', restore);
+  window.addEventListener('load', restore);
+})();
+</script></html>

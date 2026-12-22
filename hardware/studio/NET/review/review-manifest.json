@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "BETTY-NET",
-  "revision": "C1",
+  "revision": "C2",
   "origin": "studio",
   "status": "pending",
   "checks": {
@@ -180,14 +180,14 @@
       "notes": [
         {
           "kind": "pcb",
-          "text": "J1  /  Check flange bond.",
+          "text": "J1  /  G via pin 9. Bond open at MAIN.",
           "references": [
             "J1"
           ],
           "evidence": {
             "ref": "J1",
             "kind": "pcb",
-            "text": "Check flange bond.",
+            "text": "G via pin 9. Bond open at MAIN.",
             "missing": [],
             "status": "specified"
           },
@@ -195,14 +195,14 @@
         },
         {
           "kind": "design",
-          "text": "J1  /  Pin SH represents G.",
+          "text": "J1  /  Integrated magnetics. No PoE.",
           "references": [
             "J1"
           ],
           "evidence": {
             "ref": "J1",
             "kind": "design",
-            "text": "Pin SH represents G.",
+            "text": "Integrated magnetics. No PoE.",
             "missing": [],
             "status": "specified"
           },
@@ -211,9 +211,9 @@
       ],
       "rect": [
         93.98,
-        57.15,
+        55.88,
         44.45,
-        72.39
+        77.47
       ],
       "pageSize": [
         297,
@@ -254,14 +254,14 @@
       "notes": [
         {
           "kind": "pcb",
-          "text": "J2  /  Preserve all four pairs.",
+          "text": "J2  /  A 1/2. B 3/6. C 4/5. D 7/8.",
           "references": [
             "J2"
           ],
           "evidence": {
             "ref": "J2",
             "kind": "pcb",
-            "text": "Preserve all four pairs.",
+            "text": "A 1/2. B 3/6. C 4/5. D 7/8.",
             "missing": [],
             "status": "specified"
           },
@@ -269,14 +269,14 @@
         },
         {
           "kind": "design",
-          "text": "J2  /  1-2, 3-6, 4-5, 7-8.",
+          "text": "J2  /  W05 to J105. Keep pairs intact.",
           "references": [
             "J2"
           ],
           "evidence": {
             "ref": "J2",
             "kind": "design",
-            "text": "1-2, 3-6, 4-5, 7-8.",
+            "text": "W05 to J105. Keep pairs intact.",
             "missing": [],
             "status": "specified"
           },
@@ -285,7 +285,7 @@
       ],
       "rect": [
         161.29,
-        57.15,
+        55.88,
         40.64,
         76.2
       ],
@@ -360,11 +360,11 @@
   "sourcePDF": "../handoff/BETTY-NET.pdf",
   "fingerprints": {
     "native": {
-      "BETTY-NET.kicad_sch": "bb662bb46cf1259974eb7025b7ceb185a62cec5ec78ba3ff9943e88423ec06c8",
+      "BETTY-NET.kicad_sch": "6843ee6c25093153ae943796a7b7b8d1c59b2fa5e9b6f5fb2d628dae0391a6bd",
       "BETTY-NET.kicad_pro": "c359e794ee025bd3997389f41498dd1760a72693a6fb8cb5e66ba4b95fbbbbbb"
     },
-    "pdf": "37c49355974dc8995f2ec5e0c9ab9ccec3da2736f4e88dbdc5e63299652617ad",
-    "netlist": "b3f893ae4d267765f94a02b5e4c70f2d93409253d652fc0a5a8e06f1529c5c66"
+    "pdf": "3d1eb1e6b0369f6a4fa176d511a6a7e6c170dc4f074d78d7fd6ed63a439e2158",
+    "netlist": "e956b37c557836549a28486626dbd2a6b152a5c9f284572acbc40103485c08cf"
   },
   "sourceSheets": 1,
   "sheets": [
@@ -374,7 +374,7 @@
       "nativePdfPage": 1,
       "path": "/",
       "file": "BETTY-NET.kicad_sch",
-      "title": "NETWORK outlet",
+      "title": "NETWORK",
       "pageSize": [
         297,
         210
@@ -408,7 +408,7 @@
       "sourceSheet": "BETTY-NET",
       "sourcePage": 1,
       "geometryChecks": {
-        "protectedObjects": 43,
+        "protectedObjects": 45,
         "visibleSymbols": 1,
         "clippedObjects": 0,
         "sourceEdgeObjects": 0,
@@ -446,7 +446,7 @@
         "NET_LINE_DN",
         "NET_LINE_DP"
       ],
-      "labelSizePt": 10.71,
+      "labelSizePt": 10.02,
       "continuedWires": 9,
       "coverage": "complete",
       "warnings": [],
@@ -547,22 +547,22 @@
       ],
       "sourceRectPt": [
         264.13424,
-        159.73777,
+        156.13764,
         394.67064,
-        369.4804
+        380.28077
       ],
       "drawingRectPt": [
-        365.82223,
+        378.29754,
         93.0,
-        754.17777,
+        741.70246,
         717.0
       ],
       "pinMapPrinted": true,
       "sourceRect": {
         "x": 93.18,
-        "y": 56.35,
+        "y": 55.08,
         "width": 46.05,
-        "height": 73.99,
+        "height": 79.07,
         "units": "mm"
       },
       "unverifiedFootprints": [
@@ -719,9 +719,9 @@
       ],
       "sourceRectPt": [
         454.93565,
-        159.73777,
+        156.13764,
         574.67197,
-        380.28077
+        376.68064
       ],
       "drawingRectPt": [
         390.61022,
@@ -732,7 +732,7 @@
       "pinMapPrinted": true,
       "sourceRect": {
         "x": 160.49,
-        "y": 56.35,
+        "y": 55.08,
         "width": 42.24,
         "height": 77.8,
         "units": "mm"

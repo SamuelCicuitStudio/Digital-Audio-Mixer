@@ -53,7 +53,7 @@ The [C++ stream model](../../software/BETTY-Audio/README.md#select-and-stop-a-st
 
 Use the [power policy](USB-POWER.md) before offering audio. Healthy AC permits linked operation. For one local unit the C1 full target is 20 V / 3 A including up to twelve phantom or powered AUX positions in any legal patch. At 15 V / 3 A require fresh confirmation and at most four combined. Reject a fifth without dropping another socket. Other contracts stay held. Revoke on power loss. There is no battery.
 
-Native operation is required on AC and on a sufficiently powered data connection. The C1 estimate excludes the new controller. Require a measured native budget for either source. A higher PD contract may require a redesigned input path. Limited mode never authorises native audio. No release until hardware can support the selected case.
+Native audio requires AC and its dedicated Thunderbolt cable. A PC on the STM32 USB port can use UAC2 instead. Only one local stream may run. Loss of AC revokes the native session even when the USB port still has valid PD power. Require a new grant before starting another stream.
 
 1. Select the physical unit or rack, then profile, rate and transport. Check identity, map revision, clock lock and power. Reserve one local owner. A network session uses its own grant.
 2. On native start, STM32 stops SAI, checks router authorisation and endpoint health, and issues a fresh session. The driver checks ABI and matching token reads, posts both queues, then renews its heartbeat. Commit after prefill and report active only after readback.

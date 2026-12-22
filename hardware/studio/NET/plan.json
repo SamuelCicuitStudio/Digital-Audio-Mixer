@@ -1,27 +1,27 @@
 {
   "name": "BETTY-NET",
-  "revision": "C1",
-  "title": "NETWORK outlet",
+  "revision": "C2",
+  "title": "NETWORK   /   front Ethernet to MAIN U20   /   no PoE",
   "annotations": [
     {
       "ref": "J1",
       "kind": "design",
-      "text": "Pin SH represents G."
+      "text": "Integrated magnetics. No PoE."
     },
     {
       "ref": "J1",
       "kind": "pcb",
-      "text": "Check flange bond."
+      "text": "G via pin 9. Bond open at MAIN."
     },
     {
       "ref": "J2",
       "kind": "design",
-      "text": "1-2, 3-6, 4-5, 7-8."
+      "text": "W05 to J105. Keep pairs intact."
     },
     {
       "ref": "J2",
       "kind": "pcb",
-      "text": "Preserve all four pairs."
+      "text": "A 1/2. B 3/6. C 4/5. D 7/8."
     }
   ],
   "policy": {
@@ -106,7 +106,7 @@
             "symbol": "Connector:RJ45_Shielded",
             "footprint": "BETTY:NE8FBH-M-Gb",
             "ic_fields": {
-              "Description": "RJ connector, 8P8C (8 positions 8 connected), Shielded",
+              "Description": "etherCON with integrated magnetics, panel ground contact G. No PoE.",
               "Manufacturer": "Neutrik",
               "MPN": "NE8FBH-M-Gb",
               "Datasheet": "https://www.neutrik.com/en/product/ne8fbh-m-gb",

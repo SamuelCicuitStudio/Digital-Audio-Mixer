@@ -1,14 +1,14 @@
 {
   "root": "BETTY-HP.kicad_sch",
-  "components": 2,
-  "terminals": 10,
+  "components": 4,
+  "terminals": 17,
   "nativeConnectivity": "pass",
   "routeReview": {
-    "measuredLinks": 3,
+    "measuredLinks": 6,
     "bypassChecked": 0,
     "hiddenPairs": 0,
     "bypassWithWire": 0,
-    "extraWireMm": 30.48,
+    "extraWireMm": 73.66,
     "issues": 0,
     "actions": []
   },
@@ -36,18 +36,14 @@
   "sheets": [
     {
       "id": "BETTY-HP",
-      "title": "Headphone outlet",
+      "title": "PHONES and LEVEL   /   local stereo cue",
       "paper": "A4",
       "portrait": false,
       "banner": true,
       "positions": {
-        "J1": [
-          100.33,
-          59.69
-        ],
-        "J2": [
-          154.94,
-          59.69
+        "RV1": [
+          40.64,
+          52.07
         ]
       },
       "functionalGroups": [],
@@ -56,23 +52,19 @@
         "rows": []
       },
       "sharedFrames": [],
-      "alternatives": 6,
+      "alternatives": 1,
       "score": [
         0,
         0,
-        -3,
         0,
-        163.83,
         0,
-        0.558,
-        6774,
+        0,
+        0,
+        0.8131,
+        18535,
         0
       ],
-      "directLinks": [
-        "HP_L",
-        "HP_R",
-        "HP_RETURN"
-      ],
+      "directLinks": [],
       "labelLinks": [],
       "partialLinks": {},
       "buses": [],
@@ -84,9 +76,9 @@
               "J1.T",
               "J2.1"
             ],
-            "spanMm": 74.93,
-            "wireMm": 85.09,
-            "extraMm": 10.16
+            "spanMm": 71.12,
+            "wireMm": 144.78,
+            "extraMm": 73.66
           },
           {
             "net": "/HP_R",
@@ -94,9 +86,9 @@
               "J1.R",
               "J2.3"
             ],
-            "spanMm": 64.77,
-            "wireMm": 69.85,
-            "extraMm": 5.08
+            "spanMm": 60.96,
+            "wireMm": 60.96,
+            "extraMm": 0.0
           },
           {
             "net": "/HP_RETURN",
@@ -104,52 +96,82 @@
               "J1.S",
               "J2.2"
             ],
-            "spanMm": 62.23,
-            "wireMm": 77.47,
-            "extraMm": 15.24
+            "spanMm": 58.42,
+            "wireMm": 58.42,
+            "extraMm": 0.0
+          },
+          {
+            "net": "/LEVEL_LOW",
+            "pins": [
+              "J3.1",
+              "RV1.1"
+            ],
+            "spanMm": 73.66,
+            "wireMm": 73.66,
+            "extraMm": 0.0
+          },
+          {
+            "net": "/LEVEL_REF",
+            "pins": [
+              "J3.3",
+              "RV1.3"
+            ],
+            "spanMm": 73.66,
+            "wireMm": 73.66,
+            "extraMm": 0.0
+          },
+          {
+            "net": "/LEVEL_WIPER",
+            "pins": [
+              "J3.2",
+              "RV1.2"
+            ],
+            "spanMm": 58.42,
+            "wireMm": 58.42,
+            "extraMm": 0.0
           }
         ],
         "bypass": [],
         "findings": []
       },
       "metrics": {
-        "wires": 31,
+        "wires": 19,
         "buses": 0,
         "busEntries": 0,
         "junctions": 0,
         "wireTees": 0,
         "pinTees": 0,
         "maxDegree": 2,
-        "noConnects": 4,
+        "noConnects": 5,
         "busTees": 0,
         "fourWay": 0,
         "unsplit": 0,
-        "symbols": 2,
+        "symbols": 4,
         "powerSymbols": 0,
         "powerFlags": 0,
         "grounds": 0,
         "capacitors": 0,
         "verticalCapacitors": 0,
-        "localLabels": 3,
+        "localLabels": 6,
         "globalLabels": 0,
         "hierarchicalLabels": 0,
         "labelOnlyNets": 0,
         "splitSignalPaths": 0,
-        "labels": 3,
+        "labels": 6,
         "sheets": 0,
         "sheetPins": 0,
-        "rectangles": 2,
-        "notes": 12,
-        "drawnWireMm": 232.41,
-        "wireCrossings": 2,
+        "rectangles": 1,
+        "notes": 13,
+        "drawnWireMm": 469.9,
+        "wireCrossings": 0,
         "namedBusBranches": 0,
-        "wiredPinGroups": 3
+        "wiredPinGroups": 6
       },
       "inkReview": {
         "svg": "BETTY-HP.svg",
         "status": "clear",
-        "texts": 58,
-        "wireSegments": 37,
+        "texts": 73,
+        "wireSegments": 19,
         "warnings": [],
         "coverage": {
           "complete": true,
@@ -164,183 +186,48 @@
   "bypassReview": [],
   "blocks": [
     {
-      "id": "J1",
-      "renderer": "device",
+      "id": "RV1",
+      "renderer": "circuit",
       "box": [
-        44.45,
-        71.12
+        214.63,
+        86.36
       ],
       "missingRatings": {},
       "references": [
-        "J1"
+        "J1",
+        "J2",
+        "J3",
+        "RV1"
       ],
       "partFacts": {
         "J1": [
           "NRJ6HF",
-          "Connector_Audio:Jack_6.35mm_Neutrik_NRJ6HF_Horizontal"
-        ]
-      },
-      "sourceComponents": 1,
-      "sourceTerminals": 6,
-      "bendExits": [],
-      "routedPorts": [],
-      "labelRepairs": [],
-      "reading": {
-        "notes": [
-          {
-            "kind": "design",
-            "text": "J1  /  Leave switches open.",
-            "references": [
-              "J1"
-            ],
-            "evidence": {
-              "ref": "J1",
-              "kind": "design",
-              "text": "Leave switches open.",
-              "missing": [],
-              "status": "specified"
-            },
-            "printed": true
-          },
-          {
-            "kind": "design",
-            "text": "J1  /  Tip L, ring R, sleeve return.",
-            "references": [
-              "J1"
-            ],
-            "evidence": {
-              "ref": "J1",
-              "kind": "design",
-              "text": "Tip L, ring R, sleeve return.",
-              "missing": [],
-              "status": "specified"
-            },
-            "printed": true
-          }
+          "BETTY:NRJ6HF_Panel"
         ],
-        "review": [],
-        "design": "",
-        "lines": [
-          "J1",
-          "  - Leave switches open.",
-          "  - Tip L, ring R,",
-          "    sleeve return."
-        ]
-      },
-      "symbol": {
-        "family": "Connector_Audio:NRJ6HF",
-        "units": [
-          {
-            "groups": [
-              "Connector_Audio:NRJ6HF"
-            ],
-            "unit": 1,
-            "mirrored": false,
-            "left": [],
-            "right": [
-              "R",
-              "RN",
-              "S",
-              "SN",
-              "T",
-              "TN"
-            ],
-            "power": [],
-            "ground": []
-          }
-        ],
-        "mirrored": false
-      },
-      "localCandidates": 1,
-      "sourceIssues": []
-    },
-    {
-      "id": "J2",
-      "renderer": "device",
-      "box": [
-        40.64,
-        68.58
-      ],
-      "missingRatings": {},
-      "references": [
-        "J2"
-      ],
-      "partFacts": {
         "J2": [
           "S3B-PH-SM4-TB",
           "Connector_JST:JST_PH_S3B-PH-SM4-TB_1x03-1MP_P2.00mm_Horizontal"
+        ],
+        "J3": [
+          "B3B-ZR",
+          "Connector_JST:JST_ZH_B3B-ZR_1x03_P1.50mm_Vertical"
+        ],
+        "RV1": [
+          "PTV09A-7020F-B103",
+          "BETTY:PTV09A-7"
         ]
       },
-      "sourceComponents": 1,
-      "sourceTerminals": 4,
+      "sourceComponents": 4,
+      "sourceTerminals": 17,
+      "pinNetworks": [],
       "bendExits": [],
       "routedPorts": [],
       "labelRepairs": [],
       "reading": {
-        "notes": [
-          {
-            "kind": "pcb",
-            "text": "J2  /  Mate before fitting nut.",
-            "references": [
-              "J2"
-            ],
-            "evidence": {
-              "ref": "J2",
-              "kind": "pcb",
-              "text": "Mate before fitting nut.",
-              "missing": [],
-              "status": "specified"
-            },
-            "printed": true
-          },
-          {
-            "kind": "design",
-            "text": "J2  /  Pin 2 returns to MAIN.",
-            "references": [
-              "J2"
-            ],
-            "evidence": {
-              "ref": "J2",
-              "kind": "design",
-              "text": "Pin 2 returns to MAIN.",
-              "missing": [],
-              "status": "specified"
-            },
-            "printed": true
-          }
-        ],
+        "notes": [],
         "review": [],
         "design": "",
-        "lines": [
-          "J2",
-          "  - PCB   Mate before",
-          "    fitting nut.",
-          "  - Pin 2 returns",
-          "    to MAIN."
-        ]
-      },
-      "symbol": {
-        "family": "Connector_Generic_MountingPin:Conn_01x03_MountingPin",
-        "units": [
-          {
-            "groups": [
-              "Connector_Generic_MountingPin:Conn_01x03_MountingPin"
-            ],
-            "unit": 1,
-            "mirrored": false,
-            "left": [
-              "1",
-              "2",
-              "3"
-            ],
-            "right": [],
-            "power": [],
-            "ground": [
-              "MP"
-            ]
-          }
-        ],
-        "mirrored": false
+        "lines": []
       },
       "localCandidates": 1,
       "sourceIssues": []
@@ -350,120 +237,33 @@
     {
       "sheet": "BETTY-HP",
       "page": 1,
-      "title": "PHONES / stereo TRS",
+      "title": "PHONES and LEVEL   /   two independent cables to MAIN",
       "titles": [
-        "PHONES / stereo TRS"
+        "PHONES and LEVEL   /   two independent cables to MAIN"
       ],
       "blocks": [
-        "J1"
+        "RV1"
       ],
       "references": [
-        "J1"
+        "J1",
+        "J2",
+        "J3",
+        "RV1"
       ],
       "nets": [
         "HP_L",
         "HP_R",
-        "HP_RETURN"
+        "HP_RETURN",
+        "LEVEL_LOW",
+        "LEVEL_REF",
+        "LEVEL_WIPER"
       ],
-      "notes": [
-        {
-          "kind": "design",
-          "text": "J1  /  Leave switches open.",
-          "references": [
-            "J1"
-          ],
-          "evidence": {
-            "ref": "J1",
-            "kind": "design",
-            "text": "Leave switches open.",
-            "missing": [],
-            "status": "specified"
-          },
-          "printed": true
-        },
-        {
-          "kind": "design",
-          "text": "J1  /  Tip L, ring R, sleeve return.",
-          "references": [
-            "J1"
-          ],
-          "evidence": {
-            "ref": "J1",
-            "kind": "design",
-            "text": "Tip L, ring R, sleeve return.",
-            "missing": [],
-            "status": "specified"
-          },
-          "printed": true
-        }
-      ],
+      "notes": [],
       "rect": [
-        100.33,
-        59.69,
-        44.45,
-        71.12
-      ],
-      "pageSize": [
-        297,
-        210
-      ],
-      "reason": "single block"
-    },
-    {
-      "sheet": "BETTY-HP",
-      "page": 1,
-      "title": "W03 / MAIN J103",
-      "titles": [
-        "W03 / MAIN J103"
-      ],
-      "blocks": [
-        "J2"
-      ],
-      "references": [
-        "J2"
-      ],
-      "nets": [
-        "HP_L",
-        "HP_R",
-        "HP_RETURN"
-      ],
-      "notes": [
-        {
-          "kind": "pcb",
-          "text": "J2  /  Mate before fitting nut.",
-          "references": [
-            "J2"
-          ],
-          "evidence": {
-            "ref": "J2",
-            "kind": "pcb",
-            "text": "Mate before fitting nut.",
-            "missing": [],
-            "status": "specified"
-          },
-          "printed": true
-        },
-        {
-          "kind": "design",
-          "text": "J2  /  Pin 2 returns to MAIN.",
-          "references": [
-            "J2"
-          ],
-          "evidence": {
-            "ref": "J2",
-            "kind": "design",
-            "text": "Pin 2 returns to MAIN.",
-            "missing": [],
-            "status": "specified"
-          },
-          "printed": true
-        }
-      ],
-      "rect": [
-        154.94,
-        59.69,
         40.64,
-        71.12
+        52.07,
+        214.63,
+        86.36
       ],
       "pageSize": [
         297,
@@ -477,10 +277,10 @@
       {
         "sheet": "BETTY-HP",
         "paper": "A4",
-        "parts": 2,
-        "pins": 10,
-        "frames": 2,
-        "frameFill": 0.18,
+        "parts": 4,
+        "pins": 17,
+        "frames": 1,
+        "frameFill": 0.551,
         "portrait": false,
         "reviewFit": {
           "viewportPx": [
@@ -495,11 +295,11 @@
       }
     ],
     "paths": {
-      "measuredLinks": 3,
+      "measuredLinks": 6,
       "bypassChecked": 0,
       "hiddenPairs": 0,
       "bypassWithWire": 0,
-      "extraWireMm": 30.48,
+      "extraWireMm": 73.66,
       "issues": 0,
       "actions": []
     },
@@ -515,9 +315,9 @@
       "meetsTarget": true,
       "zoomForTarget": 1
     },
-    "physicalParts": 2,
-    "physicalPins": 10,
-    "signalCount": 3,
+    "physicalParts": 4,
+    "physicalPins": 17,
+    "signalCount": 0,
     "sheetSignals": [],
     "fallbackSignals": [],
     "partialSignals": [],
@@ -528,20 +328,19 @@
     "untracedMemory": [],
     "preferredPairs": 0,
     "splitPairs": [],
-    "wireCrossings": 2,
-    "drawnWireMm": 232.41,
+    "wireCrossings": 0,
+    "drawnWireMm": 469.9,
     "printedConflicts": 0
   },
   "planning": {
-    "rationale": "One A4 sheet holds 2 parts. With an A4 limit, a 1.27 mm label is about 6.53 px at the smallest whole-page view on a 1920 x 1080 display. The selected drawing has 0 label fallbacks, 0 print conflicts and 2 wire crossings.",
+    "rationale": "One A4 sheet holds 4 parts. With an A4 limit, a 1.27 mm label is about 6.53 px at the smallest whole-page view on a 1920 x 1080 display. The compact drawing passed layout and connectivity checks, so the search stopped early. The selected drawing has 0 label fallbacks, 0 print conflicts and 0 wire crossings.",
     "selected": "flat",
     "alternatives": [
       {
         "choice": "flat",
         "groups": [
           [
-            "J1",
-            "J2"
+            "RV1"
           ]
         ],
         "proposal": 0,
@@ -550,10 +349,10 @@
             {
               "sheet": "BETTY-HP",
               "paper": "A4",
-              "parts": 2,
-              "pins": 10,
-              "frames": 2,
-              "frameFill": 0.18,
+              "parts": 4,
+              "pins": 17,
+              "frames": 1,
+              "frameFill": 0.551,
               "portrait": false,
               "reviewFit": {
                 "viewportPx": [
@@ -568,11 +367,11 @@
             }
           ],
           "paths": {
-            "measuredLinks": 3,
+            "measuredLinks": 6,
             "bypassChecked": 0,
             "hiddenPairs": 0,
             "bypassWithWire": 0,
-            "extraWireMm": 30.48,
+            "extraWireMm": 73.66,
             "issues": 0,
             "actions": []
           },
@@ -588,9 +387,9 @@
             "meetsTarget": true,
             "zoomForTarget": 1
           },
-          "physicalParts": 2,
-          "physicalPins": 10,
-          "signalCount": 3,
+          "physicalParts": 4,
+          "physicalPins": 17,
+          "signalCount": 0,
           "sheetSignals": [],
           "fallbackSignals": [],
           "partialSignals": [],
@@ -601,15 +400,15 @@
           "untracedMemory": [],
           "preferredPairs": 0,
           "splitPairs": [],
-          "wireCrossings": 2,
-          "drawnWireMm": 232.41,
+          "wireCrossings": 0,
+          "drawnWireMm": 469.9,
           "printedConflicts": 0
         },
         "costs": {
           "printedOverlaps": 0,
           "hiddenRatings": 0,
           "readingPaths": 0,
-          "detours": 0.41,
+          "detours": 0.98,
           "screenFit": 0,
           "detachedSupport": 0,
           "splitInputFilters": 0,
@@ -624,145 +423,71 @@
           "isolatedSignals": 0.0,
           "paperSize": 0,
           "splitGroups": 0.0,
-          "wireCrossings": 13,
+          "wireCrossings": 0,
           "largeUnits": 0.0,
           "extraUnits": 0.0,
-          "blockArea": 0.25
+          "blockArea": 0.77
         },
-        "total": 13.66,
+        "total": 1.75,
         "pages": [
           "A4"
         ],
+        "stopReason": "Single compact sheet passed all drawing and connectivity checks",
         "plots": [
           "svg/BETTY-HP.svg"
         ]
       }
     ],
-    "pruned": [
-      {
-        "choice": "2 sections",
-        "groups": [
-          [
-            "J1"
-          ],
-          [
-            "J2"
-          ]
-        ],
-        "minimumCost": 56.0,
-        "minimumTerms": {
-          "smallSplit": 18,
-          "additionalPages": 12,
-          "hierarchicalSignals": 12.0,
-          "sparseSheets": 14.0
-        },
-        "crossingSignals": [
-          "HP_L",
-          "HP_R",
-          "HP_RETURN"
-        ],
-        "comparedTo": "flat",
-        "measuredCost": 13.66,
-        "reason": "Even perfect routing and full sheet use cannot improve the measured score."
-      }
-    ],
+    "pruned": [],
     "continuedGroups": [],
-    "proposed": 2
+    "proposed": 1
   },
   "placement": {
     "scope": "Schematic grouping suggestions. Placement coordinates, copper and physical clearances remain open.",
     "bypassReview": [],
     "groups": [
       {
-        "id": "493d650d8d15",
-        "name": "PHONES / stereo TRS",
+        "id": "3b920b67ceca",
+        "name": "PHONES and LEVEL   /   two independent cables to MAIN",
         "blocks": [
-          "J1"
+          "RV1"
         ],
         "anchors": [
-          "J1"
+          "RV1",
+          "J1",
+          "J2",
+          "J3"
         ],
         "references": [
-          "J1"
+          "J1",
+          "J2",
+          "J3",
+          "RV1"
         ],
         "circuitSheets": [
           "BETTY-HP"
         ],
-        "interfaces": {
-          "HP_L": [
-            "J2"
-          ],
-          "HP_R": [
-            "J2"
-          ],
-          "HP_RETURN": [
-            "J2"
-          ]
-        },
+        "interfaces": {},
         "pcbNotes": [],
-        "pinNetworks": [],
-        "source": "schematic"
-      },
-      {
-        "id": "454763061e4b",
-        "name": "W03 / MAIN J103",
-        "blocks": [
-          "J2"
-        ],
-        "anchors": [
-          "J2"
-        ],
-        "references": [
-          "J2"
-        ],
-        "circuitSheets": [
-          "BETTY-HP"
-        ],
-        "interfaces": {
-          "HP_L": [
-            "J1"
-          ],
-          "HP_R": [
-            "J1"
-          ],
-          "HP_RETURN": [
-            "J1"
-          ]
-        },
-        "pcbNotes": [
-          {
-            "kind": "pcb",
-            "text": "J2  /  Mate before fitting nut.",
-            "references": [
-              "J2"
-            ],
-            "evidence": {
-              "ref": "J2",
-              "kind": "pcb",
-              "text": "Mate before fitting nut.",
-              "missing": [],
-              "status": "specified"
-            },
-            "printed": true
-          }
-        ],
         "pinNetworks": [],
         "source": "schematic"
       }
     ],
     "referenceGroup": {
-      "J1": "493d650d8d15",
-      "J2": "454763061e4b"
+      "J1": "3b920b67ceca",
+      "J2": "3b920b67ceca",
+      "J3": "3b920b67ceca",
+      "RV1": "3b920b67ceca"
     },
     "moduleUnits": [],
     "parallelInterfaces": [],
     "matchingInventories": [],
-    "pageDecision": "One A4 sheet holds 2 parts. With an A4 limit, a 1.27 mm label is about 6.53 px at the smallest whole-page view on a 1920 x 1080 display. The selected drawing has 0 label fallbacks, 0 print conflicts and 2 wire crossings."
+    "pageDecision": "One A4 sheet holds 4 parts. With an A4 limit, a 1.27 mm label is about 6.53 px at the smallest whole-page view on a 1920 x 1080 display. The compact drawing passed layout and connectivity checks, so the search stopped early. The selected drawing has 0 label fallbacks, 0 print conflicts and 0 wire crossings."
   },
   "cache": {
-    "reused": 2,
+    "reused": 0,
     "withinBuild": 0,
-    "stored": 0,
+    "stored": 1,
     "invalid": 0
   },
   "signalPaths": [
@@ -775,12 +500,12 @@
       "groups": [
         {
           "page": 1,
-          "slot": 2,
+          "slot": 0,
           "pins": [
             "J1.T",
             "J2.1"
           ],
-          "segments": 11
+          "segments": 7
         }
       ],
       "unlocated": [],
@@ -795,12 +520,12 @@
       "groups": [
         {
           "page": 1,
-          "slot": 1,
+          "slot": 2,
           "pins": [
             "J1.R",
             "J2.3"
           ],
-          "segments": 11
+          "segments": 3
         }
       ],
       "unlocated": [],
@@ -815,12 +540,72 @@
       "groups": [
         {
           "page": 1,
-          "slot": 0,
+          "slot": 1,
           "pins": [
             "J1.S",
             "J2.2"
           ],
-          "segments": 9
+          "segments": 1
+        }
+      ],
+      "unlocated": [],
+      "path": "continuous wire"
+    },
+    {
+      "net": "/LEVEL_LOW",
+      "pins": {
+        "J3.1": "Pin_1_1",
+        "RV1.1": "LOW_1"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 3,
+          "pins": [
+            "J3.1",
+            "RV1.1"
+          ],
+          "segments": 3
+        }
+      ],
+      "unlocated": [],
+      "path": "continuous wire"
+    },
+    {
+      "net": "/LEVEL_REF",
+      "pins": {
+        "J3.3": "Pin_3_3",
+        "RV1.3": "REF_3"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 5,
+          "pins": [
+            "J3.3",
+            "RV1.3"
+          ],
+          "segments": 3
+        }
+      ],
+      "unlocated": [],
+      "path": "continuous wire"
+    },
+    {
+      "net": "/LEVEL_WIPER",
+      "pins": {
+        "J3.2": "Pin_2_2",
+        "RV1.2": "W_2"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 4,
+          "pins": [
+            "J3.2",
+            "RV1.2"
+          ],
+          "segments": 2
         }
       ],
       "unlocated": [],
@@ -834,7 +619,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 3,
+          "slot": 6,
           "pins": [
             "J1.RN"
           ],
@@ -853,7 +638,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 4,
+          "slot": 7,
           "pins": [
             "J1.SN"
           ],
@@ -872,7 +657,7 @@
       "groups": [
         {
           "page": 1,
-          "slot": 5,
+          "slot": 8,
           "pins": [
             "J1.TN"
           ],
@@ -891,9 +676,28 @@
       "groups": [
         {
           "page": 1,
-          "slot": 6,
+          "slot": 9,
           "pins": [
             "J2.MP"
+          ],
+          "segments": 0,
+          "noConnect": true
+        }
+      ],
+      "unlocated": [],
+      "path": "no connect"
+    },
+    {
+      "net": "unconnected-(RV1-PadMP)",
+      "pins": {
+        "RV1.MP": "MP_MP"
+      },
+      "groups": [
+        {
+          "page": 1,
+          "slot": 10,
+          "pins": [
+            "RV1.MP"
           ],
           "segments": 0,
           "noConnect": true
@@ -905,22 +709,33 @@
   ],
   "libraries": {
     "symbols": {
-      "Studio_Connector": 2
+      "Studio_BETTY": 1,
+      "Studio_Connector": 3
     },
     "conflictingLibraries": [],
-    "headers": []
+    "headers": [
+      {
+        "sheet": "BETTY-HP.kicad_sch",
+        "reference": "J3",
+        "library": "Studio_Connector:Conn_01x03",
+        "family": "Connector_Generic:Conn_01x03",
+        "signature": "d7d46dad8d93abb7077effd17b72bd3663c34c1b053c001f872c4b2dc1437a9d",
+        "verified": true,
+        "expected": "d7d46dad8d93abb7077effd17b72bd3663c34c1b053c001f872c4b2dc1437a9d"
+      }
+    ]
   },
   "nativeRuns": {
-    "starts": 1,
+    "starts": 2,
     "jobs": {
-      "netlist": 1,
-      "svg": 1
+      "netlist": 2,
+      "svg": 2
     },
-    "seconds": 1.3567,
+    "seconds": 2.0205,
     "fallbacks": []
   },
   "drawingSHA256": {
-    "BETTY-HP.kicad_sch": "750d443ac233e8073e713321c9a80409eaedbd94c8fce734cb1c56719e46729e",
+    "BETTY-HP.kicad_sch": "1668811fa4aa36f45074c09440b6d6f34f0edaf0e3b2027729cb9e8643ed2a94",
     "BETTY-HP.kicad_pro": "0e96a4b6cdc11f7ebaf307fca62ba7f2799f1aa252e7785a3332380a59e3cc26"
   },
   "plots": [

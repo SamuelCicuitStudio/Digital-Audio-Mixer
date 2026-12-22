@@ -19,16 +19,16 @@ class MainActivity : FlutterActivity() {
                     return@setMethodCallHandler
                 }
                 val name = call.argument<String>("name")
-                val bytes = call.argument<String>("text")?.toByteArray(Charsets.UTF_8)
+                val bytes = call.argument<ByteArray>("bytes")
                 if (pending != null || name == null || bytes == null || bytes.size > 524288 ||
-                    !Regex("[a-zA-Z0-9 _-]{1,48}[.]betty[.]json").matches(name)) {
+                    !Regex("[a-zA-Z0-9 _-]{1,48}[.]betty").matches(name)) {
                     result.error("invalid", "Invalid or busy export", null)
                     return@setMethodCallHandler
                 }
                 pending = Pair(bytes, result)
                 val intent = Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
                     addCategory(Intent.CATEGORY_OPENABLE)
-                    type = "application/json"
+                    type = "application/octet-stream"
                     putExtra(Intent.EXTRA_TITLE, name)
                 }
                 try {

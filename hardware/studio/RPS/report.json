@@ -42,16 +42,16 @@
       "banner": true,
       "positions": {
         "J1": [
-          59.69,
-          53.34
+          55.88,
+          55.88
         ],
         "A1": [
-          116.84,
-          53.34
+          118.11,
+          55.88
         ],
         "J2": [
-          195.58,
-          53.34
+          196.85,
+          55.88
         ]
       },
       "functionalGroups": [],
@@ -66,10 +66,10 @@
         0,
         -2,
         0,
-        114.3,
+        124.46,
         0,
-        0.6687,
-        14573,
+        0.6928,
+        14168,
         0
       ],
       "directLinks": [
@@ -87,8 +87,8 @@
               "A1.IN3",
               "J1.3"
             ],
-            "spanMm": 63.5,
-            "wireMm": 63.5,
+            "spanMm": 68.58,
+            "wireMm": 68.58,
             "extraMm": 0.0
           },
           {
@@ -97,8 +97,8 @@
               "A1.IN1",
               "J1.1"
             ],
-            "spanMm": 63.5,
-            "wireMm": 63.5,
+            "spanMm": 68.58,
+            "wireMm": 68.58,
             "extraMm": 0.0
           }
         ],
@@ -132,8 +132,8 @@
         "sheets": 0,
         "sheetPins": 0,
         "rectangles": 3,
-        "notes": 22,
-        "drawnWireMm": 177.8,
+        "notes": 18,
+        "drawnWireMm": 187.96,
         "wireCrossings": 0,
         "namedBusBranches": 0,
         "wiredPinGroups": 4
@@ -141,7 +141,7 @@
       "inkReview": {
         "svg": "BETTY-RPS.svg",
         "status": "clear",
-        "texts": 81,
+        "texts": 77,
         "wireSegments": 28,
         "warnings": [],
         "coverage": {
@@ -160,8 +160,8 @@
       "id": "J1",
       "renderer": "device",
       "box": [
-        49.53,
-        69.85
+        54.61,
+        64.77
       ],
       "missingRatings": {},
       "references": [
@@ -182,14 +182,14 @@
         "notes": [
           {
             "kind": "design",
-            "text": "J1  /  IEC C14 + rocker / KEB2 4302.2002  /  see C1 / entry study",
+            "text": "J1  /  1 neutral. 3 line. No CN1.2.  /  see C1 / entry study",
             "references": [
               "J1"
             ],
             "evidence": {
               "kind": "design",
               "ref": "J1",
-              "text": "IEC C14 + rocker / KEB2 4302.2002",
+              "text": "1 neutral. 3 line. No CN1.2.",
               "source": "C1 / entry study",
               "missing": [],
               "status": "specified"
@@ -198,14 +198,14 @@
           },
           {
             "kind": "design",
-            "text": "J1  /  One AC cord. CN1.2 absent.  /  see C1 / entry study",
+            "text": "J1  /  One C14 inlet / KEB2 4302.2002  /  see C1 / entry study",
             "references": [
               "J1"
             ],
             "evidence": {
               "kind": "design",
               "ref": "J1",
-              "text": "One AC cord. CN1.2 absent.",
+              "text": "One C14 inlet / KEB2 4302.2002",
               "source": "C1 / entry study",
               "missing": [],
               "status": "specified"
@@ -217,11 +217,10 @@
         "design": "",
         "lines": [
           "J1",
-          "  - IEC C14 + rocker / KEB2",
+          "  - 1 neutral. 3 line. No",
+          "    CN1.2.   [C1 / entry study]",
+          "  - One C14 inlet / KEB2",
           "    4302.2002",
-          "    [C1 / entry study]",
-          "  - One AC cord.",
-          "    CN1.2 absent.",
           "    [C1 / entry study]"
         ]
       },
@@ -253,7 +252,7 @@
       "renderer": "device",
       "box": [
         71.12,
-        82.55
+        77.47
       ],
       "missingRatings": {},
       "references": [
@@ -274,14 +273,14 @@
         "notes": [
           {
             "kind": "design",
-            "text": "A1  /  24 V DC / 2.71 A / 65 W nominal.  /  see RPS-65 p4 / C1 W09 study",
+            "text": "A1  /  24 V DC / 2.71 A. No AC link.  /  see RPS-65 p4 / C1 W09 study",
             "references": [
               "A1"
             ],
             "evidence": {
               "kind": "design",
               "ref": "A1",
-              "text": "24 V DC / 2.71 A / 65 W nominal.",
+              "text": "24 V DC / 2.71 A. No AC link.",
               "source": "RPS-65 p4 / C1 W09 study",
               "missing": [],
               "status": "specified"
@@ -290,14 +289,14 @@
           },
           {
             "kind": "design",
-            "text": "A1  /  Do not energize. Verify PE and protection.  /  see RPS-65 p4 / C1 W09 study",
+            "text": "A1  /  HOLD. Check PE and protection.  /  see RPS-65 p4 / C1 W09 study",
             "references": [
               "A1"
             ],
             "evidence": {
               "kind": "design",
               "ref": "A1",
-              "text": "Do not energize. Verify PE and protection.",
+              "text": "HOLD. Check PE and protection.",
               "source": "RPS-65 p4 / C1 W09 study",
               "missing": [],
               "status": "specified"
@@ -309,9 +308,8 @@
         "design": "",
         "lines": [
           "A1",
-          "  - 24 V DC / 2.71 A / 65 W nominal.",
-          "  - Do not energize. Verify PE",
-          "    and protection."
+          "  - 24 V DC / 2.71 A. No AC link.",
+          "  - HOLD. Check PE and protection."
         ]
       },
       "symbol": {
@@ -358,8 +356,8 @@
       "id": "J2",
       "renderer": "device",
       "box": [
-        40.64,
-        72.39
+        41.91,
+        62.23
       ],
       "missingRatings": {},
       "references": [
@@ -380,14 +378,14 @@
         "notes": [
           {
             "kind": "design",
-            "text": "J2  /  To MAIN J109. Leave 1 and 4 empty.  /  see RPS-65 p4 / C1 W09 study",
+            "text": "J2  /  1 and 4 empty on harness only.  /  see RPS-65 p4 / C1 W09 study",
             "references": [
               "J2"
             ],
             "evidence": {
               "kind": "design",
               "ref": "J2",
-              "text": "To MAIN J109. Leave 1 and 4 empty.",
+              "text": "1 and 4 empty on harness only.",
               "source": "RPS-65 p4 / C1 W09 study",
               "missing": [],
               "status": "specified"
@@ -396,14 +394,14 @@
           },
           {
             "kind": "design",
-            "text": "J2  /  Verify crimp rating and polarity.  /  see RPS-65 p4 / C1 W09 study",
+            "text": "J2  /  2 to J109.1 (+24 V). 3 to J109.2 (0 V).  /  see RPS-65 p4 / C1 W09 study",
             "references": [
               "J2"
             ],
             "evidence": {
               "kind": "design",
               "ref": "J2",
-              "text": "Verify crimp rating and polarity.",
+              "text": "2 to J109.1 (+24 V). 3 to J109.2 (0 V).",
               "source": "RPS-65 p4 / C1 W09 study",
               "missing": [],
               "status": "specified"
@@ -415,12 +413,10 @@
         "design": "",
         "lines": [
           "J2",
-          "  - To MAIN",
-          "    J109. Leave 1",
-          "    and 4 empty.",
-          "  - Verify crimp",
-          "    rating and",
-          "    polarity."
+          "  - 1 and 4 empty on",
+          "    harness only.",
+          "  - 2 to J109.1 (+24 V).",
+          "    3 to J109.2 (0 V)."
         ]
       },
       "symbol": {
@@ -452,9 +448,9 @@
     {
       "sheet": "BETTY-RPS",
       "page": 1,
-      "title": "CN1 mate / AC boundary",
+      "title": "CN1 mate / switched inlet",
       "titles": [
-        "CN1 mate / AC boundary"
+        "CN1 mate / switched inlet"
       ],
       "blocks": [
         "J1"
@@ -469,14 +465,14 @@
       "notes": [
         {
           "kind": "design",
-          "text": "J1  /  IEC C14 + rocker / KEB2 4302.2002  /  see C1 / entry study",
+          "text": "J1  /  1 neutral. 3 line. No CN1.2.  /  see C1 / entry study",
           "references": [
             "J1"
           ],
           "evidence": {
             "kind": "design",
             "ref": "J1",
-            "text": "IEC C14 + rocker / KEB2 4302.2002",
+            "text": "1 neutral. 3 line. No CN1.2.",
             "source": "C1 / entry study",
             "missing": [],
             "status": "specified"
@@ -485,14 +481,14 @@
         },
         {
           "kind": "design",
-          "text": "J1  /  One AC cord. CN1.2 absent.  /  see C1 / entry study",
+          "text": "J1  /  One C14 inlet / KEB2 4302.2002  /  see C1 / entry study",
           "references": [
             "J1"
           ],
           "evidence": {
             "kind": "design",
             "ref": "J1",
-            "text": "One AC cord. CN1.2 absent.",
+            "text": "One C14 inlet / KEB2 4302.2002",
             "source": "C1 / entry study",
             "missing": [],
             "status": "specified"
@@ -501,10 +497,10 @@
         }
       ],
       "rect": [
-        59.69,
-        53.34,
-        49.53,
-        74.93
+        55.88,
+        55.88,
+        54.61,
+        69.85
       ],
       "pageSize": [
         297,
@@ -515,9 +511,9 @@
     {
       "sheet": "BETTY-RPS",
       "page": 1,
-      "title": "Purchased AC to DC module",
+      "title": "A1 / purchased supply",
       "titles": [
-        "Purchased AC to DC module"
+        "A1 / purchased supply"
       ],
       "blocks": [
         "A1"
@@ -534,14 +530,14 @@
       "notes": [
         {
           "kind": "design",
-          "text": "A1  /  24 V DC / 2.71 A / 65 W nominal.  /  see RPS-65 p4 / C1 W09 study",
+          "text": "A1  /  24 V DC / 2.71 A. No AC link.  /  see RPS-65 p4 / C1 W09 study",
           "references": [
             "A1"
           ],
           "evidence": {
             "kind": "design",
             "ref": "A1",
-            "text": "24 V DC / 2.71 A / 65 W nominal.",
+            "text": "24 V DC / 2.71 A. No AC link.",
             "source": "RPS-65 p4 / C1 W09 study",
             "missing": [],
             "status": "specified"
@@ -550,14 +546,14 @@
         },
         {
           "kind": "design",
-          "text": "A1  /  Do not energize. Verify PE and protection.  /  see RPS-65 p4 / C1 W09 study",
+          "text": "A1  /  HOLD. Check PE and protection.  /  see RPS-65 p4 / C1 W09 study",
           "references": [
             "A1"
           ],
           "evidence": {
             "kind": "design",
             "ref": "A1",
-            "text": "Do not energize. Verify PE and protection.",
+            "text": "HOLD. Check PE and protection.",
             "source": "RPS-65 p4 / C1 W09 study",
             "missing": [],
             "status": "specified"
@@ -566,10 +562,10 @@
         }
       ],
       "rect": [
-        116.84,
-        53.34,
+        118.11,
+        55.88,
         71.12,
-        82.55
+        77.47
       ],
       "pageSize": [
         297,
@@ -580,9 +576,9 @@
     {
       "sheet": "BETTY-RPS",
       "page": 1,
-      "title": "W09 / CN2 mate",
+      "title": "W09 / to MAIN J109",
       "titles": [
-        "W09 / CN2 mate"
+        "W09 / to MAIN J109"
       ],
       "blocks": [
         "J2"
@@ -597,14 +593,14 @@
       "notes": [
         {
           "kind": "design",
-          "text": "J2  /  To MAIN J109. Leave 1 and 4 empty.  /  see RPS-65 p4 / C1 W09 study",
+          "text": "J2  /  1 and 4 empty on harness only.  /  see RPS-65 p4 / C1 W09 study",
           "references": [
             "J2"
           ],
           "evidence": {
             "kind": "design",
             "ref": "J2",
-            "text": "To MAIN J109. Leave 1 and 4 empty.",
+            "text": "1 and 4 empty on harness only.",
             "source": "RPS-65 p4 / C1 W09 study",
             "missing": [],
             "status": "specified"
@@ -613,14 +609,14 @@
         },
         {
           "kind": "design",
-          "text": "J2  /  Verify crimp rating and polarity.  /  see RPS-65 p4 / C1 W09 study",
+          "text": "J2  /  2 to J109.1 (+24 V). 3 to J109.2 (0 V).  /  see RPS-65 p4 / C1 W09 study",
           "references": [
             "J2"
           ],
           "evidence": {
             "kind": "design",
             "ref": "J2",
-            "text": "Verify crimp rating and polarity.",
+            "text": "2 to J109.1 (+24 V). 3 to J109.2 (0 V).",
             "source": "RPS-65 p4 / C1 W09 study",
             "missing": [],
             "status": "specified"
@@ -629,10 +625,10 @@
         }
       ],
       "rect": [
-        195.58,
-        53.34,
-        40.64,
-        72.39
+        196.85,
+        55.88,
+        41.91,
+        62.23
       ],
       "pageSize": [
         297,
@@ -649,7 +645,7 @@
         "parts": 3,
         "pins": 13,
         "frames": 3,
-        "frameFill": 0.372,
+        "frameFill": 0.355,
         "portrait": false,
         "reviewFit": {
           "viewportPx": [
@@ -698,7 +694,7 @@
     "preferredPairs": 0,
     "splitPairs": [],
     "wireCrossings": 0,
-    "drawnWireMm": 177.8,
+    "drawnWireMm": 187.96,
     "printedConflicts": 0
   },
   "planning": {
@@ -723,7 +719,7 @@
               "parts": 3,
               "pins": 13,
               "frames": 3,
-              "frameFill": 0.372,
+              "frameFill": 0.355,
               "portrait": false,
               "reviewFit": {
                 "viewportPx": [
@@ -772,7 +768,7 @@
           "preferredPairs": 0,
           "splitPairs": [],
           "wireCrossings": 0,
-          "drawnWireMm": 177.8,
+          "drawnWireMm": 187.96,
           "printedConflicts": 0
         },
         "costs": {
@@ -797,9 +793,9 @@
           "wireCrossings": 0,
           "largeUnits": 0.0,
           "extraUnits": 0.0,
-          "blockArea": 0.51
+          "blockArea": 0.49
         },
-        "total": 0.51,
+        "total": 0.49,
         "pages": [
           "A4"
         ],
@@ -819,7 +815,7 @@
     "groups": [
       {
         "id": "16a36e86f6fe",
-        "name": "Purchased AC to DC module",
+        "name": "A1 / purchased supply",
         "blocks": [
           "A1"
         ],
@@ -846,7 +842,7 @@
       },
       {
         "id": "493d650d8d15",
-        "name": "CN1 mate / AC boundary",
+        "name": "CN1 mate / switched inlet",
         "blocks": [
           "J1"
         ],
@@ -873,7 +869,7 @@
       },
       {
         "id": "454763061e4b",
-        "name": "W09 / CN2 mate",
+        "name": "W09 / to MAIN J109",
         "blocks": [
           "J2"
         ],
@@ -1093,11 +1089,11 @@
       "netlist": 1,
       "svg": 1
     },
-    "seconds": 1.0479,
+    "seconds": 1.0229,
     "fallbacks": []
   },
   "drawingSHA256": {
-    "BETTY-RPS.kicad_sch": "983fb9f3e06ca461a31485bf3822c21009f298895ef1242fa3aee14d5f5db276",
+    "BETTY-RPS.kicad_sch": "33a1cb9645271a27809c26abb09bda465c5ce6e74b9213032f4a19a97bb265e8",
     "BETTY-RPS.kicad_pro": "d41a8c3ef2aec545167a46f1601cf7bc867f0f661d6d9224138d077c991d7eb4"
   },
   "plots": [

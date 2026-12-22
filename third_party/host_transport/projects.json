@@ -3,19 +3,31 @@
     "name": "antmicro",
     "repository": "antmicro/thunderbolt-pcie-adapter",
     "commit": "0ae5bbe967dff2b973bcf84522a081cee28a156c",
-    "select": "^(LICENSE|NOTICE|README.md|[^/]+\\.kicad_(sch|pcb|pro)|fp-lib-table|sym-lib-table|img/.*png|doc/.*\\.pdf)$"
+    "select": ".*"
   },
   {
     "name": "openchips",
     "repository": "openchips/JITx-ASM2464PDX_design",
     "commit": "0ef6ff9c09ce494f2fef8ad62c931fc61d817662",
-    "select": "^(LICENSE|README.*|.*\\.stanza|.*\\.proj|.*\\.toml|.*\\.sch)$"
+    "select": ".*"
+  },
+  {
+    "name": "openchips-v2",
+    "repository": "openchips/ASM2464PDX_v2",
+    "commit": "745524768c46d20bc4f43228f5a059169114834a",
+    "select": ".*"
+  },
+  {
+    "name": "pd-test",
+    "repository": "a-little-wifi/ASM2464PD-test",
+    "commit": "35a5ef7008b2bfee73c337c96b3437d4665330be",
+    "select": ".*"
   },
   {
     "name": "rethunder",
     "repository": "ReisWeirdStuff/ReThunder",
     "commit": "ed8fd629235ccf76c2345df0c012e6a55ba20bc5",
-    "select": "^(LICENSE|readme.md|device/.*)$"
+    "select": ".*"
   },
   {
     "name": "amd-xdma",

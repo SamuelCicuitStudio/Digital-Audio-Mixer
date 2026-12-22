@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "BETTY-HP",
-  "revision": "C1",
+  "revision": "C2",
   "origin": "studio",
   "status": "pending",
   "checks": {
@@ -14,11 +14,11 @@
   "components": {
     "J1": {
       "value": "NRJ6HF",
-      "footprint": "Connector_Audio:Jack_6.35mm_Neutrik_NRJ6HF_Horizontal",
+      "footprint": "BETTY:NRJ6HF_Panel",
       "frames": [
-        "frame-61e0da677bf54f"
+        "frame-04aba309170704"
       ],
-      "owner": "frame-61e0da677bf54f",
+      "owner": "frame-04aba309170704",
       "pins": {
         "T": {
           "net": "/HP_L",
@@ -53,18 +53,19 @@
       },
       "onBoard": true,
       "footprintStatus": "not_checked",
-      "page": 2,
+      "page": 3,
       "pages": [
-        2
+        2,
+        3
       ]
     },
     "J2": {
       "value": "S3B-PH-SM4-TB",
       "footprint": "Connector_JST:JST_PH_S3B-PH-SM4-TB_1x03-1MP_P2.00mm_Horizontal",
       "frames": [
-        "frame-08972e89a1f671"
+        "frame-04aba309170704"
       ],
-      "owner": "frame-08972e89a1f671",
+      "owner": "frame-04aba309170704",
       "pins": {
         "1": {
           "net": "/HP_L",
@@ -91,23 +92,96 @@
       "footprintStatus": "not_checked",
       "page": 3,
       "pages": [
+        2,
         3
+      ]
+    },
+    "J3": {
+      "value": "B3B-ZR",
+      "footprint": "Connector_JST:JST_ZH_B3B-ZR_1x03_P1.50mm_Vertical",
+      "frames": [
+        "frame-04aba309170704"
+      ],
+      "owner": "frame-04aba309170704",
+      "pins": {
+        "1": {
+          "net": "/LEVEL_LOW",
+          "function": "Pin_1_1",
+          "type": "passive"
+        },
+        "3": {
+          "net": "/LEVEL_REF",
+          "function": "Pin_3_3",
+          "type": "passive"
+        },
+        "2": {
+          "net": "/LEVEL_WIPER",
+          "function": "Pin_2_2",
+          "type": "passive"
+        }
+      },
+      "onBoard": true,
+      "footprintStatus": "not_checked",
+      "page": 4,
+      "pages": [
+        2,
+        4
+      ]
+    },
+    "RV1": {
+      "value": "PTV09A-7020F-B103",
+      "footprint": "BETTY:PTV09A-7",
+      "frames": [
+        "frame-04aba309170704"
+      ],
+      "owner": "frame-04aba309170704",
+      "pins": {
+        "1": {
+          "net": "/LEVEL_LOW",
+          "function": "LOW_1",
+          "type": "passive"
+        },
+        "3": {
+          "net": "/LEVEL_REF",
+          "function": "REF_3",
+          "type": "passive"
+        },
+        "2": {
+          "net": "/LEVEL_WIPER",
+          "function": "W_2",
+          "type": "passive"
+        },
+        "MP": {
+          "net": "unconnected-(RV1-PadMP)",
+          "function": "MP_MP",
+          "type": "passive+no_connect"
+        }
+      },
+      "onBoard": true,
+      "footprintStatus": "not_checked",
+      "page": 4,
+      "pages": [
+        2,
+        4
       ]
     }
   },
   "coverage": {
     "expectedReferences": [
       "J1",
-      "J2"
+      "J2",
+      "J3",
+      "RV1"
     ],
     "coveredReferences": [
       "J1",
-      "J2"
+      "J2",
+      "J3",
+      "RV1"
     ],
     "omittedReferences": [],
     "expectedFrames": [
-      "frame-61e0da677bf54f",
-      "frame-08972e89a1f671"
+      "frame-04aba309170704"
     ],
     "complete": true
   },
@@ -116,126 +190,33 @@
     {
       "sheet": "BETTY-HP",
       "page": 1,
-      "title": "PHONES / stereo TRS",
+      "title": "PHONES and LEVEL   /   two independent cables to MAIN",
       "titles": [
-        "PHONES / stereo TRS"
+        "PHONES and LEVEL   /   two independent cables to MAIN"
       ],
       "blocks": [
-        "J1"
+        "RV1"
       ],
       "references": [
-        "J1"
+        "J1",
+        "J2",
+        "J3",
+        "RV1"
       ],
       "nets": [
         "HP_L",
         "HP_R",
-        "HP_RETURN"
+        "HP_RETURN",
+        "LEVEL_LOW",
+        "LEVEL_REF",
+        "LEVEL_WIPER"
       ],
-      "notes": [
-        {
-          "kind": "design",
-          "text": "J1  /  Leave switches open.",
-          "references": [
-            "J1"
-          ],
-          "evidence": {
-            "ref": "J1",
-            "kind": "design",
-            "text": "Leave switches open.",
-            "missing": [],
-            "status": "specified"
-          },
-          "printed": true
-        },
-        {
-          "kind": "design",
-          "text": "J1  /  Tip L, ring R, sleeve return.",
-          "references": [
-            "J1"
-          ],
-          "evidence": {
-            "ref": "J1",
-            "kind": "design",
-            "text": "Tip L, ring R, sleeve return.",
-            "missing": [],
-            "status": "specified"
-          },
-          "printed": true
-        }
-      ],
+      "notes": [],
       "rect": [
-        100.33,
-        59.69,
-        44.45,
-        71.12
-      ],
-      "pageSize": [
-        297,
-        210
-      ],
-      "reason": "single block",
-      "supportPairs": [],
-      "id": "frame-61e0da677bf54f",
-      "unassignedFootprints": [],
-      "unverifiedFootprints": [
-        "J1"
-      ]
-    },
-    {
-      "sheet": "BETTY-HP",
-      "page": 1,
-      "title": "W03 / MAIN J103",
-      "titles": [
-        "W03 / MAIN J103"
-      ],
-      "blocks": [
-        "J2"
-      ],
-      "references": [
-        "J2"
-      ],
-      "nets": [
-        "HP_L",
-        "HP_R",
-        "HP_RETURN"
-      ],
-      "notes": [
-        {
-          "kind": "pcb",
-          "text": "J2  /  Mate before fitting nut.",
-          "references": [
-            "J2"
-          ],
-          "evidence": {
-            "ref": "J2",
-            "kind": "pcb",
-            "text": "Mate before fitting nut.",
-            "missing": [],
-            "status": "specified"
-          },
-          "printed": true
-        },
-        {
-          "kind": "design",
-          "text": "J2  /  Pin 2 returns to MAIN.",
-          "references": [
-            "J2"
-          ],
-          "evidence": {
-            "ref": "J2",
-            "kind": "design",
-            "text": "Pin 2 returns to MAIN.",
-            "missing": [],
-            "status": "specified"
-          },
-          "printed": true
-        }
-      ],
-      "rect": [
-        154.94,
-        59.69,
         40.64,
-        71.12
+        52.07,
+        214.63,
+        86.36
       ],
       "pageSize": [
         297,
@@ -243,10 +224,13 @@
       ],
       "reason": "single block",
       "supportPairs": [],
-      "id": "frame-08972e89a1f671",
+      "id": "frame-04aba309170704",
       "unassignedFootprints": [],
       "unverifiedFootprints": [
-        "J2"
+        "J1",
+        "J2",
+        "J3",
+        "RV1"
       ]
     }
   ],
@@ -308,11 +292,11 @@
   "sourcePDF": "../handoff/BETTY-HP.pdf",
   "fingerprints": {
     "native": {
-      "BETTY-HP.kicad_sch": "750d443ac233e8073e713321c9a80409eaedbd94c8fce734cb1c56719e46729e",
+      "BETTY-HP.kicad_sch": "1668811fa4aa36f45074c09440b6d6f34f0edaf0e3b2027729cb9e8643ed2a94",
       "BETTY-HP.kicad_pro": "0e96a4b6cdc11f7ebaf307fca62ba7f2799f1aa252e7785a3332380a59e3cc26"
     },
-    "pdf": "9b16b335aba52c361d924e79d0ea4bb0f5ef356e90db66a63321176ef1d5d311",
-    "netlist": "219801d18a52618ffada096600bf646c5cad02c141dc346d3e3da8350fa06853"
+    "pdf": "ed86cad816a985beb100f91b30c097b8d4732abc8fa01085170f6c3d5477cb22",
+    "netlist": "d86e27b6ca1d2f99a35868d36361b67be500c633c0d77e21e12ef3de87d63d8e"
   },
   "sourceSheets": 1,
   "sheets": [
@@ -322,7 +306,7 @@
       "nativePdfPage": 1,
       "path": "/",
       "file": "BETTY-HP.kicad_sch",
-      "title": "Headphone outlet",
+      "title": "PHONES and LEVEL   /   local stereo cue",
       "pageSize": [
         297,
         210
@@ -340,30 +324,33 @@
       ]
     }
   ],
-  "totalPages": 4,
+  "totalPages": 5,
   "sections": {
     "index": 1,
-    "view": 2,
+    "view": 3,
     "references": 1
   },
   "views": [
     {
-      "frameId": "frame-61e0da677bf54f",
-      "id": "frame-61e0da677bf54f",
+      "frameId": "frame-04aba309170704",
+      "id": "frame-04aba309170704",
       "parentId": null,
-      "kind": "detail",
-      "title": "PHONES / stereo TRS",
+      "kind": "overview",
+      "title": "PHONES and LEVEL   /   two independent cables to MAIN",
       "sourceSheet": "BETTY-HP",
       "sourcePage": 1,
       "geometryChecks": {
-        "protectedObjects": 31,
-        "visibleSymbols": 1,
+        "protectedObjects": 83,
+        "visibleSymbols": 4,
         "clippedObjects": 0,
         "sourceEdgeObjects": 0,
         "toleranceMm": 0.01
       },
       "references": [
-        "J1"
+        "J1",
+        "J2",
+        "J3",
+        "RV1"
       ],
       "contextReferences": [],
       "units": [
@@ -378,124 +365,28 @@
             "T",
             "TN"
           ]
-        }
-      ],
-      "nets": [
-        "HP_L",
-        "HP_R",
-        "HP_RETURN"
-      ],
-      "labelSizePt": 10.9,
-      "continuedWires": 3,
-      "coverage": "complete",
-      "warnings": [],
-      "page": 2,
-      "number": 1,
-      "assemblyNotes": [],
-      "pinMap": [
-        {
-          "terminal": "J1.R",
-          "net": "/HP_R",
-          "display": "HP_R",
-          "peers": [
-            "J2.3"
-          ],
-          "peerPage": 3,
-          "peerTerminal": "J2.3"
         },
-        {
-          "terminal": "J1.RN",
-          "net": "unconnected-(J1-PadRN)",
-          "display": "NC",
-          "peers": [],
-          "peerPage": null,
-          "peerTerminal": null
-        },
-        {
-          "terminal": "J1.S",
-          "net": "/HP_RETURN",
-          "display": "HP_RETURN",
-          "peers": [
-            "J2.2"
-          ],
-          "peerPage": 3,
-          "peerTerminal": "J2.2"
-        },
-        {
-          "terminal": "J1.SN",
-          "net": "unconnected-(J1-PadSN)",
-          "display": "NC",
-          "peers": [],
-          "peerPage": null,
-          "peerTerminal": null
-        },
-        {
-          "terminal": "J1.T",
-          "net": "/HP_L",
-          "display": "HP_L",
-          "peers": [
-            "J2.1"
-          ],
-          "peerPage": 3,
-          "peerTerminal": "J2.1"
-        },
-        {
-          "terminal": "J1.TN",
-          "net": "unconnected-(J1-PadTN)",
-          "display": "NC",
-          "peers": [],
-          "peerPage": null,
-          "peerTerminal": null
-        }
-      ],
-      "sourceRectPt": [
-        282.13437,
-        166.93801,
-        412.67077,
-        373.08052
-      ],
-      "drawingRectPt": [
-        362.43106,
-        93.0,
-        757.56894,
-        717.0
-      ],
-      "pinMapPrinted": true,
-      "sourceRect": {
-        "x": 99.53,
-        "y": 58.89,
-        "width": 46.05,
-        "height": 72.72,
-        "units": "mm"
-      },
-      "unverifiedFootprints": [
-        "J1"
-      ],
-      "unassignedFootprints": [],
-      "findings": []
-    },
-    {
-      "frameId": "frame-08972e89a1f671",
-      "id": "frame-08972e89a1f671",
-      "parentId": null,
-      "kind": "detail",
-      "title": "W03 / MAIN J103",
-      "sourceSheet": "BETTY-HP",
-      "sourcePage": 1,
-      "geometryChecks": {
-        "protectedObjects": 24,
-        "visibleSymbols": 1,
-        "clippedObjects": 0,
-        "sourceEdgeObjects": 0,
-        "toleranceMm": 0.01
-      },
-      "references": [
-        "J2"
-      ],
-      "contextReferences": [],
-      "units": [
         {
           "reference": "J2",
+          "unit": 1,
+          "pads": [
+            "1",
+            "2",
+            "3",
+            "MP"
+          ]
+        },
+        {
+          "reference": "J3",
+          "unit": 1,
+          "pads": [
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        {
+          "reference": "RV1",
           "unit": 1,
           "pads": [
             "1",
@@ -508,77 +399,209 @@
       "nets": [
         "HP_L",
         "HP_R",
-        "HP_RETURN"
+        "HP_RETURN",
+        "LEVEL_LOW",
+        "LEVEL_REF",
+        "LEVEL_WIPER"
       ],
-      "labelSizePt": 10.9,
-      "continuedWires": 3,
+      "labelSizePt": 6.12,
+      "continuedWires": 0,
+      "coverage": "complete",
+      "warnings": [],
+      "page": 2,
+      "number": 1,
+      "assemblyNotes": [],
+      "detailPages": [
+        3,
+        4
+      ],
+      "sourceRectPt": [
+        111.28402,
+        143.68813,
+        727.52219,
+        396.3304
+      ],
+      "drawingRectPt": [
+        36.0,
+        190.17307,
+        1084.0,
+        619.82693
+      ],
+      "sourceRect": {
+        "x": 39.25824,
+        "y": 50.68824,
+        "width": 217.39352,
+        "height": 89.12352,
+        "units": "mm"
+      },
+      "unverifiedFootprints": [
+        "J1",
+        "J2",
+        "J3",
+        "RV1"
+      ],
+      "unassignedFootprints": [],
+      "findings": []
+    },
+    {
+      "frameId": "frame-04aba309170704",
+      "id": "frame-04aba309170704-detail-1",
+      "parentId": "frame-04aba309170704",
+      "kind": "subview",
+      "title": "PHONES and LEVEL   /   two independent cables to MAIN   /   J1",
+      "sourceSheet": "BETTY-HP",
+      "sourcePage": 1,
+      "geometryChecks": {
+        "protectedObjects": 33,
+        "visibleSymbols": 2,
+        "clippedObjects": 0,
+        "sourceEdgeObjects": 0,
+        "toleranceMm": 0.01
+      },
+      "references": [
+        "J1",
+        "J2"
+      ],
+      "contextReferences": [],
+      "units": [
+        {
+          "reference": "J1",
+          "unit": 1,
+          "pads": [
+            "R",
+            "RN",
+            "S",
+            "SN",
+            "T",
+            "TN"
+          ]
+        },
+        {
+          "reference": "J2",
+          "unit": 1,
+          "pads": [
+            "1",
+            "2",
+            "3",
+            "MP"
+          ]
+        }
+      ],
+      "nets": [
+        "/HP_L",
+        "/HP_R",
+        "/HP_RETURN"
+      ],
+      "labelSizePt": 14.53,
+      "continuedWires": 2,
       "coverage": "complete",
       "warnings": [],
       "page": 3,
       "number": 2,
       "assemblyNotes": [],
-      "pinMap": [
-        {
-          "terminal": "J2.1",
-          "net": "/HP_L",
-          "display": "HP_L",
-          "peers": [
-            "J1.T"
-          ],
-          "peerPage": 2,
-          "peerTerminal": "J1.T"
-        },
-        {
-          "terminal": "J2.2",
-          "net": "/HP_RETURN",
-          "display": "HP_RETURN",
-          "peers": [
-            "J1.S"
-          ],
-          "peerPage": 2,
-          "peerTerminal": "J1.S"
-        },
-        {
-          "terminal": "J2.3",
-          "net": "/HP_R",
-          "display": "HP_R",
-          "peers": [
-            "J1.R"
-          ],
-          "peerPage": 2,
-          "peerTerminal": "J1.R"
-        },
-        {
-          "terminal": "J2.MP",
-          "net": "unconnected-(J2-MountPin-PadMP)",
-          "display": "NC",
-          "peers": [],
-          "peerPage": null,
-          "peerTerminal": null
-        }
-      ],
+      "overviewPage": 2,
       "sourceRectPt": [
-        436.93552,
-        166.93801,
-        556.67184,
-        373.08052
+        142.58373,
+        201.65653,
+        402.25337,
+        325.42849
       ],
       "drawingRectPt": [
-        378.77716,
-        93.0,
-        741.22284,
-        717.0
+        36.0,
+        155.23453,
+        1084.0,
+        654.76547
       ],
-      "pinMapPrinted": true,
       "sourceRect": {
-        "x": 154.14,
-        "y": 58.89,
-        "width": 42.24,
-        "height": 72.72,
+        "x": 50.3,
+        "y": 71.1375,
+        "width": 91.605,
+        "height": 43.6625,
         "units": "mm"
       },
       "unverifiedFootprints": [
+        "J1",
         "J2"
+      ],
+      "unassignedFootprints": [],
+      "findings": []
+    },
+    {
+      "frameId": "frame-04aba309170704",
+      "id": "frame-04aba309170704-detail-2",
+      "parentId": "frame-04aba309170704",
+      "kind": "subview",
+      "title": "PHONES and LEVEL   /   two independent cables to MAIN   /   RV1",
+      "sourceSheet": "BETTY-HP",
+      "sourcePage": 1,
+      "geometryChecks": {
+        "protectedObjects": 26,
+        "visibleSymbols": 2,
+        "clippedObjects": 0,
+        "sourceEdgeObjects": 0,
+        "toleranceMm": 0.01
+      },
+      "references": [
+        "J3",
+        "RV1"
+      ],
+      "contextReferences": [],
+      "units": [
+        {
+          "reference": "J3",
+          "unit": 1,
+          "pads": [
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        {
+          "reference": "RV1",
+          "unit": 1,
+          "pads": [
+            "1",
+            "2",
+            "3",
+            "MP"
+          ]
+        }
+      ],
+      "nets": [
+        "/LEVEL_LOW",
+        "/LEVEL_REF",
+        "/LEVEL_WIPER"
+      ],
+      "labelSizePt": 14.17,
+      "continuedWires": 0,
+      "coverage": "complete",
+      "warnings": [],
+      "page": 4,
+      "number": 3,
+      "assemblyNotes": [],
+      "overviewPage": 2,
+      "sourceRectPt": [
+        458.153,
+        201.65653,
+        724.45576,
+        314.62812
+      ],
+      "drawingRectPt": [
+        36.0,
+        182.70747,
+        1084.0,
+        627.29253
+      ],
+      "sourceRect": {
+        "x": 161.625,
+        "y": 71.1375,
+        "width": 93.945,
+        "height": 39.8525,
+        "units": "mm"
+      },
+      "unverifiedFootprints": [
+        "J3",
+        "RV1"
       ],
       "unassignedFootprints": [],
       "findings": []

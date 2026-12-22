@@ -14,13 +14,73 @@ A qualified USB-C source should run one mixer with Main L/R, stereo PHONES and a
 | --- | --- | --- |
 | 49, 35, 36 | W08 to J108.2/.3 to U2.B9/.A9 for D−/D+. J108.5/.6 to U5.28/.29 for CC1/CC2. W13 J113.1 to U5.23–25, .32/.33 for VBUS. | J108.1/.4/.7 return to GND. Keep J108.8 on CHASSIS. Verify both ends and the complete high-speed path. |
 | 36 | U5.16/.17 on PD_BOOT_SDA/SCL to U85.5/.6. U85 write protect high and power from PD_LDO33. U5.8/.9 share PD_SDA/SCL with U82 and the supervisor. | Preprogram U85 off board and verify the image. Check controller operation before 3V3 or firmware starts. U5.10 is grounded as an unused target interrupt. A host must poll for status. Pin 18 is the separate pulled-up controller IRQ. |
-| 53 | U5.20–22 PPHV → PD_SINK → U91 → PD_PROTECTED → D14.2 → D14.1 → 24V_IN. Independently RPS W09 → J109.1 AC_24V → D13.2 → D13.1 → 24V_IN. | D14 is held open. 24V_IN is the common **unregulated** DC bus. No mains comes to MAIN. R562/R292 feed AC_SENSE on U82.P14 upstream of D13. A valid USB contract need not raise AC_SENSE. |
-| 53 | AC_24V → U86.2 → U86.4 PD_5V → U5.34/.35 PP5V. | This is the separate AC-only USB output path. U86 is held open. It supplies no mixer rail or P48 generator. |
+| 36, 53 | U5.20–22 PPHV → PD_SINK → U91 → PD_PROTECTED → D14.2 → D14.1 → 24V_IN. Independently RPS W09 → J109.1 AC_24V → D13.2 → D13.1 → 24V_IN. | D14 is held open. 24V_IN is the common **unregulated** DC bus. No mains comes to MAIN. R562/R292 feed AC_SENSE on U82.P14 upstream of D13. A valid USB contract need not raise AC_SENSE. |
+| 36, 53 | AC_24V → U86.2 → U86.4 PD_5V → U5.34/.35 PP5V. | This is the separate AC-only USB output path. U86 is held open. It supplies no mixer rail or P48 generator. |
 | 53–54 | 24V_IN → U60.1/.16 → 5V → U62–U67 and other digital loads. In parallel 24V_IN → U61.1 → AVP5/AVN5. | Check start-up, EN and PG behavior, effective capacitance and converter sequencing under slow ramps and partial power. The [TPSM63606 pin table](https://www.ti.com/lit/ds/symlink/tpsm63606.pdf#page=3) supports open SW and VCC pins and an internal bootstrap path. VLDOIN uses the 5 V output. Verify switching noise and transient load. |
 | 55 | 24V_IN → U80.1 → U80.3 PH_RAW → U81.13/.14 → U81.3/.4 PH_REG → U87.1/.2 → U87.15/.16 P48. | U80.5 returns to CHASSIS and XLR pin 1. U80.4 midpoint and .6 remote are open. U87 PH_RTN remains distinct from CHASSIS. Source generation has no AC-only prerequisite. |
 | 51 and each FLEX | U82 at 0x20 maps P00–P07 and P10–P13 to P48_REQ01–12. U116…U226 in steps of ten select Y3. U117…U227 switch the two feed legs per socket. | Require an explicit request, XLR and RX high, TRS and TX low, AFE_DISABLE low. Clear requests before enabling outputs. Check veto timing with the analog rails invalid and throughout reset. |
 
 The [RPS study](source/BETTY-RPS.json) maps J2.2 to J109.1 and J2.3 to J109.2. An individual supply and return contact carry all the load on this proposed W09 assembly. Compare the [RPS-65-24 nominal 2.71 A](https://www.meanwell.com/Upload/PDF/RPS-65/RPS-65-spec.pdf#page=2) with the actual cable, terminations, voltage drop, inrush and thermal conditions. The [JST VH series rating](https://www.jst-mfg.com/product/pdf/eng/eVH.pdf#page=1) depends on contact, header and wire selection. Include concurrent AC-only USB export in the RPS budget. A module nameplate cannot approve this harness.
+
+## I2C1 addresses and USB startup
+
+On MAIN, U2.B1 (PB8) is PD_SCL and U2.C2 (PB9) is PD_SDA. R258 and R257 pull up to the system 3V3 rail. Five targets share this bus. Use **seven-bit addresses** throughout the design. U5 also controls a separate EEPROM bus on pins 16 and 17.
+
+| Device and sheet | Function | Startup address | Physical selection |
+| --- | --- | --- | --- |
+| [U82, 55](studio/MAIN/handoff/BETTY-MAIN.pdf#page=55) | P48 requests, AC sense and output permits | 0x20 | A2/A1/A0 = 0/0/0 |
+| [U5, 36](studio/MAIN/handoff/BETTY-MAIN.pdf#page=36) | TPS25751D target interface | 0x21 | ADCIN1/2 pulled down by R285/R286. SafeMode index 2. Retain this address in any reviewed patch. |
+| [U84, 18](studio/MAIN/handoff/BETTY-MAIN.pdf#page=18) | AUX 07–12 | 0x22 | A2/A1/A0 = 0/1/0 |
+| [U83, 3](studio/MAIN/handoff/BETTY-MAIN.pdf#page=3) | AUX 01–06 | 0x23 | A2/A1/A0 = 0/1/1. Pin 2 (A1) joins 3V3. Pin 3 stays grounded. |
+| [U40, 60](studio/MAIN/handoff/BETTY-MAIN.pdf#page=60) | Clock generator | 0x54 expected | HW_SW_CTRL and GPIO1 low. Confirm the EEPROM prefix and read back R10 before programming. |
+| [U85, 36](studio/MAIN/handoff/BETTY-MAIN.pdf#page=36) | U5 boot EEPROM | 0x50 on I2Cc only | A2/A1/A0 low, WP high. Uses PD_LDO33. |
+
+[TPS25751 tables 8-5 and 8-6](https://www.ti.com/lit/ds/symlink/tps25751.pdf#page=43) reserve 0x21 with the fitted straps. [TCA9535 table 6-2](https://www.ti.com/lit/ds/symlink/tca9535.pdf#page=23) places A0, A1 and A2 on U83 pins 21, 2 and 3. Grounding U83 pin 2 would put two targets at 0x21. Acknowledge alone could hide this collision and a PD transaction could reach AUX outputs. The [audit](audit.py) decodes each expander and checks the two buses separately.
+
+For U40, [table 8-8](https://www.ti.com/lit/ds/symlink/lmk03328.pdf#page=53) and the [evaluation guide, page 12](https://www.ti.com/lit/ug/snau184/snau184.pdf#page=12) agree on 0x54 at GPIO1 low. The preceding datasheet paragraph gives a different prefix, which would yield 0x64. Treat the programmed EEPROM as authoritative. Keep clock programming disabled until its identity and configuration are known. Discard the first transaction after power-up as specified on page 52.
+
+**Cold-start limit.** U2 and both I2C1 pull-ups depend on the system supply. With no AC and the USB load disconnected, U2 cannot grant its own initial power. The U85 patch and a pre-boot qualification circuit must make that decision independently. The current drawing has no proven implementation of that circuit.
+
+* [TI SLVUCR8B, tables 5-4 and 5-6](https://www.ti.com/lit/ug/slvucr8b/slvucr8b.pdf#page=92) show why GPIO0 and a wattage test are insufficient. The example source advertises both 15 V at 3 A and 20 V at 2.25 A. Both equal 45 W and can be selected without a capability mismatch. Only 15 V at 3 A qualifies for the limited-mode confirmation prompt. Check the selected fixed PDO and operating current in the matching request after power is ready.
+* Event 75 indicates attachment as a sink. Event 76 tracks a negotiation and also falls on detach. Events 7–13 and 73 describe sourcing. None alone verifies the requested sink voltage, current, absence of faults and AC priority. The mismatch interlock in register 0x37 is an additional check.
+* Keep GPIO0 unassigned to a permission event, R597 fitted, D14 and U86 absent, and the [U85 release grant](u85-policy.json) false. A candidate port must qualify the input before system startup, revoke permission on contract changes and allow the STM32 to verify the result after boot. Recheck all addresses if a native bridge replaces U5.
+
+## USB controller capacitance
+
+These values apply to the C1 TPS25751D study. Keep this circuit on the STM32 port. Follow [MAIN sheet 36](studio/MAIN/handoff/BETTY-MAIN.pdf#page=36) to [sheet 53](studio/MAIN/handoff/BETTY-MAIN.pdf#page=53). [TI §6.4](https://www.ti.com/lit/ds/symlink/tps25751.pdf#page=9) gives the limits. [TI §9.3.3](https://www.ti.com/lit/ds/symlink/tps25751.pdf#page=60) requires allowance for actual capacitance at the operating voltage.
+
+| U5 connection | C1 circuit and initial tolerance | Remaining check |
+| --- | --- | --- |
+| CC1 and CC2 at pins 28 and 29 | C381 and C382 each use [330 pF C0G ±5%](https://yageogroup.com/download/specsheet/CC0603JRNPO9BN331). Each shunt spans 313.5–346.5 pF. | TI allows 200–480 pF per entire leg. At the high tolerance limit, MAIN, W08, USB, protection and contacts together have at most 133.5 pF left per leg, before further margin. Verify both orientations. |
+| PPHV at pins 20–22 | C689 positive pad 1 joins PD_SINK ahead of U91. Its 68 µF, 35 V rating gives 54.4–81.6 µF initially. C755 stays at U91. C690 stays on PD_PROTECTED. | TI specifies 47–100 µF and a rating of at least 25 V. With U91 conducting, C689, C755 and C690 alone can reach 92.71 µF. Check the full startup load, controlled slew and downstream inrush before fitting D14. |
+| PP5V at pins 34 and 35 | C687 positive pad 1 joins PD_5V alongside C688. C687 provides 176–264 µF initially at 220 µF, 16 V nominal. C685 and C686 remain at U86. Both polarized capacitors return pad 2 to GND. | TI requires at least 120 µF effective with at least 10 µF directly at PP5V. The four capacitors total at most 368.5 µF at initial tolerance. Check temperature, lifetime, effective capacitance, ripple and the [TSR 3-24150](https://www.tracopower.com/fr/model/tsr-3-24150) 500 µF load limit and ESR condition above 1 mΩ. Keep U86 unpopulated. |
+
+C687 and C689 use [Panasonic FR](https://industrial.panasonic.com/cdbs/www-data/pdf/RDF0000/ABA0000C1259.pdf) radial parts with a 6.3 mm diameter, 11.2 mm nominal height and 2.50 mm lead pitch. C687 needs a polarized through-hole footprint. Both are unplaced. Check body clearance and positive pad orientation before layout. These corrections leave U85 programming, D14 and U86 on hold.
+
+## What to reuse from the Thunderbolt references
+
+Use [Gatkex Creek and Gargoyle Creek](../third_party/VD-USB-THUNDERBOLT-REF/README.md) to check how the bridge supplies, reset, clock, configuration memory and USB hub fit together. Both use external dock power. Only the separate STM32 port must cold-start from VBUS. Leave the bridge off during PD operation. The first load has to be small enough for the initial port allowance before any high-power contract or running STM32 exists.
+
+| State | Power circuit to design | What must stay off |
+| --- | --- | --- |
+| Cable attached, AC absent | A single PD controller starts from VBUS, reads its own configuration and qualifies the contract. The boot circuit must operate independently of the main 5 V rail. | Mixer input switch, accessory source, P48, AUX drivers and all bridge loads. |
+| USB input approved | Admit the protected W13 input to the mixer only. Check the entire path at minimum delivered voltage. | Accessory source, LINK, bridge supplies and PCIe audio. |
+| AC with a computer | W09 powers the mixer and bridge. The USB sink path blocks reverse flow. Establish the data connection independently of the power role. | Unrequested VBUS output. Never source into a computer simply because AC is present. |
+| AC with a supported accessory | Qualify the independent U86 branch and source switch. Advertise only a profile the AC supply can sustain together with all enabled mixer loads. | Simultaneous USB input. Higher output profiles need a different converter. |
+| Contract lost or AC removed | Revoke native audio on loss of AC. Withdraw source permissions and mute before reassessing the available input. A battery-free restart is possible. | Any load without fresh permission. Never assume uninterrupted audio during a power transition. |
+
+**Existing hardware limits.** U91 ties IN_SYS to IN and leaves B_GATE and DRV open. [TI section 8.3.5](https://www.ti.com/lit/ds/symlink/tps2663.pdf#page=21) identifies this as the configuration without external reverse blocking. D14 would steer the protected input to the bus but is absent. R596 is 6.49 kΩ, giving a nominal 2.77 A limit. A larger PD contract alone cannot raise that limit. Check D13/D14 losses, independent source and sink isolation, inrush, fault handling and W13 before changing the load limits.
+
+**What the adapter rating means on sheet 53** · The [TPS26630 data sheet, equation 5](https://www.ti.com/lit/ds/symlink/tps2663.pdf#page=22) gives a nominal overload threshold of 18 / 6.49 ≈ 2.77 A for R596. The table shows the input power at that nominal threshold if the path were enabled. The mixer would receive less after the cable, switches, steering diode and conversion stages. Use measured sustained loads and worst-case protection thresholds before admitting a profile.
+
+| Contract under review | Adapter rating | Input at nominal U91 limit | C1 assembly as drawn |
+| --- | ---: | ---: | --- |
+| 15 V, 3 A | 45 W | 41.6 W | D14 absent, no mixer supply |
+| 20 V, 3 A | 60 W | 55.5 W | D14 absent, no mixer supply |
+
+The [nominal rising thresholds](https://www.ti.com/lit/ds/symlink/tps2663.pdf#page=6) are 13.20 V from R592/R593 and 22.08 V from R594/R595. Both use a 1.2 V comparator reference. This window cannot distinguish 20 V at 2.25 A from 20 V at 3 A. U5 must withhold PD_ALLOW until it knows both the voltage and current. R597 holds it low by default. These equations describe the proposed protected input only. They do not establish a safe continuous load, a charger output rating or the bridge budget.
+
+**Bridge power** · The dedicated device port requires a regulated AC-derived feed with local sequencing and a separate management path. Verify that it remains off during PD-only operation and cannot backfeed either connector. W13 is reserved for the STM32 port. W08 carries neither regulated bridge power nor a management bus. Verify the [self-powered bridge](ASMEDIA-COMPARISON.md), independent CC logic, VBUS sense, discharge and loss of AC before approving any pins.
 
 ## Why USB operation is held
 
@@ -113,6 +173,14 @@ The 25.4 mm square THN bodies use the same 26.9 mm square courtyard and six thro
 
 The [THM 30-2421WI](https://www.tracopower.com/model/thm-30-2421wi) provides a higher-current comparison for U61. The same sweep tested a nominal 50.8 × 25.4 mm body at 0° and 90°. Neither orientation clears the front or both faces together. Ignoring the front gives rear-only candidates centred at (25.40, 49.70) and (20.70, 44.65) mm respectively. Neither is a qualified through-hole location. Repartition the power area before choosing a footprint. Do not use its catalog efficiency to release the PD limits.
 
-R233 pulls FPGA U1.U22 (PUDC_B) to the 1.8 V bank rail through a nominal 1 kΩ, the upper value specified in [AMD UG475, p. 22](https://docs.amd.com/api/khub/documents/kHyYQ6XzXnQwR2O~gaV~MQ/content#page=22). Check tolerance before release because the 1% part can reach 1.01 kΩ. The strap is grouped with U4, the configuration flash. U2 now displays PA13 and PA14 without the partial alternate-function names. SWDIO and SWCLK keep their assigned balls.
+R233 pulls FPGA U1.U22 (PUDC_B) to VCCO_14 at 1.8 V. The 910 Ω, 1% part reaches 919.1 Ω at its upper initial tolerance. [AMD UG475 p. 22](https://docs.amd.com/api/khub/documents/kHyYQ6XzXnQwR2O~gaV~MQ/content#page=22) and [UG470](https://docs.amd.com/api/khub/documents/FOs3lXmlcWxBhTIFxVKyGA/content#page=22) give a 1 kΩ limit. The strap is grouped with U4, the configuration flash. PA13 and PA14 retain their SWD assignments.
+
+### STM32 supervisor supply
+
+[MAIN sheet 35](studio/MAIN/handoff/BETTY-MAIN.pdf#page=35) uses the internal LDO. The [CubeMX project](../firmware/stm32/BETTY/BETTY.ioc) and Boot startup select `PWR_LDO_SUPPLY`. Refer to [ST AN5935, table 4 and figures 2–3](https://www.st.com/resource/en/application_note/an5935-getting-started-with-stm32h7rx7sx-mcus-hardware-development-stmicroelectronics.pdf#page=8) and [DS14359](https://www.st.com/resource/en/datasheet/stm32h7s7i8.pdf#page=162).
+
+* Tie VDDSMPS H1, VFBSMPS G2 and VSSSMPS H2 to GND. Leave the switching output G1 open. The board has no external SMPS inductor.
+* Keep the four VCAP balls and DVDD D8 together on the core rail. C472–C474 are the three shared 2.2 µF reservoirs. C531 is the local 100 nF at D8.
+* C553 is the digital bulk capacitor. C772 adds a local 100 nF at L8. C773 and C774 each add 1 µF for VDDXSPI1 at L8 and VBAT at C1, respectively. Check the [bypass register](source/bypass.csv) against the footprint before routing. Those three new capacitors still need placement.
 
 The generated design retains distinct native sheet identities and unique physical references. The installed Studio version generates separate native child files for repeated circuit instances. The repeated channel generator supplies the same FLEX/AUX layout for twelve channels without aliasing their nets. The root and DC map direct readers to the physical paths. Page numbers remain unchanged.

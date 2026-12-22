@@ -2,6 +2,7 @@
 """Create or verify the portable live C1 evidence against current source files."""
 
 import argparse
+import csv
 import json
 import re
 from hashlib import sha256
@@ -28,6 +29,7 @@ def inputs():
     files.extend(ROOT / name for name in (
         "audit/c1.py", "audit/live_c1.py", "audit/vivado_baseline.py",
         "projects/vivado/endpoint.tcl", "projects/vivado/betty_pcie_port.v",
+        "projects/vivado/inspect_pcie.tcl",
         "contracts/gtp.csv", "scripts/pcie.sh",
         "scripts/eq_compare.sh", "audit/ae/strip_eq.v.ae", "simulation/live/tb_eq_compare.v",
         "contracts/physical-pins.csv", "scripts/live.sh", "scripts/verify_all.sh",
@@ -41,18 +43,27 @@ def inputs():
         "experiments/hyperram/tb_hyperram.v",
     ))
     files.extend(ROOT.parent / "firmware" / name for name in (
-        "stm32/pins/check_pins.py", "stm32/Policy/live_spi.c", "stm32/Policy/live_spi.h",
+        "stm32/pins/check_pins.py", "stm32/BETTY/Boot/Src/stm32h7rsxx_hal_msp.c",
+        "stm32/Policy/live_spi.c", "stm32/Policy/live_spi.h",
         "stm32/Policy/front_status.h",
-        "esp32/main/radio.c", "stm32/BETTY/Appli/Src/gpio.c",
+        "esp32/main/radio.c", "esp32/main/web_console.c", "esp32/main/web_console.h",
+        "esp32/partitions.csv", "esp32/web_assets.py", "esp32/main/CMakeLists.txt", "esp32/CMakeLists.txt",
+        "stm32/BETTY/Appli/Src/gpio.c", "stm32/BETTY/betty-sources.cmake", "stm32/Policy/update.h",
         "stm32/tests/live_spi.c", "stm32/BETTY/Appli/Src/main.c", "stm32/BETTY/Appli/Src/spi.c",
         "stm32/BETTY/Appli/Src/sai.c", "stm32/BETTY/BETTY.ioc", "stm32/verify-arm.cmake",
     ))
+    files.extend(ROOT.parent / "protocol" / name for name in (
+        "control-wire.cmake", "control_v1.proto", "control_wire.h", "control_wire.c",
+        "generated/control_v1.pb.c", "generated/control_v1.pb.h",
+    ))
+    files.extend((ROOT.parent / "third_party/nanopb").glob("pb*.[ch]"))
     files.extend(ROOT / "scripts" / name for name in ("prepare.py", "verify.sh", "sim.sh"))
     for folder, suffixes in (("simulation", {".v", ".vh", ".f"}), ("rtl", {".v", ".vh"}),
                              ("tests", {".py"}), ("reference_models", {".py"})):
         files.extend(p for p in (ROOT / folder).rglob("*") if p.suffix in suffixes)
     files.extend(ROOT.parent / "firmware/stm32/Policy" / name for name in (
-        "power_policy.c", "power_policy.h", "control.c", "cooling.c", "wav.c", "update.c", "usb_audio.c", "usb_audio.h",
+        "power_policy.c", "power_policy.h", "control.c", "control.h", "cooling.c", "cooling.h",
+        "wav.c", "wav.h", "update.c", "usb_audio.c", "usb_audio.h",
     ))
     files.extend((ROOT.parent / "firmware/stm32/tests").glob("*.c"))
     files.extend(ROOT.parent / "software/BETTY-Audio" / name for name in (
@@ -110,7 +121,9 @@ def tests(memory):
     result["eq_compare"] = eq
     for name, required in (
         ("spi", ("live SPI register codec",)),
-        ("power", ("1024 mailbox states", "4096 powered masks", "PD guard synthesis", "Main LR to drive", "power lease synthesis")),
+        ("power", ("45 W fixed contracts: 15 V 3 A confirmation, 20 V 2.25 A denied",
+                   "1024 mailbox states", "4096 powered masks", "PD guard synthesis",
+                   "Main LR to drive", "power lease synthesis")),
         ("phones", ("aux_phones lanes=12", "system", "flex", "guard")),
     ):
         passes = lines(BUILD / (name + ".log"), "^PASS ")
@@ -122,6 +135,9 @@ def tests(memory):
         data = lines(ROOT / "build/native" / (case+".log"), "^PASS ")
         assert len(data) == len(expected)
         assert all(line.startswith("PASS "+tag) for tag,line in zip(expected,data))
+        if case == "stream" and not all(check in data[0] for check in (
+                "768 FIFO wrap frames", "192 padding faults, 4 framing faults and recovery")):
+            raise ValueError("Rerun the two-rate PCIe fault simulation")
         result["native_"+case] = data
     result["host_frames"] = lines(BUILD / "host_frames.log", "^PASS ")
     windows = lines(BUILD / "windows-audio.log", r"^(?:\d+: PASS |100% tests passed)")
@@ -140,6 +156,112 @@ def tests(memory):
         result[case] = lines(memory / (case + ".sim.log"), "^(PASS |SERVICE )")
         assert result[case][-1].startswith("PASS ")
     return result
+
+
+def crossing_groups(report, skew):
+    """Identify each multi-bit warning by the clocks, launch and first stage.
+
+    Counts alone cannot detect e.g. a missing Gray pointer and a new crossing
+    in an enable. Matching these paths is an inventory, not a timing waiver.
+    """
+    groups = {}
+    pointer_buses = set()
+    for base, peer, incoming, outgoing, msb in (
+        ("engine/converters", "converter_clk", "to_core", "to_peer", 2),
+        ("engine/controller", "peer_clk", "to_core", "to_peer", 2),
+        ("native/audio", "userclk1", "from_pc", "to_pc", 6),
+    ):
+        for fifo, writer, reader in ((incoming, peer, "core"), (outgoing, "core", peer)):
+            for side, launch, latch in (("w",writer,reader), ("r",reader,writer)):
+                path = f"{base}/{fifo}/{side}"
+                # The most significant bit shares the binary pointer flop.
+                src = f"{path}gray_reg[{msb}:0]/C"
+                dst = f"{path}1_reg[{msb}:0]/D"
+                groups[launch, latch, src, dst] = "fifo_pointer"
+                pointer_buses.add(path+"1_reg")
+        if base == "native/audio":
+            groups["core", peer, base+"/session_reg[15:0]/C", base+"/key0_reg[15:0]/D"] = "session"
+            groups[peer, "core", base+"/link_report_reg[2:0]/C", base+"/report0_reg[2:0]/D"] = "host_status"
+        else:
+            groups[peer, "core", base+"/events_reg[2:0]/C", base+"/e1_reg[2:0]/D"] = "sticky_flags"
+            groups[peer, "core", base+"/change_reg[2:0]/C", base+"/toggle1_reg[2:0]/D"] = "event_toggles"
+
+    found = []
+    selectors = []
+    for section in report.split("Source Clock: ")[1:]:
+        clocks = re.match(r"(\S+)\s+Destination Clock: (\S+)", section)
+        for line in section.splitlines():
+            if re.match(r"^\s*\d+ +CDC-6 ", line):
+                if not clocks or "2 Max Delay Datapath Only" not in " ".join(line.split()):
+                    raise ValueError(f"Review synchronizer depth and delay constraint on {line}")
+                found.append((*clocks.groups(), *line.split()[-2:]))
+            elif re.match(r"^\s*\d+ +CDC-13 +Critical ", line):
+                if not clocks:
+                    raise ValueError("Missing PCIe clock names")
+                selectors.append(clocks.groups())
+    if set(found) != set(groups) or len(found) != len(groups):
+        raise ValueError(f"Review multi-bit crossings: {sorted(set(found) ^ set(groups))}")
+    expected = {(f"clk_{freq}mhz_mux_x0y0", "clk_250mhz_x0y0") for freq in (125,250)}
+    if selectors and (set(selectors) != expected or len(selectors) != len(expected)):
+        raise ValueError("Review PCIe clock selector launch and destination clocks")
+
+    # Check that all twelve 4 ns skew budgets refer to the actual FIFO
+    # synchronizers. A duplicated report row cannot replace a missing one.
+    if re.findall(r"^Requirement: (\S+)", skew, re.M) != ["4.000ns"] * len(pointer_buses):
+        raise ValueError("Unexpected FIFO skew limits")
+    for label in ("Endpoint", "Reference"):
+        buses = re.findall(rf"^ +{label} Destination: +(\S+)\[\d+\]/D *$", skew, re.M)
+        if len(buses) != len(pointer_buses) or set(buses) != pointer_buses:
+            raise ValueError(f"Check {label} FIFO skew coverage")
+    return {"multibit": [{"from": a, "to": b, "source": c, "destination": d, "role": groups[a,b,c,d]}
+                         for a,b,c,d in sorted(found)],
+            "selector_clock_pairs": sorted([list(pair) for pair in selectors])}
+
+
+def inspect_endpoint(path, clock, resets):
+    """Compare implemented BEL polarities and preset drivers with the open IP findings."""
+    rows = list(csv.DictReader(read(path).splitlines(), delimiter="\t"))
+    lookup = {(r["kind"], r["pin"]): r for r in rows}
+    if not rows or len(lookup) != len(rows):
+        raise ValueError("Empty or duplicate PCIe probe data")
+
+    def expect(kind, pin, **values):
+        row = lookup.get((kind, pin))
+        if not row or any(row.get(k) != v for k, v in values.items()):
+            raise ValueError(f"Review PCIe probe {kind}.{pin}")
+        return row
+
+    mux = clock + "pclk_i1_bufgctrl.pclk_i1"
+    select = clock + "pclk_sel_reg"
+    for i in (0, 1):
+        common = dict(cell=mux, primitive="BUFGCTRL", inverted="1'b0")
+        expect("clock_mux", f"CE{i}", **common, net_type="POWER")
+        expect("clock_mux", f"IGNORE{i}", **common, net_type="GROUND")
+        expect("clock_mux", f"I{i}", **common, driver_primitive="MMCME2_ADV",
+               driver=clock + f"mmcm_i/CLKOUT{i}")
+        expect("clock_mux", f"S{i}", cell=mux, primitive="BUFGCTRL",
+               inverted=f"1'b{1-i}", driver=select + "/Q", driver_primitive="FDRE")
+    lane = clock.rstrip("/").rsplit("/", 1)[0] + "/pipe_lane[0].gtp_pipe_rate.gtp_pipe_rate_i/pclk_sel_reg"
+    upstream = lane
+    stages = [(f"sync{i}", clock + f"pclk_sel_reg{i}_reg[0]") for i in (1, 2)]
+    for kind, cell in stages + [("select", select)]:
+        expect(kind, "C", cell=cell, primitive="FDRE", driver=mux + "/O")
+        expect(kind, "D", cell=cell, driver=upstream + "/Q")
+        upstream = cell
+
+    presets = {}
+    for i, lut in enumerate(resets, 1):
+        source = "user_reset" if lut.endswith("/user_reset_out_i_1") else "receive_fifo"
+        size, init = (2, "4'hB") if source == "user_reset" else (3, "8'hFE")
+        sink = expect(f"reset_sink{i}", "PRE", primitive="FDPE", driver=lut + "/O",
+                      driver_primitive=f"LUT{size}", init=init)
+        drivers = [expect(f"reset_lut{i}", f"I{j}", cell=lut)["driver"] for j in range(size)]
+        if source == "user_reset" and (not drivers[0].endswith("/pl_received_hot_rst_q_reg/Q")
+                                       or drivers[1] != "PCIE_PERST_N_IBUF_inst/O"):
+            raise ValueError("Review hot reset and PERST# logic")
+        presets[source] = {"inputs": drivers, "init": init, "destination": sink["cell"] + "/PRE"}
+    return {"rate_request": lane, "selector": select, "inverted_select": "S0", "clock_enables": [1, 1],
+            "ignore": [0, 0], "preset_drivers": presets}
 
 
 def physical_checks(directory):
@@ -173,6 +295,7 @@ def physical_checks(directory):
     if len(reset_paths) != method.get("LUTAR-1", 0) or set(reset_paths) - known_resets:
         raise ValueError("Review asynchronous control regression")
     crossing = read(directory / "live_cdc.rpt")
+    identified = crossing_groups(crossing, skew)
     cdc = {key: {"severity": severity, "count": int(count)}
            for key, severity, count in re.findall(
                r"^(CDC-\d+) +(\w+) +(\d+) ", crossing, re.M)}
@@ -211,18 +334,52 @@ def physical_checks(directory):
                     if bit < 32 or bit >= 40)
     if set(destinations) != expected or len(destinations) != cdc["CDC-15"]["count"]:
         raise ValueError("Review enable-controlled FIFO crossing changes")
-    return {"fifo_skew_slack_ns": [float(s) for s in slacks],
+    if cdc.get("CDC-6", {}).get("count") != len(identified["multibit"]):
+        raise ValueError("Incomplete multi-bit crossing report")
+    probe = directory / "pcie_paths.tsv"
+    return {"routed_pcie": inspect_endpoint(probe, clock, reset_paths) if probe.exists() else None,
+            "fifo_skew_slack_ns": [float(s) for s in slacks], "crossing_groups": identified,
             "open_ip_resets": reset_paths, "open_ip_crossings": [x[-2:] for x in critical],
             "open_gtp_pulse_width": gt_clock_pins, "missing_input_delay": "PCIE_PERST_N",
             "drc_warnings": drc, "methodology_warnings": method, "cdc": cdc}
 
 
+def implementation_inputs(directory, root=ROOT):
+    """Match the HDL and other inputs saved when this Vivado run began."""
+    snapshot = directory / "build_inputs"
+    files = {line.strip() for line in (root / "projects/vivado/live.f").read_text().splitlines() if line.strip()}
+    files.update({
+        "projects/vivado/live.f", "projects/vivado/c1_live.tcl", "projects/vivado/endpoint.tcl",
+        "experiments/power/betty_pd_guard.v", "rtl/audio_interfaces/pcie_audio.v",
+        "projects/vivado/betty_pcie_port.v", "constraints/vivado/c1-pins.xdc",
+        "constraints/vivado/c1-live.xdc", "constraints/vivado/board_crossings.xdc",
+        "constraints/vivado/pcie.xdc", "build/pc/betty_xdma/betty_xdma.xci",
+        "build/pc/betty_xdma/betty_xdma.dcp",
+    })
+    recorded = {p.relative_to(snapshot).as_posix() for p in snapshot.rglob("*") if p.is_file()}
+    if files != recorded:
+        raise ValueError(f"Missing or unexpected Vivado inputs: {sorted(files ^ recorded)}")
+    digests = {}
+    for path in sorted(files):
+        contents = (snapshot / path).read_bytes()
+        if contents != (root / path).read_bytes():
+            raise ValueError(f"Vivado input changed since build: {path}")
+        digests[path] = sha256(contents).hexdigest()
+    return digests
+
+
 def route_summary(directory, *, record_hold=False, xml=NETLIST):
+    built = implementation_inputs(directory)
     summary = read(directory / "live_timing.rpt")
     route = read(directory / "live_route.rpt")
     log = read(directory / "run.log")
     reference = re.search(r"^BETTY synthesis checkpoint: (.+)$", log, re.M)
     reference_hash = sha256(Path(reference[1]).read_bytes()).hexdigest() if reference else None
+    incremental = re.search(r"^BETTY incremental route reference: (.+)$", log, re.M)
+    if reference and incremental:
+        raise ValueError("Unexpected mix of restored synthesis and incremental implementation")
+    if incremental and not re.search(r"^synth_design: Time ", log, re.M):
+        raise ValueError("Missing fresh synthesis for incremental implementation")
     check(xml, directory / "live_io.rpt")
     area = resources(read(directory / "live_util.rpt"), TOP)
     assert area["Bonded IOB"]["used"] == 96
@@ -253,12 +410,18 @@ def route_summary(directory, *, record_hold=False, xml=NETLIST):
     else:
         assert passed and timing_ok and "All user specified timing constraints are met." in summary
     artifacts = {}
+    if timing_ok or (directory / "pcie_paths.tsv").exists():
+        artifacts["pcie_paths.tsv"] = sha256((directory / "pcie_paths.tsv").read_bytes()).hexdigest()
+    if incremental:
+        artifacts["incremental_reuse.rpt"] = sha256((directory / "incremental_reuse.rpt").read_bytes()).hexdigest()
     for name in ("live_timing.rpt", "live_drc.rpt", "live_cdc.rpt", "live_io.rpt", "live_util.rpt",
                  "live_route.rpt", "live_skew.rpt", "live_clocks.rpt", "live_methodology.rpt",
                  "live_coverage.rpt", "integrated_clocks.rpt", "route.dcp"):
         artifacts[name] = sha256((directory / name).read_bytes()).hexdigest()
     return {"top": TOP, "part": "xc7a200tfbg484-2", "tool": "Vivado 2025.2",
             "restored_synthesis_sha256": reference_hash,
+            "incremental_reference_sha256": sha256(Path(incremental[1]).read_bytes()).hexdigest() if incremental else None,
+            "build_inputs_sha256": built,
             "clock_ns": {"core": 8.0, "converter_clk": 40.690, "peer_clk": 40.690,
                          "pcie_ref": 10.0, "userclk1": 8.0},
             "timing_met": timing_ok, "area": area, "timing": overall, "checks": checks, "route": counts,

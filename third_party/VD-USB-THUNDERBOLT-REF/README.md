@@ -2,6 +2,8 @@
 
 Start with the [Infineon design collection](https://www.infineon.com/evaluation-board/VD-USB-THUNDERBOLT-REF). Five board packages contain 97 schematic pages in total. The PDFs carry confidentiality markings. Keep the original downloads and extracted drawings private.
 
+**USB-powered operation** · In [Infineon’s reply about Titan Ridge and CCG5C](https://community.infineon.com/t5/EZ-PD-USB-Type-C/PD-firmware-for-Thunderbolt-NVM-and-bus-powered-device/td-p/342165), the configuration utility could not turn the self-powered firmware into a bus-powered image. That case concerns JHL7440. It gives no evidence for the proposed ASM2464PDX pairing or the JHL8440 revision in production. The original discussion is linked here because the supplier portal declined the offline download.
+
 ## Restore the encrypted backup
 
 [BETTY-Infineon.7z](BETTY-Infineon.7z) contains 28 files including ten original ZIPs, sixteen PDFs, the supplier page and a file inventory. It uses [7-Zip AES-256](https://www.7-zip.org/7z.html) with encrypted filenames. The recovery key is held separately by the project owner. Keep a second copy of the key in a password manager or offline storage.

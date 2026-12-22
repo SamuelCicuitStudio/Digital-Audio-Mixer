@@ -9,37 +9,49 @@
     "LINK and NETWORK PHYs",
     "U6 DDR PHY"
   ],
-  "verified_netlist_sha256": "01c5e33e25f2cf9ecf50229daa30c25bd9a2a5790f1666e87047c1ecc3fb2a7f",
+  "verified_netlist_sha256": "b767d6f4d018ec182a6aeea9392612cf9a3e0eae28cd70d01a34e4241e6c0f19",
   "source_sha256_lf": {
-    "firmware/esp32/main/radio.c": "f228b2e075e4cb2e155841508d9d57cbaf0509c5611fd2536530e56e0dd01cb7",
+    "firmware/esp32/CMakeLists.txt": "2e35b6182a6c4c11833ee8773b1fb17f615a8362d79c3771f0cfd2b8fdde0b49",
+    "firmware/esp32/main/CMakeLists.txt": "9f22a8327712da82f74e01f06328a46cce58998ec2e0c0542753398e7fff8530",
+    "firmware/esp32/main/radio.c": "5ac93d62a892fccc5cca196e8b4602eaaa7d0972b493575c9e86f6eb7490da78",
+    "firmware/esp32/main/web_console.c": "e26ea3d432ee3d2a2090e2ef05ae6c5586ff7076a748bdeb06a35589c5b7d582",
+    "firmware/esp32/main/web_console.h": "067458a4f6d6d119c825e75bd35c584231dc0ab1ce12a163e702a5c09d667c39",
+    "firmware/esp32/partitions.csv": "8caf3241f778317f6542fda2dccd7c08284e098e78db71bad904e9d2541276e4",
+    "firmware/esp32/web_assets.py": "96a8cfbf66a5a17197797465d96345bd630298491ab85c8b791239f6a3ae7573",
     "firmware/stm32/BETTY/Appli/Src/gpio.c": "591ef6bded391a9f01ad12d9c80c49268b3aa735322cd96c922186d6074d4cdf",
     "firmware/stm32/BETTY/Appli/Src/main.c": "d5d4b0207136c46a23906b1a0baee07df196b6f7c99eff2be1449d07f49da1d1",
     "firmware/stm32/BETTY/Appli/Src/sai.c": "af400c1f2ff2e23b2a9fcad498d1e89ae728b18375f3e303eea3fc7360a99ea1",
     "firmware/stm32/BETTY/Appli/Src/spi.c": "c6de5b5b7aceaf1299e5caac104105127d80468baea7bb78ff406279e350051f",
-    "firmware/stm32/BETTY/BETTY.ioc": "b68751492ea4da93090d4e71306ceed1c057f63cd374aec98f37c5abbec223c2",
+    "firmware/stm32/BETTY/BETTY.ioc": "3acee155c1d6c0b5b1c9b6cd28a49404bfd8a997b5993954db46e29d11a0ba65",
+    "firmware/stm32/BETTY/Boot/Src/stm32h7rsxx_hal_msp.c": "5f1a0c3737725d6f3bc7d2854e3ad37554b99b3e23a22dc52dc89a58446c1ff6",
+    "firmware/stm32/BETTY/betty-sources.cmake": "3a42c9d974de6f2815847a70bf0379069368020ebcb2d632a05320f5dae57f7c",
     "firmware/stm32/Policy/control.c": "bf617f82a61bf20d9e9df4b9c44369edd61ab87d82a8665cfd2af873ae1c31bd",
+    "firmware/stm32/Policy/control.h": "42ecd6d2ad3277a720df871671b8c3c3c697741df6e995d17e8403d331e74aed",
     "firmware/stm32/Policy/cooling.c": "a94151baa1456d3c5c7e474fcf66a8a0b32b1f328c7c4eb08fc4d2fd9b146ce9",
+    "firmware/stm32/Policy/cooling.h": "823ffa4214101ede06177d51b61450b834acd9aecb2af760bfc0f6ff8f69bec4",
     "firmware/stm32/Policy/front_status.h": "7ad9b2126e926060c5a29bb50c9152c2a089d7f23cb696632355ac5241b2f769",
-    "firmware/stm32/Policy/live_spi.c": "8a21d2bc9645c5fb9f7dc8e92efd490a2764fc83285c8f789f315d5c2b900390",
-    "firmware/stm32/Policy/live_spi.h": "44cddd60cd750b6f362307921a4f1fd8274e4a1dae7a61a8b9ba9ef1d215c9e4",
+    "firmware/stm32/Policy/live_spi.c": "96e776ec057cf471972f651052daf848e9a9f2c2da1e61dfbb6c13c76a270544",
+    "firmware/stm32/Policy/live_spi.h": "6cbf5f617518375ab687dc3d903a054fe08b9f219ac924b12843f1d0d7cba92c",
     "firmware/stm32/Policy/power_policy.c": "381558052d1f92086316064992f2c6a4fee613d87680219ae2831ef424e2691d",
     "firmware/stm32/Policy/power_policy.h": "e5005fb716374542259dbeb7ac6be40f0f79b89b49a85f17e6e92cbbc65e1e44",
-    "firmware/stm32/Policy/update.c": "b4519a231244aa21bbe7c0603acb5eb0847219c7abdc57415a728c0812bf712e",
+    "firmware/stm32/Policy/update.c": "9d7bc1264a984a445696480fe9d94b6bad65abab9b4a5003d0f207cc7b4b738b",
+    "firmware/stm32/Policy/update.h": "05822387257fc0ab98b1dccf0b661ec0f173009260773b1608d1ada948912819",
     "firmware/stm32/Policy/usb_audio.c": "af42cdbf7efd2a1dcf53fae5bbd0b17b2fcd26212f5eabdae237f4b8c2e0ebe5",
     "firmware/stm32/Policy/usb_audio.h": "e2c06df07e09d0bce4fec39a3b3238699b2ef37e51dfa4cc46b116397d77e30e",
     "firmware/stm32/Policy/wav.c": "30c4d267a315779d005a78dc822669a7ba430da2387898bf3a015ac5e5edbf0b",
-    "firmware/stm32/pins/check_pins.py": "dd42e95b5accedd323b5604ed5dbed066d09c74eff0a5767974ef3d145fe2bdb",
+    "firmware/stm32/Policy/wav.h": "4d13ef154120665c1ed05c0662b7e17986c10ed7b7c813128542da80db768bbc",
+    "firmware/stm32/pins/check_pins.py": "105b3867885e97af3132bb4a34937e545a0cf9a039b9baa86ef31cba10b5969c",
     "firmware/stm32/tests/control.c": "7b4f8c00e78cf059109e30f1ae8f615bc1cfb4986fbb432493a0d8b54dd4c3b3",
     "firmware/stm32/tests/cooling.c": "5650287dd96325e99fa6fb8fe30c0364116af35666ac9e8d40a033f7458188c1",
-    "firmware/stm32/tests/live_spi.c": "877d1d4d5b2ba2b2487e7648f9c8f2db2b7ba2badb015a2b648420f36f24a351",
-    "firmware/stm32/tests/power.c": "708bf6d6605f391f2d0047418f96c8531c4f119fb23fbe89c043b1cc9ba4b9da",
-    "firmware/stm32/tests/update.c": "4108562bca42bf04bf70dfe7af28b7c9b262a057c1c4c76b4003c96793011616",
+    "firmware/stm32/tests/live_spi.c": "385badb857645e7dde209aa2d9f82515e5e213ad662802572703fc10bfc02722",
+    "firmware/stm32/tests/power.c": "c52c50612370eaa3fd63c1abd8e614efdb08f51aab7294064cf35c5d0731b529",
+    "firmware/stm32/tests/update.c": "4e6275472120c9017a8341ab078a2b625e5235ce20ad8d55c6f2b3fef99cfcfd",
     "firmware/stm32/tests/usb_audio.c": "7d94f6b34e42581340e89ed9fee016a0a56993099cc99346cd4395f5a68c0f5f",
     "firmware/stm32/tests/wav.c": "c28a3a298712eaa47d4aa7c20fe167d0540a1d2491000290df23eff88f878853",
     "firmware/stm32/verify-arm.cmake": "8163b0c1d164bae6931036fcff441e3df00f70eb526ba1f621360bf6ee36b83b",
     "fpga/audit/ae/strip_eq.v.ae": "72c85fbc9e9061b5256d0daa296667fd602dd73cdd38b06dd8410f535117e4f6",
-    "fpga/audit/c1.py": "3a0e6db1460c4bf3cbe1c872ba905d76349c059b981635843e9769558deb67c2",
-    "fpga/audit/live_c1.py": "07790fe14308500cb5fa4877b0d4b377ea38a2b2d700d344339f4725c23f5686",
+    "fpga/audit/c1.py": "e7fe26cc5efeecfa731f47f21714c0adf2f4e9c7ef860b4ce3bbc26ce36a0c05",
+    "fpga/audit/live_c1.py": "b2c91f62717d81b3eea85e767e11fc89611b2df42cc4d1fa19801d4f964dd9d5",
     "fpga/audit/vivado_baseline.py": "fbbbbc6a0555857b1a99227dc39fb4ada82f8bbf19c645c5de2ce152e101e083",
     "fpga/constraints/vivado/board_crossings.xdc": "44f8264dc60a0d64f96ebb466aff05a73ead3bfc2711b90855e86fd91d833e60",
     "fpga/constraints/vivado/c1-live.xdc": "409f7e3e91cbc0d09e365ecbdcfa34f276147498b87f882a8c5e3756f179acd5",
@@ -56,14 +68,15 @@
     "fpga/experiments/hyperram/tb_hyperram.v": "cfc89e4bbb2335d16a7f543198e7cc429fc8c663def3bf2035a5477368d2d3d5",
     "fpga/experiments/power/betty_pd_guard.v": "351a2e76f4e4981cac9ed00fdd4a555b7b54549109761d74c8f00d7b1cee0df2",
     "fpga/experiments/power/betty_power_lease.v": "585781f411cf84a186b55f75bb22145996d4cedae3e2296d03f5b0246c4b13ba",
-    "fpga/experiments/power/check.sh": "b26daf52e05ff2d6cc48dbccea6bd7c98a6925dc99ab8fc61410c4df28c27008",
+    "fpga/experiments/power/check.sh": "dd7d9957d4538f2a1c3899ede3826dd0e1d6859553c184d5537052b27398fac5",
     "fpga/experiments/power/tb_pd.v": "a4957fdc5caf4e44a08a7265b20a3afed80519100aea00dd9761772832440485",
     "fpga/experiments/power/tb_power.v": "f7002adf5bb0e645dfef40f067cd2ab3d282dd8f87646f6f797d3c2135effdb4",
     "fpga/experiments/power/tb_storage.v": "2e2a035855dc02f30c8a6c5ad9386aafd74030a5f3968cad730637afc33c2139",
     "fpga/projects/vivado/betty_c1_live.v": "2ccd4bd77de949093d3dfebcc11422732747333d373c7f9e555f4de8834ac8e2",
     "fpga/projects/vivado/betty_pcie_port.v": "72a4d768dd17b78733ddf9900da8e442549a854d00d9df2b724a99c842859dcb",
-    "fpga/projects/vivado/c1_live.tcl": "e4e7dfe7c74becfce57d7c5c69bb5e5aaf1d14fc97c3b459d7d604e09d92c8c3",
+    "fpga/projects/vivado/c1_live.tcl": "040b8c0380ecd8f6aedad1b006e65c3eeff5929acf4b60f1ef7e091d45ea5d68",
     "fpga/projects/vivado/endpoint.tcl": "0cfc3be4756a0d8147af608f50123b7a859b45529f73069b9b1260c976236251",
+    "fpga/projects/vivado/inspect_pcie.tcl": "ea1053e6ab47d1d527f9aeba69828f405f0aee08a1aedd9c5300251bc2f56b52",
     "fpga/projects/vivado/live.f": "e8af89d9b4b308ce7a40548fd7ac89abe120aed92d8541ec777fcae3c56db052",
     "fpga/reference_models/control.py": "b62232c4bba721a79464ba47facf7043f907f078d41da14bffaab3aeee48efc6",
     "fpga/reference_models/eq_precision.py": "df01322826eeb818e5d4cc069b87fc8cdad9947e97a9077266a50e2836932272",
@@ -94,7 +107,7 @@
     "fpga/reference_models/pc_peer.py": "f6321c26ee0bf135604ecf1bd0f97feeb4263e27d462188574f56b39486fa274",
     "fpga/reference_models/scene_session.py": "4a90a40761a9a1c3f6a1d37ab00685f89437d5674969b25daf1f13e66dedc097",
     "fpga/rtl/audio_interfaces/audio_bridge.v": "1ce497179f8785a7cfea7b8094c1e0f428d1035fd4b0596886340e411c848238",
-    "fpga/rtl/audio_interfaces/pcie_audio.v": "a887c02ba6e19aa1f3a1aa9e4e775aba4ae28fe4e42b11614b3a0dc46cc8e037",
+    "fpga/rtl/audio_interfaces/pcie_audio.v": "2b9ad2716e2183f9e85ab6620499b9b4028c8da315d81d4190963b02fe5ba398",
     "fpga/rtl/audio_interfaces/serial_audio.v": "d7efd44d33d9157ef01cb169e8f86fce81afcef39190f949d9b0cff3985655e3",
     "fpga/rtl/betty_link/forwarding/link_path.v": "0a1a9414e511c509b3073831c97e21fb21945f2767c83c8ea5ce7336eaa26b20",
     "fpga/rtl/betty_link/management/gateway.v": "07ca4d99bee827e18e574555a8794e90217d92d3f623672fa26bd7dce3bdd560",
@@ -177,7 +190,7 @@
     "fpga/simulation/live/tb_live_c1.v": "84b777b26c1b837a9a587960001908e9d985c2287fe699f5b5d0cebedbc94cf4",
     "fpga/simulation/live/tb_live_fifo.v": "8365b1b59da9f06f741db56a302d5d876fb7cbc34afa1e27645b19746aca6ba0",
     "fpga/simulation/live/tb_live_system.v": "b083a0ff97e2d2d77fe83b170b55a987060707d6fd2f500ca16067c3976c4248",
-    "fpga/simulation/live/tb_pcie.v": "d16eddaab03a5d7bf2499bef99f3058a3c9cf7c3b5393c998054c10313d80945",
+    "fpga/simulation/live/tb_pcie.v": "80e6b0095521d587c30572ff05fa8b155d8b8d375d0feddb28d8af0e732b5b2b",
     "fpga/simulation/live/tb_ring.v": "ba6328544cf8623a02e3c27988e173620b08af704331e01eeb84735255479e78",
     "fpga/simulation/live/tb_room.v": "7406b7f4d33046a756d6f671c88213dec41db760340361fa2993d3312c593c60",
     "fpga/simulation/live/tb_sai.v": "fe0e8bf32fbf0ab89dbe7925aeb7302ab2f9005c09e15d61f01ab03e2238a654",
@@ -250,6 +263,12 @@
     "fpga/tests/vectors/strip.py": "68b4b7df2d5b623ef90a7f4497f88792179334b86b2bd4342fa83698934fb8f2",
     "fpga/tests/vectors/system.py": "bd17e1c38a6ee99f35937d8862d3a24721aaf7794a1327b033826ffb46d4e922",
     "fpga/tests/vectors/usb_peer.py": "c6c78e1f691e997e7a931d1d760290bfceeff3d27f87563c78c6186d62bf2b34",
+    "protocol/control-wire.cmake": "53bf05c16e75b8fd6b7c4a48354002d0a9c5eb946c0d3fbf45f747d2d93b506a",
+    "protocol/control_v1.proto": "21957cec2720410b42c514823f456eac51cda1db7473b013b90bf914be2fad18",
+    "protocol/control_wire.c": "f9760a3fccc3e82bf40bfe15a4a7d814b85b22244e881cdb5b2ec37ec32d6f83",
+    "protocol/control_wire.h": "881d4484a2b3c913aaec33e756bb2ff28b9fc1feb30590d6824aa41118022fad",
+    "protocol/generated/control_v1.pb.c": "71bcd72e67a9bbe3d70e0611ba5ca731dcc5c891d8e96f00ecaf0b73d05fe2d8",
+    "protocol/generated/control_v1.pb.h": "6cb8f5a614f85818b4aca0e29e7d53cac7952268113b039b2a2ae2c5d8fab705",
     "software/BETTY-Audio/CMakeLists.txt": "7f7890bbb123ec714eb8a2490d07a5a2576ee62ef7be159e24ac4dcc9b3baa21",
     "software/BETTY-Audio/src/channel_map.hpp": "f95b605ff2c8caeb596353cd4382dd044302806346840ebeb015062f08824b09",
     "software/BETTY-Audio/src/ethernet/pcm.hpp": "679b26c75b998cf8fd0bc27cd7dd6f1ba1f352106cfe153fe9b55f649e7f54c3",
@@ -260,7 +279,7 @@
     "software/BETTY-Audio/src/pcie/betty_pcie.h": "08b574e97e55fa4313c3a201713207bf036e7147a9ed59b3bfa759db5bb2260f",
     "software/BETTY-Audio/src/pcie/periods.hpp": "8aa2500d52cad8d7ffd9c76c648f1183c9ad61535cc59f0d1e8dc39578613b2e",
     "software/BETTY-Audio/src/pcie/transfers.hpp": "0e242b2f2c3839167563747785b4705d3971e10eb5d07477ca156898789a0d2b",
-    "software/BETTY-Audio/src/stream.hpp": "d89dc5d5034742e38d4211714453035a045bda77f96781a70688b1b7262c490d",
+    "software/BETTY-Audio/src/stream.hpp": "e69c4c3477d4ac44f8d5fac297ecd79edb6d4336c8880a789495dc00b8638d88",
     "software/BETTY-Audio/src/usb/format.hpp": "998fdb4e4f7cc2d24dbf7c82cbde573f5cde536d95ac875b8346d7d8b09a4ffb",
     "software/BETTY-Audio/src/usb/inspect.cpp": "059b0c9be8e3a021b8ca866ce670b2dd85c3e86cfd7f0a5583c118bbe5ad5367",
     "software/BETTY-Audio/src/usb/packets.hpp": "13d3d4d9bda8cd239a713d5966c1120ff93e34ebaa455dc4b9799c4d03dba76e",
@@ -276,14 +295,21 @@
     "software/BETTY-Audio/tests/test_ethernet.cpp": "8efad124e0cb4d3f718b2bb3d47e8a842b7787029b19f569e7a5ee48523ce907",
     "software/BETTY-Audio/tests/test_frames.c": "1d66a8f619604cca262a0a4756df80659c28280c2cd535aec1665c803dbcbf43",
     "software/BETTY-Audio/tests/test_host.cpp": "ae6dd98e115ba30e840df9080e200d9f5e425fdb810cafdfc0c885c3fd0a2444",
-    "software/BETTY-Audio/tests/test_periods.cpp": "547b8d6b7ab8a217135130f299bc43fe9a9f99e9044c040755eb9a4cd6eb5398",
-    "software/BETTY-Audio/tests/test_stream.cpp": "aa54aa88cdd13080c7604e5edca13d063123607b1df34fdb0e99a00388ecd6e0",
-    "software/BETTY-Audio/tests/test_supervisor.cpp": "bfe86a83fc20ce2f98961840d28be1992c73999292afed8efadc9815f777933b",
-    "software/BETTY-Audio/tests/test_transfers.cpp": "11a7506283341b4d401fa0479946054f7af7b04a9c77974079d48d69a4a50b2c",
+    "software/BETTY-Audio/tests/test_periods.cpp": "1d649181e9ed7a5cf59399c2bf3b3e4b321ce22b2a6ecf9536e0d8c306998415",
+    "software/BETTY-Audio/tests/test_stream.cpp": "d0edae68ef76e2b13f151362ebe0ad9b6930c7c200f7d6f30c17a6d01dbd3a04",
+    "software/BETTY-Audio/tests/test_supervisor.cpp": "fc9eea4bb08a96f60fbc7dad7708f85882f1f1f0babf02b50b1c250c1896544c",
+    "software/BETTY-Audio/tests/test_transfers.cpp": "62e018f506c6263ecf833c4372bd6c16f1663f1431d2c2e97a89a4788041c106",
     "software/BETTY-Audio/tests/test_udp.cpp": "f2edd449a68dca0612ee986b78f643141a3c0c5ed51b6c56031944f30bfd2a87",
     "software/BETTY-Audio/tests/test_usb.cpp": "af20a1f4554a4f017ff02b0609cf4dae5786db126f2eff83c2b03c78ced20136",
     "software/BETTY-Audio/tests/test_usb_worker.cpp": "e6d1ba9f95b6952b872602a5b2dc43cc27aeecb5ea2654ce6dedfeb6c559607e",
-    "software/BETTY-Audio/tests/test_wasapi.cpp": "4d7b9655ea7c334f6109d162c041a98276ede2c3890d49b311d193263f2d6740"
+    "software/BETTY-Audio/tests/test_wasapi.cpp": "4d7b9655ea7c334f6109d162c041a98276ede2c3890d49b311d193263f2d6740",
+    "third_party/nanopb/pb.h": "a2ecdca9fdaeef5f4972ed983540c0d6fb0a5c402a2e0b0349d7e1bc5e188d29",
+    "third_party/nanopb/pb_common.c": "8d2ec28baaaf2b7a5e90e4cb2fa9700d21cef7f826f051a637c30b7a1e6a0516",
+    "third_party/nanopb/pb_common.h": "6495a691aca68d6973f2274b5dd54b74fbb57f6b019c45fff255a857fe1abcfd",
+    "third_party/nanopb/pb_decode.c": "6c2fc2f357bffdb774c1d329b533e981498d58405c0b1ef066f5a87fd46b5a17",
+    "third_party/nanopb/pb_decode.h": "1747746e5961de5789bcf0795588da0790cd18b2e4e706ad9c7099a0fa1cc83f",
+    "third_party/nanopb/pb_encode.c": "d8dff2a1acc58683095a41b0dc3103ba46248e4a8d8c4e20f5810be04127b650",
+    "third_party/nanopb/pb_encode.h": "9aa00fee4ff08adf0da16e33a55be08810ea657800a648dc78f82e89c60c10cf"
   },
   "tests": {
     "software_tests": 96,
@@ -370,13 +396,14 @@
       "PASS EQ equivalence, 512 mono and 512 stereo frames"
     ],
     "spi": [
-      "PASS native supervisor, AC and USB budgets, 23 revocations and timer wrap",
+      "PASS native supervisor, AC only, 9 USB-only denials, 23 revocations and timer wrap",
       "PASS STATUS priority, stale indication, torn register read, 32 bit flips and sequence wrap",
       "PASS live SPI register codec, cue, feedback and 64 bit flips"
     ],
     "power": [
       "PASS 96 management cases, USB roles, debounce, stuck switch, wrap and 5/15 s release",
       "PASS U82 input, polarity, debounce, loss, bay probe, PWM, tach, rollover, stale samples, RPS derating and USB reserve",
+      "PASS 45 W fixed contracts: 15 V 3 A confirmation, 20 V 2.25 A denied",
       "PASS stereo WAV 48000 frames to temporary file and back, queue wrap and bad headers",
       "PASS USB profiles, 24576 patches and layouts, zero-direction and feedback limits",
       "PASS update policy, three transports x seven subsets, wrong board, stale, tamper, gaps, approval and trial failure",
@@ -402,7 +429,7 @@
       "PASS live_c1 rates=2 overspeed=1 readback=1 reset_stopped=1 pads=34 writes=21 ticks=27 crc=1 truncation=1 clock_loss=1 pd=1"
     ],
     "native_stream": [
-      "PASS pcie two rates, 384 bidirectional slots, BAR stalls, authority, expiry and fault isolation"
+      "PASS pcie two rates, 768 FIFO wrap frames, BAR stalls, authority, expiry, 192 padding faults, 4 framing faults and recovery"
     ],
     "host_frames": [
       "PASS host ABI v1, 512 state checks, 48/96 kHz, both 2048-byte periods, signed PCM and rejection"
@@ -419,7 +446,7 @@
       "9: PASS WASAPI 96 packet profiles, capture and render, expiry, revoke, underrun and removal",
       "11: PASS USB 49152 direction/layout cases, PCM, slot identity, USB budget and WASAPI negotiation",
       "12: PASS USB 49152 direction/layout cases, PCM, slot identity, USB budget and WASAPI negotiation",
-      "13: PASS STM32 and PCIe RTL grant trace, USB and AC, commit, withdrawal and stale BAR",
+      "13: PASS STM32 and PCIe RTL grant trace, AC only, USB denial, AC loss, withdrawal and stale BAR",
       "14: PASS Ethernet 1440 payloads, reorder, gap silence, generation and rollover, FPGA software reference",
       "100% tests passed, 0 tests failed out of 14"
     ],
@@ -440,7 +467,61 @@
     "top": "betty_c1_live",
     "part": "xc7a200tfbg484-2",
     "tool": "Vivado 2025.2",
-    "restored_synthesis_sha256": "85f1b005fafc3abb063a458686042682aa5d900012f1e4c884667f8a6cb42d83",
+    "restored_synthesis_sha256": "26de0979ad3b697b7403cb9c671f372238286e579c1f95abf276f163cb01405c",
+    "incremental_reference_sha256": null,
+    "build_inputs_sha256": {
+      "build/pc/betty_xdma/betty_xdma.dcp": "6c7d07021dec740c01efbf747678b563a4215945506b1f7fdebb2c8dfd781a82",
+      "build/pc/betty_xdma/betty_xdma.xci": "a7a9442c72c3b5d4e1fe174f18691bed76a5892fb7572558c296656ae59ec0bb",
+      "constraints/vivado/board_crossings.xdc": "44f8264dc60a0d64f96ebb466aff05a73ead3bfc2711b90855e86fd91d833e60",
+      "constraints/vivado/c1-live.xdc": "409f7e3e91cbc0d09e365ecbdcfa34f276147498b87f882a8c5e3756f179acd5",
+      "constraints/vivado/c1-pins.xdc": "7119f51c71b7db48edcb21b00d0c79006567dd3039b651834fa967886682852d",
+      "constraints/vivado/pcie.xdc": "adfa2eb6ab015d011dacc4803a2d6826f1cfd6f4ce2f1b93c257724e7235329c",
+      "experiments/aux_phones/aux_listen.v": "2135d8ab5f5f4db248eafe36cad4e31608d3963bc8ace41fae81c970d4253dec",
+      "experiments/power/betty_pd_guard.v": "351a2e76f4e4981cac9ed00fdd4a555b7b54549109761d74c8f00d7b1cee0df2",
+      "experiments/power/betty_power_lease.v": "585781f411cf84a186b55f75bb22145996d4cedae3e2296d03f5b0246c4b13ba",
+      "projects/vivado/betty_c1_live.v": "2ccd4bd77de949093d3dfebcc11422732747333d373c7f9e555f4de8834ac8e2",
+      "projects/vivado/betty_pcie_port.v": "72a4d768dd17b78733ddf9900da8e442549a854d00d9df2b724a99c842859dcb",
+      "projects/vivado/c1_live.tcl": "040b8c0380ecd8f6aedad1b006e65c3eeff5929acf4b60f1ef7e091d45ea5d68",
+      "projects/vivado/endpoint.tcl": "0cfc3be4756a0d8147af608f50123b7a859b45529f73069b9b1260c976236251",
+      "projects/vivado/live.f": "e8af89d9b4b308ce7a40548fd7ac89abe120aed92d8541ec777fcae3c56db052",
+      "rtl/audio_interfaces/audio_bridge.v": "1ce497179f8785a7cfea7b8094c1e0f428d1035fd4b0596886340e411c848238",
+      "rtl/audio_interfaces/pcie_audio.v": "2b9ad2716e2183f9e85ab6620499b9b4028c8da315d81d4190963b02fe5ba398",
+      "rtl/audio_interfaces/serial_audio.v": "d7efd44d33d9157ef01cb169e8f86fce81afcef39190f949d9b0cff3985655e3",
+      "rtl/betty_link/forwarding/link_path.v": "0a1a9414e511c509b3073831c97e21fb21945f2767c83c8ea5ce7336eaa26b20",
+      "rtl/betty_link/management/gateway.v": "07ca4d99bee827e18e574555a8794e90217d92d3f623672fa26bd7dce3bdd560",
+      "rtl/betty_link/management/line_map.v": "3b3c8801fe62c84199bc890478e716def6e20f7fcba09852109fccce0b7e24d0",
+      "rtl/betty_link/management/map_lease.v": "bea84f40c2e49eb6e8657bcc89638323f7f0e84c75d249620ae7eb72dea25964",
+      "rtl/betty_link/management/system_group.v": "564a97e02859d24d81ba50e3d944a624366b3b6e601b358f4c98657da6046dd7",
+      "rtl/betty_link/protocol/link_codec.v": "39b1344e272f381485acba16d1a72e947b365a679dce4f14ed67d48dcf2d0d84",
+      "rtl/core/crc32_byte.v": "760d8f245c4d83fee7b94dd32269cc41d4869bb18370f3092e38a2eda06942b8",
+      "rtl/dsp/analysis/meter_bank.v": "4a46144032bdcf847dc9518cda0f5f44754b5d8a328f999d29f3aab7383f862a",
+      "rtl/dsp/analysis/peak_rms.v": "586665a26d52b05d3fa9d5db0279079c7a7d189979c2c97835710deeb9d9a7ec",
+      "rtl/dsp/arithmetic/round_sat.v": "d99a8812e7662f06b90f71e6d1adf960be3e07fd71f0b747192753f0612a4e9a",
+      "rtl/dsp/dynamics/linked_dynamics.v": "b83c0ff4c02efbf4e0778db9576c7ed48ca5aa3cf76ed176463ab1935a8759ca",
+      "rtl/dsp/dynamics/strip_bank.v": "6650669203cc80df3acac5a42e20c811879273f8582fd2812409c7c018bb84b2",
+      "rtl/dsp/dynamics/strip_output.v": "8e0a1eb7d70275518c59dbb1be29502fbc3de73cd33d888f49d91700e82af7ae",
+      "rtl/dsp/filters/filter_dot.v": "d676ef64e3c31c711da84a8b1b03c6c0fa31225356708bebafcd9bc20707e5b4",
+      "rtl/dsp/filters/strip_eq.v": "d4c4a9a68b52e42ac96211ac68ca263f3da060d3cb3d364dd7b95f94a47950df",
+      "rtl/ethernet/mac_rx.v": "0a58454391522e4a23c600b5777a600aba49f40a9612ceebc6ca98791e0e7fc5",
+      "rtl/ethernet/mac_tx.v": "087c37ee6c42c71069bf44e7dd75852ecfc009809121f5b41cbfa9620db7132c",
+      "rtl/ethernet/pcm_packet.v": "6691d57dd0ebaa15198a403b00c820756763ac7b8f68f39e56acd6006407f997",
+      "rtl/ethernet/playout.v": "a0be135618521e11dbb7cdf6621a10476e4d3fd7667c5b0d42b3d690f5df3698",
+      "rtl/live/live_console.v": "f5000262435483556626c7b37b5a56ac9aa0bc08c723085b71bc2341f82a3d40",
+      "rtl/live/live_pair.v": "11adcdbcbd62018d7795aaba2a9eb17bc506b617ffcdeeaa06885d8a8e7dd5c8",
+      "rtl/live/live_ring.v": "74d05cceccfe9b8cb15360dba65447b3241169b35bcaf5ecd4d848dcf7696a58",
+      "rtl/live/live_room.v": "bbbf928d084e43401c8b24d307234253403c2c38e9699f7763d03b7dabb598ca",
+      "rtl/live/live_spi.v": "9ef6b0a1f42b86dbbbeb79049da4ae53a6b5b9800f8756d17063217d0cde70ee",
+      "rtl/mixer/bus_mac.v": "9467b891ae9c860c91ae5b96ed56cb29699f18ea236fd4e2b522230581499e28",
+      "rtl/mixer/system_mixer.v": "aaead2517ad4d50ac03452618589be0f0a920ce4e5450e2e11984ad610f50d77",
+      "rtl/routing/route_table.v": "e61ac1e8c5d11cbf2a0557a7d026ff90bc8c4b164755b07cb0376f264cfef3e2",
+      "rtl/synchronization/frame_fifo.v": "fdd28c0a8525a67d8b109e254a1de334343f7de5f43a0b6609a615d3141b4d8d",
+      "rtl/synchronization/link_stamps.v": "f7586e492e541e739e9fdaa490cbcb67883f9e657750d8f8a8aca06b2f88c496",
+      "rtl/synchronization/link_sync.v": "f106007a4f8fac5e56e92155c90f2875058c722495063952f80598a74a8aa9c1",
+      "rtl/top/betty_fabric.v": "6bea202a686b7503159d50e007fdc4e17b29928406f804db826dbecbf5caca21",
+      "rtl/top/betty_network.v": "0dc3d6ed1a2bc584afe025db87d41bf852c0478f6bba46360163bcc02e389075",
+      "rtl/top/betty_strip.v": "9ba742e45226ff21894de7cbcdfb5e0282698ddf740f33da76ab56625f2c3a18",
+      "rtl/top/betty_system.v": "e134632db569f5589433408382c5f151b232151f2667b76104de8e86f735d7ec"
+    },
     "clock_ns": {
       "core": 8.0,
       "converter_clk": 40.69,
@@ -451,15 +532,15 @@
     "timing_met": true,
     "area": {
       "Slice LUTs": {
-        "used": 65985.0,
+        "used": 66469.0,
         "available": 133800
       },
       "Slice Registers": {
-        "used": 70582.0,
+        "used": 70512.0,
         "available": 267600
       },
       "Slice": {
-        "used": 24562.0,
+        "used": 24406.0,
         "available": 33450
       },
       "Block RAM Tile": {
@@ -489,22 +570,22 @@
     },
     "timing": {
       "setup": {
-        "worst_ns": 0.103,
+        "worst_ns": 0.021,
         "total_negative_ns": 0.0,
         "failing": 0,
-        "endpoints": 234643
+        "endpoints": 234504
       },
       "hold": {
-        "worst_ns": 0.029,
+        "worst_ns": 0.033,
         "total_negative_ns": 0.0,
         "failing": 0,
-        "endpoints": 234473
+        "endpoints": 234334
       },
       "pulse_width": {
         "worst_ns": 0.0,
         "total_negative_ns": 0.0,
         "failing": 0,
-        "endpoints": 81587
+        "endpoints": 81517
       }
     },
     "checks": {
@@ -522,25 +603,197 @@
       "latch_loops": 0
     },
     "route": {
-      "routable nets": 131537,
-      "fully routed nets": 131537,
+      "routable nets": 131803,
+      "fully routed nets": 131803,
       "nets with routing errors": 0
     },
     "review": {
+      "routed_pcie": {
+        "rate_request": "native/endpoint/inst/betty_xdma_pcie2_to_pcie3_wrapper_i/pcie2_ip_i/inst/inst/gt_top_i/pipe_wrapper_i/pipe_lane[0].gtp_pipe_rate.gtp_pipe_rate_i/pclk_sel_reg",
+        "selector": "native/endpoint/inst/betty_xdma_pcie2_to_pcie3_wrapper_i/pcie2_ip_i/inst/inst/gt_top_i/pipe_wrapper_i/pipe_clock_int.pipe_clock_i/pclk_sel_reg",
+        "inverted_select": "S0",
+        "clock_enables": [
+          1,
+          1
+        ],
+        "ignore": [
+          0,
+          0
+        ],
+        "preset_drivers": {
+          "receive_fifo": {
+            "inputs": [
+              "native/endpoint/inst/betty_xdma_pcie2_to_pcie3_wrapper_i/betty_xdma_axi_stream_intf_i/betty_xdma_rx_demux_i/tgt_brdg_fifo_inst/U0/inst_fifo_gen/gaxis_fifo.gaxisf.axisf/grf.rf/rstblk/ngwrdrst.grst.g7serrst.gnsckt_wrst.gcc_rst.sckt_wr_rst_cc_reg[1]/Q",
+              "native/endpoint/inst/betty_xdma_pcie2_to_pcie3_wrapper_i/betty_xdma_axi_stream_intf_i/betty_xdma_rx_demux_i/tgt_brdg_fifo_inst/U0/inst_fifo_gen/gaxis_fifo.gaxisf.axisf/grf.rf/rstblk/ngwrdrst.grst.g7serrst.gnsckt_wrst.gcc_rst.sckt_wr_rst_cc_reg[0]/Q",
+              "native/endpoint/inst/betty_xdma_pcie2_to_pcie3_wrapper_i/betty_xdma_axi_stream_intf_i/betty_xdma_rx_demux_i/tgt_brdg_fifo_inst/U0/inst_fifo_gen/gaxis_fifo.gaxisf.axisf/grf.rf/rstblk/ngwrdrst.grst.g7serrst.gnsckt_wrst.rst_wr_reg2_inst/arststages_ff_reg[1]/Q"
+            ],
+            "init": "8'hFE",
+            "destination": "native/endpoint/inst/betty_xdma_pcie2_to_pcie3_wrapper_i/betty_xdma_axi_stream_intf_i/betty_xdma_rx_demux_i/tgt_brdg_fifo_inst/U0/inst_fifo_gen/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo.gl0.rd/gr1.gr1_int.rfwft/empty_fwft_fb_o_i_reg/PRE"
+          },
+          "user_reset": {
+            "inputs": [
+              "native/endpoint/inst/betty_xdma_pcie2_to_pcie3_wrapper_i/pcie2_ip_i/inst/inst/pl_received_hot_rst_q_reg/Q",
+              "PCIE_PERST_N_IBUF_inst/O"
+            ],
+            "init": "4'hB",
+            "destination": "native/endpoint/inst/betty_xdma_pcie2_to_pcie3_wrapper_i/pcie2_ip_i/inst/inst/user_reset_int_reg/PRE"
+          }
+        }
+      },
       "fifo_skew_slack_ns": [
-        2.932,
-        3.461,
-        3.245,
-        3.381,
-        3.4,
-        3.453,
-        3.429,
-        3.2,
-        2.954,
-        3.013,
-        3.354,
-        3.289
+        3.29,
+        3.549,
+        3.34,
+        2.385,
+        2.884,
+        3.425,
+        3.317,
+        3.265,
+        3.055,
+        3.374,
+        2.927,
+        2.866
       ],
+      "crossing_groups": {
+        "multibit": [
+          {
+            "from": "converter_clk",
+            "to": "core",
+            "source": "engine/converters/change_reg[2:0]/C",
+            "destination": "engine/converters/toggle1_reg[2:0]/D",
+            "role": "event_toggles"
+          },
+          {
+            "from": "converter_clk",
+            "to": "core",
+            "source": "engine/converters/events_reg[2:0]/C",
+            "destination": "engine/converters/e1_reg[2:0]/D",
+            "role": "sticky_flags"
+          },
+          {
+            "from": "converter_clk",
+            "to": "core",
+            "source": "engine/converters/to_core/wgray_reg[2:0]/C",
+            "destination": "engine/converters/to_core/w1_reg[2:0]/D",
+            "role": "fifo_pointer"
+          },
+          {
+            "from": "converter_clk",
+            "to": "core",
+            "source": "engine/converters/to_peer/rgray_reg[2:0]/C",
+            "destination": "engine/converters/to_peer/r1_reg[2:0]/D",
+            "role": "fifo_pointer"
+          },
+          {
+            "from": "core",
+            "to": "converter_clk",
+            "source": "engine/converters/to_core/rgray_reg[2:0]/C",
+            "destination": "engine/converters/to_core/r1_reg[2:0]/D",
+            "role": "fifo_pointer"
+          },
+          {
+            "from": "core",
+            "to": "converter_clk",
+            "source": "engine/converters/to_peer/wgray_reg[2:0]/C",
+            "destination": "engine/converters/to_peer/w1_reg[2:0]/D",
+            "role": "fifo_pointer"
+          },
+          {
+            "from": "core",
+            "to": "peer_clk",
+            "source": "engine/controller/to_core/rgray_reg[2:0]/C",
+            "destination": "engine/controller/to_core/r1_reg[2:0]/D",
+            "role": "fifo_pointer"
+          },
+          {
+            "from": "core",
+            "to": "peer_clk",
+            "source": "engine/controller/to_peer/wgray_reg[2:0]/C",
+            "destination": "engine/controller/to_peer/w1_reg[2:0]/D",
+            "role": "fifo_pointer"
+          },
+          {
+            "from": "core",
+            "to": "userclk1",
+            "source": "native/audio/from_pc/rgray_reg[6:0]/C",
+            "destination": "native/audio/from_pc/r1_reg[6:0]/D",
+            "role": "fifo_pointer"
+          },
+          {
+            "from": "core",
+            "to": "userclk1",
+            "source": "native/audio/session_reg[15:0]/C",
+            "destination": "native/audio/key0_reg[15:0]/D",
+            "role": "session"
+          },
+          {
+            "from": "core",
+            "to": "userclk1",
+            "source": "native/audio/to_pc/wgray_reg[6:0]/C",
+            "destination": "native/audio/to_pc/w1_reg[6:0]/D",
+            "role": "fifo_pointer"
+          },
+          {
+            "from": "peer_clk",
+            "to": "core",
+            "source": "engine/controller/change_reg[2:0]/C",
+            "destination": "engine/controller/toggle1_reg[2:0]/D",
+            "role": "event_toggles"
+          },
+          {
+            "from": "peer_clk",
+            "to": "core",
+            "source": "engine/controller/events_reg[2:0]/C",
+            "destination": "engine/controller/e1_reg[2:0]/D",
+            "role": "sticky_flags"
+          },
+          {
+            "from": "peer_clk",
+            "to": "core",
+            "source": "engine/controller/to_core/wgray_reg[2:0]/C",
+            "destination": "engine/controller/to_core/w1_reg[2:0]/D",
+            "role": "fifo_pointer"
+          },
+          {
+            "from": "peer_clk",
+            "to": "core",
+            "source": "engine/controller/to_peer/rgray_reg[2:0]/C",
+            "destination": "engine/controller/to_peer/r1_reg[2:0]/D",
+            "role": "fifo_pointer"
+          },
+          {
+            "from": "userclk1",
+            "to": "core",
+            "source": "native/audio/from_pc/wgray_reg[6:0]/C",
+            "destination": "native/audio/from_pc/w1_reg[6:0]/D",
+            "role": "fifo_pointer"
+          },
+          {
+            "from": "userclk1",
+            "to": "core",
+            "source": "native/audio/link_report_reg[2:0]/C",
+            "destination": "native/audio/report0_reg[2:0]/D",
+            "role": "host_status"
+          },
+          {
+            "from": "userclk1",
+            "to": "core",
+            "source": "native/audio/to_pc/rgray_reg[6:0]/C",
+            "destination": "native/audio/to_pc/r1_reg[6:0]/D",
+            "role": "fifo_pointer"
+          }
+        ],
+        "selector_clock_pairs": [
+          [
+            "clk_125mhz_mux_x0y0",
+            "clk_250mhz_x0y0"
+          ],
+          [
+            "clk_250mhz_mux_x0y0",
+            "clk_250mhz_x0y0"
+          ]
+        ]
+      },
       "open_ip_resets": [
         "native/endpoint/inst/betty_xdma_pcie2_to_pcie3_wrapper_i/betty_xdma_axi_stream_intf_i/betty_xdma_rx_demux_i/tgt_brdg_fifo_inst/U0/inst_fifo_gen/gaxis_fifo.gaxisf.axisf/grf.rf/rstblk/gpregsm1.curr_fwft_state[1]_i_2",
         "native/endpoint/inst/betty_xdma_pcie2_to_pcie3_wrapper_i/pcie2_ip_i/inst/inst/user_reset_out_i_1"
@@ -596,18 +849,19 @@
       }
     },
     "artifacts_sha256": {
-      "live_timing.rpt": "7275140a691a534f8cdce5bb0afe6166cd384699514a379d25a37c649efa7ddd",
-      "live_drc.rpt": "f8c4b9335bdb9b455770f7642645ca220aa1a2f0d2fb932d1f2e0e0ff265202a",
-      "live_cdc.rpt": "2fc7c1f08cfc4b33355062a6744f15480e13b0a6392ae586cc26244da19cb387",
-      "live_io.rpt": "b24429ff2c8a10f950e3cfd6d4dbd48f6533023bc827e080635bf0690c1b4a83",
-      "live_util.rpt": "f26933fed7c7fe25a449be22617966dba52c00f310ceb6f189ce647afae99000",
-      "live_route.rpt": "dac4f2e69c777e6a0b7d637c3f86975101c805e2cd1151b565c7e306ffb2864d",
-      "live_skew.rpt": "74f9a02bd3a8e14994ca700b834f6d4ca63022cd2e284514778feeda89104ff8",
-      "live_clocks.rpt": "e74df310cebb2126a75c3b3fd535d08d0e32f7f869df63e9d59087f0e5684acf",
-      "live_methodology.rpt": "e4824c0af3859b0de84ecd60b2cfdac56add273e42d4d6f8ba9fa74f44e20b9c",
-      "live_coverage.rpt": "222ec5718a1fa81b0a9042e60e4bd04e7618f80fc245d75c32d2d8a332df9cbe",
-      "integrated_clocks.rpt": "257e927d1ff5f46cfd6dd70433152ceab29a65fe24a84927b2a70d9b5725e53b",
-      "route.dcp": "d9601c333f26b93969cfab69a47a75e97e9cd81ac774ca0015fdc7adb22aafe9"
+      "pcie_paths.tsv": "2b9b1d40846b0d28e2824c0fad5b674683b832027bfa613c3184df9db47eaf89",
+      "live_timing.rpt": "338fbb633291f0a140e2599dd8f85711783571b1b4fde363fbf1f3adaf468fa6",
+      "live_drc.rpt": "b777e77863677418ee89287f78c22bc8d7d02bd72f50bb22f0cf9251bf12821b",
+      "live_cdc.rpt": "adc869b386f7976d0ead3b01707e733ebdd3c834b82dfebc99a75c9498acf9cb",
+      "live_io.rpt": "b918f853b442743f321f2b85a0aa161f4526e72b096944a0ff46afd9595c2770",
+      "live_util.rpt": "86ec5e2ce0c082e0029f5b13e1ec1adde8cca933749a8461e19a2cd5d8e2a4a3",
+      "live_route.rpt": "e0835ea7714a61994773ce0d3556a68974aacc6f3fb7f3d9fa0b24298fb6f33d",
+      "live_skew.rpt": "307d9053eb90137326b6a7a66936ceaa74ef0c8dc8028164dc9f02d6f6191f9b",
+      "live_clocks.rpt": "b62dd348729d8d3d8d3a126048e7ba48077e60ead6c44f4093ed01cef7867d8e",
+      "live_methodology.rpt": "7cf5e1047e22641db30a938554b5736a103beb8268d71c6d20bd225f425b0f55",
+      "live_coverage.rpt": "d75524394a8fff1cc9674d6f64cf68e615e4489ac59faa34fdd4d80bc54a2ac6",
+      "integrated_clocks.rpt": "c0a40aca8f7d85d65f2d5429ba14c865b41b2475dd3a6eb804bbd6b74ecc70b2",
+      "route.dcp": "594ac58a05007c71a162a8356bfff883e881927836fce5efec6f4b9a8874ac47"
     }
   }
 }

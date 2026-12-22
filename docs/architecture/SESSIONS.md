@@ -7,7 +7,7 @@ A **session** is a named snapshot of the mixer setup. The current console calls 
 ## A soundcheck in a browser
 
 1. Join BETTY’s hotspot and open the console. After soundcheck, choose **Scenes → Save on BETTY** and name the session “Friday soundcheck”. Check the displayed unit name and ID. For a linked rack, the group master stores one snapshot of the group.
-2. Choose **Export file** for the same saved revision. Save `Friday soundcheck.betty.json` to Files or Downloads on the phone, tablet or computer. A browser download is enough. No app, internet or account with an online service is required.
+2. Choose **Export file** for the same saved revision. Save `Friday soundcheck.betty` to Files or Downloads on the phone, tablet or computer. A browser download is enough. No app, internet or account with an online service is required.
 3. At the next show open the console on any device. Choose the saved session on BETTY, or select **Import file** and pick the backup. Review the patch, member IDs, rate, gains and changes. On a different rig, resolve missing and replaced units explicitly.
 4. Select **Recall muted**. Confirm the updated patch and meters before unmuting. Import, saving a copy and connecting to a mixer must leave the live mix untouched.
 
@@ -26,7 +26,7 @@ Use the same format in the browser and [Flutter app](BETTY-CONTROL.md). One loca
 
 ## What travels in the file
 
-- Use a versioned UTF-8 JSON document with a format identifier, schema version, name, notes, timestamp, source master, ordered stable member IDs, sample rate, required capabilities and mixer settings. Preserve control values at their supported resolution. Use slot numbers within stable device IDs.
+- Use a compact binary `.betty` record with a version, name, notes, timestamp, source master, ordered stable member IDs, sample rate, required capabilities and mixer settings. Preserve control values at their supported resolution. Use slot numbers within stable device IDs.
 - Save the patch, input and output names, roles, preamp settings, EQ and dynamics, fader and pan values, groups, sends, taps, Main and monitor routes. Include intended computer routing as settings only. Ask for confirmation before applying gain, role or routing changes.
 - Exclude login sessions, Wi-Fi settings, keys, update data, leases, power permissions, phantom enable, headphone activation and trim, solos, meters, undo history, media, local paths and live transport ownership. Imported text is plain text. Give exports a clear privacy warning about channel names, notes and unit IDs.
 - Browser and app validate format, byte limit, array sizes, field types, ranges and finite values before preview. Reject malformed or unsupported versions and ambiguous duplicate identifiers. Require an explicit mapping on a different rack. Block routes without compatible destinations. Preserve the original file.
@@ -35,15 +35,17 @@ Use the same format in the browser and [Flutter app](BETTY-CONTROL.md). One loca
 
 ## Store settings economically
 
-The [sizing tool](../../control-ui/tools/controller_budget.py) captured the current simulator’s full master requests, compressed each independently at gzip level 6 and verified exact byte recovery. The varied test changes every input-to-AUX gain and tap using a fixed seed.
+The [sizing tool](../../control-ui/tools/controller_budget.py) runs the shared console in Chromium and compares complete master requests. Both the browser and the independent Python gateway must recover exactly the original values. The varied example changes all input-to-AUX levels and pre/post taps using a fixed seed. The [v1 record](../../protocol/README.md#binary-session-record) packs send levels and flags before compressing the snapshot.
 
-| Default 8 in / 4 out per unit | Raw JSON bytes | gzip bytes | Varied sends raw | Varied sends gzip |
-| --- | ---: | ---: | ---: | ---: |
-| One mixer | 16,617 | 1,419 | 16,690 | 1,567 |
-| Two mixers | 42,633 | 1,919 | 42,915 | 2,482 |
-| Six mixers | 250,392 | 5,570 | 252,876 | 10,292 |
+| Group and patch | JSON bytes | gzip JSON bytes | v1 bytes | v1 with varied sends | Varied JSON bytes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1 mixer, 8 in / 4 out | 16,617 | 1,419 | 1,348 | 1,427 | 16,690 |
+| 2 mixers, 16 in / 8 out | 42,633 | 1,919 | 1,633 | 1,957 | 42,915 |
+| 6 mixers, 48 in / 24 out | 250,392 | 5,570 | 2,644 | 5,066 | 252,876 |
 
-These mock examples illustrate compression. Actual capacity depends on the saved settings. Save only meaningful routes and deviations from versioned defaults in the production format. Keep complete snapshots independently readable. Compare compact records and compression on the STM32 for peak RAM, latency and flash wear. Read only names and metadata for the list. Stream validation and encoding in bounded chunks. Avoid two copies of the full JSON in RAM.
+The six-unit varied example takes 10,292 bytes with gzip alone. The binary record takes 5,066 bytes on the application link and in the simulator database before indexes. IndexedDB stores the binary record directly. Only newly saved and deleted entries change. The portable .betty file uses the same format after filtering private and live-only settings. Earlier preview files are outside this contract. No text import or automatic migration is provided.
+
+These are examples. Audio performance, link latency and flash capacity require separate measurements. Measure peak memory, decompression time and flash wear on STM32. Use a bounded streaming decoder and isolate storage work from audio. Keep the name and index separate for fast browsing.
 
 ### Proposed storage on MAIN
 

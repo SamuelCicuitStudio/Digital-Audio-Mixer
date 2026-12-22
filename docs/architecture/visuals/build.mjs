@@ -251,7 +251,7 @@ const front =
           dot(0, 0, mm(14.55 / 2), paint('alloy')) +
           dot(0, 0, 21.8, paint('inner')) +
           dot(0, 0, mm(6.35 / 2), '#020304', paint('alloy'), 2),
-        level: dot(0, 0, 23, paint('darkmetal'), '#778490', 2) + path('M-6 -9L-12 -18', white, 3),
+        level: dot(0, 0, 23, paint('darkmetal'), '#778490', 2) + path('M0 -12V-21', white, 3),
       };
       return g(mm(x), mm(y), art[shape], 1, 'data-front="' + name + '"');
     })
@@ -336,7 +336,7 @@ draw(
   'Betty   /   Stage patch and control',
   1500,
   816,
-  'Twelve FLEX sockets, two fixed Main XLRs, one Wi-Fi antenna, RGB STATUS, NETWORK, USB-C and PHONES with LEVEL.',
+  'Twelve FLEX sockets, two fixed Main XLRs, one Wi-Fi antenna, RGB STATUS, NETWORK, two USB-C ports and PHONES with level control.',
   g(155, 159, use('grips') + use('front'), 1.25) +
     caption(
       647,
@@ -346,7 +346,7 @@ draw(
     note(
       62,
       743,
-      'Use a tablet for control. NETWORK carries system audio. USB-C targets local audio and wired management.',
+      'Tablet control via Wi-Fi. Left USB-C for PCIe audio on AC. Right USB-C for USB audio, PD and accessories.',
     ),
   faces,
 );
@@ -459,7 +459,7 @@ draw(
       799,
       763,
       'CENTRES',
-      '28 mm across    ·    34 mm between rows',
+      '26.5 mm across    ·    34 mm between rows',
       'Lower row turned 180° for outward releases.',
     ) +
     detail(
@@ -769,9 +769,9 @@ draw(
     g(1359, 1272, laptop, 0.77) +
     ribbon(
       'M' +
-        (276 + mm(217.5) * z) +
+        (276 + mm(207.25) * z) +
         ' ' +
-        (sy + mm(34) * z) +
+        (sy + mm(22.5) * z) +
         'H959Q972 257 972 270V1512Q972 1531 991 1531H1327',
       '#8e62ba',
       7,
@@ -1066,7 +1066,8 @@ assert.equal((front.match(/data-port=/g) || []).length, 14);
 assert.equal((front.match(/href="#combo"/g) || []).length, 12);
 assert.equal((front.match(/href="#xlr"/g) || []).length, 2);
 assert.equal((front.match(/class="status-led"/g) || []).length, 1);
-assert.equal((front.match(/data-front=/g) || []).length, 6);
+assert.equal((front.match(/data-front=/g) || []).length, 7);
+assert.equal((front.match(/href="#usb"/g) || []).length, 2);
 assert.equal((rear.match(/data-port=/g) || []).length, 4);
 assert.ok(rear.includes('data-port="WIFI SETUP"') && rear.includes('href="#setup"'));
 assert.ok(rear.includes('href="#iec"'));
@@ -1160,7 +1161,7 @@ draw(
   'Takachi UCS238-80-140BB3KS   /   Fit study',
   1600,
   1310,
-  'Front coordinates in millimetres from the upper left. Columns at 28 mm pitch. Interior depth split between front, centre and rear.',
+  'Front coordinates in millimetres from the upper left. Columns at 26.5 mm pitch. Interior depth split between front, centre and rear.',
   ink(64, 159, 'FRONT    /    238 mm wide × 80 mm high', 25, sea) +
     label(1536, 159, 'Origin at top left    ·    Millimetres', 21, muted, 'end') +
     g(133.6, 242, facePlan, 5.6) +
@@ -1169,7 +1170,7 @@ draw(
     note(
       134,
       751,
-      '28 mm across   ·   34 mm between rows   ·   2.4 mm between adjacent bodies   ·   1.8 mm between terminal fields',
+      '26.5 mm across   ·   34 mm between rows   ·   0.9 mm between body allowances   ·   1.8 mm between terminal fields',
       21,
     ) +
     rule(799, 1600) +
@@ -1301,7 +1302,7 @@ fullSize(
     note(85, 638, 'Fixings span 19.8 in both X and Y.', 18) +
     note(85, 672, 'Centres at ±9.9 on the shown diagonal.', 18) +
     ink(614, 565, 'REFERENCE ONLY', 18, sea) +
-    note(614, 604, 'Rows at 23 and 57. Column pitch 28.', 18) +
+    note(614, 604, 'Rows at 23 and 57. Column pitch 26.5.', 18) +
     note(614, 638, 'Dashed outlines reserve device space.', 18) +
     note(614, 672, 'Outer outline is the case rim. Confirm blank size.', 18) +
     ink(85, 739, 'STEP contacts near fixings. Check both socket types on a sample first.', 18, dark),

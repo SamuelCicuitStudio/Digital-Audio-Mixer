@@ -1,7 +1,7 @@
 {
   "name": "BETTY-USB",
-  "revision": "C1",
-  "title": "USB-C, router study and LEVEL",
+  "revision": "C2",
+  "title": "Dual USB-C   /   independent computer and mixer ports",
   "annotations": [],
   "policy": {
     "maxPaper": "A3"
@@ -9,219 +9,243 @@
   "blocks": [
     {
       "id": "U1",
-      "title": "Front host interface   /   signal study",
+      "title": "Left    /    native on AC only                       Right    /    USB audio, control and PD                         W08    /    MAIN",
       "renderer": "circuit",
       "model": {
         "devices": [
           {
             "reference": "U1",
-            "part": "JHL8440",
+            "part": "ASM2464PDX",
             "pins": [
               {
-                "number": "A7",
-                "name": "PA_RX2_N",
-                "net": null,
-                "type": "passive",
-                "state": "open",
-                "side": "Left"
-              },
-              {
-                "number": "A9",
-                "name": "PA_TX2_N",
-                "net": null,
-                "type": "passive",
-                "state": "open",
-                "side": "Left"
-              },
-              {
-                "number": "A11",
-                "name": "PA_TX1_P",
-                "net": null,
-                "type": "passive",
-                "state": "open",
-                "side": "Left"
-              },
-              {
-                "number": "A13",
-                "name": "PA_RX1_P",
-                "net": null,
-                "type": "passive",
-                "state": "open",
-                "side": "Left"
-              },
-              {
-                "number": "B7",
-                "name": "PA_RX2_P",
-                "net": null,
-                "type": "passive",
-                "state": "open",
-                "side": "Left"
-              },
-              {
-                "number": "B9",
-                "name": "PA_TX2_P",
-                "net": null,
-                "type": "passive",
-                "state": "open",
-                "side": "Left"
-              },
-              {
-                "number": "B11",
-                "name": "PA_TX1_N",
-                "net": null,
-                "type": "passive",
-                "state": "open",
-                "side": "Left"
-              },
-              {
-                "number": "B13",
-                "name": "PA_RX1_N",
-                "net": null,
-                "type": "passive",
-                "state": "open",
-                "side": "Left"
-              },
-              {
-                "number": "F22",
-                "name": "REF_P",
+                "number": "AA8",
+                "name": "REFCLKP[0]",
                 "net": "HOST_REF_P",
                 "type": "passive",
                 "state": "connected",
                 "side": "Right"
               },
               {
-                "number": "F23",
-                "name": "REF_N",
-                "net": "HOST_REF_N",
+                "number": "G21",
+                "name": "PERST#[0]",
+                "net": "HOST_RESET_N",
                 "type": "passive",
                 "state": "connected",
                 "side": "Right"
               },
               {
-                "number": "G1",
-                "name": "PA_SBU1",
-                "net": null,
-                "type": "passive",
-                "state": "open",
-                "side": "Left"
-              },
-              {
-                "number": "G2",
-                "name": "PA_SBU2",
-                "net": null,
-                "type": "passive",
-                "state": "open",
-                "side": "Left"
-              },
-              {
-                "number": "H22",
-                "name": "RX0_N",
+                "number": "N20",
+                "name": "PRXN[0]",
                 "net": "HOST_TX_N",
                 "type": "passive",
                 "state": "connected",
                 "side": "Right"
               },
               {
-                "number": "H23",
-                "name": "RX0_P",
+                "number": "N21",
+                "name": "PRXP[0]",
                 "net": "HOST_TX_P",
                 "type": "passive",
                 "state": "connected",
                 "side": "Right"
               },
               {
-                "number": "K22",
-                "name": "TX0_N",
-                "net": "ROUTER_TX_N",
+                "number": "R20",
+                "name": "PTXP[0]",
+                "net": "PDX_TX_P",
                 "type": "passive",
                 "state": "connected",
                 "side": "Right"
               },
               {
-                "number": "K23",
-                "name": "TX0_P",
-                "net": "ROUTER_TX_P",
+                "number": "R21",
+                "name": "PTXN[0]",
+                "net": "PDX_TX_N",
+                "type": "passive",
+                "state": "connected",
+                "side": "Right"
+              },
+              {
+                "number": "Y8",
+                "name": "REFCLKN[0]",
+                "net": "HOST_REF_N",
                 "type": "passive",
                 "state": "connected",
                 "side": "Right"
               }
             ],
             "ic_fields": {
-              "Manufacturer": "Intel",
-              "MPN": "JHL8440",
-              "Datasheet": "https://www.intel.com/content/www/us/en/products/sku/189982/intel-jhl8440-thunderbolt-4-controller/specifications.html",
-              "Assembly": "HOLD - signal subset only, no lands, no power, no image",
-              "Evidence": "EIO303 U17D and Griffin Creek B0 sheet 5. Verify B1."
+              "Manufacturer": "ASMedia",
+              "MPN": "ASM2464PDX",
+              "Datasheet": "https://github.com/openchips/ASM2464PDX_v2/blob/745524768c46d20bc4f43228f5a059169114834a/components/Asmedia/ASM2464PDX.stanza",
+              "Description": "Seven PCIe contacts from community model. No footprint or approved power tree.",
+              "Assembly": "HOLD / do not fit",
+              "Evidence": "ASM2464PDX-review.csv, comparison only. Verify variant, boot, tunnel reporting and interface voltages."
             }
           },
           {
-            "reference": "RV1",
-            "part": "PTV09A-7020F-B103",
+            "reference": "J5",
+            "part": "105450-0101",
             "pins": [
               {
-                "number": "1",
-                "name": "1",
-                "net": "LEVEL_LOW",
+                "number": "A1",
+                "name": "GND",
+                "net": "GND",
                 "type": "passive"
               },
               {
-                "number": "2",
-                "name": "2",
-                "net": "LEVEL_WIPER",
-                "type": "passive"
-              },
-              {
-                "number": "3",
-                "name": "3",
-                "net": "LEVEL_REF",
-                "type": "passive"
-              },
-              {
-                "number": "MP",
-                "name": "Mount",
-                "type": "passive",
+                "number": "A2",
+                "name": "TX1+",
+                "type": "bidirectional",
                 "nc": true
-              }
-            ],
-            "footprint": "BETTY:PTV09A-7",
-            "ic_fields": {
-              "Description": "Potentiometer",
-              "Manufacturer": "Bourns",
-              "MPN": "PTV09A-7020F-B103",
-              "Datasheet": "https://www.bourns.com/docs/product-datasheets/ptv09.pdf",
-              "Resistance": "10k"
-            }
-          },
-          {
-            "reference": "J3",
-            "part": "B3B-ZR",
-            "pins": [
+              },
               {
-                "number": "1",
-                "name": "Pin_1",
-                "net": "LEVEL_LOW",
+                "number": "A3",
+                "name": "TX1-",
+                "type": "bidirectional",
+                "nc": true
+              },
+              {
+                "number": "A4",
+                "name": "VBUS",
+                "net": "J5_VBUS",
                 "type": "passive"
               },
               {
-                "number": "2",
-                "name": "Pin_2",
-                "net": "LEVEL_WIPER",
+                "number": "A5",
+                "name": "CC1",
+                "type": "bidirectional",
+                "nc": true
+              },
+              {
+                "number": "A6",
+                "name": "D+",
+                "type": "bidirectional",
+                "nc": true
+              },
+              {
+                "number": "A7",
+                "name": "D-",
+                "type": "bidirectional",
+                "nc": true
+              },
+              {
+                "number": "A8",
+                "name": "SBU1",
+                "type": "bidirectional",
+                "nc": true
+              },
+              {
+                "number": "A9",
+                "name": "VBUS",
+                "net": "J5_VBUS",
                 "type": "passive"
               },
               {
-                "number": "3",
-                "name": "Pin_3",
-                "net": "LEVEL_REF",
+                "number": "A10",
+                "name": "RX2-",
+                "type": "bidirectional",
+                "nc": true
+              },
+              {
+                "number": "A11",
+                "name": "RX2+",
+                "type": "bidirectional",
+                "nc": true
+              },
+              {
+                "number": "A12",
+                "name": "GND",
+                "net": "GND",
+                "type": "passive"
+              },
+              {
+                "number": "B1",
+                "name": "GND",
+                "net": "GND",
+                "type": "passive"
+              },
+              {
+                "number": "B2",
+                "name": "TX2+",
+                "type": "bidirectional",
+                "nc": true
+              },
+              {
+                "number": "B3",
+                "name": "TX2-",
+                "type": "bidirectional",
+                "nc": true
+              },
+              {
+                "number": "B4",
+                "name": "VBUS",
+                "net": "J5_VBUS",
+                "type": "passive"
+              },
+              {
+                "number": "B5",
+                "name": "CC2",
+                "type": "bidirectional",
+                "nc": true
+              },
+              {
+                "number": "B6",
+                "name": "D+",
+                "type": "bidirectional",
+                "nc": true
+              },
+              {
+                "number": "B7",
+                "name": "D-",
+                "type": "bidirectional",
+                "nc": true
+              },
+              {
+                "number": "B8",
+                "name": "SBU2",
+                "type": "bidirectional",
+                "nc": true
+              },
+              {
+                "number": "B9",
+                "name": "VBUS",
+                "net": "J5_VBUS",
+                "type": "passive"
+              },
+              {
+                "number": "B10",
+                "name": "RX1-",
+                "type": "bidirectional",
+                "nc": true
+              },
+              {
+                "number": "B11",
+                "name": "RX1+",
+                "type": "bidirectional",
+                "nc": true
+              },
+              {
+                "number": "B12",
+                "name": "GND",
+                "net": "GND",
+                "type": "passive"
+              },
+              {
+                "number": "SH",
+                "name": "SHIELD",
+                "net": "CHASSIS",
                 "type": "passive"
               }
             ],
-            "symbol": "Connector_Generic:Conn_01x03",
-            "footprint": "Connector_JST:JST_ZH_B3B-ZR_1x03_P1.50mm_Vertical",
+            "symbol": "Connector:USB_C_Receptacle",
+            "footprint": "Connector_USB:USB_C_Receptacle_Molex_105450-0101",
             "ic_fields": {
-              "Description": "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)",
-              "Manufacturer": "JST",
-              "MPN": "B3B-ZR",
-              "Datasheet": "https://www.jst-mfg.com/product/pdf/eng/eZH.pdf"
+              "Manufacturer": "Molex",
+              "MPN": "105450-0101",
+              "Datasheet": "https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/105/105450/1054500101_sd.pdf",
+              "Description": "USB4 40 Gbps receptacle, top mount, axis 1.58 mm",
+              "Assembly": "HOLD / do not fit"
             }
           },
           {
@@ -396,18 +420,18 @@
                 "number": "1",
                 "name": "Pin_1",
                 "net": "GND",
-                "type": "power_out"
+                "type": "passive"
               },
               {
                 "number": "2",
                 "name": "Pin_2",
-                "net": "USB_DM",
+                "net": "GND",
                 "type": "passive"
               },
               {
                 "number": "3",
                 "name": "Pin_3",
-                "net": "USB_DP",
+                "net": "GND",
                 "type": "passive"
               },
               {
@@ -419,13 +443,13 @@
               {
                 "number": "5",
                 "name": "Pin_5",
-                "net": "CC1",
+                "net": "GND",
                 "type": "passive"
               },
               {
                 "number": "6",
                 "name": "Pin_6",
-                "net": "CC2",
+                "net": "GND",
                 "type": "passive"
               },
               {
@@ -437,8 +461,8 @@
               {
                 "number": "8",
                 "name": "Pin_8",
-                "net": "CHASSIS",
-                "type": "power_out"
+                "net": "GND",
+                "type": "passive"
               },
               {
                 "number": "9",
@@ -449,73 +473,73 @@
               {
                 "number": "10",
                 "name": "Pin_10",
-                "net": "HOST_TX_P",
+                "net": "GND",
                 "type": "passive"
               },
               {
                 "number": "11",
                 "name": "Pin_11",
-                "net": "HOST_TX_N",
+                "net": "GND",
                 "type": "passive"
               },
               {
                 "number": "12",
                 "name": "Pin_12",
-                "net": "GND",
+                "net": "HOST_RESET_N",
                 "type": "passive"
               },
               {
                 "number": "13",
                 "name": "Pin_13",
-                "net": "PCIE_RX_P",
+                "net": "GND",
                 "type": "passive"
               },
               {
                 "number": "14",
                 "name": "Pin_14",
-                "net": "PCIE_RX_N",
+                "net": "HOST_REF_N",
                 "type": "passive"
               },
               {
                 "number": "15",
                 "name": "Pin_15",
-                "net": "GND",
+                "net": "HOST_REF_P",
                 "type": "passive"
               },
               {
                 "number": "16",
                 "name": "Pin_16",
-                "net": "HOST_REF_P",
+                "net": "GND",
                 "type": "passive"
               },
               {
                 "number": "17",
                 "name": "Pin_17",
-                "net": "HOST_REF_N",
+                "net": "PCIE_RX_N",
                 "type": "passive"
               },
               {
                 "number": "18",
                 "name": "Pin_18",
-                "net": "GND",
+                "net": "PCIE_RX_P",
                 "type": "passive"
               },
               {
                 "number": "19",
                 "name": "Pin_19",
-                "net": "HOST_RESET_N",
+                "net": "GND",
                 "type": "passive"
               },
               {
                 "number": "20",
                 "name": "Pin_20",
-                "net": "GND",
+                "net": "HOST_TX_N",
                 "type": "passive"
               },
               {
                 "number": "21",
                 "name": "Pin_21",
-                "net": "GND",
+                "net": "HOST_TX_P",
                 "type": "passive"
               },
               {
@@ -527,8 +551,8 @@
               {
                 "number": "23",
                 "name": "Pin_23",
-                "net": "GND",
-                "type": "passive"
+                "net": "CHASSIS",
+                "type": "power_out"
               },
               {
                 "number": "24",
@@ -539,13 +563,13 @@
               {
                 "number": "25",
                 "name": "Pin_25",
-                "net": "GND",
+                "net": "CC2",
                 "type": "passive"
               },
               {
                 "number": "26",
                 "name": "Pin_26",
-                "net": "GND",
+                "net": "CC1",
                 "type": "passive"
               },
               {
@@ -557,20 +581,20 @@
               {
                 "number": "28",
                 "name": "Pin_28",
-                "net": "GND",
+                "net": "USB_DP",
                 "type": "passive"
               },
               {
                 "number": "29",
                 "name": "Pin_29",
-                "net": "GND",
+                "net": "USB_DM",
                 "type": "passive"
               },
               {
                 "number": "30",
                 "name": "Pin_30",
                 "net": "GND",
-                "type": "passive"
+                "type": "power_out"
               },
               {
                 "number": "SH",
@@ -586,7 +610,7 @@
               "Manufacturer": "Hirose",
               "MPN": "FH41-30S-0.5SH(05)",
               "Datasheet": "https://www.hirose.com/en/product/p/CL0580-2218-5-05",
-              "Cable": "Shielded FFC, reverse contact faces"
+              "Cable": "W08 same contact face. J2.30 to J108.1. Check shield and loss."
             }
           },
           {
@@ -625,7 +649,7 @@
             "kind": "C",
             "value": "100n",
             "between": [
-              "ROUTER_TX_P",
+              "PDX_TX_P",
               "PCIE_RX_P"
             ],
             "fields": {
@@ -636,7 +660,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Assembly": "HOLD / do not fit"
             }
           },
           {
@@ -644,7 +669,7 @@
             "kind": "C",
             "value": "100n",
             "between": [
-              "ROUTER_TX_N",
+              "PDX_TX_N",
               "PCIE_RX_N"
             ],
             "fields": {
@@ -655,26 +680,8 @@
               "Tolerance": "10%",
               "Dielectric": "X7R",
               "Voltage": "50V",
-              "Footprint": "Capacitor_SMD:C_0603_1608Metric"
-            }
-          },
-          {
-            "ref": "R1",
-            "kind": "R",
-            "value": "10K",
-            "between": [
-              "HOST_RESET_N",
-              "GND"
-            ],
-            "fields": {
-              "Manufacturer": "Yageo",
-              "MPN": "RC0603FR-0710KL",
-              "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-0710KL",
-              "Package": "0603",
-              "Tolerance": "1%",
-              "Power": "0.1W",
-              "Voltage": "75V",
-              "Footprint": "Resistor_SMD:R_0603_1608Metric"
+              "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+              "Assembly": "HOLD / do not fit"
             }
           }
         ],
@@ -694,13 +701,11 @@
           "HOST_RESET_N",
           "HOST_TX_N",
           "HOST_TX_P",
-          "LEVEL_LOW",
-          "LEVEL_REF",
-          "LEVEL_WIPER",
+          "J5_VBUS",
           "PCIE_RX_N",
           "PCIE_RX_P",
-          "ROUTER_TX_N",
-          "ROUTER_TX_P",
+          "PDX_TX_N",
+          "PDX_TX_P",
           "USB_DM",
           "USB_DP"
         ]

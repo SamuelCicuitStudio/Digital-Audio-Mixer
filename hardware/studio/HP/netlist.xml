@@ -1,14 +1,14 @@
 <?xml version='1.0' encoding='utf-8'?>
 <export version="E">
   <design>
-    <source>D:\Freelancer\PersonalProject\Digital-Audio-Mixer\hardware\studio\HP\BETTY-HP.kicad_sch</source>
-    <date>2026-12-19T03:28:34</date>
+    <source>D:\Freelancer\PersonalProject\Digital-Audio-Mixer\fpga\build\c2\dual\HP-try2\BETTY-HP.kicad_sch</source>
+    <date>2026-12-22T04:16:52</date>
     <tool>Eeschema 10.0.8</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
-        <title>Headphone outlet</title>
+        <title>PHONES and LEVEL   /   local stereo cue</title>
         <company />
-        <rev>C1</rev>
+        <rev>C2</rev>
         <date />
         <source>BETTY-HP.kicad_sch</source>
         <comment number="1" value="" />
@@ -26,17 +26,17 @@
   <components>
     <comp ref="J1">
       <value>NRJ6HF</value>
-      <footprint>Connector_Audio:Jack_6.35mm_Neutrik_NRJ6HF_Horizontal</footprint>
+      <footprint>BETTY:NRJ6HF_Panel</footprint>
       <datasheet>https://www.neutrik.com/en/product/nrj6hf</datasheet>
       <description>Slim Jacks, 6.35mm (1/4in) stereo jack, switched, fully threaded nose</description>
       <fields>
         <field name="Manufacturer">Neutrik</field>
         <field name="MPN">NRJ6HF</field>
-        <field name="Footprint">Connector_Audio:Jack_6.35mm_Neutrik_NRJ6HF_Horizontal</field>
+        <field name="Footprint">BETTY:NRJ6HF_Panel</field>
         <field name="Datasheet">https://www.neutrik.com/en/product/nrj6hf</field>
         <field name="Description">Slim Jacks, 6.35mm (1/4in) stereo jack, switched, fully threaded nose</field>
       </fields>
-      <libsource lib="Studio_Connector" part="NRJ6HF_01c3bfda218a" description="Audio Jack, 3 Poles (Stereo / TRS), Switched Poles (Normalling)" />
+      <libsource lib="Studio_Connector" part="NRJ6HF" description="Audio Jack, 3 Poles (Stereo / TRS), Switched Poles (Normalling)" />
       <property name="Manufacturer" value="Neutrik" />
       <property name="MPN" value="NRJ6HF" />
       <property name="Sheetname" value="BETTY-HP" />
@@ -44,7 +44,7 @@
       <property name="ki_keywords" value="audio jack receptacle stereo headphones connector" />
       <property name="ki_fp_filters" value="Jack*" />
       <sheetpath names="/" tstamps="/" />
-      <tstamps>4a0bc47e-a4e5-5842-9b50-728de337a4b6</tstamps>
+      <tstamps>14ff5d5e-da51-5da7-91ed-94d4f875e94e</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -70,7 +70,7 @@
         <field name="Datasheet">https://www.jst-mfg.com/product/pdf/eng/ePH.pdf</field>
         <field name="Description">Generic connectable mounting pin connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
       </fields>
-      <libsource lib="Studio_Connector" part="Conn_01x03_MountingPin_7d52b4265d58" description="Generic connectable mounting pin connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)" />
+      <libsource lib="Studio_Connector" part="Conn_01x03_MountingPin" description="Generic connectable mounting pin connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)" />
       <property name="Manufacturer" value="JST" />
       <property name="MPN" value="S3B-PH-SM4-TB" />
       <property name="Sheetname" value="BETTY-HP" />
@@ -78,7 +78,7 @@
       <property name="ki_keywords" value="connector" />
       <property name="ki_fp_filters" value="Connector*:*_1x??-1MP*" />
       <sheetpath names="/" tstamps="/" />
-      <tstamps>e47c2801-b04f-546e-ad38-f98ef05d25dc</tstamps>
+      <tstamps>f3cd87bd-d530-589e-b263-77988ab3c782</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -90,9 +90,105 @@
         </unit>
       </units>
     </comp>
+    <comp ref="J3">
+      <value>B3B-ZR</value>
+      <footprint>Connector_JST:JST_ZH_B3B-ZR_1x03_P1.50mm_Vertical</footprint>
+      <datasheet>https://www.jst-mfg.com/product/pdf/eng/eZH.pdf</datasheet>
+      <description>Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <fields>
+        <field name="Manufacturer">JST</field>
+        <field name="MPN">B3B-ZR</field>
+        <field name="Footprint">Connector_JST:JST_ZH_B3B-ZR_1x03_P1.50mm_Vertical</field>
+        <field name="Datasheet">https://www.jst-mfg.com/product/pdf/eng/eZH.pdf</field>
+        <field name="Description">Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <libsource lib="Studio_Connector" part="Conn_01x03" description="Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)" />
+      <property name="Manufacturer" value="JST" />
+      <property name="MPN" value="B3B-ZR" />
+      <property name="Sheetname" value="BETTY-HP" />
+      <property name="Sheetfile" value="BETTY-HP.kicad_sch" />
+      <property name="ki_keywords" value="connector" />
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*" />
+      <sheetpath names="/" tstamps="/" />
+      <tstamps>efe625d3-50cd-5739-be98-8be415a2bff1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1" />
+            <pin num="2" />
+            <pin num="3" />
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RV1">
+      <value>PTV09A-7020F-B103</value>
+      <footprint>BETTY:PTV09A-7</footprint>
+      <datasheet>https://www.bourns.com/docs/product-datasheets/ptv09.pdf</datasheet>
+      <description>10k linear front panel potentiometer, F shaft</description>
+      <fields>
+        <field name="Manufacturer">Bourns</field>
+        <field name="MPN">PTV09A-7020F-B103</field>
+        <field name="Resistance">10k</field>
+        <field name="Footprint">BETTY:PTV09A-7</field>
+        <field name="Datasheet">https://www.bourns.com/docs/product-datasheets/ptv09.pdf</field>
+        <field name="Description">10k linear front panel potentiometer, F shaft</field>
+      </fields>
+      <libsource lib="Studio_BETTY" part="PTV09A_level" description="" />
+      <property name="Manufacturer" value="Bourns" />
+      <property name="MPN" value="PTV09A-7020F-B103" />
+      <property name="Resistance" value="10k" />
+      <property name="Sheetname" value="BETTY-HP" />
+      <property name="Sheetfile" value="BETTY-HP.kicad_sch" />
+      <sheetpath names="/" tstamps="/" />
+      <tstamps>1534ebfe-cd23-576c-b840-fa502d457ca2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="MP" />
+            <pin num="1" />
+            <pin num="3" />
+            <pin num="2" />
+          </pins>
+        </unit>
+      </units>
+    </comp>
   </components>
   <libparts>
-    <libpart lib="Studio_Connector" part="Conn_01x03_MountingPin_7d52b4265d58">
+    <libpart lib="Studio_BETTY" part="PTV09A_level">
+      <fields>
+        <field name="Reference">RV</field>
+        <field name="Value">PTV09A-7020F-B103</field>
+        <field name="Footprint">BETTY:PTV09A-7</field>
+        <field name="Datasheet" />
+        <field name="Description" />
+      </fields>
+      <pins>
+        <pin num="1" name="LOW" type="passive" />
+        <pin num="2" name="W" type="passive" />
+        <pin num="3" name="REF" type="passive" />
+        <pin num="MP" name="MP" type="passive" />
+      </pins>
+    </libpart>
+    <libpart lib="Studio_Connector" part="Conn_01x03">
+      <description>Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x03</field>
+        <field name="Footprint" />
+        <field name="Datasheet" />
+        <field name="Description">Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive" />
+        <pin num="2" name="Pin_2" type="passive" />
+        <pin num="3" name="Pin_3" type="passive" />
+      </pins>
+    </libpart>
+    <libpart lib="Studio_Connector" part="Conn_01x03_MountingPin">
       <description>Generic connectable mounting pin connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
       <footprints>
         <fp>Connector*:*_1x??-1MP*</fp>
@@ -111,14 +207,14 @@
         <pin num="MP" name="MountPin" type="passive" />
       </pins>
     </libpart>
-    <libpart lib="Studio_Connector" part="NRJ6HF_01c3bfda218a">
+    <libpart lib="Studio_Connector" part="NRJ6HF">
       <description>Audio Jack, 3 Poles (Stereo / TRS), Switched Poles (Normalling)</description>
       <footprints>
         <fp>Jack*</fp>
       </footprints>
       <fields>
         <field name="Reference">J</field>
-        <field name="Value">AudioJack3_Switch</field>
+        <field name="Value">NRJ6HF</field>
         <field name="Footprint" />
         <field name="Datasheet" />
         <field name="Description">Audio Jack, 3 Poles (Stereo / TRS), Switched Poles (Normalling)</field>
@@ -147,17 +243,32 @@
       <node ref="J1" pin="S" pintype="passive" />
       <node ref="J2" pin="2" pinfunction="Pin_2_2" pintype="passive" />
     </net>
-    <net code="4" name="unconnected-(J1-PadRN)" class="Default">
+    <net code="4" name="/LEVEL_LOW" class="Default">
+      <node ref="J3" pin="1" pinfunction="Pin_1_1" pintype="passive" />
+      <node ref="RV1" pin="1" pinfunction="LOW_1" pintype="passive" />
+    </net>
+    <net code="5" name="/LEVEL_REF" class="Default">
+      <node ref="J3" pin="3" pinfunction="Pin_3_3" pintype="passive" />
+      <node ref="RV1" pin="3" pinfunction="REF_3" pintype="passive" />
+    </net>
+    <net code="6" name="/LEVEL_WIPER" class="Default">
+      <node ref="J3" pin="2" pinfunction="Pin_2_2" pintype="passive" />
+      <node ref="RV1" pin="2" pinfunction="W_2" pintype="passive" />
+    </net>
+    <net code="7" name="unconnected-(J1-PadRN)" class="Default">
       <node ref="J1" pin="RN" pintype="passive+no_connect" />
     </net>
-    <net code="5" name="unconnected-(J1-PadSN)" class="Default">
+    <net code="8" name="unconnected-(J1-PadSN)" class="Default">
       <node ref="J1" pin="SN" pintype="passive+no_connect" />
     </net>
-    <net code="6" name="unconnected-(J1-PadTN)" class="Default">
+    <net code="9" name="unconnected-(J1-PadTN)" class="Default">
       <node ref="J1" pin="TN" pintype="passive+no_connect" />
     </net>
-    <net code="7" name="unconnected-(J2-MountPin-PadMP)" class="Default">
+    <net code="10" name="unconnected-(J2-MountPin-PadMP)" class="Default">
       <node ref="J2" pin="MP" pinfunction="MountPin_MP" pintype="passive+no_connect" />
+    </net>
+    <net code="11" name="unconnected-(RV1-PadMP)" class="Default">
+      <node ref="RV1" pin="MP" pinfunction="MP_MP" pintype="passive+no_connect" />
     </net>
   </nets>
 </export>

@@ -6,6 +6,9 @@ import json
 import sqlite3
 import sys
 import uuid
+import zlib
+
+from scene_record import MIME, LIMIT, decode_record
 from array import array
 from pathlib import Path
 
@@ -85,12 +88,20 @@ def validate_snapshot(body):
     return s
 
 
+def metadata(value, status=200):
+    data = json.dumps(value, ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode()
+    if len(data) > LIMIT:
+        raise web.HTTPRequestEntityTooLarge(max_size=LIMIT, actual_size=len(data))
+    return web.Response(body=b"\x01"+zlib.compress(data), status=status,
+                        content_type="application/vnd.betty.metadata.v1")
+
+
 def create_app(storage=":memory:"):
-    app = web.Application()
+    app = web.Application(client_max_size=LIMIT + 1)
     counters = {"blocks": 0, "left_peak": 0, "right_peak": 0, "active": False}
     db = sqlite3.connect(storage)
     db.execute(
-        "CREATE TABLE IF NOT EXISTS scenes (id TEXT PRIMARY KEY, roster TEXT, meta TEXT, payload TEXT)"
+        "CREATE TABLE IF NOT EXISTS scenes (id TEXT PRIMARY KEY, roster TEXT, meta BLOB, payload BLOB)"
     )
     key = json.dumps(GROUP, sort_keys=True)
 
@@ -103,11 +114,19 @@ def create_app(storage=":memory:"):
         if request.method == "POST":
             if (
                 request.headers.get("Origin") != "http://" + request.host
-                or request.content_type != "application/json"
+                or request.content_type != MIME
             ):
                 raise web.HTTPForbidden()
             try:
-                data = await request.json()
+                record = await request.read()
+                data = decode_record(record)
+                scene = data["scene"]
+                # A durable record is immutable. Never retain unsafe original flags.
+                if scene["mute"] is not True or any(
+                    c["phantom"] is not False or c["solo"] is not False
+                    for unit in scene["units"] for c in unit["channels"]
+                ):
+                    raise ValueError
                 s = validate_snapshot(data)
                 uid = uuid.uuid4().hex
                 meta = {k: s[k] for k in ("scene", "notes", "count", "rate", "savedAt")}
@@ -118,10 +137,10 @@ def create_app(storage=":memory:"):
                 with db:
                     db.execute(
                         "INSERT INTO scenes VALUES(?,?,?,?)",
-                        (uid, key, json.dumps(meta), json.dumps(data, allow_nan=False)),
+                        (uid, key, zlib.compress(json.dumps(meta, allow_nan=False).encode()), record),
                     )
-                return web.json_response(meta, status=201)
-            except (ValueError, TypeError, KeyError, IndexError, AttributeError):
+                return metadata(meta, status=201)
+            except (ValueError, TypeError, KeyError, IndexError, AttributeError, zlib.error, RecursionError):
                 raise web.HTTPBadRequest(text="Incompatible master scene")
         uid = request.match_info.get("id")
         if uid:
@@ -130,16 +149,19 @@ def create_app(storage=":memory:"):
             ).fetchone()
             if row is None:
                 raise web.HTTPNotFound()
-            return web.json_response(json.loads(row[0]))
+            record = row[0]
+            if not isinstance(record, bytes) or record[:1] != b"\x01":
+                raise web.HTTPBadRequest()
+            return web.Response(body=record, content_type=MIME)
         rows = db.execute(
             "SELECT meta FROM scenes WHERE roster=? ORDER BY rowid DESC", (key,)
         )
-        return web.json_response(
-            {"group": GROUP, "scenes": [json.loads(r[0]) for r in rows]}
+        return metadata(
+            {"group": GROUP, "scenes": [json.loads(zlib.decompress(r[0])) for r in rows]}
         )
 
     async def roster(request):
-        return web.json_response({"version": 1, "boards": BOARDS, "group": GROUP})
+        return metadata({"version": 1, "boards": BOARDS, "group": GROUP})
 
     async def metrics(request):
         return web.json_response(counters)
@@ -196,7 +218,7 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--port", type=int, default=8787)
     cli.add_argument(
-        "--storage", type=Path, default=Path.home() / ".betty-simulator.sqlite3"
+        "--storage", type=Path, default=Path.home() / ".betty-v1.sqlite3"
     )
     args = cli.parse_args()
     web.run_app(create_app(args.storage), host="127.0.0.1", port=args.port)

@@ -1,0 +1,43 @@
+{
+  "name": "betty.control",
+  "version": 1,
+  "limits": {
+    "timeoutMs": 5000,
+    "boards": 64,
+    "members": 6,
+    "idBytes": 64,
+    "sessionBytes": 524288,
+    "commandBytes": 14
+  },
+  "roles": ["musician", "engineer", "administrator"],
+  "paths": ["wifiAP", "wifiSTA", "ethernet", "usbManagement"],
+  "command": {
+    "protocol": "betty.control.v1",
+    "schema": "control_v1.proto",
+    "framing": "one-binary-message",
+    "inFlight": 1
+  },
+  "metadata": {"mediaType":"application/vnd.betty.metadata.v1", "compression":"zlib"},
+  "record": {
+    "mediaType": "application/vnd.betty.scene.v1",
+    "extension": ".betty",
+    "version": 1,
+    "compression": "zlib",
+    "sendBits": 12,
+    "maxRowBytes": 108
+  },
+  "routes": {
+    "discover": ["GET", "/api/betty/boards"],
+    "list": ["GET", "/api/betty/scenes"],
+    "load": ["GET", "/api/betty/scenes/{id}"],
+    "save": ["POST", "/api/betty/scenes"],
+    "snapshot": ["GET", "/api/betty/state/{id}"],
+    "command": ["WebSocket", "/api/betty/commands"]
+  },
+  "bridgeOnly": ["find", "connect"],
+  "operations": {
+    "mix.mute": {"roles": ["engineer", "administrator"], "paths": ["wifiAP", "wifiSTA", "ethernet", "usbManagement"]},
+    "network.wiredOnly": {"roles": ["administrator"], "paths": ["ethernet", "usbManagement"]}
+  },
+  "errors": ["invalid", "unauthenticated", "forbidden", "unknown_target", "conflict", "unsupported", "busy", "unavailable"]
+}

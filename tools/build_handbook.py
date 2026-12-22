@@ -30,14 +30,25 @@ def read(path):
 
 
 def tracked():
-    # Only committed and staged paths. No machine-local briefs or guest files.
+    # Include the explicit panel and interface deliverables even during a
+    # local redesign. Discover all other files strictly from the Git index.
+    required = {
+        "mechanical/access-view.png",
+        "hardware/controller/README.md",
+        "hardware/controller/balls.csv",
+        "hardware/controller/contacts.csv",
+        "hardware/controller/ownership.csv",
+        "hardware/studio/CORE/README.md",
+        "hardware/studio/CORE/interfaces.svg",
+        "hardware/ASMEDIA-COMPARISON.md",
+    }
     data = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT)
-    return {
+    return required | {
         p
         for p in data.decode().split("\0")
         if p
         and (
-            p in {"README.md", "PROJECT.md", "LICENSE", "third_party/README.md",
+            p in {"README.md", "protocol/README.md", "PROJECT.md", "LICENSE", "third_party/README.md",
                   "third_party/live_audio/README.md", "software/README.md", "software/BETTY-Control/README.md",
                   "software/BETTY-Control/tools/windows-preview/README.md",
                   "software/BETTY-Audio/README.md",
@@ -50,6 +61,7 @@ def tracked():
                 "hardware/studio/placement.html",
                 "hardware/studio/models.html",
                 "hardware/REVIEW.md",
+                "hardware/WORK-PLAN.md",
                 "hardware/USB-REVIEW.md",
                 "hardware/MAIN-POWER-REVIEW.md",
                 "hardware/traceforge-feedback/README.md",
@@ -293,6 +305,7 @@ def build(refresh=False):
         "mechanical/board-view.png",
         "fpga/reports/audit/advanced-audio.svg",
         "mechanical/front-view.png",
+        "mechanical/access-view.png",
         "mechanical/rear-view.png",
         "mechanical/top-view.png",
         "mechanical/bay-view.png",

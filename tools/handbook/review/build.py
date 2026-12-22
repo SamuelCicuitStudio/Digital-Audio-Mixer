@@ -90,6 +90,18 @@ def localize(lang):
 
 
 def compose(cache):
+    # Front callouts follow the actual projected connector axes on the 930 px plate.
+    front = json.loads(source(cache / "ports.json"))["front"]
+    leaders = {}
+    for tag, key, offset in (("main","MAIN-L",-28), ("radio","RF",-13),
+                             ("phones","PHONES",23)):
+        u,v = front[key]
+        leaders[tag+"_x"] = round(930*u)
+        leaders[tag+"_y"] = round(8+930*576/1500*v+offset)
+    leaders["flex_left"] = round(930*front["F01"][0]-30)
+    leaders["flex_right"] = round(930*front["F06"][0]+30)
+    assert front["THUNDERBOLT"][0] < front["USB-C"][0]
+    assert front["PHONES"][1] > front["THUNDERBOLT"][1]
     # Source the handbook's own light-theme tokens, typefaces and navigation icons.
     theme = source(BOOK / "css/book.css").split('body[data-theme="dark"]')[0]
     theme = theme.replace('url("control-ui/', f'url("{ROOT.as_uri()}/control-ui/')
@@ -119,6 +131,8 @@ def compose(cache):
             for name in (FR_CHECKS if fr else CHECKS)
         )
         for no, (label, icon, title, body) in enumerate(sections, 1):
+            for key, value in leaders.items():
+                body = body.replace("@"+key,str(value))
             titles.append(title)
             nav = "".join(
                 f'<a class="{"active" if n == no else ""}" data-to="{start + n}">@{item[1]} {item[0]}</a>'

@@ -259,16 +259,66 @@ const buses = () => [
 ];
 const switcher = (prop, label, on, extra = "") =>
   `<button class="toggle" data-op="toggle" data-prop="${prop}" ${pressed(on)} ${extra}>${label}</button>`;
-const storeKey = "betty.preview.scenes.v1";
+// A binary IndexedDB value is also a complete transferable v1 record.
+// Never read or rewrite another storage format. Save only changed entries.
 let library = {};
-try {
-  library = JSON.parse(localStorage.getItem(storeKey) || "{}") || {};
-} catch {}
-function saveLibrary() {
+const persisted = new Map();
+let sceneDB;
+function libraryTransaction(mode, work) {
+  return new Promise((resolve, reject) => {
+    const tx = sceneDB.transaction("scenes", mode);
+    tx.oncomplete = resolve;
+    tx.onabort = () => reject(tx.error);
+    work(tx.objectStore("scenes"));
+  });
+}
+const libraryReady = (async () => {
   try {
-    localStorage.setItem(storeKey, JSON.stringify(library));
-    return true;
+    sceneDB = await new Promise((resolve, reject) => {
+      const open = indexedDB.open("betty.library", 1);
+      open.onupgradeneeded = () => open.result.createObjectStore("scenes");
+      open.onsuccess = () => resolve(open.result);
+      open.onerror = () => reject(open.error);
+    });
+    const entries = [];
+    await libraryTransaction("readonly", store => {
+      const cursor = store.openCursor();
+      cursor.onsuccess = () => {
+        const item = cursor.result;
+        if (item) { entries.push([item.key, item.value]); item.continue(); }
+      };
+    });
+    for (const [id, record] of entries) {
+      if (typeof id !== "string" || !/^[a-z0-9]+$/.test(id)) continue;
+      const scene = (await BettyCompact.decode(record)).scene;
+      persisted.set(id, scene);
+    }
+    library = { ...Object.fromEntries(persisted), ...library };
   } catch {
-    return false;
+    sceneDB?.close();
+    sceneDB = null;
   }
+})();
+let writingLibrary = libraryReady;
+function saveLibrary() {
+  writingLibrary = writingLibrary.then(async () => {
+    if (!sceneDB) return false;
+    try {
+      const snapshot = Object.entries(library);
+      const removed = [...persisted.keys()].filter(id => !Object.hasOwn(library, id));
+      const added = [];
+      for (const [id, scene] of snapshot)
+        if (!persisted.has(id)) added.push([id, await BettyCompact.encode({
+          version: 1, group: scene.roster, scene,
+        })]);
+      if (added.length || removed.length) await libraryTransaction("readwrite", store => {
+        for (const [id, bytes] of added) store.add(bytes, id);
+        for (const id of removed) store.delete(id);
+      });
+      persisted.clear();
+      for (const [id, scene] of snapshot) persisted.set(id, scene);
+      return true;
+    } catch { return false; }
+  });
+  return writingLibrary;
 }

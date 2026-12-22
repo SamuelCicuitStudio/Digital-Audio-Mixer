@@ -199,6 +199,7 @@ function rows(paths) {
 const views = [
   ["Perspective", "fit"],
   ["Front", "front"],
+  ["Plugs", "access"],
   ["Rear", "rear"],
   ["Inside", "top"],
 ];
@@ -284,7 +285,9 @@ function changeView(i) {
   gallery = i;
   $("photo").dataset.angle = views[i][1];
   $("case").src = assets["mechanical/" + views[i][1] + "-view.png"];
-  $("case").alt = "BETTY · " + views[i][0];
+  $("case").alt = views[i][1] === "access"
+    ? "Front clearance with two 18 × 12 mm plug housings in teal and a 24 mm knob grip in gold"
+    : "BETTY · " + views[i][0];
   all("[data-view]").forEach((b, n) => b.setAttribute("aria-pressed", n === i));
 }
 function heading(kicker, label, intro = "") {
@@ -398,6 +401,33 @@ function documentPage(p, item) {
     : "";
   return `<div class="reading ${toc ? "hasToc" : ""}"><div class="paper">${bar}${picker}<article id="article">${item.body}</article>${pager(p)}</div>${toc}</div>`;
 }
+const registerHints = {
+  "hardware/controller/balls.csv": "U2.A9, USB_DP or J301.A49",
+  "hardware/controller/contacts.csv": "J401.A49, USB_DP or U2.A9",
+  "hardware/controller/ownership.csv": "C758, U93 or CORE",
+};
+function registerSearch(p, rows) {
+  const input = $("registerSearch");
+  if (!input) return;
+  const table = $("registerTable"), body = table.tBodies[0];
+  const records = rows.slice(1).map((cells, index) => {
+    // Accept both the separate CSV fields and a schematic terminal like J401.A49.
+    const names = p.endsWith("/balls.csv") ? [cells[0] + "." + cells[1]] :
+      p.endsWith("/contacts.csv") ? [cells[0] + "." + cells[2], cells[1] + "." + cells[2]] : [];
+    return { row: body.rows[index], text: cells.concat(names).join(" ").toLowerCase() };
+  });
+  input.oninput = () => {
+    const words = input.value.toLowerCase().trim().split(/\s+/);
+    let matches = 0;
+    for (const { row, text } of records) {
+      row.hidden = !words.every((word) => text.includes(word));
+      if (!row.hidden) matches++;
+    }
+    $("registerCount").textContent = matches + " of " + records.length;
+    table.parentElement.scrollTop = 0;
+  };
+  input.oninput();
+}
 function assetPage(p, item) {
   const ext = item.kind,
     tool = ext === "html",
@@ -412,6 +442,14 @@ function assetPage(p, item) {
   else if (ext === "pdf")
     content = `<object class="pdf" data="${p}" type="application/pdf"><p>Open this PDF in a new tab to view or print it.</p></object>`;
   else if (ext === "wav") content = `<audio controls src="${p}" preload="none"></audio>`;
+  else if (registerHints[p])
+    content = `<label class="registerBar">Find in table
+      <input id="registerSearch" type="search" placeholder="${registerHints[p]}" aria-controls="registerTable">
+      <output id="registerCount" for="registerSearch" aria-live="polite"></output></label>
+      <div class="tableScroll registerRows"><table id="registerTable">
+      <thead><tr>${item.raw[0].map((key) => `<th scope="col">${esc(key.replaceAll("_"," "))}</th>`).join("")}</tr></thead>
+      <tbody>${item.raw.slice(1).map((cells) => "<tr>" + cells.map((value) => `<td>${esc(value)}</td>`).join("") + "</tr>").join("")}</tbody>
+      </table></div>`;
   else if (ext === "csv")
     content = `<div class="tableScroll"><table>${item.raw.map((r, i) => "<tr>" + r.map((cell) => (i ? `<td>${esc(cell)}</td>` : `<th>${esc(cell)}</th>`)).join("") + "</tr>").join("")}</table></div>`;
   else if (item.raw !== undefined) {
@@ -477,6 +515,7 @@ function render() {
     main.innerHTML =
       entry.kind === "doc" ? documentPage(current, entry) : assetPage(current, entry);
     if (entry.kind === "doc") folds(current);
+    if (registerHints[current]) registerSearch(current, entry.raw);
     if ($("jump"))
       $("jump").onchange = (e) => {
         const id = e.target.value;

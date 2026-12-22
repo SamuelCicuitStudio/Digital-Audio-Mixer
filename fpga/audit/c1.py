@@ -61,7 +61,9 @@ def check(xml, io):
              if name=="PUDC_B" and ref.startswith("R") and pin=="1"]
     assert len(pulls)==1 and by_pin[pulls[0],"2"]=="1V8", "Review U22 configuration pull"
     pull = netlist.findtext(f"./components/comp[@ref='{pulls[0]}']/value")
-    assert pull=="1K", (pulls[0],pull,"Check AMD UG475 PUDC_B strap")
+    tolerance = netlist.findtext(f"./components/comp[@ref='{pulls[0]}']/fields/field[@name='Tolerance']")
+    # UG475 p.22 allows at most 1 kOhm. 910R at +1% reaches 919.1 Ohm.
+    assert (pull,tolerance)==("910R","1%"), (pulls[0],pull,tolerance,"Check AMD UG475 PUDC_B strap")
     if io:
         seen = set()
         for line in io.read_text(encoding="utf8").splitlines():

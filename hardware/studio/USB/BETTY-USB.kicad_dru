@@ -1,0 +1,6 @@
+(version 1)
+# SD-105450-001, B1/B12 to SH measure 0.1955 mm on this land pattern.
+# Constrain the two internal gaps only. Keep J5 DNP pending DFM review.
+(rule "Molex J5 internal shell clearance"
+  (constraint clearance (min 0.19mm))
+  (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('J5') && B.memberOfFootprint('J5') && A.Pad_Number == 'SH' && (B.Pad_Number == 'B1' || B.Pad_Number == 'B12')"))

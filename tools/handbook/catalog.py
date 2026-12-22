@@ -5,18 +5,18 @@
 # new files in an existing family. The generator rejects overlapping sections.
 APPS = {
     "hardware/studio/models.html": (
-        "Board models, STM32 and HyperRAM",
+        "C1 model review",
         "Inspect eight KiCad views and follow the U2 and U6 capacitors to their supply balls.",
         "chip",
     ),
     "hardware/studio/placement.html": (
-        "PCB placement",
+        "C1 placement review",
         "Inspect each board face, drill positions and the placed pad nets.",
         "chip",
     ),
     "hardware/studio/index.html": (
-        "BETTY schematics",
-        "Follow the twelve channels and W09 across six custom boards and the purchased RPS supply.",
+        "C1 electrical drawings",
+        "Trace the twelve channels and W09 in the pre-split electrical files. See CORE and MAIN for the new board interfaces.",
         "chip",
     ),
     "control-ui/index.html": (
@@ -92,8 +92,13 @@ TITLES = {
     "docs/progress/SESSION-TEMPLATE.md": "Session template",
     "control-ui/README.md": "Tablet, app and browser control",
     "control-ui/FEATURES.md": "Console feature review",
-    "mechanical/BOARD-FIT.md": "Six-board layout and assembly order",
-    "mechanical/board-fit.step": "C1 assembly with formed lid and six boards",
+    "mechanical/BOARD-FIT.md": "Seven-board layout, plug clearance and assembly order",
+    "mechanical/access-view.png": "Front plugs and knob clearance",
+    "hardware/controller/balls.csv": "STM32 and FPGA package pins",
+    "hardware/controller/contacts.csv": "Mating contacts on CORE and MAIN",
+    "hardware/controller/ownership.csv": "Which components belong on each board",
+    "hardware/studio/CORE/interfaces.svg": "CORE signal map and proposed sheets",
+    "mechanical/board-fit.step": "Assembly with formed lid and seven boards",
     "mechanical/board-sizes.csv": "Board dimensions and local frames",
     "mechanical/board-connectors.csv": "Connector positions and orientation",
     "mechanical/board-cables.csv": "Cable paths and guide lengths",
@@ -167,7 +172,7 @@ SIGNAL_PATHS = {
         "Recording a six-piece band",
         "Direct monitor path",
         "Round trip through a plug-in",
-        "One connector and three data paths",
+        "Two connectors and three data paths",
         "Local and network audio",
         "USB audio from connector to FPGA",
         "Front NETWORK to FPGA",
@@ -225,6 +230,7 @@ CHAPTERS = [
         {
             "Start here": [
                 "README.md",
+                "docs/architecture/RESPONSIBILITIES.md",
                 "DOCUMENTATION-FR-EN-WIFI.pdf",
                 "docs/architecture/BOARD-HANDOFF.md",
                 "docs/progress/FPGA-NEXT.md",
@@ -294,6 +300,7 @@ CHAPTERS = [
         {
             "Start here": ["software/README.md"],
             "1 · BETTY Control": ["docs/architecture/BETTY-CONTROL.md", "docs/architecture/SESSIONS.md", "software/BETTY-Control/README.md", "software/BETTY-Control/tools/windows-preview/README.md"],
+            "Control protocol and storage": ["protocol/README.md"],
             "2 · Audio driver package": [
                 "software/BETTY-Audio/README.md",
                 "docs/architecture/WINDOWS-AUDIO.md",
@@ -349,7 +356,17 @@ CHAPTERS = [
         "plug",
         "Trace a cable to a functional block, then inspect signals and ownership.",
         {
-            "C1 board schematics": [
+            "CORE, MAIN and the front ports": [
+                "hardware/WORK-PLAN.md",
+                "hardware/studio/CORE/README.md",
+                "hardware/studio/CORE/interfaces.svg",
+                "hardware/controller/README.md",
+                "hardware/controller/balls.csv",
+                "hardware/controller/contacts.csv",
+                "hardware/controller/ownership.csv",
+                "hardware/ASMEDIA-COMPARISON.md",
+            ],
+            "C1 electrical review": [
                 "hardware/README.md",
                 "hardware/PCB.md",
                 "hardware/studio/placement.html",

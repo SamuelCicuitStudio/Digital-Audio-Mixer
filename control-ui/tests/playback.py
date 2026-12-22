@@ -8,6 +8,7 @@ import math
 import struct
 import sys
 import wave
+import zlib
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -17,6 +18,12 @@ from playwright.async_api import async_playwright
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from receiver import create_app
+from scene_record import MIME, decode_record
+
+
+def metadata(data):
+    assert data[0] == 1
+    return json.loads(zlib.decompress(data[1:]))
 
 
 def source():
@@ -244,7 +251,7 @@ async def exercise(browser, url, previews):
         "document.getElementById('toast').innerText.includes('incompatible')"
     )
     assert not await other.evaluate("document.querySelector('dialog').open")
-    roster = await (await page.request.get(url + "api/betty/boards")).json()
+    roster = metadata(await (await page.request.get(url + "api/betty/boards")).body())
     await other.add_init_script(
         "const fakeRoster = "
         + json.dumps(roster)
@@ -303,14 +310,23 @@ async def exercise_server(storage):
         async with ClientSession() as client:
             endpoint = f"http://127.0.0.1:{reboot.addresses[0][1]}/api/betty/scenes"
             async with client.get(endpoint) as response:
-                info = await response.json()
+                info = metadata(await response.read())
                 assert (
                     len(info["scenes"]) == 1
                     and info["scenes"][0]["scene"] == "Friday stage"
                 )
                 uid = info["scenes"][0]["id"]
+            async with client.get(endpoint + "/" + uid, headers={"Accept": MIME}) as response:
+                assert response.content_type == MIME
+                record = await response.read()
+                assert decode_record(record)["scene"]["scene"] == "Friday stage"
+            headers = {"Origin": endpoint.split("/api")[0], "Content-Type": MIME}
+            for broken in [record[:-1], record + b"x", b"\x02" + record[1:]]:
+                async with client.post(endpoint, data=broken, headers=headers) as response:
+                    assert response.status == 400
             async with client.get(endpoint + "/" + uid) as response:
-                snapshot = (await response.json())["scene"]
+                assert await response.read() == record
+                snapshot = decode_record(record)["scene"]
                 assert snapshot["notes"] == "Hall B · 2 boxes"
                 assert snapshot["units"][1]["channels"][8]["auxName"] == "Drummer"
                 assert snapshot["mute"] and all(

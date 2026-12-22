@@ -125,6 +125,83 @@ module tb_pcie;
             check(active && !valid,"sample boundary");
         end
     endtask
+    // Corrupt one accepted word in a running stream. No further AXI word
+    // or sample tick should be needed to make the session fail closed.
+    task reject_word;
+        input [15:0] id;
+        input integer beat;
+        input [63:0] xor_mask;
+        input [7:0] keep;
+        integer i;
+        begin
+            prepare(id);start;
+            for(i=0;i<=beat;i=i+1) begin
+                @(negedge pclk);
+                check(hready,"fault injection stalled");
+                hvalid=1;
+                hdata=i==0 ? {32'd32,token} : i==7 ? 64'd0 : 64'h7fffff0080000000;
+                if(i==beat) begin
+                    hdata=hdata ^ xor_mask;
+                    hkeep=keep;
+                end
+            end
+            @(negedge pclk);hvalid=0;hkeep=8'hff;
+            check(!hready && state[3] && received==32,"corrupt playback beat accepted");
+            repeat(12) @(negedge clk);
+            check(!active && !valid && !status[1] && status[7],"corrupt stream still owns mixer");
+        end
+    endtask
+    // Run three complete address wraps per queue and cross the extended
+    // pointer rollover. Accelerate frame requests, keep the clocks unrelated
+    // and vary capture backpressure independently of the playback producer.
+    task wrap_stream;
+        input [15:0] id;
+        integer index,slot,beat;
+        reg [31:0] stamp;
+        reg [63:0] word;
+        begin
+            prepare(id);start;
+            for(index=32;index<128;index=index+1) frame(index);
+            check(!hready && received==128,"playback FIFO did not throttle");
+            for(index=0;index<384;index=index+1) begin
+                if(index%32==0) begin
+                    post(token,15,index[5]);
+                    spi({16'hb703,id});
+                end
+                for(slot=0;slot<12;slot=slot+1)
+                    capture[24*slot+:24]=sample(index+400,slot);
+                pulse;
+                check(valid && active,"wrapped stream lost mixer");
+                for(slot=0;slot<12;slot=slot+1)
+                    check(playback[24*slot+:24]==sample(index,slot),"wrapped playback slot");
+                repeat(6) @(negedge pclk);
+                // After the read pointer crosses, exactly one frame fits.
+                check(hready,"playback remained throttled after pop");
+                if(index<256) frame(index+128);
+                for(beat=0;beat<8;beat=beat+1) begin
+                    word=cdata;
+                    repeat((index+beat)%4) @(negedge pclk);
+                    check(cvalid && cdata==word && clast==(index%32==31 && beat==7),
+                          "capture changed while blocked");
+                    if(beat==0)
+                        check(word=={index,token},"wrapped capture sequence");
+                    else if(beat==7) begin
+                        if(index==0) stamp=word[31:0];
+                        check(word=={32'd0,stamp},"capture timestamp discontinuity");
+                        stamp=stamp+1'b1;
+                    end else
+                        check(word==(index<16 ? 64'd0 :
+                              {sample(index+400,2*beat-1),8'd0,sample(index+400,2*beat-2),8'd0}),
+                              "wrapped capture slot");
+                    cready=1;@(negedge pclk);cready=0;
+                end
+            end
+            check(received==384 && sent==384 && !cvalid,"wrapped stream counters");
+            pulse;
+            check(!active && !valid && status[7],"wrapped queue repeated stale sample");
+        end
+    endtask
+    integer fault;
     reg [63:0] held;
     initial begin
         #2000000;
@@ -234,7 +311,22 @@ module tb_pcie;
         prepare(11);start;
         pulse;check(valid,"new session silent after reset");
         spi(0);
-        $display("PASS pcie two rates, 384 bidirectional slots, BAR stalls, authority, expiry and fault isolation");
+        // Flip each of the 12 x 8 reserved PCM bits at both supported rates.
+        for(fault=0;fault<192;fault=fault+1) begin
+            rate96=fault>=96;
+            reject_word(12+fault,1+(fault%96)/16,
+                        64'h1 << (32*((fault/8)%2)+fault%8),8'hff);
+        end
+        reject_word(204,0,64'h1,8'hff);            // stale token
+        reject_word(205,0,64'h100000000,8'hff);    // wrong sequence
+        reject_word(206,7,64'h1,8'hff);            // nonzero trailer
+        reject_word(207,4,0,8'hfe);                // missing byte
+        prepare(208);start;
+        pulse;check(valid && playback[23:0]==sample(0,0),"fresh session after malformed DMA");
+        spi(0);
+        rate96=0;wrap_stream(209);
+        rate96=1;wrap_stream(210);
+        $display("PASS pcie two rates, 768 FIFO wrap frames, BAR stalls, authority, expiry, 192 padding faults, 4 framing faults and recovery");
         $finish;
     end
 endmodule

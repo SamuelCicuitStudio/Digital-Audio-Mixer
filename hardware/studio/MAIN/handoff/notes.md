@@ -2,11 +2,11 @@
 
 ## W01 / 40 contacts  /  Sheet 3
 
-**PCB**  J101  /  TOP J8.1 to pin 40. No twist.
+**PCB**  J101  /  TOP J8.1-40 to J101.40-1.
 
 ## AUX / row L controls  /  Sheet 3
 
-U83  /  Write both latches low first. Ports 06, 07, 16 and 17 are spare outputs. Never recall ARM.  /  see AUX control plan
+U83  /  I2C 0x23. Clear both latches before output. Leave spare ports as inputs. Never recall ARM.  /  see AUX control plan
 
 ## Source and preamp  /  Sheet 4
 
@@ -290,11 +290,11 @@ U32  /  First eight line drivers.
 
 ## W02 / 40 contacts  /  Sheet 18
 
-**PCB**  J102  /  BOT J8.1 to pin 1. Mate below at BOT.
+**PCB**  J102  /  BOT J8.1-40 to J102.1-40. Mate below.
 
 ## AUX / row R controls  /  Sheet 18
 
-U84  /  Write both latches low first. Ports 06, 07, 16 and 17 are spare outputs. Never recall ARM.  /  see AUX control plan
+U84  /  I2C 0x22. Clear both latches before output. Leave spare ports as inputs. Never recall ARM.  /  see AUX control plan
 
 ## Source and preamp  /  Sheet 19
 
@@ -594,7 +594,7 @@ U245  /  U33 slot 15 to PHONES R. Keep clear of the house pair.  /  see CS4308P 
 
 **PCB**  C341, C343 at U243.2. Short return to GND.
 
-**PCB**  J103  /  Return to star via 0R.
+**PCB**  J103  /  HP J2.2 return via R226.
 
 U242  /  U246 gates house and cue separately under OUT_PERMIT.  /  see Control plan
 
@@ -602,147 +602,69 @@ U243  /  Private cue from U244 and U245. Verify DC, load and heat.  /  see OPA16
 
 U246  /  Both paths require U43. Clear U82 P15 and P16 before setting directions.  /  see SN74LVC2G08 table 1
 
-## STM32 / supervisor, SAI and USB  /  Sheet 35
-
-**PCB**  U2   22 bypass assignments in placement.json. Short return to GND.
-
-**PCB**  U2   4 bypass assignments in placement.json. Short return to GND.
-
-**PCB**  C552 at U2.J6. Short return to GND.
-
-**PCB**  SW1  /  Rear setup access. Check actuator alignment and ESD. No MCU reset.  /  see C1 panel schedule
-
-U2  /  LDO proposal. Check SMPS pins, DVDD and reset. Start with internal flash.  /  see ST AN5935
-
-## USB-C / CC detection and PD  /  Sheet 36
+## USB-C / CC detection and PD  /  Sheet 35
 
 **PCB**  I2C pull-ups   R561 on PD_BOOT_SCL, R560 on PD_BOOT_SDA to PD_LDO33.
 
 **PCB**  J113  /  W13 VBUS and return. Verify latch and current.
 
-U5  /  U85 patch required. Verify SafeMode straps, boot and VBUS protection.  /  see TPS25751D table 8-6
+U5  /  CC total 200-480 pF per leg including W08, protection and both boards. Check boot and VBUS.  /  see TPS25751D 6.4 and table 8-6
 
 U85  /  Program off board before fitting. WP high. Dedicated I2Cc only.  /  see U5 boot
 
-## W04 / 3 contacts  /  Sheet 37
+## W04 / LEVEL filter to CORE  /  Sheet 36
 
-**PCB**  J104  /  Wiper on contact 2.
+**PCB**  J104  /  HP J3.2 through W04 to LEVEL_ADC via the CORE array.
 
-## Radio / SDIO and reset  /  Sheet 38
+## Rear Wi-Fi setup  /  Sheet 36
+
+**PCB**  SW1  /  Rear setup access. Check actuator alignment and ESD. No MCU reset.  /  see C2 panel schedule
+
+## Radio / SDIO and reset  /  Sheet 37
 
 **PCB**  U3  /  W10 to ANT1 via MHF IV. Leave ANT2 open. Check EN and boot pulls.  /  see ESP32-C5-MINI-1U table 3-2
 
-## SAI audio  /  Sheet 39
-
-U10  /  SAI data. Two lanes each way.
-
-## Supervisor SPI  /  Sheet 39
-
-U11  /  SPI commands and readback.
-
-## Supervision  /  Sheet 39
-
-U12  /  IRQ, ready and heartbeat.
-
-## Converter SPI  /  Sheet 40
-
-U13  /  Converter serial interface.
-
-## Converter selects  /  Sheet 40
-
-U14  /  One select per converter.
-
-## SAI clocks  /  Sheet 40
-
-U15  /  Translate audio timing.
-
-## Updates  /  Sheet 41
-
-U88  /  XSPI2. Use four-byte addresses. Protect running slot and recovery metadata.  /  see Offline update contract
-
-U89  /  Never enable with an external J201 probe. Keep the U4 factory image unchanged.  /  see Offline update contract
-
-## STATUS / front lamp  /  Sheet 42
+## STATUS / front lamp  /  Sheet 38
 
 **PCB**  J114  /  W14  J114. Pin 1 5 V, pin 2 pixel data, pin 3 GND. Secure tail.  /  see C1 mechanical schedule
 
 **PCB**  U92  /  PA8 idle low. Bypass pin 5. W14 to insulated 5 mm pixel leads.  /  see W14
 
-## Network / front PHY / J105 to U20  /  Sheet 44
+## Network / front PHY / J105 to U20  /  Sheet 40
 
 **PCB**  U20   8 bypass assignments in placement.json. Short return to GND.
 
-**PCB**  U20   6 bypass assignments in placement.json. Short return to GND.
-
 **PCB**  U20   4 bypass assignments in placement.json. Short return to GND.
 
-**PCB**  J105  /  Pairs 12, 36, 45, 78. G via 9.
+**PCB**  J105  /  NET J2.9 is G. Bond open.
 
-U20  /  Verify integrated magnetics, G and strap levels. XI needs 25 MHz.  /  see TI DP83867IR table 5-1
+U20  /  Keep RX high-Z at reset. Verify XI swing, magnetics and G bond.  /  see TI DP83867IR tables 7-5, 7-6 and 9-2
 
-## Link A / rear PHY / J106 to U21  /  Sheet 45
+## Link A / rear PHY / J106 to U21  /  Sheet 41
 
 **PCB**  U21   8 bypass assignments in placement.json. Short return to GND.
-
-**PCB**  U21   6 bypass assignments in placement.json. Short return to GND.
 
 **PCB**  U21   4 bypass assignments in placement.json. Short return to GND.
 
 **PCB**  J106  /  Check G contact and flange. No assumed chassis bond.  /  see C1 mechanical schedule
 
-U21  /  Verify integrated magnetics, G and strap levels. XI needs 25 MHz.  /  see TI DP83867IR table 5-1
+U21  /  Keep RX high-Z at reset. Verify XI swing, magnetics and G bond.  /  see TI DP83867IR tables 7-5, 7-6 and 9-2
 
-## Link B / rear PHY / J107 to U22  /  Sheet 46
+## Link B / rear PHY / J107 to U22  /  Sheet 42
 
 **PCB**  U22   8 bypass assignments in placement.json. Short return to GND.
-
-**PCB**  U22   6 bypass assignments in placement.json. Short return to GND.
 
 **PCB**  U22   4 bypass assignments in placement.json. Short return to GND.
 
 **PCB**  J107  /  Check G contact and flange. No assumed chassis bond.  /  see C1 mechanical schedule
 
-U22  /  Verify integrated magnetics, G and strap levels. XI needs 25 MHz.  /  see TI DP83867IR table 5-1
+U22  /  Keep RX high-Z at reset. Verify XI swing, magnetics and G bond.  /  see TI DP83867IR tables 7-5, 7-6 and 9-2
 
-## Audio fabric  /  Sheet 47
+## W08 / USB data, CC, PCIe and reset  /  Sheet 43
 
-**PCB**  U1   17 bypass assignments in placement.json. Short return to GND.
+**PCB**  J108  /  W08. Shield and pin 8 are separate. Match each pair across both boards and the FFC.
 
-**PCB**  C763 at U1.D6, C764 at U1.D10. Short return to GND.
-
-**PCB**  C765 at U1.B7, C766 at U1.B9. Short return to GND.
-
-U1  /  1V8 banks. PCIe lane 0 uses dedicated GTP and A13 reset. E22 held.  /  see FPGA physical map
-
-U6  /  Unused until PHY qualification. Keep CS# high. CK# tied low.  /  see Infineon S27KS0642, note 2 and Fig. 34
-
-## FPGA configuration  /  Sheet 48
-
-U4  /  Master SPI x1 at start. PUDC_B pulled to VCCO_14 by 1K.  /  see AMD UG475 p22 / UG470
-
-## JTAG  /  Sheet 48
-
-J201  /  Program U1 at 1V8.
-
-## SWD  /  Sheet 48
-
-J202  /  Debug U2 at 3V3.
-
-## W08 / PCIe, USB and reset  /  Sheet 49
-
-**PCB**  J108  /  W08. TX caps near FPGA. Check shield and pair loss.
-
-U93  /  PERST held low. Require clock, rails and approved router reset source.  /  see Host review
-
-## GTP / analog supply and calibration  /  Sheet 50
-
-**PCB**  U94  /  Review noise, ramp, load and heat. Place 100R at U1 F8. Bypass both GTP rails at U1.  /  see AMD UG482
-
-## PCIe / common reference  /  Sheet 51
-
-U95  /  HOLD. Confirm termination, EP, jitter, SSC and router clock input before fit.  /  see Si52112 B3
-
-## PortPower  /  Sheet 53
+## PortPower  /  Sheet 45
 
 **PCB**  J109  /  RPS-65-24 CN2 to J109. Isolated 24 V only. Check input protection.  /  see C1 mechanical schedule
 
@@ -754,9 +676,9 @@ D14  /  Do not fit until UVLO, reverse leakage and the W13 harness are qualified
 
 U86  /  Do not fit. Check trim, temperature, PP5V limits and available AC power.  /  see DC review
 
-U91  /  Default off. Keep D14 open. Check 2.77 A limit against 2.90 A budget, inrush and exact contract.  /  see PD review
+U91  /  Keep D14 open. GPIO0 cannot prove the sink contract alone. Check 2.77 A limit vs 2.90 A.  /  see TI SLVUCR8B tables 5-4, 5-6
 
-## Common loads / either qualified input  /  Sheet 53
+## Common loads / either qualified input  /  Sheet 45
 
 **Calculation**  V(5V) / V(BUCK_FB) = 1 + R265/R266 = 5.02 unloaded
 
@@ -766,25 +688,23 @@ U60  /  5.02 V nominal. Check effective output capacitance and start-up.  /  see
 
 U61  /  9-36 V in. Pin 6 open is ON. COM bonded to GND. Derate above 60 C.  /  see THN 15WI pp1,3,4
 
-## FPGA core and I/O  /  Sheet 54
-
-U62  /  VSET 28K7. Verify sequencing, effective capacitance and load.  /  see TI TPSM82866A table 7-2
+## 1V8 fixed  /  Sheet 46
 
 U63  /  VSET 133K. Verify sequencing, effective capacitance and load.  /  see TI TPSM82866A table 7-2
 
-## 3.3 V digital and analog  /  Sheet 54
+## 3.3 V digital and analog  /  Sheet 46
 
 U64  /  VSET 205K. Verify sequencing, effective capacitance and load.  /  see TI TPSM82866A table 7-2
 
 U67  /  VSET 205K. Verify sequencing, effective capacitance and load.  /  see TI TPSM82866A table 7-2
 
-## PHY core and 2.5 V  /  Sheet 54
+## PHY core and 2.5 V  /  Sheet 46
 
 U65  /  VSET 28K7. Verify sequencing, effective capacitance and load.  /  see TI TPSM82866A table 7-2
 
 U66  /  VSET 162K. Verify sequencing, effective capacitance and load.  /  see TI TPSM82866A table 7-2
 
-## Microphone power / supply and channel requests  /  Sheet 55
+## Microphone power / supply and channel requests  /  Sheet 47
 
 U80  /  Series output. Leave midpoint and remote open. XLR pin 1 returns via CHASSIS.  /  see P48 review
 
@@ -792,11 +712,11 @@ U81  /  45.88 V target. Verify dropout, faults and peaks below 50 V before relea
 
 U82  /  P14 input only. Clear requests before enabling ports. Re-arm only for a confirmed mic.  /  see P48 review
 
-## MicCutoff  /  Sheet 55
+## MicCutoff  /  Sheet 47
 
 U87  /  47.84 V nominal trip. Check worst-case surge at each jack. Keep RTN isolated from CHASSIS.  /  see TPS2660 family
 
-## Power bay / fan and temperature  /  Sheet 56
+## Power bay / fan and temperature  /  Sheet 48
 
 **PCB**  J110  /  NF-A4x10 5V PWM only. Verify startup, return currents and cable restraint.  /  see C1 mechanical schedule
 
@@ -806,44 +726,36 @@ F1  /  Review 0.20 A hold vs temperature, starting surge and loop protection.  /
 
 U90  /  PWM low gives full speed. Tach loss or bad probe blocks power grants.  /  see Cooling policy
 
-## Permit / rail checks and mute  /  Sheet 58
+## Permit / rail checks and mute  /  Sheet 50
 
 U70  /  All local rails must be valid.
 
 U71  /  Combine permits before unmute.
 
-U72  /  Review rail sequencing, watchdog latch and mute timing before release.  /  see Control plan
+U72  /  Check the hardware veto and mute timing with CORE watchdog U75.  /  see Control plan
 
 U73  /  Set active levels at reset.
 
-## Hardware veto  /  Sheet 59
+## Hardware veto  /  Sheet 51
 
 U74  /  Force mute during a fault.
 
-## Host watchdog  /  Sheet 59
-
-U75  /  Check service pulse window.
-
-## PGA readback  /  Sheet 59
+## PGA readback  /  Sheet 51
 
 U76  /  Enable one PGA return at a time.
 
-## Monitor and thermal input  /  Sheet 59
+## Monitor and thermal input  /  Sheet 51
 
 J203  /  A disconnected thermal contact must hold the front end off.  /  see Control plan
 
-## Audio and system clocks  /  Sheet 60
+## Front array / CORE J401  /  Sheet 54
 
-U40  /  Check loop filters, EEPROM and phase. DIV_CLK must track 256 fs.  /  see LMK03328 section 5
+**PCB**  J301  /  Front array / CORE J401. A1 at lower right. Use both locators. Check 8 mm separation.
 
-## Frame divider U41  /  Sheet 61
+J301  /  Keep D2-D5 open. Do not drive spare GPIO.  /  see CORE contact schedule
 
-U41  /  Count low four clock bits.
+## Rear array / CORE J402  /  Sheet 55
 
-## Frame divider U42  /  Sheet 61
+**PCB**  J302  /  Rear array / CORE J402. A1 at lower right. Use both locators. Check 8 mm separation.
 
-U42  /  Upper four bits. Divide by 256.
-
-## Frame distribution  /  Sheet 61
-
-U43  /  Match clock logic levels.
+J302  /  Ground F30/31, F36/37 and F42/43. Keep D2-D5 and spare TX open.  /  see CORE contact schedule

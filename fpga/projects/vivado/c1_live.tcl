@@ -3,14 +3,53 @@
 # One sequential batch. Limit implementation to two threads on the workstation.
 set_param general.maxThreads 2
 set_param synth.maxThreads 1
-# A prior synth.dcp from the same RTL and XDC includes all crossing guards.
-# Discard placement and routing completely when retrying implementation.
-if {$argc > 1} {error "Expected zero arguments or a matching synthesis checkpoint"}
-if {$argc == 1} {
-    set restored [file normalize [lindex $argv 0]]
-    if {[file tail $restored] ne "synth.dcp" || ![file isfile $restored]} {
-        error "Expected the live C1 synth.dcp before opt_design"
+# A route.dcp is only a physical reference after a fresh synthesis.
+# A synth.dcp already contains the crossing constraints and requires the
+# identical HDL, constraints, IP and build recipe from its own run.
+if {$argc > 1} {error "Expected no arguments, synth.dcp or route.dcp"}
+set reference ""
+set restored ""
+if {$argc} {
+    set prior [file normalize [lindex $argv 0]]
+    if {![file isfile $prior]} {error "Checkpoint not found: $prior"}
+    switch [file tail $prior] {
+        route.dcp {set reference $prior}
+        synth.dcp {set restored $prior}
+        default {error "Expected synth.dcp or route.dcp"}
     }
+}
+set root [file normalize [file join [file dirname [info script]] ../..]]
+set stream [open $root/projects/vivado/live.f]
+set inputs [split [string trim [read $stream]] "\n"]
+close $stream
+lappend inputs experiments/power/betty_pd_guard.v rtl/audio_interfaces/pcie_audio.v projects/vivado/betty_pcie_port.v
+set sources {}
+foreach f $inputs {
+    lappend sources [file join $root [string trim $f]]
+}
+set xci [file normalize [file join $root build pc betty_xdma betty_xdma.xci]]
+if {![file exists [file rootname $xci].dcp]} {error "Run endpoint.tcl in fpga/build/pc first"}
+lappend inputs projects/vivado/live.f projects/vivado/c1_live.tcl projects/vivado/endpoint.tcl \
+    constraints/vivado/c1-pins.xdc constraints/vivado/c1-live.xdc \
+    constraints/vivado/board_crossings.xdc constraints/vivado/pcie.xdc \
+    build/pc/betty_xdma/betty_xdma.xci build/pc/betty_xdma/betty_xdma.dcp
+proc input_bytes {path} {
+    set handle [open $path rb]
+    set data [read $handle]
+    close $handle
+    return $data
+}
+if {[file exists build_inputs]} {error "Run in an empty scratch directory"}
+foreach item $inputs {
+    set item [string trim $item]
+    set src [file join $root $item]
+    if {$restored ne "" && [input_bytes $src] ne [input_bytes [file join [file dirname $restored] build_inputs $item]]} {
+        error "Changed input for synthesis checkpoint: $item"
+    }
+    file mkdir [file dirname [file join build_inputs $item]]
+    file copy $src [file join build_inputs $item]
+}
+if {$restored ne ""} {
     puts "BETTY synthesis checkpoint: $restored"
     open_checkpoint $restored
     if {[get_property PART [current_design]] ne "xc7a200tfbg484-2" ||
@@ -22,21 +61,8 @@ if {$argc == 1} {
     report_utilization -file synth_util.rpt
     report_io -file synth_io.rpt
 } else {
-set root [file normalize [file join [file dirname [info script]] ../..]]
-set stream [open $root/projects/vivado/live.f]
-set sources {}
-foreach f [split [string trim [read $stream]] "\n"] {
-    lappend sources [file join $root [string trim $f]]
-}
-close $stream
-# The only implementation build includes the physical endpoint. Generate
-# the reusable IP with endpoint.tcl first. No bitstream is requested.
-set xci [file normalize [file join $root build pc betty_xdma betty_xdma.xci]]
-if {![file exists [file rootname $xci].dcp]} {error "Run endpoint.tcl in fpga/build/pc first"}
 set_part xc7a200tfbg484-2
 read_ip $xci
-lappend sources $root/experiments/power/betty_pd_guard.v \
-    $root/rtl/audio_interfaces/pcie_audio.v $root/projects/vivado/betty_pcie_port.v
 read_verilog $sources
 set_property verilog_define {BETTY_LIVE BETTY_POWER_PREVIEW BETTY_AUX_PREVIEW BETTY_PD_LIMITS BETTY_PCIE} [current_fileset]
 read_xdc $root/constraints/vivado/c1-pins.xdc
@@ -80,6 +106,10 @@ write_checkpoint -force synth.dcp
 report_timing_summary -max_paths 4 -file synth_timing.rpt
 report_timing -max_paths 40 -slack_lesser_than 0 -file synth_violations.rpt
 opt_design
+if {$reference ne ""} {
+    puts "BETTY incremental route reference: $reference"
+    read_checkpoint -incremental $reference
+}
 place_design -directive Explore
 phys_opt_design -directive AggressiveExplore
 report_timing_summary -file placed.rpt
@@ -104,6 +134,7 @@ if {[get_property SLACK [get_timing_paths -delay_type min -max_paths 1]] < 0} {
     phys_opt_design -directive ExploreWithHoldFix
 }
 write_checkpoint -force route.dcp
+if {$reference ne ""} {report_incremental_reuse -file incremental_reuse.rpt}
 report_utilization -file live_util.rpt
 report_utilization -hierarchical -hierarchical_depth 3 -file hierarchy.rpt
 report_io -file live_io.rpt

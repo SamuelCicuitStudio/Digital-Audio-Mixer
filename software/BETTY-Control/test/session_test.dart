@@ -16,7 +16,7 @@ void main() {
       );
       expect(
         await rootBundle.loadString('bundle/console/js/session-files.js'),
-        contains('betty.session'),
+        contains('BettyCompact.encode'),
       );
     },
   );
@@ -54,18 +54,16 @@ void main() {
     }
   });
   test('session document and file boundaries', () async {
-    checkEnvelope(
-      '{"format":"betty.session","version":1,"scene":{"scene":"Soundcheck"}}',
-    );
-    for (final text in [
-      '[]',
-      '{}',
-      '{"format":"betty.session","version":4,"scene":{}}',
-      'a' * (maxSessionBytes + 1),
+    checkEnvelope(Uint8List.fromList([1, 120, 156, 1, 0, 0, 0, 0, 1]));
+    for (final data in [
+      Uint8List(0),
+      Uint8List.fromList([123, 125]),
+      Uint8List.fromList([2, 120, 156, 1, 0, 0, 0, 0, 1]),
+      Uint8List(maxSessionBytes + 1),
     ]) {
-      expect(() => checkEnvelope(text), throwsFormatException);
+      expect(() => checkEnvelope(data), throwsFormatException);
     }
-    expect(suggestedName('Show.betty.json'), 'Show.betty.json');
+    expect(suggestedName('Show.betty'), 'Show.betty');
     expect(suggestedName('../../entry').contains('/'), isFalse);
     final files = SessionFiles();
     await expectLater(files.handle(['delete']), throwsFormatException);

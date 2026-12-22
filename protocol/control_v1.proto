@@ -1,0 +1,32 @@
+// SPDX-License-Identifier: MIT
+// One authenticated link binds version, device, boot and operator.
+// Single operations use a oneof tag instead of a second operation enum.
+syntax = "proto2";
+package betty.v1;
+
+message Command {
+  required uint32 request_id = 1;
+  required uint32 expected_revision = 2;
+  oneof operation {
+    uint32 mute_slot = 3;     // 1..12
+    uint32 unmute_slot = 4;   // 1..12
+    bool wired_only = 5;      // only true is valid
+  }
+}
+
+message Result {
+  enum Status {
+    APPLIED = 0;
+    INVALID = 1;
+    UNAUTHENTICATED = 2;
+    FORBIDDEN = 3;
+    UNKNOWN_TARGET = 4;
+    CONFLICT = 5;
+    UNSUPPORTED = 6;
+    BUSY = 7;
+    UNAVAILABLE = 8;
+  }
+  required uint32 request_id = 1;
+  required uint32 revision = 2;
+  required Status status = 3;
+}

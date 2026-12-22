@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Check the actual KiCad files against C1, the exported pad map and the camera-facing axes."""
+"""Check the actual KiCad files against the approved board axes, the exported pad map and the camera-facing axes."""
 import argparse
 import csv
 import json
@@ -22,8 +22,9 @@ def rows(name):
 STACK = {
     2: ("JLCPCB FR4 1 oz", [1.53], "Signal / return"),
     4: ("JLC04161H-7628", [.2104, 1.065, .2104], "Signal / GND / reference / signal"),
-    8: ("JLC08161H-2116", [.1164,.3,.1528,.3,.1528,.3,.1164],
-        "Signal / GND / signal / power / GND / signal / GND / signal"),
+    6: ("JLC06161H-3313", [.0994,.55,.1088,.55,.0994], "Signal / GND / signal / power / GND / signal"),
+    10: ("JLC10161H-2116", [.1194,.2,.1118,.2,.1118,.2,.1118,.2,.1194],
+         "S / GND / S / PWR / GND / S / PWR / S / GND / S"),
 }
 
 
@@ -34,7 +35,7 @@ class Study:
         self.size = next(r for r in rows("sizes") if r["id"] == key)
         self.w, self.h = (float(self.size[t + "_mm"]) for t in ("u", "v"))
         self.x, self.y = round(148.5 - self.w/2, 3), round(95 - self.h/2, 3)
-        self.layers = {"USB": 4, "NET": 4, "MAIN": 8}.get(key, 2)
+        self.layers = {"USB": 4, "NET": 4, "MAIN": 6, "CORE": 10}.get(key, 2)
         xml = ET.parse(folder/"netlist.xml")
         self.parts = {c.get("ref"):c for c in xml.findall("./components/comp")}
         self.signals = {(p.get("ref"),p.get("pin")):n.get("name")
@@ -49,8 +50,8 @@ def check_router_space(folder, native, model, parts):
     outline, = (g for g in native.GetDrawings() if isinstance(g, k.PCB_SHAPE)
                 and g.GetShape()==k.SHAPE_T_RECT and g.GetLayer()==k.Cmts_User)
     start,end=outline.GetStart(),outline.GetEnd()
-    assert (start-model.point(5.15,10.89)).EuclideanNorm()<=2
-    assert (end-model.point(15.85,21.59)).EuclideanNorm()<=2
+    assert (start-model.point(9.5,4.7)).EuclideanNorm()<=2
+    assert (end-model.point(20.2,15.4)).EuclideanNorm()<=2
     x1,y1,x2,y2=(k.ToMM(v) for v in (start.x,start.y,end.x,end.y))
     def clearance(left, top, right, bottom):
         return math.hypot(max(x1-right,left-x2,0),max(y1-bottom,top-y2,0))
@@ -112,11 +113,18 @@ def check(folder, key):
     with (folder/key/"locations.csv").open(encoding="utf8",newline="") as f:
         schedule = {r["reference"]:r for r in csv.DictReader(f)}
     assert set(schedule) == set(parts)
-    underside = {"HP":{"J1"}, "USB":{"J3","RV1"}, "BOT":set(parts),
-                 "MAIN":{"U93","U94","U95","Y5","R600","R601","R602",*(f"C{i}" for i in range(758,772)),"J103","J104","J108","J113","U41","U42","U43","U74","U85","U89","U243","U244","U245","U246",
-                         *(f"C{i}" for i in [343,344,702,703,710,711,718]),*(f"U{i}" for i in range(173,224,10)),
-                         *(f"C{i}" for i in [472,473,474,*range(529,556),*range(589,593)])}}
+    underside = {"HP":set(), "USB":{"J2"}, "BOT":set(parts),
+                 "MAIN":{"J103","J104","J108","J113","U74","U85","U243","U244","U245","U246",
+                         *(f"C{i}" for i in [343,344,702,703,710,711,718]),*(f"U{i}" for i in range(173,224,10))},
+                 "CORE":{"J401","J402","U93","U94","U95","Y5","R600","R601","R602","U41","U42","U43","U89",
+                         *(f"C{i}" for i in [472,473,474,*range(529,556),*range(589,593),*range(758,772)])}}
     assert underside.get(key,set()) <= set(parts), key
+    if key=="MAIN":
+        with (ROOT/"mechanical/part-bounds.csv").open(encoding="utf-8-sig") as f:
+            space, = (r for r in csv.DictReader(f) if r["name"].startswith("MAIN_service space_"))
+        x0,x1 = [float(space[s])-float(model.size["X0"]) for s in ("x_min","x_max")]
+        y0,y1 = [float(model.size["D1"])-float(space[s]) for s in ("d_max","d_min")]
+        assert (x0,x1,y0,y1)==(98.5,132,52,78)
     for ref, f in parts.items():
         row = schedule[ref]
         back = ref in underside.get(key,set())
@@ -127,28 +135,29 @@ def check(folder, key):
         assert abs(k.ToMM(f.GetPosition().y) - model.y - float(row["y_mm"])) < .001
         if key == "MAIN" and not back:
             box = f.GetBoundingBox(False,False)
-            assert (k.ToMM(box.GetRight())-model.x<=96 or k.ToMM(box.GetLeft())-model.x>=132
-                    or k.ToMM(box.GetBottom())-model.y<=52 or k.ToMM(box.GetTop())-model.y>=78), ref
+            assert (k.ToMM(box.GetRight())-model.x<=x0 or k.ToMM(box.GetLeft())-model.x>=x1
+                    or k.ToMM(box.GetBottom())-model.y<=y0 or k.ToMM(box.GetTop())-model.y>=y1), ref
     mechanical = [f for ref,f in parts.items() if ref.startswith("H")]
     expected = [row for row in rows("mounts") if row["owner"]==key
-                and row["feature"] in ("floor post", "bracket stud")]
+                and row["feature"] in ("floor post", "bracket stud", "M2.5 mezzanine", "floor support under RV1")]
     assert len(mechanical) == len(expected), key
     for hole in expected:
-        pad, = parts["H"+hole["key"][1:]].Pads()
+        first = 4 if key=="MAIN" and hole["feature"]=="M2.5 mezzanine" else 0
+        pad, = parts["H"+str(first+int(hole["key"][1:]))].Pads()
         assert pad.GetAttribute() == k.PAD_ATTRIB_NPTH
         assert abs(k.ToMM(pad.GetDrillSize().x) - float(hole["diameter_mm"])) < 1e-4
         world_x = k.ToMM(pad.GetPosition().x) - model.x + float(model.size["X0"])
         world_d = float(model.size["D1"]) - k.ToMM(pad.GetPosition().y) + model.y
         assert math.dist((world_x,world_d),(float(hole["X"]),float(hole["D"]))) < .001
-    if key != "MAIN":
+    if key not in ("MAIN","CORE"):
         held={"U1"} if key=="USB" else set()
         assert set(parts)==(set(model.parts)-held)|{f.GetReference() for f in mechanical}
         if key=="USB":
             assert set(model.parts)&held==held and not model.parts["U1"].findtext("footprint")
-            assert model.w==28.85 and model.h==32
+            assert model.w==38 and model.h==26
             check_router_space(folder,native,model,parts)
             # Drawing 12401610 sheet 2, including the asymmetric pins.
-            center = model.point(7, model.h-8.75)
+            center = model.point(30, model.h-8.75)
             j1 = parts["J1"]
             def datum(pad):
                 v = pad.GetPosition()-center
@@ -166,12 +175,35 @@ def check(folder, key):
             assert z.GetDoNotAllowPads() and z.GetDoNotAllowZoneFills()
             rect=z.Outline().BBox()
             assert (rect.GetWidth(),rect.GetHeight())==(7500000,6800000)
-            assert rect.GetOrigin()==model.point(3.25,model.h-6.80)
-        assert sch["pages"] == (4 if key in ("TOP","BOT") else 1)
-    else:
-        assert all(ref in parts for ref in ["U1","U2","U3","U4","U6","R287","R288","R289","U20","U21","U22","U30","U31",
-                                           "J114","U92","U93","U94","U95","Y5","U32","U33","U40","U41","U42","U43","U74","U75","U85","U89","J106","J107","SW1","R572","J110","J111","F1","U90",
-                                           "R573","R574","R575","R576","C697","C698","C699"])
+            assert rect.GetOrigin()==model.point(26.25,model.h-6.80)
+            # SD-105450-001, nominal coordinate checks. Distinct VBUS islands.
+            j5=parts["J5"]
+            assert j5.GetFPIDAsString()=="Connector_USB:USB_C_Receptacle_Molex_105450-0101"
+            assert j5.GetPosition()==model.point(8.5,model.h-4.325)
+            for r in ("J5","C1","C2"):
+                assert parts[r].GetAttributes() & k.FP_DNP
+            assert parts["J4"].GetPosition()==model.point(31.1,6.1)
+            assert parts["J2"].GetPosition()==model.point(19.75,3.95)
+            center = j5.GetPosition()
+            assert sorted(datum(p) for p in j5.Pads() if p.GetNumber()=="SH")==[
+                (-4.32,-2.805),(-4.32,2.555),(4.32,-2.805),(4.32,2.555)]
+            for bank,xs,y in (("A",[-3,-2.5,-2,-1.5,-1,-.5,.5,1,1.5,2,2.5,3],-3.215),
+                              ("B",[3.1,2.25,1.75,1.25,.75,.25,-.25,-.75,-1.25,-1.75,-2.25,-3.1],-1.915)):
+                for n,x in enumerate(xs,1):
+                    name=bank+str(n)
+                    assert datum(j5.FindPadByNumber(name))==(x,y)
+                    if n in (4,9):
+                        assert model.signals["J5",name].split("/")[-1]=="J5_VBUS"
+                        assert model.signals["J1",name]==model.signals["J4","1"]=="VBUS"
+                    elif n not in (1,12):
+                        assert model.signals["J5",name].startswith("unconnected-")
+            assert model.signals["J2","23"]=="CHASSIS" and model.signals["J2","SH"]=="GND"
+        assert sch["pages"] == 1
+    elif key == "MAIN":
+        assert all(ref in parts for ref in ["J301","J302","U3","U20","U21","U22","U30","U31",
+                  "J114","U92","U32","U33","U74","U85","J106","J107","SW1","R572","J110","J111","F1","U90",
+                  "R573","R574","R575","R576","C697","C698","C699"])
+        assert not ({"U1","U2","U4","U6","U95"} & set(model.parts))
         with (Path(__file__).parent/"source/bypass.csv").open(encoding="utf8") as source:
             aims = {r["capacitor"]:r["proposed_pin"].split(".") for r in csv.DictReader(source)
                     if r["proposed_pin"].split(".")[0] in {f"U{i}" for i in range(240,247)}}
@@ -183,6 +215,13 @@ def check(folder, key):
             assert pad.GetNetname()==near.GetNetname() and far.GetNetname().split("/")[-1]=="GND", ref
             d,g = (k.ToMM((p.GetPosition()-pad.GetPosition()).EuclideanNorm()) for p in (near,far))
             assert d<g and d<=2.0, (ref,owner,pin,d,g)
+        sw=parts["SW1"].GetPosition()
+        assert round(k.ToMM(sw.x)-model.x,3)==123 and round(k.ToMM(sw.y)-model.y,3)==1.9
+        assert abs(parts["SW1"].GetOrientationDegrees())==180 and not parts["SW1"].IsFlipped()
+    else:
+        assert key=="CORE"
+        assert all(ref in parts for ref in ["J401","J402","U1","U2","U4","U6","R287","R288","R289",
+                  "U93","U94","U95","Y5","U40","U41","U42","U43","U75","U89"])
         # Check actual pad nets, orientation and projected distance on the
         # far side of U1. Copper length and return paths need a routed board.
         assert parts["U95"].GetAttributes() & k.FP_DNP
@@ -204,9 +243,6 @@ def check(folder, key):
             assert parts[ref].IsFlipped() and near.GetNetname()==pin.GetNetname(),ref
             d,g=(k.ToMM((p.GetPosition()-pin.GetPosition()).EuclideanNorm()) for p in (near,far))
             assert d<g and d<=2.25,(ref,ball,d,g)
-        sw=parts["SW1"].GetPosition()
-        assert round(k.ToMM(sw.x)-model.x,3)==123 and round(k.ToMM(sw.y)-model.y,3)==1.9
-        assert abs(parts["SW1"].GetOrientationDegrees())==180 and not parts["SW1"].IsFlipped()
     x_values = {}
     for ref, part in parts.items():
         if ref not in model.parts:
@@ -216,7 +252,7 @@ def check(folder, key):
         for field in ("MPN","Manufacturer","Datasheet"):
             assert not part.GetField(field).IsVisible(), (key,ref,field)
         if ref.startswith("C"):
-            assert part.Reference().GetLayer()==(k.B_Fab if part.IsFlipped() else k.F_SilkS),ref
+            assert part.Reference().GetLayer()==(k.B_Fab if part.IsFlipped() else (k.F_Fab if key in ("CORE","MAIN","USB") else k.F_SilkS)),ref
         src = model.parts[ref]
         assert part.GetFPIDAsString() == src.findtext("footprint"),(key,ref)
         assert part.GetFieldText("MPN") == src.findtext("./fields/field[@name='MPN']"),(key,ref)
@@ -233,7 +269,7 @@ def check(folder, key):
         assert numbers == {p for r,p in model.signals if r==ref}, (key,ref)
     drc = json.loads((folder/key/"placement-drc.json").read_text(encoding="utf-8"))
     assert not drc["violations"], (key,drc["violations"][:2])
-    if key!="MAIN":
+    if key not in ("CORE","MAIN"):
         assert not drc["schematic_parity"],(key,drc["schematic_parity"][:2])
     print(key, len(parts)-len(mechanical), "parts",len(expected),"holes",len(drc["unconnected_items"]),
           "unrouted groups")
@@ -245,7 +281,7 @@ if __name__ == "__main__":
     args.add_argument("directory", type=Path)
     folder = args.parse_args().directory
     locations = {}
-    for name in ("HP","USB","NET","TOP","BOT","MAIN"):
+    for name in ("HP","USB","NET","TOP","BOT","MAIN","CORE"):
         locations.update(check(folder, name))
     with (folder/"harness.csv").open(encoding="utf-8-sig",newline="") as file:
         contacts = [r for r in csv.DictReader(file) if r["cable"] in ("W01","W02") or (r["cable"]=="W08" and not r["from"].endswith(".SH"))]
