@@ -1,14 +1,14 @@
 {
   "name": "BETTY",
   "title": "BETTY BTY-12",
-  "revision": "C2",
+  "revision": "C3",
   "boards": {
     "TOP": "BETTY-TOP.json",
     "BOT": "BETTY-BOT.json",
     "HP": "BETTY-HP.json",
-    "USB": "USB.studio.json",
+    "USB": "BETTY-USB.json",
     "NET": "BETTY-NET.json",
-    "MAIN": "MAIN.studio.json",
+    "MAIN": "BETTY-MAIN.json",
     "RPS": "BETTY-RPS.json"
   },
   "cables": [
@@ -535,12 +535,12 @@
         [
           29,
           2,
-          "USB_DM"
+          "HOST_DM"
         ],
         [
           28,
           3,
-          "USB_DP"
+          "HOST_DP"
         ],
         [
           27,
@@ -575,12 +575,12 @@
         [
           21,
           10,
-          "HOST_TX_P"
+          "SS_TX1_P"
         ],
         [
           20,
           11,
-          "HOST_TX_N"
+          "SS_TX1_N"
         ],
         [
           19,
@@ -590,12 +590,12 @@
         [
           18,
           13,
-          "PCIE_RX_P"
+          "SS_RX1_P"
         ],
         [
           17,
           14,
-          "PCIE_RX_N"
+          "SS_RX1_N"
         ],
         [
           16,
@@ -605,12 +605,12 @@
         [
           15,
           16,
-          "HOST_REF_P"
+          "SS_TX2_P"
         ],
         [
           14,
           17,
-          "HOST_REF_N"
+          "SS_TX2_N"
         ],
         [
           13,
@@ -620,12 +620,12 @@
         [
           12,
           19,
-          "HOST_RESET_N"
+          "SS_RX2_P"
         ],
         [
           11,
           20,
-          "GND"
+          "SS_RX2_N"
         ],
         [
           10,
@@ -635,12 +635,12 @@
         [
           9,
           22,
-          "GND"
+          "PC_DM"
         ],
         [
           8,
           23,
-          "GND"
+          "PC_DP"
         ],
         [
           7,
@@ -650,12 +650,12 @@
         [
           6,
           25,
-          "GND"
+          "HOST_CC1"
         ],
         [
           5,
           26,
-          "GND"
+          "HOST_CC2"
         ],
         [
           4,
@@ -693,6 +693,23 @@
           1,
           1,
           "VBUS"
+        ],
+        [
+          2,
+          2,
+          "GND"
+        ]
+      ]
+    },
+    {
+      "id": "W15",
+      "from": "USB.J6",
+      "to": "MAIN.J115",
+      "pins": [
+        [
+          1,
+          1,
+          "HOST_5V"
         ],
         [
           2,

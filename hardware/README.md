@@ -126,7 +126,7 @@ Open the [short reading copy](studio/MAIN/review/channel-reference.pdf) to revie
 
 ## Review the source files
 
-Start with [the proposed project map](assets/plan.svg). For the measured organization open the board links above. [MAIN intent](source/BETTY-MAIN.json) gives every physical pin and passive. [MAIN Studio input](source/MAIN.studio.json) is the same graph converted by Studio's intent planner into explicit circuit blocks. These blocks carry the power flags for each filtered PGA supply. The five carrier projects and the RPS interface use the intent form directly. Review the [RPS interfaces](source/BETTY-RPS.json) and repeated circuits in the saved projects.
+Start with [the proposed project map](assets/plan.svg). For the measured organization open the board links above. The [C3 system manifest](source/BETTY.json) selects the seven cable-connected board sources and maps 132 contacts across nine cables. The [MAIN intent](source/BETTY-MAIN.json) includes the FX3 interface and HOST supply. W08 carries signals and returns, W13 carries COMPUTER VBUS and W15 carries HOST 5 V. Check the separate [CORE intent](source/BETTY-CORE.json) against MAIN at the two mezzanine connectors using `python scripts/hardware/controller/carrier.py --intent-only`. This checks source connectivity. KiCad exports require a separate comparison. Review the [RPS interfaces](source/BETTY-RPS.json) and repeated circuits in the saved projects.
 
 Use [the interface audit](../scripts/hardware/audit.py) to compare all eight board designs with the published KiCad netlists. The [system manifest](source/BETTY.json) lists the seven projects with cables. The [CORE connectors](controller/README.md) have a separate board-to-board contract.
 

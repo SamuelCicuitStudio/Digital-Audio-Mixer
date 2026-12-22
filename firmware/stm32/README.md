@@ -15,7 +15,7 @@
 | [Tests](tests) | Offline C tests of drivers, services and policies. The [adapter tests](tests/adapters.c) simulate SPI and I2C failures on a development computer. Physical timing and wiring still need bench checks. |
 | [Pin review](pins/pin-evidence.csv) | Compare U2 and radio U3 with the IOC, board and source using [check_pins.py](../../scripts/firmware/stm32/pins/check_pins.py). |
 
-**Supply configuration** · [MAIN sheet 35](../../hardware/studio/MAIN/handoff/BETTY-MAIN.pdf#page=35) uses U2’s internal LDO. Keep `RCC.SupplySource=PWR_LDO_SUPPLY` in the IOC and verify the [generated Boot initialization](BETTY/Boot/Src/stm32h7rsxx_hal_msp.c) after every CubeMX export. [Check the supply connections](../../hardware/docs/MAIN-POWER-REVIEW.md#stm32-supervisor-supply) alongside the pin list. The external SMPS inductor is absent.
+**Supply configuration** · [CORE](../../hardware/source/BETTY-CORE.json) uses U2’s internal LDO. Keep `RCC.SupplySource=PWR_LDO_SUPPLY` in the IOC and verify the [generated Boot initialization](BETTY/Boot/Src/stm32h7rsxx_hal_msp.c) after every CubeMX export. [Check the supply connections](../../hardware/docs/MAIN-POWER-REVIEW.md#stm32-supervisor-supply) alongside the pin list. The external SMPS inductor is absent.
 
 ## Verify from the repository root
 
@@ -24,7 +24,7 @@ cmake -P firmware/stm32/verify-arm.cmake
 python -B scripts/firmware/stm32/pins/check_pins.py
 ```
 
-Use Arm GNU, CMake and Ninja. Boot and Appli are separate build targets and overlap in internal flash. Never flash them as a pair. Appli now links HAL_HCD_Init and excludes the STM32 device stack. PM5/PM6 serve HOST only. The current pin evidence covers 62 assigned signals including SWD. Retain STM32H7S3L8 while evaluating storage, DMA, audio and recovery. The host-mode Debug application uses size optimization for the I2C HAL translation unit. It uses 61,932 of 65,536 internal flash bytes, leaving 3,604 bytes. The linker reports 5,276 bytes of RAM and 1,536 bytes of DTCM allocated. These figures exclude runtime stack peaks, future class buffers and unreferenced functions removed by the linker, including the PGA2500 and converter transactions. Repeat size and RAM high-water checks with the actual USB classes before considering a smaller device.
+Use Arm GNU, CMake and Ninja. Boot and Appli are separate build targets and overlap in internal flash. Never flash them as a pair. Appli now links HAL_HCD_Init and excludes the STM32 device stack. PM5/PM6 serve HOST only. The current pin evidence covers 62 assigned signals including SWD. Retain STM32H7S3L8 while evaluating storage, DMA, audio and recovery. The host-mode Debug application uses size optimization for the I2C HAL translation unit. It uses 62,780 of 65,536 internal flash bytes, leaving 2,756 bytes. The linker reports 5,296 bytes of RAM and 1,536 bytes of DTCM allocated. These figures exclude runtime stack peaks, future class buffers and unreferenced functions removed by the linker, including the PGA2500 and converter transactions. Repeat size and RAM high-water checks with the actual USB classes before considering a smaller device.
 
 ## STM32 device map
 
@@ -32,7 +32,7 @@ Keep the CubeMX vendor tree in BETTY/Drivers. The application owns Drivers along
 
 | Interface | Device and driver | Current scope |
 | --- | --- | --- |
-| I2C2 | [FX3 supervisor link](../../hardware/docs/USB-REVIEW.md#computer-supervisor-exchange) | PB10 and PB11 on J402.F10 and F9. The IOC and HAL initialization were edited together. Check address 0x32 and AF4 after CubeMX regeneration. The [I2C2 target](Drivers/FX3/fx_target.c) listens at startup. Its current decision always denies permission while qualification is pending. |
+| I2C2 | [FX3 supervisor link](../../hardware/docs/USB-REVIEW.md#computer-supervisor-exchange) | PB10 and PB11 on J402.F10 and F9. The IOC and HAL initialization were edited together. Check address 0x32 and AF4 after CubeMX regeneration. The [I2C2 target](Drivers/FX3/fx_target.c) listens at startup. The driver receives requests and sends replies. The [supervisor service](Services/fx_supervisor_service.c) collects observations and encodes the reply. The [audio policy](Policy/computer_audio.c) decides whether to allow enumeration or streaming. Unqualified inputs keep permission disabled. |
 | ADC1 | [PHONES LEVEL](Drivers/Level/level_adc.c) | PA0 on U2 M1, 12-bit single conversion every 20 ms. Debugger telemetry only. Invalid reads clear the value and validity flag. |
 | TIM4, EXTI11, ADC2 | [Fan and inlet sensor](Drivers/Cooling/cooling_hal.c) | Counts tach edges, inverts PWM for U90 and samples the probe. [Cooling policy](Policy/cooling.c) evaluates faults and requests full speed during qualification. |
 | SPI1 | [U1 FPGA](Drivers/FPGA/live_spi.c) | Eight-byte framed exchange and coherent register snapshot. [HAL adapter](Drivers/FPGA/fpga_hal.c) owns the transfer. |

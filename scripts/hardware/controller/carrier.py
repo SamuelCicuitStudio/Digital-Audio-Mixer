@@ -264,6 +264,23 @@ def usb_wiring():
     return wires
 
 
+def system_wires(path):
+    spec = json.loads(path.read_text(encoding="utf-8-sig"))
+    require(spec["revision"] == "C3", "Expected C3 wiring")
+    for board, source in spec["boards"].items():
+        require(source == f"BETTY-{board}.json" and (path.parent / source).is_file(),
+                f"Stale source for {board}")
+    seen = set()
+    for cable in spec["cables"]:
+        for a, b, net, *other in cable["pins"]:
+            left, right = f"{cable['from']}.{a}", f"{cable['to']}.{b}"
+            require(len(other) <= 1 and left != right and not seen.intersection((left, right)),
+                    f"Invalid cable contacts {left} to {right}")
+            seen.update((left, right))
+            yield {"cable": cable["id"], "from": left, "fromNet": net,
+                   "to": right, "toNet": other[0] if other else net}
+
+
 def check_usb_harness(table):
     def mapping(records):
         result = {}
@@ -387,9 +404,15 @@ if __name__ == "__main__":
     main_parts, main_pins = carrier(args.source)
     core_parts, core_pins = expected(args.core / "source.json")
     mate(main_pins, core_pins)
+    wiring = list(system_wires(args.source.with_name("BETTY.json")))
+    check_usb_harness(wiring)
     if args.harness:
-        check_usb_harness(rows(args.harness.resolve()))
-        print("Matched W08, W13 and W15 including shield and vacant J115.3.")
+        fields = ("cable", "from", "fromNet", "to", "toNet")
+        def contacts(records):
+            return Counter(tuple(row[key] for key in fields) for row in records)
+        require(contacts(wiring) == contacts(rows(args.harness.resolve())),
+                "Exported harness differs from the system manifest")
+    print(f"Checked {len(wiring)} contacts including W08 shield, W13 and W15.")
     print("Matched 600 sites, 134 shared nets, 253 spare GPIOs and 28 reserved positions in source.")
     if not args.intent_only:
         check_xml(args.core / "netlist.xml", core_parts, core_pins)
