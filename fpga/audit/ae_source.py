@@ -8,6 +8,10 @@ FROZEN = (
     "rtl/audio_interfaces/serial_audio.v",
     "rtl/dsp/dynamics/strip_bank.v",
     "rtl/dsp/filters/strip_eq.v",
+    "rtl/ethernet/pcm_packet.v",
+    "rtl/ethernet/mac_tx.v",
+    "rtl/ethernet/mac_rx.v",
+    "rtl/top/betty_network.v",
     "rtl/mixer/system_mixer.v",
     "rtl/top/betty_system.v",
 )
