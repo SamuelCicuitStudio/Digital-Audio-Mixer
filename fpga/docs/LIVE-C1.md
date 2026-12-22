@@ -37,6 +37,12 @@ External RESET asserts the bridge resets asynchronously, including when both clo
 
 At a tick the mixer starts processing the next frame, the output stage consumes the last complete mix, and the serializer queue receives the preceding complete result. Missing completion or a missed output deadline suppresses publication. The separate 471-clock output schedule fits inside one frame. It adds **one sample interval** to the original path, or 10.42 µs at 96 kHz. Processing the current mix and the previous output overlaps. Keep the [analog latency target](../../docs/architecture/LATENCY-BUDGET.md) open until the actual converter modes, framing, analog filters and clock phase are measured. The 192 kHz internal simulation is a stress case. The local C1 wrapper accepts only 48 and 96 kHz.
 
+### HOST capture lane check
+
+U1 sends the accessory stereo pair in slots 0 and 1 of USB_REC0 (D16). USB_REC1 (E16) stays low because the upper eight transmit slots contain zeros. Both pins remain assigned. COMPUTER capture follows the separate FX3 path.
+
+Run [host_lane_review.tcl](../projects/vivado/host_lane_review.tcl) in a scratch directory with Vivado batch mode and `-tclargs <path-to-route.dcp>`. It checks the active output register location, setup and hold paths, and the ground driver on the reserved lane. The check opens the checkpoint read-only. A placement warning on E16 requires checking the driver before changing a packing constraint. Never waive timing on D16.
+
 ### Why USB playback samples a full cycle later
 
 The proposed external clock drives U1 directly and U2 through U15. Both STM32 SAI A blocks are slaves. Returning playback then crosses U10. At 96 kHz, half a bit period is just 20.345 ns. Under the conditions in [ST DS14359, table 132](https://www.st.com/resource/en/datasheet/stm32h7s3l8.pdf#page=281) and [TI SN74AXC4T774, section 5.13](https://www.ti.com/lit/ds/symlink/sn74axc4t774.pdf#page=14), the clock, transmitter and return path can consume 7 + 14 + 6 = 27 ns before PCB skew. The [C1 constraints](../constraints/vivado/c1-live.xdc) use 7.5–28 ns, including an assumed 1 ns allowance each way. Capture on the next falling edge, then account for one extra bit in the unused low byte of each 32-bit word. FS and the transmit edge stay unchanged. No multicycle exception is needed.
