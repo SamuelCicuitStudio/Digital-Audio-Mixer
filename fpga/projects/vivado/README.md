@@ -8,6 +8,13 @@ vivado -mode batch -nojournal -log run.log -source ../../projects/vivado/c1_live
 
 The [source list](live.f) and script include the power guard and all four constraint files. The script records build inputs. Reuse a synthesis checkpoint only with identical inputs. Start fresh for any RTL change.
 
+After rebuilding the native STM32 and FX3 test binaries, run both suites from the repository root. The integrated audit checks each test by name and matches USB diagnostics to the test that emitted them. Preserve the separate FPGA power simulation log.
+
+```powershell
+ctest --test-dir firmware/stm32/build/native -V --output-log fpga/build/live/stm32.log
+ctest --test-dir fpga/build/fx3-codec -V --output-log fpga/build/live/fx3-host.log
+```
+
 Review the 125 MHz core, 50.4 MHz GPIF, two audio clocks, front NETWORK receive clock and forwarded transmit clock. Check all 116 ports, the routed timing summary, fourteen FIFO skew groups and CDC report. The NETWORK descriptor FIFO adds two pointer crossings. The GPIF and RGMII external delays still require board timing budgets. Run `software/BETTY-Audio/test.cmd interop` from the repository root and capture its output in `fpga/build/live/windows-audio.log` for the integrated audit.
 
 ## Revision AE parallel prototype

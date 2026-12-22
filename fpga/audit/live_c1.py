@@ -91,7 +91,7 @@ def inputs():
     stm = ROOT.parent / "firmware/stm32"
     for folder in ("Drivers", "Services", "Policy", "tests"):
         files.extend(p for p in (stm / folder).rglob("*")
-                     if p.suffix in {".c", ".h"} or p.name == "CMakeLists.txt")
+                     if p.suffix in {".c", ".h", ".cmake"} or p.name == "CMakeLists.txt")
     files.extend(ROOT.parent / "scripts" / name for name in (
         "firmware/fx3/gpif.py", "firmware/fx3/test_image.py", "firmware/fx3/check_image.py", "firmware/stm32/pins/check_pins.py",
         "firmware/esp32/web_assets.py", "software/BETTY-Audio/tests/compare_ethernet.py",
@@ -126,6 +126,28 @@ def lines(path, pattern):
     return found
 
 
+def firmware_suite(path, cases, messages=None):
+    """Require one complete CTest run and match each diagnostic to its test."""
+    text = read(path)
+    rows = re.findall(r"^ *(\d+)/(\d+) Test +#(\d+): (\w+) +\.+ +Passed +", text, re.M)
+    n = len(cases)
+    if (len(rows) != n or {row[3] for row in rows} != set(cases)
+            or {int(row[0]) for row in rows} != set(range(1, n+1))
+            or any(int(row[1]) != n for row in rows)
+            or len({row[2] for row in rows}) != n
+            or re.findall(r"^.*% tests passed,.*$", text, re.M) !=
+               [f"100% tests passed, 0 tests failed out of {n}"]):
+        raise ValueError(f"Incomplete or failed firmware suite in {path}")
+    report = {}
+    for _, _, number, name in rows:
+        passes = re.findall(rf"^{number}: (PASS .+)$", text, re.M)
+        for phrase in (messages or {}).get(name, ()):
+            if not any(phrase in line for line in passes):
+                raise ValueError(f"Missing {phrase} from {name} in {path}")
+        report[name] = passes or ["Passed"]
+    return report
+
+
 def tests(memory):
     results = {}
     for case in LIVE:
@@ -147,19 +169,31 @@ def tests(memory):
     assert {tuple(map(int, re.findall(r"\d+", row))) for row in eq[:2]} == {
         (1, 6144, 84), (0, 7168, 119)}
     result["eq_compare"] = eq
+    result["stm32"] = firmware_suite(BUILD / "stm32.log", (
+        "layer_boundaries radio_status pga2500 storage cirrus live_spi phy wired pd_monitor "
+        "supervisor power cooling usb_audio wav control update adapters fan level target_bus"
+    ).split(), {
+        "live_spi": ("live SPI register codec", "STATUS priority", "7 transfers and 23 failure cases"),
+        "pd_monitor": ("U103 source profile, PP5V, roles, counted reads and torn snapshots",
+                       "U5 sink-only UFP, Gen1 mux, PP3 input, PDO/RDO, faults and torn snapshots"),
+        "power": ("45 W fixed contracts: 15 V 3 A confirmation, 20 V 2.25 A denied",),
+        "control": ("Ethernet-only wired recovery",),
+        "update": ("three transports x fifteen subsets, FX3 recovery",),
+    })
+    result["spi"] = result["stm32"]["live_spi"]
+    result["fx3_host"] = firmware_suite(BUILD / "fx3-host.log", (
+        "fx3_spi_boot fx3_attach fx3_bridge fx3_descriptors fx3_stream fx3_uac2 fx3_period"
+    ).split())
     for name, required in (
-        ("spi", ("live SPI register codec", "STATUS priority", "7 transfers and 23 failure cases")),
-
-        ("power", ("45 W fixed contracts: 15 V 3 A confirmation, 20 V 2.25 A denied",
-                   "1024 mailbox states", "4096 powered masks", "PD guard synthesis",
-                   "Main LR to drive", "power lease synthesis", "U5 counted reads")),
+        ("power", ("1024 mailbox states", "4096 powered masks", "PD guard synthesis",
+                   "Main LR to drive", "power lease synthesis", "PD limited SPI admission and revocation")),
         ("phones", ("aux_phones lanes=12", "system", "flex", "guard")),
     ):
         passes = lines(BUILD / (name + ".log"), "^PASS ")
         for word in required:
             if not any(word in item for item in passes):
                 raise ValueError(f"Missing {word} in {name}")
-        result[name] = passes
+        result[name] = [line for line in passes if any(tag in line for tag in required)]
     for case, required in (("fx3", "FX3 96 duplex frames"), ("dual_port", "independent HOST stereo"),
                            ("fx3-clock", "exact FPGA trace to FX3"),
                            ("fx3-period", "1088 intervals, measured feedback"),
