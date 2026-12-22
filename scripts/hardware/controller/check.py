@@ -2,6 +2,7 @@
 """Audit both C3 KiCad exports, expansion sites and firmware pin assignments."""
 import argparse
 import csv
+import json
 from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
@@ -258,7 +259,20 @@ def report(options):
     contacts = load(HERE/'contacts.csv')
     groups = load(HERE/'ownership.csv')
     owners = {p["reference"]:p["board"] for p in groups}
-    require(len(owners) == len(groups) == 1720, "Missing or duplicate part ownership")
+    require(len(owners) == len(groups), "Duplicate part ownership")
+    # Connector pairs are tracked in contacts.csv separately from the split BOM.
+    assigned = {}
+    for board, path, connectors in (
+        ("CORE", HW / "source/BETTY-CORE.json", {"J401", "J402"}),
+        ("MAIN", options.source, {"J301", "J302"}),
+    ):
+        intent = json.loads(path.read_text(encoding="utf-8-sig"))["intent"]
+        refs = [d["reference"] for d in intent["devices"]] + [c["ref"] for c in intent["components"]]
+        require(len(refs) == len(set(refs)) and connectors.issubset(refs), f"Invalid {board} references")
+        for ref in set(refs) - connectors:
+            require(ref not in assigned, f"Duplicate board reference {ref}")
+            assigned[ref] = board
+    require(owners == assigned, f"Board ownership mismatch {sorted(owners.items() ^ assigned.items())[:8]}")
     for row in groups:
         support = row["support"]
         if support:
