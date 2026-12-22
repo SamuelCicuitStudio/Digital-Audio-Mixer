@@ -26,7 +26,7 @@ u2, = [dev for dev in core["intent"]["devices"] if dev["reference"] == "U2"]
 with (root.parent/"hardware/controller/balls.csv").open(encoding="utf-8-sig") as stream:
     spare = {r["ball"]:r for r in csv.DictReader(stream)
              if r["part"]=="U2" and r["route"]=="MCU_GPIO_REVIEW"}
-assert len(spare)==92
+assert len(spare)==90
 assert settings["Mcu.CPN"] == u2["part"] == "STM32H7S3L8H6"
 assert settings["ProjectManager.TargetToolchain"] == "CMake"
 package = {p[0]:(p[1],p[2]) for p in
@@ -37,7 +37,7 @@ expected = {ball:(gpio,net) for ball,(gpio,net) in package.items()
             if ball not in spare and net and re.match(r"^P[A-Z]\d+", gpio)}
 pad = {settings[f"Mcu.Pin{i}"].split("(")[0]: settings[f"Mcu.Pin{i}"]
        for i in range(int(settings["Mcu.PinsNb"])) if not settings[f"Mcu.Pin{i}"].startswith("VP_")}
-assert len(expected) == len(pad) == 60
+assert len(expected) == len(pad) == 62
 gpio = {p for p in pad.values() if settings[p+".Signal"].startswith(("GPIO_","GPXTI"))}
 assert len(gpio)==21 and set(settings["Appli.Pins"].split(","))==gpio
 for p in gpio:
@@ -70,6 +70,12 @@ src = ioc.parent / "Appli/Src"
 assert (src/"adc.c").read_text().count("SamplingTime = ADC_SAMPLETIME_247CYCLES_5;")==2
 assert "htim4.Init.Period = 2559;" in (src/"tim.c").read_text()
 assert "HAL_GPIO_EXTI_IRQHandler(FAN_TACH_Pin)" in (src/"stm32h7rsxx_it.c").read_text()
+assert expected["P15"]==("PB10","J402_STM71") and expected["N14"]==("PB11","J402_STM70")
+assert settings["PB10.Signal"]=="I2C2_SCL" and settings["PB11.Signal"]=="I2C2_SDA"
+assert settings["I2C2.OwnAddress1"]=="100" and "I2C2" in settings["Appli.IPs"].split(",")
+assert "MX_I2C2_Init();" in (src/"main.c").read_text()
+assert "hi2c2.Init.OwnAddress1 = 100;" in (src/"i2c.c").read_text()
+assert "GPIO_AF4_I2C2" in (src/"i2c.c").read_text()
 assert expected["F12"] == ("PA8","STATUS_DATA")
 assert settings["PA8.Signal"]=="GPIO_Output" and settings["PA8.PinState"]=="GPIO_PIN_RESET"
 assert "HAL_GPIO_WritePin(STATUS_DATA_GPIO_Port, STATUS_DATA_Pin, GPIO_PIN_RESET)" in (src/"gpio.c").read_text()
@@ -115,6 +121,8 @@ def check_carrier(ref, mapping):
         if actual!=signal:
             mismatches.append(f"MAIN {ref}.{pin} {actual} expected {signal}")
 
+check_carrier("U404",{1:"1V8",2:"FX_SCL",3:"FX_SDA",4:"GND",5:"3V3",6:"J402_STM70",7:"J402_STM71",8:"3V3"})
+check_carrier("U96",{"D9":"FX_SCL","D10":"FX_SDA"})
 check_carrier("U82",{3:"3V3",2:"GND",21:"GND",17:"AC_SENSE",20:"HOST_REQ",22:"PD_SCL",23:"PD_SDA"})
 check_carrier("U86",{1:"AC_24V",14:"HOST_EN",16:"AC_24V"})
 check_carrier("U107",{1:"HOST_CLEAR_N",3:"WATCHDOG_3V3",5:"AC_SENSE"})
@@ -230,13 +238,13 @@ for pin,label,net,*_ in u3["pins"]:
         assert macro+" == "+label.removeprefix("IO") in radio
         evidence = "ESP-IDF IOMUX assertion"
     report.append(("U3",pin,label,net,"U2."+ball+" "+gpio,evidence))
-assert len(report)==67
+assert len(report)==69
 evidence_file = root / "stm32/pins/pin-evidence.csv"
 columns = ("device","contact","pad","net","function_or_peer","evidence")
 print("PASS STM32 hardware configuration, USB host PHY, SWD reservations, radio SDIO and enable")
 if mismatches:
     raise SystemExit("KiCad export mismatch:\n"+"\n".join(mismatches))
-print("PASS 92 unassigned STM32 breakouts and active MAIN to CORE signal contacts")
+print("PASS 90 unassigned STM32 breakouts and active MAIN to CORE signal contacts")
 if args.report:
     with evidence_file.open("w",encoding="utf8",newline="") as stream:
         writer = csv.writer(stream,lineterminator="\n")
@@ -246,4 +254,4 @@ with evidence_file.open(encoding="utf8",newline="") as stream:
     assert list(map(tuple,csv.reader(stream)))==[columns,*sorted(report)], "Regenerate --report"
 print("PASS", "candidate" if args.main else "published",
       "MAIN connections, U82 AC sense, HOST grant, U103 boot and U61 input bypass")
-print("PASS CORE U2 and BETTY.ioc agree on 60 pins" + (" including CubeMX re-export" if export else ""))
+print("PASS CORE U2 and BETTY.ioc agree on 62 pins" + (" including CubeMX re-export" if export else ""))

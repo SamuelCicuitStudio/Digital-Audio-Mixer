@@ -55,7 +55,7 @@ def check_pin_sources(balls, fpga_package=None, mcu_package=None):
     assigned = {pin(v):v for k,v in ioc.items()
                 if re.fullmatch(r'Mcu.Pin\d+',k) and not v.startswith('VP_')}
     evidence = [r for r in load(stm/'pins/pin-evidence.csv') if r['device']=='U2']
-    assert len(assigned)==len(evidence)==60 and len({r['contact'] for r in evidence})==60
+    assert len(assigned)==len(evidence)==62 and len({r['contact'] for r in evidence})==62
     assert assigned.keys()=={r['pad'] for r in evidence}
     for r in evidence:
         row = u2[r['contact']]
@@ -67,7 +67,7 @@ def check_pin_sources(balls, fpga_package=None, mcu_package=None):
     for row in u2.values():
         if row[4]=='MCU_GPIO_REVIEW':
             assert pin(row[2]) not in assigned and row[5], row
-    print('Matched 116 Vivado constraints and 60 CubeMX assignments. Six additional FPGA boot pins stay local.')
+    print('Matched 116 Vivado constraints and 62 CubeMX assignments. Six additional FPGA boot pins stay local.')
 
     if fpga_package:
         model = ET.parse(fpga_package).getroot()
@@ -258,7 +258,7 @@ def report(options):
     contacts = load(HERE/'contacts.csv')
     groups = load(HERE/'ownership.csv')
     owners = {p["reference"]:p["board"] for p in groups}
-    require(len(owners) == len(groups) == 1713, "Missing or duplicate part ownership")
+    require(len(owners) == len(groups) == 1720, "Missing or duplicate part ownership")
     for row in groups:
         support = row["support"]
         if support:

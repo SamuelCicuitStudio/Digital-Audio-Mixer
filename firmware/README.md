@@ -20,7 +20,7 @@ Each firmware folder contains its own source and build entry points. The [Window
 
 Open [BETTY.ioc](stm32/BETTY/BETTY.ioc) in STM32CubeMX 6.18.1. CORE U2 is an STM32H7S3L8H6. Boot and Appli are CMake projects for STM32Cube FW_H7RS V1.3.0. The CubeMX code export updates the existing CMake tree. [Policy](stm32/Policy) compiles with Appli. The startup loops do not run an audio engine or installer. Never flash this development build.
 
-The earlier CubeMX 6.18.1 round trip covered 59 signals. The IOC now assigns 60. Recheck the PA8 addition on the next CubeMX export. Run `python scripts/firmware/stm32/pins/check_pins.py` from the root to compare CORE U2 with the IOC, verify MAIN signal contacts and check the address of the read-only [U5 monitor](stm32/Policy/pd_monitor.c). Add a CubeMX pinout CSV path to check the round trip. This verifies pin names and positions. Confirm clock tolerances, PLL settings, USB HS reference, memory map, power configuration, interrupt priorities, DMA and cache coherency in the generated code. SWD uses PA13 and PA14. Radio enable, heartbeat and ready start low. The six GPIO chip selects start high. SPI1 uses hardware NSS. Ensure deselection between transactions. Do not drive the analog outputs on reset.
+The earlier CubeMX 6.18.1 round trip covered 59 signals. The IOC now assigns 62. Recheck PA8 and I2C2 on PB10/PB11 on the next CubeMX export. Run `python scripts/firmware/stm32/pins/check_pins.py` from the root to compare CORE U2 with the IOC, verify MAIN signal contacts and check the address of the read-only [U5 monitor](stm32/Policy/pd_monitor.c). Add a CubeMX pinout CSV path to check the round trip. This verifies pin names and positions. Confirm clock tolerances, PLL settings, USB HS reference, memory map, power configuration, interrupt priorities, DMA and cache coherency in the generated code. SWD uses PA13 and PA14. Radio enable, heartbeat and ready start low. The six GPIO chip selects start high. SPI1 uses hardware NSS. Ensure deselection between transactions. Do not drive the analog outputs on reset.
 
 The [STM32H7S3](https://www.st.com/en/microcontrollers-microprocessors/stm32h7s3l8.html) has 64 KiB boot flash and 620 KiB SRAM. Reserve internal flash for recovery. U88 adds a proposed 64 MiB XSPI2 NOR store for application and update banks. U89 gates STM32 ownership of the FPGA TAP. PG9 starts high, disabling that path. U6 is volatile FPGA RAM. The radio uses [ESP-IDF 5.5.1 for ESP32-C5](esp32/README.md).
 
@@ -54,7 +54,7 @@ The generated SDMMC1 startup function skips discovery while PG6 holds U3 in rese
 
 ## Pin approval before MAIN review
 
-Use the [feature inventory](../docs/FEATURES.md) with this table. All 60 U2 signal assignments are **provisional**. A successful code export or a matching net name alone cannot approve them.
+Use the [feature inventory](../docs/FEATURES.md) with this table. All 62 U2 signal assignments are **provisional**. A successful code export or a matching net name alone cannot approve them.
 
 | Capability | U2 GPIOs | What the firmware build must cover |
 | --- | --- | --- |
@@ -134,7 +134,7 @@ Poll the counter in a lower-priority task. After four missed 250 ms intervals pr
 
 ### Regeneration record
 
-CubeMX 6.18.1 was run against **firmware/stm32/BETTY/BETTY.ioc**. The current pin audit matches 60 assigned STM32 signals with CORE intent. Recheck HOST mode and PA8 after CubeMX regeneration. A full scratch generation confirmed PG10, PB6, PG11, PA1 and ADC2 sampling. Check each image against its own 64 KiB internal flash limit. Both linker scripts still target internal flash independently. No combined image, boot handoff, functional driver qualification or pin sign-off follows from these measurements.
+CubeMX 6.18.1 was run against **firmware/stm32/BETTY/BETTY.ioc**. The current pin audit matches 62 assigned STM32 signals with CORE intent. Recheck HOST mode, I2C2 and PA8 after CubeMX regeneration. A full scratch generation confirmed PG10, PB6, PG11, PA1 and ADC2 sampling. Check each image against its own 64 KiB internal flash limit. Both linker scripts still target internal flash independently. No combined image, boot handoff, functional driver qualification or pin sign-off follows from these measurements.
 
 Use the project in this directory for subsequent regeneration. In CubeMX select Boot and Appli. Keep ExtMemLoader off for this configuration and preserve user sections. The project location must end in `firmware\stm32`, with project name BETTY. Avoid temporary build directories.
 

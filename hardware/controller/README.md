@@ -50,7 +50,7 @@ Run `python -B scripts/hardware/controller/check.py` for the CSV, IOC, firmware 
 
 The entire GTP power group is unused. Follow [AMD UG482 table 5-4](https://docs.amd.com/api/khub/documents/Xk_zMbXsJj92suJ4_0Akkg/content#page=223). Ground the receive pins, analog supply pins and RREF on CORE. Leave TX and reference clock pairs floating. Enabling any transceiver would require a new CORE design.
 
-U1 has 285 ordinary I/O positions, 116 application pins, six boot positions and 163 exposed spares. U2 has 152 GPIO positions, 60 configured, two assigned to FX3 I2C2 pending CubeMX and 90 unused. Treat U1 N9/N10 thermal diode and U2 G1 VLXSMPS separately. Power, ground, references, dedicated configuration, local memories and the live processor interconnect do not become generic expansion pins. A future carrier can use routed spare signals after electrical review and an updated bitstream or pin configuration. Fixed bank voltages and simultaneous peripheral limits still apply.
+U1 has 285 ordinary I/O positions, 116 application pins, six boot positions and 163 exposed spares. U2 has 152 GPIO positions, 62 assigned including FX3 I2C2 and 90 unused. Treat U1 N9/N10 thermal diode and U2 G1 VLXSMPS separately. Power, ground, references, dedicated configuration, local memories and the live processor interconnect do not become generic expansion pins. A future carrier can use routed spare signals after electrical review and an updated bitstream or pin configuration. Fixed bank voltages and simultaneous peripheral limits still apply.
 
 ## Candidate connector pair
 

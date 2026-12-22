@@ -69,6 +69,10 @@ void Error_Handler(void);
 #define CODEC_MOSI_GPIO_Port GPIOE
 #define SD_CMD_Pin GPIO_PIN_2
 #define SD_CMD_GPIO_Port GPIOD
+#define J402_STM71_Pin GPIO_PIN_10
+#define J402_STM71_GPIO_Port GPIOB
+#define J402_STM70_Pin GPIO_PIN_11
+#define J402_STM70_GPIO_Port GPIOB
 #define PD_SCL_Pin GPIO_PIN_8
 #define PD_SCL_GPIO_Port GPIOB
 #define ADC0_CS_N_Pin GPIO_PIN_4
