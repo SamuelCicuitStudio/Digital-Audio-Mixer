@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 #include "tca9535.h"
+#include "tca9535_registers.h"
 #include "i2c.h"
 
 static bool u82_read(uint8_t reg, uint8_t *value)
@@ -12,8 +13,8 @@ static bool u82_read(uint8_t reg, uint8_t *value)
 bool u82_read_port1(struct u82_port1 *out)
 {
   struct u82_port1 sample;
-  if (!out || !u82_read(0x07, &sample.direction) ||
-      !u82_read(0x05, &sample.polarity) || !u82_read(0x01, &sample.input))
+  if (!out || !u82_read(TCA9535_CONFIG_1, &sample.direction) ||
+      !u82_read(TCA9535_POLARITY_1, &sample.polarity) || !u82_read(TCA9535_INPUT_1, &sample.input))
     return false;
   *out = sample;
   return true;

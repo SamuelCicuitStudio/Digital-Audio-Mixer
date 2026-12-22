@@ -1,37 +1,37 @@
 // SPDX-License-Identifier: MIT
 #include "fx_target.h"
-#include "i2c.h"
+#include "fx_target_registers.h"
 #include <string.h>
 
 static uint8_t query[FX_QUERY],reply[FX_REPLY];
 static bool pending;
 static fx_respond respond;
 
-void I2C2_EV_IRQHandler(void) { HAL_I2C_EV_IRQHandler(&hi2c2); }
-void I2C2_ER_IRQHandler(void) { HAL_I2C_ER_IRQHandler(&hi2c2); }
+void I2C2_EV_IRQHandler(void) { HAL_I2C_EV_IRQHandler(FX_TARGET_BUS); }
+void I2C2_ER_IRQHandler(void) { HAL_I2C_ER_IRQHandler(FX_TARGET_BUS); }
 
 bool fx_target_start(fx_respond handler)
 {
-    if (!handler || hi2c2.Init.OwnAddress1!=(FX_TARGET<<1)) return false;
+    if (!handler || FX_TARGET_BUS->Init.OwnAddress1!=FX_TARGET_OAR1) return false;
     respond=handler;
     pending=false;
     HAL_NVIC_SetPriority(I2C2_EV_IRQn,9,0);
     HAL_NVIC_SetPriority(I2C2_ER_IRQn,9,0);
     HAL_NVIC_EnableIRQ(I2C2_EV_IRQn);
     HAL_NVIC_EnableIRQ(I2C2_ER_IRQn);
-    return HAL_I2C_EnableListen_IT(&hi2c2)==HAL_OK;
+    return HAL_I2C_EnableListen_IT(FX_TARGET_BUS)==HAL_OK;
 }
 
 void fx_target_rearm(void)
 {
-    if (respond && HAL_I2C_GetState(&hi2c2)==HAL_I2C_STATE_READY)
-        (void)HAL_I2C_EnableListen_IT(&hi2c2);
+    if (respond && HAL_I2C_GetState(FX_TARGET_BUS)==HAL_I2C_STATE_READY)
+        (void)HAL_I2C_EnableListen_IT(FX_TARGET_BUS);
 }
 
 void HAL_I2C_AddrCallback(I2C_HandleTypeDef *h,uint8_t direction,uint16_t match)
 {
     (void)match;
-    if (h!=&hi2c2 || !respond) return;
+    if (h!=FX_TARGET_BUS || !respond) return;
     if (direction==I2C_DIRECTION_TRANSMIT) {
         pending=false;
         memset(query,0,sizeof query);
@@ -45,15 +45,15 @@ void HAL_I2C_AddrCallback(I2C_HandleTypeDef *h,uint8_t direction,uint16_t match)
 }
 void HAL_I2C_SlaveRxCpltCallback(I2C_HandleTypeDef *h)
 {
-    if (h==&hi2c2) pending=h->XferCount==0 && h->ErrorCode==HAL_I2C_ERROR_NONE;
+    if (h==FX_TARGET_BUS) pending=h->XferCount==0 && h->ErrorCode==HAL_I2C_ERROR_NONE;
 }
 void HAL_I2C_ListenCpltCallback(I2C_HandleTypeDef *h)
 {
-    if (h==&hi2c2) fx_target_rearm();
+    if (h==FX_TARGET_BUS) fx_target_rearm();
 }
 void HAL_I2C_ErrorCallback(I2C_HandleTypeDef *h)
 {
-    if (h==&hi2c2) {
+    if (h==FX_TARGET_BUS) {
         pending=false;
         fx_target_rearm();
     }

@@ -24,7 +24,25 @@ cmake -P firmware/stm32/verify-arm.cmake
 python -B scripts/firmware/stm32/pins/check_pins.py
 ```
 
-Use Arm GNU, CMake and Ninja. Boot and Appli are separate build targets and overlap in internal flash. Never flash them as a pair. Appli now links HAL_HCD_Init and excludes the STM32 device stack. PM5/PM6 serve HOST only. The current pin evidence covers 62 assigned signals including SWD. Retain STM32H7S3L8 while evaluating storage, DMA, audio and recovery. The host-mode Debug application uses size optimization for the I2C and SDIO HAL and SDMMC low-level translation units. It uses 64,172 of 65,536 internal flash bytes, leaving 1,364 bytes. The linker reports 5,340 bytes of RAM and 1,536 bytes of DTCM allocated. These figures exclude runtime stack peaks, future class buffers and unreferenced functions removed by the linker, including the PGA2500 and converter transactions. Repeat size and RAM high-water checks with the actual USB classes before considering a smaller device.
+Use Arm GNU, CMake and Ninja. Boot and Appli are separate build targets and overlap in internal flash. Never flash them as a pair. Appli now links HAL_HCD_Init and excludes the STM32 device stack. PM5/PM6 serve HOST only. The current pin evidence covers 62 assigned signals including SWD. Retain STM32H7S3L8 while evaluating storage, DMA, audio and recovery. The host-mode Debug application uses size optimization for the I2C and SDIO HAL and SDMMC low-level translation units. It uses 64,180 of 65,536 internal flash bytes, leaving 1,356 bytes. The linker reports 5,340 bytes of RAM and 1,536 bytes of DTCM allocated. These figures exclude runtime stack peaks, future class buffers and unreferenced functions removed by the linker, including the PGA2500 and converter transactions. Repeat size and RAM high-water checks with the actual USB classes before considering a smaller device.
+
+## Driver register maps
+
+Each driver owns one `*_registers.h` covering the registers and fields it uses. The file describes access and bit meaning. Operating decisions belong in Policy. Shared wire formats stay in the protocol directory.
+
+| Driver | Register or interface definitions |
+| --- | --- |
+| Cirrus | [cirrus_registers.h](Drivers/Cirrus/cirrus_registers.h) |
+| Cooling | [cooling_registers.h](Drivers/Cooling/cooling_registers.h) |
+| DP83867 | [dp83867_registers.h](Drivers/DP83867/dp83867_registers.h) |
+| ESP32C5 | [c5_registers.h](Drivers/ESP32C5/c5_registers.h) |
+| FPGA | [fpga_registers.h](Drivers/FPGA/fpga_registers.h) |
+| FX3 | [fx_target_registers.h](Drivers/FX3/fx_target_registers.h) |
+| Level | [level_registers.h](Drivers/Level/level_registers.h) |
+| PGA2500 | [pga2500_registers.h](Drivers/PGA2500/pga2500_registers.h) |
+| TCA9535 | [tca9535_registers.h](Drivers/TCA9535/tca9535_registers.h) |
+| TPS25751 | [tps25751_registers.h](Drivers/TPS25751/tps25751_registers.h) |
+| W25Q512JV | [w25q512_registers.h](Drivers/W25Q512JV/w25q512_registers.h) |
 
 ## Radio discovery
 

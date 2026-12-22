@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 #include "w25q512.h"
+#include "w25q512_registers.h"
 #include "xspi.h"
 
 // W25Q512JV-IQ, sections 8.1.1 and 8.2.13. Standard SPI only.
@@ -10,10 +11,10 @@ static bool receive(uint8_t opcode, uint32_t address, uint8_t *data, uint32_t le
         .Instruction = opcode,
         .InstructionMode = HAL_XSPI_INSTRUCTION_1_LINE,
         .InstructionWidth = HAL_XSPI_INSTRUCTION_8_BITS,
-        .AddressMode = opcode == 0x0c ? HAL_XSPI_ADDRESS_1_LINE : HAL_XSPI_ADDRESS_NONE,
+        .AddressMode = opcode == W25Q_FAST_READ_4B ? HAL_XSPI_ADDRESS_1_LINE : HAL_XSPI_ADDRESS_NONE,
         .AddressWidth = HAL_XSPI_ADDRESS_32_BITS,
         .Address = address,
-        .DummyCycles = opcode == 0x0c ? 8u : 0u,
+        .DummyCycles = opcode == W25Q_FAST_READ_4B ? 8u : 0u,
         .DataMode = HAL_XSPI_DATA_1_LINE,
         .DataLength = length
     };
@@ -24,8 +25,8 @@ static bool receive(uint8_t opcode, uint32_t address, uint8_t *data, uint32_t le
 bool u88_identify(void)
 {
     uint8_t id[3];
-    return receive(0x9f, 0, id, sizeof id) &&
-           id[0] == 0xef && id[1] == 0x40 && id[2] == 0x20;
+    return receive(W25Q_READ_ID, 0, id, sizeof id) &&
+           id[0] == W25Q_MANUFACTURER && id[1] == W25Q_MEMORY_TYPE && id[2] == W25Q_CAPACITY_ID;
 }
 
 bool u88_read(uint32_t address, uint8_t *data, uint32_t length)
@@ -33,6 +34,6 @@ bool u88_read(uint32_t address, uint8_t *data, uint32_t length)
     if (!data || !length || length > U88_MAX_READ || address > U88_CAPACITY - length)
         return false;
     uint8_t status;
-    return u88_identify() && receive(0x05, 0, &status, 1) && !(status & 1u) &&
-           receive(0x0c, address, data, length);
+    return u88_identify() && receive(W25Q_READ_SR1, 0, &status, 1) && !(status & W25Q_SR1_BUSY) &&
+           receive(W25Q_FAST_READ_4B, address, data, length);
 }

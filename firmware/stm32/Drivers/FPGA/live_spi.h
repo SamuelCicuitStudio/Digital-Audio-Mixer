@@ -4,21 +4,9 @@
 #include <stdbool.h>
 
 #include <stdint.h>
+#include "fpga_registers.h"
 
 #define BETTY_LIVE_BYTES 8u
-#define BETTY_POLICY_ADDR 0x0c00u
-#define BETTY_LIMITED_ACK 0x0f03u
-#define BETTY_LIVE_RUN 0x0f00u
-#define BETTY_RUN_MIXER 1u
-#define BETTY_RUN_FX3 2u
-#define BETTY_RUN_HOST_SAI 4u
-#define BETTY_STATUS_HOST_REQUEST 0x100u
-#define BETTY_LIVE_RX_PINS 0x0f01u
-#define BETTY_LIVE_RX_PLAY1 (1u << 22) /* sampled spare SAI lane */
-#define BETTY_LIVE_RELEASED_PINS 0x0f02u
-#define BETTY_LIVE_CUE 0x0d00u
-#define BETTY_LIVE_ANALYSIS 0x0e00u
-#define BETTY_LIVE_OUTPUT(i) (0x2000u + 128u * (i))
 
 enum betty_listen { BETTY_OFF, BETTY_PFL, BETTY_AFL, BETTY_STEREO };
 /* SPI1, MSB first, mode 0. One 8-byte transfer per continuous select.
@@ -31,7 +19,6 @@ bool betty_live_cue(enum betty_listen mode, uint8_t source, uint16_t q15,
                     uint32_t *word);
 bool betty_live_suggestion(uint32_t rate, uint8_t bus, uint32_t status,
                            uint32_t *hz);
-#define BETTY_LIVE_USB 0x001au
 struct betty_live_snapshot {
     uint32_t run, usb, power_lease, limited_lease;
 };

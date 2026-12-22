@@ -1,12 +1,13 @@
 // SPDX-License-Identifier: MIT
 #include "c5_sdio.h"
 #include "sdmmc.h"
+#include "c5_registers.h"
 
 enum c5_card_phase c5_card_step(struct c5_card *card, void *bus, uint32_t now)
 {
     SDIO_HandleTypeDef *host = bus;
     uint32_t ocr = 0;
-    const uint32_t supply = 1u << 20; // 3.2-3.3 V, never request S18R.
+    const uint32_t supply = C5_OCR_SUPPLY; // 3.2-3.3 V, never request S18R.
     if (!card) return C5_CARD_FAILED;
     if (!host || host->Instance != SDMMC1) return card->phase = C5_CARD_FAILED;
     switch (card->phase) {
@@ -31,8 +32,8 @@ enum c5_card_phase c5_card_step(struct c5_card *card, void *bus, uint32_t now)
     case C5_QUERY:
     case C5_NEGOTIATE:
         if (SDMMC_CmdSendOperationcondition(SDMMC1, card->phase == C5_QUERY ? 0 : supply, &ocr)
-            || !(ocr & 0x70000000u) || !(ocr & supply)) break;
-        if (card->phase == C5_QUERY || !(ocr & 0x80000000u))
+            || !(ocr & C5_OCR_FUNCTIONS) || !(ocr & supply)) break;
+        if (card->phase == C5_QUERY || !(ocr & C5_OCR_READY))
             return card->phase = C5_NEGOTIATE;
         return card->phase = C5_ADDRESS;
     case C5_ADDRESS:
@@ -72,19 +73,19 @@ static bool direct(void *bus, bool write, uint8_t fn, uint32_t address, uint8_t 
 
 enum c5_phase c5_enable_step(struct c5_function *f, void *bus)
 {
-    const uint8_t bit = 1u << 1;
+    const uint8_t bit = C5_FUNCTION_BIT;
     uint8_t ready;
     if (!f) return C5_FAILED;
     switch (f->phase) {
     case C5_READ_ENABLE:
-        if (!direct(bus, false, 0, SDMMC_SDIO_CCCR0_SD_BYTE2, &f->enable)) break;
+        if (!direct(bus, false, 0, C5_IO_ENABLE, &f->enable)) break;
         return f->phase = (f->enable & bit) ? C5_WAIT_READY : C5_SET_ENABLE;
     case C5_SET_ENABLE:
         f->enable |= bit;
-        if (!direct(bus, true, 0, SDMMC_SDIO_CCCR0_SD_BYTE2, &f->enable)) break;
+        if (!direct(bus, true, 0, C5_IO_ENABLE, &f->enable)) break;
         return f->phase = C5_WAIT_READY;
     case C5_WAIT_READY:
-        if (!direct(bus, false, 0, SDMMC_SDIO_CCCR0_SD_BYTE3, &ready)) break;
+        if (!direct(bus, false, 0, C5_IO_READY, &ready)) break;
         return f->phase = (ready & bit) ? C5_READY : C5_WAIT_READY;
     case C5_READY:
         return C5_READY;
@@ -97,5 +98,5 @@ enum c5_phase c5_enable_step(struct c5_function *f, void *bus)
 bool c5_cmd52(void *bus, bool write, uint8_t index, uint8_t *data)
 {
     // ESP-IDF 5.5.1 esp_sdio_slave_protocol, first contiguous shared bank.
-    return index < 12 && direct(bus, write, 1, 0x06cu + index, data);
+    return index < C5_SHARED_SIZE && direct(bus, write, 1, C5_SHARED_BASE + index, data);
 }

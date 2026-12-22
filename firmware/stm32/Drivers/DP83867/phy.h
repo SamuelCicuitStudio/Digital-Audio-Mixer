@@ -3,9 +3,6 @@
 #define BETTY_PHY_H
 #include "../FPGA/live_spi.h"
 
-#define BETTY_MDIO 0x0f04u
-#define BETTY_PHY_CONTROL 0x0f05u
-#define BETTY_PHY_RELEASE 0x4e455401u
 /* MAIN U20 RX_D0 and RX_D2 both pulled low (R609 and R610). */
 #define BETTY_NET_PHY_ADDRESS 0u
 

@@ -3,7 +3,6 @@
 #define BETTY_WIRED_H
 #include "../Drivers/FPGA/live_spi.h"
 
-#define BETTY_MAILBOX 0x0f07u
 #define BETTY_RX_MAX 1514u
 #define BETTY_TX_MAX 640u
 struct wired_port {

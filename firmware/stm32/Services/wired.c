@@ -2,11 +2,6 @@
 #include "wired.h"
 #include <string.h>
 
-#define UP 0x80000000u
-#define WRITABLE 0x20000000u
-#define PENDING 0x10000000u
-#define LAST 0x08000000u
-
 static bool transfer(betty_live_exchange io,void *bus,bool write,uint32_t value,
                      uint32_t *status)
 {
@@ -14,7 +9,7 @@ static bool transfer(betty_live_exchange io,void *bus,bool write,uint32_t value,
     betty_live_frame(tx,write,BETTY_MAILBOX,value);
     if(!io(bus,tx,rx)) return false;
     betty_live_frame(tx,false,BETTY_MAILBOX,0);
-    return io(bus,tx,rx) && betty_live_reply(rx,BETTY_MAILBOX,status) && (*status&UP);
+    return io(bus,tx,rx) && betty_live_reply(rx,BETTY_MAILBOX,status) && (*status&BETTY_MAIL_UP);
 }
 
 bool betty_wired_service(struct wired_port *p,bool gigabit,uint32_t now,
@@ -33,12 +28,12 @@ bool betty_wired_service(struct wired_port *p,bool gigabit,uint32_t now,
     // Bound each pass so PHY polling and the power supervisor get turns.
     for(unsigned i=0;i<4;i++) {
         if(p->length) {
-            if(!(s&WRITABLE)) {
+            if(!(s&BETTY_MAIL_WRITABLE)) {
                 if(p->sent) goto clear;
                 break;
             }
             bool last=p->sent+1u==p->length;
-            if(!transfer(io,bus,true,p->tx[p->sent] | (last?256u:0u),&s)) goto clear;
+            if(!transfer(io,bus,true,p->tx[p->sent] | (last?BETTY_MAIL_END:0u),&s)) goto clear;
             ++p->sent;
             if(last) {
                 p->sent=p->length=0;
@@ -46,14 +41,14 @@ bool betty_wired_service(struct wired_port *p,bool gigabit,uint32_t now,
                 break;
             }
         } else {
-            if(!(s&PENDING)) {
+            if(!(s&BETTY_MAIL_PENDING)) {
                 if(p->received) goto clear;
                 break;
             }
             if(p->received>=BETTY_RX_MAX) goto clear;
-            bool last=(s&LAST)!=0;
+            bool last=(s&BETTY_MAIL_LAST)!=0;
             p->rx[p->received++]=(uint8_t)s;
-            if(!transfer(io,bus,true,0x80000000u,&s)) goto clear;
+            if(!transfer(io,bus,true,BETTY_MAIL_CONSUME,&s)) goto clear;
             if(last) {
                 if(p->received<60) goto clear;
                 ++p->frames;

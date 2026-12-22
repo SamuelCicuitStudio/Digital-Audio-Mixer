@@ -12,7 +12,7 @@ static uint8_t crc(const uint8_t *bytes) {
 }
 
 void betty_live_frame(uint8_t out[8], bool write, uint16_t address, uint32_t value) {
-    out[0] = write ? 0xa2 : 0x51;
+    out[0] = write ? BETTY_SPI_WRITE : BETTY_SPI_READ;
     out[1] = (uint8_t)(address >> 8);
     out[2] = (uint8_t)address;
     for (unsigned i = 0; i < 4; ++i)
@@ -21,7 +21,7 @@ void betty_live_frame(uint8_t out[8], bool write, uint16_t address, uint32_t val
 }
 
 bool betty_live_reply(const uint8_t in[8], uint16_t previous, uint32_t *value) {
-    if (!in || !value || in[0] != 0xc1 || in[1] != previous >> 8 ||
+    if (!in || !value || in[0] != BETTY_SPI_REPLY || in[1] != previous >> 8 ||
         in[2] != (uint8_t)previous || in[7] != crc(in)) return false;
     *value = ((uint32_t)in[3] << 24) | ((uint32_t)in[4] << 16) |
              ((uint32_t)in[5] << 8) | in[6];
