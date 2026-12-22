@@ -74,12 +74,19 @@ The ROM starts with one executable at address zero. The 2 MiB flash capacity doe
 
 ### COMPUTER supervisor exchange
 
-**Open before MAIN release.** U96.E11 observes protected VBUS. U96.G7 receives FX_READY for GPIF transfers. Neither conveys the supervisor power decision or sample clock qualification. The 21 [GPIF signals](../../fpga/contracts/fx3.csv) provide no dedicated supervisor link. D9 and D10 are unconnected in the [package table](../controller/fx3-package.csv).
+**Open before MAIN release.** U96.E11 observes protected VBUS. U96.G7 receives FX_READY for GPIF transfers. Neither conveys the supervisor power decision or sample clock qualification. The 21 [GPIF signals](../../fpga/contracts/fx3.csv) provide no dedicated supervisor link. The [MAIN source](../source/BETTY-MAIN.json) now assigns a dedicated bus through U404. The published C2 schematic and current CubeMX project still need this change.
+
+| Signal | FX3 controller at 1.8 V | U404 A to B | MAIN to CORE | STM32 I2C2 target at 3.3 V |
+| --- | --- | --- | --- | --- |
+| FX_SCL | U96.D9 GPIO58 | 2 to 7 | J302.F10 to J402.F10, J402_STM71 | U2.P15 PB10 |
+| FX_SDA | U96.D10 GPIO59 | 3 to 6 | J302.F9 to J402.F9, J402_STM70 | U2.N14 PB11 |
+
+U404 is a [TCA9517ADGKR](https://www.ti.com/lit/ds/symlink/tca9517a.pdf#page=3). R700 and R701 pull up to 1.8 V. R702 and R703 pull up to 3.3 V. All four are 4.7 kOhm. C900 and C901 provide 100 nF per supply. Begin at 100 kHz. Verify bus capacitance, rise time, low level at the B pins and operation with either rail absent. The FX3 controller initiates transactions. See CYUSB301X document 001-52136 pages 9 and 17 and [STM32H7S3L8 alternate functions](https://www.st.com/resource/en/datasheet/stm32h7s3l8.pdf#page=112).
 
 - Before attachment, U2 must qualify COMPUTER role and power independently of USB enumeration. Require VBUS, valid identity and a locked sample clock at U96.
 - After configuration, U96 must return a fresh bus configuration token and negotiated speed. U2 must withdraw previous permission on reset, expiry or restart.
 - Return the same token with permission to stream only after the FPGA confirms the corresponding audio lease. Verify stale token rejection and removal of DMA on power or clock loss.
-- Select and check a bidirectional physical path, voltage domains, startup bias and power-off isolation. U2 uses 3.3 V and U96 digital supplies use 1.8 V. Keep endpoint startup disabled until these checks and real grant expiry are implemented.
+- Check startup bias, power-off isolation and recovery from a stalled bus. U2 uses 3.3 V and U96 digital supplies use 1.8 V. Keep endpoint startup disabled until these checks and real grant expiry are implemented.
 
 ### COMPUTER reset and detach
 

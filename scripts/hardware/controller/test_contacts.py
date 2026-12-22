@@ -9,6 +9,13 @@ from netlist import HERE, core_contacts, expected, rows
 
 
 class ContactTest(unittest.TestCase):
+    def test_supervisor_bus(self):
+        from carrier import check_supervisor_bus
+        parts,pins=carrier(HERE.parent / "source/BETTY-MAIN.json")
+        for key in [("U96","D9"),("J302","F9"),("U404","5"),("R701","2"),("C901","1")]:
+            with self.assertRaises(ValueError):
+                check_supervisor_bus(parts,dict(pins)|{key:"PD_SCL"})
+
     def test_preamp_control_chains(self):
         parts, pins = carrier(HERE.parent / "source/BETTY-MAIN.json")
         contacts = {r["signal"]: r for r in rows("contacts.csv") if r["signal"].startswith("AFE_")}

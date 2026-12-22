@@ -19,6 +19,22 @@ PORT_SHEETS = {"Host_Detail", "Control_2", "PortPower_Detail", "Computer_FX3", "
 FX3_REF = "U96"
 
 
+def check_supervisor_bus(parts, pins):
+    for ref,mpn in {"U404":"TCA9517ADGKR", **{f"R{i}":"RC0603FR-074K7L" for i in range(700,704)},
+                    "C900":"CC0603KRX7R9BB104","C901":"CC0603KRX7R9BB104"}.items():
+        require(parts[ref][0]==mpn and not parts[ref][2], f"FX3 supervisor assembly {ref}")
+    for net,nodes in {
+        "FX_SCL":"U96.D9 U404.2 R700.1", "FX_SDA":"U96.D10 U404.3 R701.1",
+        "J402_STM71":"J302.F10 U404.7 R702.1", "J402_STM70":"J302.F9 U404.6 R703.1"
+    }.items():
+        require({f"{r}.{p}" for (r,p),v in pins.items() if v==net}==set(nodes.split()),net)
+    for net,nodes in {"1V8":"U96.C11 U404.1 R700.2 R701.2 C900.1",
+                      "3V3":"U404.5 U404.8 R702.2 R703.2 C901.1",
+                      "GND":"U404.4 C900.2 C901.2"}.items():
+        for node in nodes.split():
+            require(pins[tuple(node.split("."))]==net,node)
+
+
 def check_host(parts, pins):
     """AC-only converter, source-only boot straps and independent boot bus."""
     for r, part in {
@@ -296,6 +312,7 @@ def carrier(source):
     check_fx3_power(parts, pins)
     check_attach(parts, pins)
     check_host(parts, pins)
+    check_supervisor_bus(parts, pins)
     check_usb_analog(parts, pins)
     check_mux(parts, pins)
     check_fx3_bypass(data["intent"]["components"], pins, rows("../source/bypass.csv"))
@@ -348,9 +365,9 @@ def mate(main, core):
             landing = None
         require(main[key] == landing, f"MAIN {key} expected {landing}")
         require(core[peer, site] == (None if role == "reserve" else net), f"CORE {peer}.{site}")
-    require(roles == dict(active=106, FX3=21, rail=32, reserve=28, GPIO_1V8=163,
-                          MCU_GPIO_REVIEW=92, **{"return": 158}), roles)
-    require(shared == groups[0].keys() & groups[1].keys() and len(shared) == 132, "Missing crossing")
+    require(roles == dict(active=108, FX3=21, rail=32, reserve=28, GPIO_1V8=163,
+                          MCU_GPIO_REVIEW=90, **{"return": 158}), roles)
+    require(shared == groups[0].keys() & groups[1].keys() and len(shared) == 134, "Missing crossing")
     require(contacts == {key for key in main if key[0] in SOCKETS}, "Unclassified contact")
 
 
@@ -368,7 +385,7 @@ if __name__ == "__main__":
     if args.harness:
         check_usb_harness(rows(args.harness.resolve()))
         print("Matched W08, W13 and W15 including shield and vacant J115.3.")
-    print("Matched 600 sites, 132 shared nets, 255 spare GPIOs and 28 reserved positions in source.")
+    print("Matched 600 sites, 134 shared nets, 253 spare GPIOs and 28 reserved positions in source.")
     if not args.intent_only:
         check_xml(args.core / "netlist.xml", core_parts, core_pins)
         check_xml(args.main / "netlist.xml", main_parts, main_pins)

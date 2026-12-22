@@ -25,7 +25,7 @@ The KiCad export has 140 components, 1,839 terminals and 474 connected nets. The
 * **COMPUTER** uses the proposed FX3 on MAIN. The 16-bit GPIF II bus crosses J302 to J402 along with the clock and four control lines. Follow [each FX3 ball to its FPGA pad](../../../fpga/contracts/fx3.csv). U1.K4 receives the 50.4 MHz clock at J402.E5.
 * **NETWORK** carries mixer control and audio. Follow the PHY on MAIN to the FPGA through the [contact list](../../controller/contacts.csv). The front PHY has separate management signals. The rear links remain in reset in the current FPGA build.
 
-The C3 source assigns 106 ordinary signals, 21 GPIF signals, 32 supply contacts and 158 returns. Keep the 163 FPGA and 92 MCU spare GPIO positions open on MAIN. The remaining 28 sites are reserved on both boards. See the [comparison against MAIN](../../controller/contact-guide.pdf) before using the drawings.
+The C3 source assigns 108 ordinary signals including the two proposed FX3 supervisor lines, 21 GPIF signals, 32 supply contacts and 158 returns. Keep the 163 FPGA and 90 MCU spare GPIO positions open on MAIN. The remaining 28 sites are reserved on both boards. See the [comparison against MAIN](../../controller/contact-guide.pdf) before using the drawings.
 
 ## Placement study
 

@@ -40,8 +40,8 @@ D5,GPIO[56],Boot,FX_SPI_MOSI,flash
 D6,CLKIN_32,Clock,,no_standby_clock
 D7,CLKIN,Clock,FX_CLK19,Y5.3
 D8,VSS,Supply,GND,return
-D9,I2C_GPIO[58],Unused,,unused
-D10,I2C_GPIO[59],Unused,,unused
+D9,I2C_GPIO[58],Supervisor,FX_SCL,U404.2
+D10,I2C_GPIO[59],Supervisor,FX_SDA,U404.3
 D11,NC,Unused,,no_connect
 E1,GPIO[47],Unused,,unused
 E2,VSS,Supply,GND,return

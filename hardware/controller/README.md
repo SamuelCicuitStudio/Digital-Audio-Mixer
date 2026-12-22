@@ -26,7 +26,7 @@
 
 ## Pin accounting
 
-The C3 [carrier check](../../scripts/hardware/controller/carrier.py) reserves U96 for the CYUSB3014-BZXI. The endpoint notation `FX3.F10` denotes U96 ball F10. The 132 distinct shared nets comprise 106 ordinary signals, 21 GPIF II signals, four supply rails and ground. J115 receives the independent W15 connection to HOST. Check the 36 MAIN connector positions including the W08 shield, both power pairs and the vacant J115.3 position against [the USB drawing](../studio/USB/README.md).
+The C3 [carrier check](../../scripts/hardware/controller/carrier.py) reserves U96 for the CYUSB3014-BZXI. The endpoint notation `FX3.F10` denotes U96 ball F10. The 134 distinct shared nets comprise 106 ordinary signals, 21 GPIF II signals, four supply rails and ground. J115 receives the independent W15 connection to HOST. Check the 36 MAIN connector positions including the W08 shield, both power pairs and the vacant J115.3 position against [the USB drawing](../studio/USB/README.md).
 
 Run `python -B scripts/hardware/controller/test_contacts.py` to exercise the checker with synthetic carrier data and deliberately incorrect connections. This test cannot qualify the actual MAIN export. The full check also protects the 5,389 terminals on 1,406 MAIN parts outside the port and supply changes. Review any change to that baseline before replacing its digest.
 
@@ -40,9 +40,9 @@ Run `python -B scripts/hardware/controller/check.py` for the CSV, IOC, firmware 
 
 | Group | Count | Use |
 | --- | ---: | --- |
-| Other boundary signals | 106 | Verify both sides in the KiCad netlists. |
+| Other boundary signals | 108 | Verify both sides in the KiCad netlists. |
 | Spare FPGA I/O | 163 | Preserve existing 1.8 V bank assignments. Check VREF, multi-function, configuration and clock restrictions before use. |
-| Spare STM32 GPIO | 92 | Check voltage domain, alternate function, boot, debug and oscillator conflicts per pin. |
+| Spare STM32 GPIO | 90 | Check voltage domain, alternate function, boot, debug and oscillator conflicts per pin. |
 | FX3 GPIF II | 21 | Sixteen bidirectional data lines, PCLK, ONLINE, READ, STROBE and READY on J402. |
 | Reserved | 28 | Keep disconnected on both boards. These include the released transceiver sites. |
 | Supply contacts | 32 | 8 for 5 V, 12 for 1.8 V, 10 for 3.3 V and 2 for 3.3 V analogue. |
@@ -50,7 +50,7 @@ Run `python -B scripts/hardware/controller/check.py` for the CSV, IOC, firmware 
 
 The entire GTP power group is unused. Follow [AMD UG482 table 5-4](https://docs.amd.com/api/khub/documents/Xk_zMbXsJj92suJ4_0Akkg/content#page=223). Ground the receive pins, analog supply pins and RREF on CORE. Leave TX and reference clock pairs floating. Enabling any transceiver would require a new CORE design.
 
-U1 has 285 ordinary I/O positions, 116 application pins, six boot positions and 163 exposed spares. U2 has 152 GPIO positions, 60 connected and 92 unused. Treat U1 N9/N10 thermal diode and U2 G1 VLXSMPS separately. Power, ground, references, dedicated configuration, local memories and the live processor interconnect do not become generic expansion pins. A future carrier can use routed spare signals after electrical review and an updated bitstream or pin configuration. Fixed bank voltages and simultaneous peripheral limits still apply.
+U1 has 285 ordinary I/O positions, 116 application pins, six boot positions and 163 exposed spares. U2 has 152 GPIO positions, 60 configured, two assigned to FX3 I2C2 pending CubeMX and 90 unused. Treat U1 N9/N10 thermal diode and U2 G1 VLXSMPS separately. Power, ground, references, dedicated configuration, local memories and the live processor interconnect do not become generic expansion pins. A future carrier can use routed spare signals after electrical review and an updated bitstream or pin configuration. Fixed bank voltages and simultaneous peripheral limits still apply.
 
 ## Candidate connector pair
 

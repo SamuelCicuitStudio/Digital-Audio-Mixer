@@ -31,7 +31,7 @@ def compare(expected, actual, what):
 def core_contacts(table, pins):
     """Check every CORE landing and its local fanout before MAIN exists."""
     pairs = {"J401": "J301", "J402": "J302"}
-    roles = {"active": 106, "FX3": 21, "GPIO_1V8": 163, "MCU_GPIO_REVIEW": 92,
+    roles = {"active": 108, "FX3": 21, "GPIO_1V8": 163, "MCU_GPIO_REVIEW": 90,
              "return": 158, "rail": 32, "reserve": 28}
     require(Counter(p["role"] for p in table) == roles, "C3 contact allocation changed")
     endpoints = defaultdict(set)

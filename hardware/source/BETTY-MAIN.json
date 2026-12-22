@@ -1497,6 +1497,12 @@
       "kind": "design",
       "text": "P17 low stops U86 even if Q stays high. R645 defaults off. Check rail collapse.",
       "source": "SN74LVC1G08"
+    },
+    {
+      "ref": "U404",
+      "kind": "design",
+      "text": "FX3 master. PB10 SCL on F10, PB11 SDA on F9. Check 100 kHz rise times and power-off isolation.",
+      "source": "TCA9517A"
     }
   ],
   "intent": {
@@ -8686,7 +8692,7 @@
           ],
           [
             "21",
-            "EP",
+            "EP_VN",
             "F01_VN",
             "passive"
           ]
@@ -9083,7 +9089,7 @@
           ],
           [
             "21",
-            "EP",
+            "EP_VN",
             "F02_VN",
             "passive"
           ]
@@ -9480,7 +9486,7 @@
           ],
           [
             "21",
-            "EP",
+            "EP_VN",
             "F03_VN",
             "passive"
           ]
@@ -9877,7 +9883,7 @@
           ],
           [
             "21",
-            "EP",
+            "EP_VN",
             "F04_VN",
             "passive"
           ]
@@ -10274,7 +10280,7 @@
           ],
           [
             "21",
-            "EP",
+            "EP_VN",
             "F05_VN",
             "passive"
           ]
@@ -10671,7 +10677,7 @@
           ],
           [
             "21",
-            "EP",
+            "EP_VN",
             "F06_VN",
             "passive"
           ]
@@ -11068,7 +11074,7 @@
           ],
           [
             "21",
-            "EP",
+            "EP_VN",
             "F07_VN",
             "passive"
           ]
@@ -11465,7 +11471,7 @@
           ],
           [
             "21",
-            "EP",
+            "EP_VN",
             "F08_VN",
             "passive"
           ]
@@ -11862,7 +11868,7 @@
           ],
           [
             "21",
-            "EP",
+            "EP_VN",
             "F09_VN",
             "passive"
           ]
@@ -12259,7 +12265,7 @@
           ],
           [
             "21",
-            "EP",
+            "EP_VN",
             "F10_VN",
             "passive"
           ]
@@ -12656,7 +12662,7 @@
           ],
           [
             "21",
-            "EP",
+            "EP_VN",
             "F11_VN",
             "passive"
           ]
@@ -13053,7 +13059,7 @@
           ],
           [
             "21",
-            "EP",
+            "EP_VN",
             "F12_VN",
             "passive"
           ]
@@ -13889,12 +13895,13 @@
             null,
             "passive"
           ],
-          [
-            "13",
-            "SHDN",
-            "PD_ALLOW",
-            "passive"
-          ],
+          {
+            "number": "13",
+            "name": "SHDN",
+            "net": "PD_ALLOW",
+            "type": "passive",
+            "side": "Right"
+          },
           [
             "14",
             "IMON",
@@ -21994,30 +22001,34 @@
           "Footprint": "BETTY:AQY210S"
         },
         "pins": [
-          [
-            "1",
-            "A",
-            "F01_P48_LED",
-            "passive"
-          ],
-          [
-            "2",
-            "K",
-            "F01_P48_N",
-            "passive"
-          ],
-          [
-            "3",
-            "OUT",
-            "F01_P48_FEED",
-            "passive"
-          ],
-          [
-            "4",
-            "OUT",
-            "P48",
-            "passive"
-          ]
+          {
+            "number": "1",
+            "name": "A",
+            "net": "F01_P48_LED",
+            "type": "passive",
+            "side": "Right"
+          },
+          {
+            "number": "2",
+            "name": "K",
+            "net": "F01_P48_N",
+            "type": "passive",
+            "side": "Right"
+          },
+          {
+            "number": "3",
+            "name": "OUT",
+            "net": "F01_P48_FEED",
+            "type": "passive",
+            "side": "Left"
+          },
+          {
+            "number": "4",
+            "name": "OUT",
+            "net": "P48",
+            "type": "passive",
+            "side": "Left"
+          }
         ]
       },
       {
@@ -22142,30 +22153,34 @@
           "Footprint": "BETTY:AQY210S"
         },
         "pins": [
-          [
-            "1",
-            "A",
-            "F02_P48_LED",
-            "passive"
-          ],
-          [
-            "2",
-            "K",
-            "F02_P48_N",
-            "passive"
-          ],
-          [
-            "3",
-            "OUT",
-            "F02_P48_FEED",
-            "passive"
-          ],
-          [
-            "4",
-            "OUT",
-            "P48",
-            "passive"
-          ]
+          {
+            "number": "1",
+            "name": "A",
+            "net": "F02_P48_LED",
+            "type": "passive",
+            "side": "Right"
+          },
+          {
+            "number": "2",
+            "name": "K",
+            "net": "F02_P48_N",
+            "type": "passive",
+            "side": "Right"
+          },
+          {
+            "number": "3",
+            "name": "OUT",
+            "net": "F02_P48_FEED",
+            "type": "passive",
+            "side": "Left"
+          },
+          {
+            "number": "4",
+            "name": "OUT",
+            "net": "P48",
+            "type": "passive",
+            "side": "Left"
+          }
         ]
       },
       {
@@ -22290,30 +22305,34 @@
           "Footprint": "BETTY:AQY210S"
         },
         "pins": [
-          [
-            "1",
-            "A",
-            "F03_P48_LED",
-            "passive"
-          ],
-          [
-            "2",
-            "K",
-            "F03_P48_N",
-            "passive"
-          ],
-          [
-            "3",
-            "OUT",
-            "F03_P48_FEED",
-            "passive"
-          ],
-          [
-            "4",
-            "OUT",
-            "P48",
-            "passive"
-          ]
+          {
+            "number": "1",
+            "name": "A",
+            "net": "F03_P48_LED",
+            "type": "passive",
+            "side": "Right"
+          },
+          {
+            "number": "2",
+            "name": "K",
+            "net": "F03_P48_N",
+            "type": "passive",
+            "side": "Right"
+          },
+          {
+            "number": "3",
+            "name": "OUT",
+            "net": "F03_P48_FEED",
+            "type": "passive",
+            "side": "Left"
+          },
+          {
+            "number": "4",
+            "name": "OUT",
+            "net": "P48",
+            "type": "passive",
+            "side": "Left"
+          }
         ]
       },
       {
@@ -22438,30 +22457,34 @@
           "Footprint": "BETTY:AQY210S"
         },
         "pins": [
-          [
-            "1",
-            "A",
-            "F04_P48_LED",
-            "passive"
-          ],
-          [
-            "2",
-            "K",
-            "F04_P48_N",
-            "passive"
-          ],
-          [
-            "3",
-            "OUT",
-            "F04_P48_FEED",
-            "passive"
-          ],
-          [
-            "4",
-            "OUT",
-            "P48",
-            "passive"
-          ]
+          {
+            "number": "1",
+            "name": "A",
+            "net": "F04_P48_LED",
+            "type": "passive",
+            "side": "Right"
+          },
+          {
+            "number": "2",
+            "name": "K",
+            "net": "F04_P48_N",
+            "type": "passive",
+            "side": "Right"
+          },
+          {
+            "number": "3",
+            "name": "OUT",
+            "net": "F04_P48_FEED",
+            "type": "passive",
+            "side": "Left"
+          },
+          {
+            "number": "4",
+            "name": "OUT",
+            "net": "P48",
+            "type": "passive",
+            "side": "Left"
+          }
         ]
       },
       {
@@ -22586,30 +22609,34 @@
           "Footprint": "BETTY:AQY210S"
         },
         "pins": [
-          [
-            "1",
-            "A",
-            "F05_P48_LED",
-            "passive"
-          ],
-          [
-            "2",
-            "K",
-            "F05_P48_N",
-            "passive"
-          ],
-          [
-            "3",
-            "OUT",
-            "F05_P48_FEED",
-            "passive"
-          ],
-          [
-            "4",
-            "OUT",
-            "P48",
-            "passive"
-          ]
+          {
+            "number": "1",
+            "name": "A",
+            "net": "F05_P48_LED",
+            "type": "passive",
+            "side": "Right"
+          },
+          {
+            "number": "2",
+            "name": "K",
+            "net": "F05_P48_N",
+            "type": "passive",
+            "side": "Right"
+          },
+          {
+            "number": "3",
+            "name": "OUT",
+            "net": "F05_P48_FEED",
+            "type": "passive",
+            "side": "Left"
+          },
+          {
+            "number": "4",
+            "name": "OUT",
+            "net": "P48",
+            "type": "passive",
+            "side": "Left"
+          }
         ]
       },
       {
@@ -22734,30 +22761,34 @@
           "Footprint": "BETTY:AQY210S"
         },
         "pins": [
-          [
-            "1",
-            "A",
-            "F06_P48_LED",
-            "passive"
-          ],
-          [
-            "2",
-            "K",
-            "F06_P48_N",
-            "passive"
-          ],
-          [
-            "3",
-            "OUT",
-            "F06_P48_FEED",
-            "passive"
-          ],
-          [
-            "4",
-            "OUT",
-            "P48",
-            "passive"
-          ]
+          {
+            "number": "1",
+            "name": "A",
+            "net": "F06_P48_LED",
+            "type": "passive",
+            "side": "Right"
+          },
+          {
+            "number": "2",
+            "name": "K",
+            "net": "F06_P48_N",
+            "type": "passive",
+            "side": "Right"
+          },
+          {
+            "number": "3",
+            "name": "OUT",
+            "net": "F06_P48_FEED",
+            "type": "passive",
+            "side": "Left"
+          },
+          {
+            "number": "4",
+            "name": "OUT",
+            "net": "P48",
+            "type": "passive",
+            "side": "Left"
+          }
         ]
       },
       {
@@ -22882,30 +22913,34 @@
           "Footprint": "BETTY:AQY210S"
         },
         "pins": [
-          [
-            "1",
-            "A",
-            "F07_P48_LED",
-            "passive"
-          ],
-          [
-            "2",
-            "K",
-            "F07_P48_N",
-            "passive"
-          ],
-          [
-            "3",
-            "OUT",
-            "F07_P48_FEED",
-            "passive"
-          ],
-          [
-            "4",
-            "OUT",
-            "P48",
-            "passive"
-          ]
+          {
+            "number": "1",
+            "name": "A",
+            "net": "F07_P48_LED",
+            "type": "passive",
+            "side": "Right"
+          },
+          {
+            "number": "2",
+            "name": "K",
+            "net": "F07_P48_N",
+            "type": "passive",
+            "side": "Right"
+          },
+          {
+            "number": "3",
+            "name": "OUT",
+            "net": "F07_P48_FEED",
+            "type": "passive",
+            "side": "Left"
+          },
+          {
+            "number": "4",
+            "name": "OUT",
+            "net": "P48",
+            "type": "passive",
+            "side": "Left"
+          }
         ]
       },
       {
@@ -23030,30 +23065,34 @@
           "Footprint": "BETTY:AQY210S"
         },
         "pins": [
-          [
-            "1",
-            "A",
-            "F08_P48_LED",
-            "passive"
-          ],
-          [
-            "2",
-            "K",
-            "F08_P48_N",
-            "passive"
-          ],
-          [
-            "3",
-            "OUT",
-            "F08_P48_FEED",
-            "passive"
-          ],
-          [
-            "4",
-            "OUT",
-            "P48",
-            "passive"
-          ]
+          {
+            "number": "1",
+            "name": "A",
+            "net": "F08_P48_LED",
+            "type": "passive",
+            "side": "Right"
+          },
+          {
+            "number": "2",
+            "name": "K",
+            "net": "F08_P48_N",
+            "type": "passive",
+            "side": "Right"
+          },
+          {
+            "number": "3",
+            "name": "OUT",
+            "net": "F08_P48_FEED",
+            "type": "passive",
+            "side": "Left"
+          },
+          {
+            "number": "4",
+            "name": "OUT",
+            "net": "P48",
+            "type": "passive",
+            "side": "Left"
+          }
         ]
       },
       {
@@ -23178,30 +23217,34 @@
           "Footprint": "BETTY:AQY210S"
         },
         "pins": [
-          [
-            "1",
-            "A",
-            "F09_P48_LED",
-            "passive"
-          ],
-          [
-            "2",
-            "K",
-            "F09_P48_N",
-            "passive"
-          ],
-          [
-            "3",
-            "OUT",
-            "F09_P48_FEED",
-            "passive"
-          ],
-          [
-            "4",
-            "OUT",
-            "P48",
-            "passive"
-          ]
+          {
+            "number": "1",
+            "name": "A",
+            "net": "F09_P48_LED",
+            "type": "passive",
+            "side": "Right"
+          },
+          {
+            "number": "2",
+            "name": "K",
+            "net": "F09_P48_N",
+            "type": "passive",
+            "side": "Right"
+          },
+          {
+            "number": "3",
+            "name": "OUT",
+            "net": "F09_P48_FEED",
+            "type": "passive",
+            "side": "Left"
+          },
+          {
+            "number": "4",
+            "name": "OUT",
+            "net": "P48",
+            "type": "passive",
+            "side": "Left"
+          }
         ]
       },
       {
@@ -23326,30 +23369,34 @@
           "Footprint": "BETTY:AQY210S"
         },
         "pins": [
-          [
-            "1",
-            "A",
-            "F10_P48_LED",
-            "passive"
-          ],
-          [
-            "2",
-            "K",
-            "F10_P48_N",
-            "passive"
-          ],
-          [
-            "3",
-            "OUT",
-            "F10_P48_FEED",
-            "passive"
-          ],
-          [
-            "4",
-            "OUT",
-            "P48",
-            "passive"
-          ]
+          {
+            "number": "1",
+            "name": "A",
+            "net": "F10_P48_LED",
+            "type": "passive",
+            "side": "Right"
+          },
+          {
+            "number": "2",
+            "name": "K",
+            "net": "F10_P48_N",
+            "type": "passive",
+            "side": "Right"
+          },
+          {
+            "number": "3",
+            "name": "OUT",
+            "net": "F10_P48_FEED",
+            "type": "passive",
+            "side": "Left"
+          },
+          {
+            "number": "4",
+            "name": "OUT",
+            "net": "P48",
+            "type": "passive",
+            "side": "Left"
+          }
         ]
       },
       {
@@ -23474,30 +23521,34 @@
           "Footprint": "BETTY:AQY210S"
         },
         "pins": [
-          [
-            "1",
-            "A",
-            "F11_P48_LED",
-            "passive"
-          ],
-          [
-            "2",
-            "K",
-            "F11_P48_N",
-            "passive"
-          ],
-          [
-            "3",
-            "OUT",
-            "F11_P48_FEED",
-            "passive"
-          ],
-          [
-            "4",
-            "OUT",
-            "P48",
-            "passive"
-          ]
+          {
+            "number": "1",
+            "name": "A",
+            "net": "F11_P48_LED",
+            "type": "passive",
+            "side": "Right"
+          },
+          {
+            "number": "2",
+            "name": "K",
+            "net": "F11_P48_N",
+            "type": "passive",
+            "side": "Right"
+          },
+          {
+            "number": "3",
+            "name": "OUT",
+            "net": "F11_P48_FEED",
+            "type": "passive",
+            "side": "Left"
+          },
+          {
+            "number": "4",
+            "name": "OUT",
+            "net": "P48",
+            "type": "passive",
+            "side": "Left"
+          }
         ]
       },
       {
@@ -27439,14 +27490,14 @@
           [
             "F9",
             "F9",
-            null,
+            "J402_STM70",
             "passive",
             "Row F"
           ],
           [
             "F10",
             "F10",
-            null,
+            "J402_STM71",
             "passive",
             "Row F"
           ],
@@ -28069,16 +28120,16 @@
           [
             "D9",
             "I2C_GPIO[58]",
-            null,
+            "FX_SCL",
             "passive",
-            "Unused"
+            "Supervisor"
           ],
           [
             "D10",
             "I2C_GPIO[59]",
-            null,
+            "FX_SDA",
             "passive",
-            "Unused"
+            "Supervisor"
           ],
           [
             "D11",
@@ -29777,6 +29828,67 @@
             "VCC",
             "3V3",
             "power_in"
+          ]
+        ]
+      },
+      {
+        "reference": "U404",
+        "title": "FX3 / I2C2 supervisor",
+        "part": "TCA9517ADGKR",
+        "fields": {
+          "Manufacturer": "Texas Instruments",
+          "MPN": "TCA9517ADGKR",
+          "Datasheet": "https://www.ti.com/lit/ds/symlink/tca9517a.pdf",
+          "Footprint": "Package_SO:VSSOP-8_3x3mm_P0.65mm"
+        },
+        "pins": [
+          [
+            "1",
+            "VCCA",
+            "1V8",
+            "passive"
+          ],
+          [
+            "2",
+            "SCLA",
+            "FX_SCL",
+            "passive"
+          ],
+          [
+            "3",
+            "SDAA",
+            "FX_SDA",
+            "passive"
+          ],
+          [
+            "4",
+            "GND",
+            "GND",
+            "passive"
+          ],
+          [
+            "5",
+            "EN",
+            "3V3",
+            "passive"
+          ],
+          [
+            "6",
+            "SDAB",
+            "J402_STM70",
+            "passive"
+          ],
+          [
+            "7",
+            "SCLB",
+            "J402_STM71",
+            "passive"
+          ],
+          [
+            "8",
+            "VCCB",
+            "3V3",
+            "passive"
           ]
         ]
       }
@@ -56843,6 +56955,126 @@
           "Footprint": "Capacitor_SMD:C_0603_1608Metric"
         },
         "support": "U109"
+      },
+      {
+        "ref": "R700",
+        "kind": "R",
+        "value": "4K7",
+        "between": [
+          "FX_SCL",
+          "1V8"
+        ],
+        "fields": {
+          "Manufacturer": "Yageo",
+          "MPN": "RC0603FR-074K7L",
+          "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-074K7L",
+          "Package": "0603",
+          "Tolerance": "1%",
+          "Power": "0.1W",
+          "Voltage": "75V",
+          "Footprint": "Resistor_SMD:R_0603_1608Metric"
+        },
+        "support": "U404"
+      },
+      {
+        "ref": "R701",
+        "kind": "R",
+        "value": "4K7",
+        "between": [
+          "FX_SDA",
+          "1V8"
+        ],
+        "fields": {
+          "Manufacturer": "Yageo",
+          "MPN": "RC0603FR-074K7L",
+          "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-074K7L",
+          "Package": "0603",
+          "Tolerance": "1%",
+          "Power": "0.1W",
+          "Voltage": "75V",
+          "Footprint": "Resistor_SMD:R_0603_1608Metric"
+        },
+        "support": "U404"
+      },
+      {
+        "ref": "R702",
+        "kind": "R",
+        "value": "4K7",
+        "between": [
+          "J402_STM71",
+          "3V3"
+        ],
+        "fields": {
+          "Manufacturer": "Yageo",
+          "MPN": "RC0603FR-074K7L",
+          "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-074K7L",
+          "Package": "0603",
+          "Tolerance": "1%",
+          "Power": "0.1W",
+          "Voltage": "75V",
+          "Footprint": "Resistor_SMD:R_0603_1608Metric"
+        },
+        "support": "U404"
+      },
+      {
+        "ref": "R703",
+        "kind": "R",
+        "value": "4K7",
+        "between": [
+          "J402_STM70",
+          "3V3"
+        ],
+        "fields": {
+          "Manufacturer": "Yageo",
+          "MPN": "RC0603FR-074K7L",
+          "Datasheet": "https://yageogroup.com/download/specsheet/RC0603FR-074K7L",
+          "Package": "0603",
+          "Tolerance": "1%",
+          "Power": "0.1W",
+          "Voltage": "75V",
+          "Footprint": "Resistor_SMD:R_0603_1608Metric"
+        },
+        "support": "U404"
+      },
+      {
+        "ref": "C900",
+        "kind": "C",
+        "value": "100n",
+        "between": [
+          "1V8",
+          "GND"
+        ],
+        "fields": {
+          "Manufacturer": "Yageo",
+          "MPN": "CC0603KRX7R9BB104",
+          "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+          "Package": "0603",
+          "Tolerance": "10%",
+          "Dielectric": "X7R",
+          "Voltage": "50V",
+          "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+        },
+        "support": "U404"
+      },
+      {
+        "ref": "C901",
+        "kind": "C",
+        "value": "100n",
+        "between": [
+          "3V3",
+          "GND"
+        ],
+        "fields": {
+          "Manufacturer": "Yageo",
+          "MPN": "CC0603KRX7R9BB104",
+          "Datasheet": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+          "Package": "0603",
+          "Tolerance": "10%",
+          "Dielectric": "X7R",
+          "Voltage": "50V",
+          "Footprint": "Capacitor_SMD:C_0603_1608Metric"
+        },
+        "support": "U404"
       }
     ],
     "autoSupport": false,
@@ -56858,6 +57090,7 @@
       "AVN5",
       "AVP5",
       "P48",
+      "HOST_PP5",
       "PD_5V",
       "PD_LDO33",
       "PD_PROTECTED",
@@ -57622,7 +57855,8 @@
       "title": "COMPUTER / FX3 and GPIF II",
       "blocks": [
         "U96",
-        "U97"
+        "U97",
+        "U404"
       ]
     },
     {
@@ -57913,6 +58147,7 @@
         "Group_R614",
         "J108",
         "U96",
+        "U404",
         "J115",
         "U97",
         "U98",
