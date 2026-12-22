@@ -9,6 +9,25 @@ from netlist import HERE, core_contacts, expected, rows
 
 
 class ContactTest(unittest.TestCase):
+    def test_pd_boot_isolation(self):
+        from carrier import check_pd_boot
+        parts, pins = carrier(HERE.parent / "source/BETTY-MAIN.json")
+        pc, host = [json.loads((HERE.parent / "power" / name).read_bytes())
+                    for name in ("u85-policy.json", "u104-policy.json")]
+        for node, net in (("U85.5","HPD_BOOT_SDA"), ("U104.6","PD_BOOT_SCL"),
+                          ("U85.7","GND"), ("U104.1","HPD_LDO33"), ("R560.2","3V3"),
+                          ("R643.2","PD_LDO33"), ("R285.2","3V3"), ("U103.2","GND"),
+                          ("J301.E39","PD_BOOT_SCL")):
+            with self.subTest(node=node), self.assertRaises(ValueError):
+                check_pd_boot(parts, pins | {tuple(node.split(".")):net}, pc, host)
+        with self.assertRaises(ValueError):
+            check_pd_boot(parts, pins, host, pc)
+        with self.assertRaises(ValueError):
+            check_pd_boot(parts, pins, pc, host | {"power_role_swap":True})
+        pc["main_load_contracts_in_priority_order"][1]["operator_confirmation"] = False
+        with self.assertRaises(ValueError):
+            check_pd_boot(parts, pins, pc, host)
+
     def test_filtered_supply_ownership(self):
         from carrier import check_filtered_supplies
         path = HERE.parent / "source/BETTY-MAIN.json"

@@ -35,6 +35,51 @@ def check_supervisor_bus(parts, pins):
             require(pins[tuple(node.split("."))]==net,node)
 
 
+def check_pd_boot(parts, pins, computer, host):
+    """Cross-check both patch manifests against the two isolated boot buses."""
+    for policy, u, mem, prefix, pull, address, strap in (
+        (computer, "U5", "U85", "PD", 560, 0x21, 0),
+        (host, "U103", "U104", "HPD", 642, 0x20, 7),
+    ):
+        supply = prefix + "_LDO33"
+        e = policy["eeprom"]
+        require(policy["controller"] == parts[u][0] == "TPS25751DREFR" and
+                e["mpn"] == parts[mem][0] == "24LC512-I/SN" and
+                not parts[u][2] and not parts[mem][2], f"{u} / {mem} population")
+        require(e["address_7bit"] == 0x50 and e["bytes"] == 65536 and
+                e["wp"] == e["supply"] == supply and e["program"] == "off-board" and
+                e["bus"] == ("I2Cc" if u == "U5" else "HPD_BOOT"), f"{mem} patch target")
+        require(policy["i2ct"]["address_7bit"] == address and
+                policy["i2ct"]["preserve_after_patch"] is True and
+                policy["straps"] == {"ADC1":strap, "ADC2":0, "startup":"SafeMode"},
+                f"{u} boot address and straps")
+        require(pins[u,"1"] == pins[mem,"7"] == pins[mem,"8"] == supply and
+                all(pins[mem,p] == "GND" for p in "1234"), f"{mem} WP, power or address")
+        for i, line in enumerate(("SDA","SCL")):
+            net = f"{prefix}_BOOT_{line}"
+            r = f"R{pull+i}"
+            require(parts[r][0] == "RC0603FR-072K2L" and not parts[r][2] and
+                    pins[r,"2"] == supply, f"{net} pull-up")
+            require({node for node, name in pins.items() if name == net} ==
+                    {(u,str(16+i)), (mem,str(5+i)), (r,"1")}, f"{net} isolation")
+    for index, r in enumerate(("R285", "R286"), 1):
+        require(parts[r][0] == "RC0603FR-0710KL" and not parts[r][2] and
+                pins[r,"2"] == "GND" and
+                {node for node, name in pins.items() if name == f"PD_OPT{index}"} ==
+                {("U5",str(index+1)), (r,"1")}, f"U5 ADC{index} strap")
+    require(pins["U103","2"] == "HPD_LDO33" and pins["U103","3"] == "GND",
+            "U103 ADC straps")
+    profiles = computer["main_load_contracts_in_priority_order"]
+    require([(p["role"], p["type"], p["mv"], p["ma"], p["max_powered_flex"])
+             for p in profiles] == [("sink","fixed",20000,3000,12), ("sink","fixed",15000,3000,4)]
+            and profiles[1]["operator_confirmation"] is True, "COMPUTER sink profiles")
+    require(host["power_role"] == "source" and host["data_role"] == "DFP" and
+            host["source_pdos"] == [{"type":"fixed","millivolts":5000,"milliamps":3000}]
+            and host["sink_pdos"] == [] and host["enable"]["requires_ac"] is True and
+            all(host[key] is False for key in ("power_role_swap","data_role_swap","sink_path")),
+            "HOST source profile")
+
+
 def check_host(parts, pins):
     """AC-only converter, source-only boot straps and independent boot bus."""
     for r, part in {
@@ -351,6 +396,8 @@ def carrier(source):
     check_boot(parts, pins)
     check_fx3_power(parts, pins)
     check_attach(parts, pins)
+    check_pd_boot(parts, pins, *(json.loads((HERE.parent / "power" / name).read_bytes())
+                                 for name in ("u85-policy.json", "u104-policy.json")))
     check_host(parts, pins)
     check_supervisor_bus(parts, pins)
     check_usb_analog(parts, pins)
