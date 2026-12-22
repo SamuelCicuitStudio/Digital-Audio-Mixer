@@ -3,6 +3,17 @@
 #include "../Policy/computer_audio.h"
 #include <string.h>
 
+struct fx_request fx_observe_computer(struct snapshot *inputs, const struct fx_usb_observation *last,
+                                      uint32_t now)
+{
+    struct fx_request q = {0};
+    if (last && now - last->received_ms < FX_LEASE_MS && fx_request_valid(last->request))
+        q = last->request;
+    inputs->enumerated = q.configuration != 0;
+    inputs->high_speed = q.speed == FX_HIGH || q.speed == FX_SUPER;
+    return q;
+}
+
 bool fx_answer(const struct fx_decision *d,uint32_t now,const uint8_t *query,
                size_t size,uint8_t reply[FX_REPLY])
 {

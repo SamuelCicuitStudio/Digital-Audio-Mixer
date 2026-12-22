@@ -4,6 +4,14 @@
 #include "../Policy/power_policy.h"
 #include "../Drivers/FPGA/live_spi.h"
 
+struct fx_usb_observation {
+    struct fx_request request;
+    uint32_t received_ms;
+};
+// Only the COMPUTER enumeration fields come from FX3. Power and role evidence
+// must be sampled independently by the supervisor.
+struct fx_request fx_observe_computer(struct snapshot *, const struct fx_usb_observation *, uint32_t now);
+
 struct fx_decision {
     struct plan plan;
     struct betty_live_snapshot fpga;

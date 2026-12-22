@@ -63,7 +63,9 @@ See the [MDIO interface](../../fpga/rtl/ethernet/README.md) for the clock assump
 
 ## CORE watchdog
 
-The foreground loop samples power and cooling every 100 ms. Before changing PG7 it requires a nonzero power decision and matching FPGA lease readback within two tick milliseconds. A limited grant requires both lease words. Once service begins, a failed check or a gap over 250 ms freezes PG7 until supervisor restart. Either edge would service U75. A frozen output lets the external timer expire and cannot guarantee immediate mute.
+The foreground loop samples the inlet, fan and AC detector every 100 ms. The [supervisor loop](BETTY/Appli/Src/main.c) separately targets a 4 ms interval. It snapshots the last complete FX3 request with interrupts briefly masked. The [USB observation service](Services/fx_supervisor_service.c) clears COMPUTER enumeration and speed after 30 ms without a fresh request. USB configuration supplies no evidence of PD, AC or rail health. HOST observations stay independent. The current board inputs remain unqualified and USB permission stays off. Measure worst-case scheduling with SPI, Ethernet and diagnostics active before enabling grants.
+
+The watchdog check runs on the supervisor schedule and spaces output edges at least 100 ms apart. Before changing PG7 it requires a nonzero power decision and matching FPGA lease readback within two tick milliseconds. A limited grant requires both lease words. Once service begins, a failed check or a gap over 250 ms freezes PG7 until supervisor restart. Either edge would service U75. A frozen output lets the external timer expire and cannot guarantee immediate mute.
 
 The current build supplies unqualified limits and no live power grant, so PG7 stays low. Check reset release, timeout, and loss of HOST permission with hardware before enabling loads. The [policy tests](tests/power.c) exercise software timing and lease rejection only.
 

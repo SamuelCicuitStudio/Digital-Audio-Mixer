@@ -121,15 +121,16 @@ void HAL_GPIO_EXTI_Callback(uint16_t pin)
 // Interrupt reads the published slot only. The main loop owns updates.
 static struct fx_decision fx_slots[2];
 static volatile unsigned fx_slot;
-static volatile struct fx_request fx_request_seen;
+static volatile struct fx_usb_observation fx_request_seen;
 static bool supervisor_response(const uint8_t *query,uint8_t *reply,uint32_t now)
 {
   struct fx_request q;
   if (!fx_parse_query(query,FX_QUERY,&q)) return false;
-  fx_request_seen=q;
+  fx_request_seen=(struct fx_usb_observation){.request=q,.received_ms=now};
   return fx_answer(&fx_slots[fx_slot],now,query,FX_QUERY,reply);
 }
 
+static struct dc_monitor dc;
 static void sample_bay(uint32_t now)
 {
   if (fan.started && now - fan.sampled_ms < 100u) return;
@@ -138,16 +139,33 @@ static void sample_bay(uint32_t now)
   betty_cooling_sample(&fan, now, cooling_tach_count(), adc, ok, false);
   cooling_set_fan(fan.duty_pct);
   fan_telemetry = fan;
-  static struct dc_monitor dc;
   struct u82_port1 port = {0};
   bool read_ok = u82_read_port1(&port);
   betty_dc_sample(&dc, now, read_ok, port.direction, port.polarity, port.input);
   dc_telemetry = dc;
+}
+
+// Independent of the 100 ms cooling sample. This is a polling target, not a
+// guarantee when other blocking diagnostics run. Old decisions expire in ISR.
+static void service_supervisor(void)
+{
+  static uint32_t previous;
+  static bool started;
+  if (started && HAL_GetTick() - previous < 4u) return;
+  started = true;
+  uint32_t mask = __get_PRIMASK();
+  __disable_irq();
+  struct fx_usb_observation last = fx_request_seen;
+  uint32_t now = HAL_GetTick();
+  if (now - last.received_ms >= FX_LEASE_MS) fx_request_seen.request.sequence = 0;
+  __set_PRIMASK(mask);
+  previous = now;
   // Deliberately no live PD snapshot or board qualification. Debugger only.
   static struct supervisor power;
   static const struct limits unqualified = {0};
-  static const struct snapshot unavailable = {0};
-  struct plan requested = betty_supervise(&power, &unqualified, &unavailable, &fan, &dc, HAL_GetTick(), false);
+  struct snapshot inputs = {0};
+  struct fx_request observed = fx_observe_computer(&inputs, &last, now);
+  struct plan requested = betty_supervise(&power, &unqualified, &inputs, &fan, &dc, now, false);
   load_request = requested;
   static struct betty_watchdog watchdog;
   struct betty_live_snapshot status = {0};
@@ -157,7 +175,7 @@ static void sample_bay(uint32_t now)
   // Qualification stays false until real board evidence is available.
   unsigned next = fx_slot ^ 1u;
   fx_slots[next]=(struct fx_decision){.plan=requested,.fpga=status,.sampled_ms=start,
-                                     .qualified=false};
+                                     .observed=observed,.ac=inputs.ac_good,.qualified=false};
   __DMB();
   fx_slot=next;
   bool level = betty_watchdog_level(&watchdog, &requested, status.power_lease,
@@ -223,6 +241,7 @@ int main(void)
     /* USER CODE BEGIN 3 */
     fx_target_rearm();
     sample_bay(HAL_GetTick());
+    service_supervisor();
     if (pd_probe_requested) {
       pd_probe_requested = false;
       pd_telemetry = betty_pd_observe(&pd_monitor, u5_read, &hi2c1);

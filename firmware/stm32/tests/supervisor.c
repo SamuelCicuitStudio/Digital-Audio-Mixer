@@ -11,9 +11,23 @@ int main(void)
     const uint32_t start=UINT32_MAX-8;
     const uint32_t word=BETTY_POLICY_KEY|MIX|LOCAL_AC|UAC_DEVICE;
     struct fx_request q={0x81726354,65535,FX_SUPER};
+    struct fx_usb_observation last={.request=q,.received_ms=start};
+    struct snapshot inputs={.host={.enumerated=true,.high_speed=true}};
+    assert(fx_observe_computer(&inputs,&last,start+29).configuration==q.configuration);
+    assert(inputs.enumerated && inputs.high_speed && !inputs.fresh && !inputs.ac_good);
+    assert(inputs.partner==EMPTY && !inputs.sink_path && !inputs.contract);
+    assert(!fx_observe_computer(&inputs,&last,start+30).sequence);
+    assert(!inputs.enumerated && !inputs.high_speed && inputs.host.enumerated && inputs.host.high_speed);
+    last.request.speed=FX_HIGH;
+    assert(fx_observe_computer(&inputs,&last,start).speed==FX_HIGH && inputs.high_speed);
+    last.request.configuration=0;
+    assert(!fx_observe_computer(&inputs,&last,start).sequence && !inputs.enumerated);
+    last.request.speed=FX_NONE;
+    assert(fx_observe_computer(&inputs,&last,start).sequence && !inputs.high_speed);
+    last.request=q;
     struct fx_decision d={
         .plan={.mode=COMPUTER_AUDIO,.computer_attach=true,.fpga=word},
-        .fpga={.run=135,.power_lease=word},.observed=q,
+        .fpga={.run=135,.power_lease=word},.observed=fx_observe_computer(&inputs,&last,start),
         .sampled_ms=start-4,.qualified=true,.channels=12,.ac=true
     };
     assert(fx_crc((const uint8_t *)"123456789",9)==0xf4);
