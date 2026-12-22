@@ -34,6 +34,7 @@ else()
         target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE "${drivers}/${device}")
     endforeach()
     target_sources(${CMAKE_PROJECT_NAME} PRIVATE
+        "${drivers}/ESP32C5/c5_sdio.c" "${services}/radio_status_service.c"
         "${drivers}/FX3/fx_target.c"
         "${drivers}/Cooling/cooling_hal.c"
         "${drivers}/Cirrus/cirrus.c" "${drivers}/Cirrus/cirrus_hal.c"

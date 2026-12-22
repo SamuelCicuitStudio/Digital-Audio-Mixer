@@ -4,7 +4,7 @@
 #include "sdkconfig.h"
 #include "web_console.h"
 #include "esp_log.h"
-#include "../../stm32/Policy/front_status.h"
+#include "../../../protocol/radio_status.h"
 
 // Local inspection only. The radio never submits transport decisions.
 static volatile enum betty_lamp supervisor_indication;
@@ -44,11 +44,11 @@ void app_main(void)
     ESP_ERROR_CHECK(sdio_slave_initialize(&link));
     ESP_ERROR_CHECK(sdio_slave_start());
     // Host reads shared registers by CMD52. Never trust this as authorization.
-    const uint8_t ident[] = {'B','T','Y',1,0};
+    const uint8_t ident[] = BTY_RADIO_IDENT;
     // Publish the first magic byte last. A host must also observe a changing
     // counter before treating this transport as present.
     ESP_ERROR_CHECK(sdio_slave_write_reg(0, 0));
-    ESP_ERROR_CHECK(sdio_slave_write_reg(5, 0));
+    ESP_ERROR_CHECK(sdio_slave_write_reg(BTY_BEAT, 0));
     ESP_ERROR_CHECK(sdio_slave_write_reg(BTY_SEQUENCE, 0));
     struct betty_lamp_reader reader = {0};
     for (unsigned i = 1; i < sizeof ident; ++i)
@@ -56,7 +56,7 @@ void app_main(void)
     ESP_ERROR_CHECK(sdio_slave_write_reg(0, ident[0]));
     uint8_t beat = 0;
     for (;;) {
-        ESP_ERROR_CHECK(sdio_slave_write_reg(5, ++beat));
+        ESP_ERROR_CHECK(sdio_slave_write_reg(BTY_BEAT, ++beat));
         uint8_t payload[4];
         for (int i = 0; i < 4; ++i)
             payload[i] = sdio_slave_read_reg(BTY_SEQUENCE+i);

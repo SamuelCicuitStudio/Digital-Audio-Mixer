@@ -104,7 +104,7 @@ Proposed priority runs from top to bottom. Show the exact text in the tablet, br
 | Green steady | Ethernet audio active without a local computer stream. |
 | Soft white steady | Local mixer ready. |
 
-When both local and Ethernet audio are running, show the local owner on STATUS and list both in the app. A dark lamp is inconclusive. The CAD colour is illustrative. W14 uses JST B3B-ZR on MAIN. The pixel order code and active timer output remain open. The console previews the states. The [shared indicator values](../../firmware/stm32/Policy/front_status.h) are display information only. The radio discards torn reads and stalled sequences.
+When both local and Ethernet audio are running, show the local owner on STATUS and list both in the app. A dark lamp is inconclusive. The CAD colour is illustrative. W14 uses JST B3B-ZR on MAIN. The pixel order code and active timer output remain open. The console previews the states. The [shared indicator values](../../protocol/radio_status.h) are display information only. The radio discards torn reads and stalled sequences.
 
 ## Decision gates
 

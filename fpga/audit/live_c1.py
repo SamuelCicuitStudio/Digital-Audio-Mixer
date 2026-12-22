@@ -66,7 +66,10 @@ def inputs():
         "stm32/Services/pd_monitor.h", "stm32/Services/pd_monitor.c", "stm32/tests/pd_monitor.c",
         "stm32/BETTY/Boot/Src/stm32h7rsxx_hal_msp.c",
         "stm32/Drivers/FPGA/live_spi.c", "stm32/Drivers/FPGA/live_spi.h",
-        "stm32/Policy/front_status.h",
+        "stm32/Policy/front_status.h", "stm32/Policy/computer_audio.h", "stm32/Policy/computer_audio.c",
+        "stm32/Drivers/ESP32C5/c5_sdio.c", "stm32/Drivers/ESP32C5/c5_sdio.h",
+        "stm32/Services/radio_status_service.c", "stm32/Services/radio_status_service.h",
+        "stm32/tests/radio_status.c",
         "esp32/main/radio.c", "esp32/main/web_console.c", "esp32/main/web_console.h",
         "esp32/partitions.csv", "esp32/main/CMakeLists.txt", "esp32/CMakeLists.txt",
         "stm32/BETTY/Appli/Src/gpio.c", "stm32/BETTY/betty-sources.cmake", "stm32/Policy/update.h",
@@ -74,6 +77,7 @@ def inputs():
         "stm32/BETTY/Appli/Src/sai.c", "stm32/BETTY/BETTY.ioc", "stm32/verify-arm.cmake",
     ))
     files.extend(ROOT.parent / "protocol" / name for name in (
+        "radio_status.h",
         "fx_supervisor.h", "control-wire.cmake", "control_v1.proto", "control_wire.h", "control_wire.c",
         "generated/control_v1.pb.c", "generated/control_v1.pb.h",
     ))

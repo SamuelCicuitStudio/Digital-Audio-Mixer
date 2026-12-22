@@ -9,7 +9,7 @@
 | [Boot](BETTY/Boot/Src/main.c) | Boot image startup. The eventual recovery and verified handover still require integration. |
 | [Appli](BETTY/Appli/Src/main.c) | Application startup, generated peripherals and the supervisor loop. |
 | [Device drivers](Drivers) | One directory per device family. Each driver owns bus transactions, device registers and transfer errors. See the device map below. |
-| [Policy](Policy) | Power admission, [COMPUTER audio permission](Policy/computer_audio.c), cooling, access control, STATUS selection and update rules. The [STATUS format](Policy/front_status.h) is also read by the ESP32. |
+| [Policy](Policy) | Power admission, [COMPUTER audio permission](Policy/computer_audio.c), cooling, access control, STATUS selection and update rules. The [STATUS format](../../protocol/radio_status.h) is also read by the ESP32. |
 | [Services](Services) | [PD diagnostics](Services/pd_monitor.c), [FX3 request and reply](Services/fx_supervisor_service.c), [WAV buffering](Services/wav.c), [wired recovery](Services/wired.c) and USB format planning. |
 | [USB profiles](Services/usb_audio.c) | Capture and playback maps, disabled slots, 24-bit packet budgets and explicit feedback requirements. Run the [Windows comparison](../../software/BETTY-Audio/README.md) after a change. |
 | [Tests](tests) | Offline C tests of drivers, services and policies. The [adapter tests](tests/adapters.c) simulate SPI and I2C failures on a development computer. Physical timing and wiring still need bench checks. |
@@ -41,7 +41,7 @@ Keep the CubeMX vendor tree in BETTY/Drivers. The application owns Drivers along
 | I2C1 | [U5 and U103 TPS25751](Drivers/TPS25751/tps25751.c) | Separate read transactions for COMPUTER and HOST. [Register snapshots](Drivers/TPS25751/snapshot.c) validate counted reads and boot mode. [Contract checks](Services/pd_monitor.c) remain independent of the bus. |
 | I2C1 | [U82 TCA9535](Drivers/TCA9535/tca9535.c) | Read-only sensing. No output latch writes, phantom enable or HOST grant. |
 | XSPI | U88 W25Q512JV | Boot peripheral initialization only. Flash operations and recovery sequencing remain open. |
-| SDMMC | U3 ESP32-C5 | Pin and peripheral configuration. Runtime mailbox transport remains open. |
+| SDMMC | U3 ESP32-C5 | [CMD52 adapter](Drivers/ESP32C5/c5_sdio.c) for SDMMC1 function 1 and [heartbeat and STATUS exchange](Services/radio_status_service.c). The driver expects enumeration and function enable first. Boot holds PG6 low. Live discovery, scheduling and control traffic remain open. |
 | USB HOST | Accessory port | Host controller initialization. Class enumeration, storage, MIDI and audio streaming remain open. |
 | ADC, timer and GPIO | Fan, temperature, recovery and STATUS | HAL sampling and fan control are still in the application. Pixel transmission remains open. |
 

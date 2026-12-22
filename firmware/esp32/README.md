@@ -1,6 +1,6 @@
 # ESP32 · Wi-Fi radio
 
-**Radio firmware** · MAIN U3, ESP32-C5. Open [CMakeLists.txt](CMakeLists.txt) in `firmware/esp32` with ESP-IDF 5.5.1. The application starts in [main/radio.c](main/radio.c). [sdkconfig.defaults](sdkconfig.defaults) and [partitions.csv](partitions.csv) belong to this build. The radio reads the [STM32 status format](../stm32/Policy/front_status.h). The STM32 owns the grant.
+**Radio firmware** · MAIN U3, ESP32-C5. Open [CMakeLists.txt](CMakeLists.txt) in `firmware/esp32` with ESP-IDF 5.5.1. The application starts in [main/radio.c](main/radio.c). [sdkconfig.defaults](sdkconfig.defaults) and [partitions.csv](partitions.csv) belong to this build. The radio reads the [STM32 status format](../../protocol/radio_status.h). The STM32 owns the grant.
 
 [All three firmware projects](../README.md) · [STM32 supervisor](../stm32/README.md) · [Desktop software](../../software/README.md)
 
