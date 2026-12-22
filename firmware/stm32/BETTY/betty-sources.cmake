@@ -27,10 +27,11 @@ else()
     set(policy "${CMAKE_CURRENT_LIST_DIR}/../Policy")
     set(drivers "${CMAKE_CURRENT_LIST_DIR}/../Drivers")
     target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE "${policy}" "${drivers}" "${services}")
-    foreach(device FPGA DP83867 TPS25751 TCA9535 PGA2500 Cirrus)
+    foreach(device FPGA DP83867 TPS25751 TCA9535 PGA2500 Cirrus Cooling)
         target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE "${drivers}/${device}")
     endforeach()
     target_sources(${CMAKE_PROJECT_NAME} PRIVATE
+        "${drivers}/Cooling/cooling_hal.c"
         "${drivers}/Cirrus/cirrus.c" "${drivers}/Cirrus/cirrus_hal.c"
         "${drivers}/FPGA/live_spi.c" "${drivers}/FPGA/fpga_hal.c"
         "${drivers}/DP83867/phy.c" "${drivers}/TPS25751/tps25751.c" "${drivers}/TPS25751/snapshot.c"

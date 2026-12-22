@@ -24,7 +24,7 @@ cmake -P firmware/stm32/verify-arm.cmake
 python -B scripts/firmware/stm32/pins/check_pins.py
 ```
 
-Use Arm GNU, CMake and Ninja. Boot and Appli are separate build targets and overlap in internal flash. Never flash them as a pair. Appli now links HAL_HCD_Init and excludes the STM32 device stack. PM5/PM6 serve HOST only. The current pin evidence covers 60 assigned signals including SWD. Retain STM32H7S3L8 while evaluating storage, DMA, audio and recovery. The host-mode Debug application uses 56,968 of 65,536 internal flash bytes, leaving 8,568 bytes. The linker reports 5,040 bytes of RAM and 1,536 bytes of DTCM allocated. These figures exclude runtime stack peaks, future class buffers and unreferenced functions removed by the linker, including the PGA2500 and converter transactions. Repeat size and RAM high-water checks with the actual USB classes before considering a smaller device.
+Use Arm GNU, CMake and Ninja. Boot and Appli are separate build targets and overlap in internal flash. Never flash them as a pair. Appli now links HAL_HCD_Init and excludes the STM32 device stack. PM5/PM6 serve HOST only. The current pin evidence covers 60 assigned signals including SWD. Retain STM32H7S3L8 while evaluating storage, DMA, audio and recovery. The host-mode Debug application uses 57,144 of 65,536 internal flash bytes, leaving 8,392 bytes. The linker reports 5,040 bytes of RAM and 1,536 bytes of DTCM allocated. These figures exclude runtime stack peaks, future class buffers and unreferenced functions removed by the linker, including the PGA2500 and converter transactions. Repeat size and RAM high-water checks with the actual USB classes before considering a smaller device.
 
 ## STM32 device map
 
@@ -32,6 +32,7 @@ Keep the CubeMX vendor tree in BETTY/Drivers. The application owns Drivers along
 
 | Interface | Device and driver | Current scope |
 | --- | --- | --- |
+| TIM4, EXTI11, ADC2 | [Fan and inlet sensor](Drivers/Cooling/cooling_hal.c) | Counts tach edges, inverts PWM for U90 and samples the probe. [Cooling policy](Policy/cooling.c) evaluates faults and requests full speed during qualification. |
 | SPI1 | [U1 FPGA](Drivers/FPGA/live_spi.c) | Eight-byte framed exchange and coherent register snapshot. [HAL adapter](Drivers/FPGA/fpga_hal.c) owns the transfer. |
 | Via U1 | [U20 DP83867](Drivers/DP83867/phy.c) | MDIO over FPGA registers. Link supervision runs separately from network audio. |
 | SPI2 | [Twelve PGA2500 preamps](Drivers/PGA2500/pga2500.c) | Two six-device chains. Each update sends 96 clocks twice and verifies the second response. Gain and GPO requests require a complete bank image. Caller must keep the external inhibit asserted on failure. No automatic writes at startup. |

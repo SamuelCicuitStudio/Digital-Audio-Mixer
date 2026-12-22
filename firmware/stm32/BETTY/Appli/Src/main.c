@@ -33,6 +33,7 @@
 #include "control.h"
 #include "front_status.h"
 #include "cooling.h"
+#include "cooling_hal.h"
 #include "live_spi.h"
 #include "fpga_hal.h"
 #include "tps25751.h"
@@ -74,9 +75,7 @@ static volatile uint32_t live_probe_power, live_probe_limited;
 /* Inspection only until the supervised radio command service is integrated. */
 static volatile enum setup_action last_setup_action;
 
-static volatile uint32_t tach_edges;
 static struct cooling fan;
-static bool cooling_hw;
 static volatile struct cooling fan_telemetry;
 static volatile struct plan load_request;
 static volatile struct dc_monitor dc_telemetry;
@@ -114,23 +113,16 @@ void betty_live_probe(void)
 
 void HAL_GPIO_EXTI_Callback(uint16_t pin)
 {
-  if (pin == FAN_TACH_Pin) ++tach_edges;
+  cooling_tach_edge(pin);
 }
 
 static void sample_bay(uint32_t now)
 {
   if (fan.started && now - fan.sampled_ms < 100u) return;
   uint16_t adc = 0;
-  bool ok = cooling_hw && HAL_ADC_Start(&hadc2) == HAL_OK;
-  if (ok) {
-    ok = HAL_ADC_PollForConversion(&hadc2, 2) == HAL_OK;
-    if (ok) adc = (uint16_t)HAL_ADC_GetValue(&hadc2);
-    if (HAL_ADC_Stop(&hadc2) != HAL_OK) ok = false;
-  }
-  betty_cooling_sample(&fan, now, tach_edges, adc, ok, false);
-  // U90 inverts PWM1. CCR1=0 holds the fan at its maximum command.
-  __HAL_TIM_SET_COMPARE(&htim4, TIM_CHANNEL_1,
-      ((htim4.Init.Period + 1u) * (100u - fan.duty_pct)) / 100u);
+  bool ok = cooling_read_inlet(&adc);
+  betty_cooling_sample(&fan, now, cooling_tach_count(), adc, ok, false);
+  cooling_set_fan(fan.duty_pct);
   fan_telemetry = fan;
   static struct dc_monitor dc;
   struct u82_port1 port = {0};
@@ -196,8 +188,7 @@ int main(void)
   MX_ADC2_Init();
   MX_TIM4_Init();
   /* USER CODE BEGIN 2 */
-  cooling_hw = HAL_TIM_PWM_Start(&htim4, TIM_CHANNEL_1) == HAL_OK &&
-      HAL_ADCEx_Calibration_Start(&hadc2, ADC_SINGLE_ENDED) == HAL_OK;
+  (void)cooling_hw_start();
 
   /* USER CODE END 2 */
 
