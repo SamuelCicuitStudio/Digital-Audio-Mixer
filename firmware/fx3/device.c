@@ -160,6 +160,7 @@ int main(void)
     CyU3PIoMatrixConfig_t pins = {
         .isDQ32Bit = CyFalse,
         .useSpi = CyTrue,
+        .useI2C = CyTrue,
         .lppMode = CY_U3P_IO_MATRIX_LPP_SPI_ONLY
     };
     CyU3PSysClockConfig_t sys={

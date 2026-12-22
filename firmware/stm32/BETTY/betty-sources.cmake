@@ -21,6 +21,9 @@ else()
     foreach(module adc adc_ex i2c i2c_ex tim tim_ex)
         betty_add_generated(STM32_Drivers "${hal_dir}/stm32h7rsxx_hal_${module}.c")
     endforeach()
+    # Keep the target/listen HAL within the internal flash budget in Debug.
+    set_property(SOURCE "${hal_dir}/stm32h7rsxx_hal_i2c.c"
+        TARGET_DIRECTORY STM32_Drivers APPEND PROPERTY COMPILE_OPTIONS "$<$<CONFIG:Debug>:-Os>")
     include("${CMAKE_CURRENT_LIST_DIR}/../../../protocol/control-wire.cmake")
     betty_control_wire(${CMAKE_PROJECT_NAME})
     set(services "${CMAKE_CURRENT_LIST_DIR}/../Services")
@@ -31,6 +34,7 @@ else()
         target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE "${drivers}/${device}")
     endforeach()
     target_sources(${CMAKE_PROJECT_NAME} PRIVATE
+        "${drivers}/FX3/fx_target.c"
         "${drivers}/Cooling/cooling_hal.c"
         "${drivers}/Cirrus/cirrus.c" "${drivers}/Cirrus/cirrus_hal.c"
         "${drivers}/FPGA/live_spi.c" "${drivers}/FPGA/fpga_hal.c"

@@ -20,7 +20,7 @@ if(CMAKE_CROSSCOMPILING)
               "${FX3_SDK}" "${gpif}"
       DEPENDS ../../scripts/firmware/fx3/gpif.py ../../fpga/contracts/fx3.csv
               "${FX3_SDK}/GPIFII Designer/bin/cyconsoletool.exe" VERBATIM)
-  add_executable(betty_fx3_check device.c endpoints.c gpif.c "${gpif}/betty_gpif.h"
+  add_executable(betty_fx3_check device.c endpoints.c supervisor_bus.c gpif.c "${gpif}/betty_gpif.h"
                  "${fw}/cyfx_gcc_startup.S" "${fw}/cyfxtx.c")
   target_include_directories(betty_fx3_check PRIVATE "${gpif}")
   set_target_properties(betty_fx3_check PROPERTIES SUFFIX ".elf" C_STANDARD 11)
@@ -28,7 +28,7 @@ if(CMAKE_CROSSCOMPILING)
   target_compile_options(betty_fx3_check PRIVATE -mcpu=arm926ej-s -marm -fshort-wchar)
   target_compile_definitions(betty_fx3_check PRIVATE CYU3P_FX3=1 __CYU3P_TX__=1 TX_ENABLE_EVENT_TRACE)
   target_include_directories(betty_fx3_check SYSTEM PRIVATE "${api}/inc")
-  target_link_options(betty_fx3_check PRIVATE -Wl,-u,fx_attach,-u,fx_service -nostartfiles -Wl,-e,CyU3PFirmwareEntry
+  target_link_options(betty_fx3_check PRIVATE -Wl,-u,fx_attach,-u,fx_service,-u,fx_bus_start,-u,fx_bus_exchange -nostartfiles -Wl,-e,CyU3PFirmwareEntry
                       "-T${fw}/fx3.ld" -Wl,-Map=betty_fx3_check.map)
   target_link_libraries(betty_fx3_check PRIVATE fx3_stream -Wl,--start-group
       "${api}/fx3_release/libcyu3sport.a" "${api}/fx3_release/libcyu3lpp.a"

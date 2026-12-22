@@ -34,6 +34,8 @@
 #include "front_status.h"
 #include "cooling.h"
 #include "cooling_hal.h"
+#include "FX3/fx_target.h"
+#include "fx_supervisor_service.h"
 #include "live_spi.h"
 #include "fpga_hal.h"
 #include "tps25751.h"
@@ -116,6 +118,18 @@ void HAL_GPIO_EXTI_Callback(uint16_t pin)
   cooling_tach_edge(pin);
 }
 
+// Interrupt reads the published slot only. The main loop owns updates.
+static struct fx_decision fx_slots[2];
+static volatile unsigned fx_slot;
+static volatile struct fx_request fx_request_seen;
+static bool supervisor_response(const uint8_t *query,uint8_t *reply,uint32_t now)
+{
+  struct fx_request q;
+  if (!fx_parse_query(query,FX_QUERY,&q)) return false;
+  fx_request_seen=q;
+  return fx_answer(&fx_slots[fx_slot],now,query,FX_QUERY,reply);
+}
+
 static void sample_bay(uint32_t now)
 {
   if (fan.started && now - fan.sampled_ms < 100u) return;
@@ -140,6 +154,12 @@ static void sample_bay(uint32_t now)
   const uint32_t start = HAL_GetTick();
   bool fresh = requested.fpga && !watchdog.tripped &&
                betty_live_read_snapshot(&status, live_exchange, &hspi1);
+  // Qualification stays false until real board evidence is available.
+  unsigned next = fx_slot ^ 1u;
+  fx_slots[next]=(struct fx_decision){.plan=requested,.fpga=status,.sampled_ms=start,
+                                     .qualified=false};
+  __DMB();
+  fx_slot=next;
   bool level = betty_watchdog_level(&watchdog, &requested, status.power_lease,
       status.limited_lease, start, HAL_GetTick(), fresh);
   HAL_GPIO_WritePin(MCU_WDI_GPIO_Port, MCU_WDI_Pin, level ? GPIO_PIN_SET : GPIO_PIN_RESET);
@@ -190,6 +210,7 @@ int main(void)
   MX_I2C2_Init();
   /* USER CODE BEGIN 2 */
   (void)cooling_hw_start();
+  (void)fx_target_start(supervisor_response);
 
   /* USER CODE END 2 */
 
@@ -200,6 +221,7 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+    fx_target_rearm();
     sample_bay(HAL_GetTick());
     if (pd_probe_requested) {
       pd_probe_requested = false;
