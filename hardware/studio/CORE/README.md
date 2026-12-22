@@ -43,4 +43,4 @@ The [Winbond W25Q512JV drawing](https://atta.szlcsc.com/upload/public/pdf/source
 
 The [STM32 measurements](../3dmodels/stm32.csv) cover 30 capacitors, including three shared VCAP parts. In each case pad 1 is closer to its assigned ball than the return pad. Recheck the actual loop length and escape geometry during routing.
 
-**Hold fabrication.** The [MAIN carrier](../MAIN/README.md) differs from the CORE target at 36 contacts. Geometric alignment does not establish electrical continuity.
+**Hold fabrication.** The [MAIN carrier](../MAIN/README.md) differs from the CORE target at 38 contacts. Geometric alignment does not establish electrical continuity.

@@ -646,63 +646,63 @@
   },
   "11_p00": {
    "owner": "MAIN",
-   "title": "U113",
-   "detail": "FLEX 01"
+   "title": "U113 / FLEX 01",
+   "detail": "PGA2500 MIC PRE"
   },
   "11_p01": {
    "owner": "MAIN",
-   "title": "U123",
-   "detail": "FLEX 02"
+   "title": "U123 / FLEX 02",
+   "detail": "PGA2500 MIC PRE"
   },
   "11_p02": {
    "owner": "MAIN",
-   "title": "U133",
-   "detail": "FLEX 03"
+   "title": "U133 / FLEX 03",
+   "detail": "PGA2500 MIC PRE"
   },
   "11_p03": {
    "owner": "MAIN",
-   "title": "U143",
-   "detail": "FLEX 04"
+   "title": "U143 / FLEX 04",
+   "detail": "PGA2500 MIC PRE"
   },
   "11_p04": {
    "owner": "MAIN",
-   "title": "U153",
-   "detail": "FLEX 05"
+   "title": "U153 / FLEX 05",
+   "detail": "PGA2500 MIC PRE"
   },
   "11_p05": {
    "owner": "MAIN",
-   "title": "U163",
-   "detail": "FLEX 06"
+   "title": "U163 / FLEX 06",
+   "detail": "PGA2500 MIC PRE"
   },
   "11_p10": {
    "owner": "MAIN",
-   "title": "U173",
-   "detail": "FLEX 07"
+   "title": "U173 / FLEX 07",
+   "detail": "PGA2500 MIC PRE"
   },
   "11_p11": {
    "owner": "MAIN",
-   "title": "U183",
-   "detail": "FLEX 08"
+   "title": "U183 / FLEX 08",
+   "detail": "PGA2500 MIC PRE"
   },
   "11_p12": {
    "owner": "MAIN",
-   "title": "U193",
-   "detail": "FLEX 09"
+   "title": "U193 / FLEX 09",
+   "detail": "PGA2500 MIC PRE"
   },
   "11_p13": {
    "owner": "MAIN",
-   "title": "U203",
-   "detail": "FLEX 10"
+   "title": "U203 / FLEX 10",
+   "detail": "PGA2500 MIC PRE"
   },
   "11_p14": {
    "owner": "MAIN",
-   "title": "U213",
-   "detail": "FLEX 11"
+   "title": "U213 / FLEX 11",
+   "detail": "PGA2500 MIC PRE"
   },
   "11_p15": {
    "owner": "MAIN",
-   "title": "U223",
-   "detail": "FLEX 12"
+   "title": "U223 / FLEX 12",
+   "detail": "PGA2500 MIC PRE"
   },
   "11_ret": {
    "owner": "MAIN",
@@ -1683,6 +1683,66 @@
    "owner": "MAIN",
    "title": "R292",
    "detail": "pulldown"
+  },
+  "22_fx": {
+   "owner": "PROPOSED",
+   "title": "U96 / FX3",
+   "detail": "I2C controller / VIO5"
+  },
+  "22_buf": {
+   "owner": "PROPOSED",
+   "title": "U404 / TCA9517A",
+   "detail": "A 1.8 V / B 3.3 V"
+  },
+  "22_arr": {
+   "owner": "PROPOSED",
+   "title": "J302 / J402",
+   "detail": "Rear array"
+  },
+  "22_cpu": {
+   "owner": "CORE",
+   "title": "U2 / STM32",
+   "detail": "Target 0x32"
+  },
+  "22_r700": {
+   "owner": "PROPOSED",
+   "title": "R700",
+   "detail": "4K7 / 1V8"
+  },
+  "22_r702": {
+   "owner": "PROPOSED",
+   "title": "R702",
+   "detail": "4K7 / 3V3"
+  },
+  "22_r701": {
+   "owner": "PROPOSED",
+   "title": "R701",
+   "detail": "4K7 / 1V8"
+  },
+  "22_r703": {
+   "owner": "PROPOSED",
+   "title": "R703",
+   "detail": "4K7 / 3V3"
+  },
+  "22_step0": {
+   "owner": "SYSTEM",
+   "title": "1 / ENUMERATE",
+   "detail": "Role and budget"
+  },
+  "22_step1": {
+   "owner": "SYSTEM",
+   "title": "2 / CONFIGURE",
+   "detail": "HS or SS link"
+  },
+  "22_step2": {
+   "owner": "SYSTEM",
+   "title": "3 / STREAM",
+   "detail": "FPGA lease"
+  },
+  "22_step3": {
+   "owner": "SYSTEM",
+   "title": "4 / REVOKE",
+   "detail": "Loss or expiry"
   }
  },
  "pages": [
@@ -6907,7 +6967,7 @@
   {
    "title": "I2C BLOCK DIAGRAM",
    "note": [
-    "Seven-bit addresses follow the expander straps. Confirm U5 and U40 addresses against the programmed images before release.",
+    "I2C1 / PD and expanders. See sheet 22 for FX3 I2C2. Confirm U5 and U40 addresses against their programmed images.",
     "J401 to J301 carries PD_SCL on E39 and PD_SDA on E33. U5 owns the independent EEPROM bus. Its boot image remains unapproved.",
     "U106 buffers the switched HOST branch on sheet 20. U103 uses 0x20. U82 moves to 0x24. Confirm both after cold boot."
    ],
@@ -8064,7 +8124,7 @@
   {
    "title": "SPI AND SERIAL FLASH",
    "note": [
-    "SPI2 uses two six-device chains. Never select both at once. U76 gates the selected return onto AFE_MISO.",
+    "STM32 SPI2 sets microphone gain through two chains of six PGA2500 preamps. Select one chain at a time. U76 returns its data to AFE_MISO.",
     "SPI4 shares SCK, MOSI and MISO across the four converters with individual selects. Labels below give the J401 / J301 contact names.",
     "Clock and data lanes are bundled where shown. Chip selects marked _N are active low."
    ],
@@ -8138,73 +8198,73 @@
     "11_p00": [
      493,
      713,
-     123,
+     140,
      87
     ],
     "11_p01": [
      657,
      713,
-     123,
+     140,
      87
     ],
     "11_p02": [
      821,
      713,
-     123,
+     140,
      87
     ],
     "11_p03": [
      985,
      713,
-     123,
+     140,
      87
     ],
     "11_p04": [
      1149,
      713,
-     123,
+     140,
      87
     ],
     "11_p05": [
      1313,
      713,
-     123,
+     140,
      87
     ],
     "11_p10": [
      493,
      851,
-     123,
+     140,
      87
     ],
     "11_p11": [
      657,
      851,
-     123,
+     140,
      87
     ],
     "11_p12": [
      821,
      851,
-     123,
+     140,
      87
     ],
     "11_p13": [
      985,
      851,
-     123,
+     140,
      87
     ],
     "11_p14": [
      1149,
      851,
-     123,
+     140,
      87
     ],
     "11_p15": [
      1313,
      851,
-     123,
+     140,
      87
     ],
     "11_ret": [
@@ -8546,7 +8606,7 @@
       "11_p00",
       "R",
       778,
-      "DO"
+      "SDO"
      ],
      "targets": [
       [
@@ -8554,7 +8614,7 @@
         "11_p01",
         "L",
         778,
-        "DI"
+        "SDI"
        ],
        []
       ]
@@ -8566,7 +8626,7 @@
       "11_p01",
       "R",
       778,
-      "DO"
+      "SDO"
      ],
      "targets": [
       [
@@ -8574,7 +8634,7 @@
         "11_p02",
         "L",
         778,
-        "DI"
+        "SDI"
        ],
        []
       ]
@@ -8586,7 +8646,7 @@
       "11_p02",
       "R",
       778,
-      "DO"
+      "SDO"
      ],
      "targets": [
       [
@@ -8594,7 +8654,7 @@
         "11_p03",
         "L",
         778,
-        "DI"
+        "SDI"
        ],
        []
       ]
@@ -8606,7 +8666,7 @@
       "11_p03",
       "R",
       778,
-      "DO"
+      "SDO"
      ],
      "targets": [
       [
@@ -8614,7 +8674,7 @@
         "11_p04",
         "L",
         778,
-        "DI"
+        "SDI"
        ],
        []
       ]
@@ -8626,7 +8686,7 @@
       "11_p04",
       "R",
       778,
-      "DO"
+      "SDO"
      ],
      "targets": [
       [
@@ -8634,7 +8694,7 @@
         "11_p05",
         "L",
         778,
-        "DI"
+        "SDI"
        ],
        []
       ]
@@ -8646,7 +8706,7 @@
       "11_p10",
       "R",
       916,
-      "DO"
+      "SDO"
      ],
      "targets": [
       [
@@ -8654,7 +8714,7 @@
         "11_p11",
         "L",
         916,
-        "DI"
+        "SDI"
        ],
        []
       ]
@@ -8666,7 +8726,7 @@
       "11_p11",
       "R",
       916,
-      "DO"
+      "SDO"
      ],
      "targets": [
       [
@@ -8674,7 +8734,7 @@
         "11_p12",
         "L",
         916,
-        "DI"
+        "SDI"
        ],
        []
       ]
@@ -8686,7 +8746,7 @@
       "11_p12",
       "R",
       916,
-      "DO"
+      "SDO"
      ],
      "targets": [
       [
@@ -8694,7 +8754,7 @@
         "11_p13",
         "L",
         916,
-        "DI"
+        "SDI"
        ],
        []
       ]
@@ -8706,7 +8766,7 @@
       "11_p13",
       "R",
       916,
-      "DO"
+      "SDO"
      ],
      "targets": [
       [
@@ -8714,7 +8774,7 @@
         "11_p14",
         "L",
         916,
-        "DI"
+        "SDI"
        ],
        []
       ]
@@ -8726,7 +8786,7 @@
       "11_p14",
       "R",
       916,
-      "DO"
+      "SDO"
      ],
      "targets": [
       [
@@ -8734,7 +8794,7 @@
         "11_p15",
         "L",
         916,
-        "DI"
+        "SDI"
        ],
        []
       ]
@@ -8754,7 +8814,7 @@
         "11_p00",
         "L",
         778,
-        "DI"
+        "SDI"
        ],
        [
         [
@@ -8772,7 +8832,7 @@
         "11_p10",
         "L",
         916,
-        "DI"
+        "SDI"
        ],
        [
         [
@@ -8793,7 +8853,7 @@
       "11_p05",
       "R",
       778,
-      "DO"
+      "SDO"
      ],
      "targets": [
       [
@@ -8813,7 +8873,7 @@
       "11_p15",
       "R",
       916,
-      "DO"
+      "SDO"
      ],
      "targets": [
       [
@@ -8948,7 +9008,7 @@
      540,
      997,
      850,
-     "PGA2500 chains / A16 SCK shared / A23 left select / A18 right select",
+     "Preamp control only / A16 SCK / A23 FLEX 01-06 / A18 FLEX 07-12",
      "#7A287F",
      17,
      "left",
@@ -16923,6 +16983,378 @@
      "rail": "GND"
     }
    }
+  },
+  {
+   "title": "COMPUTER / I2C2 SUPERVISOR AND AUDIO PERMISSION",
+   "devices": {
+    "22_fx": [
+     42,
+     285,
+     258,
+     267
+    ],
+    "22_buf": [
+     649,
+     285,
+     243,
+     267
+    ],
+    "22_arr": [
+     1225,
+     285,
+     158,
+     267
+    ],
+    "22_cpu": [
+     1460,
+     285,
+     175,
+     267
+    ],
+    "22_r700": [
+     342,
+     119,
+     130,
+     112
+    ],
+    "22_r702": [
+     926,
+     119,
+     130,
+     112
+    ],
+    "22_r701": [
+     485,
+     119,
+     130,
+     112
+    ],
+    "22_r703": [
+     1066,
+     119,
+     130,
+     112
+    ],
+    "22_step0": [
+     42,
+     717,
+     321,
+     230
+    ],
+    "22_step1": [
+     462,
+     717,
+     321,
+     230
+    ],
+    "22_step2": [
+     882,
+     717,
+     321,
+     230
+    ],
+    "22_step3": [
+     1302,
+     717,
+     321,
+     230
+    ]
+   },
+   "nets": [
+    {
+     "family": "1V8",
+     "state": "hold",
+     "source": [
+      "22_fx",
+      "R",
+      398,
+      "D9 / FX_SCL"
+     ],
+     "targets": [
+      [
+       [
+        "22_buf",
+        "L",
+        398,
+        "2 / SCLA"
+       ],
+       []
+      ],
+      [
+       [
+        "22_r700",
+        "B",
+        407,
+        ""
+       ],
+       [
+        [
+         407,
+         398
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "family": "3V3",
+     "state": "hold",
+     "source": [
+      "22_buf",
+      "R",
+      398,
+      "7 / SCLB"
+     ],
+     "targets": [
+      [
+       [
+        "22_arr",
+        "L",
+        398,
+        "F10"
+       ],
+       []
+      ],
+      [
+       [
+        "22_r702",
+        "B",
+        991,
+        ""
+       ],
+       [
+        [
+         991,
+         398
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "family": "3V3",
+     "state": "hold",
+     "source": [
+      "22_arr",
+      "R",
+      398,
+      "F10"
+     ],
+     "targets": [
+      [
+       [
+        "22_cpu",
+        "L",
+        398,
+        "PB10 / SCL"
+       ],
+       []
+      ]
+     ]
+    },
+    {
+     "family": "1V8",
+     "state": "hold",
+     "source": [
+      "22_fx",
+      "R",
+      500,
+      "D10 / FX_SDA"
+     ],
+     "targets": [
+      [
+       [
+        "22_buf",
+        "L",
+        500,
+        "3 / SDAA"
+       ],
+       []
+      ],
+      [
+       [
+        "22_r701",
+        "B",
+        550,
+        ""
+       ],
+       [
+        [
+         550,
+         500
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "family": "3V3",
+     "state": "hold",
+     "source": [
+      "22_buf",
+      "R",
+      500,
+      "6 / SDAB"
+     ],
+     "targets": [
+      [
+       [
+        "22_arr",
+        "L",
+        500,
+        "F9"
+       ],
+       []
+      ],
+      [
+       [
+        "22_r703",
+        "B",
+        1131,
+        ""
+       ],
+       [
+        [
+         1131,
+         500
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "family": "3V3",
+     "state": "hold",
+     "source": [
+      "22_arr",
+      "R",
+      500,
+      "F9"
+     ],
+     "targets": [
+      [
+       [
+        "22_cpu",
+        "L",
+        500,
+        "PB11 / SDA"
+       ],
+       []
+      ]
+     ]
+    },
+    {
+     "family": "control",
+     "state": "hold",
+     "source": [
+      "22_step0",
+      "R",
+      908,
+      ""
+     ],
+     "targets": [
+      [
+       [
+        "22_step1",
+        "L",
+        908,
+        ""
+       ],
+       []
+      ]
+     ]
+    },
+    {
+     "family": "control",
+     "state": "hold",
+     "source": [
+      "22_step1",
+      "R",
+      908,
+      ""
+     ],
+     "targets": [
+      [
+       [
+        "22_step2",
+        "L",
+        908,
+        ""
+       ],
+       []
+      ]
+     ]
+    },
+    {
+     "family": "control",
+     "state": "hold",
+     "source": [
+      "22_step2",
+      "R",
+      908,
+      ""
+     ],
+     "targets": [
+      [
+       [
+        "22_step3",
+        "L",
+        908,
+        ""
+       ],
+       []
+      ]
+     ]
+    }
+   ],
+   "symbols": {},
+   "text": [
+    [
+     54,
+     853,
+     294,
+     "Clock locked",
+     "#101725",
+     18,
+     "center",
+     true
+    ],
+    [
+     474,
+     853,
+     294,
+     "New token",
+     "#101725",
+     18,
+     "center",
+     true
+    ],
+    [
+     894,
+     853,
+     294,
+     "Token matches",
+     "#101725",
+     18,
+     "center",
+     true
+    ],
+    [
+     1314,
+     853,
+     294,
+     "Flush and detach",
+     "#101725",
+     18,
+     "center",
+     true
+    ]
+   ],
+   "note": [
+    "C3 target. U404 and R700 to R703 await MAIN export. Confirm the rise time at 100 kHz and isolation with either rail off.",
+    "C900 at U404.1 and C901 at U404.8 are 100 nF each. EN pin 5 uses 3V3. Return pin 4 to GND.",
+    "Arrows follow the initiating controller. SDA carries requests and replies. FX_READY reports GPIF readiness only."
+   ]
   }
  ],
  "colors": {
@@ -17511,6 +17943,29 @@
     "21_and",
     "21_buck",
     "21_div"
+   ]
+  },
+  {
+   "subject": "COMPUTER / I2C2 SUPERVISOR AND AUDIO PERMISSION",
+   "question": "How does FX3 request a stream without blocking USB audio?",
+   "reason": "Dedicated level translation and separate enumeration and stream approval.",
+   "decision": "draw",
+   "pages": [
+    "COMPUTER / I2C2 SUPERVISOR AND AUDIO PERMISSION"
+   ],
+   "separate": [
+    "22_fx",
+    "22_buf",
+    "22_arr",
+    "22_cpu",
+    "22_r700",
+    "22_r702",
+    "22_r701",
+    "22_r703",
+    "22_step0",
+    "22_step1",
+    "22_step2",
+    "22_step3"
    ]
   }
  ]

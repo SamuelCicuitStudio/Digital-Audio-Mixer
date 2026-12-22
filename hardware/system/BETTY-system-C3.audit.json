@@ -1,12 +1,12 @@
 {
   "sha256": {
-    "../controller/contacts.csv": "0f2c33a6a11bbfdadbeb94819e161f696c4f49b4d1051e45c8bc977bf160b09e",
+    "../controller/contacts.csv": "752b316191a76ee0bb54c76edabcdcabc7c7a63ed431cdc123b2ab5765e5d36d",
     "../studio/USB/W08.csv": "e2f78c5e991b0cc7f696475460d52307c342ed0cb0cfe963f4bbe681bbad375a",
     "../../fpga/contracts/fx3.csv": "f33ccd7be7238a80c150c7d23d6cd45e156fa22fbece7afe3b3001c04676d5b4",
     "../../docs/architecture/HOST-TRANSPORT.md": "d0beea5253dda0212326a8046ed7bba52b2c08e112c9dce0428d2ad024537e12",
     "../../docs/architecture/CONTROL-PLAN.md": "3a9127c5a1b4c90a784b0ea090a6839605c0174ea6680458f4dc5404d52b687f",
-    "../../docs/architecture/USB-POWER.md": "fd2c7e50dab08b17af43851784cee79bbdfbfd11500d87372789eaf6f032f9ea",
-    "../../firmware/stm32/Policy/power_policy.c": "06bf15d9dd2af53226113877057aaba5f61980d63519fb57624c9189c826046d",
+    "../../docs/architecture/USB-POWER.md": "a9cbc0c0a2074a38f6056cb16844ebdb98f2b3d732196da581ab5b0fcdd7812f",
+    "../../firmware/stm32/Policy/power_policy.c": "e70ed44f18feec346d5cfe96a86ae313c2dc98d06c38b6c613b1b86a9120e807",
     "../../fpga/experiments/power/betty_power_lease.v": "c79ef8159f0c863075c617960510d1856eb096b83573a74738ed042d59d947a7",
     "../../mechanical/docs/BOARD-FIT.md": "e40b0e179e63006d40c91bfe175ecda7f88bc3dab6425d33c4a61e1912e5be98",
     "../power/usb-budget.csv": "b583f0be88b415785a2412f7a9513933eccd6e5c6cd300d35d13b3d585653d3e",
@@ -20,8 +20,8 @@
     "../../firmware/fx3/stream.c": "bb82a5ca445af77ff91739ce059ad56c18b797fc4d664a792e13ea7ee4f6a982",
     "../../firmware/fx3/uac2.c": "de63eae2b81cf60bbe9ddac5e9738dca38c00418698de38531c249e1f7a2c57b",
     "../../software/BETTY-Audio/src/usb/packets.hpp": "6d609947f4750284309a8792ced9f99c89858742965ba2efda750c49c9cd3d0e",
-    "../source/BETTY-MAIN.json": "c734a02b90825bc89d5acbb9633e2130d7fa012b499bad350c3fd89cd0e10fb7",
-    "../controller/fx3-package.csv": "7911123ea7c0baa9817db34c021c4221ef593f12cba1e6f1f21be9adbe0a274f",
+    "../source/BETTY-MAIN.json": "180d5f9ac73523532c5d7274aec954eb98ceda62dad2f5a9e39f3cb579c7a12a",
+    "../controller/fx3-package.csv": "e4ff3f97b5032ee475203393681ddff3439d5d1344692339947630c1bbfcdb23",
     "../controller/fx3-bypass.csv": "888c0f524490c3af816b6a2820ffc56532be201e6c74847295d15690f8a22a99",
     "../power/u85-policy.json": "8fc6046f4f6c6c716eb155f72802dce662204bce15c9369dcc5f355deda32a30",
     "../power/u104-policy.json": "a78ff0669ee89ceae0e2fdf0ab4e686f9b492c893528cac891e3f9f0d55094dc",
@@ -671,6 +671,29 @@
         "21_buck",
         "21_div"
       ]
+    },
+    {
+      "subject": "COMPUTER / I2C2 SUPERVISOR AND AUDIO PERMISSION",
+      "question": "How does FX3 request a stream without blocking USB audio?",
+      "reason": "Dedicated level translation and separate enumeration and stream approval.",
+      "decision": "draw",
+      "pages": [
+        "COMPUTER / I2C2 SUPERVISOR AND AUDIO PERMISSION"
+      ],
+      "separate": [
+        "22_fx",
+        "22_buf",
+        "22_arr",
+        "22_cpu",
+        "22_r700",
+        "22_r702",
+        "22_r701",
+        "22_r703",
+        "22_step0",
+        "22_step1",
+        "22_step2",
+        "22_step3"
+      ]
     }
   ],
   "symbols": [
@@ -881,8 +904,9 @@
     "COMPUTER / VBUS DETECTION AND FX3 ATTACH",
     "HOST / AC GRANT, POWER AND PD STARTUP",
     "HOST / LOSS OF AC AND RESTART INHIBIT",
+    "COMPUTER / I2C2 SUPERVISOR AND AUDIO PERMISSION",
     "Cable contact review"
   ],
-  "pdfSHA256": "9e66423c1742b539b2a2a0da9a32b439549ac5b6c30e3f823dc22dcf4415758d",
-  "manifestSHA256": "cbf3e682d768061683b78f0028babdaff794158b191b947a68c396449c58980c"
+  "pdfSHA256": "37feeb302273d9645511da3ce2fdc83ed2087a12d282b6efa62990dc8e2856c7",
+  "manifestSHA256": "60a01114f69e2aafc99684f3a240115d68ee971ece63ab9121e4d2e25eb580f7"
 }

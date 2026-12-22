@@ -1,6 +1,6 @@
 # BETTY system diagrams
 
-[Open the 22-page book](BETTY-system-C3.pdf) | [Editable manifest](BETTY-system.json) | [Evidence report](BETTY-system-C3.audit.json) | [Rating sources](current-sources.md)
+[Open the 23-page book](BETTY-system-C3.pdf) | [Editable manifest](BETTY-system.json) | [Evidence report](BETTY-system-C3.audit.json) | [Rating sources](current-sources.md)
 
 The book spans seven custom boards and the purchased supply. Follow one subject per sheet. A dot joins branches. Dashed paths are on hold. The timing charts show required event order with unequal intervals. They do not establish measured startup times or a working board.
 
@@ -16,7 +16,7 @@ The book spans seven custom boards and the purchased supply. Follow one subject 
 | [8](BETTY-system-C3.pdf#page=8) | Which functions survive a fault? |
 | [9](BETTY-system-C3.pdf#page=9) | Which source drives each clock domain? |
 | [10](BETTY-system-C3.pdf#page=10) | What biases each I2C bus and who owns startup? |
-| [11](BETTY-system-C3.pdf#page=11) | Which selected device supplies each serial return? |
+| [11](BETTY-system-C3.pdf#page=11) | How does STM32 SPI2 control the twelve PGA2500 microphone preamps and select a return? |
 | [12](BETTY-system-C3.pdf#page=12) | Where does every FLEX input reach the FPGA? |
 | [13](BETTY-system-C3.pdf#page=13) | How are samples processed and routed? |
 | [14](BETTY-system-C3.pdf#page=14) | How does each jack choose line or mono headphones? |
@@ -27,7 +27,8 @@ The book spans seven custom boards and the purchased supply. Follow one subject 
 | [19](BETTY-system-C3.pdf#page=19) | How does COMPUTER unplug disconnect E11 even while AC keeps the mixer running? |
 | [20](BETTY-system-C3.pdf#page=20) | How does an AC grant power the independent HOST controller and boot EEPROM? |
 | [21](BETTY-system-C3.pdf#page=21) | Why does a retained HOST request stay off after AC or watchdog loss? |
-| [22](BETTY-system-C3.pdf#page=22) | Which saved harness contacts match the board exports? |
+| [22](BETTY-system-C3.pdf#page=22) | How does FX3 request permission to enumerate and stream through I2C2? |
+| [23](BETTY-system-C3.pdf#page=23) | Which saved harness contacts match the board exports? |
 
 ## How to revise this book
 
@@ -39,7 +40,7 @@ The nine schematic details in this edition use explicit symbol pin mappings. Tra
 
 Do not mate USB C3 to the existing MAIN. The [saved harness](../studio/harness.csv) has 130 contact pairs across eight cables. At publication 14 W08 contacts disagree with USB C3, including five former ground returns. The [target map](../studio/USB/W08.csv) assigns J2.11 to SS_RX2_N, J2.9 and J2.8 to COMPUTER data, and J2.6 and J2.5 to HOST CC. Reconcile the opposite contacts on J108 before updating the harness. Review the physical cable, shielding, pin orientation and signal integrity separately.
 
-W13 passes the pad-name check but its function changed to COMPUTER input. W15 is a proposed independent HOST supply. It has no saved harness row. The [600 array sites](../controller/contacts.csv) are separate from this cable check. The [contact guide](../controller/contact-guide.pdf) checks both saved KiCad exports against the C3 targets. The 36 differences include 21 [FX3 signals](../../fpga/contracts/fx3.csv), 12 reserved positions, one spare GPIO and two HOST names. The revised MAIN authoring input passes the contact checks. The drawing still needs regeneration after the support circuits are complete.
+W13 passes the pad-name check but its function changed to COMPUTER input. W15 is a proposed independent HOST supply. It has no saved harness row. The [600 array sites](../controller/contacts.csv) are separate from this cable check. The [contact guide](../controller/contact-guide.pdf) checks both saved KiCad exports against the C3 targets. The 38 differences include 21 [FX3 signals](../../fpga/contracts/fx3.csv), 12 reserved positions, one spare GPIO, two I2C2 contacts and two HOST names. The revised MAIN authoring input passes the contact checks. The drawing still needs regeneration after the support circuits are complete.
 
 ## Regenerate
 

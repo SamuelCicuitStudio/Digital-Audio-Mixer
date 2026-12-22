@@ -2,7 +2,7 @@
 
 **22 December 2026 · C3 electrical target and C2 placement study.** Keep the 142 × 92 mm MAIN mounting pattern. Put the two fine-pitch BGAs, local memories and tightly coupled logic on a removable 72 × 54 mm CORE. Leave the front sockets, microphones, phantom, gain, output drivers, codecs, radio, Ethernet PHYs, mixer power, thermal control and power qualification on the carrier or their existing daughterboards. One mixer still has twelve FLEX sockets.
 
-[System diagrams](../system/BETTY-system-C3.pdf) and [600 contact targets](contacts.csv) describe the new split. The [contact guide](contact-guide.pdf) checks both saved KiCad exports against the C3 targets. It flags 36 mismatches, including two HOST label changes on J301 A48 and A49. The remaining 34 require wiring changes. The board layouts predate this revision. Reconcile MAIN and CORE before assembly.
+[System diagrams](../system/BETTY-system-C3.pdf) and [600 contact targets](contacts.csv) describe the new split. The [contact guide](contact-guide.pdf) checks both saved KiCad exports against the C3 targets. It flags 38 mismatches, including two HOST label changes on J301 A48 and A49. The remaining 36 require wiring changes, including J302.F10 and F9 for FX3 supervision. The board layouts predate this revision. Reconcile MAIN and CORE before assembly.
 
 ## Follow a signal
 
@@ -26,7 +26,7 @@
 
 ## Pin accounting
 
-The C3 [carrier check](../../scripts/hardware/controller/carrier.py) reserves U96 for the CYUSB3014-BZXI. The endpoint notation `FX3.F10` denotes U96 ball F10. The 134 distinct shared nets comprise 106 ordinary signals, 21 GPIF II signals, four supply rails and ground. J115 receives the independent W15 connection to HOST. Check the 36 MAIN connector positions including the W08 shield, both power pairs and the vacant J115.3 position against [the USB drawing](../studio/USB/README.md).
+The C3 [carrier check](../../scripts/hardware/controller/carrier.py) reserves U96 for the CYUSB3014-BZXI. The endpoint notation `FX3.F10` denotes U96 ball F10. The 134 distinct shared nets comprise 108 ordinary signals, 21 GPIF II signals, four supply rails and ground. J115 receives the independent W15 connection to HOST. Check the 36 MAIN connector positions including the W08 shield, both power pairs and the vacant J115.3 position against [the USB drawing](../studio/USB/README.md).
 
 Run `python -B scripts/hardware/controller/test_contacts.py` to exercise the checker with synthetic carrier data and deliberately incorrect connections. This test cannot qualify the actual MAIN export. The full check also protects the 5,389 terminals on 1,406 MAIN parts outside the port and supply changes. Review any change to that baseline before replacing its digest.
 
