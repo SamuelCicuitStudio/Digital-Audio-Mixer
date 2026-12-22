@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MIT
 """Exercise the generated handbook directly from disk, with the network off."""
 
+import base64
 import csv
 import json
 import re
@@ -131,6 +132,32 @@ def check_paths(page):
     )
 
 
+def check_system_gallery(page):
+    import fitz
+
+    source = "hardware/system/BETTY-system-C3.pdf"
+    with fitz.open(ROOT / source) as pdf:
+        figures = page.locator('article figure[id^="system-sheet-"]')
+        assert figures.count() == len(pdf)
+        for number, sheet in enumerate(pdf, 1):
+            anchor = f"system-sheet-{number}"
+            figure = figures.nth(number - 1)
+            assert figure.get_attribute("id") == anchor
+            target = f"#/hardware/system/README.md#{anchor}"
+            assert page.locator(f'article table a[href="{target}"]').count() == 1, target
+            assert figure.locator("a").get_attribute("href") == f"{source}#page={number}"
+            img = figure.locator("img")
+            img.scroll_into_view_if_needed()
+            img.evaluate("el => el.decode()")
+            prefix, data = img.get_attribute("src").split(",", 1)
+            assert prefix == "data:image/png;base64"
+            actual = fitz.Pixmap(base64.b64decode(data, validate=True))
+            expected = sheet.get_pixmap(alpha=False)
+            assert (actual.width, actual.height) == (expected.width, expected.height)
+            assert actual.digest == expected.digest, anchor
+        print(f"PASS {len(pdf)} offline system sheets match the PDF and page links")
+
+
 def exercise(browser, entries):
     page = browser.new_page(offline=True, viewport={"width": 1366, "height": 840})
     errors = []
@@ -175,6 +202,9 @@ def exercise(browser, entries):
         if i == 2:
             assert page.locator("#photo").get_attribute("data-angle") == "access"
     check_paths(page)
+    visit("hardware/system/README.md")
+    check_system_gallery(page)
+    fits()
     visit("data")
     topic = page.locator('#nav .navGroup[data-id="data"] .subgroup').last
     topic.locator("summary").click()

@@ -20,7 +20,7 @@ Only the dedicated native connector communicates with the ASM2464PDX. The STM32 
 
 ## How the STM32 learns about the tunnel
 
-The PC exchanges audio with the FPGA through PCIe. The STM32 needs a status report for its [source selection policy](../../firmware/stm32/Policy/live_spi.c). The [test](../../firmware/stm32/tests/live_spi.c) supplies the `tunnel` value directly. A working hardware source for that value remains unverified.
+The retired PCIe concept required a verified tunnel status signal before selecting that audio source. The current [FPGA register driver](../../firmware/stm32/Drivers/FPGA/live_spi.c) and [COMPUTER admission policy](../../firmware/stm32/Policy/computer_audio.c) serve the FX3 design. The [supervisor tests](../../firmware/stm32/tests/supervisor.c) exercise the USB permission exchange.
 
 ASMedia lists I²C, GPIO and UART and describes I²C communication with an external PD controller. That does not establish that a second device can query the bridge. The [ReThunder catalog](../../third_party/ReThunder/device/asmedia/asm2464pdx/Docs/ASM2464PDX_Docs.json) lists two PDX PDFs. Neither the catalog nor the Openchips and KiCad projects provides a verified host command guide. The available ASM2464PD document is for a different variant.
 
