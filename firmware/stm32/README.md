@@ -40,7 +40,7 @@ Keep the CubeMX vendor tree in BETTY/Drivers. The application owns Drivers along
 | SPI4 | [U30/U31 CS5308P and U32/U33 CS4308P](Drivers/Cirrus/cirrus.c) | Single-register read, write and part identification. No reset, clock, gain or converter startup profile has been approved. |
 | I2C1 | [U5 and U103 TPS25751](Drivers/TPS25751/tps25751.c) | Separate read transactions for COMPUTER and HOST. [Register snapshots](Drivers/TPS25751/snapshot.c) validate counted reads and boot mode. [Contract checks](Services/pd_monitor.c) remain independent of the bus. |
 | I2C1 | [U82 TCA9535](Drivers/TCA9535/tca9535.c) | Read-only sensing. No output latch writes, phantom enable or HOST grant. |
-| XSPI | U88 W25Q512JV | Boot peripheral initialization only. Flash operations and recovery sequencing remain open. |
+| XSPI | U88 W25Q512JV | [Boot driver](Drivers/W25Q512JV/w25q512.c) checks identity, busy status and bounded reads. Debugger only. Programming, verification of signed images and recovery sequencing remain open. |
 | SDMMC | U3 ESP32-C5 | [CMD52 adapter](Drivers/ESP32C5/c5_sdio.c) for SDMMC1 function 1 and [heartbeat and STATUS exchange](Services/radio_status_service.c). The driver expects enumeration and function enable first. Boot holds PG6 low. Live discovery, scheduling and control traffic remain open. |
 | USB HOST | Accessory port | Host controller initialization. Class enumeration, storage, MIDI and audio streaming remain open. |
 | ADC, timer and GPIO | Fan, temperature, recovery and STATUS | HAL sampling and fan control are still in the application. Pixel transmission remains open. |
@@ -78,3 +78,9 @@ The separate `host_pd_probe_requested` debugger flag reads U103 at `0x20` throug
 The [register fixture](tests/pd_monitor.c) rejects source events, role swaps, unexpected U98 configuration, active PP5V and path faults. It checks the PP3 input, both target sink contracts, interrupted exchanges, incorrect event masks, role changes, invalid positions and current mismatch. The monitor can miss a transition between reads and has no authority to enable power. The application keeps the qualification limits at zero. Independent hardware must qualify cold start, protect the power path and cut it off on a fault. See the [C3 power review](../../hardware/docs/MAIN-POWER-REVIEW.md#i2c1-addresses-and-usb-startup).
 
 [System behaviour and USB roles](../README.md) · [ESP32 radio](../esp32/README.md) · [Windows software](../../software/README.md)
+
+## Boot storage probe
+
+Use the Boot image with U88 in standard SPI mode. Set `u88_probe_address` to the byte offset and then set `u88_probe_requested` in the debugger. Wait for the loop to complete before checking `u88_probe_valid`. Ignore old bytes on failure. Successful reads put 16 bytes in `u88_probe_bytes`. The application image has no access through this driver.
+
+The [Winbond W25Q512JV datasheet](https://www.mouser.com/datasheet/2/949/W25Q512JV_SPI_RevB_06252019_KMS-2487502.pdf) identifies the IQ variant in section 8.1.1. The driver requires EF 40 20, rejects a busy device and uses 0Ch with a four-byte address and eight dummy clocks per section 8.2.13. The [host fixture](tests/storage.c) checks command fields and error handling. Check CS timing, clock rate, actual bytes and recovery from warm reset on hardware. No mode changes, erases or writes are issued.

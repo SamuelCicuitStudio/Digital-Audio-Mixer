@@ -67,6 +67,8 @@ def inputs():
         "stm32/BETTY/Boot/Src/stm32h7rsxx_hal_msp.c",
         "stm32/Drivers/FPGA/live_spi.c", "stm32/Drivers/FPGA/live_spi.h",
         "stm32/Policy/front_status.h", "stm32/Policy/computer_audio.h", "stm32/Policy/computer_audio.c",
+        "stm32/Drivers/W25Q512JV/w25q512.c", "stm32/Drivers/W25Q512JV/w25q512.h",
+        "stm32/tests/storage.c", "stm32/tests/fakes/xspi.h",
         "stm32/Drivers/ESP32C5/c5_sdio.c", "stm32/Drivers/ESP32C5/c5_sdio.h",
         "stm32/Services/radio_status_service.c", "stm32/Services/radio_status_service.h",
         "stm32/tests/radio_status.c",

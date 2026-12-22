@@ -23,6 +23,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include "w25q512.h"
 
 /* USER CODE END Includes */
 
@@ -44,6 +45,9 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
+static volatile bool u88_probe_requested, u88_probe_valid;
+static volatile uint32_t u88_probe_address;
+static volatile uint8_t u88_probe_bytes[16];
 
 /* USER CODE END PV */
 
@@ -103,6 +107,15 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+    if (u88_probe_requested) {
+      u88_probe_requested = false;
+      u88_probe_valid = false;
+      uint8_t bytes[sizeof u88_probe_bytes];
+      if (u88_read(u88_probe_address, bytes, sizeof bytes)) {
+        for (unsigned i = 0; i < sizeof bytes; ++i) u88_probe_bytes[i] = bytes[i];
+        u88_probe_valid = true;
+      }
+    }
   }
   /* USER CODE END 3 */
 }
