@@ -250,14 +250,19 @@ int main(void)
     service_supervisor();
     static struct radio_service radio;
     uint32_t radio_now = HAL_GetTick();
-    bool selected = HAL_GPIO_ReadPin(RADIO_EN_GPIO_Port, RADIO_EN_Pin) == GPIO_PIN_SET &&
-                    hsdio1.State == HAL_SDIO_STATE_READY;
+    bool enabled = HAL_GPIO_ReadPin(RADIO_EN_GPIO_Port, RADIO_EN_Pin) == GPIO_PIN_SET;
+    if (enabled && radio.card.phase == C5_POWER) {
+      hsdio1.Instance = SDMMC1;
+      HAL_SDIO_MspInit(&hsdio1);
+    } else if (!enabled && radio.card.phase != C5_POWER) {
+      HAL_SDIO_DeInit(&hsdio1);
+    }
     const struct betty_indications indications = {
       .fresh = fan.started && radio_now - fan.sampled_ms < 250u,
       .fault = fan.status == PROBE_FAULT || fan.status == FAN_FAULT || fan.status == OVER_TEMP,
       .restricted = !load_request.fpga || load_request.limited
     };
-    radio_service_tick(&radio, &hsdio1, selected, radio_now, betty_front_status(&indications));
+    radio_service_tick(&radio, &hsdio1, enabled, radio_now, betty_front_status(&indications));
     static uint32_t last_level;
     uint32_t level_now = HAL_GetTick();
     if (level_now - last_level >= 20u) {

@@ -94,6 +94,78 @@ static bool radio_poll(struct radio_link *link, c5_transfer transfer, void *bus,
     return false;
 }
 
+static unsigned commands, fail_at;
+static uint32_t response, frequency;
+uint32_t HAL_RCCEx_GetPeriphCLKFreq(unsigned clock)
+{
+    assert(clock == RCC_PERIPHCLK_SDMMC12);
+    return frequency;
+}
+HAL_StatusTypeDef SDMMC_Init(unsigned bus, SDMMC_InitTypeDef init)
+{
+    assert(bus == SDMMC1 && init.BusWide == SDMMC_BUS_WIDE_1B && init.ClockDiv == 251);
+    return HAL_OK;
+}
+HAL_StatusTypeDef SDMMC_PowerState_ON(unsigned bus)
+{
+    assert(bus == SDMMC1);
+    return HAL_OK;
+}
+uint32_t SDMMC_CmdGoIdleState(unsigned bus)
+{
+    assert(bus == SDMMC1 && !commands);
+    return ++commands == fail_at;
+}
+uint32_t SDMMC_CmdSendOperationcondition(unsigned bus, uint32_t arg, uint32_t *ocr)
+{
+    assert(bus == SDMMC1 && arg == (commands == 1 ? 0u : 1u << 20));
+    *ocr = response;
+    return ++commands == fail_at;
+}
+uint32_t SDMMC_CmdSetRelAdd(unsigned bus, uint16_t *rca)
+{
+    assert(bus == SDMMC1);
+    *rca = 0xabcd;
+    return ++commands == fail_at;
+}
+uint32_t SDMMC_CmdSelDesel(unsigned bus, uint32_t address)
+{
+    assert(bus == SDMMC1 && address == 0xabcd0000u);
+    return ++commands == fail_at;
+}
+
+static void discovery(void)
+{
+    struct mock m = {.card = {.Instance = SDMMC1}};
+    struct radio_service s = {0};
+    radio_service_tick(&s, &m, true, 0, BTY_USB);
+    assert(s.card.phase == C5_CARD_FAILED && !commands);
+    frequency = 200000001u;
+    response = 0x90100000u;
+    for (fail_at = 0; fail_at <= 5; ++fail_at) {
+        commands = 0;
+        s = (struct radio_service){0};
+        for (unsigned t = 0; t <= 6; ++t) {
+            unsigned before = commands;
+            radio_service_tick(&s, &m, true, t, BTY_USB);
+            assert(commands - before <= 1 && (t >= 2 || !commands));
+        }
+        assert(commands == (fail_at ? fail_at : 5));
+        assert(s.card.phase == (fail_at ? C5_CARD_FAILED : C5_SELECTED));
+        assert((m.card.State == HAL_SDIO_STATE_READY) == !fail_at);
+    }
+    fail_at = 0;
+    for (unsigned i = 0; i < 3; ++i) {
+        commands = 0;
+        response = i == 0 ? 0x10100000u : i == 1 ? 0x90000000u : 0x80100000u;
+        s = (struct radio_service){0};
+        for (unsigned t = 0; t <= 1001; ++t)
+            radio_service_tick(&s, &m, true, UINT32_MAX - 500 + t, BTY_USB);
+        assert(s.card.phase == C5_CARD_FAILED && !m.count);
+        assert(commands == (i ? 2u : 998u));
+    }
+}
+
 static void scheduling(void)
 {
     struct mock m = {.card = {.Instance = SDMMC1, .State = HAL_SDIO_STATE_READY},
@@ -101,6 +173,7 @@ static void scheduling(void)
     struct radio_service s = {0};
     radio_service_tick(&s, &m, false, 0, BTY_USB);
     assert(!m.count);
+    s.card.phase = C5_SELECTED;
     for (unsigned i = 0; i < 252; ++i)
         radio_service_tick(&s, &m, true, i, BTY_USB);
     assert(m.count == 8 && s.link.sampled && !s.link.present);
@@ -117,6 +190,7 @@ static void scheduling(void)
 int main(void)
 {
     startup();
+    discovery();
     scheduling();
     const uint8_t ident[] = BTY_RADIO_IDENT;
     struct mock m = {.card = {.Instance = SDMMC1}};

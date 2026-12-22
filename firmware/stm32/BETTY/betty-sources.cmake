@@ -24,14 +24,18 @@ else()
     foreach(module adc adc_ex i2c i2c_ex tim tim_ex)
         betty_add_generated(STM32_Drivers "${hal_dir}/stm32h7rsxx_hal_${module}.c")
     endforeach()
-    # Keep the target/listen HAL within the internal flash budget in Debug.
+    # Optimize bus support in Debug while preserving application debug symbols.
     set_property(SOURCE "${hal_dir}/stm32h7rsxx_hal_i2c.c" "${hal_dir}/stm32h7rsxx_hal_sdio.c"
+        "${hal_dir}/stm32h7rsxx_ll_sdmmc.c"
         TARGET_DIRECTORY STM32_Drivers APPEND PROPERTY COMPILE_OPTIONS "$<$<CONFIG:Debug>:-Os>")
     include("${CMAKE_CURRENT_LIST_DIR}/../../../protocol/control-wire.cmake")
     betty_control_wire(${CMAKE_PROJECT_NAME})
     set(services "${CMAKE_CURRENT_LIST_DIR}/../Services")
     set(policy "${CMAKE_CURRENT_LIST_DIR}/../Policy")
     set(drivers "${CMAKE_CURRENT_LIST_DIR}/../Drivers")
+    set_property(SOURCE "${hal_dir}/stm32h7rsxx_ll_sdmmc.c"
+        TARGET_DIRECTORY STM32_Drivers APPEND PROPERTY COMPILE_OPTIONS
+        "-include" "${drivers}/ESP32C5/sdmmc_timeout.h")
     target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE "${policy}" "${drivers}" "${services}")
     foreach(device FPGA DP83867 TPS25751 TCA9535 PGA2500 Cirrus Cooling)
         target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE "${drivers}/${device}")

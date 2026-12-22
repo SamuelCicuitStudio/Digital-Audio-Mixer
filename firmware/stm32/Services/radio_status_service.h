@@ -22,10 +22,11 @@ enum radio_result radio_step(struct radio_link *link, c5_transfer transfer, void
                              uint32_t now, enum betty_lamp lamp);
 
 struct radio_service {
+    struct c5_card card;
     struct radio_start start;
     struct radio_link link;
     uint32_t poll_ms;
     bool polling;
 };
-void radio_service_tick(struct radio_service *s, void *bus, bool selected,
+void radio_service_tick(struct radio_service *s, void *bus, bool enabled,
                         uint32_t now, enum betty_lamp lamp);

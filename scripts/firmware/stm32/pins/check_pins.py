@@ -214,7 +214,12 @@ assert "hspi1.Init.NSSPMode = SPI_NSS_PULSE_DISABLE;" in app["spi"]
 assert "hspi1.Init.BaudRatePrescaler = SPI_BAUDRATEPRESCALER_32;" in app["spi"]
 assert "hspi1.Init.CLKPolarity = SPI_POLARITY_LOW;" in app["spi"]
 assert "hspi1.Init.CLKPhase = SPI_PHASE_1EDGE;" in app["spi"]
-assert "RADIO_EN_Pin" in app["sdmmc"].split("HAL_SDIO_Init(&")[0]
+startup = app["sdmmc"].split("void MX_SDMMC1_SDIO_Init(void)", 1)[1].split("HAL_SDIO_Init(&", 1)[0]
+assert re.match(r"\s*{\s*return;", re.sub(r"/\*.*?\*/|//[^\n]*", "", startup, flags=re.S))
+assert "HAL_GPIO_ReadPin(RADIO_EN_GPIO_Port, RADIO_EN_Pin) == GPIO_PIN_SET" in app["main"]
+assert "if (enabled && radio.card.phase == C5_POWER)" in app["main"]
+assert "radio_service_tick(&radio, &hsdio1, enabled," in app["main"]
+assert "HAL_SDIO_DeInit(&hsdio1)" in app["main"]
 for bank,mode in ((1,"RX"),(2,"TX")):
     for lane in "AB":
         assert f"hsai_Block{lane}{bank}.Init.AudioMode = SAI_MODESLAVE_{mode};" in app["sai"]

@@ -32,10 +32,9 @@ void MX_SDMMC1_SDIO_Init(void)
 {
 
   /* USER CODE BEGIN SDMMC1_Init 0 */
-  // PG6 holds U3 in reset on startup. HAL_SDIO_Init attempts card discovery
-  // and Cube's default error handler would stop unrelated supervision.
-  if (HAL_GPIO_ReadPin(RADIO_EN_GPIO_Port, RADIO_EN_Pin) == GPIO_PIN_RESET)
-    return;
+  // The foreground radio service owns discovery after PG6 release.
+  // Cube's blocking enumeration would halt supervision on an absent card.
+  return;
 
   /* USER CODE END SDMMC1_Init 0 */
 

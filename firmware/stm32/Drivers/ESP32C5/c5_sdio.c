@@ -2,6 +2,57 @@
 #include "c5_sdio.h"
 #include "sdmmc.h"
 
+enum c5_card_phase c5_card_step(struct c5_card *card, void *bus, uint32_t now)
+{
+    SDIO_HandleTypeDef *host = bus;
+    uint32_t ocr = 0;
+    const uint32_t supply = 1u << 20; // 3.2-3.3 V, never request S18R.
+    if (!card) return C5_CARD_FAILED;
+    if (!host || host->Instance != SDMMC1) return card->phase = C5_CARD_FAILED;
+    switch (card->phase) {
+    case C5_POWER: {
+        uint32_t hz = HAL_RCCEx_GetPeriphCLKFreq(RCC_PERIPHCLK_SDMMC12);
+        if (hz < 800000u || hz > 400000000u) break;
+        host->Init.ClockEdge = SDMMC_CLOCK_EDGE_RISING;
+        host->Init.ClockPowerSave = SDMMC_CLOCK_POWER_SAVE_DISABLE;
+        host->Init.BusWide = SDMMC_BUS_WIDE_1B;
+        host->Init.HardwareFlowControl = SDMMC_HARDWARE_FLOW_CONTROL_DISABLE;
+        host->Init.ClockDiv = (hz + 799999u) / 800000u;
+        host->State = HAL_SDIO_STATE_BUSY;
+        if (SDMMC_Init(SDMMC1, host->Init) != HAL_OK ||
+            SDMMC_PowerState_ON(SDMMC1) != HAL_OK) break;
+        card->powered_ms = now;
+        return card->phase = C5_IDLE;
+    }
+    case C5_IDLE:
+        if (now - card->powered_ms < 2u) return C5_IDLE;
+        if (SDMMC_CmdGoIdleState(SDMMC1)) break;
+        return card->phase = C5_QUERY;
+    case C5_QUERY:
+    case C5_NEGOTIATE:
+        if (SDMMC_CmdSendOperationcondition(SDMMC1, card->phase == C5_QUERY ? 0 : supply, &ocr)
+            || !(ocr & 0x70000000u) || !(ocr & supply)) break;
+        if (card->phase == C5_QUERY || !(ocr & 0x80000000u))
+            return card->phase = C5_NEGOTIATE;
+        return card->phase = C5_ADDRESS;
+    case C5_ADDRESS:
+        if (SDMMC_CmdSetRelAdd(SDMMC1, &card->rca) || !card->rca) break;
+        return card->phase = C5_SELECT;
+    case C5_SELECT:
+        if (SDMMC_CmdSelDesel(SDMMC1, (uint32_t)card->rca << 16)) break;
+        host->Context = SDIO_CONTEXT_NONE;
+        host->ErrorCode = HAL_SDIO_ERROR_NONE;
+        host->State = HAL_SDIO_STATE_READY;
+        return card->phase = C5_SELECTED;
+    case C5_SELECTED:
+        return C5_SELECTED;
+    default:
+        return C5_CARD_FAILED;
+    }
+    host->State = HAL_SDIO_STATE_RESET;
+    return card->phase = C5_CARD_FAILED;
+}
+
 static bool direct(void *bus, bool write, uint8_t fn, uint32_t address, uint8_t *data)
 {
     SDIO_HandleTypeDef *card = bus;

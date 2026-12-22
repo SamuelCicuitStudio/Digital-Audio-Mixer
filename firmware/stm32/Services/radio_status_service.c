@@ -62,12 +62,25 @@ lost:
     return RADIO_INACTIVE;
 }
 
-void radio_service_tick(struct radio_service *s, void *bus, bool selected,
+void radio_service_tick(struct radio_service *s, void *bus, bool enabled,
                         uint32_t now, enum betty_lamp lamp)
 {
-    if (!selected) {
-        if (s->start.function.phase != C5_READ_ENABLE)
+    if (!enabled) {
+        if (s->card.phase != C5_POWER)
             *s = (struct radio_service){0};
+        return;
+    }
+    if (s->card.phase != C5_SELECTED) {
+        if (s->card.phase == C5_CARD_FAILED) return;
+        if (s->card.phase != C5_POWER) {
+            if (now - s->card.powered_ms >= 1000u) {
+                s->card.phase = C5_CARD_FAILED;
+                return;
+            }
+            if (now == s->poll_ms) return;
+        }
+        s->poll_ms = now;
+        c5_card_step(&s->card, bus, now);
         return;
     }
     if (s->start.function.phase != C5_READY) {
