@@ -63,7 +63,7 @@ def inputs():
         "fx3/test_uac2.c", "fx3/test_stream.c",
         "stm32/Drivers/DP83867/phy.c", "stm32/Drivers/DP83867/phy.h", "stm32/Services/wired.c", "stm32/Services/wired.h",
         "stm32/Drivers/TPS25751/snapshot.c", "stm32/Drivers/TPS25751/snapshot.h",
-        "stm32/Policy/pd_monitor.h", "stm32/Policy/pd_monitor.c", "stm32/tests/pd_monitor.c",
+        "stm32/Services/pd_monitor.h", "stm32/Services/pd_monitor.c", "stm32/tests/pd_monitor.c",
         "stm32/BETTY/Boot/Src/stm32h7rsxx_hal_msp.c",
         "stm32/Drivers/FPGA/live_spi.c", "stm32/Drivers/FPGA/live_spi.h",
         "stm32/Policy/front_status.h",

@@ -9,8 +9,8 @@
 | [Boot](BETTY/Boot/Src/main.c) | Boot image startup. The eventual recovery and verified handover still require integration. |
 | [Appli](BETTY/Appli/Src/main.c) | Application startup, generated peripherals and the supervisor loop. |
 | [Device drivers](Drivers) | One directory per device family. Each driver owns bus transactions, device registers and transfer errors. See the device map below. |
-| [Policy](Policy) | Power admission, cooling, access control, STATUS selection and update rules. The [STATUS format](Policy/front_status.h) is also read by the ESP32. |
-| [Services](Services) | [WAV buffering](Services/wav.c), [wired recovery](Services/wired.c) and USB format planning. |
+| [Policy](Policy) | Power admission, [COMPUTER audio permission](Policy/computer_audio.c), cooling, access control, STATUS selection and update rules. The [STATUS format](Policy/front_status.h) is also read by the ESP32. |
+| [Services](Services) | [PD diagnostics](Services/pd_monitor.c), [FX3 request and reply](Services/fx_supervisor_service.c), [WAV buffering](Services/wav.c), [wired recovery](Services/wired.c) and USB format planning. |
 | [USB profiles](Services/usb_audio.c) | Capture and playback maps, disabled slots, 24-bit packet budgets and explicit feedback requirements. Run the [Windows comparison](../../software/BETTY-Audio/README.md) after a change. |
 | [Tests](tests) | Offline C tests of drivers, services and policies. The [adapter tests](tests/adapters.c) simulate SPI and I2C failures on a development computer. Physical timing and wiring still need bench checks. |
 | [Pin review](pins/pin-evidence.csv) | Compare U2 and radio U3 with the IOC, board and source using [check_pins.py](../../scripts/firmware/stm32/pins/check_pins.py). |
@@ -38,7 +38,7 @@ Keep the CubeMX vendor tree in BETTY/Drivers. The application owns Drivers along
 | Via U1 | [U20 DP83867](Drivers/DP83867/phy.c) | MDIO over FPGA registers. Link supervision runs separately from network audio. |
 | SPI2 | [Twelve PGA2500 preamps](Drivers/PGA2500/pga2500.c) | Two six-device chains. Each update sends 96 clocks twice and verifies the second response. Gain and GPO requests require a complete bank image. Caller must keep the external inhibit asserted on failure. No automatic writes at startup. |
 | SPI4 | [U30/U31 CS5308P and U32/U33 CS4308P](Drivers/Cirrus/cirrus.c) | Single-register read, write and part identification. No reset, clock, gain or converter startup profile has been approved. |
-| I2C1 | [U5 and U103 TPS25751](Drivers/TPS25751/tps25751.c) | Separate read transactions for COMPUTER and HOST. [Register snapshots](Drivers/TPS25751/snapshot.c) validate counted reads and boot mode. [Contract checks](Policy/pd_monitor.c) remain independent of the bus. |
+| I2C1 | [U5 and U103 TPS25751](Drivers/TPS25751/tps25751.c) | Separate read transactions for COMPUTER and HOST. [Register snapshots](Drivers/TPS25751/snapshot.c) validate counted reads and boot mode. [Contract checks](Services/pd_monitor.c) remain independent of the bus. |
 | I2C1 | [U82 TCA9535](Drivers/TCA9535/tca9535.c) | Read-only sensing. No output latch writes, phantom enable or HOST grant. |
 | XSPI | U88 W25Q512JV | Boot peripheral initialization only. Flash operations and recovery sequencing remain open. |
 | SDMMC | U3 ESP32-C5 | Pin and peripheral configuration. Runtime mailbox transport remains open. |
@@ -69,7 +69,7 @@ The current build supplies unqualified limits and no live power grant, so PG7 st
 
 ## USB / PD diagnostics
 
-The application includes a debugger-triggered, read-only [TPS25751 monitor](Policy/pd_monitor.c) for MAIN U5 on I2C1 at seven-bit address `0x21`. An observation captures two complete sets of counted reads. At startup only register `0x03` is read until the controller reports application mode. No register is written. A baseline with both contract events low must precede a new observation with a fresh consumer contract event on COMPUTER. A pre-existing latched event is stale. The monitor does not clear interrupts or set the event mask.
+The application includes a debugger-triggered, read-only [TPS25751 monitor](Services/pd_monitor.c) for MAIN U5 on I2C1 at seven-bit address `0x21`. An observation captures two complete sets of counted reads. At startup only register `0x03` is read until the controller reports application mode. No register is written. A baseline with both contract events low must precede a new observation with a fresh consumer contract event on COMPUTER. A pre-existing latched event is stale. The monitor does not clear interrupts or set the event mask.
 
 The separate `host_pd_probe_requested` debugger flag reads U103 at `0x20` through U106. It checks the source configuration, one 5 V / 3 A offer, PP5V status, VIN supply and faults. Read-only diagnostics cannot authorize output. U82 moved to `0x24`. Check the A2 strap before using this build. The application does not drive P17. See the [HOST sequence](../../docs/architecture/USB-POWER.md#host-detector-and-accessory-supply).
 

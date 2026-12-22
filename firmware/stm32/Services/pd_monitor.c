@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 #include "pd_monitor.h"
-#include "power_policy.h"
+#include "../Policy/power_policy.h"
 #include <string.h>
 
 static uint32_t little(const uint8_t *p)
