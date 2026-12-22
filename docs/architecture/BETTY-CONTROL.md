@@ -51,14 +51,14 @@ The project uses flutter_inappwebview to reach WebView2 on Windows and the syste
 
 ## Build once from control-ui
 
-Run [console_bundle.py](../../control-ui/tools/console_bundle.py) from the repository root. Choose a new build destination outside the source tree. The tool creates the directory and refuses to replace a previous build.
+Run [console_bundle.py](../../scripts/control-ui/tools/console_bundle.py) from the repository root. Choose a new build destination outside the source tree. The tool creates the directory and refuses to replace a previous build.
 
 ```powershell
-python -B control-ui/tools/console_bundle.py --out fpga/build/ui-review
-python -B control-ui/tools/console_bundle.py --check fpga/build/ui-review
+python -B scripts/control-ui/tools/console_bundle.py --out fpga/build/ui-review
+python -B scripts/control-ui/tools/console_bundle.py --check fpga/build/ui-review
 ```
 
-Edit the shared screen only in `control-ui/`. The [Flutter staging tool](../../software/BETTY-Control/prepare.py) produces the installed console. The [radio generator](../../firmware/esp32/web_assets.py) packs the same paths into `resources.bin` in SPIFFS, with an index of paths, MIME types, encodings and byte ranges in the paired firmware. The build manifest supports [asset parity checks](../../control-ui/tools/README.md).
+Edit the shared screen only in `control-ui/`. The [Flutter staging tool](../../scripts/software/BETTY-Control/prepare.py) produces the installed console. The [radio generator](../../scripts/firmware/esp32/web_assets.py) packs the same paths into `resources.bin` in SPIFFS, with an index of paths, MIME types, encodings and byte ranges in the paired firmware. The build manifest supports [asset parity checks](../../control-ui/tools/README.md).
 
 ## Radio size budget
 

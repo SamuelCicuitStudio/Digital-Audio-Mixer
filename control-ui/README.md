@@ -119,10 +119,10 @@ The [storage plan](../docs/architecture/SESSIONS.md) adds **Save on BETTY**, **S
 
 ### Try two profiles on this computer
 
-The optional [test gateway](tools/receiver.py) needs Python 3.11 and aiohttp. It listens on loopback and serves this folder. From the repository root run the following command.
+The optional [test gateway](../scripts/control-ui/tools/receiver.py) needs Python 3.11 and aiohttp. It listens on loopback and serves this folder. From the repository root run the following command.
 
 ```sh
-python control-ui/tools/receiver.py
+python scripts/control-ui/tools/receiver.py
 ```
 
 Open [the local simulator](http://127.0.0.1:8787/). Scan Boards. **Stage left** holds the scenes and accepts a stream. **Stage right** has six EQ bands, no phantom and no direct file receiver. Open the chain to see 16 inputs, eight AUX outputs and one Main pair. To check a remote monitor, select Stage left as receiver and **Stage right · 09** as the test output. The muted starting state must be released to see nonzero receiver levels. The two example profiles describe test cases only. The simulator counts blocks and checks peaks, then discards the samples. Stop the server with Ctrl+C. See [gateway behavior](tools/README.md) for the test interface and the remaining work on a real controller.
@@ -161,10 +161,10 @@ Older browser snapshots load the first master, input settings, local sends and c
 - The browser tests require Python, Playwright and Chromium on the development computer. [Test dependencies](requirements-dev.txt) record the versions used here. They are optional for browser-only use. Run from the repository root. Use `--previews` to refresh illustrations. The analyzer test uses an oscillator and a synthetic stream. The playback test also needs aiohttp. It starts and stops a temporary local receiver.
 
 ```sh
-python control-ui/tests/check.py
-python control-ui/tests/scenarios.py
-python control-ui/tests/returns.py
-python control-ui/tests/playback.py
+python scripts/control-ui/tests/check.py
+python scripts/control-ui/tests/scenarios.py
+python scripts/control-ui/tests/returns.py
+python scripts/control-ui/tests/playback.py
 ```
 
 Project software follows [MIT](../LICENSES/MIT.txt). The bundled Inter Latin variable and IBM Plex Mono Latin medium subsets came from Fontsource. See the [Inter](assets/fonts/inter/LICENSE) and [IBM Plex Mono](assets/fonts/ibm-plex-mono/LICENSE) SIL Open Font License notices. Original artwork and documentation follow the [repository terms](../LICENSE).

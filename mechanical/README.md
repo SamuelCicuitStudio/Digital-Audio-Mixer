@@ -28,7 +28,7 @@ The [CORE redesign](../hardware/controller/README.md) proposes seven custom boar
 
 Choose **Lid** to inspect the relief. Turn off the lid to see the boards from the same angle. **Artwork** toggles the panel ink. The blank case reference shows the unformed stock profile.
 
-The [forming model](lid.py) follows [Betty.svg](labels/Betty.svg) in an 84 × 84 mm square centred at X 119, D 70 mm. The proposed displacement is 0.60 mm. The B, rails and fader caps share the same metal and finish as the lid. The relief has no ink or inlay. The reverse face projects 0.60 mm inside the case. The outer height stays 80 mm. See [forming limits](PACKAGING.md#cover-forming) before quoting tooling.
+The [forming model](../scripts/mechanical/lid.py) follows [Betty.svg](labels/Betty.svg) in an 84 × 84 mm square centred at X 119, D 70 mm. The proposed displacement is 0.60 mm. The B, rails and fader caps share the same metal and finish as the lid. The relief has no ink or inlay. The reverse face projects 0.60 mm inside the case. The outer height stays 80 mm. See [forming limits](PACKAGING.md#cover-forming) before quoting tooling.
 
 ## Inspect the model
 
@@ -82,16 +82,16 @@ Use [Rear AC](board-fit.html#ac) for the switched C14 envelope. A 42.1 × 27.6 m
 
 ## Reproduce the study
 
-The [placement register](../hardware/studio/3dmodels/placements.csv) supplies the package bounds for MAIN. After changing the PCB or its models, run `python -B hardware/check_models.py hardware/studio fpga/build/step-check` and review its CSV files before updating the copies in `hardware/studio/3dmodels`. The assembly checks the saved face, origin, rotation and part number against [MAIN locations](../hardware/studio/MAIN/locations.csv).
+The [placement register](../hardware/studio/3dmodels/placements.csv) supplies the package bounds for MAIN. After changing the PCB or its models, run `python -B scripts/hardware/check_models.py hardware/studio fpga/build/step-check` and review its CSV files before updating the copies in `hardware/studio/3dmodels`. The assembly checks the saved face, origin, rotation and part number against [MAIN locations](../hardware/studio/MAIN/locations.csv).
 
-[Chassis data](../docs/architecture/visuals/chassis.mjs) defines board bounds, mounting datums and panel centres. [The builder](board_fit.py) uses [case helpers](ucs-fit.py), [component solids](population.py) and [the interactive viewer](board-view.in). Run from the project root with Node, CadQuery, ezdxf, Playwright, PyMuPDF, Pillow, qrcode and zxing-cpp. The build refreshes the DXF, artwork, CSVs, drawings, STEP and offline viewer. Run the checks in order to regenerate the reference images, printable mock-up and handbook.
+[Chassis data](../docs/architecture/visuals/chassis.mjs) defines board bounds, mounting datums and panel centres. [The builder](../scripts/mechanical/board_fit.py) uses [case helpers](../scripts/mechanical/ucs-fit.py), [component solids](../scripts/mechanical/population.py) and [the interactive viewer](board-view.in). Run from the project root with Node, CadQuery, ezdxf, Playwright, PyMuPDF, Pillow, qrcode and zxing-cpp. The build refreshes the DXF, artwork, CSVs, drawings, STEP and offline viewer. Run the checks in order to regenerate the reference images, printable mock-up and handbook.
 
 ```sh
-python -B mechanical/board_fit.py
-python -B mechanical/check-fit.py
-python -B mechanical/check_board_view.py
-python -B docs/validation/check-concept.py --write
-python -B tools/build_handbook.py
+python -B scripts/mechanical/board_fit.py
+python -B scripts/mechanical/check-fit.py
+python -B scripts/mechanical/check_board_view.py
+python -B scripts/docs/validation/check-concept.py --write
+python -B scripts/build_handbook.py
 ```
 
 Optional supplier checks use local files in `mechanical/vendor`. Keep their original notices.
@@ -107,10 +107,10 @@ Optional supplier checks use local files in `mechanical/vendor`. Keep their orig
 | [Noctua archive](https://cdn.noctua.at/media/46800471/NF-A4x10_Public-CAD.zip?download=true) | Extract `NF-A4x10_public-CAD.stp` |
 
 ```sh
-python mechanical/board_fit.py --vendor
-python mechanical/check-fit.py --with-vendor
+python scripts/mechanical/board_fit.py --vendor
+python scripts/mechanical/check-fit.py --with-vendor
 # Check the IEC envelope, supply and exhaust
-python mechanical/check-fit.py --with-supply
+python scripts/mechanical/check-fit.py --with-supply
 ```
 
 The optional build writes a private version of the same seven-board assembly to `vendor/board-fit.step` with separate bounds, clearance and seating checks. Finish [V11](../docs/validation/TEST-PLAN.md#v11-mixer-fit) before releasing hardware.

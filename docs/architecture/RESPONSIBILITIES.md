@@ -25,7 +25,7 @@ There are **two software products**, **three firmware targets** (STM32, ESP32 an
 
 ## Release and recovery
 
-The [shared packer](../../control-ui/tools/console_bundle.py) feeds both Flutter and ESP-IDF. The ESP32 has two application slots, each with a matching SPIFFS partition. Stage the inactive application and web image together and verify both before selecting the trial. A rollback restores the previous pair. Never format a failed web partition at boot. Keep an independent wired recovery console in U88. Preserve user settings when updating the web files.
+The [shared packer](../../scripts/control-ui/tools/console_bundle.py) feeds both Flutter and ESP-IDF. The ESP32 has two application slots, each with a matching SPIFFS partition. Stage the inactive application and web image together and verify both before selecting the trial. A rollback restores the previous pair. Never format a failed web partition at boot. Keep an independent wired recovery console in U88. Preserve user settings when updating the web files.
 
 ## What has actually been verified
 

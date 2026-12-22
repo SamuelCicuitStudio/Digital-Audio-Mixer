@@ -26,17 +26,17 @@
 
 ## Pin accounting
 
-The C3 [carrier check](carrier.py) reserves U96 for the CYUSB3014-BZXI. The endpoint notation `FX3.F10` denotes U96 ball F10. The 132 distinct shared nets comprise 106 ordinary signals, 21 GPIF II signals, four supply rails and ground. J115 receives the independent W15 connection to HOST. Check the 36 MAIN connector positions including the W08 shield, both power pairs and the vacant J115.3 position against [the USB drawing](../studio/USB/README.md).
+The C3 [carrier check](../../scripts/hardware/controller/carrier.py) reserves U96 for the CYUSB3014-BZXI. The endpoint notation `FX3.F10` denotes U96 ball F10. The 132 distinct shared nets comprise 106 ordinary signals, 21 GPIF II signals, four supply rails and ground. J115 receives the independent W15 connection to HOST. Check the 36 MAIN connector positions including the W08 shield, both power pairs and the vacant J115.3 position against [the USB drawing](../studio/USB/README.md).
 
-Run `python -B hardware/controller/test_contacts.py` to exercise the checker with synthetic carrier data and deliberately incorrect connections. This test cannot qualify the actual MAIN export. The full check also protects the 5,389 terminals on 1,406 MAIN parts outside the port and supply changes. Review any change to that baseline before replacing its digest.
+Run `python -B scripts/hardware/controller/test_contacts.py` to exercise the checker with synthetic carrier data and deliberately incorrect connections. This test cannot qualify the actual MAIN export. The full check also protects the 5,389 terminals on 1,406 MAIN parts outside the port and supply changes. Review any change to that baseline before replacing its digest.
 
 The package contract has 95 base I/O plus 21 GPIF signals, all LVCMOS18. The first USB-only route matched the pin contract and failed setup timing. The [FPGA review](../../fpga/docs/LIVE-C1.md) explains the remaining checks.
 
 The controller check follows the 16 GPIF data lines, PCLK and four controls from the FPGA package through J402 and J302 to their proposed FX3 pins. It also checks HOST DM and DP against the STM32 and reversed W08 contact order. These comparisons cover planned endpoints. Physical continuity through MAIN requires a matching KiCad export.
 
-Use `python -B hardware/controller/check.py --core-only --core path/to/export` to compare a generated CORE netlist directly against the C3 design and the mechanical array coordinates. This check is independent of the unfinished MAIN migration. A stale CORE export must fail.
+Use `python -B scripts/hardware/controller/check.py --core-only --core path/to/export` to compare a generated CORE netlist directly against the C3 design and the mechanical array coordinates. This check is independent of the unfinished MAIN migration. A stale CORE export must fail.
 
-Run `python -B hardware/controller/check.py` for the CSV, IOC, firmware pin evidence and both Vivado pin files. Add `--fpga-package path/to/xc7a200tfbg484_pkg.xml --mcu-package path/to/STM32H7S3L8Hx.xml` when those vendor files are available. The local check matched all 285 SelectIO functions and all 225 STM32 positions by base pad name. The FPGA XML check covers only SelectIO. Use `--io path/to/live_io.rpt` to compare all 484 package functions and 116 fixed assignments against a Vivado report. Use `--intent-only` to restrict the schematic scope to CORE source before export.
+Run `python -B scripts/hardware/controller/check.py` for the CSV, IOC, firmware pin evidence and both Vivado pin files. Add `--fpga-package path/to/xc7a200tfbg484_pkg.xml --mcu-package path/to/STM32H7S3L8Hx.xml` when those vendor files are available. The local check matched all 285 SelectIO functions and all 225 STM32 positions by base pad name. The FPGA XML check covers only SelectIO. Use `--io path/to/live_io.rpt` to compare all 484 package functions and 116 fixed assignments against a Vivado report. Use `--intent-only` to restrict the schematic scope to CORE source before export.
 
 | Group | Count | Use |
 | --- | ---: | --- |
@@ -83,7 +83,7 @@ Use the six-row mating faces in [SEAF figure 4](https://suddendocs.samtec.com/pr
 
 The holes are 67.08 mm apart along X. The SEAM body extends 34.24 mm each way from the contact array centre. Allow an additional 0.89 mm for its key towards the right in assembly view. The 72 mm board gives a nominal 0.87 mm margin to that edge.
 
-Run `python -B hardware/controller/landings.py` from the project root. It pairs 600 nominal contact centres, checks the 8 mm gap and compares eight alignment holes against the board boundaries, mounts and package envelopes on both faces. Run `hardware/controller/placed.py` with the KiCad Python interpreter for the actual board files. It checks footprint locations, pad nets, hole centres, copper and paste apertures and all 600 contact centres across the two boards. Verify keyed body clearance and continuity on samples. Check simultaneous alignment of both arrays and four supports. The nominal 0.13 mm rigid misalignment allowance is a system budget. Do not use screws to force a misaligned mate.
+Run `python -B scripts/hardware/controller/landings.py` from the project root. It pairs 600 nominal contact centres, checks the 8 mm gap and compares eight alignment holes against the board boundaries, mounts and package envelopes on both faces. Run `scripts/hardware/controller/placed.py` with the KiCad Python interpreter for the actual board files. It checks footprint locations, pad nets, hole centres, copper and paste apertures and all 600 contact centres across the two boards. Verify keyed body clearance and continuity on samples. Check simultaneous alignment of both arrays and four supports. The nominal 0.13 mm rigid misalignment allowance is a system budget. Do not use screws to force a misaligned mate.
 
 D2 through D5 on both connectors are reserved and carry no power.
 
@@ -91,6 +91,6 @@ D2 through D5 on both connectors are reserved and carry no power.
 
 Request quotes for a six-layer carrier and ten-layer module, then compare a four-layer carrier after escape routing checks. The module blank is 3,888 mm², 29.76% of the 13,064 mm² MAIN blank. That moves 70.24% of the former board area out of the high-layer build while adding a second board. This is an area comparison. For cost, add carrier, module, four connectors, supports, two assembly setups, test and yield losses and compare against an equally populated single-board quote. Check layer count, drill rules, ground references, connector escape and rail distribution before choosing a stackup.
 
-Use the CORE intent check first. Run the full carrier audit and regenerate the two-sided guide only after both exports implement C3. Run `python -B hardware/controller/review_contacts.py` to refresh the comparison while MAIN is under revision.
+Use the CORE intent check first. Run the full carrier audit and regenerate the two-sided guide only after both exports implement C3. Run `python -B scripts/hardware/controller/review_contacts.py` to refresh the comparison while MAIN is under revision.
 
-Run `python -B hardware/controller/check.py --intent-only --front-network` from the repository root to check the 16 NETWORK signals between the target CORE contacts and the saved MAIN XML. This also checks U20, the six bias resistors and the STM32 address. Add `--io path/to/live_io.rpt` to compare the implementation pin report. Check the actual latched straps on a prototype before accepting the physical interface.
+Run `python -B scripts/hardware/controller/check.py --intent-only --front-network` from the repository root to check the 16 NETWORK signals between the target CORE contacts and the saved MAIN XML. This also checks U20, the six bias resistors and the STM32 address. Add `--io path/to/live_io.rpt` to compare the implementation pin report. Check the actual latched straps on a prototype before accepting the physical interface.

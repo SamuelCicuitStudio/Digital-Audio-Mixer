@@ -54,7 +54,7 @@ J1 owns mixer power negotiation and STM32 USB. J5 can have its own CC and sideba
 
 The [J5 comparison](source/ASM2464PDX-front-review.csv) maps sixteen contacts to fourteen candidate functions. Both orientations of D+ and D− share the same two functions. The two PDX models agree on the ball names. The [v2 top level](../third_party/ASM2464PDX_v2/main.stanza) instantiates only lane zero. The [controller definition](../third_party/ASM2464PDX_v2/components/Asmedia/ASM2464PDX.stanza) describes a second lane, CC and SBU without demonstrating a working connection in that example.
 
-Run `python -B hardware/audit.py --interfaces` to compare the two models and receptacle numbering. With the local ASM2464PD-test download and sexpdata installed, the same command traces each series part in the PD experiment. The CSV's PD references belong to that experiment. They are not BETTY designators. The PD example uses 330 nF on both directions of both lanes. Openchips v2 uses 100 nF on lane zero TX and connects lane zero RX directly. Keep the coupling choice open pending a PDX reference covering both orientations.
+Run `python -B scripts/hardware/audit.py --interfaces` to compare the two models and receptacle numbering. With the local ASM2464PD-test download and sexpdata installed, the same command traces each series part in the PD experiment. The CSV's PD references belong to that experiment. They are not BETTY designators. The PD example uses 330 nF on both directions of both lanes. Openchips v2 uses 100 nF on lane zero TX and connects lane zero RX directly. Keep the coupling choice open pending a PDX reference covering both orientations.
 
 | Direction | W08 | Bridge model | Artix-7 | Check before wiring |
 | --- | --- | --- | --- | --- |

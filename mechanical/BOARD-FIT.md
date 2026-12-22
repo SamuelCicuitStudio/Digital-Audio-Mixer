@@ -36,7 +36,7 @@ The new 26.5 mm row pitch recovers 9.7 mm at the right edge of Main. Both comput
 | 20 × 14 | 1.50 | 1.18 | Under 1 mm elsewhere. Check tolerances. |
 | 22 × 14 | −0.50 | 1.18 | Pair interferes |
 
-[The regression test](access.py) uses the same exported axes for every cable size. Two 22 mm wide plugs interfere with each other. An 18 mm tall plug at HOST intrudes 0.82 mm into the LEVEL grip allowance.
+[The regression test](../scripts/mechanical/access.py) uses the same exported axes for every cable size. Two 22 mm wide plugs interfere with each other. An 18 mm tall plug at HOST intrudes 0.82 mm into the LEVEL grip allowance.
 
 ## Board schedule
 
@@ -159,7 +159,7 @@ The fit test checks occupied volumes in the assembled position. It treats mating
 
 Use the mechanical Python environment with CadQuery and Node. Run one command at a time from the repository root.
 
-- `python -B mechanical/board_fit.py` rebuilds the portable STEP, viewer and schedules from the same mechanical data. It also updates the panel artwork, DXF and board plan. The browser reads its meshes from the HTML offline.
-- `python -B mechanical/board_fit.py --vendor --check` repeats the tests with the local [supplier files](README.md). Reports go to the ignored vendor directory. Omit `--check` to also write a private supplier STEP.
-- `python -B mechanical/access.py` checks simultaneous plug access, including oversize housings.
-- `python -B mechanical/check_board_view.py` exercises all viewer modes offline and refreshes the guide images. Rebuild the [handbook](../tools/handbook/README.md) after changing the model.
+- `python -B scripts/mechanical/board_fit.py` rebuilds the portable STEP, viewer and schedules from the same mechanical data. It also updates the panel artwork, DXF and board plan. The browser reads its meshes from the HTML offline.
+- `python -B scripts/mechanical/board_fit.py --vendor --check` repeats the tests with the local [supplier files](README.md). Reports go to the ignored vendor directory. Omit `--check` to also write a private supplier STEP.
+- `python -B scripts/mechanical/access.py` checks simultaneous plug access, including oversize housings.
+- `python -B scripts/mechanical/check_board_view.py` exercises all viewer modes offline and refreshes the guide images. Rebuild the [handbook](../scripts/handbook/README.md) after changing the model.

@@ -11,7 +11,7 @@
 | [Policy](Policy) | Handwritten power admission, cooling, access control, FPGA SPI, WAV and update rules. The [STATUS format](Policy/front_status.h) is also read by the ESP32. |
 | [USB profiles](Policy/usb_audio.c) | Capture and playback maps, disabled slots, 24-bit packet budgets and explicit feedback requirements. Run the [Windows comparison](../../software/BETTY-Audio/README.md) after a change. |
 | [Tests](tests) | Offline C tests of the policies. They run on a development computer. |
-| [Pin review](pins/pin-evidence.csv) | Compare U2 and radio U3 with the IOC, board and source using [check_pins.py](pins/check_pins.py). |
+| [Pin review](pins/pin-evidence.csv) | Compare U2 and radio U3 with the IOC, board and source using [check_pins.py](../../scripts/firmware/stm32/pins/check_pins.py). |
 
 **Supply configuration** · [MAIN sheet 35](../../hardware/studio/MAIN/handoff/BETTY-MAIN.pdf#page=35) uses U2’s internal LDO. Keep `RCC.SupplySource=PWR_LDO_SUPPLY` in the IOC and verify the [generated Boot initialization](BETTY/Boot/Src/stm32h7rsxx_hal_msp.c) after every CubeMX export. [Check the supply connections](../../hardware/MAIN-POWER-REVIEW.md#stm32-supervisor-supply) alongside the pin list. The external SMPS inductor is absent.
 
@@ -19,7 +19,7 @@
 
 ```powershell
 cmake -P firmware/stm32/verify-arm.cmake
-python -B firmware/stm32/pins/check_pins.py
+python -B scripts/firmware/stm32/pins/check_pins.py
 ```
 
 Use Arm GNU, CMake and Ninja. Boot and Appli are separate build targets and overlap in internal flash. Never flash them as a pair. Appli now links HAL_HCD_Init and excludes the STM32 device stack. PM5/PM6 serve HOST only. The current pin evidence covers 60 assigned signals including SWD. Retain STM32H7S3L8 while evaluating storage, DMA, audio and recovery. The host-mode Debug application uses 55,132 of 65,536 internal flash bytes, leaving 10,404 bytes. The linker reports 5,020 bytes of RAM and 1,536 bytes of DTCM allocated. These figures exclude runtime stack peaks and future class buffers. Repeat size and RAM high-water checks with the actual USB classes before considering a smaller device.

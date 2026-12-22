@@ -36,7 +36,7 @@ Use the [two-supply connection](https://www.ti.com/lit/ds/symlink/dp83867ir.pdf#
 
 **Reset levels** · Keep the FPGA receive pins as inputs with no pulls, including during configuration. R233 holds PUDC_B high. On each pin 38, 4.75 kΩ to 1V8 and 2 kΩ to ground select [mode 3 for automatic negotiation](https://www.ti.com/lit/ds/symlink/dp83867ir.pdf#page=42). The 10 kΩ pull-downs on pins 33 and 35 select address zero. All three pins become receiver signals after reset.
 
-The [electrical check](audit.py) combines the internal 9 kΩ ±25% pull-down with both external resistors. It adds or subtracts [15 µA of Artix pin leakage](https://docs.amd.com/api/khub/documents/iAkxxTOk96ANLJqYf2hgrQ/content#page=3) and checks 1.71–1.89 V. TI's nominal 5.76 kΩ and 2.49 kΩ at 1% can fall to 22.478% of VDDIO under that load. The unassisted address pins can reach 9.87%. The proposed values below include a combined ±1.7% resistance allowance for initial tolerance and temperature drift.
+The [electrical check](../scripts/hardware/audit.py) combines the internal 9 kΩ ±25% pull-down with both external resistors. It adds or subtracts [15 µA of Artix pin leakage](https://docs.amd.com/api/khub/documents/iAkxxTOk96ANLJqYf2hgrQ/content#page=3) and checks 1.71–1.89 V. TI's nominal 5.76 kΩ and 2.49 kΩ at 1% can fall to 22.478% of VDDIO under that load. The unassisted address pins can reach 9.87%. The proposed values below include a combined ±1.7% resistance allowance for initial tolerance and temperature drift.
 
 | Static check | Calculated | TI limit |
 | --- | --- | --- |
@@ -82,7 +82,7 @@ KiCad tests power per PCB. It cannot infer the source on the other side of a cab
 
 ### Connector and return checks
 
-Check [W08](studio/USB/W08.csv) against the [harness](studio/harness.csv). Contact numbers reverse across the flex. The two power cables have separate returns. Leave J115.3 open. Compare both netlists and all 35 conductors with the [controller checks](controller/carrier.py).
+Check [W08](studio/USB/W08.csv) against the [harness](studio/harness.csv). Contact numbers reverse across the flex. The two power cables have separate returns. Leave J115.3 open. Compare both netlists and all 35 conductors with the [controller checks](../scripts/hardware/controller/carrier.py).
 
 ## Power footprint studies
 

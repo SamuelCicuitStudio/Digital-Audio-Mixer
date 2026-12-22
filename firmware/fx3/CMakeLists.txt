@@ -16,9 +16,9 @@ if(CMAKE_CROSSCOMPILING)
   set(gpif "${CMAKE_CURRENT_BINARY_DIR}/gpif")
   add_custom_command(OUTPUT "${gpif}/betty_gpif.h"
       BYPRODUCTS "${gpif}/betty_gpif.mem"
-      COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/gpif.py"
+      COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/../../scripts/firmware/fx3/gpif.py"
               "${FX3_SDK}" "${gpif}"
-      DEPENDS gpif.py ../../fpga/contracts/fx3.csv
+      DEPENDS ../../scripts/firmware/fx3/gpif.py ../../fpga/contracts/fx3.csv
               "${FX3_SDK}/GPIFII Designer/bin/cyconsoletool.exe" VERBATIM)
   add_executable(betty_fx3_check device.c endpoints.c gpif.c "${gpif}/betty_gpif.h"
                  "${fw}/cyfx_gcc_startup.S" "${fw}/cyfxtx.c")
@@ -36,15 +36,15 @@ if(CMAKE_CROSSCOMPILING)
       c gcc -Wl,--end-group)
   add_custom_command(OUTPUT betty_fx3_check.img
       COMMAND "${ELF2IMG}" -i $<TARGET_FILE:betty_fx3_check> -o betty_fx3_check.img
-      COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/check_image.py" betty_fx3_check.img
-      DEPENDS betty_fx3_check check_image.py VERBATIM)
+      COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/../../scripts/firmware/fx3/check_image.py" betty_fx3_check.img
+      DEPENDS betty_fx3_check ../../scripts/firmware/fx3/check_image.py VERBATIM)
   add_custom_target(image ALL DEPENDS betty_fx3_check.img)
   return()
 endif()
 include(CTest)
 if(BUILD_TESTING)
   find_package(Python3 REQUIRED COMPONENTS Interpreter)
-  add_test(NAME fx3_spi_boot COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/test_image.py")
+  add_test(NAME fx3_spi_boot COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/../../scripts/firmware/fx3/test_image.py")
   add_executable(fx3_bridge_test test_bridge.c)
   target_link_libraries(fx3_bridge_test PRIVATE fx3_stream)
   add_test(NAME fx3_bridge COMMAND fx3_bridge_test)

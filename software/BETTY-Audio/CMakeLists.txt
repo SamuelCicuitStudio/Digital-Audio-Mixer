@@ -76,6 +76,6 @@ if(WIN32)
         add_test(NAME stm32_formats COMMAND betty_interop_test)
         find_package(Python3 REQUIRED COMPONENTS Interpreter)
         add_test(NAME ethernet_interop COMMAND "${Python3_EXECUTABLE}" -B
-            "${CMAKE_CURRENT_SOURCE_DIR}/tests/compare_ethernet.py" "$<TARGET_FILE:betty_network_test>")
+            "${CMAKE_CURRENT_SOURCE_DIR}/../../scripts/software/BETTY-Audio/tests/compare_ethernet.py" "$<TARGET_FILE:betty_network_test>")
     endif()
 endif()

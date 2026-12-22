@@ -83,9 +83,9 @@ Run these commands at the repository root with Node.js 22 or newer, GCC and the 
 
 ```powershell
 node protocol/tests/wire.mjs
-python -B control-ui/tools/controller_budget.py
-python -B control-ui/tests/session_files.py
-python -B control-ui/tests/playback.py
+python -B scripts/control-ui/tools/controller_budget.py
+python -B scripts/control-ui/tests/session_files.py
+python -B scripts/control-ui/tests/playback.py
 ```
 
 The host test links the same generated code, [nanopb 0.4.9.1](https://github.com/nanopb/nanopb/releases/tag/0.4.9.1) and STM32 permission function. The [runtime license](../third_party/nanopb/LICENSE.txt) is retained. Regenerate the C bindings using protoc 29.3 and the nanopb 0.4.9.1 generator. The console implements the bounded [Protobuf wire format](https://protobuf.dev/programming-guides/encoding/) directly.

@@ -1,6 +1,6 @@
 # BETTY · Modular digital mixer for live sound
 
-[System block diagrams and operating sequences](hardware/BETTY-system-C3.pdf) | [Cable review](hardware/system/README.md)
+[System block diagrams and operating sequences](hardware/BETTY-system-C3.pdf) | [Cable review](hardware/system/README.md) | [Scripts](scripts/README.md) | [Board gallery](hardware/studio/index.html)
 
 **BETTY** · [CORE](hardware/controller/README.md) carries the FPGA and STM32 above MAIN. The [front panel](mechanical/board-fit.html#front) has two USB-C sockets. COMPUTER receives PD power and carries FX3 USB audio. HOST powers accessories from AC and connects them to the STM32. See the [verification order](hardware/WORK-PLAN.md).
 

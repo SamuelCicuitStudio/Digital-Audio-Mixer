@@ -4,7 +4,7 @@ Open this folder for the installed app. Keep [BETTY Audio](../BETTY-Audio/README
 
 | Module | Role |
 | --- | --- |
-| [prepare.py](prepare.py) | Stage the shared runtime from the [asset packer](../../control-ui/tools/console_bundle.py) and verify every file. The generated bundle is ignored. |
+| [prepare.py](../../scripts/software/BETTY-Control/prepare.py) | Stage the shared runtime from the [asset packer](../../scripts/control-ui/tools/console_bundle.py) and verify every file. The generated bundle is ignored. |
 | [main.dart](lib/main.dart) | Start the Flutter shell with app-local Windows WebView2 data. |
 | [console.dart](lib/console.dart) | Host the offline console. Restrict the platform file bridge to the packaged page. |
 | [session_files.dart](lib/session_files.dart) | Read and write binary `.betty` records through the system file picker. Bound their size and check the envelope. The shared console checks mixer values and asks for confirmation. |
@@ -18,8 +18,8 @@ Both installed targets package [the shared control protocol](../../protocol/READ
 Use Flutter with Dart 3.11 or later. From the repository root run the steps in order. Regenerate the bundle after changing the web files. The [WebView plugin](https://pub.dev/packages/flutter_inappwebview/versions/6.1.5) needs WebView2 and NuGet on Windows. The [file picker](https://pub.dev/packages/file_selector/versions/1.1.0) uses the operating system dialogs. Android export uses the system document picker.
 
 ```powershell
-python -B software/BETTY-Control/prepare.py
-python -B control-ui/tests/session_files.py
+python -B scripts/software/BETTY-Control/prepare.py
+python -B scripts/control-ui/tests/session_files.py
 Set-Location software/BETTY-Control
 flutter pub get
 dart analyze lib test

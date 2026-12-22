@@ -39,7 +39,7 @@ $sdk = 'C:\Program Files (x86)\Cypress\EZ-USB FX3 SDK\1.3'
 $env:PATH = "$sdk\ARM GCC\bin;$env:PATH"
 cmake -G Ninja -S firmware/fx3 -B fpga/build/fx3-device "-DCMAKE_TOOLCHAIN_FILE=$((Resolve-Path firmware/fx3/arm926.cmake).Path)" "-DFX3_SDK=$sdk" -DCMAKE_BUILD_TYPE=MinSizeRel
 cmake --build fpga/build/fx3-device --parallel 1
-python -B firmware/fx3/check_image.py fpga/build/fx3-device/betty_fx3_check.img
+python -B scripts/firmware/fx3/check_image.py fpga/build/fx3-device/betty_fx3_check.img
 ```
 
 The build links the SDK startup and ThreadX, then checks the image header, sections, entry point and checksum. Before entering the kernel, [device.c](device.c) selects the 16-bit GPIF layout with SPI on GPIO53–56. Status 0xE3 indicates an I/O matrix configuration error. The worker exercises packets, configuration descriptors, a clock query and synthetic clock measurements. USB and GPIF streaming remain disabled. Do not flash this engineering image. The bundled newlib emits wide-character ABI warnings. The worker uses no wide characters.
@@ -91,7 +91,7 @@ Keep the active audio state allocated until USB stops. The driver retains a poin
 
 ## GPIF II Designer project
 
-The SDK image build runs [gpif.py](gpif.py) and the installed GPIF II Designer console. It writes a local project under `gpif/BettyGpif.cydsn` in the build directory and compiles the generated register table into the ARM image. [gpif.c](gpif.c) checks the bus configuration and provides PIB initialization and socket selection. The engineering worker checks the table in memory only. It leaves the state machine stopped.
+The SDK image build runs [gpif.py](../../scripts/firmware/fx3/gpif.py) and the installed GPIF II Designer console. It writes a local project under `gpif/BettyGpif.cydsn` in the build directory and compiles the generated register table into the ARM image. [gpif.c](gpif.c) checks the bus configuration and provides PIB initialization and socket selection. The engineering worker checks the table in memory only. It leaves the state machine stopped.
 
 Use the 19.2 MHz external Y5 oscillator on D7 with FSLC bits 100 and request the 403.2 MHz system clock. The PIB divider of eight gives 50.4 MHz. Enable the master DLL. See [Infineon FX3 API guide](https://community.infineon.com/gfawx74859/attachments/gfawx74859/cnusblowfullhighspeed/386/1/FX3APIGuide.pdf#page=145) and SDK 1.3.5 headers `cyu3system.h` and `cyu3pib.h`. The Designer preview rounds to whole MHz. The [FPGA timing constraint](../../fpga/constraints/vivado/fx3.xdc) rounds the nominal 19.841 ns down to 19.800 ns.
 

@@ -5,11 +5,7 @@ __pycache__/
 ~*
 *.bak
 
-# Workstation-specific TraceForge and placement generators live beside their
-# inputs. Keep KiCad projects, intent, libraries and published board exports.
-/*.py
-/*.ps1
-/*.template
+/Project_Olympus_Intel_XSP_Schematics_20171016.pdf
 /studio/*.zip
 # The published signal finder zooms into the shared svg/ drawing set.
 /studio/*/signal-plots/
@@ -21,16 +17,3 @@ __pycache__/
 /ASM2464PDX-REQUEST.txt
 /*-REVIEW-PROMPT.md
 /.local/
-
-# Reviewers can run these checks and regenerate the channel reference.
-!/audit.py
-!/pin_contract.py
-!/check_boards.py
-!/check_models.py
-!/check_view.py
-!/model_library.py
-!/main_power.py
-!/main_space.py
-!/usb_budget.py
-!/reading_copy.py
-

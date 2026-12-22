@@ -43,7 +43,7 @@ Each result must record test ID, date, operator, hardware/firmware/RTL versions,
 
 ## Offline concept checks
 
-Run `python docs/validation/check-concept.py` for panel identities, diagram references, PDF scale, both offline planners and 3D viewer checks. The bandwidth test sweeps 21 chain and master combinations × 13 uniform input counts × three rates × two Main return policies. It also checks a mixed patch with an interior master. The [rebuild instructions](../architecture/visuals/README.md#rebuild-and-print) cover preview regeneration.
+Run `python scripts/docs/validation/check-concept.py` for panel identities, diagram references, PDF scale, both offline planners and 3D viewer checks. The bandwidth test sweeps 21 chain and master combinations × 13 uniform input counts × three rates × two Main return policies. It also checks a mixed patch with an interior master. The [rebuild instructions](../architecture/visuals/README.md#rebuild-and-print) cover preview regeneration.
 
 ## V11 mixer fit
 

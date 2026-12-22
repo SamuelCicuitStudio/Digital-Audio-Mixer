@@ -37,7 +37,7 @@ This study places 78 of 161 electrical parts plus the four holes. All 78 have lo
 
 ## Review status
 
-The [source checker](../../controller/netlist.py) covers 140 parts, 1,839 terminals and all 600 array assignments. Confirm a new export with the [CORE audit](../../controller/README.md) before using it.
+The [source checker](../../../scripts/hardware/controller/netlist.py) covers 140 parts, 1,839 terminals and all 600 array assignments. Confirm a new export with the [CORE audit](../../controller/README.md) before using it.
 
 The [Winbond W25Q512JV drawing](https://atta.szlcsc.com/upload/public/pdf/source/20220120/47E6721C383E27B87B7B8E57C5CB9673.pdf#page=89) gives U88 a nominal 3.4 × 4.3 mm exposed pad. The local footprint connects it to ground. Keep exposed vias clear of that pad. The proposed 1.0 × 0.50 mm peripheral lands and four 1.25 × 1.60 mm paste windows need assembly review.
 

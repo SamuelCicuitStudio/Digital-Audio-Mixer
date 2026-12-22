@@ -20,7 +20,7 @@ Each firmware folder contains its own source and build entry points. The [Window
 
 Open [BETTY.ioc](stm32/BETTY/BETTY.ioc) in STM32CubeMX 6.18.1. CORE U2 is an STM32H7S3L8H6. Boot and Appli are CMake projects for STM32Cube FW_H7RS V1.3.0. The CubeMX code export updates the existing CMake tree. [Policy](stm32/Policy) compiles with Appli. The startup loops do not run an audio engine or installer. Never flash this development build.
 
-The earlier CubeMX 6.18.1 round trip covered 59 signals. The IOC now assigns 60. Recheck the PA8 addition on the next CubeMX export. Run `python firmware/stm32/pins/check_pins.py` from the root to compare CORE U2 with the IOC, verify MAIN signal contacts and check the address of the read-only [U5 monitor](stm32/Policy/pd_monitor.c). Add a CubeMX pinout CSV path to check the round trip. This verifies pin names and positions. Confirm clock tolerances, PLL settings, USB HS reference, memory map, power configuration, interrupt priorities, DMA and cache coherency in the generated code. SWD uses PA13 and PA14. Radio enable, heartbeat and ready start low. The six GPIO chip selects start high. SPI1 uses hardware NSS. Ensure deselection between transactions. Do not drive the analog outputs on reset.
+The earlier CubeMX 6.18.1 round trip covered 59 signals. The IOC now assigns 60. Recheck the PA8 addition on the next CubeMX export. Run `python scripts/firmware/stm32/pins/check_pins.py` from the root to compare CORE U2 with the IOC, verify MAIN signal contacts and check the address of the read-only [U5 monitor](stm32/Policy/pd_monitor.c). Add a CubeMX pinout CSV path to check the round trip. This verifies pin names and positions. Confirm clock tolerances, PLL settings, USB HS reference, memory map, power configuration, interrupt priorities, DMA and cache coherency in the generated code. SWD uses PA13 and PA14. Radio enable, heartbeat and ready start low. The six GPIO chip selects start high. SPI1 uses hardware NSS. Ensure deselection between transactions. Do not drive the analog outputs on reset.
 
 The [STM32H7S3](https://www.st.com/en/microcontrollers-microprocessors/stm32h7s3l8.html) has 64 KiB boot flash and 620 KiB SRAM. Reserve internal flash for recovery. U88 adds a proposed 64 MiB XSPI2 NOR store for application and update banks. U89 gates STM32 ownership of the FPGA TAP. PG9 starts high, disabling that path. U6 is volatile FPGA RAM. The radio uses [ESP-IDF 5.5.1 for ESP32-C5](esp32/README.md).
 
@@ -46,7 +46,7 @@ Follow the [offline procedure](../docs/architecture/OFFLINE-UPDATES.md). The sam
 
 ## Pin checks and image boundaries
 
-[Controller pin evidence](stm32/pins/pin-evidence.csv) covers U2 and U3. Run `python -B firmware/stm32/pins/check_pins.py` from the root. Supply the CubeMX pinout CSV for an additional export check. Use `--report` to regenerate the table after an intentional mapping change. The check reads the generated Boot and Appli headers, peripheral GPIO setup, embedded USB PHY selection, SDIO radio pin assertions and published MAIN netlist.
+[Controller pin evidence](stm32/pins/pin-evidence.csv) covers U2 and U3. Run `python -B scripts/firmware/stm32/pins/check_pins.py` from the root. Supply the CubeMX pinout CSV for an additional export check. Use `--report` to regenerate the table after an intentional mapping change. The check reads the generated Boot and Appli headers, peripheral GPIO setup, embedded USB PHY selection, SDIO radio pin assertions and published MAIN netlist.
 
 Set `live_probe_requested` only with the matching live profile. The read-only sequence is 0x0F00, 0x0C00, 0x0F03, 0x001A, 0x0F03, 0x0C00, 0x0F00. Ignore the first pipelined result, check the next six addresses and CRCs, and require matching leases across the USB observation. Inspect `live_probe_usb` for FIFO status.
 
@@ -71,7 +71,7 @@ Use the [feature inventory](../docs/FEATURES.md) with this table. All 60 U2 sign
 | FPGA programming | PG0–2, PG8–9 | TAP, TDO input and inactive output-enable at reset |
 
 1. Regenerate CMake from the saved IOC, keeping user sections. Record CubeMX, HAL, compiler and board revision.
-2. Export the pinout CSV. Run `python firmware/stm32/pins/check_pins.py path/to/export.csv` and the TraceForge audit against the actual MAIN netlist.
+2. Export the pinout CSV. Run `python scripts/firmware/stm32/pins/check_pins.py path/to/export.csv` and the TraceForge audit against the actual MAIN netlist.
 3. Run `cmake -P firmware/stm32/verify-arm.cmake` with CMake, Ninja and Arm GNU on PATH. It builds Boot and Appli one at a time and checks their linked symbols. Review pin mux, generated initialization, option-byte guard, clocks, DMA ownership and the linker maps. Check every feature above against the built drivers and record missing runtime paths.
 4. Require the reviewed build and complete feature list before pin approval or a detailed MAIN review. The current builds are scaffolding. Host USB, UAC2, persistent boot, wireless service and signed installation still lack target integration. Keep hardware validation separate and deferred.
 
@@ -95,7 +95,7 @@ Follow [MAIN sheet 56](../hardware/studio/MAIN/handoff/BETTY-MAIN.pdf#page=56) t
 
 **Current build.** Appli samples the probe and tachometer and commands full speed. Variable speed is disabled. The debugger can inspect `fan_telemetry`, `dc_telemetry` and `load_request`. The board limits remain unset and the external PD and rail monitor snapshot is unavailable. The resulting trip issues no grant, no FPGA write and no source command. No software action protects exposed mains. The boot and application images are separate build checks. Do not flash them as a combined product.
 
-Reproduce with `python firmware/stm32/pins/check_pins.py` plus the optional CubeMX-exported pin CSV as the last argument. Run `bash fpga/experiments/power/check.sh` from the repository root under Linux with GCC, Icarus and Yosys. The host test covers wraparound, stale readings, thermal boundaries, sensor faults, tach loss, overspeed, USB budgets and unqualified hardware.
+Reproduce with `python scripts/firmware/stm32/pins/check_pins.py` plus the optional CubeMX-exported pin CSV as the last argument. Run `bash fpga/experiments/power/check.sh` from the repository root under Linux with GCC, Icarus and Yosys. The host test covers wraparound, stale readings, thermal boundaries, sensor faults, tach loss, overspeed, USB budgets and unqualified hardware.
 
 ## Tablet and wired management
 

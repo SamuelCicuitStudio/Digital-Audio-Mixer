@@ -27,7 +27,7 @@ AC takes priority. Each linked mixer needs its own AC feed. Loss of AC revokes H
 
 ## Load estimate
 
-The [calculation](../../hardware/usb_budget.py) enumerates [91 legal count pairs](../../hardware/usb-budget.csv), including the 15 pairs within the limited envelope. Use `python -B hardware/usb_budget.py` to check the saved table. Use `--write` after reviewing assumptions. These are engineering estimates at the input. The high case plus 20% is a screening target. It cannot replace startup, thermal or sustained measurements.
+The [calculation](../../scripts/hardware/usb_budget.py) enumerates [91 legal count pairs](../../hardware/usb-budget.csv), including the 15 pairs within the limited envelope. Use `python -B scripts/hardware/usb_budget.py` to check the saved table. Use `--write` after reviewing assumptions. These are engineering estimates at the input. The high case plus 20% is a screening target. It cannot replace startup, thermal or sustained measurements.
 
 | P48 | Powered AUX | Nominal W | High W | High + 20% W | Current with allowance |
 | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -43,7 +43,7 @@ The planning ceiling at the common bus is 54 W or 40.5 W assuming 90% delivery. 
 
 * Digital planning allocations in watts, nominal / high, are FPGA 2 / 4, clocks 2 / 3.14, converters 1.1 / 1.5, radio 0.4 / 1.5, STM32 0.6 / 1.3, other digital including memory 0.9 / 1.5. Include 1.5 for three PHYs, 0.396 for selectors, 0.023 per phantom control and 0.35 for cooling. Assume 88% point-of-load and 90% 5 V conversion. Check fan startup and RAM bursts separately.
 * The earlier local FPGA route gave 1.201 W default and 1.559 W maximum process at 50 °C in vectorless Vivado estimates. Confidence was low, including a reset activity warning. Repeat with representative switching activity, all interfaces and the guarded profile.
-* The [analog screen](../../hardware/main_power.py) counts twelve PGAs, 28 dual filters and the fixed headphone pair plus enabled AUX drivers. Model two 32 Ω earpieces per driver at 1 V RMS each and a class AB supply. Include additional analog load of 0.62 / 1.12 W. Qualify simultaneous peaks, line loading, distortion, silence, inserts and shorts.
+* The [analog screen](../../scripts/hardware/main_power.py) counts twelve PGAs, 28 dual filters and the fixed headphone pair plus enabled AUX drivers. Model two 32 Ω earpieces per driver at 1 V RMS each and a class AB supply. Include additional analog load of 0.62 / 1.12 W. Qualify simultaneous peaks, line loading, distortion, silence, inserts and shorts.
 * Budget the 48 V converter for 10 mA plus a 22 kΩ bleed per active input at 45.88 V and 1.24 mA common load. For each 15 W module interpolate from an assumed 1.08 W no-load input to rated load at 85% for analog or 91% for phantom. Refit these curves from measured loads. Keep the [P48 cutoff and connector holds](../../hardware/MAIN-POWER-REVIEW.md).
 
 ## Cable and autonomous startup
@@ -65,7 +65,7 @@ The planning ceiling at the common bus is 54 W or 40.5 W assuming 90% delivery. 
 
 ## Analog supply decision
 
-**Keep U61 under review.** At twelve powered AUX plus PHONES, the partial coherent peak screen already reaches +1.689 A and −1.701 A magnitude against a 1.5 A per-rail module. Average wattage cannot settle this. Investigate at least 2.5 A per rail with transient and thermal margin. The [THM 30-2421WI](https://www.tracopower.com/model/thm-30-2421wi) is a 9–36 V, ±5 V, 3 A per rail comparison candidate. The [MAIN floorplan check](../../hardware/main_space.py) found no front or two-face site for the 50.8 × 25.4 mm body in either orientation. Review the mounting and pin mapping after reallocating space. Confirm cross-regulation, capacitance, ripple, magnetic coupling, transient response, cooling and the revised budget before selecting it. No substitution has been made. Keep the independent U81 high setting versus U87 low trip overlap (47.36 V versus 47.034 V) on hold.
+**Keep U61 under review.** At twelve powered AUX plus PHONES, the partial coherent peak screen already reaches +1.689 A and −1.701 A magnitude against a 1.5 A per-rail module. Average wattage cannot settle this. Investigate at least 2.5 A per rail with transient and thermal margin. The [THM 30-2421WI](https://www.tracopower.com/model/thm-30-2421wi) is a 9–36 V, ±5 V, 3 A per rail comparison candidate. The [MAIN floorplan check](../../scripts/hardware/main_space.py) found no front or two-face site for the 50.8 × 25.4 mm body in either orientation. Review the mounting and pin mapping after reallocating space. Confirm cross-regulation, capacitance, ripple, magnetic coupling, transient response, cooling and the revised budget before selecting it. No substitution has been made. Keep the independent U81 high setting versus U87 low trip overlap (47.36 V versus 47.034 V) on hold.
 
 Release requires a reviewed schematic, completed layout, independent safety review and authorized physical qualification under [V09-PD and V22](../validation/TEST-PLAN.md). No powered tests are part of this revision.
 
@@ -73,8 +73,8 @@ Release requires a reviewed schematic, completed layout, independent safety revi
 
 | Check | Result and scope |
 | --- | --- |
-| [Power calculation](../../hardware/usb_budget.py) and [planner regression](../validation/check-concept.py) | 91 count pairs matched the browser. 28,680 policy cases covered operating roles, confirmed limits and boundary loads. |
+| [Power calculation](../../scripts/hardware/usb_budget.py) and [planner regression](../../scripts/docs/validation/check-concept.py) | 91 count pairs matched the browser. 28,680 policy cases covered operating roles, confirmed limits and boundary loads. |
 | [STM32 and FPGA tests](../../fpga/experiments/power/check.sh) | Both STM32 images built separately. C policy and FPGA tests exercised 4,096 masks. The guarded SPI simulation admitted the exact word, then revoked an unauthorized AUX and rejected a fifth position. |
 | [Power tests](../../fpga/experiments/power/check.sh) | Check limited masks, HOST permissions, independent FX3 capture and lease expiry. |
-| [Carrier checks](../../hardware/controller/carrier.py) | C3 source checks cover W08, W13, W15 and the 600 CORE contacts. Check the [saved harness audit](../../hardware/BETTY-system-C3.pdf#page=22) separately before assembly. D14 and U86 remain excluded. |
+| [Carrier checks](../../scripts/hardware/controller/carrier.py) | C3 source checks cover W08, W13, W15 and the 600 CORE contacts. Check the [saved harness audit](../../hardware/BETTY-system-C3.pdf#page=22) separately before assembly. D14 and U86 remain excluded. |
 | [Assembly clearances](../../mechanical/board-gaps.csv) | The W13 cable clears S2 by 1.035 mm and the USB board by 1.14 mm. W15 clears the USB board by 0.881 mm. Verify tolerances, clamp and mating by physical inspection. Board placement and routing remain incomplete. |

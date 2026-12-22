@@ -73,9 +73,9 @@ Use [sheet 9](../../hardware/BETTY-system-C3.pdf#page=9) for clock distribution.
 Run one heavy job at a time. From the repository root, compare the C3 design sources first.
 
 ```powershell
-python -B hardware/controller/carrier.py --intent-only
-python -B hardware/controller/check.py --intent-only --front-network
-python -B hardware/controller/test_contacts.py
+python -B scripts/hardware/controller/carrier.py --intent-only
+python -B scripts/hardware/controller/check.py --intent-only --front-network
+python -B scripts/hardware/controller/test_contacts.py
 ```
 
-After TraceForge publishes the board projects, run `python -B hardware/controller/carrier.py` and `python -B firmware/stm32/pins/check_pins.py`. Review any mismatch against the actual KiCad exports. Rebuild the [system diagrams](../../hardware/system/README.md) once the board netlists agree.
+After TraceForge publishes the board projects, run `python -B scripts/hardware/controller/carrier.py` and `python -B scripts/firmware/stm32/pins/check_pins.py`. Review any mismatch against the actual KiCad exports. Rebuild the [system diagrams](../../hardware/system/README.md) once the board netlists agree.

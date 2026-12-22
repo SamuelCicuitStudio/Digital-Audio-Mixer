@@ -110,7 +110,7 @@ if ($board -ne 'RPS') {
 }
 ```
 
-Once all seven exports exist, run `python -B hardware/audit.py --exports fpga/build/recheck`. The [audit](audit.py) checks for changed pin groups, label names, part data, conductor order and unexpected ERC findings. It also checks all three PHY pair assignments, the twelve XLR/TRS socket mappings and stereo return. Keep unplaced references and unrouted groups visible separately.
+Once all seven exports exist, run `python -B scripts/hardware/audit.py --exports fpga/build/recheck`. The [audit](../scripts/hardware/audit.py) checks for changed pin groups, label names, part data, conductor order and unexpected ERC findings. It also checks all three PHY pair assignments, the twelve XLR/TRS socket mappings and stereo return. Keep unplaced references and unrouted groups visible separately.
 
 ## Exit criteria and next work
 

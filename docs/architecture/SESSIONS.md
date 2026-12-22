@@ -11,7 +11,7 @@ A **session** is a named snapshot of the mixer setup. The current console calls 
 3. At the next show open the console on any device. Choose the saved session on BETTY, or select **Import file** and pick the backup. Review the patch, member IDs, rate, gains and changes. On a different rig, resolve missing and replaced units explicitly.
 4. Select **Recall muted**. Confirm the updated patch and meters before unmuting. Import, saving a copy and connecting to a mixer must leave the live mix untouched.
 
-These are production requirements. The [current preview](../../control-ui/js/scenes.js) supports master and local snapshots. Master storage uses a [test database](../../control-ui/tools/receiver.py). Local snapshots use browser storage. The [shared file module](../../control-ui/js/session-files.js) implements file export, local import preview and muted recall in the simulator. The current import limit is 512 KiB. Hardware flash persistence, full remapping and live recall remain open.
+These are production requirements. The [current preview](../../control-ui/js/scenes.js) supports master and local snapshots. Master storage uses a [test database](../../scripts/control-ui/tools/receiver.py). Local snapshots use browser storage. The [shared file module](../../control-ui/js/session-files.js) implements file export, local import preview and muted recall in the simulator. The current import limit is 512 KiB. Hardware flash persistence, full remapping and live recall remain open.
 
 ## Make the destination clear
 
@@ -35,7 +35,7 @@ Use the same format in the browser and [Flutter app](BETTY-CONTROL.md). One loca
 
 ## Store settings economically
 
-The [sizing tool](../../control-ui/tools/controller_budget.py) runs the shared console in Chromium and compares complete master requests. Both the browser and the independent Python gateway must recover exactly the original values. The varied example changes all input-to-AUX levels and pre/post taps using a fixed seed. The [v1 record](../../protocol/README.md#binary-session-record) packs send levels and flags before compressing the snapshot.
+The [sizing tool](../../scripts/control-ui/tools/controller_budget.py) runs the shared console in Chromium and compares complete master requests. Both the browser and the independent Python gateway must recover exactly the original values. The varied example changes all input-to-AUX levels and pre/post taps using a fixed seed. The [v1 record](../../protocol/README.md#binary-session-record) packs send levels and flags before compressing the snapshot.
 
 | Group and patch | JSON bytes | gzip JSON bytes | v1 bytes | v1 with varied sends | Varied JSON bytes |
 | --- | ---: | ---: | ---: | ---: | ---: |

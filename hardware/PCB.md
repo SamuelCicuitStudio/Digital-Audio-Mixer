@@ -35,7 +35,7 @@ CORE U6 is an 8 MiB HyperRAM at (8.5, 27.5) on F.Cu. The [memory measurements](s
 
 MAIN uses top-entry headers for the two cooling leads. J110 pin 1 is at (4, 45) mm, with pin 4 at (11.62, 45). J111 pin 1 is at (20, 45), with pin 2 at (22, 45). Both are fixed on F.Cu with zero rotation. [W11 and W12](../mechanical/board-cables.csv) use exit midpoints above the header bodies. Check latch access, cable bend, probe clip and rotor clearance with physical samples. Keep fan currents out of the probe and analog reference returns.
 
-On sheets 32–33 the two house amplifiers U240/U241 and U242 sit on F.Cu. The private cue amplifiers U244/U245 and U243 sit on B.Cu beside J103, with U246 behind the mute section. Filter the [placement list](studio/MAIN/locations.csv) by those references. [Board checks](check_boards.py) verify that all 13 local bypass capacitors face the intended pin, on the same side, within 2 mm between pad centres. Confirm via clearance, switching noise, return loops, thermal pads, cable access and channel isolation when routing.
+On sheets 32–33 the two house amplifiers U240/U241 and U242 sit on F.Cu. The private cue amplifiers U244/U245 and U243 sit on B.Cu beside J103, with U246 behind the mute section. Filter the [placement list](studio/MAIN/locations.csv) by those references. [Board checks](../scripts/hardware/check_boards.py) verify that all 13 local bypass capacitors face the intended pin, on the same side, within 2 mm between pad centres. Confirm via clearance, switching noise, return loops, thermal pads, cable access and channel isolation when routing.
 
 ## Coordinates and fitting
 
@@ -66,4 +66,4 @@ See **Board Setup → Physical Stackup** in KiCad. The target thickness is 1.60 
 
 Reconfirm the [published layer tables](https://jlcpcb.com/impedance) and the [CORE stack reference](../third_party/board_reference/README.md) with the fabricator. Final impedance, drill sizes, via strategy and return paths require a routed board. The Main output J7 STEP tail at pad 3 measures 1.6 mm across at the board plane against a 1.2 mm drill. Check the manufacturer's terminal drawing and physical fit before accepting TOP and BOT.
 
-Run [electrical checks](controller/check.py) with Python and [physical checks](controller/placed.py) with KiCad's Python from the repository root. See [interface verification](controller/README.md) for definitions.
+Run [electrical checks](../scripts/hardware/controller/check.py) with Python and [physical checks](../scripts/hardware/controller/placed.py) with KiCad's Python from the repository root. See [interface verification](controller/README.md) for definitions.

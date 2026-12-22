@@ -47,6 +47,6 @@ Replace the prototype notice only after review of the actual unit. Reserve that 
 
 ## Reproduce the artwork
 
-[build.py](build.py) reads the panel schedule and DXF, generates two editable SVGs with separate artwork and cut groups, then prints and checks the PDF. Use Python with ezdxf, qrcode, Playwright, PyMuPDF, Pillow and zxing-cpp, plus Microsoft Edge. The PDF check measures both scale bars and trim rectangles and decodes the QR at 300 dpi.
+[build.py](../../scripts/mechanical/labels/build.py) reads the panel schedule and DXF, generates two editable SVGs with separate artwork and cut groups, then prints and checks the PDF. Use Python with ezdxf, qrcode, Playwright, PyMuPDF, Pillow and zxing-cpp, plus Microsoft Edge. The PDF check measures both scale bars and trim rectangles and decodes the QR at 300 dpi.
 
-Run `python -B mechanical/board_fit.py` from the project root to update the artwork, drawings and [3D assembly](../README.md#reproduce-the-study). The viewer maps the ink onto the exterior surfaces, including during rotation. The mechanical STEP files contain the open panels and hardware. They exclude panel ink and adhesive thickness. The [pressed lid](../README.md#pressed-lid) is part of the cover geometry.
+Run `python -B scripts/mechanical/board_fit.py` from the project root to update the artwork, drawings and [3D assembly](../README.md#reproduce-the-study). The viewer maps the ink onto the exterior surfaces, including during rotation. The mechanical STEP files contain the open panels and hardware. They exclude panel ink and adhesive thickness. The [pressed lid](../README.md#pressed-lid) is part of the cover geometry.

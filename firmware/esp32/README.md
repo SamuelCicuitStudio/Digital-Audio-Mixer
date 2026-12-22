@@ -16,7 +16,7 @@ The build refuses an incompatible flash size, a default partition layout or disa
 
 ## Console and update slots
 
-Build with the shared [console source](../../control-ui/README.md) present. The [ESP-IDF project](CMakeLists.txt) runs [web_assets.py](web_assets.py), generates one flat resource file and compiles its URL index and expected digest into the radio. Each release produces `betty_radio.bin`, `www_0.bin` and `www_1.bin`. The latter two are SPIFFS images of the same build for distinct targets. Stage one companion per OTA update. The application and web files roll back as a pair.
+Build with the shared [console source](../../control-ui/README.md) present. The [ESP-IDF project](CMakeLists.txt) runs [web_assets.py](../../scripts/firmware/esp32/web_assets.py), generates one flat resource file and compiles its URL index and expected digest into the radio. Each release produces `betty_radio.bin`, `www_0.bin` and `www_1.bin`. The latter two are SPIFFS images of the same build for distinct targets. Stage one companion per OTA update. The application and web files roll back as a pair.
 
 | Active app | App interval in hex, end excluded | Matching SPIFFS | Web interval in hex, end excluded |
 | --- | --- | --- | --- |
@@ -27,7 +27,7 @@ The [partition table](partitions.csv) places key storage at 0x3F0000. Earlier de
 
 [web_console.c](main/web_console.c) selects the partition using the running app slot, mounts without formatting, and verifies the packed file against the compiled digest with bounded buffers. The static handler serves only exact paths in that index. It streams compressed resources with MIME and encoding headers. Register it after API routes on a server configured for wildcard URI matching. Today's development image opens no listener and starts no Wi-Fi association. Pairing, the authenticated server, trial confirmation and hardware tests remain open. Scenes stay out of SPIFFS.
 
-After building the apps, run `python -B firmware/esp32/tests/verify_web.py firmware/esp32/build --flutter software/BETTY-Control/build` from the checkout. The checker reads the file data from both generated SPIFFS images and compares each decoded asset with the Windows and APK payloads. Use the actual ESP-IDF build directory when working out of tree.
+After building the apps, run `python -B scripts/firmware/esp32/tests/verify_web.py firmware/esp32/build --flutter software/BETTY-Control/build` from the checkout. The checker reads the file data from both generated SPIFFS images and compares each decoded asset with the Windows and APK payloads. Use the actual ESP-IDF build directory when working out of tree.
 
 ## Front lamp status
 

@@ -106,13 +106,13 @@ U88 is the proposed 64 MiB XSPI2 store. U89 allows supervised FPGA configuration
 
 ## Review MAIN and the two power sources
 
-Open [the DC path and load study](MAIN-POWER-REVIEW.md) with [the MAIN review brief](MAIN-REVIEW.md). Follow W13 and W09 separately to the common bus on page 45. D14 and U86 have native do-not-populate flags. The study includes both devices for electrical review. Test the component counts and example loads with `python -B hardware/main_power.py` in the Studio environment. Use [the board-space check](main_space.py) after refreshing the mechanical bounds. Keep the assembly unpowered.
+Open [the DC path and load study](MAIN-POWER-REVIEW.md) with [the MAIN review brief](MAIN-REVIEW.md). Follow W13 and W09 separately to the common bus on page 45. D14 and U86 have native do-not-populate flags. The study includes both devices for electrical review. Test the component counts and example loads with `python -B scripts/hardware/main_power.py` in the Studio environment. Use [the board-space check](../scripts/hardware/main_space.py) after refreshing the mechanical bounds. Keep the assembly unpowered.
 
 The [W02 drawing coordinates](source/W02-layout.json) retain the reviewed KiCad layout of Front_R_Cable. They cover 40 named ports, 141 straight wire segments and the 3V3 symbol position, in 1.27 mm grid units. The adapter applies these before TraceForge verifies the native pin groups and renders the sheets. Review the coordinates when changing J102 or U84.
 
 ## Read a representative channel
 
-Open the [short reading copy](studio/MAIN/review/channel-reference.pdf) to review RPS and MAIN with the repeated FLEX and AUX pairs shown once. The first page maps all physical references back to the native drawings. The complete [MAIN KiCad PDF](studio/MAIN/handoff/BETTY-MAIN.pdf) remains the reference for external connections and each channel's unique component numbers. Run `python -B hardware/reading_copy.py` with PyMuPDF after Studio export. It refuses to shorten the handoff when a channel's part values, order codes or local pin groups differ.
+Open the [short reading copy](studio/MAIN/review/channel-reference.pdf) to review RPS and MAIN with the repeated FLEX and AUX pairs shown once. The first page maps all physical references back to the native drawings. The complete [MAIN KiCad PDF](studio/MAIN/handoff/BETTY-MAIN.pdf) remains the reference for external connections and each channel's unique component numbers. Run `python -B scripts/hardware/reading_copy.py` with PyMuPDF after Studio export. It refuses to shorten the handoff when a channel's part values, order codes or local pin groups differ.
 
 ## Trace one channel
 
@@ -126,7 +126,7 @@ Open the [short reading copy](studio/MAIN/review/channel-reference.pdf) to revie
 
 Start with [the proposed project map](plan.svg). For the measured organization open the board links above. [MAIN intent](source/BETTY-MAIN.json) gives every physical pin and passive. [MAIN Studio input](source/MAIN.studio.json) is the same graph converted by Studio's intent planner into explicit circuit blocks. These blocks carry the power flags for each filtered PGA supply. The five carrier projects and the RPS interface use the intent form directly. Review the [RPS interfaces](source/BETTY-RPS.json) and repeated circuits in the saved projects.
 
-Use [the interface audit](audit.py) to compare all eight board designs with the published KiCad netlists. The [system manifest](source/BETTY.json) lists the seven projects with cables. The [CORE connectors](controller/README.md) have a separate board-to-board contract.
+Use [the interface audit](../scripts/hardware/audit.py) to compare all eight board designs with the published KiCad netlists. The [system manifest](source/BETTY.json) lists the seven projects with cables. The [CORE connectors](controller/README.md) have a separate board-to-board contract.
 
 ## Local authoring and published checks
 
@@ -148,9 +148,9 @@ Open the editable KiCad projects under [studio](studio/index.html). The [system 
 Check the C3 controller source, front USB assignment and mechanical alignment from the repository root.
 
 ```powershell
-python -B hardware/controller/check.py --intent-only --front-network
-python -B hardware/controller/test_contacts.py
-python -B hardware/controller/landings.py
+python -B scripts/hardware/controller/check.py --intent-only --front-network
+python -B scripts/hardware/controller/test_contacts.py
+python -B scripts/hardware/controller/landings.py
 ```
 
 The [controller checks](controller/README.md) distinguish the proposed contacts from a native KiCad export. The existing MAIN and CORE exports must pass separate electrical and handoff checks before integration. The earlier board-wide audit still expects the previous carrier design and cannot qualify C3.

@@ -12,7 +12,7 @@ endif()
 set(web_dir "${CMAKE_BINARY_DIR}/web")
 idf_build_get_property(idf_python PYTHON)
 add_custom_target(betty_web_assets
-    COMMAND "${idf_python}" -B "${CMAKE_CURRENT_SOURCE_DIR}/web_assets.py" "${web_dir}"
+    COMMAND "${idf_python}" -B "${CMAKE_CURRENT_SOURCE_DIR}/../../scripts/firmware/esp32/web_assets.py" "${web_dir}"
     BYPRODUCTS "${web_dir}/web_index.h" "${web_dir}/spiffs/resources.bin"
     VERBATIM)
 idf_component_get_property(main_lib main COMPONENT_LIB)
