@@ -199,19 +199,21 @@ static void scheduling(void)
         if (i == 390) {
             assert(m.reg[BTY_SW1_REQUEST] == BTY_HOTSPOT);
             uint8_t *ack = &m.reg[BTY_SW1_RECEIPT];
-            assert(betty_sw1_receive(ack, BTY_HOTSPOT) == BTY_HOTSPOT);
-            assert(!betty_sw1_receive(ack, BTY_HOTSPOT));
-            assert(!betty_sw1_receive(ack, BTY_DEFAULTS));
+            *ack = BTY_HOTSPOT;
+        }
+        if (i == 410) {
+            assert(s.delivery == SW1_WAIT && !s.outcome);
+            m.reg[BTY_SW1_RECEIPT] = BTY_AP_STARTED;
         }
     }
     assert(!m.reg[BTY_SW1_REQUEST] && s.delivery == SW1_NONE);
+    assert(s.outcome == BTY_AP_STARTED);
     for (unsigned i = 0; i < 256; ++i) {
-        uint8_t receipt = 0;
-        assert(betty_sw1_receive(&receipt, i) ==
-               (i == BTY_HOTSPOT || i == BTY_DEFAULTS ? i : 0));
-        assert(!betty_sw1_receive(&receipt, 0) && !receipt);
+        assert(betty_sw1_finished(BTY_HOTSPOT, i) == (i == BTY_AP_STARTED || i == BTY_SW1_FAILED));
+        assert(betty_sw1_finished(BTY_DEFAULTS, i) == (i == BTY_DEFAULTS_APPLIED || i == BTY_SW1_FAILED));
     }
-    assert(radio_queue_sw1(&s, BTY_DEFAULTS, UINT32_MAX - 1900u));
+    assert(radio_queue_sw1(&s, BTY_DEFAULTS, UINT32_MAX - 4900u));
+    assert(!s.outcome);
     radio_service_tick(&s, &m, true, 444, BTY_USB);
     assert(!m.reg[BTY_SW1_REQUEST] && s.delivery == SW1_NONE);
     radio_service_tick(&s, &m, false, 445, BTY_USB);

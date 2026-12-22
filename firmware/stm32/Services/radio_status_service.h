@@ -28,6 +28,8 @@ struct radio_service {
     uint32_t poll_ms;
     bool polling;
     uint8_t request;
+    // Idle means no confirmed outcome, including a timed-out request.
+    uint8_t outcome;
     uint32_t queued_ms, transfer_ms;
     enum { SW1_NONE, SW1_CLEAR, SW1_READY, SW1_SEND, SW1_WAIT, SW1_FINISH } delivery;
 };

@@ -7,13 +7,20 @@
 typedef int esp_err_t;
 typedef int nvs_handle_t;
 typedef void *QueueHandle_t;
+typedef void *TaskHandle_t;
+typedef const char *esp_event_base_t;
+static bool timeout;
+#define xTaskNotifyGive(task) ((void)(task))
+#define esp_event_handler_register(base,id,cb,task) ((void)(cb), ESP_OK)
+#define pdMS_TO_TICKS(t) (t)
+#define ulTaskNotifyTake(clear,delay) ((delay) && !timeout)
 typedef struct { int nvs_enable; } wifi_init_config_t;
 typedef struct {
     struct {
         uint8_t ssid[32], password[64], ssid_len, authmode, max_connection, channel;
     } ap;
 } wifi_config_t;
-enum { ESP_OK, ESP_ERR_INVALID_STATE, ESP_ERR_NO_MEM, ESP_ERR_NVS_NOT_FOUND,
+enum { ESP_OK, ESP_ERR_INVALID_STATE, ESP_ERR_TIMEOUT, ESP_ERR_NO_MEM, ESP_ERR_NVS_NOT_FOUND,
        ESP_ERR_INVALID_ARG, NVS_READONLY, NVS_READWRITE, WIFI_AUTH_WPA2_PSK,
        WIFI_STORAGE_RAM, WIFI_MODE_AP, WIFI_IF_AP, pdTRUE, pdPASS, portMAX_DELAY };
 #define WIFI_INIT_CONFIG_DEFAULT() (wifi_init_config_t){1}
@@ -62,7 +69,7 @@ static int nvs_flash_init(void) { ++initialized; return ESP_OK; }
 #define xQueueReceive(q,p,t) ((void)(p), 0)
 #define xTaskCreate(f,...) ((void)(f), pdPASS)
 #define vQueueDelete(q) ((void)(q))
-#define xQueueSend(q,p,t) pdTRUE
+#define xQueueSend(q,p,t) ((void)(p), pdTRUE)
 #include "../main/recovery.c"
 
 int main(void)
@@ -74,8 +81,15 @@ int main(void)
 #else
     assert(prepare() == ESP_ERR_INVALID_STATE && !initialized);
 #endif
-    assert(!recovery_submit(BTY_DEFAULTS));
-    assert(recovery_start() && !recovery_submit(BTY_IDLE));
+    assert(recovery_poll(BTY_DEFAULTS) == BTY_SW1_FAILED);
+    assert(recovery_start() && !recovery_poll(BTY_IDLE));
+    assert(!recovery_poll(42));
+    assert(recovery_poll(BTY_HOTSPOT) == BTY_HOTSPOT);
+    assert(recovery_poll(BTY_IDLE) == BTY_HOTSPOT);
+    atomic_store(&response, BTY_AP_STARTED);
+    assert(recovery_poll(BTY_HOTSPOT) == BTY_AP_STARTED);
+    assert(recovery_poll(BTY_DEFAULTS) == BTY_AP_STARTED);
+    assert(!recovery_poll(BTY_IDLE));
     assert(apply(BTY_IDLE) == ESP_ERR_INVALID_ARG);
     missing = true;
     assert(apply(BTY_DEFAULTS) != ESP_OK && !starts && !resets);
@@ -89,4 +103,8 @@ int main(void)
     assert(apply(BTY_DEFAULTS) != ESP_OK && !resets);
     fail_start = false;
     assert(apply(BTY_DEFAULTS) == ESP_OK && resets == 1 && commits == 1);
+    timeout = true;
+    assert(apply(BTY_DEFAULTS) == ESP_ERR_TIMEOUT && resets == 1);
+    timeout = false;
+    assert(apply(BTY_DEFAULTS) == ESP_ERR_INVALID_STATE && resets == 1);
 }

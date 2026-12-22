@@ -10,24 +10,24 @@ enum betty_lamp {
     BTY_USB, BTY_NETWORK=7, BTY_LOCAL
 };
 
-#define BTY_RADIO_IDENT {'B','T','Y',1,1}
-// Register 10 belongs to the supervisor. Register 11 echoes receipt only.
-// The three legal byte values differ by at least four bits.
+#define BTY_RADIO_IDENT {'B','T','Y',1,3}
+// Register 10 belongs to the supervisor. Register 11 echoes the request
+// while pending, then reports the result until the supervisor clears 10.
+// Assigned wire codes differ by at least four bits.
 enum { BTY_SW1_REQUEST=10, BTY_SW1_RECEIPT=11 };
 enum betty_sw1 { BTY_IDLE=0, BTY_HOTSPOT=0x5a, BTY_DEFAULTS=0xa5 };
+enum { BTY_AP_STARTED=0x33, BTY_DEFAULTS_APPLIED=0xcc, BTY_SW1_FAILED=0x0f };
 
 static inline bool betty_sw1_valid(uint8_t value)
 {
     return value == BTY_HOTSPOT || value == BTY_DEFAULTS;
 }
 
-// Return a new event once per idle -> request transition.
-static inline enum betty_sw1 betty_sw1_receive(uint8_t *receipt, uint8_t request)
+static inline bool betty_sw1_finished(uint8_t request, uint8_t response)
 {
-    if (!request) *receipt = BTY_IDLE;
-    if (*receipt || !betty_sw1_valid(request)) return BTY_IDLE;
-    *receipt = request;
-    return (enum betty_sw1)request;
+    return (request == BTY_HOTSPOT && response == BTY_AP_STARTED) ||
+           (request == BTY_DEFAULTS && response == BTY_DEFAULTS_APPLIED) ||
+           (betty_sw1_valid(request) && response == BTY_SW1_FAILED);
 }
 enum { BTY_BEAT=5 };
 enum { BTY_SEQUENCE=6, BTY_STATUS=7, BTY_INVERSE=8, BTY_COMMIT=9 };

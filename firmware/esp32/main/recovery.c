@@ -12,9 +12,18 @@
 #include "nvs_flash.h"
 #endif
 #include <string.h>
+#include <stdatomic.h>
 
 static QueueHandle_t events;
-static volatile esp_err_t last_result = ESP_ERR_INVALID_STATE;
+static atomic_uint response;
+
+static void ap_started(void *task, esp_event_base_t base, int32_t id, void *data)
+{
+    (void)base;
+    (void)id;
+    (void)data;
+    xTaskNotifyGive((TaskHandle_t)task);
+}
 
 // A per-unit factory profile is never stored in the resettable namespace.
 static esp_err_t profile(const char *name, wifi_config_t *config)
@@ -58,6 +67,9 @@ static esp_err_t prepare(void)
     if (err == ESP_OK) err = esp_event_loop_create_default();
     if (err != ESP_OK) return err;
     if (!esp_netif_create_default_wifi_ap()) return ESP_ERR_NO_MEM;
+    err = esp_event_handler_register(WIFI_EVENT, WIFI_EVENT_AP_START, ap_started,
+                                     xTaskGetCurrentTaskHandle());
+    if (err != ESP_OK) return err;
     wifi_init_config_t init = WIFI_INIT_CONFIG_DEFAULT();
     init.nvs_enable = 0;
     err = esp_wifi_init(&init);
@@ -68,6 +80,9 @@ static esp_err_t apply(enum betty_sw1 event)
 {
     if (event != BTY_HOTSPOT && event != BTY_DEFAULTS) return ESP_ERR_INVALID_ARG;
     static bool started;
+    // A late AP_START following a timeout must never authorize a later reset.
+    static bool uncertain;
+    if (uncertain) return ESP_ERR_INVALID_STATE;
     wifi_config_t config = {0};
     esp_err_t err = ESP_ERR_NVS_NOT_FOUND;
     if (event == BTY_HOTSPOT) err = profile("network", &config);
@@ -82,8 +97,16 @@ static esp_err_t apply(enum betty_sw1 event)
     if (err == ESP_OK) err = esp_wifi_set_mode(WIFI_MODE_AP);
     if (err == ESP_OK) err = esp_wifi_set_config(WIFI_IF_AP, &config);
     mbedtls_platform_zeroize(&config, sizeof config);
-    if (err == ESP_OK) err = esp_wifi_start();
+    if (err == ESP_OK) {
+        (void)ulTaskNotifyTake(pdTRUE, 0);
+        err = esp_wifi_start();
+    }
     if (err != ESP_OK) return err;
+    if (!ulTaskNotifyTake(pdTRUE, pdMS_TO_TICKS(2000))) {
+        uncertain = true;
+        (void)esp_wifi_stop();
+        return ESP_ERR_TIMEOUT;
+    }
     started = true;
     return event == BTY_DEFAULTS ? reset_network() : ESP_OK;
 }
@@ -100,7 +123,9 @@ static void worker(void *unused)
             ready = prepare();
             initialized = true;
         }
-        last_result = ready == ESP_OK ? apply(event) : ready;
+        esp_err_t result = ready == ESP_OK ? apply(event) : ready;
+        atomic_store(&response, result != ESP_OK ? BTY_SW1_FAILED :
+                     event == BTY_DEFAULTS ? BTY_DEFAULTS_APPLIED : BTY_AP_STARTED);
     }
 }
 
@@ -114,8 +139,19 @@ bool recovery_start(void)
     return false;
 }
 
-bool recovery_submit(enum betty_sw1 event)
+uint8_t recovery_poll(uint8_t request)
 {
-    return events && (event == BTY_HOTSPOT || event == BTY_DEFAULTS) &&
-           xQueueSend(events, &event, 0) == pdTRUE;
+    uint8_t current = atomic_load(&response);
+    // Keep a timed-out request busy until the worker is actually finished.
+    if (betty_sw1_valid(current)) return current;
+    if (!request) {
+        atomic_store(&response, BTY_IDLE);
+        return BTY_IDLE;
+    }
+    if (current || !betty_sw1_valid(request)) return current;
+    enum betty_sw1 event = (enum betty_sw1)request;
+    atomic_store(&response, request);
+    if (!events || xQueueSend(events, &event, 0) != pdTRUE)
+        atomic_store(&response, BTY_SW1_FAILED);
+    return atomic_load(&response);
 }

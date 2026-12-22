@@ -67,6 +67,7 @@ bool radio_queue_sw1(struct radio_service *s, enum betty_sw1 action, uint32_t no
     if (!s || s->delivery != SW1_NONE ||
         (action != BTY_HOTSPOT && action != BTY_DEFAULTS)) return false;
     s->request = (uint8_t)action;
+    s->outcome = BTY_IDLE;
     s->queued_ms = now;
     s->transfer_ms = now - 20u;
     s->delivery = SW1_CLEAR;
@@ -87,7 +88,10 @@ static void deliver(struct radio_service *s, void *bus)
     case SW1_WAIT:
         if (!c5_cmd52(bus, false, BTY_SW1_RECEIPT, &data)) break;
         if (s->delivery == SW1_READY && data == BTY_IDLE) s->delivery = SW1_SEND;
-        else if (s->delivery == SW1_WAIT && data == s->request) s->delivery = SW1_FINISH;
+        else if (s->delivery == SW1_WAIT && betty_sw1_finished(s->request, data)) {
+            s->outcome = data;
+            s->delivery = SW1_FINISH;
+        }
         break;
     case SW1_SEND:
         data = s->request;
@@ -125,7 +129,7 @@ void radio_service_tick(struct radio_service *s, void *bus, bool enabled,
     if (!s->link.step) {
         if (s->polling && now - s->poll_ms < 250u) {
             if (s->delivery != SW1_NONE && now - s->transfer_ms >= 20u) {
-                if (now - s->queued_ms >= 2000u) s->delivery = SW1_FINISH;
+                if (now - s->queued_ms >= 5000u) s->delivery = SW1_FINISH;
                 if (s->link.present) {
                     s->transfer_ms = now;
                     deliver(s, bus);

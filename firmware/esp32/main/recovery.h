@@ -2,6 +2,6 @@
 #pragma once
 #include "../../../protocol/radio_status.h"
 
-// The mailbox acknowledges queue admission only. AP startup runs separately.
+// The worker publishes a terminal result after AP startup or failure.
 bool recovery_start(void);
-bool recovery_submit(enum betty_sw1 event);
+uint8_t recovery_poll(uint8_t request);
