@@ -40,7 +40,7 @@ else()
     target_sources(${CMAKE_PROJECT_NAME} PRIVATE "${policy}/power_policy.c"
         "${policy}/pd_monitor.c"
         "${policy}/cooling.c" "${policy}/update.c" "${services}/wav.c" "${policy}/control.c"
-        "${services}/wired.c" "${services}/usb_audio.c")
+        "${services}/fx_supervisor_service.c" "${services}/wired.c" "${services}/usb_audio.c")
     # Fail linking if regeneration restores a live option-byte programming call.
     target_link_options(${CMAKE_PROJECT_NAME} PRIVATE "-Wl,--wrap=HAL_FLASHEx_OBProgram")
 endif()

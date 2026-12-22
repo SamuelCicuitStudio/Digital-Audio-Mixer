@@ -52,6 +52,7 @@ def inputs():
     ))
     files.extend(ROOT.parent / "firmware" / name for name in (
         "fx3/CMakeLists.txt", "fx3/device.c", "fx3/arm926.cmake",
+        "fx3/supervisor.c", "fx3/supervisor.h",
         "fx3/attach.c", "fx3/attach.h", "fx3/test_attach.c",
         "fx3/bridge.c", "fx3/bridge.h", "fx3/test_bridge.c", "fx3/link.c", "fx3/link.h",
         "fx3/endpoints.c", "fx3/endpoints.h", "fx3/gpif.c", "fx3/gpif.h",
@@ -72,7 +73,7 @@ def inputs():
         "stm32/BETTY/Appli/Src/sai.c", "stm32/BETTY/BETTY.ioc", "stm32/verify-arm.cmake",
     ))
     files.extend(ROOT.parent / "protocol" / name for name in (
-        "control-wire.cmake", "control_v1.proto", "control_wire.h", "control_wire.c",
+        "fx_supervisor.h", "control-wire.cmake", "control_v1.proto", "control_wire.h", "control_wire.c",
         "generated/control_v1.pb.c", "generated/control_v1.pb.h",
     ))
     files.extend((ROOT.parent / "third_party/nanopb").glob("pb*.[ch]"))

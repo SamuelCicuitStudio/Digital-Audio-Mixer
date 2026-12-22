@@ -128,7 +128,7 @@ Keep one zero-initialized attachment alive across all callbacks. Call fx_attach 
 
 STM32 computer_attach permits enumeration after role and budget checks. It leaves the audio lease off. Once configured at High Speed or SuperSpeed, fx_device_configuration returns a nonzero token. Return this token to the supervisor and require an echo with stream_valid only after COMPUTER_AUDIO and matching FPGA acknowledgement. Reset and reconfiguration invalidate earlier tokens within a boot. A cold restart needs separate session invalidation. Loss of an established grant disconnects the device.
 
-The [physical exchange](../../hardware/docs/USB-REVIEW.md#computer-supervisor-exchange) remains open. Tests inject these inputs. Neither the application nor the USB host can supply them.
+The [request and reply codec](../../protocol/README.md#internal-fx3-supervisor-exchange) runs in host tests. The [physical exchange](../../hardware/docs/USB-REVIEW.md#computer-supervisor-exchange) remains open. Tests inject these inputs. Neither the application nor the USB host can supply them.
 
 ## Remaining gates
 

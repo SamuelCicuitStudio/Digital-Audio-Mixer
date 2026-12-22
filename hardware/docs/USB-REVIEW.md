@@ -74,7 +74,7 @@ The ROM starts with one executable at address zero. The 2 MiB flash capacity doe
 
 ### COMPUTER supervisor exchange
 
-**Open before MAIN release.** U96.E11 observes protected VBUS. U96.G7 receives FX_READY for GPIF transfers. Neither conveys the supervisor power decision or sample clock qualification. The 21 [GPIF signals](../../fpga/contracts/fx3.csv) provide no dedicated supervisor link. The [MAIN source](../source/BETTY-MAIN.json) now assigns a dedicated bus through U404. The published C2 schematic still lacks this bus. The IOC and application initialize I2C2 for target address 0x32 (HAL register value 100 decimal). Verify after CubeMX regeneration. The target transaction handler remains pending.
+**Open before MAIN release.** U96.E11 observes protected VBUS. U96.G7 receives FX_READY for GPIF transfers. Neither conveys the supervisor power decision or sample clock qualification. The 21 [GPIF signals](../../fpga/contracts/fx3.csv) provide no dedicated supervisor link. The [MAIN source](../source/BETTY-MAIN.json) now assigns a dedicated bus through U404. The published C2 schematic still lacks this bus. The IOC and application initialize I2C2 for target address 0x32 (HAL register value 100 decimal). Verify after CubeMX regeneration. The [message format and timeout tests](../../protocol/README.md#internal-fx3-supervisor-exchange) are implemented. The target transaction handler remains pending.
 
 | Signal | FX3 controller at 1.8 V | U404 A to B | MAIN to CORE | STM32 I2C2 target at 3.3 V |
 | --- | --- | --- | --- | --- |

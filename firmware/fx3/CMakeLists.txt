@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.20)
 project(betty_fx3 C)
-add_library(fx3_stream attach.c stream.c uac2.c period.c descriptors.c bridge.c link.c)
+add_library(fx3_stream supervisor.c attach.c stream.c uac2.c period.c descriptors.c bridge.c link.c)
 target_compile_features(fx3_stream PUBLIC c_std_11)
 if(CMAKE_CROSSCOMPILING)
   set(FX3_SDK "$ENV{FX3_INSTALL_PATH}" CACHE PATH "Infineon FX3 SDK 1.3.5 root")

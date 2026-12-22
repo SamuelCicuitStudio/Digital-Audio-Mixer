@@ -93,3 +93,20 @@ The host test links the same generated code, [nanopb 0.4.9.1](https://github.com
 ```powershell
 protoc -Iprotocol --nanopb_out=protocol/generated protocol/control_v1.proto
 ```
+
+## Internal FX3 supervisor exchange
+
+The [fixed binary format](fx_supervisor.h) is private to U96 and U2 on dedicated I2C2. USB hosts never send these frames. FX3 initiates an eight-byte write followed by a ten-byte read at seven-bit address 0x32. Allow the STM32 time to prepare the reply. All integers are little-endian.
+
+| Bytes | Request | Response |
+| --- | --- | --- |
+| 0 | 0xA0 before configuration, 0xA1 High Speed, 0xA2 SuperSpeed | Echo |
+| 1?2 | Nonzero sequence, increment for each exchange | Echo |
+| 3?6 | Configuration token, zero only before configuration | Echo |
+| 7 | CRC-8 of bytes 0?6 | Flags from low to high for enumeration, stream, AC, 96 kHz and twelve channels. Bits 5?7 must be zero. |
+| 8 | | Remaining validity in milliseconds, zero on denial |
+| 9 | | CRC-8 of bytes 0?8 |
+
+Use polynomial 0x07, initial zero, no reflection and no final XOR. CRC detects transfer errors. A grant expires within 30 ms of the supervisor sample. FX3 subtracts the entire round trip by counting remaining time from the start of its request. A missing or invalid reply must revoke the grant. Recheck configuration at each service interval. An enumeration-only grant cannot start GPIF. Identity provisioning and descriptor current come from local configuration.
+
+[STM32 response](../firmware/stm32/Services/fx_supervisor_service.c) and [FX3 validation](../firmware/fx3/supervisor.c) share a [host test](../firmware/stm32/tests/supervisor.c). The 30 ms limit is provisional. Hardware transfer, restart invalidation and scheduling under sustained 125 microsecond USB service still require verification.
