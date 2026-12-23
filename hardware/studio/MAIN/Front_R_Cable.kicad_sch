@@ -6,7 +6,7 @@
 	(paper "A3")
 	(title_block
 		(title "W02 / FLEX 07-12 sockets and AUX selection")
-		(rev "C2")
+		(rev "C3")
 	)
 	(lib_symbols
 		(symbol "SCStudio_Passive:TF_C"
@@ -2289,19 +2289,6 @@
 	)
 	(polyline
 		(pts
-			(xy 287.105 49.911) (xy 285.835 49.911) (xy 285.835 132.969) (xy 287.105 132.969)
-		)
-		(stroke
-			(width 0.2)
-			(type solid)
-		)
-		(fill
-			(type none)
-		)
-		(uuid "7d73bca8-4301-50d9-b1ae-70f95cb6d81f")
-	)
-	(polyline
-		(pts
 			(xy 90.89 140.081) (xy 89.62 140.081) (xy 89.62 144.399) (xy 90.89 144.399)
 		)
 		(stroke
@@ -2468,25 +2455,15 @@
 		)
 		(uuid "0d57a23a-63c5-5ae1-aaf1-6a1deee1213e")
 	)
-	(text "11 TRS"
+	(text "TRS"
 		(exclude_from_sim no)
-		(at 83.3208 149.86 0)
-		(effects
-			(font
-				(size 1.524 1.524)
-			)
-		)
-		(uuid "0e163e4b-ff16-5034-adc4-a761d75e43ba")
-	)
-	(text "U84.1 / Phones R"
-		(exclude_from_sim no)
-		(at 282.66 91.44 90)
+		(at 85.2068 149.86 0)
 		(effects
 			(font
 				(size 1.905 1.905)
 			)
 		)
-		(uuid "1159b7d4-9ed1-55d5-8cbc-4e6828573df5")
+		(uuid "0e163e4b-ff16-5034-adc4-a761d75e43ba")
 	)
 	(text "Check route, load and DC before ARM."
 		(exclude_from_sim no)
@@ -2510,12 +2487,12 @@
 		)
 		(uuid "15f761d3-6465-5392-ac92-2ce3c5f700f8")
 	)
-	(text "8 TRS"
+	(text "TRS"
 		(exclude_from_sim no)
-		(at 84.159 104.14 0)
+		(at 85.2068 104.14 0)
 		(effects
 			(font
-				(size 1.524 1.524)
+				(size 1.905 1.905)
 			)
 		)
 		(uuid "2074e039-e411-5f27-9a71-7b6d9e99ea7d")
@@ -2641,22 +2618,22 @@
 		)
 		(uuid "52438fa0-e07a-5e2d-8427-03e14c2739e4")
 	)
-	(text "12 XLR"
+	(text "XLR"
 		(exclude_from_sim no)
-		(at 83.3208 157.48 0)
+		(at 85.2068 157.48 0)
 		(effects
 			(font
-				(size 1.524 1.524)
+				(size 1.905 1.905)
 			)
 		)
 		(uuid "526bb8c0-616d-576f-8564-b8d6df377f7e")
 	)
 	(text "MAIN"
 		(exclude_from_sim no)
-		(at 84.9972 172.72 0)
+		(at 84.159 172.72 0)
 		(effects
 			(font
-				(size 1.524 1.524)
+				(size 1.905 1.905)
 			)
 		)
 		(uuid "52d226c9-8d65-5790-8af4-9a779e81a616")
@@ -2739,12 +2716,12 @@
 		)
 		(uuid "8023da98-c7f5-5479-a96a-d76ed6880291")
 	)
-	(text "PD"
+	(text "PD I2C"
 		(exclude_from_sim no)
-		(at 276.14 76.835 90)
+		(at 275.505 76.835 90)
 		(effects
 			(font
-				(size 1.905 1.905)
+				(size 1.27 1.27)
 			)
 		)
 		(uuid "814c947d-c569-53d2-9e4e-6d2ede8b7f24")
@@ -2794,12 +2771,12 @@
 		)
 		(uuid "9454e13e-5301-5cab-991e-9de4b50c61db")
 	)
-	(text "9 XLR"
+	(text "XLR"
 		(exclude_from_sim no)
-		(at 84.159 111.76 0)
+		(at 85.2068 111.76 0)
 		(effects
 			(font
-				(size 1.524 1.524)
+				(size 1.905 1.905)
 			)
 		)
 		(uuid "965dd54f-8d22-5ae1-9440-2c563f6c9081")
@@ -2815,12 +2792,12 @@
 		)
 		(uuid "9732da45-dd40-50fe-b596-3ee1e6698fe9")
 	)
-	(text "10 TRS"
+	(text "TRS"
 		(exclude_from_sim no)
-		(at 83.3208 134.62 0)
+		(at 85.2068 134.62 0)
 		(effects
 			(font
-				(size 1.524 1.524)
+				(size 1.905 1.905)
 			)
 		)
 		(uuid "9769054d-fa9b-5477-996f-833747575b9e")
@@ -2836,12 +2813,12 @@
 		)
 		(uuid "9c3b4e46-a87f-55f5-b241-11b03dae53b2")
 	)
-	(text "7 XLR"
+	(text "XLR"
 		(exclude_from_sim no)
-		(at 84.159 81.28 0)
+		(at 85.2068 81.28 0)
 		(effects
 			(font
-				(size 1.524 1.524)
+				(size 1.905 1.905)
 			)
 		)
 		(uuid "a2866519-33d4-5a9d-aa0c-29eb7152b6be")
@@ -2857,12 +2834,12 @@
 		)
 		(uuid "a9eb37c5-59b3-5829-95dd-4cf97ed5cfe4")
 	)
-	(text "7 TRS"
+	(text "TRS"
 		(exclude_from_sim no)
-		(at 84.159 88.9 0)
+		(at 85.2068 88.9 0)
 		(effects
 			(font
-				(size 1.524 1.524)
+				(size 1.905 1.905)
 			)
 		)
 		(uuid "ab14c18a-c172-5c92-8d3e-a58a28ebbc6d")
@@ -2900,12 +2877,12 @@
 		)
 		(uuid "b717455f-6af2-5d23-993c-1ec4183cc0e2")
 	)
-	(text "8 XLR"
+	(text "XLR"
 		(exclude_from_sim no)
-		(at 84.159 96.52 0)
+		(at 85.2068 96.52 0)
 		(effects
 			(font
-				(size 1.524 1.524)
+				(size 1.905 1.905)
 			)
 		)
 		(uuid "bef912b7-8548-584d-9669-f86df860156f")
@@ -2932,22 +2909,22 @@
 		)
 		(uuid "cafd702d-93dd-56a3-9e16-b26fbd394e4f")
 	)
-	(text "9 TRS"
+	(text "TRS"
 		(exclude_from_sim no)
-		(at 84.159 119.38 0)
+		(at 85.2068 119.38 0)
 		(effects
 			(font
-				(size 1.524 1.524)
+				(size 1.905 1.905)
 			)
 		)
 		(uuid "d11568b3-7950-5fa1-985b-9bf930537b74")
 	)
-	(text "12 TRS"
+	(text "TRS"
 		(exclude_from_sim no)
-		(at 83.3208 165.1 0)
+		(at 85.2068 165.1 0)
 		(effects
 			(font
-				(size 1.524 1.524)
+				(size 1.905 1.905)
 			)
 		)
 		(uuid "d1861335-1587-5b11-85bd-5f11ee1885c5")
@@ -3030,7 +3007,7 @@
 		)
 		(uuid "ea4ce4a2-3c0a-51d0-a9c3-880fa1bae3cc")
 	)
-	(text "SHARED  p. 3, p. 47, p. 35, p. 54"
+	(text "SHARED  p. 3, p. 50, p. 35, p. 61, p. 46"
 		(exclude_from_sim no)
 		(at 346.71 25.4 0)
 		(effects
@@ -3041,22 +3018,22 @@
 		)
 		(uuid "ecc4b439-479b-53ee-b792-da6108ec7022")
 	)
-	(text "10 XLR"
+	(text "XLR"
 		(exclude_from_sim no)
-		(at 83.3208 127 0)
+		(at 85.2068 127 0)
 		(effects
 			(font
-				(size 1.524 1.524)
+				(size 1.905 1.905)
 			)
 		)
 		(uuid "f13432a7-ad54-57d4-8e7a-f3963e1e1310")
 	)
-	(text "11 XLR"
+	(text "XLR"
 		(exclude_from_sim no)
-		(at 83.3208 142.24 0)
+		(at 85.2068 142.24 0)
 		(effects
 			(font
-				(size 1.524 1.524)
+				(size 1.905 1.905)
 			)
 		)
 		(uuid "f373df2b-5194-5f4a-887d-eeb5657093dd")
@@ -4166,7 +4143,7 @@
 	)
 	(polyline
 		(pts
-			(xy 346.71 21.59) (xy 391.81 21.59)
+			(xy 346.71 21.59) (xy 399.56 21.59)
 		)
 		(stroke
 			(width 0.32)

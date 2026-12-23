@@ -84,7 +84,7 @@ def render(out):
                 if pair==2 and letter=="F":
                     text(30,1210,"I2C2    F10 SCL to U404.7   /   F9 SDA to U404.6    |    U404 translates 3.3 V to 1.8 V for U96.D9 and D10.",11,TEAL,True)
                 else:
-                    text(30,1210,"See contacts.csv for the complete endpoint list. FX3 positions are proposals until MAIN is connected and verified.",11,GREY)
+                    text(30,1210,"See contacts.csv for the complete endpoint list. Confirm the FX3 positions on assembled boards.",11,GREY)
                 for color,writer in ink.items():
                     writer.write_text(page,color=color)
         require(not table,"Unreported sites")

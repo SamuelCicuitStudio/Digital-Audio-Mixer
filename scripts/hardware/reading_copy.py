@@ -83,7 +83,7 @@ def build(studio):
     def text(x, y, line, size=11, color=ink, bold=False):
         front.insert_text((x, y), line, fontname="hebo" if bold else "helv",
                           fontsize=size, color=color)
-    text(36, 39, "BETTY    /    C1     +     ENGINEERING READING COPY", 11, teal, True)
+    text(36, 39, "BETTY    /    C3     +     ENGINEERING READING COPY", 11, teal, True)
     text(36, 78, "One channel to review, twelve to trace", 27, ink, True)
     text(36, 106, f"Each pair has {count} matching parts and {pins} matching local pad assignments. Read FLEX 01 and AUX 01 once.")
     text(36, 124, "Use the printed MAIN sheet numbers below in the full KiCad PDF. Use the bookmarks here for the common circuits.")
@@ -120,7 +120,7 @@ def build(studio):
             level = 1 if p["id"] == "BETTY-MAIN" else 2 if p.get("overview") else 3
             toc.append([level, f'{i+1:02}   {p["title"]}', len(book)])
     book.set_toc(toc)
-    book.set_metadata({"title":"BETTY C1 | Channel reference and power review"})
+    book.set_metadata({"title":"BETTY C3 | Channel reference and power review"})
     dest = studio / "MAIN/review/channel-reference.pdf"
     dest.parent.mkdir(parents=True,exist_ok=True)
     book.save(dest, garbage=1, deflate=True)

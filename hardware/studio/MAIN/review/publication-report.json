@@ -5,1341 +5,56 @@
   "engineeringStatus": "warning",
   "structure": {
     "root": "BETTY-MAIN.kicad_sch",
-    "files": 55,
+    "files": 62,
     "papers": {
-      "A2": 32,
-      "A1": 2,
+      "A2": 40,
       "A3": 12,
-      "A4": 9
+      "A4": 10
     },
     "status": "review",
     "overview": {
       "file": "BETTY-MAIN.kicad_sch",
       "depth": 0,
-      "pins": 324,
-      "visiblePins": 324,
+      "pins": 371,
+      "visiblePins": 371,
       "noConnects": 0,
       "illustratedPins": 0,
       "linkedCards": 7,
       "children": 7,
       "busSegments": 3,
-      "wireSegments": 324
+      "wireSegments": 371
     },
     "overviews": 8,
     "globalLabels": 0,
-    "hierarchicalLabels": 1437,
-    "powerFlags": 12,
+    "hierarchicalLabels": 1555,
+    "powerFlags": 16,
     "issues": {
-      "label_only_net": 25,
-      "split_signal_path": 26
+      "isolated_card": 1
     },
     "actions": [
       {
         "example": {
-          "file": "Flex01.kicad_sch",
-          "code": "label_only_net",
+          "file": "Map_Fabric_IO.kicad_sch",
+          "code": "isolated_card",
           "severity": "review",
-          "net": "F01_MIC_P",
-          "scope": "label",
-          "pins": [
-            "U111.16",
-            "U113.27"
-          ],
-          "locations": [
-            [
-              530.86,
-              107.95
-            ],
-            [
-              335.28,
-              215.9
-            ]
-          ]
+          "sheet": "Host_Service",
+          "pins": 0
         },
-        "action": "Inspect native drawing geometry."
-      },
-      {
-        "example": {
-          "file": "Aux01.kicad_sch",
-          "code": "split_signal_path",
-          "severity": "review",
-          "net": "F01_T",
-          "scope": "label",
-          "wireGroups": [
-            [
-              "U311.2"
-            ],
-            [
-              "U313.10",
-              "U313.16"
-            ]
-          ],
-          "locations": [
-            [
-              373.38,
-              102.87
-            ],
-            [
-              378.46,
-              195.58
-            ]
-          ]
-        },
-        "action": "Inspect native drawing geometry."
-      }
-    ],
-    "findings": [
-      {
-        "file": "Flex01.kicad_sch",
-        "code": "label_only_net",
-        "severity": "review",
-        "net": "F01_MIC_P",
-        "scope": "label",
-        "pins": [
-          "U111.16",
-          "U113.27"
-        ],
-        "locations": [
-          [
-            530.86,
-            107.95
-          ],
-          [
-            335.28,
-            215.9
-          ]
-        ]
-      },
-      {
-        "file": "Flex01.kicad_sch",
-        "code": "label_only_net",
-        "severity": "review",
-        "net": "F01_MIC_N",
-        "scope": "label",
-        "pins": [
-          "U111.13",
-          "U113.26"
-        ],
-        "locations": [
-          [
-            530.86,
-            118.11
-          ],
-          [
-            335.28,
-            220.98
-          ]
-        ]
-      },
-      {
-        "file": "Flex02.kicad_sch",
-        "code": "label_only_net",
-        "severity": "review",
-        "net": "F02_MIC_P",
-        "scope": "label",
-        "pins": [
-          "U121.16",
-          "U123.27"
-        ],
-        "locations": [
-          [
-            530.86,
-            107.95
-          ],
-          [
-            335.28,
-            215.9
-          ]
-        ]
-      },
-      {
-        "file": "Flex02.kicad_sch",
-        "code": "label_only_net",
-        "severity": "review",
-        "net": "F02_MIC_N",
-        "scope": "label",
-        "pins": [
-          "U121.13",
-          "U123.26"
-        ],
-        "locations": [
-          [
-            530.86,
-            118.11
-          ],
-          [
-            335.28,
-            220.98
-          ]
-        ]
-      },
-      {
-        "file": "Flex03.kicad_sch",
-        "code": "label_only_net",
-        "severity": "review",
-        "net": "F03_MIC_P",
-        "scope": "label",
-        "pins": [
-          "U131.16",
-          "U133.27"
-        ],
-        "locations": [
-          [
-            530.86,
-            107.95
-          ],
-          [
-            335.28,
-            215.9
-          ]
-        ]
-      },
-      {
-        "file": "Flex03.kicad_sch",
-        "code": "label_only_net",
-        "severity": "review",
-        "net": "F03_MIC_N",
-        "scope": "label",
-        "pins": [
-          "U131.13",
-          "U133.26"
-        ],
-        "locations": [
-          [
-            530.86,
-            118.11
-          ],
-          [
-            335.28,
-            220.98
-          ]
-        ]
-      },
-      {
-        "file": "Flex04.kicad_sch",
-        "code": "label_only_net",
-        "severity": "review",
-        "net": "F04_MIC_P",
-        "scope": "label",
-        "pins": [
-          "U141.16",
-          "U143.27"
-        ],
-        "locations": [
-          [
-            530.86,
-            107.95
-          ],
-          [
-            335.28,
-            215.9
-          ]
-        ]
-      },
-      {
-        "file": "Flex04.kicad_sch",
-        "code": "label_only_net",
-        "severity": "review",
-        "net": "F04_MIC_N",
-        "scope": "label",
-        "pins": [
-          "U141.13",
-          "U143.26"
-        ],
-        "locations": [
-          [
-            530.86,
-            118.11
-          ],
-          [
-            335.28,
-            220.98
-          ]
-        ]
-      },
-      {
-        "file": "Flex05.kicad_sch",
-        "code": "label_only_net",
-        "severity": "review",
-        "net": "F05_MIC_P",
-        "scope": "label",
-        "pins": [
-          "U151.16",
-          "U153.27"
-        ],
-        "locations": [
-          [
-            530.86,
-            107.95
-          ],
-          [
-            335.28,
-            215.9
-          ]
-        ]
-      },
-      {
-        "file": "Flex05.kicad_sch",
-        "code": "label_only_net",
-        "severity": "review",
-        "net": "F05_MIC_N",
-        "scope": "label",
-        "pins": [
-          "U151.13",
-          "U153.26"
-        ],
-        "locations": [
-          [
-            530.86,
-            118.11
-          ],
-          [
-            335.28,
-            220.98
-          ]
-        ]
-      },
-      {
-        "file": "Flex06.kicad_sch",
-        "code": "label_only_net",
-        "severity": "review",
-        "net": "F06_MIC_P",
-        "scope": "label",
-        "pins": [
-          "U161.16",
-          "U163.27"
-        ],
-        "locations": [
-          [
-            530.86,
-            107.95
-          ],
-          [
-            335.28,
-            215.9
-          ]
-        ]
-      },
-      {
-        "file": "Flex06.kicad_sch",
-        "code": "label_only_net",
-        "severity": "review",
-        "net": "F06_MIC_N",
-        "scope": "label",
-        "pins": [
-          "U161.13",
-          "U163.26"
-        ],
-        "locations": [
-          [
-            530.86,
-            118.11
-          ],
-          [
-            335.28,
-            220.98
-          ]
-        ]
-      },
-      {
-        "file": "Flex07.kicad_sch",
-        "code": "label_only_net",
-        "severity": "review",
-        "net": "F07_MIC_P",
-        "scope": "label",
-        "pins": [
-          "U171.16",
-          "U173.27"
-        ],
-        "locations": [
-          [
-            530.86,
-            107.95
-          ],
-          [
-            336.55,
-            215.9
-          ]
-        ]
-      },
-      {
-        "file": "Flex07.kicad_sch",
-        "code": "label_only_net",
-        "severity": "review",
-        "net": "F07_MIC_N",
-        "scope": "label",
-        "pins": [
-          "U171.13",
-          "U173.26"
-        ],
-        "locations": [
-          [
-            530.86,
-            118.11
-          ],
-          [
-            336.55,
-            220.98
-          ]
-        ]
-      },
-      {
-        "file": "Flex08.kicad_sch",
-        "code": "label_only_net",
-        "severity": "review",
-        "net": "F08_MIC_P",
-        "scope": "label",
-        "pins": [
-          "U181.16",
-          "U183.27"
-        ],
-        "locations": [
-          [
-            530.86,
-            107.95
-          ],
-          [
-            336.55,
-            215.9
-          ]
-        ]
-      },
-      {
-        "file": "Flex08.kicad_sch",
-        "code": "label_only_net",
-        "severity": "review",
-        "net": "F08_MIC_N",
-        "scope": "label",
-        "pins": [
-          "U181.13",
-          "U183.26"
-        ],
-        "locations": [
-          [
-            530.86,
-            118.11
-          ],
-          [
-            336.55,
-            220.98
-          ]
-        ]
-      },
-      {
-        "file": "Flex09.kicad_sch",
-        "code": "label_only_net",
-        "severity": "review",
-        "net": "F09_MIC_P",
-        "scope": "label",
-        "pins": [
-          "U191.16",
-          "U193.27"
-        ],
-        "locations": [
-          [
-            530.86,
-            107.95
-          ],
-          [
-            336.55,
-            215.9
-          ]
-        ]
-      },
-      {
-        "file": "Flex09.kicad_sch",
-        "code": "label_only_net",
-        "severity": "review",
-        "net": "F09_MIC_N",
-        "scope": "label",
-        "pins": [
-          "U191.13",
-          "U193.26"
-        ],
-        "locations": [
-          [
-            530.86,
-            118.11
-          ],
-          [
-            336.55,
-            220.98
-          ]
-        ]
-      },
-      {
-        "file": "Flex10.kicad_sch",
-        "code": "label_only_net",
-        "severity": "review",
-        "net": "F10_MIC_P",
-        "scope": "label",
-        "pins": [
-          "U201.16",
-          "U203.27"
-        ],
-        "locations": [
-          [
-            530.86,
-            107.95
-          ],
-          [
-            336.55,
-            215.9
-          ]
-        ]
-      },
-      {
-        "file": "Flex10.kicad_sch",
-        "code": "label_only_net",
-        "severity": "review",
-        "net": "F10_MIC_N",
-        "scope": "label",
-        "pins": [
-          "U201.13",
-          "U203.26"
-        ],
-        "locations": [
-          [
-            530.86,
-            118.11
-          ],
-          [
-            336.55,
-            220.98
-          ]
-        ]
-      },
-      {
-        "file": "Flex11.kicad_sch",
-        "code": "label_only_net",
-        "severity": "review",
-        "net": "F11_MIC_P",
-        "scope": "label",
-        "pins": [
-          "U211.16",
-          "U213.27"
-        ],
-        "locations": [
-          [
-            530.86,
-            107.95
-          ],
-          [
-            336.55,
-            215.9
-          ]
-        ]
-      },
-      {
-        "file": "Flex11.kicad_sch",
-        "code": "label_only_net",
-        "severity": "review",
-        "net": "F11_MIC_N",
-        "scope": "label",
-        "pins": [
-          "U211.13",
-          "U213.26"
-        ],
-        "locations": [
-          [
-            530.86,
-            118.11
-          ],
-          [
-            336.55,
-            220.98
-          ]
-        ]
-      },
-      {
-        "file": "Flex12.kicad_sch",
-        "code": "label_only_net",
-        "severity": "review",
-        "net": "F12_MIC_P",
-        "scope": "label",
-        "pins": [
-          "U221.16",
-          "U223.27"
-        ],
-        "locations": [
-          [
-            530.86,
-            107.95
-          ],
-          [
-            336.55,
-            215.9
-          ]
-        ]
-      },
-      {
-        "file": "Flex12.kicad_sch",
-        "code": "label_only_net",
-        "severity": "review",
-        "net": "F12_MIC_N",
-        "scope": "label",
-        "pins": [
-          "U221.13",
-          "U223.26"
-        ],
-        "locations": [
-          [
-            530.86,
-            118.11
-          ],
-          [
-            336.55,
-            220.98
-          ]
-        ]
-      },
-      {
-        "file": "Headphones_1.kicad_sch",
-        "code": "label_only_net",
-        "severity": "review",
-        "net": "DAC1_MID",
-        "scope": "label",
-        "pins": [
-          "U240.5",
-          "U241.5",
-          "U244.5",
-          "U245.5"
-        ],
-        "locations": [
-          [
-            154.94,
-            186.69
-          ],
-          [
-            154.94,
-            339.09
-          ],
-          [
-            345.44,
-            186.69
-          ],
-          [
-            345.44,
-            339.09
-          ]
-        ]
-      },
-      {
-        "file": "Aux01.kicad_sch",
-        "code": "split_signal_path",
-        "severity": "review",
-        "net": "F01_T",
-        "scope": "label",
-        "wireGroups": [
-          [
-            "U311.2"
-          ],
-          [
-            "U313.10",
-            "U313.16"
-          ]
-        ],
-        "locations": [
-          [
-            373.38,
-            102.87
-          ],
-          [
-            378.46,
-            195.58
-          ]
-        ]
-      },
-      {
-        "file": "Aux01.kicad_sch",
-        "code": "split_signal_path",
-        "severity": "review",
-        "net": "F01_HP_EN",
-        "scope": "label",
-        "wireGroups": [
-          [
-            "R384.1",
-            "U311.3",
-            "U312.8"
-          ],
-          [
-            "U313.12",
-            "U313.14"
-          ]
-        ],
-        "locations": [
-          [
-            431.8,
-            128.27
-          ],
-          [
-            378.46,
-            210.82
-          ]
-        ]
-      },
-      {
-        "file": "Aux02.kicad_sch",
-        "code": "split_signal_path",
-        "severity": "review",
-        "net": "F02_T",
-        "scope": "label",
-        "wireGroups": [
-          [
-            "U321.2"
-          ],
-          [
-            "U323.10",
-            "U323.16"
-          ]
-        ],
-        "locations": [
-          [
-            373.38,
-            102.87
-          ],
-          [
-            378.46,
-            195.58
-          ]
-        ]
-      },
-      {
-        "file": "Aux02.kicad_sch",
-        "code": "split_signal_path",
-        "severity": "review",
-        "net": "F02_HP_EN",
-        "scope": "label",
-        "wireGroups": [
-          [
-            "R399.1",
-            "U321.3",
-            "U322.8"
-          ],
-          [
-            "U323.12",
-            "U323.14"
-          ]
-        ],
-        "locations": [
-          [
-            431.8,
-            128.27
-          ],
-          [
-            378.46,
-            210.82
-          ]
-        ]
-      },
-      {
-        "file": "Aux03.kicad_sch",
-        "code": "split_signal_path",
-        "severity": "review",
-        "net": "F03_T",
-        "scope": "label",
-        "wireGroups": [
-          [
-            "U331.2"
-          ],
-          [
-            "U333.10",
-            "U333.16"
-          ]
-        ],
-        "locations": [
-          [
-            373.38,
-            102.87
-          ],
-          [
-            378.46,
-            195.58
-          ]
-        ]
-      },
-      {
-        "file": "Aux03.kicad_sch",
-        "code": "split_signal_path",
-        "severity": "review",
-        "net": "F03_HP_EN",
-        "scope": "label",
-        "wireGroups": [
-          [
-            "R414.1",
-            "U331.3",
-            "U332.8"
-          ],
-          [
-            "U333.12",
-            "U333.14"
-          ]
-        ],
-        "locations": [
-          [
-            431.8,
-            128.27
-          ],
-          [
-            378.46,
-            210.82
-          ]
-        ]
-      },
-      {
-        "file": "Aux04.kicad_sch",
-        "code": "split_signal_path",
-        "severity": "review",
-        "net": "F04_T",
-        "scope": "label",
-        "wireGroups": [
-          [
-            "U341.2"
-          ],
-          [
-            "U343.10",
-            "U343.16"
-          ]
-        ],
-        "locations": [
-          [
-            373.38,
-            102.87
-          ],
-          [
-            378.46,
-            195.58
-          ]
-        ]
-      },
-      {
-        "file": "Aux04.kicad_sch",
-        "code": "split_signal_path",
-        "severity": "review",
-        "net": "F04_HP_EN",
-        "scope": "label",
-        "wireGroups": [
-          [
-            "R429.1",
-            "U341.3",
-            "U342.8"
-          ],
-          [
-            "U343.12",
-            "U343.14"
-          ]
-        ],
-        "locations": [
-          [
-            431.8,
-            128.27
-          ],
-          [
-            378.46,
-            210.82
-          ]
-        ]
-      },
-      {
-        "file": "Aux05.kicad_sch",
-        "code": "split_signal_path",
-        "severity": "review",
-        "net": "F05_T",
-        "scope": "label",
-        "wireGroups": [
-          [
-            "U351.2"
-          ],
-          [
-            "U353.10",
-            "U353.16"
-          ]
-        ],
-        "locations": [
-          [
-            373.38,
-            102.87
-          ],
-          [
-            378.46,
-            195.58
-          ]
-        ]
-      },
-      {
-        "file": "Aux05.kicad_sch",
-        "code": "split_signal_path",
-        "severity": "review",
-        "net": "F05_HP_EN",
-        "scope": "label",
-        "wireGroups": [
-          [
-            "R444.1",
-            "U351.3",
-            "U352.8"
-          ],
-          [
-            "U353.12",
-            "U353.14"
-          ]
-        ],
-        "locations": [
-          [
-            431.8,
-            128.27
-          ],
-          [
-            378.46,
-            210.82
-          ]
-        ]
-      },
-      {
-        "file": "Aux06.kicad_sch",
-        "code": "split_signal_path",
-        "severity": "review",
-        "net": "F06_T",
-        "scope": "label",
-        "wireGroups": [
-          [
-            "U361.2"
-          ],
-          [
-            "U363.10",
-            "U363.16"
-          ]
-        ],
-        "locations": [
-          [
-            373.38,
-            102.87
-          ],
-          [
-            378.46,
-            195.58
-          ]
-        ]
-      },
-      {
-        "file": "Aux06.kicad_sch",
-        "code": "split_signal_path",
-        "severity": "review",
-        "net": "F06_HP_EN",
-        "scope": "label",
-        "wireGroups": [
-          [
-            "R459.1",
-            "U361.3",
-            "U362.8"
-          ],
-          [
-            "U363.12",
-            "U363.14"
-          ]
-        ],
-        "locations": [
-          [
-            431.8,
-            128.27
-          ],
-          [
-            378.46,
-            210.82
-          ]
-        ]
-      },
-      {
-        "file": "Aux07.kicad_sch",
-        "code": "split_signal_path",
-        "severity": "review",
-        "net": "F07_T",
-        "scope": "label",
-        "wireGroups": [
-          [
-            "U371.2"
-          ],
-          [
-            "U373.10",
-            "U373.16"
-          ]
-        ],
-        "locations": [
-          [
-            373.38,
-            102.87
-          ],
-          [
-            378.46,
-            195.58
-          ]
-        ]
-      },
-      {
-        "file": "Aux07.kicad_sch",
-        "code": "split_signal_path",
-        "severity": "review",
-        "net": "F07_HP_EN",
-        "scope": "label",
-        "wireGroups": [
-          [
-            "R474.1",
-            "U371.3",
-            "U372.8"
-          ],
-          [
-            "U373.12",
-            "U373.14"
-          ]
-        ],
-        "locations": [
-          [
-            431.8,
-            128.27
-          ],
-          [
-            378.46,
-            210.82
-          ]
-        ]
-      },
-      {
-        "file": "Aux08.kicad_sch",
-        "code": "split_signal_path",
-        "severity": "review",
-        "net": "F08_T",
-        "scope": "label",
-        "wireGroups": [
-          [
-            "U381.2"
-          ],
-          [
-            "U383.10",
-            "U383.16"
-          ]
-        ],
-        "locations": [
-          [
-            373.38,
-            102.87
-          ],
-          [
-            378.46,
-            195.58
-          ]
-        ]
-      },
-      {
-        "file": "Aux08.kicad_sch",
-        "code": "split_signal_path",
-        "severity": "review",
-        "net": "F08_HP_EN",
-        "scope": "label",
-        "wireGroups": [
-          [
-            "R489.1",
-            "U381.3",
-            "U382.8"
-          ],
-          [
-            "U383.12",
-            "U383.14"
-          ]
-        ],
-        "locations": [
-          [
-            431.8,
-            128.27
-          ],
-          [
-            378.46,
-            210.82
-          ]
-        ]
-      },
-      {
-        "file": "Aux09.kicad_sch",
-        "code": "split_signal_path",
-        "severity": "review",
-        "net": "F09_T",
-        "scope": "label",
-        "wireGroups": [
-          [
-            "U391.2"
-          ],
-          [
-            "U393.10",
-            "U393.16"
-          ]
-        ],
-        "locations": [
-          [
-            373.38,
-            102.87
-          ],
-          [
-            378.46,
-            195.58
-          ]
-        ]
-      },
-      {
-        "file": "Aux09.kicad_sch",
-        "code": "split_signal_path",
-        "severity": "review",
-        "net": "F09_HP_EN",
-        "scope": "label",
-        "wireGroups": [
-          [
-            "R504.1",
-            "U391.3",
-            "U392.8"
-          ],
-          [
-            "U393.12",
-            "U393.14"
-          ]
-        ],
-        "locations": [
-          [
-            431.8,
-            128.27
-          ],
-          [
-            378.46,
-            210.82
-          ]
-        ]
-      },
-      {
-        "file": "Aux10.kicad_sch",
-        "code": "split_signal_path",
-        "severity": "review",
-        "net": "F10_T",
-        "scope": "label",
-        "wireGroups": [
-          [
-            "U401.2"
-          ],
-          [
-            "U403.10",
-            "U403.16"
-          ]
-        ],
-        "locations": [
-          [
-            373.38,
-            102.87
-          ],
-          [
-            378.46,
-            195.58
-          ]
-        ]
-      },
-      {
-        "file": "Aux10.kicad_sch",
-        "code": "split_signal_path",
-        "severity": "review",
-        "net": "F10_HP_EN",
-        "scope": "label",
-        "wireGroups": [
-          [
-            "R519.1",
-            "U401.3",
-            "U402.8"
-          ],
-          [
-            "U403.12",
-            "U403.14"
-          ]
-        ],
-        "locations": [
-          [
-            431.8,
-            128.27
-          ],
-          [
-            378.46,
-            210.82
-          ]
-        ]
-      },
-      {
-        "file": "Aux11.kicad_sch",
-        "code": "split_signal_path",
-        "severity": "review",
-        "net": "F11_T",
-        "scope": "label",
-        "wireGroups": [
-          [
-            "U411.2"
-          ],
-          [
-            "U413.10",
-            "U413.16"
-          ]
-        ],
-        "locations": [
-          [
-            373.38,
-            102.87
-          ],
-          [
-            378.46,
-            195.58
-          ]
-        ]
-      },
-      {
-        "file": "Aux11.kicad_sch",
-        "code": "split_signal_path",
-        "severity": "review",
-        "net": "F11_HP_EN",
-        "scope": "label",
-        "wireGroups": [
-          [
-            "R534.1",
-            "U411.3",
-            "U412.8"
-          ],
-          [
-            "U413.12",
-            "U413.14"
-          ]
-        ],
-        "locations": [
-          [
-            431.8,
-            128.27
-          ],
-          [
-            378.46,
-            210.82
-          ]
-        ]
-      },
-      {
-        "file": "Aux12.kicad_sch",
-        "code": "split_signal_path",
-        "severity": "review",
-        "net": "F12_T",
-        "scope": "label",
-        "wireGroups": [
-          [
-            "U421.2"
-          ],
-          [
-            "U423.10",
-            "U423.16"
-          ]
-        ],
-        "locations": [
-          [
-            373.38,
-            102.87
-          ],
-          [
-            378.46,
-            195.58
-          ]
-        ]
-      },
-      {
-        "file": "Aux12.kicad_sch",
-        "code": "split_signal_path",
-        "severity": "review",
-        "net": "F12_HP_EN",
-        "scope": "label",
-        "wireGroups": [
-          [
-            "R549.1",
-            "U421.3",
-            "U422.8"
-          ],
-          [
-            "U423.12",
-            "U423.14"
-          ]
-        ],
-        "locations": [
-          [
-            431.8,
-            128.27
-          ],
-          [
-            378.46,
-            210.82
-          ]
-        ]
-      },
-      {
-        "file": "Headphones_2.kicad_sch",
-        "code": "split_signal_path",
-        "severity": "review",
-        "net": "LINE_EN",
-        "scope": "label",
-        "wireGroups": [
-          [
-            "U242.14",
-            "U242.15",
-            "U242.6",
-            "U242.7"
-          ],
-          [
-            "R589.1",
-            "U246.7"
-          ]
-        ],
-        "locations": [
-          [
-            50.8,
-            137.16
-          ],
-          [
-            173.99,
-            233.68
-          ]
-        ]
-      },
-      {
-        "file": "Headphones_2.kicad_sch",
-        "code": "split_signal_path",
-        "severity": "review",
-        "net": "PHONES_EN",
-        "scope": "label",
-        "wireGroups": [
-          [
-            "U243.8"
-          ],
-          [
-            "R590.1",
-            "U246.3"
-          ]
-        ],
-        "locations": [
-          [
-            229.87,
-            154.94
-          ],
-          [
-            173.99,
-            255.27
-          ]
-        ]
+        "action": "Show the dependency on this card using its real interface."
       }
     ],
     "tree": [
       {
         "file": "BETTY-MAIN.kicad_sch",
         "depth": 0,
-        "pins": 324,
-        "visiblePins": 324,
+        "pins": 371,
+        "visiblePins": 371,
         "noConnects": 0,
         "illustratedPins": 0,
         "linkedCards": 7,
         "children": 7,
         "busSegments": 3,
-        "wireSegments": 324
+        "wireSegments": 371
       },
       {
         "file": "Map_Audio_L.kicad_sch",
@@ -1366,28 +81,28 @@
         "wireSegments": 79
       },
       {
-        "file": "Map_Fabric_IO.kicad_sch",
-        "depth": 1,
-        "pins": 59,
-        "visiblePins": 59,
-        "noConnects": 0,
-        "illustratedPins": 0,
-        "linkedCards": 4,
-        "children": 4,
-        "busSegments": 3,
-        "wireSegments": 118
-      },
-      {
         "file": "Map_Supervisor.kicad_sch",
         "depth": 1,
-        "pins": 15,
-        "visiblePins": 15,
+        "pins": 17,
+        "visiblePins": 17,
         "noConnects": 0,
         "illustratedPins": 0,
         "linkedCards": 4,
         "children": 4,
         "busSegments": 1,
-        "wireSegments": 30
+        "wireSegments": 34
+      },
+      {
+        "file": "Map_Fabric_IO.kicad_sch",
+        "depth": 1,
+        "pins": 99,
+        "visiblePins": 99,
+        "noConnects": 0,
+        "illustratedPins": 0,
+        "linkedCards": 6,
+        "children": 7,
+        "busSegments": 3,
+        "wireSegments": 182
       },
       {
         "file": "Map_Audio_R.kicad_sch",
@@ -1404,60 +119,45 @@
       {
         "file": "Map_DC_Rails.kicad_sch",
         "depth": 1,
-        "pins": 27,
-        "visiblePins": 27,
+        "pins": 39,
+        "visiblePins": 39,
         "noConnects": 0,
         "illustratedPins": 0,
-        "linkedCards": 4,
-        "children": 4,
+        "linkedCards": 8,
+        "children": 8,
         "busSegments": 1,
-        "wireSegments": 53
+        "wireSegments": 70
       },
       {
         "file": "Map_Core_Mates.kicad_sch",
         "depth": 1,
-        "pins": 113,
-        "visiblePins": 113,
+        "pins": 129,
+        "visiblePins": 129,
         "noConnects": 0,
         "illustratedPins": 0,
         "linkedCards": 2,
         "children": 2,
         "busSegments": 1,
-        "wireSegments": 226
+        "wireSegments": 258
       }
     ]
   },
   "checks": {
-    "frames": 108,
-    "references": 1461,
-    "detailPages": 297,
-    "protectedObjectChecks": 78020,
+    "frames": 127,
+    "references": 1585,
+    "detailPages": 358,
+    "protectedObjectChecks": 84540,
     "clippedObjects": 0,
     "sourceEdgeObjects": 0,
     "limitedViews": [
-      17,
-      18,
-      19,
       20,
       21,
       22,
+      23,
+      24,
       25,
-      26,
-      27,
-      28,
-      29,
-      30,
-      31,
-      32,
-      33,
-      34,
-      35,
-      36,
-      37,
-      38,
       40,
       41,
-      42,
       43,
       44,
       45,
@@ -1466,9 +166,9 @@
       48,
       49,
       50,
+      51,
       52,
       53,
-      54,
       55,
       56,
       57,
@@ -1479,9 +179,9 @@
       62,
       63,
       64,
+      65,
       66,
       67,
-      68,
       69,
       70,
       71,
@@ -1492,9 +192,9 @@
       76,
       77,
       78,
+      79,
       80,
       81,
-      82,
       83,
       84,
       85,
@@ -1505,9 +205,9 @@
       90,
       91,
       92,
+      93,
       94,
       95,
-      96,
       97,
       98,
       99,
@@ -1518,9 +218,9 @@
       104,
       105,
       106,
+      107,
       108,
       109,
-      110,
       111,
       112,
       113,
@@ -1531,9 +231,9 @@
       118,
       119,
       120,
+      121,
       122,
       123,
-      124,
       125,
       126,
       127,
@@ -1553,9 +253,9 @@
       141,
       142,
       143,
+      144,
       145,
       146,
-      147,
       148,
       149,
       150,
@@ -1566,9 +266,9 @@
       155,
       156,
       157,
+      158,
       159,
       160,
-      161,
       162,
       163,
       164,
@@ -1579,9 +279,9 @@
       169,
       170,
       171,
+      172,
       173,
       174,
-      175,
       176,
       177,
       178,
@@ -1592,9 +292,9 @@
       183,
       184,
       185,
+      186,
       187,
       188,
-      189,
       190,
       191,
       192,
@@ -1605,9 +305,9 @@
       197,
       198,
       199,
+      200,
       201,
       202,
-      203,
       204,
       205,
       206,
@@ -1618,9 +318,9 @@
       211,
       212,
       213,
+      214,
       215,
       216,
-      217,
       218,
       219,
       220,
@@ -1636,46 +336,78 @@
       230,
       231,
       232,
-      239,
-      240,
-      245,
-      246,
-      247,
+      233,
+      234,
+      235,
+      241,
+      242,
+      248,
+      249,
       250,
-      251,
-      252,
       253,
       254,
       255,
       256,
+      257,
+      258,
+      259,
       260,
+      261,
+      262,
+      263,
       264,
-      265,
-      266,
       267,
       268,
       269,
+      270,
+      271,
+      272,
+      273,
+      274,
+      275,
+      277,
       278,
+      279,
+      280,
       281,
       282,
-      283,
-      284,
-      286,
-      288,
+      289,
+      290,
+      291,
       292,
-      293,
-      294,
-      297,
-      298,
+      301,
+      304,
+      305,
+      306,
+      307,
       309,
       310,
       311,
-      312
+      314,
+      315,
+      320,
+      321,
+      335,
+      336,
+      337,
+      340,
+      341,
+      352,
+      353,
+      354,
+      355,
+      356,
+      357,
+      358,
+      359,
+      365,
+      369,
+      371
     ],
-    "pages": 346,
-    "links": 3432,
-    "bookmarks": 346,
-    "vectorViews": 297,
+    "pages": 413,
+    "links": 3952,
+    "bookmarks": 413,
+    "vectorViews": 358,
     "missingReferences": [],
     "sourceUnchanged": true,
     "numbering": true,
@@ -1684,163 +416,198 @@
     "navigation": true
   },
   "warnings": [
-    "Schematic structure review   label_only_net, split_signal_path. Run studio inspect for details.",
-    "Page 17 · Estimated labels 4.41 pt, below 8 pt. Complete symbols retained.",
-    "Page 18 · Estimated labels 4.07 pt, below 8 pt. Complete symbols retained.",
-    "Page 19 · Estimated labels 3.03 pt, below 8 pt. Complete symbols retained.",
-    "Page 20 · Estimated labels 1.73 pt, below 8 pt. Complete symbols retained.",
-    "Page 21 · Estimated labels 5.71 pt, below 8 pt. Complete symbols retained.",
-    "Page 22 · Estimated labels 7.14 pt, below 8 pt. Complete symbols retained.",
-    "Page 25 · Estimated labels 6.99 pt, below 8 pt. Complete symbols retained.",
-    "Page 26 · Estimated labels 6.44 pt, below 8 pt. Complete symbols retained.",
-    "Page 27 · Estimated labels 6.99 pt, below 8 pt. Complete symbols retained.",
-    "Page 28 · Estimated labels 6.42 pt, below 8 pt. Complete symbols retained.",
-    "Page 29 · Estimated labels 7.01 pt, below 8 pt. Complete symbols retained.",
-    "Page 30 · Estimated labels 7.01 pt, below 8 pt. Complete symbols retained.",
-    "Page 31 · Estimated labels 6.43 pt, below 8 pt. Complete symbols retained.",
-    "Page 32 · Estimated labels 6.43 pt, below 8 pt. Complete symbols retained.",
-    "Page 33 · Estimated labels 7 pt, below 8 pt. Complete symbols retained.",
-    "Page 34 · Estimated labels 7.12 pt, below 8 pt. Complete symbols retained.",
-    "Page 35 · Estimated labels 6.43 pt, below 8 pt. Complete symbols retained.",
-    "Page 36 · Estimated labels 6.52 pt, below 8 pt. Complete symbols retained.",
-    "Page 37 · Estimated labels 3.55 pt, below 8 pt. Complete symbols retained.",
-    "Page 38 · Estimated labels 1.32 pt, below 8 pt. Complete symbols retained.",
-    "Page 41 · Estimated labels 4.77 pt, below 8 pt. Complete symbols retained.",
-    "Page 43 · Estimated labels 7.52 pt, below 8 pt. Complete symbols retained.",
-    "Page 45 · Estimated labels 7.13 pt, below 8 pt. Complete symbols retained.",
-    "Page 46 · Estimated labels 5.1 pt, below 8 pt. Complete symbols retained.",
-    "Page 48 · Estimated labels 7.11 pt, below 8 pt. Complete symbols retained.",
-    "Page 49 · Estimated labels 5.51 pt, below 8 pt. Complete symbols retained.",
-    "Page 52 · Estimated labels 4.75 pt, below 8 pt. Complete symbols retained.",
-    "Page 54 · Estimated labels 5.93 pt, below 8 pt. Complete symbols retained.",
-    "Page 55 · Estimated labels 5.73 pt, below 8 pt. Complete symbols retained.",
-    "Page 57 · Estimated labels 2.92 pt, below 8 pt. Complete symbols retained.",
-    "Page 59 · Estimated labels 7.13 pt, below 8 pt. Complete symbols retained.",
-    "Page 60 · Estimated labels 5.1 pt, below 8 pt. Complete symbols retained.",
-    "Page 62 · Estimated labels 7.11 pt, below 8 pt. Complete symbols retained.",
-    "Page 63 · Estimated labels 5.51 pt, below 8 pt. Complete symbols retained.",
-    "Page 66 · Estimated labels 4.75 pt, below 8 pt. Complete symbols retained.",
-    "Page 68 · Estimated labels 5.93 pt, below 8 pt. Complete symbols retained.",
-    "Page 69 · Estimated labels 5.73 pt, below 8 pt. Complete symbols retained.",
-    "Page 71 · Estimated labels 2.92 pt, below 8 pt. Complete symbols retained.",
-    "Page 73 · Estimated labels 7.13 pt, below 8 pt. Complete symbols retained.",
-    "Page 74 · Estimated labels 5.1 pt, below 8 pt. Complete symbols retained.",
-    "Page 76 · Estimated labels 7.11 pt, below 8 pt. Complete symbols retained.",
-    "Page 77 · Estimated labels 5.51 pt, below 8 pt. Complete symbols retained.",
-    "Page 80 · Estimated labels 4.75 pt, below 8 pt. Complete symbols retained.",
-    "Page 82 · Estimated labels 5.93 pt, below 8 pt. Complete symbols retained.",
-    "Page 83 · Estimated labels 5.73 pt, below 8 pt. Complete symbols retained.",
-    "Page 85 · Estimated labels 2.92 pt, below 8 pt. Complete symbols retained.",
-    "Page 87 · Estimated labels 7.13 pt, below 8 pt. Complete symbols retained.",
-    "Page 88 · Estimated labels 5.1 pt, below 8 pt. Complete symbols retained.",
-    "Page 90 · Estimated labels 7.11 pt, below 8 pt. Complete symbols retained.",
-    "Page 91 · Estimated labels 5.51 pt, below 8 pt. Complete symbols retained.",
-    "Page 94 · Estimated labels 4.75 pt, below 8 pt. Complete symbols retained.",
-    "Page 96 · Estimated labels 5.93 pt, below 8 pt. Complete symbols retained.",
-    "Page 97 · Estimated labels 5.73 pt, below 8 pt. Complete symbols retained.",
-    "Page 99 · Estimated labels 2.92 pt, below 8 pt. Complete symbols retained.",
-    "Page 101 · Estimated labels 7.13 pt, below 8 pt. Complete symbols retained.",
-    "Page 102 · Estimated labels 5.1 pt, below 8 pt. Complete symbols retained.",
-    "Page 104 · Estimated labels 7.11 pt, below 8 pt. Complete symbols retained.",
-    "Page 105 · Estimated labels 5.51 pt, below 8 pt. Complete symbols retained.",
-    "Page 108 · Estimated labels 4.75 pt, below 8 pt. Complete symbols retained.",
-    "Page 110 · Estimated labels 5.93 pt, below 8 pt. Complete symbols retained.",
-    "Page 111 · Estimated labels 5.73 pt, below 8 pt. Complete symbols retained.",
-    "Page 113 · Estimated labels 2.92 pt, below 8 pt. Complete symbols retained.",
-    "Page 115 · Estimated labels 7.13 pt, below 8 pt. Complete symbols retained.",
-    "Page 116 · Estimated labels 5.1 pt, below 8 pt. Complete symbols retained.",
-    "Page 118 · Estimated labels 7.11 pt, below 8 pt. Complete symbols retained.",
-    "Page 119 · Estimated labels 5.51 pt, below 8 pt. Complete symbols retained.",
-    "Page 122 · Estimated labels 4.75 pt, below 8 pt. Complete symbols retained.",
-    "Page 124 · Estimated labels 5.93 pt, below 8 pt. Complete symbols retained.",
-    "Page 125 · Estimated labels 5.73 pt, below 8 pt. Complete symbols retained.",
-    "Page 127 · Estimated labels 2.92 pt, below 8 pt. Complete symbols retained.",
-    "Page 129 · Estimated labels 3.35 pt, below 8 pt. Complete symbols retained.",
-    "Page 131 · Estimated labels 3.61 pt, below 8 pt. Complete symbols retained.",
-    "Page 132 · Estimated labels 1.36 pt, below 8 pt. Complete view retained.",
-    "Page 134 · Estimated labels 5.08 pt, below 8 pt. Complete symbols retained.",
-    "Page 136 · Estimated labels 7.52 pt, below 8 pt. Complete symbols retained.",
-    "Page 138 · Estimated labels 7.13 pt, below 8 pt. Complete symbols retained.",
-    "Page 139 · Estimated labels 5.05 pt, below 8 pt. Complete symbols retained.",
-    "Page 141 · Estimated labels 7.11 pt, below 8 pt. Complete symbols retained.",
-    "Page 142 · Estimated labels 5.51 pt, below 8 pt. Complete symbols retained.",
-    "Page 145 · Estimated labels 4.75 pt, below 8 pt. Complete symbols retained.",
-    "Page 147 · Estimated labels 5.93 pt, below 8 pt. Complete symbols retained.",
-    "Page 148 · Estimated labels 5.73 pt, below 8 pt. Complete symbols retained.",
-    "Page 150 · Estimated labels 2.92 pt, below 8 pt. Complete symbols retained.",
-    "Page 152 · Estimated labels 7.13 pt, below 8 pt. Complete symbols retained.",
-    "Page 153 · Estimated labels 5.05 pt, below 8 pt. Complete symbols retained.",
-    "Page 155 · Estimated labels 7.11 pt, below 8 pt. Complete symbols retained.",
-    "Page 156 · Estimated labels 5.51 pt, below 8 pt. Complete symbols retained.",
-    "Page 159 · Estimated labels 4.75 pt, below 8 pt. Complete symbols retained.",
-    "Page 161 · Estimated labels 5.93 pt, below 8 pt. Complete symbols retained.",
-    "Page 162 · Estimated labels 5.73 pt, below 8 pt. Complete symbols retained.",
-    "Page 164 · Estimated labels 2.92 pt, below 8 pt. Complete symbols retained.",
-    "Page 166 · Estimated labels 7.13 pt, below 8 pt. Complete symbols retained.",
-    "Page 167 · Estimated labels 5.05 pt, below 8 pt. Complete symbols retained.",
-    "Page 169 · Estimated labels 7.11 pt, below 8 pt. Complete symbols retained.",
-    "Page 170 · Estimated labels 5.51 pt, below 8 pt. Complete symbols retained.",
-    "Page 173 · Estimated labels 4.75 pt, below 8 pt. Complete symbols retained.",
-    "Page 175 · Estimated labels 5.93 pt, below 8 pt. Complete symbols retained.",
-    "Page 176 · Estimated labels 5.73 pt, below 8 pt. Complete symbols retained.",
-    "Page 178 · Estimated labels 2.92 pt, below 8 pt. Complete symbols retained.",
-    "Page 180 · Estimated labels 7.13 pt, below 8 pt. Complete symbols retained.",
-    "Page 181 · Estimated labels 5.05 pt, below 8 pt. Complete symbols retained.",
-    "Page 183 · Estimated labels 7.11 pt, below 8 pt. Complete symbols retained.",
-    "Page 184 · Estimated labels 5.51 pt, below 8 pt. Complete symbols retained.",
-    "Page 187 · Estimated labels 4.75 pt, below 8 pt. Complete symbols retained.",
-    "Page 189 · Estimated labels 5.93 pt, below 8 pt. Complete symbols retained.",
-    "Page 190 · Estimated labels 5.73 pt, below 8 pt. Complete symbols retained.",
-    "Page 192 · Estimated labels 2.92 pt, below 8 pt. Complete symbols retained.",
-    "Page 194 · Estimated labels 7.13 pt, below 8 pt. Complete symbols retained.",
-    "Page 195 · Estimated labels 5.05 pt, below 8 pt. Complete symbols retained.",
-    "Page 197 · Estimated labels 7.11 pt, below 8 pt. Complete symbols retained.",
-    "Page 198 · Estimated labels 5.51 pt, below 8 pt. Complete symbols retained.",
-    "Page 201 · Estimated labels 4.75 pt, below 8 pt. Complete symbols retained.",
-    "Page 203 · Estimated labels 5.93 pt, below 8 pt. Complete symbols retained.",
-    "Page 204 · Estimated labels 5.73 pt, below 8 pt. Complete symbols retained.",
-    "Page 206 · Estimated labels 2.92 pt, below 8 pt. Complete symbols retained.",
-    "Page 208 · Estimated labels 7.13 pt, below 8 pt. Complete symbols retained.",
-    "Page 209 · Estimated labels 5.05 pt, below 8 pt. Complete symbols retained.",
-    "Page 211 · Estimated labels 7.11 pt, below 8 pt. Complete symbols retained.",
-    "Page 212 · Estimated labels 5.51 pt, below 8 pt. Complete symbols retained.",
-    "Page 215 · Estimated labels 4.75 pt, below 8 pt. Complete symbols retained.",
-    "Page 217 · Estimated labels 5.93 pt, below 8 pt. Complete symbols retained.",
-    "Page 218 · Estimated labels 5.73 pt, below 8 pt. Complete symbols retained.",
-    "Page 220 · Estimated labels 2.92 pt, below 8 pt. Complete symbols retained.",
-    "Page 222 · Estimated labels 3.35 pt, below 8 pt. Complete symbols retained.",
-    "Page 224 · Estimated labels 3.61 pt, below 8 pt. Complete symbols retained.",
-    "Page 226 · Estimated labels 5.73 pt, below 8 pt. Complete symbols retained.",
-    "Page 227 · Estimated labels 5.73 pt, below 8 pt. Complete symbols retained.",
+    "Schematic structure review   isolated_card. Run studio inspect for details.",
+    "Page 20 · Estimated labels 6.79 pt, below 8 pt. Complete symbols retained.",
+    "Page 21 · Estimated labels 3.4 pt, below 8 pt. Complete symbols retained.",
+    "Page 22 · Estimated labels 6.24 pt, below 8 pt. Complete symbols retained.",
+    "Page 23 · Estimated labels 2.26 pt, below 8 pt. Complete symbols retained.",
+    "Page 24 · Estimated labels 7.43 pt, below 8 pt. Complete symbols retained.",
+    "Page 25 · Estimated labels 7.8 pt, below 8 pt. Complete symbols retained.",
+    "Page 40 · Estimated labels 6.24 pt, below 8 pt. Complete symbols retained.",
+    "Page 41 · Estimated labels 5.57 pt, below 8 pt. Complete symbols retained.",
+    "Page 44 · Estimated labels 4.77 pt, below 8 pt. Complete symbols retained.",
+    "Page 46 · Estimated labels 7.52 pt, below 8 pt. Complete symbols retained.",
+    "Page 48 · Estimated labels 6.93 pt, below 8 pt. Complete symbols retained.",
+    "Page 49 · Estimated labels 5.1 pt, below 8 pt. Complete symbols retained.",
+    "Page 51 · Estimated labels 6.91 pt, below 8 pt. Complete symbols retained.",
+    "Page 52 · Estimated labels 5.14 pt, below 8 pt. Complete symbols retained.",
+    "Page 55 · Estimated labels 4.75 pt, below 8 pt. Complete symbols retained.",
+    "Page 57 · Estimated labels 5.93 pt, below 8 pt. Complete symbols retained.",
+    "Page 58 · Estimated labels 5.73 pt, below 8 pt. Complete symbols retained.",
+    "Page 60 · Estimated labels 2.92 pt, below 8 pt. Complete symbols retained.",
+    "Page 62 · Estimated labels 6.93 pt, below 8 pt. Complete symbols retained.",
+    "Page 63 · Estimated labels 5.1 pt, below 8 pt. Complete symbols retained.",
+    "Page 65 · Estimated labels 6.91 pt, below 8 pt. Complete symbols retained.",
+    "Page 66 · Estimated labels 5.14 pt, below 8 pt. Complete symbols retained.",
+    "Page 69 · Estimated labels 4.75 pt, below 8 pt. Complete symbols retained.",
+    "Page 71 · Estimated labels 5.93 pt, below 8 pt. Complete symbols retained.",
+    "Page 72 · Estimated labels 5.73 pt, below 8 pt. Complete symbols retained.",
+    "Page 74 · Estimated labels 2.92 pt, below 8 pt. Complete symbols retained.",
+    "Page 76 · Estimated labels 6.93 pt, below 8 pt. Complete symbols retained.",
+    "Page 77 · Estimated labels 5.1 pt, below 8 pt. Complete symbols retained.",
+    "Page 79 · Estimated labels 6.91 pt, below 8 pt. Complete symbols retained.",
+    "Page 80 · Estimated labels 5.14 pt, below 8 pt. Complete symbols retained.",
+    "Page 83 · Estimated labels 4.75 pt, below 8 pt. Complete symbols retained.",
+    "Page 85 · Estimated labels 5.93 pt, below 8 pt. Complete symbols retained.",
+    "Page 86 · Estimated labels 5.73 pt, below 8 pt. Complete symbols retained.",
+    "Page 88 · Estimated labels 2.92 pt, below 8 pt. Complete symbols retained.",
+    "Page 90 · Estimated labels 6.93 pt, below 8 pt. Complete symbols retained.",
+    "Page 91 · Estimated labels 5.1 pt, below 8 pt. Complete symbols retained.",
+    "Page 93 · Estimated labels 6.91 pt, below 8 pt. Complete symbols retained.",
+    "Page 94 · Estimated labels 5.14 pt, below 8 pt. Complete symbols retained.",
+    "Page 97 · Estimated labels 4.75 pt, below 8 pt. Complete symbols retained.",
+    "Page 99 · Estimated labels 5.93 pt, below 8 pt. Complete symbols retained.",
+    "Page 100 · Estimated labels 5.73 pt, below 8 pt. Complete symbols retained.",
+    "Page 102 · Estimated labels 2.92 pt, below 8 pt. Complete symbols retained.",
+    "Page 104 · Estimated labels 6.93 pt, below 8 pt. Complete symbols retained.",
+    "Page 105 · Estimated labels 5.1 pt, below 8 pt. Complete symbols retained.",
+    "Page 107 · Estimated labels 6.91 pt, below 8 pt. Complete symbols retained.",
+    "Page 108 · Estimated labels 5.14 pt, below 8 pt. Complete symbols retained.",
+    "Page 111 · Estimated labels 4.75 pt, below 8 pt. Complete symbols retained.",
+    "Page 113 · Estimated labels 5.93 pt, below 8 pt. Complete symbols retained.",
+    "Page 114 · Estimated labels 5.73 pt, below 8 pt. Complete symbols retained.",
+    "Page 116 · Estimated labels 2.92 pt, below 8 pt. Complete symbols retained.",
+    "Page 118 · Estimated labels 6.93 pt, below 8 pt. Complete symbols retained.",
+    "Page 119 · Estimated labels 5.1 pt, below 8 pt. Complete symbols retained.",
+    "Page 121 · Estimated labels 6.91 pt, below 8 pt. Complete symbols retained.",
+    "Page 122 · Estimated labels 5.14 pt, below 8 pt. Complete symbols retained.",
+    "Page 125 · Estimated labels 4.75 pt, below 8 pt. Complete symbols retained.",
+    "Page 127 · Estimated labels 5.93 pt, below 8 pt. Complete symbols retained.",
+    "Page 128 · Estimated labels 5.73 pt, below 8 pt. Complete symbols retained.",
+    "Page 130 · Estimated labels 2.92 pt, below 8 pt. Complete symbols retained.",
+    "Page 132 · Estimated labels 3.08 pt, below 8 pt. Complete symbols retained.",
+    "Page 134 · Estimated labels 3.61 pt, below 8 pt. Complete symbols retained.",
+    "Page 135 · Estimated labels 2.01 pt, below 8 pt. Complete view retained.",
+    "Page 137 · Estimated labels 5.08 pt, below 8 pt. Complete symbols retained.",
+    "Page 139 · Estimated labels 7.52 pt, below 8 pt. Complete symbols retained.",
+    "Page 141 · Estimated labels 6.93 pt, below 8 pt. Complete symbols retained.",
+    "Page 142 · Estimated labels 5.05 pt, below 8 pt. Complete symbols retained.",
+    "Page 144 · Estimated labels 6.91 pt, below 8 pt. Complete symbols retained.",
+    "Page 145 · Estimated labels 5.14 pt, below 8 pt. Complete symbols retained.",
+    "Page 148 · Estimated labels 4.75 pt, below 8 pt. Complete symbols retained.",
+    "Page 150 · Estimated labels 5.93 pt, below 8 pt. Complete symbols retained.",
+    "Page 151 · Estimated labels 5.73 pt, below 8 pt. Complete symbols retained.",
+    "Page 153 · Estimated labels 2.92 pt, below 8 pt. Complete symbols retained.",
+    "Page 155 · Estimated labels 6.93 pt, below 8 pt. Complete symbols retained.",
+    "Page 156 · Estimated labels 5.05 pt, below 8 pt. Complete symbols retained.",
+    "Page 158 · Estimated labels 6.91 pt, below 8 pt. Complete symbols retained.",
+    "Page 159 · Estimated labels 5.14 pt, below 8 pt. Complete symbols retained.",
+    "Page 162 · Estimated labels 4.75 pt, below 8 pt. Complete symbols retained.",
+    "Page 164 · Estimated labels 5.93 pt, below 8 pt. Complete symbols retained.",
+    "Page 165 · Estimated labels 5.73 pt, below 8 pt. Complete symbols retained.",
+    "Page 167 · Estimated labels 2.92 pt, below 8 pt. Complete symbols retained.",
+    "Page 169 · Estimated labels 6.93 pt, below 8 pt. Complete symbols retained.",
+    "Page 170 · Estimated labels 5.05 pt, below 8 pt. Complete symbols retained.",
+    "Page 172 · Estimated labels 6.91 pt, below 8 pt. Complete symbols retained.",
+    "Page 173 · Estimated labels 5.14 pt, below 8 pt. Complete symbols retained.",
+    "Page 176 · Estimated labels 4.75 pt, below 8 pt. Complete symbols retained.",
+    "Page 178 · Estimated labels 5.93 pt, below 8 pt. Complete symbols retained.",
+    "Page 179 · Estimated labels 5.73 pt, below 8 pt. Complete symbols retained.",
+    "Page 181 · Estimated labels 2.92 pt, below 8 pt. Complete symbols retained.",
+    "Page 183 · Estimated labels 6.93 pt, below 8 pt. Complete symbols retained.",
+    "Page 184 · Estimated labels 5.05 pt, below 8 pt. Complete symbols retained.",
+    "Page 186 · Estimated labels 6.91 pt, below 8 pt. Complete symbols retained.",
+    "Page 187 · Estimated labels 5.14 pt, below 8 pt. Complete symbols retained.",
+    "Page 190 · Estimated labels 4.75 pt, below 8 pt. Complete symbols retained.",
+    "Page 192 · Estimated labels 5.93 pt, below 8 pt. Complete symbols retained.",
+    "Page 193 · Estimated labels 5.73 pt, below 8 pt. Complete symbols retained.",
+    "Page 195 · Estimated labels 2.92 pt, below 8 pt. Complete symbols retained.",
+    "Page 197 · Estimated labels 6.93 pt, below 8 pt. Complete symbols retained.",
+    "Page 198 · Estimated labels 5.05 pt, below 8 pt. Complete symbols retained.",
+    "Page 200 · Estimated labels 6.91 pt, below 8 pt. Complete symbols retained.",
+    "Page 201 · Estimated labels 5.14 pt, below 8 pt. Complete symbols retained.",
+    "Page 204 · Estimated labels 4.75 pt, below 8 pt. Complete symbols retained.",
+    "Page 206 · Estimated labels 5.93 pt, below 8 pt. Complete symbols retained.",
+    "Page 207 · Estimated labels 5.73 pt, below 8 pt. Complete symbols retained.",
+    "Page 209 · Estimated labels 2.92 pt, below 8 pt. Complete symbols retained.",
+    "Page 211 · Estimated labels 6.93 pt, below 8 pt. Complete symbols retained.",
+    "Page 212 · Estimated labels 5.05 pt, below 8 pt. Complete symbols retained.",
+    "Page 214 · Estimated labels 6.91 pt, below 8 pt. Complete symbols retained.",
+    "Page 215 · Estimated labels 5.14 pt, below 8 pt. Complete symbols retained.",
+    "Page 218 · Estimated labels 4.75 pt, below 8 pt. Complete symbols retained.",
+    "Page 220 · Estimated labels 5.93 pt, below 8 pt. Complete symbols retained.",
+    "Page 221 · Estimated labels 5.73 pt, below 8 pt. Complete symbols retained.",
+    "Page 223 · Estimated labels 2.92 pt, below 8 pt. Complete symbols retained.",
+    "Page 225 · Estimated labels 3.08 pt, below 8 pt. Complete symbols retained.",
+    "Page 227 · Estimated labels 3.61 pt, below 8 pt. Complete symbols retained.",
     "Page 229 · Estimated labels 5.73 pt, below 8 pt. Complete symbols retained.",
     "Page 230 · Estimated labels 5.73 pt, below 8 pt. Complete symbols retained.",
-    "Page 232 · Estimated labels 3.01 pt, below 8 pt. Complete symbols retained.",
-    "Page 240 · Estimated labels 3.42 pt, below 8 pt. Complete symbols retained.",
-    "Page 246 · Estimated labels 4.93 pt, below 8 pt. Complete symbols retained.",
-    "Page 247 · Estimated labels 3.92 pt, below 8 pt. Complete symbols retained.",
-    "Page 250 · Estimated labels 3.8 pt, below 8 pt. Complete view retained.",
-    "Page 252 · Estimated labels 3.24 pt, below 8 pt. Complete symbols retained.",
-    "Page 254 · Estimated labels 3.24 pt, below 8 pt. Complete symbols retained.",
-    "Page 256 · Estimated labels 3.24 pt, below 8 pt. Complete symbols retained.",
-    "Page 260 · Estimated labels 7.18 pt, below 8 pt. Complete symbols retained.",
-    "Page 264 · Estimated labels 4 pt, below 8 pt. Complete symbols retained.",
-    "Page 266 · Estimated labels 4.54 pt, below 8 pt. Complete symbols retained.",
-    "Page 267 · Estimated labels 5.5 pt, below 8 pt. Complete symbols retained.",
-    "Page 269 · Estimated labels 4.44 pt, below 8 pt. Complete symbols retained.",
-    "Page 281 · Estimated labels 6.12 pt, below 8 pt. Complete symbols retained.",
-    "Page 283 · Estimated labels 7.2 pt, below 8 pt. Complete symbols retained.",
-    "Page 286 · Estimated labels 6.2 pt, below 8 pt. Complete symbols retained.",
-    "Page 288 · Estimated labels 7.89 pt, below 8 pt. Complete symbols retained.",
-    "Page 293 · Estimated labels 4.12 pt, below 8 pt. Complete symbols retained.",
-    "Page 294 · Estimated labels 4.31 pt, below 8 pt. Complete symbols retained.",
-    "Page 298 · Estimated labels 5.14 pt, below 8 pt. Complete symbols retained.",
-    "Page 309 · Estimated labels 1.57 pt, below 8 pt. Complete view retained.",
-    "Page 310 · No sufficiently enlarged full symbol for J301",
-    "Page 311 · Estimated labels 2.66 pt, below 8 pt. Complete symbols retained.",
-    "Page 312 · Estimated labels 2.25 pt, below 8 pt. Complete view retained."
+    "Page 232 · Estimated labels 5.73 pt, below 8 pt. Complete symbols retained.",
+    "Page 233 · Estimated labels 5.73 pt, below 8 pt. Complete symbols retained.",
+    "Page 235 · Estimated labels 3.01 pt, below 8 pt. Complete symbols retained.",
+    "Page 242 · Estimated labels 3.4 pt, below 8 pt. Complete symbols retained.",
+    "Page 249 · Estimated labels 4.93 pt, below 8 pt. Complete symbols retained.",
+    "Page 250 · Estimated labels 3.92 pt, below 8 pt. Complete symbols retained.",
+    "Page 253 · Estimated labels 3.02 pt, below 8 pt. Complete view retained.",
+    "Page 255 · Estimated labels 3.24 pt, below 8 pt. Complete symbols retained.",
+    "Page 257 · Estimated labels 3.24 pt, below 8 pt. Complete symbols retained.",
+    "Page 259 · Estimated labels 3.24 pt, below 8 pt. Complete symbols retained.",
+    "Page 261 · Estimated labels 4.51 pt, below 8 pt. Complete symbols retained.",
+    "Page 263 · Estimated labels 5.63 pt, below 8 pt. Complete symbols retained.",
+    "Page 267 · Estimated labels 4.05 pt, below 8 pt. Complete symbols retained.",
+    "Page 268 · Estimated labels 2.53 pt, below 8 pt. Complete symbols retained.",
+    "Page 269 · Estimated labels 5.08 pt, below 8 pt. Complete symbols retained.",
+    "Page 270 · Estimated labels 7.18 pt, below 8 pt. Complete symbols retained.",
+    "Page 271 · Estimated labels 5.47 pt, below 8 pt. Complete symbols retained.",
+    "Page 273 · Estimated labels 5.49 pt, below 8 pt. Complete symbols retained.",
+    "Page 275 · Estimated labels 4.07 pt, below 8 pt. Complete symbols retained.",
+    "Page 278 · Estimated labels 4.78 pt, below 8 pt. Complete symbols retained.",
+    "Page 280 · Estimated labels 5.21 pt, below 8 pt. Complete symbols retained.",
+    "Page 282 · Estimated labels 7.16 pt, below 8 pt. Complete symbols retained.",
+    "Page 290 · Estimated labels 4.23 pt, below 8 pt. Complete symbols retained.",
+    "Page 292 · Estimated labels 4.44 pt, below 8 pt. Complete symbols retained.",
+    "Page 304 · Estimated labels 4.71 pt, below 8 pt. Complete symbols retained.",
+    "Page 306 · Estimated labels 7.2 pt, below 8 pt. Complete symbols retained.",
+    "Page 309 · Estimated labels 6 pt, below 8 pt. Complete symbols retained.",
+    "Page 311 · Estimated labels 3.64 pt, below 8 pt. Complete symbols retained.",
+    "Page 315 · Estimated labels 6.97 pt, below 8 pt. Complete symbols retained.",
+    "Page 321 · Estimated labels 7.63 pt, below 8 pt. Complete symbols retained.",
+    "Page 336 · Estimated labels 4.12 pt, below 8 pt. Complete symbols retained.",
+    "Page 337 · Estimated labels 4.31 pt, below 8 pt. Complete symbols retained.",
+    "Page 341 · Estimated labels 5.14 pt, below 8 pt. Complete symbols retained.",
+    "Page 352 · Estimated labels 2.01 pt, below 8 pt. Complete view retained.",
+    "Page 354 · Estimated labels 7.22 pt, below 8 pt. Complete symbols retained.",
+    "Page 355 · Estimated labels 7.22 pt, below 8 pt. Complete symbols retained.",
+    "Page 356 · Estimated labels 7.24 pt, below 8 pt. Complete symbols retained.",
+    "Page 357 · Estimated labels 4.68 pt, below 8 pt. Complete symbols retained.",
+    "Page 358 · Estimated labels 5.81 pt, below 8 pt. Complete symbols retained.",
+    "Page 359 · Estimated labels 4.54 pt, below 8 pt. Complete symbols retained.",
+    "Page 369 · Estimated labels 4.23 pt, below 8 pt. Complete symbols retained.",
+    "Page 371 · Estimated labels 6.88 pt, below 8 pt. Complete symbols retained."
   ],
+  "diagrams": {
+    "status": "review",
+    "netlistSHA256": {
+      "BETTY-MAIN": "ba1b889121431b4fe2ffc47a9582069421128fdc7172a9117312c5a77a61b2b5"
+    },
+    "pdf": "../handoff/block-diagrams.pdf",
+    "audit": "../handoff/block-diagrams.audit.json",
+    "pages": 82,
+    "nets": 1126,
+    "pdfSHA256": "8d4ae6d678b4aa442091321c099447fa8977bf32c1027b71347e6604649bd4be",
+    "auditSHA256": "751506976f43b09bb6ec4581f1b837fbbc9474bd0a8baf646b074b1c2968785d",
+    "views": "failed",
+    "viewsReason": "Power tree: no clear arrangement. Split the view or shorten the chain.",
+    "discovery": {
+      "status": "review",
+      "netlistSHA256": {
+        "BETTY-MAIN": "ba1b889121431b4fe2ffc47a9582069421128fdc7172a9117312c5a77a61b2b5"
+      },
+      "pdf": "discovery.pdf",
+      "audit": "discovery.audit.json",
+      "pages": 82,
+      "nets": 1126,
+      "pdfSHA256": "cd772ac30e78ab413d9949b8be4d54eb31f586f225598eac15ddadbd658159bc",
+      "auditSHA256": "0da1cbfd6bb9a8102662dd59e73d3cc3a7ae08230381402d677c668139256c99"
+    },
+    "bundled": {
+      "systemPages": 82,
+      "schematicPages": 62,
+      "pages": 144
+    }
+  },
   "artifacts": {
-    "detail-views.pdf": "f2bd1408e1e063c96bb2248bc0f4f41c962348563ece5964c6616bb79579293b",
-    "review-manifest.json": "be2ac53de5d584997ecd15055973c0d3cc455e34531dc267e2c99d377a608644"
+    "detail-views.pdf": "439955c7d50c81f3a315fb7f66741948a70c4e9e95843a1e12440fa54bd5d7b3",
+    "review-manifest.json": "e115a60132a89e72229367269bf0fddb8b1236d5d895724b639b41dd63a19c34"
   }
 }

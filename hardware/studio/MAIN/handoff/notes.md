@@ -602,7 +602,7 @@ U243  /  Private cue from U244 and U245. Verify DC, load and heat.  /  see OPA16
 
 U246  /  Both paths require U43. Clear U82 P15 and P16 before setting directions.  /  see SN74LVC2G08 table 1
 
-## USB-C / CC detection and PD  /  Sheet 35
+## COMPUTER / power input and CC  /  Sheet 35
 
 **PCB**  I2C pull-ups   R561 on PD_BOOT_SCL, R560 on PD_BOOT_SDA to PD_LDO33.
 
@@ -610,11 +610,13 @@ U246  /  Both paths require U43. Clear U82 P15 and P16 before setting directions
 
 U5  /  CC total 200-480 pF per leg including W08, protection and both boards. Check boot and VBUS.  /  see TPS25751D 6.4 and table 8-6
 
+U5  /  COMPUTER sink only. Verify termination of isolated PP5V pins with TI.  /  see TPS25751 table 5-1
+
 U85  /  Program off board before fitting. WP high. Dedicated I2Cc only.  /  see U5 boot
 
-## W04 / LEVEL filter to CORE  /  Sheet 36
+## W04 / HP level control  /  Sheet 36
 
-**PCB**  J104  /  HP J3.2 through W04 to LEVEL_ADC via the CORE array.
+**PCB**  J104  /  HP J3.2 via W04. R704 pulls LEVEL_ADC low if unplugged.
 
 ## Rear Wi-Fi setup  /  Sheet 36
 
@@ -660,11 +662,107 @@ U21  /  Keep RX high-Z at reset. Verify XI swing, magnetics and G bond.  /  see 
 
 U22  /  Keep RX high-Z at reset. Verify XI swing, magnetics and G bond.  /  see TI DP83867IR tables 7-5, 7-6 and 9-2
 
-## W08 / USB data, CC, PCIe and reset  /  Sheet 43
+## W08 / COMPUTER and HOST  /  Sheet 43
 
 **PCB**  J108  /  W08. Shield and pin 8 are separate. Match each pair across both boards and the FFC.
 
-## PortPower  /  Sheet 45
+## COMPUTER / SuperSpeed orientation  /  Sheet 43
+
+**PCB**  C834, C835, C836 at U98.6. Short return to GND.
+
+**PCB**  U98  /  C834-C836 at pin 6. EP to GND. Verify full W08 loss and both orientations.
+
+U98  /  CC1 selects B. CC2 selects C. U5 GPIO1 and GPIO2 open drain. Verify U85 patch and attach timing.  /  see SLASE74F figure 11 and SLVUCR8B table 5-6
+
+## COMPUTER / FX3  /  Sheet 44
+
+**PCB**  C800 + 10 caps at U96 1V2_FX pins. Short return to GND.
+
+**PCB**  C819 + 10 caps at U96 1V8 pins. Short return to GND.
+
+**PCB**  C811, C812 at U96.A7. Short return to GND.
+
+**PCB**  C813, C814 at U96.A2. Short return to GND.
+
+**PCB**  C815, C816 at U96.B5. Short return to GND.
+
+**PCB**  C817, C818 at U96.B6. Short return to GND.
+
+**PCB**  U96  /  A2 / U3RXVDDQ / FX_1V2_RX / C813 C814.
+
+**PCB**  U96  /  A7 / AVDD / FX_1V2_PLL / C811 C812.
+
+**PCB**  U96  /  B1 / VIO4 / 1V8 / C826 C827.
+
+**PCB**  U96  /  B5 / U3TXVDDQ / FX_1V2_TX / C815 C816.
+
+**PCB**  U96  /  B6 / CVDDQ / FX_1V8_CLK / C817 C818.
+
+**PCB**  U96  /  B10 / VDD / 1V2_FX / C800 C801 C802.
+
+**PCB**  U96  /  C3 / VDD / 1V2_FX / C809.
+
+**PCB**  U96  /  C11 / VIO5 / 1V8 / C828 C829.
+
+**PCB**  U96  /  C832 and C833 in series by A5 and A6. Match geometry and check reference planes.
+
+**PCB**  U96  /  E3 / VIO3 / 1V8 / C824 C825.
+
+**PCB**  U96  /  E9 / VDD / 1V2_FX / C810.
+
+**PCB**  U96  /  E11 / VBUS / FX_VBUS_SENSE / C830.
+
+**PCB**  U96  /  F1 / VIO2 / 1V8 / C822 C823.
+
+**PCB**  U96  /  F11 / VDD / 1V2_FX / C807.
+
+**PCB**  U96  /  H1 / VDD / 1V2_FX / C805.
+
+**PCB**  U96  /  H11 / VIO1 / 1V8 / C819 C820.
+
+**PCB**  U96  /  J11 / VDD / 1V2_FX / C803 C804.
+
+**PCB**  U96  /  L5 / VDD / 1V2_FX / C808.
+
+**PCB**  U96  /  L7 / VDD / 1V2_FX / C806.
+
+**PCB**  U96  /  L9 / VIO1 / 1V8 / C821.
+
+**PCB**  U96  /  R622 at B3 and R623 at C8. Short local ground returns.
+
+U96  /  HOLD / Verify 1V2, clock, reset, VBUS sensing, switch timing and boot before use.  /  see USB-REVIEW.md
+
+## FX3 / SPI boot  /  Sheet 44
+
+**PCB**  C831 at U97.8. Short return to GND.
+
+**PCB**  U97  /  C831 at pin 8. Keep SPI short. No pull-up on MISO or MOSI.
+
+U97  /  Single ROM image at 0. Boot 0Z1. Verify USB recovery before field writes.  /  see AN76405 section 7
+
+## FX3 / I2C2 supervisor  /  Sheet 44
+
+U404  /  FX3 master. PB10 SCL on F10, PB11 SDA on F9. Check 100 kHz rise times and power-off isolation.  /  see TCA9517A
+
+## W15 / HOST supply  /  Sheet 45
+
+J115  /  HOLD / No power until CC control, AC grant and protected 5 V source are verified.  /  see USB-REVIEW.md
+
+## HOST / PD source 0x20  /  Sheet 46
+
+U103  /  SafeMode 7/0. Fixed source only. No sink or swap. Check unused PPHV island and CC loading before release.  /  see TPS25751 tables 8-5 and 8-6
+
+## I2C1 / switched branch  /  Sheet 46
+
+U106  /  A is always on. B follows HOST. Verify isolation during power transitions and I2C low margins.  /  see TCA9517A
+
+## HOST patch / 0x50  /  Sheet 46
+
+**PCB**  I2C pull-ups   R643 on HPD_BOOT_SCL, R642 on HPD_BOOT_SDA to HPD_LDO33.
+
+U104  /  Dedicated HOST image required. Program off board. Never reuse U85 image.  /  see TPS25751 section 8.4.1
+
+## DC bus / AC and COMPUTER admission  /  Sheet 48
 
 **PCB**  J109  /  RPS-65-24 CN2 to J109. Isolated 24 V only. Check input protection.  /  see C1 mechanical schedule
 
@@ -674,11 +772,9 @@ D13  /  W09 supplies the mixer through D13. Test voltage and heat under load.  /
 
 D14  /  Do not fit until UVLO, reverse leakage and the W13 harness are qualified.  /  see DC review
 
-U86  /  Do not fit. Check trim, temperature, PP5V limits and available AC power.  /  see DC review
-
 U91  /  Keep D14 open. GPIO0 cannot prove the sink contract alone. Check 2.77 A limit vs 2.90 A.  /  see TI SLVUCR8B tables 5-4, 5-6
 
-## Common loads / either qualified input  /  Sheet 45
+## Common loads / either qualified input  /  Sheet 48
 
 **Calculation**  V(5V) / V(BUCK_FB) = 1 + R265/R266 = 5.02 unloaded
 
@@ -688,23 +784,23 @@ U60  /  5.02 V nominal. Check effective output capacitance and start-up.  /  see
 
 U61  /  9-36 V in. Pin 6 open is ON. COM bonded to GND. Derate above 60 C.  /  see THN 15WI pp1,3,4
 
-## 1V8 fixed  /  Sheet 46
+## 1V8 fixed  /  Sheet 49
 
 U63  /  VSET 133K. Verify sequencing, effective capacitance and load.  /  see TI TPSM82866A table 7-2
 
-## 3.3 V digital and analog  /  Sheet 46
+## 3.3 V digital and analog  /  Sheet 49
 
 U64  /  VSET 205K. Verify sequencing, effective capacitance and load.  /  see TI TPSM82866A table 7-2
 
 U67  /  VSET 205K. Verify sequencing, effective capacitance and load.  /  see TI TPSM82866A table 7-2
 
-## PHY core and 2.5 V  /  Sheet 46
+## PHY core and 2.5 V  /  Sheet 49
 
 U65  /  VSET 28K7. Verify sequencing, effective capacitance and load.  /  see TI TPSM82866A table 7-2
 
 U66  /  VSET 162K. Verify sequencing, effective capacitance and load.  /  see TI TPSM82866A table 7-2
 
-## Microphone power / supply and channel requests  /  Sheet 47
+## Microphone power / supply and channel requests  /  Sheet 50
 
 U80  /  Series output. Leave midpoint and remote open. XLR pin 1 returns via CHASSIS.  /  see P48 review
 
@@ -712,11 +808,13 @@ U81  /  45.88 V target. Verify dropout, faults and peaks below 50 V before relea
 
 U82  /  P14 input only. Clear requests before enabling ports. Re-arm only for a confirmed mic.  /  see P48 review
 
-## MicCutoff  /  Sheet 47
+U82  /  P17 requests AC accessory power. Default input. Clear latch before enabling. Drop before shutdown.  /  see HOST budget
+
+## MicCutoff  /  Sheet 50
 
 U87  /  47.84 V nominal trip. Check worst-case surge at each jack. Keep RTN isolated from CHASSIS.  /  see TPS2660 family
 
-## Power bay / fan and temperature  /  Sheet 48
+## Power bay / fan and temperature  /  Sheet 51
 
 **PCB**  J110  /  NF-A4x10 5V PWM only. Verify startup, return currents and cable restraint.  /  see C1 mechanical schedule
 
@@ -726,7 +824,63 @@ F1  /  Review 0.20 A hold vs temperature, starting surge and loop protection.  /
 
 U90  /  PWM low gives full speed. Tach loss or bad probe blocks power grants.  /  see Cooling policy
 
-## Permit / rail checks and mute  /  Sheet 50
+## FX3 / 1.2 V  /  Sheet 52
+
+**PCB**  U99  /  VOS and FB at output. Short VIN loops. No series bead on VDD. Verify effective output capacitance and transient droop.
+
+## FX3 / release after rails  /  Sheet 52
+
+**PCB**  C844 at U100.6. Short return to GND.
+
+**PCB**  U100  /  CT open for 12 to 28 ms. MR follows U99 PG. Verify both filtered PHY supplies before C5 rises.
+
+## FX3 / 19.2 MHz  /  Sheet 52
+
+**PCB**  C845 at Y5.4. Short return to GND.
+
+**PCB**  Y5  /  C845 at pin 4. Short direct trace to U96.D7. FSLC = 100. Confirm jitter before release.
+
+## COMPUTER / VBUS present  /  Sheet 53
+
+**PCB**  C846 at U101.6. Short return to GND.
+
+U101  /  VBUS presence only. CT open. Check divider at cold start and detach. No PD load grant.  /  see TPS3808 tables 6.5 and 6.6
+
+## E11 / local 5 V  /  Sheet 53
+
+**PCB**  C847 at U102.1. Short return to GND.
+
+**PCB**  U102  /  QOD to VOUT. C830 stays at U96.E11. Never join raw VBUS or HOST_5V to this branch.
+
+## AC only / HOST regulator  /  Sheet 54
+
+**Calculation**  V(HOST_PP5) / V(HOST_FB) = 1 + R635/R636 = 5.12 unloaded
+
+U86  /  HOLD. 5.12 V nominal. P17 enables only after AC budget approval. Check dropout, bulk startup and turn-off.  /  see TPSM63606 table 6-1
+
+## HOST / local logic  /  Sheet 54
+
+U105  /  PG gates HOST logic. Measure discharge and reverse current after AC loss.  /  see TLV755P
+
+## AC and watchdog veto  /  Sheet 55
+
+**PCB**  C864 at U107.6. Short return to GND.
+
+U107  /  AC_SENSE below 2.79 V or U75 reset clears the grant. CT open. Measure delay and loss of AC.  /  see TPS3808G30
+
+## Fresh P17 edge  /  Sheet 55
+
+**PCB**  C865 at U108.14. Short return to GND.
+
+U108  /  P17 rising edge sets Q only after reset release. Retained high cannot restart. Check recovery time.  /  see SN74HCS74
+
+## Enable while requested  /  Sheet 55
+
+**PCB**  C866 at U109.5. Short return to GND.
+
+U109  /  P17 low stops U86 even if Q stays high. R645 defaults off. Check rail collapse.  /  see SN74LVC1G08
+
+## Permit / rail checks and mute  /  Sheet 57
 
 U70  /  All local rails must be valid.
 
@@ -736,26 +890,26 @@ U72  /  Check the hardware veto and mute timing with CORE watchdog U75.  /  see 
 
 U73  /  Set active levels at reset.
 
-## Hardware veto  /  Sheet 51
+## Hardware veto  /  Sheet 58
 
 U74  /  Force mute during a fault.
 
-## PGA readback  /  Sheet 51
+## PGA readback  /  Sheet 58
 
 U76  /  Enable one PGA return at a time.
 
-## Monitor and thermal input  /  Sheet 51
+## Monitor and thermal input  /  Sheet 58
 
 J203  /  A disconnected thermal contact must hold the front end off.  /  see Control plan
 
-## Front array / CORE J401  /  Sheet 54
+## Front array / CORE J401  /  Sheet 61
 
 **PCB**  J301  /  Front array / CORE J401. A1 at lower right. Use both locators. Check 8 mm separation.
 
 J301  /  Keep D2-D5 open. Do not drive spare GPIO.  /  see CORE contact schedule
 
-## Rear array / CORE J402  /  Sheet 55
+## Rear array / CORE J402  /  Sheet 62
 
 **PCB**  J302  /  Rear array / CORE J402. A1 at lower right. Use both locators. Check 8 mm separation.
 
-J302  /  Ground F30/31, F36/37 and F42/43. Keep D2-D5 and spare TX open.  /  see CORE contact schedule
+J302  /  GPIF II at 1.8 V. Leave spare and reserved contacts open on MAIN.  /  see CORE contact schedule

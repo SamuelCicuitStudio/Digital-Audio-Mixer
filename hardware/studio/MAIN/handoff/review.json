@@ -2,29 +2,37 @@
   "status": "review",
   "root": "BETTY-MAIN.kicad_sch",
   "project": "BETTY-MAIN.kicad_pro",
-  "components": 1461,
-  "terminals": 6212,
+  "components": 1585,
+  "terminals": 6733,
   "nativeConnectivity": "pass",
   "structure": {
     "status": "review",
     "overview": {
       "file": "BETTY-MAIN.kicad_sch",
       "depth": 0,
-      "pins": 324,
-      "visiblePins": 324,
+      "pins": 371,
+      "visiblePins": 371,
       "noConnects": 0,
       "illustratedPins": 0,
       "linkedCards": 7,
       "children": 7,
       "busSegments": 3,
-      "wireSegments": 324
+      "wireSegments": 371
     },
     "issues": {
-      "label_only_net": 25,
-      "split_signal_path": 26
+      "label_only_net": 33,
+      "split_signal_path": 35,
+      "isolated_card": 1
     }
   },
   "buildWarnings": [
+    {
+      "file": "Map_Fabric_IO.kicad_sch",
+      "code": "isolated_card",
+      "severity": "review",
+      "sheet": "Map_Fabric_IO",
+      "pins": 0
+    },
     {
       "code": "no_clear_facing_route",
       "sheet": "Flex01",
@@ -34,6 +42,16 @@
       "code": "no_clear_facing_route",
       "sheet": "Flex01",
       "net": "AFE_L_FAULT_N"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex01",
+      "net": "F01_MIC_N"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex01",
+      "net": "F01_MIC_P"
     },
     {
       "code": "no_clear_facing_route",
@@ -56,16 +74,6 @@
       "net": "F01_X"
     },
     {
-      "code": "no_clear_facing_route",
-      "sheet": "Flex01",
-      "net": "F01_MIC_N"
-    },
-    {
-      "code": "no_clear_facing_route",
-      "sheet": "Flex01",
-      "net": "F01_MIC_P"
-    },
-    {
       "code": "hidden_pair",
       "nets": [
         "/Map_Audio_L/Flex01/F01_MIC_P",
@@ -85,11 +93,11 @@
       "locations": [
         [
           530.86,
-          107.95
+          109.22
         ],
         [
           335.28,
-          215.9
+          217.17
         ]
       ],
       "sheet": "Flex01"
@@ -105,11 +113,11 @@
       "locations": [
         [
           530.86,
-          118.11
+          119.38
         ],
         [
           335.28,
-          220.98
+          222.25
         ]
       ],
       "sheet": "Flex01"
@@ -217,6 +225,16 @@
     {
       "code": "no_clear_facing_route",
       "sheet": "Flex02",
+      "net": "F02_MIC_N"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex02",
+      "net": "F02_MIC_P"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex02",
       "net": "F02_RX"
     },
     {
@@ -233,16 +251,6 @@
       "code": "no_clear_facing_route",
       "sheet": "Flex02",
       "net": "F02_X"
-    },
-    {
-      "code": "no_clear_facing_route",
-      "sheet": "Flex02",
-      "net": "F02_MIC_N"
-    },
-    {
-      "code": "no_clear_facing_route",
-      "sheet": "Flex02",
-      "net": "F02_MIC_P"
     },
     {
       "code": "hidden_pair",
@@ -264,11 +272,11 @@
       "locations": [
         [
           530.86,
-          107.95
+          109.22
         ],
         [
           335.28,
-          215.9
+          217.17
         ]
       ],
       "sheet": "Flex02"
@@ -284,11 +292,11 @@
       "locations": [
         [
           530.86,
-          118.11
+          119.38
         ],
         [
           335.28,
-          220.98
+          222.25
         ]
       ],
       "sheet": "Flex02"
@@ -396,6 +404,16 @@
     {
       "code": "no_clear_facing_route",
       "sheet": "Flex03",
+      "net": "F03_MIC_N"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex03",
+      "net": "F03_MIC_P"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex03",
       "net": "F03_RX"
     },
     {
@@ -412,16 +430,6 @@
       "code": "no_clear_facing_route",
       "sheet": "Flex03",
       "net": "F03_X"
-    },
-    {
-      "code": "no_clear_facing_route",
-      "sheet": "Flex03",
-      "net": "F03_MIC_N"
-    },
-    {
-      "code": "no_clear_facing_route",
-      "sheet": "Flex03",
-      "net": "F03_MIC_P"
     },
     {
       "code": "hidden_pair",
@@ -443,11 +451,11 @@
       "locations": [
         [
           530.86,
-          107.95
+          109.22
         ],
         [
           335.28,
-          215.9
+          217.17
         ]
       ],
       "sheet": "Flex03"
@@ -463,11 +471,11 @@
       "locations": [
         [
           530.86,
-          118.11
+          119.38
         ],
         [
           335.28,
-          220.98
+          222.25
         ]
       ],
       "sheet": "Flex03"
@@ -575,6 +583,16 @@
     {
       "code": "no_clear_facing_route",
       "sheet": "Flex04",
+      "net": "F04_MIC_N"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex04",
+      "net": "F04_MIC_P"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex04",
       "net": "F04_RX"
     },
     {
@@ -591,16 +609,6 @@
       "code": "no_clear_facing_route",
       "sheet": "Flex04",
       "net": "F04_X"
-    },
-    {
-      "code": "no_clear_facing_route",
-      "sheet": "Flex04",
-      "net": "F04_MIC_N"
-    },
-    {
-      "code": "no_clear_facing_route",
-      "sheet": "Flex04",
-      "net": "F04_MIC_P"
     },
     {
       "code": "hidden_pair",
@@ -622,11 +630,11 @@
       "locations": [
         [
           530.86,
-          107.95
+          109.22
         ],
         [
           335.28,
-          215.9
+          217.17
         ]
       ],
       "sheet": "Flex04"
@@ -642,11 +650,11 @@
       "locations": [
         [
           530.86,
-          118.11
+          119.38
         ],
         [
           335.28,
-          220.98
+          222.25
         ]
       ],
       "sheet": "Flex04"
@@ -754,6 +762,16 @@
     {
       "code": "no_clear_facing_route",
       "sheet": "Flex05",
+      "net": "F05_MIC_N"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex05",
+      "net": "F05_MIC_P"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex05",
       "net": "F05_RX"
     },
     {
@@ -770,16 +788,6 @@
       "code": "no_clear_facing_route",
       "sheet": "Flex05",
       "net": "F05_X"
-    },
-    {
-      "code": "no_clear_facing_route",
-      "sheet": "Flex05",
-      "net": "F05_MIC_N"
-    },
-    {
-      "code": "no_clear_facing_route",
-      "sheet": "Flex05",
-      "net": "F05_MIC_P"
     },
     {
       "code": "hidden_pair",
@@ -801,11 +809,11 @@
       "locations": [
         [
           530.86,
-          107.95
+          109.22
         ],
         [
           335.28,
-          215.9
+          217.17
         ]
       ],
       "sheet": "Flex05"
@@ -821,11 +829,11 @@
       "locations": [
         [
           530.86,
-          118.11
+          119.38
         ],
         [
           335.28,
-          220.98
+          222.25
         ]
       ],
       "sheet": "Flex05"
@@ -933,6 +941,16 @@
     {
       "code": "no_clear_facing_route",
       "sheet": "Flex06",
+      "net": "F06_MIC_N"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex06",
+      "net": "F06_MIC_P"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex06",
       "net": "F06_RX"
     },
     {
@@ -949,16 +967,6 @@
       "code": "no_clear_facing_route",
       "sheet": "Flex06",
       "net": "F06_X"
-    },
-    {
-      "code": "no_clear_facing_route",
-      "sheet": "Flex06",
-      "net": "F06_MIC_N"
-    },
-    {
-      "code": "no_clear_facing_route",
-      "sheet": "Flex06",
-      "net": "F06_MIC_P"
     },
     {
       "code": "hidden_pair",
@@ -980,11 +988,11 @@
       "locations": [
         [
           530.86,
-          107.95
+          109.22
         ],
         [
           335.28,
-          215.9
+          217.17
         ]
       ],
       "sheet": "Flex06"
@@ -1000,11 +1008,11 @@
       "locations": [
         [
           530.86,
-          118.11
+          119.38
         ],
         [
           335.28,
-          220.98
+          222.25
         ]
       ],
       "sheet": "Flex06"
@@ -1147,6 +1155,16 @@
     {
       "code": "no_clear_facing_route",
       "sheet": "Flex07",
+      "net": "F07_MIC_N"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex07",
+      "net": "F07_MIC_P"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex07",
       "net": "F07_RX"
     },
     {
@@ -1163,16 +1181,6 @@
       "code": "no_clear_facing_route",
       "sheet": "Flex07",
       "net": "F07_X"
-    },
-    {
-      "code": "no_clear_facing_route",
-      "sheet": "Flex07",
-      "net": "F07_MIC_N"
-    },
-    {
-      "code": "no_clear_facing_route",
-      "sheet": "Flex07",
-      "net": "F07_MIC_P"
     },
     {
       "code": "hidden_pair",
@@ -1194,11 +1202,11 @@
       "locations": [
         [
           530.86,
-          107.95
+          109.22
         ],
         [
           336.55,
-          215.9
+          217.17
         ]
       ],
       "sheet": "Flex07"
@@ -1214,11 +1222,11 @@
       "locations": [
         [
           530.86,
-          118.11
+          119.38
         ],
         [
           336.55,
-          220.98
+          222.25
         ]
       ],
       "sheet": "Flex07"
@@ -1326,6 +1334,16 @@
     {
       "code": "no_clear_facing_route",
       "sheet": "Flex08",
+      "net": "F08_MIC_N"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex08",
+      "net": "F08_MIC_P"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex08",
       "net": "F08_RX"
     },
     {
@@ -1342,16 +1360,6 @@
       "code": "no_clear_facing_route",
       "sheet": "Flex08",
       "net": "F08_X"
-    },
-    {
-      "code": "no_clear_facing_route",
-      "sheet": "Flex08",
-      "net": "F08_MIC_N"
-    },
-    {
-      "code": "no_clear_facing_route",
-      "sheet": "Flex08",
-      "net": "F08_MIC_P"
     },
     {
       "code": "hidden_pair",
@@ -1373,11 +1381,11 @@
       "locations": [
         [
           530.86,
-          107.95
+          109.22
         ],
         [
           336.55,
-          215.9
+          217.17
         ]
       ],
       "sheet": "Flex08"
@@ -1393,11 +1401,11 @@
       "locations": [
         [
           530.86,
-          118.11
+          119.38
         ],
         [
           336.55,
-          220.98
+          222.25
         ]
       ],
       "sheet": "Flex08"
@@ -1505,6 +1513,16 @@
     {
       "code": "no_clear_facing_route",
       "sheet": "Flex09",
+      "net": "F09_MIC_N"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex09",
+      "net": "F09_MIC_P"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex09",
       "net": "F09_RX"
     },
     {
@@ -1521,16 +1539,6 @@
       "code": "no_clear_facing_route",
       "sheet": "Flex09",
       "net": "F09_X"
-    },
-    {
-      "code": "no_clear_facing_route",
-      "sheet": "Flex09",
-      "net": "F09_MIC_N"
-    },
-    {
-      "code": "no_clear_facing_route",
-      "sheet": "Flex09",
-      "net": "F09_MIC_P"
     },
     {
       "code": "hidden_pair",
@@ -1552,11 +1560,11 @@
       "locations": [
         [
           530.86,
-          107.95
+          109.22
         ],
         [
           336.55,
-          215.9
+          217.17
         ]
       ],
       "sheet": "Flex09"
@@ -1572,11 +1580,11 @@
       "locations": [
         [
           530.86,
-          118.11
+          119.38
         ],
         [
           336.55,
-          220.98
+          222.25
         ]
       ],
       "sheet": "Flex09"
@@ -1684,6 +1692,16 @@
     {
       "code": "no_clear_facing_route",
       "sheet": "Flex10",
+      "net": "F10_MIC_N"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex10",
+      "net": "F10_MIC_P"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex10",
       "net": "F10_RX"
     },
     {
@@ -1700,16 +1718,6 @@
       "code": "no_clear_facing_route",
       "sheet": "Flex10",
       "net": "F10_X"
-    },
-    {
-      "code": "no_clear_facing_route",
-      "sheet": "Flex10",
-      "net": "F10_MIC_N"
-    },
-    {
-      "code": "no_clear_facing_route",
-      "sheet": "Flex10",
-      "net": "F10_MIC_P"
     },
     {
       "code": "hidden_pair",
@@ -1731,11 +1739,11 @@
       "locations": [
         [
           530.86,
-          107.95
+          109.22
         ],
         [
           336.55,
-          215.9
+          217.17
         ]
       ],
       "sheet": "Flex10"
@@ -1751,11 +1759,11 @@
       "locations": [
         [
           530.86,
-          118.11
+          119.38
         ],
         [
           336.55,
-          220.98
+          222.25
         ]
       ],
       "sheet": "Flex10"
@@ -1863,6 +1871,16 @@
     {
       "code": "no_clear_facing_route",
       "sheet": "Flex11",
+      "net": "F11_MIC_N"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex11",
+      "net": "F11_MIC_P"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex11",
       "net": "F11_RX"
     },
     {
@@ -1879,16 +1897,6 @@
       "code": "no_clear_facing_route",
       "sheet": "Flex11",
       "net": "F11_X"
-    },
-    {
-      "code": "no_clear_facing_route",
-      "sheet": "Flex11",
-      "net": "F11_MIC_N"
-    },
-    {
-      "code": "no_clear_facing_route",
-      "sheet": "Flex11",
-      "net": "F11_MIC_P"
     },
     {
       "code": "hidden_pair",
@@ -1910,11 +1918,11 @@
       "locations": [
         [
           530.86,
-          107.95
+          109.22
         ],
         [
           336.55,
-          215.9
+          217.17
         ]
       ],
       "sheet": "Flex11"
@@ -1930,11 +1938,11 @@
       "locations": [
         [
           530.86,
-          118.11
+          119.38
         ],
         [
           336.55,
-          220.98
+          222.25
         ]
       ],
       "sheet": "Flex11"
@@ -2042,6 +2050,16 @@
     {
       "code": "no_clear_facing_route",
       "sheet": "Flex12",
+      "net": "F12_MIC_N"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex12",
+      "net": "F12_MIC_P"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Flex12",
       "net": "F12_RX"
     },
     {
@@ -2058,16 +2076,6 @@
       "code": "no_clear_facing_route",
       "sheet": "Flex12",
       "net": "F12_X"
-    },
-    {
-      "code": "no_clear_facing_route",
-      "sheet": "Flex12",
-      "net": "F12_MIC_N"
-    },
-    {
-      "code": "no_clear_facing_route",
-      "sheet": "Flex12",
-      "net": "F12_MIC_P"
     },
     {
       "code": "hidden_pair",
@@ -2089,11 +2097,11 @@
       "locations": [
         [
           530.86,
-          107.95
+          109.22
         ],
         [
           336.55,
-          215.9
+          217.17
         ]
       ],
       "sheet": "Flex12"
@@ -2109,11 +2117,11 @@
       "locations": [
         [
           530.86,
-          118.11
+          119.38
         ],
         [
           336.55,
-          220.98
+          222.25
         ]
       ],
       "sheet": "Flex12"
@@ -2333,8 +2341,2364 @@
     },
     {
       "code": "no_clear_facing_route",
+      "sheet": "Level",
+      "net": "LEVEL_WIPER"
+    },
+    {
+      "code": "label_only_net",
+      "net": "LEVEL_WIPER",
+      "scope": "label",
+      "pins": [
+        "J104.2",
+        "R229.1"
+      ],
+      "locations": [
+        [
+          77.47,
+          90.17
+        ],
+        [
+          168.91,
+          53.34
+        ]
+      ],
+      "sheet": "Level"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Host_Detail",
+      "net": "SS_RX1_N"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Host_Detail",
+      "net": "SS_RX2_N"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Host_Detail",
+      "net": "SS_RX2_P"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Host_Detail",
+      "net": "SS_TX2_N"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Host_Detail",
+      "net": "SS_TX2_P"
+    },
+    {
+      "code": "uneven_pair",
+      "nets": [
+        "/Map_Fabric_IO/Host_Detail/SS_RX1_P",
+        "/Map_Fabric_IO/Host_Detail/SS_RX1_N"
+      ],
+      "wireMissing": "/Map_Fabric_IO/Host_Detail/SS_RX1_N",
+      "action": "Keep both legs visible together. Review endpoint and connector order.",
+      "sheet": "Host_Detail"
+    },
+    {
+      "code": "hidden_pair",
+      "nets": [
+        "/Map_Fabric_IO/Host_Detail/SS_RX2_P",
+        "/Map_Fabric_IO/Host_Detail/SS_RX2_N"
+      ],
+      "action": "Show both legs together between their endpoints or document the boundary.",
+      "sheet": "Host_Detail"
+    },
+    {
+      "code": "hidden_pair",
+      "nets": [
+        "/Map_Fabric_IO/Host_Detail/SS_TX2_P",
+        "/Map_Fabric_IO/Host_Detail/SS_TX2_N"
+      ],
+      "action": "Show both legs together between their endpoints or document the boundary.",
+      "sheet": "Host_Detail"
+    },
+    {
+      "code": "label_only_net",
+      "net": "SS_RX1_N",
+      "scope": "label",
+      "pins": [
+        "J108.14",
+        "U98.16"
+      ],
+      "locations": [
+        [
+          106.68,
+          187.96
+        ],
+        [
+          170.18,
+          243.84
+        ]
+      ],
+      "sheet": "Host_Detail"
+    },
+    {
+      "code": "label_only_net",
+      "net": "SS_TX2_P",
+      "scope": "label",
+      "pins": [
+        "J108.16",
+        "U98.15"
+      ],
+      "locations": [
+        [
+          106.68,
+          203.2
+        ],
+        [
+          170.18,
+          240.03
+        ]
+      ],
+      "sheet": "Host_Detail"
+    },
+    {
+      "code": "label_only_net",
+      "net": "SS_TX2_N",
+      "scope": "label",
+      "pins": [
+        "J108.17",
+        "U98.14"
+      ],
+      "locations": [
+        [
+          106.68,
+          208.28
+        ],
+        [
+          170.18,
+          236.22
+        ]
+      ],
+      "sheet": "Host_Detail"
+    },
+    {
+      "code": "label_only_net",
+      "net": "SS_RX2_P",
+      "scope": "label",
+      "pins": [
+        "J108.19",
+        "U98.13"
+      ],
+      "locations": [
+        [
+          106.68,
+          223.52
+        ],
+        [
+          170.18,
+          232.41
+        ]
+      ],
+      "sheet": "Host_Detail"
+    },
+    {
+      "code": "label_only_net",
+      "net": "SS_RX2_N",
+      "scope": "label",
+      "pins": [
+        "J108.20",
+        "U98.12"
+      ],
+      "locations": [
+        [
+          106.68,
+          228.6
+        ],
+        [
+          170.18,
+          228.6
+        ]
+      ],
+      "sheet": "Host_Detail"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Computer_FX3",
+      "net": "FX_SCL"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Computer_FX3",
+      "net": "FX_SDA"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Computer_FX3",
+      "net": "FX_SPI_CS_N"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Computer_FX3",
+      "net": "FX_SPI_MISO"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Computer_FX3",
+      "net": "FX_SPI_MOSI"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Computer_FX3",
+      "net": "FX_SPI_SCK"
+    },
+    {
+      "code": "remote_bypass",
+      "ref": "C802",
+      "pad": "C802.1",
+      "rail": "1V2_FX",
+      "return": "GND",
+      "target": "U96.B10",
+      "explicit": false,
+      "wireMm": 40.64,
+      "action": "Repack the capacitor beside its supply unit and review the return.",
+      "sheet": "Computer_FX3"
+    },
+    {
+      "code": "remote_bypass",
+      "ref": "C803",
+      "pad": "C803.1",
+      "rail": "1V2_FX",
+      "return": "GND",
+      "target": "U96.B10",
+      "explicit": false,
+      "wireMm": 53.34,
+      "action": "Repack the capacitor beside its supply unit and review the return.",
+      "sheet": "Computer_FX3"
+    },
+    {
+      "code": "remote_bypass",
+      "ref": "C804",
+      "pad": "C804.1",
+      "rail": "1V2_FX",
+      "return": "GND",
+      "target": "U96.B10",
+      "explicit": false,
+      "wireMm": 66.04,
+      "action": "Repack the capacitor beside its supply unit and review the return.",
+      "sheet": "Computer_FX3"
+    },
+    {
+      "code": "remote_bypass",
+      "ref": "C805",
+      "pad": "C805.1",
+      "rail": "1V2_FX",
+      "return": "GND",
+      "target": "U96.B10",
+      "explicit": false,
+      "wireMm": 78.74,
+      "action": "Repack the capacitor beside its supply unit and review the return.",
+      "sheet": "Computer_FX3"
+    },
+    {
+      "code": "remote_bypass",
+      "ref": "C806",
+      "pad": "C806.1",
+      "rail": "1V2_FX",
+      "return": "GND",
+      "target": "U96.B10",
+      "explicit": false,
+      "wireMm": 91.44,
+      "action": "Repack the capacitor beside its supply unit and review the return.",
+      "sheet": "Computer_FX3"
+    },
+    {
+      "code": "remote_bypass",
+      "ref": "C807",
+      "pad": "C807.1",
+      "rail": "1V2_FX",
+      "return": "GND",
+      "target": "U96.B10",
+      "explicit": false,
+      "wireMm": 104.14,
+      "action": "Repack the capacitor beside its supply unit and review the return.",
+      "sheet": "Computer_FX3"
+    },
+    {
+      "code": "remote_bypass",
+      "ref": "C808",
+      "pad": "C808.1",
+      "rail": "1V2_FX",
+      "return": "GND",
+      "target": "U96.B10",
+      "explicit": false,
+      "wireMm": 116.84,
+      "action": "Repack the capacitor beside its supply unit and review the return.",
+      "sheet": "Computer_FX3"
+    },
+    {
+      "code": "remote_bypass",
+      "ref": "C809",
+      "pad": "C809.1",
+      "rail": "1V2_FX",
+      "return": "GND",
+      "target": "U96.B10",
+      "explicit": false,
+      "wireMm": 129.54,
+      "action": "Repack the capacitor beside its supply unit and review the return.",
+      "sheet": "Computer_FX3"
+    },
+    {
+      "code": "remote_bypass",
+      "ref": "C810",
+      "pad": "C810.1",
+      "rail": "1V2_FX",
+      "return": "GND",
+      "target": "U96.B10",
+      "explicit": false,
+      "wireMm": 142.24,
+      "action": "Repack the capacitor beside its supply unit and review the return.",
+      "sheet": "Computer_FX3"
+    },
+    {
+      "code": "remote_bypass",
+      "ref": "C821",
+      "pad": "C821.1",
+      "rail": "1V8",
+      "return": "GND",
+      "target": "U96.B1",
+      "explicit": false,
+      "wireMm": 41.91,
+      "action": "Repack the capacitor beside its supply unit and review the return.",
+      "sheet": "Computer_FX3"
+    },
+    {
+      "code": "remote_bypass",
+      "ref": "C822",
+      "pad": "C822.1",
+      "rail": "1V8",
+      "return": "GND",
+      "target": "U96.B1",
+      "explicit": false,
+      "wireMm": 54.61,
+      "action": "Repack the capacitor beside its supply unit and review the return.",
+      "sheet": "Computer_FX3"
+    },
+    {
+      "code": "remote_bypass",
+      "ref": "C823",
+      "pad": "C823.1",
+      "rail": "1V8",
+      "return": "GND",
+      "target": "U96.B1",
+      "explicit": false,
+      "wireMm": 67.31,
+      "action": "Repack the capacitor beside its supply unit and review the return.",
+      "sheet": "Computer_FX3"
+    },
+    {
+      "code": "remote_bypass",
+      "ref": "C824",
+      "pad": "C824.1",
+      "rail": "1V8",
+      "return": "GND",
+      "target": "U96.B1",
+      "explicit": false,
+      "wireMm": 80.01,
+      "action": "Repack the capacitor beside its supply unit and review the return.",
+      "sheet": "Computer_FX3"
+    },
+    {
+      "code": "remote_bypass",
+      "ref": "C825",
+      "pad": "C825.1",
+      "rail": "1V8",
+      "return": "GND",
+      "target": "U96.B1",
+      "explicit": false,
+      "wireMm": 92.71,
+      "action": "Repack the capacitor beside its supply unit and review the return.",
+      "sheet": "Computer_FX3"
+    },
+    {
+      "code": "remote_bypass",
+      "ref": "C826",
+      "pad": "C826.1",
+      "rail": "1V8",
+      "return": "GND",
+      "target": "U96.B1",
+      "explicit": false,
+      "wireMm": 105.41,
+      "action": "Repack the capacitor beside its supply unit and review the return.",
+      "sheet": "Computer_FX3"
+    },
+    {
+      "code": "remote_bypass",
+      "ref": "C827",
+      "pad": "C827.1",
+      "rail": "1V8",
+      "return": "GND",
+      "target": "U96.B1",
+      "explicit": false,
+      "wireMm": 118.11,
+      "action": "Repack the capacitor beside its supply unit and review the return.",
+      "sheet": "Computer_FX3"
+    },
+    {
+      "code": "remote_bypass",
+      "ref": "C828",
+      "pad": "C828.1",
+      "rail": "1V8",
+      "return": "GND",
+      "target": "U96.B1",
+      "explicit": false,
+      "wireMm": 130.81,
+      "action": "Repack the capacitor beside its supply unit and review the return.",
+      "sheet": "Computer_FX3"
+    },
+    {
+      "code": "remote_bypass",
+      "ref": "C829",
+      "pad": "C829.1",
+      "rail": "1V8",
+      "return": "GND",
+      "target": "U96.B1",
+      "explicit": false,
+      "wireMm": 143.51,
+      "action": "Repack the capacitor beside its supply unit and review the return.",
+      "sheet": "Computer_FX3"
+    },
+    {
+      "code": "split_signal_path",
+      "net": "FX_SCL",
+      "scope": "label",
+      "wireGroups": [
+        [
+          "U96.D9"
+        ],
+        [
+          "R700.1",
+          "U404.2"
+        ]
+      ],
+      "locations": [
+        [
+          247.65,
+          77.47
+        ],
+        [
+          328.93,
+          294.64
+        ]
+      ],
+      "sheet": "Computer_FX3"
+    },
+    {
+      "code": "split_signal_path",
+      "net": "FX_SDA",
+      "scope": "label",
+      "wireGroups": [
+        [
+          "U96.D10"
+        ],
+        [
+          "R701.1",
+          "U404.3"
+        ]
+      ],
+      "locations": [
+        [
+          247.65,
+          81.28
+        ],
+        [
+          328.93,
+          322.58
+        ]
+      ],
+      "sheet": "Computer_FX3"
+    },
+    {
+      "code": "split_signal_path",
+      "net": "FX_SPI_CS_N",
+      "scope": "label",
+      "wireGroups": [
+        [
+          "U96.C1"
+        ],
+        [
+          "R617.1",
+          "U97.1"
+        ]
+      ],
+      "locations": [
+        [
+          149.86,
+          400.05
+        ],
+        [
+          309.88,
+          96.52
+        ]
+      ],
+      "sheet": "Computer_FX3"
+    },
+    {
+      "code": "split_signal_path",
+      "net": "FX_SPI_MISO",
+      "scope": "label",
+      "wireGroups": [
+        [
+          "U96.C2"
+        ],
+        [
+          "R620.1",
+          "U97.2"
+        ]
+      ],
+      "locations": [
+        [
+          149.86,
+          403.86
+        ],
+        [
+          304.8,
+          100.33
+        ]
+      ],
+      "sheet": "Computer_FX3"
+    },
+    {
+      "code": "label_only_net",
+      "net": "FX_SPI_MOSI",
+      "scope": "label",
+      "pins": [
+        "U96.D5",
+        "U97.5"
+      ],
+      "locations": [
+        [
+          149.86,
+          411.48
+        ],
+        [
+          306.07,
+          129.54
+        ]
+      ],
+      "sheet": "Computer_FX3"
+    },
+    {
+      "code": "split_signal_path",
+      "net": "FX_SPI_SCK",
+      "scope": "label",
+      "wireGroups": [
+        [
+          "U96.D4"
+        ],
+        [
+          "R621.1",
+          "U97.6"
+        ]
+      ],
+      "locations": [
+        [
+          148.59,
+          407.67
+        ],
+        [
+          313.69,
+          104.14
+        ]
+      ],
+      "sheet": "Computer_FX3"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Host_PD",
+      "net": "HOST_SCL"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Host_PD",
+      "net": "HPD_BOOT_SCL"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Host_PD",
+      "net": "HPD_BOOT_SDA"
+    },
+    {
+      "code": "detached_support",
+      "net": "HPD_IRQ_C",
+      "pins": [
+        "R641.1",
+        "U103.18"
+      ],
+      "wireGroups": [
+        [
+          "R641.1"
+        ],
+        [
+          "U103.18"
+        ]
+      ],
+      "anchorPins": {
+        "U103.18": "IRQ_C"
+      },
+      "components": [
+        "R641"
+      ],
+      "sheet": "Host_PD",
+      "block": "U103"
+    },
+    {
+      "code": "remote_bypass",
+      "ref": "C688",
+      "pad": "C688.1",
+      "rail": "HOST_PP5",
+      "return": "GND",
+      "target": "U103.34",
+      "explicit": false,
+      "wireMm": 41.91,
+      "action": "Repack the capacitor beside its supply unit and review the return.",
+      "sheet": "Host_PD"
+    },
+    {
+      "code": "remote_bypass",
+      "ref": "C863",
+      "pad": "C863.1",
+      "rail": "HOST_PP5",
+      "return": "GND",
+      "target": "U103.34",
+      "explicit": false,
+      "wireMm": 59.69,
+      "action": "Repack the capacitor beside its supply unit and review the return.",
+      "sheet": "Host_PD"
+    },
+    {
+      "code": "split_signal_path",
+      "net": "HOST_SCL",
+      "scope": "label",
+      "wireGroups": [
+        [
+          "U103.9"
+        ],
+        [
+          "R640.1",
+          "U106.7"
+        ]
+      ],
+      "locations": [
+        [
+          180.34,
+          104.14
+        ],
+        [
+          284.48,
+          199.39
+        ]
+      ],
+      "sheet": "Host_PD"
+    },
+    {
+      "code": "split_signal_path",
+      "net": "HPD_BOOT_SCL",
+      "scope": "label",
+      "wireGroups": [
+        [
+          "U103.17"
+        ],
+        [
+          "R643.1",
+          "U104.6"
+        ]
+      ],
+      "locations": [
+        [
+          184.15,
+          114.3
+        ],
+        [
+          337.82,
+          156.21
+        ]
+      ],
+      "sheet": "Host_PD"
+    },
+    {
+      "code": "split_signal_path",
+      "net": "HPD_BOOT_SDA",
+      "scope": "label",
+      "wireGroups": [
+        [
+          "U103.16"
+        ],
+        [
+          "R642.1",
+          "U104.5"
+        ]
+      ],
+      "locations": [
+        [
+          184.15,
+          109.22
+        ],
+        [
+          337.82,
+          128.27
+        ]
+      ],
+      "sheet": "Host_PD"
+    },
+    {
+      "code": "label_only_net",
+      "net": "HPD_IRQ_C",
+      "scope": "label",
+      "pins": [
+        "R641.1",
+        "U103.18"
+      ],
+      "locations": [
+        [
+          53.34,
+          104.14
+        ],
+        [
+          87.63,
+          140.97
+        ]
+      ],
+      "sheet": "Host_PD"
+    },
+    {
+      "code": "no_clear_facing_route",
       "sheet": "Rails",
       "net": "PG_5V"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "FX3_Supplies",
+      "net": "FX_PG12"
+    },
+    {
+      "code": "split_signal_path",
+      "net": "FX_PG12",
+      "scope": "label",
+      "wireGroups": [
+        [
+          "R627.1",
+          "U99.2"
+        ],
+        [
+          "U100.3"
+        ]
+      ],
+      "locations": [
+        [
+          214.63,
+          125.73
+        ],
+        [
+          297.18,
+          129.54
+        ]
+      ],
+      "sheet": "FX3_Supplies"
+    },
+    {
+      "code": "remote_bypass",
+      "ref": "C850",
+      "pad": "C850.1",
+      "rail": "AC_24V",
+      "return": "GND",
+      "target": "U86.1",
+      "explicit": false,
+      "wireMm": 41.91,
+      "action": "Repack the capacitor beside its supply unit and review the return.",
+      "sheet": "Host_Regulator"
+    },
+    {
+      "code": "remote_bypass",
+      "ref": "C851",
+      "pad": "C851.1",
+      "rail": "AC_24V",
+      "return": "GND",
+      "target": "U86.1",
+      "explicit": false,
+      "wireMm": 54.61,
+      "action": "Repack the capacitor beside its supply unit and review the return.",
+      "sheet": "Host_Regulator"
+    },
+    {
+      "code": "remote_bypass",
+      "ref": "C685",
+      "pad": "C685.1",
+      "rail": "HOST_PP5",
+      "return": "GND",
+      "target": "U86.5",
+      "explicit": false,
+      "wireMm": 41.91,
+      "action": "Repack the capacitor beside its supply unit and review the return.",
+      "sheet": "Host_Regulator"
+    },
+    {
+      "code": "remote_bypass",
+      "ref": "C686",
+      "pad": "C686.1",
+      "rail": "HOST_PP5",
+      "return": "GND",
+      "target": "U86.5",
+      "explicit": false,
+      "wireMm": 54.61,
+      "action": "Repack the capacitor beside its supply unit and review the return.",
+      "sheet": "Host_Regulator"
+    },
+    {
+      "code": "no_clear_facing_route",
+      "sheet": "Host_Grant",
+      "net": "HOST_REQ"
+    },
+    {
+      "code": "missing_source_ratings",
+      "block": "U103",
+      "fields": {
+        "C687": [
+          "ESR",
+          "Ripple Current"
+        ]
+      }
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        324.1316,
+        137.16
+      ],
+      "text": "FX_DQ[3]",
+      "depthMm": 0.063,
+      "wire": [
+        316.23,
+        137.16,
+        341.63,
+        137.16
+      ],
+      "sheet": "BETTY-MAIN"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        324.1316,
+        139.7
+      ],
+      "text": "FX_DQ[4]",
+      "depthMm": 0.063,
+      "wire": [
+        316.23,
+        139.7,
+        341.63,
+        139.7
+      ],
+      "sheet": "BETTY-MAIN"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        114.5816,
+        83.82
+      ],
+      "text": "FX_DQ[12]",
+      "depthMm": 0.063,
+      "wire": [
+        106.68,
+        83.82,
+        132.08,
+        83.82
+      ],
+      "sheet": "BETTY-MAIN"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        114.5816,
+        86.36
+      ],
+      "text": "FX_DQ[13]",
+      "depthMm": 0.063,
+      "wire": [
+        106.68,
+        86.36,
+        132.08,
+        86.36
+      ],
+      "sheet": "BETTY-MAIN"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        324.1316,
+        142.24
+      ],
+      "text": "FX_DQ[5]",
+      "depthMm": 0.063,
+      "wire": [
+        316.23,
+        142.24,
+        341.63,
+        142.24
+      ],
+      "sheet": "BETTY-MAIN"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        324.1316,
+        144.78
+      ],
+      "text": "FX_DQ[6]",
+      "depthMm": 0.063,
+      "wire": [
+        316.23,
+        144.78,
+        341.63,
+        144.78
+      ],
+      "sheet": "BETTY-MAIN"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        114.5816,
+        88.9
+      ],
+      "text": "FX_DQ[14]",
+      "depthMm": 0.063,
+      "wire": [
+        106.68,
+        88.9,
+        132.08,
+        88.9
+      ],
+      "sheet": "BETTY-MAIN"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        114.5816,
+        91.44
+      ],
+      "text": "FX_DQ[15]",
+      "depthMm": 0.063,
+      "wire": [
+        106.68,
+        91.44,
+        132.08,
+        91.44
+      ],
+      "sheet": "BETTY-MAIN"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        324.1316,
+        129.54
+      ],
+      "text": "FX_DQ[0]",
+      "depthMm": 0.063,
+      "wire": [
+        316.23,
+        129.54,
+        341.63,
+        129.54
+      ],
+      "sheet": "BETTY-MAIN"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        324.1316,
+        132.08
+      ],
+      "text": "FX_DQ[1]",
+      "depthMm": 0.063,
+      "wire": [
+        316.23,
+        132.08,
+        341.63,
+        132.08
+      ],
+      "sheet": "BETTY-MAIN"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        324.1316,
+        134.62
+      ],
+      "text": "FX_DQ[2]",
+      "depthMm": 0.063,
+      "wire": [
+        316.23,
+        134.62,
+        341.63,
+        134.62
+      ],
+      "sheet": "BETTY-MAIN"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        324.1316,
+        147.32
+      ],
+      "text": "FX_DQ[7]",
+      "depthMm": 0.063,
+      "wire": [
+        316.23,
+        147.32,
+        341.63,
+        147.32
+      ],
+      "sheet": "BETTY-MAIN"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        324.1316,
+        149.86
+      ],
+      "text": "FX_DQ[8]",
+      "depthMm": 0.063,
+      "wire": [
+        316.23,
+        149.86,
+        341.63,
+        149.86
+      ],
+      "sheet": "BETTY-MAIN"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        324.1316,
+        152.4
+      ],
+      "text": "FX_DQ[9]",
+      "depthMm": 0.063,
+      "wire": [
+        316.23,
+        152.4,
+        341.63,
+        152.4
+      ],
+      "sheet": "BETTY-MAIN"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        324.1316,
+        154.94
+      ],
+      "text": "FX_DQ[10]",
+      "depthMm": 0.063,
+      "wire": [
+        316.23,
+        154.94,
+        341.63,
+        154.94
+      ],
+      "sheet": "BETTY-MAIN"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        324.1316,
+        157.48
+      ],
+      "text": "FX_DQ[11]",
+      "depthMm": 0.063,
+      "wire": [
+        316.23,
+        157.48,
+        341.63,
+        157.48
+      ],
+      "sheet": "BETTY-MAIN"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        324.1316,
+        160.02
+      ],
+      "text": "FX_DQ[12]",
+      "depthMm": 0.063,
+      "wire": [
+        316.23,
+        160.02,
+        341.63,
+        160.02
+      ],
+      "sheet": "BETTY-MAIN"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        324.1316,
+        162.56
+      ],
+      "text": "FX_DQ[13]",
+      "depthMm": 0.063,
+      "wire": [
+        316.23,
+        162.56,
+        341.63,
+        162.56
+      ],
+      "sheet": "BETTY-MAIN"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        324.1316,
+        165.1
+      ],
+      "text": "FX_DQ[14]",
+      "depthMm": 0.063,
+      "wire": [
+        316.23,
+        165.1,
+        341.63,
+        165.1
+      ],
+      "sheet": "BETTY-MAIN"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        324.1316,
+        167.64
+      ],
+      "text": "FX_DQ[15]",
+      "depthMm": 0.063,
+      "wire": [
+        316.23,
+        167.64,
+        341.63,
+        167.64
+      ],
+      "sheet": "BETTY-MAIN"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        114.5816,
+        53.34
+      ],
+      "text": "FX_DQ[0]",
+      "depthMm": 0.063,
+      "wire": [
+        106.68,
+        53.34,
+        132.08,
+        53.34
+      ],
+      "sheet": "BETTY-MAIN"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        114.5816,
+        55.88
+      ],
+      "text": "FX_DQ[1]",
+      "depthMm": 0.063,
+      "wire": [
+        106.68,
+        55.88,
+        132.08,
+        55.88
+      ],
+      "sheet": "BETTY-MAIN"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        114.5816,
+        58.42
+      ],
+      "text": "FX_DQ[2]",
+      "depthMm": 0.063,
+      "wire": [
+        106.68,
+        58.42,
+        132.08,
+        58.42
+      ],
+      "sheet": "BETTY-MAIN"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        114.5816,
+        60.96
+      ],
+      "text": "FX_DQ[3]",
+      "depthMm": 0.063,
+      "wire": [
+        106.68,
+        60.96,
+        132.08,
+        60.96
+      ],
+      "sheet": "BETTY-MAIN"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        114.5816,
+        63.5
+      ],
+      "text": "FX_DQ[4]",
+      "depthMm": 0.063,
+      "wire": [
+        106.68,
+        63.5,
+        132.08,
+        63.5
+      ],
+      "sheet": "BETTY-MAIN"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        114.5816,
+        66.04
+      ],
+      "text": "FX_DQ[5]",
+      "depthMm": 0.063,
+      "wire": [
+        106.68,
+        66.04,
+        132.08,
+        66.04
+      ],
+      "sheet": "BETTY-MAIN"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        114.5816,
+        68.58
+      ],
+      "text": "FX_DQ[6]",
+      "depthMm": 0.063,
+      "wire": [
+        106.68,
+        68.58,
+        132.08,
+        68.58
+      ],
+      "sheet": "BETTY-MAIN"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        114.5816,
+        71.12
+      ],
+      "text": "FX_DQ[7]",
+      "depthMm": 0.063,
+      "wire": [
+        106.68,
+        71.12,
+        132.08,
+        71.12
+      ],
+      "sheet": "BETTY-MAIN"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        114.5816,
+        73.66
+      ],
+      "text": "FX_DQ[8]",
+      "depthMm": 0.063,
+      "wire": [
+        106.68,
+        73.66,
+        132.08,
+        73.66
+      ],
+      "sheet": "BETTY-MAIN"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        114.5816,
+        76.2
+      ],
+      "text": "FX_DQ[9]",
+      "depthMm": 0.063,
+      "wire": [
+        106.68,
+        76.2,
+        132.08,
+        76.2
+      ],
+      "sheet": "BETTY-MAIN"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        114.5816,
+        78.74
+      ],
+      "text": "FX_DQ[10]",
+      "depthMm": 0.063,
+      "wire": [
+        106.68,
+        78.74,
+        132.08,
+        78.74
+      ],
+      "sheet": "BETTY-MAIN"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        114.5816,
+        81.28
+      ],
+      "text": "FX_DQ[11]",
+      "depthMm": 0.063,
+      "wire": [
+        106.68,
+        81.28,
+        132.08,
+        81.28
+      ],
+      "sheet": "BETTY-MAIN"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        143.7121,
+        69.85
+      ],
+      "text": "FX_DQ[5]",
+      "depthMm": 0.063,
+      "wire": [
+        147.32,
+        69.85,
+        121.92,
+        69.85
+      ],
+      "sheet": "Map_Fabric_IO"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        143.7121,
+        74.93
+      ],
+      "text": "FX_DQ[7]",
+      "depthMm": 0.063,
+      "wire": [
+        147.32,
+        74.93,
+        121.92,
+        74.93
+      ],
+      "sheet": "Map_Fabric_IO"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        143.7121,
+        77.47
+      ],
+      "text": "FX_DQ[8]",
+      "depthMm": 0.063,
+      "wire": [
+        147.32,
+        77.47,
+        121.92,
+        77.47
+      ],
+      "sheet": "Map_Fabric_IO"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        143.7121,
+        80.01
+      ],
+      "text": "FX_DQ[9]",
+      "depthMm": 0.063,
+      "wire": [
+        147.32,
+        80.01,
+        121.92,
+        80.01
+      ],
+      "sheet": "Map_Fabric_IO"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        142.5026,
+        82.55
+      ],
+      "text": "FX_DQ[10]",
+      "depthMm": 0.063,
+      "wire": [
+        147.32,
+        82.55,
+        121.92,
+        82.55
+      ],
+      "sheet": "Map_Fabric_IO"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        142.5026,
+        85.09
+      ],
+      "text": "FX_DQ[11]",
+      "depthMm": 0.063,
+      "wire": [
+        147.32,
+        85.09,
+        121.92,
+        85.09
+      ],
+      "sheet": "Map_Fabric_IO"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        142.5026,
+        87.63
+      ],
+      "text": "FX_DQ[12]",
+      "depthMm": 0.063,
+      "wire": [
+        147.32,
+        87.63,
+        121.92,
+        87.63
+      ],
+      "sheet": "Map_Fabric_IO"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        142.5026,
+        90.17
+      ],
+      "text": "FX_DQ[13]",
+      "depthMm": 0.063,
+      "wire": [
+        147.32,
+        90.17,
+        121.92,
+        90.17
+      ],
+      "sheet": "Map_Fabric_IO"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        142.5026,
+        92.71
+      ],
+      "text": "FX_DQ[14]",
+      "depthMm": 0.063,
+      "wire": [
+        147.32,
+        92.71,
+        121.92,
+        92.71
+      ],
+      "sheet": "Map_Fabric_IO"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        142.5026,
+        95.25
+      ],
+      "text": "FX_DQ[15]",
+      "depthMm": 0.063,
+      "wire": [
+        147.32,
+        95.25,
+        121.92,
+        95.25
+      ],
+      "sheet": "Map_Fabric_IO"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        143.7121,
+        72.39
+      ],
+      "text": "FX_DQ[6]",
+      "depthMm": 0.063,
+      "wire": [
+        147.32,
+        72.39,
+        121.92,
+        72.39
+      ],
+      "sheet": "Map_Fabric_IO"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        157.7616,
+        71.12
+      ],
+      "text": "FX_DQ[7]",
+      "depthMm": 0.063,
+      "wire": [
+        149.86,
+        71.12,
+        175.26,
+        71.12
+      ],
+      "sheet": "Map_Fabric_IO"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        157.7616,
+        73.66
+      ],
+      "text": "FX_DQ[8]",
+      "depthMm": 0.063,
+      "wire": [
+        149.86,
+        73.66,
+        175.26,
+        73.66
+      ],
+      "sheet": "Map_Fabric_IO"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        157.7616,
+        66.04
+      ],
+      "text": "FX_DQ[5]",
+      "depthMm": 0.063,
+      "wire": [
+        149.86,
+        66.04,
+        175.26,
+        66.04
+      ],
+      "sheet": "Map_Fabric_IO"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        157.7616,
+        68.58
+      ],
+      "text": "FX_DQ[6]",
+      "depthMm": 0.063,
+      "wire": [
+        149.86,
+        68.58,
+        175.26,
+        68.58
+      ],
+      "sheet": "Map_Fabric_IO"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        157.7616,
+        76.2
+      ],
+      "text": "FX_DQ[9]",
+      "depthMm": 0.063,
+      "wire": [
+        149.86,
+        76.2,
+        175.26,
+        76.2
+      ],
+      "sheet": "Map_Fabric_IO"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        157.7616,
+        78.74
+      ],
+      "text": "FX_DQ[10]",
+      "depthMm": 0.063,
+      "wire": [
+        149.86,
+        78.74,
+        175.26,
+        78.74
+      ],
+      "sheet": "Map_Fabric_IO"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        157.7616,
+        81.28
+      ],
+      "text": "FX_DQ[11]",
+      "depthMm": 0.063,
+      "wire": [
+        149.86,
+        81.28,
+        175.26,
+        81.28
+      ],
+      "sheet": "Map_Fabric_IO"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        157.7616,
+        86.36
+      ],
+      "text": "FX_DQ[13]",
+      "depthMm": 0.063,
+      "wire": [
+        149.86,
+        86.36,
+        175.26,
+        86.36
+      ],
+      "sheet": "Map_Fabric_IO"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        157.7616,
+        83.82
+      ],
+      "text": "FX_DQ[12]",
+      "depthMm": 0.063,
+      "wire": [
+        149.86,
+        83.82,
+        175.26,
+        83.82
+      ],
+      "sheet": "Map_Fabric_IO"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        143.7121,
+        57.15
+      ],
+      "text": "FX_DQ[0]",
+      "depthMm": 0.063,
+      "wire": [
+        147.32,
+        57.15,
+        121.92,
+        57.15
+      ],
+      "sheet": "Map_Fabric_IO"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        143.7121,
+        59.69
+      ],
+      "text": "FX_DQ[1]",
+      "depthMm": 0.063,
+      "wire": [
+        147.32,
+        59.69,
+        121.92,
+        59.69
+      ],
+      "sheet": "Map_Fabric_IO"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        157.7616,
+        91.44
+      ],
+      "text": "FX_DQ[15]",
+      "depthMm": 0.063,
+      "wire": [
+        149.86,
+        91.44,
+        175.26,
+        91.44
+      ],
+      "sheet": "Map_Fabric_IO"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        157.7616,
+        88.9
+      ],
+      "text": "FX_DQ[14]",
+      "depthMm": 0.063,
+      "wire": [
+        149.86,
+        88.9,
+        175.26,
+        88.9
+      ],
+      "sheet": "Map_Fabric_IO"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        157.7616,
+        63.5
+      ],
+      "text": "FX_DQ[4]",
+      "depthMm": 0.063,
+      "wire": [
+        149.86,
+        63.5,
+        175.26,
+        63.5
+      ],
+      "sheet": "Map_Fabric_IO"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        157.7616,
+        60.96
+      ],
+      "text": "FX_DQ[3]",
+      "depthMm": 0.063,
+      "wire": [
+        149.86,
+        60.96,
+        175.26,
+        60.96
+      ],
+      "sheet": "Map_Fabric_IO"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        157.7616,
+        58.42
+      ],
+      "text": "FX_DQ[2]",
+      "depthMm": 0.063,
+      "wire": [
+        149.86,
+        58.42,
+        175.26,
+        58.42
+      ],
+      "sheet": "Map_Fabric_IO"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        157.7616,
+        53.34
+      ],
+      "text": "FX_DQ[0]",
+      "depthMm": 0.063,
+      "wire": [
+        149.86,
+        53.34,
+        175.26,
+        53.34
+      ],
+      "sheet": "Map_Fabric_IO"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        143.7121,
+        62.23
+      ],
+      "text": "FX_DQ[2]",
+      "depthMm": 0.063,
+      "wire": [
+        147.32,
+        62.23,
+        121.92,
+        62.23
+      ],
+      "sheet": "Map_Fabric_IO"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        157.7616,
+        55.88
+      ],
+      "text": "FX_DQ[1]",
+      "depthMm": 0.063,
+      "wire": [
+        149.86,
+        55.88,
+        175.26,
+        55.88
+      ],
+      "sheet": "Map_Fabric_IO"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        143.7121,
+        64.77
+      ],
+      "text": "FX_DQ[3]",
+      "depthMm": 0.063,
+      "wire": [
+        147.32,
+        64.77,
+        121.92,
+        64.77
+      ],
+      "sheet": "Map_Fabric_IO"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        143.7121,
+        67.31
+      ],
+      "text": "FX_DQ[4]",
+      "depthMm": 0.063,
+      "wire": [
+        147.32,
+        67.31,
+        121.92,
+        67.31
+      ],
+      "sheet": "Map_Fabric_IO"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        218.7216,
+        60.96
+      ],
+      "text": "FX_DQ[0]",
+      "depthMm": 0.063,
+      "wire": [
+        210.82,
+        60.96,
+        236.22,
+        60.96
+      ],
+      "sheet": "Map_Core_Mates"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        218.7216,
+        63.5
+      ],
+      "text": "FX_DQ[1]",
+      "depthMm": 0.063,
+      "wire": [
+        210.82,
+        63.5,
+        236.22,
+        63.5
+      ],
+      "sheet": "Map_Core_Mates"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        218.7216,
+        66.04
+      ],
+      "text": "FX_DQ[2]",
+      "depthMm": 0.063,
+      "wire": [
+        210.82,
+        66.04,
+        236.22,
+        66.04
+      ],
+      "sheet": "Map_Core_Mates"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        218.7216,
+        68.58
+      ],
+      "text": "FX_DQ[3]",
+      "depthMm": 0.063,
+      "wire": [
+        210.82,
+        68.58,
+        236.22,
+        68.58
+      ],
+      "sheet": "Map_Core_Mates"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        218.7216,
+        71.12
+      ],
+      "text": "FX_DQ[4]",
+      "depthMm": 0.063,
+      "wire": [
+        210.82,
+        71.12,
+        236.22,
+        71.12
+      ],
+      "sheet": "Map_Core_Mates"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        218.7216,
+        73.66
+      ],
+      "text": "FX_DQ[5]",
+      "depthMm": 0.063,
+      "wire": [
+        210.82,
+        73.66,
+        236.22,
+        73.66
+      ],
+      "sheet": "Map_Core_Mates"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        218.7216,
+        76.2
+      ],
+      "text": "FX_DQ[6]",
+      "depthMm": 0.063,
+      "wire": [
+        210.82,
+        76.2,
+        236.22,
+        76.2
+      ],
+      "sheet": "Map_Core_Mates"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        218.7216,
+        78.74
+      ],
+      "text": "FX_DQ[7]",
+      "depthMm": 0.063,
+      "wire": [
+        210.82,
+        78.74,
+        236.22,
+        78.74
+      ],
+      "sheet": "Map_Core_Mates"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        218.7216,
+        81.28
+      ],
+      "text": "FX_DQ[8]",
+      "depthMm": 0.063,
+      "wire": [
+        210.82,
+        81.28,
+        236.22,
+        81.28
+      ],
+      "sheet": "Map_Core_Mates"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        218.7216,
+        83.82
+      ],
+      "text": "FX_DQ[9]",
+      "depthMm": 0.063,
+      "wire": [
+        210.82,
+        83.82,
+        236.22,
+        83.82
+      ],
+      "sheet": "Map_Core_Mates"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        218.7216,
+        86.36
+      ],
+      "text": "FX_DQ[10]",
+      "depthMm": 0.063,
+      "wire": [
+        210.82,
+        86.36,
+        236.22,
+        86.36
+      ],
+      "sheet": "Map_Core_Mates"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        218.7216,
+        88.9
+      ],
+      "text": "FX_DQ[11]",
+      "depthMm": 0.063,
+      "wire": [
+        210.82,
+        88.9,
+        236.22,
+        88.9
+      ],
+      "sheet": "Map_Core_Mates"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        218.7216,
+        91.44
+      ],
+      "text": "FX_DQ[12]",
+      "depthMm": 0.063,
+      "wire": [
+        210.82,
+        91.44,
+        236.22,
+        91.44
+      ],
+      "sheet": "Map_Core_Mates"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        204.6721,
+        133.35
+      ],
+      "text": "FX_DQ[0]",
+      "depthMm": 0.063,
+      "wire": [
+        208.28,
+        133.35,
+        182.88,
+        133.35
+      ],
+      "sheet": "Map_Core_Mates"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        204.6721,
+        135.89
+      ],
+      "text": "FX_DQ[1]",
+      "depthMm": 0.063,
+      "wire": [
+        208.28,
+        135.89,
+        182.88,
+        135.89
+      ],
+      "sheet": "Map_Core_Mates"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        218.7216,
+        93.98
+      ],
+      "text": "FX_DQ[13]",
+      "depthMm": 0.063,
+      "wire": [
+        210.82,
+        93.98,
+        236.22,
+        93.98
+      ],
+      "sheet": "Map_Core_Mates"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        204.6721,
+        138.43
+      ],
+      "text": "FX_DQ[2]",
+      "depthMm": 0.063,
+      "wire": [
+        208.28,
+        138.43,
+        182.88,
+        138.43
+      ],
+      "sheet": "Map_Core_Mates"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        204.6721,
+        140.97
+      ],
+      "text": "FX_DQ[3]",
+      "depthMm": 0.063,
+      "wire": [
+        208.28,
+        140.97,
+        182.88,
+        140.97
+      ],
+      "sheet": "Map_Core_Mates"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        204.6721,
+        143.51
+      ],
+      "text": "FX_DQ[4]",
+      "depthMm": 0.063,
+      "wire": [
+        208.28,
+        143.51,
+        182.88,
+        143.51
+      ],
+      "sheet": "Map_Core_Mates"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        204.6721,
+        146.05
+      ],
+      "text": "FX_DQ[5]",
+      "depthMm": 0.063,
+      "wire": [
+        208.28,
+        146.05,
+        182.88,
+        146.05
+      ],
+      "sheet": "Map_Core_Mates"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        218.7216,
+        96.52
+      ],
+      "text": "FX_DQ[14]",
+      "depthMm": 0.063,
+      "wire": [
+        210.82,
+        96.52,
+        236.22,
+        96.52
+      ],
+      "sheet": "Map_Core_Mates"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        218.7216,
+        99.06
+      ],
+      "text": "FX_DQ[15]",
+      "depthMm": 0.063,
+      "wire": [
+        210.82,
+        99.06,
+        236.22,
+        99.06
+      ],
+      "sheet": "Map_Core_Mates"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        204.6721,
+        148.59
+      ],
+      "text": "FX_DQ[6]",
+      "depthMm": 0.063,
+      "wire": [
+        208.28,
+        148.59,
+        182.88,
+        148.59
+      ],
+      "sheet": "Map_Core_Mates"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        204.6721,
+        151.13
+      ],
+      "text": "FX_DQ[7]",
+      "depthMm": 0.063,
+      "wire": [
+        208.28,
+        151.13,
+        182.88,
+        151.13
+      ],
+      "sheet": "Map_Core_Mates"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        204.6721,
+        153.67
+      ],
+      "text": "FX_DQ[8]",
+      "depthMm": 0.063,
+      "wire": [
+        208.28,
+        153.67,
+        182.88,
+        153.67
+      ],
+      "sheet": "Map_Core_Mates"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        204.6721,
+        156.21
+      ],
+      "text": "FX_DQ[9]",
+      "depthMm": 0.063,
+      "wire": [
+        208.28,
+        156.21,
+        182.88,
+        156.21
+      ],
+      "sheet": "Map_Core_Mates"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        203.4626,
+        158.75
+      ],
+      "text": "FX_DQ[10]",
+      "depthMm": 0.063,
+      "wire": [
+        208.28,
+        158.75,
+        182.88,
+        158.75
+      ],
+      "sheet": "Map_Core_Mates"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        203.4626,
+        163.83
+      ],
+      "text": "FX_DQ[12]",
+      "depthMm": 0.063,
+      "wire": [
+        208.28,
+        163.83,
+        182.88,
+        163.83
+      ],
+      "sheet": "Map_Core_Mates"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        203.4626,
+        166.37
+      ],
+      "text": "FX_DQ[13]",
+      "depthMm": 0.063,
+      "wire": [
+        208.28,
+        166.37,
+        182.88,
+        166.37
+      ],
+      "sheet": "Map_Core_Mates"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        203.4626,
+        161.29
+      ],
+      "text": "FX_DQ[11]",
+      "depthMm": 0.063,
+      "wire": [
+        208.28,
+        161.29,
+        182.88,
+        161.29
+      ],
+      "sheet": "Map_Core_Mates"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        203.4626,
+        168.91
+      ],
+      "text": "FX_DQ[14]",
+      "depthMm": 0.063,
+      "wire": [
+        208.28,
+        168.91,
+        182.88,
+        168.91
+      ],
+      "sheet": "Map_Core_Mates"
+    },
+    {
+      "code": "wire_through_label",
+      "at": [
+        203.4626,
+        171.45
+      ],
+      "text": "FX_DQ[15]",
+      "depthMm": 0.063,
+      "wire": [
+        208.28,
+        171.45,
+        182.88,
+        171.45
+      ],
+      "sheet": "Map_Core_Mates"
     }
   ],
   "bypassReview": [],
@@ -2368,11 +4732,92 @@
       "pins": [],
       "nets": [],
       "connectedPins": []
+    },
+    {
+      "code": "isolated_pin_label",
+      "severity": "warning",
+      "message": "Label connected to only one pin",
+      "path": "/",
+      "sheets": [],
+      "pins": [],
+      "nets": [],
+      "connectedPins": []
+    },
+    {
+      "code": "isolated_pin_label",
+      "severity": "warning",
+      "message": "Label connected to only one pin",
+      "path": "/",
+      "sheets": [],
+      "pins": [],
+      "nets": [],
+      "connectedPins": []
+    },
+    {
+      "code": "isolated_pin_label",
+      "severity": "warning",
+      "message": "Label connected to only one pin",
+      "path": "/",
+      "sheets": [],
+      "pins": [],
+      "nets": [],
+      "connectedPins": []
+    },
+    {
+      "code": "isolated_pin_label",
+      "severity": "warning",
+      "message": "Label connected to only one pin",
+      "path": "/",
+      "sheets": [],
+      "pins": [],
+      "nets": [],
+      "connectedPins": []
+    },
+    {
+      "code": "isolated_pin_label",
+      "severity": "warning",
+      "message": "Label connected to only one pin",
+      "path": "/",
+      "sheets": [],
+      "pins": [],
+      "nets": [],
+      "connectedPins": []
     }
   ],
+  "diagrams": {
+    "status": "review",
+    "netlistSHA256": {
+      "BETTY-MAIN": "ba1b889121431b4fe2ffc47a9582069421128fdc7172a9117312c5a77a61b2b5"
+    },
+    "pdf": "block-diagrams.pdf",
+    "audit": "block-diagrams.audit.json",
+    "pages": 82,
+    "nets": 1126,
+    "pdfSHA256": "8d4ae6d678b4aa442091321c099447fa8977bf32c1027b71347e6604649bd4be",
+    "auditSHA256": "751506976f43b09bb6ec4581f1b837fbbc9474bd0a8baf646b074b1c2968785d",
+    "views": "failed",
+    "viewsReason": "Power tree: no clear arrangement. Split the view or shorten the chain.",
+    "discovery": {
+      "status": "review",
+      "netlistSHA256": {
+        "BETTY-MAIN": "ba1b889121431b4fe2ffc47a9582069421128fdc7172a9117312c5a77a61b2b5"
+      },
+      "pdf": "discovery.pdf",
+      "audit": "discovery.audit.json",
+      "pages": 82,
+      "nets": 1126,
+      "pdfSHA256": "cd772ac30e78ab413d9949b8be4d54eb31f586f225598eac15ddadbd658159bc",
+      "auditSHA256": "0da1cbfd6bb9a8102662dd59e73d3cc3a7ae08230381402d677c668139256c99"
+    },
+    "bundled": {
+      "systemPages": 82,
+      "schematicPages": 62,
+      "pages": 144
+    }
+  },
   "erc": {
     "errors": 0,
-    "warnings": 3,
+    "warnings": 8,
     "exclusions": 0,
     "ignoredChecks": [
       "single_global_label",
@@ -2392,91 +4837,104 @@
       "dnp"
     ]
   },
-  "bomLines": 283,
-  "orderQuantity": 1459,
+  "bomLines": 304,
+  "orderQuantity": 1583,
   "unassigned": [],
   "withoutTerminals": [],
   "sources": {
-    "BETTY-MAIN.kicad_sch": "ef0d24e7c8ce8779c89caf43d7e1880a69caa231b6592dd6e4a1ef01cd2d0aa6",
-    "Map_Audio_L.kicad_sch": "e48dab28f9544fc58db425e85c46f6148af5a9ffa04b19e4246e8d4194d73b82",
-    "Front_L_Cable.kicad_sch": "4829d58603dab75473bce59c8859a4a4534ae51c471632cd32a6e27756d3bf08",
-    "Flex01.kicad_sch": "afb36932c90b5d6022746aa5ddfc0f9590d52eaeaf00b5735548b3b5a805cf44",
-    "Aux01.kicad_sch": "62d08d1a4517925ed53c24608fe541820fa277c33881dadea8b9e65a9a247021",
-    "Flex02.kicad_sch": "078cebaffccf1e0999a44420088b820794f7f456cc3395cb3c1133b89aae6c0e",
-    "Aux02.kicad_sch": "c85ddd0832cf1246b292765d41985610460be337653b11bba442d35a1c150a89",
-    "Flex03.kicad_sch": "5eadefab766da797028c7d69ae934b25ffe3a685ce2cb57ff161ccc5e6515310",
-    "Aux03.kicad_sch": "50c438ae045b86d93ef2c788650abefc3832c7bc16c6967c22b42b7587696209",
-    "Flex04.kicad_sch": "ad7388fc0cc26a8422a7a73e517b3b2b5f8a0e4757bf1a3a6aca0b3d7a4c321d",
-    "Aux04.kicad_sch": "3b62374ac62d78bb2acdd8c7ddfd7fe84a3049d4b1dd3ef7303741903bf99713",
-    "Flex05.kicad_sch": "9a0fd2e402320d6c3116315531ab7a67e4c2482026a32639d5a1679b81ef9d5b",
-    "Aux05.kicad_sch": "7445d40e29761a540514f2a2c0f2f9d290227efca51f5b1bef98a4bcc6086ee5",
-    "Flex06.kicad_sch": "afd0ef38ba4652e2f6cc8f8607ac41811fec54bec0ffa33e49297b4ae4dfbaa0",
-    "Aux06.kicad_sch": "17a6a506bd73a75d6e4cf75f0e58367af1855156f260398595ce36fb32347374",
-    "Codec0.kicad_sch": "9e774bcb8a93e3546e969a8353962657c02514cb4755be8a7deef7e909e02069",
-    "Map_Audio_R.kicad_sch": "2a18a56475033717970879e8383fa1c75ef3460029e5924fd4de98c3879fd8ae",
-    "Front_R_Cable.kicad_sch": "cbfbbd18812a51f7ebe96abd5ea8a0675315adc08aa8474b27c0b44feee9a79c",
-    "Flex07.kicad_sch": "1c4f772f370c536a939a75f0485d6e2b4d03597602ec05454d9f4dace2d4f32a",
-    "Aux07.kicad_sch": "be8c135887e2901132401bc9e39aff6dada44990157681ba793f6f8ef4e50aba",
-    "Flex08.kicad_sch": "0e3abf934ac7e0900e8324928b8e30fd88ee089be867dc251c605efbb0d605cc",
-    "Aux08.kicad_sch": "3369e284534af26fc87b1c4cad86671a0f113f6027669e1f2159d1a0e35b44b5",
-    "Flex09.kicad_sch": "3a03252a435677a5cc3c98d561beb0cd1d9b1dbeb052dcd2667026a41b87eabd",
-    "Aux09.kicad_sch": "3b87a716fecafe17694fae4bda8628cdb6fcb8e8c1ea25b627980bde3c053614",
-    "Flex10.kicad_sch": "1860226d521087ad16f32fa7a8b3ab881272b7ff2b2913c2e0ee7c98b95cf0b8",
-    "Aux10.kicad_sch": "90876360447e912fac5677ef7a1f3310963f8842c658e2fc14d096beea334031",
-    "Flex11.kicad_sch": "156641b0ff44989df74b0d66457e648d5b77c387e3dd8b2209a9e80c6005cc24",
-    "Aux11.kicad_sch": "f936d833e36e3d5108508f7dfa2b3a91f336b76a415bbbc542d1fdc914cac7b8",
-    "Flex12.kicad_sch": "1b915bda6177d93bfa337d945099197ee3c633527214ed8059f636faaa09dd5f",
-    "Aux12.kicad_sch": "f5c402661a8bce9552bc0e4a97268f3aab56b030738a0fa309f5b51ab2097732",
-    "Codec1.kicad_sch": "a1fbeaf80f274c191e400bb113dbd8983415f66eaf14a688a2343a0b28728cb3",
-    "Headphones_1.kicad_sch": "d22fd71dc8ec3b4d6d18cb0f4be892e59c4790f2debc95b2077a1982972d2887",
-    "Headphones_2.kicad_sch": "48960e5504ac2698208ecc760c2ecd701f84e5ff7b71b9fd5782a6c4939c2711",
-    "Map_Supervisor.kicad_sch": "6bc82aba1b584757eb3d4e3d84bddc94595ef52ebf853f8e7353382dcf0316b2",
-    "Control_2.kicad_sch": "b8a2a2f7e7d410ef489306ce18d99d6928d27ce35348c64eb906844e813ceef4",
-    "Level.kicad_sch": "fa46dc1b69dc10162f88b2ba411e02bc46f4cbc2de2d557e63e4e401e2ffceaf",
-    "Control_4.kicad_sch": "f947ede7c931fdd7368b4798fb41ed9ffc7b191767b20229ed0c9a6d0f78d6e2",
-    "Indicator_Detail.kicad_sch": "e9fc9781727355c3687c0c28d224f829ea1a33dc16c15a9ae64ce8b1faa043c1",
-    "Map_Fabric_IO.kicad_sch": "666a1971109de8cb265963b1fd3610e91b25489d69273e3910b459846b7fdbed",
-    "Network_Detail.kicad_sch": "19857853444a8027ce0f11fa3d95e38604decaf7171a28511223114ad3589436",
-    "Link_A_Detail.kicad_sch": "7459c3877a6b5dccb4efdd114b66b9f7b560c817ac19e61b16840e51e36b9bd3",
-    "Link_B_Detail.kicad_sch": "892730c9893168baa0d48aa7e6a4eba40121a3c1aae46108a1f643c349e74648",
-    "Host_Detail.kicad_sch": "bfe203826fb8df45c941daa320bdb6cfc2862fccefefffe2b8f7ef52db4bd1d6",
-    "Map_DC_Rails.kicad_sch": "b2962fe16d0229f1cbed7e39f7e26e37894747e3f0df66e2cd6d2633fd0ec67b",
-    "PortPower_Detail.kicad_sch": "c52a515a91826102a7f5bbe53efe64f7d965b54f35fb7e80e9b9711eef52b92f",
-    "Rails.kicad_sch": "465e8981127491a9f531c78bde17c990bc984dbd7ff309a1a931694508221226",
-    "Phantom.kicad_sch": "09e15670d03375c498b324696f11389bb84c57b3f1dc84fdffdf7489616fa75c",
-    "Cooling_Detail.kicad_sch": "8ea74b732d65961519b6b5a1f8badf304cd42cebc33961aafa40e482b50b4716",
-    "Map_Clock_Inhibit.kicad_sch": "45dffe26b7cdffeee0e8198280ab5a0d5de48836685e347aa26696ddcb7c2437",
-    "Inhibit_1.kicad_sch": "f2c43f1d10f5cef650e78fbf406390466db786e5358d99071c771fabd45063bf",
-    "Inhibit_2.kicad_sch": "3303ec19670666b7668559fbba261e1b80aa677c012ab5b23aa199ce2814f3d5",
-    "Bias_Detail.kicad_sch": "618c207093737e16cab6d6afaffba3b49f325987acf3071df4c0ab6407c2b432",
-    "Map_Core_Mates.kicad_sch": "288507dba17086ee978a014e8df0fd86ee737463ef0ceb2000713781c47b4b22",
-    "Front_Array.kicad_sch": "fa38411f4593340c2c1b181acf62734d3260c9ffd6e54e5e7d2479ed3bc3017e",
-    "Rear_Array.kicad_sch": "93465e506915787bad7c2ebc6cb10c4376398dd466c88080cf82f39533e51943",
-    "BETTY-MAIN.kicad_pro": "10ea84fad0f64cdad725722ed6f2817efe32c1d466d01af80a588c4cc01444be",
-    "report.json": "80bd08e0057b73b2fefd0240e5b6fa98ae64b66581f737ea8a4ce313be8a7edc",
-    "netlist.xml": "3b9dd86bfafa03b4226c437cfdd117e29c14dcdede7a03fc25a699ad87f5b407",
+    "BETTY-MAIN.kicad_sch": "9f811f9df46a21b23b79869522746f9c397d8db3b67dfe42dd56f2131f5bdc12",
+    "Map_Audio_L.kicad_sch": "3c68515ba0bfc57dab9426dbc686ac7192d7a19098d169352cfa20c76873f85b",
+    "Front_L_Cable.kicad_sch": "02bfd91e7a8badce7c10a2e5e51983abdea0551f3a475294586efe632f2eea66",
+    "Flex01.kicad_sch": "7a59f3e24a40aa2937fe559ea3f895d61660b581a684c1315c41be908e477aba",
+    "Aux01.kicad_sch": "d20fdffba787f636399e5496ca6c7d1426cc38def2e6de4b6f71ed3c11c9c619",
+    "Flex02.kicad_sch": "d291c91382401a616515242181dc5e7b44754132b0fb34ae824af417241260b2",
+    "Aux02.kicad_sch": "e0c652e3e08345b724146844731141179630411594ce7b46894ccf24dc165875",
+    "Flex03.kicad_sch": "a335bf8bde4e72604c1f98e5af048dcc0f1121179f602c9ecdeebce2669a50d8",
+    "Aux03.kicad_sch": "32c381a7fb784f9d5e78fd007181fd6884d817977a0da34ee9a4c925935dc905",
+    "Flex04.kicad_sch": "54ffe663b8250ba99fdb718306a7dc56352d0551c50ab766f796358500c383a4",
+    "Aux04.kicad_sch": "c258afdfb55b5e1ed4164067074d50d2352ab49c87f6a88b858469f08b9150f5",
+    "Flex05.kicad_sch": "be456d114646dc741748e6d1dd0bd0bf70be90329a97e301874f993efc59730b",
+    "Aux05.kicad_sch": "60881e80477aa2617f9fffbce9e738cfc64c40bd3d543b5b82464ebb0a8786a7",
+    "Flex06.kicad_sch": "c1e9b3fef3971942f804d9106e26f36173384810ec1991c38458f0052186f1d5",
+    "Aux06.kicad_sch": "0ad0a1ad9d8e12dd23d3e8d68c51d96e9ae22bf8734404f1f28044661f7e4a31",
+    "Codec0.kicad_sch": "754dfb81bf8ef51ef15cfc4bb0bb0db111df17c4539b40a298ae23d5a7ede216",
+    "Map_Audio_R.kicad_sch": "e7fa5bd345c3128db7035e0ee6053f90f0f6756f7765f09e0cdfa629621992ff",
+    "Front_R_Cable.kicad_sch": "da5d7b671a2fd98e49fa4ce5cbc762feadc1c9794fd482e43e3dc19d0547c51e",
+    "Flex07.kicad_sch": "84624bc5b4a2bf6eb07ef36003adc258764935b9521c62fb176e8b98fc5788ce",
+    "Aux07.kicad_sch": "263025884129caf3ee3befd3a7145e07b89d820c67953fcf228f14f515103342",
+    "Flex08.kicad_sch": "d950d7a0b20e310a5c7a76dcdc7e80d1f05993ea9b9efa2d9449ffa0da0a3684",
+    "Aux08.kicad_sch": "288c40a00a1bfe676dad941e3bbd6fc3b7ef2fa36c67f3e8e3e5dba846f46f15",
+    "Flex09.kicad_sch": "343a3de3ee13950de5dc377a325e821b6cb98718db227635c06dd1b381c93c9c",
+    "Aux09.kicad_sch": "645471fe034583894e4193f1936296281013b84f33c6aa999aadcc19cd60d23f",
+    "Flex10.kicad_sch": "45b6534c4d9afe6e66e4b923602eea04ee5d3d8c67cac3e509dc60c80e46f0fb",
+    "Aux10.kicad_sch": "461861c9ad007f527a1c77025693523a83d1266d11099910bd6e069228424084",
+    "Flex11.kicad_sch": "3b4fee98ab0782df3298619f366f32480c65202bfed0a6b1bcd3cba0f157ca14",
+    "Aux11.kicad_sch": "4a20c8067080e0253812f30e5fda529532a1adac49c7395927e2efe8931947db",
+    "Flex12.kicad_sch": "4796e94fb4a61eba92fbfdafe61476318be80b0aaaece570f8b03c84c3b98c52",
+    "Aux12.kicad_sch": "20c22dfe97ed1041fcc78d35304fc031da4f3a82cdaa58db71509666b109aac4",
+    "Codec1.kicad_sch": "48dfba43d389936e4ebd0f347d68a46ff28e85f124ffdf55b88bea659a2400b7",
+    "Headphones_1.kicad_sch": "0d18069902a2bf1427e0e4b12e4815bd4a024ab99b51cecae353f12e0cc5b2ec",
+    "Headphones_2.kicad_sch": "f110aa23e3d44f657a65d7868a1a2abc0be9fc1d59e3fe27be757ad661918d15",
+    "Map_Supervisor.kicad_sch": "5d30ee501789adad0956619f501cf350bf358a2183179c92e24ffca6aeca9963",
+    "Control_2.kicad_sch": "2017a22932c94988825c7cc5f179028c98ab02684094f33473f4b17c707d4377",
+    "Level.kicad_sch": "4d1428002e128df50d2dcae72d9e115c8b7e0091cea32daa371c060b09f1c634",
+    "Control_4.kicad_sch": "b48de3dd1488d92316d96e5f6a385bfff55243a845385aac29866b20b6353f11",
+    "Indicator_Detail.kicad_sch": "c2e306a476a44ddbfce22db884dae521dd3ac35967bb11710d0d48bf60eabf92",
+    "Map_Fabric_IO.kicad_sch": "1d8e9fdb0dfae18e9409ec58342f3cefd885eab644b446416e7a4895dc33ee4c",
+    "Network_Detail.kicad_sch": "ba5fa2525660ccc83c204c50b00bf26255d59f3403d92a324943c76f8f3f9eec",
+    "Link_A_Detail.kicad_sch": "78d12a042ec8dfce243d0815532748befc50c9c6143ae6e375e8e287a4dfc193",
+    "Link_B_Detail.kicad_sch": "50a1221ae98a22d5cdceddb07f6815b6a85dee3c2d39c5b281192137a761be5e",
+    "Host_Detail.kicad_sch": "890941f048b06a5b7489134c1a66356e3c5b879a2d8d0658b0c6361d51452127",
+    "Computer_FX3.kicad_sch": "478f69c90d9be5ac96b545a9f26f66fd132b723f4cd74020556ca32d8ca8e390",
+    "Host_Service.kicad_sch": "7e5837b4119606c4f17b9a0a64cb3ae95e47e123f439d1c58f15d6d13a911c4e",
+    "Host_PD.kicad_sch": "9db500f3c46f5effd7c31fb450937f0953a0b7cc68ac06f0b451321c7fd034c3",
+    "Map_DC_Rails.kicad_sch": "30151af008e56be4ed386be7db6dc6fbb81c31be2102e377d8261e4ca61ce083",
+    "PortPower_Detail.kicad_sch": "b9fa172a842b673b8689ee75aa0a8dfc897407802239df076efe9c98b3733339",
+    "Rails.kicad_sch": "e9378034e053b09c2049c6c06f463c5dbabb2a972a1339277283f0a4deec139a",
+    "Phantom.kicad_sch": "f81629e58367c286ef18f38a30017f88067e66cc3348d26e84c0a0bd7fdf72f0",
+    "Cooling_Detail.kicad_sch": "97c79002f4b30753e911b603372e7b9c1e526aa5692cf7dc6b0b8744c4d67ae0",
+    "FX3_Supplies.kicad_sch": "a8138f67b60ec138de868a765ab83392f242e9dfbcfe945234e982b5a8e73a33",
+    "FX3_Attach.kicad_sch": "dfcf23fcc80e9cb3c698a45530f8ea9bd0da3faf376c89a149a6c78e670ce270",
+    "Host_Regulator.kicad_sch": "9dbaa4051472f6c8942444a4f22d9d15c6c760d73df1c36ff1c88d568914b970",
+    "Host_Grant.kicad_sch": "fe003372dc0315791578c6a99fbeb17f892f14148b6b781715c589a6ea34f9e2",
+    "Map_Clock_Inhibit.kicad_sch": "01c08c211ee08bee4f893e6bb922a269854ccd64efbf60d2fd4d6cb7c5ed8ac8",
+    "Inhibit_1.kicad_sch": "eee378e688cf51cd70bece41a723ba40b95ef26e2f727818c94a20748b1f9739",
+    "Inhibit_2.kicad_sch": "19f15afe6504111adc9e6595f26fd98554740885efb2a26e295e26885eeb3ed9",
+    "Bias_Detail.kicad_sch": "8b909a5f6d924b282544d4584526011dc7d79e8ddc07480b57b0e42846653ed4",
+    "Map_Core_Mates.kicad_sch": "03fa68da87f75ebc0273a32780143af8f2a37ffda6a6dc7a1efbe1f5baffb4ee",
+    "Front_Array.kicad_sch": "509fa4cabaf5d36bd698ac07e62400627894bd52979321965dccf5dbdb0ef1fb",
+    "Rear_Array.kicad_sch": "f17b07c2ca468219c47b1e40870af586773ff394e81dc2b11fa7a8b71232905e",
+    "BETTY-MAIN.kicad_pro": "4f38647a833851459978c75110ade80b65e3b695b4aec17578af5616b4ad740b",
+    "report.json": "f7948ffc07e1e0556400a335c2df121c61c2c4e5fface8a90be83cf01d0702fc",
+    "netlist.xml": "ba1b889121431b4fe2ffc47a9582069421128fdc7172a9117312c5a77a61b2b5",
     "fp-lib-table": "f7eb78b6c0d45179580422e1871adcc6f01c18e68226049e6998c2ca9eb26960",
-    "sym-lib-table": "7bfbddc00379e1e59d9ce605966cd1185b1c0d8285e323179bc8d498f7323389",
-    "libraries/01-DroneLink_Discrete.kicad_sym": "e050c4c8c19c7c3e499bc75e4ed5c99c6422a53b8a3a4c7720746d901d4f84a9",
-    "libraries/02-PSU_Compiler.kicad_sym": "eb4770ca892242664eb7f547af190fabfcf04d5eaa5b75ea85180c1415004526",
-    "libraries/03-SCStudio_Passive.kicad_sym": "0be98346922a6fbba8f6a2bb14103f74d4f0a8109e238d2644fb56660cc94366",
-    "libraries/04-SCStudio_Power.kicad_sym": "d95fb973887813fee1c068af96ff260cc1f0528d950f1d9b02bc437d88ca6b49",
-    "libraries/05-Studio.kicad_sym": "9dc2d1ce07bdabc2a7f31ded9225f4aab48da21017c1a2a8596702fbd1c3b332",
-    "libraries/06-Studio_Analog.kicad_sym": "3c57a56351ec91cf21231722340d5e7da06fd643f6ada91e8fde3ff77c7c0bcd",
-    "libraries/07-Studio_BETTY.kicad_sym": "ec60d3b38521d3a7868144c6abc8783882ad7669e0d7749bb1bda1478e9d9af2",
-    "libraries/08-Studio_Clock.kicad_sym": "d08fbecb0abcfca16b8c3fd97a8125094854dc889569da52573174edaeb2927e",
-    "libraries/09-Studio_Connector.kicad_sym": "eb5fece4d3a1651e1f4d3f3c3e846dd6bcc4997f98a424c8483601d304009522",
-    "libraries/10-Studio_Logic.kicad_sym": "faa2e1d373ae833b6e022ccf70156ad19a493bc46c994e4ca92f63dc0669e3b5",
-    "libraries/11-Studio_PHY.kicad_sym": "bc37f7617ad4a9196435d0bdf88a162bc24c5c7d297c0bbafaf8f9c689f5893b",
-    "designerNotes": "36648cdfbe8e102eec2080dd2eb4cf4dfcdc10d0cfca3bfb040d03ac5e5d6f5d"
+    "sym-lib-table": "3981e784584ee404b929ec88d975f968db3a82a877083e1effbc22b13bb73a15",
+    "libraries/01-DroneLink_Discrete.kicad_sym": "acd39afad88baebd53e22029f52aa31ce5e42693102c5a609e27b5151dd226ca",
+    "libraries/02-PSU_Compiler.kicad_sym": "d61ec75811e9fe42b0d7d78f1fc706592b814a2849cac52508dce02a9ccc82ab",
+    "libraries/03-PSU_Primitives.kicad_sym": "71f8ed8303b6ad7fd6ab8ed13c068d006a5652bef3ab67a4710c3b941a423e0c",
+    "libraries/04-SCStudio_Passive.kicad_sym": "44e06fc22b3c28b907cb60ff0ad4ba0b452bf0dc5e5cc1c6e8be085ff1edfa86",
+    "libraries/05-SCStudio_Power.kicad_sym": "861996242b92570747be55c7969dcaf49f1421bd2e14ab104e57c79015b5769f",
+    "libraries/06-SMPS_Studio.kicad_sym": "faaea0c42fe3f470f4cf1b3acda3160558797e45d6d609fa38aead86502acad3",
+    "libraries/07-Studio.kicad_sym": "a0e895ca06000735fcc72bccf2ae9ccd7adfd53b2fa60f74f6177cd15e5a36b2",
+    "libraries/08-StudioPower.kicad_sym": "6ff1632d1145287f0a514d1237da732bda241e20212e4f48c4d43600d3454aa4",
+    "libraries/09-Studio_Analog.kicad_sym": "e64ca31e1afaa32df9ef5dbf98d5e931143a893eed1c0270e8eef3872edc5dd1",
+    "libraries/10-Studio_BETTY.kicad_sym": "eb082afa0f1419cb5a46335882ad1c38e26a3cb81f0bdf8cbb7c3898a6f3741d",
+    "libraries/11-Studio_Clock.kicad_sym": "1130e7465febc6736824ce3d21d3212f6b51f7739f5d7a83a8ccdb5307cdee30",
+    "libraries/12-Studio_Connector.kicad_sym": "2426e0dc8f205f31eeb8912d6eef32303d30c27d591043c46f8a966ee973db94",
+    "libraries/13-Studio_Logic.kicad_sym": "0d31982814fa873fb08adc295067b85c15d2b91b9128fd526db7a427332d3cba",
+    "libraries/14-Studio_PHY.kicad_sym": "24c36a81f6685f17a67aca9de457e6d82a5bc05e8997d755e472349ec56e38b9",
+    "designerNotes": "559f7face916b64cc22c6eac3aca892aee02e7996208b953fcfd00b06355eee5"
   },
   "artifacts": {
-    "BETTY-MAIN.pdf": "3212bfa64c6976a5d6916279f8a93e526d9baff3800e6ef84706aa5acf6ab53b",
-    "bom.csv": "adfcb6cd4149a8becb9ce5f6f13f8de5de421824134b7929c87f520befe8a4ec",
-    "erc.json": "8a798a7a97cbc89b9ee165cec0ee5e6cef0e497f9caaba579dcb04e34af12283",
-    "notes.md": "9e146e3b1c4c02339be20e4e3a69deb834b65c8c6e4b5d62f5f246a67c66df3f",
-    "placement.json": "94fb557ea258ccf0b8a4014865d791c2e08e770db4245022bc77d9514f6d883d",
-    "terminals.csv": "ae7b7f92bd8914aea08a37efaca9a233466d4726c93533cec07eda186d7388bf"
+    "BETTY-MAIN-book.pdf": "54e512e7c5f100e1d92f6299626ca280f17f3b907c3395a13252b2739f03e1a4",
+    "BETTY-MAIN.pdf": "0c71f991a5adc5bc26888716928db2a243c6d0b585c000dd88a33a7e25746107",
+    "block-diagrams.audit.json": "751506976f43b09bb6ec4581f1b837fbbc9474bd0a8baf646b074b1c2968785d",
+    "block-diagrams.pdf": "8d4ae6d678b4aa442091321c099447fa8977bf32c1027b71347e6604649bd4be",
+    "bom.csv": "3f7ecf4949d7119ff82272c33fde0cebee24d7df4d5a071e51ab6a6f7bcedcd5",
+    "erc.json": "19b70362f983c7c4a96a080324ccff022f4b84fac2eacf28caadc7d0970958a0",
+    "notes.md": "2f5a7ae91ebafb6bc90c7ed1245c3763595c74ace2c540eb94e89341325751d8",
+    "placement.json": "2168a9eb658160d4785a22ad4e53ec4d8d2523122b6ab4356dd0610c229e6c85",
+    "terminals.csv": "d7e2a87bbbc9f02a0bff22492d2905d7d17c9b7df6bbb06433ed5b8316a296fc"
   },
   "publication": {
     "status": "warning",
@@ -2487,12 +4945,43 @@
     "manifest": "review-manifest.json",
     "report": "publication-report.json",
     "sourcePDF": "../handoff/BETTY-MAIN.pdf",
-    "pages": 346,
-    "views": 297,
-    "components": 1461,
-    "warnings": 154,
-    "links": 3432,
-    "seconds": 133.544
+    "pages": 413,
+    "views": 358,
+    "components": 1585,
+    "warnings": 158,
+    "links": 3952,
+    "diagrams": {
+      "status": "review",
+      "netlistSHA256": {
+        "BETTY-MAIN": "ba1b889121431b4fe2ffc47a9582069421128fdc7172a9117312c5a77a61b2b5"
+      },
+      "pdf": "../handoff/block-diagrams.pdf",
+      "audit": "../handoff/block-diagrams.audit.json",
+      "pages": 82,
+      "nets": 1126,
+      "pdfSHA256": "8d4ae6d678b4aa442091321c099447fa8977bf32c1027b71347e6604649bd4be",
+      "auditSHA256": "751506976f43b09bb6ec4581f1b837fbbc9474bd0a8baf646b074b1c2968785d",
+      "views": "failed",
+      "viewsReason": "Power tree: no clear arrangement. Split the view or shorten the chain.",
+      "discovery": {
+        "status": "review",
+        "netlistSHA256": {
+          "BETTY-MAIN": "ba1b889121431b4fe2ffc47a9582069421128fdc7172a9117312c5a77a61b2b5"
+        },
+        "pdf": "discovery.pdf",
+        "audit": "discovery.audit.json",
+        "pages": 82,
+        "nets": 1126,
+        "pdfSHA256": "cd772ac30e78ab413d9949b8be4d54eb31f586f225598eac15ddadbd658159bc",
+        "auditSHA256": "0da1cbfd6bb9a8102662dd59e73d3cc3a7ae08230381402d677c668139256c99"
+      },
+      "bundled": {
+        "systemPages": 82,
+        "schematicPages": 62,
+        "pages": 144
+      }
+    },
+    "seconds": 123.904
   },
   "engineeringReview": "../review/detail-views.pdf"
 }

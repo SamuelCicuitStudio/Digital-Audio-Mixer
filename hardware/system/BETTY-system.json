@@ -1749,8 +1749,8 @@
   {
    "title": "BETTY / BOARD INTERCONNECT",
    "note": [
-    "C3 target. Dashed paths need design or verification. W08 and the two arrays still disagree with the saved MAIN export.",
-    "J301/J302 mate with J401/J402. Saved MAIN differs at 36 sites including 21 GPIF signals. See contact-guide.pdf. Do not assemble.",
+    "C3 target. Dashed paths need design or verification. W08, W15 and both arrays match the C3 MAIN export.",
+    "J301/J302 mate with J401/J402. Both exports agree at all 600 sites. See contact-guide.pdf. The PCBs predate C3. Do not assemble.",
     "Use the dedicated USB, signal and power drawings for the individual devices and harness positions."
    ],
    "devices": {
@@ -3647,7 +3647,7 @@
    "note": [
     "HOLD D14 is unpopulated. A negotiated contract cannot by itself power the load. Verify isolation and source transitions.",
     "AC priority is a policy requirement. The diode branches alone do not prove priority, safe switchover or available continuous current.",
-    "R597 holds PD_ALLOW low. R596 sets about 2.77 A nominal, below the limited target of 2.90 A. W15 needs its own output path."
+    "R597 holds PD_ALLOW low. R596 sets about 2.77 A nominal, below the limited target of 2.90 A. W15 takes HOST_5V from U103 on its own AC-only path."
    ],
    "devices": {
     "3_src0": [
@@ -14119,9 +14119,9 @@
   {
    "title": "USB / ETHERNET / CONTROL PATHS",
    "note": [
-    "DO NOT MATE W08 has 14 contact mismatches including five former ground positions. Each numbered pair below is on USB J2.",
+    "All 31 W08 contacts match the USB and MAIN exports. Each numbered pair below is on USB J2.",
     "COMPUTER carries DAW audio. HOST serves accessories. Use Wi-Fi or Ethernet for mixer control. Dashed paths require integration.",
-    "J108 target contact = 31 minus J2 contact. W13 is COMPUTER input. W15 is an independent proposed HOST output, absent from the harness."
+    "J108 target contact = 31 minus J2 contact. W13 is COMPUTER input. W15 carries the independent HOST output to USB J6, held unfitted."
    ],
    "devices": {
     "16_pc": [
@@ -16696,7 +16696,7 @@
        ]
       ]
      ],
-     "signal": "/Map_DC_Rails/Phantom/AC_SENSE"
+     "signal": "/Map_DC_Rails/AC_SENSE"
     },
     {
      "family": "control",

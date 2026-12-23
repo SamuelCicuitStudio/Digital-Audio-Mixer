@@ -684,16 +684,16 @@
     {
       "cable": "W08",
       "from": "USB.J2.29",
-      "fromNet": "USB_DM",
+      "fromNet": "HOST_DM",
       "to": "MAIN.J108.2",
-      "toNet": "USB_DM"
+      "toNet": "HOST_DM"
     },
     {
       "cable": "W08",
       "from": "USB.J2.28",
-      "fromNet": "USB_DP",
+      "fromNet": "HOST_DP",
       "to": "MAIN.J108.3",
-      "toNet": "USB_DP"
+      "toNet": "HOST_DP"
     },
     {
       "cable": "W08",
@@ -740,16 +740,16 @@
     {
       "cable": "W08",
       "from": "USB.J2.21",
-      "fromNet": "HOST_TX_P",
+      "fromNet": "SS_TX1_P",
       "to": "MAIN.J108.10",
-      "toNet": "HOST_TX_P"
+      "toNet": "SS_TX1_P"
     },
     {
       "cable": "W08",
       "from": "USB.J2.20",
-      "fromNet": "HOST_TX_N",
+      "fromNet": "SS_TX1_N",
       "to": "MAIN.J108.11",
-      "toNet": "HOST_TX_N"
+      "toNet": "SS_TX1_N"
     },
     {
       "cable": "W08",
@@ -761,16 +761,16 @@
     {
       "cable": "W08",
       "from": "USB.J2.18",
-      "fromNet": "PCIE_RX_P",
+      "fromNet": "SS_RX1_P",
       "to": "MAIN.J108.13",
-      "toNet": "PCIE_RX_P"
+      "toNet": "SS_RX1_P"
     },
     {
       "cable": "W08",
       "from": "USB.J2.17",
-      "fromNet": "PCIE_RX_N",
+      "fromNet": "SS_RX1_N",
       "to": "MAIN.J108.14",
-      "toNet": "PCIE_RX_N"
+      "toNet": "SS_RX1_N"
     },
     {
       "cable": "W08",
@@ -782,16 +782,16 @@
     {
       "cable": "W08",
       "from": "USB.J2.15",
-      "fromNet": "HOST_REF_P",
+      "fromNet": "SS_TX2_P",
       "to": "MAIN.J108.16",
-      "toNet": "HOST_REF_P"
+      "toNet": "SS_TX2_P"
     },
     {
       "cable": "W08",
       "from": "USB.J2.14",
-      "fromNet": "HOST_REF_N",
+      "fromNet": "SS_TX2_N",
       "to": "MAIN.J108.17",
-      "toNet": "HOST_REF_N"
+      "toNet": "SS_TX2_N"
     },
     {
       "cable": "W08",
@@ -803,16 +803,16 @@
     {
       "cable": "W08",
       "from": "USB.J2.12",
-      "fromNet": "HOST_RESET_N",
+      "fromNet": "SS_RX2_P",
       "to": "MAIN.J108.19",
-      "toNet": "HOST_RESET_N"
+      "toNet": "SS_RX2_P"
     },
     {
       "cable": "W08",
       "from": "USB.J2.11",
-      "fromNet": "GND",
+      "fromNet": "SS_RX2_N",
       "to": "MAIN.J108.20",
-      "toNet": "GND"
+      "toNet": "SS_RX2_N"
     },
     {
       "cable": "W08",
@@ -824,16 +824,16 @@
     {
       "cable": "W08",
       "from": "USB.J2.9",
-      "fromNet": "GND",
+      "fromNet": "PC_DM",
       "to": "MAIN.J108.22",
-      "toNet": "GND"
+      "toNet": "PC_DM"
     },
     {
       "cable": "W08",
       "from": "USB.J2.8",
-      "fromNet": "GND",
+      "fromNet": "PC_DP",
       "to": "MAIN.J108.23",
-      "toNet": "GND"
+      "toNet": "PC_DP"
     },
     {
       "cable": "W08",
@@ -845,16 +845,16 @@
     {
       "cable": "W08",
       "from": "USB.J2.6",
-      "fromNet": "GND",
+      "fromNet": "HOST_CC1",
       "to": "MAIN.J108.25",
-      "toNet": "GND"
+      "toNet": "HOST_CC1"
     },
     {
       "cable": "W08",
       "from": "USB.J2.5",
-      "fromNet": "GND",
+      "fromNet": "HOST_CC2",
       "to": "MAIN.J108.26",
-      "toNet": "GND"
+      "toNet": "HOST_CC2"
     },
     {
       "cable": "W08",
@@ -903,6 +903,20 @@
       "from": "USB.J4.2",
       "fromNet": "GND",
       "to": "MAIN.J113.2",
+      "toNet": "GND"
+    },
+    {
+      "cable": "W15",
+      "from": "USB.J6.1",
+      "fromNet": "HOST_5V",
+      "to": "MAIN.J115.1",
+      "toNet": "HOST_5V"
+    },
+    {
+      "cable": "W15",
+      "from": "USB.J6.2",
+      "fromNet": "GND",
+      "to": "MAIN.J115.2",
       "toNet": "GND"
     },
     {
