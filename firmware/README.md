@@ -77,7 +77,7 @@ Use the [feature inventory](../docs/FEATURES.md) with this table. All 62 U2 sign
 
 ## Cooling and admission
 
-Follow [MAIN sheet 56](../hardware/studio/MAIN/handoff/BETTY-MAIN.pdf#page=56) to [U2 on sheet 35](../hardware/studio/MAIN/handoff/BETTY-MAIN.pdf#page=35). The AC inlet choice selects no software mode. The rocker and AC protection must work without the controller.
+Follow [MAIN sheet 51](../hardware/studio/MAIN/handoff/BETTY-MAIN.pdf#page=51) to U2 on the Supervisor sheet of the [CORE schematic](../hardware/studio/CORE/handoff/BETTY-CORE.pdf). The AC inlet choice selects no software mode. The rocker and AC protection must work without the controller.
 
 | Connection | Firmware action | Review limit |
 | --- | --- | --- |

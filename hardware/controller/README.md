@@ -1,8 +1,8 @@
 # CORE controller and MAIN carrier
 
-**22 December 2026 · C3 electrical target and C2 placement study.** Keep the 142 × 92 mm MAIN mounting pattern. Put the two fine-pitch BGAs, local memories and tightly coupled logic on a removable 72 × 54 mm CORE. Leave the front sockets, microphones, phantom, gain, output drivers, codecs, radio, Ethernet PHYs, mixer power, thermal control and power qualification on the carrier or their existing daughterboards. One mixer still has twelve FLEX sockets.
+**23 December 2026 · C3 schematics on both boards and C2 placement study.** Keep the 142 × 92 mm MAIN mounting pattern. Put the two fine-pitch BGAs, local memories and tightly coupled logic on a removable 72 × 54 mm CORE. Leave the front sockets, microphones, phantom, gain, output drivers, codecs, radio, Ethernet PHYs, mixer power, thermal control and power qualification on the carrier or their existing daughterboards. One mixer still has twelve FLEX sockets.
 
-[System diagrams](../system/BETTY-system-C3.pdf) and [600 contact targets](contacts.csv) describe the new split. The [contact guide](contact-guide.pdf) checks both saved KiCad exports against the C3 targets. It flags 38 mismatches, including two HOST label changes on J301 A48 and A49. The remaining 36 require wiring changes, including J302.F10 and F9 for FX3 supervision. The board layouts predate this revision. Reconcile MAIN and CORE before assembly.
+[System diagrams](../system/BETTY-system-C3.pdf) and [600 contact targets](contacts.csv) describe the new split. The [contact guide](contact-guide.pdf) checks both saved KiCad exports against the C3 targets. All 600 contacts match. The board layouts predate this revision. Update both PCBs from the C3 schematics before assembly.
 
 ## Follow a signal
 
@@ -22,7 +22,7 @@
 | HOST | U2 USB 2.0 High Speed | J1 through W08 to STM32. C3 source assigns CC to U103, with its own EEPROM U104. U86 remains unpopulated. W15 carries the proposed switched 5 V output. |
 | COMPUTER | U1 bank 35 receives a 50.4 MHz GPIF clock on K4. | J5 accepts PD through W13. C3 source uses U98 for orientation and U96 FX3 for USB 3.0 and HS fallback. U5 and U85 handle sink policy. |
 
-**Integration hold**. See the [USB C3 review](../docs/USB-REVIEW.md) and [FX3 pin list](../../fpga/contracts/fx3.csv). Do not mate the existing MAIN and USB designs.
+**Integration hold**. The MAIN, CORE and USB schematics agree at every array and cable contact, but the board files predate C3. See the [USB C3 review](../docs/USB-REVIEW.md) and [FX3 pin list](../../fpga/contracts/fx3.csv).
 
 ## Pin accounting
 

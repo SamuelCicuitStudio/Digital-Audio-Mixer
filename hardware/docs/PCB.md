@@ -18,7 +18,7 @@
 
 ## Follow the two front ports
 
-Use the [USB C3 map](../studio/USB/W08.csv). The following numbers refer to MAIN J108 targets. USB J2 uses the reverse contact order. The saved MAIN and PCB files disagree with this assignment. Keep W08 disconnected.
+Use the [USB C3 map](../studio/USB/W08.csv). The following numbers refer to MAIN J108 targets. USB J2 uses the reverse contact order. The C3 MAIN schematic matches this assignment, but the MAIN PCB file predates it. Keep W08 disconnected until the boards are updated.
 
 | Function | From W08 | Endpoint and review |
 | --- | --- | --- |

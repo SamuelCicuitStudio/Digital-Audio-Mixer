@@ -78,7 +78,7 @@ The DAW selects the local USB device or Ethernet audio. FX3 carries the 12 local
 
 ### FPGA and clock work
 
-Use the mixer clock as audio reference and return asynchronous feedback to the computer. Confirm GPIF timing against the selected FX3 configuration. Check the [pin contract](../../fpga/contracts/fx3.csv) through J402 and J302. The existing MAIN drawing still leaves the proposed bus open.
+Use the mixer clock as audio reference and return asynchronous feedback to the computer. Confirm GPIF timing against the selected FX3 configuration. Check the [pin contract](../../fpga/contracts/fx3.csv) through J402 and J302. The C3 MAIN drawing connects the bus to U96 on [sheet 44](../../hardware/studio/MAIN/handoff/BETTY-MAIN.pdf#page=44).
 
 ### Computer driver plan
 

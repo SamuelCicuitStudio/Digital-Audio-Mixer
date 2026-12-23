@@ -10,7 +10,7 @@ One [switched IEC C14](../../docs/research/POWER.md#local-power-and-service) sup
 
 ## AC input hold and P48 status
 
-Here AC denotes the revision of the digital input guard. The guard has no connection to the mains inlets. [C1 sheet 55](../../hardware/studio/MAIN/handoff/BETTY-MAIN.pdf#page=55) places the microphone supply and U82 requests outside the FPGA. Do not interpret a command acknowledgement as measured P48.
+Here AC denotes the revision of the digital input guard. The guard has no connection to the mains inlets. [MAIN sheet 50](../../hardware/studio/MAIN/handoff/BETTY-MAIN.pdf#page=50) places the microphone supply and U82 requests outside the FPGA. Do not interpret a command acknowledgement as measured P48.
 
 The [control plan](../../docs/architecture/CONTROL-PLAN.md) describes the proposed division of responsibility. Addresses `0A00` through `0A0B` correspond to FLEX 01 through 12. The [guard](../rtl/top/betty_system.v) controls digital source validity. Its feedback flags are assertions from a trusted supervisor. It cannot measure or energize a connector. There is no physical P48 enable output.
 

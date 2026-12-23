@@ -62,7 +62,7 @@ Use `input` for a path, or `project` for an inline design where supported. Relat
 
 ### C. Encode facts once, then give Studio the minimum useful constraints
 
-1. Start with a name, revision, descriptive title and an inventory. Use a reviewed KiCad library profile or explicit device pins. Use `& $py -B -m studio profile LIBRARY.kicad_sym SYMBOL -o PROFILE.json` to extract pin facts. Check the package, pin roles and intentional opens.
+1. Start with a name, revision, descriptive title and an inventory. Use a reviewed KiCad library profile or explicit device pins. Use `& $py -B -m studio profile LIBRARY.kicad_sym SYMBOL -o PROFILE.json` to extract pin facts. Check the package, pin roles, electrical types (section 3) and intentional opens.
 2. In `intent`, list `power_nets`, `ground_nets`, `devices` and `components`. Give a profiled device a `connections` entry for each physical pad. Use JSON `null` only for a confirmed open. Keep net names unique where signals differ.
 3. Put repeated passive facts in a `catalog`. Each instance gets its own `ref`, catalog `part` or explicit properties, and ordered `between` terminals. Include supplied ratings and footprint fields. Never infer a rating solely from package size.
 4. Inspect automatic support assignments. Use `support` for a known device owner and `supportPin` for a known physical supply contact. Check `bypassReview` after rendering. Use `group` for related devices sharing a frame or `separate: true` for an independent block. Check for double ownership before combining blocks.
@@ -240,6 +240,31 @@ Prefer a verified standard schematic symbol. If a suitable one is unavailable, b
 
 Use recognizable custom symbols when the device has no direct library equivalent. Avoid inventing unverified internal circuitry. A functional IC rectangle is appropriate for a real IC when it communicates the relevant function better than internal artwork.
 
+### Pin electrical types
+
+KiCad's ERC judges each net by the electrical type of its pins. There are twelve types: `input`, `output`, `bidirectional`, `tri_state`, `passive`, `free`, `unspecified`, `power_in`, `power_out`, `open_collector`, `open_emitter` and `no_connect`. A wrong type raises false errors. A pin made `passive` to silence ERC hides real ones. The types also decide which nets need a PWR_FLAG (section 8).
+
+`redraw` types every pin before it writes a symbol. It takes the first source that applies:
+
+| Source | Covers | Result |
+|---|---|---|
+| `electricalTypes` in `plan.json` | Each pin you declare by physical pad, or `"*"` for every remaining pad of that part | Your type |
+| Discrete part | Pins of parts whose reference starts with R, C, L, FB, F, D, LED, Q, Y, J, SW, TP, JP, H or a similar discrete prefix | `passive`, as in KiCad's own libraries |
+| Name table | IC pins whose name fixes the function: grounds, supplies, EN, FB, SW, PG, BOOT, GPIO, CANH and similar | A fixed type, listed in the report for confirmation |
+| None | Any other IC pin | The build is refused and the pins are listed |
+
+```json
+{"electricalTypes": {"U3": {"5": "power_out", "7": "open_collector"}, "U9": {"*": "passive"}}}
+```
+
+- Take each IC pin's type from the datasheet function, never from the ERC result. RESET, VBAT, INT, SCL, MISO, TX and RX depend on the part, so Studio never guesses them.
+- A regulator output that sources its rail is `power_out`. A buck's SW pin is `output`. The rail behind the inductor has no power output, so Studio flags it at the inductor.
+- An open-drain status pin is `open_collector`. A pin left open by design is `no_connect`. An NC pin that is tied to a net is `passive`.
+- Discrete pins stay `passive`. Give a discrete pin `power_out` only with an explicit entry, and only when that terminal really sources the net, such as a battery contact. A connector that brings a supply in stays passive. Studio flags that net at the connector.
+- Studio never types a converter's VCC or VDD by name, because that pin is often the converter's own bias output. Declare it.
+- Read `pinTypes` in `review/layout.json`. `sources` counts pins by source and `typedByNameRule` lists every pin the table typed. Confirm each one or override it.
+- In `author`, each device pin keeps the type from its profile or pin list. `studio profile` copies the types the library symbol carries. Review them like any other pin fact.
+
 ## 4. Discrete circuits and protection
 
 ### Transistors and switches
@@ -285,16 +310,15 @@ For all cases, preserve chassis, shield, logic ground, analog ground and supply 
 | Shield and mechanical tabs | Distinguish connected shield contacts from mechanical mounting features. Do not invent a ground connection. |
 | Mounting hole | Use compact mechanical artwork. Show a connection only for an electrically connected feature. |
 
-### Keep connector pitch independent of branch spacing
+### Keep connector contacts even and their exits straight
 
 This is a priority rule. A three-pin header with two resistor networks must remain visibly a three-pin header.
 
-1. Establish a compact, regular contact pitch from the actual contact artwork and readable numbers.
-2. Leave a short straight exit from each contact.
-3. Fan out to the circuit lanes outside the connector body using aligned orthogonal bends.
-4. Put pull-ups, filters, clamps and resistor field stacks on the expanded lanes.
-5. Use one clear ground branch or return spine where appropriate.
-6. Keep the contact sequence intact. Never spread two contacts several centimetres apart just to fit a resistor's ratings.
+1. Keep the contact sequence intact at one even pitch for the whole housing. Studio uses the widest gap that any of the connector's lines needs, so every line leaves its contact straight.
+2. Put the label, power symbol, pull-up, filter or clamp on the contact's own row. Do not add a jog or a 90° bend at the housing to reach another lane.
+3. Use one clear ground branch or return spine where appropriate.
+4. Keep the fan-out for multi-line protection arrays (`fanout` on the device). The array keeps a fixed pitch and its median line runs straight. Lines above it jog up and lines below jog down, with the outermost line on the farthest lane, so no two lines cross.
+5. If one tall branch sets a wide pitch for every contact, review that branch's field stack and grouping. Never space the contacts unevenly to fit one resistor's ratings.
 
 For a seven-way harness carrying axes and buttons, use one compact seven-contact symbol. Organize the external RC filters and button pull-ups into separate aligned groups. A connector must not become a full-height wall separating its own circuits.
 
@@ -346,6 +370,23 @@ Align endpoints, reorder eligible schematic pins, rotate or mirror the appropria
 Keep differential pairs parallel and related signals consistently ordered. Avoid tiny last-minute steps at connector exits, gratuitous U-turns, long perimeter detours, hidden junctions and ambiguous wire crossings. A wire must never pass through unrelated artwork or a field.
 
 Positive supply symbols normally point upward. Ground symbols point downward. Place a short orthogonal stub on a side-facing terminal. Combine close same-net returns on a visible spine when useful. If facing symbols collide, move the complete symbol and stub horizontally, then recheck both the glyph and caption against the surrounding fields.
+
+### Power symbols, global labels and PWR_FLAG
+
+The pin of a KiCad power symbol is a `power_in` pin. It names a global net but drives nothing. ERC needs a `power_out` pin on every net that has a `power_in` pin. Where no part drives the net, a PWR_FLAG marks the point where power enters. It is a one-pin `power_out` symbol.
+
+In `redraw` Studio computes every flag from the pin types (section 3). Do not write a `flag` list in `plan.json`. Studio ignores an old list and reports it. It refuses a listed net that already has a power output.
+
+- **One flag per undriven net.** A net gets one flag when it has a `power_in` pin, including power symbols, and no `power_out` pin. A ground drawn with ground symbols almost always needs one.
+- **At the entry.** The flag goes on the stub of the part through which power enters. That is the series inductor, bead, diode, fuse, transistor, resistor or jumper whose other terminal is a different non-ground net, otherwise the connector that brings the net onto the board. If no drawn stub can hold it, Studio draws a small flag and rail pair beside the owning section. Check the entry part in `pinTypes.powerFlags` against the circuit.
+- **One driver.** Power outputs of two parts on one net are refused. Correct the pin types or the circuit, for example with an ORing element. Never add a flag to a net that already has a power output.
+- **Passive rails.** Power does not pass through a fuse, diode, inductor, bead or switch. A rail whose pins are all passive, such as a connector, fuse, clamp and capacitor chain ahead of a regulator, has no power input. Studio draws it with global labels. They keep the exact net name and need no flag. A rail with only one pin keeps its power symbol, because a label on one pin raises an ERC warning. Ground keeps ground symbols.
+- **Override.** Set `railStyle` per rail when the convention must differ, for example `{"railStyle": {"VIN_RAW": "symbol"}}`. A rail drawn with symbols then gets its computed flag. `"label"` is refused on a net that has power pins.
+- **Name clashes.** A local label with a rail's name would silently join that rail's global net. Studio refuses it. Rename the signal.
+
+In `author`, list `powerFlags` as rail-to-circuit pairs only for a rail whose real source is outside the drawing. Studio refuses a flag on a circuit without a supply input on that rail, and on a rail that already has a power output. See `studio/hierarchy.md`.
+
+Never hand-place a flag, mark a pin `passive` or edit ERC severities and exclusions to clear an ERC report. Fix the type, the entry or the circuit.
 
 ### Signal grouping and braces
 
@@ -431,6 +472,7 @@ Check all four inputs relative to the inventory folder.
 
 Describe each device row from a real pin or comma-separated tied pins. Series references follow the signal. A nested list describes a branch from the current node. Recheck the node before and after every series element. A shunt on the wrong side of a series resistor changes the circuit.
 
+- Declare `electricalTypes` for every IC pin the name table does not cover. Leave out the `flag` list, because Studio computes the PWR_FLAGs. Use `railStyle` only to override a rail's drawing. See sections 3 and 8.
 - For supported converters, identify the switching and feedback nets and the actual stage members. Include the bootstrap, status and sense functions. Inspect the resulting topology and every pin exit.
 - Use `fieldProfile: engineering` for supported additional ratings and `captions` for function names. Use `functionInPlaceOfValue` selectively where long values interfere with reading. Confirm the native value is retained.
 - Use appropriate supported glyphs such as `header`, `crystal` or `dualSchottky` on suitable devices. Consider `groundBank` for tied returns and the `driven_switch` motif for a supported driver-to-gate path.
@@ -491,6 +533,23 @@ For an existing project, `& $py -B -m studio docs $project --dry-run` reviews do
 
 See `studio/publishing/README.md` for optional PDF dependencies, themes and view settings. A clean publication does not resolve an ERC warning. Keep one current published set. Store intermediate experiments outside the delivered folders.
 
+### KiCad version and the ERC gate
+
+Deliver files in the installed KiCad's own format, so that KiCad does not ask to convert them. At the end of `redraw`, and in `author` right after the libraries are published, Studio passes each symbol library it wrote, one file at a time, through `kicad-cli sym upgrade`. It then passes the root and every sheet below it, one file at a time, through `kicad-cli sch upgrade`. Hashes, ERC, the PDF and the handoff all come after this step, so they see the native files. The handoff's fresh netlist proves that the re-save kept every connection. `kicadFormat` records the KiCad version, each file's header and the bus aliases carried over. `redraw` writes it to `review/layout.json` and `author` to `report.json`. A generator still named `traceforge` means that step failed.
+
+- After you edit a generated sheet or library with any other tool, normalize again. Pass the root sheet: the command covers every sheet below it. Name each library file separately. A folder is read as a single library and loses duplicate symbol names.
+
+```powershell
+& $py -B -m studio kicad-native $root --library $lib1 --library $lib2
+```
+
+- KiCad 10 keeps bus aliases in the project file, as `schematic.bus_aliases` in the `.kicad_pro`, and saves sheets without their `bus_alias` declarations. `kicad-native` moves the aliases into the project before the re-save. Never re-save a sheet with a bare `kicad-cli sch upgrade`. The aliases vanish, and ERC then reports `net_not_bus_member` on every bus entry. To install a drawing into an existing project folder, replace that project's `bus_aliases` with the new build's and keep its other settings. `inspect`, `audit` and `group` read the aliases from the project file, and a changed project file makes a system board stale. Keep the `.kicad_pro` with its sheets. A sheet copied without it loses its bus members.
+- When you install a build into a project folder, keep the project's board file, its other project settings and its hand-made review documents. Compare the project's footprint library with the build's copy before replacing anything. A person may have edited the project's copy since the source library was last updated. Publish one copy of each document: `handoff/<board>.pdf`, `handoff/block-diagrams.pdf` and `review/detail-views.pdf`. The root `system.pdf`, the `-book.pdf` reading copies, `discovery.*`, `digest.json` and the drafted `system-views.json` stay in the build folder. Point the gallery's diagram links at the handoff copies and refresh its file list with `publish_inventory` from `studio.publishing.inventory`. The list records each file's SHA-256. Run it again after you regenerate any file it lists. The build's own records (`summary.json`, `report.json`, `handoff/review.json` and `review/publication-report.json`) keep the build folder's file names. Leave them as written, and do not publish the unlisted copies to satisfy them.
+- The re-save must give the same bytes for the same drawing. KiCad keeps a pin entry for every library pin, of every unit, in each symbol instance. It gives each pin entry it did not read a random UUID. `kicad-native` first lists the missing pins with UUIDs derived from the instance. Without that step every rebuild rewrites thousands of UUIDs in multi-unit parts. When you compare two builds, a difference in pin UUIDs alone points to a writer that skipped this step.
+- Upgrade the sheet and its libraries together. A sheet upgraded against older libraries reports `lib_symbol_mismatch`. Rebuild or normalize the set rather than excluding the warning.
+- Run ERC in the real project folder with its `sym-lib-table`, `fp-lib-table` and footprint libraries. A copy that lacks them reports footprint link issues the project does not have.
+- The gate is 0 errors and 0 warnings at KiCad's default severities. Never turn a check off, lower a severity or add an exclusion. Correct the pin type, the flag entry or the drawing, and report anything that cannot be corrected.
+
 ### Multi-board systems and explanatory diagrams
 
 Use one manifest containing `boards` and explicit cable endpoints. Read `studio/examples/remote-panel.json` and `studio/hierarchy.md`. Trace each conductor across the actual two connector contacts, including reversed cable order, returns and shields. A sheet boundary and a physical cable represent different relationships.
@@ -520,6 +579,10 @@ Apply the relevant checks below to the drawing. When improving the tool itself, 
 8. Mirror a connector and a multi-bank IC. Recheck all pin numbers, caption orientation, group gaps, brace proximity and power-symbol direction.
 9. Render a large symbol with excessive internal blank rows in a perfectly fitted frame. The symbol-level review must still flag it.
 10. Regenerate the same recipe twice with isolated caches. Compare measured placements and explain material differences.
+11. Give an IC a pin that no declaration or name rule covers. The build must be refused with that pin listed. Discrete pins must come out `passive`.
+12. Feed a rail from a converter's SW pin through an inductor and bring ground in through a connector. Expect exactly one PWR_FLAG on each net, at the inductor and at the connector. Two power outputs on one net must be refused.
+13. Bring a supply in through a connector, fuse and clamp, with no power pin on that net. Expect global labels and no flag. Forcing `"label"` on a net with a power pin must be refused.
+14. Build into a fresh folder. The sheet and every library must carry the installed KiCad's version and generator. ERC must report 0 errors and 0 warnings at default severities.
 
 ### Final visual review
 

@@ -1,6 +1,6 @@
 # BETTY CORE
 
-**C3 schematic. MAIN and the existing PCB placement still require reconciliation.** [Open the KiCad project](BETTY-CORE.kicad_pro) or [browse the schematic](index.html). CORE carries the FPGA, STM32, their memories, clocks and local supplies. MAIN carries the external interfaces and analogue circuitry. Open the [assembly with CORE selected](../../../mechanical/board-fit.html#CORE) to see where it mounts.
+**C3 schematic, matching the C3 MAIN schematic. The PCB placement predates C3.** [Open the KiCad project](BETTY-CORE.kicad_pro) or [browse the schematic](index.html). CORE carries the FPGA, STM32, their memories, clocks and local supplies. MAIN carries the external interfaces and analogue circuitry. Open the [assembly with CORE selected](../../../mechanical/board-fit.html#CORE) to see where it mounts.
 
 | What to inspect | Open |
 | --- | --- |
@@ -25,7 +25,7 @@ The KiCad export has 140 components, 1,839 terminals and 474 connected nets. The
 * **COMPUTER** uses the proposed FX3 on MAIN. The 16-bit GPIF II bus crosses J302 to J402 along with the clock and four control lines. Follow [each FX3 ball to its FPGA pad](../../../fpga/contracts/fx3.csv). U1.K4 receives the 50.4 MHz clock at J402.E5.
 * **NETWORK** carries mixer control and audio. Follow the PHY on MAIN to the FPGA through the [contact list](../../controller/contacts.csv). The front PHY has separate management signals. The rear links remain in reset in the current FPGA build.
 
-The C3 source assigns 108 ordinary signals including the two proposed FX3 supervisor lines, 21 GPIF signals, 32 supply contacts and 158 returns. Keep the 163 FPGA and 90 MCU spare GPIO positions open on MAIN. The remaining 28 sites are reserved on both boards. See the [comparison against MAIN](../../controller/contact-guide.pdf) before using the drawings.
+The C3 source assigns 108 ordinary signals including the two proposed FX3 supervisor lines, 21 GPIF signals, 32 supply contacts and 158 returns. Keep the 163 FPGA and 90 MCU spare GPIO positions open on MAIN. The remaining 28 sites are reserved on both boards. The [comparison against MAIN](../../controller/contact-guide.pdf) shows all 600 contacts matching.
 
 ## Placement study
 
@@ -43,4 +43,4 @@ The [Winbond W25Q512JV drawing](https://atta.szlcsc.com/upload/public/pdf/source
 
 The [STM32 measurements](../3dmodels/stm32.csv) cover 30 capacitors, including three shared VCAP parts. In each case pad 1 is closer to its assigned ball than the return pad. Recheck the actual loop length and escape geometry during routing.
 
-**Hold fabrication.** The [MAIN carrier](../MAIN/README.md) differs from the CORE target at 38 contacts. Geometric alignment does not establish electrical continuity.
+**Hold fabrication.** The [MAIN carrier](../MAIN/README.md) schematic matches all 600 CORE contacts, but both PCB files predate C3. Geometric alignment does not establish electrical continuity.

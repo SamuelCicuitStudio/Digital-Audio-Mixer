@@ -29,7 +29,7 @@ For a direct view of the cable, open [TOP J8 pin 1](studio/TOP/index.html#trace=
 
 ## MAIN and USB review
 
-Start at [MAIN page 49](studio/MAIN/handoff/BETTY-MAIN.pdf#page=49). Select [FPGA TX+ at D7](studio/MAIN/index.html#trace=U1.D7), cross C759 to [J108.10](studio/MAIN/index.html#trace=J108.10) and follow the same contact on [USB J2.10](studio/USB/index.html#trace=J2.10). The opposite direction starts at the router, crosses C1 on USB and returns through [USB J2.13](studio/USB/index.html#trace=J2.13) to [MAIN J108.13](studio/MAIN/index.html#trace=J108.13) and U1.D9. The negative halves use 11 and 14. Pages 50 and 51 show the transceiver supplies and clock study.
+Start at [MAIN page 43](studio/MAIN/handoff/BETTY-MAIN.pdf#page=43), where W08 lands on J108. W08 reverses the contact order, so MAIN J108.n mates with USB J2.(31 − n). Select [FX3 TX+ at U96.A5](studio/MAIN/index.html#trace=U96.A5), cross C832 into the U98 lane selector and leave on [J108.10](studio/MAIN/index.html#trace=J108.10). The same contact is [USB J2.21](studio/USB/index.html#trace=J2.21), which reaches the COMPUTER socket at J5.A2. The receive pair returns from J5.B11 through [USB J2.18](studio/USB/index.html#trace=J2.18) to [MAIN J108.13](studio/MAIN/index.html#trace=J108.13). U98 passes it to U96.A4. The second lane uses J108.16 to 20. USB 2.0 runs from J108.22 and 23 to U96.A10 and A9. [Page 44](studio/MAIN/handoff/BETTY-MAIN.pdf#page=44) shows the FX3. Pages 52 and 53 show its supplies, clock and attach control.
 
 The [transport specification](../docs/architecture/HOST-TRANSPORT.md) defines the target. See the [front interface review](docs/USB-REVIEW.md) for separate power paths and the W08 migration. STATUS connects directly to J114 via W14.
 
@@ -49,7 +49,7 @@ The [browser and installed tablet app](../docs/decisions/ADR-005.md#tablet-and-c
 
 ## Reading the sheets
 
-The [MAIN parent layout](studio/MAIN/architecture.svg) shows the measured sheet positions. The [parent drawing](studio/MAIN/svg/BETTY-MAIN.svg) adds wiring, pins and notes.
+The [MAIN parent drawing](studio/MAIN/svg/BETTY-MAIN.svg) shows the seven circuit groups with their wiring, pins and notes.
 
 Use the [MAIN PDF](studio/MAIN/handoff/BETTY-MAIN.pdf) for analog and network circuits and the [CORE PDF](studio/CORE/handoff/BETTY-CORE.pdf) for FPGA supplies and external memory.
 
@@ -57,19 +57,19 @@ Use the [MAIN PDF](studio/MAIN/handoff/BETTY-MAIN.pdf) for analog and network ci
 
 **TOP and BOT** each have a cable overview and three A4 detail pages. Start with the row and jack number, then check J8 at the other end of the same cable. BOT mounts on the back face.
 
-**MAIN has 55 sheets.** Eight overviews organize 47 circuit sheets. Open [Audio L](studio/MAIN/handoff/BETTY-MAIN.pdf#page=2) or [Audio R](studio/MAIN/handoff/BETTY-MAIN.pdf#page=17) and read across a bus to follow one channel. Each row's lookup table identifies the XLR pins, switches, preamp, converters and headphone amplifier. FLEX 07 and 08 still use converter bank 0.
+**MAIN has 62 sheets.** Eight overviews organize 54 circuit sheets. Open [Audio L](studio/MAIN/handoff/BETTY-MAIN.pdf#page=2) or [Audio R](studio/MAIN/handoff/BETTY-MAIN.pdf#page=17) and read across a bus to follow one channel. Each row's lookup table identifies the XLR pins, switches, preamp, converters and headphone amplifier. FLEX 07 and 08 still use converter bank 0.
 
-Trace the [front panel](system/BETTY-system-C3.pdf#page=1) and the [target USB pin map](studio/USB/W08.csv). Verify the FX3 assignment through the CORE arrays before releasing MAIN.
+Trace the [front panel](system/BETTY-system-C3.pdf#page=1) and the [target USB pin map](studio/USB/W08.csv). `python -B scripts/hardware/controller/check.py --main hardware/studio/MAIN` checks the FX3 assignment through the CORE arrays.
 
 Each channel uses the same two-sheet template. **Flex** combines XLR phantom feed and isolation, contact selection, PGA and veto. **Aux** combines ADC and DAC filters, balanced drive and mono headphone selection. Studio expands the template into individually addressable KiCad children so the netlist, PCB paths, references, component fields and BOM remain unique. The [bypass schedule](source/bypass.csv) keeps 246 local capacitors associated with specific IC pins. For U2 see [the internal LDO, DVDD and XSPI supplies](docs/MAIN-POWER-REVIEW.md#stm32-supervisor-supply).
 
-The [DC overview](studio/MAIN/handoff/BETTY-MAIN.pdf#page=44) leads to input and primary conversion, five MAIN regulators, P48 generation and cutoff, and cooling. The [input page](studio/MAIN/handoff/BETTY-MAIN.pdf#page=45) groups J109 with D13, D14, U86, U60 and U61. D14 and U86 remain on hold.
+The [DC overview](studio/MAIN/handoff/BETTY-MAIN.pdf#page=47) leads to input and primary conversion, the local regulators, P48 generation and cutoff, cooling, the FX3 supplies and the HOST output. The [input page](studio/MAIN/handoff/BETTY-MAIN.pdf#page=48) groups J109 with D13, D14, U91, U60 and U61. U86 is on the [HOST regulator page](studio/MAIN/handoff/BETTY-MAIN.pdf#page=54). D14 and U86 remain on hold.
 
 ### XLR phantom path
 
 The [power targets](../docs/FEATURES.md) require independent admission and protection checks. Keep the prototype unpowered.
 
-Follow J101.40 and J101.39 on [Flex01](studio/MAIN/handoff/BETTY-MAIN.pdf#page=4). U117 switches the local feed through R299 and R301. C598 and C599 isolate the XLR side from U110.1 and U110.12. [Aux01](studio/MAIN/handoff/BETTY-MAIN.pdf#page=5) shows the [solid-state TRS selector](docs/MAIN-POWER-REVIEW.md#solid-state-flex-switching) U313 and the two U312 drivers. [Page 55](studio/MAIN/handoff/BETTY-MAIN.pdf#page=55) shows conversion, requests and common P48 cutoff. Read the [protection limits](../docs/research/POWER.md#microphone-supply-in-main) before reviewing switch sequences.
+Follow J101.40 and J101.39 on [Flex01](studio/MAIN/handoff/BETTY-MAIN.pdf#page=4). U117 switches the local feed through R299 and R301. C598 and C599 isolate the XLR side from U110.1 and U110.12. [Aux01](studio/MAIN/handoff/BETTY-MAIN.pdf#page=5) shows the [solid-state TRS selector](docs/MAIN-POWER-REVIEW.md#solid-state-flex-switching) U313 and the two U312 drivers. [Page 50](studio/MAIN/handoff/BETTY-MAIN.pdf#page=50) shows conversion, requests and common P48 cutoff. Read the [protection limits](../docs/research/POWER.md#microphone-supply-in-main) before reviewing switch sequences.
 
 ### STM32 and supply review
 
@@ -155,7 +155,7 @@ python -B scripts/hardware/controller/test_contacts.py
 python -B scripts/hardware/controller/landings.py
 ```
 
-The [controller checks](controller/README.md) distinguish the proposed contacts from a native KiCad export. The existing MAIN and CORE exports must pass separate electrical and handoff checks before integration. The earlier board-wide audit still expects the previous carrier design and cannot qualify C3.
+The [controller checks](controller/README.md) distinguish the proposed contacts from a native KiCad export. The C3 MAIN and CORE exports pass them at all 600 contacts. The earlier board-wide audit still expects the previous carrier design and cannot qualify C3.
 
 The viewer check needs Playwright and Chromium. See the [board review](docs/PCB.md) for KiCad checks and [model registration](studio/3dmodels/README.md) for the STEP checks.
 

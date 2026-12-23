@@ -10,7 +10,7 @@ Three firmware targets serve the two USB sockets and network control. See [firmw
 
 ![Tablet discovery and AUX screen](../../control-ui/assets/previews/tablet-guide.png)
 
-The [enclosure and interior](../../mechanical/board-fit.html#angle) share the seven-board proposal, including the [CORE mezzanine](../../hardware/controller/README.md). The [MAIN design](../architecture/BOARD-HANDOFF.md) adds [8 MiB of HyperRAM](../../fpga/docs/MEMORY-ARCHITECTURE.md#c1-external-memory-on-main). The controller, PCB routing and timing checks remain open. The [power study](../architecture/power-modes.html) explains the intended modes. The USB and 12 AUX circuits are proposals with release holds. See the [current feature matrix](../FEATURES.md), [wireless requirements](../decisions/ADR-005.md#wireless-operating-contract) and [three update paths](../architecture/OFFLINE-UPDATES.md). U3 targets a single ESP32-C5-MINI-1U-N4 with 4 MiB flash, Standalone, Join network, Hybrid and Wired only. The [console](../../control-ui/index.html) simulates these modes. There is no live Wi-Fi or update installer. Keep the hardware unpowered.
+The [enclosure and interior](../../mechanical/board-fit.html#angle) share the seven-board proposal, including the [CORE mezzanine](../../hardware/controller/README.md). [CORE](../../hardware/studio/CORE/README.md) carries [8 MiB of HyperRAM](../../fpga/docs/MEMORY-ARCHITECTURE.md#c1-external-memory-on-main). The controller, PCB routing and timing checks remain open. The [power study](../architecture/power-modes.html) explains the intended modes. The USB and 12 AUX circuits are proposals with release holds. See the [current feature matrix](../FEATURES.md), [wireless requirements](../decisions/ADR-005.md#wireless-operating-contract) and [three update paths](../architecture/OFFLINE-UPDATES.md). U3 targets a single ESP32-C5-MINI-1U-N4 with 4 MiB flash, Standalone, Join network, Hybrid and Wired only. The [console](../../control-ui/index.html) simulates these modes. There is no live Wi-Fi or update installer. Keep the hardware unpowered.
 
 ## Front panel and host transport
 
@@ -18,7 +18,7 @@ See [transport](../architecture/HOST-TRANSPORT.md) for live test boundaries.
 
 ## Current engineering milestone
 
-The [MAIN review](../../hardware/docs/REVIEW.md) includes all 55 MAIN sheets, individual connectors and a [short channel reference](../../hardware/studio/MAIN/review/channel-reference.pdf). The separate [power walkthrough](../../hardware/docs/MAIN-POWER-REVIEW.md) traces the proposed USB path to all twelve P48 feeds. D14 and U86 stay unpopulated. The harness, peak analog demand, phantom cutoff margin and two converter sites require engineering review.
+The [MAIN review](../../hardware/docs/REVIEW.md) covers MAIN's connectors and circuits. The [C3 MAIN schematic](../../hardware/studio/MAIN/README.md) has 62 sheets and a [short channel reference](../../hardware/studio/MAIN/review/channel-reference.pdf). The separate [power walkthrough](../../hardware/docs/MAIN-POWER-REVIEW.md) traces the proposed USB path to all twelve P48 feeds. D14 and U86 stay unpopulated. The harness, peak analog demand, phantom cutoff margin and two converter sites require engineering review.
 
 The FPGA target has 116 application signals. Physical streaming and timing remain open.
 

@@ -10,7 +10,7 @@ J5 feeds a sink path through J4.1 and W13 to MAIN J113.1. Pin 2 is return. The d
 
 The [MAIN input](../source/BETTY-MAIN.json) assigns U96 and U97, R600, R615 to R623, C800 to C833, J115, J108 and both arrays. Run `python -B scripts/hardware/controller/carrier.py --intent-only` to check the wiring targets and bypass schedule. The [FX3 footprint](../studio/MAIN/BETTY.pretty/CYUSB3014_BGA121_10x10_P0.8.kicad_mod) uses 121 pads on a 0.8 mm grid. AN70707 revision Q page 20 specifies 11 mil (0.2794 mm) pad, paste and mask diameters. Check the effective mask and paste settings in the eventual board export. KiCad plotted the library footprint. The 3D body, fabrication process and placement remain open.
 
-The [121-ball assignment](../controller/fx3-package.csv) and [decoupling list](../controller/fx3-bypass.csv) are inputs to the new MAIN schematic. The saved MAIN drawing still lacks the bridge. Run `python -B scripts/hardware/controller/check.py --intent-only --front-network` to compare the pin tables, USB front export and CORE targets. A passing result does not release W08.
+The [121-ball assignment](../controller/fx3-package.csv) and [decoupling list](../controller/fx3-bypass.csv) are inputs to the new MAIN schematic. The C3 MAIN drawing places the bridge on [sheet 44](../studio/MAIN/handoff/BETTY-MAIN.pdf#page=44). Run `python -B scripts/hardware/controller/check.py --intent-only --front-network` to compare the pin tables, USB front export and CORE targets. A passing result does not release W08.
 
 | Circuit | C3 design decision | Check before release |
 | --- | --- | --- |

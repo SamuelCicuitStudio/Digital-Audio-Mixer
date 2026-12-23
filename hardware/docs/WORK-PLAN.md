@@ -14,9 +14,9 @@ The new scope has seven custom PCBs plus a purchased power assembly. [CORE](../s
 
 ## Published schematic changes
 
-**Ethernet startup** · On [MAIN pages 44–46](../studio/MAIN/handoff/BETTY-MAIN.pdf#page=44), Y2–Y4 now supply 25 MHz from 1V8. C366–C368 follow the new rail. R603–R614 select automatic negotiation and address zero on separate buses. R249, R252 and R255 are 2.2 kΩ. Check the [clock limits and startup margins](REVIEW.md#ethernet-startup) before releasing reset. This revision leaves U1, U2, U3, the harness and saved PCB positions unchanged.
+**Ethernet startup** · On [MAIN pages 40–42](../studio/MAIN/handoff/BETTY-MAIN.pdf#page=40), Y2–Y4 now supply 25 MHz from 1V8. C366–C368 follow the new rail. R603–R614 select automatic negotiation and address zero on separate buses. R249, R252 and R255 are 2.2 kΩ. Check the [clock limits and startup margins](REVIEW.md#ethernet-startup) before releasing reset. This revision leaves U1, U2, U3, the harness and saved PCB positions unchanged.
 
-All seven editable projects have refreshed TraceForge outputs. The Ethernet revision changes the drawings on MAIN sheets 44 through 46. Fifteen more sheet files differ only in generated power symbol identifiers. The supervisor and FPGA startup corrections affect [U2 power on sheet 35](../studio/MAIN/handoff/BETTY-MAIN.pdf#page=35) and [FPGA startup on sheet 48](../studio/MAIN/handoff/BETTY-MAIN.pdf#page=48). Three existing pads change supply, three capacitors are added, DVDD is typed as a power input and R233 is 910 Ω. Signal assignments, cable contacts, project settings and placed coordinates remain unchanged. See the [supervisor supply review](MAIN-POWER-REVIEW.md#stm32-supervisor-supply).
+All seven editable projects have refreshed TraceForge outputs. The Ethernet revision changes the drawings now on MAIN sheets 40 through 42. Fifteen more sheet files differ only in generated power symbol identifiers. The supervisor and FPGA startup corrections affect U2 power and FPGA startup, which are now on [CORE](../studio/CORE/README.md). Three existing pads change supply, three capacitors are added, DVDD is typed as a power input and R233 is 910 Ω. Signal assignments, cable contacts, project settings and placed coordinates remain unchanged. See the [supervisor supply review](MAIN-POWER-REVIEW.md#stm32-supervisor-supply).
 
 **I²C address correction** · [U83 on MAIN sheet 3](../studio/MAIN/handoff/BETTY-MAIN.pdf#page=3) now has pin 2 on 3V3. AUX 01–06 uses 0x23, AUX 07–12 stays at 0x22, U82 moves to 0x24 with A2 high and U5 retains SafeMode 0x21. The HOST controller U103 uses 0x20 through U106. P17 requests the AC-only HOST supply. No STM32 or FPGA pins move. The [bus check](MAIN-POWER-REVIEW.md#i2c1-addresses-and-usb-startup) also explains why the single GPIO cannot qualify an exact sink contract.
 
@@ -34,7 +34,7 @@ All seven editable projects have refreshed TraceForge outputs. The Ethernet revi
 
 The [channel reference](../studio/MAIN/review/channel-reference.pdf) combines RPS with a shortened reading copy of MAIN. Its bookmarks show the native sheet numbers. Use the full project for editing.
 
-**Integration hold** ? The USB drawing is newer than MAIN. Validate the complete harness after both projects agree.
+**Integration hold** · MAIN and USB are both C3 and agree at all 132 harness contacts. W15 waits for USB J6 to be fitted. Both board files predate C3.
 
 ## Current drawings and placement context
 

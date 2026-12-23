@@ -22,7 +22,7 @@ The [Yageo RC series characteristics table, RC0603 column](https://s3.amazonaws.
 
 ## Ethernet startup
 
-Read [front NET on page 44](../studio/MAIN/handoff/BETTY-MAIN.pdf#page=44), [rear LINK A on 45](../studio/MAIN/handoff/BETTY-MAIN.pdf#page=45) and [rear LINK B on 46](../studio/MAIN/handoff/BETTY-MAIN.pdf#page=46). Each DP83867IRRGZR has its own MDC, MDIO and active-low reset. The three devices can therefore share address 0. NET serves the front network connector. The two LINK jacks are reserved for BETTY expansion.
+Read [front NET on page 40](../studio/MAIN/handoff/BETTY-MAIN.pdf#page=40), [rear LINK A on 41](../studio/MAIN/handoff/BETTY-MAIN.pdf#page=41) and [rear LINK B on 42](../studio/MAIN/handoff/BETTY-MAIN.pdf#page=42). Each DP83867IRRGZR has its own MDC, MDIO and active-low reset. The three devices can therefore share address 0. NET serves the front network connector. The two LINK jacks are reserved for BETTY expansion.
 
 | Port | Reference and bypass | RX_CTRL to 1V8 / GND | RX_D0 / RX_D2 to GND | MDIO / INT_N to 1V8 |
 | --- | --- | --- | --- | --- |
@@ -66,7 +66,7 @@ The smallest calculated voltage margin is about 5.9 mV. Board leakage, rail nois
 
 The [RPS assembly](../studio/RPS/index.html) ends at the CN1 harness interface. The [single switched C14](../../mechanical/board-fit.html#ac) is a panel-mounted candidate. Only isolated DC reaches MAIN at J109. A qualified reviewer must establish bonding, disconnection, protection, thermal limits and no backfeed. Keep the model unpowered.
 
-[Cooling](../studio/MAIN/handoff/BETTY-MAIN.pdf#page=56) adds W11 to J110 and W12 to J111. The STM32 samples a passive inlet probe and tachometer while commanding full speed. The two local input capacitors on U61 reserve storage and high-frequency bypass. Verify effective capacitance and audio performance under asymmetric loads. Keep power grants disabled pending AC-good and PD telemetry, DC fault protection, thermal margins, production footprints and the [noise measurements](../../docs/research/POWER.md#audio-noise-and-filtering).
+[Cooling](../studio/MAIN/handoff/BETTY-MAIN.pdf#page=51) adds W11 to J110 and W12 to J111. The STM32 samples a passive inlet probe and tachometer while commanding full speed. The two local input capacitors on U61 reserve storage and high-frequency bypass. Verify effective capacitance and audio performance under asymmetric loads. Keep power grants disabled pending AC-good and PD telemetry, DC fault protection, thermal margins, production footprints and the [noise measurements](../../docs/research/POWER.md#audio-noise-and-filtering).
 
 ## Where power enters the schematic
 

@@ -38,9 +38,9 @@ The nine schematic details in this edition use explicit symbol pin mappings. Tra
 
 ## Integration hold
 
-Do not mate USB C3 to the existing MAIN. The [saved harness](../studio/harness.csv) has 130 contact pairs across eight cables. At publication 14 W08 contacts disagree with USB C3, including five former ground returns. The [target map](../studio/USB/W08.csv) assigns J2.11 to SS_RX2_N, J2.9 and J2.8 to COMPUTER data, and J2.6 and J2.5 to HOST CC. Reconcile the opposite contacts on J108 before updating the harness. Review the physical cable, shielding, pin orientation and signal integrity separately.
+The [saved harness](../studio/harness.csv) has 132 contact pairs across nine cables. All of them match the C3 board exports, including the 31 W08 contacts. Page 23 flags the two W15 contacts because USB J6 is held unfitted. The [target map](../studio/USB/W08.csv) assigns J2.11 to SS_RX2_N, J2.9 and J2.8 to COMPUTER data, and J2.6 and J2.5 to HOST CC. MAIN J108 contact n mates with USB J2 contact 31 − n. Review the physical cable, shielding, pin orientation and signal integrity separately. The board files predate C3, so hold fabrication.
 
-W13 passes the pad-name check but its function changed to COMPUTER input. W15 is a proposed independent HOST supply. It has no saved harness row. The [600 array sites](../controller/contacts.csv) are separate from this cable check. The [contact guide](../controller/contact-guide.pdf) checks both saved KiCad exports against the C3 targets. The 38 differences include 21 [FX3 signals](../../fpga/contracts/fx3.csv), 12 reserved positions, one spare GPIO, two I2C2 contacts and two HOST names. The revised MAIN authoring input passes the contact checks. The drawing still needs regeneration after the support circuits are complete.
+W13 passes the pad-name check but its function changed to COMPUTER input. W15 is the independent HOST supply from U103 through MAIN J115. The [600 array sites](../controller/contacts.csv) are separate from this cable check. The [contact guide](../controller/contact-guide.pdf) checks both saved KiCad exports against the C3 targets. It finds no differences, including at the 21 [FX3 signals](../../fpga/contracts/fx3.csv), the two I2C2 contacts and the two HOST names.
 
 ## Regenerate
 

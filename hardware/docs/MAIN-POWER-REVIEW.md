@@ -28,7 +28,7 @@ On CORE, U2.B1 (PB8) is PD_SCL and U2.C2 (PB9) is PD_SDA. R258 and R257 pull up 
 
 | Device and sheet | Function | Startup address | Physical selection |
 | --- | --- | --- | --- |
-| [U82, 47](../studio/MAIN/handoff/BETTY-MAIN.pdf#page=47) | P48 requests, AC sense and output permits | 0x24 | A2/A1/A0 = 1/0/0. Reserve 0x20 for HOST PD |
+| [U82, 50](../studio/MAIN/handoff/BETTY-MAIN.pdf#page=50) | P48 requests, AC sense and output permits | 0x24 | A2/A1/A0 = 1/0/0. Reserve 0x20 for HOST PD |
 | [U5, 35](../studio/MAIN/handoff/BETTY-MAIN.pdf#page=35) | TPS25751D target interface | 0x21 | ADCIN1/2 pulled down by R285/R286. SafeMode index 2. Retain this address in any reviewed patch. |
 | [U84, 18](../studio/MAIN/handoff/BETTY-MAIN.pdf#page=18) | AUX 07–12 | 0x22 | A2/A1/A0 = 0/1/0 |
 | [U83, 3](../studio/MAIN/handoff/BETTY-MAIN.pdf#page=3) | AUX 01–06 | 0x23 | A2/A1/A0 = 0/1/1. Pin 2 (A1) joins 3V3. Pin 3 stays grounded. |
@@ -66,7 +66,7 @@ With a 45 W tie between 15 V at 3 A and 20 V at 2.25 A, the lower voltage prefer
 
 ## USB controller capacitance
 
-These values apply to the C1 TPS25751D study. Keep this circuit on the STM32 port. Follow [MAIN sheet 36](../studio/MAIN/handoff/BETTY-MAIN.pdf#page=36) to [sheet 53](../studio/MAIN/handoff/BETTY-MAIN.pdf#page=53). [TI §6.4](https://www.ti.com/lit/ds/symlink/tps25751.pdf#page=9) gives the limits. [TI §9.3.3](https://www.ti.com/lit/ds/symlink/tps25751.pdf#page=60) requires allowance for actual capacitance at the operating voltage.
+These values apply to the C1 TPS25751D study. In C3, U5 serves only the COMPUTER port. Follow [MAIN sheet 35](../studio/MAIN/handoff/BETTY-MAIN.pdf#page=35) to [sheet 48](../studio/MAIN/handoff/BETTY-MAIN.pdf#page=48). [TI §6.4](https://www.ti.com/lit/ds/symlink/tps25751.pdf#page=9) gives the limits. [TI §9.3.3](https://www.ti.com/lit/ds/symlink/tps25751.pdf#page=60) requires allowance for actual capacitance at the operating voltage.
 
 | PD connection | C3 circuit and initial tolerance | Remaining check |
 | --- | --- | --- |
