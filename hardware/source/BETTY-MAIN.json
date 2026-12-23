@@ -42108,7 +42108,8 @@
           "Power": "0.1W",
           "Voltage": "75V",
           "Footprint": "Resistor_SMD:R_0603_1608Metric"
-        }
+        },
+        "support": "U3"
       },
       {
         "ref": "C384",
@@ -42127,7 +42128,8 @@
           "Dielectric": "X7R",
           "Voltage": "25V",
           "Footprint": "Capacitor_SMD:C_0603_1608Metric"
-        }
+        },
+        "support": "U3"
       },
       {
         "ref": "C385",
@@ -57436,8 +57438,7 @@
       "id": "Control_4",
       "title": "Radio / SDIO and reset",
       "blocks": [
-        "U3",
-        "Group_C384"
+        "U3"
       ]
     },
     {
@@ -58151,7 +58152,6 @@
         "U85",
         "SW1",
         "Group_C345",
-        "Group_C384",
         "U92",
         "J114",
         "Group_R256",
