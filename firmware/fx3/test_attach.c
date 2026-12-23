@@ -17,7 +17,13 @@ bool fx_sdk_start(void) { return step('S'); }
 bool fx_sdk_connect(bool on) { return step(on?'C':'D'); }
 bool fx_sdk_stop(void) { return step('X'); }
 bool fx_device_quiesce(void) { return step('Q'); }
-uint32_t fx_device_configuration(void) { return 17; }
+static unsigned negotiated=FX_SUPER;
+static uint32_t live_epoch=17;
+uint32_t fx_device_configuration(unsigned *speed)
+{
+    if (speed) *speed=negotiated;
+    return live_epoch;
+}
 bool fx_device_reconcile(struct fx_audio *a,uint32_t granted)
 {
     assert(a->locked && granted==17);
@@ -60,6 +66,36 @@ static void test_worker(void)
     reply.grant.stream_valid=true;
     reply.started=117;
     assert(fx_worker_step(&w,&b,126,17,&reply));
+    // The bus can change between dequeue and endpoint service. Never reuse
+    // a SuperSpeed grant at High Speed, or across a configuration reset.
+    for (unsigned change=0;change<3;++change) {
+        struct fx_runtime previous=w;
+        unsigned saved=pos;
+        negotiated=change==0 ? FX_HIGH : change==1 ? FX_NONE : FX_SUPER;
+        live_epoch=change==0 ? 17 : change==1 ? 0 : 18;
+        assert(!fx_worker_step(&previous,&b,127,17,NULL));
+        assert(previous.port.state==FX_OFF && !previous.current.grant.power_valid);
+        assert(!strcmp(trace+saved,"QDX"));
+        pos=saved;
+        trace[pos]=0;
+    }
+    live_epoch=17;
+    // A matching HS configuration remains a valid fallback. Exercise the
+    // configured lease and the refresh path with the same descriptor profile.
+    struct fx_runtime high=w;
+    high.current.pending.speed=FX_HIGH;
+    negotiated=FX_HIGH;
+    unsigned before=pos;
+    assert(fx_worker_step(&high,&b,127,17,NULL));
+    assert(fx_worker_request(&high,128,17,FX_HIGH,&q));
+    struct fx_lease refresh=high.current;
+    refresh.pending=q;
+    refresh.started=128;
+    assert(fx_worker_step(&high,&b,129,17,&refresh));
+    assert(!strcmp(trace+before,"RPRP"));
+    pos=before;
+    trace[pos]=0;
+    negotiated=FX_SUPER;
     assert(fx_worker_request(&w,127,17,FX_SUPER,&q));
     assert(fx_worker_step(&w,&b,146,17,NULL));
     assert(!fx_worker_step(&w,&b,147,17,NULL));

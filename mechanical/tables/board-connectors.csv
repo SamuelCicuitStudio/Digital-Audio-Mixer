@@ -15,7 +15,7 @@ BOT,F12,NCJ6FA-H,panel axis,153,4.75,23,145.5,-1.25,-12.55,-D,180 deg. Two diago
 BOT,MAIN-R,NC3MAH,panel axis,179.5,4.75,23,172.0,-1.25,-12.55,-D,180 deg. Two diagonal panel screws. Tails toward the other row.
 CASE,RF,SMA bulkhead,panel axis,226.5,4.75,69,,,,-D,Panel nut and anti-rotation feature to confirm. Direct coax. No board.
 CASE,STATUS,5 mm addressable RGB LED study,panel axis,226.5,4.75,51,,,,-D,"STATUS. W14 to MAIN. Insulated captive 5 mm pixel, no PCB. Confirm retention, wire strain and aperture."
-NET,NETWORK,NE8FBH-M-Gb,panel axis,207.25,4.75,57.5,13.5,-1.85,14.15,-D,Two diagonal flange screws. Latch up. Confirm panel seating.
+NET,NETWORK,NE8FBH-M-Gb,panel axis,207.25,4.75,57.5,13.5,0.0,14.15,-D,Two diagonal flange screws. Latch up. Confirm panel seating.
 USB,COMPUTER,105450-0101,panel axis,202,4.75,33.18,8.5,-1.25,3.18,-D,Left COMPUTER. USB 3.0 audio and PD input. Verify both cable orientations and plug clearance.
 USB,USB-C,12401610E4#2A,panel axis,223.5,4.75,33.18,30.0,-1.25,3.18,-D,Right HOST. STM32 USB accessories and AC-budgeted charging. Verify shell anchors.
 HP,PHONES,NRJ6HF,panel axis,202,4.75,13,8.5,-1.25,8.1,-D,NRJ-NUT-MK ring. Terminals down. Shares HP with the level control.
@@ -32,7 +32,7 @@ HP,W03,JST S3B-PH-SM4-TB,exit midpoint,202.0,35.2,11.45,8.5,29.2,6.55,+D,Shared 
 MAIN,W03,JST B3B-PH-K-S,exit midpoint,192.0,61.5,17.85,106.0,21.5,-8.0,-Y,Pre-mate underneath before lowering MAIN.
 HP,W04,JST B3B-ZR,exit midpoint,223.5,27.0,12.4,30.0,21.0,7.5,+Y,RV1 on HP. Fit W04 before installing the USB shelf.
 MAIN,W04,JST B3B-ZR,exit midpoint,217.5,77.0,19.95,131.5,37.0,-5.9,-Y,Bottom entry. Pre-mate before MAIN install.
-NET,W05,JST B9B-ZR,exit midpoint,207.25,32.5,50.85,13.5,25.9,7.5,+Y,Lift vertically before sliding out the front assembly.
+NET,W05,JST B9B-ZR,exit midpoint,207.25,32.5,50.85,13.5,27.75,7.5,+Y,Lift vertically before sliding out the front assembly.
 MAIN,W05,JST B9B-ZR,exit midpoint,212.0,92.0,33.35,126.0,52.0,7.5,+Y,Upper face. Rise over the service volume.
 USB,W08,FH41-30S-0.5SH(05),exit midpoint,213.25,31.05,28.75,19.75,25.05,-1.25,+D,"Underside. J2.30 to J108.1. Verify same-side contacts, bend and channel."
 MAIN,W08,FH41-30S-0.5SH(05),exit midpoint,213.25,59.6,24.6,127.25,19.6,-1.25,-D,Underside. J108.1 to USB J2.30. Verify same-side contact faces.

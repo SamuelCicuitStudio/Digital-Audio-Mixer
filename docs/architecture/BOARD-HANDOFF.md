@@ -12,7 +12,7 @@ Use the [project index](../../hardware/studio/index.html), [board dimensions](..
 | [CORE](../../hardware/controller/README.md) | 72 × 54, proposed | STM32, FPGA, U6 HyperRAM, flash, clocks and support, 8 mm above MAIN |
 | TOP | 185.25 × 32 | FLEX 01–06 and Main L at 26.5 mm pitch |
 | BOT | 185.25 × 32 | FLEX 07–12 and Main R at 26.5 mm pitch |
-| NET | 27.5 × 30.4 | Upright NETWORK next to antenna and indicator |
+| NET | 27.5 × 32.25 | Upright NETWORK; front board edge aligns to the panel datum |
 | USB | 38 × 26 | COMPUTER and HOST at 21.5 mm pitch. Check retention, protection, cable clearance and board interconnects. |
 | HP | 38 × 30 | Horizontal jack and level board. W03 and W04 exit from HP to MAIN. |
 | RPS | Purchased module | [RPS-65-24 interface](../../hardware/studio/RPS/BETTY-RPS.kicad_pro), AC-derived DC to MAIN J109 over W09 |

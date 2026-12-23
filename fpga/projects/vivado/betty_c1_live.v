@@ -108,17 +108,41 @@ module betty_c1_live(
     // Raw diagnostic levels, asynchronous to core. Never used as decoded
     // symbols, link indications or mixer permissions. Retain every C1 input.
     // J19 is an MRCC in bank 15 with all five front PHY inputs.
-    // Share one regional clock between IDDR capture and packet RAM writes.
-    // The global clock tree consumed the receive hold margin in run 04.
+    // Buffer each physical input once. Both the diagnostic sampler and
+    // the receiver's IDELAY inputs consume the buffered levels.
+    wire [4:0] front_rx_pins = {NET_RX_CTRL,NET_RX_D3,NET_RX_D2,NET_RX_D1,NET_RX_D0};
+    wire [4:0] front_rx_levels;
     wire front_rx_clk,front_capture_clk;
+    wire idelay_ref_buf,idelay_ready;
 `ifdef SYNTHESIS
     wire front_rx_pad;
+    wire idelay_feedback,idelay_feedback_buf,idelay_ref,idelay_locked;
+    MMCME2_BASE #(
+        .BANDWIDTH("OPTIMIZED"),.CLKIN1_PERIOD(8.000),
+        .DIVCLK_DIVIDE(1),.CLKFBOUT_MULT_F(8.000),
+        .CLKOUT0_DIVIDE_F(5.000),.STARTUP_WAIT("FALSE")
+    ) input_delay_clock (
+        .CLKIN1(CORE_CLK),.CLKFBIN(idelay_feedback_buf),.RST(RESET),
+        .PWRDWN(1'b0),.CLKFBOUT(idelay_feedback),.CLKOUT0(idelay_ref),
+        .LOCKED(idelay_locked)
+    );
+    BUFG input_delay_feedback_buf (.I(idelay_feedback),.O(idelay_feedback_buf));
+    BUFG input_delay_reference_buf (.I(idelay_ref),.O(idelay_ref_buf));
+    (* IODELAY_GROUP="C1_NET_RX" *)
+    IDELAYCTRL #(.SIM_DEVICE("7SERIES")) receive_delay_control (
+        .REFCLK(idelay_ref_buf),.RST(!idelay_locked),.RDY(idelay_ready));
     IBUF front_rx_input (.I(NET_RX_CLK), .O(front_rx_pad));
+    genvar lane;
+    generate for (lane=0; lane<5; lane=lane+1) begin: front_rx_inputs
+        IBUF input_buffer (.I(front_rx_pins[lane]), .O(front_rx_levels[lane]));
+    end endgenerate
     // Keep only the five bank 15 IDDRs on the low-latency I/O clock.
     BUFIO front_rx_io (.I(front_rx_pad), .O(front_capture_clk));
     BUFR #(.BUFR_DIVIDE("BYPASS"), .SIM_DEVICE("7SERIES")) front_rx_region (
         .I(front_rx_pad), .CE(1'b1), .CLR(1'b0), .O(front_rx_clk));
 `else
+    assign idelay_ready = 1'b1;
+    assign front_rx_levels = front_rx_pins;
     assign front_capture_clk = NET_RX_CLK;
     assign front_rx_clk = NET_RX_CLK;
 `endif
@@ -131,7 +155,7 @@ module betty_c1_live(
     always @(posedge CORE_CLK) begin
         sense0<=readback; sense<=sense0;
         pads0<={spare_sai,SYNC_IN,
-            NET_INT_N,front_rx_clk,NET_RX_CTRL,NET_RX_D3,NET_RX_D2,NET_RX_D1,NET_RX_D0,
+            NET_INT_N,front_rx_clk,front_rx_levels,
             LA_INT_N,LA_RX_CLK,LA_RX_CTRL,LA_RX_D3,LA_RX_D2,LA_RX_D1,LA_RX_D0,
             LB_INT_N,LB_RX_CLK,LB_RX_CTRL,LB_RX_D3,LB_RX_D2,LB_RX_D1,LB_RX_D0};
         pads<=pads0;
@@ -158,7 +182,8 @@ module betty_c1_live(
         else if(session) session_left<=session_left-1'b1;
     end
     rgmii_rx front_rx(front_rx_clk,front_capture_clk,CORE_CLK,hard_reset || !net_up,
-        {NET_RX_D3,NET_RX_D2,NET_RX_D1,NET_RX_D0},NET_RX_CTRL,net_rx,net_in,);
+        idelay_ready,
+        front_rx_levels[3:0],front_rx_levels[4],net_rx,net_in,);
     rgmii_tx front_tx(CORE_CLK,hard_reset || !net_up,net_tx,net_out,
         NET_GTX_CLK,NET_TX_CTRL,{NET_TX_D3,NET_TX_D2,NET_TX_D1,NET_TX_D0});
     wire [31:0] mailbox={net_up,session,net_up && net_writable,

@@ -23,7 +23,7 @@ run loop rgmii_loop_tb "${loop[@]}"
 run stream rgmii_loop_tb -Prgmii_loop_tb.LIVE=1 "${loop[@]}"
 if [[ -n ${XILINX_VIVADO:-} ]]; then
     src="$XILINX_VIVADO/data/verilog/src"
-    cells=(-DSYNTHESIS -s glbl "$src/glbl.v" "$src/unisims/IDDR.v")
+    cells=(-DSYNTHESIS -s glbl "$src/glbl.v" "$src/unisims/IDDR.v" "$src/unisims/IDELAYE2.v")
     run receive_ddr rgmii_rx_tb "${cells[@]}"
     run loop_ddr rgmii_loop_tb "${loop[@]}" "${cells[@]}" "$src/unisims/ODDR.v"
     run stream_ddr rgmii_loop_tb -Prgmii_loop_tb.LIVE=1 "${loop[@]}" "${cells[@]}" "$src/unisims/ODDR.v"

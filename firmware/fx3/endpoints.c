@@ -88,13 +88,16 @@ static uint32_t epoch;
 
 // Configuration changes invalidate the previous grant even when the host
 // selects identical alternates after a bus reset. Zero means no HS/SS link.
-uint32_t fx_device_configuration(void)
+uint32_t fx_device_configuration(unsigned *negotiated)
 {
+    if (negotiated) *negotiated=FX_NONE;
     uint32_t token=configuration;
     if (!token) return 0;
     CyU3PUSBSpeed_t speed=CyU3PUsbGetSpeed();
-    return (speed==CY_U3P_HIGH_SPEED || speed==CY_U3P_SUPER_SPEED) &&
-           token==configuration ? token : 0;
+    if (token!=configuration ||
+        (speed!=CY_U3P_HIGH_SPEED && speed!=CY_U3P_SUPER_SPEED)) return 0;
+    if (negotiated) *negotiated=speed==CY_U3P_SUPER_SPEED ? FX_SUPER : FX_HIGH;
+    return token;
 }
 static struct fx_session session;
 static struct fx_boundary boundary;

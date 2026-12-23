@@ -37,14 +37,46 @@
 	)
 	(setup
 		(stackup
-		(layer "F.Cu" (type "copper") (thickness 0.035))
-		(layer "dielectric 1" (type "prepreg") (thickness 0.2104) (material "FR4 7628"))
-		(layer "In1.Cu" (type "copper") (thickness 0.0152))
-		(layer "dielectric 2" (type "core") (thickness 1.065) (material "FR4"))
-		(layer "In2.Cu" (type "copper") (thickness 0.0152))
-		(layer "dielectric 3" (type "prepreg") (thickness 0.2104) (material "FR4 7628"))
-		(layer "B.Cu" (type "copper") (thickness 0.035))
-		(dielectric_constraints no))
+			(layer "F.Cu"
+				(type "copper")
+				(thickness 0.035)
+			)
+			(layer "dielectric 1"
+				(type "prepreg")
+				(thickness 0.2104)
+				(material "FR4 7628")
+				(epsilon_r 4.5)
+				(loss_tangent 0.02)
+			)
+			(layer "In1.Cu"
+				(type "copper")
+				(thickness 0.0152)
+			)
+			(layer "dielectric 2"
+				(type "core")
+				(thickness 1.065)
+				(material "FR4")
+				(epsilon_r 4.5)
+				(loss_tangent 0.02)
+			)
+			(layer "In2.Cu"
+				(type "copper")
+				(thickness 0.0152)
+			)
+			(layer "dielectric 3"
+				(type "prepreg")
+				(thickness 0.2104)
+				(material "FR4 7628")
+				(epsilon_r 4.5)
+				(loss_tangent 0.02)
+			)
+			(layer "B.Cu"
+				(type "copper")
+				(thickness 0.035)
+			)
+			(copper_finish "None")
+			(dielectric_constraints no)
+		)
 		(pad_to_mask_clearance 0)
 		(allow_soldermask_bridges_in_footprints no)
 		(tenting
@@ -158,6 +190,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -169,6 +202,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -180,6 +214,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -324,17 +359,7 @@
 			(uuid "a92ae2c7-1ac9-47e5-a811-54b0d36dc928")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../3dmodels/NE8FBH-M-Gb.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
+		(model "${KIPRJMOD}/../3dmodels/NE8FBH-M-Gb.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 	)
 	(footprint "Connector_JST:JST_ZH_B9B-ZR_1x09_P1.50mm_Vertical"
 		(locked yes)
@@ -408,6 +433,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -419,6 +445,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -1026,7 +1053,7 @@
 		(uuid "eedd3c3c-54b8-42bf-9051-ec074b949bb5")
 	)
 	(gr_line
-		(start 134.75 110.199999)
+		(start 134.75 112.05)
 		(end 134.75 79.8)
 		(stroke
 			(width 0.05)
@@ -1037,7 +1064,7 @@
 	)
 	(gr_line
 		(start 162.25 79.8)
-		(end 162.25 110.199999)
+		(end 162.25 112.05)
 		(stroke
 			(width 0.05)
 			(type default)
@@ -1046,8 +1073,8 @@
 		(uuid "4638dece-3196-4101-bcdb-b87ccef78bef")
 	)
 	(gr_line
-		(start 162.25 110.199999)
-		(end 134.75 110.199999)
+		(start 162.25 112.05)
+		(end 134.75 112.05)
 		(stroke
 			(width 0.05)
 			(type default)

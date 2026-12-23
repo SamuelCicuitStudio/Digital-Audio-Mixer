@@ -4,7 +4,6 @@
 #include "cyu3system.h"
 #include "cyu3os.h"
 #include "cyu3error.h"
-#include "cyu3usb.h"
 
 static CyU3PThread audio_thread,bus_thread;
 static uint32_t audio_stack[1024] __attribute__((aligned(32)));
@@ -56,12 +55,15 @@ static void audio_loop(uint32_t unused)
         struct fx_lease result;
         bool got=CyU3PQueueReceive(&replies,&result,CYU3P_NO_WAIT)==CY_U3P_SUCCESS;
         uint32_t now=CyU3PGetTime();
-        uint32_t token=runtime.port.state==FX_CONNECTED ? fx_device_configuration() : 0;
+        unsigned speed=FX_NONE;
+        uint32_t token=runtime.port.state==FX_CONNECTED ? fx_device_configuration(&speed) : 0;
         fx_worker_step(&runtime,&board,now,token,got ? &result : NULL);
         if (!board.vbus_present()) continue;
-        if (runtime.port.state!=FX_CONNECTED) token=0;
+        if (runtime.port.state!=FX_CONNECTED) {
+            token=0;
+            speed=FX_NONE;
+        }
         struct queued_request q={.queued_ms=now};
-        unsigned speed=token ? (CyU3PUsbGetSpeed()==CY_U3P_SUPER_SPEED ? FX_SUPER : FX_HIGH) : FX_NONE;
         if (fx_worker_request(&runtime,now,token,speed,&q.request) &&
             CyU3PQueueSend(&requests,&q,CYU3P_NO_WAIT)!=CY_U3P_SUCCESS) {
             runtime.pending=false;

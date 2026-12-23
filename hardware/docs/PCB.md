@@ -10,7 +10,7 @@
 | --- | --- | ---: | --- |
 | [MAIN](../studio/MAIN/BETTY-MAIN.kicad_pcb) | 142 × 92 with two rear reliefs | 6 | Audio, converters, radio, PHYs, DC power and supervision. [73 parts and eight mounts](../studio/MAIN/locations.csv). |
 | [CORE](../studio/CORE/BETTY-CORE.kicad_pcb) | 72 × 54 | 10 | STM32, FPGA, local memories, support, programming headers, clocks and translation. [78 parts and four mounts](../studio/CORE/locations.csv). |
-| NET | 27.5 × 30.4 | 4 | Flange-mounted front Ethernet with W05 to MAIN J105. |
+| NET | 27.5 × 32.25 | 4 | Front edge meets the NETWORK panel datum; the NE8FBH locating holes stay inside the board. W05 goes to MAIN J105. |
 | USB | 38 × 26 | Review | Two side-by-side USB-C receptacles. Keep COMPUTER input and HOST output separate. |
 | HP | 38 × 30 | 2 | Shared PHONES and LEVEL board. W03 to J103 and W04 to J104. |
 | TOP and BOT | 185.25 × 32 each | 2 | Six FLEX sockets and one Main output per row. |

@@ -19,7 +19,7 @@ def rows(key):
 def coordinates():
     boards = {b["id"]: b for b in rows("sizes")}
     assert set(boards) == {"MAIN", "CORE", "TOP", "BOT", "NET", "USB", "HP"}
-    assert math.isclose(sum(float(b["blank_mm2"]) for b in boards.values()), 31772)
+    assert math.isclose(sum(float(b["blank_mm2"]) for b in boards.values()), 31822.875)
     ports = rows("connectors")
     mounts = rows("mounts")
     assert len(ports) == 53 and len(mounts) == 55

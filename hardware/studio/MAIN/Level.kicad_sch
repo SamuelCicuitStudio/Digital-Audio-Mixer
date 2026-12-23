@@ -1,68 +1,2710 @@
 (kicad_sch
-  (version 20260306)
-  (generator "traceforge")
-  (uuid "a28a7f6a-a554-5755-a285-a526a86310ef")
-  (paper "A4")
-  (title_block (title "Operator controls / LEVEL and rear Wi-Fi setup") (rev "C2"))
-  (lib_symbols (symbol "SCStudio_Passive:TF_C" (pin_numbers (hide yes)) (pin_names (offset 0) (hide yes)) (exclude_from_sim no) (in_bom yes) (on_board yes) (property "Reference" "C" (at 0.0 5.08 0) (effects (font (size 1.27 1.27)))) (property "Value" "TF_C" (at 0.0 -5.08 0) (effects (font (size 1.27 1.27)))) (symbol "TF_C_0_1" (polyline (pts (xy -1.27 0.3937) (xy 1.27 0.3937)) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy -1.27 -0.3937) (xy 1.27 -0.3937)) (stroke (width 0.254) (type default)) (fill (type none)))) (symbol "TF_C_1_1" (pin passive line (at 0.0 2.54 270) (length 2.1463) (name "1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.016 1.016))))) (pin passive line (at 0.0 -2.54 90) (length 2.1463) (name "2" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.016 1.016))))))) (symbol "SCStudio_Passive:TF_R" (pin_numbers (hide yes)) (pin_names (offset 0) (hide yes)) (exclude_from_sim no) (in_bom yes) (on_board yes) (property "Reference" "R" (at 0.0 5.08 0) (effects (font (size 1.27 1.27)))) (property "Value" "TF_R" (at 0.0 -5.08 0) (effects (font (size 1.27 1.27)))) (symbol "TF_R_0_1" (polyline (pts (xy -0.6985 1.6764) (xy 0.6985 1.6764) (xy 0.6985 -1.6764) (xy -0.6985 -1.6764) (xy -0.6985 1.6764)) (stroke (width 0.254) (type default)) (fill (type background)))) (symbol "TF_R_1_1" (pin passive line (at 0.0 2.54 270) (length 0.8636) (name "1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.016 1.016))))) (pin passive line (at 0.0 -2.54 90) (length 0.8636) (name "2" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.016 1.016))))))) (symbol "SCStudio_Power:Rail" (power global) (pin_numbers (hide yes)) (pin_names (offset 0) (hide yes)) (exclude_from_sim no) (in_bom no) (on_board no) (property "Reference" "#PWR" (at 0.0 5.08 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "Rail" (at 0.0 -5.08 0) (effects (font (size 1.27 1.27)))) (symbol "Rail_0_1" (polyline (pts (xy 0.0 0.0) (xy 0.0 2.794)) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy -1.016 1.27) (xy 0.0 2.794) (xy 1.016 1.27)) (stroke (width 0.254) (type default)) (fill (type none)))) (symbol "Rail_1_1" (pin power_in line (at 0.0 0.0 90) (length 0.0) (name "Rail" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.016 1.016))))))) (symbol "SCStudio_Power:Return" (power global) (pin_numbers (hide yes)) (pin_names (offset 0) (hide yes)) (exclude_from_sim no) (in_bom no) (on_board no) (property "Reference" "#PWR" (at 0.0 5.08 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "Return" (at 0.0 -5.08 0) (effects (font (size 1.27 1.27)))) (symbol "Return_0_1" (polyline (pts (xy 0.0 0.0) (xy 0.0 -1.27) (xy -1.397 -1.27) (xy 0.0 -2.7305) (xy 1.397 -1.27) (xy 0.0 -1.27)) (stroke (width 0.254) (type default)) (fill (type none)))) (symbol "Return_1_1" (pin power_in line (at 0.0 0.0 270) (length 0.0) (name "Return" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.016 1.016))))))) (symbol "Studio_Connector:Conn_01x03" (pin_names (offset 1.016) (hide yes)) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (duplicate_pin_numbers_are_jumpers no) (property "Reference" "J" (at 0 5.08 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Value" "Conn_01x03" (at 0 -5.08 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "ki_keywords" "connector" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "ki_fp_filters" "Connector*:*_1x??_*" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (symbol "Conn_01x03_1_1" (rectangle (start -1.27 3.81) (end 1.27 -3.81) (stroke (width 0.254) (type default)) (fill (type background))) (rectangle (start -1.27 2.667) (end 0 2.413) (stroke (width 0.1524) (type default)) (fill (type none))) (rectangle (start -1.27 0.127) (end 0 -0.127) (stroke (width 0.1524) (type default)) (fill (type none))) (rectangle (start -1.27 -2.413) (end 0 -2.667) (stroke (width 0.1524) (type default)) (fill (type none))) (pin passive line (at -5.08 2.54 0) (length 3.81) (name "Pin_1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at -5.08 0 0) (length 3.81) (name "Pin_2" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))) (pin passive line (at -5.08 -2.54 0) (length 3.81) (name "Pin_3" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))) (embedded_fonts no)) (symbol "Studio:SW1_PushNO" (pin_numbers (hide yes)) (pin_names (hide yes)) (exclude_from_sim no) (in_bom yes) (on_board yes) (property "Reference" "SW" (at 0.0 7.62 0) (effects (font (size 1.27 1.27)))) (property "Value" "EVQP7A01P" (at 0.0 3.81 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Button_Switch_SMD:SW_SPST_EVQP7A" (at 0.0 0.0 0) (hide yes) (effects (font (size 1.27 1.27)))) (symbol "SW1_PushNO_1_1" (polyline (pts (xy -3.81 1.651) (xy 3.81 1.651)) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy -1.27 3.81) (xy 1.27 3.81)) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy 0.0 3.81) (xy 0.0 1.651)) (stroke (width 0.254) (type default)) (fill (type none))) (circle (center -3.81 0.0) (radius 0.44) (stroke (width 0.254) (type default)) (fill (type none))) (pin passive line (at -6.35 0.0 0) (length 2.54) (name "A" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.016 1.016))))) (circle (center 3.81 0.0) (radius 0.44) (stroke (width 0.254) (type default)) (fill (type none))) (pin passive line (at 6.35 0.0 180) (length 2.54) (name "B" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.016 1.016))))))))
-  (text "Operator controls / LEVEL and rear Wi-Fi setup" (at 16.51 18 0) (effects (font (size 3.56 3.56) (bold yes)) (justify left)) (uuid "93793673-b859-5fd6-9293-d69fa335fa0e"))
-  (polyline (pts (xy 16.51 25) (xy 280.49 25)) (stroke (width 0.32) (type solid) (color 48 99 125 1)) (uuid "6d2b286c-728b-52cf-a378-c924e29c7a62"))
-  (rectangle (start 52.07 41.91) (end 147.32 147.32) (stroke (width 0.2) (type dash) (color 111 141 151 1)) (fill (type none)) (uuid "72afb192-0071-5060-b986-2484a8f825d6"))
-  (text "W04 / LEVEL filter to CORE" (at 55.88 46.99 0) (effects (font (size 2.03 2.03) (bold yes)) (justify left)) (uuid "26c33445-97bf-5f0f-83ea-ef706334473d"))
-  (polyline (pts (xy 55.88 50.8) (xy 143.51 50.8)) (stroke (width 0.32) (type solid) (color 48 99 125 1)) (uuid "eb597981-8b93-5261-8365-79937b5e6c43"))
-  (text "J104" (at 55.88 137.16 0) (effects (font (size 1.4 1.4)) (justify left)) (uuid "02fc9b4d-40d1-5fbc-9e7d-d127081eae04"))
-  (text "  - PCB   HP J3.2 through W04 to LEVEL_ADC via the CORE array." (at 55.88 142.24 0) (effects (font (size 1.4 1.4)) (justify left)) (uuid "b71a6125-97fa-5d37-900d-63325d85944f"))
-  (symbol (lib_id "Studio_Connector:Conn_01x03") (at 59.69 95.25 0) (mirror y) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "73a0d6cb-7e11-50a0-b2de-f16aed6631aa") (property "Reference" "J104" (at 59.69 85.09 0) (effects (font (size 1.27 1.27)))) (property "Value" "B3B-ZR" (at 59.69 87.63 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Connector_JST:JST_ZH_B3B-ZR_1x03_P1.50mm_Vertical" (at 59.69 95.25 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)" (at 59.69 95.25 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Manufacturer" "JST" (at 59.69 95.25 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "MPN" "B3B-ZR" (at 59.69 95.25 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/eZH.pdf" (at 59.69 95.25 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "fd7d2a90-fa09-5bd4-a9e1-68aa11b112bc")) (pin "2" (uuid "9cd06bdd-7151-5835-a957-dab725849d6e")) (pin "3" (uuid "1414267b-661c-570a-8974-1ef09f70df05")) (instances (project "BETTY-MAIN" (path "/8d95a259-e8d8-512d-990d-0686561d92c7/d94492e2-6973-5805-809a-f22698d03681/88cedade-f011-50df-9add-27cf3e02ffe9" (reference "J104") (unit 1)))))
-  (wire (pts (xy 64.77 92.71) (xy 69.85 92.71)) (stroke (width 0) (type default)) (uuid "91d20971-f8f3-5b69-8482-84953514e4de"))
-  (wire (pts (xy 69.85 92.71) (xy 69.85 73.66)) (stroke (width 0) (type default)) (uuid "3341bcbd-cff4-5987-b6c0-d8cb0de6d099"))
-  (wire (pts (xy 69.85 73.66) (xy 90.17 73.66)) (stroke (width 0) (type default)) (uuid "2b131463-e532-51ad-9027-e9aa22ae8b07"))
-  (label "LEVEL_LOW" (at 72.39 73.66 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "46f05b92-724d-5de1-800d-017541bcbefb"))
-  (symbol (lib_id "SCStudio_Passive:TF_R") (at 92.71 73.66 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "586e6753-3ffc-547a-a890-901b6a3aba9e") (property "Reference" "R227" (at 92.71 55.88 90) (effects (font (size 1.27 1.27)))) (property "Value" "0R" (at 92.71 58.42 90) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 92.71 73.66 90) (hide yes) (effects (font (size 1.27 1.27)))) (property "Manufacturer" "Yageo" (at 92.71 73.66 90) (hide yes) (effects (font (size 1.27 1.27)))) (property "MPN" "RC0603JR-070RL" (at 92.71 73.66 90) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "https://yageogroup.com/download/specsheet/RC0603JR-070RL" (at 92.71 73.66 90) (hide yes) (effects (font (size 1.27 1.27)))) (property "Package" "0603" (at 92.71 73.66 90) (hide yes) (effects (font (size 1.27 1.27)))) (property "Tolerance" "5%" (at 92.71 66.04 90) (effects (font (size 1.27 1.27)))) (property "Power" "0.1W" (at 92.71 68.58 90) (effects (font (size 1.27 1.27)))) (property "Voltage" "75V" (at 92.71 71.12 90) (effects (font (size 1.27 1.27)))) (property "Current" "1A" (at 92.71 60.96 90) (effects (font (size 1.27 1.27)))) (property "Resistance limit" "<50mOhm" (at 92.71 63.5 90) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "91debdc2-d6f6-56a2-b88e-cfea3fec5adc")) (pin "2" (uuid "a00dd321-8570-5dbc-8301-035042ff62e0")) (instances (project "BETTY-MAIN" (path "/8d95a259-e8d8-512d-990d-0686561d92c7/d94492e2-6973-5805-809a-f22698d03681/88cedade-f011-50df-9add-27cf3e02ffe9" (reference "R227") (unit 1)))))
-  (wire (pts (xy 95.25 73.66) (xy 101.6 73.66)) (stroke (width 0) (type default)) (uuid "5f3b05a7-1723-5ec5-b763-acea9b8fb5d6"))
-  (wire (pts (xy 101.6 73.66) (xy 101.6 76.2)) (stroke (width 0) (type default)) (uuid "b6097e53-f302-5b6a-a0bf-8df67e0592fd"))
-  (symbol (lib_id "SCStudio_Power:Return") (at 101.6 76.2 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "4030a4f0-451c-5ae1-9e5a-7dbed122fa39") (property "Reference" "#PWR1120" (at 101.6 76.2 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 101.6 81.28 0) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "dc1aaa0e-3602-5448-94fe-fc4001d89ff4")) (instances (project "BETTY-MAIN" (path "/8d95a259-e8d8-512d-990d-0686561d92c7/d94492e2-6973-5805-809a-f22698d03681/88cedade-f011-50df-9add-27cf3e02ffe9" (reference "#PWR1120") (unit 1)))))
-  (wire (pts (xy 64.77 97.79) (xy 69.85 97.79)) (stroke (width 0) (type default)) (uuid "a2e5ab08-e6f1-58db-a58c-17ab93cccbbf"))
-  (wire (pts (xy 69.85 97.79) (xy 69.85 121.92)) (stroke (width 0) (type default)) (uuid "6f0b5577-892c-5a02-973c-e2495d9b92fe"))
-  (wire (pts (xy 69.85 121.92) (xy 90.17 121.92)) (stroke (width 0) (type default)) (uuid "6345e5a3-a8ab-5ee2-8237-5ee7a6fb15ed"))
-  (label "LEVEL_REF" (at 72.39 121.92 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "572df447-b43f-5d48-95de-dc6a3fb8312a"))
-  (symbol (lib_id "SCStudio_Passive:TF_R") (at 92.71 121.92 270) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "1e807f81-3dd6-5b22-92e0-203bc3e64ff8") (property "Reference" "R228" (at 92.71 104.14 90) (effects (font (size 1.27 1.27)))) (property "Value" "0R" (at 92.71 106.68 90) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 92.71 121.92 90) (hide yes) (effects (font (size 1.27 1.27)))) (property "Manufacturer" "Yageo" (at 92.71 121.92 90) (hide yes) (effects (font (size 1.27 1.27)))) (property "MPN" "RC0603JR-070RL" (at 92.71 121.92 90) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "https://yageogroup.com/download/specsheet/RC0603JR-070RL" (at 92.71 121.92 90) (hide yes) (effects (font (size 1.27 1.27)))) (property "Package" "0603" (at 92.71 121.92 90) (hide yes) (effects (font (size 1.27 1.27)))) (property "Tolerance" "5%" (at 92.71 114.3 90) (effects (font (size 1.27 1.27)))) (property "Power" "0.1W" (at 92.71 116.84 90) (effects (font (size 1.27 1.27)))) (property "Voltage" "75V" (at 92.71 119.38 90) (effects (font (size 1.27 1.27)))) (property "Current" "1A" (at 92.71 109.22 90) (effects (font (size 1.27 1.27)))) (property "Resistance limit" "<50mOhm" (at 92.71 111.76 90) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "0e4cfefe-7979-56cf-93cb-ed3c9bc76d30")) (pin "2" (uuid "d942f80e-458c-5b80-a7d3-ae94b4685706")) (instances (project "BETTY-MAIN" (path "/8d95a259-e8d8-512d-990d-0686561d92c7/d94492e2-6973-5805-809a-f22698d03681/88cedade-f011-50df-9add-27cf3e02ffe9" (reference "R228") (unit 1)))))
-  (wire (pts (xy 95.25 121.92) (xy 101.6 121.92)) (stroke (width 0) (type default)) (uuid "8a79c63a-58ca-5e7b-86cf-c648d3cf193a"))
-  (wire (pts (xy 101.6 121.92) (xy 101.6 119.38)) (stroke (width 0) (type default)) (uuid "3a962c9d-441a-5249-8b91-7eb88ce28a38"))
-  (symbol (lib_id "SCStudio_Power:Rail") (at 101.6 119.38 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "86b79c66-fa34-5ffc-a5d1-47eb8555bbe9") (property "Reference" "#PWR1121" (at 101.6 119.38 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "3V3_A" (at 101.6 114.3 0) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "324289c0-4105-590a-9579-7cc9d7fc50e0")) (instances (project "BETTY-MAIN" (path "/8d95a259-e8d8-512d-990d-0686561d92c7/d94492e2-6973-5805-809a-f22698d03681/88cedade-f011-50df-9add-27cf3e02ffe9" (reference "#PWR1121") (unit 1)))))
-  (wire (pts (xy 64.77 95.25) (xy 110.49 95.25)) (stroke (width 0) (type default)) (uuid "0da9590f-4a96-522e-a2ac-9dd3cc9c35aa"))
-  (label "LEVEL_WIPER" (at 73.66 95.25 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "ef74307f-997b-503e-b48b-93065fb61c2c"))
-  (symbol (lib_id "SCStudio_Passive:TF_R") (at 113.03 95.25 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "7feba55b-1f11-557b-b842-82062e334e22") (property "Reference" "R229" (at 113.03 82.55 90) (effects (font (size 1.27 1.27)))) (property "Value" "1K" (at 113.03 85.09 90) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 113.03 95.25 90) (hide yes) (effects (font (size 1.27 1.27)))) (property "Manufacturer" "Yageo" (at 113.03 95.25 90) (hide yes) (effects (font (size 1.27 1.27)))) (property "MPN" "RC0603FR-071KL" (at 113.03 95.25 90) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "https://yageogroup.com/download/specsheet/RC0603FR-071KL" (at 113.03 95.25 90) (hide yes) (effects (font (size 1.27 1.27)))) (property "Package" "0603" (at 113.03 95.25 90) (hide yes) (effects (font (size 1.27 1.27)))) (property "Tolerance" "1%" (at 113.03 87.63 90) (effects (font (size 1.27 1.27)))) (property "Power" "0.1W" (at 113.03 90.17 90) (effects (font (size 1.27 1.27)))) (property "Voltage" "75V" (at 113.03 92.71 90) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "e8d09101-870a-5b4b-993c-342cdfbc7fbf")) (pin "2" (uuid "57cd92de-3ca6-5bd1-9641-5f3fe3435ea0")) (instances (project "BETTY-MAIN" (path "/8d95a259-e8d8-512d-990d-0686561d92c7/d94492e2-6973-5805-809a-f22698d03681/88cedade-f011-50df-9add-27cf3e02ffe9" (reference "R229") (unit 1)))))
-  (wire (pts (xy 115.57 95.25) (xy 125.73 95.25)) (stroke (width 0) (type default)) (uuid "7b1cab97-4843-582f-84a4-9a20af28c022"))
-  (junction (at 125.73 95.25) (diameter 0) (color 0 0 0 0) (uuid "25b3408c-5fe6-5448-9c6c-c07dd46f914e"))
-  (wire (pts (xy 125.73 95.25) (xy 125.73 100.33)) (stroke (width 0) (type default)) (uuid "64eb7f08-8bb2-5573-a6ff-a831125552cb"))
-  (symbol (lib_id "SCStudio_Passive:TF_C") (at 125.73 102.87 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "2a8bc276-05c4-5750-a3f2-402c788fdc36") (property "Reference" "C345" (at 128.27 97.79 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "100n" (at 128.27 100.33 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 125.73 102.87 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Manufacturer" "Yageo" (at 125.73 102.87 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "MPN" "CC0603KRX7R9BB104" (at 125.73 102.87 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104" (at 125.73 102.87 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Package" "0603" (at 125.73 102.87 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Tolerance" "10%" (at 128.27 102.87 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Dielectric" "X7R" (at 128.27 107.95 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Voltage" "50V" (at 128.27 105.41 0) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "1add6d4f-cb50-570d-afae-c6ffac2c7f56")) (pin "2" (uuid "fd19b3d7-e217-5608-99e6-987249602607")) (instances (project "BETTY-MAIN" (path "/8d95a259-e8d8-512d-990d-0686561d92c7/d94492e2-6973-5805-809a-f22698d03681/88cedade-f011-50df-9add-27cf3e02ffe9" (reference "C345") (unit 1)))))
-  (wire (pts (xy 125.73 105.41) (xy 125.73 107.95)) (stroke (width 0) (type default)) (uuid "a2194fa7-281e-5c93-9318-10beedb62e00"))
-  (symbol (lib_id "SCStudio_Power:Return") (at 125.73 107.95 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "00cbe698-22bb-509b-8f46-62e04371a444") (property "Reference" "#PWR1122" (at 125.73 107.95 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 125.73 113.03 0) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "e10226d6-d5f4-52e9-909c-20a448c1f4c7")) (instances (project "BETTY-MAIN" (path "/8d95a259-e8d8-512d-990d-0686561d92c7/d94492e2-6973-5805-809a-f22698d03681/88cedade-f011-50df-9add-27cf3e02ffe9" (reference "#PWR1122") (unit 1)))))
-  (wire (pts (xy 125.73 95.25) (xy 132.08 95.25)) (stroke (width 0) (type default)) (uuid "bbea05a4-a94a-5f5d-99db-55ae4b572c26"))
-  (hierarchical_label "LEVEL_ADC" (shape passive) (at 132.08 95.25 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "7db3ae22-98ef-5c3d-9fdf-f6cfe55d7269"))
-  (text "HP J3.2 to J301 F10 and CORE U2 M1. Keep C345 at R229." (exclude_from_sim no) (at 57.15 132.08 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "f526532c-1d4a-5ab2-acb3-2a61b0f4b921"))
-  (rectangle (start 153.67 41.91) (end 242.57 113.03) (stroke (width 0.2) (type dash) (color 111 141 151 1)) (fill (type none)) (uuid "8aa28fba-66a5-5413-b2a2-869666b39805"))
-  (text "Rear Wi-Fi setup" (at 157.48 46.99 0) (effects (font (size 2.03 2.03) (bold yes)) (justify left)) (uuid "fc24527f-b3d2-5cba-ad79-f3cbc4ff5f42"))
-  (polyline (pts (xy 157.48 50.8) (xy 238.76 50.8)) (stroke (width 0.32) (type solid) (color 48 99 125 1)) (uuid "ec24c3b6-40bb-5768-9375-a4d73f40ccc4"))
-  (text "SW1" (at 157.48 97.79 0) (effects (font (size 1.4 1.4)) (justify left)) (uuid "ab31bcbf-8973-5e5e-a611-0d9137c44296"))
-  (text "  - PCB   Rear setup access. Check actuator alignment" (at 157.48 102.87 0) (effects (font (size 1.4 1.4)) (justify left)) (uuid "689f82c4-ca0d-50c2-8c68-242d4860fea3"))
-  (text "    and ESD. No MCU reset.   [C2 panel schedule]" (at 157.48 107.95 0) (effects (font (size 1.4 1.4)) (justify left)) (uuid "73c2460f-33a0-578d-a09a-79a0f9c681cb"))
-  (wire (pts (xy 179.07 73.66) (xy 172.72 73.66)) (stroke (width 0) (type default)) (uuid "d434f692-d6f2-596b-a7e3-5510afab6984"))
-  (hierarchical_label "WIFI_SETUP_N" (shape passive) (at 172.72 73.66 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "e038b0ea-e156-5c8e-9952-b154e8f2e6f4"))
-  (wire (pts (xy 179.07 73.66) (xy 194.31 73.66)) (stroke (width 0) (type default)) (uuid "9a23e03b-ec23-5178-88b8-53041528a474"))
-  (wire (pts (xy 194.31 73.66) (xy 218.44 73.66)) (stroke (width 0) (type default)) (uuid "70e85ca3-4e8c-59d9-839b-f6333f02321f"))
-  (junction (at 194.31 73.66) (diameter 0) (color 0 0 0 0) (uuid "fe36f9a4-dec0-5c53-91f3-9542cd5dd523"))
-  (wire (pts (xy 194.31 73.66) (xy 194.31 68.58)) (stroke (width 0) (type default)) (uuid "1190ceed-0645-5f85-87f4-76c1ccb78f4c"))
-  (symbol (lib_id "SCStudio_Passive:TF_R") (at 194.31 66.04 180) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e145c6f2-ba37-504d-93a7-a84ed3838156") (property "Reference" "R572" (at 196.85 60.96 0) (effects (font (size 1.27 1.27)) (justify right))) (property "Value" "10K" (at 196.85 63.5 0) (effects (font (size 1.27 1.27)) (justify right))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 194.31 66.04 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))) (property "Manufacturer" "Yageo" (at 194.31 66.04 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))) (property "MPN" "RC0603FR-0710KL" (at 194.31 66.04 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))) (property "Datasheet" "https://yageogroup.com/download/specsheet/RC0603FR-0710KL" (at 194.31 66.04 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))) (property "Package" "0603" (at 194.31 66.04 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right))) (property "Tolerance" "1%" (at 196.85 66.04 0) (effects (font (size 1.27 1.27)) (justify right))) (property "Power" "0.1W" (at 196.85 68.58 0) (effects (font (size 1.27 1.27)) (justify right))) (property "Voltage" "75V" (at 196.85 71.12 0) (effects (font (size 1.27 1.27)) (justify right))) (pin "1" (uuid "a5415a79-019e-5b8e-8c12-c2ee9f1b6e60")) (pin "2" (uuid "47e156bb-b61a-5d69-acea-ec8d503d4ea0")) (instances (project "BETTY-MAIN" (path "/8d95a259-e8d8-512d-990d-0686561d92c7/d94492e2-6973-5805-809a-f22698d03681/88cedade-f011-50df-9add-27cf3e02ffe9" (reference "R572") (unit 1)))))
-  (wire (pts (xy 194.31 63.5) (xy 194.31 60.96)) (stroke (width 0) (type default)) (uuid "0daf54fa-d79c-51a3-bcf1-f5cfe346317b"))
-  (symbol (lib_id "SCStudio_Power:Rail") (at 194.31 60.96 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "64a0e20c-9ec0-5684-8cef-2bafd38cbf74") (property "Reference" "#PWR1123" (at 194.31 60.96 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "3V3" (at 194.31 55.88 0) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "dda430d1-15b8-542e-95e4-974ddbdd4bbe")) (instances (project "BETTY-MAIN" (path "/8d95a259-e8d8-512d-990d-0686561d92c7/d94492e2-6973-5805-809a-f22698d03681/88cedade-f011-50df-9add-27cf3e02ffe9" (reference "#PWR1123") (unit 1)))))
-  (symbol (lib_id "Studio:SW1_PushNO") (at 224.79 73.66 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "dd729632-dee3-56a4-a1da-c89178cb90e7") (property "Reference" "SW1" (at 224.79 63.5 0) (effects (font (size 1.27 1.27)))) (property "Value" "EVQP7A01P" (at 224.79 66.04 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Button_Switch_SMD:SW_SPST_EVQP7A" (at 224.79 73.66 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Manufacturer" "Panasonic" (at 224.79 73.66 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "MPN" "EVQP7A01P" (at 224.79 73.66 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "https://na.industrial.panasonic.com/products/switches-encoders-interface-devices/switches/series/79247/model/79335" (at 224.79 73.66 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Contact" "SPST normally open" (at 224.79 73.66 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Travel" "0.2 mm" (at 224.79 73.66 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Force" "2.2 N" (at 224.79 73.66 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Rating" "10 uA at 2 V to 50 mA at 12 V" (at 224.79 73.66 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "6584212b-9b9c-582f-a352-84371436a3e8")) (pin "2" (uuid "91566073-f677-525f-ad78-da7687d315da")) (instances (project "BETTY-MAIN" (path "/8d95a259-e8d8-512d-990d-0686561d92c7/d94492e2-6973-5805-809a-f22698d03681/88cedade-f011-50df-9add-27cf3e02ffe9" (reference "SW1") (unit 1)))))
-  (wire (pts (xy 231.14 73.66) (xy 237.49 73.66)) (stroke (width 0) (type default)) (uuid "10cafb74-4638-5402-affb-22c624e64a53"))
-  (wire (pts (xy 237.49 73.66) (xy 237.49 76.2)) (stroke (width 0) (type default)) (uuid "cd2f46ea-b68f-5a6b-bff1-ea08d3a911d9"))
-  (symbol (lib_id "SCStudio_Power:Return") (at 237.49 76.2 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "1c68905f-a31c-51f8-a42c-7696be77640a") (property "Reference" "#PWR1124" (at 237.49 76.2 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 237.49 81.28 0) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "82aeb62e-63b3-5867-aae1-7fa712c375e8")) (instances (project "BETTY-MAIN" (path "/8d95a259-e8d8-512d-990d-0686561d92c7/d94492e2-6973-5805-809a-f22698d03681/88cedade-f011-50df-9add-27cf3e02ffe9" (reference "#PWR1124") (unit 1)))))
-  (text "Rear Wi-Fi recovery via J301 D39 to CORE U2 R13." (exclude_from_sim no) (at 165.1 87.63 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "ea528c7c-2f86-5d46-92dd-7a53351d3162"))
-  (text "Active low. R572 holds the line high when released." (exclude_from_sim no) (at 165.1 92.71 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "800600b9-2d68-527e-9742-8c1be147fadc"))
-  (text "SIGNALS    /    SHEET 36" (at 153.67 118.745 0) (effects (font (size 1.5 1.5) (bold yes)) (justify left)) (uuid "dd2af3fc-b5c1-5964-a733-ad6160b50b12"))
-  (polyline (pts (xy 153.67 120.65) (xy 231.32 120.65)) (stroke (width 0.32) (type solid) (color 48 99 125 1)) (uuid "3841274c-e3a5-59c2-88a1-7ea537f20ac7"))
-  (text "SHARED  p. 54  Front_Array     LEVEL_ADC, WIFI_SETUP_N" (at 153.67 124.46 0) (effects (font (size 1.4 1.4)) (justify left)) (uuid "b5c36fee-fbb6-557e-9f2e-140322c0f218"))
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "a28a7f6a-a554-5755-a285-a526a86310ef")
+	(paper "A4")
+	(title_block
+		(title "Operator controls / LEVEL and rear Wi-Fi setup")
+		(rev "C2")
+	)
+	(lib_symbols
+		(symbol "SCStudio_Passive:TF_C"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "C"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "TF_C"
+				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TF_C_0_1"
+				(polyline
+					(pts
+						(xy -1.27 0.3937) (xy 1.27 0.3937)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 -0.3937) (xy 1.27 -0.3937)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "TF_C_1_1"
+				(pin passive line
+					(at 0 2.54 270)
+					(length 2.1463)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -2.54 90)
+					(length 2.1463)
+					(name "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "SCStudio_Passive:TF_R"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "R"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "TF_R"
+				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TF_R_0_1"
+				(polyline
+					(pts
+						(xy -0.6985 1.6764) (xy 0.6985 1.6764) (xy 0.6985 -1.6764) (xy -0.6985 -1.6764) (xy -0.6985 1.6764)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "TF_R_1_1"
+				(pin passive line
+					(at 0 2.54 270)
+					(length 0.8636)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -2.54 90)
+					(length 0.8636)
+					(name "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "SCStudio_Power:Rail"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board no)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Rail"
+				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Rail_0_1"
+				(polyline
+					(pts
+						(xy -1.016 1.27) (xy 0 2.794) (xy 1.016 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 2.794)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Rail_1_1"
+				(pin power_in line
+					(at 0 0 90)
+					(length 0)
+					(name "Rail"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "SCStudio_Power:Return"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board no)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Return"
+				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Return_0_1"
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 -1.27) (xy -1.397 -1.27) (xy 0 -2.7305) (xy 1.397 -1.27) (xy 0 -1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Return_1_1"
+				(pin power_in line
+					(at 0 0 270)
+					(length 0)
+					(name "Return"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Studio:SW1_PushNO"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "SW"
+				(at 0 7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "EVQP7A01P"
+				(at 0 3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "Button_Switch_SMD:SW_SPST_EVQP7A"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "SW1_PushNO_1_1"
+				(polyline
+					(pts
+						(xy -3.81 1.651) (xy 3.81 1.651)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center -3.81 0)
+					(radius 0.44)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 3.81) (xy 1.27 3.81)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 3.81) (xy 0 1.651)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 3.81 0)
+					(radius 0.44)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -6.35 0 0)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 6.35 0 180)
+					(length 2.54)
+					(name "B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Studio_Connector:Conn_01x03"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Conn_01x03"
+				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Connector*:*_1x??_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Conn_01x03_1_1"
+				(rectangle
+					(start -1.27 3.81)
+					(end 1.27 -3.81)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(rectangle
+					(start -1.27 2.667)
+					(end 0 2.413)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -2.413)
+					(end 0 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 2.54 0)
+					(length 3.81)
+					(name "Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "Pin_2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -2.54 0)
+					(length 3.81)
+					(name "Pin_3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(rectangle
+		(start 52.07 41.91)
+		(end 147.32 147.32)
+		(stroke
+			(width 0.2)
+			(type dash)
+			(color 111 141 151 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "72afb192-0071-5060-b986-2484a8f825d6")
+	)
+	(rectangle
+		(start 153.67 41.91)
+		(end 242.57 113.03)
+		(stroke
+			(width 0.2)
+			(type dash)
+			(color 111 141 151 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "8aa28fba-66a5-5413-b2a2-869666b39805")
+	)
+	(text "J104"
+		(exclude_from_sim no)
+		(at 55.88 137.16 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left)
+		)
+		(uuid "02fc9b4d-40d1-5fbc-9e7d-d127081eae04")
+	)
+	(text "W04 / LEVEL filter to CORE"
+		(exclude_from_sim no)
+		(at 55.88 46.99 0)
+		(effects
+			(font
+				(size 2.03 2.03)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "26c33445-97bf-5f0f-83ea-ef706334473d")
+	)
+	(text "  - PCB   Rear setup access. Check actuator alignment"
+		(exclude_from_sim no)
+		(at 157.48 102.87 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left)
+		)
+		(uuid "689f82c4-ca0d-50c2-8c68-242d4860fea3")
+	)
+	(text "    and ESD. No MCU reset.   [C2 panel schedule]"
+		(exclude_from_sim no)
+		(at 157.48 107.95 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left)
+		)
+		(uuid "73c2460f-33a0-578d-a09a-79a0f9c681cb")
+	)
+	(text "Active low. R572 holds the line high when released."
+		(exclude_from_sim no)
+		(at 165.1 92.71 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "800600b9-2d68-527e-9742-8c1be147fadc")
+	)
+	(text "Operator controls / LEVEL and rear Wi-Fi setup"
+		(exclude_from_sim no)
+		(at 16.51 18 0)
+		(effects
+			(font
+				(size 3.56 3.56)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "93793673-b859-5fd6-9293-d69fa335fa0e")
+	)
+	(text "SW1"
+		(exclude_from_sim no)
+		(at 157.48 97.79 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left)
+		)
+		(uuid "ab31bcbf-8973-5e5e-a611-0d9137c44296")
+	)
+	(text "SHARED  p. 54  Front_Array     LEVEL_ADC, WIFI_SETUP_N"
+		(exclude_from_sim no)
+		(at 153.67 124.46 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left)
+		)
+		(uuid "b5c36fee-fbb6-557e-9f2e-140322c0f218")
+	)
+	(text "  - PCB   HP J3.2 through W04 to LEVEL_ADC via the CORE array."
+		(exclude_from_sim no)
+		(at 55.88 142.24 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left)
+		)
+		(uuid "b71a6125-97fa-5d37-900d-63325d85944f")
+	)
+	(text "SIGNALS    /    SHEET 36"
+		(exclude_from_sim no)
+		(at 153.67 118.745 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "dd2af3fc-b5c1-5964-a733-ad6160b50b12")
+	)
+	(text "Rear Wi-Fi recovery via J301 D39 to CORE U2 R13."
+		(exclude_from_sim no)
+		(at 165.1 87.63 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ea528c7c-2f86-5d46-92dd-7a53351d3162")
+	)
+	(text "HP J3.2 to J301 F10 and CORE U2 M1. Keep C345 at R229."
+		(exclude_from_sim no)
+		(at 57.15 132.08 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f526532c-1d4a-5ab2-acb3-2a61b0f4b921")
+	)
+	(text "Rear Wi-Fi setup"
+		(exclude_from_sim no)
+		(at 157.48 46.99 0)
+		(effects
+			(font
+				(size 2.03 2.03)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "fc24527f-b3d2-5cba-ad79-f3cbc4ff5f42")
+	)
+	(junction
+		(at 125.73 95.25)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "25b3408c-5fe6-5448-9c6c-c07dd46f914e")
+	)
+	(junction
+		(at 194.31 73.66)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "fe36f9a4-dec0-5c53-91f3-9542cd5dd523")
+	)
+	(wire
+		(pts
+			(xy 64.77 95.25) (xy 110.49 95.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0da9590f-4a96-522e-a2ac-9dd3cc9c35aa")
+	)
+	(wire
+		(pts
+			(xy 194.31 63.5) (xy 194.31 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0daf54fa-d79c-51a3-bcf1-f5cfe346317b")
+	)
+	(wire
+		(pts
+			(xy 231.14 73.66) (xy 237.49 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "10cafb74-4638-5402-affb-22c624e64a53")
+	)
+	(wire
+		(pts
+			(xy 194.31 73.66) (xy 194.31 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1190ceed-0645-5f85-87f4-76c1ccb78f4c")
+	)
+	(wire
+		(pts
+			(xy 69.85 73.66) (xy 90.17 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2b131463-e532-51ad-9027-e9aa22ae8b07")
+	)
+	(wire
+		(pts
+			(xy 69.85 92.71) (xy 69.85 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3341bcbd-cff4-5987-b6c0-d8cb0de6d099")
+	)
+	(polyline
+		(pts
+			(xy 153.67 120.65) (xy 231.32 120.65)
+		)
+		(stroke
+			(width 0.32)
+			(type solid)
+			(color 48 99 125 1)
+		)
+		(uuid "3841274c-e3a5-59c2-88a1-7ea537f20ac7")
+	)
+	(wire
+		(pts
+			(xy 101.6 121.92) (xy 101.6 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3a962c9d-441a-5249-8b91-7eb88ce28a38")
+	)
+	(wire
+		(pts
+			(xy 95.25 73.66) (xy 101.6 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5f3b05a7-1723-5ec5-b763-acea9b8fb5d6")
+	)
+	(wire
+		(pts
+			(xy 69.85 121.92) (xy 90.17 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6345e5a3-a8ab-5ee2-8237-5ee7a6fb15ed")
+	)
+	(wire
+		(pts
+			(xy 125.73 95.25) (xy 125.73 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "64eb7f08-8bb2-5573-a6ff-a831125552cb")
+	)
+	(polyline
+		(pts
+			(xy 16.51 25) (xy 280.49 25)
+		)
+		(stroke
+			(width 0.32)
+			(type solid)
+			(color 48 99 125 1)
+		)
+		(uuid "6d2b286c-728b-52cf-a378-c924e29c7a62")
+	)
+	(wire
+		(pts
+			(xy 69.85 97.79) (xy 69.85 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6f0b5577-892c-5a02-973c-e2495d9b92fe")
+	)
+	(wire
+		(pts
+			(xy 194.31 73.66) (xy 218.44 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "70e85ca3-4e8c-59d9-839b-f6333f02321f")
+	)
+	(wire
+		(pts
+			(xy 115.57 95.25) (xy 125.73 95.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7b1cab97-4843-582f-84a4-9a20af28c022")
+	)
+	(wire
+		(pts
+			(xy 95.25 121.92) (xy 101.6 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8a79c63a-58ca-5e7b-86cf-c648d3cf193a")
+	)
+	(wire
+		(pts
+			(xy 64.77 92.71) (xy 69.85 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "91d20971-f8f3-5b69-8482-84953514e4de")
+	)
+	(wire
+		(pts
+			(xy 125.73 105.41) (xy 125.73 107.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a2194fa7-281e-5c93-9318-10beedb62e00")
+	)
+	(wire
+		(pts
+			(xy 64.77 97.79) (xy 69.85 97.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a2e5ab08-e6f1-58db-a58c-17ab93cccbbf")
+	)
+	(wire
+		(pts
+			(xy 101.6 73.66) (xy 101.6 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b6097e53-f302-5b6a-a0bf-8df67e0592fd")
+	)
+	(wire
+		(pts
+			(xy 125.73 95.25) (xy 132.08 95.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bbea05a4-a94a-5f5d-99db-55ae4b572c26")
+	)
+	(wire
+		(pts
+			(xy 237.49 73.66) (xy 237.49 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cd2f46ea-b68f-5a6b-bff1-ea08d3a911d9")
+	)
+	(wire
+		(pts
+			(xy 172.72 73.66) (xy 194.31 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d434f692-d6f2-596b-a7e3-5510afab6984")
+	)
+	(polyline
+		(pts
+			(xy 55.88 50.8) (xy 143.51 50.8)
+		)
+		(stroke
+			(width 0.32)
+			(type solid)
+			(color 48 99 125 1)
+		)
+		(uuid "eb597981-8b93-5261-8365-79937b5e6c43")
+	)
+	(polyline
+		(pts
+			(xy 157.48 50.8) (xy 238.76 50.8)
+		)
+		(stroke
+			(width 0.32)
+			(type solid)
+			(color 48 99 125 1)
+		)
+		(uuid "ec24c3b6-40bb-5768-9375-a4d73f40ccc4")
+	)
+	(label "LEVEL_LOW"
+		(at 72.39 73.66 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "46f05b92-724d-5de1-800d-017541bcbefb")
+	)
+	(label "LEVEL_REF"
+		(at 72.39 121.92 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "572df447-b43f-5d48-95de-dc6a3fb8312a")
+	)
+	(label "LEVEL_WIPER"
+		(at 73.66 95.25 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ef74307f-997b-503e-b48b-93065fb61c2c")
+	)
+	(hierarchical_label "LEVEL_ADC"
+		(shape passive)
+		(at 132.08 95.25 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "7db3ae22-98ef-5c3d-9fdf-f6cfe55d7269")
+	)
+	(hierarchical_label "WIFI_SETUP_N"
+		(shape passive)
+		(at 172.72 73.66 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "e038b0ea-e156-5c8e-9952-b154e8f2e6f4")
+	)
+	(symbol
+		(lib_id "SCStudio_Power:Return")
+		(at 125.73 107.95 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "00cbe698-22bb-509b-8f46-62e04371a444")
+		(property "Reference" "#PWR1122"
+			(at 125.73 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 125.73 113.03 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 125.73 107.95 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 125.73 107.95 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 125.73 107.95 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e10226d6-d5f4-52e9-909c-20a448c1f4c7")
+		)
+		(instances
+			(project "BETTY-MAIN"
+				(path "/8d95a259-e8d8-512d-990d-0686561d92c7/d94492e2-6973-5805-809a-f22698d03681/88cedade-f011-50df-9add-27cf3e02ffe9"
+					(reference "#PWR1122")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SCStudio_Power:Return")
+		(at 237.49 76.2 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1c68905f-a31c-51f8-a42c-7696be77640a")
+		(property "Reference" "#PWR1124"
+			(at 237.49 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 237.49 81.28 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 237.49 76.2 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 237.49 76.2 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 237.49 76.2 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "82aeb62e-63b3-5867-aae1-7fa712c375e8")
+		)
+		(instances
+			(project "BETTY-MAIN"
+				(path "/8d95a259-e8d8-512d-990d-0686561d92c7/d94492e2-6973-5805-809a-f22698d03681/88cedade-f011-50df-9add-27cf3e02ffe9"
+					(reference "#PWR1124")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SCStudio_Passive:TF_R")
+		(at 92.71 121.92 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1e807f81-3dd6-5b22-92e0-203bc3e64ff8")
+		(property "Reference" "R228"
+			(at 92.71 104.14 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0R"
+			(at 92.71 106.68 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 92.71 121.92 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://yageogroup.com/download/specsheet/RC0603JR-070RL"
+			(at 92.71 121.92 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 92.71 121.92 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 92.71 121.92 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603JR-070RL"
+			(at 92.71 121.92 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "0603"
+			(at 92.71 121.92 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Tolerance" "5%"
+			(at 92.71 114.3 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power" "0.1W"
+			(at 92.71 116.84 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "75V"
+			(at 92.71 119.38 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Current" "1A"
+			(at 92.71 109.22 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Resistance limit" "<50mOhm"
+			(at 92.71 111.76 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0e4cfefe-7979-56cf-93cb-ed3c9bc76d30")
+		)
+		(pin "2"
+			(uuid "d942f80e-458c-5b80-a7d3-ae94b4685706")
+		)
+		(instances
+			(project "BETTY-MAIN"
+				(path "/8d95a259-e8d8-512d-990d-0686561d92c7/d94492e2-6973-5805-809a-f22698d03681/88cedade-f011-50df-9add-27cf3e02ffe9"
+					(reference "R228")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SCStudio_Passive:TF_C")
+		(at 125.73 102.87 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "2a8bc276-05c4-5750-a3f2-402c788fdc36")
+		(property "Reference" "C345"
+			(at 128.27 97.79 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100n"
+			(at 128.27 100.33 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 125.73 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104"
+			(at 125.73 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Description" ""
+			(at 125.73 102.87 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 125.73 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 125.73 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Package" "0603"
+			(at 125.73 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Tolerance" "10%"
+			(at 128.27 102.87 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Dielectric" "X7R"
+			(at 128.27 107.95 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Voltage" "50V"
+			(at 128.27 105.41 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "1"
+			(uuid "1add6d4f-cb50-570d-afae-c6ffac2c7f56")
+		)
+		(pin "2"
+			(uuid "fd19b3d7-e217-5608-99e6-987249602607")
+		)
+		(instances
+			(project "BETTY-MAIN"
+				(path "/8d95a259-e8d8-512d-990d-0686561d92c7/d94492e2-6973-5805-809a-f22698d03681/88cedade-f011-50df-9add-27cf3e02ffe9"
+					(reference "C345")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SCStudio_Power:Return")
+		(at 101.6 76.2 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4030a4f0-451c-5ae1-9e5a-7dbed122fa39")
+		(property "Reference" "#PWR1120"
+			(at 101.6 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 101.6 81.28 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 101.6 76.2 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 101.6 76.2 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 101.6 76.2 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "dc1aaa0e-3602-5448-94fe-fc4001d89ff4")
+		)
+		(instances
+			(project "BETTY-MAIN"
+				(path "/8d95a259-e8d8-512d-990d-0686561d92c7/d94492e2-6973-5805-809a-f22698d03681/88cedade-f011-50df-9add-27cf3e02ffe9"
+					(reference "#PWR1120")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SCStudio_Passive:TF_R")
+		(at 92.71 73.66 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "586e6753-3ffc-547a-a890-901b6a3aba9e")
+		(property "Reference" "R227"
+			(at 92.71 55.88 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0R"
+			(at 92.71 58.42 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 92.71 73.66 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://yageogroup.com/download/specsheet/RC0603JR-070RL"
+			(at 92.71 73.66 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 92.71 73.66 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 92.71 73.66 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603JR-070RL"
+			(at 92.71 73.66 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "0603"
+			(at 92.71 73.66 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Tolerance" "5%"
+			(at 92.71 66.04 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power" "0.1W"
+			(at 92.71 68.58 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "75V"
+			(at 92.71 71.12 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Current" "1A"
+			(at 92.71 60.96 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Resistance limit" "<50mOhm"
+			(at 92.71 63.5 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "91debdc2-d6f6-56a2-b88e-cfea3fec5adc")
+		)
+		(pin "2"
+			(uuid "a00dd321-8570-5dbc-8301-035042ff62e0")
+		)
+		(instances
+			(project "BETTY-MAIN"
+				(path "/8d95a259-e8d8-512d-990d-0686561d92c7/d94492e2-6973-5805-809a-f22698d03681/88cedade-f011-50df-9add-27cf3e02ffe9"
+					(reference "R227")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SCStudio_Power:Rail")
+		(at 194.31 60.96 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "64a0e20c-9ec0-5684-8cef-2bafd38cbf74")
+		(property "Reference" "#PWR1123"
+			(at 194.31 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "3V3"
+			(at 194.31 55.88 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 194.31 60.96 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 194.31 60.96 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 194.31 60.96 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "dda430d1-15b8-542e-95e4-974ddbdd4bbe")
+		)
+		(instances
+			(project "BETTY-MAIN"
+				(path "/8d95a259-e8d8-512d-990d-0686561d92c7/d94492e2-6973-5805-809a-f22698d03681/88cedade-f011-50df-9add-27cf3e02ffe9"
+					(reference "#PWR1123")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Studio_Connector:Conn_01x03")
+		(at 59.69 95.25 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "73a0d6cb-7e11-50a0-b2de-f16aed6631aa")
+		(property "Reference" "J104"
+			(at 59.69 85.09 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "B3B-ZR"
+			(at 59.69 87.63 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_JST:JST_ZH_B3B-ZR_1x03_P1.50mm_Vertical"
+			(at 59.69 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/eZH.pdf"
+			(at 59.69 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 59.69 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "JST"
+			(at 59.69 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "B3B-ZR"
+			(at 59.69 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "fd7d2a90-fa09-5bd4-a9e1-68aa11b112bc")
+		)
+		(pin "2"
+			(uuid "9cd06bdd-7151-5835-a957-dab725849d6e")
+		)
+		(pin "3"
+			(uuid "1414267b-661c-570a-8974-1ef09f70df05")
+		)
+		(instances
+			(project "BETTY-MAIN"
+				(path "/8d95a259-e8d8-512d-990d-0686561d92c7/d94492e2-6973-5805-809a-f22698d03681/88cedade-f011-50df-9add-27cf3e02ffe9"
+					(reference "J104")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SCStudio_Passive:TF_R")
+		(at 113.03 95.25 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7feba55b-1f11-557b-b842-82062e334e22")
+		(property "Reference" "R229"
+			(at 113.03 82.55 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1K"
+			(at 113.03 85.09 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 113.03 95.25 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://yageogroup.com/download/specsheet/RC0603FR-071KL"
+			(at 113.03 95.25 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 113.03 95.25 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 113.03 95.25 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-071KL"
+			(at 113.03 95.25 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "0603"
+			(at 113.03 95.25 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Tolerance" "1%"
+			(at 113.03 87.63 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Power" "0.1W"
+			(at 113.03 90.17 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "75V"
+			(at 113.03 92.71 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e8d09101-870a-5b4b-993c-342cdfbc7fbf")
+		)
+		(pin "2"
+			(uuid "57cd92de-3ca6-5bd1-9641-5f3fe3435ea0")
+		)
+		(instances
+			(project "BETTY-MAIN"
+				(path "/8d95a259-e8d8-512d-990d-0686561d92c7/d94492e2-6973-5805-809a-f22698d03681/88cedade-f011-50df-9add-27cf3e02ffe9"
+					(reference "R229")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SCStudio_Power:Rail")
+		(at 101.6 119.38 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "86b79c66-fa34-5ffc-a5d1-47eb8555bbe9")
+		(property "Reference" "#PWR1121"
+			(at 101.6 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "3V3_A"
+			(at 101.6 114.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 101.6 119.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 101.6 119.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 101.6 119.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "324289c0-4105-590a-9579-7cc9d7fc50e0")
+		)
+		(instances
+			(project "BETTY-MAIN"
+				(path "/8d95a259-e8d8-512d-990d-0686561d92c7/d94492e2-6973-5805-809a-f22698d03681/88cedade-f011-50df-9add-27cf3e02ffe9"
+					(reference "#PWR1121")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Studio:SW1_PushNO")
+		(at 224.79 73.66 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "dd729632-dee3-56a4-a1da-c89178cb90e7")
+		(property "Reference" "SW1"
+			(at 224.79 63.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "EVQP7A01P"
+			(at 224.79 66.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Button_Switch_SMD:SW_SPST_EVQP7A"
+			(at 224.79 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://na.industrial.panasonic.com/products/switches-encoders-interface-devices/switches/series/79247/model/79335"
+			(at 224.79 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 224.79 73.66 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Panasonic"
+			(at 224.79 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "EVQP7A01P"
+			(at 224.79 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Contact" "SPST normally open"
+			(at 224.79 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Travel" "0.2 mm"
+			(at 224.79 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Force" "2.2 N"
+			(at 224.79 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Rating" "10 uA at 2 V to 50 mA at 12 V"
+			(at 224.79 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6584212b-9b9c-582f-a352-84371436a3e8")
+		)
+		(pin "2"
+			(uuid "91566073-f677-525f-ad78-da7687d315da")
+		)
+		(instances
+			(project "BETTY-MAIN"
+				(path "/8d95a259-e8d8-512d-990d-0686561d92c7/d94492e2-6973-5805-809a-f22698d03681/88cedade-f011-50df-9add-27cf3e02ffe9"
+					(reference "SW1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SCStudio_Passive:TF_R")
+		(at 194.31 66.04 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e145c6f2-ba37-504d-93a7-a84ed3838156")
+		(property "Reference" "R572"
+			(at 196.85 60.96 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "10K"
+			(at 196.85 63.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 194.31 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Datasheet" "https://yageogroup.com/download/specsheet/RC0603FR-0710KL"
+			(at 194.31 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Description" ""
+			(at 194.31 66.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 194.31 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "MPN" "RC0603FR-0710KL"
+			(at 194.31 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Package" "0603"
+			(at 194.31 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Tolerance" "1%"
+			(at 196.85 66.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Power" "0.1W"
+			(at 196.85 68.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Voltage" "75V"
+			(at 196.85 71.12 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "1"
+			(uuid "a5415a79-019e-5b8e-8c12-c2ee9f1b6e60")
+		)
+		(pin "2"
+			(uuid "47e156bb-b61a-5d69-acea-ec8d503d4ea0")
+		)
+		(instances
+			(project "BETTY-MAIN"
+				(path "/8d95a259-e8d8-512d-990d-0686561d92c7/d94492e2-6973-5805-809a-f22698d03681/88cedade-f011-50df-9add-27cf3e02ffe9"
+					(reference "R572")
+					(unit 1)
+				)
+			)
+		)
+	)
 )

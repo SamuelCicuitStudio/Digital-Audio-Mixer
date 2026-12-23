@@ -74,6 +74,8 @@ The device worker checks that a blank identity fails. The [host test](test_descr
 
 Start the SDK USB driver before calling `betty_fx3_register`. Keep the link detached until all registrations and endpoint handlers are ready. On registration failure stop the driver before reuse. The driver retains descriptor pointers. Stop it before changing profile, power declaration or identity. The shared current declaration covers both speeds and must fit the High Speed field. Account for PD separately.
 
+The FX3 worker samples the negotiated speed between two reads of the USB configuration token. A changed token, Full Speed or an unknown speed produces no configured request. Before servicing a configured audio lease it compares both the token and speed against the live link. A mismatch stops the session and requires fresh authorization. The [worker tests](test_attach.c) exercise a High Speed renewal, a SuperSpeed lease, reset during service and a speed change with an unchanged token. Physical fallback still needs a provisioned board, a real VBUS observation and host testing.
+
 ## Computer audio profiles
 
 [UAC2 configuration](uac2.c) uses one fixed boot clock and two independent streaming interfaces. Alternate zero consumes no bandwidth. Alternate one enables asynchronous PCM. Playback endpoint 0x01 uses explicit feedback on 0x82. Capture uses 0x81. Each service interval is 125 µs. Feedback uses four little-endian bytes in 16.16 samples per interval. See [Windows USB Audio 2.0 requirements](https://learn.microsoft.com/en-us/windows-hardware/drivers/audio/usb-2-0-audio-drivers).

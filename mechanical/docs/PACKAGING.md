@@ -77,7 +77,7 @@ The [C1 schedule](../tables/board-sizes.csv) uses X right, D back and Y up. See 
 | MAIN | 142 × 92 | Rear carrier, Y 25.85–27.45, stepped edge at the LINK brackets |
 | CORE | 72 × 54 | 8 mm above MAIN, two 300-contact arrays and four fasteners |
 | TOP and BOT | 185.25 × 32 each | 26.5 mm pitch and 5.70 mm between boards |
-| NET | 27.5 × 30.4 | Front top shelf with NETWORK |
+| NET | 27.5 × 32.25 | Front top shelf with NETWORK; front edge meets panel datum |
 | USB | 38 × 26 | Two receptacles, underside W08 and a 10.7 mm square bridge reserve |
 | HP | 38 × 30 | Horizontal board with pin-down jack, RV1, W03 and W04 |
 

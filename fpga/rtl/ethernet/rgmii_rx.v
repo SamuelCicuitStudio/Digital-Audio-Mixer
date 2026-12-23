@@ -3,7 +3,7 @@
 // Gigabit only. Supply a buffered, phase-aligned PHY clock. The supervisor
 // must assert clear on loss of link, speed change or management reset.
 module rgmii_rx(
-    input wire rx_clk, capture_clk, core_clk, clear,
+    input wire rx_clk, capture_clk, core_clk, clear, delay_ready,
     input wire [3:0] rxd,
     input wire rx_ctl,
     output reg valid,
@@ -11,15 +11,24 @@ module rgmii_rx(
     output reg dropped_rx
 );
     wire rx_rst,core_rst;
-    reset_release release_rx(rx_clk,clear,rx_rst);
+    reset_release release_rx(rx_clk,clear || !delay_ready,rx_rst);
     reset_release release_core(core_clk,clear,core_rst);
     wire [4:0] pads={rx_ctl,rxd};
 `ifdef SYNTHESIS
-    wire [4:0] rising,falling;
+    wire [4:0] rising,falling,delayed_pads;
     genvar i;
     generate for(i=0;i<5;i=i+1) begin: input_ddr
+        (* IODELAY_GROUP="C1_NET_RX" *)
+        IDELAYE2 #(.CINVCTRL_SEL("FALSE"),.DELAY_SRC("IDATAIN"),
+            .HIGH_PERFORMANCE_MODE("TRUE"),.IDELAY_TYPE("FIXED"),
+            .IDELAY_VALUE(16),.PIPE_SEL("FALSE"),
+            .REFCLK_FREQUENCY(200.0),.SIGNAL_PATTERN("DATA")) align_data(
+            .C(1'b0),.CE(1'b0),.CINVCTRL(1'b0),.CNTVALUEIN(5'b0),
+            .DATAIN(1'b0),.IDATAIN(pads[i]),.INC(1'b0),.LD(1'b0),
+            .LDPIPEEN(1'b0),.REGRST(1'b0),.DATAOUT(delayed_pads[i]),
+            .CNTVALUEOUT());
         IDDR #(.DDR_CLK_EDGE("SAME_EDGE_PIPELINED"),.SRTYPE("ASYNC")) capture(
-            .C(capture_clk),.CE(1'b1),.D(pads[i]),.R(rx_rst),.S(1'b0),
+            .C(capture_clk),.CE(1'b1),.D(delayed_pads[i]),.R(rx_rst),.S(1'b0),
             .Q1(rising[i]),.Q2(falling[i]));
     end endgenerate
 `else

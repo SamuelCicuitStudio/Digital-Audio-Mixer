@@ -28,6 +28,10 @@ The live timing audit covers six clocks including NETWORK receive and transmit. 
 | ADC_BCLK, ADC_FS, ADC_SD0/1 | Converter clock domain | 12.288 or 24.576 MHz at 48 or 96 kHz. A one-bit pulse precedes the first MSB. Each lane carries eight 32-bit slots with 24 payload bits. |
 | DAC_SD0/1 | U1 | Falling-edge transmit in the converter domain. Lane 0 carries FLEX 01–08. Lane 1 carries FLEX 09–12, Main L/R and cue L/R. |
 | USB_BCLK, USB_FS, USB_PLAY0/1, USB_REC0/1 | U40 clock, U43 frame marker, U2 and U1 data | Accessory audio only. HOST uses the first stereo pair. PLAY1 is available for a continuity check. |
+
+### Ethernet receive input delay
+
+The five DP83867 receive signals enter through the bank 15 I/O resources and feed IDDRs clocked by RXC through BUFIO. The routed C3 implementation found five hold failures because the shortest data paths did not match the inserted regional clock delay. C1 now inserts 16 calibrated IDELAY taps on NET_RX_D0 through D3 and NET_RX_CTRL, grouped with one IDELAYCTRL. A 200 MHz reference comes from a dedicated MMCM at 125 MHz × 8 ÷ 5. RX capture stays disabled until the MMCM and IDELAYCTRL report ready. The provisional board input-delay constraints remain unchanged. Recheck hold and setup after routing and retain the pin-level PHY/FPGA measurements as the final timing authority.
 | SUP_CS_N, SUP_SCK, SUP_MOSI, SUP_MISO | U2 SPI1 and U1 | Mode 0, MSB first, oversampled in the core domain. Do not clock SCK above 7.8125 MHz. The IOC target is 3.125 MHz. |
 | RESET, HW_MUTE, AUDIO_PERMIT and supervisor flags | Independent hardware and supervisor | Synchronize status into the core. Reset, lost permission or loss of frame lock clears the converter bridge. Independent hardware must still inhibit the analog path. |
 

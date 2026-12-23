@@ -35,10 +35,24 @@
 	)
 	(setup
 		(stackup
-		(layer "F.Cu" (type "copper") (thickness 0.035))
-		(layer "dielectric 1" (type "core") (thickness 1.53) (material "FR4"))
-		(layer "B.Cu" (type "copper") (thickness 0.035))
-		(dielectric_constraints no))
+			(layer "F.Cu"
+				(type "copper")
+				(thickness 0.035)
+			)
+			(layer "dielectric 1"
+				(type "core")
+				(thickness 1.53)
+				(material "FR4")
+				(epsilon_r 4.5)
+				(loss_tangent 0.02)
+			)
+			(layer "B.Cu"
+				(type "copper")
+				(thickness 0.035)
+			)
+			(copper_finish "None")
+			(dielectric_constraints no)
+		)
 		(pad_to_mask_clearance 0)
 		(allow_soldermask_bridges_in_footprints no)
 		(tenting
@@ -4548,7 +4562,7 @@
 		(descr "Combo A series, 3 pole XLR female receptacle with 6.35mm (1/4in) stereo jack, horizontal PCB mount, https://www.neutrik.com/en/product/ncj6fa-h")
 		(tags "neutrik jack combo a")
 		(property "Reference" "J4"
-			(at 9.015 -7 270)
+			(at 9.015 -7 90)
 			(layer "F.SilkS")
 			(uuid "7165b85a-c6aa-4e9b-a8f5-62812869bd2a")
 			(effects
@@ -4559,7 +4573,7 @@
 			)
 		)
 		(property "Value" "NCJ6FA-H"
-			(at 9.015 21 270)
+			(at 9.015 21 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "12e1bad3-e5e3-48d3-803a-e810509fa935")
@@ -5076,7 +5090,7 @@
 			(uuid "428c370e-c960-48de-8408-67cf0891b49e")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 15.265 6.985 270)
+			(at 15.265 6.985 90)
 			(layer "F.Fab")
 			(uuid "ef29233f-2d5c-469b-9f44-cfb1b61a4844")
 			(effects

@@ -1,136 +1,3248 @@
 (kicad_sch
-  (version 20260306)
-  (generator "traceforge")
-  (uuid "5dee23b5-b3ea-59fe-8743-ff0389e2bdb2")
-  (paper "A4" portrait)
-  (title_block (title "FLEX 04-06 and MAIN L") (rev "C1"))
-  (lib_symbols (symbol "SCStudio_Power:Return" (power global) (pin_numbers (hide yes)) (pin_names (offset 0) (hide yes)) (exclude_from_sim no) (in_bom no) (on_board no) (property "Reference" "#PWR" (at 0.0 5.08 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "Return" (at 0.0 -5.08 0) (effects (font (size 1.27 1.27)))) (symbol "Return_0_1" (polyline (pts (xy 0.0 0.0) (xy 0.0 -1.27) (xy -1.397 -1.27) (xy 0.0 -2.7305) (xy 1.397 -1.27) (xy 0.0 -1.27)) (stroke (width 0.254) (type default)) (fill (type none)))) (symbol "Return_1_1" (pin power_in line (at 0.0 0.0 270) (length 0.0) (name "Return" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.016 1.016))))))) (symbol "Studio_Connector:NC3MAH_0b07d04abed4" (pin_names (hide yes)) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (duplicate_pin_numbers_are_jumpers no) (property "Reference" "J" (at 0 8.89 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Value" "XLR3_Ground" (at 0 6.35 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "XLR Connector, Male or Female, 3 Pins, Discrete Ground Pin" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "ki_keywords" "xlr connector" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "ki_fp_filters" "Jack*XLR*" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (symbol "NC3MAH_0b07d04abed4_0_1" (polyline (pts (xy -5.08 0) (xy -4.572 0)) (stroke (width 0) (type default)) (fill (type none))) (circle (center -3.556 0) (radius 1.016) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy -2.54 -5.08) (xy -2.54 -4.445)) (stroke (width 0) (type default)) (fill (type none))) (circle (center 0 0) (radius 5.08) (stroke (width 0) (type default)) (fill (type background))) (circle (center 0 -3.556) (radius 1.016) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 0 -5.08) (xy 0 -4.572)) (stroke (width 0) (type default)) (fill (type none))) (circle (center 3.556 0) (radius 1.016) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 5.08 0) (xy 4.572 0)) (stroke (width 0) (type default)) (fill (type none))) (text "1" (at -3.556 1.778 0) (effects (font (size 1.016 1.016) (bold yes)))) (text "3" (at 0 -1.778 0) (effects (font (size 1.016 1.016) (bold yes)))) (text "2" (at 3.556 1.778 0) (effects (font (size 1.016 1.016) (bold yes)))) (pin passive line (at -7.62 0 0) (length 2.54) (name "" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at 7.62 0 180) (length 2.54) (name "" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))) (pin passive line (at 0 -7.62 90) (length 2.54) (name "" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))) (symbol "NC3MAH_0b07d04abed4_1_1" (pin passive line (at -2.54 -7.62 90) (length 2.54) (name "" (effects (font (size 1.27 1.27)))) (number "G" (effects (font (size 1.27 1.27)))))) (embedded_fonts no)) (symbol "Studio_Connector:NCJ6FA_H_2146f60d255e" (pin_names (hide yes)) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (duplicate_pin_numbers_are_jumpers no) (property "Reference" "J" (at 0 10.16 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Value" "XLR3_AudioJack3_Combo_Ground" (at 0 7.62 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "XLR (Male or Female) and Audio Jack (Stereo / TRS) Combo Connector, Discrete Ground Pin" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "ki_keywords" "xlr connector" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "ki_fp_filters" "Jack*XLR*6.35mm*" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (symbol "NCJ6FA_H_2146f60d255e_1_1" (polyline (pts (xy -5.08 0) (xy -4.572 0)) (stroke (width 0) (type default)) (fill (type none))) (circle (center -3.556 0) (radius 1.016) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy -2.54 -5.08) (xy -2.54 -4.445)) (stroke (width 0) (type default)) (fill (type none))) (circle (center 0 0) (radius 5.08) (stroke (width 0) (type default)) (fill (type background))) (circle (center 0 -3.556) (radius 1.016) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 0 -5.08) (xy 0 -4.572)) (stroke (width 0) (type default)) (fill (type none))) (circle (center 3.556 0) (radius 1.016) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 5.08 0) (xy 4.572 0)) (stroke (width 0) (type default)) (fill (type none))) (text "1" (at -3.556 1.778 0) (effects (font (size 1.016 1.016) (bold yes)))) (text "3" (at 0 -1.778 0) (effects (font (size 1.016 1.016) (bold yes)))) (text "2" (at 3.556 1.778 0) (effects (font (size 1.016 1.016) (bold yes)))) (pin passive line (at -7.62 0 0) (length 2.54) (name "" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at 7.62 0 180) (length 2.54) (name "" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))) (pin passive line (at 0 -7.62 90) (length 2.54) (name "" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27))))) (pin passive line (at -2.54 -7.62 90) (length 2.54) (name "" (effects (font (size 1.27 1.27)))) (number "G" (effects (font (size 1.27 1.27)))))) (symbol "NCJ6FA_H_2146f60d255e_2_1" (rectangle (start -5.08 -2.54) (end -6.35 -5.08) (stroke (width 0.254) (type default)) (fill (type outline))) (polyline (pts (xy -1.905 -2.54) (xy -1.27 -3.175) (xy -0.635 -2.54) (xy -0.635 0) (xy 2.54 0)) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy 0 -2.54) (xy 0.635 -3.175) (xy 1.27 -2.54) (xy 2.54 -2.54)) (stroke (width 0.254) (type default)) (fill (type none))) (rectangle (start 2.54 3.81) (end -5.08 -5.08) (stroke (width 0.254) (type default)) (fill (type background))) (polyline (pts (xy 2.54 2.54) (xy -2.54 2.54) (xy -2.54 -2.54) (xy -3.175 -3.175) (xy -3.81 -2.54)) (stroke (width 0.254) (type default)) (fill (type none))) (pin passive line (at 5.08 0 180) (length 2.54) (name "" (effects (font (size 1.27 1.27)))) (number "R" (effects (font (size 1.27 1.27))))) (pin passive line (at 5.08 2.54 180) (length 2.54) (name "" (effects (font (size 1.27 1.27)))) (number "S" (effects (font (size 1.27 1.27))))) (pin passive line (at 5.08 -2.54 180) (length 2.54) (name "" (effects (font (size 1.27 1.27)))) (number "T" (effects (font (size 1.27 1.27)))))) (embedded_fonts no)))
-  (rectangle (start 38.1 24.13) (end 99.06 90.17) (stroke (width 0.2) (type dash) (color 111 141 151 1)) (fill (type none)) (uuid "e3c29a67-b5bd-5420-8f67-239a5d74b388"))
-  (text "MAIN L / W01.37-40" (at 41.91 29.21 0) (effects (font (size 2.03 2.03) (bold yes)) (justify left)) (uuid "d76f5f27-efb1-598b-998e-00cf6581532b"))
-  (polyline (pts (xy 41.91 33.02) (xy 95.25 33.02)) (stroke (width 0.32) (type solid) (color 48 99 125 1)) (uuid "d01a013d-d029-5579-bbc1-c8be07722399"))
-  (text "J7" (at 41.91 74.93 0) (effects (font (size 1.4 1.4)) (justify left)) (uuid "03f0bbf2-552d-53c8-8fde-817a379d9737"))
-  (text "  - PCB   Check pin 3 drill vs STEP." (at 41.91 80.01 0) (effects (font (size 1.4 1.4)) (justify left)) (uuid "d769573a-f9b6-56a8-9865-23b756584df1"))
-  (text "  - 2/3 from J101.4/3 (+/-)." (at 41.91 85.09 0) (effects (font (size 1.4 1.4)) (justify left)) (uuid "6fa26e04-9ffc-5729-9ae4-a28259187a20"))
-  (wire (pts (xy 57.15 60.96) (xy 57.15 64.77)) (stroke (width 0) (type default)) (uuid "d92ea0da-16b1-572c-bce7-292630455bd6"))
-  (symbol (lib_id "SCStudio_Power:Return") (at 57.15 64.77 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "11e34b38-9126-59e8-b784-e43b669c9b1f") (property "Reference" "#PWR0001" (at 57.15 64.77 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "CHASSIS" (at 57.15 69.85 0) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "d6566f80-3f20-5d6e-a154-eae3f5da43d8")) (instances (project "BETTY-TOP" (path "/9d9cda77-4737-5613-9dc7-60a88ba6c90c/2bec1ae4-5eae-5892-bd7f-61c314696b27" (reference "#PWR0001") (unit 1)))))
-  (wire (pts (xy 59.69 60.96) (xy 59.69 64.77)) (stroke (width 0) (type default)) (uuid "cf0069b2-a23e-51ca-9883-a42d878417b3"))
-  (wire (pts (xy 59.69 64.77) (xy 72.39 64.77)) (stroke (width 0) (type default)) (uuid "24d91afa-5298-5ac4-b18f-d7b169d2a756"))
-  (wire (pts (xy 52.07 53.34) (xy 49.53 53.34)) (stroke (width 0) (type default)) (uuid "a12aa90e-cd7e-5bfa-9a9f-4a5a4cb77ce1"))
-  (wire (pts (xy 49.53 53.34) (xy 45.72 53.34)) (stroke (width 0) (type default)) (uuid "2db2be38-1a0d-54f6-90cf-189e87ee5318"))
-  (symbol (lib_id "SCStudio_Power:Return") (at 45.72 53.34 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "4daa9278-b6ec-533b-bbe9-0e6903c2ff72") (property "Reference" "#PWR0002" (at 45.72 53.34 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "CHASSIS" (at 45.72 58.42 0) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "ad6df94a-4851-5150-b1ac-357d6244d2ff")) (instances (project "BETTY-TOP" (path "/9d9cda77-4737-5613-9dc7-60a88ba6c90c/2bec1ae4-5eae-5892-bd7f-61c314696b27" (reference "#PWR0002") (unit 1)))))
-  (wire (pts (xy 67.31 53.34) (xy 69.85 53.34)) (stroke (width 0) (type default)) (uuid "165b541a-587f-5db0-a7b4-9eceabc7ac54"))
-  (wire (pts (xy 69.85 53.34) (xy 82.55 53.34)) (stroke (width 0) (type default)) (uuid "d4e3cef7-23db-550d-be46-30e3aae5eac1"))
-  (symbol (lib_id "Studio_Connector:NC3MAH_0b07d04abed4") (at 59.69 53.34 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "981f7c8e-6f3c-52a0-af14-cd86a328917d") (property "Reference" "J7" (at 59.69 38.1 0) (effects (font (size 1.27 1.27)))) (property "Value" "NC3MAH" (at 59.69 40.64 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Connector_Audio:Jack_XLR_Neutrik_NC3MAH_Horizontal" (at 59.69 53.34 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "https://www.neutrik.com/en/product/nc3mah" (at 59.69 53.34 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "A Series, 3 pole male XLR receptacle, grounding: separate ground contact to mating connector shell and front panel, horizontal PCB mount" (at 59.69 53.34 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Manufacturer" "Neutrik" (at 59.69 53.34 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "MPN" "NC3MAH" (at 59.69 53.34 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "G" (uuid "f3b3693a-96c5-5935-9d84-d3aa1abf2e4a")) (pin "1" (uuid "5f70c508-e1c0-5777-b132-77547b07bab6")) (pin "2" (uuid "341256e6-ddac-5126-903a-aa9cb63f8462")) (pin "3" (uuid "fe0ccd87-8c06-592c-a0cb-9be29ce9250c")) (instances (project "BETTY-TOP" (path "/9d9cda77-4737-5613-9dc7-60a88ba6c90c/2bec1ae4-5eae-5892-bd7f-61c314696b27" (reference "J7") (unit 1)))))
-  (wire (pts (xy 82.55 53.34) (xy 85.09 53.34)) (stroke (width 0) (type default)) (uuid "558db9f9-04f8-5dee-8205-8be2851731e8"))
-  (hierarchical_label "MAIN_L_P" (shape passive) (at 85.09 53.34 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "d398c39b-4997-5235-a09a-649b60fea657"))
-  (wire (pts (xy 72.39 64.77) (xy 85.09 64.77)) (stroke (width 0) (type default)) (uuid "66453a6b-1df6-5f3d-a8b3-ec181256c8be"))
-  (hierarchical_label "MAIN_L_N" (shape passive) (at 85.09 64.77 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "3c5fa080-c6f3-5284-83ae-3ef535c5ef9e"))
-  (rectangle (start 105.41 24.13) (end 170.18 127.0) (stroke (width 0.2) (type dash) (color 111 141 151 1)) (fill (type none)) (uuid "58280da2-c167-5e1f-9166-719f7616b758"))
-  (text "FLEX 04 / W01.19-24" (at 109.22 29.21 0) (effects (font (size 2.03 2.03) (bold yes)) (justify left)) (uuid "d4def4e1-a2df-540e-a5a0-5aed6fff3319"))
-  (polyline (pts (xy 109.22 33.02) (xy 166.37 33.02)) (stroke (width 0.32) (type solid) (color 48 99 125 1)) (uuid "e36b6a8f-bd7f-5736-84ac-21170ee83b1b"))
-  (text "J4" (at 109.22 111.76 0) (effects (font (size 1.4 1.4)) (justify left)) (uuid "88413dea-ae8d-5fd0-a6d2-89ac04d96af1"))
-  (text "  - TRS T/R to J101.19/18" (at 109.22 116.84 0) (effects (font (size 1.4 1.4)) (justify left)) (uuid "2b0830f1-b21d-576e-8504-7ade6e6b8bea"))
-  (text "  - XLR 2/3 to J101.22/21" (at 109.22 121.92 0) (effects (font (size 1.4 1.4)) (justify left)) (uuid "6deb282a-ee5d-5f38-b2e7-edd30e47c8d8"))
-  (wire (pts (xy 127.0 60.96) (xy 127.0 64.77)) (stroke (width 0) (type default)) (uuid "6b8a59c5-fd41-54f4-862a-1176d91befb4"))
-  (wire (pts (xy 127.0 64.77) (xy 140.97 64.77)) (stroke (width 0) (type default)) (uuid "dce8a45b-8160-543c-9030-7edba3a15f9a"))
-  (wire (pts (xy 124.46 60.96) (xy 124.46 64.77)) (stroke (width 0) (type default)) (uuid "bc8b13a4-beb7-5b45-9c27-67da3fb3091b"))
-  (symbol (lib_id "SCStudio_Power:Return") (at 124.46 64.77 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "74cba7f9-0a24-5ca6-a1c2-335b69287d58") (property "Reference" "#PWR0003" (at 124.46 64.77 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "CHASSIS" (at 124.46 69.85 0) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "bc037dc4-601b-505c-a339-d8393f6d8929")) (instances (project "BETTY-TOP" (path "/9d9cda77-4737-5613-9dc7-60a88ba6c90c/2bec1ae4-5eae-5892-bd7f-61c314696b27" (reference "#PWR0003") (unit 1)))))
-  (wire (pts (xy 119.38 53.34) (xy 116.84 53.34)) (stroke (width 0) (type default)) (uuid "d9d162b4-f5ca-5d55-a9b8-e0dc65a9ff8e"))
-  (wire (pts (xy 116.84 53.34) (xy 113.03 53.34)) (stroke (width 0) (type default)) (uuid "60c06587-cad0-53d6-a82c-8e9fa757b9c8"))
-  (symbol (lib_id "SCStudio_Power:Return") (at 113.03 53.34 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "90095c27-5a3e-5b6b-ba7b-d130665edf26") (property "Reference" "#PWR0004" (at 113.03 53.34 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "CHASSIS" (at 113.03 58.42 0) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "6bc08afa-1779-5c82-a4fe-1976256b5fe6")) (instances (project "BETTY-TOP" (path "/9d9cda77-4737-5613-9dc7-60a88ba6c90c/2bec1ae4-5eae-5892-bd7f-61c314696b27" (reference "#PWR0004") (unit 1)))))
-  (wire (pts (xy 134.62 53.34) (xy 137.16 53.34)) (stroke (width 0) (type default)) (uuid "ddcbb08d-f105-5881-9df4-df86acc06e4b"))
-  (wire (pts (xy 137.16 53.34) (xy 151.13 53.34)) (stroke (width 0) (type default)) (uuid "904dfd52-2355-5584-9b9c-b7cdb16faa22"))
-  (symbol (lib_id "Studio_Connector:NCJ6FA_H_2146f60d255e") (at 127.0 53.34 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "24f73649-4428-5994-a86d-8574da943243") (property "Reference" "J4" (at 127.0 38.1 0) (effects (font (size 1.27 1.27)))) (property "Value" "NCJ6FA-H" (at 127.0 40.64 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Connector_Audio:Jack_XLR-6.35mm_Neutrik_NCJ6FA-H_Horizontal" (at 127.0 53.34 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "https://www.neutrik.com/en/product/ncj6fa-h" (at 127.0 53.34 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Combo A series, 3 pole XLR female receptacle with 6.35mm (1/4in) stereo jack, horizontal PCB mount" (at 127.0 53.34 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Manufacturer" "Neutrik" (at 127.0 53.34 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "MPN" "NCJ6FA-H" (at 127.0 53.34 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "21384691-ad9b-5ff3-8de7-93d262191604")) (pin "2" (uuid "151c8b6c-ae89-521b-b7a0-6c91de743c57")) (pin "3" (uuid "17d5fce0-73d1-5f71-be5e-978ac864a18f")) (pin "G" (uuid "1d2aaa17-e959-5e4c-a109-2b500e9655c8")) (instances (project "BETTY-TOP" (path "/9d9cda77-4737-5613-9dc7-60a88ba6c90c/2bec1ae4-5eae-5892-bd7f-61c314696b27" (reference "J4") (unit 1)))))
-  (wire (pts (xy 132.08 96.52) (xy 134.62 96.52)) (stroke (width 0) (type default)) (uuid "6b77e760-dd0a-5dc0-b79f-1fb0b9098d5a"))
-  (wire (pts (xy 134.62 96.52) (xy 134.62 88.9)) (stroke (width 0) (type default)) (uuid "00bcfca4-ee53-5b7e-9951-43e4a17eaf32"))
-  (wire (pts (xy 134.62 88.9) (xy 137.16 88.9)) (stroke (width 0) (type default)) (uuid "50bf5e35-2605-51d5-a076-3babd7fe6b72"))
-  (wire (pts (xy 137.16 88.9) (xy 140.97 88.9)) (stroke (width 0) (type default)) (uuid "013fcc11-9500-5a3a-9b08-87a281705356"))
-  (symbol (lib_id "SCStudio_Power:Return") (at 140.97 88.9 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "bee9efdc-92e4-5f0a-b15f-8df07fc0a861") (property "Reference" "#PWR0005" (at 140.97 88.9 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 140.97 93.98 0) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "332592d8-4733-5582-b5c4-5bf8a08d4c6d")) (instances (project "BETTY-TOP" (path "/9d9cda77-4737-5613-9dc7-60a88ba6c90c/2bec1ae4-5eae-5892-bd7f-61c314696b27" (reference "#PWR0005") (unit 1)))))
-  (wire (pts (xy 132.08 99.06) (xy 137.16 99.06)) (stroke (width 0) (type default)) (uuid "798b9333-4c0e-5af3-8144-40c78fe0f535"))
-  (wire (pts (xy 137.16 99.06) (xy 151.13 99.06)) (stroke (width 0) (type default)) (uuid "2f2ca08d-bf78-5b6d-8319-a9f0989c9d84"))
-  (wire (pts (xy 132.08 101.6) (xy 134.62 101.6)) (stroke (width 0) (type default)) (uuid "e264d53c-15c2-50f8-afae-7f1f3e215e51"))
-  (wire (pts (xy 134.62 101.6) (xy 134.62 105.41)) (stroke (width 0) (type default)) (uuid "a1ee0bdd-273c-5f17-b797-4e1042bb95a0"))
-  (wire (pts (xy 134.62 105.41) (xy 137.16 105.41)) (stroke (width 0) (type default)) (uuid "af5a170d-f7d3-5822-9139-1977962d1565"))
-  (wire (pts (xy 137.16 105.41) (xy 151.13 105.41)) (stroke (width 0) (type default)) (uuid "d2056aaa-50bb-512d-b3a0-3acf4587cb44"))
-  (symbol (lib_id "Studio_Connector:NCJ6FA_H_2146f60d255e") (at 127.0 99.06 0) (unit 2) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "27337093-f5dc-552f-a0d6-b3a3f09e651d") (property "Reference" "J4" (at 127.0 81.28 0) (effects (font (size 1.27 1.27)))) (property "Value" "NCJ6FA-H" (at 127.0 83.82 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Connector_Audio:Jack_XLR-6.35mm_Neutrik_NCJ6FA-H_Horizontal" (at 127.0 99.06 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "https://www.neutrik.com/en/product/ncj6fa-h" (at 127.0 99.06 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Combo A series, 3 pole XLR female receptacle with 6.35mm (1/4in) stereo jack, horizontal PCB mount" (at 127.0 99.06 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Manufacturer" "Neutrik" (at 127.0 99.06 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "MPN" "NCJ6FA-H" (at 127.0 99.06 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "R" (uuid "9529c9fa-f688-5444-995e-9688548f876e")) (pin "S" (uuid "73547dd5-8798-5eee-854e-af13d36c7050")) (pin "T" (uuid "5ec443d2-e71f-5390-9693-a567c6fa801b")) (instances (project "BETTY-TOP" (path "/9d9cda77-4737-5613-9dc7-60a88ba6c90c/2bec1ae4-5eae-5892-bd7f-61c314696b27" (reference "J4") (unit 2)))))
-  (wire (pts (xy 151.13 53.34) (xy 153.67 53.34)) (stroke (width 0) (type default)) (uuid "35dfe8f3-011a-585f-9bad-9cdc9f4fc232"))
-  (hierarchical_label "F04_XLR_P" (shape passive) (at 153.67 53.34 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "2c23644b-5896-5ee5-926b-67bfe33b1208"))
-  (wire (pts (xy 140.97 64.77) (xy 153.67 64.77)) (stroke (width 0) (type default)) (uuid "03194579-5950-59f6-b8f1-46ceab0e6913"))
-  (hierarchical_label "F04_XLR_N" (shape passive) (at 153.67 64.77 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "e828227a-7969-5134-b48f-2628d8651511"))
-  (wire (pts (xy 151.13 99.06) (xy 153.67 99.06)) (stroke (width 0) (type default)) (uuid "50ca0049-bf9a-5275-bfc8-0d2dc9ba1320"))
-  (hierarchical_label "F04_TRS_N" (shape passive) (at 153.67 99.06 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "4ce46964-f8c8-59bd-89e7-88551524ca67"))
-  (wire (pts (xy 151.13 105.41) (xy 153.67 105.41)) (stroke (width 0) (type default)) (uuid "dae7c931-cd38-5abf-abc8-b78070b3b428"))
-  (hierarchical_label "F04_TRS_P" (shape passive) (at 153.67 105.41 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "ef086fb6-d321-58c3-b559-351731e649c4"))
-  (rectangle (start 36.83 135.89) (end 101.6 238.76) (stroke (width 0.2) (type dash) (color 111 141 151 1)) (fill (type none)) (uuid "627db748-d08f-58fc-a42d-14be30d95154"))
-  (text "FLEX 05 / W01.25-30" (at 40.64 140.97 0) (effects (font (size 2.03 2.03) (bold yes)) (justify left)) (uuid "88fd29ae-e0ae-5ae9-a7d5-dc64a02a5d14"))
-  (polyline (pts (xy 40.64 144.78) (xy 97.79 144.78)) (stroke (width 0.32) (type solid) (color 48 99 125 1)) (uuid "ada4f1b1-e76c-5c28-98ec-62abb2c11b88"))
-  (text "J5" (at 40.64 223.52 0) (effects (font (size 1.4 1.4)) (justify left)) (uuid "4f1159a3-ec7f-5b52-b966-5eef1e0810d7"))
-  (text "  - TRS T/R to J101.13/12" (at 40.64 228.6 0) (effects (font (size 1.4 1.4)) (justify left)) (uuid "544da908-94d8-5a0d-b6d5-e74d0dc85a6b"))
-  (text "  - XLR 2/3 to J101.16/15" (at 40.64 233.68 0) (effects (font (size 1.4 1.4)) (justify left)) (uuid "dbda0574-254d-577a-bc77-7c8b18122473"))
-  (wire (pts (xy 58.42 172.72) (xy 58.42 176.53)) (stroke (width 0) (type default)) (uuid "660388e8-a3a0-5394-bf96-c41612db8d90"))
-  (wire (pts (xy 58.42 176.53) (xy 72.39 176.53)) (stroke (width 0) (type default)) (uuid "bb7e71b1-74f3-56eb-b40b-c4eb28bb26d4"))
-  (wire (pts (xy 55.88 172.72) (xy 55.88 176.53)) (stroke (width 0) (type default)) (uuid "006856b3-e9a1-5839-abee-4c4a9bd247cc"))
-  (symbol (lib_id "SCStudio_Power:Return") (at 55.88 176.53 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "705c56f7-4298-50fc-a39c-bb751420b911") (property "Reference" "#PWR0006" (at 55.88 176.53 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "CHASSIS" (at 55.88 181.61 0) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "aa9a3e11-a4d8-5fd9-b5b4-d4d190ff7a30")) (instances (project "BETTY-TOP" (path "/9d9cda77-4737-5613-9dc7-60a88ba6c90c/2bec1ae4-5eae-5892-bd7f-61c314696b27" (reference "#PWR0006") (unit 1)))))
-  (wire (pts (xy 50.8 165.1) (xy 48.26 165.1)) (stroke (width 0) (type default)) (uuid "911b5676-cb8b-5b16-8043-7d275ee42f32"))
-  (wire (pts (xy 48.26 165.1) (xy 44.45 165.1)) (stroke (width 0) (type default)) (uuid "78b01f60-43c1-52bd-a23a-652c34e3d95b"))
-  (symbol (lib_id "SCStudio_Power:Return") (at 44.45 165.1 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "96547151-7d1c-5fca-abd2-0ec8f62509bd") (property "Reference" "#PWR0007" (at 44.45 165.1 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "CHASSIS" (at 44.45 170.18 0) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "914438e3-5c21-5864-8bc5-991ee43902a2")) (instances (project "BETTY-TOP" (path "/9d9cda77-4737-5613-9dc7-60a88ba6c90c/2bec1ae4-5eae-5892-bd7f-61c314696b27" (reference "#PWR0007") (unit 1)))))
-  (wire (pts (xy 66.04 165.1) (xy 68.58 165.1)) (stroke (width 0) (type default)) (uuid "d35713fc-f5d1-52d4-9259-abdeeebbd3b4"))
-  (wire (pts (xy 68.58 165.1) (xy 82.55 165.1)) (stroke (width 0) (type default)) (uuid "ce51c7d3-4e25-54d0-9658-99e61625b3fb"))
-  (symbol (lib_id "Studio_Connector:NCJ6FA_H_2146f60d255e") (at 58.42 165.1 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "2e13d50f-dead-5461-aaad-50b5c0d49e6f") (property "Reference" "J5" (at 58.42 149.86 0) (effects (font (size 1.27 1.27)))) (property "Value" "NCJ6FA-H" (at 58.42 152.4 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Connector_Audio:Jack_XLR-6.35mm_Neutrik_NCJ6FA-H_Horizontal" (at 58.42 165.1 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "https://www.neutrik.com/en/product/ncj6fa-h" (at 58.42 165.1 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Combo A series, 3 pole XLR female receptacle with 6.35mm (1/4in) stereo jack, horizontal PCB mount" (at 58.42 165.1 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Manufacturer" "Neutrik" (at 58.42 165.1 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "MPN" "NCJ6FA-H" (at 58.42 165.1 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "32b5d827-f1b0-57f0-acf5-523f45403b44")) (pin "2" (uuid "297dca9a-c92f-5217-a653-9b77019c8799")) (pin "3" (uuid "117ccff5-1ae7-5002-ac5c-62aa0328b2a3")) (pin "G" (uuid "7dd8001d-cbf9-559c-9a2d-3cbe4abfa7a4")) (instances (project "BETTY-TOP" (path "/9d9cda77-4737-5613-9dc7-60a88ba6c90c/2bec1ae4-5eae-5892-bd7f-61c314696b27" (reference "J5") (unit 1)))))
-  (wire (pts (xy 63.5 208.28) (xy 66.04 208.28)) (stroke (width 0) (type default)) (uuid "659d6e8d-52c9-5cb8-bbad-f9ad60cc9198"))
-  (wire (pts (xy 66.04 208.28) (xy 66.04 200.66)) (stroke (width 0) (type default)) (uuid "6ba42f6a-9260-568b-b10e-d629364559d3"))
-  (wire (pts (xy 66.04 200.66) (xy 68.58 200.66)) (stroke (width 0) (type default)) (uuid "e31e40a3-f796-5f46-9a00-8a8c05bc74ec"))
-  (wire (pts (xy 68.58 200.66) (xy 72.39 200.66)) (stroke (width 0) (type default)) (uuid "c6bf86f0-9aae-5404-9727-f1e7e4ed7b3d"))
-  (symbol (lib_id "SCStudio_Power:Return") (at 72.39 200.66 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "efb76f09-bc62-5ddd-9362-f7afadbb0b90") (property "Reference" "#PWR0008" (at 72.39 200.66 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 72.39 205.74 0) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "3a513723-70cf-5aac-b0c0-30de57dd80a9")) (instances (project "BETTY-TOP" (path "/9d9cda77-4737-5613-9dc7-60a88ba6c90c/2bec1ae4-5eae-5892-bd7f-61c314696b27" (reference "#PWR0008") (unit 1)))))
-  (wire (pts (xy 63.5 210.82) (xy 68.58 210.82)) (stroke (width 0) (type default)) (uuid "dacbb8d4-b947-57e2-b4fc-e28a7872a719"))
-  (wire (pts (xy 68.58 210.82) (xy 82.55 210.82)) (stroke (width 0) (type default)) (uuid "fd4e6968-620c-5f0a-b3aa-0649df3eeb7a"))
-  (wire (pts (xy 63.5 213.36) (xy 66.04 213.36)) (stroke (width 0) (type default)) (uuid "10c4919d-e57e-506d-ba86-162da981f7aa"))
-  (wire (pts (xy 66.04 213.36) (xy 66.04 217.17)) (stroke (width 0) (type default)) (uuid "aedd49ef-79df-5070-8a87-94a0553fc8a0"))
-  (wire (pts (xy 66.04 217.17) (xy 68.58 217.17)) (stroke (width 0) (type default)) (uuid "09d80e05-db23-51a5-b55e-28d683ce05e3"))
-  (wire (pts (xy 68.58 217.17) (xy 82.55 217.17)) (stroke (width 0) (type default)) (uuid "fe55dd80-eb42-56bb-8043-2d0a0db23359"))
-  (symbol (lib_id "Studio_Connector:NCJ6FA_H_2146f60d255e") (at 58.42 210.82 0) (unit 2) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "aee81fa7-6c99-5a23-b14d-8f334774cac9") (property "Reference" "J5" (at 58.42 193.04 0) (effects (font (size 1.27 1.27)))) (property "Value" "NCJ6FA-H" (at 58.42 195.58 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Connector_Audio:Jack_XLR-6.35mm_Neutrik_NCJ6FA-H_Horizontal" (at 58.42 210.82 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "https://www.neutrik.com/en/product/ncj6fa-h" (at 58.42 210.82 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Combo A series, 3 pole XLR female receptacle with 6.35mm (1/4in) stereo jack, horizontal PCB mount" (at 58.42 210.82 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Manufacturer" "Neutrik" (at 58.42 210.82 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "MPN" "NCJ6FA-H" (at 58.42 210.82 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "R" (uuid "577d6d16-ffc3-5576-8742-0091e5e54e20")) (pin "S" (uuid "15f246db-4372-5a05-9b27-bb9383c99fd7")) (pin "T" (uuid "12457af9-ae9c-53b6-be5c-f8a2857c6bbd")) (instances (project "BETTY-TOP" (path "/9d9cda77-4737-5613-9dc7-60a88ba6c90c/2bec1ae4-5eae-5892-bd7f-61c314696b27" (reference "J5") (unit 2)))))
-  (wire (pts (xy 82.55 165.1) (xy 85.09 165.1)) (stroke (width 0) (type default)) (uuid "c1c3907d-03b5-5672-9d0f-abb05f68797b"))
-  (hierarchical_label "F05_XLR_P" (shape passive) (at 85.09 165.1 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "a54ff599-674b-59a0-9220-043799e3a5c4"))
-  (wire (pts (xy 72.39 176.53) (xy 85.09 176.53)) (stroke (width 0) (type default)) (uuid "32968a7b-d0a4-5c67-83fa-d98d0bf36213"))
-  (hierarchical_label "F05_XLR_N" (shape passive) (at 85.09 176.53 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "45a2200d-86aa-54a2-a793-1489e5c62891"))
-  (wire (pts (xy 82.55 210.82) (xy 85.09 210.82)) (stroke (width 0) (type default)) (uuid "605fc09b-6640-5cc8-b8a5-9de91ab349a0"))
-  (hierarchical_label "F05_TRS_N" (shape passive) (at 85.09 210.82 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "426b47a4-a2cf-580e-90e8-5b8d6d94f612"))
-  (wire (pts (xy 82.55 217.17) (xy 85.09 217.17)) (stroke (width 0) (type default)) (uuid "03d6e115-0c97-53e0-a45e-04b57c1e2a7a"))
-  (hierarchical_label "F05_TRS_P" (shape passive) (at 85.09 217.17 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "9ea94e23-6b3f-51c8-9726-b1275509e281"))
-  (rectangle (start 107.95 135.89) (end 172.72 238.76) (stroke (width 0.2) (type dash) (color 111 141 151 1)) (fill (type none)) (uuid "123a7adc-32b3-5b05-8215-921801277eb2"))
-  (text "FLEX 06 / W01.31-36" (at 111.76 140.97 0) (effects (font (size 2.03 2.03) (bold yes)) (justify left)) (uuid "581ca223-f9c8-57a5-bfd2-cf2e103159de"))
-  (polyline (pts (xy 111.76 144.78) (xy 168.91 144.78)) (stroke (width 0.32) (type solid) (color 48 99 125 1)) (uuid "138adeb7-69ce-5f8f-897d-f2a8f8d00da8"))
-  (text "J6" (at 111.76 223.52 0) (effects (font (size 1.4 1.4)) (justify left)) (uuid "f219c6a2-a369-599f-8533-92e965e8748d"))
-  (text "  - TRS T/R to J101.7/6" (at 111.76 228.6 0) (effects (font (size 1.4 1.4)) (justify left)) (uuid "d045c417-ddc9-5302-948f-3a787192e539"))
-  (text "  - XLR 2/3 to J101.10/9" (at 111.76 233.68 0) (effects (font (size 1.4 1.4)) (justify left)) (uuid "e1c9a1a3-0c31-59ff-8e3f-fb3ab328e49c"))
-  (wire (pts (xy 129.54 172.72) (xy 129.54 176.53)) (stroke (width 0) (type default)) (uuid "3b644e08-b3ca-57d7-9b38-f0c8c6fb405e"))
-  (wire (pts (xy 129.54 176.53) (xy 143.51 176.53)) (stroke (width 0) (type default)) (uuid "2dbf47e3-079a-58c6-9fe5-3e07e34f6984"))
-  (wire (pts (xy 127.0 172.72) (xy 127.0 176.53)) (stroke (width 0) (type default)) (uuid "9d9e2165-1cf2-5689-8a85-43eecea5f0bd"))
-  (symbol (lib_id "SCStudio_Power:Return") (at 127.0 176.53 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "54987e15-f7bb-5a40-80bb-4504b1c709ff") (property "Reference" "#PWR0009" (at 127.0 176.53 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "CHASSIS" (at 127.0 181.61 0) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "16fcc4a5-bf23-5c79-9794-34aaa759a060")) (instances (project "BETTY-TOP" (path "/9d9cda77-4737-5613-9dc7-60a88ba6c90c/2bec1ae4-5eae-5892-bd7f-61c314696b27" (reference "#PWR0009") (unit 1)))))
-  (wire (pts (xy 121.92 165.1) (xy 119.38 165.1)) (stroke (width 0) (type default)) (uuid "3714aa37-065a-5dcc-937d-91f0fe45456b"))
-  (wire (pts (xy 119.38 165.1) (xy 115.57 165.1)) (stroke (width 0) (type default)) (uuid "6e4bd979-c4f5-5d6f-b045-be40dc41df98"))
-  (symbol (lib_id "SCStudio_Power:Return") (at 115.57 165.1 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "e04ec72a-99c3-5aef-a039-b77441b32a75") (property "Reference" "#PWR0010" (at 115.57 165.1 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "CHASSIS" (at 115.57 170.18 0) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "933e7184-1eeb-5826-9917-238471a1c7eb")) (instances (project "BETTY-TOP" (path "/9d9cda77-4737-5613-9dc7-60a88ba6c90c/2bec1ae4-5eae-5892-bd7f-61c314696b27" (reference "#PWR0010") (unit 1)))))
-  (wire (pts (xy 137.16 165.1) (xy 139.7 165.1)) (stroke (width 0) (type default)) (uuid "422753da-2796-53b4-807e-50347f1a9041"))
-  (wire (pts (xy 139.7 165.1) (xy 153.67 165.1)) (stroke (width 0) (type default)) (uuid "4994ba9e-c3dc-5534-9a49-6332e116cdf3"))
-  (symbol (lib_id "Studio_Connector:NCJ6FA_H_2146f60d255e") (at 129.54 165.1 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "35f57a63-740e-59e1-8c1a-d32cd24bb5db") (property "Reference" "J6" (at 129.54 149.86 0) (effects (font (size 1.27 1.27)))) (property "Value" "NCJ6FA-H" (at 129.54 152.4 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Connector_Audio:Jack_XLR-6.35mm_Neutrik_NCJ6FA-H_Horizontal" (at 129.54 165.1 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "https://www.neutrik.com/en/product/ncj6fa-h" (at 129.54 165.1 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Combo A series, 3 pole XLR female receptacle with 6.35mm (1/4in) stereo jack, horizontal PCB mount" (at 129.54 165.1 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Manufacturer" "Neutrik" (at 129.54 165.1 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "MPN" "NCJ6FA-H" (at 129.54 165.1 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "872eccb7-b025-51e7-afbe-9837bbba93bc")) (pin "2" (uuid "a4be1471-7224-5092-ab90-2f30194f40cb")) (pin "3" (uuid "d7b183ea-9a74-53c9-bc4e-bfbffc21924a")) (pin "G" (uuid "ab974ee8-6c3d-5b81-8915-418969316c93")) (instances (project "BETTY-TOP" (path "/9d9cda77-4737-5613-9dc7-60a88ba6c90c/2bec1ae4-5eae-5892-bd7f-61c314696b27" (reference "J6") (unit 1)))))
-  (wire (pts (xy 134.62 208.28) (xy 137.16 208.28)) (stroke (width 0) (type default)) (uuid "cbd6ec8b-f340-57fb-abfc-514b4a72606e"))
-  (wire (pts (xy 137.16 208.28) (xy 137.16 200.66)) (stroke (width 0) (type default)) (uuid "5978dc5d-9d8d-5fab-963c-5ef05b56e5e9"))
-  (wire (pts (xy 137.16 200.66) (xy 139.7 200.66)) (stroke (width 0) (type default)) (uuid "1d61222d-3318-59d7-983b-6f78fcfdde48"))
-  (wire (pts (xy 139.7 200.66) (xy 143.51 200.66)) (stroke (width 0) (type default)) (uuid "4f60cf22-f5bb-53fd-b619-db227998a5ad"))
-  (symbol (lib_id "SCStudio_Power:Return") (at 143.51 200.66 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "1dae3fe0-1740-578f-928d-1f32b7958196") (property "Reference" "#PWR0011" (at 143.51 200.66 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 143.51 205.74 0) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "96d9d794-21ee-5128-b484-0dd29acd929f")) (instances (project "BETTY-TOP" (path "/9d9cda77-4737-5613-9dc7-60a88ba6c90c/2bec1ae4-5eae-5892-bd7f-61c314696b27" (reference "#PWR0011") (unit 1)))))
-  (wire (pts (xy 134.62 210.82) (xy 139.7 210.82)) (stroke (width 0) (type default)) (uuid "5a54a5ac-8248-52aa-a89f-08e8b8f6e437"))
-  (wire (pts (xy 139.7 210.82) (xy 153.67 210.82)) (stroke (width 0) (type default)) (uuid "8a07fe21-2df3-5b8d-ae44-17f6cf2a916d"))
-  (wire (pts (xy 134.62 213.36) (xy 137.16 213.36)) (stroke (width 0) (type default)) (uuid "691dab55-80df-5be3-b06a-d10677eccae1"))
-  (wire (pts (xy 137.16 213.36) (xy 137.16 217.17)) (stroke (width 0) (type default)) (uuid "131e031f-0eea-5471-bb3d-11bf6290987f"))
-  (wire (pts (xy 137.16 217.17) (xy 139.7 217.17)) (stroke (width 0) (type default)) (uuid "b0716cae-3196-5c47-90a8-393878a1c3e4"))
-  (wire (pts (xy 139.7 217.17) (xy 153.67 217.17)) (stroke (width 0) (type default)) (uuid "8f0a285c-ee6b-54b1-8733-561c092a1ed3"))
-  (symbol (lib_id "Studio_Connector:NCJ6FA_H_2146f60d255e") (at 129.54 210.82 0) (unit 2) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "99749dc6-762b-5c14-9bc7-debe57135f50") (property "Reference" "J6" (at 129.54 193.04 0) (effects (font (size 1.27 1.27)))) (property "Value" "NCJ6FA-H" (at 129.54 195.58 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Connector_Audio:Jack_XLR-6.35mm_Neutrik_NCJ6FA-H_Horizontal" (at 129.54 210.82 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "https://www.neutrik.com/en/product/ncj6fa-h" (at 129.54 210.82 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Combo A series, 3 pole XLR female receptacle with 6.35mm (1/4in) stereo jack, horizontal PCB mount" (at 129.54 210.82 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Manufacturer" "Neutrik" (at 129.54 210.82 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "MPN" "NCJ6FA-H" (at 129.54 210.82 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "R" (uuid "40cd8a39-b642-5c5a-be2b-01cbf2e28343")) (pin "S" (uuid "d6f69617-f18c-5d8a-b4f7-9cb9b261a664")) (pin "T" (uuid "915f341d-8a30-5d8e-a323-4b3a70e099ff")) (instances (project "BETTY-TOP" (path "/9d9cda77-4737-5613-9dc7-60a88ba6c90c/2bec1ae4-5eae-5892-bd7f-61c314696b27" (reference "J6") (unit 2)))))
-  (wire (pts (xy 153.67 165.1) (xy 156.21 165.1)) (stroke (width 0) (type default)) (uuid "5d16af4b-b2b1-5598-a3bb-6a0d690f2373"))
-  (hierarchical_label "F06_XLR_P" (shape passive) (at 156.21 165.1 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "0b552ee3-8d0e-52ae-bf67-776ba370a2ba"))
-  (wire (pts (xy 143.51 176.53) (xy 156.21 176.53)) (stroke (width 0) (type default)) (uuid "a75b8129-d8a0-508f-a313-16f3ad1d6fe6"))
-  (hierarchical_label "F06_XLR_N" (shape passive) (at 156.21 176.53 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "bd2245ab-0b65-5e05-90d6-79162e73c150"))
-  (wire (pts (xy 153.67 210.82) (xy 156.21 210.82)) (stroke (width 0) (type default)) (uuid "e5ac4fe9-9d7b-57d0-965d-578e6ab82bce"))
-  (hierarchical_label "F06_TRS_N" (shape passive) (at 156.21 210.82 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "dece5b1e-f8a5-5e19-a9ee-7eb3aa05fcf8"))
-  (wire (pts (xy 153.67 217.17) (xy 156.21 217.17)) (stroke (width 0) (type default)) (uuid "2afb0557-e514-507c-b782-bea5b12529b5"))
-  (hierarchical_label "F06_TRS_P" (shape passive) (at 156.21 217.17 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "c936e65b-3d74-53be-bac8-b8f6a1591587"))
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "5dee23b5-b3ea-59fe-8743-ff0389e2bdb2")
+	(paper "A4" portrait)
+	(title_block
+		(title "FLEX 04-06 and MAIN L")
+		(rev "C1")
+	)
+	(lib_symbols
+		(symbol "SCStudio_Power:Return"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board no)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Return"
+				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Return_0_1"
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 -1.27) (xy -1.397 -1.27) (xy 0 -2.7305) (xy 1.397 -1.27) (xy 0 -1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Return_1_1"
+				(pin power_in line
+					(at 0 0 270)
+					(length 0)
+					(name "Return"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Studio_Connector:NC3MAH_0b07d04abed4"
+			(pin_names
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 8.89 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "XLR3_Ground"
+				(at 0 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "XLR Connector, Male or Female, 3 Pins, Discrete Ground Pin"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "xlr connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Jack*XLR*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "NC3MAH_0b07d04abed4_0_1"
+				(polyline
+					(pts
+						(xy -5.08 0) (xy -4.572 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center -3.556 0)
+					(radius 1.016)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.54 -5.08) (xy -2.54 -4.445)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 0 0)
+					(radius 5.08)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(circle
+					(center 0 -3.556)
+					(radius 1.016)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -5.08) (xy 0 -4.572)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 3.556 0)
+					(radius 1.016)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 5.08 0) (xy 4.572 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(text "1"
+					(at -3.556 1.778 0)
+					(effects
+						(font
+							(size 1.016 1.016)
+							(bold yes)
+						)
+					)
+				)
+				(text "3"
+					(at 0 -1.778 0)
+					(effects
+						(font
+							(size 1.016 1.016)
+							(bold yes)
+						)
+					)
+				)
+				(text "2"
+					(at 3.556 1.778 0)
+					(effects
+						(font
+							(size 1.016 1.016)
+							(bold yes)
+						)
+					)
+				)
+				(pin passive line
+					(at -7.62 0 0)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 0 180)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -7.62 90)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "NC3MAH_0b07d04abed4_1_1"
+				(pin passive line
+					(at -2.54 -7.62 90)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "G"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Studio_Connector:NCJ6FA_H_2146f60d255e"
+			(pin_names
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "XLR3_AudioJack3_Combo_Ground"
+				(at 0 7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "XLR (Male or Female) and Audio Jack (Stereo / TRS) Combo Connector, Discrete Ground Pin"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "xlr connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Jack*XLR*6.35mm*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "NCJ6FA_H_2146f60d255e_1_1"
+				(polyline
+					(pts
+						(xy -5.08 0) (xy -4.572 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center -3.556 0)
+					(radius 1.016)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.54 -5.08) (xy -2.54 -4.445)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 0 0)
+					(radius 5.08)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(circle
+					(center 0 -3.556)
+					(radius 1.016)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -5.08) (xy 0 -4.572)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 3.556 0)
+					(radius 1.016)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 5.08 0) (xy 4.572 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(text "1"
+					(at -3.556 1.778 0)
+					(effects
+						(font
+							(size 1.016 1.016)
+							(bold yes)
+						)
+					)
+				)
+				(text "3"
+					(at 0 -1.778 0)
+					(effects
+						(font
+							(size 1.016 1.016)
+							(bold yes)
+						)
+					)
+				)
+				(text "2"
+					(at 3.556 1.778 0)
+					(effects
+						(font
+							(size 1.016 1.016)
+							(bold yes)
+						)
+					)
+				)
+				(pin passive line
+					(at -7.62 0 0)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 0 180)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -7.62 90)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -2.54 -7.62 90)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "G"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "NCJ6FA_H_2146f60d255e_2_1"
+				(rectangle
+					(start -5.08 -2.54)
+					(end -6.35 -5.08)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.905 -2.54) (xy -1.27 -3.175) (xy -0.635 -2.54) (xy -0.635 0) (xy 2.54 0)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -2.54) (xy 0.635 -3.175) (xy 1.27 -2.54) (xy 2.54 -2.54)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 2.54 3.81)
+					(end -5.08 -5.08)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 2.54) (xy -2.54 2.54) (xy -2.54 -2.54) (xy -3.175 -3.175) (xy -3.81 -2.54)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "R"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 2.54 180)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "S"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 -2.54 180)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "T"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(rectangle
+		(start 107.95 135.89)
+		(end 172.72 238.76)
+		(stroke
+			(width 0.2)
+			(type dash)
+			(color 111 141 151 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "123a7adc-32b3-5b05-8215-921801277eb2")
+	)
+	(rectangle
+		(start 105.41 24.13)
+		(end 170.18 127)
+		(stroke
+			(width 0.2)
+			(type dash)
+			(color 111 141 151 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "58280da2-c167-5e1f-9166-719f7616b758")
+	)
+	(rectangle
+		(start 36.83 135.89)
+		(end 101.6 238.76)
+		(stroke
+			(width 0.2)
+			(type dash)
+			(color 111 141 151 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "627db748-d08f-58fc-a42d-14be30d95154")
+	)
+	(rectangle
+		(start 38.1 24.13)
+		(end 99.06 90.17)
+		(stroke
+			(width 0.2)
+			(type dash)
+			(color 111 141 151 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "e3c29a67-b5bd-5420-8f67-239a5d74b388")
+	)
+	(text "J7"
+		(exclude_from_sim no)
+		(at 41.91 74.93 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left)
+		)
+		(uuid "03f0bbf2-552d-53c8-8fde-817a379d9737")
+	)
+	(text "  - TRS T/R to J101.19/18"
+		(exclude_from_sim no)
+		(at 109.22 116.84 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left)
+		)
+		(uuid "2b0830f1-b21d-576e-8504-7ade6e6b8bea")
+	)
+	(text "J5"
+		(exclude_from_sim no)
+		(at 40.64 223.52 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left)
+		)
+		(uuid "4f1159a3-ec7f-5b52-b966-5eef1e0810d7")
+	)
+	(text "  - TRS T/R to J101.13/12"
+		(exclude_from_sim no)
+		(at 40.64 228.6 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left)
+		)
+		(uuid "544da908-94d8-5a0d-b6d5-e74d0dc85a6b")
+	)
+	(text "FLEX 06 / W01.31-36"
+		(exclude_from_sim no)
+		(at 111.76 140.97 0)
+		(effects
+			(font
+				(size 2.03 2.03)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "581ca223-f9c8-57a5-bfd2-cf2e103159de")
+	)
+	(text "  - XLR 2/3 to J101.22/21"
+		(exclude_from_sim no)
+		(at 109.22 121.92 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left)
+		)
+		(uuid "6deb282a-ee5d-5f38-b2e7-edd30e47c8d8")
+	)
+	(text "  - 2/3 from J101.4/3 (+/-)."
+		(exclude_from_sim no)
+		(at 41.91 85.09 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left)
+		)
+		(uuid "6fa26e04-9ffc-5729-9ae4-a28259187a20")
+	)
+	(text "J4"
+		(exclude_from_sim no)
+		(at 109.22 111.76 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left)
+		)
+		(uuid "88413dea-ae8d-5fd0-a6d2-89ac04d96af1")
+	)
+	(text "FLEX 05 / W01.25-30"
+		(exclude_from_sim no)
+		(at 40.64 140.97 0)
+		(effects
+			(font
+				(size 2.03 2.03)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "88fd29ae-e0ae-5ae9-a7d5-dc64a02a5d14")
+	)
+	(text "  - TRS T/R to J101.7/6"
+		(exclude_from_sim no)
+		(at 111.76 228.6 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left)
+		)
+		(uuid "d045c417-ddc9-5302-948f-3a787192e539")
+	)
+	(text "FLEX 04 / W01.19-24"
+		(exclude_from_sim no)
+		(at 109.22 29.21 0)
+		(effects
+			(font
+				(size 2.03 2.03)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "d4def4e1-a2df-540e-a5a0-5aed6fff3319")
+	)
+	(text "  - PCB   Check pin 3 drill vs STEP."
+		(exclude_from_sim no)
+		(at 41.91 80.01 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left)
+		)
+		(uuid "d769573a-f9b6-56a8-9865-23b756584df1")
+	)
+	(text "MAIN L / W01.37-40"
+		(exclude_from_sim no)
+		(at 41.91 29.21 0)
+		(effects
+			(font
+				(size 2.03 2.03)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "d76f5f27-efb1-598b-998e-00cf6581532b")
+	)
+	(text "  - XLR 2/3 to J101.16/15"
+		(exclude_from_sim no)
+		(at 40.64 233.68 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left)
+		)
+		(uuid "dbda0574-254d-577a-bc77-7c8b18122473")
+	)
+	(text "  - XLR 2/3 to J101.10/9"
+		(exclude_from_sim no)
+		(at 111.76 233.68 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left)
+		)
+		(uuid "e1c9a1a3-0c31-59ff-8e3f-fb3ab328e49c")
+	)
+	(text "J6"
+		(exclude_from_sim no)
+		(at 111.76 223.52 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left)
+		)
+		(uuid "f219c6a2-a369-599f-8533-92e965e8748d")
+	)
+	(wire
+		(pts
+			(xy 55.88 172.72) (xy 55.88 176.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "006856b3-e9a1-5839-abee-4c4a9bd247cc")
+	)
+	(wire
+		(pts
+			(xy 134.62 96.52) (xy 134.62 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "00bcfca4-ee53-5b7e-9951-43e4a17eaf32")
+	)
+	(wire
+		(pts
+			(xy 66.04 217.17) (xy 85.09 217.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "09d80e05-db23-51a5-b55e-28d683ce05e3")
+	)
+	(wire
+		(pts
+			(xy 63.5 213.36) (xy 66.04 213.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "10c4919d-e57e-506d-ba86-162da981f7aa")
+	)
+	(wire
+		(pts
+			(xy 137.16 213.36) (xy 137.16 217.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "131e031f-0eea-5471-bb3d-11bf6290987f")
+	)
+	(polyline
+		(pts
+			(xy 111.76 144.78) (xy 168.91 144.78)
+		)
+		(stroke
+			(width 0.32)
+			(type solid)
+			(color 48 99 125 1)
+		)
+		(uuid "138adeb7-69ce-5f8f-897d-f2a8f8d00da8")
+	)
+	(wire
+		(pts
+			(xy 67.31 53.34) (xy 85.09 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "165b541a-587f-5db0-a7b4-9eceabc7ac54")
+	)
+	(wire
+		(pts
+			(xy 137.16 200.66) (xy 143.51 200.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1d61222d-3318-59d7-983b-6f78fcfdde48")
+	)
+	(wire
+		(pts
+			(xy 59.69 64.77) (xy 85.09 64.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "24d91afa-5298-5ac4-b18f-d7b169d2a756")
+	)
+	(wire
+		(pts
+			(xy 45.72 53.34) (xy 52.07 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2db2be38-1a0d-54f6-90cf-189e87ee5318")
+	)
+	(wire
+		(pts
+			(xy 129.54 176.53) (xy 156.21 176.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2dbf47e3-079a-58c6-9fe5-3e07e34f6984")
+	)
+	(wire
+		(pts
+			(xy 129.54 172.72) (xy 129.54 176.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3b644e08-b3ca-57d7-9b38-f0c8c6fb405e")
+	)
+	(wire
+		(pts
+			(xy 137.16 165.1) (xy 156.21 165.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "422753da-2796-53b4-807e-50347f1a9041")
+	)
+	(wire
+		(pts
+			(xy 134.62 88.9) (xy 140.97 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "50bf5e35-2605-51d5-a076-3babd7fe6b72")
+	)
+	(wire
+		(pts
+			(xy 137.16 208.28) (xy 137.16 200.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5978dc5d-9d8d-5fab-963c-5ef05b56e5e9")
+	)
+	(wire
+		(pts
+			(xy 134.62 210.82) (xy 156.21 210.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5a54a5ac-8248-52aa-a89f-08e8b8f6e437")
+	)
+	(wire
+		(pts
+			(xy 113.03 53.34) (xy 119.38 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "60c06587-cad0-53d6-a82c-8e9fa757b9c8")
+	)
+	(wire
+		(pts
+			(xy 63.5 208.28) (xy 66.04 208.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "659d6e8d-52c9-5cb8-bbad-f9ad60cc9198")
+	)
+	(wire
+		(pts
+			(xy 58.42 172.72) (xy 58.42 176.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "660388e8-a3a0-5394-bf96-c41612db8d90")
+	)
+	(wire
+		(pts
+			(xy 134.62 213.36) (xy 137.16 213.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "691dab55-80df-5be3-b06a-d10677eccae1")
+	)
+	(wire
+		(pts
+			(xy 132.08 96.52) (xy 134.62 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6b77e760-dd0a-5dc0-b79f-1fb0b9098d5a")
+	)
+	(wire
+		(pts
+			(xy 127 60.96) (xy 127 64.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6b8a59c5-fd41-54f4-862a-1176d91befb4")
+	)
+	(wire
+		(pts
+			(xy 66.04 208.28) (xy 66.04 200.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6ba42f6a-9260-568b-b10e-d629364559d3")
+	)
+	(wire
+		(pts
+			(xy 115.57 165.1) (xy 121.92 165.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6e4bd979-c4f5-5d6f-b045-be40dc41df98")
+	)
+	(wire
+		(pts
+			(xy 44.45 165.1) (xy 50.8 165.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "78b01f60-43c1-52bd-a23a-652c34e3d95b")
+	)
+	(wire
+		(pts
+			(xy 132.08 99.06) (xy 153.67 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "798b9333-4c0e-5af3-8144-40c78fe0f535")
+	)
+	(wire
+		(pts
+			(xy 127 172.72) (xy 127 176.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9d9e2165-1cf2-5689-8a85-43eecea5f0bd")
+	)
+	(wire
+		(pts
+			(xy 134.62 101.6) (xy 134.62 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a1ee0bdd-273c-5f17-b797-4e1042bb95a0")
+	)
+	(polyline
+		(pts
+			(xy 40.64 144.78) (xy 97.79 144.78)
+		)
+		(stroke
+			(width 0.32)
+			(type solid)
+			(color 48 99 125 1)
+		)
+		(uuid "ada4f1b1-e76c-5c28-98ec-62abb2c11b88")
+	)
+	(wire
+		(pts
+			(xy 66.04 213.36) (xy 66.04 217.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "aedd49ef-79df-5070-8a87-94a0553fc8a0")
+	)
+	(wire
+		(pts
+			(xy 134.62 105.41) (xy 153.67 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "af5a170d-f7d3-5822-9139-1977962d1565")
+	)
+	(wire
+		(pts
+			(xy 137.16 217.17) (xy 156.21 217.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b0716cae-3196-5c47-90a8-393878a1c3e4")
+	)
+	(wire
+		(pts
+			(xy 58.42 176.53) (xy 85.09 176.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bb7e71b1-74f3-56eb-b40b-c4eb28bb26d4")
+	)
+	(wire
+		(pts
+			(xy 124.46 60.96) (xy 124.46 64.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bc8b13a4-beb7-5b45-9c27-67da3fb3091b")
+	)
+	(wire
+		(pts
+			(xy 134.62 208.28) (xy 137.16 208.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cbd6ec8b-f340-57fb-abfc-514b4a72606e")
+	)
+	(wire
+		(pts
+			(xy 59.69 60.96) (xy 59.69 64.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cf0069b2-a23e-51ca-9883-a42d878417b3")
+	)
+	(polyline
+		(pts
+			(xy 41.91 33.02) (xy 95.25 33.02)
+		)
+		(stroke
+			(width 0.32)
+			(type solid)
+			(color 48 99 125 1)
+		)
+		(uuid "d01a013d-d029-5579-bbc1-c8be07722399")
+	)
+	(wire
+		(pts
+			(xy 66.04 165.1) (xy 85.09 165.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d35713fc-f5d1-52d4-9259-abdeeebbd3b4")
+	)
+	(wire
+		(pts
+			(xy 57.15 60.96) (xy 57.15 64.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d92ea0da-16b1-572c-bce7-292630455bd6")
+	)
+	(wire
+		(pts
+			(xy 63.5 210.82) (xy 85.09 210.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dacbb8d4-b947-57e2-b4fc-e28a7872a719")
+	)
+	(wire
+		(pts
+			(xy 127 64.77) (xy 153.67 64.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dce8a45b-8160-543c-9030-7edba3a15f9a")
+	)
+	(wire
+		(pts
+			(xy 134.62 53.34) (xy 153.67 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ddcbb08d-f105-5881-9df4-df86acc06e4b")
+	)
+	(wire
+		(pts
+			(xy 132.08 101.6) (xy 134.62 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e264d53c-15c2-50f8-afae-7f1f3e215e51")
+	)
+	(wire
+		(pts
+			(xy 66.04 200.66) (xy 72.39 200.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e31e40a3-f796-5f46-9a00-8a8c05bc74ec")
+	)
+	(polyline
+		(pts
+			(xy 109.22 33.02) (xy 166.37 33.02)
+		)
+		(stroke
+			(width 0.32)
+			(type solid)
+			(color 48 99 125 1)
+		)
+		(uuid "e36b6a8f-bd7f-5736-84ac-21170ee83b1b")
+	)
+	(hierarchical_label "F06_XLR_P"
+		(shape passive)
+		(at 156.21 165.1 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "0b552ee3-8d0e-52ae-bf67-776ba370a2ba")
+	)
+	(hierarchical_label "F04_XLR_P"
+		(shape passive)
+		(at 153.67 53.34 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "2c23644b-5896-5ee5-926b-67bfe33b1208")
+	)
+	(hierarchical_label "MAIN_L_N"
+		(shape passive)
+		(at 85.09 64.77 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "3c5fa080-c6f3-5284-83ae-3ef535c5ef9e")
+	)
+	(hierarchical_label "F05_TRS_N"
+		(shape passive)
+		(at 85.09 210.82 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "426b47a4-a2cf-580e-90e8-5b8d6d94f612")
+	)
+	(hierarchical_label "F05_XLR_N"
+		(shape passive)
+		(at 85.09 176.53 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "45a2200d-86aa-54a2-a793-1489e5c62891")
+	)
+	(hierarchical_label "F04_TRS_N"
+		(shape passive)
+		(at 153.67 99.06 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "4ce46964-f8c8-59bd-89e7-88551524ca67")
+	)
+	(hierarchical_label "F05_TRS_P"
+		(shape passive)
+		(at 85.09 217.17 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "9ea94e23-6b3f-51c8-9726-b1275509e281")
+	)
+	(hierarchical_label "F05_XLR_P"
+		(shape passive)
+		(at 85.09 165.1 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "a54ff599-674b-59a0-9220-043799e3a5c4")
+	)
+	(hierarchical_label "F06_XLR_N"
+		(shape passive)
+		(at 156.21 176.53 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "bd2245ab-0b65-5e05-90d6-79162e73c150")
+	)
+	(hierarchical_label "F06_TRS_P"
+		(shape passive)
+		(at 156.21 217.17 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "c936e65b-3d74-53be-bac8-b8f6a1591587")
+	)
+	(hierarchical_label "MAIN_L_P"
+		(shape passive)
+		(at 85.09 53.34 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "d398c39b-4997-5235-a09a-649b60fea657")
+	)
+	(hierarchical_label "F06_TRS_N"
+		(shape passive)
+		(at 156.21 210.82 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "dece5b1e-f8a5-5e19-a9ee-7eb3aa05fcf8")
+	)
+	(hierarchical_label "F04_XLR_N"
+		(shape passive)
+		(at 153.67 64.77 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "e828227a-7969-5134-b48f-2628d8651511")
+	)
+	(hierarchical_label "F04_TRS_P"
+		(shape passive)
+		(at 153.67 105.41 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "ef086fb6-d321-58c3-b559-351731e649c4")
+	)
+	(symbol
+		(lib_id "SCStudio_Power:Return")
+		(at 57.15 64.77 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "11e34b38-9126-59e8-b784-e43b669c9b1f")
+		(property "Reference" "#PWR0001"
+			(at 57.15 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "CHASSIS"
+			(at 57.15 69.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 57.15 64.77 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 57.15 64.77 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 57.15 64.77 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d6566f80-3f20-5d6e-a154-eae3f5da43d8")
+		)
+		(instances
+			(project "BETTY-TOP"
+				(path "/9d9cda77-4737-5613-9dc7-60a88ba6c90c/2bec1ae4-5eae-5892-bd7f-61c314696b27"
+					(reference "#PWR0001")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SCStudio_Power:Return")
+		(at 143.51 200.66 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1dae3fe0-1740-578f-928d-1f32b7958196")
+		(property "Reference" "#PWR0011"
+			(at 143.51 200.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 143.51 205.74 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 143.51 200.66 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 143.51 200.66 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 143.51 200.66 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "96d9d794-21ee-5128-b484-0dd29acd929f")
+		)
+		(instances
+			(project "BETTY-TOP"
+				(path "/9d9cda77-4737-5613-9dc7-60a88ba6c90c/2bec1ae4-5eae-5892-bd7f-61c314696b27"
+					(reference "#PWR0011")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Studio_Connector:NCJ6FA_H_2146f60d255e")
+		(at 127 53.34 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "24f73649-4428-5994-a86d-8574da943243")
+		(property "Reference" "J4"
+			(at 127 38.1 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "NCJ6FA-H"
+			(at 127 40.64 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_Audio:Jack_XLR-6.35mm_Neutrik_NCJ6FA-H_Horizontal"
+			(at 127 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.neutrik.com/en/product/ncj6fa-h"
+			(at 127 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Combo A series, 3 pole XLR female receptacle with 6.35mm (1/4in) stereo jack, horizontal PCB mount"
+			(at 127 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Neutrik"
+			(at 127 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "NCJ6FA-H"
+			(at 127 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "21384691-ad9b-5ff3-8de7-93d262191604")
+		)
+		(pin "2"
+			(uuid "151c8b6c-ae89-521b-b7a0-6c91de743c57")
+		)
+		(pin "3"
+			(uuid "17d5fce0-73d1-5f71-be5e-978ac864a18f")
+		)
+		(pin "G"
+			(uuid "1d2aaa17-e959-5e4c-a109-2b500e9655c8")
+		)
+		(pin "T"
+			(uuid "3f52387b-fc81-467d-951c-4a52453d0cbe")
+		)
+		(pin "R"
+			(uuid "ecd0fe4f-737a-4201-b367-dcb6161ca8ea")
+		)
+		(pin "S"
+			(uuid "12026904-aeb2-4504-a1c8-0de7cac1da7d")
+		)
+		(instances
+			(project "BETTY-TOP"
+				(path "/9d9cda77-4737-5613-9dc7-60a88ba6c90c/2bec1ae4-5eae-5892-bd7f-61c314696b27"
+					(reference "J4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Studio_Connector:NCJ6FA_H_2146f60d255e")
+		(at 127 99.06 0)
+		(unit 2)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "27337093-f5dc-552f-a0d6-b3a3f09e651d")
+		(property "Reference" "J4"
+			(at 127 81.28 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "NCJ6FA-H"
+			(at 127 83.82 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_Audio:Jack_XLR-6.35mm_Neutrik_NCJ6FA-H_Horizontal"
+			(at 127 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.neutrik.com/en/product/ncj6fa-h"
+			(at 127 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Combo A series, 3 pole XLR female receptacle with 6.35mm (1/4in) stereo jack, horizontal PCB mount"
+			(at 127 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Neutrik"
+			(at 127 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "NCJ6FA-H"
+			(at 127 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "R"
+			(uuid "9529c9fa-f688-5444-995e-9688548f876e")
+		)
+		(pin "S"
+			(uuid "73547dd5-8798-5eee-854e-af13d36c7050")
+		)
+		(pin "T"
+			(uuid "5ec443d2-e71f-5390-9693-a567c6fa801b")
+		)
+		(pin "1"
+			(uuid "adca2528-30f5-4dd2-96d7-287b5c2bcfb1")
+		)
+		(pin "G"
+			(uuid "1a344859-6c7e-4535-99ca-8cbca7ece698")
+		)
+		(pin "2"
+			(uuid "d0e24d92-0388-4eb8-b136-2087b7becc14")
+		)
+		(pin "3"
+			(uuid "36de46dc-d531-476f-8e94-6a968688f665")
+		)
+		(instances
+			(project "BETTY-TOP"
+				(path "/9d9cda77-4737-5613-9dc7-60a88ba6c90c/2bec1ae4-5eae-5892-bd7f-61c314696b27"
+					(reference "J4")
+					(unit 2)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Studio_Connector:NCJ6FA_H_2146f60d255e")
+		(at 58.42 165.1 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "2e13d50f-dead-5461-aaad-50b5c0d49e6f")
+		(property "Reference" "J5"
+			(at 58.42 149.86 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "NCJ6FA-H"
+			(at 58.42 152.4 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_Audio:Jack_XLR-6.35mm_Neutrik_NCJ6FA-H_Horizontal"
+			(at 58.42 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.neutrik.com/en/product/ncj6fa-h"
+			(at 58.42 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Combo A series, 3 pole XLR female receptacle with 6.35mm (1/4in) stereo jack, horizontal PCB mount"
+			(at 58.42 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Neutrik"
+			(at 58.42 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "NCJ6FA-H"
+			(at 58.42 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "32b5d827-f1b0-57f0-acf5-523f45403b44")
+		)
+		(pin "2"
+			(uuid "297dca9a-c92f-5217-a653-9b77019c8799")
+		)
+		(pin "3"
+			(uuid "117ccff5-1ae7-5002-ac5c-62aa0328b2a3")
+		)
+		(pin "G"
+			(uuid "7dd8001d-cbf9-559c-9a2d-3cbe4abfa7a4")
+		)
+		(pin "R"
+			(uuid "8b10fd6c-14bf-40f4-87fa-0a0e7461cfac")
+		)
+		(pin "S"
+			(uuid "259c6f25-e78c-477b-8ebc-e54de6f2efc7")
+		)
+		(pin "T"
+			(uuid "e27e9ba5-df1e-4b66-aca0-8525aeb8e1e1")
+		)
+		(instances
+			(project "BETTY-TOP"
+				(path "/9d9cda77-4737-5613-9dc7-60a88ba6c90c/2bec1ae4-5eae-5892-bd7f-61c314696b27"
+					(reference "J5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Studio_Connector:NCJ6FA_H_2146f60d255e")
+		(at 129.54 165.1 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "35f57a63-740e-59e1-8c1a-d32cd24bb5db")
+		(property "Reference" "J6"
+			(at 129.54 149.86 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "NCJ6FA-H"
+			(at 129.54 152.4 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_Audio:Jack_XLR-6.35mm_Neutrik_NCJ6FA-H_Horizontal"
+			(at 129.54 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.neutrik.com/en/product/ncj6fa-h"
+			(at 129.54 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Combo A series, 3 pole XLR female receptacle with 6.35mm (1/4in) stereo jack, horizontal PCB mount"
+			(at 129.54 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Neutrik"
+			(at 129.54 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "NCJ6FA-H"
+			(at 129.54 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "872eccb7-b025-51e7-afbe-9837bbba93bc")
+		)
+		(pin "2"
+			(uuid "a4be1471-7224-5092-ab90-2f30194f40cb")
+		)
+		(pin "3"
+			(uuid "d7b183ea-9a74-53c9-bc4e-bfbffc21924a")
+		)
+		(pin "G"
+			(uuid "ab974ee8-6c3d-5b81-8915-418969316c93")
+		)
+		(pin "T"
+			(uuid "3bb3f6c3-c928-4455-a19e-1f5b6e156297")
+		)
+		(pin "S"
+			(uuid "f86316c8-6fe5-40e6-b0a0-959425023d7c")
+		)
+		(pin "R"
+			(uuid "ffce36b4-56f9-4498-bb69-3dcc7f7757db")
+		)
+		(instances
+			(project "BETTY-TOP"
+				(path "/9d9cda77-4737-5613-9dc7-60a88ba6c90c/2bec1ae4-5eae-5892-bd7f-61c314696b27"
+					(reference "J6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SCStudio_Power:Return")
+		(at 45.72 53.34 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4daa9278-b6ec-533b-bbe9-0e6903c2ff72")
+		(property "Reference" "#PWR0002"
+			(at 45.72 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "CHASSIS"
+			(at 45.72 58.42 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 45.72 53.34 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 45.72 53.34 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 45.72 53.34 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ad6df94a-4851-5150-b1ac-357d6244d2ff")
+		)
+		(instances
+			(project "BETTY-TOP"
+				(path "/9d9cda77-4737-5613-9dc7-60a88ba6c90c/2bec1ae4-5eae-5892-bd7f-61c314696b27"
+					(reference "#PWR0002")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SCStudio_Power:Return")
+		(at 127 176.53 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "54987e15-f7bb-5a40-80bb-4504b1c709ff")
+		(property "Reference" "#PWR0009"
+			(at 127 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "CHASSIS"
+			(at 127 181.61 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 127 176.53 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 127 176.53 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 127 176.53 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "16fcc4a5-bf23-5c79-9794-34aaa759a060")
+		)
+		(instances
+			(project "BETTY-TOP"
+				(path "/9d9cda77-4737-5613-9dc7-60a88ba6c90c/2bec1ae4-5eae-5892-bd7f-61c314696b27"
+					(reference "#PWR0009")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SCStudio_Power:Return")
+		(at 55.88 176.53 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "705c56f7-4298-50fc-a39c-bb751420b911")
+		(property "Reference" "#PWR0006"
+			(at 55.88 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "CHASSIS"
+			(at 55.88 181.61 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 55.88 176.53 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 55.88 176.53 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 55.88 176.53 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "aa9a3e11-a4d8-5fd9-b5b4-d4d190ff7a30")
+		)
+		(instances
+			(project "BETTY-TOP"
+				(path "/9d9cda77-4737-5613-9dc7-60a88ba6c90c/2bec1ae4-5eae-5892-bd7f-61c314696b27"
+					(reference "#PWR0006")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SCStudio_Power:Return")
+		(at 124.46 64.77 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "74cba7f9-0a24-5ca6-a1c2-335b69287d58")
+		(property "Reference" "#PWR0003"
+			(at 124.46 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "CHASSIS"
+			(at 124.46 69.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 124.46 64.77 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 124.46 64.77 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 124.46 64.77 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "bc037dc4-601b-505c-a339-d8393f6d8929")
+		)
+		(instances
+			(project "BETTY-TOP"
+				(path "/9d9cda77-4737-5613-9dc7-60a88ba6c90c/2bec1ae4-5eae-5892-bd7f-61c314696b27"
+					(reference "#PWR0003")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SCStudio_Power:Return")
+		(at 113.03 53.34 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "90095c27-5a3e-5b6b-ba7b-d130665edf26")
+		(property "Reference" "#PWR0004"
+			(at 113.03 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "CHASSIS"
+			(at 113.03 58.42 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 113.03 53.34 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 113.03 53.34 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 113.03 53.34 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6bc08afa-1779-5c82-a4fe-1976256b5fe6")
+		)
+		(instances
+			(project "BETTY-TOP"
+				(path "/9d9cda77-4737-5613-9dc7-60a88ba6c90c/2bec1ae4-5eae-5892-bd7f-61c314696b27"
+					(reference "#PWR0004")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SCStudio_Power:Return")
+		(at 44.45 165.1 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "96547151-7d1c-5fca-abd2-0ec8f62509bd")
+		(property "Reference" "#PWR0007"
+			(at 44.45 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "CHASSIS"
+			(at 44.45 170.18 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 44.45 165.1 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 44.45 165.1 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 44.45 165.1 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "914438e3-5c21-5864-8bc5-991ee43902a2")
+		)
+		(instances
+			(project "BETTY-TOP"
+				(path "/9d9cda77-4737-5613-9dc7-60a88ba6c90c/2bec1ae4-5eae-5892-bd7f-61c314696b27"
+					(reference "#PWR0007")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Studio_Connector:NC3MAH_0b07d04abed4")
+		(at 59.69 53.34 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "981f7c8e-6f3c-52a0-af14-cd86a328917d")
+		(property "Reference" "J7"
+			(at 59.69 38.1 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "NC3MAH"
+			(at 59.69 40.64 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_Audio:Jack_XLR_Neutrik_NC3MAH_Horizontal"
+			(at 59.69 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.neutrik.com/en/product/nc3mah"
+			(at 59.69 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "A Series, 3 pole male XLR receptacle, grounding: separate ground contact to mating connector shell and front panel, horizontal PCB mount"
+			(at 59.69 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Neutrik"
+			(at 59.69 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "NC3MAH"
+			(at 59.69 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "G"
+			(uuid "f3b3693a-96c5-5935-9d84-d3aa1abf2e4a")
+		)
+		(pin "1"
+			(uuid "5f70c508-e1c0-5777-b132-77547b07bab6")
+		)
+		(pin "2"
+			(uuid "341256e6-ddac-5126-903a-aa9cb63f8462")
+		)
+		(pin "3"
+			(uuid "fe0ccd87-8c06-592c-a0cb-9be29ce9250c")
+		)
+		(instances
+			(project "BETTY-TOP"
+				(path "/9d9cda77-4737-5613-9dc7-60a88ba6c90c/2bec1ae4-5eae-5892-bd7f-61c314696b27"
+					(reference "J7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Studio_Connector:NCJ6FA_H_2146f60d255e")
+		(at 129.54 210.82 0)
+		(unit 2)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "99749dc6-762b-5c14-9bc7-debe57135f50")
+		(property "Reference" "J6"
+			(at 129.54 193.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "NCJ6FA-H"
+			(at 129.54 195.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_Audio:Jack_XLR-6.35mm_Neutrik_NCJ6FA-H_Horizontal"
+			(at 129.54 210.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.neutrik.com/en/product/ncj6fa-h"
+			(at 129.54 210.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Combo A series, 3 pole XLR female receptacle with 6.35mm (1/4in) stereo jack, horizontal PCB mount"
+			(at 129.54 210.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Neutrik"
+			(at 129.54 210.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "NCJ6FA-H"
+			(at 129.54 210.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "R"
+			(uuid "40cd8a39-b642-5c5a-be2b-01cbf2e28343")
+		)
+		(pin "S"
+			(uuid "d6f69617-f18c-5d8a-b4f7-9cb9b261a664")
+		)
+		(pin "T"
+			(uuid "915f341d-8a30-5d8e-a323-4b3a70e099ff")
+		)
+		(pin "1"
+			(uuid "e992c1c4-8bc7-45c5-bb60-ca572ca7b608")
+		)
+		(pin "2"
+			(uuid "4d85a90a-fc1f-448a-9571-2361bb5b50de")
+		)
+		(pin "G"
+			(uuid "5cf6619b-79eb-43f3-a33d-b0b71ab0dc17")
+		)
+		(pin "3"
+			(uuid "4c075adf-5ed0-4f33-af4b-c747a04217b7")
+		)
+		(instances
+			(project "BETTY-TOP"
+				(path "/9d9cda77-4737-5613-9dc7-60a88ba6c90c/2bec1ae4-5eae-5892-bd7f-61c314696b27"
+					(reference "J6")
+					(unit 2)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Studio_Connector:NCJ6FA_H_2146f60d255e")
+		(at 58.42 210.82 0)
+		(unit 2)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "aee81fa7-6c99-5a23-b14d-8f334774cac9")
+		(property "Reference" "J5"
+			(at 58.42 193.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "NCJ6FA-H"
+			(at 58.42 195.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_Audio:Jack_XLR-6.35mm_Neutrik_NCJ6FA-H_Horizontal"
+			(at 58.42 210.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.neutrik.com/en/product/ncj6fa-h"
+			(at 58.42 210.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Combo A series, 3 pole XLR female receptacle with 6.35mm (1/4in) stereo jack, horizontal PCB mount"
+			(at 58.42 210.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Neutrik"
+			(at 58.42 210.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "NCJ6FA-H"
+			(at 58.42 210.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "R"
+			(uuid "577d6d16-ffc3-5576-8742-0091e5e54e20")
+		)
+		(pin "S"
+			(uuid "15f246db-4372-5a05-9b27-bb9383c99fd7")
+		)
+		(pin "T"
+			(uuid "12457af9-ae9c-53b6-be5c-f8a2857c6bbd")
+		)
+		(pin "G"
+			(uuid "4348a704-8ac1-48ad-abf8-391f6f5c4fbc")
+		)
+		(pin "1"
+			(uuid "ca2e94de-c18f-4b59-8e97-34a65359e111")
+		)
+		(pin "2"
+			(uuid "609d7240-143c-4d4d-94f8-f02d7368964b")
+		)
+		(pin "3"
+			(uuid "0e58879e-699c-440e-ba48-917040bf3324")
+		)
+		(instances
+			(project "BETTY-TOP"
+				(path "/9d9cda77-4737-5613-9dc7-60a88ba6c90c/2bec1ae4-5eae-5892-bd7f-61c314696b27"
+					(reference "J5")
+					(unit 2)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SCStudio_Power:Return")
+		(at 140.97 88.9 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "bee9efdc-92e4-5f0a-b15f-8df07fc0a861")
+		(property "Reference" "#PWR0005"
+			(at 140.97 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 140.97 93.98 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 140.97 88.9 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 140.97 88.9 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 140.97 88.9 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "332592d8-4733-5582-b5c4-5bf8a08d4c6d")
+		)
+		(instances
+			(project "BETTY-TOP"
+				(path "/9d9cda77-4737-5613-9dc7-60a88ba6c90c/2bec1ae4-5eae-5892-bd7f-61c314696b27"
+					(reference "#PWR0005")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SCStudio_Power:Return")
+		(at 115.57 165.1 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e04ec72a-99c3-5aef-a039-b77441b32a75")
+		(property "Reference" "#PWR0010"
+			(at 115.57 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "CHASSIS"
+			(at 115.57 170.18 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 115.57 165.1 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 115.57 165.1 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 115.57 165.1 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "933e7184-1eeb-5826-9917-238471a1c7eb")
+		)
+		(instances
+			(project "BETTY-TOP"
+				(path "/9d9cda77-4737-5613-9dc7-60a88ba6c90c/2bec1ae4-5eae-5892-bd7f-61c314696b27"
+					(reference "#PWR0010")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "SCStudio_Power:Return")
+		(at 72.39 200.66 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "efb76f09-bc62-5ddd-9362-f7afadbb0b90")
+		(property "Reference" "#PWR0008"
+			(at 72.39 200.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 72.39 205.74 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 72.39 200.66 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 72.39 200.66 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 72.39 200.66 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3a513723-70cf-5aac-b0c0-30de57dd80a9")
+		)
+		(instances
+			(project "BETTY-TOP"
+				(path "/9d9cda77-4737-5613-9dc7-60a88ba6c90c/2bec1ae4-5eae-5892-bd7f-61c314696b27"
+					(reference "#PWR0008")
+					(unit 1)
+				)
+			)
+		)
+	)
 )

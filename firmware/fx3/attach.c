@@ -55,7 +55,7 @@ bool fx_service(struct fx_attachment *a,const struct fx_grant *g)
     }
     // Enumeration must work before the supervisor has observed HS/SS.
     // Revoke an established lease by disconnecting and flushing the session.
-    if (!g->stream_valid || !g->configuration || g->configuration!=fx_device_configuration()) {
+    if (!g->stream_valid || !g->configuration || g->configuration!=fx_device_configuration(0)) {
         if (a->profile.stream_valid) fx_detach(a);
         return false;
     }

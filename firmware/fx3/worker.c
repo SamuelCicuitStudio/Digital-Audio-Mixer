@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 #include "worker.h"
+#include "endpoints.h"
 
 // Keep the last validated lease during a refresh, never beyond its deadline.
 bool fx_worker_request(struct fx_runtime *w,uint32_t now,uint32_t token,
@@ -45,8 +46,11 @@ bool fx_worker_step(struct fx_runtime *w,const struct fx_board *board,uint32_t n
         w->pending=false;
     }
     struct fx_grant g;
+    unsigned live_speed=FX_NONE;
     if (w->port.state==FX_CLEANUP ||
-        !fx_current(&w->current,now,token,&g) || g.bus_ma!=board->descriptor_ma) {
+        !fx_current(&w->current,now,token,&g) || g.bus_ma!=board->descriptor_ma ||
+        (g.configuration && (fx_device_configuration(&live_speed)!=g.configuration ||
+                             live_speed!=w->current.pending.speed))) {
         w->current=(struct fx_lease){.lifetime=0};
         fx_detach(&w->port);
         return false;

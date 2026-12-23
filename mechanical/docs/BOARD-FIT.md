@@ -48,7 +48,7 @@ All coordinates below are in **millimetres**. Looking at the front, X increases 
 | CORE | 72 × 54 | 111.5–183.5 | 56–110 | 35.45–37.05 | Two 300-contact arrays and four removable supports |
 | TOP | 185.25 × 32 | 7.5–192.75 | 6–38 | 42.85–44.45 | F01–06 and Main L on top |
 | BOT | 185.25 × 32 | 7.5–192.75 | 6–38 | 35.55–37.15 | F07–12 and Main R underneath |
-| NET | 27.5 × 30.4 | 193.75–221.25 | 6.6–37 | 43.35–44.95 | Front NETWORK flange, latch up |
+| NET | 27.5 × 32.25 | 193.75–221.25 | 4.75–37 | 43.35–44.95 | Front NETWORK flange, latch up; front PCB edge at panel datum |
 | USB | 38 × 26 | 193.5–231.5 | 6–32 | 30–31.6 | Side bracket supports both sockets |
 | HP | 38 × 30 | 193.5–231.5 | 6–36 | 4.9–6.5 | Headphone ring and support behind the knob |
 
